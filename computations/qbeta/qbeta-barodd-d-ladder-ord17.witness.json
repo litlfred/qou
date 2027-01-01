@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-19T13:09:31.997251+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "computedAt": "2027-01-01T15:41:07.390199+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "two_variable_form_holds_all_valid_orders",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 14,
   "computation": "qbeta-barodd-d-ladder-ord17",
   "scriptFile": "qbeta_barodd_d_ladder_ord17_probe.py",
-  "scriptHash": "943e170898a4",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "cdff19efcc31",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -36,15 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -153,5 +153,11 @@
     },
     "verdict": "CORRECTION (scope-(a) re-scope; numbers stand, top-row readings were invalid): the two-variable form log R = E(ũ) + h·D(ũ) HOLDS exactly at every valid order through s^18 (9 over-determining odd-order checks, all zero). The corpus's 'order-11 failure' (ai81) and the margin-1 h³-refutation (08ds) sat on the O/h top row, which the shift-padding makes garbage by construction (G[ORD] needs O[ORD+1]); the failing order tracks the truncation top (11→11, 17→17, 19→19). Exact D-ladder extended to d₁..d₉ ∈ ℚ(√3) (d₅ reproduces ai81). Diagnostic h·D(ũ(q₀))|_(k≤9) = -0.00348606240557 (proton) vs S(proton) = −0.03945936 — related through the ladder inversion (measured, not wired). Scope (a); no fit; no c_k wired.",
     "scope": "(a) — exact truncation ORD 19, net route; no wiring"
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "Evaluates bar-odd D-ladder partial sums across both canonical proton (Q_MP) and muon (q_muon_at) anchors.",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
   }
 }

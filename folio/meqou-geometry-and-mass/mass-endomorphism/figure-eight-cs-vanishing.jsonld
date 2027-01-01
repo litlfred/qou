@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-cs-vanishing",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-cs-vanishing",
+  "kind": "proposition",
+  "title": "Vanishing of the Chern--Simons invariant of the figure-eight knot complement modulo $\\pi^2$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-chern-simons-exists",
+    "papers/meqou-geometry-and-mass/blocks/prop-neumann-exact-constant",
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-cs-vanishing"
+  ],
+  "tags": [
+    "figure-eight",
+    "chern-simons",
+    "ideal-tetrahedron"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons",
+  "text": "figure-eight-cs-vanishing.md",
+  "provenance": "authored"
+}

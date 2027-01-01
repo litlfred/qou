@@ -3,7 +3,6 @@ import Mathlib.Data.ZMod.Defs
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.GroupTheory.Perm.Sign
 import QOU.BringsSurface.BringConeA5Obstruction
 import QOU.StandardModel.OddExteriorAnomalyFreedom
@@ -56,19 +55,33 @@ def D5 : M5 := !![2, 0; 0, 3]
 theorem D5_eq : D5 = (2 : ZMod 5) • J5 := by decide
 theorem two_sq : (2 : ZMod 5) ^ 2 = -1 := by decide
 
-theorem hecke_mirror {K : Type*} [Field K] {q s : K} (hq : q ≠ 0) (hs : s ≠ 0)
-    (h : (s - q) * (s + q⁻¹) = 0) : (s⁻¹ - q⁻¹) * (s⁻¹ + q) = 0 := by
-  have : (s⁻¹ - q⁻¹) * (s⁻¹ + q) = -(s - q) * (s + q⁻¹) * (s⁻¹ * s⁻¹) := by
-    linear_combination (q * s * s⁻¹ * q⁻¹ - q * s⁻¹ + q * q⁻¹ + s⁻¹ * q⁻¹) * mul_inv_cancel₀ hs
-      + (-s ^ 2 * s⁻¹ ^ 2 - s⁻¹ ^ 2) * mul_inv_cancel₀ hq
-  rw [this, neg_mul, h]; simp
+theorem hecke_mirror {R : Type*} [CommRing R] {q s : Rˣ}
+    (h : ((s : R) - (q : R)) * ((s : R) + ((q⁻¹ : Rˣ) : R)) = 0) :
+    (((s⁻¹ : Rˣ) : R) - ((q⁻¹ : Rˣ) : R)) * (((s⁻¹ : Rˣ) : R) + (q : R)) = 0 := by
+  have hs : (s : R) * ((s⁻¹ : Rˣ) : R) = 1 := s.mul_inv
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have : (((s⁻¹ : Rˣ) : R) - ((q⁻¹ : Rˣ) : R)) * (((s⁻¹ : Rˣ) : R) + (q : R)) =
+      -(((s : R) - (q : R)) * ((s : R) + ((q⁻¹ : Rˣ) : R))) *
+        (((s⁻¹ : Rˣ) : R) * ((s⁻¹ : Rˣ) : R)) := by
+    linear_combination
+      ((q : R) * (s : R) * ((s⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) - (q : R) * ((s⁻¹ : Rˣ) : R)
+        + (q : R) * ((q⁻¹ : Rˣ) : R) + ((s⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)) * hs
+      + (-(s : R) ^ 2 * ((s⁻¹ : Rˣ) : R) ^ 2 - ((s⁻¹ : Rˣ) : R) ^ 2) * hq
+  rw [this, h]; simp
 
-theorem hecke_signtwist {K : Type*} [Field K] {q s : K} (hq : q ≠ 0) (hs : s ≠ 0)
-    (h : (s - q) * (s + q⁻¹) = 0) : (-s⁻¹ - q) * (-s⁻¹ + q⁻¹) = 0 := by
-  have : (-s⁻¹ - q) * (-s⁻¹ + q⁻¹) = -(s - q) * (s + q⁻¹) * (s⁻¹ * s⁻¹) := by
-    linear_combination (q * s * s⁻¹ * q⁻¹ - q * s⁻¹ + q * q⁻¹ + s⁻¹ * q⁻¹) * mul_inv_cancel₀ hs
-      + (-s ^ 2 * s⁻¹ ^ 2 - s⁻¹ ^ 2) * mul_inv_cancel₀ hq
-  rw [this, neg_mul, h]; simp
+theorem hecke_signtwist {R : Type*} [CommRing R] {q s : Rˣ}
+    (h : ((s : R) - (q : R)) * ((s : R) + ((q⁻¹ : Rˣ) : R)) = 0) :
+    (-((s⁻¹ : Rˣ) : R) - (q : R)) * (-((s⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R)) = 0 := by
+  have hs : (s : R) * ((s⁻¹ : Rˣ) : R) = 1 := s.mul_inv
+  have hq : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have : (-((s⁻¹ : Rˣ) : R) - (q : R)) * (-((s⁻¹ : Rˣ) : R) + ((q⁻¹ : Rˣ) : R)) =
+      -(((s : R) - (q : R)) * ((s : R) + ((q⁻¹ : Rˣ) : R))) *
+        (((s⁻¹ : Rˣ) : R) * ((s⁻¹ : Rˣ) : R)) := by
+    linear_combination
+      ((q : R) * (s : R) * ((s⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R) - (q : R) * ((s⁻¹ : Rˣ) : R)
+        + (q : R) * ((q⁻¹ : Rˣ) : R) + ((s⁻¹ : Rˣ) : R) * ((q⁻¹ : Rˣ) : R)) * hs
+      + (-(s : R) ^ 2 * ((s⁻¹ : Rˣ) : R) ^ 2 - ((s⁻¹ : Rˣ) : R) ^ 2) * hq
+  rw [this, h]; simp
 
 theorem cubic_sgn_twist (σ : Equiv.Perm (Fin 5)) (x : Fin 5 → ℤ) :
     ∑ i, ((Equiv.Perm.sign σ : ℤ) * x (σ i)) ^ 3
@@ -93,11 +106,28 @@ theorem twist_vtx5 : twist (Equiv.swap 0 1) vtx5 = -vtx5 := by
 /-- At real `q > 1` the positive crossing `σ` has its larger eigenvalue `q` on
 the symmetric (plain) channel; the negative crossing `σ⁻¹` has its larger
 eigenvalue `-q` on the antisymmetric (sign) channel. -/
-theorem dominant_channel {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {q : K} (hq : 1 < q) : |q⁻¹| < |q| ∧ |q⁻¹| < |-q| := by
-  have h0 : 0 < q := lt_trans one_pos hq
-  have hi : q⁻¹ < q := lt_trans (inv_lt_one_of_one_lt₀ hq) hq
-  rw [abs_neg, abs_of_pos h0, abs_of_pos (inv_pos.mpr h0)]
+theorem dominant_channel {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    {q : Rˣ} (hq : (1 : R) < q) :
+    |((q⁻¹ : Rˣ) : R)| < |(q : R)| ∧ |((q⁻¹ : Rˣ) : R)| < |-(q : R)| := by
+  have h0 : (0 : R) < q := lt_trans zero_lt_one hq
+  have hmul : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
+  have hinv_pos : (0 : R) < ((q⁻¹ : Rˣ) : R) := by
+    by_contra hle
+    push Not at hle
+    have : (q : R) * ((q⁻¹ : Rˣ) : R) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h0.le hle
+    rw [hmul] at this
+    exact not_le.mpr zero_lt_one this
+  have hinv_lt_one : ((q⁻¹ : Rˣ) : R) < 1 := by
+    by_contra hge
+    push Not at hge
+    have : (1 : R) < (q : R) * ((q⁻¹ : Rˣ) : R) := by
+      calc (1 : R) < q := hq
+        _ = (q : R) * 1 := (mul_one _).symm
+        _ ≤ (q : R) * ((q⁻¹ : Rˣ) : R) := mul_le_mul_of_nonneg_left hge h0.le
+    rw [hmul] at this
+    exact lt_irrefl _ this
+  have hi : ((q⁻¹ : Rˣ) : R) < q := lt_trans hinv_lt_one hq
+  rw [abs_neg, abs_of_pos h0, abs_of_pos hinv_pos]
   exact ⟨hi, hi⟩
 
 /-! ### The hypercharge direction is off the real cubic cone
@@ -146,14 +176,16 @@ theorem split_conj_side {K : Type*} [CommRing K] (y2 y3 : K) :
 plain channel (eigenvalue `q`), the second the sign channel (`-q⁻¹`). For real
 `q > 1`, `σⁿ / qⁿ` tends to the plain projector: long words of positive
 crossings select the plain channel. -/
-theorem crossing_pow {K : Type*} [Field K] {q s : K}
-    (h : (s - q) * (s + q⁻¹) = 0) (n : ℕ) :
-    s ^ n * (q + q⁻¹) = q ^ n * (s + q⁻¹) + (-q⁻¹) ^ n * (q - s) := by
+theorem crossing_pow {R : Type*} [CommRing R] {q : Rˣ} {s : R}
+    (h : (s - (q : R)) * (s + ((q⁻¹ : Rˣ) : R)) = 0) (n : ℕ) :
+    s ^ n * ((q : R) + ((q⁻¹ : Rˣ) : R)) =
+      (q : R) ^ n * (s + ((q⁻¹ : Rˣ) : R)) + (-((q⁻¹ : Rˣ) : R)) ^ n * ((q : R) - s) := by
   induction n with
   | zero => ring
   | succ n ih =>
-    have e : s ^ (n + 1) * (q + q⁻¹) = s * (s ^ n * (q + q⁻¹)) := by ring
+    have e : s ^ (n + 1) * ((q : R) + ((q⁻¹ : Rˣ) : R)) =
+        s * (s ^ n * ((q : R) + ((q⁻¹ : Rˣ) : R))) := by ring
     rw [e, ih]
-    linear_combination (q ^ n - (-q⁻¹) ^ n) * h
+    linear_combination ((q : R) ^ n - (-((q⁻¹ : Rˣ) : R)) ^ n) * h
 
 end QOU.BringsSurface.BringChiralityBits

@@ -18,7 +18,7 @@ over the semistandard tableaux $T$ of shape $\lambda$ with entries in $\{1, \dot
 *Step 5: the denominator is positive.* At $x_i = q^{i-1}$ a tableau $T$ contributes $q^{\sum_{x \in T}(T(x) - 1)}$, which is positive for $q > 0$. There is at least one tableau, because $\ell(\lambda) \le n$: fill row $i$ with the entry $i$; then rows are constant and columns strictly increase. So $D_{w_0}(\lambda) > 0$, and the quotient $D_w(\lambda)/D_{w_0}(\lambda)$ is defined. The hook-content formula gives the same value in closed form \cite[I.3, Ex. 1]{macdonald1995},
 $s_\lambda(1, q, \dots, q^{n-1}) = q^{n(\lambda)} \prod_{x \in \lambda}
 (1 - q^{n + c(x)})/(1 - q^{h(x)})$, the shape that
-[the hook telescope](#prop:macdonald-hook-telescope) gives for $y_\lambda$.
+[the hook telescope](#meqou-foundations:prop:macdonald-hook-content-telescope) gives for $y_\lambda$.
 
 *Step 6: saturation at $w_0$.* Substituting $w = w_0$ gives
 $T^{\mathrm{Dem}}(\lambda; w_0) = y_\lambda \cdot D_{w_0}(\lambda)/D_{w_0}(\lambda)
