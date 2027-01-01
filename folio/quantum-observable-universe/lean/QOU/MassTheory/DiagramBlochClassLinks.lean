@@ -36,7 +36,7 @@ theorem links_from_braid_words :
     fun i h => ⟨whitehead_regions h, whitehead_diagramClass h⟩⟩
   have e : 1 - ε ^ 2 = ε ^ 3 := by linear_combination -h
   have := fiveTwo_diagramClass h h35
-  first | exact this | rwa [e] at this
+  rwa [e] at this
 
 end
 

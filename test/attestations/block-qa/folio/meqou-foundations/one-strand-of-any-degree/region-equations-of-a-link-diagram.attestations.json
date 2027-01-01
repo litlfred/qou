@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/region-equations-of-a-link-diagram",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/region-equations-of-a-link-diagram"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "22a1a4efbed6",
+          "ts": "f04f580d9ea1",
+          "lean": "0528a9d741d5",
+          "lean_statement": "5e509fa1bdb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e29cc9e107c6db0c551f9f4b333c66be3aa7968",
+        "evidence": "Compared by the author of the page, not by an independent reviewer, 2027-01-01. Good, the charges jj rr nn, the shapes u v, and the factors upper/lower for both signs agree with peak_iff_regions. The text writes exponents of both signs; Lean splits them into positive and negative parts, an equivalent form because all factors are units. Comparison with geometry is cited, not in Lean."
+      }
+    ]
+  }
+}
