@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T15:08:23Z
-updated_at: 2026-12-30T12:28:00Z
+updated_at: 2027-01-01T22:50:50Z
 parent: qou-5vkl
 ---
 
@@ -617,3 +617,6 @@ Measured cold on post-`#21664` `origin/main` (`1416b836a58`) across `5,208` live
   - Longer-running `aomega_m3_pretzel_*` Category-3 SymPy probes (`> 15s` runtime each).
   - Historical exploratory falsification probes in `qbeta/` (`33`), `deltalambda/` (`13`), top-level `computations/` (`38`), and `probes/` (`72` remaining) — each must be triaged per producer into Category 1 (real defect), Category 2 (miscalibrated finite-truncation tolerance), or Category 3 (preregistered negative outcome -> `data.preregistered_outcome`).
   - `12` self-reporting audit witnesses in `computations/audits/*.witness.json` (contended tree-measuring outputs tracked under `qou-v0t8`).
+
+## 2027-01-01 22:50Z (slice 3 thread)
+PRs #20942 (probe-4e exact eigenvalue read) and #21057 (probe-4c live benchmark) were closed by the owner after being salvaged onto main via Merge Train 18b (#22678). Both changes are on main.
