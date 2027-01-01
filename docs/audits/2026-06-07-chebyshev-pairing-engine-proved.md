@@ -1,5 +1,7 @@
 # The Hecke pairing engine `(σ⁻¹)^Z = c_Z σ + d_Z` is a theorem
 
+> **Correction (2027-01-01).** $|c_Z|$ increases along the even $Z$ and along the odd $Z$ separately, for $q > 1$. It does not increase from every $Z$ to the next: $c_1 = 1$ and $|c_2| = q - q^{-1}$. For odd $Z$ the value is $(q^Z + q^{-Z})/(q + q^{-1})$.
+
 **Date:** 2026-06-07
 **Consumers:** [`conj:palindromicity-orbital-type`](../../content/quantum-observable-universe/molecular-construction/palindromicity-orbital-type.md),
 [`conj:shell-closure-nf-term-count`](../../content/quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.md),
