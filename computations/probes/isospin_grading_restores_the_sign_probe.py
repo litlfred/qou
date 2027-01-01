@@ -111,6 +111,7 @@ from __future__ import annotations
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import sys
 import warnings
+from decimal import Decimal
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -124,13 +125,12 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
 
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     M_E_MEV as _ME  # noqa: E402,
 )
-from hecke_characters import build_seminormal_matrices  # noqa: E402
+from hecke_characters import build_seminormal_matrices_mp  # noqa: E402
 from pyhecke.constants import pn_interface_offset  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
@@ -154,6 +154,10 @@ with mp.workdps(max(70, mp.mp.dps)):
     B_VIRT = mp.mpf("0.066")           # np 1S0 virtual state, ~66 keV (approximate)
 
 
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
+
+
 def main() -> int:
     with mp.workdps(max(70, mp.mp.dps)):
         assertions = []
@@ -161,9 +165,9 @@ def main() -> int:
 
         # ── A1. the two-strand algebra has exactly the two channels needed ─
         print("\n  1. the identification is forced by Pauli, not fitted")
-        mats = {lam: build_seminormal_matrices(list(lam))[0]
+        mats = {lam: build_seminormal_matrices_mp(list(lam), _Q)[0]
                 for lam in ((2,), (1, 1))}
-        dims = {lam: np.asarray(m[0], dtype=float).shape[0]
+        dims = {lam: m[0].rows
                 for lam, m in mats.items()}
         print(f"     two-nucleon wavefunction must be totally antisymmetric:")
         print(f"       1S0 spin-singlet, spatially symmetric -> isospin SYMMETRIC "
@@ -183,17 +187,16 @@ def main() -> int:
         print("\n  2. block eigenvalues, verified against the seminormal build")
         ev = {}
         for lam, m in mats.items():
-            M = np.asarray(m[0], dtype=float)
-            ev[lam] = float(np.linalg.eigvals(M)[0].real)
-            print(f"     lambda={str(lam):<7s} T_0 -> {ev[lam]:+.14f}")
-        d_sym = abs(ev[(2,)] - float(_Q))
-        d_ant = abs(ev[(1, 1)] - float(-1 / _Q))
-        print(f"     analytic  +q = {float(_Q):+.14f}   -1/q = {float(-1 / _Q):+.14f}")
-        print(f"     agreement {d_sym:.2e} / {d_ant:.2e}")
-        ok = d_sym < 1e-12 and d_ant < 1e-12
+            ev[lam] = mp.re(m[0][0, 0])
+            print(f"     lambda={str(lam):<7s} T_0 -> {_d(ev[lam]):+.14f}")
+        d_sym = abs(ev[(2,)] - _Q)
+        d_ant = abs(ev[(1, 1)] - (-1 / _Q))
+        print(f"     analytic  +q = {_d(_Q):+.14f}   -1/q = {_d(-1 / _Q):+.14f}")
+        print(f"     agreement {_d(d_sym):.2e} / {_d(d_ant):.2e}")
+        ok = d_sym < mp.mpf("1e-12") and d_ant < mp.mpf("1e-12")
         assertions.append(("A2_block_eigenvalues_are_q_and_minus_inverse_q", ok,
-                           f"sym matches +q to {d_sym:.1e}, antisym matches -1/q "
-                           f"to {d_ant:.1e}"))
+                           f"sym matches +q to {_d(d_sym):.1e}, antisym matches -1/q "
+                           f"to {_d(d_ant):.1e}"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A3. the ungraded crossing reproduces the pattern ───────────────
@@ -212,20 +215,20 @@ def main() -> int:
             t1 = "UNBOUND" if abs(ms) > 1 else "bound"
             t0 = "BOUND" if abs(ma) < 1 else "unbound"
             rows[lbl] = (b, abs(ms), t1, abs(ma), t0)
-            print(f"     {lbl:<10s} {float(-b * _H):13.8f} {float(abs(ms)):10.5f} "
-                  f"{t1:>9s} {float(abs(ma)):10.5f} {t0:>9s}")
+            print(f"     {lbl:<10s} {_d(-b * _H):13.8f} {_d(abs(ms)):10.5f} "
+                  f"{t1:>9s} {_d(abs(ma)):10.5f} {t0:>9s}")
         ms0, ma0 = chan(mp.mpf(0))
         ok = abs(ms0) > 1 and abs(ma0) < 1
         print(f"     at beta = 0 the T=1 channel is UNBOUND (|mu| = q = "
-              f"{float(abs(ms0)):.5f}) and the")
-        print(f"     T=0 channel is BOUND (|mu| = 1/q = {float(abs(ma0)):.5f}) — "
+              f"{_d(abs(ms0)):.5f}) and the")
+        print(f"     T=0 channel is BOUND (|mu| = 1/q = {_d(abs(ma0)):.5f}) — "
               f"exactly the physical")
         print(f"     pattern, from a crossing carrying NO flavour information at all.")
         print(f"     The two Wedderburn blocks do what flavour-assigned offsets")
         print(f"     provably could not do (qou-v3u2).")
         assertions.append(("A3_ungraded_crossing_gives_the_physical_pattern", ok,
-                           f"beta=0: T=1 |mu| = {float(abs(ms0)):.6f} > 1 unbound, "
-                           f"T=0 |mu| = {float(abs(ma0)):.6f} < 1 bound"))
+                           f"beta=0: T=1 |mu| = {_d(abs(ms0)):.6f} > 1 unbound, "
+                           f"T=0 |mu| = {_d(abs(ma0)):.6f} < 1 bound"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A4. the window, in closed form ─────────────────────────────────
@@ -233,25 +236,25 @@ def main() -> int:
         b_sym, b_ant = _Q / (_Q + 1), 1 / (_Q + 1)
         num_sym, num_ant = (_Q - 1) / _H, (1 - 1 / _Q) / _H
         b_pn = -_D / _H
-        print(f"     T=1 unbound <=> beta < (q-1)/h   = {float(num_sym):.12f} "
-              f"= q/(q+1) = {float(b_sym):.12f}")
-        print(f"     T=0 bound   <=> beta < (1-1/q)/h = {float(num_ant):.12f} "
-              f"= 1/(q+1) = {float(b_ant):.12f}")
+        print(f"     T=1 unbound <=> beta < (q-1)/h   = {_d(num_sym):.12f} "
+              f"= q/(q+1) = {_d(b_sym):.12f}")
+        print(f"     T=0 bound   <=> beta < (1-1/q)/h = {_d(num_ant):.12f} "
+              f"= 1/(q+1) = {_d(b_ant):.12f}")
         print(f"     both        <=> beta in [0, 1/(q+1))")
         print(f"     thresholds are complementary: q/(q+1) + 1/(q+1) = "
-              f"{float(b_sym + b_ant):.12f}")
+              f"{_d(b_sym + b_ant):.12f}")
         print(f"     1/(q+1) < 1/2 for EVERY q > 1, so the unoriented average")
         print(f"     beta = 1/2 can never sit inside the window, at any substrate.")
-        print(f"     production beta_pn = {float(b_pn):.12f} misses by "
-              f"{float(b_pn - b_ant):.9f}")
+        print(f"     production beta_pn = {_d(b_pn):.12f} misses by "
+              f"{_d(b_pn - b_ant):.9f}")
         ok = (abs(num_sym - b_sym) < mp.mpf("1e-30")
               and abs(num_ant - b_ant) < mp.mpf("1e-30")
               and abs(b_sym + b_ant - 1) < mp.mpf("1e-30")
               and b_ant < mp.mpf("0.5") and b_pn > b_ant)
         assertions.append(("A4_window_is_beta_below_one_over_q_plus_one", ok,
-                           f"window [0, {float(b_ant):.12f}); thresholds sum to "
-                           f"{float(b_sym + b_ant):.6f}; beta_pn misses by "
-                           f"{float(b_pn - b_ant):.6f}"))
+                           f"window [0, {_d(b_ant):.12f}); thresholds sum to "
+                           f"{_d(b_sym + b_ant):.6f}; beta_pn misses by "
+                           f"{_d(b_pn - b_ant):.6f}"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A5. the achievable asymmetry is capped at 1 ────────────────────
@@ -264,42 +267,44 @@ def main() -> int:
             ms, ma = chan(b)
             L0, L1 = -mp.log(abs(ma)), -mp.log(abs(ms))
             r = L0 / (-L1)
-            ratios.append(float(r))
-            print(f"     {float(b):10.6f} {float(L0):14.8f} {float(-L1):16.8f} "
-                  f"{float(r):9.6f}")
+            ratios.append(r)
+            print(f"     {_d(b):10.6f} {_d(L0):14.8f} {_d(-L1):16.8f} "
+                  f"{_d(r):9.6f}")
         lq = mp.log(_Q)
         ms0, ma0 = chan(mp.mpf(0))
         exact = abs((-mp.log(abs(ma0))) - lq) + abs((mp.log(abs(ms0))) - lq)
-        ok = max(ratios) <= 1 + 1e-12 and abs(ratios[0] - 1) < 1e-12 and exact < 1e-30
-        print(f"     at beta = 0 both channels equal log q = {float(lq):.12f} "
-              f"EXACTLY (residual {float(exact):.1e})")
+        ok = (max(ratios) <= mp.mpf(1) + mp.mpf("1e-12")
+              and abs(ratios[0] - 1) < mp.mpf("1e-12")
+              and exact < mp.mpf("1e-30"))
+        print(f"     at beta = 0 both channels equal log q = {_d(lq):.12f} "
+              f"EXACTLY (residual {_d(exact):.1e})")
         print(f"     the ratio is capped at 1 and attained ONLY there — the single")
         print(f"     point that gets both signs right is the point of exact mirror")
         print(f"     symmetry, and the ratio falls monotonically to 0 across the window.")
         assertions.append(("A5_channel_asymmetry_is_capped_at_one", ok,
-                           f"max ratio {max(ratios):.9f} at beta=0 where both "
-                           f"channels are log q to {float(exact):.1e}"))
+                           f"max ratio {_d(max(ratios)):.9f} at beta=0 where both "
+                           f"channels are log q to {_d(exact):.1e}"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         # ── A6. nature is 33.7x asymmetric ─────────────────────────────────
         print("\n  6. against experiment — necessary, not sufficient")
         r_exp = B_DEUT / B_VIRT
-        print(f"     deuteron (3S1, T=0)     bound    {float(B_DEUT):.6f} MeV")
-        print(f"     np virtual state (1S0)  unbound  ~{float(B_VIRT):.3f} MeV")
-        print(f"     experimental ratio               {float(r_exp):.4f}")
+        print(f"     deuteron (3S1, T=0)     bound    {_d(B_DEUT):.6f} MeV")
+        print(f"     np virtual state (1S0)  unbound  ~{_d(B_VIRT):.3f} MeV")
+        print(f"     experimental ratio               {_d(r_exp):.4f}")
         print(f"     model ratio range                [0, 1]")
-        print(f"     => short by {float(r_exp):.4f}x on a quantity capped at 1")
-        rob = [float(B_DEUT / (B_VIRT * f)) for f in (mp.mpf("0.5"), mp.mpf(2))]
+        print(f"     => short by {_d(r_exp):.4f}x on a quantity capped at 1")
+        rob = [B_DEUT / (B_VIRT * f) for f in (mp.mpf("0.5"), mp.mpf(2))]
         print(f"     robust to the virtual-state energy: at half/double 66 keV the")
-        print(f"     ratio is {rob[0]:.1f} / {rob[1]:.1f}, both far outside [0, 1]")
+        print(f"     ratio is {_d(rob[0]):.1f} / {_d(rob[1]):.1f}, both far outside [0, 1]")
         md = ALPHA * lq
-        print(f"     magnitudes: alpha log q = {float(md):.8f} MeV for BOTH channels")
-        print(f"       vs deuteron {float(B_DEUT):.6f}  ({float(B_DEUT / md):.4f}x low)")
-        print(f"       vs 1S0      {float(B_VIRT):.6f}  ({float(md / B_VIRT):.4f}x high)")
-        ok = r_exp > 1 and min(rob) > 1 and float(max(ratios)) <= 1 + 1e-12
+        print(f"     magnitudes: alpha log q = {_d(md):.8f} MeV for BOTH channels")
+        print(f"       vs deuteron {_d(B_DEUT):.6f}  ({_d(B_DEUT / md):.4f}x low)")
+        print(f"       vs 1S0      {_d(B_VIRT):.6f}  ({_d(md / B_VIRT):.4f}x high)")
+        ok = r_exp > 1 and min(rob) > 1 and max(ratios) <= mp.mpf(1) + mp.mpf("1e-12")
         assertions.append(("A6_nature_is_asymmetric_beyond_the_models_cap", ok,
-                           f"experimental ratio {float(r_exp):.4f} vs model cap 1; "
-                           f"robust {rob[0]:.1f}..{rob[1]:.1f}"))
+                           f"experimental ratio {_d(r_exp):.4f} vs model cap 1; "
+                           f"robust {_d(rob[0]):.1f}..{_d(rob[1]):.1f}"))
         print(f"     -> {'PASS' if ok else 'FAIL'}")
 
         all_ok = all(p for _, p, _ in assertions)
@@ -355,7 +360,7 @@ def main() -> int:
                 "impossibility and replaces it with a forced degeneracy.")
             wb.add_data("blocks",
                         {str(lam): {"dim": dims[lam],
-                                    "eigenvalue": f"{ev[lam]:+.14f}",
+                                    "eigenvalue": f"{_d(ev[lam]):+.14f}",
                                     "isospin": "T=1 (1S0)" if lam == (2,)
                                     else "T=0 (3S1)"} for lam in mats})
             wb.add_data("channels_by_beta",
@@ -370,11 +375,11 @@ def main() -> int:
                          "beta_pn_production": mp.nstr(b_pn, 15),
                          "beta_pn_miss": mp.nstr(b_pn - b_ant, 12)})
             wb.add_data("asymmetry_cap",
-                        {"max_ratio": f"{max(ratios):.12f}",
+                        {"max_ratio": f"{_d(max(ratios)):.12f}",
                          "attained_at_beta": "0",
                          "both_channels_equal_log_q": mp.nstr(lq, 15),
                          "experimental_ratio": mp.nstr(r_exp, 8),
-                         "robustness_half_double": [f"{rob[0]:.4f}", f"{rob[1]:.4f}"]})
+                         "robustness_half_double": [f"{_d(rob[0]):.4f}", f"{_d(rob[1]):.4f}"]})
             wb.add_data("magnitudes",
                         {"alpha_log_q_MeV": mp.nstr(md, 10),
                          "deuteron_MeV": mp.nstr(B_DEUT, 8),

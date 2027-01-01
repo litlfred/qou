@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-markov-loop-product-inverse-square",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-loop-product-inverse-square",
+  "kind": "proof",
+  "title": "Proof that the product of the two Markov loop values is $1/[2]_q^2$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-markov-loop-product-inverse-square",
+    "papers/meqou-foundations/blocks/def-bar-involution",
+    "papers/meqou-standard-model/blocks/prop-toroidal-harmonics-delta-lambda"
+  ],
+  "tags": [
+    "markov-trace",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square",
+  "leanVerified": true,
+  "text": "markov-loop-product-inverse-square-proof.md",
+  "provenance": "authored"
+}

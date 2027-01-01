@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-lichnerowicz-q-correction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lichnerowicz-q-correction",
+  "kind": "remark",
+  "title": "The curvature term $c(R^q_\\nabla)$ of the categorical Lichnerowicz conjecture",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-categorical-lichnerowicz-reduction",
+    "papers/meqou-geometry-and-mass/blocks/conj-categorical-lichnerowicz",
+    "papers/meqou-foundations/blocks/rem-q-laplacian-expansion",
+    "papers/meqou-foundations/blocks/ex-categorical-reeb-brings",
+    "papers/meqou-geometry-and-mass/blocks/prop-podles-spinor-curvature-trace"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-categorical-lichnerowicz-reduction",
+  "tags": [
+    "lichnerowicz",
+    "q-laplacian",
+    "q-anomaly",
+    "scalar-curvature"
+  ],
+  "text": "lichnerowicz-q-correction.md",
+  "provenance": "authored"
+}

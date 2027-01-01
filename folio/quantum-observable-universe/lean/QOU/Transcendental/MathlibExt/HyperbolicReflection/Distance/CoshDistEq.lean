@@ -1,26 +1,9 @@
-import MathlibExt.HyperbolicReflection.Wall
+import MathlibContrib.LowDimTopology.HyperbolicReflection.Distance.CoshDistEq
 
 /-!
-# Reflections in geodesics and the distance of the upper half-plane
+# `QOU.Transcendental.MathlibExt.HyperbolicReflection.Distance.CoshDistEq` (import shim)
 
-Archimedean step: T3 `cosh_dist_eq`
+This module moved to `MathlibContrib.LowDimTopology.HyperbolicReflection.Distance.CoshDistEq` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.HyperbolicReflection.Distance.CoshDistEq` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace MathlibExt.UpperHalfPlaneWall
-
-open UpperHalfPlane
-open scoped MatrixGroups
-
-/-- Hyperbolic cosine of the distance. -/
-theorem cosh_dist_eq (z z' : ℍ) : Real.cosh (dist z z') =
-    (z.re ^ 2 + z.im ^ 2 + (z'.re ^ 2 + z'.im ^ 2) - 2 * z.re * z'.re) / (2 * z.im * z'.im) := by
-  rw [cosh_dist, Complex.dist_eq, Complex.sq_norm, Complex.normSq_apply]
-  have := z.im_pos
-  have := z'.im_pos
-  field_simp
-  simp
-  ring
-
-end MathlibExt.UpperHalfPlaneWall

@@ -46,7 +46,7 @@ Pure Stage-T2 ring-first formalization (`[CommRing R]` and `[CommRing R] [Linear
 -- Ref: [kubis2007] S. Kubis, Phys. Rev. C 76 (2007) 025801
 -- Ref: [xu2009] J. Xu, L.-W. Chen, B.-A. Li, H.-R. Ma, Astrophys. J. 697 (2009) 1549–1568
 -- Ref: [hinderer2008] T. Hinderer, Astrophys. J. 677 (2008) 1216–1220
--- Ref: [abbott2018] B. P. Abbott et al. (LIGO/Virgo GW170817), Phys. Rev. Lett. 121 (2018) 161101
+-- Ref: [abbott2018-gw170817] B. P. Abbott et al. (LIGO/Virgo GW170817), Phys. Rev. Lett. 121 (2018) 161101
 -- Ref: [riley2019] T. E. Riley et al. (NICER J0030), Astrophys. J. Lett. 887 (2019) L21
 -- Ref: [riley2021] T. E. Riley et al. (NICER J0740), Astrophys. J. Lett. 918 (2021) L27
 -- Ref: [choudhury2024] D. Choudhury et al. (NICER J0437), Astrophys. J. Lett. 971 (2024) L20

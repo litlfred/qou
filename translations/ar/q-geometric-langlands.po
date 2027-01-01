@@ -1,57 +1,62 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:30.214Z\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:164
+msgctxt "title"
+msgid "$L$-values, mirror symmetry, and the quantum Langlands dual"
+msgstr "قيم $L$، والتناظر المرآوي، والثنوي الكمومي للانغلاندز"
+
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:24
 msgctxt "title"
 msgid "$q$-Geometric Langlands Correspondence"
 msgstr "تقابل لانغلاندز الهندسي $q$"
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
-msgctxt "title"
-msgid "Introduction"
-msgstr "مقدمة"
-
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
-msgctxt "title"
-msgid "$\\mathbb{G}_m$-torsors and $q$-local systems"
-msgstr "تورسورات $\\mathbb{G}_m$ والأنظمة المحلية $q$"
-
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:52
 msgctxt "title"
 msgid "$q$-Hecke correspondences"
 msgstr "تقابلات هيكه $q$"
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:38
 msgctxt "title"
-msgid "The $q$-Geometric Langlands conjecture"
-msgstr "حدسية لانغلاندز الهندسية $q$"
+msgid "$q$-Local systems as $q$-difference equations"
+msgstr ""
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:90
 msgctxt "title"
 msgid "$q$-Opers and the spectral side"
 msgstr "الأوبرات $q$ والجانب الطيفي"
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:99
 msgctxt "title"
 msgid "Classical limit and physical interpretation"
 msgstr "النهاية الكلاسيكية والتفسير الفيزيائي"
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
-msgctxt "title"
-msgid "Spectral trace and Tannaka--Krein duality"
-msgstr "الأثر الطيفي وثنوية تاناكا–كرين"
-
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:140
 msgctxt "title"
 msgid "Geometric stability via the Weil bound"
 msgstr "الاستقرار الهندسي عبر حدّ فايل"
 
-#: folio/quantum-observable-universe/q-geometric-langlands/q-geometric-langlands.ts
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:27
 msgctxt "title"
-msgid "$L$-values, mirror symmetry, and the quantum Langlands dual"
-msgstr "قيم $L$، والتناظر المرآوي، والثنوي الكمومي للانغلاندز"
+msgid "Introduction"
+msgstr "مقدمة"
+
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:126
+msgctxt "title"
+msgid "Spectral trace and Tannaka--Krein duality"
+msgstr "الأثر الطيفي وثنوية تاناكا–كرين"
+
+#: folio/speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts:66
+msgctxt "title"
+msgid "The $q$-Geometric Langlands conjecture"
+msgstr "حدسية لانغلاندز الهندسية $q$"
+
+#~ msgctxt "title"
+#~ msgid "$\\mathbb{G}_m$-torsors and $q$-local systems"
+#~ msgstr "تورسورات $\\mathbb{G}_m$ والأنظمة المحلية $q$"

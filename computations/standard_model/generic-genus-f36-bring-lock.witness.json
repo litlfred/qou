@@ -1,0 +1,251 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:04.681679+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "assertions": [
+    {
+      "name": "sympy_all_ten_f36_f3_bring_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "count=10"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_below_1e110",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxRelDiff=4.74855922322e-115"
+    },
+    {
+      "name": "flint_certified_rel_radius_below_1e112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "maxFlintRelRad=4.14098611429e-117"
+    },
+    {
+      "name": "q0_inside_pure_ring_bracket_110_to_112",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1.10 <= q_0 <= 1.12"
+    },
+    {
+      "name": "f36_strict_genus_monotonicity_across_g_1_to_6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1/alpha_tree(1) < ... < 1/alpha_tree(6)"
+    },
+    {
+      "name": "unique_bring_g4_atomic_corridor_and_fourfold_lock",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "g = 4 uniquely satisfies N12, F1, F2, and F36 in [100, 180]"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 20,
+  "computation": "generic-genus-f36-bring-lock",
+  "scriptFile": "generic_genus_f36_bring_lock_probe.py",
+  "scriptHash": "9415f584ae79",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_genus_f36_bring_lock_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_genus_f36_bring_lock_probe.py"
+  },
+  "description": "Exact SymPy algebraic identities and dual-engine 120/115/85-dps FLINT+mpmath witnesses for Generic-Genus F36 Fine-Structure Coupling 1/alpha_tree(g; q), F3 Markov Neutrino Ratio, and Simultaneous g=4 Bring-Surface Fourfold Uniqueness Lock.",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "workDpsFlint": 120,
+    "workDpsMpmath": 115,
+    "outputDps": 85
+  },
+  "data": {
+    "symbolicIdentities": {
+      "identities": {
+        "f36_classical_g3_eq_56": "0",
+        "f36_classical_g4_eq_90": "0",
+        "f36_classical_g5_eq_132": "0",
+        "cheb_scaled_law_n9": "0",
+        "cheb_scaled_law_n10": "0",
+        "hx_lo_110_factorization": "0",
+        "hx_hi_700_factorization": "0",
+        "f3_markov_q3_sub_3_form": "0",
+        "f3_markov_positive_exponent_form": "0",
+        "fourfold_bring_g4_integers": "0"
+      },
+      "count": 10,
+      "allZero": true
+    },
+    "dualEngine": {
+      "q0Anchor": "proton",
+      "workDpsFlint": 120,
+      "workDpsMpmath": 115,
+      "outputDps": 85,
+      "genusLadderTable": {
+        "g=1": {
+          "g": 1,
+          "knotPair": "([3]_q, [4]_q)",
+          "classicalLimit": 12,
+          "alphaInvTreeAtQ0": "13.8843512145936381211787",
+          "inAtomicCorridor100to180": false,
+          "n12Euler2gSub2": 0,
+          "f1WeylCOrder": 2,
+          "f2SeesawIndex": 2,
+          "allFourBringLocks": false
+        },
+        "g=2": {
+          "g": 2,
+          "knotPair": "([5]_q, [6]_q)",
+          "classicalLimit": 30,
+          "alphaInvTreeAtQ0": "37.0162660810126938258098",
+          "inAtomicCorridor100to180": false,
+          "n12Euler2gSub2": 2,
+          "f1WeylCOrder": 8,
+          "f2SeesawIndex": 6,
+          "allFourBringLocks": false
+        },
+        "g=3": {
+          "g": 3,
+          "knotPair": "([7]_q, [8]_q)",
+          "classicalLimit": 56,
+          "alphaInvTreeAtQ0": "75.7160175724223279542607",
+          "inAtomicCorridor100to180": false,
+          "n12Euler2gSub2": 4,
+          "f1WeylCOrder": 48,
+          "f2SeesawIndex": 10,
+          "allFourBringLocks": false
+        },
+        "g=4": {
+          "g": 4,
+          "knotPair": "([9]_q, [10]_q)",
+          "classicalLimit": 90,
+          "alphaInvTreeAtQ0": "136.823208853582584308046",
+          "inAtomicCorridor100to180": true,
+          "n12Euler2gSub2": 6,
+          "f1WeylCOrder": 384,
+          "f2SeesawIndex": 14,
+          "allFourBringLocks": true
+        },
+        "g=5": {
+          "g": 5,
+          "knotPair": "([11]_q, [12]_q)",
+          "classicalLimit": 132,
+          "alphaInvTreeAtQ0": "231.137623457186047148049",
+          "inAtomicCorridor100to180": false,
+          "n12Euler2gSub2": 8,
+          "f1WeylCOrder": 3840,
+          "f2SeesawIndex": 18,
+          "allFourBringLocks": false
+        },
+        "g=6": {
+          "g": 6,
+          "knotPair": "([13]_q, [14]_q)",
+          "classicalLimit": 182,
+          "alphaInvTreeAtQ0": "375.327925747873069835121",
+          "inAtomicCorridor100to180": false,
+          "n12Euler2gSub2": 10,
+          "f1WeylCOrder": 46080,
+          "f2SeesawIndex": 22,
+          "allFourBringLocks": false
+        }
+      },
+      "quantities": {
+        "q0": {
+          "flintMid": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "flintRad": "9.45457012265e-122",
+          "mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "relDiff": "1.82918256388e-115"
+        },
+        "f3_markov_neutrino_ratio_Rnu": {
+          "flintMid": "0.1729352481257857020018785036951128211312383279938996048658020545487870073907972180240",
+          "flintRad": "5.70936477344e-121",
+          "mpmath": "0.172935248125785702001878503695112821131238327993899604865802054548787007390797218024",
+          "relDiff": "3.66891924119e-115"
+        },
+        "f36_alphaInvTree_g1": {
+          "flintMid": "13.88435121459363812117869816888140949956961900301076989256556424009667079391206004274",
+          "flintRad": "3.42579621054e-119",
+          "mpmath": "13.88435121459363812117869816888140949956961900301076989256556424009667079391206004274",
+          "relDiff": "5.84932904238e-116"
+        },
+        "f36_alphaInvTree_g2": {
+          "flintMid": "37.01626608101269382580977413709014327128045668783961665436885572533311365560201540226",
+          "flintRad": "3.92307071038e-118",
+          "mpmath": "37.01626608101269382580977413709014327128045668783961665436885572533311365560201540226",
+          "relDiff": "2.19401218417e-116"
+        },
+        "f36_alphaInvTree_g3": {
+          "flintMid": "75.71601757242232795426066006192459395106584548093869833999047342067701099396967561715",
+          "flintRad": "3.39184670826e-117",
+          "mpmath": "75.71601757242232795426066006192459395106584548093869833999047342067701099396967561715",
+          "relDiff": "6.43569020648e-116"
+        },
+        "f36_alphaInvTree_g4": {
+          "flintMid": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "flintRad": "2.70761103277e-116",
+          "mpmath": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+          "relDiff": "4.74855922322e-115"
+        },
+        "f36_alphaInvTree_g5": {
+          "flintMid": "231.1376234571860471480491427537721243772402430746600411526063529875925937539786995695",
+          "flintRad": "2.07293538625e-115",
+          "mpmath": "231.1376234571860471480491427537721243772402430746600411526063529875925937539786995695",
+          "relDiff": "3.37312342648e-115"
+        },
+        "f36_alphaInvTree_g6": {
+          "flintMid": "375.3279257478730698351205663901361890028125567710559045087113219876177119754261979180",
+          "flintRad": "1.55422772883e-114",
+          "mpmath": "375.327925747873069835120566390136189002812556771055904508711321987617711975426197918",
+          "relDiff": "3.63521453679e-115"
+        }
+      },
+      "maxRelDiffFlintVsMpmath": "4.74855922322e-115",
+      "maxFlintRelRad": "4.14098611429e-117",
+      "checks": {
+        "dualEngineAgreeBelow1e110": true,
+        "flintRelRadiusBelow1e112": true,
+        "q0InsideBracket110to112": true,
+        "f36StrictGenusMonotonicity1to6": true,
+        "uniqueBringG4CorridorAndFourfoldLock": true
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates generic-genus F36 and Bring g=4 lock witnesses at canonical proton pin q_at",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

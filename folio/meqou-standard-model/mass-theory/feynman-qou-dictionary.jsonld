@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-feynman-qou-dictionary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:feynman-qou-dictionary",
+  "kind": "remark",
+  "title": "Dictionary: Feynman path integral $\\leftrightarrow$ QOU categorical trace",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-categorical-transfer-matrix",
+    "papers/meqou-standard-model/blocks/thm-feynman-history-vs-spectral-collapse",
+    "papers/meqou-standard-model/blocks/conj-feynman-classical-limit"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace",
+  "cites": [
+    "references/reshetikhin-turaev1990",
+    "references/yekutieli2015",
+    "references/ram2006",
+    "references/okounkov-vershik1996",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "path-integral",
+    "feynman",
+    "dictionary",
+    "categorical-trace"
+  ],
+  "leanRef": "qou:QOU.FeynmanPathIntegrals.FeynmanQOUDictionary",
+  "text": "feynman-qou-dictionary.md",
+  "provenance": "authored"
+}

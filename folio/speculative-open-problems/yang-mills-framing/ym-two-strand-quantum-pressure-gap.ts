@@ -10,9 +10,9 @@ export default proposition({
   proofs: ["prf:ym-two-strand-quantum-pressure-gap"],
   uses: [
     "sec:yang-mills-framing-intro",
-    "quantum-observable-universe:prop:discrete-quantum-pressure",
-    "quantum-observable-universe:thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "quantum-observable-universe:prop:crossing-energy-gap",
+    "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
+    "meqou-annexes:thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "meqou-foundations:prop:crossing-energy-gap",
   ],
   authorNotes: [
     {

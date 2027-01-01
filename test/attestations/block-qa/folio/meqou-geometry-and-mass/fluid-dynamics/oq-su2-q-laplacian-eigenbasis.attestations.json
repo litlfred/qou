@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/oq-su2-q-laplacian-eigenbasis",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/oq-su2-q-laplacian-eigenbasis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b691d52240b3",
+          "ts": "36b1dec3a936",
+          "lean": "283cd88ba07c",
+          "lean_statement": "18d8c5274132"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `q_ns_component_lap` (`lap_mono_zeta_pow`, `cdiag_injective`, `lap_compPoly`, `compPoly_span`), `q_ns_component_lap_quadrants` (`lap_ag_zeta_pow`, `lap_db_zeta_pow`, `lap_dg_zeta_pow`), `q_ns_component_haar_biorth` (`haar_lap_transpose`), `q_ns_peter_weyl_haar_complete` (`lap_peterWeylVec`, `torus_peterWeylVec`, `haarState_peterWeylVec_eq_zero_of_ne_dual`, `haarState_peterWeylVec_dual_ne_zero`, `peterWeylBasis`, `peterWeylBasis_repr_apply`), `q_ns_block_pairing_nondegenerate`, `q_ns_block_self_adjoint` (`lap_block_self_adjoint`, `blockPoly_orthogonal`, `blockPoly_norm_ne_zero`, the last sentence)."
+      },
+      {
+        "field_hash": {
+          "md": "c2edea950f18",
+          "ts": "96450c76a0c8",
+          "lean": "f7524888cafd",
+          "lean_statement": "df35b8391136"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.ComponentLap.peterWeylBasis_repr_apply) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "43f23de7c659",
+          "ts": "04cc1911470a",
+          "lean": "f7524888cafd",
+          "lean_statement": "df35b8391136"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ]
+  }
+}

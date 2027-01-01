@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/conj-categorical-instanton-bpst",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:categorical-instanton-bpst",
+  "kind": "conjecture",
+  "title": "Descent of the classical instanton",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-instanton",
+    "papers/meqou-foundations/blocks/prop-categorical-instanton-exists"
+  ],
+  "cites": [
+    "references/belavin-polyakov-schwartz-tyupkin1975"
+  ],
+  "tags": [
+    "existence",
+    "instanton",
+    "descent"
+  ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalInstantonBPSTClass",
+  "text": "categorical-instanton-bpst.md",
+  "provenance": "authored"
+}

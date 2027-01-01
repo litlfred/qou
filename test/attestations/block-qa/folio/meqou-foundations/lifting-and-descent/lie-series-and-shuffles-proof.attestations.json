@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/lie-series-and-shuffles-proof",
+    "path": "folio/meqou-foundations/lifting-and-descent/lie-series-and-shuffles-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1c011011567e",
+          "ts": "8348b5531430"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b30bbc63801af8dcae7f9634721dddbf705458dc",
+        "notes": "Statement, narrative proof and Lean compared clause by clause: same hypotheses (commutative ring, no additive torsion), same conclusions, same argument."
+      },
+      {
+        "field_hash": {
+          "md": "629dc6e17992",
+          "ts": "8348b5531430"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b30bbc63801af8dcae7f9634721dddbf705458dc",
+        "notes": "Statement, narrative proof and Lean compared clause by clause: same hypotheses, same conclusions, same argument."
+      }
+    ]
+  }
+}

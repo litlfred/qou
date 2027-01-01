@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/sm-many-body-terms",
+    "path": "folio/meqou-annexes/appendix-standard-model/sm-many-body-terms"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ff4980b6bf29",
+          "ts": "c0f39faf9d9f",
+          "lean": "3345329fd27a",
+          "lean_statement": "9bde5bbf83ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e2b737ada97e75857625ce735736923fa9d67da2",
+        "evidence": "Checked by the authoring session on 2026-12-29 (not an independent reviewer): each numbered item matches a conjunct of the bundled Lean theorem, hypotheses included; the finite sums were redone by hand; Lean compiled with v4.35.0, axioms propext, Classical.choice, Quot.sound only."
+      },
+      {
+        "field_hash": {
+          "md": "fa82954ffc2a",
+          "ts": "c0f39faf9d9f",
+          "lean": "c2839b79fa85",
+          "lean_statement": "801827454bf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0beb42e0a57b991a8330268475acfbe3bb53bcfa",
+        "evidence": "Independent read-only reviewer (separate subagent, 2026-12-29) agreed with every numbered item and the narrative proof against the Lean at 0c24611e6, and disagreed with the comments around them. The authoring session then corrected those comments and gave each sector its own apartness in statement and Lean; the reviewer has not re-read the corrected text."
+      },
+      {
+        "field_hash": {
+          "md": "f7ea8fc7b4d4",
+          "ts": "c0f39faf9d9f",
+          "lean": "c2839b79fa85",
+          "lean_statement": "801827454bf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave2-20261229",
+          "version": "v1"
+        },
+        "reviewed_tree": "312bb416055ea7e63f93f771ae4f017ab35647bc",
+        "evidence": "Cold 3-round-trip independent review against QOU.StandardModel.TermAddresses.terms_of_many_bodies (QOU/StandardModel/TermAddresses.lean:210-221). Both numbered items match the conjuncts of terms_of_many_bodies: (1) sector_terms proves, for Fintype sector index sigma, hereditary apartness relations hH, and separable AddCommGroup-valued observables hO, that sum_s O_s(X) equals the sum over s and connected S subseteq X of cellTerm (O_s) S, that cellTerm (O_s) S = 0 when S is not connected for s, and that any family psi_s reproducing O_s on all subsets equals cellTerm (O_s); (2) charge_square proves, over any CommRing R, that O(X) = (sum_{i in X} y_i)^2 has pair cell term 2*y_i*y_j for i != j and cellTerm O S = 0 for #S > 2. Narrative proof matches sum_connected_cellTerm, cellTerm_eq_zero_of_not_connected, cellTerm_unique, and pairSum_cellTerm / pairSum_two / pairSum_no_higher; 0 sorry."
+      }
+    ]
+  }
+}

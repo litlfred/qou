@@ -1,0 +1,1 @@
+Standard cyclotomic $\zeta_5$ bookkeeping introduces complex phase ambiguities. Replacing it with a real orbit $Q$ keeps the reduced invariants inside the maximal real subfield on Bring's curve, where the joint group $G = \mathrm{Gal} \times \langle \iota \rangle$ acts on $Q$.

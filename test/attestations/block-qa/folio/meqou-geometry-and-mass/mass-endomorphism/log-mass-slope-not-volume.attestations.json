@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/log-mass-slope-not-volume",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/log-mass-slope-not-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e433e39f2d2f",
+          "ts": "26acc6569556"
+        },
+        "result": "pass",
+        "evidence": "Checked against volume_eq_zero and massClass_one_ne_zero. The Lean takes a commutative ring R with q*qi = 1 and inverse wi of 1 + q^2, a ring hom ev to a commutative ring without zero divisors of characteristic zero with ev q = 1, and arbitrary d, h', V, k with -d*hbar^2 = V*m + k*hbar*h'*m; it concludes ev V = 0. The Lean massClass carries one more factor [2] per component than the mass in def:mass-identity; multiplying the equation by that factor gives the Lean hypothesis with d scaled, so the narrative statement follows. The narrative proof follows the Lean: evaluation at q = 1, reduction of Z[1/2] modulo 3 in massAtOne_ne_zero, isUnit_massClass from the one-dimensional representation at q^2 + q + 1 = 0. The remark on Kashaev's invariant is classical and not part of the proposition. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T18:00:48.000Z",
+        "reviewed_sha": "3a69a955f60eb24cc895f0336de09c6d6abf7a43",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "e433e39f2d2f",
+          "ts": "26acc6569556"
+        },
+        "result": "pass",
+        "evidence": "Checked against volume_eq_zero and massClass_one_ne_zero. The Lean takes a commutative ring R with q*qi = 1 and inverse wi of 1 + q^2, a ring hom ev to a commutative ring without zero divisors of characteristic zero with ev q = 1, and arbitrary d, h', V, k with -d*hbar^2 = V*m + k*hbar*h'*m; it concludes ev V = 0. The Lean massClass carries one more factor [2] per component than the mass in def:mass-identity; multiplying the equation by that factor gives the Lean hypothesis with d scaled, so the narrative statement follows. The narrative proof follows the Lean: evaluation at q = 1, reduction of Z[1/2] modulo 3 in massAtOne_ne_zero, isUnit_massClass from the one-dimensional representation at q^2 + q + 1 = 0. The remark on Kashaev's invariant is classical and not part of the proposition. No sorry; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-27T18:00:48.000Z",
+        "reviewed_sha": "3a69a955f60eb24cc895f0336de09c6d6abf7a43",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

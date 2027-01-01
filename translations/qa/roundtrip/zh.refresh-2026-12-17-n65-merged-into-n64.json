@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-17 (N65 merged into N64 with a mass-term clause, owner card 2026-12-17, intro-named-choices.md, 3 segments; for S01 and S02 only the added or changed part was back-translated). Agent translation back-translated blind by a fresh subagent of session_01EucfRqm6G9mfzrAwgFGDgH (given only the target-language text, 0 tools used, 0 repo files read, no English msgid) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 20,
    "segment": "S01",
    "locale": "zh",
@@ -27,7 +27,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 61,
    "segment": "S02",
    "locale": "zh",
@@ -49,7 +49,7 @@
    "uncertainties": []
   },
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+   "block": "folio/meqou-foundations/introduction/intro-named-choices.md",
    "line": 70,
    "segment": "S03",
    "locale": "zh",

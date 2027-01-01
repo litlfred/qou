@@ -1,4 +1,4 @@
-This section uses the chapters [*Lifting and Descent*](#quantum-observable-universe:chap:torsion) and [*Bring's Surface*](#quantum-observable-universe:chap:brings-surface) of the monograph \cite{leitner2026}.
+This section uses the chapters [*Lifting and Descent*](#meqou-foundations:chap:torsion) and [*Bring's Surface*](#meqou-geometry-and-mass:chap:brings-surface) of the monograph \cite{leitner2026}.
 
 Having identified the unit particle as a cohomological defect, these defects are counted across the spectral fiber. The maximal ideals of $\mathcal{O}_q(\mathcal{B})$ act as the primes of the quantum geometry. Counting them with appropriate weights yields $q$-analogs of classical arithmetic functions. Defect-counting on the geometric side is dual to spectral decomposition on the algebraic side.
 

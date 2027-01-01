@@ -31,7 +31,7 @@
             {
               "action": "no-action",
               "rationale": "Citation is manifest-only (cites[] membership, no claim site) and the document cannot be verified. Flagging the thinness is the useful output; no content edit is warranted without the PDF.",
-              "target": "folio/quantum-observable-universe/quantum-observable-universes/cfs-comparison-summary.md"
+              "target": "folio/meqou-foundations/quantum-observable-universes/cfs-comparison-summary.md"
             }
           ],
           "assessed_by": {

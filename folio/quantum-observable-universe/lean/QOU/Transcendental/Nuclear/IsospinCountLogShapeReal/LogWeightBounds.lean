@@ -22,11 +22,16 @@ theorem log_weight_bounds (M s : ℕ) (hs : s ≤ M) (hM : 0 < M) :
     -((s : ℝ) ^ 2 / (M - s + 1)) ≤
         Real.log ((2 * M).choose (M - s)) - Real.log ((2 * M).choose M) ∧
       Real.log ((2 * M).choose (M - s)) - Real.log ((2 * M).choose M) ≤
-        -((s : ℝ) ^ 2 / (M + s)) :=
-  log_like_weight_bounds Real.log
+        -((s : ℝ) ^ 2 / (M + s)) := by
+  have h := log_like_weight_bounds (K := ℝ)
+    (fun n hn => isUnit_iff_ne_zero.mpr (Nat.cast_ne_zero.mpr hn.ne'))
+    Real.log
     (fun _ _ ha hb => Real.log_mul ha.ne' hb.ne')
-    (fun _ hr => ⟨Real.one_sub_inv_le_log_of_pos hr, Real.log_le_sub_one_of_pos hr⟩)
+    (fun _ hr _ => by
+      simpa only [Ring.inverse_eq_inv'] using
+        ⟨Real.one_sub_inv_le_log_of_pos hr, Real.log_le_sub_one_of_pos hr⟩)
     M s hs hM
+  simpa only [Ring.inverse_eq_inv', ← div_eq_mul_inv] using h
 
 /-- **Named hypothesis: a count-to-energy map.** A flavour binding contribution
 `E_F(s) = κ_F·(ln C(2M, M−s) − ln C(2M, M))` with `κ_F ≥ 0`. No instance exists in the corpus. -/

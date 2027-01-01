@@ -6,6 +6,8 @@ Follows `2026-12-29-fine-structure-dressed-bound.md`. There the bound for spin 1
 
 This is the same `D_t` as before (each loop damped by its own photon), written without loops.
 
+**Where the Lean is.** General lemmas: `MathlibContrib` in litlfred/mathlib4 (`Algebra.BigOperators.SeriesRatioError`, `Analysis.SpecialFunctions.ExpSumError`, `Analysis.SpecialFunctions.CosAverageBounds`, `Analysis.Convex.ReferenceJensen`). Statements about the response: `QOU.StandardModel.UniformLoopBound`.
+
 ## 1. Constants taken as suprema over fields
 
     G = sup_A ‖Hess V(A)‖,    F_b(A) = b·Hess V(A) b,    s = t G,    ε = s/(2(1-s)).
@@ -30,6 +32,8 @@ This is the same `D_t` as before (each loop damped by its own photon), written w
 2. `<F_b>_μ - <F_b>_γ = E[∇F_b·u] + E ∫₀¹ (1-θ) D²F_b(x+θu)[u,u] dθ`, `E` over `γ`.
 3. First term: `∇F_b` and `u` have mean zero. By the covariance formula for Gaussians it is `t` times an average of `tr( D²F_b(x) Du(x') )`, so at most `t ε` times the trace norm of `D²F_b`, which is at most `B`: with orthonormal eigenvectors `v_i` in the space of fields, `Σ|λ_i| ≤ Σ_pq Q_pq Σ_i |v_ip||v_iq| ≤ Σ_pq Q_pq`.
 4. Second term: by the lemma at most `½ Σ Q_pq E|u_p u_q| ≤ ½ B max_p E u_p²`, and `E u_p² ≤ t ε²` by the Poincaré inequality. ∎
+
+In Lean: the two numerical bounds on `DT` (`inv_sqrt_one_sub_sub_one_le`, `one_sub_inv_sqrt_one_add_le`), the trace-norm bound (`sum_abs_eigen_le`) and the assembly (`small_mass_bound`). Brascamp-Lieb, Caffarelli, Combes-Thomas and the Gaussian covariance formula are not.
 
 `u` itself is long, its length grows with the box; only its derivative is small. The trace norm is what makes the volume drop out.
 

@@ -6,7 +6,7 @@ export default remark({
   interprets: "conj:classical-riemann-hypothesis",
   uses: [
     "conj:classical-riemann-hypothesis",
-    "quantum-observable-universe:thm:hasse-weil-bound",
+    "meqou-foundations:thm:hasse-weil-bound",
     "rem:rh-mertens-convolution-form",
     "rem:rh-cech-patching",
   ],

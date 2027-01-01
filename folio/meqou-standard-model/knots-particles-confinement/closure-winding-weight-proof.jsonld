@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-closure-winding-weight",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closure-winding-weight",
+  "kind": "proof",
+  "title": "Proof of the torus weight of a closed braid",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-closure-winding-weight"
+  ],
+  "text": "closure-winding-weight-proof.md",
+  "provenance": "authored"
+}

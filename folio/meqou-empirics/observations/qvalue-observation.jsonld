@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-qvalue-observation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qvalue-observation",
+  "kind": "remark",
+  "title": "$\\beta^-$ $Q$-values from the binding difference vs experiment",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
+    "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+    "papers/meqou-standard-model/blocks/cor-spectral-decomposition-qvalue",
+    "papers/meqou-empirics/blocks/rem-mass-comparison-table"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-composite-beta-fns-and-3d-benchmark-qbeta",
+  "cites": [
+    "references/ame2020"
+  ],
+  "tags": [
+    "q-value",
+    "beta-decay",
+    "observation",
+    "binding-difference",
+    "ame2020"
+  ],
+  "text": "qvalue-observation.md",
+  "provenance": "authored"
+}

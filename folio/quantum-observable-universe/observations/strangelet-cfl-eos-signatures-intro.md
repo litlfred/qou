@@ -1,5 +1,0 @@
-This section uses [*Knots, Particles, and Confinement*](#chap:knots-particles-confinement) and [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#chap:mass-habiro-plancherel).
-
-Dense quark matter can hold strange quarks that ordinary matter cannot. This section asks where such matter could be seen: in the merger of two neutron stars, and in its interaction with ordinary matter.
-
-[The colour-superconductivity conjecture](#conj:color-superconductivity-borromean) describes the dense phase. Strange matter that decompresses converts back into baryons, so a strangelet core stays trapped inside the star. [The merger remark](#rem:strangelet-merger-signature) says where a signature could still escape. [Double β decay](#rem:strangelet-double-beta), with [its minimal path](#rem:strangelet-double-beta-minimal-path) and [its interpretation](#rem:strangelet-double-beta-interpretation), describes how a strangelet interacts with ordinary matter. That the skein amplitude is close to the EM/strong ratio is recorded as an observation, not derived.

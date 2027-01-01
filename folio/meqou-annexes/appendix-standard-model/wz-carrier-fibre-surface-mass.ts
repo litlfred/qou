@@ -1,0 +1,35 @@
+import { conjecture } from "../../schema/builders";
+
+export default conjecture({
+  label: "conj:wz-carrier-fibre-surface-mass",
+  title:
+    "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$",
+  lean: {
+    ref: "qou:QOU.StandardModel.CarrierFibreSurfaceMassRatio.WZCarrierFibreSurfaceMass",
+  },
+  uses: [
+    "meqou-standard-model:ident:electroweak-higgs-torus-link-triplet",
+    "meqou-standard-model:prop:torus-link-t2n-genus",
+  ],
+  cites: ["atiyah1988", "kassel2008", "turaev1994", "lickorish1997", "degrassi-gambino-giardino2015"],
+  tags: [
+    "appendix",
+    "standard-model",
+    "electroweak",
+    "weinberg-angle",
+    "torus-link",
+    "tqft",
+    "open-problem",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Owner card 2026-12-26 21:11:39Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMR8MNVAxKWFx2Wd4wL9CAZV), option \"Yes, small math PR\": the balancing no-go is recorded. Balancing holds for every framing shift f of the two-strand carrier, so it cannot fix premise 2 (cable framing k+1); the spin-1 reading gives M_Z/M_W = q²D². Lean: `twist_channels_pow`, `symmetriser_eigen`, `wz_mass_ratio_spin_one`. Bean qou-3run." },
+    { kind: "status", date: "2026-12-26", body: "Owner card 2026-12-26 16:37:47Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMTriVTzEKyyBhZf8hK81tAs), option \"Name premise, show both\": premise 2 is stated as the W/Z-only orientation bit (CarrierMirrorWord), one extra full twist under the symmetrising trace, opposite to the leptons' N5/N32 bit; the shared-bit reading (M_Z/M_W = (P2/P1)D², ŝ² = 0.17928) is shown beside 0.2312497. Lean: `mirror_reading_eq_twist`, `wz_mass_ratio_shared_bit`. Tracking bean qou-3run." },
+    { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: CarrierMassOnFibreSurface, StepFromHeckeTrace, MassLinear." },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card 2026-12-18 15:49:59Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMFkdFeDykJdmCo2PLX7YhGb), option \"Promote, record t28 negative\": the sin²θ_W(M_Z) MS-bar row (on-shell M_W/M_Z + full-SM κ̂) is Conditional on this block and on ident:electroweak-higgs-torus-link-triplet. Lean: `QOU/StandardModel/CarrierFibreSurfaceMassRatio.lean` — zero-instance classes `CarrierMassOnFibreSurface`, `StepFromHeckeTrace`, `MassLinear`, bundled as `WZCarrierFibreSurfaceMass`; proved over `[CommRing R]` (`0` `sorry`, no ℝ, no measured value): `wz_mass_ratio`, `wz_mass_ratio_laurent`, `hw_mass_ratio`, `hz_mass_ratio`, `mass_ratio_of_linear`, `fibre_weight_ratio`, `wzCarrierFibreSurfaceMass_consistent`. The sewing lemma that forces the raw Euler weight is in PR #15477 (unmerged) and is cited in prose, not imported. Tracking bean: to file (beans tooling not reachable from this session).",
+    },
+  ],
+});

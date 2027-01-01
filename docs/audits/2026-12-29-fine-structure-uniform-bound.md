@@ -2,6 +2,8 @@
 
 Follows `2026-12-29-fine-structure-error-formula.md`. Owner's go-ahead: 2026-12-29 21:46Z, bound first, then the ceiling.
 
+**Where the Lean is.** General lemmas: `MathlibContrib` in litlfred/mathlib4 (`Algebra.BigOperators.SeriesRatioError`, `Analysis.SpecialFunctions.ExpSumError`, `Analysis.SpecialFunctions.CosAverageBounds`, `Analysis.Convex.ReferenceJensen`). Statements about the response: `QOU.StandardModel.UniformLoopBound`.
+
 ## Setting
 
 An open box of any size in `d` dimensions; one charged strand with weight `exp(-V(A))`, `V(A) = -Σ_J w_J cos(J·A)` up to a constant, `w_J` the loop weights; a Gaussian photon of strength `t = 4πα`. Coordinates are chosen so that the photon has covariance `t·1`. In them the length of a background `b` is its field strength, and `J·b` is the flux through `J`. The response to `b` is `P = b·H_t b`, and `X = b·H_0 b` is its one-loop value. The bare gap is held fixed. `P` is the full connected response, `-∂² log Z`. Every site has the same diagonal entry, also at the boundary, and in three dimensions the spin 1/2 strand has four components, so that `V` contains cosines only.
@@ -24,7 +26,7 @@ A closed walk of length `l` bounds a surface of at most `a(l) = (1 - 1/d) l²/4`
 *Why.* `P = <b·Hess V b> - Var(b·∇V)`. Since `-g ≤ Hess V ≤ g`, the averaged measure is log-concave with convexity between `(1-s)/t` and `(1+s)/t`.
 
 1. *Second moments.* The covariance of `A` is `t - t² H_t`, and it lies between `t/(1+s)` and `t/(1-s)` (one test direction below, Brascamp-Lieb above). So `‖H_t‖ ≤ g/(1-s)`, and `<(J·A)²>` differs from `t|J|²` by at most `t² g |J|²/(1-s)`.
-2. *First term.* `|1 - cos x - x²/2| ≤ x⁴/24` (Lean: `quartic`), and `<(J·A)⁴> ≤ 3 t² |J|⁴/(1-s)²` by Brascamp-Lieb. So the first term is `X - ½ t Σ w_J |J|² (J·b)²` up to `t² ( gβ/(2(1-s)) + δ/(8(1-s)²) )`.
+2. *First term.* `|1 - cos x - x²/2| ≤ x⁴/24` (Lean: `abs_one_sub_cos_sub_sq_le`), and `<(J·A)⁴> ≤ 3 t² |J|⁴/(1-s)²` by Brascamp-Lieb. So the first term is `X - ½ t Σ w_J |J|² (J·b)²` up to `t² ( gβ/(2(1-s)) + δ/(8(1-s)²) )`.
 3. *Variance, from above.* Brascamp-Lieb: `Var f ≤ t/(1-s) <|∇f|²>` with `∇f = Hess V b = H_0 b - N b`, where the averaged loss obeys `<N̄> ≤ ½ t β/(1-s)`. Here `N̄ = Σ|w_J| (1 - cos J·A) J Jᵀ`, and `|N b|² ≤ ‖N̄‖ b·N̄ b ≤ 2g b·N̄ b`, so `<|N b|²>` and the cross term are each at most `t g β/(1-s)`. So `Var ≤ t|H_0 b|² + t² ( g³/(1-s) + 2gβ/(1-s)² )`.
 4. *Variance, from below.* One test direction `h = H_0 b`: `Var f ≥ (h·<∇f>)²/(h·<Hess U> h)`, `U` the full exponent. So `Var ≥ t|h|² - t² ( gβ/(1-s) + g³ )` (Lean: `test_direction`).
 
@@ -69,7 +71,7 @@ This is of no use for a light strand, since `σ(M)` grows like `1/M`. Jensen's i
 
     X(M_obs) - t ( ½β(M_-) + g(M_-)²/(1 - t g(M_-)) )  ≤  P  ≤  X(M_-).
 
-Both sides are stated with the observed gap and do not see the volume. The width is of order `t`. **It says nothing when `M_obs ≤ U(0)`**, that is for `m²_obs` below about `0.465 t`.
+In Lean: the Jensen step for finite sums (`sum_mul_exp_ge`) and this last step (`observed_gap_two_sided`). Both sides are stated with the observed gap and do not see the volume. The width is of order `t`. **It says nothing when `M_obs ≤ U(0)`**, that is for `m²_obs` below about `0.465 t`.
 
 This holds for `d ≥ 4`, where `σ` is finite (`2026-12-29-fine-structure-dressed-bound.md`, section 4). It covers one order only.
 

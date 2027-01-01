@@ -40,8 +40,6 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-import numpy as np
-
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
                       if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])

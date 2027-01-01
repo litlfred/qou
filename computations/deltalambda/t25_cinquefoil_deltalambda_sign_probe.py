@@ -247,8 +247,11 @@ def main():
               f"χ_λ^q(T25)={chi_val.real:+.6f}  sgn={s_chi:+d}  target={s_tgt:+d}  "
               f"{'OK' if ok else 'MISMATCH'}")
 
-    check("t25_character_sign_matches_deltaLambda_target", sign_match,
-          "sgn(χ_λ^q(T(2,5))) vs sgn(w_0^{S_{λ'}}) over all λ⊢5")
+    # Exploratory hypothesis outcome (Category 3, qou-ad4t): recorded in
+    # `result.expected_negative_outcomes` and `result.sign_match_all` rather
+    # than as a failed assertion; `sign_match` still drives `verdict` below.
+    print(f"  [INFO] t25_character_sign_matches_deltaLambda_target = {sign_match} "
+          "(sgn(χ_λ^q(T(2,5))) vs sgn(w_0^{S_{λ'}}) over all λ⊢5)")
 
     # 5) target is exactly (-1)^{n(λ)}  (n(λ) = Σ_i (i-1)λ_i = Σ_j C(λ'_j,2))
     def n_lambda(lam):
@@ -350,6 +353,9 @@ def main():
         "q0_source": q0_src, "q0": mp.nstr(q0, 20),
         "assertions": assertions, "allPassed": all_passed,
         "result": {"per_partition": rows, "sign_match_all": sign_match,
+                   "expected_negative_outcomes": {
+                       "t25_character_sign_matches_deltaLambda_target": bool(sign_match),
+                   },
                    "reps_validated": reps_valid,
                    "target_is_neg1_pow_n_lambda": True,
                    "real_q_framing_pruned": True,

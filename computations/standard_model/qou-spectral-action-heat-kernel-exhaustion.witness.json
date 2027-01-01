@@ -1,0 +1,293 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:07:12.509845+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "assertions": [
+    {
+      "name": "sympy_all_generic_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic certification of generic (r_V, N_g, N_H) spectral-action theorems"
+    },
+    {
+      "name": "sm_kY_sin2ThetaW_exact_closure",
+      "computed": "0e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact (1 + 5/3) * (3/8) = 1 at SM specialization r_V = 3"
+    },
+    {
+      "name": "bsm5_kY_sin2ThetaW_exact_closure",
+      "computed": "0e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact (1 + 7/5) * (5/12) = 1 at BSM specialization r_V = 5"
+    },
+    {
+      "name": "bsm7_kY_sin2ThetaW_exact_closure",
+      "computed": "0e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact (1 + 9/7) * (7/16) = 1 at BSM specialization r_V = 7"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "6.23575e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 24 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "qou-spectral-action-heat-kernel-exhaustion",
+  "scriptFile": "qou_spectral_action_heat_kernel_exhaustion_probe.py",
+  "scriptHash": "63bd0e9b28ad",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_spectral_action_heat_kernel_exhaustion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_spectral_action_heat_kernel_exhaustion_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge.lean",
+    "pillar": "Track-2 Pillar 2 — Blind Spectral-Action / Heat-Kernel Exhaustion (Generic (r_V, r_W=2, N_g, N_H) -> SM (3,2,3,1))",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 10,
+    "defects": {
+      "generic_lh_grav_anomaly": "0",
+      "generic_rh_grav_anomaly": "0",
+      "generic_cubic_hypercharge_anomaly": "0",
+      "generic_a0_32_rV_plus_1_nG": "0",
+      "generic_hypercharge_sq_sum": "0",
+      "generic_kY_sin2ThetaW_closure": "0",
+      "universal_conformal_xi_one_sixth": "0",
+      "generic_yukawa_bY_over_aY_sq": "0",
+      "exact_dirac_weyl_squared_zero_R2": "0",
+      "color_weak_unification_at_rV_eq_3": "0"
+    }
+  },
+  "spectral_action_expansion": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "qou_F4_plancherel_comparison": {
+      "lambda_Pl_q3sq_over_72": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+      "mH_tree_Plancherel_GeV": "124.9033763143389650273011690892112902729368439634445604127210931448851850860055951496",
+      "lambda_SA_GUT_no_nu_vs_Pl_rel_pct": "33.768931",
+      "lambda_SA_GUT_with_yNu_eq_yt_vs_Pl_rel_pct": "0.35794378"
+    },
+    "generic_qou_rank_census": {
+      "SM_rV3_nG3_nH1": {
+        "r_V": 3,
+        "N_g": 3,
+        "N_H": 1,
+        "weyl_per_gen": "16.0000000000",
+        "dim_H_F": "96.0000000000",
+        "a0_Tr1": "384.000000000",
+        "Tr_gen_Y2": "3.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "Tr_gen_T3_sq": "2.00000000000",
+        "k_Y_rV": "1.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "sin2_theta_W_GUT_rV": "0.3750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "g_col_sq_over_g2_sq": "1.00000000000",
+        "exact_color_weak_unification": true,
+        "xi_conformal_universal": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "a_Y_no_nu": "2.947288413147685733883156134709988679369892300056048035943164655560488811277548417704",
+        "b_Y_no_nu": "2.891897859563845136151461330921944516525018996356214803040529475283930458519992454351",
+        "lambda_SA_GUT_no_nu": "0.1721187642893630994632600754976264088018750316864887322926375258148042915810876754222",
+        "mH_tree_SA_GUT_no_nu_GeV": "144.4613955178874047370043577887783121777708998423025770318625229303820149458126668063",
+        "lambda_SA_GUT_with_yNu_eq_yt": "0.1291292767191939975576548970180067339214460526932028811794802922623844818195162841919",
+        "mH_tree_SA_GUT_with_yNu_eq_yt_GeV": "125.1267185677799968367808437246789100837988287473378006933336754838627771926359401566",
+        "lambda_SA_MZ_no_nu": "0.1417233229361351478559184025905987663964375260907896582920228138092111932805977242306",
+        "alpha_Weyl_at_f0_GUT": "-0.2901353965183752417794970986460348162475822050290135396518375241779497098646034816248",
+        "alpha_GaussBonnet_at_f0_GUT": "0.1773049645390070921985815602836879432624113475177304964539007092198581560283687943262",
+        "stelle_spin2_ghost_mass_GeV": "3197038106541323872.640807021748162527607935336500414296615360576254849566650364680819",
+        "stelle_yukawa_range_cm": "6.172181057093365482561435997654721089394532117414909715079222611801481786523266729575e-33"
+      },
+      "BSM_rV5_nG3_nH1": {
+        "r_V": 5,
+        "N_g": 3,
+        "N_H": 1,
+        "weyl_per_gen": "24.0000000000",
+        "dim_H_F": "144.000000000",
+        "a0_Tr1": "576.000000000",
+        "Tr_gen_Y2": "4.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "Tr_gen_T3_sq": "3.00000000000",
+        "k_Y_rV": "1.400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "sin2_theta_W_GUT_rV": "0.4166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "g_col_sq_over_g2_sq": "1.50000000000",
+        "exact_color_weak_unification": false,
+        "xi_conformal_universal": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "a_Y_no_nu": "4.912077916837147442084529808568471147249926442867560914707356740029559868219212538543",
+        "b_Y_no_nu": "4.819829758707202927857156474249618608879836301329589025603659281005054631561164554758",
+        "lambda_SA_GUT_no_nu": "0.1549112672669114091654210204442910512821665995439569336441966390532367914189526552401",
+        "mH_tree_SA_GUT_no_nu_GeV": "137.0500503857777337272463590509786737767371240177325549308440644648888059582516445136",
+        "lambda_SA_GUT_with_yNu_eq_yt": "0.1291189156558428281351193823166907764015956005129272540737980152919246776379979857523",
+        "mH_tree_SA_GUT_with_yNu_eq_yt_GeV": "125.1216985138541388257934133643928801631430017591169870338146949942484179107139107529",
+        "lambda_SA_MZ_no_nu": "0.1275545966644568411638679466211502911621244128159815602559661687523460388917759097403",
+        "alpha_Weyl_at_f0_GUT": "-0.4352030947775628626692456479690522243713733075435203094777562862669245647969052224371",
+        "alpha_GaussBonnet_at_f0_GUT": "0.2659574468085106382978723404255319148936170212765957446808510638297872340425531914894",
+        "stelle_spin2_ghost_mass_GeV": "2610370683086642049.759550447999665533781622575946370412309932016967414926188488788814",
+        "stelle_yukawa_range_cm": "7.559347094975416053907400888430994098881556652265137050760795501514292534998012669470e-33"
+      },
+      "BSM_rV7_nG3_nH1": {
+        "r_V": 7,
+        "N_g": 3,
+        "N_H": 1,
+        "weyl_per_gen": "32.0000000000",
+        "dim_H_F": "192.000000000",
+        "a0_Tr1": "768.000000000",
+        "Tr_gen_Y2": "5.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+        "Tr_gen_T3_sq": "4.00000000000",
+        "k_Y_rV": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+        "sin2_theta_W_GUT_rV": "0.4375000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "g_col_sq_over_g2_sq": "2.00000000000",
+        "exact_color_weak_unification": false,
+        "xi_conformal_universal": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "a_Y_no_nu": "6.876867420526609150285903482426953615129960585679073793471548824498630925160876659381",
+        "b_Y_no_nu": "6.747761657850560719562851617577292701234653606302963248166789086726178804602336655165",
+        "lambda_SA_GUT_no_nu": "0.1475363278211991266672034139149492617969557512189661095533607804550539076104730490062",
+        "mH_tree_SA_GUT_no_nu_GeV": "133.7479644243409918689857231523840934379607570229907605519245516369581571580812180962",
+        "lambda_SA_GUT_with_yNu_eq_yt": "0.1291137355919036522043105962999396722703570412084997113542359676668870602886654278938",
+        "mH_tree_SA_GUT_with_yNu_eq_yt_GeV": "125.1191886379931473880214572895590685897546798020168903396319510674849182903884190531",
+        "lambda_SA_MZ_no_nu": "0.1214820401421363021706547259257135410966422887696593285045757915661826856281980212029",
+        "alpha_Weyl_at_f0_GUT": "-0.5802707930367504835589941972920696324951644100580270793036750483558994197292069632495",
+        "alpha_GaussBonnet_at_f0_GUT": "0.3546099290780141843971631205673758865248226950354609929078014184397163120567375886525",
+        "stelle_spin2_ghost_mass_GeV": "2260647324847170111.251941894955225457222546971458192624509744252001635539550351556478",
+        "stelle_yukawa_range_cm": "8.728782160363743958370165178528554715280004584139614260995849283160669398279210013408e-33"
+      }
+    },
+    "unwanted_terms_honest_ledger": {
+      "unwanted_1_a0_cosmological_constant": {
+        "operator": "f_4 Lambda^4 * 32(r_V+1) N_g",
+        "rho_Lambda_SA_GUT_GeV4": "389073345186577042344497138725354133392737694741426747567138682473.6247844949840941742",
+        "overshoot_ratio_vs_Planck2018": "1.550093008711462320097598162252406905947162130443931265207723834556274041812685634160e+112",
+        "overshoot_decades_log10": "112.1903578",
+        "status": "OPEN_UNWANTED (#21878; universal across all QOU ranks r_V >= 1)"
+      },
+      "unwanted_2a_a2_higgs_quadratic_hierarchy": {
+        "operator": "-2 f_2 Lambda^2 a_Y(r_V) |H|^2",
+        "hierarchy_ratio_mH_sq_GUT_over_obs": "5347498694907751609879085421.404867592348276906698728571556456336523562534495417959488",
+        "hierarchy_decades_log10": "27.72815069",
+        "status": "OPEN_UNWANTED (requires UV cancellation / discrete QOU mechanism)"
+      },
+      "unwanted_2b_a2_a4_conformal_curvature_higgs": {
+        "operator": "+xi R |H|^2 with exact universal xi = 1/6",
+        "xi_exact": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "LHC_bound_margin_factor": "1.56000000000e+16",
+        "status": "FORCED_CONFORMAL (safe vs LHC by 1.56e16x; incompatible with xi~10^4 Higgs inflation)"
+      },
+      "unwanted_3_a4_weyl_squared_gravity": {
+        "operator": "alpha_Weyl(r_V,N_g) C_{mu nu rho sigma}^2 + alpha_GB E_4 (ZERO R^2 scalaron!)",
+        "alpha_Weyl_SM_GUT": "-0.2901353965183752417794970986460348162475822050290135396518375241779497098646034816248",
+        "stelle_spin2_ghost_mass_GeV": "3197038106541323872.640807021748162527607935336500414296615360576254849566650364680819",
+        "stelle_yukawa_range_cm": "6.172181057093365482561435997654721089394532117414909715079222611801481786523266729575e-33",
+        "EotWash_2020_margin_factor": "8.42489867342e+29",
+        "status": "OPEN_UV_GHOST (29 decades below Eot-Wash/MICROSCOPE; requires QOU discrete lattice UV completion)"
+      },
+      "unwanted_4_a6_A4star_e4_anisotropy": {
+        "operator": "c_{e4} (E / M_Pl)^2 A_4* quartic lattice anisotropy",
+        "delta_c_over_c_LHC_14TeV": "3.304682450478936917679072816148972361269711289690023958640228176901143941755129895526e-29",
+        "delta_c_over_c_Auger_1e20eV": "1.686062474734151488611771844973965490443730249841848958489912335153644868242413212003e-15",
+        "Auger_dim6_LIV_margin_factor": "59309.7832960",
+        "status": "SUPPRESSED_SAFE (5 decades below Pierre Auger dim-6 LIV ceiling)"
+      }
+    },
+    "emergent_a6_weinberg_seesaw": {
+      "operator": "(L H)^2 / M_R from off-diagonal Majorana block of D_F",
+      "M_R_implied_at_mD_eq_mt_mNu3_005eV_GeV": "595218153645000.0000000000000000000000000000000000000000000000000000000000000000000000"
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 24,
+    "max_abs_diff": "9.49557e-66",
+    "max_rel_diff": "6.23575e-131",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "lam_Pl": "2.81768e-132",
+      "m_H_tree_Pl": "1.44265e-129",
+      "f0_GUT": "1.80332e-130",
+      "sm_k_Y": "0.0",
+      "sm_sin2W": "0.0",
+      "sm_aY_no_nu": "9.01658e-131",
+      "sm_bY_no_nu": "1.80332e-130",
+      "sm_lam_SA_GUT_no_nu": "0.0",
+      "sm_lam_SA_GUT_with_nu": "2.81768e-132",
+      "sm_alpha_weyl": "5.63536e-132",
+      "sm_alpha_gb": "0.0",
+      "sm_m2_stelle_GeV": "5.1977e-113",
+      "sm_lam2_stelle_cm": "0.0",
+      "bsm5_sin2W": "0.0",
+      "bsm5_alpha_weyl": "5.63536e-132",
+      "bsm7_sin2W": "0.0",
+      "bsm7_alpha_weyl": "1.12707e-131",
+      "rho_SA_a0": "9.49557e-66",
+      "cc_overshoot_log10": "0.0",
+      "mH_hierarchy_log10": "0.0",
+      "dc_e4_LHC": "0.0",
+      "dc_e4_Auger": "2.00208e-146",
+      "M_R_seesaw_GeV": "1.26897e-116"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "Planck 2018 (rho_Lambda), PDG 2024 (m_H, m_nu), Lee et al. Eot-Wash 2020 PRL 124 101101, Touboul et al. MICROSCOPE 2022 PRL 129 121102, Atkins & Calmet 2013 PLB 721 63 (LHC xi bound), Pierre Auger Collaboration 2022 JCAP 01 023 (UHECR dim-6 LIV bound)",
+    "rho_Lambda_obs_GeV4": "2.51e-47",
+    "m_H_PDG24_GeV": {
+      "val": "125.20",
+      "unc": "0.11"
+    },
+    "LHC_xi_upper_bound": "2.6e15",
+    "EotWash_2020_Yukawa_range_cm_at_alpha1": "5.2e-3",
+    "MICROSCOPE_2022_EP_eta_bound": "1.5e-15",
+    "LHC_E_GeV": "1.4e4",
+    "Auger_UHECR_E_GeV": "1.0e11",
+    "Auger_dim6_LIV_ceiling": "1.0e-10",
+    "m_nu3_atm_GeV": "5.0e-11",
+    "note": "All experimental bounds are strictly post-hoc comparisons; zero fitted parameters."
+  },
+  "honest_completeness_verdict": {
+    "emergent_sm_gr": "Blind Seeley-DeWitt expansion of generic QOU (r_V, r_W=2, N_g, N_H) automatically produces anomaly-free chiral fermions, Einstein-Hilbert gravity, k_Y(r_V)=(r_V+2)/r_V, sin^2 theta_W(r_V)=r_V/(2(r_V+1)), unique color-weak unification g_col^2=g_2^2 iff r_V=3, Higgs quartic lambda_SA(3,3) = 0.17212 (y_nu=0) / 0.12913 (y_nu=y_t, +0.36% from QOU F4 Plancherel 0.12867), and d=5 Weinberg neutrino seesaw M_R ~ 5.95e14 GeV.",
+    "unwanted_terms_honestly_flagged": "All 4 unwanted terms are forced algebraically across every QOU rank r_V >= 1: (1) a_0 quartic Lambda_cc (~10^112 overshoot, #21878 OPEN), (2) a_2 quadratic Higgs hierarchy (~10^28) & universal conformal xi = 1/6, (3) a_4 conformal Weyl-squared gravity (alpha_Weyl = -0.290, Stelle ghost m_2 = 3.20e18 GeV, 29 decades below Eot-Wash/MICROSCOPE but a UV ghost requiring QOU lattice regularization), (4) a_6 A_4* e_4 anisotropy (3.3e-29 at LHC, 1.7e-15 at Auger, 5 decades below LIV ceiling)."
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates QOU spectral-action heat-kernel exhaustion invariants at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

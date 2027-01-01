@@ -58,7 +58,7 @@ set_option linter.unusedSectionVars false
 
 open Finset
 
-variable {𝕜 : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {ι : Type*}
+variable {𝕜 : Type*} [CommRing 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] {ι : Type*}
   {s : Finset ι} {K L : ι → ι → 𝕜}
 
 omit [IsStrictOrderedRing 𝕜] in
@@ -484,66 +484,261 @@ theorem torus_mono (u v : Rˣ) (a : ℤ) (b c : ℕ) :
 
 end HaarValues
 
-/-! ## Haar values over a field -/
+/-! ## Haar values over a commutative ring with units -/
 
-section FieldValues
+section RingValues
 
-open HaarKernel
+open Finset
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
-theorem haarMoment_eq_lamQ (hq2 : (q : K) ^ 2 ≠ 1) (k : ℕ) :
-    haarMoment q k = lamQ (q : K) k := by
+/-- `1 - q^n` is a unit whenever `q^n - 1` is a unit. -/
+theorem isUnit_one_sub_pow (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (n : ℕ) (hn : 0 < n) : IsUnit (1 - (q : K) ^ n) := by
+  have h : 1 - (q : K) ^ n = -((q : K) ^ n - 1) := by ring
+  rw [h]
+  exact (hq n hn).neg
+
+/-- `(q⁻¹)^n - 1` is a unit whenever `q^n - 1` is a unit. -/
+theorem isUnit_inv_pow_sub_one (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (n : ℕ) (hn : 0 < n) : IsUnit (((q⁻¹ : Kˣ) : K) ^ n - 1) := by
+  have hmul : ((q⁻¹ : Kˣ) : K) ^ n * (q : K) ^ n = 1 := by
+    rw [← mul_pow, Units.inv_mul, one_pow]
+  have heq : ((q⁻¹ : Kˣ) : K) ^ n - 1 = -(((q⁻¹ : Kˣ) : K) ^ n) * ((q : K) ^ n - 1) := by
+    linear_combination hmul
+  rw [heq]
+  have hu : IsUnit (((q⁻¹ : Kˣ) : K) ^ n) := by
+    rw [← Units.val_pow_eq_pow_val]
+    exact (q⁻¹ ^ n).isUnit
+  exact hu.neg.mul (hq n hn)
+
+/-- `1 - q^z` is a unit for every nonzero `z : ℤ` whenever `q^n - 1` (`n > 0`) is a unit. -/
+theorem isUnit_one_sub_zpow (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    {z : ℤ} (hz : z ≠ 0) : IsUnit (1 - ((q ^ z : Kˣ) : K)) := by
+  cases z with
+  | ofNat n =>
+    have hn : 0 < n := Nat.pos_of_ne_zero fun h => hz (by simp [h])
+    rw [Int.ofNat_eq_coe, zpow_natCast, Units.val_pow_eq_pow_val]
+    exact isUnit_one_sub_pow q hq n hn
+  | negSucc n =>
+    have he : Int.negSucc n = -((n + 1 : ℕ) : ℤ) := by rw [Int.negSucc_eq]; push_cast; ring
+    rw [he, zpow_neg, zpow_natCast, ← inv_pow, Units.val_pow_eq_pow_val]
+    exact isUnit_one_sub_pow q⁻¹ (isUnit_inv_pow_sub_one q hq) (n + 1) (Nat.succ_pos n)
+
+/-- Every `[k+1]_{q²}` is a unit when `q^n - 1` (`n > 0`) is a unit. -/
+theorem qSqNum_isUnit_of_pow_sub_one (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (k : ℕ) :
+    IsUnit (qSqNum q k) := by
   have hg : qSqNum q k * (1 - (q : K) ^ 2) = 1 - (q : K) ^ (2 * (k + 1)) := by
     have := geom_sum_mul ((q : K) ^ 2) (k + 1)
     simp only [← pow_mul] at this
     rw [qSqNum]
     linear_combination -this
-  have h1 : (1 : K) - (q : K) ^ 2 ≠ 0 := sub_ne_zero.2 (Ne.symm hq2)
-  rw [haarMoment_eq_div, lamQ, ← hg, mul_comm (qSqNum q k), mul_div_mul_left _ _ h1]
+  exact isUnit_of_mul_isUnit_left (hg.symm ▸ isUnit_one_sub_pow q hq (2 * (k + 1)) (by omega))
+
+/-- `∏_{s < d} (1 - q^(2(s+1)))` over any `[CommRing K]`. -/
+def pochQR (x : K) (d : ℕ) : K := ∏ s ∈ range d, (1 - x ^ (2 * (s + 1)))
+
+/-- `∏_{m < A} (1 - q^(2(k+1+m)))` over any `[CommRing K]`. -/
+def denQR (x : K) (A k : ℕ) : K := ∏ m ∈ range A, (1 - x ^ (2 * (k + 1 + m)))
+
+/-- Haar moments `(1 - q²) (-q)^k · Ring.inverse (1 - q^(2(k+1)))` over `[CommRing K]`. -/
+noncomputable def lamQR (x : K) (k : ℕ) : K :=
+  (1 - x ^ 2) * (-x) ^ k * Ring.inverse (1 - x ^ (2 * (k + 1)))
+
+/-- Ring-level moments twisted by `α^d δ^d`. -/
+noncomputable def GVR (x : K) : ℕ → ℕ → K
+  | 0, k => lamQR x k
+  | d + 1, k => GVR x d k + x ^ (2 * d + 1) * GVR x d (k + 1)
+
+/-- Ring-level moments twisted by `δ^a α^a`. -/
+noncomputable def GWR (q : Kˣ) : ℕ → ℕ → K
+  | 0, k => lamQR (q : K) k
+  | a + 1, k => GWR q a k + ((q⁻¹ : Kˣ) : K) ^ (2 * a + 1) * GWR q a (k + 1)
+
+theorem denQR_succ {x : K} (A k : ℕ) :
+    denQR x (A + 1) k = denQR x A k * (1 - x ^ (2 * (k + 1 + A))) := prod_range_succ _ _
+
+theorem denQR_succ' {x : K} (A k : ℕ) :
+    denQR x (A + 1) k = denQR x A (k + 1) * (1 - x ^ (2 * (k + 1))) := by
+  rw [denQR, prod_range_succ', denQR]
+  congr 1
+  refine prod_congr rfl fun m _ => ?_
+  ring_nf
+
+theorem pochQR_succ {x : K} (d : ℕ) :
+    pochQR x (d + 1) = pochQR x d * (1 - x ^ (2 * (d + 1))) := prod_range_succ _ _
+
+theorem denQR_isUnit (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (A k : ℕ) :
+    IsUnit (denQR (q : K) A k) :=
+  Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one fun _ _ =>
+    isUnit_one_sub_pow q hq _ (by omega)
+
+theorem haarMoment_eq_lamQR (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (k : ℕ) :
+    haarMoment q k = lamQR (q : K) k := by
+  have hg : qSqNum q k * (1 - (q : K) ^ 2) = 1 - (q : K) ^ (2 * (k + 1)) := by
+    have := geom_sum_mul ((q : K) ^ 2) (k + 1)
+    simp only [← pow_mul] at this
+    rw [qSqNum]
+    linear_combination -this
+  have huSq : IsUnit (qSqNum q k) := qSqNum_isUnit_of_pow_sub_one q hq k
+  have huDen : IsUnit (1 - (q : K) ^ (2 * (k + 1))) := isUnit_one_sub_pow q hq _ (by omega)
+  have hinv : Ring.inverse (qSqNum q k) =
+      (1 - (q : K) ^ 2) * Ring.inverse (1 - (q : K) ^ (2 * (k + 1))) := by
+    apply huSq.mul_left_cancel
+    rw [Ring.mul_inverse_cancel _ huSq, ← mul_assoc, hg, Ring.mul_inverse_cancel _ huDen]
+  rw [haarMoment, hinv, lamQR]
+  ring
+
+theorem GVR_closed (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (d k : ℕ) :
+    GVR (q : K) d k =
+      (1 - (q : K) ^ 2) * pochQR (q : K) d * (-(q : K)) ^ k *
+        Ring.inverse (denQR (q : K) (d + 1) k) := by
+  induction d generalizing k with
+  | zero =>
+    simp [GVR, lamQR, pochQR, denQR]
+  | succ d ih =>
+    rw [GVR, ih, ih, pochQR_succ]
+    apply (denQR_isUnit q hq (d + 2) k).mul_left_cancel
+    have hd1 : IsUnit (denQR (q : K) (d + 1) k) := denQR_isUnit q hq (d + 1) k
+    have hd2 : IsUnit (denQR (q : K) (d + 1) (k + 1)) := denQR_isUnit q hq (d + 1) (k + 1)
+    have hd3 : IsUnit (denQR (q : K) (d + 2) k) := denQR_isUnit q hq (d + 2) k
+    have e1 : denQR (q : K) (d + 2) k =
+        denQR (q : K) (d + 1) k * (1 - (q : K) ^ (2 * (k + 1 + (d + 1)))) :=
+      denQR_succ (d + 1) k
+    have e2 : denQR (q : K) (d + 2) k =
+        denQR (q : K) (d + 1) (k + 1) * (1 - (q : K) ^ (2 * (k + 1))) :=
+      denQR_succ' (d + 1) k
+    have hL1 : denQR (q : K) (d + 2) k * Ring.inverse (denQR (q : K) (d + 1) k) =
+        1 - (q : K) ^ (2 * (k + 1 + (d + 1))) := by
+      rw [e1, mul_comm (denQR (q : K) (d + 1) k), mul_assoc,
+        Ring.mul_inverse_cancel _ hd1, mul_one]
+    have hL2 : denQR (q : K) (d + 2) k * Ring.inverse (denQR (q : K) (d + 1) (k + 1)) =
+        1 - (q : K) ^ (2 * (k + 1)) := by
+      rw [e2, mul_comm (denQR (q : K) (d + 1) (k + 1)), mul_assoc,
+        Ring.mul_inverse_cancel _ hd2, mul_one]
+    have hR : denQR (q : K) (d + 2) k * Ring.inverse (denQR (q : K) (d + 2) k) = 1 :=
+      Ring.mul_inverse_cancel _ hd3
+    rw [mul_add]
+    have t1 : denQR (q : K) (d + 2) k *
+        ((1 - (q : K) ^ 2) * pochQR (q : K) d * (-(q : K)) ^ k *
+          Ring.inverse (denQR (q : K) (d + 1) k)) =
+        (1 - (q : K) ^ 2) * pochQR (q : K) d * (-(q : K)) ^ k *
+          (denQR (q : K) (d + 2) k * Ring.inverse (denQR (q : K) (d + 1) k)) := by ring
+    have t2 : denQR (q : K) (d + 2) k *
+        ((q : K) ^ (2 * d + 1) *
+          ((1 - (q : K) ^ 2) * pochQR (q : K) d * (-(q : K)) ^ (k + 1) *
+            Ring.inverse (denQR (q : K) (d + 1) (k + 1)))) =
+        (q : K) ^ (2 * d + 1) * (1 - (q : K) ^ 2) * pochQR (q : K) d * (-(q : K)) ^ (k + 1) *
+          (denQR (q : K) (d + 2) k * Ring.inverse (denQR (q : K) (d + 1) (k + 1))) := by ring
+    have t3 : denQR (q : K) (d + 2) k *
+        ((1 - (q : K) ^ 2) * (pochQR (q : K) d * (1 - (q : K) ^ (2 * (d + 1)))) *
+          (-(q : K)) ^ k * Ring.inverse (denQR (q : K) (d + 2) k)) =
+        (1 - (q : K) ^ 2) * (pochQR (q : K) d * (1 - (q : K) ^ (2 * (d + 1)))) * (-(q : K)) ^ k *
+          (denQR (q : K) (d + 2) k * Ring.inverse (denQR (q : K) (d + 2) k)) := by ring
+    rw [t1, t2, t3, hL1, hL2, hR]
+    ring
+
+theorem GWR_closed (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (a k : ℕ) :
+    GWR q a k =
+      (1 - (q : K) ^ 2) * (q : K) ^ (2 * a) * pochQR (q : K) a * (-(q : K)) ^ k *
+        (q : K) ^ (2 * a * k) * Ring.inverse (denQR (q : K) (a + 1) k) := by
+  induction a generalizing k with
+  | zero =>
+    simp [GWR, lamQR, pochQR, denQR]
+  | succ a ih =>
+    rw [GWR, ih, ih, pochQR_succ]
+    have hqpow : IsUnit ((q : K) ^ (2 * a + 1)) := by
+      rw [← Units.val_pow_eq_pow_val]
+      exact (q ^ (2 * a + 1)).isUnit
+    apply ((denQR_isUnit q hq (a + 2) k).mul hqpow).mul_left_cancel
+    have hd1 : IsUnit (denQR (q : K) (a + 1) k) := denQR_isUnit q hq (a + 1) k
+    have hd2 : IsUnit (denQR (q : K) (a + 1) (k + 1)) := denQR_isUnit q hq (a + 1) (k + 1)
+    have hd3 : IsUnit (denQR (q : K) (a + 2) k) := denQR_isUnit q hq (a + 2) k
+    have e1 : denQR (q : K) (a + 2) k =
+        denQR (q : K) (a + 1) k * (1 - (q : K) ^ (2 * (k + 1 + (a + 1)))) :=
+      denQR_succ (a + 1) k
+    have e2 : denQR (q : K) (a + 2) k =
+        denQR (q : K) (a + 1) (k + 1) * (1 - (q : K) ^ (2 * (k + 1))) :=
+      denQR_succ' (a + 1) k
+    have hL1 : denQR (q : K) (a + 2) k * Ring.inverse (denQR (q : K) (a + 1) k) =
+        1 - (q : K) ^ (2 * (k + 1 + (a + 1))) := by
+      rw [e1, mul_comm (denQR (q : K) (a + 1) k), mul_assoc,
+        Ring.mul_inverse_cancel _ hd1, mul_one]
+    have hL2 : denQR (q : K) (a + 2) k * Ring.inverse (denQR (q : K) (a + 1) (k + 1)) =
+        1 - (q : K) ^ (2 * (k + 1)) := by
+      rw [e2, mul_comm (denQR (q : K) (a + 1) (k + 1)), mul_assoc,
+        Ring.mul_inverse_cancel _ hd2, mul_one]
+    have hR : denQR (q : K) (a + 2) k * Ring.inverse (denQR (q : K) (a + 2) k) = 1 :=
+      Ring.mul_inverse_cancel _ hd3
+    have hqq : (q : K) ^ (2 * a + 1) * ((q⁻¹ : Kˣ) : K) ^ (2 * a + 1) = 1 := by
+      rw [← mul_pow, Units.mul_inv, one_pow]
+    rw [mul_add]
+    have t1 : denQR (q : K) (a + 2) k * (q : K) ^ (2 * a + 1) *
+        ((1 - (q : K) ^ 2) * (q : K) ^ (2 * a) * pochQR (q : K) a * (-(q : K)) ^ k *
+          (q : K) ^ (2 * a * k) * Ring.inverse (denQR (q : K) (a + 1) k)) =
+        (q : K) ^ (2 * a + 1) * (1 - (q : K) ^ 2) * (q : K) ^ (2 * a) * pochQR (q : K) a *
+          (-(q : K)) ^ k * (q : K) ^ (2 * a * k) *
+          (denQR (q : K) (a + 2) k * Ring.inverse (denQR (q : K) (a + 1) k)) := by ring
+    have t2 : denQR (q : K) (a + 2) k * (q : K) ^ (2 * a + 1) *
+        (((q⁻¹ : Kˣ) : K) ^ (2 * a + 1) *
+          ((1 - (q : K) ^ 2) * (q : K) ^ (2 * a) * pochQR (q : K) a * (-(q : K)) ^ (k + 1) *
+            (q : K) ^ (2 * a * (k + 1)) * Ring.inverse (denQR (q : K) (a + 1) (k + 1)))) =
+        ((q : K) ^ (2 * a + 1) * ((q⁻¹ : Kˣ) : K) ^ (2 * a + 1)) *
+          (1 - (q : K) ^ 2) * (q : K) ^ (2 * a) * pochQR (q : K) a * (-(q : K)) ^ (k + 1) *
+          (q : K) ^ (2 * a * (k + 1)) *
+          (denQR (q : K) (a + 2) k * Ring.inverse (denQR (q : K) (a + 1) (k + 1))) := by ring
+    have t3 : denQR (q : K) (a + 2) k * (q : K) ^ (2 * a + 1) *
+        ((1 - (q : K) ^ 2) * (q : K) ^ (2 * (a + 1)) *
+          (pochQR (q : K) a * (1 - (q : K) ^ (2 * (a + 1)))) * (-(q : K)) ^ k *
+          (q : K) ^ (2 * (a + 1) * k) * Ring.inverse (denQR (q : K) (a + 2) k)) =
+        (q : K) ^ (2 * a + 1) * (1 - (q : K) ^ 2) * (q : K) ^ (2 * (a + 1)) *
+          (pochQR (q : K) a * (1 - (q : K) ^ (2 * (a + 1)))) * (-(q : K)) ^ k *
+          (q : K) ^ (2 * (a + 1) * k) *
+          (denQR (q : K) (a + 2) k * Ring.inverse (denQR (q : K) (a + 2) k)) := by ring
+    rw [t1, t2, t3, hL1, hL2, hR, hqq]
+    ring
 
 theorem haarState_zeta_pow {R : Type*} [CommRing R] (q : Rˣ) (k : ℕ) : haarState q (zeta q ^ k) = haarMoment q k :=
   zeroWeight_zeta_pow q _ k
 
-theorem haarState_normSq_nat (hq2 : (q : K) ^ 2 ≠ 1) (n k : ℕ) :
-    haarState q (normSq q (n : ℤ) * zeta q ^ k) = GW (q : K) n k := by
+theorem haarState_normSq_nat (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (n k : ℕ) :
+    haarState q (normSq q (n : ℤ) * zeta q ^ k) = GWR q n k := by
   induction n generalizing k with
   | zero =>
     rw [normSq_nat]; simp only [pow_zero, one_mul]
-    rw [haarState_zeta_pow, haarMoment_eq_lamQ q hq2]; rfl
+    rw [haarState_zeta_pow, haarMoment_eq_lamQR q hq]; rfl
   | succ n ih =>
     have key : normSq q ((n + 1 : ℕ) : ℤ) * zeta q ^ k = normSq q (n : ℤ) * zeta q ^ k +
         ((q⁻¹ : Kˣ) : K) ^ (2 * n + 1) • (normSq q (n : ℤ) * zeta q ^ (k + 1)) := by
       rw [normSq_nat, normSq_nat, pow_succ (δ q), mul_assoc (δ q ^ n), delta_alpha_pow_succ,
         mul_add, mul_smul_comm, add_mul, smul_mul_assoc, pow_succ' (zeta q) k]
       simp only [mul_assoc]
-    rw [key, map_add, map_smul, ih, ih, GW, smul_eq_mul, Units.val_inv_eq_inv_val, inv_pow]
+    rw [key, map_add, map_smul, ih, ih, GWR, smul_eq_mul]
 
-theorem haarState_normSq_neg (hq2 : (q : K) ^ 2 ≠ 1) (n k : ℕ) :
-    haarState q (normSq q (-(n : ℤ)) * zeta q ^ k) = GV (q : K) n k := by
+theorem haarState_normSq_neg (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (n k : ℕ) :
+    haarState q (normSq q (-(n : ℤ)) * zeta q ^ k) = GVR (q : K) n k := by
   induction n generalizing k with
   | zero =>
     rw [normSq_neg]; simp only [pow_zero, one_mul]
-    rw [haarState_zeta_pow, haarMoment_eq_lamQ q hq2]; rfl
+    rw [haarState_zeta_pow, haarMoment_eq_lamQR q hq]; rfl
   | succ n ih =>
     have key : normSq q (-((n + 1 : ℕ) : ℤ)) * zeta q ^ k = normSq q (-(n : ℤ)) * zeta q ^ k +
         (q : K) ^ (2 * n + 1) • (normSq q (-(n : ℤ)) * zeta q ^ (k + 1)) := by
       rw [normSq_neg, normSq_neg, pow_succ (α q), mul_assoc (α q ^ n), alpha_delta_pow_succ,
         mul_add, mul_smul_comm, add_mul, smul_mul_assoc, pow_succ' (zeta q) k]
       simp only [mul_assoc]
-    rw [key, map_add, map_smul, ih, ih, GV, smul_eq_mul]
+    rw [key, map_add, map_smul, ih, ih, GVR, smul_eq_mul]
 
-end FieldValues
+end RingValues
 
 /-! ## Orthogonality of weights and the quadratic-form expansion -/
 
-section Ordered
+section WeightOrthogonality
 
-open HaarKernel PickSOS Finset
+open PickSOS Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `T_{u,v}` scales `m(a,b,c)^* m(a',b',c')` by `u^(a'-a) v^((b'-c')-(b-c))`. -/
 theorem torus_star_mono_mul (u v : Kˣ) (a : ℤ) (b c : ℕ) (a' : ℤ) (b' c' : ℕ) :
     torusScaleAlgHom q u v (compactStar q (mono q a b c) * mono q a' b' c') =
@@ -556,13 +751,10 @@ theorem torus_star_mono_mul (u v : Kˣ) (a : ℤ) (b c : ℕ) (a' : ℤ) (b' c' 
   congr 2
   units_ac'
 
-theorem two_zpow_ne_one {z : ℤ} (hz : z ≠ 0) : ((Units.mk0 (2 : K) two_ne_zero ^ z : Kˣ) : K) ≠ 1 := by
-  rw [Units.val_zpow_eq_zpow_val, Units.val_mk0]
-  intro h
-  exact hz ((zpow_eq_one_iff_right₀ zero_le_two (by norm_num)).1 h)
-
-/-- **Weight orthogonality**: `h(m^* m') = 0` unless the two monomials have the same weight. -/
-theorem haarState_star_mono_mul_ne (a : ℤ) (b c : ℕ) (a' : ℤ) (b' c' : ℕ)
+/-- **Weight orthogonality**: `h(m^* m') = 0` unless the two monomials have the same weight,
+over any `[CommRing K]` where every `q^n - 1` (`n > 0`) is a unit. -/
+theorem haarState_star_mono_mul_ne (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (a : ℤ) (b c : ℕ) (a' : ℤ) (b' c' : ℕ)
     (hne : (a, (b : ℤ) - c) ≠ (a', (b' : ℤ) - c')) :
     haarState q (compactStar q (mono q a b c) * mono q a' b' c') = 0 := by
   set X := compactStar q (mono q a b c) * mono q a' b' c'
@@ -570,30 +762,28 @@ theorem haarState_star_mono_mul_ne (a : ℤ) (b c : ℕ) (a' : ℤ) (b' c' : ℕ
       ((u ^ (a' - a) * v ^ (((b' : ℤ) - c') - ((b : ℤ) - c)) : Kˣ) : K) * haarState q X := by
     intro u v
     rw [← smul_eq_mul, ← map_smul, ← torus_star_mono_mul, haarState_torus]
-  let two : Kˣ := Units.mk0 2 two_ne_zero
   by_cases ha : a = a'
   · subst ha
     have hn : ((b' : ℤ) - c') - ((b : ℤ) - c) ≠ 0 := by
       intro h; apply hne; ext <;> simp; omega
-    have := key 1 two
-    simp only [one_zpow, one_mul] at this
-    have h2 := two_zpow_ne_one (K := K) hn
-    have : (1 - ((two ^ (((b' : ℤ) - c') - ((b : ℤ) - c)) : Kˣ) : K)) * haarState q X = 0 := by
-      rw [sub_mul, one_mul, ← this, sub_self]
-    exact (mul_eq_zero.1 this).resolve_left (sub_ne_zero.2 h2.symm)
+    have hkey := key 1 q
+    simp only [one_zpow, one_mul] at hkey
+    have hu := isUnit_one_sub_zpow q hq hn
+    have hzero : (1 - ((q ^ (((b' : ℤ) - c') - ((b : ℤ) - c)) : Kˣ) : K)) * haarState q X = 0 := by
+      rw [sub_mul, one_mul, ← hkey, sub_self]
+    exact hu.mul_right_eq_zero.1 hzero
   · have hn : a' - a ≠ 0 := sub_ne_zero.2 (Ne.symm ha)
-    have := key two 1
-    simp only [one_zpow, mul_one] at this
-    have h2 := two_zpow_ne_one (K := K) hn
-    have : (1 - ((two ^ (a' - a) : Kˣ) : K)) * haarState q X = 0 := by
-      rw [sub_mul, one_mul, ← this, sub_self]
-    exact (mul_eq_zero.1 this).resolve_left (sub_ne_zero.2 h2.symm)
+    have hkey := key q 1
+    simp only [one_zpow, mul_one] at hkey
+    have hu := isUnit_one_sub_zpow q hq hn
+    have hzero : (1 - ((q ^ (a' - a) : Kˣ) : K)) * haarState q X = 0 := by
+      rw [sub_mul, one_mul, ← hkey, sub_self]
+    exact hu.mul_right_eq_zero.1 hzero
 
 /-- The Gram kernel of the monomials. -/
 noncomputable def gram (I J : MonoIdx) : K :=
   haarState q (compactStar q (mono q I.1 I.2.1 I.2.2) * mono q J.1 J.2.1 J.2.2)
 
-omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `h(μ(v)^* μ(v)) = ∑ v_I v_J h(m_I^* m_J)`. -/
 theorem haarState_star_monoMap (v : MonoMod K) :
     haarState q (compactStar q (monoMap q v) * monoMap q v) =
@@ -603,15 +793,15 @@ theorem haarState_star_monoMap (v : MonoMod K) :
   refine sum_congr rfl fun I _ => sum_congr rfl fun J _ => ?_
   ring
 
-end Ordered
+end WeightOrthogonality
 
 /-! ## The Gram kernel is a weighted sum of squares; positivity for `0 < q < 1` -/
 
 section Positivity
 
-open HaarKernel PickSOS Finset
+open PickSOS Finset
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
 /-- Number of Pick factors of the weight-`a` block. -/
 def blkA : ℤ → ℕ
@@ -620,24 +810,39 @@ def blkA : ℤ → ℕ
 
 /-- The positive constant of the weight-`a` block. -/
 def blkC : ℤ → K
-  | Int.ofNat n => (1 - (q : K) ^ 2) * (q : K) ^ (2 * n) * pochQ (q : K) n
-  | Int.negSucc d => (1 - (q : K) ^ 2) * pochQ (q : K) (d + 1)
+  | Int.ofNat n => (1 - (q : K) ^ 2) * (q : K) ^ (2 * n) * pochQR (q : K) n
+  | Int.negSucc d => (1 - (q : K) ^ 2) * pochQR (q : K) (d + 1)
 
 /-- The scale `r ≥ 0` of the weight-`a` block (`ρ = -q r`). -/
 def blkR : ℤ → K
   | Int.ofNat n => (q : K) ^ (2 * n)
   | Int.negSucc _ => 1
 
+private theorem ring_inverse_prod {ι : Type*} (s : Finset ι)
+    (f : ι → K) (hf : ∀ i ∈ s, IsUnit (f i)) :
+    ∏ i ∈ s, Ring.inverse (f i) = Ring.inverse (∏ i ∈ s, f i) := by
+  have hprod : IsUnit (∏ i ∈ s, f i) :=
+    Finset.prod_induction _ IsUnit (fun _ _ ha hb => ha.mul hb) isUnit_one hf
+  apply hprod.mul_left_cancel
+  rw [Ring.mul_inverse_cancel _ hprod, ← Finset.prod_mul_distrib]
+  exact Finset.prod_eq_one fun i hi => Ring.mul_inverse_cancel _ (hf i hi)
+
 section
 variable {q}
 variable (hq0 : 0 < (q : K)) (hq1 : (q : K) < 1)
 include hq0 hq1
 
+private theorem one_sub_pow_pos' {e : ℕ} (he : e ≠ 0) : 0 < 1 - (q : K) ^ e :=
+  sub_pos.2 (pow_lt_one₀ hq0.le hq1 he)
+
+private theorem pochQR_pos' (d : ℕ) : 0 < pochQR (q : K) d :=
+  prod_pos fun _ _ => one_sub_pow_pos' hq0 hq1 (by omega)
+
 theorem blkC_nonneg (a : ℤ) : 0 ≤ blkC q a := by
-  have h1 : 0 < 1 - (q : K) ^ 2 := one_sub_pow_pos hq0 hq1 (by norm_num)
+  have h1 : 0 < 1 - (q : K) ^ 2 := one_sub_pow_pos' hq0 hq1 (by norm_num)
   cases a with
-  | ofNat n => exact (mul_pos (mul_pos h1 (pow_pos hq0 _)) (pochQ_pos hq0 hq1 n)).le
-  | negSucc d => exact (mul_pos h1 (pochQ_pos hq0 hq1 _)).le
+  | ofNat n => exact (mul_pos (mul_pos h1 (pow_pos hq0 _)) (pochQR_pos' hq0 hq1 n)).le
+  | negSucc d => exact (mul_pos h1 (pochQR_pos' hq0 hq1 _)).le
 
 omit hq1 in
 theorem blkR_nonneg (a : ℤ) : 0 ≤ blkR q a := by
@@ -645,20 +850,45 @@ theorem blkR_nonneg (a : ℤ) : 0 ≤ blkR q a := by
   | ofNat n => exact (pow_pos hq0 _).le
   | negSucc d => exact zero_le_one
 
-theorem haarState_normSq (a : ℤ) (k : ℕ) :
+/-- Ring-level `q`-Pick kernel positivity via `isWSOS_pick_of_mul_eq_one`. -/
+theorem isWSOS_qPick_ring (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (s : Finset ℕ) (A n : ℕ) (ρ : K) {c₀ : K} (hc₀ : 0 ≤ c₀) :
+    IsWSOS s fun i j => c₀ * ρ ^ (i + j) * Ring.inverse (denQR (q : K) A (i + j + n)) := by
+  have hP : IsWSOS s fun i j =>
+      ∏ m ∈ range A, Ring.inverse (1 - (q : K) ^ (2 * (i + j + n + 1 + m))) := by
+    refine IsWSOS.prod (range A) fun m _ => ?_
+    refine isWSOS_pick_of_mul_eq_one (fun i => (q : K) ^ (n + m + 2 * i + 1))
+      (fun i j => Ring.inverse (1 - (q : K) ^ (2 * (i + j + n + 1 + m)))) s ?_ ?_
+    · intro i _
+      rw [abs_of_pos (pow_pos hq0 _)]
+      exact pow_lt_one₀ hq0.le hq1 (by omega)
+    · intro i _ j _
+      have he : (q : K) ^ (n + m + 2 * i + 1) * (q : K) ^ (n + m + 2 * j + 1) =
+          (q : K) ^ (2 * (i + j + n + 1 + m)) := by
+        rw [← pow_add]; congr 1; omega
+      rw [he]
+      exact Ring.mul_inverse_cancel _ (isUnit_one_sub_pow q hq _ (by omega))
+  refine ((hP.outer fun i => ρ ^ i).const_mul hc₀).congr_on fun i _ j _ => ?_
+  have hprod : ∏ m ∈ range A, Ring.inverse (1 - (q : K) ^ (2 * (i + j + n + 1 + m))) =
+      Ring.inverse (denQR (q : K) A (i + j + n)) :=
+    ring_inverse_prod (range A) _ fun _ _ => isUnit_one_sub_pow q hq _ (by omega)
+  rw [hprod, pow_add]
+  ring
+
+omit hq0 hq1 in
+theorem haarState_normSq (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (a : ℤ) (k : ℕ) :
     haarState q (normSq q a * zeta q ^ k) =
-      blkC q a * (-(q : K) * blkR q a) ^ k / denQ (q : K) (blkA a) k := by
-  have hq2 : (q : K) ^ 2 ≠ 1 := (pow_lt_one₀ hq0.le hq1 (by norm_num)).ne
+      blkC q a * (-(q : K) * blkR q a) ^ k * Ring.inverse (denQR (q : K) (blkA a) k) := by
   cases a with
   | ofNat n =>
-    rw [Int.ofNat_eq_coe, haarState_normSq_nat q hq2, GW_closed hq0 hq1]
+    rw [Int.ofNat_eq_coe, haarState_normSq_nat q hq, GWR_closed q hq]
     simp only [blkC, blkR, blkA, mul_pow, ← pow_mul]
     ring_nf
   | negSucc d =>
     have e : Int.negSucc d = -((d + 1 : ℕ) : ℤ) := by rw [Int.negSucc_eq]; push_cast; ring
-    have h := haarState_normSq_neg q hq2 (d + 1) k
+    have h := haarState_normSq_neg q hq (d + 1) k
     rw [← e] at h
-    rw [h, GV_closed hq0 hq1]
+    rw [h, GVR_closed q hq]
     simp only [blkC, blkR, blkA, mul_one]
 end
 
@@ -668,8 +898,8 @@ def blkP (n : ℤ) : K :=
 
 theorem prefactor (C ρ : K) (D : ℕ → K) (b c b' c' : ℕ) (n : ℤ) (hn : (b : ℤ) - c = n)
     (hn' : (b' : ℤ) - c' = n) :
-    (-((q⁻¹ : Kˣ) : K)) ^ c * (-(q : K)) ^ b * (C * ρ ^ (b + c') / D (b + c')) =
-      blkP q n * C * ρ ^ n.natAbs * ρ ^ (min b c + min b' c') /
+    (-((q⁻¹ : Kˣ) : K)) ^ c * (-(q : K)) ^ b * (C * ρ ^ (b + c') * D (b + c')) =
+      blkP q n * C * ρ ^ n.natAbs * ρ ^ (min b c + min b' c') *
         D (min b c + min b' c' + n.natAbs) := by
   have hinv : (-((q⁻¹ : Kˣ) : K)) * (-(q : K)) = 1 := by
     rw [neg_mul_neg, ← Units.val_mul, inv_mul_cancel, Units.val_one]
@@ -712,23 +942,24 @@ theorem blkP_mul_nonneg (hq0 : 0 < (q : K)) (n : ℤ) {r : K} (hr : 0 ≤ r) :
   · rw [← mul_pow]
     apply pow_nonneg
     rw [show -(q : K) * (-(q : K) * r) = (q : K) ^ 2 * r by ring]
-    positivity
+    exact mul_nonneg (pow_nonneg hq0.le 2) hr
   · rw [← mul_pow, ← mul_assoc, hinv, one_mul]
     exact pow_nonneg hr _
 
 /-- **The Gram kernel of the ordered monomials is a weighted sum of squares** (`0 < q < 1`). -/
-theorem gram_isWSOS (hq0 : 0 < (q : K)) (hq1 : (q : K) < 1) (s : Finset MonoIdx) :
+theorem gram_isWSOS (hq0 : 0 < (q : K)) (hq1 : (q : K) < 1)
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (s : Finset MonoIdx) :
     IsWSOS s (gram q) := by
   refine IsWSOS.of_blocks (fun I : MonoIdx => (I.1, (I.2.1 : ℤ) - I.2.2)) ?_ ?_
   · rintro ⟨a, b, c⟩ - ⟨a', b', c'⟩ - hne
-    exact haarState_star_mono_mul_ne q a b c a' b' c' hne
+    exact haarState_star_mono_mul_ne q hq a b c a' b' c' hne
   · rintro ⟨a, n⟩ -
     set ρ := -(q : K) * blkR q a
     have hc₀ : 0 ≤ blkP q n * blkC q a * ρ ^ n.natAbs := by
       rw [mul_right_comm]
       exact mul_nonneg (blkP_mul_nonneg q hq0 n (blkR_nonneg hq0 a)) (blkC_nonneg hq0 hq1 a)
     refine IsWSOS.comap (fun I : MonoIdx => min I.2.1 I.2.2)
-      (isWSOS_qPick hq0 hq1 _ (blkA a) n.natAbs ρ hc₀) ?_
+      (isWSOS_qPick_ring hq0 hq1 hq _ (blkA a) n.natAbs ρ hc₀) ?_
     rintro ⟨a₁, b, c⟩ hI ⟨a₂, b', c'⟩ hJ
     simp only [mem_filter, Prod.mk.injEq] at hI hJ
     obtain ⟨-, rfl, hn⟩ := hI
@@ -736,13 +967,15 @@ theorem gram_isWSOS (hq0 : 0 < (q : K)) (hq1 : (q : K) < 1) (s : Finset MonoIdx)
     have hbc : b + c' = c + b' := by omega
     dsimp only
     rw [gram, star_mono_mul_mono q a₂ b c b' c' hbc, map_smul, smul_eq_mul,
-      haarState_normSq hq0 hq1, prefactor q _ _ _ b c b' c' n hn hn']
+      haarState_normSq hq,
+      prefactor q _ _ (fun m => Ring.inverse (denQR (q : K) (blkA a₂) m)) b c b' c' n hn hn']
 
 /-- **Positivity of the Haar state** for `0 < q < 1`: `h(x^* x) ≥ 0` for every `x`. -/
 theorem haarState_star_mul_self_nonneg_of_lt_one (hq0 : 0 < (q : K)) (hq1 : (q : K) < 1)
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
     (x : OqSU2 K q) : 0 ≤ haarState q (compactStar q x * x) := by
   rw [← monoMap_cyclic q x, haarState_star_monoMap]
-  exact (gram_isWSOS q hq0 hq1 _).quadForm_nonneg _
+  exact (gram_isWSOS q hq0 hq1 hq _).quadForm_nonneg _
 
 end Positivity
 
@@ -835,29 +1068,43 @@ end Inversion
 
 section AllQ
 
-open HaarKernel
-
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem qSqNum_inv (k : ℕ) : qSqNum q⁻¹ k * (q : K) ^ (2 * k) = qSqNum q k := by
-  have hq : (q : K) ≠ 0 := q.ne_zero
   induction k with
   | zero => simp [qSqNum]
   | succ k ih =>
-    rw [qSqNum_succ, qSqNum_succ', ← ih, Units.val_inv_eq_inv_val, add_mul, ← mul_pow,
-      inv_mul_cancel₀ hq, one_pow]
-    ring
+    rw [qSqNum_succ, qSqNum_succ', add_mul]
+    have h1 : ((q⁻¹ : Kˣ) : K) ^ (2 * (k + 1)) * (q : K) ^ (2 * (k + 1)) = 1 := by
+      rw [← mul_pow, Units.inv_mul, one_pow]
+    have h2 : qSqNum q⁻¹ k * (q : K) ^ (2 * (k + 1)) = (q : K) ^ 2 * qSqNum q k := by
+      rw [show 2 * (k + 1) = 2 * k + 2 by omega, pow_add, ← mul_assoc, ih]
+      ring
+    rw [h1, h2, add_comm]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
-/-- The Haar moments are symmetric under `q ↦ q⁻¹`. -/
-theorem haarMoment_inv (k : ℕ) : haarMoment q⁻¹ k = haarMoment q k := by
-  have hq : (q : K) ≠ 0 := q.ne_zero
-  rw [haarMoment_eq_div, haarMoment_eq_div, ← qSqNum_inv q k, mul_comm, ← div_div, pow_mul, ← div_pow,
-    Units.val_inv_eq_inv_val]
-  congr 2
-  rw [div_eq_mul_inv, ← inv_pow]
-  linear_combination ((q : K))⁻¹ * mul_inv_cancel₀ hq
+/-- The Haar moments are symmetric under `q ↦ q⁻¹` whenever `[k+1]_{q²}` is a unit. -/
+theorem haarMoment_inv (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (k : ℕ) :
+    haarMoment q⁻¹ k = haarMoment q k := by
+  have hu : IsUnit (qSqNum q k) := qSqNum_isUnit_of_pow_sub_one q hq k
+  have hu' : IsUnit (qSqNum q⁻¹ k) :=
+    qSqNum_isUnit_of_pow_sub_one q⁻¹ (isUnit_inv_pow_sub_one q hq) k
+  apply hu.mul_left_cancel
+  rw [haarMoment, haarMoment]
+  have h1 : qSqNum q k * ((-(q : K)) ^ k * Ring.inverse (qSqNum q k)) = (-(q : K)) ^ k := by
+    rw [mul_left_comm, Ring.mul_inverse_cancel _ hu, mul_one]
+  have h2 : qSqNum q k * ((-((q⁻¹ : Kˣ) : K)) ^ k * Ring.inverse (qSqNum q⁻¹ k)) =
+      (-(q : K)) ^ k := by
+    rw [← qSqNum_inv q k]
+    have hmul : qSqNum q⁻¹ k * (q : K) ^ (2 * k) *
+        ((-((q⁻¹ : Kˣ) : K)) ^ k * Ring.inverse (qSqNum q⁻¹ k)) =
+        (qSqNum q⁻¹ k * Ring.inverse (qSqNum q⁻¹ k)) *
+          ((q : K) ^ (2 * k) * (-((q⁻¹ : Kˣ) : K)) ^ k) := by ring
+    rw [hmul, Ring.mul_inverse_cancel _ hu', one_mul]
+    rw [show 2 * k = k + k by omega, pow_add, mul_assoc, ← mul_pow,
+      mul_neg, Units.mul_inv, ← mul_pow, mul_neg, mul_one]
+  rw [h1, h2]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem Apow_zero : Apow (R := K) q 0 = 1 := pow_zero _
@@ -872,19 +1119,23 @@ omit [LinearOrder K] [IsStrictOrderedRing K] in
 theorem mono_zero_zero : mono (R := K) q 0 0 0 = 1 := by
   simp [mono, Apow_zero q]
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- The Haar state on an ordered monomial. -/
-theorem haarState_mono (a : ℤ) (b c : ℕ) :
+theorem haarState_mono (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (a : ℤ) (b c : ℕ) :
     haarState q (mono q a b c) = if a = 0 ∧ b = c then haarMoment q b else 0 := by
   split_ifs with h
   · obtain ⟨rfl, rfl⟩ := h
     rw [mono, Apow_zero q, one_mul, ← zeta_pow_eq,
       haarState_zeta_pow]
-  · have := haarState_star_mono_mul_ne q 0 0 0 a b c (by
+  · have := haarState_star_mono_mul_ne q hq 0 0 0 a b c (by
       intro h'; simp only [Prod.mk.injEq] at h'; apply h; omega)
     rwa [mono_zero_zero, compactStar_one, one_mul] at this
 
+omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- **`h_q = h_{q⁻¹} ∘ φ`.** -/
-theorem haarState_invHom (x : OqSU2 K q) : haarState q⁻¹ (invHom q x) = haarState q x := by
+theorem haarState_invHom (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (x : OqSU2 K q) : haarState q⁻¹ (invHom q x) = haarState q x := by
   rw [← monoMap_cyclic q x]
   generalize monoRep q x (eb K 0 0 0) = v
   induction v using Finsupp.induction_linear with
@@ -893,29 +1144,55 @@ theorem haarState_invHom (x : OqSU2 K q) : haarState q⁻¹ (invHom q x) = haarS
   | single I r =>
     obtain ⟨a, b, c⟩ := I
     rw [show Finsupp.single (a, b, c) r = r • eb K a b c by simp, map_smul, monoMap_e, map_smul,
-      map_smul, invHom_mono, map_smul, haarState_mono, map_smul, haarState_mono]
+      map_smul, invHom_mono, map_smul, haarState_mono q⁻¹ (isUnit_inv_pow_sub_one q hq),
+      map_smul, haarState_mono q hq]
     simp only [neg_eq_zero, smul_eq_mul]
     split_ifs with h
     · obtain ⟨rfl, rfl⟩ := h
-      rw [haarMoment_inv, ← mul_pow, Units.mul_inv, one_pow, one_mul]
+      rw [haarMoment_inv q hq, ← mul_pow, Units.mul_inv, one_pow, one_mul]
     · simp
+
+private theorem unit_inv_pos (hq0 : 0 < (q : K)) : 0 < ((q⁻¹ : Kˣ) : K) := by
+  rcases lt_trichotomy 0 ((q⁻¹ : Kˣ) : K) with h | h | h
+  · exact h
+  · exfalso
+    have h1 : (1 : K) = 0 := by
+      calc (1 : K) = (q : K) * ((q⁻¹ : Kˣ) : K) := (Units.mul_inv q).symm
+        _ = (q : K) * 0 := by rw [← h]
+        _ = 0 := mul_zero _
+    exact one_ne_zero h1
+  · exfalso
+    have h1 : (q : K) * ((q⁻¹ : Kˣ) : K) < (q : K) * 0 := mul_lt_mul_of_pos_left h hq0
+    rw [Units.mul_inv, mul_zero] at h1
+    exact not_lt.2 zero_le_one h1
+
+private theorem unit_inv_lt_one (hq1 : 1 < (q : K)) : ((q⁻¹ : Kˣ) : K) < 1 := by
+  have hinv_pos : 0 < ((q⁻¹ : Kˣ) : K) := unit_inv_pos q (zero_lt_one.trans hq1)
+  have h := mul_lt_mul_of_pos_right hq1 hinv_pos
+  rwa [one_mul, Units.mul_inv] at h
 
 /-- **Positivity of the Haar state** for `q > 1`, by transport along `φ`. -/
 theorem haarState_star_mul_self_nonneg_of_one_lt (hq1 : 1 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
     (x : OqSU2 K q) : 0 ≤ haarState q (compactStar q x * x) := by
   have hq0 : 0 < (q : K) := zero_lt_one.trans hq1
-  rw [← haarState_invHom, map_mul, invHom_compactStar]
-  refine haarState_star_mul_self_nonneg_of_lt_one q⁻¹ ?_ ?_ _
-  · rw [Units.val_inv_eq_inv_val]; exact inv_pos.2 hq0
-  · rw [Units.val_inv_eq_inv_val]; exact inv_lt_one_of_one_lt₀ hq1
+  rw [← haarState_invHom q hq, map_mul, invHom_compactStar]
+  exact haarState_star_mul_self_nonneg_of_lt_one q⁻¹ (unit_inv_pos q hq0)
+    (unit_inv_lt_one q hq1) (isUnit_inv_pow_sub_one q hq) _
 
-/-- **Positivity of the Haar state on `O_q(SU(2))`** for every `q > 0`, `q ≠ 1`,
-over any linearly ordered field: `h(x^* x) ≥ 0`. -/
-theorem haarState_star_mul_self_nonneg (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1)
+/-- **Positivity of the Haar state on `O_q(SU(2))`** for every `q > 0` with `q^n - 1` (`n > 0`)
+a unit, over any strictly ordered commutative ring: `h(x^* x) ≥ 0`. -/
+theorem haarState_star_mul_self_nonneg (hq0 : 0 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
     (x : OqSU2 K q) : 0 ≤ haarState q (compactStar q x * x) := by
+  have hq1 : (q : K) ≠ 1 := by
+    intro heq
+    have h1 := hq 1 Nat.one_pos
+    rw [pow_one, heq, sub_self] at h1
+    exact not_isUnit_zero h1
   rcases hq1.lt_or_gt with h | h
-  · exact haarState_star_mul_self_nonneg_of_lt_one q hq0 h x
-  · exact haarState_star_mul_self_nonneg_of_one_lt q h x
+  · exact haarState_star_mul_self_nonneg_of_lt_one q hq0 h hq x
+  · exact haarState_star_mul_self_nonneg_of_one_lt q h hq x
 
 end AllQ
 

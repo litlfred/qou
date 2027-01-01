@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-normaliser-power-from-mass-relations",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:normaliser-power-from-mass-relations",
+  "kind": "proposition",
+  "title": "The two mass relations exclude the normaliser $[3]_q!$",
+  "uses": [
+    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-normaliser-power-from-mass-relations"
+  ],
+  "tags": [
+    "calibration",
+    "proton-mass",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2NormaliserPower.normaliser_power",
+  "text": "normaliser-power-from-mass-relations.md",
+  "provenance": "authored"
+}

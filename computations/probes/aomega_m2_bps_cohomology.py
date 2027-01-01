@@ -41,6 +41,15 @@ Hecke→BPS), literature-open, and gated by the anti-laundering rule.
 Self-contained (integer + fractions only). Asserts every check.
 """
 from fractions import Fraction
+from pathlib import Path
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+_SUBSTRATE_PY = ROOT / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 
 # ----------------------------------------------------------------------------
@@ -168,6 +177,64 @@ def main() -> int:
     print("    is a plain chirality-dependent BPS COUNT — which is why A_ω and the")
     print("    whole tower (3,9,75,642,…) are integers, never Poincaré polynomials.")
     print("\n  CONJECTURAL (not claimed): closed-sector category = this (Q,W) (M3).")
+
+    payload = {
+        "schema": "witness/v1",
+        "scriptFile": "computations/probes/aomega_m2_bps_cohomology.py",
+        "q0Anchor": "independent",
+        "q0AnchorReason": "integer-exact Stokes-DT matrix reconstruction; never evaluates at q0",
+        "description": (
+            "Route C M2 — closed-sector BPS cohomology of the A_omega / Stokes-DT datum. "
+            "Integer-exact (no q0 pin, no floats): the eq-(98) DT spectrum, its chirality "
+            "{3,4} and bar (7,1) gradings, and the structural finding that the Borel rays "
+            "are pairwise distinct so the Davison-Meinhardt plethystic log is trivial "
+            "(dim BPS = |Omega|, abelian spectrum, no superpotential, no motivic q-correction)."
+        ),
+        "computation": {
+            "script": "computations/probes/aomega_m2_bps_cohomology.py",
+            "lean": "content/quantum-observable-universe/lean/QOU/QBeta/AomegaM2BPSCohomology.lean",
+        },
+        "inputs": {
+            "eq98_DT_matrix": DT,
+            "source": "GGM 2012.00062 eq (98); reconstruction certified in StokesMatrixProvenance.lean",
+        },
+        "results": {
+            "chirality_spectrum": {"S_plus": dim_bps_plus, "S_minus": dim_bps_minus},
+            "bar_grading": {"even": bar_even, "odd": bar_odd},
+            "fourone_meridian_charge_dim": s_at_1,
+            "fivetwo_extra_state": f"{dim_bps_plus} = s(1)+1 at a distinct Borel ray",
+            "davison_meinhardt_plethystic": "trivial (all Borel rays distinct)",
+            "bps_cohomology": (
+                "abelian: direct sum of 1-dim spaces, dim BPS = |Omega|, "
+                "no superpotential W, no motivic q-correction"
+            ),
+        },
+        "precision": {
+            "kind": "integer-exact",
+            "q0_pin": "not-applicable (q-independent integer algebra)",
+        },
+        "epistemic_status": {
+            "derived": (
+                "eq-(98) reconstruction, {3,4} chirality spectrum, (7,1) bar split, "
+                "s(1)=3, distinct-ray abelianness (all decidable integer algebra, "
+                "Lean route_c_m2 depends only on [propext])"
+            ),
+            "conjectural_not_claimed": (
+                "that the closed-sector 3d-3d category of T[K] IS this (Q,W) — the M3 "
+                "categorified-AJ / Hecke->BPS bridge, literature-open; A_omega=3 remains "
+                "certified-as-GGM-DT-count, conditionally adopted"
+            ),
+        },
+    }
+    WitnessBuilder.stamp_staleness_metadata(
+        payload, script_path=__file__, engine="python", q0_anchor=False
+    )
+    atomic_write_json(
+        HERE / "aomega-m2-bps-cohomology.witness.json",
+        payload,
+        indent=2,
+        ensure_ascii=False,
+    )
 
     print("\n  [assert] all M2 checks pass")
     return 0

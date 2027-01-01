@@ -39,6 +39,7 @@ docs/design/2026-07-06-gap-a4-writhe-derivation-lit-review-and-framework.md.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import os
 import sys
 import time
@@ -71,6 +72,10 @@ COMP = str(_COMP)
 AME_B_2H = AME_B_DEUTERON_MEV_VALIDATION
 AME_B_4HE = AME_B_HE4_MEV_VALIDATION
 B4_TARGET = mp.mpf(92431) / mp.mpf(10000)   # connected 4-body cumulant (b4_value_cumulant_target_probe.py)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def main() -> int:
@@ -215,10 +220,10 @@ def main() -> int:
     )
 
     print("=== [1⁴] exchange determinant at the landed Reeb-flow magnitude ===")
-    print(f"  q0={float(q):.6f}  g_reeb={float(g):.6f}  ceiling=1/sqrt5={float(ceiling):.6f}"
-          f"  headroom={float(headroom):.3e}  E0={float(E0):.4f} MeV")
-    print(f"  Q1 deuteron: det-form {float(B_det2):.4f} MeV ({float(q1_err(B_det2)):+.2f}%)"
-          f" vs linear 5g {float(B_lin):.4f} MeV ({float(q1_err(B_lin)):+.2f}%)  [AME 2.2246]")
+    print(f"  q0={_d(q):.6f}  g_reeb={_d(g):.6f}  ceiling=1/sqrt5={_d(ceiling):.6f}"
+          f"  headroom={_d(headroom):.3e}  E0={_d(E0):.4f} MeV")
+    print(f"  Q1 deuteron: det-form {_d(B_det2):.4f} MeV ({_d(q1_err(B_det2)):+.2f}%)"
+          f" vs linear 5g {_d(B_lin):.4f} MeV ({_d(q1_err(B_lin)):+.2f}%)  [AME 2.2246]")
     for r in rows:
         if "MeV" not in r:
             extra = ""
@@ -226,9 +231,9 @@ def main() -> int:
             r_b4 = r["ratio_to_b4_9.2431"]
             r_full = r["ratio_to_full_B4He_28.29566"]
             extra = (
-                f"  ->  {float(mp.mpf(r['MeV'])):.3f} MeV"
-                f"  ({float(mp.mpf(r_b4)):.3f}x b4,"
-                f" {float(mp.mpf(r_full)):.3f}x full B(4He))"
+                f"  ->  {_d(mp.mpf(r['MeV'])):.3f} MeV"
+                f"  ({_d(mp.mpf(r_b4)):.3f}x b4,"
+                f" {_d(mp.mpf(r_full)):.3f}x full B(4He))"
             )
         print(f"  w_pn={r['w_pn']:+d}  det={r['det_I_plus_G']}{extra}")
     return 0

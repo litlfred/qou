@@ -1,5 +1,4 @@
 {
-  "scriptFile": "qbeta_clx8_route23_slit_radial_probe.py",
   "probe": "qbeta_clx8_route23_slit_radial",
   "bean": "qou-clx8",
   "parent_bean": "qou-0yqu",
@@ -242,5 +241,14 @@
     "now_closed": "analyticity AND uniqueness on C minus [1,inf) are proved -- analyticOnNhd_cLiTwoExt in ComplexDilogarithmDeriv.lean, by differentiation under the integral sign. Mathlib supplies the DUI theorem; the piece it does not supply is the uniform lower bound on ||1 - w z|| over a ball times [0,1], proved by compactness. G8 tests direction independence, which the radial derivative could not give.",
     "does_not_move_the_sum_rule": "qou-clx8 is explicit that Route 5 is a restatement; even the whole chain leaves an unevaluated real integral. Taken for the Mathlib gap, as instructed.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_clx8_route23_slit_radial_probe.py",
+  "scriptHash": "eaaf836141d6",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "engine": "python",
+  "computedAt": "2026-12-30T18:04:14.359039+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure complex dilogarithm slit-plane radial FTC and continuation uniqueness; never reads q0"
 }

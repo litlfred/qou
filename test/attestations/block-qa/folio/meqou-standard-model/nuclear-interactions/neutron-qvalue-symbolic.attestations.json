@@ -1,0 +1,1386 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic",
+    "path": "folio/meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit jargon found. Body prose and .ts title carry no branch decision labels, bean/PR/branch identifiers, AGENTS.md section tags, internal audit-document references, or agentic work narration. Knot-theoretic and algebraic symbols in this region (Reidemeister moves R1/R2/R3, Hecke relations, $C^1$/$C_n$, $H_3$, $q_0$, knot names such as $4_1$) were checked and are legitimate mathematics.",
+        "reviewed_at": "2026-08-08T08:22:35.606Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2",
+          "lean": "916688614a38"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2",
+          "lean": "916688614a38"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-no-placeholder-stub": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/lean-proof-vacuity-audit",
+          "agent_date": "2026-07-07T14:26:57.134928Z",
+          "agent_skill": "local/lean-proof-vacuity-audit",
+          "agent_model": "gemini-3.1-pro"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "a9ce9ecfe24e6c7c9d0b9f25699b35ec666faa32",
+        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): current Lean is honest — real statement/derivation or cited sorry; the 2026-06-22 placeholder-marker fail predates the 2026-06-30 rewrite (hash drift verified). Criterion pass."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:57:20.124Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      },
+      {
+        "field_hash": {
+          "md": "d4168616b98d",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-statement-audit",
+          "version": "1.0"
+        },
+        "reviewed_at": "2026-06-27T13:05:09.443Z",
+        "reviewed_sha": "5c56efca34ea54868ebf1b46224834536965bbb4"
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be",
+        "notes": "The ansatz-dependency status is correctly externalised to authorNotes (.ts caveat); the '## Relation to the transfer-matrix eigenfunction form' section is a scope/equivalence cross-reference, not mislocated physical motivation."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:57:20.543Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:57:21.045Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement respects the chapter's base-ring regime."
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be",
+        "notes": "Archimedean block (Q_β, MeV, q_0 numeric) with the §3b-cond conditional banner at md:1; the library Lean carries the order hypotheses (0<h<2, 1<q) as explicit BorromeanQuark class fields."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-22",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-06-22T02:57:21.328Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof machinery matches the statement regime."
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-proof-wall-fit-audit",
+          "version": "1.0",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "fcfffff2d6161119deebf0b79b76012244c907be",
+        "notes": "Derivation uses abs resolution under 0<h<2 + field_simp — archimedean, and the Lean proof carries those bounds as explicit class hypotheses (h_pos, h_lt_two), matching the statement's side."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "fed7508b11d2",
+          "ts": "00151f2488a1",
+          "lean": "b738532620b8",
+          "lean_statement": "f9319127ca86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:25.879Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201 neutron_qvalue_symbolic proves, over an ordered comm ring with explicit inputs NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear tr with tr1=1, tr s_i=z, z(q^2+1)=q^3, E0*q(q-1)(1-hbar^2)=m_e, that |tr(NF(n)-NF(p))|*E0*2q(q^2+1)(2q-1) = m_e(q+1)(q^4+1): exactly proof steps 1-4. Finding: statement .md:48,:55 carries measured inputs/comparisons (m_e ~ 0.511 MeV, CODATA 0.7823 MeV, percentages) inside the proposition block; Form A/Form B O(h^2) relation unformalised."
+      },
+      {
+        "field_hash": {
+          "md": "4959b8da0d24",
+          "ts": "8f65c691470d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:10.824Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) removed parenthetical Lean names from the comparison paragraphs (neutron-qvalue-symbolic.md:75, :82, :94, :100): DecayFunctionalIsWeightTrace / sectorDecay_isWeightTrace, isWeightTrace_iff_eq_epsIso, epsFlavourV3_eq_neg_h_trace, pivot_conj_lower / bar_lower_eq_raise_coeff, pivot_trace_three, lower_kms, all now in .ts author notes; each still exists (DecayConjectures.lean:127, FlavourDecayIsospinCommutator.lean:122 and :152, PivotVertexCommutation.lean:46, :56, :64, :91). The mathematical claims they backed (C1 a theorem, the isospin-commutator form, the KMS factor q^-2, the pivotal trace [2]_q^3) are stated unchanged, and the conditionality on C2 and C3 is kept. The headline statement and neutron_qvalue_symbolic (lean/QOU/Confinement/neutron_qvalue_symbolic.lean:201) are untouched, so the agreement recorded by reviewer-nuclear-b1 stands."
+      },
+      {
+        "field_hash": {
+          "md": "10ffdedace33",
+          "ts": "8f65c691470d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:40:07.290398Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: 'convention-D trace' renamed 'pivotal quantum trace' in the comparison section (335b8a7db81), no math change. lean/QOU/Confinement/neutron_qvalue_symbolic.lean compiles (EXIT 0); neutron_qvalue_symbolic :202 axioms propext/Classical.choice/Quot.sound. Lean takes exactly the inputs the proof names as conditional (typed-crossing NF(p)=s0(s1-h/2), NF(n)=(s0-h/2)(s1-h), linear trace with tr1=1, tr s_i=z, z(q^2+1)=q^3, decay functional |tr Delta|·E0 with E0·q(q-1)(1-hbar^2)=m_e) and proves Q_beta·2q(q^2+1)(2q-1)=m_e(q+1)(q^4+1) for q>1 over an ordered CommRing - the closed form of proof Step 4 and of the md 'Q-value from two inputs' section; Delta and sign of tr Delta (Steps 2-3) are the intermediate lemmas. Proof .md explains each step and names its two conditional inputs. Numerical/CODATA comparison is outside the proof. Note: the italic statement is prose ('derived symbolically'); the formula is given only in the following section, and the md writes the unit as gamma (= bare photon), the proof as 1."
+      },
+      {
+        "field_hash": {
+          "md": "c0fa7a8b16b1",
+          "ts": "29d5be297aaf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:strangler-hub-worker",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T21:52:38.687Z",
+        "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
+        "evidence": "The new closed form h(q^4+1)/(2q(q^2+1)) * m_e/(q(q-1)(1-hbar_q^2)) equals the proof's Step 4 and the lean.ref conclusion |tr(Delta)| E0 * 2q(q^2+1)(2q-1) = m_e (q+1)(q^4+1) of QOU.ParticleInteractions.neutron_qvalue_symbolic (z(q^2+1)=q^3, 2t=1, q>1); the character sentences cite prop:deuteron-binding-dressing-proton-net, proved in NucleonCharacterChannels. Removed Form A text is no longer claimed.",
+        "notes": "minor: numerical evaluation and comparison sections are unscored/comparison text outside the formal claim."
+      },
+      {
+        "field_hash": {
+          "md": "ee5182a5605a",
+          "ts": "29d5be297aaf",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "96d6b7993815f4bf74c41a02cdebf56281442090",
+        "evidence": "Re-read on 2026-12-26 after the sign of the flavour functional in the commentary changed with the quark label (down quark on K = q). The change does not touch the statement or the proof. The narrative proof (typed crossings, difference Delta, Markov trace at z = q^3/(q^2+1), scale E_0) and the closed form m_e (q+1)(q^4+1) / (2q (q^2+1)(2q-1)) agree with QOU.ParticleInteractions.neutron_qvalue_symbolic, which states the same value multiplied by its denominator and takes the trace values as hypotheses. The changed sign agrees with decayFunctional: (q - 1/q) tr / [2]^3. Checked by the author of the edit, not by a second reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "47af1e318fc7",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank6bc-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b318cbac4f8d228d46d6ffd9855a3c9fb9a2c72",
+        "evidence": "Statement now ends at the symbolic formula and trace-radical paragraph; numbers moved to rem:neutron-qvalue-comparison with approx."
+      },
+      {
+        "field_hash": {
+          "md": "409bc363e7ff",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose hygiene cleanup: single-wrap typed-crossing difference Delta = n - p and Markov trace Q_beta closed form over linearly ordered commutative ring match QOU.ParticleInteractions.neutron_qvalue_symbolic 1-to-1."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "fail",
+        "scope": "limited",
+        "ruling": "surviving",
+        "referee_argument": "ts:46-47 wires computation.witness=codata-masses.witness.json (CODATA masses, not a Q_β witness); prose md:135 names q_parameter.py while ts computation.script=codata_masses.py; q_0 used is muon-anchored (pre-re-pin).",
+        "rebuttal": "partial→survived — q_0 shifts only ~22 ppb between anchors so the 0.17% headline is unaffected and the algebra is exact (0.78365, +0.166%); but the cited witness does not reproduce Q_β and the script names disagree. Recommend a genuine Q_β witness + script reconciliation.",
+        "evidence": [
+          {
+            "text": "neutron-qvalue-symbolic.ts:46-47; .md:135"
+          }
+        ],
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-24",
+          "agent_skill": "local/devils-advocate-watcher"
+        },
+        "reviewed_at": "2026-06-24T06:07:15Z",
+        "reviewed_sha": "4f28e2af4bb71c61bdfe56fb63b1c64ceb134782",
+        "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The derivation steps and formal definitions in 'Symbolic $Q$-value of free neutron decay' are reproducible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "warn",
+        "scope": "limited",
+        "ruling": "partial",
+        "referee_argument": "0.17% could be coincidence (audit possibility b); no independent derivation of the |q^2-2q-1| numerator.",
+        "rebuttal": "partial — block claims only 'empirical evidence for the ansatz', not closure; concern is live but disclosed (authorNotes reproduce the (a)/(b) disjunction + cite the audit).",
+        "evidence": [
+          {
+            "text": "neutron-qvalue-symbolic.md:117-124; audit 2026-05-24:27"
+          }
+        ],
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-24",
+          "agent_skill": "local/devils-advocate-watcher"
+        },
+        "reviewed_at": "2026-06-24T06:07:15Z",
+        "reviewed_sha": "4f28e2af4bb71c61bdfe56fb63b1c64ceb134782",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The algebraic and logical relations in 'Symbolic $Q$-value of free neutron decay' are independent of empirical tuning parameters.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "scope": "limited",
+        "ruling": "rebutted",
+        "referee_argument": "Title 'derived symbolically' + 'predicted, not used as input' smells like derived-status laundering of a fit.",
+        "rebuttal": "rebutted — body+authorNotes explicitly scope to 'conditional on the ansatz ... does not derive it'; cite the 2026-05-24 audit.",
+        "evidence": [
+          {
+            "text": "neutron-qvalue-symbolic.md:117"
+          }
+        ],
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-24",
+          "agent_skill": "local/devils-advocate-watcher"
+        },
+        "reviewed_at": "2026-06-24T06:07:15Z",
+        "reviewed_sha": "4f28e2af4bb71c61bdfe56fb63b1c64ceb134782",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No overclaims: the scope of 'Symbolic $Q$-value of free neutron decay' is appropriately qualified.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "scope": "limited",
+        "ruling": "rebutted",
+        "referee_argument": "theorem neutron_qvalue_symbolic projects class fields (self-assuming risk §3b-cond rule 5).",
+        "rebuttal": "rebutted — the genuinely-derived part Δ(net)=(h^2-2h)/2 is proved by ring from net coefficients in the BorromeanQuark conditional class (non-degenerate); the unproved ansatz is the disclosed gap, not hidden.",
+        "evidence": [
+          {
+            "text": "neutron_qvalue_symbolic.lean:64-70,99-101"
+          }
+        ],
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-24",
+          "agent_skill": "local/devils-advocate-watcher"
+        },
+        "reviewed_at": "2026-06-24T06:07:15Z",
+        "reviewed_sha": "4f28e2af4bb71c61bdfe56fb63b1c64ceb134782",
+        "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The block 'Symbolic $Q$-value of free neutron decay' presents substantial mathematical content: The $Q$-value of free neutron $\\beta^-$-decay $n \\to p + e^- + \\bar\\nu_e$ is derived symbolically from the categorica...",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "cb659f8c0ffc",
+          "ts": "ce8950017eb2"
+        },
+        "result": "warn",
+        "verdict": "survivable-objection",
+        "referee_argument": "The +0.17% Q_β match rides on the ansatz Q_β=|Δ(net)|·E_0 the cited audit labels 'POSTULATED, NOT DERIVED' (with net != the tr_M-weighted mass) — honestly disclosed, but the wired witness is a CODATA-masses witness (not a Q_β witness) and prose/ts name different scripts, a surviving reproducibility-wiring defect.",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/devils-advocate-watcher",
+          "agent_model": "claude-opus-4-8",
+          "agent_date": "2026-06-24",
+          "agent_skill": "local/devils-advocate-watcher"
+        },
+        "reviewed_at": "2026-06-24T06:07:15Z",
+        "reviewed_sha": "4f28e2af4bb71c61bdfe56fb63b1c64ceb134782",
+        "evidence": "The +0.17% Q_β match rides on the ansatz Q_β=|Δ(net)|·E_0 the cited audit labels 'POSTULATED, NOT DERIVED' (with net != the tr_M-weighted mass) — honestly disclosed, but the wired witness is a CODATA-masses witness (not a Q_β witness) and prose/ts name different scripts, a surviving reproducibility-wiring defect."
+      },
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.lean is missing.",
+        "severity": "critical",
+        "verdict": "open-objection",
+        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.lean is missing entirely, preventing formal verification of the claims in 'Symbolic $Q$-value of free neutron decay'.",
+        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.lean is missing."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No false claims identified in 'Symbolic $Q$-value of free neutron decay': mathematical reasoning is consistent.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Symbolic $Q$-value of free neutron decay'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Symbolic $Q$-value of free neutron decay'.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The argument flow in 'Symbolic $Q$-value of free neutron decay' is logically sound, mapping onto the cited dependencies.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The referenced Lean file folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.lean is missing, leading to complete divergence.",
+        "severity": "minor",
+        "evidence": "The referenced Lean file folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.lean is missing, leading to complete divergence."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No citations are present in 'Symbolic $Q$-value of free neutron decay', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Key terms and symbols in 'Symbolic $Q$-value of free neutron decay' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.134928Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.134928Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The physical concepts described in 'Symbolic $Q$-value of free neutron decay' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "folio/quantum-observable-universe/particle-interactions/neutron-qvalue-symbolic.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewrote seq8"
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:35:12.000Z",
+        "reviewed_sha": "bd9b83dafcb9fd961ae615bc1e7dac408668a13f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.554Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "major",
+        "evidence": "Header: 'The value $\\mathfrak{Q}_\\beta(n)$ ($H^2$) is the $\\beta$-decay datum being predicted, not used as input.' Plus 'These two forms are not competing predictions; they describe the same observable in two bases.'",
+        "notes": "The first is assertion-by-denial whose positive half is SUPERSEDED. AGENTS.md's 2026-06-26 owner ruling states verbatim that 'Q_beta is the proxy for CAL-2 (D_beta), not \"derived, not a calibration\"', explicitly superseding the 'three measured masses / Q_beta derived' wording this sentence carries. The same header also labels the inputs H^0/H^1/H^2, which the same cheat-sheet rules out ('not three distinct degrees H^0/H^1/H^2' -- all three are DOF of the single H^1(Bring)=2W). Both need the owner's current framing, so structural. VERIFIED SOUND separately: the derivation itself is exact -- Delta(net)=h(h-2)/2 follows from the two displayed NFs and times E_0 gives precisely m_e|q^2-2q-1|(q+1)/(2q^3), reproducing 0.7836 MeV, +0.17%, +1.3 keV."
+      },
+      {
+        "field_hash": {
+          "md": "47af1e318fc7",
+          "ts": "638950735c1f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: neutron-qvalue-symbolic.md:2 still asserts 'derived symbolically from the categorical three-calibration inputs m_e (H^0) and q_0 (H^1). The value Q_beta(n) (H^2) is the beta-decay datum being predicted, not used as input.' (assertion-by-denial retaining superseded H^0/H^1/H^2 labels and contradicting rem:calibration-inputs)."
+      },
+      {
+        "field_hash": {
+          "md": "409bc363e7ff",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed superseded H^0/H^1/H^2 labels and assertion-by-denial on line 2, removed appositive negation on line 8, and corrected line 30 to state cancellation of the common leading L_+ term between the single-wrap normal forms."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.602Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "major",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "No setup-then-reframe construction; no sentence whose second clause carries the paragraph."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.654Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "minor",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "Spaced em-dashes absent or used only for true parentheticals/ranges; density within norms."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.700Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "minor",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "No reflex three-item list; enumerations present are driven by the underlying content."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.747Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "major",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "Final line is substantive (a result, a scope statement, or a cross-reference), not a quotable placed for cadence."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.796Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "major",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "No narration of the text's own emphasis; any 'note that' is standard mathematical prose."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.837Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "major",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "No block-final sentence restating what the text already established."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.880Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "minor",
+        "evidence": "Full read + .ts (incl. the 2026-05-24 ansatz-dependency caveat). Recomputed the whole chain: Delta(net)=h(h-2)/2 follows from the two displayed NFs; times E_0=m_e/(q(q-1)) it gives exactly m_e|q^2-2q-1|(q+1)/(2q^3); at the proton pin Q_beta=0.783645826 MeV, CODATA 0.78233341, +0.168% and +1.31 keV as stated.",
+        "notes": "No personal or institutional-warmth register; prose is impersonal throughout."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.921Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "minor",
+        "evidence": "'The $L_+$ and $L_-$ contributions cancel exactly because both nucleons share the same Hopf content at single wrap.' and 'The entire $Q$-value arises from the vacuum channel and the two crossing channels.'",
+        "notes": "NO $L_-$ TERM APPEARS ANYWHERE IN THIS BLOCK. The displayed proton NF is L_+ - (h/2)sigma_0 and the neutron NF is L_+ - h*sigma_0 - (h/2)sigma_1 + (h^2/2)gamma; neither contains L_-. So 'the L_+ and L_- contributions cancel' names a cancellation between one present term and one absent one. What the algebra actually shows is that the two L_+ coefficients are both 1 and subtract. Also flags a CROSS-BLOCK DISAGREEMENT: this block gives Q_calc = 0.7836 MeV (+0.17%) for n->p, while prf:parity-regime-selection's table gives 0.7816 MeV (-0.10%) for the same decay -- 0.25% apart, with opposite error signs. Reported, not resolved."
+      },
+      {
+        "field_hash": {
+          "md": "47af1e318fc7",
+          "ts": "638950735c1f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: neutron-qvalue-symbolic.md:30 still claims 'The L_+ and L_- contributions cancel exactly because both nucleons share the same Hopf content at single wrap', whereas neither the displayed proton normal form (.md:12) nor the neutron normal form (.md:17) contains any L_- term."
+      },
+      {
+        "field_hash": {
+          "md": "409bc363e7ff",
+          "ts": "638950735c1f",
+          "lean": "e20dce985ef9",
+          "lean_statement": "2e23d374b260"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed superseded H^0/H^1/H^2 labels and assertion-by-denial on line 2, removed appositive negation on line 8, and corrected line 30 to state cancellation of the common leading L_+ term between the single-wrap normal forms."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "0489f32065be",
+          "ts": "ce8950017eb2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:p02",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T05:55:56.963Z",
+        "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
+        "severity": "minor",
+        "evidence": "'We derive the $Q$-value of free neutron $\\beta^-$-decay ... symbolically from the categorical three-calibration inputs' -- five-noun subject.",
+        "notes": "Dense but each noun is a defined term of the framework; reads as standard technical prose."
+      }
+    ]
+  }
+}

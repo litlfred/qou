@@ -14,9 +14,9 @@
   "kind": "prose",
   "title": "Introduction to $q$-Geometric Langlands",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-dq-squared",
-    "papers/quantum-observable-universe/blocks/rem-kummer-filtration-obstruction",
-    "papers/quantum-observable-universe/blocks/rem-fibre-functor-rigidity"
+    "papers/meqou-foundations/blocks/prop-categorical-dq-squared",
+    "papers/meqou-foundations/blocks/rem-kummer-filtration-obstruction",
+    "papers/meqou-foundations/blocks/rem-fibre-functor-rigidity"
   ],
   "cites": [
     "references/arinkin-gaitsgory2015",

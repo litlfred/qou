@@ -16,9 +16,9 @@ export default remark({
   ],
   uses: [
     "rem:ym-quantum-pressure-and-bogomolny",
-    "quantum-observable-universe:prop:discrete-quantum-pressure",
-    "quantum-observable-universe:def:qns-unit-layers",
-    "quantum-observable-universe:rem:aether-gm-torsion",
+    "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
+    "meqou-geometry-and-mass:def:qns-unit-layers",
+    "meqou-geometry-and-mass:rem:aether-gm-torsion",
   ],
   tags: ["yang-mills", "navier-stokes", "gm-torsion", "quantum-pressure", "rung-3a", "rung-3b"],
 });

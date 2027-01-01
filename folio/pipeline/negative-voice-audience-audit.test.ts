@@ -17,17 +17,17 @@ function withTmp(fn: (dir: string) => void) {
 describe("negative-voice-audience-audit", () => {
   test("resolves QOU chapters and sibling papers to their subject-matter audiences", () => {
     expect(
-      resolveBlockSubjectAudience("folio/quantum-observable-universe/braids-and-knots/hecke-algebra.md"),
+      resolveBlockSubjectAudience("folio/meqou-foundations/braids-and-knots/hecke-algebra.md"),
     ).toEqual(["mathematician"]);
     expect(
-      resolveBlockSubjectAudience("folio/quantum-observable-universe/observations/lepton-comparison.md"),
+      resolveBlockSubjectAudience("folio/meqou-empirics/observations/lepton-comparison.md"),
     ).toEqual(["physicist"]);
     expect(resolveBlockSubjectAudience("folio/visualizer/overview/viz-intro.md")).toEqual([
       "scientific-visualization-user",
     ]);
     expect(
       resolveBlockSubjectAudience(
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/alg-contract.md",
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/alg-contract.md",
       ),
     ).toEqual(["software-engineer"]);
   });

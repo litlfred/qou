@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-real-q-from-lepton-relation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:real-q-from-lepton-relation",
+  "kind": "proposition",
+  "title": "The lepton relation makes $q$ real",
+  "uses": [
+    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+    "papers/meqou-foundations/blocks/prop-positive-trace-real-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-real-q-from-lepton-relation"
+  ],
+  "tags": [
+    "calibration",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2RealQ.real_q",
+  "text": "real-q-from-lepton-relation.md",
+  "provenance": "authored"
+}

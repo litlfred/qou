@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-conway-kt-vol-injectivity-test",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:conway-kt-vol-injectivity-test",
+  "kind": "remark",
+  "title": "Conway--Kinoshita--Terasaka mutant pair: a volume-injectivity check for the depth correspondence",
+  "uses": [
+    "papers/meqou-annexes/blocks/rem-transcendental-accounting",
+    "papers/meqou-standard-model/blocks/prop-knot-indexed-convolution-grid"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/rem-transcendental-accounting",
+  "cites": [
+    "references/thurston1978",
+    "references/dimofte-gaiotto-gukov2013",
+    "references/livingston-moore-knotinfo"
+  ],
+  "tags": [
+    "mutant-pair",
+    "conway-knot",
+    "kinoshita-terasaka",
+    "vol-injectivity",
+    "ruberman-theorem",
+    "sanity-check",
+    "graded-mikusinski"
+  ],
+  "text": "conway-kt-vol-injectivity-test.md",
+  "provenance": "authored"
+}
