@@ -41,7 +41,7 @@ import os
 import sys
 from itertools import permutations
 
-import numpy as np
+import numpy as np  # float64-ok: exact int64 modular linear algebra over F_p
 
 # --------------------------------------------------------------------------
 # Symmetric group plumbing

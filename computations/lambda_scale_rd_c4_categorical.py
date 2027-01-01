@@ -136,7 +136,11 @@ def _main() -> int:
         print("sympy unavailable — falling back to mpmath structural sketch.")
         w.add_data("sympy_available", False)
         w.add_caveat("sympy not available; categorical derivation deferred.")
-        out = _save_silent_witness(w)
+        out = _save_silent_witness(w, {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates empirical c_4 h^4 remainder of lambda_p at proton-pinned Q_MP",
+        "q0Value": mp.nstr(Q_MP, 50),
+    })
         return 0
 
     q = sp.Symbol("q", positive=True)
@@ -259,7 +263,7 @@ def _main() -> int:
             "symbolic computation."
         ),
         "empirical_c4": mp.nstr(C4_EMPIRICAL, 25),
-        "empirical_h4_correction_to_lambda_p_ppm": float(H**4 * C4_EMPIRICAL / LAM_P_TARGET * 1e6),
+        "empirical_h4_correction_to_lambda_p_ppm": float(H**4 * C4_EMPIRICAL / LAM_P_TARGET * 1e6),  # float64-ok: frozen witness JSON float field
     })
 
     # ── Recommendations for next R&D pass ──────────────────────
@@ -296,7 +300,11 @@ def _main() -> int:
         "simple closed form in the obvious substrate bases."
     )
 
-    out = _save_silent_witness(w)
+    out = _save_silent_witness(w, {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates empirical c_4 h^4 remainder of lambda_p at proton-pinned Q_MP",
+        "q0Value": mp.nstr(Q_MP, 50),
+    })
     print(f"\nWitness emitted: {out.name}")
     return 0
 
