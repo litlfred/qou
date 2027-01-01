@@ -3,4 +3,4 @@ Consider the :refterm[aether deformation parameter]{#meqou-foundations:aether-pa
 - $\hbar_q = (q-1)/q = \varepsilon(1 + \varepsilon)^{-1}$ has birthday $\omega$.
 - $d_H(q) = (2q-1)^2/q^3 = (1 + 2\varepsilon)^2(1 + \varepsilon)^{-3}$ has birthday $\omega$.
 
-Expressions rational in $q$ evaluated at $q = 1 + \varepsilon$ remain in the birthday-$\leq \omega$ stratum, embedding into the Laurent-series field $\mathbb{R}(\!(\varepsilon)\!)$. The :refterm[standard-part map]{#standard-part-functor} distinguishes between finite and infinitesimal within this stratum. The birthday alone does not, as limit reals like $\pi$ also have birthday $\omega$.
+Expressions rational in $q$ evaluated at $q = 1 + \varepsilon$ remain in the birthday-$\leq \omega$ stratum, embedding into the Laurent-series field $\mathbb{R}(\!(\varepsilon)\!)$. The :refterm[standard-part map]{#meqou-foundations:standard-part-functor} distinguishes between finite and infinitesimal within this stratum. The birthday alone does not, as limit reals like $\pi$ also have birthday $\omega$.

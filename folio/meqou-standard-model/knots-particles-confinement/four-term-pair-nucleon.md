@@ -33,7 +33,7 @@ $$
 
 **Proton and neutron in characters**
 
-Each nucleon Hecke element is read through the class functions of $H_3(q)$, $\mathrm{tr}_M = \sum_{\lambda \vdash 3} y_\lambda \chi_\lambda$, with the Markov weights at $z_D = q^3/(q^2+1)$, where $y_{(1^3)} = 0$. A quark pair of equal up flavour enters as $\sigma_i$, a down pair as $\sigma_i - h$, and a mixed pair as $\sigma_i - h/2$, with $h = q - q^{-1}$. The two one-dimensional characters are ring maps, $\chi_{(3)}(\sigma_i) = q$ and $\chi_{(1^3)}(\sigma_i) = -q^{-1}$, and both send $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ to $1$. Hence
+Each nucleon normal form is read through the class functions of $H_3(q)$, $\mathrm{tr}_M = \sum_{\lambda \vdash 3} y_\lambda \chi_\lambda$, with the Markov weights at $z_D = q^3/(q^2+1)$, where $y_{(1^3)} = 0$. A quark pair of equal up flavour enters as $\sigma_i$, a down pair as $\sigma_i - h$, and a mixed pair as $\sigma_i - h/2$, with $h = q - q^{-1}$. The two one-dimensional characters are ring maps, $\chi_{(3)}(\sigma_i) = q$ and $\chi_{(1^3)}(\sigma_i) = -q^{-1}$, and both send $\mathcal{B}_3 = (\sigma_0\sigma_1^{-1})^3$ to $1$. Hence
 
 $$
   \chi_{(3)}(\mathfrak{p}) = \tfrac{q}{4}\,(q + q^{-1})^2,

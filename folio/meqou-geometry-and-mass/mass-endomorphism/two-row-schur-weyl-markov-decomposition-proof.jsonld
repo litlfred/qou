@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-two-row-schur-weyl-markov-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-row-schur-weyl-markov-decomposition",
+  "kind": "proof",
+  "title": "Proof of prop:two-row-schur-weyl-markov-decomposition",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/macdonald1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "schur-weyl",
+    "markov-trace",
+    "two-row-partitions",
+    "hecke-algebra"
+  ],
+  "text": "two-row-schur-weyl-markov-decomposition-proof.md",
+  "provenance": "authored"
+}

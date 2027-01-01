@@ -7,7 +7,7 @@ export default proposition({
   uses: [
     "def:staircase-partition",
     "prop:markov-weight-vanishing-order",
-    "prop:y-lambda-closed-form-wenzl-bridge",
+    "meqou-foundations:prop:wenzl-markov-trace-weights",
   ],
   lean: { ref: "qou:QOU.MassTheory.StaircaseShellWeight.shell_expression_eq_zero" },
   authorNotes: [

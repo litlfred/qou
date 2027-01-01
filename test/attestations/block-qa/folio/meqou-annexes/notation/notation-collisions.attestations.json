@@ -198,6 +198,22 @@
         "evidence": "Full read of all 5188 words. Checked z bar-partner (z-h equals z-bar exactly under D), theta_p functional equation, tilde-c_2 = c_2 - 1/8, sum w_lambda(q) = 0.987 at n=3, 10^-165 modular suppression, sum Delta_lambda = -2, e_i^2 = [2]_q e_i - all correct. Numeric and self-consistency defects reported separately.",
         "notes": "noun chains parse aloud"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a6b1306d2bb",
+          "ts": "51e3636ba166"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352); mathematical statement and Lean equivalence unchanged."
+      }
     ]
   }
 }
