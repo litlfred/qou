@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-link-diagram-conventions",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:link-diagram-conventions",
+  "kind": "remark",
+  "title": "One knot, several labellings",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-links-from-braid-words",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-matrices-of-punctured-torus-bundles",
+    "papers/meqou-geometry-and-mass/blocks/def-algebraic-quantum-volume"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-links-from-braid-words",
+  "tags": [
+    "conventions",
+    "nahm-equation",
+    "figure-eight",
+    "five-two"
+  ],
+  "text": "link-diagram-conventions.md",
+  "provenance": "authored"
+}

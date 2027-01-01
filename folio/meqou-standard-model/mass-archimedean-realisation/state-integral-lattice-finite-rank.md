@@ -8,7 +8,7 @@ $$
 $$
 *and so is every $I_{m,\ell}$ with $m \in \mathbb{Z}$ and $\ell \ge 0$.*
 
-The relations are those of the state integrals of Andersen and Kashaev with parameters $(A,B)$, in the form of Fantini and Wheeler [@fantini-wheeler2024]; the values $(1,2)$ and $(2,3)$ belong to the knots $4_1$ and $5_2$. For the integrals the relations come from the quasi-periodicity of Faddeev's quantum dilogarithm. The proposition does not prove them; it takes them as the hypothesis. Its content is that the finite rank is algebra and needs no division other than by powers of $q$.
+The relations are those of the state integrals of Andersen and Kashaev with parameters $(A,B)$, in the form of Fantini and Wheeler [@fantini-wheeler2024]; the values $(1,2)$ and $(2,3)$ belong to the knots $4_1$ and $5_2$. For the integrals the relations come from the quasi-periodicity of Faddeev's quantum dilogarithm. The proposition does not prove them; it takes them as the hypothesis. For a sum over charges whose charges may be shifted, relations of this kind [follow from the shift](#meqou-foundations:prose:link-diagram-integral). Its content is that the finite rank is algebra and needs no division other than by powers of $q$.
 
 The number $\max(A,B)$ cannot be lowered in general. Take any sequence $J_m$ in $M$ with
 $$

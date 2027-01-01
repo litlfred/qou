@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:crossing-is-a-phase-times-five-tiles",
+  "kind": "theorem",
+  "title": "A crossing is a phase times five tiles",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-crossing-is-a-phase-times-five-tiles"
+  ],
+  "tags": [
+    "braiding",
+    "quantum-dilogarithm",
+    "r-matrix"
+  ],
+  "leanRef": "qou:MathlibExt.TileIntegral.braiding_entry",
+  "text": "crossing-is-a-phase-times-five-tiles.md",
+  "provenance": "authored"
+}
