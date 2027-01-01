@@ -25,7 +25,7 @@ export default proposition({
     status: "verified",
   },
   authorNotes: [
-    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:gram-matrix-spectral-connection` from uses: the trace-ratio identity is proved from nonvanishing of the symmetric-block trace (Lean `pauli_factor_wedderburn`); the Gram/E-infinity remark is context and carries `conj:e-infinity-page-identifications` into the cone (owner: propagation runs both ways)." },
+    { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:gram-matrix-spectral-connection` from uses: the trace-ratio identity is proved from nonvanishing of the symmetric-block trace (Lean `pauli_factor_wedderburn`); the Gram/E-infinity remark is context and carries `rem:e-infinity-page-identifications` into the cone (owner: propagation runs both ways)." },
     { kind: "status", date: "2026-12-07", body: "Lean `QOU.MassTheory.Backing.PauliFactorWedderburn` takes the two one-dimensional characters of $H_n(R,q)$ as algebra maps (trivial $\\sigma_i \\mapsto q$; sign $=$ trivial $\\circ$ Goldman–Iwahori $\\theta$, $\\sigma_i \\mapsto -q^{-1}$) and proves, for every braid word, $\\chi_{(1^n)} = (-1)^{p+m} q^{-2p} q^{2m}\\,\\chi_{(n)}$ (`sign_eq_pauli_mul_triv`), that $\\chi_{(n)}$ and the factor are units, and that the factor depends only on the writhe." },
     {
       kind: "caveat",

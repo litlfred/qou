@@ -161,3 +161,32 @@ other blocks, so it is left for the owner's card.
 Jimbo 1986 and Goodman–Wenzl (Hecke algebra action on tensor powers and its kernel); Habiro 2004
 (cyclotomic completion). Corpus: `JimboActionKernel`, `QHabiroCompletion`, `ResidueAtRoot`,
 `JetPrefixBlockIdempotent`, the audits of 2026-08-30 and 2026-09-04 on inhabited context classes.
+
+## 6. Owner's card, 2027-01-01, and what changed after it
+
+Card taps relayed by swarm manager #2, verbatim options: "Vertex algebra (Recommended)" and
+"A Yes, one rule (Recommended)". Rows in `docs/coordination/owner-rulings.md`. Where this
+section and §4 differ, this section is what the pull request contains.
+
+- **Conjectures 9 and 10.** The kernel is stated as the radical of the trace form (QUO-1), not
+  as the ideal of the antisymmetriser: "…and the kernel of this action is the radical of the
+  trace form (QUO-1), so that the quotient of `P` by that radical acts faithfully." The
+  paragraph after it says: on `H_n`, `n ≥ 3`, the trace form is degenerate for every `q` (the
+  antisymmetriser on three strands lies in the radical); for generic `q`, that is `[k]_q ≠ 0`
+  for `2 ≤ k ≤ n+1`, the radical is the ideal of that antisymmetriser and the quotient is
+  `TL_n(q + q⁻¹)`, with non-degenerate trace form and faithful action (Jimbo 1986, Jones 1983);
+  when some `[k]_q = 0`, `2 ≤ k ≤ n+1`, the form on `TL_n` is itself degenerate. The condition
+  on `q` is the classical one (the Jones–Wenzl idempotent on `k−1` strands has trace a multiple
+  of `[k]_q`); it is cited, not proved in Lean. On the braid generators, kernel = radical is
+  `JimboActionKernel.ker_jimbo_eq_traceRadicalIdeal`.
+- **Conjecture 5** is now `rem:crystal-basis-resolves-mass-tower-open-problems` and
+  **conjecture 3** is now `rem:e-infinity-page-identifications` (its note of 2026-12-01 is
+  dropped). Only the `.ts` of conjecture 3 changed, so #22272, which edits its `.md`, does not
+  conflict. Rename records: `renamedFrom` in both blocks, audit events `ae-2027-01-01-001` and
+  `-002`; the blocks that cite them are updated.
+- **Old text:** Recycle Bin, `fsh-guts/retired-blocks/conjecture-lot-2027-01-01/` (commit
+  `58dfd14ac7` on `cat/cat-harness/fsh-guts`).
+- **Not done:** `folio/meqou-annexes/notation/definition-index.md` still lists the two old
+  `conj:` labels and lacks `prop:hook-weight-two-two`. Its generator fails on this checkout
+  (`generate-index.ts`, line 188), and `gen-volume-indices.ts` rewrites about a hundred
+  unrelated rows, so the index is left for the rebuild after the merge.

@@ -59,7 +59,7 @@
         "prop:mass-energy"
       ]
     },
-    "conj:crystal-basis-resolves-mass-tower-open-problems": {
+    "rem:crystal-basis-resolves-mass-tower-open-problems": {
       "derived": [
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ],
