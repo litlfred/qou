@@ -13,6 +13,9 @@
   "label": "prop:three-strand-mixed-cable-recoupling-defect",
   "kind": "proposition",
   "title": "Three-strand $(2,1)$ recoupling trace identity and multiplicativity defect criterion",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-three-strand-mixed-cable-recoupling-defect"
   ],

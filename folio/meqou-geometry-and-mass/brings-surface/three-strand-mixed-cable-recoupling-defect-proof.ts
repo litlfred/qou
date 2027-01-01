@@ -5,4 +5,6 @@ export default proof({
   title: "Proof of prop:three-strand-mixed-cable-recoupling-defect",
   proves: "prop:three-strand-mixed-cable-recoupling-defect",
   tags: ["temperley-lieb", "recoupling", "three-strand", "multiplicativity-defect"],
+  lean: { ref: "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect", validation: "leanok" },
+  uses: ["prop:three-strand-mixed-cable-recoupling-defect"],
 });

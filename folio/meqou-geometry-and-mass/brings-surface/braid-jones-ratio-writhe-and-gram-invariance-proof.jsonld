@@ -13,6 +13,9 @@
   "label": "prf:braid-jones-ratio-writhe-and-gram-invariance",
   "kind": "proof",
   "title": "Proof of prop:braid-jones-ratio-writhe-and-gram-invariance",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-jones-ratio-writhe-and-gram-invariance"
+  ],
   "tags": [
     "jones-polynomial",
     "markov-trace",

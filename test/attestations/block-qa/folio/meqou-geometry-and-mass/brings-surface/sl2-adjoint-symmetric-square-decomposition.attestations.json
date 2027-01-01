@@ -21,6 +21,590 @@
         },
         "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
         "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem SL2.unitary_sym2_adjoint. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "b9f35093eb89",
+          "ts": "924c217c4c0e",
+          "lean": "2c335138f5f1",
+          "lean_statement": "e12910c35ca8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): lean.ref SL2.unitary_sym2_adjoint (MathlibExt/SL2GroupClebschGordan.lean:247-253, via sym2_adjoint_iso) proves sorry-free that Sym^2(V_1) (symSq K inside V(2) otimes V(2)) is stable under every g in unitary K (SU(2) at K = C) and linearly equivalent to V_0 oplus V_2 ((Fin 1 -> K) x (Fin 5 -> K)) via an equivariant isomorphism Theta intertwining repV 0 x repV 4 with repV 2 otimes repV 2."
+      },
+      {
+        "field_hash": {
+          "md": "51024e33cd6e",
+          "ts": "74b6afb41828",
+          "lean": "20447321f2bc",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:47:23.672Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "lean/QOU/EightfoldWay/Sym2GateParity.lean:61 'def sym2Indices (twoJ) := (range (twoJ+1)).filter (k % 2 = twoJ % 2)' encodes the Clebsch\u2013Gordan answer as a definition; Sym2AdjointSpinTwo.lean docstring: 'The decomposition Sym\u00b2(V\u2081) \u2245 V\u2080 \u2295 V\u2082 is not proved here'; statement claims 'Sym\u00b2(V\u2081) \u2245 V\u2080 \u2295 V\u2082 \u2026 the traceless part \u2026 is the single simple object V\u2082'",
+        "notes": "adjoint_sym2_traceless_is_spin_two checks finite bookkeeping on the index model ({0,2} minus 0 is {2}, label twice_j=4, 6=1+5); no representation, isomorphism or SU(2) object appears, so the stated isomorphism is definitional laundering. The narrative proof rests on prop:su2-clebsch-gordan, itself cited only (Lean pending, bean ry2a). Proposed fix: add provedIn {cite: fulton-harris1991, locator: \u00a711} (case c) or restate as a corollary conditional on the cited Clebsch\u2013Gordan block, keeping the Lean as bookkeeping; full formalisation awaits the CG matrix model."
+      },
+      {
+        "field_hash": {
+          "md": "b9f35093eb89",
+          "ts": "7554fc8d9caa",
+          "lean": "10273a4402a4",
+          "lean_statement": "8e9370316b14"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T19:24:27.426Z",
+        "reviewed_sha": "78fb2e49a30c1bc95c7d6c223fb6b79f0f8ed6f0",
+        "evidence": "The narrative takes the j = 1 case of Clebsch-Gordan and the swap sign; Sl2Mod.sym2_adjoint_iso proves the same decomposition."
+      },
+      {
+        "field_hash": {
+          "md": "b6bb9ccd0477",
+          "ts": "025990058645",
+          "lean": "2c335138f5f1",
+          "lean_statement": "e12910c35ca8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
+      }
+    ],
+    "does_not_default_to_float": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:26.200Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "compute_no_mpf_to_float_cast": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:27.434Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "respects_archimedean_wall": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:28.934Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "code_is_commented": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:30.921Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "variables_typed": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:32.106Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "has_references_to_paper": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:33.483Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "connected_to_ci_pipeline": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:34.283Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "deprecated": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:35.127Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "uses_library_framework_appropriately": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:35.919Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "assertions_are_falsifiable": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:49:36.712Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Content block with no computation/script field; script-quality criteria apply to Python producers only."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:29.565Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Statement is the bare decomposition; graviton reading is in rem:sym2-adjoint-spin-two-gauge-not-lorentz (interprets:). Scope/encoding paragraphs are formalisation notes, not interpretation."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:30.347Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "In sec:emergence-spin-labels beside prop:spin-labels and ex:spin-labels-su2, whose spin-2 row it uses; no sibling states Sym^2(V_1)."
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:31.330Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Representation theory of the gauge SU(2) from thm:su2-emergence; no Real.*, numeric q or order hypothesis. Lean is finite Nat bookkeeping."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:32.356Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Proof is Clebsch-Gordan (cited fulton-harris1991) plus parity rule and dimension count; algebraic, no archimedean machinery."
+      }
+    ],
+    "uses-editorial-completeness": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:33.144Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "uses su2-emergence (G, V_1=Ad A), spin-labels, ex:spin-labels-su2 (dimension table), thm:ew-triplet-charge-spin-from-involution (Encoding paragraph); all cited in prose."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:33.934Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "severity": "minor",
+        "evidence": "md:15 'The electroweak spin label 2s of the charge-spin theorem is defined' (14/16): purpose not stated first (H3, H5).",
+        "notes": "Open the Encoding paragraph with its purpose: 'The spin label used for electroweak carriers cannot record the spin of V_2.' Then give spinDouble_ne_four and the pigeonhole lemma. Optionally move the GradedSpin sentences into the .ts authorNotes, since no Lean statement connects them to this proposition."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:34.757Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Statement, proof and scope paragraph each give 1+5=6 in a distinct role (claim, derivation, Lean fact); no deletable duplicate."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:35.611Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "md:15 'from having two values, not from the particular values chosen' restates bool_sector_not_injective_on_spins; contrast is the claim, passes with note."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:36.539Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:37.335Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:38.114Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:38.898Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:39.715Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:40.509Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:41.316Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:42.072Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "7b48647c734c",
+          "ts": "2c6ed74a1b42",
+          "lean": "f7418be553c2",
+          "lean_statement": "bae669123e45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-adjudicator-B",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-20T15:50:42.894Z",
+        "reviewed_sha": "9e5f5d771b9d330e27c4c4734650331ad8cf39dc",
+        "evidence": "Read md in full: no instance; dashes are en-dashes in names (Clebsch-Gordan, charge-spin); the four Lean facts are a substantive list; block ends on a content sentence."
       }
     ]
   }

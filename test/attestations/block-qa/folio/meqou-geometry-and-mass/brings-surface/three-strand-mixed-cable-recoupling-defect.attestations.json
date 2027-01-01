@@ -21,6 +21,86 @@
         },
         "reviewed_tree": "b0a44fdc16d0fe51653dfe8d33e8f2900d5f1be0",
         "evidence": "Cold-read verification (Tranche V2-9): inspected full statement, narrative proof, and Lean theorem QOU.StandardModel.N18Recoupling.mixed_cable_multiplicative_iff. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "3b048d1bfad0",
+          "ts": "b571270ba0b7",
+          "lean": "29c46277af80"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T15:16:07.527Z",
+        "evidence": "Independent check of QOU/StandardModel/N18MixedCableRecouplingDefect.lean against mixed-cable-recoupling-defect.md & -proof.md: all 7 items map verbatim to tl_recoupling_weights (1), recoupling_sq (2), glued_trace_eq & mixed_cable_defect (3), mixed_cable_multiplicative_iff under [NoZeroDivisors R] and \u03b4\u00b2-2\u22600 (4), central_piece_balanced (5), generator_site_trace & generator_site_defect (6), and reaction_defect & defect_coefficient_forms (7), plus glued_trace_eq_hookF bridge. 0 sorry, no custom axioms.",
+        "notes": "Independent narrative-Lean verification by Antigravity W7 (did not author PR #15443): narrative statement & proof match the Lean module verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "3b048d1bfad0",
+          "ts": "6de56abb1ca1",
+          "lean": "e7f34de2efb8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T17:18:34.000Z",
+        "evidence": "FAIL (drift: narrative claims more than the Lean proves; unstated hypotheses). The seven displayed identities themselves match the Lean. Preamble: rank-two hook space, the two diagonal bases and F are the setting; gluedTrace is DEFINED on bare coefficient pairs as a0*(FBF)_00 + a1*(FBF)_11 (conjDiag), so Tr(A FBF) is accurate, but that this is the trace of the two glued pieces is only shown for the model module R x R in MathlibExt.QuantumSixJ.SpinHalfHookTrace.trace_piece_mul_eq_gluedTrace (cleared pieces, hookF up to gauge and a factor delta); the narrative does not mark the preamble as the setting. Item 1: displayed identity = tl_recoupling_weights (Ring H, delta central, e1^2=delta e1, e1e2e1=e1) OK. The sentence 'So the two transition weights between the bases are 1/[2]^2 and [3]/[2]^2' is NOT in that theorem: it divides by delta (invertibility never assumed; R and H arbitrary) and reads p1 p2 p1 as a transition weight, an interpretation. Lean has only the cleared weights 1,[3] (hookF_weights) and the normalised form under u*delta=1 (sum_normalised_hookF). Item 2: recoupling_sq, CommRing R, u3=delta^2-1 OK; proof arithmetic OK. Item 3: glued_trace_eq, mixed_cable_defect OK; proof coefficient bookkeeping OK. 'FBF is [2]^2 times the matrix of B in the first basis' is literally true only when delta is invertible (F^-1 = F/delta^2); unstated. Item 4: mixed_cable_multiplicative_iff, NoZeroDivisors and delta^2-2 != 0 both stated OK. Item 5: statement matches central_piece_balanced (conclusion keeps the factor c, hz only for E01) but omits that tau: H -> R, R commutative, c in R; Lean needs only tau(xy)=tau(yx), not linearity. Proof step matches the Lean rewrite. Proof's closing sentence 'A piece central in the cable window, such as a full twist, therefore has equal weights and passes item 4' is not proved: needs c cancellable, E_ij actual matrix units of the hook block, and tau(z E_ii) identified with a_i; none is in the Lean. Item 6: 'a crossing on strands 1,2 has weights -q^-1, q' is asserted as fact; in Lean these four values are simply substituted into gluedTrace (no crossing, no sigma defined, nothing derived). generator_site_trace needs q*qi=1; generator_site_defect does not. Narrative's blanket q invertible is harmless but q in R invertible is never stated. Item 7: reaction_defect (no q*qi=1) and defect_coefficient_forms (first form by ring, second needs q*qi=1) match; weights alpha - beta q^-1, alpha + beta q again an unproved input (sigma undefined in the block). Proof remark 'at q=1 ... the defect is already present for the symmetric group' needs 2 != 0, unstated.",
+        "notes": "Independent adversarial review, not the author; Lean read, not built. Blocking: item 1 'So ...' sentence (unstated delta invertible, not the content of the cited theorem), item 6/7 crossing weights stated as fact with no convention for sigma, proof item 5 closing overclaim. Non-blocking: preamble not marked as setting, item 5 codomain of tau / ring of c, q invertibility, q=1 remark. The earlier pass entry (2026-12-24) records ts b571270ba0b7 and lean 29c46277af80; the files on disk now hash to the values in this entry, so that pass predates the current .ts and .lean. qa-block-verdicts.py compares md only, which is why it still prints FRESH."
+      },
+      {
+        "field_hash": {
+          "md": "4d99bd064d1c",
+          "ts": "6de56abb1ca1",
+          "lean": "e7f34de2efb8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-31b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T17:22:05.000Z",
+        "evidence": "FAIL on one remaining sentence in the proof; all seven statement items now agree with the Lean. Preamble: R commutative ring, delta in R, [2]=delta, [3]=delta^2-1; rank-two space, the two diagonal bases and F=[[-1,[3]],[1,1]] are now marked '*Setting.*' and 'the reading, not part of what is proved'; F = Lean `recoupling`. OK. Item 1: identity = tl_recoupling_weights (Ring H, delta central, e1^2=delta e1, e1e2e1=e1; all stated). Normalised forms now under 'when delta is invertible' and are an equivalent rewriting of the hypothesis and the conclusion (divide by delta^3), not a stronger claim; cleared weights 1,[3] summing to [2]^2 = hookF_weights. OK. Proof: delta central step = Lean `h`; reading sentence marked 'In the setting this is read as'. Nit: proof calls both p_i idempotents, p_2 is one only with e2^2=delta e2, which item 1 does not assume (unused). Item 2: recoupling_sq; entries of F^2 checked by hand. OK. Item 3: glued_trace_eq, mixed_cable_defect (gluedTrace is defined through conjDiag = diagonal of F diag(b) F, so Tr(A FBF) is exact); no hypotheses in Lean, none in text. Proof coefficients 2-[2]^2 and 2[3]-[2]^2=[2]^2-2 checked; 'matrix of B in the first basis' now conditioned on [2] invertible and the entry computation said to need no inverse. OK. Item 4: mixed_cable_multiplicative_iff; NoZeroDivisors and [2]^2 != 2 both stated; the clause after the colon is a gloss. OK. Item 5: central_piece_balanced; H ring, tau: H -> R any map with tau(xy)=tau(yx), c in R, five elements, two hypotheses, z commutes with E01 only, conclusion keeps the factor c: exact. Proof chain tau(zE01E10)=tau(E01 z E10)=tau(zE10E01) is the Lean rewrite; the full-twist sentence is now conditional (c cancellable, E_ij matrix units) and ends 'That identification is not formalised'. OK. Item 6: q invertible and delta=q+q^-1 stated; sigma_i=q-e_i introduced as a convention; weight q-delta=-q^-1 on the delta-eigenspace of e_i needs exactly delta=q+q^-1, weight q on the kernel: correct. Index check: SpinHalfHook hookBasis1/2 and hookF put index 0 = colour 0 = eigenvalue delta, index 1 = eigenvalue 0; SpinHalfHookTrace.piece1 delta a0 a1 = a0 e1 + a1(delta - e1) puts a0 on the delta-eigenspace and trace_piece_mul_eq_gluedTrace gives the same a0(b0+[3]b1)+a1([3]b0+b1); same-channel weight 1 agrees with item 1 (p1p2p1=[2]^-2 p1) for index 0, and tr((1-p1)(1-p2))=[2]^-2 on the hook for index 1. sigma=q-delta p=(q-delta)p+q(1-p) gives (a0,a1)=(-q^-1,q) = Lean generator_site_trace arguments (-qi, q). Trace q^2+q^-2-2[3]=-[2]^2 uses q q^-1=1 (Lean hq); defect = generator_site_defect. OK. Item 7: reaction_defect and defect_coefficient_forms match; weights follow from sigma of item 6; Q(Q+4)+2 and h^2+2 checked. Nit: q invertible and delta=q+q^-1 are carried only by 'with sigma_i as in item 6'. BLOCKING, proof item 7 last sentence: 'At q = 1 the coefficient is 2, so when 2 != 0 the defect is already present for the symmetric group.' False in the stated generality (R any commutative ring) and not in the Lean (the docstring of defect_coefficient_forms says only 'at q = 1 it is 2'). At q=1, delta=2, the defect is -([2]^2-2)[2]^2 beta beta' = -8 beta beta'; over Z/4 or Z/8 one has 2 != 0 and the defect vanishes for all beta, beta'.",
+        "notes": "Independent adversarial re-review, not the author; Lean read (N18MixedCableRecouplingDefect.lean, MathlibExt/QuantumSixJ/SpinHalfHook.lean, SpinHalfHookTrace.lean), not built. Proof .md sha12 d3e1545d3706, proof .ts 29575cefdad0. All four blocking points of the 2026-12-31 review are resolved. Exact change needed for a pass: replace the last sentence of the proof of item 7 by e.g. 'At q = 1 the coefficient [2]^2 - 2 is 2 and the defect is -8 beta beta'; it is nonzero whenever 8 beta beta' != 0, for instance for beta beta' != 0 in a domain of characteristic not 2, so the defect is already present for the symmetric group.' (or delete the clause after 'the coefficient is 2'). Optional: proof item 1 'the idempotents p_i' -> 'the elements p_i'; item 7 'with q, delta and sigma_i as in item 6'. Unmarked motivational sentences (proof opening, 'all four transition weights were 1/2') are explanation, not claims; not blocking."
+      },
+      {
+        "field_hash": {
+          "md": "e7e801553df4",
+          "ts": "6de56abb1ca1",
+          "lean": "e7f34de2efb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-31c",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T17:24:33.000Z",
+        "evidence": "PASS. Every statement item and every proof step read against N18MixedCableRecouplingDefect.lean; all identities also brute-forced over Z/2, Z/3, Z/4, Z/6, Z/8, Z/9 (all delta, incl. delta=0 and delta^2=2; all invertible q). Preamble: R commutative, delta in R, [2]=delta, [3]=delta^2-1; rank-two space, the two bases and F=[[-1,[3]],[1,1]] marked '*Setting.*' and 'the reading, not part of what is proved'; F = Lean `recoupling`. Item 1: = tl_recoupling_weights (Ring H, delta central, e1^2=delta e1, e1e2e1=e1, all stated; no e2^2 needed and none used). Normalised forms are under 'when delta is invertible' and are the hypothesis and the conclusion divided by delta^3 (p1^2=p1 follows from e1^2=delta e1), not a stronger claim; cleared weights 1,[3] sum to [2]^2 in any ring. Item 2: = recoupling_sq; F^2 entries 1+[3], -[3]+[3], -1+1 checked. Item 3: = glued_trace_eq + mixed_cable_defect, no hypotheses in either; gluedTrace is defined via conjDiag = diagonal of F diag(b) F, so Tr(A FBF) is exact; proof coefficients 2-[2]^2 on a_i b_i and 2[3]-[2]^2=[2]^2-2 on a_i b_j checked; the 'matrix of B in the first basis' clause is conditioned on [2] invertible and the entries are said to need no inverse. Item 4: = mixed_cable_multiplicative_iff; NoZeroDivisors and [2]^2 != 2 both stated; 'left side vanishes' is the Lean equation after sub_eq_zero; proof = Lean (mul_eq_zero twice). Item 5: = central_piece_balanced exactly (H ring, tau any map H -> R with tau(xy)=tau(yx), c in R, two hypotheses, z commutes with E01 only, conclusion keeps c); proof chain is the Lean rewrite; the full-twist sentence is conditional (c cancellable, E_ij matrix units) and ends 'That identification is not formalised'. Item 6: q invertible, delta=q+q^-1, sigma_i=q-e_i stated as the convention; weights -q^-1, q correct in any ring; trace -[2]^2 = generator_site_trace (uses q q^-1=1), defect = generator_site_defect; holds at delta=0 (e.g. Z/2, q=1). Item 7: = reaction_defect + defect_coefficient_forms; hypotheses now carried explicitly ('with q, delta and sigma_i as in item 6'); difference of weights -beta[2]; [2]=Q+2 and [2]^2-h^2=4 checked. The sentence that blocked review ...31b is now 'At q = 1 the coefficient [2]^2 - 2 is 2', which is true in every commutative ring (Z/2: 0=2; Z/4: 2) and is what the Lean docstring says; the false 'defect already present' clause is gone. 'idempotents p_i' is now 'elements p_i'. No conclusion is stronger than the Lean and no Lean hypothesis is missing.",
+        "notes": "Independent adversarial third review, not the author; Lean read (N18MixedCableRecouplingDefect.lean; SpinHalfHook/SpinHalfHookTrace for the index convention as checked in ...31b; lean hash unchanged since then), not built. Proof .md sha12 3d0a55f271f2, proof .ts 29575cefdad0. Optional, not blocking: (a) proof item 3 last sentence 'The trace would factorise if all four transition weights were 1/2' presupposes 2 and [2] invertible; it is true wherever it is meaningful and has no counterexample (it is undefined, not false, over Z/2 or Z/6), but a ring-safe wording is 'The trace factorises identically when the two cleared weights 1 and [3] coincide, that is when [2]^2 = 2; the defect coefficient 2 - [2]^2 = 1 - [3] is their difference.' (b) the proof's opening sentence about a rank-one cut is motivation (Lean has only the trivial scalar_cable_multiplicative); could be prefixed 'In the reading of the setting'. (c) item 1 uses the letter delta for a central element of the ring H while the preamble puts delta in R; harmless (Lean has delta : H there)."
+      },
+      {
+        "field_hash": {
+          "md": "e7e801553df4",
+          "ts": "43e8080e1ee2",
+          "lean": "e7f34de2efb8",
+          "lean_statement": "7c2bde3115fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

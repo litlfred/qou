@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Canonical Rosso--Jones bilinear form on $R(H_r(q))$ and two-row non-degeneracy",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-cohomological-embedding"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-rosso-jones-hecke-canonical-bilinear-form"

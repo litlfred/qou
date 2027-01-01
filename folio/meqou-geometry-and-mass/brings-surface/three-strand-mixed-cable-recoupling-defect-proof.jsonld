@@ -13,12 +13,17 @@
   "label": "prf:three-strand-mixed-cable-recoupling-defect",
   "kind": "proof",
   "title": "Proof of prop:three-strand-mixed-cable-recoupling-defect",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-three-strand-mixed-cable-recoupling-defect"
+  ],
   "tags": [
     "temperley-lieb",
     "recoupling",
     "three-strand",
     "multiplicativity-defect"
   ],
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect",
+  "leanVerified": true,
   "text": "three-strand-mixed-cable-recoupling-defect-proof.md",
   "provenance": "authored"
 }

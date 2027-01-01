@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:sl2-adjoint-symmetric-square-decomposition",
+  renamedFrom: ["prop:sym2-adjoint-traceless-spin-two"],
   title: "Symmetric square of the adjoint $\\mathfrak{sl}_2$ triplet: $\\mathrm{Sym}^2(V_1) \\cong V_0 \\oplus V_2$",
   lean: {
     ref: "qou:SL2.unitary_sym2_adjoint",

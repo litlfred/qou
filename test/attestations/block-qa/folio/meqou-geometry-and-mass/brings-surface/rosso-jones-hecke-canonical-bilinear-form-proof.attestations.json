@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/knots-particles-confinement/rj-canonical-inner-product-proof",
-    "path": "folio/meqou-standard-model/knots-particles-confinement/rj-canonical-inner-product-proof"
+    "id": "folio/meqou-geometry-and-mass/brings-surface/rosso-jones-hecke-canonical-bilinear-form-proof",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/rosso-jones-hecke-canonical-bilinear-form-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -183,7 +183,7 @@
         "reviewed_at": "2026-11-15T21:56:03.815Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
-        "evidence": "(i) was checked exactly. The weights w₍₃₎ and w₍₂,₁₎ match d_λ/[2]³. The Rosso–Jones closed form (iii) holds at r = 3 for s = 1, 2, 4, 5, 7 (sympy, c_rj.py) and at r = 2, s = 3, where it gives Jones = t + t³ − t⁴. False step in proof (ii) (prf:5): \"Any other bilinear form diagonal in {χ_λ} and normalized at the identity differs only by rescaling z\". This contradicts statement (ii) (md:28) and the authorNote that withdraws exactly this claim. Counterexample by dimension count at r = 4: three two-row classes give a 2-parameter family of normalised diagonal forms, but z is 1 parameter."
+        "evidence": "(i) was checked exactly. The weights w\u208d\u2083\u208e and w\u208d\u2082,\u2081\u208e match d_\u03bb/[2]\u00b3. The Rosso\u2013Jones closed form (iii) holds at r = 3 for s = 1, 2, 4, 5, 7 (sympy, c_rj.py) and at r = 2, s = 3, where it gives Jones = t + t\u00b3 \u2212 t\u2074. False step in proof (ii) (prf:5): \"Any other bilinear form diagonal in {\u03c7_\u03bb} and normalized at the identity differs only by rescaling z\". This contradicts statement (ii) (md:28) and the authorNote that withdraws exactly this claim. Counterexample by dimension count at r = 4: three two-row classes give a 2-parameter family of normalised diagonal forms, but z is 1 parameter."
       },
       {
         "field_hash": {
@@ -548,6 +548,20 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "lean.ref QOU.MassTheory.rj_canonical_inner_product does not resolve; the declaration is QOU.Archimedean.rj_canonical_inner_product in lean/QOU/MassTheory/rj_canonical_inner_product.lean (generic R: z=q^2/[2], hook product identity, part iii at r=2), with h3_markov_rossoJones / RossoJonesH4 covering r=3,4. Partial: part (i) descent and part (iii) for general r are not formal. Needs lean.ref repoint (no sibling .lean to add to).",
         "notes": "lean.ref QOU.MassTheory.rj_canonical_inner_product does not resolve; the declaration is QOU.Archimedean.rj_canonical_inner_product in lean/QOU/MassTheory/rj_canonical_inner_product.lean (generic R: z=q^2/[2], hook product identity, part iii at r=2), with h3_markov_rossoJones / RossoJonesH4 covering r=3,4. Partial: part (i) descent and part (iii) for general r are not formal. Needs lean.ref repoint (no sibling .lean to add to)."
+      },
+      {
+        "field_hash": {
+          "md": "eecb32f191ae",
+          "ts": "1bc102a8569a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

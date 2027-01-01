@@ -13,6 +13,9 @@
   "label": "prf:two-channel-symmetric-vanishing-functional-uniqueness",
   "kind": "proof",
   "title": "Proof of cor:two-channel-symmetric-vanishing-functional-uniqueness",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness"
+  ],
   "tags": [
     "two-strand",
     "symmetric-channel",

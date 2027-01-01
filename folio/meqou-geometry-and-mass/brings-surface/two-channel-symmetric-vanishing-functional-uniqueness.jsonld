@@ -13,6 +13,9 @@
   "label": "cor:two-channel-symmetric-vanishing-functional-uniqueness",
   "kind": "corollary",
   "title": "Uniqueness of linear functionals vanishing on the symmetric channel of a two-idempotent split algebra",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-two-strand-singlet-unit-trace"
+  ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-two-channel-symmetric-vanishing-functional-uniqueness"
   ],
@@ -24,5 +27,6 @@
   ],
   "leanRef": "qou:QOU.Archimedean.gauge_coupling_uniqueness",
   "text": "two-channel-symmetric-vanishing-functional-uniqueness.md",
+  "leanSource": "two-channel-symmetric-vanishing-functional-uniqueness.lean",
   "provenance": "authored"
 }

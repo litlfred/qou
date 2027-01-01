@@ -5,3 +5,5 @@ $$
 $$
 
 *namely $\lambda = \varphi(e_-)\,\psi(e_-)^{-1}$.*
+
+*Scope.* In a braided tensor category where $V_-$ is identified with the monoidal unit (which holds when the self-duality pairing is the volume pairing; see [the singlet remark](#rem:two-strand-singlet-unit-trace)), $\mathrm{tr}_\tau(e_-)$ is a unit of $R$ and the conclusion fixes every $R$-linear functional vanishing on the symmetric channel up to a single scalar.

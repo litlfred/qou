@@ -13,6 +13,9 @@
   "label": "prf:oriented-closed-braid-winding-form",
   "kind": "proof",
   "title": "Proof of prop:oriented-closed-braid-winding-form",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-oriented-closed-braid-winding-form"
+  ],
   "tags": [
     "winding-form",
     "quantum-group",

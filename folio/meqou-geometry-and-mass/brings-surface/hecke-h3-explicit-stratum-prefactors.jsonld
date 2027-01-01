@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Explicit Markov-trace prefactors $\\alpha_0, \\alpha_1, \\alpha_2, \\alpha_3$ on $H_3(R, q)$",
   "uses": [
-    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/prop-hecke-h3-cocenter-length-filtration"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-hecke-h3-explicit-stratum-prefactors"
@@ -26,5 +27,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.ExplicitAlphaKH3.explicit_alpha_k_h3",
   "text": "hecke-h3-explicit-stratum-prefactors.md",
+  "leanSource": "hecke-h3-explicit-stratum-prefactors.lean",
   "provenance": "authored"
 }

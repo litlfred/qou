@@ -13,6 +13,16 @@
   "label": "prf:rosso-jones-hecke-canonical-bilinear-form",
   "kind": "proof",
   "title": "Proof of prop:rosso-jones-hecke-canonical-bilinear-form",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-rosso-jones-hecke-canonical-bilinear-form",
+    "papers/meqou-geometry-and-mass/blocks/rem-markov-z-reconciliation",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-recursive-reducer"
+  ],
+  "cites": [
+    "references/rosso-jones1993",
+    "references/jones1987"
+  ],
   "tags": [
     "rosso-jones",
     "markov-trace",

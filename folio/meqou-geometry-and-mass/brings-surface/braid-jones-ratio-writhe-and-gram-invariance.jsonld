@@ -13,6 +13,9 @@
   "label": "prop:braid-jones-ratio-writhe-and-gram-invariance",
   "kind": "proposition",
   "title": "Exact writhe-difference ratio law for braid values and positive-rescaling invariance of Gram linear programmes",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form"
+  ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-braid-jones-ratio-writhe-and-gram-invariance"
   ],
@@ -27,5 +30,6 @@
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.MarkovTraceRatioExact.markov_trace_ratio_exact",
   "text": "braid-jones-ratio-writhe-and-gram-invariance.md",
+  "leanSource": "braid-jones-ratio-writhe-and-gram-invariance.lean",
   "provenance": "authored"
 }

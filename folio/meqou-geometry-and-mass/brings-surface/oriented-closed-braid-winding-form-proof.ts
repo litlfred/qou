@@ -5,4 +5,5 @@ export default proof({
   title: "Proof of prop:oriented-closed-braid-winding-form",
   proves: "prop:oriented-closed-braid-winding-form",
   tags: ["winding-form", "quantum-group", "oriented-braid"],
+  uses: ["prop:oriented-closed-braid-winding-form"],
 });

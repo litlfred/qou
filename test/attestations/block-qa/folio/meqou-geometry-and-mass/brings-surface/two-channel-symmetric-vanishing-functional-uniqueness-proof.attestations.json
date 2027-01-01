@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-theory/gauge-coupling-uniqueness-proof",
-    "path": "folio/meqou-standard-model/mass-theory/gauge-coupling-uniqueness-proof"
+    "id": "folio/meqou-geometry-and-mass/brings-surface/two-channel-symmetric-vanishing-functional-uniqueness-proof",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/two-channel-symmetric-vanishing-functional-uniqueness-proof"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -183,7 +183,7 @@
         "reviewed_at": "2026-11-15T21:56:03.436Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "minor",
-        "evidence": "(S↔P column of cor:gauge-coupling-uniqueness row) Sibling `.lean:81` (ref resolves only there) proves: two maps R→R satisfying φ r = r·φ 1, with ψ 1 a unit, are proportional (one-dimensionality of Hom_R(R,R)). A⊗A, braid-invariance, the singlet summand and e₋ are absent; the file's own docstring (:45-47) says the identification with the two-strand coupling space \"is not formalised\". Honest, but the statement's content is not encoded. Proof (prf:1): divides by tr_τ(e₋) without stating it is a unit in R; uses \"φ vanishing on V₊\", which the statement does not assume (needs V₊ to have no trivial summand, unargued)"
+        "evidence": "(S\u2194P column of cor:gauge-coupling-uniqueness row) Sibling `.lean:81` (ref resolves only there) proves: two maps R\u2192R satisfying \u03c6 r = r\u00b7\u03c6 1, with \u03c8 1 a unit, are proportional (one-dimensionality of Hom_R(R,R)). A\u2297A, braid-invariance, the singlet summand and e\u208b are absent; the file's own docstring (:45-47) says the identification with the two-strand coupling space \"is not formalised\". Honest, but the statement's content is not encoded. Proof (prf:1): divides by tr_\u03c4(e\u208b) without stating it is a unit in R; uses \"\u03c6 vanishing on V\u208a\", which the statement does not assume (needs V\u208a to have no trivial summand, unargued)"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -499,6 +499,22 @@
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of a single four-sentence proof paragraph. None of the ten constructions is present; this is a genuine proof with a stated argument (factor through the singlet summand; completeness gives exactly one; compute the scalar), unlike the assertion-only prf:gauge-conformal-invariance elsewhere in this chapter. Ends on the QED box.",
         "notes": "Two content items reported to the batch, not failed here. (1) UNSTATED INVERTIBILITY STEP: the proof concludes 'with $\\lambda = \\phi(e_-)/\\mathrm{tr}_\\tau(e_-) \\in R$' - for lambda to lie in R = Z[q^{+-1/2},(q-q^{-1})^{-1}] the trace must be a UNIT of R, not merely nonzero, and that is never checked. The block's own witness (computations/probes/gauge-coupling-uniqueness-probe.witness.json, assertion 'tr_M_e_minus_nonzero_at_q_0') verifies only NON-VANISHING, which is strictly weaker. (2) NOTATION: the proof introduces $\\phi \\colon E \\to R$, but E is defined nowhere in the block and notation-collisions states that bare $E$ is NOT USED in this paper (use $\\mathcal{S}_p$, $\\mathfrak{E}$, $\\mathcal{E}_q$ or $E_{\\mathfrak{H}}$). The corollary it proves writes the domain as $A \\otimes A$; use that."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8590fbe3d8ab",
+          "ts": "0b0d69cf8632"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }
