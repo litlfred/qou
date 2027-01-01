@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-Q-value-transition-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:Q-value-transition-properties",
+  "kind": "remark",
+  "title": "Crossing-level decomposition, the $q$-anomaly, and non-conservation of $\\mathcal{Q}_q$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-Q-value-transition",
+    "papers/meqou-standard-model/blocks/conj-q-integer-mass-formula",
+    "papers/meqou-standard-model/blocks/prop-nuclear-groebner-reduction",
+    "papers/meqou-standard-model/blocks/def-hadron-q-self-correction",
+    "papers/meqou-standard-model/blocks/prop-hadron-q-self-correction-sign",
+    "papers/meqou-geometry-and-mass/blocks/def-q-momentum"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-Q-value-transition",
+  "tags": [
+    "q-value",
+    "transition-energy",
+    "beta-decay",
+    "crossing-change",
+    "recoil",
+    "kinetic-energy",
+    "skein",
+    "q-anomaly"
+  ],
+  "text": "q-value-transition-properties.md",
+  "provenance": "authored"
+}

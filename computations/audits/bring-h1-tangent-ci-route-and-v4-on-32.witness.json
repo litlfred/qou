@@ -1,8 +1,8 @@
 {
   "engine": "exact-rational",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T13:34:44.140494+00:00",
-  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:36:42.681304+00:00",
+  "commitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "assertions": [
     {
       "name": "the seven rows are orthonormal for the class-weighted inner product",
@@ -186,11 +186,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1155,
+  "durationMs": 5,
   "computation": "bring-h1-tangent-ci-route-and-v4-on-32",
   "scriptFile": "bring_h1_tangent_ci_route_and_v4_on_32_probe.py",
-  "scriptHash": "e851d0966f9d",
-  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
+  "scriptHash": "8acdccacf4dc",
+  "scriptCommitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -200,13 +200,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

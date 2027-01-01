@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "gurevich-saponov2012-braided-algebras",
-  "type": "article",
+  "type": "article-journal",
   "title": "Braided algebras and their applications to noncommutative geometry",
   "author": [
     {
@@ -16,10 +16,15 @@
   "issued": {
     "date-parts": [
       [
-        2012
+        2013
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/1211.5506",
-  "note": "ACCESS: light ingest. arXiv:1211.5506v1 [math.QA], 23 Nov 2012, identified from the first page; journal venue not verified here. Open-access arXiv preprint; PDF held in litlfred/qou-private commit cb48742d2 (uploads/1211.5506v1.pdf), from the 2026-12-13 project uploads, not committed here."
+  "note": "ACCESS: light ingest. arXiv:1211.5506v1 [math.QA] (23 Nov 2012, preprint year retained in key); published in Adv. Appl. Math. 51(2) (2013), 228-253, DOI 10.1016/j.aam.2013.02.004. PDF held in litlfred/qou-private commit cb48742d2 (uploads/1211.5506v1.pdf).",
+  "container-title": "Advances in Applied Mathematics",
+  "volume": "51",
+  "issue": "2",
+  "page": "228-253",
+  "DOI": "10.1016/j.aam.2013.02.004"
 }

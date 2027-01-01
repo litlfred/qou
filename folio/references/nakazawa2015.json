@@ -1,0 +1,117 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nakazawa2015",
+  "type": "article-journal",
+  "title": "The first evidence of a deeply bound state of Xi--14N system",
+  "author": [
+    {
+      "family": "Nakazawa",
+      "given": "K."
+    },
+    {
+      "family": "Endo",
+      "given": "Y."
+    },
+    {
+      "family": "Fukunaga",
+      "given": "S."
+    },
+    {
+      "family": "Hoshino",
+      "given": "K."
+    },
+    {
+      "family": "Hwang",
+      "given": "S. H."
+    },
+    {
+      "family": "Imai",
+      "given": "K."
+    },
+    {
+      "family": "Ito",
+      "given": "H."
+    },
+    {
+      "family": "Itonaga",
+      "given": "K."
+    },
+    {
+      "family": "Kanda",
+      "given": "T."
+    },
+    {
+      "family": "Kawasaki",
+      "given": "M."
+    },
+    {
+      "family": "Kim",
+      "given": "J. H."
+    },
+    {
+      "family": "Kinbara",
+      "given": "S."
+    },
+    {
+      "family": "Kobayashi",
+      "given": "H."
+    },
+    {
+      "family": "Mishina",
+      "given": "A."
+    },
+    {
+      "family": "Ogawa",
+      "given": "S."
+    },
+    {
+      "family": "Shibuya",
+      "given": "H."
+    },
+    {
+      "family": "Sugimura",
+      "given": "T."
+    },
+    {
+      "family": "Soe",
+      "given": "M. K."
+    },
+    {
+      "family": "Takahashi",
+      "given": "H."
+    },
+    {
+      "family": "Takahashi",
+      "given": "T."
+    },
+    {
+      "family": "Tint",
+      "given": "K. T."
+    },
+    {
+      "family": "Umehara",
+      "given": "K."
+    },
+    {
+      "family": "Yoon",
+      "given": "C. S."
+    },
+    {
+      "family": "Yoshida",
+      "given": "J."
+    }
+  ],
+  "container-title": "Progress of Theoretical and Experimental Physics",
+  "volume": "2015",
+  "issue": "3",
+  "page": "033D02",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1093/ptep/ptv008",
+  "note": "Checked against Crossref (doi:10.1093/ptep/ptv008) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

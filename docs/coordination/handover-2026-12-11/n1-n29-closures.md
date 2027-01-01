@@ -7,7 +7,7 @@ updated: 2026-12-11T14:12Z
 # Close and group the N1–N29 items
 
 ## Goal and state
-Strangle the named-choice register (folio/quantum-observable-universe/introduction/intro-named-choices.md) to zero under milestone bean qou-nt00 "N-table to zero". Ratchet `scripts/named-choices-ratchet.py --check` (strict lean-qa gate `named-choices`); main baseline now 13 active (N1 N12 N18 N20 N24 N26 N28 N32 N34 N37 N45 N46 N47; other threads have since added and retired IDs). All of this thread's work is merged: grouped table and closures (#11326), action typing (#11349), milestone beans (#11332), Route A antiparticle = dual weights (rebuilt into merge train #11812), qou-nt10 positron sweep (#11774), bean nt10 (#11723).
+Strangle the named-choice register (folio/meqou-foundations/introduction/intro-named-choices.md) to zero under milestone bean qou-nt00 "N-table to zero". Ratchet `scripts/named-choices-ratchet.py --check` (strict lean-qa gate `named-choices`); main baseline now 13 active (N1 N12 N18 N20 N24 N26 N28 N32 N34 N37 N45 N46 N47; other threads have since added and retired IDs). All of this thread's work is merged: grouped table and closures (#11326), action typing (#11349), milestone beans (#11332), Route A antiparticle = dual weights (rebuilt into merge train #11812), qou-nt10 positron sweep (#11774), bean nt10 (#11723).
 
 ## Open PRs and branches
 - None open. All local branches are pushed (claude/named-choices-grouped, claude/action-typing-table, claude/borromean-two-routes, claude/beans-ntable-milestone, claude/beans-nt10); all merged or superseded.

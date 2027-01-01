@@ -4902,5 +4902,11 @@
     }
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "producerRetiredToFshGuts": {
+    "retiredInCommit": "89adf5d975b2946950c9a74966a2f313ede65c8a",
+    "lastLiveCommit": "395c9c1bc6a90545edff55d9ee1f874ac972a17d",
+    "originalPath": "computations/nuclear/c1_qalpha_b2b4gamma_energy_min_probe.py",
+    "reason": "C1 producer retired to fsh-guts in 89adf5d975b2 (2026-12-22); frozen witness kept as preregistered negative-arm record read by c1prime_nmax_convergence_probe.py"
+  }
 }

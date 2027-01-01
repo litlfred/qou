@@ -16,13 +16,13 @@
   "uses": [
     "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
     "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
-    "papers/quantum-observable-universe/blocks/conj-os-reflection-positivity-from-reeb"
+    "papers/meqou-annexes/blocks/conj-os-reflection-positivity-from-reeb"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap",
   "cites": [
     "references/jaffe2006",
-    "references/bichon2003",
-    "references/bichon-derijdt-vaes2006"
+    "references/bichon-derijdt-vaes2006",
+    "references/banica1998-quantum-subfactors"
   ],
   "tags": [
     "yang-mills",

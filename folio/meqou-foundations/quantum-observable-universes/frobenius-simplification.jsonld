@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-frobenius-simplification",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:frobenius-simplification",
+  "kind": "remark",
+  "title": "Frobenius structure of the C gauge algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-foundations/blocks/ex-instanton",
+    "papers/meqou-foundations/blocks/ex-irreducible-connection",
+    "papers/meqou-foundations/blocks/rem-q-torsion-existence"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
+  "tags": [
+    "frobenius",
+    "hopf-algebra",
+    "gauge-theory"
+  ],
+  "text": "frobenius-simplification.md",
+  "provenance": "authored"
+}

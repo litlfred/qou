@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-torus-evaluation-block-rank",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:torus-evaluation-block-rank",
+  "kind": "remark",
+  "title": "The torus-knot evaluation matrix is block-diagonal, so its rank is bounded below five",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-genus-from-hecke-completeness"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/lem-genus-from-hecke-completeness",
+  "tags": [
+    "torus-knot",
+    "hecke-algebra",
+    "rank",
+    "genus",
+    "structural-obstruction"
+  ],
+  "text": "torus-evaluation-block-rank.md",
+  "provenance": "authored"
+}

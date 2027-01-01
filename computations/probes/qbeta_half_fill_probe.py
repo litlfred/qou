@@ -47,8 +47,17 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 # Reuse the canonical TypedB3Distribution from the sector classifier.
 HERE = Path(__file__).resolve().parent

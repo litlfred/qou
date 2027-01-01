@@ -109,7 +109,8 @@ def run():
 
 if __name__ == "__main__":
     r = run()
-    f = lambda x: f"{float(x):.6g}"  # noqa: E731  (display only; every comparison is exact)
+    from decimal import Decimal
+    f = lambda x: str(Decimal(f"{Decimal(x.numerator) / Decimal(x.denominator):.6g}").normalize())  # noqa: E731  (display only; every comparison is exact)
     ok = all(r["checks"].values())
     out = {"computation": "h2plus-hcut-ims", "issue": 16411, "arithmetic": "exact rationals",
            "transitions": {"low": [str(x) for x in T_LO], "high": [str(x) for x in T_HI]},

@@ -13,5 +13,5 @@ The cone with vertex `0` over the first curve is moved to the cone with vertex `
 curve, since it leaves the ball at `x`. The rays from `p` through `x` and through `flat p x` are the same. In the hyperplane picture
 the rays are then turned into parallel lines, and the integral along the lines gives `1/r³` (`integral_flat`).
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
 -/

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:05:58.491502+00:00",
-  "commitSha": "e7afa59ef5604b4016142c9c7541fb089b562e87",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T05:18:46.325896+00:00",
+  "commitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "assertions": [
     {
       "name": "undershoot_is_not_consistent",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 37,
+  "durationMs": 7,
   "computation": "b3-is-the-deuteron-deficit",
   "scriptFile": "b3_is_the_deuteron_deficit_probe.py",
-  "scriptHash": "88ac6a509786",
-  "scriptCommitSha": "e7afa59ef5604b4016142c9c7541fb089b562e87",
+  "scriptHash": "fde77f667d94",
+  "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 60,
@@ -36,13 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

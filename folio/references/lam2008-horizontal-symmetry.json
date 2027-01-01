@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "lam2008-horizontal-symmetry",
   "type": "article-journal",
-  "title": "The Horizontal Symmetry for Neutrino Mixing",
+  "title": "Determining Horizontal Symmetry from Neutrino Mixing",
   "author": [
     {
       "family": "Lam",
@@ -23,5 +23,7 @@
   "URL": "https://doi.org/10.1103/PhysRevLett.101.121602",
   "_comment": [
     "arXiv:0804.2622. Shows S4 is the minimal finite group giving tribimaximal mixing for all Yukawa couplings; A4 gives trimaximal but not bimaximal mixing."
-  ]
+  ],
+  "issue": "12",
+  "note": "Published title (Crossref); the arXiv preprint 0804.2622 is titled 'The Horizontal Symmetry for Neutrino Mixing'."
 }

@@ -257,7 +257,7 @@ def main() -> int:
     alpha_val = mpf("1") / _ALPHA_EM_INV
     schwinger_val = 1 - h_val**2 * alpha_val
 
-    print(f"  PART D: numerical at q_0 = {float(q_val):.14f}")
+    print(f"  PART D: numerical at q_0 = {mp.nstr(q_val, 15)}")
     print(f"      h² = {mp.nstr(h_val**2, 14)}")
     print(f"      α = {mp.nstr(alpha_val, 14)}")
     print(f"      h²·α = {mp.nstr(h_val**2 * alpha_val, 14)}")

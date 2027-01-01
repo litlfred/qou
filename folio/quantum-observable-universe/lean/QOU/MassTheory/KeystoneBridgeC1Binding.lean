@@ -149,15 +149,16 @@ theorem keystone_bridge_binding_qliftR {R : Type*} [CommRing R] (q : R) (me : R)
         * Ring.inverse (qint q (n + 1)) * Ring.inverse (qfact q n) * e3
       + me * S (n + 1) * Ring.inverse (qint q (n + 1)) * Ring.inverse (qfact q n) * e2
 
-/-- The field form of `keystone_bridge_binding_qliftR`. -/
-theorem keystone_bridge_binding_qlift {K : Type*} [Field K] (q : K) (me : K)
-    (S : ℕ → K) (hq : ∀ k, 1 ≤ k → qint q k ≠ 0)
+/-- The `Ring.inverse` form of `keystone_bridge_binding_qliftR` over any `[CommRing K]`
+with unit q-integers. -/
+theorem keystone_bridge_binding_qlift {K : Type*} [CommRing K] (q : K) (me : K)
+    (S : ℕ → K) (hq : ∀ k, 1 ≤ k → IsUnit (qint q k))
     (hrec : ∀ n, S (n + 2) = S (n + 1) + qint q (n + 1) * S n) (n : ℕ) :
-    qint q (n + 3) * (me * (S (n + 3) / qint q (n + 3)) / qfact q (n + 2))
-      = me * (S (n + 2) / qint q (n + 2)) / qfact q (n + 1)
-        + me * (S (n + 1) / qint q (n + 1)) / qfact q n := by
-  simpa only [Ring.inverse_eq_inv, div_eq_mul_inv] using
-    keystone_bridge_binding_qliftR q me S (fun k hk => (hq k hk).isUnit) hrec n
+    qint q (n + 3) * (me * (S (n + 3) * Ring.inverse (qint q (n + 3)))
+        * Ring.inverse (qfact q (n + 2)))
+      = me * (S (n + 2) * Ring.inverse (qint q (n + 2))) * Ring.inverse (qfact q (n + 1))
+        + me * (S (n + 1) * Ring.inverse (qint q (n + 1))) * Ring.inverse (qfact q n) :=
+  keystone_bridge_binding_qliftR q me S hq hrec n
 
 /-- **Concrete discharge on the involution numbers.** `involutionNumber`
     satisfies the involution recurrence by `rfl`, so `keystone_bridge_binding_classical`

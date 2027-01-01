@@ -214,7 +214,10 @@ def main() -> int:
                 "merely 'the probe ran'."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "symbolic q=1+h cubic Taylor coefficients of extended knot Jones polynomials; never reads q0",
+    })
     print(f"  Witness: qbeta-rung2-hyp-c-extended-knots-probe.witness.json")
     return 0
 

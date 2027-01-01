@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/q-casimir-normalisation",
+    "path": "folio/meqou-foundations/braids-and-knots/q-casimir-normalisation"
+  },
+  "criteria": {
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "d281f9fc34d1",
+          "ts": "bb172a786772"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of rem:q-casimir-normalisation against prop:q-casimir-centre over [CommRing R] (regularity of q^{2n} - 1, V_0 eigenvalue normalisation [0]_q[1]_q = 0, and Kassel VI.4 classical field-coefficient citation).",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

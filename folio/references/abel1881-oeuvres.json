@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "abel1881-oeuvres",
+  "type": "book",
+  "title": "Œuvres complètes de Niels Henrik Abel. Nouvelle édition",
+  "author": [
+    {
+      "family": "Abel",
+      "given": "Niels Henrik"
+    }
+  ],
+  "editor": [
+    {
+      "family": "Sylow",
+      "given": "L."
+    },
+    {
+      "family": "Lie",
+      "given": "S."
+    }
+  ],
+  "number-of-volumes": "2",
+  "publisher": "Grøndahl & Søn",
+  "publisher-place": "Christiania",
+  "issued": {
+    "date-parts": [
+      [
+        1881
+      ]
+    ]
+  },
+  "URL": "https://zbmath.org/?q=an:13.0020.01",
+  "note": "Two volumes (tome premier: mémoires publiés; tome second: mémoires posthumes). Fields verified 2026-12-29 against zbMATH JFM 13.0020.01 (1881 edition) and Zbl 0136.00101 (1965 reprint, which gives the French title and the contents of the two tomes)."
+}

@@ -3,7 +3,7 @@
 interface-knot full / constituent Markov-trace table at convention D.
 
 Bean ``qou-7xpx``. The table in
-``folio/quantum-observable-universe/mass-theory/interface-knot-markov-z-proof.md``
+``folio/meqou-standard-model/mass-theory/interface-knot-markov-z-proof.md``
 was measured with the excised convention-C weight ``z = sqrt(q)/(q+1)``
 by ``computations/delta_lambda_fr_identity_phase5c.py``. This probe
 re-measures it under convention D, ``z = q^3/(q^2+1)``, at the proton

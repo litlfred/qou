@@ -2,10 +2,10 @@
   "schema": "qou-measured-input-ratchet/v1",
   "policy": "Class-A measured inputs (FLOW/MIX/SELECT) per file. Drain-only: a new file, a grown count or a rules/registry change needs --write --admit \"<reason>\".",
   "rules_sha256": "4ccfaf1d502c513b11b52ff363a05cdf248af0631ffa9d88a598fceca4fb13ad",
-  "total_files": 270,
+  "total_files": 265,
   "totals": {
-    "FLOW": 526,
-    "MIX": 1542,
+    "FLOW": 500,
+    "MIX": 1466,
     "SELECT": 3
   },
   "files": {
@@ -340,9 +340,6 @@
       "FLOW": 2,
       "MIX": 3
     },
-    "computations/standard_model/ckm_full_3gen_jarlskog_probe.py": {
-      "FLOW": 2
-    },
     "computations/standard_model/ckm_row_unitarity_w_two_and_d_semileptonic_probe.py": {
       "FLOW": 5,
       "MIX": 2
@@ -388,7 +385,7 @@
       "MIX": 9
     },
     "computations/standard_model/ee_mumu_gamma_z_interference_and_z_lineshape_probe.py": {
-      "MIX": 9
+      "MIX": 6
     },
     "computations/standard_model/electroweak_f1_f4_f5_custodial_bridge_probe.py": {
       "FLOW": 5,
@@ -399,7 +396,7 @@
     },
     "computations/standard_model/electroweak_precision_mw_and_zwidth_bridge_probe.py": {
       "FLOW": 2,
-      "MIX": 16
+      "MIX": 7
     },
     "computations/standard_model/electroweak_sphaleron_and_baryogenesis_bridge_probe.py": {
       "MIX": 4
@@ -424,11 +421,11 @@
       "MIX": 4
     },
     "computations/standard_model/f1_f4_custodial_effective_action_probe.py": {
-      "MIX": 5
+      "MIX": 2
     },
     "computations/standard_model/f1_f4_f2_f6_custodial_and_sweedler_attack_probe.py": {
       "FLOW": 3,
-      "MIX": 4
+      "MIX": 2
     },
     "computations/standard_model/f1_f5_ribbon_electroweak_unification_probe.py": {
       "FLOW": 3,
@@ -442,21 +439,20 @@
       "MIX": 1
     },
     "computations/standard_model/f26_gravitational_coupling_fefferman_bridge_probe.py": {
-      "MIX": 5
+      "MIX": 1
     },
     "computations/standard_model/f27_cosmic_epoch_separation_bridge_probe.py": {
       "MIX": 12
     },
     "computations/standard_model/f2_f4_f6_twoloop_unification_and_portal_probe.py": {
-      "FLOW": 10,
-      "MIX": 2
+      "FLOW": 10
     },
     "computations/standard_model/f2_f6_bring_ceiling_and_doublet_seesaw_probe.py": {
-      "MIX": 16
+      "MIX": 10
     },
     "computations/standard_model/f2_lr_rung_uniqueness_and_scale_id_probe.py": {
       "FLOW": 4,
-      "MIX": 4
+      "MIX": 3
     },
     "computations/standard_model/f3_bring_doublet_mean_selection_probe.py": {
       "FLOW": 1,
@@ -464,7 +460,7 @@
     },
     "computations/standard_model/f3_f6_n70_seesaw_mediator_probe.py": {
       "FLOW": 1,
-      "MIX": 9
+      "MIX": 7
     },
     "computations/standard_model/f3_f6_neutrino_mass_scale_triad_probe.py": {
       "FLOW": 2,
@@ -480,7 +476,7 @@
       "MIX": 11
     },
     "computations/standard_model/f6_f10_leptogenesis_and_mbb_bridge_probe.py": {
-      "FLOW": 2,
+      "FLOW": 1,
       "MIX": 5
     },
     "computations/standard_model/f9_ckm_unitarity_triangle_and_fcnc_probe.py": {
@@ -498,12 +494,8 @@
     "computations/standard_model/forty_four_decade_scale_spanning_closure_probe.py": {
       "MIX": 1
     },
-    "computations/standard_model/ftable_master_frontier_probe.py": {
-      "FLOW": 1
-    },
     "computations/standard_model/gauge_yukawa_four_fermion_closure_probe.py": {
-      "FLOW": 3,
-      "MIX": 11
+      "MIX": 4
     },
     "computations/standard_model/gmor_condensate_gmo_octet_and_banks_casher_probe.py": {
       "MIX": 3
@@ -538,7 +530,7 @@
       "MIX": 5
     },
     "computations/standard_model/higgs_branching_ratios_and_loop_interference_probe.py": {
-      "MIX": 8
+      "MIX": 7
     },
     "computations/standard_model/higgs_vacuum_stability_and_rge_bridge_probe.py": {
       "MIX": 1
@@ -557,7 +549,7 @@
       "MIX": 7
     },
     "computations/standard_model/jeans_collapse_virial_and_spherical_tophat_probe.py": {
-      "MIX": 15
+      "MIX": 13
     },
     "computations/standard_model/kaon_decays_vector_meson_ksrf_probe.py": {
       "MIX": 7
@@ -577,10 +569,10 @@
       "MIX": 7
     },
     "computations/standard_model/lee_quigg_thacker_unitarity_and_ee_ww_probe.py": {
-      "MIX": 4
+      "MIX": 1
     },
     "computations/standard_model/lepton_gminus2_and_top_width_bridge_probe.py": {
-      "MIX": 12
+      "MIX": 11
     },
     "computations/standard_model/leptonic_tau_mu_universality_and_lifetime_probe.py": {
       "FLOW": 1,
@@ -612,13 +604,6 @@
     "computations/standard_model/muonium_positronium_hfs_and_hydrogen_1s2s_probe.py": {
       "FLOW": 1,
       "MIX": 10
-    },
-    "computations/standard_model/n12_electroweak_torus_link_and_mw_probe.py": {
-      "FLOW": 9,
-      "MIX": 4
-    },
-    "computations/standard_model/n12_partition_uniqueness_and_parity_probe.py": {
-      "FLOW": 1
     },
     "computations/standard_model/n20_f5_koszul_totality_and_weinberg_period_probe.py": {
       "MIX": 3
@@ -654,10 +639,7 @@
       "MIX": 3
     },
     "computations/standard_model/n64_bulk_gap_universality_and_thermal_hub_probe.py": {
-      "MIX": 2
-    },
-    "computations/standard_model/n70_bring_tower_ceiling_and_majorana_parity_probe.py": {
-      "MIX": 8
+      "MIX": 1
     },
     "computations/standard_model/neutrino_msw_and_majorana_bridge_probe.py": {
       "FLOW": 4,
@@ -793,7 +775,6 @@
       "FLOW": 2
     },
     "computations/standard_model/qou_substrate_hadronic_qcd_continuum_bridge_probe.py": {
-      "FLOW": 1,
       "MIX": 4
     },
     "computations/standard_model/qou_substrate_metrology_and_chiral_continuum_bridge_probe.py": {
@@ -849,7 +830,7 @@
     },
     "computations/standard_model/rare_bs_mumu_and_b_to_xs_gamma_fcnc_probe.py": {
       "FLOW": 5,
-      "MIX": 8
+      "MIX": 6
     },
     "computations/standard_model/rare_kaon_golden_modes_and_grossman_nir_probe.py": {
       "FLOW": 1,
@@ -859,19 +840,18 @@
       "MIX": 6
     },
     "computations/standard_model/running_qed_alpha_mz_and_leptonic_vp_probe.py": {
-      "FLOW": 4
+      "FLOW": 2
     },
     "computations/standard_model/saha_recombination_peebles_and_silk_damping_probe.py": {
       "FLOW": 3,
-      "MIX": 4
+      "MIX": 2
     },
     "computations/standard_model/sin2_thetaw_kappa_hat_dgg.py": {
       "FLOW": 1,
       "MIX": 1
     },
     "computations/standard_model/sirlin_delta_r_veltman_top_screening_and_mw_probe.py": {
-      "FLOW": 3,
-      "MIX": 6
+      "MIX": 3
     },
     "computations/standard_model/sm_row36_thetabar_n47_probe.py": {
       "MIX": 2
@@ -899,7 +879,7 @@
     },
     "computations/standard_model/thermal_freeze_out_and_strong_cp_cosmology_bridge_probe.py": {
       "FLOW": 8,
-      "MIX": 10
+      "MIX": 8
     },
     "computations/standard_model/top_helicity_and_w_boson_decays_probe.py": {
       "MIX": 3
@@ -922,7 +902,7 @@
       "MIX": 7
     },
     "computations/standard_model/weak_running_and_tau_lifetime_bridge_probe.py": {
-      "FLOW": 4,
+      "FLOW": 3,
       "MIX": 9
     },
     "computations/standard_model/weinberg_sum_rules_and_dgmly_pion_splitting_probe.py": {
@@ -942,12 +922,11 @@
       "MIX": 3
     },
     "computations/standard_model/ye_lr_twoloop_and_yb_yt_origin_probe.py": {
-      "FLOW": 2,
-      "MIX": 6
+      "MIX": 1
     },
     "computations/standard_model/ye_tau_patisalam_closure_probe.py": {
       "FLOW": 2,
-      "MIX": 5
+      "MIX": 2
     },
     "computations/standard_model/zeeman_lande_stark_and_atomic_trk_probe.py": {
       "MIX": 3

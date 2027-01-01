@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/bar-even-ladder-variable",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/bar-even-ladder-variable"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "651a689833f6",
+          "ts": "5528b5b62c04",
+          "lean": "6529ebe82255",
+          "lean_statement": "b98530b52955"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e4879ee04a98ed4ae622c43f21ca4e429ebe92b0",
+        "evidence": "Lean bar_even_ladder_variable has the two items of the statement: a clean ladder in u that is fixed by the bar involution or by t -> -t is constant, and for value 1 at q=1 bar-evenness is equivalent to a clean ladder in q u. The Lean hypotheses (no additive torsion, b(1) a unit, b^2 [2]^2 = [3]) hold in the characteristic-zero field of the statement, and exists_isBar, exists_isNeg, exists_isCoupling show they are met. The narrative follows the same steps: ladder to series, leading odd coefficient, repeated division by v.",
+        "notes": "Review by the authoring agent, 2026-12-27, not an independent one."
+      }
+    ]
+  }
+}

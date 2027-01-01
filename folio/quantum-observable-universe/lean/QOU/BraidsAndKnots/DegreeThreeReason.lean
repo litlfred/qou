@@ -27,7 +27,7 @@ set_option autoImplicit false
 
 namespace QOU.BraidsAndKnots.DegreeThreeReason
 
-open ColourRankThreeHecke ColourVacuumRingGrowth MathlibExt.VolumeFormRing
+open ColourRankThreeHecke ColourVacuumRingGrowth FreeAlgebra.VolumeFormRing
 
 section Hecke
 

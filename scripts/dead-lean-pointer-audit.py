@@ -267,7 +267,7 @@ def self_test() -> int:
     ok = True
 
     m = "lean/QOU/Foo.lean"
-    src = Path("folio/quantum-observable-universe/mass-theory/x.lean")
+    src = Path("folio/meqou-standard-model/mass-theory/x.lean")
     cands = resolve_candidates(src, m)
     if len(cands) != 3:
         print("FAIL: expected 3 resolution candidates, got", len(cands))

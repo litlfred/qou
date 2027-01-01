@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "borsanyi-bmw2015",
+  "type": "article-journal",
+  "title": "Ab initio calculation of the neutron-proton mass difference",
+  "author": [
+    {
+      "family": "Borsanyi",
+      "given": "Sz."
+    },
+    {
+      "family": "Durr",
+      "given": "S."
+    },
+    {
+      "family": "Fodor",
+      "given": "Z."
+    },
+    {
+      "family": "Hoelbling",
+      "given": "C."
+    },
+    {
+      "family": "Katz",
+      "given": "S. D."
+    },
+    {
+      "family": "Krieg",
+      "given": "S."
+    },
+    {
+      "family": "Lellouch",
+      "given": "L."
+    },
+    {
+      "family": "Lippert",
+      "given": "T."
+    }
+  ],
+  "container-title": "Science",
+  "volume": "347",
+  "issue": "6229",
+  "page": "1452-1455",
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "DOI": "10.1126/science.1257050",
+  "note": "Checked against Crossref (doi:10.1126/science.1257050) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 11 authors are listed."
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hecke-baer-star-generic-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-baer-star-generic-interpretation",
+  "kind": "remark",
+  "title": "Co-location with the volume conjecture and significance for the depth correspondence's period witnesses",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hecke-baer-star-generic",
+    "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
+    "papers/meqou-standard-model/blocks/rem-vc-as-depth-2-instance",
+    "papers/meqou-standard-model/blocks/conj-gb-depth-period-correspondence"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-hecke-baer-star-generic",
+  "tags": [
+    "baer-star",
+    "hecke-algebra",
+    "volume-conjecture",
+    "period-classes",
+    "wall-crossing"
+  ],
+  "text": "hecke-baer-star-generic-interpretation.md",
+  "provenance": "authored"
+}

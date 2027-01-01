@@ -1,0 +1,232 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:19:15.558814+00:00",
+  "commitSha": "f9891f8016573a35480a4b9286310eb1bcfc1a2e",
+  "assertions": [
+    {
+      "name": "Dual-engine FLINT 150-dps vs mpmath 140-dps max discrepancy across all certified quantities",
+      "computed": "6.71787610756708875179096558895022712957042219936302865615455e-139",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-120",
+      "source": "python-flint 150-dps arb vs mpmath 140-dps"
+    },
+    {
+      "name": "Cleared Goldberger-Treiman & Adler-Weisberger identity max residual",
+      "computed": "7.13774336429003179877790093825961632516857358682321794716421e-139",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-128",
+      "source": "QOU.StandardModel.PionNucleonScatteringGMOAndSigmaTermBridge.goldberger_treiman_discrepancy_cleared"
+    },
+    {
+      "name": "All Stage-T2 Weinberg-Tomozawa, GMO, Adler-Weisberger, and SVZ f_N checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.PionNucleonScatteringGMOAndSigmaTermBridge.mission17_pin_gmo_sigma_premise_closure"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 363,
+  "computation": "pion-nucleon-scattering-gmo-and-sigma-term",
+  "scriptFile": "pion_nucleon_scattering_gmo_and_sigma_term_probe.py",
+  "scriptHash": "ca4bf126cbd6",
+  "scriptCommitSha": "f9891f8016573a35480a4b9286310eb1bcfc1a2e",
+  "precisionMetadata": {
+    "compute_dps": 140,
+    "output_dps": 60,
+    "guard_digits": 80,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/pion_nucleon_scattering_gmo_and_sigma_term_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/pion_nucleon_scattering_gmo_and_sigma_term_probe.py --write"
+  },
+  "description": "Certified 105-dps proton-pinned dual-engine (FLINT 150-dps + mpmath 140-dps, 0 quadrature) witness for Pion-Nucleon Scattering (Weinberg-Tomozawa a_{1/2}, a_{3/2}, a^-, a^+ = 0), Goldberger-Treiman Discrepancy & GMO Dispersion Sum Rule (g_{piNN}^2/4pi), Adler-Weisberger Relation (g_A > 1), & Honest sigma_{piN} Tension Audit (Roy-Steiner vs FLAG 2024 & DM f_N impact) (selected = 'none', fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "work_dps": 140,
+    "flint_dps": 150,
+    "output_dps": 105,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "protocol": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps": 140,
+      "flint_dps": 150,
+      "output_dps": 105,
+      "quadrature_calls": 0,
+      "lean_bridge": "QOU.StandardModel.PionNucleonScatteringGMOAndSigmaTermBridge",
+      "audit_doc": "docs/audits/2026-12-30-pion-nucleon-scattering-gmo-and-sigma-term-audit.md"
+    },
+    "upstream_witness_sha256": {
+      "goldstone_21807": "b92df51303f595a6c40695a815c5e01a37ed41159d64e7b7f35bcc96e525d216",
+      "axial_21826": "bb83fa77b3fd1a8e71cc69aa137d926206450ea76a7495f3cb99c448ffd35790",
+      "light_quarks_21770": "875211fc65f2e145467e66fd251b090ded135b386797506d0997d8ac51a7f788",
+      "radii_21815": "b2d5ac6b15c8d21de20dfdb3fe045aca49744340cb5f1e623917634f86dd45e3",
+      "tau_gmor": "5650e31c79b96b8519c768296626415a4d8ef9e37afa9c9981a012fce20b8ed9"
+    },
+    "stage_t2_symbolic_verification": {
+      "all_polynomial_defects_zero": true,
+      "defects": {
+        "weinberg_tomozawa_aPlus_zero": "0",
+        "weinberg_tomozawa_aMinus_eq_aWT": "0",
+        "goldberger_treiman_discrepancy_cleared": "0",
+        "gmo_dispersion_sensitivity_cleared": "0",
+        "svz_nucleon_scalar_coupling_fN_cleared": "0"
+      }
+    },
+    "pillar1_weinberg_tomozawa_scattering": {
+      "units": "10^-3 M_pi^-1",
+      "a_WT_dimless_105dps": "0.0780753265806920768811456673116163879268695565732789993759094280596671150554979450790074159641802201646597",
+      "a_minus_x1e3": "78.0753265807",
+      "a_plus_x1e3": "0.0",
+      "a_1_2_x1e3": "156.150653161",
+      "a_3_2_x1e3": "-78.0753265807",
+      "a_1_2_dimless_105dps": "0.156150653161384153762291334623232775853739113146557998751818856119334230110995890158014831928360440329319",
+      "a_3_2_dimless_105dps": "-0.0780753265806920768811456673116163879268695565732789993759094280596671150554979450790074159641802201646597",
+      "WT_fraction_of_PSI_a_minus_pct": "91.4230990406",
+      "a_plus_pull_sigma_vs_PSI": "0.642857142857",
+      "a_minus_NLO_deficit_x1e3": "7.32467341931",
+      "a_1_2_fraction_of_exp_pct": "91.9073885588",
+      "a_3_2_fraction_of_exp_pct": "90.4696715883"
+    },
+    "pillar2_gmo_and_goldberger_treiman": {
+      "GMO_Baru_Jminus_mb": "-1.077",
+      "GMO_gpinn2_over_4pi_from_PSI_short": "13.6612007355",
+      "GMO_gpinn2_over_4pi_pull_vs_Baru13p7": "-0.19399632239",
+      "GMO_gpinn2_over_4pi_from_LO_WT_short": "12.9048788684",
+      "max_gt_cleared_residual": "7.13774e-139",
+      "max_aw_cleared_residual": "0.0",
+      "by_gA_arm": {
+        "D3_pcac_a1_W5_linear": {
+          "g_A_85dps": "1.275647351193151751745043590649816712106618527648667285021564260329041330018053764804",
+          "g_GT_105dps": "12.8834548808316485171200621526837319641954115068059322141654570241099749143098067201684562288012288036654",
+          "g_GT_short": "12.8834548808",
+          "g_GT_sq_over_4pi_105dps": "13.2085400598292967347636096115908301524805613258545421043989287468124333302997577415492269619593187772081",
+          "g_GT_sq_over_4pi_short": "13.2085400598",
+          "Delta_GT_vs_Baru13p7_pct_105dps": "1.84339650657778141335571630399058106291636508856218211617069075803039977907793746501217170548943952795504",
+          "Delta_GT_vs_Baru13p7_pct_short": "1.84339650658",
+          "Delta_GT_vs_GMO_eval_pct_short": "1.69908079369",
+          "I_AW_required_mb_105dps": "44.392230614744392395581521989676825676020000632824707203447558381689590705143673207187195263532337044993",
+          "I_AW_required_mb_short": "44.3922306147",
+          "I_AW_pull_sigma_vs_exp_44p5mb": "-0.0538846926278",
+          "g_A_gt_1_and_I_AW_gt_0": true
+        },
+        "D1_self_dual_koszul_linear": {
+          "g_A_85dps": "1.272811576982795813013770187307799678847219327574137604415334885377767376830831208798",
+          "g_GT_105dps": "12.8548148581347998625521893085006272944691631625487960300398284963939448281709277657390381766530108558575",
+          "g_GT_short": "12.8548148581",
+          "g_GT_sq_over_4pi_105dps": "13.149879954049884071812089866288498002948969109363832054102101900578040221181850170295684458292829725516",
+          "g_GT_sq_over_4pi_short": "13.149879954",
+          "Delta_GT_vs_Baru13p7_pct_105dps": "2.0702995946161698797001753502001277217169756573628918715879429486558325153057725752100883680946304124024",
+          "Delta_GT_vs_Baru13p7_pct_short": "2.07029959462",
+          "Delta_GT_vs_GMO_eval_pct_short": "1.92566235199",
+          "I_AW_required_mb_105dps": "43.8807873428081831089074169182701168935721988264666537727575046199403154854272036993691509846711739927299",
+          "I_AW_required_mb_short": "43.8807873428",
+          "I_AW_pull_sigma_vs_exp_44p5mb": "-0.309606328596",
+          "g_A_gt_1_and_I_AW_gt_0": true
+        },
+        "D0_bare_tier1_K3": {
+          "g_A_85dps": "1.259091425546534624020350949509633991244237206949510604481894269571763069968317516511",
+          "g_GT_105dps": "12.7162476029902516418560238965493316354675315876011555348165831441058950886273662507859565598711352942154",
+          "g_GT_short": "12.716247603",
+          "g_GT_sq_over_4pi_105dps": "12.867912149255151239223143669730485529110117467149905965314371165663757951846041274758408609832352815854",
+          "g_GT_sq_over_4pi_short": "12.8679121493",
+          "Delta_GT_vs_Baru13p7_pct_105dps": "3.18254604405474159008333999545768797399953207110315507510665521340230432638510526089921695201767142194459",
+          "Delta_GT_vs_Baru13p7_pct_short": "3.18254604405",
+          "Delta_GT_vs_GMO_eval_pct_short": "3.03633270867",
+          "I_AW_required_mb_105dps": "41.4223782630976480967225068249675609569497850049590989380975447044328869233520609882013830994456886931796",
+          "I_AW_required_mb_short": "41.4223782631",
+          "I_AW_pull_sigma_vs_exp_44p5mb": "-1.53881086845",
+          "g_A_gt_1_and_I_AW_gt_0": true
+        }
+      }
+    },
+    "pillar4_sigma_piN_tension_and_dm_fN": {
+      "RoySteiner_sigma_piN_MeV": "59.1 +- 3.5",
+      "FLAG2024_sigma_piN_MeV": "42.2 +- 2.4",
+      "FLAG2024_sigma_s_MeV": "44.9 +- 6.4",
+      "tension_RoySteiner_vs_FLAG24_sigma": "3.98226217034",
+      "QOU_21770_bare_valence_cavity_sigma_piN_MeV": "6.55345266507",
+      "QOU_21770_ms_over_mu_plus_md_short": "14.0240278249",
+      "QOU_21770_GMOR_condensate_cbrt_MeV": "290.936150262",
+      "f_N_RoySteiner_fixed_sigma_s_105dps": "0.308374118923739615589151336453740977775446994182125160994673016324595227562939983981983443989569250641649",
+      "f_N_RoySteiner_fixed_sigma_s_short": "0.308374118924",
+      "f_N_FLAG24_fixed_sigma_s_105dps": "0.294374435709743039167025355391119179998047968738640933444149762282959614195073347696022245452375358523492",
+      "f_N_FLAG24_fixed_sigma_s_short": "0.29437443571",
+      "implied_y_strangeness_RS_short": "0.0541734002461",
+      "implied_y_strangeness_FLAG24_short": "0.0758684349418",
+      "DM_sigma_SI_ratio_RS_over_FLAG_fixed_s_105dps": "1.09737650932079868483366478416521791332385487902953066851904818087491261856027385869595122965381441370768",
+      "DM_sigma_SI_shift_fixed_s_pct": "9.73765093208",
+      "DM_sigma_SI_ratio_RS_over_FLAG_fixed_y_105dps": "1.20595005957157971575057588595498669866725593268304235133740909937127462986257171291229975495024106120578",
+      "DM_sigma_SI_shift_fixed_y_pct": "20.5950059572",
+      "svz_cleared_identity_max_residual": "4.29944e-137",
+      "strict_monotonicity_fN_FLAG_lt_fN_RS": true
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "mpmath_140dps",
+        "python_flint_150dps_arb"
+      ],
+      "num_certified_quantities": 33,
+      "max_abs_discrepancy": "6.71788e-139",
+      "tolerance": "1e-120",
+      "all_passed": true
+    },
+    "comparison_boundary_experimental": {
+      "note": "Strictly isolated PSI / Baru GMO / Hoferichter Roy-Steiner / FLAG 2024 benchmarks; zero experimental values enter QOU derivations or parameter fitting.",
+      "PSI_Hoferichter_a_minus_x1e3": {
+        "central": "85.4",
+        "err": "0.9"
+      },
+      "PSI_Hoferichter_a_plus_x1e3": {
+        "central": "-0.9",
+        "err": "1.4"
+      },
+      "Baru_GMO_gpinn2_over_4pi": {
+        "central": "13.7",
+        "err": "0.2"
+      },
+      "Adler_Weisberger_I_AW_mb": {
+        "central": "44.5",
+        "err": "2.0"
+      },
+      "RoySteiner_sigma_piN_MeV": {
+        "central": "59.1",
+        "err": "3.5"
+      },
+      "FLAG2024_sigma_piN_MeV": {
+        "central": "42.2",
+        "err": "2.4"
+      },
+      "FLAG2024_sigma_s_MeV": {
+        "central": "44.9",
+        "err": "6.4"
+      }
+    },
+    "elapsed_ms": 935
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

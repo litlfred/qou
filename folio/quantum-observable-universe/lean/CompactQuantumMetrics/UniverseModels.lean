@@ -197,10 +197,10 @@ theorem rank_eq_two [M.transcribe.Braided] {n : ℕ}
     (b : Module.Basis (Fin n) R (M.fibre.obj (M.transcribe.obj M.fundamental))) : n = 2 :=
   M.strand.rank_eq_two M.strand_degree b
 
-/-- **A second strand**: a second fundamental strand `W`, bigger than `V`. -/
+/-- **A second strand**: a second fundamental strand `W`, of degree three and bigger than `V`. -/
 abbrev SecondStrand := MathlibExt.BiggerStrand M.transcribe M.fibre M.fundamental
 
-/-- **`W` has degree three and rank three, and is not its own antistrand.** -/
+/-- **`W`, of degree three, has rank three, and is not its own antistrand.** -/
 theorem second_strand [M.transcribe.Braided] (W : M.SecondStrand) :
     W.lower = 2 ∧ W.strand.degree = 3 ∧ W.rank = 3 ∧
       ∀ e c, ¬ MathlibExt.Snakes (Y := M.transcribe.obj W.obj) e c :=

@@ -4,7 +4,7 @@ Date: 2026-12-18. Scope: web search (standard and extended modes) plus pages ope
 
 ## 0. Problem as the repo states it (read from the folio, not from memory)
 
-`folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.md` states:
+`folio/meqou-standard-model/eightfold-way/strange-fusion-pair-selection-and-dashen-shift-comparison.md` states:
 
 - the claim is about the **charged** ratio m_{K±}²/m_{π±}²;
 - it is evaluated at the **real** modulus q0 ≈ 1.1099785828, so this is not a root of unity;

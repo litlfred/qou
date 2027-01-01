@@ -187,7 +187,7 @@ def main() -> int:
 
     wb.add_assertion("onray_reproduces_committed_resummation",
                      computed=abs(mp.im(S_on) - IM_V_ONRAY_REF) / IM_V_ONRAY_REF,
-                     expected=0.0, tolerance=0.02,
+                     expected=0.0, tolerance="0.02",
                      source="on-ray Laplace Im 𝔙̃_b matches the committed 0.05855")
     wb.add_assertion("physical_ray_smooth_no_jump",
                      computed=abs(r23 - 2), expected=0.0, tolerance=0.25,

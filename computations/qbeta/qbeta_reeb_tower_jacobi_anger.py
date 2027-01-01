@@ -184,7 +184,7 @@ check("I_ν(x) = i^{-ν} J_ν(i x) for ν=0..5  (resid < 1e-40)",
 # I_ν the unbounded/growth (t≥1, cosh / arccosh) world. Same recurrence.
 results["rotation_growth_JI"] = {
     "continuation": "I_ν(x) = i^{-ν} J_ν(i x)  (η ↦ iη)",
-    "max_residual": float(max_JI),
+    "max_residual": 0.0 if max_JI == 0 else mp.nstr(max_JI, 12),
     "rotation_channel": "J_ν: bounded, |χ/dim|≤1, θ=arccos (cos regime)",
     "growth_channel": "I_ν: unbounded, |χ/dim|>1, θ=arccosh (cosh regime)",
 }
@@ -282,9 +282,9 @@ if {1, 3, 5} <= set(comb_orders):
     pred = besselj(5, xb) / besselj(1, xb)
     act = a5 / a1
     single_x_resid = fabs(pred - act)
-    print(f"  single-x fit: x* = {float(single_x_star):.6f}  "
-          f"J_5/J_1 predicted = {float(pred):.6f}  actual = {float(act):.6f}  "
-          f"residual = {float(single_x_resid):.4f}")
+    print(f"  single-x fit: x* = {mp.nstr(single_x_star, 7)}  "
+          f"J_5/J_1 predicted = {mp.nstr(pred, 7)}  actual = {mp.nstr(act, 7)}  "
+          f"residual = {mp.nstr(single_x_resid, 5)}")
 
 check(f"single-x Bessel over-determination FAILS on the "
       f"{len(comb_orders)}-order unit-weighted truncation "
@@ -311,9 +311,9 @@ if {1, 3, 5} <= set(b21["orders_present"]):
     block21_star = xb2
     pred2 = besselj(5, xb2) / besselj(1, xb2)
     block21_resid = fabs(pred2 - c[5] / c[1])
-    print(f"  χ_(2,1) alone: x* = {float(block21_star):.6f}  "
-          f"J_5/J_1 predicted = {float(pred2):.6f}  "
-          f"actual = {float(c[5] / c[1]):.6f}  residual = {float(block21_resid):.4f}")
+    print(f"  χ_(2,1) alone: x* = {mp.nstr(block21_star, 7)}  "
+          f"J_5/J_1 predicted = {mp.nstr(pred2, 7)}  "
+          f"actual = {mp.nstr(c[5] / c[1], 7)}  residual = {mp.nstr(block21_resid, 5)}")
 check("single-x Bessel over-determination ALSO fails on the canonical χ_(2,1) "
       "block alone (newly testable: the borromean form carries 5 odd orders "
       "where the grouped form carried 2)",

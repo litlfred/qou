@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-cemetery-group-emergence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cemetery-group-emergence",
+  "kind": "proof",
+  "title": "Proof that the cemetery group is closed under induction",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-cemetery-group-emergence",
+    "papers/meqou-standard-model/blocks/def-cemetery-group"
+  ],
+  "cites": [
+    "references/khovanovlauda2009"
+  ],
+  "leanRef": "qou:QOU.BraidKnotOctonion.KLRInductionCharacter.cemetery_group_modules_every_item",
+  "text": "cemetery-group-emergence-proof.md",
+  "provenance": "authored"
+}

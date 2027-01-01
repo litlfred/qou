@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T13:07:50.562699+00:00",
-  "commitSha": "fe5f35168752c1b7a4712b0c1b4ea2870a111b44",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T19:11:59.319106+00:00",
+  "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "assertions": [
     {
       "name": "Analytic engagement time u = 1-(V1_0/d0^2)^(1/2) matches the ODE sweep (rel err < 1e-3 across 7 decades of core size)",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 328,
+  "durationMs": 806,
   "computation": "qns-overlap-race-probe",
   "scriptFile": "qns_overlap_race_probe.py",
-  "scriptHash": "5d085a794f8d",
-  "scriptCommitSha": "c60a83972073b891611bc00a338de0903a8d2bbd",
+  "scriptHash": "ee44f4c13283",
+  "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -34,13 +34,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -74,5 +76,7 @@
     "worst_rel_err": 4.348457119673076e-06,
     "tier": "exploratory",
     "finding": "Race DECIDED in-model: u_overlap = 1-(V1_0/d0^2)^(1/2) < 1 always; pair channel branch B for every positive core size. Scope (a)."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exploratory q-NS vortex overlap ODE scaling diagnostic; no substrate q0 read"
 }

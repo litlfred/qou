@@ -9,17 +9,17 @@
     "corpus_identification": "chirality flip = q -> 1/q (bar involution, mirror knot)",
     "corpus_citations": [
       {
-        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-image-table-table1-data.md",
+        "file": "folio/meqou-standard-model/mass-archimedean-realisation/archimedean-image-table-table1-data.md",
         "where": "row 4",
         "text": "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"
       },
       {
-        "file": "folio/quantum-observable-universe/mass-theory/hq-bi-filtration.md",
+        "file": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.md",
         "where": "bar-involution row",
         "text": "Bar involution * : q -> q^{-1} ; * : H_q^{(n,K)} -> H_q^{(n,K*)} where K* is the mirror knot"
       },
       {
-        "file": "folio/quantum-observable-universe/mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md",
+        "file": "folio/meqou-standard-model/mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md",
         "where": "bar-involution row",
         "text": "Bar involution: H_q^{(n,K)} -> H_q^{(n,K*)} ; mirror knot K*"
       }

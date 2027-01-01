@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-quaternionic-spectral-resolvents-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quaternionic-spectral-resolvents-remark",
+  "kind": "remark",
+  "title": "The balanced state and the jet-shell embedding",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-quaternionic-spectral-resolvents",
+    "papers/meqou-foundations/blocks/rem-jet-shell"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-quaternionic-spectral-resolvents",
+  "text": "quaternionic-spectral-resolvents-remark.md",
+  "provenance": "authored"
+}

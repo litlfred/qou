@@ -74,10 +74,14 @@ def _ser(o):
 
 
 import json
-import math
+from decimal import Decimal
 from datetime import datetime, timezone
 from pathlib import Path
 from codata_constants import M_E_MEV
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 Q0 = q_at(85)
 Q0_PIN = "proton (experimental layer), m_p/m_e"
@@ -138,25 +142,25 @@ def main() -> None:
         "combining the resolved index (shell-independent kappa) with C1 gives "
         "the same magic-shell contribution at every shell",
     )
-    _kappa_ref = abs(float(
+    _kappa_ref = abs(mp.mpf(str(
         json.loads(
             (Path(__file__).resolve().parent / "kappa-shell8-excess-convention.witness.json").read_text(encoding="utf-8")
         )["data"]["kappa_closed_MeV"]
-    ))
+    )))
     check(
         "prediction_is_a_single_number",
-        abs(abs(k) - _kappa_ref) < 1e-6,
+        abs(abs(k) - _kappa_ref) < mp.mpf("1e-6"),
         "the 224x undetermined band collapses to |kappa| MeV per single-magic "
         "mirror pair, at every shell",
     )
 
-    print(f"kappa (shell-independent) = {float(k):.7f} MeV/excess   [q0 pin: {Q0_PIN}]\n")
+    print(f"kappa (shell-independent) = {_d(k):.7f} MeV/excess   [q0 pin: {Q0_PIN}]\n")
     print(f"{'Z':>4s} {'N':>4s} {'A':>4s} {'shell':>6s} {'excess':>7s} {'kappa term MeV':>15s}")
     print("-" * 46)
     for r in rows:
         print(
             f"{r['Z']:4d} {r['N']:4d} {r['A']:4d} {r['shell']:6d} "
-            f"{r['excess_C1']:7d} {float(r['kappa_term_MeV']):15.5f}"
+            f"{r['excess_C1']:7d} {_d(r['kappa_term_MeV']):15.5f}"
         )
     print()
     for a in assertions:
@@ -190,7 +194,7 @@ def main() -> None:
             "single_magic_mirror_pairs": rows,
             "prediction": (
                 "At every single-magic mirror pair (m, m-1) / (m-1, m), the "
-                f"magic-shell coupling contributes -+{float(abs(k)):.7f} MeV, "
+                f"magic-shell coupling contributes -+{_d(abs(k)):.7f} MeV, "
                 "independent of the shell."
             ),
             "still_blocked": (

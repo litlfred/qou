@@ -19,7 +19,7 @@ This module constructs a genuine, non-vacuous, **`q`-faithful** witness of
 `QOU.QuantumObservableUniverse.{w + 1, w, w} R` over **any** nontrivial commutative
 Noetherian ring `R` with a unit `q` (`unitQOU`).  For `q ^ 2 ≠ 1` its fundamental object is
 two-strand chiral (`QOU.Core.QuantumObservableUniverse.exists_instance`).  The Hopf–Haar object `M₂(R)`
-has a Frobenius form, and no invariant integral; `prop:quantum-observable-universe-exists`, which asks for
+has a Frobenius form, and no invariant integral; `prop:weight-model`, which asks for
 one, is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`.
 
 ## Resolution of the Four `2026-11-27` Structural Obstructions
@@ -49,7 +49,7 @@ one, is `QOU.GroupAlgebraObservableUniverse.exists_qouModel`.
    commutative ring `R`, with rank-12 universal 1-forms `Ω¹(A) = ker μ` split explicitly via
    `secL(E_{il}) = E_{i0} ⊗ E_{0l}`.
 
--- Ref: [leitner2026] prop:quantum-observable-universe-exists, beans qou-6qbv & qou-b5w7
+-- Ref: [leitner2026] prop:weight-model, beans qou-6qbv & qou-b5w7
 -- Ref: [joyal1993] Joyal & Street, Braided tensor categories, Adv. Math. 102 (1993), Theorem 3.3
 -- Ref: [kassel1995] Kassel, Quantum Groups (Springer GTM 155), §IX
 -/

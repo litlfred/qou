@@ -168,7 +168,7 @@ def main() -> int:
     print(f"    rung 2 (actual)         = {mp.nstr(actual_q0, 12)}")
     print(f"    Hyp-A pred (z²/[2]_q)   = {mp.nstr(hypA_q0, 12)}")
     print(f"    relative gap            = "
-          f"{float(mp.fabs(actual_q0 - hypA_q0) / actual_q0):.4e}")
+          f"{mp.nstr(mp.fabs(actual_q0 - hypA_q0) / actual_q0, 5)}")
     print()
 
     print("=" * 78)
@@ -289,7 +289,13 @@ def main() -> int:
                 "rung-2 form assumes."),
     )
 
-    builder.save()
+    builder.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates Hyp-A 3-strand Markov-trace vs rung-2 separation at "
+            "canonical proton pin q_parameter.Q_50_DIGIT_STR"
+        ),
+    })
     print(f"  Witness: qbeta-rung2-hyp-a-markov-3strand-test.witness.json")
     return 0
 

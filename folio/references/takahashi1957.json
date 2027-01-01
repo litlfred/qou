@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "takahashi1957",
+  "type": "article-journal",
+  "title": "On the generalized Ward identity",
+  "author": [
+    {
+      "family": "Takahashi",
+      "given": "Y."
+    }
+  ],
+  "container-title": "Il Nuovo Cimento",
+  "volume": "6",
+  "issue": "2",
+  "page": "371-375",
+  "issued": {
+    "date-parts": [
+      [
+        1957
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF02832514",
+  "URL": "https://doi.org/10.1007/BF02832514",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

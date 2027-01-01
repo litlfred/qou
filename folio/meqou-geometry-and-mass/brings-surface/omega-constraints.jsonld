@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-omega-constraints",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:omega-constraints",
+  "kind": "remark",
+  "title": "Algebraic constraints in the $\\omega_k$ basis",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-quaternionic-spectral-resolvents",
+    "papers/meqou-foundations/blocks/ex-self-dual-curvature"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-quaternionic-spectral-resolvents",
+  "text": "omega-constraints.md",
+  "provenance": "authored"
+}

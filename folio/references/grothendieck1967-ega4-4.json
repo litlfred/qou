@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grothendieck1967-ega4-4",
+  "type": "article-journal",
+  "title": "Éléments de géométrie algébrique : IV. Étude locale des schémas et des morphismes de schémas, Quatrième partie",
+  "author": [
+    {
+      "family": "Grothendieck",
+      "given": "Alexander"
+    }
+  ],
+  "container-title": "Publications Mathématiques de l'IHÉS",
+  "volume": "32",
+  "page": "5-361",
+  "issued": {
+    "date-parts": [
+      [
+        1967
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf02732123",
+  "note": "EGA IV, quatrième partie (§§16-21); §17 treats formally smooth and smooth morphisms. Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

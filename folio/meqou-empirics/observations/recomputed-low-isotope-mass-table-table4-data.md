@@ -1,0 +1,7 @@
+| Evaluation path ($p, n, D, T, {}^{3}\mathrm{He}$) | Working precision | Serialised floor | Recorded runtime (5 atoms) | Agreement vs canonical reference |
+|:---|---:|---:|---:|:---|
+| Canonical Markov-peel / Hoefsmit--Wenzl reference | $70\text{ dps}$ | $60\text{ dps}$ ($10^{-60}$) | precomputed baseline | reference path |
+| $q$-Hecke seminormal partition-sum ($\sum_{\lambda \vdash 3A} y_\lambda \chi^\lambda_q$) | $80\text{ dps}$ | $60\text{ dps}$ ($10^{-60}$) | $4.8\text{ s}$ | max rel. err. ${{ qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.rel_err_vs_canonical | precision: 3 | scientific }}$ (tritium, $n = 9$) |
+| Canonical mass-table slice ($A \le 3$ projection) | upstream extended table | $60\text{ dps}$ ($10^{-60}$) | $7\text{ ms}$ (projection) | matches canonical pipeline |
+
+All three production paths evaluate the Borromean intra-nucleon word at $z = q_0^3/(q_0^2+1)$ on the proton-anchored $q_0$ and agree to the 60-digit serialisation floor (relative discrepancy $\le {{ qou.computations.tr-m-q-hecke-seminormal.data.cross_check_table.3.rel_err_vs_canonical | precision: 3 | scientific }}$ across all five light nuclides, with the seminormal characters additionally cross-checked at $80\text{ dps}$ against the closed-form hook and two-row formulas of Jing--Liu).

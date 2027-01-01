@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:47:50.572647+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:17:07.359691+00:00",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "assertions": [
     {
       "name": "closed_form_det_matches_mp_det_A2_to_12",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 75,
+  "durationMs": 91,
   "computation": "deltalambda-saturation-det-ceiling",
   "scriptFile": "deltalambda_saturation_det_ceiling_probe.py",
-  "scriptHash": "9de59c583334",
-  "scriptCommitSha": "e41241384a435c80d161c14047de2cee632f92b5",
+  "scriptHash": "61125cdceac1",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -66,15 +66,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

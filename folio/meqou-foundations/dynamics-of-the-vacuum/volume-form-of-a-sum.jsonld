@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-volume-form-of-a-sum",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:volume-form-of-a-sum",
+  "kind": "theorem",
+  "title": "The volume form of a sum gives both laws and the crossing law",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-volume-form-stationary",
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum",
+    "papers/meqou-foundations/blocks/def-independent-strands",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-volume-form-of-a-sum"
+  ],
+  "cites": [
+    "references/he-vanoystaeyen-zhang2013"
+  ],
+  "tags": [
+    "fundamental-strand",
+    "volume-form",
+    "crossing"
+  ],
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.volume_form_of_a_sum",
+  "text": "volume-form-of-a-sum.md",
+  "leanSource": "volume-form-of-a-sum.lean",
+  "provenance": "authored"
+}

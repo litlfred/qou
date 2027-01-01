@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hq-bi-filtration-axes-grid",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hq-bi-filtration-axes-grid",
+  "kind": "remark",
+  "title": "The bi-filtration: axes, refinements, compatibility and low-degree grid",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+    "papers/meqou-geometry-and-mass/blocks/rem-chirality-period-pairing",
+    "papers/meqou-geometry-and-mass/blocks/rem-bring-embeddable-knots"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+  "text": "hq-bi-filtration-axes-grid.md",
+  "provenance": "authored"
+}

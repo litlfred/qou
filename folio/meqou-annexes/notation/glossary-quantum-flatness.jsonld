@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-glossary-quantum-flatness",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-quantum-flatness",
+  "kind": "remark",
+  "title": "Quantum flatness",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-instanton",
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group"
+  ],
+  "tags": [
+    "glossary",
+    "flatness",
+    "2-group",
+    "instanton"
+  ],
+  "leanRef": "qou:QOU.QuantumFlatness",
+  "text": "glossary-quantum-flatness.md",
+  "leanSource": "glossary-quantum-flatness.lean",
+  "provenance": "authored"
+}

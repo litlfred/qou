@@ -254,7 +254,14 @@ def main() -> int:
     wb.add_assertion("x5_weight_is_unit_modulus_phase", str(bool(a2)), "True")
     wb.add_assertion("forced_volume_period_misses_gt_0p1pct", str(bool(a3)), "True")
     wb.add_assertion("smooth_q0_period_identical_at_both_anchors", str(bool(a4)), "True")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": mp.nstr(q_mu, 50),
+            "proton": mp.nstr(q_pr, 50),
+        },
+        "q0AnchorReason": "Deliberate cross-anchor probe evaluating smooth q0 period at both proton (q_at) and muon (q_muon_at) pins.",
+    })
     print("\nwitness → qbeta-bring-embedding-magnitude.witness.json")
     ok = all([a1, a2, a3, a4])
     print("ALL ASSERTIONS PASS" if ok else "ASSERTION FAILURE")

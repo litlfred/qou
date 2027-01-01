@@ -1,0 +1,77 @@
+{
+ "schema": "probe-witness/v1",
+ "probe": "dilogarithm_kz_coefficient_probe",
+ "beans": [
+  "qou-8p6w",
+  "qou-3mzf"
+ ],
+ "audit": "docs/audits/2026-12-31-dilogarithm-kz-coefficient-test.md",
+ "source": "Drinfeld 1991 eq. (2.1) and Theorem A''; Le-Murakami 1996 Theorem 8 and Corollary",
+ "checks": {
+  "T2a_e0e1_coefficient_is_minus_Li2_minus_z_to_z40": true,
+  "T2a_e1e0_coefficient_is_logz_log1pz_plus_Li2_minus_z": true,
+  "T2a_shuffle_c01_plus_c10_is_logz_log1pz": true,
+  "T2b_K3_commutes_with_Omega12_and_Omega23": true,
+  "T2b_commutator_nonzero_as_operator": true,
+  "T2b_trace_K3_commutator_is_zero": true,
+  "T2b_closed_loop_trace_free_of_D_L_l": true,
+  "T2b_open_transport_trace_free_of_D_at_depth_two": true,
+  "T2b_associator_AB_is_minus_zeta2": true,
+  "T2b_associator_AAB_is_minus_zeta3": true,
+  "T2b_associator_ABB_is_plus_zeta3": true,
+  "T2b_associator_zeta3_cancels_in_trace_both_orderings": true,
+  "T2b_associator_loop_trace_equals_exp_2pii(A+B)_some_ordering": true,
+  "T2b_unipotent_rep_corner_entry_is_D": true,
+  "T2b_unipotent_rep_trace_is_dimension": true,
+  "T2b_unipotent_closed_loop_trace_is_dimension": true,
+  "T3a_symmetric_Dq_of_lnq_is_1_over_1_plus_t": true,
+  "T3a_ordinary_int_of_lnq_over_t_is_minus_Li2q_minus_z": true,
+  "T3a_reverse_order_gives_same_series": true,
+  "T3a_Li2q_is_(q-1/q)_log_of_q_Pochhammer": true,
+  "T3a_q_difference_eq_Li2q(q2z)-Li2q(z)=-(q-1/q)log(1-qz)": true,
+  "T3b_h0_term_is_1_over_n2": true,
+  "T3b_h2_term_is_(1-n^2)/(6n^2)": true,
+  "T3b_h2_coefficient_is_(1/6)(-Li2(-z)+z/(1+z))": true,
+  "T3b_z_over_1_plus_z_series_check": true,
+  "T3b_rational_term_with_pole_present": true
+ },
+ "record": {
+  "Tr(K3 Omega12 Omega23)": "(q - 1)**2*(q + 1)**2*(q**2 + 1)/4",
+  "Tr(K3 T(z)) through kappa^2": "(q**2 + 1)*(L**2*q**4 + 10*L**2*q**2 + L**2 + 2*L*l*q**4 - 4*L*l*q**2 + 2*L*l + l**2*q**4 + 10*l**2*q**2 + l**2)/8",
+  "associator_loop_round_infinity": {
+   "EA.Phi^-1.EB.Phi": {
+    "zeta3_coefficient_zero": true,
+    "equals_Tr_K3_exp_2pii(A+B)_through_kappa4": true
+   },
+   "EA.Phi.EB.Phi^-1": {
+    "zeta3_coefficient_zero": true,
+    "equals_Tr_K3_exp_2pii(A+B)_through_kappa4": false
+   }
+  },
+  "unipotent closed-loop monodromy based at z (round -1)": "[[1, 0, 2*I*pi*L], [0, 1, 2*I*pi], [0, 0, 1]]",
+  "1/(n[n]_q) expansion in h=log q": {
+   "h0": "nn**(-2)",
+   "h2": "-(nn - 1)*(nn + 1)/(6*nn**2)",
+   "h4": "(nn - 1)*(nn + 1)*(7*nn**2 - 3)/(360*nn**2)"
+  }
+ },
+ "series_order": 40,
+ "q_series_order": 30,
+ "verdicts": {
+  "T2a": "PASS: -Li2(-z) is the e0e1 coefficient of the three-point KZ path solution",
+  "T2b": "DOES NOT SURVIVE: closed-loop trace z-independent; depth-two commutator traceless; zeta(3) cancels",
+  "T3a": "PASS: one symmetric Jackson plus one ordinary integration (already observed in qou-3mzf)",
+  "T3b": "FAIL: ordinary KZ cannot give Li2^q (pole z/(1+z) at order h^2; branch points at -q^(2k+1))",
+  "T4": "IDENTIFICATION: z is a free endpoint of an open path"
+ },
+ "scope": "scope-(b) for T2b (invariant: conjugation invariance of the trace and flatness) and T3b (invariant: at-most-logarithmic growth of iterated integrals of dlog forms at punctures)",
+ "scriptFile": "dilogarithm_kz_coefficient_probe.py",
+ "scriptHash": "bd719d8bfcc4",
+ "scriptCommitSha": "unknown",
+ "commitSha": "5fe7411d459dbe76208cf50d7e036bd350db2ac4",
+ "engine": "python",
+ "computedAt": "2026-12-31T22:29:57.314977+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+}

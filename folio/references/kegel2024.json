@@ -10,7 +10,7 @@
     "sections": 23,
     "arxiv": "2402.04839v2"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "On a volume invariant of 3–manifolds",
   "author": [
     {
@@ -35,5 +35,17 @@
     }
   ],
   "URL": "https://arxiv.org/abs/2402.04839",
-  "note": "PDF library/arxiv-2402.04839v2/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-2402.04839v2/ (arXiv preprint, 2024). Published in Expositiones Mathematicae 44(4), article 125782 (2026); verified 2026-12-29 against Crossref DOI 10.1016/j.exmath.2026.125782.",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "container-title": "Expositiones Mathematicae",
+  "volume": "44",
+  "issue": "4",
+  "page": "125782",
+  "DOI": "10.1016/j.exmath.2026.125782"
 }

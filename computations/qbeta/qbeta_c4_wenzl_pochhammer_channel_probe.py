@@ -147,7 +147,10 @@ def main() -> int:
 
     ok = wp1_ok and wp2_is_generic and wp3_ok
     print(f"\n  ALL GATES: {'OK (W-P = phase channel; not a c_4 closed form)' if ok else 'INCONCLUSIVE'}")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure symbolic/algebraic Wenzl-Pochhammer channel identity; reads no value of q0.",
+    })
     return 0 if ok else 1
 
 

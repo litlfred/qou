@@ -1,0 +1,130 @@
+{
+  "computation": "pairing-backscatter-coframe-pn",
+  "scriptFile": "probe_pn.py",
+  "preregistration": "computations/probes/pairing_backscatter_coframe/PREREGISTRATION_PN.md",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "T4": {
+    "A<40": {
+      "n": 44,
+      "median_r_over_delta": "0.37706242",
+      "measured_over_D1": "0.380164"
+    },
+    "40-100": {
+      "n": 117,
+      "median_r_over_delta": "0.32675617",
+      "measured_over_D1": "0.329444"
+    },
+    "100-150": {
+      "n": 128,
+      "median_r_over_delta": "0.24608171",
+      "measured_over_D1": "0.248106"
+    },
+    ">=150": {
+      "n": 197,
+      "median_r_over_delta": "0.21828348",
+      "measured_over_D1": "0.220079"
+    },
+    "D1_prediction": "0.9918421123",
+    "D1_passes": false
+  },
+  "T5": {
+    "near_NZ": {
+      "n": 39,
+      "median_r_over_delta": "0.50114146"
+    },
+    "far": {
+      "n": 42,
+      "median_r_over_delta": "0.335661"
+    },
+    "ratio": "1.493",
+    "D2_shape_passes": true,
+    "D2_w_by_Tc": {
+      "0": "1.0",
+      "1": "0.666667",
+      "2": "0.6",
+      "3": "0.571429",
+      "4": "0.555556"
+    }
+  },
+  "T6": {
+    "B0": {
+      "qbeta_1009_median_pct": "11.9663541",
+      "qbeta_1009_rms_MeV": "1.119432022",
+      "classes": {
+        "A_odd": {
+          "n": 501,
+          "median_pct": "11.42643097",
+          "mean_resid_MeV": "-0.1281174871"
+        },
+        "oo_to_ee": {
+          "n": 320,
+          "median_pct": "12.5094634",
+          "mean_resid_MeV": "-0.4677020239"
+        },
+        "ee_to_oo": {
+          "n": 188,
+          "median_pct": "14.1657239",
+          "mean_resid_MeV": "0.328572301"
+        }
+      },
+      "binding_2548_median_pct": "0.5571082117"
+    },
+    "C1": {
+      "qbeta_1009_median_pct": "11.74989859",
+      "qbeta_1009_rms_MeV": "1.071134764",
+      "classes": {
+        "A_odd": {
+          "n": 501,
+          "median_pct": "11.42643097",
+          "mean_resid_MeV": "-0.1281174871"
+        },
+        "oo_to_ee": {
+          "n": 320,
+          "median_pct": "11.16464896",
+          "mean_resid_MeV": "-0.184775596"
+        },
+        "ee_to_oo": {
+          "n": 188,
+          "median_pct": "15.58154151",
+          "mean_resid_MeV": "0.02368186059"
+        }
+      },
+      "binding_2548_median_pct": "0.5546920063"
+    },
+    "D1": {
+      "qbeta_1009_median_pct": "16.54411913",
+      "qbeta_1009_rms_MeV": "1.37142568",
+      "classes": {
+        "A_odd": {
+          "n": 501,
+          "median_pct": "11.42643097",
+          "mean_resid_MeV": "-0.1281174871"
+        },
+        "oo_to_ee": {
+          "n": 320,
+          "median_pct": "21.62176826",
+          "mean_resid_MeV": "-1.212476306"
+        },
+        "ee_to_oo": {
+          "n": 188,
+          "median_pct": "27.99058906",
+          "mean_resid_MeV": "1.078248894"
+        }
+      },
+      "binding_2548_median_pct": "0.5741543732"
+    },
+    "D1_passes": false
+  },
+  "predictions": {
+    "T4_pass": false,
+    "T5_pass": true,
+    "T6_pass": false
+  },
+  "scope": "a: rule R' readings D1, D2 only",
+  "engine": "python",
+  "computedAt": "2026-12-29T19:13:00.335719+00:00",
+  "scriptHash": "c5992cc5dd8d",
+  "commitSha": "1c561696241b97529cad770a42cdd34a97c25150"
+}

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-gm-primitive-distribution",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:gm-primitive-distribution",
+  "kind": "proposition",
+  "title": "The primitive distribution of the multiplicative formal group is dual to the logarithm",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-distribution-algebra",
+    "papers/meqou-foundations/blocks/prop-gm-formal-logarithm"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-gm-primitive-distribution"
+  ],
+  "tags": [
+    "formal-group",
+    "distributions",
+    "invariant-derivation",
+    "logarithm"
+  ],
+  "leanRef": "qou:FormalGroups.gm_primitive_distribution",
+  "text": "gm-primitive-distribution.md",
+  "provenance": "authored"
+}

@@ -47,7 +47,6 @@ once, off-line; runtime evaluation here is pure mpmath.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math
 from typing import Optional
 
 import mpmath as mp
@@ -69,8 +68,8 @@ DEFAULT_DPS = 50
 # Per-A asymptotic decay slope (decimal digits): -1/2 * log10(3(q^4-1)^2/(8 q^4))
 # at canonical q_0 (≈ 0.5893). Used by `precision_digits_required` / `frob_filter_required`.
 from q_parameter import Q_MP as _Q0_DECAY  # noqa: E402
-_LOG10_PER_A_DECAY = -0.5 * math.log10(
-    float(3 * (_Q0_DECAY ** 4 - 1) ** 2 / (8 * _Q0_DECAY ** 4))
+_LOG10_PER_A_DECAY = -mp.mpf("0.5") * mp.log10(
+    3 * (_Q0_DECAY ** 4 - 1) ** 2 / (8 * _Q0_DECAY ** 4)
 )
 
 
@@ -232,7 +231,7 @@ def precision_digits_required(A: int, q: Optional[mp.mpf] = None) -> int:
     """
     if A < 1:
         raise ValueError(f"A must be ≥ 1, got {A}")
-    return int(math.ceil(A * _LOG10_PER_A_DECAY))
+    return int(mp.ceil(A * _LOG10_PER_A_DECAY))
 
 
 def frob_filter_required(
@@ -271,7 +270,7 @@ def frob_filter_required(
         raise ValueError(
             f"target_relative_precision must be > 0, got {target_relative_precision}"
         )
-    log10_target = -math.log10(target_relative_precision)
+    log10_target = -mp.log10(mp.mpf(str(target_relative_precision)))
     digits_needed = precision_digits_required(A, q)
     # Strict ``>``: at A = audit's "max safe" (e.g. A=27 for f64), the
     # required digits exactly match the working precision floor — this
@@ -530,13 +529,13 @@ if __name__ == "__main__":
         got = sigma_all_closed(A, _SELFTEST_Q0, dps=85)
         rel = abs(got - exp) / abs(exp)
         max_rel = max(max_rel, rel)
-        print(f"{A:>3} {float(got):>22.16e} {float(exp):>22.16e} {float(rel):>12.2e}")
+        print(f"{A:>3} {mp.nstr(got, 17):>22} {mp.nstr(exp, 17):>22} {mp.nstr(rel, 3):>12}")
     # Tolerance: the symbolic-table values were stored as f64 truncations
     # of full-precision symbolic evaluations, so the agreement floor is
     # dominated by f64 rounding (~1e-15) once the mpmath result is cast
     # back to float.
-    assert max_rel < 1e-14, f"closed form mismatch (max rel err {float(max_rel):.2e})"
-    print(f"\nMax relative error vs symbolic table: {float(max_rel):.2e}  (passes 1e-14)")
+    assert max_rel < mp.mpf("1e-14"), f"closed form mismatch (max rel err {mp.nstr(max_rel, 3)})"
+    print(f"\nMax relative error vs symbolic table: {mp.nstr(max_rel, 3)}  (passes 1e-14)")
     print(f"Live q_0 (used for the witness below): {mp.nstr(q_hi, 20)}")
 
     # Two-step ratio identity
@@ -546,10 +545,10 @@ if __name__ == "__main__":
     for A in (1, 2, 3, 4):
         got = sigma_all_closed(A + 2, q_hi) / sigma_all_closed(A, q_hi)
         rel = abs(got - expected_ratio) / abs(expected_ratio)
-        print(f"  A={A} → A={A+2}: ratio = {mp.nstr(got, 20)}  rel err = {float(rel):.2e}")
+        print(f"  A={A} → A={A+2}: ratio = {mp.nstr(got, 20)}  rel err = {mp.nstr(rel, 3)}")
 
     gamma = sigma_all_decay_rate(q_hi)
-    print(f"\nDecay rate γ(q_0) = {float(gamma):.6f} (audit predicts ≈ 1.357)")
+    print(f"\nDecay rate γ(q_0) = {mp.nstr(gamma, 7)} (audit predicts ≈ 1.357)")
 
     print(f"\nfrob_filter_required at q_0:")
     for A, tgt in [(10, 1e-16), (27, 1e-16), (84, 1e-50), (84, 1e-15), (240, 1e-100)]:

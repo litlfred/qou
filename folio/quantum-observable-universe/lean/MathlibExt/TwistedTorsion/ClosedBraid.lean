@@ -163,8 +163,8 @@ braid with `b` components, a representation `ρ` in `SL₂` over an integral dom
 `φ` to the integers that is positive on the meridians: the torsion for `-φ` is `(-1) ^ b` times the torsion for `φ`,
 up to a power of `t`.
 
-Cited result: arxiv-0906.1500v4#theorem:14 (part; missing: the three-manifolds that are not exteriors of links in the
-three-sphere) -/
+Cited result: arxiv-0906.1500v4#theorem:14 (part; the three-manifolds that are not exteriors of links in the
+three-sphere are in `surgeryTorsion_inv`) -/
 def TwistedTorsionDuality (k : Type*) [CommRing k] [IsDomain k] : Prop := (2 : k) ≠ 0 →
   ∀ (n : ℕ) (w : Word n) (ρ : Fin (n + 1) → SL2 k) (e : Fin (n + 1) → ℤ), acts w ρ = ρ → final w e = e →
     (∀ i, 0 < e i) → ∃ m : ℤ, adjointTorsion w ρ (-e) = (-1) ^ components w * RatFunc.X ^ m * adjointTorsion w ρ e

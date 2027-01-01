@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-muon-cone-bloch-mass",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:muon-cone-bloch-mass",
+  "kind": "proof",
+  "title": "Proof that the cone-sum Bloch mass satisfies the pre-archimedean relation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-muon-cone-bloch-mass",
+    "papers/meqou-standard-model/blocks/prop-muon-lepton-relation-pre-archimedean"
+  ],
+  "leanRef": "qou:QOU.MassTheory.MuonRelation.muon_cone_bloch_mass",
+  "text": "muon-cone-bloch-mass-proof.md",
+  "provenance": "authored"
+}

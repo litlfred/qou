@@ -20,6 +20,9 @@ Strict precision and anti-fit invariants:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -59,9 +62,9 @@ Q_PIN_DPS = 105
 COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_alpha_em_inv_MZ": "127.951",
     "pdg2024_alpha_s_MZ": "0.1180",
-    "pdg2024_sin2_theta_W_MSbar_MZ": "0.23122",
+    "pdg2024_sin2_theta_W_MSbar_MZ": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
     "pdg2024_sin2_theta_W_unc": "0.00004",
-    "pdg2024_M_Z_gev": "91.1876",
+    "pdg2024_M_Z_gev": _NI.str("M_Z_GEV_PDG2024"),
     "codata2022_alpha_em_inv_0": "137.035999177",
     "codata2022_alpha_em_inv_0_unc": "0.000000021",
     "kashaev_alpha_U_inv_ref": "42.276",
@@ -449,7 +452,7 @@ def main() -> None:
             "note": "Authoritative CODATA 2022 & PDG 2024 experimental targets isolated strictly for post-hoc comparison; never fed into QOU predictions.",
             "authoritative_sources": [
                 "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002): 1/alpha(0) = 137.035999177(21)",
-                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1876 +- 0.0021 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009",
+                "PDG 2024 (Phys. Rev. D 110 (2024) 030001): M_Z = 91.1880 +- 0.0020 GeV, sin^2 theta_W(M_Z) MS-bar = 0.23129 +- 0.00004, alpha_s(M_Z) = 0.1180 +- 0.0009",
             ],
             "benchmarks": COMPARISON_BOUNDARY,
         },

@@ -1,0 +1,55 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-generating-functions-and-cumulants",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/dp-generating-functions-and-cumulants"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "612c924e1e23",
+          "ts": "d34fa9ef1459"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:dp-generating-functions-and-cumulants against DividedPowers.divided_power_generating_functions (and divided_power_generating_functions_rat): items 1-4 match all conjuncts over [CommRing A] with DividedPowers I (binomial Cauchy product, derivative shift, moment-cumulant ODE, involution ODE, and Todd recursion)."
+      },
+      {
+        "field_hash": {
+          "md": "c66bd5ceae44",
+          "ts": "0f4344396bb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
+      },
+      {
+        "field_hash": {
+          "md": "c66bd5ceae44",
+          "ts": "0f4344396bb8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9c270f03e6cc18ddce35459ae1020e1521cffadc",
+        "evidence": "Re-attested after clean merge reconciliation with #22350 on origin/main."
+      }
+    ]
+  }
+}

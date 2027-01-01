@@ -1,9 +1,9 @@
-import MathlibContrib.LinearAlgebra.TorsionFreeCoordinates
+import MathlibContrib.Algebra.TorsionFreeCoordinates
 
 /-!
 # `MathlibExt.TorsionFreeCoordinates` (import shim)
 
-This module moved to `MathlibContrib.LinearAlgebra.TorsionFreeCoordinates` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.TorsionFreeCoordinates` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.TorsionFreeCoordinates` lines keep working.
 -/

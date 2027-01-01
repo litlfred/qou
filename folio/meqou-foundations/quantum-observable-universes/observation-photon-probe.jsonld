@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-observation-photon-probe",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:observation-photon-probe",
+  "kind": "remark",
+  "title": "The probe space $W_1$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-observation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "tags": [
+    "observation",
+    "photon"
+  ],
+  "text": "observation-photon-probe.md",
+  "provenance": "authored"
+}

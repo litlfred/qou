@@ -22,6 +22,14 @@ import sys
 
 root, paper, out = map(pathlib.Path, sys.argv[1:4])
 paper_dir = root / "folio" / paper.name
+comp_manifest = root / "folio" / "compilations" / f"{paper.name}.ts"
+if paper_dir.is_dir():
+    paper_dirs = [paper_dir]
+elif comp_manifest.is_file():
+    part_slugs = re.findall(r'dir:\s*"([^"]+)"', comp_manifest.read_text(encoding="utf-8"))
+    paper_dirs = [root / "folio" / s for s in part_slugs if (root / "folio" / s).is_dir()]
+else:
+    paper_dirs = [paper_dir]
 chapters = out / "chapters"
 
 present: set[str] = set()
@@ -54,18 +62,21 @@ def tex_escape_outside_math(text: str) -> str:
 
 
 entries = []
-for ts in sorted(paper_dir.glob("*/*.ts")):
-    src = ts.read_text(encoding="utf-8")
-    if not re.search(r"^export default definition\(", src, re.M):
-        continue
-    label = field(src, "label")
-    if not label or label not in present:
-        continue
-    raw_title = field(src, "title") or label.removeprefix("def:").replace("-", " ")
-    display_title = rendered_titles.get(label) or tex_escape_outside_math(raw_title)
-    m = re.search(rf"lean:\s*\{{\s*ref:\s*{STR}", src)
-    decl = json.loads(f'"{m.group(1)}"').split(":", 1)[-1] if m else ""
-    entries.append((label, raw_title, display_title, decl))
+seen_labels: set[str] = set()
+for pdir in paper_dirs:
+    for ts in sorted(pdir.glob("*/*.ts")):
+        src = ts.read_text(encoding="utf-8")
+        if not re.search(r"^export default definition\(", src, re.M):
+            continue
+        label = field(src, "label")
+        if not label or label not in present or label in seen_labels:
+            continue
+        seen_labels.add(label)
+        raw_title = field(src, "title") or label.removeprefix("def:").replace("-", " ")
+        display_title = rendered_titles.get(label) or tex_escape_outside_math(raw_title)
+        m = re.search(rf"lean:\s*\{{\s*ref:\s*{STR}", src)
+        decl = json.loads(f'"{m.group(1)}"').split(":", 1)[-1] if m else ""
+        entries.append((label, raw_title, display_title, decl))
 
 
 def sort_key(title: str) -> str:

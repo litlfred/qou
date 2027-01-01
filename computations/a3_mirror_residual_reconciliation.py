@@ -27,6 +27,7 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
 import _path_bridge  # noqa: E402,F401
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
 
@@ -66,16 +67,16 @@ VOL_L6A4 = +VOL_BORROMEAN_MPF   # ³He link
 
 
 def main() -> int:
-    print(f"  q₀={float(q):.6f}  m_e={float(M_E):.6f} MeV\n")
+    print(f"  q₀={Decimal(mp.nstr(q, 20)):.6f}  m_e={Decimal(mp.nstr(M_E, 20)):.6f} MeV\n")
 
     # ── bond-count (volume) view: different link per mirror ────────────────────
     B_T_bc = M_E * 2 * VOL_8_11
     B_HE3_bc = M_E * 2 * VOL_L6A4
     print("  (A) bond-count VOLUME view — m_e·2·Vol per mirror (PR #3282):")
-    print(f"     ³H  = m_e·2·Vol(8_11)={float(B_T_bc):.4f}  AME={float(B_T):.4f}  "
-          f"err={float((B_T_bc-B_T)/B_T)*100:+.2f}%")
-    print(f"     ³He = m_e·2·Vol(L6a4)={float(B_HE3_bc):.4f}  AME={float(B_HE3):.4f}  "
-          f"err={float((B_HE3_bc-B_HE3)/B_HE3)*100:+.2f}%   ← the −3% residual\n")
+    print(f"     ³H  = m_e·2·Vol(8_11)={Decimal(mp.nstr(B_T_bc, 20)):.4f}  AME={Decimal(mp.nstr(B_T, 20)):.4f}  "
+          f"err={Decimal(mp.nstr((B_T_bc - B_T) / B_T * 100, 20)):+.2f}%")
+    print(f"     ³He = m_e·2·Vol(L6a4)={Decimal(mp.nstr(B_HE3_bc, 20)):.4f}  AME={Decimal(mp.nstr(B_HE3, 20)):.4f}  "
+          f"err={Decimal(mp.nstr((B_HE3_bc - B_HE3) / B_HE3 * 100, 20)):+.2f}%   ← the −3% residual\n")
 
     # ── charge-symmetric + Coulomb view (corpus def:coulomb-charge) ────────────
     #   strong binding is charge-SYMMETRIC (B_strong = ³H, ~pure strong);
@@ -86,15 +87,15 @@ def main() -> int:
     B_pp = mp.mpf(_pp_bond_from_witness())        # per-block pp strong bond (H₆), from witness
     E_coul_derived = coul_ratio * B_pp            # 0.2377 MeV (31% of split), derived
     print("  (B) charge-symmetric + Coulomb view (def:coulomb-charge, corpus):")
-    print(f"     AME ³H−³He split           = {float(split_AME):.4f} MeV (= ³He pp-Coulomb)")
-    print(f"     derived Coulomb tanh(lnq₀)·B_pp = {float(E_coul_derived):.4f} MeV  "
-          f"({float(E_coul_derived/split_AME)*100:.0f}% of split)")
+    print(f"     AME ³H−³He split           = {Decimal(mp.nstr(split_AME, 20)):.4f} MeV (= ³He pp-Coulomb)")
+    print(f"     derived Coulomb tanh(lnq₀)·B_pp = {Decimal(mp.nstr(E_coul_derived, 20)):.4f} MeV  "
+          f"({Decimal(mp.nstr(E_coul_derived / split_AME * 100, 20)):.0f}% of split)")
     B_HE3_symcoul = B_strong - E_coul_derived     # strong-symmetric − derived Coulomb
-    print(f"     ³He = B_strong − E_coul(derived) = {float(B_HE3_symcoul):.4f}  "
-          f"err={float((B_HE3_symcoul-B_HE3)/B_HE3)*100:+.2f}%  (only 31% of Coulomb derived)")
+    print(f"     ³He = B_strong − E_coul(derived) = {Decimal(mp.nstr(B_HE3_symcoul, 20)):.4f}  "
+          f"err={Decimal(mp.nstr((B_HE3_symcoul - B_HE3) / B_HE3 * 100, 20)):+.2f}%  (only 31% of Coulomb derived)")
     B_HE3_symfull = B_strong - split_AME          # strong-symmetric − FULL (AME) Coulomb
-    print(f"     ³He = B_strong − E_coul(FULL AME) = {float(B_HE3_symfull):.4f}  "
-          f"err={float((B_HE3_symfull-B_HE3)/B_HE3)*100:+.2f}%  (AME-taken, not derived)\n")
+    print(f"     ³He = B_strong − E_coul(FULL AME) = {Decimal(mp.nstr(B_HE3_symfull, 20)):.4f}  "
+          f"err={Decimal(mp.nstr((B_HE3_symfull - B_HE3) / B_HE3 * 100, 20)):+.2f}%  (AME-taken, not derived)\n")
 
     print("### Reconciliation — same physics, one open gate")
     print("  • The bond-count VOLUME difference (8_11 vs L6a4) and the pp-COULOMB")
@@ -102,7 +103,7 @@ def main() -> int:
     print("    interface (σ) vs ³H's nn interface (σ⁻¹). The L6a4-vs-8_11 volume gap")
     print("    IMPLICITLY encodes what the Coulomb derivation makes explicit.")
     print(f"  • The bond-count captures it to −2.97% (better than strong-symmetric +")
-    print(f"    the DERIVED 31% Coulomb, which lands +{float((B_HE3_symcoul-B_HE3)/B_HE3)*100:.0f}%) — because the volume")
+    print(f"    the DERIVED 31% Coulomb, which lands +{Decimal(mp.nstr((B_HE3_symcoul - B_HE3) / B_HE3 * 100, 20)):.0f}%) — because the volume")
     print("    gap absorbs more of the un-derived remainder.")
     print("  • RESIDUAL = the CORPUS's open gate: the two-like-charge EM-LINKING")
     print("    invariant (per-pair EM linking, undefined; the remaining 3.2× of the")
@@ -141,7 +142,10 @@ def main() -> int:
         source=("tanh(ln q₀)·B_pp / (B_³H − B_³He): the DERIVED pp-Coulomb covers 31.1% "
                 "of the mirror split; the remaining 3.2× is the OPEN two-like-charge "
                 "EM-linking invariant (owner-gated; fit-closing is a CAL-4 violation)."))
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates derived Coulomb tanh(ln q0) at proton-anchored Q_MP from q_parameter",
+    })
     print(f"\nWitness: {out}")
     return 0
 

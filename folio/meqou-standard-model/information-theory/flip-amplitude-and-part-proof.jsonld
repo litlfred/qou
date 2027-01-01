@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-flip-amplitude-and-part",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:flip-amplitude-and-part",
+  "kind": "proof",
+  "title": "Proof of what the target flip takes from both controls",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part",
+    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.FlipAndPart.flip_amplitude_and_part",
+  "text": "flip-amplitude-and-part-proof.md",
+  "provenance": "authored"
+}

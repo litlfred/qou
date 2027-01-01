@@ -130,7 +130,7 @@ def main() -> int:
         .add_assertion(
             name="braiding_quadratic_matches_c_sq_minus_h_c_minus_1",
             computed=sp.N(eigenvalue_quadratic_residue, 50),
-            expected=0, tolerance=1e-30,
+            expected=0, tolerance="1e-30",
             unit="|residue of (c − q)(c + q⁻¹) − (c² − (q − q⁻¹)c − 1)|",
             source=(
                 "Claim 1: R-matrix eigenvalues are q and −q⁻¹ "
@@ -151,7 +151,7 @@ def main() -> int:
         .add_assertion(
             name="eigenvalues_root_quadratic_at_q_0",
             computed=sp.N(sp.Abs(check_plus) + sp.Abs(check_minus), 50),
-            expected=0, tolerance=1e-20,
+            expected=0, tolerance="1e-20",
             unit="|(λ − q)(λ + q⁻¹) at λ = q| + |…at λ = −q⁻¹| at q_0",
             source="Direct evaluation of the root quadratic at q_0.",
         )

@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.BraidKnot.TowerUrsellConnected
+import MathlibContrib.LowDimTopology.TowerUrsellConnected
 
 /-!
 # `QCalculus.BraidKnot.TowerUrsellConnected` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.BraidKnot.TowerUrsellConnected` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.TowerUrsellConnected` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QCalculus.BraidKnot.TowerUrsellConnected` lines keep working.
 -/

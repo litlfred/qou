@@ -47,6 +47,34 @@ Register row N36 speaks of cup–cap bonded `V`–`V` nucleon pairs, while N71 p
 keeps `F` apart from `V`. Owner card tap, 2026-12-29 10:04Z, option "Try to derive it from the three": no
 axiom changes, and binding stays marked as not complete until a derivation is found.
 
+**Result** (`prop:sm-isospin-from-strands`, Lean `QOU/StandardModel/IsospinFromStrands.lean`). The weight is derived within one generation, the
+symmetry is not.
+
+- Weight: `f = Y + T3 - B/2`, with `B` read from the colour level, is `T3` on the left-handed quarks and
+  `-1/2`, `+1/2` on the conjugates of the right-handed up and down quarks.
+- Symmetry: the right-handed up and down quarks meet the hypercharge strand by `z^4` and `z^-2` (with `V` and
+  `W` transparent to `L`), so every morphism between them is zero when `z^6 - 1` is a unit. The Higgs
+  vacuum and an approximate symmetry are not covered.
+- Bond: conservation of charge alone allows it and leaves six entries for two nucleons, taken as labels.
+  Exact commutation with the raising operator leaves two, and is a further assumption.
+
+N71 is unchanged. Literature: `miller-nefkens-slaus1990` on the breaking of isospin (record checked, not
+read in full). An independent reviewer agreed with the four items and the proof, and its corrections to the
+comments are in.
+
+**Isospin from colour** (`prop:sm-isospin-from-colour`, Lean `QOU/StandardModel/IsospinFromColour.lean`). Colour is blind
+to flavour, which suggests isospin as a symmetry under every linear change of the two flavours, an ordinary symmetry at
+`q = 1`. That the strong sector has it, and that it passes from quarks to nucleons, is assumed.
+
+- The bond at `q` commutes with ordinary raising only at `q = 1`. Adding both orders needs `(q-1)^2 = 0`.
+- For one pair, a change of basis turns it into `[2]/2` times the bond at `1`, when `2(1+q^2)` is a unit.
+- For two neighbouring bonds in a row of three nucleons there is no common change of basis unless
+  `[2]^2 = 4`. Bonds 1-2 and 1-3 satisfy other relations and are not covered.
+
+So the `q` of the bond is not explained in a row of three. An independent reviewer agreed with the numbered
+items, and its corrections are in. That ordinary isospin leaves the identity and the exchange is standard
+(reviews: <https://arxiv.org/abs/1810.05239>, `miller-nefkens-slaus1990`; not read in full).
+
 ## Earlier work in the repository
 
 - `docs/audits/2026-11-27-term-completeness-ledger.md`: completeness of the binding residual over

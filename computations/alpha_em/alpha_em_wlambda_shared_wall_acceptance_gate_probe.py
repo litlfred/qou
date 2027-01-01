@@ -161,7 +161,7 @@ def main() -> int:
                      source="Z(q₀)<1 (merged keystone gate) ⇒ non-unitary vacuum row = the object α_EM's "
                             "count-reciprocal needs; unitary S₀₀=1/D is 1/Area-category (excluded)")
     wb.add_assertion("acceptance_target_well_defined",
-                     computed=float(B1), expected=8.0, tolerance=1e-9,
+                     computed=B1 * 1.0, expected=8.0, tolerance="1e-09",
                      source="photon 1/(π b₁)=1/(8π), b₁=8 ⇒ shared-wall test is D∈{8,8π}: a single "
                             "falsifiable number for Front-2's D(ζ), no fit")
     wb.save(extra={

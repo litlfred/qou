@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/thrice-punctured-exceptional-divisor-proof",
+    "path": "folio/meqou-foundations/lifting-and-descent/thrice-punctured-exceptional-divisor-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c56df6797c1b",
+          "ts": "a6e705857a26"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Proof mirrors QOU.MassTheory.ThricePuncturedLineHalf step-for-step over any commutative ring R."
+      }
+    ]
+  }
+}

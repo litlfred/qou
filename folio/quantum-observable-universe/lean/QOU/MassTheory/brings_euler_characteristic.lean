@@ -161,7 +161,7 @@ theorem finrank_curveHochschildSpace (K : Type*) [CommRing K] [Nontrivial K] (g 
     `Module.finrank K (CurveHochschildSpace K g k)` equals the HKR Hodge sum
     `hkrHochschildDim g k` built from `(h^{0,0}, h^{1,0}, h^{0,1}, h^{1,1}) = (1, g, g, 1)`. -/
 -- Ref: [leitner2026] q-geometry/brings-euler-characteristic-proof.md
-theorem hkr_finrank_eq_hodge_sum (K : Type*) [Field K] (g : ℕ) (k : Fin 3) :
+theorem hkr_finrank_eq_hodge_sum (K : Type*) [CommRing K] [Nontrivial K] (g : ℕ) (k : Fin 3) :
     Module.finrank K (CurveHochschildSpace K g k) = hkrHochschildDim g k := by
   rw [finrank_curveHochschildSpace]
   fin_cases k <;>
@@ -198,7 +198,7 @@ theorem finrank_curveHochschildSpace_eq_card (K : Type*) [Ring K] [StrongRankCon
 /-- **HKR Euler-characteristic formula** for any genus `g`:
     `∑_{n=−1}^1 (−1)^n dim_K HH_n(Σ_g) = −g + 2 − g = 2 − 2g`. -/
 -- Ref: [leitner2026] q-geometry/brings-euler-characteristic-proof.md
-theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [Field K] (g : ℕ) :
+theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [CommRing K] (g : ℕ) :
     hochschildEulerChar K g = 2 - 2 * (g : ℤ) := by
   have hcard : ∀ n : ℕ, Fintype.card (Fin n) = n := fun n => by convert Fintype.card_fin n
   simp only [hochschildEulerChar, hcard]
@@ -213,7 +213,7 @@ theorem hochschild_euler_eq_two_sub_two_genus (K : Type*) [Field K] (g : ℕ) :
     `dim_K HH_{-1}(Σ₄) = 4`, `dim_K HH_0(Σ₄) = 2`, `dim_K HH_1(Σ₄) = 4`, and
     the alternating Hochschild Euler sum equals `−6`. -/
 -- Ref: [leitner2026] q-geometry/brings-euler-characteristic.md
-theorem brings_euler_characteristic (K : Type*) [Field K] :
+theorem brings_euler_characteristic (K : Type*) [CommRing K] [Nontrivial K] :
     let g := bringsCompleteIntersection.arithmeticGenus
     g = 4 ∧
     bringsCompleteIntersection.topologicalEulerChar = 2 - 2 * (g : ℤ) ∧

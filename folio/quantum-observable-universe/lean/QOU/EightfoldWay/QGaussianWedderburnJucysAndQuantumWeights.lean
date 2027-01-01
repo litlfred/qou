@@ -5,6 +5,7 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Combinatorics.Young.YoungDiagram
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Data.Fintype.Perm
 import Mathlib.Data.Int.Cast.Lemmas
 import Mathlib.Data.Nat.Choose.Basic
@@ -565,6 +566,7 @@ theorem wedderburn_markov_trace_normalisation_finite_ring {R : Type*} [CommRing 
 /-! ## Section 3: Bean `qou-9k9a` — `lem:piece-a-specht-character-trace` (Jucys 1974; Sagan Ch. 1–2) -/
 
 /-- Integer content `c(i, j) = j - i` of a Young-diagram cell `(i, j)`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def ydCellContent (c : ℕ × ℕ) : ℤ :=
   (c.2 : ℤ) - (c.1 : ℤ)
 

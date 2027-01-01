@@ -1,0 +1,51 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/StandardModel/QOUSubstrateRareKaonAndRecombinationBridge.lean",
+  "verdicts": {
+    "nonneg_of_mul_nonneg_right": {
+      "hash": "f901c48d7441",
+      "reuse": {
+        "result": "yes",
+        "route": "nonneg_of_mul_nonneg_left hab hb (Mathlib/Algebra/Order/Ring/Unbundled/Basic.lean:424)",
+        "checked": "read",
+        "evidence": "Local statement `private lemma nonneg_of_mul_nonneg_right {a b : R} (hb : 0 < b) (hab : 0 ≤ a * b) : 0 ≤ a` is Mathlib `nonneg_of_mul_nonneg_right` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    },
+    "pos_of_mul_pos_right": {
+      "hash": "6020e4f43ce9",
+      "reuse": {
+        "result": "yes",
+        "route": "pos_of_mul_pos_left hab hb.le (Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean:73)",
+        "checked": "read",
+        "evidence": "Local statement `private lemma pos_of_mul_pos_right {a b : R} (hb : 0 < b) (hab : 0 < a * b) : 0 < a` is Mathlib `pos_of_mul_pos_right` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    },
+    "sq_pos_of_pos": {
+      "hash": "bcd1aeada2c1",
+      "reuse": {
+        "result": "done",
+        "route": "sq_pos_of_pos (or pow_pos) (Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.lean:510)",
+        "checked": "lean",
+        "evidence": "Proof body replaced by `_root_.sq_pos_of_pos` (local name and statement kept so call sites are unchanged); lean-direct exit 0, sorry-free, 2026-12-29. Owner chose 'Only the exact copies' on the card of 2026-12-29 08:20Z."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

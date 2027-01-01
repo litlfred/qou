@@ -33,14 +33,15 @@ namespace QOU.SchurWeyl.SpinSector
 
 open Finset QOU.SchurWeyl
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Per-diagram sector weight at convention D.** -/
-theorem sector_weight (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (ν : YoungDiagram) :
-    (q + q⁻¹) ^ ν.cells.card * (q - q⁻¹) * ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν
+/-- **Per-diagram sector weight at convention D**, over any commutative ring `K`. -/
+theorem sector_weight (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) (ν : YoungDiagram) :
+    (q + Ring.inverse q) ^ ν.cells.card * (q - Ring.inverse q)
+        * ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν
       = if ν.rowLen 2 = 0 then
-          q ^ (ν.rowLen 0 - ν.rowLen 1 + 1) - q⁻¹ ^ (ν.rowLen 0 - ν.rowLen 1 + 1)
+          q ^ (ν.rowLen 0 - ν.rowLen 1 + 1) - Ring.inverse q ^ (ν.rowLen 0 - ν.rowLen 1 + 1)
         else 0 := by
   by_cases h2 : ν.rowLen 2 = 0
   · rw [if_pos h2]
@@ -50,16 +51,18 @@ theorem sector_weight (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
       ← ocneanuWeight_twoRow_conventionD q hq hq21 hgen hkm]
     ring
   · rw [if_neg h2,
-      ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 ν (Nat.pos_of_ne_zero h2), mul_zero]
+      ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 ν (Nat.pos_of_ne_zero h2), mul_zero]
 
 /-- **The sector formula.** For any finite set of diagrams of size `n` and any `χ`,
 `[2]ⁿ (q − q⁻¹) ∑ W_ν χ_ν = ∑_{two-row ν} (q^{d+1} − q^{−(d+1)}) χ_ν`. -/
-theorem sector_formula (q : K) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
-    (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) (n : ℕ) (S : Finset YoungDiagram)
+theorem sector_formula (q : K) (hq : IsUnit q) (hq21 : IsUnit (q ^ 2 + 1))
+    (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) (n : ℕ) (S : Finset YoungDiagram)
     (hS : ∀ ν ∈ S, ν.cells.card = n) (χ : YoungDiagram → K) :
-    (q + q⁻¹) ^ n * (q - q⁻¹) * ∑ ν ∈ S, ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν * χ ν
+    (q + Ring.inverse q) ^ n * (q - Ring.inverse q)
+        * ∑ ν ∈ S, ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν * χ ν
       = ∑ ν ∈ S.filter (fun ν => ν.rowLen 2 = 0),
-          (q ^ (ν.rowLen 0 - ν.rowLen 1 + 1) - q⁻¹ ^ (ν.rowLen 0 - ν.rowLen 1 + 1)) * χ ν := by
+          (q ^ (ν.rowLen 0 - ν.rowLen 1 + 1) - Ring.inverse q ^ (ν.rowLen 0 - ν.rowLen 1 + 1))
+            * χ ν := by
   rw [Finset.mul_sum, Finset.sum_filter]
   refine Finset.sum_congr rfl fun ν hν => ?_
   have hw := sector_weight q hq hq21 hgen ν
