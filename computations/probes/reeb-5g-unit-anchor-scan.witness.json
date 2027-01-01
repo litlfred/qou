@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18 + mpmath 1.4.1",
-  "computedAt": "2026-12-22T22:15:32.553890+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12 + mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:55:33.186605+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "assertions": [
     {
       "name": "no_candidate_within_1pct_of_needed_unit",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "reeb-5g-unit-anchor-scan",
   "scriptFile": "reeb_5g_unit_anchor_scan.py",
-  "scriptHash": "8c8cfa67edc7",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "bffe8559e7bc",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -24,7 +24,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -32,7 +32,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -123,5 +123,8 @@
     ],
     "verdict": "NEGATIVE (scope-(a), preregistered list): no listed canonical energy is ≈ 1 MeV — nearest is 2*m_e = 1.022 MeV. The linear law would need E_unit = 0.99593974 MeV for AME exactness; no listed candidate matches it within 1 %. The 5·g law's unit anchor remains open; the law stays classified ASSERTED."
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0AnchorReason": "audits canonical framework energy units against 5*g_reeb at proton-anchored load_q_50dps()",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
