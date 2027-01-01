@@ -35,3 +35,5 @@ ChargePlacementMirrorLaw.lean, SiteCentredThreeFour.lean: the mirror law needs o
 2026-12-23: these results are in PR https://github.com/litlfred/qou/pull/18432 (issue #18431).
 
 Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.
+
+Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): a choice of the model, so `def:site-packed-charge`; the mirror law is the proved `prop:equal-occupation-mirror-law`. Waits for the owner's card.

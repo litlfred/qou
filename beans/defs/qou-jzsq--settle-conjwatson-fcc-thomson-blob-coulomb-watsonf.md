@@ -35,3 +35,5 @@ Released to todo: no proof route from the QOU axioms is available now, and no ch
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/12015 (#12015: Option 1: exact FCC cluster Coulomb energy as a lattice response (Watson Green's function), exact ordering and bordered-inverse update), linked 2026-12-22 when the owner chose "File all of them".
 
 Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.
+
+Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): one clause is false as stated. Lean `FccPairEnergy.exists_lt`: two charges on the whole FCC lattice have no ground state; the nearest-neighbour pair is least only on three mutually touching sites. Lattice facts proved as `prop:fcc-charge-pair-energy` (Watson value, 3/(2 pi |v|) decay). The rest (cluster, length d_Bor with q^-2, d+d split) is a reading: `rem:watson-fcc-thomson-blob-coulomb`. Waits for the owner's card.

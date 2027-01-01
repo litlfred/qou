@@ -30,3 +30,5 @@ Still an active Conditional row on main: the scorecard reads it (scripts/generat
 Released to todo: no proof route from the QOU axioms is available now, and no change of statement is proposed, so there is nothing to put on an owner card.
 
 Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (epic qou-dtg2: af5p, ii93, jzsq, nkm8, x5zq). Plan: prove or refute, then sort under the one-rule ruling of 2027-01-01; no page change without the owner's card.
+
+Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): all lattice facts proved for the actual Green function (`FccPairEnergy.fcc_pair_energy`). One rigid pair and the N47 length are readings: `rem:fcc-discrete-poisson-coulomb`. The two lattice readings agree iff q^2 d_Bor = (3/2) lambda_pi, so at most one is right. Waits for the owner's card.
