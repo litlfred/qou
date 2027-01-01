@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Chiral knot complements versus the unit tangent bundle for the Levi grading sign",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation"
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-complex-volume-levi-sign-placement"

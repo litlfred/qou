@@ -24,6 +24,22 @@
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.lean:438 (s5_hom_to_units_even_odd_dichotomy) and :417 (s5_hom_to_units_swap_eq_swap01) over [CommRing R]: for f : Perm (Fin 5) →* Rˣ and transposition list ts (p.1 ≠ p.2), ε = f(swap 0 1) satisfies ε² = 1, f(swap x y) = ε, and f(prodTranspositions5 ts) = if ts.length % 2 = 0 then 1 else ε.",
         "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: Statement over [CommRing R] covers ε² = 1, swap uniformity f((x y)) = ε (x ≠ y), and parity dichotomy on words of m transpositions. RT3: Proof companion matches commutator representation (a b)(b c) = [g, h] of double transpositions in A_5, CommRing units commutativity, and list-length induction."
+      },
+      {
+        "field_hash": {
+          "md": "ba7739d1f2ea",
+          "ts": "38c2b5006425",
+          "lean": "a1a49c45dde2",
+          "lean_statement": "11babcb2b0d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
       }
     ]
   }

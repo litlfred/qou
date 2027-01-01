@@ -24,6 +24,22 @@
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "BringTwistFlipsHypercharge.lean:72 (QOU.StandardModel.BringTwist.bring_twist_flips_hypercharge) over [CommRing R], Y = ![-2,-2,-2,3,3]: (1) plain relabelling by swap 0 1 and swap 3 4 fixes Y; (2) twist (swap 0 1) Y = -Y, twist (swap 3 4) Y = -Y, twist (swap 0 1 * swap 3 4) Y = Y; (3) (∀ r, 2*r = 0 → r = 0) → twist (swap 0 1) y = y → twist (swap 1 2) y = y → y = 0.",
         "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: All 3 items and 6 conjuncts over arbitrary [CommRing R] (including the explicit 2-non-zero-divisor hypothesis in item 3 and Klein-four scope in item 2) match bring_twist_flips_hypercharge verbatim. RT3: Proof companion matches coordinate evaluation at indices 0,2,3,4 for swap 0 1 and index 0 for swap 1 2."
+      },
+      {
+        "field_hash": {
+          "md": "382901e3a545",
+          "ts": "8ed78c45cedd",
+          "lean": "715c7e5ea8a4",
+          "lean_statement": "21578588f0b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
       }
     ]
   }

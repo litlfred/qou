@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:levi-grading-sign-is-bring-orientation",
+  renamedFrom: ["prop:hypercharge-sign-is-bring-orientation"],
   title: "The Levi grading sign is the orientation of Bring's surface",
   uses: [
     "prop:bring-orientation-twist-flips-levi-grading",
@@ -15,8 +16,13 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body: "Pulled up from Annex C (`prop:hypercharge-sign-is-bring-orientation`) under bean `qou-axp1` Tranche A3. Machine-checked over `[CommRing R]` (`0` `sorry`) in `QOU/StandardModel/HyperchargeSignIsBringOrientation.lean` (`hypercharge_sign_is_bring_orientation_every_item`).",
+      date: "2026-12-28",
+      body: "lean.ref names one theorem that states every item of the block: QOU.StandardModel.BringOrientation.hypercharge_sign_is_bring_orientation_every_item. Axioms propext, Classical.choice, Quot.sound at most.",
+    },
+    {
+      kind: "status",
+      date: "2026-11-28",
+      body: "Sorry-free (`HyperchargeSignIsBringOrientation.lean`), checked across all twelve elements of S3 x S2. Identifies the open Levi grading sign with the orientation of Bring's surface without fixing its value, since both orientations are isometric.",
     },
   ],
 });

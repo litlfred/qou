@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:s5-index-five-subgroups-are-point-stabilisers",
+  renamedFrom: ["prop:index-five-subgroups-are-point-stabilisers"],
   title: "Index-five subgroups of S₅ are point stabilisers",
   uses: ["prop:strands-as-bring-elliptic-quotients"],
   lean: {
@@ -12,8 +13,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body: "Pulled up from Annex C (`prop:index-five-subgroups-are-point-stabilisers`) under bean `qou-axp1` Tranche A3. Machine-checked sorry-free in `QOU/StandardModel/OrderTwentyFourSubgroupsArePointStabilisers.lean` (`eq_stab_of_index_five`).",
+      date: "2026-11-28",
+      body: "Sorry-free (`OrderTwentyFourSubgroupsArePointStabilisers.lean`: `eq_stab_of_index_five`). Closes the uniqueness step of prop:strands-as-bring-elliptic-quotients.",
     },
   ],
 });

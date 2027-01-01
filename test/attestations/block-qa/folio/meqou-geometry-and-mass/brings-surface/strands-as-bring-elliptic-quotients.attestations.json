@@ -24,6 +24,22 @@
         "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
         "evidence": "StrandsAreBringEllipticQuotients.lean:100 (strands_are_elliptic_quotients) over [CommRing R]: (1) h ∈ stab i ↔ g*h*g⁻¹ ∈ stab (g i) and same for alt i; (2) u_i = 5 e_i - (1,...,1) fixed by alt i and negated by odd elements of stab i under twist; (3) ∑ y_j = 0 and alt 0-invariance imply ∃ c : R, y = c • u_0 (witness c = -y 1).",
         "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: All 3 items over arbitrary [CommRing R] without division match strands_are_elliptic_quotients; quotient genus 1 vs 0 is cited from prop:bring-quotient-genus. RT3: Proof companion matches conjugation equivariance, Int.cast pushforward on u_i, and evaluation on 3-cycles (1 2)(2 3) and (2 3)(3 4) with c = -y_1."
+      },
+      {
+        "field_hash": {
+          "md": "c4d26158f811",
+          "ts": "39e2ac6ea570",
+          "lean": "5e7b50d9e546",
+          "lean_statement": "32b6377ade24"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
       }
     ]
   }

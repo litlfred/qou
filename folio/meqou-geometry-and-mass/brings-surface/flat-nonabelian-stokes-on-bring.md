@@ -17,3 +17,5 @@
      \sum_{j=1}^{4} \Bigl( \oint_{A_j} a \oint_{B_j} b - \oint_{B_j} a \oint_{A_j} b \Bigr),
    $$
    *where $\oint_\gamma$ denotes the signed sum of an edge $1$-cochain along the oriented edge loop $\gamma$.*
+
+> **Scope.** When $R = \mathbb{R}$ and $b$ comes from the Hodge dual of the complex conjugate of a closed differential $a$, the symplectic period pairing equals the Dirichlet area signed by the orientation of Bring's surface. This proposition locates that pairing in the central entry of the flat $U_3(R)$ cellular holonomy; whether any model coupling is read from it is a separate hypothesis not assumed here, and no empirical value enters.

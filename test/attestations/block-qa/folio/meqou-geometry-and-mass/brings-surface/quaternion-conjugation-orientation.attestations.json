@@ -37,6 +37,22 @@
         "reviewed_at": "2026-11-28T22:28:15.192Z",
         "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
         "notes": "Verified clean after defined-term link refresh (qou-vbjg)."
+      },
+      {
+        "field_hash": {
+          "md": "d39e8bb6dc9f",
+          "ts": "da1a4a0d4b29",
+          "lean": "b76f8e5c9f07",
+          "lean_statement": "e37387e306ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Verified voice-branch-jargon after Annex C move-not-copy link/scope update."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -106,6 +122,22 @@
           "version": "v1"
         },
         "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "d39e8bb6dc9f",
+          "ts": "da1a4a0d4b29",
+          "lean": "b76f8e5c9f07",
+          "lean_statement": "e37387e306ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]

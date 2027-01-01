@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Witt glue of (ℤ/3) × (ℤ/2) × (ℤ/30) has order two and is sign-blind",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation"
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-pointed-witt-glue-sign-blindness"

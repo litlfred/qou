@@ -20,7 +20,6 @@
   "cites": [
     "references/yekutieli2015"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringStokesArea.stokes_area_on_bring",
   "text": "flat-nonabelian-stokes-on-bring-proof.md",
   "provenance": "authored"
 }

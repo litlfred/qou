@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Complex conjugation on the multiplicative group: unit circle versus real axis",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation"
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-bring-conjugation-on-multiplicative-group"
