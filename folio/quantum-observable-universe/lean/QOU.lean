@@ -15136,6 +15136,10 @@ import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
 import QOU.Transcendental.Nuclear.FccLatticeGreen
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPairEnergy
+import QOU.Transcendental.Nuclear.FccPairEnergy.Decay
+import QOU.Transcendental.Nuclear.FccPairEnergy.Origin
+import QOU.Transcendental.Nuclear.FccPairEnergy.Poisson
+import QOU.Transcendental.Nuclear.FccPairEnergy.Walk
 import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
 import QOU.Transcendental.Nuclear.FiveTwoArgSector

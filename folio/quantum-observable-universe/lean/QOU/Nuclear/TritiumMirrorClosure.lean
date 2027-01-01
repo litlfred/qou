@@ -4,8 +4,8 @@ import QOU.Nuclear.ChargeSymmetryIndependence
 /-!
 # The tritium endpoint when the strong bond commutes with isospin lowering
 
-The strong bindings of `³H` and `³He` on the triangle are one function `F` of the two triangle
-networks; the first carries the conductance `χnn` on its equal pair, the second `χpp`. `P` and `N` are
+The strong bindings of `³H` and `³He` on the triangle are one function `F` of two conductances: the one
+on the bond of the like pair, `χnn` for `³H` and `χpp` for `³He`, and the one on the other two bonds. `P` and `N` are
 the projections to the `pp` and `nn` states of the pair, and the strong bond `X` reads `χpp` and `χnn`
 on them.
 
@@ -29,13 +29,11 @@ theorem tritium_closure_of_lowering {R A K : Type*} [CommRing R] [Ring A] [Algeb
     {X Lo P N : A} {χpp χnn : R} (hL : Lo * P = N * Lo)
     (hfree : ∀ r : R, r • (Lo * P) = 0 → r = 0) (hX : X * Lo = Lo * X)
     (hP : X * P = χpp • P) (hN : X * N = χnn • N)
-    (F : Matrix (Fin 2) (Fin 2) R → R → K) (χnp : R) (mn mp me E_H3 E_He3 : K) :
+    (F : R → R → K) (χnp : R) (mn mp me E_H3 E_He3 : K) :
     χpp = χnn ∧
-      qValueTritium mn mp me (F (tritiumK3Laplacian χnn χnp) (χnn * χnp * χnp) - E_H3)
-          (F (helium3K3Laplacian χpp χnp) (χpp * χnp * χnp) - E_He3) =
+      qValueTritium mn mp me (F χnn χnp - E_H3) (F χpp χnp - E_He3) =
         qValue mn mp me - (E_He3 - E_H3) := by
   have h := pp_eq_nn_of_lowering hL hfree hX hP hN
-  refine ⟨h, (tritium_closure_iff_strong_equal ..).2 ?_⟩
-  exact (sub_eq_zero.1 (mirror_doublet_k3_strong_tellegen_eq χnn χpp χnp h F).2.2.2).symm
+  exact ⟨h, (tritium_closure_iff_strong_equal ..).2 (by rw [h])⟩
 
 end QOU.Nuclear.TritiumMirrorClosure
