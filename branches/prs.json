@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:54:28Z",
- "generatedBy": "preview-index.yml run 53211985263",
+ "generatedAt": "2027-01-01T22:57:24Z",
+ "generatedBy": "preview-index.yml run 53212454139",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,108 @@
  },
  "prs": [
   {
+   "number": 22674,
+   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
+   "stage": "draft",
+   "labels": [],
+   "head": "f5fd755b99ca2ae558767344b4ae006ea94aa6bc",
+   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
+   "updatedAt": "2027-01-01T22:57:08Z",
+   "createdAt": "2027-01-01T22:41:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
+   }
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "a455f7791ca40dc5917462de6250b65dde184300",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T22:56:23Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22654,
+   "title": "State two small lemmas early: normal Hecke words, finite triple product",
+   "stage": "draft",
+   "labels": [],
+   "head": "726b346760603b6bb6109ba0db425020150abcf2",
+   "branch": "claude/two-early-lemmas-2027-01-01",
+   "updatedAt": "2027-01-01T22:56:12Z",
+   "createdAt": "2027-01-01T22:06:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22651,
+   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
+   "stage": "draft",
+   "labels": [],
+   "head": "1c42a549d5985d310042ea2844cfe99146b72a13",
+   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
+   "updatedAt": "2027-01-01T22:56:06Z",
+   "createdAt": "2027-01-01T22:02:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "ec69b1fac076197cd213ceeb2823059f2b399888",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-01T22:55:55Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
+   }
+  },
+  {
+   "number": 22683,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them (carries #22588 to main)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ae4c1ac91047f96bb418fd43a30f6060b698779d",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:55:36Z",
+   "createdAt": "2027-01-01T22:55:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22545,
+   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
+   "stage": "ready",
+   "labels": [],
+   "head": "de72502f5291b0b174ee93b0eb6871d0cf855136",
+   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:55:25Z",
+   "createdAt": "2027-01-01T18:34:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
    "number": 22680,
    "title": "Lean: Nahm's equation from a link diagram, for any model whose crossing splits into tiles",
    "stage": "ready",
@@ -105,21 +207,6 @@
    }
   },
   {
-   "number": 22549,
-   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8f0af1967d76450759a2798c74f47405c12eaea6",
-   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:52:11Z",
-   "createdAt": "2027-01-01T18:40:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22527,
    "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
    "stage": "ready",
@@ -132,21 +219,6 @@
    "thread": {}
   },
   {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "770cc20beafe02142edc805b077f1f29cddbaf9a",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-01T22:51:19Z",
-   "createdAt": "2027-01-01T22:29:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
-   }
-  },
-  {
    "number": 22679,
    "title": "Mass theory KG backfill, group 8: no trace sees the Borromean word before fourth order",
    "stage": "ready",
@@ -157,21 +229,6 @@
    "createdAt": "2027-01-01T22:49:20Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22545,
-   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
-   "stage": "ready",
-   "labels": [],
-   "head": "2e190766aa70b4889533800dbc484c2d4fcf9f59",
-   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:48:44Z",
-   "createdAt": "2027-01-01T18:34:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 22547,
@@ -279,36 +336,6 @@
    }
   },
   {
-   "number": 22674,
-   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
-   "stage": "ready",
-   "labels": [],
-   "head": "f5fd755b99ca2ae558767344b4ae006ea94aa6bc",
-   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T22:41:14Z",
-   "createdAt": "2027-01-01T22:41:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
-   }
-  },
-  {
-   "number": 22654,
-   "title": "State two small lemmas early: normal Hecke words, finite triple product",
-   "stage": "draft",
-   "labels": [],
-   "head": "46b4ea31d47a5c9079377f10de6988f71a764449",
-   "branch": "claude/two-early-lemmas-2027-01-01",
-   "updatedAt": "2027-01-01T22:41:07Z",
-   "createdAt": "2027-01-01T22:06:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
    "number": 22649,
    "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
    "stage": "draft",
@@ -395,21 +422,6 @@
    }
   },
   {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "e92308c89eff4747ab655fcd039a51d4e8e5375d",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:34:19Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
    "number": 22670,
    "title": "Kaon\u2013pion: the addend is a reading; \u03b5_EM = 1 from the charge-only premise",
    "stage": "ready",
@@ -450,18 +462,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
    }
-  },
-  {
-   "number": 22651,
-   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
-   "stage": "draft",
-   "labels": [],
-   "head": "cb9c3fae68fdb8d7cc324a97e6a649cd3955ed81",
-   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
-   "updatedAt": "2027-01-01T22:27:12Z",
-   "createdAt": "2027-01-01T22:02:00Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22668,
