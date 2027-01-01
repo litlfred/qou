@@ -9,7 +9,7 @@ tags:
     - axioms
     - coordinate-free
 created_at: 2027-01-01T14:25:00Z
-updated_at: 2027-01-01T14:25:00Z
+updated_at: 2027-01-01T14:59:34Z
 parent: qou-sdgk
 ---
 
@@ -33,8 +33,9 @@ So general k costs no more than k = 3 for everything except possibly the crossin
 ## Plan
 
 1. **Strand and volume form, every k, no crossing form.** `Y` = the standard comodule of `O_q(SL_k)`; coform and top projection = the q-antisymmetric tensors as comodule maps; feed `noetherAxioms_of_quantumForm`. Discharges the volume form hypothesis. Needs no k-th root of q. **Done**, draft PR #22481 (head `411535941f`, stacked on #22458): `strand_noetherAxioms`, N0 and N2 for every k >= 3 and every unit q. "No self-pairing" is proved there too, by the torus, without a crossing.
-2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis.
-3. **Then** N1, W2 and W3 follow from PR #22458. Time and Frame afterwards.
+2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis. **Done**, draft PR #22484 (head `48d20ad010`, stacked on #22481): `slQuasitriangular`, every k, every commutative ring, units q and r with r^k q = 1.
+3. **Then** N1, W3 and the crossing clause of W2. **Done**, same PR: `strand_hiddenFree_iff`, `strand_chirality`, `strandForm_crossing`.
+4. **Open:** the other clauses of W2 (turn, normalisation, regularity) need a twist on the category for every k; only k = 2 has one. Then Time and Frame. Not started; not covered by the card of 2027-01-01.
 
 ## The factorial `[k-1]!` is not a condition on the strand (corrected 2027-01-01)
 
