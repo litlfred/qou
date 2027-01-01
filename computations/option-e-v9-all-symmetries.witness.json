@@ -1,6 +1,6 @@
 {
   "engine": "python",
-  "computedAt": "2026-12-23T07:04:44.485126+00:00",
+  "computedAt": "2027-01-01T22:46:51.485162+00:00",
   "computation": "option-e-v9-all-symmetries",
   "description": "Option E v9: tries all remaining symmetries on top of v8's 6.15% closure baseline. Tests 9 scales \u00d7 9 input combinations = 81 candidates. Goal: close mirror pair below 2%.",
   "mirror_target_MeV": "0.76375488",
@@ -137,9 +137,9 @@
     }
   },
   "scriptFile": "option_e_v9_all_symmetries.py",
-  "scriptHash": "8e31ca71f51c",
-  "scriptCommitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
-  "commitSha": "4cd09331eb84abf3b6ee89d8e52b36758c459525",
+  "scriptHash": "87f0ac643d6e",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
