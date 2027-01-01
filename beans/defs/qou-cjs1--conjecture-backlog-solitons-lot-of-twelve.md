@@ -60,3 +60,9 @@ Still open: the q-version of the BPST descent; sufficiency of the corrected Pete
 Corrections to the entries above: the adelic statement stays a conjecture (the count over 52 words is not Lean), and Phi_4 is a cancelling place too, so on the stabiliser set only infinity has content. prop:twisted-cocycle-lift covers the transition functions and the twist, not the crossed structure.
 
 Found in review, older than this work, not fixed: in the Lean structure of def:categorical-reeb, normalisation and kernel_horizontal do not say what the page says, and SU(2) does not satisfy them.
+
+## 2027-01-01, after review
+
+- #22466 head 2b26d1362a: the invariant-integral result now holds for every unit q (`CompactQuantumMetrics/OqSU2HaarUnit`); the sl2 claim is limited to fields with 2 not zero. Passed the manager's independent check. Still a draft: marking it ready was refused by the permission system and waits for the owner.
+- #22467 head cb62ff8da0: main merged, review corrections applied. New Lean `QOU/StandardModel/ElectromagneticProbesCommute`: in span{s0, s1, s0 s1^-1}, over an integral domain, two directions commute exactly when they are dependent. So the old germ conjecture holds for electromagnetic observation.
+- Open: `brane-boundary-structure` has a recorded warning, because its Lean covers only part of the statement; the result-completeness ratchet reports it.
