@@ -1940,6 +1940,7 @@ import MathlibContrib.RingTheory.LowestTerm.Recurrence
 import MathlibContrib.QuantumAlgebra.QRacah.CoeffLeads
 import MathlibContrib.RingTheory.LowestTerm.Determinant
 import MathlibContrib.QuantumAlgebra.QRacah.BlockLead
+import MathlibContrib.QuantumAlgebra.QRacah.RawCoeffs
 import MathlibExt.SlotLevelLogCluster
 import MathlibExt.HeckeLineDegree
 import MathlibExt.VacuumLevelPolynomial

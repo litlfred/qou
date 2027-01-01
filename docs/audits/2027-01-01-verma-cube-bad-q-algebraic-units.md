@@ -53,5 +53,7 @@ rank, and otherwise only that q is not a root of unity. An algebraic non-unit is
 - Step 3 (lowest term of the block determinant, odd depth, and of the chosen minor, even depth):
   `QRacahBlock.odd_block_lead`, `even_minor_lead`, from `LowestTerm.det_lead` (lowest term of a
   determinant, by reduction modulo X) and `UnitEnds.isUnit_det_of_antiTriangular`. Standard axioms only.
-- Step 4 (q → 1/q) is checked by computer algebra in independent symbols (`inv_symbolic.py`; `inv.py` checks depths 3 to 6 with b concrete), not in Lean.
+- Step 4 (q → 1/q): `QRacahLeads.cc_invariant`, `PP_invariant`, `qRacah_entry_top` (also `inv_symbolic.py`).
+- The identification of the normalised coefficients with C/A and (A + C + μ)/A: `QRacahLeads.cc_eq`, `PP_eq` (also `normalised_coeffs_check.py`).
+- Still by hand: specialising to integer power series and passing from the lowest coefficient to the end coefficients of the numerator.
 - Step 5: `UnitEnds.isUnit_of_homogeneous_root`.
