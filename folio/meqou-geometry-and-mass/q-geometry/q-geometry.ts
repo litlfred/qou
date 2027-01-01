@@ -309,6 +309,8 @@ export default chapter({
         "intro-gluing-equations-bloch-group",
         "gluing-equations-give-a-bloch-class",
         "gluing-equations-give-a-bloch-class-proof",
+        "no-five-term-relation-over-eisenstein-integers",
+        "no-five-term-relation-over-eisenstein-integers-proof",
         "gluing-matrices-of-punctured-torus-bundles",
         "gluing-matrices-of-punctured-torus-bundles-proof",
         "shapes-of-two-punctured-torus-bundles",
