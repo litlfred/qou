@@ -87,6 +87,20 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (ff9239a8818e) is unchanged since prior pass (agent:notation-carry-over-2026-12-29, md=d438cc76ea84), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "5c013ccaf642",
+          "ts": "89cbdd5ad375"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:unitarity-leaves-frobenius-sign-open; statement and QOU.IndefinitePairing.unitarity_does_not_fix_positivity_every_item agreement unchanged."
       }
     ]
   }

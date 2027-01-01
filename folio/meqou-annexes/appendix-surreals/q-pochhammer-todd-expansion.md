@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the formal Bernoulli--Todd $q$-Pochhammer expansion](#meqou-geometry-and-mass:prop:q-pochhammer-todd-series); this annex entry preserves the original cross-reference target and annex context.
+
 *Let $A$ be a commutative $\mathbb{Q}$-algebra and let $B'_n$ be the Bernoulli numbers with $B'_1 = \tfrac12$, that is $B'_n = (-1)^n B_n$. For every integer $m \ge 1$ there is exactly one power series $F_m \in A[[\hbar]]$ with*
 $$
   F_m \cdot \bigl(1 - e^{-m\hbar}\bigr) = \frac{\hbar}{m} .

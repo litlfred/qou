@@ -82,6 +82,20 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (92ac96ee4584) is unchanged since prior pass (agent:notation-carry-over-2026-12-29, md=4e1885df16b7), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "bf3fbad943ea",
+          "ts": "c916c0886184"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:haploid-aether-q-system-uqrep; statement and QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep agreement unchanged."
       }
     ],
     "voice-scholarly-default": [

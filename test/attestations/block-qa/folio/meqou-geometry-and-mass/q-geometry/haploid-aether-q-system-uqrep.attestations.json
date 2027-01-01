@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/haploid-aether-q-system-uqrep",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/haploid-aether-q-system-uqrep"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25a47486ab61",
+          "ts": "7dae13534a69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:haploid-aether-q-system-uqrep against QOU.OperatorAlgebra.haploid_exists_isStandardQSystem_uqRep: matches existence of positive automorphism T transporting any haploid Frobenius-Hopf algebra in UqRep C q FinHilb to a normalised standard Q-system."
+      }
+    ]
+  }
+}

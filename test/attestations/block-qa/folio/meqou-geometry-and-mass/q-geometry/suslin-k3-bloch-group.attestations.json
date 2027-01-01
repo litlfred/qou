@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/suslin-k3-bloch-group",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/suslin-k3-bloch-group"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d90be6776cf9",
+          "ts": "d40a5fecde82"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:suslin-k3-bloch-group against MilnorSymbol.exists_suslinEquiv: matches the rational K_3(R)/symbols = B(R) x Q isomorphism for any commutative ring with ManyUnits and its agreement with the cross-ratio Bloch map on H_3(GL_2(R); Z)."
+      }
+    ]
+  }
+}

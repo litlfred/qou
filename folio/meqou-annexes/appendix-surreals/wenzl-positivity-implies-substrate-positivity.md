@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the haploid Frobenius--Hopf Q-system equivalence proposition](#meqou-geometry-and-mass:prop:haploid-aether-q-system-uqrep); this annex entry preserves the original cross-reference target and annex context.
+
 **Archimedean specialisation.** [Reflection positivity on the thermal circle](#prop:thermal-reflection-positivity-haar) needs an invariant form that is positive on squares. This proposition says which finite-dimensional aethers have one, up to equivalence, under one structural hypothesis.
 
 Fix $q \in \mathbb{R}_{>0}$ and let $\mathbf{C}_q = \mathrm{Rep}\,\mathrm{SU}_q(2)$ be the category of finite-dimensional unitary representations of Woronowicz's compact quantum group \cite{woronowicz1988}, for $0 < q \le 1$, and of $\mathrm{SU}_{q^{-1}}(2)$ for $q > 1$. It is a rigid $C^*$-tensor category with simple tensor unit, and as a $\mathbb{C}$-linear tensor category it is $\mathrm{Rep}\,U_q(\mathfrak{sl}_2)$; on the Hecke-algebra side, Wenzl's criterion gives faithful $C^*$-representations of $H_n(q)$ on the whole real positive range \cite[Prop.~2.10]{wenzl1988}.

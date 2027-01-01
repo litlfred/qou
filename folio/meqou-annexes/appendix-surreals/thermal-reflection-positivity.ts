@@ -5,7 +5,7 @@ export default definition({
   defines: ["thermal-reflection-positivity"],
   title: "Reflection positivity on the thermal circle",
   lean: { ref: "qou:QOU.Core.ThermalReflectionPositivity.ReflectedFlow.ReflectionPositive" },
-  uses: ["meqou-foundations:def:reeb-thermal-circle", "meqou-foundations:def:quantum-gauge-group"],
+  uses: ["meqou-geometry-and-mass:def:reeb-reflection-positivity", "meqou-foundations:def:reeb-thermal-circle", "meqou-foundations:def:quantum-gauge-group"],
   cites: ["osterwalder1973", "osterwalder1975"],
   tags: ["reflection-positivity", "osterwalder-schrader", "reeb", "thermal-circle"],
   authorNotes: [

@@ -39,6 +39,20 @@
         "reviewed_at": "2026-12-28T07:10:42.759914Z",
         "reviewed_sha": "b68813026dd846d3a210d2620ba032884530f6cc",
         "notes": "Re-read after the time-loop rewording. The Lean statement is unchanged and the numbered claims are the text of the previous passing review; the diff touches only the names of the circle (hypothesis paragraph: the flow is that of the thermal circle)."
+      },
+      {
+        "field_hash": {
+          "md": "5c2d9f1e5435",
+          "ts": "682e48bf0386"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:haar-state-thermal-reflection-positivity; statement and QOU.Core.ThermalReflectionPositivity.reflection_positivity_haar agreement unchanged."
       }
     ]
   }

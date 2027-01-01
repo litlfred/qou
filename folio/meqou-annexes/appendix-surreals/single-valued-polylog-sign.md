@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the single-valued polylogarithm sign law](#meqou-geometry-and-mass:prop:single-valued-polylog-zeros); this annex entry preserves the original cross-reference target and annex context.
+
 For $m \ge 2$ and $0 < |z| \le 1$ let
 $$
   L_m(z) = \sum_{r=0}^{m-1} \frac{(-\log|z|)^r}{r!}\, \mathrm{Li}_{m-r}(z), \qquad \mathrm{Li}_s(z) = \sum_{n \ge 1} \frac{z^n}{n^s} .

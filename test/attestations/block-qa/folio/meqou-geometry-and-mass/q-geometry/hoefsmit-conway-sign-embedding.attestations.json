@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/hoefsmit-conway-sign-embedding",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/hoefsmit-conway-sign-embedding"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7565ffbeb924",
+          "ts": "f8ab871826c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:hoefsmit-conway-sign-embedding against QOU.AppendixSurreals.hoefsmit_is_surreal_construction_full: items 1-3 match injective Phi = g o s into Q, values 0 at n=0,1 and n-1 at (n), YJM branching sign-append rule, length n-1, and non-surjectivity for n >= 3."
+      }
+    ]
+  }
+}

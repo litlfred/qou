@@ -8,7 +8,7 @@ export default lemma({
     ref: "qou:QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean",
     validation: "leanok",
   },
-  uses: [],
+  uses: ["meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze"],
   tags: [
     "surreal",
     "squeeze",

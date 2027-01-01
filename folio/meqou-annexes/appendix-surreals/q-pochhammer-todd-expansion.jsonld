@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The Todd expansion of the logarithm of the infinite q-Pochhammer product",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-pochhammer-todd-series",
     "papers/meqou-annexes/blocks/thm-divided-power-generating-functions"
   ],
   "proofs": [

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-single-valued-polylog-zeros",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:single-valued-polylog-zeros",
+  "kind": "proposition",
+  "title": "Sign law and zero locus of Zagier's single-valued polylogarithm $D_m$",
+  "cites": [
+    "references/zagier1990"
+  ],
+  "tags": [
+    "polylogarithm",
+    "bloch-wigner",
+    "regulator",
+    "roots-of-unity"
+  ],
+  "leanRef": "qou:Polylog.polylog_sign",
+  "text": "single-valued-polylog-zeros.md",
+  "provenance": "authored"
+}

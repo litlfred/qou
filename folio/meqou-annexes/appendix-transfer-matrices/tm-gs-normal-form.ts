@@ -47,7 +47,7 @@ export default proposition({
     ref: "qou:QOU.GrobnerShirshov.Diamond.tm_gs_normal_form_full",
     validation: "not_checked",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:hecke-chain-gs-normal-form", 
     "meqou-foundations:def:hecke-normal-form",
   ],
   cites: ["jones1987", "bergman1978"],

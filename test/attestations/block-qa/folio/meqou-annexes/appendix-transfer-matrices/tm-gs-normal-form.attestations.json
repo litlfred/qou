@@ -278,6 +278,20 @@
         "reviewed_at": "2026-12-08T00:43:34.691Z",
         "reviewed_sha": "992085d573894ae717101935a70a25e969d4bb5d",
         "evidence": "Statement items 1-3 vs tm_gs_normal_form_full (lean/QOU/GrobnerShirshov/HeckeChainEveryPath.lean:362-377): ideal membership of Xi - chainForm in the Hecke-only ideal; every MultiStepReduction of Xi in heckeCompletedRewritingSystem (Hecke + far-comm + Yang-Baxter + Bokut-Shiao) is a heckeOnlySystem reduction (chainXi_every_reduction_heckeOnly, 217-226, via weak sortedness 45, 81-101, 103-122, 205-211); existence and uniqueness of the normal form up to CoeffEq; and the count sum_i(|L_i|-1) = C(n,2), n=A-1, now stated on the crossing lists L of Xi under |L_i| = n-i (chainXi_block_multiplications 346-353). chainForm uses blockCoeff (HeckeChainNormalForm.lean:225-227, 273-274), a foldr from (0,1) with (c a h + c b + d a, c a + d b), h = q - q^-1 (198), matching the statement's recurrence and the proof's new-factor-on-the-left step; I re-derived (c s+d)(a s+b) with s^2=(q-q^-1)s+1 by hand. Narrative proof (-proof.md) now has the every-path argument (weakly increasing index words are preserved by Hecke steps; every other leading word has a strict descent), the normality argument, and the block count sum (A-2-i) = C(A-1,2); it explains rather than copies Lean. Both previous flags fixed. lean-verify exit 0 sorry-free for this file and HeckeChainNormalForm.lean (docstring-only change); axioms propext, Classical.choice, Quot.sound. Minor: the per-block-multiplication-is-one-Hecke-use fact is lin_mul_lin (HeckeChainNormalForm.lean:234) and is not in the bundle; the module docstring (HeckeChainEveryPath.lean:28-30) cites stale paths QOU/TransferMatrices/GSNormalForm.lean (now QOU/BraidsAndKnots/GSNormalForm.lean) and appendix-transfer-matrices/ (now appendix-transfer-matrices/)."
+      },
+      {
+        "field_hash": {
+          "md": "4c1a92d9c8b9",
+          "ts": "874f74ebd502"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:hecke-chain-gs-normal-form; statement and QOU.GrobnerShirshov.Diamond.tm_gs_normal_form_full agreement unchanged."
       }
     ]
   }

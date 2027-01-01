@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "f12b8039537aa23527fa4f6ab6d12cfca76aa3b9",
         "notes": "Statement and proof agree with MilnorSymbol.exists_suslinEquiv; wording findings corrected, signed after the Lean target was changed to this theorem"
+      },
+      {
+        "field_hash": {
+          "md": "3e34e687bbab",
+          "ts": "8583bae6c519"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to thm:suslin-k3-bloch-group; statement and MilnorSymbol.exists_suslinEquiv agreement unchanged."
       }
     ]
   }

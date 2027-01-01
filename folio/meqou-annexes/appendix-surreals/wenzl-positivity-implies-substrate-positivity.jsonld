@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "A haploid aether in $\\mathrm{Rep}\\,\\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-haploid-aether-q-system-uqrep",
     "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",
     "papers/meqou-annexes/blocks/prop-thermal-reflection-positivity-haar"
   ],

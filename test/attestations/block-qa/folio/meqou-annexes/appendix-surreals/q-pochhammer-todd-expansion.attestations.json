@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "8e7f04ecd48175052bfd935b7bb7ef84b5477a06",
         "evidence": "Independent review agent, 2026-12-26: statement and written proof correct, complete and matching the Lean theorems (no Lean build run in the review). It asked for clearer wording of the formal versus asymptotic sense and a source locator; done by the author, not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "8ac14485ea83",
+          "ts": "8abad27461b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to prop:q-pochhammer-todd-series; statement and QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion agreement unchanged."
       }
     ]
   }

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/q-pochhammer-todd-series",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/q-pochhammer-todd-series"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "239725780ef5",
+          "ts": "6a94e7cfebcc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:q-pochhammer-todd-series against QOU.QBeta.ToddDilogExpansion.hbarLogPoch_eq_todd_expansion: matches unique F_m in A[[hbar]] solving F_m(1 - e^{-m hbar}) = hbar/m with coefficients (B'_n/n!) m^{n-2} and double-series expansion sum (B'_n/n!) hbar^n Li_{2-n}(x) over any commutative Q-algebra A."
+      }
+    ]
+  }
+}

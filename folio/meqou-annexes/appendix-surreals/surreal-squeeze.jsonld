@@ -13,6 +13,9 @@
   "label": "lem:surreal-squeeze",
   "kind": "lemma",
   "title": "Surreal squeeze: standard-scale cost dominates infinitesimal dissipation",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze"
+  ],
   "tags": [
     "surreal",
     "squeeze",

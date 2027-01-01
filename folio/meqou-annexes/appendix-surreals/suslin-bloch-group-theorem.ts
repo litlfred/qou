@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:suslin-bloch-group",
   title: "Suslin's theorem on $K_3$ and the Bloch group, for rings with many units",
   lean: { ref: "qou:MilnorSymbol.exists_suslinEquiv", validation: "leanok" },
-  uses: [],
+  uses: ["meqou-geometry-and-mass:thm:suslin-k3-bloch-group"],
   proofs: ["prf:suslin-bloch-group"],
   cites: ["suslin1991", "loday1976"],
   tags: ["bloch-group", "k-theory", "suslin", "milnor-symbol"],

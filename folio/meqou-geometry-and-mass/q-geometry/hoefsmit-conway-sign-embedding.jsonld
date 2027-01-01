@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-hoefsmit-conway-sign-embedding",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hoefsmit-conway-sign-embedding",
+  "kind": "proposition",
+  "title": "Injective Gonshor--Conway sign-sequence embedding of two-row Hoefsmit tableaux into $\\mathbb{Q}$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/gonshor1986",
+    "references/conway1976",
+    "references/hoefsmit1974"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "hoefsmit",
+    "hecke-eigenspace",
+    "conway-construction"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.hoefsmit_is_surreal_construction_full",
+  "text": "hoefsmit-conway-sign-embedding.md",
+  "provenance": "authored"
+}

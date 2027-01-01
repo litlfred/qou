@@ -13,6 +13,9 @@
   "label": "thm:suslin-bloch-group",
   "kind": "theorem",
   "title": "Suslin's theorem on $K_3$ and the Bloch group, for rings with many units",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-suslin-k3-bloch-group"
+  ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-suslin-bloch-group"
   ],

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-nonarchimedean-reeb-squeeze",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nonarchimedean-reeb-squeeze",
+  "kind": "proof",
+  "title": "Proof of the non-archimedean infinitesimal squeeze inequality",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze"
+  ],
+  "text": "nonarchimedean-reeb-squeeze-proof.md",
+  "provenance": "authored"
+}

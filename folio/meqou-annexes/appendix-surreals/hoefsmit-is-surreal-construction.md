@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Hoefsmit--Conway sign-sequence embedding proposition](#meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding); this annex entry preserves the original cross-reference target and annex context.
+
 The Hoefsmit seminormal form ([Hoefsmit seminormal form](#meqou-foundations:prop:hoefsmit-seminormal-form)) diagonalises the Young--Jucys--Murphy elements of $H_n(q)$ on $V^{\otimes n}$ along a tower indexed by standard tableaux, each step of the tower adding one box to the first or the second row. Writing $\mathrm{Tab}(\lambda)$ for the standard tableaux of shape $\lambda$ and $g\colon \{+,-\}^{*} \to \mathbb{Q}$ for Gonshor's evaluation of a finite sign word (Conway's $\{L \mid R\}$ recipe run along the word from $0$), there is a canonical injective map
 
 $$

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Hoefsmit seminormal form is Conway's $\\{L \\mid R\\}$ construction",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hoefsmit-conway-sign-embedding",
     "papers/meqou-annexes/blocks/def-sign-sequence-of-braid"
   ],
   "cites": [

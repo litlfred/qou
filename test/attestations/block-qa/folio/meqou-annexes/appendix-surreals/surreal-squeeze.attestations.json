@@ -359,6 +359,21 @@
         "reviewed_tree": "02f09f2f47c5f24aeb738dec39a5f690bd19f600",
         "evidence": "surreal squeeze",
         "notes": "Only the setup sentence changed: epsilon is a scalar 1/omega. Statement and proof as before."
+      },
+      {
+        "field_hash": {
+          "md": "054efce60162",
+          "ts": "df5c362d328c",
+          "lean": "1b925d9d1924"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 1 core pointer to lem:nonarchimedean-reeb-squeeze; statement and QOU.AlgebraicSubstrate.surreal_squeeze_nonarchimedean agreement unchanged."
       }
     ],
     "proof-no-decide-masking": [

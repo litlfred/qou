@@ -8,7 +8,7 @@ export default proposition({
   ],
   title:
     "A haploid aether in $\\mathrm{Rep}\\,\\mathrm{SU}_q(2)$ at real $q$ is equivalent to a Q-system",
-  uses: [
+  uses: ["meqou-geometry-and-mass:prop:haploid-aether-q-system-uqrep", 
     "meqou-foundations:def:frobenius-hopf-aether",
     "prop:thermal-reflection-positivity-haar",
   ],

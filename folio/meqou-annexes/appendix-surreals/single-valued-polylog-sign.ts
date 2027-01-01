@@ -6,6 +6,7 @@ export default proposition({
   lean: { ref: "qou:Polylog.polylog_sign", validation: "leanok" },
   proofs: ["prf:single-valued-polylog-sign"],
   cites: ["zagier1990"],
+  uses: ["meqou-geometry-and-mass:prop:single-valued-polylog-zeros"],
   tags: ["polylogarithm", "bloch-wigner", "regulator", "soft-sharpness", "roots-of-unity"],
   authorNotes: [
     { kind: "status", date: "2026-12-27", body: "Answers part (a) of bean qou-s3lw: `prop:b1-soft-sharpness-theorem` has the non-vanishing of the single-valued polylogarithm only in weight 2. Zagier 1990 defines the function and proves its functional equations; it states no sign result." },

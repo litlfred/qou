@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/single-valued-polylog-zeros",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/single-valued-polylog-zeros"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7e11beab28b1",
+          "ts": "f050a682ba75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:single-valued-polylog-zeros against Polylog.polylog_sign: items 1-2 match all conjuncts for even m >= 2 (positivity on upper half-plane, negativity on lower, nonvanishing iff non-real) and odd m >= 3 on the unit circle (unique zero in [arccos(1/4), pi/2) and signs at zeta_6, zeta_5, i, zeta_5^2)."
+      }
+    ]
+  }
+}

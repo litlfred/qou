@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-unitarity-leaves-frobenius-sign-open",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unitarity-leaves-frobenius-sign-open",
+  "kind": "proof",
+  "title": "Proof that categorical unitarity leaves the Frobenius pairing sign unconstrained",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-unitarity-leaves-frobenius-sign-open"
+  ],
+  "text": "unitarity-leaves-frobenius-sign-open-proof.md",
+  "provenance": "authored"
+}

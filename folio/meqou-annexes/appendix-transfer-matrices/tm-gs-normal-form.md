@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Hecke-only Gröbner--Shirshov chain normal form proposition](#meqou-geometry-and-mass:prop:hecke-chain-gs-normal-form); this annex entry preserves the original cross-reference target and annex context.
+
 *Let $q$ be real with $q > 0$ and $q \neq 1$. Let $\mathcal{N}(Z, N)$ be a :refterm[nucleus]{#meqou-standard-model:stable-nucleus} with $A \geq 2$ nucleons, with each crossing between nucleons of types $\tau_i$ and $\tau_j$ at generator $\sigma_i$ the linear element $c\,\sigma_i + d \in H_A(q)$ with real coefficients $c, d$, and let*
 
 $$

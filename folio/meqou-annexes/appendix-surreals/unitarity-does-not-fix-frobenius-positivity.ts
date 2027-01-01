@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   proofs: ["prf:unitarity-does-not-fix-frobenius-positivity"],
-  uses: ["meqou-foundations:def:frobenius-hopf-aether"],
+  uses: ["meqou-geometry-and-mass:prop:unitarity-leaves-frobenius-sign-open", "meqou-foundations:def:frobenius-hopf-aether"],
   cites: ["wenzl1988",
     "neshveyev-tuset2014-cqg",
     "woronowicz1988",

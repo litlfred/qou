@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Suslin $K_3$--Bloch group theorem](#meqou-geometry-and-mass:thm:suslin-k3-bloch-group); this annex entry preserves the original cross-reference target and annex context.
+
 A commutative ring $R$ *has many units* if for every finite set of linear forms on $R^N$, each of which takes the value $1$ somewhere, there is a vector on which all of them take unit values. Infinite fields, and more generally rings with finitely many maximal ideals and infinite residue fields, have many units.
 
 Let $R$ be a commutative ring with many units.

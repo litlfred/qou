@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the indefinite Frobenius pairing proposition](#meqou-geometry-and-mass:prop:unitarity-leaves-frobenius-sign-open); this annex entry preserves the original cross-reference target and annex context.
+
 **Proposition.** *Let $\mathbf{C}$ be a preadditive :refterm[braided monoidal category]{#braided-monoidal-category} in which the biproduct $B = \emptystrand \oplus \emptystrand$ exists.*
 
 1. *If $\lambda$ is the Frobenius form of a [Frobenius–Hopf aether](#meqou-foundations:def:frobenius-hopf-aether) in $\mathbf{C}$, then $-\lambda$ is the Frobenius form of another one, with the same object, product, coproduct and antipode.*
