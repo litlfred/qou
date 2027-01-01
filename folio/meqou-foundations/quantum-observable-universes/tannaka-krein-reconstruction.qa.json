@@ -1,0 +1,24 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f5489172ca9",
+          "ts": "5e983e2ff07b",
+          "proof_md": "1a9095e4c588"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T22:53:30.000Z",
+        "reviewed_sha": "7e4baf43e5b33c4d88c087712441af9f61bccd78",
+        "evidence": "The page's setting is the Lean setting: a commutative ring R, a free fibre R^n, any family D of matrices from tensor powers to tensor powers, and the algebra on u_ij with the entrywise intertwining relations. Item 1 is the first half of the Lean statement: algebra maps with Delta(u_ij) = sum_k u_ik (x) u_kj and eps(u_ij) = delta_ij, coassociative and counital. Item 2 is the second half: algebra maps H_D -> B correspond to the intertwining matrices over B by phi -> (phi(u_ij)). The proof follows the Lean route: points from the presentation, closure of intertwining matrices under the tensor-matrix product, then the coproduct and counit from the universal matrix and the identity matrix. The paragraph 'Tannakian non-triviality and scope' is outside this Lean statement. Its rank sentence rests on prop:fundamental-strand-degree, and its last bullet on citations. I did not check the cited books. Compiled against the earlier library pin (bee7336f), not main's (b6cc0016); the coend itself lives in that library."
+      }
+    ]
+  },
+  "updated_at": "2027-01-01T22:53:30.000Z"
+}

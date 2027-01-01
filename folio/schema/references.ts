@@ -2009,6 +2009,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "gunaydin-gursey1973" },
 
   { id: "bichon2003" },
+  { id: "karolinsky-pianzola-stolin2019" },
   { id: "banicavergnioux2009" },
   { id: "kyed2008" },
   { id: "walton-wang2016" },
@@ -2341,6 +2342,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garoufalidis-hodgson-hoffman-rubinstein2016" },
 
   { id: "calegari-garoufalidis-zagier2017" },
+  { id: "cho2013-optimistic" },
+  { id: "cho-murakami2015" },
+  { id: "yoon2018-potential" },
+  { id: "garoufalidis-le2011-nahm" },
 
   { id: "murakami-y2022" },
 
@@ -5437,6 +5442,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // 2027-01-01: surreal limit transfer: initial-subfield theorem and saturated-model universality.
   { id: "ehrlich2001" },
   { id: "chang-keisler1990" },
+  // 2027-01-01: cited in the quark-lepton unification scale blocks; data checked against the arXiv API.
+  { id: "hall-manzari-murgui2026" },
+  { id: "volkas1995" },
 ];
 
 export const references: Reference[] = assemble(ORDER);

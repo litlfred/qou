@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/ex-benzene-ring"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-ring-closure-barrier",
+  "interprets": "papers/meqou-standard-model/blocks/rem-ring-closure-barrier",
   "tags": [
     "energy-barrier",
     "chain",

@@ -12,9 +12,15 @@ export default proposition({
     "prop:pre-bloch-pentagon-quotient",
     "prop:pre-archimedean-figure-eight-bloch-class",
   ],
-  cites: ["suslin1991", "neumann-zagier1985", "zagier-dilogarithm", "thurston1978", "riley1972"],
+  cites: ["suslin1991", "neumann-zagier1985", "zagier-dilogarithm", "riley1972"],
   tags: ["bloch-group", "five-two-knot", "pre-archimedean", "dilogarithm", "gluing-equations"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body:
+        "Remark changed (owner card, 2027-01-01 23:36Z): that the quotient by Riley's group is the knot complement, cited until now, is proved in `thm:five-two-complement` (`QOU.Core.FiveTwoComplement.fiveTwo_complement`). Statement and proof unchanged.",
+    },
     {
       kind: "status",
       date: "2026-12-27",

@@ -100,6 +100,22 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "a1245d480be7",
+          "ts": "ee3e31df5cbf",
+          "lean": "adcac6a70bf9",
+          "lean_statement": "3296165683a7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
+        "evidence": "Statement and proof unchanged since the earlier verdict; only the remark outside the statement changed: a fact cited before is now linked to its proof, thm:five-two-complement item 3."
       }
     ]
   }

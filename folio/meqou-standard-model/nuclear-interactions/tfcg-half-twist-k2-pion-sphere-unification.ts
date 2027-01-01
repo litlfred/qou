@@ -10,7 +10,7 @@ export default conjecture({
   uses: [
     "thm:half-twist-dihedral-framing-and-pion-sphere-ladder",
     "def:star-homogenized-one-cell-kinetic-binding",
-    "conj:pauli-ladder-fermi-spacing",
+    "def:pauli-ladder-fermi-spacing",
     "def:one-nuclear-density",
     "def:t1-interface-pairing",
     "conj:three-strand-port-cap",
