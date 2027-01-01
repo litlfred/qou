@@ -70,6 +70,8 @@ export default chapter({
         "frobenius-hopf-substrate",
         "universal-frame",
         "quantum-universe",
+        "coframe",
+        "coframe-backscatter-reading",
         "categorical-time",
         "categorical-time-calculus",
         "categorical-time-calculus-proof",

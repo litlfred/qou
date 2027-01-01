@@ -1,0 +1,3 @@
+**Reading.** The frame sends a strand out with a record of it in the aether, $X \to A \otimes X$. Read from the side of the aether, the factor $A$ is what comes back from the strand, its *backscatter*. Coassociativity says that a record of a record is the record divided by $\Delta$: looking at $X$ and then looking again at what is left gives the same two records as looking once and dividing the record in two. So the records of earlier events agree however they are grouped, and the [coframe](#def:coframe) frames the past of the strand consistently.
+
+Nothing is proved here beyond the two laws of the coframe. That $A$ is what returns from the strand is a way of reading $\delta_X$, and no scattering process is defined.
