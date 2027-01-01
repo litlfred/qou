@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Demazure characters as sums over standard column sequences",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-demazure-fiber-markov-trace"
+    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation"
   ],
   "cites": [
     "references/lakshmibai-seshadri1991",
