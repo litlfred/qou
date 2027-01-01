@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-module-maps-are-tangles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:module-maps-are-tangles",
+  "kind": "proposition",
+  "title": "Module maps between strands are linear combinations of tangles",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-feynman-eigenbasis-decomposition"
+  ],
+  "cites": [
+    "references/jimbo1986",
+    "references/kauffman1987",
+    "references/goodman-delaharpe-jones1989"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "schur-weyl",
+    "vertex-operator",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality_sl2",
+  "text": "module-maps-are-tangles.md",
+  "provenance": "authored"
+}

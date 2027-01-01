@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:vertex-is-exceptional-divisor",
+  interprets: "prop:q-exponential-unique",
   label: "rem:generating-functions-solve-reeb-flow",
   title:
     "Generating functions ($\\exp_q$, $\\mathrm{Li}_2^q$, categorical Fourier) are the Reeb-flow solutions",
@@ -18,7 +18,6 @@ export default remark({
     "def:q-dilogarithm",
     "prop:five-term-not-rank-one",
     "prop:categorical-fourier-exists",
-    "conj:vertex-is-exceptional-divisor",
   ],
   authorNotes: [
     { kind: "caveat", date: "2026-11-24", body: "`2026-08-23-free-prop-field-triviality-probe.lean` records that the synthesis-level `HabiroFlowSolution` carrier with bare `Prop` fields is trivially inhabited by `True`.", see: "docs/audits/2026-08-23-free-prop-field-triviality-probe.lean" },

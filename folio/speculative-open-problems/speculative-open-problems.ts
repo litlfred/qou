@@ -56,6 +56,7 @@ export default paper({
     chapterRef({ dir: "birch-swinnerton-dyer-framing" }),
     chapterRef({ dir: "vol41-transcendence-framing" }),
     chapterRef({ dir: "q-geometric-langlands" }),
+    chapterRef({ dir: "exceptional-divisor-framing" }),
     chapterRef({ dir: "yang-mills-framing" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],

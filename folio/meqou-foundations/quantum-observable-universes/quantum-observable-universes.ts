@@ -63,8 +63,8 @@ export default chapter({
           label: "sec:emergence-volume-rigidity",
           blocks: [
             "emergence-volume-rigidity-intro",
-        "fibre-polynomial-growth",
-        "fibre-preserves-fpdim",
+            "fibre-polynomial-growth",
+            "fibre-polynomial-growth-proof",
             "volume-from-rigidity",
             "volume-from-rigidity-proof",
             "su2-emergence",
