@@ -132,6 +132,7 @@ export default chapter({
         "higher-forms",
         "fundamental-object-explication",
         "fundamental-object",
+        "fundamental-strand-explained",
         "tannaka-dual",
         "simple-objects-V",
         "hochschild-homology",
