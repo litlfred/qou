@@ -8890,6 +8890,8 @@ import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
 import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
 import QOU.Transcendental.FiveTwoComplement
+import QOU.Transcendental.FiveTwoComplement.BlochClass
+import QOU.Transcendental.FiveTwoComplement.CompleteShapes
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
@@ -17132,6 +17134,8 @@ import QOU.Core.MixedPentagon
 import QOU.Core.TwoThreeMove
 import QOU.Core.WhiteheadShapes
 import QOU.Core.WhiteheadTable
+import QOU.Core.FiveTwoShapes
+import QOU.MassTheory.FiveTwoShapeClass
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
