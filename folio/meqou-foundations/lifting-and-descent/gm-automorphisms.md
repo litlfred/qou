@@ -1,4 +1,4 @@
-Let $R$ be a nonzero commutative ring whose only idempotents are $0$ and $1$, for instance a domain or a local ring. Let $\mathbb{G}_m = \mathrm{Spec}\,R[q, q^{-1}]$ be the multiplicative group scheme with Hopf algebra $R[q, q^{-1}]$ and coproduct $\Delta q = q \otimes q$. An *endomorphism* of $\mathbb{G}_m$ is an $R$-algebra map $\varphi \colon R[q, q^{-1}] \to R[q, q^{-1}]$ with $\Delta\varphi = (\varphi \otimes \varphi)\Delta$.
+Let $R$ be a nonzero commutative ring whose only idempotents are $0$ and $1$, for instance a domain or a local ring. Let $\mathbb{G}_m$ be the group scheme with coordinate ring $R[q, q^{-1}]$ and coproduct $\Delta q = q \otimes q$. An *endomorphism* of $\mathbb{G}_m$ is an $R$-algebra map $\varphi \colon R[q, q^{-1}] \to R[q, q^{-1}]$ with $\Delta\varphi = (\varphi \otimes \varphi)\Delta$.
 
 1. The group-like elements of $R[q, q^{-1}]$, the elements $p \neq 0$ with $\Delta p = p \otimes p$, are exactly the powers $q^k$, $k \in \mathbb{Z}$.
 2. Every endomorphism of $\mathbb{G}_m$ is $q \mapsto q^k$ for a unique $k \in \mathbb{Z}$, every $k$ occurs, and composition multiplies the integers. So $\mathrm{End}(\mathbb{G}_m) = \mathbb{Z}$.

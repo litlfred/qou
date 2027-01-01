@@ -1,4 +1,4 @@
-*Let $q > 1$, and write $[2]_q = q + q^{-1}$ and $[3]_q = q^2 + 1 + q^{-2}$. Link $A$ nucleons in a chosen order, and let $\hat{V}_i$ be the traced volumes and $P = \prod_i \hat{V}_i$ the Skein polynomial of the [transfer-operator product](#prop:skein-polynomial-transfer-matrix). Suppose that $p$ protons and $n$ neutrons come after nucleon $i$ in the order.*
+*Let $q > 1$, and write $[2]_q = q + q^{-1}$ and $[3]_q = q^2 + 1 + q^{-2}$. Link $A$ nucleons in a chosen order, and let $\hat{V}_i$ be the traced volumes and $P = \prod_i \hat{V}_i$ the Skein polynomial of the [transfer-matrix product](#prop:skein-polynomial-transfer-matrix). Suppose that $p$ protons and $n$ neutrons come after nucleon $i$ in the order.*
 
 **(1)** *If nucleon $i$ is a proton, then*
 

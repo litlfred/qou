@@ -1,4 +1,4 @@
-On the isosinglet plane spanned by the non-strange state $n = (u\bar u + d\bar d)/\sqrt2$ and the strange state $s = s\bar s$, write the pseudoscalar nonet mass² operator as $\operatorname{diag}(a, a + 2\delta) + A\,w w^{\mathsf T}$, with $w = (\sqrt2, x)$. Let $\chi$ be the pure-glue topological susceptibility and $f^2$ the squared pion decay constant. Then
+Write the pseudoscalar nonet mass² operator in the basis $n = (u\bar u + d\bar d)/\sqrt2$, $s = s\bar s$ as $\operatorname{diag}(a, a + 2\delta) + A\,w w^{\mathsf T}$, with $w = (\sqrt2, x)$. Let $\chi$ be the pure-glue topological susceptibility and $f^2$ the squared pion decay constant. Then
 $$
   f^2\,A\,(2 + x^2) \;=\; 2N_f\,\chi, \qquad N_f = 3 .
 $$
