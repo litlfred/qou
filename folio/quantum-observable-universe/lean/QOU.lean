@@ -3410,6 +3410,8 @@ import CompactQuantumMetrics.OqSLDividedPowers
 import CompactQuantumMetrics.OqSLLatticeWords
 import CompactQuantumMetrics.OqSLStrandEndomorphisms
 import CompactQuantumMetrics.OqSLChannels
+import CompactQuantumMetrics.OqSLTrace
+import CompactQuantumMetrics.OqSLShapeChannels
 import CompactQuantumMetrics.OqSLCrossingBasis
 import CompactQuantumMetrics.OqSLCrossingKernel
 import CompactQuantumMetrics.OqSLVacuumForm
@@ -3457,6 +3459,9 @@ import MathlibExt.VolumeFormChain
 import MathlibExt.VolumeFormActionChain
 import MathlibExt.VolumeFormGrowth
 import MathlibExt.NoetherAxioms
+import MathlibExt.ClosingForms.CyclicWeights
+import MathlibExt.ClosingForms.JordanForm
+import MathlibExt.ClosingForms.SklyaninStrand
 import MathlibExt.KoszulPair.Splitting
 import MathlibExt.KoszulPair.Pair
 import MathlibExt.KoszulPair.Trace
@@ -5102,6 +5107,7 @@ import QOU.MassTheory.EquipartitionScaling
 import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
+import QOU.MassTheory.FigureEightClassIndependence
 import QOU.MassTheory.FigureEightGluingFromMonodromy
 import QOU.MassTheory.FiveTermPoleExclusion
 import QOU.MassTheory.FiveTwoAPolynomialFromFareyWord
@@ -11176,6 +11182,7 @@ import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.TwoPiReZetaEqThreeBloc
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwo
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoWired
+import QOU.Transcendental.MassTheory.FigureEightClassIndependence
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
 import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
