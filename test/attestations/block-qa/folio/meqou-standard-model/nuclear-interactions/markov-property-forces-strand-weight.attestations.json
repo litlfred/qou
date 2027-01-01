@@ -23,6 +23,23 @@
         },
         "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `NucleonSplitFullTower.markov_forces_K`, `markov_forces_z_cleared`, `markov_K_exists` (a), `left_markov_forces_K`, `no_two_sided_markov` (b), `strandWeight_flip` (c). `markov_K_exists` also assumes that q - 1 is a unit; the proof here does not need this. The module comments still name the first line u; the paper puts d there (owner ruling of 2026-12-05)."
+      },
+      {
+        "field_hash": {
+          "md": "cd3d4178ae62",
+          "ts": "9feb2ae8d947",
+          "lean": "38e781fa56a9",
+          "lean_statement": "fd7c5ef09f77"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.Nuclear.NucleonSplitFullTower.markov_forces_K: right partial-trace Markov condition P_K(check R) = z P_K(1) forces K_12 = K_21 = 0, K_11 = q^2 K_22, and (z(q^2+1)-q^3)K_11 = 0, with left/right incompatibility (q^4-1)K_11 = 0 and single-strand flip factor q^2.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }
