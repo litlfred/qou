@@ -13,9 +13,6 @@
   "label": "rem:gs-archimedean-agreement",
   "kind": "remark",
   "title": "Evaluating the Jones polynomial commutes with computing it",
-  "uses": [
-    "papers/meqou-foundations/blocks/rem-jones-invariant-base-change"
-  ],
   "cites": [
     "references/jones1987"
   ],

@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:graded-trace-additive-cutoff", 
+  uses: [
     "prop:graded-trace-block-sum",
   ],
   tags: ["gs-filtration", "spectral-sequence", "finiteness", "confinement-level", "habiro-evaluation"],

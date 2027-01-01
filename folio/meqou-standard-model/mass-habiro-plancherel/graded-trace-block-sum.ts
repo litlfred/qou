@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:block-energy-graded-markov-trace", 
+  uses: [
     "def:confinement-level",
     "meqou-foundations:thm:markov-trace-ring-level",
   ],

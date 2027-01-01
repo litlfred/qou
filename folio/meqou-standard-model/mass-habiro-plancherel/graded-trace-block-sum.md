@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The block-level graded Markov trace decomposition over any commutative ring is proved in Volume 0 ([graded Markov trace decomposition](#meqou-foundations:prop:block-energy-graded-markov-trace)); this Volume 2 entry specialises it to the confinement-level grading.
-
 *Write the Markov trace ([Jones–Markov trace](#meqou-foundations:thm:markov-trace-ring-level)) on $H_n(R, q)$ in Wedderburn form, $\mathrm{tr}_M = \sum_{\lambda \vdash n} y_\lambda \chi^\lambda$, over a commutative coefficient ring $R$, and let $\mathrm{lev}(\lambda)$ be the energy index of the block $\lambda$. For $\ell \ge 0$ define the **graded Markov trace** at index $\ell$ as the part of the trace carried by the blocks of index $\ell$,*
 
 $$

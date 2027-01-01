@@ -2,7 +2,6 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:quantum-weight-multiplicities",
-  uses: ["meqou-foundations:prop:quantum-group-weight-multiplicities"],
   title: "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
   lean: {
     ref: "qou:QuantumWeight.quantum_weight_multiplicities",

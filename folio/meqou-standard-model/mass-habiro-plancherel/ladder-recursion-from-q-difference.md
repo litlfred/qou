@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The general ring-first coefficient recursions and constant-coefficient obstruction for formal $q$-difference equations are proved in Volume 0 ([formal $q$-difference coefficient recursions](#meqou-foundations:prop:q-difference-coefficient-recursions)).
-
 Let $R$ be a commutative ring, $q \in R$, and let $F(\xi) = \sum_{k \ge 0} c_k\,\xi^k$ be a power series over $R$.
 
 1. *(What a $q$-difference equation says.)* Let $p(\xi) = p_0 + p_1\xi + \dots + p_d\,\xi^d$. Then $F(q\xi) = p(\xi)\,F(\xi)$ if and only if, for every $k \ge 0$,

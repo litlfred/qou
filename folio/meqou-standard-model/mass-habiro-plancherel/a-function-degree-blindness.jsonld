@@ -14,7 +14,6 @@
   "kind": "remark",
   "title": "The a-function gives the degree of $V_\\lambda$ but does not force its concentration",
   "uses": [
-    "papers/meqou-foundations/blocks/rem-valuation-degree-blindness",
     "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification",
     "papers/meqou-standard-model/blocks/prop-fake-degree-euler-not-concentrated"
   ],

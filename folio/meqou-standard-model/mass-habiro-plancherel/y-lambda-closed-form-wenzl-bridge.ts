@@ -12,7 +12,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.MarkovTraceClosedForm.markov_coefficient_iff",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:wenzl-markov-trace-weights", 
+  uses: [
     // conj:alpha-k-derivation-procedure removed (qou-tm3c): the closed form is Wenzl's Schur-element formula (wenzl1988, orellana1998), proved here; it avoids the linear-system route that conjecture describes.
     "prop:wedderburn-weight-canonical",
   ],

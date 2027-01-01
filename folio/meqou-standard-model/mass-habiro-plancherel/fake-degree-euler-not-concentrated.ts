@@ -7,7 +7,7 @@ export default proposition({
     ref: "qou:QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:fake-degree-euler-parity", "prop:delta-lambda-dt-index-unification"],
+  uses: ["prop:delta-lambda-dt-index-unification"],
   cites: ["macdonald1995", "billey-konvalinka-swanson2020"],
   proofs: ["prf:fake-degree-euler-not-concentrated"],
   tags: ["fake-degree", "major-index", "coinvariant-algebra", "delta-lambda", "limitative"],

@@ -5,7 +5,7 @@ export default proposition({
   title: "The first derivatives of a volume form bound its degree by three",
   proofs: ["prf:volume-form-degree-bound"],
   lean: { ref: "qou:QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree", validation: "leanok" },
-  uses: ["meqou-foundations:prop:volume-form-noetherian-degree-bound", "def:flavoured-quantum-observable-universe"],
+  uses: ["def:flavoured-quantum-observable-universe"],
   cites: ["berger-marconnet2006", "dubois-violette2007-multilinear"],
   tags: ["eightfold-way", "volume-form", "noetherian"],
   authorNotes: [

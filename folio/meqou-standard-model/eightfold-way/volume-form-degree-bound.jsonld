@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The first derivatives of a volume form bound its degree by three",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-volume-form-noetherian-degree-bound",
     "papers/meqou-standard-model/blocks/def-flavoured-quantum-observable-universe"
   ],
   "proofs": [

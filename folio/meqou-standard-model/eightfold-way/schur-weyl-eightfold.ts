@@ -20,7 +20,7 @@ export default proposition({
   // Immediate neighbours only. rem:hecke-algebra-from-braiding was also
   // listed here, but prop:a2-from-three-strands already uses it, so the
   // direct edge was transitively redundant (uses-editorial-hygiene warn).
-  uses: ["meqou-foundations:prop:three-fold-quantum-schur-weyl-channels", 
+  uses: [
     "meqou-foundations:prop:a2-from-three-strands",
     "meqou-foundations:prop:quantum-schur-weyl-duality",
     "meqou-foundations:prop:weyl-module-dimension",

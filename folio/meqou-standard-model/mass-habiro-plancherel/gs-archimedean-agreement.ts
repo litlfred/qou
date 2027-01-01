@@ -2,7 +2,6 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:gs-archimedean-agreement",
-  uses: ["meqou-foundations:rem:jones-invariant-base-change"],
   renamedFrom: ["conj:gs-archimedean-agreement-trace", "conj:gs-archimedean-agreement-residue"],
   title: "Evaluating the Jones polynomial commutes with computing it",
   lean: { ref: "qou:QOU.LinkCarrier.IsJones.eq_eval", validation: "leanok" },

@@ -1,3 +1,1 @@
-> *General Volume 0 foundation:* Base-change commutativity of the Jones invariant under ring specialisation is stated in Volume 0 ([Jones invariant base-change](#meqou-foundations:rem:jones-invariant-base-change)).
-
 Over every commutative ring the Jones invariant is determined by the skein relation, its value on the unknot and stabilisation. Substituting a unit $s$ for $\sqrt t$ is a ring homomorphism, so it carries the polynomial with integer coefficients to the invariant that is computed directly at $s$. The two computations agree exactly, for every closed braid. A numerical comparison of the two tests the programs, not the theorem.

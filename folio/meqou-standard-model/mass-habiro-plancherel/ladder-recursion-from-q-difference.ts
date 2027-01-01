@@ -2,7 +2,6 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:ladder-recursion-from-q-difference",
-  uses: ["meqou-foundations:prop:q-difference-coefficient-recursions"],
   title: "Which recursion a $q$-difference equation gives for the coefficients of its solution",
   lean: { ref: "qou:QOU.QBeta.QDifferenceLadder.ladder_recursions", validation: "leanok" },
   proofs: ["prf:ladder-recursion-from-q-difference"],
