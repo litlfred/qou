@@ -131,6 +131,7 @@ export default chapter({
         "lepton-continuant-recurrence-proof",
         "lepton-connector-monodromy",
         "lepton-connector-monodromy-proof",
+        "lepton-layers-on-bring-handle",
         "muon-lepton-relation-pre-archimedean",
         "muon-lepton-relation-pre-archimedean-proof",
         "muon-cone-bloch-mass",
