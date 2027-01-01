@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-dp-formal-borel-transform"
   ],
+  "leanVerified": true,
   "text": "dp-formal-borel-transform-proof.md",
   "provenance": "authored"
 }

@@ -5,3 +5,5 @@
 3. *Consequently, if $a_n \to L$, $b_n \to M$, and $a_n \le b_n$ eventually, then $L \le M$.*
 
 Note that hyperfilter convergence $\mathrm{st}({}^{*}\!a) = L$ at a single ultrafilter $\mathcal{U}$ is strictly weaker than ordinary convergence $a_n \to L$, so transfer pushes classical limits into $\mathbb{R}^*$ without replacing $\varepsilon$--$N$ proofs.
+
+**What this does not do.** Everything here pushes real limits into $\mathbb{R}^*$; the converse is false, because $\mathrm{IsSt}({}^{*}\!a, r)$ asserts $a(\omega) \approx r$ at one specific ultrafilter $\mathcal{U}$, not at every infinite hypernatural (which is what a genuine nonstandard limit argument requires). Thus hyperreal and standard-part machinery does not replace $\varepsilon$--$\delta$ arguments. Moreover, the two-valued function $\mathrm{birthday}(0) = 0$, $\mathrm{birthday}(x) = 1$ ($x \neq 0$) satisfies all six abstract birthday axioms, so those axioms admit no unbounded lower bound on birthdays.

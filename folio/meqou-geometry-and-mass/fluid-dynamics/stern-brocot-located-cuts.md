@@ -15,3 +15,5 @@ $$
   \frac{a_N}{c_N} - \frac{b_N}{d_N} \;=\; \frac{1}{c_N d_N} \;\le\; \frac{1}{N + 1}.
 $$
 *Consequently, the Lawvere cut \cite{lawvere1973} whose lower probes lie below some $b_N / d_N$ and whose upper probes lie above some $a_N / c_N$ is located. By contrast, Conway's genetic sum on Stern--Brocot parents \cite{conway1976} does not preserve addition: $1/3 = \{0 \mid 1/2\}$ yields the genetic interval $(1/3, 5/6)$ whose least-denominator rational is $1/2 \neq 2/3$.*
+
+**Scope.** Enriched cuts are due to Lawvere \cite{lawvere1973}, the tree to Stern and Brocot, and the $q$-matrices to Morier-Genoud and Ovsienko. What is established here is the division-free matrix package over an arbitrary commutative ring, the counterexample, and the locatedness of every Stern--Brocot cut. That every positive rational is reached by exactly one finite word, and the stabilisation of $q$-deformed limits for irrational arguments, lie outside the results of this proposition.

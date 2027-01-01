@@ -15,7 +15,7 @@
   "title": "Proof that the birthday axioms bound birthday only from above",
   "uses": [
     "papers/meqou-annexes/blocks/thm-birthday-axioms-do-not-pin-the-birthday",
-    "papers/meqou-annexes/blocks/thm-hyperreal-limit-transfer",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperreal-standard-part-transfer",
     "papers/meqou-foundations/blocks/thm-surreal-conway-gonshor-expansion"
   ],
   "leanVerified": true,

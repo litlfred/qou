@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-homogeneous-eudoxus-lawvere-cuts"
+  ],
   "cites": [
     "references/lawvere1973",
     "references/conway1976",

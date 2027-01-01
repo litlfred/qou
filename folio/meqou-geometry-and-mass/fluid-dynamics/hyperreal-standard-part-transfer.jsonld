@@ -13,6 +13,9 @@
   "label": "thm:hyperreal-standard-part-transfer",
   "kind": "theorem",
   "title": "Hyperreal standard-part limit transfer and order preservation on $\\mathbb{R}^*$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-hyperreal-standard-part-transfer"
+  ],
   "cites": [
     "references/robinson1966",
     "references/conway1976"
@@ -25,5 +28,6 @@
   ],
   "leanRef": "qou:QOU.AppendixSurreals.HyperrealTransfer.hyperreal_limit_transfer",
   "text": "hyperreal-standard-part-transfer.md",
+  "leanSource": "hyperreal-standard-part-transfer.lean",
   "provenance": "authored"
 }

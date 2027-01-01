@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/thm-dp-cluster-and-recurrence-bridges",
     "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
   ],
+  "leanVerified": true,
   "text": "dp-cluster-and-recurrence-bridges-proof.md",
   "provenance": "authored"
 }

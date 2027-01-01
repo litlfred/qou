@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of thm:dp-cluster-and-recurrence-bridges against QOU.Core.DividedPowerCorpusBridgesAndRecurrences.divided_power_corpus_bridges_and_recurrences: items 1-4 match all conjuncts over [CommRing A] with DividedPowers I (involution carrier & q-Gaussian skeleton, Mayer-Ursell Z_1..Z_8 cumulants, 1925-localised figure-eight torsion moments, and 2-/12-cleared Habiro heat-kernel jets)."
+      },
+      {
+        "field_hash": {
+          "md": "0f83b089f683",
+          "ts": "5a9cdcb48c25",
+          "lean": "6bfda049521c",
+          "lean_statement": "f6c7b8a3c28a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
       }
     ]
   }

@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts"
   ],
+  "leanVerified": true,
   "text": "stern-brocot-located-cuts-proof.md",
   "provenance": "authored"
 }

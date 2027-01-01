@@ -21,6 +21,22 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of thm:homogeneous-eudoxus-lawvere-cuts against QOU.Core.HomogeneousLawvereEudoxusSurreal.homogeneous_lawvere_eudoxus_surreal_cuts: items 1-3 match all conjuncts over strictly ordered [CommRing R] (division-free homogeneous cuts & Farey mediants, Eudoxus slopes & Fekete soundness & 1/3+1/3=2/3 & Beatty slopes, and Conway-graded R[omega, omega^{-1}] separation vs O(1) collapse)."
+      },
+      {
+        "field_hash": {
+          "md": "78135a445544",
+          "ts": "e4b9fb4f11ab",
+          "lean": "1e33aa79787a",
+          "lean_statement": "e57d2aa63590"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
       }
     ]
   }

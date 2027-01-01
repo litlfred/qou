@@ -17,6 +17,9 @@
     "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm",
     "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-dp-formal-borel-transform"
+  ],
   "cites": [
     "references/berthelot1974",
     "references/keigher1997",
@@ -31,5 +34,6 @@
   ],
   "leanRef": "qou:QOU.AppendixSurreals.formal_borel_divided_power_basis",
   "text": "dp-formal-borel-transform.md",
+  "leanSource": "dp-formal-borel-transform.lean",
   "provenance": "authored"
 }

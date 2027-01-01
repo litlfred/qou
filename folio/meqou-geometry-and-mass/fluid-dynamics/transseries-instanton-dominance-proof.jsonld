@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-transseries-instanton-dominance"
   ],
+  "leanVerified": true,
   "text": "transseries-instanton-dominance-proof.md",
   "provenance": "authored"
 }

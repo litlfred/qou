@@ -892,6 +892,22 @@
         "reviewed_sha": "b2ab2c9bbad7b32b2102111af88e705a806615f2",
         "evidence": "Checked: 1319 table rows, no label appears twice."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4333b3a0b507",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in fluid-dynamics (PR #22350); mathematical statement and Lean equivalence unchanged."
+      }
     ]
   }
 }

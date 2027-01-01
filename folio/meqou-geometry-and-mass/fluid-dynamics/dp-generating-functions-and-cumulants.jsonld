@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-dp-generating-functions-and-cumulants"
+  ],
   "cites": [
     "references/berthelot1974"
   ],

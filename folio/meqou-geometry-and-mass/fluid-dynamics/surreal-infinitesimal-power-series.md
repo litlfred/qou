@@ -7,3 +7,5 @@
      \qquad \text{for every } N \in \mathbb{N}.
    $$
 3. *The expansion does not determine $x$ uniquely: there exists $y > 0$ in $K$ with $|y| < \varepsilon^N$ for every $N \in \mathbb{N}$, and whenever $x$ has the expansion and $|y| < \varepsilon^N$ for all $N$, $x + y$ has the same expansion.*
+
+**Scope.** No convergence is assumed: the series $\sum_k k!\,\varepsilon^k$ is the expansion of a surreal number, and an example of $y$ in item (3) is $\omega^{-\omega}$. By item (3) the coefficients alone do not single out a value: choosing the earliest-born element is a convention, and another function with the same formal expansion can take a different value.

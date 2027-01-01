@@ -13,6 +13,9 @@
   "label": "prop:stern-brocot-located-cuts",
   "kind": "proposition",
   "title": "Stern--Brocot $q$-braid matrices and located continued-fraction Lawvere cuts",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-stern-brocot-located-cuts"
+  ],
   "cites": [
     "references/conway1976",
     "references/lawvere1973"

@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/thm-homogeneous-eudoxus-lawvere-cuts",
     "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts"
   ],
+  "leanVerified": true,
   "text": "homogeneous-eudoxus-lawvere-cuts-proof.md",
   "provenance": "authored"
 }

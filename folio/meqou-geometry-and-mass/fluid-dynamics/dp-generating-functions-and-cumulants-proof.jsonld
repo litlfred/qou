@@ -17,6 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants",
     "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm"
   ],
+  "leanVerified": true,
   "text": "dp-generating-functions-and-cumulants-proof.md",
   "provenance": "authored"
 }

@@ -17,3 +17,5 @@
      \bigl(12 + 12\alpha(q; q)_1 + 6\gamma_2(\alpha)(q; q)_2 + (2\gamma_3(\alpha) + \gamma_2(\alpha))(q; q)_3\bigr) - 12\sum_{m=0}^3 \gamma_m(\alpha)(1 - q)^m
      \;=\; (1 - q)^4 (2\gamma_3(\alpha) + \gamma_2(\alpha))\bigl(-9 + 5(1 - q) - (1 - q)^2\bigr).
    $$
+
+Over $\mathbb{Q}$, the cleared Habiro jets in item (4) recover the exponential heat-kernel jet $\exp(\alpha(1 - q)) = \sum_{m \ge 0} \frac{\alpha^m}{m!}(1 - q)^m$ modulo $(1 - q)^3$ and $(1 - q)^4$.

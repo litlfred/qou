@@ -17,6 +17,9 @@
     "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm",
     "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-dp-cluster-and-recurrence-bridges"
+  ],
   "cites": [
     "references/berthelot1974",
     "references/habiro2008"

@@ -13,6 +13,9 @@
   "label": "prop:transseries-instanton-dominance",
   "kind": "proposition",
   "title": "Beyond-all-orders dominance of exponential terms over perturbative monomials in depth-one transseries",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-transseries-instanton-dominance"
+  ],
   "cites": [
     "references/ecalle1981",
     "references/costin2020"

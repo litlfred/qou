@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-transseries-instanton-dominance"
   ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-transseries-leading-sign-rule"
+  ],
   "cites": [
     "references/ecalle1981",
     "references/costin2020",

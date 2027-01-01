@@ -13,6 +13,9 @@
   "label": "thm:dp-exponential-and-logarithm",
   "kind": "theorem",
   "title": "Divided-power exponential and logarithm over a commutative ring without inverting factorials",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-dp-exponential-and-logarithm"
+  ],
   "cites": [
     "references/berthelot1974"
   ],

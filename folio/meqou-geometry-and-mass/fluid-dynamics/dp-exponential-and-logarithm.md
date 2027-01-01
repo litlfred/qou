@@ -17,3 +17,5 @@ $$
 4. *$\dfrac{d}{dX}\,q = a\,q$, and $(1 - hX)\,\dfrac{d}{dX}\,L_\gamma(h) = h$.*
 
 Over a $\mathbb{Q}$-algebra, $\gamma_n(x) = x^n / n!$ identifies $q = e^{aX}$ and $L_\gamma(h) = -\log(1 - hX)$ with constant terms $1$ and $0$.
+
+In particular, the Jackson variable $\hbar_q = 1 - q^{-1}$ and the logarithm $\ln q = -\log(1 - \hbar_q) = \sum_{n \ge 1} (n - 1)!\,\hbar_q^{[n]}$ are integral divided-power series of each other. Item (3) is the cleared form of an equation $M = V/\hbar_q^2$; it requires no inverse of $\hbar_q$, which is not a unit.

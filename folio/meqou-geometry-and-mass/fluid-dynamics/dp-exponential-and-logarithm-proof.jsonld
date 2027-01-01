@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm"
   ],
+  "leanVerified": true,
   "text": "dp-exponential-and-logarithm-proof.md",
   "provenance": "authored"
 }
