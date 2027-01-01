@@ -152,23 +152,28 @@ So there are two sets of characters, one for each side. A colour tells which obj
 | before | now | what does it |
 |---|---|---|
 | which labels | one sentence: **a colour is an irreducible character** | the choice, in one place |
-| how often each label is counted | once | a character occurs once in the list. Counting by dimension instead has no finite total once `q + 1 ≤ q²`, at degree two (*Lean*, `repeated_total_ge`) |
+| how often each label is counted | once | a character occurs once in the list. Counting by dimension instead gives, at degree two, `Σ_j [j+1]² / [2]^j`. It has no finite total exactly when `q³ ≥ q² + 1`, that is `q ≥ 1.4656` (*Lean*, `repeated_total_ge`, for `q + 1 ≤ q²`). At the paper's `q₀ ≈ 1.11` the total is finite, about `12.89`. So this excludes the rule as one formula for every `q > 1`, not at `q₀` |
 | which weight | `dim V_l / Π (dim Λ^i)^{l_i}` | multiplicative, and one on every bound state (*Lean*, `cartan_weight_unique`) |
 | are strands summed over that the word does not use | no | rule (I) below (*Lean*, `idle_total_weight`, `idle_colours_unit`) |
-| averages on flavour or on the whole quark | flavour, on the colour singlet | rule (I), the singlet, and the chart of a scalar (below) |
+| a held strand in a braid word | drops out on the colour singlet | rule (I), the singlet, and the chart of a scalar (below) |
+| averages on flavour or on the whole quark | flavour | **a choice of its own** (card answer, *"A No (Recommended)"*); rule (I) does not give it |
 | the slot from degree three on | **open**, by the owner's word | nothing here |
 
 **Rule (I).** *A strand that the word does not use does not change the cost.* Summing over its colours multiplies the cost by its total weight (`cost_spectator`). So if some cost can be cancelled, that total is one, and with positive weights only the unit colour is left. The present formula already obeys (I): the universe contains `W` and `L`, and a word on `V` is not summed over their colours.
 
-**From (I) to held colour.** On the colour singlet of three quarks the word acts as a number times its action on flavour. Scaling by a unit does not change the chart, so there the colour strand is a strand that the word does not use, up to a number. By (I) it has only its unit colour, and the average is the average on flavour. What goes in is that a hadron is a colour singlet, which is part of its definition, and that (I) is read up to a number. So "averages are taken on flavour" is not independent of the rest. It follows from (I) in this reading. The step from "up to a number" to "not used" is an argument, not a theorem.
+**From (I) to held colour, for braid words.** The colour singlet `Λ³W` of three quarks is one-dimensional as a multiplicity space, so a braid word acts on colour there by a number. This is special to three strands: the singlets of six colour strands, of shape `(2,2,2)`, have a multiplicity space of dimension `5`, and there a word can act by more than a number. Scaling by a unit does not change the chart, so on `Λ³W` the colour strand is read as unused, and by (I) it has only its unit colour. What goes in is that the hadron is the colour singlet `Λ³W`, and that (I) is read up to a number. The step from "up to a number" to "not used" is an argument, not a theorem.
+
+**This does not reach averaged letters.** On the singlet a crossing acts as `c·s`, with `c` the colour number and `s` the flavour crossing. Averaged on the whole quark, a letter is `(c s + c⁻¹ s⁻¹)/2`. That is a number times `(s + s⁻¹)/2` only if `c² = 1` (section 4: `c = −q⁻⁴`). So such a letter does use colour, and (I) says nothing about it. That averages are taken on flavour is a third choice. An earlier version of this section said that it follows from (I); that was wrong.
 
 **What is left to choose.**
 
 1. *A colour is an irreducible character of the strand.* The alternative that survives is the one-row tower, the characters of `S^jY` only. It agrees at degree two. It is not closed under products, and from degree three on it is a different list for `Y` and for `Y*`.
 2. *Rule (I), read up to a number.*
-3. *The slot from degree three on.* Open.
+3. *Averages are taken on flavour.*
 
-Before, these were five separate statements: labels, multiplicity, weight, held strands, averages. Nothing above uses a measured value, and no present number changes.
+The slot from degree three on is open, and is not counted here.
+
+Before, these were five separate statements: labels, multiplicity, weight, held strands, averages. The first three are now one. The weight needs that it is multiplicative and one on every bound state. Nothing above uses a measured value, and no present number changes.
 
 **Not settled.** Whether the strands of `V ⊠ W` are held or coloured: (I) covers a held strand only when the word acts on it by a number. And `k = 1`: a line has no bound states, so its only character in this list is the unit.
 
@@ -301,7 +306,7 @@ Since chosen ingredients enter, a number computed with this formula at degree th
 
 ## 7. Page text
 
-The first two texts are on the pages since 1 January 2027, on the owner's typed words *"Add it to the pages:"*. They were then reworded around the two choices of section 2c (owner card tap, *"Yes, use it (Recommended)"*), so the pages differ from the first drafts below. On the page the degree is written $r$, because $k$ is the colour there. The two rows for the table of named choices are not added: whether they are numbered and counted is not decided.
+The first two texts are on the pages since 1 January 2027, on the owner's typed words *"Add it to the pages:"*. They were then reworded around the two choices of section 2c (owner card tap, *"Yes, use it (Recommended)"*), so the pages differ from the first drafts below. On the page the degree is written $r$, because $k$ is the colour there. The two rows for the table of named choices are not added, by the owner's card answer *"No, leave as is (Recommended)"*; the count stays 12.
 
 **In `def:mass-tower-colour-fidelity`,** one paragraph after the definition:
 
@@ -317,6 +322,24 @@ The first two texts are on the pages since 1 January 2027, on the owner's typed 
 |---|---|
 | Colours of a strand of degree `k`: one number for each of its `k − 1` bound states | — |
 | A strand acting by a scalar leaves the binding cost unchanged; averages are taken on the coloured part | — |
+
+### Correction proposed, not yet on the pages
+
+The wording now on the pages has two errors, found by the independent check: that a word acts on quark colour "by a number only" in any colour singlet, and that averages on flavour follow from the second choice. Proposed replacement, for the owner's decision.
+
+**In `def:mass-tower-colour-fidelity`:**
+
+> **This is the degree-two case of a formula for strands of any degree.** Let $Y$ be a [strand](#meqou-foundations:def:fundamental-object) of degree $r$, and let $q > 1$. The binding cost is
+>
+> $$\mathcal M(W) = \sum_l w_l\,\bigl(f(x_l(W)) - f(1)\bigr),$$
+>
+> where $x_l$ is the same chart with $V_l$ in place of $V_k$. The formula rests on three choices. *First, a colour is an irreducible character of the strand*, that is, the trace of an irreducible comodule; this is not a character in the sense of an algebra map to the base ring. These characters are labelled by lists $l = (l_1, \dots, l_{r-1})$ of natural numbers, one for each bound state $\Lambda^i Y$ \cite{klimyk-schmudgen1997}. Each is counted once. Its weight is multiplicative in $l$ and equal to one on every bound state, so $w_l = \dim_q V_l / \prod_i (\dim_q \Lambda^i Y)^{l_i}$. These weights have a finite sum. The strand $V$ has degree two and one number, written $k$ above. *Second, a strand that the word does not use does not change the cost.* Such a strand is not summed over. On the colour singlet $\Lambda^3 W$ of three quarks a braid word acts on colour by a number only. This is read as not using it, so the cost is that of the flavour strand. *Third, for averaged letters the average is taken on flavour.* The slot function $f$ is fixed here for degree two only; from degree three on it is open.
+
+**In `rem:mtower-assumed-principles`, item 12:**
+
+> 12. **Colours are characters, an unused strand costs nothing, and averages are on flavour (three choices).** The [cost of a strand of any degree](#def:mass-tower-colour-fidelity) adds these choices to those above. A colour is an irreducible character of the strand, counted once, with a multiplicative weight that is one on every bound state. A strand that the word does not use does not change the cost, so only its unit colour is kept. On the colour singlet $\Lambda^3 W$ of three quarks a braid word acts on colour by a number only. This number does not change the chart, and the colour strand is read as unused; this is an argument, not a theorem. For averaged letters it is not enough: that averages are taken on flavour is a further choice. *Relaxing the first:* counting only the symmetric powers of the strand agrees at degree two, and from degree three on gives different lists for a strand and its dual. *Relaxing the second:* a strand that the word does not use would multiply the cost by its total weight. *Relaxing the third:* averaging on the whole quark would change the costs of the proton and the neutron.
+
+**In the same remark,** two small corrections: "Items 3, 5, 8, 9 and 12 are not derived" in the opening, and "relaxing any one of items 1 to 11" in the last paragraph, because the tests were made before item 12 was added.
 
 ## 8. Literature
 
