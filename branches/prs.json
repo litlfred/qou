@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:44:43Z",
- "generatedBy": "preview-index.yml run 53204109169",
+ "generatedAt": "2027-01-01T21:47:52Z",
+ "generatedBy": "preview-index.yml run 53204122528",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -85,6 +85,120 @@
  },
  "prs": [
   {
+   "number": 22643,
+   "title": "The figure-eight quadratic is the quadratic of the aether ring, read at a power of q",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "5aa179f3b34fbef1d5fe6bf15e0b19498a5826ba",
+   "branch": "claude/stationary-ring-2027-01-01",
+   "updatedAt": "2027-01-01T21:47:16Z",
+   "createdAt": "2027-01-01T21:47:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
+   }
+  },
+  {
+   "number": 22642,
+   "title": "2\u20133 move and the Whitehead link's four geometric tetrahedra, proved",
+   "stage": "ready",
+   "labels": [],
+   "head": "24ace22e9e4339934bb1f17d39b4b33ceadc4db9",
+   "branch": "claude/pachner-whitehead-2027-01-01",
+   "updatedAt": "2027-01-01T21:47:06Z",
+   "createdAt": "2027-01-01T21:47:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
+   }
+  },
+  {
+   "number": 22641,
+   "title": "chore(lean): stale Lean rescue train 3 (#19749, #19840, #19841, #19871, #19883)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "cd3a9f52adb89bceaeabc760a161937b5b7922b4",
+   "branch": "claude/stale-lean-rescue-train-3-2027-01-01",
+   "updatedAt": "2027-01-01T21:46:56Z",
+   "createdAt": "2027-01-01T21:46:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
+   "stage": "draft",
+   "labels": [],
+   "head": "b4a832439f33daba5c03c10523926b9231584eb2",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T21:45:57Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
+   }
+  },
+  {
+   "number": 22634,
+   "title": "Coherent strands: one q for V and W in axiom S0",
+   "stage": "ready",
+   "labels": [],
+   "head": "69d006fe17bcd8f5470dc1cf0c554a87b9205563",
+   "branch": "claude/one-q-in-s0-2027-01-01",
+   "updatedAt": "2027-01-01T21:45:43Z",
+   "createdAt": "2027-01-01T21:18:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
+   }
+  },
+  {
+   "number": 22523,
+   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
+   "stage": "ready",
+   "labels": [],
+   "head": "7c86ba9419408f71c3d74bfe10ce4f9f3564e190",
+   "branch": "claude/bond-share-pages-2027-01-01",
+   "updatedAt": "2027-01-01T21:45:37Z",
+   "createdAt": "2027-01-01T17:38:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "781cf7ed0c6f83f55082e39f25c63fb76886104c",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2027-01-01T21:45:31Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-statement"
+  },
+  {
    "number": 22640,
    "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
    "stage": "draft",
@@ -127,21 +241,6 @@
    }
   },
   {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
-   "stage": "draft",
-   "labels": [],
-   "head": "a038631c8f7830008dec0729f31812e58efa3a1e",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T21:43:01Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
-   }
-  },
-  {
    "number": 22639,
    "title": "paper: figure-eight torsions and A-polynomial, two punctured-torus bundles, knots at q = 1",
    "stage": "ready",
@@ -154,21 +253,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22634,
-   "title": "Axiom S0: V and W have the same q",
-   "stage": "draft",
-   "labels": [],
-   "head": "c43efe0f969cc7764b8c379266677c8b96d2570d",
-   "branch": "claude/one-q-in-s0-2027-01-01",
-   "updatedAt": "2027-01-01T21:40:16Z",
-   "createdAt": "2027-01-01T21:18:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
    }
   },
   {
@@ -361,21 +445,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJNe9DjgcHxGK5ZTvpbLpcU"
-   }
-  },
-  {
-   "number": 22523,
-   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
-   "stage": "ready",
-   "labels": [],
-   "head": "b3ae8551d447a7a7e85465848a208077c19e35ee",
-   "branch": "claude/bond-share-pages-2027-01-01",
-   "updatedAt": "2027-01-01T21:28:22Z",
-   "createdAt": "2027-01-01T17:38:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
   },
   {
@@ -759,32 +828,6 @@
    },
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "f25ad923347c51bd9aa6b0e2d8c87bfa8dd7f4ec",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2027-01-01T19:05:29Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement",
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
