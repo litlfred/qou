@@ -72,6 +72,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 57b725ca7b13) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "7e3bb2b62817",
+          "ts": "c78e624158bc",
+          "lean": "a16b7b056609",
+          "lean_statement": "6364240fba78"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against CompactQuantumMetrics/QuantumVolumeForm.lean :: quantum_volume_form over (R : Type*) [CommRing R] (q : Rˣ) (n : Nat): centrality and group-likeness of det_q, Hopf antipode and coaction on Lambda, top-degree inversion formula, and triviality delta(omega) = 1 tensor omega match all four conjunct blocks.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
       }
     ]
   }

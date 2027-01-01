@@ -68,8 +68,10 @@ def main():
     b2 = AME["D"]
     r = ((AME["3H"] + AME["3He"]) / 2 - 3 * b2) / b2
 
+    from decimal import Decimal
+    _fdec = lambda x: Decimal(x.numerator) / Decimal(x.denominator)
     print("The A=3 count-channel carrier space, exhausted\n")
-    print(f"  measured b3/b2 = {r} = {float(r):.10f}\n")
+    print(f"  measured b3/b2 = {r} = {_fdec(r):.10f}\n")
 
     check("the measured ratio is the exact rational the Lean carries",
           r == F(950815, 1483044),
@@ -100,8 +102,8 @@ def main():
                      "rel_err_fraction": str((v - r) / r),
                      "n_triples": len(by_sum[M]),
                      "example": list(by_sum[M][0])})
-        print(f"    {M:>2} {2 * M:>3} {float(v):>7.2f} "
-              f"{float((v - r) / r) * 100:>9.2f}%  {len(by_sum[M]):>4}")
+        print(f"    {M:>2} {2 * M:>3} {_fdec(v):>7.2f} "
+              f"{_fdec((v - r) / r) * 100:>9.2f}%  {len(by_sum[M]):>4}")
 
     # --- the exhaustion ------------------------------------------------------
     check("M = 3 is FORCED to be (1,1,1) -- the Borromean -- and gives exactly 0",
@@ -121,8 +123,8 @@ def main():
     best_M = min(gaps, key=gaps.get)
     check("and every carrier misses by >= 532229/1483044 (55.98%), attained at M=4",
           gaps[best_M] == F(532229, 1483044) and best_M == 4,
-          f"min gap {gaps[best_M]} = {float(gaps[best_M]):.6f}, "
-          f"{float(gaps[best_M] / r) * 100:.2f}% of measured, at M = {best_M}; "
+          f"min gap {gaps[best_M]} = {_fdec(gaps[best_M]):.6f}, "
+          f"{_fdec(gaps[best_M] / r) * 100:.2f}% of measured, at M = {best_M}; "
           "matches the Lean bound carrier_gap_bounded_below")
 
     check("c <= 12 was NEVER a restriction -- the gap grows monotonically past M=4",
