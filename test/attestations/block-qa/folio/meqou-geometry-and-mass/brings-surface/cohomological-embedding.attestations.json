@@ -209,6 +209,22 @@
         },
         "reviewed_tree": "44857d7abf4d7bef33d16202ef6a4b3c87c930a0",
         "notes": "RT-3 pass 47 fix (owner card 2026-12-23 'Fix all, one PR'): (ii) now assumes p does not divide r; (iii) is restricted to g <= 5. The Lean proves the rank bound for the block matrix of g = 4 (4 two-strand rows, 2 three-strand rows); for g <= 5 the same block argument applies with one more two-strand row, whose block still has 2 columns. Items (ii) and (iv) match the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "b545aa801c15",
+          "ts": "4507f2e58666",
+          "lean": "e7ac65e4ab9a",
+          "lean_statement": "dd8e4ef43551"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "733f826884fcf0aaac1b6e51c1a5778b29030dad",
+        "notes": "Item (i) rests on prop:torus-knot-generators. (ii) monotonicity, (iii) rank bound now for any number of two-strand rows and at most two three-strand rows plus the list T(3,4), T(3,5) for g<=5, (iv) genus and six knots: each in cohomological_embedding_statement and in the narrative. The block support is the named input."
       }
     ],
     "milnor-amalgamated-flow": [

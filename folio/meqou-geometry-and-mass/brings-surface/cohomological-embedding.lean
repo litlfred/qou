@@ -183,18 +183,54 @@ theorem fiber_degree_monotone (r p : ℕ) (hp : 1 ≤ p) {k k' : ℕ} (h : k ≤
   exact Nat.div_le_div_right
     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right (Nat.pow_le_pow_right hp h) 1))
 
+/-- **(iii) Rank bound.** Any number `a` of two-strand rows, supported in the two columns of
+`H₂(q)`, and `b ≤ 2` three-strand rows, supported in the three columns of `H₃(q)`, form a matrix of
+rank at most `4`: it factors through `R^{2+b}`. -/
+theorem rank_le_four_of_block_support {R : Type*} [CommRing R] {a b : ℕ} (hb : b ≤ 2)
+    (M : Matrix (Fin a ⊕ Fin b) (Fin 2 ⊕ Fin 3) R)
+    (h23 : ∀ i j, M (Sum.inl i) (Sum.inr j) = 0) (h32 : ∀ i j, M (Sum.inr i) (Sum.inl j) = 0) :
+    M.rank ≤ 4 := by
+  cases subsingleton_or_nontrivial R
+  · simp [Matrix.rank, Module.finrank_subsingleton]
+  have hM : M = Matrix.fromBlocks M.toBlocks₁₁ (0 : Matrix (Fin a) (Fin b) R)
+        (0 : Matrix (Fin b) (Fin 2) R) 1
+      * Matrix.fromBlocks (1 : Matrix (Fin 2) (Fin 2) R) (0 : Matrix (Fin 2) (Fin 3) R)
+        (0 : Matrix (Fin b) (Fin 2) R) M.toBlocks₂₂ := by
+    rw [Matrix.fromBlocks_multiply]
+    ext i j
+    rcases i with i | i <;> rcases j with j | j <;>
+      simp [h23, h32, Matrix.toBlocks₁₁, Matrix.toBlocks₂₂]
+  rw [hM]
+  refine (Matrix.rank_mul_le_right _ _).trans ((Matrix.rank_le_card_height _).trans ?_)
+  simp only [Fintype.card_sum, Fintype.card_fin]
+  omega
+
+/-- **(iii) Which knots embed for `g ≤ 5`.** A torus knot on three strands that is admitted at
+genus `g ≤ 5` is `T_{3,4}` or `T_{3,5}`. -/
+theorem three_strand_embeddable {s g : ℕ} (hg : g ≤ 5) (hs : 3 < s) (h : embeddable 3 s g) :
+    s = 4 ∨ s = 5 := by
+  obtain ⟨hc, hr⟩ := h
+  unfold seifertRank at hr
+  have : s ≤ 6 := by omega
+  interval_cases s
+  · exact Or.inl rfl
+  · exact Or.inr rfl
+  · exact absurd hc (by decide)
+
 /-- **`prop:cohomological-embedding`, (ii)–(iv).** -/
 theorem cohomological_embedding_statement :
     (∀ r p : ℕ, 1 ≤ p → ∀ {k k' : ℕ}, k ≤ k' → seifertRank r (p ^ k) ≤ seifertRank r (p ^ k'))
-    ∧ (∀ {R : Type} [Field R] (M : Matrix (Fin 4 ⊕ Fin 2) (Fin 2 ⊕ Fin 3) R),
+    ∧ (∀ {R : Type} [CommRing R] {a b : ℕ}, b ≤ 2 → ∀ M : Matrix (Fin a ⊕ Fin b) (Fin 2 ⊕ Fin 3) R,
         (∀ i j, M (Sum.inl i) (Sum.inr j) = 0) → (∀ i j, M (Sum.inr i) (Sum.inl j) = 0) →
         M.rank ≤ 4)
+    ∧ (∀ s g : ℕ, g ≤ 5 → 3 < s → embeddable 3 s g → s = 4 ∨ s = 5)
     ∧ (∀ g : ℕ, embeddable 2 3 g → embeddable 2 9 g → ¬ embeddable 2 11 g →
         g = 4 ∧ (2 : ℤ) - 2 * g = -6)
     ∧ (∀ r s : ℕ, 2 ≤ r → r < s → (embeddable r s 4 ↔
         (r, s) ∈ ([(2, 3), (2, 5), (2, 7), (2, 9), (3, 4), (3, 5)] : List (ℕ × ℕ)))) :=
   ⟨fun r p hp _ _ h => fiber_degree_monotone r p hp h,
-    fun M h23 h32 => QOU.BringsSurface.TorusEvaluationBlockRank.rank_le_four_of_support M h23 h32,
+    fun hb M h23 h32 => rank_le_four_of_block_support hb M h23 h32,
+    fun _ _ hg hs h => three_strand_embeddable hg hs h,
     genus_four_forced, embeddable_at_four_iff⟩
 
 end QOU.Archimedean

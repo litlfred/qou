@@ -122,6 +122,22 @@
         },
         "reviewed_tree": "bbe9b72e522546e1c3aa3411ced2ca6af2bfccd5",
         "notes": "Re-read after the opening sentence changed from 'the genus forces torus knots to serve as generators' to 'the model imposes the genus bound; it is not derived from the geometry of M_0'. The displayed bound, the six pairs and the count 7 are unchanged and are what QOU.Torsion.torus_knot_generators proves (finiteness for every g, membership at g = 4 iff one of the six pairs, cardinality 7 with the unknot). The Lean takes the bound as the definition of the set, which is what the new sentence says; the proof text already said the criterion is not derived."
+      },
+      {
+        "field_hash": {
+          "md": "8af7d402c6d1",
+          "ts": "50f703284c78",
+          "lean": "de0936333757",
+          "lean_statement": "d0d66d60fc27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "733f826884fcf0aaac1b6e51c1a5778b29030dad",
+        "notes": "Lean bundle: form with unit determinant factoring through rank 2G forces k<=G over any nontrivial commutative ring; standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued in the proof and named as not in Lean. Read by an independent referee agent 2027-01-01; its one gap (six pairs give six knots) is closed in Step 5."
       }
     ],
     "voice-branch-jargon": [
