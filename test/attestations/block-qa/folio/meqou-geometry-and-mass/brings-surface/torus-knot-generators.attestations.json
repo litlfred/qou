@@ -154,6 +154,22 @@
         },
         "reviewed_tree": "7538950d74bc3847774205743229aa6ce01ef345",
         "notes": "Lean bundle, coordinate-free: a perfect form of rank 2k that is the restriction of a form of rank 2G forces k<=G over any nontrivial commutative ring, by injectivity as in Step 1; the standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued and named as not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "8af7d402c6d1",
+          "ts": "8afe710916d8",
+          "lean": "9caf3fb04e98",
+          "lean_statement": "7042b85af08c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9bcaa8d8e0335f5c4bc590957cc6e2db339976",
+        "notes": "Lean bundle, coordinate-free: a perfect form of rank 2k that is the restriction of a form of rank 2G forces k<=G over any nontrivial commutative ring, by injectivity as in Step 1; the standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued and named as not in Lean."
       }
     ],
     "voice-branch-jargon": [
