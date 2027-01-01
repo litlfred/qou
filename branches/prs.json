@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:17:40Z",
- "generatedBy": "preview-index.yml run 53207883437",
+ "generatedAt": "2027-01-01T22:20:49Z",
+ "generatedBy": "preview-index.yml run 53208345523",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,18 +80,62 @@
  },
  "prs": [
   {
-   "number": 22540,
-   "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
-   "stage": "ready",
+   "number": 22662,
+   "title": "Move five chemistry results to the chapter that first uses them",
+   "stage": "draft",
    "labels": [],
-   "head": "3df92da177a92221cd4aea84ee7bebefed75951a",
-   "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:16:59Z",
-   "createdAt": "2027-01-01T18:28:45Z",
+   "head": "7541ac28769481c6755d0f7f6dc4111ff6ad9138",
+   "branch": "claude/exposition-chemistry-order-2027-01-01",
+   "updatedAt": "2027-01-01T22:20:26Z",
+   "createdAt": "2027-01-01T22:20:26Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22661,
+   "title": "m\u0304_b k_H = 2 display row no longer counted in summaries, headline, paper table (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "a27ab31d64302d27d9b8c9d52ccd42fde95c2de0",
+   "branch": "claude/mb-display-row-uncounted-2027-01-01",
+   "updatedAt": "2027-01-01T22:19:22Z",
+   "createdAt": "2027-01-01T22:19:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22640,
+   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
+   "stage": "ready",
+   "labels": [],
+   "head": "f496072aa589047d8bfb981fab417ac6ea03ee85",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T22:18:58Z",
+   "createdAt": "2027-01-01T21:44:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
+  {
+   "number": 22660,
+   "title": "Coherent strands: full turns and roots of q",
+   "stage": "ready",
+   "labels": [],
+   "head": "9ca6df0217a6576728f4874ddedf608e54550117",
+   "branch": "claude/coherent-kummer-turns-2027-01-01",
+   "updatedAt": "2027-01-01T22:17:55Z",
+   "createdAt": "2027-01-01T22:17:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
    }
   },
   {
@@ -120,21 +164,6 @@
    "createdAt": "2027-01-01T22:15:48Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22640,
-   "title": "feat(lean): trace formula, centre and dimensions of the channels of the strands (qou-vwl3, qou-sw31)",
-   "stage": "draft",
-   "labels": [],
-   "head": "f496072aa589047d8bfb981fab417ac6ea03ee85",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-01T22:15:31Z",
-   "createdAt": "2027-01-01T21:44:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
   },
   {
    "number": 22610,
