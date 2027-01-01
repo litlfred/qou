@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/min-rule-largest-local-budget",
+    "path": "folio/meqou-empirics/observations/min-rule-largest-local-budget"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "87f8a6ccc367",
+          "ts": "df56b1a0a407",
+          "lean": "d2da4d2aadcb",
+          "lean_statement": "d5445c126d2d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-review-bond-port-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "0057c399d1904a88f65de18c8d080656f0a8cc79",
+        "evidence": "Independent cold review, source read, nothing built by the reviewer. The three parts of minRule_isGreatest match the page: the criterion d w(d,d') <= beta; symmetric, at most 1 and keeps the budget; greatest at all d, d' >= 1. The divisibility condition is the Lean hypothesis d * c d = beta. Page states the total order and strict order of Lean. The bipartite count and the isolated-node case match keepsBudget_iff. Trivial ring, allowed by the page and excluded in Lean, satisfies every claim."
+      }
+    ]
+  }
+}

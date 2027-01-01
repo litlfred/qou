@@ -39,6 +39,22 @@
           "id": "agent:author-session",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1b94e6d03ab0",
+          "ts": "3f5ba3316ebc",
+          "lean": "0d1628a5fc66",
+          "lean_statement": "c010bbbdf748"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "proof-substantive": [

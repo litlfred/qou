@@ -12,5 +12,5 @@ export default remark({
   renamedFrom: ["prf:hadron-half-life"],
   interprets: "meqou-standard-model:def:hadron-half-life",
   title: "Decay rate from $q$ and $\\mu_0$",
-  uses: ["meqou-standard-model:def:hadron-half-life", "meqou-standard-model:def:beta-decay-skein", "meqou-standard-model:def:Q-value-transition", "meqou-standard-model:prop:trace-ratio-observable", "meqou-standard-model:thm:markov-trace-factorization", "meqou-standard-model:prop:skein-generation", "meqou-standard-model:lem:pair-skein-mass-formula", "meqou-standard-model:prop:no-free-scale", "meqou-standard-model:rem:energy-scale-planck"],
+  uses: ["meqou-standard-model:def:hadron-half-life", "meqou-standard-model:def:beta-decay-skein", "meqou-standard-model:def:Q-value-transition", "meqou-standard-model:prop:trace-ratio-observable", "meqou-foundations:thm:markov-trace-generator-ordered-factorisation", "meqou-standard-model:prop:skein-generation", "meqou-standard-model:lem:pair-skein-mass-formula", "meqou-standard-model:prop:no-free-scale", "meqou-standard-model:rem:energy-scale-planck"],
 });

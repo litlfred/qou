@@ -172,7 +172,7 @@ def main():
                     computed=1 if abs(resid_MeV2/em_pi) < mp.mpf("0.2") else 0,
                     expected=1, tolerance=0,
                     source="residual is a sub-fraction of the π± EM splitting")
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'Evaluates [3]_q[4]_q meson EM residual at proton-pinned Q_MP.'})}")
 
 
 if __name__ == "__main__":

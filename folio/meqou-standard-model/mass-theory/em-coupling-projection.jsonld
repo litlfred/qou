@@ -15,7 +15,7 @@
   "title": "Electromagnetic coupling from the antisymmetric braiding and force-carrier crossings",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
-    "papers/meqou-standard-model/blocks/rem-em-spectral-singlet-unit-object",
+    "papers/meqou-geometry-and-mass/blocks/rem-two-strand-singlet-unit-trace",
     "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness",
     "papers/meqou-foundations/blocks/cor-vacuum-ring",
     "papers/meqou-foundations/blocks/def-aether-parameter"

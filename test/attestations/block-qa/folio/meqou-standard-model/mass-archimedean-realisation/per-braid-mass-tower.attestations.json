@@ -55,6 +55,22 @@
         "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:per-braid-mass-tower); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "758a903b0443",
+          "ts": "cd964eb8528d",
+          "lean": "eb825a7dbaa3",
+          "lean_statement": "04543840c733"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

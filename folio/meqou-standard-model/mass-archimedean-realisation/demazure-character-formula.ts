@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:demazure-character-formula",
   title: "Demazure's character formula over a commutative ring",
-  uses: ["prop:demazure-standard-columns", "prop:demazure-fiber-markov-trace"],
+  uses: ["prop:demazure-standard-columns", "meqou-foundations:prop:demazure-fiber-principal-specialisation"],
   cites: ["kashiwara1990-duke", "lakshmibai-seshadri1991"],
   lean: { ref: "qou:QOU.MassArchimedean.DemazureCharacterFormula.demazure_character" },
   authorNotes: [

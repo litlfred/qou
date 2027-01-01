@@ -340,6 +340,22 @@
         "reviewed_tree": "eff1cc2282d6925144be030b9d2a9b6e4c26bdca",
         "evidence": "QOU/MassTheory/TailPrefactor.lean tail_prefactor_ne; plancherel_term_7_rescaling for n >= 5",
         "notes": "Lean has items 1 (n = 4), 2 and 3 with 1 < 8G and G < 3 as hypotheses; the weight of (4) and n >= 5 come from the cited results. The Lean bound is 24 <= alpha for q >= 1."
+      },
+      {
+        "field_hash": {
+          "md": "aa92437cd4ba",
+          "ts": "f7b0b6ef5a96",
+          "lean": "8d40ca48f766",
+          "lean_statement": "5392e07a6770"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-rater-strategy-clarity": [

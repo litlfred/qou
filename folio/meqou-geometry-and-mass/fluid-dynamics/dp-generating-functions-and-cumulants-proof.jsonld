@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-dp-generating-functions-and-cumulants",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dp-generating-functions-and-cumulants",
+  "kind": "proof",
+  "title": "Proof of the divided-power generating-function, cumulant, involution, and Todd identities",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-generating-functions-and-cumulants",
+    "papers/meqou-geometry-and-mass/blocks/thm-dp-exponential-and-logarithm"
+  ],
+  "leanVerified": true,
+  "text": "dp-generating-functions-and-cumulants-proof.md",
+  "provenance": "authored"
+}

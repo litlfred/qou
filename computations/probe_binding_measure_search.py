@@ -188,7 +188,10 @@ def main() -> int:
                 "absolute binding to 5%. Reports the A-growth ratio per weight to "
                 "guide w_λ^bind structural derivation."),
     )
-    out = wb.save()
+    out = wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates binding measure weight search at proton-pinned Q_MP.",
+    })
     print(f"\nWitness: {out}")
     return 0
 

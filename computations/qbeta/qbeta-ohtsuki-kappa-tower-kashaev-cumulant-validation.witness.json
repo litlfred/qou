@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T09:37:46.173791+00:00",
-  "commitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T18:08:48.807441+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "ohtsuki_kappa_tower_validated_as_kashaev_cumulants",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 9,
   "computation": "qbeta-ohtsuki-kappa-tower-kashaev-cumulant-validation",
   "scriptFile": "qbeta_ohtsuki_kappa_tower_kashaev_cumulant_validation.py",
-  "scriptHash": "8bf531083190",
-  "scriptCommitSha": "a6350a0cec9ce2f579bf7a5db53d18efcacdb0df",
+  "scriptHash": "45b77f0268b3",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 260,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -55,5 +58,7 @@
     "kappa4_rel_err": "0.0000000000206932792000281585929633444424865901171598078872041549998741",
     "kappa2_from_moment_wrong": "0.884659756630566224492273918791691765023208889635487094187498",
     "cumulants_stable_across_fit_order": true
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "asymptotic hbar->0 Ohtsuki cumulants of the 4_1 Kashaev invariant at roots of unity; no substrate q0 read"
 }

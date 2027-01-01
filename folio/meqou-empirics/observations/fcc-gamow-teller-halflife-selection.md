@@ -4,7 +4,7 @@
 $$
 t_{1/2}\,\bigl(\alpha_v^4\,m_e^5\,[2]_q^2\,B_{\mathrm{eff}}\,f_C\bigr) = 4 p^3\,\hbar\,\ln 2\,m_p^4\,\bigl([2]_q^2 + 4 h_A^2\bigr), \qquad \Gamma_\beta\,t_{1/2} = \ln 2,
 $$
-where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced Gamow--Teller transition strength ($B_{\mathrm{eff}} = 2$ on `superallowed00` and $B_{\mathrm{eff}} = 1 + 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
+where $f_C > 0$ is the relativistic Dirac--Coulomb phase-space integral and $B_{\mathrm{eff}} > 0$ is the discrete $\Lambda_{\mathrm{FCC}}$ sector-resolved reduced matrix element ($B_{\mathrm{eff}} = 2$ on `superallowed00` and $B_{\mathrm{eff}} = 1 + 3 g_A^{(0)}(q)^2$ on the $K_3$ mirror doublet).
 
 **Why it is a reading.** The model gives the couplings and the sector strengths. It does not define a decay rate of its own, so the statement that they enter the standard rate law unchanged cannot be proved or refuted inside the model. The phase space $f_C$ is an input of the rate law, not of the model.
 

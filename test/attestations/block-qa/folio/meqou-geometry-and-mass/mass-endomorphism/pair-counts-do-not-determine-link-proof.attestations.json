@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/pair-counts-do-not-determine-link-proof",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/pair-counts-do-not-determine-link-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "aaab7924779e",
+          "ts": "0c013cb79f6b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
+        "notes": "pairs_do_not_determine_link states the difference s^3-s^9 over every commutative ring and that no function of (Z,N) gives both Jones polynomials. The narrative proof computes the same two traces of the reduced Burau matrix, -(x^3+1) and 0, with exponent sum 3."
+      },
+      {
+        "field_hash": {
+          "md": "aaab7924779e",
+          "ts": "202cd0fa4b4f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22396): canonical Vol 1 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ]
+  }
+}

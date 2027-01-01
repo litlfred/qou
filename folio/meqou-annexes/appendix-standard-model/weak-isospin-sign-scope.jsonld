@@ -15,7 +15,7 @@
   "title": "The weak-isospin sign is independent of the generation label; what is checked and what is assumed",
   "uses": [
     "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges",
-    "papers/meqou-annexes/blocks/prop-hypercharge-fermat-cubic"
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic"
   ],
   "tags": [
     "standard-model",
