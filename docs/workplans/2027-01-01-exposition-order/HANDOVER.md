@@ -8,7 +8,7 @@ Paused on the word of swarm manager #2. The remaining moves wait until the strea
 |---|---|---|
 | #22615 | citations corrected, Volumes 0 and 1 | merged |
 | #22632 | nine results of Volume 0 move, new section on the Hecke algebra | merged |
-| #22602 | two results to Braids and Knots | ready, head `fade9910ac`, pages looked at |
+| #22602 | two results to Braids and Knots | merged |
 | #22626 | 16 citations corrected, Volume 2 | ready, main merged, head `c0ee767430`, checks clean |
 | #22649 | observation chapter to Volume 0, contains #21687 | draft, head `302a42bb11`; Lean compiled by the checker; **eight pages need a fresh review** (listed in the request) |
 | #22654 | two small lemmas | draft, head `46b4ea31d4`; waits for one second reading of `hecke-normal-words-basis-proof.md`, then the verdict is entered |
