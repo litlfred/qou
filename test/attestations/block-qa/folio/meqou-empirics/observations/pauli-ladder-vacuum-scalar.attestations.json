@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/pauli-ladder-vacuum-scalar",
+    "path": "folio/meqou-empirics/observations/pauli-ladder-vacuum-scalar"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "395babe85a03",
+          "ts": "6a7f05a76215"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-main-health-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
+        "evidence": "Independent review of QOU.Nuclear.PauliLadderVacuumScalar vs narrative statement and proof. two_mul_sum_ge (|S|*(|S|-1) <= 2*sum S by Finset.induction_on_max), two_mul_sum_range (2*sum_{j<n} j = n*(n-1)), and ladder_from_two_labels (2*sum_{j<m} j = ladderEven 1 m = m*(m-1)) match the narrative statement and max-element induction proof step by step. Non-vacuous, no sorry or axiom."
+      },
+      {
+        "field_hash": {
+          "md": "395babe85a03",
+          "ts": "60945c2d99df",
+          "lean": "a01269cbc98f",
+          "lean_statement": "7c81364234b2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "69fdf3c41af073a81d644acf0185a95ed0ca53f2",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      }
+    ]
+  }
+}

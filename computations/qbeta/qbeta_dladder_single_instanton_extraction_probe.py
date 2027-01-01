@@ -152,7 +152,13 @@ def main() -> int:
     wb.add_data("k2_plateaus", bool(k2_plateaus))
     wb.add_data("kappa_A_extractable", bool(resolved))
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "extracts formal D-ladder single-instanton asymptotics from exact "
+            "rational Taylor series coefficients; never evaluates q0"
+        ),
+    })
     return 0 if odd_ok else 1
 
 

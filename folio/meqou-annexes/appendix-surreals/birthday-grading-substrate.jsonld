@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/ex-birthday-grading-aether",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:birthday-grading-aether",
+  "kind": "example",
+  "title": "Birthday of the aether deformation parameters $c_q$, $\\hbar_q$, $d_H(q)$ at $q = 1 + \\varepsilon$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
+  "tags": [
+    "surreal-numbers",
+    "birthday",
+    "substrate",
+    "infinitesimal"
+  ],
+  "text": "birthday-grading-substrate.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,5 @@
+This section uses [*Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower*](#meqou-standard-model:chap:mass-habiro-plancherel).
+
+The shell-closure normal form of Volume II shows palindromic Coxeter-length histograms at closed shells. This section explains why, through two quotient ideals of the :refterm[Hecke algebra]{#meqou-annexes:hecke-algebra}.
+
+The two ideals are defined in [one block](#meqou-standard-model:def:gs-quotient-ideals-I8-I9): $I_8$ removes non-adjacent free commutators, and $I_9$ truncates saturated shell blocks. The main theorem is the [valley collapse](#thm:optimal-normal-form-valley). Modulo $I_8 + I_9$, a prefix-closed normal-form support of size up to $A!$ collapses to exactly $A$ terms. The [coefficient conjecture](#conj:optimal-normal-form-valley-coefficients) proposes that nuclear normal forms in the valley have such a support, with trace-tracking coefficients. The remaining tables and remarks are evidence for $A = 3$ to $6$: dominant Coxeter words, incremental energies, coefficient sizes, and the palindromic histograms themselves.

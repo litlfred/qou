@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/thm-photon-twisted-koszul-and-generic-bsm-pullback",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:photon-twisted-koszul-and-generic-bsm-pullback",
+  "kind": "theorem",
+  "title": "Photon-twisted Koszul gauge dichotomy, unified axial exact-sequence hierarchy, and parametric $Z$-width square completion",
+  "uses": [
+    "papers/meqou-annexes/blocks/rem-sm-lagrangian-selection-rules",
+    "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
+    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-photon-twisted-koszul-and-generic-bsm-pullback"
+  ],
+  "cites": [
+    "references/yang-mills1954",
+    "references/lep-ewg2006",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "koszul-duality",
+    "photon",
+    "electroweak",
+    "z-width",
+    "axial-charge",
+    "bsm-exclusion",
+    "dark-baryon"
+  ],
+  "leanRef": "qou:QOU.Core.GenericBSMDeformationAndPhotonKoszulBridge.photon_twisted_koszul_and_generic_bsm_package",
+  "text": "photon-twisted-koszul-and-generic-bsm-pullback.md",
+  "leanSource": "photon-twisted-koszul-and-generic-bsm-pullback.lean",
+  "provenance": "authored"
+}

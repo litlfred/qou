@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-quantum-universe-vacuum-transcription-faithful",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:quantum-universe-vacuum-transcription-faithful",
+  "kind": "remark",
+  "title": "Vacuum processes are transcribed faithfully",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-ontological-transcription-counting-ring",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/ex-dyadic-and-jet-blindness"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-ontological-transcription-counting-ring",
+  "tags": [
+    "aether",
+    "transcription-functor",
+    "vacuum"
+  ],
+  "text": "quantum-universe-vacuum-transcription-faithful.md",
+  "provenance": "authored"
+}

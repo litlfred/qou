@@ -100,7 +100,11 @@ import _path_bridge  # noqa: E402,F401
 
 import os
 import sys
-from math import prod
+def prod(xs, start=1):
+    r = start
+    for x in xs:
+        r *= x
+    return r
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "hecke"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "substrate"))

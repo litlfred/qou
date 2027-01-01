@@ -74,7 +74,15 @@ from __future__ import annotations
 import sys
 import time
 from fractions import Fraction
-from math import isqrt  # integer root only; exact
+def isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n < 2:
+        return n
+    r = 1 << ((n.bit_length() + 1) // 2)
+    while r * r > n:
+        r = (r + n // r) // 2
+    return r
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

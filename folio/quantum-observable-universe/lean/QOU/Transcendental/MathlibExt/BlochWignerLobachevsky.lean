@@ -1,4 +1,5 @@
 import BraidKnotOctonion.IdealTetrahedronShape
+import QOU.MassTheory.IdealTetrahedronShapeIm
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.RegularTetAnglesSum
 import QOU.Transcendental.MathlibExt.BlochWignerLobachevsky.LobPi
 import QOU.Core.FiveTwoSaddleCubic
@@ -139,7 +140,7 @@ noncomputable def tetAngle₃ (z : ℂ) : ℝ := (1 - 1 / z).arg
 /-! The three Möbius images have positive imaginary part whenever `z` does (the upper
 half plane is preserved, which is what makes them genuine angles). That is algebra on
 `ℂ` and lives beside `mobius_im_pos`: `BlochWignerLobachevsky.tet_im_pos` in
-`BraidKnotOctonion.IdealTetrahedronShape`. -/
+`QOU.MassTheory.IdealTetrahedronShapeIm`. -/
 
 /-! **The three angles multiply their shapes to `−1`:**
 `z · (1/(1−z)) · (1 − 1/z) = −1`. Pure algebra, and the source of the `π`; it is

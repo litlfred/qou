@@ -563,6 +563,20 @@
         "severity": "major",
         "evidence": "Block-final: 'This provides the algebraic foundation for the stability of the quantum observable universe at the q-scale.' - a grand quotable closer restating the block's opening sentence.",
         "notes": "fix applied: sentence deleted. The two preceding sentences carry the content."
+      },
+      {
+        "field_hash": {
+          "md": "907b76271cfb",
+          "ts": "78e71330901d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'This provides the algebraic foundation for the stability of the quantum observable universe at the q-scale.' was deleted."
       }
     ],
     "trap-meta-commentary": [
@@ -600,6 +614,20 @@
         "severity": "major",
         "evidence": "Same sentence: the block opens 'The confinement of all Reeb eigenvalues to the critical line implies that the observer drift is unitarily stable', which the closer restates at higher volume.",
         "notes": "fix applied - sentence deleted."
+      },
+      {
+        "field_hash": {
+          "md": "907b76271cfb",
+          "ts": "78e71330901d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant closing restatement sentence was deleted."
       }
     ],
     "trap-performed-warmth": [
@@ -637,6 +665,35 @@
         "severity": "minor",
         "evidence": "'balanced **perfectly** between order and disorder'; 'preserves the q-volume form **exactly**'; 'the **minimal** fluctuation consistent with the uncertainty principle'.",
         "notes": "fix applied: 'balanced perfectly between' -> 'balanced between'; 'preserves the q-volume form exactly' -> 'preserves the q-volume form'. The third left in place and reported instead as ANOMALY 32 - the uncertainty principle does not bound defect-density fluctuations by O(X^{1/2}); that bound is the square-root cancellation of the explicit formula, so the attribution is unsupported."
+      },
+      {
+        "field_hash": {
+          "md": "907b76271cfb",
+          "ts": "78e71330901d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: while 'perfectly' and 'exactly' were removed, unitary-stability.md:13 still asserts 'bounded by O(X^{1/2}), the minimal fluctuation consistent with the uncertainty principle', attributing explicit-formula square-root scaling to the uncertainty principle without support."
+      },
+      {
+        "field_hash": {
+          "md": "263de4619abe",
+          "ts": "78e71330901d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced unsupported 'minimal fluctuation consistent with the uncertainty principle' claim on line 13 with direct explicit-formula mode bound O(X^{1/2})."
       }
     ],
     "trap-nonspeakable": [

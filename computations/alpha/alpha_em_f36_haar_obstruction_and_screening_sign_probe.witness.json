@@ -1,0 +1,275 @@
+{
+  "engine": "sympy+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T12:40:01.163285+00:00",
+  "commitSha": "2cbe887b92037f0ba3100fd3c6ffbd45832e37c1",
+  "assertions": [
+    {
+      "name": "wall_a_two_prime_and_single_haar_obstructions_pass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "AlphaF36HaarObstructionAndScreeningSignBridge.no_markov_eight_strand_tree_coupling_mod37"
+    },
+    {
+      "name": "proton_six_arm_hierarchy_and_kl_counterexample_pass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "AlphaF36HaarObstructionAndScreeningSignBridge.six_arm_screening_and_sign_hierarchy"
+    },
+    {
+      "name": "muon_six_arm_hierarchy_and_kl_counterexample_pass",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0.5",
+      "source": "AlphaF36HaarObstructionAndScreeningSignBridge.one_loop_ceiling_iff_neg_two_loop_sign"
+    },
+    {
+      "name": "proton_six_arm_max_cubic_residual_below_1e_75",
+      "computed": "8.2360921431488462690e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-75",
+      "source": "exact_algebraic.schwinger_branch 85-dps certification"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 420,
+  "computation": "alpha_em_f36_haar_obstruction_and_screening_sign_probe",
+  "scriptFile": "alpha_em_f36_haar_obstruction_and_screening_sign_probe.py",
+  "scriptHash": "1ccb1f7672b5",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_f36_haar_obstruction_and_screening_sign_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_f36_haar_obstruction_and_screening_sign_probe.py"
+  },
+  "description": "85-dps certified strict 2-step & finite-field/symbolic witness for Wall A (F36 two-prime ZMod 37/41 8-strand Markov-trace obstruction, ZMod 31 single-Haar obstruction, genus-4 pair uniqueness & product-Haar 4-orientation strict order) and Wall B (Kallen-Lehmann screening vs one-loop ceiling concavity & 6-arm hierarchy).",
+  "contentBlock": "prop:em-coupling-projection",
+  "auditOnly": "docs/audits/2026-12-30-alpha-f36-haar-obstruction-and-screening-sign.md",
+  "data": {
+    "wall_a_finite_field_and_symbolic": {
+      "zmod37_qints": {
+        "1": 1,
+        "2": 32,
+        "3": 24,
+        "4": 33,
+        "5": 33,
+        "6": 24,
+        "7": 32,
+        "8": 1,
+        "9": 0,
+        "10": 36
+      },
+      "zmod41_qints": {
+        "1": 1,
+        "2": 3,
+        "3": 8,
+        "4": 21,
+        "5": 14,
+        "6": 21,
+        "7": 8,
+        "8": 3,
+        "9": 1,
+        "10": 0
+      },
+      "zmod31_single_haar_obstruction": {
+        "q90_mod31": 0,
+        "q89_q9_q10_mod31": 17,
+        "qi89_q9_q10_mod31": 29
+      },
+      "genus_four_pairs": [
+        [
+          2,
+          9
+        ],
+        [
+          3,
+          5
+        ]
+      ],
+      "all_checks_passed": true,
+      "checks": {
+        "zmod37_s2_q4_units_1_to_8_and_10_q9_zero": true,
+        "zmod41_s6_q36_units_1_to_9_q10_zero": true,
+        "zmod31_q3_q90_zero_rhs_nonzero": true,
+        "genus_four_torus_pairs_exact": true,
+        "nonpert_sublinear_cleared_identity_exact": true
+      }
+    },
+    "proton_pin_85dps": {
+      "pin": "proton",
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281424018179896357",
+      "T0_tree_plus_zeromode": "137.035415444371778089071283755604830977642608040734635328527273499230411349",
+      "h_hecke_sq": "0.04370620853252198940201933567738830976821",
+      "Delta_B3_over_8pi": "0.01097122210931902769352557280233052002076",
+      "FormC_effective_c_eff": "0.03273498642320296170849376287505778974745",
+      "product_haar_four_orientations": {
+        "alpha8_delta8_x_alpha9_delta9_qi17": "0.001376596443870493689765983509603449554788",
+        "delta8_alpha8_x_alpha9_delta9_qi1_F36": "0.007308701560055656891420380639412235606268",
+        "alpha8_delta8_x_delta9_alpha9_q1": "0.009004703693839028254289126103390398625591",
+        "delta8_alpha8_x_delta9_alpha9_q17": "0.04780826815879215972658091632851303930661"
+      },
+      "product_haar_strict_order_holds": true,
+      "six_arms": {
+        "A0_AntiScreening_negH": {
+          "alpha_inv": "137.034831756821964327664073678569441999075687608086732506911008183057915516",
+          "err_CODATA22_ppb": "-8519.0766298408622719",
+          "err_CODATA22_sigma": "-55591.437049317730282",
+          "err_CODATA18_ppb": "-8518.3979818334225115",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "2.0590230357872115673e-84"
+        },
+        "A1_FormB_neg_h2": {
+          "alpha_inv": "137.035999126950912420172700496420006739955675505718045793751721546455552758",
+          "err_CODATA22_ppb": "-0.36522583759310081907",
+          "err_CODATA22_sigma": "-2.3832898847536809287",
+          "err_CODATA18_ppb": "0.31342795110243077517",
+          "below_one_loop_ceiling_FormA": true,
+          "cubic_residual": "6.1770691073616347018e-84"
+        },
+        "A2_FormC_neg_h2_plus_c2": {
+          "alpha_inv": "137.035999173695760684870828881654900936967455230097130529063728614693573600",
+          "err_CODATA22_ppb": "-0.024112199239422568467",
+          "err_CODATA22_sigma": "-0.15734472929186529135",
+          "err_CODATA18_ppb": "0.65454158968760708891",
+          "below_one_loop_ceiling_FormA": true,
+          "cubic_residual": "8.2360921431488462690e-84"
+        },
+        "A3_FormA_one_loop_ceiling": {
+          "alpha_inv": "137.035999313169007502203657864918198371507442685533058031975982368007082181",
+          "err_CODATA22_ppb": "0.99367325607867091580",
+          "err_CODATA22_sigma": "6.4842384524858884698",
+          "err_CODATA18_ppb": "1.6723270456964245288",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "4.1180460715744231345e-84"
+        },
+        "A4_FormB_plus_h2": {
+          "alpha_inv": "137.035999499387101572030375555046645717552793128509802459441612347270074331",
+          "err_CODATA22_ppb": "2.3525723423640314466",
+          "err_CODATA22_sigma": "15.351766741525255979",
+          "err_CODATA18_ppb": "3.0312261329040070733",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "6.1770691073616347018e-84"
+        },
+        "A5_FormC_plus_h2_plus_c2": {
+          "alpha_inv": "137.035999546131949328557336205386460138780528029151308959969036374108975528",
+          "err_CODATA22_ppb": "2.6936859770094055233",
+          "err_CODATA22_sigma": "17.577711872788444581",
+          "err_CODATA18_ppb": "3.3723397677808792105",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "2.0590230357872115673e-84"
+        }
+      },
+      "six_arm_strict_hierarchy_holds": true,
+      "kallen_lehmann_const_response_O_alpha2_rem": "0.0000005112474509194482774450718679630136534797",
+      "kallen_lehmann_counterexample_exact": true,
+      "max_cubic_residual": "8.2360921431488462690e-84",
+      "checks_ok": true
+    },
+    "muon_pin_85dps": {
+      "pin": "muon",
+      "q0": "1.10997859564273904668179512938000175270006556102901155697404576999909508143",
+      "T0_tree_plus_zeromode": "137.035426320062048229625426889051126731733746361455199199789607720887269848",
+      "h_hecke_sq": "0.04370621829759421892785015989221935173017",
+      "Delta_B3_over_8pi": "0.01097122312457124893515304800249200061882",
+      "FormC_effective_c_eff": "0.03273499517302296999269711188972735111135",
+      "product_haar_four_orientations": {
+        "alpha8_delta8_x_alpha9_delta9_qi17": "0.001376596078642799635956086872023675730564",
+        "delta8_alpha8_x_alpha9_delta9_qi1_F36": "0.007308700979107667205628834737122005564818",
+        "alpha8_delta8_x_delta9_alpha9_q1": "0.009004703187242960542866835397218284044415",
+        "delta8_alpha8_x_delta9_alpha9_q17": "0.04780827435311450590252661879442029814183"
+      },
+      "product_haar_strict_order_holds": true,
+      "six_arms": {
+        "A0_AntiScreening_negH": {
+          "alpha_inv": "137.034842632557880743319515395679734488459430278517146419958428475485579583",
+          "err_CODATA22_ppb": "-8439.7125504622151078",
+          "err_CODATA22_sigma": "-55073.544862821746690",
+          "err_CODATA18_ppb": "-8439.0339024009146143",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "6.1770691073616347018e-84"
+        },
+        "A1_FormB_neg_h2": {
+          "alpha_inv": "137.036010002595537457787549938257993221059212060635350551344293359178551105",
+          "err_CODATA22_ppb": "78.998187355682417348",
+          "err_CODATA22_sigma": "515.50454940275178809",
+          "err_CODATA18_ppb": "79.676841198238230009",
+          "below_one_loop_ceiling_FormA": true,
+          "cubic_residual": "4.1180460715744231345e-84"
+        },
+        "A2_FormC_neg_h2_plus_c2": {
+          "alpha_inv": "137.036010049340382684960604422064609764444622039163886639939166374248296250",
+          "err_CODATA22_ppb": "79.339300971870204211",
+          "err_CODATA22_sigma": "517.73049441356955259",
+          "err_CODATA18_ppb": "80.017954814657514921",
+          "below_one_loop_ceiling_FormA": true,
+          "cubic_residual": "4.1180460715744231345e-84"
+        },
+        "A3_FormA_one_loop_ceiling": {
+          "alpha_inv": "137.036010188813644812812021062865830061343081802803459345343352245797670954",
+          "err_CODATA22_ppb": "80.357086538914549772",
+          "err_CODATA22_sigma": "524.37207832441962005",
+          "err_CODATA18_ppb": "81.035740382392584513",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "4.1180460715744231345e-84"
+        },
+        "A4_FormB_plus_h2": {
+          "alpha_inv": "137.036010375031751155632199418954313568585134835972113969253559392793913537",
+          "err_CODATA22_ppb": "81.715985714760270605",
+          "err_CODATA22_sigma": "533.23960719788724759",
+          "err_CODATA18_ppb": "82.394639559160527421",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "2.0590230357872115673e-84"
+        },
+        "A5_FormC_plus_h2_plus_c2": {
+          "alpha_inv": "137.036010421776595874634126027530361563440873666440607413690129784355955265",
+          "err_CODATA22_ppb": "82.057099327239753586",
+          "err_CODATA22_sigma": "535.46555218450638695",
+          "err_CODATA18_ppb": "82.735753171871508446",
+          "below_one_loop_ceiling_FormA": false,
+          "cubic_residual": "2.0590230357872115673e-84"
+        }
+      },
+      "six_arm_strict_hierarchy_holds": true,
+      "kallen_lehmann_const_response_O_alpha2_rem": "0.0000005112473695811023502899049256073884375619",
+      "kallen_lehmann_counterexample_exact": true,
+      "max_cubic_residual": "6.1770691073616347018e-84",
+      "checks_ok": true
+    },
+    "epistemic_status": {
+      "fitted_parameters": 0,
+      "wired_into_production": false,
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/AlphaF36HaarObstructionAndScreeningSignBridge.lean",
+      "audit_note": "docs/audits/2026-12-30-alpha-f36-haar-obstruction-and-screening-sign.md",
+      "precision_dps": 85,
+      "nonexact_audit_hits": 0
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "muon": "1.10997859564273904668179512938000175270006556102901155697404576999909508143",
+    "proton": "1.10997858275138080759166909561076887987449912187357873607281424018179896357"
+  },
+  "q0AnchorReason": "certifies Wall A product-Haar 4-orientation ordering and Wall B 6-arm screening vs one-loop ceiling hierarchy across both q_proton and q_muon"
+}

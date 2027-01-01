@@ -13,7 +13,7 @@ content build first (see docs-generation skill / publish.yml):
 
     cd content && bun run --preload ../scripts/preload-registry.ts \\
       cat-harness-tools/pipeline/build.ts \\
-      quantum-observable-universe/quantum-observable-universe.ts \\
+      meqou-foundations/meqou-foundations.ts \\
       --out-dir ../chapters/ --generate-main --main-out ../main.tex \\
       --preamble ../latex/preamble.tex
 

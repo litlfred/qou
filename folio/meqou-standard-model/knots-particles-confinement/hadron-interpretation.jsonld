@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hadron-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hadron-interpretation",
+  "kind": "remark",
+  "title": "Stability condition and abstract character of the hadron",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-standard-model/blocks/def-localized-hadron"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-hadron",
+  "tags": [
+    "hadron",
+    "stability",
+    "crossing-energy",
+    "abstract"
+  ],
+  "text": "hadron-interpretation.md",
+  "provenance": "authored"
+}

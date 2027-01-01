@@ -244,7 +244,13 @@ def main() -> int:
     wb.add_assertion("phi_vanishes_for_both",
                      computed="1" if all_zero else "0", expected="1", tolerance="0.5",
                      source="Phi = 0 for (RL)^2 and (RL)^3 — the refutation")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates lattice unit (sqrt(3)/2)*log(q_at(50)) and T4 "
+            "comparison targets at canonical proton pin"
+        ),
+    })
     print("  witness -> computations/probes/qbeta-rdmr-rademacher-winding.witness.json")
     return 0 if (gate_ok and all_agree and all_zero) else 1
 

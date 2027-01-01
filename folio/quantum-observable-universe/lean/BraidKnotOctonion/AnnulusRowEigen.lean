@@ -21,7 +21,7 @@ the element with two boundary points.
 * `closeR_yy`, `closeL_yy`: the closure of `yy` is a multiple of `hh`.
 * `meridian_left`, `meridian_right`: Hadji and Morton, Lemma 1.4.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

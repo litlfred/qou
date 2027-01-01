@@ -119,7 +119,7 @@ def main() -> int:
         diverges = bool(abs(vals[-1]) > abs(vals[0]) * 10)
         g2_rows.append({"theta": name, "kappa2_eps_1e-2": mp.nstr(vals[0], 12),
                         "kappa2_eps_1e-6": mp.nstr(vals[-1], 12), "diverges": diverges})
-        print(f"     θ={name:6s}: κ_2 = {float(vals[0]):.3e} → {float(vals[-1]):.3e} as q→1  "
+        print(f"     θ={name:6s}: κ_2 = {mp.nstr(vals[0], 4)} → {mp.nstr(vals[-1], 4)} as q→1  "
               f"({'DIVERGES' if diverges else 'finite'})")
     g2_all_diverge = all(r["diverges"] for r in g2_rows)
 
@@ -167,7 +167,10 @@ def main() -> int:
 
     ok = g1_all_pole and g2_all_diverge and g3_excludes
     print(f"\n  ALL GATES: {'OK (route excluded, scope-a)' if ok else 'INCONCLUSIVE'}")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "q->1 continuous q-Hermite cumulant pole and Touchard-Riordan moment signs; never reads q0",
+    })
     return 0 if ok else 1
 
 

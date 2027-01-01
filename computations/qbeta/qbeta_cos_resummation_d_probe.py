@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """qbeta_cos_resummation_d_probe.py — 85-dps proton-pinned Convention-D producer
 for `prop:q-beta-cos-resummation` (bean `qou-zuva`, Lean companions
-`folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean`
+`folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean`
 and `QOU/Nuclear/QBetaCosResummationAndBoostD.lean`).
 
 The block dresses a Q_beta base by the classical cosine of the half eigenphase,

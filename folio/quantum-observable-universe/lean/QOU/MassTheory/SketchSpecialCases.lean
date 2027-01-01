@@ -117,7 +117,7 @@ theorem hecke_inv_ne_self {R A : Type*} [CommRing R] [Ring A] [Algebra R A] [Fai
   linear_combination (q : R) * this + hq
 
 
-/-! ### `prf:topological-mass-dilogarithm-sketch` (second equality)
+/-! ### `rem:dilogarithm-heisenberg-q-version` (the ordinary-outer, q-inner identity)
 
 As formal power series over a `ℚ`-algebra (ring-first: the coefficients need `1/n`,
 nothing more; a field of characteristic zero is one), with `q` a unit,
@@ -127,8 +127,8 @@ nothing more; a field of characteristic zero is one), with `q` a unit,
 is `⁻¹` over a field. The formal integral is characterised by
 derivative plus zero constant term (`PowerSeries.derivative.ext`), so the
 identity is: `X · (ln_q(1+t)/t) = ln_q(1+t)`, and `-Li₂^q(-z)` has derivative
-`ln_q(1+t)/t` and constant term `0`. The first equality of the sketch (the
-multiplicative integral) is not touched here. -/
+`ln_q(1+t)/t` and constant term `0`. The multiplicative-integral reading is an
+analogy and is not touched here. -/
 
 section Dilog
 

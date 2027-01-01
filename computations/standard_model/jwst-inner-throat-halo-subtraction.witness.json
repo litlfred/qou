@@ -1,0 +1,507 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:36:37.394153+00:00",
+  "commitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
+  "assertions": [
+    {
+      "name": "sympy_all_8_lean_theorems_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "dual_engine_rel_diff_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=3.57315802921e-115"
+    },
+    {
+      "name": "arb_radius_lt_1e-100",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rad=1.65899164352e-116"
+    },
+    {
+      "name": "tau_ratio_deblending_reduces_all_strongly_shifted_lrds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "reduced=6/6 with raw_dv>100km/s"
+    },
+    {
+      "name": "redwing_only_inner_throat_consistent_with_zero_1sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "z_infl=0.0995257"
+    },
+    {
+      "name": "direct_Ha_broad_minus_Hb_broad_consistent_with_zero_2sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "z_infl=1.20297"
+    },
+    {
+      "name": "paschen_Paa_broad_minus_Pab_broad_consistent_with_zero_2sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "z_infl=-0.306663"
+    },
+    {
+      "name": "joint_clean_inner_throat_consistent_with_zero_1sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "z_infl=0.123006"
+    },
+    {
+      "name": "GN28074_Pab_broad_not_redshifted_rules_out_HeI_wing_artifact_gt_15sigma",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "tension=25.4486825817s"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "jwst-inner-throat-halo-subtraction",
+  "scriptFile": "jwst_inner_throat_halo_subtraction_probe.py",
+  "scriptHash": "72b17e301e7d",
+  "scriptCommitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/jwst_inner_throat_halo_subtraction_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/jwst_inner_throat_halo_subtraction_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified JWST/NIRSpec sub-parsec inner-throat (r ~ 0.01 pc) > 10 pc [O III] outer-halo subtraction, exact Schrödinger-Gordon tau_Ha/tau_Hb = 7.249415 neutral-H Balmer self-absorption deblending, red-wing-only ablation, and broad infrared Paschen residual test across 25 real SHA-256-verified DJA v4.5 broad-line LRDs/BLAGNs.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "data_provenance": {
+      "curated_json_path": "computations/data/jwst-inner-throat-halo-subtracted-centroids.json",
+      "n_balmer_inner_lrds": "18",
+      "n_balmer_with_abs_dchi2_ge_9": "15",
+      "n_direct_broad_Ha_Hb": "5",
+      "n_paschen_Paa_Pab_broad": "3",
+      "n_paschen_Pab_Pag_HeI_deblended": "2",
+      "exact_schrodinger_gordon_tau_ratio_85dps": "7.249415156066480382775119617224880382775119617224880382775119617224880382775119617225"
+    },
+    "sympy_algebraic_certification": {
+      "defects": {
+        "balmer_wavelength_ratio_27_20": "0",
+        "schrodinger_gordon_tau_ratio_exact": "0",
+        "tau_ratio_prime_factorization": "0",
+        "tau_ratio_bracket_7p249_7p250": "0",
+        "halo_subtraction_and_zp_invariance": "0",
+        "absorber_centroid_bias_identities": "0",
+        "paschen_leverage_inequalities": "0"
+      },
+      "total_defects": "0",
+      "exact_tau_ratio_rational": "29592339211287/4082031250000"
+    },
+    "inner_throat_channel_summary": {
+      "channel_B0_raw_uncorrected_Ha_broad_minus_halo": {
+        "label": "RAW_Ha_broad_minus_OIII_halo",
+        "n": "18",
+        "dv_kms_mean_24dps": "56.7328153207887051266762",
+        "dv_kms_se_infl_24dps": "17.9713133725732748730254",
+        "dv_z_infl_12dps": "3.15685415666",
+        "Aqp_inner_mean_m2_85dps": "5633078238.448850097486840922226734667697168446304531931130425173015154380059853714207",
+        "Aqp_inner_se_stat_m2_85dps": "1143292919.756127585522713795220430302597376398480765553952040148172612236045242639459",
+        "Aqp_inner_se_infl_m2_85dps": "2014744313.129311341918911608986154741151266457477887914921099876159559984370079093485",
+        "rchi2_24dps": "3.10545220273796907698098",
+        "birge_factor_24dps": "1.76222932751046027896470",
+        "Aqp_z_infl_12dps": "2.79592710685",
+        "abs_Aqp_inner_95CL_stat_m2_85dps": "7873891184.950502142906215501870613077734222106857388247129364087229512868087447810613",
+        "abs_Aqp_inner_95CL_infl_m2_85dps": "9581904530.239189387653354231767764605083902211526165776191400411959551859232286672467",
+        "hbar_OmegaQP_inner_95CL_infl_eV_85dps": "0.1716355540041410186970765087087163657696290747112483808879685760592918624304182351075",
+        "outer_halo_10pc_equiv_Aqp_95CL_m2_24dps": "9581.90453023918938765335"
+      },
+      "channel_B1_tau7p2494_deblended_Ha_broad_minus_halo": {
+        "label": "DEBLENDED_tau7p2494_Ha_broad_minus_OIII_halo",
+        "n": "18",
+        "dv_kms_mean_24dps": "61.8177960228990194841393",
+        "dv_kms_se_infl_24dps": "14.9032004102376664098234",
+        "dv_z_infl_12dps": "4.14795442061",
+        "Aqp_inner_mean_m2_85dps": "6414553243.806803732101115295764848843875694898081554650042344635799507447788674736718",
+        "Aqp_inner_se_stat_m2_85dps": "1019813092.705191632383412512278050587762238821682311228216094245534857446915393368473",
+        "Aqp_inner_se_infl_m2_85dps": "1774471142.527470648958690053360854954348995562433444563223269385085774155500710283938",
+        "rchi2_24dps": "3.02758758307773687240699",
+        "birge_factor_24dps": "1.73999643191523150675053",
+        "Aqp_z_infl_12dps": "3.61490986811",
+        "abs_Aqp_inner_95CL_stat_m2_85dps": "8413350176.471386601358581460679977250525524475908831071829512834240495421995119537754",
+        "abs_Aqp_inner_95CL_infl_m2_85dps": "9892452774.766287173083785538023899107925433528542921840494995051444431067821195055429",
+        "hbar_OmegaQP_inner_95CL_infl_eV_85dps": "0.1743947189017037796524299003562914184200776211209865825974367323550377544608862906649",
+        "outer_halo_10pc_equiv_Aqp_95CL_m2_24dps": "9892.45277476628717308379"
+      },
+      "channel_B2_redwing_only_Ha_broad_minus_halo": {
+        "label": "REDWING_ONLY_Ha_broad_minus_OIII_halo",
+        "n": "18",
+        "dv_kms_mean_24dps": "-3.13011325599863816752530",
+        "dv_kms_se_infl_24dps": "15.5449969933116988551603",
+        "dv_z_infl_12dps": "-0.201358241326",
+        "Aqp_inner_mean_m2_85dps": "170928423.8459550040199548535911488462048788211711161237442528824916650919661304866383",
+        "Aqp_inner_se_stat_m2_85dps": "634702157.9317778084230834276722003327465221662014703586097583459451961053124668978554",
+        "Aqp_inner_se_infl_m2_85dps": "1717430393.980827952374216776672129374664176737828557169438385454526917006561108285790",
+        "rchi2_24dps": "7.32180805150436001010568",
+        "birge_factor_24dps": "2.70588396859591154385940",
+        "Aqp_z_infl_12dps": "0.0995256776898",
+        "abs_Aqp_inner_95CL_stat_m2_85dps": "1414921794.302092876819338538606050353868960546684750396408712424536296329956723610086",
+        "abs_Aqp_inner_95CL_infl_m2_85dps": "3537030142.002813331164809085068599064243997479630585846499737494057770001642074058972",
+        "hbar_OmegaQP_inner_95CL_infl_eV_85dps": "0.1042799266142006160507157297668470069942296867302630880751436166620183476620384690170",
+        "outer_halo_10pc_equiv_Aqp_95CL_m2_24dps": "3537.03014200281333116481"
+      },
+      "channel_B3_deblended_direct_Ha_broad_minus_Hb_broad": {
+        "label": "DEBLENDED_DIRECT_Ha_broad_minus_Hb_broad",
+        "n": "5",
+        "dv_kms_mean_24dps": "81.2641512551195169239815",
+        "dv_kms_se_infl_24dps": "50.5098509471289691783139",
+        "dv_z_infl_12dps": "1.60887727307",
+        "Aqp_inner_mean_m2_85dps": "6193250105.863163264442227639071514277962860280122917181319938697243442308630966791286",
+        "Aqp_inner_se_stat_m2_85dps": "5148294312.846045559636786131339721664230477635299671454735638079586179139711969676582",
+        "Aqp_inner_se_infl_m2_85dps": "5148294312.846045559636786131339721664230477635299671454735638079586179139711969676582",
+        "rchi2_24dps": "0.898042140586989903382158",
+        "birge_factor_24dps": "1.00000000000000000000000",
+        "Aqp_z_infl_12dps": "1.20297126184",
+        "abs_Aqp_inner_95CL_stat_m2_85dps": "16283721540.85379803498321086667214730581367956408208664848880434230707933407136588020",
+        "abs_Aqp_inner_95CL_infl_m2_85dps": "16283721540.85379803498321086667214730581367956408208664848880434230707933407136588020",
+        "hbar_OmegaQP_inner_95CL_infl_eV_85dps": "0.2237474889317200024536705584549772607823800401779224248951712951598242885631811159252",
+        "outer_halo_10pc_equiv_Aqp_95CL_m2_24dps": "16283.7215408537980349832"
+      },
+      "channel_A1_HeI_free_Paa_broad_minus_Pab_broad": {
+        "label": "PASCHEN_Paa_broad_minus_Pab_broad_9p635x",
+        "n": "3",
+        "dv_kms_mean_24dps": "-109.005148676723634295224",
+        "dv_kms_se_infl_24dps": "354.607001164383533988488",
+        "dv_z_infl_12dps": "-0.307397057359",
+        "Aqp_inner_mean_m2_85dps": "-518032832.8427890125532334397870007395572195428333396849594302706677326714166538119093",
+        "Aqp_inner_se_stat_m2_85dps": "1689255349.573800817302812816104784055524041530986307576643308466534169231540614646060",
+        "Aqp_inner_se_infl_m2_85dps": "1689255349.573800817302812816104784055524041530986307576643308466534169231540614646060",
+        "rchi2_24dps": "0.528339740288262302987081",
+        "birge_factor_24dps": "1.00000000000000000000000",
+        "Aqp_z_infl_12dps": "-0.306663425973",
+        "abs_Aqp_inner_95CL_stat_m2_85dps": "3828912478.699057473015240007833645931070450238008703257301913831673498981182859581581",
+        "abs_Aqp_inner_95CL_infl_m2_85dps": "3828912478.699057473015240007833645931070450238008703257301913831673498981182859581581",
+        "hbar_OmegaQP_inner_95CL_infl_eV_85dps": "0.1084973313313032395201482855477433192629070689257237212781210715544310576309016015982",
+        "outer_halo_10pc_equiv_Aqp_95CL_m2_24dps": "3828.91247869905747301524"
+      },
+      "joint_clean_inner_throat_stack": {
+        "label": "JOINT_CLEAN_INNER_THROAT_0p01pc",
+        "n": "26",
+        "dv_kms_mean_24dps": "-2.07814350996916442723265",
+        "dv_kms_se_infl_24dps": "13.0563865168313227535733",
+        "dv_z_infl_12dps": "-0.159166819035",
+        "Aqp_inner_mean_m2_85dps": "165973852.0510098814010161353225941447112769660336006131477809843832392985663499732439",
+        "Aqp_inner_se_stat_m2_85dps": "590230086.3817388165870667532542242408060171778459293286542630364353323721651327357959",
+        "Aqp_inner_se_infl_m2_85dps": "1349314092.720423765161711322778893039549313138150167942357387531956902423692585611119",
+        "rchi2_24dps": "5.22616871372383969697789",
+        "birge_factor_24dps": "2.28608151948346752234607",
+        "Aqp_z_infl_12dps": "0.123006090981",
+        "abs_Aqp_inner_95CL_stat_m2_85dps": "1322803563.951182956277252346757800200912770583241197599283841241516019862958341224900",
+        "abs_Aqp_inner_95CL_infl_m2_85dps": "2810580877.615379515365679999844866144328250610326710921230199401291293655389579040398",
+        "hbar_OmegaQP_inner_95CL_infl_eV_85dps": "0.09295641796431130562468154726575266216600433288057637634804432378016034729320191372589",
+        "outer_halo_10pc_equiv_Aqp_95CL_m2_24dps": "2810.58087761537951536568"
+      }
+    },
+    "channel_A2_HeI_PCygni_deblended_Pab_Pag_and_GN28074_crosscheck": {
+      "objects": [
+        {
+          "id": "JADES-GN-28074",
+          "HeI_PCygni_tau": "2.74",
+          "HeI_PCygni_v_abs_kms": "-378.0",
+          "Pab_broad_fwhm_kms": "2594.1",
+          "dv_PabB_minus_PagB_kms": "151.771 +/- 64.7947",
+          "Aqp_PabB_minus_PagB_m2": "3.6932604e+9 +/- 1.5767460e+9",
+          "z_score": "2.34233",
+          "PabB_minus_O5007_crosscheck_kms": "-68.5228 +/- 21.2851"
+        },
+        {
+          "id": "RUBIES-UDS-40579",
+          "HeI_PCygni_tau": "1.28",
+          "HeI_PCygni_v_abs_kms": "-362.3",
+          "Pab_broad_fwhm_kms": "3131.8",
+          "dv_PabB_minus_PagB_kms": "403.410 +/- 105.132",
+          "Aqp_PabB_minus_PagB_m2": "1.2356050e+10 +/- 3.2200901e+9",
+          "z_score": "3.83718"
+        }
+      ],
+      "GN28074_Pab_broad_vs_O5007_halo_crosscheck": {
+        "id": "JADES-GN-28074",
+        "dv_PabB_minus_O5007_kms_12dps": "-68.5228361962",
+        "dv_PabB_minus_O5007_err_kms_12dps": "21.2851070554",
+        "Aqp_PabB_minus_O5007_m2_85dps": "-534861994.1396484410136059349292765174552186430484867040388886613968549490765248906567",
+        "Aqp_PabB_minus_O5007_err_m2_85dps": "166143076.3394640075256410841978312924864647573585169169848100998938773110731883676865",
+        "abs_Aqp_inner_95CL_m2_85dps": "860496440.0456866865776003115879899517222349557889640750543308273536113345828264967244",
+        "hbar_OmegaQP_inner_95CL_eV_85dps": "0.05143466024654735259340616434892230083914620764204694466641537710523755899693114956592",
+        "if_Pag_residual_were_Aqp_predicted_dv_PabB_O3_kms_12dps": "473.155096975",
+        "HeI_wing_artifact_tension_sigma_12dps": "25.4486825817"
+      }
+    },
+    "per_object_channel_B_balmer_table": [
+      {
+        "id": "JADES-GN-68797",
+        "gr": "G395H",
+        "dchi2_abs": "2619.7",
+        "tau_Ha": "1.278",
+        "v_abs_kms": "-257.5",
+        "raw_dv_kms": "126.799 +/- 30.9216",
+        "deblended_dv_kms": "109.125 +/- 25.2898",
+        "redwing_dv_kms": "66.4903 +/- 21.8816",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "JADES-GS-159717",
+        "gr": "G395H",
+        "dchi2_abs": "0.0",
+        "tau_Ha": "0.000",
+        "v_abs_kms": "-180.0",
+        "raw_dv_kms": "14.6257 +/- 29.1514",
+        "deblended_dv_kms": "14.6257 +/- 29.1514",
+        "redwing_dv_kms": "34.5796 +/- 17.5904",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "JADES-GS-38562",
+        "gr": "G395H",
+        "dchi2_abs": "16018.8",
+        "tau_Ha": "0.289",
+        "v_abs_kms": "-70.6",
+        "raw_dv_kms": "-0.331662 +/- 45.6040",
+        "deblended_dv_kms": "-3.56846 +/- 51.7493",
+        "redwing_dv_kms": "5.68667 +/- 27.6719",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "RUBIES-UDS-182791",
+        "gr": "G395M",
+        "dchi2_abs": "272.0",
+        "tau_Ha": "21.748",
+        "v_abs_kms": "-54.4",
+        "raw_dv_kms": "152.212 +/- 58.5783",
+        "deblended_dv_kms": "135.689 +/- 39.4200",
+        "redwing_dv_kms": "125.441 +/- 27.8657",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "RUBIES-EGS-42046",
+        "gr": "G395M",
+        "dchi2_abs": "3444.6",
+        "tau_Ha": "1.954",
+        "v_abs_kms": "-291.9",
+        "raw_dv_kms": "59.5021 +/- 50.5056",
+        "deblended_dv_kms": "33.5743 +/- 31.7519",
+        "redwing_dv_kms": "86.0782 +/- 33.8801",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "RUBIES-EGS-55604",
+        "gr": "G395M",
+        "dchi2_abs": "885.7",
+        "tau_Ha": "1.399",
+        "v_abs_kms": "-218.6",
+        "raw_dv_kms": "151.645 +/- 52.8532",
+        "deblended_dv_kms": "104.831 +/- 33.2022",
+        "redwing_dv_kms": "35.3313 +/- 25.1556",
+        "direct_HaB_minus_HbB": "38.5100 +/- 213.880 km/s"
+      },
+      {
+        "id": "RUBIES-EGS-50052",
+        "gr": "G395M",
+        "dchi2_abs": "4753.3",
+        "tau_Ha": "1.848",
+        "v_abs_kms": "-268.4",
+        "raw_dv_kms": "0.0105706 +/- 66.7098",
+        "deblended_dv_kms": "-6.60371 +/- 70.1704",
+        "redwing_dv_kms": "-82.7751 +/- 28.8807",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "JADES-GN-38147",
+        "gr": "G395M",
+        "dchi2_abs": "4370.8",
+        "tau_Ha": "4.662",
+        "v_abs_kms": "-196.9",
+        "raw_dv_kms": "9.83936 +/- 55.1213",
+        "deblended_dv_kms": "124.355 +/- 40.0092",
+        "redwing_dv_kms": "-13.9783 +/- 24.7819",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "JADES-GS-204851",
+        "gr": "G395M",
+        "dchi2_abs": "414.6",
+        "tau_Ha": "1.724",
+        "v_abs_kms": "-268.2",
+        "raw_dv_kms": "5.84149 +/- 56.0409",
+        "deblended_dv_kms": "-2.28636 +/- 58.1915",
+        "redwing_dv_kms": "-23.8928 +/- 27.3897",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "JADES-GS-209777",
+        "gr": "G235M",
+        "dchi2_abs": "101.3",
+        "tau_Ha": "2.139",
+        "v_abs_kms": "-33.7",
+        "raw_dv_kms": "39.6368 +/- 22.9784",
+        "deblended_dv_kms": "33.1842 +/- 22.8116",
+        "redwing_dv_kms": "84.6882 +/- 24.8266",
+        "direct_HaB_minus_HbB": "-15.7573 +/- 92.0120 km/s"
+      },
+      {
+        "id": "JADES-GN-53501",
+        "gr": "G235M",
+        "dchi2_abs": "817.5",
+        "tau_Ha": "1.802",
+        "v_abs_kms": "-262.5",
+        "raw_dv_kms": "-0.151585 +/- 85.0698",
+        "deblended_dv_kms": "-5.85766 +/- 91.9657",
+        "redwing_dv_kms": "-37.9408 +/- 20.8543",
+        "direct_HaB_minus_HbB": "-1.49284 +/- 174.206 km/s"
+      },
+      {
+        "id": "RUBIES-EGS-60935",
+        "gr": "G395M",
+        "dchi2_abs": "0.0",
+        "tau_Ha": "0.000",
+        "v_abs_kms": "-180.0",
+        "raw_dv_kms": "-4.56823 +/- 35.5375",
+        "deblended_dv_kms": "-4.56823 +/- 35.5375",
+        "redwing_dv_kms": "-10.1072 +/- 25.9981",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "JADES-GS-10013704",
+        "gr": "G395M",
+        "dchi2_abs": "835.5",
+        "tau_Ha": "1.826",
+        "v_abs_kms": "-269.2",
+        "raw_dv_kms": "4.66021 +/- 62.3322",
+        "deblended_dv_kms": "-4.46695 +/- 58.7144",
+        "redwing_dv_kms": "-43.2500 +/- 29.4836",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "RUBIES-EGS-926125",
+        "gr": "G395M",
+        "dchi2_abs": "0.0",
+        "tau_Ha": "0.000",
+        "v_abs_kms": "-180.0",
+        "raw_dv_kms": "3.54616 +/- 49.9661",
+        "deblended_dv_kms": "3.54616 +/- 49.9661",
+        "redwing_dv_kms": "53.8038 +/- 32.3234",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "RUBIES-EGS-948917",
+        "gr": "G395M",
+        "dchi2_abs": "93.1",
+        "tau_Ha": "3.239",
+        "v_abs_kms": "-186.5",
+        "raw_dv_kms": "134.304 +/- 69.6963",
+        "deblended_dv_kms": "23.9982 +/- 41.4009",
+        "redwing_dv_kms": "-49.7423 +/- 33.2139",
+        "direct_HaB_minus_HbB": "228.364 +/- 460.198 km/s"
+      },
+      {
+        "id": "Abell2744-36000",
+        "gr": "G395M",
+        "dchi2_abs": "1484.1",
+        "tau_Ha": "4.105",
+        "v_abs_kms": "-134.4",
+        "raw_dv_kms": "145.598 +/- 56.4907",
+        "deblended_dv_kms": "102.483 +/- 48.0400",
+        "redwing_dv_kms": "-96.6986 +/- 16.8464",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "GN-921842",
+        "gr": "G235M",
+        "dchi2_abs": "452.5",
+        "tau_Ha": "1.799",
+        "v_abs_kms": "-260.0",
+        "raw_dv_kms": "42.2082 +/- 163.172",
+        "deblended_dv_kms": "42.7994 +/- 187.580",
+        "redwing_dv_kms": "32.9732 +/- 25.5523",
+        "direct_HaB_minus_HbB": "Hb_broad_lt_3sigma"
+      },
+      {
+        "id": "GLIMPSE-329380",
+        "gr": "G395M",
+        "dchi2_abs": "892.6",
+        "tau_Ha": "21.748",
+        "v_abs_kms": "-225.1",
+        "raw_dv_kms": "394.798 +/- 71.8873",
+        "deblended_dv_kms": "226.034 +/- 39.6712",
+        "redwing_dv_kms": "-85.7641 +/- 21.0870",
+        "direct_HaB_minus_HbB": "148.580 +/- 68.3083 km/s"
+      }
+    ],
+    "per_object_channel_A1_paschen_Paa_Pab_table": [
+      {
+        "id": "JADES-GN-23924",
+        "fwhm_broad_kms": "1194.4",
+        "dv_PaaB_minus_PabB_kms": "197.393 +/- 463.345",
+        "Aqp_inner_m2": "9.3976367e+8 +/- 2.2059314e+9",
+        "z_score": "0.426017"
+      },
+      {
+        "id": "PA-GN-27839",
+        "fwhm_broad_kms": "1177.4",
+        "dv_PaaB_minus_PabB_kms": "-542.259 +/- 550.938",
+        "Aqp_inner_m2": "-2.5853733e+9 +/- 2.6267516e+9",
+        "z_score": "-0.984247"
+      },
+      {
+        "id": "PA-UDS-166098",
+        "fwhm_broad_kms": "2173.3",
+        "dv_PaaB_minus_PabB_kms": "2569.21 +/- 1.16201e+5",
+        "Aqp_inner_m2": "1.2100337e+10 +/- 5.4727764e+11",
+        "z_score": "0.0221101"
+      }
+    ],
+    "dual_engine_verification": {
+      "n_pairs_checked": "17",
+      "max_rel_diff": "3.57315802921e-115",
+      "worst_key": "pa_bg_RUBIES-UDS-40579_Aqp",
+      "max_arb_radius": "1.65899164352e-116"
+    },
+    "comparison_boundary_literature": {
+      "Gordon_1929_Bethe_Salpeter": "Gordon (1929), Ann. Phys. 394, 1031; Bethe & Salpeter (1957), Quantum Mechanics of One- and Two-Electron Atoms: exact hydrogenic Balmer oscillator strengths f(2->3) = 156432384/244140625, f(2->4) = 1712128/14348907 -> tau_Ha/tau_Hb = 29592339211287/4082031250000 = 7.249415...",
+      "Juodzbalis_2024_RosettaStone": "Juodzbalis et al. (2024), arXiv:2407.08643; Brazzini et al. (2025), arXiv:2507.08929: JADES-GN-28074 Balmer self-absorption and metastable He I 10833 P-Cygni absorption.",
+      "Wang_2024_RUBIES_BLAGN1": "Wang et al. (2024/2025), arXiv:2403.02304: RUBIES-UDS-40579 (RUBIES-BLAGN-1) broad Paschen lines and He I 10833 absorption.",
+      "Rusakov_2025_LRD": "Rusakov et al. (2025), arXiv:2503.16595: JADES-GN-68797 and high-S/N JWST LRD Balmer absorption and electron-scattering wings.",
+      "Hviding_2025_RUBIES_LRD": "Hviding et al. (2025), arXiv:2506.05459: RUBIES Little Red Dot spectroscopic census.",
+      "Juodzbalis_2025_JADES_BLAGN": "Juodzbalis et al. (2025/2026), MNRAS 546, 3, arXiv:2504.03551: JADES comprehensive broad-line AGN census.",
+      "Brammer_Valentino_2025_DJA": "DAWN JWST Archive (DJA) v4.5 NIRSpec MSA uniform msaexp reductions."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(WORK_DPS) recorded for provenance consistency",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-mass-ratio-predictions",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-ratio-predictions",
+  "kind": "remark",
+  "title": "Theoretical mass ratios from the mass identity",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-vacuum-volume-scale"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",
+  "tags": [
+    "mass",
+    "prediction",
+    "observation"
+  ],
+  "text": "mass-ratio-predictions.md",
+  "provenance": "authored"
+}

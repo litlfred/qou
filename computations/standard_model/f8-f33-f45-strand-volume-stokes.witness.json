@@ -1,0 +1,334 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:06:22.583311+00:00",
+  "commitSha": "4e876a08d2333e448e169875102d93886f6e3054",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all three pillars of F8F33F45StrandEqualityVolumeAndStokesBridge.lean"
+    },
+    {
+      "name": "dedekind_s_duality_135dps_identity",
+      "computed": "6.2658071497320734049e-125",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact Dedekind S-duality E_hbar = sqrt(2*hbar_q/(pi*sqrt(3)))*eta(q_0^-1)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "2.7702817352876974117e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 68 derived quantities (135-dps Arb vs 125-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "4.4412572089198893128e-126",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max certified FLINT Arb ball radius across all 68 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 63,
+  "computation": "f8-f33-f45-strand-volume-stokes",
+  "scriptFile": "f8_f33_f45_strand_volume_stokes_probe.py",
+  "scriptHash": "1af308a1ba69",
+  "scriptCommitSha": "4e876a08d2333e448e169875102d93886f6e3054",
+  "precisionMetadata": {
+    "compute_dps": 125,
+    "output_dps": 60,
+    "guard_digits": 65,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f8_f33_f45_strand_volume_stokes_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f8_f33_f45_strand_volume_stokes_probe.py"
+  },
+  "data": {
+    "policy_and_governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "q0_anchor": "proton",
+      "lean_companion": "QOU.StandardModel.F8F33F45StrandEqualityVolumeAndStokesBridge",
+      "open_f_table_items_analyzed": [
+        "F8",
+        "F33",
+        "F45"
+      ],
+      "honest_quarantine_status": {
+        "F8": "Algebraic S_5 transitivity -> w_W = w_V -> sin^2 theta_W = 3/8 and naive q-dim lowering proved unconditionally; dynamical UV S_5 mechanism remains quarantined.",
+        "F33": "Algebraic z^2-z+1=0 gluing, Vol(T(2,4))=0 < Vol(4_1)=2v_3 separation, and Gueritaud-Futer tau ceiling < 4 proved; physical connector-to-volume rule remains quarantined.",
+        "F45": "Borel-Ecalle Stokes group law, amphicheiral S^2=1 -> S=+/-1 dichotomy, positive screening -> S=+1, and CODATA sensitivity proved; continuum resurgence proof of S_inst=1 remains quarantined."
+      }
+    },
+    "sympy_stage_t2_certifications": {
+      "pillar1_f8_strand_equality_defects": 0,
+      "pillar2_f33_fig8_gluing_defects": 0,
+      "pillar3_f45_stokes_group_defects": 0,
+      "total_defects": 0
+    },
+    "pillar1_f8_uv_strand_weight_equality": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "wW_qdim_85dps": "1.014568736177507329800673111892462769922737986904502036345316932285096760122979300788",
+      "wV_qdim_85dps": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+      "dw_qdim_85dps": "0.009120302823946179924427122846531361978117612662435577963350719332785746007621230834206",
+      "dw_factored_85dps": "0.009120302823946179924427122846531361978117612662435577963350719332785746007621230834206",
+      "eps_qdim_relative_excess_85dps": "0.009070880734804495837768497617995456027366678770412626943603247218009475294013804412376",
+      "sin2_theta_W_S5_fixed_point_85dps": "0.375",
+      "sin2_theta_W_qdim_85dps": "0.3741515290258654080835853823870774376150537102462586812039266305501572495908687981418",
+      "delta_sin2_qdim_vs_3_over_8_85dps": "-0.0008484709741345919164146176129225623849462897537413187960733694498427504091312018582205",
+      "delta_sin2_qdim_rel_percent_15dps": "-0.226258926435891",
+      "linear_uv_slope_dsin2_deps_85dps": "-0.09375",
+      "max_eps_for_1e3_uv_shift_85dps": "0.01069518716577540106951871657754010695187165775401069518716577540106951871657754010695",
+      "uv_symmetry_breaking_scan": [
+        {
+          "label": "eps_neg_1pct",
+          "eps_wW_over_wV_minus_1_15dps": "-0.01",
+          "sin2_theta_W_UV_85dps": "0.3759398496240601503759398496240601503759398496240601503759398496240601503759398496241",
+          "delta_from_3_over_8_15dps": "0.00093984962406015"
+        },
+        {
+          "label": "eps_neg_0p1pct",
+          "eps_wW_over_wV_minus_1_15dps": "-0.001",
+          "sin2_theta_W_UV_85dps": "0.3750937734433608402100525131282820705176294073518379594898724681170292573143285821455",
+          "delta_from_3_over_8_15dps": "9.37734433608402e-5"
+        },
+        {
+          "label": "eps_zero_S5",
+          "eps_wW_over_wV_minus_1_15dps": "0.0",
+          "sin2_theta_W_UV_85dps": "0.375",
+          "delta_from_3_over_8_15dps": "0.0"
+        },
+        {
+          "label": "eps_pos_0p1pct",
+          "eps_wW_over_wV_minus_1_15dps": "0.001",
+          "sin2_theta_W_UV_85dps": "0.3749062734316420894776305923519120219945013746563359160209947513121719570107473131717",
+          "delta_from_3_over_8_15dps": "-9.37265683579105e-5"
+        },
+        {
+          "label": "eps_pos_1pct",
+          "eps_wW_over_wV_minus_1_15dps": "0.01",
+          "sin2_theta_W_UV_85dps": "0.3740648379052369077306733167082294264339152119700748129675810473815461346633416458853",
+          "delta_from_3_over_8_15dps": "-0.000935162094763092"
+        },
+        {
+          "label": "eps_pos_5pct",
+          "eps_wW_over_wV_minus_1_15dps": "0.05",
+          "sin2_theta_W_UV_85dps": "0.3703703703703703703703703703703703703703703703703703703703703703703703703703703703704",
+          "delta_from_3_over_8_15dps": "-0.00462962962962963"
+        }
+      ]
+    },
+    "pillar2_f33_hyperbolic_volume_and_torus_bridge": {
+      "tau_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "hbar_q_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "fig8_tetrahedron_z_re_85dps": "0.5",
+      "fig8_tetrahedron_z_im_85dps": "0.8660254037844386467637231707529361834714026269051903140279034897259665084544000185406",
+      "fig8_tetrahedron_z_mod_sq_85dps": "1.0",
+      "Vol_T_2_4_exact": "0",
+      "v3_regular_ideal_tetrahedron_85dps": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136",
+      "Vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "v8_regular_ideal_octahedron_4G_85dps": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+      "two_v8_gueritaud_futer_ceiling_85dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "gf_ceiling_ratio_v8_over_v3_85dps": "3.609924308522294908442346328532256558910196371408677492976972640242938984400544093073",
+      "r_mu_bare_Vol41_over_hbar_q2_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+      "r_tau_geom_gf_ceiling_85dps": "746.4180075979671389879351092645748142151241075418991249932400473597511687873496626381"
+    },
+    "pillar3_f45_unit_stokes_resurgence_readout": {
+      "A_pi2_over_6_85dps": "1.644934066848226436472415166646025189218949901206798437735558229370007470403200873834",
+      "E0_85dps": "0.000000216314836198637249085022983335909890958572426219119272276199782170845811721894663791",
+      "J_sqrt_hbar_over_tau_85dps": "0.9744730764837389558228105106717582289305275783559801177033134112254002405082451820335",
+      "E_hbar_85dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314283",
+      "E_hbar_qside_dedekind_85dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314283",
+      "E_hbar_sdual_rel_gap_15dps": "6.26580714973207e-125",
+      "w_meta_exp_tau_over_48_85dps": "1.002176129346671553793738394529653537091629931528906746530126833407474309088573580885",
+      "E_meta_85dps": "0.0000002112516967179419241333475471525484812007054944589313490184173049841706878775929639885",
+      "delta_log_E0_rejected_85dps": "0.0000001752926296502112966949996917334930185017370413341651719971096361307743536617181002114",
+      "r_mu_lin_S1_eta_85dps": "206.7682827853613945613800972082014049135093110268017735662375463838851552891794361117",
+      "r_mu_exact_denom_S1_eta_85dps": "206.7682827853705820375194828278346429365798286203253337450221299779750562245848263736",
+      "r_mu_lin_S1_metaplectic_85dps": "206.768282690514116955575515418347247533772886318920805402613569963454414877805355945",
+      "r_mu_rejected_logderiv_85dps": "206.768290125710232401053250955897204106452938332373085216768428744779422706079044881",
+      "denom_vs_linear_gap_85dps": "0.000000000009187476139385619633238023070517593523560178784583594089900935405390261921955696466219",
+      "denom_vs_linear_gap_ppb_15dps": "4.44336727034063e-5",
+      "linear_sensitivity_dR_dS_85dps": "-0.00004358531249572822948920170127102494889352422821251901615394771249286476963874263797961",
+      "linear_sensitivity_ppb_per_unit_S_15dps": "210.792983919562",
+      "delta_S_for_0p005pct_window_15dps": "237.199545593414",
+      "delta_S_for_1ppb_window_15dps": "0.00474399091186828",
+      "stokes_multiplier_sweep": [
+        {
+          "label": "S_neg1_antiscreen",
+          "S_inst": "-1",
+          "r_mu_over_me_85dps": "206.768369955986386017839075611603946963407098075258198604269854279310141018718713597",
+          "screening_shift_ppb_15dps": "210.792983919562"
+        },
+        {
+          "label": "S_0_bare",
+          "S_inst": "0",
+          "r_mu_over_me_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+          "screening_shift_ppb_15dps": "0.0"
+        },
+        {
+          "label": "S_pos_half",
+          "S_inst": "1/2",
+          "r_mu_over_me_85dps": "206.768304578017642425494841809052040425983757788915879825745623357741401721564255483",
+          "screening_shift_ppb_15dps": "-105.396491959781"
+        },
+        {
+          "label": "S_pos1_unit_eta",
+          "S_inst": "1",
+          "r_mu_over_me_85dps": "206.7682827853613945613800972082014049135093110268017735662375463838851552891794361117",
+          "screening_shift_ppb_15dps": "-210.792983919562"
+        },
+        {
+          "label": "S_pos_three_halves",
+          "S_inst": "3/2",
+          "r_mu_over_me_85dps": "206.7682609927051466972653526073507694010348642646876673067294694100289088567946167404",
+          "screening_shift_ppb_15dps": "-316.189475879343"
+        },
+        {
+          "label": "S_pos2_double",
+          "S_inst": "2",
+          "r_mu_over_me_85dps": "206.7682392000488988331506080065001338885604175025735610472213924361726624244097973691",
+          "screening_shift_ppb_15dps": "-421.585967839124"
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python-flint (flint.arb)",
+        "mpmath"
+      ],
+      "flint_dps": 135,
+      "flint_bits": 460,
+      "mpmath_work_dps": 125,
+      "output_dps": 85,
+      "certified_quantity_count": 68,
+      "max_rel_diff_15dps": "2.7702817352877e-113",
+      "max_rel_diff_quantity": "denom_lin_gap_ppb",
+      "max_arb_rad_15dps": "4.44125720891989e-126",
+      "max_arb_rad_quantity": "denom_lin_gap_ppb",
+      "zero_raw_json_floats": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: CODATA 2022 and PDG 2024 published lepton masses and electroweak mixing benchmarks enter strictly as post-derivation comparison targets; zero measured literals enter any algebraic proof, derivation, or pass/fail gate.",
+      "sources": {
+        "CODATA_2022": {
+          "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
+          "m_mu_over_m_e": "206.7682827",
+          "m_mu_over_m_e_unc": "0.0000046",
+          "m_tau_over_m_e": "3477.23",
+          "m_tau_over_m_e_unc": "0.23"
+        },
+        "PDG_2024": {
+          "citation": "S. Navas et al. (Particle Data Group), Review of Particle Physics, Phys. Rev. D 110, 030001 (2024)",
+          "m_tau_over_m_mu": "16.8170",
+          "m_tau_over_m_mu_unc": "0.0011",
+          "sin2_theta_W_MSbar_MZ": "0.23122",
+          "sin2_theta_W_MSbar_MZ_unc": "0.00004"
+        },
+        "literature_topology_and_resurgence": {
+          "thurston_1979": "W. P. Thurston, The Geometry and Topology of Three-Manifolds (Princeton, 1979)",
+          "cao_meyerhoff_2001": "C. Cao and G. R. Meyerhoff, Invent. Math. 146 (2001) 451-478",
+          "gueritaud_futer_2006": "F. Gueritaud and D. Futer, Geom. Topol. 10 (2006) 1239-1284",
+          "kashaev_1997": "R. M. Kashaev, Lett. Math. Phys. 39 (1997) 269-275",
+          "murakami_murakami_2001": "H. Murakami and J. Murakami, Acta Math. 186 (2001) 85-104",
+          "ecalle_1981": "J. Ecalle, Les Fonctions Resurgentes, Vols. I-III (Publ. Math. Orsay, 1981-1985)",
+          "aniceto_basar_schiappa_2019": "I. Aniceto, G. Basar, R. Schiappa, Phys. Rep. 809 (2019) 1-135",
+          "garoufalidis_gu_marino_2021": "S. Garoufalidis, J. Gu, M. Marino, Commun. Math. Phys. 386 (2021) 469-493",
+          "georgi_glashow_1974": "H. Georgi and S. L. Glashow, Phys. Rev. Lett. 32 (1974) 438-441"
+        }
+      },
+      "diagnostic_f33_bare_muon_gap_ppb_15dps": "211.205864458677",
+      "diagnostic_f33_codata_1sigma_ppb_15dps": "22.2471258160718",
+      "diagnostic_f33_gf_tau_shortfall_factor_15dps": "4.65854642998982",
+      "diagnostic_f45_S_inst_inferred_from_CODATA_eta_15dps": "1.00195848990574",
+      "diagnostic_f45_S_inst_inferred_from_CODATA_eta_unc_15dps": "0.105540140395938",
+      "diagnostic_f45_S_inst_inferred_from_CODATA_meta_15dps": "0.99978283314224",
+      "diagnostic_f45_S_inst_inferred_from_CODATA_meta_unc_15dps": "0.10531097010337",
+      "diagnostic_f45_stokes_sweep_vs_CODATA2022": [
+        {
+          "label": "S_neg1_antiscreen",
+          "S_inst_15dps": "-1.0",
+          "residual_vs_CODATA2022_ppb_15dps": "421.998892898953",
+          "pull_sigma_15dps": "18.9686926926126"
+        },
+        {
+          "label": "S_0_bare",
+          "S_inst_15dps": "0.0",
+          "residual_vs_CODATA2022_ppb_15dps": "211.205864458677",
+          "pull_sigma_15dps": "9.49362475875861"
+        },
+        {
+          "label": "S_pos_half",
+          "S_inst_15dps": "0.5",
+          "residual_vs_CODATA2022_ppb_15dps": "105.809350238539",
+          "pull_sigma_15dps": "4.75609079183163"
+        },
+        {
+          "label": "S_pos1_unit_eta",
+          "S_inst_15dps": "1.0",
+          "residual_vs_CODATA2022_ppb_15dps": "0.412836018400515",
+          "pull_sigma_15dps": "0.0185568249046478"
+        },
+        {
+          "label": "S_pos_three_halves",
+          "S_inst_15dps": "1.5",
+          "residual_vs_CODATA2022_ppb_15dps": "-104.983678201738",
+          "pull_sigma_15dps": "-4.71897714202233"
+        },
+        {
+          "label": "S_pos2_double",
+          "S_inst_15dps": "2.0",
+          "residual_vs_CODATA2022_ppb_15dps": "-210.380192421876",
+          "pull_sigma_15dps": "-9.45651110894932"
+        },
+        {
+          "label": "S_pos1_unit_metaplectic_half_weight",
+          "S_inst_15dps": "1",
+          "residual_vs_CODATA2022_ppb_15dps": "-0.0458768768621421",
+          "pull_sigma_15dps": "-0.00206214848791837"
+        },
+        {
+          "label": "S_pos1_exact_denom_1_over_1_plus_Eh",
+          "S_inst_15dps": "1",
+          "residual_vs_CODATA2022_ppb_15dps": "0.412880452082603",
+          "pull_sigma_15dps": "0.0185588221820695"
+        },
+        {
+          "label": "rejected_continuous_log_derivative",
+          "S_inst_15dps": "1",
+          "residual_vs_CODATA2022_ppb_15dps": "35.9131977856343",
+          "pull_sigma_15dps": "1.61428483313066"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Proton-anchored fundamental scale q_0 (zero fitted parameters, selected = none); all F8, F33, and F45 derived quantities evaluated strictly at proton-anchored q_0."
+}

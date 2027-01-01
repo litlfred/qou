@@ -243,7 +243,13 @@ def main() -> int:
                      computed=1.0 if off_ray else 0.0, expected=1.0, tolerance=0.5,
                      source="nearest deformed s-plane Borel pole stays off the +real Laplace ray "
                             "(>0.1*pi) => single-valued Borel sum, #3692 conclusion survives deformation")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates deformed-kappa3 Borel-Pade rungs at "
+            "t = log(q_at(40)) and proton-meridian tall-ladder rungs"
+        ),
+    })
     print("\n  RESULT: meridian-corrected Im 𝔙_b + deformed Borel singularity off the")
     print("          imaginary ray ⇒ #3692's representational conclusion survives the deformation.")
     return 0 if (stable and off_ray) else 1

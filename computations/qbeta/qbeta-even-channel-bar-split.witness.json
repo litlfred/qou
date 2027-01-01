@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T06:50:59.894388+00:00",
-  "commitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "computedAt": "2026-12-31T22:53:21.060648+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "bar_involution_sanity",
@@ -12,11 +12,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 64,
+  "durationMs": 21,
   "computation": "qbeta-even-channel-bar-split",
   "scriptFile": "qbeta_even_channel_bar_split_probe.py",
-  "scriptHash": "7927f5ee2ca4",
-  "scriptCommitSha": "2c1159f513e768a5f98e21d36ac31d503b71db3c",
+  "scriptHash": "3fcbc63815c7",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -24,12 +24,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -65,5 +68,8 @@
     "two_variable_form_holds_to_ORD": true,
     "verdict": "TWO-VARIABLE FORM HOLDS (to s^11, exact): log R = E(u~) + h*D(u~), with u~ = q*u the bar-even variable (u itself has bar-weight 2) and h = q - 1/q the companion bar-odd variable — the even channel IS a u-series after exact removal of the h-odd component; the honest bar-even ladder data are the e_k (E) with the d_k (D) as the odd-companion series. Scope (a): established to truncation order, on the net route.",
     "scope": "(a) — truncation order ORD, net route; no wiring"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates even-channel bar-split net sign at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

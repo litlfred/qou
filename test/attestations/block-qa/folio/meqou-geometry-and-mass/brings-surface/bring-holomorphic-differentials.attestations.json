@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/bring-holomorphic-differentials",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/bring-holomorphic-differentials"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "86c31d8b025d",
+          "ts": "a143d808f322",
+          "lean": "427679a55d4b",
+          "lean_statement": "7e5b53dcff53"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "b531e4add3cc2799e70a75cb2f19e2c110956401",
+        "evidence": "Read against RiemannSurfaceField.bring_forms_representation: L is the map a -> omega_a, Surjective L and finrank = 4 give the surjection onto a space of dimension 4; (i) is 'L a = 0 iff a i = a j', (ii) is '(L a).1 x = 0 iff sum a i * F x x i = 0', (iii) is 'pullback (Phi pi) (L a) = sign pi * L (a o pi)', with Phi moving place i to place pi i. The narrative proof (residue, non-vanishing, independence of the lift, kernel by the points of fifth roots of unity, action) follows the Lean files ResidueOfLift, ExistsResidue, FormMem, PowerSums and PullbackForm. The example with the transposition is read off from (i) and (iii)."
+      }
+    ]
+  }
+}

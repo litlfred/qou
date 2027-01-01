@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-23T10:06:37.929334+00:00",
-  "commitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
+  "computedAt": "2027-01-01T17:24:51.738357+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "eta_bar_odd_in_window",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 46004,
+  "durationMs": 14082,
   "computation": "qbeta-zeta4-eta-descent",
   "scriptFile": "qbeta_zeta4_eta_descent_probe.py",
-  "scriptHash": "3768d7c32fc5",
-  "scriptCommitSha": "5fffd999ec08dfd61ee0771a977454746d235d75",
+  "scriptHash": "f2d9173b9c50",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -30,12 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -90,5 +93,8 @@
     },
     "verdict": "ETA-DESCENT CONFIRMED AS A THEOREM (invariant theory: the bar-even subring of Q(sqrt3)[[s]] is k[[w]] on any bar-even valuation-2 uniformizer; cube-root uniqueness gives eta bar-odd) — the passing checks (bar-odd to s^15, E in [[eta^2]] to s^16, eta^2 in [[u~]]) validate the code, not a hypothesis: the single-fibre descent as posed carries no falsifiable content. The informative output is the exact rung arithmetic: |g_{k+1}/g_k| GROWS toward ~20 (exact), so F(eta) has finite radius of convergence ~1/20.5 in t = eta^2 (|eta| ~ 0.221) — the cosh/sinh (zeta4-partner V0) entire family is falsified scope (a), and the nearest-singularity location is the sharpened constraint replacing the refuted h-forms. Scope (a): truncation order, net route.",
     "scope": "(a); no wiring"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates zeta4-residue eta-descent at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

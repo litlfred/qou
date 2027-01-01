@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-knot-operator-bring-action",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-operator-bring-action",
+  "kind": "remark",
+  "title": "Knot-operator actions on the Bring surface and $\\mathrm{SO}(3)$ structure",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-hecke-quandle",
+    "papers/meqou-standard-model/blocks/prop-markov-trace-ratio-exact"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-brings-surface",
+  "cites": [
+    "references/jones1987",
+    "references/reshetikhin1991"
+  ],
+  "tags": [
+    "bring-surface",
+    "knot-operator",
+    "so3",
+    "gram-matrix",
+    "color-tube",
+    "mass-tower"
+  ],
+  "text": "knot-operator-bring-action.md",
+  "provenance": "authored"
+}

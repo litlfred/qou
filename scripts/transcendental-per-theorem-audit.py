@@ -84,6 +84,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "folio/quantum-observable-universe/lean"
 TRANS = LEAN / "QOU/Transcendental"
+# Analytic definitions of modules that moved to the MathlibContrib package of litlfred/mathlib4
+# (epic qou-tcvs): {module path in qou: [full names]}. The module left here is an import shim, so
+# the scan cannot see its definitions; without this list a statement about one reads as algebraic.
+MOVED_DEFS = ROOT / "scripts/data/mathlib-contrib-analytic-defs.json"
 BASELINE = ROOT / "docs/audits/transcendental-per-theorem-baseline.json"
 
 DEBT = {
@@ -281,6 +285,11 @@ def split_statement(body: str) -> tuple[str, str]:
     return body, ""
 
 
+@lru_cache(maxsize=None)
+def moved_defs() -> dict[str, list[str]]:
+    return json.loads(MOVED_DEFS.read_text(encoding="utf-8")) if MOVED_DEFS.exists() else {}
+
+
 def _defrx(names: set[str]) -> re.Pattern | None:
     return re.compile(r"(?<![\w.])(?:\w+\.)*(" + "|".join(map(re.escape, sorted(names, key=len, reverse=True)))
                       + r")(?![\w'])") if names else None
@@ -296,7 +305,7 @@ def analytic_def_names() -> set[str]:
     closed transitively (Lob := Cl₂ …, BlochWigner_lob uses Lob). A statement that names
     one is analytic through the definition."""
     files = sorted(TRANS.rglob("*.lean"))
-    names: set[str] = set()
+    names = {n for full in moved_defs().values() for n in (f.split(".")[-1] for f in full) if _nameable(n)}
     while True:
         defrx, grown = _defrx(names), set(names)
         for p in files:
@@ -352,6 +361,10 @@ def analytic_short_defs(defrx: re.Pattern | None) -> dict[str, set[str]]:
             n = d["name"].split(".")[-1]
             if d["side"] == "def-analytic" and 2 <= len(n) < 4 and not _nameable(n):
                 short.setdefault(rel, set()).add(n)
+    for rel, full in moved_defs().items():
+        for n in (f.split(".")[-1] for f in full):
+            if 2 <= len(n) < 4 and not _nameable(n):
+                short.setdefault(rel, set()).add(n)
     return short
 
 
@@ -365,7 +378,7 @@ NAMESPACE = re.compile(r"^namespace\s+(\S+)", re.M)
 def analytic_full_names(defrx: re.Pattern | None) -> set[str]:
     """Full names of the analytic definitions, of any length, for `notation "x" => Full.name`:
     a statement written with such a notation names the definition."""
-    out: set[str] = set()
+    out: set[str] = {f for full in moved_defs().values() for f in full}
     for p in sorted(TRANS.rglob("*.lean")):
         ns = NAMESPACE.search(p.read_text(encoding="utf-8", errors="replace"))
         for d in scan_module(p, defrx)["decls"]:

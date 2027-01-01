@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-weak-triplet-quadratic-extension",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-triplet-quadratic-extension",
+  "kind": "proposition",
+  "title": "The weak triplet on the quadratic extension by $q$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex"
+  ],
+  "tags": [
+    "electroweak",
+    "w-boson",
+    "hypercharge",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QuadraticExtensionTriplet.weak_triplet_quadratic_extension",
+  "text": "weak-triplet-quadratic-extension.md",
+  "provenance": "authored"
+}

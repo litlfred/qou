@@ -32,8 +32,13 @@ Audit: docs/audits/2026-07-11-eigenfunction-weight-kernel-link-and-wn-derive-or-
 """
 from __future__ import annotations
 import sys
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -162,7 +167,7 @@ def main() -> int:
             "n2": fmt(v2), "n3": fmt(v3), "n4": fmt(v4),
             "ratio_3_2": fmt(r32), "ratio_4_3": fmt(r43), "matches_target": ok,
         }
-        print(f"{name:<32} {float(r32):>10.3f} {float(r43):>10.3f}  {v}")
+        print(f"{name:<32} {_d(r32):>10.3f} {_d(r43):>10.3f}  {v}")
     n_match = sum(1 for row in rows.values() if row["matches_target"])
 
     print("\nVERDICT: REFUTED (scope-a). The canonical y_λ normalize tr_M into a trace")
@@ -196,7 +201,10 @@ def main() -> int:
                     "data), so a single matching reweighting turns this red — which is "
                     "what a scope-a refutation has to risk. Was computed=\"1\"/expected=\"1\", "
                     "which passed at the value that refutes the claim (qou-26f2)."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "proton",
+            "q0AnchorReason": "evaluates Frobenius-dual na-Stokes reweightings at canonical proton anchor q_parameter.Q_MP",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

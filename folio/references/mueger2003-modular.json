@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mueger2003-modular",
+  "type": "article-journal",
+  "title": "On the structure of modular categories",
+  "author": [
+    {
+      "family": "Müger",
+      "given": "Michael"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2003
+      ]
+    ]
+  },
+  "container-title": "Proceedings of the London Mathematical Society",
+  "volume": "87",
+  "issue": "2",
+  "page": "291-308",
+  "DOI": "10.1112/S0024611503014187",
+  "URL": "https://arxiv.org/abs/math/0201017",
+  "note": "arXiv:math/0201017. Centralizers in braided categories. Citation only; no text held."
+}

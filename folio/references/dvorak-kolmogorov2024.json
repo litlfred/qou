@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "dvorak-kolmogorov2024",
-  "type": "article",
+  "type": "article-journal",
   "title": "Duality theory in linear optimization and its extensions — formally verified",
   "author": [
     {
@@ -20,6 +20,10 @@
       ]
     ]
   },
-  "URL": "https://arxiv.org/abs/2409.08119",
-  "note": "arXiv:2409.08119; Lean 4 formalization"
+  "URL": "https://doi.org/10.46298/afm.14253",
+  "note": "arXiv:2409.08119; Lean 4 formalization",
+  "container-title": "Annals of Formalized Mathematics",
+  "volume": "2",
+  "number": "14253",
+  "DOI": "10.46298/afm.14253"
 }

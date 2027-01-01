@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-normaliser-at-the-two-roots",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:normaliser-at-the-two-roots",
+  "kind": "proposition",
+  "title": "The powers $q^{-3}$ and $q^3$ are one normaliser at the two roots",
+  "uses": [
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
+    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+    "papers/meqou-empirics/blocks/prop-normaliser-power-from-mass-relations",
+    "papers/meqou-standard-model/blocks/prop-three-scalings-of-the-singlet"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-normaliser-at-the-two-roots"
+  ],
+  "tags": [
+    "calibration",
+    "proton-mass",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2NormaliserRoot.normaliser_root",
+  "text": "normaliser-at-the-two-roots.md",
+  "provenance": "authored"
+}

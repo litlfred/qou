@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/MathlibExt/LieCohomology/UnitaryFormCount/HasCount.lean",
+  "verdicts": {
+    "finrank_eq_one": {
+      "hash": "6f7a22eaec76",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `finrank_eq_one` (Mathlib/LinearAlgebra/Dimension/Finite.lean:517); the statements differ: local `theorem finrank_eq_one [Nontrivial R] (ht : ∀ s : S, star s = s) : Module.finrank R S = 1`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

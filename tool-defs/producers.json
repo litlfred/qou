@@ -5,7 +5,7 @@
       "script": "computations/_li_2_q_util.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/isospin-from-canonical-bowtie.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/isospin-from-canonical-bowtie.ts"
       ],
       "scriptExists": true
     },
@@ -15,7 +15,7 @@
         "computations/a_operator/A-operator-extract-h9-pn.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/wenzl-A-operator.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/wenzl-A-operator.ts"
       ],
       "scriptExists": true
     },
@@ -25,7 +25,7 @@
         "computations/active-set-lr-scaling-profile.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/active-set-trace-concentration.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/active-set-trace-concentration.ts"
       ],
       "scriptExists": true
     },
@@ -35,7 +35,7 @@
         "computations/a-K-via-lp-dual.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts"
       ],
       "scriptExists": true
     },
@@ -45,7 +45,7 @@
         "computations/all-nuclides-sdp-admissibility-mp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/demand-stability.ts"
+        "folio/meqou-standard-model/nuclear-interactions/demand-stability.ts"
       ],
       "scriptExists": true
     },
@@ -55,7 +55,7 @@
         "computations/alpha-em-4pi-fixed-point-solve.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/sm-params-gauge-couplings.ts"
+        "folio/meqou-annexes/appendix-standard-model/sm-params-gauge-couplings.ts"
       ],
       "scriptExists": true
     },
@@ -65,7 +65,7 @@
         "computations/alpha-em-form-ladder.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.ts"
       ],
       "scriptExists": true
     },
@@ -75,7 +75,7 @@
         "computations/alpha-em-no-pi-correction-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.ts"
       ],
       "scriptExists": true
     },
@@ -85,7 +85,7 @@
         "computations/alpha-em-schwinger-ladder.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/fine-structure-observation.ts"
+        "folio/meqou-empirics/observations/fine-structure-observation.ts"
       ],
       "scriptExists": true
     },
@@ -95,7 +95,7 @@
         "computations/alpha/alpha-em-q-difference-fourier.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/alpha-em-habiro-bar-involution.ts"
+        "folio/meqou-foundations/braids-and-knots/alpha-em-habiro-bar-involution.ts"
       ],
       "scriptExists": true
     },
@@ -105,7 +105,7 @@
         "computations/alpha/alpha-em-seifert-kappa-pairing.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.ts"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.ts"
       ],
       "scriptExists": true
     },
@@ -115,7 +115,7 @@
         "computations/alpha/alpha-em-shift-multiplicative-chain.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain.ts"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-shift-multiplicative-chain.ts"
       ],
       "scriptExists": true
     },
@@ -125,8 +125,8 @@
         "computations/alpha/alpha-shift-torus.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-shift-torus-knot.ts",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/alpha-shift-torus-knot.ts",
+        "folio/meqou-empirics/predicted-spectra/alpha-em-shift-multiplicative-chain.ts"
       ],
       "scriptExists": true
     },
@@ -134,7 +134,7 @@
       "script": "computations/asep_hecke_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/exclusion-forces-convention-d.ts"
+        "folio/meqou-foundations/braids-and-knots/exclusion-forces-convention-d.ts"
       ],
       "scriptExists": true
     },
@@ -144,7 +144,7 @@
         "computations/atom-mass-full-hecke.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/atom-mass-full-hecke.ts"
+        "folio/meqou-empirics/observations/atom-mass-full-hecke.ts"
       ],
       "scriptExists": true
     },
@@ -154,7 +154,7 @@
         "computations/atomic-chirality-residue.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-categorical.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/confinement-categorical.ts"
       ],
       "scriptExists": true
     },
@@ -165,8 +165,8 @@
         "computations/atomic-tr-m-mpfr-50dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/markov-trace-frobenius-selection-witness-table.ts",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-standard-model/mass-theory/markov-trace-frobenius-selection-witness-table.ts",
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -176,7 +176,7 @@
         "computations/audits/brundan-kleshchev-audit.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/bar-involution-plancherel.ts"
+        "folio/meqou-standard-model/nuclear-interactions/bar-involution-plancherel.ts"
       ],
       "scriptExists": true
     },
@@ -186,7 +186,7 @@
         "computations/audits/dimq-regularisation-schemes.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/euler-characteristic-of-the-regular-representation.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/euler-characteristic-of-the-regular-representation.ts"
       ],
       "scriptExists": true
     },
@@ -194,7 +194,7 @@
       "script": "computations/audits/genus_completeness_rank_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/torus-evaluation-block-rank.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/torus-evaluation-block-rank.ts"
       ],
       "scriptExists": true
     },
@@ -204,7 +204,7 @@
         "computations/b-over-a.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/wigner-np-pairing.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/wigner-np-pairing.ts"
       ],
       "scriptExists": true
     },
@@ -214,7 +214,7 @@
         "computations/basis-knot-tables.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/hecke-operations.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/hecke-operations.ts"
       ],
       "scriptExists": true
     },
@@ -224,7 +224,7 @@
         "computations/benzene-assembly-spine.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/benzene-assembly-spine.ts"
+        "folio/meqou-standard-model/molecular-construction/benzene-assembly-spine.ts"
       ],
       "scriptExists": true
     },
@@ -234,7 +234,7 @@
         "computations/binding-block-multiplicative.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/block-multiplicativity-v-free.ts"
+        "folio/meqou-standard-model/mass-theory/block-multiplicativity-v-free.ts"
       ],
       "scriptExists": true
     },
@@ -244,7 +244,7 @@
         "computations/binding-depth-stratified-knot-weighted.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/depth-stratified-frobenius-reciprocity.ts"
       ],
       "scriptExists": true
     },
@@ -254,7 +254,7 @@
         "computations/binding-k-solver.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -264,7 +264,7 @@
         "computations/borromean-markov-trace-h-expansion-50dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/borromean-markov-trace-closed-form.ts"
       ],
       "scriptExists": true
     },
@@ -274,7 +274,7 @@
         "computations/borromean-axial-coupling.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity.ts"
+        "folio/meqou-standard-model/nuclear-interactions/confinement-frobenius-reciprocity.ts"
       ],
       "scriptExists": true
     },
@@ -284,7 +284,7 @@
         "computations/branch-phase-fit-to-mass-tower.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/branch-phase-mass-tower-witness.ts"
+        "folio/meqou-standard-model/nuclear-interactions/branch-phase-mass-tower-witness.ts"
       ],
       "scriptExists": true
     },
@@ -294,7 +294,7 @@
         "computations/bring-trefoil-cinquefoil-channel.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/bring-trefoil-cinquefoil-channel.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/bring-trefoil-cinquefoil-channel.ts"
       ],
       "scriptExists": true
     },
@@ -304,7 +304,7 @@
         "computations/bring-trilog-zeta5-depth-3.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/bring-trilog-depth-3-witness.ts"
+        "folio/meqou-standard-model/mass-theory/bring-trilog-depth-3-witness.ts"
       ],
       "scriptExists": true
     },
@@ -314,7 +314,7 @@
         "computations/cal-3-q-beta.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.ts"
       ],
       "scriptExists": true
     },
@@ -324,8 +324,8 @@
         "computations/proton-mass-codata-50dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/full-pole-structure-mass-trace.ts",
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -335,8 +335,8 @@
         "computations/c-k-beta-decay-bound.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/archimedean-remainder-exponential-decay.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-chain-convergence-mechanisms.ts",
+        "folio/meqou-standard-model/nuclear-interactions/archimedean-remainder-exponential-decay.ts"
       ],
       "scriptExists": true
     },
@@ -346,7 +346,7 @@
         "computations/canonical-isospin-pyhecke.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov.ts"
       ],
       "scriptExists": true
     },
@@ -474,7 +474,7 @@
         "computations/canonical-isotope-witness-Z99.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts"
       ],
       "scriptExists": true
     },
@@ -484,8 +484,8 @@
         "computations/canonical-mass-table-extended.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/atomic-mass-gb-nf.ts",
-        "folio/quantum-observable-universe/mass-theory/hecke-mass-trace.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/atomic-mass-gb-nf.ts",
+        "folio/meqou-standard-model/mass-theory/hecke-mass-trace.ts"
       ],
       "scriptExists": true
     },
@@ -495,7 +495,7 @@
         "computations/casimir-d6-qcorrection-structure.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/casimir-first-q-correction.ts"
+        "folio/meqou-annexes/appendix-surreals/casimir-first-q-correction.ts"
       ],
       "scriptExists": true
     },
@@ -505,7 +505,7 @@
         "computations/catalan-binding.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/binding-scale-catalan.ts"
+        "folio/meqou-standard-model/mass-theory/binding-scale-catalan.ts"
       ],
       "scriptExists": true
     },
@@ -515,7 +515,7 @@
         "computations/ch-bond-writhe-lp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/molecular-braid.ts"
+        "folio/meqou-standard-model/molecular-construction/molecular-braid.ts"
       ],
       "scriptExists": true
     },
@@ -525,7 +525,7 @@
         "computations/charm-mass-tower.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/complex-mass-constituent-functional.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/complex-mass-constituent-functional.ts"
       ],
       "scriptExists": true
     },
@@ -535,8 +535,8 @@
         "computations/chemistry/organic-toolbox-95dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.ts",
-        "folio/quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox.ts"
+        "folio/meqou-empirics/observations/organic-gb-confinement-toolbox-comparison.ts",
+        "folio/meqou-standard-model/organic-chemistry/organic-gb-confinement-toolbox.ts"
       ],
       "scriptExists": true
     },
@@ -546,7 +546,7 @@
         "computations/chemistry/row2-coulson-bent.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.ts"
+        "folio/meqou-standard-model/particles-defined/row2-coulson-bent-and-bcs-alpha-preformation.ts"
       ],
       "scriptExists": true
     },
@@ -554,7 +554,7 @@
       "script": "computations/chi_convention_audit.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights-proof.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/six-term-per-derivation-weights-proof.ts"
       ],
       "scriptExists": true
     },
@@ -564,7 +564,7 @@
         "computations/chi-sym-alt-closed-form.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/chi-sym-alt-closed-form.ts"
+        "folio/meqou-foundations/braids-and-knots/chi-sym-alt-closed-form.ts"
       ],
       "scriptExists": true
     },
@@ -574,7 +574,7 @@
         "computations/chirality-avg-content.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/chirality-writhe-ribbon-derivation.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/chirality-writhe-ribbon-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -595,7 +595,7 @@
         "computations/cl3-zeta5-orbit-sum.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/cl3-zeta5-orbit-sum-identity.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/cl3-zeta5-orbit-sum-identity.ts"
       ],
       "scriptExists": true
     },
@@ -605,7 +605,7 @@
         "computations/cl3-zeta5-pslq-search.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/cl3-zeta5-pslq-independence.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/cl3-zeta5-pslq-independence.ts"
       ],
       "scriptExists": true
     },
@@ -615,11 +615,11 @@
         "computations/co-bond-order-active-set.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/co-lp-dual-binding.ts",
-        "folio/quantum-observable-universe/molecular-construction/co-lp-dual-orthogonal-channels.ts",
-        "folio/quantum-observable-universe/molecular-construction/co-triple-bond-energy.ts",
-        "folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts",
-        "folio/quantum-observable-universe/molecular-construction/co2-vsepr-and-per-bond-energy.ts"
+        "folio/meqou-standard-model/molecular-construction/co-lp-dual-binding.ts",
+        "folio/meqou-standard-model/molecular-construction/co-lp-dual-orthogonal-channels.ts",
+        "folio/meqou-standard-model/molecular-construction/co-triple-bond-energy.ts",
+        "folio/meqou-standard-model/molecular-construction/co2-lp-dual-binding.ts",
+        "folio/meqou-standard-model/molecular-construction/co2-vsepr-and-per-bond-energy.ts"
       ],
       "scriptExists": true
     },
@@ -629,21 +629,21 @@
         "computations/codata-masses.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron-properties.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton-properties.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/hadron-proton-example.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/delta-skein-substrate-identity.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/partition-sum-proton-residual.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights-proof.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights.ts",
-        "folio/quantum-observable-universe/mass-theory/mass-ordering-corrected.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table.ts",
-        "folio/quantum-observable-universe/particles-defined/categorical-neutron.ts",
-        "folio/quantum-observable-universe/particles-defined/categorical-proton.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/knot-periodic-table.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/categorical-neutron-properties.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/categorical-proton-properties.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/hadron-proton-example.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-skein-substrate-identity.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/mass-from-generators.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/partition-sum-proton-residual.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/six-term-per-derivation-weights-proof.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/six-term-per-derivation-weights.ts",
+        "folio/meqou-standard-model/mass-theory/mass-ordering-corrected.ts",
+        "folio/meqou-standard-model/nuclear-interactions/neutron-qvalue-symbolic.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table.ts",
+        "folio/meqou-standard-model/particles-defined/categorical-neutron.ts",
+        "folio/meqou-standard-model/particles-defined/categorical-proton.ts"
       ],
       "scriptExists": true
     },
@@ -653,7 +653,7 @@
         "computations/confined-knot-binding.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts"
+        "folio/meqou-standard-model/mass-theory/confined-knot-binding.ts"
       ],
       "scriptExists": true
     },
@@ -663,10 +663,10 @@
         "computations/confinement-operator-selection.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection-table1-data.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/confinement-operator-selection.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/lp-dual-stability.ts"
+        "folio/meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.ts",
+        "folio/meqou-standard-model/nuclear-interactions/confinement-operator-selection-table1-data.ts",
+        "folio/meqou-standard-model/nuclear-interactions/confinement-operator-selection.ts",
+        "folio/meqou-standard-model/nuclear-interactions/lp-dual-stability.ts"
       ],
       "scriptExists": true
     },
@@ -676,8 +676,8 @@
         "computations/cosmology/jwst-lrd-q-throat.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/gravity-spacetime/gabriels-horn-differential-redshift.ts",
-        "folio/quantum-observable-universe/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts"
+        "folio/meqou-standard-model/gravity-spacetime/gabriels-horn-differential-redshift.ts",
+        "folio/meqou-empirics/predicted-spectra/gabriels-horn-differential-redshift-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -687,7 +687,7 @@
         "computations/crystal-pole-order.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/crystal-r-matrix-sub-lemma.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/crystal-r-matrix-sub-lemma.ts"
       ],
       "scriptExists": true
     },
@@ -697,7 +697,7 @@
         "computations/cyclotomic-boundary-q1-expansion.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.ts"
       ],
       "scriptExists": true
     },
@@ -705,7 +705,7 @@
       "script": "computations/cyclotomic_boundary_q1_proof_checks.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/habiro-tail-cyclotomic-iff-n-le-5.ts"
       ],
       "scriptExists": true
     },
@@ -715,7 +715,7 @@
         "computations/cyclotomic-depth3-dimension-pslq.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-depth3-dimension-synthesis.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-depth3-dimension-synthesis.ts"
       ],
       "scriptExists": true
     },
@@ -725,8 +725,8 @@
         "computations/cyclotomic-trilog-imaginary.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-cl3-orbit-sum-general.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-trilog-imaginary-closed-form.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-cl3-orbit-sum-general.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-trilog-imaginary-closed-form.ts"
       ],
       "scriptExists": true
     },
@@ -736,9 +736,9 @@
         "computations/d-from-scratch.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/atom-word-mass-derivation.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/joint-tower-sdp-confinement.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/atom-word-mass-derivation.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/joint-tower-sdp-confinement.ts",
+        "folio/meqou-standard-model/mass-habiro-plancherel/full-pole-structure-mass-trace.ts"
       ],
       "scriptExists": true
     },
@@ -748,7 +748,7 @@
         "computations/delta-lambda-fr-identity-phase5c.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/interface-knot-markov-z.ts"
+        "folio/meqou-standard-model/mass-theory/interface-knot-markov-z.ts"
       ],
       "scriptExists": true
     },
@@ -758,7 +758,7 @@
         "computations/delta-lambda-witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/delta-lambda-value-vs-magnitude.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-lambda-value-vs-magnitude.ts"
       ],
       "scriptExists": true
     },
@@ -768,7 +768,7 @@
         "computations/delta-lambda-z-coefficient-and-slope.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/mirror-baseline-cancellation.ts"
+        "folio/meqou-standard-model/nuclear-interactions/mirror-baseline-cancellation.ts"
       ],
       "scriptExists": true
     },
@@ -778,7 +778,7 @@
         "computations/delta-q-decoration.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/delta-q-decoration.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/delta-q-decoration.ts"
       ],
       "scriptExists": true
     },
@@ -788,7 +788,7 @@
         "computations/delta-q-h-bracket-identity.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-basis-knot-delta-q.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/alpha-basis-knot-delta-q.ts"
       ],
       "scriptExists": true
     },
@@ -798,7 +798,7 @@
         "computations/deltalambda/inter-cluster-bond-term.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/alpha-cluster-model-g-closure.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/alpha-cluster-model-g-closure.ts"
       ],
       "scriptExists": true
     },
@@ -808,7 +808,7 @@
         "computations/demazure-markov-trace.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/demazure-fiber-markov-trace.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/demazure-fiber-markov-trace.ts"
       ],
       "scriptExists": true
     },
@@ -818,8 +818,8 @@
         "computations/m-baryon-volume-form.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-baryon-mass-formula.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/delta-skein-substrate-identity.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/borromean-baryon-mass-formula.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-skein-substrate-identity.ts"
       ],
       "scriptExists": true
     },
@@ -829,7 +829,7 @@
         "computations/deuteron-from-scratch-ledger.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts"
+        "folio/meqou-empirics/observations/mu-p-residual-two-readings.ts"
       ],
       "scriptExists": true
     },
@@ -839,7 +839,7 @@
         "computations/eightfold_way/bring-flavour-cartan-folded-yukawa.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/flavor-charge-assignments.ts"
+        "folio/meqou-standard-model/eightfold-way/flavor-charge-assignments.ts"
       ],
       "scriptExists": true
     },
@@ -849,7 +849,7 @@
         "computations/eightfold_way/bring-ngen3-pmns-overlap.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock-proof.ts"
+        "folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock-proof.ts"
       ],
       "scriptExists": true
     },
@@ -859,9 +859,9 @@
         "computations/eightfold_way/cottingham-type-b-np-split.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/cottingham-np-split.ts",
-        "folio/quantum-observable-universe/observations/cottingham-np-split-comparison.ts",
-        "folio/quantum-observable-universe/observations/cottingham-np-split-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/cottingham-np-split.ts",
+        "folio/meqou-empirics/observations/cottingham-np-split-comparison.ts",
+        "folio/meqou-empirics/observations/cottingham-np-split-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -871,8 +871,8 @@
         "computations/eightfold_way/cottingham-inelastic-polarizability.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.ts",
-        "folio/quantum-observable-universe/observations/cottingham-inelastic-breit-darwin-comparison.ts"
+        "folio/meqou-standard-model/eightfold-way/cottingham-inelastic-breit-darwin.ts",
+        "folio/meqou-empirics/observations/cottingham-inelastic-breit-darwin-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -882,7 +882,7 @@
         "computations/eightfold_way/eightfold-baryon-triality-n6-cocasimir.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/borromean-decuplet-derivation.ts"
+        "folio/meqou-standard-model/eightfold-way/borromean-decuplet-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -892,7 +892,7 @@
         "computations/eightfold_way/eightfold-bring-klein-yjunction-l6a4.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/schur-weyl-eightfold.ts"
+        "folio/meqou-standard-model/eightfold-way/schur-weyl-eightfold.ts"
       ],
       "scriptExists": true
     },
@@ -902,7 +902,7 @@
         "computations/eightfold_way/eightfold-casimir-gmo-second-order.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/decuplet-equal-spacing.ts"
+        "folio/meqou-standard-model/eightfold-way/decuplet-equal-spacing.ts"
       ],
       "scriptExists": true
     },
@@ -912,7 +912,7 @@
         "computations/eightfold_way/eightfold-charge-radius-shape-rprocess.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/nucleon-q-tensor-element.ts"
+        "folio/meqou-standard-model/eightfold-way/nucleon-q-tensor-element.ts"
       ],
       "scriptExists": true
     },
@@ -922,7 +922,7 @@
         "computations/eightfold_way/eightfold-colorcharm-boyle-excdiv-qdilog.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/quantum-dilogarithm-stratified.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/quantum-dilogarithm-stratified.ts"
       ],
       "scriptExists": true
     },
@@ -932,7 +932,7 @@
         "computations/eightfold_way/eightfold-colourweight-threegen-su3fibre.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/color-su3-from-g2.ts"
+        "folio/meqou-standard-model/eightfold-way/color-su3-from-g2.ts"
       ],
       "scriptExists": true
     },
@@ -942,7 +942,7 @@
         "computations/eightfold_way/eightfold-coulomb-asym-zeqn-curvrank.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/delta-quartet-isospin-ladder.ts"
+        "folio/meqou-standard-model/eightfold-way/delta-quartet-isospin-ladder.ts"
       ],
       "scriptExists": true
     },
@@ -952,7 +952,7 @@
         "computations/eightfold_way/eightfold-fano-swcurve-bringspan.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/octonion-algebra.ts"
+        "folio/meqou-standard-model/eightfold-way/octonion-algebra.ts"
       ],
       "scriptExists": true
     },
@@ -962,7 +962,7 @@
         "computations/eightfold_way/eightfold-flavour-cartan-wigner-spinor.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/dictionary-flavor-layer.ts"
+        "folio/meqou-standard-model/eightfold-way/dictionary-flavor-layer.ts"
       ],
       "scriptExists": true
     },
@@ -972,7 +972,7 @@
         "computations/eightfold_way/eightfold-gaugehecke-rgscale-tritangents.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/gauge-hecke-realization.ts"
+        "folio/meqou-annexes/appendix-standard-model/gauge-hecke-realization.ts"
       ],
       "scriptExists": true
     },
@@ -982,7 +982,7 @@
         "computations/eightfold_way/eightfold-heatkernel-ospos-v3framing.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/sl-n-color-framing.ts"
+        "folio/meqou-standard-model/eightfold-way/sl-n-color-framing.ts"
       ],
       "scriptExists": true
     },
@@ -992,7 +992,7 @@
         "computations/eightfold_way/eightfold-lattice-statmech-bring-weierstrass.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts"
+        "folio/meqou-standard-model/eightfold-way/quantum-weight-multiplicities.ts"
       ],
       "scriptExists": true
     },
@@ -1002,7 +1002,7 @@
         "computations/eightfold_way/eightfold-mdmu-weakisospin-psl27.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/q-deformation-weight-lattice.ts"
+        "folio/meqou-standard-model/eightfold-way/q-deformation-weight-lattice.ts"
       ],
       "scriptExists": true
     },
@@ -1012,7 +1012,7 @@
         "computations/eightfold_way/eightfold-mtau-higgs-phaseinv.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/higgs-plancherel-and-spectral-quartic.ts"
+        "folio/meqou-annexes/appendix-standard-model/higgs-plancherel-and-spectral-quartic.ts"
       ],
       "scriptExists": true
     },
@@ -1022,7 +1022,7 @@
         "computations/eightfold_way/eightfold-n3flavour-virtualreeb-bargrade.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/flavoured-quantum-observable-universe.ts"
+        "folio/meqou-standard-model/eightfold-way/flavoured-quantum-observable-universe.ts"
       ],
       "scriptExists": true
     },
@@ -1032,7 +1032,7 @@
         "computations/eightfold_way/eightfold-qdiff-branch-chiral-words-furey.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/linking-words-particle-reading.ts"
+        "folio/meqou-annexes/appendix-standard-model/linking-words-particle-reading.ts"
       ],
       "scriptExists": true
     },
@@ -1042,7 +1042,7 @@
         "computations/eightfold_way/eightfold-quark-nf-coleman-glashow.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/u-spin-coleman-glashow.ts"
+        "folio/meqou-standard-model/eightfold-way/u-spin-coleman-glashow.ts"
       ],
       "scriptExists": true
     },
@@ -1052,7 +1052,7 @@
         "computations/eightfold_way/eightfold-sp2sl2-a5chirality-unknotting.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/a5-orbital-degeneracy-fracture.ts"
+        "folio/meqou-annexes/appendix-standard-model/a5-orbital-degeneracy-fracture.ts"
       ],
       "scriptExists": true
     },
@@ -1062,7 +1062,7 @@
         "computations/eightfold_way/eightfold-su3-k0k4-level3-thetaqcd.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/sl-n-color-frame-scope.ts"
+        "folio/meqou-standard-model/eightfold-way/sl-n-color-frame-scope.ts"
       ],
       "scriptExists": true
     },
@@ -1072,7 +1072,7 @@
         "computations/eightfold_way/eightfold-t29tube-3genfilters-qbring.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/torus-knot-flavour-labels-prior-art.ts"
+        "folio/meqou-standard-model/eightfold-way/torus-knot-flavour-labels-prior-art.ts"
       ],
       "scriptExists": true
     },
@@ -1082,7 +1082,7 @@
         "computations/eightfold_way/eightfold-truncation-t5-excitation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/even-strand-generation.ts"
+        "folio/meqou-annexes/appendix-standard-model/even-strand-generation.ts"
       ],
       "scriptExists": true
     },
@@ -1092,7 +1092,7 @@
         "computations/eightfold_way/eightfold-writhe-gluon-freezeout.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/linking-does-not-fix-charge.ts"
+        "folio/meqou-annexes/appendix-standard-model/linking-does-not-fix-charge.ts"
       ],
       "scriptExists": true
     },
@@ -1102,7 +1102,7 @@
         "computations/eightfold_way/eightfold-yukawa-resolvent-formfactor-a3-cde.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.ts"
+        "folio/meqou-standard-model/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape.ts"
       ],
       "scriptExists": true
     },
@@ -1112,10 +1112,10 @@
         "computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/operator-multipole-and-port-completeness-context.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/operator-multipole-and-port-completeness.ts",
-        "folio/quantum-observable-universe/observations/strange-fusion-pair-selection-and-dashen-shift-comparison.ts"
+        "folio/meqou-standard-model/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/operator-multipole-and-port-completeness-context.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/operator-multipole-and-port-completeness.ts",
+        "folio/meqou-empirics/observations/strange-fusion-pair-selection-and-dashen-shift-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1125,7 +1125,7 @@
         "computations/eightfold_way/sm-wall1-kuperberg-a2-spider-qcd-scale.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.ts"
+        "folio/meqou-standard-model/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.ts"
       ],
       "scriptExists": true
     },
@@ -1135,7 +1135,7 @@
         "computations/eightfold_way/sm-wall2-three-gen-bring-adams-cabling.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations.ts"
+        "folio/meqou-standard-model/eightfold-way/bring-genus-adams-cabling-three-generations.ts"
       ],
       "scriptExists": true
     },
@@ -1145,7 +1145,7 @@
         "computations/eightfold_way/sm-wall3-chiral-b3-jarlskog.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp.ts"
+        "folio/meqou-standard-model/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp.ts"
       ],
       "scriptExists": true
     },
@@ -1155,7 +1155,7 @@
         "computations/eightfold_way/sm-wall4-cottingham-jm-hyperfine.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine.ts"
+        "folio/meqou-standard-model/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine.ts"
       ],
       "scriptExists": true
     },
@@ -1165,7 +1165,7 @@
         "computations/eightfold_way/sm-wall5-garside-amphichirality-strong-cp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/garside-amphichirality-and-strong-cp-vanishing.ts"
+        "folio/meqou-standard-model/eightfold-way/garside-amphichirality-and-strong-cp-vanishing.ts"
       ],
       "scriptExists": true
     },
@@ -1175,7 +1175,7 @@
         "computations/eightfold_way/sm-wall6-klein-rational-j-rank3-qdiff.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.ts"
+        "folio/meqou-standard-model/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.ts"
       ],
       "scriptExists": true
     },
@@ -1185,7 +1185,7 @@
         "computations/eightfold_way/wilson-arealaw-multilevel-tau.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/borromean-topological-confinement.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/borromean-topological-confinement.ts"
       ],
       "scriptExists": true
     },
@@ -1195,7 +1195,7 @@
         "computations/embeddable-knot-operator.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/embeddable-knot-operator.ts"
+        "folio/meqou-foundations/braids-and-knots/embeddable-knot-operator.ts"
       ],
       "scriptExists": true
     },
@@ -1205,7 +1205,7 @@
         "computations/full-twist-delta-n2-verification.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/categorical-neutrality-saturated-shells.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.ts"
       ],
       "scriptExists": true
     },
@@ -1215,7 +1215,7 @@
         "computations/gb-depth-period-bring-fig8.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/bring-figure-eight-depth-2-witness.ts"
       ],
       "scriptExists": true
     },
@@ -1225,8 +1225,8 @@
         "computations/gg-hadron-datum-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/gg-hadron-datum-table-data.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/gg-hadron-datum-table.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/gg-hadron-datum-table-data.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/gg-hadron-datum-table.ts"
       ],
       "scriptExists": true
     },
@@ -1236,7 +1236,7 @@
         "computations/gram-h3-symbolic-regression.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
       ],
       "scriptExists": true
     },
@@ -1246,8 +1246,8 @@
         "computations/gram-matrix-dual.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/delta-max-uniform-bound.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/delta-max-uniform-bound.ts",
+        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
       ],
       "scriptExists": true
     },
@@ -1257,7 +1257,7 @@
         "computations/h2-integer-lp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.ts"
+        "folio/meqou-standard-model/molecular-construction/h2-lp-dual-binding.ts"
       ],
       "scriptExists": true
     },
@@ -1267,7 +1267,7 @@
         "computations/h2-molecular-binding.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2-lp-dual-binding.ts"
+        "folio/meqou-standard-model/molecular-construction/h2-lp-dual-binding.ts"
       ],
       "scriptExists": true
     },
@@ -1277,8 +1277,8 @@
         "computations/h2o-angle-q2-symmetric-block.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts"
       ],
       "scriptExists": true
     },
@@ -1288,7 +1288,7 @@
         "computations/h2s-bring-residual-mixing.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
+        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
       ],
       "scriptExists": true
     },
@@ -1298,7 +1298,7 @@
         "computations/h2s-chiral-residue-bar-antisymmetric.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
+        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
       ],
       "scriptExists": true
     },
@@ -1308,7 +1308,7 @@
         "computations/h2s-chirality-residue-s3-holonomy.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
+        "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.ts"
       ],
       "scriptExists": true
     },
@@ -1318,8 +1318,8 @@
         "computations/h2s-lone-pair-asymmetry.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts"
       ],
       "scriptExists": true
     },
@@ -1329,7 +1329,7 @@
         "computations/habiro/habiro-exact-mass-endomorphism.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/mass-endomorphism-tower.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/mass-endomorphism-tower.ts"
       ],
       "scriptExists": true
     },
@@ -1339,7 +1339,7 @@
         "computations/habiro/habiro-interpolate-cross-validation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/full-pole-structure-mass-trace.ts"
       ],
       "scriptExists": true
     },
@@ -1349,7 +1349,7 @@
         "computations/hbond-categorical-action.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/information-theory/molecular-hbond-phase-transition.ts"
+        "folio/meqou-standard-model/information-theory/molecular-hbond-phase-transition.ts"
       ],
       "scriptExists": true
     },
@@ -1359,9 +1359,9 @@
         "computations/hbond-vdw-sdp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/information-theory/hopf-link-symmetric-decomposition-van-der-waals-reading.ts",
-        "folio/quantum-observable-universe/information-theory/hopf-link-symmetric-decomposition.ts",
-        "folio/quantum-observable-universe/information-theory/van-der-waals-hopf-channel.ts"
+        "folio/meqou-standard-model/information-theory/hopf-link-symmetric-decomposition-van-der-waals-reading.ts",
+        "folio/meqou-standard-model/information-theory/hopf-link-symmetric-decomposition.ts",
+        "folio/meqou-standard-model/information-theory/van-der-waals-hopf-channel.ts"
       ],
       "scriptExists": true
     },
@@ -1371,7 +1371,7 @@
         "computations/hecke/hecke-crossed-module-q8.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/crossed-module-euler-characteristic.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/crossed-module-euler-characteristic.ts"
       ],
       "scriptExists": true
     },
@@ -1381,7 +1381,7 @@
         "computations/hh-trefoil-corrected.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.ts"
+        "folio/meqou-standard-model/molecular-construction/h2-molecular-braid.ts"
       ],
       "scriptExists": true
     },
@@ -1391,7 +1391,7 @@
         "computations/hh-vertex-volume.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/h2-molecular-braid.ts"
+        "folio/meqou-standard-model/molecular-construction/h2-molecular-braid.ts"
       ],
       "scriptExists": true
     },
@@ -1401,7 +1401,7 @@
         "computations/hoefsmit-b-squared-reconciliation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/hoefsmit-V21-cos-symmetrization.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/hoefsmit-V21-cos-symmetrization.ts"
       ],
       "scriptExists": true
     },
@@ -1411,8 +1411,8 @@
         "computations/hybridization-sp-gap-braid.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts"
       ],
       "scriptExists": true
     },
@@ -1422,7 +1422,7 @@
         "computations/hyperbolic-volumes.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/vc-as-depth-2-instance.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/vc-as-depth-2-instance.ts"
       ],
       "scriptExists": true
     },
@@ -1430,7 +1430,7 @@
       "script": "computations/interface_composition.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/canonical-braid-interface-composition.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/canonical-braid-interface-composition.ts"
       ],
       "scriptExists": true
     },
@@ -1440,7 +1440,7 @@
         "computations/intermediate-knot-detection.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts"
+        "folio/meqou-standard-model/mass-theory/confined-knot-binding.ts"
       ],
       "scriptExists": true
     },
@@ -1450,7 +1450,7 @@
         "computations/isospin-mass-tower-collapse.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/branch-phase-mass-tower-witness.ts"
+        "folio/meqou-standard-model/nuclear-interactions/branch-phase-mass-tower-witness.ts"
       ],
       "scriptExists": true
     },
@@ -1460,7 +1460,7 @@
         "computations/jet-knot-invariants.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/confined-knot-binding.ts"
+        "folio/meqou-standard-model/mass-theory/confined-knot-binding.ts"
       ],
       "scriptExists": true
     },
@@ -1470,7 +1470,7 @@
         "computations/jet-tower-delta-max.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/jet-tower-uniform-delta-max.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/jet-tower-uniform-delta-max.ts"
       ],
       "scriptExists": true
     },
@@ -1480,8 +1480,8 @@
         "computations/jonquiere-cyclotomic-general.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/jonquiere-cyclotomic-tate-rationality.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/jonquiere-cyclotomic-tate-rationality.ts"
       ],
       "scriptExists": true
     },
@@ -1491,7 +1491,7 @@
         "computations/knot-operator-lp-selection.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/knot-operator-lp-selection.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/knot-operator-lp-selection.ts"
       ],
       "scriptExists": true
     },
@@ -1501,8 +1501,8 @@
         "computations/substrate/knot-volumes.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts",
-        "folio/quantum-observable-universe/observations/knot-volumes-verification.ts"
+        "folio/meqou-standard-model/information-theory/local-substrate-q-proof.ts",
+        "folio/meqou-empirics/observations/knot-volumes-verification.ts"
       ],
       "scriptExists": true
     },
@@ -1512,7 +1512,7 @@
         "computations/kummer-reflection-zeta5.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/bring-trilog-imaginary-tate-rational.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/bring-trilog-imaginary-tate-rational.ts"
       ],
       "scriptExists": true
     },
@@ -1522,7 +1522,7 @@
         "computations/lambda-scale-rd-h4-half-symmetric.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/s4-s3-half-symmetric-projection.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/s4-s3-half-symmetric-projection.ts"
       ],
       "scriptExists": true
     },
@@ -1532,7 +1532,7 @@
         "computations/lever1-cyclotomic-boundary-keystone-conjecture.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/cyclotomic-boundary-at-keystone.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/cyclotomic-boundary-at-keystone.ts"
       ],
       "scriptExists": true
     },
@@ -1542,7 +1542,7 @@
         "computations/low-isotope-lo-constituent-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.ts"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.ts"
       ],
       "scriptExists": true
     },
@@ -1552,7 +1552,7 @@
         "computations/low-isotope-mass-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -1562,7 +1562,7 @@
         "computations/low-isotope-np-channel-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table3-data.ts"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table3-data.ts"
       ],
       "scriptExists": true
     },
@@ -1572,7 +1572,7 @@
         "computations/low-isotope-sign-flip-diagnostic.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/inter-nucleon-channel-color-tube.ts"
       ],
       "scriptExists": true
     },
@@ -1582,7 +1582,7 @@
         "computations/lp-confinement-nf-forcing.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/confinement-nf-structure-forcing.ts"
       ],
       "scriptExists": true
     },
@@ -1592,7 +1592,7 @@
         "computations/m-p-borromean-verification-50dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/isospin-from-canonical-bowtie.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/isospin-from-canonical-bowtie.ts"
       ],
       "scriptExists": true
     },
@@ -1602,8 +1602,8 @@
         "computations/markov/markov-peel-atomic-tr-m.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/markov-axiom-recursive-ascent.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/markov-pair-z2.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/markov-axiom-recursive-ascent.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/markov-pair-z2.ts"
       ],
       "scriptExists": true
     },
@@ -1611,7 +1611,7 @@
       "script": "computations/markov/markov_peel.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/markov-axiom-recursive-ascent.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/markov-axiom-recursive-ascent.ts"
       ],
       "scriptExists": true
     },
@@ -1621,7 +1621,7 @@
         "computations/markov/markov-pipeline-cross-validation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/habiro-residue-sum-equivalence.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/habiro-residue-sum-equivalence.ts"
       ],
       "scriptExists": true
     },
@@ -1631,7 +1631,7 @@
         "computations/markov/markov-substrate-realization.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/full-pole-structure-mass-trace.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/full-pole-structure-mass-trace.ts"
       ],
       "scriptExists": true
     },
@@ -1641,7 +1641,7 @@
         "computations/markov/markov-trace-atomic-proton-full.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-axiomatic-closed-form.ts"
       ],
       "scriptExists": true
     },
@@ -1651,7 +1651,7 @@
         "computations/markov/markov-trace-axiomatic-proton.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-axiomatic-closed-form.ts"
       ],
       "scriptExists": true
     },
@@ -1661,7 +1661,7 @@
         "computations/markov/markov-trace-canonical.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-proof.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-mass-markov-proof.ts"
       ],
       "scriptExists": true
     },
@@ -1671,7 +1671,7 @@
         "computations/markov/markov-trace-recursive.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/markov-trace-recursive-reducer.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-recursive-reducer.ts"
       ],
       "scriptExists": true
     },
@@ -1679,7 +1679,7 @@
       "script": "computations/mass_binding_dashboard.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/frakD-energy-decomposition.ts"
+        "folio/meqou-standard-model/mass-theory/frakD-energy-decomposition.ts"
       ],
       "scriptExists": true
     },
@@ -1689,7 +1689,7 @@
         "computations/mass-formula-6term-mpfr-50dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/knot-mass-formula-unified.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/knot-mass-formula-unified.ts"
       ],
       "scriptExists": true
     },
@@ -1699,7 +1699,7 @@
         "computations/mass-table-comprehensive.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts"
       ],
       "scriptExists": true
     },
@@ -1709,7 +1709,7 @@
         "computations/mass-table-ppb.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/kashaev-density-equals-sdp-multiplicity.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/kashaev-density-equals-sdp-multiplicity.ts"
       ],
       "scriptExists": true
     },
@@ -1719,7 +1719,7 @@
         "computations/mass-from-q-symbolic.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/topological-mass.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass.ts"
       ],
       "scriptExists": true
     },
@@ -1729,16 +1729,16 @@
         "computations/master-atlas-80dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-calibration-jacobian.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-decays.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-hadrons.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-molecules.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-nuclides-summary.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-particles.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table-table1-data.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table-table2-data.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table-table3-data.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-calibration-jacobian.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-decays.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-hadrons.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-molecules.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-nuclides-summary.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-particles.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table-table1-data.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table-table2-data.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table-table3-data.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table.ts"
       ],
       "scriptExists": true
     },
@@ -1748,8 +1748,8 @@
         "computations/meson-em-sinh-closed-form.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/meson-em-sinh-ratio-reading.ts"
+        "folio/meqou-foundations/braids-and-knots/meson-em-sinh-closed-form.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/meson-em-sinh-ratio-reading.ts"
       ],
       "scriptExists": true
     },
@@ -1759,7 +1759,7 @@
         "computations/mn-flavor-split-h4-plancherel.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-split-habiro-derivation.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/flavor-split-habiro-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -1769,8 +1769,8 @@
         "computations/molecular-angle-derive-related.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts"
       ],
       "scriptExists": true
     },
@@ -1780,9 +1780,9 @@
         "computations/molecular-angle-master-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts",
-        "folio/quantum-observable-universe/molecular-construction/weighted-repulsion-global-minimum.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts",
+        "folio/meqou-standard-model/molecular-construction/weighted-repulsion-global-minimum.ts"
       ],
       "scriptExists": true
     },
@@ -1792,8 +1792,8 @@
         "computations/molecular-angle-symmetric-block-general.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts"
       ],
       "scriptExists": true
     },
@@ -1803,8 +1803,8 @@
         "computations/molecular-braid-angle-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/domain-weight-vsepr-angles.ts",
-        "folio/quantum-observable-universe/molecular-construction/symmetric-block-domain-weight.ts"
+        "folio/meqou-standard-model/molecular-construction/domain-weight-vsepr-angles.ts",
+        "folio/meqou-standard-model/molecular-construction/symmetric-block-domain-weight.ts"
       ],
       "scriptExists": true
     },
@@ -1814,13 +1814,13 @@
         "computations/molecular-experimental-refs.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/benzene-bond-equalization.ts",
-        "folio/quantum-observable-universe/molecular-construction/benzene-threading-emergence.ts",
-        "folio/quantum-observable-universe/molecular-construction/benzene-threading-selection.ts",
-        "folio/quantum-observable-universe/molecular-construction/co2-linear-geometry-and-d0.ts",
-        "folio/quantum-observable-universe/molecular-construction/co2-lp-dual-binding.ts",
-        "folio/quantum-observable-universe/molecular-construction/co2-molecular-braid.ts",
-        "folio/quantum-observable-universe/molecular-construction/co2-vsepr-and-per-bond-energy.ts"
+        "folio/meqou-standard-model/molecular-construction/benzene-bond-equalization.ts",
+        "folio/meqou-standard-model/molecular-construction/benzene-threading-emergence.ts",
+        "folio/meqou-standard-model/molecular-construction/benzene-threading-selection.ts",
+        "folio/meqou-standard-model/molecular-construction/co2-linear-geometry-and-d0.ts",
+        "folio/meqou-standard-model/molecular-construction/co2-lp-dual-binding.ts",
+        "folio/meqou-standard-model/molecular-construction/co2-molecular-braid.ts",
+        "folio/meqou-standard-model/molecular-construction/co2-vsepr-and-per-bond-energy.ts"
       ],
       "scriptExists": true
     },
@@ -1830,7 +1830,7 @@
         "computations/molecular-frobenius-lp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/molecular-braid.ts"
+        "folio/meqou-standard-model/molecular-construction/molecular-braid.ts"
       ],
       "scriptExists": true
     },
@@ -1840,7 +1840,7 @@
         "computations/molecular-trefoil-scan.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/molecular-braid.ts"
+        "folio/meqou-standard-model/molecular-construction/molecular-braid.ts"
       ],
       "scriptExists": true
     },
@@ -1850,8 +1850,8 @@
         "computations/mu-substrate-tension-audit-100dps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
-        "folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts"
+        "folio/meqou-empirics/observations/epistemic-status-of-calibrations.ts",
+        "folio/meqou-empirics/observations/mu-p-residual-two-readings.ts"
       ],
       "scriptExists": true
     },
@@ -1861,7 +1861,7 @@
         "computations/n-sym-numerical-anchor.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/g-action-on-substrate.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/g-action-on-substrate.ts"
       ],
       "scriptExists": true
     },
@@ -1871,7 +1871,7 @@
         "computations/nh-basis-shift.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-nf-structure-forcing.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/confinement-nf-structure-forcing.ts"
       ],
       "scriptExists": true
     },
@@ -1881,7 +1881,7 @@
         "computations/nuclear/bcs-alpha-preformation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/row2-coulson-bent-and-bcs-alpha-preformation-comparison.ts"
+        "folio/meqou-empirics/observations/row2-coulson-bent-and-bcs-alpha-preformation-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1891,7 +1891,7 @@
         "computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/droplet-isobaric-and-davies-nix-slope-comparison.ts"
+        "folio/meqou-empirics/observations/droplet-isobaric-and-davies-nix-slope-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1901,8 +1901,8 @@
         "computations/nuclear/deuteron-triton-coupled-tensor.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/deuteron-and-hall-post-three-body.ts",
-        "folio/quantum-observable-universe/observations/few-body-tensor-hall-post-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/deuteron-and-hall-post-three-body.ts",
+        "folio/meqou-empirics/observations/few-body-tensor-hall-post-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1912,7 +1912,7 @@
         "computations/nuclear/dn2m-stage8-species-d-scored-thomas-rescore-fp.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/deformed-level-pairing-shell-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -1922,8 +1922,8 @@
         "computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts",
-        "folio/quantum-observable-universe/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts",
+        "folio/meqou-empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1933,8 +1933,8 @@
         "computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts",
-        "folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/isobaric-perturbation-wigner-and-atomic-rearrangement.ts",
+        "folio/meqou-empirics/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1944,9 +1944,9 @@
         "computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts",
-        "folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.ts",
+        "folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha.ts",
+        "folio/meqou-empirics/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1956,8 +1956,8 @@
         "computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.ts",
-        "folio/quantum-observable-universe/observations/nilsson-deformed-shell-and-oddodd-pairing-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/nilsson-deformed-shell-and-oddodd-pairing.ts",
+        "folio/meqou-empirics/observations/nilsson-deformed-shell-and-oddodd-pairing-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1967,7 +1967,7 @@
         "computations/nuclear/ntable-tier2-n44-fcc-cluster-n47-f4.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.ts"
+        "folio/meqou-standard-model/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.ts"
       ],
       "scriptExists": true
     },
@@ -1977,8 +1977,8 @@
         "computations/nuclear/otsuka-monopole-tensor-pf.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/otsuka-monopole-tensor-iron-peak.ts",
-        "folio/quantum-observable-universe/observations/otsuka-monopole-tensor-iron-peak-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/otsuka-monopole-tensor-iron-peak.ts",
+        "folio/meqou-empirics/observations/otsuka-monopole-tensor-iron-peak-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1988,9 +1988,9 @@
         "computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts",
-        "folio/quantum-observable-universe/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.ts",
+        "folio/meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-spin-projected-beta.ts",
+        "folio/meqou-empirics/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2000,8 +2000,8 @@
         "computations/nuclear/simplicial-regime-topological-splice.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/simplicial-jm4-topological-regime-boundary.ts",
-        "folio/quantum-observable-universe/observations/simplicial-jm4-topological-regime-splice-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/simplicial-jm4-topological-regime-boundary.ts",
+        "folio/meqou-empirics/observations/simplicial-jm4-topological-regime-splice-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2011,8 +2011,8 @@
         "computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts",
-        "folio/quantum-observable-universe/particles-defined/surface-symmetry-skin-and-alpha-quartet.ts"
+        "folio/meqou-empirics/observations/surface-symmetry-skin-and-alpha-quartet-comparison.ts",
+        "folio/meqou-standard-model/particles-defined/surface-symmetry-skin-and-alpha-quartet.ts"
       ],
       "scriptExists": true
     },
@@ -2022,8 +2022,8 @@
         "computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts",
-        "folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.ts",
+        "folio/meqou-empirics/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2033,9 +2033,9 @@
         "computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts",
-        "folio/quantum-observable-universe/observations/unified-2548-nuclide-topological-atlas-weld-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.ts",
+        "folio/meqou-standard-model/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld.ts",
+        "folio/meqou-empirics/observations/unified-2548-nuclide-topological-atlas-weld-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2045,7 +2045,7 @@
         "computations/nuclear/unified-bstarstar-joint.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/unified-bstarstar-comparison.ts"
+        "folio/meqou-empirics/observations/unified-bstarstar-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2055,7 +2055,7 @@
         "computations/observations/bach2013_double_slit_profile_crosscheck.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/double-slit-massive-pattern.ts"
+        "folio/meqou-empirics/observations/double-slit-massive-pattern.ts"
       ],
       "scriptExists": true
     },
@@ -2065,8 +2065,8 @@
         "computations/observations/neutron_prediction_comparison_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/neutron-prediction-comparison.ts",
-        "folio/quantum-observable-universe/observations/stability-cubic-plot.ts"
+        "folio/meqou-empirics/observations/neutron-prediction-comparison.ts",
+        "folio/meqou-empirics/observations/stability-cubic-plot.ts"
       ],
       "scriptExists": true
     },
@@ -2074,7 +2074,7 @@
       "script": "computations/observations/stability_cubic_table_from_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/observations/stability-cubic-plot.ts"
+        "folio/meqou-empirics/observations/stability-cubic-plot.ts"
       ],
       "scriptExists": true
     },
@@ -2082,7 +2082,7 @@
       "script": "computations/onedim/tl_is_the_xxz_chain_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/tl-is-the-xxz-chain.ts"
+        "folio/meqou-foundations/braids-and-knots/tl-is-the-xxz-chain.ts"
       ],
       "scriptExists": true
     },
@@ -2092,7 +2092,7 @@
         "computations/operator-selection-lp-symbolic-qq.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/operator-selection-lp.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/operator-selection-lp.ts"
       ],
       "scriptExists": true
     },
@@ -2102,7 +2102,7 @@
         "computations/optimised-magic-verifier.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/double-magic-delta-i-bound.ts"
+        "folio/meqou-empirics/observations/double-magic-delta-i-bound.ts"
       ],
       "scriptExists": true
     },
@@ -2112,7 +2112,7 @@
         "computations/option-e-phase1-h3-cross-check.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/chi-lambda-w0-sign-weighting.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/chi-lambda-w0-sign-weighting.ts"
       ],
       "scriptExists": true
     },
@@ -2122,7 +2122,7 @@
         "computations/pentagon-reduction-li2q.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-rogers-pentagon-archimedean.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-rogers-pentagon-archimedean.ts"
       ],
       "scriptExists": true
     },
@@ -2130,7 +2130,7 @@
       "script": "computations/per_braid_tower.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/per-braid-mass-tower.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/per-braid-mass-tower.ts"
       ],
       "scriptExists": true
     },
@@ -2140,11 +2140,11 @@
         "computations/per-observable-100x-status.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/per-observable-100x-status-dashboard.ts",
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts",
-        "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table.ts",
-        "folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/per-observable-100x-status-dashboard.ts",
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts",
+        "folio/meqou-empirics/observations/epistemic-status-of-calibrations.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table.ts",
+        "folio/meqou-empirics/observations/mu-p-residual-two-readings.ts"
       ],
       "scriptExists": true
     },
@@ -2154,7 +2154,7 @@
         "computations/photon-ir-zero-mode-bring.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/photon-ir-zero-mode-bring.ts"
+        "folio/meqou-empirics/predicted-spectra/photon-ir-zero-mode-bring.ts"
       ],
       "scriptExists": true
     },
@@ -2164,7 +2164,7 @@
         "computations/photon-operator-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/knot-operator-basis-table.ts"
+        "folio/meqou-annexes/appendix-knot-periodic-table/knot-operator-basis-table.ts"
       ],
       "scriptExists": true
     },
@@ -2174,7 +2174,7 @@
         "computations/canonical-braid-interface-composition.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/canonical-braid-interface-composition.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/canonical-braid-interface-composition.ts"
       ],
       "scriptExists": true
     },
@@ -2184,8 +2184,8 @@
         "computations/flavor-dressed-mass-from-substrate-split.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/flavor-mass-splitting-bound.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/flavor-dressed-mass-from-substrate-split.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/flavor-mass-splitting-bound.ts"
       ],
       "scriptExists": true
     },
@@ -2195,7 +2195,7 @@
         "computations/he4-canonical-tr-m-block-fingerprint.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/he4-two-row-dominance.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/he4-two-row-dominance.ts"
       ],
       "scriptExists": true
     },
@@ -2205,7 +2205,7 @@
         "computations/inter-knot-decoupling.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/categorical-chain-convergence-mechanisms.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-chain-convergence-mechanisms.ts"
       ],
       "scriptExists": true
     },
@@ -2215,7 +2215,7 @@
         "computations/operator-valued-ansatze-from-mass-endo.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/operator-valued-magnitude-budget.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/operator-valued-magnitude-budget.ts"
       ],
       "scriptExists": true
     },
@@ -2225,7 +2225,7 @@
         "computations/q-beta-operator-valued-N3.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/tau-M-asymptotic-rep-theory.ts"
       ],
       "scriptExists": true
     },
@@ -2235,7 +2235,7 @@
         "computations/probes/adiabatic-boundary-observational-uncertainty-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/measurement-observation/adiabatic-boundary-observational-uncertainty.ts"
+        "folio/meqou-standard-model/measurement-observation/adiabatic-boundary-observational-uncertainty.ts"
       ],
       "scriptExists": true
     },
@@ -2245,7 +2245,7 @@
         "computations/probes/all-orders-kashaev-saddle-and-knot-cuts-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts"
+        "folio/meqou-annexes/appendix-surreals/all-orders-saddle-and-knot-cut-separation.ts"
       ],
       "scriptExists": true
     },
@@ -2255,7 +2255,7 @@
         "computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.ts"
+        "folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.ts"
       ],
       "scriptExists": true
     },
@@ -2265,7 +2265,7 @@
         "computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/alpha-decay-gamow-tunneling.ts"
+        "folio/meqou-empirics/observations/alpha-decay-gamow-tunneling.ts"
       ],
       "scriptExists": true
     },
@@ -2275,8 +2275,8 @@
         "computations/probes/alpha-em-specht-and-form-b-c-monotone-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone.ts",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.ts"
+        "folio/meqou-standard-model/mass-theory/alpha-em-specht-exclusion-and-two-loop-monotone.ts",
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2286,7 +2286,7 @@
         "computations/probes/alpha_qalpha_inheritance/alpha_qalpha_inheritance_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/seniority-alpha-preformation-and-qalpha-split-benchmark.ts"
+        "folio/meqou-empirics/observations/seniority-alpha-preformation-and-qalpha-split-benchmark.ts"
       ],
       "scriptExists": true
     },
@@ -2296,8 +2296,8 @@
         "computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.ts",
-        "folio/quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.ts"
+        "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay-proof.ts",
+        "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.ts"
       ],
       "scriptExists": true
     },
@@ -2307,8 +2307,8 @@
         "computations/probes/aomega-bps-sector-nondegeneracy.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/aomega-fourone-dt-count.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/stokes-dt-bps-bridge.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/aomega-fourone-dt-count.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/stokes-dt-bps-bridge.ts"
       ],
       "scriptExists": true
     },
@@ -2318,8 +2318,8 @@
         "computations/probes/archimedean-knot-eigenbasis-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/descartes-braid-structure.ts",
-        "folio/quantum-observable-universe/brings-surface/descartes-knot-eigenbasis.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/descartes-braid-structure.ts",
+        "folio/meqou-geometry-and-mass/brings-surface/descartes-knot-eigenbasis.ts"
       ],
       "scriptExists": true
     },
@@ -2329,7 +2329,7 @@
         "computations/probes/body-number-expansion-classical-floor.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/body-number-expansion-classical-floor.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/body-number-expansion-classical-floor.ts"
       ],
       "scriptExists": true
     },
@@ -2339,9 +2339,9 @@
         "computations/probes/borromean-diquark-quadrupole-split-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/borromean-diquark-quadrupole-split.ts",
-        "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-comparison.ts",
-        "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/borromean-diquark-quadrupole-split.ts",
+        "folio/meqou-empirics/observations/borromean-diquark-quadrupole-split-comparison.ts",
+        "folio/meqou-empirics/observations/borromean-diquark-quadrupole-split-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -2351,9 +2351,9 @@
         "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts",
-        "folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts",
-        "folio/quantum-observable-universe/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/cabibbo-flavor-breaking-and-exchange-moment.ts",
+        "folio/meqou-empirics/observations/cabibbo-flavor-breaking-and-exchange-moment-comparison.ts",
+        "folio/meqou-empirics/observations/cabibbo-flavor-breaking-and-exchange-moment-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -2363,7 +2363,7 @@
         "computations/probes/casimir-epsilon-vacuum-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.ts"
+        "folio/meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.ts"
       ],
       "scriptExists": true
     },
@@ -2373,7 +2373,7 @@
         "computations/probes/casimir-hoefsmit-additivity-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.ts"
+        "folio/meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.ts"
       ],
       "scriptExists": true
     },
@@ -2383,7 +2383,7 @@
         "computations/probes/casimir-q-zeta-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/casimir-epsilon-vacuum.ts"
+        "folio/meqou-annexes/appendix-surreals/casimir-epsilon-vacuum.ts"
       ],
       "scriptExists": true
     },
@@ -2393,7 +2393,7 @@
         "computations/probes/categorical-hamiltonian-legendre-recoil.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.ts"
+        "folio/meqou-foundations/quantum-observable-universes/categorical-hamiltonian.ts"
       ],
       "scriptExists": true
     },
@@ -2403,7 +2403,7 @@
         "computations/probes/categorical-polyjets-qbessel-qjacobi-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/categorical-polyjets-and-q-perturbations.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/categorical-polyjets-and-q-perturbations.ts"
       ],
       "scriptExists": true
     },
@@ -2411,7 +2411,7 @@
       "script": "computations/probes/ckm_coupling_line_stabiliser_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/ckm-coupling-line-stabiliser.ts"
+        "folio/meqou-annexes/appendix-standard-model/ckm-coupling-line-stabiliser.ts"
       ],
       "scriptExists": true
     },
@@ -2421,7 +2421,7 @@
         "computations/probes/collision_height/collision-chain-cut-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts"
       ],
       "scriptExists": true
     },
@@ -2431,7 +2431,7 @@
         "computations/probes/collision_height/collision-height-cut-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/collision-height-sdp-certificate.ts"
       ],
       "scriptExists": true
     },
@@ -2441,7 +2441,7 @@
         "computations/probes/collision-lagrangian-height-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/collision-lagrangian-height.ts"
       ],
       "scriptExists": true
     },
@@ -2451,7 +2451,7 @@
         "computations/probes/collision-tunnelling-landscape-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/collision-lagrangian-height.ts"
       ],
       "scriptExists": true
     },
@@ -2461,7 +2461,7 @@
         "computations/probes/collision-two-particle-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/collision-lagrangian-height.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/collision-lagrangian-height.ts"
       ],
       "scriptExists": true
     },
@@ -2471,7 +2471,7 @@
         "computations/probes/color-tube-extensive-channel-binding-mass.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts"
+        "folio/meqou-empirics/observations/color-tube-extensive-channel-and-spectral-pair-weight-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2481,7 +2481,7 @@
         "computations/probes/colour-cubic-branch-monodromy.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/hecke-monodromy-step-two.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/hecke-monodromy-step-two.ts"
       ],
       "scriptExists": true
     },
@@ -2491,7 +2491,7 @@
         "computations/probes/colour-mu-bar-monodromy-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/holonomy-trefoil.ts"
+        "folio/meqou-foundations/braids-and-knots/holonomy-trefoil.ts"
       ],
       "scriptExists": true
     },
@@ -2501,7 +2501,7 @@
         "computations/probes/commutative-chirality-vanishes-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/commutative-chirality-vanishes.ts"
+        "folio/meqou-standard-model/mass-theory/commutative-chirality-vanishes.ts"
       ],
       "scriptExists": true
     },
@@ -2511,7 +2511,7 @@
         "computations/probes/complexified-cartan-modular-double-hitchin.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/complexified-cartan-modular-double-hitchin.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/complexified-cartan-modular-double-hitchin.ts"
       ],
       "scriptExists": true
     },
@@ -2521,10 +2521,10 @@
         "computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-transfer-matrices/qvalue-derivation-chain.ts",
-        "folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts",
-        "folio/quantum-observable-universe/observations/qvalue-observation-table-data.ts",
-        "folio/quantum-observable-universe/observations/qvalue-observation.ts"
+        "folio/meqou-annexes/appendix-transfer-matrices/qvalue-derivation-chain.ts",
+        "folio/meqou-empirics/observations/composite-beta-shape-and-benchmark-upgrade-comparison.ts",
+        "folio/meqou-empirics/observations/qvalue-observation-table-data.ts",
+        "folio/meqou-empirics/observations/qvalue-observation.ts"
       ],
       "scriptExists": true
     },
@@ -2534,12 +2534,12 @@
         "computations/probes/confinement_layer_tower_chem/confinement-layer-tower-chem.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts",
-        "folio/quantum-observable-universe/molecular-construction/adiabatic-confinement-gap-stability.ts",
-        "folio/quantum-observable-universe/molecular-construction/five-layer-confinement-tower-rg.ts",
-        "folio/quantum-observable-universe/molecular-construction/shell-filling-electronegativity-ilp.ts",
-        "folio/quantum-observable-universe/molecular-construction/toric-chemical-groebner-geometry.ts",
-        "folio/quantum-observable-universe/molecular-construction/toric-diophantine-stoichiometry.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts",
+        "folio/meqou-standard-model/molecular-construction/adiabatic-confinement-gap-stability.ts",
+        "folio/meqou-standard-model/molecular-construction/five-layer-confinement-tower-rg.ts",
+        "folio/meqou-standard-model/molecular-construction/shell-filling-electronegativity-ilp.ts",
+        "folio/meqou-standard-model/molecular-construction/toric-chemical-groebner-geometry.ts",
+        "folio/meqou-standard-model/molecular-construction/toric-diophantine-stoichiometry.ts"
       ],
       "scriptExists": true
     },
@@ -2549,7 +2549,7 @@
         "computations/probes/double_slit_wall_grazing_q_local/double_slit_wall_grazing_q_local_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/double-slit-analytical.ts"
+        "folio/meqou-empirics/observations/double-slit-analytical.ts"
       ],
       "scriptExists": true
     },
@@ -2559,7 +2559,7 @@
         "computations/probes/ecat_lp_dual_radical_geom/ecat_lp_dual_radical_geom_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/ecat-radical-shadow-price.ts"
       ],
       "scriptExists": true
     },
@@ -2569,7 +2569,7 @@
         "computations/probes/eightfold-nonet-annular-and-cottingham-np-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge.ts"
+        "folio/meqou-standard-model/eightfold-way/nonet-annular-singlet-and-borromean-discharge.ts"
       ],
       "scriptExists": true
     },
@@ -2579,9 +2579,9 @@
         "computations/probes/electrical-collision-network-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-numerics.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/collision-augmented-dirichlet-separation.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/collision-augmented-dirichlet-numerics.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/collision-augmented-dirichlet-separation.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/collision-fusion-bond-gaps.ts"
       ],
       "scriptExists": true
     },
@@ -2591,7 +2591,7 @@
         "computations/probes/em-coupling-projection-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/em-coupling-projection.ts"
+        "folio/meqou-standard-model/mass-theory/em-coupling-projection.ts"
       ],
       "scriptExists": true
     },
@@ -2601,7 +2601,7 @@
         "computations/probes/ew-higgs-sdp-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/electroweak-higgs-torus-link-triplet.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet.ts"
       ],
       "scriptExists": true
     },
@@ -2611,7 +2611,7 @@
         "computations/probes/explicit-central-idempotent-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/explicit-central-idempotent.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/explicit-central-idempotent.ts"
       ],
       "scriptExists": true
     },
@@ -2621,8 +2621,8 @@
         "computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection.ts",
-        "folio/quantum-observable-universe/observations/fcc-gamow-teller-halflife-benchmarks.ts"
+        "folio/meqou-standard-model/nuclear-interactions/fcc-gamow-teller-selection.ts",
+        "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-benchmarks.ts"
       ],
       "scriptExists": true
     },
@@ -2632,8 +2632,8 @@
         "computations/probes/flavor-split-substrate-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/flavor-split-substrate.ts",
-        "folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.ts"
+        "folio/meqou-standard-model/mass-theory/flavor-split-substrate.ts",
+        "folio/meqou-empirics/observations/flavor-split-substrate-codata-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2643,8 +2643,8 @@
         "computations/probes/framing-spin-orbit-belt-scale.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-belt-scale.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/light-nuclei-v3-bond-deficit.ts"
+        "folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale.ts",
+        "folio/meqou-standard-model/nuclear-interactions/light-nuclei-v3-bond-deficit.ts"
       ],
       "scriptExists": true
     },
@@ -2654,7 +2654,7 @@
         "computations/probes/frobenius-gram-matrix-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/frobenius-gram-matrix.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-gram-matrix.ts"
       ],
       "scriptExists": true
     },
@@ -2664,7 +2664,7 @@
         "computations/probes/full-twist-root-of-unity-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/categorical-neutrality-saturated-shells.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/categorical-neutrality-saturated-shells.ts"
       ],
       "scriptExists": true
     },
@@ -2674,7 +2674,7 @@
         "computations/probes/gap-a4-T15-character-polynomial-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/borromean-h4-categorical-derivation.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/borromean-h4-categorical-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -2684,7 +2684,7 @@
         "computations/probes/garoufalidis_zagier_torsion_denominators_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/garoufalidis-zagier-torsion-denominators.ts"
+        "folio/meqou-annexes/appendix-surreals/garoufalidis-zagier-torsion-denominators.ts"
       ],
       "scriptExists": true
     },
@@ -2694,7 +2694,7 @@
         "computations/probes/gauge-coupling-uniqueness-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts"
+        "folio/meqou-standard-model/mass-theory/gauge-coupling-uniqueness.ts"
       ],
       "scriptExists": true
     },
@@ -2704,7 +2704,7 @@
         "computations/probes/graded-godel-ca-inner-outer-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/information-theory/graded-observational-completeness.ts"
+        "folio/meqou-standard-model/information-theory/graded-observational-completeness.ts"
       ],
       "scriptExists": true
     },
@@ -2714,7 +2714,7 @@
         "computations/probes/gram-h3-convention-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic.ts"
+        "folio/meqou-standard-model/nuclear-interactions/gram-matrix-h3-symbolic.ts"
       ],
       "scriptExists": true
     },
@@ -2724,7 +2724,7 @@
         "computations/probes/h2_gg_electron/h2-gg-electron.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/ilp-covalent-bond.ts"
+        "folio/meqou-standard-model/molecular-construction/ilp-covalent-bond.ts"
       ],
       "scriptExists": true
     },
@@ -2734,7 +2734,7 @@
         "computations/probes/h2_ruled_electron/h2-ruled-electron.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/ilp-covalent-bond.ts"
+        "folio/meqou-standard-model/molecular-construction/ilp-covalent-bond.ts"
       ],
       "scriptExists": true
     },
@@ -2744,7 +2744,7 @@
         "computations/probes/habiro-expansion-atomic-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/habiro-expansion-atomic.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/habiro-expansion-atomic.ts"
       ],
       "scriptExists": true
     },
@@ -2754,7 +2754,7 @@
         "computations/probes/habiro-frobenius-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/qou-motivic-galois-instance.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/qou-motivic-galois-instance.ts"
       ],
       "scriptExists": true
     },
@@ -2764,7 +2764,7 @@
         "computations/probes/hecke-1d-irrep-closed-form-character-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/hecke-1d-irrep-closed-form-character.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/hecke-1d-irrep-closed-form-character.ts"
       ],
       "scriptExists": true
     },
@@ -2774,7 +2774,7 @@
         "computations/probes/hecke-markov-transition-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/hecke-markov-transition.ts"
+        "folio/meqou-standard-model/mass-theory/hecke-markov-transition.ts"
       ],
       "scriptExists": true
     },
@@ -2784,7 +2784,7 @@
         "computations/probes/hoefsmit-seminormal-form-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/hoefsmit-seminormal-form.ts"
+        "folio/meqou-foundations/braids-and-knots/hoefsmit-seminormal-form.ts"
       ],
       "scriptExists": true
     },
@@ -2794,7 +2794,7 @@
         "computations/probes/huygens-tautochrone-abel-catalan-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/huygens-abel-catalan-period-bridge.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/huygens-abel-catalan-period-bridge.ts"
       ],
       "scriptExists": true
     },
@@ -2804,9 +2804,9 @@
         "computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.ts",
-        "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-comparison.ts",
-        "folio/quantum-observable-universe/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/inner-gamma-w-radiative-box-beta-shift.ts",
+        "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-comparison.ts",
+        "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -2816,8 +2816,8 @@
         "computations/probes/interleaved-c2-c3-and-a5-a6-insertion-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/diagonal-insertion-cycle-factorization-convergence.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/diagonal-insertion-trace-expansion.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/diagonal-insertion-cycle-factorization-convergence.ts",
+        "folio/meqou-standard-model/mass-habiro-plancherel/diagonal-insertion-trace-expansion.ts"
       ],
       "scriptExists": true
     },
@@ -2827,7 +2827,7 @@
         "computations/probes/jucys-murphy-4row-wigner-mass-table.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/jucys-murphy-four-row-wigner-cusp-benchmark.ts"
+        "folio/meqou-empirics/observations/jucys-murphy-four-row-wigner-cusp-benchmark.ts"
       ],
       "scriptExists": true
     },
@@ -2837,7 +2837,7 @@
         "computations/probes/jucys-murphy-central-elements-qou-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/jucys-murphy-central-elements-qou.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/jucys-murphy-central-elements-qou.ts"
       ],
       "scriptExists": true
     },
@@ -2847,7 +2847,7 @@
         "computations/probes/kashaev-weil-height-and-staged-cut-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.ts"
+        "folio/meqou-annexes/appendix-surreals/staged-surreal-lawvere-cuts.ts"
       ],
       "scriptExists": true
     },
@@ -2857,7 +2857,7 @@
         "computations/probes/keystone-wlambda-vs-ylambda-projected-shift.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts"
+        "folio/meqou-empirics/observations/mu-p-residual-two-readings.ts"
       ],
       "scriptExists": true
     },
@@ -2867,7 +2867,7 @@
         "computations/probes/kirchhoff-tellegen-ckm-light-binding-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts"
+        "folio/meqou-standard-model/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts"
       ],
       "scriptExists": true
     },
@@ -2877,7 +2877,7 @@
         "computations/probes/knot-factor-amphicheiral-BD-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/knot-factor-amphicheiral.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/knot-factor-amphicheiral.ts"
       ],
       "scriptExists": true
     },
@@ -2887,7 +2887,7 @@
         "computations/probes/knot-factor-borromean-composite-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/knot-factor-borromean-composite.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/knot-factor-borromean-composite.ts"
       ],
       "scriptExists": true
     },
@@ -2897,7 +2897,7 @@
         "computations/probes/level-3a-isobaric-symmetry-parabola.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/level-3a-two-row-isobaric-parabola-benchmark.ts"
+        "folio/meqou-empirics/observations/level-3a-two-row-isobaric-parabola-benchmark.ts"
       ],
       "scriptExists": true
     },
@@ -2907,7 +2907,7 @@
         "computations/probes/li2q-habiro-miller-speedup-benchmark-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/muon-n5-connector-and-frechet-comparison.ts"
+        "folio/meqou-empirics/observations/muon-n5-connector-and-frechet-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2917,7 +2917,7 @@
         "computations/probes/light_nuclei_a2_a3/bond-generic-z.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/light-nuclei-a2-bond-tail.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/light-nuclei-a2-bond-tail.ts"
       ],
       "scriptExists": true
     },
@@ -2927,7 +2927,7 @@
         "computations/probes/light_nuclei_a2_a3/sequential-capture-variance.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/sequential-capture-variance-factor.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/sequential-capture-variance-factor.ts"
       ],
       "scriptExists": true
     },
@@ -2937,9 +2937,9 @@
         "computations/probes/lp_bootstrap_dual_gaps/chamber-gs-model-a-b.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-graver-enumeration.ts",
-        "folio/quantum-observable-universe/nuclear-interactions/nuclear-chamber-groebner-basis.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/confinement-tower-chamber-gs.ts",
+        "folio/meqou-standard-model/nuclear-interactions/nuclear-chamber-graver-enumeration.ts",
+        "folio/meqou-standard-model/nuclear-interactions/nuclear-chamber-groebner-basis.ts"
       ],
       "scriptExists": true
     },
@@ -2949,7 +2949,7 @@
         "computations/probes/lp_bootstrap_dual_gaps/lp-bootstrap-dual-gaps.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts"
       ],
       "scriptExists": true
     },
@@ -2957,7 +2957,7 @@
       "script": "computations/probes/magnetic_moment_definition/magnetic_moment_definition_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/magnetic-axial-g-tension.ts"
+        "folio/meqou-standard-model/eightfold-way/magnetic-axial-g-tension.ts"
       ],
       "scriptExists": true
     },
@@ -2967,7 +2967,7 @@
         "computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.ts"
+        "folio/meqou-standard-model/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap.ts"
       ],
       "scriptExists": true
     },
@@ -2975,7 +2975,7 @@
       "script": "computations/probes/mtower/f3c_h3_massive_chain_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain.ts"
+        "folio/meqou-foundations/braids-and-knots/colour-ladder-massive-kenyon-chain.ts"
       ],
       "scriptExists": true
     },
@@ -2983,7 +2983,7 @@
       "script": "computations/probes/mtower/f6b_colour_tower_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/colour-tower-ladder.ts"
+        "folio/meqou-foundations/braids-and-knots/colour-tower-ladder.ts"
       ],
       "scriptExists": true
     },
@@ -2994,8 +2994,8 @@
         "computations/probes/mtower/f6b-colour-tower-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/colour-ladder-massive-kenyon-chain.ts",
-        "folio/quantum-observable-universe/braids-and-knots/colour-tower-ladder.ts"
+        "folio/meqou-foundations/braids-and-knots/colour-ladder-massive-kenyon-chain.ts",
+        "folio/meqou-foundations/braids-and-knots/colour-tower-ladder.ts"
       ],
       "scriptExists": true
     },
@@ -3005,8 +3005,8 @@
         "computations/probes/muon-n5-connector-and-frechet-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/muon-n5-connector-and-frechet.ts",
-        "folio/quantum-observable-universe/observations/muon-n5-connector-and-frechet-comparison.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/muon-n5-connector-and-frechet.ts",
+        "folio/meqou-empirics/observations/muon-n5-connector-and-frechet-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -3016,8 +3016,8 @@
         "computations/probes/muon-type-b-discharge-verify.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/type-b-muon-equipartition-discharge.ts",
-        "folio/quantum-observable-universe/observations/type-b-muon-equipartition-discharge-comparison.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/type-b-muon-equipartition-discharge.ts",
+        "folio/meqou-empirics/observations/type-b-muon-equipartition-discharge-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -3027,8 +3027,8 @@
         "computations/probes/n26_character_channels_probe.out.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/four-term-pair-nucleon-table2-data.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/four-term-pair-nucleon-table3-data.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/four-term-pair-nucleon-table2-data.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/four-term-pair-nucleon-table3-data.ts"
       ],
       "scriptExists": true
     },
@@ -3038,8 +3038,8 @@
         "computations/probes/neutron-proton-two-row-and-em-bridge-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts",
-        "folio/quantum-observable-universe/observations/neutron-proton-cottingham-kms-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/neutron-proton-isospin-two-row-em-bridge.ts",
+        "folio/meqou-empirics/observations/neutron-proton-cottingham-kms-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -3047,7 +3047,7 @@
       "script": "computations/probes/np_splitting/np_weight_reading_restatement_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/neutron-proton-mass-splitting.ts"
+        "folio/meqou-standard-model/mass-theory/neutron-proton-mass-splitting.ts"
       ],
       "scriptExists": true
     },
@@ -3057,8 +3057,8 @@
         "computations/probes/nucleon-colour-tower-symbolic-recurrence.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/rem-mtower-nucleon-colour-symbolic-data.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/mtower-nucleon-colour-recurrence-and-jtp.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/rem-mtower-nucleon-colour-symbolic-data.ts"
       ],
       "scriptExists": true
     },
@@ -3068,7 +3068,7 @@
         "computations/probes/nv-categorical-derivation-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.ts"
+        "folio/meqou-empirics/observations/n-v-leading-order-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -3078,7 +3078,7 @@
         "computations/probes/ontological-transcription-counting-tower-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.ts"
+        "folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring.ts"
       ],
       "scriptExists": true
     },
@@ -3088,7 +3088,7 @@
         "computations/probes/pauli-factor-wedderburn-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/pauli-factor-wedderburn.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/pauli-factor-wedderburn.ts"
       ],
       "scriptExists": true
     },
@@ -3098,7 +3098,7 @@
         "computations/probes/permutahedron_sweep/flag-graph-gs.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts"
       ],
       "scriptExists": true
     },
@@ -3108,7 +3108,7 @@
         "computations/probes/piece-a-corner-removal.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/piece-a-corner-removal-obligation.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/piece-a-corner-removal-obligation.ts"
       ],
       "scriptExists": true
     },
@@ -3118,7 +3118,7 @@
         "computations/probes/plancherel-weight-boundedness-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/plancherel-weight-boundedness.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness.ts"
       ],
       "scriptExists": true
     },
@@ -3128,7 +3128,7 @@
         "computations/probes/poly-q-proof.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/markov-trace-antipode-polynomial-symmetry.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-antipode-polynomial-symmetry.ts"
       ],
       "scriptExists": true
     },
@@ -3138,7 +3138,7 @@
         "computations/probes/probe-d-dressing-is-proton-net.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/deuteron-binding-dressing-proton-net.ts"
+        "folio/meqou-standard-model/nuclear-interactions/deuteron-binding-dressing-proton-net.ts"
       ],
       "scriptExists": true
     },
@@ -3148,7 +3148,7 @@
         "computations/probes/proton-muon-stokes-carrier-and-counterterm-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/proton-muon-stokes-ahat-and-factor-two-comparison.ts"
+        "folio/meqou-empirics/observations/proton-muon-stokes-ahat-and-factor-two-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -3158,7 +3158,7 @@
         "computations/probes/q-tetrahedron-algebra-k4-onsager-hinge.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.ts"
       ],
       "scriptExists": true
     },
@@ -3168,7 +3168,7 @@
         "computations/probes/qbeta_chirality_and_compton_polarizability/qbeta-chirality-and-compton.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts"
       ],
       "scriptExists": true
     },
@@ -3178,7 +3178,7 @@
         "computations/probes/qbeta-convention-d-bar-covariant-ladder-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.ts"
+        "folio/meqou-standard-model/nuclear-interactions/qbeta-convention-d-bar-parity.ts"
       ],
       "scriptExists": true
     },
@@ -3186,7 +3186,7 @@
       "script": "computations/probes/qbeta_d_frame_ck_ladder_exact_probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/def-qbeta-d-frame-ck-ladder.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/def-qbeta-d-frame-ck-ladder.ts"
       ],
       "scriptExists": true
     },
@@ -3196,9 +3196,9 @@
         "computations/qbeta-route75-multiknot-gluing-symbolic.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/q-geometry/gluing-certification-mechanical-reach.ts",
-        "folio/quantum-observable-universe/q-geometry/gluing-equations-do-not-detect-hyperbolicity.ts",
-        "folio/quantum-observable-universe/q-geometry/hyperbolic-knot-shape-fields.ts"
+        "folio/meqou-geometry-and-mass/q-geometry/gluing-certification-mechanical-reach.ts",
+        "folio/meqou-geometry-and-mass/q-geometry/gluing-equations-do-not-detect-hyperbolicity.ts",
+        "folio/meqou-geometry-and-mass/q-geometry/hyperbolic-knot-shape-fields.ts"
       ],
       "scriptExists": true
     },
@@ -3208,7 +3208,7 @@
         "computations/probes/r2core-schwinger-measure-explore.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/schwinger-measure-computational-time.ts"
+        "folio/meqou-empirics/predicted-spectra/schwinger-measure-computational-time.ts"
       ],
       "scriptExists": true
     },
@@ -3218,7 +3218,7 @@
         "computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts"
+        "folio/meqou-empirics/observations/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.ts"
       ],
       "scriptExists": true
     },
@@ -3228,7 +3228,7 @@
         "computations/probes/reeb-5g-unit-anchor-scan.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/reeb-linking-cwf-normalization.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/reeb-linking-cwf-normalization.ts"
       ],
       "scriptExists": true
     },
@@ -3238,7 +3238,7 @@
         "computations/probes/reeb-g-structural-identity.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/reeb-pn-magnitude-criticality.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/reeb-pn-magnitude-criticality.ts"
       ],
       "scriptExists": true
     },
@@ -3248,7 +3248,7 @@
         "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.ts"
       ],
       "scriptExists": true
     },
@@ -3258,7 +3258,7 @@
         "computations/probes/rho-k-markov-multiplicativity.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/rho-k-graded-expansion.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.ts"
       ],
       "scriptExists": true
     },
@@ -3268,7 +3268,7 @@
         "computations/probes/schrodinger-color-bujack-q0.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/schrodinger-color-falsifiability.ts"
+        "folio/meqou-empirics/predicted-spectra/schrodinger-color-falsifiability.ts"
       ],
       "scriptExists": true
     },
@@ -3278,9 +3278,9 @@
         "computations/probes/sm8w_eightfold_clasp_diquark_gmo/sm8w-eightfold-clasp-diquark-gmo.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/eightfold-way/baryon-octet-decomposition.ts",
-        "folio/quantum-observable-universe/eightfold-way/eightfold-open-problems.ts",
-        "folio/quantum-observable-universe/eightfold-way/meson-mass-splitting.ts"
+        "folio/meqou-standard-model/eightfold-way/baryon-octet-decomposition.ts",
+        "folio/meqou-standard-model/eightfold-way/eightfold-open-problems.ts",
+        "folio/meqou-standard-model/eightfold-way/meson-mass-splitting.ts"
       ],
       "scriptExists": true
     },
@@ -3290,7 +3290,7 @@
         "computations/probes/sm8w_ewsb_vew_mh_mz_rg/sm8w_ewsb_vew_mh_mz_rg_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs.ts"
+        "folio/meqou-annexes/appendix-standard-model/sm-params-higgs.ts"
       ],
       "scriptExists": true
     },
@@ -3300,7 +3300,7 @@
         "computations/probes/spectrahedral-phase-collapse-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/spectrahedral-phase-collapse.ts"
+        "folio/meqou-standard-model/mass-theory/spectrahedral-phase-collapse.ts"
       ],
       "scriptExists": true
     },
@@ -3310,8 +3310,8 @@
         "computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts",
-        "folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts"
+        "folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-shell-and-yukawa-mirror-coulomb.ts",
+        "folio/meqou-empirics/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -3321,7 +3321,7 @@
         "computations/probes/state-integral-qresidue-holomorphic-blocks-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/state-integral-residue-holomorphic-blocks.ts"
       ],
       "scriptExists": true
     },
@@ -3331,7 +3331,7 @@
         "computations/probes/symbolic-character-table-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/symbolic-character-table.ts"
+        "folio/meqou-standard-model/mass-theory/symbolic-character-table.ts"
       ],
       "scriptExists": true
     },
@@ -3341,7 +3341,7 @@
         "computations/probes/tetrahedral-3d-electrical-stokes-binding-table-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts"
       ],
       "scriptExists": true
     },
@@ -3351,7 +3351,7 @@
         "computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark.ts"
+        "folio/meqou-empirics/observations/half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark.ts"
       ],
       "scriptExists": true
     },
@@ -3361,7 +3361,7 @@
         "computations/probes/the_apollonius_circle_from_cal2_reproduces_exactly_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/conj-im-q-physical-role.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/conj-im-q-physical-role.ts"
       ],
       "scriptExists": true
     },
@@ -3371,7 +3371,7 @@
         "computations/probes/the_free_energy_reading_has_no_energy_spectrum_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/bond-log-ratio-is-a-free-energy.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/bond-log-ratio-is-a-free-energy.ts"
       ],
       "scriptExists": true
     },
@@ -3381,7 +3381,7 @@
         "computations/probes/three-parameters-wedderburn-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/three-parameters-wedderburn.ts"
+        "folio/meqou-standard-model/mass-theory/three-parameters-wedderburn.ts"
       ],
       "scriptExists": true
     },
@@ -3391,7 +3391,7 @@
         "computations/probes/two-component-seifert-orbital-spin-stats-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats.ts"
       ],
       "scriptExists": true
     },
@@ -3401,9 +3401,9 @@
         "computations/probes/type-b-higgs-pole-split-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/type-b-higgs-pole-split.ts",
-        "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-comparison.ts",
-        "folio/quantum-observable-universe/observations/type-b-higgs-pole-split-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/type-b-higgs-pole-split.ts",
+        "folio/meqou-empirics/observations/type-b-higgs-pole-split-comparison.ts",
+        "folio/meqou-empirics/observations/type-b-higgs-pole-split-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -3413,7 +3413,7 @@
         "computations/probes/uq-sl2-hochschild-obstruction-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction.ts"
+        "folio/meqou-geometry-and-mass/mechanics-of-the-aether/qou-obstruction-reduction.ts"
       ],
       "scriptExists": true
     },
@@ -3421,7 +3421,7 @@
       "script": "computations/probes/vacuum_heat_spectral_dimension/probe.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-laplacian-heat-dimension.ts"
+        "folio/meqou-foundations/dynamics-of-the-vacuum/q-laplacian-heat-dimension.ts"
       ],
       "scriptExists": true
     },
@@ -3431,7 +3431,7 @@
         "computations/probes/w10_continuum_ecat_intranuc_em/w10-continuum-ecat-intranuc-em.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts"
       ],
       "scriptExists": true
     },
@@ -3441,7 +3441,7 @@
         "computations/probes/w6_inhomogeneous_lepton_resolvent/w6-inhomogeneous-lepton-resolvent.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/substrate-period-mass-resolvent.ts"
       ],
       "scriptExists": true
     },
@@ -3451,7 +3451,7 @@
         "computations/probes/weak-kms-passivity-couplings-and-tau-n-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.ts"
+        "folio/meqou-standard-model/nuclear-interactions/weak-kms-passivity-and-neutron-lifetime.ts"
       ],
       "scriptExists": true
     },
@@ -3461,7 +3461,7 @@
         "computations/probes/weinberg-rg-running-and-kaon-pion-channel.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel-comparison.ts"
+        "folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -3471,7 +3471,7 @@
         "computations/probes/y-lambda-cyclotomic-factorization-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/y-lambda-cyclotomic-factorization.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/y-lambda-cyclotomic-factorization.ts"
       ],
       "scriptExists": true
     },
@@ -3481,7 +3481,7 @@
         "computations/proton-residual-rootcause.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/partition-sum-proton-residual.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/partition-sum-proton-residual.ts"
       ],
       "scriptExists": true
     },
@@ -3491,7 +3491,7 @@
         "computations/q-beta-form-a-n1-extension.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/beta-decay-energy-scale.ts"
+        "folio/meqou-standard-model/nuclear-interactions/beta-decay-energy-scale.ts"
       ],
       "scriptExists": true
     },
@@ -3501,7 +3501,7 @@
         "computations/q-beta-predicted.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/q-beta-chirality-jet-evaluation.ts"
       ],
       "scriptExists": false
     },
@@ -3511,27 +3511,27 @@
         "computations/q-pinning-50-digit.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts",
-        "folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts",
-        "folio/quantum-observable-universe/information-theory/local-substrate-q-proof.ts",
-        "folio/quantum-observable-universe/information-theory/local-substrate-q.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/figure-8-archimedean-illustration.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/mass-from-generators.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/quantum-dilog-convergence-scope.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/topological-mass-trefoil.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts",
-        "folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts",
-        "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
-        "folio/quantum-observable-universe/observations/mass-comparison-table.ts",
-        "folio/quantum-observable-universe/observations/mu-p-residual-two-readings.ts",
-        "folio/quantum-observable-universe/observations/q-deformed-nuclear-models-comparison.ts",
-        "folio/quantum-observable-universe/observations/skein-mass-relation.ts",
-        "folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts",
-        "folio/quantum-observable-universe/q-geometry/thurston-volume-additivity.ts",
+        "folio/meqou-annexes/appendix-formalisation-notes/clausen-function-mathlib-filler.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts",
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas.ts",
+        "folio/meqou-foundations/braids-and-knots/feynman-eigenbasis.ts",
+        "folio/meqou-standard-model/information-theory/local-substrate-q-proof.ts",
+        "folio/meqou-standard-model/information-theory/local-substrate-q.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/archimedean-functor-uniqueness-context.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/figure-8-archimedean-illustration.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/mass-from-generators.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/quantum-dilog-convergence-scope.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/topological-mass-trefoil.ts",
+        "folio/meqou-standard-model/mass-habiro-plancherel/gs-residue-at-root-existence.ts",
+        "folio/meqou-standard-model/mass-theory/archimedean-functor-uniqueness.ts",
+        "folio/meqou-empirics/observations/epistemic-status-of-calibrations.ts",
+        "folio/meqou-empirics/observations/mass-comparison-table.ts",
+        "folio/meqou-empirics/observations/mu-p-residual-two-readings.ts",
+        "folio/meqou-empirics/observations/q-deformed-nuclear-models-comparison.ts",
+        "folio/meqou-empirics/observations/skein-mass-relation.ts",
+        "folio/meqou-empirics/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts",
+        "folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.ts",
+        "folio/meqou-geometry-and-mass/q-geometry/thurston-volume-additivity.ts",
         "folio/speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.ts",
         "folio/speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.ts",
         "folio/speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.ts"
@@ -3544,7 +3544,7 @@
         "computations/q-pochhammer-seed.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts"
       ],
       "scriptExists": true
     },
@@ -3554,7 +3554,7 @@
         "computations/q-spectral-truncation-tower.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.ts"
+        "folio/meqou-foundations/quantum-observable-universes/q-laplacian-spectral-tower.ts"
       ],
       "scriptExists": true
     },
@@ -3564,7 +3564,7 @@
         "computations/qbeta/kashaev-remainder-omega-grade.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-surreals/kashaev-surreal.ts"
+        "folio/meqou-annexes/appendix-surreals/kashaev-surreal.ts"
       ],
       "scriptExists": true
     },
@@ -3574,7 +3574,7 @@
         "computations/qbeta/qbessel-jackson-contiguity.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity.ts"
+        "folio/meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity.ts"
       ],
       "scriptExists": true
     },
@@ -3584,7 +3584,7 @@
         "computations/qbeta/qbessel-second-order-qdifference-equation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-bessel-second-order-qdifference.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-bessel-second-order-qdifference.ts"
       ],
       "scriptExists": true
     },
@@ -3594,7 +3594,7 @@
         "computations/qbeta/qbeta-bar-even-kernel-invariant-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-bar-even-kernel-invariant.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-beta-bar-even-kernel-invariant.ts"
       ],
       "scriptExists": true
     },
@@ -3604,7 +3604,7 @@
         "computations/qbeta/qbeta-c-k-recursion-scaffold.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-recursion-from-habiro-q-difference.ts"
       ],
       "scriptExists": true
     },
@@ -3614,7 +3614,7 @@
         "computations/qbeta/qbeta-ck-sseries-operator-match.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/binding-qbeta-complex-volume.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.ts"
       ],
       "scriptExists": true
     },
@@ -3624,7 +3624,7 @@
         "computations/qbeta/qbeta-ck-truncation-bias-correction-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-k-leading-bias-correction-identity.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-beta-c-k-leading-bias-correction-identity.ts"
       ],
       "scriptExists": true
     },
@@ -3634,7 +3634,7 @@
         "computations/qbeta/qbeta-cos-resummation-d.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.ts"
+        "folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.ts"
       ],
       "scriptExists": true
     },
@@ -3642,7 +3642,7 @@
       "script": "computations/qbeta/qbeta_fmap_phi_b_root_of_unity_reference.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/phi-b-unitary-bar-odd.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/phi-b-unitary-bar-odd.ts"
       ],
       "scriptExists": true
     },
@@ -3652,7 +3652,7 @@
         "computations/qbeta/qbeta-frobenius-gram-h3.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/twisted-star-gram-radical-quotient.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/twisted-star-gram-radical-quotient.ts"
       ],
       "scriptExists": true
     },
@@ -3662,7 +3662,7 @@
         "computations/qbeta/qbeta-habiro-f-from-shape-collapse.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-over-e0-classical-vanishing.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-beta-over-e0-classical-vanishing.ts"
       ],
       "scriptExists": true
     },
@@ -3672,7 +3672,7 @@
         "computations/qbeta/qbeta-markov-trace-norm-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.ts"
       ],
       "scriptExists": true
     },
@@ -3682,7 +3682,7 @@
         "computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.ts"
+        "folio/meqou-standard-model/nuclear-interactions/nine-strand-conditional-discharge.ts"
       ],
       "scriptExists": true
     },
@@ -3692,10 +3692,10 @@
         "computations/qbeta/qbeta-per-block-paper-closed-forms.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms.ts",
-        "folio/quantum-observable-universe/mass-endomorphism/chi-v21-hoefsmit-matrix-derivation.ts",
-        "folio/quantum-observable-universe/mass-endomorphism/chi-v3-closed-form-proof.ts",
-        "folio/quantum-observable-universe/mass-endomorphism/per-block-hopf-jones-absorption-pattern.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms.ts",
+        "folio/meqou-geometry-and-mass/mass-endomorphism/chi-v21-hoefsmit-matrix-derivation.ts",
+        "folio/meqou-geometry-and-mass/mass-endomorphism/chi-v3-closed-form-proof.ts",
+        "folio/meqou-geometry-and-mass/mass-endomorphism/per-block-hopf-jones-absorption-pattern.ts"
       ],
       "scriptExists": true
     },
@@ -3705,7 +3705,7 @@
         "computations/qbeta/qbeta-qbessel-contiguity-cfinite.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-bessel-c-k-recurrence-cfinite.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-bessel-c-k-recurrence-cfinite.ts"
       ],
       "scriptExists": true
     },
@@ -3715,7 +3715,7 @@
         "computations/qbeta/qbeta-silver-ratio-pell-lucas-ck.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/stochastic-mechanics/c5-involution-leibniz-decomposition.ts"
+        "folio/meqou-standard-model/stochastic-mechanics/c5-involution-leibniz-decomposition.ts"
       ],
       "scriptExists": true
     },
@@ -3725,7 +3725,7 @@
         "computations/qbeta/qbeta-symbolic-chain-alpha-b.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c-2-eq-neg-one-structural.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/q-beta-c-2-eq-neg-one-structural.ts"
       ],
       "scriptExists": true
     },
@@ -3733,7 +3733,7 @@
       "script": "computations/qbeta/toroidal_harmonics.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/toroidal-harmonics-delta-lambda.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/toroidal-harmonics-delta-lambda.ts"
       ],
       "scriptExists": true
     },
@@ -3743,7 +3743,7 @@
         "computations/qns-crow-efolds-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/fluid-dynamics/crow-approach-amplification.ts"
+        "folio/meqou-geometry-and-mass/fluid-dynamics/crow-approach-amplification.ts"
       ],
       "scriptExists": true
     },
@@ -3753,7 +3753,7 @@
         "computations/reeb-flow-garside-closed-form-verification.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/six-canonical-knot-operators.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/six-canonical-knot-operators.ts"
       ],
       "scriptExists": true
     },
@@ -3763,8 +3763,8 @@
         "computations/rho-k-graded-atomic-mass.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/rho-k-graded-expansion.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion-accuracy.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/rho-k-graded-expansion.ts"
       ],
       "scriptExists": true
     },
@@ -3774,7 +3774,7 @@
         "computations/rho-k-h3a-co-casimir.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-cocasimir-refuted-deuteron.ts"
       ],
       "scriptExists": true
     },
@@ -3784,7 +3784,7 @@
         "computations/rho-k-h3a-gg-trajectory.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -3794,8 +3794,8 @@
         "computations/rho-k-h3a-lp-dual.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/rationalized-dual-slack-certificate.ts",
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -3805,7 +3805,7 @@
         "computations/rho-k-h3a-refinement.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/rho-k-h3a-refinement.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/rho-k-h3a-refinement.ts"
       ],
       "scriptExists": true
     },
@@ -3815,7 +3815,7 @@
         "computations/rigid-monoidal-gap-invariance.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/prop-rigid-monoidal-structural-gap-invariance.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/prop-rigid-monoidal-structural-gap-invariance.ts"
       ],
       "scriptExists": true
     },
@@ -3825,8 +3825,8 @@
         "computations/rosso-jones-three-strand-delta-q.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/torus-knot-delta-q-writhe.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/torus-knot-top-channel-decoration.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/torus-knot-delta-q-writhe.ts",
+        "folio/meqou-standard-model/mass-habiro-plancherel/torus-knot-top-channel-decoration.ts"
       ],
       "scriptExists": true
     },
@@ -3836,7 +3836,7 @@
         "computations/rt-c23-singlet-sign-core.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/em-spectral-completeness.ts"
+        "folio/meqou-standard-model/mass-theory/em-spectral-completeness.ts"
       ],
       "scriptExists": true
     },
@@ -3846,7 +3846,7 @@
         "computations/sdp-gamma-gamma-to-qqbar.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/photon-channel-wedderburn-chain.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/photon-channel-wedderburn-chain.ts"
       ],
       "scriptExists": true
     },
@@ -3856,7 +3856,7 @@
         "computations/shift-from-nf-basis.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/confinement-nf-partial-proof.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/confinement-nf-partial-proof.ts"
       ],
       "scriptExists": true
     },
@@ -3866,7 +3866,7 @@
         "computations/sigma-f-electron-shell-chain.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/shell-closure-stability.ts"
+        "folio/meqou-standard-model/nuclear-interactions/shell-closure-stability.ts"
       ],
       "scriptExists": true
     },
@@ -3876,8 +3876,8 @@
         "computations/sigma-shell-from-beta-chain.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation-table-data.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/sigma-shell-from-beta-chain-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -3887,7 +3887,7 @@
         "computations/snappy-cusp-seeding.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/shared-denominator-cusp-holonomy.ts"
       ],
       "scriptExists": true
     },
@@ -3897,8 +3897,8 @@
         "computations/spacetime/pachner-2-3-regge-cocycle.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/bring-joukowski-aw3-q-heun-accessory-remark.ts",
-        "folio/quantum-observable-universe/fluid-dynamics/unimodular-td-cometric-viscosity-reconciliation.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/bring-joukowski-aw3-q-heun-accessory-remark.ts",
+        "folio/meqou-standard-model/nuclear-interactions/unimodular-td-cometric-viscosity-reconciliation.ts"
       ],
       "scriptExists": true
     },
@@ -3908,11 +3908,11 @@
         "computations/spectral-decomposition-qvalue-d.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/spectral-decomposition-qvalue.ts",
-        "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-comparison.ts",
-        "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-geometric.ts",
-        "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-interpretation.ts",
-        "folio/quantum-observable-universe/predicted-spectra/spectral-decomposition-qvalue-table1-data.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/spectral-decomposition-qvalue.ts",
+        "folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-comparison.ts",
+        "folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-geometric.ts",
+        "folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-interpretation.ts",
+        "folio/meqou-empirics/predicted-spectra/spectral-decomposition-qvalue-table1-data.ts"
       ],
       "scriptExists": true
     },
@@ -3922,8 +3922,8 @@
         "computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts",
-        "folio/quantum-observable-universe/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.ts"
+        "folio/meqou-empirics/observations/coupled-qou-beyond-sm-predictive-system-comparison.ts",
+        "folio/meqou-standard-model/sm-forces-and-charges/coupled-qou-beyond-sm-predictive-system.ts"
       ],
       "scriptExists": true
     },
@@ -3933,9 +3933,9 @@
         "computations/standard_model/electroweak-unitarity-triangle.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts",
-        "folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-comparison.ts",
-        "folio/quantum-observable-universe/observations/electroweak-unitarity-triangle-conjecture.ts"
+        "folio/meqou-standard-model/nuclear-interactions/electroweak-unitarity-triangle-and-weinberg-rg.ts",
+        "folio/meqou-empirics/observations/electroweak-unitarity-triangle-comparison.ts",
+        "folio/meqou-empirics/observations/electroweak-unitarity-triangle-conjecture.ts"
       ],
       "scriptExists": true
     },
@@ -3945,8 +3945,8 @@
         "computations/standard_model/heavy-quark-unification-rg.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.ts"
+        "folio/meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog-comparison.ts",
+        "folio/meqou-annexes/appendix-standard-model/heavy-quark-pendleton-ross-georgi-jarlskog.ts"
       ],
       "scriptExists": true
     },
@@ -3956,7 +3956,7 @@
         "computations/standard_model/higgs-quartic-plancherel-rg.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/sm-params-higgs-mass.ts"
+        "folio/meqou-annexes/appendix-standard-model/sm-params-higgs-mass.ts"
       ],
       "scriptExists": true
     },
@@ -3966,8 +3966,8 @@
         "computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts",
-        "folio/quantum-observable-universe/particles-defined/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts"
+        "folio/meqou-empirics/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.ts",
+        "folio/meqou-standard-model/particles-defined/miyazawa-mec-twostage-mb-and-cat6-pion-scales.ts"
       ],
       "scriptExists": true
     },
@@ -3977,7 +3977,7 @@
         "computations/standard_model/ntable-hadron-tower-gravity.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/strand-charges-are-holomorphic-differentials.ts"
+        "folio/meqou-annexes/appendix-standard-model/strand-charges-are-holomorphic-differentials.ts"
       ],
       "scriptExists": true
     },
@@ -3987,7 +3987,7 @@
         "computations/standard_model/ntable-ln-bring-bloch-borromean.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/brunnian-property-of-borromean.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/brunnian-property-of-borromean.ts"
       ],
       "scriptExists": true
     },
@@ -3997,7 +3997,7 @@
         "computations/standard_model/ntable-n18-n43-f12.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/quantum-pressure-gradient-braided-origin.ts"
+        "folio/meqou-annexes/appendix-standard-model/quantum-pressure-gradient-braided-origin.ts"
       ],
       "scriptExists": true
     },
@@ -4007,7 +4007,7 @@
         "computations/standard_model/ntable-n32-n24-n44-f3.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/particles-defined/antiparticle.ts"
+        "folio/meqou-standard-model/particles-defined/antiparticle.ts"
       ],
       "scriptExists": true
     },
@@ -4017,7 +4017,7 @@
         "computations/standard_model/ntable-n46-torus-weight-sl3-modular.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.ts"
+        "folio/meqou-foundations/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.ts"
       ],
       "scriptExists": true
     },
@@ -4027,7 +4027,7 @@
         "computations/standard_model/ntable-n50-n20-n64.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/gqou-row-channel-dictionary.ts"
+        "folio/meqou-annexes/appendix-standard-model/gqou-row-channel-dictionary.ts"
       ],
       "scriptExists": true
     },
@@ -4037,7 +4037,7 @@
         "computations/standard_model/ntable-n64-su2-jpsi-fluxtube.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/two-port-transfer-channel-calculus.ts"
+        "folio/meqou-annexes/appendix-standard-model/two-port-transfer-channel-calculus.ts"
       ],
       "scriptExists": true
     },
@@ -4047,7 +4047,7 @@
         "computations/standard_model/ntable-neutral-lepton-ew.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/lepton-word-gauge-ledger.ts"
+        "folio/meqou-annexes/appendix-standard-model/lepton-word-gauge-ledger.ts"
       ],
       "scriptExists": true
     },
@@ -4057,7 +4057,7 @@
         "computations/standard_model/ntable-roots-n26-n46-n67.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/particles-defined/borromean-baryon.ts"
+        "folio/meqou-standard-model/particles-defined/borromean-baryon.ts"
       ],
       "scriptExists": true
     },
@@ -4067,7 +4067,7 @@
         "computations/standard_model/ntable-tier2-n12-boson-swap-audit.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order.ts"
       ],
       "scriptExists": true
     },
@@ -4077,8 +4077,8 @@
         "computations/standard_model/ntable-tier2-n26-borromean-orientation.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.ts",
-        "folio/quantum-observable-universe/observations/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.ts"
+        "folio/meqou-standard-model/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.ts",
+        "folio/meqou-empirics/observations/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -4088,7 +4088,7 @@
         "computations/standard_model/ntable-tier2-n64-bring-s5-isotropy.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.ts"
+        "folio/meqou-geometry-and-mass/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.ts"
       ],
       "scriptExists": true
     },
@@ -4098,7 +4098,7 @@
         "computations/standard_model/ntable-tier2-n68-braiding-n20-euler.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.ts"
+        "folio/meqou-foundations/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.ts"
       ],
       "scriptExists": true
     },
@@ -4108,9 +4108,9 @@
         "computations/standard_model/seesaw-pmns-weinberg-lock.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-comparison.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.ts"
+        "folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-comparison.ts",
+        "folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-conjecture.ts",
+        "folio/meqou-annexes/appendix-standard-model/bring-a4-seesaw-pmns-weinberg-lock.ts"
       ],
       "scriptExists": true
     },
@@ -4120,13 +4120,13 @@
         "computations/standard_model/sm-completeness-and-obstructions.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/physics-sm-completeness-against-qou-question.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/physics-sm-infrared-completeness-branch.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/physics-sm-infrared-incompleteness-branch.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm.ts"
+        "folio/meqou-annexes/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.ts",
+        "folio/meqou-annexes/appendix-standard-model/physics-sm-completeness-against-qou-question.ts",
+        "folio/meqou-annexes/appendix-standard-model/physics-sm-infrared-completeness-branch.ts",
+        "folio/meqou-annexes/appendix-standard-model/physics-sm-infrared-incompleteness-branch.ts",
+        "folio/meqou-annexes/appendix-standard-model/qou-flat-d4-operator-exhaustion.ts",
+        "folio/meqou-annexes/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27.ts",
+        "folio/meqou-annexes/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm.ts"
       ],
       "scriptExists": true
     },
@@ -4136,7 +4136,7 @@
         "computations/standard_model/sm-ffw-rows5-20-rows31-35.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/qou-flat-d4-operator-exhaustion-proof.ts"
+        "folio/meqou-annexes/appendix-standard-model/qou-flat-d4-operator-exhaustion-proof.ts"
       ],
       "scriptExists": true
     },
@@ -4146,7 +4146,7 @@
         "computations/standard_model/sm-ffz-vertex-row34-mirror.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.ts"
+        "folio/meqou-annexes/appendix-standard-model/tetrahedral-drift-sweedler-mean-and-euler-operator.ts"
       ],
       "scriptExists": true
     },
@@ -4156,7 +4156,7 @@
         "computations/standard_model/sm-molien-kaon34-d6order.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof.ts"
+        "folio/meqou-annexes/appendix-standard-model/qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof.ts"
       ],
       "scriptExists": true
     },
@@ -4166,7 +4166,7 @@
         "computations/standard_model/sm-row36-thetabar-n47.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/nearest-neighbor-complex-cayley-su3.ts"
+        "folio/meqou-annexes/appendix-standard-model/nearest-neighbor-complex-cayley-su3.ts"
       ],
       "scriptExists": true
     },
@@ -4176,7 +4176,7 @@
         "computations/standard_model/sm_weinberg_gim_neutral_current_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/sm-hypercharge-invariant.ts"
+        "folio/meqou-annexes/appendix-standard-model/sm-hypercharge-invariant.ts"
       ],
       "scriptExists": true
     },
@@ -4186,8 +4186,8 @@
         "computations/standard_model/strong-coupling-upward-rg-audit.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/exact-two-loop-qcd-upward-compression.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/sm-params-strong-coupling.ts"
+        "folio/meqou-annexes/appendix-standard-model/exact-two-loop-qcd-upward-compression.ts",
+        "folio/meqou-annexes/appendix-standard-model/sm-params-strong-coupling.ts"
       ],
       "scriptExists": true
     },
@@ -4197,7 +4197,7 @@
         "computations/standard_model/strong-cp-su3-audit.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/nearest-neighbor-complex-cayley-su3-comparison.ts"
+        "folio/meqou-annexes/appendix-standard-model/nearest-neighbor-complex-cayley-su3-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -4207,7 +4207,7 @@
         "computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha-comparison.ts"
+        "folio/meqou-annexes/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -4217,7 +4217,7 @@
         "computations/standard_model/weinberg_table37c_rg_and_321_audit_probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.ts"
+        "folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.ts"
       ],
       "scriptExists": true
     },
@@ -4227,9 +4227,9 @@
         "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.ts",
-        "folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg.ts"
+        "folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-comparison.ts",
+        "folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.ts",
+        "folio/meqou-annexes/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg.ts"
       ],
       "scriptExists": true
     },
@@ -4239,7 +4239,7 @@
         "computations/substrate/deuteron-tower-fusion-frame-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-theory/deuteron-fusion-frame.ts"
+        "folio/meqou-standard-model/mass-theory/deuteron-fusion-frame.ts"
       ],
       "scriptExists": true
     },
@@ -4249,7 +4249,7 @@
         "computations/substrate/hecke-core-symbolic-migration.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.ts"
+        "folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -4257,7 +4257,7 @@
       "script": "computations/substrate/hecke_core.py",
       "witnesses": [],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation.ts"
+        "folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -4267,7 +4267,7 @@
         "computations/substrate/toroidal-level-selection-three-strand-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/braids-and-knots/three-strand-color-winding-rigidity.ts"
+        "folio/meqou-foundations/braids-and-knots/three-strand-color-winding-rigidity.ts"
       ],
       "scriptExists": true
     },
@@ -4277,7 +4277,7 @@
         "computations/substrate/whipple-rotation-involution-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/whipple-rotation-intertwining.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/whipple-rotation-intertwining.ts"
       ],
       "scriptExists": true
     },
@@ -4287,7 +4287,7 @@
         "computations/sweeps/paper-six-term-isotope-sweep.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/six-term-per-derivation-weights.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/six-term-per-derivation-weights.ts"
       ],
       "scriptExists": true
     },
@@ -4297,7 +4297,7 @@
         "computations/t35-weak-vertex.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/hadron-half-life-verification.ts"
+        "folio/meqou-empirics/observations/hadron-half-life-verification.ts"
       ],
       "scriptExists": true
     },
@@ -4307,7 +4307,7 @@
         "computations/term6-full-pole-sum.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/gs-residue-at-root-existence.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/gs-residue-at-root-existence.ts"
       ],
       "scriptExists": true
     },
@@ -4317,7 +4317,7 @@
         "computations/term6-residues-at-roots.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/six-term-mass-formula-complete.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/six-term-mass-formula-complete.ts"
       ],
       "scriptExists": true
     },
@@ -4327,7 +4327,7 @@
         "computations/toffoli-lp-stability.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/information-theory/toffoli-lp-stability.ts"
+        "folio/meqou-standard-model/information-theory/toffoli-lp-stability.ts"
       ],
       "scriptExists": true
     },
@@ -4337,9 +4337,9 @@
         "computations/tr-m-atom-via-transfer.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts",
-        "folio/quantum-observable-universe/mass-archimedean-realisation/schur-weyl-mass-decomposition.ts",
-        "folio/quantum-observable-universe/mass-habiro-plancherel/e-infinity-page-identifications.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/hecke-gs-monotone-transfer.ts",
+        "folio/meqou-standard-model/mass-archimedean-realisation/schur-weyl-mass-decomposition.ts",
+        "folio/meqou-standard-model/mass-habiro-plancherel/e-infinity-page-identifications.ts"
       ],
       "scriptExists": true
     },
@@ -4349,9 +4349,9 @@
         "computations/tr-m-q-hecke-seminormal.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-endomorphism/q-hecke-seminormal-character-closure.ts",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table1-data.ts",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/q-hecke-seminormal-character-closure.ts",
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table1-data.ts",
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.ts"
       ],
       "scriptExists": true
     },
@@ -4361,7 +4361,7 @@
         "computations/two-filtration-bridge-small-cases.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mechanics-of-the-aether/two-filtration-bridge-small-cases.ts"
+        "folio/meqou-geometry-and-mass/mechanics-of-the-aether/two-filtration-bridge-small-cases.ts"
       ],
       "scriptExists": true
     },
@@ -4371,7 +4371,7 @@
         "computations/unified-low-isotope-predictor.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/atom-word-mass-derivation.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/atom-word-mass-derivation.ts"
       ],
       "scriptExists": true
     },
@@ -4381,7 +4381,7 @@
         "computations/unified-mass-molecular.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/molecular-construction/molecular-braid.ts"
+        "folio/meqou-standard-model/molecular-construction/molecular-braid.ts"
       ],
       "scriptExists": true
     },
@@ -4391,8 +4391,8 @@
         "computations/vdw-pskew-sinh-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/information-theory/vdw-pskew-isolation-interpretation.ts",
-        "folio/quantum-observable-universe/information-theory/vdw-pskew-isolation.ts"
+        "folio/meqou-standard-model/information-theory/vdw-pskew-isolation-interpretation.ts",
+        "folio/meqou-standard-model/information-theory/vdw-pskew-isolation.ts"
       ],
       "scriptExists": true
     },
@@ -4402,7 +4402,7 @@
         "computations/weak-symmetric-normalization-value.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/weak-symmetric-normalization.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/weak-symmetric-normalization.ts"
       ],
       "scriptExists": true
     },
@@ -4412,7 +4412,7 @@
         "computations/wedderburn-mass-table-convention-d.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/mass-table-z1-20-table-data.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/mass-table-z1-20-table-data.ts"
       ],
       "scriptExists": true
     },
@@ -4422,7 +4422,7 @@
         "computations/y-lambda-macdonald-telescope.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-habiro-plancherel/macdonald-hook-telescope.ts"
+        "folio/meqou-standard-model/mass-habiro-plancherel/macdonald-hook-telescope.ts"
       ],
       "scriptExists": true
     },
@@ -4432,7 +4432,7 @@
         "computations/probes/permutahedron_sweep/dense-permutahedron-sweep.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts"
+        "folio/meqou-annexes/appendix-mass-binding-algorithms/hecke-permutahedron-sweep.ts"
       ],
       "scriptExists": true
     },
@@ -4442,7 +4442,7 @@
         "docs/audits/2026-05-01-per-braid-tower.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/mass-archimedean-realisation/per-braid-mass-tower.ts"
+        "folio/meqou-standard-model/mass-archimedean-realisation/per-braid-mass-tower.ts"
       ],
       "scriptExists": true
     },
@@ -4452,7 +4452,7 @@
         "computations/accuracy/accuracy-headlines.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/introduction/intro-key-results.ts"
+        "folio/meqou-foundations/introduction/intro-key-results.ts"
       ],
       "scriptExists": true
     }

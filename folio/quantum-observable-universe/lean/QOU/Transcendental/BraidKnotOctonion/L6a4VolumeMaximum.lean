@@ -1,6 +1,7 @@
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity
 import QOU.Transcendental.BraidKnotOctonion.RivinConcavity.StrictConcaveOnTetVolLine
 import ToricConicOpt.L6a4AngleStructure
+import QOU.MassTheory.L6a4TetSum
 import ToricConicOpt.ConcaveOnSum
 import Mathlib.Analysis.Convex.Deriv
 import QOU.Core.L6a4SegmentLine
@@ -75,7 +76,7 @@ noncomputable def lineTerm (p x : Pt) (t : Fin 8) (s : ℝ) : ℝ :=
 noncomputable def line (p x : Pt) (s : ℝ) : ℝ := ∑ t, lineTerm p x t s
 
 -- `tet_sum` (the eight per-tetrahedron sums of a feasible point) is algebra on the gluing
--- data and lives beside `GA`: `QOU.Knot.L6a4AngleStructure.tet_sum`.
+-- data: `QOU.Knot.L6a4AngleStructure.tet_sum` in `QOU.MassTheory.L6a4TetSum`.
 
 -- `pos_on_segment` (convexity over an ordered ring): `QOU.Core.L6a4SegmentLine.pos_on_segment`.
 

@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-sm-term-completeness-by-formula",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sm-term-completeness-by-formula",
+  "kind": "remark",
+  "title": "Formula by formula",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-pair-terms",
+    "papers/meqou-annexes/blocks/prop-sm-many-body-terms",
+    "papers/meqou-annexes/blocks/prop-sm-grid-terms",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin",
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-strands",
+    "papers/meqou-annexes/blocks/prop-sm-isospin-from-colour",
+    "papers/meqou-annexes/blocks/prop-sm-bond-from-colour",
+    "papers/meqou-annexes/blocks/prop-sm-term-lists",
+    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/rem-alpha-decay-gamow-tunneling",
+    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-annexes/blocks/alg-tetrahedral-simplicial-nuclear-binding"
+  ],
+  "tags": [
+    "completeness",
+    "mass",
+    "binding",
+    "beta-decay",
+    "alpha-decay",
+    "fine-structure",
+    "running-coupling"
+  ],
+  "text": "sm-term-completeness-by-formula.md",
+  "provenance": "authored"
+}

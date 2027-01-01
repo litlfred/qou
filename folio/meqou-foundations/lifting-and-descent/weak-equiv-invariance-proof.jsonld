@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-weak-equiv-invariance",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-equiv-invariance",
+  "kind": "proof",
+  "title": "Proof of Weak equivalence invariance of physical states",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-weak-equiv-invariance",
+    "papers/meqou-foundations/blocks/prop-vacuum-state",
+    "papers/meqou-foundations/blocks/lem-descent",
+    "papers/meqou-foundations/blocks/def-direct-limit-algebra"
+  ],
+  "text": "weak-equiv-invariance-proof.md",
+  "provenance": "authored"
+}

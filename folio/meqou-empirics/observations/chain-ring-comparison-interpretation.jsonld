@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-chain-ring-comparison-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chain-ring-comparison-interpretation",
+  "kind": "remark",
+  "title": "Parameter-free derivation chain and the factor of $1/2$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-chain-ring-comparison",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",
+    "papers/meqou-standard-model/blocks/rem-chain-ring-energy",
+    "papers/meqou-empirics/blocks/tbl-chain-ring-comparison-table1-data",
+    "papers/meqou-empirics/blocks/tbl-chain-ring-comparison-table2-data",
+    "papers/meqou-standard-model/blocks/prop-no-free-scale"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-chain-ring-comparison",
+  "tags": [
+    "comparison",
+    "experimental",
+    "theoretical",
+    "ring-closure",
+    "substrate-parameter"
+  ],
+  "text": "chain-ring-comparison-interpretation.md",
+  "provenance": "authored"
+}

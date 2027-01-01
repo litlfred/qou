@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hecke-charge-mass-duality",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hecke-charge-mass-duality",
+  "kind": "remark",
+  "title": "Charge--mass duality via the Frobenius pairing",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-crossing-energy",
+    "papers/meqou-standard-model/blocks/prop-hecke-mass-trace",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-standard-model/blocks/def-coulomb-charge"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-hecke-mass-trace",
+  "tags": [
+    "hecke-algebra",
+    "charge",
+    "mass",
+    "duality",
+    "frobenius-pairing",
+    "vertex-operator"
+  ],
+  "text": "hecke-charge-mass-duality.md",
+  "provenance": "authored"
+}

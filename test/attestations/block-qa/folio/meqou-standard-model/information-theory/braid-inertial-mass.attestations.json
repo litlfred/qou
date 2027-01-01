@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/information-theory/braid-inertial-mass",
+    "path": "folio/meqou-standard-model/information-theory/braid-inertial-mass"
+  },
+  "criteria": {
+    "wall-base-ring-minimal": [
+      {
+        "field_hash": {
+          "md": "c13325f6424e",
+          "ts": "f9948b6345e4",
+          "lean": "f8ce5d706c9a",
+          "lean_statement": "7eedc12dc88a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU/Core/CategoricalHamiltonianLegendre.lean :: braidInertialMass: definition depends only on the Frobenius-Hopf quantum universe holonomy mass and speed of light, requiring zero Wigner observability axioms.",
+        "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      }
+    ]
+  }
+}

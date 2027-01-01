@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mahler1960",
+  "type": "article-journal",
+  "title": "An application of Jensen's formula to polynomials",
+  "author": [
+    {
+      "family": "Mahler",
+      "given": "Kurt"
+    }
+  ],
+  "container-title": "Mathematika",
+  "volume": "7",
+  "issue": "2",
+  "page": "98-100",
+  "issued": {
+    "date-parts": [
+      [
+        1960
+      ]
+    ]
+  },
+  "DOI": "10.1112/S0025579300001637",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

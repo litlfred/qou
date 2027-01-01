@@ -9,6 +9,13 @@ No empirical value enters; nothing is fitted.
 """
 import json, itertools, sys
 from fractions import Fraction as F
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+_SUBSTRATE_PY = HERE.parents[2] / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 
 def make(q):
     one = q / q
@@ -93,4 +100,9 @@ out["unbalanced_vs_balanced"] = {"labels": J, "per_term": ratios,
     "constant_power": len({r["balanced/unbalanced term"] for r in ratios}) == 1}
 out["q0Anchor"] = "independent"
 out["q0AnchorReason"] = "symbolic q and the test value q = 3/2 only; never evaluates at the aether modulus q0"
+out["scriptFile"] = "computations/probes/racah_schulten_gordon/racah_sg_check.py"
+WitnessBuilder.stamp_staleness_metadata(
+    out, script_path=__file__, engine="sympy", q0_anchor=False
+)
+atomic_write_json(HERE / "racah_sg_check.witness.json", out, indent=1, ensure_ascii=False)
 print(json.dumps(out, indent=1))

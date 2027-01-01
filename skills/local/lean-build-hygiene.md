@@ -57,10 +57,13 @@ nice -n 15 bash scripts/lean-overlay-env.sh init
 nice -n 15 bash scripts/lean-overlay-env.sh build <LibOrQOU>/<Path>.lean
 
 # 3. Check downstream importers or content-block siblings against your rebuilt .olean
-nice -n 15 bash scripts/lean-overlay-env.sh check folio/quantum-observable-universe/<chapter>/<block>.lean
+#    (post-#21664 5-volume split: folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/<chapter>/<block>.lean)
+nice -n 15 bash scripts/lean-overlay-env.sh check folio/meqou-<vol>/<chapter>/<block>.lean
 ```
 
-> **Trap warning:** Never create a hand-rolled partial `LEAN_PATH=/tmp/my-ovl:$LEAN_PATH` directory! Lean resolves a namespace prefix in the **first** matching root and does **not** fall through for sibling modules. Always use `lean-overlay-env.sh init`.
+> **Trap warning:** Never create a hand-rolled partial `LEAN_PATH=/tmp/my-ovl:$LEAN_PATH` directory! Lean resolves a namespace prefix in the **first** matching root and does **not** fall through for sibling modules. Always use a complete symlink farm (`lean-overlay-env.sh init`).
+>
+> **Lean `v4.35.0` 5-artifact module overlay requirement (`2026-12-30`):** In Lean `v4.35.0`'s module system, every compiled module emits **five** sibling files under `.lake/build/lib/lean/`: `<Mod>.olean`, `<Mod>.olean.server`, `<Mod>.olean.private`, `<Mod>.ir`, and `<Mod>.ir.sig`. Note that `scripts/lean-overlay-env.sh` (authored under `v4.24.0`) currently links and unlinks only `*.olean`. On `v4.35.0`, any symlink-farm overlay (`/tmp/lean-ovl-*`, cleaned via `trap 'rm -rf "$OVL"' EXIT INT TERM`) **must** mirror all 5 artifact extensions (`*.olean`, `*.olean.server`, `*.olean.private`, `*.ir`, `*.ir.sig`) across every `LEAN_PATH` root, and before compiling `<out>.olean` with `lean -o`, **must** unlink all 5 sibling symlinks (`rm -f "$out" "${out}.server" "${out}.private" "${out%.olean}.ir" "${out%.olean}.ir.sig"`). Omitting the auxiliary links breaks downstream imports that load server/private/IR data; omitting the auxiliary unlinks writes `.olean.server`/`.olean.private`/`.ir`/`.ir.sig` through unbroken symlinks directly into the shared `.lake` cache.
 
 ### B. Compiling a multi-file dependency cone
 

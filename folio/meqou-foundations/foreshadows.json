@@ -1,0 +1,3333 @@
+{
+  "schema": "foreshadows/v1",
+  "paper": "quantum-observable-universe",
+  "generated_from": "block .md narratives (](#kind:label) links + `kind:label` mentions), filtered to labels later in reading order and absent from uses[], unioned with the manifest's declared foreshadows[]",
+  "note": "GENERATED — do not hand-edit. Rebuild with `bun run cat-harness-tools/pipeline/build-foreshadows.ts <paper>`. The QA checkers derive the same data from source on every run and never read this file, so it cannot go stale in a way that changes a verdict.",
+  "totals": {
+    "blocks": 306,
+    "derived": 610,
+    "declared": 40,
+    "effective": 650
+  },
+  "blocks": {
+    "conj:algebraic-geometric-dilog-equivalence": {
+      "derived": [
+        "conj:shared-denominator-cusp-holonomy"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:shared-denominator-cusp-holonomy"
+      ]
+    },
+    "conj:alpha-em-two-loop-bloch-schwinger": {
+      "derived": [
+        "conj:em-coupling-form-b-additive",
+        "conj:proton-borromean-assembly"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:em-coupling-form-b-additive",
+        "conj:proton-borromean-assembly"
+      ]
+    },
+    "conj:archimedean-functor-uniqueness": {
+      "derived": [],
+      "declared": [
+        "conj:dilogarithm-archimedean-limit"
+      ],
+      "effective": [
+        "conj:dilogarithm-archimedean-limit"
+      ]
+    },
+    "conj:b1-hyperbolic-rows-theorem": {
+      "derived": [
+        "tbl:b1-hyperbolic-rows-theorem-table1-data",
+        "tbl:b1-hyperbolic-rows-theorem-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:b1-hyperbolic-rows-theorem-table1-data",
+        "tbl:b1-hyperbolic-rows-theorem-table2-data"
+      ]
+    },
+    "conj:braid-boost-inertial-equivalence": {
+      "derived": [
+        "prop:mass-energy"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:mass-energy"
+      ]
+    },
+    "conj:crystal-basis-resolves-mass-tower-open-problems": {
+      "derived": [
+        "rem:crystal-basis-resolves-mass-tower-open-problems-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:crystal-basis-resolves-mass-tower-open-problems-context"
+      ]
+    },
+    "conj:double-magic-delta-i-bound": {
+      "derived": [
+        "tbl:double-magic-delta-i-bound-table1-data",
+        "tbl:double-magic-delta-i-bound-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:double-magic-delta-i-bound-table1-data",
+        "tbl:double-magic-delta-i-bound-table2-data"
+      ]
+    },
+    "conj:e-hartree-categorical-derivation": {
+      "derived": [
+        "tbl:e-hartree-categorical-derivation-table10-data",
+        "tbl:e-hartree-categorical-derivation-table11-data",
+        "tbl:e-hartree-categorical-derivation-table12-data",
+        "tbl:e-hartree-categorical-derivation-table13-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:e-hartree-categorical-derivation-table10-data",
+        "tbl:e-hartree-categorical-derivation-table11-data",
+        "tbl:e-hartree-categorical-derivation-table12-data",
+        "tbl:e-hartree-categorical-derivation-table13-data"
+      ]
+    },
+    "conj:g-action-on-aether": {
+      "derived": [
+        "tbl:g-action-on-aether-table1-data",
+        "tbl:g-action-on-aether-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:g-action-on-aether-table1-data",
+        "tbl:g-action-on-aether-table2-data"
+      ]
+    },
+    "conj:gravitational-coupling-fefferman": {
+      "derived": [
+        "prop:gravity-trace-equation-dim3"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:gravity-trace-equation-dim3"
+      ]
+    },
+    "ident:mass-endomorphism-tower": {
+      "derived": [
+        "rem:mass-endomorphism-tower-phi-q-history"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:mass-endomorphism-tower-phi-q-history"
+      ]
+    },
+    "prop:stratified-functional-stratum-probe-isolation": {
+      "derived": [
+        "tbl:mass-tower-coefficient-stratification-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:mass-tower-coefficient-stratification-table1-data"
+      ]
+    },
+    "conj:p-from-braid-mirror": {
+      "derived": [
+        "def:positron-knot"
+      ],
+      "declared": [],
+      "effective": [
+        "def:positron-knot"
+      ]
+    },
+    "conj:palindromicity-orbital-type": {
+      "derived": [
+        "tbl:palindromicity-orbital-type-table1-data",
+        "tbl:palindromicity-orbital-type-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:palindromicity-orbital-type-table1-data",
+        "tbl:palindromicity-orbital-type-table2-data"
+      ]
+    },
+    "conj:phi-q-aj-machinery-identification": {
+      "derived": [
+        "rem:phi-q-aj-machinery-identification-details"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:phi-q-aj-machinery-identification-details"
+      ]
+    },
+    "conj:proton-borromean-assembly": {
+      "derived": [
+        "def:muon-lepton-relation"
+      ],
+      "declared": [],
+      "effective": [
+        "def:muon-lepton-relation"
+      ]
+    },
+    "conj:qou-infra-discharges-goncharov-zeta5": {
+      "derived": [
+        "tbl:qou-infra-discharges-goncharov-zeta5-table1-data",
+        "tbl:qou-infra-discharges-goncharov-zeta5-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:qou-infra-discharges-goncharov-zeta5-table1-data",
+        "tbl:qou-infra-discharges-goncharov-zeta5-table2-data"
+      ]
+    },
+    "conj:qou-motivic-galois-instance": {
+      "derived": [
+        "ex:qou-motivic-galois-instance-per-cell",
+        "rem:qou-motivic-galois-instance-verification"
+      ],
+      "declared": [],
+      "effective": [
+        "ex:qou-motivic-galois-instance-per-cell",
+        "rem:qou-motivic-galois-instance-verification"
+      ]
+    },
+    "conj:quantum-dilogarithm-stratified": {
+      "derived": [
+        "rem:quantum-dilogarithm-stratified-partial-argument"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:quantum-dilogarithm-stratified-partial-argument"
+      ]
+    },
+    "conj:shell-closure-nf-term-count": {
+      "derived": [
+        "tbl:shell-closure-nf-term-count-table1-data",
+        "tbl:shell-closure-nf-term-count-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:shell-closure-nf-term-count-table1-data",
+        "tbl:shell-closure-nf-term-count-table2-data"
+      ]
+    },
+    "conj:shell-transition-knot": {
+      "derived": [
+        "tbl:shell-transition-knot-table1-data",
+        "tbl:shell-transition-knot-table2-data",
+        "tbl:shell-transition-knot-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:shell-transition-knot-table1-data",
+        "tbl:shell-transition-knot-table2-data",
+        "tbl:shell-transition-knot-table3-data"
+      ]
+    },
+    "conj:three-calibration-inputs": {
+      "derived": [
+        "rem:three-calibration-inputs-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:three-calibration-inputs-context"
+      ]
+    },
+    "prop:topological-mass": {
+      "derived": [
+        "prf:topological-mass"
+      ],
+      "declared": [],
+      "effective": [
+        "prf:topological-mass"
+      ]
+    },
+    "cor:spectral-decomposition-qvalue": {
+      "derived": [
+        "rem:spectral-decomposition-qvalue-interpretation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:spectral-decomposition-qvalue-interpretation"
+      ]
+    },
+    "def:atomic-braid": {
+      "derived": [
+        "tbl:atomic-braid-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:atomic-braid-table1-data"
+      ]
+    },
+    "def:borromean-quark": {
+      "derived": [
+        "tbl:borromean-quark-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:borromean-quark-table-data"
+      ]
+    },
+    "def:canonical-braid-interface-composition": {
+      "derived": [
+        "tbl:canonical-braid-interface-composition-table1-data",
+        "tbl:canonical-braid-interface-composition-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:canonical-braid-interface-composition-table1-data",
+        "tbl:canonical-braid-interface-composition-table2-data"
+      ]
+    },
+    "def:categorical-laplace": {
+      "derived": [
+        "conj:categorical-laplace-monoidal"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:categorical-laplace-monoidal"
+      ]
+    },
+    "def:chern-character": {
+      "derived": [],
+      "declared": [
+        "ex:su2-characters-and-quantum-dimension"
+      ],
+      "effective": [
+        "ex:su2-characters-and-quantum-dimension"
+      ]
+    },
+    "def:decay-functional-weight-trace": {
+      "derived": [
+        "def:nucleon-elements-gamma-gamma-base"
+      ],
+      "declared": [],
+      "effective": [
+        "def:nucleon-elements-gamma-gamma-base"
+      ]
+    },
+    "def:delta-q-decoration": {
+      "derived": [
+        "def:q-dimension-layer"
+      ],
+      "declared": [],
+      "effective": [
+        "def:q-dimension-layer"
+      ]
+    },
+    "def:derived-mass-formula-light-isotopes": {
+      "derived": [
+        "rem:derived-mass-formula-light-isotopes-comparison",
+        "rem:derived-mass-formula-light-isotopes-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:derived-mass-formula-light-isotopes-comparison",
+        "rem:derived-mass-formula-light-isotopes-context"
+      ]
+    },
+    "def:frobenius-pairing": {
+      "derived": [
+        "ex:frobenius-pairing-su2"
+      ],
+      "declared": [],
+      "effective": [
+        "ex:frobenius-pairing-su2"
+      ]
+    },
+    "def:grothendieck-group-of-a-qou": {
+      "derived": [],
+      "declared": [
+        "def:chern-character",
+        "ex:su2-characters-and-quantum-dimension"
+      ],
+      "effective": [
+        "def:chern-character",
+        "ex:su2-characters-and-quantum-dimension"
+      ]
+    },
+    "def:hochschild-homology": {
+      "derived": [],
+      "declared": [
+        "def:chern-character",
+        "rem:hkr-theorem",
+        "rem:trace-ledger"
+      ],
+      "effective": [
+        "def:chern-character",
+        "rem:hkr-theorem",
+        "rem:trace-ledger"
+      ]
+    },
+    "def:jet-stratified-reduction": {
+      "derived": [
+        "rem:jet-stratified-benchmark"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:jet-stratified-benchmark"
+      ]
+    },
+    "def:kaon": {
+      "derived": [
+        "def:categorical-meson"
+      ],
+      "declared": [],
+      "effective": [
+        "def:categorical-meson"
+      ]
+    },
+    "def:knot-particle-generation": {
+      "derived": [
+        "tbl:knot-particle-generation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:knot-particle-generation-table-data"
+      ]
+    },
+    "def:leray-profile": {
+      "derived": [
+        "rem:leray-profile-construction",
+        "rem:leray-profile-exclusions"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:leray-profile-construction",
+        "rem:leray-profile-exclusions"
+      ]
+    },
+    "def:muon": {
+      "derived": [
+        "def:w-boson"
+      ],
+      "declared": [],
+      "effective": [
+        "def:w-boson"
+      ]
+    },
+    "def:photon": {
+      "derived": [
+        "prose:notation-collisions"
+      ],
+      "declared": [],
+      "effective": [
+        "prose:notation-collisions"
+      ]
+    },
+    "def:quantum-bloch-group": {
+      "derived": [
+        "rem:quantum-bloch-group-framework-connection"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:quantum-bloch-group-framework-connection"
+      ]
+    },
+    "def:quantum-pressure": {
+      "derived": [
+        "def:quantum-volume"
+      ],
+      "declared": [],
+      "effective": [
+        "def:quantum-volume"
+      ]
+    },
+    "def:recursive-atom-atlas": {
+      "derived": [
+        "rem:recursive-atom-atlas-registry"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:recursive-atom-atlas-registry"
+      ]
+    },
+    "def:reeb-thermal-circle": {
+      "derived": [
+        "def:reeb-time-loop"
+      ],
+      "declared": [],
+      "effective": [
+        "def:reeb-time-loop"
+      ]
+    },
+    "def:tau-lepton": {
+      "derived": [
+        "def:z-boson"
+      ],
+      "declared": [],
+      "effective": [
+        "def:z-boson"
+      ]
+    },
+    "def:up-quark": {
+      "derived": [
+        "def:down-quark"
+      ],
+      "declared": [],
+      "effective": [
+        "def:down-quark"
+      ]
+    },
+    "def:weight-decomposition": {
+      "derived": [
+        "def:categorical-reeb"
+      ],
+      "declared": [],
+      "effective": [
+        "def:categorical-reeb"
+      ]
+    },
+    "ex:hadron-half-life-verification": {
+      "derived": [
+        "tbl:hadron-half-life-verification-table1-data",
+        "tbl:hadron-half-life-verification-table2-data",
+        "tbl:hadron-half-life-verification-table3-data",
+        "tbl:hadron-half-life-verification-table4-data",
+        "tbl:hadron-half-life-verification-table5-data",
+        "tbl:hadron-half-life-verification-table6-data",
+        "tbl:hadron-half-life-verification-table7-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:hadron-half-life-verification-table1-data",
+        "tbl:hadron-half-life-verification-table2-data",
+        "tbl:hadron-half-life-verification-table3-data",
+        "tbl:hadron-half-life-verification-table4-data",
+        "tbl:hadron-half-life-verification-table5-data",
+        "tbl:hadron-half-life-verification-table6-data",
+        "tbl:hadron-half-life-verification-table7-data"
+      ]
+    },
+    "ex:half-life-shell-worked": {
+      "derived": [
+        "tbl:half-life-shell-worked-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:half-life-shell-worked-table-data"
+      ]
+    },
+    "ex:hydrogen-knot-structure": {
+      "derived": [
+        "tbl:hydrogen-knot-structure-table1-data",
+        "tbl:hydrogen-knot-structure-table2-data",
+        "tbl:hydrogen-knot-structure-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:hydrogen-knot-structure-table1-data",
+        "tbl:hydrogen-knot-structure-table2-data",
+        "tbl:hydrogen-knot-structure-table3-data"
+      ]
+    },
+    "ex:quantum-universe-su2": {
+      "derived": [
+        "tbl:quantum-universe-su2-table1-data"
+      ],
+      "declared": [
+        "ex:su2-characters-and-quantum-dimension",
+        "prop:braiding-induced-ordering"
+      ],
+      "effective": [
+        "ex:su2-characters-and-quantum-dimension",
+        "prop:braiding-induced-ordering",
+        "tbl:quantum-universe-su2-table1-data"
+      ]
+    },
+    "ex:su2-characters-and-quantum-dimension": {
+      "derived": [],
+      "declared": [
+        "rem:euler-characteristic-of-the-regular-representation"
+      ],
+      "effective": [
+        "rem:euler-characteristic-of-the-regular-representation"
+      ]
+    },
+    "ex:terminal-resolution-cz": {
+      "derived": [
+        "rem:cal2-higgs-knot-coupling"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:cal2-higgs-knot-coupling"
+      ]
+    },
+    "ex:torus-ns-regular": {
+      "derived": [
+        "tbl:torus-ns-regular-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:torus-ns-regular-table-data"
+      ]
+    },
+    "fig:facet-split-net-depth2": {
+      "derived": [
+        "sim:facet-split-net"
+      ],
+      "declared": [],
+      "effective": [
+        "sim:facet-split-net"
+      ]
+    },
+    "fig:tau-candidates-braid-closure": {
+      "derived": [
+        "fig:tau-excluded-braid-closure"
+      ],
+      "declared": [],
+      "effective": [
+        "fig:tau-excluded-braid-closure"
+      ]
+    },
+    "lem:brings-euler-characteristic": {
+      "derived": [],
+      "declared": [
+        "rem:euler-characteristic-of-the-regular-representation",
+        "rem:three-euler-characteristics"
+      ],
+      "effective": [
+        "rem:euler-characteristic-of-the-regular-representation",
+        "rem:three-euler-characteristics"
+      ]
+    },
+    "lem:figure-eight-kashaev-saddle-analysis": {
+      "derived": [
+        "lem:figure-eight-kashaev-squeeze",
+        "rem:dilog-saddle-regime"
+      ],
+      "declared": [],
+      "effective": [
+        "lem:figure-eight-kashaev-squeeze",
+        "rem:dilog-saddle-regime"
+      ]
+    },
+    "prf:aether-parameter-exists": {
+      "derived": [
+        "rem:aether-parameter-interpolation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:aether-parameter-interpolation"
+      ]
+    },
+    "prf:aether-radial-coordinate": {
+      "derived": [
+        "prop:reeb-u1-chart-swap"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:reeb-u1-chart-swap"
+      ]
+    },
+    "prf:all-orders-saddle-and-knot-cut-separation": {
+      "derived": [
+        "thm:garoufalidis-zagier-torsion-denominators"
+      ],
+      "declared": [],
+      "effective": [
+        "thm:garoufalidis-zagier-torsion-denominators"
+      ]
+    },
+    "prf:borel-partial-resolution": {
+      "derived": [
+        "tbl:borel-partial-resolution-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:borel-partial-resolution-table1-data"
+      ]
+    },
+    "prf:positive-full-twist-braid-minimality": {
+      "derived": [
+        "rem:box-braid-irreducibility-interpretation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:box-braid-irreducibility-interpretation"
+      ]
+    },
+    "prf:bring-trefoil-cinquefoil-channel": {
+      "derived": [
+        "rem:bring-trefoil-cinquefoil-channel-interpretation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:bring-trefoil-cinquefoil-channel-interpretation"
+      ]
+    },
+    "prf:categorical-dq-squared": {
+      "derived": [
+        "prop:categorical-dq-squared-curvature"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:categorical-dq-squared-curvature"
+      ]
+    },
+    "prf:categorical-laplace-exists": {
+      "derived": [
+        "conj:categorical-laplace-monoidal"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:categorical-laplace-monoidal"
+      ]
+    },
+    "prf:categorical-lichnerowicz": {
+      "derived": [
+        "conj:categorical-lichnerowicz",
+        "def:categorical-instanton"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:categorical-lichnerowicz",
+        "def:categorical-instanton"
+      ]
+    },
+    "prf:cohomological-embedding": {
+      "derived": [
+        "tbl:cohomological-embedding-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:cohomological-embedding-table1-data"
+      ]
+    },
+    "prf:euler-char-stability-C": {
+      "derived": [
+        "rem:three-euler-characteristics"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:three-euler-characteristics"
+      ]
+    },
+    "prf:jet-prolongation-categorical-jet": {
+      "derived": [
+        "rem:jet-comul-does-not-restrict"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:jet-comul-does-not-restrict"
+      ]
+    },
+    "prf:kirillov-ostrik-ade-bring": {
+      "derived": [
+        "rem:kirillov-ostrik-ade-bring-icosahedral-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:kirillov-ostrik-ade-bring-icosahedral-reading"
+      ]
+    },
+    "prf:motivic-perpetual-obstruction": {
+      "derived": [
+        "conj:motivic-perpetual-obstruction-euler"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:motivic-perpetual-obstruction-euler"
+      ]
+    },
+    "prf:q-exponential-exists": {
+      "derived": [
+        "prop:q-exponential-unique"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:q-exponential-unique"
+      ]
+    },
+    "prf:qou-canonical-action": {
+      "derived": [
+        "conj:qou-canonical-action-unique"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:qou-canonical-action-unique"
+      ]
+    },
+    "prf:shell-closure-normal-form": {
+      "derived": [
+        "tbl:shell-closure-normal-form-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:shell-closure-normal-form-table1-data"
+      ]
+    },
+    "prf:sw-period-residue-sum": {
+      "derived": [
+        "rem:sw-period-residue-sum-body-order"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:sw-period-residue-sum-body-order"
+      ]
+    },
+    "prf:vertex-algebra-jet-relations": {
+      "derived": [
+        "tbl:vertex-algebra-jet-relations-table1-data",
+        "tbl:vertex-algebra-jet-relations-table2-data",
+        "tbl:vertex-algebra-jet-relations-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:vertex-algebra-jet-relations-table1-data",
+        "tbl:vertex-algebra-jet-relations-table2-data",
+        "tbl:vertex-algebra-jet-relations-table3-data"
+      ]
+    },
+    "prf:vertex-algebra-relations": {
+      "derived": [
+        "tbl:vertex-algebra-relations-table1-data",
+        "tbl:vertex-algebra-relations-table2-data",
+        "tbl:vertex-algebra-relations-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:vertex-algebra-relations-table1-data",
+        "tbl:vertex-algebra-relations-table2-data",
+        "tbl:vertex-algebra-relations-table3-data"
+      ]
+    },
+    "prop:aether-consistency-window": {
+      "derived": [
+        "tbl:substrate-consistency-window-table1-data",
+        "tbl:substrate-consistency-window-table2-data",
+        "tbl:substrate-consistency-window-table3-data",
+        "tbl:substrate-consistency-window-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:substrate-consistency-window-table1-data",
+        "tbl:substrate-consistency-window-table2-data",
+        "tbl:substrate-consistency-window-table3-data",
+        "tbl:substrate-consistency-window-table4-data"
+      ]
+    },
+    "prop:alpha-em-categorical-trace-ratio": {
+      "derived": [
+        "tbl:alpha-em-categorical-trace-ratio-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:alpha-em-categorical-trace-ratio-table-data"
+      ]
+    },
+    "prop:alpha-shift-torus-knot": {
+      "derived": [
+        "tbl:alpha-shift-torus-knot-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:alpha-shift-torus-knot-table-data"
+      ]
+    },
+    "prop:b1-torus-knot-rows-theorem": {
+      "derived": [
+        "tbl:b1-torus-knot-rows-theorem-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:b1-torus-knot-rows-theorem-table-data"
+      ]
+    },
+    "prop:binding-alpha-shift-extension": {
+      "derived": [
+        "rem:binding-alpha-shift-extension-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:binding-alpha-shift-extension-context"
+      ]
+    },
+    "prop:bloch-group-quotient-construction": {
+      "derived": [
+        "tbl:bloch-group-quotient-construction-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:bloch-group-quotient-construction-table-data"
+      ]
+    },
+    "prop:borel-partial-resolution": {
+      "derived": [
+        "tbl:borel-partial-resolution-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:borel-partial-resolution-table1-data"
+      ]
+    },
+    "prop:borromean-h4-categorical-derivation": {
+      "derived": [
+        "rem:borromean-h4-categorical-derivation-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:borromean-h4-categorical-derivation-context"
+      ]
+    },
+    "prop:positive-full-twist-braid-minimality": {
+      "derived": [
+        "rem:box-braid-irreducibility-interpretation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:box-braid-irreducibility-interpretation"
+      ]
+    },
+    "prop:brane-boundary": {
+      "derived": [
+        "conj:brane-boundary-exceptional-object",
+        "rem:brane-boundary-chirality-interface"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:brane-boundary-exceptional-object",
+        "rem:brane-boundary-chirality-interface"
+      ]
+    },
+    "conj:bring-residue-resolvent": {
+      "derived": [
+        "rem:bring-residue-resolvent-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:bring-residue-resolvent-context"
+      ]
+    },
+    "prop:categorical-dq-squared": {
+      "derived": [
+        "prop:categorical-dq-squared-curvature"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:categorical-dq-squared-curvature"
+      ]
+    },
+    "prop:categorical-lichnerowicz": {
+      "derived": [
+        "conj:categorical-lichnerowicz"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:categorical-lichnerowicz"
+      ]
+    },
+    "prop:centered-hecke-variance-positive": {
+      "derived": [
+        "tbl:centered-hecke-variance-positive-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:centered-hecke-variance-positive-table-data"
+      ]
+    },
+    "prop:chi-lambda-w0-sign-weighting": {
+      "derived": [
+        "rem:chi-lambda-w0-sign-weighting-comparison"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:chi-lambda-w0-sign-weighting-comparison"
+      ]
+    },
+    "prop:cohomological-embedding": {
+      "derived": [
+        "tbl:cohomological-embedding-table1-data",
+        "tbl:cohomological-embedding-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:cohomological-embedding-table1-data",
+        "tbl:cohomological-embedding-table2-data"
+      ]
+    },
+    "prop:cyclotomic-strand-doubling": {
+      "derived": [
+        "rem:cyclotomic-strand-doubling-habiro-observation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:cyclotomic-strand-doubling-habiro-observation"
+      ]
+    },
+    "prop:descended-counted-once": {
+      "derived": [
+        "conj:descended-level-zero"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:descended-level-zero"
+      ]
+    },
+    "prop:eos-borromean-cfl": {
+      "derived": [
+        "tbl:eos-borromean-cfl-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:eos-borromean-cfl-table-data"
+      ]
+    },
+    "prop:euler-char-stability": {
+      "derived": [],
+      "declared": [
+        "rem:three-euler-characteristics"
+      ],
+      "effective": [
+        "rem:three-euler-characteristics"
+      ]
+    },
+    "prop:figure-eight-leading-complex-volume": {
+      "derived": [
+        "lem:figure-eight-quartic-complex-volume"
+      ],
+      "declared": [],
+      "effective": [
+        "lem:figure-eight-quartic-complex-volume"
+      ]
+    },
+    "prop:five-two-cubic-branch-reflection": {
+      "derived": [
+        "prop:fivetwo-saddle-sum-rule"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:fivetwo-saddle-sum-rule"
+      ]
+    },
+    "prop:five-two-volume-constant": {
+      "derived": [
+        "lem:five-two-shape-bounds"
+      ],
+      "declared": [],
+      "effective": [
+        "lem:five-two-shape-bounds"
+      ]
+    },
+    "prop:frobenius-gram-matrix": {
+      "derived": [
+        "rem:frobenius-gram-matrix-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:frobenius-gram-matrix-context"
+      ]
+    },
+    "prop:frobenius-s-classification": {
+      "derived": [
+        "tbl:frobenius-s-classification-table1-data",
+        "tbl:frobenius-s-classification-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:frobenius-s-classification-table1-data",
+        "tbl:frobenius-s-classification-table2-data"
+      ]
+    },
+    "prop:h3-markov-wenzl-weights": {
+      "derived": [
+        "rem:h3-markov-wenzl-weights-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:h3-markov-wenzl-weights-context"
+      ]
+    },
+    "prop:habiro-precision-ladder-equivalence": {
+      "derived": [
+        "rem:habiro-precision-ladder-equivalence-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:habiro-precision-ladder-equivalence-context"
+      ]
+    },
+    "prop:habiro-tail-cyclotomic-iff-n-le-5": {
+      "derived": [
+        "conj:cyclotomic-boundary-at-keystone"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:cyclotomic-boundary-at-keystone"
+      ]
+    },
+    "prop:hoefsmit-is-surreal-construction": {
+      "derived": [
+        "rem:hoefsmit-is-surreal-construction-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:hoefsmit-is-surreal-construction-context"
+      ]
+    },
+    "prop:hoefsmit-V21-cos-symmetrization": {
+      "derived": [
+        "def:borromean-quark"
+      ],
+      "declared": [],
+      "effective": [
+        "def:borromean-quark"
+      ]
+    },
+    "prop:hopf-link-symmetric-decomposition": {
+      "derived": [
+        "rem:hopf-link-symmetric-decomposition-van-der-waals-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:hopf-link-symmetric-decomposition-van-der-waals-reading"
+      ]
+    },
+    "prop:isospin-singlet-binds-more": {
+      "derived": [
+        "rem:isospin-singlet-binds-more-two-nucleon-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:isospin-singlet-binds-more-two-nucleon-reading"
+      ]
+    },
+    "prop:jet-tower-convergence": {
+      "derived": [
+        "rem:jet-tower-convergence-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:jet-tower-convergence-context"
+      ]
+    },
+    "prop:knot-eigenbasis-complete": {
+      "derived": [
+        "rem:knot-eigenbasis-complete-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:knot-eigenbasis-complete-reading"
+      ]
+    },
+    "prop:knot-indexed-convolution-grid": {
+      "derived": [
+        "rem:knot-indexed-convolution-grid-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:knot-indexed-convolution-grid-context"
+      ]
+    },
+    "prop:kz-flat-every-n": {
+      "derived": [
+        "conj:hecke-monodromy-step-two"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:hecke-monodromy-step-two"
+      ]
+    },
+    "prop:local-aether-q": {
+      "derived": [
+        "rem:local-aether-q-comparison"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:local-aether-q-comparison"
+      ]
+    },
+    "prop:lp-dual-stability": {
+      "derived": [
+        "tbl:lp-dual-stability-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:lp-dual-stability-table-data"
+      ]
+    },
+    "prop:main-commutative-diagram": {
+      "derived": [
+        "rem:main-commutative-diagram-interpretation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:main-commutative-diagram-interpretation"
+      ]
+    },
+    "prop:mtower-verma-origin": {
+      "derived": [
+        "def:mass-tower-colour-fidelity"
+      ],
+      "declared": [],
+      "effective": [
+        "def:mass-tower-colour-fidelity"
+      ]
+    },
+    "prop:neutron-prediction-comparison": {
+      "derived": [
+        "tbl:neutron-prediction-comparison-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:neutron-prediction-comparison-table-data"
+      ]
+    },
+    "prop:phi-q-tower-algebraic-stratification": {
+      "derived": [
+        "ident:mass-endomorphism-tower"
+      ],
+      "declared": [],
+      "effective": [
+        "ident:mass-endomorphism-tower"
+      ]
+    },
+    "prop:pre-archimedean-figure-eight-bloch-class": {
+      "derived": [
+        "conj:archimedean-realisation-volume-compatibility"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:archimedean-realisation-volume-compatibility"
+      ]
+    },
+    "prop:q-beta-over-e0-classical-vanishing": {
+      "derived": [
+        "rem:q-beta-over-e0-classical-vanishing-ladder-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:q-beta-over-e0-classical-vanishing-ladder-reading"
+      ]
+    },
+    "prop:qou-canonical-action": {
+      "derived": [
+        "conj:qou-canonical-action-unique"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:qou-canonical-action-unique"
+      ]
+    },
+    "prop:rho-k-graded-expansion": {
+      "derived": [
+        "rem:rho-k-graded-expansion-accuracy",
+        "tbl:rho-k-graded-expansion-table1-data",
+        "tbl:rho-k-graded-expansion-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:rho-k-graded-expansion-accuracy",
+        "tbl:rho-k-graded-expansion-table1-data",
+        "tbl:rho-k-graded-expansion-table2-data"
+      ]
+    },
+    "prop:shell-closure-normal-form": {
+      "derived": [
+        "rem:shell-closure-normal-form-interpretation",
+        "tbl:shell-closure-normal-form-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:shell-closure-normal-form-interpretation",
+        "tbl:shell-closure-normal-form-table1-data"
+      ]
+    },
+    "prop:six-canonical-knot-operators": {
+      "derived": [
+        "rem:six-canonical-knot-operators-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:six-canonical-knot-operators-context"
+      ]
+    },
+    "prop:skein-generation": {
+      "derived": [
+        "rem:skein-generation-hadron-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:skein-generation-hadron-reading"
+      ]
+    },
+    "prop:sl2-prolongation-recurrence": {
+      "derived": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ]
+    },
+    "prop:t-from-trace-cyclicity": {
+      "derived": [
+        "conj:p-from-braid-mirror"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:p-from-braid-mirror"
+      ]
+    },
+    "prop:hecke-three-strand-wedderburn": {
+      "derived": [
+        "rem:three-parameters-wedderburn-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:three-parameters-wedderburn-context"
+      ]
+    },
+    "prop:toffoli-lp-stability": {
+      "derived": [
+        "tbl:toffoli-lp-stability-table1-data",
+        "tbl:toffoli-lp-stability-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:toffoli-lp-stability-table1-data",
+        "tbl:toffoli-lp-stability-table2-data"
+      ]
+    },
+    "prop:transfer-matrix-identities": {
+      "derived": [
+        "rem:transfer-matrix-identities-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:transfer-matrix-identities-context"
+      ]
+    },
+    "prop:trm-hopf-sigma1-sq-closed-form": {
+      "derived": [
+        "tbl:trm-hopf-sigma1-sq-closed-form-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:trm-hopf-sigma1-sq-closed-form-table2-data"
+      ]
+    },
+    "prop:upstream-mathlib-additions": {
+      "derived": [
+        "tbl:upstream-mathlib-additions-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:upstream-mathlib-additions-table1-data"
+      ]
+    },
+    "prop:vertex-algebra-jet-relations": {
+      "derived": [
+        "tbl:vertex-algebra-jet-relations-table1-data",
+        "tbl:vertex-algebra-jet-relations-table2-data",
+        "tbl:vertex-algebra-jet-relations-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:vertex-algebra-jet-relations-table1-data",
+        "tbl:vertex-algebra-jet-relations-table2-data",
+        "tbl:vertex-algebra-jet-relations-table3-data"
+      ]
+    },
+    "prop:vertex-algebra-relations": {
+      "derived": [
+        "tbl:vertex-algebra-relations-table2-data",
+        "tbl:vertex-algebra-relations-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:vertex-algebra-relations-table2-data",
+        "tbl:vertex-algebra-relations-table3-data"
+      ]
+    },
+    "prop:vol-through-tau": {
+      "derived": [],
+      "declared": [
+        "conj:kashaev-volume-conjecture"
+      ],
+      "effective": [
+        "conj:kashaev-volume-conjecture"
+      ]
+    },
+    "prop:wedderburn-as-noncomm-fourier": {
+      "derived": [
+        "rem:wedderburn-as-noncomm-fourier-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:wedderburn-as-noncomm-fourier-context"
+      ]
+    },
+    "prop:hecke-wedderburn-trace-normalisation": {
+      "derived": [
+        "rem:wedderburn-trace-identity-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:wedderburn-trace-identity-context"
+      ]
+    },
+    "prose:accuracy-dashboard": {
+      "derived": [
+        "conj:alpha-em-two-loop-bloch-schwinger",
+        "conj:bond-share-is-contact-count",
+        "conj:decay-energy-scale",
+        "conj:deuteron-counit-skein-binding",
+        "ident:electroweak-vev-fixed-point",
+        "conj:folded-yukawa-shell-term",
+        "conj:linear-spectral-measure",
+        "def:muon-lepton-relation",
+        "conj:neutron-lifetime-weak-bridge",
+        "conj:neutron-outer-radiative-dressing",
+        "conj:nine-strand-electron-anchor",
+        "conj:nine-strand-hopf-quantum",
+        "conj:nine-strand-saddle-factorises",
+        "conj:pauli-ladder-fermi-spacing",
+        "conj:ruled-trace-deuteron-bond",
+        "conj:strong-charge-symmetric",
+        "conj:t1-interface-pairing",
+        "conj:three-strand-port-cap",
+        "conj:watson-fcc-thomson-blob-coulomb",
+        "conj:weak-axial-cabibbo-cayley"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:alpha-em-two-loop-bloch-schwinger",
+        "conj:bond-share-is-contact-count",
+        "conj:decay-energy-scale",
+        "conj:deuteron-counit-skein-binding",
+        "ident:electroweak-vev-fixed-point",
+        "conj:folded-yukawa-shell-term",
+        "conj:linear-spectral-measure",
+        "def:muon-lepton-relation",
+        "conj:neutron-lifetime-weak-bridge",
+        "conj:neutron-outer-radiative-dressing",
+        "conj:nine-strand-electron-anchor",
+        "conj:nine-strand-hopf-quantum",
+        "conj:nine-strand-saddle-factorises",
+        "conj:pauli-ladder-fermi-spacing",
+        "conj:ruled-trace-deuteron-bond",
+        "conj:strong-charge-symmetric",
+        "conj:t1-interface-pairing",
+        "conj:three-strand-port-cap",
+        "conj:watson-fcc-thomson-blob-coulomb",
+        "conj:weak-axial-cabibbo-cayley"
+      ]
+    },
+    "prose:chapter-overview": {
+      "derived": [
+        "def:categorical-action",
+        "def:categorical-lagrangian",
+        "def:frobenius-hopf-aether",
+        "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
+        "prop:dirac-power-expansion",
+        "prop:mass-energy",
+        "prop:qou-canonical-action",
+        "prop:variational-equations",
+        "prose:intro-model-and-measurement",
+        "rem:epistemic-status-of-calibrations",
+        "rem:equivariant-hodge-moduli-calibration-reading",
+        "sec:introduction-named-choices",
+        "tbl:intro-sm-26-parameters"
+      ],
+      "declared": [],
+      "effective": [
+        "def:categorical-action",
+        "def:categorical-lagrangian",
+        "def:frobenius-hopf-aether",
+        "def:information-speed-of-light",
+        "def:vacuum-volume-scale",
+        "prop:dirac-power-expansion",
+        "prop:mass-energy",
+        "prop:qou-canonical-action",
+        "prop:variational-equations",
+        "prose:intro-model-and-measurement",
+        "rem:epistemic-status-of-calibrations",
+        "rem:equivariant-hodge-moduli-calibration-reading",
+        "sec:introduction-named-choices",
+        "tbl:intro-sm-26-parameters"
+      ]
+    },
+    "prose:intro-aether-parameter": {
+      "derived": [
+        "def:aether-parameter",
+        "def:f-bor-borromean-observable",
+        "ex:reeb-su2",
+        "prop:aether-parameter-formal-group",
+        "prop:heisenberg-commutator",
+        "prose:pre-archimedean-derivation-chain",
+        "rem:cal2-carrier-stokes-relation",
+        "rem:calibration-inputs",
+        "rem:vol41-from-connector"
+      ],
+      "declared": [],
+      "effective": [
+        "def:aether-parameter",
+        "def:f-bor-borromean-observable",
+        "ex:reeb-su2",
+        "prop:aether-parameter-formal-group",
+        "prop:heisenberg-commutator",
+        "prose:pre-archimedean-derivation-chain",
+        "rem:cal2-carrier-stokes-relation",
+        "rem:calibration-inputs",
+        "rem:vol41-from-connector"
+      ]
+    },
+    "prose:intro-math-highlights": {
+      "derived": [
+        "conj:kashaev-volume-conjecture",
+        "prop:braid-prime-tests-are-frobenius-tests",
+        "prop:kron-groebner-elimination",
+        "prop:laurent-bounded-window",
+        "prop:q-syracuse-lift",
+        "prop:stern-brocot-lawvere-cuts",
+        "prop:transcription-fibre-rank-two",
+        "thm:all-orders-saddle-and-knot-cut-separation",
+        "thm:garoufalidis-zagier-torsion-denominators",
+        "thm:mtower-jacobi-triple-product-rothe",
+        "thm:staged-surreal-lawvere-cuts",
+        "thm:figure-eight-borromean-volume-conjecture"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:kashaev-volume-conjecture",
+        "prop:braid-prime-tests-are-frobenius-tests",
+        "prop:kron-groebner-elimination",
+        "prop:laurent-bounded-window",
+        "prop:q-syracuse-lift",
+        "prop:stern-brocot-lawvere-cuts",
+        "prop:transcription-fibre-rank-two",
+        "thm:all-orders-saddle-and-knot-cut-separation",
+        "thm:garoufalidis-zagier-torsion-denominators",
+        "thm:mtower-jacobi-triple-product-rothe",
+        "thm:staged-surreal-lawvere-cuts",
+        "thm:figure-eight-borromean-volume-conjecture"
+      ]
+    },
+    "prose:intro-model-and-measurement": {
+      "derived": [
+        "conj:calibration-cohomology-alignment",
+        "conj:three-calibration-inputs",
+        "def:three-calibration-discipline",
+        "rem:epistemic-status-of-calibrations",
+        "rem:spacetime-length-distance-layers",
+        "tbl:intro-sm-26-parameters"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:calibration-cohomology-alignment",
+        "conj:three-calibration-inputs",
+        "def:three-calibration-discipline",
+        "rem:epistemic-status-of-calibrations",
+        "rem:spacetime-length-distance-layers",
+        "tbl:intro-sm-26-parameters"
+      ]
+    },
+    "prose:intro-ns-obstruction-tower-mtc": {
+      "derived": [
+        "prop:bn-mtc-action"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:bn-mtc-action"
+      ]
+    },
+    "prose:intro-particles-as-knots": {
+      "derived": [
+        "def:brings-surface",
+        "def:yekutieli-lifting-condition",
+        "prop:gamma-gamma-generates-particles",
+        "rem:epistemic-status-of-calibrations",
+        "thm:descartes"
+      ],
+      "declared": [],
+      "effective": [
+        "def:brings-surface",
+        "def:yekutieli-lifting-condition",
+        "prop:gamma-gamma-generates-particles",
+        "rem:epistemic-status-of-calibrations",
+        "thm:descartes"
+      ]
+    },
+    "prose:intro-structure-to-numbers": {
+      "derived": [
+        "def:archimedean-realization-functor",
+        "prop:confinement-sdp",
+        "prop:gram-degeneracy-blocks-connes",
+        "prop:wedderburn-as-noncomm-fourier",
+        "prose:pre-archimedean-derivation-chain",
+        "rem:epistemic-status-of-calibrations",
+        "thm:jones-markov-trace"
+      ],
+      "declared": [],
+      "effective": [
+        "def:archimedean-realization-functor",
+        "prop:confinement-sdp",
+        "prop:gram-degeneracy-blocks-connes",
+        "prop:wedderburn-as-noncomm-fourier",
+        "prose:pre-archimedean-derivation-chain",
+        "rem:epistemic-status-of-calibrations",
+        "thm:jones-markov-trace"
+      ]
+    },
+    "prose:intro-why-not-the-reals": {
+      "derived": [
+        "conj:kashaev-volume-conjecture",
+        "def:habiro-ring",
+        "rem:base-field-independence",
+        "rem:q-generic-ground-ring"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:kashaev-volume-conjecture",
+        "def:habiro-ring",
+        "rem:base-field-independence",
+        "rem:q-generic-ground-ring"
+      ]
+    },
+    "prose:notation-register": {
+      "derived": [
+        "prose:notation-sources",
+        "tbl:notation-register-table1-data",
+        "tbl:notation-register-table10-data",
+        "tbl:notation-register-table2-data",
+        "tbl:notation-register-table3-data",
+        "tbl:notation-register-table4-data",
+        "tbl:notation-register-table5-data",
+        "tbl:notation-register-table6-data",
+        "tbl:notation-register-table7-data",
+        "tbl:notation-register-table8-data",
+        "tbl:notation-register-table9-data"
+      ],
+      "declared": [],
+      "effective": [
+        "prose:notation-sources",
+        "tbl:notation-register-table1-data",
+        "tbl:notation-register-table10-data",
+        "tbl:notation-register-table2-data",
+        "tbl:notation-register-table3-data",
+        "tbl:notation-register-table4-data",
+        "tbl:notation-register-table5-data",
+        "tbl:notation-register-table6-data",
+        "tbl:notation-register-table7-data",
+        "tbl:notation-register-table8-data",
+        "tbl:notation-register-table9-data"
+      ]
+    },
+    "prose:sm-intro": {
+      "derived": [
+        "sec:sm-truncation"
+      ],
+      "declared": [],
+      "effective": [
+        "sec:sm-truncation"
+      ]
+    },
+    "rem:alpha-em-derivation-exploration-options": {
+      "derived": [
+        "tbl:alpha-em-derivation-exploration-options-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:alpha-em-derivation-exploration-options-table-data"
+      ]
+    },
+    "rem:analytic-obstructions": {
+      "derived": [
+        "tbl:analytic-obstructions-table1-data",
+        "tbl:analytic-obstructions-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:analytic-obstructions-table1-data",
+        "tbl:analytic-obstructions-table2-data"
+      ]
+    },
+    "rem:archimedean-image-table": {
+      "derived": [
+        "tbl:archimedean-image-table-table1-data",
+        "tbl:archimedean-image-table-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:archimedean-image-table-table1-data",
+        "tbl:archimedean-image-table-table2-data"
+      ]
+    },
+    "rem:atom-mass-full-hecke": {
+      "derived": [
+        "tbl:atom-mass-full-hecke-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:atom-mass-full-hecke-table-data"
+      ]
+    },
+    "rem:b1-current-status": {
+      "derived": [
+        "tbl:b1-current-status-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:b1-current-status-table2-data"
+      ]
+    },
+    "rem:binding-knots-visual-inventory": {
+      "derived": [
+        "tbl:binding-knots-visual-inventory-table1-data",
+        "tbl:binding-knots-visual-inventory-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:binding-knots-visual-inventory-table1-data",
+        "tbl:binding-knots-visual-inventory-table2-data"
+      ]
+    },
+    "rem:bloch-wigner-mathlib-filler": {
+      "derived": [
+        "tbl:bloch-wigner-mathlib-filler-table1-data",
+        "tbl:bloch-wigner-mathlib-filler-table2-data",
+        "tbl:bloch-wigner-mathlib-filler-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:bloch-wigner-mathlib-filler-table1-data",
+        "tbl:bloch-wigner-mathlib-filler-table2-data",
+        "tbl:bloch-wigner-mathlib-filler-table3-data"
+      ]
+    },
+    "rem:body-asymptotics-catalog": {
+      "derived": [
+        "tbl:body-asymptotics-catalog-table1-data",
+        "tbl:body-asymptotics-catalog-table2-data",
+        "tbl:body-asymptotics-catalog-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:body-asymptotics-catalog-table1-data",
+        "tbl:body-asymptotics-catalog-table2-data",
+        "tbl:body-asymptotics-catalog-table3-data"
+      ]
+    },
+    "rem:body-number-expansion-classical-floor": {
+      "derived": [],
+      "declared": [
+        "rem:brane-tower-q-laplacian-decay-interpretation"
+      ],
+      "effective": [
+        "rem:brane-tower-q-laplacian-decay-interpretation"
+      ]
+    },
+    "rem:braid-fluid": {
+      "derived": [
+        "tbl:braid-fluid-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:braid-fluid-table-data"
+      ]
+    },
+    "rem:bring-embeddable-knots": {
+      "derived": [
+        "tbl:bring-embeddable-knots-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:bring-embeddable-knots-table-data"
+      ]
+    },
+    "rem:building-block-knots": {
+      "derived": [
+        "tbl:building-block-knots-table1-data",
+        "tbl:building-block-knots-table2-data",
+        "tbl:building-block-knots-table3-data",
+        "tbl:building-block-knots-table4-data",
+        "tbl:building-block-knots-table5-data",
+        "tbl:building-block-knots-table6-data",
+        "tbl:building-block-knots-table7-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:building-block-knots-table1-data",
+        "tbl:building-block-knots-table2-data",
+        "tbl:building-block-knots-table3-data",
+        "tbl:building-block-knots-table4-data",
+        "tbl:building-block-knots-table5-data",
+        "tbl:building-block-knots-table6-data",
+        "tbl:building-block-knots-table7-data"
+      ]
+    },
+    "rem:calculus-up-to-epsilon": {
+      "derived": [
+        "tbl:calculus-up-to-epsilon-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:calculus-up-to-epsilon-table-data"
+      ]
+    },
+    "prf:calibration-cohomology-alignment-sketch": {
+      "derived": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ]
+    },
+    "rem:calibration-inputs": {
+      "derived": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ]
+    },
+    "rem:categorical-chain-convergence-mechanisms": {
+      "derived": [
+        "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
+        "tbl:categorical-chain-convergence-mechanisms-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:categorical-chain-convergence-mechanisms-neutron-truncation",
+        "tbl:categorical-chain-convergence-mechanisms-table-data"
+      ]
+    },
+    "rem:categorical-laplace-remark": {
+      "derived": [
+        "conj:categorical-laplace-monoidal"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:categorical-laplace-monoidal"
+      ]
+    },
+    "rem:categorical-q-ext-deriv-remark": {
+      "derived": [
+        "prop:categorical-q-ext-deriv-exists",
+        "prop:categorical-q-ext-deriv-unique"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:categorical-q-ext-deriv-exists",
+        "prop:categorical-q-ext-deriv-unique"
+      ]
+    },
+    "rem:chi-per-irrep-cyclotomic-closed-forms": {
+      "derived": [
+        "tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data",
+        "tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:chi-per-irrep-cyclotomic-closed-forms-table1-data",
+        "tbl:chi-per-irrep-cyclotomic-closed-forms-table2-data"
+      ]
+    },
+    "rem:classical-shadow-of-the-aether": {
+      "derived": [],
+      "declared": [
+        "conj:wigner-axiom"
+      ],
+      "effective": [
+        "conj:wigner-axiom"
+      ]
+    },
+    "rem:clausen-function-mathlib-filler": {
+      "derived": [
+        "tbl:clausen-function-mathlib-filler-table1-data",
+        "tbl:clausen-function-mathlib-filler-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:clausen-function-mathlib-filler-table1-data",
+        "tbl:clausen-function-mathlib-filler-table2-data"
+      ]
+    },
+    "rem:color-confinement-observation": {
+      "derived": [
+        "tbl:color-confinement-observation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:color-confinement-observation-table-data"
+      ]
+    },
+    "rem:core-levi-interpretation": {
+      "derived": [],
+      "declared": [
+        "conj:levi-degeneracy"
+      ],
+      "effective": [
+        "conj:levi-degeneracy"
+      ]
+    },
+    "rem:crossing-parity-test": {
+      "derived": [
+        "tbl:crossing-parity-test-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:crossing-parity-test-table-data"
+      ]
+    },
+    "rem:descent-cocycle-deviation": {
+      "derived": [
+        "rem:descent-cocycle-deviation-computation"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:descent-cocycle-deviation-computation"
+      ]
+    },
+    "rem:dirac-power-expansion-action-terms": {
+      "derived": [
+        "conj:braid-boost-inertial-equivalence"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:braid-boost-inertial-equivalence"
+      ]
+    },
+    "rem:eightfold-open-problems": {
+      "derived": [
+        "prop:three-generations-even-ladder"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:three-generations-even-ladder"
+      ]
+    },
+    "rem:feynman-qou-comparison": {
+      "derived": [
+        "tbl:feynman-qou-comparison-table1-data",
+        "tbl:feynman-qou-comparison-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:feynman-qou-comparison-table1-data",
+        "tbl:feynman-qou-comparison-table2-data"
+      ]
+    },
+    "rem:feynman-qou-dictionary": {
+      "derived": [
+        "tbl:feynman-qou-dictionary-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:feynman-qou-dictionary-table-data"
+      ]
+    },
+    "rem:fine-structure-observation": {
+      "derived": [
+        "tbl:fine-structure-observation-table1-data",
+        "tbl:fine-structure-observation-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:fine-structure-observation-table1-data",
+        "tbl:fine-structure-observation-table2-data"
+      ]
+    },
+    "rem:fivefold-symmetry": {
+      "derived": [
+        "tbl:fivefold-symmetry-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:fivefold-symmetry-table2-data"
+      ]
+    },
+    "rem:francium-extremal-metal": {
+      "derived": [
+        "tbl:francium-extremal-metal-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:francium-extremal-metal-table-data"
+      ]
+    },
+    "rem:g-q-closed-form": {
+      "derived": [
+        "rem:spacetime-length-distance-layers"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:spacetime-length-distance-layers"
+      ]
+    },
+    "rem:gg-hadron-datum-table": {
+      "derived": [
+        "tbl:gg-hadron-datum-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:gg-hadron-datum-table-data"
+      ]
+    },
+    "rem:gr-aether-geometry": {
+      "derived": [
+        "conj:gravitational-coupling-fefferman"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:gravitational-coupling-fefferman"
+      ]
+    },
+    "rem:gravitational-constant-properties": {
+      "derived": [],
+      "declared": [
+        "rem:julia-hausdorff-dimension-prediction"
+      ],
+      "effective": [
+        "rem:julia-hausdorff-dimension-prediction"
+      ]
+    },
+    "rem:gravitational-coupling-routes": {
+      "derived": [
+        "prop:gravity-trace-equation-dim3"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:gravity-trace-equation-dim3"
+      ]
+    },
+    "rem:groebner-nf-computation": {
+      "derived": [
+        "tbl:groebner-nf-computation-table1-data",
+        "tbl:groebner-nf-computation-table2-data",
+        "tbl:groebner-nf-computation-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:groebner-nf-computation-table1-data",
+        "tbl:groebner-nf-computation-table2-data",
+        "tbl:groebner-nf-computation-table3-data"
+      ]
+    },
+    "rem:hadron-interpretation": {
+      "derived": [
+        "def:localized-hadron"
+      ],
+      "declared": [],
+      "effective": [
+        "def:localized-hadron"
+      ]
+    },
+    "rem:hausdorff-dimension-recurrence": {
+      "derived": [
+        "tbl:hausdorff-dimension-recurrence-table1-data",
+        "tbl:hausdorff-dimension-recurrence-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:hausdorff-dimension-recurrence-table1-data",
+        "tbl:hausdorff-dimension-recurrence-table3-data"
+      ]
+    },
+    "rem:hecke-markov-interpretation": {
+      "derived": [
+        "tbl:hecke-markov-interpretation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:hecke-markov-interpretation-table-data"
+      ]
+    },
+    "rem:hecke-operations": {
+      "derived": [
+        "tbl:hecke-operations-table1-data",
+        "tbl:hecke-operations-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:hecke-operations-table1-data",
+        "tbl:hecke-operations-table2-data"
+      ]
+    },
+    "rem:hecke-radical-is-temperley-lieb": {
+      "derived": [
+        "thm:hecke-radical-is-tl-kernel"
+      ],
+      "declared": [],
+      "effective": [
+        "thm:hecke-radical-is-tl-kernel"
+      ]
+    },
+    "rem:homological-shell-condensation-interpretation": {
+      "derived": [],
+      "declared": [
+        "conj:categorical-neutrality-saturated-shells"
+      ],
+      "effective": [
+        "conj:categorical-neutrality-saturated-shells"
+      ]
+    },
+    "rem:jet-planck-steps": {
+      "derived": [
+        "tbl:jet-planck-steps-table1-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:jet-planck-steps-table1-data"
+      ]
+    },
+    "rem:knot-atom-diagrams": {
+      "derived": [
+        "sim:knot-atom-diagrams"
+      ],
+      "declared": [],
+      "effective": [
+        "sim:knot-atom-diagrams"
+      ]
+    },
+    "rem:knot-centric-table": {
+      "derived": [
+        "tbl:knot-centric-table-table1-data",
+        "tbl:knot-centric-table-table2-data",
+        "tbl:knot-centric-table-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:knot-centric-table-table1-data",
+        "tbl:knot-centric-table-table2-data",
+        "tbl:knot-centric-table-table3-data"
+      ]
+    },
+    "rem:knot-formula-table": {
+      "derived": [
+        "tbl:knot-formula-table-table1-data",
+        "tbl:knot-formula-table-table2-data",
+        "tbl:knot-formula-table-table3-data",
+        "tbl:knot-formula-table-table4-data",
+        "tbl:knot-formula-table-table5-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:knot-formula-table-table1-data",
+        "tbl:knot-formula-table-table2-data",
+        "tbl:knot-formula-table-table3-data",
+        "tbl:knot-formula-table-table4-data",
+        "tbl:knot-formula-table-table5-data"
+      ]
+    },
+    "rem:knot-operator-basis-table": {
+      "derived": [
+        "tbl:knot-operator-basis-table-table1-data",
+        "tbl:knot-operator-basis-table-table2-data",
+        "tbl:knot-operator-basis-table-table3-data",
+        "tbl:knot-operator-basis-table-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:knot-operator-basis-table-table1-data",
+        "tbl:knot-operator-basis-table-table2-data",
+        "tbl:knot-operator-basis-table-table3-data",
+        "tbl:knot-operator-basis-table-table4-data"
+      ]
+    },
+    "rem:knot-particle-dictionary": {
+      "derived": [
+        "prop:fermion-boson-knot-link",
+        "tbl:knot-particle-dictionary-table1-data",
+        "tbl:knot-particle-dictionary-table2-data",
+        "tbl:knot-particle-dictionary-table3-data",
+        "tbl:knot-particle-dictionary-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:fermion-boson-knot-link",
+        "tbl:knot-particle-dictionary-table1-data",
+        "tbl:knot-particle-dictionary-table2-data",
+        "tbl:knot-particle-dictionary-table3-data",
+        "tbl:knot-particle-dictionary-table4-data"
+      ]
+    },
+    "rem:knot-volumes-verification": {
+      "derived": [
+        "tbl:knot-volumes-verification-table1-data",
+        "tbl:knot-volumes-verification-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:knot-volumes-verification-table1-data",
+        "tbl:knot-volumes-verification-table2-data"
+      ]
+    },
+    "rem:kummer-tower-motivic-galois": {
+      "derived": [],
+      "declared": [
+        "conj:motivic-perpetual-obstruction-euler",
+        "thm:motivic-perpetual-obstruction"
+      ],
+      "effective": [
+        "conj:motivic-perpetual-obstruction-euler",
+        "thm:motivic-perpetual-obstruction"
+      ]
+    },
+    "rem:lie-transfer-integrated": {
+      "derived": [
+        "conj:hecke-monodromy-step-two"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:hecke-monodromy-step-two"
+      ]
+    },
+    "rem:linking-relations-table": {
+      "derived": [
+        "tbl:linking-relations-table-table1-data",
+        "tbl:linking-relations-table-table2-data",
+        "tbl:linking-relations-table-table3-data",
+        "tbl:linking-relations-table-table4-data",
+        "tbl:linking-relations-table-table5-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:linking-relations-table-table1-data",
+        "tbl:linking-relations-table-table2-data",
+        "tbl:linking-relations-table-table3-data",
+        "tbl:linking-relations-table-table4-data",
+        "tbl:linking-relations-table-table5-data"
+      ]
+    },
+    "rem:madelung-fluid": {
+      "derived": [
+        "prop:discrete-quantum-pressure"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:discrete-quantum-pressure"
+      ]
+    },
+    "rem:mass-comparison-table": {
+      "derived": [
+        "tbl:mass-comparison-table-table1-data",
+        "tbl:mass-comparison-table-table2-data",
+        "tbl:mass-comparison-table-table3-data",
+        "tbl:mass-comparison-table-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:mass-comparison-table-table1-data",
+        "tbl:mass-comparison-table-table2-data",
+        "tbl:mass-comparison-table-table3-data",
+        "tbl:mass-comparison-table-table4-data"
+      ]
+    },
+    "rem:mass-energy-equivalence-interpretation": {
+      "derived": [],
+      "declared": [
+        "rem:mass-energy-electron-check",
+        "rem:mass-energy-pair-creation"
+      ],
+      "effective": [
+        "rem:mass-energy-electron-check",
+        "rem:mass-energy-pair-creation"
+      ]
+    },
+    "rem:mass-formula-validation": {
+      "derived": [
+        "tbl:mass-formula-validation-table1-data",
+        "tbl:mass-formula-validation-table2-data",
+        "tbl:mass-formula-validation-table3-data",
+        "tbl:mass-formula-validation-table4-data",
+        "tbl:mass-formula-validation-table6-data",
+        "tbl:mass-formula-validation-table7-data",
+        "tbl:mass-formula-validation-table8-data",
+        "tbl:mass-formula-validation-table9-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:mass-formula-validation-table1-data",
+        "tbl:mass-formula-validation-table2-data",
+        "tbl:mass-formula-validation-table3-data",
+        "tbl:mass-formula-validation-table4-data",
+        "tbl:mass-formula-validation-table6-data",
+        "tbl:mass-formula-validation-table7-data",
+        "tbl:mass-formula-validation-table8-data",
+        "tbl:mass-formula-validation-table9-data"
+      ]
+    },
+    "rem:mass-modulus-em-phase-color-grading": {
+      "derived": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ]
+    },
+    "rem:mass-roles-as-states": {
+      "derived": [
+        "prop:koide-fibre-generation-weight"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:koide-fibre-generation-weight"
+      ]
+    },
+    "rem:mass-table-z1-20": {
+      "derived": [
+        "tbl:mass-table-z1-20-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:mass-table-z1-20-table-data"
+      ]
+    },
+    "rem:molecular-crossing-table": {
+      "derived": [
+        "tbl:molecular-crossing-table-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:molecular-crossing-table-table-data"
+      ]
+    },
+    "rem:mtower-assumed-principles": {
+      "derived": [
+        "def:mass-tower-su-q2-valued"
+      ],
+      "declared": [],
+      "effective": [
+        "def:mass-tower-su-q2-valued"
+      ]
+    },
+    "rem:noble-gas-characterization": {
+      "derived": [
+        "tbl:noble-gas-characterization-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:noble-gas-characterization-table-data"
+      ]
+    },
+    "rem:non-commutative-probability-dictionary": {
+      "derived": [
+        "tbl:non-commutative-probability-dictionary-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:non-commutative-probability-dictionary-table-data"
+      ]
+    },
+    "rem:nuclear-word-classification-argument": {
+      "derived": [
+        "rem:epistemic-status-of-calibrations"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:epistemic-status-of-calibrations"
+      ]
+    },
+    "rem:observability-independent-motivation": {
+      "derived": [
+        "tbl:observability-independent-motivation-table-data"
+      ],
+      "declared": [
+        "prop:core-levi-form"
+      ],
+      "effective": [
+        "prop:core-levi-form",
+        "tbl:observability-independent-motivation-table-data"
+      ]
+    },
+    "rem:particle-nf-table": {
+      "derived": [
+        "tbl:particle-nf-table-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:particle-nf-table-table-data"
+      ]
+    },
+    "rem:penrose-ccc": {
+      "derived": [
+        "tbl:penrose-ccc-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:penrose-ccc-table-data"
+      ]
+    },
+    "rem:physics-names-knot-operations": {
+      "derived": [
+        "tbl:physics-names-knot-operations-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:physics-names-knot-operations-table-data"
+      ]
+    },
+    "rem:planck-reynolds": {
+      "derived": [],
+      "declared": [
+        "conj:discrete-vortex-spectrum",
+        "rem:vortex-intensity-modes"
+      ],
+      "effective": [
+        "conj:discrete-vortex-spectrum",
+        "rem:vortex-intensity-modes"
+      ]
+    },
+    "rem:q-laplacian-consumers": {
+      "derived": [
+        "def:q-heat-equation"
+      ],
+      "declared": [],
+      "effective": [
+        "def:q-heat-equation"
+      ]
+    },
+    "rem:q-metric-contact-deformation": {
+      "derived": [],
+      "declared": [
+        "def:ns-obstruction",
+        "prop:core-levi-form",
+        "rem:hyperbolic-overlap-saturation",
+        "rem:q-ns-research-programme",
+        "rem:townsend-biot-savart-strain",
+        "thm:q-ns-wellposedness"
+      ],
+      "effective": [
+        "def:ns-obstruction",
+        "prop:core-levi-form",
+        "rem:hyperbolic-overlap-saturation",
+        "rem:q-ns-research-programme",
+        "rem:townsend-biot-savart-strain",
+        "thm:q-ns-wellposedness"
+      ]
+    },
+    "rem:q-stability-ranges": {
+      "derived": [
+        "tbl:q-stability-ranges-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:q-stability-ranges-table-data"
+      ]
+    },
+    "rem:quantum-ideal-gas-law-interpretation": {
+      "derived": [
+        "tbl:quantum-ideal-gas-law-interpretation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:quantum-ideal-gas-law-interpretation-table-data"
+      ]
+    },
+    "rem:quantum-pressure-interpretation": {
+      "derived": [
+        "prop:quantum-ideal-gas-law"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:quantum-ideal-gas-law"
+      ]
+    },
+    "rem:quantum-pressure-remark": {
+      "derived": [
+        "prop:quantum-ideal-gas-law"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:quantum-ideal-gas-law"
+      ]
+    },
+    "rem:qvalue-observation": {
+      "derived": [
+        "tbl:qvalue-observation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:qvalue-observation-table-data"
+      ]
+    },
+    "rem:recomputed-low-isotope-mass-table": {
+      "derived": [
+        "tbl:recomputed-low-isotope-mass-table-table1-data",
+        "tbl:recomputed-low-isotope-mass-table-table2-data",
+        "tbl:recomputed-low-isotope-mass-table-table3-data",
+        "tbl:recomputed-low-isotope-mass-table-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:recomputed-low-isotope-mass-table-table1-data",
+        "tbl:recomputed-low-isotope-mass-table-table2-data",
+        "tbl:recomputed-low-isotope-mass-table-table3-data",
+        "tbl:recomputed-low-isotope-mass-table-table4-data"
+      ]
+    },
+    "rem:schrodinger-color-falsifiability": {
+      "derived": [
+        "tbl:schrodinger-color-falsifiability-table1-data",
+        "tbl:schrodinger-color-falsifiability-table2-data",
+        "tbl:schrodinger-color-falsifiability-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:schrodinger-color-falsifiability-table1-data",
+        "tbl:schrodinger-color-falsifiability-table2-data",
+        "tbl:schrodinger-color-falsifiability-table3-data"
+      ]
+    },
+    "rem:shell-closure-normal-form-interpretation": {
+      "derived": [
+        "tbl:shell-closure-normal-form-table2-data",
+        "tbl:shell-closure-normal-form-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:shell-closure-normal-form-table2-data",
+        "tbl:shell-closure-normal-form-table3-data"
+      ]
+    },
+    "rem:six-operators-via-vertex-factorisation": {
+      "derived": [
+        "tbl:six-operators-via-vertex-factorisation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:six-operators-via-vertex-factorisation-table-data"
+      ]
+    },
+    "rem:skein-shell-correction": {
+      "derived": [
+        "tbl:skein-shell-correction-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:skein-shell-correction-table-data"
+      ]
+    },
+    "rem:soft-confinement-at-q0": {
+      "derived": [
+        "tbl:soft-confinement-at-q0-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:soft-confinement-at-q0-table-data"
+      ]
+    },
+    "rem:spatial-realization-base-generality": {
+      "derived": [],
+      "declared": [
+        "rem:hkr-theorem",
+        "rem:yekutieli-setting-explicit"
+      ],
+      "effective": [
+        "rem:hkr-theorem",
+        "rem:yekutieli-setting-explicit"
+      ]
+    },
+    "rem:stability-cubic-plot": {
+      "derived": [
+        "tbl:stability-cubic-plot-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:stability-cubic-plot-table-data"
+      ]
+    },
+    "rem:stat-mech-computational-horizon": {
+      "derived": [
+        "tbl:stat-mech-computational-horizon-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:stat-mech-computational-horizon-table-data"
+      ]
+    },
+    "rem:surreal-notation-cheat-sheet": {
+      "derived": [
+        "tbl:surreal-notation-cheat-sheet-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:surreal-notation-cheat-sheet-table-data"
+      ]
+    },
+    "rem:three-calibration-discipline-discussion": {
+      "derived": [
+        "rem:epistemic-status-of-calibrations"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:epistemic-status-of-calibrations"
+      ]
+    },
+    "rem:three-calibration-inputs-context": {
+      "derived": [
+        "rem:epistemic-status-of-calibrations"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:epistemic-status-of-calibrations"
+      ]
+    },
+    "rem:three-euler-characteristics": {
+      "derived": [],
+      "declared": [
+        "def:archimedean-condition",
+        "rem:chern-character-and-riemann-roch",
+        "rem:euler-characteristic-of-the-regular-representation"
+      ],
+      "effective": [
+        "def:archimedean-condition",
+        "rem:chern-character-and-riemann-roch",
+        "rem:euler-characteristic-of-the-regular-representation"
+      ]
+    },
+    "rem:topological-field-ansatz": {
+      "derived": [
+        "tbl:topological-field-ansatz-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:topological-field-ansatz-table-data"
+      ]
+    },
+    "rem:topology-geometry-boundary": {
+      "derived": [
+        "tbl:topology-geometry-boundary-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:topology-geometry-boundary-table-data"
+      ]
+    },
+    "rem:torus-knot-shell-binding": {
+      "derived": [
+        "rem:torus-knot-shell-binding-construction",
+        "tbl:torus-knot-shell-binding-table2-data",
+        "tbl:torus-knot-shell-binding-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:torus-knot-shell-binding-construction",
+        "tbl:torus-knot-shell-binding-table2-data",
+        "tbl:torus-knot-shell-binding-table3-data"
+      ]
+    },
+    "rem:torus-knot-shell-binding-construction": {
+      "derived": [
+        "rem:torus-knot-shell-binding-comparison"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:torus-knot-shell-binding-comparison"
+      ]
+    },
+    "rem:trace-ratio-interpretation": {
+      "derived": [
+        "tbl:trace-ratio-interpretation-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:trace-ratio-interpretation-table-data"
+      ]
+    },
+    "rem:transcendental-accounting": {
+      "derived": [
+        "tbl:transcendental-accounting-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:transcendental-accounting-table-data"
+      ]
+    },
+    "rem:transfer-matrix-operator-properties": {
+      "derived": [
+        "prop:photon-vertex-sl2",
+        "prop:transfer-matrix-difference-equation"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:photon-vertex-sl2",
+        "prop:transfer-matrix-difference-equation"
+      ]
+    },
+    "rem:trivial-knot-photon-interpretation": {
+      "derived": [
+        "tbl:trivial-knot-photon-interpretation-table1-data",
+        "tbl:trivial-knot-photon-interpretation-table2-data",
+        "tbl:trivial-knot-photon-interpretation-table3-data",
+        "tbl:trivial-knot-photon-interpretation-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:trivial-knot-photon-interpretation-table1-data",
+        "tbl:trivial-knot-photon-interpretation-table2-data",
+        "tbl:trivial-knot-photon-interpretation-table3-data",
+        "tbl:trivial-knot-photon-interpretation-table4-data"
+      ]
+    },
+    "rem:u-coordinate-discharges": {
+      "derived": [
+        "tbl:u-coordinate-discharges-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:u-coordinate-discharges-table-data"
+      ]
+    },
+    "rem:up-quark-properties": {
+      "derived": [
+        "def:antiparticle",
+        "prop:neutral-lepton-fixes-charges"
+      ],
+      "declared": [],
+      "effective": [
+        "def:antiparticle",
+        "prop:neutral-lepton-fixes-charges"
+      ]
+    },
+    "rem:vacuum-polarization-virtual-pairs": {
+      "derived": [
+        "tbl:vacuum-polarization-virtual-pairs-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:vacuum-polarization-virtual-pairs-table-data"
+      ]
+    },
+    "rem:valley-table": {
+      "derived": [
+        "tbl:valley-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:valley-table-data"
+      ]
+    },
+    "rem:vortex-intensity-modes": {
+      "derived": [
+        "tbl:vortex-intensity-modes-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:vortex-intensity-modes-table-data"
+      ]
+    },
+    "rem:w-boson-mass-discrepancy": {
+      "derived": [
+        "tbl:w-boson-mass-discrepancy-table1-data",
+        "tbl:w-boson-mass-discrepancy-table2-data",
+        "tbl:w-boson-mass-discrepancy-table3-data",
+        "tbl:w-boson-mass-discrepancy-table4-data",
+        "tbl:w-boson-mass-discrepancy-table5-data",
+        "tbl:w-boson-mass-discrepancy-table6-data",
+        "tbl:w-boson-mass-discrepancy-table7-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:w-boson-mass-discrepancy-table1-data",
+        "tbl:w-boson-mass-discrepancy-table2-data",
+        "tbl:w-boson-mass-discrepancy-table3-data",
+        "tbl:w-boson-mass-discrepancy-table4-data",
+        "tbl:w-boson-mass-discrepancy-table5-data",
+        "tbl:w-boson-mass-discrepancy-table6-data",
+        "tbl:w-boson-mass-discrepancy-table7-data"
+      ]
+    },
+    "rem:yekutieli-setting-explicit": {
+      "derived": [],
+      "declared": [
+        "rem:hkr-theorem"
+      ],
+      "effective": [
+        "rem:hkr-theorem"
+      ]
+    },
+    "sec:aether-cohomology-calibration-story": {
+      "derived": [
+        "rem:epistemic-status-of-calibrations",
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:epistemic-status-of-calibrations",
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ]
+    },
+    "sec:atom-isotope-confinement-intro": {
+      "derived": [
+        "def:knot-operator-energy",
+        "def:local-shadow-ordering",
+        "prop:phase-boundary-variety"
+      ],
+      "declared": [],
+      "effective": [
+        "def:knot-operator-energy",
+        "def:local-shadow-ordering",
+        "prop:phase-boundary-variety"
+      ]
+    },
+    "sec:braiding-relations-intro": {
+      "derived": [
+        "prop:vertex-algebra-jet-relations",
+        "prop:vertex-algebra-relations"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:vertex-algebra-jet-relations",
+        "prop:vertex-algebra-relations"
+      ]
+    },
+    "sec:calibration-algebraic-mass-intro": {
+      "derived": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:equivariant-hodge-moduli-calibration-reading"
+      ]
+    },
+    "sec:categorical-action-intro": {
+      "derived": [
+        "prop:qou-canonical-action"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:qou-canonical-action"
+      ]
+    },
+    "sec:categorical-mass-foundations-intro": {
+      "derived": [
+        "prop:categorical-mass-markov"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:categorical-mass-markov"
+      ]
+    },
+    "sec:classical-limit-preamble": {
+      "derived": [
+        "def:reeb-epsilon",
+        "lem:surreal-squeeze",
+        "prop:surreal-rate-calculus"
+      ],
+      "declared": [],
+      "effective": [
+        "def:reeb-epsilon",
+        "lem:surreal-squeeze",
+        "prop:surreal-rate-calculus"
+      ]
+    },
+    "sec:conditional-hypotheses-preamble": {
+      "derived": [
+        "conj:pauli-ladder-fermi-spacing",
+        "rem:fold-level-ladder-how-it-fits"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:pauli-ladder-fermi-spacing",
+        "rem:fold-level-ladder-how-it-fits"
+      ]
+    },
+    "sec:emergence-intro": {
+      "derived": [
+        "def:quantum-gauge-group"
+      ],
+      "declared": [],
+      "effective": [
+        "def:quantum-gauge-group"
+      ]
+    },
+    "sec:emergent-gravity-info": {
+      "derived": [
+        "rem:gravitational-constant-properties"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:gravitational-constant-properties"
+      ]
+    },
+    "sec:gravity-spacetime-prose-intro": {
+      "derived": [
+        "conj:gravitational-coupling-fefferman",
+        "def:gravitational-constant",
+        "prose:cr-structure-lorentzian-lift",
+        "rem:gravitational-coupling-routes"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:gravitational-coupling-fefferman",
+        "def:gravitational-constant",
+        "prose:cr-structure-lorentzian-lift",
+        "rem:gravitational-coupling-routes"
+      ]
+    },
+    "sec:introduction-classification": {
+      "derived": [
+        "def:mass-tower-su-q2-valued",
+        "prop:koide-fibre-generation-weight",
+        "prop:markov-trace-frobenius-selection",
+        "prop:mass-states-classification",
+        "prop:spin-labels",
+        "prop:transcription-fibre-rank-two",
+        "rem:delta-lambda-value-vs-magnitude",
+        "rem:mass-roles-as-states",
+        "rem:mtower-assumed-principles",
+        "sec:introduction-named-choices"
+      ],
+      "declared": [],
+      "effective": [
+        "def:mass-tower-su-q2-valued",
+        "prop:koide-fibre-generation-weight",
+        "prop:markov-trace-frobenius-selection",
+        "prop:mass-states-classification",
+        "prop:spin-labels",
+        "prop:transcription-fibre-rank-two",
+        "rem:delta-lambda-value-vs-magnitude",
+        "rem:mass-roles-as-states",
+        "rem:mtower-assumed-principles",
+        "sec:introduction-named-choices"
+      ]
+    },
+    "sec:introduction-named-choices": {
+      "derived": [
+        "ident:electroweak-higgs-torus-link-triplet",
+        "def:annular-particle-label",
+        "def:antineutrino-knot",
+        "def:antiparticle",
+        "def:categorical-meson",
+        "def:categorical-reeb-derivation",
+        "def:down-quark",
+        "def:electron-knot",
+        "def:flavoured-quantum-observable-universe",
+        "def:labelled-mass-trace",
+        "def:mass-tower-colour-fidelity",
+        "def:mass-tower-su-q2-valued",
+        "def:neutrino-knot",
+        "def:photon",
+        "def:sector-labelled-mass",
+        "def:up-quark",
+        "prop:even-strand-generation",
+        "prop:fermi-pair-wedge",
+        "prop:hecke-sign-channel-is-fermi",
+        "prop:koide-fibre-generation-weight",
+        "prop:markov-trace-frobenius-selection",
+        "prop:palatini-trace-reversal",
+        "prop:qou-canonical-action",
+        "prop:slot-from-even-shape",
+        "prop:transcription-fibre-rank-two",
+        "prop:variational-equations",
+        "rem:i-as-braiding-orientation",
+        "rem:lepton-word-gauge-ledger",
+        "rem:mtower-assumed-principles",
+        "thm:borromean-word-minimal"
+      ],
+      "declared": [],
+      "effective": [
+        "ident:electroweak-higgs-torus-link-triplet",
+        "def:annular-particle-label",
+        "def:antineutrino-knot",
+        "def:antiparticle",
+        "def:categorical-meson",
+        "def:categorical-reeb-derivation",
+        "def:down-quark",
+        "def:electron-knot",
+        "def:flavoured-quantum-observable-universe",
+        "def:labelled-mass-trace",
+        "def:mass-tower-colour-fidelity",
+        "def:mass-tower-su-q2-valued",
+        "def:neutrino-knot",
+        "def:photon",
+        "def:sector-labelled-mass",
+        "def:up-quark",
+        "prop:even-strand-generation",
+        "prop:fermi-pair-wedge",
+        "prop:hecke-sign-channel-is-fermi",
+        "prop:koide-fibre-generation-weight",
+        "prop:markov-trace-frobenius-selection",
+        "prop:palatini-trace-reversal",
+        "prop:qou-canonical-action",
+        "prop:slot-from-even-shape",
+        "prop:transcription-fibre-rank-two",
+        "prop:variational-equations",
+        "rem:i-as-braiding-orientation",
+        "rem:lepton-word-gauge-ledger",
+        "rem:mtower-assumed-principles",
+        "thm:borromean-word-minimal"
+      ]
+    },
+    "sec:knot-notation-convention": {
+      "derived": [
+        "def:antiparticle",
+        "tbl:knot-notation-convention-table1-data",
+        "tbl:knot-notation-convention-table2-data"
+      ],
+      "declared": [],
+      "effective": [
+        "def:antiparticle",
+        "tbl:knot-notation-convention-table1-data",
+        "tbl:knot-notation-convention-table2-data"
+      ]
+    },
+    "sec:lagrange-q-kinematics-intro": {
+      "derived": [
+        "def:q-angular-momentum",
+        "def:q-energy",
+        "def:q-momentum",
+        "rem:lagrange-resolvents",
+        "rem:noether-theorem-callout"
+      ],
+      "declared": [],
+      "effective": [
+        "def:q-angular-momentum",
+        "def:q-energy",
+        "def:q-momentum",
+        "rem:lagrange-resolvents",
+        "rem:noether-theorem-callout"
+      ]
+    },
+    "sec:large-scale-intro": {
+      "derived": [
+        "def:gravitational-constant"
+      ],
+      "declared": [],
+      "effective": [
+        "def:gravitational-constant"
+      ]
+    },
+    "sec:mass-endomorphism-opener-intro": {
+      "derived": [
+        "prop:topological-mass",
+        "def:mass-identity",
+        "prop:topological-mass-upper-bound",
+        "prose:notation-collisions"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:topological-mass",
+        "def:mass-identity",
+        "prop:topological-mass-upper-bound",
+        "prose:notation-collisions"
+      ]
+    },
+    "sec:mobius-energy-intro": {
+      "derived": [
+        "cor:non-self-intersection",
+        "lem:mobius-energy-frobenius-kernel",
+        "lem:nsi-q-deformed-kernel",
+        "prop:mobius-energy"
+      ],
+      "declared": [],
+      "effective": [
+        "cor:non-self-intersection",
+        "lem:mobius-energy-frobenius-kernel",
+        "lem:nsi-q-deformed-kernel",
+        "prop:mobius-energy"
+      ]
+    },
+    "sec:molecular-chains-rings-intro": {
+      "derived": [
+        "def:molecular-hopf-chain",
+        "def:molecular-hopf-ring",
+        "def:threading-link"
+      ],
+      "declared": [],
+      "effective": [
+        "def:molecular-hopf-chain",
+        "def:molecular-hopf-ring",
+        "def:threading-link"
+      ]
+    },
+    "sec:path-integrals-intro": {
+      "derived": [
+        "prop:braid-stiffness-damping",
+        "rem:facet-capacitor-reading",
+        "sec:braid-involutions",
+        "sec:braid-symmetric",
+        "sec:enveloping-algebras",
+        "sec:knot-fundamental-groups",
+        "sec:su2-so3",
+        "sec:trefoil-knot"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:braid-stiffness-damping",
+        "rem:facet-capacitor-reading",
+        "sec:braid-involutions",
+        "sec:braid-symmetric",
+        "sec:enveloping-algebras",
+        "sec:knot-fundamental-groups",
+        "sec:su2-so3",
+        "sec:trefoil-knot"
+      ]
+    },
+    "sec:pilot-wave-scope-prose": {
+      "derived": [
+        "lem:log-mean-chain-rule"
+      ],
+      "declared": [],
+      "effective": [
+        "lem:log-mean-chain-rule"
+      ]
+    },
+    "sec:qbeta-per-block-delta-tau-intro": {
+      "derived": [
+        "conj:qbeta-per-block-chi-closed-forms",
+        "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:qbeta-per-block-chi-closed-forms",
+        "prop:qbeta-delta-tau-canonical-conditional-q2-minus-1-factor"
+      ]
+    },
+    "sec:qou-intro": {
+      "derived": [
+        "def:frobenius-hopf-aether",
+        "prop:transcription-naturality-tannakian-comparison"
+      ],
+      "declared": [],
+      "effective": [
+        "def:frobenius-hopf-aether",
+        "prop:transcription-naturality-tannakian-comparison"
+      ]
+    },
+    "sec:sm-truncation": {
+      "derived": [
+        "conj:sm-colour-stabilizer-action",
+        "def:strand-twist-datum",
+        "prop:braid-chirality-blind-to-hypercharge-sign",
+        "prop:bring-conjugation-on-gm",
+        "prop:bring-twist-flips-hypercharge",
+        "prop:chirality-sign-is-hypercharge-sign",
+        "prop:colour-strand-count",
+        "prop:complex-volume-sign-placement",
+        "prop:even-strand-generation",
+        "prop:fermi-pair-wedge",
+        "prop:hecke-sign-channel-is-fermi",
+        "prop:hypercharge-sign-is-bring-orientation",
+        "prop:index-five-subgroups-are-point-stabilisers",
+        "prop:linking-does-not-fix-charge",
+        "prop:markov-trace-keeps-both-channels",
+        "prop:neutral-lepton-fixes-charges",
+        "prop:odd-strands-force-chirality",
+        "prop:slot-from-even-shape",
+        "prop:strand-charges-are-holomorphic-differentials",
+        "prop:strand-count-from-bring",
+        "prop:strand-slot-separates-gen1",
+        "prop:strands-are-bring-elliptic-quotients",
+        "rem:a5-orbital-degeneracy-fracture",
+        "rem:cal2-higgs-knot-coupling",
+        "rem:lepton-word-gauge-ledger",
+        "rem:strand-twist-datum-remark",
+        "rem:su5-hypercharge-n3-gate"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:sm-colour-stabilizer-action",
+        "def:strand-twist-datum",
+        "prop:braid-chirality-blind-to-hypercharge-sign",
+        "prop:bring-conjugation-on-gm",
+        "prop:bring-twist-flips-hypercharge",
+        "prop:chirality-sign-is-hypercharge-sign",
+        "prop:colour-strand-count",
+        "prop:complex-volume-sign-placement",
+        "prop:even-strand-generation",
+        "prop:fermi-pair-wedge",
+        "prop:hecke-sign-channel-is-fermi",
+        "prop:hypercharge-sign-is-bring-orientation",
+        "prop:index-five-subgroups-are-point-stabilisers",
+        "prop:linking-does-not-fix-charge",
+        "prop:markov-trace-keeps-both-channels",
+        "prop:neutral-lepton-fixes-charges",
+        "prop:odd-strands-force-chirality",
+        "prop:slot-from-even-shape",
+        "prop:strand-charges-are-holomorphic-differentials",
+        "prop:strand-count-from-bring",
+        "prop:strand-slot-separates-gen1",
+        "prop:strands-are-bring-elliptic-quotients",
+        "rem:a5-orbital-degeneracy-fracture",
+        "rem:cal2-higgs-knot-coupling",
+        "rem:lepton-word-gauge-ledger",
+        "rem:strand-twist-datum-remark",
+        "rem:su5-hypercharge-n3-gate"
+      ]
+    },
+    "sec:step-physical": {
+      "derived": [
+        "rem:epistemic-status-of-calibrations"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:epistemic-status-of-calibrations"
+      ]
+    },
+    "sec:surreal-appendix-intro": {
+      "derived": [
+        "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
+        "rem:analytic-obstructions"
+      ],
+      "declared": [],
+      "effective": [
+        "prop:hoefsmit-is-surreal-construction",
+        "prop:kashaev-standard-part",
+        "rem:analytic-obstructions"
+      ]
+    },
+    "sim:beta-decay-halflife": {
+      "derived": [
+        "tbl:beta-decay-simulator-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:beta-decay-simulator-table-data"
+      ]
+    },
+    "tbl:intro-gg-hadron-highlights": {
+      "derived": [
+        "def:categorical-meson",
+        "def:down-quark",
+        "def:electron-knot",
+        "def:neutrino-knot",
+        "def:up-quark",
+        "rem:lepton-word-gauge-ledger",
+        "sec:introduction-named-choices",
+        "thm:borromean-word-minimal"
+      ],
+      "declared": [],
+      "effective": [
+        "def:categorical-meson",
+        "def:down-quark",
+        "def:electron-knot",
+        "def:neutrino-knot",
+        "def:up-quark",
+        "rem:lepton-word-gauge-ledger",
+        "sec:introduction-named-choices",
+        "thm:borromean-word-minimal"
+      ]
+    },
+    "thm:hoefsmit-ew-cell-content": {
+      "derived": [
+        "rem:hoefsmit-ew-cell-content-context"
+      ],
+      "declared": [],
+      "effective": [
+        "rem:hoefsmit-ew-cell-content-context"
+      ]
+    },
+    "thm:optimal-normal-form-valley": {
+      "derived": [
+        "conj:optimal-normal-form-valley-coefficients"
+      ],
+      "declared": [],
+      "effective": [
+        "conj:optimal-normal-form-valley-coefficients"
+      ]
+    },
+    "tm-heavy-atom-examples": {
+      "derived": [
+        "tbl:tm-heavy-atom-examples-table1-data",
+        "tbl:tm-heavy-atom-examples-table2-data",
+        "tbl:tm-heavy-atom-examples-table3-data",
+        "tbl:tm-heavy-atom-examples-table4-data",
+        "tbl:tm-heavy-atom-examples-table5-data",
+        "tbl:tm-heavy-atom-examples-table6-data",
+        "tbl:tm-heavy-atom-examples-table7-data",
+        "tbl:tm-heavy-atom-examples-table8-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:tm-heavy-atom-examples-table1-data",
+        "tbl:tm-heavy-atom-examples-table2-data",
+        "tbl:tm-heavy-atom-examples-table3-data",
+        "tbl:tm-heavy-atom-examples-table4-data",
+        "tbl:tm-heavy-atom-examples-table5-data",
+        "tbl:tm-heavy-atom-examples-table6-data",
+        "tbl:tm-heavy-atom-examples-table7-data",
+        "tbl:tm-heavy-atom-examples-table8-data"
+      ]
+    },
+    "tm-interaction-completeness": {
+      "derived": [
+        "tbl:tm-interaction-completeness-table-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:tm-interaction-completeness-table-data"
+      ]
+    },
+    "tm-interactions": {
+      "derived": [
+        "tbl:tm-interactions-table1-data",
+        "tbl:tm-interactions-table2-data",
+        "tbl:tm-interactions-table3-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:tm-interactions-table1-data",
+        "tbl:tm-interactions-table2-data",
+        "tbl:tm-interactions-table3-data"
+      ]
+    },
+    "tm-knot-pairs": {
+      "derived": [
+        "tbl:tm-knot-pairs-table1-data",
+        "tbl:tm-knot-pairs-table2-data",
+        "tbl:tm-knot-pairs-table3-data",
+        "tbl:tm-knot-pairs-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:tm-knot-pairs-table1-data",
+        "tbl:tm-knot-pairs-table2-data",
+        "tbl:tm-knot-pairs-table3-data",
+        "tbl:tm-knot-pairs-table4-data"
+      ]
+    },
+    "tm-notation": {
+      "derived": [
+        "tbl:tm-notation-table1-data",
+        "tbl:tm-notation-table2-data",
+        "tbl:tm-notation-table3-data",
+        "tbl:tm-notation-table4-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:tm-notation-table1-data",
+        "tbl:tm-notation-table2-data",
+        "tbl:tm-notation-table3-data",
+        "tbl:tm-notation-table4-data"
+      ]
+    },
+    "tm-worked-examples": {
+      "derived": [
+        "tbl:tm-worked-examples-table1-data",
+        "tbl:tm-worked-examples-table10-data",
+        "tbl:tm-worked-examples-table2-data",
+        "tbl:tm-worked-examples-table3-data",
+        "tbl:tm-worked-examples-table4-data",
+        "tbl:tm-worked-examples-table5-data",
+        "tbl:tm-worked-examples-table6-data",
+        "tbl:tm-worked-examples-table7-data",
+        "tbl:tm-worked-examples-table8-data",
+        "tbl:tm-worked-examples-table9-data"
+      ],
+      "declared": [],
+      "effective": [
+        "tbl:tm-worked-examples-table1-data",
+        "tbl:tm-worked-examples-table10-data",
+        "tbl:tm-worked-examples-table2-data",
+        "tbl:tm-worked-examples-table3-data",
+        "tbl:tm-worked-examples-table4-data",
+        "tbl:tm-worked-examples-table5-data",
+        "tbl:tm-worked-examples-table6-data",
+        "tbl:tm-worked-examples-table7-data",
+        "tbl:tm-worked-examples-table8-data",
+        "tbl:tm-worked-examples-table9-data"
+      ]
+    }
+  }
+}

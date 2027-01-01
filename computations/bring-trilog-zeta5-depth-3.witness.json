@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T14:09:59.155380+00:00",
-  "commitSha": "0878e35848247b7f0b5195c5082a212c88c774d9",
+  "computedAt": "2026-12-30T20:04:32.860009+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "bring_orbit_sum_matches_functional_equation",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 28,
   "computation": "bring-trilog-zeta5-depth-3",
   "scriptFile": "bring_trilog_zeta5_depth_3.py",
-  "scriptHash": "9974765686a0",
-  "scriptCommitSha": "37fce6c8d2f4e126cc09926fd075df1b4d893d41",
+  "scriptHash": "a6508f8d7218",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,7 +51,7 @@
     "reproduce": "python3 -u computations/bring_trilog_zeta5_depth_3.py"
   },
   "description": "Depth-3 numerical witness for conj:bring-trilog-depth-3-witness — the depth-3 instance of the keystone conjecture conj:gb-depth-period-correspondence.  Computes Li_3 at the primitive 5th root of unity zeta_5 (Bring-natural input via S_5 symmetry of Bring's curve).  Real and imaginary parts both lie in weight-3 Goncharov period class P_3/P_2.  Cross-validated by the Bring-orbit sum identity sum_{k=1}^4 Li_3(zeta_5^k) = (5^{-2} - 1) * zeta(3), which agrees to better than 1e-45 at 50 dps.",
-  "timestamp": "2026-08-30T14:09:59.012386+00:00",
+  "timestamp": "2026-12-30T20:04:32.802413+00:00",
   "precision_decimal_digits": 70,
   "shape_parameter": {
     "form": "e^(2 pi i / 5)",
@@ -85,5 +86,7 @@
     "match": true,
     "interpretation": "Li_3 grouplike at algebraic point (zeta_5) maps under tau_arch to weight-3 Goncharov period.  Both real (Cl_3) and imaginary (S_3) components are P_3/P_2 elements; bar involution exchanges them via complex conjugation."
   },
-  "open_question_geometric_realisation": "Identifying a hyperbolic 4-manifold or Chern-Simons invariant whose volume / regulator equals Re Li_3(zeta_5) or Im Li_3(zeta_5) is open.  The natural candidates are (a) hyperbolic 4-manifolds with cusps shaped on Bring's S_5-orbit, (b) CS invariants of S_5-symmetric knots in S^3, (c) iterated integrals on the moduli space of Bring's curve."
+  "open_question_geometric_realisation": "Identifying a hyperbolic 4-manifold or Chern-Simons invariant whose volume / regulator equals Re Li_3(zeta_5) or Im Li_3(zeta_5) is open.  The natural candidates are (a) hyperbolic 4-manifolds with cusps shaped on Bring's S_5-orbit, (b) CS invariants of S_5-symmetric knots in S^3, (c) iterated integrals on the moduli space of Bring's curve.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "depth-3 trilog Li_3(zeta_5^k) primitive 5th-root orbit sum vs -(24/25)*zeta(3); never reads q0"
 }

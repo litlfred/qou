@@ -44,8 +44,18 @@ EXPLORATORY — no production wiring, no fitted constant, no tier change.
 """
 from __future__ import annotations
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -131,14 +141,14 @@ def main() -> int:
     print(f"    {'iso':>5}{'m':>3}{'C(m,2)':>8}{'channel(MeV)':>14}")
     for name, Z, A, m in series:
         deficit = _B((Z, A)) - m * _B(ALPHA) - _B(T)
-        c = deficit - b * 3 * m - (g * comb(m, 2) if m >= 3 else mp.mpf(0))
+        c = deficit - b * 3 * m - (g * _comb(m, 2) if m >= 3 else mp.mpf(0))
         ch[m] = c
-        print(f"    {name:>5}{m:>3}{comb(m, 2):>8}{float(c):>14.4f}")
+        print(f"    {name:>5}{m:>3}{_comb(m, 2):>8}{Decimal(mp.nstr(c, 20)):>14.4f}")
 
     # (2) integer-multiple test: with the m=2 single triple as unit w, channel/w ∈ ℤ?
     w = ch[2]
     print(f"\n[2] μ̄-idempotent (common weight × integer triple count): unit w = channel(2) "
-          f"= {float(w):.4f} MeV/triple")
+          f"= {Decimal(mp.nstr(w, 20)):.4f} MeV/triple")
     max_resid_frac = mp.mpf(0)
     for m in (3, 4):
         ratio = ch[m] / w
@@ -147,11 +157,11 @@ def main() -> int:
         # relative to the unit (not to the value) — the honest "is it an integer" metric
         if resid > max_resid_frac:
             max_resid_frac = resid
-        print(f"    m={m}: channel/w = {float(ratio):.4f}  nearest int {near}  |off| = {float(resid):.4f} triples "
-              f"(allowed |S| ≤ {comb(m, 2)})")
+        print(f"    m={m}: channel/w = {Decimal(mp.nstr(ratio, 20)):.4f}  nearest int {near}  |off| = {Decimal(mp.nstr(resid, 20)):.4f} triples "
+              f"(allowed |S| ≤ {_comb(m, 2)})")
     is_integer_multiple = max_resid_frac < mp.mpf("0.10")  # within 0.1 of an integer triple count
     print(f"    → integer-triple-multiple? {'YES' if is_integer_multiple else 'NO'} "
-          f"(worst offset {float(max_resid_frac):.3f} triples from ℤ)")
+          f"(worst offset {Decimal(mp.nstr(max_resid_frac, 20)):.3f} triples from ℤ)")
 
     # (3) robustness of the NO to ±5% (b,g)
     print("\n[3] robustness of the refutation to ±5% (b,g):")
@@ -162,12 +172,12 @@ def main() -> int:
         vals = {}
         for name, Z, A, m in series:
             deficit = _B((Z, A)) - m * _B(ALPHA) - _B(T)
-            vals[m] = deficit - bb * 3 * m - (gg * comb(m, 2) if m >= 3 else mp.mpf(0))
+            vals[m] = deficit - bb * 3 * m - (gg * _comb(m, 2) if m >= 3 else mp.mpf(0))
         ww = vals[2]
         offs = [abs(vals[m] / ww - int(mp.nint(vals[m] / ww))) for m in (3, 4)]
         this_integer = max(offs) < mp.mpf("0.10")
         robust_no &= (not this_integer)
-        print(f"    (b{float(db):+.0%},g{float(dg):+.0%}): m=3 {float(vals[3]/ww):.3f}, m=4 {float(vals[4]/ww):.3f} "
+        print(f"    (b{Decimal(mp.nstr(db, 20)):+.0%},g{Decimal(mp.nstr(dg, 20)):+.0%}): m=3 {Decimal(mp.nstr(vals[3]/ww, 20)):.3f}, m=4 {Decimal(mp.nstr(vals[4]/ww, 20)):.3f} "
               f"→ integer? {'yes' if this_integer else 'no'}")
     print(f"    → refutation robust across all corners: {robust_no}")
 
@@ -175,7 +185,7 @@ def main() -> int:
     print(f"\nVERDICT (scope-(a)): the simple μ̄-idempotent (common weight × integer "
           f"Borromean-triple count) does {'NOT' if ok else '(?)'} reproduce the t-series "
           f"shared channel.\n  ¹⁹F needs 0.35 triples (nearest int 0, but channel = "
-          f"{float(ch[4]):.2f} MeV ≠ 0); the values are not a common-scale ℤ multiple.\n"
+          f"{Decimal(mp.nstr(ch[4], 20)):.2f} MeV ≠ 0); the values are not a common-scale ℤ multiple.\n"
           f"  The invariant must carry a q-WEIGHTED per-triple magnitude (the SDP per-block "
           f"weight) — the bare topological Borromean count is insufficient. μ̄-idempotent\n"
           f"  INGREDIENT not excluded; only the common-scalar-weight form is.")
@@ -201,7 +211,10 @@ def main() -> int:
                     "Borromean-triple multiple (¹⁹F 0.35 units, robust to ±5% b,g). The "
                     "common-scalar-weight μ̄-idempotent is refuted (scope-(a)); the invariant "
                     "needs a q-weighted per-triple magnitude (SDP per-block weight)."))
-        out = wb.save()
+        out = wb.save(extra={
+            "q0Anchor": "independent",
+            "q0AnchorReason": "pure Magnus Milnor mu-bar integrality and AME2020 t-series check independent of substrate q0",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-categorical-action-vs-chern-simons",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:categorical-action-vs-chern-simons",
+  "kind": "remark",
+  "title": "Comparison with the classical Chern--Simons action",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-physicist-translation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-action",
+  "cites": [
+    "references/witten1989"
+  ],
+  "tags": [
+    "chern-simons",
+    "classical-limit",
+    "rigid-trace",
+    "comparison"
+  ],
+  "text": "categorical-action-vs-chern-simons.md",
+  "provenance": "authored"
+}

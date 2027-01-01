@@ -17,7 +17,7 @@ regular differentials (`cotraceDiv`).
   2
   at each of these 8 points, so it is twice their sum (`quartic_divisor`).
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2.
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2.
 -/
 
 set_option autoImplicit false

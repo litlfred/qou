@@ -1,0 +1,57 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "36b3d3297c4c",
+          "ts": "b41e470ef3eb",
+          "lean": "f482c2e7c09e",
+          "lean_statement": "4838d1357760"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:writer-a2-feynman-t2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T13:53:13.359Z",
+        "notes": "Verified 1-to-1 equivalence between all 3 items of thm:feynman-history-vs-spectral-collapse / prf:feynman-history-vs-spectral-collapse and Stage-T2 package feynman_history_vs_spectral_collapse_package in QOU/MassTheory/FeynmanHistoryVsSpectralCollapse.lean (0 sorry, 0 custom axioms, 0 [Field], 0 field_simp, 0 R/C, 0 Matrix, 0 ModuleCat, 0 classical)."
+      },
+      {
+        "field_hash": {
+          "md": "2d5ea519ba5f",
+          "ts": "0cf06d74883f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-3-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MassTheory.FeynmanHistoryVsSpectralCollapse.feynman_history_vs_spectral_collapse_package: matches [CommRing R] H_2 folded-history collapse, H_3 two-row sector trace identity, and Gelfand-Tsetlin J_2, J_3 vs non-commuting braid obstruction."
+      },
+      {
+        "field_hash": {
+          "md": "ad6d98636ca9",
+          "ts": "a6038295faa7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

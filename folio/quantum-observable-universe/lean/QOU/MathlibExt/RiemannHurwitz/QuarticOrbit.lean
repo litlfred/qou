@@ -21,7 +21,7 @@ these points have weight 0 (`QuarticSymmetricPoints`). So the orbit of a Weierst
 elements, and the sum of all weights is 24. For `t = 0` and for `t = 3` one of these points has
 weight 2.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2.
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2.
 -/
 
 set_option autoImplicit false

@@ -206,7 +206,7 @@ def main() -> int:
 
     betas = [0.0, 1.0, 2.0]
     if len(sys.argv) >= 2:
-        betas = [float(sys.argv[1])]
+        betas = [mp.mpf(sys.argv[1])]
 
     all_results = {}
     for beta in betas:
@@ -224,8 +224,8 @@ def main() -> int:
             r["ratio_pred_over_AME"] = ratio
             results[atom] = r
             print(f"  {atom:<6} {r['A']:>3} "
-                  f"{float(B_pred):>10.4f} {float(B_emp):>10.4f} "
-                  f"{float(ratio):>8.4f}")
+                  f"{mp.nstr(B_pred, 6):>10s} {mp.nstr(B_emp, 6):>10s} "
+                  f"{mp.nstr(ratio, 5):>8s}")
 
         ratios = [abs(r["ratio_pred_over_AME"]) for r in results.values()]
         rmin, rmax = (min(ratios), max(ratios)) if ratios else (0, 0)
@@ -258,7 +258,7 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded", computed=B_AME["D"], expected=_NI.AME2020_B_H2_MEV,
-        tolerance=1e-10, unit="B(D) MeV", source="AME 2020",
+        tolerance="1e-10", unit="B(D) MeV", source="AME 2020",
     )
     import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
     _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",

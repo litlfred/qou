@@ -27,7 +27,7 @@ verified that the c_3 rung is **NOT** the cinquefoil T(2,5) — that is the
 *muon* particle-knot (`lepton_t2n_torus_tower.py`). The structural source
 of c_3 is the **Hopf link**: `c_3 = J_Hopf(q=1) = -2`, proven
 categorically in
-`folio/quantum-observable-universe/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov.md`
+`folio/meqou-standard-model/mass-habiro-plancherel/q-beta-c3-hopf-three-fold-markov.md`
 (2-strand sub-braid windings; Facts 1-4). The shared `/25` is a
 coincident *fibre constant* `[5]_q²|_{q=1}`, not a shared knot.
 
@@ -86,6 +86,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: F401,E402
 
+from decimal import Decimal
 import json
 import sys
 from datetime import datetime, timezone
@@ -93,6 +94,10 @@ from pathlib import Path
 
 import sympy as sp
 from mpmath import mp, mpf
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 from pyhecke.trace_formal import (
     s,
@@ -231,7 +236,7 @@ def main() -> int:
             "expected": ">1e6 (rigid)",
             "passed": bool(rigidity_factor > mpf("1e6")),
             "source": "Bare real-q Hopf framing J_Hopf(q₀) swings "
-                      f"{float(1/rigidity_factor):.2e} of the empirical proton-vs-muon "
+                      f"{_d(1/rigidity_factor):.2e} of the empirical proton-vs-muon "
                       "residue spread → residue A is fibre-level, not real-q. "
                       "Re-confirms docs/audits/"
                       "2026-06-04-c3-habiro-3rung-crossanchor-rigidity-falsification.md.",
@@ -282,22 +287,22 @@ def main() -> int:
     witness["allPassed"] = all(a["passed"] for a in assertions)
     out = here / "qbeta-c3-hopf-habiro-profile.witness.json"
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-        _d = _os.path.dirname(_d)
-    _sys.path.insert(0, _os.path.join(_d, "substrate"))
+    _dir = _os.path.dirname(_os.path.abspath(__file__))
+    while _dir != _os.path.dirname(_dir) and not _os.path.isdir(_os.path.join(_dir, "substrate")):
+        _dir = _os.path.dirname(_dir)
+    _sys.path.insert(0, _os.path.join(_dir, "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
     witness["scriptFile"] = _os.path.basename(__file__)
     atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
     print("✓ qbeta-c3-hopf-habiro-profile.witness.json")
-    print(f"  classical_limit(J_bal) = {float(cl_bal.real):+.6f}  (proven c_3 = -2)")
-    print(f"  classical_limit(J_wr)  = {float(cl_wr.real):+.6f}  (framing-independent)")
+    print(f"  classical_limit(J_bal) = {_d(cl_bal.real):+.6f}  (proven c_3 = -2)")
+    print(f"  classical_limit(J_wr)  = {_d(cl_wr.real):+.6f}  (framing-independent)")
     print(f"  J_bal = -[2]_q = -[4]/[2]  (symbolic identity): OK")
-    print(f"  habiro_profile: only N=1 (=q=1) returns -2; max|Im| = {float(max_im):.1e}")
-    print(f"  cross-anchor rigidity factor = {float(rigidity_factor):.3e}× "
-          f"(model swings {float(1/rigidity_factor):.2e} of empirical) → residue A fibre-level")
+    print(f"  habiro_profile: only N=1 (=q=1) returns -2; max|Im| = {_d(max_im):.1e}")
+    print(f"  cross-anchor rigidity factor = {_d(rigidity_factor):.3e}× "
+          f"(model swings {_d(1/rigidity_factor):.2e} of empirical) → residue A fibre-level")
     return 0
 
 

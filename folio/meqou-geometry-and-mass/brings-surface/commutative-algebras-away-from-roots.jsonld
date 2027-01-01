@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-commutative-algebras-away-from-roots",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:commutative-algebras-away-from-roots",
+  "kind": "proposition",
+  "title": "Away from roots of unity the only connected commutative separable algebra is the unit object",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-separable-algebras-level-k"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-commutative-algebras-away-from-roots"
+  ],
+  "cites": [
+    "references/kirillov-ostrik2002"
+  ],
+  "tags": [
+    "fusion-category",
+    "separable-algebra",
+    "twist",
+    "temperley-lieb",
+    "generic-q"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.commutative_algebras_away_from_roots",
+  "text": "commutative-algebras-away-from-roots.md",
+  "provenance": "authored"
+}

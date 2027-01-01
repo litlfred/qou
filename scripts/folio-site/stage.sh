@@ -29,7 +29,7 @@ EXTRA=()
 BUILD="bun run $FA_MAIN/folio-assistant-core/scripts/build-folio-site.ts --out $SITE && python3 -I scripts/folio-site/qou-site-extras.py --site $SITE ${EXTRA[*]:-}"
 ARGS=(--repo "$ROOT" --slug "$SLUG" --site-dir "$SITE" --publish-repo litlfred/qou
       --pr-url "${PR_URL:-https://github.com/litlfred/qou}" --run-url "${RUN_URL:-https://github.com/litlfred/qou}"
-      --build "$BUILD" --check-page cat-harness/folio/quantum-observable-universe/quantum-universes/)
+      --build "$BUILD" --check-page cat-harness/folio/meqou-foundations/quantum-universes/)
 [ -n "${FA_ASSETS:-}" ] && ARGS+=(--assets "$FA_ASSETS")
 [ -n "${KATEX_DIR:-}" ] && ARGS+=(--katex "$KATEX_DIR")
 cd "$FA_MAIN"

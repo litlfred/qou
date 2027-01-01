@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/weak-triplet-quadratic-extension",
+    "path": "folio/meqou-annexes/appendix-standard-model/weak-triplet-quadratic-extension"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "db53a2d29aff",
+          "ts": "18e328575203",
+          "lean": "60950cdfe39b",
+          "lean_statement": "afb4ca6e152b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "f6734a2e3965a9b1539e9f914d7ac71b9db1f49a",
+        "evidence": "Items 1-3 are conjuncts of QuadraticExtensionTriplet.weak_triplet_quadratic_extension, with signs (e1 f0 - e0 f1) N; the last clause is commutant_charged. Hypothesis 2 regular in both.",
+        "notes": "Blind review in three rounds; faults of the first two rounds fixed before this verdict."
+      }
+    ]
+  }
+}

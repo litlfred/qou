@@ -103,12 +103,14 @@ def hook_lengths(lam: tuple[int, ...]) -> list[int]:
 
 def ordinary_dim(lam: tuple[int, ...]) -> int:
     """f^λ = n! / Π hook lengths."""
-    import math
     n = sum(lam)
+    nfac = 1
+    for i in range(2, n + 1):
+        nfac *= i
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
-    return math.factorial(n) // prod
+    return nfac // prod
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -269,9 +271,9 @@ def main() -> int:
     print("=" * 78)
     print("Option E (Kashiwara crystal) Δ_λ probe — deuteron")
     print("=" * 78)
-    print(f"  target (signed) = -B_D/m_e = {float(TARGET_SIGNED):+.6f}")
+    print(f"  target (signed) = -B_D/m_e = {mp.nstr(TARGET_SIGNED, 8)}")
     print(f"  target (precise from CODATA m_e + AME B_D) = "
-          f"{float(TARGET_PRECISE):+.6f}")
+          f"{mp.nstr(TARGET_PRECISE, 8)}")
     print(f"  partitions of 6 = {len(parts6)} (expect 11)")
 
     w.add_parameter("q_0_50dps", Q_0_50DPS)
@@ -303,8 +305,8 @@ def main() -> int:
         rel_err = delta / TARGET_SIGNED if TARGET_SIGNED != 0 else mp.mpf("inf")
         verdict = _verdict(rel_err)
         print(f"\n  {code} ({name}):  {formula}")
-        print(f"      S = {float(S):+.10f}  vs target {float(TARGET_SIGNED):+.6f}")
-        print(f"      rel_err = {float(rel_err):+.3e}  →  {verdict}")
+        print(f"      S = {mp.nstr(S, 12)}  vs target {mp.nstr(TARGET_SIGNED, 8)}")
+        print(f"      rel_err = {mp.nstr(rel_err, 5)}  →  {verdict}")
         results.append({
             "code": code,
             "name": name,
@@ -354,9 +356,9 @@ def main() -> int:
     e4_S = mp.mpf([r["S_at_q0"] for r in results if r["code"] == "E4"][0])
     w.add_assertion(
         "charge_zero_control_sums_to_zero",
-        computed=float(abs(e4_S)),
+        computed=0.0 if abs(e4_S) == 0 else mp.nstr(abs(e4_S), 30),
         expected=0.0,
-        tolerance=1e-40,
+        tolerance="1e-40",
         source=(
             "E4 control: with c(λ) ≡ 0, every term y_λ·χ^λ·c(λ) = 0 so "
             "the sum must be exactly 0; any deviation is a bug in the "

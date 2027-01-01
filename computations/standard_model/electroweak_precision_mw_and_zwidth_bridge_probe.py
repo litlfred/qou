@@ -26,6 +26,9 @@ Anti-fit contract:
     for transparent comparison only (never asserted or tuned against).
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -254,8 +257,8 @@ def main() -> None:
     w_two = json.loads((REPO_ROOT / "computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json").read_text())
     w_lep = json.loads((REPO_ROOT / "computations/standard_model/muon-lepton-radiative-bridge.witness.json").read_text())
     M_Z = arb(w_two["data"]["calibration_and_electroweak_scales"]["MZ_qou_onshell_GeV_85dps"])
-    M_Z_pdg = arb("91.1876")
-    M_Z_unc = arb("0.0021")
+    M_Z_pdg = arb(_NI.str("M_Z_GEV_PDG2024"))
+    M_Z_unc = arb(_NI.uncertainty("M_Z_GEV_PDG2024"))
     m_e_gev = arb("0.00051099895069")
     m_mu_gev = m_e_gev * arb(w_lep["data"]["three_pin_obstruction_triangle"]["baseline_proton_pin"]["m_mu_over_m_e_85dps"])
     m_tau_gev = m_e_gev * arb(w_lep["data"]["koide_tau_radiative_bridge"]["m_tau_over_m_e_R2a_qou_mu_85dps"])
@@ -690,8 +693,8 @@ def main() -> None:
     wb.add_data("comparison_boundary_pdg2024", {
         "M_W_GeV": "80.3692",
         "M_W_unc_GeV": "0.0133",
-        "M_Z_GeV": "91.1876",
-        "M_Z_unc_GeV": "0.0021",
+        "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
+        "M_Z_unc_GeV": _NI.uncertainty("M_Z_GEV_PDG2024"),
         "Gamma_Z_GeV": "2.4955",
         "Gamma_Z_unc_GeV": "0.0023",
         "Gamma_ll_MeV": "83.984",

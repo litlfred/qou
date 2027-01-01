@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-chirality-trefoil",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:chirality-trefoil",
+  "kind": "remark",
+  "title": "Chirality and trefoil subgroups",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-genus-maximal-descent"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-genus-maximal-descent",
+  "tags": [
+    "archimedean-universe",
+    "chirality",
+    "trefoil",
+    "color-charge"
+  ],
+  "text": "chirality-trefoil.md",
+  "provenance": "authored"
+}

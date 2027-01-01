@@ -1,0 +1,19 @@
+electron writhe 3 strand order [2, 1, 0] crossings by pair {(0, 1): 1, (0, 2): 1, (1, 2): 1}
+muon writhe 3 strand order [0, 2, 1] crossings by pair {(0, 1): 4, (1, 2): -1}
+proton writhe 0 strand order [0, 1, 2] crossings by pair {(0, 1): 0, (0, 2): 0, (1, 2): 0}
+powers of h in the window: [9, 10, 11]
+
+difference                                         muon   / needed order     share c spares
+1 writhe, relative to the electron: q^3 - 1   +0.00e+00   0.00e+00    no           -    no
+2 linking, lk h^2                             +8.74e-02   4.14e+05    no           0   yes
+4 components, [2]/2 - 1 each                  +1.09e-02   5.16e+04    no         1.5    no
+5 mirror-odd part, plain trace                -6.48e-03   3.07e+04    no           0   yes
+  same, relative to the electron              -2.38e-01   1.13e+06    no           0   yes
+5 mirror-odd part, framing removed            -5.60e-01   2.65e+06    no           0   yes
+  same, relative to the electron              -3.68e-01   1.74e+06    no           0   yes
+6 trace minus 1, framing removed              -7.18e-01   3.40e+06    no       0.002   yes
+7 monodromy, ((3+sqrt5)/2)^-n                 +3.82e-01   1.81e+06    no       0.146    no
+10 charge, alpha^3                            +3.89e-07   1.84e+00   yes           1    no
+11 alpha^2 m_e/m                              +2.58e-07   1.22e+00   yes       0.113    no
+12 G_F m^2                                    +1.30e-07   6.16e-01   yes        78.9    no
+13 width over mass                            +2.84e-18   1.34e-11    no           0   yes

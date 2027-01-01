@@ -1,0 +1,3 @@
+*The Kashiwara crystal weight $c_\lambda(q)$ evaluates the principal $q$-specialisation of the Schur polynomial. It is applied to test whether the canonical $\bowtie_K$-coupled words preserve the structural isospin invariance.*
+
+The mirror isobars $^3\mathrm{H}$ and $^3\mathrm{He}$ fail the invariance test under the crystal weight $c_\lambda$, because $c_\lambda$ is not invariant under partition transposition and therefore breaks the symmetry required by the Hopf antipode. Preserving mirror-pair isospin invariance in this setting requires either a transpose-symmetrised weight or the Markov-trace observable itself.

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/four-states-on-every-close-packing",
+    "path": "folio/meqou-standard-model/nuclear-interactions/four-states-on-every-close-packing"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5e8049380c7d",
+          "ts": "cd5199349960",
+          "lean": "ac371cae253d",
+          "lean_statement": "20b2a7e93208"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a38b24c3ca7b1ee1ba3a7d45d58ea62c154ed152",
+        "evidence": "(a), (b), (c) are the four conjuncts of four_states in order; (c) is the last two. dist9 is nine times the squared distance and state the pair of parities. (a) and (b) hold for all integer triples, so for every order of layers; the proof is the same parity argument as touching_states_ne."
+      }
+    ]
+  }
+}

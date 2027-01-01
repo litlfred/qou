@@ -61,8 +61,8 @@ def thetaL (t : R) : R := t ^ 36
 
 /-- Helper: `(t * tinv)^n = 1` implies `t^n * tinv^n = 1`. -/
 lemma pow_mul_pow_eq_one {t tinv : R} (ht : t * tinv = 1) (n : ℕ) :
-    t ^ n * tinv ^ n = 1 := by
-  rw [← mul_pow, ht, one_pow]
+    t ^ n * tinv ^ n = 1 :=
+  _root_.pow_mul_pow_eq_one n ht
 
 /-- `q * q⁻¹ = 1` in `R`. -/
 theorem q_mul_qinv {t tinv : R} (ht : t * tinv = 1) :

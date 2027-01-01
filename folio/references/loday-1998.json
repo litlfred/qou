@@ -19,5 +19,8 @@
   },
   "DOI": "10.1007/978-3-662-11389-9",
   "URL": "https://doi.org/10.1007/978-3-662-11389-9",
-  "note": "Grundlehren der mathematischen Wissenschaften 301, 2nd ed. Standard reference for Hochschild and cyclic homology: §1.1 the Hochschild complex, §3.4 the HKR theorem, §2.1 Connes' operator B (the S^1-action). Cited by def:hochschild-homology and rem:hkr-theorem. Not ingested."
+  "note": "Grundlehren der mathematischen Wissenschaften 301, 2nd ed. Standard reference for Hochschild and cyclic homology: §1.1 the Hochschild complex, §3.4 the HKR theorem, §2.1 Connes' operator B (the S^1-action). Cited by def:hochschild-homology and rem:hkr-theorem. Not ingested.",
+  "publisher": "Springer",
+  "collection-title": "Grundlehren der mathematischen Wissenschaften",
+  "collection-number": "301"
 }

@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/ErrorFiltrationHull.lean",
+  "verdicts": {
+    "ErrorFiltration.list_prod_mem": {
+      "hash": "19e9861ee43b",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `list_prod_mem` (Mathlib/Algebra/Group/Submonoid/BigOperators.lean:54); the statements differ: local `theorem ErrorFiltration.list_prod_mem (E : ErrorFiltration R) : ∀ l : List (ℕ × R), (∀ p ∈ l, p.2 ∈ E.F p.1) → (l.map Pr`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

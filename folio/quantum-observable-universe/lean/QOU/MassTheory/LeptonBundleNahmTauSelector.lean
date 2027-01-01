@@ -40,6 +40,11 @@ namespace QOU.Archimedean.LeptonBundleNahm
 section Algebra
 variable {F : Type*} [Field F] [CharZero F]
 
+private noncomputable abbrev u2F : Fˣ := Units.mk0 (2 : F) two_ne_zero
+
+private theorem u2F_inv_val : (((u2F (F := F))⁻¹ : Fˣ) : F) = (1 / 2 : F) := by
+  simp [u2F, one_div]
+
 /-- The `R⁶L` quartic. -/
 def tauQuartic (s : F) : F := 3 * s ^ 4 - 13 * s ^ 3 + 25 * s ^ 2 - 22 * s + 8
 
@@ -75,8 +80,8 @@ def tauAU1 (a : F) : F := (27 / 17 : F) * a ^ 5 + (-585 / 34 : F) * a ^ 4 + (264
 def tauAV1 (a : F) : F := (-162 / 119 : F) * a ^ 5 + (1755 / 119 : F) * a ^ 4 + (-16047 / 238 : F) * a ^ 3 + (19287 / 119 : F) * a ^ 2 + (-48353 / 238 : F) * a ^ 1 + (12447 / 119 : F)
 
 theorem tauA_eq_of_quad1 {a s : F} (hR : tauSextic a = 0) (hq : tauQuad1 a s = 0) :
-    tauA s = tauAU1 a + tauAV1 a * s := by
-  simp only [tauA, tauAU1, tauAV1, tauQuad1, tauQb, tauSextic] at *
+    tauA u2F s = tauAU1 a + tauAV1 a * s := by
+  simp only [tauA, u2F_inv_val, tauAU1, tauAV1, tauQuad1, tauQb, tauSextic] at *
   linear_combination ((3 / 2 : F) * a ^ 1 + (3 / 2 : F) * s ^ 1 + (-5 : F)) * hq + ((-6 / 119 : F)) * hR
 
 /-- `u` of `tauB` modulo factor 1. -/
@@ -86,8 +91,8 @@ def tauBU1 (a : F) : F := (27 / 238 : F) * a ^ 5 + (-585 / 476 : F) * a ^ 4 + (6
 def tauBV1 (a : F) : F := (-81 / 119 : F) * a ^ 5 + (1755 / 238 : F) * a ^ 4 + (-16047 / 476 : F) * a ^ 3 + (19287 / 238 : F) * a ^ 2 + (-11999 / 119 : F) * a ^ 1 + (24299 / 476 : F)
 
 theorem tauB_eq_of_quad1 {a s : F} (hR : tauSextic a = 0) (hq : tauQuad1 a s = 0) :
-    tauB s = tauBU1 a + tauBV1 a * s := by
-  simp only [tauB, tauBU1, tauBV1, tauQuad1, tauQb, tauSextic] at *
+    tauB u2F s = tauBU1 a + tauBV1 a * s := by
+  simp only [tauB, u2F_inv_val, tauBU1, tauBV1, tauQuad1, tauQb, tauSextic] at *
   linear_combination ((3 / 4 : F) * a ^ 1 + (3 / 4 : F) * s ^ 1 + (-7 / 4 : F)) * hq + ((-3 / 119 : F)) * hR
 
 /-- `u` of `tauC` modulo factor 1. -/
@@ -97,8 +102,8 @@ def tauCU1 (a : F) : F := (-729 / 238 : F) * a ^ 5 + (15795 / 476 : F) * a ^ 4 +
 def tauCV1 (a : F) : F := (243 / 119 : F) * a ^ 5 + (-5265 / 238 : F) * a ^ 4 + (48141 / 476 : F) * a ^ 3 + (-57861 / 238 : F) * a ^ 2 + (36354 / 119 : F) * a ^ 1 + (-74801 / 476 : F)
 
 theorem tauC_eq_of_quad1 {a s : F} (hR : tauSextic a = 0) (hq : tauQuad1 a s = 0) :
-    tauC s = tauCU1 a + tauCV1 a * s := by
-  simp only [tauC, tauCU1, tauCV1, tauQuad1, tauQb, tauSextic] at *
+    tauC u2F s = tauCU1 a + tauCV1 a * s := by
+  simp only [tauC, u2F_inv_val, tauCU1, tauCV1, tauQuad1, tauQb, tauSextic] at *
   linear_combination ((-9 / 4 : F) * a ^ 1 + (-9 / 4 : F) * s ^ 1 + (33 / 4 : F)) * hq + ((9 / 119 : F)) * hR
 
 /-- `u` of `tauA` modulo factor 2. -/
@@ -108,8 +113,8 @@ def tauAU2 (a : F) : F := (-27 / 17 : F) * a ^ 5 + (585 / 34 : F) * a ^ 4 + (-26
 def tauAV2 (a : F) : F := (162 / 119 : F) * a ^ 5 + (-1755 / 119 : F) * a ^ 4 + (16047 / 238 : F) * a ^ 3 + (-38217 / 238 : F) * a ^ 2 + (23403 / 119 : F) * a ^ 1 + (-11733 / 119 : F)
 
 theorem tauA_eq_of_quad2 {a s : F} (hR : tauSextic a = 0) (hq : tauQuad2 a s = 0) :
-    tauA s = tauAU2 a + tauAV2 a * s := by
-  simp only [tauA, tauAU2, tauAV2, tauQuad2, tauQb', tauSextic] at *
+    tauA u2F s = tauAU2 a + tauAV2 a * s := by
+  simp only [tauA, u2F_inv_val, tauAU2, tauAV2, tauQuad2, tauQb', tauSextic] at *
   linear_combination ((-3 / 2 : F) * a ^ 1 + (3 / 2 : F) * s ^ 1 + (3 / 2 : F)) * hq + ((-6 / 119 : F)) * hR
 
 omit [CharZero F] in
@@ -292,7 +297,9 @@ cut and `y > 0` with `y² = b(a) − a²/4`, a root `s` of the quartic has every
 half-plane iff `s = a/2 + i·y`. -/
 theorem tau_selector {a y : ℝ} (hlo : (16245948 / 10 ^ 7 : ℝ) ≤ a) (hhi : a ≤ 16245949 / 10 ^ 7)
     (hR : tauSextic a = 0) (hy0 : 0 < y) (hy : y ^ 2 = tauQ1Disc a) (s : ℂ) :
-    (tauQuartic s = 0 ∧ 0 < s.im ∧ 0 < (tauA s).im ∧ 0 < (tauB s).im ∧ 0 < (tauC s).im) ↔
+    (tauQuartic s = 0 ∧ 0 < s.im ∧ 0 < (tauA (Units.mk0 (2 : ℂ) two_ne_zero) s).im ∧
+      0 < (tauB (Units.mk0 (2 : ℂ) two_ne_zero) s).im ∧
+      0 < (tauC (Units.mk0 (2 : ℂ) two_ne_zero) s).im) ↔
       s = ⟨a / 2, y⟩ := by
   obtain ⟨cS, -, cAU1, cAV1, cBU1, cBV1, cCU1, cCV1, cAU2, cAV2⟩ := cast_poly_eq (a := a)
   have hRc : tauSextic (a : ℂ) = 0 := by rw [cS, hR]; simp

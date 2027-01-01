@@ -105,11 +105,11 @@ def main():
     print("=" * 70)
     print()
     print(f"q₀ = {q0}")
-    print(f"Vol(4₁) = 2·Cl₂(π/3) = {float(vol_41):.15f}")
+    print(f"Vol(4₁) = 2·Cl₂(π/3) = {mp.nstr(vol_41, 16)}")
     print()
-    print(f"tr(ρ_{{(2,1)}}(4₁; q₀)) = {float(tr_at_q0):.15f}")
-    print(f"θ = arccos(tr/2) = {float(theta_at_q0):.15f}")
-    print(f"Vol(4₁)           = {float(vol_41):.15f}")
+    print(f"tr(ρ_{{(2,1)}}(4₁; q₀)) = {mp.nstr(tr_at_q0, 16)}")
+    print(f"θ = arccos(tr/2) = {mp.nstr(theta_at_q0, 16)}")
+    print(f"Vol(4₁)           = {mp.nstr(vol_41, 16)}")
     print(f"Miss: θ − Vol = {mp.nstr(miss_abs, 7)} ({mp.nstr(miss_pct, 6)}%)")
     print()
 
@@ -168,10 +168,10 @@ def main():
             else:
                 marker = ""
             prev_sign = sign
-            print(f"  q={float(q_val):.2f}: θ={float(theta_val):.6f}, "
-                  f"θ−Vol={float(diff):+.4e}{marker}")
+            print(f"  q={mp.nstr(q_val, 4)}: θ={mp.nstr(theta_val, 7)}, "
+                  f"θ−Vol={mp.nstr(diff, 5)}{marker}")
         except Exception:
-            print(f"  q={float(q_val):.2f}: computation failed")
+            print(f"  q={mp.nstr(q_val, 4)}: computation failed")
 
     print(f"\nCrossings found: {n_cross}")
     if n_cross == 1:

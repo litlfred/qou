@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-adstar-generic-homology-rhombus-and-small-t-window",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:adstar-generic-homology-rhombus-and-small-t-window",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window"
+  ],
+  "text": "adstar-generic-homology-rhombus-and-small-t-window-proof.md",
+  "provenance": "authored"
+}

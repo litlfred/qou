@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-faddeev-function-decay-phase",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:faddeev-function-decay-phase",
+  "kind": "remark",
+  "title": "Faddeev's function and the phase of a decay",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-phi-b-unitary-bar-odd",
+    "papers/meqou-geometry-and-mass/blocks/conj-binding-qbeta-complex-volume"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-phi-b-unitary-bar-odd",
+  "tags": [
+    "faddeev",
+    "modular-double",
+    "bar-odd",
+    "decay"
+  ],
+  "text": "faddeev-function-decay-phase.md",
+  "provenance": "authored"
+}

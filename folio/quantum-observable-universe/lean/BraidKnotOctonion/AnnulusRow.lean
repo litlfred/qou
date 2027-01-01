@@ -18,7 +18,7 @@ close up around the annulus. `clos x` closes all strands.
 * `GamM_kap`: a sum of crossings times the shift, split at its last crossing.
 * `arc_succ`: the recursion of Hadji and Morton, Lemma 1.5, for one sign of the crossing.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

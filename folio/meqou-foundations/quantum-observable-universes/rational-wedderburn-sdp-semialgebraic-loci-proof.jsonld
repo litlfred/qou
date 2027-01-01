@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-rational-wedderburn-sdp-semialgebraic-loci",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:rational-wedderburn-sdp-semialgebraic-loci",
+  "kind": "proof",
+  "title": "Proof of prop:rational-wedderburn-sdp-semialgebraic-loci",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-rational-wedderburn-sdp-semialgebraic-loci"
+  ],
+  "cites": [
+    "references/bochnak-coste-roy1998",
+    "references/alizadeh-haeberly-overton-1997"
+  ],
+  "tags": [
+    "semidefinite-programming",
+    "semialgebraic-geometry",
+    "tarski-seidenberg",
+    "strict-complementarity",
+    "real-analyticity"
+  ],
+  "text": "rational-wedderburn-sdp-semialgebraic-loci-proof.md",
+  "provenance": "authored"
+}

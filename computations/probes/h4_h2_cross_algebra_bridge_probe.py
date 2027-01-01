@@ -44,6 +44,9 @@ Honest framing.
 
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -227,7 +230,7 @@ def main():
 
     P_dict = {m: P_m(m) for m in range(1, 6)}
     m_W = mpf("80.379")
-    m_Z = mpf("91.1876")
+    m_Z = mpf(_NI.str("M_Z_GEV_PDG2024"))
     m_H_measured = mpf("125.10")
 
     m_H_W_baseline = m_W * (P_dict[4] / P_dict[2]) * mpf(6) / 5 * (1 - h_0 ** 4 * vol_b3_over_4)

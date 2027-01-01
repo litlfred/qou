@@ -51,8 +51,14 @@ from __future__ import annotations
 import sys
 import time
 from collections import Counter
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 import mpmath as mp
 import sympy as sp
@@ -163,9 +169,9 @@ def main() -> int:
     print(f"   q₀ = {Q_MP:.10f}   power-sum order kmax = {kmax}")
     print("=" * 92)
     print(f" proton  power sums p_k = tr_M(B_p^k):  "
-          + "  ".join(f"p{k}={float(pp[k]):.4f}" for k in range(1, min(kmax, 4) + 1)))
+          + "  ".join(f"p{k}={mp.nstr(pp[k], 6)}" for k in range(1, min(kmax, 4) + 1)))
     print(f" neutron power sums p_k = tr_M(B_n^k):  "
-          + "  ".join(f"p{k}={float(pn[k]):.4f}" for k in range(1, min(kmax, 4) + 1)))
+          + "  ".join(f"p{k}={mp.nstr(pn[k], 6)}" for k in range(1, min(kmax, 4) + 1)))
     print(" " + "-" * 90)
     print(f" {'iso':>5}{'Z':>3}{'N':>3}{'naive τ^ZN':>13}"
           f"{'bosonic h_Zh_N':>16}{'/naive':>9}{'fermionic e_Ze_N':>18}{'/naive':>9}")
@@ -193,9 +199,9 @@ def main() -> int:
             "bosonic_hZhN": bos, "bosonic_over_naive": r_bos,
             "fermionic_eZeN": fer, "fermionic_over_naive": r_fer,
         })
-        print(f" {lab:>5}{Z:>3}{N:>3}{float(naive):>13.5f}"
-              f"{float(bos):>16.5f}{float(r_bos):>9.4f}"
-              f"{float(fer):>18.5f}{float(r_fer):>9.4f}")
+        print(f" {lab:>5}{Z:>3}{N:>3}{mp.nstr(naive, 7):>13}"
+              f"{mp.nstr(bos, 7):>16}{mp.nstr(r_bos, 6):>9}"
+              f"{mp.nstr(fer, 7):>18}{mp.nstr(r_fer, 6):>9}")
     print(" " + "-" * 90)
 
     w = WitnessBuilder("symmetrized-constituent-general", engine="sympy+mpmath",
@@ -258,7 +264,7 @@ def main() -> int:
     h2_direct = (pp[1] ** 2 + pp[2]) / 2
     w.add_assertion(
         name="frobenius_Z2_matches_newton_h2",
-        computed=abs(h2 - h2_direct), expected=0, tolerance=1e-30,
+        computed=abs(h2 - h2_direct), expected=0, tolerance="1e-30",
         source="Frobenius h₂ == Newton (p₁²+p₂)/2 — the general formula reproduces "
                "the hand-derived Z=2 case (symmetrized_constituent_probe.py).",
     )
@@ -266,7 +272,7 @@ def main() -> int:
     e2_direct = (pp[1] ** 2 - pp[2]) / 2
     w.add_assertion(
         name="frobenius_Z2_matches_newton_e2",
-        computed=abs(e2 - e2_direct), expected=0, tolerance=1e-30,
+        computed=abs(e2 - e2_direct), expected=0, tolerance="1e-30",
         source="Frobenius e₂ == Newton (p₁²−p₂)/2.",
     )
     # h_Z + e_Z sanity: at Z=1 both = p_1 = τ (single particle, no symmetrization).
@@ -280,12 +286,12 @@ def main() -> int:
         # read this file clean at 0 while a `0.0` sat in it; the builder guard
         # has no such carve-out, which is why it is the better locator.  The
         # sibling two assertions already used `0`.)
-        expected=0, tolerance=1e-30,
+        expected=0, tolerance="1e-30",
         source="h_1 = e_1 = p_1 = τ_p (one proton carries no exchange symmetry).",
     )
     out = w.save()
 
-    print(f" Frobenius reproduces Newton Z=2: |h₂−(p₁²+p₂)/2| = {float(abs(h2-h2_direct)):.1e}")
+    print(f" Frobenius reproduces Newton Z=2: |h₂−(p₁²+p₂)/2| = {mp.nstr(abs(h2 - h2_direct), 3)}")
     print(" Bosonic OVERSHOOTS, fermionic UNDERSHOOTS the naive constituent — the")
     print(" S_Z exchange is a large O(1) effect at every isotope (scalar approx of the")
     print(" exact H_{3Z} q-Young block projection; nucleons are fermions ⇒ e_Z is Pauli).")

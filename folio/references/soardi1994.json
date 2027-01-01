@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "soardi1994",
+  "type": "book",
+  "title": "Potential Theory on Infinite Networks",
+  "author": [
+    {
+      "family": "Soardi",
+      "given": "Paolo M."
+    }
+  ],
+  "collection-title": "Lecture Notes in Mathematics",
+  "collection-number": "1590",
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Berlin",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1007/BFb0073995",
+  "ISBN": "978-3-540-58448-3",
+  "note": "VERIFIED 2026-12-29 against zbMATH Zbl 0818.31001 (author, title, LNM 1590, Springer-Verlag Berlin, viii+187 p., 1994, DOI) and the Crossref record for DOI 10.1007/BFb0073995 (ISBN 9783540584483). Cited in lean-electrical-networks/chapter-03-infinite-networks.md, ch. III, for potential theory on infinite networks and the Royden decomposition there. Light ingest: metadata only."
+}
