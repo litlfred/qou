@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:38:02Z",
- "generatedBy": "preview-index.yml run 53196168251",
+ "generatedAt": "2027-01-01T20:46:49Z",
+ "generatedBy": "preview-index.yml run 53197210514",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,6 +95,193 @@
  },
  "prs": [
   {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3764e172ffc2adafca772917333db5bbc6d2ced3",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-01T20:46:20Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
+   "stage": "draft",
+   "labels": [],
+   "head": "ac5593e73c3b98fee84aa46cb13c5456714bdf60",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T20:45:51Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22523,
+   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
+   "stage": "ready",
+   "labels": [],
+   "head": "a4169f4850dd4705d2610f1482b39de04394b001",
+   "branch": "claude/bond-share-pages-2027-01-01",
+   "updatedAt": "2027-01-01T20:45:07Z",
+   "createdAt": "2027-01-01T17:38:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22614,
+   "title": "Say what is forced and what is chosen in four nuclear model choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "f5039f5188946d6a4fd9023265e6fdff64b53668",
+   "branch": "claude/nuclear-geometry-choices-2027-01-01",
+   "updatedAt": "2027-01-01T20:44:40Z",
+   "createdAt": "2027-01-01T20:39:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22617,
+   "title": "feat(lean): the strands and lines of a datum generate its quantum universe (qou-vwl3, qou-sw31)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e14cb0d325a44b6e4b99659201de1e65de4613be",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T20:44:35Z",
+   "createdAt": "2027-01-01T20:44:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "c8bf2705f664f59319d0227ded262ab3c5dde44a",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T20:43:13Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22616,
+   "title": "Prove that pairing strength, window, ladder spacing and like-pair bonus are free choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "5fae12a66ecea31ccd63d1524475e3da693295db",
+   "branch": "claude/pairing-choices-independent-2027-01-01",
+   "updatedAt": "2027-01-01T20:43:02Z",
+   "createdAt": "2027-01-01T20:43:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22563,
+   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
+   "stage": "ready",
+   "labels": [],
+   "head": "b9d42065c6e00788d0d6719959d23f357b71bffb",
+   "branch": "claude/scorecard-show-every-version-2027-01-01",
+   "updatedAt": "2027-01-01T20:43:02Z",
+   "createdAt": "2027-01-01T19:06:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22602,
+   "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "2e29bacc41e552e32de7a56a1963379556e3a27d",
+   "branch": "claude/exposition-a5-networks-to-braids-2027-01-01",
+   "updatedAt": "2027-01-01T20:42:34Z",
+   "createdAt": "2027-01-01T20:25:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22615,
+   "title": "Exposition plan A: drop 26 forward citations that are not used (Volumes 0 and 1)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c81f12d329da2a049a79646ecf558a6fe25fe7a4",
+   "branch": "claude/exposition-a1-citations-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T20:42:32Z",
+   "createdAt": "2027-01-01T20:41:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "2fbdfa39b64f708185a56210ef5f593ada1028b9",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T20:41:23Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22601,
+   "title": "One strand of any degree: a short general chapter in the Foundations volume",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "8cd1570d79b6d5226a809fce641d97369fef4586",
+   "branch": "claude/general-strand-chapter-draft-2027-01-01",
+   "updatedAt": "2027-01-01T20:38:47Z",
+   "createdAt": "2027-01-01T20:20:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPeqEHyztCMMBUQU5qD"
+   }
+  },
+  {
+   "number": 22606,
+   "title": "Settle twelve Standard Model and eightfold-way conjectures",
+   "stage": "ready",
+   "labels": [],
+   "head": "75aaad21d56ccf77ab79f81d4919b61eaf17e3b4",
+   "branch": "claude/sm-annex-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T20:37:48Z",
+   "createdAt": "2027-01-01T20:26:41Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
    "number": 22557,
    "title": "Binding cost of a strand of any degree: Lean, probe and audit",
    "stage": "ready",
@@ -124,21 +311,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "6d29642f7b601f94b71d46e13a053978a0c4ad7f",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T20:37:05Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -226,18 +398,6 @@
    "thread": {}
   },
   {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "6109ba08fbca4fd5b4817f5065af8a70c0ce8926",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T20:33:05Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22610,
    "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
    "stage": "draft",
@@ -290,21 +450,6 @@
    "createdAt": "2027-01-01T20:29:45Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "1c42cebcdc22c405c08efe30588b3e66a160a6d1",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-01T20:29:04Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
   },
   {
    "number": 22607,
@@ -361,21 +506,6 @@
    }
   },
   {
-   "number": 22606,
-   "title": "Settle twelve Standard Model and eightfold-way conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "5858d6df58ac70ba9ebe82a6997b3dfe7f78dcf2",
-   "branch": "claude/sm-annex-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T20:26:42Z",
-   "createdAt": "2027-01-01T20:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22605,
    "title": "Four proofs cite the Jones\u2013Markov theorem for the trace weights",
    "stage": "draft",
@@ -415,20 +545,6 @@
    }
   },
   {
-   "number": 22602,
-   "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "2e29bacc41e552e32de7a56a1963379556e3a27d",
-   "branch": "claude/exposition-a5-networks-to-braids-2027-01-01",
-   "updatedAt": "2027-01-01T20:25:10Z",
-   "createdAt": "2027-01-01T20:25:09Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 20430,
    "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
    "stage": "ready",
@@ -439,23 +555,6 @@
    "createdAt": "2026-12-27T04:15:33Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22601,
-   "title": "One strand of any degree: a short general chapter in the Foundations volume",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "d3cb088e232f3f10956124fd679092d4149c767a",
-   "branch": "claude/general-strand-chapter-draft-2027-01-01",
-   "updatedAt": "2027-01-01T20:20:56Z",
-   "createdAt": "2027-01-01T20:20:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPeqEHyztCMMBUQU5qD"
-   }
   },
   {
    "number": 22591,
@@ -514,21 +613,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8AQvvFaTWi7uZa6tHXy1Cv"
-   }
-  },
-  {
-   "number": 22563,
-   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
-   "stage": "ready",
-   "labels": [],
-   "head": "8d10f085d3a2b5580144e96002511ea9acc20149",
-   "branch": "claude/scorecard-show-every-version-2027-01-01",
-   "updatedAt": "2027-01-01T20:11:06Z",
-   "createdAt": "2027-01-01T19:06:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
   },
   {
@@ -859,27 +943,6 @@
    }
   },
   {
-   "number": 22523,
-   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
-   "stage": "ready",
-   "labels": [],
-   "head": "d5dac52c5822592ceb6092d3e4317bf22b1363c4",
-   "branch": "claude/bond-share-pages-2027-01-01",
-   "updatedAt": "2027-01-01T19:02:48Z",
-   "createdAt": "2027-01-01T17:38:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22545,
    "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
    "stage": "ready",
@@ -945,27 +1008,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
    },
    "preview": "claude-circle-modes-miss-shells",
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22513,
-   "title": "One-rule: Form B becomes a definition plus a proved exclusivity proposition (qou-cuye)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9b5d0b404c6619db9efb571104fb51ed526699df",
-   "branch": "claude/dtg4-form-b-definition-2027-01-01",
-   "updatedAt": "2027-01-01T19:01:51Z",
-   "createdAt": "2027-01-01T17:05:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
    "checks": {
     "preflight": "ok",
     "qa": "",
