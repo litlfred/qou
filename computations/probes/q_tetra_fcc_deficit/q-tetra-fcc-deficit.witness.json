@@ -1,4 +1,5 @@
 {
+ "scriptFile": "q_tetra_fcc_deficit_probe.py",
  "description": "FCC edge deficit of regular hyperbolic tetrahedron and octahedron with edge 2 ln q (reading; Taylor-Woodward sec 9 context). Issue #11074.",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",

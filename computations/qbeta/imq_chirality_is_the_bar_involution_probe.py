@@ -123,12 +123,12 @@ sys.path[:0] = [str(HERE), str(HERE.parent), str(HERE.parent / "substrate")]
 Q0_STR = "1.1099785827513808075916690956107688798744991218736"
 
 CORPUS_CITATIONS = [
-    ("folio/quantum-observable-universe/mass-archimedean-realisation/archimedean-image-table-table1-data.md",
+    ("folio/meqou-standard-model/mass-archimedean-realisation/archimedean-image-table-table1-data.md",
      "row 4", "J_Kbar(q) = J_K(q^{-1})  (mirror; matter/antimatter CPT)"),
-    ("folio/quantum-observable-universe/mass-theory/hq-bi-filtration.md",
+    ("folio/meqou-standard-model/mass-theory/hq-bi-filtration.md",
      "bar-involution row",
      "Bar involution * : q -> q^{-1} ; * : H_q^{(n,K)} -> H_q^{(n,K*)} where K* is the mirror knot"),
-    ("folio/quantum-observable-universe/mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md",
+    ("folio/meqou-standard-model/mass-archimedean-realisation/knot-indexed-convolution-grid-table2-data.md",
      "bar-involution row", "Bar involution: H_q^{(n,K)} -> H_q^{(n,K*)} ; mirror knot K*"),
 ]
 

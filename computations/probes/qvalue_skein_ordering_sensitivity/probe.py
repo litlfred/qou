@@ -16,6 +16,7 @@ import mpmath as mp
 
 from qou_substrate.constants import q_at, _E_MEV
 from qou_substrate.precision import fmt, set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 set_compute_dps(70)
 Q0 = q_at(70)
@@ -101,7 +102,7 @@ def main():
         out["rows"].append(row)
     out["H1_ordering_invariant"] = "refuted" if refuted else "holds"
     print("H1:", out["H1_ordering_invariant"])
-    Path(__file__).with_name("result.json").write_text(json.dumps(out, indent=1) + "\n")
+    atomic_write_json(Path(__file__).with_name("result.json"), out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

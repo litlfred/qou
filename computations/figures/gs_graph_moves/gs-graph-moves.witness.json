@@ -1,4 +1,5 @@
 {
+ "scriptFile": "gs_graph_moves.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "q0 appears only as a sympy symbol in the Hecke relations; no value of q0 is read",

@@ -78,11 +78,8 @@ theorem lPlus_ne_lMinus : lPlus ≠ lMinus := by
   intro h
   have h00 := congr_fun (congr_fun h 0) 0
   rw [lPlus_entry_00, lMinus_entry_00] at h00
-  have h00_eval := congrArg (fun f : ℤ →₀ ℤ => f 0) h00
-  change (0 : ℤ) = -((Finsupp.single 0 1 : ℤ →₀ ℤ) 0) at h00_eval
-  simp only [Finsupp.single_apply, if_true] at h00_eval
-  revert h00_eval
-  decide
+  have h00_eval := congrArg (fun f : LaurentPolynomial ℤ => f.coeff 0) h00
+  simp at h00_eval
 
 /-! ## §2  Borromean unit σ₀σ₁⁻¹ -/
 
@@ -211,15 +208,8 @@ theorem borromean3_not_identity :
   simp only [q_from_t, q_inv_from_t, t, t_inv, pow_two, pow_succ, pow_zero, mul_add, add_mul, neg_mul, mul_neg, neg_neg, sub_mul, mul_sub,
              mul_one, one_mul, ← LaurentPolynomial.T_add,
              Int.reduceAdd, Int.reduceNeg, LaurentPolynomial.T_zero] at h01
-  have h01_eval := congrArg (fun f : ℤ →₀ ℤ => f 2) h01
-  change (((Finsupp.single (-2) 1 : ℤ →₀ ℤ) 2 - (Finsupp.single 2 1 : ℤ →₀ ℤ) 2 -
-           ((Finsupp.single 2 1 : ℤ →₀ ℤ) 2 - (Finsupp.single 6 1 : ℤ →₀ ℤ) 2) +
-           -((Finsupp.single (-6) 1 : ℤ →₀ ℤ) 2 - (Finsupp.single (-2) 1 : ℤ →₀ ℤ) 2) +
-           -(Finsupp.single (-6) 1 : ℤ →₀ ℤ) 2 +
-           (Finsupp.single (-10) 1 : ℤ →₀ ℤ) 2) = (0 : ℤ)) at h01_eval
-  simp only [Finsupp.single_apply, if_true] at h01_eval
-  revert h01_eval
-  decide
+  have h01_eval := congrArg (fun f : LaurentPolynomial ℤ => f.coeff 2) h01
+  simp [LaurentPolynomial.T_apply] at h01_eval
 
 /-! ## §4  Uniqueness (statement) -/
 

@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lattimer2005",
+  "type": "article-journal",
+  "title": "Constraining the equation of state with moment of inertia measurements",
+  "author": [
+    {
+      "family": "Lattimer",
+      "given": "J. M."
+    },
+    {
+      "family": "Schutz",
+      "given": "B. F."
+    }
+  ],
+  "container-title": "The Astrophysical Journal",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "volume": "629",
+  "page": "979-984",
+  "DOI": "10.1086/431543",
+  "URL": "https://doi.org/10.1086/431543",
+  "note": "verified 2026-12-27 on the arXiv API record astro-ph/0411470 (title, journal reference Astrophys. J. 629 (2005) 979-984, DOI). Authors are from the Lean site."
+}

@@ -28,7 +28,7 @@ theorem T_eq_one_iff (m : ℤ) : (T m : LaurentPolynomial R) = 1 ↔ m = 0 := by
   constructor
   · intro h
     rw [← T_zero] at h
-    exact (Finsupp.single_left_inj (one_ne_zero)).mp h
+    exact (Finsupp.single_left_inj (one_ne_zero)).mp (congrArg AddMonoidAlgebra.coeff h)
   · rintro rfl; exact T_zero
 
 theorem qGen_ne_zero : qGen R ≠ 0 := by

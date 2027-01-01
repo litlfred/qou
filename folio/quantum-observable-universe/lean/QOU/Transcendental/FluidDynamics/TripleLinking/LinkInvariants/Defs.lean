@@ -71,7 +71,7 @@ def Runs (L : Link3) (c : Path L.base L.base) (γ : ℝ → S3) : Prop := ∀ s 
 /-- **Milnor's triple linking number** of a link whose linking numbers vanish modulo `d`. -/
 def IsMilnor (L : Link3) (d : ℕ) (m : ZMod d) : Prop :=
   ∃ φ : Path.Homotopic.Quotient L.base L.base → Magnus (ZMod d),
-    (∀ c c', φ (c.comp c') = φ c * φ c') ∧
+    (∀ c c', φ (Path.Homotopic.Quotient.trans c c') = φ c * φ c') ∧
     (∀ (c : Path L.base L.base) (γ : ℝ → S3), L.Runs c γ → S3.ClosedCurve 1 γ → ∀ k l : ℤ, IsLink γ L.X k → IsLink γ L.Y l →
       (φ ⟦c⟧).a = k ∧ (φ ⟦c⟧).b = l) ∧
     ∀ c : Path L.base L.base, L.Runs c L.Z → φ ⟦c⟧ = ⟨0, 0, m⟩

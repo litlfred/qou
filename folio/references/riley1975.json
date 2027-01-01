@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riley1975",
+  "title": "A quadratic parabolic group",
+  "author": [
+    {
+      "family": "Riley",
+      "given": "Robert"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1975
+      ]
+    ]
+  },
+  "volume": "77",
+  "issue": "2",
+  "page": "281-288",
+  "DOI": "10.1017/S0305004100051094",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1017/S0305004100051094",
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "note": "verified 2026-12-27 on the Scilit record (title, journal, volume, issue, pages, 1 Mar 1975, DOI). The author is from the Lean site; Scilit listed none."
+}

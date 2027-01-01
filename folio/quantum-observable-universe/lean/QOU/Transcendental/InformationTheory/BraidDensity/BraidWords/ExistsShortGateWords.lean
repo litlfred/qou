@@ -48,8 +48,11 @@ theorem exists_short_gate_words {n : ℕ} (hU : ∀ c, OffDiag (tanSpan B) (n + 
         (EuclideanSpace ℂ (P B.toData (n + 1) c))) (fun _ _ => Nat.zero_le _) (mem_univ c)
     calc _ ≤ ((N : ℝ) + 2) * (1 / (N + 2)) := by gcongr
       _ = 1 := by field_simp
-  choose X h1 h2 h3 h4 using fun c => exists_skew_near_one (unitary.map_mem (ev c) g.2) (hg' c) (hsm c)
-  obtain ⟨m1, m2⟩ := mem_tangent_of_trace hU (Y := (X : Lev B.toData (n + 1))) (funext h1) h2
+  choose X h1 h2 h3 h4 using fun c => exists_skew_near_one (Unitary.map_mem (ev c) g.2)
+    ((LinearMap.det_conj (ev c g).toLinearMap (WithLp.linearEquiv 2 ℂ (P B.toData (n + 1) c → ℂ))).symm.trans (hg' c))
+    (hsm c)
+  obtain ⟨m1, m2⟩ := mem_tangent_of_trace hU (Y := (X : Lev B.toData (n + 1))) (funext h1) fun c =>
+    (LinearMap.trace_conj' (X c).toLinearMap (WithLp.linearEquiv 2 ℂ (P B.toData (n + 1) c → ℂ))).trans (h2 c)
   refine ⟨X, m1, m2, ?_, ?_⟩
   · refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun c => (h3 c).trans ?_
     exact mul_le_mul_of_nonneg_left (hc ((g : Lev B.toData (n + 1)) - 1) c) two_pos.le

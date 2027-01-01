@@ -130,7 +130,7 @@ def main() -> int:
     err = mp.fabs(vol1 - VOL_4_1)
     print(f"    Newton z = {mp.nstr(z1, 12)}")
     print(f"    Vol = D(z)+D(w) = {mp.nstr(vol1, 12)}  vs Vol(4₁)={mp.nstr(VOL_4_1,12)}")
-    print(f"    |Δ| = {float(err):.2e}   (bar-EVEN part −Vol(4₁); CS=0 amphichiral)")
+    print(f"    |Δ| = {mp.nstr(err, 3)}   (bar-EVEN part −Vol(4₁); CS=0 amphichiral)")
     fac_ok = mp.fabs(fac + 1) < 1e-25
     vol_ok = err < 1e-10
 
@@ -162,7 +162,7 @@ def main() -> int:
 
     wb.add_data("complete_structure", {
         "z_z_minus_1": mp.nstr(fac, 12), "Vol": mp.nstr(vol1, 20),
-        "vol_err_vs_Vol_4_1": float(err), "CS": 0.0})
+        "vol_err_vs_Vol_4_1": float(err), "CS": 0.0})  # float64-ok: frozen witness JSON float vol_err_vs_Vol_4_1 (zero-drift)
     wb.add_data("deformation_V_of_m", rows)
     wb.add_data("open_link", {
         "map": "q0 -> m (meridian holonomy)",
@@ -171,10 +171,10 @@ def main() -> int:
         "near_singular": "dc3/dq~4.66e6 => smooth m(q0) excluded; phase accumulates (RoU)",
         "S_identity": "S = Im V (conj:binding-qbeta-complex-volume)"})
     wb.add_assertion("gluing_complete_factor_minus_one",
-                     computed=fmt(mp.fabs(fac + 1)), expected=0.0, tolerance=1e-25,
+                     computed=fmt(mp.fabs(fac + 1)), expected=0.0, tolerance="1e-25",
                      source="Thurston figure-eight: z(z−1)=−1 at complete z=e^{iπ/3}")
     wb.add_assertion("newton_recovers_vol_4_1",
-                     computed=float(err), expected=0.0, tolerance=1e-10,
+                     computed=float(err), expected=0.0, tolerance="1e-10",  # float64-ok: frozen witness assertion float computed (zero-drift)
                      source="gluing Newton solve at m=1 gives Vol(4₁)=D(z)+D(w)")
     wb.save(extra={
         "q0Anchor": "independent",

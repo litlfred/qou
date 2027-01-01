@@ -1,0 +1,174 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-nucl-th-0105043v1",
+ "source": {
+  "file": "arxiv-nucl-th-0105043v1.pdf",
+  "sha256": "888a97ef84f74653048f509d2702b511f41324d31cb1376f3b6831c5b92435f7",
+  "bytes": 112814,
+  "pages": 6,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-27T22:52:55Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "nucl-th/0105043",
+   "version": "1",
+   "primary_class": null,
+   "stamp_date": "18 May 2001"
+  },
+  "doi": "10.1103/PhysRevC.64.028201",
+  "title": "Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays",
+  "authors_raw": "N. Kaiser",
+  "title_lines": [
+   "Isospin Breaking in Neutron β-decay and SU(3) Violation in",
+   "Semi-leptonic Hyperon Decays"
+  ],
+  "abstract": "Present precision measurements of the neutron life time lead to a CKM matrix element |Vud| which is three standard deviations oﬀthe value inferred from heavy quark decays etc. We investigate the possibility whether isospin-breaking eﬀects in the neutron-to-proton vector current transition matrix element ⟨p|V + 0 |n⟩= 1 + δgV could eventually close this gap. For that we calculate in chiral perturbation theory the eﬀect of pion and kaon loops on the matrix element ⟨p|V + 0 |n⟩taking into account the mass diﬀerences of the charged and neutral mesons. We ﬁnd a negligibly small isospin-breaking eﬀect of δgV ≃−4·10−5. The crucial quantity in the analysis of neutron beta-decay precision measurements is thus the radiative correction term ∆R. Furthermore, we calculate in heavy baryon chiral perturbation theory the SU(3) breaking eﬀects on the vector transition charges of weak semi-leptonic hyperon decays. We ﬁnd for these quantities channel-dependent relative deviations from the SU(3) limit which range from −10% to +1%. PACS: 12.15.-y, 12.20.Ds, 13.40.Dk, 13.40.Ks Accepted for publication in: Physical Review C (Brief report) In the framework of the electroweak standard model the neutron beta-decay n →p e−¯νe is described by only two parameters. These are the quark-mixing (CKM) matrix element Vud and the ratio of the axial-vector and vector coupling constants gA/gV . The (unitary) 3 × 3 CKM-matrix appears already at the fundamental level of the weak interaction of quarks and it expresses the fact that weak eigenstates and mass eigenstates of quarks are not identical. The ratio gA/gV̸ = 1 on the other hand reﬂects non-trivial nucleon structure which has its origin in the strong interaction (i.e. QCD). Experimentally, both parameters can be determined from the observables in polarized neutron beta-decay. The count rates of electrons with momentum parallel or anti-parallel to the neutron spin deﬁne the (experimental) asymmetry of the electron spectrum, A = (N↑−N↓)/(N↑+ N↓). In a",
+  "docinfo": {
+   "Title": "arXiv:nucl-th/0105043v1  18 May 2001",
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20210623231549-04'00'"
+  },
+  "title_raw": "Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:nucl-th/0105043v1 18 May 2001",
+   "heading": "Isospin Breaking in Neutron β -decay and SU(3) Violation in Semi-leptonic Hyperon Decays N. Kaiser Physik Department T39, Technische Universit¨at M¨unchen, D-85747 Garching, Germany",
+   "text": "Isospin Breaking in Neutron β-decay and SU(3) Violation in Semi-leptonic Hyperon Decays",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  },
+  "authors": [
+   "N. Kaiser"
+  ],
+  "journal_ref": "Phys. Rev. C 64 (2001) 028201",
+  "metadata_source": "arXiv API (export.arxiv.org), read 2026-12-27"
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "References",
+   "page": 6,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.7,
+   "evidence": [
+    "style",
+    "stock-name"
+   ],
+   "page_label": null
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "One-loop diagrams for δgV . Dashed lines represent pions, kaons or etas. The wiggly",
+   "page": 4,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": null
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 3,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 4,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 5,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 6,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 6,
+   "n_chars": 16303,
+   "n_words": 2881,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "sec-000-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 1076,
+   "n_words": 189,
+   "label_start": null,
+   "label_end": null
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 1,
+  "toc_inferred_entries": 1,
+  "toc_inferred_mean_confidence": 0.7,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 2,
+  "chars_total": 17379,
+  "furniture_lines_stripped": 3
+ }
+}

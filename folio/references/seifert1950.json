@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "seifert1950",
+  "type": "article-journal",
+  "title": "On the homology invariants of knots",
+  "author": [
+    {
+      "family": "Seifert",
+      "given": "Herbert"
+    }
+  ],
+  "container-title": "The Quarterly Journal of Mathematics",
+  "volume": "1",
+  "issue": "1",
+  "page": "23-32",
+  "issued": {
+    "date-parts": [
+      [
+        1950
+      ]
+    ]
+  },
+  "DOI": "10.1093/qmath/1.1.23",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex)."
+}

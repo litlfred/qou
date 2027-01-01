@@ -149,7 +149,8 @@ theorem trace_sq_sub_mirror (H : HeckeH3Rel h a b) (τ : A → R)
   have fVV : τ (V' * V') = τ (V * V) := by
     have hb := units_braid H
     have ev := congrArg Units.val (PhotonVertexConjugacyGauge.delta_conj_vertex hb)
-    simp only [Units.val_mul, unitA_val, HeckeH3Rel.unitB_val,
+    have hAinv : (((unitA H)⁻¹ : Aˣ) : A) = a - h • 1 := rfl
+    simp only [Units.val_mul, unitA_val, hAinv, HeckeH3Rel.unitB_val,
       PhotonVertexConjugacyGauge.vertex] at ev
     have ev' : ((delta H : Aˣ) : A) * V * (((delta H)⁻¹ : Aˣ) : A) = V' := by
       rw [hV, hV']

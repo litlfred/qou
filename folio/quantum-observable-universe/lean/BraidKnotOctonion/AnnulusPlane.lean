@@ -15,7 +15,7 @@ In a ribbon category a picture in the annulus becomes a picture in the plane whe
 `plane` is this map, a homomorphism of algebras from `Ann R C` to `End (𝟙_ C)`. The closed row idempotent
 with `n + 1` strands and the one with `n` strands satisfy the recursion `plane_row`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §3
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow
@@ -32,7 +32,7 @@ variable {R : Type r} [CommRing R] {C : Type w} [Category.{v} C] [Preadditive C]
 
 variable (R C) in
 /-- fill the hole of the annulus -/
-noncomputable def planeL : Ann R C →ₗ[R] End (𝟙_ C) :=
+noncomputable def planeL : ((⟨𝟙_ C⟩ : HTr R C) ⟶ ⟨𝟙_ C⟩) →ₗ[R] (𝟙_ C ⟶ 𝟙_ C) :=
   HTr.desc (R := R) (X := 𝟙_ C) (Y := 𝟙_ C)
     (fun W =>
       { toFun := fun f => trR ((λ_ W).inv ≫ f ≫ (ρ_ W).hom)
@@ -81,7 +81,7 @@ theorem planeL_comp (a b : (⟨𝟙_ C⟩ : HTr R C) ⟶ ⟨𝟙_ C⟩) :
     exact (Preadditive.comp_add _ _ _ _ _ _).symm.trans
       (congrArg (planeL R C b ≫ ·) (map_add (planeL R C) x y).symm)
 
-theorem planeL_one : planeL R C 1 = 𝟙 (𝟙_ C) := by
+theorem planeL_one : planeL R C (𝟙 (⟨𝟙_ C⟩ : HTr R C)) = 𝟙 (𝟙_ C) := by
   change planeL R C (ofHom R (𝟙 (𝟙_ C))) = _
   refine (planeL_cls (R := R) (𝟙_ C) _).trans ?_
   refine Eq.trans (congrArg _ ?_) (dimR_tensorUnit (C := C))
@@ -91,9 +91,13 @@ theorem planeL_one : planeL R C 1 = 𝟙 (𝟙_ C) := by
 variable (R C) in
 /-- **Fill the hole of the annulus**: a homomorphism of algebras. -/
 noncomputable def plane : Ann R C →ₐ[R] End (𝟙_ C) :=
-  AlgHom.ofLinearMap (planeL R C) planeL_one fun a b => (planeL_comp b a).trans (MathlibExt.endUnit_comm _ _)
+  AlgHom.ofLinearMap
+    ((End.linearEquiv (R := R)).symm.toLinearMap ∘ₗ planeL R C ∘ₗ (End.linearEquiv (R := R)).toLinearMap)
+    (End.ext planeL_one)
+    fun a b => End.ext ((planeL_comp b.asHom a.asHom).trans (MathlibExt.endUnit_comm _ _))
 
-theorem plane_clos {W : C} (x : W ⟶ W) : plane R C (clos x) = trR x := planeL_clos x
+theorem plane_clos {W : C} (x : W ⟶ W) : plane R C (End.of (clos x)) = End.of (trR x) :=
+  End.ext (planeL_clos x)
 
 /-- a closed diagram beside a strand -/
 theorem trR_whiskerLeft (X : C) {Y : C} (g : Y ⟶ Y) : trR (X ◁ g) = trR g ≫ dimR X := by

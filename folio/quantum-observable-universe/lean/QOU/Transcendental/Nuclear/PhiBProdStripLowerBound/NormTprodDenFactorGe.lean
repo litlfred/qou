@@ -1,10 +1,10 @@
-import QOU.Transcendental.Nuclear.PhiBProdStripLowerBound.SummableNormDenFactorSubOne
-import QOU.Transcendental.Nuclear.PhiBProdStripBound
+import QOU.Transcendental.Nuclear.PhiBProdStripLowerBound
+import QOU.Transcendental.Nuclear.PhiBProdStripBound.SummableNormDenFactorSubOne
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
 import Mathlib.Topology.Algebra.InfiniteSum.Field
 
 /-!
-# `PhiBProdStripLowerBound`, step 3 of 4: `norm_tprod_denFactor_ge`
+# `PhiBProdStripLowerBound`, step 2 of 3: `norm_tprod_denFactor_ge`
 
 Split from `QOU.Transcendental.Nuclear.PhiBProdStripLowerBound` so that each module carries one archimedean step (owner card
 2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "bond_length_outside_probe.py",
  "premise_mN_over_mpi": "6.72",
  "rows": {
   "m_pi": {

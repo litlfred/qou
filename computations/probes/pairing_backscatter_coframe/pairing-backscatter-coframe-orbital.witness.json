@@ -1,0 +1,57 @@
+{
+  "computation": "pairing-backscatter-coframe-orbital",
+  "scriptFile": "probe_orbital.py",
+  "preregistration": "computations/probes/pairing_backscatter_coframe/PREREGISTRATION_ORBITAL.md",
+  "q0Anchor": "proton",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "T7": {
+    "A<40": {
+      "n": 44,
+      "measured_median": "0.377062",
+      "same_shell_share": "0.75",
+      "O1_median": "0.991842",
+      "O1_mean": "0.739803",
+      "O3_median": "0.151711",
+      "O3_mean": "0.140254"
+    },
+    "40-100": {
+      "n": 117,
+      "measured_median": "0.326756",
+      "same_shell_share": "0.5556",
+      "O1_median": "0.991842",
+      "O1_mean": "0.543772",
+      "O3_median": "0.0508948",
+      "O3_mean": "0.0350974"
+    },
+    "100-150": {
+      "n": 128,
+      "measured_median": "0.246082",
+      "same_shell_share": "0.3984",
+      "O1_median": "-0.0163158",
+      "O1_mean": "0.385372",
+      "O3_median": "-0.0163158",
+      "O3_mean": "0.0104634"
+    },
+    ">=150": {
+      "n": 197,
+      "measured_median": "0.218283",
+      "same_shell_share": "0.3096",
+      "O1_median": "-0.0163158",
+      "O1_mean": "0.295855",
+      "O3_median": "-0.0163158",
+      "O3_mean": "-0.0014505"
+    }
+  },
+  "O1_passes": false,
+  "O3_passes": false,
+  "predictions": {
+    "O1_pass": false,
+    "O3_pass": false
+  },
+  "scope": "a: readings O1, O3 only",
+  "engine": "python",
+  "computedAt": "2026-12-29T19:16:44.844673+00:00",
+  "scriptHash": "47ef572e93f8",
+  "commitSha": "fb8d7dc81c9034398bd2c93ae5208a2040dcf4bb"
+}

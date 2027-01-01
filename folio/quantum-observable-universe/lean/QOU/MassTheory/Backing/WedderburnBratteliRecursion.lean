@@ -163,7 +163,7 @@ theorem schurTwo_weight_eq_ocneanuWeight {q qi : K} (hqi : q * qi = 1) (hq2 : Ge
     (ν : YoungDiagram) :
     schurTwo q qi ν * Ring.inverse ((q + qi) ^ ν.cells.card)
       = ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hq21 := isUnit_sq_add_one hq2
   rw [ocneanuWeight_conventionD_eq_schurPrincipal_ring q hq hq21 ν,
     schurPrincipal_two_eq q qi hqi hq2 ν]
@@ -199,7 +199,7 @@ theorem markov_weights_bratteli [Nontrivial K] {q qi : K} (hqi : q * qi = 1)
           qIntBalZ q ((a : ℤ) - b + 1 + 1) * y q a b ∧
         (q + qi) * qIntBalZ q ((a : ℤ) - b + 1) * y q a (b + 1) =
           qIntBalZ q ((a : ℤ) - b + 1 - 1) * y q a b) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := inverse_eq_of_mul_eq_one hqi
   have hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i) := fun i hi =>
     isUnit_one_sub_sq_pow hq2 hi

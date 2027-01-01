@@ -324,7 +324,7 @@ def _arch_err(t, order):
     while True:
         term = mp.log(1 - zc * mp.e ** (-(j + mp.mpf(1) / 2) * t))
         ssum += term
-        if abs(term) < mp.mpf(10) ** -35 and j > 10 / float(t):
+        if abs(term) < mp.mpf(10) ** -35 and j > 10 / t:
             break
         j += 1
     h = -t

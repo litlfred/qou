@@ -1,6 +1,6 @@
 {
   "computation": "alpha-cluster-recursion",
-  "computedAt": "2026-08-15T23:34:27.095910+00:00",
+  "computedAt": "2026-12-27T22:49:54.747890+00:00",
   "description": "α-cluster binding via recursion B(nα) = n·B(⁴He) + C(n,2)·c_αα as a callable.  Implements the `recursive-on-4He` methodology for ⁸Be, ¹²C, ¹⁶O, ²⁰Ne, ²⁴Mg, ⁴⁰Ca.  c_αα = m_e · Vol(7²_1) is derived per c_alpha_via_knot_operators.py (knot-operator decomposition); B(⁴He) anchor is the magic-A zero-parameter prediction by default.",
   "constants": {
     "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000",
@@ -112,5 +112,13 @@
       "err_MeV": "66.7191806121293703538346233791995763969108843102378272716198",
       "err_pct": "19.5055597410503903188305406144536032686804818839414961882475"
     }
-  ]
+  ],
+  "scriptFile": "alpha_cluster_recursion.py",
+  "scriptHash": "ecc26dbefe00",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "commitSha": "1c94239a652c119441bdb8495963165f2f007d3b",
+  "engine": "python",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -93,7 +93,7 @@ theorem twistedBurau_sub (w : Word n) (X : Fin (n + 1) → (Module.End R A)ˣ) (
     obtain ⟨i, _ | _⟩ := g <;> refine funext fun k => ?_ <;> by_cases h2 : k = i.succ <;>
       by_cases h1 : k = i.castSucc
     all_goals first
-      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
       | (subst h1; simp only [acts, act, quandleFun, stepQuandle, stepLin, LinearMap.coe_mk, AddHom.coe_mk,
           stepBurau, put_castSucc, mul_smul, smul_add, smul_sub, inv_smul_smul, smul_inv_smul]; try abel)
       | (subst h2; simp only [acts, act, quandleFun, stepQuandle, stepLin, LinearMap.coe_mk, AddHom.coe_mk,
@@ -112,7 +112,7 @@ theorem IsDualTuple.acts {X X' : Fin (n + 1) → (Module.End R A)ˣ} (h : IsDual
     intro k a b
     obtain ⟨i, _ | _⟩ := g <;> by_cases h2 : k = i.succ <;> by_cases h1 : k = i.castSucc
     all_goals first
-      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
       | (subst h1; simp only [ClosedBraid.acts, act, put_castSucc, mul_smul, ih _ _ _, hi])
       | (subst h2; simp only [ClosedBraid.acts, act, put_succ, mul_smul, ih _ _ _, hi])
       | (simp only [ClosedBraid.acts, act, put_of_ne h1 h2]; exact ih k a b)
@@ -164,7 +164,7 @@ theorem acts_elt {X X' : Fin (n + 1) → (Module.End R A)ˣ} (h : IsDualTuple B 
     obtain ⟨i, _ | _⟩ := g <;> refine funext fun k => ?_ <;> by_cases h2 : k = i.succ <;>
       by_cases h1 : k = i.castSucc
     all_goals first
-      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
       | (subst h1; simp only [acts, act, quandleFun, stepQuandle, twistedBurau, LinearMap.comp_apply, stepLin,
           LinearMap.coe_mk, AddHom.coe_mk, stepBurau, put_castSucc]
          try exact elt_conj (hd _) (hd _) _ _ _ _)
@@ -210,7 +210,7 @@ theorem twistedBurau_coboundary (w : Word n) (X : Fin (n + 1) → (Module.End R 
       obtain ⟨i, _ | _⟩ := g <;> refine funext fun k => ?_ <;> by_cases h2 : k = i.succ <;>
         by_cases h1 : k = i.castSucc
       all_goals first
-        | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+        | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
         | (subst h1; simp [stepQuandle, put_castSucc])
         | (subst h2; simp [stepQuandle, put_succ])
         | simp only [stepQuandle, put_of_ne h1 h2]

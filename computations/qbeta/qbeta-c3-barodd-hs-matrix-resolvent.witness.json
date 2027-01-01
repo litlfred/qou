@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T20:18:31.471179+00:00",
-  "commitSha": "acf5d779bd55b61669ee70b1980d78b63f6a6fe3",
+  "computedAt": "2026-12-27T17:51:34.255790+00:00",
+  "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
   "assertions": [
     {
       "name": "no_sign_flip_at_any_geometric_mu",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "qbeta-c3-barodd-hs-matrix-resolvent",
   "scriptFile": "qbeta_c3_barodd_hs_matrix_resolvent_probe.py",
   "scriptHash": "b32a1adfb492",
-  "scriptCommitSha": "51c05b35b86571191eded0c5739acab0ab833d44",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -61,9 +62,9 @@
   "contentBlock": "conj:im-q-physical-role",
   "data": {
     "target": {
-      "S_proton": "-0.039459364",
-      "S_muon": "0.010022901",
-      "target_ratio": "-3.93692",
+      "S_proton": "0.26942835",
+      "S_muon": "0.31891043",
+      "target_ratio": "0.84484",
       "bar_parity": "bar-ODD (opposite sign)"
     },
     "finding1_no_flip": {

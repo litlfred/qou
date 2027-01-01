@@ -11,6 +11,7 @@ import json
 import mpmath as mp
 from arm_levels_probe import _HERE, DPS, arm_scale, q0_stamped, twice_nilsson_centroid
 from high_orbits_probe import brackets, num
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 
 def orbit(name: str) -> tuple[int, int, bool]:
@@ -68,8 +69,7 @@ def main() -> int:
         out = {"id": "alpha-formation-model-force", "bean": "qou-o6v0",
                "prereg": ["PREREGISTRATION-model-force.md", "PREREGISTRATION-cell-force.md"],
                "bond": bond_rows, "all_cells_conditional": cell_rows, "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "model-force.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        atomic_write_json(_HERE / "model-force.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
         print(json.dumps(out, indent=1))
         return 0
 

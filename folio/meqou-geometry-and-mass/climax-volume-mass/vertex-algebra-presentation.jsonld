@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-presentation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:vertex-algebra-presentation",
+  "kind": "conjecture",
+  "title": "Presentation of the QOU vertex algebra by Hecke relations",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-relations-catalogue",
+    "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-relations"
+  ],
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987",
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "vertex-operator",
+    "hecke-algebra",
+    "knot-coordinates",
+    "presentation",
+    "conjecture"
+  ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraPresentationClass",
+  "text": "vertex-algebra-presentation.md",
+  "provenance": "authored"
+}

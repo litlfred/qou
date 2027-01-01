@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-2960",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Open a pull request that proves the braid-word lemmas once",
+  "decides": "Open a pull request that proves the braid-word lemmas once?",
+  "statement": "Open a pull request that proves the braid-word lemmas once. Products of consecutive braid generators, such as s₀s₁⋯sₖ₋₁, were defined about 45 times in the Lean library, each with its own lemmas. `MathlibExt/ConsecutiveWord.lean` now proves them in any monoid, and 15 files quote it. The old text of those files is in the Recycle Bin.",
+  "topics": [
+    "lean",
+    "strangler",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg5sNq5wijn8ZP3Z6oMMMNjd"
+    },
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L2054",
+      "quote": "Open it, merge when green"
+    }
+  ],
+  "decidedAt": "2026-12-27",
+  "raisedAt": "2026-12-27",
+  "history": [
+    {
+      "at": "2026-12-27",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    }
+  ],
+  "summary": "Open a pull request that proves the braid-word lemmas once",
+  "createdAt": "2026-12-27",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L2054",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  },
+  "options": [
+    {
+      "label": "Open it, merge when green",
+      "chosen": true
+    },
+    {
+      "label": "Open it, I'll review first",
+      "chosen": false
+    },
+    {
+      "label": "Don't open it",
+      "chosen": false
+    }
+  ]
+}

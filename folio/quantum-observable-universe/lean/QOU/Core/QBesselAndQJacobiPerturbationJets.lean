@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license.
 -/
+import HeckeTemperleyLieb.QIntPolyBasic
 import MathlibExt.CategoricalPolyJets
 import Mathlib.RingTheory.PowerSeries.Inverse
 import MathlibExt.HurwitzBessel
@@ -57,6 +58,8 @@ and `O_q(SU(2))` little `q`-Jacobi structures across QOU:
 set_option autoImplicit false
 
 namespace QOU.Core
+
+open QOU.Mass.QHookDimensionBalanced (qIntPoly)
 namespace QBesselAndQJacobiPerturbationJets
 
 open scoped BigOperators
@@ -733,16 +736,12 @@ def oneAddEpsUnit : (PowerSeries ℚ)ˣ where
   val_inv := one_add_X_mul_invOneAddEps
   inv_val := by rw [mul_comm]; exact one_add_X_mul_invOneAddEps
 
-/-- `q`-number `[m]_p = ∑_{j=0}^{m-1} p^j` matching `jk` in `OqSU2LittleQJacobiBasis.lean`. -/
-def qBracket (p : PowerSeries ℚ) (m : ℕ) : PowerSeries ℚ :=
-  ∑ j ∈ Finset.range m, p ^ j
-
 /-- **Little `q`-Jacobi Eigenvalue Perturbation Jet (`littleQJacobiLambdaJet n`):**
 `λ_n(1 + ε) = [n]_{(1+ε)⁻²} [n+1]_{(1+ε)²} ∈ PowerSeries ℚ`, matching `lam n` of
 `CompactQuantumMetrics.OqSU2LittleQJacobiBasis` at `q = 1 + ε`. -/
 def littleQJacobiLambdaJet (n : ℕ) : PowerSeries ℚ :=
-  qBracket (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) n *
-    qBracket (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) (n + 1)
+  qIntPoly (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) n *
+    qIntPoly (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) (n + 1)
 
 private lemma coeff_posSq_pow (j : ℕ) :
     PowerSeries.coeff 0 (((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) ^ j) = 1 ∧
@@ -804,36 +803,36 @@ private lemma coeff_negSq_pow (j : ℕ) :
       ring
 
 private lemma coeff_qBracket_posSq (m : ℕ) :
-    PowerSeries.coeff 0 (qBracket ((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) m) = (m : ℚ) ∧
-      PowerSeries.coeff 1 (qBracket ((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) m) =
+    PowerSeries.coeff 0 (qIntPoly ((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) m) = (m : ℚ) ∧
+      PowerSeries.coeff 1 (qIntPoly ((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) m) =
         (m : ℚ) * ((m : ℚ) - 1) ∧
-      6 * PowerSeries.coeff 2 (qBracket ((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) m) =
+      6 * PowerSeries.coeff 2 (qIntPoly ((1 + PowerSeries.X : PowerSeries ℚ) ^ 2) m) =
         (m : ℚ) * ((m : ℚ) - 1) * (4 * (m : ℚ) - 5) := by
   induction m with
   | zero =>
-    simp [qBracket]
+    simp [qIntPoly]
   | succ k ih =>
     rcases ih with ⟨ih0, ih1, ih2⟩
     rcases coeff_posSq_pow k with ⟨hk0, hk1, hk2⟩
-    unfold qBracket at ih0 ih1 ih2 ⊢
+    unfold qIntPoly at ih0 ih1 ih2 ⊢
     rw [Finset.sum_range_succ, map_add, map_add, map_add, ih0, ih1, hk0, hk1, hk2]
     refine ⟨by push_cast; ring, by push_cast; ring, ?_⟩
     push_cast
     linarith
 
 private lemma coeff_qBracket_negSq (n : ℕ) :
-    PowerSeries.coeff 0 (qBracket (invOneAddEps ^ 2) n) = (n : ℚ) ∧
-      PowerSeries.coeff 1 (qBracket (invOneAddEps ^ 2) n) =
+    PowerSeries.coeff 0 (qIntPoly (invOneAddEps ^ 2) n) = (n : ℚ) ∧
+      PowerSeries.coeff 1 (qIntPoly (invOneAddEps ^ 2) n) =
         -(n : ℚ) * ((n : ℚ) - 1) ∧
-      6 * PowerSeries.coeff 2 (qBracket (invOneAddEps ^ 2) n) =
+      6 * PowerSeries.coeff 2 (qIntPoly (invOneAddEps ^ 2) n) =
         (n : ℚ) * ((n : ℚ) - 1) * (4 * (n : ℚ) + 1) := by
   induction n with
   | zero =>
-    simp [qBracket]
+    simp [qIntPoly]
   | succ k ih =>
     rcases ih with ⟨ih0, ih1, ih2⟩
     rcases coeff_negSq_pow k with ⟨hk0, hk1, hk2⟩
-    unfold qBracket at ih0 ih1 ih2 ⊢
+    unfold qIntPoly at ih0 ih1 ih2 ⊢
     rw [Finset.sum_range_succ, map_add, map_add, map_add, ih0, ih1, hk0, hk1, hk2]
     refine ⟨by push_cast; ring, by push_cast; ring, ?_⟩
     push_cast

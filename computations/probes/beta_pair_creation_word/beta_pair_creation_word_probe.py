@@ -39,7 +39,11 @@ from qou_substrate.precision import fmt  # noqa: E402
 from hecke_exact import H, KF, RING, ONE, ZERO, h, q, zD  # noqa: E402
 from jimbo import apply_gen  # noqa: E402
 
-import math
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 import flint  # noqa: E402
 
@@ -118,7 +122,7 @@ def _vanish_order_sympy_poly(poly) -> int:
     lcm = 1
     for _, c in terms:
         d = int(c.denominator)
-        lcm = lcm * d // math.gcd(lcm, d)
+        lcm = lcm * d // _gcd(lcm, d)
     coeffs = [0] * (deg + 1)
     for e, c in terms:
         coeffs[deg - e[0]] = int(c.numerator) * (lcm // int(c.denominator))
@@ -157,10 +161,10 @@ def _kf_to_fmpz_pair(f):
     lcm = 1
     for _, c in nterms:
         d = int(c.denominator)
-        lcm = lcm * d // math.gcd(lcm, d)
+        lcm = lcm * d // _gcd(lcm, d)
     for _, c in dterms:
         d = int(c.denominator)
-        lcm = lcm * d // math.gcd(lcm, d)
+        lcm = lcm * d // _gcd(lcm, d)
     ndeg = max(e[0] for e, _ in nterms)
     ddeg = max(e[0] for e, _ in dterms)
     nc = [0] * (ndeg + 1)

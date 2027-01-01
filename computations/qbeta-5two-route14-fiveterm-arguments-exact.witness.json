@@ -112,5 +112,14 @@
     "why_exact_matters": "a 1e-40 numerical check confirms the relation holds; it cannot distinguish 'this is five-term at (x,y)' from 'some other identity true at these points'. Exact matching can.",
     "still_open": "the five-term relation itself (Abel). This probe shows the hypotheses are instances of it, not that it holds.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route14_fiveterm_arguments_exact_probe.py",
+  "scriptHash": "144c00d67be5",
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "engine": "python-fractions",
+  "computedAt": "2026-12-30T17:29:25.078896+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

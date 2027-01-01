@@ -39,7 +39,7 @@ def upd {α : Type*} (a : Fin m) (g : Fin (m + 1) → α) (A B : α) : Fin (m + 
 
 theorem upd_castSucc {α : Type*} (a : Fin m) (g : Fin (m + 1) → α) (A B : α) :
     upd a g A B a.castSucc = A := by
-  simp [upd, Function.update_of_ne (Fin.castSucc_lt_succ a).ne]
+  simp [upd, Function.update_of_ne (Fin.castSucc_lt_succ (i := a)).ne]
 
 theorem upd_succ {α : Type*} (a : Fin m) (g : Fin (m + 1) → α) (A B : α) :
     upd a g A B a.succ = B := by simp [upd]

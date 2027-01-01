@@ -176,4 +176,43 @@ theorem realise_bettiLoop_eq_bettiMeasure (π : Rˣ) (h8 : IsUnit (8 : R)) :
   rw [← hu, ← Units.val_mul, Ring.inverse_unit, Ring.inverse_unit, mul_inv_rev, Units.val_mul,
     mul_comm]
 
+/-- **The period weight grading**, every item of `prop:period-weight-grading`: weights add under
+products; a loop norm `c T⁻¹` has weight `-1`; amplitudes; the realisation `T ↦ π` and its rescaling;
+and the two named loop norms realised at `π`. -/
+theorem period_weight_grading :
+    ((∀ (f g : R[T;T⁻¹]) (m n : ℤ), IsPWeight f m → IsPWeight g n → IsPWeight (f * g) (m + n)) ∧
+      ∀ c : R, IsPWeight (C c) 0) ∧
+    ((∀ c : R, IsPWeight (C c * T (-1)) (-1)) ∧
+      ∀ (q : Rˣ) (c₈ c₂ : R), IsPWeight (C (((q : R) + ((q⁻¹ : Rˣ) : R)) * c₈) * T (-1)) (-1) ∧
+        IsPWeight (C (((q : R) + ((q⁻¹ : Rˣ) : R)) * c₂) * T (-1)) (-1)) ∧
+    ((∀ (L : ℕ) (c : Fin L → R), IsPWeight (∏ i, (C (c i) * T (-1))) (-(L : ℤ))) ∧
+      ∀ (t : R) (m : R[T;T⁻¹]) (w : ℤ) (L : ℕ), IsPWeight m w →
+        IsPWeight (C t * m ^ L) ((L : ℤ) * w)) ∧
+    (∀ (f : R →+* S) (π lam : Sˣ),
+      (∀ (c : R) (n : ℤ), realise f π (C c * T n) = f c * ((π ^ n : Sˣ) : S) ∧
+        realise f (lam * π) (C c * T n) = ((lam ^ n : Sˣ) : S) * realise f π (C c * T n)) ∧
+      ∀ c : R, realise f (lam * π) (C c) = realise f π (C c)) ∧
+    ∀ π q : Rˣ,
+      (IsUnit (2 : R) →
+        realise (RingHom.id R) π
+            (C (((q : R) + ((q⁻¹ : Rˣ) : R)) * Ring.inverse 2) * T (-1)) =
+          quotientHabiroNorm (π : R) q 1) ∧
+      (IsUnit (8 : R) → realise (RingHom.id R) π (C (Ring.inverse 8) * T (-1)) =
+        Ring.inverse (8 * (π : R))) := by
+  refine ⟨⟨fun f g m n => IsPWeight.mul, isPWeight_C⟩, ⟨loopNorm_weight, fun q c₈ c₂ =>
+    ⟨bringHabiro_weight q c₈, torusHabiro_weight q c₂⟩⟩, ⟨fun L c => ?_, fun t m w L hm =>
+    amplitude_weight t hm L⟩, fun f π lam => ⟨fun c n => ⟨realise_pweight f π c n,
+    realise_rescale f lam π c n⟩, realise_rescale_C f lam π⟩, fun π q =>
+    ⟨realise_torus_eq_quotientHabiroNorm π q, fun h8 => ?_⟩⟩
+  · induction L with
+    | zero => simpa using isPWeight_C (1 : R)
+    | succ L ih =>
+      rw [Fin.prod_univ_castSucc]
+      have h := (ih fun i => c i.castSucc).mul (loopNorm_weight (c (Fin.last L)))
+      rwa [show -((L : ℕ) : ℤ) + -1 = -((L + 1 : ℕ) : ℤ) by push_cast; ring] at h
+  · have h := realise_bettiLoop_eq_bettiMeasure π h8
+    rw [QOU.MassTheory.PerLoopMeasureBettiRoute.bettiMeasure_eq, bettiLoop,
+      QOU.MassTheory.PerLoopMeasureBettiRoute.bringB1_eq] at h
+    exact h
+
 end QOU.EightfoldWay.PeriodWeightGrading

@@ -54,4 +54,11 @@ theorem conj_not_inversion_at_real (q : ℝ) (hq : 1 < q) :
     (starRingEnd ℂ) (q : ℂ) ≠ (q : ℂ)⁻¹ := by
   rw [conj_real]; exact real_ne_inv q hq
 
+/-- **Complex conjugation on `𝔾_m(ℂ)`**, both items of `prop:bring-conjugation-on-gm`: it is the
+inversion on the unit circle, and the identity, which is not the inversion, at a real `q > 1`. -/
+theorem bring_conjugation_on_gm :
+    (∀ q : ℂ, normSq q = 1 → (starRingEnd ℂ) q = q⁻¹) ∧
+    ∀ q : ℝ, 1 < q → (starRingEnd ℂ) (q : ℂ) = q ∧ (q : ℂ) ≠ (q : ℂ)⁻¹ :=
+  ⟨conj_eq_inv_of_normSq_one, fun q hq => ⟨conj_real q, real_ne_inv q hq⟩⟩
+
 end QOU.StandardModel.BringConjGm

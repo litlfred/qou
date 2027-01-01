@@ -1,4 +1,5 @@
 {
+ "scriptFile": "reading3_limit_readings.py",
  "n_states": 1944,
  "counts": {
   "zero": 27,

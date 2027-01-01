@@ -72,6 +72,13 @@ EXPLORATORY — audit-only witness; no production wiring; no fitted constant.
 Audit: docs/audits/2026-07-13-atom-knot-rule-a5plus-constraints.md
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -83,6 +90,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent          # computations/deltalambda/
@@ -153,7 +161,7 @@ def main() -> int:
     vol4_implied = (B["4He"] - B_23_4he) / (3 * M_E)
     backout_ok = abs(vol4_implied - PRE_REGISTERED_VOL4) < mp.mpf("0.01")
     print(f"\n[1] AME-implied Vol4 (guarded input) = {mp.nstr(vol4_implied, 8)}"
-          f"   (pre-registered 8.048, delta {float(vol4_implied - PRE_REGISTERED_VOL4):+.5f})")
+          f"   (pre-registered 8.048, delta {Decimal(mp.nstr(vol4_implied - PRE_REGISTERED_VOL4, 20)):+.5f})")
     print("    GUARD: AME-implied, not derived — every use below is conditional.")
 
     # ── 2. supra-linearity: required average volume must collapse ────────────
@@ -168,7 +176,7 @@ def main() -> int:
         av = B[name] / (M_E * cm)
         avg_vals[name] = av
         avg_rows[name] = {"A": A, "cluster_measure": cm, "avg_vol_required": fmt(av)}
-        print(f"      {name:4s} A={A:2d}  C(A+1,3)={cm:5d}  avg_vol = {float(av):7.3f}")
+        print(f"      {name:4s} A={A:2d}  C(A+1,3)={cm:5d}  avg_vol = {Decimal(mp.nstr(av, 20)):7.3f}")
     seq = [avg_vals[k] for k in ("4He", "6Li", "7Li", "12C", "16O")]
     collapse = all(a > b for a, b in zip(seq, seq[1:]))
     print("    => strictly decreasing from A=4 on; at A=6 already 1.79 — a rule")
@@ -187,8 +195,8 @@ def main() -> int:
         brackets[name] = {"n3_clusters": n3, "B_n3_lo": fmt(blo),
                           "B_n3_hi": fmt(bhi), "B_AME": fmt(B[name]),
                           "AME_inside_bracket": bool(inside)}
-        print(f"      {name}: n<=3 partial sum in [{float(blo):6.2f}, {float(bhi):6.2f}] MeV"
-              f"  vs AME {float(B[name]):6.2f}  ({'BRACKETS AME' if inside else 'outside'})")
+        print(f"      {name}: n<=3 partial sum in [{Decimal(mp.nstr(blo, 20)):6.2f}, {Decimal(mp.nstr(bhi, 20)):6.2f}] MeV"
+              f"  vs AME {Decimal(mp.nstr(B[name], 20)):6.2f}  ({'BRACKETS AME' if inside else 'outside'})")
     print("    => at A=6,7 the n<=3 layer ALONE spans AME; the n>=4 terms must be")
     print("       near zero (consistent with the ⁴He census-gap negative and the")
     print("       non-hyperbolic 4-component Brunnian L8n8) — yet a pure n<=3")
@@ -217,9 +225,9 @@ def main() -> int:
             "n_intercluster_bonds": nbond,
             "implied_vol_per_bond_GUARDED": fmt(impl_vol),
         }
-        print(f"    {name:5s} {'+'.join(pieces):16s} {float(b_add):9.3f} "
-              f"{float(B[name]):9.3f} {float(err) * 100:+7.2f} {float(deficit):+8.3f} "
-              f"{float(impl_vol):13.3f}")
+        print(f"    {name:5s} {'+'.join(pieces):16s} {Decimal(mp.nstr(b_add, 20)):9.3f} "
+              f"{Decimal(mp.nstr(B[name], 20)):9.3f} {Decimal(mp.nstr(err * 100, 20)):+7.2f} {Decimal(mp.nstr(deficit, 20)):+8.3f} "
+              f"{Decimal(mp.nstr(impl_vol, 20)):13.3f}")
     print("    (implied Vol/bond column is GUARDED, non-evidential — matching a")
     print("     link volume to it post hoc would be a CAL-4 fit.)")
 
@@ -246,8 +254,8 @@ def main() -> int:
     for name, (b_pred, note) in tower_spec.items():
         rel_err = (b_pred - B[name]) / B[name]
         tower_rows[name] = {"B_pred_MeV": fmt(b_pred), "note": note, "rel_err": fmt(rel_err)}
-        print(f"      {name}: B_pred = {float(b_pred):7.3f} vs AME "
-              f"{float(B[name]):7.3f}  ({float(rel_err) * 100:+.2f}%)  [{note}]")
+        print(f"      {name}: B_pred = {Decimal(mp.nstr(b_pred, 20)):7.3f} vs AME "
+              f"{Decimal(mp.nstr(B[name], 20)):7.3f}  ({Decimal(mp.nstr(rel_err * 100, 20)):+.2f}%)  [{note}]")
     print("    => the Hopf-zero deuteron cluster costs 6Li ~7% extra undershoot;")
     print("       the derived Borromean-route deuteron (+0.19%) restores the AME-")
     print("       level -4.6% (its value is numerically B_AME(d) to 0.19%).")
@@ -263,12 +271,12 @@ def main() -> int:
         "at A>=5 — the rule is underdetermined even at n=3 — though the "
         "bracketed n<=3 layer alone spans AME at A=6,7. "
         "(3) ALPHA-CLUSTER ADDITIVITY (zero fit, AME-level clusters): the 2-alpha "
-        f"anchor 8Be reproduces AME to {float(add_num['8Be']['rel_err']) * 100:+.2f}%; "
-        f"one-bond composites undershoot mildly (6Li {float(li6_err) * 100:+.2f}%, "
-        f"7Li {float(li7_err) * 100:+.2f}%, 9Be {float(add_num['9Be']['rel_err']) * 100:+.2f}%); "
-        f"multi-bond composites degrade (11B {float(add_num['11B']['rel_err']) * 100:+.1f}%, "
-        f"14N {float(add_num['14N']['rel_err']) * 100:+.1f}%, "
-        f"19F {float(add_num['19F']['rel_err']) * 100:+.1f}%). Additivity is a "
+        f"anchor 8Be reproduces AME to {Decimal(mp.nstr(add_num['8Be']['rel_err'] * 100, 20)):+.2f}%; "
+        f"one-bond composites undershoot mildly (6Li {Decimal(mp.nstr(li6_err * 100, 20)):+.2f}%, "
+        f"7Li {Decimal(mp.nstr(li7_err * 100, 20)):+.2f}%, 9Be {Decimal(mp.nstr(add_num['9Be']['rel_err'] * 100, 20)):+.2f}%); "
+        f"multi-bond composites degrade (11B {Decimal(mp.nstr(add_num['11B']['rel_err'] * 100, 20)):+.1f}%, "
+        f"14N {Decimal(mp.nstr(add_num['14N']['rel_err'] * 100, 20)):+.1f}%, "
+        f"19F {Decimal(mp.nstr(add_num['19F']['rel_err'] * 100, 20)):+.1f}%). Additivity is a "
         "consistent LOWER BOUND (all deficits > 0 except the famously 2alpha-"
         "unbound 8Be) whose deficit is the inter-cluster bond term; the implied "
         "per-bond volumes (2.9 -> 12.8, guarded) are NON-CONSTANT, so the missing "

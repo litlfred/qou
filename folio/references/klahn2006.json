@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "klahn2006",
+  "type": "article-journal",
+  "title": "Constraints on the high-density nuclear equation of state from the phenomenology of compact stars and heavy-ion collisions",
+  "author": [
+    {
+      "family": "Klähn",
+      "given": "T."
+    },
+    {
+      "family": "Blaschke",
+      "given": "D."
+    },
+    {
+      "family": "Typel",
+      "given": "S."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "volume": "74",
+  "page": "035802",
+  "DOI": "10.1103/PhysRevC.74.035802",
+  "URL": "https://doi.org/10.1103/PhysRevC.74.035802",
+  "note": "verified 2026-12-27 on the arXiv API record nucl-th/0602038 (title, journal reference Phys. Rev. C 74:035802, 2006, DOI). First 3 authors transcribed."
+}

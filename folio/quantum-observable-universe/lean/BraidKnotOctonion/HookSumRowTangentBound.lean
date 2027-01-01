@@ -1,5 +1,6 @@
 import BraidKnotOctonion.HookSumClosedForm
 
+
 /-!
 # The row-indexed tangent lower bound on the hook sum
 
@@ -137,7 +138,6 @@ theorem six_mul_sum_range_sq (m : ℕ) :
 theorem sum_trunc_sq_range_self (j : ℕ) :
     ∑ i ∈ range j, ((j - (i + 1) : ℕ) : ℤ) ^ 2 = ∑ d ∈ range j, (d : ℤ) ^ 2 := by
   have h := Finset.sum_range_reflect (fun d : ℕ => ((d : ℕ) : ℤ) ^ 2) j
-  simp only at h
   rw [← h]
   refine Finset.sum_congr rfl ?_
   intro i _

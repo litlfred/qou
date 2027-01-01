@@ -23,16 +23,15 @@ entire, then `g` is a polynomial of degree `≤ ⌊ρ⌋₊` (equivalently `≤ 
 
 Nothing is assumed about the zeros of `f` beyond the factorisation itself, and no lower
 bound on `‖P‖` or `Re g` is assumed. -/
-theorem exists_polynomial_of_eq_exp_mul_canonicalProduct {f g : ℂ → ℂ} {a : ℕ → ℂ} {ρ : ℝ}
-    (hρ : 0 ≤ ρ) (hf : IsEntireOfOrderLE f ρ) (hg : Differentiable ℂ g) (ha : ∀ n, a n ≠ 0)
-    (hs : ∀ σ, ρ < σ → Summable (fun n => ‖a n‖ ^ (-σ)))
-    (hfac : ∀ z, f z = Complex.exp (g z) * ∏' n, weierstrassFactor ⌊ρ⌋₊ (z / a n)) :
+theorem exists_polynomial_of_eq_exp_mul_canonicalProduct {ι : Type*} [Countable ι] {a : ι → ℂ} {f g : ℂ → ℂ}
+    {ρ : ℝ} (hρ : 0 ≤ ρ) (hf : IsEntireOfOrderLE f ρ) (hg : Differentiable ℂ g)
+    (ha : ∀ i, a i ≠ 0) (hs : ∀ σ, ρ < σ → Summable (fun i => ‖a i‖ ^ (-σ)))
+    (hfac : ∀ z, f z = Complex.exp (g z) * ∏' i, weierstrassFactor ⌊ρ⌋₊ (z / a i)) :
     ∃ Q : Polynomial ℂ, Q.natDegree ≤ ⌊ρ⌋₊ ∧ ∀ z, g z = Q.eval z := by
   obtain ⟨_, A, C, hC, hbound⟩ := hf
   set p := ⌊ρ⌋₊ with hp
   have hpρ : (p : ℝ) ≤ ρ := Nat.floor_le hρ
   have hρp : ρ < (p : ℝ) + 1 := Nat.lt_floor_add_one ρ
-  -- for every `τ > ρ`, `g` is a polynomial of degree `≤ τ`
   have key : ∀ τ, ρ < τ → ∃ Q : Polynomial ℂ, (Q.natDegree : ℝ) ≤ τ ∧ ∀ z, g z = Q.eval z := by
     intro τ hτ
     set σ := min (ρ + (τ - ρ) / 2) ((p : ℝ) + 1) with hσ

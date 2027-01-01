@@ -1,4 +1,5 @@
 {
+ "scriptFile": "binding_scale_tl_rust_probe.py",
  "q0Anchor": "proton",
  "q0AnchorReason": "MPFR at 256 and 512 bits around the 50-digit proton pin; the two must agree to 60 digits (R3)",
  "bean": "qou-sv7h",

@@ -1,7 +1,10 @@
 import QOU.EightfoldWay.FlavourLevelSelection
 
 /-!
-# QOU.EightfoldWay.PrimitiveBraidRepConductorSeven — the proved steps, in one statement
+# QOU.EightfoldWay.PrimitiveBraidRepConductorSeven — the route by finite groups
+
+The full theorem, without cited input, is `MathlibExt.BraidThreeDimThree.conductor_seven_complete`. This file keeps the steps of a
+second route, which uses the classification of the finite primitive groups.
 
 `prop:primitive-braid-rep-conductor-seven`: a primitive irreducible three-dimensional
 representation `ρ` of `B₃` with finite projective image `G` and conductor `N` (the projective

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-reeb-contact-universal-computer",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-contact-universal-computer",
+  "kind": "remark",
+  "title": "The Frobenius–Hopf contact structure is a universal computer",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-reeb-flow-bridge"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-categorical-reeb-derivation",
+  "cites": [
+    "references/cardona2021"
+  ],
+  "tags": [
+    "reeb",
+    "contact-geometry",
+    "frobenius-hopf",
+    "universal-computation",
+    "miranda",
+    "substrate"
+  ],
+  "text": "reeb-contact-universal-computer.md",
+  "provenance": "authored"
+}

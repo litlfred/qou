@@ -131,7 +131,7 @@ theorem exists_open_fixed {S Z : Type*} [Finite S] [DecidableEq S] [TopologicalS
     have he' := hS.symm he
     rcases hS.rel (hS.rel_of_eq hμ hE e) with e | ⟨k, ρ, h1, h2, -⟩
     · have := congrArg (fun x => x.map (τ s₀)⁻¹) (Prod.mk.inj e).2
-      dsimp only at this
+      (try dsimp only at this)
       rwa [minv, minv] at this
     · dsimp only at h1 h2
       have hk : k = τ s₀ k₀ := by
@@ -252,7 +252,7 @@ theorem exists_open_fixed {S Z : Type*} [Finite S] [DecidableEq S] [TopologicalS
       rcases sgn t ht with ⟨h, hu⟩ | ⟨u, hu, rfl, h⟩
       · rw [abs_of_nonneg h]; exact gP t hu d ((gκ t hu d).1.symm.trans hz)
       · rw [abs_neg, abs_of_nonneg hu.1]; exact gP u hu d ((gκ u hu d).2.symm.trans hz))
-    (ch.add cg) ch ce h0
+    (ch.fun_add cg) ch ce h0
     (fun t ht d => by
       by_cases hne : t = 0
       · have hz : (0 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨le_rfl, zero_le_one⟩

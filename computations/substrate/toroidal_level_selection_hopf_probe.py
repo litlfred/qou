@@ -43,6 +43,13 @@ the derived zero-point. This is a structural candidate for GAP-A-3 (brane-
 tower level selection); it selects LEVELS, it does not produce a binding
 number, and nothing here is wired to production (Delta_lambda gate).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import os
 import pathlib as _qou_pl, sys as _qou_sys
 _QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
@@ -154,7 +161,7 @@ witness = {
         "torus_link_family": "(2, 2k): k=1 Hopf (meson/2H anchor), k>=2 higher windings",
         "related": [
             "prop:hoefsmit-toroidal-ladder-locus (forced mu = 1/2, degree - 1/2)",
-            "folio/quantum-observable-universe/braids-and-knots/trm-hopf-sigma1-sq-closed-form.md (k=1 closed form)",
+            "folio/meqou-foundations/braids-and-knots/trm-hopf-sigma1-sq-closed-form.md (k=1 closed form)",
         ],
     },
     "assertions": assertions,
@@ -164,7 +171,11 @@ witness = {
 
 from witness_base import WitnessBuilder  # noqa: E402
 
-WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy+mpmath")
+WitnessBuilder.stamp_staleness_metadata(
+    witness, script_path=__file__, engine="sympy+mpmath",
+    q0_anchor="independent",
+    q0_anchor_reason="Symbolic toroidal Legendre identity tested at generic q = 1.11 (explicitly not the substrate q0 pin).",
+)
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "toroidal-level-selection-hopf-probe.witness.json")
 atomic_write_json(out, witness, indent=2, ensure_ascii=False)

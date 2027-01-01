@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "pritychenko2016",
+  "title": "Tables of E2 transition probabilities from the first 2⁺ states in even-even nuclei",
+  "author": [
+    {
+      "family": "Pritychenko",
+      "given": "B."
+    },
+    {
+      "family": "Birch",
+      "given": "M."
+    },
+    {
+      "family": "Singh",
+      "given": "B."
+    },
+    {
+      "family": "Horoi",
+      "given": "M."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "volume": "107",
+  "DOI": "10.1016/j.adt.2015.10.001",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/j.adt.2015.10.001",
+  "container-title": "Atomic Data and Nuclear Data Tables",
+  "note": "verified 2026-12-27 on the arXiv API record 1312.5975 (title, four authors, journal_ref ADNDT 107, 1 (2016), DOI). The last page was not checked.",
+  "page": "1"
+}

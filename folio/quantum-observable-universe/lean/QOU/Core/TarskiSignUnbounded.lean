@@ -37,7 +37,7 @@ theorem step_hasHi (st : GonshorState) (s : Sign) (h : st.hasHi = true) :
 
 section Phase
 
-variable {K : Type*} [Field K] [LinearOrder K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [Algebra ℚ K]
 
 theorem follow_hasLo_mono (α : K) {n m : ℕ} (hnm : n ≤ m)
     (h : (follow α n).hasLo = true) : (follow α m).hasLo = true := by
@@ -70,7 +70,7 @@ theorem value_of_not_hasHi (α : K) (n : ℕ) (h : (follow α n).hasHi = false) 
 
 /-- With no upper bound after `n + 1` signs, `α > n`. -/
 theorem lt_of_not_hasHi (α : K) (n : ℕ) (h : (follow α (n + 1)).hasHi = false) :
-    ((n : ℚ) : K) < α := by
+    algebraMap ℚ K (n : ℚ) < α := by
   have hn : (follow α n).hasHi = false := by
     cases hH : (follow α n).hasHi
     · rfl
@@ -101,7 +101,7 @@ theorem value_of_not_hasLo (α : K) (n : ℕ) (h : (follow α n).hasLo = false) 
 
 /-- With no lower bound after `n + 1` signs, `α ≤ −n`. -/
 theorem le_of_not_hasLo (α : K) (n : ℕ) (h : (follow α (n + 1)).hasLo = false) :
-    α ≤ ((-(n : ℚ) : ℚ) : K) := by
+    α ≤ algebraMap ℚ K (-(n : ℚ)) := by
   have hn : (follow α n).hasLo = false := by
     cases hL : (follow α n).hasLo
     · rfl
@@ -117,9 +117,9 @@ end Phase
 
 section Located
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [Archimedean K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K] [Archimedean K]
 
-/-- **Integer phase.** In an Archimedean ordered field, some Gonshor window of
+/-- **Integer phase.** In an Archimedean ordered `ℚ`-algebra, some Gonshor window of
 every `α` has both bounds. -/
 theorem exists_follow_bounded (α : K) :
     ∃ n, (follow α n).hasLo = true ∧ (follow α n).hasHi = true := by
@@ -128,11 +128,11 @@ theorem exists_follow_bounded (α : K) :
   refine ⟨max a b + 1, ?_, ?_⟩
   · cases hL : (follow α (b + 1)).hasLo
     · have := le_of_not_hasLo α b hL
-      push_cast at this; linarith
+      rw [map_neg, map_natCast] at this; linarith
     · exact follow_hasLo_mono α (by omega) hL
   · cases hH : (follow α (a + 1)).hasHi
     · have := lt_of_not_hasHi α a hH
-      push_cast at this; linarith
+      rw [map_natCast] at this; linarith
     · exact follow_hasHi_mono α (by omega) hH
 
 open QOU.Core.LawvereCut in

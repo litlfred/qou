@@ -134,7 +134,7 @@ theorem exists_specialization [IsDomain R] (hn : 0 < n) {s : Fin n → Fin d →
     intro c
     obtain ⟨P, hP⟩ := hc c
     exact ⟨P, by rw [coeff_C_mul, hD, mul_comm, hP]⟩
-  obtain ⟨P, hP, hPdeg⟩ := mem_lifts_and_degree_eq hlift
+  obtain ⟨P, hP, hPdeg⟩ := exists_degree_eq_of_mem_lifts hlift
   have hD0 : ev (ratQ : RatFunc ℚ) D ≠ 0 := ev_ratQ_ne_zero fun h => hDξ (by rw [h, map_zero])
   refine ⟨P, D, hDξ, ?_, hP, fun t => ?_, fun t ht => ?_⟩
   · rw [natDegree_eq_of_degree_eq hPdeg, natDegree_C_mul hD0, hdeg]

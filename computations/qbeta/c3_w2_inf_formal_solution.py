@@ -17,9 +17,15 @@ Symbolic (sympy); no fit; nothing wired. Companion Lean: the degree identity
 `∑_{m<n}(2m+1) = n²` (`QOU/Mass/C1FormalSolutionGrowth.lean`).
 """
 from __future__ import annotations
-import hashlib, json, subprocess
+import hashlib, subprocess, sys
 from pathlib import Path
 import sympy as sp
+
+for _qou_anc in Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 
 def main() -> None:
@@ -96,12 +102,12 @@ def main() -> None:
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    _atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print(f"\nverdict: {witness['verdict']}\nwitness: {out}")
     if not (deg_matches_nsq and ratio_deg_ok):
         raise SystemExit(1)

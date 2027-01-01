@@ -140,7 +140,7 @@ theorem invWord_perm {n : ℕ} {w : List ℕ} (hw : w.Perm (List.range n)) :
   · rw [invWord]
     refine List.Nodup.map_on ?_ List.nodup_range
     intro x hx y hy hxy
-    exact (List.idxOf_inj (hw.mem_iff.mpr hx) (hw.mem_iff.mpr hy)).mp hxy
+    exact (List.idxOf_inj (hw.mem_iff.mpr hx)).mp hxy
 
 /-- **The growth array of `w⁻¹` is the transpose of the growth array of `w`.** -/
 theorem growth_symm {n : ℕ} {w : List ℕ} (hw : w.Perm (List.range n)) :

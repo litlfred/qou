@@ -1,0 +1,977 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T14:48:18.241218+00:00",
+  "commitSha": "667831ae8ee35a5bc314a1bfba6548a235bf9c14",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy Groebner/ring certification of all 17 identities in BringCubicThetaOrbitsAndOctahedralJBridge.lean"
+    },
+    {
+      "name": "bring_eisenstein_cubic_and_weierstrass_roots_residual",
+      "computed": "7.61382551195e-116",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Closed-form Cardano t = cbrt(5+20*sqrt(6)/9)+cbrt(5-20*sqrt(6)/9) solving t^3+5t-10=0 and both E_50a Weierstrass roots"
+    },
+    {
+      "name": "bring_all_7_orbits_analytic_vs_cubic_polynomial_residual",
+      "computed": "3.33739351607e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact match of 16-term Hadamard genus-4 Riemann theta constants across all 7 S_5-orbits to closed-form Q(t, sqrt(-2)) polynomials"
+    },
+    {
+      "name": "bring_riemann_genus4_136_sum_rule_residual",
+      "computed": "4.12977417553e-113",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Direct sum over all 136 even genus-4 Bring Riemann theta constants: sum_{m in E_136} (theta_m/theta_1)^4 = 16"
+    },
+    {
+      "name": "octahedral_X4_j_invariant_consistency_residual",
+      "computed": "1.57024109975e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact equivalence of Klein octahedral j(a)=16(1+14a^4+a^8)^3/(a^4(1-a^4)^4) and 81*J^4*j=16(1-36*J^2)^3 across all 8 steps"
+    },
+    {
+      "name": "flint_120dps_vs_mpmath_115dps_max_rel_diff",
+      "computed": "3.72150834308e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Independent 120-dps python-flint (arb/acb) vs 115-dps mpmath cross-certification across 24 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2546,
+  "computation": "bring-cubic-theta-orbits-and-q0-deformation-bridge",
+  "scriptFile": "bring_cubic_theta_orbits_and_q0_deformation_bridge_probe.py",
+  "scriptHash": "f0a69bb85f75",
+  "scriptCommitSha": "667831ae8ee35a5bc314a1bfba6548a235bf9c14",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bring_cubic_theta_orbits_and_q0_deformation_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bring_cubic_theta_orbits_and_q0_deformation_bridge_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.BringCubicThetaOrbitsAndOctahedralJBridge: (1) complete closed-form algebraic solution of ALL 136 even genus-4 Bring Riemann theta constants (7 S_5-orbits) and BOTH E_50a Weierstrass 2-torsion roots inside the single monic Eisenstein cubic field t^3 + 5t - 10 = 0 (t = cbrt(5 + 20*sqrt(6)/9) + cbrt(5 - 20*sqrt(6)/9)) and its Galois closure Q(t, sqrt(-2)), with r_5 = |theta_5/theta_1| = t(3-t)/10 (25 r_5^3 - 25 r_5^2 + 40 r_5 - 8 = 0), exact Frobenius quartic S_5-orbit identities, and Riemann's genus-4 136-characteristic sum rule = 16 theta_1^4; (2) Klein octahedral X(4) j-invariant pullback a^4(1-a^4)^4 j = 16(1+14a^4+a^8)^3 with j(ia)=j(a); (3) zero-fit 13-arm canonical q=1 -> q_0 Bring E_50a deformation census showing PMNS closes to <= 0.54-0.70 sigma under discrete-chart Jacobian J(tau_0) or isogeny-preserving [2]_q/2 scaling, while honestly proving the structural CKM obstruction (Bring a_A/a_B=0.2794 vs QOU H_5(q_0) 0.2960) (fitted_parameters=0, selected='none', 0 measurement-based gates, fake_retirements=0).",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "tier_classification": "Tier-1_proved_StageT2_cubic_field_and_octahedral_j_identities_plus_Tier-2_zero_fit_13arm_census"
+  },
+  "data": {
+    "stage_t2_symbolic_certification": {
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/BringCubicThetaOrbitsAndOctahedralJBridge.lean",
+      "theorems_verified_exact_zero": 17,
+      "total_symbolic_defects": 0,
+      "defects": {
+        "cayley_octahedral_j_invariant_pullback": 0,
+        "cayley_octahedral_j_rhombic_hodge_invariant": 0,
+        "bring_weierstrass_e1_jB_exact": 0,
+        "bring_weierstrass_e1_jA_exact": 0,
+        "bring_orb5_minimal_cubic": 0,
+        "bring_r5_sq": 0,
+        "bring_r5_4th": 0,
+        "bring_r30_4th": 0,
+        "bring_r10b_4th": 0,
+        "bring_r10a_4th": 0,
+        "bring_mod20_galois": 0,
+        "bring_mod60_galois": 0,
+        "bring_mod10a_galois": 0,
+        "bring_frobenius_quartic_10b_eq_5_plus_3_30": 0,
+        "bring_frobenius_quartic_complex_conjugate_triples": 0,
+        "bring_frobenius_quartic_modulus_16_9_6_4": 0,
+        "bring_riemann_genus4_136_sum_rule": 0
+      }
+    },
+    "pillar1_bring_cubic_field_and_all_7_S5_theta_orbits": {
+      "tier": "Tier-1 (proved modulo t^3+5t-10=0 over pure [CommRing R] Lean 4.35.0) + Tier-2 (120-dps analytic match)",
+      "minimal_eisenstein_cubic": "t^3 + 5*t - 10 = 0  (disc = -3200 = -2 * 40^2)",
+      "cardano_radical_formula": "t = cbrt(5 + (20/9)*sqrt(6)) + cbrt(5 - (20/9)*sqrt(6))",
+      "t_value_85dps": "1.423318344753072083963754924628291039601877066266196331172872301003778690834150688121",
+      "weierstrass_e1_E5tau0_formula": "(3*t^2 + 10) / 118",
+      "weierstrass_e1_Etau0_formula": "(87*t^2 + 174*t + 290) / 842",
+      "unique_5orbit_formula": "r_5 = t*(3 - t)/10  (minimal cubic: 25*r_5^3 - 25*r_5^2 + 40*r_5 - 8 = 0)",
+      "unique_5orbit_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+      "even_characteristics_verified": 136,
+      "riemann_136_sum_residual": "4.129774176e-113",
+      "frobenius_quartic_identities": [
+        "theta_10b^4 = theta_5^4 + 3 * theta_30^4",
+        "theta_60^4 + conj(theta_60)^4 + theta_30^4 = 0",
+        "theta_20^4 + conj(theta_20)^4 + theta_10b^4 = theta_1^4",
+        "theta_10a^4 + conj(theta_10a)^4 + theta_5^4 = theta_1^4",
+        "16*|theta_20|^4 + 9*|theta_30|^4 + 6*|theta_60|^4 = 4*|theta_10a|^4",
+        "sum_{m in E_136} theta_m(0, Omega_B)^4 = 16 * theta_1(0, Omega_B)^4"
+      ],
+      "all_7_S5_orbits_exact": {
+        "orb_1": {
+          "multiplicity": 1,
+          "formula_abs4": "1",
+          "formula_complex4": "1",
+          "abs_ratio_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "abs_ratio_4th_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "analytic_vs_cubic_poly_max_err": "0.0"
+        },
+        "orb_5": {
+          "multiplicity": 5,
+          "formula_abs4": "(13*t^2 - 78*t + 85)/125",
+          "formula_complex4": "(13*t^2 - 78*t + 85)/125",
+          "abs_ratio_85dps": "0.2244119923748591292404305979551792335621773205707702294347367858470925397092754732573",
+          "abs_ratio_4th_85dps": "0.002536204367188015393260641642586792739549941931345706061937584805844807162098493118593",
+          "analytic_vs_cubic_poly_max_err": "1.08625436e-116",
+          "formula_abs1": "t*(3 - t)/10"
+        },
+        "orb_20": {
+          "multiplicity": 20,
+          "formula_abs4": "(3*t^2 - 7*t + 10)/125",
+          "formula_complex4": "(-13*t^2 - 18*t + 40)/250 +- i*sqrt(2)*(63*t^2 - 227*t + 210)/2000",
+          "abs_ratio_85dps": "0.4702824508185475649941323650640249927101808968751425986214764085509378095282709268866",
+          "abs_ratio_4th_85dps": "0.04891421534608296232571673528480964057870747612327428623442912821275824952312029742819",
+          "analytic_vs_cubic_poly_max_err": "9.358660525e-116"
+        },
+        "orb_30": {
+          "multiplicity": 30,
+          "formula_abs4": "32*t/125",
+          "formula_complex4": "32*t/125",
+          "abs_ratio_85dps": "0.7769364610637020544008261451752417904243712092179825212684407154799101100838185935766",
+          "abs_ratio_4th_85dps": "0.3643694962567864534947212607048425061380805289641462607802553090569673448535425761590",
+          "analytic_vs_cubic_poly_max_err": "5.771100088e-115",
+          "formula_abs2": "(-t^2 + 5*t + 10)/25"
+        },
+        "orb_60": {
+          "multiplicity": 60,
+          "formula_abs4": "8*(t^2 - t + 10)/125",
+          "formula_complex4": "-16*t/125 +- i*sqrt(2)*(6*t^2 + 18*t + 20)/125",
+          "abs_ratio_85dps": "0.9076057433906112746689373233441478370871823050628784042240204607253799500735735324074",
+          "abs_ratio_4th_85dps": "0.6785610730084833840334850476611065435892467793167801835518961115863444470128349851949",
+          "analytic_vs_cubic_poly_max_err": "3.140703024e-114"
+        },
+        "orb_10b": {
+          "multiplicity": 10,
+          "formula_abs4": "(13*t^2 + 18*t + 85)/125",
+          "formula_complex4": "(13*t^2 + 18*t + 85)/125",
+          "abs_ratio_85dps": "1.023098469254775306719180141573671122745445733329953585005664415822994044114836078696",
+          "abs_ratio_4th_85dps": "1.095644693137547375877424423757114311153791528823784488402703511976746841722726221596",
+          "analytic_vs_cubic_poly_max_err": "9.607696738e-115",
+          "formula_abs2": "(2*t^2 + 5*t + 15)/25"
+        },
+        "orb_10a": {
+          "multiplicity": 10,
+          "formula_abs4": "8*(3*t^2 + 4*t + 20)/125",
+          "formula_complex4": "(-13*t^2 + 78*t + 40)/250 +- i*sqrt(2)*(351*t^2 + 637*t + 1170)/2000",
+          "abs_ratio_85dps": "1.194130960132428147875427544948564229763777038612446177693772605685592406454681338849",
+          "abs_ratio_4th_85dps": "2.033329837474826445716217349216794016509381263637596507021135125608726194532204463863",
+          "analytic_vs_cubic_poly_max_err": "3.337393516e-114",
+          "formula_abs2": "(7*t^2 + 5*t + 50)/50"
+        }
+      }
+    },
+    "pillar2_octahedral_X4_j_invariants_and_q0_deformation_census": {
+      "tier": "Tier-1 (octahedral j-invariant & 5-isogeny invariance in Lean) + Tier-2 (zero-fit 13-arm census, selected='none')",
+      "octahedral_j_formula": "j(a) = 16*(1 + 14*a^4 + a^8)^3 / (a^4*(1 - a^4)^4)  [invariant under a -> -a and a -> i*a]",
+      "q0_canonical_factors": {
+        "J_tau0_discrete_chart_85dps": "0.9744730764837389558228105106717582289305275783559801177033134112254002405082451820335",
+        "c2_half_eq_cosh_lnq0_85dps": "1.005448433353561149876245989045931407944620374242066458381966212952311014115358069954",
+        "v0_eq_sqrt_q0_85dps": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656"
+      },
+      "ratio_comparison_structural_obstruction": {
+        "Bring_q1_aA_over_aB": "0.2794459608",
+        "QOU_H5_au_over_ad": "0.2959938385",
+        "Bring_jA_over_jB_octahedral": "163.0241415",
+        "QOU_j_au_over_j_ad_octahedral": "129.4251222",
+        "honest_structural_verdict": "Canonical zero-fit q_0-deformations of Bring E_50a — specifically Worker 6's discrete-chart Jacobian J(tau_0) (D02 uniform <=0.65-0.70 sigma, D03 unimodular <=0.54-0.55 sigma) and isogeny-preserving [2]_q/2 scaling (D06 <=0.63-0.70 sigma) — close ALL 3 PMNS angles simultaneously inside 0.70 sigma (both octants, zero C_5 phase). However, NO single uniform or isogeny-preserving canonical deformation of Bring (t_B, t_A) closes CKM (|V_us|, |V_cb|, sin 2 beta) inside 1 sigma because Bring's q=1 ratio a_A/a_B = 0.2794 is 5.6% steeper than QOU's H_5(q_0) ratio a_u/a_d = 1/(q_0 [3]_q) = 0.2960 and lacks #21750's unimodular-cup c_u/a_u = q_0/2 lift."
+      },
+      "octahedral_j_table": {
+        "Bring_aB_E5tau0": {
+          "step_a_85dps": "0.1065462682586945943576665173745410009865583622558630746648874268346385421350975496273",
+          "j_octahedral_85dps": "124893.3861797320570600715493714325610894774006685054390322019353708207229163765494758",
+          "j_octahedral_short": "124893.38617973"
+        },
+        "Bring_aA_Etau0": {
+          "step_a_85dps": "0.02977392430532189785779650751248694357049273537366786919377376052230218243057587744693",
+          "j_octahedral_85dps": "20360637.05923387013707008146159666507134299254618445689618762259233541608986010927973",
+          "j_octahedral_short": "20360637.059234"
+        },
+        "QOU_PMNS_G_ae_h0_over_q2": {
+          "step_a_85dps": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+          "j_octahedral_85dps": "137697.1730537626651688206514212270368571950305859980293966414593887284253047304808552",
+          "j_octahedral_short": "137697.17305376"
+        },
+        "QOU_PMNS_A_ae_h0_over_v0q2": {
+          "step_a_85dps": "0.09867893866504113816312402092977226547749677877126478655508059748121671465450104055336",
+          "j_octahedral_85dps": "169478.7444059120054847321511242735323011408502178134031155658015102174354508956097572",
+          "j_octahedral_short": "169478.74440591"
+        },
+        "QOU_CKM_4A_ad_v0_h0_over_q2": {
+          "step_a_85dps": "0.1095315084868327961363978769187489884953337320618459636409191442147994721403644716167",
+          "j_octahedral_85dps": "111901.6554557319419027845277294143181689028397756892137273318061574985967450506352173",
+          "j_octahedral_short": "111901.65545573"
+        },
+        "QOU_PMNS_anu_and_CKM_au": {
+          "step_a_85dps": "0.03242065163464568793787231025893905905934393420879113176038097540985614678884131830783",
+          "j_octahedral_85dps": "14482885.43562432295586423474148585546715442028223775313995329678155402673268432299332",
+          "j_octahedral_short": "14482885.435624"
+        },
+        "QOU_CKM_cd": {
+          "step_a_85dps": "0.01080845300786160637511740648094455132070239549961872530411262840929918796192482612650",
+          "j_octahedral_85dps": "1172373789.574827026966431701151193089684737154605529043529250017664833212892363237933",
+          "j_octahedral_short": "1172373789.5748"
+        },
+        "QOU_CKM_cu": {
+          "step_a_85dps": "0.01799311447665012908879112741594625092798403245436820949173282427154330743991937742779",
+          "j_octahedral_85dps": "152649963.3607091605212930555382238472836304356335990083067298245682051443738214279118",
+          "j_octahedral_short": "152649963.36071"
+        }
+      },
+      "canonical_13_arm_q0_deformation_census": [
+        {
+          "arm_id": "D01_bare_Bring_q1",
+          "description": "Bare Bring E_50a (q=1)",
+          "preserves_5isogeny_4tAtB_eq_5": true,
+          "a_B_prime_short": "0.106546268259",
+          "a_A_prime_short": "0.0297739243053",
+          "ratio_aA_over_aB": "0.2794459608",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02294175314",
+            "pull_s13_IC24": "1.70992",
+            "sin2_theta12": "0.3042900435",
+            "pull_s12": "-0.309163",
+            "sin2_theta23": "0.480754187",
+            "pull_s23_IC19": "0.632599",
+            "J_CP": "-0.03371236392",
+            "delta_CP_deg": "262.28357",
+            "max_abs_pull_3angles": "1.70992"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02290417163",
+            "pull_s13_IC24": "1.64512",
+            "sin2_theta12": "0.3029639698",
+            "pull_s12": "-0.419669",
+            "sin2_theta23": "0.5515663789",
+            "pull_s23_IC24": "-0.628908",
+            "J_CP": "-0.0334099755",
+            "delta_CP_deg": "261.33164",
+            "max_abs_pull_3angles": "1.64512"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2181680669",
+            "pull_V_us": "-10.0617",
+            "V_cb": "0.03711135277",
+            "pull_V_cb": "-5.97297",
+            "V_ub": "0.003534515672",
+            "pull_V_ub": "-2.19427",
+            "sin2beta": "0.7692555443",
+            "pull_sin2beta": "5.56869",
+            "max_abs_pull_4core": "10.0617"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.228740914",
+            "pull_V_us": "5.48664",
+            "V_cb": "0.03836969668",
+            "pull_V_cb": "-4.38013",
+            "V_ub": "0.003693870893",
+            "pull_V_ub": "-0.423657",
+            "sin2beta": "0.74609432",
+            "pull_sin2beta": "3.46312",
+            "max_abs_pull_4core": "5.48664"
+          }
+        },
+        {
+          "arm_id": "D02_J_tau0_uniform_steps",
+          "description": "Discrete-chart Jacobian uniform (J*a_B, J*a_A)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.103826469818",
+          "a_A_prime_short": "0.0290138876168",
+          "ratio_aA_over_aB": "0.2794459608",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02182505047",
+            "pull_s13_IC24": "-0.21543",
+            "sin2_theta12": "0.3046958638",
+            "pull_s12": "-0.275345",
+            "sin2_theta23": "0.4809810764",
+            "pull_s23_IC19": "0.645946",
+            "J_CP": "-0.03291257282",
+            "delta_CP_deg": "262.03633",
+            "max_abs_pull_3angles": "0.645946"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02174788923",
+            "pull_s13_IC24": "-0.348467",
+            "sin2_theta12": "0.3034632977",
+            "pull_s12": "-0.378059",
+            "sin2_theta23": "0.550526801",
+            "pull_s23_IC24": "-0.698213",
+            "J_CP": "-0.0325960126",
+            "delta_CP_deg": "261.09966",
+            "max_abs_pull_3angles": "0.698213"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2127507306",
+            "pull_V_us": "-18.0283",
+            "V_cb": "0.03584939834",
+            "pull_V_cb": "-7.57038",
+            "V_ub": "0.003292294651",
+            "pull_V_ub": "-4.88561",
+            "sin2beta": "0.7634405822",
+            "pull_sin2beta": "5.04005",
+            "max_abs_pull_4core": "18.0283"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2230748662",
+            "pull_V_us": "-2.84578",
+            "V_cb": "0.03708869998",
+            "pull_V_cb": "-6.00165",
+            "V_ub": "0.003441203326",
+            "pull_V_ub": "-3.23107",
+            "sin2beta": "0.7400332935",
+            "pull_sin2beta": "2.91212",
+            "max_abs_pull_4core": "6.00165"
+          }
+        },
+        {
+          "arm_id": "D03_J_tau0_unimodular_steps",
+          "description": "Discrete-chart Jacobian unimodular (J*a_B, a_A/J)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.103826469818",
+          "a_A_prime_short": "0.0305538706239",
+          "ratio_aA_over_aB": "0.2942782383",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02192004823",
+            "pull_s13_IC24": "-0.051641",
+            "sin2_theta12": "0.3028139013",
+            "pull_s12": "-0.432175",
+            "sin2_theta23": "0.4793569324",
+            "pull_s23_IC19": "0.550408",
+            "J_CP": "-0.03286066527",
+            "delta_CP_deg": "261.33927",
+            "max_abs_pull_3angles": "0.550408"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02197604859",
+            "pull_s13_IC24": "0.0449114",
+            "sin2_theta12": "0.3015627274",
+            "pull_s12": "-0.536439",
+            "sin2_theta23": "0.5536651145",
+            "pull_s23_IC24": "-0.488992",
+            "J_CP": "-0.03261444061",
+            "delta_CP_deg": "260.40307",
+            "max_abs_pull_3angles": "0.536439"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2135330924",
+            "pull_V_us": "-16.8778",
+            "V_cb": "0.03708705871",
+            "pull_V_cb": "-6.00372",
+            "V_ub": "0.003401418731",
+            "pull_V_ub": "-3.67313",
+            "sin2beta": "0.7610453793",
+            "pull_sin2beta": "4.82231",
+            "max_abs_pull_4core": "16.8778"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2238134815",
+            "pull_V_us": "-1.75959",
+            "V_cb": "0.03841588412",
+            "pull_V_cb": "-4.32167",
+            "V_ub": "0.003554352836",
+            "pull_V_ub": "-1.97386",
+            "sin2beta": "0.736943668",
+            "pull_sin2beta": "2.63124",
+            "max_abs_pull_4core": "4.32167"
+          }
+        },
+        {
+          "arm_id": "D04_v0_unimodular_steps",
+          "description": "Ribbon v_0 unimodular (v_0*a_B, a_A/v_0)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.112252376143",
+          "a_A_prime_short": "0.0282604309606",
+          "ratio_aA_over_aB": "0.2517579755",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02520183374",
+            "pull_s13_IC24": "5.60661",
+            "sin2_theta12": "0.3072518926",
+            "pull_s12": "-0.0623423",
+            "sin2_theta23": "0.4836005575",
+            "pull_s23_IC19": "0.800033",
+            "J_CP": "-0.03548860593",
+            "delta_CP_deg": "264.09181",
+            "max_abs_pull_3angles": "5.60661"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02494888998",
+            "pull_s13_IC24": "5.1705",
+            "sin2_theta12": "0.3057770488",
+            "pull_s12": "-0.185246",
+            "sin2_theta23": "0.547363432",
+            "pull_s23_IC24": "-0.909105",
+            "J_CP": "-0.03506503768",
+            "delta_CP_deg": "263.11481",
+            "max_abs_pull_3angles": "5.1705"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2280449213",
+            "pull_V_us": "4.46312",
+            "V_cb": "0.03747549202",
+            "pull_V_cb": "-5.51204",
+            "V_ub": "0.003851808372",
+            "pull_V_ub": "1.3312",
+            "sin2beta": "0.7836492773",
+            "pull_sin2beta": "6.87721",
+            "max_abs_pull_4core": "6.87721"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2392181711",
+            "pull_V_us": "20.8944",
+            "V_cb": "0.03859116651",
+            "pull_V_cb": "-4.09979",
+            "V_ub": "0.00402679338",
+            "pull_V_ub": "3.27548",
+            "sin2beta": "0.76280425",
+            "pull_sin2beta": "4.9822",
+            "max_abs_pull_4core": "20.8944"
+          }
+        },
+        {
+          "arm_id": "D05_v0_inv_unimodular_steps",
+          "description": "Inverse ribbon v_0^-1 unimodular (a_B/v_0, v_0*a_A)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.101130218085",
+          "a_A_prime_short": "0.0313684731056",
+          "ratio_aA_over_aB": "0.3101790315",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02094350297",
+            "pull_s13_IC24": "-1.73534",
+            "sin2_theta12": "0.301304226",
+            "pull_s12": "-0.557981",
+            "sin2_theta23": "0.4779413802",
+            "pull_s23_IC19": "0.46714",
+            "J_CP": "-0.03201323748",
+            "delta_CP_deg": "260.34431",
+            "max_abs_pull_3angles": "1.73534"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02108676762",
+            "pull_s13_IC24": "-1.48833",
+            "sin2_theta12": "0.3001300382",
+            "pull_s12": "-0.65583",
+            "sin2_theta23": "0.5558143932",
+            "pull_s23_IC24": "-0.345707",
+            "J_CP": "-0.03182162113",
+            "delta_CP_deg": "259.42654",
+            "max_abs_pull_3angles": "1.48833"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2089947882",
+            "pull_V_us": "-23.5518",
+            "V_cb": "0.03716187973",
+            "pull_V_cb": "-5.90901",
+            "V_ub": "0.003281128513",
+            "pull_V_ub": "-5.00968",
+            "sin2beta": "0.7523059085",
+            "pull_sin2beta": "4.02781",
+            "max_abs_pull_4core": "23.5518"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2189809315",
+            "pull_V_us": "-8.86628",
+            "V_cb": "0.03856204064",
+            "pull_V_cb": "-4.13666",
+            "V_ub": "0.003428370716",
+            "pull_V_ub": "-3.37366",
+            "sin2beta": "0.7273999823",
+            "pull_sin2beta": "1.76363",
+            "max_abs_pull_4core": "8.86628"
+          }
+        },
+        {
+          "arm_id": "D06_isog5_c2half_tau",
+          "description": "Isogeny-preserving (4 tA' tB' = 5) [2]/2 on tau: (tB*[2]/2, tA/([2]/2))",
+          "preserves_5isogeny_4tAtB_eq_5": true,
+          "a_B_prime_short": "0.104857664306",
+          "a_A_prime_short": "0.0304605312054",
+          "ratio_aA_over_aB": "0.2904940846",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02231609022",
+            "pull_s13_IC24": "0.63119",
+            "sin2_theta12": "0.3031262367",
+            "pull_s12": "-0.406147",
+            "sin2_theta23": "0.479671471",
+            "pull_s23_IC19": "0.56891",
+            "J_CP": "-0.03317691017",
+            "delta_CP_deg": "261.61159",
+            "max_abs_pull_3angles": "0.63119"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02235555068",
+            "pull_s13_IC24": "0.699225",
+            "sin2_theta12": "0.3018437286",
+            "pull_s12": "-0.513023",
+            "sin2_theta23": "0.5532833412",
+            "pull_s23_IC24": "-0.514444",
+            "J_CP": "-0.03291897802",
+            "delta_CP_deg": "260.66927",
+            "max_abs_pull_3angles": "0.699225"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2153900582",
+            "pull_V_us": "-14.147",
+            "V_cb": "0.03725101343",
+            "pull_V_cb": "-5.79619",
+            "V_ub": "0.003465464926",
+            "pull_V_ub": "-2.9615",
+            "sin2beta": "0.7639338643",
+            "pull_sin2beta": "5.0849",
+            "max_abs_pull_4core": "14.147"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2257758948",
+            "pull_V_us": "1.12632",
+            "V_cb": "0.03856497762",
+            "pull_V_cb": "-4.13294",
+            "V_ub": "0.003621305274",
+            "pull_V_ub": "-1.22994",
+            "sin2beta": "0.7400830766",
+            "pull_sin2beta": "2.91664",
+            "max_abs_pull_4core": "4.13294"
+          }
+        },
+        {
+          "arm_id": "D07_isog5_J_tau0_tau",
+          "description": "Isogeny-preserving J(tau_0) on tau: (tB/J, tA*J)",
+          "preserves_5isogeny_4tAtB_eq_5": true,
+          "a_B_prime_short": "0.0986689201264",
+          "a_A_prime_short": "0.0331496307549",
+          "ratio_aA_over_aB": "0.3359683142",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02016027672",
+            "pull_s13_IC24": "-3.08573",
+            "sin2_theta12": "0.2986535553",
+            "pull_s12": "-0.77887",
+            "sin2_theta23": "0.4755610683",
+            "pull_s23_IC19": "0.327122",
+            "J_CP": "-0.03120448768",
+            "delta_CP_deg": "258.90973",
+            "max_abs_pull_3angles": "3.08573"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02045810491",
+            "pull_s13_IC24": "-2.57223",
+            "sin2_theta12": "0.2975466108",
+            "pull_s12": "-0.871116",
+            "sin2_theta23": "0.5598675747",
+            "pull_s23_IC24": "-0.075495",
+            "J_CP": "-0.03110349595",
+            "delta_CP_deg": "258.0177",
+            "max_abs_pull_3angles": "2.57223"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2054910107",
+            "pull_V_us": "-28.7044",
+            "V_cb": "0.03816927269",
+            "pull_V_cb": "-4.63383",
+            "V_ub": "0.003256183506",
+            "pull_V_ub": "-5.28685",
+            "sin2beta": "0.7427025143",
+            "pull_sin2beta": "3.15477",
+            "max_abs_pull_4core": "28.7044"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2151731293",
+            "pull_V_us": "-14.466",
+            "V_cb": "0.03969341011",
+            "pull_V_cb": "-2.70454",
+            "V_ub": "0.003401828817",
+            "pull_V_ub": "-3.66857",
+            "sin2beta": "0.7169357091",
+            "pull_sin2beta": "0.812337",
+            "max_abs_pull_4core": "14.466"
+          }
+        },
+        {
+          "arm_id": "D08_isog5_v0_tau",
+          "description": "Isogeny-preserving v_0 on tau: (tB*v_0, tA/v_0)",
+          "preserves_5isogeny_4tAtB_eq_5": true,
+          "a_B_prime_short": "0.09106254038",
+          "a_A_prime_short": "0.036873765477",
+          "ratio_aA_over_aB": "0.4049279245",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.01782185107",
+            "pull_s13_IC24": "-7.1175",
+            "sin2_theta12": "0.2926493897",
+            "pull_s12": "-1.27922",
+            "sin2_theta23": "0.4701477169",
+            "pull_s23_IC19": "0.00868923",
+            "J_CP": "-0.02876053",
+            "delta_CP_deg": "255.00034",
+            "max_abs_pull_3angles": "7.1175"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.01838877954",
+            "pull_s13_IC24": "-6.14004",
+            "sin2_theta12": "0.2917967927",
+            "pull_s12": "-1.35027",
+            "sin2_theta23": "0.5686732654",
+            "pull_s23_IC24": "0.511551",
+            "J_CP": "-0.02883799795",
+            "delta_CP_deg": "254.2102",
+            "max_abs_pull_3angles": "6.14004"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.1941102957",
+            "pull_V_us": "-45.4407",
+            "V_cb": "0.04019041568",
+            "pull_V_cb": "-2.07542",
+            "V_ub": "0.003097348051",
+            "pull_V_ub": "-7.05169",
+            "sin2beta": "0.7177203986",
+            "pull_sin2beta": "0.883673",
+            "max_abs_pull_4core": "45.4407"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2028833527",
+            "pull_V_us": "-32.5392",
+            "V_cb": "0.04198496245",
+            "pull_V_cb": "0.196155",
+            "V_ub": "0.003236630959",
+            "pull_V_ub": "-5.5041",
+            "sin2beta": "0.6910276106",
+            "pull_sin2beta": "-1.54294",
+            "max_abs_pull_4core": "32.5392"
+          }
+        },
+        {
+          "arm_id": "D09_isog5_q0_tau",
+          "description": "Isogeny-preserving q_0 on tau: (tB*q_0, tA/q_0)",
+          "preserves_5isogeny_4tAtB_eq_5": true,
+          "a_B_prime_short": "0.0771768884448",
+          "a_A_prime_short": "0.0451728405895",
+          "ratio_aA_over_aB": "0.5853156495",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.01454737888",
+            "pull_s13_IC24": "-12.7631",
+            "sin2_theta12": "0.27985414",
+            "pull_s12": "-2.34549",
+            "sin2_theta23": "0.4588739758",
+            "pull_s23_IC19": "-0.654472",
+            "J_CP": "-0.02425250749",
+            "delta_CP_deg": "245.80131",
+            "max_abs_pull_3angles": "12.7631"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.01548877177",
+            "pull_s13_IC24": "-11.14",
+            "sin2_theta12": "0.2796065561",
+            "pull_s12": "-2.36612",
+            "sin2_theta23": "0.5873237859",
+            "pull_s23_IC24": "1.75492",
+            "J_CP": "-0.02460576517",
+            "delta_CP_deg": "245.35077",
+            "max_abs_pull_3angles": "11.14"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.1768389683",
+            "pull_V_us": "-70.8398",
+            "V_cb": "0.04648993907",
+            "pull_V_cb": "5.89866",
+            "V_ub": "0.003132774388",
+            "pull_V_ub": "-6.65806",
+            "sin2beta": "0.6953616548",
+            "pull_sin2beta": "-1.14894",
+            "max_abs_pull_4core": "70.8398"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.1838041657",
+            "pull_V_us": "-60.5968",
+            "V_cb": "0.0488189547",
+            "pull_V_cb": "8.84678",
+            "V_ub": "0.003280575454",
+            "pull_V_ub": "-5.01583",
+            "sin2beta": "0.670856573",
+            "pull_sin2beta": "-3.37668",
+            "max_abs_pull_4core": "60.5968"
+          }
+        },
+        {
+          "arm_id": "D10_uniform_c2half_tau",
+          "description": "Uniform [2]/2 on tau: (tB*[2]/2, tA*[2]/2)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.104857664306",
+          "a_A_prime_short": "0.0290991792399",
+          "ratio_aA_over_aB": "0.2775112285",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02223350522",
+            "pull_s13_IC24": "0.488802",
+            "sin2_theta12": "0.3047871079",
+            "pull_s12": "-0.267741",
+            "sin2_theta23": "0.4811071426",
+            "pull_s23_IC19": "0.653361",
+            "J_CP": "-0.03322315344",
+            "delta_CP_deg": "262.22087",
+            "max_abs_pull_3angles": "0.653361"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02215309111",
+            "pull_s13_IC24": "0.350157",
+            "sin2_theta12": "0.3035223199",
+            "pull_s12": "-0.37314",
+            "sin2_theta23": "0.5505088363",
+            "pull_s23_IC24": "-0.699411",
+            "J_CP": "-0.0329024978",
+            "delta_CP_deg": "261.27865",
+            "max_abs_pull_3angles": "0.699411"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2147059675",
+            "pull_V_us": "-15.153",
+            "V_cb": "0.03616461122",
+            "pull_V_cb": "-7.17138",
+            "V_ub": "0.003368599193",
+            "pull_V_ub": "-4.03779",
+            "sin2beta": "0.765989222",
+            "pull_sin2beta": "5.27175",
+            "max_abs_pull_4core": "15.153"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2251302272",
+            "pull_V_us": "0.176805",
+            "V_cb": "0.03739942756",
+            "pull_V_cb": "-5.60832",
+            "V_ub": "0.003520902045",
+            "pull_V_ub": "-2.34553",
+            "sin2beta": "0.7427748418",
+            "pull_sin2beta": "3.16135",
+            "max_abs_pull_4core": "5.60832"
+          }
+        },
+        {
+          "arm_id": "D11_uniform_q0_inv_tau",
+          "description": "Uniform q_0^-1 on tau: (tB/q_0, tA/q_0)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.142462948764",
+          "a_A_prime_short": "0.0451728405895",
+          "ratio_aA_over_aB": "0.3170848349",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.04031407024",
+            "pull_s13_IC24": "31.6622",
+            "sin2_theta12": "0.2949857251",
+            "pull_s12": "-1.08452",
+            "sin2_theta23": "0.473329035",
+            "pull_s23_IC19": "0.195826",
+            "J_CP": "-0.04364923972",
+            "delta_CP_deg": "264.19676",
+            "max_abs_pull_3angles": "31.6622"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.04201267299",
+            "pull_s13_IC24": "34.5908",
+            "sin2_theta12": "0.2917236461",
+            "pull_s12": "-1.35636",
+            "sin2_theta23": "0.5747225585",
+            "pull_s23_IC24": "0.914837",
+            "J_CP": "-0.04379955437",
+            "delta_CP_deg": "263.01784",
+            "max_abs_pull_3angles": "34.5908"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2910657911",
+            "pull_V_us": "97.1409",
+            "V_cb": "0.05955383913",
+            "pull_V_cb": "22.4352",
+            "V_ub": "0.008471488577",
+            "pull_V_ub": "52.661",
+            "sin2beta": "0.8252099296",
+            "pull_sin2beta": "10.6554",
+            "max_abs_pull_4core": "97.1409"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.3045873616",
+            "pull_V_us": "117.026",
+            "V_cb": "0.06129641373",
+            "pull_V_cb": "24.641",
+            "V_ub": "0.008830486494",
+            "pull_V_ub": "56.6498",
+            "sin2beta": "0.803274404",
+            "pull_sin2beta": "8.66131",
+            "max_abs_pull_4core": "117.026"
+          }
+        },
+        {
+          "arm_id": "D12_uniform_v0_inv_tau",
+          "description": "Uniform v_0^-1 on tau: (tB/v_0, tA/v_0)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.123670864204",
+          "a_A_prime_short": "0.036873765477",
+          "ratio_aA_over_aB": "0.2981604901",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.03068951296",
+            "pull_s13_IC24": "15.0681",
+            "sin2_theta12": "0.2995107251",
+            "pull_s12": "-0.70744",
+            "sin2_theta23": "0.4771873869",
+            "pull_s23_IC19": "0.422787",
+            "J_CP": "-0.03856465809",
+            "delta_CP_deg": "263.06089",
+            "max_abs_pull_3angles": "15.0681"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.03126809642",
+            "pull_s13_IC24": "16.0657",
+            "sin2_theta12": "0.2974254687",
+            "pull_s12": "-0.881211",
+            "sin2_theta23": "0.5624676172",
+            "pull_s23_IC24": "0.0978411",
+            "J_CP": "-0.03846822694",
+            "delta_CP_deg": "262.00557",
+            "max_abs_pull_3angles": "16.0657"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2531276231",
+            "pull_V_us": "41.3494",
+            "V_cb": "0.04727421165",
+            "pull_V_cb": "6.89141",
+            "V_ub": "0.005535374237",
+            "pull_V_ub": "20.0375",
+            "sin2beta": "0.7988099152",
+            "pull_sin2beta": "8.25545",
+            "max_abs_pull_4core": "41.3494"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2651589056",
+            "pull_V_us": "59.0425",
+            "V_cb": "0.04876829953",
+            "pull_V_cb": "8.78266",
+            "V_ub": "0.005777803399",
+            "pull_V_ub": "22.7311",
+            "sin2beta": "0.7762225343",
+            "pull_sin2beta": "6.20205",
+            "max_abs_pull_4core": "59.0425"
+          }
+        },
+        {
+          "arm_id": "D13_uniform_J_tau0_tau",
+          "description": "Uniform J(tau_0) on tau: (tB*J, tA*J)",
+          "preserves_5isogeny_4tAtB_eq_5": false,
+          "a_B_prime_short": "0.114826981672",
+          "a_A_prime_short": "0.0331496307549",
+          "ratio_aA_over_aB": "0.2886919979",
+          "PMNS_lower_post_hoc": {
+            "sin2_theta13": "0.02656141118",
+            "pull_s13_IC24": "7.95071",
+            "sin2_theta12": "0.3019145272",
+            "pull_s12": "-0.507123",
+            "sin2_theta23": "0.4790256813",
+            "pull_s23_IC19": "0.530922",
+            "J_CP": "-0.0360838523",
+            "delta_CP_deg": "262.6277",
+            "max_abs_pull_3angles": "7.95071"
+          },
+          "PMNS_upper_v0_post_hoc": {
+            "sin2_theta13": "0.02677860029",
+            "pull_s13_IC24": "8.32517",
+            "sin2_theta12": "0.3002541624",
+            "pull_s12": "-0.645486",
+            "sin2_theta23": "0.5568000665",
+            "pull_s23_IC24": "-0.279996",
+            "J_CP": "-0.03587696704",
+            "delta_CP_deg": "261.62694",
+            "max_abs_pull_3angles": "8.32517"
+          },
+          "CKM_bare_post_hoc": {
+            "V_us": "0.2351103292",
+            "pull_V_us": "14.8534",
+            "V_cb": "0.0418993502",
+            "pull_V_cb": "0.0877851",
+            "V_ub": "0.004427559779",
+            "pull_V_ub": "7.72844",
+            "sin2beta": "0.784310385",
+            "pull_sin2beta": "6.93731",
+            "max_abs_pull_4core": "14.8534"
+          },
+          "CKM_ribbon_v0_post_hoc": {
+            "V_us": "0.2463996755",
+            "pull_V_us": "31.4554",
+            "V_cb": "0.04327246084",
+            "pull_V_cb": "1.8259",
+            "V_ub": "0.004624419314",
+            "pull_V_ub": "9.91577",
+            "sin2beta": "0.7614206073",
+            "pull_sin2beta": "4.85642",
+            "max_abs_pull_4core": "31.4554"
+          }
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 24,
+      "max_rel_diff_flint_vs_mpmath": "3.72150834308e-97",
+      "max_flint_arb_rel_radius": "1.17936859543e-115"
+    },
+    "comparison_boundary_experimental": {
+      "nufit60_NO": {
+        "sin2_theta13_IC24": "0.02195",
+        "sin2_theta13_IC24_unc": "0.00058",
+        "sin2_theta12": "0.308",
+        "sin2_theta12_unc": "0.012",
+        "sin2_theta23_IC24": "0.561",
+        "sin2_theta23_IC24_unc": "0.015",
+        "sin2_theta23_IC19": "0.470",
+        "sin2_theta23_IC19_unc": "0.017",
+        "pdg2024_sin2_theta23": "0.547",
+        "pdg2024_sin2_theta23_unc": "0.021"
+      },
+      "pdg2024_CKM_fit": {
+        "V_ud": "0.97435",
+        "V_ud_unc": "0.00016",
+        "V_us": "0.22501",
+        "V_us_unc": "0.00068",
+        "V_us_direct": "0.22431",
+        "V_us_direct_unc": "0.00085",
+        "V_ub": "0.003732",
+        "V_ub_unc": "0.000090",
+        "V_cb": "0.04183",
+        "V_cb_unc": "0.00079",
+        "V_td": "0.00858",
+        "V_td_unc": "0.00019",
+        "V_ts": "0.04111",
+        "V_ts_unc": "0.00077",
+        "J_CP": "0.0000308",
+        "J_CP_unc": "0.0000015",
+        "sin2beta": "0.708",
+        "sin2beta_unc": "0.011"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

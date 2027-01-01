@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-30T20:30:26.325460+00:00",
-  "commitSha": "8abc50af621009a3e093e6e625e47ad097feca3d",
+  "computedAt": "2026-12-31T23:46:24.005762+00:00",
+  "commitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "assertions": [
     {
       "name": "hecke_relation_holds_on_V_tensor_V",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 6,
   "computation": "gap-a4-T17-schur-weyl-rmatrix-probe",
   "scriptFile": "gap_a4_T17_schur_weyl_rmatrix_probe.py",
-  "scriptHash": "1fb4efd10faf",
-  "scriptCommitSha": "ca73dcc1820c0935a92c642ce2d5aa91fb4aee39",
+  "scriptHash": "ab3cb64fcbb3",
+  "scriptCommitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

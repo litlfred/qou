@@ -101,8 +101,8 @@ theorem bsum_mul_hookProd_le (h0 : 0 < q) (h1 : q < 1) (μ : YoungDiagram) (m : 
           rw [← key]; ring
       _ ≤ q ^ nPart μ * 1 := by
           refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg h0.le _)
-          refine prod_le_one (fun i _ => prod_nonneg fun t _ => ?_) fun i _ =>
-            prod_le_one (fun t _ => ?_) fun t _ => ?_
+          refine prod_le_one₀ (fun i _ => prod_nonneg fun t _ => ?_) fun i _ =>
+            prod_le_one₀ (fun t _ => ?_) fun t _ => ?_
           · exact sub_nonneg.mpr (pow_le_one₀ h0.le h1.le)
           · exact sub_nonneg.mpr (pow_le_one₀ h0.le h1.le)
           · exact sub_le_self _ (pow_nonneg h0.le _)

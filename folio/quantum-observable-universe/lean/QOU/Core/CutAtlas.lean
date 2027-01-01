@@ -68,6 +68,19 @@ theorem Agree.trans {s t u : ℕ → ℚ} (h₁ : Agree s t) (h₂ : Agree t u) 
     _ ≤ |s n - t n| + |t n - u n| := abs_add_le _ _
     _ ≤ ε := by linarith
 
+/-- Scaling preserves agreement. -/
+theorem Agree.const_mul {s t : ℕ → ℚ} (c : ℚ) (h : Agree s t) :
+    Agree (fun n => c * s n) (fun n => c * t n) := by
+  intro ε hε
+  obtain ⟨N, hN⟩ := h (ε / (|c| + 1)) (by positivity)
+  refine ⟨N, fun n hn => ?_⟩
+  have h1 := hN n hn
+  have hc : 0 < |c| + 1 := by positivity
+  rw [← mul_sub, abs_mul]
+  calc |c| * |s n - t n| ≤ (|c| + 1) * (ε / (|c| + 1)) :=
+        mul_le_mul (by linarith) h1 (abs_nonneg _) hc.le
+    _ = ε := mul_div_cancel₀ ε hc.ne'
+
 theorem Agree.add {s t u v : ℕ → ℚ} (h₁ : Agree s t) (h₂ : Agree u v) :
     Agree (fun n => s n + u n) (fun n => t n + v n) := fun ε hε => by
   obtain ⟨N₁, h1⟩ := h₁ (ε / 2) (half_pos hε)

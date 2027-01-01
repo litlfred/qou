@@ -24,12 +24,12 @@ $(1,1,1)$.  Everything here is sorry-free over a generic
 the H₃ characters restrict along the tower inclusion `iotaAlg` to the
 H₂ characters of `HeckeH2Wedderburn`.
 
-**What stays open at this rank** (bean `qou-vndn`): the
-two-dimensional block — the Hoefsmit seminormal representation
+The two-dimensional block, the Hoefsmit seminormal representation
 $H_3(q) \to M_2(R)$ for the partition $(2,1)$ (it needs the
-invertible content denominator $[2]_q = \ell_+ - \ell_-$) — and the
-assembled six-dimensional Wedderburn isomorphism
-$H_3(q) \cong R \times R \times M_2(R)$.
+content denominator $[2]_q = \ell_+ - \ell_-$ to be a unit), is
+`HeckeH3BlockRep`, and the assembled isomorphism
+$H_3(q) \cong R \times R \times M_2(R)$ is `wedderburn₃` of
+`HeckeH3Wedderburn`.
 
 -- Ref: [wenzl1988] https://doi.org/10.1007/BF01404457
 -/

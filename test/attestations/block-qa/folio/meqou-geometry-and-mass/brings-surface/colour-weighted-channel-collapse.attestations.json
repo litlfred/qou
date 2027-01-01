@@ -1,0 +1,63 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/colour-weighted-channel-collapse",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/colour-weighted-channel-collapse"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f55e52da11b8",
+          "ts": "b6f541f406ae",
+          "lean": "0335c4880a66",
+          "lean_statement": "0ada299501b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
+        "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "f55e52da11b8",
+          "ts": "7a14bd0bb746",
+          "lean": "e63ae9c879ce",
+          "lean_statement": "12688b1a6d08"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-brief-i",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:01:46.006Z",
+        "reviewed_sha": "e837206d947abb4b33f92d1277d751e88ab2bd2e",
+        "evidence": "Item 1 = colourWeighted_eq (W_pm,W_0 = signWeight; total = signWeight_sum); item 2 = two_smul_colourWeighted (hyps sigma - sigma^-1 = h*1, 2a = sigma+sigma^-1, sum W = 1; no division); item 3 = colourWeighted_sub_swap (X-dagger = colourWeighted with sigma, sigma^-1 swapped); item 4 = colourWeighted_comm; single-pair remark = colourWeighted_single. Hand-checked algebra of items 2-3. File verifies (EXIT 0); axioms propext, Classical.choice, Quot.sound only.",
+        "notes": "Non-blocking: in the remark, \"(W_+ - W_-)h = 0 ... for h not a zero divisor\" should say h*1 is not a zero divisor in A (or that A is free over R, as H_n is), since the equation lives in A; w = 1/2 also uses the weights summing to 1 and 2 invertible, which the remark assumes but does not restate."
+      },
+      {
+        "field_hash": {
+          "md": "f55e52da11b8",
+          "ts": "96aee85e60ad",
+          "lean": "0335c4880a66",
+          "lean_statement": "0ada299501b4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:colour-weighted-channel-collapse (.md, -proof.md, and QOU/BraidsAndKnots/ColourWeightedChannelCollapse.lean): QOU.BraidsAndKnots.ColourWeightedChannelCollapse.colour_weighted_collapse bundles all 4 numbered clauses over [CommRing R] [Ring A] [Algebra R A] — channel expansion X = W_+ sigma + W_- sigma^-1 + W_0 a, cleared unit-sum reduction 2X = 2 sigma - (2 W_- + W_0) h * 1, bar-skew difference X - X^dag = (W_+ - W_-) h * 1, and commutant closure Commute m X."
+      }
+    ]
+  }
+}

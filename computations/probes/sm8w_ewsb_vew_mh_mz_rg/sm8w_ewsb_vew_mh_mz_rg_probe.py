@@ -12,7 +12,7 @@ numerical evaluation. Companion to:
 Precision & anti-fit discipline:
   - `mpmath` at `workdps = 80` (`OUT_DPS = 50` serialized),
   - `q0Anchor = "proton"` (`qou_substrate.constants.q_at(80)`),
-  - CAL-1 `m_e`, proton validation pin `m_p`, CAL-3 `m_{pi+-}`, Form-B `alpha_q^{-1}(q_0)`,
+  - CAL-1 `m_e`, proton validation pin `m_p`, CAL-3 `m_{pi+-}`, Form-C `alpha_q^{-1}(q_0)`,
     exact Catalan series `mp.catalan = Cl_2(pi/2)`,
   - PDG-2024 empirical values (`G_F`, `v_EW`, `M_W`, `M_Z`, `m_H`, `sin^2 theta_W(M_Z)`,
     `alpha_s(M_Z)`) used strictly as external comparison targets, NEVER to fit any QOU
@@ -21,6 +21,9 @@ Precision & anti-fit discipline:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import sys
 from pathlib import Path
@@ -49,11 +52,11 @@ PDG_GF_GEV_INV2 = mp.mpf("1.1663787e-5")
 PDG_GF_SIG_GEV_INV2 = mp.mpf("0.0000006e-5")
 PDG_MW_GEV = mp.mpf("80.3692")
 PDG_MW_SIG_GEV = mp.mpf("0.0133")
-PDG_MZ_GEV = mp.mpf("91.1876")
-PDG_MZ_SIG_GEV = mp.mpf("0.0021")
+PDG_MZ_GEV = mp.mpf(_NI.str("M_Z_GEV_PDG2024"))
+PDG_MZ_SIG_GEV = mp.mpf(_NI.uncertainty("M_Z_GEV_PDG2024"))
 PDG_MH_GEV = mp.mpf("125.20")
 PDG_MH_SIG_GEV = mp.mpf("0.11")
-PDG_SIN2_THETAW_MSBAR = mp.mpf("0.23122")
+PDG_SIN2_THETAW_MSBAR = mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))
 PDG_SIN2_THETAW_SIG = mp.mpf("0.00004")
 PDG_ALPHA_EM_INV_MZ_MSBAR = mp.mpf("127.951")
 PDG_ALPHA_EM_INV_MZ_SIG = mp.mpf("0.009")
@@ -90,33 +93,19 @@ def trace_poly_p(m: int, h: mp.mpf) -> mp.mpf:
     return acc
 
 
-def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_EM^{-1}(q)` at 85 dps."""
-    with mp.workdps(85):
-        q = mp.mpf(q_val)
-        one = mp.mpf(1)
-        h = q - one / q
-        h2 = h * h
-        two_q = q + one / q
-        q9 = (q ** 9 - q ** (-9)) / h
-        q10 = (q ** 10 - q ** (-10)) / h
-        t_term = q * q9 * q10 + mp.mpf(2) / (mp.mpf(3) * mp.pi)
-        h_term = two_q / (mp.mpf(8) * mp.pi)
-        a = (-t_term + mp.sqrt(t_term * t_term + mp.mpf(4) * h_term)) / (
-            mp.mpf(2) * h_term
-        )
-        for _ in range(40):
-            fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
-            dfa = (
-                -mp.mpf(3) * h_term * h2 * (a ** 2)
-                + mp.mpf(2) * h_term * a
-                + t_term
-            )
-            da = fa / dfa
-            a -= da
-            if abs(da) < mp.mpf(10) ** (-80):
-                break
-        return one / a
+def solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 85 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 85)):
+        return alpha_inv_form_c(q_val)
 
 
 def solve_ew_vev_cubic(q_val: mp.mpf) -> tuple[mp.mpf, mp.mpf, mp.mpf, mp.mpf]:
@@ -334,7 +323,7 @@ def main() -> int:
         mp_gev = mp_mev / mp.mpf(1000)
         mpi_gev = M_PI_CHARGED_MEV / mp.mpf(1000)
 
-        alpha_q_inv_0 = solve_form_b_alpha_inv(q0)
+        alpha_q_inv_0 = solve_form_c_alpha_inv(q0)
         alpha_q_0 = one / alpha_q_inv_0
 
         # Derived PDG comparison quantities
@@ -441,7 +430,7 @@ def main() -> int:
         r_zw_pdg = PDG_MZ_GEV / PDG_MW_GEV
         r_zw_err_ppm = (r_zw_dressed - r_zw_pdg) / r_zw_pdg * (mp.mpf(10) ** 6)
 
-        # Perturbative zero-input QOU Form-B `alpha_EM(M_Z)` running from `m_e` to `M_Z`
+        # Perturbative zero-input QOU Form-C `alpha_EM(M_Z)` running from `m_e` to `M_Z`
         # Using CAL-1 `m_e`, CAL-2 proxy `m_mu = m_e * Vol(4_1)/hbar_q^2`, and proton/pion hadronic threshold `m_p`:
         vol_4_1 = two * mp.clsin(2, mp.pi / mp.mpf(3))
         mmu_cal2_gev = me_gev * vol_4_1 / (hbar_q0 ** 2)
@@ -605,7 +594,7 @@ def main() -> int:
                 }
             rg_threshold_results[th_name] = entry
 
-        # Inverse diagnostic: exact `L*` required for `sin^2 theta_W(M_Z) = 0.23122` at 1-loop & 2-loop,
+        # Inverse diagnostic: exact `L*` required for `sin^2 theta_W(M_Z) = 0.23129` at 1-loop & 2-loop,
         # and minimal-SM coupling triangle mismatch at PDG `(alpha_EM, sin^2 theta_W, alpha_s)`:
         l_star_1loop_pdg = (
             (three_eighths - PDG_SIN2_THETAW_MSBAR)
@@ -711,8 +700,8 @@ def main() -> int:
                 f"PDG-aEM 2L sin^2={p_res['sin2_thetaW_2loop_gauge'][:10]} ({p_res['sin2_thetaW_2loop_gauge_err_pct'][:7]}%), a_s={p_res['alpha_s_2loop_gauge_unified'][:9]} | "
                 f"QOU-aEM 2L sin^2={q_res['sin2_thetaW_2loop_gauge'][:10]}"
             )
-        print(f"  1-loop target L*(sin^2=0.23122)      = {fmt(l_star_1loop_pdg, dps=12)} (k_eff = {fmt(k_eff_1loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_1l, dps=10)})")
-        print(f"  2-loop target L*(sin^2=0.23122)      = {fmt(l_star_2loop_pdg, dps=12)} (k_eff = {fmt(k_eff_2loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_2l, dps=10)})")
+        print(f"  1-loop target L*(sin^2=0.23129)      = {fmt(l_star_1loop_pdg, dps=12)} (k_eff = {fmt(k_eff_1loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_1l, dps=10)})")
+        print(f"  2-loop target L*(sin^2=0.23129)      = {fmt(l_star_2loop_pdg, dps=12)} (k_eff = {fmt(k_eff_2loop_pdg, dps=10)}, unified a_s = {fmt(alpha_s_at_lstar_2l, dps=10)})")
         print(f"  Minimal-SM triangle inv at PDG M_Z   = {fmt(sm_triangle_pdg_mz, dps=12)} (!= 0)")
         print()
         print("  -- Part B.3: Zero-Parameter IR QCD Lambda -> alpha_s(M_Z) --")
@@ -741,7 +730,7 @@ def main() -> int:
         wb.add_parameter("q0_pin", "proton (qou_substrate.constants.q_at)")
         wb.add_parameter("work_dps", WORK_DPS)
         wb.add_parameter("output_dps", OUT_DPS)
-        wb.add_parameter("alpha_EM_inv_FormB_q0", fmt(alpha_q_inv_0, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC_q0", fmt(alpha_q_inv_0, dps=OUT_DPS))
         wb.add_parameter("alpha_EM_inv_MZ_QOU_pert", fmt(alpha_q_inv_mz_pert, dps=OUT_DPS))
         wb.add_parameter("catalan_G_Cl2_pi_div_2", fmt(g_cat, dps=OUT_DPS))
         wb.add_parameter("catalan_retired_literal_abs_diff", fmt(g_cat_retired_diff, dps=20))
@@ -860,7 +849,7 @@ def main() -> int:
             "slot of EwVevGaps escapes su2_coupling_not_selfConsistent (< 1/30) and lands at +81.13 ppb "
             "(+0.32 sigma) vs PDG v_EW (still conditional on T_EW's 3 open slots). (2) Low Sweedler "
             "threshold mu_UV/M_Z = (q0^2 - 1)^(-4) (L = 5.843) only runs sin^2 theta_W from 0.375 to "
-            "0.3420 (2-loop, +47.9% above 0.23122), whereas matching sin^2 theta_W(M_Z) = 0.23122 "
+            "0.3420 (2-loop, +47.9% above 0.23129), whereas matching sin^2 theta_W(M_Z) = 0.23129 "
             "requires L* = 25.45 (1-loop, k_eff = 17.42) / ~25.33 (2-loop, straddled by k = 17 and "
             "k = 18), where single-step minimal-SM unification undershoots alpha_s(M_Z) (~0.071-0.074 "
             "vs 0.1180) because smTriangleInv = -1217.03 != 0; thresholds L >= 35 (k = 24, 12*pi) hit "

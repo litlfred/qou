@@ -87,6 +87,13 @@ C-frame and canonical D-frame per owner ruling Q-WXHI-2 = 1 / bean qou-pmkh):
 EXPLORATORY -- audit + witness only; no production wiring, no fit, no AME inversion.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import os
 import sys
@@ -666,14 +673,14 @@ def main() -> int:
     wb.add_assertion("z_D_odd_equals_half_h", computed=str(bool(z_D_odd_equals_half_h)), expected="True")
     wb.add_assertion("writhe_det_matches_closed_form", computed=str(bool(preflight)), expected="True")
     wb.add_assertion("A4_writhe_det_even_in_m", computed=str(bool(a4_writhe_even)), expected="True")
-    wb.add_assertion("rho_strong_3_is_3p81", computed=rho_strong_3, expected=mp.mpf("3.8128"), tolerance=1e-3)
-    wb.add_assertion("rho_strong_4_is_13p03", computed=rho_strong_4, expected=mp.mpf("13.032"), tolerance=2e-2)
+    wb.add_assertion("rho_strong_3_is_3p81", computed=rho_strong_3, expected=mp.mpf("3.8128"), tolerance="1e-3")
+    wb.add_assertion("rho_strong_4_is_13p03", computed=rho_strong_4, expected=mp.mpf("13.032"), tolerance="2e-2")
     # The coherence gate FAILS: forcing WRITHE rho4=13.03 leaves rho3 >5% off target.
     _r3f = mp.mpf(steelman.get("writhe_fix_rho4", {}).get("rho3_forced", "0"))
     wb.add_assertion(
         "writhe_forced_rho3_misses_target_gt5pct",
         computed=str(bool(abs(_r3f / T3 - 1) > mp.mpf("0.05"))), expected="True")
-    wb.add_assertion("iso_raw_rho4_cannot_reach_13", computed=str(float(iso_rho4_at_0) < 13.0), expected="True")
+    wb.add_assertion("iso_raw_rho4_cannot_reach_13", computed=str(mp.mpf(iso_rho4_at_0) < mp.mpf(13)), expected="True")
     wb.add_assertion(
         "d_frame_routes_land_both_targets",
         computed=d_frame_lands_both_count, expected=0, tolerance=0, unit="D-frame routes",

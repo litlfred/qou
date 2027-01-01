@@ -510,6 +510,20 @@
         "severity": "major",
         "evidence": "Textbook setup-then-reframe: sentence 1 establishes the Jones blindness, sentence 2 pivots on it - 'That blindness is what makes the pair a sharp falsifiability test...' - with the second clause carrying the whole claim.",
         "notes": "fix applied: 'That blindness is what makes the pair a sharp falsifiability test for the substrate construction' -> 'The pair is therefore a sharp falsifiability test for the substrate construction'"
+      },
+      {
+        "field_hash": {
+          "md": "232cc062ce0f",
+          "ts": "aa7f49f712f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'That blindness is what makes...' was rewritten in .md:1 to 'The pair is therefore a sharp falsifiability test...'."
       }
     ],
     "trap-em-dash": [
@@ -529,6 +543,20 @@
         "severity": "minor",
         "evidence": "'track more refined data than the closure trace alone - they either separate the mutants or they do not.' The dash appends the operative disjunction as an afterthought.",
         "notes": "fix applied jointly with the pivot fix: the dash became a colon."
+      },
+      {
+        "field_hash": {
+          "md": "232cc062ce0f",
+          "ts": "aa7f49f712f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the em-dash was replaced by a colon in .md:1 (0 em-dashes remain)."
       }
     ],
     "trap-triples": [

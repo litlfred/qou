@@ -14,7 +14,7 @@ import MathlibExt.QuantumCasimir.FiniteType
 
 *Proof of the second coproduct rule.* Exchange of `E` and `F` and of the factors turns it into the first one. ∎
 
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §4.2, §32.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §4.2, §32.1
 -/
 
 open TensorProduct

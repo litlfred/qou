@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-1309.4434v1/blocks/table-002",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "kind": "table",
+  "label": "Table 2",
+  "title": "FIG.2: (Coloron-line)BoundsonǫS at90%CLfromthemeasure- P",
+  "file": "../tables/table-2.csv",
+  "headers": [
+    "",
+    "PNDME’11 LHPC’12 PNDME’13 This work"
+  ],
+  "pageStart": 5,
+  "pageEnd": 5,
+  "derivedFrom": "library/arxiv-1309.4434v1/sections/page-005",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-1309.4434v1",
+  "provenance": "ingested"
+}

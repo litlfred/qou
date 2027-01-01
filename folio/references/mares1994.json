@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mares1994",
+  "type": "article-journal",
+  "title": "Relativistic description of Λ, Σ, and Ξ hypernuclei",
+  "author": [
+    {
+      "family": "Mareš",
+      "given": "J."
+    },
+    {
+      "family": "Jennings",
+      "given": "B. K."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1994,
+        5,
+        1
+      ]
+    ]
+  },
+  "volume": "49",
+  "page": "2472-2478",
+  "issue": "5",
+  "DOI": "10.1103/PhysRevC.49.2472",
+  "URL": "https://doi.org/10.1103/PhysRevC.49.2472",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1 May 1994, DOI)."
+}

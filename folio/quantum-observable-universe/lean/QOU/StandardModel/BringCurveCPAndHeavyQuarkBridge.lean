@@ -94,7 +94,7 @@ algebraic formalization completing the flavour-physics quartet atop `YukawaGener
 -- Ref: [gray1990] N. Gray, D. J. Broadhurst, W. Grafe, K. Schilcher, Z. Phys. C 48 (1990) 673
 -- Ref: [chetyrkin1998] K. G. Chetyrkin, B. A. Kniehl, M. Steinhauser, Nucl. Phys. B 510 (1998) 61
 -- Ref: [melnikov2000] K. Melnikov, T. van Ritbergen, Phys. Lett. B 482 (2000) 99
--- Ref: [georgi1979] H. Georgi, C. Jarlskog, Phys. Lett. B 86 (1979) 297
+-- Ref: [georgi-jarlskog1979] H. Georgi, C. Jarlskog, Phys. Lett. B 86 (1979) 297
 -/
 
 namespace QOU.StandardModel.BringCurveCPAndHeavyQuarkBridge

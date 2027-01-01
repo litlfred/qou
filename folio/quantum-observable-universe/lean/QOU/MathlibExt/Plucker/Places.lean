@@ -179,7 +179,7 @@ theorem boundedBelow_ord {A : Type*} [CommRing A] [Algebra A R] [Algebra A F]
       have := Finset.single_le_sum (f := fun b => |ord F v (D (algebraMap R F b))|)
         (fun b _ => abs_nonneg _) hb
       have := neg_abs_le (ord F v (D (algebraMap R F b)))
-      simp only at *
+      (try simp only at *)
       omega
     | zero => left; rw [map_zero, map_zero]
     | add x y _ _ hx hy => rw [map_add, map_add]; exact hx.add hy
@@ -243,7 +243,7 @@ variable (k F) in
 /-- **`d/dx` extends to `F`.** -/
 theorem exists_dx : ∃ D : Derivation k F F, IsDx D := by
   obtain ⟨D, hD⟩ := exists_derivation_extend (k := k) (F := F) (RatFunc.derivation k)
-  exact ⟨D, fun f => hD f⟩
+  exact ⟨D, fun f => (hD f).trans (by rw [RatFunc.derivation_apply])⟩
 
 variable {D : Derivation k F F} (hD : IsDx D)
 include hD

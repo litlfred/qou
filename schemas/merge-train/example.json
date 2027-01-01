@@ -1,0 +1,11 @@
+{
+  "$schema": "qou-merge-train/v1",
+  "note": "Platform chain first, then the qou repin.",
+  "entries": [
+    {"repo": "litlfred/cat-harness-tools", "pr": 2752},
+    {"repo": "litlfred/folio-assistant-sci", "pr": 375, "dependsOn": ["litlfred/cat-harness-tools#2752"]},
+    {"repo": "litlfred/cat-harness-tools", "pr": 2750, "dependsOn": ["litlfred/folio-assistant-sci#375"]},
+    {"repo": "litlfred/qou", "pr": 20831, "blockers": [{"kind": "owner-tap", "note": "needs-owner-merge"}]},
+    {"repo": "litlfred/qou", "pr": 20879, "blockers": [{"kind": "red-gate", "note": "KG check red on main too"}]}
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route17_symmetric_transport_probe.py",
   "probe": "qbeta_5two_route17_symmetric_transport",
   "bean": "qou-trns",
   "parent_bean": "qou-0yqu",

@@ -59,7 +59,7 @@ theorem closure_eq_wtrace_two (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.No
     (m : ℕ) (x : Hecke K q q⁻¹ m) :
     (q + q⁻¹)⁻¹ ^ (m + 1) *
         unitScalar K ((leftTrace (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0)).fullTr (m + 1)
-          ((crossing (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0)).revAction m x)) =
+          ((crossing (n := 2) q q⁻¹ (mul_inv_cancel₀ hq0)).revAction m x).asHom) =
       _root_.QOU.SchurWeyl.SeminormalRep.wtrace q hq0 hq2 m x := by
   have hd0 : q + q⁻¹ ≠ 0 := by
     intro h0

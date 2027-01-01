@@ -49,7 +49,7 @@ electroweak / unification F-table frontiers (`F1`, `F4`, `F2`, `F6`):
 4. **§4. Concrete `ℤ` Non-Vacuity Witnesses & Unified Capstone Package.**
 
 -- Ref: [sikivie1980] P. Sikivie et al., Nucl. Phys. B 173 (1980) 189 (custodial SU(2)_L x SU(2)_R).
--- Ref: [buttazzo2013] D. Buttazzo et al., JHEP 12 (2013) 089 (Higgs vacuum stability boundary).
+-- Ref: [buttazzo-etal2013] D. Buttazzo et al., JHEP 12 (2013) 089 (Higgs vacuum stability boundary).
 -- Ref: [e871-1998] D. Ambrose et al. (BNL E871), Phys. Rev. Lett. 81 (1998) 5734 (K_L -> mu e).
 -- Ref: [pati-salam1974] J. C. Pati & A. Salam, Phys. Rev. D 10 (1974) 275 (SU(4)_C x SU(2)_L x SU(2)_R).
 -/

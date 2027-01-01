@@ -285,7 +285,7 @@ theorem hurwitz_prime {σ : E ≃ₐ[k] E} {p : ℕ} [hp : Fact p.Prime] (hσ : 
   have hF : ∀ i ∈ Finset.Ico 1 p, (fixCount (σ ^ i) : ℤ) = fixCount σ := fun i hi => by
     rw [Finset.mem_Ico] at hi
     have hc : Nat.Coprime i p := (Nat.coprime_of_lt_prime (by omega) hi.2 hp.out).symm
-    obtain ⟨b, hb⟩ := Nat.exists_mul_emod_eq_one_of_coprime hc hp.out.one_lt
+    obtain ⟨b, -, hb⟩ := Nat.exists_mul_mod_eq_one_of_coprime hc hp.out.one_lt
     have := fixCount_pow_eq hσ (i := i) (j := 1) b i
       (by rw [hb, Nat.mod_eq_of_lt hp.out.one_lt]) (by rw [one_mul])
     rw [this, pow_one]

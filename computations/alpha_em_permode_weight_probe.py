@@ -90,7 +90,7 @@ def main() -> int:
         rows[L] = fmt(d)          # 50-dps string, not a float64 truncation
         print(f"    L={L:>12}: det' = {mp.nstr(d,10):>14}  L² = {mp.nstr(mp.mpf(L)**2,10):>14}  "
               f"ζ_{{S¹}}(0) = {mp.nstr(z0,4)}")
-    print(f"    ⇒ det' = L² to {float(worst):.1e}; the 2π cancels — no bare 1/π "
+    print(f"    ⇒ det' = L² to {mp.nstr(worst, 2)}; the 2π cancels — no bare 1/π "
           f"(fitting-trap route RULED OUT)")
     # The four assertions below carried `computed=float(...)` under tolerances
     # of 1e-20/1e-25. float64 resolves ~2.2e-16, so the cast discarded the
@@ -102,12 +102,12 @@ def main() -> int:
     # says. Detector: computations/audits/tolerance_below_arithmetic_floor_audit.py
     # (bean qou-58zw; 61 such assertions across 38 files).
     wb.add_assertion("flat_permode_det_is_L_squared_no_pi", computed=worst,
-                     expected=mp.mpf(0), tolerance=1e-20,
+                     expected=mp.mpf(0), tolerance="1e-20",
                      source="det'(−∂²)_{S¹}(L)=L² exactly (ζ'(0)=−2lnL; the 2π "
                             "cancels) — scale-dependent, no bare 1/π: the naive "
                             "per-mode-weight route is the μ-absorbable fitting trap")
     wb.add_assertion("flat_permode_zeta0_is_minus_one", computed=z0_worst,
-                     expected=mp.mpf(0), tolerance=1e-25,
+                     expected=mp.mpf(0), tolerance="1e-25",
                      source="ζ_{S¹}(0)=2ζ_R(0)=−1 (consistency with the b₁-count lead)")
 
     # ---- 2. template π is Gauss–Bonnet 2πχ (topological) ----
@@ -116,9 +116,9 @@ def main() -> int:
     print(f"    Area = −2πχ = 4π(g−1) = {mp.nstr(area,8)} = 12π  ({-2*CHI==12})")
     id1 = abs(mp.mpf(2) / (3 * mp.pi) - B1 / area)
     print(f"    2/(3π) = 8/(12π) = b₁/Area : {mp.nstr(mp.mpf(2)/(3*mp.pi),8)} "
-          f"= {mp.nstr(B1/area,8)}  (Δ={float(id1):.1e})")
+          f"= {mp.nstr(B1/area,8)}  (Δ={mp.nstr(id1, 2)})")
     wb.add_assertion("template_pi_is_gauss_bonnet_2pichi",
-                     computed=id1, expected=mp.mpf(0), tolerance=1e-25,
+                     computed=id1, expected=mp.mpf(0), tolerance="1e-25",
                      source="2/(3π)=8/(12π)=b₁/Area with Area=−2πχ=12π (g=4): the "
                             "template's π is the Euler-characteristic 2π")
 
@@ -127,11 +127,11 @@ def main() -> int:
     id2 = max(abs(lm - 1 / (mp.pi * B1)), abs(lm - 1 / (2 * mp.pi * G)))
     print(f"\n[3] loop measure 1/(8π) = 1/(π·b₁) = 1/(2π·g):")
     print(f"    {mp.nstr(lm,8)} = {mp.nstr(1/(mp.pi*B1),8)} = {mp.nstr(1/(2*mp.pi*G),8)}  "
-          f"(Δ={float(id2):.1e})")
+          f"(Δ={mp.nstr(id2, 2)})")
     print(f"    ⇒ its π needs a 2π·g (GENUS) source, DISTINCT from the template's "
           f"2π·χ = 4π(g−1) (Euler-char).")
     wb.add_assertion("loop_measure_is_one_over_2pi_g",
-                     computed=id2, expected=mp.mpf(0), tolerance=1e-25,
+                     computed=id2, expected=mp.mpf(0), tolerance="1e-25",
                      source="1/(8π)=1/(π·b₁)=1/(2π·g) at g=4 — a genus (2πg) source, "
                             "not the template's Euler-char (2πχ) area")
 

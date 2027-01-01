@@ -10,11 +10,20 @@ import json
 import sys
 from fractions import Fraction as F
 from math import comb, factorial
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+if str(_HERE.parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+if str(_HERE.parent / "helium_hylleraas") not in sys.path:
+    sys.path.insert(0, str(_HERE.parent / "helium_hylleraas"))
 
 import mpmath as mp
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
-mp.mp.dps = 50
+set_compute_dps(50)
 
 
 class Num:
@@ -427,7 +436,7 @@ def selftest():
 if __name__ == "__main__":
     if sys.argv[1:] == ["selftest"]:
         sys.exit(0 if selftest() else 1)
-    wit = json.load(open("../helium_hylleraas/helium-hylleraas.witness.json"))
+    wit = json.loads((_HERE.parent / "helium_hylleraas" / "helium-hylleraas.witness.json").read_text(encoding="utf-8"))
     res = []
     for rec in wit["results"]:
         if rec["omega"] not in (4, 6, 8):
@@ -435,8 +444,9 @@ if __name__ == "__main__":
         r = run(rec["omega"], F(rec["zeta"]))
         row = {"omega": rec["omega"], "zeta": rec["zeta"]}
         row.update({k: mp.nstr(v, 25) for k, v in r.items()})
-        print(json.dumps(row), flush=True)
+        print(json.dumps(row, default=_mpf_strict_json_default), flush=True)
         res.append(row)
-    json.dump(q0_stamped({"probe": "helium_breit_pauli", "preregistration": "PREREGISTRATION.md",
-               "units": "Hartree atomic units, infinite nuclear mass", "dps": 50,
-               "results": res}, "independent", "atomic problem at classical coupling; the producer never reads q0"), open("helium-breit-pauli.witness.json", "w"), indent=1)
+    with (_HERE / "helium-breit-pauli.witness.json").open("w", encoding="utf-8") as _wf:
+        json.dump(q0_stamped({"scriptFile": Path(__file__).name, "probe": "helium_breit_pauli", "preregistration": "PREREGISTRATION.md",
+                   "units": "Hartree atomic units, infinite nuclear mass", "dps": 50,
+                   "results": res}, "independent", "atomic problem at classical coupling; the producer never reads q0"), _wf, indent=1, default=_mpf_strict_json_default)

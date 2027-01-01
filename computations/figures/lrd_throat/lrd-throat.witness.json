@@ -1,4 +1,5 @@
 {
+ "scriptFile": "lrd_throat.py",
  "$schema": "qou-figure-witness/v1",
  "q0Anchor": "independent",
  "q0AnchorReason": "conjecture u-ranges only, no value of q0",

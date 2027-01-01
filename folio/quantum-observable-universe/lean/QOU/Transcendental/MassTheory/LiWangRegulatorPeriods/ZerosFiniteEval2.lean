@@ -34,7 +34,7 @@ theorem zeros_finite_eval2 {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M]
     change MeromorphicAt (fun w : ℂ => MvPolynomial.eval ![inChart y lT w, inChart y mT w] r) (chartPoint y)
     induction r using MvPolynomial.induction_on with
     | C a => simpa using MeromorphicAt.const a (chartPoint y)
-    | add p q hp hq => simpa using hp.add hq
+    | add p q hp hq => simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using hp.add hq
     | mul_X p i hp =>
       simp only [map_mul, MvPolynomial.eval_X]
       refine hp.mul ?_

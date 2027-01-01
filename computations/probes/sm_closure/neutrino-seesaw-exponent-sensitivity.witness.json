@@ -4,7 +4,7 @@
  "scriptFile": "computations/probes/sm_closure/neutrino_seesaw_exponent_sensitivity_probe.py",
  "scriptHash": "54df3f40adb6",
  "inputs": {
-  "seesaw-pmns-weinberg-lock.witness.json": "9b2df735166c"
+  "seesaw-pmns-weinberg-lock.witness.json": "4dcb9535dc07"
  },
  "h0": "0.209060298796",
  "adjacent_even_k_factor": "18.570674",
@@ -110,5 +110,8 @@
  ],
  "note": "comparison columns only; scope-(a); nothing wired",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-27T14:12:11.669132+00:00",
+ "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
 }

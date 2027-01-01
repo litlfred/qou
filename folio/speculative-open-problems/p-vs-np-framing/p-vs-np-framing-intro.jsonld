@@ -16,15 +16,16 @@
     "papers/speculative-open-problems/blocks/rem-graded-godel-consistency-reflection",
     "papers/speculative-open-problems/blocks/rem-lacunary-qseries-logical-bridge",
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
-    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
-    "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
-    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical",
-    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness"
+    "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
+    "papers/meqou-standard-model/blocks/prop-bounded-width-trace-cost",
+    "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
+    "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical",
+    "papers/meqou-standard-model/blocks/thm-geometry-of-incompleteness"
   ],
   "cites": [
     "references/cook1971",
     "references/jaeger1990",
+    "references/vertigan2005",
     "references/bakergillsolovay1975",
     "references/razborovrudich1997",
     "references/aaronsonwigderson2009",

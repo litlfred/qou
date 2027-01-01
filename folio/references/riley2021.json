@@ -1,0 +1,37 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "riley2021",
+  "title": "A NICER view of the massive pulsar PSR J0740+6620 informed by radio timing and XMM-Newton spectroscopy",
+  "author": [
+    {
+      "family": "Riley",
+      "given": "Thomas E."
+    },
+    {
+      "family": "Watts",
+      "given": "Anna L."
+    },
+    {
+      "family": "Ray",
+      "given": "Paul S."
+    },
+    {
+      "literal": "et al."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "918",
+  "issue": "2",
+  "page": "L27",
+  "DOI": "10.3847/2041-8213/ac0a81",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.3847/2041-8213/ac0a81",
+  "container-title": "The Astrophysical Journal Letters",
+  "note": "verified 2026-12-27 on the arXiv API record 2105.06980 (title, authors, journal_ref volume 918 number 2, DOI). The article number L27 is from the Lean site."
+}

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-q-harmonic-physical",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-harmonic-physical",
+  "kind": "remark",
+  "title": "Physical interpretation of q-harmonicity",
+  "uses": [
+    "papers/meqou-foundations/blocks/rem-reeb-physical",
+    "papers/meqou-foundations/blocks/def-q-harmonic-form"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-harmonic-form",
+  "tags": [
+    "q-deformation",
+    "harmonic-forms"
+  ],
+  "text": "q-harmonic-physical.md",
+  "provenance": "authored"
+}

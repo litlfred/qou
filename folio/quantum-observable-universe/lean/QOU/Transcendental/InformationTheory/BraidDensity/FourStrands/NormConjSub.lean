@@ -23,7 +23,7 @@ theorem norm_conj_sub {n : ℕ} (h y : unitary (Lev B.toData n)) (μ : ℂ) :
     ‖((h * y * h⁻¹ : unitary (Lev B.toData n)) : Lev B.toData n) - μ • 1‖ =
       ‖(y : Lev B.toData n) - μ • 1‖ := by
   have h1 : (h : Lev B.toData n) * ((h⁻¹ : unitary (Lev B.toData n)) : Lev B.toData n) = 1 :=
-    unitary.mul_star_self_of_mem h.2
+    Unitary.mul_star_self_of_mem h.2
   have e : ((h * y * h⁻¹ : unitary (Lev B.toData n)) : Lev B.toData n) - μ • 1 =
       h * ((y : Lev B.toData n) - μ • 1) * ((h⁻¹ : unitary (Lev B.toData n)) : Lev B.toData n) := by
     rw [mul_sub, sub_mul, mul_smul_comm, mul_one, smul_mul_assoc, h1]; rfl

@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-high-energy-impact-folding-rebound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:high-energy-impact-folding-rebound",
+  "kind": "proposition",
+  "title": "Network-pleating stiffening and two-stage fold-then-rebound",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-electrical-network",
+    "papers/meqou-geometry-and-mass/blocks/prop-qtetrahedron-hinge-fold-stokes"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-high-energy-impact-folding-rebound"
+  ],
+  "cites": [
+    "references/kennelly1899",
+    "references/curtis-ingerman-morrow1998",
+    "references/lam-pylyavskyy2015"
+  ],
+  "tags": [
+    "electrical-network",
+    "topological-folding",
+    "non-abelian-stokes",
+    "q-tetrahedron",
+    "rebound-force",
+    "restitution-staircase",
+    "collision"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.high_energy_impact_folding_rebound",
+  "text": "high-energy-impact-folding-rebound.md",
+  "leanSource": "high-energy-impact-folding-rebound.lean",
+  "provenance": "authored"
+}

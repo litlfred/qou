@@ -1,0 +1,136 @@
+**Archimedean specialisation.** A first pass at a surreal lift of QOU would catalogue the
+general-purpose obstructions — Lebesgue measure, Hilbert-space
+completion, hyperbolic geometry — that surreal numbers
+lack \cite{alling1987}. An examination of the QOU
+content, however, finds that most of these obstructions are
+*not triggered* by the main paper. The list below separates the
+obstructions that genuinely bite from those that are only apparent.
+
+**0. A survey of obstructions, not an axiomatisation**
+
+The shortcut of axiomatising a single integration operator on $\mathbf{No}$ is not available from the literature. Costin, Ehrlich, and Friedman \cite{costin-ehrlich-friedman2015} prove a two-sided result on integration over the surreals:
+
+- **Positive direction.** A robust algebraic integral exists for
+  the class of semi-algebraic, analytic, and
+  [Écalle–Borel transserial functions](#def:ecalle-borel-resummation),
+  obtained by routing through Hardy-
+  field germs and the surreal–transseries correspondence
+  \cite{berarducci-mantova2018}. On this class the integral satisfies
+  the standard properties (linearity, FTC, translation
+  invariance).
+- **Negative direction.** Set-theoretic obstructions rule out
+  naturally extending many larger families of functions to
+  $\mathbf{No}$, so no integral on the full ring $C(\mathbf{No})$
+  of continuous surreal-valued functions is available. The order
+  topology on $\mathbf{No}$ is totally disconnected, and
+  $C(\mathbf{No})$ contains functions whose "support" violates
+  well-ordering.
+
+No measure on all of $C(\mathbf{No})$ is postulated; none is known to exist. Manufacturing one via a categorical proxy (e.g. asserting the Frobenius pairing $\int_A : A \otimes A \to \emptystrand$ at $A = C(\mathbf{No})$) smuggles the obstruction into the axiom. Instead, each genuine use of an analytic structure in this paper is examined to determine whether the use lifts to $\mathbf{No}$ on the CEF-positive side (algebraic / transserial) or requires a custom workaround. The examination follows.
+
+**1. Lebesgue measure: one genuine use, no others**
+
+Lebesgue, Haar, and Hausdorff measures are evaluated throughout this paper. Almost all instances are *categorical* or *algebraic* upon inspection:
+
+See [Table 1](#tbl:analytic-obstructions-table1-data).
+
+**Net effect.** The Möbius energy proof is the only block whose
+argument genuinely depends on Lebesgue measure, and it is used
+as a motivational cross-check rather than as a step of any argument
+in the mass formula. The mass formula itself — Hoefsmit $\to$
+Markov trace $\to$ Jones $\to$ aether value $\to$ categorical mass —
+never integrates.
+
+**2. Hilbert-space completion: stylistic, not essential**
+
+Only one place in this paper writes down a Hilbert-
+space completion: [Proof of Completeness of the knot-type eigenbasis](#meqou-foundations:prf:knot-eigenbasis-complete) (part 3 of
+the proof). The passage reads:
+
+> The direct limit $\varinjlim V^{\otimes n}$ is a pre-Hilbert
+> space whose completion $\mathcal{H}_{\mathrm{phys}}$ is
+> separable (each $V^{\otimes n}$ is finite-dimensional). The
+> union of the finite-dimensional subspaces $V^{\otimes n}$ is
+> dense by construction, and each is completely decomposed by
+> (1). Hence the irreducible summands, indexed by knot types via
+> the closure map, span a dense subspace.
+
+Close reading shows that the only step that invokes Hilbert
+structure is the word *dense* in the final sentence. Everything
+else — the direct limit, the finite-dimensional decomposition,
+the knot-closure indexing — is pure algebra. The conclusion can
+be restated in its algebraic form without loss:
+
+> The irreducible summands span the algebraic direct limit
+> $\varinjlim V^{\otimes n}$.
+
+This is the statement actually used downstream. The Hilbert
+framing is a stylistic choice (anticipating a physical
+interpretation) rather than an essential argument. **No
+spectral theorem, functional calculus, or unitary
+representation is used anywhere in the paper**; Hoefsmit's
+diagonalisation is an *algebraic* diagonalisation of a matrix
+over $\mathbb{C}(q)$.
+
+Consequence: the Hilbert obstruction is only an obstruction to
+**future** work (e.g. a rigorous scattering-pipeline formulation
+with physical Hilbert spaces). The current paper survives without
+it.
+
+**3. Genuine obstructions that remain**
+
+Three narrow obstructions do bite:
+
+1. **Möbius energy integral**.
+   Requires Lebesgue on $S^1 \times S^1$ plus diagonal
+   regularisation. A surreal Loeb-measure replacement is
+   possible in principle (see
+   [calculus up to $\varepsilon$](#rem:calculus-up-to-epsilon),
+   §5), but is not automatic.
+
+2. **Hyperbolic volume $\mathrm{Vol}(S^3 \setminus K)$**. Used
+   for cross-checking the Kashaev–Murakami–Murakami volume conjecture
+   ([Kashaev volume--density](#meqou-standard-model:rem:kashaev-volume-density)).
+   Hyperbolic geometry requires conformal structure on
+   $\mathbb{CP}^1$ and metric completion of a universal cover
+   — neither is native to $\mathbf{No}$. The
+   volume conjecture can be stated as
+   [an identity at infinite indices](#prop:kashaev-standard-part),
+   but that form is equivalent to the limit, and the hyperbolic
+   volume on the other side stays a real number.
+
+3. **Classical limit $q \to 1$**, interpreted as a topological
+   limit ([classical limit functor](#meqou-foundations:def:classical-limit-functor)).
+   This is not so much broken as *replaced*: the classical
+   limit becomes the standard-part of evaluation at
+   $q = 1 + \varepsilon$ (see
+   [classical limit as standard-part](#conj:classical-limit-stpart)),
+   which is an *exact substitute*, not a weakening.
+
+**4. Things that look like obstructions but are not**
+
+For bookkeeping, the following were considered and ruled out as
+obstructions upon examination:
+
+- **Haar on $\mathrm{SU}_q(2)$** — not used computationally;
+  the paper uses the Hopf-algebra counit and Hoefsmit
+  seminormal form, both algebraic.
+- **Julia set measure $\mu_J$** — used only for interpretive
+  language; the Hausdorff dimension is rational in $q$.
+- **Convergence of $q$-dilogarithm products** — only used as
+  formal power series.
+- **Smooth-manifold structure on $M$** — the main paper treats
+  $M$ via the brane tower (algebraic) and the
+  frame bundle $\mathcal{S}$ (algebraically described).
+  Smoothness is a convenience, not essential.
+- **Spectral decomposition of Hecke generators** — Hoefsmit
+  gives it algebraically over $\mathbb{Q}(q^{1/2})$.
+- **$\mathrm{PSL}(2, \mathbb{C})$ action on $\mathbb{CP}^1$** —
+  used only in knot-complement discussion and Möbius energy
+  setup; not needed for the mass formula.
+
+**5. Summary**
+
+See [Table 2](#tbl:analytic-obstructions-table2-data).
+
+**Conclusion.** The surreal lift preserves nearly all structure. With two narrow exceptions — the Möbius energy integral and the hyperbolic-volume side of the Kashaev comparison — every load-bearing step of the mass formula and categorical axioms transfers to $\mathbf{No}$ without modification. The remaining work constructs new structures (birthday grading, $\varepsilon$-relaxed axioms, standard-part map) in the surreal ambient.

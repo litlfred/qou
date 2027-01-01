@@ -1,0 +1,34 @@
+3x3 0.1 1 error/P(0) -5.355e-02 worst rel diff 2.8e-16 True
+3x3 0.1 2 error/P(0) +1.585e-03 worst rel diff 6.8e-15 True
+3x3 0.1 3 error/P(0) -3.328e-05 worst rel diff 1.9e-12 True
+3x3 0.1 4 error/P(0) +5.251e-07 worst rel diff 5.1e-11 True
+3x3 0.1 5 error/P(0) -4.777e-09 worst rel diff 3.2e-10 True
+3x3 1.0 1 error/P(0) -4.185e-01 worst rel diff 2.9e-16 True
+3x3 1.0 2 error/P(0) +1.329e-01 worst rel diff 2.2e-15 True
+3x3 1.0 3 error/P(0) -2.901e-02 worst rel diff 1.8e-15 True
+3x3 1.0 4 error/P(0) +4.796e-03 worst rel diff 3.2e-14 True
+3x3 1.0 5 error/P(0) -5.029e-04 worst rel diff 9.2e-14 True
+3x3 5.0 1 error/P(0) -9.260e-01 worst rel diff 4.2e-15 True
+3x3 5.0 2 error/P(0) +1.831e+00 worst rel diff 8.0e-15 True
+3x3 5.0 3 error/P(0) -2.216e+00 worst rel diff 1.5e-14 True
+3x3 5.0 4 error/P(0) +2.010e+00 worst rel diff 2.4e-14 True
+3x3 5.0 5 error/P(0) -1.302e+00 worst rel diff 3.7e-14 True
+cube 0.1 1 error/P(0) -4.412e-02 worst rel diff 7.0e-15 True
+cube 0.1 2 error/P(0) +1.064e-03 worst rel diff 3.0e-13 True
+cube 0.1 3 error/P(0) -1.940e-05 worst rel diff 1.4e-11 True
+cube 0.1 4 error/P(0) +3.469e-07 worst rel diff 7.2e-10 True
+cube 0.1 5 error/P(0) -7.238e-09 worst rel diff 4.0e-08 False
+cube 1.0 1 error/P(0) -3.604e-01 worst rel diff 2.0e-15 True
+cube 1.0 2 error/P(0) +9.152e-02 worst rel diff 3.2e-15 True
+cube 1.0 3 error/P(0) -1.681e-02 worst rel diff 3.3e-14 True
+cube 1.0 4 error/P(0) +2.941e-03 worst rel diff 1.3e-13 True
+cube 1.0 5 error/P(0) -6.002e-04 worst rel diff 6.8e-13 True
+cube 5.0 1 error/P(0) -8.871e-01 worst rel diff 2.9e-15 True
+cube 5.0 2 error/P(0) +1.372e+00 worst rel diff 6.6e-15 True
+cube 5.0 3 error/P(0) -1.336e+00 worst rel diff 1.4e-14 True
+cube 5.0 4 error/P(0) +1.133e+00 worst rel diff 2.2e-14 True
+cube 5.0 5 error/P(0) -1.081e+00 worst rel diff 3.3e-14 True
+ALL PASS False
+copies 1 p0,p1 2.871921e-02 -1.583548e-02 size bound/P(0) 2.290e-03
+copies 2 p0,p1 2.871921e-02 -1.583548e-02 size bound/P(0) 2.945e-03
+copies 3 p0,p1 2.871921e-02 -1.583548e-02 size bound/P(0) 3.629e-03

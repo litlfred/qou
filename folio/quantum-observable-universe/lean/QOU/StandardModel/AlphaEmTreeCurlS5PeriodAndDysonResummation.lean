@@ -71,7 +71,7 @@ solar/galactic patch benchmark):
      commutative ring (and concretely on `ℚ`) that the unique resummed and truncated roots satisfy
      **`0 < A_resum - A_trunc` and `10¹⁰ * (A_resum - A_trunc) < 1`** (`< 10⁻¹⁰`, `< 0.001 ppb`).
 
--- Ref: [rolfsen1976] D. Rolfsen, Knots and Links, Publish or Perish (1976), §7.D (Seifert genus of T(p,r))
+-- Ref: [rolfsen] D. Rolfsen, Knots and Links, Publish or Perish (1976), §7.D (Seifert genus of T(p,r))
 -- Ref: [kassel1995] C. Kassel, Quantum Groups, Springer GTM 155 (1995), §VII.7 (U_q(sl_2) Clebsch-Gordan)
 -- Ref: [fulton-harris1991] W. Fulton and J. Harris, Representation Theory, Springer GTM 129 (1991), §2.3 & §4.1 (S_5 irreducibility of W_4)
 -- Ref: [dyson1949] F. J. Dyson, The S matrix in quantum electrodynamics, Phys. Rev. 75 (1949) 1736

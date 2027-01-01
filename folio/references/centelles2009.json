@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "centelles2009",
+  "type": "article-journal",
+  "title": "Nuclear symmetry energy probed by neutron skin thickness of nuclei",
+  "author": [
+    {
+      "family": "Centelles",
+      "given": "M."
+    },
+    {
+      "family": "Roca-Maza",
+      "given": "X."
+    },
+    {
+      "family": "Viñas",
+      "given": "X."
+    },
+    {
+      "family": "Warda",
+      "given": "M."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "102",
+  "page": "122502",
+  "DOI": "10.1103/PhysRevLett.102.122502",
+  "URL": "https://doi.org/10.1103/PhysRevLett.102.122502",
+  "arxiv": "0806.2886",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:0806.2886 (title, authors, journal reference, DOI)."
+}

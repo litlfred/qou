@@ -12,7 +12,7 @@ import MathlibExt.MagicNumbers
 # QOU.ShellCondensation.BringLatticeRanks
 
 Tests the Bring-surface reading of `conj:homological-shell-condensation` /
-`conj:magic-numbers-bring`: "a magic number `n` is the rank of an `S₅`-stable
+`prop:bring-lattice-ranks`: "a magic number `n` is the rank of an `S₅`-stable
 (`τ̂`-stable) sub-lattice of `H₁(𝓑, ℤ)^{k(n)}`".
 
 1. **Isotypic divisibility** (`finrank_dvd_of_isotypic`). If `M` is a
@@ -34,7 +34,7 @@ Tests the Bring-surface reading of `conj:homological-shell-condensation` /
    The magic numbers `2, 50, 82, 126` are not; and `4` is a multiple of 4 that is
    not magic. So this reading cannot produce the magic set.
 
--- Ref: [leitner2026] conj:magic-numbers-bring, conj:homological-shell-condensation
+-- Ref: [leitner2026] prop:bring-lattice-ranks, conj:homological-shell-condensation
 -/
 
 namespace QOU.ShellCondensation.BringLatticeRanks
@@ -67,7 +67,7 @@ theorem finrank_dvd_of_isotypic
     exact dvd_zero _
   obtain ⟨Q, hQ⟩ := exists_isCompl N
   haveI : Module.Finite k N :=
-    Module.Finite.of_surjective ((N.linearProjOfIsCompl Q hQ).restrictScalars k)
+    Module.Finite.of_surjective ((N.projectionOnto Q hQ).restrictScalars k)
       fun x => ⟨x, Submodule.linearProjOfIsCompl_apply_left hQ x⟩
   haveI : Module.Finite k (ι →₀ S) := Module.Finite.equiv e'
   rw [e'.finrank_eq]

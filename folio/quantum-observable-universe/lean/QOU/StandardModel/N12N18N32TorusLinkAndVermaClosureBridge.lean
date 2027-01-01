@@ -7,6 +7,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge`
@@ -78,6 +80,8 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.N12N18N32TorusLinkAndVermaClosureBridge
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
+
 /-! ## §0. Constructive Ordered-Ring Helpers -/
 
 section Helpers
@@ -118,12 +122,9 @@ private lemma pow_strict_mono_of_one_lt {r : R} (hr : 1 < r) {a b : ℕ} (hab : 
   rw [hexp] at h1
   exact h1
 
-private lemma inv_pos_of_pos {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) : 0 < qi :=
-  pos_of_mul_pos_right (by rw [hq]; exact zero_lt_one) hq0.le
-
 private lemma inv_lt_one_iff_one_lt {q qi : R} (hq : q * qi = 1) (hq0 : 0 < q) :
     qi < 1 ↔ 1 < q := by
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   constructor
   · intro hlt
     have hmul : q * (1 - qi) = q - 1 := by linear_combination -hq
@@ -358,7 +359,7 @@ theorem n12_plancherel_ladder_gap_and_convexity
         (q ^ 2 - 1) ^ 2 * (q ^ 4 + qi ^ 8) ∧
       2 * plancherelEven q qi 3 < plancherelEven q qi 2 + plancherelEven q qi 4) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   have hqi1 : qi < 1 := (inv_lt_one_iff_one_lt hq hq0).2 hq1
   have hq2_gt1 : 1 < q ^ 2 := by nlinarith
   have hstep : ∀ m : ℕ,
@@ -415,36 +416,11 @@ section Pillar2N18VermaLock
 
 variable {R : Type*} [CommRing R]
 
-/-- Quantum integer `[n]_q` defined division-freely over any `[CommRing R]`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
-
-/-- Exact cleared identity `(q - qᵢ) * [n]_q = q^n - qᵢ^n` for all `n : ℕ`. -/
-theorem h_mul_qInt_eq (q qi : R) (hq : q * qi = 1) :
-    ∀ n : ℕ, (q - qi) * qInt q qi n = q ^ n - qi ^ n
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
-  | n + 2 => by
-      have ih1 := h_mul_qInt_eq q qi hq (n + 1)
-      have ih0 := h_mul_qInt_eq q qi hq n
-      simp only [qInt]
-      linear_combination (q + qi) * ih1 - ih0 + (q ^ n - qi ^ n) * hq
-
-/-- Every quantum integer `[n]_q` is strictly invariant under the `N32` deck swap `q ↔ qᵢ`. -/
-theorem qInt_deck_invariant (q qi : R) : ∀ n : ℕ, qInt qi q n = qInt q qi n
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-      simp only [qInt, qInt_deck_invariant q qi (n + 1), qInt_deck_invariant q qi n]
-      ring
-
 /-- Cleared `N18` shift-denominator factorization for general balanced Verma step `s = 2 a`:
 `q^(2 a k) - 1 = q^(a k) * (q - qᵢ) * [a k]_q`. -/
 theorem verma_balanced_shift_denom_factor (q qi : R) (hq : q * qi = 1) (a k : ℕ) :
-    q ^ (2 * a * k) - 1 = q ^ (a * k) * (q - qi) * qInt q qi (a * k) := by
-  have hid := h_mul_qInt_eq q qi hq (a * k)
+    q ^ (2 * a * k) - 1 = q ^ (a * k) * (q - qi) * qInt (q + qi) (a * k) := by
+  have hid := sub_mul_qInt q qi hq (a * k)
   have hpow : q ^ (a * k) * qi ^ (a * k) = 1 := by
     rw [← mul_pow, hq, one_pow]
   have h2 : q ^ (2 * a * k) = q ^ (a * k) * q ^ (a * k) := by
@@ -453,8 +429,8 @@ theorem verma_balanced_shift_denom_factor (q qi : R) (hq : q * qi = 1) (a k : �
     q ^ (2 * a * k) - 1 = q ^ (a * k) * q ^ (a * k) - q ^ (a * k) * qi ^ (a * k) := by
       rw [h2, hpow]
     _ = q ^ (a * k) * (q ^ (a * k) - qi ^ (a * k)) := by ring
-    _ = q ^ (a * k) * ((q - qi) * qInt q qi (a * k)) := by rw [← hid]
-    _ = q ^ (a * k) * (q - qi) * qInt q qi (a * k) := by ring
+    _ = q ^ (a * k) * ((q - qi) * qInt (q + qi) (a * k)) := by rw [← hid]
+    _ = q ^ (a * k) * (q - qi) * qInt (q + qi) (a * k) := by ring
 
 /-- **Simultaneous `(s = 2, a = 1)` Verma Shift Uniqueness (`n18_simultaneous_s2_a1_unique_from_deck_and_unit_slope`):**
 For a generalized Verma shift law `F(x) - F(q⁻ˢ x) = h · ln(1 + x q⁻ᵃ)` (`s ≥ 1, a ≥ 1`), the
@@ -512,7 +488,7 @@ theorem n18_simultaneous_s2_a1_unique_from_deck_and_unit_slope
         simp only [mul_one] at hfac
         have hqa_gt : q < q ^ a := by
           simpa using pow_strict_mono_of_one_lt hq1 (show 1 < a by omega)
-        have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+        have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
         have hqia_lt : qi ^ a < qi := by
           obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_lt (show 1 < a by omega)
           have hsub : qi ^ (d + 1) < 1 := pow_lt_one_of_pos_lt_one hqi0 hqi1 d
@@ -667,7 +643,7 @@ theorem n32_six_way_chirality_convergence_lock
     (1 < q ↔ ∀ m : ℕ, qi ^ (2 * (m + 1) + 1) < qi ^ (2 * m + 1)) ∧
     (1 < q ↔ ∀ M : ℕ, 1 ≤ M → vermaPosSum qi M < (M : S)) ∧
     (1 < q ↔ 1 < q ^ 6) := by
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   have h12 : 1 < q ↔ 0 < q - qi := by
     constructor
     · intro hgt
@@ -756,7 +732,7 @@ theorem n18_n32_convergence_ceiling_and_passivity
     (∀ (M : ℕ) (x : S), 1 ≤ M → 0 ≤ x → x < 1 →
       vermaEulerProd qi x M < vermaEulerProd qi 1 M) := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hqi0 : 0 < qi := inv_pos_of_pos hq hq0
+  have hqi0 : 0 < qi := UnitGtOneDichotomy.inv_pos_of_mul hq hq0
   have hqi1 : qi < 1 := (inv_lt_one_iff_one_lt hq hq0).2 hq1
   have hh_pos : 0 < q - qi := by linarith
   have hceil : ∀ M : ℕ, (q - qi) * vermaPosSum qi M < 1 := by

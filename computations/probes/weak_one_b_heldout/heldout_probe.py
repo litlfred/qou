@@ -1,4 +1,6 @@
 import sys, json, os
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../../tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (qou-rlqb)
@@ -14,7 +16,7 @@ def V2(b): h = b - 1/b; return qn(2, b)**2/(qn(2, b)**2 + 4*h**2)
 # Inputs read from the producing witness (PR 13760), not copied as literals (qou-rlqb).
 _UP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "inner-gamma-w-radiative-box-beta-probe.witness.json")))["data"]
 _IG, _TM = _UP["inner_gamma_w_radiative_box"], _UP["free_neutron_lifetime_matrix"]
-a2pi = 1/(mp.mpf(_UP["calibration_and_electroweak_scales"]["alpha_em_inv_form_b"])*2*mp.pi)
+a2pi = 1/(mp.mpf(_UP["calibration_and_electroweak_scales"]["alpha_em_inv_form_c_bloch_b3"])*2*mp.pi)
 dR0 = mp.mpf(_IG["Delta_R_V_qou_pred"])
 tauR1 = {"5/3": mp.mpf(_TM["sym3_5_over_3_axial_arm"]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"]),
          "sharedG": mp.mpf(_TM["shared_g_qcg_axial_arm"]["outer_plus_inner_plus_born_delta_rc_lambda"]["tau_n_pred_s"])}
@@ -53,4 +55,8 @@ for arm in tauR1:
         ft = Ft0*V2(q0)*(1+dR0)/(V2(b)*(1+dR(arm, b))); out["H2"][f"{arm}_{bn}"] = {"Ft": mp.nstr(ft, 8), "rel": mp.nstr((ft-Ftx)/Ftx, 4), "passes_0.3pct": bool(abs((ft-Ftx)/Ftx) <= mp.mpf("0.003"))}
 for bn, b in (("q0", q0), ("bV", bV)):
     vus = mp.sqrt(1-V2(b)); out["H3"][bn] = {"V_us": mp.nstr(vus, 6), "rel_vs_0.2243": mp.nstr((vus-mp.mpf("0.2243"))/mp.mpf("0.2243"), 4)}
-print(json.dumps(out, indent=1, default=_mpf_strict_json_default)); json.dump(q0_stamped(out, "proton"), open("heldout.witness.json", "w"), indent=1, default=_mpf_strict_json_default)
+from qou_substrate.witness import WitnessBuilder as _WB_prov  # noqa: E402
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+_payload = _WB_prov.stamp_staleness_metadata(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton")
+with (_HERE / "heldout.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)

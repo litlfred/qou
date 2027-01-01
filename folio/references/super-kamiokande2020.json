@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "super-kamiokande2020",
+  "title": "Search for proton decay via p→e⁺π⁰ and p→μ⁺π⁰ with an enlarged fiducial volume in Super-Kamiokande I-IV",
+  "author": [
+    {
+      "family": "Takenaka",
+      "given": "A."
+    },
+    {
+      "literal": "Super-Kamiokande Collaboration"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "102",
+  "page": "112011",
+  "DOI": "10.1103/PhysRevD.102.112011",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1103/PhysRevD.102.112011",
+  "container-title": "Physical Review D",
+  "note": "verified 2026-12-27 on the arXiv record 2010.16098 (title, first author, DOI)."
+}

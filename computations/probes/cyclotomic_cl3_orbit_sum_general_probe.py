@@ -126,7 +126,7 @@ def main() -> int:
         .add_assertion(
             name="cl3_full_orbit_sum_closed_form",
             computed=max_full_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over N ∈ {3,5,7,9,11} of |Σ Cl_3 − "
                 "(−(N²−1)/N² · ζ(3))|"
@@ -139,7 +139,7 @@ def main() -> int:
         .add_assertion(
             name="cl3_half_orbit_sum_closed_form_odd_N",
             computed=max_half_residue,
-            expected=0, tolerance=1e-40,
+            expected=0, tolerance="1e-40",
             unit=(
                 "max over N ∈ {3,5,7,9,11} of |Σ_{k=1..(N-1)/2} "
                 "Cl_3 − (−(N²−1)/(2N²) · ζ(3))|"
@@ -153,20 +153,25 @@ def main() -> int:
         )
     )
 
-    out = builder.save()
+    out = builder.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": "classical Clausen-3 cyclotomic orbit sum and odd-N reflection identity; never reads q0",
+        }
+    )
     print(f"\nWitness: {out}")
     print()
     print(f"{'N':<3} {'full sum':<18} {'-(N²-1)/N² ζ(3)':<18} "
           f"{'half sum':<18} {'-(N²-1)/(2N²) ζ(3)':<18}")
     for r in results:
         print(f"  {r['N']:<2} "
-              f"{float(mpf(r['full_sum_direct'])):<18.12f} "
-              f"{float(mpf(r['full_closed_form'])):<18.12f} "
-              f"{float(mpf(r['half_sum_direct'])):<18.12f} "
-              f"{float(mpf(r['half_closed_form'])):<18.12f}")
+              f"{mp.nstr(mpf(r['full_sum_direct']), 12):<18} "
+              f"{mp.nstr(mpf(r['full_closed_form']), 12):<18} "
+              f"{mp.nstr(mpf(r['half_sum_direct']), 12):<18} "
+              f"{mp.nstr(mpf(r['half_closed_form']), 12):<18}")
     print()
-    print(f"max full-sum residue: {float(max_full_residue):.2e}")
-    print(f"max half-sum residue: {float(max_half_residue):.2e}")
+    print(f"max full-sum residue: {mp.nstr(max_full_residue, 3)}")
+    print(f"max half-sum residue: {mp.nstr(max_half_residue, 3)}")
     return 0
 
 

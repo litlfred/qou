@@ -1,0 +1,66 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "wakasa1997",
+  "type": "article-journal",
+  "title": "Gamow-Teller strength of ⁹⁰Nb in the continuum studied via multipole decomposition analysis of the ⁹⁰Zr(p,n) reaction at 295 MeV",
+  "author": [
+    {
+      "family": "Wakasa",
+      "given": "T."
+    },
+    {
+      "family": "Sakai",
+      "given": "H."
+    },
+    {
+      "family": "Okamura",
+      "given": "H."
+    },
+    {
+      "family": "Otsu",
+      "given": "H."
+    },
+    {
+      "family": "Fujita",
+      "given": "S."
+    },
+    {
+      "family": "Ishida",
+      "given": "S."
+    },
+    {
+      "family": "Sakamoto",
+      "given": "N."
+    },
+    {
+      "family": "Uesaka",
+      "given": "T."
+    },
+    {
+      "family": "Satou",
+      "given": "Y."
+    },
+    {
+      "family": "Greenfield",
+      "given": "M. B."
+    },
+    {
+      "family": "Hatanaka",
+      "given": "K."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1997
+      ]
+    ]
+  },
+  "volume": "55",
+  "issue": "6",
+  "page": "2909-2922",
+  "DOI": "10.1103/PhysRevC.55.2909",
+  "URL": "https://doi.org/10.1103/PhysRevC.55.2909",
+  "note": "verified 2026-12-27 on the Scilit record (title, eleven authors, volume, issue, pages, date 1 Jun 1997, DOI)."
+}

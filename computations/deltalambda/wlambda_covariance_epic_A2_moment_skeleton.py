@@ -45,10 +45,16 @@ no c_k; L2 unchanged (2/7).
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -87,26 +93,27 @@ def dim(l):
     for i, row in enumerate(l2):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def moments_float(n):
-    """M_k = Cov(Σh^k, Σh²), k=1..KMAX, float weights dim²/n!."""
-    fact = math.factorial(n)
-    Eh = {k: 0.0 for k in range(1, KMAX + 1)}
-    Ehh = {k: 0.0 for k in range(1, KMAX + 1)}
-    Es2 = 0.0
+    """M_k = Cov(Σh^k, Σh²), k=1..KMAX, exact rational weights dim²/n!."""
+    fact = _factorial(n)
+    Eh_num = {k: 0 for k in range(1, KMAX + 1)}
+    Ehh_num = {k: 0 for k in range(1, KMAX + 1)}
+    Es2_num = 0
     for l in partitions_of(n):
         d = dim(l)
+        w_num = d * d
         hc = hooks_mult(l)
-        w = float(d * d) / float(fact)
         s2 = sum(v * v * c for v, c in hc.items())
-        Es2 += w * s2
+        Es2_num += w_num * s2
         for k in range(1, KMAX + 1):
             sk = sum((v ** k) * c for v, c in hc.items())
-            Eh[k] += w * sk
-            Ehh[k] += w * sk * s2
-    return {k: Ehh[k] - Eh[k] * Es2 for k in range(1, KMAX + 1)}
+            Eh_num[k] += w_num * sk
+            Ehh_num[k] += w_num * sk * s2
+    fact2 = fact * fact
+    return {k: Fr(Ehh_num[k] * fact - Eh_num[k] * Es2_num, fact2) for k in range(1, KMAX + 1)}
 
 
 def even_moment_poly(k, ndeg):
@@ -114,7 +121,7 @@ def even_moment_poly(k, ndeg):
     even-k M_k is a polynomial in n with positive leading coefficient)."""
     vals = []
     for n in range(max(3, k), max(3, k) + ndeg + 2):
-        fact = math.factorial(n)
+        fact = _factorial(n)
         Ehk = Fr(0)
         Ehh = Fr(0)
         Es2 = Fr(0)
@@ -209,7 +216,13 @@ def main() -> int:
                     "dichotomy G(t)>0 for t>0 vs Cov(H_s,omega3) positive for n>=29 at t<0; even-k M_k "
                     "shifted-symmetric => exact poly in n (IO 5.1), positive leading coeff => provable. "
                     "Structure + proof-lead, not a proof of A2/kernel. No fit; no c_k."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure Plancherel hook-moment covariance tower M_k = Cov(Sum h^k, Sum h^2) "
+                "over integer partitions; never evaluates q0"
+            ),
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

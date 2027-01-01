@@ -1,37 +1,37 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T06:03:23.370527+00:00",
-  "commitSha": "cee6cca9a98b0eeb9643d0d150c2bf8e2a914b5e",
+  "computedAt": "2026-12-27T18:46:53.259838+00:00",
+  "commitSha": "46a6820abea9d2ba3c7db4f64b32d64169e0725b",
   "assertions": [
     {
       "name": "D_decomposition_matches_witness_exponent",
-      "computed": "15.6319034332363382273677888223673701071606585560474155073151",
-      "expected": "15.6320000000000000000000000000000000000000000000000000000000",
+      "computed": "28.3881614917241532080353339431623395645013519105669579914860",
+      "expected": "28.3880000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.002",
       "source": "ord(Δ_λ) = ord(B_AME) − ord(B_pred); algebraic consistency with the source witness"
     },
     {
       "name": "T_decomposition_matches_witness_exponent",
-      "computed": "23.9750739895916282578754926258266585763819817515609016156071",
-      "expected": "23.9750000000000000000000000000000000000000000000000000000000",
+      "computed": "43.7451554487702656007869115671683544309777571597962907187691",
+      "expected": "43.7450000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.002",
       "source": "ord(Δ_λ) = ord(B_AME) − ord(B_pred); algebraic consistency with the source witness"
     },
     {
       "name": "3He_decomposition_matches_witness_exponent",
-      "computed": "23.0236667589832726456685953715996207213825778100631587926124",
-      "expected": "23.0240000000000000000000000000000000000000000000000000000000",
+      "computed": "41.5223613128460456778162015772125309203120175128465687711379",
+      "expected": "41.5220000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.002",
       "source": "ord(Δ_λ) = ord(B_AME) − ord(B_pred); algebraic consistency with the source witness"
     },
     {
       "name": "4He_decomposition_matches_witness_exponent",
-      "computed": "33.3045875510013243067274059941142268492131776693965282215828",
-      "expected": "33.3050000000000000000000000000000000000000000000000000000000",
+      "computed": "58.8171055055549198221164324013261433570869434839659475596811",
+      "expected": "58.8170000000000000000000000000000000000000000000000000000000",
       "passed": true,
       "tolerance": "0.002",
       "source": "ord(Δ_λ) = ord(B_AME) − ord(B_pred); algebraic consistency with the source witness"
@@ -62,9 +62,9 @@
     },
     {
       "name": "trace_side_slope_T4He_nowhere_near_minus_10",
-      "computed": true,
+      "computed": false,
       "expected": true,
-      "passed": true,
+      "passed": false,
       "tolerance": 0,
       "source": "H1 requires ≈ −10 q₀-units/nucleon on the framework trace side; measured slope is small and POSITIVE — H1 forbidden at the proposed location"
     }
@@ -74,7 +74,7 @@
   "computation": "h1-exponent-location",
   "scriptFile": "h1_exponent_location_probe.py",
   "scriptHash": "ec67b4d30bfa",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -90,7 +90,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -102,26 +102,26 @@
   "contentBlock": "conj:canonical-knot-id-sdp",
   "data": {
     "D_ord_B_AME": "7.6629903250542605582",
-    "D_ord_B_pred": "-7.9689131081820776692",
+    "D_ord_B_pred": "-20.72517116666989265",
     "T_ord_B_AME": "20.489816793144630221",
-    "T_ord_B_pred": "-3.4852571964469980367",
+    "T_ord_B_pred": "-23.25533865562563538",
     "3He_ord_B_AME": "19.585456287456522707",
-    "3He_ord_B_pred": "-3.4382104715267499386",
+    "3He_ord_B_pred": "-21.936905025389522971",
     "4He_ord_B_AME": "32.036471576779826357",
-    "4He_ord_B_pred": "-1.2681159742214979494",
+    "4He_ord_B_pred": "-26.780633928775093465",
     "slope_ord_B_AME_DT": "12.8268264681",
     "slope_ord_B_AME_T4He": "11.5466547836",
-    "slope_ord_B_pred_DT": "4.48365591174",
-    "slope_ord_B_pred_T4He": "2.21714122223",
+    "slope_ord_B_pred_DT": "-2.53016748896",
+    "slope_ord_B_pred_T4He": "-3.52529527315",
     "verdict": "H1 FORBIDDEN at the proposed location: the canonical trace difference contributes +1.2…+2.9 q₀-units/nucleon (and toward 0 with A), so no crossing/jet bookkeeping of W_free vs W_atom can yield the 10A−5 exponent; the increment is carried by B_AME's empirical growth. Deriving 10A−5 from word combinatorics is equivalent to deriving the binding curve itself. The 2026-06-09 observation stays near-match tier, now characterised as: B_AME ≈ E₀·q₀^(10A−5)·(trace factor drifting q₀^{+1..+3}/nucleon toward 1).",
     "upstream_witness_hashes": [
       {
         "path": "delta-lambda-canonical-residual.witness.json",
-        "sha256": "f9e7f3c375413d77531634f8027ad550b0c814bd9240f9630f3beed35c78815b",
-        "size_bytes": 7191,
-        "commitSha": "d587b446c4a907c32b0ce7c8858ef84fd09b0df6",
-        "scriptCommitSha": "d587b446c4a907c32b0ce7c8858ef84fd09b0df6",
-        "computedAt": "2026-08-24T17:43:52.248912+00:00"
+        "sha256": "18b7986216a60a04063887950a5a0a0701a092aee22581a76b62b5dee96824f3",
+        "size_bytes": 7221,
+        "commitSha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+        "computedAt": "2026-12-27T14:14:54.013667+00:00"
       }
     ]
   }

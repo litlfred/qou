@@ -1,39 +1,42 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-21T04:38:09.454682+00:00",
-  "commitSha": "2f9ef58d2792aa97b41d03bd00bd30c583911694",
+  "computedAt": "2026-12-30T22:44:41.977987+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "lean_form_match",
-      "computed": 0,
+      "computed": 1,
       "expected": 1,
-      "passed": false,
+      "passed": true,
       "tolerance": 0,
       "source": "Sum of per-partition contributions must equal Lean-proved form"
     }
   ],
-  "allPassed": false,
-  "durationMs": 21,
+  "allPassed": true,
+  "durationMs": 15,
   "computation": "phase1c-proton-h3-symbolic-decomposition",
   "scriptFile": "phase1c_proton_h3_symbolic_decomposition.py",
-  "scriptHash": "15f8e0dd7601",
-  "scriptCommitSha": "4368f190768ffff142d30a9a01fc47befb68ba1c",
+  "scriptHash": "66410e680b8f",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -45,7 +48,28 @@
   "contentBlock": "conj:proton-mass-substrate-identity",
   "auditOnly": "docs/audits/2026-05-26-phase1c-proton-h3-decomposition.md",
   "data": {
-    "total_tr_M": "0",
-    "lean_form_matches": false
-  }
+    "partition_(3,)": {
+      "chi": "1",
+      "y_lambda": "(q**4 + 1)/(q**4 + 2*q**2 + 1)",
+      "product": "(q**4 + 1)/(q**4 + 2*q**2 + 1)",
+      "h2_coefficient": "1/8"
+    },
+    "partition_(2, 1)": {
+      "chi": "(-q**12 + 3*q**10 - 3*q**8 + 4*q**6 - 3*q**4 + 3*q**2 - 1)/q**6",
+      "y_lambda": "q**2/(q**2 + 1)**2",
+      "product": "(-q**12 + 3*q**10 - 3*q**8 + 4*q**6 - 3*q**4 + 3*q**2 - 1)/(q**8 + 2*q**6 + q**4)",
+      "h2_coefficient": "-1/8"
+    },
+    "partition_(1, 1, 1)": {
+      "chi": "1",
+      "y_lambda": "0",
+      "product": "0",
+      "h2_coefficient": "0"
+    },
+    "total_tr_M": "(-q**12 + 3*q**10 - 2*q**8 + 4*q**6 - 2*q**4 + 3*q**2 - 1)/(q**8 + 2*q**6 + q**4)",
+    "lean_form_matches": true
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "symbolic H_3 proton Borromean Markov trace decomposition referencing canonical proton pin q_parameter.Q_50_DIGIT_STR",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

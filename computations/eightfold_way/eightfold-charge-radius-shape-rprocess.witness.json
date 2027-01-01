@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T22:06:45.523386+00:00",
-  "commitSha": "6bda500bf8b0a6e9760eeeeeb00c09bdf1263a9e",
+  "computedAt": "2026-12-30T12:12:42.889977+00:00",
+  "commitSha": "1416b836a58edb38e00fac849ad1028ba4913e71",
   "assertions": [
     {
       "name": "qou_jogb_usft_three_route_moments_and_classical_shape_ordering_exact",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 18,
   "computation": "eightfold-charge-radius-shape-rprocess",
   "scriptFile": "eightfold_charge_radius_shape_rprocess_probe.py",
-  "scriptHash": "282221ccbdfb",
-  "scriptCommitSha": "6bda500bf8b0a6e9760eeeeeb00c09bdf1263a9e",
+  "scriptHash": "3c0db7d9c14c",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -126,7 +126,7 @@
         }
       },
       "proton_radius_puzzle_block_audit": {
-        "block": "folio/quantum-observable-universe/observations/proton-radius-puzzle.ts",
+        "block": "folio/meqou-empirics/observations/proton-radius-puzzle.ts",
         "kind": "remark",
         "status": "Qualitative O(hbar_q) Reeb harmonic interpretation remark; carries zero numeric radius claim, zero Lean claim, and does not gate nuclear charge-radius work."
       },

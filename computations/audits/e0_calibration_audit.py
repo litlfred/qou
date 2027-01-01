@@ -300,6 +300,11 @@ def main() -> int:
             Q_BETA_N_REL * mpf(1e9)
         ),
     }
+    from qou_substrate.witness import WitnessBuilder  # noqa: PLC0415
+    out["scriptFile"] = "computations/audits/e0_calibration_audit.py"
+    WitnessBuilder.stamp_staleness_metadata(
+        out, script_path=__file__, engine="python+mpmath", q0_anchor=False
+    )
     # Content-diff-aware write: preserve on-disk file if the new witness
     # differs only in ephemeral meta fields (commitSha, computedAt,
     # durationMs, scriptCommitSha). See witness_base._witnesses_substantively_equal.
@@ -308,7 +313,12 @@ def main() -> int:
     if OUT.exists():
         try:
             existing = json.loads(OUT.read_text())
-            if _witnesses_substantively_equal(existing, out):
+            if (
+                _witnesses_substantively_equal(existing, out)
+                and existing.get("scriptFile") == out.get("scriptFile")
+                and existing.get("scriptHash") == out.get("scriptHash")
+                and existing.get("q0Anchor") == out.get("q0Anchor")
+            ):
                 print("(witness unchanged — preserving on-disk commitSha for staleness)")
                 print()
                 # fall through to the existing post-write code path without

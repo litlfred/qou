@@ -79,7 +79,7 @@ theorem card_runnerBelow {d : ℕ} (hd : 0 < d) (b : ℕ) : (runnerBelow d b).ca
 theorem card_gaps_add_card_beads {d : ℕ} (hd : 0 < d) (B : Finset ℕ) (b : ℕ) :
     (gaps B d b).card + (beads B d b).card = b / d := by
   rw [← card_runnerBelow hd b, gaps, beads, add_comm]
-  exact filter_card_add_filter_neg_card_eq_card _
+  exact Finset.card_filter_add_card_filter_not _
 
 theorem beads_ssubset {B : Finset ℕ} {d b b' : ℕ} (hb : b ∈ B) (hlt : b < b')
     (hm : b % d = b' % d) : beads B d b ⊂ beads B d b' := by
@@ -112,8 +112,8 @@ theorem abacus_injOn {B : Finset ℕ} {d : ℕ} (hd : 0 < d) :
 theorem card_mul_pred_le_two_mul_sum (S : Finset ℕ) :
     S.card * (S.card - 1) ≤ 2 * ∑ x ∈ S, x := by
   induction S using Finset.induction_on_max with
-  | h0 => simp
-  | step a S ha ih =>
+  | empty => simp
+  | insert a S ha ih =>
     have haS : a ∉ S := fun h => lt_irrefl a (ha a h)
     have hcard : S.card ≤ a := by
       have : S ⊆ range a := fun x hx => mem_range.mpr (ha x hx)
@@ -151,7 +151,7 @@ theorem two_mul_sum_beads_one_le (B : Finset ℕ) :
     exact mem_range.mpr (by omega)
   have h1 := sum_le_sum_of_subset (f := fun y => y) hsub
   have h2 := sum_range_id_mul_two B.card
-  simp only at h1 ⊢
+  try simp only at h1 ⊢
   omega
 
 /-- **Abacus inequality.** `d · W_d(B) ≤ W_1(B)` for every bead set `B` and `d ≥ 1`. -/
@@ -385,7 +385,7 @@ theorem hookProd_dvd_qFactorial (μ : YoungDiagram) :
   rw [prod_qIntPoly_eq μ.cells (hook μ) M (fun x hx => one_le_hook hx)
       (fun x hx => (single_le_sum (fun _ _ => Nat.zero_le _) hx).trans (Nat.le_add_left _ _)),
     prod_qIntPoly_eq (range n) (· + 1) M (fun _ _ => Nat.succ_pos _)
-      (fun m hm => by have := mem_range.mp hm; simp only; omega)]
+      (fun m hm => by have := mem_range.mp hm; (try simp only); omega)]
   refine prod_dvd_prod_of_dvd _ _ fun d hd => pow_dvd_pow _ ?_
   have hd0 : 0 < d := by have := (mem_Icc.mp hd).1; omega
   have hmul := mul_card_filter_dvd_hook_le μ hd0

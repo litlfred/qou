@@ -25,7 +25,7 @@ Refs:
        weight `eta_TV = [2]_q^2 / ([3]_q^2 [4]_q)` across shared 2-vertex hinges between adjacent
        `2p + 2n` unit-cube tetrahedra, under 3-quark-strand port sharing `cap_v = min(1, 3 / deg(v))`
        (`ToricConicOpt.FusionResonance.nTait`).
-    4. `#10822` (`collision_open_issues_canonical_rho_gamow_probe.py`) & `#9665/#9699`: Form-B
+    4. `#10822` (`collision_open_issues_canonical_rho_gamow_probe.py`) & `#9665/#9699`: Form-C
        `alpha_EM(q_0)`, Jackson-lattice `0s` Hahn-Exton q-Hankel shape factor `f_s(q_0)`, and
        derived beta-gap nuclear radius `D_beta(q_0, M_p / m_e)` (with Casimir `h^2 C` arm reported
        side-by-side), summed over all `Z(Z-1)/2` proton pairs via exact 3D FCC `d_NN / r_{ij}`
@@ -861,29 +861,19 @@ def belt_roof_bonuses(x_count: int, w_hinge: mp.mpf, q_two: mp.mpf) -> tuple[mp.
     return occ, sharp
 
 
-def solve_form_b_alpha_85dps(q: mp.mpf) -> mp.mpf:
-    """Solve QOU Form-B Bring-Schwinger cubic for `alpha_EM(q)` at 85 dps."""
-    one, two, three, four, eight = (
-        mp.mpf(1),
-        mp.mpf(2),
-        mp.mpf(3),
-        mp.mpf(4),
-        mp.mpf(8),
-    )
-    h = q - one / q
-    q9 = (q**9 - q ** (-9)) / h
-    q10 = (q**10 - q ** (-10)) / h
-    t_term = q * q9 * q10 + two / (three * mp.pi)
-    h_term = ((q**2 - q ** (-2)) / h) / (eight * mp.pi)
-    a_val = (-t_term + mp.sqrt(t_term * t_term + four * h_term)) / (two * h_term)
-    for _ in range(45):
-        fa = -h_term * (h**2) * (a_val**3) + h_term * (a_val**2) + t_term * a_val - one
-        dfa = -three * h_term * (h**2) * (a_val**2) + two * h_term * a_val + t_term
-        da = fa / dfa
-        a_val -= da
-        if abs(da) < mp.mpf(10) ** (-82):
-            break
-    return a_val
+def solve_form_c_alpha_85dps(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 85 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_form_c
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 85)):
+        return alpha_form_c(q_val)
 
 
 def mean_mp(xs: list[mp.mpf]) -> mp.mpf:
@@ -1002,8 +992,8 @@ def main() -> int:
     )
     diff_k2_10804 = abs(b1_k2_markov - mp.mpf(k2_10804["markov"]["B1_dimensionless"]))
 
-    # Derived Form-B alpha_EM(q_0), Jackson-lattice 0s q-Hankel f_s(q_0), & #10822 nuclear radii
-    alpha_em = solve_form_b_alpha_85dps(q0)
+    # Derived Form-C alpha_EM(q_0), Jackson-lattice 0s q-Hankel f_s(q_0), & #10822 nuclear radii
+    alpha_em = solve_form_c_alpha_85dps(q0)
     p_step = one / q0
     q_str_85 = mp.nstr(q0, WORK_DPS)
     ks = list(range(-70, 70))
@@ -1798,7 +1788,7 @@ def main() -> int:
             "fullword_bond_ratio_over_K2": {k: fmt(v) for k, v in fullword_ratio_spread.items()},
             "rho_Q1_kenyon_qtet": fmt(rho_q1),
             "eta_TV_hinge_gluing": fmt(eta_tv),
-            "alpha_em_inv_form_B": fmt(one / alpha_em),
+            "alpha_em_inv_form_C": fmt(one / alpha_em),
             "f_s_jackson_qhankel": fmt(f_s_hankel),
             "D_beta_gap_dimless": fmt(rad_beta),
             "D_casimir_h2C_dimless": fmt(rad_cas),

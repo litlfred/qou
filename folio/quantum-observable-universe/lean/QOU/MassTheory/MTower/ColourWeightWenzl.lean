@@ -1,5 +1,6 @@
 import QOU.MassTheory.MTower.ColourWeightFromTrace
 import HeckeTemperleyLieb.OcneanuWeightBranching
+import MathlibExt.QStep
 
 /-!
 # The cable projector's trace is the Wenzl weight of the one-row shape
@@ -24,6 +25,8 @@ mixed shapes"; "next". Closes the "not done" item of
 set_option autoImplicit false
 
 namespace QOU.MassTheory.MTower.ColourWeightWenzl
+
+open QStep (qIntSym)
 
 open Finset QOU.QBeta.WenzlWeight QOU.SchurWeyl QOU.MassTheory.MTower.CableSymmetriser
   QOU.MassTheory.MTower.ColourWeightFromTrace QOU.MathlibExt.OcneanuTrace
@@ -61,15 +64,12 @@ theorem schurPrincipal_row (Q : R) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - Q 
   rw [hrefl, mul_assoc, Ring.inverse_mul_cancel _ hAu, mul_one]
 
 /-- `(q − q̄)[m] = q^m − q̄^m`. -/
-theorem sub_mul_qint (q qi : R) : ∀ m, (q - qi) * qint q qi m = q ^ m - qi ^ m
-  | 0 => by simp [qint]
-  | m + 1 => by
-    rw [qint_succ, mul_add, ← mul_assoc, mul_comm (q - qi) qi, mul_assoc, sub_mul_qint q qi m]
-    ring
+theorem sub_mul_qint (q qi : R) (m : ℕ) : (q - qi) * qIntSym q qi m = q ^ m - qi ^ m := by
+  rw [mul_comm]; exact QStep.qIntSym_mul_stepTwo q qi m
 
 /-- `1 − q^{2m} = −q^m (q − q̄) [m]`. -/
 theorem one_sub_qsq_pow (q qi : R) (hqq : q * qi = 1) (m : ℕ) :
-    1 - (q ^ 2) ^ m = -q ^ m * (q - qi) * qint q qi m := by
+    1 - (q ^ 2) ^ m = -q ^ m * (q - qi) * qIntSym q qi m := by
   have h1 : q ^ m * qi ^ m = 1 := by rw [← mul_pow, hqq, one_pow]
   rw [mul_assoc, sub_mul_qint]
   linear_combination -h1
@@ -80,8 +80,8 @@ variable {A : Type*} [Ring A] [Algebra R A] {T : MarkovTrace R A}
 theorem tr_sym_eq_schurPrincipal [BraidedTower T] (q qi h : R) (hqq : q * qi = 1)
     (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2) ^ i))
     (hq : ∀ m, T.g m * T.g m = h • T.g m + 1) (hqh : q * h + 1 = q * q) (N : ℕ) (hN : 1 ≤ N)
-    (hz : qint q qi N * T.z = q ^ N) (b k : ℕ) :
-    q ^ ((k + 1) * (N - 1)) * qint q qi N ^ (k + 1) * T.tr (Sym T q b k)
+    (hz : qIntSym q qi N * T.z = q ^ N) (b k : ℕ) :
+    q ^ ((k + 1) * (N - 1)) * qIntSym q qi N ^ (k + 1) * T.tr (Sym T q b k)
       = QOU.QBeta.WenzlWeight.schurPrincipal N (q ^ 2) (rowDiagram (k + 1)) * symScalar q k := by
   have hAu : IsUnit (∏ j ∈ range (k + 1), (1 - (q ^ 2) ^ (j + 1))) :=
     IsUnit.prod_iff.mpr fun i _ => hgen _ (by omega)
@@ -90,12 +90,12 @@ theorem tr_sym_eq_schurPrincipal [BraidedTower T] (q qi h : R) (hqq : q * qi = 1
   have hrow := schurPrincipal_row (q ^ 2) hgen N (k + 1)
   have hA : ∏ j ∈ range (k + 1), (1 - (q ^ 2) ^ (j + 1))
       = (∏ j ∈ range (k + 1), (-q ^ (j + 1) * (q - qi))) *
-          ∏ j ∈ range (k + 1), qint q qi (j + 1) := by
+          ∏ j ∈ range (k + 1), qIntSym q qi (j + 1) := by
     rw [← prod_mul_distrib]
     exact prod_congr rfl fun j _ => one_sub_qsq_pow q qi hqq (j + 1)
   have hB : ∏ j ∈ range (k + 1), (1 - (q ^ 2) ^ (N + j))
       = (∏ j ∈ range (k + 1), (-q ^ (N + j) * (q - qi))) *
-          ∏ j ∈ range (k + 1), qint q qi (N + j) := by
+          ∏ j ∈ range (k + 1), qIntSym q qi (N + j) := by
     rw [← prod_mul_distrib]
     exact prod_congr rfl fun j _ => one_sub_qsq_pow q qi hqq (N + j)
   have hP : q ^ ((k + 1) * (N - 1)) * ∏ j ∈ range (k + 1), (-q ^ (j + 1) * (q - qi))
@@ -108,6 +108,6 @@ theorem tr_sym_eq_schurPrincipal [BraidedTower T] (q qi h : R) (hqq : q * qi = 1
     ← mul_assoc, hrow, hB, hA]
   linear_combination
     (q ^ ((k + 1) * (N - 1)) * ∏ j ∈ range (k + 1), (-q ^ (j + 1) * (q - qi))) * hHC
-      + symScalar q k * (∏ j ∈ range (k + 1), qint q qi (N + j)) * hP
+      + symScalar q k * (∏ j ∈ range (k + 1), qIntSym q qi (N + j)) * hP
 
 end QOU.MassTheory.MTower.ColourWeightWenzl

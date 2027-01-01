@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "demazure1974",
+  "type": "article-journal",
+  "title": "Une nouvelle formule des caractères",
+  "author": [
+    {
+      "family": "Demazure",
+      "given": "Michel"
+    }
+  ],
+  "container-title": "Bulletin des Sciences Mathématiques. Deuxième Série",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "volume": "98",
+  "page": "163-172",
+  "note": "ACCESS: bibliography entry only (light ingest, owner 2026-12-04); no full text read or held. Author, title, journal, volume, pages and year verified 2026-12-28 against zbMATH Zbl 0365.17005 (Bull. Sci. Math., II. Sér. 98 (1974), 163-172; zbMATH files the issue under 1975). Identified from the citing Lean comment at FlavourRankThreeVirtualReebAndBarGradeCartan.lean (M. Demazure, Bull. Sci. Math. (2) 98 (1974), 163-172); the other site (a crystal Character.lean beside kashiwara1990-duke) gives the key only and is read as the same Demazure character formula paper. No DOI recorded."
+}

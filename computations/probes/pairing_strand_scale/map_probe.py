@@ -1,4 +1,6 @@
 import json, os, sys
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'tools', 'qou-substrate', 'python'))
 from mpmath import mp, mpf
 from qou_substrate.precision import set_compute_dps
@@ -17,4 +19,6 @@ for k, b in L2.items():
 F = {'F1': 1+y11**2, 'F2': 1/(1-y11**2), 'F3': 2/(1+y2)}
 for k, v in F.items():
     out[k] = {'value': f(v), 'inside_1.026_1.093': bool(mpf('1.026') <= v <= mpf('1.093'))}
-json.dump(q0_stamped(out, "proton"), open('map.witness.json', 'w'), indent=1, default=_mpf_strict_json_default); print(out)
+with (_HERE / 'map.witness.json').open('w', encoding='utf-8') as _wf:
+    json.dump(q0_stamped({'scriptFile': Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+print(out)

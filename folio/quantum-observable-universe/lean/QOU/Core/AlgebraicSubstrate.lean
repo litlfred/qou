@@ -5,8 +5,6 @@ import QOU.BringsSurface.DominationTowers
 import QOU.BringsSurface.DominationSqueeze
 import QOU.BringsSurface.TwoFiltrationBridgeGeneral
 import QOU.BringsSurface.TwoFiltrationBridgeSmallCases
-import QOU.BringsSurface.JointGaloisBraidFigure8
-import QOU.BringsSurface.JointGaloisBraidDischarged
 import QOU.BringsSurface.AdelicSubstrate
 import QOU.BringsSurface.MotivicSubstrate
 -- `MotivicSubstrateTrivial` deliberately NOT aggregated here:
@@ -31,8 +29,8 @@ Aggregator module for the algebraic-substrate chapter:
 
 - **Adelic substrate** (`AdelicBaseRing.lean`) — the rational adele
   ring `𝔸_ℚ` interface used for Tate-thesis factorisations.
-- **Reeb infinitesimal** (`ReebEpsilon.lean`) — the categorical
-  primitive `ε = d/dt|_{t=0} Φ_t` of the Reeb flow.
+- **Reeb infinitesimal** (`ReebEpsilon.lean`) — a positive
+  infinitesimal scalar `ε`, and how the Reeb step with unit `1 + ε` acts on weights.
 - **`q = 1 + ε`** (`QFromEpsilon.lean`) — the substrate parameter
   as a derived surreal-valued scalar.
 - **Surreal rate calculus** (`SurrealRateCalculus.lean`) — the

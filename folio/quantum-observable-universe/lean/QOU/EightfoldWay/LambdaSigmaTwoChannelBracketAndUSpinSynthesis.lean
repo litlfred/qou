@@ -55,7 +55,7 @@ namespace QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis
 open QOU.Eightfold.USpinColemanGlashowLambdaSigma
   (Op2 Op3 qUpRat qDownRat qStrangeRat)
 open QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit
-  (op21Sigma0 op21V projDiquarkLambda projDiquarkSigma0
+  (op21Sigma0 op21Sigma1 op21Sigma1Inv op21V projDiquarkLambda projDiquarkSigma0
    projDiquarkLambda_eq projDiquarkSigma0_eq qBracket3 trace_projDiquark_V_and_V3_split)
 
 /-! ## §1 2D Commutant Completeness on `S^{(2,1)}` Over `H₂(R, q) = ⟨σ₁⟩` (`[CommRing R]`) -/
@@ -300,6 +300,58 @@ theorem borromean_to_one_crossing_ratio_pos_of_gt_one {R : Type*}
   have hq41 : 0 < q ^ 4 + 1 := by positivity
   have hq421 : 0 < q ^ 4 + q ^ 2 + 1 := by positivity
   exact ⟨mul_pos (mul_pos (pow_pos hq2m1 3) hq41) hq421, by positivity⟩
+
+/-! ### Every item in one statement -/
+
+/-- **The commutant of the diquark exchange and the two splittings**, every item of
+`prop:lambda-sigma-diquark-commutant-and-borromean-ratio`. In Lean `op21Sigma0` is `σ₁`, `op21V` is `V = σ₁ σ₂⁻¹`, and
+`projDiquarkLambda` and `projDiquarkSigma0` are `P_Λ = q - σ₁` and `P_Σ = σ₁ + q⁻¹`. (0) `V σ₂ = σ₁` when `q q⁻¹ = 1`. (1) When a
+combination of the two operators vanishes, and that every combination commutes with `σ₁`. (2) What commutes with `σ₁` is such a
+combination, after multiplication by `[2]`, and with unique coefficients if `[2]` is a unit. (3) The one-crossing splitting and the
+exchange splitting are `[2]²`. (4) The ratio of the Borromean splitting to the one-crossing splitting. (5) The splitting of
+`α σ₁ + β V³`. (6) Both coefficients in (4) are positive for `q > 1`. -/
+theorem diquark_commutant_and_borromean_ratio :
+    (∀ {R : Type*} [CommRing R] (q qi : R),
+      (∀ α β : R, (Op2.smul α (projDiquarkLambda q qi) + Op2.smul β (projDiquarkSigma0 q qi) = 0 ↔
+          α * (q + qi) = 0 ∧ β * (q + qi) = 0 ∧ α = β) ∧
+        (IsUnit (q + qi) → (Op2.smul α (projDiquarkLambda q qi) + Op2.smul β (projDiquarkSigma0 q qi) = 0 ↔ α = 0 ∧ β = 0)) ∧
+        (Op2.smul α (projDiquarkLambda q qi) + Op2.smul β (projDiquarkSigma0 q qi)) * op21Sigma0 q qi =
+          op21Sigma0 q qi * (Op2.smul α (projDiquarkLambda q qi) + Op2.smul β (projDiquarkSigma0 q qi))) ∧
+      ∀ M : Op2 R, (M * op21Sigma0 q qi = op21Sigma0 q qi * M →
+          Op2.smul (q + qi) M = Op2.smul M.a00 (projDiquarkLambda q qi) + Op2.smul M.a11 (projDiquarkSigma0 q qi)) ∧
+        ∀ u : R, u * (q + qi) = 1 →
+          (M * op21Sigma0 q qi = op21Sigma0 q qi * M ↔
+            M = Op2.smul (u * M.a00) (projDiquarkLambda q qi) + Op2.smul (u * M.a11) (projDiquarkSigma0 q qi)) ∧
+          (M * op21Sigma0 q qi = op21Sigma0 q qi * M ↔
+            ∃! p : R × R, M = Op2.smul p.1 (projDiquarkLambda q qi) + Op2.smul p.2 (projDiquarkSigma0 q qi))) ∧
+    (∀ {R : Type*} [CommRing R] (q qi : R), q * qi = 1 →
+      op21V q qi * op21Sigma1 q qi = op21Sigma0 q qi ∧
+      (projDiquarkSigma0 q qi * op21Sigma0 q qi).trace - (projDiquarkLambda q qi * op21Sigma0 q qi).trace = (q + qi) ^ 2 ∧
+      (projDiquarkLambda q qi * (Op2.smul q 1 - op21Sigma0 q qi)).trace -
+        (projDiquarkSigma0 q qi * (Op2.smul q 1 - op21Sigma0 q qi)).trace = (q + qi) ^ 2 ∧
+      q ^ 5 * (q ^ 2 + 1) ^ 2 * ((projDiquarkLambda q qi * op21V q qi ^ 3).trace - (projDiquarkSigma0 q qi * op21V q qi ^ 3).trace) =
+        (q ^ 2 - 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) *
+          ((projDiquarkSigma0 q qi * op21Sigma0 q qi).trace - (projDiquarkLambda q qi * op21Sigma0 q qi).trace) ∧
+      ∀ α β : R, (projDiquarkSigma0 q qi * (Op2.smul α (op21Sigma0 q qi) + Op2.smul β (op21V q qi ^ 3))).trace -
+          (projDiquarkLambda q qi * (Op2.smul α (op21Sigma0 q qi) + Op2.smul β (op21V q qi ^ 3))).trace =
+        α * (q + qi) ^ 2 - β * ((q - qi) ^ 3 * (q ^ 2 + qi ^ 2) * (q ^ 2 + 1 + qi ^ 2))) ∧
+    ∀ {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q : R), 1 < q →
+      0 < (q ^ 2 - 1) ^ 3 * (q ^ 4 + 1) * (q ^ 4 + q ^ 2 + 1) ∧ 0 < q ^ 5 * (q ^ 2 + 1) ^ 2 := by
+  refine ⟨fun q qi => ⟨fun α β => ⟨?_, fun hu => ?_, span_diquark_projectors_commutes_sigma1 q qi α β⟩, fun M =>
+    commutant_h2_iff_unique_diquark_projector_comb q qi M⟩, fun q qi h => ⟨?_, ?_⟩,
+    fun q hq => borromean_to_one_crossing_ratio_pos_of_gt_one q hq⟩
+  · rw [(diquark_projectors_linear_independent q qi α β).1, sub_eq_zero]
+  · obtain ⟨u, hu⟩ := hu.exists_left_inv
+    exact (diquark_projectors_linear_independent q qi α β).2 u hu
+  · ext <;> simp [op21V, op21Sigma0, op21Sigma1, op21Sigma1Inv]
+    · linear_combination (-qi) * h
+    · linear_combination h
+    · linear_combination q * h
+  · have k := fun α β => borromean_v3_to_one_crossing_hyperfine_ratio h α β
+    refine ⟨(k 0 0).1, (k 0 0).2.1, (k 0 0).2.2.1, fun α β => ?_⟩
+    have e : qBracket3 q qi = q ^ 2 + 1 + qi ^ 2 := by unfold qBracket3; ring
+    rw [← e]
+    exact (k α β).2.2.2
 
 end TwoChannelHyperfineRatio
 

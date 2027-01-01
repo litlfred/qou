@@ -58,7 +58,7 @@ theorem isInvariant_galAction :
       rw [← algebraMap_galAction A K L B σ b, hb σ]
   obtain ⟨x, hx⟩ := hfix
   have hint : IsIntegral A x := by
-    rw [← isIntegral_algebraMap_iff (algebraMap K L).injective, hx]
+    rw [← isIntegral_algebraMap_iff (A := K) (B := L), hx]
     exact (IsIntegralClosure.isIntegral_iff (R := A) (A := B)).2 ⟨b, rfl⟩
   obtain ⟨a, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.1 hint
   refine ⟨a, IsIntegralClosure.algebraMap_injective B A L ?_⟩
@@ -106,7 +106,11 @@ theorem sum_frobCount [Fintype (L ≃ₐ[K] L)] (Ps : Finset (Ideal A))
   have key := sum_twisted_eq (G := L ≃ₐ[K] L) Ps hWfin.toFinset hfinP (fun Q => by simp)
     (fun P hP => by
       haveI := (hfinP P hP).1
-      obtain ⟨Q, hQ, hQo⟩ := Ideal.exists_ideal_liesOver_maximal_of_isIntegral P B
+      haveI : IsDomain A := (IsFractionRing.injective A K).isDomain (algebraMap A K)
+      haveI : FaithfulSMul A B := (faithfulSMul_iff_algebraMap_injective A B).2
+        fun a b h => smul_left_injective A (one_ne_zero (α := B))
+          (by simpa [Algebra.smul_def] using h)
+      obtain ⟨Q, hQ, hQo⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := B) P
       exact ⟨Q, by simpa [← hQo.over] using ⟨hQ, hP⟩, hQo.over.symm⟩)
     (fun σ => (hTfin σ).toFinset) (fun σ Q => by
       rw [Set.Finite.mem_toFinset, Set.Finite.mem_toFinset]

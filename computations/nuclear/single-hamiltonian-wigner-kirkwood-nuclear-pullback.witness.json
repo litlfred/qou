@@ -1,0 +1,376 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0 + sympy 1.14.0",
+  "computedAt": "2026-12-30T23:21:43.016297+00:00",
+  "commitSha": "9be5bcd91acaac6afd9eeec0f33f7329736103cf",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact SymPy verification of all 11 Wigner-Kirkwood (hbar^0, hbar^2, beyond-ETF) Stage-T2 identities (0 defects)"
+    },
+    {
+      "name": "order_hbar0_positive_S4_Yukawa_surface_and_Gauss_eta_C_verified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Order hbar^0 yields S_4^kin > 0, PNM excess > 0, positive Yukawa surface tension, and Gauss eta_C(208Pb~0.27, 270Ds~0.33)"
+    },
+    {
+      "name": "order_hbar2_Kirzhnits_Slater_and_Thomas_SO_signs_verified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Order hbar^2 yields positive Kirzhnits 1/36 gradient (1/9 Weizsacker), exact Slater cubic ratio, and attractive Thomas SO density"
+    },
+    {
+      "name": "dual_engine_flint120_vs_mpmath100_parity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent 120-dps python-flint arb vs 100-dps mpmath certification (0 quadrature calls, < 1e-80)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 220,
+  "computation": "single-hamiltonian-wigner-kirkwood-nuclear-pullback",
+  "scriptFile": "single_hamiltonian_wigner_kirkwood_nuclear_pullback_probe.py",
+  "scriptHash": "8a5842a41609",
+  "scriptCommitSha": "9be5bcd91acaac6afd9eeec0f33f7329736103cf",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/single_hamiltonian_wigner_kirkwood_nuclear_pullback_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/single_hamiltonian_wigner_kirkwood_nuclear_pullback_probe.py"
+  },
+  "description": "Zero-fit 120/100/85-dps dual-engine (flint.arb + mpmath + exact SymPy) first-principles single-Hamiltonian Wigner-Kirkwood (ETF hbar^0, hbar^2) pullback of QOU nuclear binding, certifying automatic emergence of S_4^kin > 0, Yukawa surface tension, Gauss-law proton softening eta_C, Kirzhnits 1/36 gradient, Dirac-Slater exchange, and Thomas spin-orbit density alongside the honest beyond-ETF completeness ledger (fake_retirements = 0).",
+  "contentBlock": "QOU.Nuclear.SingleHamiltonianWignerKirkwoodNuclearPullbackBridge",
+  "parameters": {
+    "flint_working_dps": 120,
+    "mpmath_crosscheck_dps": 100,
+    "output_dps": 85,
+    "duration_ms": 488
+  },
+  "data": {
+    "protocol": {
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "quadrature_calls": 0,
+      "flint_working_dps": 120,
+      "mpmath_crosscheck_dps": 100,
+      "output_dps": 85,
+      "lean_module": "QOU.Nuclear.SingleHamiltonianWignerKirkwoodNuclearPullbackBridge",
+      "audit_doc": "docs/audits/2026-12-30-single-hamiltonian-wigner-kirkwood-nuclear-pullback-audit.md"
+    },
+    "single_hamiltonian_order_by_order_scales_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "E_F_QOU_MeV": "35.02305653451440069423861105257035158542309620162221698025063281242115584722309134057",
+      "hbar0_t0_bulk_kinetic_MeV": "21.01383392070864041654316663154221095125385772097333018815037968745269350833385480434",
+      "hbar0_S2_kin_MeV": "11.67435217817146689807953701752345052847436540054073899341687760414038528240769711352",
+      "hbar0_S4_kin_MeV": "0.4323834140063506258547976673156833529064579777978051479043288001533476030521369301305",
+      "hbar0_S6_kin_MeV": "0.1120994036312760881845771730077697581609335497994309642714926518916086378283317967005",
+      "hbar0_PNM_quartic_plus_excess_MeV": "0.6691959727378221119286776681932132023521117005589862823805701708539055829875334040974",
+      "hbar0_Yukawa_r2_fm2": "11.99326988763425398898911805236342098476006573623389774153257578544642893250520717973",
+      "hbar0_Yukawa_J0_MeV_fm3": "-501.0808259722374975926400011692070071804861322218122361326237874946252158197641560526",
+      "hbar0_Yukawa_C_surf_MeV_fm5": "500.7997984503113325474081683039901131663679794295488301435357401097838472267509749580",
+      "hbar0_Yukawa_a_S_Fermi_profile_MeV": "44.81080559742178767257896748612963816561703977854990485274487123690886872068916435469",
+      "hbar2_Kirzhnits_1_36_a_S_MeV": "1.042784560533477415582767122036655405812318302359101420832545144855387255885997232375",
+      "hbar2_Weizsacker_1_4_a_S_MeV": "9.385061044801296740244904098329898652310864721231912787492906303698485302973975091377",
+      "hbar2_Thomas_W0_QOU_MeV_fm5": "69.53165146629200480919174850240891542051093055545063424089680624060277363583182901956",
+      "hbar2_Thomas_SO_a_S_MeV": "-0.7733328732100326454228726958427886638617495630572901984769146594461339711517228443370"
+    },
+    "sympy_exact_verification": {
+      "total_symbolic_defects": 0,
+      "checks_count": 11,
+      "checks": {
+        "hbar0_fermi_I2_coeff_defect": "0",
+        "hbar0_fermi_I4_coeff_defect": "0",
+        "hbar0_fermi_I6_coeff_defect": "0",
+        "hbar0_fermi_S4_over_S2_defect": "0",
+        "hbar0_pnm_cube_gap_172_defect": "0",
+        "hbar0_yukawa_surface_folding_defect": "0",
+        "hbar0_gauss_proton_softening_defect": "0",
+        "hbar2_kirzhnits_vs_weizsacker_defect": "0",
+        "hbar2_dirac_slater_cubic_ratio_defect": "0",
+        "hbar2_thomas_spin_orbit_defect": "0",
+        "beyond_etf_8Delta_obstruction_defect": "0"
+      }
+    },
+    "landmark_nuclei_9_etf_audit": [
+      {
+        "nuclide": "16O",
+        "Z": 8,
+        "N": 8,
+        "A": 16,
+        "asymmetry_I": "0",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0",
+        "hbar0_gauss_eta_C": "0.05521579136570852899405972170856467339380367543660865022390778656280498094105914372865",
+        "hbar0_gauss_omega_p_over_omega_0": "0.972000107322",
+        "hbar0_E_Coul_dir_MeV": "18.7223256427",
+        "hbar2_E_Coul_Slater_ex_MeV": "-3.57413325793",
+        "hbar2_Slater_over_dir_pct": "19.090221",
+        "stage_t2_slater_cubic_rel_resid": "2.6400429e-120",
+        "B_smooth_ETF_only_MeV": "131.829441067",
+        "B_exp_AME2020_MeV": "127.6193",
+        "smooth_ETF_minus_exp_MeV": "4.210141067",
+        "smooth_ETF_rel_err_pct": "3.2989846"
+      },
+      {
+        "nuclide": "40Ca",
+        "Z": 20,
+        "N": 20,
+        "A": 40,
+        "asymmetry_I": "0",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0",
+        "hbar0_gauss_eta_C": "0.1104262165045398888934402529760806503562365059937966725033676457705827540104748342581",
+        "hbar0_gauss_omega_p_over_omega_0": "0.943172191859",
+        "hbar0_E_Coul_dir_MeV": "86.2170467443",
+        "hbar2_E_Coul_Slater_ex_MeV": "-8.93533314481",
+        "hbar2_Slater_over_dir_pct": "10.363766",
+        "stage_t2_slater_cubic_rel_resid": "2.5952677e-120",
+        "B_smooth_ETF_only_MeV": "363.313473206",
+        "B_exp_AME2020_MeV": "342.0522",
+        "smooth_ETF_minus_exp_MeV": "21.26127321",
+        "smooth_ETF_rel_err_pct": "6.2157978"
+      },
+      {
+        "nuclide": "48Ca",
+        "Z": 20,
+        "N": 28,
+        "A": 48,
+        "asymmetry_I": "0.1666666667",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.0161308705004",
+        "hbar0_gauss_eta_C": "0.1039150482637889039142422581008563567208602693678244440859593883335455911365738663558",
+        "hbar0_gauss_omega_p_over_omega_0": "0.946617637558",
+        "hbar0_E_Coul_dir_MeV": "81.1333472901",
+        "hbar2_E_Coul_Slater_ex_MeV": "-8.40847041932",
+        "hbar2_Slater_over_dir_pct": "10.363766",
+        "stage_t2_slater_cubic_rel_resid": "2.7682856e-120",
+        "B_smooth_ETF_only_MeV": "444.592521505",
+        "B_exp_AME2020_MeV": "416.0012",
+        "smooth_ETF_minus_exp_MeV": "28.59132151",
+        "smooth_ETF_rel_err_pct": "6.8728940"
+      },
+      {
+        "nuclide": "90Zr",
+        "Z": 40,
+        "N": 50,
+        "A": 90,
+        "asymmetry_I": "0.1111111111",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.00595026685546",
+        "hbar0_gauss_eta_C": "0.1729772648623494705672697797519288934666782865466386868492402378596935654375620984485",
+        "hbar0_gauss_omega_p_over_omega_0": "0.909407903604",
+        "hbar0_E_Coul_dir_MeV": "263.183683624",
+        "hbar2_E_Coul_Slater_ex_MeV": "-17.1826405182",
+        "hbar2_Slater_over_dir_pct": "6.5287636",
+        "stage_t2_slater_cubic_rel_resid": "5.5149440e-120",
+        "B_smooth_ETF_only_MeV": "831.243492109",
+        "B_exp_AME2020_MeV": "783.8966",
+        "smooth_ETF_minus_exp_MeV": "47.34689211",
+        "smooth_ETF_rel_err_pct": "6.0399410"
+      },
+      {
+        "nuclide": "132Sn",
+        "Z": 50,
+        "N": 82,
+        "A": 132,
+        "asymmetry_I": "0.2424242424",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.200206146696",
+        "hbar0_gauss_eta_C": "0.1912831396242841565926460033792422701294903422490638822500293513673245414985141260430",
+        "hbar0_gauss_omega_p_over_omega_0": "0.899286862117",
+        "hbar0_E_Coul_dir_MeV": "361.938831490",
+        "hbar2_E_Coul_Slater_ex_MeV": "-20.3638292878",
+        "hbar2_Slater_over_dir_pct": "5.6263179",
+        "stage_t2_slater_cubic_rel_resid": "3.4923805e-120",
+        "B_smooth_ETF_only_MeV": "1169.31970354",
+        "B_exp_AME2020_MeV": "1102.8432",
+        "smooth_ETF_minus_exp_MeV": "66.47650354",
+        "smooth_ETF_rel_err_pct": "6.0277384"
+      },
+      {
+        "nuclide": "208Pb",
+        "Z": 82,
+        "N": 126,
+        "A": 208,
+        "asymmetry_I": "0.2115384615",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.182218862482",
+        "hbar0_gauss_eta_C": "0.2717288989695187759545327025252016361205418525721947878414951118364434233510192365928",
+        "hbar0_gauss_omega_p_over_omega_0": "0.853388013175",
+        "hbar0_E_Coul_dir_MeV": "836.552256089",
+        "hbar2_E_Coul_Slater_ex_MeV": "-33.8445006234",
+        "hbar2_Slater_over_dir_pct": "4.0457127",
+        "stage_t2_slater_cubic_rel_resid": "3.0708841e-120",
+        "B_smooth_ETF_only_MeV": "1732.65103771",
+        "B_exp_AME2020_MeV": "1636.4302",
+        "smooth_ETF_minus_exp_MeV": "96.22083771",
+        "smooth_ETF_rel_err_pct": "5.8799231"
+      },
+      {
+        "nuclide": "238U",
+        "Z": 92,
+        "N": 146,
+        "A": 238,
+        "asymmetry_I": "0.2268907563",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.276436896148",
+        "hbar0_gauss_eta_C": "0.2918687927792961308056884106392427147482651366177583499213174354570359372038124414260",
+        "hbar0_gauss_omega_p_over_omega_0": "0.841505322158",
+        "hbar0_E_Coul_dir_MeV": "1006.78441491",
+        "hbar2_E_Coul_Slater_ex_MeV": "-37.7238089190",
+        "hbar2_Slater_over_dir_pct": "3.7469600",
+        "stage_t2_slater_cubic_rel_resid": "5.9341644e-120",
+        "B_smooth_ETF_only_MeV": "1924.74954792",
+        "B_exp_AME2020_MeV": "1801.6887",
+        "smooth_ETF_minus_exp_MeV": "123.0608479",
+        "smooth_ETF_rel_err_pct": "6.8303058"
+      },
+      {
+        "nuclide": "270Ds",
+        "Z": 110,
+        "N": 160,
+        "A": 270,
+        "asymmetry_I": "0.1851851852",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.138534233657",
+        "hbar0_gauss_eta_C": "0.3352050079757026317265412057623169617058149581918630338991890193268900086829245644610",
+        "hbar0_gauss_omega_p_over_omega_0": "0.815349613371",
+        "hbar0_E_Coul_dir_MeV": "1380.01539289",
+        "hbar2_E_Coul_Slater_ex_MeV": "-45.9014506578",
+        "hbar2_Slater_over_dir_pct": "3.3261550",
+        "stage_t2_slater_cubic_rel_resid": "4.7523803e-120",
+        "B_smooth_ETF_only_MeV": "2081.41237949"
+      },
+      {
+        "nuclide": "298Fl",
+        "Z": 114,
+        "N": 184,
+        "A": 298,
+        "asymmetry_I": "0.2348993289",
+        "hbar0_fermi_quartic_plus_excess_MeV": "0.398038116102",
+        "hbar0_gauss_eta_C": "0.3362623759614882316596002413016193930841880950061311976909457458652928338685602160329",
+        "hbar0_gauss_omega_p_over_omega_0": "0.814700941474",
+        "hbar0_E_Coul_dir_MeV": "1434.24748276",
+        "hbar2_E_Coul_Slater_ex_MeV": "-46.5827509947",
+        "hbar2_Slater_over_dir_pct": "3.2478879",
+        "stage_t2_slater_cubic_rel_resid": "3.4637020e-120",
+        "B_smooth_ETF_only_MeV": "2265.68815590"
+      }
+    ],
+    "exhaustive_completeness_ledger": {
+      "total_terms_classified": 13,
+      "derived_order_hbar0_count": 6,
+      "derived_order_hbar2_count": 3,
+      "beyond_etf_correlations_count": 4,
+      "smooth_ETF_only_7_landmark_RMS_MeV": "67.981622",
+      "terms": [
+        {
+          "term_id": "T01_bulk_TF_kinetic",
+          "origin": "Order_hbar0_H_QOU",
+          "formula": "t_0 = (3/5) E_F = (3/10) (hbar k_F)^2 / m_N",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T02_kinetic_symmetry_S2",
+          "origin": "Order_hbar0_H_QOU",
+          "formula": "S_2^kin = (5/9) t_0 = (1/3) E_F",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T03_quartic_kinetic_symmetry_S4_and_full_5_over_3",
+          "origin": "Order_hbar0_H_QOU",
+          "formula": "S_4^kin = (5/243) t_0 = (1/81) E_F = S_2^kin / 27 > 0 (#22065)",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T04_direct_Yukawa_bulk_surface_curvature",
+          "origin": "Order_hbar0_H_QOU",
+          "formula": "E_dir = (1/2) J_0 rho^2 + (|J_0|/(2 m^2)) (grad rho)^2 (<r^2>_Yuk = 6/m^2, #22067)",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T05_direct_Coulomb_and_diffuseness",
+          "origin": "Order_hbar0_H_QOU",
+          "formula": "E_C^dir = (3/5) Z(Z-1) e^2 / R - (pi^2/2) (a/R)^2 Z e^2 / R",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T06_Gauss_law_proton_harmonic_softening_eta_C",
+          "origin": "Order_hbar0_H_QOU",
+          "formula": "omega_p^2 = omega_0^2 (1 - eta_C), eta_C = (Z-1) e^2 / (m_N omega_0^2 R^3) (#22065)",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T07_Kirzhnits_1_over_36_kinetic_surface_gradient",
+          "origin": "Order_hbar2_H_QOU",
+          "formula": "tau_2 = (1/36) (grad rho)^2 / rho + (1/3) laplacian(rho) = (1/9) tau_vW",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T08_Dirac_Slater_Coulomb_exchange",
+          "origin": "Order_hbar2_H_QOU",
+          "formula": "E_C^ex = -(3/4) (3/(2 pi))^(2/3) (e^2 / r_0) Z^(4/3) / A^(1/3)",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T09_Thomas_spin_orbit_smooth_surface_density",
+          "origin": "Order_hbar2_H_QOU",
+          "formula": "E_SO^(2) = -(m_N / hbar^2) W_0^2 rho (grad rho)^2 < 0",
+          "emerges_automatically": "YES"
+        },
+        {
+          "term_id": "T10_Strutinsky_discrete_shell_oscillations",
+          "origin": "Beyond_ETF_quantum_diagonalization",
+          "formula": "delta E_shell (magic closures 28, 50, 82, 126 from H_QOU mean field)",
+          "emerges_automatically": "NO_requires_quantum_spectrum"
+        },
+        {
+          "term_id": "T11_BCS_Kramers_pairing_odd_even_staggering",
+          "origin": "Beyond_ETF_many_body_pairing",
+          "formula": "Delta_pair = 3 w_tet / sqrt(A) (8 Delta second-difference obstruction)",
+          "emerges_automatically": "NO_requires_BCS_condensate"
+        },
+        {
+          "term_id": "T12_Wigner_T0_congruence_cusp",
+          "origin": "Beyond_ETF_many_body_np_correlation",
+          "formula": "E_Wigner proportional to |N - Z| / A (non-analytic cusp at N = Z)",
+          "emerges_automatically": "NO_requires_T0_np_pairing"
+        },
+        {
+          "term_id": "T13_collective_quadrupole_triaxial_ZPE",
+          "origin": "Beyond_ETF_collective_vibration",
+          "formula": "E_ZPE(beta_2, beta_4, gamma) (#22000 / #21955)",
+          "emerges_automatically": "NO_requires_GCM_or_collective_Hamiltonian"
+        }
+      ]
+    },
+    "cross_engine_certification": {
+      "max_flint120_vs_mpmath100_diff": "2.1985288e-85",
+      "max_flint_arb_ball_radius": "4.5136850e-118",
+      "max_stage_t2_algebraic_resid": "0",
+      "elapsed_seconds_str": "0.488256"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

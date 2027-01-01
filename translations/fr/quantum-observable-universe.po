@@ -4,13 +4,13 @@ msgstr ""
 "Language: fr\n"
 
 #. The paper's title (quantum-observable-universe.ts).
-#: folio/quantum-observable-universe/quantum-observable-universe.ts:15
+#: folio/meqou-foundations/meqou-foundations.ts:15
 msgctxt "title"
 msgid "The Mechanics and Elements of Quantum Observable Universes"
 msgstr "La mécanique et les éléments des univers observables quantiques"
 
 #. The paper's abstract (quantum-observable-universe.ts).
-#: folio/quantum-observable-universe/quantum-observable-universe.ts:20
+#: folio/meqou-foundations/meqou-foundations.ts:20
 msgctxt "abstract"
 msgid ""
 "This is a $\\textcolor{b3261e}{\\textbf{work in progress}}$ (see the <a0>work plan</a0>), with its <a1>source on GitHub</a1>.  $\\textbf{All definitions are provisional}$, and $\\textbf{the material is in a state of flux}$: results, conventions and status labels may change between versions, and open questions and known inconsistencies are flagged in the text.  Meaningful contributions are welcome: see the Authors' Note for the contribution policy, the open problems, and a summary of how the model's mass, charge, $\\beta$-decay and binding values compare with experiment.\n"

@@ -1,4 +1,6 @@
 import QOU.StandardModel.HeckeH3Model
+import Mathlib.Algebra.RingQuot
+import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Tactic
 /-
   Checks of three assertions in the external discussion reviewed in
@@ -79,6 +81,77 @@ theorem model_bracket_lands_in_W {R : Type*} [CommRing R] (h : R) :
   bracket_lands_in_W (model_rel h)
 
 end Model
+
+section Presented
+
+variable {R : Type*} [CommRing R]
+
+/-- The relations of `H₃(q)`, with `h = q - q⁻¹`. -/
+inductive PresRel (h : R) : FreeAlgebra R (Fin 2) → FreeAlgebra R (Fin 2) → Prop
+  | quad (i : Fin 2) : PresRel h (FreeAlgebra.ι R i * FreeAlgebra.ι R i) (h • FreeAlgebra.ι R i + 1)
+  | braid : PresRel h (FreeAlgebra.ι R 0 * FreeAlgebra.ι R 1 * FreeAlgebra.ι R 0)
+      (FreeAlgebra.ι R 1 * FreeAlgebra.ι R 0 * FreeAlgebra.ι R 1)
+
+/-- The algebra `H₃(q)`, presented by `σ₀`, `σ₁` and the two kinds of relations. -/
+abbrev Pres (h : R) : Type _ := RingQuot (PresRel h)
+
+/-- The generator `σ_i` of `H₃(q)`. -/
+def pres (h : R) (i : Fin 2) : Pres h := RingQuot.mkAlgHom R (PresRel h) (FreeAlgebra.ι R i)
+
+theorem pres_rel (h : R) : HeckeH3Rel h (pres h 0) (pres h 1) where
+  quad_a := by simpa [pres] using RingQuot.mkAlgHom_rel R (PresRel.quad (h := h) 0)
+  quad_b := by simpa [pres] using RingQuot.mkAlgHom_rel R (PresRel.quad (h := h) 1)
+  braid := by simpa [pres] using RingQuot.mkAlgHom_rel R (PresRel.braid (h := h))
+
+/-- `H₃(q)` is universal among the algebras with two elements that satisfy its relations. -/
+theorem exists_hom {A : Type*} [Ring A] [Algebra R A] {h : R} {a b : A} (H : HeckeH3Rel h a b) :
+    ∃ f : Pres h →ₐ[R] A, f (pres h 0) = a ∧ f (pres h 1) = b := by
+  refine ⟨RingQuot.liftAlgHom R ⟨FreeAlgebra.lift R ![a, b], fun x y r => ?_⟩, ?_, ?_⟩
+  · cases r with
+    | quad i => fin_cases i <;> simp [H.quad_a, H.quad_b]
+    | braid => simp [H.braid]
+  · simp [pres]
+  · simp [pres]
+
+/-- Over a nontrivial ring `[σ₀, σ₁]` is not a combination of `1`, `σ₀`, `σ₁`, `V` in `H₃(q)`:
+its coefficient on `T₁₀` is `-1`. So `W` is not closed under the commutator. -/
+theorem commutator_ne_combination [Nontrivial R] (h x y z t : R) :
+    pres h 0 * pres h 1 - pres h 1 * pres h 0 ≠
+      x • 1 + y • pres h 0 + z • pres h 1 + t • vertex h (pres h 0) (pres h 1) := fun e => by
+  obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
+  refine QOU.HeckeH3Model.commutator_not_mem_F1 h x y z t ?_
+  simpa only [map_sub, map_add, map_mul, map_smul, map_one, vertex, f0, f1] using congrArg f e
+
+/-- **Every item of `prop:photon-lie-closure`.** Let `σ₀, σ₁` in an `R`-algebra satisfy
+`σ_i² = h σ_i + 1` and the braid relation, and `V = σ₀ (σ₁ - h)`. (1) `σ₁ - h` is the inverse of
+`σ₁`. (2) `[σ₀ + σ₁, V - h σ₁] = σ₁ - σ₀`; the two elements and their commutator are
+`R`-combinations of `σ₀`, `σ₁`, `V`, that is, they lie in the span `W`. (3) In the presented
+algebra `H₃(q)` over a nontrivial ring, `σ₁ - σ₀ ≠ 0`, so the two elements do not commute there, and
+`[σ₀, σ₁]` is not a combination of `1`, `σ₀`, `σ₁`, `V`: `W` is not closed. -/
+theorem photon_lie_closure_every_item (h : R) :
+    (∀ {A : Type*} [Ring A] [Algebra R A] {a b : A}, HeckeH3Rel h a b →
+      (b * (b - h • 1) = 1 ∧ (b - h • 1) * b = 1) ∧ vertex h a b = a * (b - h • 1) ∧
+      (a + b) * (vertex h a b - h • b) - (vertex h a b - h • b) * (a + b) = b - a ∧
+      (∃ x y z : R, a + b = x • a + y • b + z • vertex h a b) ∧
+      (∃ x y z : R, vertex h a b - h • b = x • a + y • b + z • vertex h a b) ∧
+      ∃ x y z : R, b - a = x • a + y • b + z • vertex h a b) ∧
+    HeckeH3Rel h (pres h 0) (pres h 1) ∧
+    (Nontrivial R → pres h 1 - pres h 0 ≠ 0 ∧
+      (pres h 0 + pres h 1) * (vertex h (pres h 0) (pres h 1) - h • pres h 1)
+        ≠ (vertex h (pres h 0) (pres h 1) - h • pres h 1) * (pres h 0 + pres h 1) ∧
+      ∀ x y z t : R, pres h 0 * pres h 1 - pres h 1 * pres h 0 ≠
+        x • 1 + y • pres h 0 + z • pres h 1 + t • vertex h (pres h 0) (pres h 1)) := by
+  refine ⟨fun {A} _ _ a b H => ?_, pres_rel h, fun _ => ?_⟩
+  · exact ⟨⟨H.mul_inv, H.inv_mul⟩, rfl, bracket_lands_in_W H, ⟨1, 1, 0, by simp⟩,
+      ⟨0, -h, 1, by simp [sub_eq_neg_add]⟩, ⟨-1, 1, 0, by simp [sub_eq_neg_add]⟩⟩
+  · have h0 : pres h 1 - pres h 0 ≠ 0 := fun e => by
+      obtain ⟨f, f0, f1⟩ := exists_hom (QOU.HeckeH3Model.model_rel h)
+      refine model_s1_sub_s0_ne_zero h ?_
+      rw [← f0, ← f1, ← map_sub, e, map_zero]
+    exact ⟨h0, fun e => h0 (by rw [← bracket_lands_in_W (pres_rel h), e, sub_self]),
+      commutator_ne_combination h⟩
+
+end Presented
 
 section Scalars
 

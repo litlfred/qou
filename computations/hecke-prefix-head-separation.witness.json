@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:20:54.789646+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:39:18.019208+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "a_values_where_the_clash_counts_depend_on_b",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 104,
+  "durationMs": 76,
   "computation": "hecke-prefix-head-separation",
   "scriptFile": "hecke_prefix_head_separation.py",
-  "scriptHash": "bbcbac2cde63",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "0fac1b2939ae",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,15 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -970,5 +970,7 @@
     "Head separation is SUFFICIENT, not necessary -- see the sharper kk > lcp criterion, which is what actually decides satisfiability.",
     "`context_fits` is OPTIMISTIC: it says a working left context EXISTS at the full redex offset. A given lemma may force a shorter A (e.g. blockPass's A stops where the block begins), in which case that step is harder than this column suggests. The 2a `context_does_not_fit` figure is the robust one -- there NO length works.",
     "Only three schedules are measured -- the engine's and the two lineage-groupings. The space of legal orders is far larger, so a clash surviving all three is not proved unavoidable."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic Bokut-Shiao Hecke prefix-head separation and rewrite-order analysis over Z[h]; never evaluates numerical q0"
 }

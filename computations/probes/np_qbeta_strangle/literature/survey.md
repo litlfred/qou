@@ -175,7 +175,7 @@ Searched surfaces (grep, case-insensitive): `folio/`, `computations/`, `docs/`, 
 2. **Kaon K⁰ − K⁺: no model value.** The dictionary assigns `K⁺`, `K⁰` braid labels
    (`eightfold-way/dictionary-flavor-layer.md`), and `computations/mesons/meson_kaon_pion_derivation_probe.py`
    proves a Dashen equal-EM-shift algebraic identity, but no number for `K⁰ − K⁺` exists. The block
-   [`eightfold-way/meson-mass-splitting.md`](../../../../folio/quantum-observable-universe/eightfold-way/meson-mass-splitting.md)
+   [`eightfold-way/meson-mass-splitting.md`](../../../../folio/meqou-standard-model/eightfold-way/meson-mass-splitting.md)
    (≈ line 135) states that within an isospin multiplet "for example `K⁺` against `K⁰`, the splitting is purely
    electromagnetic". **That contradicts the literature**: `K⁰ − K⁺` is mainly strong (`m_d > m_u`), with an EM
    part of order −1.3 to −1.9 MeV opposing it (Leutwyler; QCDSF 2016). Flagged, not edited.

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T12:54:56.063693+00:00",
-  "commitSha": "93af0130a168a20c93d0d659a2135029873c88ba",
+  "computedAt": "2026-12-27T14:46:49.209276+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "row36_ker_gsm_fig_eight_cocenter_separation_and_biconsistency",
@@ -38,7 +38,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 91,
+  "durationMs": 14,
   "computation": "sm-row36-thetabar-n47",
   "scriptFile": "sm_row36_thetabar_n47_probe.py",
   "scriptHash": "6acf3b8529ea",
@@ -50,7 +50,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

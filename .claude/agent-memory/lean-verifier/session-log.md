@@ -704,3 +704,14 @@ Negative control for "class is uninstantiated": append `#synth C Unit` to a copy
 - TRAP: the refresh addon fetch filled the disk (17G -> 3.5G free; "unable to write loose object file") and left ~2.2G of unreferenced loose tarball blobs in the SHARED `/home/claude/qou/.git/objects` (wtax/wtlean are worktrees of it). Base + mathlib-gap = ~8G. Budget >= 12G or skip the refresh addon when targets import only Mathlib.
 - STABLE: FothLeitner2003 needs 36 Mathlib modules absent from base+gap (Manifold/IntegralCurve, CliffordAlgebra, ExteriorAlgebra.Grading, RingTheory.Derivation.Lie, ...). Built lean-direct from the restored mathlib source with a generated Makefile (`lean -R <mathlib> -DautoImplicit=false -DmaxSynthPendingDepth=3 -o .. -i ..`, make -j3): 1m40s. Compute the closure from ALL the project's Mathlib imports against the tree you will use, not a different checkout's tree.
 - BASELINE (re-measure): all 29 FL modules lean-direct, make -j3: ~5 min wall.
+
+## 2026-12-29 — v4.35.0 setup from nothing (STABLE recipe, BASELINE timings)
+
+Toolchain is now `leanprover/lean4:v4.35.0`. No elan in container. GitHub asset
+`lean-4.35.0-linux.tar.zst` (594 MB) → `apt-get install zstd` → extract to
+`~/.elan/toolchains/leanprover--lean4---v4.35.0` (3.0 GB). Cache:
+`cat/folio-assistant-sci/lake-cache/mathlib-v4-35-0` (head 81f287f, 2026-11-24,
+30 parts, 9175 oleans, 0 own; mathlib 56a00585 = manifest). Paths are `.lake/…`
+(root tree, no `content/` prefix). Fetch into throwaway `/tmp` repo: 2m45s, 2.6 GB,
+then stream parts into `tar xzf - -C $ROOT`. No qou-v4-35-0 branch: QOU-importing
+files need their QOU cone built lean-direct. Wrapper written to `/tmp/fsb/leancheck.sh`.

@@ -47,7 +47,7 @@ abbrev Cl : Type _ := Divisor R₁ R₂ ⧸ (pdivHom F R₁ R₂).range
 
 variable (F) in
 /-- The class of a divisor. -/
-abbrev cl (D : Divisor R₁ R₂) : Cl F R₁ R₂ := QuotientAddGroup.mk D
+noncomputable abbrev cl (D : Divisor R₁ R₂) : Cl F R₁ R₂ := QuotientAddGroup.mk D
 
 theorem cl_eq_iff {D E : Divisor R₁ R₂} :
     cl F E = cl F D ↔ ∃ x : F, x ≠ 0 ∧ E + pdiv R₁ R₂ x = D := by

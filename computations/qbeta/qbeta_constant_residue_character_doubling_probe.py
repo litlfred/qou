@@ -25,20 +25,21 @@ with the two pins 11.6141 ppb apart:
 
     quantity                     rel swing     AMPLIFICATION (swing / rel dq)
     c  (z_D order-zero)         9.71466e-8                      8.36
-    c  (dashboard, LIVE)         1.1122e-7                      9.58
-    c_3 (recorded)               0.0239121                  2.05889e+6
+    c  (dashboard, LIVE)         1.11285e-7                     9.58
+    c_3 (live, both pins)        0.0281076                  2.42013e+6
 
-`c_3` is amplified ~2.06e6 because it is extracted through `1/u^3`; `c` has no
-such magnifier and is amplified ~10.  The ratio is **2.15e5**, so a test that
+`c_3` is amplified ~2.42e6 because it is extracted through `1/u^3`; `c` has no
+such magnifier and is amplified ~10.  The ratio is **2.53e5**, so a test that
 separates `c_3` across these anchors cannot separate `c` at all.  **Do not read
 the agreement as evidence that `c` is anchor-independent** -- it is evidence
 that this test has no power here.  Reported as a failed prune, not a finding.
 
-(The proton `c_3` is the canonical extraction `qbeta_ck_cache.py` performs,
-recomputed via `qbeta_utils.c3_proton_extracted` -- dividing by the N=2 ladder
-value, not the bare base; my own first re-derivation divided by the bare base and
-gave -2710.  The muon `c_3` is AGENTS.md's recorded CODATA-2022 extraction.  The
-swing reproduces the recorded 2.3912 %.)
+(Both `c_3` are the canonical extraction `qbeta_ck_cache.py` performs,
+recomputed via `qbeta_utils.c3_proton_extracted` / `c3_muon_extracted` --
+dividing by the N=2 ladder value, not the bare base.  Re-run 2026-12-27 against
+the dashboard cell Q_beta = 0.34988 MeV (was 0.65186); the muon value had been a
+typed pre-2026-12-06 literal and is now computed, so the swing reads 2.81 %, not
+the 2.3912 % recorded in AGENTS.md.)
 
 ## 2. The prune that WORKS: the cosh doubling identity
 
@@ -73,7 +74,9 @@ the residues"; that argument is the one the ruled base voids.
 
 ## Discipline
 
-`c` at the live cell is 5.96832, which is 0.5281 % from 6.  Recorded as a
+`c` at the live cell is 13.8363, which is 1.169 % from 14 (it was 5.96832 on
+the previous dashboard cell, 0.5281 % from 6 -- the near-integer moves with the
+cell, which is itself a reason not to pursue it).  Recorded as a
 check-AGAINST and **not pursued**: per NO FITTING a near-integer found by
 solving against the target is selection against the target, and the cell is
 provisional besides -- the 2026-09-13 owner ruling records that its element
@@ -105,16 +108,17 @@ from mpmath import mp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from q_parameter import q_at, q_muon_at  # noqa: E402
-from qbeta_utils import c3_proton_extracted  # noqa: E402
+from qbeta_utils import c3_muon_extracted, c3_proton_extracted  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
 DPS = 60
-_EXPECTED_PREFIX = "0.651856310060"
+_EXPECTED_PREFIX = "0.349878974933"
 
-# Proton c_3: recomputed by the canonical extraction inside main() (a typed copy
-# carried here until 2026-10-13 is reproduced by no producer). Muon: AGENTS.md's
-# recorded CODATA-2022 extraction (see docstring section 1).
-C3_MUON_2022 = "-2.01986031"
+# c_3 at both pins: recomputed inside main() by the canonical extraction
+# (qbeta_utils.c3_proton_extracted / c3_muon_extracted). The muon value was a
+# typed literal "-2.01986031" until 2026-12-27; it predated the 2026-12-06
+# CODATA-2022 re-derivation of c_3, so the swing it gave was not a like-for-like
+# comparison (bean qou-pr5b).
 
 def _dashboard_qbeta_mev():
     """Read the scored Q_beta cell from the dashboard witness, at FULL precision.
@@ -194,11 +198,11 @@ def main() -> int:
         rel = abs(cp - cm) / abs(cp)
         amp_rows.append({"quantity": nm, "proton": fmt(cp), "muon": fmt(cm),
                          "rel_swing": fmt(rel), "amplification": fmt(rel / rel_dq)})
-    c3p, c3m = c3_proton_extracted(DPS), mp.mpf(C3_MUON_2022)
+    c3p, c3m = c3_proton_extracted(DPS), c3_muon_extracted(DPS)
     rel_c3 = abs(c3p - c3m) / abs(c3p)
     amp_c3 = rel_c3 / rel_dq
-    amp_rows.append({"quantity": "c_3 (recorded)", "proton": fmt(c3p),
-                     "muon": C3_MUON_2022, "rel_swing": fmt(rel_c3),
+    amp_rows.append({"quantity": "c_3 (live, both pins)", "proton": fmt(c3p),
+                     "muon": fmt(c3m), "rel_swing": fmt(rel_c3),
                      "amplification": fmt(amp_c3)})
 
     print(f"  pins differ by {mp.nstr(rel_dq * 10 ** 9, 6)} ppb\n")
@@ -218,9 +222,9 @@ def main() -> int:
         f"evidence of anchor-independence -- the test has no power here. "
         f"c_3 is amplified {mp.nstr(amp_c3, 6)}x (extracted through 1/u^3); c "
         f"is amplified {mp.nstr(amp_c, 6)}x (no magnifier). Ratio "
-        f"{mp.nstr(amp_c3 / amp_c, 6)}x. Recorded as a FAILED prune. The c_3 "
-        f"swing reproduces AGENTS.md's recorded 2.3912 % "
-        f"({mp.nstr(rel_c3 * 100, 6)} %), which is the calibration.",
+        f"{mp.nstr(amp_c3 / amp_c, 6)}x. Recorded as a FAILED prune. Both c_3 "
+        f"are the same live CODATA-2022 extraction at the two pins; their "
+        f"swing is {mp.nstr(rel_c3 * 100, 6)} %.",
     )
 
     # ---- 2. the identity holds exactly for a genuine character ------------
@@ -368,9 +372,10 @@ def main() -> int:
             "identity by 59-70 % across q in {q0, 1.5, 2, 3}, and no rescaling "
             "rescues it (lambda(q) spreads 28.86 % against lambda == 1 for a "
             "genuine character). ALSO REPORTS A FAILED PRUNE: cross-anchor "
-            "rigidity, the obvious test, has no power here -- c is amplified "
-            "~9.6x across the two pins while c_3 is amplified ~2.06e6x through "
-            "its 1/u^3 extraction, a ratio of 2.15e5, so the pins' agreement on "
+            f"rigidity, the obvious test, has no power here -- c is amplified "
+            f"~{mp.nstr(amp_c, 3)}x across the two pins while c_3 is amplified "
+            f"~{mp.nstr(amp_c3, 3)}x through its 1/u^3 extraction, a ratio of "
+            f"{mp.nstr(amp_c3 / amp_c, 3)}, so the pins' agreement on "
             "c is evidence about the test and not about c. SCOPE: (b) for 'as a "
             "FUNCTION of q' only; at a single q0 the free c reaches any "
             "kappa >= 1 and the exclusion does NOT hold. What survives is what "
@@ -396,14 +401,17 @@ def main() -> int:
         ),
         "failed_prune_recorded": (
             "cross-anchor rigidity. Reported as a failure with its measured "
-            "reason rather than omitted: the two pins are 11.6141 ppb apart and "
-            "c carries no magnifier, so the test is 2.15e5 times less sensitive "
+            f"reason rather than omitted: the two pins are "
+            f"{mp.nstr(rel_dq * 10 ** 9, 6)} ppb apart and "
+            f"c carries no magnifier, so the test is {mp.nstr(amp_c3 / amp_c, 3)} "
+            "times less sensitive "
             "here than where the corpus uses it. An agent reading only the "
             "agreement would conclude c is anchor-independent, which this does "
             "NOT show."
         ),
         "not_pursued": (
-            "c = 5.96832 at the live cell is 0.5281 % from 6. Check-AGAINST "
+            f"c = {mp.nstr(c_dash, 6)} at the live cell is {mp.nstr(off * 100, 4)} % "
+            f"from {int(near)}. Check-AGAINST "
             "only. Selection against the target is forbidden (NO FITTING), and "
             "the cell is provisional -- its element nuc11_interleaved fails the "
             "confinement SDP per the 2026-09-13 owner ruling."

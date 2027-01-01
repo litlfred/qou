@@ -295,8 +295,8 @@ def main() -> int:
         "Item (b) audit: canonical_a_k(jet-knot) values for A≥3 atoms "
         "(0.065/0.205/0.677 for ³H/³He/⁴He) capture a DIFFERENT physical "
         "quantity than what Strategy-3's t1_atom needs. Verified by "
-        "comparing the deuteron's true Δ_I = 0.1904 (from closed-form "
-        "atomic Markov trace) — a different VALUE and different "
+        "comparing the deuteron's true Δ_I (closed-form atomic Markov "
+        "trace ratio, value in data.deuteron_true_delta_I) — a different VALUE and different "
         "DERIVATION than what canonical_a_k would produce. Both "
         "canonical_a_k and Δ_I are partial views of the iterative "
         "LP-dual shadow-price differences u^{(l)*}[atom] − u^{(l)*}[free] "
@@ -324,11 +324,22 @@ def main() -> int:
         computed=all(0 < float(v) < 10 for v in CANONICAL_A_K.values()),
         expected=True,
     )
+    # The claim is that Delta_I is a different number from the fallback 1 and
+    # from every canonical_a_k. The old form asserted |Delta_I - 1| = 1 +- 0.5,
+    # a band sized to the convention-C value 0.1904; on the canonical
+    # convention-D proton-pin traces Delta_I = 0.5082 and that band failed while
+    # the claim still held (bean qou-ad4t). Assert the claim itself: the smallest
+    # relative separation from {1} and the a_k values exceeds 10 %, a margin far
+    # above the 70-dps arithmetic, so a pass is a structural difference and not
+    # rounding.
+    refs = [mp.mpf(1)] + list(CANONICAL_A_K.values())
+    min_rel_sep = min(abs(deuteron_true_delta_I - r) / r for r in refs)
+    w.add_data("deuteron_delta_I_min_relative_separation", mp.nstr(min_rel_sep, 20))
     w.add_assertion(
         "deuteron_true_delta_I_differs_from_fallback_and_a_k",
-        computed=float(abs(deuteron_true_delta_I - 1.0)),
-        expected=1.0,
-        tolerance=0.5,
+        computed=bool(min_rel_sep > mp.mpf("0.1")),
+        expected=True,
+        source="min over {1} and canonical_a_k of |Delta_I - x|/x > 0.1",
     )
     w.save()
     print(f"\n✓ Witness: canonical-a-k-magnitude-audit.witness.json")

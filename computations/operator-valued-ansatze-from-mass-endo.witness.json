@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T01:44:51.723161+00:00",
-  "commitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:17:31.619114+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "scalar_approximation_frobenius",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 21,
+  "durationMs": 9,
   "computation": "operator-valued-ansatze-from-mass-endo",
   "scriptFile": "probe_operator_valued_ansatze_from_mass_endo.py",
-  "scriptHash": "4b2621d18071",
-  "scriptCommitSha": "687b33cf69794ae628e2bdd52d88157b748549bd",
+  "scriptHash": "ba171081e399",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -68,12 +68,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -489,5 +492,8 @@
         "computedAt": "2026-12-22T19:03:47.475530+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads H_6 interface operator matrices from proton-anchored sublemma-2-1-A-operator-extract.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

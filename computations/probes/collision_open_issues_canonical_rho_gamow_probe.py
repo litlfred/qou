@@ -24,7 +24,7 @@ Measures and certifies:
      A=2 state graphs under `violAugHeight` at `rho_star`, verifying two-sided convergence
      `(1/n) log_q R_eff(q^n) -> L_saddle` to `CollisionBarrier`'s minimax ceiling.
 3. Open Issue #4 — Derived Coulomb pair splitting of mirror fusion branches:
-   - Evaluates QOU's derived Form-B `alpha_em` and nuclear radius routes (`D` from
+   - Evaluates QOU's derived Form C `alpha_em` and nuclear radius routes (`D` from
      `nucleon_split_two_scale_probe`) to compute the parameter-free internal `pp`-pair
      Coulomb energy `e_Coul = f * alpha_em * M_p / D`, verifying positive mirror splitting
      `Q(d+d -> t+p) - Q(d+d -> 3He+n) = +e_Coul > 0` and exact ratio `2` against
@@ -443,9 +443,12 @@ def run_coulomb_mirror_splitting(q: mpf) -> dict:
         + mpf(2) / (mpf(3) * pi)
     )
     hab_norm = ((q**2 - q ** (-2)) / h) / (mpf(8) * pi)
-    # the root of a^3 - T a^2 - H a + h^2 H near T, certified unique on [3T/4, 5T/4]
+    # the root of a^3 - T a^2 - H a + (h^2 H - c_2) near T, certified unique on [3T/4, 5T/4]
     # (sign change, derivative bounded away from 0)
-    alpha_inv = certified_real_root([1, -t0_em, -hab_norm, h**2 * hab_norm],
+    # Form C (owner tap "Move them all to Form C", 2026-12-27): constant term h^2 H - c_2,
+    # c_2 = H (zeta(3) - Li_3(q^-2)) / (8 pi); Form B was c_2 = 0.
+    c2_bloch = hab_norm * (mp.zeta(3) - mp.polylog(3, q ** (-2))) / (mpf(8) * pi)
+    alpha_inv = certified_real_root([1, -t0_em, -hab_norm, h**2 * hab_norm - c2_bloch],
                                     3 * t0_em / 4, 5 * t0_em / 4)
     alpha = mpf(1) / alpha_inv
     M_p_over_me = mpf(_codata_value("proton-electron mass ratio"))  # CAL-2 proton pin
@@ -491,7 +494,7 @@ def run_coulomb_mirror_splitting(q: mpf) -> dict:
     diff_33_ame = q_he3he3 - q_tt
 
     return {
-        "alpha_inv_form_B": fmt(alpha_inv),
+        "alpha_inv_form_C": fmt(alpha_inv),
         "derived_pp_pair_routes": route_rows,
         "COMPARISON_AME2020": {
             "Q_dd_to_tp_MeV": mp.nstr(q_dd_tp, 10),

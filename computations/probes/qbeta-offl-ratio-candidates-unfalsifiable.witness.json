@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T12:39:55.444386+00:00",
-  "commitSha": "727ee2499de13593061c3cb59ed1110fdeb262a2",
+  "computedAt": "2026-12-30T23:20:56.597596+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "assertions": [
     {
       "name": "ratio_map_is_bijection",
@@ -25,8 +25,8 @@
   "durationMs": 4,
   "computation": "qbeta-offl-ratio-candidates-unfalsifiable",
   "scriptFile": "qbeta_offl_ratio_candidates_unfalsifiable_probe.py",
-  "scriptHash": "fe3d0c19b2a4",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "10873c7906f8",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -135,5 +135,8 @@
     "design_constraint_for_offl": "supply BOTH theta values absolutely from a normalization fixed in advance; a ratio, or a single anchor, is untestable",
     "scope": "negative design result about the SHAPE of an admissible route; no A_omega derived, no candidate endorsed, nothing wired",
     "verdict": "RATIO-SHAPED CANDIDATES ARE UNFALSIFIABLE — a design constraint on qou-offl derived BEFORE running any geometry. The channel has two anchor equations in three unknowns, so one extra scalar closes the system with zero residual and nothing left to check. U1 makes this concrete: ρ(A) = ϑ_p/ϑ_μ is a monotone bijection from A ∈ (A_crit, ∞) onto ρ ∈ (1, ∞), so EVERY ratio above 1 is attained by exactly one A and no ratio candidate can ever be refuted — it can only NAME an A. U2 shows the practical damage: plausible parameter-free geometric ratios cluster, 3 of 6 landing in A ∈ [2.5, 4], so a 'match near 3' is close to guaranteed. U3 quantifies it — that whole A range is a mere ~2x band in ρ. CONSEQUENCE FOR qou-offl: the route must supply BOTH ϑ values ABSOLUTELY, from a normalization fixed in advance, not their ratio and not one anchor. Only then is the system over-determined by one and only then does the A-free curve produce a residual that can fail. SCOPE: this derives no value of A_omega, endorses no candidate, and wires nothing; the geometric ratios are illustrative inputs. It is a negative result about the SHAPE of an admissible route."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates L = log(Q_MP)^2 and A_crit at canonical proton pin qou_substrate.constants.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

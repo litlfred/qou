@@ -593,7 +593,13 @@ def _main() -> int:
     wb.add_assertion("singularity_at_qb_zero_reproduces_rho", singularity_at_rho, True)
     wb.add_assertion("no_low_order_p_recurrence", no_prec, True)
     wb.add_assertion("d5_reproduces_ai81_witness", bool(d5_ok), True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates D-ladder generating function sign and net structure at "
+            "canonical proton pin q_parameter.Q_MP"
+        ),
+    })
     print(f"  Witness: {out}")
     return 0 if (parity_ok and smooth and singularity_at_rho and no_prec
                  and odd_ok and d5_ok) else 1

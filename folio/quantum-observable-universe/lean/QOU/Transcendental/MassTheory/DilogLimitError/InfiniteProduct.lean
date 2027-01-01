@@ -1,6 +1,7 @@
 import QOU.Transcendental.MassTheory.DilogLimitError.PartialProduct
 import QOU.Transcendental.MathlibExt.DilogReflection
 import Mathlib.Analysis.SpecialFunctions.Log.Summable
+import QOU.Transcendental.MathlibExt.DilogReflection.TendstoLiTwoNhdsZero
 
 /-!
 # The infinite quantum dilogarithm, with a two-sided error
@@ -44,7 +45,9 @@ theorem log_qPochhammer_infinite_bounds {q x : ℝ} (hq0 : 0 < q) (hq1 : q < 1) 
   have hlog : Tendsto (fun n : ℕ => Real.log (1 - x * q ^ n)) atTop (𝓝 0) := by
     simpa using hone.log one_ne_zero
   have hdiv : Tendsto (fun n : ℕ => x * q ^ n / (1 - x * q ^ n)) atTop (𝓝 0) := by
-    simpa using hy.div hone one_ne_zero
+    have h := hy.div hone one_ne_zero
+    simp only [Pi.div_def] at h
+    simpa using h
   have hM := ((hT.const_mul (-Real.log q)).sub (hLi.const_sub (LiTwo x))).sub
     ((hlog.neg.const_sub (-Real.log (1 - x))).const_mul (-Real.log q / 2))
   have hR := (hdiv.const_sub (x / (1 - x))).const_mul (Real.log q ^ 2 / 12)

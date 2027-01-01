@@ -1,4 +1,5 @@
 {
+  "scriptFile": "normal_modes_zf3d.py",
   "bean": "qou-zf3d",
   "preregistration": "computations/benchmarks/PREREGISTRATION_normal_modes_zf3d.md",
   "rows": [

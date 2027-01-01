@@ -90,7 +90,11 @@ def main():
 
     # 5. CAPSTONE: Δ_λ = (ρ-graded sign at ζ₄)·dim(λ) — sign is an external grading.
     def dim_lambda(lam):  # ordinary dimension = # standard Young tableaux (hook length)
-        from math import factorial
+        def factorial(k: int) -> int:
+            res = 1
+            for _i in range(2, k + 1):
+                res *= _i
+            return res
         n = sum(lam)
         hl = []
         for r, rowlen in enumerate(lam):

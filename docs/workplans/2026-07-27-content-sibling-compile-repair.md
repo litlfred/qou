@@ -9,7 +9,7 @@ CI); this epic remediates the existing set (~57% of 929 files at epic open).
 
 ## Scope of this tranche
 
-Cluster: **`folio/quantum-observable-universe/braids-and-knots/`** (35
+Cluster: **`folio/meqou-foundations/braids-and-knots/`** (35
 content-sibling `.lean` files). One directory, file-disjoint from sibling
 agents, completable in a single session.
 

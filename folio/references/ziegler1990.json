@@ -1,0 +1,38 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ziegler1990",
+  "type": "article-journal",
+  "title": "Orbital magnetic dipole strength in ¹⁴⁸,¹⁵⁰,¹⁵²,¹⁵⁴Sm and nuclear deformation",
+  "author": [
+    {
+      "family": "Ziegler",
+      "given": "W."
+    },
+    {
+      "family": "Rangacharyulu",
+      "given": "C."
+    },
+    {
+      "family": "Richter",
+      "given": "A."
+    },
+    {
+      "family": "Spieler",
+      "given": "C."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "65",
+  "issue": "20",
+  "page": "2515-2518",
+  "DOI": "10.1103/PhysRevLett.65.2515",
+  "URL": "https://doi.org/10.1103/PhysRevLett.65.2515",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, date 12 Nov 1990, DOI, PMID 10042617)."
+}

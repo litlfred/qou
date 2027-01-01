@@ -64,7 +64,7 @@ def main() -> int:
     u = codata("atomic mass constant energy equivalent in mev").value
     lam_pi = hbar_c / ALPHA.M_PI_CHARGED_MEV
     c_fcc = mp.cbrt(three / (four * mp.pi * mp.sqrt(two))) * three / two
-    alpha_q = one / ALPHA.solve_form_b_alpha_inv(q0)
+    alpha_q = one / ALPHA.solve_form_c_alpha_inv(q0)
     out: dict = {"q0": fmt(q0, dps=30), "c_cell_q0sq": fmt(c_cell, dps=30),
                  "c_fcc": fmt(c_fcc, dps=30), "ratio_cell_over_fcc": fmt(c_cell / c_fcc, dps=30)}
 

@@ -34,6 +34,7 @@ from codata_constants import M_K_PM_MEV_VALIDATION, M_MU_MEV_VALIDATION, M_PI_PM
 del _sys, _Path, _bridge
 
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
+from decimal import Decimal
 import json
 import sys
 from pathlib import Path
@@ -51,6 +52,10 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 _UPSTREAM_RECORDS: list = []
 
 mp.mp.dps = 80
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # Substrate constants
 Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
@@ -182,7 +187,7 @@ def main() -> int:
             "(1+G)/2": mp.nstr((1 + G)/2, 8),
         },
         "interpretation": (
-            f"c4 = {float(c4):+.6f}. Compare to simple candidates: "
+            f"c4 = {_d(c4):+.6f}. Compare to simple candidates: "
             "if c4 ≈ G, then λ_p ≈ 5/2 − h²·G − h^4·G + O(h^6) = "
             "5/2 − G·(h² + h^4 + ...) ≈ 5/2 − G·h²/(1−h²)."
         ),
@@ -218,8 +223,8 @@ def main() -> int:
         "interpretation": (
             "If p(n)/2 generation hypothesis holds with p(5) = 7, "
             "λ_Σ_pred = 7/2 − h²·G = ~3.46. Observed Σ baryon λ values: "
-            f"Σ+ → {float(LAM_SIGMA_PLUS):.4f}, Σ⁰ → {float(LAM_SIGMA_0):.4f}, "
-            f"Λ → {float(LAM_LAMBDA):.4f}. Pattern fits IF λ_Σ is in the "
+            f"Σ+ → {_d(LAM_SIGMA_PLUS):.4f}, Σ⁰ → {_d(LAM_SIGMA_0):.4f}, "
+            f"Λ → {_d(LAM_LAMBDA):.4f}. Pattern fits IF λ_Σ is in the "
             "range 3.1 to 3.5; observed ~3.12 (Σ+), so prediction 3.46 "
             "is off by ~10%. Likely the generation hypothesis needs "
             "refinement OR Σ has additional Skein contribution."
@@ -305,18 +310,18 @@ def main() -> int:
     print(f"Witness emitted: {out.name}")
     print()
     print("Summary:")
-    print(f"  λ_p target           = {float(LAM_P):.10f}")
-    print(f"  5/2 − h²·G           = {float(form_5_2):.10f}  ({ppm(form_5_2, LAM_P):+.2f} ppm)")
-    print(f"  5/2 − G·h²/(1-h²)    = {float(form_geometric_h2):.10f}  ({ppm(form_geometric_h2, LAM_P):+.2f} ppm)")
-    print(f"  c4 (h^4 coeff)       = {float(c4):+.6f}")
+    print(f"  λ_p target           = {_d(LAM_P):.10f}")
+    print(f"  5/2 − h²·G           = {_d(form_5_2):.10f}  ({_d(ppm(form_5_2, LAM_P)):+.2f} ppm)")
+    print(f"  5/2 − G·h²/(1-h²)    = {_d(form_geometric_h2):.10f}  ({_d(ppm(form_geometric_h2, LAM_P)):+.2f} ppm)")
+    print(f"  c4 (h^4 coeff)       = {_d(c4):+.6f}")
     print(f"  Compare G ≈ 0.91597, G/2 ≈ 0.45798")
     print()
-    print(f"  λ_n target           = {float(LAM_N):.10f}")
-    print(f"  λ_Σ+ target          = {float(LAM_SIGMA_PLUS):.10f}  (prediction p(5)/2 − h²·G = {float(lam_sigma_pred_7over2):.4f})")
-    print(f"  λ_Σ⁰ target          = {float(LAM_SIGMA_0):.10f}")
-    print(f"  λ_Λ target           = {float(LAM_LAMBDA):.10f}")
+    print(f"  λ_n target           = {_d(LAM_N):.10f}")
+    print(f"  λ_Σ+ target          = {_d(LAM_SIGMA_PLUS):.10f}  (prediction p(5)/2 − h²·G = {_d(lam_sigma_pred_7over2):.4f})")
+    print(f"  λ_Σ⁰ target          = {_d(LAM_SIGMA_0):.10f}")
+    print(f"  λ_Λ target           = {_d(LAM_LAMBDA):.10f}")
     print()
-    print(f"  Vol(B_3) vs 8G       = {float(VOL_B3_LIT):.10f} vs {float(8*G):.10f}")
+    print(f"  Vol(B_3) vs 8G       = {_d(VOL_B3_LIT):.10f} vs {_d(8*G):.10f}")
     return 0
 
 

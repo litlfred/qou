@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/q-geometric-langlands/q-gl-torus-line",
+    "path": "folio/speculative-open-problems/q-geometric-langlands/q-gl-torus-line"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0ee69cfaf26c",
+          "ts": "41fbf1ccff2f",
+          "lean": "effd639c76bc",
+          "lean_statement": "59f918bf332e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "344394c08dd236eb7c4389ea1afc97080c78ac81",
+        "evidence": "lean/MathlibExt/QMellin/Torus.lean torus_correspondence, polyEnd_x, lineHom, mellin_pull_x",
+        "notes": "Items 1-3 are torus_correspondence; the narrative follows the Lean proof (polynomials in commuting D_i, the commutation formula, the line bundle represents the solutions). The delta module is defined in the text by what it represents. The final paragraph is explanatory."
+      }
+    ]
+  }
+}

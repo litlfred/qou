@@ -63,7 +63,7 @@ answering the two core mathematical points of the cross-swarm hostile audit
 4. **§4 Concrete `ℤ` Non-Vacuity Witnesses & Honest `§3b-cond` Capstone (`fake_retirements = 0`).**
 
 -- Ref: [jimbo1986] M. Jimbo, Lett. Math. Phys. 11 (1986) 247
--- Ref: [georgi1979] H. Georgi, C. Jarlskog, Phys. Lett. B 86 (1979) 297
+-- Ref: [georgi-jarlskog1979] H. Georgi, C. Jarlskog, Phys. Lett. B 86 (1979) 297
 -- Ref: [audit19239] QOU Hostile Audit #19239, docs/audits/2026-12-25-premise-b-hermiticity-audit.md
 -/
 

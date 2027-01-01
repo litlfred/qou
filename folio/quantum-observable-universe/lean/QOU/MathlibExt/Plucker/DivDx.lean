@@ -117,7 +117,8 @@ section ratFuncFinite
 
 variable {k : Type*} [Field k] [IsAlgClosed k]
 
-theorem isDx_derivation : IsDx (k := k) (F := RatFunc k) (RatFunc.derivation k) := fun _ => rfl
+theorem isDx_derivation : IsDx (k := k) (F := RatFunc k) (RatFunc.derivation k) := fun f =>
+  RatFunc.derivation_apply f
 
 /-- At a finite place of `k(x)` there is a uniformizer `τ` with `ord (dτ/dx) = 0`. -/
 theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
@@ -140,7 +141,8 @@ theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
   set pl : Place (chart₁ k (RatFunc k)) (chart₂ k (RatFunc k)) := Sum.inl v
   have hD := isDx_derivation (k := k)
   have hτ' : pord pl τ = 1 := hτ
-  have hne : RatFunc.formalDeriv τ ≠ 0 := hD.deriv_unif_ne_zero pl hτ'
+  have hne : RatFunc.formalDeriv τ ≠ 0 := by
+    rw [← RatFunc.derivation_apply]; exact hD.deriv_unif_ne_zero pl hτ'
   refine ⟨τ, hτ, hne, le_antisymm ?_ ?_⟩
   · have hX : algebraMap k[X] (RatFunc k) X ∈ (isNormVal_pord pl).valRing :=
       (isNormVal_pord pl).mem_of_nonneg (Or.inr (pord_x_nonneg (k := k) (F := RatFunc k) v))
@@ -148,8 +150,9 @@ theorem exists_unif_finite (v : HeightOneSpectrum (chart₁ k (RatFunc k))) :
       (residueIs_pord pl) (hD.boundedBelow pl) hD.exists_ne_zero hX
     rw [hD.x] at hm
     rcases (isNormVal_pord pl).nonneg_of_mem hm with h0 | h0
-    · exact absurd h0 (one_div_ne_zero (show RatFunc.derivation k τ ≠ 0 from hne))
-    · change 0 ≤ pord pl (1 / RatFunc.formalDeriv τ) at h0
+    · exact absurd h0 (one_div_ne_zero (show RatFunc.derivation k τ ≠ 0 by rw [RatFunc.derivation_apply]; exact hne))
+    · rw [RatFunc.derivation_apply] at h0
+      change 0 ≤ pord pl (1 / RatFunc.formalDeriv τ) at h0
       rw [one_div, (isNormVal_pord pl).inv hne] at h0
       change 0 ≤ -ord (RatFunc k) v (RatFunc.formalDeriv τ) at h0
       omega
@@ -172,12 +175,12 @@ include hD
 theorem ord_deriv_unif₁ (P : HeightOneSpectrum (chart₁ k F)) {π : F}
     (hπ : pord (Sum.inl P : Place (chart₁ k F) (chart₂ k F)) π = 1) :
     pord (Sum.inl P : Place (chart₁ k F) (chart₂ k F)) (D π) =
-      1 - ramificationIdx (algebraMap (chart₁ k (RatFunc k)) (chart₁ k F))
+      1 - ramificationIdx'
         (below (chart₁ k (RatFunc k)) P).asIdeal P.asIdeal := by
   obtain ⟨τ, hτ, hne, hd0⟩ := exists_unif_finite (below (chart₁ k (RatFunc k)) P)
   have hτ0 : τ ≠ 0 := by rintro rfl; exact hne (by
     have := RatFunc.deriv_algebraMap (K := k) 0; simpa using this)
-  have he0 : ramificationIdx (algebraMap (chart₁ k (RatFunc k)) (chart₁ k F)) (below (chart₁ k (RatFunc k)) P).asIdeal
+  have he0 : ramificationIdx' (below (chart₁ k (RatFunc k)) P).asIdeal
       P.asIdeal ≠ 0 := Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P.asIdeal (below (chart₁ k (RatFunc k)) P).ne_bot
   have h1 := Plucker.ord_algebraMap (A := chart₁ k (RatFunc k)) (B := chart₁ k F) (RatFunc k) F
     P hτ0
@@ -200,14 +203,14 @@ theorem ord_deriv_unif₁ (P : HeightOneSpectrum (chart₁ k F)) {π : F}
 theorem ord_deriv_unif₂ (P : HeightOneSpectrum (chart₂ k F)) {π : F}
     (hπ : pord (Sum.inr P : Place (chart₁ k F) (chart₂ k F)) π = 1) :
     pord (Sum.inr P : Place (chart₁ k F) (chart₂ k F)) (D π) =
-      1 + ramificationIdx (algebraMap (chart₂ k (RatFunc k)) (chart₂ k F))
+      1 + ramificationIdx'
         (below (chart₂ k (RatFunc k)) P).asIdeal P.asIdeal := by
   have hX0 : algebraMap k[X] (RatFunc k) X ≠ 0 := by
     rw [RatFunc.algebraMap_X]; exact RatFunc.X_ne_zero
   have h1 := Plucker.ord_algebraMap (A := chart₂ k (RatFunc k)) (B := chart₂ k F) (RatFunc k) F
     P hX0
   rw [ord_inftyPlace_X] at h1
-  have he0 : ramificationIdx (algebraMap (chart₂ k (RatFunc k)) (chart₂ k F)) (below (chart₂ k (RatFunc k)) P).asIdeal
+  have he0 : ramificationIdx' (below (chart₂ k (RatFunc k)) P).asIdeal
       P.asIdeal ≠ 0 := Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver P.asIdeal (below (chart₂ k (RatFunc k)) P).ne_bot
   have hx : algebraMap (RatFunc k) F (algebraMap k[X] (RatFunc k) X) = algebraMap k[X] F X :=
     (IsScalarTower.algebraMap_apply k[X] (RatFunc k) F X).symm
@@ -215,7 +218,7 @@ theorem ord_deriv_unif₂ (P : HeightOneSpectrum (chart₂ k F)) {π : F}
   have ht0 : algebraMap k[X] F X ≠ 0 := by rw [← hx]; exact (_root_.map_ne_zero _).2 hX0
   have hord : pord (Sum.inr P : Place (chart₁ k F) (chart₂ k F)) (algebraMap k[X] F X) ≠ 0 := by
     change ord F P _ ≠ 0; rw [h1]
-    have : (0 : ℤ) < (ramificationIdx (algebraMap (chart₂ k (RatFunc k)) (chart₂ k F)) (below (chart₂ k (RatFunc k)) P).asIdeal
+    have : (0 : ℤ) < (ramificationIdx' (below (chart₂ k (RatFunc k)) P).asIdeal
       P.asIdeal : ℤ) := Nat.cast_pos.2 (Nat.pos_of_ne_zero he0)
     omega
   obtain ⟨-, h3⟩ := hD.ord_deriv _ hπ ht0 hord
@@ -284,8 +287,8 @@ theorem exists_divDx : ∃ δ : Divisor (chart₁ k F) (chart₂ k F),
     · rw [ord_deriv_unif₂ hD P hπ]
       have h1 : dcoeff Δ (Sum.inr P) = _ := divOfIdeal_differentIdeal_charZero (k := k)
         (A := chart₂ k (RatFunc k)) (B := chart₂ k F) (RatFunc k) F P
-      have h2 : dcoeff C (Sum.inr P) = ramificationIdx (algebraMap (chart₂ k (RatFunc k))
-          (chart₂ k F)) (below (chart₂ k (RatFunc k)) P).asIdeal P.asIdeal := by
+      have h2 : dcoeff C (Sum.inr P) = ramificationIdx'
+          (below (chart₂ k (RatFunc k)) P).asIdeal P.asIdeal := by
         change conorm (B := chart₂ k F) (Finsupp.single w₀ 1) P = _
         rw [Plucker.conorm_apply, inftyPlace_unique (below (chart₂ k (RatFunc k)) P) w₀,
           Finsupp.single_eq_same, one_mul]

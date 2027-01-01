@@ -81,7 +81,7 @@ from tetrahedral_3d_simplicial_binding import (  # noqa: E402
     belt_roof_bonuses,
     build_fcc_shell_ordering,
     compute_k2_slot1_invariants,
-    solve_form_b_alpha,
+    solve_form_c_alpha,
 )
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -525,7 +525,7 @@ def main() -> int:
     m_n_avg = half * (m_p_pred + m_n_pred)
     hbar_c = ce.HBAR_C_MEV_FM
     lam_pi_fm = hbar_c / m_pi
-    alpha_em = solve_form_b_alpha(q0)
+    alpha_em = solve_form_c_alpha(q0)
     e2_mev_fm = alpha_em * hbar_c
 
     # Derived K2 / K1 / FCC kinetic & simplicial coupling scales (zero free parameters)
@@ -1327,7 +1327,7 @@ def main() -> int:
         "calibration_and_timing",
         {
             "q0": fmt(q0),
-            "alpha_EM_form_b": fmt(alpha_em),
+            "alpha_EM_form_c": fmt(alpha_em),
             "lambda_bar_pi_fm": fmt(lam_pi_fm),
             "a_kin_k2_pion_sphere_MeV": fmt(a_kin_k2),
             "a_kin_k1_fcc_MeV": fmt(a_kin_k1),

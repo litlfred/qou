@@ -1,4 +1,5 @@
 {
+ "scriptFile": "yukawa_probe.py",
  "rows": {
   "strand e^-r = 1/2": {
    "r_s": "0.693147",

@@ -47,7 +47,7 @@ theorem Admissible.strip_bound (H : Admissible φ A P C δ) {x : ℝ} (hx : 0 < 
   have hp : 1 ≤ ∏ j ∈ Finset.range n, ‖s + (j : ℂ)‖ := by
     rcases hs with rfl | hs
     · simp
-    · have h1 := Finset.prod_le_prod (s := Finset.range n) (f := fun _ => (1 : ℝ))
+    · have h1 := Finset.prod_le_prod₀ (s := Finset.range n) (f := fun _ => (1 : ℝ))
         (g := fun j : ℕ => ‖s + (j : ℂ)‖) (fun _ _ => zero_le_one) (fun j _ => by
           refine hs.trans ?_
           simpa using abs_im_le_norm (s + (j : ℂ)))

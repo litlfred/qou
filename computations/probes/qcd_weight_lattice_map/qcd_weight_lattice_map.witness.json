@@ -1,4 +1,5 @@
 {
+ "scriptFile": "qcd_weight_lattice_map_probe.py",
  "schema": "probe-witness/v1",
  "probe": "qcd_weight_lattice_map",
  "issue": 9096,

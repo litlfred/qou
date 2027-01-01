@@ -205,9 +205,10 @@ def main():
     json.dump({f"{a},{z}": {k: mp.nstr(strong_of[k][(a, z)], 12) for k in strong_of} for a, z in keys},
               open(HERE / "strong-by-placement.json", "w"), indent=0)
     print(json.dumps({k: v for k, v in out.items() if k != "variants"}, indent=1), flush=True)
+    row_ref = json.loads((HERE.parent / "octahedral_cells" / "one-density-octahedral-row.witness.json").read_text())["variants"]["V5_TF_edges_plus_octahedra"]["mean_abs_pct"]
     wb = WitnessBuilder("strong-ground-state-placement", engine="mpmath+numpy-search", output_dir=HERE)
-    wb.add_assertion("row_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["row_p_pref"]["mean_abs_pct"]), 4), expected="4.768",
-                     source="one-density-octahedral-row.witness.json V5_TF_edges_plus_octahedra mean (4.76834 %)")
+    wb.add_assertion("row_reproduced", computed=mp.nstr(mp.mpf(out["variants"]["row_p_pref"]["mean_abs_pct"]), 4), expected=mp.nstr(mp.mpf(row_ref), 4),
+                     source="one-density-octahedral-row.witness.json V5_TF_edges_plus_octahedra mean")
     print(wb.save({"q0Anchor": "proton", "q0AnchorReason": "evaluator proton pin", "weight_family": "markov_y_lambda_convention_D",
                    "description": "PROBE scope (a): proton placement in the strong count as (i) p_pref (the row), (ii) S_A average, "
                                   "(iii) strong ground state by swap search; one-density + octahedra + TF base, site-sum Coulomb; nothing wired.",

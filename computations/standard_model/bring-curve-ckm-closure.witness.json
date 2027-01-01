@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:13:58.888458+00:00",
-  "commitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
+  "computedAt": "2026-12-27T14:45:17.370720+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "Ribbon vs asymmetric Iwahori-Hecke third-order bridge residual",
@@ -86,7 +86,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 77,
+  "durationMs": 8,
   "computation": "bring-curve-ckm-closure",
   "scriptFile": "bring_curve_ckm_closure_probe.py",
   "scriptHash": "1f73f859c8fb",
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

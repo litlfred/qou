@@ -2,7 +2,7 @@
   "auditOnly": "docs/audits/2026-05-08-crystal-r-matrix-sublemma-2-1.md",
   "computation": "e0-calibration-audit",
   "description": "Audit of E_0 / Q_β(n) calibration constants across computations. Reports value-precision drift, anchor-of-pinning violations vs CAL-3, and the PDG-derived uncertainty floor on every E_0-dependent quantity.",
-  "computedAt": "2026-11-20T17:25:58.253823+00:00",
+  "computedAt": "2026-12-31T15:29:49.900551+00:00",
   "reference_blocks": [
     "def:three-calibration-discipline",
     "rem:calibration-inputs"
@@ -35,7 +35,23 @@
       },
       {
         "file": "computations/audits/_source_normalise.py",
-        "line": 232,
+        "line": 134,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "constant (e.g. `mp.mpf(\"0.78233341\")` or `Q_STR = \"1.109978582751\"`)",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/_source_normalise.py",
+        "line": 136,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "`\"this module does NOT use the β-decay Q-value 0.78233341 MeV as E_0\"` or",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/_source_normalise.py",
+        "line": 319,
         "pattern": "literal_0_78233341",
         "match": "0.78233341",
         "context": "'\"\"\"Module doc mentioning 0.78233341 and q-pinning-50-digit.\"\"\"\\n'",
@@ -43,7 +59,7 @@
       },
       {
         "file": "computations/audits/_source_normalise.py",
-        "line": 236,
+        "line": 323,
         "pattern": "literal_0_78233341",
         "match": "0.78233341",
         "context": "\"REAL = 0.78233341\\n\"",
@@ -51,7 +67,7 @@
       },
       {
         "file": "computations/audits/_source_normalise.py",
-        "line": 248,
+        "line": 335,
         "pattern": "literal_0_78233341",
         "match": "0.78233341",
         "context": "(1, \"0.78233341\", False),   # module docstring",
@@ -59,11 +75,99 @@
       },
       {
         "file": "computations/audits/_source_normalise.py",
-        "line": 251,
+        "line": 338,
         "pattern": "literal_0_78233341",
         "match": "0.78233341",
         "context": "(5, \"0.78233341\", True),    # real assignment survives",
         "kind": "active"
+      },
+      {
+        "file": "computations/audits/_source_normalise.py",
+        "line": 379,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "'note = \"this module does NOT use the β-decay Q-value 0.78233341 MeV as E_0\"\\n'",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/_source_normalise.py",
+        "line": 380,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "'val = mp.mpf(\"0.78233341\")\\n'",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/_source_normalise.py",
+        "line": 387,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "if \"0.78233341\" in cn_lines[0]:",
+        "kind": "active"
+      },
+      {
+        "file": "computations/audits/_source_normalise.py",
+        "line": 389,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "if \"0.78233341\" not in cn_lines[1]:",
+        "kind": "active"
+      },
+      {
+        "file": "computations/audits/c3_superseded_literal_audit.py",
+        "line": 36,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "# Tier 2 (added 2026-12-06): no live source may carry the retired Q_beta(n) = 0.78233341 (AME-2020",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/c3_superseded_literal_audit.py",
+        "line": 40,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "RETIRED = [\"0.78233341\", \"-2.0693\"]",
+        "kind": "active"
+      },
+      {
+        "file": "computations/audits/hardcoded_literal_audit.py",
+        "line": 163,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "# (`mp.mpf(\"0.78233341\")`) intact. Replaces the old `re.sub(r'\"\"\".*?\"\"\"', \"\")`",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/hardcoded_literal_audit.py",
+        "line": 261,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "'note = (\"this module does NOT use the β-decay Q-value 0.78233341 \"\\n'",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/hardcoded_literal_audit.py",
+        "line": 265,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "fails.append(\"prose denial string mentioning 0.78233341 was falsely flagged\")",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/hardcoded_literal_audit.py",
+        "line": 275,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "'X = mp.mpf(\"0.78233341\")\\n'",
+        "kind": "doc"
+      },
+      {
+        "file": "computations/audits/hardcoded_literal_audit.py",
+        "line": 288,
+        "pattern": "literal_0_78233341",
+        "match": "0.78233341",
+        "context": "'X = mp.mpf(\"0.78233341\")\\n'",
+        "kind": "doc"
       }
     ],
     "literal_0_78233": [],
@@ -71,7 +175,7 @@
     "Q_BETA_MEV": [
       {
         "file": "computations/audits/hardcoded_literal_audit.py",
-        "line": 193,
+        "line": 199,
         "pattern": "Q_BETA_MEV",
         "match": "Q_BETA_MEV",
         "context": "# matches like `1e-3` ~ `Q_BETA_MEV_ERR`.  Tightened",
@@ -81,5 +185,14 @@
     "proton_mass_anchor": []
   },
   "inconsistencies": [],
-  "achievable_precision_floor_ppb": "716.8336470589697089598600833936154717556065497680839940143265103150299"
+  "achievable_precision_floor_ppb": "716.8336470589697089598600833936154717556065497680839940143265103150299",
+  "scriptFile": "computations/audits/e0_calibration_audit.py",
+  "scriptHash": "ac3df2811387",
+  "scriptCommitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+  "commitSha": "9012fed291e61030ae7694c14dee63954c9ea9eb",
+  "engine": "python+mpmath",
+  "durationMs": 0,
+  "engineVersion": "python 3.12 + mpmath 1.3.0",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

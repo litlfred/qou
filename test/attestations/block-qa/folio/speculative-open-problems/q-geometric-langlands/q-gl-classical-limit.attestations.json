@@ -909,6 +909,20 @@
         "severity": "minor",
         "evidence": "'the q-correspondence **passes** this consistency check' - a conjecture block asserting its own verification as fact. The Lean carrier QOU.QGeometricLanglands.q_gl_classical_limit deliberately supplies NO instance ('that is the honest open state'), so the corpus's own formalisation contradicts the prose.",
         "notes": "proposed (NOT applied - math claim): 'the q-correspondence is conjectured to pass this consistency check'. Separately: this block writes the Hecke relation as (T-q)(T+q^{-1}) = 0, violating AGENTS.md section 7a (generator is sigma_i, never T) - reported as ANOMALY 7."
+      },
+      {
+        "field_hash": {
+          "md": "fca619d32b61",
+          "ts": "9ea05cb00c2e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely restated separating torus vs general G; 'passes this consistency check' was removed and .md:24 states explicitly that ingredient limits do not show L_q has a limit."
       }
     ],
     "trap-nonspeakable": [

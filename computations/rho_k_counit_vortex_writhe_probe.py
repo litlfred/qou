@@ -28,6 +28,13 @@ untested — needs χ^λ(β_vac)).  Scope-(a).  audit_only, no fit.
 refutation of the naive normalization); interface-knot-markov-z.md (signed p₊/p₋
 interface factorization β_K=β_K^vac·⋈_K); torus-knot-delta-q-writhe.md (bar-odd δ_q).
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import ast
 import json
 import os
@@ -109,8 +116,8 @@ def main():
         "context": {
             "axis": "Δ_λ per-isotope binding closure (GAP-A) — counit+vortex sign test",
             "counit_predecessor": "rho-k-h3a-counit-canonical-integral.witness.json",
-            "vortex_weight_source": "folio/quantum-observable-universe/mass-theory/chirality-writhe-ribbon-derivation.md",
-            "interface_factorization": "folio/quantum-observable-universe/mass-theory/interface-knot-markov-z.md",
+            "vortex_weight_source": "folio/meqou-standard-model/mass-theory/chirality-writhe-ribbon-derivation.md",
+            "interface_factorization": "folio/meqou-standard-model/mass-theory/interface-knot-markov-z.md",
             "audit": "docs/audits/2026-07-04-delta-lambda-counit-canonical-integral-candidate.md",
         },
     }

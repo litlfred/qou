@@ -27,7 +27,7 @@ theorem q_wielandt (h0 : 0 < q) (h1 : q < 1) {f : ℂ → ℂ}
   have key := eq_const_of_periodic (h := fun s => f s * qGammaInv q s)
     (hd.mul (differentiable_qGammaInv h0 h1).differentiableOn)
     (fun s hs => by
-      simp only
+      (try simp only)
       rw [hfe s hs, qGammaInv_shift h0 h1 s]; ring)
     (M := M * C)
     (fun s h2 h3 => by

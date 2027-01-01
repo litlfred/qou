@@ -10,6 +10,13 @@ Lean companion: QOU/QBeta/ChargedCurrentChiralitySelection.lean.
 Zero fitting, zero float64; proton pin q_0 = q_at(80).
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import itertools
 import sys
@@ -159,10 +166,14 @@ def eval_sym_at(expr: sp.Expr, q_sym: sp.Symbol, q_val: mpf) -> mpf:
     return eval_poly(p_num) / eval_poly(p_den)
 
 
-def alpha_form_b_at(qv: mpf, dps: int = 80) -> mpf:
-    q9 = q_int_at(9, q=qv, dps=dps)
-    q10 = q_int_at(10, q=qv, dps=dps)
-    return mpf(1) / (qv * q9 * q10 + mpf(2) / (mpf(3) * mp.pi))
+def alpha_form_c_at(qv: mpf, dps: int = 80) -> mpf:
+    """Bring-surface alpha_q(q) on the Form C cubic, at dps digits. Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger).
+    Was the tree-only Form B (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27."""
+    from alpha_em_form_c import alpha_form_c
+
+    with mp.workdps(dps):
+        a = alpha_form_c(qv)
+    return a
 
 
 def derived_mp_mev(qv: mpf, me: mpf, dps: int = 80) -> mpf:
@@ -233,7 +244,7 @@ def main() -> int:
         me_mev = mpf(M_E_MEV_STR)
         mpi_mev = +M_PI_PM_MEV_VALIDATION
         mp_derived = derived_mp_mev(q0, me_mev, dps=80)
-        alpha_q0 = alpha_form_b_at(q0, dps=80)
+        alpha_q0 = alpha_form_c_at(q0, dps=80)
 
         # Comparison-only empirical constants
         qbeta_codata_mev = +Q_BETA_MEV
@@ -254,7 +265,7 @@ def main() -> int:
         )
         wb.add_parameter("workdps", 80)
         wb.add_parameter("q0_proton_50dps", fmt50(q0))
-        wb.add_parameter("alpha_FormB_inv_q0", fmt50(mpf(1) / alpha_q0))
+        wb.add_parameter("alpha_FormC_inv_q0", fmt50(mpf(1) / alpha_q0))
         wb.add_parameter("preregistration_commit", "5be409c2671")
 
         wb.add_assertion(
@@ -546,7 +557,7 @@ def main() -> int:
         e0_full_mev = eval_sym_at(e0_full, q, q0) * me_mev
         cem_candidates = {
             "unit_1": mpf(1),
-            "alpha_FormB": alpha_q0,
+            "alpha_FormC": alpha_q0,
             "jackson_step_1_minus_q_inv2": mpf(1) - (qi0 ** 2),
             "hecke_h_sq": h0 ** 2,
         }

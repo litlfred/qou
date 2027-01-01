@@ -14,6 +14,7 @@ from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
 from qou_substrate.constants import Q_50_DIGIT_STR, M_E_MEV
 import pauli_ladder_conditional as PL
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 ame = {(e["Z"], e["N"]): e for e in json.load(open(os.path.join(ROOT, "computations/data/ame2020.json")))["entries"]}
 rows = {(r["Z"], r["N"]): r for r in json.load(open(os.path.join(ROOT, "computations/probes/binding_error_budget/rows_cache.json")))["rows"]}
@@ -78,7 +79,7 @@ out = dict(probe="np_pair_double_difference", q0=Q_50_DIGIT_STR, mu_minus=s(mu_m
            cv_gap=s(cv(g)), cv_gap_times_A=s(cv(gA)),
            predictions=dict(T1=T1, T2=T2, T3=T3, T4_held=T4_pred, n_within_1MeV_of_P0=n_within,
                             reading_passes=reading_passes, T5=T5))
-json.dump(out, open(os.path.join(HERE, "probe.out.json"), "w"), indent=1)
+atomic_write_json(os.path.join(HERE, "probe.out.json"), out, indent=1, ensure_ascii=True)
 print(f"P0 {s(P0)}  mu- {s(mu_m)}  U1 {s(U1)}  D_AME(6Li) {s(li6)}")
 print(" Z   A  D_AME  D_PROD  D_LAD  D_LAD0   gap  gap-P0  gap*A")
 for r in table:

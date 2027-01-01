@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-quant-ph-0301040v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "A Simple Proof that Toffoli and Hadamard are Quantum Universal",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv abstract page (https://arxiv.org/abs/quant-ph/0301040v1), rights link, read 2026-12-27: the licence arXiv assumes for submissions of 1991-2003, which gives arXiv the right to distribute and no right to others. Referenced (fair-use) entry; the PDF is not committed.",
+    "written_by": "cited-results thread (2026-12-27)"
+  },
+  "meta": {
+    "doc_id": "arxiv-quant-ph-0301040v1",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-quant-ph-0301040v1.pdf",
+    "source_sha256": "377bac7435aee33c7a468e38c2215b57f3f37ccb3bc090b7b130ae77da0ba900",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

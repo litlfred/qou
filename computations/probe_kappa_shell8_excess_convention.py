@@ -35,6 +35,13 @@ Ref: conj:magic-shell-coupling-kappa, def:canonical-braid-interface-composition,
      prop:derived-mass-formula-light-isotopes
 Bean: qou-o16k
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from pathlib import Path as _P
@@ -67,7 +74,6 @@ def _ser(o):
 
 
 import json
-import math
 from datetime import datetime, timezone
 from pathlib import Path
 

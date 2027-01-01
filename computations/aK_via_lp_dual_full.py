@@ -2,7 +2,7 @@
 """Item B (B.1a-rev.4) — full LP-dual extraction for a_K.
 
 Solves the operator-selection LP per
-[`prop:mass-coefficient-shadow-price`](../../folio/quantum-observable-universe/braids-and-knots/mass-coefficient-shadow-price.md)
+[`prop:mass-coefficient-shadow-price`](../../folio/meqou-foundations/braids-and-knots/mass-coefficient-shadow-price.md)
 explicitly via `lp_dual_solver.solve_operator_selection_lp` and
 reads off the literal dual variables `u_λ*`.
 
@@ -114,6 +114,52 @@ def a_K_closed(A: int) -> float:
     return float("nan")
 
 
+def _a_K_closed_mpf(A: int):
+    """``a_K_closed`` carried in mpf (the float version stays for the full arm)."""
+    h = mp.mpf(H)
+    if A == 1: return mp.mpf(1)
+    if A == 2: return 1 + h
+    if A == 3: return 1 - h * h
+    if A == 4: return (1 - h * h) ** 2
+    return None
+
+
+def _exact_quotient_row(r: dict) -> dict:
+    """Serialise a quotient-arm row without raw float64 (NO-FLOAT64 rule).
+
+    The solver returns each value twice, as a float and as an MPFR string
+    (``*_str``). The quotient arm publishes the string: float fields are
+    replaced by their ``*_str`` twin, and ``a_K`` / ``dual_vs_C_ppm`` are
+    recomputed in mpf from those strings. The full arm is left as it was.
+    """
+    if "error" in r:
+        return r
+    out = dict(r)
+    for k in ("y0_star", "primal_obj", "dual_obj", "duality_gap",
+              "chirality_dual_sum", "self_conjugate_dual_sum",
+              "x_star", "y_star"):
+        if out.get(k + "_str") is not None:
+            out[k] = out[k + "_str"]
+    out["u0_star"] = out.get("y0_star_str", out.get("u0_star"))
+    out["per_partition"] = [
+        {**p, **{k: p[k + "_str"] for k in ("x_star", "u_lambda_star")
+                 if p.get(k + "_str") is not None}}
+        for p in r["per_partition"]]
+    y0 = mp.mpf(out["y0_star_str"])
+    chir = mp.mpf(out["chirality_dual_sum_str"])
+    if abs(y0) > mp.mpf("1e-12"):
+        ak = 1 + chir / abs(y0)
+        out["a_K_via_lp_dual"] = mp.nstr(ak, 50)
+        akc = _a_K_closed_mpf(r["A"])
+        out["a_K_C_closed"] = mp.nstr(akc, 50) if akc is not None else None
+        out["dual_vs_C_ppm"] = (mp.nstr((ak / akc - 1) * 10**6, 30)
+                                if akc is not None else None)
+    else:
+        akc = _a_K_closed_mpf(r["A"])
+        out["a_K_C_closed"] = mp.nstr(akc, 50) if akc is not None else None
+    return out
+
+
 
 # ── Unidentified dual coordinates: publish intervals (owner ruling 2026-11-25)
 #
@@ -175,8 +221,17 @@ def _dual_sum_companions(per_partition) -> dict:
         }
 
 
-def solve_atom_lp(atom: str) -> dict:
-    """Build + solve the per-atom operator-selection LP, return full witness."""
+def solve_atom_lp(atom: str, quotient: bool = False) -> dict:
+    """Build + solve the per-atom operator-selection LP, return full witness.
+
+    ``quotient=True`` is the two-row quotient arm (owner card 2026-12-27,
+    bean ``qou-kvs7``: "Add a quotient arm, keep both"): the same LP, posed
+    only on the rows with ``l(lambda) <= 2``. Under convention D the rows with
+    ``l(lambda) >= 3`` span the radical (their weights are exactly zero), and
+    on the full set they absorb the mass at zero cost, which is the degeneracy
+    of ``qou-fu8c``. The full arm (``quotient=False``) is unchanged.
+    Predictions: ``computations/probes/ak_lp_quotient_arm/PREREGISTRATION.md``.
+    """
     Z, N, n, fname = ATOM_CHI[atom]
     A = Z + N
     data = json.loads((HERE / fname).read_text())
@@ -211,6 +266,13 @@ def solve_atom_lp(atom: str) -> dict:
         y_lams.append(y_l)
         chi_lams.append(mp.mpf(row["chi_lambda"]))
         contribs.append(c_l)
+
+    if quotient:
+        keep = [i for i, lam in enumerate(partitions) if len(lam) <= 2]
+        partitions = [partitions[i] for i in keep]
+        y_lams = [y_lams[i] for i in keep]
+        chi_lams = [chi_lams[i] for i in keep]
+        contribs = [contribs[i] for i in keep]
 
     d = len(partitions)
     # t_λ = y_λ · χ^λ (the Wedderburn block contribution to tr_M)
@@ -346,7 +408,23 @@ def solve_atom_lp(atom: str) -> dict:
         aK_via_dual is not None and aK_C and not (aK_C != aK_C)  # not NaN
     ) else None
 
+    quotient_fields = {}
+    if quotient:
+        nonzero = [abs(c) for c in contribs if c != 0]
+        quotient_fields = {
+            "arm": "two-row-quotient",
+            "arm_scope": (
+                "the full arm's LP restricted to the rows with l(lambda) <= 2; "
+                "owner card 2026-12-27 (bean qou-kvs7). a_K here is set by the "
+                "smallest block |c_lambda|, so it is a property of this LP on "
+                "the quotient, not a derivation of a_K; it feeds no accuracy row"),
+            "quotient_min_abs_contribution": (
+                mp.nstr(min(nonzero), 50) if nonzero else None),
+            "quotient_zero_contribution_rows": sorted(zero_rows),
+        }
+
     return {
+        **quotient_fields,
         "atom": atom,
         "Z": Z, "N": N, "A": A,
         "tr_M_atom": tr_M_atom,
@@ -468,6 +546,21 @@ def main() -> int:
 
     w.add_data("rows", rows)
 
+    # Two-row quotient arm (owner card 2026-12-27, bean qou-kvs7: "Add a
+    # quotient arm, keep both"). Stored beside `rows`; every field above and
+    # every top-level aggregate below still come from the full arm only.
+    q_rows = []
+    for atom in ATOM_CHI:
+        try:
+            q_rows.append(_exact_quotient_row(solve_atom_lp(atom, quotient=True)))
+        except Exception as exc:  # noqa: BLE001
+            q_rows.append({
+                "atom": atom,
+                "arm": "two-row-quotient",
+                "error": f"{type(exc).__name__}: {exc}",
+            })
+    w.add_data("rows_two_row_quotient", q_rows)
+
     # Aggregate the y0_star, y_star, active_set fields at the top
     # level for the witness validator (per AGENTS.md infra rule).
     w.add_data("y0_star", [r.get("y0_star") for r in rows])
@@ -527,6 +620,35 @@ def main() -> int:
             source="strong-duality assertion",
         )
 
+    for r in q_rows:
+        if "error" in r:
+            w.add_assertion(
+                f"quotient_lp_solve_ok[{r['atom']}]",
+                computed=f"FAILED: {r['error']}",
+                expected="success",
+                source="quotient arm, bean qou-kvs7",
+            )
+            continue
+        m_str = r["quotient_min_abs_contribution"]
+        # P1 of the pre-registration: y0* equals the smallest |c_lambda| on
+        # the quotient, so the degeneracy of qou-fu8c does not occur there.
+        w.add_assertion(
+            f"quotient_y0_star_eq_min_abs_c[{r['atom']}]",
+            computed=r["y0_star_str"],
+            expected=m_str,
+            tolerance=1e-9,
+            unit="relative",
+            source="probes/ak_lp_quotient_arm/PREREGISTRATION.md P1",
+        )
+        w.add_assertion(
+            f"quotient_lp_duality_gap_small[{r['atom']}]",
+            computed=r["duality_gap_str"],
+            expected="0",
+            tolerance=1e-6,
+            unit="absolute",
+            source="strong-duality assertion",
+        )
+
     out_path = w.save()
     print(f"Witness emitted: {out_path.name}")
     print()
@@ -556,6 +678,19 @@ def main() -> int:
               f"{r['n_active']:>7d}  {float(r['y0_star']):>10.4f}  "
               f"{ak_s}  {float(r['a_K_C_closed']):>10.4f}  "
               f"{ppm_s:>12s}")
+    print()
+    print("two-row quotient arm (bean qou-kvs7):")
+    for r in q_rows:
+        if "error" in r:
+            print(f"  {r['atom']:12s}  ERROR: {r['error']}")
+            continue
+        ak = r['a_K_via_lp_dual']
+        ak_s = mp.nstr(mp.mpf(ak), 12) if ak is not None else "degen"
+        ppm = r['dual_vs_C_ppm']
+        ppm_s = mp.nstr(mp.mpf(ppm), 6) if ppm is not None else "n/a"
+        print(f"  {r['atom']:12s} {r['A']:>2d}  rows={r['n_partitions']:>3d}  "
+              f"y0*={mp.nstr(mp.mpf(r['y0_star_str']), 12)}  "
+              f"a_K^quot={ak_s}  a_K^C={r['a_K_C_closed']}  dual-C ppm={ppm_s}")
     return 0
 
 

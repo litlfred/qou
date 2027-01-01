@@ -20,7 +20,7 @@ theorem dz_of_hasDerivAt {f : ℂ → ℂ} {f' z : ℂ} (h : HasDerivAt f f' z) 
   have hL := h.hasFDerivAt.restrictScalars ℝ
   rw [(dz_dzbar_of_hasFDerivAt hL).1]
   simp only [ContinuousLinearMap.coe_restrictScalars', ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.one_apply, smul_eq_mul, one_mul]
+    ContinuousLinearMap.one_apply, smul_eq_mul, one_mul, ContinuousLinearMap.toSpanSingleton_apply]
   ring_nf
   rw [I_sq]
   ring

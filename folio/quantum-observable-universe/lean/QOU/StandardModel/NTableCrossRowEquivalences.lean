@@ -10,6 +10,7 @@ import Mathlib.Tactic.Ring
 import QOU.StandardModel.YukawaGenerationSplittingBridge
 import QOU.StandardModel.JointVolumeCartanF8Bridge
 import QOU.Nuclear.HigherCellStateKeyedProjectors
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # N-Table & F-Table Cross-Row Algebraic Equivalences (`[CommRing R]`)
@@ -477,20 +478,6 @@ section OrderedCrossRowHierarchy
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma qi_pos_of_gt_one {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) : 0 < qi := by
-  rcases lt_trichotomy qi 0 with h | h | h
-  · have : q * qi < 0 := mul_neg_of_pos_of_neg (by linarith) h
-    linarith
-  · rw [h, mul_zero] at hq
-    linarith
-  · exact h
-
-private lemma qi_lt_one_of_gt_one {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) : qi < 1 := by
-  by_contra h
-  push_neg at h
-  have : 1 < q * qi := by nlinarith
-  linarith
-
 /-- **Strict Ordered-Ring Positivity Across `N66`/`N18`, `F14`/`N64`/`N43`, and `F15`/`F11`:**
 For EVERY strictly ordered commutative ring with `1 < q` (`q * qi = 1`):
 1. `0 < K_{m+1} < K_m` (strict decay of `N66` domain-wall / `N18` mass-tower slot levels),
@@ -504,8 +491,8 @@ theorem cross_row_ordered_hierarchy {q qi : R} (hq1 : 1 < q) (hq : q * qi = 1) (
     (0 < yukawaAmp q qi 1 ∧ yukawaAmp q qi 1 < yukawaAmp q qi 4 ∧
       9 < YukawaGenerationSplittingBridge.qInt3 q qi ^ 2 ∧
       0 < gjClebsch q qi ^ 2 - gjClebschBar q qi ^ 2) := by
-  have hqi : 0 < qi := qi_pos_of_gt_one hq1 hq
-  have hqi_lt : qi < 1 := qi_lt_one_of_gt_one hq1 hq
+  have hqi : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hq hq1
+  have hqi_lt : qi < 1 := UnitGtOneDichotomy.lt_one_of_one_lt hq hq1
   have hslot_pos : 0 < slotLevel qi (m + 1) := pow_pos hqi _
   have hslot_dec : slotLevel qi (m + 1) < slotLevel qi m := by
     unfold slotLevel

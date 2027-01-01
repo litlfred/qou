@@ -3,6 +3,7 @@ import Mathlib.Algebra.Order.Ring.Unbundled.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Master Capstone: All 10 Hard Structural N-Roots & All 12 F-Frontiers
@@ -82,27 +83,6 @@ section TenNRoots
 
 variable {R : Type*} [CommRing R]
 
-private lemma qi_pos_and_lt_one [LinearOrder R] [IsStrictOrderedRing R]
-    {q qi : R} (hq : 1 < q) (hinv : q * qi = 1) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
-  have hqi_pos : 0 < qi := by
-    rcases lt_trichotomy qi 0 with hlt | heq | hgt
-    · exfalso
-      have hmul : q * qi < 0 := mul_neg_of_pos_of_neg hq0 hlt
-      rw [hinv] at hmul
-      exact not_lt_of_gt hmul zero_lt_one
-    · exfalso
-      rw [heq, mul_zero] at hinv
-      exact ne_of_lt zero_lt_one hinv
-    · exact hgt
-  have hqi_lt1 : qi < 1 := by
-    have hsub : 0 < (q - 1) * qi := mul_pos (sub_pos.mpr hq) hqi_pos
-    have hEq : (q - 1) * qi = 1 - qi := by linear_combination hinv
-    rw [hEq] at hsub
-    exact sub_pos.mp hsub
-  exact ⟨hqi_pos, hqi_lt1⟩
-
 /-- **Root 1 (`N5`):** Strict Frohman–Gelca ordering `0 < W_FG(1) < W_FG(2) < W_FG(3)`
 and universal Koide separation `49 m_μ < 4 m_τ` over any strictly ordered commutative ring. -/
 theorem n5_fg_ordering_and_koide_separation [LinearOrder R] [IsStrictOrderedRing R]
@@ -111,7 +91,7 @@ theorem n5_fg_ordering_and_koide_separation [LinearOrder R] [IsStrictOrderedRing
     (hkoide : 3 * (re ^ 2 + rmu ^ 2 + rtau ^ 2) = 2 * (re + rmu + rtau) ^ 2) :
     (0 < wFG q qi 1 ∧ wFG q qi 1 < wFG q qi 2 ∧ wFG q qi 2 < wFG q qi 3) ∧
       49 * rmu ^ 2 < 4 * rtau ^ 2 := by
-  obtain ⟨hqi_pos, hqi_lt1⟩ := qi_pos_and_lt_one hq hinv
+  obtain ⟨hqi_pos, hqi_lt1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
   have hq_sub1 : (0 : R) < q - 1 := sub_pos.mpr hq
   have hw1 : 0 < wFG q qi 1 := by
@@ -198,7 +178,7 @@ theorem n12_plancherel_order_and_f4_lock [LinearOrder R] [IsStrictOrderedRing R]
     3 * pEven q qi 3 < pEven q qi 2 + pEven q qi 3 + pEven q qi 4 ∧
       pEven q qi 2 + pEven q qi 3 + pEven q qi 4 < 2 * pEven q qi 2 + pEven q qi 5 ∧
       0 < v ^ 2 * (qInt3 q qi ^ 2 - 9 * G) := by
-  obtain ⟨hqi_pos, hqi_lt1⟩ := qi_pos_and_lt_one hq hinv
+  obtain ⟨hqi_pos, hqi_lt1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
   have hq2_sub1 : (0 : R) < q ^ 2 - 1 := sub_pos.mpr (one_lt_pow₀ hq (by decide))
   have h1 : 3 * pEven q qi 3 < pEven q qi 2 + pEven q qi 3 + pEven q qi 4 := by
@@ -270,7 +250,7 @@ pure braids (`2 < P_2 < P_4`) and separates strictly from the non-pure electron 
 theorem n26_minimal_pure_braid_and_specht_separation [LinearOrder R] [IsStrictOrderedRing R]
     {q qi : R} (hq : 1 < q) (hinv : q * qi = 1) :
     (0 : R) < 2 ∧ 2 < pEven q qi 1 ∧ pEven q qi 1 < pEven q qi 2 := by
-  obtain ⟨hqi_pos, hqi_lt1⟩ := qi_pos_and_lt_one hq hinv
+  obtain ⟨hqi_pos, hqi_lt1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hh_pos : 0 < hDef q qi := sub_pos.mpr (lt_trans hqi_lt1 hq)
   have h1 : 2 < pEven q qi 1 := by
     have hEq : pEven q qi 1 - 2 = hDef q qi ^ 2 := by
@@ -294,7 +274,7 @@ theorem n28_div2_conservation_and_ricci_lock [LinearOrder R] [IsStrictOrderedRin
     {q qi lam : R} (hq : 1 < q) (hinv : q * qi = 1) :
     (3 * lam * hDef q qi ^ 2 = 0 ↔ lam = 0) ∧
       0 < q ^ 8 * jmTr21 q qi := by
-  obtain ⟨_, hqi_lt1⟩ := qi_pos_and_lt_one hq hinv
+  obtain ⟨_, hqi_lt1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
   have hh_pos : 0 < hDef q qi := sub_pos.mpr (lt_trans hqi_lt1 hq)
   have hH_pos : 0 < hDef q qi ^ 2 := pow_pos hh_pos 2

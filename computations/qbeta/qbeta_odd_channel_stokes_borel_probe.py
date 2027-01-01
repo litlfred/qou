@@ -249,7 +249,13 @@ def main() -> int:
                      computed=1.0 if len(brackets) >= 1 else 0.0, expected=1.0, tolerance=0.5,
                      source=f"stable band [{mp.nstr(band_lo, 5)},{mp.nstr(band_hi, 5)}] brackets "
                             f"{brackets} — s-dependent, consistent-not-identified")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "analyzes odd-channel Borel-Stokes singularity bracket from formal "
+            "rational Taylor series coefficients; never evaluates physical q0"
+        ),
+    })
 
     print(f"\n  done in {time.monotonic() - t0:.1f}s", flush=True)
     return 0

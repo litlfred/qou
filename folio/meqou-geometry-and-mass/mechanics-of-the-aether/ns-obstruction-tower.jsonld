@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-tower",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:ns-obstruction-tower",
+  "kind": "conjecture",
+  "title": "Conditional collision-locus criterion for the NS obstruction tower",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-ns-regular-qou",
+    "papers/meqou-geometry-and-mass/blocks/prop-core-levi-form"
+  ],
+  "tags": [
+    "obstruction",
+    "yekutieli",
+    "cohomology",
+    "navier-stokes",
+    "boundary-observability",
+    "euler-class"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ns_obstruction_tower",
+  "text": "ns-obstruction-tower.md",
+  "provenance": "authored"
+}

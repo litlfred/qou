@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
-  "computedAt": "2026-12-25T14:23:33.532398+00:00",
-  "commitSha": "c2dd008dc41424e9b5bd3c183cb03dadd27fd601",
+  "computedAt": "2026-12-27T12:45:17.836289+00:00",
+  "commitSha": "ba850b071dc33a9331700b08f350a36b4ee0e5b5",
   "assertions": [
     {
       "name": "walecka_qhd1_ball_certified_zero_pressure_and_hvh_saturation",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 228,
+  "durationMs": 4,
   "computation": "rmf-magic-numbers-n43",
   "scriptFile": "rmf_magic_numbers_n43_probe.py",
   "scriptHash": "7e9bb2988abf",
@@ -66,7 +66,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -85,7 +85,7 @@
     "work_dps": 105,
     "output_dps": 85,
     "flint_version": "0.9.0",
-    "duration_ms": 549
+    "duration_ms": 20
   },
   "data": {
     "anti_fit_protocol": {

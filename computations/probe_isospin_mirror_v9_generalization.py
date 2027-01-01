@@ -117,7 +117,7 @@ def main() -> int:
         print("=== Option-3: does v9 structure generalize to ABSOLUTE B(D,T,3He)? ===\n")
         print(f"  Per-atom base Sigma y_lambda chi^lambda(atom):")
         for atom in ["D", "T", "3He"]:
-            print(f"    {atom:4s}: base={float(base[atom]):+.6f}  AME B={float(AME_MeV[atom]):.4f} MeV")
+            print(f"    {atom:4s}: base={base[atom]:+.6f}  AME B={AME_MeV[atom]:.4f} MeV")
         print()
 
         abs_results = {}
@@ -136,8 +136,8 @@ def main() -> int:
             abs_results[sname] = row
             print(f"  scale = {sname}")
             for atom in ["D", "T", "3He"]:
-                print(f"    {atom:4s}: pred={float(D(row[atom]['pred_MeV'])):+9.4f}  err={float(D(row[atom]['err_pct'])):+8.2f}%")
-            print(f"    -> max abs err = {float(max_err):.2f}%\n")
+                print(f"    {atom:4s}: pred={D(row[atom]['pred_MeV']):+9.4f}  err={D(row[atom]['err_pct']):+8.2f}%")
+            print(f"    -> max abs err = {max_err:.2f}%\n")
 
         # The key falsification test: compare the (1+q)/2 multiplier's effect on
         # the mirror DIFFERENCE (where it was tuned, ~0.11%) vs on the ABSOLUTE
@@ -154,8 +154,8 @@ def main() -> int:
 
     print("=== Verdict ===")
     print(f"  mirror DIFFERENCE err with (1+q)/2 (PR #1570): 0.11%")
-    print(f"  ABSOLUTE B max err with same (1+q)/2 family:   {float(best_abs_with_factor):.2f}%")
-    print(f"  ABSOLUTE B max err WITHOUT (1+q)/2:            {float(best_abs_without):.2f}%")
+    print(f"  ABSOLUTE B max err with same (1+q)/2 family:   {best_abs_with_factor:.2f}%")
+    print(f"  ABSOLUTE B max err WITHOUT (1+q)/2:            {best_abs_without:.2f}%")
     print(f"  generalizes (<= {GENERALIZE_THRESHOLD_PCT}% absolute)? {generalizes}")
     print(f"  => {'OVERFIT CONFIRMED: 0.11% was specific to the difference' if refuted else 'generalizes'}")
 

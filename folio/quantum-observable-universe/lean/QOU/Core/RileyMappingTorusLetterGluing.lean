@@ -133,10 +133,10 @@ def sgnS (b : Bool) : SQ := if b then -1 else 1
 def tauS (b : Bool) : SQ := if b then -τE else 1
 
 theorem coe_sgnS (b : Bool) : ((sgnS b : SQ) : QE) = if b then -1 else 1 := by
-  cases b <;> simp [sgnS, unitary.coe_neg]
+  cases b <;> rfl
 
 theorem coe_tauS (b : Bool) : ((tauS b : SQ) : QE) = if b then -τQ else 1 := by
-  cases b <;> simp [tauS, τE, unitary.coe_neg]
+  cases b <;> rfl
 
 set_option maxHeartbeats 0 in
 theorem mem_facts : ∀ i k,
@@ -311,7 +311,7 @@ theorem vl_pairs :
     have hr := reach_walk (Reach.base (G := vlGluing) (pair := pairQ) (i₀ := 0)) tauPath
     rw [tau_facts.1] at hr
     have he : (walkFrom 0 1 tauPath).2 = -τE :=
-      Subtype.ext (by rw [unitary.coe_neg]; exact tau_facts.2)
+      Subtype.ext tau_facts.2
     exact he ▸ Subgroup.subset_closure hr
   have hV : ΓV ≤ loopsV := by
     intro γ hγ

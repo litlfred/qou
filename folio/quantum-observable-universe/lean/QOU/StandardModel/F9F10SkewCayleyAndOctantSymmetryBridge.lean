@@ -7,6 +7,7 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # `F9` Skew-Cayley Texture Reduction & Unitarity Triangle + `F10` Surviving Binary-Pair Non-Protection & Quadratic Compensation Theorem
@@ -78,14 +79,6 @@ namespace QOU.StandardModel.F9F10SkewCayleyAndOctantSymmetryBridge
 section Helpers
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
-
-private lemma inv_pos_of_gt_one {v vi : R} (hv : v * vi = 1) (hv1 : 1 < v) : 0 < vi := by
-  have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  rcases le_or_gt vi 0 with hle | hpos
-  · have h1 : v * vi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hvpos) hle
-    rw [hv] at h1
-    exact False.elim (not_lt_of_ge h1 zero_lt_one)
-  · exact hpos
 
 private lemma pow_pos_of_pos {x : R} (hx : 0 < x) : ∀ n : Nat, 0 < x ^ n
   | 0 => by simp [zero_lt_one]
@@ -755,7 +748,7 @@ theorem f9_leading_bilinear_jarlskog_lock {R : Type*}
     (0 < 8 * (ad * cd + au * cu) * (au * cd + ad * cu)) := by
   intro h q2 q3
   have hvpos : 0 < v := lt_trans zero_lt_one hv1
-  have hvipos : 0 < vi := inv_pos_of_gt_one hv hv1
+  have hvipos : 0 < vi := UnitGtOneDichotomy.pos_of_one_lt hv hv1
   have hv2pos : 0 < v ^ 2 := pow_pos_of_pos hvpos 2
   have hvi2pos : 0 < vi ^ 2 := pow_pos_of_pos hvipos 2
   have hq2pos : 0 < q2 := by dsimp only [q2]; linarith

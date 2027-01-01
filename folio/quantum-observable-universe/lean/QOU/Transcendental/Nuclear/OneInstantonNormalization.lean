@@ -8,7 +8,7 @@ set_option autoImplicit false
 
 `BarOddLadderShape` (the c₃ bar-odd `S = A/u³` kit) records that its **geometric
 instance** — realizing the numerator `A` as `Im 𝔙_q` of a categorical meridian
-assignment — is the single named open problem (`conj:algebraic-geometric-dilog-equivalence`).
+assignment — is the single named open problem (`rem:faddeev-function-decay-phase`).
 A literature pass on the fibre-Stokes → archimedean map (Écalle bridge equation;
 Garoufalidis–Gu–Mariño resurgence of complex Chern–Simons) identifies the shape that
 realization must take: the **one-instanton imaginary part** of the median-resummed
@@ -41,7 +41,7 @@ proves the *implication* "one-instanton structure ⇒ `BarOddLadderShape` numera
 **not** that the actual geometric `𝔙_q` has this structure. The identification of
 `M, Z` with the real `Im 𝔙_q(q₀)` data — and the magnitude match to the measured
 `A′ ≈ +2.37` — remains the open capstone
-(`conj:algebraic-geometric-dilog-equivalence`). Nothing is wired; no instance for the
+(`rem:faddeev-function-decay-phase`). Nothing is wired; no instance for the
 actual `𝔙_q` is exhibited. Distinct from the refuted `β = 3/2` (a type error on the
 *trivial-connection* weight): here the amplitude is the integer `b = 0` datum and the
 anchor-dependence lives in the exponent. Verified `lean`-direct (exit 0), sorry-free.

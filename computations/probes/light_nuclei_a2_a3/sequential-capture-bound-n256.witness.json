@@ -966,5 +966,6 @@
    "B2": true,
    "B3": true
   }
- ]
+ ],
+ "scriptFile": "sequential_capture_bound_probe.py"
 }

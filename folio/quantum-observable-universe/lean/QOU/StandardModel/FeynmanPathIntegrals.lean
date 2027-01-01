@@ -207,8 +207,8 @@ structure FeynmanCategoricalTrace where
   /-- The partition list has at most ⌊n/2⌋ + 1 entries. -/
   partitions_count : decomp.partitions.length ≤ decomp.n / 2 + 1
 
-/-- **Mass from transition amplitude**: the categorical mass at a single
-    brane level equals the absolute value of the Markov trace, which
+/-- **Mass from transition amplitude**: the compared mass at a single
+    brane level is the absolute value of the Markov trace, which
     equals the absolute value of the transition amplitude. -/
 -- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
 --      — Jones, "Hecke algebra representations of braid groups and link
@@ -333,7 +333,8 @@ structure FeynmanQOUDictionary where
 
 /-! ## §5  Connecting Propositions -/
 
-/-- **Categorical mass at single level = |transition amplitude|.** -/
+/-- **The compared mass at single level**: the modulus of the transition amplitude, the
+non-negative number that is set beside a measured mass. -/
 structure SingleLevelMassAmplitude where
   fct : FeynmanCategoricalTrace
   braidElement : fct.decomp.hecke.carrier

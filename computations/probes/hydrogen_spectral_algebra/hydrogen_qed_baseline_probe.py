@@ -10,6 +10,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 sys.path.insert(0, os.path.join(ROOT, "tools", "qou-substrate", "python"))
 from qou_substrate.precision import set_compute_dps
 from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table (bean qou-q5pf)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 set_compute_dps()
 M = mp.mpf
 LV = json.load(open(os.path.join(ROOT, "computations/data/nist-asd-h-i/levels-labelled.json")))["levels"]
@@ -134,5 +135,5 @@ c1 = C["+1 per-cup q=1"]
 out["C"] = {"radius_used_fm": S(rp_best), "max_dev_P_D_levels": {k: S(v) for k, v in C.items()},
             "C1_held": bool(all(C[k] > 10 * c1 for k in ["-1/2 Markov vs tree", "-1 spin-1/2 vs tree", "0 no anomaly"]) and c1 == min(C.values())),
             "C2": ("undecided" if abs(C["[2]_q0^2/4 per-cup q0"] - c1) < best else ("held" if c1 <= C["[2]_q0^2/4 per-cup q0"] else "failed"))}
-json.dump(out, open(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", "w"), indent=1)
+atomic_write_json(os.path.splitext(os.path.abspath(__file__))[0] + ".out.json", out, indent=1, ensure_ascii=True)
 print(json.dumps({k: v for k, v in out.items() if not k.startswith("rows")}, indent=1))

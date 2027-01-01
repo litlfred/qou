@@ -16,15 +16,17 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 variable (V : Type*) [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
 variable [Module ℝ V] [IsScalarTower ℝ ℂ V]
 
 /-- The real part of the complex trace. -/
-noncomputable def reTrace : Module.End ℂ V →ₗ[ℝ] ℝ :=
+noncomputable def complexReTrace : Module.End ℂ V →ₗ[ℝ] ℝ :=
   Complex.reLm ∘ₗ (LinearMap.trace ℂ V).restrictScalars ℝ
 
 open scoped InnerProductSpace in
-theorem isTraceForm_unitary : IsTraceForm (skewAdjointEnd V) (unitaryConj V) (reTrace V) where
+theorem isTraceForm_unitary : IsTraceForm (skewAdjointEnd V) (unitaryConj V) (complexReTrace V) where
   map_lie X Y := congrArg Complex.re (trace_lie X Y)
   map_K X hX := by
     let b := stdOrthonormalBasis ℂ V
@@ -40,7 +42,7 @@ theorem isTraceForm_unitary : IsTraceForm (skewAdjointEnd V) (unitaryConj V) (re
   map_symm g X := by
     change (LinearMap.trace ℂ V (star (g : Module.End ℂ V) * X * g)).re = _
     rw [LinearMap.trace_mul_comm, ← mul_assoc,
-      show (g : Module.End ℂ V) * star (g : Module.End ℂ V) = 1 from unitary.coe_mul_star_self g,
+      show (g : Module.End ℂ V) * star (g : Module.End ℂ V) = 1 from Unitary.coe_mul_star_self g,
       one_mul]
     rfl
 

@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "serre1980",
+  "type": "book",
+  "title": "Trees",
+  "author": [
+    {
+      "family": "Serre",
+      "given": "Jean-Pierre"
+    }
+  ],
+  "translator": [
+    {
+      "family": "Stillwell",
+      "given": "John"
+    }
+  ],
+  "publisher": "Springer-Verlag",
+  "publisher-place": "Berlin",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "number-of-pages": "ix+142",
+  "ISBN": "3-540-10103-9",
+  "DOI": "10.1007/978-3-642-61856-7",
+  "URL": "https://doi.org/10.1007/978-3-642-61856-7",
+  "note": "verified 2026-12-27 on the BibBase record of MR607504 (title, author, translator, Springer-Verlag, Berlin, 1980, ix+142 pp., ISBN) and the RePEc Springer book handle carrying the DOI."
+}

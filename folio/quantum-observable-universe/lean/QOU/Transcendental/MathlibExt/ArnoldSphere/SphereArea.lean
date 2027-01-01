@@ -36,7 +36,7 @@ noncomputable def Dcone (y : Fin 4 → ℝ) : (Fin 4 → ℝ) →L[ℝ] Fin 4 �
 
 lemma hasFDerivAt_cone (y : Fin 4 → ℝ) : HasFDerivAt cone (Dcone y) y := by
   have h1 : HasFDerivAt sph (fderiv ℝ sph (tl y)) (tl y) :=
-    ((contDiff_sph (k := 1)).differentiable le_rfl _).hasFDerivAt
+    ((contDiff_sph (k := 1)).differentiable one_ne_zero _).hasFDerivAt
   have h2 : HasFDerivAt (fun y => sph (tl y)) ((fderiv ℝ sph (tl y)).comp tl) y :=
     h1.comp y (tl.hasFDerivAt (x := y))
   have h3 : HasFDerivAt (fun y : Fin 4 → ℝ => y 0) (ContinuousLinearMap.proj 0) y :=
@@ -112,7 +112,7 @@ lemma volume_cone (s : Set (Sph 4)) :
     volume (Ioo (0 : ℝ) 1 • ((↑) '' s : Set Eu4)) = volume (cone '' coneSet s) := by
   have hmp := PiLp.volume_preserving_toLp (Fin 4)
   rw [← hmp.measure_preimage_emb 
-    (EuclideanSpace.measurableEquiv (Fin 4)).symm.measurableEmbedding]
+    (MeasurableEquiv.toLp 2 (Fin 4 → ℝ)).measurableEmbedding]
   refine le_antisymm ?_ (measure_mono ?_)
   · have hnull : volume {f : Fin 4 → ℝ | f 0 = 0} = 0 := by
       rw [volume_pi]; exact Measure.pi_hyperplane _ 0 0

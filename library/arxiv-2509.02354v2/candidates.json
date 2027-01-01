@@ -272,6 +272,29 @@
     "folio/quantum-observable-universe/lean/QOU/MassTheory/FourDilogFirstOrder.lean:fourDilog_expand"
    ],
    "needs_lean_proof": true
+  },
+  {
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "4.5",
+   "name": "Factorization of the holonomy braiding into quantum dilogarithms",
+   "claim_id": "arxiv-2509.02354v2#theorem:4.5",
+   "statement": "At a log-colored crossing that is not pinched, the holonomy braiding for U_xi(sl2) at a root of unity is 1/N times a product of four operators, each defined by one cyclic quantum dilogarithm: Z_E (Z_N x Z_S) Z_W for a positive crossing, and a similar product for a negative crossing.",
+   "claim_domain": "math",
+   "evidence_kind": "deductive-proof",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/HolonomyBraiding/Factorization.lean:holonomy_braiding_factorization"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "Proved over any commutative ring in which N and the elements 1 - omega^j, 0 < j < N, are units, with the characterization of the matrix as the intertwiner that is unique up to a scalar, and with the negative matrix as the inverse. At a negative crossing the source prints three prefactors with the opposite signs; the signs here are those of its Definition 4.4.",
+   "lean_updated": "2026-12-27 qou-hbf5 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

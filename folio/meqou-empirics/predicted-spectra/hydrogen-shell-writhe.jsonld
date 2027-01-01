@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-hydrogen-shell-writhe",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hydrogen-shell-writhe",
+  "kind": "proposition",
+  "title": "Electron shell number from the writhe of the level word",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-hydrogen-shell-writhe"
+  ],
+  "cites": [
+    "references/kassel2008"
+  ],
+  "tags": [
+    "hydrogen",
+    "shell",
+    "writhe",
+    "braid-word",
+    "markov-stabilisation",
+    "orbital"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.hydrogen_shell_writhe_ruled",
+  "text": "hydrogen-shell-writhe.md",
+  "leanSource": "hydrogen-shell-writhe.lean",
+  "provenance": "authored"
+}

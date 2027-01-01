@@ -6,8 +6,7 @@ import Mathlib.Tactic
 # §3b-cond classes for the four remaining mass-tower open problems
 
 After the α_EM derivation chain (prop:archimedean-functor-uniqueness
-→ prop:em-coupling-bring-zero-mode →
-conj:bring-hyperbolic-knot-bloch-decomposition), four structural
+→ prop:em-coupling-bring-zero-mode), four structural
 gaps remain in the mass-tower derivation. This file consolidates
 them as Lean typeclasses in the §3b-cond pattern:
 

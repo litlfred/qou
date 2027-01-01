@@ -1,0 +1,58 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tanihata1985",
+  "type": "article-journal",
+  "title": "Measurements of Interaction Cross Sections and Nuclear Radii in the Light p-Shell Region",
+  "author": [
+    {
+      "family": "Tanihata",
+      "given": "I."
+    },
+    {
+      "family": "Hamagaki",
+      "given": "H."
+    },
+    {
+      "family": "Hashimoto",
+      "given": "O."
+    },
+    {
+      "family": "Shida",
+      "given": "Y."
+    },
+    {
+      "family": "Yoshikawa",
+      "given": "N."
+    },
+    {
+      "family": "Sugimoto",
+      "given": "K."
+    },
+    {
+      "family": "Yamakawa",
+      "given": "O."
+    },
+    {
+      "family": "Kobayashi",
+      "given": "T."
+    },
+    {
+      "family": "Takahashi",
+      "given": "N."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "volume": "55",
+  "issue": "24",
+  "page": "2676-2679",
+  "DOI": "10.1103/PhysRevLett.55.2676",
+  "URL": "https://doi.org/10.1103/PhysRevLett.55.2676",
+  "note": "verified 2026-12-27 on the Scilit record (title, nine authors, volume, issue, pages, date 9 Dec 1985, DOI)."
+}

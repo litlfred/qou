@@ -30,12 +30,12 @@ variable {K L M N : SSet.{u}}
 
 /-- The inverse of `prodAssoc`. -/
 def prodAssocInv (K L M : SSet.{u}) : K ⊗ (L ⊗ M) ⟶ (K ⊗ L) ⊗ M where
-  app _ x := ((x.1, x.2.1), x.2.2)
+  app _ := TypeCat.ofHom fun x => ((x.1, x.2.1), x.2.2)
   naturality _ _ _ := rfl
 
 /-- The exchange of the two middle factors. -/
 def middle (K L M N : SSet.{u}) : (K ⊗ L) ⊗ (M ⊗ N) ⟶ (K ⊗ M) ⊗ (L ⊗ N) where
-  app _ x := ((x.1.1, x.2.1), (x.1.2, x.2.2))
+  app _ := TypeCat.ofHom fun x => ((x.1.1, x.2.1), (x.1.2, x.2.2))
   naturality _ _ _ := rfl
 
 theorem HTmap_crossT (f : K ⟶ M) (g : L ⟶ N) (x : HT k K) (y : HT k L) :
@@ -181,6 +181,8 @@ noncomputable instance : Coalgebra k m.Hopf := inferInstanceAs (Coalgebra k (HT 
 
 theorem comul_def (x : m.Hopf) : Coalgebra.comul (R := k) x = comulT k K x := rfl
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- The comultiplication of a product. -/
 theorem crossT_comul_mul (x y : m.Hopf) :
     crossT k K K (Coalgebra.comul (R := k) (x * y)) =
@@ -205,10 +207,10 @@ theorem mulMid_inc {q r : ℕ} (a d : m.Hopf) (b : H k K q) (c : H k K r) :
 
 omit [SplitChains k] in
 theorem sign_eq (i j : ℕ) : GradedBialgebra.sign k i j = (-1 : k) ^ (i * j) := by
-  have h : ∀ n : ℕ, (((Monoid.npow n (-1 : ℤˣ) : ℤˣ) : ℤ) : k) = (-1 : k) ^ n := fun n => by
+  have h : ∀ n : ℕ, ((((-1 : ℤˣ) ^ n : ℤˣ) : ℤ) : k) = (-1 : k) ^ n := fun n => by
     induction n with
-    | zero => rw [Monoid.npow_zero, pow_zero]; simp
-    | succ n ih => rw [Monoid.npow_succ, pow_succ, ← ih]; simp
+    | zero => simp
+    | succ n ih => rw [pow_succ, pow_succ, ← ih]; simp
   exact h (i * j)
 
 omit [SplitChains k] in
@@ -223,6 +225,8 @@ theorem of_mul_of (a d : m.Hopf) {q r : ℕ} {b c : m.Hopf} (hb : b ∈ m.gradin
   rw [← sign_eq, GradedBialgebra.sign, Int.cast_smul_eq_zsmul]
   rfl
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 omit [SplitChains k] in
 /-- The cross product of a product in the graded tensor product. -/
 theorem crossT_of_mul_of (s t : m.Hopf ⊗[k] m.Hopf) :

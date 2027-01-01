@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "choudhury2024",
+  "type": "article-journal",
+  "title": "A NICER view of the nearest and brightest millisecond pulsar: PSR J0437−4715",
+  "author": [
+    {
+      "family": "Choudhury",
+      "given": "Devarshi"
+    },
+    {
+      "literal": "others"
+    }
+  ],
+  "container-title": "The Astrophysical Journal Letters",
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "volume": "971",
+  "page": "L20",
+  "DOI": "10.3847/2041-8213/ad5a6f",
+  "URL": "https://doi.org/10.3847/2041-8213/ad5a6f",
+  "arxiv": "2407.06789",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:2407.06789 (title, first author of 20, DOI). Volume and article number are as on the Lean site."
+}

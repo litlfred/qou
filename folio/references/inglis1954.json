@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "inglis1954",
+  "type": "article-journal",
+  "title": "Particle derivation of nuclear rotation properties associated with a surface wave",
+  "author": [
+    {
+      "family": "Inglis",
+      "given": "D. R."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1954
+      ]
+    ]
+  },
+  "volume": "96",
+  "page": "1059-1065",
+  "DOI": "10.1103/PhysRev.96.1059",
+  "URL": "https://doi.org/10.1103/PhysRev.96.1059",
+  "note": "verified 2026-12-27 on the MaRDI record Q5831874 (title, author, journal, 1954, DOI). Volume and pages are from the Lean site and match the DOI."
+}

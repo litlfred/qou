@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-even-twist-action-convexity-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:even-twist-action-convexity-reading",
+  "kind": "remark",
+  "title": "What least action decides for the electroweak triple",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-even-twist-action-convexity",
+    "papers/meqou-standard-model/blocks/thm-ew-triplet-far-commuting-minimal",
+    "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-even-twist-action-convexity",
+  "text": "even-twist-action-convexity-reading.md",
+  "provenance": "authored"
+}

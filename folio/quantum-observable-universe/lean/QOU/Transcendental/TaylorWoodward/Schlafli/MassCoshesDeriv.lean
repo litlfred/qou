@@ -24,7 +24,6 @@ theorem mass_coshes_deriv (y : EdgeSpace) :
   have d := mass_deriv (C := fun t => coshes (shift y t)) (C' := fun t => dcoshes (y.1 + t)) (fun t => coshes_unital _)
     (coshes_deriv y) (dcoshes_continuous y.1) 0
   refine d.congr_deriv ?_
-  dsimp only
   rw [dcoshes_sum, moment₂_symm _ 1 0, shift_zero, add_zero]
   ring
 

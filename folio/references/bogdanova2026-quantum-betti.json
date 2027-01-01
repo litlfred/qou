@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bogdanova2026-quantum-betti",
+  "type": "article",
+  "title": "Quantum Betti geometric Langlands functor",
+  "author": [
+    {
+      "family": "Bogdanova",
+      "given": "Ekaterina"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "number": "arXiv:2606.29585",
+  "URL": "https://arxiv.org/abs/2606.29585"
+}

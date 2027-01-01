@@ -1,4 +1,5 @@
 {
+  "scriptFile": "q_dirac_curvature_twist_defect_probe.py",
   "schema": "probe-witness/v1",
   "probe": "q_dirac_curvature_twist_defect_probe.py",
   "preregistration": "computations/probes/PREREGISTRATION_q_dirac_curvature_twist_defect.md",

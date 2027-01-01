@@ -1,0 +1,9 @@
+import MathlibContrib.Analysis.LayeredGluing.FanSolution
+
+/-!
+# `QOU.Transcendental.LayeredGluing.FanSolution` (import shim)
+
+This module moved to `MathlibContrib.Analysis.LayeredGluing.FanSolution` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.LayeredGluing.FanSolution` lines keep working.
+-/

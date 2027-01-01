@@ -307,7 +307,7 @@ theorem conj_s2sq_V3B_diag_one (q : R) (hq : IsUnit q) :
 
 /-- `A₁Inv` is a two-sided inverse of `A₁`. -/
 theorem A₁Inv_mul_A₁ (q : R) (hq : IsUnit q) : A₁Inv q * A₁ q = 1 :=
-  Matrix.mul_eq_one_comm.mp (A₁_mul_A₁Inv q hq)
+  mul_eq_one_comm.mp (A₁_mul_A₁Inv q hq)
 
 /-- The class sum (the trace) IS invariant under the same conjugation. -/
 theorem trace_conj_s1sq_V3A (q : R) (hq : IsUnit q) :
@@ -527,30 +527,31 @@ theorem strand_crossing_neg (q : R) :
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [swap4, crossingRInv, eDU, Matrix.mul_apply, Fin.sum_univ_four, Matrix.diagonal]
 
-/-! ## 10. Over a field: the field forms of the diagonal entries used by `NucleonSplitV3Diagonal` -/
+/-! ## 10. Over any commutative ring: power-inverse forms of the diagonal entries -/
 
 section FieldForms
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-! ### Field forms of the diagonal entries (`x⁻¹ = 1/x`) -/
+/-! ### Power-inverse forms of the diagonal entries (`Ring.inverse (q ^ k) = (Ring.inverse q) ^ k`) -/
 
-theorem borromeanV3A_diag_two_field (q : R) (hq : q ≠ 0) :
-    borromeanV3A q 2 2 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) / q ^ 6 := by
-  rw [borromeanV3A_diag_two q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+theorem borromeanV3A_diag_two_field (q : R) (hq : IsUnit q) :
+    borromeanV3A q 2 2 = (2 * q ^ 2 - 1) * (q ^ 4 - q ^ 2 + 1) * Ring.inverse (q ^ 6) := by
+  rw [borromeanV3A_diag_two q hq, Ring.inverse_pow]
 
-theorem borromeanV3B_diag_zero_field (q : R) (hq : q ≠ 0) :
-    borromeanV3B q 0 0 = (q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) / q ^ 4 := by
-  rw [borromeanV3B_diag_zero q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+theorem borromeanV3B_diag_zero_field (q : R) (hq : IsUnit q) :
+    borromeanV3B q 0 0 = (q ^ 6 - 2 * q ^ 4 + 3 * q ^ 2 - 1) * Ring.inverse (q ^ 4) := by
+  rw [borromeanV3B_diag_zero q hq, Ring.inverse_pow]
 
-theorem borromeanV3B_diag_one_field (q : R) (hq : q ≠ 0) :
+theorem borromeanV3B_diag_one_field (q : R) (hq : IsUnit q) :
     borromeanV3B q 1 1 =
-      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6 := by
-  rw [borromeanV3B_diag_one q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+      -(q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) *
+        Ring.inverse (q ^ 6) := by
+  rw [borromeanV3B_diag_one q hq, Ring.inverse_pow]
 
-theorem borromeanV3B_diag_two_field (q : R) (hq : q ≠ 0) :
-    borromeanV3B q 2 2 = -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) / q ^ 2 := by
-  rw [borromeanV3B_diag_two q hq.isUnit, Ring.inverse_eq_inv', div_eq_mul_inv, inv_pow]
+theorem borromeanV3B_diag_two_field (q : R) (hq : IsUnit q) :
+    borromeanV3B q 2 2 = -(q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) * Ring.inverse (q ^ 2) := by
+  rw [borromeanV3B_diag_two q hq, Ring.inverse_pow]
 
 end FieldForms
 

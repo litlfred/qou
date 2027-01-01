@@ -1,0 +1,160 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-gr-qc-0002040v3",
+ "source": {
+  "file": "kaul-majumdar-2000-logarithmic-correction.pdf",
+  "sha256": "7bd5aefd1cb3ff427a2ed17c630edc0fe2a153deba87002130de42f11fcd77db",
+  "bytes": 101650,
+  "pages": 4,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-27T18:21:17Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "gr-qc/0002040",
+   "version": "3",
+   "primary_class": null,
+   "stamp_date": "14 Jun 2000"
+  },
+  "doi": null,
+  "title": "arXiv:gr-qc/0002040v3 14 Jun 2000",
+  "authors_raw": "Romesh K. Kaul and Parthasarathi Majumdar\u2217",
+  "title_lines": [
+   "Logarithmic correction to the Bekenstein-Hawking entropy"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Title": "arXiv:gr-qc/0002040v3  14 Jun 2000",
+   "Producer": "GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "dvips(k) 5.86 Copyright 1999 Radical Eye Software",
+   "CreationDate": "D:20181023184115-04'00'"
+  },
+  "title_raw": "Logarithmic correction to the Bekenstein-Hawking entropy",
+  "title_source": "metadata",
+  "title_verified": true,
+  "title_evidence": {
+   "metadata": "arXiv:gr-qc/0002040v3 14 Jun 2000",
+   "heading": "Logarithmic correction to the Bekenstein-Hawking entropy",
+   "text": "Logarithmic correction to the Bekenstein-Hawking entropy",
+   "corroborated_by": [
+    "page"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Logarithmic correction to the Bekenstein-Hawking entropy",
+   "page": 1,
+   "source": "inferred",
+   "number": null,
+   "confidence": 0.6,
+   "evidence": [
+    "style"
+   ],
+   "page_label": "1"
+  }
+ ],
+ "toc_source": "inferred",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "Diagrammatic representation of composition of spins ji for SU(2)k",
+   "page": 2,
+   "confidence": 0.7,
+   "evidence": [
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "2"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 34,
+   "n_words": 4,
+   "label_start": "1",
+   "label_end": "1"
+  },
+  {
+   "id": "sec-000-logarithmic-correction-to-the-bekenstein-hawking",
+   "number": null,
+   "title": "Logarithmic correction to the Bekenstein-Hawking entropy",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 4,
+   "n_chars": 14973,
+   "n_words": 2595,
+   "label_start": "1",
+   "label_end": "4"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 1,
+  "toc_inferred_entries": 1,
+  "toc_inferred_mean_confidence": 0.6,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "font",
+  "figure_entries": 1,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 2,
+  "chars_total": 15007,
+  "furniture_lines_stripped": 0
+ }
+}

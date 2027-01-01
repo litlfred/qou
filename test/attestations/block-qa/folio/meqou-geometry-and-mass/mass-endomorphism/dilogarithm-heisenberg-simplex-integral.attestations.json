@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/dilogarithm-heisenberg-simplex-integral"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ac7677b051c9",
+          "ts": "f892729a14e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:option1b-ed-kim-bring",
+          "version": "v1"
+        },
+        "reviewed_tree": "82ac177d2b7288647b3b109b8ffdb89ecd2ff52e",
+        "notes": "Italicized proposition statement untouched; added kim2005-motivic-siegel citation alongside hain1994 and backward cross-link to Vol 0 prop:thrice-punctured-exceptional-divisor in remark paragraph."
+      }
+    ]
+  }
+}

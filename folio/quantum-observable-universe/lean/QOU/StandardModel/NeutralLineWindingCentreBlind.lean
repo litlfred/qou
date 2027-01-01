@@ -47,7 +47,7 @@ theorem label_periodic (w : ℤ) : label (w + 6) = label w := by
   linear_combination h30
 
 theorem label_emod (w : ℤ) : label w = label (w % 6) := by
-  have h := congrArg (Int.cast : ℤ → ZMod 30) (Int.emod_add_ediv w 6)
+  have h := congrArg (Int.cast : ℤ → ZMod 30) (Int.emod_add_mul_ediv w 6)
   push_cast at h
   have h30 : (30 : ZMod 30) = 0 := rfl
   unfold label

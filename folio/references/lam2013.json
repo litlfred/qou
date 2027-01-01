@@ -1,0 +1,43 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lam2013",
+  "type": "article-journal",
+  "title": "The isobaric multiplet mass equation for A≤71 revisited",
+  "author": [
+    {
+      "family": "Lam",
+      "given": "Yi Hua"
+    },
+    {
+      "family": "Blank",
+      "given": "Bertram"
+    },
+    {
+      "family": "Smirnova",
+      "given": "Nadezda A."
+    },
+    {
+      "family": "Bueb",
+      "given": "Jean Bernard"
+    },
+    {
+      "family": "Antony",
+      "given": "Maria Susai"
+    }
+  ],
+  "container-title": "Atomic Data and Nuclear Data Tables",
+  "issued": {
+    "date-parts": [
+      [
+        2013,
+        11
+      ]
+    ]
+  },
+  "volume": "99",
+  "page": "680-703",
+  "issue": "6",
+  "DOI": "10.1016/j.adt.2012.11.002",
+  "URL": "https://doi.org/10.1016/j.adt.2012.11.002",
+  "note": "verified 2026-12-27 on the BVB catalogue record of OSTI 22237256 (title, authors, volume, issue, pages, Nov 2013, DOI)."
+}

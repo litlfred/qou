@@ -83,7 +83,7 @@ def rows_at(q, mp_pred):
         "Q_beta": qb,
         "m_n": mp_pred + qb + ME,
         "Delta_pn": qb + ME,
-        "alpha_em_inv": P._alpha_em_inv_form_b_at(q),
+        "alpha_em_inv": P._alpha_em_inv_form_c_at(q),
         "m_K/m_pi": P._mk_over_mpi_at(q),
     }
     return out

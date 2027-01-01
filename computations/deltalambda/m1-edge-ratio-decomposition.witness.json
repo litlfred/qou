@@ -1,4 +1,5 @@
 {
+ "scriptFile": "wlambda_covariance_epic_M1_edge_ratio_decomposition.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. The edge-ratio decomposition is combinatorics on the Young diagram -- hook lengths, contents and their ratios -- and never evaluates at the substrate modulus. Established by import-cone trace (cone=2, no q_parameter / qou_substrate.constants edge) and by computations/audits/producer_baked_pin_audit.py, which finds no q0-valued literal in the source. The witness carries no q0 field.",
  "probe": "m1_edge_ratio_decomposition",
@@ -493,5 +494,10 @@
  ],
  "passed": 10,
  "total": 10,
- "ms": 466053
+ "ms": 196399,
+ "engine": "python",
+ "computedAt": "2026-12-27T20:04:01.569291+00:00",
+ "scriptFile": "wlambda_covariance_epic_M1_edge_ratio_decomposition.py",
+ "scriptHash": "510a52859906",
+ "commitSha": "afdf6e4bd1819008814ec13206e2a42eaa420e39"
 }

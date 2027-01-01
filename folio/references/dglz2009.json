@@ -1,0 +1,36 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dglz2009",
+  "type": "article-journal",
+  "title": "Exact results for perturbative Chern–Simons theory with complex gauge group",
+  "author": [
+    {
+      "family": "Dimofte",
+      "given": "Tudor"
+    },
+    {
+      "family": "Gukov",
+      "given": "Sergei"
+    },
+    {
+      "family": "Lenells",
+      "given": "Jonatan"
+    },
+    {
+      "family": "Zagier",
+      "given": "Don"
+    }
+  ],
+  "container-title": "Communications in Number Theory and Physics",
+  "issued": {
+    "date-parts": [
+      [
+        2009
+      ]
+    ]
+  },
+  "volume": "3",
+  "page": "363-443",
+  "arxiv": "0903.2472",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:0903.2472 (title, authors, journal reference CNTP 3 (2009) 363-443)."
+}

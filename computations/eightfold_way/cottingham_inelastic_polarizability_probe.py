@@ -260,43 +260,19 @@ def _closed_form_cottingham_dimensionless(
     }
 
 
-def _solve_form_b_alpha_inv(q_val: mp.mpf) -> tuple[mp.mpf, mp.mpf]:
-    """Exact 95-dps algebraic cubic root for Form-B alpha_EM^-1(q) and d(alpha_EM^-1)/dq."""
-    one = mp.mpf(1)
-    two = mp.mpf(2)
-    three = mp.mpf(3)
-    eight = mp.mpf(8)
-    nine = mp.mpf(9)
-    ten = mp.mpf(10)
-
-    qi = one / q_val
-    hv = q_val - qi
-    dh_dq = one + qi * qi
-    q2 = q_val + qi
-    dq2_dq = one - qi * qi
-    q9 = (q_val**9 - q_val ** (-9)) / hv
-    q10 = (q_val**10 - q_val ** (-10)) / hv
-    dq9_dq = (nine * (q_val**8 + q_val ** (-10)) * hv - (q_val**9 - q_val ** (-9)) * dh_dq) / (
-        hv * hv
-    )
-    dq10_dq = (
-        ten * (q_val**9 + q_val ** (-11)) * hv - (q_val**10 - q_val ** (-10)) * dh_dq
-    ) / (hv * hv)
-
-    t0 = q_val * q9 * q10 + two / (three * mp.pi)
-    dt0_dq = q9 * q10 + q_val * dq9_dq * q10 + q_val * q9 * dq10_dq
-    hab = q2 / (eight * mp.pi)
-    dhab_dq = dq2_dq / (eight * mp.pi)
-
-    a_inv = t0
-    for _ in range(45):
-        fv = a_inv**3 - t0 * (a_inv**2) - hab * a_inv + (hv**2) * hab
-        dfv = three * (a_inv**2) - two * t0 * a_inv - hab
-        a_inv = a_inv - fv / dfv
-    df_da = three * (a_inv**2) - two * t0 * a_inv - hab
-    df_dq = -dt0_dq * (a_inv**2) - dhab_dq * a_inv + two * hv * dh_dq * hab + (hv**2) * dhab_dq
-    da_inv_dq = -df_dq / df_da
-    return a_inv, da_inv_dq
+def _solve_form_c_alpha_inv(q_val):
+    """Form C fine-structure cubic (canonical; moved from Form C on owner tap
+    "Move them all to Form C", 2026-12-27). Delegates to `computations/alpha_em_form_c.py`;
+    same return shape as the former Form C helper, computed at >= 95 dps."""
+    import sys as _sys
+    from pathlib import Path as _Path
+    _c = str(_Path(__file__).resolve().parent.parent)
+    if _c not in _sys.path:
+        _sys.path.insert(0, _c)
+    from alpha_em_form_c import alpha_inv_form_c_and_slope
+    import mpmath as _mpm
+    with _mpm.workdps(max(_mpm.mp.dps, 95)):
+        return alpha_inv_form_c_and_slope(q_val)
 
 
 def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -362,7 +338,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
         dg_pin_dq = two * vol_41 * (d_inv_hbar2_dq * f_bor_q0 + dfbor_dq / (hbar_q0**2))
         dq0_drpe = one / dg_pin_dq
 
-        alpha_inv_q0, dalpha_inv_dq = _solve_form_b_alpha_inv(q0)
+        alpha_inv_q0, dalpha_inv_dq = _solve_form_c_alpha_inv(q0)
         alpha_q0 = one / alpha_inv_q0
         dalpha_dq = -dalpha_inv_dq / (alpha_inv_q0**2)
 
@@ -594,8 +570,8 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "selected": "none",
             "calibration_inputs": {
                 "q0_proton_85dps": fmt(q0, OUT_DPS),
-                "alpha_EM_inv_FormB_85dps": fmt(alpha_inv_q0, OUT_DPS),
-                "alpha_EM_FormB_85dps": fmt(alpha_q0, OUT_DPS),
+                "alpha_EM_inv_FormC_85dps": fmt(alpha_inv_q0, OUT_DPS),
+                "alpha_EM_FormC_85dps": fmt(alpha_q0, OUT_DPS),
                 "m_p_calibrated_MeV": fmt(m_p_cal_mev, OUT_DPS),
                 "m_e_MeV": fmt(m_e_mev, 25),
                 "hbar_c_MeV_fm": HBAR_C_MEV_FM_STR,

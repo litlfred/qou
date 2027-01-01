@@ -386,7 +386,10 @@ theorem sameChain_invWord (w : Word) : SameChain R (invWord w ++ w) [] := by
       (same_append (same_cancel l.1 (!l.2)) ((sameCon R).refl (FreeMonoid.ofList w)))
     have h2 := (sameCon R).trans h1 ih
     convert h2 using 1
-    simp [invWord]
+    simp only [invWord, List.map_cons, List.reverse_cons, List.append_assoc]
+    have e : (l.1, !!l.2) = l := by rw [Bool.not_not]
+    rw [e]
+    rfl
 
 theorem valid_invWord {N : ℕ} {w : Word} (hw : Valid N w) : Valid N (invWord w) := fun l hl => by
   obtain ⟨a, ha, rfl⟩ := List.mem_map.1 (List.mem_reverse.1 hl)

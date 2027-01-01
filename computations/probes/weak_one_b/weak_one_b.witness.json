@@ -76,8 +76,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-26T16:56:04.133456+00:00",
+ "computedAt": "2026-12-27T14:11:18.597699+00:00",
  "scriptFile": "weak_one_b_probe.py",
  "scriptHash": "9e536ba00441",
- "commitSha": "3f5fc05f58392537a0d533fe5237497076f9f57f"
+ "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671"
 }

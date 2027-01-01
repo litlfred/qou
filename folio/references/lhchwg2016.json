@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lhchwg2016",
+  "type": "report",
+  "title": "Handbook of LHC Higgs Cross Sections: 4. Deciphering the Nature of the Higgs Sector",
+  "author": [
+    {
+      "literal": "LHC Higgs Cross Section Working Group"
+    }
+  ],
+  "publisher": "CERN",
+  "number": "CERN-2017-002-M",
+  "issued": {
+    "date-parts": [
+      [
+        2016
+      ]
+    ]
+  },
+  "DOI": "10.23731/CYRM-2017-002",
+  "URL": "https://doi.org/10.23731/CYRM-2017-002",
+  "note": "verified 2026-12-27 on the arXiv API record 1610.07922 (title, submitted 25 Oct 2016, DOI 10.23731/CYRM-2017-002). Report number from the Lean site; the printed CERN Yellow Report is dated 2017."
+}

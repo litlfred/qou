@@ -47,6 +47,13 @@ discovery. The identification "rotation_step archimedean shadow = Whipple
 involution" remains a LEAD (conjecture shape, audit §9); nothing here wires
 to production and no observable is touched.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import os
 import pathlib as _qou_pl, sys as _qou_sys
 _QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
@@ -209,6 +216,6 @@ atomic_write_json(out, witness, indent=2, ensure_ascii=False)
 for k, v in assertions.items():
     print(f"  {k}: {'PASS' if v else 'FAIL'}")
 print(f"\nallPassed: {witness['allPassed']}")
-print(f"gamma laws: mu -> {mu_law} (err {float(mu_err):.2e}), nu -> {nu_law} (err {float(nu_err):.2e})")
+print(f"gamma laws: mu -> {mu_law} (err {mp.nstr(mu_err, 3)}), nu -> {nu_law} (err {mp.nstr(nu_err, 3)})")
 print(f"\nVERDICT: {verdict}")
 print(f"\nwitness -> {out}")

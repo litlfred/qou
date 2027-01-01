@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stanford1999",
+  "type": "article",
+  "title": "Brunnian braids and some of their generalizations",
+  "author": [
+    {
+      "family": "Stanford",
+      "given": "Theodore"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "number": "arXiv:math/9907072",
+  "URL": "https://arxiv.org/abs/math/9907072",
+  "note": "verified 2026-12-27 on the arXiv API record math/9907072 (title, author, submitted 12 Jul 1999, no journal reference there)."
+}

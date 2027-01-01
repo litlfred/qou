@@ -53,6 +53,12 @@ ingredient is excluded by it.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -101,19 +107,19 @@ def sigma_plus_multiplicity(shape: tuple[int, ...]) -> tuple[int, int, float]:
     All σ_i are conjugate in H_n, so `m₊` does not depend on `i`; index 0 is
     read and the caller may rely on that.
     """
-    import numpy as np
+    import numpy as np  # float64-ok: deliberate float64 trace integer-multiplicity recovery check
 
     sigmas, dim, _syts = M3A._cached_seminormal(shape, M3A.Q0_PROTON)
     if dim == 0:
         return 0, 0, 0.0
     s0 = sigmas[0]
     try:
-        from scipy import sparse as sp_sparse
-        tr_f64 = float(s0.diagonal().sum()) if sp_sparse.issparse(s0) else float(np.trace(s0))
+        from scipy import sparse as sp_sparse  # float64-ok: deliberate float64 trace integer-multiplicity recovery check
+        tr_f64 = float(s0.diagonal().sum()) if sp_sparse.issparse(s0) else float(np.trace(s0))  # float64-ok: deliberate float64 trace integer-multiplicity recovery check
     except ImportError:
-        tr_f64 = float(np.trace(s0))
+        tr_f64 = float(np.trace(s0))  # float64-ok: deliberate float64 trace integer-multiplicity recovery check
     # tr = m₊ q − (dim − m₊) q⁻¹  ⇒  m₊ = (tr + dim·q⁻¹) / (q + q⁻¹)
-    q_f = float(M3A.Q0_PROTON)
+    q_f = float(M3A.Q0_PROTON)  # float64-ok: deliberate float64 trace integer-multiplicity recovery check
     raw = (tr_f64 + dim / q_f) / (q_f + 1.0 / q_f)
     m_plus = int(round(raw))
     return m_plus, dim, abs(raw - m_plus)
@@ -205,7 +211,7 @@ def analyse(Z_num: int, N_num: int, label: str) -> dict:
     # "jones_wenzl" (convention D, owner 2026-11-18); the affine-form check below
     # is a statement about normalized_plancherel and is kept as one.
     prod = M3A.per_generator_V_hat_3A(Z_num, N_num, weight_scheme="normalized_plancherel")
-    prod_V = [mpf(str(float(d["full"]))) for d in prod]
+    prod_V = [mpf(str(float(d["full"]))) for d in prod]  # float64-ok: explicit float64 producer value readout
 
     gens = []
     npl = schemes["normalized_plancherel"]
@@ -460,12 +466,12 @@ def reconcile_two_v_hats() -> dict:
     out = {}
     for inc in (True, False):
         try:
-            ct = [mpf(str(float(x)))
+            ct = [mpf(str(float(x)))  # float64-ok: explicit float64 producer value readout
                   for x in CT.per_gen_V_hat_canonical(1, 0, include_inter=inc)]
         except Exception as exc:               # pragma: no cover - diagnostic
             ct = None
             out[f"canonical_tower_error_include_inter_{inc}"] = repr(exc)
-        m3 = [mpf(str(float(d["full"])))
+        m3 = [mpf(str(float(d["full"])))  # float64-ok: explicit float64 producer value readout
               for d in M3A.per_generator_V_hat_3A(1, 0, include_inter=inc)]
         out[f"include_inter_{inc}"] = {
             "canonical_tower.per_gen_V_hat_canonical":
@@ -520,7 +526,7 @@ def main() -> int:
 
     # 2. The integer multiplicity recovery was unambiguous everywhere.
     worst_int = max(
-        float(v["worst_integer_recovery_distance"])
+        _df(v["worst_integer_recovery_distance"])
         for r in results for v in r["markov_parameters"].values())
     checks.append((
         "m_plus recovered unambiguously from float64 trace",

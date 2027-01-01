@@ -50,6 +50,13 @@ and printed before the SnapPy numbers.
 """
 
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib
 import sys
@@ -211,7 +218,14 @@ def main() -> int:  # noqa: C901
         "legacy_curve_spelling_unchanged",
         computed="1" if compat_ok else "0", expected="1", tolerance="0.5",
         source="curves=[0,0] vs [(1,0),(1,0)] and [1,0] vs [(0,1),(1,0)]")
-    out = wb.save()
+    out = wb.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure SnapPy 1-loop torsion under peripheral curve reframing on L5a1 and L6a4; never reads q0"
+            ),
+        }
+    )
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

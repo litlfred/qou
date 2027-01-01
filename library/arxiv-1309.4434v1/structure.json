@@ -1,0 +1,231 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1309.4434v1",
+ "source": {
+  "file": "arxiv-1309.4434v1.pdf",
+  "sha256": "cd528af63d9c525a4d6510048f290f8534dafec727695dcc7871a41aba8d79a0",
+  "bytes": 143139,
+  "pages": 6,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-27T22:52:55Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1309.4434",
+   "version": "1",
+   "primary_class": "hep-ph",
+   "stamp_date": "17 Sep 2013"
+  },
+  "doi": "10.1103/PhysRevLett.112.042501",
+  "title": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+  "authors_raw": "M. González-Alonso1,2 and J. Martin Camalich3",
+  "title_lines": [
+   "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics"
+  ],
+  "abstract": null,
+  "docinfo": {
+   "Producer": "dvips + GPL Ghostscript GIT PRERELEASE 9.22",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20180825122303-04'00'"
+  },
+  "title_raw": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+   "text": "Isospin breaking in the nucleon mass and the sensitivity of β decays to new physics",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  },
+  "authors": [
+   "Martín González-Alonso",
+   "Jorge Martin Camalich"
+  ],
+  "journal_ref": "Phys. Rev. Lett. 112, 042501 (2014)",
+  "metadata_source": "arXiv API (export.arxiv.org), read 2026-12-27"
+ },
+ "toc": [],
+ "toc_source": "undetermined",
+ "toc_undetermined_reason": "3 inferred entries with mean confidence 0.00, below the 0.6 floor — too little evidence agreed",
+ "granularity": "page",
+ "structure_note": "No outline, and no inferred contents could be trusted (3 inferred entries with mean confidence 0.00, below the 0.6 floor — too little evidence agreed): one section per page.",
+ "figures": [
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "(Color on-line) Graphic representation of the different results",
+   "page": 3,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "3"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "(Color on-line) Bounds on ǫS at 90% CL from the measure-",
+   "page": 5,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "5"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": null,
+   "source": null,
+   "confidence": 0.0,
+   "evidence": []
+  },
+  {
+   "physical": 2,
+   "label": "2",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "3",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "4",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "5",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "6",
+   "source": "printed",
+   "confidence": 0.7,
+   "evidence": [
+    "printed"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "page-001",
+   "number": null,
+   "title": "Page 1",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 1,
+   "n_chars": 4808,
+   "n_words": 739,
+   "label_start": null,
+   "label_end": null
+  },
+  {
+   "id": "page-002",
+   "number": null,
+   "title": "Page 2",
+   "level": 1,
+   "page_start": 2,
+   "page_end": 2,
+   "n_chars": 4445,
+   "n_words": 743,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "page-003",
+   "number": null,
+   "title": "Page 3",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 4980,
+   "n_words": 834,
+   "label_start": "3",
+   "label_end": "3"
+  },
+  {
+   "id": "page-004",
+   "number": null,
+   "title": "Page 4",
+   "level": 1,
+   "page_start": 4,
+   "page_end": 4,
+   "n_chars": 5535,
+   "n_words": 974,
+   "label_start": "4",
+   "label_end": "4"
+  },
+  {
+   "id": "page-005",
+   "number": null,
+   "title": "Page 5",
+   "level": 1,
+   "page_start": 5,
+   "page_end": 5,
+   "n_chars": 4449,
+   "n_words": 746,
+   "label_start": "5",
+   "label_end": "5"
+  },
+  {
+   "id": "page-006",
+   "number": null,
+   "title": "Page 6",
+   "level": 1,
+   "page_start": 6,
+   "page_end": 6,
+   "n_chars": 4453,
+   "n_words": 710,
+   "label_start": "6",
+   "label_end": "6"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 0,
+  "toc_inferred_entries": 3,
+  "toc_inferred_mean_confidence": 0.0,
+  "toc_inferred_empty_share": 0.0,
+  "toc_inferred_method": "regex",
+  "figure_entries": 2,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "sections": 6,
+  "chars_total": 28670,
+  "furniture_lines_stripped": 5
+ }
+}

@@ -80,6 +80,8 @@ set_option autoImplicit false
 
 namespace QOU.Core.QCltQBesselAndLittleQJacobiBridge
 
+open QOU.Mass.QHookDimensionBalanced (qIntPoly one_sub_mul_qIntPoly)
+
 open scoped BigOperators
 open QOU.Core.QBesselAndQJacobiPerturbationJets
 
@@ -476,14 +478,6 @@ theorem littleQJacobi_casimir_eq_lambdaJet (n : ℕ) :
     littleQJacobiMu Q 1 1 n =
       (1 - ((Q⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ)) * (1 - (Q : PowerSeries ℚ)) *
         littleQJacobiLambdaJet n := by
-  have hgeom : ∀ (p : PowerSeries ℚ) (m : ℕ), (1 - p) * qBracket p m = 1 - p ^ m := by
-    intro p m
-    induction m with
-    | zero => simp [qBracket]
-    | succ k ih =>
-      unfold qBracket at ih ⊢
-      rw [Finset.sum_range_succ, mul_add, ih, pow_succ]
-      ring
   dsimp only
   unfold littleQJacobiMu littleQJacobiLambdaJet
   have hQp : (((oneAddEpsUnit ^ 2 : (PowerSeries ℚ)ˣ) : PowerSeries ℚ)) =
@@ -495,14 +489,14 @@ theorem littleQJacobi_casimir_eq_lambdaJet (n : ℕ) :
   calc (1 - (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) ^ n) *
           (1 - 1 * 1 * (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) ^ (n + 1))
       = ((1 - ((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) *
-          qBracket (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) n) *
+          qIntPoly (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) n) *
         ((1 - ((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) *
-          qBracket (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) (n + 1)) := by
-        rw [hgeom, hgeom]; ring
+          qIntPoly (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) (n + 1)) := by
+        rw [one_sub_mul_qIntPoly, one_sub_mul_qIntPoly]; ring
     _ = (1 - ((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) *
           (1 - ((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) *
-          (qBracket (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) n *
-            qBracket (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) (n + 1)) := by
+          (qIntPoly (((oneAddEpsUnit⁻¹ : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) n *
+            qIntPoly (((oneAddEpsUnit : (PowerSeries ℚ)ˣ) : PowerSeries ℚ) ^ 2) (n + 1)) := by
         ring
 
 /-- **Scalar Zonal (`a = 1, b = 1`) vs Charge-$\pm 1$ Hopf Spinor Bundle (`a = Q, b = 1`) Casimir Shift:**

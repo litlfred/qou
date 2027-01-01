@@ -24,6 +24,8 @@
   "volume": "151",
   "issue": "6",
   "page": "999-1040",
-  "URL": "https://arxiv.org/abs/1208.4352",
-  "note": "Title, journal and arXiv id checked against search results (Cambridge Core, Duke, arXiv 1208.4352) 2026-12-04; volume and pages from the standard citation."
+  "URL": "https://doi.org/10.1112/S0010437X1400788X",
+  "note": "Title, journal and arXiv id checked against search results (Cambridge Core, Duke, arXiv 1208.4352) 2026-12-04; volume and pages from the standard citation.",
+  "DOI": "10.1112/S0010437X1400788X",
+  "publisher": "Cambridge University Press"
 }

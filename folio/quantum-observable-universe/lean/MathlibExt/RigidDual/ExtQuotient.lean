@@ -1,5 +1,7 @@
 import MathlibExt.RigidDual.ExtVanishing
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Ext into the dual for modules over a quotient by one element
 
@@ -46,7 +48,7 @@ from a projective `Q`-module is projective. -/
 theorem ker_projective_of_quotient {δ : Q} (hδ : δ ∈ nonZeroDivisors Q) (hs : Function.Surjective (algebraMap Q P))
     (hP : ∀ q : Q, algebraMap Q P q = 0 ↔ ∃ r, q = δ * r) [Module.Projective Q F] [Module.Projective P M]
     (π : F →ₗ[Q] M) (hπ : Function.Surjective π) : Module.Projective Q (LinearMap.ker π) := by
-  obtain ⟨σ, hσ⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective P M))
+  obtain ⟨σ, hσ⟩ := Module.projective_def'.1 (inferInstance : Module.Projective P M)
   let q : (M →₀ Q) →ₗ[Q] (M →₀ P) := Finsupp.mapRange.linearMap (Algebra.linearMap Q P)
   have hq : Function.Surjective q := Finsupp.mapRange_surjective _ (map_zero _) hs
   obtain ⟨θ, hθ⟩ := Module.projective_lifting_property q (σ.restrictScalars Q ∘ₗ π) hq
@@ -110,8 +112,9 @@ theorem coverMap_surjective : Function.Surjective (coverMap E M) := Finsupp.line
 variable (E M) in
 /-- The short exact sequence of the free cover of `M`. -/
 def coverSeq : ShortComplex (ModuleCat.{u} E) :=
-  ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker (coverMap E M)).subtype) (ModuleCat.ofHom (coverMap E M))
-    (ModuleCat.hom_ext (LinearMap.ext fun y => y.2))
+  ShortComplex.mk (X₁ := ModuleCat.of E (LinearMap.ker (coverMap E M))) (X₂ := ModuleCat.of E (M →₀ E)) (X₃ := ModuleCat.of E M)
+    (ModuleCat.ofHom (LinearMap.ker (coverMap E M)).subtype) (ModuleCat.ofHom (coverMap E M))
+    (ModuleCat.hom_ext (LinearMap.ext fun y : LinearMap.ker (coverMap E M) => y.2))
 
 theorem coverSeq_shortExact : (coverSeq E M).ShortExact where
   exact := (ShortComplex.moduleCat_exact_iff _).2 fun y hy => ⟨⟨y, hy⟩, rfl⟩
@@ -166,7 +169,8 @@ theorem exists_isClass (f : M →ₗ[Q] P) :
   obtain ⟨g, hg⟩ := Module.projective_lifting_property (Algebra.linearMap Q P)
     (f ∘ₗ (coverMap E M).restrictScalars Q) hs
   have hg' : ∀ y, algebraMap Q P (g y) = f (coverMap E M y) := fun y => LinearMap.congr_fun hg y
-  obtain ⟨h, hh⟩ := exists_div hδ (g ∘ₗ ((LinearMap.ker (coverMap E M)).subtype.restrictScalars Q)) fun k => by
+  obtain ⟨h, hh⟩ := exists_div hδ (g ∘ₗ ((LinearMap.ker (coverMap E M)).subtype.restrictScalars Q))
+    fun k : LinearMap.ker (coverMap E M) => by
     rw [← hP]
     exact (hg' k).trans (by rw [LinearMap.mem_ker.1 k.2, map_zero])
   exact ⟨_, g, h, hg', hh, rfl⟩
@@ -247,12 +251,12 @@ theorem IsClass.right {f : M →ₗ[Q] P} {x : Ext (ModuleCat.of E M) (ModuleCat
     (hx : IsClass δ f x) (c : E) (ρ : Omega Q E →ₗ[E] Omega Q E) (hρ : ∀ F, ρ F = op c • F) :
     IsClass δ (f ∘ₗ Algebra.lsmul Q Q M c) (x.comp (Ext.mk₀ (ModuleCat.ofHom ρ)) (add_zero 1)) := by
   obtain ⟨g, h, h1, h2, rfl⟩ := hx
-  refine ⟨g ∘ₗ Algebra.lsmul Q Q _ c, h ∘ₗ Algebra.lsmul Q Q _ c, fun y => ?_, fun k => h2 (c • k), ?_⟩
+  refine ⟨g ∘ₗ Algebra.lsmul Q Q _ c, h ∘ₗ Algebra.lsmul Q Q (LinearMap.ker (coverMap E M)) c, fun y => ?_, fun k => h2 (c • k), ?_⟩
   · exact (h1 (c • y)).trans (congrArg f (map_smul (coverMap E M) c y))
   · rw [Ext.comp_assoc_of_third_deg_zero, Ext.mk₀_comp_mk₀]
     congr 2
     refine ModuleCat.hom_ext (LinearMap.ext fun k => Omega.ext fun b => ?_)
-    change ρ ((homOmega Q E _).symm h k) b = h (c • b • k)
+    change ρ ((homOmega Q E (LinearMap.ker (coverMap E M))).symm h k) b = h (c • b • k)
     rw [hρ, Omega.right_apply, homOmega_symm_apply, mul_smul]
 
 omit [Module.Projective P M] in

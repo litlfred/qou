@@ -5,7 +5,7 @@
 """Probe: C1 on the residue tower with the ACTUAL Sigma seed.  (bean `qou-an6y`)
 
 CONTEXT.  #6628 (QOU.Mass.C1KernelLevelReading) made the symbol identification
-of conj:qdifference-kernel-prolongation-symbol computable on the level axis:
+of `qdifference-kernel-prolongation-symbol` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) computable on the level axis:
 for a derivative-only two-term tower D = c2(e) S_2 + c1(e) S_1 the residues
 r_n = (D^n X)(-2) satisfy C1 from level 2,
       [n+2]_q r_{n+2} = r_{n+1} + r_n   (n >= 2),

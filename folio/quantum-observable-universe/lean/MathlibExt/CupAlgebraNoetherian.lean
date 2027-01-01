@@ -80,12 +80,14 @@ noncomputable def lift (φ : A →+* T) (z : T) (h : ∀ a, z * φ a = φ (σ a)
 theorem lift_C (φ : A →+* T) (z : T) (h : ∀ a, z * φ a = φ (σ a) * z) (a : A) :
     lift σ φ z h (C σ a) = φ a := by
   have := liftAdd_C_mul σ φ z a 0
-  simpa using this
+  simp at this
+  exact this
 
 theorem lift_y (φ : A →+* T) (z : T) (h : ∀ a, z * φ a = φ (σ a) * z) :
     lift σ φ z h (y σ) = z := by
   have := liftAdd_C_mul σ φ z 1 1
-  simpa using this
+  simp at this
+  exact this
 
 end OreExtension
 
@@ -269,6 +271,12 @@ variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A] (s : A ≃�
 /-- Right `A`-linear operators on `ℤ → A`. -/
 abbrev Op (A : Type*) [Ring A] : Type _ := Module.End Aᵐᵒᵖ (ℤ → A)
 
+/-- Lean v4.35 port: instance search no longer finds this inside `Module.End.instRing`. -/
+instance (A : Type*) [Ring A] : AddCommGroup (ℤ → A) := Pi.addCommGroup
+
+/-- Lean v4.35 port: the `Ring` structure on `Op A`, named so `RingHom.range` finds it. -/
+instance (A : Type*) [Ring A] : Ring (Op A) := Module.End.instRing
+
 /-- `L a` multiplies the value at `n` by `σⁿ a` on the left. -/
 def opL : A →ₐ[R] Op A where
   toFun a :=
@@ -373,13 +381,14 @@ theorem opZ_mul_genX {d : R} (hd : d * (E 0 0 * E 1 1 - E 0 1 * E 1 0) = 1) (i :
 theorem exists_polyMap {d : R} (hd : d * (E 0 0 * E 1 1 - E 0 1 * E 1 0) = 1) :
     ∃ φ : MvPolynomial (Fin 2) R →ₐ[R] Op (CupAlg E),
       ∀ i, φ (MvPolynomial.X i) = genX hd i := by
-  letI := Algebra.adjoinCommRingOfComm R (s := Set.range (genX hd)) (by
-    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩
+  haveI := Algebra.isMulCommutative_adjoin R (s := Set.range (genX hd)) (by
+    rintro _ ⟨i, rfl⟩ _ ⟨j, rfl⟩ -
     fin_cases i <;> fin_cases j
     · rfl
     · exact genX_comm hd
     · exact (genX_comm hd).symm
     · rfl)
+  open scoped IsMulCommutative in
   let ψ : MvPolynomial (Fin 2) R →ₐ[R] Algebra.adjoin R (Set.range (genX hd)) :=
     MvPolynomial.aeval fun i => ⟨genX hd i, Algebra.subset_adjoin ⟨i, rfl⟩⟩
   refine ⟨(Algebra.adjoin R (Set.range (genX hd))).val.comp ψ, fun i => ?_⟩
@@ -413,11 +422,12 @@ theorem isNoetherianRing_two [IsNoetherianRing R] (E : Fin 2 → Fin 2 → R)
             ← genX_mul_opZ]
           exact neg_smul_mul (B := Op (CupAlg E)) d _ _ _ _ _
       rw [map_mul, map_mul, map_mul, hφ, ← mul_assoc, ha, mul_assoc, hX, mul_assoc]
-  let Φ := OreExtension.lift (polySig hd).toRingEquiv φ.toRingHom (opZ (CupAlg E) 1) hz
+  let Φ : OreExtension (MvPolynomial (Fin 2) R) (polySig hd).toRingEquiv →+* Op (CupAlg E) :=
+    OreExtension.lift (polySig hd).toRingEquiv φ.toRingHom (opZ (CupAlg E) 1) hz
   haveI : IsNoetherianRing (OreExtension (MvPolynomial (Fin 2) R) (polySig hd).toRingEquiv) :=
     OreExtension.isNoetherianRing _
   haveI : IsNoetherianRing Φ.range :=
-    isNoetherianRing_of_surjective _ _ Φ.rangeRestrict Φ.rangeRestrict_surjective
+    (isNoetherianRing_of_surjective _ _ Φ.rangeRestrict Φ.rangeRestrict_surjective :)
   have hgen : ∀ i, opL (sig hd) (gen E i) ∈ Φ.range := fun i => by
     rw [← genX_mul_opZ, ← hφ]
     exact Φ.range.mul_mem ⟨_, OreExtension.lift_C _ _ _ hz _⟩ ⟨_, OreExtension.lift_y _ _ _ hz⟩

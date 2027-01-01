@@ -24,7 +24,7 @@ namespace SmoothLink
 
 lemma contDiff_deriv (K : SmoothLink V) (c : Fin K.m) : ContDiff ℝ 1 (deriv (K.γ c)) := by
   have h : ContDiff ℝ 2 (K.γ c) := by exact_mod_cast contDiff_infty.1 (K.smooth c) 2
-  exact ((contDiff_succ_iff_deriv (n := 1)).1 (by simpa using h)).2.2
+  exact ((contDiff_succ_iff_deriv (n := 1)).1 (by first | exact h | simpa using h)).2.2
 
 end SmoothLink
 

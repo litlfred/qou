@@ -1,18 +1,11 @@
-The equivalence is pinned by the Tannakian rigidity of the fibre
-functor $\tau$: once $\tau$ is fixed, reconstructing the dual group,
-transporting the Hecke datum, and closing uniqueness admit no
-freedom.  The proof realises this in three steps.
+A linear equivalence that sends $P$ to $\mathbf{1}$ is forced to send $E \cdot P$ to $E$. So it is the inverse of the functor $E \mapsto E \cdot P$, and all four items are statements about this functor. Write $o_P(E) = E \cdot P$.
 
-Concretely, the archetype to keep in mind is a rank-one $q$-local
-system $\mathcal{L}_q$ together with the single $q$-Hecke eigensheaf
-it governs; the general statement replaces this pair by the full
-tensor categories on either side.
+**Item 1.** Let $L$ be linear with $L(P) \simeq \mathbf{1}$. Then $L(o_P(E)) \simeq E \otimes L(P) \simeq E$ naturally in $E$. So $L \circ o_P$ is isomorphic to the identity, and if $L$ is an equivalence, so is $o_P$. Conversely let $o_P$ be an equivalence. It is linear, by the associativity of the action. The inverse of a linear equivalence is linear: for an inverse $K$ of a linear equivalence $o$ the isomorphisms $E \cdot K(M) \simeq K(E \cdot M)$ are those that become the linearity of $o$ after $o$ is applied, and their coherence can be checked there, because $o$ is faithful. So the inverse of $o_P$ is a linear equivalence, and it sends $P \simeq \mathbf{1} \cdot P$ to $\mathbf{1}$.
 
-**Step 1: Tannakian reconstruction of $\check{G}_q$.**
-By [fibre-functor rigidity](#quantum-observable-universe:rem:fibre-functor-rigidity), the fibre functor $\tau \colon \mathrm{Rep}(G_q) \to \mathrm{Vect}$ is unique up to unique isomorphism. Tannaka--Krein reconstruction gives $G_q \cong \mathrm{Aut}^\otimes(\tau)$. Applying root-system duality and inversion $q \mapsto q^{-1}$ yields $\check{G}_q$ and its canonical fibre functor $\check{\tau}$.
+**Item 2.** Let $E$ be invertible with inverse $E'$. The functor $F \mapsto F \otimes E$ is an equivalence with inverse $F \mapsto F \otimes E'$. Since $o_{E \cdot P}(F) \simeq (F \otimes E) \cdot P$, the functor $o_{E \cdot P}$ is a composite of equivalences, and $E \cdot P$ is normalising by item 1.
 
-**Step 2: Hecke data determines $\mathbb{L}_q$.**
-Let $\mathcal{M}$ be a $q$-Hecke eigensheaf with eigenvalue $\mathcal{L}_q$. The collection of isomorphisms $\{\mathbf{T}_{x,\lambda}^{(q)}(\mathcal{M}) \simeq \mathcal{M} \otimes V_\lambda^{(q)}(\mathcal{L}_q)_x\}$ defines a tensor functor $\mathrm{Rep}(\check{G}_q) \to \mathrm{Vect}_X$. This functor is a point of $\mathrm{LocSys}_{\check{G}_q}(X)$ ([q-Hecke eigenvalue determination](#conj:q-hecke-eigenvalue)). Conversely, the Hecke correspondence sends every $q$-local system $\mathcal{L}_q$ to a $q$-$\mathcal{D}$-module $\mathbb{L}_q^{-1}(\mathcal{L}_q)$ on $\mathrm{Bun}_{G_q}$.
+Conversely let $P'$ be normalising. Both $o_P$ and $o_{P'}$ are equivalences, so there are $E$ and $E'$ with $E \cdot P \simeq P'$ and $E' \cdot P' \simeq P$. Then $(E' \otimes E) \cdot P \simeq P \simeq \mathbf{1} \cdot P$, and because $o_P$ is an equivalence, $E' \otimes E \simeq \mathbf{1}$. In the same way $E \otimes E' \simeq \mathbf{1}$, from $o_{P'}$. So $E$ is invertible. If $E \cdot P \simeq F \cdot P$, then $E \simeq F$, again because $o_P$ is an equivalence.
 
-**Step 3: Uniqueness from rigidity.**
-Suppose $\mathbb{L}_q$ and $\mathbb{L}_q'$ both satisfy properties (1)--(3) of the [$q$-Geometric Langlands conjecture](#conj:q-geometric-langlands). The composition $\mathbb{L}_q' \circ \mathbb{L}_q^{-1}$ is a tensor auto-equivalence of $\mathrm{QCoh}(\mathrm{LocSys}_{\check{G}_q}(X))$ that preserves the tautological $q$-local system. By the rigidity of $\tau$, this auto-equivalence is uniquely isomorphic to the identity. $\square$
+**Item 3.** Let $L$ and $L'$ be linear equivalences with $L(P) \simeq \mathbf{1}$ and $L'(P') \simeq \mathbf{1}$. Then $L'^{-1} \circ L$ is a linear self-equivalence, and it sends $P$ to $L'^{-1}(\mathbf{1}) \simeq P'$. For an invertible $E \not\simeq \mathbf{1}$ take $P' = E \cdot P$. It is normalising, and it is not isomorphic to $P = \mathbf{1} \cdot P$, by the uniqueness in item 2.
+
+**Item 4.** Let $K$ be an inverse of $L$. The adjunction gives $\mathrm{Hom}(\mathbf{1}, L(\mathcal{M})) \simeq \mathrm{Hom}(K(\mathbf{1}), \mathcal{M})$, so $K(\mathbf{1})$ represents the functor. By the Yoneda lemma $P$ represents it too exactly when $P \simeq K(\mathbf{1})$, and this means $L(P) \simeq \mathbf{1}$. $\square$

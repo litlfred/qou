@@ -57,7 +57,7 @@ theorem isUnit_sub_conjOp (r : ℂ) (A : (V →L[ℂ] V)ˣ) (B : (W →L[ℂ] W)
     exact absurd hd (by norm_cast; omega)
   have hunit : IsUnit (aeval (r • (B : W →L[ℂ] W)) (minpoly ℂ (A : V →L[ℂ] V))) := by
     by_contra hn
-    rw [eq_prod_roots_of_monic_of_splits_id (minpoly.monic hA) (IsAlgClosed.splits _)] at hn
+    rw [(IsAlgClosed.splits _).eq_prod_roots_of_monic (minpoly.monic hA)] at hn
     obtain ⟨x, hx, hx0⟩ := spectrum.exists_mem_of_not_isUnit_aeval_prod hn
     exact Set.disjoint_left.1 h (hroot x hx0) hx
   let T : (W →L[ℂ] V) →L[ℂ] (W →L[ℂ] V) := r • 1 - (conjOp A B : _ →L[ℂ] _)

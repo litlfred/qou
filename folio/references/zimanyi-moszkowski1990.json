@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "zimanyi-moszkowski1990",
+  "type": "article-journal",
+  "title": "Nuclear equation of state with derivative scalar coupling",
+  "author": [
+    {
+      "family": "Zimanyi",
+      "given": "J."
+    },
+    {
+      "family": "Moszkowski",
+      "given": "S. A."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "volume": "42",
+  "issue": "4",
+  "page": "1416-1421",
+  "DOI": "10.1103/PhysRevC.42.1416",
+  "URL": "https://doi.org/10.1103/PhysRevC.42.1416",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, date 1 Oct 1990, DOI)."
+}

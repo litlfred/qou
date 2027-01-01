@@ -65,7 +65,7 @@ instance [LinearOrder R] [IsStrictOrderedRing R] [OrderTopology R] [Archimedean 
     obtain ⟨M, hM⟩ := exists_int_gt (c₂ - d₁)
     refine (Set.finite_Icc m M).subset ?_
     rintro n hn
-    obtain ⟨_, ⟨p, hp, rfl⟩, hq⟩ := Set.nonempty_iff_ne_empty.2 hn
+    obtain ⟨_, ⟨p, hp, rfl⟩, hq⟩ := hn
     have a₁ := h₁ ⟨p, hp, rfl⟩
     have a₂ := h₂ ⟨p, hp, rfl⟩
     have a₃ : d₁ ≤ p.2 - (n : R) := h₃ ⟨_, hq, rfl⟩

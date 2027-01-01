@@ -21,6 +21,6 @@ lemma contDiff_extDeriv {φ : E → E [⋀^Fin n]→L[𝕜] 𝕜} (hφ : ContDif
     ContDiff 𝕜 ∞ (extDeriv φ) := by
   have := (ContinuousAlternatingMap.alternatizeUncurryFinCLM 𝕜 E 𝕜).contDiff.comp
     (hφ.fderiv_right (m := ∞) top_add_one_le)
-  convert this using 1
+  exact this
 end QOU.Transcendental.SmoothVectorFields
 end

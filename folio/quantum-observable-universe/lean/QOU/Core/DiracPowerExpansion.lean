@@ -127,4 +127,30 @@ end Algebra
 theorem weights_sum_one {K : Type*} [CommRing K] (q : Kˣ) :
     ((q⁻¹ : Kˣ) : K) + (1 - ↑q⁻¹) = 1 := by ring
 
+/-- **All items of the page**, for `D = q⁻¹ X + ħ Y` with `ħ = 1 - q⁻¹`, in any algebra `M` in place of the
+endomorphism algebra: (1) the square; (2), (3) the traces of the square and of the fourth power, for a
+cyclic trace `t`; (4) the trace of the rank-one endomorphism `a ↦ f (s a) v`; (5) the weights add up to
+`1`, and the weights of the square are integer polynomials in `q⁻¹`. -/
+theorem dirac_power_expansion {R : Type*} [CommRing R] (q : Rˣ) :
+    (∀ {M : Type*} [Ring M] [Algebra R M] (X Y : M),
+      let p : R := ((q⁻¹ : Rˣ) : R)
+      let D := p • X + (1 - p) • Y
+      D ^ 2 = p ^ 2 • X ^ 2 + (p * (1 - p)) • (X * Y + Y * X) + (1 - p) ^ 2 • Y ^ 2 ∧
+      ∀ t : M →ₗ[R] R, (∀ x y, t (x * y) = t (y * x)) →
+        t (D ^ 2) = p ^ 2 * t (X ^ 2) + 2 * p * (1 - p) * t (X * Y) + (1 - p) ^ 2 * t (Y ^ 2) ∧
+        t (D ^ 4) = p ^ 4 * t (X * X * X * X) + 4 * p ^ 3 * (1 - p) * t (X * X * X * Y)
+          + 4 * p ^ 2 * (1 - p) ^ 2 * t (X * X * Y * Y) + 2 * p ^ 2 * (1 - p) ^ 2 * t (X * Y * X * Y)
+          + 4 * p * (1 - p) ^ 3 * t (X * Y * Y * Y) + (1 - p) ^ 4 * t (Y * Y * Y * Y)) ∧
+    (∀ {A : Type*} [Ring A] [Algebra R A] [Module.Free R A] [Module.Finite R A] (f : A →ₗ[R] R) (s v : A),
+      LinearMap.trace R A ((f ∘ₗ LinearMap.mulLeft R s).smulRight v) = f (s * v)) ∧
+    ((q⁻¹ : Rˣ) : R) + (1 - ((q⁻¹ : Rˣ) : R)) = 1 ∧
+    ∀ x ∈ ({((q⁻¹ : Rˣ) : R) ^ 2, ((q⁻¹ : Rˣ) : R) * (1 - ((q⁻¹ : Rˣ) : R)),
+      (1 - ((q⁻¹ : Rˣ) : R)) ^ 2} : Set R), x ∈ Subring.closure {((q⁻¹ : Rˣ) : R)} := by
+  refine ⟨fun X Y => ⟨twoTerm_sq _ _ X Y, fun t ht => ⟨trace_twoTerm_sq t ht _ _ X Y,
+    trace_twoTerm_pow_four t ht _ _ X Y⟩⟩, trace_rankOne, weights_sum_one q, ?_⟩
+  have h : ((q⁻¹ : Rˣ) : R) ∈ Subring.closure {((q⁻¹ : Rˣ) : R)} := Subring.subset_closure rfl
+  have h' := Subring.sub_mem _ (Subring.one_mem _) h
+  rintro x (rfl | rfl | rfl)
+  exacts [Subring.pow_mem _ h 2, Subring.mul_mem _ h h', Subring.pow_mem _ h' 2]
+
 end QOU.DiracPowerExpansion

@@ -81,7 +81,7 @@ theorem exists_level_polys (hn : 3 ≤ n) (p : Fin n → ℕ) (hp : ∀ j, p j �
       rw [Finset.mem_filter, Finset.mem_range] at hm
       rw [Finset.mem_Ico]
       have := (Nat.div_lt_iff_lt_mul hk).2 hm.1
-      exact ⟨by positivity, by simp only; exact_mod_cast this⟩
+      exact ⟨by positivity, by (try simp only); exact_mod_cast this⟩
     · intro m hm
       rw [Finset.mem_Ico] at hm
       rw [Finset.mem_filter, Finset.mem_range]

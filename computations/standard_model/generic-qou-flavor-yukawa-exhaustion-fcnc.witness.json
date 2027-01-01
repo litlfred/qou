@@ -1,0 +1,402 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:39:20.997490+00:00",
+  "commitSha": "eb912bd76965a605ee766199405adbe3fe28deef",
+  "assertions": [
+    {
+      "name": "sympy_all_7_flavor_fcnc_jarlskog_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact algebraic verification"
+    },
+    {
+      "name": "dual_engine_130_vs_120dps_strict_diff_below_1e115",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "130-dps flint.arb vs 120-dps mpmath strict midpoint+radius check"
+    },
+    {
+      "name": "single_higgs_quark_counts_ng1_to_ng5_match_2_5_10_17_26",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact single-Higgs quark parameter counts N_g^2 + 1"
+    },
+    {
+      "name": "ng3_unique_minimal_cp_phase_and_20_dirac_22_majorana_totals",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Minimal CP uniqueness at N_g = 3 and exact SM flavor counts"
+    },
+    {
+      "name": "multi_higgs_ng3_nh2_explosion_adds_36_quark_and_72_total_dirac_params",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact +36 quark / +72 total Dirac parameter explosion per extra Higgs doublet"
+    },
+    {
+      "name": "jarlskog_cp_invariant_and_electroweak_suppression_match_canonical_scale",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PDG 2024 Jarlskog J_CP ~ 3.12e-5, det/v^12 ~ 4.82e-24, det/(100 GeV)^12 ~ 2.36e-19"
+    },
+    {
+      "name": "generic_2hdm_O1_fcnc_scale_exceeds_1e4_TeV_and_6e4_times_vEW",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Tree-level K^0-Kbar^0 CP-violating FCNC bound forces M_H > 1.6e4 TeV for O(1) 2HDM"
+    },
+    {
+      "name": "cheng_sher_2hdm_still_forces_multi_TeV_scalar_in_K_and_Bs_mixing",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Cheng-Sher geometric suppression still requires multi-TeV heavy Higgs in K^0 mixing"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 152,
+  "computation": "generic-qou-flavor-yukawa-exhaustion-fcnc",
+  "scriptFile": "generic_qou_flavor_yukawa_exhaustion_fcnc_probe.py",
+  "scriptHash": "33f41e62f67b",
+  "scriptCommitSha": "eb912bd76965a605ee766199405adbe3fe28deef",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_qou_flavor_yukawa_exhaustion_fcnc_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_qou_flavor_yukawa_exhaustion_fcnc_probe.py"
+  },
+  "description": "130-dps flint.arb + 120-dps mpmath + exact SymPy (85-dps output, 0 quadratures, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) certifying generic-QOU (N_g, N_H) Yukawa/flavor parameter exhaustion (20 Dirac / 22 Majorana at N_g=3, N_H=1; +72 per extra doublet), N_g=3 minimal-CP uniqueness, Glashow-Weinberg-Paschos N_H=1 zero-FCNC lock vs N_H>=2 commutator FCNC explosion, and exact 3x3 Jarlskog determinant & CP-parity theorems.",
+  "parameters": {
+    "flint_work_dps": 130,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "qou_downstream_ftable_quarantine": "F3_F9_F10_preserved_honestly"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge",
+      "premise_structure": "QOU.StandardModel.GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge.GenericQOUFlavorFCNCQuarantinePremise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Zero Standard-Model assumptions up front (selected='none', fitted_parameters=0, fake_retirements=0). Tier-1 proves unconditionally over [CommRing R] / N the complete generic-(N_g, N_H) flavor quotient counts, N_g = 3 minimal CP uniqueness, Glashow-Weinberg-Paschos tree-level FCNC absence at N_H = 1, the +4 N_g^2 / +8 N_g^2 multi-doublet parameter explosion and 2HDM commutator FCNC obstruction (m_i - m_j) Y_perp,ij = (v1^2 + v2^2) [Y1, Y2]_ij, and the 3x3 Jarlskog determinant factorization & N_g = 2 vs N_g = 3 CP-parity theorem. Tier-2 quarantines PDG 2024 quark masses/CKM/FCNC bounds and downstream QOU F-table rows (F3, F9, F10) with zero fake retirements.",
+      "tier1_unconditional_algebraic_theorems": [
+        "Stage-T2 Lean 4 (GenericQOUFlavorYukawaParameterExhaustionAndFCNCBridge.lean): single-Higgs exhaustion (N_g^2+1 quarks, N_g^2+N_g Majorana leptons, N_CP=1 iff N_g=3), Glashow-Weinberg-Paschos N_H=1 zero-FCNC theorem, N_H>=2 +4 N_g^2/+8 N_g^2 explosion & 2HDM commutator FCNC theorem, Jarlskog 3x3 determinant factorization & degeneracy vanishing, and N_g=2 CP-even vs N_g=3 CP-odd parity",
+        "Exact SymPy verification of all 7 counting, 3x3 2HDM commutator, and unitary Jarlskog identities = 0"
+      ],
+      "tier2_quarantined_boundaries": [
+        "Zero-global-instance Lean structure GenericQOUFlavorFCNCQuarantinePremise quarantining PDG 2024 Delta F=2 / mu->e gamma FCNC bounds, CKM/mass comparison inputs, and downstream QOU F-table rows F3, F9, F10"
+      ]
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "quark_NH1_cleared_count_defect": 0,
+        "majorana_lepton_NH1_cleared_count_defect": 0,
+        "multi_higgs_4Ng2_increment_defect": 0,
+        "two_doublet_3x3_fcnc_commutator_defect": 0,
+        "jarlskog_3x3_commutator_determinant_defect": 0,
+        "cp_parity_2x2_even_vs_3x3_odd_defect": 0,
+        "jarlskog_unitary_neg2_vandermonde_J_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_strict_diff": "2.8462475877907772421e-116",
+      "per_observable_strict_diffs": {
+        "J_CP_PDG2024": "9.63218797911389e-127",
+        "Jarlskog_det_GeV12": "2.84624758779078e-116",
+        "Jarlskog_dimless_over_v12": "1.80893908647614e-144",
+        "Jarlskog_dimless_over_mt12": "3.66176212784625e-143",
+        "ChengSher_Y_ds": "9.05814096623599e-126",
+        "MH_min_K_CPV_ChengSher_TeV": "1.94790255485327e-121",
+        "FCNC_O1_scale_over_vEW": "3.06050320017738e-117"
+      }
+    },
+    "generic_Ng_NH_flavor_exhaustion_grid": {
+      "Ng1_NH1": {
+        "N_g": 1,
+        "N_H": 1,
+        "quark_real_params": 2,
+        "dirac_lepton_real_params": 2,
+        "total_dirac_flavor_params": 4,
+        "extra_quark_params_vs_NH1": 0,
+        "extra_total_dirac_params_vs_NH1": 0,
+        "NH1_ckm_angles": 0,
+        "NH1_dirac_cp_phases": 0,
+        "NH1_majorana_phases": 0,
+        "NH1_majorana_lepton_params": 2,
+        "NH1_total_majorana_flavor_params": 4
+      },
+      "Ng1_NH2": {
+        "N_g": 1,
+        "N_H": 2,
+        "quark_real_params": 6,
+        "dirac_lepton_real_params": 6,
+        "total_dirac_flavor_params": 12,
+        "extra_quark_params_vs_NH1": 4,
+        "extra_total_dirac_params_vs_NH1": 8,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng1_NH3": {
+        "N_g": 1,
+        "N_H": 3,
+        "quark_real_params": 10,
+        "dirac_lepton_real_params": 10,
+        "total_dirac_flavor_params": 20,
+        "extra_quark_params_vs_NH1": 8,
+        "extra_total_dirac_params_vs_NH1": 16,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng2_NH1": {
+        "N_g": 2,
+        "N_H": 1,
+        "quark_real_params": 5,
+        "dirac_lepton_real_params": 5,
+        "total_dirac_flavor_params": 10,
+        "extra_quark_params_vs_NH1": 0,
+        "extra_total_dirac_params_vs_NH1": 0,
+        "NH1_ckm_angles": 1,
+        "NH1_dirac_cp_phases": 0,
+        "NH1_majorana_phases": 1,
+        "NH1_majorana_lepton_params": 6,
+        "NH1_total_majorana_flavor_params": 11
+      },
+      "Ng2_NH2": {
+        "N_g": 2,
+        "N_H": 2,
+        "quark_real_params": 21,
+        "dirac_lepton_real_params": 21,
+        "total_dirac_flavor_params": 42,
+        "extra_quark_params_vs_NH1": 16,
+        "extra_total_dirac_params_vs_NH1": 32,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng2_NH3": {
+        "N_g": 2,
+        "N_H": 3,
+        "quark_real_params": 37,
+        "dirac_lepton_real_params": 37,
+        "total_dirac_flavor_params": 74,
+        "extra_quark_params_vs_NH1": 32,
+        "extra_total_dirac_params_vs_NH1": 64,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng3_NH1": {
+        "N_g": 3,
+        "N_H": 1,
+        "quark_real_params": 10,
+        "dirac_lepton_real_params": 10,
+        "total_dirac_flavor_params": 20,
+        "extra_quark_params_vs_NH1": 0,
+        "extra_total_dirac_params_vs_NH1": 0,
+        "NH1_ckm_angles": 3,
+        "NH1_dirac_cp_phases": 1,
+        "NH1_majorana_phases": 2,
+        "NH1_majorana_lepton_params": 12,
+        "NH1_total_majorana_flavor_params": 22
+      },
+      "Ng3_NH2": {
+        "N_g": 3,
+        "N_H": 2,
+        "quark_real_params": 46,
+        "dirac_lepton_real_params": 46,
+        "total_dirac_flavor_params": 92,
+        "extra_quark_params_vs_NH1": 36,
+        "extra_total_dirac_params_vs_NH1": 72,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng3_NH3": {
+        "N_g": 3,
+        "N_H": 3,
+        "quark_real_params": 82,
+        "dirac_lepton_real_params": 82,
+        "total_dirac_flavor_params": 164,
+        "extra_quark_params_vs_NH1": 72,
+        "extra_total_dirac_params_vs_NH1": 144,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng4_NH1": {
+        "N_g": 4,
+        "N_H": 1,
+        "quark_real_params": 17,
+        "dirac_lepton_real_params": 17,
+        "total_dirac_flavor_params": 34,
+        "extra_quark_params_vs_NH1": 0,
+        "extra_total_dirac_params_vs_NH1": 0,
+        "NH1_ckm_angles": 6,
+        "NH1_dirac_cp_phases": 3,
+        "NH1_majorana_phases": 3,
+        "NH1_majorana_lepton_params": 20,
+        "NH1_total_majorana_flavor_params": 37
+      },
+      "Ng4_NH2": {
+        "N_g": 4,
+        "N_H": 2,
+        "quark_real_params": 81,
+        "dirac_lepton_real_params": 81,
+        "total_dirac_flavor_params": 162,
+        "extra_quark_params_vs_NH1": 64,
+        "extra_total_dirac_params_vs_NH1": 128,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng4_NH3": {
+        "N_g": 4,
+        "N_H": 3,
+        "quark_real_params": 145,
+        "dirac_lepton_real_params": 145,
+        "total_dirac_flavor_params": 290,
+        "extra_quark_params_vs_NH1": 128,
+        "extra_total_dirac_params_vs_NH1": 256,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng5_NH1": {
+        "N_g": 5,
+        "N_H": 1,
+        "quark_real_params": 26,
+        "dirac_lepton_real_params": 26,
+        "total_dirac_flavor_params": 52,
+        "extra_quark_params_vs_NH1": 0,
+        "extra_total_dirac_params_vs_NH1": 0,
+        "NH1_ckm_angles": 10,
+        "NH1_dirac_cp_phases": 6,
+        "NH1_majorana_phases": 4,
+        "NH1_majorana_lepton_params": 30,
+        "NH1_total_majorana_flavor_params": 56
+      },
+      "Ng5_NH2": {
+        "N_g": 5,
+        "N_H": 2,
+        "quark_real_params": 126,
+        "dirac_lepton_real_params": 126,
+        "total_dirac_flavor_params": 252,
+        "extra_quark_params_vs_NH1": 100,
+        "extra_total_dirac_params_vs_NH1": 200,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      },
+      "Ng5_NH3": {
+        "N_g": 5,
+        "N_H": 3,
+        "quark_real_params": 226,
+        "dirac_lepton_real_params": 226,
+        "total_dirac_flavor_params": 452,
+        "extra_quark_params_vs_NH1": 200,
+        "extra_total_dirac_params_vs_NH1": 400,
+        "NH1_ckm_angles": -1,
+        "NH1_dirac_cp_phases": -1,
+        "NH1_majorana_phases": -1,
+        "NH1_majorana_lepton_params": -1,
+        "NH1_total_majorana_flavor_params": -1
+      }
+    },
+    "jarlskog_cp_determinant_benchmark_PDG2024": {
+      "J_CP_85dps": "3.116993528755470472572624671205953231753334622384204656613514872574384593112748301209e-5",
+      "det_neg_i_commutator_GeV12_85dps": "239065.7383322013966936099182143242726253891212013054213789165786521289358864149110996",
+      "dimless_det_over_vEW12_85dps": "4.815538110058765639950666986524685375261212578163921344662144979119044062470520764640e-24",
+      "dimless_det_over_mt12_85dps": "3.427155029809995801271313807626853190953471334571053174209341573131853185612786409729e-22",
+      "dimless_det_over_TEW12_100GeV_85dps": "2.390657383322013966936099182143242726253891212013054213789165786521289358864149110996e-19"
+    },
+    "multi_higgs_fcnc_scale_explosion_benchmark": {
+      "generic_O1_K_CPV_M_H_min_TeV": "16000.0000000000",
+      "generic_O1_scale_over_vEW": "64982.6283158148",
+      "ChengSher_Y_ds": "0.000120405693268737",
+      "ChengSher_Y_bs": "0.00359204712728793",
+      "ChengSher_Y_uc": "0.000301185018605565",
+      "ChengSher_K_CPV_M_H_min_TeV": "1.92649109229979",
+      "ChengSher_Bs_M_H_min_TeV": "0.502886597820310",
+      "ChengSher_D0_M_H_min_TeV": "0.662607040932244",
+      "N_H_eq_1_tree_level_FCNC_count": 0
+    },
+    "qou_compression_accounting": {
+      "SM_Dirac_NH1_Ng3_free_flavor_params": 20,
+      "SM_Majorana_NH1_Ng3_free_flavor_params": 22,
+      "generic_2HDM_Dirac_NH2_Ng3_free_flavor_params": 92,
+      "generic_2HDM_Majorana_NH2_Ng3_free_flavor_params": 94,
+      "QOU_free_flavor_fit_parameters": 0,
+      "honest_ftable_quarantine_rows": [
+        "F3",
+        "F9",
+        "F10"
+      ]
+    },
+    "runtime_ms": 4021
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

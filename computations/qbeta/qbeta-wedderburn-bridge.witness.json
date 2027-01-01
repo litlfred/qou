@@ -1,5 +1,6 @@
 {
   "computation": "qbeta-wedderburn-bridge",
+  "scriptFile": "computations/qbeta/qbeta_wedderburn_bridge_probe.py",
   "q0Anchor": "independent",
   "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal",
   "assertions": [
@@ -112,7 +113,7 @@
   "allPassed": true,
   "parameters": {
     "lean_source": "folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/Wedderburn.lean",
-    "block": "folio/quantum-observable-universe/mass-theory/unified-iterative-correction-proof.md",
+    "block": "folio/meqou-standard-model/mass-theory/unified-iterative-correction-proof.md",
     "construction": "folio/quantum-observable-universe/lean/QOU/HeckeAlgebra/WedderburnConstruction.lean",
     "axiom_footprint_before_2026_09_05": "[propext, Classical.choice, Quot.sound, QOU.HeckeAlgebra.Wedderburn.wedderburnEmbed]",
     "axiom_footprint_now": "[propext, Classical.choice, Quot.sound]",

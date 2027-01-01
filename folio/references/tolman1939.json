@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "tolman1939",
+  "type": "article-journal",
+  "title": "Static Solutions of Einstein's Field Equations for Spheres of Fluid",
+  "author": [
+    {
+      "family": "Tolman",
+      "given": "Richard C."
+    }
+  ],
+  "container-title": "Physical Review",
+  "issued": {
+    "date-parts": [
+      [
+        1939
+      ]
+    ]
+  },
+  "volume": "55",
+  "issue": "4",
+  "page": "364-373",
+  "DOI": "10.1103/PhysRev.55.364",
+  "URL": "https://doi.org/10.1103/PhysRev.55.364",
+  "note": "verified 2026-12-27 on the CaltechAUTHORS record (title, author, volume, issue, pages, date 15 Feb 1939, DOI)."
+}

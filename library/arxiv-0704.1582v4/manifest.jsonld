@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/folio/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-0704.1582v4",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "L^2-Betti numbers of coamenable quantum groups",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/",
+    "basis": "arXiv abstract page (https://arxiv.org/abs/0704.1582), license link, read 2026-12-27. Non-exclusive distribution licence: referenced (fair-use) entry. PDF not committed here (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\").",
+    "written_by": "thread \"Prove cited quantum-group results in Lean\" (2026-12-27)"
+  },
+  "meta": {
+    "doc_id": "arxiv-0704.1582v4",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "arxiv-0704.1582v4.pdf",
+    "source_sha256": "a8fe7db668b331927e0cb8d3d601de4cb2562cb60baf00972d383ca10802a516",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

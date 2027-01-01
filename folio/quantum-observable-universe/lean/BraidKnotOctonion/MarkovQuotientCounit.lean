@@ -47,11 +47,10 @@ mass integrand `Ψ = (∫ ⊗ id) ∘ Δ` is the identity by the counit law
 
 ## 2. The mass, stated as a definition
 
-`singleLevelMass` is the absolute value of the descended trace on `H_n/rad`, over `ℝ`
-(an absolute value needs an order, AGENTS.md §7c).  It is a **definition**.  Nothing here, or
-anywhere in the corpus, derives "mass equals the modulus of the Markov trace"; the two lemmas
-below say only that it is well defined on the quotient and agrees with `|wtrace|` on
-representatives.
+`singleLevelMass` is the descended trace on `H_n/rad`.  It is a **definition**, with values in the
+field: no absolute value is taken.  Up to the factor `[2]^n` it is the mass of the cycle that names
+the operator of the braid (`BraidKnotOctonion.BraidMassTrace.mass_eq_markov`).  The lemmas below say
+that it agrees with `wtrace` on representatives and does not see the radical.
 
 ## What this file does NOT do
 
@@ -142,7 +141,7 @@ theorem wtraceOf_not_multiplicative {q qi : K} (hqi : q * qi = 1)
         wtraceOf q qi hqi hq2 (m + 1) (x * y)
           = wtraceOf q qi hqi hq2 (m + 1) x * wtraceOf q qi hqi hq2 (m + 1) y := by
   intro hmul
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i) := by
     intro i hi
     have h := hq2.isUnit (m := ((2 * i : ℕ) : ℤ)) (by omega)
@@ -202,26 +201,41 @@ end Hecke
 
 section Mass
 
-/-- **Single-level categorical mass on `H_n(q)/rad`** (convention D): the absolute value of
-the descended Ocneanu Markov trace.  A **definition**, not a derived identity. -/
+/-- **Single-level categorical mass on `H_n(q)/rad`** (convention D), over any commutative ring
+with `q * qi = 1` and `GenericUnits q`: the descended Ocneanu Markov trace, an element of the
+ring. -/
+noncomputable def singleLevelMassOf {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (a : TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n)) : K :=
+  quotTrace (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n) a
+
+/-- On a representative, the mass is `wtraceOf x`. -/
+theorem singleLevelMassOf_mk {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (x : Hecke K q qi n) :
+    singleLevelMassOf hqi hq2 n
+        (x : TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n))
+      = wtraceOf q qi hqi hq2 n x := rfl
+
+/-- **The real case of `singleLevelMassOf`**: the descended Ocneanu Markov
+trace, an element of the field. -/
 noncomputable def singleLevelMass {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ)
     (a : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) : ℝ :=
-  |quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) a|
+  quotTrace (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n) a
 
-/-- On a representative, the mass is `|wtrace x|`. -/
+/-- On a representative, the mass is `wtrace x`. -/
 theorem singleLevelMass_mk {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (x : Hecke ℝ q q⁻¹ n) :
     singleLevelMass hq0 hq2 n
         (x : TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
-      = |wtrace q hq0 hq2 n x| := rfl
+      = wtrace q hq0 hq2 n x := rfl
 
 /-- **The mass does not see the radical**: shifting a representative by a radical element
-(an element supported on the three-row blocks) leaves `|wtrace|` unchanged. -/
-theorem abs_wtrace_add_radical {q : ℝ} (hq0 : q ≠ 0)
+(an element supported on the three-row blocks) leaves `wtrace` unchanged. -/
+theorem wtrace_add_radical {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (x r : Hecke ℝ q q⁻¹ n)
     (hr : r ∈ traceRadical (⇑(wtrace q hq0 hq2 n))) :
-    |wtrace q hq0 hq2 n (x + r)| = |wtrace q hq0 hq2 n x| := by
+    wtrace q hq0 hq2 n (x + r) = wtrace q hq0 hq2 n x := by
   rw [map_add, traceRadical_apply_eq_zero _ hr, add_zero]
 
 end Mass

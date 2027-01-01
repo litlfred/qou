@@ -72,7 +72,10 @@ theorem denomProd_factor (q : ℝ) (l : List ℕ) (hq : 1 < q) :
       = (-1 : ℝ) * q ^ (Partition.hookLength l i j) * (q - q⁻¹)
           * qBracket q (Partition.hookLength l i j) := by
     intro i j
-    rw [← pow_mul, QOU.MathlibExt.NormalizedSumTelescopeBridge.one_sub_qsq_pow_eq q hq0 hden]; ring
+    have hcell := QOU.MathlibExt.NormalizedSumTelescopeBridge.one_sub_qsq_pow_eq q hq0.isUnit
+      (by rw [Ring.inverse_eq_inv]; exact hden.isUnit) (Partition.hookLength l i j)
+    rw [Ring.inverse_eq_inv] at hcell
+    rw [← pow_mul, hcell]; ring
   -- inner row: aggregate the four factors over a row's cells
   have row : ∀ i, (∏ j ∈ Finset.range ((l[i]?).getD 0), (1 - (q ^ 2) ^ (Partition.hookLength l i j)))
       = (-1 : ℝ) ^ ((l[i]?).getD 0)
@@ -107,7 +110,7 @@ theorem schurElement_zero_eq (q : ℝ) (l : List ℕ) :
 /-- **The per-λ convention bridge `hconv`.** `q^{−κ_λ}/hookProd_q(λ) = schurElement(q²,0,λ)·(1−q²)^{|λ|}`,
 for a weakly-decreasing partition `λ` in the substrate regime `1 < q`. This is the last unproved input
 of the telescope closure `NormalizedSumClosure.normalizedSum_eq_one_of_convBridge`. -/
-theorem hconv (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (hq : 1 < q) :
+theorem hconv (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (hq : 1 < q) :
     q ^ (-(contentSum l)) / hookProd q l
       = WenzlSchurElement.schurElement (q ^ 2) 0 l * (1 - q ^ 2) ^ l.sum := by
   have hq0 : q ≠ 0 := ne_of_gt (lt_trans one_pos hq)

@@ -24,6 +24,7 @@ from pathlib import Path
 
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 WORK_DPS = 85
 ROOT = Path(__file__).resolve().parents[3]
@@ -146,7 +147,7 @@ def main() -> None:
     out["reproduces_old"] = all(checks)
     out["n_checks"] = len(checks)
     path = Path(__file__).with_name("current_rho_rows.json")
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(path, out, indent=2, ensure_ascii=True)
     print(json.dumps(out, indent=2))
     assert out["reproduces_old"]
 

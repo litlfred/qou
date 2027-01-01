@@ -114,7 +114,7 @@ theorem mem_zipWith_exists {α β γ' : Type*} {f : α → β → γ'} {A : List
           · obtain ⟨a', ha', b', hb', rfl⟩ := ih h
             exact ⟨a', by simp [ha'], b', by simp [hb'], rfl⟩
 
-theorem mem_take_lt_getElem {A : List (Fin m)} (hs : A.Sorted (· < ·)) {r : ℕ}
+theorem mem_take_lt_getElem {A : List (Fin m)} (hs : A.Pairwise (· < ·)) {r : ℕ}
     (hr : r < A.length) {a : Fin m} (ha : a ∈ A.take r) : a < A[r] := by
   obtain ⟨s, hs', rfl⟩ := List.getElem_of_mem ha
   have hsr : s < r := by

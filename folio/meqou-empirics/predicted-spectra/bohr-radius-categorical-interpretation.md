@@ -1,0 +1,1 @@
+This formulation recovers the Bohr $1/n^2$ values at odd $n = 2k+1$ from the Hecke-algebraic gap, under a chosen identification of $n$ with $2k+1$; even $n$ are not reached. It bypasses the standard additive kinetic/Coulomb split.

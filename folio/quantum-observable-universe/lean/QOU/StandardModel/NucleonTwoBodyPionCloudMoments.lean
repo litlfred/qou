@@ -59,7 +59,7 @@ ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0` `ℝ`/`ℂ`/`�
 
 -- Ref: [thomas-theberge-miller1981] A. W. Thomas, S. Théberge, and G. A. Miller, Cloudy bag model of the nucleon, Phys. Rev. D 24 (1981), 216
 -- Ref: [theberge-thomas1983] S. Théberge and A. W. Thomas, Magnetic moments of the nucleon octet calculated in the cloudy bag model, Nucl. Phys. A 393 (1983), 252
--- Ref: [chodos1974] A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn, and V. F. Weisskopf, New extended model of hadrons, Phys. Rev. D 9 (1974), 3471
+-- Ref: [chodos-jaffe-johnson-thorn-weisskopf1974] A. Chodos, R. L. Jaffe, K. Johnson, C. B. Thorn, and V. F. Weisskopf, New extended model of hadrons, Phys. Rev. D 9 (1974), 3471
 -- Ref: [miyazawa1951] H. Miyazawa, Deviations of nuclear magnetic moments from the Schmidt lines, Prog. Theor. Phys. 6 (1951), 801
 -/
 

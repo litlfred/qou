@@ -35,6 +35,7 @@ line: the correct object was already the κ-tower the corpus derived.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
@@ -127,15 +128,18 @@ def _main() -> int:
         wb.add_data("ohtsuki_kappa1", fmt(kappa1))
         wb.add_data("best_rel_match_to_kappa1", fmt(best_rel))
         wb.add_data("A1_equals_kappa1", bool(matches))
+        best_rel_3dp = str(Decimal(mp.nstr(best_rel, 12)).quantize(Decimal("0.001")))
         wb.add_assertion(
             name="A1_exact_but_not_ohtsuki_kappa1",
             computed=str(int(ok)), expected="1", tolerance=0,
             source=("A₁ = 1/3 + 17√3/108 i exact (50+ dps); A₁ ≠ Ohtsuki κ₁=11√3π/108 "
-                    "(best rel %.3f) ⇒ V=Li2(z)-Li2(1/z) is not the 4₁ state integral; "
+                    f"(best rel {best_rel_3dp}) ⇒ V=Li2(z)-Li2(1/z) is not the 4₁ state integral; "
                     "#3854's A₁ mis-identified as the b-dictionary — the κ-tower is the "
-                    "physical object. Scope-(a) correction; no c_k wired."
-                    % float(best_rel)))
-        out = wb.save()
+                    "physical object. Scope-(a) correction; no c_k wired."))
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "figure-8 z*=exp(i*pi/3) 2-loop saddle A_1 vs Ohtsuki kappa_1 comparison; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

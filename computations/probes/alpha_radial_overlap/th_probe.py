@@ -34,7 +34,7 @@ def main() -> int:
     m_n = P.codata("proton mass energy equivalent in mev").value
     lam = hbar_c / P.ALPHA.M_PI_CHARGED_MEV
     r0 = cf * lam
-    aq = one / P.ALPHA.solve_form_b_alpha_inv(P.q_at(dps=P.WORK_DPS))
+    aq = one / P.ALPHA.solve_form_c_alpha_inv(P.q_at(dps=P.WORK_DPS))
     ame = P.ALPHA.load_ame2020_by_za(P.ALPHA.AME_JSON_PATH)
     ea = ame[(2, 4)]
     m_alpha = four * u + mp.mpf(ea["mass_excess_keV"]) / 1000 - two * m_e

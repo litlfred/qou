@@ -4,9 +4,10 @@ import QOU.Transcendental.MassTheory.VolumeIndependenceAudit.NotBorelZagierQOU
 /-!
 # QOU.Archimedean.JetOrderIndependence — the gap-closing reduction
 
-**§3b-cond conditional theorem** for content block
-[`conj:three-knot-jet-order-independence`](../../../quantum-observable-universe/predicted-spectra/three-knot-jet-order-independence.md):
-*Jet-order algebraic independence (QOU-attackable reduction)*.
+**§3b-cond conditional theorem.** No content block of the paper rests on it: algebraic
+independence of the truncated series fails at every order
+(`prop:truncated-invariants-not-independent`), and full rank of the coefficient matrix is
+a linear statement.
 
 This file formalises the **reduction** that closes the deep
 algebraic-independence conjecture

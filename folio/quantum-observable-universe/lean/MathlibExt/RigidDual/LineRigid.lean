@@ -28,7 +28,7 @@ variable [Algebra R L] [IsScalarTower R R[X] L]
 
 /-- A module that is projective over `R[t]` is projective over `R`. -/
 theorem projective_ground [Module.Projective R[X] L] : Module.Projective R L := by
-  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective R[X] L))
+  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstance : Module.Projective R[X] L)
   haveI : Module.Projective R (L →₀ R[X]) := finsupp_projective L
   exact Module.Projective.of_split (s.restrictScalars R)
     ((Finsupp.linearCombination R[X] (id : L → L)).restrictScalars R) (LinearMap.ext fun x => LinearMap.congr_fun hs x)
@@ -69,7 +69,6 @@ theorem exists_groundRigid_inner {R P L : Type u} [CommRing R] [CommRing P] [Alg
   refine LinearMap.ext fun z => ?_
   change Omega P L ⊗[R] Omega P L at z
   induction z with
-  | zero => exact (map_zero ρ).trans (map_zero (innerMap _ x y)).symm
   | add z z' h h' => exact (map_add ρ _ _).trans ((congrArg₂ (· + ·) h h').trans (map_add (innerMap _ x y) _ _).symm)
   | tmul f g => exact hρ f g
 

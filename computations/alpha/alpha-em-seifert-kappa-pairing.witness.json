@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T21:16:19.099176+00:00",
-  "commitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
+  "computedAt": "2026-12-27T14:22:57.279090+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "alexander_poly_T29_symbolic_diff_zero",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 137,
+  "durationMs": 35,
   "computation": "alpha-em-seifert-kappa-pairing",
   "scriptFile": "alpha_em_seifert_kappa_pairing_probe.py",
   "scriptHash": "8425b66b2209",
-  "scriptCommitSha": "68e794389b4002bf982dbe4131f1c94653d1b2f6",
+  "scriptCommitSha": "41bb8ca5b5da30ed4b71c130fbca462652139490",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -74,7 +74,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",

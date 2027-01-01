@@ -21,16 +21,17 @@
  },
  "disposition": "proposals only \u2014 promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean",
  "summary": {
-  "candidates": 36,
+  "candidates": 37,
   "by_kind": {
    "remark": 10,
    "example": 5,
    "proposition": 9,
    "lemma": 8,
    "theorem": 3,
-   "corollary": 1
+   "corollary": 1,
+   "definition": 1
   },
-  "formalization_candidates": 21
+  "formalization_candidates": 22
  },
  "candidates": [
   {
@@ -500,6 +501,33 @@
    "formalization_candidate": true,
    "formalization_note": "Imported result \u2014 attribute to the source. If the folio uses it, state it in Lean with `sorry` + `-- Ref:` to this document, or prove it. Ingestion creates no Lean.",
    "route_to": "formalizer"
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "1.1",
+   "name": "Higher derivation",
+   "claim_id": "arxiv-math-0407113v3#definition:1.1",
+   "statement": "A higher derivation of order m (a natural number or infinity) from B to R over A is a sequence D_0, D_1, ..., D_m of additive maps from B to R. D_0 is a homomorphism of A-algebras, the other maps vanish on the image of A, and D_k(xy) is the sum of D_i(x) D_j(y) over i + j = k.",
+   "claim_domain": "math",
+   "evidence_kind": "definition",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "section_file": "sections/sec-000-1-basic-de\ufb01nitions.md",
+   "section_title": "\u00a71. Basic de\ufb01nitions",
+   "pages": "2-6",
+   "formalization_candidate": true,
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited definition; read the source for the full statement",
+   "added_by_hand": true,
+   "lean_status": "proved-here",
+   "lean_decls": [
+    "folio/quantum-observable-universe/lean/MathlibExt/HigherDerivation.lean:isHigherDerivation_iff",
+    "folio/quantum-observable-universe/lean/MathlibExt/HigherDerivation.lean:IsHigherDerivation"
+   ],
+   "needs_lean_proof": false,
+   "lean_note": "For any commutative ring A. Proved: the definition is equivalent to the one of Matsumura, where every D_i is a homomorphism of A-modules (Remark (b) of the source).",
+   "lean_updated": "2026-12-28 qou-nzd1 (session_01Qmmkt7GhxfXaiusooQkKNJ)"
   }
  ]
 }

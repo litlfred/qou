@@ -1,0 +1,5 @@
+**Idea.** A staircase of size $3A$ has at least three rows, and at $z = q^3/(q^2+1)$ only shapes with one or two rows have a nonzero weight.
+
+**Part 1.** The staircase $\rho_k$ has $k(k+1)/2$ cells, so the question is when $k(k+1) = 6A$. The left side increases with $k$ and is $812$ at $k = 28$. The largest value needed is $6 \cdot 126 = 756$, so $k \leq 27$. Among these $k$, the products $k(k+1)$ that equal one of $12, 48, 120, 168, 300, 492, 756$ are $3 \cdot 4 = 12$ and $27 \cdot 28 = 756$. The other five numbers lie strictly between consecutive products, for example $6 \cdot 7 = 42 < 48 < 56 = 7 \cdot 8$.
+
+**Part 2.** Let $\lambda = \rho_k$ with $k(k+1) = 6A \geq 12$. Then $k \geq 3$, because $2 \cdot 3 = 6$. The staircase $\rho_k$ has $k$ rows, so $\lambda$ has at least three rows. By [the result on the order of vanishing](#prop:markov-weight-vanishing-order), the numerator of $y_\lambda$ is zero at $z = q^3/(q^2+1)$: it contains the factor of the first cell of the third row, whose content is $-2$, and that factor is a multiple of $(q^2+1)z - q^3$. So $y_\lambda = 0$, and every product with $y_\lambda$ is zero.

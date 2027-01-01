@@ -140,7 +140,10 @@ def main() -> int:
                "not the cos-factor. Expected False (synthesis refuted in literal "
                "form).",
     )
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "inherits canonical proton anchor from upstream q-beta-operator-valued-N3.witness.json",
+    })
     print(f"  Witness: {out.name}")
     return 0
 

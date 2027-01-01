@@ -62,6 +62,13 @@ thresholds pre-registered).
 Audit: docs/audits/2026-07-14-mixed-multibond-interface-derive-or-refute.md
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
@@ -71,6 +78,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         break
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
+from decimal import Decimal
 import json
 import sys
 from pathlib import Path
@@ -88,6 +96,10 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import _ame2020, _ame_binding_mev  # noqa: E402
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 ISO_ZA = {"6Li": (3, 6), "7Li": (3, 7), "8Be": (4, 8), "9Be": (4, 9),
           "11B": (5, 11), "12C": (6, 12), "14N": (7, 14), "16O": (8, 16),
@@ -131,7 +143,7 @@ def cross_interface(c1: str, c2: str, k_total: int, b: mp.mpf):
     ax = b * (k1 * sum(L2) + k2 * sum(L1))
     ll = bool(L1 and L2)  # light-light: no term in the vocabulary (flagged)
     lab = (f"{aa_pairs}aa[{'on' if aa_val > 0 else 'off'}]"
-           f"+ax:{float(ax):.3f}" + ("+ll:none" if ll else ""))
+           f"+ax:{_d(ax):.3f}" + ("+ll:none" if ll else ""))
     return aa_pairs * aa_val + ax, lab
 
 
@@ -175,8 +187,8 @@ def main() -> int:
             max_dev_g = dev_g
     ledger_reproduces = max_dev_g < mp.mpf("1e-9")
     print(f"\n[0] committed deficits reproduce from vendored AME2020 to "
-          f"{float(max_dev_ame):.2e} MeV;\n    committed Model-G ledger reproduces to "
-          f"{float(max_dev_g):.2e} MeV;  b = {mp.nstr(B_LIN, 6)} MeV/nucleon\n"
+          f"{_d(max_dev_ame):.2e} MeV;\n    committed Model-G ledger reproduces to "
+          f"{_d(max_dev_g):.2e} MeV;  b = {mp.nstr(B_LIN, 6)} MeV/nucleon\n"
           f"    (R5-a committed characterization — reused, not re-fit).")
 
     # ── [1] characterization: the trio ledger + residual correlates ─────────
@@ -214,15 +226,15 @@ def main() -> int:
                      "miss_per_aX_bond": fmt(cn["miss_per_aX_bond"]),
                      "miss_per_nucleon_bond": fmt(cn["miss_per_nucleon_bond"]),
                      "miss_over_deficit": fmt(cn["miss_over_deficit"])}
-        print(f"    {iso:4s} {float(r_def):8.4f} {float(r_pred):7.4f} "
-              f"{float(ms):7.4f} {float(cn['miss_over_b']):7.3f} {float(cn['miss_per_aaX_triple']):8.3f} "
-              f"{float(cn['miss_per_aX_bond']):7.3f} {float(cn['miss_per_nucleon_bond']):9.3f}")
+        print(f"    {iso:4s} {_d(r_def):8.4f} {_d(r_pred):7.4f} "
+              f"{_d(ms):7.4f} {_d(cn['miss_over_b']):7.3f} {_d(cn['miss_per_aaX_triple']):8.3f} "
+              f"{_d(cn['miss_per_aX_bond']):7.3f} {_d(cn['miss_per_nucleon_bond']):9.3f}")
     nonflat = max(char_num[i]["miss_per_nucleon_bond"] for i in TRIO) / \
         min(char_num[i]["miss_per_nucleon_bond"] for i in TRIO)
     print(f"    -> the miss is NON-FLAT under every per-unit reading: per-triple "
-          f"x{float(char_num['11B']['miss_per_aaX_triple'] / char_num['19F']['miss_per_aaX_triple']):.1f},")
-    print(f"       per-bond x{float(char_num['11B']['miss_per_aX_bond'] / char_num['19F']['miss_per_aX_bond']):.1f}, "
-          f"per-nucleon-bond x{float(nonflat):.1f} across the trio.")
+          f"x{_d(char_num['11B']['miss_per_aaX_triple'] / char_num['19F']['miss_per_aaX_triple']):.1f},")
+    print(f"       per-bond x{_d(char_num['11B']['miss_per_aX_bond'] / char_num['19F']['miss_per_aX_bond']):.1f}, "
+          f"per-nucleon-bond x{_d(nonflat):.1f} across the trio.")
     print("    The trio = exactly the isotopes with A_light >= 2 AND m >= 2")
     print("    (9Be has A_light = 1 and closes; 6Li/7Li have m = 1 and close):")
     print("    the missing object is a MULTI-NUCLEON light cluster SHARED")
@@ -235,10 +247,10 @@ def main() -> int:
            - 3 * _ame_binding_mev(2, 4) - _ame_binding_mev(1, 3))
     pred15 = 3 * (3 * b) + 3 * (3 * b)   # 3 gated aa + 3 a.t bonds
     miss15 = d15 - pred15
-    print(f"\n    15N (3a+t) diagnostic: deficit {float(d15):.4f}, Model-G pred "
-          f"{float(pred15):.4f}, miss {float(miss15):.4f}\n    ({float(miss15 / d15) * 100:.1f}% "
+    print(f"\n    15N (3a+t) diagnostic: deficit {_d(d15):.4f}, Model-G pred "
+          f"{_d(pred15):.4f}, miss {_d(miss15):.4f}\n    ({_d(miss15 / d15 * 100):.1f}% "
           f"deficit-level). t-series miss vs k: 6.440 (k=2) -> "
-          f"{float(miss15):.3f} (k=3) -> 2.679 (k=4):\n    NON-monotone — the "
+          f"{_d(miss15):.3f} (k=3) -> 2.679 (k=4):\n    NON-monotone — the "
           f"'smooth trend in A' reading is an artifact of mixing d and t.")
 
     # ── [2] formalize-first CONE PRUNE (stated in the docstring; verified) ──
@@ -255,8 +267,8 @@ def main() -> int:
     print("    cluster (t); every graph counting is non-decreasing 11B -> 19F:")
     for name, N in countings.items():
         print(f"      {name:32s} {N['11B']:2d} -> {N['19F']:2d}")
-    print(f"    but the miss DECREASES x{float(miss['11B'] / miss['19F']):.2f} "
-          f"({float(miss['11B']):.3f} -> {float(miss['19F']):.3f} MeV).")
+    print(f"    but the miss DECREASES x{_d(miss['11B'] / miss['19F']):.2f} "
+          f"({_d(miss['11B']):.3f} -> {_d(miss['19F']):.3f} MeV).")
     print("    -> NO non-negative combination V of these countings satisfies")
     print("       V(11B) = miss(11B) and V(19F) = miss(19F) (any such V has")
     print("       V(19F) >= V(11B)). The ENTIRE additive non-negative")
@@ -279,16 +291,16 @@ def main() -> int:
         a2_ratios.append(m_over_e)
         a2[iso] = {"extra_MeV": fmt(extra), "miss_MeV": fmt(miss[iso]),
                    "miss_over_extra": fmt(m_over_e)}
-        print(f"      {iso}: extra b*A_light*(m-1) = {float(extra):6.4f} vs miss "
-              f"{float(miss[iso]):6.4f}  ratio {float(m_over_e):5.2f}")
+        print(f"      {iso}: extra b*A_light*(m-1) = {_d(extra):6.4f} vs miss "
+              f"{_d(miss[iso]):6.4f}  ratio {_d(m_over_e):5.2f}")
     a2_span = max(a2_ratios) / min(a2_ratios)
     # regression: 9Be (n, m=2) would gain b*1*(m-1) = b
     d9 = mp.mpf(str(ADD["9Be"]["deficit_MeV"]))
     b9 = mp.mpf(str(ADD["9Be"]["B_AME_MeV"]))
     a2_9be_resid_B = (2 * b + b * 1 * 1 - d9) / b9
-    print(f"      ratio span x{float(a2_span):.1f} (needs ~1.0 flat): NON-FLAT — and the")
-    print(f"      regression breaks 9Be: pred 3b = {float(3 * b):.4f} vs deficit "
-          f"{float(d9):.4f}\n      -> resid {float(a2_9be_resid_B) * 100:+.2f}% of B "
+    print(f"      ratio span x{_d(a2_span):.1f} (needs ~1.0 flat): NON-FLAT — and the")
+    print(f"      regression breaks 9Be: pred 3b = {_d(3 * b):.4f} vs deficit "
+          f"{_d(d9):.4f}\n      -> resid {_d(a2_9be_resid_B * 100):+.2f}% of B "
           f"(was -0.02%). (a) REFUTED both ways.")
 
     # ── [4] candidate (b): gate = 3 clusters — the discriminating 11B case ──
@@ -303,14 +315,14 @@ def main() -> int:
         b_after_ratios.append(after_ratio)
         b_rows[name] = {"granted_MeV": fmt(gv), "miss_after_MeV": fmt(after),
                         "miss_after_over_deficit": fmt(after_ratio)}
-        print(f"      grant one gated pair ({name} = {float(gv):.4f}): miss "
-              f"{float(miss['11B']):.4f} -> {float(after):.4f}\n        "
-              f"({float(after_ratio) * 100:+.1f}% of deficit — "
+        print(f"      grant one gated pair ({name} = {_d(gv):.4f}): miss "
+              f"{_d(miss['11B']):.4f} -> {_d(after):.4f}\n        "
+              f"({_d(after_ratio * 100):+.1f}% of deficit — "
               f"NOT closed)")
     b_9be_resid_B = (2 * b + 3 * b - d9) / b9
     print(f"      regression: 9Be (2a+n) would gain the same pair: pred 5b = "
-          f"{float(5 * b):.4f}\n      vs deficit {float(d9):.4f} -> resid "
-          f"{float(b_9be_resid_B) * 100:+.2f}% of B (was -0.02%): BREAKS 9Be.")
+          f"{_d(5 * b):.4f}\n      vs deficit {_d(d9):.4f} -> resid "
+          f"{_d(b_9be_resid_B * 100):+.2f}% of B (was -0.02%): BREAKS 9Be.")
     print("      -> (b) REFUTED twice over: the 3-cluster gate would not close")
     print("      11B even if granted, AND it breaks 9Be. The gate is alpha-only")
     print("      (I3, Milnor indeterminacy) — now confirmed at the")
@@ -374,11 +386,11 @@ def main() -> int:
                 "resid_MeV": fmt(resid),
                 "resid_over_deficit": fmt(resid_def),
                 "resid_over_B_AME": fmt(resid_B)}
-            print(f"      {iso:4s}= {c1:4s}+{c2:4s}: B_add {float(badd):8.3f} "
-                  f"deficit {float(deficit):7.3f} cross {float(inter):6.3f} "
-                  f"[{lab}]\n            resid {float(resid):+7.3f} "
-                  f"({float(resid_def) * 100:+6.1f}% of deficit, "
-                  f"{float(resid_B) * 100:+5.2f}% of B)")
+            print(f"      {iso:4s}= {c1:4s}+{c2:4s}: B_add {_d(badd):8.3f} "
+                  f"deficit {_d(deficit):7.3f} cross {_d(inter):6.3f} "
+                  f"[{lab}]\n            resid {_d(resid):+7.3f} "
+                  f"({_d(resid_def * 100):+6.1f}% of deficit, "
+                  f"{_d(resid_B * 100):+5.2f}% of B)")
     c_trio_all_fail = all(
         abs(r["resid_over_B_AME"]) > mp.mpf("0.005")
         for k, r in c_num.items() if k.split("=")[0] in TRIO)
@@ -392,7 +404,7 @@ def main() -> int:
     print("      BRACKET zero, so an interface theory exists between the")
     print("      countings, but no zero-constant rule tested lands it.")
     print(f"      Coherence datum: 16O = 12C+alpha closes at "
-          f"{float(c_num['16O=12C+4He']['resid_over_B_AME']) * 100:+.2f}% of B —")
+          f"{_d(c_num['16O=12C+4He']['resid_over_B_AME'] * 100):+.2f}% of B —")
     print("      promotion is CONSISTENT with Model G where the sub-cluster's")
     print("      internal pairs are already gated on inside its AME value.")
 
@@ -419,14 +431,14 @@ def main() -> int:
         six_rows[iso] = {"decomposition": name, "B_add_MeV": fmt(badd),
                          "interface_MeV": fmt(inter),
                          "resid_over_B_AME": fmt(resid_B)}
-        print(f"      {iso:4s} [{name:10s}] B_add {float(badd):8.3f} + "
-              f"interface {float(inter):6.3f} -> resid "
-              f"{float(resid_B) * 100:+5.2f}% of B")
+        print(f"      {iso:4s} [{name:10s}] B_add {_d(badd):8.3f} + "
+              f"interface {_d(inter):6.3f} -> resid "
+              f"{_d(resid_B * 100):+5.2f}% of B")
     six_survive = all(abs(r) < mp.mpf("0.005")
                       for r in six_resids.values())
     print(f"      -> closed six {'SURVIVE' if six_survive else 'BREAK'} under "
           f"rule (c) (16O improves to "
-          f"{float(six_resids['16O']) * 100:+.2f}%);")
+          f"{_d(six_resids['16O'] * 100):+.2f}%);")
     print("      rule (c) is SAFE but INSUFFICIENT — it does not close the trio.")
 
     # ── verdict ──────────────────────────────────────────────────────────────

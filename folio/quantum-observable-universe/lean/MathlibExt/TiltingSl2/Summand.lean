@@ -590,7 +590,7 @@ theorem DD.of_isDelta {a : ℕ} {C : Type u} [AddCommGroup C] [Module (U q) C]
     have h2 : r = 0 := (injective_iff_map_eq_zero _).1 hb.1 r h1
     funext k
     rw [← hr, h2]; exact map_zero _
-  · refine Submodule.subsingleton_quotient_iff_eq_top.2 (Submodule.eq_top_iff'.2 fun x => ?_)
+  · refine Submodule.Quotient.subsingleton_iff.2 (Submodule.eq_top_iff'.2 fun x => ?_)
     obtain ⟨c, rfl⟩ := hb.2 x
     rw [comb_apply]
     exact Submodule.sum_mem _ fun k _ => Submodule.smul_mem _ _ (Submodule.smul_mem _ _
@@ -830,10 +830,13 @@ theorem projFree_of_isLocalRing (A : Type u) [CommRing A] [IsLocalRing A] : Proj
 
 theorem projFree_of_pid (A : Type u) [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] :
     ProjFree A := fun P _ _ _ _ => by
-  obtain ⟨s, hs⟩ := Module.projective_def'.1 (inferInstanceAs (Module.Projective A P))
+  obtain ⟨s, hs⟩ := (Module.projective_def' (R := A) (P := P)).1 inferInstance
   have hi : Function.Injective s := fun x y h => by
     rw [← LinearMap.id_apply (R := A) x, ← LinearMap.id_apply (R := A) y, ← hs,
       LinearMap.comp_apply, LinearMap.comp_apply, h]
+  haveI : NoZeroSMulDivisors A (P →₀ A) :=
+    noZeroSMulDivisors_iff_right_eq_zero_of_smul.mpr fun r hr m hm =>
+      Module.IsTorsionFree.isSMulRegular (IsRegular.of_ne_zero hr) (show r • m = r • 0 by rw [hm, smul_zero])
   have := hi.noZeroSMulDivisors s (map_zero s) (map_smul s)
   exact Module.free_of_finite_type_torsion_free'
 

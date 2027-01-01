@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0",
-  "computedAt": "2026-12-25T13:29:48.596938+00:00",
-  "commitSha": "0dc267232763bd751877230579070a5cc198c531",
+  "computedAt": "2026-12-27T14:11:31.312873+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "sympy_stage_t2_identities_zero_defects",
@@ -54,7 +54,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 69,
+  "durationMs": 12,
   "computation": "n44-singlet-ring-and-braid-cubic",
   "scriptFile": "n44_singlet_ring_and_braid_cubic_probe.py",
   "scriptHash": "961eabebf04f",
@@ -68,7 +68,7 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -88,7 +88,7 @@
     "mpmath_working_dps": 115,
     "output_dps": 85,
     "flint_version": "0.9.0",
-    "duration_ms": 3322
+    "duration_ms": 143
   },
   "data": {
     "protocol": {
@@ -461,7 +461,7 @@
       "partA_status": "Proved algebraically over Z and [CommRing R] that U_q(sl_3) ribbon twists carry integer q-powers iff colour triality vanishes (3 | 3 C_2(m,n) <=> 3 | (m-n)), the Z/3-triality fixed subring of R[r]/(r^3 - s) is R itself, and all 4 unequal sixth-root splits (1,5), (2,4), (4,2), (5,1) carry nonzero triality while breaking k=1/k=2 tet-vs-oct edge degeneracy by +-3.54% to +-14.93%.",
       "partB_status": "Attenuating the attractive 2-body scalar bond by N44's exact single thermal-step cell-gluing factor s_0 / s_4 = q_0^2 (alpha = 2, 0 fitted parameters) yields a strictly positive cubic b_N44 = +0.001362 > 0 (opposite sign to bare O(4) Mexican-Hat b_MH = -0.001950 < 0), strictly positive vacuum-stable quartic c_N44 = +0.000409 > 0, K_inf = 247.0 MeV (+0.35 sigma vs Garg & Colo 240 +/- 20 MeV!), zeta_req = 0.03165 (+10.06% vs HLS 1/g_rho^2 = 0.02876), and L_sym = 72.00 MeV (+0.47 sigma) with all 6 facets of the 7/7 magic chamber preserved. Deriving the exact continuum mapping from discrete N44 cell gluing q^{-k/2} to the continuum exponential q^{+2 Phi/Phi_0} directly from the simplicial braid path integral remains an honest open boundary."
     },
-    "elapsed_ms": 3322
+    "elapsed_ms": 143
   },
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483000000"

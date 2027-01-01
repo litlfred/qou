@@ -67,7 +67,7 @@ theorem euler_simplicial [IsArtinianRing k] :
   have hcover : (⋃ v ∈ (Finset.univ : Finset V), W v) = univ := by
     refine eq_univ_of_forall fun x => ?_
     obtain ⟨v, hv⟩ := stars_cover F x
-    exact mem_biUnion (Finset.mem_univ v) (by simpa [W, piece] using hv)
+    exact mem_biUnion (Finset.mem_univ v) (by simpa [W, piece, CentralExtension.Cech.PL.star] using hv)
   rw [hcover] at f b hχ
   let e := chainHomotopyEquiv k (Homeomorph.Set.univ (PSpace F)).toHomotopyEquiv
   refine ⟨f.of_homotopyEquiv e, _, b.of_homotopyEquiv e, fun M' hM' => ?_⟩

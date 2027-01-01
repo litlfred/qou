@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "steinitz1910",
+  "type": "article-journal",
+  "title": "Algebraische Theorie der Körper",
+  "author": [
+    {
+      "family": "Steinitz",
+      "given": "Ernst"
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "issued": {
+    "date-parts": [
+      [
+        1910
+      ]
+    ]
+  },
+  "volume": "137",
+  "page": "167-309",
+  "URL": "http://geodesic.mathdoc.fr/item/JRAM_1910__137_149323/",
+  "note": "verified 2026-12-27 on the mathdoc geodesic record JRAM_1910__137_149323 (title, author, volume, pages 167-309, 1910, Zbl 41.0445.03). No DOI was given there."
+}

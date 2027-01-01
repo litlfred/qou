@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "klein1879",
+  "type": "article-journal",
+  "title": "Ueber die Transformation siebenter Ordnung der elliptischen Functionen",
+  "author": [
+    {
+      "family": "Klein",
+      "given": "Felix"
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "issued": {
+    "date-parts": [
+      [
+        1879
+      ]
+    ]
+  },
+  "volume": "14",
+  "page": "428-471",
+  "note": "verified 2026-12-27 on the EuDML record 156835 (title, author Klein, volume, pages, 1879). No DOI was given there."
+}

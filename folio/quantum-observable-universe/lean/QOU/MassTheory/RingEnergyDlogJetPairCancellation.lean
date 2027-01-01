@@ -60,7 +60,7 @@ theorem dlogJet_one : dlogJet (1 : Jet2 R) = 0 := by
 For unital 2-jets `f, g`, `dlogJet (f * g) = dlogJet f + dlogJet g`. -/
 theorem dlogJet_mul {f g : Jet2 R} (hf : f.IsUnital) (hg : g.IsUnital) :
     dlogJet (f * g) = dlogJet f + dlogJet g := by
-  unfold IsUnital at hf hg
+  unfold Jet2.IsUnital at hf hg
   ext
   · simp
   · simp [hf, hg, add_comm]

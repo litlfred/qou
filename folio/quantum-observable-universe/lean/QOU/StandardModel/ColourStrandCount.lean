@@ -90,4 +90,31 @@ theorem split_alternatives :
   refine ⟨by unfold WeakOK; norm_num, fun h => h.2 ((selfConj_iff 2 (by simp)).mpr rfl),
     fun h => by have := h.1; omega, by unfold WeakOK; norm_num⟩
 
+/-! ## Every item of the proposition in one statement -/
+
+/-- The fundamental layer of a block of any size `k ≥ 1` is self-conjugate exactly for `k = 2`. -/
+theorem selfConj_iff_two {k : ℕ} (hk : 1 ≤ k) : SelfConj k ↔ k = 2 := by
+  rw [SelfConj, conjLayer_eq k hk, fund]
+  constructor
+  · intro h
+    obtain ⟨S, -, hS⟩ := Finset.exists_subset_card_eq (show k - 1 ≤ (Finset.univ : Finset (Fin k)).card by
+      rw [Finset.card_univ, Fintype.card_fin]; omega)
+    have h1 : S ∈ Finset.univ.powersetCard (k - 1) := Finset.mem_powersetCard.2 ⟨Finset.subset_univ S, hS⟩
+    rw [h, Finset.mem_powersetCard, hS] at h1
+    omega
+  · rintro rfl; rfl
+
+/-- **Every item of `prop:colour-strand-count`.** In a block of size `k ≥ 1` the complements of the single strands are the
+`(k - 1)`-strand states, and they are the single strands exactly when `k = 2`. Conditions (C) and (W) on a split `k + m = 5` hold
+exactly for `k = 3`, `m = 2`; there the weak fundamental is self-conjugate. The other splits fail as stated: `4 + 1` and `5 + 0` have an
+abelian weak block, `2 + 3` a self-conjugate colour fundamental, and `1 + 4` an abelian colour block. -/
+theorem colour_strand_count_every_item :
+    (∀ k : ℕ, 1 ≤ k → conjLayer k = Finset.univ.powersetCard (k - 1) ∧ (SelfConj k ↔ k = 2)) ∧
+    (∀ k m : ℕ, k + m = 5 → ((2 ≤ k ∧ ¬ SelfConj k) ∧ 2 ≤ m ↔ k = 3 ∧ m = 2)) ∧
+    SelfConj 2 ∧ ¬ 2 ≤ 1 ∧ ¬ 2 ≤ 0 := by
+  refine ⟨fun k hk => ⟨conjLayer_eq k hk, selfConj_iff_two hk⟩, fun k m h => ⟨fun ⟨hC, hW⟩ => colour_weak_split k m h hC hW, ?_⟩,
+    (selfConj_iff_two (by norm_num)).2 rfl, by norm_num, by norm_num⟩
+  rintro ⟨rfl, rfl⟩
+  exact ⟨three_two_ok.1, le_rfl⟩
+
 end QOU.StandardModel.ColourCount

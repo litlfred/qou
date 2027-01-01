@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/arxiv-gr-qc-0005017v3/sections/sec-008",
+  "@type": [
+    "doco:Section"
+  ],
+  "title": "The String Level Density and the Cardy Formula",
+  "pageStart": 11,
+  "pageEnd": 13,
+  "contains": [
+    "library/arxiv-gr-qc-0005017v3/blocks/prose-sec-008"
+  ],
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-gr-qc-0005017v3",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-gr-qc-0005017v3",
+  "provenance": "ingested"
+}

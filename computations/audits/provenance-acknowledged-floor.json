@@ -1,7 +1,7 @@
 {
   "_schema": "provenance-acknowledged-floor/v1",
   "_purpose": "Load-bearing witnesses that CANNOT carry a producer-backed provenance triple, each with an investigated reason. The witness_provenance_audit classifies these PROV_EXEMPT_ACKNOWLEDGED (not PROV_MISSING) so they are on the record and never re-chased. Adding an entry REQUIRES a documented reason from a completed investigation — this is not a silencing list. Session cmiy dig, 2026-07-19.",
-  "_history": "cmiy provenance rollup drove load-bearing PROV_MISSING 232 -> 0. These 3 are the irreducible floor after full git archaeology (all bulk-imported 2026-06-30 in commit c790dd29fe as fresh Adds, never renames).",
+  "_history": "cmiy provenance rollup drove load-bearing PROV_MISSING 232 -> 0. These 3 are the irreducible floor after full git archaeology (all bulk-imported 2026-06-30 in commit c790dd29fe as fresh Adds, never renames). 2026-12-27 (bean qou-7aum): + 4he-binding-full-pipeline, from the 2026-08-30 Tier-A audit.",
   "acknowledged": [
     {
       "witness": "canonical-mass-table-242ppb.witness.json",
@@ -17,6 +17,11 @@
       "witness": "wenzl-y-lambda-h12.witness.json",
       "reason": "LEGACY y_lambda cache at an OLD muon pin (as wenzl-y-lambda-h9). Producing script removed; still read by nucleus_real_sdp.py.",
       "resolution_path": "same as wenzl-y-lambda-h9: owner-gated regenerate at the live q0."
+    },
+    {
+      "witness": "4he-binding-full-pipeline.witness.json",
+      "reason": "LEGACY float64 artifact with no producer in the repo; investigated in docs/audits/2026-08-30-tier-a-producers-status.md (section '4he-binding-full-pipeline — why no producer here'). It declares precision 'f64_numeric_fallback', so a producer that reproduced it would have to carry float64, which the NO-FLOAT64 discipline forbids; an mpmath producer would change the numbers. Option 2 of that audit was applied 2026-12-19: kept as auditOnly, not retired, because BraneGeometricResummation.lean cites its divergence (tower_MeV about 2e6) qualitatively. Its own scriptFile already says no matching producer exists.",
+      "resolution_path": "if anyone needs the un-damped 4He tower numerically, recompute it in mpmath through WitnessBuilder (a value-changing recompute, owner-gated); it then stamps normally and leaves this list."
     }
   ]
 }

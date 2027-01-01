@@ -76,7 +76,7 @@ theorem termwise_on_eps {ε : ℝ} (hε : 0 < ε) (hε1 : ε ≤ 1) :
     (fun n => (hmeas n).aestronglyMeasurable)
     (fun n => Filter.Eventually.of_forall fun t ht => f1S_bound hε (hsub t ht) n)
     (Filter.Eventually.of_forall fun t _ => bound_summable hε)
-    intervalIntegral.intervalIntegrable_const
+    intervalIntegrable_const
     (Filter.Eventually.of_forall fun t ht =>
       (Summable.of_norm_bounded (bound_summable hε) (fun n => f1S_bound hε (hsub t ht) n)).hasSum)
 

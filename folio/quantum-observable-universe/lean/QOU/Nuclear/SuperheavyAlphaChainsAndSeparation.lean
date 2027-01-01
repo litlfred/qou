@@ -11,6 +11,15 @@ import Mathlib.Tactic.Ring
 /-!
 # Zero-Fit `N43` Wave-3: Two-Nucleon Separation Energies, Magic Shell-Gap Jumps, & Superheavy Alpha Chains
 
+**Status (owner card 2027-01-01, "Move them to comparisons").** Not derived from QOU;
+comparison only. The probe this file backs builds its shell table with a Strutinsky smoothing
+of order 4 and width 6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15
+("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+derivation unless QOU itself drives it") no derivation may cite this module, its probe, its
+witness or its audit page. The theorems below are true algebra; any "zero fit" reading of the
+numbers they are attached to is withdrawn, and the scorecard shows those numbers as comparisons.
+
+
 Pure Stage-T2 ring-first formalization (`[CommRing R]` and `[CommRing R] [LinearOrder R]
 [IsStrictOrderedRing R]`, `0` `ℝ`/`ℂ`, `0` `[Field]`, `0` `Classical`, `0 sorry`, `0` custom
 axioms, `0` empirical literals) of the algebraic separation-energy, shell-gap discontinuity,
@@ -64,8 +73,8 @@ and superheavy alpha-decay stability laws backing `she_alpha_chains_and_separati
 -- Ref: [walecka1974] J. D. Walecka, Ann. Phys. (N.Y.) 83 (1974) 491–529
 -- Ref: [oganessian2006] Yu. Ts. Oganessian et al., Phys. Rev. C 74 (2006) 044602
 -- Ref: [sobiczewski-litvinov2014] A. Sobiczewski, Yu. A. Litvinov, Phys. Rev. C 89 (2014) 024311
--- Ref: [wang2021-ame2020] M. Wang et al., Chinese Phys. C 45 (2021) 030003
--- Ref: [kondev2021-nubase2020] F. G. Kondev et al., Chinese Phys. C 45 (2021) 030001
+-- Ref: [ame2020tables] M. Wang et al., Chinese Phys. C 45 (2021) 030003
+-- Ref: [nubase2020] F. G. Kondev et al., Chinese Phys. C 45 (2021) 030001
 -/
 
 set_option autoImplicit false

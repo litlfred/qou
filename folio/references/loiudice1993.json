@@ -1,0 +1,32 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "loiudice1993",
+  "type": "article-journal",
+  "title": "Scissors mode and nuclear deformation. A phenomenological model independent analysis",
+  "author": [
+    {
+      "family": "Lo Iudice",
+      "given": "N."
+    },
+    {
+      "family": "Richter",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        1993,
+        4,
+        1
+      ]
+    ]
+  },
+  "volume": "304",
+  "page": "193-197",
+  "issue": "3-4",
+  "DOI": "10.1016/0370-2693(93)90281-L",
+  "URL": "https://doi.org/10.1016/0370-2693(93)90281-L",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1 Apr 1993, DOI)."
+}

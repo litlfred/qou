@@ -68,4 +68,36 @@ theorem lap_eq_neg_qp_mul (κ : V → V → K) (a : V → K) (A : V) (hA : IsUni
   unfold qp
   linear_combination (-(lap κ a A)) * h1
 
+/-- **The quantum pressure is the potential of the conjugated Laplacian.** For an amplitude `a` with
+values in the units:
+1. `a⁻¹ Δ (a f) = Δ_w f - Q f`, and `Q = 0` exactly where `Δ a = 0`;
+2. for symmetric weights, the form of `d ∘ a` is the form of the connection Laplacian for the measure
+   `a²` plus `2 ∑ a² Q f²`. -/
+theorem quantum_pressure_conformal_potential (κ : V → V → K) (a f : V → K)
+    (ha : ∀ A, IsUnit (a A)) :
+    (∀ A, Ring.inverse (a A) * lap κ (fun B => a B * f B) A
+        = lap (wRescale κ a) f A - qp κ a A * f A ∧
+      (qp κ a A = 0 ↔ lap κ a A = 0)) ∧
+    ((∀ A B, κ A B = κ B A) →
+      ∑ A, ∑ B, κ A B * (a A * f A - a B * f B) ^ 2
+        = ∑ A, ∑ B, κ A B * (a A * a B) * (f A - f B) ^ 2
+          + 2 * ∑ A, a A ^ 2 * qp κ a A * f A ^ 2) := by
+  refine ⟨fun A => ⟨?_, qp_eq_zero_iff κ a A (ha A)⟩, fun hκ => ?_⟩
+  · rw [lap_conj κ a f A (ha A), ← mul_assoc, Ring.inverse_mul_cancel _ (ha A), one_mul]
+  have h1 : ∀ A, a A ^ 2 * qp κ a A * f A ^ 2 = ∑ B, κ A B * (a A * (a A - a B)) * f A ^ 2 := by
+    intro A
+    have h := lap_eq_neg_qp_mul κ a A (ha A)
+    have : ∑ B, κ A B * (a A * (a A - a B)) * f A ^ 2 = -(a A * f A ^ 2) * lap κ a A := by
+      rw [lap, Finset.mul_sum]
+      exact Finset.sum_congr rfl fun B _ => by ring
+    rw [this, h]; ring
+  have h2 : ∑ A, ∑ B, κ A B * (a B * (a B - a A)) * f B ^ 2
+      = ∑ A, ∑ B, κ A B * (a A * (a A - a B)) * f A ^ 2 := by
+    rw [Finset.sum_comm]
+    exact Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun B _ => by rw [hκ B A]
+  rw [Finset.sum_congr rfl fun A _ => h1 A, two_mul]
+  nth_rewrite 2 [← h2]
+  simp only [← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun A _ => Finset.sum_congr rfl fun B _ => by ring
+
 end QOU.FluidDynamics.DiscreteWeylConjugation

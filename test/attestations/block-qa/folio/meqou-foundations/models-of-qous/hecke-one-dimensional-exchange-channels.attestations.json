@@ -1,0 +1,93 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/hecke-one-dimensional-exchange-channels",
+    "path": "folio/meqou-foundations/models-of-qous/hecke-one-dimensional-exchange-channels"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5a0ae65117bc",
+          "ts": "c57a0b8f3ecb"
+        },
+        "result": "pass",
+        "evidence": "Against exchange_statistics, over a domain R with q a unit; Lean's H_{n+1} has n generators. Item 1 is conjunct 1 (sigma_i^2 = 1 iff q = q^-1); that q = q^-1 means q = 1 or q = -1 in a domain is one line in the narrative proof, not in Lean. Item 2 is conjuncts 2 and 3: every algebra map to R takes the value q on all generators or -q^-1 on all, and both maps exist. Item 3 is conjunct 4, against the trivial and sign characters of the group algebra. Item 4 is conjuncts 5 and 6: the two inclusions commute, and at q = 1 their product is the product of the images under S_m x S_n in S_{m+n}. The statement is non-vacuous (R = Z, q = 1). The page claims no particle statistics beyond this.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T17:11:22.000Z",
+        "reviewed_sha": "ffbeaaeebe6a988005c9e4f9c731d5ca7af54ac8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "67cc4e6c6f1f",
+          "ts": "f8f449071b8c",
+          "lean": "2329775a43e2",
+          "lean_statement": "56b3fec1ff8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:credit-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "5fa42f8421015e6f1c11dc292a8c625368d10d08",
+        "notes": "[re-stamp] Attribution only: a historical note was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 16:30Z (Add all eight)."
+      },
+      {
+        "field_hash": {
+          "md": "31c7eb6edb3b",
+          "ts": "efd4489d3860"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.ExchangeStatisticsAtOne.exchange_statistics (ExchangeStatisticsAtOne.lean:229). Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "35be7e574fa3",
+          "ts": "f86b2c9decc8",
+          "lean": "2329775a43e2",
+          "lean_statement": "56b3fec1ff8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22382): canonical Vol 0 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5a0ae65117bc",
+          "ts": "c57a0b8f3ecb"
+        },
+        "result": "pass",
+        "evidence": "Against exchange_statistics, over a domain R with q a unit; Lean's H_{n+1} has n generators. Item 1 is conjunct 1 (sigma_i^2 = 1 iff q = q^-1); that q = q^-1 means q = 1 or q = -1 in a domain is one line in the narrative proof, not in Lean. Item 2 is conjuncts 2 and 3: every algebra map to R takes the value q on all generators or -q^-1 on all, and both maps exist. Item 3 is conjunct 4, against the trivial and sign characters of the group algebra. Item 4 is conjuncts 5 and 6: the two inclusions commute, and at q = 1 their product is the product of the images under S_m x S_n in S_{m+n}. The statement is non-vacuous (R = Z, q = 1). The page claims no particle statistics beyond this.",
+        "notes": "The author's own reading, not an independent one.",
+        "reviewed_at": "2026-12-28T17:11:22.000Z",
+        "reviewed_sha": "ffbeaaeebe6a988005c9e4f9c731d5ca7af54ac8",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-session",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}

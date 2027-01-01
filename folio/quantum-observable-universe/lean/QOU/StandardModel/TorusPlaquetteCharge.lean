@@ -239,7 +239,7 @@ theorem local'_ratio (x : Even' h) (i j : ι) :
       (r * f (pre U x.1 n * (g i * U (x.1, 0))⁻¹ * (U (x.1 - e L n.succ, n.succ))⁻¹))) := by
     rw [local', Fin.prod_univ_three, Fin.prod_univ_three]; ring
   rw [this]
-  exact prod_le_prod (fun n _ => mul_nonneg (mul_nonneg hr0 (hf _).le) (mul_nonneg hr0 (hf _).le))
+  exact prod_le_prod₀ (fun n _ => mul_nonneg (mul_nonneg hr0 (hf _).le) (mul_nonneg hr0 (hf _).le))
     fun n _ => mul_le_mul (hr _ _) (hr _ _) (mul_nonneg hr0 (hf _).le) (hf _).le
 
 /-! ### The two averages -/
@@ -366,7 +366,7 @@ theorem weight_moveOne [NeZero L] (z : Site L) (a : G) :
   refine (mul_le_mul_of_nonneg_right (pow_le_pow_of_le_one hr0 hr1 hc)
     (weight_pos U hf).le).trans ?_
   rw [h1]
-  refine prod_le_prod (fun p _ => mul_nonneg (by split_ifs <;> [exact hr0; exact zero_le_one])
+  refine prod_le_prod₀ (fun p _ => mul_nonneg (by split_ifs <;> [exact hr0; exact zero_le_one])
     (hf _).le) fun p _ => ?_
   split_ifs with hp
   · exact hr _ _

@@ -1,24 +1,24 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-06-22T04:26:20.809251+00:00",
-  "commitSha": "dd7f0ed7b18f6e278701ebd9da007aa03d7cc38c",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T18:09:24.138877+00:00",
+  "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
   "assertions": [
     {
       "name": "bond_type_reproduces_T_He3_ordering",
-      "computed": "1",
+      "computed": "0",
       "expected": "1",
-      "passed": true,
+      "passed": false,
       "tolerance": 0,
-      "source": "bond-type sum gives B_T=7.515 vs B_³He=7.361; AME 8.48 vs 7.72 — ordering matches (the bond-type discriminator, 0 fit)."
+      "source": "bond-type sum gives B_T=1.795 vs B_³He=1.873; AME 8.48 vs 7.72 — ordering MISMATCH (the bond-type discriminator, 0 fit)."
     }
   ],
-  "allPassed": true,
-  "durationMs": 19,
+  "allPassed": false,
+  "durationMs": 12,
   "computation": "derive-binding-bond-type",
   "scriptFile": "derive_binding_bond_type.py",
-  "scriptHash": "7359da319a6e",
-  "scriptCommitSha": "9e5351788e688a35cda7c6cbc9548a2568db655e",
+  "scriptHash": "b384d9eb179e",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,58 +26,67 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
+  },
+  "invocation": {
+    "argv": [
+      "computations/derive_binding_bond_type.py"
+    ],
+    "reproduce": "python3 -u computations/derive_binding_bond_type.py"
   },
   "description": "DERIVATION (0 fit, level-1): bond-TYPE per-bond binding sum B(K)=n_pp·B_pp+n_pn·B_pn+n_nn·B_nn, B_xy=E_0·Δtr_M of the 2-nucleon (Z,N) sub-braid (pure-Python canonical Markov trace; pn=deuteron). E_0=m_e/(q₀(q₀−1)) calibration. Isolates the bond-type T-vs-³He discriminator; per-block + per-bond-growth need the Rust χ kernel.",
   "parameters": {
-    "E0_MeV": 4.185980827582892
+    "E0_MeV": 4.185981363294476
   },
   "data": {
     "bond_type_binding_MeV": {
-      "pp": 2.3785162259010546,
-      "pn": 2.491365700974405,
-      "nn": 2.5323249170235664
+      "pp": 0.6421150754085667,
+      "pn": 0.6155346535603542,
+      "nn": 0.5635676573955835
     },
     "per_atom": {
       "D": {
         "n_pp": 0,
         "n_pn": 1,
         "n_nn": 0,
-        "B_pred_MeV": 2.491365700974405,
-        "AME_MeV": 2.2245662000000004,
-        "err": 0.11993327102353904
+        "B_pred_MeV": 0.6155346535603542,
+        "AME_MeV": 2.2245662,
+        "err": -0.7233012649565771
       },
       "T": {
         "n_pp": 0,
         "n_pn": 2,
         "n_nn": 1,
-        "B_pred_MeV": 7.515056318972376,
-        "AME_MeV": 8.481796200000002,
-        "err": -0.11397820204965847
+        "B_pred_MeV": 1.7946369645162918,
+        "AME_MeV": 8.4817962,
+        "err": -0.7884130999850844
       },
       "3He": {
         "n_pp": 1,
         "n_pn": 2,
         "n_nn": 0,
-        "B_pred_MeV": 7.361247627849864,
+        "B_pred_MeV": 1.873184382529275,
         "AME_MeV": 7.718,
-        "err": -0.0462234221495382
+        "err": -0.7572966594287024
       },
       "4He": {
         "n_pp": 1,
         "n_pn": 4,
         "n_nn": 1,
-        "B_pred_MeV": 14.87630394682224,
+        "B_pred_MeV": 3.667821347045567,
         "AME_MeV": 28.2956624,
-        "err": -0.4742549675450524
+        "err": -0.8703751375318372
       }
     },
-    "t_he3_ordering_matches": true,
-    "A_growth": 5.971144236674659
+    "t_he3_ordering_matches": false,
+    "A_growth": 5.958756872306509
   }
 }

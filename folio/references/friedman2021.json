@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "friedman2021",
+  "type": "article-journal",
+  "title": "Constraints on Ξ⁻ nuclear interactions from capture events in emulsion",
+  "author": [
+    {
+      "family": "Friedman",
+      "given": "E."
+    },
+    {
+      "family": "Gal",
+      "given": "A."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "volume": "820",
+  "page": "136555",
+  "DOI": "10.1016/j.physletb.2021.136555",
+  "URL": "https://doi.org/10.1016/j.physletb.2021.136555",
+  "arxiv": "2104.00421",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:2104.00421 (title, authors, journal reference, DOI)."
+}

@@ -79,6 +79,7 @@ from codata_constants import (  # noqa: E402  (comparison only)
 from he4_all_pairs_formation_probe import ROUTES_A3, ROUTES_HE4  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 X = F2C.X
 T0_NS = time.monotonic_ns()
@@ -745,10 +746,10 @@ def make_slot_k_engine(q: mp.mpf):
                     if cf is not None:
                         import json
                         tmp_cf = cf.with_suffix(f".tmp.{os.getpid()}")
-                        tmp_cf.write_text(json.dumps({
+                        atomic_write_json(tmp_cf, {
                             "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in chk_tr_w.items()},
                             "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in chk_tr_dw.items()},
-                        }))
+                        }, indent=None, ensure_ascii=True)
                         tmp_cf.replace(cf)
 
                 blk_contribs[(p1, pn2)] = (blk_tr_w, blk_tr_dw)
@@ -756,10 +757,10 @@ def make_slot_k_engine(q: mp.mpf):
                     import json
                     bf = blk_dir / f"b_{p1}_{pn2}.json"
                     tmp_bf = bf.with_suffix(f".tmp.{os.getpid()}")
-                    tmp_bf.write_text(json.dumps({
+                    atomic_write_json(tmp_bf, {
                         "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in blk_tr_w.items()},
                         "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in blk_tr_dw.items()},
-                    }))
+                    }, indent=None, ensure_ascii=True)
                     tmp_bf.replace(bf)
 
         for (p1, pn2), plist in blocks.items():
@@ -776,12 +777,12 @@ def make_slot_k_engine(q: mp.mpf):
         if cache_file is not None:
             import json
             tmp_file = cache_file.with_suffix(f".tmp.{os.getpid()}")
-            tmp_file.write_text(json.dumps({
+            atomic_write_json(tmp_file, {
                 "n": n,
                 "dims": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in dims.items()},
                 "tr_w": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in tr_w.items()},
                 "tr_dw": {str(j): mp.nstr(v, WORK_DPS + 10) for j, v in tr_dw.items()},
-            }))
+            }, indent=None, ensure_ascii=True)
             tmp_file.replace(cache_file)
         return val
 

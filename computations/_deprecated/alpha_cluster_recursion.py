@@ -131,7 +131,7 @@ def alpha_cluster_binding(
         B_4He_MeV = magic_A_binding(2, 2)["B_pred_MeV"]
         anchor = "magic-A (zero-parameter)"
     else:
-        anchor = f"caller-supplied (B(⁴He) = {B_4He_MeV:.6f} MeV)"
+        anchor = f"caller-supplied (B(⁴He) = {mp.nstr(B_4He_MeV, 10)} MeV)"
     n_pairs = comb(n_alpha, 2)
     B_pred = n_alpha * B_4He_MeV + n_pairs * c_alpha_alpha_MeV
     out = {
@@ -170,11 +170,11 @@ def _mpf_default(o):
 
 def main() -> int:
     print("α-CLUSTER RECURSION — `recursive-on-4He` methodology")
-    print(f"  m_e        = {M_E_MEV:.10f} MeV")
-    print(f"  Vol(8G)    = {VOL_BORROMEAN:.6f}  (Borromean rings)")
-    print(f"  Vol(7²_1)  = {VOL_7_2_1:.6f}  (Whitehead link)")
-    print(f"  c_αα       = m_e · Vol(7²_1) ≈ {C_ALPHA_ALPHA_MEV:.6f} MeV")
-    print(f"  B(⁴He)     = 2·m_e·4·8G ≈ {magic_A_binding(2, 2)['B_pred_MeV']:.6f} MeV (magic-A)")
+    print(f"  m_e        = {mp.nstr(M_E_MEV, 14)} MeV")
+    print(f"  Vol(8G)    = {mp.nstr(VOL_BORROMEAN, 10)}  (Borromean rings)")
+    print(f"  Vol(7²_1)  = {mp.nstr(VOL_7_2_1, 10)}  (Whitehead link)")
+    print(f"  c_αα       = m_e · Vol(7²_1) ≈ {mp.nstr(C_ALPHA_ALPHA_MEV, 10)} MeV")
+    print(f"  B(⁴He)     = 2·m_e·4·8G ≈ {mp.nstr(magic_A_binding(2, 2)['B_pred_MeV'], 10)} MeV (magic-A)")
     print()
     print(f"  {'atom':>6} {'A':>3} {'n_α':>3} {'pairs':>5}  "
           f"{'B_pred (MeV)':>14}  {'B_AME (MeV)':>13}  "
@@ -189,10 +189,10 @@ def main() -> int:
         rows.append(r)
         sym = syms.get((Z, N), f"(Z={Z},N={N})")
         print(f"  {sym:>6} {r['A']:>3} {r['n_alpha']:>3} {r['n_pairs']:>5}  "
-              f"{r['B_pred_MeV']:>14.4f}  "
-              f"{r['B_AME_MeV']:>13.4f}  "
-              f"{r['err_MeV']:>+10.4f}  "
-              f"{r['err_pct']:>+6.2f}%")
+              f"{mp.nstr(r['B_pred_MeV'], 8):>14}  "
+              f"{mp.nstr(r['B_AME_MeV'], 8):>13}  "
+              f"{mp.nstr(r['err_MeV'], 8):>10}  "
+              f"{mp.nstr(r['err_pct'], 6):>6}%")
     print()
     print("Canonical-chain context:")
     print("  Recursion is the family-3 specialization of `B = m_e · ρ · tr_M(T_w)`")
@@ -204,7 +204,10 @@ def main() -> int:
     print("  Same residuals as the watched-branch's pipeline computes,")
     print("  confirming this is the recursive-on-4He formula in callable form.")
     print()
-    out_path = Path(__file__).parent / "alpha-cluster-recursion.witness.json"
+    # The witness lives in computations/alpha/ (where witness_dependency_drift
+    # and the schema tests look for it), not beside this deprecated script.
+    # Writing here left the live copy unstamped (bean qou-7aum).
+    out_path = Path(__file__).resolve().parent.parent / "alpha" / "alpha-cluster-recursion.witness.json"
     # Provenance stamp (bean qou-f1rs): the witness dict was built
     # INLINE at the write below, so there was nothing to stamp. It
     # is bound to a name here so this producer records which script

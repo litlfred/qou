@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "milnor1962-duality-torsion",
+  "type": "article-journal",
+  "title": "A duality theorem for Reidemeister torsion",
+  "author": [
+    {
+      "family": "Milnor",
+      "given": "John"
+    }
+  ],
+  "container-title": "Annals of Mathematics",
+  "issued": {
+    "date-parts": [
+      [
+        1962,
+        7,
+        1
+      ]
+    ]
+  },
+  "volume": "76",
+  "page": "137-147",
+  "issue": "1",
+  "DOI": "10.2307/1970268",
+  "URL": "https://doi.org/10.2307/1970268",
+  "note": "verified 2026-12-27 on the Scilit record (title, author, volume, issue, first page 137, 1 Jul 1962, DOI) and the MaRDI record. The last page 147 is from the Lean site."
+}

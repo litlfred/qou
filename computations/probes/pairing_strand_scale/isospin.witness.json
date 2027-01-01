@@ -1,4 +1,5 @@
 {
+ "scriptFile": "isospin_probe.py",
  "trials": {
   "I0": {
    "bins": {

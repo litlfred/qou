@@ -2,7 +2,7 @@
 """Binding α_shift candidate cross-check — light nuclei A ∈ {2, 3, 4}.
 
 Numerical cross-check of the Lean instance
-[`lightNucleiForceCarrierKnot`](../../folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean#L251)
+[`lightNucleiForceCarrierKnot`](../../folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.lean#L251)
 against experimental binding energies. The §3b-cond instance is
 sorry-free at the structural level; this script reports whether the
 candidate `(p_A, k_A)` identifications, combined with the deuteron-
@@ -22,7 +22,7 @@ where:
 Reference:
   - [audit] docs/audits/2026-05-31-binding-alpha-shift-a4-status.md
   - [audit] docs/audits/2026-05-28-binding-endomorphism-analogy.md
-  - Lean: folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean
+  - Lean: folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.lean
 
 Honest framing: the current candidate identifications were noted in
 the file as "agent-survey hypothesis (2026-05-30) suggests p ∈ {2, 3}
@@ -52,6 +52,7 @@ from _precision import set_compute_dps  # noqa: E402
 # (= 0.51099895069). Kept as exact decimal string at module scope and parsed
 # into mpmath inside high-precision functions after set_compute_dps().
 from codata_2022_source import M_E_MEV as _M_E_MEV  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 M_E_MEV_STR = str(_M_E_MEV)
 
 # Experimental binding energies, AME 2020 / NIST (MeV), exact decimal strings
@@ -125,7 +126,7 @@ class Candidate:
 
 
 # Mirrors `lightNucleusP` / `lightNucleusK` in
-# folio/quantum-observable-universe/mass-habiro-plancherel/binding-alpha-shift-extension.lean
+# folio/meqou-standard-model/mass-habiro-plancherel/binding-alpha-shift-extension.lean
 LIGHT_NUCLEI: list[Candidate] = [
     Candidate(A=2, nucleus="D",   p=2, k=3),
     Candidate(A=3, nucleus="T",   p=2, k=5),
@@ -214,7 +215,7 @@ def build_witness() -> dict:
             },
         },
         "lean_reference": (
-            "folio/quantum-observable-universe/mass-theory/"
+            "folio/meqou-standard-model/mass-theory/"
             "binding-alpha-shift-extension.lean::lightNucleiForceCarrierKnot"
         ),
         "predictions": rows,
@@ -295,7 +296,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    out_path.write_text(json.dumps(witness, indent=2, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
     print(f"witness emitted: {out_path}")
 
     if args.print:

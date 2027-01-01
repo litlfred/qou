@@ -22,9 +22,10 @@ theorem integral_psi {k ε : ℝ} (hk : 0 < k) (hε0 : 0 ≤ ε) (hε1 : ε < 1)
       intro t
       have e : HasDerivAt (fun t => exp (-4 * t)) (exp (-4 * t) * (-4)) t := by
         have := ((hasDerivAt_id t).const_mul (-4)).exp; simpa using this
-      have := ((e.const_mul 2).const_sub 2).add (((hasDerivAt_id t).const_mul 8).mul e)
+      have := ((e.const_mul 2).const_sub 2).fun_add (((hasDerivAt_id t).const_mul 8).fun_mul e)
       convert this using 1
-      simp; ring
+      · funext x; simp only [Gs, id]
+      · simp; ring
   have hT0 : T 0 = 0 := by simp [T]
   have hG0 : Gs 0 = 0 := by simp [Gs]
   have hderiv : ∀ y ∈ Set.uIcc 0 ε, HasDerivAt (fun y => Gs (k * T y) / k) (psi k y) y := by
@@ -33,9 +34,9 @@ theorem integral_psi {k ε : ℝ} (hk : 0 < k) (hε0 : 0 ≤ ε) (hε1 : ε < 1)
     have h1 : -1 < y := by linarith [hy.1]
     have h2 : y < 1 := by linarith [hy.2]
     have := (((hasDerivAt_Gs (k * T y)).comp y ((hasDerivAt_T h1 h2).const_mul k))).div_const k
-    convert this using 1
+    convert this using 1 <;> try (funext; simp only [id, Pi.mul_apply, Pi.add_apply, Pi.sub_apply, Pi.pow_apply, Pi.div_apply, Function.comp_apply]; done)
     have : 1 - y ^ 2 ≠ 0 := by nlinarith
-    simp only [psi]; field_simp
+    (try simp only [psi]); field_simp
   have hcont : ContinuousOn (psi k) (Set.uIcc 0 ε) := by
     intro y hy
     rw [Set.uIcc_of_le hε0] at hy

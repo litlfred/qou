@@ -23,5 +23,17 @@
     }
   ],
   "URL": "https://arxiv.org/abs/math/0302267",
-  "note": "Registered 2026-08-08. PDF library/arxiv-math-0302267v2/0302267v2.pdf. arXiv:math/0302267. Mixed Tate motives over the S-integers of a number field and the (unipotent) motivic fundamental group of a unirational variety. Foundational for the motivic-groupoid side cited in cl3-zeta5-geometric-realization.md Candidate 3."
+  "note": "Registered 2026-08-08. PDF library/arxiv-math-0302267v2/0302267v2.pdf. arXiv:math/0302267. Mixed Tate motives over the S-integers of a number field and the (unipotent) motivic fundamental group of a unirational variety. Foundational for the motivic-groupoid side cited in cl3-zeta5-geometric-realization.md Candidate 3.",
+  "container-title": "Annales Scientifiques de l'École Normale Supérieure",
+  "volume": "38",
+  "issue": "1",
+  "page": "1-56",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.ansens.2004.11.001"
 }

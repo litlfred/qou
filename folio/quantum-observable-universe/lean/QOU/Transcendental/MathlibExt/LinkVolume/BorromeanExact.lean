@@ -49,6 +49,8 @@ theorem borromean_linkVol : linkVol borromean =
   have hlog : ∀ c y, 0 < 2 * Bf (κ c • liftB (f c)) (hypVec y) := fun c y =>
     mul_pos two_pos (Bf_pos ((causal_liftB _).smul (hκ c).le)
       (smul_ne_zero (hκ c).ne' (liftB_ne_zero _)) (causal_hyp y) (by rw [Q_hyp]; exact one_pos))
+  letI : MulAction (LinkGroup 2 borWord) (mer borromean.N borromean.w).Pts :=
+    inferInstanceAs (MulAction (LinkGroup borromean.N borromean.w) (mer borromean.N borromean.w).Pts)
   have hC : CuspSystem (toSL.comp ρ) f κ :=
     { act := fun _ _ => rfl
       pos := hκ
@@ -64,7 +66,8 @@ theorem borromean_linkVol : linkVol borromean =
       c - volChain ℝ 2 borWord ∈ OrbitChains.bd ℝ (LinkGroup 2 borWord) (mer 2 borWord).Pts 4}) := by
     rw [linkVol, iInf, Set.image_eq_range]; rfl
   refine e.trans ((key.csInf_eq ⟨_, volChain ℝ 2 borWord, by
-    rw [Set.mem_setOf_eq, sub_self]; exact Submodule.zero_mem _, rfl⟩).trans ?_)
+    change _ - _ ∈ OrbitChains.bd ℝ _ _ 4
+    exact (sub_self (volChain ℝ 2 borWord)).symm ▸ Submodule.zero_mem _, rfl⟩).trans ?_)
   have hv' : Finsupp.linearCombination ℝ (fun s : Fin 4 → (mer 2 borWord).Pts => iVol (f ∘ s))
       (volChain ℝ 2 borWord) = 8 * ClausenFunctionMathlibFiller.Catalan_constant := hv
   exact congrArg (· / _) ((congrArg abs hv').trans

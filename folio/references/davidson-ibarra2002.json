@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "davidson-ibarra2002",
+  "type": "article-journal",
+  "title": "A lower bound on the right-handed neutrino mass from leptogenesis",
+  "author": [
+    {
+      "family": "Davidson",
+      "given": "Sacha"
+    },
+    {
+      "family": "Ibarra",
+      "given": "Alejandro"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "volume": "535",
+  "page": "25-32",
+  "DOI": "10.1016/S0370-2693(02)01735-5",
+  "URL": "https://doi.org/10.1016/S0370-2693(02)01735-5",
+  "arxiv": "hep-ph/0202239",
+  "note": "verified 2026-12-27 on the arXiv API record for arXiv:hep-ph/0202239 (title, authors, journal reference, DOI)."
+}

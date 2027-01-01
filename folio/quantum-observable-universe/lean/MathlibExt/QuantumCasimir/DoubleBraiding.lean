@@ -19,7 +19,7 @@ sum is the one that defines `Ω`; the powers of `q` agree by `coeff_eq`. This is
 by all `Δ^op(E_i)`, so Theorem A applies to it with the factors exchanged. ∎
 
 -- Ref: [kassel1995] Kassel, "Quantum Groups", §XIV.6, §XVII.3
--- Ref: [lusztig1993introduction] Lusztig, "Introduction to Quantum Groups", §6.1, §32.1
+-- Ref: [lusztig1993] Lusztig, "Introduction to Quantum Groups", §6.1, §32.1
 -/
 
 open TensorProduct

@@ -45,10 +45,9 @@ from `QOU.CategoricalDiracOperator` and `QOU.CategoricalLagrangian` (`QOU.Core.Q
      recovery identity, the Legendre energy `E(v) = p v - L(v) = m_in c_q³ / √(c_q² - v²) = m_in c_q² / √(1 - v² / c_q²)`,
      the rest-frame theorem `E(0) = m_in c_q² = m_in / (q - 1)²`, and the exact mass-shell relation
      `E(v)² - p(v)² c_q² = (m_in c_q²)²`.
-   - `BraidBoostInertialEquivalence` & `braidRestEnergy_eq_holonomyMass_div_sq_of_boost_equiv`:
-     isolates the identification of boosted kinematic inertia `m_in(β)` with static Frobenius–Hopf
-     holonomy mass `𝔪(β)` (`def:mass-identity`) as an honest zero-instance `§3b-cond` hypothesis class,
-     yielding `braidRestEnergy β = 𝔪(β) / (q - 1)²`.
+   - `braidInertialMass` & `braidRestEnergy_eq_holonomyMass_div_sq`: the inertial mass of a braid
+     class is defined as its Frobenius–Hopf holonomy mass `𝔪(β)` (`def:mass-identity`), so
+     `braidRestEnergy β = 𝔪(β) / (q - 1)²`.
 
 4. **Kantorovich / Fenchel LP-Dual Shadow-Price Theorem & Three-Unit-Chart Bridge:**
    - `kantorovich_lp_weak_duality`, `kantorovich_lp_eq_of_complementary_slackness`, &
@@ -366,15 +365,14 @@ theorem lightcone_cone_interior_pos {q v : ℝ} (hq : 1 < q) (hv : |v| < lightco
     exact sq_lt_sq' (by linarith [abs_nonneg v]) hv
   linarith
 
-/-- **Primary Conditional Hypothesis Class (`§3b-cond`, Rule 13a — ZERO global instances):**
-Axiomatises the dynamical boost-invariance identification equating a braid class `β`'s boosted
-worldline kinematic inertia `inertialMass β` (`m_in(β)`) with its static Frobenius–Hopf holonomy
-mass `holonomyMass β` (`𝔪(β)` from `def:mass-identity`). -/
--- @conjecture: primary
-class BraidBoostInertialEquivalence (BraidClass : Type*)
-    (inertialMass holonomyMass : BraidClass → ℝ) : Prop where
-  /-- Boosted worldline kinematic inertia coincides with static Frobenius–Hopf holonomy mass. -/
-  inertial_eq_holonomy : ∀ β : BraidClass, inertialMass β = holonomyMass β
+/-- **Inertial mass of a braid class (definition, `def:braid-inertial-mass`).**
+The inertial mass of a braid class is *defined* to be its Frobenius–Hopf holonomy mass
+`holonomyMass β` (`𝔪(β)`, `def:mass-identity`), as energy is defined as `𝔪 c_q²`. No action of
+boosts on braid classes is constructed, so this is a definition and not a derived identity
+(owner card 2026-12-27, bean `qou-2k68`). -/
+def braidInertialMass {BraidClass : Type*} {R : Type*} (holonomyMass : BraidClass → R) :
+    BraidClass → R :=
+  holonomyMass
 
 end WorldlineLegendreMassEnergy
 

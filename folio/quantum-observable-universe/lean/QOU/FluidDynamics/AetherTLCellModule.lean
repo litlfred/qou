@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.TemperleyLiebAlgebra
 import Mathlib.LinearAlgebra.Trace
 import Mathlib.LinearAlgebra.StdBasis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The link-state representation of `TLFin` and its cell characters
 

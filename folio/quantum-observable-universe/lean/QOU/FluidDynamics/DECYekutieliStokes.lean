@@ -120,4 +120,18 @@ theorem faceHolonomy_eq_vort {V F : Type*} [Fintype V] [Fintype E] [Fintype F]
   rw [faceHolonomy_abelian]
   simp [QOU.FluidDynamics.DEC.Complex2.vort, Matrix.mulVec, dotProduct, hd1]
 
+/-- **The vorticity is an abelian face holonomy.**
+1. For the additive group of `R` the holonomy of a face is the vorticity `d₁ v` on it, when `d₁` is
+   the signed incidence of the boundary words.
+2. For an abelian group the holonomy depends only on the multiset of the letters. -/
+theorem vorticity_as_face_holonomy {V F : Type*} [Fintype V] [Fintype E] [Fintype F] :
+    (∀ (C : QOU.FluidDynamics.DEC.Complex2 R V E F) (bd : F → List (E × Bool)),
+      (∀ f e, C.d1 f e = incid (bd f) e) → ∀ (v : E → R) (f : F),
+        faceHolonomy (fun e => Multiplicative.ofAdd (v e)) (bd f)
+          = Multiplicative.ofAdd (C.vort v f)) ∧
+    ∀ {G : Type*} [CommGroup G] (U : E → G) (w w' : List (E × Bool)),
+      (w : Multiset (E × Bool)) = w' → faceHolonomy U w = faceHolonomy U w' :=
+  ⟨fun C bd hd1 v f => faceHolonomy_eq_vort C bd hd1 v f,
+    fun U _ _ h => faceHolonomy_perm_abelian U (Multiset.coe_eq_coe.mp h)⟩
+
 end QOU.FluidDynamics.DECYekutieli

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morpurgo1989",
+  "type": "article-journal",
+  "title": "Field theory and the nonrelativistic quark model: A parametrization of the baryon magnetic moments and masses",
+  "author": [
+    {
+      "family": "Morpurgo",
+      "given": "G."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "volume": "40",
+  "issue": "9",
+  "page": "2997-3011",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevd.40.2997",
+  "note": "Checked against Crossref (doi:10.1103/physrevd.40.2997) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

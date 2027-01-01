@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sugahara-toki1994",
+  "title": "Relativistic mean-field theory for unstable nuclei with non-linear σ and ω terms",
+  "author": [
+    {
+      "family": "Sugahara",
+      "given": "Y."
+    },
+    {
+      "family": "Toki",
+      "given": "H."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "volume": "579",
+  "issue": "3-4",
+  "page": "557-572",
+  "DOI": "10.1016/0375-9474(94)90923-7",
+  "type": "article-journal",
+  "URL": "https://doi.org/10.1016/0375-9474(94)90923-7",
+  "container-title": "Nuclear Physics A",
+  "note": "verified 2026-12-27 on the Scilit record (title, authors, volume, issue, pages, 1 Oct 1994, DOI)."
+}

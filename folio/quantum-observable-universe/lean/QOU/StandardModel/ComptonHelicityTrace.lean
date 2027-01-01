@@ -314,13 +314,17 @@ def T4 (τ : A → K) (i x c sn w : K) : K :=
 theorem sl_eq (p0 p1 p2 p3 : K) : sl C p0 p1 p2 p3 = E (K := K) C (0) (p0) (-p1) (0) (-p2) (0) (0) (0) (-p3) (0) (0) (0) (0) (0) (0) (0) := by
   simp only [sl, g0_eq (K := K) C, g1_eq (K := K) C, g2_eq (K := K) C, g3_eq (K := K) C, E_smul, E_sub]; apply E_congr <;> ring
 
-theorem gam_eq_0 : gam C 0 = E (K := K) C (0) (1) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) := g0_eq (K := K) C
+theorem gam_eq_0 : gam C 0 = E (K := K) C (0) (1) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) :=
+  (show gam C 0 = C.g0 from rfl).trans (g0_eq (K := K) C)
 
-theorem gam_eq_1 : gam C 1 = E (K := K) C (0) (0) (1) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) := g1_eq (K := K) C
+theorem gam_eq_1 : gam C 1 = E (K := K) C (0) (0) (1) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) :=
+  (show gam C 1 = C.g1 from rfl).trans (g1_eq (K := K) C)
 
-theorem gam_eq_2 : gam C 2 = E (K := K) C (0) (0) (0) (0) (1) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) := g2_eq (K := K) C
+theorem gam_eq_2 : gam C 2 = E (K := K) C (0) (0) (0) (0) (1) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) :=
+  (show gam C 2 = C.g2 from rfl).trans (g2_eq (K := K) C)
 
-theorem gam_eq_3 : gam C 3 = E (K := K) C (0) (0) (0) (0) (0) (0) (0) (0) (1) (0) (0) (0) (0) (0) (0) (0) := g3_eq (K := K) C
+theorem gam_eq_3 : gam C 3 = E (K := K) C (0) (0) (0) (0) (0) (0) (0) (0) (1) (0) (0) (0) (0) (0) (0) (0) :=
+  (show gam C 3 = C.g3 from rfl).trans (g3_eq (K := K) C)
 
 theorem η_eq_0 : (η 0 : K) = 1 := rfl
 theorem η_eq_1 : (η 1 : K) = -1 := rfl
@@ -331,31 +335,36 @@ set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem γ5_eq (i : K) : γ5 C i = E (K := K) C (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (0) (i) := by
   simp only [γ5, g0_eq (K := K) C, g1_eq (K := K) C, g2_eq (K := K) C, g3_eq (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem Ss_eq (i x c sn w : K) : Ss C i x c sn w = E (K := K) C (1) (x + 1) (0) (0) (0) (0) (0) (0) (-x) (0) (0) (0) (0) (0) (0) (0) := by
   rw [Ss, sl_eq, one_eq (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem Su_eq (i x c sn w : K) : Su C i x c sn w = E (K := K) C (1) (1 - w) (sn*w) (0) (0) (0) (0) (0) (c*w) (0) (0) (0) (0) (0) (0) (0) := by
   rw [Su, sl_eq, one_eq (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem P_eq (i x c sn w : K) : P C i x c sn w = E (K := K) C (1) (-w + x + 1) (sn*w) (0) (0) (0) (0) (0) (c*w - x) (0) (0) (0) (0) (0) (0) (0) := by
   rw [P, sl_eq, one_eq (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem rho_eq (i : K) : rho C i = E (K := K) C (0) (0) (0) (0) (0) (0) (i) (i) (0) (0) (0) (0) (0) (0) (0) (0) := by
   rw [rho, sl_eq, sl_eq, γ5_eq, one_eq (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
@@ -373,181 +382,211 @@ set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem E1_eq (i x : K) : E1 C i x = E (K := K) C (0) (0) (0) (-2*x) (0) (-2*i*x) (0) (0) (0) (0) (-2*x) (0) (-2*i*x) (0) (0) (0) := by
   rw [E1, cm, E0_eq, sl_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem E1c_eq (i x : K) : E1c C i x = E (K := K) C (0) (0) (0) (-2*x) (0) (2*i*x) (0) (0) (0) (0) (-2*x) (0) (2*i*x) (0) (0) (0) := by
   rw [E1c, cm, E0c_eq, sl_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem Cv_eq_0 (i x c sn w : K) : Cv C i x c sn w 0 = E (K := K) C (0) (0) (0) (2*sn*w) (0) (0) (0) (0) (0) (2*c*w) (0) (0) (0) (0) (0) (0) := by
   rw [Cv, cm, gam_eq_0 (K := K) C, sl_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A0_eq_0 (i x c sn w : K) : A0 C i x c sn w 0 = E (K := K) C (0) (-2*sn*w*x) (-4*w*x - 2*w + 2*x) (-2*w - 2*x) (-4*i*w*x - 2*i*w + 2*i*x) (-2*i*w - 2*i*x) (0) (-2*i*sn*w*x) (0) (0) (0) (2*c*w*x - 2*w*x) (0) (2*c*i*w*x - 2*i*w*x) (0) (0) := by
   rw [A0, Ss_eq, Su_eq, E0_eq, gam_eq_0 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A1_eq_0 (i x c sn w : K) : A1 C i x c sn w 0 = E (K := K) C (-4*sn*w^2 + 4*sn*w*x^2 - 4*sn*w*x) (4*sn*w^2 + 4*sn*w*x) (4*w*x + 4*x^2) (-4*c^2*w^2*x - 4*c*w^2*x - 4*c*w*x^2 - 4*sn^2*w^2*x + 4*w*x^2 + 4*w*x - 4*x^2) (4*i*w*x + 4*i*x^2) (-4*c^2*i*w^2*x - 4*c*i*w^2*x - 4*c*i*w*x^2 - 4*i*sn^2*w^2*x + 4*i*w*x^2 + 4*i*w*x - 4*i*x^2) (8*i*sn*w^2*x + 4*i*sn*w^2 + 4*i*sn*w*x^2 - 4*i*sn*w*x) (-4*i*sn*w^2 + 4*i*sn*w*x) (0) (4*sn*w^2*x + 4*sn*w*x^2) (-8*c*w^2*x - 4*c*w^2 - 4*c*w*x^2 + 4*c*w*x + 4*w*x^2 + 4*w*x - 4*x^2) (4*c*w^2 - 4*c*w*x + 4*w*x - 4*x^2) (-8*c*i*w^2*x - 4*c*i*w^2 - 4*c*i*w*x^2 + 4*c*i*w*x + 4*i*w*x^2 + 4*i*w*x - 4*i*x^2) (4*c*i*w^2 - 4*c*i*w*x + 4*i*w*x - 4*i*x^2) (0) (-4*i*sn*w^2*x + 4*i*sn*w*x^2) := by
   rw [A1, Cv_eq_0, Ss_eq, Su_eq, E0_eq, E1_eq, gam_eq_0 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B0_eq_0 (i x c sn w : K) : B0 C i x c sn w 0 = E (K := K) C (0) (-2*sn*w*x) (-4*w*x - 2*w + 2*x) (2*w + 2*x) (4*i*w*x + 2*i*w - 2*i*x) (-2*i*w - 2*i*x) (0) (-2*i*sn*w*x) (0) (0) (0) (-2*c*w*x + 2*w*x) (0) (2*c*i*w*x - 2*i*w*x) (0) (0) := by
   rw [B0, Ss_eq, Su_eq, E0c_eq, gam_eq_0 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B1_eq_0 (i x c sn w : K) : B1 C i x c sn w 0 = E (K := K) C (4*sn*w^2 - 4*sn*w*x^2 + 4*sn*w*x) (-4*sn*w^2 - 4*sn*w*x) (-4*w*x - 4*x^2) (-4*c^2*w^2*x - 4*c*w^2*x - 4*c*w*x^2 - 4*sn^2*w^2*x + 4*w*x^2 + 4*w*x - 4*x^2) (4*i*w*x + 4*i*x^2) (4*c^2*i*w^2*x + 4*c*i*w^2*x + 4*c*i*w*x^2 + 4*i*sn^2*w^2*x - 4*i*w*x^2 - 4*i*w*x + 4*i*x^2) (-8*i*sn*w^2*x - 4*i*sn*w^2 - 4*i*sn*w*x^2 + 4*i*sn*w*x) (4*i*sn*w^2 - 4*i*sn*w*x) (0) (4*sn*w^2*x + 4*sn*w*x^2) (-8*c*w^2*x - 4*c*w^2 - 4*c*w*x^2 + 4*c*w*x + 4*w*x^2 + 4*w*x - 4*x^2) (4*c*w^2 - 4*c*w*x + 4*w*x - 4*x^2) (8*c*i*w^2*x + 4*c*i*w^2 + 4*c*i*w*x^2 - 4*c*i*w*x - 4*i*w*x^2 - 4*i*w*x + 4*i*x^2) (-4*c*i*w^2 + 4*c*i*w*x - 4*i*w*x + 4*i*x^2) (0) (-4*i*sn*w^2*x + 4*i*sn*w*x^2) := by
   rw [B1, Cv_eq_0, Ss_eq, Su_eq, E0c_eq, E1c_eq, gam_eq_0 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X0_eq_0 (i x c sn w : K) : P C i x c sn w * A0 C i x c sn w 0 * rho C i = E (K := K) C (2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (2*c^2*i^2*w^2*x - 2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*sn^2*w^2*x - 4*i^2*w^2*x + 6*i^2*w*x^2 + 4*i^2*w*x - 4*i^2*x^2) (-2*c^2*i^2*w^2*x + 2*c*i^2*w^2*x + 2*c*i^2*w*x^2 - 2*i^2*sn^2*w^2*x + 4*i^2*w^2*x - 6*i^2*w*x^2 - 4*i^2*w*x + 4*i^2*x^2) (-2*c^2*i*w^2*x + 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x + 4*i*w^2*x - 6*i*w*x^2 - 4*i*w*x + 4*i*x^2) (2*c^2*i*w^2*x - 2*c*i*w^2*x - 2*c*i*w*x^2 - 2*i*sn^2*w^2*x - 4*i*w^2*x + 6*i*w*x^2 + 4*i*w*x - 4*i*x^2) (6*i*sn*w^2*x - 2*i*sn*w*x^2 - 8*i*sn*w*x) (6*i*sn*w^2*x - 2*i*sn*w*x^2 - 8*i*sn*w*x) (2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (-2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (2*c*i^2*w^2*x + 2*c*i^2*w*x^2 + 2*i^2*w^2*x - 6*i^2*w*x^2 - 4*i^2*w*x + 4*i^2*x^2) (2*c*i^2*w^2*x + 2*c*i^2*w*x^2 + 2*i^2*w^2*x - 6*i^2*w*x^2 - 4*i^2*w*x + 4*i^2*x^2) (-2*c*i*w^2*x - 2*c*i*w*x^2 - 2*i*w^2*x + 6*i*w*x^2 + 4*i*w*x - 4*i*x^2) (-2*c*i*w^2*x - 2*c*i*w*x^2 - 2*i*w^2*x + 6*i*w*x^2 + 4*i*w*x - 4*i*x^2) (-4*c*i*sn*w^2*x + 2*i*sn*w^2*x + 2*i*sn*w*x^2) (4*c*i*sn*w^2*x - 2*i*sn*w^2*x - 2*i*sn*w*x^2) := by
   rw [P_eq, A0_eq_0, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X1_eq_0 (i x c sn w : K) : P C i x c sn w * A1 C i x c sn w 0 * rho C i = E (K := K) C (-4*c^2*i^2*sn*w^3*x - 8*c*i^2*sn*w^2*x^2 - 4*i^2*sn^3*w^3*x + 8*i^2*sn*w^3*x - 4*i^2*sn*w^2*x^2 - 16*i^2*sn*w^2*x - 16*i^2*sn*w*x^2) (-4*c^2*i^2*sn*w^3*x - 8*c*i^2*sn*w^2*x^2 - 4*i^2*sn^3*w^3*x + 8*i^2*sn*w^3*x - 4*i^2*sn*w^2*x^2 - 16*i^2*sn*w^2*x - 16*i^2*sn*w*x^2) (-4*c^2*i^2*w^3*x - 8*c^2*i^2*w^2*x^2 + 4*c*i^2*w^3*x + 12*c*i^2*w^2*x^2 + 8*c*i^2*w^2*x - 8*c*i^2*w*x^2 - 4*i^2*sn^2*w^3*x - 8*i^2*sn^2*w^2*x^2 - 4*i^2*w^2*x^2) (4*c^2*i^2*w^3*x + 8*c^2*i^2*w^2*x^2 - 4*c*i^2*w^3*x - 12*c*i^2*w^2*x^2 - 8*c*i^2*w^2*x + 8*c*i^2*w*x^2 + 4*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 + 4*i^2*w^2*x^2) (4*c^2*i*w^3*x + 8*c^2*i*w^2*x^2 - 4*c*i*w^3*x - 12*c*i*w^2*x^2 - 8*c*i*w^2*x + 8*c*i*w*x^2 - 4*i*sn^2*w^3*x + 4*i*w^2*x^2) (-4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 + 4*c*i*w^3*x + 12*c*i*w^2*x^2 + 8*c*i*w^2*x - 8*c*i*w*x^2 + 4*i*sn^2*w^3*x - 4*i*w^2*x^2) (-4*c^2*i*sn*w^3*x - 4*i*sn^3*w^3*x - 4*i*sn*w^2*x^2) (-4*c^2*i*sn*w^3*x - 4*i*sn^3*w^3*x - 4*i*sn*w^2*x^2) (-4*i^2*sn*w^3*x + 12*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x + 8*i^2*sn*w*x^2) (4*i^2*sn*w^3*x - 12*i^2*sn*w^2*x^2 + 8*i^2*sn*w^2*x - 8*i^2*sn*w*x^2) (-4*c^3*i^2*w^3*x - 4*c^2*i^2*w^3*x - 4*c*i^2*sn^2*w^3*x + 8*c*i^2*w^3*x + 4*c*i^2*w^2*x^2 - 16*c*i^2*w^2*x - 16*c*i^2*w*x^2 - 4*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 - 4*i^2*w^2*x^2 - 8*i^2*w^2*x + 24*i^2*w*x^2 + 16*i^2*w*x - 16*i^2*x^2) (-4*c^3*i^2*w^3*x - 4*c^2*i^2*w^3*x - 4*c*i^2*sn^2*w^3*x + 8*c*i^2*w^3*x + 4*c*i^2*w^2*x^2 - 16*c*i^2*w^2*x - 16*c*i^2*w*x^2 - 4*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 - 4*i^2*w^2*x^2 - 8*i^2*w^2*x + 24*i^2*w*x^2 + 16*i^2*w*x - 16*i^2*x^2) (4*c^3*i*w^3*x + 4*c^2*i*w^3*x + 4*c*i*sn^2*w^3*x - 8*c*i*w^3*x - 4*c*i*w^2*x^2 + 16*c*i*w^2*x + 16*c*i*w*x^2 + 4*i*sn^2*w^3*x + 4*i*w^2*x^2 + 8*i*w^2*x - 24*i*w*x^2 - 16*i*w*x + 16*i*x^2) (4*c^3*i*w^3*x + 4*c^2*i*w^3*x + 4*c*i*sn^2*w^3*x - 8*c*i*w^3*x - 4*c*i*w^2*x^2 + 16*c*i*w^2*x + 16*c*i*w*x^2 + 4*i*sn^2*w^3*x + 4*i*w^2*x^2 + 8*i*w^2*x - 24*i*w*x^2 - 16*i*w*x + 16*i*x^2) (8*c*i*sn*w^3*x + 8*c*i*sn*w^2*x^2 - 4*i*sn*w^3*x - 4*i*sn*w^2*x^2 - 8*i*sn*w^2*x + 8*i*sn*w*x^2) (-8*c*i*sn*w^3*x - 8*c*i*sn*w^2*x^2 + 4*i*sn*w^3*x + 4*i*sn*w^2*x^2 + 8*i*sn*w^2*x - 8*i*sn*w*x^2) := by
   rw [P_eq, A1_eq_0, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem Cv_eq_1 (i x c sn w : K) : Cv C i x c sn w 1 = E (K := K) C (0) (0) (0) (2*w) (0) (0) (0) (0) (0) (0) (2*c*w) (0) (0) (0) (0) (0) := by
   rw [Cv, cm, gam_eq_1 (K := K) C, sl_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A0_eq_1 (i x c sn w : K) : A0 C i x c sn w 1 = E (K := K) C (2*w - 2*x) (-4*w*x - 2*w + 2*x) (-2*sn*w*x) (0) (-2*i*sn*w*x) (0) (-2*i*w - 2*i*x) (2*i*w + 2*i*x) (2*c*w*x + 2*w*x) (0) (0) (0) (0) (0) (2*c*i*w*x - 2*i*w*x) (0) := by
   rw [A0, Ss_eq, Su_eq, E0_eq, gam_eq_1 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A1_eq_1 (i x c sn w : K) : A1 C i x c sn w 1 = E (K := K) C (-4*c^2*w^2*x + 4*c*w^2*x - 4*c*w*x^2 - 4*w^2 + 4*w*x^2 - 8*w*x - 4*x^2) (4*w^2 + 8*w*x + 4*x^2) (0) (-4*sn*w^2*x + 4*sn*w*x^2) (0) (-4*i*sn*w^2*x + 4*i*sn*w*x^2) (-4*c^2*i*w^2*x - 4*c*i*w^2*x - 4*c*i*w*x^2 + 8*i*w^2*x + 4*i*w^2 + 4*i*w*x^2 - 4*i*x^2) (-4*i*w^2 + 4*i*x^2) (-4*c*w^2 - 4*c*w*x - 4*w*x - 4*x^2) (-4*c*w^2*x - 4*c*w^2 - 4*c*w*x^2 + 4*c*w*x + 4*w^2*x + 4*w*x^2 + 4*w*x - 4*x^2) (-4*c*sn*w^2*x + 4*sn*w*x^2) (0) (-4*c*i*sn*w^2*x + 4*i*sn*w*x^2) (0) (4*c*i*w^2 - 4*c*i*w*x + 4*i*w*x - 4*i*x^2) (4*c*i*w^2*x + 4*c*i*w^2 - 4*c*i*w*x^2 + 4*c*i*w*x - 4*i*w^2*x + 4*i*w*x^2 - 4*i*w*x - 4*i*x^2) := by
   rw [A1, Cv_eq_1, Ss_eq, Su_eq, E0_eq, E1_eq, gam_eq_1 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B0_eq_1 (i x c sn w : K) : B0 C i x c sn w 1 = E (K := K) C (2*w - 2*x) (-4*w*x - 2*w + 2*x) (-2*sn*w*x) (0) (2*i*sn*w*x) (0) (-2*i*w - 2*i*x) (2*i*w + 2*i*x) (2*c*w*x + 2*w*x) (0) (0) (0) (0) (0) (2*c*i*w*x - 2*i*w*x) (0) := by
   rw [B0, Ss_eq, Su_eq, E0c_eq, gam_eq_1 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B1_eq_1 (i x c sn w : K) : B1 C i x c sn w 1 = E (K := K) C (4*c^2*w^2*x - 4*c*w^2*x + 4*c*w*x^2 + 4*w^2 - 4*w*x^2 + 8*w*x + 4*x^2) (-4*w^2 - 8*w*x - 4*x^2) (0) (-4*sn*w^2*x + 4*sn*w*x^2) (0) (4*i*sn*w^2*x - 4*i*sn*w*x^2) (4*c^2*i*w^2*x + 4*c*i*w^2*x + 4*c*i*w*x^2 - 8*i*w^2*x - 4*i*w^2 - 4*i*w*x^2 + 4*i*x^2) (4*i*w^2 - 4*i*x^2) (4*c*w^2 + 4*c*w*x + 4*w*x + 4*x^2) (-4*c*w^2*x - 4*c*w^2 - 4*c*w*x^2 + 4*c*w*x + 4*w^2*x + 4*w*x^2 + 4*w*x - 4*x^2) (-4*c*sn*w^2*x + 4*sn*w*x^2) (0) (4*c*i*sn*w^2*x - 4*i*sn*w*x^2) (0) (-4*c*i*w^2 + 4*c*i*w*x - 4*i*w*x + 4*i*x^2) (4*c*i*w^2*x + 4*c*i*w^2 - 4*c*i*w*x^2 + 4*c*i*w*x - 4*i*w^2*x + 4*i*w*x^2 - 4*i*w*x - 4*i*x^2) := by
   rw [B1, Cv_eq_1, Ss_eq, Su_eq, E0c_eq, E1c_eq, gam_eq_1 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X0_eq_1 (i x c sn w : K) : P C i x c sn w * A0 C i x c sn w 1 * rho C i = E (K := K) C (2*c^2*i^2*w^2*x - 2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*sn^2*w^2*x + 2*i^2*w*x^2) (2*c^2*i^2*w^2*x - 2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*sn^2*w^2*x + 2*i^2*w*x^2) (-2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (6*i*sn*w^2*x - 2*i*sn*w*x^2) (-6*i*sn*w^2*x + 2*i*sn*w*x^2) (-2*c^2*i*w^2*x - 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x + 4*i*w^2*x - 2*i*w*x^2 - 8*i*w*x) (-2*c^2*i*w^2*x - 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x + 4*i*w^2*x - 2*i*w*x^2 - 8*i*w*x) (-2*c*i^2*w^2*x + 2*c*i^2*w*x^2 + 2*i^2*w^2*x - 2*i^2*w*x^2) (2*c*i^2*w^2*x - 2*c*i^2*w*x^2 - 2*i^2*w^2*x + 2*i^2*w*x^2) (2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (-4*c*i*sn*w^2*x - 2*i*sn*w^2*x + 2*i*sn*w*x^2) (-4*c*i*sn*w^2*x - 2*i*sn*w^2*x + 2*i*sn*w*x^2) (-2*c*i*w^2*x - 2*c*i*w*x^2 + 2*i*w^2*x + 2*i*w*x^2) (2*c*i*w^2*x + 2*c*i*w*x^2 - 2*i*w^2*x - 2*i*w*x^2) := by
   rw [P_eq, A0_eq_1, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X1_eq_1 (i x c sn w : K) : P C i x c sn w * A1 C i x c sn w 1 * rho C i = E (K := K) C (-8*c^2*i^2*w^3*x + 8*c^2*i^2*w^2*x^2 + 16*c*i^2*w^2*x + 16*c*i^2*w*x^2 - 4*i^2*sn^2*w^3*x + 4*i^2*sn^2*w^2*x^2 + 8*i^2*w^3*x - 8*i^2*w^2*x^2 - 16*i^2*w^2*x - 16*i^2*w*x^2) (-8*c^2*i^2*w^3*x + 8*c^2*i^2*w^2*x^2 + 16*c*i^2*w^2*x + 16*c*i^2*w*x^2 - 4*i^2*sn^2*w^3*x + 4*i^2*sn^2*w^2*x^2 + 8*i^2*w^3*x - 8*i^2*w^2*x^2 - 16*i^2*w^2*x - 16*i^2*w*x^2) (4*c*i^2*sn*w^3*x + 12*c*i^2*sn*w^2*x^2 - 4*i^2*sn*w^3*x - 12*i^2*sn*w^2*x^2) (-4*c*i^2*sn*w^3*x - 12*c*i^2*sn*w^2*x^2 + 4*i^2*sn*w^3*x + 12*i^2*sn*w^2*x^2) (8*c^2*i*sn*w^3*x - 4*c*i*sn*w^3*x - 4*c*i*sn*w^2*x^2 - 4*i*sn*w^3*x + 4*i*sn*w^2*x^2) (-8*c^2*i*sn*w^3*x + 4*c*i*sn*w^3*x + 4*c*i*sn*w^2*x^2 + 4*i*sn*w^3*x - 4*i*sn*w^2*x^2) (-8*c^2*i*w^2*x^2 + 16*c*i*w^2*x^2 + 16*c*i*w^2*x - 16*c*i*w*x^2 - 4*i*sn^2*w^3*x + 4*i*sn^2*w^2*x^2 - 8*i*w^2*x^2) (-8*c^2*i*w^2*x^2 + 16*c*i*w^2*x^2 + 16*c*i*w^2*x - 16*c*i*w*x^2 - 4*i*sn^2*w^3*x + 4*i*sn^2*w^2*x^2 - 8*i*w^2*x^2) (4*c^3*i^2*w^3*x + 4*c^2*i^2*w^3*x + 4*c*i^2*sn^2*w^3*x - 4*c*i^2*w^3*x - 16*c*i^2*w^2*x^2 + 8*c*i^2*w^2*x - 8*c*i^2*w*x^2 - 4*i^2*sn^2*w^2*x^2 - 4*i^2*w^3*x + 16*i^2*w^2*x^2 - 8*i^2*w^2*x + 8*i^2*w*x^2) (-4*c^3*i^2*w^3*x - 4*c^2*i^2*w^3*x - 4*c*i^2*sn^2*w^3*x + 4*c*i^2*w^3*x + 16*c*i^2*w^2*x^2 - 8*c*i^2*w^2*x + 8*c*i^2*w*x^2 + 4*i^2*sn^2*w^2*x^2 + 4*i^2*w^3*x - 16*i^2*w^2*x^2 + 8*i^2*w^2*x - 8*i^2*w*x^2) (4*c*i^2*sn*w^3*x - 4*c*i^2*sn*w^2*x^2 - 4*i^2*sn*w^3*x + 4*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x + 8*i^2*sn*w*x^2) (4*c*i^2*sn*w^3*x - 4*c*i^2*sn*w^2*x^2 - 4*i^2*sn*w^3*x + 4*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x + 8*i^2*sn*w*x^2) (-4*c*i*sn*w^3*x - 4*c*i*sn*w^2*x^2 + 16*c*i*sn*w^2*x + 4*i*sn*w^3*x + 4*i*sn*w^2*x^2 + 8*i*sn*w^2*x - 8*i*sn*w*x^2) (-4*c*i*sn*w^3*x - 4*c*i*sn*w^2*x^2 + 16*c*i*sn*w^2*x + 4*i*sn*w^3*x + 4*i*sn*w^2*x^2 + 8*i*sn*w^2*x - 8*i*sn*w*x^2) (-4*c^3*i*w^3*x + 4*c^2*i*w^3*x + 4*c*i*sn^2*w^3*x + 4*c*i*w^3*x - 8*c*i*w^2*x + 8*c*i*w*x^2 - 4*i*sn^2*w^2*x^2 - 4*i*w^3*x - 8*i*w^2*x + 8*i*w*x^2) (4*c^3*i*w^3*x - 4*c^2*i*w^3*x - 4*c*i*sn^2*w^3*x - 4*c*i*w^3*x + 8*c*i*w^2*x - 8*c*i*w*x^2 + 4*i*sn^2*w^2*x^2 + 4*i*w^3*x + 8*i*w^2*x - 8*i*w*x^2) := by
   rw [P_eq, A1_eq_1, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem Cv_eq_2 (i x c sn w : K) : Cv C i x c sn w 2 = E (K := K) C (0) (0) (0) (0) (0) (2*w) (-2*sn*w) (0) (0) (0) (0) (0) (2*c*w) (0) (0) (0) := by
   rw [Cv, cm, gam_eq_2 (K := K) C, sl_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A0_eq_2 (i x c sn w : K) : A0 C i x c sn w 2 = E (K := K) C (2*i*w - 2*i*x) (-4*i*w*x - 2*i*w + 2*i*x) (2*i*sn*w*x) (0) (-2*sn*w*x) (0) (2*w + 2*x) (-2*w - 2*x) (2*c*i*w*x + 2*i*w*x) (0) (0) (0) (0) (0) (-2*c*w*x + 2*w*x) (0) := by
   rw [A0, Ss_eq, Su_eq, E0_eq, gam_eq_2 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A1_eq_2 (i x c sn w : K) : A1 C i x c sn w 2 = E (K := K) C (-4*c^2*i*w^2*x + 4*c*i*w^2*x - 4*c*i*w*x^2 - 4*i*sn^2*w^2*x - 4*i*w^2 + 4*i*w*x^2 - 8*i*w*x - 4*i*x^2) (4*i*w^2 + 8*i*w*x + 4*i*x^2) (-4*i*sn*w^2 - 4*i*sn*w*x) (-4*i*sn*w^2*x - 4*i*sn*w^2 - 4*i*sn*w*x^2 + 4*i*sn*w*x) (4*sn*w^2 + 4*sn*w*x) (4*sn*w^2*x + 4*sn*w^2 + 4*sn*w*x^2 - 4*sn*w*x) (4*c^2*w^2*x + 4*c*w^2*x + 4*c*w*x^2 + 4*sn^2*w^2*x - 8*w^2*x - 4*w^2 - 4*w*x^2 + 4*x^2) (4*w^2 - 4*x^2) (-4*c*i*w^2 - 4*c*i*w*x - 4*i*w*x - 4*i*x^2) (-4*c*i*w^2*x - 4*c*i*w^2 - 4*c*i*w*x^2 + 4*c*i*w*x + 4*i*w^2*x + 4*i*w*x^2 + 4*i*w*x - 4*i*x^2) (-4*i*sn*w^2*x - 4*i*sn*w*x^2) (0) (4*sn*w^2*x + 4*sn*w*x^2) (0) (-4*c*w^2 + 4*c*w*x - 4*w*x + 4*x^2) (-4*c*w^2*x - 4*c*w^2 + 4*c*w*x^2 - 4*c*w*x + 4*w^2*x - 4*w*x^2 + 4*w*x + 4*x^2) := by
   rw [A1, Cv_eq_2, Ss_eq, Su_eq, E0_eq, E1_eq, gam_eq_2 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B0_eq_2 (i x c sn w : K) : B0 C i x c sn w 2 = E (K := K) C (-2*i*w + 2*i*x) (4*i*w*x + 2*i*w - 2*i*x) (-2*i*sn*w*x) (0) (-2*sn*w*x) (0) (-2*w - 2*x) (2*w + 2*x) (-2*c*i*w*x - 2*i*w*x) (0) (0) (0) (0) (0) (2*c*w*x - 2*w*x) (0) := by
   rw [B0, Ss_eq, Su_eq, E0c_eq, gam_eq_2 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B1_eq_2 (i x c sn w : K) : B1 C i x c sn w 2 = E (K := K) C (-4*c^2*i*w^2*x + 4*c*i*w^2*x - 4*c*i*w*x^2 - 4*i*sn^2*w^2*x - 4*i*w^2 + 4*i*w*x^2 - 8*i*w*x - 4*i*x^2) (4*i*w^2 + 8*i*w*x + 4*i*x^2) (-4*i*sn*w^2 - 4*i*sn*w*x) (4*i*sn*w^2*x + 4*i*sn*w^2 + 4*i*sn*w*x^2 - 4*i*sn*w*x) (-4*sn*w^2 - 4*sn*w*x) (4*sn*w^2*x + 4*sn*w^2 + 4*sn*w*x^2 - 4*sn*w*x) (4*c^2*w^2*x + 4*c*w^2*x + 4*c*w*x^2 + 4*sn^2*w^2*x - 8*w^2*x - 4*w^2 - 4*w*x^2 + 4*x^2) (4*w^2 - 4*x^2) (-4*c*i*w^2 - 4*c*i*w*x - 4*i*w*x - 4*i*x^2) (4*c*i*w^2*x + 4*c*i*w^2 + 4*c*i*w*x^2 - 4*c*i*w*x - 4*i*w^2*x - 4*i*w*x^2 - 4*i*w*x + 4*i*x^2) (4*i*sn*w^2*x + 4*i*sn*w*x^2) (0) (4*sn*w^2*x + 4*sn*w*x^2) (0) (-4*c*w^2 + 4*c*w*x - 4*w*x + 4*x^2) (4*c*w^2*x + 4*c*w^2 - 4*c*w*x^2 + 4*c*w*x - 4*w^2*x + 4*w*x^2 - 4*w*x - 4*x^2) := by
   rw [B1, Cv_eq_2, Ss_eq, Su_eq, E0c_eq, E1c_eq, gam_eq_2 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X0_eq_2 (i x c sn w : K) : P C i x c sn w * A0 C i x c sn w 2 * rho C i = E (K := K) C (-2*c^2*i*w^2*x + 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x - 2*i*w*x^2) (-2*c^2*i*w^2*x + 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x - 2*i*w*x^2) (-2*i*sn*w^2*x + 2*i*sn*w*x^2) (2*i*sn*w^2*x - 2*i*sn*w*x^2) (2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (-2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (-2*c^2*i^2*w^2*x - 2*c*i^2*w^2*x + 2*c*i^2*w*x^2 - 2*i^2*sn^2*w^2*x + 4*i^2*w^2*x - 2*i^2*w*x^2 - 8*i^2*w*x) (-2*c^2*i^2*w^2*x - 2*c*i^2*w^2*x + 2*c*i^2*w*x^2 - 2*i^2*sn^2*w^2*x + 4*i^2*w^2*x - 2*i^2*w*x^2 - 8*i^2*w*x) (2*c*i*w^2*x - 2*c*i*w*x^2 - 2*i*w^2*x + 2*i*w*x^2) (-2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*w^2*x - 2*i*w*x^2) (4*c*i*sn*w^2*x - 2*i*sn*w^2*x - 2*i*sn*w*x^2) (4*c*i*sn*w^2*x - 2*i*sn*w^2*x - 2*i*sn*w*x^2) (-2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (-2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (-2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*w^2*x + 2*i^2*w*x^2) (2*c*i^2*w^2*x + 2*c*i^2*w*x^2 - 2*i^2*w^2*x - 2*i^2*w*x^2) := by
   rw [P_eq, A0_eq_2, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X1_eq_2 (i x c sn w : K) : P C i x c sn w * A1 C i x c sn w 2 * rho C i = E (K := K) C (8*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 16*c*i*w^2*x - 16*c*i*w*x^2 + 8*i*sn^2*w^3*x - 16*i*sn^2*w^2*x - 8*i*w^3*x + 8*i*w^2*x^2 + 16*i*w^2*x + 16*i*w*x^2) (8*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 16*c*i*w^2*x - 16*c*i*w*x^2 + 8*i*sn^2*w^3*x - 16*i*sn^2*w^2*x - 8*i*w^3*x + 8*i*w^2*x^2 + 16*i*w^2*x + 16*i*w*x^2) (-4*c^2*i*sn*w^3*x - 4*i*sn^3*w^3*x + 4*i*sn*w^3*x + 8*i*sn*w^2*x - 8*i*sn*w*x^2) (4*c^2*i*sn*w^3*x + 4*i*sn^3*w^3*x - 4*i*sn*w^3*x - 8*i*sn*w^2*x + 8*i*sn*w*x^2) (4*c^2*i^2*sn*w^3*x + 8*c*i^2*sn*w^2*x^2 + 4*i^2*sn^3*w^3*x - 4*i^2*sn*w^3*x - 8*i^2*sn*w^2*x^2 + 8*i^2*sn*w^2*x - 8*i^2*sn*w*x^2) (-4*c^2*i^2*sn*w^3*x - 8*c*i^2*sn*w^2*x^2 - 4*i^2*sn^3*w^3*x + 4*i^2*sn*w^3*x + 8*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x + 8*i^2*sn*w*x^2) (-8*c^2*i^2*w^2*x^2 + 16*c*i^2*w^2*x^2 + 16*c*i^2*w^2*x - 16*c*i^2*w*x^2 - 8*i^2*sn^2*w^2*x^2 - 8*i^2*w^2*x^2) (-8*c^2*i^2*w^2*x^2 + 16*c*i^2*w^2*x^2 + 16*c*i^2*w^2*x - 16*c*i^2*w*x^2 - 8*i^2*sn^2*w^2*x^2 - 8*i^2*w^2*x^2) (-4*c^3*i*w^3*x - 4*c^2*i*w^3*x - 4*c*i*sn^2*w^3*x + 4*c*i*w^3*x + 16*c*i*w^2*x^2 - 8*c*i*w^2*x + 8*c*i*w*x^2 - 4*i*sn^2*w^3*x + 4*i*w^3*x - 16*i*w^2*x^2 + 8*i*w^2*x - 8*i*w*x^2) (4*c^3*i*w^3*x + 4*c^2*i*w^3*x + 4*c*i*sn^2*w^3*x - 4*c*i*w^3*x - 16*c*i*w^2*x^2 + 8*c*i*w^2*x - 8*c*i*w*x^2 + 4*i*sn^2*w^3*x - 4*i*w^3*x + 16*i*w^2*x^2 - 8*i*w^2*x + 8*i*w*x^2) (8*c*i*sn*w^2*x^2 - 16*c*i*sn*w^2*x - 8*i*sn*w^2*x^2 + 16*i*sn*w^2*x + 16*i*sn*w*x^2) (8*c*i*sn*w^2*x^2 - 16*c*i*sn*w^2*x - 8*i*sn*w^2*x^2 + 16*i*sn*w^2*x + 16*i*sn*w*x^2) (16*i^2*sn*w^2*x + 16*i^2*sn*w*x^2) (16*i^2*sn*w^2*x + 16*i^2*sn*w*x^2) (-4*c^3*i^2*w^3*x + 4*c^2*i^2*w^3*x - 4*c*i^2*sn^2*w^3*x + 4*c*i^2*w^3*x - 8*c*i^2*w^2*x + 8*c*i^2*w*x^2 + 4*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 - 4*i^2*w^3*x - 8*i^2*w^2*x + 8*i^2*w*x^2) (4*c^3*i^2*w^3*x - 4*c^2*i^2*w^3*x + 4*c*i^2*sn^2*w^3*x - 4*c*i^2*w^3*x + 8*c*i^2*w^2*x - 8*c*i^2*w*x^2 - 4*i^2*sn^2*w^3*x - 8*i^2*sn^2*w^2*x^2 + 4*i^2*w^3*x + 8*i^2*w^2*x - 8*i^2*w*x^2) := by
   rw [P_eq, A1_eq_2, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem Cv_eq_3 (i x c sn w : K) : Cv C i x c sn w 3 = E (K := K) C (0) (0) (0) (0) (0) (0) (0) (0) (0) (2*w) (-2*sn*w) (0) (0) (0) (0) (0) := by
   rw [Cv, cm, gam_eq_3 (K := K) C, sl_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A0_eq_3 (i x c sn w : K) : A0 C i x c sn w 3 = E (K := K) C (0) (0) (-2*c*w*x - 2*w*x) (0) (-2*c*i*w*x - 2*i*w*x) (0) (0) (0) (-2*sn*w*x) (0) (2*w + 2*x) (-2*w - 2*x) (2*i*w + 2*i*x) (-2*i*w - 2*i*x) (-2*i*sn*w*x) (0) := by
   rw [A0, Ss_eq, Su_eq, E0_eq, gam_eq_3 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem A1_eq_3 (i x c sn w : K) : A1 C i x c sn w 3 = E (K := K) C (4*c*sn*w^2*x - 4*sn*w^2*x + 4*sn*w*x^2) (0) (4*w*x + 4*x^2) (-4*c*w^2*x + 4*c*w*x^2 - 4*w^2*x - 4*w*x^2 - 4*w*x + 4*x^2) (4*i*w*x + 4*i*x^2) (-4*c*i*w^2*x + 4*c*i*w*x^2 - 4*i*w^2*x - 4*i*w*x^2 - 4*i*w*x + 4*i*x^2) (4*c*i*sn*w^2*x + 4*i*sn*w^2*x + 4*i*sn*w*x^2) (0) (4*sn*w^2 + 4*sn*w*x) (4*sn*w^2*x + 4*sn*w^2 + 4*sn*w*x^2 - 4*sn*w*x) (4*c*w*x^2 + 4*sn^2*w^2*x - 8*w^2*x - 4*w^2 - 4*w*x^2 + 4*x^2) (4*w^2 - 4*x^2) (4*c*i*w*x^2 + 4*i*sn^2*w^2*x - 8*i*w^2*x - 4*i*w^2 - 4*i*w*x^2 + 4*i*x^2) (4*i*w^2 - 4*i*x^2) (-4*i*sn*w^2 + 4*i*sn*w*x) (-4*i*sn*w^2*x - 4*i*sn*w^2 + 4*i*sn*w*x^2 - 4*i*sn*w*x) := by
   rw [A1, Cv_eq_3, Ss_eq, Su_eq, E0_eq, E1_eq, gam_eq_3 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B0_eq_3 (i x c sn w : K) : B0 C i x c sn w 3 = E (K := K) C (0) (0) (-2*c*w*x - 2*w*x) (0) (2*c*i*w*x + 2*i*w*x) (0) (0) (0) (-2*sn*w*x) (0) (-2*w - 2*x) (2*w + 2*x) (2*i*w + 2*i*x) (-2*i*w - 2*i*x) (-2*i*sn*w*x) (0) := by
   rw [B0, Ss_eq, Su_eq, E0c_eq, gam_eq_3 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem B1_eq_3 (i x c sn w : K) : B1 C i x c sn w 3 = E (K := K) C (-4*c*sn*w^2*x + 4*sn*w^2*x - 4*sn*w*x^2) (0) (-4*w*x - 4*x^2) (-4*c*w^2*x + 4*c*w*x^2 - 4*w^2*x - 4*w*x^2 - 4*w*x + 4*x^2) (4*i*w*x + 4*i*x^2) (4*c*i*w^2*x - 4*c*i*w*x^2 + 4*i*w^2*x + 4*i*w*x^2 + 4*i*w*x - 4*i*x^2) (-4*c*i*sn*w^2*x - 4*i*sn*w^2*x - 4*i*sn*w*x^2) (0) (-4*sn*w^2 - 4*sn*w*x) (4*sn*w^2*x + 4*sn*w^2 + 4*sn*w*x^2 - 4*sn*w*x) (4*c*w*x^2 + 4*sn^2*w^2*x - 8*w^2*x - 4*w^2 - 4*w*x^2 + 4*x^2) (4*w^2 - 4*x^2) (-4*c*i*w*x^2 - 4*i*sn^2*w^2*x + 8*i*w^2*x + 4*i*w^2 + 4*i*w*x^2 - 4*i*x^2) (-4*i*w^2 + 4*i*x^2) (4*i*sn*w^2 - 4*i*sn*w*x) (-4*i*sn*w^2*x - 4*i*sn*w^2 + 4*i*sn*w*x^2 - 4*i*sn*w*x) := by
   rw [B1, Cv_eq_3, Ss_eq, Su_eq, E0c_eq, E1c_eq, gam_eq_3 (K := K) C]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X0_eq_3 (i x c sn w : K) : P C i x c sn w * A0 C i x c sn w 3 * rho C i = E (K := K) C (2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (-2*c*i^2*w^2*x + 2*c*i^2*w*x^2 - 2*i^2*w^2*x + 2*i^2*w*x^2) (2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*w^2*x - 2*i^2*w*x^2) (2*c*i*w^2*x - 2*c*i*w*x^2 + 2*i*w^2*x - 2*i*w*x^2) (-2*c*i*w^2*x + 2*c*i*w*x^2 - 2*i*w^2*x + 2*i*w*x^2) (4*c*i*sn*w^2*x + 2*i*sn*w^2*x - 2*i*sn*w*x^2) (4*c*i*sn*w^2*x + 2*i*sn*w^2*x - 2*i*sn*w*x^2) (2*i^2*sn*w^2*x - 2*i^2*sn*w*x^2) (-2*i^2*sn*w^2*x + 2*i^2*sn*w*x^2) (2*c^2*i^2*w^2*x + 2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*sn^2*w^2*x - 2*i^2*w*x^2) (2*c^2*i^2*w^2*x + 2*c*i^2*w^2*x - 2*c*i^2*w*x^2 + 2*i^2*sn^2*w^2*x - 2*i^2*w*x^2) (-2*c^2*i*w^2*x - 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x + 2*i*w*x^2) (-2*c^2*i*w^2*x - 2*c*i*w^2*x + 2*c*i*w*x^2 + 2*i*sn^2*w^2*x + 2*i*w*x^2) (-2*i*sn*w^2*x + 2*i*sn*w*x^2) (2*i*sn*w^2*x - 2*i*sn*w*x^2) := by
   rw [P_eq, A0_eq_3, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem X1_eq_3 (i x c sn w : K) : P C i x c sn w * A1 C i x c sn w 3 * rho C i = E (K := K) C (4*c*i^2*sn*w^3*x - 4*c*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x^2 - 16*i^2*sn*w^2*x - 16*i^2*sn*w*x^2) (4*c*i^2*sn*w^3*x - 4*c*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x^2 - 16*i^2*sn*w^2*x - 16*i^2*sn*w*x^2) (4*c^2*i^2*w^2*x^2 - 4*c*i^2*w^3*x - 12*c*i^2*w^2*x^2 - 4*i^2*sn^2*w^3*x - 8*i^2*sn^2*w^2*x^2 + 4*i^2*w^3*x + 8*i^2*w^2*x^2 + 8*i^2*w^2*x - 8*i^2*w*x^2) (-4*c^2*i^2*w^2*x^2 + 4*c*i^2*w^3*x + 12*c*i^2*w^2*x^2 + 4*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 - 4*i^2*w^3*x - 8*i^2*w^2*x^2 - 8*i^2*w^2*x + 8*i^2*w*x^2) (-4*c^2*i*w^2*x^2 - 8*c*i*sn^2*w^3*x + 4*c*i*w^3*x + 12*c*i*w^2*x^2 + 4*i*sn^2*w^3*x - 4*i*w^3*x - 8*i*w^2*x^2 - 8*i*w^2*x + 8*i*w*x^2) (4*c^2*i*w^2*x^2 + 8*c*i*sn^2*w^3*x - 4*c*i*w^3*x - 12*c*i*w^2*x^2 - 4*i*sn^2*w^3*x + 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x - 8*i*w*x^2) (-4*c*i*sn*w^3*x + 12*c*i*sn*w^2*x^2 - 16*i*sn*w^2*x^2 - 16*i*sn*w^2*x + 16*i*sn*w*x^2) (-4*c*i*sn*w^3*x + 12*c*i*sn*w^2*x^2 - 16*i*sn*w^2*x^2 - 16*i*sn*w^2*x + 16*i*sn*w*x^2) (-4*c^2*i^2*sn*w^3*x - 4*c*i^2*sn*w^3*x - 4*c*i^2*sn*w^2*x^2 - 4*i^2*sn^3*w^3*x + 4*i^2*sn*w^3*x + 16*i^2*sn*w^2*x^2 - 8*i^2*sn*w^2*x + 8*i^2*sn*w*x^2) (4*c^2*i^2*sn*w^3*x + 4*c*i^2*sn*w^3*x + 4*c*i^2*sn*w^2*x^2 + 4*i^2*sn^3*w^3*x - 4*i^2*sn*w^3*x - 16*i^2*sn*w^2*x^2 + 8*i^2*sn*w^2*x - 8*i^2*sn*w*x^2) (-4*c^2*i^2*w^3*x + 4*c^2*i^2*w^2*x^2 - 4*c*i^2*w^3*x - 4*c*i^2*w^2*x^2 - 8*c*i^2*w^2*x + 8*c*i^2*w*x^2 - 8*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 + 8*i^2*w^3*x - 16*i^2*w^2*x) (-4*c^2*i^2*w^3*x + 4*c^2*i^2*w^2*x^2 - 4*c*i^2*w^3*x - 4*c*i^2*w^2*x^2 - 8*c*i^2*w^2*x + 8*c*i^2*w*x^2 - 8*i^2*sn^2*w^3*x + 8*i^2*sn^2*w^2*x^2 + 8*i^2*w^3*x - 16*i^2*w^2*x) (4*c^2*i*w^3*x - 4*c^2*i*w^2*x^2 + 4*c*i*w^3*x + 4*c*i*w^2*x^2 + 8*c*i*w^2*x - 8*c*i*w*x^2 + 8*i*sn^2*w^3*x - 16*i*sn^2*w^2*x - 8*i*w^3*x + 16*i*w^2*x) (4*c^2*i*w^3*x - 4*c^2*i*w^2*x^2 + 4*c*i*w^3*x + 4*c*i*w^2*x^2 + 8*c*i*w^2*x - 8*c*i*w*x^2 + 8*i*sn^2*w^3*x - 16*i*sn^2*w^2*x - 8*i*w^3*x + 16*i*w^2*x) (4*c^2*i*sn*w^3*x - 4*c*i*sn*w^3*x - 4*c*i*sn*w^2*x^2 - 4*i*sn^3*w^3*x + 4*i*sn*w^3*x + 8*i*sn*w^2*x^2 + 8*i*sn*w^2*x - 8*i*sn*w*x^2) (-4*c^2*i*sn*w^3*x + 4*c*i*sn*w^3*x + 4*c*i*sn*w^2*x^2 + 4*i*sn^3*w^3*x - 4*i*sn*w^3*x - 8*i*sn*w^2*x^2 - 8*i*sn*w^2*x + 8*i*sn*w*x^2) := by
   rw [P_eq, A1_eq_3, rho_eq]
-  simp only [E_mul, E_add, E_sub, E_smul]; apply E_congr <;> ring
+  simp only [E_mul, E_add, E_sub, E_smul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
@@ -626,7 +665,8 @@ set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem half_A0 (i x c sn w : K) : P C i x c sn w * (∑ μ, (η μ * kOut c sn w μ) • A0 C i x c sn w μ) = E (K := K) C (-2*c^2*sn*w^3*x - 2*sn^3*w^3*x + 2*sn*w^3*x + 4*sn*w^2*x - 2*sn*w*x^2) (-4*sn*w^2*x + 2*sn*w*x^2) (-2*c^2*w^3 + 4*c*w^2*x + 2*c*w*x^2 - 2*sn^2*w^3 + 4*sn^2*w^2*x + 2*w^3 - 4*w^2*x - 4*w^2 - 2*w*x^2) (-4*c^2*w^3*x - 2*c^2*w^3 + 2*c^2*w^2*x^2 + 4*c*w^2*x^2 + 4*c*w^2*x + 2*c*w*x^2 - 4*sn^2*w^3*x - 2*sn^2*w^3 + 2*sn^2*w^2*x^2 + 4*sn^2*w^2*x + 4*w^3*x + 2*w^3 - 6*w^2*x^2 - 8*w^2*x - 4*w^2 + 2*w*x^2) (-2*c^2*i*w^3 + 4*c*i*w^2*x + 2*c*i*w*x^2 - 2*i*sn^2*w^3 + 2*i*w^3 - 4*i*w^2*x - 4*i*w^2 - 2*i*w*x^2) (-4*c^2*i*w^3*x - 2*c^2*i*w^3 + 2*c^2*i*w^2*x^2 + 4*c*i*w^2*x^2 + 4*c*i*w^2*x + 2*c*i*w*x^2 - 4*i*sn^2*w^3*x - 2*i*sn^2*w^3 + 2*i*sn^2*w^2*x^2 + 4*i*w^3*x + 2*i*w^3 - 6*i*w^2*x^2 - 8*i*w^2*x - 4*i*w^2 + 2*i*w*x^2) (2*c^2*i*sn*w^3*x + 2*i*sn^3*w^3*x - 2*i*sn*w^3*x - 2*i*sn*w*x^2) (2*i*sn*w*x^2) (4*c*sn*w^2*x - 2*sn*w*x^2) (4*c*sn*w^2*x - 2*sn*w*x^2) (-2*c^3*w^3*x - 2*c^2*w^3*x + 2*c^2*w^2*x^2 - 2*c*sn^2*w^3*x + 2*c*w^3*x + 4*c*w^2*x^2 + 2*c*w*x^2 - 2*sn^2*w^3*x + 2*sn^2*w^2*x^2 + 2*w^3*x - 6*w^2*x^2 - 4*w^2*x + 2*w*x^2) (-2*c*w*x^2 + 2*w*x^2) (-2*c^3*i*w^3*x - 2*c^2*i*w^3*x + 2*c^2*i*w^2*x^2 - 2*c*i*sn^2*w^3*x + 2*c*i*w^3*x + 4*c*i*w^2*x^2 + 2*c*i*w*x^2 - 2*i*sn^2*w^3*x + 2*i*sn^2*w^2*x^2 + 2*i*w^3*x - 6*i*w^2*x^2 - 4*i*w^2*x + 2*i*w*x^2) (-2*c*i*w*x^2 + 2*i*w*x^2) (-2*i*sn*w*x^2) (-2*i*sn*w*x^2) := by
   rw [P_eq, contr_A0]
-  simp only [E_mul]; apply E_congr <;> ring
+  simp only [E_mul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
@@ -665,7 +705,8 @@ set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in
 theorem half_A1 (i x c sn w : K) : P C i x c sn w * (∑ μ, (η μ * kOut c sn w μ) • A1 C i x c sn w μ) = E (K := K) C (0) (-4*c^2*sn*w^3*x^2 - 4*sn^3*w^3*x^2 + 4*sn*w^3*x^2) (-4*c^3*w^3*x^2 + 4*c^2*w^3*x^2 + 4*c^2*w^3*x - 8*c^2*w^2*x^2 - 4*c*sn^2*w^3*x^2 + 4*c*w^3*x^2 - 8*c*w*x^2 + 4*sn^2*w^3*x^2 + 4*sn^2*w^3*x - 4*w^3*x^2 - 4*w^3*x + 8*w^2*x^2 + 8*w^2*x) (4*c^2*w^3*x - 8*c^2*w^2*x^2 - 8*c*w*x^2 + 4*sn^2*w^3*x - 4*w^3*x + 8*w^2*x^2 + 8*w^2*x) (-4*c^3*i*w^3*x^2 + 4*c^2*i*w^3*x^2 + 4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 4*c*i*sn^2*w^3*x^2 + 4*c*i*w^3*x^2 - 8*c*i*w*x^2 + 4*i*sn^2*w^3*x^2 + 4*i*sn^2*w^3*x - 8*i*sn^2*w^2*x^2 - 4*i*w^3*x^2 - 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x) (4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 8*c*i*w*x^2 + 4*i*sn^2*w^3*x - 8*i*sn^2*w^2*x^2 - 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x) (-8*c*i*sn*w^2*x^2 + 8*i*sn*w^2*x^2) (4*c^2*i*sn*w^3*x^2 + 8*c*i*sn*w^2*x^2 + 4*i*sn^3*w^3*x^2 - 4*i*sn*w^3*x^2 - 8*i*sn*w^2*x^2) (4*c^2*sn*w^3*x^2 + 8*c*sn*w^2*x^2 + 4*sn^3*w^3*x^2 - 4*sn*w^3*x^2 - 8*sn*w^2*x^2 + 8*sn*w*x^2) (8*c*sn*w^2*x^2 - 8*sn*w^2*x^2 + 8*sn*w*x^2) (4*c^2*w^3*x - 16*c*w^2*x^2 + 4*sn^2*w^3*x - 4*w^3*x + 16*w^2*x^2 + 8*w^2*x - 8*w*x^2) (-4*c^3*w^3*x^2 + 4*c^2*w^3*x^2 + 4*c^2*w^3*x - 8*c^2*w^2*x^2 - 4*c*sn^2*w^3*x^2 + 4*c*w^3*x^2 + 4*sn^2*w^3*x^2 + 4*sn^2*w^3*x - 8*sn^2*w^2*x^2 - 4*w^3*x^2 - 4*w^3*x + 8*w^2*x^2 + 8*w^2*x - 8*w*x^2) (4*c^2*i*w^3*x - 16*c*i*w^2*x^2 + 4*i*sn^2*w^3*x - 8*i*sn^2*w^2*x^2 - 4*i*w^3*x + 16*i*w^2*x^2 + 8*i*w^2*x - 8*i*w*x^2) (-4*c^3*i*w^3*x^2 + 4*c^2*i*w^3*x^2 + 4*c^2*i*w^3*x - 8*c^2*i*w^2*x^2 - 4*c*i*sn^2*w^3*x^2 + 4*c*i*w^3*x^2 + 4*i*sn^2*w^3*x^2 + 4*i*sn^2*w^3*x - 4*i*w^3*x^2 - 4*i*w^3*x + 8*i*w^2*x^2 + 8*i*w^2*x - 8*i*w*x^2) (-4*c^2*i*sn*w^3*x^2 - 4*i*sn^3*w^3*x^2 + 4*i*sn*w^3*x^2 + 8*i*sn*w*x^2) (8*i*sn*w*x^2) := by
   rw [P_eq, contr_A1]
-  simp only [E_mul]; apply E_congr <;> ring
+  simp only [E_mul, mul_zero, zero_mul, add_zero, zero_add, sub_zero, zero_sub,
+    neg_zero, mul_one, one_mul] <;> apply E_congr <;> ring
 
 set_option maxHeartbeats 4000000 in
 set_option maxRecDepth 20000 in

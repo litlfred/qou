@@ -13,7 +13,7 @@ set_option autoImplicit false
 Workstream W7 (`Q-Gap-5`; beans `qou-9sj3`, `qou-ywyq`, `qou-wp3h`, `qou-ni4b`, `qou-5ufw`).
 
 This module bridges the discrete ordered-product layer of `QOU.Torsion.MassTraceIdentity` and
-`YekutieliIntegration` purely algebraically over `[CommRing R]` and `[Field K]`
+`YekutieliIntegration` purely algebraically over `[CommRing R]`
 (the continuous Picard–Dyson / Grönwall ODE convergence and `ℝ`/`ℂ` KZ half-turn ODE monodromy
 live behind the transcendental boundary in `QOU.Transcendental.LiftingDescent.AnalyticChenKZODE`):
 1. **Discrete Ordered Multiplicative Integral & Chen Shuffle–Deconcatenation Hopf Bialgebra (§1–§2):**
@@ -42,7 +42,7 @@ live behind the transcendental boundary in `QOU.Transcendental.LiftingDescent.An
      first-principles variational principle remains an explicit physical modelling input.
    - Constructs division-free `[CommRing R]` Hecke and KZ residue representations on `B_3` (`[2,1]`, `d = 2`)
      and `B_4` (`[2,2]`, `d = 2`, and `[3,1]`, `d = 3`), proves the Kohno–Arnold 4T flatness
-     identities, and synthesises the Convention-D two-row Markov trace generator weights over `[Field K]`.
+     identities, and synthesises the Convention-D two-row Markov trace generator weights over `[CommRing R]`.
 
 Zero empirical constants (`CODATA`, `AME2020`, `PDG`) and zero analytic/transcendental APIs enter this file.
 
@@ -590,6 +590,12 @@ end ChenShuffleCoalgebra
 
 section MatrixSubstrate
 
+/- Lean 4.35 port: `FinMatObj` carriers (`(matObj R d).carrier = Fin d × Fin d`, the
+monoidal-structure fields) are no longer unfolded at implicit transparency, which
+breaks `rw`/`simp` against the section's own `stdVec`/`prodVec` lemmas. Mathlib uses
+the same switch where a structure literal's projections must unfold. -/
+set_option backward.isDefEq.respectTransparency false
+
 /-- Objects of `FinMatObj R`: finite index types carrying `Fintype` and `DecidableEq`. -/
 structure FinMatObj (R : Type*) where
   carrier : Type
@@ -962,8 +968,8 @@ lemma prodVec_stdVec (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
           (stdVec (R := R) Z z)) =
       prodVec (X := X) (Y := Y ⊗ Z) (stdVec (R := R) X x)
         (prodVec (X := Y) (Y := Z) (stdVec (R := R) Y y) (stdVec (R := R) Z z)) := by
-  rw [prodVec_stdVec, prodVec_stdVec]
-  simpa using act_permHom_stdVec (X := (X ⊗ Y) ⊗ Z) (Y := X ⊗ (Y ⊗ Z))
+  simp only [prodVec_stdVec]
+  exact act_permHom_stdVec (X := (X ⊗ Y) ⊗ Z) (Y := X ⊗ (Y ⊗ Z))
     (Equiv.prodAssoc X.carrier Y.carrier Z.carrier) ((x, y), z)
 
 @[simp] lemma act_assoc_inv_std (X Y Z : FinMatObj R)
@@ -974,15 +980,15 @@ lemma prodVec_stdVec (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
       prodVec (X := X ⊗ Y) (Y := Z)
         (prodVec (X := X) (Y := Y) (stdVec (R := R) X x) (stdVec (R := R) Y y))
         (stdVec (R := R) Z z) := by
-  rw [prodVec_stdVec, prodVec_stdVec]
-  simpa using act_permHom_stdVec (X := X ⊗ (Y ⊗ Z)) (Y := (X ⊗ Y) ⊗ Z)
+  simp only [prodVec_stdVec]
+  exact act_permHom_stdVec (X := X ⊗ (Y ⊗ Z)) (Y := (X ⊗ Y) ⊗ Z)
     (Equiv.prodAssoc X.carrier Y.carrier Z.carrier).symm (x, (y, z))
 
 @[simp] lemma act_braiding_hom_std (X Y : FinMatObj R) (x : X.carrier) (y : Y.carrier) :
     act (β_ X Y).hom (prodVec (X := X) (Y := Y) (stdVec (R := R) X x) (stdVec (R := R) Y y)) =
       prodVec (X := Y) (Y := X) (stdVec (R := R) Y y) (stdVec (R := R) X x) := by
-  rw [prodVec_stdVec]
-  simpa using act_permHom_stdVec (X := X ⊗ Y) (Y := Y ⊗ X)
+  simp only [prodVec_stdVec]
+  exact act_permHom_stdVec (X := X ⊗ Y) (Y := Y ⊗ X)
     (Equiv.prodComm X.carrier Y.carrier) (x, y)
 
 @[simp] lemma act_leftUnitor_hom_std (X : FinMatObj R) (x : X.carrier) :
@@ -2077,33 +2083,33 @@ end GenericCommRing
     `QOU.Transcendental.LiftingDescent.AnalyticChenKZODE`.) -/
 
 /-- **Convention-D Two-Row Markov Trace Wedderburn Synthesis on `H_3(q)` and `H_4(q)` (`qou-ni4b`):**
-    over any `[Field K]` with `q ≠ 0` and `q² + 1 ≠ 0`, weighting the 1-row (`[n]`) and 2-row
+    over any commutative ring in which `q` and `q² + 1` are units, weighting the 1-row (`[n]`) and 2-row
     (`[2,1]` at `n = 3`; `[3,1]` and `[2,2]` at `n = 4`) traces by the rank-2 colour-twisted
     Convention-D Ocneanu weights reproduces `1` on the identity and `z_D = q³ / (q² + 1)` on the
     elementary braid generators. -/
-theorem conventionD_twoRow_generator_synthesis {K : Type*} [Field K]
-    (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    let y3 := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
-    let y21 := q ^ 2 / (q ^ 2 + 1) ^ 2
-    let y4 := (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8) / (q ^ 2 + 1) ^ 4
-    let y31 := q ^ 2 * (1 + q ^ 2 + q ^ 4) / (q ^ 2 + 1) ^ 4
-    let y22 := q ^ 4 / (q ^ 2 + 1) ^ 4
-    let zD := q ^ 3 / (q ^ 2 + 1)
+theorem conventionD_twoRow_generator_synthesis {R : Type*} [CommRing R]
+    (q qi d : R) (hq : q * qi = 1) (hd : (q ^ 2 + 1) * d = 1) :
+    let y3 := (q ^ 4 + 1) * d ^ 2
+    let y21 := q ^ 2 * d ^ 2
+    let y4 := (1 + q ^ 2 + q ^ 4 + q ^ 6 + q ^ 8) * d ^ 4
+    let y31 := q ^ 2 * (1 + q ^ 2 + q ^ 4) * d ^ 4
+    let y22 := q ^ 4 * d ^ 4
+    let zD := q ^ 3 * d
     (y3 * 1 + y21 * 2 = 1) ∧
-    (y3 * q + y21 * Matrix.trace (heckeB3_21_T0 q q⁻¹) = zD) ∧
+    (y3 * q + y21 * Matrix.trace (heckeB3_21_T0 q qi) = zD) ∧
     (y4 * 1 + y31 * 3 + y22 * 2 = 1) ∧
-    (y4 * q + y31 * Matrix.trace (heckeB4_31_T0 q q⁻¹) +
-      y22 * Matrix.trace (heckeB4_22_T0 q q⁻¹) = zD) := by
+    (y4 * q + y31 * Matrix.trace (heckeB4_31_T0 q qi) +
+      y22 * Matrix.trace (heckeB4_22_T0 q qi) = zD) := by
   intro y3 y21 y4 y31 y22 zD
-  have htr31 : Matrix.trace (heckeB4_31_T0 q q⁻¹) = 2 * q - q⁻¹ := by
+  have htr31 : Matrix.trace (heckeB4_31_T0 q qi) = 2 * q - qi := by
     simp [heckeB4_31_T0, Matrix.trace_fin_three]; ring
-  rw [(heckeB3_21_trace_gen q q⁻¹).1, (heckeB4_22_trace_gen q q⁻¹).1, htr31]
+  rw [(heckeB3_21_trace_gen q qi).1, (heckeB4_22_trace_gen q qi).1, htr31]
   dsimp [y3, y21, y4, y31, y22, zD]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-  · linear_combination ((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1) * mul_inv_cancel₀ hq2
-  · linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹*q^4 + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ - q^2)) * mul_inv_cancel₀ hq
-  · linear_combination (((q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)*((q ^ 2 + 1)⁻¹^2*q^4 + 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹^2 + 1)) * mul_inv_cancel₀ hq2
-  · linear_combination ((q ^ 2 + 1)⁻¹*q⁻¹*q^4*((q ^ 2 + 1)⁻¹^2*q^4 + 2*(q ^ 2 + 1)⁻¹^2*q^2 + (q ^ 2 + 1)⁻¹^2 + (q ^ 2 + 1)⁻¹*q^2 + (q ^ 2 + 1)⁻¹ + 1)) * mul_inv_cancel₀ hq2 + (-(q ^ 2 + 1)⁻¹*q*((q ^ 2 + 1)⁻¹^3*q^8 + 3*(q ^ 2 + 1)⁻¹^3*q^6 + 4*(q ^ 2 + 1)⁻¹^3*q^4 + 3*(q ^ 2 + 1)⁻¹^3*q^2 + (q ^ 2 + 1)⁻¹^3 - q^2)) * mul_inv_cancel₀ hq
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · linear_combination (d*q^2 + d + 1) * hd
+  · linear_combination (d*qi*q^4) * hd + (-d*q*(d*q^4 + d*q^2 + d - q^2)) * hq
+  · linear_combination ((d*q^2 + d + 1)*(d^2*q^4 + 2*d^2*q^2 + d^2 + 1)) * hd
+  · linear_combination (d*qi*q^4*(d^2*q^4 + 2*d^2*q^2 + d^2 + d*q^2 + d + 1)) * hd + (-d*q*(d^3*q^8 + 3*d^3*q^6 + 4*d^3*q^4 + 3*d^3*q^2 + d^3 - q^2)) * hq
 
 end TwoRowKZAndHecke
 

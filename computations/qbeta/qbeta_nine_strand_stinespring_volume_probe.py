@@ -463,7 +463,7 @@ def run_probe() -> dict[str, object]:
     )
     hbar_c_over_a_mev = m_pi_charged_mev * mp.mpf(2) * mp.sqrt(mp.mpf(2)) / mp.mpf(3)
     delta_e_coul_fcc_poisson_mev = (
-        alpha_form_b * hbar_c_over_a_mev * (mp.mpf(2) * mp.pi / mp.mpf(3)) * (w_fcc_origin - mp.mpf(1))
+        alpha_form_c * hbar_c_over_a_mev * (mp.mpf(2) * mp.pi / mp.mpf(3)) * (w_fcc_origin - mp.mpf(1))
     )
     qb_3h_weyl_fcc_poisson_mev = qb_weyl_2sinh - delta_e_coul_fcc_poisson_mev
     qb_3h_weyl_fcc_poisson_rel_pct = (

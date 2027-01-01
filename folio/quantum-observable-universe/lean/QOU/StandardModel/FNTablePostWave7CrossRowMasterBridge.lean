@@ -10,6 +10,7 @@ import Mathlib.Tactic.Ring
 import QOU.Nuclear.N44SingletRingAndBraidCubicBridge
 import QOU.StandardModel.F15F16BringH5YukawaAndJucysMurphyUniqueness
 import QOU.StandardModel.F2F6BringCeilingAndDoubletSeesaw
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Post-Wave-7 Master `F`-Table & `N`-Table Cross-Row Unification Certificate
@@ -250,14 +251,6 @@ section OrderedCrossSector
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-private lemma inv_pos_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq1 : 1 < q) : 0 < qi := by
-  have hqpos : 0 < q := lt_trans zero_lt_one hq1
-  rcases le_or_gt qi 0 with hle | hpos
-  · have h1 : q * qi ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (le_of_lt hqpos) hle
-    rw [hinv] at h1
-    linarith [zero_lt_one (α := R)]
-  · exact hpos
-
 private lemma pow_pos_of_pos {a : R} (ha : 0 < a) : ∀ n : ℕ, 0 < a ^ n
   | 0 => by simp [zero_lt_one]
   | n + 1 => by rw [pow_succ]; exact mul_pos (pow_pos_of_pos ha n) ha
@@ -287,7 +280,7 @@ theorem cross_sector_f1_f4_f5_n12_electroweak_custodial_lock
     36 * (mHsq - mZsq) = v ^ 2 * (normC10 q qi - 9 * G) ∧
     mZsq < mHsq ∧
     0 < 4 * skeinWidth q qi ^ 2 * (skeinWidth q qi ^ 2 + 4) := by
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hqilt1 : qi < 1 := by
     have h1 : 1 * qi < q * qi := mul_lt_mul_of_pos_right hq1 hqipos
     rw [one_mul, hinv] at h1
@@ -341,7 +334,7 @@ theorem cross_sector_f11_f15_f16_n5_n32_yukawa_bridge
       -(q ^ 4) * q3 q qi * (-(qi ^ 4) * q3 q qi) = (q ^ 4 * qi ^ 4) * q3 q qi ^ 2 := by ring
       _ = 1 * q3 q qi ^ 2 := by rw [hq4qi4]
       _ = q3 q qi ^ 2 := by ring
-  have hqipos : 0 < qi := inv_pos_of_gt_one hinv hq1
+  have hqipos : 0 < qi := UnitGtOneDichotomy.pos_of_one_lt hinv hq1
   have hqpos : 0 < q := lt_trans zero_lt_one hq1
   have hq3_pos : 0 < q3 q qi := by
     unfold q3

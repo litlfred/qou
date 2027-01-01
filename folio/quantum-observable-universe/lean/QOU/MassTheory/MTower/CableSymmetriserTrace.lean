@@ -1,3 +1,4 @@
+import MathlibExt.ConsecutiveWord
 import QOU.MassTheory.MTower.CableSymmetriser
 
 /-!
@@ -53,36 +54,21 @@ def SymL (q : R) (b : ℕ) : ℕ → A
 
 variable {T}
 
-theorem desc_far [hbt : BraidedTower T] (t : ℕ) :
-    ∀ j i, i + j < t → desc T t j * T.g i = T.g i * desc T t j
-  | 0, i, _ => by simp [desc]
-  | j + 1, i, h => by
-    show desc T t j * T.g (t - j) * T.g i = T.g i * (desc T t j * T.g (t - j))
-    rw [mul_assoc, hbt.far (t - j) i (by omega), ← mul_assoc, desc_far t j i (by omega),
-      mul_assoc]
+theorem desc_eq_word {t j : ℕ} (hj : j ≤ t + 1) :
+    desc T t j = ConsecutiveWord.desc T.g (t + 1 - j) j :=
+  ConsecutiveWord.eq_desc_of_top rfl (fun _ => rfl) j hj
 
-theorem desc_shift [hbt : BraidedTower T] (t : ℕ) :
-    ∀ j i, j ≤ t + 1 → i ≤ t → t + 1 < i + j → desc T t j * T.g i = T.g (i - 1) * desc T t j
-  | 0, i, _, _, h => by omega
-  | j + 1, i, hj, hi, h => by
-    show desc T t j * T.g (t - j) * T.g i = T.g (i - 1) * (desc T t j * T.g (t - j))
-    rcases Nat.lt_or_ge (t + 1) (i + j) with hlt | hge
-    · rw [mul_assoc, ← hbt.far i (t - j) (by omega), ← mul_assoc,
-        desc_shift t j i (by omega) hi hlt, mul_assoc]
-    · obtain ⟨j', rfl⟩ : ∃ j', j = j' + 1 := ⟨j - 1, by omega⟩
-      obtain ⟨m, rfl⟩ : ∃ m, i = m + 1 := ⟨i - 1, by omega⟩
-      have e1 : t - j' = m + 1 := by omega
-      have e2 : t - (j' + 1) = m := by omega
-      show desc T t j' * T.g (t - j') * T.g (t - (j' + 1)) * T.g (m + 1)
-        = T.g (m + 1 - 1) * (desc T t j' * T.g (t - j') * T.g (t - (j' + 1)))
-      rw [e1, e2, Nat.add_sub_cancel]
-      have hbr := hbt.braid m
-      have hf := desc_far (T := T) t j' m (by omega)
-      calc desc T t j' * T.g (m + 1) * T.g m * T.g (m + 1)
-          = desc T t j' * (T.g (m + 1) * T.g m * T.g (m + 1)) := by simp only [mul_assoc]
-        _ = desc T t j' * (T.g m * T.g (m + 1) * T.g m) := by rw [hbr]
-        _ = (desc T t j' * T.g m) * T.g (m + 1) * T.g m := by simp only [mul_assoc]
-        _ = T.g m * (desc T t j' * T.g (m + 1) * T.g m) := by rw [hf]; simp only [mul_assoc]
+theorem desc_far [hbt : BraidedTower T] (t j i : ℕ) (h : i + j < t) :
+    desc T t j * T.g i = T.g i * desc T t j := by
+  rw [desc_eq_word (by omega)]
+  exact (ConsecutiveWord.commute_desc fun l _ _ => (hbt.far l i (by omega)).symm).symm
+
+theorem desc_shift [hbt : BraidedTower T] (t j i : ℕ) (hj : j ≤ t + 1) (hi : i ≤ t)
+    (h : t + 1 < i + j) : desc T t j * T.g i = T.g (i - 1) * desc T t j := by
+  obtain ⟨i, rfl⟩ : ∃ m, i = m + 1 := ⟨i - 1, by omega⟩
+  rw [desc_eq_word hj]
+  exact ConsecutiveWord.desc_mul_gen (by omega) (by omega) (hbt.braid i).symm
+    (fun l _ _ => hbt.far (i + 1) l (by omega)) fun l _ _ => (hbt.far l i (by omega)).symm
 
 theorem desc_mem_window (t : ℕ) : ∀ j b L, b + j ≤ t + 1 → t ≤ L → desc T t j ∈ shiftedUpTo T b L
   | 0, _, _, _, _ => (shiftedUpTo T _ _).one_mem

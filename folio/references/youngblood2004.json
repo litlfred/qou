@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "youngblood2004",
+  "type": "article-journal",
+  "title": "Isoscalar E0–E3 strength in ¹¹⁶Sn, ¹⁴⁴Sm, ¹⁵⁴Sm, and ²⁰⁸Pb",
+  "author": [
+    {
+      "family": "Youngblood",
+      "given": "D. H."
+    },
+    {
+      "family": "Lui",
+      "given": "Y.-W."
+    },
+    {
+      "family": "Clark",
+      "given": "H. L."
+    },
+    {
+      "family": "John",
+      "given": "B."
+    },
+    {
+      "family": "Tokimoto",
+      "given": "Y."
+    },
+    {
+      "family": "Chen",
+      "given": "X."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2004
+      ]
+    ]
+  },
+  "volume": "69",
+  "page": "034315",
+  "DOI": "10.1103/PhysRevC.69.034315",
+  "URL": "https://doi.org/10.1103/PhysRevC.69.034315",
+  "note": "verified 2026-12-27 on the first page of the published PDF in the Texas A&M OAKTrust repository (title, six authors, volume, article number, date 11 Mar 2004, DOI)."
+}

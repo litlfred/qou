@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:37:06.710549+00:00",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T13:13:21.246245+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "embedded_solver_preflight",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 38,
   "computation": "borromean-angle-structure-lp-probe",
   "scriptFile": "borromean_angle_structure_lp_probe.py",
-  "scriptHash": "65e91490a805",
-  "scriptCommitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "scriptHash": "d1867054881c",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -100,15 +100,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -2404,5 +2404,7 @@
       },
       "counts_verdict": "no count/rank coincidence: LP polytope dim 11, 52 vertex rays, dual support 3 surfaces (mod 2 trivial classes) vs SDP 6 NF channels / 1 active and 3 Wedderburn blocks / 2 active"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure SnapPy/rational angle-structure LP on Borromean complement L6a4 and m004; independent of substrate q_0."
 }

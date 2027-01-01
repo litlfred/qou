@@ -56,9 +56,14 @@ import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
@@ -120,10 +125,10 @@ def main() -> int:
     for name, f in forms.items():
         r = ppb(solve(f))
         resids[name] = r
-        print(f"    {name:30s} resid = {float(r):+.3f} ppb")
+        print(f"    {name:30s} resid = {_d(r):+.3f} ppb")
     lin = resids["f=1-h2*a (linear, derived)"]
     exp_ = resids["f=exp(-h2*a) (resummed)"]
-    print(f"\n  [1] resummation shift (exp vs linear): {float(exp_-lin):+.4f} ppb  => NEGLIGIBLE")
+    print(f"\n  [1] resummation shift (exp vs linear): {_d(exp_-lin):+.4f} ppb  => NEGLIGIBLE")
     print("      => 2-loop is NOT a Schwinger resummation; it is a NEW EmFermionLoop term.")
 
     # entropy analysis for c2
@@ -135,8 +140,8 @@ def main() -> int:
     unc_ppb = SIGMA_PPB + PIN_PPB                             # ≈ 0.21 ppb
     sig_figs = mp.log10(resid_ppb / unc_ppb) if resid_ppb > unc_ppb else mp.mpf(0)
     print(f"\n  [2] c₂ = residual/α² ≈ {mp.nstr(c2_coeff, 4)}")
-    print(f"      residual = {float(resid_ppb):.3f} ppb; uncertainty = σ_α + pin ≈ {float(unc_ppb)} ppb")
-    print(f"      => c₂ known to ~{max(0.0, float(sig_figs)):.1f} significant figures — PSLQ ENTROPY-BLOCKED.")
+    print(f"      residual = {_d(resid_ppb):.3f} ppb; uncertainty = σ_α + pin ≈ {_d(unc_ppb)} ppb")
+    print(f"      => c₂ known to ~{max(Decimal(0), _d(sig_figs)):.1f} significant figures — PSLQ ENTROPY-BLOCKED.")
     print("      => no numerical identification; needs the structural EmFermionLoop derivation.")
 
     print("\n  REMAINING CONJECTURE (value + anchor now settled):")

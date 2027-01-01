@@ -30,10 +30,16 @@ In-sandbox (pure Python ints; no numpy).
 """
 from __future__ import annotations
 
-import math
 import sys
 from itertools import permutations
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -65,7 +71,7 @@ def hook_dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (conj[j] - i) - 1
-    return math.factorial(n) // d
+    return _factorial(n) // d
 
 
 def rsk_shape(word):
@@ -189,11 +195,11 @@ def main() -> int:
 
         # (i) bijection check: #{w : sh(w)=λ} == (f^λ)²
         bijection_ok = all(shape_count.get(l, 0) == fdim[l] ** 2 for l in parts) and \
-            sum(shape_count.values()) == math.factorial(k)
+            sum(shape_count.values()) == _factorial(k)
 
         match = (T3_rsk == T3_closed == T3_from_cov)
         all_ok = all_ok and match and bijection_ok
-        print(f"{k:>2} {math.factorial(k):>7} {T3_rsk:>14} {T3_closed:>12} {T3_from_cov:>12} "
+        print(f"{k:>2} {_factorial(k):>7} {T3_rsk:>14} {T3_closed:>12} {T3_from_cov:>12} "
               f"{str(match):>6} {str(bijection_ok):>10}")
         rows_out.append({
             "k": k, "T3_rsk_enum": int(T3_rsk), "T3_closed_form": int(T3_closed),

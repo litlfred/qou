@@ -12,7 +12,7 @@ import MathlibExt.CategoricalPolyJets
 # QOU.QGeometricLanglands.q_gl_fiber_functor — Categorical Fibre-Functor Rigidity, `PolyJetCat` Realisation, & §3b Carrier (`cj463`)
 
 Formalisation for content block
-[`conj:q-gl-fiber-functor`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-fiber-functor.md):
+[`prop:q-gl-fiber-functor`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-fiber-functor.md):
 *Fibre-functor mediation of the $q$-Langlands correspondence.*
 
 ## Architecture & Categorical Discipline (`0 sorry`, `0 Mathlib.Tactic`, `0 Real.*`, `0 [Field]`)
@@ -270,7 +270,7 @@ end PolyJetFibreFunctor
 /-- **Fibre-functor mediation of the $q$-Langlands correspondence.**
 
     Conjectural class — see
-    [`conj:q-gl-fiber-functor`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-fiber-functor.md). -/
+    [`prop:q-gl-fiber-functor`](../../../quantum-observable-universe/q-geometric-langlands/q-gl-fiber-functor.md). -/
 class q_gl_fiber_functor where
   /-- Candidate $q$-GL equivalences $\mathbb{L}_q$. -/
   Equivalence : Type

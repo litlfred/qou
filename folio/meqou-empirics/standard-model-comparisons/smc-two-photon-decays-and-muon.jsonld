@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-two-photon-decays-and-muon",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-two-photon-decays-and-muon",
+  "kind": "prose",
+  "title": "Two-photon decays and the magnetic moment of the muon",
+  "text": "smc-two-photon-decays-and-muon.md",
+  "provenance": "authored"
+}

@@ -108,9 +108,10 @@ noncomputable def hwAct (q : K) (hq : q ≠ 0) (m : ℕ) (μ : Fin d → ℕ) :
   toFun z := (Matrix.mulVecLin (jimbo d q hq m z)).restrict fun _ hv =>
     endOf_jimbo_mem_hwSpace q hq m z hv
   map_one' := LinearMap.ext fun v => Subtype.ext (by simp)
-  map_mul' x y := LinearMap.ext fun v => Subtype.ext (by simp [Matrix.mulVec_mulVec])
+  map_mul' x y := LinearMap.ext fun v => Subtype.ext (by
+    simp only [map_mul]; exact (Matrix.mulVec_mulVec _ _ _).symm)
   map_zero' := LinearMap.ext fun v => Subtype.ext (by simp)
-  map_add' x y := LinearMap.ext fun v => Subtype.ext (by simp)
+  map_add' x y := LinearMap.ext fun v => Subtype.ext (by simp; rfl)
   commutes' r := LinearMap.ext fun v => Subtype.ext (by
     simp [Algebra.algebraMap_eq_smul_one])
 

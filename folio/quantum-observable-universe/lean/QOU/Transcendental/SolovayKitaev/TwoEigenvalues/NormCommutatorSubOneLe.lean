@@ -13,6 +13,7 @@ Archimedean step: T3 `norm_commutator_sub_one_le`
 namespace QOU.InformationTheory
 
 open Filter Topology
+open scoped commutatorElement
 
 variable {𝓡 : Type*} [CStarAlgebra 𝓡] [Nontrivial 𝓡]
 

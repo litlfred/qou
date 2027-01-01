@@ -1,0 +1,278 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two",
+    "path": "folio/meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6d86cbbdd996",
+          "ts": "f109feddef44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:24:39.576Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "lean.ref QOU.Core.FunctorialModels.transcription_fibre_rank_two_statement (QOU/Core/TranscriptionFibreRankTwo.lean, compiles). Items 1 and 2 match: C(n,2)=1 iff n=2 and RankNaturality n s 1 -> n=2 for item 1; item 2 in bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity, as the .ts note says. Item 3 drifts (Class C, mild). The Lean premise is ClebschGordan D V, ranks >= 0, and PolyBounded (fun k => D.rank (V k)), giving rank V1 = 2 and rank V_k = k+1 (rank_two_of_clebschGordan, eq_succ_of_two). The PR rewrote the .md premise to 'Under the Noetherian vacuum ring (condition 3(b)), whose degree-k piece has rank d_k, so that these ranks grow at most polynomially'. That makes 3(b) the hypothesis, and the 3(b) -> polynomial growth step is not in the cited Lean. In Lean it is VacuumRingNoetherianRank.eq_two_of_noetherian, which needs the named hypotheses CupHilbert (Hilbert series 1/(1-nt+t^2), Zhang 1998) and NoetherianSubexp (Stephenson-Zhang), and neither has an instance. The proof .md item 3 still starts from 'polynomial growth forces n = 2' and never argues 3(b) -> growth or names those cited steps. The block cites only bichon2003.",
+        "notes": "Fix: keep polynomial growth as the stated premise of item 3 and say that condition 3(b) supplies it, citing zhang1998 and Stephenson-Zhang (or point to eq_two_of_noetherian and name its two cited hypotheses). Also add one proof sentence: Noetherian => subexponential growth => some d_k < 2^k => n = 2 by the same 2^k bound (exists_lt_two_pow_iff_eq_two). Strictly, Stephenson-Zhang gives subexponential, not polynomial, growth; polynomial follows only after n = 2 is forced. The 'degree-k piece has rank d_k' identification is the CupHilbert hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "2c6b9e21fb3a",
+          "ts": "b471b8b658af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-n46-2026-12-18b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:26:37.319Z",
+        "reviewed_sha": "52abbd29141425038cece0504c3d1f046581c4bc",
+        "evidence": "Item 1 matches transcription_fibre_rank_two_statement conjunct 1 (choose 2 = 1 iff n=2; RankNaturality n s 1 -> n=2), with the base-change step correctly marked as hypothesis. Item 2 matches bichon_rank_two_discriminant_identities (all 9 conjuncts) and rank_two_emergent_unitarity (G, H, E_std identities) over an ordered field. Reworded item 3: premise is polynomial growth with Clebsch-Gordan ranks = ClebschGordan + nonneg + PolyBounded -> rank V1 = 2 and rank Vk = k+1 (rank_two_of_clebschGordan, eq_succ_of_two). The Noetherian 3(b) sentence is presented as a cited chain and matches VacuumRingNoetherianRank.eq_two_of_noetherian: Zhang = CupHilbert, Stephenson-Zhang = NoetherianSubexp (named hypotheses with no instances), and the proved count (subexp -> some d_k < 2^k -> n=2). The proof's d_k >= 2^k argument matches exists_lt_two_pow_iff_eq_two. TranscriptionFibreRankTwo.lean, VacuumRingNoetherianRank.lean compile clean.",
+        "notes": "Minor/non-blocking: (a) the .ts 2026-12-08 status authorNote still says item 3 derives from 'named choice N46' and cites polyBounded_iff_eq_two/rank_two_and_emergent_unitarity; update it to the polynomial-growth premise and the cited Noetherian chain. (b) Zhang 1998 and Stephenson-Zhang are stated over a field (SZ also needs locally finite, generated in degree 1); the vacuum ring is over R, so the narrative could say 'over a field / after base change'. (c) stephenson-zhang1997.json says bibliographic data not yet checked against the publisher."
+      },
+      {
+        "field_hash": {
+          "md": "d481bbaf0431",
+          "ts": "b471b8b658af",
+          "lean": "1dff38f9c44f",
+          "lean_statement": "22893bfa3a0c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vacuum-algebra-qu-sweep-2026-12-19",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T00:46:38.118Z",
+        "reviewed_sha": "1bdf5173d72d2764064ba19eeb11911d012ea442",
+        "evidence": "Re-read after the owner-approved rename (card 2026-12-18 19:15Z): the only change is the term 'Noetherian vacuum ring' -> 'Noetherian vacuum algebra' in the attribution clause, naming condition 3(b); the statement, narrative proof and lean.ref are unchanged, and the previous pass of 2026-12-18 still describes them."
+      },
+      {
+        "field_hash": {
+          "md": "7c7f420b0119",
+          "ts": "7ee446c5c16d",
+          "lean": "a224e2097e95",
+          "lean_statement": "f6fdb7aa7bc7"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:46:40.407Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "severity": "major",
+        "evidence": "FunctorialQOUModelsAndNaturality.lean:1488-1501 rank_two_and_emergent_unitarity: conjunct 1 is only (n.choose 2 = 1 <-> n = 2); conjunct 2 is the GL2 normal form + positive-definite H. transcription-fibre-rank-two.md item 1 states 'forcing n = 2 and rank tau(V_k) = k+1' outright, while the proof says it assumes base-change compatibility (fibre-rank naturality) and the .ts 2026-12-07 note says item 1 is Conditional.",
+        "notes": "Item 2 agrees in full (bichon_rank_two_discriminant_identities + rank_two_emergent_unitarity, ordered field, no sqrt, no sorry/axiom by grep); item 3 agrees via FibreRankGrowth.polyBounded_iff_eq_two / eq_succ_of_two (not the ref). Item 1 is only arithmetic in Lean and overstated in prose. Proposed fix: label item 1 conditional on conj:fibre-rank-naturality in the statement, and make lean.ref (or a wrapper) cover item 2's discriminant identities and item 3."
+      },
+      {
+        "field_hash": {
+          "md": "a9c6bd4ac033",
+          "ts": "d97d8ff2727a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review3-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:42:36.588Z",
+        "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
+        "notes": "transcription_fibre_rank_two_statement covers all three items: (1) C(n,2) = 1 iff n = 2 and n = 2 under RankNaturality n s 1, which is the count the item reduces to once its base-change hypothesis gives rank C(n,2); (2) the Bichon identities, rational G with G^T E G = E_std and positive-definite H over an ordered field, q > 0, q != 1; (3) n = 2 and rank V_k = k + 1 from Clebsch-Gordan and polynomial growth. No sorry/axiom; the algebra checks (trace identity, E_std loop equation) are correct and the proof explains each item."
+      },
+      {
+        "field_hash": {
+          "md": "a9c6bd4ac033",
+          "ts": "f109feddef44"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review4-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:04:58.074Z",
+        "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
+        "severity": "major",
+        "evidence": "transcription-fibre-rank-two.md:1 'fundamental source object V_0 whose transcribed fibre tau(V_0) = R^n'; :21 'the simple objects V_k, with V_0 = 1 and V_1 the fundamental object ... d_0 = 1, d_1 = n'",
+        "notes": "Items 1 and 3 match transcription_fibre_rank_two_statement and item 2 matches bichon_rank_two_discriminant_identities + rank_two_emergent_unitarity (IsBichonRank2Matrix = det != 0 and 2ad-b^2-c^2 = -(q+1/q)det; all identities rechecked); the proof explains each item. But item 3 reuses V_0 for the unit (V_0 = 1, V_1 fundamental) while the preamble fixes V_0 as the fundamental object with tau(V_0) = R^n, so read literally n = 1; and the proof never names the item-2 declarations, which lean.ref does not reach. Fix: rename item 3's family (e.g. W_k with W_0 = 1, W_1 = V_0) and add one sentence in the item-2 proof citing bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity as its formal check."
+      },
+      {
+        "field_hash": {
+          "md": "0fbaa8271d37",
+          "ts": "f109feddef44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-nz-review5-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:07:15.801Z",
+        "reviewed_sha": "d27ce13a0cdd1f16c576e7c9e4e9c776e9bcf304",
+        "notes": "Items 1 and 3 match transcription_fibre_rank_two_statement (choose-2 arithmetic, RankNaturality n s 1 -> n = 2, ClebschGordan + nonneg + PolyBounded -> rank 2 and k+1) and item 2 matches bichon_rank_two_discriminant_identities and rank_two_emergent_unitarity, which the proof now cites; item 3 uses W_k with W_1 = V_0, removing the V_0 clash. All identities rechecked (loop equation in off-diagonal basis, H = G^{-T}G^{-1}); no numbers or history wording."
+      },
+      {
+        "field_hash": {
+          "md": "ae3a684a4c7b",
+          "ts": "b477541799e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cited-results-in-lean",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T16:45:33.000Z",
+        "reviewed_sha": "6d214469023bcb18c309c20637e75009fdf18eed",
+        "evidence": "Read statement, proof block, MathlibExt/RankTwoPairing.lean, CupAlgebraNoetherian.lean, VacuumAlgebraNoetherianIff.lean and MathlibExt/TranscriptionFibreRankTwo.lean side by side.",
+        "notes": "Reviewed by the agent that edited the block. transcription_fibre_rank_two bundles the three items. Item 2: sq_sub, sq_add, det_line, isCompl_line, exists_std_iff, exists_std_of_isLocalRing, exists_std_of_pid, gram_pos. Item 3: rank_two_of_noetherian, isNoetherianAlg_iff, isNoetherianRing_two, isNoetherianRing_op_two, not_isNoetherianRing_of_three_le. Item 1 unchanged. Stated as hypotheses: the base change of item 1, the Clebsch-Gordan rule and growth bound or Noetherian condition of item 3."
+      },
+      {
+        "field_hash": {
+          "md": "3f7af0486242",
+          "ts": "b477541799e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T16:23:38.485Z",
+        "evidence": "Verified byte-for-byte that folio/meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two.md differs from prior PASS-attested main (ae3a684a4c7b) ONLY by pure symbol alpha-renaming V_0 -> V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.",
+        "notes": "Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -> V_f rename (PR #15439) onto current origin/main."
+      },
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T01:21:46Z",
+        "reviewed_sha": "7849b9ed6105ac8775f433fb1054957713929f66",
+        "field_hash": {
+          "md": "e1f4fead77cf",
+          "ts": "cf431a39320f",
+          "proof_md": "68b5a94c4ffa"
+        },
+        "result": "pass",
+        "evidence": "The three items were compared with transcription_fibre_rank_two. Since 68fc8ac1c4 only the references to the retired conjecture changed: item 1 states its base-change hypothesis in full and no longer cites the conjecture, which changes no claim. Item 1 in Lean is the count C(n,2) = 1 iff n = 2 and the step from the ranks; the base change itself is a hypothesis in the text. Item 2 was checked by hand (the two identities, the determinant of E + pE^T, the change of basis) and item 3 was compared with the Lean statement; its Noetherian part rests on the Lean proof, of which the text is an outline. Remark for the author: the note of 2026-12-08 in the .ts still names conj:fibre-rank-naturality and has no later note that says it is retired. The Lean was compiled at this commit (93 modules, no error, no sorry); the declaration named in lean.ref depends only on propext, Classical.choice and Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "c07e789a4500",
+          "ts": "b9018f6f2539",
+          "lean": "4f0a7177181e",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "fde85ef29f2ade197e5fb99bc4051c5f9f900763",
+        "evidence": "The three items are unchanged and match transcription_fibre_rank_two_statement. Only the remark, marked as not part of the statement, changed: every rank n >= 3 is exists_fibre_three_le and the bound n <= |delta| for a unitary functor is card_sq_le_normSq_loop."
+      },
+      {
+        "field_hash": {
+          "md": "e1bfaabaf3ce",
+          "ts": "b9018f6f2539",
+          "lean": "4f0a7177181e",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fc9fd337b1e3c1c89fce2e51a77486be84f67a8",
+        "evidence": "Re-checked 2026-12-29 by the agent that made the edit, by diff against the text of the last pass: the only change is the name 'condition 3(b)' to 'axiom N0' in a gloss on hypothesis w = tau(eta). Mathematical statement, narrative proof and Lean are unchanged, so the last verdict carries over. Not an independent re-review."
+      },
+      {
+        "field_hash": {
+          "md": "c212769b5222",
+          "ts": "b9018f6f2539",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the sentence that names axiom N0 moved from the Noetherian case to the growth case. Both cases are in the Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "0cf38643d6d8",
+          "ts": "b9018f6f2539",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-delta (md c212769b5222) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "2b014fa98fb3",
+          "ts": "3d81afb6417f",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against MathlibExt.TranscriptionFibreRankTwo.transcription_fibre_rank_two: items 1-3 (classical specialization n=2, Bichon rank-2 standard form and emergent positive-definite metric, polynomial growth / Noetherian vacuum algebra iff n <= 2) match Lean verbatim; only Option B degree-two explicitness and L4b cleanup were applied.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "0cf38643d6d8"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "c0c8481ea02c",
+          "ts": "3d81afb6417f",
+          "lean": "9e883dbde110",
+          "lean_statement": "2dafdd2e091e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against CompactQuantumMetrics/TranscriptionFibreRankTwo.lean :: transcription_fibre_rank_two over [CommRing R]: (1) q -> 1 exterior-square specialization binom(n,2) = 1 iff n = 2; (2) GL_2(R) Bichon loop-equation identities, kernel splitting R^2 = L + L' when q^2 - 1 in R^x, standard form iff L free of rank 1, and ordered-ring positivity of (G G^T)^{-1}; (3) n = 2 from polynomial growth or Noetherian cup algebra over nonzero Noetherian CommRing R.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
+      }
+    ]
+  }
+}

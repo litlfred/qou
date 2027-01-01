@@ -18,6 +18,7 @@ open TopCat
 
 variable {F K : SSet.{u}} {n m l : ℕ}
 
-theorem sum_eq_one (t : simplex.{u} m) : ∑ i : Fin (m + 1), t.down.1 i = 1 := t.down.2
+theorem sum_eq_one (t : simplex.{u} m) : ∑ i : Fin (m + 1), t.down.1 i = 1 :=
+  sum_coords t
 
 end SSet

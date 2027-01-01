@@ -1,4 +1,5 @@
 {
+ "scriptFile": "forest_count_binding_test.py",
  "model": "B_F(A) = eps*(3A-1)",
  "prereg": "PREREGISTRATION.md Addendum C",
  "rows": [

@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kani-rosen1989",
+  "type": "article-journal",
+  "title": "Idempotent relations and factors of Jacobians",
+  "author": [
+    {
+      "family": "Kani",
+      "given": "E."
+    },
+    {
+      "family": "Rosen",
+      "given": "M."
+    }
+  ],
+  "container-title": "Mathematische Annalen",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "volume": "284",
+  "page": "307-328",
+  "issue": "4",
+  "DOI": "10.1007/BF01442878",
+  "URL": "https://doi.org/10.1007/BF01442878",
+  "note": "verified 2026-12-27 on the Geodesic (mathdoc) BibTeX export MAN_1989__284_4_164555 (title, authors, volume, number, pages, 1989). The DOI is from the Springer link in the search result."
+}

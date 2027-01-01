@@ -1,7 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
+export default proposition({
+  label: "prop:q-hecke-eigenvalue",
+  renamedFrom: ["conj:q-hecke-eigenvalue"],
+  proofs: ["prf:q-hecke-eigenvalue"],
+  lean: { ref: "qou:CategoryTheory.Eigenobject.eigenvalue_unique", validation: "leanok" },
+  title: "An eigensheaf determines its eigenvalue",
+  uses: ["def:q-hecke-eigensheaf"],
+  cites: ["frenkel2007"],
+  tags: ["geometric-langlands", "hecke-algebra", "eigensheaf"],
   authorNotes: [
+    { kind: "status", date: "2026-12-28", body: "Restated and proved (bean qou-skf0); Lean in `MathlibExt/CategoryTheory/EigenobjectSkyscraper.lean`. The earlier conjecture assumed that a fibre functor is rigid in the sense that specialisation and residues determine the eigenvalue, and concluded the same. That assumption fails on a curve of genus at least one without singular points. The true uniqueness starts from the eigensheaf." },
     {
       kind: "status",
       date: "2026-12-16",
@@ -19,15 +28,4 @@ export default conjecture({
         "`antisymmetric_eigenvalue := fun p => -(sp.field p)⁻¹`.",
     },
   ],
-  label: "conj:q-hecke-eigenvalue",
-  proofs: ["prf:q-hecke-eigenvalue-sketch"],
-  renamedFrom: ["prop:q-hecke-eigenvalue"],
-  lean: { ref: "qou:QOU.QGeometricLanglands.q_hecke_eigenvalue", validation: "not_checked" },
-  title: "$q$-Hecke eigenvalues from the fibre functor",
-  uses: [
-    "def:q-hecke-eigensheaf",
-    "quantum-observable-universe:rem:fibre-functor-rigidity",
-  ],
-  cites: ["frenkel2007"],
-  tags: ["geometric-langlands", "hecke-algebra", "fiber-functor"],
 });

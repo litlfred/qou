@@ -15,11 +15,13 @@
   "requirements"
  ],
  "summary": {
-  "candidates": 3,
+  "candidates": 5,
   "by_kind": {
-   "recommendation": 3
+   "recommendation": 3,
+   "remark": 1,
+   "definition": 1
   },
-  "formalization_candidates": 0
+  "formalization_candidates": 2
  },
  "candidates": [
   {
@@ -66,6 +68,39 @@
    "formalization_candidate": false,
    "route_to": "l2-dak-authoring",
    "aspect": "requirements"
+  },
+  {
+   "kind": "remark",
+   "source_kind": "rem",
+   "number": "1",
+   "name": "Orthogonal and semi-orthogonal representations",
+   "statement": "After Theorem 2.2: at q = 1 the representations (2.3) are Young's orthogonal representations; the square roots can be avoided by semi-orthogonal representations; and over any field k the Hecke algebra H_n(q) has the matrix decomposition of the group algebra of S_n in characteristic 0 if 1 + q + ... + q^(r-1) is nonzero for r = 1, ..., n.",
+   "section_file": "sections/page-017.md",
+   "section_title": "page 17",
+   "pages": "17-17",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Imported result: attribute to the source. Ingestion creates no Lean. When a folio cites it, escalate it (cited-result-escalation): state it in Lean as a named hypothesis linked to this claim, then prove it; never `sorry`.",
+   "route_to": "formalizer",
+   "fair_use": "short statement in our own words of a cited result; read the source for the full statement",
+   "added_by_hand": true
+  },
+  {
+   "kind": "definition",
+   "source_kind": "definition",
+   "number": "2.4",
+   "name": "(k, l)-diagrams",
+   "statement": "For 1 <= k <= l - 1, a Young diagram is a (k, l)-diagram if it has at most k rows and lambda_1 - lambda_k <= l - k.",
+   "section_file": "sections/page-019.md",
+   "section_title": "Page 19",
+   "pages": "19-19",
+   "evidence_location": "in-paper",
+   "external_refs": [],
+   "formalization_candidate": true,
+   "formalization_note": "Stated in Lean: `MathlibExt/KLDiagram.lean`, `IsKLDiagram` and `isKLDiagram_iff`.",
+   "route_to": null,
+   "fair_use": "agent paraphrase locating a result; read the source for the full statement"
   }
  ]
 }

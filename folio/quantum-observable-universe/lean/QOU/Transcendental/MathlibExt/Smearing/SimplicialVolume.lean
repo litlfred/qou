@@ -54,7 +54,7 @@ theorem Geom.Quot.mul_gromovNorm_fund_le (h : g.Quot ν p) (hg : g.Full) (hν : 
     V * GromovNorm.gromovNorm (TopCat.of M) (m + 1)
       (GromovSingularChains.toGromov ℝ M (m + 1) z.1) ≤ (μ univ).toReal := by
   obtain ⟨I, hI⟩ := h.exists_cochain
-  have hcount := (h.count hν hf hI hμ z (h.cover.marks_of_fund hg ho hz)).1
+  have hcount := (h.count hν hf hI hμ z (h.cover.marks_of_fund hg ho hz) MeasurableSet.univ).1
   have hloc := h.cov.isLocalHomeomorph
   have hne : Nonempty M := inferInstance
   have key := S.mul_gromovNorm_le (n := m) η hloc.isOpenMap h.surj (fun y => by

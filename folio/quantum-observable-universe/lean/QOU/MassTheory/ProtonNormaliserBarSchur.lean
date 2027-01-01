@@ -9,7 +9,7 @@ import QOU.MassTheory.ProtonQ3SchurElement
 /-!
 # The bar-invariant Schur normaliser of `H₃(q)` is `[3]_q!`, so `k = 0`
 
-Scope-(a) negative for `conj:proton-normaliser-kl-coordinate`
+Lean source of `prop:sign-line-bar-normaliser`
 (audit `docs/audits/2026-11-21-proton-q3-kl-coordinate.md`, round 13).
 
 `F_Bor` uses the normaliser `c_sign = [3]_q!·q⁻³` (`fBor_normaliser_eq_schurSign`), with the

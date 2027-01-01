@@ -12,7 +12,7 @@ Bean `qou-serz` (lead from `qou-j0m5`; related `qou-jbnv`). Companion of
 `NeutronOuterRadiativeCorrection`, which handles the outer correction.
 
 **What the inner correction is (literature).** The universal inner correction to
-superallowed and neutron decay is ([marcianosirlin2006], [seng2018])
+superallowed and neutron decay is ([marciano-sirlin2006], [seng2018])
 
   `Δ_R^V = (α/2π) [3 ln(M_Z/m_p) + ln(M_Z/M_A) + 2 C_Born + A_g] + 2 □^{VA}_{γW}`,
 
@@ -45,7 +45,7 @@ The axial correction `δ_RC^λ` ([cirigliano2022], eqs. 12–15) is the same box
 the axial current; its EFT form carries low-energy constants with no corpus counterpart. It is
 recorded as open in the audit, with no class.
 
--- Ref: [marcianosirlin2006] W. J. Marciano, A. Sirlin, PRL 96 (2006) 032002.
+-- Ref: [marciano-sirlin2006] W. J. Marciano, A. Sirlin, PRL 96 (2006) 032002.
 -- Ref: [seng2018] C.-Y. Seng, M. Gorchtein, H. H. Patel, M. J. Ramsey-Musolf,
 --      PRL 121 (2018) 241804, arXiv:1807.10197.
 -- Ref: [cirigliano2022] V. Cirigliano et al., PRL 129 (2022) 121801, arXiv:2202.10439.

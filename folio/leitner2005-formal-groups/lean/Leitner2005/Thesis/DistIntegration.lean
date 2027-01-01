@@ -126,7 +126,7 @@ structure SkewData where
   /-- The bracket `π(η, ζ)` of two letters, `η > ζ`. -/
   π : ι × ℕ → ι × ℕ → MA (ι × ℕ) R
   /-- `π` is filtered. -/
-  filtered : ∀ η ζ, ∀ w ∈ (π η ζ).support,
+  filtered : ∀ η ζ, ∀ w ∈ (π η ζ).coeff.support,
     wsum (fun x : ι × ℕ => p ^ x.2) (FreeMonoid.toList w) < p ^ η.2 + p ^ ζ.2
   /-- `π` has internal symmetry. -/
   internal : ∀ η ζ, η.1 = ζ.1 → π η ζ = 0
@@ -183,13 +183,25 @@ lemma evalMA_letters {X D : Type*} [DecidableEq X] [Ring D] [Algebra R D] (F : M
   rw [← evalMA_comp]
   congr 1
   have : DistPresentationData.evalMA R (fun x : X => (ofW [x] : MA X R)) = AlgHom.id R _ := by
-    refine MonoidAlgebra.algHom_ext fun w => ?_
+    refine MonoidAlgebra.algHom_ext (fun w => ?_) (Subsingleton.elim _ _)
     change DistPresentationData.evalMA R (fun x : X => (ofW [x] : MA X R)) (ofW w.toList) =
       ofW w.toList
     induction w.toList with
     | nil => rw [ofW_nil, map_one]
     | cons x w ih => rw [ofW_cons, map_mul, ih, evalMA_letter]
   exact congrArg (fun F => F z) this
+
+/-- `evalMA_letters` for a homomorphism to a tensor product of algebras. -/
+lemma evalMA_letters_tensor {X A B : Type*} [DecidableEq X] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+    (F : MA X R →ₐ[R] A ⊗[R] B) (z : MA X R) :
+    DistPresentationData.evalMA R (fun x => F (ofW [x])) z = F z :=
+  evalMA_letters F z
+
+/-- `evalMA_comp` for a homomorphism to a tensor product of algebras. -/
+lemma evalMA_comp_tensor {X D A B : Type*} [Ring D] [Algebra R D] [Ring A] [Algebra R A] [Ring B] [Algebra R B]
+    (g : X → D) (F : D →ₐ[R] A ⊗[R] B) (z : MA X R) :
+    F (DistPresentationData.evalMA R g z) = DistPresentationData.evalMA R (fun x => F (g x)) z :=
+  evalMA_comp g F z
 
 /-- Letters of one axis commute in `D`. -/
 lemma q_comm_axis {η ζ : ι × ℕ} (h : η.1 = ζ.1) :
@@ -320,7 +332,8 @@ lemma ThetaDelta_letter (x : ι × ℕ) :
   rw [DeltaT, evalMA_letter]
   change Algebra.TensorProduct.map (Theta S hH hc x.1) (Theta S hH hc x.1)
     (comulLin R ι (ltr p x)) = _
-  rw [comulLin_single, map_sum, map_sum, map_sum]
+  rw [comulLin_single, map_sum, map_sum]
+  refine (map_sum (Algebra.TensorProduct.map (Theta S hH hc x.1) (Theta S hH hc x.1)) _ _).trans ?_
   refine Finset.sum_congr rfl fun y hy => ?_
   obtain ⟨h1, h2⟩ := antidiagonal_axis ((@Finset.mem_antidiagonal _ _ (_) _ _).mp hy)
   rw [TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul]
@@ -342,13 +355,13 @@ lemma DeltaT_letter_mem (x : ι × ℕ) :
 lemma evalMA_qqDelta (z : MA (ι × ℕ) R) :
     DistPresentationData.evalMA R (fun x => qq (S.data H) (DeltaT H p (ofW [x]))) z =
       qq (S.data H) (DeltaT H p z) :=
-  evalMA_letters ((qq (S.data H)).comp (DeltaT H p)) z
+  evalMA_letters_tensor ((qq (S.data H)).comp (DeltaT H p)) z
 
 /-- On words of one axis, `(q ⊗ q) ∘ Δ̃` is `(Θ_i ⊗ Θ_i) ∘ Δ`. -/
 lemma qqDelta_axis {i : ι} {z : MA (ι × ℕ) R}
     (hz : z ∈ wordSpan (R := R) {x : ι × ℕ | x.1 = i}) : qq (S.data H) (DeltaT H p z) =
       ThetaDelta S hH hc i (DistPresentationData.evalMA R (gen H p) z) := by
-  rw [evalMA_comp, ← evalMA_qqDelta]
+  refine (evalMA_qqDelta S z).symm.trans (Eq.trans ?_ (evalMA_comp_tensor _ _ z).symm)
   refine evalMA_congr (fun x hx => ?_) hz
   obtain rfl : x.1 = i := hx
   exact (ThetaDelta_letter S hH hc x).symm
@@ -381,7 +394,9 @@ lemma DeltaD_rel :
     simp only [map_add, map_mul]
     rcases Prod.Lex.toLex_lt_toLex.mp (show toLex ζ < toLex η from hlt) with h | ⟨h, -⟩
     · rw [hm η ζ h, ← qq_commutator (S.data H) (fun a ha b hb => ?_) (DeltaT_letter_mem hH η)
-        (DeltaT_letter_mem hH ζ), add_sub_cancel]
+        (DeltaT_letter_mem hH ζ)]
+      · symm
+        exact add_sub_cancel (qq (S.data H) (DeltaT H p (ofW [ζ])) * qq (S.data H) (DeltaT H p (ofW [η]))) _
       refine le_of_lt (show toLex b < toLex a from Prod.Lex.toLex_lt_toLex.mpr (Or.inl ?_))
       rw [show a.1 = η.1 from ha, show b.1 = ζ.1 from hb]
       exact h
@@ -569,6 +584,17 @@ lemma exists_basis : ∃ b : Module.Basis (ι →₀ ℕ) R (S.data H).Presented
   change e.symm (Lam S H μ) = μ
   rw [← he]; exact e.symm_apply_apply μ
 
+include hgs in
+/-- `D = TX / I` is isomorphic as a module to `Dist(H)`: the word `w_J` of the basis element `m_J`
+of `Dist(H)` goes to the class of the same word. -/
+theorem exists_linearEquiv : ∃ Γ : DistConvAlg H ≃ₗ[R] (S.data H).PresentedAlg,
+    ∀ J, Γ (ofDist H (mbasis H p J)) = S.q H (ofW (word p J)) := by
+  obtain ⟨b, hb⟩ := exists_basis (H := H) hgs
+  let Γ : Dist R ι ≃ₗ[R] (S.data H).PresentedAlg := b.repr.symm
+  refine ⟨Γ, fun J => ?_⟩
+  change b.repr.symm (mbasis H p J) = _
+  rw [LinearEquiv.symm_apply_eq, ← Lam_mbasis, hb]
+
 /-! ### Proposition 6.2.13 -/
 
 include hH hc hgs hm in
@@ -591,7 +617,7 @@ theorem integration : ∃ G : FormalGroupLaw R ι, DistCommutativeModel.IsOneGeo
     apply b.repr.injective; rw [hb, Module.Basis.repr_self]
   have hbO : ∀ J, b J = orderedMono (dpow S hH hc) coords J := fun J => by
     rw [hbL]
-    exact (Lam_list S hH hc coords (Finset.sort_sorted_lt _) J
+    exact (Lam_list S hH hc coords ((List.sortedLT_iff_pairwise.mp (Finset.sortedLT_sort _))) J
       fun j hj => absurd (mem_coords j) hj).1
   have hb0 : b 0 = 1 := by rw [hbO, orderedMono_zero _ (dpow_zero S hH hc)]
   have hdp : ∀ j m, DeltaD hH hc hm (dpow S hH hc j m) =
@@ -600,7 +626,8 @@ theorem integration : ∃ G : FormalGroupLaw R ι, DistCommutativeModel.IsOneGeo
     rw [dpow, DeltaD_Theta hH hc hm (single_mem_axisSub (single_mem_axisIdx j m))]
     change Algebra.TensorProduct.map (Theta S hH hc j) (Theta S hH hc j)
       (comulLin R ι (Finsupp.single (Finsupp.single j m) 1)) = _
-    rw [comulLin_axis, map_sum]
+    rw [comulLin_axis]
+    refine (map_sum (Algebra.TensorProduct.map (Theta S hH hc j) (Theta S hH hc j)) _ _).trans ?_
     refine Finset.sum_congr rfl fun q _ => ?_
     exact Algebra.TensorProduct.map_tmul (Theta S hH hc j) (Theta S hH hc j)
       (ofDist H (Finsupp.single (Finsupp.single j q.1) 1))
@@ -652,7 +679,7 @@ theorem integration : ∃ G : FormalGroupLaw R ι, DistCommutativeModel.IsOneGeo
     rw [hp'] at hr
     have hr' := congrArg e hr
     rw [map_sub, map_mul, map_mul, hgen, hgen] at hr'
-    rw [hr']
+    refine hr'.trans ?_
     have : ∀ z, e (S.q H z) = DistPresentationData.evalMA R (gen G p) z := fun z => by
       rw [← evalMA_letters (S.q H) z]
       refine (evalMA_comp _ e.toAlgHom z).trans ?_
@@ -682,9 +709,9 @@ def ofGroup : SkewData (R := R) (ι := ι) p where
 lemma ofGroup_data : (ofGroup p hc hgeo).data H = presData G p := by
   have h : (presData H p).Fpow = (presData G p).Fpow :=
     funext fun η => (toMA_gen_pow hgeo p η).symm
-  have key : ∀ (F F' : ι × ℕ → MA (ι × ℕ) R) (h1 : ∀ η, ∀ w ∈ (F η).support,
+  have key : ∀ (F F' : ι × ℕ → MA (ι × ℕ) R) (h1 : ∀ η, ∀ w ∈ (F η).coeff.support,
       wsum (presData G p).wt (FreeMonoid.toList w) < (presData G p).p * (presData G p).wt η)
-      (h2 : ∀ η, ∀ w ∈ (F' η).support,
+      (h2 : ∀ η, ∀ w ∈ (F' η).coeff.support,
       wsum (presData G p).wt (FreeMonoid.toList w) < (presData G p).p * (presData G p).wt η),
       F = F' → ({ presData G p with Fpow := F, Fpow_wt := h1 } : DistPresentationData _ R _) =
         { presData G p with Fpow := F', Fpow_wt := h2 } := by
@@ -700,16 +727,18 @@ include hgeo in
 lemma qqDelta_group (z : MA (ι × ℕ) R) : qq (presData G p) (DeltaT H p z) =
     Algebra.TensorProduct.map (presEquiv p G).symm.toAlgHom (presEquiv p G).symm.toAlgHom
       (comul G (DistPresentationData.evalMA R (gen G p) z)) := by
-  have h := evalMA_comp (gen G p) ((Algebra.TensorProduct.map (presEquiv p G).symm.toAlgHom
+  have h := evalMA_comp_tensor (gen G p) ((Algebra.TensorProduct.map (presEquiv p G).symm.toAlgHom
     (presEquiv p G).symm.toAlgHom).comp (comul G)) z
   refine Eq.trans ?_ h.symm
-  refine (evalMA_letters ((qq (presData G p)).comp (DeltaT H p)) z).symm.trans ?_
+  refine (evalMA_letters_tensor ((qq (presData G p)).comp (DeltaT H p)) z).symm.trans ?_
   congr 2
   funext x
   rw [AlgHom.comp_apply, DeltaT, evalMA_letter]
   change _ = Algebra.TensorProduct.map (presEquiv p G).symm.toAlgHom
     (presEquiv p G).symm.toAlgHom (comulLin R ι (ltr p x))
-  rw [comulLin_single, map_sum, map_sum, map_sum]
+  rw [comulLin_single, map_sum, map_sum]
+  refine Eq.trans ?_ (map_sum (Algebra.TensorProduct.map (presEquiv p G).symm.toAlgHom
+    (presEquiv p G).symm.toAlgHom) _ _).symm
   refine Finset.sum_congr rfl fun y hy => ?_
   obtain ⟨h1, h2⟩ := antidiagonal_axis ((@Finset.mem_antidiagonal _ _ (_) _ _).mp hy)
   have key : ∀ {i : ι} {μ : Dist R ι}, μ ∈ axisSub i →

@@ -191,7 +191,7 @@ namespace VolumeLoopData
 
 variable {V : C}
 
-/-- The cap of condition (iii): the antisymmetrisation `π : V ⊗ V ⟶ Λ²V` followed by the volume
+/-- The cap of axiom W2: the antisymmetrisation `π : V ⊗ V ⟶ Λ²V` followed by the volume
 isomorphism `Λ²V ≅ 𝟙`. -/
 def ofExteriorSquare {L : C} (proj : V ⊗ V ⟶ L) (vol : L ≅ 𝟙_ C) (cup : 𝟙_ C ⟶ V ⊗ V) :
     VolumeLoopData V where
@@ -239,7 +239,7 @@ section Adjoint
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C]
 
-/-- **Adjoint observability** (condition (ii) of `def:quantum-observable-universe`): a nonzero
+/-- **Adjoint observability** (axiom N1 of `def:quantum-observable-universe`): a nonzero
 subobject `Ad ⟶ A` killed by the counit, with no nonzero invariant `𝟙 ⟶ Ad`. -/
 structure AdjointObservability {A : C} (counit : A ⟶ 𝟙_ C) where
   /-- The adjoint object. -/

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-tannaka-dual-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:tannaka-dual-remark",
+  "kind": "remark",
+  "title": "The Tannaka dual as an emergent gauge group",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-tannaka-dual"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-tannaka-dual",
+  "cites": [
+    "references/saavedra-rivano1972",
+    "references/deligne1990"
+  ],
+  "tags": [
+    "category-theory",
+    "tannaka-krein",
+    "gauge-group",
+    "fibre-functor"
+  ],
+  "text": "tannaka-dual-remark.md",
+  "provenance": "authored"
+}

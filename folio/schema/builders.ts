@@ -30,6 +30,9 @@ export {
   chapterRef,
   paper,
   paperRef,
+  compositePublication,
+  compositePublicationPartRef,
+  compositePublicationRef,
   folio,
   document,
 } from "../../cat-harness-tools/schemas/builders";

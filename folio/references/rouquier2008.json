@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "rouquier2008",
+  "type": "article",
+  "title": "2-Kac-Moody algebras",
+  "author": [
+    {
+      "family": "Rouquier",
+      "given": "Raphaël"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2008
+      ]
+    ]
+  },
+  "number": "arXiv:0812.5023",
+  "URL": "https://arxiv.org/abs/0812.5023",
+  "note": "verified 2026-12-27 on the arXiv API record 0812.5023 (title, author, submitted 30 Dec 2008, no journal reference)."
+}

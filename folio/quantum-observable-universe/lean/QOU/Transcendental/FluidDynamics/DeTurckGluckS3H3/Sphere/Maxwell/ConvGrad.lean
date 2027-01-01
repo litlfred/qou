@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Maxwell`.
 
 Archimedean step: T3 `conv_grad`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
 -/
 
 set_option autoImplicit false
@@ -40,7 +40,8 @@ theorem conv_grad {f : S3 → ℝ} (h : CDiff 1 f) (hV : ∀ x, V x = grad f x) 
   · rw [neg_zero, integral_congr_ae ((ae_ne 1).mono e)] at key
     exact key
   · have := ((h.hasFlow y).deriv a z).smul (hasDerivAt_ker (-1) a hz (hasDerivAt_const (0 : ℝ) (bas a)))
-    simpa only [flow_zero] using this
+    simp only [flow_zero] at this
+    exact this
   · refine tendsto_const_nhds.congr fun z => ?_
     have : ∑ a, -im z a • f (y * z) • ker (-1) z (bas a) = 0 := by
       refine PiLp.ext fun i => ?_

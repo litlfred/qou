@@ -400,7 +400,7 @@ theorem formB_loop_chord_identity {R : Type*} [CommRing R] (q : Rˣ) (A : R) :
     qIntBalU q 2 * (A - ((q : R) - (↑q⁻¹ : R)) ^ 2) =
       (A + 4) * qIntBalU q 2 - (qIntBalU q 2) ^ 3 := by
   have h2 : qIntBalU q 2 = (q : R) + (↑q⁻¹ : R) := by
-    simp only [qIntBalU, sum_range_succ, sum_range_zero]; ring
+    simp only [qIntBalU, QStep.qIntSym, sum_range_succ, sum_range_zero]; ring
   have hqi : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
   rw [h2]
   linear_combination 4 * ((q : R) + (↑q⁻¹ : R)) * hqi
@@ -421,9 +421,9 @@ theorem formB_strictMono_in_q_ordered
     A₁ < A₂ := by
   have htree_lt : emTreeU q₁ < emTreeU q₂ := (emTreeU_strictMono_and_secant_ge_90 hq1 hlt).2.2
   have h2_eq1 : qIntBalU q₁ 2 = symmChordPow q₁ 1 := by
-    unfold qIntBalU symmChordPow; simp only [sum_range_succ, sum_range_zero]; ring
+    unfold qIntBalU QStep.qIntSym symmChordPow; simp only [sum_range_succ, sum_range_zero]; ring
   have h2_eq2 : qIntBalU q₂ 2 = symmChordPow q₂ 1 := by
-    unfold qIntBalU symmChordPow; simp only [sum_range_succ, sum_range_zero]; ring
+    unfold qIntBalU QStep.qIntSym symmChordPow; simp only [sum_range_succ, sum_range_zero]; ring
   have hc1 := symmChordPow_ge_two_and_strictMono hq1 hlt (m := 1) (by omega)
   have hq2_1_le3 : qIntBalU q₁ 2 ≤ 3 := by
     have hinv1 := unit_inv_pos_and_le_one q₁ hq1
@@ -510,11 +510,11 @@ theorem formB_band_110_112_uniqueness_and_monotonicity_rat :
       z0 ≤ 1 → 0 ≤ μ₁ → 3 * μ₁ ≤ 1 → 125 ≤ A₁ → 125 ≤ A₂ →
       formBCleared q₁ z0 μ₁ A₁ = 0 → formBCleared q₂ z0 μ₁ A₂ = 0 → A₁ < A₂) := by
   have htree_lo : (128 : ℚ) < emTreeU qBandLo := by
-    unfold emTreeU qBandLo qIntBalU
+    unfold emTreeU qBandLo qIntBalU QStep.qIntSym
     simp only [sum_range_succ, sum_range_zero]
     norm_num
   have htree_hi : emTreeU qBandHi < 146 := by
-    unfold emTreeU qBandHi qIntBalU
+    unfold emTreeU qBandHi qIntBalU QStep.qIntSym
     simp only [sum_range_succ, sum_range_zero]
     norm_num
   have hband_tree : ∀ q : ℚˣ, (110 : ℚ) / 100 ≤ (q : ℚ) → (q : ℚ) ≤ 112 / 100 →
@@ -541,7 +541,7 @@ theorem formB_band_110_112_uniqueness_and_monotonicity_rat :
     have hq1 : (1 : ℚ) ≤ (q : ℚ) := by linarith
     have hinv := unit_inv_pos_and_le_one q hq1
     have hq2_le3 : qIntBalU q 2 ≤ 3 := by
-      unfold qIntBalU; simp only [sum_range_succ, sum_range_zero]
+      unfold qIntBalU QStep.qIntSym; simp only [sum_range_succ, sum_range_zero]
       linarith [hhi, hinv.2]
     have hH : qIntBalU q 2 * μ₁ ≤ 1 := by nlinarith
     have hmain := emClearedCubicDerivA_pos_and_strictMono_above hT hH

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "gg_quark_letters_parity_probe.py",
  "recipe": "computations/probes/gg_quark_letters_parity/preregistration.md (74045a7695d)",
  "issue": 7777,
  "q0_pin": "proton",

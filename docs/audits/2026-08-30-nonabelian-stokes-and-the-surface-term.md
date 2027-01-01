@@ -97,6 +97,15 @@ surface is non-singular.
 
 ## 3. What this does and does not give
 
+> **Correction (2026-12-28, owner card DR-3410).** This corrects the constants and (H1) in the 2026-09-06 notes in §2 and §3. The constants printed in the proof of
+> Yekutieli's Lemma 4.4.13 (`a₀ = 2m`, `a₁ = 2·Σ len(Zⱼ)`) fail for small kites. The constants
+> `a₀ = 0`, `a₁ = 3l` hold, with `l` the number of segments (`2026-11-29-cited-results-errata.md`).
+> The lemma bounds the number of bad kites only from above, so it gives no lower bound for it. If the
+> singular locus runs along the edges of the kites, no kite is bad: `α = |x| dy`, with kites that meet
+> along `x = 0`. Hypothesis (H1) is therefore the assumption that the number of bad kites is at
+> least `9A + 1` for all large `A`. This is what `stokes_canonical_not_surfaceTerm` assumes, and the
+> theorem is unchanged.
+
 > **🛑 CORRECTION (2026-09-06, `qou-h7w4`).** "`a_S` … proportional to a count of singularities
 > of the spanning surface … an integer knot invariant … checkable against the N=Z chain" inherits
 > the §2 misreading. The count is of the *connection's* singular locus (`a₀ = 2m`); the other

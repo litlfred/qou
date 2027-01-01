@@ -29,7 +29,7 @@ theorem IsLinearOn.continuousOn [FiniteDimensional ℝ E]
     simp [SimplicialComplex.space]
   rw [hsp]
   refine (locallyFinite_of_finite _).continuousOn_iUnion
-    (fun s => s.1.finite_toSet.isCompact_convexHull.isClosed) fun s => ?_
+    (fun s => (s.1.finite_toSet.isCompact_convexHull (𝕜 := ℝ)).isClosed) fun s => ?_
   obtain ⟨A, hA⟩ := hf s.1 s.2
   exact (continuous_affineMap A).continuousOn.congr hA
 end QOU.MathlibExt.PL

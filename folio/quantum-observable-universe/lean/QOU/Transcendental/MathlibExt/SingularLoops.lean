@@ -34,8 +34,8 @@ theorem homotopic_of_mk_arc {γ : Path z z} (h : KanPi.mk (arc γ) = 1) : γ.Hom
   have c (i : Fin 3) (l : Fin 2) (k : Fin 3) (h : i.succAbove l = k) (t : simplex.{u} 1) :
       (push (SimplexCategory.δ i) t).down.1 k = t.down.1 l := h ▸ push_δ_succAbove i t l
   have s₀ : (segPoint.{u} 0).down.1 0 = 0 := rfl
-  have s₁ : (segPoint.{u} 1).down.1 1 = 0 := Subtype.ext (sub_self (1 : ℝ))
-  have s₀' : (segPoint.{u} 0).down.1 1 = 1 := Subtype.ext (sub_zero (1 : ℝ))
+  have s₁ : (segPoint.{u} 1).down.1 1 = 0 := sub_self (1 : ℝ)
+  have s₀' : (segPoint.{u} 0).down.1 1 = 1 := sub_zero (1 : ℝ)
   have s₁' : (segPoint.{u} 1).down.1 0 = 1 := rfl
   have p₂ : m 0 (segPoint 0) = m 1 (segPoint 0) := co _ _ _ _ fun l => by
     fin_cases l

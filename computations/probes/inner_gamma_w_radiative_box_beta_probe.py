@@ -69,8 +69,8 @@ COMPARISON_BOUNDARY: dict[str, str] = {
     "pdg2024_v_ud": "0.97373",
     "pdg2024_v_ud_unc": "0.00031",
     "pdg2024_v_us": "0.22431",
-    "hardy_towner2020_ft_s": "3072.27",
-    "hardy_towner2020_ft_unc_s": "0.72",
+    "hardy_towner2020_ft_s": "3072.24",
+    "hardy_towner2020_ft_unc_s": "1.85",
     "marciano_sirlin2006_delta_rv": "0.02361",
     "marciano_sirlin2006_delta_rv_unc": "0.00038",
     "seng2018_delta_rv": "0.02467",
@@ -367,10 +367,11 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── 1. Zero-fit Bring-Schwinger alpha_EM(q_0), alpha_v(q_0), M_W(q_0), M_Z(q_0) ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
-    alpha_em = _solve_real_cubic_closed_form(
-        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
-    )
+    # Form C alpha (owner tap "Move them all to Form C", 2026-12-27): the Form B cubic
+    # plus the c2 = H (zeta(3) - Li3(q^-2)) / (8 pi) alpha^3 term; shared solver.
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from alpha_em_form_c import alpha_form_c
+    alpha_em = alpha_form_c(q0)
     a2pi = alpha_em / (two * pi)
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
@@ -674,7 +675,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "tolerance": "1",
             "passed": (abs(ft_rad_rel) * hundred < one)
             and (abs(v_ud_ht_rad_rel) * hundred < mp.mpf("0.1")),
-            "source": "Hardy-Towner PRC 102 (2020) 045501 Ft = 3072.27 +- 0.72 s (+1.34% tree -> -0.95% rad; implied |V_ud| +0.067%)",
+            "source": "Hardy-Towner PRC 102 (2020) 045501 Ft = 3072.24 +- 1.85 s (+1.34% tree -> -0.95% rad; implied |V_ud| +0.069%)",
         },
         {
             "name": "beta_plus_atomic_electron_binding_strictly_reduces_phase_space_all_8_emitters",
@@ -697,7 +698,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "h0_85dps": fmt(h0, OUT_DPS),
             "hbar_q0_85dps": fmt(hbar_q0, OUT_DPS),
             "dq0_drpe_analytic": fmt(dq0_drpe, 35),
-            "alpha_em_inv_form_b": fmt(one / alpha_em, OUT_DPS),
+            "alpha_em_inv_form_c_bloch_b3": fmt(one / alpha_em, OUT_DPS),
             "alpha_over_2pi": fmt(a2pi, OUT_DPS),
             "N_v_bring_schwinger": fmt(n_v, OUT_DPS),
             "v_weak_GeV": fmt(v_weak_mev / thousand, OUT_DPS),

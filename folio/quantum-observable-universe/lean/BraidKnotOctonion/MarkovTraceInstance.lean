@@ -115,7 +115,7 @@ theorem wtraceOf_one (q : K) (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter
     rw [map_one, Matrix.trace_one, numStandardYoungTableaux_eq_natCard, Nat.card_eq_fintype_card]
     ring
   rw [Finset.sum_congr rfl fun ν _ => key ν]
-  exact sum_dim_weight_eq_one_ring q (isUnit_of_mul_eq_one q qi hqi) hq21 hgen (n + 1)
+  exact sum_dim_weight_eq_one_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq21 hgen (n + 1)
 
 
 theorem seminormalRepOf_last (q : K) (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q) {m : ℕ}
@@ -179,7 +179,7 @@ theorem wtraceOf_incl (q : K) (qi : K) (hqi : q * qi = 1) (hq2 : GenericParamete
         refine Finset.sum_congr rfl fun ν _ => ?_
         rw [hF]
         simp only
-        rw [← Finset.sum_mul, ← ocneanuWeight_addable_sum_ring q (isUnit_of_mul_eq_one q qi hqi) hq21 hgen ν.1]
+        rw [← Finset.sum_mul, ← ocneanuWeight_addable_sum_ring q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq21 hgen ν.1]
         congr 1
         exact Finset.sum_congr rfl fun s _ => by rw [addCellOrSelf_of s.2]
 

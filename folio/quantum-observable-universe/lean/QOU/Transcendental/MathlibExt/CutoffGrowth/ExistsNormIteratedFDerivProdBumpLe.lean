@@ -55,7 +55,7 @@ theorem exists_norm_iteratedFDeriv_prod_bump_le (hH : ∀ x, 1 ≤ H x) {ι : Ty
       exact hy.le
     rw [(h₁.iteratedFDeriv ℝ j).eq_of_nhds]
     have h₂ : iteratedFDeriv ℝ j (fun _ : E => (0 : ℝ)) o = 0 := by
-      rw [iteratedFDeriv_zero_fun, Pi.zero_apply]
+      rw [← Pi.zero_def, iteratedFDeriv_zero, Pi.zero_apply]
     rw [h₂, norm_zero]
     exact mul_nonneg hC (pow_nonneg (zero_le_one.trans (hH x)) _)
 

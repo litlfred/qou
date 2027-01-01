@@ -1,0 +1,37 @@
+1. isospin alone, every connected contact graph on FCC
+A=2: {'balanced two-colour, lowest wins': 1} Lieb-Mattis violated: 0
+A=3: {'balanced two-colour, lowest wins': 1, 'triangle, lowest wins': 1} Lieb-Mattis violated: 0
+A=4: {'balanced two-colour, lowest wins': 2, 'triangle, lowest wins': 3, 'unbalanced two-colour, FAILS': 1} Lieb-Mattis violated: 0
+A=5: {'balanced two-colour, lowest wins': 3, 'triangle, lowest wins': 11, 'unbalanced two-colour, FAILS': 1} Lieb-Mattis violated: 0
+A=6: {'balanced two-colour, lowest wins': 7, 'triangle, lowest wins': 40, 'triangle, FAILS': 7, 'unbalanced two-colour, FAILS': 4} Lieb-Mattis violated: 0
+A=7: {'balanced two-colour, lowest wins': 18, 'odd cycle, no triangle, lowest wins': 1, 'triangle, lowest wins': 204, 'triangle, FAILS': 4, 'unbalanced two-colour, FAILS': 3} Lieb-Mattis violated: 0
+
+2. B2, code's site order (pairs bonded)
+A=2: contacts 1 bonded 1.0000 per contact 1.000 step 1.0000 largest S=1 largest T=0
+A=3: contacts 3 bonded 1.5000 per contact 0.500 step 0.5000 largest S=3/2 largest T=1/2
+A=4: contacts 6 bonded 3.0000 per contact 0.500 step 1.5000 largest S=2 largest T=0
+A=5: contacts 8 bonded 4.0000 per contact 0.500 step 1.0000 largest S=5/2 largest T=1/2
+A=6: contacts 11 bonded 5.0000 per contact 0.455 step 1.0000 largest S=3 largest T=1
+A=7: contacts 14 bonded 6.6425 per contact 0.474 step 1.6425 largest S=7/2 largest T=1/2
+
+2. B3, code's site order (pairs bonded)
+A=2: contacts 1 bonded 1.0000 per contact 1.000 step 1.0000 largest S=1 largest T=1
+A=3: contacts 3 bonded 3.0000 per contact 1.000 step 2.0000 largest S=1/2 largest T=1/2
+A=4: contacts 6 bonded 6.0000 per contact 1.000 step 3.0000 largest S=0 largest T=0
+A=5: contacts 8 bonded 7.0000 per contact 0.875 step 1.0000 largest S=1/2 largest T=1/2
+A=6: contacts 11 bonded 9.0000 per contact 0.818 step 2.0000 largest S=1 largest T=1
+A=7: contacts 14 bonded 11.0527 per contact 0.789 step 2.0527 largest S=1/2 largest T=1/2
+A=8: contacts 18 bonded 14.1218 per contact 0.785 step 3.0690 largest S=0 largest T=0
+A=9: contacts 21 bonded 15.7580 per contact 0.750 step 1.6362 largest S=- largest T=-
+A=10: contacts 25 bonded 18.3976 per contact 0.736 step 2.6397 largest S=- largest T=-
+
+2. B4, code's site order (pairs bonded)
+A=2: contacts 1 bonded 1.0000 per contact 1.000 step 1.0000 largest S=1 largest T=0
+A=3: contacts 3 bonded 2.6040 per contact 0.868 step 1.6040 largest S=1/2 largest T=1/2
+A=4: contacts 6 bonded 5.2080 per contact 0.868 step 2.6040 largest S=0 largest T=0
+A=5: contacts 8 bonded 6.0792 per contact 0.760 step 0.8712 largest S=1/2 largest T=1/2
+A=6: contacts 11 bonded 7.8813 per contact 0.716 step 1.8020 largest S=1 largest T=0
+A=7: contacts 14 bonded 9.6072 per contact 0.686 step 1.7259 largest S=1/2 largest T=1/2
+A=8: contacts 18 bonded 12.2661 per contact 0.681 step 2.6589 largest S=0 largest T=0
+A=9: contacts 21 bonded 13.7001 per contact 0.652 step 1.4340 largest S=- largest T=-
+A=10: contacts 25 bonded 16.0211 per contact 0.641 step 2.3209 largest S=- largest T=-

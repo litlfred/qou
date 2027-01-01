@@ -52,7 +52,7 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "branch `claude/pretranscription-category-core-2026-12-10`; `folio/quantum-observable-universe/quantum-universes/` section `sec:closed-diagrams`; Lean `QOU/PreTranscription/T0*`, `T2VacuumRing`"
+      "ref": "branch `claude/pretranscription-category-core-2026-12-10`; `folio/meqou-foundations/quantum-universes/` section `sec:closed-diagrams`; Lean `QOU/PreTranscription/T0*`, `T2VacuumRing`"
     }
   ],
   "decidedAt": "2026-12-10",

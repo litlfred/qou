@@ -4,6 +4,7 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import QOU.Transcendental.TaylorWoodward.Defs
 import QOU.Transcendental.TaylorWoodward.QuantumIntegerSinh
 import MathlibExt.PositiveLevel
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 set_option autoImplicit false
 

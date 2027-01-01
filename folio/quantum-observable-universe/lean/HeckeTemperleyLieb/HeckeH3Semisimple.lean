@@ -9,10 +9,8 @@ semisimple ring are semisimple, Mathlib's `proof_wanted
 IsSemisimpleRing.matrix`): transferring `IsSemisimpleRing` along the
 explicit rank-3 Wedderburn isomorphism `wedderburn₃` of
 `HeckeH3Wedderburn` gives **`IsSemisimpleRing (H3A K (q - q⁻¹))`** at
-every Wenzl-generic parameter `q` of a commutative semisimple ring `K` — the rank-3 semisimplicity statement
-the cited `WenzlCriterion` / `SchurElementCriterion` classes carry,
-now *proved* rather than cited at this rank (bean `qou-vndn`,
-epic `qou-otbb`).
+every Wenzl-generic parameter `q` of a commutative semisimple ring `K` — the rank-3 case of the
+Geck–Pfeiffer semisimplicity criterion (bean `qou-vndn`, epic `qou-otbb`).
 
 Base ring (§7c): `[CommRing K] [IsSemisimpleRing K]`, with `q`, `q² + 1` and `q⁴ + q² + 1`
 units. Semisimplicity of `K` is needed: `K` is a factor of `H₃(q)`. No archimedean construct.

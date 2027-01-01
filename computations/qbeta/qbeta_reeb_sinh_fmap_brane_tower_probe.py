@@ -80,6 +80,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from mpmath import mp, mpf, asinh, sinh, cosh, log, fabs, nint  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
@@ -146,16 +147,16 @@ def main() -> int:
     print("=" * 78)
     print(" Q_β c_3 Reeb-sinh f-map probe — cross-anchor ℓ_3 brane-tower test")
     print("=" * 78)
-    print(f"  η(q_p) = {float(eta_p):.10f}   η(q_m) = {float(eta_m):.10f}")
-    print(f"  u(q_p) = {float(sub_p['u']):.6e}   u(q_m) = {float(sub_m['u']):.6e}")
+    print(f"  η(q_p) = {Decimal(mp.nstr(eta_p, 20)):.10f}   η(q_m) = {Decimal(mp.nstr(eta_m, 20)):.10f}")
+    print(f"  u(q_p) = {Decimal(mp.nstr(sub_p['u'], 20)):.6e}   u(q_m) = {Decimal(mp.nstr(sub_m['u'], 20)):.6e}")
     print(f"  c_3 target (proton) = {fmt(c3_p)[:18]}")
     print(f"  c_3 target (muon)   = {fmt(c3_m)[:18]}")
     print(f"  cross-anchor swing  = {fmt(fabs(c3_p - c3_m))[:14]}")
     print()
     print(f"  test: c_3 = sinh(ℓ·η) / f  with ℓ integer at BOTH anchors")
-    print(f"  pass gate: |ℓ_p − ℓ_m| < {float(TOL_ELL_DIFF)},  "
-          f"|ℓ − round(ℓ)| < {float(TOL_INT_DIST)},  |ℓ| ≤ {INTEGER_ABS_MAX},")
-    print(f"  AND  the rounded integer round-trips to c_3 within {float(TOL_ROUNDTRIP_PPM)} ppm.")
+    print(f"  pass gate: |ℓ_p − ℓ_m| < {mp.nstr(TOL_ELL_DIFF, 6)},  "
+          f"|ℓ − round(ℓ)| < {mp.nstr(TOL_INT_DIST, 6)},  |ℓ| ≤ {INTEGER_ABS_MAX},")
+    print(f"  AND  the rounded integer round-trips to c_3 within {mp.nstr(TOL_ROUNDTRIP_PPM, 6)} ppm.")
     print(f"  (Round-trip guard kills the trivial ℓ=0 solution, which gives c_3=0 ≠ −2.07.)")
     print()
 
@@ -178,7 +179,7 @@ def main() -> int:
             continue
         diff = fabs(ell_p - ell_m)
         nearest = int(nint(ell_p))          # nearest integer in mp domain (full dps)
-        ell_p_f = float(ell_p)              # for display only
+        ell_p_d = Decimal(mp.nstr(ell_p, 20))  # for display only
         int_dist = fabs(ell_p - mpf(nearest))
         in_range = abs(nearest) <= INTEGER_ABS_MAX
         cross_ok = diff < TOL_ELL_DIFF
@@ -205,9 +206,9 @@ def main() -> int:
             else "non-int" if cross_ok and not int_ok
             else "cross-fail"
         )
-        print(f"  {name:<28}{ell_p_f:>12.6f}{float(ell_m):>12.6f}"
-              f"{float(diff):>14.2e}{nearest:>8d}"
-              f"{float(rt_err_ppm_mpf):>22.2e}  {verdict}")
+        print(f"  {name:<28}{ell_p_d:>12.6f}{Decimal(mp.nstr(ell_m, 20)):>12.6f}"
+              f"{Decimal(mp.nstr(diff, 20)):>14.2e}{nearest:>8d}"
+              f"{Decimal(mp.nstr(rt_err_ppm_mpf, 20)):>22.2e}  {verdict}")
         results.append({
             "f_candidate": name,
             "ell_proton": fmt(ell_p),
@@ -254,16 +255,16 @@ def main() -> int:
             print(f"  Closest-to-integer cross-anchor passer:")
             print(f"    {best['f_candidate']}:  ℓ_p ≈ {best['ell_proton'][:12]},  "
                   f"nearest = {best['nearest_int']},  "
-                  f"distance = {float(mpf(best['int_distance'])):.4f}")
+                  f"distance = {Decimal(mp.nstr(mpf(best['int_distance']), 20)):.4f}")
             print()
             print(f"  Continuous-ℓ structural reading (drop integer constraint):")
             print(f"  for each candidate, |Δℓ|/|ℓ| is the relative cross-anchor mismatch;")
-            print(f"  swing_c3 / |c_3| = {float(fabs(c3_p - c3_m) / fabs(c3_p)):.4f} is the")
+            print(f"  swing_c3 / |c_3| = {Decimal(mp.nstr(fabs(c3_p - c3_m) / fabs(c3_p), 20)):.4f} is the")
             print(f"  reference scale.  A genuine fibre-level ℓ (anchor-independent)")
             print(f"  would have |Δℓ|/|ℓ| ≪ this; values ≳ this mean the f-map family")
             print(f"  cannot absorb the cross-anchor swing into a single ℓ.")
             for r in sorted(cross_only, key=lambda r: mpf(r["ell_diff_rel"]))[:3]:
-                print(f"    {r['f_candidate']:<28}  |Δℓ|/|ℓ| = {float(mpf(r['ell_diff_rel'])):.4e}")
+                print(f"    {r['f_candidate']:<28}  |Δℓ|/|ℓ| = {Decimal(mp.nstr(mpf(r['ell_diff_rel']), 20)):.4e}")
         verdict = "NEGATIVE_NO_INTEGER_BRANE_TOWER_LEVEL"
 
     # Witness
@@ -314,7 +315,10 @@ def main() -> int:
         expected="1",
     )
 
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "cross-anchor test comparing c3 brane-tower level ell at both q_proton (q_at) and q_muon (q_muon_at)",
+    })
     print()
     print(f"  Witness: qbeta-reeb-sinh-fmap-brane-tower-probe.witness.json")
     return 0

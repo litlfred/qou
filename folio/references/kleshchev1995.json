@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kleshchev1995",
+  "type": "article-journal",
+  "title": "Branching rules for modular representations of symmetric groups, II",
+  "author": [
+    {
+      "family": "Kleshchev",
+      "given": "Alexander S."
+    }
+  ],
+  "container-title": "Journal für die reine und angewandte Mathematik",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "volume": "459",
+  "page": "163-212",
+  "note": "verified 2026-12-27 on the Geodesic (mathdoc) BibTeX export JRAM_1995__459_153692 (title, author, volume, pages, 1995). No DOI was given there."
+}

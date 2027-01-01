@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "glashow-iliopoulos-maiani1970",
+  "type": "article-journal",
+  "title": "Weak interactions with lepton-hadron symmetry",
+  "author": [
+    {
+      "family": "Glashow",
+      "given": "S. L."
+    },
+    {
+      "family": "Iliopoulos",
+      "given": "J."
+    },
+    {
+      "family": "Maiani",
+      "given": "L."
+    }
+  ],
+  "container-title": "Physical Review D",
+  "issued": {
+    "date-parts": [
+      [
+        1970
+      ]
+    ]
+  },
+  "volume": "2",
+  "issue": "7",
+  "page": "1285-1292",
+  "DOI": "10.1103/PhysRevD.2.1285",
+  "URL": "https://doi.org/10.1103/PhysRevD.2.1285",
+  "note": "verified 2026-12-27 on the Scilit record 8f39c27dfd5c270cde3fe7666cef3b26 (title, journal, volume, issue, pages, 1 October 1970, DOI). That record lists no authors; the authors are as on the Lean site."
+}

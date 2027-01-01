@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "khaustov2000",
+  "type": "article-journal",
+  "title": "Evidence of Ξ hypernuclear production in the 12C(K−,K+)12ΞBe reaction",
+  "author": [
+    {
+      "family": "Khaustov",
+      "given": "P."
+    },
+    {
+      "family": "Alburger",
+      "given": "D. E."
+    },
+    {
+      "family": "Barnes",
+      "given": "P. D."
+    }
+  ],
+  "container-title": "Physical Review C",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "volume": "61",
+  "page": "054603",
+  "DOI": "10.1103/PhysRevC.61.054603",
+  "URL": "https://doi.org/10.1103/PhysRevC.61.054603",
+  "note": "verified 2026-12-27 on the arXiv API record nucl-ex/9912007 (title, journal reference Phys. Rev. C 61:054603, 2000, DOI). First 3 authors transcribed (BNL E885)."
+}

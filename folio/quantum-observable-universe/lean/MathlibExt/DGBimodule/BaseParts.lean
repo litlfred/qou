@@ -87,7 +87,6 @@ theorem injective_part (h : IsGradedAlg 𝓛) (hp : ∀ n, Module.Projective R (
     rw [E.symm_apply_apply, ← h3]
     generalize t = t
     induction t with
-    | zero => rw [map_zero, map_zero]; exact zero_mem _
     | add x y hx hy => rw [map_add, map_add]; exact add_mem hx hy
     | tmul a r =>
       have := I.left_mem (p := p) (h := g) (proj_mem h.internal (k - g) a) (φ r).2
@@ -100,7 +99,7 @@ theorem injective_part (h : IsGradedAlg 𝓛) (hp : ∀ n, Module.Projective R (
     change extL φ' (E.symm (E _)) = _
     rw [E.symm_apply_apply, extL_tmul, one_smul]
   refine Eq.trans ?_ (h5.trans h6)
-  rw [← algebraMap_smul L r (ψ (1 : L)), ← ψ.map_smul]
+  rw [← algebraMap_smul L r (ψ (1 : L))]; erw [← ψ.map_smul]
   refine congrArg ψ ?_
   change algebraMap R L r * 1 = 1 * algebraMap R L r
   rw [mul_one, one_mul]

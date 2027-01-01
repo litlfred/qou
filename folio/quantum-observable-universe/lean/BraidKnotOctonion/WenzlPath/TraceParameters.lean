@@ -1,4 +1,5 @@
 import BraidKnotOctonion.WenzlPath.AlcovePositivity
+import MathlibExt.ConsecutiveWord
 
 /-!
 # The parameters of the Markov traces that factor over a star representation (Wenzl 1988, Theorem 3.6(b))
@@ -46,6 +47,10 @@ theorem dsc_succ (m l : ℕ) : dsc g (m + 1) (l + 1) = g (m + 1) * dsc g m l := 
   | zero => rw [dsc, dsc, dsc, one_mul, mul_one, Nat.sub_zero]
   | succ l ih => rw [dsc, ih, dsc, mul_assoc, show m + 1 - (l + 1) = m - l by omega]
 
+theorem dsc_eq_desc {m l : ℕ} (hl : l ≤ m + 1) :
+    dsc g m l = ConsecutiveWord.desc g (m + 1 - l) l :=
+  ConsecutiveWord.eq_desc_of_top rfl (fun _ => rfl) l hl
+
 /-- The relations of the Hecke algebra for `g_0, …, g_{M-1}`. -/
 structure Rel (qi : R) (M : ℕ) : Prop where
   quad : ∀ i < M, g i * g i = (q - qi) • g i + 1
@@ -56,25 +61,15 @@ variable {q g} {qi : R} {M : ℕ} (hr : Rel q g qi M)
 include hr
 
 theorem dsc_comm {m l i : ℕ} (hm : m < M) (hi : i + l < m) : dsc g m l * g i = g i * dsc g m l := by
-  induction l with
-  | zero => rw [dsc, one_mul, mul_one]
-  | succ l ih =>
-    rw [dsc, mul_assoc, ← hr.comm i (m - l) (by omega) (by omega), ← mul_assoc, ih (by omega),
-      mul_assoc]
+  rw [dsc_eq_desc g (by omega)]
+  exact (ConsecutiveWord.commute_desc fun j _ _ => hr.comm i j (by omega) (by omega)).symm
 
 theorem dsc_shift {m l i : ℕ} (hm : m < M) (h1 : m < i + 1 + l) (h2 : i + 1 ≤ m) (hl : l ≤ m)  :
     dsc g m (l + 1) * g (i + 1) = g i * dsc g m (l + 1) := by
-  induction l with
-  | zero => omega
-  | succ l ih =>
-    rcases Nat.lt_or_ge m (i + 1 + l) with h3 | h3
-    · rw [dsc, mul_assoc, hr.comm (m - (l + 1)) (i + 1) (by omega) (by omega), ← mul_assoc,
-        ih h3 (by omega), mul_assoc]
-    · obtain rfl : m = i + 1 + l := by omega
-      rw [dsc, dsc, show i + 1 + l - l = i + 1 by omega, show i + 1 + l - (l + 1) = i by omega,
-        mul_assoc, mul_assoc, ← mul_assoc (g (i + 1)), ← hr.braid i (by omega), ← mul_assoc,
-        ← mul_assoc, dsc_comm hr hm (by omega)]
-      simp only [mul_assoc]
+  rw [dsc_eq_desc g (by omega)]
+  exact ConsecutiveWord.desc_mul_gen (by omega) (by omega) (hr.braid i (by omega))
+    (fun j _ _ => (hr.comm j (i + 1) (by omega) (by omega)).symm)
+    fun j _ _ => hr.comm i j (by omega) (by omega)
 
 /-- If `N g_j = q N` for `j < m`, then `N ∑_l q^l D_{m,l}` has the same property for `j ≤ m`. -/
 theorem absorb_step (hqi : q * qi = 1) {m : ℕ} (hm : m < M) {N : A}

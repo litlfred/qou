@@ -8,6 +8,7 @@
     "main": 298
   },
   "producer": "tools/hecke-engine/src/bin/tower_trace.rs",
+  "scriptFile": "crates/hecke-engine/src/bin/tower_trace.rs",
   "producer_binary": "hecke-tower-trace (cargo build --release --bin hecke-tower-trace --features mpfr)",
   "python_reference": {
     "file": "../../computations/probes/markov-trace-two-row-tower.witness.json",

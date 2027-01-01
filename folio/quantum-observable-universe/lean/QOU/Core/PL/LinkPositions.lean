@@ -72,11 +72,12 @@ lemma Simple.disj (h : Simple 𝕜 W) {e f : σ.Slot} (hef : e ≠ f) (h1 : f �
     Disjoint (edgeW 𝕜 W e) (edgeW 𝕜 W f) := by
   rw [disjoint_iff_inter_eq_empty, h.2 e f hef, if_neg h1, if_neg h2]
 
+set_option backward.isDefEq.respectTransparency false in
 lemma Simple.isSimple (h : Simple 𝕜 W) (i : Fin σ.k) : (poly 𝕜 W i).IsSimple := by
   refine ⟨fun j j' hj => ?_, fun j j' hjj => ?_⟩
   · have := h.1 hj
-    simpa using this
-  · have hne : (⟨i, j⟩ : σ.Slot) ≠ ⟨i, j'⟩ := fun e => hjj (by simpa using e)
+    exact eq_of_heq (Sigma.mk.inj this).2
+  · have hne : (⟨i, j⟩ : σ.Slot) ≠ ⟨i, j'⟩ := fun e => hjj (eq_of_heq (Sigma.mk.inj e).2)
     rw [poly_edge, poly_edge, h.2 _ _ hne]
     have e1 : ((⟨i, j'⟩ : σ.Slot) = nx ⟨i, j⟩) ↔ j' = (poly 𝕜 W i).next j := by
       simp [nx, Polygon.next, poly]
@@ -124,6 +125,7 @@ lemma poly_update_of_ne (W : σ.Slot → E) (s : σ.Slot) (c : E) {i : Fin σ.k}
   funext j
   exact Function.update_of_ne (fun e => hi (congrArg Sigma.fst e)) _ _
 
+set_option backward.isDefEq.respectTransparency false in
 lemma rot_poly_update (W : σ.Slot → E) (s : σ.Slot) (c : E) :
     (poly 𝕜 (Function.update W s c) s.1).rot (s.2.val + 1) =
       ((poly 𝕜 W s.1).rot (s.2.val + 1)).setLast c := by
@@ -140,6 +142,7 @@ lemma rot_poly_update (W : σ.Slot → E) (s : σ.Slot) (c : E) :
     rw [Sigma.mk.inj_iff] at e
     exact eq_of_heq e.2
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **Moving the vertex in slot `s` to `c` is a Δ-equivalence** when `c ∉ {b, d}`,
 `[b, c] ∩ [c, d] ⊆ {c}`, the triangle `{b, d, c}` meets the link only in `[b, d]`, and the
 triangle `{a, c, b}` meets the moved link only in `[a, c]`; here `b = W s`, `d = W (nx s)`,
@@ -264,6 +267,7 @@ def shape (L : PolygonalLink 𝕜 E) : Shape where
 /-- The vertex positions of a link. -/
 def posOf (L : PolygonalLink 𝕜 E) : L.shape.Slot → E := fun e => (L.comp e.1).v e.2
 
+set_option backward.isDefEq.respectTransparency false in
 theorem simple_posOf (L : PolygonalLink 𝕜 E) : Shape.Simple 𝕜 L.posOf := by
   refine ⟨fun e f hef => ?_, fun e f hef => ?_⟩
   · obtain ⟨i, j⟩ := e

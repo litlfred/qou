@@ -55,11 +55,9 @@ namespace QOU.BraidsAndKnots
 
 /-! ### Symbol-collision note
 
-`BraidWord` is **overloaded** in this corpus: `QOU.BraidWord` is the
-`structure` in `QOU/PhotonThreading.lean`, while the braid word carried by
+`BraidWord` is **overloaded** in this corpus. The braid word carried by
 the Hecke representation machinery is the indexed abbreviation
-`QOU.Archimedean.BraidWord (n : ℕ) := List (Fin (n-1) × Bool)`. A bare
-`open QOU` resolves the name to the former and this file will not elaborate.
+`QOU.Archimedean.BraidWord (n : ℕ) := List (Fin (n-1) × Bool)`.
 Everything below is therefore fully qualified. -/
 
 variable {n d : ℕ}

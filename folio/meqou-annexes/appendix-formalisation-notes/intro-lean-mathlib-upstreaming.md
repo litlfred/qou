@@ -1,0 +1,1 @@
+General-purpose definitions and theorems that depend only on `Mathlib` live in the standalone `MathlibExt/` tier. They import nothing from the project's physical or phenomenological namespaces, so each subgraph can be upstreamed independently.

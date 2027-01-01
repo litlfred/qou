@@ -21,6 +21,13 @@ Also factors R_m(1) (the Stage-8 values 28,16,34,1232,1328,9024) to expose any p
 Cores read from the Stage-8/7 witness — no S(m) recompute. (a)/(b)-scoped; binding side (exact data);
 nothing wired; no fit.
 """
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json

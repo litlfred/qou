@@ -1,0 +1,419 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-1110.4055v2",
+ "status": "determined",
+ "body_size": 10.0,
+ "footnotes": [
+  {
+   "id": "fn-p002-1",
+   "page": 2,
+   "mark": "1",
+   "text": "This result follows from the fact that κ =1",
+   "marks": [
+    {
+     "page": 1,
+     "context": "ErnestoFrodden"
+    },
+    {
+     "page": 1,
+     "context": "pwhere ℓp= ℏ"
+    },
+    {
+     "page": 2,
+     "context": "Directcalculationsshowthat"
+    }
+   ],
+   "block": "library/arxiv-1110.4055v2/blocks/prose-page-002"
+  },
+  {
+   "id": "fn-p002-2",
+   "page": 2,
+   "mark": "2",
+   "text": "(r+ −r−)/(r2 + + a2),",
+   "marks": [
+    {
+     "page": 1,
+     "context": "ErnestoFrodden1,3,AmitGhosh"
+    },
+    {
+     "page": 1,
+     "context": "assigned an entropy S= A/4ℓ"
+    },
+    {
+     "page": 1,
+     "context": "κ=ℓ−1withℓ"
+    },
+    {
+     "page": 2,
+     "context": "++ a"
+    },
+    {
+     "page": 2,
+     "context": "r"
+    }
+   ],
+   "block": "library/arxiv-1110.4055v2/blocks/prose-page-002"
+  },
+  {
+   "id": "fn-p003-1",
+   "page": 3,
+   "mark": "2",
+   "text": "Noticethataccordingtotheanalysisof[11]onehasadeﬁnite prediction from LQG concerning the eﬀect of quantum geom-",
+   "marks": [
+    {
+     "page": 3,
+     "context": "whereΓ∞istheagreybodycoeﬃcient"
+    }
+   ],
+   "block": "library/arxiv-1110.4055v2/blocks/prose-page-003"
+  }
+ ],
+ "uncalled_notes": [
+  {
+   "id": "fn-p004-1",
+   "page": 4,
+   "mark": "85",
+   "text": "(2000) 3564-3567. M. Domagala and J. Lewandowski, Class. Quant. Grav. [7] A. Ashtekar, S. Fairhurst and B. Krishnan, Phys.",
+   "block": "library/arxiv-1110.4055v2/blocks/prose-page-004"
+  },
+  {
+   "id": "fn-p004-2",
+   "page": 4,
+   "mark": "21",
+   "text": "(2004) 5233. K. A. Meissner, Class. Quant. Grav. 21 Rev. D 62 (2000) 104025. A. Ashtekar, C. Beetle, (2004) 5245. A. Ghosh and P. Mitra, Phys. Lett. B616 J. Lewandowski, Phys. Rev. D64 (2001) 044016. (2005) 114. J. Engle, A. Perez and K. Noui, Phys. Rev. [8] K. V. Krasnov, Class. Quant. Grav. 16 (1999) 563. Lett. 105 (2010) 031302. R. Basu, R. K. Kaul and P. Ma- J. F. B. G., E. J. S. Villasenor, Class. Quant. Grav. 28 jumdar, Phys. Rev. D 82 (2010) 024007. (2011) 215014.",
+   "block": "library/arxiv-1110.4055v2/blocks/prose-page-004"
+  }
+ ],
+ "unlinked_marks": [
+  {
+   "page": 1,
+   "mark": "3",
+   "context": "ErnestoFrodden1,"
+  },
+  {
+   "page": 1,
+   "mark": "3",
+   "context": "ErnestoFrodden1,3,AmitGhosh2,andAlejandroPerez"
+  },
+  {
+   "page": 1,
+   "mark": "p",
+   "context": "pwhere ℓ"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "withfour-velocityw"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "ticleisE≡−w"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "ticleisE≡−waξa −qA"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "momentumisL≡w"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "momentumisL≡waψa+ qA"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "For our observers having four-velocity u"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "Eℓoc=−w"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "Using (5), the deﬁnitions of E, L and Φ ≡−χ"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "Eℓoc= −w"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "Eℓoc= −waξ"
+  },
+  {
+   "page": 2,
+   "mark": "w",
+   "context": "Eℓoc= −waξa + Ω"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "Eℓoc= −waξa + Ωw"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "Eℓoc= −waξa + Ωwaψ"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "u"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "ua=χ"
+  },
+  {
+   "page": 2,
+   "mark": "a",
+   "context": "horizonarea,Φ=−χ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ω= kau"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ω= kaua=k"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ω= kaua=kaξ"
+  },
+  {
+   "page": 3,
+   "mark": "k",
+   "context": "ω= kaua=kaξa + Ω"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ω= kaua=kaξa + Ωk"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ω= kaua=kaξa + Ωkaψ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "aryblackholebackground.ThecurrentJ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "aryblackholebackground.ThecurrentJa=δT"
+  },
+  {
+   "page": 3,
+   "mark": "b",
+   "context": "aryblackholebackground.ThecurrentJa=δTabχ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "isconserved,∇aJ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "tionsofachargedtestﬁeld(namelyk"
+  },
+  {
+   "page": 3,
+   "mark": "c",
+   "context": "tionsofachargedtestﬁeld(namelyka∇akb=qFbck"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "plythatkaξ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "plythatkaξa+ qAaξ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "plythatkaξa+ qAaξaandkaψ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "plythatkaξa+ qAaξaandkaψa+ qAaψ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "dV dSδTabχ"
+  },
+  {
+   "page": 3,
+   "mark": "b",
+   "context": "dV dSδTabχak"
+  },
+  {
+   "page": 3,
+   "mark": "b",
+   "context": "JbN"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "ω= kau"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "ω= kaua=ω∞−Ω"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "whereN"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "considered region.Using the fact that χ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "considered region.Using the fact that χa= κV k"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "dV dSV δTabk"
+  },
+  {
+   "page": 3,
+   "mark": "b",
+   "context": "dV dSV δTabkak"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "∥χ ∥δTabu"
+  },
+  {
+   "page": 3,
+   "mark": "b",
+   "context": "∥χ ∥δTabuaN"
+  },
+  {
+   "page": 3,
+   "mark": "m",
+   "context": "κ[ω∞−Ω"
+  },
+  {
+   "page": 3,
+   "mark": "k",
+   "context": "dV= −8πδTab"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "dV= −8πδTabk"
+  },
+  {
+   "page": 3,
+   "mark": "k",
+   "context": "dV= −8πδTabka"
+  },
+  {
+   "page": 3,
+   "mark": "b",
+   "context": "dV= −8πδTabkak"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "whereθistheexpansionofthenullgeneratorsk"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "thatℓ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "ds"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "+qab + o[(r −r0)"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "null vector n"
+  },
+  {
+   "page": 4,
+   "mark": "n",
+   "context": "r(i.e.L"
+  },
+  {
+   "page": 4,
+   "mark": "q",
+   "context": "r(i.e.Ln(χ) = 0),"
+  },
+  {
+   "page": 4,
+   "mark": "n",
+   "context": "r(i.e.Ln(χ) = 0), qab"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "r(i.e.Ln(χ) = 0), qabn"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "r(i.e.Ln(χ) = 0), qabna= qabχ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "T=ℓ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "κ/(2π),andS=A/4ℓ"
+  },
+  {
+   "page": 4,
+   "mark": "a",
+   "context": "withtangentvectorN"
+  },
+  {
+   "page": 4,
+   "mark": "0",
+   "context": "r+ (2κIH(r −r"
+  }
+ ]
+}

@@ -38,7 +38,6 @@ lemma map_map_incl₂ (f : A →ₐ[R] B) (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (map f) (map f) (incl₂ R A t) =
       incl₂ R B (Algebra.TensorProduct.map f f t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 
@@ -46,7 +45,6 @@ lemma map_map_diff₂ (f : A →ₐ[R] B) (t : A ⊗[R] A) :
     Algebra.TensorProduct.map (map f) (map f) (diff₂ R A t) =
       diff₂ R B (Algebra.TensorProduct.map f f t) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b => simp
 

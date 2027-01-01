@@ -9,6 +9,13 @@ Pre-registration: computations/probes/w6_inhomogeneous_lepton_resolvent/PREREGIS
 Zero fitting, zero float64; proton pin q_0 = q_at(80).
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import sys
 from pathlib import Path
@@ -41,12 +48,14 @@ def q_int(qv: mpf, n: int) -> mpf:
     return (qn - qni) / (qv - mpf(1) / qv)
 
 
-def form_b_alpha_q(qv: mpf) -> mpf:
-    """Derived Bring-surface Form-B fine-structure coupling (zero CODATA alpha):
-    alpha_q(q) = (q [9]_q [10]_q + 2 / (3 pi))^-1.
+def form_c_alpha_q(qv: mpf) -> mpf:
+    """Derived Bring-surface fine-structure coupling alpha_q(q) on the Form C cubic
+    (zero CODATA alpha). Form C (owner tap "Move them all to Form C", 2026-12-27; Conditional on conj:alpha-em-two-loop-bloch-schwinger). Was the tree-only Form B
+    (q [9]_q [10]_q + 2/(3 pi))^-1 until 2026-12-27.
     """
-    inv_alpha = qv * q_int(qv, 9) * q_int(qv, 10) + mpf(2) / (mpf(3) * mp.pi)
-    return mpf(1) / inv_alpha
+    from alpha_em_form_c import alpha_form_c
+
+    return alpha_form_c(qv)
 
 
 def y3_weight(qv: mpf) -> mpf:
@@ -201,7 +210,7 @@ def main() -> int:
         h0 = q0 - qi0
         w0 = q0 + qi0 - mpf(2)
 
-        alpha_q = form_b_alpha_q(q0)
+        alpha_q = form_c_alpha_q(q0)
         vol_41 = vol_4_1_at(80)
         z_52 = solve_z_5_2()
         vol_52 = mpf(3) * bloch_wigner(z_52)
@@ -223,7 +232,7 @@ def main() -> int:
             "(W6 / Q-Gap-2, beans qou-91w7, qou-6gf9, qou-mk7u): exact H_3(q) figure-eight closed form, "
             "R = tau_e/hbar_q^2 = 70.4037 homogeneous obstruction, inhomogeneous loop resolvent "
             "decomposition, Murakami 2011 real-q Reidemeister torsion & deformed Chern-Simons test (H1), "
-            "Form-B alpha_q(q_0) two-term radiative self-energy differentials (H2), and T(2,7)x4_1 / 5_2 "
+            "Form C alpha_q(q_0) two-term radiative self-energy differentials (H2), and T(2,7)x4_1 / 5_2 "
             "m_tau/m_e resolvent check (H3). Zero fitted parameters."
         )
         wb.add_parameter("workdps", 80)
@@ -361,7 +370,7 @@ def main() -> int:
         )
 
         # ------------------------------------------------------------------
-        # (H2) Two-term QED radiative self-energy differences at Form-B alpha_q(q_0)
+        # (H2) Two-term QED radiative self-energy differences at Form C alpha_q(q_0)
         # ------------------------------------------------------------------
         schwinger_1loop = alpha_q / (mpf(2) * mp.pi)
         # Universal multiplicative 1-loop cancels identically in m_mu / m_e:

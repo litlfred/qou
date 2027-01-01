@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-25T10:34:32.283427+00:00",
-  "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
+  "computedAt": "2026-12-27T14:46:19.290729+00:00",
+  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
   "assertions": [
     {
       "name": "n50_cleared_algebraic_relations_rho_and_d_thomas",
@@ -70,7 +70,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 4,
   "computation": "ntable-n50-n20-n64",
   "scriptFile": "ntable_n50_n20_n64_probe.py",
   "scriptHash": "12584ad727d7",
@@ -82,7 +82,7 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
