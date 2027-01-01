@@ -189,6 +189,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-empirics/predicted-spectra/stable-nucleus-valley.md:4 still states 'Their balance selects the unique stable (Z, N) for each mass number A', ignoring stable isobaric pairs/triples."
+      },
+      {
+        "field_hash": {
+          "md": "a34d49e1a174",
+          "ts": "43089d2fa081"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Replaced 'selects the unique stable (Z, N) for each mass number A' with wording allowing stable isobaric pairs/triples around Z^*(A)."
       }
     ],
     "trap-nonspeakable": [

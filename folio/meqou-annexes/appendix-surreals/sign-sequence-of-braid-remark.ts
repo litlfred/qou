@@ -1,8 +1,8 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "def:sign-sequence-of-braid",
+  interprets: "meqou-foundations:def:braid-hecke-sign-sequence",
   label: "rem:sign-sequence-of-braid-remark",
   title: "Multiplicativity and tableau independence of the sign-sequence surreal",
-  uses: ["def:sign-sequence-of-braid"],
+  uses: ["meqou-foundations:def:braid-hecke-sign-sequence"],
 });

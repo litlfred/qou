@@ -663,6 +663,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): folio/meqou-empirics/predicted-spectra/parity-violation-skein-interpretation.md:13-15 still headings 'Maximal parity violation' and maps exclusive left-handed SM coupling directly to the graded crossing-weight ratio q^2 = 1.232 without qualification."
+      },
+      {
+        "field_hash": {
+          "md": "cbf1fa46439b",
+          "ts": "f188203725c5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Changed heading from 'Maximal parity violation' to 'Crossing chirality and left--right asymmetry' and explicitly distinguished SM exclusive left-handed coupling from the single-crossing weight ratio q_0^2 ~ 1.232."
       }
     ],
     "trap-nonspeakable": [

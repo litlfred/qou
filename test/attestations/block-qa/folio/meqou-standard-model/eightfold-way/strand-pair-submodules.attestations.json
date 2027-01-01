@@ -120,6 +120,22 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against MathlibExt/QuantumTensorSquare/EveryItem.lean :: strand_pair_submodules_every_item over {R : Type*} [CommRing R] (q : Rˣ) with IsUnit (q^2 + 1): coproduct actions, Sym^2_q and Lambda^2_q direct-sum splitting, ideal lattice classification M = I*Sym^2_q + J*Lambda^2_q, four-submodule corollary when 0 and R are the only ideals, and Cartan stability match all six Lean conjuncts.",
         "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "a55bb36ba080",
+          "ts": "9fbc575aaf09",
+          "lean": "b65ffea11436",
+          "lean_statement": "46239c43d584"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

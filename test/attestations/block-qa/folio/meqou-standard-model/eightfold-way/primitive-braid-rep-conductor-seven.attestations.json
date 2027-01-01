@@ -101,6 +101,22 @@
         },
         "reviewed_tree": "89493017e6d5ea23ab054ff4e7f82691281e3e26",
         "evidence": "Read again 2026-12-27 after the second reading (bean qou-cnd7). Changed: the reason for the product inequality now gives both bounds of CellCertificate (D^2 P <= 4 g^2 r^6 and <= 16/27 g^3 r^3, g = 2(2-r)^2(1+r)); 'at every place'; the reason why the form of the example is skew-symmetric when <e,e> = 0 (Witness: x11 = 0 gives theta(b01+b10) = 0). Statement = conductor_seven_complete, unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6e93c6348239",
+          "ts": "92ea742873db",
+          "lean": "db85ea297060",
+          "lean_statement": "d22e79281ba4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

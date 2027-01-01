@@ -12,6 +12,11 @@
   ],
   "label": "prose:intro-sm-bring-hypercharge-orientation",
   "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign",
+    "papers/meqou-foundations/blocks/prop-even-exterior-z16-neutral-singlet",
+    "papers/meqou-foundations/blocks/prop-split-bundle-five-unique"
+  ],
   "text": "intro-sm-bring-hypercharge-orientation.md",
   "provenance": "authored"
 }

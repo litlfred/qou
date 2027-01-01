@@ -23,7 +23,7 @@ $z \in \mathbb{C} \setminus \{0,1\}$, where:*
    functional on $B(\mathbb{C})$, so that $f(z)=\tau_{\text{arch}}([z])$ is continuous on $\mathbb{C}\setminus\{0,1\}$, satisfies $f(z^{-1})=-f(z)$ and $f(\bar z)=-f(z)$, and satisfies the five-term relation below — the structural content provided by
    the cosimplicial / :refterm[Yekutieli triple]{#meqou-foundations:yekutieli-triple} machinery
    ([Cosimplicial crossed groupoid](#meqou-foundations:conj:cosimplicial-crossed-groupoid))
-   together with the [archimedean limit](#thm:dilogarithm-archimedean-limit).*
+   together with the [archimedean limit](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit).*
 - *(C2) Bloch-Suslin pentagon-uniqueness [`suslin1991`,
    `bloch2000`]: any continuous antisymmetric pentagon-coherent
    real-valued function on $\mathbb{C} \setminus \{0,1\}$ is a

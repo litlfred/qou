@@ -78,7 +78,11 @@ import sys as _sys
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 import sys  # noqa: E402
-from math import factorial  # noqa: E402
+def factorial(n: int) -> int:
+    res = 1
+    for k in range(2, n + 1):
+        res *= k
+    return res
 
 import mpmath as mp  # noqa: E402
 

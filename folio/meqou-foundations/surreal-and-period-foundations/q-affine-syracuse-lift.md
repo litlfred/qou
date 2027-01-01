@@ -1,0 +1,5 @@
+Let $(P_j)_{j \ge 0}$ be a domain-stable sequence in $\mathbb{Z}[q^{\pm 1}]$ under $\mathcal{C}_q$, let $\mathrm{ev}_1 \colon \mathbb{Z}[q^{\pm 1}] \to \mathbb{Z}$ be evaluation at $q = 1$, and let $T(n) = n/2$ ($n$ even), $T(n) = (3n+1)/2$ ($n$ odd) be the integer Syracuse map \cite{lagarias2010}.
+
+1. **Projection to $T$.** For every $j \ge 0$, $\mathrm{ev}_1(P_j)$ is even on an even step ($\{2\}_q P_{j+1} = P_j$), odd on an odd step ($\{2\}_q P_{j+1} = \{3\}_q P_j + 1$), and satisfies $\mathrm{ev}_1(P_{j+1}) = T(\mathrm{ev}_1(P_j))$.
+2. **Parity periodicity implies Laurent periodicity.** If the step-type sequence is eventually periodic with period $K \ge 1$ from index $N$ onward, then $P_{N+K} = P_N$.
+3. **Lifting eventual periodicity.** If the projected integer trajectory $\bigl(T^j(\mathrm{ev}_1(P_0))\bigr)_{j \ge 0}$ is eventually periodic, then $(P_j)$ enters one of the three periodic orbits $\{0\}$, $\{-q^{-2}\}$, or $\{q^{-1}, 1 + q^{-1}\}$ classified in [balanced-holonomy exclusion](#prop:q-affine-balanced-holonomy).

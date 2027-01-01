@@ -692,6 +692,21 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: tower-binding-energy.md:17 still asserts 'This evaluation relies on zero fitted parameters. The derived values track observed Z=1 to 20 data.' with no computation or witness wired."
+      },
+      {
+        "field_hash": {
+          "md": "3ea554e8266a",
+          "ts": "67a8920825c9",
+          "lean": "c36f074dbde4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced unsubstantiated 'zero fitted parameters' and 'track observed Z=1 to 20 data' assertions with an honest scope statement for this unwired remark."
       }
     ],
     "trap-nonspeakable": [

@@ -122,6 +122,22 @@
         "reviewed_at": "2026-12-19T02:00:36.555Z",
         "reviewed_sha": "a2a1a4112d3a9d41324f3331a5a334af0b67f927",
         "notes": "[re-stamp] 2026-12-19: per-atom numerical table at calibrated q0 removed (moved concern: Vol III rem:recomputed-low-isotope-mass-table table 1); q0 mentions dropped. Statement and proof still match the Lean q_hecke_seminormal_character_closure: exact identity for every element of H_n(q), generic q, three-row weights vanish."
+      },
+      {
+        "field_hash": {
+          "md": "e346b0c48403",
+          "ts": "8b9c835785c0",
+          "lean": "0702fa2f698c",
+          "lean_statement": "28270a4fce0b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "voice-branch-jargon": [

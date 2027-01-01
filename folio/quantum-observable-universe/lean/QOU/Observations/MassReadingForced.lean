@@ -35,170 +35,96 @@ namespace QOU.Observations.MassReadingForced
 
 open QOU.QBeta.WeightSpaceMarkov
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- `σ₂⁻¹` on the 2-dimensional block: `ρ(σ₂)⁻¹ = ρ(σ₂) − (q − q⁻¹)`. -/
-def r21bInv (q : R) : Matrix (Fin 2) (Fin 2) R := r21b q - (q - q⁻¹) • 1
+/-- `σ₂⁻¹` on the 2-dimensional block: `ρ(σ₂)⁻¹ = ρ(σ₂) − (q − q⁻¹)` (`q⁻¹` as `Ring.inverse q`). -/
+noncomputable def r21bInv (q : R) : Matrix (Fin 2) (Fin 2) R :=
+  r21bR q - (q - Ring.inverse q) • 1
 
-theorem r21bInv_eq (q : R) : r21bInv q = !![-q, 0; 1, q⁻¹] := by
+theorem r21bInv_eq (q : R) : r21bInv q = !![-q, 0; 1, Ring.inverse q] := by
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [r21b, r21bInv]; ring
+  fin_cases i <;> fin_cases j <;> simp [r21bR, r21bQ, r21bInv]; ring
 
-theorem r21bInv_mul (q : R) (hq : q ≠ 0) : r21b q * r21bInv q = 1 := by
+theorem r21bInv_mul (q : R) (hq : IsUnit q) : r21bR q * r21bInv q = 1 := by
   rw [r21bInv_eq]
+  have eq1 := Ring.mul_inverse_cancel q hq
   ext i j
-  fin_cases i <;> fin_cases j <;> simp [r21b] <;> (try simp only [div_eq_mul_inv, mul_inv, ← inv_pow])
-      <;> first | ring1 | (linear_combination (norm := ring1) (1) * (mul_inv_cancel₀ hq))
+  fin_cases i <;> fin_cases j <;> simp [r21bR, r21bQ] <;> linear_combination eq1
 
-/-- Convention-D Ocneanu weights on the blocks `(3)` and `(2,1)`. -/
-def y3 (q : R) : R := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
-def y21 (q : R) : R := q ^ 2 / (q ^ 2 + 1) ^ 2
+/-- Convention-D Ocneanu weights on the blocks `(3)` and `(2,1)` (`/` as `Ring.inverse`). -/
+noncomputable def y3 (q : R) : R := (q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)
+noncomputable def y21 (q : R) : R := q ^ 2 * Ring.inverse ((q ^ 2 + 1) ^ 2)
 
 /-- Framing-corrected 3-strand mass (`def:mass-identity`): `[2]³ q^{−2w} (y₃ q^w + y₂₁ tr M)`,
 with `w` the writhe and `M` the image of the braid on the `(2,1)` block. -/
-def massWord (q : R) (w : ℕ) (M : Matrix (Fin 2) (Fin 2) R) : R :=
-  (q + q⁻¹) ^ 3 * (q ^ (2 * w))⁻¹ * (y3 q * q ^ w + y21 q * M.trace)
+noncomputable def massWord (q : R) (w : ℕ) (M : Matrix (Fin 2) (Fin 2) R) : R :=
+  (q + Ring.inverse q) ^ 3 * Ring.inverse (q ^ (2 * w)) * (y3 q * q ^ w + y21 q * M.trace)
+
+/-- Factored form of `massWord` once `q` and `q² + 1` are units: cancels `(q² + 1)²`. -/
+theorem massWord_eq_factored (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1))
+    (w : ℕ) (M) :
+    massWord q w M =
+      (q ^ 2 + 1) * Ring.inverse q ^ (2 * w + 3) * ((q ^ 4 + 1) * q ^ w + q ^ 2 * M.trace) := by
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  unfold massWord y3 y21
+  rw [← Ring.inverse_pow q (2 * w), ← Ring.inverse_pow (q ^ 2 + 1) 2, pow_add]
+  have hqplus : q + Ring.inverse q = (q ^ 2 + 1) * Ring.inverse q := by linear_combination -q * eq1
+  rw [hqplus, mul_pow]
+  set qi := Ring.inverse q
+  set i2 := Ring.inverse (q ^ 2 + 1)
+  have hc : (q ^ 2 + 1) ^ 3 * i2 ^ 2 = q ^ 2 + 1 := by
+    linear_combination ((q ^ 2 + 1) ^ 2 * i2 + (q ^ 2 + 1)) * e2
+  calc (q ^ 2 + 1) ^ 3 * qi ^ 3 * qi ^ (2 * w) *
+        ((q ^ 4 + 1) * i2 ^ 2 * q ^ w + q ^ 2 * i2 ^ 2 * M.trace)
+      = ((q ^ 2 + 1) ^ 3 * i2 ^ 2) * (qi ^ (2 * w) * qi ^ 3) *
+        ((q ^ 4 + 1) * q ^ w + q ^ 2 * M.trace) := by ring
+    _ = (q ^ 2 + 1) * (qi ^ (2 * w) * qi ^ 3) * ((q ^ 4 + 1) * q ^ w + q ^ 2 * M.trace) := by
+        rw [hc]
 
 /-- `e = σ₁σ₂σ₁`. -/
-theorem massWord_e (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    massWord q 3 (r21a q * r21b q * r21a q) = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 6 := by
-  simp [massWord, y3, y21, r21a, r21b, Matrix.trace_fin_two]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^6*(q^20*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 + q^19*q⁻¹^9*(q ^ 2 + 1)⁻¹^2
-      + 3*q^18*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 + q^18*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + 3*q^17*q⁻¹^9*(q ^ 2 + 1)⁻¹^2
-      + q^17*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + 4*q^16*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^16*q⁻¹^10
-      + 3*q^16*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + q^16*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + 4*q^15*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^2 - q^15*q⁻¹^9 + 3*q^15*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + q^15*q⁻¹^5*(q ^ 2 + 1)⁻¹^2
-      + 4*q^14*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^10 + 4*q^14*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^8
-      + 3*q^14*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + q^14*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + 4*q^13*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^2 - q^13*q⁻¹^9 + 4*q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^7 + 3*q^13*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^2 + q^13*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + 3*q^12*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^10
-      + 4*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^8 + 4*q^12*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^6
-      + 3*q^12*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^12*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + 3*q^11*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^2 - q^11*q⁻¹^9 + 4*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^7 + 4*q^11*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^2 - q^11*q⁻¹^5 + 3*q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹*(q ^ 2 + 1)⁻¹^2
-      + q^10*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^10 + 3*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^8
-      + 4*q^10*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^6 + 4*q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^4
-      + 3*q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^10*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^2 - q^9*q⁻¹^9 + 3*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^7 + 4*q^9*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^2 - q^9*q⁻¹^5 + 4*q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^3 + 3*q^9*q⁻¹*(q ^ 2 + 1)⁻¹^2
-      + q^8*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^8 + 3*q^8*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^6
-      + 4*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^4 + 4*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^2
-      + q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^7 + 3*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^5
-      + 4*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^3 + q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹
-      + q^6*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^6 + 3*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^4
-      + 3*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^2 + 2*q^6*(q ^ 2 + 1)⁻¹^2 - q^6 + q^5*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^2 - q^5*q⁻¹^5 + 3*q^5*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^3 + 5*q^5*q⁻¹*(q ^ 2
-      + 1)⁻¹^2 - q^5*q⁻¹ + q^4*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^4 + 3*q^4*q⁻¹^2*(q ^ 2
-      + 1)⁻¹^2 - q^4*q⁻¹^2 - q^4 - q^3*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^2 - q^3*q⁻¹^3 - q^3*q⁻¹ - q^2*q⁻¹^4*(q ^ 2
-      + 1)⁻¹^2 - q^2*q⁻¹^2 - q^2 - q*q⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (q^11*q⁻¹^17*(q^2
-      + 1)*(q^4 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)) * (mul_inv_cancel₀ h2)
+theorem massWord_e (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    massWord q 3 (r21aR q * r21bR q * r21aR q) =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse (q ^ 6) := by
+  rw [massWord_eq_factored q hq h2, ← Ring.inverse_pow q 6]
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have htr : (r21aR q * r21bR q * r21aR q).trace = 0 := by
+    simp [r21aR, r21aQ, r21bR, r21bQ, Matrix.trace_fin_two]
+    linear_combination (-q + Ring.inverse q) * eq1
+  rw [htr, mul_zero, add_zero]
+  set qi := Ring.inverse q
+  linear_combination ((q ^ 2 + 1) * (q ^ 4 + 1) * qi ^ 6 * ((q * qi) ^ 2 + q * qi + 1)) * eq1
 
 /-- `μ = σ₁²σ₂⁻¹`. -/
-theorem massWord_mu (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    massWord q 1 (r21a q * r21a q * r21bInv q) = (q ^ 2 + 1) * (q ^ 4 + 1) / q ^ 6 := by
-  simp [massWord, y3, y21, r21a, r21bInv_eq, Matrix.trace_fin_two]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^2*(q^17*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + q^16*q⁻¹^10*(q ^ 2 + 1)⁻¹^2
-      + 3*q^15*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + q^15*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 + 3*q^14*q⁻¹^10*(q ^ 2
-      + 1)⁻¹^2 + q^14*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + 4*q^13*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^11
-      + 3*q^13*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 + q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + 4*q^12*q⁻¹^10*(q ^ 2
-      + 1)⁻¹^2 - q^12*q⁻¹^10 + 3*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + q^12*q⁻¹^6*(q ^ 2 + 1)⁻¹^2
-      + 4*q^11*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^11 + 4*q^11*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^9
-      + 3*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 4*q^10*q⁻¹^10*(q ^ 2
-      + 1)⁻¹^2 - q^10*q⁻¹^10 + 4*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^8 + 3*q^10*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^2 + q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + 3*q^9*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^11
-      + 4*q^9*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^9 + 4*q^9*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^7
-      + 3*q^9*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + 3*q^8*q⁻¹^10*(q ^ 2
-      + 1)⁻¹^2 - q^8*q⁻¹^10 + 4*q^8*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^8 + 4*q^8*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^2 - q^8*q⁻¹^6 + 3*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^2
-      + q^7*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^11 + 3*q^7*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^9
-      + 4*q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^7 + 4*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^5
-      + 3*q^7*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^6*q⁻¹^10*(q ^ 2
-      + 1)⁻¹^2 - q^6*q⁻¹^10 + 3*q^6*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^8 + 4*q^6*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^2 - q^6*q⁻¹^6 + 4*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^4 + 3*q^6*q⁻¹^2*(q ^ 2
-      + 1)⁻¹^2 + q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^9 + 3*q^5*q⁻¹^7*(q ^ 2
-      + 1)⁻¹^2 - q^5*q⁻¹^7 + 4*q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^5 + 4*q^5*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^2 + 3*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^8
-      + 3*q^4*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^6 + 4*q^4*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^4
-      + 3*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^4*(q ^ 2 + 1)⁻¹^2 + q^3*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹^7
-      + 3*q^3*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹^5 + q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + 3*q^3*q⁻¹*(q ^ 2
-      + 1)⁻¹^2 + q^2*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^2*q⁻¹^6 - q^2*q⁻¹^4 + 3*q^2*q⁻¹^2*(q ^ 2
-      + 1)⁻¹^2 - q*q⁻¹^5 + q*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 - q⁻¹^4)) * (mul_inv_cancel₀ hq)
-      + (q^8*q⁻¹^14*(q^2 + 1)*(q^4 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹
-      + 1)) * (mul_inv_cancel₀ h2)
+theorem massWord_mu (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    massWord q 1 (r21aR q * r21aR q * r21bInv q) =
+      (q ^ 2 + 1) * (q ^ 4 + 1) * Ring.inverse (q ^ 6) := by
+  rw [massWord_eq_factored q hq h2, ← Ring.inverse_pow q 6]
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have htr : (r21aR q * r21aR q * r21bInv q).trace =
+      Ring.inverse q ^ 3 - Ring.inverse q + q - q ^ 3 := by
+    simp [r21aR, r21aQ, r21bInv_eq, Matrix.trace_fin_two]
+    grind
+  rw [htr]
+  grind
 
 /-- **The forced reading cannot separate `e` and `μ`**: equal braid-class masses. -/
-theorem mass_mu_eq_e (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    massWord q 1 (r21a q * r21a q * r21bInv q) = massWord q 3 (r21a q * r21b q * r21a q) := by
+theorem mass_mu_eq_e (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    massWord q 1 (r21aR q * r21aR q * r21bInv q) =
+      massWord q 3 (r21aR q * r21bR q * r21aR q) := by
   rw [massWord_e q hq h2, massWord_mu q hq h2]
 
 /-- `τ = σ₁⁴σ₂⁻¹`, the class of the `(2,4)` torus link. -/
-theorem massWord_tau (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    massWord q 3 (r21a q * r21a q * r21a q * r21a q * r21bInv q) =
-      (q ^ 2 + 1) * (q ^ 8 + q ^ 4 - q ^ 2 + 1) / q ^ 12 := by
-  simp [massWord, y3, y21, r21a, r21bInv_eq, Matrix.trace_fin_two]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q⁻¹^6*(q^27*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 + q^26*q⁻¹^18*(q ^ 2 + 1)⁻¹^2
-      + 3*q^25*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 + q^25*q⁻¹^17*(q ^ 2 + 1)⁻¹^2 + 3*q^24*q⁻¹^18*(q ^ 2
-      + 1)⁻¹^2 + q^24*q⁻¹^16*(q ^ 2 + 1)⁻¹^2 + 4*q^23*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 - q^23*q⁻¹^19
-      + 3*q^23*q⁻¹^17*(q ^ 2 + 1)⁻¹^2 + q^23*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 + 4*q^22*q⁻¹^18*(q ^ 2
-      + 1)⁻¹^2 - q^22*q⁻¹^18 + 3*q^22*q⁻¹^16*(q ^ 2 + 1)⁻¹^2 + q^22*q⁻¹^14*(q ^ 2 + 1)⁻¹^2
-      + 3*q^21*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 - q^21*q⁻¹^19 + 4*q^21*q⁻¹^17*(q ^ 2 + 1)⁻¹^2 - q^21*q⁻¹^17
-      + 3*q^21*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 + q^21*q⁻¹^13*(q ^ 2 + 1)⁻¹^2 + 3*q^20*q⁻¹^18*(q ^ 2
-      + 1)⁻¹^2 - q^20*q⁻¹^18 + 4*q^20*q⁻¹^16*(q ^ 2 + 1)⁻¹^2 - q^20*q⁻¹^16 + 3*q^20*q⁻¹^14*(q ^ 2
-      + 1)⁻¹^2 + q^20*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 + q^19*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 - q^19*q⁻¹^19
-      + 3*q^19*q⁻¹^17*(q ^ 2 + 1)⁻¹^2 - q^19*q⁻¹^17 + 4*q^19*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 - q^19*q⁻¹^15
-      + 3*q^19*q⁻¹^13*(q ^ 2 + 1)⁻¹^2 + q^19*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + q^18*q⁻¹^18*(q ^ 2
-      + 1)⁻¹^2 - q^18*q⁻¹^18 + 3*q^18*q⁻¹^16*(q ^ 2 + 1)⁻¹^2 - q^18*q⁻¹^16 + 4*q^18*q⁻¹^14*(q ^ 2
-      + 1)⁻¹^2 - q^18*q⁻¹^14 + 3*q^18*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 + q^18*q⁻¹^10*(q ^ 2 + 1)⁻¹^2
-      + q^17*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 + q^17*q⁻¹^17*(q ^ 2 + 1)⁻¹^2 - q^17*q⁻¹^17
-      + 3*q^17*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 - q^17*q⁻¹^15 + 4*q^17*q⁻¹^13*(q ^ 2 + 1)⁻¹^2 - q^17*q⁻¹^13
-      + 3*q^17*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + q^17*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 + q^16*q⁻¹^18*(q ^ 2 + 1)⁻¹^2
-      + q^16*q⁻¹^16*(q ^ 2 + 1)⁻¹^2 - q^16*q⁻¹^16 + 3*q^16*q⁻¹^14*(q ^ 2 + 1)⁻¹^2 - q^16*q⁻¹^14
-      + 4*q^16*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 - q^16*q⁻¹^12 + 3*q^16*q⁻¹^10*(q ^ 2 + 1)⁻¹^2
-      + q^16*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + 2*q^15*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 + q^15*q⁻¹^17*(q ^ 2 + 1)⁻¹^2
-      + q^15*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 - q^15*q⁻¹^15 + 3*q^15*q⁻¹^13*(q ^ 2 + 1)⁻¹^2 - q^15*q⁻¹^13
-      + 4*q^15*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^15*q⁻¹^11 + 3*q^15*q⁻¹^9*(q ^ 2 + 1)⁻¹^2
-      + q^15*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + 2*q^14*q⁻¹^18*(q ^ 2 + 1)⁻¹^2 + q^14*q⁻¹^16*(q ^ 2 + 1)⁻¹^2
-      + q^14*q⁻¹^14*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^14 + 3*q^14*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^12
-      + 4*q^14*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^14*q⁻¹^10 + 3*q^14*q⁻¹^8*(q ^ 2 + 1)⁻¹^2
-      + q^14*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + q^13*q⁻¹^19*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^19
-      + 2*q^13*q⁻¹^17*(q ^ 2 + 1)⁻¹^2 + q^13*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 + q^13*q⁻¹^13*(q ^ 2
-      + 1)⁻¹^2 - q^13*q⁻¹^13 + 3*q^13*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^13*q⁻¹^11 + 4*q^13*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^2 - q^13*q⁻¹^9 + 3*q^13*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + q^13*q⁻¹^5*(q ^ 2 + 1)⁻¹^2
-      + q^12*q⁻¹^18*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^18 + 2*q^12*q⁻¹^16*(q ^ 2 + 1)⁻¹^2
-      + q^12*q⁻¹^14*(q ^ 2 + 1)⁻¹^2 + q^12*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^12
-      + 3*q^12*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^10 + 4*q^12*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^12*q⁻¹^8
-      + 3*q^12*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + q^12*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹^17*(q ^ 2
-      + 1)⁻¹^2 - q^11*q⁻¹^17 + 2*q^11*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 + q^11*q⁻¹^13*(q ^ 2 + 1)⁻¹^2
-      + q^11*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^11 + 3*q^11*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^9
-      + 4*q^11*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^11*q⁻¹^7 + 3*q^11*q⁻¹^5*(q ^ 2 + 1)⁻¹^2
-      + q^11*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^16*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^16
-      + 2*q^10*q⁻¹^14*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^10*(q ^ 2
-      + 1)⁻¹^2 - q^10*q⁻¹^10 + 3*q^10*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^10*q⁻¹^8 + 4*q^10*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^2 - q^10*q⁻¹^6 + 3*q^10*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + q^10*q⁻¹^2*(q ^ 2 + 1)⁻¹^2
-      + q^9*q⁻¹^15*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^15 + 2*q^9*q⁻¹^13*(q ^ 2 + 1)⁻¹^2
-      + q^9*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + q^9*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^9*q⁻¹^9 + 3*q^9*q⁻¹^7*(q ^ 2
-      + 1)⁻¹^2 - q^9*q⁻¹^7 + 4*q^9*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 3*q^9*q⁻¹^3*(q ^ 2 + 1)⁻¹^2
-      + q^9*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^8*q⁻¹^14*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^14 + 2*q^8*q⁻¹^12*(q ^ 2
-      + 1)⁻¹^2 + q^8*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 + q^8*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^8
-      + 3*q^8*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q^8*q⁻¹^6 + 4*q^8*q⁻¹^4*(q ^ 2 + 1)⁻¹^2
-      + 3*q^8*q⁻¹^2*(q ^ 2 + 1)⁻¹^2 + q^8*(q ^ 2 + 1)⁻¹^2 + q^7*q⁻¹^13*(q ^ 2
-      + 1)⁻¹^2 - q^7*q⁻¹^13 + 2*q^7*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 + q^7*q⁻¹^9*(q ^ 2 + 1)⁻¹^2
-      + q^7*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - q^7*q⁻¹^7 + 3*q^7*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 4*q^7*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^2 + 3*q^7*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^6*q⁻¹^12*(q ^ 2 + 1)⁻¹^2 - q^6*q⁻¹^12
-      + 2*q^6*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 + q^6*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + q^6*q⁻¹^6*(q ^ 2
-      + 1)⁻¹^2 - q^6*q⁻¹^6 + 3*q^6*q⁻¹^4*(q ^ 2 + 1)⁻¹^2 + 4*q^6*q⁻¹^2*(q ^ 2 + 1)⁻¹^2
-      + q^6*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹^11*(q ^ 2 + 1)⁻¹^2 - q^5*q⁻¹^11 + 2*q^5*q⁻¹^9*(q ^ 2
-      + 1)⁻¹^2 + q^5*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 + q^5*q⁻¹^5*(q ^ 2 + 1)⁻¹^2 + 3*q^5*q⁻¹^3*(q ^ 2
-      + 1)⁻¹^2 + 3*q^5*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹^10*(q ^ 2 + 1)⁻¹^2 - q^4*q⁻¹^10
-      + 2*q^4*q⁻¹^8*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 + 3*q^4*q⁻¹^2*(q ^ 2 + 1)⁻¹^2
-      + q^3*q⁻¹^9*(q ^ 2 + 1)⁻¹^2 - q^3*q⁻¹^9 + 2*q^3*q⁻¹^7*(q ^ 2 + 1)⁻¹^2 - 2*q^3*q⁻¹^5*(q ^ 2
-      + 1)⁻¹^2 + q^3*q⁻¹^3*(q ^ 2 + 1)⁻¹^2 + q^2*q⁻¹^8*(q ^ 2
-      + 1)⁻¹^2 - q^2*q⁻¹^8 - q^2*q⁻¹^6*(q ^ 2 + 1)⁻¹^2 - q*q⁻¹^7 - q⁻¹^6)) * (mul_inv_cancel₀ hq)
-      + (q^14*q⁻¹^26*(q^2 + 1)*(q^2*(q ^ 2 + 1)⁻¹ + (q ^ 2 + 1)⁻¹ + 1)*(q^8 + q^4 - q^2
-      + 1)) * (mul_inv_cancel₀ h2)
+theorem massWord_tau (q : R) (hq : IsUnit q) (h2 : IsUnit (q ^ 2 + 1)) :
+    massWord q 3 (r21aR q * r21aR q * r21aR q * r21aR q * r21bInv q) =
+      (q ^ 2 + 1) * (q ^ 8 + q ^ 4 - q ^ 2 + 1) * Ring.inverse (q ^ 12) := by
+  rw [massWord_eq_factored q hq h2, ← Ring.inverse_pow q 12]
+  have eq1 := Ring.mul_inverse_cancel q hq
+  have htr : (r21aR q * r21aR q * r21aR q * r21aR q * r21bInv q).trace =
+      Ring.inverse q ^ 5 - Ring.inverse q ^ 3 + Ring.inverse q - q + q ^ 3 - q ^ 5 := by
+    simp [r21aR, r21aQ, r21bInv_eq, Matrix.trace_fin_two]
+    grind
+  rw [htr]
+  grind
 
 end QOU.Observations.MassReadingForced

@@ -7,7 +7,7 @@ $$
   + W_{\mathrm{alt}} \cdot \chi_{\mathrm{alt}}(c, d).
 $$
 
-*The extremal contributions exactly cancel for symmetric crossings encoding the proton-neutron force. The binding volume transfers entirely to the standard representation:*
+*Under this equal-weight convention ($W_{\mathrm{sym}} = W_{\mathrm{alt}}$), the symmetric and alternating characters have opposite signs on the proton-neutron crossing and cancel in the weighted sum, leaving only the standard-representation contribution:*
 
 $$
   \hat{V}_{\mathrm{pn}}
@@ -21,8 +21,8 @@ Two further statements are not part of the proposition. First, the 2-dimensional
 **The three levels are not in one convention**
 
 The product "across all levels" needs the three character ratios to be ratios of
-the *same* functional. They are not. The quark and nucleon levels are Markov
-traces — weights $y_\lambda$ at $z = q^3/(q^2+1)$ (Wenzl level $r = 2$), which admits only
+the *same* functional. They are not. The quark and nucleon levels use Markov
+traces with weights $y_\lambda$ at $z = q^3/(q^2+1)$ (Wenzl level $r = 2$), which admit only
 $\le 2$-row shapes. The nuclear-jet level uses the conjectural classical-limit jet weight
 $w_\lambda = \dim_q(\lambda)^2/[n]_q!$
 summed over **all** partitions, and those two weight systems form
@@ -36,14 +36,14 @@ summed over **all** partitions, and those two weight systems form
 
 $\sum_\lambda \dim(\lambda)\,y_\lambda = 1$ exactly, as a normalised trace must;
 $\sum_\lambda w_\lambda = 0.98744$ at $q_0$. The $(1,1,1)$ row is
-structural — $z = q^3/(q^2+1)$ is the $\mathfrak{sl}_2$ point of the Ocneanu family,
+structural: $z = q^3/(q^2+1)$ is the $\mathfrak{sl}_2$ point of the Ocneanu family,
 so $y_\lambda = 0$ once $\lambda$ has more than two rows, while $w$ is a
 ratio of positive quantum integers. **The jet measure charges a block the Markov
 trace annihilates.**
 
 The two disagree about the $pn$ bond in particular, and not by a rescale: the
 single interface letter traces to $z + d_{pn} = 0.508229789376739$ under
-$y$, and to $0.000071511999729$ under $w$ — a factor of $7107$, because
+$y$, and to $0.000071511999729$ under $w$ (a factor of $7107$), because
 $w$ weights the two blocks equally and $d_{pn}$ is their midpoint up to
 $\delta$, making $pn$ its near-null vector.
 

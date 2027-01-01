@@ -50,11 +50,11 @@ Source: `folio/quantum-observable-universe/introduction/intro-named-choices.md`,
 |---|---|---|---|
 | U-1 | Energy unit | **ruled** m_e/f (Carl's tap, 2026-12-04 15:44Z), u = q(q+1)/(q⁴+1) kept; E₀ = m_e/(q(q−1)) (u → 1) is the documented backup (`owner-rulings.md`, 2026-12-04 15:44Z row). Open: the electron weight w_e vs carrier coefficient (`qou-ku91`) | Drive the mass tower formula milestone |
 | C-q0 | q₀ (proton pin) | calibration, separate class | — |
-| U-ud | μ_u, μ_d in the convention-D pair mass | open inputs | Close the n–p splitting and beta-decay gaps |
+| U-ud | μ_u, μ_d in the convention-D pair mass | **narrowed (2026-12-27): not an independent unknown.** Only μ_d − μ_u enters the tower (m_n − m_p = κ(μ_d − μ_u), `PairSkeinMassConventionD`), and the nucleon masses keep AME with a label. So μ_d − μ_u is fixed by the n–p cell divisor, which is a named choice: Carl chose "Keep the mixed cell, named" (owner card 2026-12-26 12:39:04Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMUGWimYyVdj6kRkJzkbYyZn), recorded in PR 19865. See the refresh section | Close the n–p splitting and beta-decay gaps |
 | U-mes | Meson/electron mass coincidence (bean qou-wp3y) | **ruled (owner card 2026-12-26 07:43Z, "Keep mass identity, record separator"): closed as a recorded limit.** `def:mass-identity` is unchanged. The labelled trace def:labelled-mass-trace stays a named conditional beside it and is the recorded separator of all three coincidences: meson/electron by the colour factor (`meson_colour_factor_ne_one`), W/μ and Z/τ by the weak label (`WeakAdjointLabel`, PR 15663). No row uses the labelled mass | this thread |
-| U-H | Higgs knot 4₁ vs T(2,8) | ruled open (owner, 2026-12-04) | Derive electroweak hypercharge and Higgs |
+| U-H | Higgs knot 4₁ vs T(2,8) | **ruled (owner card 2026-12-26 13:12:03Z, "The doublet; h is its A+ part"; supersedes the 2026-12-04 "leave both open"):** T(2,8) carries the Higgs doublet, h is its bar-even A+ part, and 4₁ is the Higgs mass mechanism (`owner-rulings.md`, 2026-12-26 rows; N12 row) | Derive electroweak hypercharge and Higgs |
 | U-gen | Generation count via `EquivariantGenerationBridge` (no instance) | named hypothesis | Derive generations, chirality and mixing |
-| U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | open bits | generations / electroweak |
+| U-chi | Chirality bit; hypercharge sign bit (qou-h0zz) | **one bit, not two (owner, 2026-12-18 row):** C is the N37 convention up to the inner weak Weyl reflection; χ is the q ↦ q⁻¹ deck bit stated once in N32. Nothing adopted | generations / electroweak |
 | U-mb | Many-body coupler (binding-ratio no-go, #10573) | open; missing datum named (M1, `2026-12-04-m1-centre-chart-fusion-loss.md`): a coupler with positive connected 3- and 4-body parts that beats the pieces' fusion loss. P-cell anti-binding under E_Z explained (spectator dilution, Lean `CentreFusionDataProcessing`). Brunnian 3-body letter converged (block route): u₃ > 0 but 4.08–4.29 MeV (³H) vs AME 1.81, so the open datum is the Brunnian channel's weight. ⁴He four-body Brunnian letter (B4-Com): u₄ ≤ 1.97 MeV (proved tail at k = 5) vs AME 9.24, so it cannot carry u₄. Weight blocked: Markov = Plancherel = JW candidate ρ_k is unbounded and sign-changing at q₀ (5.6e3 at k=3); M5 (#11701) then showed the Markov state is positive at q₀; its Cauchy–Schwarz share as weight gives u₃ ≈ 2 keV (#11707). Anatomy (Dec 5): the collapse of the coupled chart is the real-q₀ magnitude of the R-eigenvalues (S₂ ×10¹⁰–10⁴⁵); the polar coupler does not collapse. | M1 sibling "Derive the many-body binding coupler" |
 | U-Pf | Bar covariance P_f and the log-det radial form (prop:mtower-verma-origin) | **closed (2026-12-19): derived given N18.** P_f is a proposition from N18 on the derived levels, for either statistic; the log-det reading is N18 itself (one premise, owner tap 01:27Z); the Verma weight −1 is forced by P_f; N20 fixes the sign (section below) | this thread |
 | U-rb | Ribbon bond lemma at colour k ≥ 2 | **proved for all k** (Dec 4, `RibbonBondColour.lean`, thread M3); hypothesis: upper piece's own cut | M3 |
@@ -1116,3 +1116,32 @@ decision.
 **U-mb premise, not adopted (2026-12-26).** The exact form, cell locality plus covariance by cell type, is
 in `docs/audits/2026-12-26-many-body-coupler-premise.md`. Carl chose "Don't add it, record it" (owner
 card, 14:15Z). U-mb stays an open unknown and the register count is unchanged.
+
+## Refresh (2026-12-27)
+
+- U-H and U-chi were stale. They now cite the later rulings: the Higgs doublet reading (2026-12-26) and
+  the one-bit sign ledger (2026-12-18). Neither changes this ledger's count of mass-tower choices.
+- N18: the slot clause is now two inputs, the level premise and a log readout of the joint factor.
+  Additivity over levels follows from these, and no level cluster term of two or more levels survives
+  (Lean `MathlibExt/SlotLevelLogCluster.lean`, PR 20394, owner card 2026-12-27 03:11Z). Separately, the
+  nuclear n-body term already reads energies through the log of the Markov trace (`def:cluster-n-body-term`,
+  owner card 2026-12-26 23:20Z). That is the same functional form, applied to nuclear cores rather than
+  slot levels, so it does not by itself close N18's log readout on slots.
+- Open rows owned here: N18 (log readout and level premise, both named) and N20. U-mb is recorded as
+  not adopted (2026-12-26). U-1's proton side, U-ud, U-gen and U-bond are owned by other threads.
+
+**U-ud folds into the n–p cell divisor (2026-12-27).** This was checked with the thread "Close the
+n–p splitting conditional", which has nothing in flight on μ_u or μ_d.
+- In the tower, μ_u and μ_d enter only as μ_d − μ_u = (m_n − m_p)/κ, with κ = (q⁴+1)/(q(q²+1)). So the
+  row is one number, not two.
+- The n–p split of the convention-D cell depends on one open choice, the per-state divisor: the
+  classical count d_μ/[2]³, or the quantum weight Ω(P_μ). The quantum weight gives a split of 0, and so
+  does normalised-trace uniqueness on End(W_μ) (proton-12 thread, 2026-12-26). Carl chose "Keep the mixed cell, named"
+  (owner card 2026-12-26 12:39:04Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMUGWimYyVdj6kRkJzkbYyZn),
+  recorded in PR 19865: K stays in the observable and the classical count 3 divides. That fixes μ_d − μ_u. So U-ud is that choice, read
+  through κ, and not a separate unknown.
+- This agrees with the 2026-11-21 no-go (`docs/audits/2026-11-21-per-quark-flavor-split-not-derived.md`).
+  There, every U_q(sl₂)-symmetric differentiator gives a split that vanishes to first order, and a
+  nonzero split needs a datum that breaks the symmetry. The classical count d_μ is such a datum: it is
+  not a quantum dimension. The U_q-invariant normalisations give 0, as the no-go predicts.
+- Fitting μ_u or μ_d to the 1.293 MeV split would hide the divisor freedom. It is not done.

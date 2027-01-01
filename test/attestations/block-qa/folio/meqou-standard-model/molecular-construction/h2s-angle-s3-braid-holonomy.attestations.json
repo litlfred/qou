@@ -626,6 +626,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dbb810712f95",
+          "ts": "687498a4e8de",
+          "lean": "85725e1ae3f1",
+          "lean_statement": "f0f17d179ae4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [
@@ -853,6 +869,21 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: h2s-angle-s3-braid-holonomy.md:1 still packs three spaced em-dashes and two parentheticals into a single 61-word opening conjecture sentence."
+      },
+      {
+        "field_hash": {
+          "md": "dbb810712f95",
+          "ts": "eaa4f7aa2f13",
+          "lean": "85725e1ae3f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Split the 61-word opening conjecture into two concise sentences with zero prose em-dashes."
       }
     ],
     "trap-triples": [
@@ -996,6 +1027,21 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: h2s-angle-s3-braid-holonomy.md:1 still retains the five-deep noun chain with nested appositives 'the chiral 3p_z lone-pair braid beta_{3p_z} on the chirality cell — the signed-content-zero standard Wedderburn block V_{(2,1)} (the q-Dirac kernel D_q^2(lambda)=0)'."
+      },
+      {
+        "field_hash": {
+          "md": "dbb810712f95",
+          "ts": "eaa4f7aa2f13",
+          "lean": "85725e1ae3f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Unpacked the nested five-deep noun chain on V_{(2,1)} into clear clause structure and fixed 'chiral lone's' typo."
       }
     ]
   }

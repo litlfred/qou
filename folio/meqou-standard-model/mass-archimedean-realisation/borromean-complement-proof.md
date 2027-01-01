@@ -32,7 +32,7 @@ So the structure exists and is complete. A regular ideal octahedron, cut along a
 | $O$ | $1$ | $-1$ | $0$ | $\infty$ | $i$ | $-i$ |
 | $O'$ | $i$ | $2+i$ | $1+2i$ | $1$ | $\infty$ | $1+i$ |
 
-Both are regular, and the translation by $1 + i$ carries the first set of points to the second. Let $A$, $B$, $C$ be the generators of $\Gamma$ from [the tiling by two octahedra](#prop:borromean-octahedral-tiling),
+Both are regular, and the translation by $1 + i$ carries the first set of points to the second. Let $A$, $B$, $C$ be the generators of $\Gamma$ from [the tiling by two octahedra](#meqou-geometry-and-mass:prop:borromean-ideal-octahedra-volume),
 $$
 A = \begin{pmatrix} 2 & -i \\ -i & 0 \end{pmatrix}, \qquad
 B = \begin{pmatrix} 1-i & i \\ -i & 1+i \end{pmatrix}, \qquad
@@ -52,4 +52,4 @@ $$
 $$
 There are six such relations, one for each edge: $m$ is one of three indices, and the third sign is free. So the conditions of Poincaré's theorem hold. The images of $O$ and $O'$ under $\Gamma$ tile $\mathbb{H}^3$. Mapping a point of $\mathbb{H}^3$ to the point of $O$ or $O'$ in its orbit is a quotient map onto $X$, which by step 2 is $S^3 \setminus L$, and its fibres are the orbits. The two octahedra form a fundamental domain, so the volume of $\mathbb{H}^3/\Gamma$ is $8G$.
 
-*Another tiling.* The octahedra in [the first tiling](#prop:borromean-octahedral-tiling) stand over squares of side $1$, those here over squares of side $\sqrt2$. Both pairs are fundamental domains of the same group $\Gamma$, but only the pair here is glued as the octahedra of step 2. ∎
+*Another tiling.* The octahedra in [the first tiling](#meqou-geometry-and-mass:prop:borromean-ideal-octahedra-volume) stand over squares of side $1$, those here over squares of side $\sqrt2$. Both pairs are fundamental domains of the same group $\Gamma$, but only the pair here is glued as the octahedra of step 2. ∎
