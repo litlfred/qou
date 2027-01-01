@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-volume-conjecture-statement",
+  "branch": "claude/volume-conjecture-statement",
+  "pr": 21442,
+  "prClosedAt": "2027-01-01T21:53:48Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T23:35:13Z",
+    "commit": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

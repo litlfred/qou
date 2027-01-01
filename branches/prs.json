@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:51:04Z",
- "generatedBy": "preview-index.yml run 53204614533",
+ "generatedAt": "2027-01-01T21:54:24Z",
+ "generatedBy": "preview-index.yml run 53205227451",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -26,11 +26,6 @@
    "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
    "builtAt": "2026-12-29T00:03:41Z",
    "newPages": 15
-  },
-  "claude-volume-conjecture-statement": {
-   "commit": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
-   "builtAt": "2026-12-28T23:35:13Z",
-   "newPages": 16
   },
   "claude-link-complement-first-homology": {
    "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
@@ -85,6 +80,77 @@
  },
  "prs": [
   {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "f5bc328df1d8d0b4e413694160801a9ec23a7f10",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T21:53:49Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22610,
+   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
+   "stage": "draft",
+   "labels": [],
+   "head": "400bb01ddf06793eddb0ac50548093d46dd82b70",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T21:53:38Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22619,
+   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "stage": "ready",
+   "labels": [],
+   "head": "5227f553c51001af3a53037dd34ba730dd5a2df2",
+   "branch": "claude/selected-choices-lean-2027-01-01",
+   "updatedAt": "2027-01-01T21:52:57Z",
+   "createdAt": "2027-01-01T20:47:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22563,
+   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
+   "stage": "ready",
+   "labels": [],
+   "head": "4da4a616f98873cdb348a63612947aa411bba09b",
+   "branch": "claude/scorecard-show-every-version-2027-01-01",
+   "updatedAt": "2027-01-01T21:52:56Z",
+   "createdAt": "2027-01-01T19:06:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22646,
+   "title": "Move the measured values of the Volume II guides to Volume III",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "31a33e7feeacb711ae5c64d830e94abddb25a04e",
+   "branch": "claude/guides-measured-values-2027-01-01",
+   "updatedAt": "2027-01-01T21:51:18Z",
+   "createdAt": "2027-01-01T21:51:17Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22623,
    "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
    "stage": "draft",
@@ -115,38 +181,6 @@
    }
   },
   {
-   "number": 22643,
-   "title": "The figure-eight quadratic is the quadratic of the aether ring, read at a power of q",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "5aa179f3b34fbef1d5fe6bf15e0b19498a5826ba",
-   "branch": "claude/stationary-ring-2027-01-01",
-   "updatedAt": "2027-01-01T21:50:03Z",
-   "createdAt": "2027-01-01T21:47:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
-   }
-  },
-  {
-   "number": 22636,
-   "title": "The shared centre of strands and charges: \u2124/6 for degrees 2 and 3",
-   "stage": "ready",
-   "labels": [],
-   "head": "967820d97f29ced4d9200db66865e6a0ed5c931f",
-   "branch": "claude/shared-centre-2027-01-01",
-   "updatedAt": "2027-01-01T21:48:58Z",
-   "createdAt": "2027-01-01T21:20:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22644,
    "title": "The Standard Model: every object with a dual is built from V, W and L",
    "stage": "draft",
@@ -174,36 +208,6 @@
    }
   },
   {
-   "number": 22642,
-   "title": "2\u20133 move and the Whitehead link's four geometric tetrahedra, proved",
-   "stage": "ready",
-   "labels": [],
-   "head": "24ace22e9e4339934bb1f17d39b4b33ceadc4db9",
-   "branch": "claude/pachner-whitehead-2027-01-01",
-   "updatedAt": "2027-01-01T21:47:06Z",
-   "createdAt": "2027-01-01T21:47:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
-   "number": 22634,
-   "title": "Coherent strands: one q for V and W in axiom S0",
-   "stage": "ready",
-   "labels": [],
-   "head": "69d006fe17bcd8f5470dc1cf0c554a87b9205563",
-   "branch": "claude/one-q-in-s0-2027-01-01",
-   "updatedAt": "2027-01-01T21:45:43Z",
-   "createdAt": "2027-01-01T21:18:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
-   }
-  },
-  {
    "number": 22523,
    "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
    "stage": "ready",
@@ -217,26 +221,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
    }
-  },
-  {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "781cf7ed0c6f83f55082e39f25c63fb76886104c",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2027-01-01T21:45:31Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement"
   },
   {
    "number": 22640,
@@ -281,21 +265,6 @@
    }
   },
   {
-   "number": 22619,
-   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
-   "stage": "ready",
-   "labels": [],
-   "head": "88ea23ee795995bf96956d7368f04eade623826c",
-   "branch": "claude/selected-choices-lean-2027-01-01",
-   "updatedAt": "2027-01-01T21:39:42Z",
-   "createdAt": "2027-01-01T20:47:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
    "number": 22611,
    "title": "Sinh row premise and q\u00b2 note; figure-eight Habiro variable is v\u00b2",
    "stage": "ready",
@@ -308,21 +277,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPbuAr2vwW73j7mSpqu"
-   }
-  },
-  {
-   "number": 22563,
-   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
-   "stage": "ready",
-   "labels": [],
-   "head": "45a1f2ba95290aa73044089ff9f8fb4da11fa8a0",
-   "branch": "claude/scorecard-show-every-version-2027-01-01",
-   "updatedAt": "2027-01-01T21:39:20Z",
-   "createdAt": "2027-01-01T19:06:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    }
   },
   {
@@ -443,21 +397,6 @@
    "thread": {}
   },
   {
-   "number": 22627,
-   "title": "Muon\u2013proton pair: the steps that bind it, what the full turn reads, and the reduced mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "0fd0a7fa43e1664e24c7aa91c1fcb039c411381e",
-   "branch": "claude/muon-proton-braid-binding-2027-01-01",
-   "updatedAt": "2027-01-01T21:28:22Z",
-   "createdAt": "2027-01-01T21:00:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJNe9DjgcHxGK5ZTvpbLpcU"
-   }
-  },
-  {
    "number": 22567,
    "title": "Surreal appendix: bigbang-heatdeath to reading + definition, Goncharov \u03b6\u2085 split into cited Beilinson proposition + programme, surreal limit transfer to cited proposition (one rule)",
    "stage": "ready",
@@ -473,21 +412,6 @@
    }
   },
   {
-   "number": 22610,
-   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
-   "stage": "draft",
-   "labels": [],
-   "head": "64396e2eb1fe4b4d686da0fd38694858509e3a2a",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T21:26:25Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
    "number": 22638,
    "title": "paper: gluing equations and the Bloch group, and two more results from the mass-theory files",
    "stage": "ready",
@@ -500,23 +424,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22630,
-   "title": "The strand of degree two over the vacuum ring is the aether ring",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "7d2258a590cd343c62970c8688b0bd2fcd029139",
-   "branch": "claude/vacuum-ring-strand-2027-01-01",
-   "updatedAt": "2027-01-01T21:25:06Z",
-   "createdAt": "2027-01-01T21:08:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
    }
   },
   {
