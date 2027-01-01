@@ -605,6 +605,20 @@ export default chapter({
     }),
 
     section({
+      title: "The Nucleon Sectors: Added Strands, Isospin, and Counting",
+      label: "sec:nucleon-sectors-strands-and-counting",
+      blocks: [
+        "intro-nucleon-sectors-strands-and-counting",
+        "added-strand-keeps-the-sector-ratio",
+        "added-strand-keeps-the-sector-ratio-proof",
+        "isospin-loop-on-the-nucleon-sectors",
+        "isospin-loop-on-the-nucleon-sectors-proof",
+        "twelve-quarks-fill-the-lowest-level",
+        "twelve-quarks-fill-the-lowest-level-proof",
+      ],
+    }),
+
+    section({
       title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
       label: "sec:coulomb-isospin-tensor",
       blocks: [
