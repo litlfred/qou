@@ -1,5 +1,6 @@
 import MathlibExt.UnitarySumNorm
 import QOU.Transcendental.Confinement.ExponentialTilt
+import QOU.Transcendental.Confinement.SU3TiltRange
 import QOU.Transcendental.Confinement.SU3TraceMoments
 
 set_option autoImplicit false
@@ -10,12 +11,13 @@ set_option linter.unusedSectionVars false
 
 The Wilson weight of one link `g` is `exp ((β / 3) Re tr (g B))`, where `B` is a sum of elements of
 `SU(3)`, one for each plaquette through the link. Suppose that there are at most six, and that one of
-them changes from `a` to `b`. Then for `0 ≤ β ≤ 1/5` the mean of a function of `g` that varies by at
-most `D` moves by at most `(5 β / 18) D` (`su3_one_neighbour`).
+them changes from `a` to `b`. If `TiltRange β c` holds, then the mean of a function of `g` that varies
+by at most `D` moves by at most `c D` (`su3_one_neighbour`). By `tiltRange` this covers `β ≤ 1/5` with
+`c = 5 β / 18` and `β ≤ 3/10` with `c = β / 2`.
 
 This is `ExponentialTilt.tilt_mean_le` along the segment from `a` to `b`. By `trace_moments` the mean
 square of `Re tr (g B)` is `‖B‖² / 6`. For the exponent `‖B‖² ≤ 6 · 18`, so its mean square is at most
-`2 β² ≤ 2/25`. For the change `‖b - a‖² = 6 - 2 Re tr (a* b) ≤ 9`, so `σ = β / √6`. The exponent lies
+`2 β²`. For the change `‖b - a‖² = 6 - 2 Re tr (a* b) ≤ 9`, so `σ = β / √6`. The exponent lies
 between `-3 β` and `6 β`, because `-3/2 ≤ Re tr ≤ 3` on `SU(3)`.
 
 The largest variation of the weight alone would give the factor `3 β / 4`.
@@ -33,12 +35,13 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [CompleteS
 set_option maxHeartbeats 800000 in
 /-- **The influence of one neighbour on the mean over one link.** -/
 theorem su3_one_neighbour (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+ ℝ} (hm : GroupMean m)
-    {β : ℝ} (hβ : 0 ≤ β) (hβ' : β ≤ 1 / 5) {ι : Type*} {K : Finset ι} (hK : K.card ≤ 5)
+    {β c : ℝ} (hc : TiltRange β c) {ι : Type*} {K : Finset ι} (hK : K.card ≤ 5)
     (v : ι → SU V) (a b : SU V) {u : C(SU V, ℝ)} {D : ℝ} (hu : ∀ x y, u x - u y ≤ D) :
     |m (expC ((β / 3) • reTrMul V (∑ i ∈ K, op (v i) + op b)) * u) /
           m (expC ((β / 3) • reTrMul V (∑ i ∈ K, op (v i) + op b))) -
         m (expC ((β / 3) • reTrMul V (∑ i ∈ K, op (v i) + op a)) * u) /
-          m (expC ((β / 3) • reTrMul V (∑ i ∈ K, op (v i) + op a)))| ≤ 5 * β / 18 * D := by
+          m (expC ((β / 3) • reTrMul V (∑ i ∈ K, op (v i) + op a)))| ≤ c * D := by
+  obtain ⟨hβ, -, a₀, b₀, ρ, ha₀, hρ0, lo, up, hρ, hc⟩ := hc
   have arith : ∀ x y z n k : ℝ, (-(3 / 2) ≤ x ∧ x ≤ 3) → (-(3 / 2) ≤ y ∧ y ≤ 3) → n ≤ 5 →
       z ≤ n * 3 → n * -(3 / 2) ≤ z → k ∈ Set.Icc (0 : ℝ) 1 →
         -9 ≤ z + ((1 - k) * x + k * y) ∧ z + ((1 - k) * x + k * y) ≤ 18 := by
@@ -99,10 +102,9 @@ theorem su3_one_neighbour (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+
       c ^ 2 * (t.hs B / 6) := fun c B => by
     rw [smul_mul_smul_comm, hm.smul, (trace_moments h3 hm B).2, sq]
   have h6 : Real.sqrt 6 ^ 2 = 6 := Real.sq_sqrt (by norm_num)
-  have h6' : 0 < Real.sqrt 6 := Real.sqrt_pos.2 (by norm_num)
   have main := tilt_mean_le m hm.nonneg hm.smul hm.one (S := (β / 3) • reTrMul V (R + op a))
     (h := (β / 3) • reTrMul V (op b - op a)) (u := u) (σ := β / Real.sqrt 6) (D := D)
-    (by positivity) (by rw [hm.smul, (trace_moments h3 hm _).1, mul_zero])
+    (v₀ := 2 * β ^ 2) (by positivity) ha₀ hρ0 (by rw [hm.smul, (trace_moments h3 hm _).1, mul_zero])
     (by rw [hm.smul, (trace_moments h3 hm _).1, mul_zero])
     (fun k hk x => by
       have e := congrArg (fun f : C(SU V, ℝ) => f x) (seg k)
@@ -112,11 +114,11 @@ theorem su3_one_neighbour (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+
       have p := pt k hk x
       have p1 := mul_le_mul_of_nonneg_left p.1 hβ
       have p2 := mul_le_mul_of_nonneg_left p.2 hβ
-      constructor <;> linarith)
+      exact ⟨lo _ (by linarith), up _ (by linarith)⟩)
+    hρ
     (fun k hk => by
       rw [seg, sq0]
       have := norm k hk
-      have hb : β ^ 2 ≤ (1 / 5) ^ 2 := pow_le_pow_left₀ hβ hβ' 2
       have p := mul_le_mul_of_nonneg_left this (sq_nonneg β)
       linarith)
     (by
@@ -127,11 +129,6 @@ theorem su3_one_neighbour (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+
       (β / 3) • reTrMul V (R + op b) := by
     rw [← smul_add, ← map_add]; congr 2; abel
   rw [e1] at main
-  refine main.trans (mul_le_mul_of_nonneg_right ?_ hD)
-  -- `(17 / 25) / √6 ≤ 5 / 18`
-  have h7 : 306 / 125 ≤ Real.sqrt 6 := Real.le_sqrt_of_sq_le (by norm_num)
-  rw [← mul_div_assoc, div_le_iff₀ h6']
-  have p := mul_le_mul_of_nonneg_left h7 hβ
-  linarith
+  exact main.trans (mul_le_mul_of_nonneg_right hc hD)
 
 end QOU.Transcendental.Confinement.SU3WilsonAreaLaw

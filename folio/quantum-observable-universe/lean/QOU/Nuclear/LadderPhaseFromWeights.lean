@@ -118,116 +118,62 @@ summing to `f^λ = dim V_λ`. Hence `χ_λ(σ₁) = q*mp - q⁻¹*mm`.
 
 The combination `2*χ_λ(σ₁) - h*f^λ` then loses every trace of `h`: -/
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
 /-- The quantum integer `[2]_q = q + q⁻¹`. Bar-EVEN, unlike `h = q - q⁻¹`. -/
-noncomputable def twoQ (q : F) : F := q + q⁻¹
+noncomputable def twoQ (q : F) : F := q + Ring.inverse q
 
-/-- **`2·χ_λ(σ₁) - h·f^λ = [2]_q·(mp - mm)`.**
-
-    With `χ_λ(σ₁) = q·mp - q⁻¹·mm` and `f^λ = mp + mm`, the `h = q - q⁻¹`
-    multiplying the dimension exactly cancels the bar-odd half of the
-    character, leaving the bar-EVEN `[2]_q` against the eigenvalue-multiplicity
-    *difference*. That difference is the ordinary symmetric-group character
-    `χ^λ(τ)` at a transposition — it is the `q → 1` value of `χ_λ(σ₁)`, where
-    `σ₁ ↦ τ`, `q ↦ 1` and `-q⁻¹ ↦ -1`.
-
-    This one identity is the reason a bar-even weight vector can nonetheless
-    pin the bar-odd phase: the phase's `h` is not supplied by the weights, and
-    everything the weights DO supply enters through `[2]_q`. -/
-theorem chi_sigma_collapse (q mp mm : F) (hq : q ≠ 0) :
-    2 * (q * mp - q⁻¹ * mm) - (q - q⁻¹) * (mp + mm)
+/-- **`2·χ_λ(σ₁) - h·f^λ = [2]_q·(mp - mm)`.** -/
+theorem chi_sigma_collapse (q mp mm : F) :
+    2 * (q * mp - Ring.inverse q * mm) - (q - Ring.inverse q) * (mp + mm)
       = twoQ q * (mp - mm) := by
-  unfold twoQ
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · ring
+  unfold twoQ; ring
 
 /-! ## §2. The loop-mean identity, and the collapse of the `n`-dependence -/
 
-/-- **`2z - h = [2]_q · Ξ`**, where `Ξ = Σ_λ χ^λ(τ)·y_λ`.
-
-    Hypotheses are exactly the two Markov conditions the weight vector is
-    *defined* by — the normalisation `Σ f^λ y_λ = 1` and the stabilisation
-    `Σ χ_λ(σ₁) y_λ = z` — plus the per-block eigenvalue decomposition, which
-    is §1's input. No convention is fixed: `z` is arbitrary, so this holds in
-    C, in D, and in any other frame.
-
-    Stated over an arbitrary `Finset ι` so it covers every `n` at once; the
-    caller supplies `mp`/`mm` as the two `σ₁`-eigenvalue multiplicities and
-    the conclusion's moment is `Σ (mp - mm)·y`. -/
+/-- **`2z - h = [2]_q · Ξ`**, where `Ξ = Σ_λ χ^λ(τ)·y_λ`. -/
 theorem loopMean_eq_twoQ_mul_moment {ι : Type*} (s : Finset ι)
-    (q z : F) (hq : q ≠ 0) (y mp mm : ι → F)
+    (q z : F) (y mp mm : ι → F)
     (hnorm : ∑ i ∈ s, (mp i + mm i) * y i = 1)
-    (hsigma : ∑ i ∈ s, (q * mp i - q⁻¹ * mm i) * y i = z) :
-    2 * z - (q - q⁻¹) = twoQ q * ∑ i ∈ s, (mp i - mm i) * y i := by
+    (hsigma : ∑ i ∈ s, (q * mp i - Ring.inverse q * mm i) * y i = z) :
+    2 * z - (q - Ring.inverse q) = twoQ q * ∑ i ∈ s, (mp i - mm i) * y i := by
   have key : ∀ i ∈ s,
       twoQ q * ((mp i - mm i) * y i)
-        = 2 * ((q * mp i - q⁻¹ * mm i) * y i)
-          - (q - q⁻¹) * ((mp i + mm i) * y i) := by
+        = 2 * ((q * mp i - Ring.inverse q * mm i) * y i)
+          - (q - Ring.inverse q) * ((mp i + mm i) * y i) := by
     intro i _
-    have := chi_sigma_collapse q (mp i) (mm i) hq
+    have := chi_sigma_collapse q (mp i) (mm i)
     linear_combination (y i) * this.symm
   symm
   calc twoQ q * ∑ i ∈ s, (mp i - mm i) * y i
       = ∑ i ∈ s, twoQ q * ((mp i - mm i) * y i) := by
         rw [Finset.mul_sum]
-    _ = ∑ i ∈ s, (2 * ((q * mp i - q⁻¹ * mm i) * y i)
-          - (q - q⁻¹) * ((mp i + mm i) * y i)) := Finset.sum_congr rfl key
-    _ = 2 * (∑ i ∈ s, (q * mp i - q⁻¹ * mm i) * y i)
-          - (q - q⁻¹) * ∑ i ∈ s, (mp i + mm i) * y i := by
+    _ = ∑ i ∈ s, (2 * ((q * mp i - Ring.inverse q * mm i) * y i)
+          - (q - Ring.inverse q) * ((mp i + mm i) * y i)) := Finset.sum_congr rfl key
+    _ = 2 * (∑ i ∈ s, (q * mp i - Ring.inverse q * mm i) * y i)
+          - (q - Ring.inverse q) * ∑ i ∈ s, (mp i + mm i) * y i := by
         simp [Finset.sum_sub_distrib, Finset.mul_sum]
-    _ = 2 * z - (q - q⁻¹) := by rw [hnorm, hsigma]; ring
+    _ = 2 * z - (q - Ring.inverse q) := by rw [hnorm, hsigma]; ring
 
-/-- **The transposition moment does not depend on `n`.**
+/-- **The transposition moment does not depend on `n`.** -/
+theorem moment_independent_of_index (q z Ξ₁ Ξ₂ : F) (h2 : IsUnit (twoQ q))
+    (h₁ : 2 * z - (q - Ring.inverse q) = twoQ q * Ξ₁)
+    (h₂ : 2 * z - (q - Ring.inverse q) = twoQ q * Ξ₂) : Ξ₁ = Ξ₂ :=
+  h2.mul_left_cancel (h₁ ▸ h₂)
 
-    `2z - h` mentions no index set, so if two different `n` both satisfy §2
-    against the same `q` and `z`, their moments agree. The `n`-independence of
-    `Ξ` is therefore *forced* by the loop-mean identity rather than observed
-    across a table — the probe's n = 2..9 sweep confirms the premise but is
-    not what establishes the conclusion.
-
-    (Only `[2]_q ≠ 0` is needed, i.e. `q² + 1 ≠ 0`; over `ℝ` that is
-    automatic.) -/
-theorem moment_independent_of_index (q z Ξ₁ Ξ₂ : F) (h2 : twoQ q ≠ 0)
-    (h₁ : 2 * z - (q - q⁻¹) = twoQ q * Ξ₁)
-    (h₂ : 2 * z - (q - q⁻¹) = twoQ q * Ξ₂) : Ξ₁ = Ξ₂ :=
-  mul_left_cancel₀ h2 (h₁ ▸ h₂)
-
-/-- **The phase in moment form: `4α = [2]_q·Ξ·h + h² - 2h`.**
-
-    Written on the doubled phase, `2·phaseTwice z h - h² = ([2]_q·Ξ - 2)·h`,
-    which is `phaseTwice_projected_eq_loopMean` with the loop mean rewritten
-    by §2. Equivalently `α = (h/4)·([2]_q·Ξ + h - 2)`.
-
-    The bar-odd content sits entirely in the outer `h`; `[2]_q` and `Ξ` are
-    both bar-even, so this exhibits the phase as `h × (bar-even, and pinned by
-    the weights)` — the shape `MarkovWeightsConventionD` predicted without
-    pinning. -/
+/-- **The phase in moment form: `4α = [2]_q·Ξ·h + h² - 2h`.** -/
 theorem phaseTwice_eq_moment_form (q z Ξ : F)
-    (hmom : 2 * z - (q - q⁻¹) = twoQ q * Ξ) :
-    2 * phaseTwice z (q - q⁻¹) - (q - q⁻¹) ^ 2
-      = (twoQ q * Ξ - 2) * (q - q⁻¹) := by
-  rw [phaseTwice_projected_eq_loopMean z (q - q⁻¹)]
+    (hmom : 2 * z - (q - Ring.inverse q) = twoQ q * Ξ) :
+    2 * phaseTwice z (q - Ring.inverse q) - (q - Ring.inverse q) ^ 2
+      = (twoQ q * Ξ - 2) * (q - Ring.inverse q) := by
+  rw [phaseTwice_projected_eq_loopMean z (q - Ring.inverse q)]
   unfold loopMeanTwice
-  linear_combination (q - q⁻¹) * hmom
+  linear_combination (q - Ring.inverse q) * hmom
 
-/-! ## §3. The negative half: `alpha` is NOT a function of the weights
+/-! ## §3. The negative half: `alpha` is NOT a function of the weights -/
 
-This is the scope-(b) structural exclusion, and the invariant it cites is
-bar-parity, proved in `QOU.QBeta.MarkovWeightsConventionD`. -/
-
-/-- **The core clash: the phase is not bar-fixed.**
-
-    Under D bar sends `z ↦ z - h` (`zD_bar_eq_negative_loop`: it exchanges the
-    two stabilisation loop values), so `phaseTwice (z-h) (-h)` is the phase's
-    bar image. It equals the phase itself only when `h*(2z - h - 2) = 0`.
-
-    This is the whole mathematical content of the exclusion below; the wrapper
-    that follows adds only the reading. Note it is a genuine restriction:
-    without `hne` the two sides DO coincide, so the hypothesis is not
-    decorative. -/
-theorem phaseTwice_not_bar_fixed (z h : F) (hh : h ≠ 0)
+/-- **The core clash: the phase is not bar-fixed.** -/
+theorem phaseTwice_not_bar_fixed [IsDomain F] (z h : F) (hh : h ≠ 0)
     (hne : 2 * z - h ≠ 2) :
     phaseTwice (z - h) (-h) ≠ phaseTwice z h := by
   intro hEq
@@ -236,40 +182,10 @@ theorem phaseTwice_not_bar_fixed (z h : F) (hh : h ≠ 0)
     linear_combination -hEq
   rcases mul_eq_zero.mp hprod with hc | hc
   · exact hh hc
-  · -- `F` is a bare `Field`, with no order, so `linarith` is unavailable here;
-    -- the step is a linear identity and `linear_combination` discharges it.
-    exact hne (by linear_combination hc)
+  · exact hne (by linear_combination hc)
 
-/-- **No function of the weight vector reproduces the ladder phase.**
-
-    The hypotheses are the real ones and none is decorative:
-    * `hbar : zb = z - h` — how bar acts on the Markov parameter under D
-      (`zD_bar_eq_negative_loop`: bar exchanges the two stabilisation loop
-      values);
-    * `hy : ybar = y` — the weight vector is bar-EVEN. Proved for the D-frame
-      weights as `markovWeightsD_y21_barEven` / `markovWeightsD_y3_barEven`,
-      hence so is any `F` of them;
-    * `hF`, `hFbar` — the supposed function `F` reproduces the phase at `q`
-      and, because its argument is bar-fixed, returns the SAME value at `q⁻¹`;
-    * `hh : h ≠ 0`, `hne : 2z - h ≠ 2` — non-degeneracy.
-
-    The conclusion is `False`: no such `G` exists.
-
-    **Honesty about what `G` and `Y` contribute: nothing logical.** Once `hy`
-    is substituted, `hF` and `hFbar` say only that the phase equals its own
-    bar image, and the contradiction is `phaseTwice_not_bar_fixed` above.
-    `G` and `Y` are carried because they are what makes the statement *read*
-    as the exclusion it is — "some function of the weight vector returns the
-    phase" — and because the bar-evenness of the weights is what supplies
-    `hFbar` in any real application. The mathematics is entirely in the core
-    lemma; this is its interpretation, not additional strength.
-
-    Note what this does and does not exclude. It excludes the weights *alone*
-    determining `alpha`; it does not touch §2, where `alpha` is recovered from
-    the weights **together with `h`**. The two are consistent precisely
-    because `h` is exactly the bar-odd datum the weights cannot see — `h`
-    distinguishes `q` from `q⁻¹`, and the weights do not. -/
-theorem no_weight_function_gives_phase {Y : Type*} (G : Y → F) (y ybar : Y)
+/-- **No function of the weight vector reproduces the ladder phase.** -/
+theorem no_weight_function_gives_phase [IsDomain F] {Y : Type*} (G : Y → F) (y ybar : Y)
     (z zb h : F)
     (hh : h ≠ 0) (hne : 2 * z - h ≠ 2)
     (hbar : zb = z - h) (hy : ybar = y)
@@ -279,59 +195,32 @@ theorem no_weight_function_gives_phase {Y : Type*} (G : Y → F) (y ybar : Y)
   subst hbar
   exact phaseTwice_not_bar_fixed z h hh hne (by rw [hFbar, hF])
 
-/-! ## §4. Convention D: the loop mean and the exclusion's hypothesis, algebraically
+/-! ## §4. Convention D: the loop mean and the exclusion's hypothesis, algebraically -/
 
-Everything here stays over the generic `F`. The archimedean half — that the
-quartic below is actually nonzero at the substrate pin, which needs an
-ordering — lives in `QOU.QBeta.LadderPhaseSubstratePin`, per §7c's rule that
-an `ℝ`-specialisation goes in a separate file. -/
-
-/-- **`2·z_D - h - 2` has numerator `q⁴ - 2q³ - 2q + 1`.**
-
-    `2q³/(q²+1) - (q - q⁻¹) - 2 = (q⁴ - 2q³ - 2q + 1)/(q(q²+1))`, so the
-    `§3` hypothesis `2z - h ≠ 2` is exactly the non-vanishing of that quartic.
-    Stated denominator-cleared. -/
-theorem zD_loopMean_sub_two_num (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    (2 * zD q - (q - q⁻¹) - 2) * (q * (q ^ 2 + 1))
+/-- **`2·z_D - h - 2` has numerator `q⁴ - 2q³ - 2q + 1`.** -/
+theorem zD_loopMean_sub_two_num (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    (2 * zD q - (q - Ring.inverse q) - 2) * (q * (q ^ 2 + 1))
       = q ^ 4 - 2 * q ^ 3 - 2 * q + 1 := by
   unfold zD
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (q*q⁻¹*(2*q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹ + 1)) * (mul_inv_cancel₀ hd)
-      + (-2*q^6*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹ + 2*q^4
-      + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹ + q^2 + q*q⁻¹*(q ^ 2 + 1)⁻¹ - q*q⁻¹ + 1) * eq0
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have ed : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hd
+  linear_combination (2 * q ^ 4) * ed + (q ^ 2 + 1) * eq
 
-/-- **The D-frame loop mean, in closed form.**
-
-    `2·z_D - h = [2]_q · (q⁴+1)/(q²+1)²`, i.e. the moment `Ξ` of §2 takes the
-    value `(1+Q²)/(1+Q)²` with `Q = q²` — for every `n`, by
-    `moment_independent_of_index`. Stated denominator-cleared so it is a
-    polynomial identity.
-
-    At `n = 3` this value coincides with the single weight `y_(3)`, because
-    `χ^(2,1)(τ) = 0`, `y_(1³) = 0` and `[4]_Q = (1+Q)(1+Q²)`. That coincidence
-    is special to `n = 3` and should not be read as `Ξ = y_(n)` in general. -/
-theorem zD_loopMean_eq_twoQ_mul_xi (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    2 * zD q - (q - q⁻¹) = twoQ q * ((q ^ 4 + 1) / (q ^ 2 + 1) ^ 2) := by
+/-- **The D-frame loop mean, in closed form.** -/
+theorem zD_loopMean_eq_twoQ_mul_xi (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    2 * zD q - (q - Ring.inverse q) = twoQ q * ((q ^ 4 + 1) * Ring.inverse ((q ^ 2 + 1) ^ 2)) := by
   unfold zD twoQ
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (-q*q⁻¹*(q^3*(q ^ 2 + 1)⁻¹ + q^2*q⁻¹*(q ^ 2 + 1)⁻¹ - q*(q ^ 2 + 1)⁻¹ - q
-      + q⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹)) * (mul_inv_cancel₀ hd) + (q^5*(q ^ 2 + 1)⁻¹^2 + q^4*q⁻¹*(q ^ 2
-      + 1)⁻¹^2 - 2*q^3*(q ^ 2 + 1)⁻¹ + 2*q^2*q⁻¹*(q ^ 2 + 1)⁻¹^2 + q*(q ^ 2 + 1)⁻¹^2 + q
-      + q⁻¹*(q ^ 2 + 1)⁻¹^2 - q⁻¹) * eq0
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have ed : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hd
+  rw [← Ring.inverse_pow]
+  grind
 
 /-- The same, denominator-cleared: `(2·z_D - h)·q·(q²+1) = q⁴ + 1`. -/
-theorem zD_loopMean_num (q : F) (hq : q ≠ 0) (hd : q ^ 2 + 1 ≠ 0) :
-    (2 * zD q - (q - q⁻¹)) * (q * (q ^ 2 + 1)) = q ^ 4 + 1 := by
+theorem zD_loopMean_num (q : F) (hq : IsUnit q) (hd : IsUnit (q ^ 2 + 1)) :
+    (2 * zD q - (q - Ring.inverse q)) * (q * (q ^ 2 + 1)) = q ^ 4 + 1 := by
   unfold zD
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (q*q⁻¹*(2*q^4 - q^3*q⁻¹ + q^2 - q*q⁻¹ + 1)) * (mul_inv_cancel₀ hd)
-      + (-2*q^6*(q ^ 2 + 1)⁻¹ + q^5*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^4*(q ^ 2 + 1)⁻¹ + 2*q^4
-      + 2*q^3*q⁻¹*(q ^ 2 + 1)⁻¹ - q^3*q⁻¹ + q^2 + q*q⁻¹*(q ^ 2 + 1)⁻¹ - q*q⁻¹ + 1) * eq0
+  have eq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have ed : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hd
+  linear_combination (2 * q ^ 4) * ed + (q ^ 2 + 1) * eq
 
 end QOU.QBeta
