@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
         "evidence": "Statement and proof match no_scalar_removes_full_twist. Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "c8de87a4c66c",
+          "ts": "318f54325034",
+          "lean": "c089bf2ba818",
+          "lean_statement": "a07ed5a45d50"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a5a-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:framing-scalar-full-twist-obstruction` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean hash `c089bf2ba818`)."
       }
     ]
   }

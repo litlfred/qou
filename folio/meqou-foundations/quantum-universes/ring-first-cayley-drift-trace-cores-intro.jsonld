@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-ring-first-cayley-drift-trace-cores-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:ring-first-cayley-drift-trace-cores-intro",
+  "kind": "prose",
+  "title": "Cleared skew-Cayley unitaries, tetrahedral drift, and trace-action cores",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-cleared-skew-cayley-unitarity",
+    "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler",
+    "papers/meqou-foundations/blocks/prop-braided-monodromy-pressure",
+    "papers/meqou-foundations/blocks/prop-cleared-algebraic-ellipse-chain",
+    "papers/meqou-foundations/blocks/prop-weighted-trace-action-exchange",
+    "papers/meqou-foundations/blocks/prop-framing-scalar-full-twist-obstruction"
+  ],
+  "tags": [
+    "ring-first",
+    "skew-cayley",
+    "tetrahedral",
+    "trace-action",
+    "full-twist"
+  ],
+  "text": "ring-first-cayley-drift-trace-cores-intro.md",
+  "provenance": "authored"
+}

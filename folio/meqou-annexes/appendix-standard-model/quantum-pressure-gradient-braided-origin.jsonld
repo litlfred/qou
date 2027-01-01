@@ -14,6 +14,7 @@
   "kind": "remark",
   "title": "Braided origin of the quantum-pressure gradient",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-braided-monodromy-pressure",
     "papers/meqou-annexes/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",

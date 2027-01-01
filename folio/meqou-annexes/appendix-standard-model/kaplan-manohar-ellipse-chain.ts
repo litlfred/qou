@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:kaplan-manohar-ellipse-chain",
   lean: { ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement", validation: "trivial" },
   title: "Cleared Kaplan--Manohar ellipse: factorisations and the strict chain $0 < m_u < m_d < m_s$",
-  uses: [
+  uses: ["meqou-foundations:prop:cleared-algebraic-ellipse-chain", 
     "lem:dashen-chiral-mass-extraction"
   ],
   cites: [

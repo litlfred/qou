@@ -24,6 +24,22 @@
         "reviewed_tree": "52556b1d7544026dc3c48e2756cc30d5735595ca",
         "evidence": "Blind review re-derived both factorisations and compared all four items with exchange_from_trace_action; second round passed after corrections",
         "notes": "Orthogonal-field and simple-factor remarks are unnumbered text without Lean counterpart; symmetry of the inverse kernel is a Lean hypothesis"
+      },
+      {
+        "field_hash": {
+          "md": "99d5e3d43d56",
+          "ts": "0d224dd44f2d",
+          "lean": "c7654879f5dd",
+          "lean_statement": "01413f6fb496"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a5a-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:weighted-trace-action-exchange` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean hash `c7654879f5dd`)."
       }
     ]
   }

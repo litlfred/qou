@@ -4,7 +4,7 @@ export default remark({
   label: "rem:quantum-pressure-gradient-braided-origin",
   title: "Braided origin of the quantum-pressure gradient",
   interprets: "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
-  uses: [
+  uses: ["meqou-foundations:prop:braided-monodromy-pressure", 
     "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
   ],
   lean: {

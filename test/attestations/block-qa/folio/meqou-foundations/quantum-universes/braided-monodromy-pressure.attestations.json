@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/braided-monodromy-pressure",
+    "path": "folio/meqou-foundations/quantum-universes/braided-monodromy-pressure"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "81d33f88ad11",
+          "ts": "1a45e3e05ef7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a5a-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
+        "evidence": "Read particle-free Volume 0 statement against verified Lean theorem: all quantified ring/order hypotheses and identities match the Lean theorem statement verbatim; 0 sorry, standard axioms."
+      }
+    ]
+  }
+}

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Cleared two-sector skew-Cayley unitarity, real determinant, and the $(0,2)$ entry",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-cleared-skew-cayley-unitarity",
     "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3"
   ],
   "proofs": [

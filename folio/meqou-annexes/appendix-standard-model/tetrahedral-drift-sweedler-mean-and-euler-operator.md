@@ -18,3 +18,5 @@ $$
   \mathcal{E}_q(\hbar_q) = q^{-1},\qquad
   -Q_{\mathrm{bulk}}\,q^{-2} = (q - 1)^2 q^{-3}.
 $$
+
+*Volume 0 core:* Standard Model specialization of Volume 0 [tetrahedral drift cancellation, Sweedler geometric mean, and the Euler derivation](#meqou-foundations:prop:tetrahedral-drift-sweedler-euler) (identifying $M_0, M_1$ with $M_Z, M_R$ and $Q_{\mathrm{bulk}}$ with discrete quantum pressure).
