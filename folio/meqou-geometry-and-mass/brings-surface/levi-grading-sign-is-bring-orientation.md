@@ -1,0 +1,10 @@
+*Let $c$ be the central orientation-reversing automorphism of [the Bring map](#prop:bring-reflection-parity), so that the full automorphism group is $S_5 \times C_2$ and $H^1$ decomposes as $[2, 1^3]^+ \oplus [2, 1^3]^-$. Over a commutative ring $R$, let $(g, c^k)$ ($k \in \{0, 1\}$) act on $R^5$ in the parity copy $\varepsilon \in \{+1, -1\}$ by $(g, c^k) \cdot_\varepsilon y = \varepsilon^k \operatorname{sgn}(g)\,(y \circ g^{-1})$, let $Y = (-2, -2, -2, 3, 3) \in R^5$ be the $(3, 2)$ **Levi grading**, and let $G_{3,2} \subset S_5$ be the subgroup of permutations preserving $\{0, 1, 2\}$ (and hence $\{3, 4\}$). Then:*
+
+1. *In the reflection-even copy ($\varepsilon = +1$), the swaps $(0\,1)$ and $(3\,4)$ send $Y$ to $-Y$ both with and without $c$.*
+2. *In the reflection-odd copy ($\varepsilon = -1$), the orientation-reversing pairs $((0\,1), c)$ and $((3\,4), c)$ and the even pair $((0\,1)(3\,4), 1)$ all fix $Y$.*
+3. *In the reflection-odd copy ($\varepsilon = -1$), pure orientation reversal $(1, c)$ sends $Y$ to $-Y$.*
+4. *The subgroup $G_{3,2} \cong S_3 \times S_2$ has cardinality $12$, and over $\mathbb{Z}$ it is the exact plain-relabelling stabiliser $\{g \in S_5 : Y \circ g^{-1} = Y\}$ among all $120$ permutations. For every $g \in G_{3,2}$, pairing odd $g$ with $c$ fixes $Y$ in the reflection-odd copy ($(g, c^{(1-\operatorname{sgn} g)/2}) \cdot_{(-1)} Y = Y$), whereas every odd $g \in G_{3,2}$ sends $Y$ to $-Y$ in the reflection-even copy with or without $c$.*
+
+Requiring the $(3, 2)$ split symmetry $G_{3,2}$ to preserve $Y$ (with each odd permutation paired with $c$) selects the reflection-odd copy $[2, 1^3]^-$, in which reversing the orientation of Bring's surface reverses the sign of the Levi grading $Y$.
+
+> **Scope.** This identifies the open sign of the $(3, 2)$ Levi grading $Y$ with the orientation of :refterm[Bring's surface]{#meqou-foundations:brings-surface}, that is, the choice of complex structure $H^0(K)$ against its conjugate. It does not fix the value of the sign, because $c$ is an orientation-reversing isometry and the two orientations are isometric.
