@@ -1,89 +1,10 @@
 # The pieces, for V, W and L
 
-Draft, January 1, 2027. No page has changed and there is no pull request. Part A is proposed text for Volume II. Part B says which existing text it shortens. Part C says which selected choices each piece touches. Links with no volume name point to Volume II.
+January 1, 2027. Part A is the new chapter of Volume II. Part B says which existing text it can shorten. Items 1 to 4 of Part B are not done. Item 5 is done in the same pull request. Part C says which selected choices each piece touches. Links with no volume name point to Volume II.
 
-## A. Proposed text
+## A. The text
 
-### 1. What the axioms put in
-
-[The Standard Model](#def:standard-model) has three independent elementary strands. $V$ has degree two, $W$ has degree three, and $L$ is a line. So every section of [*One strand of any degree*](#meqou-foundations:chap:one-strand-of-any-degree) applies to $V$ with $k = 2$ and to $W$ with $k = 3$. The sections that ask for a crossing with two eigenvalues or for a volume form do not apply to $L$.
-
-The axioms fix the degrees, and with them the [numbers of states](#meqou-foundations:prop:fundamental-strand-degree), two and three. They leave three numbers open: the parameter $q_V$ of the weak crossing, the parameter $q_W$ of the colour crossing, and the number $\lambda$ by which $L$ passes around itself. [Two Hecke strands may have different parameters](#meqou-foundations:def:hecke-strand), and nothing in S0, S1 or S2 makes $q_V$ and $q_W$ equal.
-
-### 2. Time
-
-**In general.** [The turn of a composite is made of single turns and pairs.](#meqou-foundations:sec:strand-time)
-
-**Here.** An antiparticle keeps the time of its particle, and the volume form closes to the vacuum, which does not turn. Together these fix the turns of the exterior states. Let $r$ be the scale of the crossing of a strand of degree $k$. Then $\Lambda^i Y$ turns by
-$$
-  T_{\Lambda^i Y} = \varepsilon^i \, (q/r)^{\,i(k-i)}, \qquad \varepsilon^2 = 1,
-$$
-and $\varepsilon = 1$ if $k$ is odd. For $W$ the turns are $1, a, a, 1$ with $a = (q_W/r_W)^2$. For $V$ they are $1, b, 1$ with $b = \pm\, q_V/r_V$. For the line, $n$ copies turn by $\theta^{n^2}$, and $\lambda = \theta^2$.
-
-So each matter state has a clock. Write the charge in the units of [the charges](#prop:sm-charge), $n = m\,(3j - 2i)$ at level $(i, j)$, where $m$ is the free unit. Up to a sign and a cube root of one, which come from passing $L$ around $V$ and $W$, the clocks are
-
-| State | $(i, j)$ | Clock |
-|---|---|---|
-| right-handed neutrino, as $\nu^c$ | $(0, 0)$ | $1$ |
-| electron, as $e^c$ | $(0, 2)$ | $\theta^{36 m^2}$ |
-| quark doublet $(u, d)$ | $(1, 1)$ | $a\, b\, \theta^{m^2}$ |
-| up quark, as $u^c$ | $(2, 0)$ | $a\, \theta^{16 m^2}$ |
-| down quark, as $d^c$ | $(2, 2)$ | $a\, \theta^{4 m^2}$ |
-| lepton doublet $(\nu, e)$ | $(3, 1)$ | $b\, \theta^{9 m^2}$ |
-
-The factor $a$ is there exactly when the state feels the strong force, and $b$ exactly when it feels the weak force. The clock does not change under $(i, j) \mapsto (3 - i, 2 - j)$, which takes a particle to its antiparticle.
-
-### 3. The antistrand
-
-**In general.** [The antistrand of a strand of degree $k$ is $k - 1$ strands.](#meqou-foundations:prop:strand-dimension-duality)
-
-**Here.** $V^* \cong V$, so the weak doublet is its own antistrand. $W^* \cong \Lambda^2 W$, so an anticolour is two colours, and $W$ [is not its own antistrand](#meqou-foundations:prop:fundamental-strand-degree). $L^*$ is $L$ with the opposite charge.
-
-### 4. Crossing and exclusion
-
-**In general.** [On the exterior side, exchanging two strands costs $-q^{-1}$.](#meqou-foundations:sec:strand-crossing)
-
-**Here.** The exterior states of $V$ have $1, 2, 1$ states and those of $W$ have $1, 3, 3, 1$. These are the two sides of [the grid of one generation](#prose:sm-og-states). The ladder stops at $j = 2$ and at $i = 3$ because of the volume forms. The line has no exclusion: all its powers exist, and [none of them is the vacuum](#meqou-foundations:prop:elementary-strand-force).
-
-### 5. The Dirac operator
-
-**In general.** [$D = d + \partial$ exchanges symmetric and exterior states, and $D^2$ counts strands.](#meqou-foundations:prop:koszul-dirac)
-
-**Here.** On $N$ strands, $D^2$ is $r_V^{N-1}[N]$ for $V$ and $r_W^{N-1}[N]$ for $W$, each with its own $q$. Where this number is a unit, the row of states is exact. With two strands of $V$ the three terms have $1$, $4$ and $3$ states. With three strands of $W$ the four terms have $1$, $9$, $18$ and $10$ states. Every such row has alternating sum zero. This operator acts inside one sector. It is not the Dirac operator on space, and it gives no mass.
-
-### 6. Volume form, neutral composites and laws
-
-**In general.** [$k$ strands close to the vacuum, and the laws are the derivatives of the volume form.](#meqou-foundations:sec:strand-volume-form)
-
-**Here.** For $V$ the volume form is a pair, and the law is that one $q$-commutator vanishes. For $W$ it is a triple, and the laws are that three $q$-commutators vanish. This is why three quarks are neutral for colour and two quarks are not. A quark and an antiquark are neutral for a different reason, the cap of the antistrand. The volume form also ties the scale to $q$: $r_V^2\, q_V = 1$ and $r_W^3\, q_W = 1$ for the [standard crossing](#meqou-foundations:thm:volume-form-root-of-q).
-
-### 7. Phase and force
-
-**In general.** [A strand acts by a phase and a force, and the carrier has $k^2 - 1$ states.](#meqou-foundations:sec:strand-phase-force)
-
-**Here.** $V$ has three carriers, $W$ has eight, and $L$ has none. [$V$ and $W$ pass around each other with no effect at all](#meqou-foundations:prop:independent-strands-meet), because their volume forms have degrees two and three. So colour and weak charge do not see each other. The line acts on a state of charge $n$ by $\lambda^{n}$ for each strand $L$ that goes around it, up to the same roots of one as in section 2.
-
-Two facts of physics are not in this section, because they need more than strands. The $W^\pm$, $Z$ and photon are mixtures of the weak carriers with the field of the line. That field exists only if the phase may be chosen at every point of space, which is [a further assumption](#rem:sm-axioms-account). And no axiom gives the strength $\lambda$.
-
-### 8. Several strands together: one generation
-
-**In general.** [Exterior states multiply, and an odd number of states makes matter and antimatter differ.](#meqou-foundations:sec:strand-two-together)
-
-**Here.** $W$ and $V$ together have $3 + 2 = 5$ states, so they have $2^5 = 32$ exterior states. Axiom S1 takes the even half as matter, and it has [sixteen states](#prop:sm-constituents-complete). Since five is odd, the other half is the antimatter and is not the same set of states. With charge $x$ for $W$ and $y$ for $V$, [the volume form of the whole is neutral exactly if $3x + 2y = 0$](#prop:sm-charge). This gives all the hypercharges up to one unit.
-
-Axiom S2 takes three copies. The copies are equal: every value computed from $V$, $W$, $L$ and the charges is the same in each of them.
-
-### 9. Closing up
-
-**In general.** [The mass of a closed braid is its quantum trace.](#meqou-foundations:sec:strand-trace-mass)
-
-**Here.** A closed loop has the value $b^{-1}[2]$ for $V$ with the plus sign in $b$, and $a^{-1}[3]$ for $W$: [the size](#meqou-foundations:prop:strand-dimension-duality) divided by the turn. Which braid belongs to which particle is not decided by the strands. It is [a separate identification](#meqou-foundations:sec:introduction-named-choices).
-
-### 10. Hyperbolic volume
-
-**In general.** [The factors come from the strand, and the knot and the growth do not.](#meqou-foundations:sec:strand-hyperbolic-volume)
-
-**Here.** A colour of $V$ is one number. A colour of $W$ is two numbers, one for $W$ and one for $\Lambda^2 W$. The line has no colours and gives no hyperbolic volume, so an electric charge alone has none. The volume of the figure-eight knot is therefore not a property of $V$, $W$ or $L$. Using it in a mass is a choice.
+The text is now the chapter `folio/meqou-standard-model/sm-pieces/`. Section numbers below are its sections.
 
 ## B. What this shortens in Volume II
 
