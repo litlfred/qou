@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-coloured-jones-of-knots-at-one",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coloured-jones-of-knots-at-one",
+  "kind": "proof",
+  "title": "Proof: At $q = 1$ the coloured Jones polynomial does not see the knot",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-coloured-jones-of-knots-at-one"
+  ],
+  "cites": [
+    "references/kassel1995"
+  ],
+  "leanRef": "qou:QOU.Mass.QuantumSl2.ColouredJones.hasRes_colouredJones_of_isKnotClosure",
+  "text": "coloured-jones-of-knots-at-one-proof.md",
+  "provenance": "authored"
+}
