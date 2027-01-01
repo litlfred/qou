@@ -2382,7 +2382,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md), "
         "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
         "[`conj:pauli-ladder-fermi-spacing`](folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md), "
-        "[`conj:one-nuclear-density`](folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md), "
+        "[`def:one-nuclear-density`](folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md), "
         "[`conj:t1-interface-pairing`](folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md), "
         "[`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
         "[`conj:linear-spectral-measure`](folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md)"

@@ -957,6 +957,24 @@ for _rid, _blocks in _COULOMB_LATTICE_CHOICES_2027_01_01.items():
                       + " (owner cards 2027-01-01); before that: " + _old[3])
         COULOMB_LATTICE_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
 
+# Owner card 2027-01-01 (one rule): the single density, the two radius laws, the quartet cell and the
+# unit formation probability are choices of the model, now definitions. No number changes.
+_NUCLEAR_DENSITY_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "binding_quartet_cell_law_h": ["def:quartet-cell-term", "def:coulomb-radius-law-h"],
+    "binding_quartet_cell_law_l2": ["def:quartet-cell-term", "def:coulomb-radius-law-l2"],
+    "binding_quartet_loop_law_h": ["def:coulomb-radius-law-h"],
+    "binding_quartet_loop_law_l2": ["def:coulomb-radius-law-l2"],
+}
+NUCLEAR_DENSITY_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the
 # production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).
