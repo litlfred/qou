@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-inner-gamma-w-radiative-box-beta-shift",
+  "@id": "papers/meqou-empirics/blocks/rem-inner-gamma-w-radiative-box-beta-shift",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "conj:inner-gamma-w-radiative-box-beta-shift",
-  "kind": "conjecture",
-  "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay",
+  "label": "rem:inner-gamma-w-radiative-box-beta-shift",
+  "kind": "remark",
+  "title": "Reading: the inner $\\gamma W$ radiative box, the $\\mathrm{SU}(6)$ Born axial dressing and the neutral-atom binding shifts in beta decay",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-inner-gamma-w-radiative-box-beta-shift",
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
