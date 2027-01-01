@@ -137,3 +137,7 @@ Owner, verbatim: **"unpause 29 dec hold"**. All open items above may be worked. 
 - Even total degree, by hand: even and odd parts are each self-dual when sum k_i x_i = 0, and never dual to each other. Odd total degree is what makes matter dual to antimatter.
 - The commutation with the weak sl2 does not fix the parameter of the empty/full sl2: it stays free.
 - New Lean structure with exactly the axioms of def:quantum-observable-universe and a family of strands; no new paper definition.
+
+### Two strands of degrees k and k' (owner, 2027-01-01)
+
+"and general statement about two fundamental braids of degree k, k' and their mixing and koszul bicomplex invariatns? (not for illustration but for QOU)". Session session_01EucfRqUgHj8WssG2gQj3in. By hand: independent strands with scalar endomorphisms meet in a scalar r with r^gcd(k,k') = 1 (main has only the instance 2, 3). Product crossing, turn, lines and closures: draft #22498.

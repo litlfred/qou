@@ -58,3 +58,9 @@ Not decided: that the lepton tetrahedra sit on this handle. The corpus builds th
 ## 2027-01-01: consistency check, and the handle remark approved
 
 Findings, owner answers and the edit list: `beans/notes/qou-brv0-bring-consistency-2027-01-01.md`. Handle remark: draft PR #22482, approved "A Approve (Recommended)", lands after the Lean proof of the embedded handle (session_01EucfRpATPmS5f9QqjhyG6t). Lines in the Bring pictures are now smoothed in the hyperbolic plane; the kinks were a drawing fault.
+
+---
+
+## 2027-01-01: pairing, Dirac operator and Stokes in ribbons
+
+Owner: "can we show illustration of frobenius pairing as braid? and how things like dual work with it / also want to see twisted dirac operator as a braid operator / also can we see stokes thereom as braid diagrtam". A page of 14 cards was sent, same style as the braid relations. Sources on main: def:frobenius-pairing, def:snake-identity, exchange rule (1) of def:quantum-universe, prop:braiding-dirac-twist-defect, def:categorical-dirac-operator, prop:module-connection-twist, prop:time-difference-by-parts, discrete Stokes as "a matrix moves across the pairing as its transpose". Not on main as a statement: non-abelian Stokes in the braid group, s1 s2 s2 s1 = (s1 s1)(s1^-1 s2 s2 s1), and its reading as D^2 for X against Y tensor Z. Candidate for a small proposition.
