@@ -15,7 +15,7 @@
   "title": "Pre-archimedean separation, corollaries, and open problems for the archimedean functor uniqueness",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-archimedean-functor-uniqueness",
-    "papers/meqou-annexes/blocks/thm-suslin-bloch-group"
+    "papers/meqou-geometry-and-mass/blocks/thm-suslin-k3-bloch-group"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-archimedean-functor-uniqueness",
   "cites": [

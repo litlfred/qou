@@ -153,7 +153,7 @@ def main() -> None:
 
 def _main() -> None:
     w = WitnessBuilder("e-hartree-round19-dressed-scalar-block", engine="python")
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q0 = mp.mpf(Q0)
 
     # R1a: q -> 1 limit of S1S3 equals the S_4 character column of (12)(34)
     limit_ok = all(sp.limit(expr, q, 1) == S4_CLASS_2_2[lam]
@@ -166,17 +166,17 @@ def _main() -> None:
     try:
         sys.path.insert(0, str(_HERE / "hecke"))
         from hecke_characters import build_seminormal_matrices
-        import numpy as np
+        import numpy as np  # float64-ok: float64 cross-check against hecke_characters (exact values carried by witness)
         for lam in HOOK_COXETER:
             sig, _dim, _ = build_seminormal_matrices(lam, sparse=False,
-                                                     q=float(q0))
+                                                     q=float(q0))  # float64-ok: float64 cross-check
             if not sig:
                 continue
             m_cox = sig[0] @ sig[1] @ sig[2]
             m_s13 = sig[0] @ sig[2]
             for table, mat in ((HOOK_COXETER, m_cox), (S1S3, m_s13)):
-                exact = float(sp.N(table[lam].subs(q, sp.Float(str(q0), 30))))
-                err = abs(float(np.trace(mat)) - exact)
+                exact = float(sp.N(table[lam].subs(q, sp.Float(str(q0), 30))))  # float64-ok: cross-check target
+                err = abs(float(np.trace(mat)) - exact)  # float64-ok: cross-check residual
                 cross_err = max(cross_err, err)
                 cross_ok = cross_ok and err < 1e-9
     except Exception as exc:  # builder unavailable: keep exact layer, say so
@@ -205,8 +205,7 @@ def _main() -> None:
     nonzero_ms = all(sp.simplify(chi22_dressed.subs(m, k)) != 0
                      for k in (2, 3, 5, 7, 9))
 
-    val_m5 = (mp.mpf(str(sp.N(chi22_m5.subs(q, sp.Float(str(q0), 60)), 50)))
-              if HAVE_MP else float(sp.N(chi22_m5.subs(q, sp.Float(str(q0), 30)))))
+    val_m5 = mp.mpf(str(sp.N(chi22_m5.subs(q, sp.Float(str(q0), 60)), 50)))
 
     print("=" * 74)
     print("conj:e-hartree ROUND 19 — dressed scalar block (exact)")

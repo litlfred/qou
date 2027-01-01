@@ -159,7 +159,7 @@ All of that is the single division-free identity
 `delta_mul_delta_eq_h_sq_mul_q_int`; only the final division into a
 quotient needs the field.
 
--- Ref: [leitner2026] §round-12, §round-14 of conj:e-hartree-categorical-derivation
+-- Ref: [leitner2026] §round-12, §round-14 of rem:e-hartree-categorical-derivation
 -- Ref: [leitner2026] prop:em-coupling-projection (the bare 1/α formula)
 -- Ref: [leitner2026] def:delta-q-decoration
 -/

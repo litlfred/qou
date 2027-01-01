@@ -69,7 +69,7 @@ theorem exists_atlas_complete_iff {n : ℕ} [NeZero n] {G : Gluing n} (h : G.Wel
     rw [hEφ, hy]
   have hT : ∀ i, IsIdealTet (fun j => D.angleOf (i, j)) fun x => vecHomeo.symm (φ i x).1 := fun i =>
     isIdealTet_of_placed D hC.faces hp i (φ i) (hφ i)
-  refine ⟨_, hA, ⟨_, hT, hφA⟩, completenessEquations_of_completeAtlas h hp hA.cover hT hφA, fun hH => ?_⟩
+  refine ⟨_, hA, ⟨_, hT, hφA⟩, completenessEquations_of_completeAtlas h hp.pos hp.tet hA.cover hT hφA, fun hH => ?_⟩
   obtain ⟨q, hq, hqA⟩ := isCompleteAtlas_devAtlas (conditions_of_completenessEquations D hC hH)
   refine ⟨E.symm ∘ q, hq.of_homeomorph E.symm, ?_⟩
   rintro _ ⟨e, he, rfl⟩ y hy

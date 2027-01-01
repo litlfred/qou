@@ -84,6 +84,20 @@
         "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 4B): demoted 2026-12-11 from prop:photon-ir-zero-mode-bring to kind conjecture (conj:photon-ir-zero-mode-bring, tracking bean qou-u977, lean.ref moved 2026-12-27 to prop:bring-harmonic-area-ratio so no Lean companion remains); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "5e6da1efd179",
+          "ts": "36a9e7e2cd7c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ],
     "proof-statement-integrity": [

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Slope sum rule, scalar degeneracy and the symmetric $(-r, 0, +r)$ splitting of a palindromic rank-$3$ profile",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes"
+    "papers/meqou-geometry-and-mass/blocks/thm-klein-and-bring-elliptic-quotient-j-invariants"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-rsz-three-slope-splitting"

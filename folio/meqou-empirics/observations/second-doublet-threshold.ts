@@ -1,0 +1,12 @@
+import { definition } from "../../schema/builders";
+
+export default definition({
+  label: "def:second-doublet-threshold",
+  title: "The decoupling rung of the second Higgs doublet",
+  uses: ["meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales", "meqou-foundations:def:aether-parameter"],
+  cites: ["chanowitz-ellis-gaillard1977", "buras-ellis-gaillard-nanopoulos1978"],
+  tags: ["two-higgs-doublet", "bottom-quark-mass", "model-choice"],
+  authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card of 2027-01-01, option tapped \"A Yes, one rule (Recommended)\": a choice of the model becomes a definition, and the accuracy rows that rest on it are Selected (rule of 2026-12-10). Kind conjecture -> definition; no computed number changed. Split from `conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture`, item 2. The wording of two earlier owner taps is kept: \"UV hook state, flag its mass\" (2026-12-26 21:09:35Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMFqZW3vDETEpLa9njbVCoe7) and \"Free integer, scan 1 to k_R\" (2026-12-26 22:48Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMX84hDWvZgkMZPf9N8kojSe). Bean qou-j4nu. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-model-terms/`." },
+  ],
+});

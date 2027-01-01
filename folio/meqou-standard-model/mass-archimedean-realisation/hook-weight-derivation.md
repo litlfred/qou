@@ -1,4 +1,4 @@
-**Conditional on [Stability pairs from Borromean spin-orbit shell-transition knots](#conj:shell-transition-knot).**
+**Conditional on the [reading of the stability pairs](#rem:shell-transition-knot-interpretation).**
 *The coefficient of the hook invariant $\Phi_4$ in the
 four-channel mass formula is*
 

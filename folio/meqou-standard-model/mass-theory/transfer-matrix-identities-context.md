@@ -1,18 +1,7 @@
-**Corollaries**
+Specializing the three canonical generators $(T_+, T_-, T_0)$ of [the ring-first Hecke transfer-matrix identities](#meqou-foundations:prop:hecke-transfer-matrix-identities) to the three nuclear crossing operators $(T_{pp}, T_{nn}, T_{pn})$ of [the nuclear transfer matrix](#def:transfer-matrix-operator) at $h = q - q^{-1}$ gives $T_{pp} \cdot T_{nn} = T_{nn} \cdot T_{pp} = I$ in $\mathrm{M}_2(\mathbb{Z}[q^{\pm 1}])$ and $(2 T_{pn})^2 = [2]_q^2 \cdot I$ (equivalently $T_{pn}^2 = ([2]_q^2 / 4) \cdot I$ over $\mathbb{Z}[\tfrac{1}{2}][q^{\pm 1}]$), yielding two immediate consequences for nuclear chains:
 
 **Nuclear binding from mixed crossings only.**
-Identity (i) means that adjacent $pp$ and $nn$ crossings
-cancel in the transfer matrix chain.  In the interleaved
-ground-state ordering, $pp$ crossings (from proton-proton
-pairs) and $nn$ crossings (from neutron-neutron pairs)
-contribute zero net effect.  All nuclear binding energy
-arises from the **mixed** ($pn$) crossings, whose transfer
-matrix $T_{pn}$ has trace $0$ and determinant
-$-(1 + h^2/4)$.
+Identity (1) ($T_{pp} T_{nn} = I$) means that adjacent $pp$ and $nn$ crossings cancel in the transfer-matrix chain. In the interleaved ground-state ordering, $pp$ crossings (from proton-proton pairs) and $nn$ crossings (from neutron-neutron pairs) contribute zero net product. All nuclear binding energy in the chain arises from the **mixed** ($pn$) crossings, whose transfer matrix $T_{pn}$ has trace $0$ and determinant $-(1 + h^2/4)$.
 
 **Scalar pairing from mixed crossings.**
-Identity (ii) means that every pair of mixed crossings
-produces a **scalar** (proportional to $I$).  The binding
-strength per pair is $[2]_q^2/4 = (q + q^{-1})^2/4$,
-which is the square of half the quantum $2$-integer.
-At $q_0$: $[2]_q^2/4 \approx 1.011$.
+Identity (2)–(3) ($T_{pn}^2 = ([2]_q^2/4)\,I$) means that every pair of mixed crossings collapses to a scalar multiple of $I$. The pairing weight per mixed pair is $[2]_q^2/4 = (q + q^{-1})^2/4$, the square of half the quantum $2$-integer (at $q_0$: $[2]_q^2/4 \approx 1.011$).
