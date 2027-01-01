@@ -205,6 +205,63 @@ theorem line_of_matter_iff [Nontrivial R] (g : D.G) : Generated (IsMatter D.Y D.
   line_generated_iff h (fun j => (D.strand j).k) D.lineProd D.lineOne .unit .tensor HasDegree.hom_eq_zero D.degree_Y D.degree_Y'
     D.degree_line (generated_det hg h) fun e => one_ne_zero (α := R) (LinearMap.congr_fun (congrArg Hom.lin e) (1 : R))
 
+include hg in
+/-- **One unit of charge.** If the strand `j` has the charge `g ^ y j` and no power of `g` but the trivial one is `1`, then the
+line of charge `g ^ m` occurs exactly if `m` is a multiple of the greatest common divisor of the numbers `k j * y j`. -/
+theorem linePow_of_matter_iff [Nontrivial R] {g : D.G} (hg1 : ∀ m : ℤ, g ^ m = 1 → m = 0) (y : Fin D.n → ℤ) (m : ℤ) :
+    Generated (IsMatter D.Y D.Y' D.line fun j => g ^ y j) (D.line (g ^ m)) ↔
+      (order (fun j => (D.strand j).k) y : ℤ) ∣ m := by
+  rw [line_of_matter_iff hg]
+  have e : dets (fun j => (D.strand j).k) (fun j => Additive.ofMul (g ^ y j)) =
+      (dets (fun j => (D.strand j).k) y).map (zmultiplesHom (Additive D.G) (Additive.ofMul g)) := by
+    rw [dets, dets, AddMonoidHom.map_closure, ← Set.range_comp]
+    congr 2
+    funext j
+    change (D.strand j).k • y j • Additive.ofMul g = ((D.strand j).k • y j) • Additive.ofMul g
+    rw [smul_assoc]
+  rw [e, dets_eq_zmultiples, AddSubgroup.mem_map]
+  constructor
+  · rintro ⟨m', h1, h2⟩
+    have h3 : g ^ m' = g ^ m := h2
+    have h4 := hg1 (m' - m) (by rw [zpow_sub, h3, mul_inv_cancel])
+    exact (sub_eq_zero.1 h4) ▸ Int.mem_zmultiples_iff.1 h1
+  · exact fun h1 => ⟨m, Int.mem_zmultiples_iff.2 h1, rfl⟩
+
 end Matter
+
+section Integral
+
+/-! ### The integral of the smaller universe -/
+
+/-- The degrees of all strands and the charge together. -/
+noncomputable def totalDegree {Γ : Type u} [CommGroup Γ] : ∀ {n : ℕ} (B : Fin n → RibbonHopf R)
+    (_ : ∀ j, (B j).H →ₐc[R] MonoidAlgebra R Γ), (RibbonHopf.total B).H →ₐc[R] MonoidAlgebra R Γ
+  | 0, _, _ => Bialgebra.unitBialgHom R _
+  | _ + 1, B, c => (Bialgebra.mulBialgHom R (MonoidAlgebra R Γ)).comp
+      (Bialgebra.TensorProduct.map (c 0) (totalDegree (fun j => B j.succ) fun j => c j.succ))
+
+theorem totalDegree_incl {Γ : Type u} [CommGroup Γ] : ∀ {n : ℕ} (B : Fin n → RibbonHopf R)
+    (c : ∀ j, (B j).H →ₐc[R] MonoidAlgebra R Γ) (j : Fin n) (a : (B j).H), totalDegree B c (RibbonHopf.incl B j a) = c j a
+  | 0, _, _, j, _ => j.elim0
+  | n + 1, B, c, j, a => by
+    induction j using Fin.cases with
+    | zero =>
+      change c 0 a * totalDegree (fun j => B j.succ) (fun j => c j.succ) 1 = _
+      rw [map_one, _root_.mul_one]
+    | succ j =>
+      change c 0 1 * totalDegree (fun j => B j.succ) (fun j => c j.succ) (RibbonHopf.incl (fun j => B j.succ) j a) = _
+      rw [map_one, _root_.one_mul, totalDegree_incl]
+
+/-- The degree of each factor. -/
+noncomputable def factorDegree : ∀ j, (D.factor j).H →ₐc[R] MonoidAlgebra R (Multiplicative D.Degrees) :=
+  Fin.cases (MonoidAlgebra.mapDomainBialgHom R (AddMonoidHom.toMultiplicative (AddMonoidHom.inr (∀ j, ZMod (D.strand j).k) (Additive D.G))))
+    fun j => (MonoidAlgebra.mapDomainBialgHom R (AddMonoidHom.toMultiplicative
+      ((AddMonoidHom.inl (∀ j, ZMod (D.strand j).k) (Additive D.G)).comp (AddMonoidHom.single (fun j => ZMod (D.strand j).k) j)))).comp
+        (centreHom R (D.strand j).q (D.strand j).k)
+
+/-- **The degrees of the Hopf algebra of a datum.** -/
+noncomputable def degreeHom : D.ribbon.H →ₐc[R] MonoidAlgebra R (Multiplicative D.Degrees) := totalDegree D.factor D.factorDegree
+
+end Integral
 
 end QOU.QuantumUniverse.UniverseDatum
