@@ -42,7 +42,6 @@ export default chapter({
       renamedFrom: ["sec:flavor-representations"],
       blocks: [
         "q-deformed-flavor-charges-intro",
-        "quantum-weight-multiplicities",
         "quantum-modules-no-symmetry",
         "quantum-modules-no-symmetry-proof",
         "q-deformation-weight-lattice",
@@ -135,8 +134,6 @@ export default chapter({
       blocks: [
         "baryon-multiplets-intro",
         "flavoured-quantum-observable-universe",
-        "volume-form-degree-bound",
-        "volume-form-degree-bound-proof",
         "volume-form-degree-scope",
         "sym2-gate-three-dim-object",
         "sym2-gate-three-dim-object-proof",
@@ -147,8 +144,6 @@ export default chapter({
         "singlet-criterion-proof",
         "colour-triality-selection",
         "colour-triality-selection-proof",
-        "schur-weyl-eightfold",
-        "schur-weyl-eightfold-proof",
         "cauchy-decomposition",
         "cauchy-decomposition-proof",
         "borromean-decuplet-derivation",

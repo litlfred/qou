@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Modules of $\\mathcal{U}_q(\\mathfrak{g})$ are not tensor-equivalent to modules of $\\mathfrak{g}$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-quantum-weight-multiplicities"
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-quantum-modules-no-symmetry"

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hyperbolic-chern-simons-exists",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hyperbolic-chern-simons-exists",
+  "kind": "proof",
+  "title": "Proof of existence and uniqueness modulo $\\pi^2$ of the Chern--Simons invariant",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-chern-simons-exists"
+  ],
+  "text": "hyperbolic-chern-simons-exists-proof.md",
+  "provenance": "authored"
+}
