@@ -15,7 +15,7 @@
   "title": "Proof: The alpha-plus-deuteron shape of lithium-6 is not the shape of greatest binding",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-lithium-six-halo-binds-less",
-    "papers/meqou-standard-model/blocks/thm-alpha-cluster-dumbbell-and-halo-geometry"
+    "papers/meqou-standard-model/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry"
   ],
   "leanRef": "qou:QOU.Nuclear.LithiumSixGeometryEnergy.halo_shape_and_binding",
   "text": "lithium-six-halo-binds-less-proof.md",

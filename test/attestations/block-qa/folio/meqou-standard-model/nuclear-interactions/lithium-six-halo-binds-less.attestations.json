@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "6c1b0b099ac3edb2d144bd44e85e04eedb225f49",
         "evidence": "Independent review 2027-01-01 against halo_shape_and_binding: (a), (b) and every bond, face and tetrahedron count match. It found the rank in the commentary wrong (tenth, now eleventh, after the probe was changed to try every proton choice the rule allows) and 64 sites where 64 integer points was meant; both corrected by the author."
+      },
+      {
+        "field_hash": {
+          "md": "6d4eb5dff0b7",
+          "ts": "1f718fbc211a",
+          "lean": "d3fbb29b3f61",
+          "lean_statement": "d6e9f44f7a5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "c7d18963cd54a26f112a505e2abeddfd848ee539",
+        "notes": "Only the target of one broken cross-reference was corrected. Statement, proof and Lean are as in the earlier verdict, which this carries over; no new review was made."
       }
     ]
   }
