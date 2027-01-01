@@ -1,7 +1,8 @@
 # Two selected choices that the definitions do not need
 
 **Date:** 2027-01-01. **Choices:** the mirror side of the strong placement; the pairing table's reference mass number (N52).
-Nothing is wired. No production value changes in this note.
+**Wired on the owner's tap of 2027-01-01 19:26Z** ("Prove it and switch the calculation") in the Lipkin–Nogami production
+arm only. The comprehensive mass table keeps the `min(Z, N)` rule.
 
 ## 1. The mirror side
 
@@ -29,8 +30,10 @@ energies 189.57 % to 190.71 %.
 
 The Lipkin–Nogami production arm uses the same rule for `A <= 16` only; its bulk part is read at equal numbers of protons
 and neutrons, where the two sides agree. There the other side binds more for four mirror pairs, `(5,6)`, `(6,7)`, `(6,8)`
-and `(7,8)`, by 4.17, 3.26, 7.47 and 4.23 MeV. This was computed by filling the same stars in the opposite order. The
-effect on that arm's scores has not been run.
+and `(7,8)`, by 4.17, 3.26, 7.47 and 4.23 MeV. This was computed by filling the same stars in the opposite order. On
+that arm the binding, beta (1009, canonical) and alpha medians and the six half-lives do not move; the binding mean goes
+from 1.1361 % to 1.1368 % and the two-mass beta median from 11.966 % to 11.985 %. The three preregistered predictions
+(`computations/probes/mirror_better_side/PREREGISTRATION.md`) hold.
 
 ## 2. The pairing table's reference mass number
 

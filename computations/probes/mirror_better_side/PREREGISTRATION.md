@@ -16,3 +16,6 @@ Everything else is the production script.
   alpha list holds one; then by at most 0.01 percentage points.
 
 The rule is not accepted or refused on these numbers. It is a question of whether the fixed side is needed.
+
+**Note, 2027-01-01.** Both changes were wired into the producer after these runs, so the patching script here applies only
+to the producer as it stood at commit f2bdac9e74.

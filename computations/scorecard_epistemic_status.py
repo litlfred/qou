@@ -831,7 +831,8 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
             "(`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) "
             "and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: "
             "`strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on "
-            "this identification and choice."),
+            "this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it "
+            "takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),

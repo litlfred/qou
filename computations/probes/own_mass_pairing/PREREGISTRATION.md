@@ -31,3 +31,6 @@ Own-`A` values run from light nuclei to 270, so I expect:
 
 **Literature.** Lipkin, Ann. Phys. 9 (1960) 272, and Nogami, Phys. Rev. 134 (1964) B313, solve for
 each nucleus; neither has a reference mass number.
+
+**Note, 2027-01-01.** Both changes were wired into the producer after these runs, so the patching script here applies only
+to the producer as it stood at commit f2bdac9e74.
