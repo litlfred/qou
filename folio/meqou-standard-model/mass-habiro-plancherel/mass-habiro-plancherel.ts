@@ -30,6 +30,7 @@ export default chapter({
         "z-habiro-ring",
         "quantum-dilog-convergence",
         "brane-tower-z-habiro",
+        "brane-tower-level-selection-reading",
         "brane-tower-z-habiro-table1-data",
       ],
     }),
@@ -190,6 +191,7 @@ export default chapter({
         "phi-b-unitary-bar-odd",
         "phi-b-unitary-bar-odd-proof",
         "qbeta-toroidal-harmonics-basis",
+        "qbeta-toroidal-harmonics-reading",
       ],
     }),
     section({

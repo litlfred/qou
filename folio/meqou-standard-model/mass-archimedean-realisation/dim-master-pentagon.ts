@@ -10,7 +10,7 @@ export default conjecture({
   },
   uses: [
     "meqou-foundations:prop:macdonald-hook-content-telescope",
-    "conj:pachner-pentagon-borromean",
+    "prop:pachner-pentagon-borromean",
     "conj:borromean-bloch-group-element",
   ],
   cites: [

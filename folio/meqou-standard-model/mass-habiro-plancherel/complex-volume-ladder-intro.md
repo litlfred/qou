@@ -4,4 +4,4 @@ The [bar-parity split](#conj:bar-parity-split) of the previous section conjectur
 
 The one proved result is algebraic. [Unitary phases are bar-odd](#prop:phi-b-unitary-bar-odd): in a commutative ring with involution, an element $u$ with $\sigma(u)\,u = 1$ that is also bar-even satisfies $u^2 = 1$, so any genuine phase has a nontrivial bar-odd part. Since the Faddeev quantum dilogarithm is unimodular at the fibre saddle, it can only sit on the bar-odd face. Identifying that face with $\mathfrak{Q}_\beta$ is conditional on the complex-volume conjecture.
 
-[A conjecture](#conj:qbeta-toroidal-harmonics-basis) proposes that the continuum limit of the trace increment on the trefoil is governed by toroidal harmonics of half-integer degree.
+[A proposition](#prop:qbeta-toroidal-harmonics-basis) puts the toroidal-harmonic equation of half-integer degree in Liouville normal form and locates its turning point, with the Liouville–Green comparison equations cited. [A remark](#rem:qbeta-toroidal-harmonics-reading) reads the continuum limit of the trace increment on the trefoil as governed by these toroidal harmonics.
