@@ -426,8 +426,8 @@ theorem act_ins (w : W (N + 1) m → V) {p : ℕ} (hp : p < N) :
   act_of_anti q (fun J => by
     simpa using (anti_vol (n := N + 1) q).map q (LinearMap.toSpanSingleton R V (w J))) hp
 
-/-- **The antisymmetriser is a crossing.** -/
-theorem volProj_mem (h : QUnits q N) : volProj (n := N + 1) (m := m) q ∈ B (N + 1) q (m + N) := by
+theorem isUnit_and_volProj_mem (h : QUnits q N) (m : ℕ) : IsUnit (∑ τ : W (N + 1) (N + 1), vol (R := R) q τ * vol q τ) ∧
+    volProj (n := N + 1) (m := m) q ∈ B (N + 1) q (m + N) := by
   set e : Op R (N + 1) (m + N + 1) := rho (N + 1) q (Nat.le_add_left N m) (sym q N) with he
   have hχ : IsUnit (poincare R ((q : R) ^ 2) N) := by
     rw [poincare_eq_qFactGeo]; exact (isUnit_qFactGeo_iff N _).2 h
@@ -468,8 +468,20 @@ theorem volProj_mem (h : QUnits q N) : volProj (n := N + 1) (m := m) q ∈ B (N 
     split_ifs at h7 ⊢ with hJ
     · linear_combination (-vol q σ * vol q τ * ((hχ.unit⁻¹ : Rˣ) : R)) * h7 - vol q σ * vol q τ * h8
     · linear_combination (-vol q σ * vol q τ * ((hχ.unit⁻¹ : Rˣ) : R)) * h7
-  rw [h6]
-  exact Subalgebra.smul_mem _ (rho_mem q _ _) _
+  constructor
+  · have h9 := h3 (fun _ => 0) (fun _ => 0)
+    rw [ite_eq_left rfl] at h9
+    exact isUnit_of_mul_isUnit_left (h9 ▸ hχ)
+  · rw [h6]
+    exact Subalgebra.smul_mem _ (rho_mem q _ _) _
+
+/-- **The antisymmetriser is a crossing.** -/
+theorem volProj_mem (h : QUnits q N) : volProj (n := N + 1) (m := m) q ∈ B (N + 1) q (m + N) :=
+  (isUnit_and_volProj_mem h m).2
+
+/-- The squared length of the volume tensor is a unit. -/
+theorem isUnit_sum_vol_sq (h : QUnits q N) : IsUnit (∑ τ : W (N + 1) (N + 1), vol (R := R) q τ * vol q τ) :=
+  (isUnit_and_volProj_mem h 0).1
 
 /-! ### The contraction with two volume tensors -/
 
@@ -499,18 +511,23 @@ theorem ptk_apply {n : ℕ} : ∀ (k : ℕ) (X : Op R n (m + k)) (J K : W n m),
 def cut {n : ℕ} (q : Rˣ) (X : Op R n (m + n)) : Op R n m :=
   ofKer fun J K => ∑ σ : W n n, ∑ τ : W n n, vol q σ * vol q τ * ker X (app n σ J) (app n τ K)
 
+/-- The volume tensor sees each letter once, so its weight is constant. -/
+theorem prod_wt_mul_vol {n : ℕ} (q : Rˣ) (σ : W n n) : (∏ i, wt (R := R) q (σ i)) * vol q σ = (∏ i : Fin n, wt q i) * vol q σ := by
+  rw [vol]
+  split_ifs with hσ
+  · rw [(Equiv.ofBijective σ (Finite.injective_iff_bijective.1 hσ)).prod_comp (fun i => wt (R := R) q i) |>.symm]
+    rfl
+  · simp
+
+theorem isUnit_prod_wt {n : ℕ} (q : Rˣ) : IsUnit (∏ i : Fin n, wt (R := R) q i) := by
+  rw [IsUnit.prod_iff]; exact fun i _ => (q⁻¹).isUnit.pow _
+
 /-- **Cutting a crossing between two volume tensors gives a crossing.** -/
 theorem cut_mem (h : QUnits q N) {X : Op R (N + 1) (m + (N + 1))} (hX : X ∈ B (N + 1) q (m + N)) :
     cut q X ∈ BB (N + 1) q m := by
   have h1 := ptk_mem (q := q) (m := m) (N + 1) (mul_mem (volProj_mem h) hX)
-  have hu : IsUnit (∏ i : Fin (N + 1), wt (R := R) q i) := by
-    rw [IsUnit.prod_iff]; exact fun i _ => (q⁻¹).isUnit.pow _
-  have hw : ∀ σ : W (N + 1) (N + 1), (∏ i, wt (R := R) q (σ i)) * vol q σ = (∏ i, wt q i) * vol q σ := fun σ => by
-    rw [vol]
-    split_ifs with hσ
-    · rw [(Equiv.ofBijective σ (Finite.injective_iff_bijective.1 hσ)).prod_comp (fun i => wt (R := R) q i) |>.symm]
-      rfl
-    · simp
+  have hu := isUnit_prod_wt (R := R) (n := N + 1) q
+  have hw := prod_wt_mul_vol (R := R) q (n := N + 1)
   have h2 : ptk q (N + 1) (volProj q * X) = (∏ i : Fin (N + 1), wt (R := R) q i) • cut q X := by
     refine ker_ext fun J K => ?_
     rw [ptk_apply, ker_smul, cut, ker_ofKer, sum_comm, mul_sum]

@@ -1,6 +1,6 @@
 import CompactQuantumMetrics.OqSLIntegral
 import CompactQuantumMetrics.OqSLAntipodeSq
-import MathlibExt.HopfIntegral
+import MathlibExt.HopfGenerators
 
 /-!
 # `O_q(SL_k)` has an integral and its comodules are completely reducible
@@ -101,15 +101,6 @@ theorem existsUnique_isIntegral (hK : IsField K) (h : QIntNeZero q) {k : ℕ} (h
     ∃! φ : OqSL K q k →ₗ[K] K, IsIntegral φ := by
   obtain ⟨N, rfl⟩ : ∃ N, k = N + 1 := ⟨k - 1, by omega⟩
   exact ⟨_, isIntegral (h.volumeSplits hK N), fun _ hφ => hφ.unique (isIntegral (h.volumeSplits hK N))⟩
-
-theorem free_of_isField (hK : IsField K) (V : Type*) [AddCommGroup V] [Module K V] : Module.Free K V :=
-  let _ := hK.toField
-  Module.Free.of_divisionRing K V
-
-theorem isSemisimpleModule_of_isField (hK : IsField K) (V : Type*) [AddCommGroup V] [Module K V] :
-    IsSemisimpleModule K V :=
-  let _ := hK.toField
-  inferInstance
 
 /-- **No radical**, over a field. -/
 theorem eq_zero_of_integral_of_isField (hK : IsField K) {k : ℕ} {φ : OqSL K q k →ₗ[K] K} (hφ : IsIntegral φ)
