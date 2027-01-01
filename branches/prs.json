@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T15:30:25Z",
- "generatedBy": "preview-index.yml run 53158889766",
+ "generatedAt": "2027-01-01T15:33:58Z",
+ "generatedBy": "preview-index.yml run 53158908183",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -115,6 +115,52 @@
  },
  "prs": [
   {
+   "number": 22363,
+   "title": "Promote 10 Vol 2 Hecke, Plancherel, Springer, and Alexander theorems to Vol 0 (Tranche V2-1)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "fd38300ec355cb2595b4653b963f757e46779971",
+   "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
+   "updatedAt": "2027-01-01T15:32:35Z",
+   "createdAt": "2027-01-01T02:13:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22482,
+   "title": "Remark: the lepton layers read on a handle of Bring's surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "3c037afe8bceafc3667f168403bc0d376aa712c1",
+   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
+   "updatedAt": "2027-01-01T15:30:39Z",
+   "createdAt": "2027-01-01T14:43:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRmMzrEARLFNgZfhwsQ"
+   }
+  },
+  {
+   "number": 22483,
+   "title": "Restore standard mathematical words after the qou-x2v3 waves",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "9528610b54060ad8f1baa3ddbce52e8fa5530b78",
+   "branch": "claude/restore-standard-words-2027-01-01",
+   "updatedAt": "2027-01-01T15:30:25Z",
+   "createdAt": "2027-01-01T14:50:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
+  },
+  {
    "number": 22487,
    "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
    "stage": "draft",
@@ -125,23 +171,6 @@
    "createdAt": "2027-01-01T15:30:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22483,
-   "title": "Restore standard mathematical words after the qou-x2v3 waves",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "9528610b54060ad8f1baa3ddbce52e8fa5530b78",
-   "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T15:24:46Z",
-   "createdAt": "2027-01-01T14:50:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   }
   },
   {
    "number": 22486,
@@ -157,18 +186,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpATPmS5f9QqjhyG6t"
    }
-  },
-  {
-   "number": 22482,
-   "title": "Draft remark: the lepton layers read on a handle of Bring's surface",
-   "stage": "draft",
-   "labels": [],
-   "head": "417756e373a5a21d9d95cd37924e65406d0fbcf5",
-   "branch": "claude/lepton-layers-on-bring-handle-2027-01-01",
-   "updatedAt": "2027-01-01T15:14:02Z",
-   "createdAt": "2027-01-01T14:43:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22458,
@@ -864,20 +881,6 @@
    "thread": {}
   },
   {
-   "number": 22363,
-   "title": "Promote 10 Vol 2 Hecke, Plancherel, Springer, and Alexander theorems to Vol 0 (Tranche V2-1)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "51eead96a3f1f83441000902f2c287b98118c115",
-   "branch": "claude/vol2-pullup-general-math-tranche1-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T02:13:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22357,
    "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
    "stage": "merge",
@@ -1228,23 +1231,6 @@
    "branch": "claude/koszul-slice-k13-paper-wiring-2026-12-31",
    "updatedAt": "2026-12-31T23:46:31Z",
    "createdAt": "2026-12-31T23:15:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22291,
-   "title": "feat(meqou): Koszul Slice K12 \u2014 wire permutohedral A_n* lattice geometry & Euler-Heisenberg/Schwinger strong-field QED bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d69f29e0906d03e841896a52adbb00f9ab01b792",
-   "branch": "claude/koszul-slice-k12-paper-wiring-2026-12-31",
-   "updatedAt": "2026-12-31T23:46:31Z",
-   "createdAt": "2026-12-31T22:59:06Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
