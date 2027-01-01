@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a92e2044adec",
+          "ts": "f2d49beb7e05",
+          "lean": "7755ccff5524",
+          "lean_statement": "3e0ae9506021"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-session_0151ZZJyjnZMK9NuavehPVTU",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-19T04:06:45.588Z",
+        "reviewed_sha": "f3320bb83d0db1962eaf504304f8f3537e2347b7",
+        "evidence": "Re-review after PR 15767 exposition edit: 'Trajectory is load-bearing'->'The word trajectory matters' in commentary; statement unchanged. The edit is outside the statement and proof steps; the lean.ref target and the stated claim are unchanged from the prior agent pass, so narrative and Lean still agree."
+      }
+    ]
+  },
+  "updated_at": "2026-12-19T04:06:45.588Z"
+}

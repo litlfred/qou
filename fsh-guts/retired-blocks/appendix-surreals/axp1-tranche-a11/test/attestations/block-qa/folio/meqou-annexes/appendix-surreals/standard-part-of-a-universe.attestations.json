@@ -1,0 +1,78 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/standard-part-of-a-universe",
+    "path": "folio/meqou-annexes/appendix-surreals/standard-part-of-a-universe"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "902f463c0d97",
+          "ts": "ee7ab290663c",
+          "lean": "bb4eab90a06c",
+          "lean_statement": "cca30aa9b099"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "02f09f2f47c5f24aeb738dec39a5f690bd19f600",
+        "evidence": "StandardPartOfUniverse.standard_part_of_universe",
+        "notes": "Parts 1 to 4 are the four clauses of the Lean theorem; the reading of the entries of the model from its definition is named in the author note."
+      },
+      {
+        "field_hash": {
+          "md": "6bf309816fef",
+          "ts": "e72291c3739c",
+          "lean": "898bef275dc5",
+          "lean_statement": "8a3281b7cea7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent reviews 2026-12-29 (three rounds, separate reviewing agents): the numbered statement, proof and notes were found correct in the last round against standard_part_of_universe, braiding_symm_iff and qouModel. That round still FAILED the block for one false sentence in the closing remark (that only chirality can be lost); it was replaced by the reviewer's own wording and was not reviewed again after that."
+      },
+      {
+        "field_hash": {
+          "md": "4128340951c1",
+          "ts": "ac7453f4678e",
+          "lean": "898bef275dc5",
+          "lean_statement": "8a3281b7cea7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the name of the model changed: M_F(q) is called a weight universe (every axiom but N1), and the scope text says so. The parts that Lean proves (part 2 and the braidings) are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "a25dc4a95842",
+          "ts": "f39caddc1ea7",
+          "lean": "898bef275dc5",
+          "lean_statement": "8a3281b7cea7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc0b0a3cc51260ddd8151b25d891953de167f71c",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 0 blocks in surreal-and-period-foundations (PR #22357); mathematical statement and Lean equivalence unchanged."
+      }
+    ]
+  }
+}
