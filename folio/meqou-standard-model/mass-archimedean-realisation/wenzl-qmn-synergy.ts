@@ -11,7 +11,7 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion",
     validation: "not_checked",
   },
-  uses: ["prop:y-lambda-recipe-from-partition"],
+  uses: ["meqou-geometry-and-mass:prop:wenzl-level-two-markov-weight-formula"],
   proofs: ["prf:wenzl-qmn-synergy"],
   cites: ["wenzl1988", "halverson_ram_1998", "ram1991"],
   tags: [

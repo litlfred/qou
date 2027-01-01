@@ -148,7 +148,7 @@ def main() -> None:
         n_near = sum(1 for z in z_list if z > NEAR_POLE)
         Z, N = Z_N[atom]
         print(f"{atom:>9} {f'{Z},{N}':>5} {n_near:>11} "
-              f"{mp.nstr(tower, 8):>14} {float(B_AME[atom]):>12.4f}")
+              f"{mp.nstr(tower, 8):>14} {mp.nstr(B_AME[atom], 7):>12}")
         out_atoms[atom] = {
             "Z": Z, "N": N,
             "n_near_pole_gens": n_near,

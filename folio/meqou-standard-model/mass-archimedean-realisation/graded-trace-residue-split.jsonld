@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Graded-trace residue split on the confinement filtration",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-mass-decomposition"
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-graded-trace-residue-split"
