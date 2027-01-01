@@ -1,4 +1,4 @@
-Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$ and inverse parameter $u = q^{-1}$), let $J \in R$. Model the fibre coordinate ring of $\mathbb{P}^1(\mathbb{C})$ by the polynomial ring $R[x]$, and the fibre observables by $R$-linear operators on it: position $\hat{X}$ is multiplication by $x$, and momentum is $\hat{P} = J\,D_u$, where
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$ and inverse parameter $u = q^{-1}$), let $J \in R$. Model the affine fibre polynomial algebra of $\mathbb{P}^1(\mathbb{C})$ by the polynomial ring $R[x]$, and the fibre observables by $R$-linear operators on it: position $\hat{X}$ is multiplication by $x$, and momentum is $\hat{P} = J\,D_u$, where
 
 $$
   (D_u f)(x) = \frac{f(x) - f(ux)}{x}

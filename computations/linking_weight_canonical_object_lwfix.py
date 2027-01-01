@@ -231,13 +231,13 @@ def _main():
             "production_factor_near_2p533",
             computed=mp.nstr(factor_A, 12),
             expected="2.53278",
-            tolerance=1e-4,
+            tolerance="1e-4",
         )
         w.add_assertion(
             "H3_bare_borromean_factor_near_0p9986",
             computed=mp.nstr(factor_B, 12),
             expected="0.998562",
-            tolerance=1e-4,
+            tolerance="1e-4",
         )
         # The 2.38× gate is production / ATOMIC-proton trace (PR #1623 §4);
         # here we cross-check it from the referenced atomic value.
@@ -245,7 +245,7 @@ def _main():
             "ratio_prod_over_atomic_proton_reproduces_2p38_gate",
             computed=mp.nstr(factor_A / atomic_proton_trM_ref, 12),
             expected="2.37751",
-            tolerance=1e-3,
+            tolerance="1e-3",
         )
         path = w.save()
         print(f"witness written: {path}")

@@ -1,6 +1,6 @@
 *Within a QOU $(\mathbf{C}, A, \tau)$.* Part A below concerns the QOU's internal $q$-Navier--Stokes flow. Part B is a statement about the classical Navier--Stokes equation on $\mathbb{R}^3$. Identifying the internal flow with the classical equation is the separate open categorical-to-classical bridge and is not asserted here.
 
-The [$q$-NS well-posedness conjecture](#conj:q-ns-wellposedness) asserts global regularity for every $q > 1$. The present conjecture concerns the endpoint $q = 1$.
+The [$q$-NS well-posedness conjecture](#conj:q-ns-wellposedness) asserts global regularity for every $q > 1$. The present conjecture concerns the endpoint $q = 1$. Here $\nu_q$ is read as a viscosity through the identification [N75](#meqou-foundations:named-choice-n75), which this statement uses as a hypothesis.
 
 **Conjecture (regularity breakdown).**
 

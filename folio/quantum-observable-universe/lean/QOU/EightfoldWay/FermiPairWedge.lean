@@ -73,6 +73,7 @@ theorem fermi_removes_charge_two :
   refine ⟨?_, ?_, by decide⟩ <;>
   · rw [qWeight10, h3]
     try rw [h4]
+    simp only [invOf_eq_inv]
     norm_num
 
 /-- The `Y₀` weights on `5`. -/

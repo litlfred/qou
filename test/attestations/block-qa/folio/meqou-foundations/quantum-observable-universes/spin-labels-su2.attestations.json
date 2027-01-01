@@ -530,6 +530,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-foundations/quantum-observable-universes/spin-labels-su2.md:16-20 still uses copula-avoidance verbs across all four spin rows ('functioning as', 'acting as', 'corresponds to', 'serves as').",
         "notes": "Cold re-review (qou-vstf Batch 10): copula-avoidance cluster in bullet list remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "d507594b2d58",
+          "ts": "2482cf3db0fa",
+          "lean": "0dfac50a1bf4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r10",
+          "version": "v1"
+        },
+        "reviewed_tree": "cee248917a03fae8041dc77748a50f459951d7f9",
+        "evidence": "Replaced copula-avoidance verbs ('functioning as', 'acting as', 'corresponds to', 'serves as') with direct copulas while leaving the rendered tikzcd block untouched."
       }
     ]
   }

@@ -630,6 +630,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/knots-particles-confinement/force-knot-identification.md:95 still appends 'The genus-4 constraint chi_{eu}(M_0) = -6 specifies all three forces.' after the summary table, restating the opening paragraph.",
         "notes": "Cold re-review (qou-vstf Batch 12): post-table thesis restatement remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "32d15ddb65a3",
+          "ts": "4dc109184ac3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed redundant post-table restatement 'The genus-4 constraint chi_{eu}(M_0) = -6 specifies all three forces.'"
       }
     ],
     "trap-performed-warmth": [
@@ -699,6 +713,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/knots-particles-confinement/force-knot-identification.md:44 still states 'The three S_3 subgroups of the automorphism group S_5 of Bring's surface are the subgroups that leave one of the three T_{2,3} periods of T_{2,9} invariant.' (four stacked of-genitives and false presupposition: S_5 has 30 S_3 subgroups, not 3).",
         "notes": "Cold re-review (qou-vstf Batch 12): stacked-genitive sentence with false S_3-subgroup count presupposition remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "32d15ddb65a3",
+          "ts": "4dc109184ac3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Rewrote stacked-genitive sentence on S_3 subgroups inside Aut(Sigma_4) = S_5 without the false presupposition that S_5 has only three S_3 subgroups."
       }
     ]
   }

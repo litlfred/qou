@@ -30,6 +30,7 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 import json
 import os
+from decimal import Decimal
 import pathlib as _qou_pl, sys as _qou_sys
 _QOU_SUB_PY = str(_qou_pl.Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
 if _QOU_SUB_PY not in _qou_sys.path:
@@ -41,6 +42,10 @@ import mpmath as mp
 from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps()
 HALF = mp.mpf(1) / 2
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 
 def gamma_constant_mag(nu, mu):
@@ -133,7 +138,7 @@ for d in (2, 3, 4):
             if best_rel is None or rel < best_rel:
                 best_k, best_rel = k, rel
         row["best_parameterfree_match"] = best_k
-        row["best_rel_err"] = f"{float(best_rel):.4f}"
+        row["best_rel_err"] = f"{_d(best_rel):.4f}"
         row["is_match_within_5pct"] = bool(best_rel < mp.mpf("0.05"))
         match_found = match_found or bool(best_rel < mp.mpf("0.05"))
     per_d[str(d)] = row
@@ -151,9 +156,9 @@ for iso, o in _iso.items():
     rel = abs(A_over_C - obs_ratio) / abs(obs_ratio)
     factor2_generalization[iso] = {
         "A": A,
-        "observed_B_even_over_B_odd": f"{float(obs_ratio):.4f}",
-        "A_over_C_d_eq_A": f"{float(A_over_C):.3f}",
-        "rel_err": f"{float(rel):.4f}",
+        "observed_B_even_over_B_odd": f"{_d(obs_ratio):.4f}",
+        "A_over_C_d_eq_A": f"{_d(A_over_C):.3f}",
+        "rel_err": f"{_d(rel):.4f}",
         "matches_within_5pct": bool(rel < mp.mpf("0.05")),
     }
 factor2_is_derived = all(

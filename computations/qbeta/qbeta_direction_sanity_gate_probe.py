@@ -167,7 +167,7 @@ def main() -> int:
     if all_pass:
         print(f"  ✓ §4(d) direction-sanity gate VERIFIED.")
         print()
-        print(f"    1. Target magnitude at q_0 ≈ {float(target_magnitude):.5f}")
+        print(f"    1. Target magnitude at q_0 ≈ {mp.nstr(target_magnitude, 6)}")
         print(f"       (close to 1 — ladder contributes ~0.18%)")
         print(f"    2. Gate ACCEPTS synthetic-passing candidate (F(q_0) = 1.001)")
         print(f"    3. Gate REJECTS synthetic-failing candidate")

@@ -126,6 +126,23 @@
         "reviewed_tree": "7e1266b0d4c0110a39c6f975974d4daa829c34c8",
         "evidence": "Statement matches isComm_hol_of_genusLe_one: GenusLe 1 Euler equation, Unbr = all mon trivial, vol M = nu1(e) nu0(tau e), hol via closure of the two liftPerms. Narrative follows isComm_step: restrict, tau=1/G0 base case, peel, merge (reach_c_b, hol_le_peel_hol), handle (isComm_handle), join (isComm_join, hol_le_join); good_of_G0 cited as an ingredient.",
         "notes": "none"
+      },
+      {
+        "field_hash": {
+          "md": "28c5035e9451",
+          "ts": "2c11054b8cff",
+          "lean": "205d4d4fafa4",
+          "lean_statement": "c167aed0414c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-substantive": [

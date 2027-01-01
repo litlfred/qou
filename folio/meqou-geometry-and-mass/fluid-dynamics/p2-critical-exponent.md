@@ -1,6 +1,6 @@
 The regularity breakdown conjecture predicts that maximum enstrophy diverges as $\Omega_{\max}(q) \sim (q-1)^{-\alpha}$ for some $\alpha > 0$.
 
-From the enstrophy evolution, $\frac{d\Omega}{dt} \leq \Lambda_q\Omega$, where $\Lambda_q = \frac{(C_q')^2E_0}{\nu_q} - \nu_q$.
+From the enstrophy evolution, $\frac{d\Omega}{dt} \leq \Lambda_q\Omega$, where $\Lambda_q = \frac{(C_q')^2E_0}{\nu_q} - \nu_q$. Here $\nu_q$ is read as a viscosity through the identification [N75](#meqou-foundations:named-choice-n75), which this statement uses as a hypothesis.
 
 **Computation of $\Lambda_q$ asymptotics.**
 Set $\varepsilon = q - 1 \to 0^+$.
