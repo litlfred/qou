@@ -3561,7 +3561,6 @@ import QOU.Confinement.AtomicityLieChain
 import QOU.Confinement.AtomicityLieRank
 import QOU.Confinement.AtomicityRankOneOrderSeparation
 import QOU.Confinement.AtomicityRankOneToSingleObject
-import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
@@ -3589,7 +3588,6 @@ import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.ChainTransfer
-import QOU.Confinement.ChannelSeparation
 import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
@@ -8962,6 +8960,8 @@ import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
 import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
 import QOU.Transcendental.FiveTwoComplement
+import QOU.Transcendental.FiveTwoComplement.BlochClass
+import QOU.Transcendental.FiveTwoComplement.CompleteShapes
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
@@ -17206,6 +17206,9 @@ import QOU.Core.MixedPentagon
 import QOU.Core.TwoThreeMove
 import QOU.Core.WhiteheadShapes
 import QOU.Core.WhiteheadTable
+import QOU.Core.FiveTwoShapes
+import QOU.MassTheory.FiveTwoShapeClass
+import QOU.MassTheory.FiveTwoGluingSolutions
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
