@@ -15,7 +15,7 @@
   "title": "Toroidal harmonics compared with the measured shell-filling fraction",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-toroidal-harmonics-delta-lambda",
-    "papers/meqou-standard-model/blocks/prop-markov-loop-product-inverse-square"
+    "papers/meqou-foundations/blocks/prop-markov-loop-bar-product"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-toroidal-harmonics-delta-lambda",
   "cites": [

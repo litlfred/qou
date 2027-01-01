@@ -31,7 +31,7 @@ $$
 for $(\alpha, \beta, \gamma, \delta, \varepsilon)$ satisfying the pentagon closure relation: the five points $e^{i\alpha}, \dots, e^{i\varepsilon}$ are the five arguments $x,\ y,\ y/x,\ (1-x^{-1})/(1-y^{-1}),\ (1-x)/(1-y)$ of Suslin's five-term relation. The file provides:
 
 - `cl2PentagonClosure`, that closure condition as a definition.
-- `Cl_2_PentagonHolds`, a typeclass with one field asserting the pentagon on that condition. It is inhabited by `instCl_2_PentagonHolds` (`Cl2PentagonFromBlochWigner.lean`). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\theta}) = \mathrm{Cl}_2(\theta)$. The closure condition leaves one free angle, and the relation is then [the duplication formula of $\mathrm{Cl}_2$](#prop:cl2-pentagon-unit-circle).
+- `Cl_2_PentagonHolds`, a typeclass with one field asserting the pentagon on that condition. It is inhabited by `instCl_2_PentagonHolds` (`Cl2PentagonFromBlochWigner.lean`). That instance restricts the proved five-term relation of the Bloch–Wigner function $D$ to the unit circle, where $D(e^{i\theta}) = \mathrm{Cl}_2(\theta)$. The closure condition leaves one free angle, and the relation is then [the duplication formula of $\mathrm{Cl}_2$](#meqou-foundations:prop:clausen-unit-circle-pentagon).
 - `Cl_2_pentagon_at_zero`, a theorem showing the pentagon holds at the boundary $\mathrm{Cl}_2(0) = 0$.
 
 **(3) Faddeev-Kashaev quasi-classical limit**

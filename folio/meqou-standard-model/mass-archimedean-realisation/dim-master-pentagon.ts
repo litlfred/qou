@@ -9,7 +9,7 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:macdonald-hook-telescope",
+    "meqou-foundations:prop:macdonald-hook-content-telescope",
     "conj:pachner-pentagon-borromean",
     "conj:borromean-bloch-group-element",
   ],

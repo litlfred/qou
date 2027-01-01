@@ -1,7 +1,7 @@
 **Argument sketch**
 
 The three-parameter count follows directly from
-[Three calibration parameters from Wedderburn-Artin decomposition of $H_3(q)$](#prop:three-parameters-wedderburn):
+[Three calibration parameters from Wedderburn-Artin decomposition of $H_3(q)$](#meqou-foundations:prop:hecke-three-strand-wedderburn):
 on-shell + gauge-invariance restricts the categorical action to a
 3-dimensional real parameter family. The choice of which three
 external measurements pin the three parameters is conventional but

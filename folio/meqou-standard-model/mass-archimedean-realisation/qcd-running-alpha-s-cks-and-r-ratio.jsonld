@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-qcd-running-alpha-s-cks-and-r-ratio",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:qcd-running-alpha-s-cks-and-r-ratio",
+  "kind": "theorem",
+  "title": "Algebraic identities for entered perturbative QCD $\\beta$-coefficients, CKS matching factors, and parton $R(s)$ sums",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-markov-trace-ratio-exact",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-qcd-running-alpha-s-cks-and-r-ratio"
+  ],
+  "cites": [
+    "references/gross-wilczek1973",
+    "references/politzer1973",
+    "references/chetyrkin-kniehl-steinhauser1997",
+    "references/broadhurst-kataev-tarasov1993"
+  ],
+  "tags": [
+    "qcd-running",
+    "asymptotic-freedom",
+    "banks-zaks",
+    "cks-matching",
+    "r-ratio"
+  ],
+  "leanRef": "qou:QOU.StandardModel.QCDRunningAlphaSAndRRatioBridge.qcd_running_alpha_s_cks_and_r_ratio_package",
+  "text": "qcd-running-alpha-s-cks-and-r-ratio.md",
+  "leanSource": "qcd-running-alpha-s-cks-and-r-ratio.lean",
+  "provenance": "authored"
+}
