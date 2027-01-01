@@ -98,7 +98,7 @@ theorem toTableaux_apply (f : homogeneous K (contents μ)) (T : StandardYoungTab
 noncomputable def blockEquiv (μ : YoungDiagram) :
     LevelOneKLRAlgebra K (contents μ) ≃ₐ[K] Module.End K (StandardYoungTableau μ → K) :=
   (AlgEquiv.ofBijective (LevelOneKLRAlgebra.toEnd K (contents μ))
-    LevelOneKLRAlgebra.toEnd_bijective).trans ((toTableaux K μ).algConj K)
+    LevelOneKLRAlgebra.toEnd_bijective).trans ((toTableaux K μ).conjAlgEquiv K)
 
 /-- `e(i)` for the content word `i` of `T` is the restriction to `T`. -/
 theorem blockEquiv_e (T : StandardYoungTableau μ) (g : StandardYoungTableau μ → K) :
@@ -194,7 +194,7 @@ theorem exists_contentVec_ne {s t : Σ lam : Nat.Partition (n + 1),
 /-- **The seminormal representations together are onto**, over any commutative ring in which every
 `1 - q^m`, `m ≠ 0`, is invertible. -/
 theorem seminormalMap_surjective : Function.Surjective (seminormalMap q qi hqi hq2 n) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hsingle : ∀ t, mulFun n (Pi.single t (1 : K)) ∈ (seminormalMap q qi hqi hq2 n).range :=
     fun t => single_mem_of_separating ((seminormalMap q qi hqi hq2 n).range.comap (mulFun n)) t
       fun s hs => by

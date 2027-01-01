@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-fibre-functors-from-forms",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fibre-functors-from-forms",
+  "kind": "proof",
+  "title": "Proof of the fibre functors of every rank",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fibre-functors-from-forms",
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.FormFibre.fibre_functors_from_forms_every_item",
+  "text": "fibre-functors-from-forms-proof.md",
+  "provenance": "authored"
+}

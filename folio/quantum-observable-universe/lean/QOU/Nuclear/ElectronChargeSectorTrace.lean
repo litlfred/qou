@@ -1,4 +1,3 @@
-import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Algebra.BigOperators.Fin
@@ -17,7 +16,8 @@ generators with eigenvalue `q`, so every positive word of length `ℓ` acts on t
 and the electron word `σ₀σ₁σ₀` has sector trace `q³` (`electron_sector_trace`).
 
 This discharges the electron-trace input of `QOU.Nuclear.ChargeSectorWeights.electron_weight_A`
-and its siblings, which take `tr = q³` as stated. Generic commutative ring (§7c).
+and its siblings, which take `tr = q³` as stated. Generic commutative ring (§7c, Stage `T2`, zero
+`Module`/`LinearMap` wrappers).
 -/
 
 namespace QOU.Nuclear.ElectronChargeSectorTrace
@@ -36,25 +36,33 @@ def rMat (q : Rˣ) (a b a' b' : Fin 2) : R :=
   else if a = 0 ∧ b = 1 ∧ a' = 0 ∧ b' = 1 then (q : R) - ↑q⁻¹
   else 0
 
-/-- `g₀ = Ř ⊗ 1` as a module endomorphism on three strands. -/
-def gen0 (q : Rˣ) : Module.End R (I3 → R) where
-  toFun v x := ∑ y : I3, (rMat q x.1 x.2.1 y.1 y.2.1 * if x.2.2 = y.2.2 then 1 else 0) * v y
-  map_add' u v := by
-    ext x
-    simp [mul_add, Finset.sum_add_distrib]
-  map_smul' c v := by
-    ext x
-    simp [Finset.mul_sum, mul_left_comm]
+/-- `g₀ = Ř ⊗ 1` as an `R`-linear action on three-strand state functions `I3 → R`. -/
+def gen0 (q : Rˣ) (v : I3 → R) (x : I3) : R :=
+  ∑ y : I3, (rMat q x.1 x.2.1 y.1 y.2.1 * if x.2.2 = y.2.2 then 1 else 0) * v y
 
-/-- `g₁ = 1 ⊗ Ř` as a module endomorphism on three strands. -/
-def gen1 (q : Rˣ) : Module.End R (I3 → R) where
-  toFun v x := ∑ y : I3, ((if x.1 = y.1 then 1 else 0) * rMat q x.2.1 x.2.2 y.2.1 y.2.2) * v y
-  map_add' u v := by
-    ext x
-    simp [mul_add, Finset.sum_add_distrib]
-  map_smul' c v := by
-    ext x
-    simp [Finset.mul_sum, mul_left_comm]
+/-- `g₁ = 1 ⊗ Ř` as an `R`-linear action on three-strand state functions `I3 → R`. -/
+def gen1 (q : Rˣ) (v : I3 → R) (x : I3) : R :=
+  ∑ y : I3, ((if x.1 = y.1 then 1 else 0) * rMat q x.2.1 x.2.2 y.2.1 y.2.2) * v y
+
+theorem gen0_add (q : Rˣ) (u v : I3 → R) :
+    gen0 q (fun x => u x + v x) = fun x => gen0 q u x + gen0 q v x := by
+  funext x
+  simp [gen0, mul_add, Finset.sum_add_distrib]
+
+theorem gen0_smul (q : Rˣ) (c : R) (v : I3 → R) :
+    gen0 q (c • v) = c • gen0 q v := by
+  funext x
+  simp [gen0, Finset.mul_sum, mul_left_comm]
+
+theorem gen1_add (q : Rˣ) (u v : I3 → R) :
+    gen1 q (fun x => u x + v x) = fun x => gen1 q u x + gen1 q v x := by
+  funext x
+  simp [gen1, mul_add, Finset.sum_add_distrib]
+
+theorem gen1_smul (q : Rˣ) (c : R) (v : I3 → R) :
+    gen1 q (c • v) = c • gen1 q v := by
+  funext x
+  simp [gen1, Finset.mul_sum, mul_left_comm]
 
 /-- The all-down basis vector, spanning the `K = q⁻³` sector. -/
 def allDown : I3 → R := fun x => if x = (1, 1, 1) then 1 else 0
@@ -63,24 +71,25 @@ theorem gen0_all_down (q : Rˣ) : gen0 q allDown = (q : R) • allDown := by
   funext x
   obtain ⟨a, b, c⟩ := x
   fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [gen0, rMat, allDown, Fintype.sum_prod_type, Fin.sum_univ_two]
+    simp [gen0, rMat, allDown]
 
 theorem gen1_all_down (q : Rˣ) : gen1 q allDown = (q : R) • allDown := by
   funext x
   obtain ⟨a, b, c⟩ := x
   fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp [gen1, rMat, allDown, Fintype.sum_prod_type, Fin.sum_univ_two]
+    simp [gen1, rMat, allDown]
 
 /-- The electron word `σ₀σ₁σ₀` acts on the all-down sector by `q³`. -/
 theorem electron_acts_by_q_cubed (q : Rˣ) :
-    (gen0 q * gen1 q * gen0 q) allDown = (q : R) ^ 3 • allDown := by
-  simp only [Module.End.mul_apply, gen0_all_down, map_smul, gen1_all_down, smul_smul]
+    gen0 q (gen1 q (gen0 q allDown)) = (q : R) ^ 3 • allDown := by
+  rw [gen0_all_down, gen1_smul, gen1_all_down, gen0_smul, gen0_smul, gen0_all_down,
+    smul_smul, smul_smul]
   ring_nf
 
 /-- Sector trace: the sector is one-dimensional, so its trace is the eigenvalue component at
 `e₁₁₁`, which is `q³`. -/
 theorem electron_sector_trace (q : Rˣ) :
-    (gen0 q * gen1 q * gen0 q) allDown (1, 1, 1) = (q : R) ^ 3 := by
+    gen0 q (gen1 q (gen0 q allDown)) (1, 1, 1) = (q : R) ^ 3 := by
   have h := congrFun (electron_acts_by_q_cubed q) (1, 1, 1)
   simpa [allDown] using h
 

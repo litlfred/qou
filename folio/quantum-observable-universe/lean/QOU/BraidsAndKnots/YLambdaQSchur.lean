@@ -3,6 +3,7 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import HeckeTemperleyLieb.QIntegerCanonical
 
+
 /-!
 # QOU.BraidsAndKnots.YLambdaQSchur
 
@@ -306,7 +307,6 @@ theorem qInt_two_eq_q_plus_q_inv {R : Type*} [CommRing R] (q : R) (_hq : IsUnit 
   have en := Ring.mul_inverse_cancel _ _h_neq
   simp only [qIntBal, QOU.QInteger.qIntBalZ, ringZpow]
   norm_num
-  rw [show Int.toNat 2 = 2 from rfl]
   linear_combination (q + Ring.inverse q) * en
 
 /-- **Corollary: `[2]_q² = q² + 2 + q⁻²`** — the Kauffman–Jones
@@ -370,7 +370,6 @@ theorem qInt_three {R : Type*} [CommRing R] (q : R) (_hq : IsUnit q)
   have en := Ring.mul_inverse_cancel _ _h_neq
   simp only [qIntBal, QOU.QInteger.qIntBalZ, ringZpow]
   norm_num
-  rw [show Int.toNat 3 = 3 from rfl]
   linear_combination (q ^ 2 + q * Ring.inverse q + Ring.inverse q ^ 2) * en + e
 
 /-! ## q-Factorial small-n closed forms -/

@@ -71,9 +71,9 @@ theorem exists_lift_stable {m : ℕ} (hm : m ≤ n) {L : Submodule K M}
       have := congrArg (· • (v : M)) (H.quad i (by omega))
       simpa only [mul_smul, add_smul, smul_assoc, one_smul] using this
     · have := congrArg (· • (v : M)) (H.braid i (by omega))
-      simpa only [mul_smul] using this
+      simp only [mul_smul] at this; exact this
     · have := congrArg (· • (v : M)) (H.far j i (by omega) (by omega))
-      simpa only [mul_smul] using this.symm
+      simp only [mul_smul] at this; exact this.symm
   refine ⟨liftFamily q m s hs, fun j hj v => ?_⟩
   rw [gen_of_lt K q hj, liftFamily_σ]
   rfl

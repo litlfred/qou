@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-toffoli-q-and",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:toffoli-q-and",
+  "kind": "remark",
+  "title": "The flip amplitude with two proton controls, read against the Toffoli gate",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+    "papers/meqou-standard-model/blocks/prop-flip-amplitude-and-part",
+    "papers/meqou-standard-model/blocks/prop-toffoli-circuits-reversible-functions",
+    "papers/meqou-geometry-and-mass/blocks/prop-flw-jones-wenzl-density"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-toffoli-transfer-matrix",
+  "tags": [
+    "toffoli",
+    "planck-time",
+    "CCNOT",
+    "braiding"
+  ],
+  "text": "toffoli-q-and.md",
+  "provenance": "authored"
+}

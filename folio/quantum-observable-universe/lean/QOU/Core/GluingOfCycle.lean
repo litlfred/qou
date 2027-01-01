@@ -76,7 +76,6 @@ theorem exists_gluing_of_cycle {R : Type} [CommRing R] [CharZero R] {Γ S : Type
     rw [Fin.insertNth_apply_succAbove]
     have e1 := congrFun (h3 (i, k)) ((π (i, k))⁻¹ j)
     change t (σ (i, k)) ((π (i, k))⁻¹ j) = g (i, k) • t (i, k) (π (i, k) ((π (i, k))⁻¹ j)) at e1
-    rw [Perm.apply_inv_self] at e1
-    exact e1
+    exact e1.trans (congrArg (g (i, k) • t (i, k) ·) ((π (i, k)).apply_symm_apply j))
 
 end QOU.Core.IdealGluingCombinatorics

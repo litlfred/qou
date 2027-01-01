@@ -1,7 +1,12 @@
 #!/usr/bin/env bash
 # pretooluse-bash-dispatch.sh — the ONE PreToolUse hook on the Bash tool.
 #
-# It runs the eight warn-only checks that used to be wired as eight separate
+# Governed by KG process `Process_PrecommitContentLint`
+# (`processes/tools/precommit-content-lint.bpmn`, skill
+# `skills/local/precommit-content-lint.md`; owner directive 2026-12-30 12:28Z).
+# bpmn-node: Process_PrecommitContentLint
+#
+# It runs the content-type warn-only checks that used to be wired as separate
 # hooks, but only the ones whose trigger the command actually matches, and it
 # hands Claude Code a single answer.
 #
@@ -71,7 +76,8 @@ printf '%s' "$cmd" | grep -qE '(^|[;&|(])[[:space:]]*git[[:space:]]+(-[^[:space:
 
 checks=()
 if [ "$is_commit" = 1 ]; then
-  checks+=(precommit-precision-warn.sh
+  checks+=(precommit-ts-escape-warn.sh
+           precommit-precision-warn.sh
            precommit-voice-ratchet-warn.sh
            precommit-ledger-shrink-warn.sh
            precommit-bootstrap-order-warn.sh

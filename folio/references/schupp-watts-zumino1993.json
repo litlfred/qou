@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "schupp-watts-zumino1993",
+  "type": "article-journal",
+  "title": "Bicovariant quantum algebras and quantum Lie algebras",
+  "author": [
+    {
+      "family": "Schupp",
+      "given": "Peter"
+    },
+    {
+      "family": "Watts",
+      "given": "Paul"
+    },
+    {
+      "family": "Zumino",
+      "given": "Bruno"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "volume": "157",
+  "page": "305-330",
+  "DOI": "10.1007/BF02099762",
+  "URL": "https://arxiv.org/abs/hep-th/9210150",
+  "note": "arXiv:hep-th/9210150."
+}

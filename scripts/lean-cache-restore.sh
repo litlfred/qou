@@ -122,10 +122,16 @@ apply_addons() {
   return 0
 }
 
+mathlib_oleans() {
+  find "$REPO_ROOT/.lake/packages/mathlib" \
+       "$REPO_ROOT/folio/quantum-observable-universe/lean/.lake/packages/mathlib" \
+    -name '*.olean' 2>/dev/null | wc -l | tr -d ' '
+}
+
 # Already restored?  BOTH halves: mathlib (~3480 when complete) AND the paper
 # library.  A mathlib-only restore is repaired from a legacy tree if one exists,
 # otherwise re-extracted.
-existing=$(find "$REPO_ROOT/.lake/packages/mathlib" -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
+existing=$(mathlib_oleans)
 if [ "${existing:-0}" -ge 2000 ]; then
   [ "$(qou_oleans)" -eq 0 ] && relocate_legacy_paper_trees
   q=$(qou_oleans)
@@ -169,13 +175,22 @@ if [ ! -s "$tgz" ]; then
   echo "lean-cache-restore: no 'lake-oleans.tgz.part*' blobs on $branch." >&2
   exit 1
 fi
-# The seeded tarball stores PAPER paths as `content/<paper>/lean/...` (measured
-# 2026-10-10: 13670 `content/` members, 0 `folio/`), because it was seeded before
-# the `content/` -> `folio/` tree rename (#7485).  A plain extract therefore puts
-# every paper olean in a directory nothing reads -- LEAN_PATH is built from
-# `folio/*/lean/...`.  Transform on the way out; a no-op once the branch is
-# re-seeded from a `folio/` tree.
-if tar --version 2>/dev/null | grep -q 'GNU tar'; then
+# Two tarball layouts exist in the wild:
+#  1. Per-package lake-root layout from `lake-cache.sh seed --lake-root
+#     folio/quantum-observable-universe/lean` (cat/folio-assistant-sci/lake-cache/qou-v4-35-0):
+#     members begin with `.lake/build/lib/lean/QOU/...` and `.lake/packages/...`
+#     with no `folio/` or `content/` prefix, so extract into the QOU lake root.
+#  2. Legacy workspace-root layout (v4.24.0): members store paper paths under
+#     `content/<paper>/lean/...` (or `folio/<paper>/lean/...`) and mathlib at
+#     root `.lake/packages/mathlib`; extract into `$REPO_ROOT` transforming
+#     `content/` -> `folio/`.
+if tar tzf "$tgz" 2>/dev/null | grep -qE '^(\./)?\.lake/build/lib/lean/QOU/'; then
+  echo "lean-cache-restore: detected per-package lake-root archive — extracting into folio/quantum-observable-universe/lean."
+  tar xzf "$tgz" -C "$REPO_ROOT/folio/quantum-observable-universe/lean" || {
+    echo "lean-cache-restore: tar extraction failed (exit $?)." >&2
+    exit 1
+  }
+elif tar --version 2>/dev/null | grep -q 'GNU tar'; then
   tar xzf "$tgz" -C "$REPO_ROOT" --transform 's,^content/,folio/,' || {
     echo "lean-cache-restore: tar extraction failed (exit $?)." >&2
     exit 1
@@ -197,7 +212,7 @@ lean_mathlib_url_fix
 "$(dirname "$0")/lake-restore-package-git.sh" \
   || echo "lean-cache-restore: package git checkout incomplete; do not run lake on this tree (qou-r13s)." >&2
 
-count=$(find "$REPO_ROOT/.lake/packages/mathlib" -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
+count=$(mathlib_oleans)
 q=$(qou_oleans)
 echo "lean-cache-restore: restored — $count mathlib + $q QOU oleans present."
 # Fail loudly on an empty paper half: exit 0 with no QOU oleans is the silent
@@ -207,4 +222,7 @@ if [ "$q" -eq 0 ]; then
   exit 1
 fi
 apply_addons
+# MathlibContrib lives in litlfred/mathlib4; lean-direct needs its oleans too.
+"$(dirname "$0")/lean-mathlib-contrib-direct.sh" \
+  || echo "lean-cache-restore: MathlibContrib not built; files that import it will not compile." >&2
 echo "lean-cache-restore: verify a file with  scripts/lean-verify.sh <file.lean>"

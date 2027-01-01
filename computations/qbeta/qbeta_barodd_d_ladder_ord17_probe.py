@@ -277,7 +277,14 @@ def main() -> int:
     wb.add_assertion("two_variable_form_holds_all_valid_orders", bool(holds), True)
     wb.add_assertion("d5_reproduces_ai81_witness", bool(d5_ok), True)
     wb.add_assertion("partial_sums_converged_1pct", bool(converged), True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "Evaluates bar-odd D-ladder partial sums across both canonical proton (Q_MP) and muon (q_muon_at) anchors.",
+        "q0Values": {
+            "proton": Q_50_DIGIT_STR,
+            "muon": mp.nstr(q_num["muon"], 50) if "muon" in q_num else "",
+        },
+    })
     print(f"  Witness: {out}")
     return 0 if (holds and d5_ok) else 1
 

@@ -51,7 +51,7 @@ theorem orbitDefect_le_card_sub_one [Nonempty α] (σ : Perm α) :
 theorem orbitDefect_swap_mul_le (σ : Perm α) (a b : α) :
     orbitDefect (swap a b * σ) ≤ orbitDefect σ + 1 := by
   by_cases hab : a = b
-  · subst hab; simp
+  · subst hab; rw [swap_self, ← Equiv.Perm.one_def, one_mul]; omega
   · by_cases hc : σ.SameCycle a b
     · have := orbitDefect_swap_mul_of_sameCycle hab hc; omega
     · have := orbitDefect_swap_mul_of_not_sameCycle hab hc; omega

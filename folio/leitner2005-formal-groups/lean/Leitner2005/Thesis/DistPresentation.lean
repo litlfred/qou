@@ -131,7 +131,10 @@ theorem reducesToZero_of_mem_ideal_of_li (hlc : ∀ r ∈ sys.rules, IsUnit (r.l
     rw [Finset.sum_map]
     have hatt : ∑ x ∈ T.attach, n.coeff (emb x).1 • NFBasis.nfVec (emb x) =
         ∑ m ∈ T, n.coeff m • toQuot sys (FreeAlg.mk (AlgElement.single m (1 : k))) := by
-      simpa [emb, NFBasis.nfVec] using
+      first
+      | exact (Finset.sum_attach T (fun m =>
+          n.coeff m • toQuot sys (FreeAlg.mk (AlgElement.single m (1 : k)))))
+      | simpa [emb, NFBasis.nfVec] using
         (Finset.sum_attach T (fun m =>
           n.coeff m • toQuot sys (FreeAlg.mk (AlgElement.single m (1 : k)))))
     have hmap : ∑ m ∈ T, n.coeff m • toQuot sys (FreeAlg.mk (AlgElement.single m (1 : k))) =
@@ -240,11 +243,11 @@ structure DistPresentationData (X : Type*) [DecidableEq X] (R : Type*) [CommRing
   rank_inj : Function.Injective rank
   /-- Filtration-lower tail `F(η)` of `η^p`. -/
   Fpow : X → MA X R
-  Fpow_wt : ∀ η, ∀ w ∈ (Fpow η).support,
+  Fpow_wt : ∀ η, ∀ w ∈ (Fpow η).coeff.support,
     wsum wt (FreeMonoid.toList w) < p * wt η
   /-- Filtration-lower tail `π̃(η, ζ)` of `η ζ − ζ η` for `rank ζ < rank η`. -/
   πtilde : X → X → MA X R
-  πtilde_wt : ∀ η ζ, rank ζ < rank η → ∀ w ∈ (πtilde η ζ).support,
+  πtilde_wt : ∀ η ζ, rank ζ < rank η → ∀ w ∈ (πtilde η ζ).coeff.support,
     wsum wt (FreeMonoid.toList w) < wt η + wt ζ
 
 namespace DistPresentationData
@@ -270,28 +273,30 @@ noncomputable def gRel (η ζ : X) : MA X R :=
   (ofW [η, ζ] : MA X R) - ((ofW [ζ, η] : MA X R) + P.πtilde η ζ)
 
 theorem fpow_apply_self (η : X) :
-    (P.Fpow η) (FreeMonoid.ofList (List.replicate P.p η)) = 0 := by
+    (P.Fpow η).coeff (FreeMonoid.ofList (List.replicate P.p η)) = 0 := by
   by_contra hne
   have hw := P.Fpow_wt η _ (Finsupp.mem_support_iff.mpr hne)
   rw [FreeMonoid.toList_ofList, P.wsum_replicate] at hw
   exact Nat.lt_irrefl _ hw
 
 theorem fRel_apply_self (η : X) :
-    (P.fRel η) (FreeMonoid.ofList (List.replicate P.p η)) = 1 := by
-  rw [fRel, Finsupp.sub_apply, ofW_apply, if_pos rfl, P.fpow_apply_self η, sub_zero]
+    (P.fRel η).coeff (FreeMonoid.ofList (List.replicate P.p η)) = 1 := by
+  rw [fRel, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, ofW_apply, if_pos rfl, P.fpow_apply_self η, sub_zero]
 
 theorem gRel_tail_apply_self {η ζ : X} (h : P.rank ζ < P.rank η) :
-    ((ofW [ζ, η] : MA X R) + P.πtilde η ζ) (FreeMonoid.ofList [η, ζ]) = 0 := by
-  rw [Finsupp.add_apply]
-  have hswap : (ofW [ζ, η] : MA X R) (FreeMonoid.ofList [η, ζ]) = 0 := by
+    ((ofW [ζ, η] : MA X R) + P.πtilde η ζ).coeff (FreeMonoid.ofList [η, ζ]) = 0 := by
+  rw [MonoidAlgebra.coeff_add, Finsupp.add_apply]
+  have hswap : (ofW [ζ, η] : MA X R).coeff (FreeMonoid.ofList [η, ζ]) = 0 := by
     rw [ofW_apply, if_neg]
     intro heq
     have hlist : [η, ζ] = [ζ, η] := by
-      have := (congrArg FreeMonoid.toList heq).symm
-      simpa using this
+      first
+      | exact heq.symm
+      | exact (congrArg FreeMonoid.toList heq).symm
+      | simpa using (congrArg FreeMonoid.toList heq).symm
     have hηζ : η = ζ := (List.cons.inj hlist).1
     exact absurd (hηζ ▸ h) (lt_irrefl _)
-  have hπ : (P.πtilde η ζ) (FreeMonoid.ofList [η, ζ]) = 0 := by
+  have hπ : (P.πtilde η ζ).coeff (FreeMonoid.ofList [η, ζ]) = 0 := by
     by_contra hne
     have hw := P.πtilde_wt η ζ h _ (Finsupp.mem_support_iff.mpr hne)
     rw [FreeMonoid.toList_ofList] at hw
@@ -300,8 +305,8 @@ theorem gRel_tail_apply_self {η ζ : X} (h : P.rank ζ < P.rank η) :
   rw [hswap, hπ, add_zero]
 
 theorem gRel_apply_self {η ζ : X} (h : P.rank ζ < P.rank η) :
-    (P.gRel η ζ) (FreeMonoid.ofList [η, ζ]) = 1 := by
-  rw [gRel, Finsupp.sub_apply, ofW_apply, if_pos rfl, P.gRel_tail_apply_self h, sub_zero]
+    (P.gRel η ζ).coeff (FreeMonoid.ofList [η, ζ]) = 1 := by
+  rw [gRel, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, ofW_apply, if_pos rfl, P.gRel_tail_apply_self h, sub_zero]
 
 section Rules
 
@@ -334,7 +339,7 @@ theorem fRule_lm (η : X) : (P.fRule η).lm P.ord = List.replicate P.p η := by
     obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hm
     rw [Finsupp.mem_support_iff, ← FreeMonoid.ofList_toList w] at hw
     set m := FreeMonoid.toList w
-    rw [fRel, Finsupp.sub_apply, ofW_apply, if_neg (Ne.symm hne), zero_sub, neg_ne_zero] at hw
+    rw [fRel, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, ofW_apply, if_neg (Ne.symm hne), zero_sub, neg_ne_zero] at hw
     have hwt := P.Fpow_wt η (FreeMonoid.ofList m) (Finsupp.mem_support_iff.mpr hw)
     rw [FreeMonoid.toList_ofList, ← P.wsum_replicate η P.p] at hwt
     exact weightedOrderWF_lt_of_wsum_lt P.wt P.rank P.rank_inj _ _ hwt
@@ -357,7 +362,8 @@ theorem gRule_lm (η ζ : X) (h : P.rank ζ < P.rank η) :
     obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp hm
     rw [Finsupp.mem_support_iff, ← FreeMonoid.ofList_toList w] at hw
     set m := FreeMonoid.toList w
-    rw [gRel, Finsupp.sub_apply, ofW_apply, if_neg (Ne.symm hne), zero_sub, neg_ne_zero] at hw
+    rw [gRel, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, ofW_apply, if_neg (Ne.symm hne), zero_sub, neg_ne_zero] at hw
+    rw [MonoidAlgebra.coeff_add] at hw
     have hsupp := Finsupp.support_add (Finsupp.mem_support_iff.mpr hw)
     rcases Finset.mem_union.mp hsupp with hswap | hπ
     · have hm_eq : m = [ζ, η] := by
@@ -367,8 +373,10 @@ theorem gRule_lm (η ζ : X) (h : P.rank ζ < P.rank η) :
         · exact hswap rfl
         · intro heq
           apply hne'
-          have := congrArg FreeMonoid.toList heq
-          simpa [m] using this.symm
+          first
+          | exact heq.symm
+          | simpa [m] using (congrArg FreeMonoid.toList heq).symm
+          | (have := congrArg FreeMonoid.toList heq; simpa [m, FreeMonoid.toList_ofList] using this.symm)
       rw [hm_eq]
       exact weightedOrderWF_swap_lt P.wt P.rank P.rank_inj h
     · have hwt := P.πtilde_wt η ζ h (FreeMonoid.ofList m) hπ
@@ -497,7 +505,7 @@ theorem mkAlgHom_eq_zero_iff_mem_ctxSpan (z : MA X R) :
 /-- The evaluation algebra map `TX →ₐ[R] D` determined by `gen : X → D`. -/
 noncomputable def evalMA (R : Type*) [CommRing R] {D : Type*} [Ring D] [Algebra R D]
     (gen : X → D) : MA X R →ₐ[R] D :=
-  MonoidAlgebra.lift R (FreeMonoid X) D (FreeMonoid.lift gen)
+  MonoidAlgebra.lift R D (FreeMonoid X) (FreeMonoid.lift gen)
 
 /-- When `gen` satisfies `f_η = 0` and `g_{η,ζ} = 0` in `D`, `evalMA` descends to `TX / I →ₐ[R] D`. -/
 noncomputable def evalQuot {D : Type*} [Ring D] [Algebra R D] (gen : X → D)
@@ -589,6 +597,7 @@ theorem prop_2_4_gs_and_bijective [DecidableEq R]
         LinearMap.quotKerEquivOfSurjective_apply_mk, AlgHom.toLinearMap_apply,
         P.evalQuot_mk gen hpow hcomm, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
         Submodule.liftQ_apply]
+      try (erw [LinearMap.quotKerEquivOfSurjective_apply_mk, AlgHom.toLinearMap_apply, P.evalQuot_mk gen hpow hcomm])
     -- `φ` sends basis `B_quot` to basis `B`, so `φ` is bijective (`B_quot.equiv B`).
     have hφ_eq : φ = (B_quot.equiv B (Equiv.refl _)).toLinearMap := by
       refine B_quot.ext fun m => ?_
@@ -683,6 +692,7 @@ noncomputable instance : Ring (DistConvAlg G) :=
     zero_mul := conv_zero_left G
     mul_zero := conv_zero_right G }
 
+set_option backward.isDefEq.respectTransparency false in
 noncomputable instance : Algebra R (DistConvAlg G) :=
   Algebra.ofModule (fun r μ ν => conv_smul_left G r μ ν) (fun r μ ν => conv_smul_right G r μ ν)
 
@@ -733,8 +743,9 @@ noncomputable def idempotentTwoData (R : Type*) [CommRing R] :
       · exact hw rfl
       · intro heq
         apply hne
-        have := (congrArg FreeMonoid.toList heq).symm
-        simpa using this
+        first
+        | exact heq.symm
+        | simpa using (congrArg FreeMonoid.toList heq).symm
     rw [hw_eq]
     decide
   πtilde _ _ := 0

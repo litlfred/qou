@@ -10,7 +10,7 @@
     "sections": 22,
     "arxiv": "2312.00624v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "On the structure of wave functions in complex Chern–Simons theory",
   "author": [
     {
@@ -23,5 +23,16 @@
     }
   ],
   "URL": "https://arxiv.org/abs/2312.00624",
-  "note": "PDF library/arxiv-2312.00624v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-2312.00624v1/ — arXiv:2312.00624 (2023); published in SIGMA 22 (2026), 002, 45 pp., DOI 10.3842/SIGMA.2026.002 (key retains preprint year 2023).",
+  "container-title": "Symmetry, Integrability and Geometry: Methods and Applications",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "volume": "22",
+  "page": "002",
+  "DOI": "10.3842/SIGMA.2026.002"
 }

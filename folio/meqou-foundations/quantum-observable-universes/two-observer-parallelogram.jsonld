@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-two-observer-parallelogram",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:two-observer-parallelogram",
+  "kind": "remark",
+  "title": "Two-observer parallelogram",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/rem-observation-photon-probe",
+    "papers/meqou-foundations/blocks/def-fermion-boson-decomposition"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "tags": [
+    "observation",
+    "uncertainty"
+  ],
+  "text": "two-observer-parallelogram.md",
+  "provenance": "authored"
+}

@@ -6,6 +6,9 @@ import BraidKnotOctonion.WtraceRadicalTwoRow
 import HeckeTemperleyLieb.OcneanuWeightTwoRowNonzero
 import BraidKnotOctonion.HeckeProductSurjective
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The radical of `wtrace` is EXACTLY the three-row part
 
@@ -124,7 +127,11 @@ theorem notMem_rad_of_twoRow_block_ne_zero {q : ℝ} (hq0 : q ≠ 0)
       -- the two cardinality proofs differ; `Prop` proof irrelevance closes it
       rfl
     refine mul_ne_zero
-      (ocneanuWeight_conventionD_ne_zero_of_two_rows q hq0 hq21 hgen _ hrow) ?_
+      (by
+        have hne := ocneanuWeight_conventionD_ne_zero_of_two_rows q hq0.isUnit hq21.isUnit
+          (fun k hk => (sub_ne_zero.mpr (hgen k hk).symm).isUnit) _ hrow
+        simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hne
+        exact hne) ?_
     rw [htr]; exact hN
   · -- every other block is zeroed by the tuple
     intro lam _ hlam

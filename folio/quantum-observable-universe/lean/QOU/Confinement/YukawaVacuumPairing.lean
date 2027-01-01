@@ -240,24 +240,47 @@ theorem idem_commute_trace_one (a b : R) (hab : a ≠ b) (e : Matrix (Fin 2) (Fi
 
 end DomainLevel
 
-/-! ## Field level: integer powers of `q` (Parts 2 and 4) -/
+/-! ## Unit-power level: integer powers of a unit `q` (Parts 2 and 4) -/
 
-section FieldLevel
+section UnitPowerLevel
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+/-- Integer power of `q` over an arbitrary commutative ring using `Ring.inverse`. -/
+noncomputable def ringZpow (q : R) (n : ℤ) : R :=
+  if 0 ≤ n then q ^ n.toNat else Ring.inverse q ^ (-n).toNat
+
+theorem ringZpow_zero (q : R) : ringZpow q 0 = 1 := by
+  simp [ringZpow]
+
+theorem ringZpow_add {q : R} (hq : IsUnit q) (m n : ℤ) :
+    ringZpow q (m + n) = ringZpow q m * ringZpow q n := by
+  obtain ⟨u, rfl⟩ := hq
+  have hval : ∀ k : ℤ, ringZpow (u : R) k = ((u ^ k : Rˣ) : R) := by
+    intro k
+    unfold ringZpow
+    split_ifs with hk
+    · lift k to ℕ using hk
+      simp
+    · have hk' : 0 ≤ -k := by omega
+      set m := (-k).toNat
+      have hkm : k = -(m : ℤ) := by omega
+      rw [hkm, zpow_neg, zpow_natCast, Ring.inverse_unit]
+      simp
+  rw [hval (m + n), hval m, hval n, zpow_add, Units.val_mul]
 
 /-- **`tr e_H = 1` iff the vev slot has weight exponent 0**, for `q` not a root of unity. -/
-theorem qtrace_weight_eq_one_iff (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0) (n : ℤ) :
-    q ^ n = 1 ↔ n = 0 := by
+theorem qtrace_weight_eq_one_iff (q : R) (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0) (n : ℤ) :
+    ringZpow q n = 1 ↔ n = 0 := by
   constructor
   · exact hq n
-  · intro h; rw [h, zpow_zero]
+  · intro h; rw [h, ringZpow_zero]
 
 /-- **No vacuum point on the bare `q^{2T³}` doublet.** With weights `q, q⁻¹`, neither weight
 projector has pivotal trace 1. -/
-theorem no_vev_on_bare_T3 (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0) :
-    trace (Kg (q ^ (1 : ℤ)) (q ^ (-1 : ℤ)) * Pu) ≠ 1 ∧
-      trace (Kg (q ^ (1 : ℤ)) (q ^ (-1 : ℤ)) * Pd) ≠ 1 := by
+theorem no_vev_on_bare_T3 (q : R) (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0) :
+    trace (Kg (ringZpow q 1) (ringZpow q (-1)) * Pu) ≠ 1 ∧
+      trace (Kg (ringZpow q 1) (ringZpow q (-1)) * Pd) ≠ 1 := by
   rw [qtrace_Pu, qtrace_Pd]
   exact ⟨fun h => by have := hq 1 h; norm_num at this,
     fun h => by have := hq (-1) h; norm_num at this⟩
@@ -265,9 +288,9 @@ theorem no_vev_on_bare_T3 (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0) :
 /-- **Link to Part 4: `tr e_H = 1` for the charge grading `q^{cH}` puts the vev in a charge-0
 slot.** If the Higgs doublet is graded by `diag(q^{cH 0}, q^{cH 1})` and the vev projector on slot
 `v` has pivotal trace 1, then `cH v = 0`. -/
-theorem vev_charge_zero_of_trace_one (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem vev_charge_zero_of_trace_one (q : R) (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0)
     (cH : Fin 2 → ℤ) (v : Fin 2)
-    (ht : trace (Kg (q ^ (cH 0)) (q ^ (cH 1)) * Pslot v) = 1) : cH v = 0 := by
+    (ht : trace (Kg (ringZpow q (cH 0)) (ringZpow q (cH 1)) * Pslot v) = 1) : cH v = 0 := by
   by_cases hv : v = 0
   · subst hv
     rw [Pslot, if_pos rfl, qtrace_Pu] at ht; exact hq _ ht
@@ -275,34 +298,49 @@ theorem vev_charge_zero_of_trace_one (q : R) (hq : ∀ n : ℤ, q ^ n = 1 → n 
     subst hv1
     rw [Pslot, if_neg hv, qtrace_Pd] at ht; exact hq _ ht
 
-/-- On an ordered field, `1 < q` means `q` is not a root of unity (for integer powers). -/
+/-- On a strictly ordered commutative ring, `1 < q` with `IsUnit q` means `q` is not a root of
+unity (for integer powers). -/
 theorem not_root_of_unity_of_one_lt [LinearOrder R] [IsStrictOrderedRing R]
-    (q : R) (hq : 1 < q) : ∀ n : ℤ, q ^ n = 1 → n = 0 := by
+    (q : R) (hq : 1 < q) (hqu : IsUnit q) : ∀ n : ℤ, ringZpow q n = 1 → n = 0 := by
   intro n h
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have := zpow_right_injective₀ hq0 (ne_of_gt hq)
-  apply this
-  simpa using h
+  have hmul : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hqu
+  have hqi_pos : 0 < Ring.inverse q :=
+    pos_of_mul_pos_right (by rw [hmul]; exact zero_lt_one) hq0.le
+  have hqi_lt1 : Ring.inverse q < 1 := by
+    have : 1 * Ring.inverse q < q * Ring.inverse q := mul_lt_mul_of_pos_right hq hqi_pos
+    rwa [one_mul, hmul] at this
+  unfold ringZpow at h
+  split_ifs at h with hn
+  · by_cases hn0 : n.toNat = 0
+    · omega
+    · have : 1 < q ^ n.toNat := one_lt_pow₀ hq hn0
+      exact absurd h this.ne'
+  · have hpos : (-n).toNat ≠ 0 := by omega
+    have : Ring.inverse q ^ (-n).toNat < 1 := pow_lt_one₀ hqi_pos.le hqi_lt1 hpos
+    exact absurd h this.ne
 
 /-- `B` is invariant under the grading `q^{c}` with integer charges `cH` (Higgs slots) and `cM`
 (matter slots): `B(g x, g y) = B(x, y)` on weight vectors. -/
 def Invariant (q : R) (cH cM : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) : Prop :=
-  ∀ i j, q ^ (cH i) * q ^ (cM j) * B i j = B i j
+  ∀ i j, ringZpow q (cH i) * ringZpow q (cM j) * B i j = B i j
 
 /-- **Selection rule:** an invariant pairing is nonzero only where the charges cancel. -/
-theorem charge_cancel (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem charge_cancel [IsDomain R] (q : R) (hq0 : IsUnit q)
+    (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0)
     (cH cM : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) (hB : Invariant q cH cM B)
     (i j : Fin 2) (hne : B i j ≠ 0) : cH i + cM j = 0 := by
   apply hq
   have h := hB i j
-  rw [← zpow_add₀ hq0] at h
-  have : (q ^ (cH i + cM j) - 1) * B i j = 0 := by linear_combination h
+  rw [← ringZpow_add hq0] at h
+  have : (ringZpow q (cH i + cM j) - 1) * B i j = 0 := by linear_combination h
   rcases mul_eq_zero.mp this with h' | h'
   · exact sub_eq_zero.mp h'
   · exact absurd h' hne
 
 /-- **The neutral vev pairs only with neutral strand slots.** -/
-theorem pairing_selection (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem pairing_selection [IsDomain R] (q : R) (hq0 : IsUnit q)
+    (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0)
     (cH cM : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) (hB : Invariant q cH cM B)
     (v : Fin 2) (hv : cH v = 0) (j : Fin 2) (hj : cM j ≠ 0) : B v j = 0 := by
   by_contra hne
@@ -311,7 +349,8 @@ theorem pairing_selection (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 �
   exact hj this
 
 /-- **The vacuum pairing with a quark strand vanishes identically.** -/
-theorem pairing_quark_zero (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem pairing_quark_zero [IsDomain R] (q : R) (hq0 : IsUnit q)
+    (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0)
     (cH : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) (hB : Invariant q cH cQuark B)
     (v : Fin 2) (hv : cH v = 0) : ∀ j, B v j = 0 := by
   intro j
@@ -319,14 +358,16 @@ theorem pairing_quark_zero (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 
   fin_cases j <;> decide
 
 /-- **On a lepton strand the vacuum pairing vanishes on `e⁻`.** -/
-theorem pairing_lepton (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem pairing_lepton [IsDomain R] (q : R) (hq0 : IsUnit q)
+    (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0)
     (cH : Fin 2 → ℤ) (B : Matrix (Fin 2) (Fin 2) R) (hB : Invariant q cH cLepton B)
     (v : Fin 2) (hv : cH v = 0) : B v 1 = 0 :=
   pairing_selection q hq0 hq cH cLepton B hB v hv 1 (by decide)
 
 /-- **Split of the charge-conserving vacuum pairing: `B_ℓ(vev, ν)²`.** Three couplings are
 forced to 0; the `ν` coupling is free. -/
-theorem split_neutral (q : R) (hq0 : q ≠ 0) (hq : ∀ n : ℤ, q ^ n = 1 → n = 0)
+theorem split_neutral [IsDomain R] (q : R) (hq0 : IsUnit q)
+    (hq : ∀ n : ℤ, ringZpow q n = 1 → n = 0)
     (cH : Fin 2 → ℤ) (Bq Bl : Matrix (Fin 2) (Fin 2) R)
     (hBq : Invariant q cH cQuark Bq) (hBl : Invariant q cH cLepton Bl)
     (v : Fin 2) (hv : cH v = 0) :
@@ -344,9 +385,9 @@ theorem nu_coupling_free (q y : R) (cH : Fin 2 → ℤ) (v : Fin 2) (hv : cH v =
   intro i j
   by_cases h : i = v ∧ j = 0
   · obtain ⟨rfl, rfl⟩ := h
-    simp [hv, cLepton]
+    simp [hv, cLepton, ringZpow_zero]
   · simp [h]
 
-end FieldLevel
+end UnitPowerLevel
 
 end QOU.QuarkState.YukawaVacuumPairing

@@ -20,6 +20,8 @@ attribute [local instance] mobiusAction
 
 variable {Γ : Subgroup SL2C} {S : TurnSection Γ} {F : S.TubeFrame} {X : Type} [MulAction Γ X]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The cochain is an invariant cocycle** on distinct labelled points. -/
 theorem Labelling.cochain_props (Q : Labelling F X) {κ : (Fin 3 → ℝ) → ℂ} (hc : Continuous (relDensity κ)) {B : ℝ} (hB : ∀ y, ‖relDensity κ y‖ ≤ B)
     (hi : ∀ (γ : Γ) y, relDensity κ (smulH (Q.ψ γ) y) = relDensity κ y) :
@@ -60,7 +62,9 @@ theorem Labelling.cochain_props (Q : Labelling F X) {κ : (Fin 3 → ℝ) → �
       rw [← map_zsmul]; congr 1
       show _ = -(_ * wint κ (liftH ∘ Q.e ∘ u ∘ j.succAbove))
       rw [zsmul_eq_mul]; push_cast; ring
-    simp only [Labelling.cochain, smul_add, Finset.sum_add_distrib, h3, zero_add]
+    refine (Finset.sum_congr rfl fun (j : Fin 5) _ => smul_add ((-1 : ℤ) ^ (j : ℕ)) (cls (-wint κ (liftH ∘ Q.e ∘ u ∘ j.succAbove)))
+      (rogQuad (labelP Q.L.x) Q.L.c (u (j.succAbove 0)) (u (j.succAbove 1)) (u (j.succAbove 2)) (u (j.succAbove 3)))).trans ?_
+    rw [Finset.sum_add_distrib, h3, zero_add]
     refine Eq.trans ?_ h2
     rw [Fin.sum_univ_five]
     simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_smul, neg_smul, even_two, Even.neg_pow, one_pow,

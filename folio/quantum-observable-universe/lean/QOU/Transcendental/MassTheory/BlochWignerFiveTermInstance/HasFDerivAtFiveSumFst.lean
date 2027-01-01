@@ -31,6 +31,7 @@ theorem hasFDerivAt_fiveSum_fst : HasFDerivAt (fun w => fiveSum w y) (0 : ℂ �
     (hasFDerivAt_blochD h50 h51) (((hasDerivAt_id' x).const_sub 1).div_const (1 - y))
   have h := (((d1.sub (hasFDerivAt_const (blochD y) x)).add d3).sub d4).add d5
   convert h using 1
+  all_goals try (funext w; rfl)
   · ext v
     have g := gradX_zero hx0 hx1 hy0 hy1 hxy
     rw [← f4_eq hx0 hx1 hy0 hy1 hxy] at g

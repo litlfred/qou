@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/information-theory/aeon-boundary-inheritance-proof",
+    "path": "folio/meqou-standard-model/information-theory/aeon-boundary-inheritance-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9ccd516ad9d1",
+          "ts": "2e36889c9121",
+          "lean": "a36260d89dfe",
+          "lean_statement": "e1dbade52d7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "221b18f1994b74b6936d97c0565b6d188c09d94c",
+        "notes": "Part 1: Approach.isColimit_quotient, quotient_iso, inheritance. Part 2: aeon_ne, continuous_one. Part 3: inheritance_fails. Bundle aeon_boundary_inheritance; the narrative follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "9ccd516ad9d1",
+          "ts": "2e36889c9121",
+          "lean": "55855c4112e9",
+          "lean_statement": "46ec46adab69"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8da8c55ec5259d9827b9c6c643ce0a02162858f0",
+        "notes": "Part 1: Approach.isColimit_quotient, quotient_iso, inheritance. Part 2: aeon_ne, continuous_one. Part 3: inheritance_fails. Bundle aeon_boundary_inheritance; the narrative follows the same steps."
+      }
+    ]
+  }
+}

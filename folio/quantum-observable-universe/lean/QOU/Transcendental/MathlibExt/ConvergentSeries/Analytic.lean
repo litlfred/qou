@@ -26,9 +26,10 @@ theorem hasFPowerSeriesAt_ev {r : ℝ} (hr : 0 < r) (p : Conv r hr.le) : ∃ P :
     · refine p.2.congr fun n => ?_
       rw [FormalMultilinearSeries.ofScalars_norm]; rfl
     · rw [ENNReal.ofReal, Real.toNNReal_of_nonneg hr.le]
+      try exact le_rfl
   refine ⟨P, hP, ENNReal.ofReal r, hrad, ENNReal.ofReal_pos.2 hr, fun {y} hy => ?_⟩
   have hy' : ‖y‖ ≤ r := by
-    rw [EMetric.mem_ball, edist_zero_right, ← ofReal_norm, ENNReal.ofReal_lt_ofReal_iff hr] at hy
+    rw [Metric.mem_eball, edist_zero_right, ← ofReal_norm, ENNReal.ofReal_lt_ofReal_iff hr] at hy
     exact hy.le
   rw [zero_add]
   simp only [hP]

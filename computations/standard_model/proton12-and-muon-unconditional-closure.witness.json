@@ -1,0 +1,219 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T08:45:02.163465+00:00",
+  "commitSha": "4eba91143c7d48c731811bb3bf8a166682607eef",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy certification of Gauss-law, Koszul pole, apparent deficit & Route-II cross-response (8/8)"
+    },
+    {
+      "name": "proton_exact_12_calibration_roundtrip",
+      "computed": "0e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact round-trip m_p/m_e = 2 (Vol(4_1)/hbar_q^2) F_Bor(q_0) - 12 at proton pin q_0"
+    },
+    {
+      "name": "dedekind_eta_s_duality_collapse_exact",
+      "computed": "0e-135",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Exact S-duality equivalence sqrt(2 hbar_q/(pi sqrt(3))) eta(q_0^{-1}) = (2/3^{1/4}) sqrt(hbar_q/ln q_0) exp(-pi^2/(6 ln q_0))"
+    },
+    {
+      "name": "elasticity_amplification_and_eta_positivity",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Pure mathematical verification that E_p / E_mu > 1 and Dedekind-eta screening factor E_hbar > 0 (zero CODATA inputs)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "2.24162e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 29 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 613,
+  "computation": "proton12-and-muon-unconditional-closure",
+  "scriptFile": "proton12_and_muon_unconditional_closure_probe.py",
+  "scriptHash": "afd025eaad93",
+  "scriptCommitSha": "4eba91143c7d48c731811bb3bf8a166682607eef",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/proton12_and_muon_unconditional_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/proton12_and_muon_unconditional_closure_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
+    "pillar": "W5 Gap Closure — Proton Integer 12 Gauss-Law Discharge & Muon +211.21 ppb / MuonLeptonRelation Closure",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 8,
+    "defects": {
+      "gauss_law_idempotent_split": "0",
+      "koszul_two_letter_pole": "0",
+      "proton_subtractive_conserved_sum_equiv": "0",
+      "apparent_proton_offset_deficit_identity": "0",
+      "borromean_classical_2_FBor_eq_12": "0",
+      "muon_carrier_exact_elasticity": "0",
+      "borromean_classical_elasticity_neg3": "0",
+      "route_II_cross_response_identity": "0"
+    }
+  },
+  "closure_results": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "pillar1_proton12_gauss_law_closure": {
+      "exact_proton_integer": 12,
+      "Vol_4_1_85dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044273",
+      "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "F_Bor_q0_85dps": "4.469138735767522529389075130852511127991974097486470320951517180499280070923716380439",
+      "m_p_over_m_e_pred_85dps": "1836.152673426000000000000000000000000000000000000000000000000000000000000000000000000",
+      "proton_roundtrip_abs_diff": "0e-130",
+      "E_mu_85dps": "-18.18535891230049078220794071131476512743029273733580452959981060169871453394972527510",
+      "E_F_85dps": "-2.675293693735074180674569049360110649493720772950474654532141515908882381119658400031",
+      "E_p_85dps": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "E_p_over_E_mu_amplification": "1.1546093483861156014"
+    },
+    "pillar2_route_II_typeB_vs_route_III_eta_dichotomy": {
+      "bare_muon_at_proton_q0": {
+        "m_mu_over_m_e_bare_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "m_mu_bare_MeV_85dps": "105.6583978113418139261706788652251516295752535419977054482899417518861032579397928303",
+        "rel_residual_vs_CODATA2022_ppb": "211.205864459",
+        "pull_ratio_sigma": "9.493624759",
+        "pull_MeV_sigma": "9.700583397",
+        "c_star_at_q_mu_85dps": "11.99955223541989846348076812489695041929299019307778030901541818716658819669425313308",
+        "apparent_deficit_12_minus_c_star_me": "0.00044776458010153651923"
+      },
+      "route_II_typeB_boundary_pole_OBSTRUCTED": {
+        "trM4_P1_at_q0_85dps": "-0.0001841706283881201174412530412678717212013655136612724840090479469860826604370484618459",
+        "delta_k_typeB_8G_over_3_me": "0.00044985055749737664875",
+        "delta_k_typeB_over_apparent_deficit": "1.00465864762",
+        "induced_FormC_alpha_inv_shift_ppb": "79.4654216156",
+        "induced_FormC_alpha_inv_pull_sigma": "518.5534977",
+        "verdict": "OBSTRUCTED (+518..520 sigma destruction of Form-C 1/alpha; Selected Lambda_Bor = 8G)"
+      },
+      "route_III_dedekind_eta_koszul_screening_CLOSED": {
+        "eta_q0_inv_85dps": "1.104586278420520842342530623614693996517667251496097473390012528152015204380269416167e-6",
+        "E_hbar_eta_85dps": "2.107929839195621001157716082369830242919586548038715874782260063943686334137786314283e-7",
+        "E_hbar_dual_85dps": "2.107929839195621001157716082369830242919586548038715874782260063943686334137786314283e-7",
+        "s_duality_abs_diff": "0e-135",
+        "E_hbar_ppb": "210.792983920",
+        "m_mu_over_m_e_screened_85dps": "206.7682827853705820375194828278346429365798286203253337450221299779750562245848263736",
+        "m_mu_screened_MeV_85dps": "105.6583755392975579039670179354549764654231126424062759501303564295740465417565992578",
+        "rel_residual_vs_CODATA2022_ppb": "0.412880452083",
+        "pull_ratio_sigma": "0.01855882218",
+        "pull_MeV_sigma": "0.01708589474",
+        "gap_collapse_factor": "511.5424172",
+        "proton_offset_c_preserved": 12,
+        "delta_q0_preserved": "0",
+        "FormC_alpha_inv_base_ppb": "-0.0241121992394",
+        "FormC_alpha_inv_base_sigma": "-0.1573447293",
+        "apparent_deficit_fixed_q0_me": "0.00038957753465017152653",
+        "apparent_deficit_at_qmu_pred_me": "0.00044688926144625355856",
+        "fraction_of_4p4776e4_illusion_explained": "0.998045136453"
+      }
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 29,
+    "max_abs_diff": "1.14456e-118",
+    "max_rel_diff": "2.24162e-121",
+    "all_below_1e110": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "vol41": "0.0",
+      "hbar_q": "4.22652e-132",
+      "fBor": "9.01658e-131",
+      "r_mu_bare": "1.73118e-128",
+      "r_p_pred": "1.8466e-127",
+      "bare_rel_ppb": "8.76592e-122",
+      "bare_sigma_ratio": "3.94022e-123",
+      "bare_sigma_MeV": "3.85728e-123",
+      "q_mu": "0.0",
+      "c_star_qmu": "6.27554e-128",
+      "apparent_deficit_me": "6.27478e-128",
+      "E_mu": "1.44265e-129",
+      "E_F": "0.0",
+      "E_p": "1.80332e-129",
+      "route2_delta_alpha_ppb": "3.29821e-122",
+      "route2_alpha_sigma": "2.15234e-121",
+      "eta_p0": "1.3277e-131",
+      "E_hbar_eta": "2.53309e-132",
+      "E_hbar_dual": "3.38581e-136",
+      "r_mu_screened": "1.73118e-128",
+      "m_mu_screened_MeV": "8.65592e-129",
+      "scr_rel_ppb": "9.25492e-122",
+      "scr_sigma_ratio": "4.16018e-123",
+      "scr_sigma_MeV": "3.72433e-123",
+      "collapse_factor": "1.14456e-118",
+      "apparent_deficit_at_qmu_pred": "5.36875e-129",
+      "trM4_P1": "5.50328e-134",
+      "dk_typeB": "1.37582e-133"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "CODATA 2022 (Rev. Mod. Phys. 97 (2025) 025002) & PDG 2024",
+    "m_p_over_m_e": "1836.152673426",
+    "m_p_over_m_e_unc": "0.000000032",
+    "m_mu_over_m_e": "206.7682827",
+    "m_mu_over_m_e_unc": "0.0000046",
+    "m_e_MeV": "0.51099895069",
+    "m_mu_MeV": "105.6583755",
+    "m_mu_MeV_unc": "0.0000023",
+    "alpha_inv_CODATA2022": "137.035999177",
+    "alpha_inv_CODATA2022_unc": "0.000000021",
+    "alpha_inv_FormC_QOU": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+    "E_alpha_FormC_elasticity": "6.84217371",
+    "note": "External benchmarks are strictly post-derivation comparison targets; zero fitted parameters."
+  },
+  "honest_closure_verdict": {
+    "discharged_in_lean": [
+      "ProtonKoszulAugmentationPremise (#21783) directly constructed from Gauss-law colour-singlet projection idempotent pi_sing (pi_sing^2 = pi_sing, ker(id - pi_sing) = im(pi_sing), unique minimum-mass sector, 0 subtraction on colourless sectors).",
+      "QOU.MassTheory.MuonRelation.MuonLeptonRelation directly constructed from the 2-letter Koszul resolution (both bare and S-modular Dedekind-eta screened forms).",
+      "Route-II Type-B (12 -> 12 - delta_k) algebraically obstructed (+518 sigma on Form-C 1/alpha); Route-III Dedekind-eta Koszul screening uniquely preserves c = 12, q_0, and Form-C 1/alpha (-0.157 sigma) while collapsing the muon gap 512x (+211.21 ppb -> +0.413 ppb, +0.0186 sigma ratio / +0.019 sigma MeV, zero fitted parameters)."
+    ],
+    "minimal_remaining_analytic_bridge_honest": "Two minimal dynamical substrate identifications remain quarantined (fake_retirements = 0): (P1) why Rule-M degree-0 boundary counterterm carries unit normalization m(Re) = 1 m_e (F31UnitWeightPremise, #21807); (P2) why the bare figure-eight connector carries m(R) = Vol(4_1) m_e and receives the S-modular 4_1 Dedekind-eta screening factor (1 + E_hbar) with unit instanton coefficient S_inst = 1 (MuonKoszulEtaDressingPremise, #21768)."
+  }
+}

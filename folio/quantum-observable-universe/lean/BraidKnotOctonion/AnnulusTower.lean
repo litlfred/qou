@@ -3,6 +3,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import BraidKnotOctonion.AnnulusRowEigen
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -13,7 +16,7 @@ For an object `E` with the Homfly skein relation, the images `row h H n` of the 
 the hypotheses of `AnnulusRowEigen` for `β⁻¹` with the factor `s⁻¹` (`Tower.ofNeg`) and for `β` with
 the factor `s` (`Tower.ofPos`).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow
@@ -46,7 +49,7 @@ variable {E : C} {H : ∀ n, Hecke R s u n}
 
 /-- the row idempotents as morphisms -/
 noncomputable def rowM (h : Skein s u E) (H : ∀ n, Hecke R s u n) (n : ℕ) : tpow E n ⟶ tpow E n :=
-  row h H n
+  (row h H n).asHom
 
 theorem rowM_zero (h : Skein s u E) : rowM h H 0 = 𝟙 _ := rfl
 
@@ -55,10 +58,10 @@ theorem Tower.ofNeg (h : Skein s u E) (hH : RowIdempotents R s u h.su H) :
     Nonempty (Tower (R := R) E (β_ E E).inv u (rowM h H)) :=
   ⟨{ g := h.neg
      cross := ⟨h.neg_zero, h.neg_succ⟩
-     up := cc_row h hH
-     left := fun n => mul_Gam n 0 _ fun j _ hj => row_mul_neg h hH n j (by omega)
-     right := fun n => Gam_mul n 0 _ fun j _ hj => neg_mul_row h hH n j (by omega)
-     abs := fun n i hi => neg_mul_row h hH n i hi }⟩
+     up := fun n => congrArg End.asHom (cc_row h hH n)
+     left := fun n => congrArg End.asHom (mul_Gam n 0 _ fun j _ hj => row_mul_neg h hH n j (by omega))
+     right := fun n => congrArg End.asHom (Gam_mul n 0 _ fun j _ hj => neg_mul_row h hH n j (by omega))
+     abs := fun n i hi => congrArg End.asHom (neg_mul_row h hH n i hi) }⟩
 
 /-- the positive crossings, extended by `0` -/
 def posN (h : Skein s u E) (n i : ℕ) : End (tpow E (n + 1)) :=
@@ -112,9 +115,9 @@ theorem Tower.ofPos (h : Skein s u E) (hH : RowIdempotents R s u h.su H) :
        by_cases hi : i < n
        · rw [posN_eq h hi, posN_eq h (Nat.succ_lt_succ hi), h.neg_succ (R := R), map_add, map_smul, map_one]
        · rw [posN, posN, dif_neg hi, dif_neg (by omega), map_zero]⟩
-     up := cc_row_pos h hH
-     left := fun n => mul_Gam n 0 _ fun j _ hj => row_mul_posN h hH n j (by omega)
-     right := fun n => Gam_mul n 0 _ fun j _ hj => posN_mul_row h hH n j (by omega)
-     abs := fun n i hi => posN_mul_row h hH n i hi }⟩
+     up := fun n => congrArg End.asHom (cc_row_pos h hH n)
+     left := fun n => congrArg End.asHom (mul_Gam n 0 _ fun j _ hj => row_mul_posN h hH n j (by omega))
+     right := fun n => congrArg End.asHom (Gam_mul n 0 _ fun j _ hj => posN_mul_row h hH n j (by omega))
+     abs := fun n i hi => congrArg End.asHom (posN_mul_row h hH n i hi) }⟩
 
 end QOU.OrientedSkein.AnnulusRow

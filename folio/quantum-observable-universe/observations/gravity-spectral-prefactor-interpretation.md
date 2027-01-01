@@ -1,1 +1,0 @@
-The deep blocks of the mass functional carry no prefactor that depends on a knot, and also none that singles out a physical scale. [The prefactor is $1$, or it is a function of $q$ for four strands, or it does not exist](#prop:gravity-spectral-prefactor). So neither the Borromean volume nor a gravitational constant can be read from the deep tail.

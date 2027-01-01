@@ -25,11 +25,13 @@ witnesses changed.  Emits `gap-a4-He3-residual-probe.witness.json`.
 from __future__ import annotations
 
 import sys as _sys
+from decimal import Decimal
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -37,6 +39,10 @@ import sympy as sp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 from atom_closure_volume import atom_volume  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
@@ -124,12 +130,12 @@ def main() -> int:
     print("=" * 78)
     print("GAP-A-4 §4 direction 3 — ³He L1b residual structural probe")
     print("=" * 78)
-    print(f"  A_Phase-4(³He)             = {float(A_he3):.10f}")
-    print(f"  L1b(³He)                   = {float(L1b_he3):.10f}")
-    print(f"  λ_emp(³He)                 = {float(lambda_emp_he3):.10f}")
-    print(f"  residual_ratio = λ_emp/L1b = {float(residual_ratio):.10f}")
+    print(f"  A_Phase-4(³He)             = {_d(A_he3):.10f}")
+    print(f"  L1b(³He)                   = {_d(L1b_he3):.10f}")
+    print(f"  λ_emp(³He)                 = {_d(lambda_emp_he3):.10f}")
+    print(f"  residual_ratio = λ_emp/L1b = {_d(residual_ratio):.10f}")
     print(f"  ("
-          f"1 - 1/r = {float(1 - 1/residual_ratio):.4%})")
+          f"1 - 1/r = {_d(1 - 1/residual_ratio):.4%})")
 
     w.add_parameter("q_0_50dps", Q_0_50DPS)
     w.add_parameter("A_phase4_He3", str(A_he3))
@@ -202,7 +208,7 @@ def main() -> int:
         if abs(rel) < abs(best_rel):
             best_rel = rel
             best_label = label
-        print(f"  {label:<32s} {float(val):>14.6f} {float(rel):>+10.2%} {verdict:>14s}")
+        print(f"  {label:<32s} {_d(val):>14.6f} {_d(rel):>+10.2%} {verdict:>14s}")
         results.append({
             "label": label,
             "value_at_q0": str(val),
@@ -223,7 +229,7 @@ def main() -> int:
         if abs(rel) < abs(best_rel):
             best_rel = rel
             best_label = label
-        print(f"  {label:<32s} {float(val):>14.6f} {float(rel):>+10.2%} {verdict:>14s}")
+        print(f"  {label:<32s} {_d(val):>14.6f} {_d(rel):>+10.2%} {verdict:>14s}")
         results.append({
             "label": label,
             "value_at_q0": str(val),
@@ -238,11 +244,11 @@ def main() -> int:
     })
 
     print("-" * 78)
-    print(f"  best candidate: {best_label}  rel_err {float(best_rel):+.2%}")
+    print(f"  best candidate: {best_label}  rel_err {_d(best_rel):+.2%}")
 
     if abs(best_rel) < mp.mpf("5e-3"):
         synthesis = (
-            f"The ³He L1b residual ratio {float(residual_ratio):.6f} "
+            f"The ³He L1b residual ratio {_d(residual_ratio):.6f} "
             f"matches the substrate quantity '{best_label}' to "
             f"<0.5 %.  **Filed as NUMEROLOGY**: this is a single-atom "
             f"numerical coincidence pending a categorical derivation. "
@@ -257,9 +263,9 @@ def main() -> int:
         )
     elif abs(best_rel) < mp.mpf("5e-2"):
         synthesis = (
-            f"The ³He L1b residual {float(residual_ratio):.6f} is "
+            f"The ³He L1b residual {_d(residual_ratio):.6f} is "
             f"within 5 % of '{best_label}' but not exact (rel_err "
-            f"{float(best_rel):+.2%}).  **Filed as NUMEROLOGY**: a "
+            f"{_d(best_rel):+.2%}).  **Filed as NUMEROLOGY**: a "
             f"non-exact near-match is by definition suggestive but "
             f"not derivative.  The 'fix as numerology unless "
             f"derivable' discipline requires (a) cross-isotope "
@@ -272,9 +278,9 @@ def main() -> int:
     else:
         synthesis = (
             f"No tested substrate quantity matches the ³He L1b "
-            f"residual {float(residual_ratio):.6f} to better than 5 %. "
+            f"residual {_d(residual_ratio):.6f} to better than 5 %. "
             f"Closest match: '{best_label}' at rel_err "
-            f"{float(best_rel):+.2%}.  §4 direction 3 closes as a "
+            f"{_d(best_rel):+.2%}.  §4 direction 3 closes as a "
             f"clean negative: the L1b ³He NEAR-MATCH is NOT a "
             f"single-factor substrate residual; it's either a "
             f"coincidence at this single atom or a sum of competing "

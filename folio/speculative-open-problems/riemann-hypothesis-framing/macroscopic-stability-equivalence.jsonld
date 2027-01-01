@@ -15,7 +15,7 @@
   "title": "Conjectural equivalence between Chebyshev error bounds, critical-line zeros, and Reeb spectral alignment",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-classical-riemann-hypothesis",
-    "papers/quantum-observable-universe/blocks/thm-quantum-gap-collapse"
+    "papers/meqou-foundations/blocks/thm-quantum-gap-collapse"
   ],
   "cites": [
     "references/vonkoch1901"

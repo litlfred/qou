@@ -96,7 +96,7 @@ theorem norm_lam_le (V : G.GNS) {B : Type*} [CStarAlgebra B] (j : A →⋆ₐ[�
   set r := ‖j c‖ * G.nsq y / g 1
   have hr : Filter.Tendsto (fun k : ℕ => r ^ 2 ^ k * M) Filter.atTop (nhds (0 * M)) :=
     ((tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) ((div_lt_one hpos).2 hlt)).comp
-      (Nat.tendsto_pow_atTop_atTop_of_one_lt one_lt_two)).mul_const M
+      (tendsto_pow_atTop_atTop_of_one_lt one_lt_two)).mul_const M
   rw [zero_mul] at hr
   refine absurd (ge_of_tendsto' hr fun k => ?_) (not_le.2 h0)
   have h1 := (hpow k).trans (mul_le_mul_of_nonneg_left (hK _ (by positivity)) (by positivity))

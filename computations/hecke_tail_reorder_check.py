@@ -220,7 +220,13 @@ def main():
         "against the measured words. A pass does not mean the Lean composes: "
         "whether the terms unify on the nose is a Lean question, attempted "
         "separately.")
-    path = w.save()
+    path = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "pure symbolic Bokut-Shiao Grobner-Shirshov reordered tail "
+            "schedule check over Z[h]; never evaluates a numerical q0"
+        ),
+    })
 
     print("  a   b  steps  engine-shape  hpark(blk2)  hpark(blk1)  hne  zero")
     for r in rows:

@@ -69,7 +69,7 @@ theorem res_asm (B : ∀ k, Module.End R (Wt N k → R)) (k : ℕ) : res k (asm 
   · have hv : ∀ v : Wt N k → R, restr k (incl k v) = v := fun v =>
       LinearMap.congr_fun (restr_comp_incl (R := R) (N := N) k) v
     refine LinearMap.ext fun v => funext fun b => ?_
-    simp only [res, asm, LinearMap.comp_apply, LinearMap.coeFn_sum, Finset.sum_apply,
+    simp only [res, asm, LinearMap.comp_apply, LinearMap.coe_sum, Finset.sum_apply,
       restr_apply]
     rw [Finset.sum_eq_single k]
     · rw [incl_apply, dif_pos b.2, hv]

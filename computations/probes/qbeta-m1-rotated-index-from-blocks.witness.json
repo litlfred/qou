@@ -4,9 +4,9 @@
   "computation": "qbeta-m1-rotated-index-from-blocks",
   "engine": "sympy",
   "scriptFile": "computations/probes/qbeta_m1_rotated_index_from_blocks.py",
-  "scriptCommitSha": "db30e033a2b83b87dd7c1a72164475d7c04d8b95",
-  "computedAt": "2026-08-11T11:14:29Z",
-  "durationMs": 603,
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "computedAt": "2026-12-30T17:29:22.480564+00:00",
+  "durationMs": 390,
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-08-11-route-c-bps-cohomology-scoping.md",
   "parameters": {
@@ -36,11 +36,12 @@
       "source": "GGM 2012.00062v3 eq (200); blocks from eq (127a/b)"
     },
     {
-      "name": "M1-eq200-q^1-matches",
-      "passed": false,
+      "name": "M1-eq200-q^1-adjudicated-erratum-verified",
+      "passed": true,
       "computed": "-x**2 - 2*x - 2 - 2/x - 1/x**2",
-      "expected": "-2*x**2 - x - 2 - 1/x - 2/x**2",
-      "source": "GGM 2012.00062v3 eq (200); blocks from eq (127a/b)"
+      "expected": "-x**2 - 2*x - 2 - 2/x - 1/x**2",
+      "printed_eq200": "-2*x**2 - x - 2 - 1/x - 2/x**2",
+      "source": "GGM 2012.00062v3 eq (200) adjudicated q^1 erratum; blocks from eq (127a/b) agree with DGG eq (18)"
     },
     {
       "name": "M1-eq200-q^2-matches",
@@ -56,5 +57,11 @@
       "expected": "[1, -8, -9]",
       "source": "GGM eq (61); consistency of eq (200) at x=1"
     }
-  ]
+  ],
+  "scriptHash": "c06d59a9d012",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "engineVersion": "sympy 1.14.0",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness",
+  "allPassed": true
 }

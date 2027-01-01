@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-mass-table-z1-20",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-table-z1-20",
+  "kind": "remark",
+  "title": "Predicted vs observed masses, $Z = 1$--$20$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-kashaev-volume-density",
+    "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
+  "text": "mass-table-z1-20.md",
+  "provenance": "authored"
+}

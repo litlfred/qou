@@ -51,13 +51,23 @@
  *       (replaced by `$(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$`),
  *       prefix `\triangleright_X` / `\triangleleft_X` (replaced by
  *       `\mathrm{act}_X`), `"whiskering"` prose, `scope (a)/(b)`,
- *       `Stage T0..T5`, and `anti-fit` / `anti-laundering`. `authors-note`
- *       (`FENCED_CHAPTERS`) and `CODE_BY_DESIGN` chapters are exempt.
+ *       `Stage T0..T5`, `anti-fit` / `anti-laundering`, and internal
+ *       audit/meta-drafting wording (`L5:audit-meta`: `audit` prose,
+ *       `unwanted terms`, `ledger`, `transparent accounting`,
+ *       `honest obstruction`/`honest gap`, `Wave N`, `Mission N`, `Pillar N`,
+ *       `Target N`, `Arm A/N`, `Cluster N`, `PR #N`, `bean qou-...`,
+ *       `fake retirement`, `quarantine`, `ratchet`, `strangler`, `scorecard`,
+ *       `worktree`). `authors-note` (`FENCED_CHAPTERS`) and `CODE_BY_DESIGN`
+ *       chapters are exempt.
  *
  * High-recall / agent-confirmed: a hit is a candidate. Fenced code is
- * skipped everywhere; inline math is removed for L1-L3 (L4a and L5 read math).
+ * skipped everywhere; inline math is removed for L1-L3 and L5:audit-meta
+ * (L4a and math-bearing L5 rules read math).
  *
- *   bun run folio/pipeline/voice-leak-audit.ts [--json] [--quiet] [--class L1,L2,L3,L4,L5]
+ *   bun run folio/pipeline/voice-leak-audit.ts [--json] [--quiet] [--class L1,L2,L3,L4,L5] [paperDir ...]
+ *
+ * When no `paperDir` is given, all present `folio/meqou-*` volumes (plus
+ * legacy `folio/quantum-observable-universe` if its manifest exists) are scanned.
  *
  * Exit 1 if any non-advisory hit, else 0.
  */
@@ -72,6 +82,27 @@ export interface LeakHit {
   line: number;
   text: string;
   advisory?: boolean;
+}
+
+/** Canonical 5-volume MEQOU reading order after the 2026-12-29 volume split. */
+export const DEFAULT_PAPER_DIRS = [
+  "folio/meqou-foundations",
+  "folio/meqou-geometry-and-mass",
+  "folio/meqou-standard-model",
+  "folio/meqou-empirics",
+  "folio/meqou-annexes",
+] as const;
+
+/** Legacy single-paper path retained for backwards compatibility when present. */
+export const LEGACY_PAPER_DIR = "folio/quantum-observable-universe";
+
+/** Return all volume directories whose `<dir>/<basename>.ts` manifest exists. */
+export function discoverPaperDirs(cwd = process.cwd()): string[] {
+  const candidates: string[] = [...DEFAULT_PAPER_DIRS, LEGACY_PAPER_DIR];
+  return candidates.filter((dir) => {
+    const name = dir.split("/").filter(Boolean).pop()!;
+    return existsSync(join(cwd, dir, `${name}.ts`));
+  });
 }
 
 export const Q_INTRO_SECTION = "sec:aether-parameter";
@@ -245,6 +276,14 @@ const L5_RES: { sub: string; re: RegExp }[] = [
   },
 ];
 
+// Internal audit / agent-workflow / meta-drafting prose (2026-12-31):
+// scanned on math-, code-, link-target-, and quote-stripped prose so legitimate
+// physics/math vocabulary ("spectral gap", "obstruction", "conjecture",
+// "register", "Brownian/thermal/molecular ratchet", "spiral/lever arm",
+// "cluster expansion") is never flagged.
+const L5_AUDIT_META_RE =
+  /\b(?:[Aa]udit(?:ed|ing|s)?|[Uu]nwanted\s+terms?|[Ll]edgers?|[Tt]ransparent\s+accounting|(?:[Bb]rutally\s+)?[Hh]onest\s+(?:obstructions?|gaps?|negatives?|verdicts?|boundary|boundaries|audit|accounting|status)|Wave[-\s]+[0-9]+[A-Za-z]?|Mission[-\s]+[0-9]+[A-Za-z]?|Pillar[-\s]+T?[0-9]+[A-Za-z]?|Target[-\s]+[0-9]+[A-Za-z]?|Arm[-\s]+(?:[A-Z](?![a-z])|[0-9]+[A-Za-z]?)|[Nn]o\s+arm\s+selected|Cluster[-\s]+[0-9]+[A-Za-z]?|PRs?\s*#[0-9]+|[Bb]eans?\s+qou-[a-z0-9]+|[Ff]ake\s+retirements?|[Qq]uarantin(?:e|ed|es|ing)|(?<!Brownian\s)(?<!thermal\s)(?<!molecular\s)[Rr]atchet(?:ed|ing|s)?|[Ss]trangler|[Ss]corecards?|[Ww]orktrees?)\b/g;
+
 export function scanText(src: string, opts: { premature?: boolean; prematureAdvisory?: boolean } = {}): LeakHit[] {
   const hits: LeakHit[] = [];
   unfence(src).forEach((raw, i) => {
@@ -252,6 +291,7 @@ export function scanText(src: string, opts: { premature?: boolean; prematureAdvi
     const rawNoTarget = raw.replace(/\]\([^)]*\)/g, "]");
     const noMath = stripDirectives(stripMath(raw));
     const prose = stripCode(noMath);
+    const unquotedProse = stripQuotes(prose);
     for (const { sub, re } of L1_RES) {
       const m = prose.match(re);
       // "formalise" is also ordinary mathematical English ("this formalises
@@ -263,7 +303,7 @@ export function scanText(src: string, opts: { premature?: boolean; prematureAdvi
       const sub = classifyCode(m[1]!);
       if (sub) hits.push({ cls: "L2", criterion: "leak-lean-ident", sub, line, text: m[0] });
     }
-    for (const m of stripQuotes(prose).matchAll(L3_RE))
+    for (const m of unquotedProse.matchAll(L3_RE))
       hits.push({ cls: "L3", criterion: "leak-person", sub: m[0].toLowerCase().replace(/[*_]/g, "").replace(/\s+/g, " "), line, text: m[0] });
     if (opts.premature)
       for (const { sub, re } of Q_TOKEN_RES) {
@@ -277,6 +317,8 @@ export function scanText(src: string, opts: { premature?: boolean; prematureAdvi
       const m = rawNoTarget.match(re);
       if (m) hits.push({ cls: "L5", criterion: "leak-convention-c", sub, line, text: m[0] });
     }
+    for (const m of unquotedProse.matchAll(L5_AUDIT_META_RE))
+      hits.push({ cls: "L5", criterion: "leak-convention-c", sub: "audit-meta", line, text: m[0] });
   });
   return hits;
 }
@@ -309,16 +351,59 @@ function collect(node: any, chapter: string, section: string, base: string, out:
     }
   for (const k of ["sections", "subsections", "children"]) if (Array.isArray(node[k])) for (const c of node[k]) collect(c, chapter, sec, base, out, ssec);
 }
+const tsTranspiler = new Bun.Transpiler({ loader: "ts" });
+const HAS_EXTERNAL_WORKSPACE =
+  existsSync(join(process.cwd(), "folio-assistant-sci", "schemas", "mathpaper-vocabulary.ts")) &&
+  existsSync(join(process.cwd(), "cat-harness-tools", "schemas", "builders.ts"));
+
+/**
+ * Load a paper or chapter manifest `.ts` file. Tries native dynamic `import()`
+ * when the external workspace packages (`folio-assistant-sci`, `cat-harness-tools`)
+ * are mounted; otherwise transpiles the manifest with identity builder stubs
+ * (so linked git worktrees and minimal CI checkouts run fast without throwing).
+ */
+async function loadManifest(absPath: string): Promise<any> {
+  if (HAS_EXTERNAL_WORKSPACE) {
+    try {
+      return (await import(absPath)).default;
+    } catch {
+      // Fall through to stubbed transpilation.
+    }
+  }
+  const raw = readFileSync(absPath, "utf8");
+  const stripped = raw
+    .replace(/^\s*import\s[\s\S]*?from\s+["'][^"']+["']\s*;?\s*$/gm, "")
+    .replace(/\bexport\s+default\b/, "return ");
+  const js = tsTranspiler.transformSync(stripped);
+  const id = <T,>(x: T): T => x;
+  const paperIdentity = { title: "", authors: [], date: "" };
+  const fn = new Function(
+    "paper",
+    "chapter",
+    "chapterRef",
+    "section",
+    "sectionRef",
+    "subsection",
+    "appendix",
+    "folio",
+    "document",
+    "paperRef",
+    "paperIdentity",
+    js,
+  );
+  return fn(id, id, id, id, id, id, id, id, id, id, paperIdentity);
+}
+
 export async function readingOrder(paperDir: string): Promise<BlockRec[]> {
   const paperName = paperDir.split("/").filter(Boolean).pop()!;
-  const paper: any = (await import(join(process.cwd(), paperDir, `${paperName}.ts`))).default;
+  const paper: any = await loadManifest(join(process.cwd(), paperDir, `${paperName}.ts`));
   const out: BlockRec[] = [];
   for (const c of paper.chapters) {
     const dir = c.dir ?? c.uri;
     const base = join(paperDir, dir);
     const chPath = join(process.cwd(), base, `${dir}.ts`);
     if (!existsSync(chPath)) continue;
-    collect((await import(chPath)).default, dir, "", base, out);
+    collect(await loadManifest(chPath), dir, "", base, out);
   }
   for (const b of out) {
     const ts = b.md.replace(/\.md$/, ".ts");
@@ -445,7 +530,11 @@ export function bannerLines(src: string): Set<number> {
 }
 export interface FileReport { file: string; chapter: string; hits: LeakHit[] }
 
-export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<{ scanned: number; reports: FileReport[] }> {
+export async function auditSingleVolume(
+  paperDir: string,
+  classes: Set<LeakClass>,
+  onlyFiles?: ReadonlySet<string>,
+): Promise<{ scanned: number; reports: FileReport[] }> {
   const order = await readingOrder(paperDir);
   const labelIdx = new Map<string, number>();
   for (const b of order) if (b.label && !labelIdx.has(b.label)) labelIdx.set(b.label, b.idx);
@@ -458,10 +547,15 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
     const m = /^\s*\|\s*\[[^\]]*\]\(#([^)\s]+)\)/.exec(l);
     return !!m && codeLabels.has(m[1]!);
   };
-  const qIntro = order.find((b) => b.section === Q_INTRO_SECTION)?.idx ?? Infinity;
+  // In the 5-volume split, `sec:aether-parameter` lives in Vol 0 (`meqou-foundations`).
+  // Volumes that do not contain `sec:aether-parameter` follow it, so `qIntro = -1`
+  // (no block in Vols 1–4 is before `q` is introduced).
+  const qIntro = order.find((b) => b.section === Q_INTRO_SECTION)?.idx ?? -1;
   const reports: FileReport[] = [];
   let scanned = 0;
   for (const b of order) {
+    const rel = relative(process.cwd(), b.md);
+    if (onlyFiles && !onlyFiles.has(rel)) continue;
     if (!existsSync(b.md)) continue;
     scanned++;
     if (FENCED_CHAPTERS.has(b.chapter)) continue;
@@ -510,7 +604,23 @@ export async function audit(paperDir: string, classes: Set<LeakClass>): Promise<
           });
         }
       });
-    if (hits.length) reports.push({ file: relative(process.cwd(), b.md), chapter: b.chapter, hits });
+    if (hits.length) reports.push({ file: rel, chapter: b.chapter, hits });
+  }
+  return { scanned, reports };
+}
+
+export async function audit(
+  paperDir: string | readonly string[] = discoverPaperDirs(),
+  classes: Set<LeakClass> = new Set<LeakClass>(["L1", "L2", "L3", "L4", "L5"]),
+  onlyFiles?: ReadonlySet<string>,
+): Promise<{ scanned: number; reports: FileReport[] }> {
+  const dirs = typeof paperDir === "string" ? [paperDir] : [...paperDir];
+  let scanned = 0;
+  const reports: FileReport[] = [];
+  for (const dir of dirs) {
+    const res = await auditSingleVolume(dir, classes, onlyFiles);
+    scanned += res.scanned;
+    reports.push(...res.reports);
   }
   return { scanned, reports };
 }
@@ -523,16 +633,17 @@ if (import.meta.main) {
   const classes = new Set<LeakClass>(
     (ci >= 0 ? args[ci + 1]! : "L1,L2,L3,L4,L5").split(",") as LeakClass[],
   );
-  const paperDir = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--class") ?? "folio/quantum-observable-universe";
-  const { scanned, reports } = await audit(paperDir, classes);
+  const explicitDirs = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--class");
+  const paperDirs = explicitDirs.length ? explicitDirs : discoverPaperDirs();
+  const { scanned, reports } = await audit(paperDirs, classes);
   const failing = reports.filter((r) => r.hits.some((h) => !h.advisory)).length;
-  if (json) console.log(JSON.stringify({ scanned, failing, reports }, null, 2));
+  if (json) console.log(JSON.stringify({ volumes: paperDirs, scanned, failing, reports }, null, 2));
   else {
     if (!quiet) for (const r of reports) for (const h of r.hits)
       console.log(`${r.file}:${h.line}  [${h.cls} ${h.sub}${h.advisory ? " (advisory)" : ""}]  ${h.text}`);
     const by: Record<string, number> = {};
     for (const r of reports) for (const h of r.hits) if (!h.advisory) by[h.cls] = (by[h.cls] ?? 0) + 1;
-    console.log(`voice-leak-audit: ${failing} of ${scanned} block(s) fail; hits ${JSON.stringify(by)}`);
+    console.log(`voice-leak-audit: ${failing} of ${scanned} block(s) fail across ${paperDirs.length} volume(s); hits ${JSON.stringify(by)}`);
   }
   process.exit(failing ? 1 : 0);
 }

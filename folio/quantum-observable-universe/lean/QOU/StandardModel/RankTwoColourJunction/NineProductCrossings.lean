@@ -151,7 +151,7 @@ theorem ProductForm.TwoHecke.braid_of_nineForms (X : TwoHecke R C) {a b c d : R}
       ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ |
       ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ <;>
     · intro i j
-      fin_cases i <;> fin_cases j <;> simp only [TwoHecke.cf] <;> ring
+      fin_cases i <;> fin_cases j <;> simp only [TwoHecke.cf, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> ring
   simp [hz]
 
 /-- **Nine product crossings, iff form.** Under the hypotheses of `TwoHecke.product_form`, a

@@ -2,7 +2,7 @@
 Copyright (c) 2026 QOU contributors. All rights reserved.
 Released under CC BY 4.0 as described in the repository LICENSE.
 -/
-import QOU.QuantumGroup.QuantumPlaneFrobenius
+import MathlibContrib.QuantumAlgebra.QuantumGroup.QuantumPlaneFrobenius
 import BraidKnotOctonion.QuantumSl2CovariantLaplacianEnd
 
 /-!
@@ -37,6 +37,8 @@ Ring arithmetic only. No measured value enters.
 -- Ref: [wess-zumino1991] Wess, Zumino, Nucl. Phys. B Proc. Suppl. 18B (1991) 302–312
 -- Ref: [kassel1995] Kassel, "Quantum Groups", Ch. VII
 -/
+
+set_option autoImplicit false
 
 namespace QOU.QuantumGroup.QuantumPlaneCovariant
 
@@ -92,8 +94,8 @@ theorem induction {C : P → Prop} (x : P) (h0 : ∀ r : R, C (algebraMap R P r)
 theorem algHom_ext {B : Type*} [Ring B] [Algebra R B] {f g : P →ₐ[R] B} (hu : f u = g u)
     (hv : f v = g v) : f = g :=
   AlgHom.ext fun x => induction (C := fun x => f x = g x) x (fun r => by simp only [AlgHom.commutes]) hu hv
-    (fun a b ha hb => by dsimp only at ha hb ⊢; rw [map_add, map_add, ha, hb])
-    (fun a b ha hb => by dsimp only at ha hb ⊢; rw [map_mul, map_mul, ha, hb])
+    (fun a b ha hb => by (try dsimp only at ha hb ⊢); rw [map_add, map_add, ha, hb])
+    (fun a b ha hb => by (try dsimp only at ha hb ⊢); rw [map_mul, map_mul, ha, hb])
 
 /-- **Uniqueness of twisted derivations**: if `D(xy) = D(x) σ(y) + τ(x) D(y)` and `D` kills
 `u` and `v`, then `D = 0`. -/
@@ -106,11 +108,11 @@ theorem twisted_eq_zero (D : P →ₗ[R] P) (σ τ : P →ₐ[R] P)
   refine LinearMap.ext fun x => ?_
   refine induction (C := fun x => D x = (0 : P →ₗ[R] P) x) x (fun r => ?_) hu hv
     (fun a b ha hb => ?_) (fun a b ha hb => ?_)
-  · dsimp only
+  · try dsimp only
     rw [Algebra.algebraMap_eq_smul_one, LinearMap.map_smul, h1, smul_zero, LinearMap.zero_apply]
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     rw [LinearMap.zero_apply] at ha hb ⊢; rw [LinearMap.map_add, ha, hb, add_zero]
-  · dsimp only at ha hb ⊢
+  · try dsimp only at ha hb ⊢
     rw [LinearMap.zero_apply] at ha hb ⊢; rw [hD, ha, hb, zero_mul, mul_zero, add_zero]
 
 variable (hqi : q * qi = 1)
@@ -484,5 +486,25 @@ theorem planeRep_moduleAlgebra :
   ⟨(planeRep hqi).Kp_Km, (planeRep hqi).Km_Kp, (planeRep hqi).KE, (planeRep hqi).KF,
     (planeRep hqi).EF, fun x y => map_mul _ x y, fun x y => map_mul _ x y,
     E_mul hqi, F_mul hqi⟩
+
+/-- **Bundled degree-diagonal `q`-Laplacian theorem (`prop:q-laplacian-diagonal-by-degree`).**
+Combines all five claims:
+1. Monomial action `Δ_q (vᵃ uᵇ) = (q^{a+b+1} + qi^{a+b+1}) vᵃ uᵇ`;
+2. The monomials `vᵃ uᵇ` span the quantum plane `O_q`;
+3. `Δ_q` acts on the homogeneous degree-`k` subspace `Q k` as `q^{k+1} + qi^{k+1}`;
+4. The homogeneous degree-`k` subspaces exhaust `O_q` (`⨆ k, Q k = ⊤`);
+5. `Δ_q` acts by the same scalar `q^{k+1} + qi^{k+1}` on the `(k + 1)`-dimensional irreducible
+   representation `V R k`. -/
+theorem q_laplacian_diagonal_by_degree (hqi : q * qi = 1) :
+    (∀ a b : ℕ,
+      casimir (planeRep hqi) ((v : P) ^ a * u ^ b)
+        = (q ^ (a + b + 1) + qi ^ (a + b + 1)) • ((v : P) ^ a * u ^ b)) ∧
+    monos (q := q) = (⊤ : Submodule R P) ∧
+    (∀ (k : ℕ) (x : P), x ∈ Q (q := q) k →
+      casimir (planeRep hqi) x = (q ^ (k + 1) + qi ^ (k + 1)) • x) ∧
+    (⨆ k, Q (q := q) k) = (⊤ : Submodule R P) ∧
+    (∀ k : ℕ,
+      casimir (irrepEnd hqi k) = (q ^ (k + 1) + qi ^ (k + 1)) • (1 : Module.End R (V R k))) :=
+  ⟨casimir_monomial hqi, monomial_span, casimir_on_degree hqi, iSup_Q, casimir_irrep hqi⟩
 
 end QOU.QuantumGroup.QuantumPlaneCovariant

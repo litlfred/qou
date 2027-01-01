@@ -285,7 +285,7 @@ theorem permR_mul {R : Type*} [CommRing R] (σ τ : Dart) :
   ext i j
   simp only [permR, Matrix.mul_apply, Matrix.of_apply, Equiv.Perm.mul_apply]
   rw [Finset.sum_eq_single (τ j)]
-  · simp
+  · simp; congr 1
   · intro b _ hb; simp [Ne.symm hb]
   · simp
 
@@ -404,7 +404,6 @@ theorem pair_face_zero {R : Type*} [CommRing R] {inv30 : R} (h30 : (30 : R) * in
   have h4 := shift_inv hw (fun y => z (y * F * F * F))
   have h0 : ∑ g, w g * faceSum z g = 0 := by simp [hz]
   simp only [faceSum, mul_add, Finset.sum_add_distrib] at h0
-  simp only at h2 h3 h4
   rw [h4, h3, h2, h1, ← pairW_apply] at h0
   linear_combination (6 * inv30) * h0 - pairW z w * h30
 
@@ -430,7 +429,6 @@ theorem pair_cycle_zero {R : Type*} [CommRing R] {inv30 : R} (h30 : (30 : R) * i
   have h0 : ∑ g, f.1 g * (c' g + c' (g * S) + c' (g * S * S) + c' (g * S * S * S)) = 0 := by
     simp only [hc', hc, mul_zero, Finset.sum_const_zero]
   simp only [mul_add, Finset.sum_add_distrib] at h0
-  simp only at e2 e3
   rw [e3, e2, e1, ← hre] at h0
   linear_combination (225 * inv30 ^ 2) * h0 - pairW (d0 f : Dart → R) c * (30 * inv30 + 1) * h30
 
@@ -1022,7 +1020,7 @@ theorem ker_d0_const (hconn : numComp σ τ = 1) {f : C0 σ τ K} (hf : f ∈ ke
     exact this
   refine ⟨const_of_conn hconn (fun d => f.1 (cyc σ d)) (fun u => by simp only [cyc_apply])
     (fun u => ?_) a b, hf' a⟩
-  simp only
+  (try simp only)
   rw [← hf', cyc_apply, hf']
 
 /-- The constant vector `(1, 1)`. -/
@@ -1083,7 +1081,7 @@ theorem d1_single (e : D) :
     · intro h; exact absurd (Finset.mem_univ e) h
   have hBs : ∑ e', B e' = if cyc (σ * τ) (τ⁻¹ e) = c then 1 else 0 := by
     rw [← Equiv.sum_comp τ⁻¹ B, Finset.sum_eq_single e]
-    · simp only [hB]; rw [Perm.apply_inv_self]; simp
+    · simp only [hB]; rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]; simp
     · intro b _ hb; simp [hB, Pi.single_apply, hb]
     · intro h; exact absurd (Finset.mem_univ e) h
   rw [hsplit, hAs, hBs]
@@ -1106,9 +1104,9 @@ theorem ker_eps_le_range (hconn : numComp σ τ = 1) :
   have hx : ∀ e, delta (σ := σ) (τ := τ) (K := K) ((σ * τ) e) = delta e := by
     intro e; simp only [delta, cyc_apply]
   have hkτ : ∀ u, k (τ u) = k u := fun u => by
-    have := hinv (τ u); rw [Perm.inv_apply_self] at this; exact propext this.symm
+    have := hinv (τ u); rw [Equiv.Perm.coe_inv, Equiv.symm_apply_apply] at this; exact propext this.symm
   have hkσ : ∀ u, k (σ u) = k u := fun u => by
-    have hsu : σ u = (σ * τ) (τ⁻¹ u) := by rw [Perm.mul_apply, Perm.apply_inv_self]
+    have hsu : σ u = (σ * τ) (τ⁻¹ u) := by rw [Perm.mul_apply, Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
     have : k ((σ * τ) (τ⁻¹ u)) = k (τ⁻¹ u) := by simp only [hk, hx]
     rw [hsu, this]; exact propext (hinv u)
   have hall : ∀ e, k e := fun e => by

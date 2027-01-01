@@ -6,6 +6,9 @@ import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Tactic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The strand labels separate the neutron from the proton
 

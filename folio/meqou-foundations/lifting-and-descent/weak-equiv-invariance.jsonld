@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-weak-equiv-invariance",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:weak-equiv-invariance",
+  "kind": "proposition",
+  "title": "Weak equivalence invariance of physical states",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-vacuum-state",
+    "papers/meqou-foundations/blocks/prop-descent-eigenspaces"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-weak-equiv-invariance"
+  ],
+  "tags": [
+    "weak-equivalence",
+    "vacuum-state",
+    "physical-states"
+  ],
+  "leanRef": "qou:QOU.Torsion.WeakEquiv.weak_equiv_invariance_of_descent",
+  "text": "weak-equiv-invariance.md",
+  "leanSource": "weak-equiv-invariance.lean",
+  "provenance": "authored"
+}

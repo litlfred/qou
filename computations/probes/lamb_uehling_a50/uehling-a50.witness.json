@@ -36,5 +36,14 @@
   "lamb_derived_after_MHz": "1050.801547",
   "experiment_MHz": "1057.845(9)",
   "P2_held": true,
-  "P3_held": true
+  "P3_held": true,
+  "scriptFile": "computations/probes/lamb_uehling_a50/uehling_a50_probe.py",
+  "q0AnchorReason": "exact SymPy Uehling moments plus comparison-scale CODATA/Form-C MHz conversion; never reads q0",
+  "scriptHash": "b6335a996b15",
+  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "engine": "sympy",
+  "computedAt": "2026-12-30T11:51:44.763645+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
 }

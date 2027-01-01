@@ -44,16 +44,11 @@ from lean_freshness import (  # noqa: E402
     sidecar_path,
 )
 
-ALL_LOCAL_LIB_ROOTS: tuple[str, ...] = (
-    "QOU",
-    "MathlibExt",
-    "QCalculus",
-    "TwistedFrobeniusHopf",
-    "ToricConicOpt",
-    "CompactQuantumMetrics",
-    "HeckeTemperleyLieb",
-    "BraidKnotOctonion",
-)
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+from qou_lean_libs import LOCAL_LIBS  # noqa: E402
+
+# Read from the lakefile, so a new theme library is picked up without an edit here.
+ALL_LOCAL_LIB_ROOTS: tuple[str, ...] = LOCAL_LIBS
 IMPORT_RE = re.compile(
     r"^import\s+((?:"
     + "|".join(ALL_LOCAL_LIB_ROOTS)

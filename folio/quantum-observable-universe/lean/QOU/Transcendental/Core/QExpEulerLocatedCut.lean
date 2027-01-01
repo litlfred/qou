@@ -75,7 +75,7 @@ theorem qExpEuler_convergesTo {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) :
       exact mul_le_mul hEj (((Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') (abs_nonneg z) le_rfl j)))
         (norm_nonneg _) hM
     · have := hK j hj
-      simp only
+      try simp only
       rw [mul_div_assoc]
       exact mul_le_mul_of_nonneg_left this hM
 

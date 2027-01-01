@@ -34,7 +34,7 @@ theorem mul_eq_one_swap {R : Type*} [Ring R] [Algebra ℝ R] [FiniteDimensional 
     ext z
     change x * (y * z) = z
     rw [← mul_assoc, h, one_mul]
-  have h2 := DFunLike.congr_fun (LinearMap.mul_eq_one_comm.mp h1) 1
+  have h2 := DFunLike.congr_fun (mul_eq_one_comm.mp h1) 1
   change y * (x * 1) = 1 at h2
   rwa [mul_one] at h2
 
@@ -64,7 +64,7 @@ theorem exists_lin4 {B : C4 →ₗ[ℂ] C4} (h1 : ∀ x y, om (B x) (B y) = om x
     · linear_combination k4
     · ring
   have hA : ∃ g : Sp2, g.1 = A := by
-    refine ⟨⟨A, unitary.mem_iff.2 ((fun e1 => ⟨e1, mul_eq_one_swap e1⟩) ?_)⟩, rfl⟩
+    refine ⟨⟨A, Unitary.mem_iff.2 ((fun e1 => ⟨e1, mul_eq_one_swap e1⟩) ?_)⟩, rfl⟩
     funext i j
     exact (Fin.sum_univ_two fun k => star (A k i) * A k j).trans (ent i j)
   obtain ⟨g, hg⟩ := hA

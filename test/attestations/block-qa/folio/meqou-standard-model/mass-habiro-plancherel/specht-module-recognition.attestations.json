@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/specht-module-recognition",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/specht-module-recognition"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c854d3a97f92",
+          "ts": "572afa05cb9f",
+          "lean": "12d094a1c17b",
+          "lean_statement": "d68f8daccdde"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "5b6d09843fa8e32b36009bbc6a3cc1c8e5bcfa9d",
+        "notes": "Statement = iso_specht_of_signVec_ring. Proof text follows exists_scalar, eq_zero_of_act_specht, act_eq_zero_of_specht, exists_hom_of_signVec and the Orzech argument. The example over Z is argued in the text and is not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "b155e6f51187",
+          "ts": "572afa05cb9f",
+          "lean": "768d97bd5505",
+          "lean_statement": "65edd686cf5c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against HeckeTemperleyLieb/SpechtRecognition.lean :: iso_specht_of_signVec_ring over [CommRing R] with IsUnit (n.factorial : R): column sign vector v with linear retraction l(v) = 1, vanishing of strictly dominating column sign vectors, and quotient map from S^mu yield S_n-equivariant isomorphism V ~= S^mu sending v to e_t.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

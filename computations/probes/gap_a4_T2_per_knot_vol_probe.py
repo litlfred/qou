@@ -40,9 +40,14 @@ import _path_bridge as _bridge  # noqa: F401
 from codata_constants import M_D_MEV_VALIDATION, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION, M_T_MEV_VALIDATION  # noqa: E402 (codata sweep)
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
@@ -161,7 +166,7 @@ def main() -> int:
     print("GAP-A-4 T2 — per-knot Vol(K) convention probe")
     print("=" * 78)
     print(f"  q₀                = {Q_0_50DPS[:18]}...")
-    print(f"  ℏ_q²              = {float(hbar2):.10f}")
+    print(f"  ℏ_q²              = {_d(hbar2):.10f}")
 
     conventions = ["A_phase4_jsj", "B_model_b_small_knot", "C_uniform_borromean"]
 
@@ -188,7 +193,7 @@ def main() -> int:
             per_atom[f"vol_{c}"] = str(vol)
             per_atom[f"lambda_emp_{c}"] = str(lam)
             per_atom[f"ratio_to_tr_M_{c}"] = str(ratio)
-            print(f"{float(vol):>14.4f} {float(ratio):>14.6f} ", end="")
+            print(f"{_d(vol):>14.4f} {_d(ratio):>14.6f} ", end="")
         print()
         rows.append(per_atom)
 
@@ -223,8 +228,8 @@ def main() -> int:
             "swing": str(swing),
             "verdict": verdict,
         })
-        print(f"  {c:<26s} {float(min_lam):>10.4f} {float(max_lam):>10.4f} "
-              f"{float(swing):>+12.2%} {verdict:>20s}")
+        print(f"  {c:<26s} {_d(min_lam):>10.4f} {_d(max_lam):>10.4f} "
+              f"{_d(swing):>+12.2%} {verdict:>20s}")
     w.add_data("convention_verdicts", convention_verdicts)
 
     # Synthesis
@@ -257,7 +262,7 @@ def main() -> int:
         # Format the swing as a clean percentage rather than dumping the
         # 70-digit mp.mpf string (Gemini review on PR #1891).
         swing_summary = ", ".join(
-            f"{v['convention']}: {float(mp.mpf(v['swing'])):.2%}"
+            f"{v['convention']}: {_d(mp.mpf(v['swing'])):.2%}"
             for v in convention_verdicts
         )
         synthesis = (
@@ -285,7 +290,7 @@ def main() -> int:
         "proton_lambda_emp_matches_documented_value",
         computed=lam_p_A,
         expected="2.460",
-        tolerance=2e-3,
+        tolerance="0.002",
         source=(
             "Proton's λ_emp ≈ 2.46 (the CODATA-implied near-match in "
             "_li_2_q_util.py::per_knot_density_borromean docstring).  Anchors "

@@ -19,11 +19,11 @@ universe u
 namespace TopCat
 
 /-- The topological simplex. -/
-abbrev simplex (n : ℕ) : TopCat.{u} := SimplexCategory.toTop.{u}.obj ⦋n⦌
+noncomputable abbrev simplex (n : ℕ) : TopCat.{u} := SimplexCategory.toTop.{u}.obj ⦋n⦌
 
 variable {k : Type u} [Ring k] {X Y : TopCat.{u}} {m n l : ℕ}
 
 theorem hom_ext_coord {x y : simplex.{u} n} (h : ∀ i, x.down.1 i = y.down.1 i) : x = y :=
-  ULift.ext _ _ (Subtype.ext (funext h))
+  ULift.ext (Convexity.StdSimplex.ext (Finsupp.ext h))
 
 end TopCat

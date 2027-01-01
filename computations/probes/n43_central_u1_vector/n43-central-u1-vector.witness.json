@@ -1,4 +1,5 @@
 {
+ "scriptFile": "n43_central_u1_vector_probe.py",
  "description": "N43 central U(1) vector carrier: exact sympy over Q(q^1/2); preregistered claims U1-U5",
  "U1": {
   "by_2l": {

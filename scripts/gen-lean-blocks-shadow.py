@@ -104,31 +104,48 @@ PACKAGE_LIBS = {
 }
 
 
+# Papers whose block siblings compile in another paper's Lean package. The five
+# MEQOU papers were one paper until 2026-12-29 (owner rulings, epic bean
+# qou-mvsp); the `qou` Lake package stays at folio/quantum-observable-universe/lean
+# and keeps every sibling's module name, so the split moves no Lean module.
+LEAN_HOST = {
+    "meqou-foundations": "quantum-observable-universe",
+    "meqou-geometry-and-mass": "quantum-observable-universe",
+    "meqou-standard-model": "quantum-observable-universe",
+    "meqou-empirics": "quantum-observable-universe",
+    "meqou-annexes": "quantum-observable-universe",
+}
+
+
 def build_libs() -> list[Lib]:
     files = tracked_lean()
-    papers = sorted(d.name for d in (ROOT / "folio").iterdir() if (d / f"{d.name}.ts").is_file())
+    papers = sorted(d.name for d in (ROOT / "folio").iterdir() if (d / f"{d.name}.ts").is_file() or d.name in LEAN_HOST.values())
     libs: list[Lib] = []
     rooted: list[Lib] = []
     for paper in papers:
-        pre = f"folio/{paper}/"
+        if paper in LEAN_HOST:
+            continue  # folded into its host's library below
+        members = [paper] + sorted(p for p, h in LEAN_HOST.items() if h == paper)
         own_pkg = (ROOT / "folio" / paper / "lean" / "lakefile.toml").is_file()
         prefix = "" if own_pkg else camel(paper) + "."
         sources: dict[str, Path] = {}
         chapters: set[str] = set()
-        for f in files:
-            if not f.startswith(pre) or f.startswith(pre + "lean/"):
-                continue
-            rel = f[len(pre):].split("/")
-            if len(rel) < 2:
-                continue  # a .lean at the paper root is not a chapter sibling
-            chapters.add(rel[0])
-            mod = prefix + module_of(rel)
-            if mod in sources:
-                raise SystemExit(f"module-name collision: {mod} <- {sources[mod]} and {f}")
-            sources[mod] = ROOT / f
+        for member in members:
+            pre = f"folio/{member}/"
+            for f in files:
+                if not f.startswith(pre) or f.startswith(pre + "lean/"):
+                    continue
+                rel = f[len(pre):].split("/")
+                if len(rel) < 2:
+                    continue  # a .lean at the paper root is not a chapter sibling
+                chapters.add(rel[0])
+                mod = prefix + module_of(rel)
+                if mod in sources:
+                    raise SystemExit(f"module-name collision: {mod} <- {sources[mod]} and {f}")
+                sources[mod] = ROOT / f
         if not sources:
             continue
-        declared = manifest_chapters(paper)
+        declared = set().union(*(manifest_chapters(m) for m in members))
         undeclared = sorted(chapters - declared)
         if own_pkg:
             pkg = ROOT / "folio" / paper / "lean"

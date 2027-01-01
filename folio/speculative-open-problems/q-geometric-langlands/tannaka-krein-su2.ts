@@ -8,8 +8,8 @@ export default example({
   tags: ["su2", "tannaka-krein", "constructive", "reconstruction"],
   uses: [
     "conj:tannaka-krein-isomorphism",
-    "quantum-observable-universe:ex:aether-parameter-su2",
-    "quantum-observable-universe:ex:aether-parameter-brings",
-    "quantum-observable-universe:ex:categorical-reeb-brings",
+    "meqou-foundations:ex:aether-parameter-su2",
+    "meqou-foundations:ex:aether-parameter-brings",
+    "meqou-foundations:ex:categorical-reeb-brings",
   ],
 });

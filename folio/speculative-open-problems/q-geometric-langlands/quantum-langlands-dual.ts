@@ -9,8 +9,8 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "quantum-observable-universe:conj:type-b-folding-cpt",
-    "quantum-observable-universe:prop:reverse-crystal-bar-image",
+    "meqou-standard-model:prop:diagram-fold-fixed-subgroup",
+    "meqou-standard-model:prop:reverse-crystal-bar-image",
   ],
   cites: [
     "macdonald1971",

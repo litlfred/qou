@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-t211-ideal-annihilation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:t211-ideal-annihilation",
+  "kind": "remark",
+  "title": "Behaviour of $T_{2,11}$ on the jet bundle ideals",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-genus-filtration-ideal",
+    "papers/meqou-geometry-and-mass/blocks/prop-vertex-algebra-jet-relations",
+    "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue",
+    "papers/meqou-geometry-and-mass/blocks/conj-vertex-algebra-jet-presentation",
+    "papers/meqou-geometry-and-mass/blocks/prop-x5-bring-weight-identification",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-vertex-algebra-jet-relations-catalogue",
+  "cites": [
+    "references/kassel1995",
+    "references/jones1987"
+  ],
+  "tags": [
+    "torus-knot",
+    "genus-bound",
+    "spectral-filter",
+    "hecke-algebra",
+    "knot-coordinates",
+    "ideal"
+  ],
+  "text": "t211-ideal-annihilation.md",
+  "leanSource": "t211-ideal-annihilation.lean",
+  "provenance": "authored"
+}

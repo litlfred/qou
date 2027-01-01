@@ -28,12 +28,12 @@ theorem setIntegral_fderiv_eq_zero {E : Type*} [NormedAddCommGroup E] [NormedSpa
     · exact contDiffAt_const.congr_of_eventuallyEq (hz x hx)
   have hs : HasCompactSupport F := HasCompactSupport.intro hK h0
   have hD : Continuous fun x => fderiv ℝ F x v :=
-    (hF1.continuous_fderiv le_rfl).clm_apply continuous_const
+    (hF1.continuous_fderiv one_ne_zero).clm_apply continuous_const
   have hDs : HasCompactSupport fun x => fderiv ℝ F x v := hs.fderiv_apply (𝕜 := ℝ) v
   have h1 := integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := μ) (f := fun _ => (1 : ℝ))
     (g := F) (v := v) (by simp) (by simpa using hD.integrable_of_hasCompactSupport hDs)
-    (by simpa using hF1.continuous.integrable_of_hasCompactSupport hs) (differentiable_const _)
-    (hF1.differentiable le_rfl)
+    (by simpa using hF1.continuous.integrable_of_hasCompactSupport hs) (fun x _ => differentiableAt_const _)
+    (fun x _ => hF1.differentiable one_ne_zero x)
   rw [setIntegral_eq_integral_of_forall_compl_eq_zero]
   · simpa using h1
   · intro x hx

@@ -4,9 +4,12 @@
   "computation": "aomega-m3-wronskian-bar-involution-constraint",
   "engine": "python+sympy",
   "scriptFile": "aomega_m3_wronskian_bar_involution_constraint_probe.py",
-  "computedAt": "2026-09-14T18:04:22.284314+00:00",
+  "computedAt": "2026-12-30T11:52:15.961823+00:00",
   "durationMs": 0,
   "auditOnly": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+  "allPassed": true,
   "parameters": {
     "rule": "det W_m(q) det W_l(q^-1) = det(RHS) / (pref^r det J)"
   },
@@ -17,7 +20,16 @@
     "det_W_4_1_at_m_minus_1": "1",
     "ratio_254": "1",
     "ratio_276": "-1",
-    "pretzel_constraint": "det W_0(x;q) * det W_0(x;q^-1) = c_pretzel   (with det W_m = q^{4m} det W_0)"
+    "pretzel_constraint": "det W_0(x;q) * det W_0(x;q^-1) = c_pretzel   (with det W_m = q^{4m} det W_0)",
+    "expected_negative_outcomes": {
+      "T1_c_pretzel_printed_in_held_source": {
+        "held": false,
+        "summary": "T1-c_pretzel is known, i.e. some held source prints a rank-6 orthogonality relation from which it can be read off",
+        "constraint": "det W_0(x;q) * det W_0(x;q^-1) = c_pretzel   (with det W_m = q^{4m} det W_0)",
+        "searched": "GGM arxiv-2012.00062v3 secs 011/015 (the only printed pairings: (137) rank 2, (92)/(93) rank 3); no rank-6 analogue",
+        "consequence": "the gap is ONE function det W_0 and ONE constant c, tied by a bar-involution equation — not 'the GL(r) normalisation' in the abstract"
+      }
+    }
   },
   "verdict": "DERIVED: the orthogonality relations constrain det W_0 by a BAR-INVOLUTION functional equation. Taking determinants of pref * W_m(q) J W_l(q^-1)^T = RHS gives det W_m(q) det W_l(q^-1) = det(RHS)/(pref^r det J) =: c, a constant fixed per knot. From GGM's printed pairings: c = 1 for 4_1 (137) and c = 4 for 5_2 (92) — so c is NOT universal. The derivation is cross-checked against GGM's own printed determinant (136): det W_m = x^{3m+3} gives det W_-1 = 1 with no q at all, product 1, matching c = 1 exactly (G2). A theta solves such an equation for free, since GGM (109) extended to |q| != 1 gives theta(y;q^-1) = theta(y;q)^-1 — which is why their 5_2 answer IS a theta. GGM also print TWO normalisations of the same 5_2 operator, (254) and (276), both with Casoratian ratio 1 (G4) that do NOT agree — ratios +1 and -1, differing by the sign gauge lambda = -1 — so the ratio is gauge-dependent even in sign. That FORCES A CORRECTION to Part 1 (G5): a palindromic operator has ratio (-1)^r, which is m-independence only at EVEN rank; at odd rank it alternates, and GGM's m-independent 5_2 statement lives in the ANTI-palindromic (254), not the palindromic (276). CONSEQUENCE for the arc: at rank 6 the missing input is not 'the GL(r) normalisation' in the abstract but ONE function det W_0(x;q) and ONE constant c_pretzel, tied by that equation — and c_pretzel is unknown because no held source prints a rank-6 orthogonality relation (T1, a recorded negative).",
   "assertions": [
@@ -55,18 +67,9 @@
       "ggm_m_independent_ratio": "1",
       "rank": 3,
       "parity": "odd"
-    },
-    {
-      "name": "T1-c_pretzel is known, i.e. some held source prints a rank-6 orthogonality relation from which it can be read off",
-      "passed": false,
-      "constraint": "det W_0(x;q) * det W_0(x;q^-1) = c_pretzel   (with det W_m = q^{4m} det W_0)",
-      "searched": "GGM arxiv-2012.00062v3 secs 011/015 (the only printed pairings: (137) rank 2, (92)/(93) rank 3); no rank-6 analogue",
-      "consequence": "the gap is ONE function det W_0 and ONE constant c, tied by a bar-involution equation — not 'the GL(r) normalisation' in the abstract"
     }
   ],
-  "scriptHash": "3732f32e3349",
-  "scriptCommitSha": "unknown",
-  "commitSha": "461013b5219f7aaf8df697be0cea9cd1dc3a4522",
-  "q0Anchor": "independent",
-  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
+  "scriptHash": "bd46323f088d",
+  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
 }

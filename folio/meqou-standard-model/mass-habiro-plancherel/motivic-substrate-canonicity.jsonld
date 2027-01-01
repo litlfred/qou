@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-motivic-base-ring-canonicity",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:motivic-base-ring-canonicity",
+  "kind": "remark",
+  "title": "Canonicity, realizations, and scope of the motivic base ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-motivic-base-ring",
+    "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",
+    "papers/meqou-foundations/blocks/def-adelic-base-ring",
+    "papers/meqou-foundations/blocks/def-arc-space",
+    "papers/meqou-standard-model/blocks/def-motivic-mass-measure"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-motivic-base-ring",
+  "cites": [
+    "references/kontsevich1995",
+    "references/denef-loeser2001"
+  ],
+  "tags": [
+    "motivic",
+    "substrate",
+    "realization-tower",
+    "adelic",
+    "habiro"
+  ],
+  "text": "motivic-substrate-canonicity.md",
+  "provenance": "authored"
+}

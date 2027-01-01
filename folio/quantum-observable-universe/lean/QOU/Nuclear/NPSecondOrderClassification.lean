@@ -394,8 +394,9 @@ theorem laurent : BarAug (T 1 : ℤ[T;T⁻¹]) (T (-1)) (invert : ℤ[T;T⁻¹] 
   reg y h := by
     rcases mul_eq_zero.1 h with h | h
     · exfalso
-      have h1 : (T 1 : ℤ[T;T⁻¹]) 1 = (T 0 : ℤ[T;T⁻¹]) 1 := by rw [sub_eq_zero.1 h, T_zero]
-      rw [T_apply, T_apply] at h1
+      have h1 : (T 1 : ℤ[T;T⁻¹]).coeff 1 = (T 0 : ℤ[T;T⁻¹]).coeff 1 := by
+        rw [sub_eq_zero.1 h, T_zero]
+      change (Finsupp.single (1 : ℤ) (1 : ℤ)) 1 = (Finsupp.single (0 : ℤ) (1 : ℤ)) 1 at h1
       simp at h1
     · exact h
 

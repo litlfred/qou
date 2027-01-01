@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-many-body-terms",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-many-body-terms",
+  "kind": "proposition",
+  "title": "Terms of many bodies",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-cell-term",
+    "papers/meqou-standard-model/blocks/thm-cell-expansion-exhaustive",
+    "papers/meqou-standard-model/blocks/thm-cell-expansion-connected",
+    "papers/meqou-annexes/blocks/prop-sm-pair-terms"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-many-body-terms"
+  ],
+  "tags": [
+    "completeness",
+    "cell-expansion",
+    "sector"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermAddresses.terms_of_many_bodies",
+  "text": "sm-many-body-terms.md",
+  "provenance": "authored"
+}

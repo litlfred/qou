@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T13:47:25.095504+00:00",
-  "commitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T03:16:03.924262+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "m_e_in_codata_2022_window",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 367,
+  "durationMs": 5,
   "computation": "codata-masses",
   "scriptFile": "codata_masses.py",
-  "scriptHash": "1972bf11d290",
-  "scriptCommitSha": "064f3875e3c9a17b9555ab28456c01188f95a84f",
+  "scriptHash": "88a0ffd865be",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -41,13 +41,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
