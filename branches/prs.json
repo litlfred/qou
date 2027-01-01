@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:57:24Z",
- "generatedBy": "preview-index.yml run 53212454139",
+ "generatedAt": "2027-01-01T23:00:37Z",
+ "generatedBy": "preview-index.yml run 53212834555",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,6 +75,122 @@
  },
  "prs": [
   {
+   "number": 22604,
+   "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9801db2e239e95dbf7513023cee3d15d6d757a90",
+   "branch": "claude/b9cj-cj04-cj06-remarks-2027-01-01",
+   "updatedAt": "2027-01-01T23:00:23Z",
+   "createdAt": "2027-01-01T20:26:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22672,
+   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
+   "stage": "draft",
+   "labels": [],
+   "head": "2c3c3e8bba8931a4a4d4df760764a504732108e5",
+   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
+   "updatedAt": "2027-01-01T23:00:02Z",
+   "createdAt": "2027-01-01T22:39:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22619,
+   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
+   "stage": "ready",
+   "labels": [],
+   "head": "0955b9ce4160ea35fbc305efe134dce3c3b86771",
+   "branch": "claude/selected-choices-lean-2027-01-01",
+   "updatedAt": "2027-01-01T22:59:49Z",
+   "createdAt": "2027-01-01T20:47:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22527,
+   "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
+   "stage": "ready",
+   "labels": [],
+   "head": "f31a787029e5d193c7b5314b18f14cfefc4139a3",
+   "branch": "claude/h1e0-relabel-shell-conjectures",
+   "updatedAt": "2027-01-01T22:59:18Z",
+   "createdAt": "2027-01-01T17:55:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22665,
+   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
+   "stage": "ready",
+   "labels": [],
+   "head": "5242f4bdd26a4ade7ded57a17d1899f9c92f5464",
+   "branch": "claude/mass-table-better-side-2027-01-01",
+   "updatedAt": "2027-01-01T22:58:57Z",
+   "createdAt": "2027-01-01T22:24:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22685,
+   "title": "Scorecard: repair rows left on renamed nuclear conjectures (main red after #22538)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a1e7abcf5f509bd295fd454ea2ca8c4fe09fdf97",
+   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
+   "updatedAt": "2027-01-01T22:58:23Z",
+   "createdAt": "2027-01-01T22:58:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "9fe7c412a6450c71b3b5f6ab0d92ac19b65bed73",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-01T22:58:16Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
+   }
+  },
+  {
+   "number": 22649,
+   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "326a79924859b9e01af0f3402c1c44830a7b9f82",
+   "branch": "claude/observation-to-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T22:57:48Z",
+   "createdAt": "2027-01-01T21:58:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
    "number": 22674,
    "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
    "stage": "draft",
@@ -132,21 +248,6 @@
    "thread": {}
   },
   {
-   "number": 22669,
-   "title": "Braids, operators and particles as ribbons on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "ec69b1fac076197cd213ceeb2823059f2b399888",
-   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
-   "updatedAt": "2027-01-01T22:55:55Z",
-   "createdAt": "2027-01-01T22:29:57Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
-   }
-  },
-  {
    "number": 22683,
    "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them (carries #22588 to main)",
    "stage": "ready",
@@ -159,21 +260,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
-   "number": 22545,
-   "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
-   "stage": "ready",
-   "labels": [],
-   "head": "de72502f5291b0b174ee93b0eb6871d0cf855136",
-   "branch": "claude/dtg4-inner-box-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:55:25Z",
-   "createdAt": "2027-01-01T18:34:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -205,18 +291,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 22527,
-   "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
-   "stage": "ready",
-   "labels": [],
-   "head": "af2114fbca45489e3bd84159cf009b90eb2f0f25",
-   "branch": "claude/h1e0-relabel-shell-conjectures",
-   "updatedAt": "2027-01-01T22:51:58Z",
-   "createdAt": "2027-01-01T17:55:22Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22679,
@@ -259,18 +333,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22672,
-   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "7e4baf43e5b33c4d88c087712441af9f61bccd78",
-   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
-   "updatedAt": "2027-01-01T22:45:21Z",
-   "createdAt": "2027-01-01T22:39:04Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22552,
@@ -329,23 +391,6 @@
    "branch": "claude/exposition-order-2027-01-01",
    "updatedAt": "2027-01-01T22:42:11Z",
    "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22649,
-   "title": "Measurement and Observation in Volume 0, without particles (contains #21687)",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
-   "branch": "claude/observation-to-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T22:41:06Z",
-   "createdAt": "2027-01-01T21:58:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -476,21 +521,6 @@
    "thread": {}
   },
   {
-   "number": 22619,
-   "title": "Nuclear calculation without two selected choices; count every remaining choice once",
-   "stage": "ready",
-   "labels": [],
-   "head": "6b2d16671e795f293d6b1dd4af8a98bd6779d12b",
-   "branch": "claude/selected-choices-lean-2027-01-01",
-   "updatedAt": "2027-01-01T22:26:12Z",
-   "createdAt": "2027-01-01T20:47:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
    "number": 22667,
    "title": "feat(lean): column rule and list of the simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
    "stage": "draft",
@@ -513,21 +543,6 @@
    "createdAt": "2027-01-01T22:24:48Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22665,
-   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
-   "stage": "ready",
-   "labels": [],
-   "head": "a16b1902d327ab86912fc935e54d4c53dc7ed52f",
-   "branch": "claude/mass-table-better-side-2027-01-01",
-   "updatedAt": "2027-01-01T22:24:36Z",
-   "createdAt": "2027-01-01T22:24:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
   },
   {
    "number": 22662,
@@ -567,18 +582,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
    }
-  },
-  {
-   "number": 22604,
-   "title": "Relabel 4 leftover b9cj conjectures as remarks (readings and negative results)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c22c37a0aff4fe8710191652e5a94703efccdf24",
-   "branch": "claude/b9cj-cj04-cj06-remarks-2027-01-01",
-   "updatedAt": "2027-01-01T21:09:49Z",
-   "createdAt": "2027-01-01T20:26:27Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22614,
