@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:53:44Z",
- "generatedBy": "preview-index.yml run 53218912323",
+ "generatedAt": "2027-01-01T23:57:45Z",
+ "generatedBy": "preview-index.yml run 53219463350",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -70,20 +70,20 @@
  },
  "prs": [
   {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
+   "number": 22685,
+   "title": "Scorecard: relabel the 24 nuclear rows Selected (owner card 2027-01-01)",
    "stage": "merge",
    "labels": [
     "ready-to-merge"
    ],
-   "head": "b8c4d4941225c322f7a8e7784b451b63cc44f62a",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T23:51:54Z",
-   "createdAt": "2027-01-01T03:40:09Z",
+   "head": "8f784d10fc3ed66547d1db4d5c00c63d5877d420",
+   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
+   "updatedAt": "2027-01-01T23:57:04Z",
+   "createdAt": "2027-01-01T22:58:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
@@ -245,21 +245,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22685,
-   "title": "Scorecard: relabel the 24 nuclear rows Selected (owner card 2027-01-01)",
-   "stage": "ready",
-   "labels": [],
-   "head": "090eb05ff2e83f55940ee91ca8793de529f696c8",
-   "branch": "claude/scorecard-nuclear-repair-2027-01-01",
-   "updatedAt": "2027-01-01T23:08:37Z",
-   "createdAt": "2027-01-01T22:58:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
    }
   },
   {
