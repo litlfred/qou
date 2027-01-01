@@ -983,6 +983,17 @@ for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
                       + " (owner cards 2027-01-01); before that: " + _old[3])
         NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
 
+# Owner card 2027-01-01 17:26:50Z ("Yes, a definition"): the unit of the generator mode is a choice of the
+# model, now def:linear-spectral-measure. Every row that still rested on it is Selected. No number changes.
+GENERATOR_MODE_UNIT_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid in [r for r, c in CONJECTURES.items() if "conj:linear-spectral-measure" in c]:
+    _old = ROWS[_rid]
+    assert _old[0] == "Conditional", (_rid, _old[0])
+    ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                  "rests on a choice of the model, stated in def:linear-spectral-measure"
+                  " (owner cards 2027-01-01); before that: " + _old[3])
+    GENERATOR_MODE_UNIT_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the
 # production Coulomb (FCC site sum, owner card 2026-12-07, issue #12889).

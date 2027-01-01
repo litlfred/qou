@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/thm-equatorial-polar-kinetic-and-simplicial-hodge",
     "papers/meqou-standard-model/blocks/conj-one-cell-edge-share-rule",
     "papers/meqou-standard-model/blocks/conj-three-strand-port-cap",
-    "papers/meqou-standard-model/blocks/conj-linear-spectral-measure"
+    "papers/meqou-standard-model/blocks/def-linear-spectral-measure"
   ],
   "cites": [
     "references/wigner1937",
