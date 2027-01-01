@@ -285,6 +285,22 @@
         },
         "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
         "evidence": "Narrowed to the genus arithmetic on Sigma_4; embedding cited from prop:torus-embeddable-complete; lean.ref bring_trefoil_cinquefoil_channel matches; lean-direct exit 0, no axioms."
+      },
+      {
+        "field_hash": {
+          "md": "0f541307ddb8",
+          "ts": "421b7b59074d",
+          "lean": "5cd21ae2569a",
+          "lean_statement": "888c1a471c8b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "70aaecf18a07c07612aa08a0c2671073fd0b6d62",
+        "notes": "Only the target or the wording of one cross-reference changed (the cited block was merged into prop:torus-knot-generators, or prop:em-coupling-projection was retitled). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
       }
     ],
     "proof-rater-strategy-clarity": [

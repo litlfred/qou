@@ -14,7 +14,6 @@ export default proposition({
     // until 2026-08-30 — the dependency was recorded in prose only
     // (bean `qou-s3zd`). Not transitively reachable, so not redundant.
     "def:borromean-quark",
-    "prop:q-beta-cos-resummation",
   ],
   cites: [
     "wenzl1988",

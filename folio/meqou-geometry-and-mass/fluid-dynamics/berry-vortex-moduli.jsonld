@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Berry phase on the vortex moduli space",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-helicity-conservation"
+    "papers/meqou-geometry-and-mass/blocks/prop-helicity-conservation"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/rem-geodesic-vortices",
   "cites": [

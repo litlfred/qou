@@ -156,7 +156,7 @@ def main() -> int:
                     "value": mp.nstr(test, 12),
                     "abs_diff": mp.nstr(diff, 8),
                 })
-    matches.sort(key=lambda m: float(m["abs_diff"]))
+    matches.sort(key=lambda m: mp.mpf(m["abs_diff"]))
     w.add_data("ansatz_scan_top10", matches[:10])
     print("\n  Structured ansatz scan top 3 (a·G·h^k + b·h^(k+1)):")
     for m in matches[:3]:

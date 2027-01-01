@@ -368,6 +368,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "fb649c58f1f4",
+          "ts": "1cad0e1d8eec",
+          "lean": "8c53fc383b1c",
+          "lean_statement": "0a71ed6458a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "70aaecf18a07c07612aa08a0c2671073fd0b6d62",
+        "notes": "Only the target or the wording of one cross-reference changed (the cited block was merged into prop:torus-knot-generators, or prop:em-coupling-projection was retitled). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
       }
     ],
     "proof-rater-strategy-clarity": [

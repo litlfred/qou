@@ -26,7 +26,7 @@ $$
   (q + q^{-1})^2 - 1.
 $$
 
-Under [the ring-closure barrier conjecture](#conj:ring-closure-barrier) the :refterm[crossing energy]{#crossing-energy} is proportional to this polynomial, strictly less than the weight of 6 separate Hopf links.
+Under [the ring-closure barrier reading](#rem:ring-closure-barrier) the :refterm[crossing energy]{#crossing-energy} is proportional to this polynomial, strictly less than the weight of 6 separate Hopf links.
 
 **Bond order equalisation.**
 Alongside the six localised $\mathrm{C}$--$\mathrm{C}$ $\sigma$ bonds of the ring backbone, the threading link distributes the $\pi$ binding uniformly across all six carbons, producing equal bond lengths and equal bond orders of $3/2$.

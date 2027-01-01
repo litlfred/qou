@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/conj-levi-degeneracy"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-tower",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-tower",
   "tags": [
     "navier-stokes",
     "obstruction",

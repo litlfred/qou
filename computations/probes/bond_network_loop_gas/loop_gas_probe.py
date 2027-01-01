@@ -22,7 +22,7 @@ import mpmath as mp  # noqa: E402
 import networkx as nx  # noqa: E402
 import bond_word_cupcap_probe as B  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps(60)
 q0 = mp.mpf(B.q.mid().str(80, radius=False))
@@ -137,8 +137,8 @@ def main():
         s, l = L(G, lab, W0, n3, d0)
         s1, l1 = L(G, lab, W1, 3, 2)
         out["T2"][nm] = {"S_q0": mp.nstr(s, 20), "L_q0": mp.nstr(l, 12), "S_1": str(s1), "L_1": mp.nstr(l1, 12) if l1 is not None else None}
-    print(json.dumps(out["T2"], indent=1, default=_mpf_strict_json_default))
-    (HERE / "stage1.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out["T2"], indent=1))
+    atomic_write_json(HERE / "stage1.out.json", out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

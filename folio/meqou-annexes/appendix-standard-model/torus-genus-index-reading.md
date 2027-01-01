@@ -1,6 +1,6 @@
 A torus knot $T(p, r)$ with $2 \le p < r$ and $\gcd(p, r) = 1$ has Seifert genus $g$ with $2g = (p-1)(r-1)$, by the [genus formula for torus links](#meqou-foundations:prop:positive-braid-genus). With $g$ given by this formula, in this normal form:
 
-1. The torus knots of genus $4$ are exactly $T(2,9)$ and $T(3,5)$. This is the [genus-four classification](#meqou-standard-model:prop:torus-knot-genus-four-unique) again.
+1. The torus knots of genus $4$ are exactly $T(2,9)$ and $T(3,5)$. This is the [genus-four classification](#meqou-geometry-and-mass:prop:torus-knot-generators) again.
 2. The only torus knot of genus $1$ is the trefoil $T(2,3)$.
 3. For $r > 2$, $T(2, r)$ has genus $g$ if and only if $r = 2g+1$.
 4. Both $T(2,9)$ and $T(3,5)$ have genus $4$, so the 2-strand knot is not the only torus knot of that genus.

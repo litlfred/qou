@@ -26,7 +26,7 @@ from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, atomic_write_json  # noqa: E402
 from simplicial_regime_topological_splice_probe import CHAMBER_ORDERED_SUBSHELLS_30  # noqa: E402
 from tetrahedral_3d_simplicial_binding import compute_k2_slot1_invariants  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
@@ -126,9 +126,8 @@ def main() -> int:
                "ratio_212_210": mp.nstr(ratio, 8), "rows": rows,
                "exploratory_gap_scan": scan, "uncorrelated_pair_ceiling_212Po": mp.nstr(ceiling, 10),
                "checks": {k: bool(v) for k, v in checks.items()}}
-        (_HERE / "arm-levels.witness.json").write_text(
-            json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default) + "\n", encoding="utf-8")
-        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+        atomic_write_json(_HERE / "arm-levels.witness.json", q0_stamped(out, "proton"), indent=1, ensure_ascii=True)
+        print(json.dumps(out, indent=1))
         return 0
 
 if __name__ == "__main__":

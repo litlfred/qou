@@ -21,7 +21,7 @@ export default table({
     "meqou-annexes:prop:even-strand-generation",
     "meqou-annexes:prop:strand-slot-separates-gen1",
     "meqou-annexes:prop:slot-from-even-shape",
-    "meqou-standard-model:conj:weinberg-angle-categorical",
+    "meqou-standard-model:rem:weinberg-angle-categorical",
     "sec:introduction-named-choices",
   ],
   tags: ["introduction", "eightfold-way", "standard-model", "summary-table"],
