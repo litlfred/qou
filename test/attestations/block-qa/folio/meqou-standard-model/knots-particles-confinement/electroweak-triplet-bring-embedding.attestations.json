@@ -137,6 +137,22 @@
         "reviewed_tree": "675f8a8b2c233dedd9dc860743879e4e54e00357",
         "evidence": "Statement and proof unchanged since the verdict of agreement-rereview-14397; only the sentence on minimality after the proof changed: it now refers to prop:positive-braid-genus (Lean: braidSurface_minimal_of_positive) in place of a citation.",
         "notes": "Diff read against the Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "17472ebbdddf",
+          "ts": "0c6f30f6a80d",
+          "lean": "755f80bd0545",
+          "lean_statement": "baf41667d2ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "198369fccb4928cd7ee6560e2c34e07f5852f4af",
+        "notes": "Only the target of one cross-reference changed (prop:torus-embeddable-complete was merged into prop:torus-knot-generators, part 3). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
       }
     ],
     "milnor-amalgamated-flow": [

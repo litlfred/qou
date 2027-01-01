@@ -1120,6 +1120,20 @@
           "reviewed_at": "2026-12-15T20:49:32.765Z",
           "md": "4c9af8bd5272"
         }
+      },
+      {
+        "field_hash": {
+          "md": "d1133da8ed84",
+          "ts": "9e4723b8c9f8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "198369fccb4928cd7ee6560e2c34e07f5852f4af",
+        "notes": "Only the target of one cross-reference changed (prop:torus-embeddable-complete was merged into prop:torus-knot-generators, part 3). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
       }
     ],
     "proof-statement-integrity": [

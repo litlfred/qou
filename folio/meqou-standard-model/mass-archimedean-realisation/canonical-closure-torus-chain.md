@@ -10,9 +10,15 @@ $\sigma^{-1}$ branch to $L9a21$ and $L11n202$. Each $N_k$ has bridge number
 $3$, and*
 
 $$
-  b(L) = 2A+1,
-  \qquad \inf_{\text{isotopy class}} \int \kappa\, ds \;=\; 2\pi\,(2A+1).
+  b(L) \;\ge\; 2A+1 .
 $$
+
+The [upper bound](#prop:canonical-closure-bridge-upper-bound) $b(L) \le 2A+1$ is proved, so the conjecture is equivalent to
+$$
+  b(L) = 2A+1,
+  \qquad \inf_{\text{isotopy class}} \int \kappa\, ds \;=\; 2\pi\,(2A+1),
+$$
+the second by [Milnor's theorem](#meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number).
 
 **The nucleon pieces**
 

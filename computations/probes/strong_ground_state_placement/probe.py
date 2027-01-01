@@ -149,7 +149,9 @@ def main():
         b_strong = bp - bs + ec
         ecv = OD.coulomb_site_sum(Z, A); set_compute_dps(OD.WORK_DPS)
         oct_ = O.oct_term(Z, A - Z, "OV-any"); set_compute_dps(OD.WORK_DPS)
-        s0 = P.strong(Z, A - Z, "S0"); s_pref = P.strong(Z, A - Z, VAR); set_compute_dps(OD.WORK_DPS)
+        # The mass table takes the better-bound of the two placements (owner card 2027-01-01 20:19Z); read the row there.
+        s0, side = max((P.strong(z, A - z, "S0"), z) for z in {Z, A - Z})
+        s_pref = P.strong(side, A - side, VAR); set_compute_dps(OD.WORK_DPS)
         s_avg = strong_avg(Z, A - Z)
         sg, it = ground_state(A, Z, pref_placement(A, Z)); iters[(A, Z)] = it
         s_gs = strong_mp(A, sg)
