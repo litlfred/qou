@@ -7060,6 +7060,7 @@ import QOU.StandardModel.SecondCrossingInvariant
 import QOU.StandardModel.Sector5QEDRunning
 import QOU.StandardModel.SectorLeptoquarkElimination
 import QOU.StandardModel.SectorTracialStateUniqueness
+import QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence
 import QOU.StandardModel.SignBitsAreConventions
 import QOU.StandardModel.SignBitsRelativeSigns
 import QOU.StandardModel.SirlinDeltaRVeltmanTopScreeningAndMWBridge
