@@ -20,7 +20,6 @@ export default definition({
   // consequence of the braiding being binary.
   uses: [
     "meqou-foundations:def:categorical-hamiltonian",
-    "prop:nuclear-groebner-reduction",
     "prop:pairwise-interaction-decomposition",
     "meqou-foundations:rem:r-matrix-braiding",
   ],

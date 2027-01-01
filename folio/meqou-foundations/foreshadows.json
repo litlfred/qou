@@ -22,12 +22,12 @@
     "conj:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
         "def:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
         "def:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:proton-borromean-assembly"
       ]
     },
     "conj:archimedean-functor-uniqueness": {
@@ -139,7 +139,7 @@
         "rem:phi-q-aj-machinery-identification-details"
       ]
     },
-    "conj:proton-borromean-assembly": {
+    "def:proton-borromean-assembly": {
       "derived": [
         "def:muon-lepton-relation"
       ],
@@ -861,12 +861,12 @@
     },
     "prop:brane-boundary": {
       "derived": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ],
       "declared": [],
       "effective": [
-        "conj:brane-boundary-exceptional-object",
+        "prop:brane-boundary-exceptional-object",
         "rem:brane-boundary-chirality-interface"
       ]
     },
@@ -1351,47 +1351,47 @@
       "derived": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
         "def:muon-lepton-relation",
-        "conj:neutron-lifetime-weak-bridge",
-        "conj:neutron-outer-radiative-dressing",
+        "rem:neutron-lifetime-weak-bridge",
+        "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
-        "conj:nine-strand-hopf-quantum",
+        "rem:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ],
       "declared": [],
       "effective": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
         "def:muon-lepton-relation",
-        "conj:neutron-lifetime-weak-bridge",
-        "conj:neutron-outer-radiative-dressing",
+        "rem:neutron-lifetime-weak-bridge",
+        "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
-        "conj:nine-strand-hopf-quantum",
+        "rem:nine-strand-hopf-quantum",
         "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
         "conj:watson-fcc-thomson-blob-coulomb",
-        "conj:weak-axial-cabibbo-cayley"
+        "def:weak-axial-cabibbo-cayley"
       ]
     },
     "prose:chapter-overview": {
@@ -2791,12 +2791,12 @@
     },
     "sec:conditional-hypotheses-preamble": {
       "derived": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ],
       "declared": [],
       "effective": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ]
     },

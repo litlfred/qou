@@ -11,8 +11,8 @@ export default theorem({
   uses: [
     "conj:kashaev-volume-conjecture",
     "thm:coloured-jones-twist-knots",
-    "thm:volume-conjecture-figure-eight-borromean",
-    "thm:torus-knot-kashaev-invariants",
+    "meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture",
+    "meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero",
     "thm:five-two-complement",
     "prop:five-two-volume-constant",
     "prop:figure-eight-volume-below-five-two",

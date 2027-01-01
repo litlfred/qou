@@ -28,8 +28,18 @@ Refs:
 Output: option-e-v7-involution-aware.witness.json
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import json
-import math
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -76,7 +86,7 @@ N_STRANDS = {"D": 6, "T": 9, "3He": 9}
 def dim_sn(lam):
     lam = list(lam)
     n = sum(lam)
-    num = math.factorial(n)
+    num = _factorial(n)
     den = 1
     for i in range(len(lam)):
         for j in range(lam[i]):
@@ -217,11 +227,11 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
 
     print(f"=== Scales ===")
-    print(f"  m_e   = {float(M_E_MEV):.6f}")
-    print(f"  μ₀    = {float(MU_0):.6f}")
-    print(f"  m_π   = {float(M_PI_MEV):.6f}")
-    print(f"  ℏ_q   = {float(H_Q):.6f}")
-    print(f"  q_0   = {float(Q_0):.6f}\n")
+    print(f"  m_e   = {_df(M_E_MEV):.6f}")
+    print(f"  μ₀    = {_df(MU_0):.6f}")
+    print(f"  m_π   = {_df(M_PI_MEV):.6f}")
+    print(f"  ℏ_q   = {_df(H_Q):.6f}")
+    print(f"  q_0   = {_df(Q_0):.6f}\n")
 
     # Compute involution quantities per atom
     atom_invol = {}
@@ -277,12 +287,12 @@ def main() -> int:
     print(f"  {'Formula':45s}  D err     T err     ³He err   max")
     for name, r in sorted_results[:10]:
         marker = "  ✓✓" if r["max_err_pct"] <= 2 else "  ✓" if r["max_err_pct"] <= 10 else "   "
-        print(f"{marker} {name:45s}  {float(r['D']['err_pct']):+7.1f}%  "
-              f"{float(r['T']['err_pct']):+7.1f}%  {float(r['3He']['err_pct']):+7.1f}%  "
-              f"{float(r['max_err_pct']):5.1f}%")
+        print(f"{marker} {name:45s}  {_df(r['D']['err_pct']):+7.1f}%  "
+              f"{_df(r['T']['err_pct']):+7.1f}%  {_df(r['3He']['err_pct']):+7.1f}%  "
+              f"{_df(r['max_err_pct']):5.1f}%")
 
     # Mirror pair specifically
-    print(f"\n=== Mirror pair ³H - ³He difference (target {float(AME_MeV['T'] - AME_MeV['3He']):.4f} MeV) ===")
+    print(f"\n=== Mirror pair ³H - ³He difference (target {_df(AME_MeV['T'] - AME_MeV['3He']):.4f} MeV) ===")
     diff_target = AME_MeV["T"] - AME_MeV["3He"]
     mirror_results = {}
     for sname, scale in scales:
@@ -299,7 +309,7 @@ def main() -> int:
     print(f"  {'Formula':50s}  diff      err")
     for name, r in sorted_mirror[:10]:
         marker = "  ✓✓" if abs(r["err_pct"]) <= 2 else "  ✓" if abs(r["err_pct"]) <= 10 else "   "
-        print(f"{marker} {name:50s}  {float(r['diff_MeV']):+9.4f}  {float(r['err_pct']):+8.2f}%")
+        print(f"{marker} {name:50s}  {_df(r['diff_MeV']):+9.4f}  {_df(r['err_pct']):+8.2f}%")
 
     scale_strs = {
         "m_e": fmt_datum(M_E_MEV, 11),
@@ -372,8 +382,8 @@ def main() -> int:
     print(f"\nWrote {out_path}")
 
     print(f"\n=== Summary ===")
-    print(f"  Best absolute closure: {sorted_results[0][0]} (max err {float(sorted_results[0][1]['max_err_pct']):.1f}%)")
-    print(f"  Best mirror closure:   {sorted_mirror[0][0]} (err {float(sorted_mirror[0][1]['err_pct']):+.2f}%)")
+    print(f"  Best absolute closure: {sorted_results[0][0]} (max err {_df(sorted_results[0][1]['max_err_pct']):.1f}%)")
+    print(f"  Best mirror closure:   {sorted_mirror[0][0]} (err {_df(sorted_mirror[0][1]['err_pct']):+.2f}%)")
     return 0
 
 

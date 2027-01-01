@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:binding-qbeta-complex-volume",
+  interprets: "rem:binding-qbeta-complex-volume",
   label: "rem:channel-rotation-askey-lit",
   title:
     "The channel rotation in the Askey scheme: same eigenfunctions rotated, different measures",
@@ -10,7 +10,7 @@ export default remark({
     validation: "leanok",
   },
   uses: [
-    "conj:binding-qbeta-complex-volume",
+    "rem:binding-qbeta-complex-volume",
     "meqou-foundations:prop:q-gaussian-obstruction-at-q0",
     "prop:q-tetrahedron-algebra-leonard-hinge-bridge",
   ],
@@ -38,6 +38,6 @@ export default remark({
     "fibre-level",
   ],
   authorNotes: [
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We formalize this generically over a commutative ring $R$ equipped with a bar involution $\\sigma$ and a formal rotation element $\\iota$ satisfying $\\iota^2 = -1$. The Lean declaration `rotation_step` (sibling to [Complex-volume unification](#conj:binding-qbeta-complex-volume)) encodes this: a sequence\n\nis proved as `eigencolumn_eq_overlap`.\n\nis axiomatized by the conjecture class `ChannelLeonardDuality`." },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): We formalize this generically over a commutative ring $R$ equipped with a bar involution $\\sigma$ and a formal rotation element $\\iota$ satisfying $\\iota^2 = -1$. The Lean declaration `rotation_step` (sibling to [Complex-volume unification](#rem:binding-qbeta-complex-volume)) encodes this: a sequence\n\nis proved as `eigencolumn_eq_overlap`.\n\nis axiomatized by the conjecture class `ChannelLeonardDuality`." },
   ],
 });

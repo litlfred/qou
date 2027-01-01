@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-adjoint-triplet-quadratic-extension",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:adjoint-triplet-quadratic-extension",
+  "kind": "proof",
+  "title": "Proof of the adjoint triplet Lie bracket and scalar commutant on the quadratic extension",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-adjoint-triplet-quadratic-extension"
+  ],
+  "text": "adjoint-triplet-quadratic-extension-proof.md",
+  "provenance": "authored"
+}

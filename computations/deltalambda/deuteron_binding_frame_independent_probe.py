@@ -114,7 +114,7 @@ def main() -> int:
         "1/(1-t)(1+h^2)  (corpus resummed)": (1 + h ** 2) / (1 - t),
         "q  (hbar->q-1, bar-conj)": q,
     }
-    errs = {name: float((val * E0 - B) / B * 100) for name, val in forms.items()}
+    errs = {name: float((val * E0 - B) / B * 100) for name, val in forms.items()}  # float64-ok: frozen witness JSON float errs_pct (zero-drift)
     motivated = {k: e for k, e in errs.items() if "naive" not in k}
     spread_lo, spread_hi = min(motivated.values()), max(motivated.values())
     honest_acc = max(abs(spread_lo), abs(spread_hi))

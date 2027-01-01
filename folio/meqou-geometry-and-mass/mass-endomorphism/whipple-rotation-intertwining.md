@@ -1,4 +1,4 @@
-*The archimedean shadow of the fibre-level channel rotation
+*This remark records a reading, not a derived statement.* *The archimedean shadow of the fibre-level channel rotation
 $(x, q) \mapsto (ix, q^{-1})$ acts on the toroidal channel family
 $P^{\mu}_{\nu - 1/2}(\cosh\eta)\, e^{i\mu\theta} e^{i\nu\varphi}$ as the
 Whipple degree–order exchange: it swaps the two winding gradings
@@ -24,8 +24,7 @@ $$
   $C(\nu+1, \mu)/C(\nu,\mu) = -1/(\nu+\mu+\tfrac{1}{2})$ carry a single
   $\Gamma(\nu+\mu+\tfrac{1}{2})$ with an alternating $\nu$-sign
   \cite{whipple1917};
-- the constant's full Gamma structure is a symbolic-exact structural
-  identity, verified on a grid of points: solving the two shift
+- the constant's full Gamma structure is Whipple's classical formula \cite{whipple1917}, here also checked on a grid of points: solving the two shift
   recurrences forces
   $C(\nu,\mu) = \sqrt{2/\pi}\;e^{-i\pi\nu}/\Gamma(\nu+\mu+\tfrac{1}{2})$,
   which matches the direct $60$-digit compute to $\sim 10^{-40}$ across a
@@ -46,10 +45,10 @@ Ismail–Masson pair \cite{ismail-masson1994}, the map carrying the bar-even
 recurrence to the bar-odd one, descends to the toroidal family *as* the
 Whipple exchange, i.e. that the two winding oscillations of a bound vortex
 pair are swapped by the aether bar involution. This is stated as
-a primary conjecture: the rotation swaps the two winding
+a reading: the rotation swaps the two winding
 gradings and is involutive on ladder data.
 
-Two consequences are *derived from* the conjecture (conditional on it):
+Two consequences are *derived from* the reading (conditional on it):
 
 - the along-loop winding is restored after a double
   rotation, so the winding pair $(\mu, \nu)$ is fixed by $\mathrm{rot}^2$
@@ -60,7 +59,7 @@ Two consequences are *derived from* the conjecture (conditional on it):
   coordinate swap: $(\mu(\mathrm{rot}\,x), \nu(\mathrm{rot}\,x)) =
   \mathrm{swap}(\mu(x), \nu(x))$. This is the exact discrete shadow of the
   Whipple degree–order exchange $(\mu, \nu) \mapsto (\nu, \mu)$, and a
-  consequence of the two swap components of the conjecture.
+  consequence of the two swap components of the reading.
 
 The archimedean *amplitude* of that exchange is fixed independently of the
 open identification: the grid-verified constant
@@ -75,7 +74,7 @@ recurrence-channel indices, the rotation that flips them, and a single shared
 winding function $\mathrm{windOf}$; the swap
 $\mathrm{windOf}(\mathrm{evenIdx}(\mathrm{rot}\,x)) =
 \mathrm{windOf}(\mathrm{oddIdx}\,x)$ then follows from the flip, not from an
-assumption. This does not close the conjecture: it
+assumption. This does not settle the reading: it
 moves the open content off the swap and onto (i) identifying the abstract
 channel flip with the channel-rotation step's $\mathrm{oddStep} \leftrightarrow
 \mathrm{evenStep}$ carry, and (ii) the residual involutivity: the order-2

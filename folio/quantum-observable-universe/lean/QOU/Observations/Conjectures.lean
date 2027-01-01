@@ -171,7 +171,7 @@ theorem standardPart_one_plus_epsilon :
     rwa [hdiff]
   exact (isFinite_decomposition hfin_one_plus).unique (standardPart_spec hfin_one_plus) hinf_diff
 
-/-! ## §4 — Upgraded Kernel 2: `BigBangHeatDeath` (`conj:bigbang-heatdeath`, `qou-g4x1` §B1) -/
+/-! ## §4 — Upgraded Kernel 2: `BigBangHeatDeath` (`rem:bigbang-heatdeath`, formerly `conj:`; `qou-g4x1` §B1) -/
 
 /-- Rational causal speed `c_q(q) = (q - 1)⁻¹` in `K`. -/
 noncomputable def surrealCausalSpeed {K : Type u} [SurrealBase K] (q : K) : K :=

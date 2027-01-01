@@ -24,6 +24,12 @@ nothing wired.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import os
 import pathlib
 import sys
@@ -119,8 +125,8 @@ def _markov_trace_3A_mp(Z: int, N: int) -> dict:
 # proton = (Z=1, N=0), neutron = (Z=0, N=1): single nucleon → 3 strands → H_3.
 p = _markov_trace_3A_mp(1, 0)
 n = _markov_trace_3A_mp(0, 1)
-print(f"proton  total tr_M = {float(p['total']):+.8e}  ({p['n_partitions']} partitions, {p['n_gens']} gens)")
-print(f"neutron total tr_M = {float(n['total']):+.8e}")
+print(f"proton  total tr_M = {_df(p['total']):+.8e}  ({p['n_partitions']} partitions, {p['n_gens']} gens)")
+print(f"neutron total tr_M = {_df(n['total']):+.8e}")
 
 pp = {tuple(r["partition"]): r for r in p["per_partition"]}
 nn = {tuple(r["partition"]): r for r in n["per_partition"]}
@@ -138,14 +144,14 @@ for s in shapes:
     sum_abs += abs(dc)
     rows_mp.append({"partition": list(s), "dim": dim, "chi_p": chi_p, "chi_n": chi_n,
                     "contrib_p": cp, "contrib_n": cn, "delta_contrib": dc})
-    print(f"  λ={str(s):>14} dim={dim} χ_p={float(chi_p):+.4e} χ_n={float(chi_n):+.4e} Δcontrib={float(dc):+.4e}")
+    print(f"  λ={str(s):>14} dim={dim} χ_p={_df(chi_p):+.4e} χ_n={_df(chi_n):+.4e} Δcontrib={_df(dc):+.4e}")
 
 scalar = n["total"] - p["total"]                       # coherent: extract AFTER Σ_λ
 ratio = abs(scalar) / sum_abs if sum_abs != 0 else mp.nan
-print(f"\n coherent   |Σ_λ Δcontrib_λ|  = |Δtr_M| = {float(abs(scalar)):.6e}")
-print(f" observe-last  Σ_λ |Δcontrib_λ|        = {float(sum_abs):.6e}")
-print(f" CANCELLATION RATIO (coherent/incoherent) = {float(ratio):.4f}"
-      + (f"   ⇒  {float(1/ratio):.1f}× suppression" if ratio and ratio < 1 else ""))
+print(f"\n coherent   |Σ_λ Δcontrib_λ|  = |Δtr_M| = {_df(abs(scalar)):.6e}")
+print(f" observe-last  Σ_λ |Δcontrib_λ|        = {_df(sum_abs):.6e}")
+print(f" CANCELLATION RATIO (coherent/incoherent) = {_df(ratio):.4f}"
+      + (f"   ⇒  {_df(1/ratio):.1f}× suppression" if ratio and ratio < 1 else ""))
 print(" Δcontrib sign per λ:",
       [(r["partition"], "+" if r["delta_contrib"] >= 0 else "−") for r in rows_mp])
 
@@ -162,10 +168,10 @@ for r in rows_mp:
     ctot_abs += abs(cdc)
     r["y_wenzl"] = y
     r["delta_contrib_canonical"] = cdc
-    print(f"  λ={str(s):>12} y_λ={float(y):+.4e} ({'+' if y >= 0 else '−'}) Δcontrib_canon={float(cdc):+.4e}")
+    print(f"  λ={str(s):>12} y_λ={_df(y):+.4e} ({'+' if y >= 0 else '−'}) Δcontrib_canon={_df(cdc):+.4e}")
 canon_ratio = abs(ctot) / ctot_abs if ctot_abs != 0 else mp.nan
 all_pos = all(r["y_wenzl"] > 0 for r in rows_mp)
-print(f" canonical cancellation ratio = {float(canon_ratio):.4f}  (all y_λ > 0: {all_pos})")
+print(f" canonical cancellation ratio = {_df(canon_ratio):.4f}  (all y_λ > 0: {all_pos})")
 canon = {
     "q0": _fmt(q0),
     "canonical_ratio": _fmt(canon_ratio),
@@ -174,10 +180,10 @@ canon = {
 
 if ratio < mp.mpf("0.5") or (canon_ratio < mp.mpf("0.5")):
     verdict = (f"CANCELLATION CONFIRMED — coherent collapse suppresses the per-λ n-p "
-               f"content (Plancherel ratio {float(ratio):.3f}); observe-last retains it. Supports S2.")
+               f"content (Plancherel ratio {_df(ratio):.3f}); observe-last retains it. Supports S2.")
 else:
-    verdict = (f"S2 REFUTED — NO cancellation (Plancherel ratio {float(ratio):.3f}, canonical-Wenzl "
-               f"{float(canon_ratio):.3f}). All per-λ n-p contributions are SAME sign (Δχ^λ<0 every "
+    verdict = (f"S2 REFUTED — NO cancellation (Plancherel ratio {_df(ratio):.3f}, canonical-Wenzl "
+               f"{_df(canon_ratio):.3f}). All per-λ n-p contributions are SAME sign (Δχ^λ<0 every "
                f"block; all y_λ>0) ⇒ coherent = incoherent; observe-last recovers nothing. The "
                f"c_3 order gap is NOT a collapse artifact ⇒ amplification is the genuine f-map / "
                f"anchor-dependent brane-tower level (consistent with #1887). Owner-confirmed "

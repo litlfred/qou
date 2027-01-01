@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T18:09:17.031598+00:00",
-  "commitSha": "eeb1d9491b4770f4b2aebd4ba2f5104f755dc036",
+  "computedAt": "2027-01-01T19:01:01.123158+00:00",
+  "commitSha": "551020b9423c41b9191212088d1af967b76365d6",
   "assertions": [
     {
       "name": "simplicial_and_octahedral_census_matches_lean_theorems",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 15,
   "computation": "alpha-cluster-dumbbell-be8-and-halo-probe",
   "scriptFile": "alpha_cluster_dumbbell_be8_and_halo_probe.py",
   "scriptHash": "48a3f6b01a7a",
-  "scriptCommitSha": "6d258825632107161cd495d9da146bebb3469339",
+  "scriptCommitSha": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -522,7 +522,7 @@
         "B_12C_ikeda_3alpha_tet_MeV": "90.786011363499769131613498954049916224123381944318230702220089256",
         "B_12C_ikeda_3alpha_tet_rel_err_pct": "-1.4927277937147941941",
         "B_12C_AME2020_MeV": "92.161735200000000000000000000000000000000000000000000000000000000",
-        "B_16O_masstable_bulk_MeV": "116.63010200000000000000000000000000000000000000000000000000000000",
+        "B_16O_masstable_bulk_MeV": "107.13151000000000000000000000000000000000000000000000000000000000",
         "B_16O_radial_3d_beta_MeV": "114.56488696012545791887647272309635523871731300253640505039001499",
         "B_16O_sierpinski_global_port_cap_MeV": "94.919279506413293219502713716029449485607918962056398231515322572",
         "B_16O_ikeda_4alpha_WS_MeV": "126.30565590967108388791159593852049701215989143791498821909414614",

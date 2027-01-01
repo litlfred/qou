@@ -188,6 +188,24 @@
         "reviewed_sha": "583e9bf4d0441614972b356694a9e39755cc3147",
         "evidence": "Dense but speakable mathematical prose; enumeration arithmetic verified (10^4 assignments, 4=1x2x2x1 multiset count checks out)."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d9794d1fd58b",
+          "ts": "6a42ae904b95",
+          "lean": "b6a37bd82570",
+          "lean_statement": "19bfc66dedd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      }
     ]
   }
 }
