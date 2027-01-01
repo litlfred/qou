@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e03e349982ad",
+          "ts": "44dd9d0e2d02",
+          "lean": "0024f2900313",
+          "lean_statement": "983b12be38cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-parity-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:53:29.379Z",
+        "reviewed_sha": "3fda348a40ad16ec531c12162982bc482a6d38fb",
+        "evidence": "p_from_braid_mirror_package compiles (lean -DautoImplicit=false, exit 0; deps MarkovTraceSymmetries and JonesNormalForm also compiled from source), axioms propext/Classical.choice/Quot.sound only; a≠0 now only on the refutation conjunct, σ₀ values (z, z−a) and IsNormaliser clause (μ⁻¹ for (−a,z−a), μ⁻¹(z−a)=μz) are present.",
+        "notes": "Checked items 1-3 against Lean: involution+writhe negation unconditional; tr(σ₀)=z, tr(σ₀⁻¹)=z−a for N≥1; mirror law μ^{e(β*)}tr_{a,z}(β*)=μ⁻¹^{e(β)}tr'_{−a,z−a}(β) (Lean holds for every unit μ, stronger than stated). IsNormaliser is μμz=z−a, matching. Narrative follows the Lean route (inverse family at −a, Markov at z−a, uniqueness via Jones normal form, zpow_neg). No sorry, no measured values. Minor: Lean docstrings lines 111/248/256 still cite conj:p-from-braid-mirror."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:53:29.379Z"
+}

@@ -1,0 +1,9 @@
+**Involution and writhe.** The mirror changes the sign of each letter and keeps its position. Doing it twice restores every sign, so it is an involution. Each letter contributes $\pm 1$ to the writhe, and the mirror flips each contribution, so the writhe changes sign.
+
+**No symmetry at fixed $q$.** A normalised Markov trace gives $\mathrm{tr}(\sigma_0) = z\,\mathrm{tr}(1) = z$. The quadratic gives $\sigma_0^{-1} = \sigma_0 - a$, so $\mathrm{tr}(\sigma_0^{-1}) = z - a$. These differ when $a \neq 0$. So one crossing on two strands already shows that the mirror changes the trace.
+
+**Why the trace moves to $q^{-1}$.** The inverse generators $s'_i = \sigma_i^{-1} = \sigma_i - a$ satisfy $(s'_i)^2 = -a\,s'_i + 1$: multiply $\sigma_i^2 = a\sigma_i + 1$ by $\sigma_i^{-2}$. They also satisfy the braid relations, because inversion reverses the order of a product and the braid relations read the same backwards. Since $a = q - q^{-1}$, the value $-a$ is $a$ at $q^{-1}$. The trace is still a Markov trace for the inverse family, now with parameter $z - a$. Indeed, an element $x$ built from the first $k$ inverse generators is also built from the first $k$ generators, so $\mathrm{tr}(x s'_k) = \mathrm{tr}(x\sigma_k) - a\,\mathrm{tr}(x) = (z - a)\,\mathrm{tr}(x)$. Evaluating the mirror word on $\sigma$ is the same as evaluating the original word on $s'$.
+
+A Markov trace is fixed by its data. The Jones normal form reduces any element to scalars by Markov moves, and $z$ fixes each move. So the trace of the mirror word equals the value of the original word under *any* normalised Markov trace with data $(-a, z - a)$, in any algebra.
+
+**Normalisation.** Let $\mu^2 z = z - a$. Then $\mu^{-1}(z - a) = \mu z$, so the loop value $D = \mu z$ is unchanged. Also $\mu^{-2}(z - a) = z = (z - a) - (-a)$, so $\mu^{-1}$ normalises the mirrored data. Multiplying the previous identity by $\mu^{e(\beta^*)} = \mu^{-e(\beta)}$ gives the mirror law.
