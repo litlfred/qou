@@ -38,20 +38,6 @@
         },
         "reviewed_tree": "5b6d09843fa8e32b36009bbc6a3cc1c8e5bcfa9d",
         "notes": "Statement = springer_of_topCounts_ring (k any field, C non-zero commutative ring, n! a unit); the last sentence is springer_of_topCounts. Proof text follows dim_and_finrank, eq_of_strictFlag, iso_specht_of_signVec_free, eq_of_iso, exists_conj_of_hasJordanType."
-      },
-      {
-        "field_hash": {
-          "md": "7be70e51b9b5",
-          "ts": "54acafd17461"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Springer.springer_of_topCounts_ring and Vol 0 thm:gln-springer-point-count-correspondence."
       }
     ]
   }

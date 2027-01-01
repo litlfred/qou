@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The ring-first Plancherel rank identity $\sum_i d_i^2 = n!$ and weight bounds $0 \le w_i \le 1$ are proved in Volume 0 ([split Hecke Plancherel weights](#meqou-foundations:prop:split-hecke-plancherel-weights)).
-
 *Let $R$ be a nonzero commutative ring over which $A = H_n(R, q)$ splits, $A \cong \prod_\lambda \mathrm{End}_R(V_\lambda)$ with each $V_\lambda$ free of finite rank. The canonical Plancherel weights $w_\lambda(1) = (\mathrm{rank}\, V_\lambda)^2/n!$ are rational numbers and form a probability distribution:*
 
 1. *Each $w_\lambda(1)$ lies in $[0, 1]$.*

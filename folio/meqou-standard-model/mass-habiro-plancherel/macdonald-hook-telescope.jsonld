@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Macdonald hook-content telescope for $Z_n$ and clean $y_\\lambda$ closed form",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope",
     "papers/meqou-standard-model/blocks/prop-y-lambda-closed-form-wenzl-bridge"
   ],
   "proofs": [

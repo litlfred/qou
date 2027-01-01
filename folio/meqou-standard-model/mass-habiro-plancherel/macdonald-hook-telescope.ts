@@ -15,7 +15,7 @@ export default proposition({
     status: "verified",
     requires: ["sympy", "mpmath"],
   },
-  uses: ["meqou-foundations:prop:macdonald-hook-content-telescope", 
+  uses: [
     "prop:y-lambda-closed-form-wenzl-bridge",
   ],
   proofs: ["prf:macdonald-hook-telescope"],

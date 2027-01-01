@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The components, Conway polynomial recursion, and Seifert genus of two-strand torus links $T(2, n)$ are proved in Volume 0 ([two-strand torus links](#meqou-foundations:prop:two-strand-torus-conway-genus)).
-
 *For $n \ge 1$ let $T(2,n)$ be the closure of the two-strand braid $\sigma_1^{\,n} \in B_2$, with $\sigma_1$ a positive crossing.*
 
 1. *$T(2,n)$ has $\gcd(2,n)$ components: two if $n$ is even and one if $n$ is odd.*

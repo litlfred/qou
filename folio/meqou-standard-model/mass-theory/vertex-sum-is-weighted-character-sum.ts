@@ -5,7 +5,7 @@ export default proposition({
   title: "On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
   lean: { ref: "qou:HeckeTemperleyLieb.ThreeStrandCharacters.vertex_sum_is_weighted_character_sum", validation: "leanok" },
   proofs: ["prf:vertex-sum-is-weighted-character-sum"],
-  uses: ["meqou-foundations:prop:three-strand-vertex-character-markov", "meqou-foundations:def:hecke-normal-form", "prop:three-parameters-wedderburn"],
+  uses: ["meqou-foundations:def:hecke-normal-form", "prop:three-parameters-wedderburn"],
   cites: ["jones1987"],
   tags: ["hecke-algebra", "markov-trace", "vertex-model", "character", "schur-weyl"],
   authorNotes: [

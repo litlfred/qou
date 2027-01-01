@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Wedderburn-Artin decomposition of $H_3(q)$",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn",
     "papers/meqou-standard-model/blocks/rem-calibration-inputs"
   ],
   "proofs": [

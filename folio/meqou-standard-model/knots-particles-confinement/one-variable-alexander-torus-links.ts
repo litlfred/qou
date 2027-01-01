@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:one-variable-alexander-torus-links",
   title: "The Alexander polynomial in one variable, and the torus links on two and three strands",
   lean: { ref: "qou:MathlibExt.AlexanderOneVariable.one_variable_alexander", validation: "leanok" },
-  uses: ["meqou-foundations:prop:one-variable-alexander-torus", "thm:closed-braid-alexander"],
+  uses: ["thm:closed-braid-alexander"],
   cites: ["lickorish1997"],
   proofs: ["prf:one-variable-alexander-torus-links"],
   tags: ["alexander-polynomial", "burau", "torus-knot", "torus-link", "commutative-ring"],

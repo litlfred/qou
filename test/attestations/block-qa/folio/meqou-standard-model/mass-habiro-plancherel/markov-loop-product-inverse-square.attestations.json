@@ -39,20 +39,6 @@
         },
         "reviewed_tree": "0d1065f75cbe51e40f34fa97b3e51271c3ebc9e2",
         "evidence": "Audited markov-loop-product-inverse-square.md and markov-loop-product-inverse-square-proof.md against QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square (QOU/MassTheory/ChainTraceFactor.lean:234-251; 0 sorry, no Nonempty stub, standard axioms). Ambient hypotheses {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : K) (hq : q != 0) with markovZ q := q^3 / (q^2 + 1) and heckeH q := QStep.stepTwo q q^-1 match .md:1. Conjunct 1 (markovZ_sub_heckeH) proves z_- = 1 / (q * (q^2 + 1)) (.md:4a, -proof.md:3-6). Conjunct 2 (markovZ_mul_mirror and QStep.qIntSym_two) proves z * z_- = 1 / (q + q^-1)^2 = 1 / (QStep.qIntSym q q^-1 2)^2 (1 / [2]_q^2, .md:4b, -proof.md:9-12). Conjunct 3 (markovZ_inv, markovZ_sub_heckeH_inv, markovZ_mul_mirror_inv) proves bar-involution exchange z(q^-1) = z_-(q), z_-(q^-1) = z(q), and product invariance w(q^-1) = w(q) (.md:7, -proof.md:7). Conjunct 4 (inv_two_mul_markovZ_mul_mirror_sub_one, markovZ_mul_mirror_expanded, toroidalCoord_ge_one) proves 1 / (2 * w) - 1 = (q^2 + (q^-1)^2) / 2 (.md:10), w = 1 / (q^2 + 2 + (q^-1)^2), and scoped (0 < q -> 1 <= (q^2 + (q^-1)^2) / 2 and ((q^2 + (q^-1)^2) / 2 = 1 <-> q = 1)) (-proof.md:14-18)."
-      },
-      {
-        "field_hash": {
-          "md": "898aa3f28e5f",
-          "ts": "317b020e9e95"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.MassTheory.ChainTraceFactor.markov_loop_product_inverse_square and Vol 0 prop:markov-loop-bar-product."
       }
     ]
   }

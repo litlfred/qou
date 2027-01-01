@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The ring-first Wedderburn--Artin decomposition $H_3(K, q) \cong K \times \mathrm{End}_K(K^2) \times K$ is proved in Volume 0 ([three-strand Hecke Wedderburn decomposition](#meqou-foundations:prop:hecke-three-strand-wedderburn)); this Volume 2 entry applies it to the three-sector Standard Model reading.
-
 *Let $k$ be an algebraically closed field containing the fraction field of $R$, and let $q$ be generic, in the sense that $(q^2+1)(q^4+q^2+1)$ is invertible in $k$. Then the Iwahori--Hecke algebra $H_3(R, q) \otimes_R k$ is semisimple, its irreducible representations are labelled by the three partitions of $3$, and*
 
 $$

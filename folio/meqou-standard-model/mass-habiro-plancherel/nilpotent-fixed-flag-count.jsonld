@@ -13,9 +13,6 @@
   "label": "prop:nilpotent-fixed-flag-count",
   "kind": "proposition",
   "title": "Complete flags fixed by a nilpotent matrix",
-  "uses": [
-    "papers/meqou-foundations/blocks/prop-nilpotent-fixed-flag-point-count"
-  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-nilpotent-fixed-flag-count"
   ],

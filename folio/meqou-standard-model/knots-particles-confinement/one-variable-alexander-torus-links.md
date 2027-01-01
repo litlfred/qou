@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The principal one-variable Alexander ideal over any commutative ring and the explicit $T(2, m)$ and $T(3, m)$ formulas are proved in Volume 0 ([one-variable Alexander ideal and torus links](#meqou-foundations:prop:one-variable-alexander-torus)).
-
 Give all strands of a braid word the same colour. For a knot there is no other choice, and for a link this gives the polynomial of the infinite cyclic covering that sends every meridian to the same generator. [The theorem on closed coloured braids](#thm:closed-braid-alexander) needs two colours $c_a, c_b$ without a common factor for its first elementary ideal, so it does not cover this case. Here the ideal is simpler: it is principal.
 
 Let $R$ be a commutative ring and $q$ a unit of $R$. Let $w$ be a word in $\sigma_0^{\pm1}, \dots, \sigma_{n-1}^{\pm1}$ on $n + 1$ strands. As in that theorem, let $E_1(w)$ be the first elementary ideal of the Alexander matrix of the closure, now with every colour equal to $q$. Let $B(w)$ be the Burau matrix at $q$, and $M(w)$ the minor of $I - B(w)$ without the first row and column.

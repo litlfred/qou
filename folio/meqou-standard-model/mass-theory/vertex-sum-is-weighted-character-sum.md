@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The ring-first equivalence of the three-strand vertex-model sum, weighted character sum, and Markov trace is proved in Volume 0 ([three-strand vertex, character, and Markov trace](#meqou-foundations:prop:three-strand-vertex-character-markov)); this Volume 2 entry applies it to the three-strand mass-theory reading.
-
 *Let $R$ be a commutative ring, $q \in R$ invertible, $h = q - q^{-1}$ and $[2]_q = q + q^{-1}$, $[3]_q = h^2 + 3$. For $z \in R$ let $\mathrm{tr}_z$ be the linear functional on $H_3(q)$ with*
 
 $$

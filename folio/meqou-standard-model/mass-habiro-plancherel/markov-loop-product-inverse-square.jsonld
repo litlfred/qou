@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The product of the two Markov loop values is $1/[2]_q^2$",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-markov-loop-bar-product",
     "papers/meqou-foundations/blocks/def-bar-involution"
   ],
   "proofs": [

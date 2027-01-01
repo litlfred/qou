@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The torus links $T(2,n)$: components, Conway polynomial and Seifert genus",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus",
     "papers/meqou-foundations/blocks/def-braid-closure",
     "papers/meqou-foundations/blocks/prop-positive-braid-genus"
   ],
