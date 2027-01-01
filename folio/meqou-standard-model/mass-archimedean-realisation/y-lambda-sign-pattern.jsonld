@@ -12,7 +12,7 @@
   ],
   "label": "rem:y-lambda-sign-pattern",
   "kind": "remark",
-  "title": "Jones–Markov block weights $y_\\lambda$ are not individually non-negative for $n \\geq 4$",
+  "title": "Non-negativity and radical vanishing of Jones--Markov block weights $y_\\lambda$",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-alpha-k-derivation-procedure",
     "papers/meqou-standard-model/blocks/prop-explicit-alpha-k-h3"

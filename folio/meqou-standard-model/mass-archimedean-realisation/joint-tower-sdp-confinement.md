@@ -1,4 +1,4 @@
-*Let $\mathcal{U}$ be a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} at :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0$. The joint mass-tower confinement SDP is:*
+*Let $\mathcal{U}$ be a [quantum universe](#meqou-foundations:def:quantum-universe) at :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q_0$. The joint mass-tower confinement SDP is:*
 
 $$
 \boxed{\quad

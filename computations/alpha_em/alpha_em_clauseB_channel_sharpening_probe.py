@@ -80,12 +80,15 @@ def main():
     wm = -1 / (q ** 2 - 1)
     pf = sp.simplify(wp / (1 + q * x) + wm / (1 + u * x) - 1 / ((1 + q * x) * (1 + u * x)))
     eq_half = sp.solve(sp.Eq(wp, sp.Rational(1, 2)), q)
+    from decimal import Decimal
     q0 = sp.Rational(110998, 100000)
-    wp0, wm0 = float(wp.subs(q, q0)), float(wm.subs(q, q0))
+    wp0_r, wm0_r = wp.subs(q, q0), wm.subs(q, q0)
+    wp0 = Decimal(int(wp0_r.p)) / Decimal(int(wp0_r.q))
+    wm0 = Decimal(int(wm0_r.p)) / Decimal(int(wm0_r.q))
     f2 = (pf == 0 and sp.simplify(wp + wm - 1) == 0
           and all(not sym.is_real for sym in eq_half)
-          and abs(wp0 - sp.Rational(5309, 1000)) < 0.01
-          and abs(wm0 + sp.Rational(4309, 1000)) < 0.01)
+          and abs(wp0_r - sp.Rational(5309, 1000)) < sp.Rational(1, 100)
+          and abs(wm0_r + sp.Rational(4309, 1000)) < sp.Rational(1, 100))
     check("half_is_not_a_channel_weight", f2,
           f"partial fractions: w+ = q^2/(q^2-1), w- = -1/(q^2-1) (sum 1, exact); "
           f"(w+,w-) = (1/2,1/2) iff q^2 = -1 (roots {eq_half}, never real); at q0: "
