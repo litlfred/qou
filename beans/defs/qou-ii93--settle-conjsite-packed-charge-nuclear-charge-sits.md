@@ -2,7 +2,7 @@
 # qou-ii93
 $schema: bean/1.0.0
 title: 'Settle conj:site-packed-charge: Nuclear charge sits on packed sites one bond apart'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -39,3 +39,5 @@ Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (ep
 Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): a choice of the model, so `def:site-packed-charge`; the mirror law is the proved `prop:equal-occupation-mirror-law`. Waits for the owner's card.
 
 2027-01-01 18:00Z: the owner tapped "Open it, all 14 rows Selected" (17:50:28Z). PR https://github.com/litlfred/qou/pull/22529 is open and ready; the Lean was split into smaller modules for the strangler checks, statements unchanged. Close this bean when it merges.
+
+2027-01-01 18:58Z: settled; PR 22529 merged 18:49Z. Closed by thread "Settle the Coulomb lattice conjectures".

@@ -2,7 +2,7 @@
 # qou-nkm8
 $schema: bean/1.0.0
 title: 'Settle conj:fcc-discrete-poisson-coulomb: FCC discrete Poisson Coulomb for the helium-3 to tritium split'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -34,3 +34,5 @@ Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (ep
 Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): all lattice facts proved for the actual Green function (`FccPairEnergy.fcc_pair_energy`). One rigid pair and the N47 length are readings: `rem:fcc-discrete-poisson-coulomb`. The two lattice readings agree iff q^2 d_Bor = (3/2) lambda_pi, so at most one is right. Waits for the owner's card.
 
 2027-01-01 18:00Z: the owner tapped "Open it, all 14 rows Selected" (17:50:28Z). PR https://github.com/litlfred/qou/pull/22529 is open and ready; the Lean was split into smaller modules for the strangler checks, statements unchanged. Close this bean when it merges.
+
+2027-01-01 18:58Z: settled; PR 22529 merged 18:49Z. Closed by thread "Settle the Coulomb lattice conjectures".

@@ -2,7 +2,7 @@
 # qou-7rzo
 $schema: bean/1.0.0
 title: 'Settle conj:alpha-preformation-unity: The α-cluster formation probability is one'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -27,3 +27,5 @@ Created by the observations result-completeness drain (epic qou-dtrs).
 conj:alpha-preformation-unity is a choice: now def:alpha-preformation-unity (S in [0,1], the model takes S = 1). Proved part: prop:alpha-width-below-wkb (width <= barrier width). Comparison: rem:alpha-preformation-reading; the 8Be width does not test S = 1, because it lies above the barrier width. No number changed. Close when merged.
 
 2027-01-01 18:37Z: the owner tapped "Open it, all 4 rows Selected". PR https://github.com/litlfred/qou/pull/22550 is open and ready; it goes in after PR 22529.
+
+2027-01-01 18:58Z: settled; PR 22550 merged 18:49Z. Closed by thread "Settle the Coulomb lattice conjectures".

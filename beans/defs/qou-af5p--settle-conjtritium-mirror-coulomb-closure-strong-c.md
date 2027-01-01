@@ -2,7 +2,7 @@
 # qou-af5p
 $schema: bean/1.0.0
 title: 'Settle conj:tritium-mirror-coulomb-closure: Strong charge symmetry $\\chi_{pp} = \\chi_{nn}$ on the three-nucleon triangle'
-status: in-progress
+status: completed
 type: task
 tags:
     - result-completeness
@@ -38,3 +38,5 @@ Claimed 2027-01-01 17:05Z by thread "Settle the Coulomb lattice conjectures" (ep
 Result 2027-01-01 (branch claude/coulomb-lattice-conjectures-2027-01-01, not merged): Lean `TritiumMirrorClosure.tritium_closure_of_lowering` proves chi_pp = chi_nn and the endpoint formula for a bond commuting with double isospin lowering. That the model's bond does so is the reading `rem:tritium-charge-symmetry-reading`. Waits for the owner's card.
 
 2027-01-01 18:00Z: the owner tapped "Open it, all 14 rows Selected" (17:50:28Z). PR https://github.com/litlfred/qou/pull/22529 is open and ready; the Lean was split into smaller modules for the strangler checks, statements unchanged. Close this bean when it merges.
+
+2027-01-01 18:58Z: settled; PR 22529 merged 18:49Z. Closed by thread "Settle the Coulomb lattice conjectures".
