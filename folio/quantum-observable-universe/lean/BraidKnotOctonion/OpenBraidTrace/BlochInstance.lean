@@ -1,10 +1,12 @@
 import BraidKnotOctonion.OpenBraidTrace.FiveTermCore
 import QOU.MassTheory.PreBlochSymmetry
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 
 /-!
 # Six times the pre-Bloch symbol is a dilogarithm function
 
-Over an infinite field, `z ↦ 6[z]` satisfies `IsDilog`.
+Over a commutative ring with enough units, `z ↦ 6[z]` satisfies `IsDilog`. `EnoughUnits` says that two generic choices of
+a unit exist. It holds for every local ring with infinite residue field, so for every infinite field.
 -/
 
 set_option autoImplicit false
@@ -14,51 +16,67 @@ namespace BraidKnotOctonion.OpenBraidTrace
 open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.PreBlochSymmetry QOU.Archimedean.SubstantiveFillers
   QOU.Archimedean.TriangulationBlochClass
 
-variable {F : Type*} [Field F] [DecidableEq F] [Infinite F]
+/-- Two generic choices of a unit, for each unit `z`. -/
+class EnoughUnits (R : Type*) [CommRing R] : Prop where
+  one : ∀ z : Rˣ, ∃ a : R, IsUnit a ∧ IsUnit (1 - a) ∧ IsUnit (1 - a * z)
+  two : ∀ z : Rˣ, ∃ y : R, IsUnit y ∧ IsUnit (1 - y) ∧ IsUnit (1 + y) ∧ IsUnit (2 - y) ∧ IsUnit (2 * y - 1) ∧ IsUnit ((z : R) - y)
 
-omit [Field F] [DecidableEq F] in
-/-- An infinite field has a number outside every finite set. -/
-theorem exists_avoid (s : Finset F) : ∃ a, a ∉ s := Infinite.exists_notMem_finset s
-
-/-- **Six times the symbol `[z]` in the pre-Bloch group is a dilogarithm function**, over every infinite field. -/
-theorem isDilog_six_cls : IsDilog (fun z : F => (6 : ℕ) • cls z) where
-  five x y hx hx1 hy hy1 hxy := by
-    have h1 : (1 : F) - x ≠ 0 := sub_ne_zero.2 hx1.symm
-    have h2 : (1 : F) - y ≠ 0 := sub_ne_zero.2 hy1.symm
-    have h := five_term (x := x) (y := y) (t := y / x) (s := (1 - x) / (1 - y))
-      ⟨hx.isUnit, h1.isUnit, hy.isUnit, h2.isUnit, (sub_ne_zero.2 hxy).isUnit⟩
-      (div_mul_cancel₀ _ hx) (div_mul_cancel₀ _ h2)
-    have h3 : (1 : F) - y⁻¹ ≠ 0 := by
-      rw [show (1 : F) - y⁻¹ = -(1 - y) / y by field_simp; ring]; exact div_ne_zero (neg_ne_zero.2 h2) hy
-    have e : (1 - x⁻¹) / (1 - y⁻¹) = y / x * ((1 - x) / (1 - y)) := by
-      rw [show (1 : F) - y⁻¹ = -(1 - y) / y by field_simp; ring, show (1 : F) - x⁻¹ = -(1 - x) / x by field_simp; ring]
-      field_simp
-    rw [e]
-    linear_combination (norm := module) (6 : ℕ) • h
-  inv z hz hz1 := by
-    obtain ⟨a, ha⟩ := exists_avoid ({0, 1, z⁻¹} : Finset F)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ha
-    have h3 : (1 : F) - a * z ≠ 0 := fun h => ha.2.2 (eq_inv_of_mul_eq_one_left (by linear_combination -h))
-    have h := two_smul_invSum_of_aux (isUnit_iff_ne_zero.2 ha.1) hz.isUnit
-      (sub_ne_zero.2 (Ne.symm ha.2.1)).isUnit (sub_ne_zero.2 hz1.symm).isUnit h3.isUnit
-    rw [invSum, Ring.inverse_eq_inv'] at h
-    linear_combination (norm := module) (3 : ℕ) • h
-  co z hz hz1 := by
-    obtain ⟨y, hy⟩ := exists_avoid ({0, 1, -1, 2, 2⁻¹, z} : Finset F)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hy
+/-- A local ring with infinite residue field has enough units. -/
+theorem enoughUnits_of_isLocalRing (R : Type*) [CommRing R] [IsLocalRing R] [Infinite (IsLocalRing.ResidueField R)] :
+    EnoughUnits R := by
+  have key : ∀ s : Set (IsLocalRing.ResidueField R), s.Finite → ∃ a : R, IsLocalRing.residue R a ∉ s := fun s hs => by
+    obtain ⟨b, hb⟩ := hs.exists_notMem
+    obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective b
+    exact ⟨a, hb⟩
+  have un : ∀ x : R, IsLocalRing.residue R x ≠ 0 → IsUnit x := fun x h => by
+    by_contra h'; exact h ((IsLocalRing.residue_eq_zero_iff x).2 h')
+  constructor
+  · intro z
+    obtain ⟨a, ha⟩ := key {0, 1, (IsLocalRing.residue R z)⁻¹} (by simp)
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at ha
+    refine ⟨a, un _ ha.1, un _ ?_, un _ ?_⟩
+    · rw [map_sub, map_one]; exact sub_ne_zero.2 (Ne.symm ha.2.1)
+    · rw [map_sub, map_one, map_mul]; exact fun h => ha.2.2 (eq_inv_of_mul_eq_one_left (by linear_combination -h))
+  · intro z
+    obtain ⟨y, hy⟩ := key {0, 1, -1, 2, 2⁻¹, IsLocalRing.residue R z} (by simp)
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hy
     obtain ⟨y0, y1, y2, y3, y4, y5⟩ := hy
-    have h1 : (1 : F) - y ≠ 0 := sub_ne_zero.2 (Ne.symm y1)
-    have h2 : (1 : F) - y ^ 2 ≠ 0 := by
-      rw [show 1 - y ^ 2 = (1 - y) * (y - -1) by ring]; exact mul_ne_zero h1 (sub_ne_zero.2 y2)
-    have h3 : (1 : F) - (1 - y) ^ 2 ≠ 0 := by
-      rw [show 1 - (1 - y) ^ 2 = -(y * (y - 2)) by ring]; exact neg_ne_zero.2 (mul_ne_zero y0 (sub_ne_zero.2 y3))
-    have h4 : (1 : F) - (1 - Ring.inverse y) ^ 2 ≠ 0 := by
-      rw [Ring.inverse_eq_inv', show 1 - (1 - y⁻¹) ^ 2 = (2 * y - 1) / y ^ 2 by field_simp; ring]
-      refine div_ne_zero (fun h => y4 ?_) (pow_ne_zero 2 y0)
-      exact eq_inv_of_mul_eq_one_right (by linear_combination h)
-    have h := six_smul_reflSum (isUnit_iff_ne_zero.2 y0) h2.isUnit h3.isUnit h4.isUnit
-    rw [← reflSum_eq (x := z) ⟨hz.isUnit, (sub_ne_zero.2 hz1.symm).isUnit, isUnit_iff_ne_zero.2 y0, h1.isUnit,
-      (sub_ne_zero.2 (Ne.symm y5)).isUnit⟩, reflSum] at h
+    refine ⟨y, un _ y0, un _ ?_, un _ ?_, un _ ?_, un _ ?_, un _ ?_⟩
+    · rw [map_sub, map_one]; exact sub_ne_zero.2 (Ne.symm y1)
+    · rw [map_add, map_one]; exact fun h => y2 (by linear_combination h)
+    · rw [map_sub, map_ofNat]; exact sub_ne_zero.2 (Ne.symm y3)
+    · rw [map_sub, map_mul, map_ofNat, map_one]; exact fun h => y4 (eq_inv_of_mul_eq_one_right (by linear_combination h))
+    · rw [map_sub]; exact sub_ne_zero.2 (Ne.symm y5)
+
+variable {R : Type*} [CommRing R] [Nontrivial R] [DecidableEq R] [EnoughUnits R]
+
+/-- **Six times the symbol `[z]` in the pre-Bloch group is a dilogarithm function.** -/
+theorem isDilog_six_cls : IsDilog (fun z : Rˣ => (6 : ℕ) • cls (z : R)) where
+  five x y x1 y1 m hx hy hm := by
+    have h1 : IsUnit (1 - (x : R)) := by rw [hx]; exact x1.isUnit
+    have h2 : IsUnit (1 - (y : R)) := by rw [hy]; exact y1.isUnit
+    have e : (x : R) - y = x * m := by
+      rw [← hm, mul_sub, mul_one, ← Units.val_mul, show x * (y / x) = y by mono]
+    have h := five_term (x := (x : R)) (y := y) (t := (y / x : Rˣ)) (s := (x1 / y1 : Rˣ))
+      ⟨x.isUnit, h1, y.isUnit, h2, by rw [e]; exact x.isUnit.mul m.isUnit⟩
+      (by rw [← Units.val_mul, show y / x * x = y by mono])
+      (by rw [hx, hy, ← Units.val_mul, show x1 / y1 * y1 = x1 by mono])
+    simp only [Units.val_mul (y / x)]
+    linear_combination (norm := module) (6 : ℕ) • h
+  inv z w hz := by
+    obtain ⟨a, ha, ha1, ha2⟩ := EnoughUnits.one z
+    have h := two_smul_invSum_of_aux ha z.isUnit ha1 (by rw [hz]; exact w.isUnit) ha2
+    rw [invSum, Ring.inverse_unit] at h
+    linear_combination (norm := module) (3 : ℕ) • h
+  co z w hz := by
+    obtain ⟨y, y0, y1, y2, y3, y4, y5⟩ := EnoughUnits.two z
+    have h4 : IsUnit (1 - (1 - Ring.inverse y) ^ 2) := by
+      have e := Ring.mul_inverse_cancel y y0
+      rw [show 1 - (1 - Ring.inverse y) ^ 2 = (2 * y - 1) * Ring.inverse y ^ 2 by linear_combination -2 * Ring.inverse y * e]
+      exact y4.mul (y0.ringInverse.pow 2)
+    have h := six_smul_reflSum y0 (by rw [show 1 - y ^ 2 = (1 - y) * (1 + y) by ring]; exact y1.mul y2)
+      (by rw [show 1 - (1 - y) ^ 2 = y * (2 - y) by ring]; exact y0.mul y3) h4
+    rw [← reflSum_eq (x := (z : R)) ⟨z.isUnit, by rw [hz]; exact w.isUnit, y0, y1, y5⟩, reflSum, hz] at h
     linear_combination (norm := module) h
 
 end BraidKnotOctonion.OpenBraidTrace

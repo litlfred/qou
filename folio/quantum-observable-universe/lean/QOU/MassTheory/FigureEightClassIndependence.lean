@@ -14,8 +14,11 @@ two-torsion. A class that `τ` fixes cannot do that.
   polynomials in one number `s` with `τ s = s`.
 * `conjW`: such a `τ` exists on `L[ω]` for every commutative ring `L` that contains `s`.
 
-So over `L[ω]` every relation between the two classes only says that a multiple of `2[ω]` vanishes. That no multiple
-vanishes is the one archimedean step, and it is not taken here.
+* `mu_independent`, `tau_independent`: if `2[ω]` has infinite order in the pre-Bloch group of `L[ω]`, then a relation
+  `n · 2[ω] = m · c` with the class `c` of `R⁴L` or `R⁶L` has `n = 0`.
+
+That `2[ω]` has infinite order is the one archimedean step. It is `nsmul_fig8Class_eq_zero` in
+`QOU.Transcendental.MassTheory.FigureEightClassIndependence`, for every ring with a map to `ℂ`.
 -/
 
 namespace QOU.Archimedean.FigureEightClassIndependence
@@ -87,13 +90,12 @@ theorem mapP_fig8Class (φ : F →+* K) {ω : F} (h : ω ^ 2 - ω + 1 = 0) :
   obtain ⟨h0, h1, -⟩ := phi6_facts h
   rw [fig8Class, map_nsmul]; exact congrArg _ (mapP_cls φ h0 h1)
 
-theorem mapP_nahmClass (φ : F →+* K) {ι : Type*} [Fintype ι] {A : Matrix ι ι ℤ} (s : NahmSolution F ι A)
-    (s' : NahmSolution K ι A) (h : ∀ i, φ (s.w i) = s'.w i) :
-    mapP φ (nahmClass s) = nahmClass s' := by
-  change (QuotientAddGroup.mk (mapG φ (nahmSum s)) : PreBloch K) = QuotientAddGroup.mk (nahmSum s')
-  congr 1
-  rw [nahmSum, nahmSum, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by rw [mapG_gen φ (s.w i).isUnit (s.isUnit_one_sub i), h]
+/-- A ring map carries a finite sum of symbols to the sum of the images. -/
+theorem mapP_mk_sum (φ : F →+* K) {ι : Type*} [Fintype ι] (w : ι → Fˣ) (h1 : ∀ i, IsUnit (1 - (w i : F))) :
+    mapP φ (QuotientAddGroup.mk (∑ i, gen (w i : F))) = QuotientAddGroup.mk (∑ i, gen (φ (w i))) := by
+  change (QuotientAddGroup.mk (mapG φ (∑ i, gen (w i : F))) : PreBloch K) = _
+  rw [map_sum]
+  exact congrArg _ (Finset.sum_congr rfl fun i _ => mapG_gen φ (w i).isUnit (h1 i))
 
 /-! ### The involution `ω ↦ 1 - ω` -/
 
@@ -125,7 +127,7 @@ theorem mapP_muClass [Invertible (2 : F)] (τ : F →+* F) {s : F} (hs : s ^ 3 -
     have := congrArg τ (mul_invOf_self (2 : F))
     rw [map_mul, map_ofNat, map_one] at this
     exact (invOf_eq_right_inv this).symm
-  refine mapP_nahmClass τ _ _ fun i => ?_
+  refine (mapP_mk_sum τ _ (muSolution hs).isUnit_one_sub).trans (congrArg _ (Finset.sum_congr rfl fun i _ => congrArg gen ?_))
   fin_cases i <;> simp [muSolution, muA, muB, hτ, h2, map_ofNat]
 
 /-- **The figure-eight class and the class of `R⁴L`**: a relation between them only says that a multiple of the
@@ -147,7 +149,8 @@ theorem mapP_tauClass (u2 : Fˣ) (hu2 : (u2 : F) = 2) (τ : F →+* F) {s : F}
   have hA : τ (tauA u2 s) = tauA u2 s := by simp [tauA, hτ, h2, map_ofNat]
   have hB : τ (tauB u2 s) = tauB u2 s := by simp [tauB, hτ, h2, map_ofNat]
   have hC : τ (tauC u2 s) = tauC u2 s := by simp [tauC, hτ, h2, map_ofNat]
-  refine mapP_nahmClass τ _ _ fun i => ?_
+  refine (mapP_mk_sum τ _ (tauSolution u2 hu2 hs).isUnit_one_sub).trans
+    (congrArg _ (Finset.sum_congr rfl fun i _ => congrArg gen ?_))
   fin_cases i
   exacts [hA, hB, hC, hB, hA, hτ, hτ]
 
@@ -185,6 +188,28 @@ noncomputable def conjW : Hex L →+* Hex L :=
 theorem conjW_root : conjW L (AdjoinRoot.root _) = 1 - AdjoinRoot.root _ := AdjoinRoot.lift_root _
 
 theorem conjW_of (a : L) : conjW L (AdjoinRoot.of _ a) = AdjoinRoot.of _ a := AdjoinRoot.lift_of _
+
+/-! ### No relation, when the figure-eight class has infinite order -/
+
+variable {L}
+
+/-- **`R⁴L`**: over `L[ω]`, the only relation with the figure-eight class has coefficient `0` on that class. -/
+theorem mu_independent {L : Type*} [CommRing L] [Nontrivial (Hex L)] [DecidableEq (Hex L)] [Invertible (2 : Hex L)]
+    (h3 : IsUnit (3 : Hex L)) (hinf : ∀ k : ℤ, k • fig8Class (AdjoinRoot.root _ : Hex L) = 0 → k = 0) (s : L)
+    (hs : (AdjoinRoot.of _ s : Hex L) ^ 3 - 6 * AdjoinRoot.of _ s ^ 2 + 8 * AdjoinRoot.of _ s - 4 = 0) {n m : ℤ}
+    (e : n • fig8Class (AdjoinRoot.root _ : Hex L) = m • nahmClass (muSolution hs)) : n = 0 := by
+  have := hinf _ (mu_relation (conjW L) (hex_root L) (conjW_root L) h3 hs (conjW_of L s) e)
+  omega
+
+/-- **`R⁶L`**: the same statement. -/
+theorem tau_independent {L : Type*} [CommRing L] [Nontrivial (Hex L)] [DecidableEq (Hex L)] (u2 : (Hex L)ˣ)
+    (hu2 : (u2 : Hex L) = 2) (h3 : IsUnit (3 : Hex L)) (hinf : ∀ k : ℤ, k • fig8Class (AdjoinRoot.root _ : Hex L) = 0 → k = 0) (s : L)
+    (hs : 3 * (AdjoinRoot.of _ s : Hex L) ^ 4 - 13 * AdjoinRoot.of _ s ^ 3 + 25 * AdjoinRoot.of _ s ^ 2
+      - 22 * AdjoinRoot.of _ s + 8 = 0) {n m : ℤ}
+    (e : n • fig8Class (AdjoinRoot.root _ : Hex L) = m • nahmClass (tauSolution u2 hu2 hs)) : n = 0 := by
+  have := hinf _
+    (tau_relation u2 hu2 (conjW L) (hex_root L) (conjW_root L) h3 hs (conjW_of L s) e)
+  omega
 
 end Base
 

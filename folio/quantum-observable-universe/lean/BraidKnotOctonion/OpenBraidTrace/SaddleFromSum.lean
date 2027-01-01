@@ -1,6 +1,4 @@
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Tactic
+import BraidKnotOctonion.OpenBraidTrace.FiveTermCore
 
 /-!
 # The saddle equations of the open trace come from the steps of its sum
@@ -162,80 +160,88 @@ end Ring
 
 section Saddle
 
-variable {F : Type*} [Field F]
+variable {R : Type*} [CommRing R]
 
-theorem br_mul_val (u : Fˣ) : br u * (u : F) = (u : F) ^ 2 - 1 := by
-  rw [br, sub_mul, Units.inv_mul]; ring
+theorem br_of_sq {u c : Rˣ} (h : 1 - ((u ^ 2 : Rˣ) : R) = c) : (br u : R) = (-(u⁻¹ * c) : Rˣ) := by
+  have e := u.mul_inv
+  rw [br]; push_cast at h ⊢; rw [← h]; linear_combination -(u : R) * e
 
-/-- **The saddle equations**, from the three ratios at `h = 1`, `K = -1`, `z = z'`. -/
-theorem saddle_of_steps {n m : ℕ} {x y z : Fˣ} (hx : (x : F) ^ 2 ≠ 1) (hx' : (x : F) ^ 2 ≠ -1) (hy : (y : F) ^ 2 ≠ 1)
-    (hy' : (y : F) ^ 2 ≠ -1)
-    (e1 : upZ 1 (-1) x y z = downZ 1 x y z) (e2 : upE n 1 x z z = downE 1 (-1) x y z z)
-    (e3 : upE 0 1 y z z = (-((1 * y) ^ 2 : Fˣ) : F) ^ m * downE 1 (-1) y x z z) :
-    let E := (x : F) ^ 2; let A := (y : F) ^ 2; let Z := (z : F) ^ 2
-    (1 - Z) * (1 - Z / (E * A)) = -((1 - Z / E) * (1 - Z / A)) ∧
-      (-E) ^ n * (1 - Z / E) ^ 4 = A ^ 2 * (1 - Z / (E * A)) ^ 4 ∧
-        (1 - Z / A) ^ 4 = (-A) ^ m * E ^ 2 * (1 - Z / (E * A)) ^ 4 := by
-  have x0 := x.ne_zero
-  have y0 := y.ne_zero
-  have z0 := z.ne_zero
-  have a1 : (x : F) ^ 2 - 1 ≠ 0 := sub_ne_zero.2 hx
-  have a2 : (y : F) ^ 2 - 1 ≠ 0 := sub_ne_zero.2 hy
-  have b1 : (x : F) ^ 2 + 1 ≠ 0 := fun h => hx' (by linear_combination h)
-  have b2 : (y : F) ^ 2 + 1 ≠ 0 := fun h => hy' (by linear_combination h)
-  have c1 : (x : F) ^ 4 - 1 ≠ 0 := by rw [show (x : F) ^ 4 - 1 = (x ^ 2 - 1) * (x ^ 2 + 1) by ring]; exact mul_ne_zero a1 b1
-  have c2 : (y : F) ^ 4 - 1 ≠ 0 := by rw [show (y : F) ^ 4 - 1 = (y ^ 2 - 1) * (y ^ 2 + 1) by ring]; exact mul_ne_zero a2 b2
-  have n1 : ∀ u : Fˣ, br (-1 / u) = br u := fun u => by
-    rw [br, br, inv_div, Units.val_div_eq_div_val, Units.val_div_eq_div_val, Units.val_neg, Units.val_one,
-      Units.val_inv_eq_inv_val]; field_simp; ring
-  have n2 : ∀ u : Fˣ, br (-1 * u) = -br u := fun u => by
+theorem br_of_inv_sq {u c : Rˣ} (h : 1 - (((u⁻¹) ^ 2 : Rˣ) : R) = c) : (br u : R) = (u * c : Rˣ) := by
+  have e := u.mul_inv
+  rw [br]; push_cast at h ⊢; rw [← h]; linear_combination (u⁻¹ : Rˣ) * e
+
+theorem isUnit_br {u : Rˣ} (h : IsUnit (1 - (u : R) ^ 2)) : IsUnit (br u : R) := by
+  rw [br_of_sq (c := h.unit) (by push_cast; rfl)]; exact Units.isUnit _
+
+/-- **The saddle equations**, from the three ratios at `h = 1`, `K = -1`, `z = z'`. The units `z0, …, z3` are the
+complementary shapes. -/
+theorem saddle_of_steps {n m : ℕ} {x y z z0 z1 z2 z3 : Rˣ} (h0 : 1 - ((z ^ 2 : Rˣ) : R) = z0)
+    (h1 : 1 - ((z ^ 2 / x ^ 2 : Rˣ) : R) = z1) (h2 : 1 - ((z ^ 2 / y ^ 2 : Rˣ) : R) = z2)
+    (h3 : 1 - ((z ^ 2 / (x ^ 2 * y ^ 2) : Rˣ) : R) = z3) (hx : IsUnit (1 - (x : R) ^ 2)) (hx' : IsUnit (1 + (x : R) ^ 2))
+    (hy : IsUnit (1 - (y : R) ^ 2)) (hy' : IsUnit (1 + (y : R) ^ 2))
+    (e1 : (upZ 1 (-1) x y z : R) = downZ 1 x y z) (e2 : (upE n 1 x z z : R) = downE 1 (-1) x y z z)
+    (e3 : (upE 0 1 y z z : R) = (-((1 * y) ^ 2 : Rˣ) : R) ^ m * downE 1 (-1) y x z z) :
+    z0 * z3 = -(z1 * z2) ∧ (-(x ^ 2)) ^ n * z1 ^ 4 = (y ^ 2) ^ 2 * z3 ^ 4 ∧
+      z2 ^ 4 = (-(y ^ 2)) ^ m * (x ^ 2) ^ 2 * z3 ^ 4 := by
+  have n1 : ∀ u : Rˣ, (br (-1 / u) : R) = br u := fun u => by
+    rw [show -1 / u = -u⁻¹ by rw [div_eq_mul_inv, neg_one_mul], br, br, inv_neg, inv_inv, Units.val_neg, Units.val_neg]; ring
+  have n2 : ∀ u : Rˣ, (br (-1 * u) : R) = -br u := fun u => by
     rw [br, br, neg_one_mul, inv_neg, Units.val_neg, Units.val_neg]; ring
-  have p0 : br z = -((1 - (z : F) ^ 2) / z) := by rw [br, Units.val_inv_eq_inv_val]; field_simp; ring
-  have p1 : ∀ w : Fˣ, br (z / w) = -((w : F) / z * (1 - (z : F) ^ 2 / (w : F) ^ 2)) := fun w => by
-    have := w.ne_zero
-    rw [br, inv_div, Units.val_div_eq_div_val, Units.val_div_eq_div_val]; field_simp; ring
-  have p3 : br (x * y / z) = (x : F) * y / z * (1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2)) := by
-    rw [br, inv_div, Units.val_div_eq_div_val, Units.val_div_eq_div_val, Units.val_mul]; field_simp
-  have p3' : br (y * x / z) = br (x * y / z) := by rw [mul_comm y x]
-  have bx : ∀ w : Fˣ, (w : F) ^ 2 ≠ 1 → br w ≠ 0 := fun w h h' => h (by
-    have := br_mul_val w; rw [h', zero_mul] at this; linear_combination -this)
-  have bx2 : ∀ w : Fˣ, (w : F) ^ 4 - 1 ≠ 0 → br (w ^ 2) ≠ 0 := fun w h => bx _ (fun h' => h (by
-    rw [Units.val_pow_eq_pow_val] at h'; linear_combination h'))
+  have p0 := br_of_sq h0
+  have p1 : (br (z / x) : R) = _ := br_of_sq (c := z1) (by rw [div_pow]; exact h1)
+  have p2 : (br (z / y) : R) = _ := br_of_sq (c := z2) (by rw [div_pow]; exact h2)
+  have p3 : (br (x * y / z) : R) = _ := br_of_inv_sq (c := z3) (by rw [inv_div, div_pow, mul_pow]; exact h3)
+  have p3' : (br (y * x / z) : R) = br (x * y / z) := by rw [mul_comm y x]
+  have b : ∀ w : Rˣ, IsUnit (1 - (w : R) ^ 2) → IsUnit (1 + (w : R) ^ 2) → IsUnit (br (w ^ 2) : R) := fun w h h' =>
+    isUnit_br (by rw [show 1 - ((w ^ 2 : Rˣ) : R) ^ 2 = (1 - (w : R) ^ 2) * (1 + (w : R) ^ 2) by push_cast; ring]; exact h.mul h')
   simp only [upZ, downZ, upE, downE, one_pow, one_mul, n1, n2, pow_zero, p3'] at e1 e2 e3
-  have k2 : (-((x : F) ^ 2)) ^ n * br (z / x) ^ 4 = br (x * y / z) ^ 4 := by
-    apply mul_left_cancel₀ (mul_ne_zero (bx2 x c1) (pow_ne_zero 4 (bx x hx)))
-    rw [Units.val_pow_eq_pow_val] at e2
-    linear_combination e2
-  have k3 : br (z / y) ^ 4 = (-((y : F) ^ 2)) ^ m * br (x * y / z) ^ 4 := by
-    apply mul_left_cancel₀ (mul_ne_zero (bx2 y c2) (pow_ne_zero 4 (bx y hy)))
-    rw [Units.val_pow_eq_pow_val] at e3
-    linear_combination e3
-  rw [p1, p3] at k2 k3
-  rw [p0, p1, p1, p3] at e1
   refine ⟨?_, ?_, ?_⟩
-  · have h : ((1 - (z : F) ^ 2) * (1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2)) -
-        (1 - (z : F) ^ 2 / (x : F) ^ 2) * (1 - (z : F) ^ 2 / (y : F) ^ 2)) *
-        ((1 - (z : F) ^ 2) * (1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2)) +
-        (1 - (z : F) ^ 2 / (x : F) ^ 2) * (1 - (z : F) ^ 2 / (y : F) ^ 2)) = 0 := by
-      have : (x : F) ^ 2 * (y : F) ^ 2 / (z : F) ^ 4 ≠ 0 := by simp [*]
-      apply mul_left_cancel₀ this
-      rw [mul_zero]
-      generalize (1 - (z : F) ^ 2 / ((x : F) ^ 2 * (y : F) ^ 2)) = c at e1 ⊢
-      generalize (1 - (z : F) ^ 2 / (x : F) ^ 2) = a at e1 ⊢
-      generalize (1 - (z : F) ^ 2 / (y : F) ^ 2) = b at e1 ⊢
-      linear_combination e1
-    rcases mul_eq_zero.1 h with h | h
-    · exfalso
-      have h' : (z : F) ^ 2 * (((x : F) ^ 2 - 1) * ((y : F) ^ 2 - 1)) = 0 := by
-        field_simp at h; linear_combination -h
-      exact mul_ne_zero (pow_ne_zero 2 z0) (mul_ne_zero a1 a2) h'
-    · linear_combination h
-  · have : (x : F) ^ 4 / (z : F) ^ 4 ≠ 0 := by simp [*]
-    apply mul_left_cancel₀ this
-    linear_combination k2
-  · have : (y : F) ^ 4 / (z : F) ^ 4 ≠ 0 := by simp [*]
-    apply mul_left_cancel₀ this
-    linear_combination k3
+  · rw [p0, p1, p2, p3] at e1
+    have e : z0 ^ 2 * z3 ^ 2 = z1 ^ 2 * z2 ^ 2 := by
+      have e' : z0 ^ 2 * z3 ^ 2 * (x ^ 2 * y ^ 2 / z ^ 4) = z1 ^ 2 * z2 ^ 2 * (x ^ 2 * y ^ 2 / z ^ 4) := by
+        rw [show z0 ^ 2 * z3 ^ 2 * (x ^ 2 * y ^ 2 / z ^ 4) = (-(z⁻¹ * z0)) ^ 2 * (x * y / z * z3) ^ 2 by mono,
+          show z1 ^ 2 * z2 ^ 2 * (x ^ 2 * y ^ 2 / z ^ 4) = (-((z / x)⁻¹ * z1)) ^ 2 * (-((z / y)⁻¹ * z2)) ^ 2 by mono]
+        refine Units.ext ?_
+        push_cast at e1 ⊢; linear_combination e1
+      exact mul_right_cancel e'
+    have q : ∀ u : Rˣ, 1 - ((z ^ 2 / (x ^ 2 * y ^ 2) : Rˣ) : R) = u → ((z ^ 2 / (x ^ 2 * y ^ 2) : Rˣ) : R) = 1 - u := fun u h => by
+      rw [← h]; ring
+    have q3 := q _ h3
+    have q0 : ((z ^ 2 : Rˣ) : R) = (x : R) ^ 2 * y ^ 2 * (1 - z3) := by
+      rw [← q3, ← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, ← Units.val_mul, ← Units.val_mul]; congr 1; mono
+    have q1 : ((z ^ 2 / x ^ 2 : Rˣ) : R) = (y : R) ^ 2 * (1 - z3) := by
+      rw [← q3, ← Units.val_pow_eq_pow_val, ← Units.val_mul]; congr 1; mono
+    have q2 : ((z ^ 2 / y ^ 2 : Rˣ) : R) = (x : R) ^ 2 * (1 - z3) := by
+      rw [← q3, ← Units.val_pow_eq_pow_val, ← Units.val_mul]; congr 1; mono
+    have u3 : IsUnit (1 - (z3 : R)) := by rw [← q3]; exact Units.isUnit _
+    have hu : IsUnit ((z0 : R) * z3 - z1 * z2) := by
+      have : (z0 : R) * z3 - z1 * z2 = -((1 - z3) * ((1 - (x : R) ^ 2) * (1 - (y : R) ^ 2))) := by
+        rw [← h0, ← h1, ← h2, q0, q1, q2]; ring
+      rw [this]; exact (u3.mul (hx.mul hy)).neg
+    refine Units.ext ?_
+    have e := congrArg Units.val e
+    push_cast at e ⊢
+    have : (z0 : R) * z3 + z1 * z2 = 0 := hu.mul_left_cancel (by linear_combination e)
+    linear_combination this
+  · have k : (-((x : R) ^ 2)) ^ n * br (z / x) ^ 4 = br (x * y / z) ^ 4 := by
+      apply ((b x hx hx').mul ((isUnit_br hx).pow 4)).mul_left_cancel
+      rw [Units.val_pow_eq_pow_val] at e2
+      linear_combination e2
+    rw [p1, p3] at k
+    have k' : (-(x ^ 2)) ^ n * (-((z / x)⁻¹ * z1)) ^ 4 = (x * y / z * z3) ^ 4 := Units.ext (by push_cast at k ⊢; exact k)
+    have e : (-(x ^ 2)) ^ n * z1 ^ 4 * (x / z) ^ 4 = (y ^ 2) ^ 2 * z3 ^ 4 * (x / z) ^ 4 := by
+      rw [show (y ^ 2) ^ 2 * z3 ^ 4 * (x / z) ^ 4 = (x * y / z * z3) ^ 4 by mono, ← k', Even.neg_pow (show Even 4 by decide)]; mono
+    exact mul_right_cancel e
+  · have k : (br (z / y) : R) ^ 4 = (-((y : R) ^ 2)) ^ m * br (x * y / z) ^ 4 := by
+      apply ((b y hy hy').mul ((isUnit_br hy).pow 4)).mul_left_cancel
+      rw [Units.val_pow_eq_pow_val] at e3
+      linear_combination e3
+    rw [p2, p3] at k
+    have k' : (-((z / y)⁻¹ * z2)) ^ 4 = (-(y ^ 2)) ^ m * (x * y / z * z3) ^ 4 := Units.ext (by push_cast at k ⊢; exact k)
+    have e : z2 ^ 4 * (y / z) ^ 4 = (-(y ^ 2)) ^ m * (x ^ 2) ^ 2 * z3 ^ 4 * (y / z) ^ 4 := by
+      rw [show (-(y ^ 2)) ^ m * (x ^ 2) ^ 2 * z3 ^ 4 * (y / z) ^ 4 = (-(y ^ 2)) ^ m * (x * y / z * z3) ^ 4 by mono, ← k',
+        Even.neg_pow (show Even 4 by decide)]; mono
+    exact mul_right_cancel e
 
 end Saddle
 
