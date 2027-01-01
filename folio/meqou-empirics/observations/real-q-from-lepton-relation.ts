@@ -5,7 +5,7 @@ export default proposition({
   title: "The lepton relation makes $q$ real",
   lean: { ref: "qou:QOU.PreTranscription.T2RealQ.real_q" },
   uses: [
-    "conj:muon-lepton-relation",
+    "def:muon-lepton-relation",
     "meqou-foundations:def:quantum-planck-constant",
     "meqou-foundations:prop:positive-trace-real-parameter",
   ],

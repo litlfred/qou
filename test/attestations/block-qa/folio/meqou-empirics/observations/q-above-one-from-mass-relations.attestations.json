@@ -44,6 +44,23 @@
           "reviewed_at": "2026-12-28T04:13:20Z",
           "md": "3569d8893e7d"
         }
+      },
+      {
+        "field_hash": {
+          "md": "712cbd7aca89",
+          "ts": "40920f45f3df",
+          "lean": "210e023708d0",
+          "lean_statement": "ce804c39149e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-law-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "eda2a2a582820f90704ff70f90af6b9115579b06",
+        "evidence": "Carried forward from the verdict current on main 06c6940a03a. Since then only the link to the muon relation changed (conj: to def:) and, where present, the sentence outside the statement that called it a hypothesis now calls it a choice. Compared word by word with main: statement, hypotheses, items and proof text are unchanged, and the Lean declarations are unchanged (docstrings only).",
+        "notes": "Not a fresh independent reading."
       }
     ]
   }
