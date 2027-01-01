@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T09:57:24.296249+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2027-01-01T15:15:13.964977+00:00",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "assertions": [
     {
       "name": "sdp_cos_factor_singular_at_u_substrate",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 16,
   "computation": "qbeta-sdp-normalization-zero-probe",
   "scriptFile": "qbeta_sdp_normalization_zero_probe.py",
-  "scriptHash": "a2026999e552",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "7d1ada8982c9",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -53,12 +54,15 @@
     "upstream_witness_hashes": [
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "ccc915ce5b98f6c6f827c319097234d025a79efa521e9fdb18206bc8a847001d",
-        "size_bytes": 5678,
-        "commitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "scriptCommitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "computedAt": "2026-08-21T16:24:01.734853+00:00"
+        "sha256": "56739b4f74624d96c830b87c097e868a9a0f56b947702ce9f7479c1925bfad92",
+        "size_bytes": 6809,
+        "commitSha": "d50adb012f74f6d80af26229fd872cd02e48933e",
+        "scriptCommitSha": "79ebe48dfb3406b0a3aa21b4426a9d4d32824687",
+        "computedAt": "2026-12-20T11:11:06.481445+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "inherits canonical proton anchor from upstream q-beta-operator-valued-N3.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

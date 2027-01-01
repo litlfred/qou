@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "be9fb70957c10bbe41ea2f16b6e3caf69323ba0f",
         "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free, multiplied by $q^6$: `NucleonSectorCount.three_sub_trace`, `trace_le_three` (`QOU/Nuclear/NucleonSectorCountRigidity.lean`), with the trace itself from `NucleonWeightSpaceTwoTerm.trace_borromeanV3A` and `trace_borromeanV3B`; positivity `NPSplittingSign.trace_pos_of_polyP`."
+      },
+      {
+        "field_hash": {
+          "md": "28f68b2bb728",
+          "ts": "d0f8ed7cb9c7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

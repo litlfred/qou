@@ -56,6 +56,23 @@
         },
         "reviewed_tree": "7f0ea52165ed206a9b5d554eb1f52ff63f8fb52c",
         "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "808b048a772f",
+          "ts": "9f3bb252ac98",
+          "lean": "55f5a9cd2cae",
+          "lean_statement": "08c8867d7156"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w6-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/FluidDynamics/q_ns_triad_noncomm.lean :: derivation_transport_triad_conservation: Leibniz + divergence-free derivations satisfy phi(u * X_p u) + phi(X_p u * u) = 0 and pairwise skew-symmetric Galerkin mode-coefficient transfer.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 6, issue #22434)."
       }
     ]
   }

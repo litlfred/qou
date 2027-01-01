@@ -227,7 +227,7 @@ def main() -> int:
           f"jet8 = {mp.nstr(H_jet8,16)}")
     print(f"    relative jet-8 error = {mp.nstr(jet8_rel_err,4)} "
           f"(certified tail ≤ {mp.nstr(jet8_tail_bound / abs(H_exact), 4)}; "
-          f"each rung buys ~{float(-mp.log10(h0**2)):.1f} digits)")
+          f"each rung buys ~{mp.nstr(-mp.log10(h0**2), 3)} digits)")
     print()
 
     print("=" * 78)

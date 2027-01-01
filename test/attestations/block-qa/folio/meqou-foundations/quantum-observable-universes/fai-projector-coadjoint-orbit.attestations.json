@@ -263,6 +263,23 @@
           "id": "agent:independent-review-a1e78482",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "78ca5f3d0bc4",
+          "ts": "355fd6b8a6d6",
+          "lean": "5874b8bd5be9",
+          "lean_statement": "53fa243b73af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.Core.fai_projector_involution_and_orbit: ring-level involution (2 rho - 1)^2 = 1 for idempotents rho^2 = rho, and U(2)-conjugacy of trace-1 Hermitian projectors on C^2 onto the diag(1,-1) orbit.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1026,6 +1043,23 @@
           "id": "agent:independent-review-a1e78482",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "78ca5f3d0bc4",
+          "ts": "355fd6b8a6d6",
+          "lean": "5874b8bd5be9",
+          "lean_statement": "53fa243b73af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold substantive proof check: ring-theoretic idempotent-to-involution identity combined with spectral U(2) diagonalisation of trace-1 rank-1 Hermitian projectors.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

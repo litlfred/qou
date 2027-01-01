@@ -12,7 +12,7 @@
   ],
   "label": "rem:mass-roles-as-states",
   "kind": "remark",
-  "title": "Which state each role of the mass tower uses",
+  "title": "Which state each role uses: binding cost, colour slot and Koide balance",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mass-states-classification",
     "papers/meqou-standard-model/blocks/def-mass-tower-su-q2-valued",

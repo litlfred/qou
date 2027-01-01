@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring, $q \in R$ a unit, $A = \mathcal{O}_q(\mathrm{SU}(2))$ the coordinate algebra of the [quantum gauge group](#def:quantum-gauge-group), and $\nu$ the automorphism $(\alpha, \beta, \gamma, \delta) \mapsto (q^2\alpha, \beta, \gamma, q^{-2}\delta)$. One considers $A$-bimodules on which $R$ acts centrally.
+Let $R$ be a commutative ring, $q \in R$ a unit, $A = \mathcal{O}_q(\mathrm{SU}(2))$ the function algebra of the [quantum gauge group](#def:quantum-gauge-group), and $\nu$ the automorphism $(\alpha, \beta, \gamma, \delta) \mapsto (q^2\alpha, \beta, \gamma, q^{-2}\delta)$. One considers $A$-bimodules on which $R$ acts centrally.
 
 The *Hochschild homology* $H_j(A, -)$ is the $j$-th left derived functor of $N \mapsto N / \langle\, un - nu : u \in A,\ n \in N \,\rangle$. For a bimodule $N$ let $N^\nu$ be $N$ with the same left action and with the right action $n \cdot u = n\,\nu(u)$.
 

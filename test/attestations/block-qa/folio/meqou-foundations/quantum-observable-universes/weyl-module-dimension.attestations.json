@@ -38,6 +38,23 @@
         "reviewed_tree": "f92fa6c891a0bb39b708dc1cc76c8c7b3702a869",
         "evidence": "Statement and proof compared with BraidKnotOctonion/{TensorPowerCauchy,HeckeCauchyPairing,WeylModuleSeparatedRing,HeckeSemisimpleCriterion}.lean: same hypotheses, same steps",
         "notes": "Author review for #18512"
+      },
+      {
+        "field_hash": {
+          "md": "cb2f5f24fb20",
+          "ts": "b5a4a1b92b18",
+          "lean": "1f35dc40493a",
+          "lean_statement": "94a5eede3ba6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-substantive": [

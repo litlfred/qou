@@ -48,12 +48,17 @@ docs/audits/2026-07-06-reeb-flow-pn-magnitude-provenance-and-1four-extension.md.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import os
 import sys
 import time
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
@@ -174,11 +179,11 @@ def main() -> int:
     wb.save(extra={"auditOnly": True})
 
     print("=== structural identities for g_reeb ===")
-    print(f"  g = {float(g_landed):.9f}  =  1/sqrt(1+[2]_v^2)  =  z/sqrt(1+z^2)  [I1-I3 exact]")
-    print(f"  deformed ss-ceiling eig = {float(mu_max):.9f} = 1/g  (classical: sqrt5)")
-    print(f"  headroom 1-sqrt5*g = {float(headroom):.3e}  ≈  (v-1/v)^2/10 = {float(defo/10):.3e}")
-    print(f"  reconciliation: det form needs g_eff = {float(g_eff):.4f} for 2H"
-          f"  >  ceiling {float(ceiling_cl):.4f}  ⇒ forms irreconcilable at uniform g")
+    print(f"  g = {_d(g_landed):.9f}  =  1/sqrt(1+[2]_v^2)  =  z/sqrt(1+z^2)  [I1-I3 exact]")
+    print(f"  deformed ss-ceiling eig = {_d(mu_max):.9f} = 1/g  (classical: sqrt5)")
+    print(f"  headroom 1-sqrt5*g = {_d(headroom):.3e}  ≈  (v-1/v)^2/10 = {_d(defo/10):.3e}")
+    print(f"  reconciliation: det form needs g_eff = {_d(g_eff):.4f} for 2H"
+          f"  >  ceiling {_d(ceiling_cl):.4f}  ⇒ forms irreconcilable at uniform g")
     return 0
 
 
