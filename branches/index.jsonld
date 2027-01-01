@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T16:11:41Z",
+  "prov:generatedAtTime": "2027-01-01T16:19:43Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -36,6 +36,23 @@
     }
   },
   "@graph": [
+    {
+      "@id": "./claude-restore-standard-words-2027-01-01/",
+      "@type": [
+        "prov:Entity",
+        "PreviewGraph"
+      ],
+      "prov:wasDerivedFrom": {
+        "@id": "./claude-restore-standard-words-2027-01-01/_build-record.json"
+      },
+      "slug": "claude-restore-standard-words-2027-01-01",
+      "branch": "claude/restore-standard-words-2027-01-01",
+      "commit": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
+      "builtAt": "2027-01-01T16:09:52Z",
+      "newPages": 21,
+      "pr": 22483,
+      "title": "Restore standard mathematical words after the qou-x2v3 waves"
+    },
     {
       "@id": "./claude-brv-quark-coframe-drafts-2027-01-01/",
       "@type": [

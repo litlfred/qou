@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:11:41Z",
- "generatedBy": "preview-index.yml run 53163812675",
+ "generatedAt": "2027-01-01T16:19:43Z",
+ "generatedBy": "preview-index.yml run 53164813796",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -12,6 +12,11 @@
  },
  "mergeTrain": null,
  "previews": {
+  "claude-restore-standard-words-2027-01-01": {
+   "commit": "b117a41aa56afdc3b4881e0c8ae2df4e0435c97a",
+   "builtAt": "2027-01-01T16:09:52Z",
+   "newPages": 21
+  },
   "claude-brv-quark-coframe-drafts-2027-01-01": {
    "commit": "ca45f7d3b7fd1e17e49a6cea3ca51790292e928c",
    "builtAt": "2027-01-01T14:48:01Z",
@@ -115,6 +120,50 @@
  },
  "prs": [
   {
+   "number": 22355,
+   "title": "Promote Chern-Simons complex volume and Borel regulator theorems to Vol 1 (qou-axp1 Tranche A12)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b9ae769f7ac414af2fc3667f6ffc28cec3164e3b",
+   "branch": "claude/axp1-tranche-a12-chern-simons-borel-vol1-2027-01-01",
+   "updatedAt": "2027-01-01T16:19:06Z",
+   "createdAt": "2027-01-01T01:34:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Disprove the palindromicity conjecture in Lean (draft, with the owner's options)",
+   "stage": "draft",
+   "labels": [],
+   "head": "27ae6b7c989f178bf3447d39157bd41bf5b1bf1b",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T16:17:16Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22497,
+   "title": "Frame for the quantum SU(k) strand, every k: a quantum universe of each degree",
+   "stage": "draft",
+   "labels": [],
+   "head": "1f202110ad8772697cd5c3aac32ef28d60c7bc1f",
+   "branch": "claude/frame-oq-sl-k-2027-01-01",
+   "updatedAt": "2027-01-01T16:14:11Z",
+   "createdAt": "2027-01-01T16:14:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22483,
    "title": "Restore standard mathematical words after the qou-x2v3 waves",
    "stage": "ready",
@@ -123,13 +172,14 @@
    ],
    "head": "ccd67bd48d35cda679aa6250125ffafee8c9688a",
    "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T16:10:36Z",
+   "updatedAt": "2027-01-01T16:11:24Z",
    "createdAt": "2027-01-01T14:50:24Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   }
+   },
+   "preview": "claude-restore-standard-words-2027-01-01"
   },
   {
    "number": 22461,
@@ -416,21 +466,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
-   "number": 22492,
-   "title": "Disprove the palindromicity conjecture in Lean (draft, with the owner's options)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b0067221665fef4cc7cabb7d7baab3177d7f302c",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T15:48:56Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -1039,20 +1074,6 @@
    "thread": {}
   },
   {
-   "number": 22355,
-   "title": "Promote Chern-Simons complex volume and Borel regulator theorems to Vol 1 (qou-axp1 Tranche A12)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "16834d5056da6b5eb7ad15de201a51711e23f80d",
-   "branch": "claude/axp1-tranche-a12-chern-simons-borel-vol1-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:34:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22352,
    "title": "Strangulation pull-up (qou-axp1 Tranche A11): promote 11 Annex D Bernoulli, saddle-torsion, polylog & non-archimedean theorems to Vol 1",
    "stage": "merge",
@@ -1429,23 +1450,6 @@
    "createdAt": "2026-12-31T16:29:57Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22280,
-   "title": "docs(vstf): Phase-2 Batch R4 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "c31b6e8811f6a09ffa644c2f75a6b243390b89d1",
-   "branch": "claude/vstf-phase2-remediate-batch-r4-2026-12-31",
-   "updatedAt": "2026-12-31T22:42:35Z",
-   "createdAt": "2026-12-31T22:42:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22275,
