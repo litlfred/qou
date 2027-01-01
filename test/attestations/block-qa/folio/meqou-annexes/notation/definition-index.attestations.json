@@ -896,17 +896,31 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "57ab30920a0b",
+          "md": "4333b3a0b507",
           "ts": "cbecaf7064f6"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
+          "id": "agent:axp1-tranche-a10-repoint-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
-        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352)."
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in fluid-dynamics (PR #22350); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "a7ac7a9b1a8b",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9c270f03e6cc18ddce35459ae1020e1521cffadc",
+        "evidence": "Re-attested after clean merge reconciliation with #22350 on origin/main."
       }
     ]
   }

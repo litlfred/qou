@@ -19,7 +19,7 @@ Four distinct uses motivate the lift:
    composed with Robinson's standard-part map \cite{robinson1966}.
    The classical regime becomes a quotient, not a limit. For
    sequences this is proved at the hyperreals
-   ([limit transfer](#thm:hyperreal-limit-transfer)); for the functor
+   ([limit transfer](#meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer)); for the functor
    it is a [conjecture](#conj:classical-limit-stpart).
 
 2. **A grading source aligned with braid combinatorics.** Gonshor's
