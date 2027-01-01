@@ -289,6 +289,15 @@ theorem compl_compl' (I : Letters (b + a) a) :
       have hJ : complLetters rfl (complLetters (Nat.add_comm a b) J) = J := Subtype.ext (_root_.compl_compl J.1)
       rw [hJ, ← hu J, mul_assoc, Units.inv_mul, _root_.mul_one]; rfl)
 
+/-- The same, for any number of letters. -/
+@[reducible] noncomputable def wedgeExactPairingOf {n : ℕ} (h : b + a = n) {e : Module.Basis (Fin n) R Y.carrier}
+    (hβ : QuantumLetters Y e q r)
+    (hv : (𝟙_ (Comod (ofBialgebra R H))).coaction.ρ ∘ₗ volume e q =
+      TensorProduct.map (volume e q) .id ∘ₗ (copies Y n).coaction.ρ)
+    {D : Comod (ofBialgebra R H)} [ExactPairing (wedge hβ hq b) D] : ExactPairing (wedge hβ hq b) (wedge hβ hq a) := by
+  subst h
+  exact wedgeExactPairing (D := D) hβ hq hv
+
 end Pairing
 
 end DualQuasiBialgebra.Comod

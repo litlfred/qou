@@ -114,13 +114,14 @@ noncomputable def sumBicone : Bicone X where
 
 /-- **Comodules have finite sums.** -/
 instance : HasFiniteBiproducts (Comod Q) where
-  out _ := { has_biproduct := fun X => hasBiproduct_of_total (sumBicone X) (by
+  out n := { has_biproduct := fun X => hasBiproduct_of_total (sumBicone X) (by
     refine Hom.ext (LinearMap.ext fun v => ?_)
-    have h1 : ∀ f : Fin _ → (sumComod X ⟶ sumComod X), (∑ j, f j).lin = ∑ j, (f j).lin := fun f =>
-      map_sum (AddMonoidHom.mk' (fun g : sumComod X ⟶ sumComod X => g.lin) fun _ _ => rfl) f _
+    have h1 : ∀ f : Fin n → (sumComod X ⟶ sumComod X), (∑ j, f j).lin = ∑ j, (f j).lin := fun f =>
+      map_sum (AddMonoidHom.mk' (fun g : sumComod X ⟶ sumComod X => g.lin) fun _ _ => rfl) f Finset.univ
     refine (LinearMap.congr_fun (h1 _) v).trans ?_
-    rw [LinearMap.sum_apply]
-    exact Finset.univ_sum_single v) }
+    exact (LinearMap.sum_apply _ _ _).trans (Finset.univ_sum_single v)) }
+
+instance : HasBinaryBiproducts (Comod Q) := hasBinaryBiproducts_of_finite_biproducts _
 
 end Comod
 

@@ -1380,6 +1380,9 @@ import MathlibExt.DualQuasiBialgebra.IndependentSectors
 import MathlibExt.DualQuasiBialgebra.FactorStrand
 import MathlibExt.StrandTransport
 import MathlibExt.DualQuasiBialgebra.FactorFunctor
+import MathlibExt.DualQuasiBialgebra.ExteriorDuality
+import MathlibExt.DualQuasiBialgebra.FiniteSums
+import MathlibExt.BiproductDuality
 import MathlibExt.DualQuasiBialgebra.LineStrand
 import MathlibExt.DualQuasiBialgebra.HopfProduct
 import MathlibExt.DualQuasiBialgebra.ComoduleProduct
@@ -7047,6 +7050,8 @@ import QOU.StandardModel.StandardModelComplete
 import QOU.StandardModel.StandardModelOfDatum
 import QOU.StandardModel.StandardModelObservable
 import QOU.StandardModel.StandardModelStrands
+import QOU.StandardModel.GenerationDuality
+import QOU.StandardModel.StandardModelObjects
 import QOU.StandardModel.TermAddresses
 import QOU.StandardModel.TermLists
 import QOU.StandardModel.StrongCPAndEtaPrimeAnomalyBridge
