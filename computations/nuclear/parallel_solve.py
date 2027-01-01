@@ -22,12 +22,16 @@ def _solve_key(key: tuple[int, ...]) -> tuple[tuple[int, ...], dict[str, Any]]:
     return key, {name: mp.mpf(val)._mpf_ for name, val in _SOLVER(*key).items()}
 
 
+def _fingerprint(code: Any) -> tuple[Any, ...]:
+    """Bytecode, names and constants, with nested code objects read by content: their repr holds a memory address."""
+    return (code.co_code, code.co_names, tuple(_fingerprint(c) if hasattr(c, "co_code") else repr(c) for c in code.co_consts))
+
+
 def solve_in_parallel(
     solver: Callable[..., dict[str, Any]], keys: list[tuple[int, ...]], inputs: Any
 ) -> dict[tuple[int, ...], dict[str, Any]]:
     global _SOLVER
-    code = solver.__code__
-    done = _DONE.setdefault((mp.mp.prec, repr(inputs), code.co_code, repr(code.co_consts)), {})
+    done = _DONE.setdefault((mp.mp.prec, repr(inputs), _fingerprint(solver.__code__)), {})
     todo = [key for key in keys if key not in done]
     if todo:
         _SOLVER = solver
