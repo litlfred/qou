@@ -47,7 +47,7 @@ import mpmath as mp  # noqa: E402
 from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
-from bcs_alpha_preformation_probe import solve_bcs_fermi_pair_amplitude  # noqa: E402
+from arm_alpha_level_sets import derived_alpha_preformation  # noqa: E402
 from canonical_mass import proton_neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV, M_PI_PM_MEV_VALIDATION  # noqa: E402
 from q_parameter import q_at  # noqa: E402
@@ -777,8 +777,6 @@ def main() -> int:
             y1_exceeds_dn_all_1009_ok = False
 
     # ── 4. Evaluate All 12 Pre-Registered Zero-Fit Candidate Arms (`selected = "none"`) ──
-    p_levels_c1 = [(mp.mpf(0), 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
-    n_levels_c1 = [(mp.mpf(0), 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
         ("210Po", 84, 126, _nubase_t_half(210, 84)),
         ("212Po", 84, 128, _nubase_t_half(212, 84)),
@@ -987,12 +985,7 @@ def main() -> int:
             )
             t_bare_s = wkb["T_half_prolate_s"]
             kram_gap = kramers_scale / mp.sqrt(mp.mpf(ap))
-            if np_ == 126:
-                s_bcs = one / mp.mpf(20)
-            else:
-                _, fp1, _ = solve_bcs_fermi_pair_amplitude(p_levels_c1, zp - 82, kram_gap)
-                _, fn1, _ = solve_bcs_fermi_pair_amplitude(n_levels_c1, np_ - 126, kram_gap)
-                s_bcs = max(fp1) * max(fn1)
+            s_bcs = derived_alpha_preformation(zp, np_, kram_gap, q0, m_p_pred, r0_fcc_fm, hbar_c_mev_fm)
             t_bcs_s = t_bare_s / s_bcs
             dex_bcs = mp.log10(t_bcs_s / t_exp_s)
             abs_dex_bcs.append(abs(dex_bcs))

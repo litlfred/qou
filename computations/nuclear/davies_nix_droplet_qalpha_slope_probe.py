@@ -734,6 +734,11 @@ def main() -> int:
             "qbeta_median_pct": fmt(_med(qb_rels), OUT_DPS),
         }
 
+    # Shape rule without data: each nucleus takes the one of the two computed shapes (spherical, or the prolate
+    # valence shape with its damped shell term) that has the lower energy, i.e. the larger binding.
+    b_lowest_shape = {zn: max(b_sph_dn_droplet[zn], b_full_w5n1[zn]) for zn in b_full_w5n1}
+    n_prolate_lowest = sum(1 for zn in b_full_w5n1 if b_full_w5n1[zn] > b_sph_dn_droplet[zn])
+
     arms = {
         "arm_1_spherical_davies_nix_droplet": score_arm(
             b_sph_dn_droplet,
@@ -751,7 +756,13 @@ def main() -> int:
             b_sign_trap_screened_plus_def,
             "Adversarial sign-trap control: adding +Delta B_def > 0 without unscreening corpus q_0^2 Coulomb or droplet stiffening severely overbinds 238U and collapses exothermic Q_alpha.",
         ),
+        "arm_5_lowest_energy_shape": score_arm(
+            b_lowest_shape,
+            "Each nucleus takes the lower-energy shape of Arm 1 (spherical) and Arm 3 (prolate); the same shape rule for binding, Q_beta and Q_alpha. No measured value enters the rule.",
+        ),
     }
+    arms["arm_5_lowest_energy_shape"]["n_nuclides_evaluated"] = len(b_full_w5n1)
+    arms["arm_5_lowest_energy_shape"]["n_prolate_is_lowest"] = n_prolate_lowest
 
     # ── 6. End-to-End Prolate Actinide WKB Half-Lives T_{1/2}^alpha(Q_alpha^der) ──
     seniority_factors: dict[str, tuple[mp.mpf, str]] = {
