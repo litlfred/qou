@@ -9,7 +9,7 @@ tags:
     - axioms
     - coordinate-free
 created_at: 2027-01-01T14:25:00Z
-updated_at: 2027-01-01T15:38:21Z
+updated_at: 2027-01-01T16:14:32Z
 parent: qou-sdgk
 ---
 
@@ -36,8 +36,12 @@ So general k costs no more than k = 3 for everything except possibly the crossin
 2. **Crossing form, every k.** Needs a unit r with r^k q = 1, so that the determinant crosses everything trivially (k = 2: r = 1/s, q = s^2). Then the comodules are braided and the crossing on the fibre is the one of PR #22458. Discharges the crossing hypothesis. **Done**, draft PR #22484 (head `48d20ad010`, stacked on #22481): `slQuasitriangular`, every k, every commutative ring, units q and r with r^k q = 1.
 3. **Then** N1, W3 and the crossing clause of W2. **Done**, same PR: `strand_hiddenFree_iff`, `strand_chirality`, `strandForm_crossing`.
 4. **The full turn, and the rest of W2.** Owner card, 2027-01-01, relayed by swarm manager #2 (message queued 15:23:02Z), verbatim: "A Go on (Recommended)", on "Strands of every degree k: the crossing is proved in Lean for every k. Go on to the full turn of a ribbon (the twist) for every k?" **Done**, draft PR #22489 (head `5c59422a9e`, stacked on #22484): `slBalancing`, a balancing for every k; `strand_twist`, a full turn is the number `r q^k`; `strandForm_antisymmetric_iff`, W2 holds for k >= 2 exactly if k = 2 or `1 + r q^-1` is no zero divisor.
-5. **Open:** Time and Frame. Not started; not covered by either card, ask the manager first.
-6. **Open, small:** the k = 2 files (`OqSU2BraidedAntipode`, `OqSU2Comodules`) hold the same argument as the new `MathlibExt/DualQuasiBialgebra/CharacterBalancing.lean`; they could be derived from it.
+5. **Time and Frame.** Owner card, 2027-01-01, relayed by swarm manager #2 (message queued 15:40:07Z), verbatim: "A Both (Recommended)", on "Strands of every degree k: go on to the last two parts, the time and the frame, so a quantum universe with such a strand is proved to exist for each k?" **Done**, Lean only, every k, every commutative ring, units q and r with r^k q = 1 and no other condition:
+   - Time: draft PR #22495 (head `3eeb1061aa`, stacked on #22489): `sl_time_moves`, `sl_dualsKeepTime`.
+   - Frame: draft PR #22497 (head `1f202110ad`, stacked on #22495): `slUniverse : StrandUniverse`, and for a general Hopf algebra with a dual quasitriangular form whose coefficients span, `HopfTransmutation.frame_universal`. No coend, completion or integral was needed.
+6. **Open, small:** the k = 2 files (`OqSU2Transmutation` to `OqSU2UniversalFrame`, `OqSU2Comodules`) hold the same argument as the new general files in `MathlibExt/DualQuasiBialgebra/`; they could be derived from them.
+7. **Open, not covered by a card:** axioms W0 (duals of every object with a finitely generated projective fibre) and W1 (a faithful invariant integral) for k >= 3.
+8. **Before merge:** independent Lean check by the manager, and a full QOU build of the stack; neither was run here.
 
 ## The factorial `[k-1]!` is not a condition on the strand (corrected 2027-01-01)
 
