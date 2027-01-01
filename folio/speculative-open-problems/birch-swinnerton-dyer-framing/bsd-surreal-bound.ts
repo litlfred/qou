@@ -9,7 +9,7 @@ export default remark({
     "rem:rh-surreal-bound",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
-    "meqou-annexes:prop:surreal-rate-calculus",
+    "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
     "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-annexes:rem:conway-normal-form",
     "meqou-annexes:rem:calculus-up-to-epsilon",

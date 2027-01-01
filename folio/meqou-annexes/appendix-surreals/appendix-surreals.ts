@@ -37,10 +37,6 @@ export default chapter({
           label: "sec:surreal-b1-theorem-rows",
           blocks: [
             "intro-surreal-b1-theorem-rows",
-            "depth-n-polylog-limit",
-            "depth-n-polylog-limit-proof",
-            "b1-figure-8-row-theorem",
-            "b1-figure-8-row-theorem-proof",
             "b1-figure-8-row-depth-reading",
             "b1-torus-knot-rows-theorem",
             "b1-torus-knot-rows-theorem-proof",
@@ -79,10 +75,6 @@ export default chapter({
         "standard-part-classical-limits-intro",
         "valuation-ring-finite-surreals",
         "classical-limit-stpart",
-        "standard-part-of-a-universe",
-        "standard-part-of-a-universe-proof",
-        "birthday-axioms-do-not-pin-the-birthday",
-        "birthday-axioms-do-not-pin-the-birthday-proof",
         "staged-surreal-lawvere-cuts",
         "staged-surreal-lawvere-cuts-proof",
       ],
@@ -92,14 +84,8 @@ export default chapter({
       label: "sec:divided-power-saddle-and-borel-cuts",
       blocks: [
         "intro-divided-power-saddle-and-borel-cuts",
-        "all-orders-saddle-and-knot-cut-separation",
-        "all-orders-saddle-and-knot-cut-separation-proof",
-        "garoufalidis-zagier-torsion-denominators",
-        "garoufalidis-zagier-torsion-denominators-proof",
         "denominator-free-commring-formulations",
         "denominator-free-commring-formulations-proof",
-        "bernoulli-numbers-integer-recursion",
-        "bernoulli-numbers-integer-recursion-proof",
       ],
     }),
     section({
@@ -122,8 +108,6 @@ export default chapter({
       blocks: [
         "intro-relaxing-strict-equalities",
         "bigbang-heatdeath",
-        "infinitesimal-relaxations-collapse",
-        "infinitesimal-relaxations-collapse-proof",
         "vacuum-epsilon",
         "casimir-epsilon-vacuum",
         "casimir-first-q-correction",
@@ -134,8 +118,6 @@ export default chapter({
       label: "sec:surreal-speculative",
       blocks: [
         "surreal-speculative-intro",
-        "spectral-normal-form",
-        "spectral-normal-form-proof",
         "kashaev-standard-part",
         "kashaev-standard-part-proof",
       ],
@@ -145,8 +127,6 @@ export default chapter({
       label: "sec:surreal-rate-calculus",
       blocks: [
         "intro-surreal-rate-calculus",
-        "surreal-rate-calculus",
-        "surreal-rate-calculus-proof",
       ],
     }),
     section({
@@ -184,8 +164,6 @@ export default chapter({
       label: "sec:surreals-archimedean-speculative",
       blocks: [
         "intro-surreals-archimedean-speculative",
-        "diophantine-birthday-trajectory",
-        "diophantine-birthday-trajectory-proof",
         "surreal-limit-transfer",
       ],
     }),

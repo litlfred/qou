@@ -227,17 +227,31 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "58913e5231cb",
+          "md": "b97904592421",
           "ts": "2ea25ade28f3"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:axp1-tranche-a9-repoint-2027-01-01",
+          "id": "agent:axp1-tranche-a11-repoint-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
-        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in q-geometry (PR #22346); mathematical statement and Lean equivalence unchanged."
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in mechanics-of-the-aether (PR #22352); mathematical statement and Lean equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "8fb0e45b6775",
+          "ts": "2ea25ade28f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "91c87c16e64a5de94267299112ea66fe7f51cc74",
+        "evidence": "Re-attested after clean merge reconciliation with #22352 and #22385 on origin/main."
       }
     ]
   }

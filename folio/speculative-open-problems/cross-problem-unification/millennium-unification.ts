@@ -17,7 +17,7 @@ export default remark({
     "conj:yang-mills-mass-gap",
     "meqou-geometry-and-mass:rem:ns-surreal-bound",
     "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
-    "meqou-annexes:prop:surreal-rate-calculus",
+    "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
     "meqou-annexes:rem:conway-normal-form",
   ],
   cites: ["conway1976"],
