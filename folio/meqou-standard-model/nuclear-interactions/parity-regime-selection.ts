@@ -16,7 +16,7 @@ export default theorem({
     validation: "not_checked",
   },
   uses: [
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
     "def:spectator-normalization",
   ],
   authorNotes: [

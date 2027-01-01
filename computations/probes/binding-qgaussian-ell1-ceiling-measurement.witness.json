@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T12:18:12.015681+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2027-01-01T19:11:50.874134+00:00",
+  "commitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "assertions": [
     {
       "name": "qgauss_inflation_anchor_stable",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "binding-qgaussian-ell1-ceiling-measurement",
   "scriptFile": "binding_qgaussian_ell1_ceiling_measurement.py",
-  "scriptHash": "f9e6936f55cf",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "f9682175a63b",
+  "scriptCommitSha": "1677eed9fe0f7fed922780f71d0bacba8259f604",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,15 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
