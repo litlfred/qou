@@ -20,11 +20,17 @@ from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
-from math import factorial
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # float64-ok: numpy Hecke seminormal matrix spectrum diagnostic
 import mpmath as mp
+
+
+def _factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -44,12 +50,12 @@ def hook_length_dim(shape) -> int:
     for i, row in enumerate(shape):
         for j in range(row):
             prod *= (row - j - 1) + (conj[j] - i - 1) + 1
-    return factorial(sum(shape)) // prod
+    return _factorial(sum(shape)) // prod
 
 
 def knot_operator_spectrum(braid_word, n, q_val):
     """Compute eigenvalue spectrum on ALL irreps of H_n(q)."""
-    q_f = float(q_val)
+    q_f = float(q_val)  # float64-ok: hecke_characters float64 seminormal matrix interface
     h = q_f - 1.0/q_f
     results = []
 
@@ -76,7 +82,7 @@ def knot_operator_spectrum(braid_word, n, q_val):
         results.append({
             "partition": list(shape),
             "dim": dim,
-            "det": complex(det_val),
+            "det": complex(det_val),  # float64-ok: numpy matrix determinant diagnostic
             "eigenvalues": list(eigvals),
             "magnitudes": mags,
             "unitary": unitary,
@@ -89,7 +95,7 @@ def main():
     set_compute_dps()
     set_compute_dps()
     q = Q_MP
-    q_f = float(q)
+    q_f = float(q)  # float64-ok: hecke_characters float64 seminormal matrix interface
     h = q_f - 1.0/q_f
 
     print("=" * 70)
