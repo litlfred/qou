@@ -98,3 +98,5 @@ No clean P. PR https://github.com/litlfred/qou/pull/22457 (draft), head 4c3bdea8
 - 2027-01-01 14:44Z (shells and words worker): owner card "A Narrow it" applied to thm:two-component-seifert-orbital-and-spin-stats in #22465 (head a4c6894c2e, frozen). Second independent agreement review passes, after the cited Lean was extended to lists in any order. #22464 frozen at 2231b9e919, strangler clean. Five texts wait for the owner: docs/audits/2027-01-01-four-texts-for-owner.md on that branch.
 
 **2027-01-01, lot "shells, normal forms, braid words":** Lean in PR #22464, Seifert wording in #22465, approved texts in #22490 (draft), palindromicity disproof in #22492 (draft). They are stacked in that order. `conj:homological-shell-condensation` stays open (owner: "B Keep it open").
+
+2027-01-01T16:50Z: owner approved the #22473 table row ("A Correct it (Recommended)", relayed by swarm manager #2). Rulings row added; main merged; KG PASS, paper-preflight (meqou-annexes) pass; head 97fa045357. The conj:bring-trilog-depth-3-witness narrowing awaits its own card after #22280; the conjecture stays open.
