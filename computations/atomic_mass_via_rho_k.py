@@ -508,9 +508,9 @@ def main() -> int:
             if legacy_err is None:
                 continue
             try:
-                legacy_err_f = float(legacy_err)
-                rho_err_f = float(r["err_pct"])
-                improvement = abs(legacy_err_f) / max(abs(rho_err_f), 1e-12)
+                legacy_err_f = float(legacy_err)  # float64-ok: frozen witness JSON float field (improvement_factor)
+                rho_err_f = float(r["err_pct"])  # float64-ok: frozen witness JSON float field (improvement_factor)
+                improvement = abs(legacy_err_f) / max(abs(rho_err_f), 1e-12)  # float64-ok: frozen witness JSON float field (improvement_factor)
                 print(f"  {atom:<5}  {rho_err_f:>9.4f}%  {legacy_err_f:>13.4f}%  "
                       f"×{improvement:>9.1f}")
                 legacy_compare.append({
