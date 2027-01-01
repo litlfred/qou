@@ -679,11 +679,12 @@
       "inputs": [
         "LICENSE",
         "CONTRIBUTING.md",
+        "docs/HOW-TO-BUILD.md",
         "scripts/site-extras.py",
         "scripts/lib/platform-root.sh",
         "qou.json"
       ],
-      "because": "site-step.sh repo-files: cp LICENSE; site-extras.py --contributing CONTRIBUTING.md (it reads qou.json for the repository)."
+      "because": "site-step.sh repo-files: cp LICENSE; site-extras.py --contributing CONTRIBUTING.md and docs/HOW-TO-BUILD.md (it reads qou.json for the repository)."
     },
     "site:simulations": {
       "inputs": [

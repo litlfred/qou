@@ -81,7 +81,14 @@ NO FLOAT64: mpmath end to end at 65 dps; AME from the vendored table.
 
 import itertools
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(k):
+        r = r * (n - i) // (i + 1)
+    return r
 from pathlib import Path
 
 _R = Path(__file__).resolve().parents[1]

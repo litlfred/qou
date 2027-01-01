@@ -1,7 +1,7 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:44:18.212369+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T02:17:09.197633+00:00",
   "computation": "delta-lambda-multi-atom-crosscheck",
   "scriptFile": "delta_lambda_multi_atom_crosscheck.py",
   "description": "Multi-atom cross-validation of the signed-dim_q \u0394_\u03bb ansatz. Tests whether \u0394_\u03bb = C \u00d7 (-1)^{n(\u03bb)} \u00d7 dim_q(\u03bb) gives consistent C_knot across D, T, \u00b3He. Uses q-Schur y_\u03bb closed form.",
@@ -44,9 +44,9 @@
     }
   ],
   "allPassed": true,
-  "scriptHash": "29f96c321ce5",
-  "scriptCommitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
-  "commitSha": "22080bd3e7bee00f62d6c989fd5da74a809fb8b4",
+  "scriptHash": "207ab4ad290f",
+  "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
+  "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

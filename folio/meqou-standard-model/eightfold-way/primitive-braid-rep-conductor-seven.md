@@ -14,7 +14,7 @@ Absolutely irreducible means that $\rho$ is irreducible and only scalars commute
 $\mathbb{C}$ the second condition follows from the first by Schur's lemma, so there the statement
 holds for every irreducible $\rho$.
 
-*Example.* Let $\theta = (1 + \sqrt{-7})/2$, so that $\theta^2 = \theta - 2$. The matrices
+*Example.* Let $\theta = (1 + \sqrt{-7})/2$, so that $\theta^2 = \theta - 2$. The operators
 
 $$
 \rho(\sigma_1) = \begin{pmatrix} 0 & 0 & 1 \\ -1 & \theta & 1 - \theta \\ 0 & 1 & 0 \end{pmatrix},

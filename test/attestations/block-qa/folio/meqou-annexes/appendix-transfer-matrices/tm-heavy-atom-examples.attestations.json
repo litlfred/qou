@@ -490,6 +490,21 @@
         },
         "reviewed_tree": "ba8fd3380c58db716e0eda8a7f12c0983a298ffd",
         "notes": "All recomputed numerals match computations/nuclear/shell-algorithm-qvalue.witness.json at q0=1.109978595642739: W(q0)=1.18748, log_q W=1.6469 (block +1.647, matches weakVertexTraceR closed form q^2(q^12+q^8-1)/(q^2+1)^2 in WeakVertexT35TraceClosedForm.lean, weakVertexTraceR_eq); Co-60 R_bare=5.0680 (Table A.3 bare 0.0855328 MeV = 5.068 x 0.016877), shell +2.34 (5.8528-3.5173) and +1.46 (2.5548-1.0985), sum 3.7918, Q=10.507 x 0.0168769 = 0.1773 MeV, -93.7% vs 2.8228 MeV; C-14 Delta_shell -4.4955 and -38.8%; Table 8 residuals +247/-39/-94/-98/-92/-67 all match witness rows, C-14 closest. Magic-number handling (n_out=0 -> tau(n_shell)) matches shell-construction-rules Steps 0-2 and the code's occupancy(). Conditional status on (C1)-(C3) is stated; Example 6 generator numerals (Table 3, sum -3.361 checks) and 6690 yr half-life are flagged as earlier normalization; factorization/suppression claims marked stated-not-computed/proposed; the C-14/Cs-137 caveat (fully-filled case degenerate, not backed by the corollary) matches spectral-decomposition-qvalue (iii) and the source Coverage paragraph; mu_x = m_e/(3E_x) matches source Step 7. No overclaim or numeric mismatch found."
+      },
+      {
+        "field_hash": {
+          "md": "2ccf6010462f",
+          "ts": "b78562f63c17"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (q-hacek^2 = q / u^2 = q) or expanded Laurent identity -(q - 2 + q^-1); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 3 cleanup."
       }
     ]
   }

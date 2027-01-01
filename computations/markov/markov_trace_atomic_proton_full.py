@@ -267,7 +267,7 @@ def main() -> int:
             source=("convention D (owner ruling R1, 2026-08-15); the "
                     "superseded convention-C form carried q**(41/2) etc."),
         )
-        .save())
+        .save({"q0Anchor": "proton"}))
     print(f"\n  Witness: {out}")
     return 0
 

@@ -185,7 +185,7 @@ def main() -> int:
     # validate the solver at complete, then probe |dVol/dm| just off m=1
     vol1 = vol_of_m(mp.mpf(1))
     err = mp.fabs(vol1 - VOL_4_1)
-    print(f"  Newton at m=1: Vol = {mp.nstr(vol1,12)}  (|Δ vs Vol(4₁)| = {float(err):.2e})")
+    print(f"  Newton at m=1: Vol = {mp.nstr(vol1,12)}  (|Δ vs Vol(4₁)| = {mp.nstr(err, 3)})")
     h = mp.mpf(10) ** (-6)
     # small real meridian perturbation m = e^{u/2}, u real small
     dvol = (vol_of_m(mp.e ** (h / 2)) - vol_of_m(mp.e ** (-h / 2))) / h

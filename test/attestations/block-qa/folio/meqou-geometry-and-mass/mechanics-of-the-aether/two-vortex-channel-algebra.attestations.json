@@ -107,6 +107,23 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Axioms and derived idempotency, spectral square, Hecke relation match channel_algebra; overclaims removed."
+      },
+      {
+        "field_hash": {
+          "md": "ecbf28a055e7",
+          "ts": "d86e3b60d723",
+          "lean": "38f2eb48cae1",
+          "lean_statement": "1660111adcce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w3",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 3); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-statement-integrity": [

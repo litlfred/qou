@@ -368,6 +368,23 @@
         "reviewed_at": "2026-12-11T21:55:26.512Z",
         "reviewed_sha": "37ad0a442f5717a008c71b37937de95eb1ed5389",
         "evidence": "habiro-expansion-atomic-proof.md:1: R1's reworded sentence is correct (cyclotomic expansion of the cleared numerator is part 2 of prop:full-pole-structure-mass-trace, a proposition now; the proof does not use it); habiro-expansion-atomic.lean:385 habiro_expansion_atomic = existence, support bound M(M-1)<=2 deg p (M counts terms = statement's M+1), uniqueness of coefficients with deg a_m<=m; Step 1 integrality is the cited Jones input noted in authorNotes; compiled, axioms propext/Classical.choice/Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "015aed041b7a",
+          "ts": "991091e82772",
+          "lean": "c24bf7988e36",
+          "lean_statement": "b0ae092baecf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling habiro-expansion-atomic.lean :: QOU.BraidKnot.habiro_expansion_atomic: existence and uniqueness of finite-support cyclotomic HabiroExpansion for any p in Z[X] with degree bound M(M-1) <= 2 deg(p).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-rater-strategy-clarity": [

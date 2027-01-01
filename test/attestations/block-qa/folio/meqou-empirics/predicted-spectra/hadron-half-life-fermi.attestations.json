@@ -187,6 +187,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): while v/m_e and the bare alpha residual were corrected, folio/meqou-empirics/predicted-spectra/hadron-half-life-fermi.md:34 still asserts the universal 'Every standard-physics constant decomposes into q-dependent factors times mu_0' while listing N_v as open below."
+      },
+      {
+        "field_hash": {
+          "md": "6c585e2ea3d8",
+          "ts": "082f85f3d286"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Replaced universal 'Every standard-physics constant decomposes into q-dependent factors times mu_0' with scoped beta-decay parametrisation noting N_v remains open."
       }
     ],
     "trap-nonspeakable": [

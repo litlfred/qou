@@ -41,8 +41,7 @@ crossing-energy-decomposition; rem-im-q-vs-p-skew; alpha-em-habiro-bar-involutio
 from __future__ import annotations
 
 import sys
-from cmath import log as clog
-from math import cosh, sinh, sqrt
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -96,21 +95,21 @@ def _main() -> None:
     print("=" * 74)
     print("Narrowed vdW probe — the bar-odd sinh / P_skew residual")
     print("=" * 74)
-    print(f"  q₀ = {float(q):.6f}   λ = ln q₀ = {float(lam):.6f}  (rapidity)")
-    print(f"  cosh(2λ) = (q²+q⁻²)/2 = {float(cosh2):.6f}  =? mp.cosh = {float(mp.cosh(2*lam)):.6f}")
-    print(f"  sinh(2λ) = (q²−q⁻²)/2 = {float(sinh2):.6f}  =? mp.sinh = {float(mp.sinh(2*lam)):.6f}")
-    print(f"  e₊ = {float(e_plus):.5f}  e₋ = {float(e_minus):.5f}  e₊−e₋ = {float(e_diff):.5f}")
+    print(f"  q₀ = {mp.nstr(q, 7)}   λ = ln q₀ = {mp.nstr(lam, 7)}  (rapidity)")
+    print(f"  cosh(2λ) = (q²+q⁻²)/2 = {mp.nstr(cosh2, 7)}  =? mp.cosh = {mp.nstr(mp.cosh(2*lam), 7)}")
+    print(f"  sinh(2λ) = (q²−q⁻²)/2 = {mp.nstr(sinh2, 7)}  =? mp.sinh = {mp.nstr(mp.sinh(2*lam), 7)}")
+    print(f"  e₊ = {mp.nstr(e_plus, 6)}  e₋ = {mp.nstr(e_minus, 6)}  e₊−e₋ = {mp.nstr(e_diff, 6)}")
     print()
-    print(f"  bar-EVEN (retained P_avg carrier) : cosh(2λ)·𝟙 = {float(cosh2):.5f}·𝟙")
-    print(f"  bar-ODD  (P_skew / vdW residual)  : sinh(2λ)·(e₊−e₋) = {float(vdw_bar_odd):.5f}")
-    print(f"  ⇒ van der Waals (fibre) = {float(vdw_bar_odd):.5f}  — exact, no fit")
+    print(f"  bar-EVEN (retained P_avg carrier) : cosh(2λ)·𝟙 = {mp.nstr(cosh2, 6)}·𝟙")
+    print(f"  bar-ODD  (P_skew / vdW residual)  : sinh(2λ)·(e₊−e₋) = {mp.nstr(vdw_bar_odd, 6)}")
+    print(f"  ⇒ van der Waals (fibre) = {mp.nstr(vdw_bar_odd, 6)}  — exact, no fit")
     print()
     # Im(q) caveat: at real q₀ the residual is real.
     im_part = mp.fabs(mp.im(vdw_bar_odd))
-    print(f"  Im(vdW residual) at real q₀ = {float(im_part):.2e}  (real P_skew, not Im(q))")
+    print(f"  Im(vdW residual) at real q₀ = {mp.nstr(im_part, 3)}  (real P_skew, not Im(q))")
     # α_EM cross-check: bar-even cosh carrier × sinh² correction
     alpha_carrier = q + 1 / q               # [2]_q = 2cosh λ
-    print(f"  α_EM Habiro carrier [2]_q = 2cosh λ = {float(alpha_carrier):.5f} (bar-EVEN); "
+    print(f"  α_EM Habiro carrier [2]_q = 2cosh λ = {mp.nstr(alpha_carrier, 6)} (bar-EVEN); "
           f"vdW is bar-ODD (sinh·cosh) — opposite sector, same machinery")
 
     w.set_description(
@@ -158,7 +157,7 @@ def _main() -> None:
         "finding",
         f"van der Waals is the bar-odd (sinh / P_skew) residual of the Hopf link: "
         f"2σ₁² = 2cosh(2λ)·𝟙 + 2sinh(2λ)·(e₊−e₋), with the cosh part the retained "
-        f"P_avg carrier and the sinh·(e₊−e₋)={float(vdw_bar_odd):.4f} part the discarded "
+        f"P_avg carrier and the sinh·(e₊−e₋)={Decimal(mp.nstr(vdw_bar_odd, 20)):.4f} part the discarded "
         f"Coulomb-EM channel = vdW. This narrows the probe to the EXACT bar-odd "
         f"q-expression (no h^k fit, no cosh-on-covalent factor). The residual is "
         f"real at real q (P_skew ≠ Im(q)). Lean prop:vdw-pskew-isolation proves "
