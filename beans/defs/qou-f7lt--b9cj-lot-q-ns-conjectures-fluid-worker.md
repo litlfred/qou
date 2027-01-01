@@ -2,11 +2,11 @@
 # qou-f7lt
 $schema: bean/1.0.0
 title: 'b9cj lot: q-NS conjectures (nu_q / fluid worker) - triage and P/R work'
-status: in-progress
+status: todo
 type: task
 priority: normal
 created_at: 2027-01-01T03:45:00Z
-updated_at: 2027-01-01T04:20:00Z
+updated_at: 2027-01-01T23:50:00Z
 parent: qou-cj90
 targets:
     - 'conj:critical-exponent'
@@ -52,3 +52,8 @@ Finite-mode propositions (Lean only, titled finite-mode, NOT the conjectures):
 - #22462 finite_mode_diagonal_extraction (+ uniform, Arzela-Ascoli): the truncated q-aubin-lions Steps 3-4. Bounded / equi-Lipschitz are kept as hypotheses; nothing as N -> infinity.
 - #22475 finiteMode_energy_le / finiteMode_unique / finiteMode_global_existence for x' = -nu Lambda x + B(x,x), <B(x,x),x> = 0.
 Finding: QOU/Transcendental/FluidDynamics/FiniteRankFlow/ on main already proves global_wellposed (stronger hypothesis) and has Bkm / BkmCriterion, unlinked from any page. A remark citing the finite-mode facts next to conj:q-ns-wellposedness / conj:q-bkm would need an owner card. The B verdicts for the full conjectures stand.
+
+2027-01-01T23:50Z: ALL LOT PRs ON MAIN. #22389 (universality restriction), #22395 (Kummer Lean: arithmetic only, not a proof of the conjecture), #22408 (ns-obstruction pair to remarks, helicity to cited proposition; merge ee248fad8d), #22462 (finite-mode diagonal extraction), #22475 (finite-mode global existence).
+Still open, per triage: the B items (q-ns-nonlinear-uniqueness, with the product estimate as the missing step; q-ns-wellposedness; q-bkm; critical-exponent; q-aubin-lions untruncated), universality on the divergent class (bean qou-wcxu), and X vorticity-lower-bound. qou-obstruction-reduction and ns-kummer-specialisation are with the editor (session_01EucfRqm6G9mfzrAwgFGDgH).
+Offered to the manager, awaiting a card: a remark citing the finite-mode facts next to conj:q-ns-wellposedness and conj:q-bkm.
+Lesson recorded: under the current AGENTS.md rule, a PR does not commit gen-volume-indices output (the notation indices are written on main by notation-index-sync.yml) and edits definition-index rows only to relabel.
