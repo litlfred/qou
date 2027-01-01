@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The nucleon split as the Galois-odd half of the weight sectors",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
     "papers/meqou-standard-model/blocks/def-sector-labelled-mass"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+  "interprets": "papers/meqou-standard-model/blocks/def-decay-energy-scale",
   "cites": [
     "references/koelink1996lectures",
     "references/garoufalidis-scholze-wheeler-zagier2024"

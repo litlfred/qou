@@ -17,7 +17,7 @@ export default remark({
     "meqou-standard-model:conj:proton-borromean-assembly",
     "meqou-empirics:conj:muon-lepton-relation",
     "meqou-empirics:rem:alpha-decay-gamow-tunneling",
-    "meqou-standard-model:conj:decay-energy-scale",
+    "meqou-standard-model:def:decay-energy-scale",
     "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
     "alg:tetrahedral-simplicial-nuclear-binding",
   ],

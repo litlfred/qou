@@ -1,11 +1,11 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "meqou-standard-model:conj:decay-energy-scale",
+  interprets: "meqou-standard-model:def:decay-energy-scale",
   label: "rem:np-bound-electron-linking",
   title: "The neutron–proton difference from an electron bound to the nucleon",
   tags: ["beta-decay", "vacuum-ring", "linking-number", "interpretation"],
-  uses: ["meqou-standard-model:conj:decay-energy-scale", "rem:np-split-galois-pairing", "meqou-standard-model:def:beta-decay-skein", "meqou-standard-model:def:electron-knot", "meqou-standard-model:prop:neutron-qvalue-symbolic", "meqou-foundations:def:fixed-strand-q-ilp"],
+  uses: ["meqou-standard-model:def:decay-energy-scale", "rem:np-split-galois-pairing", "meqou-standard-model:def:beta-decay-skein", "meqou-standard-model:def:electron-knot", "meqou-standard-model:prop:neutron-qvalue-symbolic", "meqou-foundations:def:fixed-strand-q-ilp"],
   lean: { ref: "qou:QOU.Nuclear.NPBoundElectronVacuumRing.loop_jet" },
   authorNotes: [
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Lean support cited there: NPElectronStabilisation.three_strand_electron, ratio_independent, NPBoundElectronMarkovRatios.clasp_ratio, loop_ratio. Former wording: Two couplings have clean ratios, derived in Lean from the Jimbo" },

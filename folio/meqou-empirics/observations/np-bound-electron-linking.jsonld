@@ -14,14 +14,14 @@
   "kind": "remark",
   "title": "The neutron–proton difference from an electron bound to the nucleon",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
     "papers/meqou-empirics/blocks/rem-np-split-galois-pairing",
     "papers/meqou-standard-model/blocks/def-beta-decay-skein",
     "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/prop-neutron-qvalue-symbolic",
     "papers/meqou-foundations/blocks/def-fixed-strand-q-ilp"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+  "interprets": "papers/meqou-standard-model/blocks/def-decay-energy-scale",
   "tags": [
     "beta-decay",
     "vacuum-ring",

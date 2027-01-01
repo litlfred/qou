@@ -1,0 +1,1 @@
+Let $\Lambda$, $\varepsilon$, $m_e$, $Q_\beta$ and the split $m_n - m_p$ be elements of a commutative ring with a linear order, with $Q_\beta = (m_n - m_p) - m_e$. If both readings of the [decay energy scale](#def:decay-energy-scale) hold with the same $\Lambda$, namely $Q_\beta = |\varepsilon|\,\Lambda$ (R1) and $m_n - m_p = |\varepsilon|\,\Lambda$ (R2), then $m_e = 0$.

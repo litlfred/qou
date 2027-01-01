@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "A factor that respects decay reversal must be invariant under $q \\mapsto q^{-1}$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
     "papers/meqou-standard-model/blocks/def-beta-decay-skein",
     "papers/meqou-standard-model/blocks/def-decay-functional-weight-trace"
   ],

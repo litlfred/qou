@@ -444,7 +444,7 @@
         "pull_sigma": null
       },
       "delta_m_np": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "45376.5109"
       },
@@ -509,7 +509,7 @@
         "pull_sigma": "0.0171"
       },
       "m_n": {
-        "derivation_status": "conditional",
+        "derivation_status": "selected",
         "agreement": "discrepant",
         "pull_sigma": "35923.0767"
       },

@@ -39,7 +39,7 @@ representation-theoretic discharge of the two scored free-neutron hypothesis cla
      `ε = -closedForm third q q⁻¹`** — upgrading the previous 1D `ℚ` toy instance to the full
      Hecke-algebra realization over every `[CommRing R]`.
 
-2. **§2 Unconditional Two-Sector Discharge of `NucleonSplitScale` (`conj:decay-energy-scale`,
+2. **§2 Unconditional Two-Sector Discharge of `NucleonSplitScale` (`def:decay-energy-scale`,
    `C3` under reading `R2`, both fields):**
    - `nucleonSplitScale_of_pathwayA1`: Discharges BOTH fields (`scale_pos`, `split_eq`) of
      `QOU.Nuclear.SplitScale.NucleonSplitScale mP dmA1 epsA1` for Two-Sector Pathway A1
@@ -527,7 +527,7 @@ structure PhysicalWeakAmplitudeReadingLeaf (q : Rˣ) (third epsPhys : R) : Prop 
   physical_reading_eq : epsPhys = -closedForm third (q : R) ((q⁻¹ : Rˣ) : R)
 
 /-- **Minimal continuum analytic leaf isolated after unconditional two-sector discharge of
-`NucleonSplitScale` (`conj:decay-energy-scale`, `C3`):**
+`NucleonSplitScale` (`def:decay-energy-scale`, `C3`):**
 both fields of `NucleonSplitScale` are unconditionally proved in `nucleonSplitScale_of_pathwayA1`
 and `nucleonSplitScale_of_two_sector_radiative_extension`; ONLY the continuum non-perturbative
 QCD+QED identification of `dmStrong` (`g_S^{u-d}(m_d - m_u)`), `dmEM` (Cottingham dispersive

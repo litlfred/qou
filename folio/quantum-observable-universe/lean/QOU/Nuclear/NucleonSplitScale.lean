@@ -21,7 +21,7 @@ namespace QOU.Nuclear.SplitScale
 
 variable {R : Type*} [CommRing R] [LinearOrder R]
 
-/-- **Conjecture C3, reading R2.** The nucleon mass split is the absolute value of the decay
+/-- **C3, reading R2 (the definition `def:decay-energy-scale`, a choice of the model).** The nucleon mass split is the absolute value of the decay
 functional times one positive unit `Λ`. -/
 class NucleonSplitScale (Λ Δnp ε : R) : Prop where
   scale_pos : 0 < Λ

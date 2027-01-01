@@ -49,7 +49,7 @@ export default table({
     "meqou-empirics:conj:muon-lepton-relation",
     "meqou-standard-model:thm:muon-n5-connector-and-frechet",
     "meqou-empirics:ident:type-b-higgs-pole-split",
-    "meqou-standard-model:conj:decay-energy-scale",
+    "meqou-standard-model:def:decay-energy-scale",
     "meqou-empirics:ident:borromean-diquark-quadrupole-split",
     "meqou-annexes:thm:weinberg-rg-and-strange-meson-channel",
     "meqou-annexes:thm:two-stage-weinberg-chiral-threshold-rg",

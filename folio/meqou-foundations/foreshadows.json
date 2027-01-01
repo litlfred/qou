@@ -1373,7 +1373,7 @@
       "derived": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
@@ -1396,7 +1396,7 @@
       "effective": [
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
-        "conj:decay-energy-scale",
+        "def:decay-energy-scale",
         "conj:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",

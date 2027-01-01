@@ -1,11 +1,11 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "meqou-standard-model:conj:decay-energy-scale",
+  interprets: "meqou-standard-model:def:decay-energy-scale",
   label: "rem:np-split-galois-pairing",
   title: "The nucleon split as the Galois-odd half of the weight sectors",
   tags: ["beta-decay", "quadratic-extension", "interpretation"],
-  uses: ["meqou-standard-model:conj:decay-energy-scale", "meqou-standard-model:def:sector-labelled-mass"],
+  uses: ["meqou-standard-model:def:decay-energy-scale", "meqou-standard-model:def:sector-labelled-mass"],
   cites: ["koelink1996lectures", "garoufalidis-scholze-wheeler-zagier2024"],
   lean: { ref: "qou:QOU.Nuclear.NPSplitGaloisPairing.different_cancels" },
   authorNotes: [

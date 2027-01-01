@@ -1,0 +1,3 @@
+The two readings put the same quantity $|\varepsilon|\,\Lambda$ in two places that differ by exactly the electron mass. R1 says it is the energy released, $Q_\beta$. R2 says it is the mass split $m_n - m_p$. But the energy released is the split less the electron mass. Substituting both readings into $Q_\beta = (m_n - m_p) - m_e$ gives $|\varepsilon|\,\Lambda = |\varepsilon|\,\Lambda - m_e$, and cancelling $|\varepsilon|\,\Lambda$ from both sides leaves $m_e = 0$.
+
+So one scale can carry at most one of the two readings, as long as the electron has mass. The definition takes R2; R1 is kept only as a labelled backup. Nothing about the value of $\Lambda$ or of $\varepsilon$ is used: the conflict is in the bookkeeping, not in the numbers.

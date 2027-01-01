@@ -375,6 +375,8 @@ export default chapter({
         "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",
         "one-nuclear-density",
         "decay-energy-scale",
+        "nucleon-split-readings-exclusive",
+        "nucleon-split-readings-exclusive-proof",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
         "fold-level-ladder-scaling",

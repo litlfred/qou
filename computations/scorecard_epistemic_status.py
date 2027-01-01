@@ -657,6 +657,18 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 }
 
 
+# Owner card 2027-01-01 16:52:05Z ("Yes, all five, one PR each", bean qou-tcnr): conj:decay-energy-scale
+# posited its scale, so under the one-rule ruling of 2027-01-01 it is the definition
+# def:decay-energy-scale, and the rows that rest on it are Selected (rule of 2026-12-10: one selected
+# ingredient makes the estimate selected). No number moved.
+for _rid in ("q_beta_free_neutron", "m_n", "delta_m_np"):
+    _old = ROWS[_rid]
+    assert _old[0] == "Conditional", (_rid, _old[0])
+    ROWS[_rid] = ("Selected", RULINGS, "Fifth of the five one-rule PRs",
+                  "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; "
+                  "also on conj:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: "
+                  + _old[3])
+
 # Conditional row -> the paper conjectures it rests on (owner, 2026-12-04: "condtional needs
 # conjecture in a paper and llinked in things like accuracy dashboard... conditonallity should be
 # clear"). Each label must be a conj: block in the folio whose lean.ref names its class. A
@@ -687,9 +699,9 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
     "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "q_beta_free_neutron": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
-    "m_n": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
-    "delta_m_np": ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"],
+    # q_beta_free_neutron left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
+    # m_n left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
+    # delta_m_np left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
     "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],

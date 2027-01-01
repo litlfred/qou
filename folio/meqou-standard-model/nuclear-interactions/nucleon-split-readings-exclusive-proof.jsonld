@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-nucleon-split-readings-exclusive",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-split-readings-exclusive",
+  "kind": "proof",
+  "title": "Proof that the two readings of the decay scale exclude each other",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nucleon-split-readings-exclusive"
+  ],
+  "text": "nucleon-split-readings-exclusive-proof.md",
+  "provenance": "authored"
+}
