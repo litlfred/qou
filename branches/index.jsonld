@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T22:43:42Z",
+  "prov:generatedAtTime": "2027-01-01T22:47:50Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -205,23 +205,6 @@
       "newPages": 87,
       "pr": 21350,
       "title": "Define intention and observation in the category"
-    },
-    {
-      "@id": "./claude-circle-modes-miss-shells/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-circle-modes-miss-shells/_build-record.json"
-      },
-      "slug": "claude-circle-modes-miss-shells",
-      "branch": "claude/circle-modes-miss-shells",
-      "commit": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
-      "builtAt": "2026-12-28T21:14:53Z",
-      "newPages": 57,
-      "pr": 21395,
-      "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count"
     },
     {
       "@id": "./claude-project-thread-rordpb/",

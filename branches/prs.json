@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:43:42Z",
- "generatedBy": "preview-index.yml run 53211072087",
+ "generatedAt": "2027-01-01T22:47:50Z",
+ "generatedBy": "preview-index.yml run 53211205905",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -62,11 +62,6 @@
    "builtAt": "2026-12-28T21:52:14Z",
    "newPages": 87
   },
-  "claude-circle-modes-miss-shells": {
-   "commit": "98aa2e0f66046388da4a3aea0a00940ac81f303c",
-   "builtAt": "2026-12-28T21:14:53Z",
-   "newPages": 57
-  },
   "claude-project-thread-rordpb": {
    "commit": "20448fc5bc5041fbf2e0b95309d914921a27e3c6",
    "builtAt": "2026-12-27T08:15:17Z",
@@ -79,6 +74,105 @@
   }
  },
  "prs": [
+  {
+   "number": 22547,
+   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ebb50a308e16c43ba472a138b4cdb374f8e4ce92",
+   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:47:09Z",
+   "createdAt": "2027-01-01T18:37:18Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22623,
+   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
+   "stage": "draft",
+   "labels": [],
+   "head": "77108541888f0cde20bbd74364adb9c5e92bc0dc",
+   "branch": "claude/schur-weyl-every-ring-2027-01-01",
+   "updatedAt": "2027-01-01T22:46:15Z",
+   "createdAt": "2027-01-01T20:53:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22672,
+   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
+   "stage": "draft",
+   "labels": [],
+   "head": "7e4baf43e5b33c4d88c087712441af9f61bccd78",
+   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
+   "updatedAt": "2027-01-01T22:45:21Z",
+   "createdAt": "2027-01-01T22:39:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22552,
+   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
+   "stage": "ready",
+   "labels": [],
+   "head": "b1995680354de2359e9a9bc058aa038d222ad4c0",
+   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:45:15Z",
+   "createdAt": "2027-01-01T18:43:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22676,
+   "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
+   "stage": "draft",
+   "labels": [],
+   "head": "6f9b512e2f20590298195668c37e3025fd0a0c95",
+   "branch": "claude/three-shorter-definitions-2027-01-01",
+   "updatedAt": "2027-01-01T22:44:02Z",
+   "createdAt": "2027-01-01T22:44:02Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "1ca63d2303a7809163b861a722cfc2f41a8f60a9",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:43:55Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22549,
+   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
+   "stage": "ready",
+   "labels": [],
+   "head": "40876fb997364e5d2a3dcc9ce3bb2e400e5df721",
+   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
+   "updatedAt": "2027-01-01T22:43:55Z",
+   "createdAt": "2027-01-01T18:40:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
   {
    "number": 19567,
    "title": "Gauge-embedding premise: two models over \u2124, HiggsRealifiedDoubletEmbedding, named choice N71",
@@ -116,21 +210,6 @@
    }
   },
   {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "e184d36907d8465005528d6283a61b49bbec36b6",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:41:40Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
    "number": 22588,
    "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
    "stage": "ready",
@@ -144,26 +223,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
-  },
-  {
-   "number": 21395,
-   "title": "Replace the trefoil quantum-number conjecture by a proof that no knot gives the count",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "f64496de6c9a7f0f2ec5f1f817236db6d0cb7c02",
-   "branch": "claude/circle-modes-miss-shells",
-   "updatedAt": "2027-01-01T22:41:24Z",
-   "createdAt": "2026-12-28T20:03:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-circle-modes-miss-shells"
   },
   {
    "number": 22674,
@@ -240,33 +299,6 @@
    "thread": {}
   },
   {
-   "number": 22672,
-   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "9d08f8c862a732c29882a67320e4cbc6ea8c8020",
-   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
-   "updatedAt": "2027-01-01T22:39:04Z",
-   "createdAt": "2027-01-01T22:39:04Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22552,
-   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e0e51ea6d2a4ec2e690ef8fa3da4b2073c3edd10",
-   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:38:42Z",
-   "createdAt": "2027-01-01T18:43:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
    "number": 22652,
    "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
    "stage": "draft",
@@ -306,36 +338,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22549,
-   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e0520cbafdb28f1090a551b7d691aca563d4de72",
-   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:36:55Z",
-   "createdAt": "2027-01-01T18:40:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22547,
-   "title": "One-rule: crossing energy 3c becomes a definition plus a proved additivity proposition (qou-78fk)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b3176ae94700dbcf4b4084fe0af6cc3ff0810e6e",
-   "branch": "claude/dtg4-crossing-energy-def-2027-01-01",
-   "updatedAt": "2027-01-01T22:34:52Z",
-   "createdAt": "2027-01-01T18:37:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
   },
   {
@@ -523,21 +525,6 @@
    "createdAt": "2027-01-01T22:13:21Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22623,
-   "title": "Schur\u2013Weyl duality over every ring and over the loop value (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "969d81f9fc215089de33d9bd79c65bd974d19d9b",
-   "branch": "claude/schur-weyl-every-ring-2027-01-01",
-   "updatedAt": "2027-01-01T21:50:39Z",
-   "createdAt": "2027-01-01T20:53:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
   },
   {
    "number": 21687,
