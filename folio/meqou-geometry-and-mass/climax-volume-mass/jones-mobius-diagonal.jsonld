@@ -16,8 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-mobius-energy",
     "papers/meqou-geometry-and-mass/blocks/lem-mobius-energy-frobenius-kernel",
-    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
-    "papers/meqou-annexes/blocks/rem-mobius-surreal-renormalization"
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "cites": [
     "references/freedman1994",

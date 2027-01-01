@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-six-term-mass-expression",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation",
-    "papers/meqou-standard-model/blocks/conj-phi-q-aj-machinery-identification",
+    "papers/meqou-standard-model/blocks/rem-phi-q-aj-machinery-identification",
     "papers/meqou-geometry-and-mass/blocks/prop-symmetric-dilogarithm-log-product"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-six-term-mass-expression",

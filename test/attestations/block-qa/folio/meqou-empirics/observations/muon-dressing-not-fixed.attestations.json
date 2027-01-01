@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/muon-dressing-not-fixed",
+    "path": "folio/meqou-empirics/observations/muon-dressing-not-fixed"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "94a228c17041",
+          "ts": "84cb2a8af401",
+          "lean": "c83ac108d26a",
+          "lean_statement": "8c162bab035a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-assumptions-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "635f2396bb7ac4b1bf9c33e16acd3654fef6fd53",
+        "evidence": "Items 1-5 of the .md match the five conjuncts of dressing_not_fixed, hypothesis by hypothesis. The .md takes q to be a unit in items 4 and 5; the Lean has q u = 1 in item 4 and any qi in item 5, so it is at least as strong. Item 5 in Lean: an additive subgroup closed under scalars, left multiplication by both letters, E and F. The prf text follows the same models and factorisations. Compiled on Lean 4.35, axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Reviewed by the authoring agent, not by a cold reader."
+      }
+    ]
+  }
+}

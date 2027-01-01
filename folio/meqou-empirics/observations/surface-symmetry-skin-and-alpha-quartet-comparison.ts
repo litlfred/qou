@@ -7,7 +7,8 @@ export default remark({
   interprets: "meqou-standard-model:thm:surface-symmetry-skin-and-alpha-quartet",
   uses: [
     "meqou-standard-model:thm:surface-symmetry-skin-and-alpha-quartet",
-    "conj:surface-symmetry-skin-and-alpha-quartet-hypothesis",
+    "def:surface-skin-exchange-quartet-terms",
+    "prop:exchange-and-skin-lower-mirror-splitting",
     "rem:alpha-decay-gamow-tunneling",
     "meqou-foundations:def:aether-parameter",
   ],
@@ -38,6 +39,7 @@ export default remark({
     "benchmarks",
   ],
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "Corrected a misprint: c_FS = (5/4)(3/(2 pi))^(2/3) = 0.763609 (the witness value), not 0.764204. No other number changed." },
     {
       kind: "status",
       date: "2026-12-09",

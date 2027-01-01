@@ -125,6 +125,22 @@
         },
         "reviewed_tree": "16db659c3d133470deac60872dcd71809d470e3f",
         "notes": "Merge of two passed texts, compared word by word: main repointed the torsion-denominator link, and this branch has '(basis gamma_n = u^[n])' restored in item 1. Statement, hypotheses and Lean reference are otherwise those of both passed versions, so the earlier passes carry over; the Lean proof was not read again."
+      },
+      {
+        "field_hash": {
+          "md": "78d5f208c2f2",
+          "ts": "fd5652389713",
+          "lean": "619484b298e2",
+          "lean_statement": "aea6995ec6af"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f3362f6f8f7ea6554de83440435b038ff5862ad",
+        "evidence": "Refreshed QA hashes after clean merge of origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
       }
     ]
   }

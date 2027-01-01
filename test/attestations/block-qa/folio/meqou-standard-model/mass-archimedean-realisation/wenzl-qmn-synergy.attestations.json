@@ -127,6 +127,22 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT review PASS after removing unmeasured benchmark sentence: character expansion tr_M(T_w) = sum_{lambda |- n} y_lambda(q) chi_lambda(T_w; q) and s_1 s_2 s_1 non-power counterexample match QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion."
+      },
+      {
+        "field_hash": {
+          "md": "3fd9ea05c75a",
+          "ts": "cfcb7e3c71fb",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

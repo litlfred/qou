@@ -14,7 +14,7 @@ export default remark({
     "binding-energy",
     "comparison",
   ],
-  uses: ["rem:atom-mass-full-hecke", "meqou-standard-model:def:coulomb-charge", "meqou-geometry-and-mass:def:algebraic-quantum-volume", "meqou-standard-model:rem:wedderburn-functional-atomic-reading"],
+  uses: ["rem:atom-mass-full-hecke", "meqou-foundations:def:writhe-character", "meqou-geometry-and-mass:def:algebraic-quantum-volume", "meqou-standard-model:rem:wedderburn-functional-atomic-reading"],
   cites: [
     "hammer2019",
     "jones1985",

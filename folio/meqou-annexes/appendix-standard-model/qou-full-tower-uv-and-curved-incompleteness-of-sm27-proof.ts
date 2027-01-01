@@ -10,7 +10,7 @@ export default proof({
     "prop:qou-flat-d4-operator-exhaustion",
     "meqou-foundations:def:aether-parameter",
     "thm:two-stage-weinberg-chiral-threshold-rg",
-    "thm:nearest-neighbor-complex-cayley-su3",
+    "meqou-geometry-and-mass:thm:nearest-neighbor-skew-cayley-su3",
   ],
   lean: {
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package",

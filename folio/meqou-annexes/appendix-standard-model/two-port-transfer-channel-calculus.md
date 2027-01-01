@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring. Write a two-port step as $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ over $R$, with gyrator (skew) channel $G_{\mathrm{skew}}(M) := b - c$ ([transfer-matrix identities](#meqou-standard-model:prop:transfer-matrix-identities)), and call $M$ *reciprocal* when $b = c$.
+Let $R$ be a commutative ring. Write a two-port step as $M = \bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)$ over $R$, with gyrator (skew) channel $G_{\mathrm{skew}}(M) := b - c$ ([transfer-matrix identities](#meqou-foundations:prop:hecke-transfer-matrix-identities)), and call $M$ *reciprocal* when $b = c$.
 
 1. *Commutator gyrator of reciprocal steps.* For reciprocal steps $M_i = \bigl(\begin{smallmatrix} a_i & c_i \\ c_i & d_i \end{smallmatrix}\bigr)$, $i = 1, 2$, the product has skew $G_{\mathrm{skew}}(M_1 M_2) = (a_1 - d_1) c_2 - c_1 (a_2 - d_2)$, and the commutator is the pure gyrator
 $$

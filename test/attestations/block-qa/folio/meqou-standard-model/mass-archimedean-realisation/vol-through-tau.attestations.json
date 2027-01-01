@@ -106,6 +106,22 @@
         },
         "reviewed_tree": "578b47c49d80ecf4bef309e3b8a75a3e4af771b1",
         "notes": "RT-3 passes 31-46 fix (owner card 2026-12-23 'Fix all 43, one PR'): statement edited and re-read against its Lean; hypotheses and conclusion now match the formal statement."
+      },
+      {
+        "field_hash": {
+          "md": "841f5e7436d4",
+          "ts": "30f75979a984",
+          "lean": "11fe614516c1",
+          "lean_statement": "4eebd236c495"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-28",
+          "version": "v1"
+        },
+        "reviewed_tree": "84b4762be15314aa4bba889b95e85d6a27059de6",
+        "evidence": "Compared with vol_through_tau_of_volumeConjecture: link K = closure of b with HasHyperbolicVolume v, VolumeConjectureFor K and (C) as the limit hC give v = tau_arch(algVol); second conjunct is the Borromean sentence with 8G."
       }
     ],
     "milnor-amalgamated-flow": [

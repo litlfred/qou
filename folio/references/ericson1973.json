@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ericson1973",
+  "type": "article-journal",
+  "title": "Pionic field and renormalization of the axial coupling constant in nuclei",
+  "author": [
+    {
+      "family": "Ericson",
+      "given": "M."
+    },
+    {
+      "family": "Figureau",
+      "given": "A."
+    },
+    {
+      "family": "Thévenet",
+      "given": "C."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "45",
+  "issue": "1",
+  "page": "19-22",
+  "issued": {
+    "date-parts": [
+      [
+        1973
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(73)90242-6",
+  "note": "Checked against Crossref (doi:10.1016/0370-2693(73)90242-6) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

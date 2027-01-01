@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T03:45:14.180350+00:00",
-  "commitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T04:56:12.568186+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "assertions": [
     {
       "name": "sparse_common_dominant_block_prune",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 4,
   "computation": "probe-sparse-interface-magnitude-the3-prune",
   "scriptFile": "probe_sparse_interface_magnitude_the3_prune.py",
-  "scriptHash": "d070eae8de96",
-  "scriptCommitSha": "92cfd6c229c4bf91f2e65dcaf521f904eeaea3c5",
+  "scriptHash": "3d1f1f2cd79d",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -398,5 +401,8 @@
       }
     ],
     "h_sparse_common_dominant_supported": false
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads proton-pinned chi-tritium/helium-3 H_9 character witnesses at q0.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

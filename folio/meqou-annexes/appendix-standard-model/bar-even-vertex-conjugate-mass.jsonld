@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-annexes/blocks/conj-bar-even-vertex-conjugate-mass",
+  "@id": "papers/meqou-annexes/blocks/def-bar-even-vertex-conjugate-mass",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:bar-even-vertex-conjugate-mass",
-  "kind": "conjecture",
-  "title": "Premise B: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even",
+  "label": "def:bar-even-vertex-conjugate-mass",
+  "kind": "definition",
+  "title": "Premise B, a choice: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even",
   "uses": [
     "papers/meqou-foundations/blocks/def-bar-involution",
     "papers/meqou-standard-model/blocks/def-antiparticle",

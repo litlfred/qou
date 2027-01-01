@@ -787,7 +787,10 @@ def main() -> None:
                 print(f"[DRY-RUN] Exotics:      {diag_exotics}")
                 print(f"[DRY-RUN] allPassed = {all_ok} ({len(wb.assertions)}/{len(wb.assertions)} assertions)")
             else:
-                out_path = wb.save()
+                out_path = wb.save(extra={
+                    "q0Anchor": "proton",
+                    "q0AnchorReason": "Evaluates glueball, dark YM, and exotic hadron Koszul probe at proton-pinned substrate q0.",
+                })
                 print(f"[WITNESS] wrote {out_path} (allPassed={all_ok})")
     finally:
         flint.ctx.dps = prev_flint_dps
