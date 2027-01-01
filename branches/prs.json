@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T17:54:40Z",
- "generatedBy": "preview-index.yml run 53176233788",
+ "generatedAt": "2027-01-01T18:03:38Z",
+ "generatedBy": "preview-index.yml run 53177370595",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -124,6 +124,102 @@
   }
  },
  "prs": [
+  {
+   "number": 22527,
+   "title": "Relabel three shell conjectures: magic numbers a reading, Pauli spacing and proton assembly definitions",
+   "stage": "ready",
+   "labels": [],
+   "head": "32a485680614b2118ade0543bd86fb372f100e80",
+   "branch": "claude/h1e0-relabel-shell-conjectures",
+   "updatedAt": "2027-01-01T18:02:27Z",
+   "createdAt": "2027-01-01T17:55:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22529,
+   "title": "Settle the five Coulomb lattice conjectures: two results, two readings, two definitions",
+   "stage": "ready",
+   "labels": [],
+   "head": "8920cf40654351a4616409123e15d6b96ee6ce2c",
+   "branch": "claude/coulomb-lattice-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T18:00:03Z",
+   "createdAt": "2027-01-01T17:59:57Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22488,
+   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "31331d3b6a565caaab059e80ce5d98b8a164dbd3",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T17:59:16Z",
+   "createdAt": "2027-01-01T15:37:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   },
+   "preview": "claude-bring-consistency-corrections-2027-01-01"
+  },
+  {
+   "number": 22506,
+   "title": "Exterior powers of the strand of O_q(SL_k); trivial determinant and N0, N2 for every degree",
+   "stage": "ready",
+   "labels": [],
+   "head": "8ad5c5ede89ca20b1d2e438ddc6407010dfc79e5",
+   "branch": "claude/exterior-powers-strand-2027-01-01",
+   "updatedAt": "2027-01-01T17:58:18Z",
+   "createdAt": "2027-01-01T16:47:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22500,
+   "title": "W0 and W1 for the comodules of any Hopf algebra with crossing and time",
+   "stage": "ready",
+   "labels": [],
+   "head": "c68cab4ea9043d1b057a68dfe70916082fe6784d",
+   "branch": "claude/ribbon-hopf-duals-2027-01-01",
+   "updatedAt": "2027-01-01T17:58:17Z",
+   "createdAt": "2027-01-01T16:32:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22528,
+   "title": "Lean: W0 and W1 for the quantum universe of a datum over a field, together with the Standard Model axioms",
+   "stage": "draft",
+   "labels": [],
+   "head": "819faed33065b8f3811bafbf70f7df361a8823bc",
+   "branch": "claude/observability-of-a-datum-2027-01-01",
+   "updatedAt": "2027-01-01T17:58:03Z",
+   "createdAt": "2027-01-01T17:58:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22524,
+   "title": "Muon relation: a proved proposition and a definition that records the choice",
+   "stage": "ready",
+   "labels": [],
+   "head": "cae12d4b0dc54ffca9c974fdc3bc7b35a6a21c95",
+   "branch": "claude/settle-muon-lepton-relation",
+   "updatedAt": "2027-01-01T17:55:01Z",
+   "createdAt": "2027-01-01T17:42:59Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
   {
    "number": 22526,
    "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
@@ -293,39 +389,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
-  },
-  {
-   "number": 22524,
-   "title": "Muon relation: a proved proposition and a definition that records the choice",
-   "stage": "ready",
-   "labels": [],
-   "head": "27200c2dca846ffd1ab0db65c6557cf5369ff672",
-   "branch": "claude/settle-muon-lepton-relation",
-   "updatedAt": "2027-01-01T17:43:01Z",
-   "createdAt": "2027-01-01T17:42:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22488,
-   "title": "Bring's surface, projections and SU(2): consistency corrections (qou-sw31)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "1890a7f54434ef728a204d8bbf2e411d4ba0bbe4",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T17:40:31Z",
-   "createdAt": "2027-01-01T15:37:43Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   },
-   "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
    "number": 22507,
@@ -628,18 +691,6 @@
    }
   },
   {
-   "number": 22506,
-   "title": "Exterior powers of the strand of O_q(SL_k); trivial determinant and N0, N2 for every degree",
-   "stage": "draft",
-   "labels": [],
-   "head": "8ad5c5ede89ca20b1d2e438ddc6407010dfc79e5",
-   "branch": "claude/exterior-powers-strand-2027-01-01",
-   "updatedAt": "2027-01-01T16:47:35Z",
-   "createdAt": "2027-01-01T16:47:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22503,
    "title": "scorecard: plain muon law back as the headline, eta correction labelled as assumed",
    "stage": "ready",
@@ -829,18 +880,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 22500,
-   "title": "W0 and W1 for the comodules of any Hopf algebra with crossing and time",
-   "stage": "draft",
-   "labels": [],
-   "head": "c68cab4ea9043d1b057a68dfe70916082fe6784d",
-   "branch": "claude/ribbon-hopf-duals-2027-01-01",
-   "updatedAt": "2027-01-01T16:32:24Z",
-   "createdAt": "2027-01-01T16:32:24Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21487,
