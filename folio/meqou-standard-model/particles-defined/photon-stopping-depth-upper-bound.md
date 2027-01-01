@@ -16,7 +16,7 @@ Rescaling the generators by units changes no span, so the same holds in every no
 
 So two adjacent crossings taken in increasing order cost one photon, not two. An increasing run $\sigma_k\sigma_{k+1}\cdots\sigma_{k+r-1}$ splits into $\lfloor r/2\rfloor$ such pairs and at most one single $\sigma$, so it lies in $F_1^{\lceil r/2\rceil}$. This is an exact identity, not an identity up to shorter terms.
 
-It remains to write every element of $H_n(q)$ with increasing runs. Jones's canonical presentation \cite{jones1987} does this, read in the reversed index. Relabel the generators as $s_i = \sigma_{n-2-i}$. The $s_i$ satisfy the same quadratic, braid and far-commutation relations, so the canonical presentation for the $s_i$ holds: $H_n(q)$ is spanned by products $D_0 D_1 \cdots D_{n-2}$, where $D_\ell = s_\ell s_{\ell-1}\cdots s_j$ is a descending run at level $\ell$ of length at most $\ell+1$ (possibly empty). In the original generators each $D_\ell$ is an increasing run of the same length. So each spanning word lies in $F_1^{c}$ with
+It remains to write every element of $H_n(q)$ with increasing runs. Jones's normal form \cite{jones1987} does this, read in the reversed index. Relabel the generators as $s_i = \sigma_{n-2-i}$. The $s_i$ satisfy the same quadratic, braid and far-commutation relations, so the normal form for the $s_i$ holds: $H_n(q)$ is spanned by products $D_0 D_1 \cdots D_{n-2}$, where $D_\ell = s_\ell s_{\ell-1}\cdots s_j$ is a descending run at level $\ell$ of length at most $\ell+1$ (possibly empty). In the original generators each $D_\ell$ is an increasing run of the same length. So each spanning word lies in $F_1^{c}$ with
 
 $$
   c \;=\; \sum_{\ell=0}^{n-2} \Bigl\lceil \tfrac{\ell+1}{2} \Bigr\rceil \;=\; \sum_{r=1}^{n-1}\Bigl\lceil \tfrac{r}{2}\Bigr\rceil \;=\; \Bigl\lfloor \tfrac{n^2}{4} \Bigr\rfloor ,
@@ -24,4 +24,4 @@ $$
 
 where the last equality is the staircase count: the terms pair up as $1, 1, 2, 2, 3, 3, \dots$. Because $1 \in F_1$, the powers increase, $F_1^{a} \subseteq F_1^{b}$ for $a \le b$, so shorter runs fit in the same power. $F_1^{\lfloor n^2/4\rfloor}$ is a submodule that contains a spanning set, so it is all of $H_n(q)$. $\square$
 
-The argument uses no field, no freeness theorem and no condition on $q$ beyond invertibility. Spanning by the canonical words is all it needs. [The exact value](#prop:photon-stopping-depth) shows that no smaller power fills $H_n(q)$ when $R \ne 0$.
+The argument uses no field, no basis theorem and no condition on $q$ beyond invertibility. Spanning by the normal-form words is all it needs. [The exact value](#prop:photon-stopping-depth) shows that no smaller power fills $H_n(q)$ when $R \ne 0$.
