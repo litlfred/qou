@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/cocenter-markov-branching-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "cocenter-markov-branching-intro",
+  "kind": "prose",
+  "title": "Cocenter factorisation, Hecke branching, Markov factorisation, and formal ladders",
+  "tags": [
+    "hochschild-homology",
+    "hecke-algebra",
+    "markov-trace",
+    "littlewood-richardson",
+    "q-exponential",
+    "foundations"
+  ],
+  "text": "cocenter-markov-branching-intro.md",
+  "provenance": "authored"
+}

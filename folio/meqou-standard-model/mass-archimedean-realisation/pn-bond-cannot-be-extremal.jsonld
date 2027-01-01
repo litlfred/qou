@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The $pn$ bond constant is a convex combination of the $pp$ and $nn$ constants, so it can never be extremal",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/meqou-standard-model/blocks/rem-canonical-trace-factorises-over-chain"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/thm-markov-trace-factorization",
+  "interprets": "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
   "tags": [
     "mass-theory",
     "markov-trace",

@@ -1,7 +1,7 @@
 If the relabellings of $n$ strands are in bijection with the
 symmetry group $S_5$ of :refterm[Bring's surface]{#meqou-foundations:brings-surface}, then $n = 5$. If moreover three strands are
 colour, the other two are isospin. The count $5$ is odd, as
-[the odd-strand chirality proposition](odd-strands-force-chirality.md) requires.
+[the odd-strand chirality proposition](#meqou-foundations:prop:odd-rank-exterior-chirality) requires.
 
 Bring's surface is cut out by $p_1 = p_2 = p_3 = 0$ in the five homogeneous coordinates of
 $\mathbb{P}^4$, permuted by $S_5$. The traceless condition $\sum_i y_i = 0$ on strand charges

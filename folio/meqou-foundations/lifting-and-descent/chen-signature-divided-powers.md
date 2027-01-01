@@ -1,5 +1,5 @@
 Let $\Sigma$ be an alphabet and let $R$ be a commutative ring. For a function $S$ from words in $\Sigma$ to $R$ and words $u, v$, write $\langle S, u \mathbin{\sqcup\!\sqcup} v \rangle = \sum_w S(w)$, the sum over the $\binom{|u|+|v|}{|u|}$ shuffles $w$ of $u$ and $v$ counted with multiplicity. Call $S$ *shuffle group-like* if $S(\varnothing) = 1$ and $\langle S, u \mathbin{\sqcup\!\sqcup} v \rangle = S(u)S(v)$ for all $u, v$. This is the condition $\Delta_{\sqcup\!\sqcup} S = S \otimes S$ in the shuffle Hopf algebra.
-Carry a signature in divided-power normalisation $\widetilde{S}(w) = |w|!\,S(w)$. Call $\widetilde{S}$ *DP group-like* if $\widetilde{S}(\varnothing) = 1$ and
+Carry a signature in divided-power coordinates $\widetilde{S}(w) = |w|!\,S(w)$. Call $\widetilde{S}$ *DP group-like* if $\widetilde{S}(\varnothing) = 1$ and
 $$
   \langle \widetilde{S}, u \mathbin{\sqcup\!\sqcup} v \rangle = \binom{|u|+|v|}{|u|}\,\widetilde{S}(u)\,\widetilde{S}(v)
 $$

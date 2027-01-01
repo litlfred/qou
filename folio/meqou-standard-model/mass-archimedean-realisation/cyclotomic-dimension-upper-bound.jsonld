@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Upper bound for the cyclotomic polylogarithm dimension count at a prime",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-jonquiere-cyclotomic-tate-rationality",
+    "papers/meqou-geometry-and-mass/blocks/prop-jonquiere-cyclotomic-bernoulli-rationality",
     "papers/meqou-standard-model/blocks/prop-cyclotomic-orbit-sum-all-depths"
   ],
   "proofs": [

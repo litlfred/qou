@@ -210,31 +210,33 @@ theorem purePhase_qpow {q : R} (hbarq : BarInvolution.bar q * q = 1)
 end ConcreteRing
 
 section Concrete
-variable [Field R] [BarInvolution R]
+variable [CommRing R] [BarInvolution R]
 
-/-- Auxiliary: `bar (qⁿ) = (qⁿ)⁻¹`, the pure-phase identity unpacked over a field. -/
-theorem bar_qpow {q : R} (hbarq : BarInvolution.bar q = q⁻¹) (n : ℕ) :
-    BarInvolution.bar (q ^ n) = (q ^ n)⁻¹ := by
-  rw [bar_pow, hbarq, inv_pow]
+/-- Auxiliary: `bar (qⁿ) = (qⁿ)⁻¹` (`Ring.inverse`), the pure-phase identity unpacked over a
+commutative ring for a unit `q`. -/
+theorem bar_qpow {q : R} (hq : IsUnit q) (hbarq : BarInvolution.bar q = Ring.inverse q) (n : ℕ) :
+    BarInvolution.bar (q ^ n) = Ring.inverse (q ^ n) := by
+  have _ := hq
+  rw [bar_pow, hbarq, Ring.inverse_pow]
 
 /-- **CP-evenness of `Θ = qⁿ` is exactly `q^{2n} = 1`.** Combined with
     `framingPhase_eq_pm_one`, this says: the writhe framing phase is
     CP-even iff `q^{2n}=1`, and then `Θ = ±1`. At a real substrate
     `q₀ > 0, q₀ ≠ 1`, `q₀^{2n}=1 ⟺ n = 0 ⟹ Θ = 1 ⟹ θ = 0`. -/
-theorem cpEven_qpow_iff {q : R} (hq : q ≠ 0) (hbarq : BarInvolution.bar q = q⁻¹)
+theorem cpEven_qpow_iff {q : R} (hq : IsUnit q) (hbarq : BarInvolution.bar q = Ring.inverse q)
     (n : ℕ) : IsCPEven (q ^ n) ↔ q ^ (2 * n) = 1 := by
   unfold IsCPEven
-  rw [bar_qpow hbarq n]
-  have hqn : q ^ n ≠ 0 := pow_ne_zero n hq
+  rw [bar_qpow hq hbarq n]
+  have hqn : IsUnit (q ^ n) := hq.pow n
   constructor
   · intro h
     have hmul : q ^ n * q ^ n = 1 := by
-      calc q ^ n * q ^ n = q ^ n * (q ^ n)⁻¹ := by rw [h]
-      _ = 1 := mul_inv_cancel₀ hqn
+      calc q ^ n * q ^ n = q ^ n * Ring.inverse (q ^ n) := by rw [h]
+      _ = 1 := Ring.mul_inverse_cancel _ hqn
     rw [two_mul, pow_add]; exact hmul
   · intro h
     have hmul : q ^ n * q ^ n = 1 := by rw [← pow_add, ← two_mul]; exact h
-    exact inv_eq_of_mul_eq_one_left hmul
+    linear_combination -Ring.inverse (q ^ n) * hmul + q ^ n * Ring.inverse_mul_cancel _ hqn
 
 end Concrete
 

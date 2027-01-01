@@ -1,5 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Matrix.Rank
+import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import HeckeTemperleyLieb.TemperleyLiebTower
 import BraidKnotOctonion.TwoRowDimCatalan
@@ -264,16 +265,15 @@ pinned exactly, which is how the measurement in
 `computations/probes/gram_radical_cellular_revalidation.py` is made rigorous
 rather than merely observed.
 
-Stated over a `Field` because rank–nullity is: `finrank` of a kernel is only
-well-behaved over a division ring. That is a genuine archimedean-free
-requirement (§7c) — no ordering, no `Real`, any field will do, including the
-rational function field `ℚ(q)` in which the degeneracy is *generic*. -/
+Stated over any commutative integral domain `[CommRing R] [IsDomain R]` via
+`IsDomain.hasRankNullity` (Mathlib localization rank-nullity) — covering `ℤ[q, q⁻¹]` as well as
+`ℚ(q)` with zero ordering, zero `Real`, and zero `[Field]` hypothesis. -/
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R] [IsDomain R]
 variable {A : Type*} [Ring A] [Algebra R A]
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-omit [DecidableEq ι] in
+omit [DecidableEq ι] [IsDomain R] in
 /-- **A radical combination is a kernel vector of `G`.**
 
 The algebra-side condition (`Σ c_j b_j` pairs to zero against every `b_i`) and
@@ -308,15 +308,27 @@ theorem gram_rank_add_le_card (tau : A →ₗ[R] R) (b : ι → A)
     (gram tau b).rank + Module.finrank R W ≤ Fintype.card ι := by
   have hle : W ≤ LinearMap.ker (gram tau b).mulVecLin := fun c hc =>
     mem_ker_mulVecLin_of_radical tau b (hW c hc)
-  have hmono : Module.finrank R W
-      ≤ Module.finrank R (LinearMap.ker (gram tau b).mulVecLin) :=
-    Submodule.finrank_mono hle
-  have hrk := LinearMap.finrank_range_add_finrank_ker (gram tau b).mulVecLin
-  have hcard : Module.finrank R (ι → R) = Fintype.card ι :=
-    Module.finrank_fintype_fun_eq_card R
-  have hrank : (gram tau b).rank
-      = Module.finrank R (LinearMap.range (gram tau b).mulVecLin) := rfl
-  omega
+  have hmono : Module.rank R W ≤ Module.rank R (LinearMap.ker (gram tau b).mulVecLin) :=
+    Submodule.rank_mono hle
+  have hrk := LinearMap.rank_range_add_rank_ker (gram tau b).mulVecLin
+  have hcard : Module.rank R (ι → R) = (Fintype.card ι : Cardinal) := by
+    rw [rank_fun']
+  have hsum_le : Module.rank R (LinearMap.range (gram tau b).mulVecLin) + Module.rank R W ≤
+      (Fintype.card ι : Cardinal) := by
+    calc Module.rank R (LinearMap.range (gram tau b).mulVecLin) + Module.rank R W
+        ≤ Module.rank R (LinearMap.range (gram tau b).mulVecLin) +
+            Module.rank R (LinearMap.ker (gram tau b).mulVecLin) :=
+          add_le_add_right hmono _
+      _ = Module.rank R (ι → R) := hrk
+      _ = (Fintype.card ι : Cardinal) := hcard
+  have hlt_card : (Fintype.card ι : Cardinal) < Cardinal.aleph0 := Cardinal.natCast_lt_aleph0
+  have hlt_r : Module.rank R (LinearMap.range (gram tau b).mulVecLin) < Cardinal.aleph0 :=
+    lt_of_le_of_lt (le_trans le_self_add hsum_le) hlt_card
+  have hlt_w : Module.rank R W < Cardinal.aleph0 :=
+    lt_of_le_of_lt (le_trans le_add_self hsum_le) hlt_card
+  have hto := Cardinal.toNat_le_toNat hsum_le hlt_card
+  rw [Cardinal.toNat_add hlt_r hlt_w, Cardinal.toNat_natCast] at hto
+  exact hto
 
 omit [DecidableEq ι] in
 /-- **The rank bound, as a bound on the surviving dimension.**

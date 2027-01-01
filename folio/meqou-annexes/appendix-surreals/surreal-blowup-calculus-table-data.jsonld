@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Surreal infinitesimal and transfinite units with Conway birthdays",
   "uses": [
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus"
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus"
   ],
   "tags": [
     "extracted-table"

@@ -14,4 +14,4 @@ $$
   m_n - m_p = \kappa\,(\mu_{\mathfrak{d}} - \mu_{\mathfrak{u}}).
 $$
 
-*(ii) The map $(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}}) \mapsto (m_p, m_n)$ is linear with Jacobian scale factor $3\kappa^2$, and it is a bijection: each pair $(m_p, m_n)$ comes from exactly one pair $(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}})$.*
+*(ii) The map $(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}}) \mapsto (m_p, m_n)$ is linear with determinant $3\kappa^2$, and it is a bijection: each pair $(m_p, m_n)$ comes from exactly one pair $(\mu_{\mathfrak{u}}, \mu_{\mathfrak{d}})$.*

@@ -173,7 +173,10 @@ def main() -> int:
                 source=(f"³H/³He mirror split in extracted w3 = {mp.nstr(split * 100, 3)}% "
                         "(> 2%) ⇒ no universal scalar kernel; w_n(K) is isospin-dependent "
                         "(IMME T₃), closure ⇒ option 1 (per-sub-link hyperbolic volume)."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "Evaluates theta_wn kernel derivation/refutation at proton-pinned Q_MP.",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:mtower-radial-trace-log",
   title: "The tower term as a symmetric Jackson integral and a Verma-module trace-log",
   lean: { ref: "qou:QOU.MTowerF10.RadialTraceLog.mtower_jackson_trace_log_statement", validation: "not_checked" },
-  uses: ["prop:mtower-q-base", "prop:mtower-product-form", "meqou-geometry-and-mass:def:mass-identity"],
+  uses: ["prop:mtower-q-base", "meqou-geometry-and-mass:prop:q-dilogarithm-product-form", "meqou-geometry-and-mass:def:mass-identity"],
   tags: ["mass-tower","verma-module","q-dilogarithm","jackson-integral"],
   authorNotes: [
     { kind: "note", date: "2026-12-29", body: "Split under the owner card of 2026-12-29 (\"All 8, one PR, record reviews\"; RT-3 rank 3, bean qou-da6d). This label keeps the $q$-difference equation, uniqueness and the trace-log (old items 1 and 3); the coefficient clause is weakened to what the Lean proves, the linear solve $a_n(q^n - q^{-n}) = h c_n \\Rightarrow a_n = c_n/[n]_q$. Old item 4 is `prop:mtower-verma-bar-and-framing-selection`; old item 2 (nodes, dot action) is `rem:mtower-jackson-nodes-and-dot-action`. `lean.ref` moved to `mtower_jackson_trace_log_statement`, a projection of `mtower_radial_trace_log`. The sibling imports `TraceLogSeries`, a shim to `MathlibContrib`, which has no oleans in the container this split was made in, so the two new projection theorems were not checked by lean-direct." },
