@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:53:24.519084+00:00",
-  "commitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T05:18:49.503799+00:00",
+  "commitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "assertions": [
     {
       "name": "n-independence: L_2..L_5 agree between minimal-n and ambient n=15 below the 128-bit floor",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 33,
+  "durationMs": 6,
   "computation": "the_size_only_recursion_reaches_order_six_probe",
   "scriptFile": "the_size_only_recursion_reaches_order_six_probe.py",
-  "scriptHash": "6d09091d9405",
-  "scriptCommitSha": "5482cbdc8f86ef962f8e0cefe281b83480370d40",
+  "scriptHash": "dbab970e9a11",
+  "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

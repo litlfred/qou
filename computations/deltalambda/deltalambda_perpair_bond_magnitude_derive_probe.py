@@ -46,6 +46,7 @@ EXPLORATORY — audit + witness only; no production wiring, no fit, no AME inver
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import os
 import sys
 import time
@@ -55,7 +56,7 @@ import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 _COMP = _HERE.parent
-for _p in (str(_COMP), str(_HERE)):
+for _p in (str(_COMP.parent / "tools" / "qou-substrate" / "python"), str(_COMP), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 from substrate.q_parameter import q_at  # noqa: E402
@@ -70,6 +71,10 @@ from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDAT
 
 set_compute_dps(85)
 COMP = str(_COMP)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # ── Derived-elsewhere inputs (consumed, NOT recomputed, NOT fitted) ──────────
 # Single-trace Δ_λ=(−1)^{n(λ)}dim binding |B_dim| and AME target, per isotope,
@@ -270,10 +275,10 @@ def main() -> int:
 
     # ── console report ──
     print("=== Delta_lambda per-pair bond magnitude — FORWARD (non-fit) test ===")
-    print(f"  q0={float(q):.6f}  E0={float(E0):.4f} MeV  ceiling 1/sqrt5={float(ceiling):.6f}")
-    print(f"  parameter-free magnitudes: z_naive={float(z_naive):.6f}  g_reeb={float(g_reeb):.6f}")
+    print(f"  q0={_d(q):.6f}  E0={_d(E0):.4f} MeV  ceiling 1/sqrt5={_d(ceiling):.6f}")
+    print(f"  parameter-free magnitudes: z_naive={_d(z_naive):.6f}  g_reeb={_d(g_reeb):.6f}")
     print("  residual target/|B_dim| = " +
-          "  ".join(f"{iso}:{float(B_AME[iso]/B_DIM[iso]):.2f}" for iso in ISO))
+          "  ".join(f"{iso}:{_d(B_AME[iso]/B_DIM[iso]):.2f}" for iso in ISO))
     for name in ("z_naive", "g_reeb"):
         pc = per_candidate[name]
         print(f"\n  --- m = {name} = {pc['magnitude'][:8]} "
@@ -286,10 +291,10 @@ def main() -> int:
                       f"{'--':>10} {'--':>9}  UNPHYSICAL (det<=0)")
             else:
                 print(f"    {r['iso']:4} {r['A']:>1}  {r['det_I_plus_G']:>12} "
-                      f"{float(mp.mpf(r['det_term_MeV'])):>10.3f} "
-                      f"{float(mp.mpf(r['deficit_MeV'])):>9.3f} "
-                      f"{float(mp.mpf(r['det_term/deficit'])):>8.3f} "
-                      f"{float(mp.mpf(r['det_term/AME'])):>8.3f}")
+                      f"{_d(mp.mpf(r['det_term_MeV'])):>10.3f} "
+                      f"{_d(mp.mpf(r['deficit_MeV'])):>9.3f} "
+                      f"{_d(mp.mpf(r['det_term/deficit'])):>8.3f} "
+                      f"{_d(mp.mpf(r['det_term/AME'])):>8.3f}")
         if pc["physical_all_four"]:
             print(f"    deficit-ratio spread max/min = {pc['deficit_ratio_spread_max/min']}  "
                   f"(≈1.0 required for a parameter-free derivation; "
