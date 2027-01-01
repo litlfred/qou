@@ -6,7 +6,7 @@ $$
 s_{\lambda, Q^2}(Q) = Q^{n(\lambda)}\prod_{x\in\lambda}\frac{1 - Q^{\,2 + c(x)}}{1 - Q^{\,h(x)}}
 $$
 
-by the common denominator $\sum_{\mu \vdash 12} d_\mu s_{\mu, Q^2}(Q)$, which the [hook-content telescope](#prop:macdonald-hook-telescope) evaluates to the unit $(1 + Q)^{12}$. Here $c(x)$ is the content and $h(x) \ge 1$ the hook length of the box $x$.
+by the common denominator $\sum_{\mu \vdash 12} d_\mu s_{\mu, Q^2}(Q)$, which the [hook-content telescope](#meqou-foundations:prop:macdonald-hook-content-telescope) evaluates to the unit $(1 + Q)^{12}$. Here $c(x)$ is the content and $h(x) \ge 1$ the hook length of the box $x$.
 
 **Step 2: which weights vanish.** If $\lambda$ has at least three rows, the first box of row $3$ has content $-2$, its factor is $1 - Q^0 = 0$, and $y_\lambda = 0$. If $\lambda$ has at most two rows, every content is at least $-1$, so every factor $1 - Q^{2 + c(x)}$ has a positive exponent and is a unit. Then $y_\lambda$ is a product of units. So $y_\lambda = 0$ for $\lambda \notin \Lambda^2(12)$, and $y_\lambda$ is a unit for $\lambda \in \Lambda^2(12)$. On three strands this is the statement that the canonical trace kills the antisymmetriser $(1^3)$, which [the three-strand computation](#meqou-geometry-and-mass:prop:convention-d-kills-antisymmetriser) derives directly from the Markov conditions.
 

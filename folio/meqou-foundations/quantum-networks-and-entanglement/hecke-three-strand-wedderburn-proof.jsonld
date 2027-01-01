@@ -12,6 +12,11 @@
   ],
   "label": "prf:hecke-three-strand-wedderburn",
   "kind": "proof",
+  "title": "Proof of the Wedderburn decomposition of $H_3(q)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"
+  ],
+  "leanVerified": true,
   "text": "hecke-three-strand-wedderburn-proof.md",
   "provenance": "authored"
 }

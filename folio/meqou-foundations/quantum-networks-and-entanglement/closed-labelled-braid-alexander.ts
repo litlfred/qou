@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:closed-labelled-braid-alexander",
+  renamedFrom: ["thm:closed-braid-alexander"],
   title: "Multivariable Alexander ideal and Morton's Burau formula for a component-labelled closed braid",
   lean: {
     ref: "qou:ClosedBraid.alexander",

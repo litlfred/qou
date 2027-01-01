@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum-proof",
-    "path": "folio/meqou-standard-model/mass-theory/vertex-sum-is-weighted-character-sum-proof"
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/three-strand-vertex-character-markov-proof",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/three-strand-vertex-character-markov-proof"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

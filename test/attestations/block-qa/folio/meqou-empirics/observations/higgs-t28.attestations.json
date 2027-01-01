@@ -51,6 +51,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "36d083d3a447",
+          "ts": "dfcf37be54ac",
+          "lean": "8e57029ddab3",
+          "lean_statement": "1dd548b0cd32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "proof-statement-integrity": [

@@ -12,6 +12,12 @@
   ],
   "label": "prf:gln-springer-point-count-correspondence",
   "kind": "proof",
+  "title": "Proof: Springer's theorem for $GL_n$ from point counts",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-gln-springer-point-count-correspondence",
+    "papers/meqou-foundations/blocks/prop-nilpotent-fixed-flag-point-count"
+  ],
+  "leanVerified": true,
   "text": "gln-springer-point-count-correspondence-proof.md",
   "provenance": "authored"
 }

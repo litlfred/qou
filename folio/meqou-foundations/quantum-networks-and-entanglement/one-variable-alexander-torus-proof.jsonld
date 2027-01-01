@@ -12,6 +12,12 @@
   ],
   "label": "prf:one-variable-alexander-torus",
   "kind": "proof",
+  "title": "Proof of the formulas for the Alexander polynomial in one variable",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-one-variable-alexander-torus",
+    "papers/meqou-foundations/blocks/thm-closed-labelled-braid-alexander"
+  ],
+  "leanVerified": true,
   "text": "one-variable-alexander-torus-proof.md",
   "provenance": "authored"
 }

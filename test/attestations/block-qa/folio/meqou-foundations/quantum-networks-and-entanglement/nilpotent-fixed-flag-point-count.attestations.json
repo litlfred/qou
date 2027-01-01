@@ -10,17 +10,34 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "ad28fa166c96",
-          "ts": "ff68de240b89"
+          "md": "71769da46653",
+          "ts": "4943e8c127a7"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-1-cold-qa",
+          "id": "agent:session",
           "version": "v1"
         },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold verification against QOU.Springer.card_fullFlag: matches existence of K_lambda >= 0 with |C - f^lambda q^{n(lambda)}| <= K_lambda q^{n(lambda)-1} for nilpotent fixed complete flags over F_q."
+        "reviewed_at": "2026-12-23T02:20:40.491Z",
+        "reviewed_sha": "e62fbc589afc9a01fa549dd91675575814b451f4",
+        "notes": "Read against QOU.Springer.card_fullFlag 2026-12-23: same bound (Lean multiplies by q), constant depends on the diagram only, every finite field; the type is given by dim N^j V - dim N^(j+1) V."
+      },
+      {
+        "field_hash": {
+          "md": "71769da46653",
+          "ts": "9733215ace42",
+          "lean": "5e442114560f",
+          "lean_statement": "9bf630d0d023"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Moved verbatim from Vol 2 (meqou-standard-model) to Vol 0 (meqou-foundations) with renamedFrom, full proof narrative, every scope sentence, and original kind/leanok preserved."
       }
     ]
   }

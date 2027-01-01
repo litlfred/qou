@@ -1,1 +1,9 @@
-Proceed by induction on $n$. A complete flag fixed by $N$ chooses first an $N$-invariant hyperplane $U \supseteq N V$ and then a complete flag in $U$ fixed by $N|_U$. Partitioning hyperplanes by the largest index $j$ with $\ker N^j \subseteq U$ shows that $N|_U$ has Jordan type $\lambda^{(j)}$ obtained by removing a box from column $j$ (so $n(\lambda^{(j)}) = n(\lambda) - (\lambda'_j - 1)$), and the number of hyperplanes in stratum $j$ is $q^{\lambda'_j - 1} + O(q^{\lambda'_j - 2})$ whenever column $j$ has a removable corner (i.e., $\lambda'_j > \lambda'_{j+1}$) and $0$ otherwise. Summing over removable corners gives leading term $\bigl(\sum_j f^{\lambda^{(j)}}\bigr) q^{n(\lambda)} = f^\lambda q^{n(\lambda)}$ with lower-order error bounded by $K_\lambda q^{n(\lambda) - 1}$. $\square$
+A complete flag fixed by the nilpotent $N$ on $W$ starts with a hyperplane $U$ of $W$ that contains $NW$, and goes on with a flag of $U$ fixed by $N|_U$. So one has to know the type of $N|_U$ and count the hyperplanes of each kind.
+
+Let $K_j=W\cap\ker N^j$, an increasing chain. If $K_j\subseteq U$, then $U$ loses one dimension in the image, $\dim N^jU=\dim N^jW-1$. If $K_j\not\subseteq U$, then $W=U+K_j$ and $N^jU=N^jW$. So if $j$ is the last index with $K_j\subseteq U$, the type of $N|_U$ is $\lambda$ with one cell removed from column $j$.
+
+The map $N^j$ sends $NW+K_j$ onto $N^{j+1}W$ with kernel $K_j$. Hence $NW+K_j$ has codimension $\dim N^jW-\dim N^{j+1}W=\lambda'_j$ in $W$. The hyperplanes through a subspace of codimension $a$ number $(q^a-1)/(q-1)$, so those that remove a cell from column $j$ number
+
+$$\frac{q^{\lambda'_j}-q^{\lambda'_{j+1}}}{q-1}=q^{\lambda'_j-1}+O(q^{\lambda'_j-2}),$$
+
+and there are none unless $\lambda'_j>\lambda'_{j+1}$, that is, unless column $j$ ends in a removable corner. That corner lies in row $\lambda'_j$, and removing it lowers $n(\lambda)$ by $\lambda'_j-1$, exactly the exponent just found. By induction every corner $c$ contributes $f^{\lambda\setminus c}\,q^{n(\lambda)}$ to the leading order, and $\sum_cf^{\lambda\setminus c}=f^\lambda$ is the branching rule. $\square$

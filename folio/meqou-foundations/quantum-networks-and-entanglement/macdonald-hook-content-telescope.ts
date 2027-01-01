@@ -2,6 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:macdonald-hook-content-telescope",
+  renamedFrom: ["prop:macdonald-hook-telescope"],
   title: "Ring-generic Macdonald hook-content telescope and closed-form Ocneanu trace weights",
   lean: {
     ref: "qou:QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent",

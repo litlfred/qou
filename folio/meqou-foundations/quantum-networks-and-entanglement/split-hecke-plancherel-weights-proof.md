@@ -1,1 +1,9 @@
-As an $R$-module, $H_n(R, q)$ is free of rank $n!$ on its standard basis $\{T_w\}_{w \in S_n}$, while $\prod_i \mathrm{End}_R(R^{d_i})$ is free of rank $\sum_i d_i^2$. Over any nonzero commutative ring $R$, isomorphic finitely generated free modules have equal rank (invariant basis number), yielding $\sum_i d_i^2 = n!$. Since every summand $d_i^2$ is a non-negative integer, $d_i^2 \le \sum_j d_j^2 = n!$, and dividing by $n!$ gives $0 \le w_i \le 1$ with $\sum_i w_i = 1$. $\square$
+**Idea.** Both conditions are one count of the rank of $A$, done in two ways.
+
+The algebra $A = H_n(R, q)$ is free over $R$ with basis $\{T_w\}_{w \in S_n}$, for every $q$, so its rank is $n!$. On the other side, $\mathrm{End}_R(V_\lambda)$ is free of rank $(\mathrm{rank}\, V_\lambda)^2$, so the product $\prod_\lambda \mathrm{End}_R(V_\lambda)$ is free of rank $\sum_\lambda (\mathrm{rank}\, V_\lambda)^2$. Over a nonzero commutative ring isomorphic free modules have the same rank. Therefore
+$$
+  \sum_{\lambda} (\mathrm{rank}\, V_\lambda)^2 = n! .
+$$
+Dividing by $n!$ proves (2). Each term $(\mathrm{rank}\, V_\lambda)^2$ is a natural number, and it is at most the sum of all of them, which is $n!$. Dividing by $n!$ proves (1). The divisions take place in $\mathbb{Q}$, not in $R$, so $n!$ need not be a unit of $R$.
+
+The count uses the splitting and nothing else about $q$. When the quantum integers $[1]_q, \dots, [n]_q$ are units the blocks are labelled by the partitions $\lambda \vdash n$, and $\mathrm{rank}\, V_\lambda = f^\lambda$ does not depend on $q$. $\square$

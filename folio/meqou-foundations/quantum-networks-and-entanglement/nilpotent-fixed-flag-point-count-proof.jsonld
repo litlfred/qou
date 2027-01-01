@@ -12,6 +12,11 @@
   ],
   "label": "prf:nilpotent-fixed-flag-point-count",
   "kind": "proof",
+  "title": "Proof: complete flags fixed by a nilpotent matrix",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-nilpotent-fixed-flag-point-count"
+  ],
+  "leanVerified": true,
   "text": "nilpotent-fixed-flag-point-count-proof.md",
   "provenance": "authored"
 }

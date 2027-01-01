@@ -12,6 +12,11 @@
   ],
   "label": "prf:split-hecke-plancherel-weights",
   "kind": "proof",
+  "title": "Proof of Plancherel weights define a probability distribution: $\\sum_\\lambda w_\\lambda = 1$, $0 \\leq w_\\lambda \\leq 1$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-hecke-plancherel-weights"
+  ],
+  "leanVerified": true,
   "text": "split-hecke-plancherel-weights-proof.md",
   "provenance": "authored"
 }

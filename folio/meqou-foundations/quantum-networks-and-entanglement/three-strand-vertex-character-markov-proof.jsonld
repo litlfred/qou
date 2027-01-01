@@ -12,6 +12,13 @@
   ],
   "label": "prf:three-strand-vertex-character-markov",
   "kind": "proof",
+  "title": "Proof: On three strands the vertex-model sum, the weighted character sum and the Markov trace agree",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-three-strand-vertex-character-markov",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.ThreeStrandCharacters.vertex_sum_is_weighted_character_sum",
+  "leanVerified": true,
   "text": "three-strand-vertex-character-markov-proof.md",
   "provenance": "authored"
 }

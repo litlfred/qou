@@ -2,6 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   label: "thm:gln-springer-point-count-correspondence",
+  renamedFrom: ["thm:springer-from-point-counts"],
   title: "Springer's theorem for $\\mathrm{GL}_n$ from flag point counts over a commutative ring",
   lean: {
     ref: "qou:QOU.Springer.springer_of_topCounts_ring",

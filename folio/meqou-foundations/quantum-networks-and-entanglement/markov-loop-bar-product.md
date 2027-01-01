@@ -1,5 +1,13 @@
-Let $K$ be an ordered field, let $q \in K$ with $q \neq 0$, let $z = q^3/(q^2 + 1)$ be the positive Markov loop parameter, and let $z_- = z - (q - q^{-1})$ be the negative loop value. Then:
+*Let $q \neq 0$ in an ordered field, let $z = \frac{q^3}{q^2+1}$ be the Markov parameter, and let $z_- = z - (q - q^{-1})$ be the negative loop value. Then*
 
-1. $z_- = \dfrac{1}{q(q^2 + 1)}$ and $w := z\, z_- = \dfrac{1}{(q + q^{-1})^2} = \dfrac{1}{[2]_q^2} = \dfrac{1}{q^2 + 2 + q^{-2}}$.
-2. The [bar involution](#def:bar-involution) $q \mapsto q^{-1}$ exchanges $z$ and $z_-$, leaving the product $w = z\,z_-$ bar-invariant.
-3. The associated bar-invariant coordinate satisfies $\dfrac{1}{2w} - 1 = \dfrac{q^2 + q^{-2}}{2}$, which for $q > 0$ satisfies $\dfrac{q^2 + q^{-2}}{2} \ge 1$ with equality if and only if $q = 1$.
+$$
+z_- = \frac{1}{q(q^2+1)}, \qquad z\, z_- = \frac{1}{(q + q^{-1})^2} = \frac{1}{[2]_q^{\,2}} .
+$$
+
+*The [bar involution](#def:bar-involution) $q \mapsto q^{-1}$ exchanges $z$ and $z_-$, so the product $w = z\,z_-$ is bar invariant, and*
+
+$$
+\frac{1}{2w} - 1 = \frac{q^2 + q^{-2}}{2} .
+$$
+
+For $q = e^{\eta}$ this is $\cosh 2\eta$, which is the coordinate of the hyperbolic coordinate $x = \cosh 2\eta$ of the toroidal-harmonics change of variables.

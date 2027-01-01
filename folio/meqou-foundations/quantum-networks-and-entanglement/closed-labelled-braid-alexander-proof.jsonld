@@ -12,6 +12,11 @@
   ],
   "label": "prf:closed-labelled-braid-alexander",
   "kind": "proof",
+  "title": "Proof of Morton's formula for a closed labelled braid",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-closed-labelled-braid-alexander"
+  ],
+  "leanVerified": true,
   "text": "closed-labelled-braid-alexander-proof.md",
   "provenance": "authored"
 }

@@ -12,6 +12,13 @@
   ],
   "label": "prf:two-strand-torus-conway-genus",
   "kind": "proof",
+  "title": "Proof of the components, Conway polynomial and Seifert genus of $T(2,n)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.two_strand_torus",
+  "leanVerified": true,
   "text": "two-strand-torus-conway-genus-proof.md",
   "provenance": "authored"
 }

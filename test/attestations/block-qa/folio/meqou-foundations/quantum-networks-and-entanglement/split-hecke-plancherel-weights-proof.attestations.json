@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-proof",
-    "path": "folio/meqou-standard-model/mass-habiro-plancherel/plancherel-weight-boundedness-proof"
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/split-hecke-plancherel-weights-proof",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/split-hecke-plancherel-weights-proof"
   },
   "criteria": {
     "da-referee-verdict": [
@@ -257,7 +257,7 @@
         },
         "reviewed_at": "2026-11-15T21:57:25.250Z",
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
-        "evidence": "proof:7-15 Σ (dim V_λ)² = n!, divide by n!; checked",
+        "evidence": "proof:7-15 \u03a3 (dim V_\u03bb)\u00b2 = n!, divide by n!; checked",
         "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: other"
       }
     ],
