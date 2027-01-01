@@ -1,6 +1,4 @@
-*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the infinitesimal axiom-collapse proposition](#meqou-geometry-and-mass:prop:infinitesimal-axiom-collapse); this annex entry preserves the original cross-reference target and annex context.
-
-*Let $\mathbf{No}$ be the field of surreal numbers, $\mathcal{O}$ the ring of finite surreals, $\mathfrak{m} \subset \mathcal{O}$ the ideal of infinitesimals, and $\mathrm{st} : \mathcal{O} \to \mathbb{R}$ the [standard part](#def:standard-part-functor).*
+*Let $\mathbf{No}$ be the field of surreal numbers, $\mathcal{O}$ the ring of finite surreals, $\mathfrak{m} \subset \mathcal{O}$ the ideal of infinitesimals, and $\mathrm{st} : \mathcal{O} \to \mathbb{R}$ the [standard part](#meqou-foundations:def:surreal-standard-part-functor).*
 
 1. *(Frobenius axiom.) Let $M$ be a finitely generated $\mathcal{O}$-module and $\varphi$ an endomorphism of $M$ with $\varphi(M) \subset \mathfrak{m}M$. Then $1 + \varphi$ is invertible.*
 2. *(Observability.) If $n \in \mathbb{N}$ and $n \leq \varepsilon$ for some $\varepsilon < 1$, then $n = 0$. If $V$ is a vector space over $\mathbf{No}$ with a size $\lvert \cdot \rvert \geq 0$ such that $\lvert cx \rvert = \lvert c \rvert \lvert x \rvert$, and every vector has size less than $1$, then every vector has size $0$.*

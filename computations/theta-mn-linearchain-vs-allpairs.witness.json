@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T12:05:49.834350+00:00",
-  "commitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:36:42.424264+00:00",
+  "commitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "assertions": [
     {
       "name": "braid_is_linear_chain_not_all_pairs",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1082,
+  "durationMs": 4,
   "computation": "theta-mn-linearchain-vs-allpairs",
   "scriptFile": "theta_mn_linearchain_vs_allpairs.py",
-  "scriptHash": "1bd0ecaf36e5",
-  "scriptCommitSha": "595ba100fa029d9b1ce82253e54df6c42832e4b4",
+  "scriptHash": "3a166b0af3d4",
+  "scriptCommitSha": "c0275a71cf6cc95f7064d500700050299fa31fd0",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,13 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

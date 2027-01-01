@@ -91,6 +91,9 @@ Hence the paper's pair production says nothing yet about a response to the field
 The remark `rem:vacuum-polarization-virtual-pairs` speaks of virtual pairs that change the coupling. It gives no amplitude. The ruling of
 2026-11-16 excludes virtual photons and does not mention pairs.
 
+**Update, 2026-12-29.** Item 1 can be supplied by a phase on the hop inside each crossing, and the response of one spinless strand of N64 can then be
+calculated. It falls as `q` grows, so it is not the constant `2/(3π)` for any set of charges: [note](2026-12-29-charged-strand-response.md).
+
 ## The zero mode does not give 2/(3π) by the paper's mechanism
 
 `photon-ir-zero-mode-bring-mechanism` takes the shift from the harmonic one-forms of Bring's surface, `b₁/Area = 8/(12π)`.

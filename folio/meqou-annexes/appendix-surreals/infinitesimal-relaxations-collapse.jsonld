@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-infinitesimal-axiom-collapse",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
-    "papers/meqou-annexes/blocks/def-standard-part-functor"
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor"
   ],
   "tags": [
     "surreal-numbers",

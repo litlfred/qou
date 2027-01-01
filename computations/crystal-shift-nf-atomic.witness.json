@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T04:30:29.996423+00:00",
-  "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T17:19:36.556124+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "crystal_pole_counter_well_defined",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 25,
+  "durationMs": 15,
   "computation": "crystal-shift-nf-atomic",
   "scriptFile": "crystal_shift_nf_atomic.py",
-  "scriptHash": "9e6f1c08f853",
-  "scriptCommitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "scriptHash": "2b92c4408340",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -32,12 +32,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -82,7 +85,7 @@
           6,
           3
         ],
-        "compute_time_seconds": "0.054",
+        "compute_time_seconds": "0.058",
         "syt_enumeration_method": "full"
       },
       {
@@ -118,7 +121,7 @@
           8,
           4
         ],
-        "compute_time_seconds": "3.718",
+        "compute_time_seconds": "3.997",
         "syt_enumeration_method": "full"
       },
       {
@@ -211,5 +214,8 @@
   "caveats": [
     "Pure combinatorial integer arithmetic — no symbolic-q, no floats.  The per-factor pole assignment uses the leading-order behaviour at q → 0 (max of σ-part and d·I-part).  For the crystal limit to be accurate the h-coefficient d must be proportional to h = q − q⁻¹; set h_is_d_proportional=False if you have non-h constant d's (none in canonical atomic braids).",
     "Enumerating SYTs scales as Σ_λ |SYT(λ)| = n!.  At A=6 this is 18! ≈ 6.4·10¹⁵ — intractable.  Practical approach: restrict to the column-rich maximizer λ* = (1^n) per audit Step 3, OR use crystal_basis.py's Demazure sub-crystal enumeration.  Current script does full enumeration for A ≤ 4 only as a correctness check."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "classifies canonical atomic braid crossing signs using proton-anchored q_parameter.HA_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

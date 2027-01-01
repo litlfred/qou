@@ -418,7 +418,13 @@ def _main() -> int:
                      source="R = Qb/[QA cos(alpha_eff)]; leading series coefficient")
     if gate_ok is not None:
         wb.add_assertion("c2_gate_vs_predecessor", bool(gate_ok), True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "cross-checks c_k s-series net evaluation at canonical proton pin "
+            "q0 = q_at(mp.mp.dps)"
+        ),
+    })
     print(f"  Witness: {out}")
     return 0
 

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The Temperley–Lieb Bratteli walk: weights, the Markov trace at the first step, and recurrent reversals",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-q-step-identities"
+    "papers/meqou-foundations/blocks/prop-ground-ring-q-step-identities"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-tl-bratteli-walk"

@@ -7,7 +7,7 @@ export default introduction({
     "meqou-foundations:rem:no-goedel-closed-chains",
     "meqou-standard-model:thm:graded-observational-completeness-and-inner-outer-ca",
     "meqou-standard-model:thm:geometry-of-incompleteness",
-    "meqou-annexes:prop:tarski-sign-decision-depth",
+    "meqou-foundations:prop:ordered-field-tarski-sign-depth",
   ],
   tags: ["goedel-incompleteness", "lawvere-diagonal", "consistency-reflection", "tarski-decidability", "rung-0"],
 });

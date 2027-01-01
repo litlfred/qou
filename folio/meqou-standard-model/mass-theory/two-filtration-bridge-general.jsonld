@@ -15,8 +15,8 @@
   "title": "Two-filtration bridge map in full generality: bar-class determines iterated-integral depth (self-conj $\\to$ 2, chiral pair $\\to$ 3) for all partitions",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-cellular-depth-filtration",
-    "papers/meqou-annexes/blocks/prop-chern-simons-orientation",
-    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign",
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume"
   ],
   "cites": [
     "references/bloch2000"

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:07.427777+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-01T03:55:30.453917+00:00",
+  "commitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "assertions": [
     {
       "name": "habiro_cyclotomic_expansion_equals_tr_M_numerator",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 19,
   "computation": "habiro-taylor-extraction",
   "scriptFile": "habiro_exact_taylor_extraction.py",
-  "scriptHash": "0f894b2b1710",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "27e12d942da0",
+  "scriptCommitSha": "9a975a08df1792887b4fc4c369e0d9093ecad313",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -48,5 +48,8 @@
     "habiro_numer_at_q0": "24.227084910336896625",
     "p_numer_at_q0": "24.227084910336896625",
     "ratio": "1.0"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Habiro cyclotomic expansion basis-change identity at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,6 +1,6 @@
 The Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#meqou-geometry-and-mass:prop:descartes-elliptic-curve)) has a distinguished fibre at a value of $q$ determined by the golden ratio: there its second Weierstrass coefficient vanishes and its $j$-invariant reaches $1728$.
 
-With $s = \sqrt{q}$, the second Weierstrass coefficient factors as:
+With unit $s$ satisfying $s^2 = q$, the second Weierstrass coefficient factors as:
 
 $$
   s^3 \cdot r(q)

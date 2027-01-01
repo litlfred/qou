@@ -108,22 +108,22 @@ end Ring
 
 section Haar
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {R : Type*} [CommRing R] (q : Rˣ)
 
-/-- `h(X₊(βδ)) = 0`, the first case of `h ∘ X₊ = 0`. -/
-theorem haarState_fieldPlus_betaDelta (hq : ∀ n, qSqNum q n ≠ 0) :
-    haarState q (fieldPlus q (β (R := K) q * δ q)) = 0 := by
+/-- `h(X₊(βδ)) = 0`, the first case of `h ∘ X₊ = 0`, over any commutative ring where `[1]_{q²}`
+and `[2]_{q²}` are units. -/
+theorem haarState_fieldPlus_betaDelta (hq : ∀ n, IsUnit (qSqNum q n)) :
+    haarState q (fieldPlus q (β (R := R) q * δ q)) = 0 := by
   have h1 := haarState_zetaB_pow q 1
   have h0 := haarState_zetaB_pow q 0
   rw [pow_one] at h1
   rw [pow_zero] at h0
   rw [fieldPlus_betaDelta, map_add, map_smul, map_smul, h1, h0]
-  simp only [haarMoment_eq_div, smul_eq_mul]
-  have := hq 0
-  have := hq 1
-  simp [qSqNum, Finset.sum_range_succ] at *
-  simp only [div_eq_mul_inv]
-  linear_combination (-(q : K)) * mul_inv_cancel₀ this
+  have hi0 := Ring.mul_inverse_cancel _ (hq 0)
+  have hi1 := Ring.mul_inverse_cancel _ (hq 1)
+  simp only [haarMoment, qSqNum, Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, pow_one,
+    zero_add, smul_eq_mul, mul_one] at *
+  linear_combination (-(q : R)) * hi1 + (q : R) * hi0
 
 end Haar
 

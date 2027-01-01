@@ -8,8 +8,12 @@ export default proposition({
     validation: "not_checked",
   },
   provedIn: { cite: "hain1994" },
-  cites: ["hain1994", "yekutieli2015"],
-  uses: ["meqou-foundations:prop:crossed-module-inertia-central", "def:mass-identity"],
+  cites: ["hain1994", "kim2005-motivic-siegel", "yekutieli2015"],
+  uses: [
+    "meqou-foundations:prop:crossed-module-inertia-central",
+    "meqou-foundations:prop:thrice-punctured-exceptional-divisor",
+    "def:mass-identity",
+  ],
   proofs: ["prf:dilogarithm-heisenberg-simplex-integral"],
   tags: ["dilogarithm", "heisenberg-group", "multiplicative-integral", "nonabelian-stokes", "kz-connection"],
   authorNotes: [

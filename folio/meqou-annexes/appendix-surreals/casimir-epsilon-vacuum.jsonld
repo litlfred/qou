@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-annexes/blocks/conj-vacuum-epsilon",
     "papers/meqou-annexes/blocks/prop-standard-part-of-universe",
-    "papers/meqou-annexes/blocks/def-standard-part-functor",
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
     "papers/meqou-standard-model/blocks/rem-hoefsmit-scattering-pipeline",
     "papers/meqou-foundations/blocks/def-quantum-planck-constant",
     "papers/meqou-geometry-and-mass/blocks/conj-root-of-unity-truncation",

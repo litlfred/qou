@@ -39,6 +39,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 THIS = Path(__file__).resolve()
@@ -112,11 +113,11 @@ def main() -> None:
     print("=" * 78)
     print()
     print(f"q_0 = {mp.nstr(Q_0, 14)}")
-    print(f"b = {float(b):.6f},  b² = {float(b_sq):.6f}")
-    print(f"ℏ_q² = {float(hbar_q_sq):.4e}")
+    print(f"b = {Decimal(mp.nstr(b, 20)):.6f},  b² = {Decimal(mp.nstr(b_sq, 20)):.6f}")
+    print(f"ℏ_q² = {Decimal(mp.nstr(hbar_q_sq, 20)):.4e}")
     print()
-    print(f"σ_1 = diag({float(sig1[0, 0]):.6f}, {float(sig1[1, 1]):.6f})")
-    print(f"σ_2 entries: {[float(sig2[i, j]) for i in range(2) for j in range(2)]}")
+    print(f"σ_1 = diag({Decimal(mp.nstr(sig1[0, 0], 20)):.6f}, {Decimal(mp.nstr(sig1[1, 1], 20)):.6f})")
+    print(f"σ_2 entries: {[mp.nstr(sig2[i, j], 12) for i in range(2) for j in range(2)]}")
     print(f"braid σ₁σ₂σ₁ vs σ₂σ₁σ₂: max |Δ| = {mp.nstr(braid_dev, 6)}")
     print(f"b closed form vs seminormal σ₂[0,1]: |Δ| = {mp.nstr(b_dev, 6)}")
     print()
@@ -129,19 +130,19 @@ def main() -> None:
         sig_pow = sig_pow * sig1
         tr_v = trace(sig_pow)
         ratio = tr_v / (b ** k * hbar_q_sq ** k)
-        print(f"{k:>2} {float(tr_v):>14.6f} {float(ratio):>20.4e}")
+        print(f"{k:>2} {Decimal(mp.nstr(tr_v, 20)):>14.6f} {Decimal(mp.nstr(ratio, 20)):>20.4e}")
     print()
 
     # Test 2: σ_1·σ_2 products
     print("# σ_1·σ_2 products:")
     sig12 = sig1 * sig2
     sig21 = sig2 * sig1
-    print(f"  tr(σ_1·σ_2)        = {float(trace(sig12)):.6f}")
-    print(f"  tr(σ_2·σ_1)        = {float(trace(sig21)):.6f}")
-    print(f"  tr(σ_1·σ_2·σ_1)    = {float(trace(sig12 * sig1)):.6f}")
-    print(f"  tr((σ_1·σ_2)^2)    = {float(trace(sig12 * sig12)):.6f}")
+    print(f"  tr(σ_1·σ_2)        = {Decimal(mp.nstr(trace(sig12), 20)):.6f}")
+    print(f"  tr(σ_2·σ_1)        = {Decimal(mp.nstr(trace(sig21), 20)):.6f}")
+    print(f"  tr(σ_1·σ_2·σ_1)    = {Decimal(mp.nstr(trace(sig12 * sig1), 20)):.6f}")
+    print(f"  tr((σ_1·σ_2)^2)    = {Decimal(mp.nstr(trace(sig12 * sig12), 20)):.6f}")
     print(f"  tr((σ_1·σ_2)^3)    = "
-          f"{float(trace(sig12 * sig12 * sig12)):.6f}")
+          f"{Decimal(mp.nstr(trace(sig12 * sig12 * sig12), 20)):.6f}")
     print()
 
     # Test 3: cos(α - b·ℏ_q²/2) — the N=1 factor itself
@@ -150,9 +151,9 @@ def main() -> None:
     cos_alpha = mp.cos(alpha)
     cos_n1 = mp.cos(alpha - b * hbar_q_sq / 2)
     print("# N=1 factor structure:")
-    print(f"  α = (z-1)·h/2     = {float(alpha):.6f}")
-    print(f"  cos(α)            = {float(cos_alpha):.6f}")
-    print(f"  cos(α - b·ℏ_q²/2) = {float(cos_n1):.6f}")
+    print(f"  α = (z-1)·h/2     = {Decimal(mp.nstr(alpha, 20)):.6f}")
+    print(f"  cos(α)            = {Decimal(mp.nstr(cos_alpha, 20)):.6f}")
+    print(f"  cos(α - b·ℏ_q²/2) = {Decimal(mp.nstr(cos_n1, 20)):.6f}")
     print(f"  → suggests N=1 factor is itself a SCALAR (not from V_(2,1)")
     print(f"    matrix trace), with α as the substrate-input single-wrap")
     print(f"    eigenphase. The c_k for k≥2 may not be on V_(2,1) at all —")

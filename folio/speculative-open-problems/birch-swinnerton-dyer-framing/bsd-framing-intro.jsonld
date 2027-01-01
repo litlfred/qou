@@ -15,7 +15,7 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-adelic-critical-line-persistence",
     "papers/speculative-open-problems/blocks/rem-rh-cech-patching",
-    "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+    "papers/meqou-foundations/blocks/def-categorical-invariant-hom-group",
     "papers/meqou-foundations/blocks/prop-bring-frobenius-traces",
     "papers/meqou-geometry-and-mass/blocks/prop-descartes-elliptic-curve"
   ],

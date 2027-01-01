@@ -74,18 +74,19 @@
       },
       {
         "field_hash": {
-          "md": "93a6055af37c",
-          "ts": "6912394f0d55",
-          "lean": "ec05abfc0dcb"
+          "md": "27b11aa7dbcd",
+          "ts": "374fb08e6128",
+          "lean": "ec05abfc0dcb",
+          "lean_statement": "38bee9831a8f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:axp1-tranche-a11-cold-qa",
+          "id": "agent:axp1-tranche-a13-repoint-2027-01-01",
           "version": "v1"
         },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Re-verified after adding Volume 1 core pointer to prop:infinitesimal-axiom-collapse; statement and QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse agreement unchanged."
+        "reviewed_tree": "bc0b0a3cc51260ddd8151b25d891953de167f71c",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 0 blocks in surreal-and-period-foundations (PR #22357); mathematical statement and Lean equivalence unchanged."
       }
     ],
     "proof-substantive": [

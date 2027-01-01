@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:infinitesimal-relaxations-collapse",
   title: "Axioms relaxed by an infinitesimal are the strict axioms",
   tags: ["surreal-numbers", "infinitesimal", "frobenius-algebra", "observability", "nimbers"],
-  uses: ["meqou-geometry-and-mass:prop:infinitesimal-axiom-collapse", "meqou-foundations:def:quantum-observable-universe", "def:standard-part-functor"],
+  uses: ["meqou-foundations:def:quantum-observable-universe", "meqou-foundations:def:surreal-standard-part-functor"],
   lean: { ref: "qou:QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse" },
   authorNotes: [
     { kind: "status", date: "2026-12-28", body: "lean.ref now names one theorem that states every item of the block: QOU.AppendixSurreals.RelaxationsCollapse.infinitesimal_relaxations_collapse. Axioms propext, Classical.choice, Quot.sound at most. Issue #21174." },
