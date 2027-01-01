@@ -6,7 +6,7 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2027-01-01T03:45:00Z
-updated_at: 2027-01-01T03:45:00Z
+updated_at: 2027-01-01T04:20:00Z
 parent: qou-cj90
 targets:
     - 'conj:critical-exponent'
@@ -33,3 +33,10 @@ Triage 2027-01-01, sent to the manager:
 - X: vorticity-lower-bound (classical 3D Euler blow-up).
 General: the Lean for q-bkm, q-ns-nonlinear-uniqueness and universality is a Context class whose fields are the conclusion, so it is vacuous.
 Beans on open conjectures stay open. No kind or wording change without an owner card.
+
+2027-01-01T04:20Z progress:
+- universality R: draft #22389 (Lean UniversalityZeroDatum: the zero datum is stationary with zero enstrophy). Before/after wording sent to the manager; bean qou-wcxu stays open.
+- ns-kummer-specialisation D: draft #22395 (Lean NsKummerLevel: vanishes iff n | chi, nonzero for n > |chi|, Bring n | 6). Kind change awaits a card.
+- ns-obstruction-tower / computation R, qou-obstruction-reduction D, helicity-conservation S: owner questions sent via the manager (kind and wording options). No page edits until carded.
+- q-ns-nonlinear-uniqueness (a): still B. The Sobolev prop gives C_q ||v||_{H1} ||dv||, not C_q ||v|| ||dv||; the missing step is a product estimate in the q-Fourier model.
+- The existing Lean for q-bkm, q-ns-nonlinear-uniqueness, universality, ns-obstruction-tower, ns-obstruction-computation and ns-kummer-specialisation puts the conclusion in class fields (vacuous). Helicity's Lean ref is broken.
