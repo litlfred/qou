@@ -725,7 +725,7 @@ CONJECTURES: dict[str, list[str]] = {
     "tau_n_inner_sym3": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
-    "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
+    "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "prop:shared-g-within-large-nc-band",
                     "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
@@ -753,11 +753,11 @@ CONJECTURES: dict[str, list[str]] = {
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named conj:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
-    "sin2_thetaw_msbar_kappa_hat": ["conj:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
+    "sin2_thetaw_msbar_kappa_hat": ["def:wz-carrier-fibre-surface-mass", "ident:electroweak-higgs-torus-link-triplet"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
-    # mu_p_mu_n left this map on 2026-12-23 (owner): it uses the undeformed operator, not conj:shared-spin-isospin-element; see NOT_YET
-    "g_a_shared_g": ["conj:shared-g-within-large-nc-band"],
+    # mu_p_mu_n left this map on 2026-12-23 (owner): it uses the undeformed operator, not def:shared-spin-isospin-element; see NOT_YET
+    "g_a_shared_g": ["prop:shared-g-within-large-nc-band"],
     "tau_n_bare": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                    "conj:neutron-lifetime-weak-bridge"],
     "tau_n_coulomb": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
@@ -987,6 +987,24 @@ for _rid, _blocks in _NUCLEAR_DENSITY_CHOICES_2027_01_01.items():
                       "rests on a choice of the model, stated in " + ", ".join(_blocks)
                       + " (owner cards 2027-01-01); before that: " + _old[3])
         NUCLEAR_DENSITY_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
+# Owner card 2027-01-01 19:55Z ("Yes, all twelve"): the W and Z carrier masses and the one spin-isospin
+# element read by both channels are choices of the model, now definitions. SM axioms fix neither. No
+# number changes.
+_ELECTROWEAK_AXIAL_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "sin2_thetaw_msbar_kappa_hat": ["def:wz-carrier-fibre-surface-mass"],
+    "g_a_shared_g": ["def:shared-spin-isospin-element"],
+    "tau_n_inner_sharedg": ["def:shared-spin-isospin-element"],
+}
+ELECTROWEAK_AXIAL_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _ELECTROWEAK_AXIAL_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        ELECTROWEAK_AXIAL_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
 
 # Owner card 2027-01-01 17:26:50Z ("Yes, a definition"): the unit of the generator mode is a choice of the
 # model, now def:linear-spectral-measure. Every row that still rested on it is Selected. No number changes.

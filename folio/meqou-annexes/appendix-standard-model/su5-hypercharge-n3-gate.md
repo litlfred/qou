@@ -46,7 +46,7 @@ of the single-fibre
 category can supply it, since every object of that category passing the
 $\mathrm{Sym}^2$ gate has even dimension.  Climbing cannot be done from inside
 the fibre; it requires structure at the groupoid level, which is exactly what
-[the truncation conjecture](#conj:sm-gauge-truncation) records as unavailable.
+[the truncation reading](#rem:sm-gauge-truncation) records as unavailable.
 
 $\mathrm{SU}(5)$ therefore sits **strictly downstream** of an already-open
 gate, and is further from reach than the flavour $\mathrm{SU}(3)$ the framework
