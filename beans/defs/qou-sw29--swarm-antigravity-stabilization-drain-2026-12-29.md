@@ -528,3 +528,12 @@ Dec 29–30 Antigravity stabilization drain & `+12h` merge-steward grant (`11:44
   - **Pass 3B (`task-37103`) live:** `#22611`, `#22567`, and `#22540` merged; rolling through `#22543`–`#22555` now.
 - **Active workers (`6/6`, `2/2` Lean):** `W-B` Wave 63, `W-C` Rescue Train 1, `W-D` Rescue Train 4, `W-F` `#22538` -> `#22527`, `S2` Merge Train 18b, `W-E` Merge Train 18c.
 - **Holds honored:** `#22619`, `#22588` (after `#22572`), `#22546`, `#22618`, `#22519/#22525/#22528/#22533/#22544/#22548`, `#22468`, `#22266`, `#22242`.
+### 2027-01-01T22:34:56Z (5:35 PM EST) — Heartbeat (qou-sw29, Active Merge Manager)
+- **Merged in last 15 min (`11` PRs):**
+  - **Paper PDF Hotfix (`#22663`):** Fixed Unicode Fraktur `U_q(𝔰𝔩₃)`/`𝔰𝔲(3)` breaking `Paper PDF 53204600360`, merged (`Paper preflight` green), and re-dispatched `Paper PDF` on `main`.
+  - **Peer `#18883` (`qou-sw31`, `2/2` merged):** `#22640` (Lean only) and `#22632` (Vol 0 nine results move).
+  - **Pass 3B finished (`8` total):** `#22543` and `#22553` merged on top of earlier `#22645/#22523/#22563/#22611/#22567/#22540`.
+  - **List 14 (`6` merged):** `#22655`, `#22656`, `#22659`, `#22660`, `#21408`, and **`#22538`** (all 12 content/index conflicts resolved by `W-F`, `Paper preflight` green; `W-F` now resolving `#22527` to unblock the 24-row relabel!).
+- **In progress in `main-base` (`task-37169`, Pass 4A):** `#22572` -> `#22588`, `#20430`, `#21533` (`#22661` queued next).
+- **Active workers (`6/6`, `2/2` Lean):** `W-B` Wave 63 (`1,041->1,061`), `W-C` Rescue Train 1, `W-D` Rescue Train 4, `W-F` `#22527` (+ `#22604`), `S2` Merge Train 18b, `W-E` Merge Train 18c.
+- **Holds honored:** `#22619` (needs 2 `selected_choices.py` rules), `#22588` (after `#22572`), `#22546`, `#22618`, `#22519/#22525/#22528/#22533/#22544/#22548`, `#22468`, `#22266`, `#22242`.
