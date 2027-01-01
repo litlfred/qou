@@ -1,0 +1,16 @@
+# Retired to the Recycle Bin: retired-blocks/one-rule-2027-01-01-nuclear-density
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `folio/meqou-empirics/observations/alpha-preformation-unity.md` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/alpha-preformation-unity.ts` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/coulomb-radius-law-h.md` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/coulomb-radius-law-h.ts` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/coulomb-radius-law-l2.md` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/coulomb-radius-law-l2.ts` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/quartet-cell-term.md` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-empirics/observations/quartet-cell-term.ts` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
+| 2027-01-01 | `folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.ts` | 8920cf4065 | Former text of five nuclear radius and density conjectures (beans qou-7rzo, qou-h1e0, qou-djv9), restated as definitions, proved results and readings | Open it, all 4 rows Selected | kept |
