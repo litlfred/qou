@@ -10,7 +10,7 @@ export default remark({
     "meqou-geometry-and-mass:prop:categorical-mass-markov",
     "meqou-foundations:thm:jones-markov-trace",
     "meqou-geometry-and-mass:prop:q-hecke-seminormal-character-closure",
-    "prop:unified-curvature-rank-mass-formula",
+    "meqou-foundations:prop:orthogonal-idempotent-stratified-functional",
     "meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank",
   ],
   authorNotes: [

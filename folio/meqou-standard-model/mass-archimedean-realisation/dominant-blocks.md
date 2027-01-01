@@ -1,8 +1,8 @@
-Let $R$ be a linearly ordered commutative ring in which $2$ and $q > 0$ are units, and let $H_n(q)$ be the Hecke algebra with generators $g_1, \dots, g_{n-1}$ and $(g_i - q)(g_i + q^{-1}) = 0$. For a partition $\lambda \vdash n$ let $S^\lambda$ be the [Murphy cell module](#meqou-foundations:prop:murphy-basis), with its invariant symmetric form, for which $\langle g_i v, w\rangle = \langle v, g_i w\rangle$ \cite{mathas1999}. At generic $q$ the $S^\lambda$ are the simple modules, one for each Wedderburn block of $H_n(q)$.
+Let $R$ be a linearly ordered commutative ring in which $2$ and $q > 0$ are units, and let $H_n(q)$ be the Hecke algebra with generators $g_1, \dots, g_{n-1}$ and $(g_i - q)(g_i + q^{-1}) = 0$. For a partition $\lambda \vdash n$ let $S^\lambda$ be the cell module of the [Murphy basis](#meqou-foundations:prop:murphy-basis), with its invariant symmetric form, for which $\langle g_i v, w\rangle = \langle v, g_i w\rangle$ \cite{mathas1999}. At generic $q$ the $S^\lambda$ are the simple modules, one for each Wedderburn block of $H_n(q)$.
 
 *A **weighted crossing** at place $i$ is an element $a\,g_i + b\,g_i^{-1}$ with $a, b \ge 0$ and $a + b > 0$.*
 
-*A block $\lambda$ is **:defterm[trace-dominant]{#trace-dominant-block}** if its weight $|s_\lambda(q, q^{-1})|$ in the [Markov trace](#prop:schur-weyl-mass-decomposition) is at least that of every other block.*
+*A block $\lambda$ is **:defterm[trace-dominant]{#trace-dominant-block}** if its weight $|s_\lambda(q, q^{-1})|$ in the [Markov trace](#meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition) is at least that of every other block.*
 
 *A **lower bound** of $x \in H_n(q)$ on $S^\lambda$ is a pair $(a, b)$ with $b > 0$ and*
 

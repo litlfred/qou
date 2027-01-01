@@ -15,7 +15,7 @@
   "title": "SYT / Jucys–Murphy reindexing of the mass tower pair set",
   "uses": [
     "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "interprets": "papers/meqou-standard-model/blocks/rem-mass-endomorphism-jet-tower",
   "tags": [

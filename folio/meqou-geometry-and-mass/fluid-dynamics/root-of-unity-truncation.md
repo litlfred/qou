@@ -36,7 +36,7 @@ The truncation mechanism — driven by the vanishing of the $q$-integer $[\kappa
      \qquad D^2 = \sum_l S_{l0}^2 .
    $$
 
- Here $S$ is the Hopf-link pairing, and the sums run over the simple objects.
+ Here $S$ is the matrix of Hopf links, and the sums run over the simple objects.
 3. **$q = 1$ (:refterm[classical limit]{#meqou-foundations:classical-limit-functor}).**
  Contains infinitely many simple objects with $[k]_1 = k$ (polynomial scaling); both the root-of-unity truncation and the exponential $q > 1$ damping disappear.
 
