@@ -744,6 +744,22 @@
         "severity": "minor",
         "evidence": "The block's central symbol changes arity mid-paragraph and one of its arguments is never introduced: R is defined as the one-argument 'R(u) := prod_k(1 + c_k u^k)', but the closing recipe says 'We compute R(q^{-1}, xi^{-1}) and subtract'. xi appears nowhere else in the .md; it is introduced only in the .ts title ('the kernel R(q, xi)'). A reader of the block alone cannot evaluate the procedure the block prescribes.",
         "notes": "PROPOSED (not applied - introducing xi is a mathematical addition, not a rewording): state the kernel's arguments once at first use, e.g. 'the kernel R(q, xi), whose ladder specialisation is R(u) = prod_k(1 + c_k u^k)', and say what xi ranges over."
+      },
+      {
+        "field_hash": {
+          "md": "84526bddb2f8",
+          "ts": "06ea668f8af8",
+          "lean": "79170b4c4c4c",
+          "lean_statement": "b68b3607f4c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: restated with consistent single-argument notation R(u) and H(q); undefined two-argument R(q^{-1}, xi^{-1}) arity jump eliminated."
       }
     ]
   }

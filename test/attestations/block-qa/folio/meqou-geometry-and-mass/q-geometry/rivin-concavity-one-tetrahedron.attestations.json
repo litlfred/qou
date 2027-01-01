@@ -201,6 +201,23 @@
         "severity": "major",
         "evidence": "\"This matters for the epistemic status of the result: the quadratic form is the Hessian, derived, rather than a form asserted to be one.\" announces the importance of its own point instead of placing it.",
         "notes": "FIXED inline: \"This matters for the epistemic status of the result: the quadratic form **is** the Hessian, derived, rather than a form asserted to be one.\" -> \"The quadratic form **is** the Hessian, derived, rather than a form asserted to be one.\" Math delimiters rechecked after the edit (4 occurrences of $$, balanced)."
+      },
+      {
+        "field_hash": {
+          "md": "06bbdf908efa",
+          "ts": "232553292323",
+          "lean": "d2090225f618",
+          "lean_statement": "25a0029d98e3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of rivin-concavity-one-tetrahedron.md: meta-commentary prefix ('This matters for the epistemic status of the result:') removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-thesis-restatement": [

@@ -78,8 +78,9 @@ def dim_irrep(lam: tuple[int, ...]) -> int:
     n = sum(lam)
     if n == 0:
         return 1
-    from math import factorial
-    fact_n = factorial(n)
+    fact_n = 1
+    for _i in range(2, n + 1):
+        fact_n *= _i
     prod = 1
     for h in hook_lengths(lam):
         prod *= h
@@ -127,8 +128,9 @@ def main() -> int:
         # |S_n| = n! = Σ dim(V_λ)² (true regular-rep dimension).
         # Σ dim(V_λ) is a separate, smaller quantity.  Per Copilot
         # PR #548 — both are reported so callers don't conflate.
-        from math import factorial
-        Sn_order = factorial(n)
+        Sn_order = 1
+        for _i in range(2, n + 1):
+            Sn_order *= _i
         invariant_ratio_dim_sq = (
             invariant_sum_dim_sq / sum_dim_irrep_sq if sum_dim_irrep_sq else 0.0
         )
@@ -173,7 +175,7 @@ def main() -> int:
             q_c_str = blk['q_to_c_at_q0_50dps']
             print(f"    {tag}  λ = {lam:<20} c(λ) = {blk['content_sum']:>3}  "
                   f"dim = {blk['dim_irrep']:>4}  "
-                  f"q^c(q_0) ≈ {float(q_c_str):.6f}")
+                  f"q^c(q_0) ≈ {mp.nstr(mp.mpf(q_c_str), 7)}")
 
     # Categorical-neutrality empirical check at every magic n in range
     print(f"\n  Categorical-neutrality empirical check at magic n in range:")

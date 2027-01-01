@@ -48,5 +48,10 @@ export default remark({
       date: "2026-12-09",
       body: "85-dps proton-pinned zero-float64 four-arm comparison witness (`computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`, `0` fitted parameters, `selected = none`, pre-registered in `computations/nuclear/PREREGISTRATION_unified_2548_nuclide_topological_atlas_weld.md`) for bean `qou-w8a5`: evaluates all `2,548` measured non-estimated `A >= 2` AME2020 nuclides (`A = 2..270`: `2,542` canonical bulk rows plus `3He, 4He, 4H, 4Li, 5H, 6H`), achieving `0.5604%` median (`1.1312%` mean, `0.9951%` energy-weighted, `0.005706%` nuclear rest-mass median) across all `2,548` nuclides on single-Yukawa, cutting `A = 2..11` binding median error from `14.090%` (unspliced) to `2.6396%` (`1.8818%` on `|N - Z| <= 2`; `A = 2..16` median `1.9797%`, valley `1.1865%`), certifying `B(4He) = 29.1029 MeV > 0`, `B(8Be) = 56.8477 MeV` (`+0.6164%`), `Q_alpha(8Be -> 2 4He) = +1.3580 MeV > 0`, `S_n(5He) = -2.3337 MeV < 0`, `S_p(5Li) = -2.0827 MeV < 0`, `S_n(4H) = -10.7157 MeV < 0`, `S_p(4Li) = -11.5252 MeV < 0`, self-consistent `Q_alpha` across `1,051` (`18.77%` median on single-Yukawa; `0.8289 dex` 6-emitter prolate+BCS WKB on double-Yukawa; `208Pb < 0` stable) and `1,119` exothermic emitters (`19.93%`), and unified isobaric `Q_{beta^-}` across all `1,013` measured `A >= 2` transitions (`9.745%` median, `622.58 keV` mean vs `673.89 keV` unspliced, `1,006 / 1,013` exothermic, `3H -> 3He = 24.639 keV` vs AME2020 `18.592 keV`).",
     },
+    {
+      kind: "status",
+      date: "2026-12-30",
+      body: "Wave-19 Nuclear Mission 7 integration (PR #22115, NuclearCollectiveModeThresholdAndUnifiedSub14MeVBridge; downstream macroscopic consistency F29/F49, 105/95-dps dual-engine witness, 0.0 MeV mirror symmetry, fake_retirements = 0): microscopic 0s/0p/sd Pauli collective-mode threshold unifying RMS = 1.3745 MeV, 4/4 heavy bands < 1.50 MeV, and A = 2-16 = 2.49% (8.569 ppm) in arm_7, plus all-time record RMS = 1.3676 MeV (8.508 ppm) in arm_9, sub-11% Q_alpha = 10.90% in arm_8, and A = 2-16 = 2.28% in arm_6.",
+    },
   ],
 });

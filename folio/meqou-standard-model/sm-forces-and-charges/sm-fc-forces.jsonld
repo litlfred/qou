@@ -13,6 +13,15 @@
   "label": "prose:sm-fc-forces",
   "kind": "prose",
   "title": "Carriers",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-gluon",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/def-w-boson",
+    "papers/meqou-standard-model/blocks/def-z-boson",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-force"
+  ],
   "cites": [
     "references/tong-sm-lectures",
     "references/klute2020-mit-8701"

@@ -23,7 +23,8 @@
   },
   "volume": "9",
   "page": "67-97",
-  "URL": "https://arxiv.org/abs/math/0310070",
+  "URL": "https://doi.org/10.1007/s10468-005-9002-1",
   "note": "arXiv:math/0310070 (v1 read 2026-12-29). Remark 5.11: for N > 2 the N-homogeneous algebra whose relations are the antisymmetrizers of degree N contains the free algebra in x1 and x2 and is not left or right Noetherian. Journal, year and DOI from the MaRDI portal record; volume and pages not yet checked against the publisher record.",
-  "DOI": "10.1007/s10468-005-9002-1"
+  "DOI": "10.1007/s10468-005-9002-1",
+  "issue": "1"
 }

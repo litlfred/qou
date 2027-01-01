@@ -7,6 +7,135 @@
     "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/reeb-operations-per-planck"
   },
   "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "d8d8e1dcb06d",
+          "ts": "c4e072d63d44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:55.828Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.Information.reeb_operations_per_planck_count and reeb_operations_per_planck_real (QOU/InformationTheory/reeb_operations_per_planck.lean:127,146, sorry-free): over [CommRing R] with q and q-1 units, n * hbar_q = 1 gives n = q * (q-1)^-1 = hbar_q^-1, and 0 < hbar_q < 1 < n for real q > 1."
+      },
+      {
+        "field_hash": {
+          "md": "739dae35ee9d",
+          "ts": "189130abf8e6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-reeb-planck",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:01:35.324Z",
+        "reviewed_sha": "b487b3b7bbc7026dc0d8186f37e25bc34b70eeb5",
+        "evidence": "Algebraic part matches QOU.Information.reeb_operations_per_planck_count (CommRing, q*qinv=1, IsUnit (q-1), n*((q-1)*qinv)=1 ⇒ IsUnit ℏ_q, n(q-1)=q, n=q·(q-1)⁻¹=ℏ_q⁻¹), but statement line 9 asserts as a conclusion 'with each iteration executing one braiding evaluation (a single R-matrix application) and one jet-prolongation step', which neither _count nor _real proves and the proof narrative never argues; also line 9 claims 'any strict ordered field' and omits the q>1 hypothesis while reeb_operations_per_planck_real is only over ℝ with 1<q.",
+        "notes": "fresh reviewer 2026-12-18"
+      },
+      {
+        "field_hash": {
+          "md": "14140aae4525",
+          "ts": "189130abf8e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-reeb-planck-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T23:02:26.283Z",
+        "reviewed_sha": "b487b3b7bbc7026dc0d8186f37e25bc34b70eeb5",
+        "evidence": "QOU.Information.reeb_operations_per_planck_count (CommRing R, q*qinv=1, IsUnit (q-1), n*((q-1)*qinv)=1 ⊢ IsUnit ħ_q ∧ n(q-1)=q ∧ n=q*Ring.inverse(q-1) ∧ n=Ring.inverse ħ_q) matches statement lines 1-6 and proof lines 1-7 (t_P = q(q-1)^{-1} is the definition); reeb_operations_per_planck_real (q:ℝ, 1<q ⊢ 0<(q-1)/q<1 ∧ 1<q/(q-1)) matches statement line 9 and proof line 7. The braiding/R-matrix/jet-step reading is framed as modelling, and the regime table and information-rate remarks come after the end mark.",
+        "notes": "fresh reviewer 2026-12-18"
+      },
+      {
+        "field_hash": {
+          "md": "739dae35ee9d",
+          "ts": "189130abf8e6",
+          "lean": "6f2d945eda28",
+          "lean_statement": "8cf84012536b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:15:33.769Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "739dae35ee9d",
+          "ts": "189130abf8e6",
+          "lean": "6f2d945eda28",
+          "lean_statement": "8cf84012536b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w1-info-theory-spine",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:20:05.843Z",
+        "reviewed_sha": "f95b7ed0dc6c8973f7a47d1c0db7387236ba7e68",
+        "notes": "Verified 1-to-1 statement and proof equivalence between .md, prf: block, and compiled 0-sorry Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "14140aae4525",
+          "ts": "0cd5315d7c5d",
+          "lean": "8febfa87efb3",
+          "lean_statement": "cce95dca80e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-equiv-reviewer-d1778431",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
+        "evidence": "Over any [CommRing R] with q * qinv = 1, IsUnit (q - 1), and n * ((q - 1) * qinv) = 1, QOU.Information.reeb_operations_per_planck_complete proves all algebraic claims of reeb-operations-per-planck.md — IsUnit ((q - 1) * qinv), n * (q - 1) = q, n = q * Ring.inverse (q - 1), and n = Ring.inverse ((q - 1) * qinv) — together with 0 < ℏ_q < 1 < n_R(q) for real q > 1 (reeb_operations_per_planck_real) and over any strictly ordered commutative ring S. reeb-operations-per-planck-proof.md mirrors the Lean proof step for step.",
+        "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
+      },
+      {
+        "field_hash": {
+          "md": "bed6e99a8efb",
+          "ts": "0cd5315d7c5d",
+          "lean": "8febfa87efb3",
+          "lean_statement": "cce95dca80e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
+      }
+    ],
     "voice-branch-jargon": [
       {
         "result": "pass",
@@ -110,6 +239,23 @@
         "severity": "minor",
         "notes": "Proposition contains interpretative physics text.",
         "evidence": "Proposition contains interpretative physics text."
+      },
+      {
+        "field_hash": {
+          "md": "14140aae4525",
+          "ts": "0cd5315d7c5d",
+          "lean": "8febfa87efb3",
+          "lean_statement": "cce95dca80e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 5): reeb-operations-per-planck.md contains only the bare italicised mathematical statement (lines 1-9), with the regime table and information-rate remarks separated into reeb-operations-per-planck-proof.md."
       }
     ],
     "fit-section-chapter": [
@@ -245,36 +391,23 @@
         "reviewed_sha": "3d013432534476e0631face07ace0a9965f94c53",
         "notes": "Missing proof.",
         "evidence": "Missing proof."
-      }
-    ],
-    "proof-narrative-lean-equiv": [
-      {
-        "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive.",
-        "reviewed_at": "2026-07-08T00:35:07.000Z",
-        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/qa-agent-drain-heuristic",
-          "agent_skill": "local/qa-agent-drain-heuristic",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-08"
-        }
       },
       {
         "field_hash": {
-          "md": "d8d8e1dcb06d",
-          "ts": "c4e072d63d44"
+          "md": "14140aae4525",
+          "ts": "0cd5315d7c5d",
+          "lean": "8febfa87efb3",
+          "lean_statement": "cce95dca80e1"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:session",
+          "id": "agent:s7-vstf-batch5",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T23:26:55.828Z",
-        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
-        "notes": "Verified 1-to-1 against QOU.Information.reeb_operations_per_planck_count and reeb_operations_per_planck_real (QOU/InformationTheory/reeb_operations_per_planck.lean:127,146, sorry-free): over [CommRing R] with q and q-1 units, n * hbar_q = 1 gives n = q * (q-1)^-1 = hbar_q^-1, and 0 < hbar_q < 1 < n for real q > 1."
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement and reeb-operations-per-planck-proof.md explicitly prove the algebraic identities n_R*(q-1) = q and n_R = q*(q-1)^-1 = hbar_q^-1 = t_P(q) over any commutative ring R with q, q-1 in R^x by unit multiplication alone, using ordering strictly in the declared final real q > 1 inequality 0 < hbar_q < 1 < n_R(q)."
       }
     ],
     "proof-rater-strategy-clarity": [

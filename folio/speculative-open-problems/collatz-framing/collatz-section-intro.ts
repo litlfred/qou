@@ -4,9 +4,9 @@ export default introduction({
   label: "sec:collatz-intro",
   uses: [
     "rem:lacunary-qseries-logical-bridge",
-    "meqou-annexes:prop:q-syracuse-lift",
-    "meqou-annexes:prop:laurent-bounded-window",
-    "meqou-annexes:prop:balanced-holonomy-exclusion",
+    "meqou-foundations:prop:q-affine-syracuse-lift",
+    "meqou-foundations:prop:q-affine-bounded-window",
+    "meqou-foundations:prop:q-affine-balanced-holonomy",
   ],
   cites: ["collatz1937", "lagarias2010", "hicksmullenyucaszavislak2008", "leitner2026"],
   tags: ["collatz", "laurent-polynomial", "syracuse", "rung-1a"],

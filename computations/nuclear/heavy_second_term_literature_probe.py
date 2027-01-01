@@ -14,12 +14,15 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+if str(HERE.parent.parent / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
 import _path_bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 import mpmath as mp  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 from coulomb_energy import LAMBDA_BAR_PI_FM, alpha_em_hbar_c_mev_fm  # noqa: E402
 import heavy_residual_shape_diagnostic as diag  # noqa: E402
 
@@ -156,7 +159,7 @@ def main() -> int:
                                                      "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)"})
     for k, x in preds.items():
         wb.add_assertion(k, "1" if x else "0", "1", "0", source="preregistered prediction (expected 1 = holds); computed = measured outcome, so a failed prediction shows passed=false")
-    wb.save()
+    wb.save(extra={"q0Anchor": "proton", "q0Value": str(q_at())})
     for k, t in table.items():
         print(f"{k:36s} {t['A_2_16']:>9} {t['A_17_56']:>9} {t['A_57_150']:>9} {t['A_151_270']:>9} {t['all']:>9}")
     print("c1", c1, "c4", c4, "E1(208Pb)", e1_pb, "pearson", pear)

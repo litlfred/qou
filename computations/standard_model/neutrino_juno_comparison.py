@@ -16,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path[:0] = [str(ROOT / "tools" / "qou-substrate" / "python")]
+from qou_substrate.constants import Q_50_DIGIT_STR
 from qou_substrate.witness import WitnessBuilder
 
 CUT = 10**60
@@ -122,7 +123,7 @@ def main():
     wb.add_assertion("tm2_slice_above_one_third", int(Q(c3["sin2_theta12_TM2_orth_85dps"]) > Q(1, 3)), 1, 0,
                      source="3 s12^2 (1 - s13^2) = 1")
     wb.add_caveat("Measured values enter only the comparison. The F2 scale, the F3 rule and the F10 branches are selected elsewhere.")
-    print("witness ->", wb.save())
+    print("witness ->", wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR}))
     return 0 if all(a.passed for a in wb.assertions) else 1
 
 

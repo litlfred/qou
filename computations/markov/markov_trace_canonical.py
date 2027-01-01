@@ -460,8 +460,8 @@ if __name__ == "__main__":
             _ok = abs(computed - expected) < _mp.mpf("1e-40")
             failures += not _ok
             match = "✓" if _ok else "✗"
-            print(f"  {name:>24} {float(computed):>+14.6f} "
-                  f"{float(expected):>+14.6f} {match:>6}")
+            print(f"  {name:>24} {_mp.nstr(computed, 10):>14} "
+                  f"{_mp.nstr(expected, 10):>14} {match:>6}")
             w.add_assertion("trM_" + name.split()[0], _mp.nstr(computed, 50),
                             _mp.nstr(expected, 50), tolerance=_mp.mpf("1e-40"))
 
@@ -477,8 +477,9 @@ if __name__ == "__main__":
         figure_8, _ = div.reduce(figure_8, engine='laurent')
         # Symbolic trace
         tr_sym = tr_M_element(figure_8, 3)
-        tr_num = complex(tr_sym.subs(q_sym, q0_num))
-        tr_num_re = tr_num.real if abs(tr_num.imag) < 1e-9 else tr_num
+        tr_val = sp.N(tr_sym.subs(q_sym, q0_num), 40)
+        tr_num = _mp.mpc(str(sp.re(tr_val)), str(sp.im(tr_val)))
+        tr_num_re = _mp.nstr(tr_num.real, 15) if abs(tr_num.imag) < _mp.mpf("1e-9") else str(tr_num)
         print(f"  tr_M (symbolic) = {sp.simplify(tr_sym)}")
         # "prop says ~ 0.182" was the CONVENTION C column of that same table.
         # Under D the figure-8 value is 0.280195642273 -- the table's other

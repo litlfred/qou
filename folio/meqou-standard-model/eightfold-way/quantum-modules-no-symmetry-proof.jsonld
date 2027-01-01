@@ -15,7 +15,7 @@
   "title": "Proof that the modules of $\\mathcal{U}_q(\\mathfrak{g})$ have no symmetry",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry",
-    "papers/meqou-standard-model/blocks/prop-quantum-weight-multiplicities"
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities"
   ],
   "text": "quantum-modules-no-symmetry-proof.md",
   "provenance": "authored"

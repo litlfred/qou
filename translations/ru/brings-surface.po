@@ -1,120 +1,135 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.596Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:366
+msgctxt "title"
+msgid "Bring fibres, colour-weighted crossings, and charge conjugation"
+msgstr ""
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:4
 msgctxt "title"
 msgid "Bring's Surface"
 msgstr "Поверхность Бринга"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:29
 msgctxt "title"
 msgid "Bring's surface from symmetry constraints and algebraic substructure"
 msgstr "Поверхность Бринга из ограничений симметрии и алгебраической подструктуры"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Bring's surface as a QOU"
-msgstr "Поверхность Бринга как QOU"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Color tube coordinates and elliptic fibration"
-msgstr "Координаты цветовой трубки и эллиптическое расслоение"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:60
 msgctxt "title"
 msgid "Bundle structures and smoothness"
 msgstr "Структуры расслоений и гладкость"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:256
 msgctxt "title"
-msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
-msgstr "Кватернионные спектральные резольвенты и тетраплектическая абелианизация"
+msgid "Cohomological embedding and Chebyshev genus"
+msgstr ""
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:39
 msgctxt "title"
-msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
-msgstr "Периоды вычетов Зайберга--Виттена и эллиптическая кривая Декарта"
+msgid "Color tube coordinates and elliptic fibration"
+msgstr "Координаты цветовой трубки и эллиптическое расслоение"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:451
 msgctxt "title"
-msgid "The Descartes condition $\\\\chi = -6$"
-msgstr "Условие Декарта $\\\\chi = -6$"
+msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
+msgstr "Compléments sur la filtration de genre: Дополнения о фильтрации по роду"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Descartes condition: leptons and chirality"
-msgstr "Условие Декарта: лептоны и киральность"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Torus-knot generators and the Hecke photon vertex"
-msgstr "Образующие торических узлов и фотонная вершина Гекке"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
-msgstr "Гармонические типы, спектральные диаграммы «закат» и орбифолдные факторпространства на поверхности Бринга"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
-msgstr "Глубина торможения фотона, когомологическое вложение и род Чебышёва"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "The genus-ideal filtration"
-msgstr "Фильтрация идеалами рода"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "The unit particle as a cohomological defect"
-msgstr "Единичная частица как когомологический дефект"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "The Descartes theorem"
-msgstr "Теорема Декарта"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
-msgstr "Гармоники орбитального нормального расслоения, икосаэдральная классификация ADE и дротиковые блуждания Гурвица"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Two-photon Hecke normal-form channels and colour content"
-msgstr "Двухфотонные каналы нормальной формы Гекке и цветовое содержание"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
-msgstr "Слои Бринга, межнуклонный канал и зарядовое сопряжение"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Задачи: Bring's surface as a concrete genus-4 curve"
-msgstr "Задачи: поверхность Бринга как конкретная кривая рода 4"
-
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:395
 msgctxt "title"
 msgid "Compléments sur la surface de Bring: Complements on Bring's Surface"
 msgstr "Compléments sur la surface de Bring: Дополнения о поверхности Бринга"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:419
 msgctxt "title"
 msgid "Compléments sur le cône tétraplectique: Complements on Bring's Cone"
 msgstr "Compléments sur le cône tétraplectique: Дополнения о конусе Бринга"
 
-#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:153
 msgctxt "title"
-msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
-msgstr "Compléments sur la filtration de genre: Дополнения о фильтрации по роду"
+msgid "Descartes condition: chirality and braid structure"
+msgstr ""
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:180
+msgctxt "title"
+msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
+msgstr "Гармонические типы, спектральные диаграммы «закат» и орбифолдные факторпространства на поверхности Бринга"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:338
+msgctxt "title"
+msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
+msgstr "Гармоники орбитального нормального расслоения, икосаэдральная классификация ADE и дротиковые блуждания Гурвица"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:79
+msgctxt "title"
+msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
+msgstr "Кватернионные спектральные резольвенты и тетраплектическая абелианизация"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:111
+msgctxt "title"
+msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
+msgstr "Периоды вычетов Зайберга--Виттена и эллиптическая кривая Декарта"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:143
+msgctxt "title"
+msgid "The Descartes condition $\\\\chi = -6$"
+msgstr "Условие Декарта $\\\\chi = -6$"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:327
+msgctxt "title"
+msgid "The Descartes theorem"
+msgstr "Теорема Декарта"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:276
+msgctxt "title"
+msgid "The genus-ideal filtration"
+msgstr "Фильтрация идеалами рода"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:305
+msgctxt "title"
+msgid "The unit particle as a cohomological defect"
+msgstr "Единичная частица как когомологический дефект"
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:170
+msgctxt "title"
+msgid "Torus-knot generators"
+msgstr ""
+
+#: folio/meqou-geometry-and-mass/brings-surface/brings-surface.ts:379
+msgctxt "title"
+msgid "Задачи: Bring's surface as a concrete genus-4 curve"
+msgstr "Задачи: поверхность Бринга как конкретная кривая рода 4"
+
+#~ msgctxt "title"
+#~ msgid "Bring's surface as a QOU"
+#~ msgstr "Поверхность Бринга как QOU"
+
+#~ msgctxt "title"
+#~ msgid "Descartes condition: leptons and chirality"
+#~ msgstr "Условие Декарта: лептоны и киральность"
+
+#~ msgctxt "title"
+#~ msgid "Torus-knot generators and the Hecke photon vertex"
+#~ msgstr "Образующие торических узлов и фотонная вершина Гекке"
+
+#~ msgctxt "title"
+#~ msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
+#~ msgstr "Глубина торможения фотона, когомологическое вложение и род Чебышёва"
+
+#~ msgctxt "title"
+#~ msgid "Two-photon Hecke normal-form channels and colour content"
+#~ msgstr "Двухфотонные каналы нормальной формы Гекке и цветовое содержание"
+
+#~ msgctxt "title"
+#~ msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
+#~ msgstr "Слои Бринга, межнуклонный канал и зарядовое сопряжение"
 
 #~ msgctxt "title"
 #~ msgid "Why this universe"

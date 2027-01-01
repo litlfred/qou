@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 20226,
+  "type": 20215,
   "literal": 1360
  },
  "files": {
@@ -2530,9 +2530,6 @@
    "type": 5,
    "literal": 2
   },
-  "lean/QOU/Nuclear/StrandPairCapHalfBudget.lean": {
-   "type": 1
-  },
   "lean/QOU/Nuclear/SweedlerChargedCurrentBridge.lean": {
    "type": 21,
    "literal": 6
@@ -2781,9 +2778,6 @@
   "lean/QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
    "type": 42,
    "literal": 4
-  },
-  "lean/QOU/StandardModel/SectorTracialStateUniqueness.lean": {
-   "type": 10
   },
   "lean/QOU/StandardModel/SpinorMinkowski.lean": {
    "type": 29,

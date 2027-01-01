@@ -18,6 +18,7 @@
     "papers/meqou-standard-model/blocks/prop-muon-cone-bloch-mass"
   ],
   "leanRef": "qou:QOU.MassTheory.MuonRelation.q_mul_hbarQ_sq_of_loop",
+  "leanVerified": true,
   "text": "lepton-mass-rule-loop-form-proof.md",
   "provenance": "authored"
 }

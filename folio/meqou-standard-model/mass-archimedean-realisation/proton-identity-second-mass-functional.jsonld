@@ -12,7 +12,7 @@
   ],
   "label": "prop:proton-identity-second-mass-functional",
   "kind": "proposition",
-  "title": "The proton identity is a second mass functional",
+  "title": "The proton identity is not a binding cost",
   "uses": [
     "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
@@ -26,7 +26,7 @@
     "muon-mass",
     "mass-tower"
   ],
-  "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.identity_split",
+  "leanRef": "qou:QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional",
   "text": "proton-identity-second-mass-functional.md",
   "provenance": "authored"
 }

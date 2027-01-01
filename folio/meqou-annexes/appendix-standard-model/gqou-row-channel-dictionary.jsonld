@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-annexes/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
     "papers/meqou-annexes/blocks/prop-two-port-transfer-channel-calculus",
-    "papers/meqou-annexes/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler",
+    "papers/meqou-foundations/blocks/rem-braided-monodromy-pressure",
     "papers/meqou-geometry-and-mass/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
     "papers/meqou-foundations/blocks/prop-kron-reduction"
   ],

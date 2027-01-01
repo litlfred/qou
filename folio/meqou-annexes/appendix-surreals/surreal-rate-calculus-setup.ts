@@ -4,9 +4,9 @@ export default remark({
   label: "rem:surreal-rate-calculus-setup",
   title:
     "Surreal rate calculus — infinitesimal setup and classical-limit rate table",
-  interprets: "prop:surreal-rate-calculus",
+  interprets: "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
   uses: [
-    "prop:surreal-rate-calculus",
+    "meqou-geometry-and-mass:prop:surreal-asymptotic-rate-calculus",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
     "meqou-foundations:thm:quantum-gap-collapse",

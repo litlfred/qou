@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/koszul-dirac",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/koszul-dirac"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "71b32cdec956",
+          "ts": "372b8dc7a1e7",
+          "lean": "683eb19399bd",
+          "lean_statement": "12bdf58fc1ed"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:koszul-section-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "ecf1ffe69cce6afd5da954dc0e004cbdc8d1286d",
+        "evidence": "Statement items 1-5 are the five conjuncts of MathlibExt.KoszulPair.koszul_dirac, in order: dT_dT and delT_delT; laplace and dirac_sq on part N for N <= n; exact_dT and exact_delT under IsUnit <N> (the preimage is <N>^-1 times the other map, so it lies in the neighbouring space); mapK_d and mapK_del; bracket_mul_alternating_trace with N = m + 1 and all K p j free of finite rank. Strands are numbered from 1 on the page and from 0 in Lean. The narrative proof uses the same steps: two splittings factor through beta - a or beta + b (split_mul_split), a splitting is <j> on the quotient (split_sub_mem), and the two terms with the middle crossing cancel (d_del_add_del_d). Compiled with Lean 4.35.0; axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

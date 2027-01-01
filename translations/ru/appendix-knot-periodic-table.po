@@ -1,35 +1,46 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.967Z\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
-msgctxt "title"
-msgid "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas"
-msgstr "Сводный справочный атлас косовых операторов, частиц, ядер и молекул"
-
-#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
-msgctxt "title"
-msgid "Pre-Archimedean braid and Hecke operator dictionary"
-msgstr "Доархимедов словарь косовых операторов и операторов Гекке"
-
-#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:42
 msgctxt "title"
 msgid "Calibration protocol, Fréchet--Jacobian error propagation, and Master Tables A.1--A.5"
 msgstr "Протокол калибровки, распространение погрешностей через якобиан Фреше и сводные таблицы A.1--A.5"
 
-#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:72
+msgctxt "title"
+msgid "Knot-centric periodic table and interactive visualisations"
+msgstr "Периодическая таблица на основе узлов и интерактивные визуализации"
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:4
+msgctxt "title"
+msgid "Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas"
+msgstr "Сводный справочный атлас косовых операторов, частиц, ядер и молекул"
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:84
+msgctxt "title"
+msgid "Molecular identifiers and database links"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:59
 msgctxt "title"
 msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
 msgstr "Реестр нуклидов ($Z = 0\\ldots 118$) и словесные диаграммы лёгких атомов"
 
-#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:17
 msgctxt "title"
-msgid "Knot-centric periodic table and interactive visualisations"
-msgstr "Периодическая таблица на основе узлов и интерактивные визуализации"
+msgid "Pre-Archimedean braid and Hecke operator dictionary"
+msgstr "Доархимедов словарь косовых операторов и операторов Гекке"
+
+#: folio/meqou-annexes/appendix-knot-periodic-table/appendix-knot-periodic-table.ts:36
+msgctxt "title"
+msgid "The particle dictionary, drawn"
+msgstr ""
 
 #~ msgctxt "title"
 #~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"

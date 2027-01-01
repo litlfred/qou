@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-dimension-upper-bound",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-dimension-upper-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a8dd03df9060",
+          "ts": "63fdbe78e501",
+          "lean": "c4c68864dc95",
+          "lean_statement": "b8da94a64b05"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:54:27.812Z",
+        "reviewed_sha": "1946b881345d673ca4baf539978dfdc89893f97d",
+        "evidence": "Step 4 counting (span of right-parity classes; wrong parity in L; orbit sum kills (1,...,1); rank-nullity) = QOU.BraidKnot.CyclotomicDimensionUpperBound.finrank_newSpan_le / finrank_newSpan_le_pred over any Q-vector space; Steps 2-3 enter as the hypotheses him / hsum, supplied by the cited propositions. Sorry-free on Lean v4.24.0."
+      },
+      {
+        "field_hash": {
+          "md": "a8dd03df9060",
+          "ts": "f153e05990bc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      }
+    ]
+  }
+}

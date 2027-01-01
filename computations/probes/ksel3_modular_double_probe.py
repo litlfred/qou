@@ -341,7 +341,7 @@ def block_m4_dual_pair(wb: WitnessBuilder) -> None:
     wb.add_assertion(
         "dual_pair_moment_blind_circle_average",
         computed=mp.nstr(max(worst, worst_avg), 5), expected="0",
-        tolerance=1e-35,
+        tolerance="1e-35",
         source=f"L = {L_TEST}, 80 dps: (a) the members u = 1 and "
                f"u = {U_GENERIC} share ALL normalized moments k = 0..8 "
                f"with the continuum ladder q^(k(k−1)/4) (rel < 1e−40) yet "

@@ -12,7 +12,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:dictionary-flavor-layer",
   title: "The knot--particle--force dictionary: flavor supplement",
-  interprets: "prop:schur-weyl-eightfold",
+  interprets: "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
   lean: {
     ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
   },
@@ -21,7 +21,7 @@ export default remark({
     "meqou-foundations:prop:a2-from-three-strands",
     "rem:flavor-charge-assignments",
     "prop:meson-octet-decomposition",
-    "prop:schur-weyl-eightfold",
+    "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
     "prop:color-su3-from-g2",
   ],
   computation: {
@@ -40,6 +40,15 @@ export default remark({
       kind: "note",
       date: "2026-11-23",
       body: "Framed meson clasp injectivity (`qou-8fw2`, `qou-3ttt`, `qou-qpj9`, `qou-8fl1`): `QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean` proves `Dmeson_K0_generationPair_swapped` (`D̄⁰ ↦ (4,2) ≠ (2,4) ↤ K⁰`), `claspMarkovTrace_separates_Dbar0_K0`, and `framedMesonClaspDatum_injective` across all five dictionary mesons (`pion`, `kaon`, `etaPhi`, `Dmeson`, `K0`).",
+    },
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-12 integration of PR #22023 (QOU.StandardModel.CharmMixingDirectCPAndGammaAngleBridge; " +
+        "witness charm-mixing-direct-cp-and-gamma-angle.witness.json): unitarity-triangle angle " +
+        "gamma = 65.50 deg (-0.036 sigma), exact quartic GIM cancellation in D^0 mixing, and " +
+        "strictly negative Delta A_CP sign lock.",
     },
   ],
   rendered: [

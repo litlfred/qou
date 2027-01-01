@@ -13,7 +13,7 @@ $$
 $$
 because $x_s \ge 0$ preserves each site inequality, the count row gives $\sum_s x_s = Z$, and every penalty row has right-hand side $0$. So each admissible $y$ certifies the lower bound $Z y_0$ on the total $\Phi_1$. The best such certificate is the program $\max Z y_0$ under the site inequalities, which is the dual displayed in the statement. The penalty multipliers constrain the dual without entering its objective, precisely because their rows have zero right-hand side.
 
-**Strong duality.** The site set is finite, so the primal is a finite linear program. When it has an optimum $x^*$, [linear-programming strong duality](#meqou-annexes:thm:lp-duality-ordered-ring) provides a dual optimum $y^*$ with no gap:
+**Strong duality.** The site set is finite, so the primal is a finite linear program. When it has an optimum $x^*$, [linear-programming strong duality](#meqou-foundations:thm:lp-duality-ordered-ring) provides a dual optimum $y^*$ with no gap:
 $$
   \sum_s \Phi_1^{(s)} x^*_s \;=\; Z\, y_0^* .
 $$

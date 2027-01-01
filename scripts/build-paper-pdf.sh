@@ -2,7 +2,7 @@
 # build-paper-pdf.sh — build the qou paper PDF with LaTeX (traditional math
 # typesetting), from the content blocks, and verify the log.
 #
-#   scripts/build-paper-pdf.sh [--out-dir DIR] [--paper SLUG] [--engine pdf|lua] [--tex-only]
+#   scripts/build-paper-pdf.sh [--out-dir DIR] [--paper SLUG | --composite ID] [--engine pdf|lua] [--tex-only]
 #
 # --tex-only stops after the LaTeX sources and the PDF's bibliography copy are
 # written to the out dir, before latexmk. It needs no TeX Live, and is what
@@ -29,19 +29,31 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 . "$ROOT/scripts/lib/paper-env.sh"
 PAPER="$DEFAULT_PAPER"
+COMPOSITE=""
 OUT="$ROOT/build/paper"
 ENGINE="pdf"
 TEX_ONLY=0
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --out-dir) OUT="$2"; shift 2 ;;
-    --paper)   PAPER="$2"; shift 2 ;;
-    --engine)  ENGINE="$2"; shift 2 ;;
-    --tex-only) TEX_ONLY=1; shift ;;
-    -h|--help) sed -n 2,26p "$0"; exit 0 ;;
+    --out-dir)   OUT="$2"; shift 2 ;;
+    --paper)     PAPER="$2"; shift 2 ;;
+    --composite) COMPOSITE="$2"; shift 2 ;;
+    --engine)    ENGINE="$2"; shift 2 ;;
+    --tex-only)  TEX_ONLY=1; shift ;;
+    -h|--help)   sed -n 2,26p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
+
+if [ -n "$COMPOSITE" ]; then
+  MANIFEST="$ROOT/folio/compilations/$COMPOSITE.ts"
+  [ -f "$MANIFEST" ] || { echo "missing composite manifest $MANIFEST" >&2; exit 2; }
+  TARGET_SLUG="$COMPOSITE"
+  PAPER="$DEFAULT_PAPER"
+else
+  MANIFEST="$ROOT/folio/$PAPER/$PAPER.ts"
+  TARGET_SLUG="$PAPER"
+fi
 
 . "$ROOT/scripts/lib/platform-root.sh"
 # The root-mounted layers (index.lock.json) when present, else the folio-assistant/ link.
@@ -87,8 +99,10 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
   cat "$TEMPLATE"
   printf '\n%% ── folio identity, continued ──\n'
   # Block sources live under folio/, not the pre-rename content/.
+  LEAN_PAPER="$PAPER"
+  [ -d "$ROOT/folio/$LEAN_PAPER/lean" ] || LEAN_PAPER="quantum-observable-universe"
   printf '\\renewcommand{\\sourcebase}{\\foliorepobase/blob/%s/folio/}\n' "$DEFAULT_BRANCH"
-  printf '\\renewcommand{\\leansrcbase}{\\foliorepobase/blob/%s/folio/%s/lean/}\n' "$DEFAULT_BRANCH" "$PAPER"
+  printf '\\renewcommand{\\leansrcbase}{\\foliorepobase/blob/%s/folio/%s/lean/}\n' "$DEFAULT_BRANCH" "$LEAN_PAPER"
   # The ∀ mark links, in order: the content block whose lean.ref names the
   # declaration, at its .md (owner, 2026-11-24: "it should be to the .md, not
   # a search query"); else the .lean file that declares it, at its line; else
@@ -203,11 +217,19 @@ for f in macros layout; do
 done
 
 echo "==> content -> LaTeX"
-( cd "$ROOT" && bun run --preload ./scripts/preload-registry.ts \
-    "$FA/cat-harness-tools/pipeline/build.ts" \
-    "folio/$PAPER/$PAPER.ts" \
-    --out-dir "$OUT/chapters" --generate-main --main-out "$OUT/main.tex" \
-    --preamble "$PRE" ) | tee "$OUT/content-build.log" | grep -E 'Issues:|preflight|^ +\[[a-z-]+\] ' || true
+if [ -n "$COMPOSITE" ]; then
+  ( cd "$ROOT" && bun run --preload ./scripts/preload-registry.ts \
+      "$FA/cat-harness-tools/pipeline/build-composite.ts" \
+      "folio/compilations/$COMPOSITE.ts" \
+      --out-dir "$OUT/chapters" --generate-main --main-out "$OUT/main.tex" \
+      --preamble "$PRE" ) | tee "$OUT/content-build.log" | grep -E 'Issues:|preflight|^ +\[[a-z-]+\] ' || true
+else
+  ( cd "$ROOT" && bun run --preload ./scripts/preload-registry.ts \
+      "$FA/cat-harness-tools/pipeline/build.ts" \
+      "folio/$PAPER/$PAPER.ts" \
+      --out-dir "$OUT/chapters" --generate-main --main-out "$OUT/main.tex" \
+      --preamble "$PRE" ) | tee "$OUT/content-build.log" | grep -E 'Issues:|preflight|^ +\[[a-z-]+\] ' || true
+fi
 # The preflight's issue lines are printed above, not only its count. Its
 # allowlist (folio-assistant-sci/pipeline/latex-known-macros.json) lacks TeX
 # primitives and amsmath/amssymb/LaTeX-kernel commands this preamble uses
@@ -216,7 +238,7 @@ echo "==> content -> LaTeX"
 # The fix is a platform allowlist entry, not a content change.
 # The generator writes the manifest's fixed date both into \date and as a
 # literal on the title page; both become the commit date.
-python3 -I - "$OUT/main.tex" "$BUILD_DATE" "$ROOT/folio/$PAPER/$PAPER.ts" <<'PY2'
+python3 -I - "$OUT/main.tex" "$BUILD_DATE" "$MANIFEST" <<'PY2'
 import pathlib, re, sys
 p, d, manifest_path = sys.argv[1], sys.argv[2], pathlib.Path(sys.argv[3])
 s = open(p, encoding="utf-8").read()
@@ -266,61 +288,92 @@ PY2
 # Normalize back-matter appendix chaptering (\appendix + numbered \chapter{}),
 # strip empty compact-mode sections while keeping phantom \label anchors, and
 # mark compiled conjecture carriers as [spec] rather than [compiled] ("ok").
-python3 -I - "$ROOT/folio/$PAPER/$PAPER.ts" "$OUT/main.tex" "$OUT/chapters" <<'PY_APP'
+python3 -I - "$MANIFEST" "$OUT/main.tex" "$OUT/chapters" "$COMPOSITE" <<'PY_APP'
 import pathlib, re, sys
 
 manifest_path, main_path, chapters_dir = map(pathlib.Path, sys.argv[1:4])
+composite_id = sys.argv[4] if len(sys.argv) > 4 else ""
 manifest_src = manifest_path.read_text(encoding="utf-8")
-dirs = re.findall(r'chapterRef\(\{\s*dir:\s*"([^"]+)"', manifest_src)
-
-# Back matter starts at glossary (or first appendix-*), excluding index-of-definitions
-# (which scripts/lib/definition-glossary.py replaces with definition-glossary.tex).
-back_start = next((i for i, d in enumerate(dirs) if d == "glossary" or d.startswith("appendix-")), None)
-back_dirs = [d for d in (dirs[back_start:] if back_start is not None else []) if d != "index-of-definitions"]
 
 promoted_chapters = 0
 newly_defined_labels = set()
-for slug in back_dirs:
-    tex_file = chapters_dir / f"{slug}.tex"
-    if not tex_file.exists():
-        continue
-    t = tex_file.read_text(encoding="utf-8")
-    # Convert \chapter*{Title} (+ duplicate \addcontentsline) -> \chapter{Title}
-    t2, k = re.subn(
-        r"\\chapter\*\{([^\n]*)\}\n((?:\\label\{[^\n]*\}\n)?)\s*\\addcontentsline\{toc\}\{chapter\}\{[^\n]*\}\n?",
-        r"\\chapter{\1}\n\2",
-        t,
-        count=1,
-    )
-    if k:
-        t = t2
-        promoted_chapters += 1
-        tex_file.write_text(t, encoding="utf-8")
-    newly_defined_labels |= set(re.findall(r"\\label\{([^}]+)\}", t))
+if composite_id:
+    back_dirs = []
+    for tex_file in sorted(chapters_dir.glob("*.tex")):
+        stem = tex_file.stem
+        part_prefix, _, ch_slug = stem.partition("--")
+        if not ch_slug:
+            ch_slug = stem
+        if ch_slug == "index-of-definitions":
+            continue
+        if part_prefix.endswith("-annexes") or ch_slug == "glossary" or ch_slug.startswith("appendix-"):
+            back_dirs.append(stem)
+            t = tex_file.read_text(encoding="utf-8")
+            t2, k = re.subn(
+                r"\\chapter\*\{([^\n]*)\}\n((?:\\label\{[^\n]*\}\n)?)\s*\\addcontentsline\{toc\}\{chapter\}\{[^\n]*\}\n?",
+                r"\\chapter{\1}\n\2",
+                t,
+                count=1,
+            )
+            if k:
+                t = t2
+                promoted_chapters += 1
+                tex_file.write_text(t, encoding="utf-8")
+            newly_defined_labels |= set(re.findall(r"\\label\{([^}]+)\}", t))
+    main_tex = main_path.read_text(encoding="utf-8")
+    if back_dirs and "\\appendix\n" not in main_tex:
+        if "\\volumepart{}{Annexes}\n" in main_tex:
+            main_tex = main_tex.replace("\\volumepart{}{Annexes}\n", "\\volumepart{}{Annexes}\n\\appendix\n", 1)
+        elif f"\\input{{chapters/{back_dirs[0]}}}" in main_tex:
+            main_tex = main_tex.replace(f"\\input{{chapters/{back_dirs[0]}}}", f"\\appendix\n\\input{{chapters/{back_dirs[0]}}}", 1)
+else:
+    dirs = re.findall(r'chapterRef\(\{\s*dir:\s*"([^"]+)"', manifest_src)
+    # Back matter starts at glossary (or first appendix-*), excluding index-of-definitions
+    # (which scripts/lib/definition-glossary.py replaces with definition-glossary.tex).
+    back_start = next((i for i, d in enumerate(dirs) if d == "glossary" or d.startswith("appendix-")), None)
+    back_dirs = [d for d in (dirs[back_start:] if back_start is not None else []) if d != "index-of-definitions"]
 
-main_tex = main_path.read_text(encoding="utf-8")
-if back_dirs:
-    first_input = f"\\input{{chapters/{back_dirs[0]}}}"
-    if "\\appendix\n" not in main_tex and first_input in main_tex:
-        app_banner = (
-            "% ── Appendices (scripts/build-paper-pdf.sh) ───────────────────────────────\n"
-            "\\clearpage\n"
-            "\\phantomsection\n"
-            "\\part*{Appendices}\n"
-            "\\addcontentsline{toc}{part}{Appendices}\n"
-            "\\appendix\n"
-        )
-        main_tex = main_tex.replace(first_input, app_banner + first_input, 1)
-    # Ensure every back-matter chapter (e.g. notation) is included before References
-    ref_marker = "% ── Appendix B: References"
     for slug in back_dirs:
-        inc = f"\\input{{chapters/{slug}}}"
-        if inc not in main_tex and (chapters_dir / f"{slug}.tex").exists() and ref_marker in main_tex:
-            main_tex = main_tex.replace(ref_marker, f"{inc}\n\n{ref_marker}", 1)
-    # Drop phantom labels that are now defined for real in included back-matter chapters
-    def keep_phantom(m: re.Match) -> str:
-        return "" if m.group(1) in newly_defined_labels else m.group(0)
-    main_tex = re.sub(r"^\\phantomsection\\label\{([^}]+)\}\n", keep_phantom, main_tex, flags=re.M)
+        tex_file = chapters_dir / f"{slug}.tex"
+        if not tex_file.exists():
+            continue
+        t = tex_file.read_text(encoding="utf-8")
+        # Convert \chapter*{Title} (+ duplicate \addcontentsline) -> \chapter{Title}
+        t2, k = re.subn(
+            r"\\chapter\*\{([^\n]*)\}\n((?:\\label\{[^\n]*\}\n)?)\s*\\addcontentsline\{toc\}\{chapter\}\{[^\n]*\}\n?",
+            r"\\chapter{\1}\n\2",
+            t,
+            count=1,
+        )
+        if k:
+            t = t2
+            promoted_chapters += 1
+            tex_file.write_text(t, encoding="utf-8")
+        newly_defined_labels |= set(re.findall(r"\\label\{([^}]+)\}", t))
+
+    main_tex = main_path.read_text(encoding="utf-8")
+    if back_dirs:
+        first_input = f"\\input{{chapters/{back_dirs[0]}}}"
+        if "\\appendix\n" not in main_tex and first_input in main_tex:
+            app_banner = (
+                "% ── Appendices (scripts/build-paper-pdf.sh) ───────────────────────────────\n"
+                "\\clearpage\n"
+                "\\phantomsection\n"
+                "\\part*{Appendices}\n"
+                "\\addcontentsline{toc}{part}{Appendices}\n"
+                "\\appendix\n"
+            )
+            main_tex = main_tex.replace(first_input, app_banner + first_input, 1)
+        # Ensure every back-matter chapter (e.g. notation) is included before References
+        ref_marker = "% ── Appendix B: References"
+        for slug in back_dirs:
+            inc = f"\\input{{chapters/{slug}}}"
+            if inc not in main_tex and (chapters_dir / f"{slug}.tex").exists() and ref_marker in main_tex:
+                main_tex = main_tex.replace(ref_marker, f"{inc}\n\n{ref_marker}", 1)
+        # Drop phantom labels that are now defined for real in included back-matter chapters
+        def keep_phantom(m: re.Match) -> str:
+            return "" if m.group(1) in newly_defined_labels else m.group(0)
+        main_tex = re.sub(r"^\\phantomsection\\label\{([^}]+)\}\n", keep_phantom, main_tex, flags=re.M)
 
 # Rename hardcoded "Appendix B. References" -> "References"
 main_tex = main_tex.replace("\\chapter*{Appendix B. References}", "\\chapter*{References}")
@@ -514,7 +567,7 @@ for f, t in files.items():
 print(f"==> {n} code-font block labels rendered as links to the block")
 PY5
 
-python3 -I "$ROOT/scripts/lib/definition-glossary.py" "$ROOT" "$PAPER" "$OUT"
+python3 -I "$ROOT/scripts/lib/definition-glossary.py" "$ROOT" "$TARGET_SLUG" "$OUT"
 
 # A measured value (:val[...]{format=measured}) arrives as
 # "$<v> $\\pm$ <u>$": the ± is set in its own math inside the value's math,
@@ -683,9 +736,10 @@ PY
 # first (the title page prints them, so every commit would differ), so a
 # reused PDF's title page names the commit it was built at, an earlier one
 # whose output is the same. QOU_PDF_REUSE=0 always runs latexmk.
-KEY=$(python3 -I - "$OUT" "$ROOT" "$PAPER" "$ENGINE" "$BUILD_DATE" "$(git -C "$ROOT" rev-parse HEAD)" <<'PYK'
+KEY=$(python3 -I - "$OUT" "$ROOT" "$TARGET_SLUG" "$ENGINE" "$BUILD_DATE" "$(git -C "$ROOT" rev-parse HEAD)" "$COMPOSITE" <<'PYK'
 import hashlib, pathlib, re, subprocess, sys
 out, root, paper, engine, date, sha = sys.argv[1:7]
+composite_id = sys.argv[7] if len(sys.argv) > 7 else ""
 out, h = pathlib.Path(out), hashlib.sha256()
 # The checkout path is masked too, so a key computed in another container
 # (the one that published the last PDF) can match this one.
@@ -699,8 +753,14 @@ for cmd in (["pdflatex", "--version"], ["lualatex", "--version"], ["latexmk", "-
 for f in sorted(p for p in out.rglob("*") if p.is_file() and p.suffix != ".log" and p.relative_to(out).parts[0] not in ("lean-data", "reuse", "figures", "assets")):
     h.update(str(f.relative_to(out)).encode() + b"\0" + mask.sub(b"@", f.read_bytes()) + b"\0")
 # Files the .tex names by path rather than holds: the figure and asset trees,
-# and the paper's own directory. A change not yet committed there forces a build.
-paths = [d for d in ("figures", "assets", f"folio/{paper}") if (pathlib.Path(root) / d).exists()]
+# and the paper's own directory (or all member paper directories for a composite).
+if composite_id:
+    cmanifest = pathlib.Path(root) / "folio" / "compilations" / f"{composite_id}.ts"
+    pdirs = re.findall(r'dir:\s*"([^"]+)"', cmanifest.read_text(encoding="utf-8")) if cmanifest.is_file() else []
+    cand = ["figures", "assets", "folio/compilations", *[f"folio/{d}" for d in pdirs]]
+else:
+    cand = ["figures", "assets", f"folio/{paper}"]
+paths = [d for d in cand if (pathlib.Path(root) / d).exists()]
 git = lambda *a: subprocess.run(["git", "-C", root, *a, "--", *paths], capture_output=True, text=True, check=True).stdout
 if git("status", "--porcelain"):
     print("dirty"); sys.exit()
@@ -721,10 +781,10 @@ REUSE=$OUT/reuse
 # where the export step puts the key, log and build stamp of the PDF it
 # published (en/<slug>/export/reuse/). Only an exact key match is taken.
 if [ "${QOU_PDF_REUSE:-1}" != 0 ] && [ "$KEY" != dirty ] && [ "$(cat "$REUSE/key" 2>/dev/null)" != "$KEY" ]; then
-  pub="$PAGES_BASE/en/$PAPER/export"
+  pub="$PAGES_BASE/en/$TARGET_SLUG/export"
   if [ "$(curl -fsSL --max-time 30 "$pub/reuse/key" 2>/dev/null)" = "$KEY" ]; then
     mkdir -p "$REUSE.new"
-    if curl -fsSL --max-time 600 -o "$REUSE.new/main.pdf" "$pub/$PAPER-public-comment-latest.pdf" \
+    if curl -fsSL --max-time 600 -o "$REUSE.new/main.pdf" "$pub/$TARGET_SLUG-public-comment-latest.pdf" \
        && head -c 5 "$REUSE.new/main.pdf" | grep -q '%PDF-' \
        && curl -fsSL --max-time 120 "$pub/reuse/main.log.gz" | gunzip > "$REUSE.new/main.log" \
        && curl -fsSL --max-time 30 -o "$REUSE.new/built-at" "$pub/reuse/built-at"; then

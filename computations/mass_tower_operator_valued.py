@@ -38,9 +38,8 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import ast
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
-
-import numpy as np
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -286,8 +285,8 @@ def main() -> int:
             metric = "rel"
         max_rel = max(max_rel, rel)
         status = "✓" if rel < 1e-6 else "✗"
-        print(f"  {str(lam):<14} {float(mp.re(lhs)):>18.10f} "
-              f"{float(mp.re(rhs)):>18.10f} {float(rel):>14.2e}  {status}")
+        print(f"  {str(lam):<14} {mp.nstr(mp.re(lhs), 12):>18} "
+              f"{mp.nstr(mp.re(rhs), 12):>18} {mp.nstr(rel, 4):>14}  {status}")
         results[str(lam)] = {
             "lhs_chi_direct_re": fmt(mp.re(lhs)),
             "lhs_chi_direct_im": fmt(mp.im(lhs)),
@@ -306,14 +305,15 @@ def main() -> int:
 
     all_consistent = all(r["consistent"] for r in results.values())
     print()
-    print(f"  Max relative residual across all λ: {float(max_rel):.2e}")
+    max_rel_d = Decimal(mp.nstr(max_rel, 30))
+    print(f"  Max relative residual across all λ: {max_rel_d:.2e}")
     print(f"  All λ consistent (forward identity holds): {all_consistent}")
 
     if all_consistent:
         verdict = (
             f"PROVED forward direction: operator-trace formula reproduces "
             f"χ^λ(β_p · I · β_n) on the canonical deuteron braid for all "
-            f"{len(results)} λ ⊢ 6 partitions to {float(max_rel):.2e} relative "
+            f"{len(results)} λ ⊢ 6 partitions to {max_rel_d:.2e} relative "
             f"residual. The 2-factor case of prop:mass-tower-operator-valued "
             f"is forward-validated."
         )
@@ -321,7 +321,7 @@ def main() -> int:
         verdict = (
             f"INCONSISTENT: forward operator-trace identity fails on "
             f"{sum(1 for r in results.values() if not r['consistent'])} of "
-            f"{len(results)} λ — max rel residual {float(max_rel):.2e}. Check the "
+            f"{len(results)} λ — max rel residual {max_rel_d:.2e}. Check the "
             f"A^λ_{{μν}}(I) extraction or the interface convention."
         )
 

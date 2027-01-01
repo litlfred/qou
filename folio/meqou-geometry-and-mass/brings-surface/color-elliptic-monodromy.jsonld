@@ -23,6 +23,7 @@
     "monodromy",
     "conjectural-framing"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.ColorEllipticMonodromyClass",
   "text": "color-elliptic-monodromy.md",
   "provenance": "authored"
 }

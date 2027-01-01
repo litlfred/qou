@@ -707,6 +707,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Gap: lean.ref CategoricalProton.exists is Nonempty of a two-real structure witnessed by zeros; it carries no H3(q) element. Needs the structure to carry its Hecke word; not added.",
         "notes": "Gap: lean.ref CategoricalProton.exists is Nonempty of a two-real structure witnessed by zeros; it carries no H3(q) element. Needs the structure to carry its Hecke word; not added."
+      },
+      {
+        "field_hash": {
+          "md": "8eb77dcbe91d",
+          "ts": "1bd61ad477ac"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:categorical-proton-exists, companion proof block for prop:categorical-proton-exists); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

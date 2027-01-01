@@ -30,7 +30,7 @@
     "figure-eight",
     "mirror"
   ],
-  "leanRef": "qou:QOU.BraidKnot.MirrorSelfPairing.selfPairing_mirror",
+  "leanRef": "qou:QOU.BraidKnot.MirrorSelfPairing.selfPairing_mirror_complete",
   "text": "mirror-self-pairing.md",
   "provenance": "authored"
 }

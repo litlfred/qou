@@ -492,6 +492,20 @@
         "severity": "major",
         "evidence": "Block-final: 'there is one dual pairing between gauge and matter, and it is forced, not chosen.' The positive claim ('it is forced') stands unaided; 'not chosen' adds only emphasis.",
         "notes": "fix applied (joint with CA/TH/SU/EM): '...unique - there is one dual pairing between gauge and matter, and it is forced, not chosen.' -> '...unique: it forces a single dual pairing between gauge and matter.'"
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'and it is forced, not chosen.' was removed."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -511,6 +525,20 @@
         "severity": "major",
         "evidence": "'Concretely, the correspondence is a dictionary between gauge configurations and matter content, and the burden of this section is that observability forces that dictionary to be unique.' Setup clause then reframe; the second clause carries everything.",
         "notes": "fix applied: 'and the burden of this section is that observability forces that dictionary to be unique' -> 'and observability forces that dictionary to be unique'"
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: rewritten in direct prose aligned with prop:q-gl-fiber-functor and prop:fibre-functor-not-normalisation."
       }
     ],
     "trap-em-dash": [
@@ -530,6 +558,20 @@
         "severity": "minor",
         "evidence": "'unique - there is one dual pairing between gauge and matter' - dash appending a gloss in the block's final sentence.",
         "notes": "fix applied jointly with the negation-contrast fix; the dash became a colon."
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten with 0 em-dashes."
       }
     ],
     "trap-triples": [
@@ -567,6 +609,20 @@
         "severity": "major",
         "evidence": "The block ends with a bolded mini-section ('**Uniqueness from observability.**') whose single sentence is a quotable restatement of what paragraph 3 already established ('The rigidity of tau guarantees that the Langlands equivalence is unique.').",
         "notes": "fix applied: rewritten to state the claim plainly rather than as a slogan. Section retained."
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; the '**Uniqueness from observability.**' slogan closer was removed."
       }
     ],
     "trap-meta-commentary": [
@@ -586,6 +642,20 @@
         "severity": "major",
         "evidence": "'the burden of this section is that ...' narrates the section's own rhetorical purpose instead of stating the claim.",
         "notes": "fix applied - see trap-rhetorical-pivot."
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'the burden of this section is that...' was removed."
       }
     ],
     "trap-thesis-restatement": [
@@ -605,6 +675,20 @@
         "severity": "major",
         "evidence": "Same final sentence: paragraph 3 already says 'The rigidity of tau guarantees that the Langlands equivalence is unique'; the block-final paragraph restates it.",
         "notes": "fix applied jointly. NOTE the deeper defect, reported as ANOMALY 3: 'Because tau uniquely determines L_q, the automorphic-spectral duality follows from observability' asserts the ANTECEDENT of conj:q-gl-fiber-functor - the very conjecture this remark is declared to interpret - as an established premise."
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant closing restatement paragraph was removed."
       }
     ],
     "trap-performed-warmth": [
@@ -642,6 +726,20 @@
         "severity": "minor",
         "evidence": "'Observability is **exactly** what makes the q-Langlands equivalence unique' - unqualified maximum strength on a conjectural claim.",
         "notes": "fix applied: 'is exactly what makes' -> 'is what makes'"
+      },
+      {
+        "field_hash": {
+          "md": "d6e39403eb81",
+          "ts": "a2e493116c16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'Observability is exactly what makes...' was removed; .md:9 states explicitly that the fibre functor alone does not determine L_q."
       }
     ],
     "trap-nonspeakable": [

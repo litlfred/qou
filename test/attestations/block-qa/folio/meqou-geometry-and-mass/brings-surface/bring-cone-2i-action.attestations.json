@@ -73,6 +73,86 @@
         "reviewed_tree": "db75b426a54df44449c48abc5cd8ea268ac0d0f2",
         "evidence": "Compared the text with the Lean statement and proof",
         "notes": "Text and Lean state the same facts; proof steps match"
+      },
+      {
+        "field_hash": {
+          "md": "8353c0c57387",
+          "ts": "b50f51984b98",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Text and Lean state the same facts; proof steps match"
+      },
+      {
+        "field_hash": {
+          "md": "f3c179399b86",
+          "ts": "a2aaf14a80dd",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Verified proof-narrative-lean-equiv after Annex C move-not-copy link/scope update."
+      },
+      {
+        "field_hash": {
+          "md": "9d22c4140109",
+          "ts": "dce72ff54dcd",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
+        "notes": "Re-review by the editor of PR #22488, not an independent review. Item 2 now names the real 4-dimensional space std where it said the cone; that is the space on which the Lean computes the determinants (permMat4). The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "77115fb02781",
+          "ts": "b197354b6741",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "26f2008bef58fb39657ac2f6f5a11485bf511b82",
+        "notes": "Re-review by the editor of PR #22488 after merging main, not an independent review. Item 2 names the real 4-dimensional space std where it said the cone, the space on which the Lean computes the determinants (permMat4); main changed the link to the unit tangent result. The displayed claims, the hypotheses and the Lean theorem are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "cde40f2ace62",
+          "ts": "cc365bcbbeb3",
+          "lean": "c3519a5177d2",
+          "lean_statement": "0efa3ec2698c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "a696b3f360fbaf3b437d8e3a7b29d6d24460cdca",
+        "notes": "Re-review by the editor of PR #22488 after merging main again, not an independent review. Item 2 names the real 4-dimensional space std where it said the cone, the space on which the Lean computes the determinants (permMat4); main changed the link to the Levi grading sign. The displayed claims, the hypotheses and the Lean theorem are unchanged."
       }
     ]
   }

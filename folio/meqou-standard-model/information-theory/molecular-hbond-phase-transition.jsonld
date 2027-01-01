@@ -19,6 +19,8 @@
     "papers/meqou-standard-model/blocks/prop-symmetric-block-domain-weight",
     "papers/meqou-standard-model/blocks/def-covalent-bond-shared-trefoil",
     "papers/meqou-standard-model/blocks/prop-tetrahedral-hbond-directions",
+    "papers/meqou-standard-model/blocks/prop-kutzelnigg-hybridization-and-zero-fit-lvap",
+    "papers/meqou-standard-model/blocks/thm-core-valence-koszul-hybridization-and-bond-angles",
     "papers/meqou-geometry-and-mass/blocks/def-boltzmann-constant",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-temperature",
     "papers/meqou-standard-model/blocks/def-van-der-waals-hopf-channel"

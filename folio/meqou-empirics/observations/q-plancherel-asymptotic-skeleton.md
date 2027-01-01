@@ -1,4 +1,4 @@
-Let $\mathbb{M}_{n,q}$ be [the $q$-Plancherel measure](#prop:q-plancherel-identities) on the partitions of $n$,
+Let $\mathbb{M}_{n,q}$ be [the $q$-Plancherel measure](#meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities) on the partitions of $n$,
 
 $$
   \mathbb{M}_{n,q}(\lambda)
@@ -24,10 +24,10 @@ $$
 such that the pushforwards $\mu_n^{(q)} := (\iota_n)_*\,\mathbb{M}_{n,q}$ satisfy:
 
 1. *(Existence at $q = 1$.)* The sequence $\{\mu_n^{(1)}\}$ converges weakly to a measure $\mu_\infty^{(1)}$, as in the classical theory \cite{vershik-kerov1977-plancherel, vershik-kerov1977, biane1998}.
-2. *(Asymptotics at generic $q$.)* For $q < 1$ the row lengths obey a law of large numbers, $\lambda_i/n \to (1-q)q^{i-1}$ in probability, and their fluctuations are asymptotically Gaussian at scale $\sqrt{n}$. This clause is established: the first part is [the law of large numbers for the rows](#thm:q-plancherel-row-law), with mean square error at most $4qn/(1-q^2)$ summed over all rows, and the second is \cite[Theorem 2]{feray-meliot2012}. For $q > 1$ the same holds for the columns, with $q^{-1}$ in place of $q$.
+2. *(Asymptotics at generic $q$.)* For $q < 1$ the row lengths obey a law of large numbers, $\lambda_i/n \to (1-q)q^{i-1}$ in probability, and their fluctuations are asymptotically Gaussian at scale $\sqrt{n}$. This clause is established: the first part is [the law of large numbers for the rows](#meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration), with mean square error at most $4qn/(1-q^2)$ summed over all rows, and the second is \cite[Theorem 2]{feray-meliot2012}. For $q > 1$ the same holds for the columns, with $q^{-1}$ in place of $q$.
 3. *(Limit identification.)* For $q \neq 1$, $\{\mu_n^{(q)}\}$ converges weakly to a measure $\mu_\infty^{(q)}$, and $\mu_\infty^{(q)}$ is identified with a measure on $\pi_{\mathrm{GNS}}(H_\infty(q))$.
 
-**At the aether.** The fake-degree weight at the aether parameter $q_0 > 1$ is $\mathbb{M}_{n,Q}$ with $Q = q_0^2 > 1$ ([the identities](#prop:q-plancherel-identities), item 2). So the columns of $\lambda$, not the rows, have lengths of order $n$ there.
+**At the aether.** The fake-degree weight at the aether parameter $q_0 > 1$ is $\mathbb{M}_{n,Q}$ with $Q = q_0^2 > 1$ ([the identities](#meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities), item 2). So the columns of $\lambda$, not the rows, have lengths of order $n$ there.
 
 **Deformed precedents for clause 3, and what each would need (literature)**
 
@@ -39,6 +39,6 @@ Two published routes reach a limit-shape and fluctuation theorem for a deformed 
 
 **What is still open**
 
-**The transfer to $w_\lambda^{(n)}(q) = \dim_q^2/[n]_q!$ is unestablished.** It matters only for the comparison arm of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of [the Molien-weight proposition](#meqou-standard-model:prop:molien-weight-probability), which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
+**The transfer to $w_\lambda^{(n)}(q) = \dim_q^2/[n]_q!$ is unestablished.** It matters only for the comparison branch of the curvature-rank functionals $\Phi_k$: their weight is the Molien weight $f^\lambda q^{-\kappa_\lambda}\dim_q(\lambda)/[n]_q!$ of [the Molien-weight proposition](#meqou-standard-model:prop:molien-weight-probability), which is $\mathbb{M}_{n,q^2}$ itself, with the self-normalised $\dim_q^2/\sum_\mu \dim_q^2$ kept as a labelled comparison. The choice matters: the same computation ranks three different distinguished knots at $k = 3$ under three of the candidate families.
 
 **Clause 3 remains conjectural**, isolating two open problems: $q$-deformed Kerov–Vershik convergence, and the operator-algebra realisation of the limit.

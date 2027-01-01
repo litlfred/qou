@@ -507,6 +507,21 @@
         "severity": "minor",
         "evidence": "Closing sentence 'This algebraic choice of the sign block, combined with the scalar weight w_lambda from the Markov trace, fully determines the baryon integrand lambda_baryon.' restates the proposition's own conclusion after the QED box, with 'fully determines' added.",
         "notes": "proposed: 'The Markov-trace weight then fixes the remaining scalar (prop:categorical-mass-markov).' Not fixed inline because the sentence carries a live cross-reference and a symbol that may be wrong - see the notes on trap-triples."
+      },
+      {
+        "field_hash": {
+          "md": "d20da95d303f",
+          "ts": "4d5137dde036"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): rewritten into a clean three-part algebraic proof ending at the QED symbol with the post-QED restatement sentence removed."
       }
     ],
     "trap-performed-warmth": [

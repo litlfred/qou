@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-annexes/blocks/def-bring-wall-lattice",
     "papers/meqou-geometry-and-mass/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
-    "papers/meqou-geometry-and-mass/blocks/thm-lattice-weight-cut"
+    "papers/meqou-geometry-and-mass/blocks/thm-lattice-weight-cut",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "tags": [
     "appendix",

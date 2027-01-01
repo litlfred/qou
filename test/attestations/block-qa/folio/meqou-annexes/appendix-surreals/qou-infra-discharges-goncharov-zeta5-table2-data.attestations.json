@@ -203,6 +203,35 @@
         "severity": "minor",
         "evidence": "column header 'Discharged' presents Goncharov's conjecture at $\\mathbb{Q}(\\zeta_5)$ depth 3 and a motivic conjecture as accomplished; the parent block is a `conj:` and the table is what it WOULD discharge",
         "notes": "proposed: 'Would discharge' / 'Would not discharge', matching the conjectural kind of the parent block"
+      },
+      {
+        "field_hash": {
+          "md": "b6e94628bdea",
+          "ts": "42910b90f280"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch6",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ec393173f2815e9255785c954ae410d618c89cd",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 6): folio/meqou-annexes/appendix-surreals/qou-infra-discharges-goncharov-zeta5-table2-data.md:1 still uses column header 'Discharged | Not discharged' on a table attached to conjectural parent conj:qou-infra-discharges-goncharov-zeta5."
+      },
+      {
+        "field_hash": {
+          "md": "c32ab722bd4a",
+          "ts": "42910b90f280"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r12",
+          "version": "v1"
+        },
+        "reviewed_tree": "c6c66b55198c049ac5b4cb722de89857213896d5",
+        "notes": "R12: Replaced overstated 'Discharged | Not discharged' column headers with 'In scope of conjecture | Outside scope of conjecture' to match the conjectural parent block conj:qou-infra-discharges-goncharov-zeta5."
       }
     ],
     "trap-nonspeakable": [

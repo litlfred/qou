@@ -10,6 +10,8 @@ export default remark({
     "meqou-foundations:thm:pre-transcription-functor-boundary-spine",
     "meqou-foundations:def:quantum-universe",
     "meqou-foundations:def:quantum-observable-universe",
+    "meqou-foundations:prop:ground-ring-q-step-identities",
+    "meqou-foundations:rem:ground-ring-char-p-normalisations",
     "prose:formalisation-coverage",
   ],
   cites: [

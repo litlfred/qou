@@ -398,6 +398,35 @@
         "severity": "major",
         "evidence": "Full-context read of rem:categorical-quantity-map (lead sentence + 4-row table + closing line). Checked the table against the notation register: fraktur m for mass, fraktur D for the decay width, and the rho (density) / varrho (vortex) split in the density row all follow section 7aa correctly. Four observables against four rows is self-consistent. Checked 'rigidly' for the de-hedging-intensifier class: 22 occurrences corpus-wide, 2 in this chapter - normal authorial vocabulary, not a flood.",
         "notes": "Block-final generalisation 'Each functional isolates an orthogonal dimension of the underlying Hecke algebra element.' - nothing in the table establishes orthogonality, and the sentence adds no information the four rows do not already carry. NOT applied: 'orthogonal' is a substantive claim, so deleting it removes an assertion rather than a construction. Proposed: delete, or replace with what the table actually shows (each observable reads a different functional of the same element)."
+      },
+      {
+        "field_hash": {
+          "md": "c40f0744f2b8",
+          "ts": "87c7c9ad70c1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: categorical-quantity-map.md:10 still closes on 'Each functional isolates an orthogonal dimension of the underlying Hecke algebra element.', an unsupported aphoristic generalisation (the four rows include a squared matrix element and a partial trace, with no inner product or orthogonality established)."
+      },
+      {
+        "field_hash": {
+          "md": "43e1bf5c39a1",
+          "ts": "87c7c9ad70c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated categorical-quantity-map.md:10: replaced unsupported 'orthogonal dimension' closing aphorism with a factual summary of the four table functionals."
       }
     ],
     "trap-meta-commentary": [

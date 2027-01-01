@@ -6,4 +6,4 @@ Let $R$ be a commutative ring in which $n!$ is invertible, let $V$ be a represen
 
 Then there is an isomorphism $V\cong S^\mu$ of representations that takes $v$ to the polytabloid $e_t$.
 
-Over a field, (1) says $v\ne0$, and (3) says $\dim V\le\dim S^\mu$. Some condition on $n!$ is needed. Over $\mathbb{Z}$ the module $S^{(2,1)}=\{x\in\mathbb{Z}^3:\sum x_i=0\}$ and its dual $\mathbb{Z}^3/\mathbb{Z}(1,1,1)$ both satisfy (1), (2) and (3) for $\mu=(2,1)$. They are not isomorphic: modulo $3$ the first contains the invariant vector $(1,1,1)$, and the second has no non-zero invariant vector.
+When every $R$-linear injection splits and modules are ranked over a simple base ring $R$, (1) reduces to $v\ne0$ and (3) to $\operatorname{rank}_R V\le\operatorname{rank}_R S^\mu$. Some condition on $n!$ is needed. Over $\mathbb{Z}$ the module $S^{(2,1)}=\{x\in\mathbb{Z}^3:\sum x_i=0\}$ and its dual $\mathbb{Z}^3/\mathbb{Z}(1,1,1)$ both satisfy (1), (2) and (3) for $\mu=(2,1)$. They are not isomorphic: modulo $3$ the first contains the invariant vector $(1,1,1)$, and the second has no non-zero invariant vector.

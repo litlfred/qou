@@ -342,7 +342,11 @@ def build(linked_only: bool = False, files: dict[str, str] | None = None, ts: di
 
     blocks: dict[str, list[dict]] = collections.defaultdict(list)
     if ts is None:
-        ts = {f: (ROOT / f).read_text(encoding="utf-8") for f in tracked("folio/quantum-observable-universe/**/*.ts") if (ROOT / f).is_file()}
+        ts = {
+            f: (ROOT / f).read_text(encoding="utf-8")
+            for f in tracked("folio/quantum-observable-universe/**/*.ts", "folio/meqou-*/**/*.ts")
+            if (ROOT / f).is_file()
+        }
     for f, t in ts.items():
         lab = RE_LABEL.search(t)
         for r in RE_LEANREF.findall(t):

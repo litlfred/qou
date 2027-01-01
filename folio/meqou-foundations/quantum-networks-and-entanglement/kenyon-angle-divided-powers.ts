@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:kenyon-angle-divided-powers",
   lean: { ref: "qou:QOU.QuantumNetworks.KenyonAngle.kenyon_angle_divided_powers_full" },
   title: "The Kenyon angle of a braid letter in divided powers",
-  uses: ["def:electrical-network", "meqou-annexes:prop:q-step-identities", "meqou-annexes:rem:base-ring-normalisation-constraint"],
+  uses: ["def:electrical-network", "prop:ground-ring-q-step-identities", "rem:ground-ring-char-p-normalisations"],
   proofs: ["prf:kenyon-angle-divided-powers"],
   tags: ["kenyon", "isoradial", "divided-powers", "electrical-network", "ground-ring"],
   authorNotes: [

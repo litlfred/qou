@@ -247,6 +247,22 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:rc-drain-nz-review3-2026-12-08 at 2026-12-08T00:42:03.023Z (md 7ef2635a9455) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "470e8ae192e9",
+          "ts": "c6de3a90f833",
+          "lean": "27da7f7b7c9b",
+          "lean_statement": "c2725250c942"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (c2725250c942) is unchanged since prior pass (agent:notation-carry-over-2026-12-29, md=6c7c5303c396), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-rater-strategy-clarity": [

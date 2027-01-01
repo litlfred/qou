@@ -29,6 +29,7 @@
     "presentation",
     "conjecture"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.VertexAlgebraPresentationClass",
   "text": "vertex-algebra-presentation.md",
   "provenance": "authored"
 }

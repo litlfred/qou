@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-q-pochhammer-partial-product",
     "papers/meqou-foundations/blocks/def-categorical-dirac-operator",
-    "papers/meqou-standard-model/blocks/thm-dilogarithm-archimedean-limit",
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-limit",
     "papers/meqou-standard-model/blocks/def-archimedean-realization-functor",
     "papers/meqou-standard-model/blocks/rem-kashaev-as-archimedean-realization",
     "papers/meqou-foundations/blocks/def-categorical-instanton",

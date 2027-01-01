@@ -33,4 +33,4 @@ Let $R$ be a commutative ring and let $V$ be an $R$-module.
      M_{\mathrm{magic}}(K) = M_{\mathrm{HO}}(K - 1) + 2(K + 1), \qquad M_{\mathrm{magic}}(K) + K(K + 1) = M_{\mathrm{HO}}(K), \qquad 3\,M_{\mathrm{magic}}(K) = (K + 1)(K^2 + 2K + 6),
      $$
 
-     reproducing $[2, 8, 20, 28, 50, 82, 126]$ on $K = 0, \dots, 6$ with heavy belt carriers $(T_{2,9}, T_{3,4})$ at $82$ and $(T_{2,9}, T_{3,5})$ at $126$ \cite{mayer1949,haxel-jensen-suess1949}.
+     reproducing $[2, 8, 20, 28, 50, 82, 126]$ \cite{mayer1949,haxel-jensen-suess1949} on $K = 0, \dots, 6$, with heavy belt carriers $(T_{2,9}, T_{3,4})$ at $82$ and $(T_{2,9}, T_{3,5})$ at $126$.

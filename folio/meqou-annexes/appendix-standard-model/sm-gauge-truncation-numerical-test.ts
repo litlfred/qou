@@ -5,7 +5,7 @@ export default remark({
   title: "Numerical conditions for the Standard-Model truncation",
   interprets: "conj:sm-gauge-truncation",
   lean: { ref: "qou:QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords.sm_truncation_carrier_nonvacuous_refutable_and_satisfiable" },
-  uses: ["conj:sm-gauge-truncation", "prop:hypercharge-fermat-cubic", "meqou-foundations:thm:su2-emergence"],
+  uses: ["conj:sm-gauge-truncation", "meqou-foundations:prop:levi-grading-fermat-cubic", "meqou-foundations:thm:su2-emergence"],
   cites: ["geng-marshak1989", "tong2017"],
   tags: ["standard-model", "gauge-groups", "anomalies", "scope"],
   authorNotes: [

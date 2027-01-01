@@ -17,7 +17,8 @@
     "papers/meqou-annexes/blocks/rem-glossary-derived-category"
   ],
   "cites": [
-    "references/orlov1997"
+    "references/orlov1997",
+    "references/bondal-vandenbergh2003"
   ],
   "tags": [
     "glossary",

@@ -1,4 +1,4 @@
-**Conditional on [Quarks as Borromean-linked unknots in the exceptional divisor](../mass-theory/borromean-quark.md).**
+**Conditional on [Quarks as Borromean-linked unknots over the exceptional divisor](../mass-theory/borromean-quark.md).**
 *Let $h = q - q^{-1}$ and let $p = L_+ - \tfrac h2\sigma_0$ and $n = L_+ - h\sigma_0 - \tfrac h2\sigma_1 + \tfrac{h^2}{2}\gamma$ be the single-wrap :refterm[proton]{#categorical-proton} $[u,u,d]$ and :refterm[neutron]{#categorical-neutron} $[u,d,d]$ in $H_3(q)$. Let $\chi_{(3)}, \chi_{(2,1)}, \chi_{(1,1,1)}$ be the characters of $H_3(q)$ and $y_\lambda$ the Markov weights at $z = q^3/(q^2+1)$. Then*
 
 $$

@@ -653,6 +653,35 @@
         "severity": "minor",
         "evidence": "Two unqualified strength claims in a five-sentence body. 'The weight factor c_lambda HEAVILY breaks the transpose-partition symmetry' quantifies with an adverb where the block reports a test, and gives no magnitude. 'ONLY symmetric weights CAN preserve the structural isospin equality' is a universal exclusion over the whole weight class, asserted with no invariant cited.",
         "notes": "Proposed (structural \u2014 the second is an epistemic scope problem, not just a word): (i) replace 'heavily breaks' with the measured deviation, or 'breaks'; (ii) AGENTS.md's refutation-scoping rule applies to the second sentence \u2014 as written it is a scope-(b) STRUCTURAL EXCLUSION ('no non-symmetric weight can ever preserve it'), which is permitted only when a proved invariant forbids the class, and none is named here. What the block actually establishes is scope-(a): the Option E c_lambda, alone and as-is, does not preserve the 3H/3He equality. Restate as 'The Option E weight c_lambda does not preserve the structural isospin equality on the mirror isobars 3H and 3He', and either cite the invariant that excludes every non-symmetric weight or drop the universal."
+      },
+      {
+        "field_hash": {
+          "md": "d98501605fab",
+          "ts": "2858ea19cb15"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: option-e-isospin-test.md:3 still asserts the unproved universal exclusion 'Only symmetric weights can preserve the structural isospin equality.'"
+      },
+      {
+        "field_hash": {
+          "md": "d1c6c80132a8",
+          "ts": "2858ea19cb15"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated option-e-isospin-test.md:3: replaced unproved universal exclusion 'Only symmetric weights can preserve the structural isospin equality' with the specific transpose-symmetry requirement."
       }
     ],
     "trap-nonspeakable": [

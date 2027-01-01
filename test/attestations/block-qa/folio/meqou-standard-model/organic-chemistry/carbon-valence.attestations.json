@@ -467,6 +467,35 @@
         "severity": "minor",
         "evidence": "Five maximum-strength claims in 19 lines: 'makes carbon unique among the light elements', 'Maximal bonding capacity', 'More than any other period-2 element', 'maximum Phi_1 flexibility', 'maximally covalent'. Concentration is the tell; the individual claims are defensible (carbon is the only period-2 element with four bonds).",
         "notes": "STRUCTURAL by volume. Proposed: keep 'four open linking sites, more than any other period-2 element' as the one quantitative claim and drop the three restatements of it."
+      },
+      {
+        "field_hash": {
+          "md": "eaedcaaa3f17",
+          "ts": "8cd536b6f26a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: carbon-valence.md:15,19 still clusters 'Maximal bonding capacity: 4 open linking sites, more than any other period-2 element' with 'It is maximally covalent, sitting between the metallic and the inert extremes.'"
+      },
+      {
+        "field_hash": {
+          "md": "2040f7d36881",
+          "ts": "8cd536b6f26a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced superlative puffery ('Maximal bonding capacity', 'maximally covalent', 'extremes') with factual octet-valence phrasing for period 2."
       }
     ],
     "trap-nonspeakable": [

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-29T19:33:05.608376+00:00",
-  "commitSha": "19b914df21563f826730a1dfb5d3eee5d4e922f7",
+  "computedAt": "2026-12-30T00:07:25.415983+00:00",
+  "commitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
   "assertions": [
     {
       "name": "criteria_named_in_preregistration",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 7,
   "computation": "beta-em-radiative-bound-probe",
   "scriptFile": "beta_em_radiative_bound_probe.py",
-  "scriptHash": "9ac9ad616394",
-  "scriptCommitSha": "285ba1ab19e819a36de6a18ea220a0f47ab947b6",
+  "scriptHash": "21f15966fd56",
+  "scriptCommitSha": "db786d6dd3118d9f369eb332667ee90d9c2e3427",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -157,5 +159,7 @@
       "3": true,
       "4": true
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

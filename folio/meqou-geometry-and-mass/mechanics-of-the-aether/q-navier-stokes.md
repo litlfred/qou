@@ -11,8 +11,7 @@ $$
   = 
   -\rho^{-1}d_qp
   -  d_qQ_q
-  +  \tfrac{1}{2}(1 - q^{-1})\Delta_qv
-  +  \rho^{-1}\delta_q\boldsymbol{\sigma}_q,
+  +  \nu_q\Delta_qv,
 $$
 
 $$
@@ -27,8 +26,7 @@ where:
 - $\nabla_q$ is the [q-connection](#meqou-foundations:def:categorical-q-connection),
 - $\mu \colon A \otimes A \to A$ is the multiplication on $A$,
 - $Q_q = -\tfrac{1}{2}(1-q^{-1})^2 \Delta_q(\rho^{1/2}) \cdot \rho^{-1/2} \in A$ is the [Madelung quantum potential](#rem:madelung-fluid) (not the thermodynamic :refterm[quantum pressure]{#quantum-pressure}),
-- $\boldsymbol{\sigma}_q = (1-q^{-1})\rho \bigl(d_q v + (d_q v)^\dagger - \tfrac{2}{3}(\delta_q v)\mathrm{id}_A\bigr) \in \Omega^2(A)$ supplies the viscous stress,
-- and the dagger $(-)^\dagger$ signals the [Frobenius pairing](#meqou-foundations:def:frobenius-pairing).
+- and $\nu_q\Delta_qv$ is the viscous term, with $\nu_q$ given below.
 
 The kinematic viscosity $\nu_q = \frac{1}{2}(1 - q^{-1}) = \hbar_q/2$ is measured in units with $c_q = 1$. It is not an independent constant. ([Why $\nu_q = \hbar_q/2$](#rem:q-navier-stokes-viscosity).)
 

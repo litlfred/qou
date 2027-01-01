@@ -11,7 +11,7 @@ export default remark({
     "meqou-standard-model:thm:nilsson-deformed-shell-and-oddodd-pairing",
     "meqou-standard-model:thm:composite-beta-shape-and-benchmark-upgrade",
     "meqou-standard-model:prop:cottingham-np-split",
-    "meqou-standard-model:conj:decay-energy-scale",
+    "meqou-standard-model:def:decay-energy-scale",
   ],
   cites: [
     "ame2020",
@@ -28,6 +28,8 @@ export default remark({
     "davies-nix1976",
     "froman1957",
     "thomas1927-tf",
+    "scott1952",
+    "schwinger1981",
     "ame2020tables",
   ],
   computation: {

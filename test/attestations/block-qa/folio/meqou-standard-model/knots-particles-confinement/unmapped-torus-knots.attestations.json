@@ -548,6 +548,21 @@
         "severity": "minor",
         "evidence": "The 'Production reading' paragraph carries four spaced dashes in nine sentences, two of them doing sentence work rather than parenthesis: '... assignment W = T_{2,4} - the charged weak boson is a genus-zero torus link, not T_{3,5}.' and 'The identification fixes a channel, not a mass - T_{3,5} has zero hyperbolic volume, so ...'. Density is the tell; the paragraph is also the longest in the block at ~180 words with no full stop between clauses that want one.",
         "notes": "proposed: split at the two load-bearing dashes into full sentences ('... assignment W = T_{2,4}. The charged weak boson is a genus-zero torus link rather than T_{3,5}.'). Structural - the paragraph needs re-punctuating throughout, and it is math-adjacent."
+      },
+      {
+        "field_hash": {
+          "md": "8c8c643d81b0",
+          "ts": "cc18b7e3897f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of unmapped-torus-knots.md: all four spaced dashes in the Production reading paragraph replaced by colons and commas (0 prose em-dashes remain).",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-triples": [

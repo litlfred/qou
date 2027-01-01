@@ -17,7 +17,10 @@
     "papers/meqou-standard-model/blocks/prf-three-calibration-inputs-sketch"
   ],
   "cites": [
-    "references/codata2022"
+    "references/codata2022",
+    "references/pdg2024",
+    "references/cao-meyerhoff2001",
+    "references/kegel2024"
   ],
   "tags": [
     "calibration",

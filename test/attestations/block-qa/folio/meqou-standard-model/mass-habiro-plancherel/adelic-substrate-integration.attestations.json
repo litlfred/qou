@@ -106,6 +106,20 @@
         "severity": "major",
         "evidence": "Block ended on 'This is the global stitch: discrete quantum data at every prime, glued by adelic restriction, projected to physical numbers by the archimedean realization functor.' - colon-introduced label ('the global stitch', a phrase used nowhere else in the corpus) plus a three-beat participial cadence, i.e. a quotable closer rather than a claim.",
         "notes": "fix applied: 'This is the global stitch: discrete quantum data at every prime, glued by adelic restriction, projected to physical numbers by the [archimedean realization functor](#def:archimedean-realization-functor).' -> 'Discrete quantum data at every prime is glued by adelic restriction and projected to physical numbers by the [archimedean realization functor](#def:archimedean-realization-functor).' Content and the cross-reference are preserved; the label and the three-beat cadence are gone."
+      },
+      {
+        "field_hash": {
+          "md": "7b9f351d1110",
+          "ts": "c62c0e1323ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: colon-introduced 'This is the global stitch:' label and three-beat participial closer replaced by plain declarative sentence at lines 37-39."
       }
     ],
     "trap-meta-commentary": [

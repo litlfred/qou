@@ -483,6 +483,36 @@
         "severity": "minor",
         "evidence": "'The geometric input reduces entirely to the CR structure.'",
         "notes": "FLAGGED, not fixed. 'entirely' is unqualified, and the block's own implication chain also consumes the *-involution and the volume constraint. See anomaly 6: the chain's step 'volume constraint => G_q = SU_q(2)' skips the dagger that takes SL to SU."
+      },
+      {
+        "field_hash": {
+          "md": "bc57c9b79c75",
+          "ts": "2544c31149cb"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "folio/meqou-foundations/quantum-observable-universes/simplicity-from-category.md:1 still closes with 'The geometric input reduces entirely to the CR structure.'",
+        "notes": "Cold re-review (qou-vstf Batch 10): intensifier 'entirely' overstating sufficiency of CR structure remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "b96bc0948305",
+          "ts": "2544c31149cb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed intensifier 'entirely' overstating sufficiency of the CR structure."
       }
     ],
     "trap-nonspeakable": [

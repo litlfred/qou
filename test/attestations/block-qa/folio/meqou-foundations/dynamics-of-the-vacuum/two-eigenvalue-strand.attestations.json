@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
         "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Read item by item against the Lean: item 1 candidate_isAntisymmetriser and antisymmetriser_comp, items 2 and 3 exists_unique_coform. Same hypotheses (two eigenvalues, units <1>..<k>, no antisymmetric map one level up)."
+      },
+      {
+        "field_hash": {
+          "md": "28ec2a043ae0",
+          "ts": "22d09e137843",
+          "lean": "205be87832e3",
+          "lean_statement": "3b49ec42faaf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w10-pr22203-attest-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2a6783ad94c43829f71572db09cf4f72c6b86d6",
+        "evidence": "Verified narrative statement against MathlibExt/StrandAntisymmetriser.lean (lines 263–384) after adding cross-references to def:hecke-strand and def:strand-degree in line 1 of two-eigenvalue-strand.md and adding def:hecke-strand to uses in two-eigenvalue-strand.ts. Zero mathematical drift: hypotheses (TwoEigenvalues a b Y, units qnum a b i for 1 <= i <= k, ExteriorPower (-b) Y k with E.obj ≅ 𝟙_ C, and vanishing antisymmetric morphisms at level k + 1) and all three conclusions match candidate_isAntisymmetriser, antisymmetriser_comp, volumePair, VolumePair.slide_value, and exists_unique_coform identically."
       }
     ]
   }

@@ -105,6 +105,20 @@
         },
         "reviewed_tree": "f5fb5a77c7ce41c4ac562a92f6379a6471d57bf2",
         "evidence": "Items 4 to 6 against the Lean of the block: the Temperley-Lieb quotient of H_3 and the exact condition on the photon. Independent reading 2026-12-23 by the thread 'Fix the unit behind the linear spectral measure' passed; its fixes are applied and the changed passages were read again against the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "cc40cf3d4402",
+          "ts": "de2239894e5a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (ee2efbd7fa8e) is unchanged since prior pass (agent:session, md=8408545f4d5c), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-substantive": [

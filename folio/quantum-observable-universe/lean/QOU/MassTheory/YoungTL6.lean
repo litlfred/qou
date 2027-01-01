@@ -1138,19 +1138,19 @@ theorem tl42Iso_adj_mul (q : R) : tl42IsoAdj q * tl42Iso q = dT q • (1 : Modul
   fin_cases a <;> fin_cases b <;>
     simp [ent_mul, ent_smul, ent_one, ent_kop, Fin.sum_univ_succ] <;> ring
 
-/-! ### Over an ordered field `K`, `qi = q⁻¹`, `q > 1` -/
+/-! ### Over an ordered commutative ring `K`, with `q` and `dY q` units, `q > 1` -/
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Hoefsmit's seminormal `σ_k` on `(4,2)`, Young's normalisation. -/
+/-- Hoefsmit's seminormal `σ_k` on `(4,2)`, Young's normalisation (using `Ring.inverse`). -/
 noncomputable def young42 (k : Fin 5) (q : K) : Module.End K (Fin 9 → K) :=
-  (dY q)⁻¹ • ![youngP_1 q, youngP_2 q, youngP_3 q, youngP_4 q, youngP_5 q] k
+  Ring.inverse (dY q) • ![youngP_1 q, youngP_2 q, youngP_3 q, youngP_4 q, youngP_5 q] k
 
-theorem young42_0 (q : K) : young42 0 q = (dY q)⁻¹ • youngP_1 q := rfl
-theorem young42_1 (q : K) : young42 1 q = (dY q)⁻¹ • youngP_2 q := rfl
-theorem young42_2 (q : K) : young42 2 q = (dY q)⁻¹ • youngP_3 q := rfl
-theorem young42_3 (q : K) : young42 3 q = (dY q)⁻¹ • youngP_4 q := rfl
-theorem young42_4 (q : K) : young42 4 q = (dY q)⁻¹ • youngP_5 q := rfl
+theorem young42_0 (q : K) : young42 0 q = Ring.inverse (dY q) • youngP_1 q := rfl
+theorem young42_1 (q : K) : young42 1 q = Ring.inverse (dY q) • youngP_2 q := rfl
+theorem young42_2 (q : K) : young42 2 q = Ring.inverse (dY q) • youngP_3 q := rfl
+theorem young42_3 (q : K) : young42 3 q = Ring.inverse (dY q) • youngP_4 q := rfl
+theorem young42_4 (q : K) : young42 4 q = Ring.inverse (dY q) • youngP_5 q := rfl
 
 theorem dY_ne_zero (q : K) (hq : 1 < q) : dY q ≠ 0 := by
   have h0 : q ≠ 0 := by positivity
@@ -1161,7 +1161,6 @@ theorem dY_ne_zero (q : K) (hq : 1 < q) : dY q ≠ 0 := by
   simp [dY, h0, h1, h2, h3, h4]
 
 theorem dT_ne_zero (q : K) (hq : 1 < q) : dT q ≠ 0 := by
-  have h0 : q ≠ 0 := by positivity
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 4 + 1 ≠ 0 := by positivity
   have h3 : q ^ 2 - q + 1 ≠ 0 := by nlinarith [sq_nonneg (q - 1)]
@@ -1169,48 +1168,43 @@ theorem dT_ne_zero (q : K) (hq : 1 < q) : dT q ≠ 0 := by
   simp [dT, h1, h2, h3, h4]
 
 /-- **Intertwining**: `tl42Iso · σ_1^{TL} = σ_1^{(4,2)} · tl42Iso`. -/
-theorem intertwine_1 (q : K) (hq : 1 < q) :
-    tl42Iso q * (q • 1 - kop (tlE1S6D2 q q⁻¹)) = young42 0 q * tl42Iso q := by
-  have hq0 : q ≠ 0 := by positivity
-  have h := intertwineP_1 q q⁻¹ (mul_inv_cancel₀ hq0)
+theorem intertwine_1 (q : K) (hq : IsUnit q) (hdY : IsUnit (dY q)) :
+    tl42Iso q * (q • 1 - kop (tlE1S6D2 q (Ring.inverse q))) = young42 0 q * tl42Iso q := by
+  have h := intertwineP_1 q (Ring.inverse q) (Ring.mul_inverse_cancel _ hq)
   rw [mul_smul_comm] at h
   rw [young42_0, smul_mul_assoc, ← h, smul_smul,
-    inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
+    Ring.inverse_mul_cancel _ hdY, one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_2^{TL} = σ_2^{(4,2)} · tl42Iso`. -/
-theorem intertwine_2 (q : K) (hq : 1 < q) :
-    tl42Iso q * (q • 1 - kop (tlE2S6D2 q q⁻¹)) = young42 1 q * tl42Iso q := by
-  have hq0 : q ≠ 0 := by positivity
-  have h := intertwineP_2 q q⁻¹ (mul_inv_cancel₀ hq0)
+theorem intertwine_2 (q : K) (hq : IsUnit q) (hdY : IsUnit (dY q)) :
+    tl42Iso q * (q • 1 - kop (tlE2S6D2 q (Ring.inverse q))) = young42 1 q * tl42Iso q := by
+  have h := intertwineP_2 q (Ring.inverse q) (Ring.mul_inverse_cancel _ hq)
   rw [mul_smul_comm] at h
   rw [young42_1, smul_mul_assoc, ← h, smul_smul,
-    inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
+    Ring.inverse_mul_cancel _ hdY, one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_3^{TL} = σ_3^{(4,2)} · tl42Iso`. -/
-theorem intertwine_3 (q : K) (hq : 1 < q) :
-    tl42Iso q * (q • 1 - kop (tlE3S6D2 q q⁻¹)) = young42 2 q * tl42Iso q := by
-  have hq0 : q ≠ 0 := by positivity
-  have h := intertwineP_3 q q⁻¹ (mul_inv_cancel₀ hq0)
+theorem intertwine_3 (q : K) (hq : IsUnit q) (hdY : IsUnit (dY q)) :
+    tl42Iso q * (q • 1 - kop (tlE3S6D2 q (Ring.inverse q))) = young42 2 q * tl42Iso q := by
+  have h := intertwineP_3 q (Ring.inverse q) (Ring.mul_inverse_cancel _ hq)
   rw [mul_smul_comm] at h
   rw [young42_2, smul_mul_assoc, ← h, smul_smul,
-    inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
+    Ring.inverse_mul_cancel _ hdY, one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_4^{TL} = σ_4^{(4,2)} · tl42Iso`. -/
-theorem intertwine_4 (q : K) (hq : 1 < q) :
-    tl42Iso q * (q • 1 - kop (tlE4S6D2 q q⁻¹)) = young42 3 q * tl42Iso q := by
-  have hq0 : q ≠ 0 := by positivity
-  have h := intertwineP_4 q q⁻¹ (mul_inv_cancel₀ hq0)
+theorem intertwine_4 (q : K) (hq : IsUnit q) (hdY : IsUnit (dY q)) :
+    tl42Iso q * (q • 1 - kop (tlE4S6D2 q (Ring.inverse q))) = young42 3 q * tl42Iso q := by
+  have h := intertwineP_4 q (Ring.inverse q) (Ring.mul_inverse_cancel _ hq)
   rw [mul_smul_comm] at h
   rw [young42_3, smul_mul_assoc, ← h, smul_smul,
-    inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
+    Ring.inverse_mul_cancel _ hdY, one_smul]
 
 /-- **Intertwining**: `tl42Iso · σ_5^{TL} = σ_5^{(4,2)} · tl42Iso`. -/
-theorem intertwine_5 (q : K) (hq : 1 < q) :
-    tl42Iso q * (q • 1 - kop (tlE5S6D2 q q⁻¹)) = young42 4 q * tl42Iso q := by
-  have hq0 : q ≠ 0 := by positivity
-  have h := intertwineP_5 q q⁻¹ (mul_inv_cancel₀ hq0)
+theorem intertwine_5 (q : K) (hq : IsUnit q) (hdY : IsUnit (dY q)) :
+    tl42Iso q * (q • 1 - kop (tlE5S6D2 q (Ring.inverse q))) = young42 4 q * tl42Iso q := by
+  have h := intertwineP_5 q (Ring.inverse q) (Ring.mul_inverse_cancel _ hq)
   rw [mul_smul_comm] at h
   rw [young42_4, smul_mul_assoc, ← h, smul_smul,
-    inv_mul_cancel₀ (dY_ne_zero q hq), one_smul]
+    Ring.inverse_mul_cancel _ hdY, one_smul]
 
 end QOU.Mass.YoungTL6

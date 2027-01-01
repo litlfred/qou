@@ -55,6 +55,23 @@
         "reviewed_at": "2026-11-21T08:16:54.044Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a label replaced by its title and a parenthetical about the Lean structure removed. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: binding-alpha-shift-extension.lean:102 class field `factors : ∀ A, B A = m_e * ρ_0 * (αShiftAt A : R)` is the closure formula md:9-10 itself (self-assuming); the proved \"uniqueness\" (l.134-144) is two instances of that field agreeing. ρ_0 \"pinned by the deuteron\" (md:3) is a fit; md:22-28 says the route is retired and knots were \"chosen from a census so the knot's volume reproduces B_AME/m_e\" — empirical/fitted content inside a proposition."
+      },
+      {
+        "field_hash": {
+          "md": "c55cc3e409c3",
+          "ts": "7a237b71d7ef",
+          "lean": "b0f2edc4e546",
+          "lean_statement": "5668671ba402"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:binding-alpha-shift-extension, reclassified 2026-12-07 from proposition); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

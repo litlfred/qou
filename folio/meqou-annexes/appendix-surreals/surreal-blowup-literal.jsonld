@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Every step of the surreal blow-up is a literal surreal object",
   "uses": [
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus"
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus",
   "tags": [
     "surreal-numbers",
     "renormalisation",

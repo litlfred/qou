@@ -41,6 +41,22 @@
           "id": "agent:independent-review-af49e6f5",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "048abfb22f5e",
+          "ts": "5b968c8e2f30",
+          "lean": "0d91528263cb",
+          "lean_statement": "513e775997b7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review PASS: prop:hecke-standard-basis (.md reduced-word existence + items 1-3 + proof .md) matches QOU.BraidsAndKnots.HeckeStandardBasis.hecke_standard_basis (hecke-standard-basis.lean:1699-1720) 1-to-1 over [CommRing R] [Nontrivial R] for generic quadratic parameters a, b."
       }
     ],
     "proof-substantive": [

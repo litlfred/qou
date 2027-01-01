@@ -17,7 +17,9 @@
     "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
     "papers/meqou-foundations/blocks/prop-fundamental-strand-degree",
     "papers/meqou-foundations/blocks/def-fundamental-object",
-    "papers/meqou-standard-model/blocks/def-standard-model"
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-annexes/blocks/rem-sm-term-completeness-by-formula",
+    "papers/meqou-standard-model/blocks/rem-sm-fc-other-forces"
   ],
   "tags": [
     "completeness",

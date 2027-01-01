@@ -18,6 +18,7 @@ export default remark({
     "meqou-standard-model:def:beta-decay-skein",
     "meqou-geometry-and-mass:prop:torus-knot-generators",
     "meqou-annexes:prop:even-strand-generation",
+    "meqou-standard-model:def:standard-model",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-26", body: "Owner card tap 16:38:23Z 2026-12-26 (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMEdaMMjwaCHacJ7tDPxDaH8), verbatim \"Yes, limit it to braid moves\" on \"Fix the lepton-number remark so that it agrees with your Majorana ruling?\": the last section covers skein, Hecke and Markov moves only, and names the Majorana mass term as a term outside them. Old wording: **Structural origin of lepton-number conservation.**\nIn the Standard Model, lepton number conservation is an accidental symmetry. Here, it is a structural invariant. The Skein relation is the unique operation that changes crossing type. It always produces exactly one lepton pair. The Iwahori–Hecke algebra contains no mechanism to produce an odd number of leptons. The smoothing is a topological operation on a single crossing. Each smoothing is binary.\n\nLepton number violation requires a process that changes crossing type without passing through the Skein relation. Such a process must exist outside the Iwahori–Hecke algebra. In the $\\chi = -6$ universe, no such process exists." },

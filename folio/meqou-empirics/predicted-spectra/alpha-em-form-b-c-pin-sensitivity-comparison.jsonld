@@ -12,7 +12,7 @@
   ],
   "label": "rem:alpha-em-form-b-c-pin-sensitivity-comparison",
   "kind": "remark",
-  "title": "Parabolic coset versus irreducible Specht modules, substrate-pin monotonicity, and multi-arm $\\alpha_{\\mathrm{EM}}^{-1}$ comparison",
+  "title": "Parabolic coset versus irreducible Specht modules, substrate-pin monotonicity, and multi-variant $\\alpha_{\\mathrm{EM}}^{-1}$ comparison",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-alpha-em-specht-exclusion-and-two-loop-monotone",
     "papers/meqou-empirics/blocks/prop-em-coupling-fixed-point"

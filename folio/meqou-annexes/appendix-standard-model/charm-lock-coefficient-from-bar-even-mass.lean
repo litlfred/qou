@@ -31,4 +31,29 @@ theorem prop_charm_lock_coefficient_from_bar_even_mass {R : Type*} [CommRing R]
     gC = gjVertexBar q qinv ∧ N = three q qinv ^ 2 :=
   ⟨conj_coupling_eq_bar (inst := inst) hg hreg, c10_eq_three_sq (inst := inst) hg hreg⟩
 
+/-- Full three-item bundled package for `prop:charm-lock-coefficient-from-bar-even-mass`,
+re-exporting `QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_bar_even_vertex_package`
+with each item's exact hypotheses. -/
+theorem charm_lock_bar_even_vertex_package {R : Type*} [CommRing R]
+    (q qinv : R) (bar : R →+* R)
+    (hq_inv : q * qinv = 1) (hbar_q : bar q = qinv) (hbar_inv : ∀ x, bar (bar x) = x) :
+    (bar (gjVertex q qinv) = gjVertexBar q qinv ∧
+      gjVertex q qinv * gjVertexBar q qinv = three q qinv ^ 2 ∧
+      bar (gjVertex q qinv * gjVertexBar q qinv) = gjVertex q qinv * gjVertexBar q qinv ∧
+      bar (three q qinv ^ 2) = three q qinv ^ 2 ∧
+      gjVertex q qinv ^ 2 - gjVertexBar q qinv ^ 2 = (q ^ 8 - qinv ^ 8) * three q qinv ^ 2) ∧
+    (∀ (g gC N : R) [BarEvenVertexConjugateMass R q qinv bar g gC N],
+      g = gjVertex q qinv → (q ^ 8 - qinv ^ 8) * three q qinv ^ 2 ≠ 0 →
+        gC = gjVertexBar q qinv ∧ N = three q qinv ^ 2) ∧
+    (∀ (g gC N : R) [BarEvenVertexConjugateMass R q qinv bar g gC N],
+      g = gjVertex q qinv → (q ^ 8 - qinv ^ 8) * three q qinv ^ 2 ≠ 0 →
+      ∀ (yb yb' ytau ytau' ys ys' ymu ymu' yc yt : R),
+        ((yb * yb' = ytau * ytau' → ymu * ymu' = g * gC * (ys * ys') →
+          ((yb * yb' * yc = three q qinv ^ 2 * (ys * ys') * yt) ↔
+            (ytau * ytau' * yc = ymu * ymu' * yt))) ∧
+         (yb = ytau → yb' = ytau' → ymu = g * ys → ymu' = gC * ys' →
+          yb * yb' = ytau * ytau' ∧ ymu * ymu' = g * gC * (ys * ys')))) :=
+  QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_bar_even_vertex_package
+    q qinv bar hq_inv hbar_q hbar_inv
+
 end QOU.StandardModel.CharmLockCoefficientFromBarEvenMassBlock

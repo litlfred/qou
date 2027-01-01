@@ -39,6 +39,28 @@
         },
         "reviewed_tree": "d7c37b5e2ef8a5b359c15213a725e649a7f0bcb4",
         "evidence": "Carried over, not a fresh review. The pass of agent:session at None (md 35d7f2c2e08b) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "1e942c2cab1b",
+          "ts": "c8d4ae1b4659",
+          "lean": "22b7ae66fca2",
+          "lean_statement": "b7b6bf1a6656"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against MathlibExt.ForceOfAStrand.ladder: items 1-4 (unique raising map, braided exchange by c, degree-i vanishing, multiplicative action r^i) are preserved identically; only backward links and Milnor prose polish were applied.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "9b3d19094495"
+        }
       }
     ]
   }

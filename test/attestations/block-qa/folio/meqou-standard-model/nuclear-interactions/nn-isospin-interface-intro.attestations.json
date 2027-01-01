@@ -43,6 +43,20 @@
         "severity": "major",
         "evidence": "'Any account of nuclear binding in this framework has to reproduce that pattern before it reproduces a number.'",
         "notes": "Setup-then-reframe closing the opening paragraph: the factual channel data is the setup and this sentence carries the whole rhetorical load, in the aphoristic 'X before Y' shape. PROPOSED: 'The framework must reproduce that pattern, not only the binding value.' -- but the sentence sits on a section-scope claim, so flagged rather than fixed."
+      },
+      {
+        "field_hash": {
+          "md": "700b2173a925",
+          "ts": "d069bffd8d9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; 'Any account of nuclear binding ... has to reproduce that pattern before it reproduces a number.' was removed."
       }
     ],
     "trap-em-dash": [
@@ -195,6 +209,20 @@
         "severity": "minor",
         "evidence": "'The answer to the last question is negative and sharp --- the band lies strictly between $\\mu_-$ and $\\mu_+$, so no admissible interface element realises either --- which is why the two mechanisms must be described as computing on disjoint sets rather than as two views of one computation.'",
         "notes": "62-word single sentence with a mid-sentence em-dash pair and a trailing 'which is why' clause; it stalls aloud and the referent of 'the last question' is four clauses back. PROPOSED: split at the first dash into two sentences. Math-adjacent (the strict-betweenness claim), so flagged not fixed."
+      },
+      {
+        "field_hash": {
+          "md": "700b2173a925",
+          "ts": "d069bffd8d9e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; the 62-word nested-em-dash sentence was removed and replaced by clear four-paragraph section prose."
       }
     ]
   }

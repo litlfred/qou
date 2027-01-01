@@ -2,7 +2,7 @@ The idea is that hypercharge can see the difference between an up and a down qua
 
 *Item 1.* This is a finite check. At $(1,1)$ the hypercharge is $\tfrac16$ and $\tfrac{B}{2} = \tfrac16$, so they cancel and $f = T_3$. At $(2,0)$ and $(2,2)$ there is no weak isospin, the hypercharges are $-\tfrac23$ and $\tfrac13$, and $-\tfrac{B}{2} = \tfrac16$, which gives $-\tfrac12$ and $\tfrac12$.
 
-*Item 2.* Let $g \colon A \to A'$. The double braiding is natural, so going around $L$ before or after $g$ gives the same result, $a\,(L \otimes g) = b\,(L \otimes g)$. Since $a - b$ is a unit, $L \otimes g = 0$. Tensoring with $L'$ and using $L' \otimes L \cong \mathbf{1}$ gives $g = 0$.
+*Item 2.* Let $g \colon A \to A'$. The double braiding is natural, so going around $L$ before or after $g$ gives the same result, $a\,(L \otimes g) = b\,(L \otimes g)$. Since $a - b$ is a unit, $L \otimes g = 0$. Tensoring with $L'$ and using $L' \otimes L \cong \emptystrand$ (the monoidal unit $\mathbf{1}$) gives $g = 0$.
 
 *Item 3.* The numbers of protons are $2, 1, 1, 0$ on $pp, pn, np, nn$. So the allowed entries number $1 + 4 + 1 = 6$.
 

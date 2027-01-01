@@ -42,6 +42,12 @@ export default remark({
   ],
   authorNotes: [
     {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Wave-14 F22 native two-loop M_W and F27 cosmic epoch-invariance closure (#22055): replaced external ACFW 2004 fit with first-principles native two-loop M_W = 80.36028 GeV (+0.018 sigma ex-CDF, -0.67 sigma PDG, +1.58 MeV remainder) and proved T_CMB,0 cancels identically from T_eq and T_eq/T_rec (observer Reeb-clock epoch coordinate) while SU(7)_dark R_DM eliminates independent Omega_c h^2 (1 + z_eq = 3394.7, -0.28 sigma Planck; H_0, Lambda_cc, A_s, and eta_B prefactor kept open). Backed by QOU.StandardModel.F22TwoLoopElectroweakAndF27CosmicEpochClosureBridge and 128/120-dps dual-engine witness f22-twoloop-ew-and-f27-cosmic-epoch-closure.witness.json (max_rel_diff 2.49e-116, 0 fits, 0 fake retirements).",
+      see: "docs/audits/2026-12-30-vol34-wave14-bhseeds-superrad-ftable.md",
+    },
+    {
       kind: "status",
       date: "2026-12-09",
       body:

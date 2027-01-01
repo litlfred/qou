@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-12-23T04:02:32.086787+00:00",
+  "computedAt": "2027-01-01T02:59:44.644867+00:00",
   "computation": "su4-connected-1111-magnitude",
   "scriptFile": "su4_connected_1111_magnitude_probe.py",
   "description": "PROBE 2 magnitude leg: the single connected 4-body [1^4] SU(4)-supermultiplet interface operator, realized as the irreducible connected (Ursell/Mayer) A-body cluster b_A^c of the canonical zero-fit interface graph (g_ij=1\u2212f_ij; f_pp=z, f_nn=z\u2212h, f_pn=z\u2212h(\u00bd\u2212\u03b4/4)), gated by SU(4) dim C(4,A). Tests whether it supplies the measured 2.097\u00d7 super-pairwise excess at \u2074He and vanishes at \u2076Li (C(4,6)=0). Audit-only, no fit, single operator.",
@@ -68,9 +68,9 @@
     "locality_witness": "probes/su4-supermultiplet-locality.witness.json",
     "scoping": "docs/scope/2026-07-05-gap-a4-interface-operator-attack-scoping.md \u00a73"
   },
-  "scriptHash": "5db4c98bc75d",
-  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
-  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "scriptHash": "0dd6c7a47f80",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

@@ -23,4 +23,15 @@ export default remark({
     "literature-comparison",
     "interpretation",
   ],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body:
+        "Wave-9 integration of PR #21983 (QOU.Nuclear.GiantQuadrupoleResonanceEffectiveMassAndPygmyDipoleBridge; " +
+        "witness gqr-effective-mass-and-pygmy-dipole.witness.json): completes the giant-resonance " +
+        "triad, cutting bare-nucleon ISGQR error 6.85x to 1.92% median (40Ca -0.03 sigma), exact " +
+        "4 pi m_1(E2) = 25 m_1(E0) (0 residual), and Tamii 2011 208Pb PDR (-0.60 sigma).",
+    },
+  ],
 });

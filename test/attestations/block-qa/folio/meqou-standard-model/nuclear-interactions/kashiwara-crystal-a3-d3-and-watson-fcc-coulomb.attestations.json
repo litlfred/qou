@@ -59,6 +59,40 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb.lean kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete extends the 3-item package with explicit Q-dual characterization D3DualLatticeQ = BccHalfLatticeQ and isometric weight-lattice bijection A3WeightLatticeQ <-> D3DualLatticeQ (0 R, 0 sorry), matching updated proof narrative.",
         "notes": "Formalized P(A_3) ~= D_3* = BCC over Q, added dual pairing sentences to -proof.md, and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "2494b3e45c90",
+          "ts": "367aa157fd59",
+          "lean": "05e665a97540",
+          "lean_statement": "fe8a53640f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:wave5-lk0b-rlct-s4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9a050edca17d4098db34751cb2c70494baa1e7",
+        "evidence": "Cold 4-key review (qou-rlct): QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete (promoted to Stage-T2 QOU/Nuclear/KashiwaraCrystalA3D3Complete.lean) proves all 3 items of prop:kashiwara-crystal-a3-d3-and-watson-fcc-coulomb: (1) finite sl_4 tensor-box Kashiwara crystal laws, strict wt-graduation, and connected highest-weight uniqueness on [4]^n, (2) exact Z-isometry Q(A_3) ~= D_3 (12 roots, norm 2, index 2 in Z^3) and Q-dual weight-lattice bijection P(A_3) ~= D_3* = BCC half-integer lattice, and (3) tetrahedral Gram determinant 4 and cleared rational Watson/Glasser-Zucker triple-integral factorization identity. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound]).",
+        "notes": "Cold Wave-5 review after library promotion / bundling under Lean v4.35.0."
+      },
+      {
+        "field_hash": {
+          "md": "45805d5a86e0",
+          "ts": "367aa157fd59",
+          "lean": "05e665a97540",
+          "lean_statement": "fe8a53640f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w10-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.kashiwara_crystal_a3_d3_and_watson_fcc_coulomb_complete over [CommRing R]: Q(A_3) ~= D_3 root-lattice isometry onto N_12, Kashiwara sl_3/sl_4 crystal singlet uniqueness at 3 quarks / A=4, and Watson-Cserti 12-neighbour identity.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 10, issue #22444)."
       }
     ]
   }

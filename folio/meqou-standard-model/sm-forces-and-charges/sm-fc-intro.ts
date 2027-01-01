@@ -4,5 +4,6 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-fc-intro",
   title: "Reading guide",
-  cites: [],
+  cites: ["klute2020-mit-8701", "tong-sm-lectures"],
+  uses: ["def:standard-model", "meqou-foundations:def:strand-degree", "meqou-foundations:def:strand-force", "meqou-foundations:def:strand-sector", "prop:sm-anomalies", "prop:sm-charge", "prop:sm-constituents-complete", "prop:sm-handedness", "prop:sm-three-generations-complete", "rem:sm-axioms-account", "rem:sm-fc-other-forces", "rem:standard-model-notes"],
 });

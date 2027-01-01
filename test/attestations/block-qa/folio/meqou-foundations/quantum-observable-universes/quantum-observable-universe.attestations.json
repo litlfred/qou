@@ -913,6 +913,23 @@
         "severity": "major",
         "evidence": "block-final 'A quantum universe is thus braided; a quantum observable universe is braided and rigid.' - parallel-clause quotable closer.",
         "notes": "FLAGGED, not fixed (definition block, and the sentence carries a delta claim). It is also wrong as a summary: it names 2 of the 5 conditions just listed and silently drops non-degenerate integration, observability and measurability. proposed: delete, or state the delta in full."
+      },
+      {
+        "field_hash": {
+          "md": "ff5be998f6c5",
+          "ts": "5c6275f4687f",
+          "lean": "ee5a24aa60ba",
+          "lean_statement": "81675be46383"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of quantum-observable-universe.md: rewritten around the fundamental strand (N0-N2, W2, W3) and aether observability axioms (W0, W1), closing on reduced-adjoint and Hopf-Haar terminology; 'A quantum universe is thus braided; a quantum observable universe is braided and rigid.' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-meta-commentary": [

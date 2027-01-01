@@ -5,7 +5,7 @@ The figure-eight knot $4_1$ (the Higgs mass mechanism) is amphichiral: it is iso
      J_N(4_1; q) = J_N(4_1; q^{-1}) \qquad (\forall N).
    $$
    This is an identity of Laurent polynomials, so it holds over any commutative ring with a bar-involution.
-2. Its Chern--Simons invariant is $0$ modulo $\pi^2$, [as its ideal triangulation shows](#meqou-annexes:prop:figure-eight-chern-simons-zero). So its complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ is real:
+2. Its Chern--Simons invariant is $0$ modulo $\pi^2$, [as its ideal triangulation shows](#meqou-geometry-and-mass:prop:figure-eight-cs-vanishing). So its complex volume $\mathbb{V}(4_1) = \mathrm{Vol}(4_1) + i\,\mathrm{CS}(4_1)$ is real:
    $$
      \mathrm{CS}(4_1) = 0,
      \qquad

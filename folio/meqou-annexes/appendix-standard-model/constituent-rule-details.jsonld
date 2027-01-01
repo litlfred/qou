@@ -24,7 +24,16 @@
     "papers/meqou-standard-model/blocks/prop-photon-vertex-cube-commutator",
     "papers/meqou-standard-model/blocks/def-mass-tower-colour-fidelity",
     "papers/meqou-standard-model/blocks/thm-borromean-pure-braid-uniqueness-and-neutron-orientation",
-    "papers/meqou-standard-model/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order"
+    "papers/meqou-standard-model/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+    "papers/meqou-foundations/blocks/sec-introduction-named-choices",
+    "papers/meqou-standard-model/blocks/def-categorical-meson",
+    "papers/meqou-standard-model/blocks/def-confined-particle",
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-standard-model/blocks/def-flavoured-quantum-observable-universe",
+    "papers/meqou-standard-model/blocks/def-hadron-braids",
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger",
+    "papers/meqou-standard-model/blocks/def-photon"
   ],
   "tags": [
     "appendix",

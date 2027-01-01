@@ -621,6 +621,35 @@
         "severity": "minor",
         "evidence": "'The classical point is not an impoverished theory but an unresolved one' restates the block's opening two sentences ('The specialisation q = 1 deletes no part of the mass tower ... The symmetric point loses resolution in two graded ways') in aphoristic form, after the stratification table has already made the same point quantitatively. Recorded minor rather than the category default because the underlying distinction (loses resolution vs loses content) is genuine and is the block's real thesis - what is redundant is saying it a third time.",
         "notes": "PROPOSED (not applied - the sentence carries the block's thesis and the author may want the summary): delete it and let the table be the conclusion, or move it to the block's opening where the same claim is currently split across two sentences."
+      },
+      {
+        "field_hash": {
+          "md": "4b5c61edf07a",
+          "ts": "3a031e1820ca"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/symmetric-point-resolution-loss.md:23 still repeats 'The classical point is not an impoverished theory but an unresolved one.' after the stratification table."
+      },
+      {
+        "field_hash": {
+          "md": "4c4006d3fece",
+          "ts": "3a031e1820ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed redundant closing restatement 'The classical point is not an impoverished theory but an unresolved one.'"
       }
     ],
     "trap-performed-warmth": [

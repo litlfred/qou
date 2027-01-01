@@ -10,7 +10,7 @@ X\otimes Y \arrow[r,"T_X\otimes T_Y"] \arrow[rr,bend right=25,"T_{X\otimes Y}"']
 
 **The frame axiom** is the naturality square in the [definition](#def:quantum-universe), together with its universality.
 
-**Exchange and time.** The cap on the left is a pairing $f(ab)$ of two elements of the aether, for example $\int ab$. Exchanging the two strands costs one turn $T$, which [follows from the axioms](#prop:strands-determine-aether). The cap on the right pairs a strand with its antiparticle. That a turn slides from one leg to the other is part of [axiom W0](#def:quantum-observable-universe).
+**Exchange and time.** The cap on the left is a pairing $f(ab)$ of two elements of the :refterm[aether]{#meqou-annexes:aether}, for example $\int ab$. Exchanging the two strands costs one turn $T$, a direct consequence of universality of the frame. The cap on the right pairs a strand with its antiparticle; that a turn slides from one leg to the other is part of axiom W0 of bare observability in the following chapter.
 
 ```tex
 \begin{tikzpicture}[scale=0.9, line width=1.2pt, line cap=round]
@@ -77,7 +77,7 @@ X'\otimes Y' \arrow[r,"c_{X'{,}Y'}"'] & Y'\otimes X'
 \end{tikzcd}
 ```
 
-**The Frobenius law.** Where the pairing $\int ab$ is perfect on $A$, it turns the product $m$ into a second coproduct $\Delta_m$ ([Frobenius relation](#prop:frobenius-relation)), and $\Delta_m\circ m=(m\otimes 1)\circ(1\otimes\Delta_m)$. This is not the coproduct $\Delta$ of the Hopf object.
+**The Frobenius law.** Where the pairing $\int ab$ is perfect on $A$, it turns the product $m$ into a second coproduct $\Delta_m$ satisfying the Frobenius relation $\Delta_m\circ m=(m\otimes 1)\circ(1\otimes\Delta_m)$. This is not the coproduct $\Delta$ of the :refterm[Hopf object]{#meqou-annexes:hopf-algebra}.
 
 ```tex
 \begin{tikzcd}

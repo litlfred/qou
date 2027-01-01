@@ -17,7 +17,12 @@
     "papers/meqou-foundations/blocks/rem-chern-character-dimension-factorisation",
     "papers/meqou-foundations/blocks/def-chern-character",
     "papers/meqou-foundations/blocks/def-grothendieck-group-of-a-qou",
-    "papers/meqou-foundations/blocks/ex-quantum-universe-su2"
+    "papers/meqou-foundations/blocks/ex-quantum-universe-su2",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-foundations/blocks/def-categorical-trace",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-maximal-torus",
+    "papers/meqou-foundations/blocks/def-quantum-su2"
   ],
   "foreshadows": [
     "papers/meqou-geometry-and-mass/blocks/rem-euler-characteristic-of-the-regular-representation"

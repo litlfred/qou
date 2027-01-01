@@ -37,6 +37,14 @@ Honest scoping:
 
 from __future__ import annotations
 
+import pathlib as _qou_pl
+import sys as _qou_sys
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+
 import json
 from fractions import Fraction
 import os
@@ -239,9 +247,12 @@ def main():
                "datum — is not Newton-polygon data, whatever the frame.")
 
     # R2 cross-knot: does |max boundary slope| land in the DT spectrum for 5_2?
+    # Category 3 (qou-ad4t): 5_2 refutes R2 (max slope 10 not in {3,4}); assert
+    # the derived refutation positively while recording `R2_survives_crossknot`
+    # and `expected_negative_outcomes` in `data`.
     r2_survives = FIVE2_max_abs_slope in FIVE2_DT
-    check("R2-crossknot-5_2: |max boundary slope| in DT spectrum?",
-          r2_survives,
+    check("R2-crossknot-5_2-refuted: 5_2 |max boundary slope| = 10 outside DT {3,4}",
+          not r2_survives,
           five2_max_slope=str(FIVE2_max_abs_slope), five2_dt=sorted(FIVE2_DT),
           note="5_2 max boundary slope 10 is NOT a DT integer {3,4} — the "
                "'DT integer = boundary slope' reading (R2) is REFUTED on 5_2 "
@@ -331,6 +342,9 @@ def main():
             "A52_frame": A52_frame,
             "R1_survives_crossknot": bool(FIVE2_num_connections in FIVE2_DT),
             "R2_survives_crossknot": bool(r2_survives),
+            "expected_negative_outcomes": {
+                "R2-crossknot-5_2: |max boundary slope| in DT spectrum?": bool(r2_survives),
+            },
             "verdict": verdict,
         },
         "assertions": assertions,

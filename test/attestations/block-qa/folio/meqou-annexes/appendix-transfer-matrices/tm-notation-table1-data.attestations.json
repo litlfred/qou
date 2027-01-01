@@ -195,6 +195,35 @@
         "severity": "major",
         "evidence": "The q row glosses it as 'the single free parameter of the theory'. AGENTS.md's canonical derivation chain has three calibration inputs (m_e / D_beta / D_pi); q0 is pinned by CAL-2 and is not the theory's only free input.",
         "notes": "PROPOSED (structural - not applied): '(the substrate modulus; pinned by CAL-2 in the three-calibration discipline)'."
+      },
+      {
+        "field_hash": {
+          "md": "a34cbd73549a",
+          "ts": "b9fa64cd1122"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-annexes/appendix-transfer-matrices/tm-notation-table1-data.md:3 still glosses q as 'the single free parameter of the theory', contradicting the three-calibration discipline (CAL-1/2/3)."
+      },
+      {
+        "field_hash": {
+          "md": "c2ec2272ec40",
+          "ts": "b9fa64cd1122"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced 'the single free parameter of the theory' gloss on q with 'Real deformation parameter q > 1 of the Iwahori-Hecke algebra', consistent with CAL-1/2/3."
       }
     ],
     "trap-nonspeakable": [

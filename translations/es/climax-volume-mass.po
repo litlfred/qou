@@ -1,47 +1,52 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.601Z\n"
 "Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
-msgctxt "title"
-msgid "q-Hyperbolic Geometry"
-msgstr "Geometría q-hiperbólica"
-
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
-msgctxt "title"
-msgid "Categorical Mobius energy and self-avoidance"
-msgstr "Energía de Möbius categórica y autoevitación"
-
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
-msgctxt "title"
-msgid "Crossing energy, skein asymmetry, and the Coulomb–strong ratio"
-msgstr "Energía de cruce, asimetría de madeja y el cociente Coulomb–fuerte"
-
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
-msgctxt "title"
-msgid "Lagrange Resolvents and $q$-Deformed Kinematics"
-msgstr "Resolventes de Lagrange y cinemática $q$-deformada"
-
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
-msgctxt "title"
-msgid "Knot-operator energy"
-msgstr "Energía de los operadores de nudo"
-
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:86
 msgctxt "title"
 msgid "Braiding Relations and the Spectral Filter"
 msgstr "Relaciones de trenzado y el filtro espectral"
 
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:21
+msgctxt "title"
+msgid "Categorical Mobius energy and self-avoidance"
+msgstr "Energía de Möbius categórica y autoevitación"
+
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:43
+msgctxt "title"
+msgid "Crossing energy and the bar-odd skein weight"
+msgstr ""
+
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:66
+msgctxt "title"
+msgid "Knot-operator energy"
+msgstr "Energía de los operadores de nudo"
+
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:52
+msgctxt "title"
+msgid "Lagrange Resolvents and $q$-Deformed Kinematics"
+msgstr "Resolventes de Lagrange y cinemática $q$-deformada"
+
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:116
+msgctxt "title"
+msgid "Notes et remarques: crossing weights and the three energy terms"
+msgstr "Notes et remarques: pesos de cruce y los tres términos de energía"
+
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:4
+msgctxt "title"
+msgid "q-Hyperbolic Geometry"
+msgstr "Geometría q-hiperbólica"
+
+#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts:108
 msgctxt "title"
 msgid "Задачи: trefoil crossing energy and building-block $q$-momenta"
 msgstr "Задачи: energía de cruce del trébol y $q$-momentos de los bloques constitutivos"
 
-#: folio/meqou-geometry-and-mass/climax-volume-mass/climax-volume-mass.ts
-msgctxt "title"
-msgid "Notes et remarques: crossing weights and the three energy terms"
-msgstr "Notes et remarques: pesos de cruce y los tres términos de energía"
+#~ msgctxt "title"
+#~ msgid "Crossing energy, skein asymmetry, and the Coulomb–strong ratio"
+#~ msgstr "Energía de cruce, asimetría de madeja y el cociente Coulomb–fuerte"

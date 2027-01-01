@@ -2,7 +2,7 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:sm-operator-ledger-tables",
-  title: "Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36",
+  title: "Operator catalogue: multi-indices, the three structural laws, and the named terms of Rows 28--36",
   defines: [
     "gqou-index-ym",
     "gqou-index-psi",
@@ -26,14 +26,14 @@ export default prose({
     "meqou-foundations:tbl:intro-sm-26-parameters",
     "prop:qou-flat-d4-operator-exhaustion",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
-    "meqou-standard-model:prop:transfer-matrix-identities",
+    "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",
     "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
-    "prop:hypercharge-fermat-cubic",
+    "meqou-foundations:prop:levi-grading-fermat-cubic",
     "meqou-standard-model:prop:jucys-murphy-four-row-wigner-cusp",
     "meqou-foundations:prose:intro-sm-completeness-synopsis",
   ],

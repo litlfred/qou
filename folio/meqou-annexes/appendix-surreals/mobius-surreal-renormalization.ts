@@ -6,7 +6,7 @@ export default remark({
   interprets: "meqou-geometry-and-mass:prop:mobius-energy",
   uses: [
     "meqou-geometry-and-mass:prop:mobius-energy",
-    "def:surreal-blowup-calculus",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
     "rem:conway-normal-form",
   ],
   cites: ["ohara1991", "freedman1994"],

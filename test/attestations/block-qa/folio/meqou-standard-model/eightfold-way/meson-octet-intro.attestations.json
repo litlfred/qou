@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/meson-octet-intro",
+    "path": "folio/meqou-standard-model/eightfold-way/meson-octet-intro"
+  },
+  "criteria": {
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "31a47e5739f5",
+          "ts": "d9c9491c6504"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check of section introduction against prop:meson-octet-decomposition over [CommRing R] (ideal correspondence of stable submodules when [N]_q in R^x, reducing to irreducibility when (0) is maximal in R) and downstream octet/GMO propositions.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      }
+    ]
+  }
+}

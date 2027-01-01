@@ -13,9 +13,8 @@ export default prose({
   defines: [
     "row-m-mu",
     "row-m-p",
-    "row-m-mu-type-b",
-    "row-m-e",
     "row-m-tau-over-m-e",
+    "row-m-e",
     "row-m-k",
     "row-mk-over-mpi",
     "row-m-pi",
@@ -49,6 +48,7 @@ export default prose({
     "row-alpha-form-c",
     "row-rydberg-form-b",
     "row-rydberg-form-c",
+    "row-lvap-h2o-zerofit",
     "row-q-beta-borromean-quadrupole",
     "row-q-beta-tritium-15-strand",
     "row-coulomb-3h-3he-watson-fcc",

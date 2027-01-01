@@ -586,6 +586,20 @@
         "severity": "major",
         "evidence": "Block closed on 'The physics is the trajectory $t \\mapsto \\mathcal{S}_t$.' - a quotable one-liner that repeats the first paragraph's closer ('The content of the theory is the trajectory that configuration traces ...').",
         "notes": "fix applied: final sentence ' The physics is the trajectory $t \\mapsto \\mathcal{S}_t$.' deleted; the identical claim survives in paragraph 1."
+      },
+      {
+        "field_hash": {
+          "md": "d10fb1855e20",
+          "ts": "1842b9fd4cf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the closing aphorism 'The physics is the trajectory t |-> S_t.' was removed; .md:10 ends cleanly on the semigroup functor into End(Bun(P(V)))."
       }
     ],
     "trap-meta-commentary": [

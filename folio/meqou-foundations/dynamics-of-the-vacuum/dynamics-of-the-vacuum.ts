@@ -97,6 +97,7 @@ export default chapter({
         "exterior-states",
         "raising-maps",
         "raising-maps-proof",
+        "hecke-strand",
         "two-eigenvalue-strand",
         "two-eigenvalue-strand-proof",
         "strand-dimension-duality",
@@ -106,6 +107,8 @@ export default chapter({
         "exterior-states-of-a-sum",
         "exterior-states-of-a-sum-splitting",
         "exterior-states-of-a-sum-splitting-proof",
+        "volume-form-of-a-sum",
+        "volume-form-of-a-sum-proof",
         "strand-forces-scope",
       ],
     }),
@@ -117,6 +120,10 @@ export default chapter({
         "vacuum-transfer-intro",
         "transfer-matrix-difference-equation",
         "transfer-element-identities",
+        "hecke-transfer-matrix-operator",
+        "hecke-transfer-matrix-identities",
+        "hecke-transfer-matrix-identities-proof",
+        "hecke-chebyshev-crossing-coefficients",
       ],
     }),
 
@@ -218,6 +225,18 @@ export default chapter({
     }),
 
     section({
+      title: "The Koszul pair of a strand",
+      label: "sec:vacuum-koszul",
+      blocks: [
+        "koszul-pair-intro",
+        "koszul-pair",
+        "koszul-dirac",
+        "koszul-dirac-proof",
+        "koszul-pair-two-strands",
+      ],
+    }),
+
+    section({
       title: "The Lagrangian",
       label: "sec:vacuum-lagrangian",
       blocks: [
@@ -236,6 +255,30 @@ export default chapter({
         "vacuum-action-intro",
         "truncated-action",
         "categorical-action-jet-sequence",
+      ],
+    }),
+
+    // ── Ground-ring step identities, weight-two polylogarithms, and conic-duality certificates (qou-axp1 Tranche A14) ──
+    section({
+      title: "Ground-ring step identities, polylogarithm reductions, and conic-duality certificates",
+      label: "sec:ground-ring-polylog-conic-certificates",
+      blocks: [
+        "ground-ring-polylog-conic-intro",
+        "ground-ring-q-step-identities",
+        "ground-ring-q-step-identities-proof",
+        "ground-ring-char-p-normalisations",
+        "pre-bloch-pentagon-quotient",
+        "pre-bloch-pentagon-quotient-proof",
+        "clausen-unit-circle-pentagon",
+        "clausen-unit-circle-pentagon-proof",
+        "weight-two-li11-depth-reduction",
+        "weight-two-li11-depth-reduction-proof",
+        "ordered-field-strict-dual-slack-uniqueness",
+        "ordered-field-strict-dual-slack-uniqueness-proof",
+        "commutative-ring-reduced-cost-decomposition",
+        "commutative-ring-reduced-cost-decomposition-proof",
+        "mixture-sdp-weak-duality",
+        "mixture-sdp-weak-duality-proof",
       ],
     }),
   ],

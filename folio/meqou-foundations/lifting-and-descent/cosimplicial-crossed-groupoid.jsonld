@@ -27,6 +27,7 @@
     "gerbe",
     "yekutieli"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CosimplicialCrossedGroupoidClass",
   "text": "cosimplicial-crossed-groupoid.md",
   "leanSource": "cosimplicial-crossed-groupoid.lean",
   "provenance": "authored"

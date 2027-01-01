@@ -13,6 +13,7 @@ export default identification({
     "meqou-foundations:def:gauge-action-groupoid",
     "prop:even-strand-generation",
     "prop:strand-slot-separates-gen1",
+    "meqou-standard-model:def:standard-model",
   ],
   cites: [
     "ellis-gaillard1979",

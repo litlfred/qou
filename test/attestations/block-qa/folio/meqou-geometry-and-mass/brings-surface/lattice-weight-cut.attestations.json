@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "e2e322c2bee9555e866ba83b9e2b7ff7fea04d33",
         "evidence": "Parts 1-5 are the conjuncts of lattice_weight_cut: kinetic_marginal_iff (dimensions doubled), agrees_iff, term_small_iff, second_length_survives, insertions_small. The proof follows coeff_mul_T, orderGE_C_iff, const_term_small_iff and OrderGE.mul."
+      },
+      {
+        "field_hash": {
+          "md": "d98545223533",
+          "ts": "5abbcd53b645"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (f935a2199ee1) is unchanged since prior pass (agent:session, md=fcf39ea6c78c), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

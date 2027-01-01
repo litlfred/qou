@@ -174,7 +174,18 @@ def main() -> int:
         script_path=__file__,
         engine="mpmath",
     )
-    out_path = _save_silent_witness(builder)
+    from qou_substrate.witness import _q0_value_for_anchor
+    out_path = _save_silent_witness(
+        builder,
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": _q0_value_for_anchor("proton"),
+            "q0AnchorReason": (
+                "computes MDL information-credit upper bound from "
+                "proton-anchored per-observable-100x-status.witness.json"
+            ),
+        },
+    )
     print(f"\n  Wrote {Path(out_path).name}")
     return 0
 

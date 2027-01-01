@@ -364,6 +364,21 @@
         "severity": "major",
         "evidence": "Para 6 ('Symmetries are not imposed by hand. The uncertainty principle is not postulated; it appears as... The state space is not freely chosen; the axioms rigidly force...') is a triple negation-contrast anaphora; also 'not as a mystery, but as a principle' (para 2). Photon 'not as a knot but as the algebraic superposition' (list) and 'No seventh operation is topologically possible' are substantive mathematical contrasts and are NOT counted.",
         "notes": "proposed (structural, 3 sentences): restate positively — 'Viewpoint-independence, the consistency between multiple observers, forces an internal rotation group. The uncertainty principle appears as the geometric signature of unresolved degrees of freedom. The axioms force the state space to be a surface of fixed genus.' Content (derived-vs-postulated) is preserved; only the repeated negation scaffold is removed."
+      },
+      {
+        "field_hash": {
+          "md": "dc9513cd6029",
+          "ts": "51ae2598efd0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): rewritten as Philosophical Ramblings; the triple negation-contrast anaphora ('Symmetries are not imposed by hand. The uncertainty principle is not postulated... The state space is not freely chosen...') was eliminated, leaving only substantive conceptual distinctions."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -503,6 +518,21 @@
         "severity": "minor",
         "evidence": "~8 decorative intensifiers: 'strictly single out', 'rigidly force(s)' x2, 'models them rigidly', 'strictly closes at exactly six', 'natively recovers', 'emerges uniquely', 'structurally forces' — maximum-strength adverbs doing emphasis work the claims already carry.",
         "notes": "proposed (structural, spread over 6 paragraphs): strip decorative adverbs, keep mathematically load-bearing qualifiers ('exactly six', 'uniquely' where uniqueness is the claim). E.g. 'these physical requirements single out one algebraic structure'; 'this basis closes at exactly six fundamental operations'."
+      },
+      {
+        "field_hash": {
+          "md": "dc9513cd6029",
+          "ts": "51ae2598efd0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): all eight decorative intensifier adverbs ('strictly single out', 'rigidly force(s)', 'models them rigidly', 'strictly closes at exactly six', 'natively recovers', 'emerges uniquely', 'structurally forces') were eliminated."
       }
     ],
     "trap-nonspeakable": [

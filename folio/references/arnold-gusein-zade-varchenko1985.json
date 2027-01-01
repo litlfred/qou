@@ -30,5 +30,6 @@
   "publisher-place": "Boston, MA",
   "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON); volume title, series and series number from zbMATH Zbl 0554.58001.",
   "collection-title": "Monographs in Mathematics",
-  "volume": "82"
+  "volume": "82",
+  "URL": "https://doi.org/10.1007/978-1-4612-5154-5"
 }

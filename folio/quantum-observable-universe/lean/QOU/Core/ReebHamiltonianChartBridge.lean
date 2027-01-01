@@ -31,26 +31,21 @@ open QOU.Core.CategoricalHamiltonianLegendre
 
 section Generic
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The Reeb module's causal speed `(q - 1)⁻¹` is the Hamiltonian module's `lightconeSpeed`. -/
-theorem causalSpeed_eq_lightconeSpeed (q : K) : causalSpeed q = lightconeSpeed q := by
-  unfold causalSpeed lightconeSpeed
-  simp [Ring.inverse_eq_inv']
+theorem causalSpeed_eq_lightconeSpeed (q : K) : causalSpeed q = lightconeSpeed q := rfl
 
 /-- The Reeb share `hbarQ` is the Hamiltonian module's `hbarQ` (`qou-6bla`). -/
 theorem hbarQ_eq_hbarChart (q : K) :
     QOU.InformationTheory.UnifiedClockScaleLayers.hbarQ q =
-      QOU.Core.CategoricalHamiltonianLegendre.hbarQ q := by
-  unfold QOU.InformationTheory.UnifiedClockScaleLayers.hbarQ
-    QOU.Core.CategoricalHamiltonianLegendre.hbarQ
-  first | rfl | simp [Ring.inverse_eq_inv']
+      QOU.Core.CategoricalHamiltonianLegendre.hbarQ q := rfl
 
 /-- The clock-layer Planck tick `(hbarQ q)⁻¹` equals `planckTickChart q = q / (q - 1)`. -/
-theorem planckTick_eq_planckTickChart {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1) :
+theorem planckTick_eq_planckTickChart {q : K} (hq0 : IsUnit q) (hq1 : IsUnit (q - 1)) :
     planckTick q = planckTickChart q := by
-  rw [planckTick_eq_div hq0.isUnit (sub_ne_zero.mpr hq1).isUnit]
-  first | rfl | (unfold planckTickChart; simp [Ring.inverse_eq_inv', div_eq_mul_inv])
+  rw [planckTick_eq_div hq0 hq1]
+  rfl
 
 /-- `categoricalEnergy q m = m · lightconeSpeed q ²`. -/
 theorem categoricalEnergy_eq_mul_lightconeSpeed_sq (q m : K) :
@@ -60,12 +55,12 @@ theorem categoricalEnergy_eq_mul_lightconeSpeed_sq (q m : K) :
 
 /-- Share-scaled categorical energy of the electron is the hadronic energy scale:
 `categoricalEnergy q m_e · ℏ_q = m_e / (q (q - 1)) = E₀`. -/
-theorem categoricalEnergy_mul_hbarQ_eq_hadronicScale {q : K} (hq0 : q ≠ 0) (hq1 : q ≠ 1)
+theorem categoricalEnergy_mul_hbarQ_eq_hadronicScale {q : K} (hq0 : IsUnit q) (hq1 : IsUnit (q - 1))
     (m_e : K) :
     categoricalEnergy q m_e * QOU.InformationTheory.UnifiedClockScaleLayers.hbarQ q =
       hadronicScaleChart m_e q := by
   rw [categoricalEnergy_eq_mul_lightconeSpeed_sq, hbarQ_eq_hbarChart]
-  exact (three_unit_chart_bridge m_e q hq0 hq1).2.1
+  exact (three_unit_chart_bridge_ring m_e q hq0 hq1).2.1
 
 end Generic
 

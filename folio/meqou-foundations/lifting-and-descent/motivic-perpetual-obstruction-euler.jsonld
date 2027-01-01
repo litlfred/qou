@@ -29,6 +29,7 @@
     "kummer-tower",
     "frobenius"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.MotivicPerpetualObstructionEulerClass",
   "text": "motivic-perpetual-obstruction-euler.md",
   "provenance": "authored"
 }

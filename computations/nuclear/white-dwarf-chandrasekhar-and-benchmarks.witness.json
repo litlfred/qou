@@ -1,0 +1,225 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:12:08.303477+00:00",
+  "commitSha": "7eb273f402359811dd71b247202f904b7e06c3d4",
+  "assertions": [
+    {
+      "name": "sympy_all_6_virial_and_chandrasekhar_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact symbolic verification"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_lane_emden_and_MCh_below_1e95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "170-dps flint.arb vs 140-dps mpmath Taylor-series cross-check (distinct orders & steps)"
+    },
+    {
+      "name": "lane_emden_n3_and_n3over2_constants_match_canonical_digits",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Lane-Emden n=3 and n=3/2 Taylor-series certification"
+    },
+    {
+      "name": "chandrasekhar_co_ideal_and_salpeter_limits_in_canonical_1p42_to_1p46_Msun",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Ideal and Salpeter-corrected C/O Chandrasekhar mass limits"
+    },
+    {
+      "name": "iron56_core_collapse_limit_strictly_below_co_and_typeIa_1p38_Msun",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Iron-56 core-collapse Chandrasekhar mass (mu_e = 56/26)"
+    },
+    {
+      "name": "relativistic_white_dwarf_curve_strictly_inverse_radius_ordering",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Strict inverse mass-radius ordering across Sirius B, Procyon B, 40 Eri B"
+    },
+    {
+      "name": "cool_procyonB_zeroT_salpeter_radius_within_1p5sigma_of_HST",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Cool 7740 K Procyon B vs zero-T Salpeter & ideal Chandrasekhar radius"
+    },
+    {
+      "name": "hot_siriusB_and_40EriB_show_positive_finiteT_envelope_inflation_within_7pct",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Positive finite-T H-envelope inflation for hot DA white dwarfs Sirius B & 40 Eri B"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 58,
+  "computation": "white-dwarf-chandrasekhar-and-benchmarks",
+  "scriptFile": "white_dwarf_chandrasekhar_and_benchmarks_probe.py",
+  "scriptHash": "0f2617711e33",
+  "scriptCommitSha": "7eb273f402359811dd71b247202f904b7e06c3d4",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/white_dwarf_chandrasekhar_and_benchmarks_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/white_dwarf_chandrasekhar_and_benchmarks_probe.py"
+  },
+  "description": "170-dps flint.arb + 140-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, 0 numerical quadratures, selected=none, fake_retirements=0, q0Anchor=proton) certifying Lane-Emden n=3 (omega_3^0 = 2.01823595...) and n=3/2 (omega_{3/2}^0 = 2.71405512...) via exact Taylor stepping, the ideal & Salpeter-corrected C/O Chandrasekhar limits (1.456 / 1.420 M_sun), the iron-56 core-collapse limit (1.256 M_sun = 169/196 M_Ch(CO)), and HST Sirius B / 40 Eri B / Procyon B mass-radius benchmarks (F26 G_N/M_Pl explicitly OPEN).",
+  "parameters": {
+    "flint_work_dps": 170,
+    "mpmath_work_dps": 140,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "F26_GN_MPl_status": "OPEN_tier2_CODATA_input"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.WhiteDwarfChandrasekharVirialInstabilityBridge",
+      "premise_structure": "QOU.Nuclear.WhiteDwarfChandrasekharVirialInstabilityBridge.WhiteDwarfChandrasekharContinuumPremise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "F26_GN_MPl_status": "OPEN"
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] virial/Chandrasekhar/iron-56 theorems and 170/140-dps Taylor-series Lane-Emden constants vs Tier-2 CODATA G_N (F26 G_N/M_Pl explicitly OPEN), Salpeter Coulomb & finite-T H/He envelope corrections, and HST white-dwarf observations (fitted_parameters = 0, fake_retirements = 0, selected = 'none').",
+      "tier1_exact_algebra_and_lane_emden_constants": [
+        "Stage-T2 Lean 4 theorems (WhiteDwarfChandrasekharVirialInstabilityBridge.lean): exact virial total energy (3 gamma - 3) E = (3 gamma - 4) E_grav and trichotomy at gamma = 4/3, inverse-cube M R^3 = C_NR law, exact R^{12} cancellation & m_e-independence of M_Ch, inverse-square mu_e^2 M_Ch scaling, and exact iron-56 core-collapse ratio 196 M_Ch(Fe) = 169 M_Ch(CO)",
+        "Dual-engine 170/140-dps Taylor-series Lane-Emden roots (0 quadratures, distinct orders/steps): n=3 (xi_1 = 6.89684862, omega_3^0 = 2.01823595) and n=3/2 (xi_1 = 3.65375374, omega_{3/2}^0 = 2.71405512)"
+      ],
+      "tier2_quarantined_open_inputs": [
+        "Zero-global-instance Lean structure WhiteDwarfChandrasekharContinuumPremise quarantining HST Sirius B / 40 Eri B / Procyon B observations, Type Ia ignition (~1.38 M_sun), Salpeter Coulomb & finite-T H/He envelope inflation, and F26 (G_N / M_Pl) explicitly OPEN"
+      ]
+    },
+    "sympy_exact_certification": {
+      "identities_checked": 6,
+      "defects": {
+        "virial_total_energy_identity_defect": 0,
+        "virial_5over3_and_4over3_limits_defect": 0,
+        "inverse_cube_mass_doubling_defect": 0,
+        "radius_cancellation_at_4over3_defect": 0,
+        "chandrasekhar_prefactor_me_cancellation_defect": 0,
+        "iron56_co_169_over_196_ratio_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_diff": "2.9871398331493622415e-98",
+      "per_observable_diffs": {
+        "xi1_LaneEmden_n3": "8.21037235532659e-108",
+        "omega3_LaneEmden_n3": "8.52952831851062e-109",
+        "xi1_LaneEmden_n3over2": "2.98713983314936e-98",
+        "omega32_LaneEmden_n3over2": "2.18906484514342e-98",
+        "M_Ch_CO_mu2_Msun": "6.15464766241196e-109",
+        "M_Ch_Fe56_Msun": "5.30681354565113e-109"
+      }
+    },
+    "lane_emden_exact_taylor_constants_85dps": {
+      "n3_xi_1": "6.896848619376960375454528187123121276972189114184943529563510118684484825312554196017",
+      "n3_omega_3_0": "2.018235950966228402812813170057969585302183202862202577717886005970707684353269150167",
+      "n3over2_xi_1": "3.653753736219122424609094280459265817024670389249320696565999634402741397141273940694",
+      "n3over2_omega_3over2_0": "2.714055120108645719024533278803231148479459311782922475514579402693523737124833330828"
+    },
+    "chandrasekhar_mass_limits_85dps": {
+      "M_Ch_CO_ideal_mu2_CODATA_mu_Msun": "1.456297548230553024300796285167827253237771767040104806902582388559338856657938968825",
+      "M_Ch_CO_Salpeter_Coulomb_Msun": "1.419976855764599380130566976363850819423115475293236501961894276347828079560763122585",
+      "M_Ch_CO_ideal_QOU_free_mN_Msun": "1.433383118902161748916476929314446457650464117666618546642419952293200720191739211618",
+      "M_Ch_Fe56_mu56over26_Msun": "1.255685130872262556667523327517157172434609329743763838604777671768001361097916763936",
+      "Fe56_over_CO_exact_169_over_196": "0.86224489795918367347",
+      "Salpeter_CO_WignerSeitz_E_C_over_E_kin": "0.0166968471596704",
+      "Type_Ia_carbon_ignition_benchmark_Msun": "1.38"
+    },
+    "hst_white_dwarf_mass_radius_benchmarks": {
+      "Sirius_B": {
+        "M_obs_Msun": "1.018",
+        "M_obs_unc_Msun": "0.011",
+        "R_obs_Rsun": "0.008098",
+        "R_obs_unc_Rsun": "0.000046",
+        "T_eff_K": "25369",
+        "central_x0_pF_over_mec": "2.53107508420944",
+        "R_Chandrasekhar_zeroT_ideal_Rsun": "0.00802540348780403",
+        "R_Salpeter_Coulomb_zeroT_Rsun": "0.00795812199066405",
+        "Salpeter_central_PC_over_Pdeg_pct": "1.888596900",
+        "rel_diff_ideal_vs_HST_pct": "-0.8964745887",
+        "rel_diff_Salpeter_vs_HST_pct": "-1.727315502",
+        "pull_ideal_sigma": "-1.578185048",
+        "pull_Salpeter_sigma": "-3.040826290",
+        "thermal_envelope_inflation_needed_pct": "1.757676114"
+      },
+      "40_Eri_B": {
+        "M_obs_Msun": "0.573",
+        "M_obs_unc_Msun": "0.018",
+        "R_obs_Rsun": "0.01308",
+        "R_obs_unc_Rsun": "0.00020",
+        "T_eff_K": "17200",
+        "central_x0_pF_over_mec": "1.12436545491219",
+        "R_Chandrasekhar_zeroT_ideal_Rsun": "0.0130644705877882",
+        "R_Salpeter_Coulomb_zeroT_Rsun": "0.0129549437407178",
+        "Salpeter_central_PC_over_Pdeg_pct": "2.538964730",
+        "rel_diff_ideal_vs_HST_pct": "-0.1187263931",
+        "rel_diff_Salpeter_vs_HST_pct": "-0.9560876092",
+        "pull_ideal_sigma": "-0.07764706106",
+        "pull_Salpeter_sigma": "-0.6252812964",
+        "thermal_envelope_inflation_needed_pct": "0.9653168843"
+      },
+      "Procyon_B": {
+        "M_obs_Msun": "0.592",
+        "M_obs_unc_Msun": "0.006",
+        "R_obs_Rsun": "0.01232",
+        "R_obs_unc_Rsun": "0.00032",
+        "T_eff_K": "7740",
+        "central_x0_pF_over_mec": "1.16385138630867",
+        "R_Chandrasekhar_zeroT_ideal_Rsun": "0.0128122735191265",
+        "R_Salpeter_Coulomb_zeroT_Rsun": "0.0127048609827420",
+        "Salpeter_central_PC_over_Pdeg_pct": "2.492349591",
+        "rel_diff_ideal_vs_HST_pct": "3.995726616",
+        "rel_diff_Salpeter_vs_HST_pct": "3.123871613",
+        "pull_ideal_sigma": "1.538354747",
+        "pull_Salpeter_sigma": "1.202690571",
+        "thermal_envelope_inflation_needed_pct": "-3.029241983"
+      }
+    },
+    "runtime_ms": 36854
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

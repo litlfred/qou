@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:reeb-derivation-weights",
   title: "The Reeb derivation at an infinitesimal step",
   lean: { ref: "qou:QOU.AlgebraicSubstrate.ReebEpsilon.derivation_weights" },
-  uses: ["def:reeb-epsilon", "def:categorical-reeb-derivation", "meqou-annexes:def:standard-part-functor"],
+  uses: ["def:reeb-epsilon", "def:categorical-reeb-derivation", "def:surreal-standard-part-functor"],
   tags: ["reeb", "infinitesimal", "derivation", "surreal"],
   authorNotes: [
     {

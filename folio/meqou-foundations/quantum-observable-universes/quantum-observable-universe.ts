@@ -2,7 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:quantum-observable-universe",
-  defines: ["quantum-observable-universe"],
+  defines: ["quantum-observable-universe", "nontrivial-quantum-observable-universe", "rank-two-qou"],
   title: "Quantum Observable Universe",
   tags: ["quantum", "observable", "category-theory"],
   lean: { ref: "qou:QOU.Core.FunctorialModels.NoetherUniverse",
@@ -17,9 +17,14 @@ export default definition({
     "def:rigid-monoidal-category",
     "def:snake-identity",
     "def:fundamental-object",
+    "def:strand-degree",
+    "def:tannaka-dual",
+    "prop:haar-integral-facts",
     "unital-groebner-bases:def:admissible-system",
   ],
-  examples: ["rem:qou-axioms-notes", "ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
+  examples: ["rem:qou-axioms-notes", "ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],
+  authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Option B decoupling: a bare quantum observable universe is defined purely by the category-wide observability axioms W0 (antiparticles / ribbon duals) and W1 (detectability / faithful invariant integral), while adjoining a fundamental strand of degree k >= 2 defines a non-trivial quantum observable universe and k = 2 defines a rank-two quantum observable universe. Existing Lean structures (QOU.Core.CategoricalFoundations.QuantumObservableUniverse, QOU.Core.FunctorialModels.NoetherUniverse, and CompactQuantumMetrics.ObservableUniverse) formalize the rank-two case and remain unchanged." },
     { kind: "status", date: "2026-12-29", body: "N1 moved to def:fundamental-object. Owner card taps 18:17:00Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMNgb7sbJDyQbGuMwLrh2Q4G), \"Each fundamental strand\", and 18:18:45Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMN3suK9awZUJSE8y9xpKCSz), \"Keep it\". Former N1, verbatim: \"The reduced adjoint Ad(A_R) in ker(eps) is not zero and has no non-zero invariant state.\" Lean: MathlibExt/HiddenCharge.lean has the condition (NoHiddenCharge), its form on endomorphisms (noHiddenCharge_iff) and the scalar case (noHiddenCharge_of_scalars). The structure QOUModel still has the former fields adjointObj, adjointIncl and adjoint_vanishing, but the structure of this definition is now NoetherUniverse (CompactQuantumMetrics/NoetherUniverse.lean), whose strand has N0, N1 and N2 as fields." },
     { kind: "status", date: "2026-12-29", body: "Split of the axioms. The conditions on one strand, N0, W2 and W3, moved to def:fundamental-object (fundamental strand); this definition asks for a fundamental strand of degree two. Owner card taps 2026-12-29: 15:22:01Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMRDU7JHBL2SQ3pTk4DMEAen), \"Yes, add it\", on \"Add 'Ad(A) is not zero' to axiom N1 on the page?\"; 15:30:57Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMXY1z4DBFQtonhyYXoFe3fW), \"Split, 'fundamental strand'\"; 15:41:15Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM4zvszpzhpXXcubju7Q87qc), \"Yes, V has degree 2\"; message 15:39:02Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMPo3xk3jyKVEAqxrsoU85rd), \"go ahead and implement those changes and merge\". Degree two does not follow from the other axioms (rem:fundamental-strand-degree-scope). N0 now speaks of all vacuum rings of V; over a Noetherian R this asks nothing new, since the rank is two. Lean: ObservableUniverse (CompactQuantumMetrics/UniverseModels.lean) carries the fields fundamental, strand and strand_degree; the instance is in OqSU2StrandUniverse.lean." },
     { kind: "status", date: "2026-12-29", body: "W0 and W1 take over two conditions of def:quantum-universe. Owner card tap 2026-12-29 13:28:18Z, \"Move it into W1 Detectability\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSptaEsovHymaVdv6NKc7gY), and owner message 13:31:15Z, \"Ok with 3.\" (cmsg_01CLiYvjTLE97k3bqmy2GDQM9gkcAMZGbTmWzJGYd3vjLx), on the coordinator option \"Move it to QOU beside W0, in the antiparticle form. QU\\'s time axiom is then only the pair rule.\" W1 read: \"If $\\int_{A_R} ab = 0$ for every $b$, then $a = 0$.\" The integral need not be normalisable any more, so W1 is weaker by that condition and the definition gains the time clause of W0 from the quantum universe. Lean: ObservableUniverse (CompactQuantumMetrics/UniverseModels.lean), with instance OqSU2.Transmutation.observableUniverse. QOUModel is the version with a chosen frame and a normalised integral." },

@@ -91,6 +91,22 @@
         "reviewed_at": "2026-12-07T23:36:36.645Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Statement: residue of an element of the Habiro completion is its image under the cyclotomic projection pi_n : Z^[q] -> Z[q]/Phi_n, with membership of Phi_q*tr in the Habiro ring as hypothesis. Lean residue_at_root takes x : QHabiro.Habiro (the hypothesis, as a type), proves residue n x = QHabiro.project (n+1) x and that on ofPoly p it is the class mod cyclotomic (n+1); residue_of_product gives multiplicativity. Narrative proof constructs the thread ring and pi_n as the Lean does (QHabiroCompletion.lean). Same claim; index shift n <-> n+1 is notational. The residue equation is definitional (rfl); the substance is the construction and the polynomial clause, both stated in prose."
+      },
+      {
+        "field_hash": {
+          "md": "9b9fe8580b45",
+          "ts": "e4389650bb6d",
+          "lean": "1c2dd86645b0",
+          "lean_statement": "0682669bc124"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after prose qualifier cleanup: cyclotomic projection pi_{n_ell} : widehat{Z[q]} -> Z[q]/Phi_{n_ell}(q) and ring-homomorphism properties match QOU.BraidKnot.residue_at_root."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -709,6 +725,39 @@
         "severity": "minor",
         "evidence": "Three intensifiers in three consecutive sentences — 'defined **purely** algebraically', 'avoids complex-analytic limits **entirely**', 'keeps the algebraic sector **strictly** within Q-coefficients' — and the last carries an unsupported consequence, 'fulfilling the three-calibration discipline'.",
         "notes": "PROPOSED: drop 'entirely' and 'strictly' (the claims are exact without them) and DELETE the clause 'fulfilling the three-calibration discipline' — it is a non-sequitur: the three-calibration discipline counts calibration INPUTS (m_e, D_beta, D_pi) and is unaffected by whether the coefficient ring is Q. NON-TRAP FINDING, not fixed inline: index/ring inconsistency. The projection is pi_{n_l} into Z[q]/Phi_{n_l}(q), and the proof introduces n_l as 'the distinguished order for stratum l' (so n_l != l), yet both blocks write zeta_l rather than zeta_{n_l}; and this .md calls the target 'the residue FIELD Q(zeta_l)' while the proof identifies the same object as the RING Z[zeta_l]. Z[q]/Phi_n(q) = Z[zeta_n] is the correct identification."
+      },
+      {
+        "field_hash": {
+          "md": "6f58c890f1cc",
+          "ts": "e4389650bb6d",
+          "lean": "1c2dd86645b0",
+          "lean_statement": "0682669bc124"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: residue-at-root.md:19 still piles promotional qualifiers ('defined purely algebraically ... avoids complex-analytic limits entirely ... strictly within \\mathbb{Q}-coefficients, fulfilling the three-calibration discipline')."
+      },
+      {
+        "field_hash": {
+          "md": "9b9fe8580b45",
+          "ts": "e4389650bb6d",
+          "lean": "1c2dd86645b0",
+          "lean_statement": "0682669bc124"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced promotional qualifiers on line 19 with concise mathematical description of the ring projection out of the Habiro completion without complex-analytic limits."
       }
     ],
     "trap-nonspeakable": [

@@ -20,7 +20,9 @@
   ],
   "interprets": "papers/meqou-standard-model/blocks/cor-spectral-decomposition-qvalue",
   "cites": [
-    "references/shen1988"
+    "references/shen1988",
+    "references/ame2020tables",
+    "references/codata2022"
   ],
   "tags": [
     "spectral-decomposition",

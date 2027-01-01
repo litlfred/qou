@@ -83,5 +83,12 @@
   "sub_int_th_sin_cos3": true,
   "quadrature_matches_1e-25": true
  },
- "allPassed": true
+ "allPassed": true,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure QED check (exact moment K = pi*(95 + 192*ln(2))/768 of the literature 1-loop dispersion cut g_lit); no q-deformation and no read of the q0 pin",
+ "engine": "python",
+ "computedAt": "2026-12-29T23:12:53.589902+00:00",
+ "scriptFile": "stage5_exact_moment.py",
+ "scriptHash": "ef1d477bb90f",
+ "commitSha": "dcaaf0df55df10d08378bb933519a17935a4bb2e"
 }

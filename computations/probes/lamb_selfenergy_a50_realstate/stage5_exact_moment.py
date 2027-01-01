@@ -34,7 +34,12 @@ import mpmath as mp
 import sympy as sp
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_SUBSTRATE_PY = os.path.abspath(os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 sys.path.insert(0, HERE)
+from qou_substrate._witness_io import _mpf_strict_json_default  # noqa: E402
+from qou_substrate.witness import q0_stamped  # noqa: E402
 import stage2b_virtuality_dispersion as lit  # noqa: E402  (check object only)
 
 mp.mp.dps = 50
@@ -168,9 +173,14 @@ def main():
         "checks": checks,
         "allPassed": all(checks.values()),
     }
-    print(json.dumps(out, indent=1, default=str))
+    print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+    out = q0_stamped(
+        out,
+        "independent",
+        "pure QED check (exact moment K = pi*(95 + 192*ln(2))/768 of the literature 1-loop dispersion cut g_lit); no q-deformation and no read of the q0 pin",
+    )
     with open(__file__.replace(".py", ".witness.json"), "w") as fh:
-        json.dump(out, fh, indent=1, default=str)
+        json.dump(out, fh, indent=1, default=_mpf_strict_json_default)
     return 0 if out["allPassed"] else 1
 
 

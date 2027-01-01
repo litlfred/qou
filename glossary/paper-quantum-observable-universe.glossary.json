@@ -1889,7 +1889,7 @@
     {
       "id": "frobenius-self-pairing-chirality",
       "prefLabel": "chirality factor",
-      "definition": "*Let $(A, \\tau)$ be a self-dual Frobenius algebra and $\\beta \\in A$ a braid word. Let $\\beta^*$ denote the image of $\\beta$ under the algebra antipode. The **chirality factor** of $\\beta$ is the normalized Frobenius norm:*",
+      "definition": "*If $\\mathrm{tr}_M(\\beta)$ is a unit of $R$, the **chirality factor** of a braid $\\beta \\in B_n$ with writhe $w(\\beta)$ is the ribbon-framed writhe factor $a_K(\\beta) = \\mathrm{tr}_M(\\beta\\,\\Delta_n^{2w(\\beta)})/\\mathrm{tr}_M(\\beta)$, taken in the blackboard framing of the closure; it changes under a Markov stabilisation or a kink.*",
       "notation": "frobenius-self-pairing-chirality",
       "scopeNote": "Defined at def:frobenius-self-pairing-chirality (definition) in \"The Mass Endomorphism\", section \"Hecke-Baer-star foundation and chirality pairing\"; Lean: qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor.",
       "source": "folio/meqou-geometry-and-mass/mass-endomorphism/frobenius-self-pairing-chirality.md#def:frobenius-self-pairing-chirality",

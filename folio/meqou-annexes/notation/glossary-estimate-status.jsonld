@@ -25,6 +25,7 @@
     "estimate-status-conditional",
     "estimate-status-identification",
     "estimate-status-selected",
+    "estimate-status-external-formula",
     "estimate-status-unclassified",
     "estimate-status-by-construction",
     "estimate-status-within-1-sigma",

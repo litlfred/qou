@@ -1,6 +1,9 @@
 import MathlibExt.StrandsSplit
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Prod
 import Mathlib.Data.Fintype.Sum
+import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
@@ -188,6 +191,98 @@ theorem further_line_span {c x y : R} (h : 2 * c + 3 * x + 2 * y = 0) :
 right-handed doublet, plus `3 - 2 i`, three times `B - L`. -/
 theorem left_right_charge (i j : R) : -2 * i + 3 * j = 3 * (j - 1) + (3 - 2 * i) := by ring
 
+set_option maxRecDepth 4000 in
+/-- **Complete package for `prop:further-line`**: on the level grid `Fin 4 × Fin 3` filtered by
+`(i + j) % 2 = 0` with multiplicity `C(3, i) C(2, j)` (`16` states in total) and charge
+`q(i, j) = c + i x + j y`, all four anomaly sums (gravitational, strong over `i ∈ {1, 2}` counting
+each colour multiplet once, weak over `j = 1` counting each doublet once, and cubic) equal `8D`,
+`2D`, `2D`, and `4D(2c² + 6cx + 4cy + 9x² + 6xy + 5y²)` for `D = 2c + 3x + 2y` (item 1); when
+`D = 0`, `6(c, x, y) = 2c(3, -2, 0) + 2y(0, -2, 3)` (item 2); and at the hypercharge line
+`(c, x, y) = (0, -2, 3)` of six times hypercharge, `0 + i(-2) + j(3) = -2i + 3j = 3(j - 1) + (3 - 2i)`
+(item 3). -/
+theorem further_line_complete (c x y : R) :
+    ((∑ p : Fin 4 × Fin 3,
+        if (p.1.val + p.2.val) % 2 = 0 then Nat.choose 3 p.1.val * Nat.choose 2 p.2.val else 0) = 16 ∧
+      (∑ p : Fin 4 × Fin 3,
+        if (p.1.val + p.2.val) % 2 = 0 then
+          (Nat.choose 3 p.1.val * Nat.choose 2 p.2.val : R) *
+            (c + (p.1.val : R) * x + (p.2.val : R) * y)
+        else 0) = 8 * (2 * c + 3 * x + 2 * y) ∧
+      (∑ p : Fin 4 × Fin 3,
+        if (p.1.val + p.2.val) % 2 = 0 ∧ (p.1 = 1 ∨ p.1 = 2) then
+          (Nat.choose 2 p.2.val : R) * (c + (p.1.val : R) * x + (p.2.val : R) * y)
+        else 0) = 2 * (2 * c + 3 * x + 2 * y) ∧
+      (∑ p : Fin 4 × Fin 3,
+        if (p.1.val + p.2.val) % 2 = 0 ∧ p.2 = 1 then
+          (Nat.choose 3 p.1.val : R) * (c + (p.1.val : R) * x + (p.2.val : R) * y)
+        else 0) = 2 * (2 * c + 3 * x + 2 * y) ∧
+      (∑ p : Fin 4 × Fin 3,
+        if (p.1.val + p.2.val) % 2 = 0 then
+          (Nat.choose 3 p.1.val * Nat.choose 2 p.2.val : R) *
+            (c + (p.1.val : R) * x + (p.2.val : R) * y) ^ 3
+        else 0)
+        = 4 * (2 * c + 3 * x + 2 * y) *
+            (2 * c ^ 2 + 6 * c * x + 4 * c * y + 9 * x ^ 2 + 6 * x * y + 5 * y ^ 2)) ∧
+    (c + (c + 2 * y) + 6 * (c + x + y) + 3 * (c + 2 * x) + 3 * (c + 2 * x + 2 * y) + 2 * (c + 3 * x + y)
+        = 8 * (2 * c + 3 * x + 2 * y) ∧
+      2 * (c + x + y) + (c + 2 * x) + (c + 2 * x + 2 * y) = 2 * (2 * c + 3 * x + 2 * y) ∧
+      3 * (c + x + y) + (c + 3 * x + y) = 2 * (2 * c + 3 * x + 2 * y) ∧
+      c ^ 3 + (c + 2 * y) ^ 3 + 6 * (c + x + y) ^ 3 + 3 * (c + 2 * x) ^ 3 + 3 * (c + 2 * x + 2 * y) ^ 3
+          + 2 * (c + 3 * x + y) ^ 3
+        = 4 * (2 * c + 3 * x + 2 * y) *
+            (2 * c ^ 2 + 6 * c * x + 4 * c * y + 9 * x ^ 2 + 6 * x * y + 5 * y ^ 2)) ∧
+    (2 * c + 3 * x + 2 * y = 0 →
+      6 * c = 2 * c * 3 + 2 * y * 0 ∧ 6 * x = 2 * c * (-2) + 2 * y * (-2) ∧ 6 * y = 2 * c * 0 + 2 * y * 3) ∧
+    (∀ p : Fin 4 × Fin 3,
+      (3 * (p.2.val : ℤ) - 2 * (p.1.val : ℤ) : R) = -2 * (p.1.val : R) + 3 * (p.2.val : R) ∧
+      (0 : R) + (p.1.val : R) * (-2) + (p.2.val : R) * 3 = -2 * (p.1.val : R) + 3 * (p.2.val : R) ∧
+      -2 * (p.1.val : R) + 3 * (p.2.val : R) = 3 * ((p.2.val : R) - 1) + (3 - 2 * (p.1.val : R))) ∧
+    (∀ i j : R, -2 * i + 3 * j = 3 * (j - 1) + (3 - 2 * i)) := by
+  refine ⟨⟨by decide, ?_, ?_, ?_, ?_⟩, further_line c x y, further_line_span,
+    fun p => ⟨by push_cast; ring, by ring, left_right_charge _ _⟩, left_right_charge⟩ <;>
+    simp [Fintype.sum_prod_type, Fin.sum_univ_succ, Nat.choose] <;>
+    ring
+
 end Charges
+
+/-- **Complete package for `prop:strands-joined`**:
+1. Independent strands have no nonzero morphisms between them once one side has no morphisms to or
+   from the tensor unit (`Separated.no_maps`);
+2. Complementary summands of a strand whose self-crossing satisfies `β² = a β + b` satisfy
+   `a • 𝟙 (X ⊗ Y) = 0`, and `𝟙 (X ⊗ Y) = 0` when `a` is a unit (`joined_crossing`, `no_joined_sum`);
+3. On the `SU_q(n)` vector-strand letter basis with `q * q' = 1`, `cross` acts by `q` on equal
+   letters, mixes `(a, b)` for `a < b` with `(q - q')`, swaps `(b, a)` without mixing, satisfies
+   `β² = (q - q') β + 1`, has full turn `(q - q')(b, a) + (1 + (q - q')²)(a, b)`, and is a scalar
+   on `(a, b)` only if `q = q'`;
+4. Of the `25` letter/dual-letter pairs for `3` colour and `2` weak letters, `12` are mixed. -/
+theorem strands_joined_complete
+    {C : Type u} [Category.{v} C] [MonoidalCategory C] [Preadditive C] [BraidedCategory C]
+    {R : Type w} [CommRing R] [Linear R C] [MonoidalPreadditive C] [MonoidalLinear R C] :
+    (∀ {S T : C → Prop}, Separated R S T → ∀ {X Y : C}, Words S X → Words T Y →
+      ((∀ f : X ⟶ 𝟙_ C, f = 0) ∨ (∀ g : 𝟙_ C ⟶ Y, g = 0)) → ∀ f : X ⟶ Y, f = 0) ∧
+    (∀ {X Y Z : C} (i : X ⟶ Z) (p : Z ⟶ X) (j : Y ⟶ Z) (r : Z ⟶ Y),
+      i ≫ p = 𝟙 X → j ≫ r = 𝟙 Y → i ≫ r = 0 →
+      ∀ {a b : R}, (β_ Z Z).hom ≫ (β_ Z Z).hom = a • (β_ Z Z).hom + b • 𝟙 _ →
+        a • 𝟙 (X ⊗ Y) = 0 ∧ (IsUnit a → 𝟙 (X ⊗ Y) = 0)) ∧
+    (∀ {n : ℕ} {q q' : R}, q * q' = 1 →
+      (∀ a i j : Fin n, cross q q' (pair a a) i j = q * pair a a i j) ∧
+      (∀ {a b : Fin n}, a < b →
+        (∀ i j : Fin n, cross q q' (pair a b) i j = pair b a i j + (q - q') * pair a b i j) ∧
+        (∀ i j : Fin n, cross q q' (pair b a) i j = pair a b i j) ∧
+        (∀ i j : Fin n, cross q q' (cross q q' (pair a b)) i j
+          = (q - q') * pair b a i j + (1 + (q - q') ^ 2) * pair a b i j) ∧
+        (∀ {r : R}, cross q q' (cross q q' (pair a b)) = r • pair a b → q = q')) ∧
+      (∀ (f : Fin n → Fin n → R) (i j : Fin n),
+        cross q q' (cross q q' f) i j = (q - q') * cross q q' f i j + f i j)) ∧
+    ((Finset.univ.filter fun t : (Fin 3 ⊕ Fin 2) × (Fin 3 ⊕ Fin 2) =>
+      t.1.isLeft ≠ t.2.isLeft).card = 12) :=
+  ⟨fun {_ _} h {_ _} hX hY z f => Separated.no_maps h hX hY z f,
+    fun {_ _ _} i p j r ip jr ir {_ _} h =>
+      ⟨joined_crossing i p j r ip jr ir h, fun ha => no_joined_sum i p j r ip jr ir ha h⟩,
+    fun {_ q q'} hq =>
+      ⟨cross_equal q q',
+        fun {_ _} l => ⟨cross_mixes q q' l, cross_plain q q' l, turn_swaps hq l, fun {_} => turn_not_scalar hq l⟩,
+        cross_sq hq⟩,
+    twelve⟩
 
 end MathlibExt.StrandsJoined

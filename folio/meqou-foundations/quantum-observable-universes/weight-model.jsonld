@@ -22,7 +22,12 @@
     "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe",
     "papers/meqou-foundations/blocks/thm-comodule-universe",
     "papers/meqou-foundations/blocks/thm-aether-filtration",
-    "papers/meqou-foundations/blocks/prop-objects-with-duals"
+    "papers/meqou-foundations/blocks/prop-objects-with-duals",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-categorical-trace",
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/def-universal-frame"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-weight-model"

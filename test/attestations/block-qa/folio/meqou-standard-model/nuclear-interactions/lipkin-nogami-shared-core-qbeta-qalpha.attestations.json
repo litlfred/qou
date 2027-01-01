@@ -23,6 +23,21 @@
         "reviewed_at": "2026-12-09T23:54:00.099Z",
         "reviewed_sha": "00cdc0c931b9d7f35262191548cca2e38077da19",
         "notes": "Verified 1-to-1 structural correspondence between Items 1-4 of thm:lipkin-nogami-shared-core-qbeta-qalpha / prf:lipkin-nogami-shared-core-qbeta-qalpha and QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.lipkin_nogami_isobaric_and_alpha_package (Stage T2, 0 sorry, 0 custom axioms)."
+      },
+      {
+        "field_hash": {
+          "md": "7b67a25ba377",
+          "ts": "fb8749682f87",
+          "lean": "693f5369c57b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (proof-narrative-lean-equivalence:w9a1-lipkin-nogami, md=0b91398747c9), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

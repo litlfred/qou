@@ -73,6 +73,23 @@
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "evidence": "lean.ref QOU.Observations.TraceLocalityMeetsGsNonLocality.HasReconciliation (lean/QOU/Observations/TraceLocalityMeetsGsNonLocality.lean:35): class with no instances whose field 'markovLocality : ∀ (x : A) (n : ℕ), trM (x * generator n) = markovParameter * trM x' assumes the conclusion; nothing is proved about the Markov trace on H_n(q).",
         "notes": "Independent reviewer (did not author this block); thread 'Drain braids-and-knots proofs', bean qou-kmab."
+      },
+      {
+        "field_hash": {
+          "md": "e096f2a01c24",
+          "ts": "da81536293db",
+          "lean": "87662fc3b546",
+          "lean_statement": "71a1b7a62f4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): rescoped block proves single-crossing Markov locality; lean.ref QOU.Braiding.markov_locality_single_crossing (trace-locality-meets-gs-nonlocality.lean:25-44) derives sigma_inv = sigma - (q - qi)*1 from the Hecke quadratic relation over [CommRing K] [Ring A] [Algebra K A] (hecke_inv_eq) and proves tr(x * sigma_inv) = (z - (q - qi)) * tr x from K-linearity and tr(x * sigma) = z * tr x, replacing retired self-assuming HasReconciliation."
       }
     ],
     "voice-statement-no-interpretation": [

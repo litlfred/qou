@@ -18,7 +18,7 @@ $$
 $$
 
 *of $T(2,q)$, $q \in \{3, 5, 7\}$, along $r \in \{0.45, \dots, 0.02\}$
-(mpmath quadrature, 24 digits): $\int\kappa\, ds$ decreases monotonically to
+(24-digit numerical quadrature): $\int\kappa\, ds$ decreases monotonically to
 $4\pi$ ($\int\kappa/4\pi$ from $1.34$, $2.26$, $3.27$ down to $1.0003$,
 $1.003$, $1.014$), the infimum approached and never attained; $\oint\tau\, ds$
 and $\mathrm{Wr}$ both move across the family; and $\mathrm{Wr} +

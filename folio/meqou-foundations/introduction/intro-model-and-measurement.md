@@ -3,7 +3,7 @@ Everything described so far is mathematics. The words *:refterm[electron]{#meqou
 model, and a statement about them is a statement about those
 constructions. The physical content of the paper is located in one
 place: where a quantity computed in the model is set beside a measured
-one: the CODATA \cite{codata2022} fundamental constants, the Particle Data Group
+one: the CODATA \cite{codata2022} fundamental constants, the Particle Data Group \cite{pdg2024}
 tables, the AME2020 \cite{ame2020} atomic-mass evaluation. Those comparisons are the
 empirical claims, and the [Physical Observations](#meqou-empirics:chap:observations)
 chapter collects them.

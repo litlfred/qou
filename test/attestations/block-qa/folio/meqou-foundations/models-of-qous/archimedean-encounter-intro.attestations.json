@@ -653,6 +653,35 @@
         "severity": "major",
         "evidence": "'Geometry and algebra INDEPENDENTLY FORCE A UNIQUE outcome for the encounter' and, as the paragraph's closer, 'These two rigidities are EQUIVALENT.' A bare equivalence between Mostow rigidity and an SDP constraint qualification is asserted with no proof, citation or block pointer anywhere in the chapter. Chased per the 'superlative is a defect detector' rule and it is sitting on a substantively wrong statement: the block describes 'the Slater uniqueness condition ... ensures the selection problem has a single feasible interior point', but Slater's condition is the EXISTENCE of a strictly feasible point (a constraint qualification giving strong duality and dual attainment) - it says nothing about uniqueness, and there is no 'Slater uniqueness condition'.",
         "notes": "PROPOSED (not applied - the correction is mathematical): state what Slater actually gives ('the Slater condition guarantees a strictly feasible point, hence strong duality and dual attainment for the selection SDP') and downgrade the equivalence to what is argued ('the two rigidities play the same role here'), or cite the block that proves the equivalence."
+      },
+      {
+        "field_hash": {
+          "md": "d86559762020",
+          "ts": "7efbdb708ad3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/archimedean-encounter-intro.md:3 still states 'Geometry and algebra independently force a unique outcome for the encounter', 'the Slater uniqueness condition ... ensures the selection problem has a single feasible interior point', and 'These two rigidities are equivalent' (Slater's condition guarantees strict feasibility/strong duality, not uniqueness)."
+      },
+      {
+        "field_hash": {
+          "md": "faee57813be3",
+          "ts": "7efbdb708ad3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Corrected Slater's condition from false 'uniqueness / single feasible interior point' to strict feasibility and strong duality, and scoped Mostow rigidity and the pairing honestly."
       }
     ],
     "trap-nonspeakable": [

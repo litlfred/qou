@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-q-navier-stokes"
   ],
+  "cites": [
+    "references/tao2016"
+  ],
   "tags": [
     "definition",
     "navier-stokes",

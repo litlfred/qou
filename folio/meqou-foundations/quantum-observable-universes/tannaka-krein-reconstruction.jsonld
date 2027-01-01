@@ -16,7 +16,11 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
     "papers/meqou-foundations/blocks/def-quantum-su2",
-    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-tannaka-dual",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-tannaka-krein-reconstruction"

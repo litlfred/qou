@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Crossing energy of strange quark matter is purely antisymmetric",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/prop-crossing-energy-decomposition"
   ],
   "tags": [

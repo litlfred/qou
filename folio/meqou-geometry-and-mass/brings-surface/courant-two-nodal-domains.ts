@@ -2,6 +2,10 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:courant-two-nodal-domains",
+  lean: {
+    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.courant_two_nodal_domains_of_strict_third_domain_gap",
+    validation: "leanok",
+  },
   title: "Courant's nodal domain theorem for the first eigenvalue",
   uses: [],
   cites: ["courant-hilbert1953", "cheng1976"],
@@ -13,6 +17,7 @@ export default proposition({
   tracking: ["qou-eezr"],
   tags: ["spectral-geometry", "laplacian", "nodal-domains"],
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 variational core (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.courant_two_nodal_domains_of_strict_third_domain_gap`): proves the explicit orthogonal Courant test combination `u = m_2 f_1 - m_1 f_2` satisfies `m_2 m_1 - m_1 m_2 = 0`, `N_u > 0`, and `E_u <= lam_1 N_u`, ruling out a third nodal domain under strict Rayleigh minimality (`0` sorry). Continuum PDE unique continuation remains honestly cited via `provedIn` (`courant-hilbert1953`)." },
     {
       kind: "status",
       date: "2026-12-28",

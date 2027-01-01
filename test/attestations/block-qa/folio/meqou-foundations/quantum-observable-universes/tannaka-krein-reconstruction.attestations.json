@@ -298,6 +298,44 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:cited-results-in-lean at 2026-12-23T09:00:52.000Z (md 82632d13716e) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "cee9844ede93",
+          "ts": "5e983e2ff07b",
+          "lean": "c62d175664f8",
+          "lean_statement": "d941754e0d19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against QOU.tannaka_krein_reconstruction: items 1-2 (canonical R-bialgebra H_D and bijection Hom_Alg(H_D, B) <-> intertwining matrices M in M_n(B)) are unchanged; closing Tannakian scope exposition was polished for Option B clarity and L4b compliance.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "a0a56605ee27"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "901ed6e059a4",
+          "ts": "5e983e2ff07b",
+          "lean": "c62d175664f8",
+          "lean_statement": "d941754e0d19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w15",
+          "version": "v1"
+        },
+        "reviewed_tree": "7f56b3477177315b3222547df8e0313af59c8c3c",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 15) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1139,6 +1177,23 @@
         "severity": "minor",
         "evidence": "'The deformation parameter $q$ is entirely determined by the braiding.' - 'entirely' adds nothing to 'determined' and overstates a claim the block does not argue.",
         "notes": "fix applied: 'is entirely determined by the braiding' -> 'is determined by the braiding'."
+      },
+      {
+        "field_hash": {
+          "md": "a0a56605ee27",
+          "ts": "273b82d7435a",
+          "lean": "c62d175664f8",
+          "lean_statement": "d941754e0d19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of tannaka-krein-reconstruction.md: restated over [CommRing R] ('The parameter q there is fixed by the braiding through its eigenvalue on S^2 V'); 'entirely' removed.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ],
     "trap-nonspeakable": [

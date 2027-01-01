@@ -228,6 +228,22 @@
         },
         "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
         "evidence": "The field is now named; the duality items are OrderedRing.strong_duality_of_inv, which asks for inverses of positive elements. Statement unchanged otherwise."
+      },
+      {
+        "field_hash": {
+          "md": "3738ab1e2016",
+          "ts": "0ad7856c5e47",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a1-pullup",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T22:50:34.000Z",
+        "evidence": "Full read of confinement-nf-partial-proof.md and confinement-nf-partial-proof.lean: only the cross-reference link #meqou-annexes:thm:lp-duality-ordered-ring -> #meqou-foundations:thm:lp-duality-ordered-ring (and matching uses[] entry) changed under qou-axp1 Tranche A1; the proposition statement (T1/T2/T3 over any linearly ordered field) and QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof are unchanged."
       }
     ],
     "voice-scholarly-default": [
@@ -375,6 +391,23 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/meqou-standard-model/mass-theory/confinement-nf-partial-proof.lean:1",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "e5064e49dc89",
+          "ts": "1b63b8428119",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement is explicitly formulated for a finite linear program over R (or linearly ordered field), and confinement-nf-partial-proof-proof.md proves T_3 and T_1 via ordered-field Farkas and Goldman-Tucker convex averaging and T_2 from |Delta_resid| <= duality_gap = 0, matching its ordered-field LP domain."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1161,6 +1194,22 @@
         "severity": "minor",
         "evidence": "'**Fully proved**' twice, and 'matching the empirical closed form $D(u) = ...$ exactly'. The T_1 'fully proved' rests on a biconditional that is false in general (see the reported complementary-slackness error), and the 'exact' match consumes the empirical shifts 18 and 21 as inputs two sentences earlier.",
         "notes": "proposed: 'Proved modulo the LP-duality library' for T_1/T_3, and for the closed form: 'reproduces the empirical closed form, with the per-nucleon shifts 18 and 21 taken from the witness rather than derived here'."
+      },
+      {
+        "field_hash": {
+          "md": "e5064e49dc89",
+          "ts": "1b63b8428119",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review: rewritten and proved (confinement_nf_partial_proof) with the proved 12Z + 20N + 14 pole-order remark; '**Fully proved**' and 'matching the empirical closed form ... exactly' removed."
       }
     ],
     "trap-nonspeakable": [

@@ -70,6 +70,21 @@
         },
         "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
         "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "fc55c1041246",
+          "ts": "5b561b87d6c7",
+          "lean": "09b5b84a83df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (unchanged) is unchanged since prior pass (agent:credit-review-2026-12-29, md=d5af2ee97fa4), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ]
   }

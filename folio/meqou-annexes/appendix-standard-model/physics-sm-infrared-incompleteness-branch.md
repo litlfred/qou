@@ -1,4 +1,4 @@
-**Conjecture (Branch II of [the Physics Standard Model completeness formal question](#conj:physics-sm-completeness-against-qou)).** Under the low-energy flat-space operator projection $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}$ ($E \ll M_{H_2}(q_0)$, $\nabla q = 0$) of [the $\Lambda^{\mathrm{even}} K^5$ operator-exhaustion comparison theorem](#thm:qou-operator-exhaustion-vs-physics-sm) and [the Hecke realization conjecture](#conj:gauge-hecke-realization), at least one low-energy complement count is strictly positive:
+**Conjecture (Branch II of [the Physics Standard Model completeness formal question](#conj:physics-sm-completeness-against-qou)).** Under the low-energy flat-space operator projection $\mathcal{O}_{\mathrm{QOU}}^{\mathrm{IR,flat}}$ ($E \ll M_{H_2}(q_0)$, $\nabla q = 0$) of [the $\Lambda^{\mathrm{even}} K^5$ operator-exhaustion comparison theorem](#thm:qou-operator-exhaustion-vs-physics-sm) and [the Hecke realization conjecture](#meqou-foundations:conj:groupoid-hecke-realization), at least one low-energy complement count is strictly positive:
 
 $$
   0 \;<\; N_{\ker\rho_{G_{\mathrm{SM}}}}

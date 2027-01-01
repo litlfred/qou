@@ -20,7 +20,7 @@ theorem stokesJacobian_sub_hbar_ge {q : ℝ} (hq : 1 < q) :
       Real.exp (Real.log q) / (Real.log q) ^ 2 -
         1 / (1 - Real.exp (-Real.log q)) ^ 2 := by
     unfold stokesJacobian
-    simp only [hbarQ, hbarQAlg_eq_one_sub_div]
+    simp only [hbarQ, hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv', ← one_div]
     rw [Real.exp_log hq0, Real.exp_neg, Real.exp_log hq0, one_div q]
   rw [hsub]
   exact (stokesJacobian_sub_hbar_bounds (Real.log_pos hq)).1

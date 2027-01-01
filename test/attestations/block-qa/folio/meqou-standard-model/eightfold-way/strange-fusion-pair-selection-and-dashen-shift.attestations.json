@@ -71,6 +71,22 @@
         "reviewed_tree": "41712ebeeae2ea95c23c80ddffd0a066003c10ed",
         "evidence": "Read the block beside strange_fusion_pair_selection_and_dashen_shift_package, RadiativeRemainders.lean and RadiativeLogRemainder.lean.",
         "notes": "Reviewed by the agent that made the edit. Items 1 to 5 as before: item 5 is the two ring identities; its closing sentence on the logarithmic jet is not in the package theorem, as before. The added paragraph after the proof is outside the theorem and is sqrt_remainder, pade_remainder and log_one_add_cubic_bounds."
+      },
+      {
+        "field_hash": {
+          "md": "44e8873814a1",
+          "ts": "c4247e2a8f51",
+          "lean": "434c83cd0aa5",
+          "lean_statement": "18d2d96e4de9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified items 1-5 of thm:strange-fusion-pair-selection-and-dashen-shift and its inline proof match QOU.EightfoldWay.StrangeFusionPairSelectionAndDashenShift.strange_fusion_pair_selection_and_dashen_shift_package; only citation placement (\\cite{jimbo1986} removal and \\cite{dashen1969} move in commit 5e5dd33c53d) changed since prior pass 77a858fcfd40."
       }
     ]
   }

@@ -307,7 +307,12 @@ def _main() -> int:
         "has_independent_expected_value": False,
     })
 
-    out = w.save()
+    out = w.save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": "categorical H_4 Wedderburn, S_4->S_3 restriction, Frobenius reciprocity, and KLR positivity structure; never reads q0",
+        }
+    )
     print(f"Witness emitted: {out.name}")
     return 0
 

@@ -134,9 +134,9 @@ def main() -> int:
         sig_ck = SIGMA_R_CANON / uk          # σ(c_k) = σ_R / u^k
         rel_unc = sig_ck / abs(ck[k])        # σ(c_k)/|c_k|
         det = rel_unc < 1
-        print(f"    {k:>2} {float(abs(ck[k])):>14.4g} {float(uk):>11.3e} "
-              f"{float(term):>11.3e} {float(sig_ck):>11.3e} "
-              f"{float(rel_unc):>11.3e}  {'YES' if det else 'no'}")
+        print(f"    {k:>2} {mp.nstr(abs(ck[k]), 4):>14} {mp.nstr(uk, 4):>11} "
+              f"{mp.nstr(term, 4):>11} {mp.nstr(sig_ck, 4):>11} "
+              f"{mp.nstr(rel_unc, 4):>11}  {'YES' if det else 'no'}")
         rung_rows.append({
             "k": k, "abs_ck": mp.nstr(abs(ck[k]), 6), "uk": mp.nstr(uk, 4),
             "term": mp.nstr(term, 4), "sigma_ck": mp.nstr(sig_ck, 4),
@@ -164,8 +164,8 @@ def main() -> int:
     rel_unc_c4 = SIGMA_R_CANON / u4_term
     n_anchors_c4 = rel_unc_c4**2          # √N reduction ⇒ N = (σ/|c|u^k)²
     print("\n  PART D: does MULTI-ANCHOR rescue c_4?")
-    print(f"    σ(c_4)/|c_4| per anchor      = {float(rel_unc_c4):.3e}")
-    print(f"    independent anchors needed   = (that)²  ≈ {float(n_anchors_c4):.3e}")
+    print(f"    σ(c_4)/|c_4| per anchor      = {mp.nstr(rel_unc_c4, 4)}")
+    print(f"    independent anchors needed   = (that)²  ≈ {mp.nstr(n_anchors_c4, 4)}")
     print(f"    feasibility cap              = {FEASIBILITY_ANCHOR_CAP}")
     print("    → there is ONE neutron Q-value; other q-anchors derive from the")
     print("      same CAL inputs and u barely varies across them, so the")

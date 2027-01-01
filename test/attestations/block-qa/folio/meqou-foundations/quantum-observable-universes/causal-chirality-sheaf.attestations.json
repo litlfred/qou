@@ -40,6 +40,22 @@
         },
         "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
         "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
+      },
+      {
+        "field_hash": {
+          "md": "685bf8b8ff63",
+          "ts": "e4342c1eb0e6",
+          "lean": "a02b60f98beb",
+          "lean_statement": "ac9983a340cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:causal-chirality-sheaf (.md, -proof.md, and QOU/PreTranscription/T2CausalChiralitySheaf.lean): QOU.PreTranscription.T2CausalChiralitySheaf.VacuumPresheaf.causal_chirality_sheaf bundles both numbered items over a bounded distributive lattice — functoriality of the root presheaf {u // u^2 + delta_a u + 1 = 0} under restriction maps, and BinaryGluing + Subsingleton (V.ring bot) implying IsJoinSheaf and unique binary section gluing on a sup b."
       }
     ]
   }

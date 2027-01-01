@@ -373,6 +373,20 @@
         "severity": "minor",
         "evidence": "\"only the small-rank rows ($\\lambda \\in \\{(n), (n-1,1), (n-2,2)\\}$) carry non-negligible Frobenius mass at $q_0$\" is a reflex three-item set that the blocks this preamble introduces contradict. prop:he4-two-row-dominance (n=12) gives the top block as (9,3) = (n-3,3) at 29.0% and (8,4) = (n-4,4) at 23.6% — 52.6% of the trace sits OUTSIDE the three listed shapes, while (n-2,2) = (10,2) carries only 13.5%. rem:hecke-radical-is-temperley-lieb states the correct rule: every shape with at most two rows survives (weights of >=3-row partitions vanish identically as rational functions of q), which is a stratum, not a triple.",
         "notes": "NOT fixed (the claim is mathematical and its correction changes meaning). Proposed fix: \"only the two-row shapes ($\\ell(\\lambda) \\le 2$) carry Frobenius mass at $q_0$; the weight of any partition with three or more rows vanishes identically.\""
+      },
+      {
+        "field_hash": {
+          "md": "4fb3efd88931",
+          "ts": "47ab39e7bc70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch18",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review: false three-shape list {(n), (n-1,1), (n-2,2)} replaced by the exact two-row stratum statement (every Schur function with more than two rows vanishes at r = 2)."
       }
     ],
     "trap-closing-aphorism": [

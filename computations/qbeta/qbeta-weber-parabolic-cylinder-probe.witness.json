@@ -1,13 +1,13 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T00:07:58.372891+00:00",
-  "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
-  "durationMs": 98,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T23:52:41.190434+00:00",
+  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "durationMs": 15,
   "computation": "qbeta-weber-parabolic-cylinder-probe",
   "scriptFile": "qbeta_weber_parabolic_cylinder_probe.py",
-  "scriptHash": "35ef35bc7654",
-  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+  "scriptHash": "81bab8648e44",
+  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-50"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -36,5 +39,8 @@
     "fitted_A": "2.0",
     "fitted_B": "12.1296931875377237574",
     "implied_C_if_c4_is_minus1": "-22.0"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "derives Weber/parabolic-cylinder ODE parameters from the proton-anchored Sturm-Liouville empirical c_3 scaffold"
 }

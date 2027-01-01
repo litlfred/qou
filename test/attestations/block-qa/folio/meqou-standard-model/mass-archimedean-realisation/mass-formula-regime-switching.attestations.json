@@ -537,6 +537,22 @@
         "severity": "major",
         "evidence": "'This is not double counting.' is a standalone assert-by-denial defending against an objection the block never states, and the follow-up 'Each regime merely selects the convergent limits of the exact unified mass functional' restates rather than argues. The positive fact is available and stronger: the three cases partition the mass number (A = 2, 3 <= A <= 4, A >= 5), so no isotope is evaluated twice.",
         "notes": "Proposed (structural — it changes what the paragraph argues, not just its wording): replace the two sentences with 'The three cases partition A, so each isotope is evaluated in exactly one regime.' If instead the intended claim is that the regimes are asymptotic limits of one functional, that functional has to be named and the limits shown; as written 'the exact unified mass functional' is asserted, not exhibited."
+      },
+      {
+        "field_hash": {
+          "md": "4248b661d99a",
+          "ts": "6b4143ff9268",
+          "lean": "a84263e4c479",
+          "lean_statement": "d009ab163487"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rhetorical negation-contrast ('This is not double counting...') removed; post-hoc selection and fitting scope stated directly."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -675,6 +691,22 @@
         "severity": "minor",
         "evidence": "'the EXACT UNIFIED mass functional' asserts the existence of a single exact functional of which the three regimes are convergent limits. Nothing in the block or the piecewise formula exhibits it, and the regime boundaries are where the two candidate evaluations cross over rather than where a limit is taken. 'merely' further de-weights a step that is doing all the work.",
         "notes": "Proposed: drop 'exact unified' or cite the block that constructs the functional."
+      },
+      {
+        "field_hash": {
+          "md": "4248b661d99a",
+          "ts": "6b4143ff9268",
+          "lean": "a84263e4c479",
+          "lean_statement": "d009ab163487"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: unbacked superlatives ('the exact unified mass functional', 'merely') removed."
       }
     ],
     "trap-nonspeakable": [

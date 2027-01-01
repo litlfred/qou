@@ -7,7 +7,7 @@ export default definition({
   lean: { ref: "qou:QOU.BraidKnot.KnotOperatorEnergy",
     validation: "not_checked",
   },
-  uses: ["meqou-foundations:def:categorical-hamiltonian", "meqou-standard-model:def:stable-atom"],
+  uses: ["meqou-foundations:def:categorical-hamiltonian"],
   cites: [],
   tags: [
     "knot-operator",

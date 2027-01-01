@@ -96,8 +96,7 @@ export default chapter({
         "shell-closure-nf-term-count-table2-data",
         "shell-closure-nf-term-count-table1-data",
         "palindromicity-orbital-type",
-        "palindromicity-orbital-type-table2-data",
-        "palindromicity-orbital-type-table1-data",
+        "palindromicity-orbital-type-proof",
       ],
     }),
 
@@ -195,6 +194,8 @@ export default chapter({
         "h2s-angle-s3-braid-holonomy",
         "kutzelnigg-hybridization-and-zero-fit-lvap",
         "kutzelnigg-hybridization-and-zero-fit-lvap-proof",
+        "core-valence-koszul-hybridization-and-bond-angles",
+        "core-valence-koszul-hybridization-and-bond-angles-proof",
         "ice-pauling-residual",
         "ice-pauling-residual-proof",
       ],

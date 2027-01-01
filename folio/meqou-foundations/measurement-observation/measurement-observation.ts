@@ -29,6 +29,9 @@ export default chapter({
         "curved-hodge-dirac-square",
         "twisted-plaquette-curvature",
         "double-slit-aharonov-bohm",
+        "ghz-peres-mermin-and-su2-braid",
+        "ghz-peres-mermin-and-su2-braid-proof",
+        "ghz-peres-mermin-and-su2-braid-comparison",
       ],
     }),
     section({

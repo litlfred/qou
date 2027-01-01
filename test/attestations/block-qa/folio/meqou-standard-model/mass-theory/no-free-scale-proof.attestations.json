@@ -41,6 +41,21 @@
         "severity": "minor",
         "evidence": "no-free-scale-proof.md closing paragraph claims items 2-4 are checked 'over a commutative ring (a domain for the sign in item 3)', but the referenced no_free_scale_statement assumes [IsDomain R] for all conjuncts, and the closing group sentence and the eigenvalue/q ↦ -q step are not in the Lean. The item-by-item arguments themselves are correct and explanatory; Item 1 also writes λ^{-l}λ^{2l}λ^{-2l} using the length scale λ as the group parameter, which conflates notation.",
         "notes": "Lean (preferred, keeps generality): drop the global [IsDomain R] from no_free_scale_statement and take the sign conjuncts under an explicit domain hypothesis (e.g. 'IsDomain R → (l = 1 ∨ l = -1) ∧ (l = -1 → h' = -h)' or a hdom : ∀ a b : R, a*b = 0 → a = 0 ∨ b = 0), add hecke_rescale_rigid's 'l^2 = 1 ∧ l*h' = l^2*h' as a conjunct, and add hh : h*q = q^2 - 1 (q*qi = 1) with conjunct h' * (-q) = (-q)^2 - 1 for the q ↦ -q reading. Wording: move the 'Consequently ... generates {q, q⁻¹, -q, -q⁻¹}' sentence into the Reading paragraph (or state the domain hypothesis in the header), and say 'weight l on lengths and -l on energies'."
+      },
+      {
+        "field_hash": {
+          "md": "5107bf73babe",
+          "ts": "eb118f3266b1"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:no-free-scale, companion proof block for prop:no-free-scale); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-substantive": [

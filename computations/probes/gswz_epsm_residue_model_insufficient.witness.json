@@ -3,7 +3,7 @@
  "probe": "gswz_epsm_residue_model_insufficient_probe",
  "engine": "python3-int-exact",
  "scriptFile": "gswz_epsm_residue_model_insufficient_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
  "beans": [
   "qou-y3xv",
   "qou-9p9y"
@@ -33,5 +33,11 @@
    ]
   }
  },
- "scope": "NEGATIVE about my own merged claim. Addendum 24 answered the per-factor existence question with a lattice computation that merges symbols by RESIDUE; the product U is indexed by distinct FIELD ELEMENTS, and 50% of built symbols are distinct elements sharing a residue, so the model is not a harmless approximation and the existence claim is NOT established. Unaffected: the criterion correction itself (a derivation), every merged per-m verdict on xi (whose two symbols have distinct residues, checked), the Lean, and the alpha-order result. OPEN: whether a per-ELEMENT representative exists at any m >= 3 -- strictly harder, not answered here."
+ "scope": "NEGATIVE about my own merged claim. Addendum 24 answered the per-factor existence question with a lattice computation that merges symbols by RESIDUE; the product U is indexed by distinct FIELD ELEMENTS, and 50% of built symbols are distinct elements sharing a residue, so the model is not a harmless approximation and the existence claim is NOT established. Unaffected: the criterion correction itself (a derivation), every merged per-m verdict on xi (whose two symbols have distinct residues, checked), the Lean, and the alpha-order result. OPEN: whether a per-ELEMENT representative exists at any m >= 3 -- strictly harder, not answered here.",
+ "scriptHash": "0a0ae3166c81",
+ "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+ "computedAt": "2026-12-30T18:04:06.058828+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "exact F_25 vs p-adic field-element collision measurement; never reads q0"
 }

@@ -5,7 +5,8 @@ export default proposition({
   title:
     "Habiro–Markov bridge via Pochhammer factorisation",
   lean: {
-    ref: "qou:QOU.BraidKnot.HabiroPochhammerBridge",
+    ref: "qou:QOU.BraidKnot.habiro_pochhammer_bridge_complete",
+    validation: "leanok",
   },
   uses: [
     "prop:habiro-precision-ladder-equivalence",

@@ -43,7 +43,7 @@ Niemi found stable knotted solitons in a classical field theory
 rings in water and watched them evolve \cite{kleckner2013}, and Kedia,
 Bialynicki-Birula, Peralta-Salas and Irvine constructed knotted
 solutions of Maxwell's equations \cite{arxiv-1302.0342v1}. Closest to
-this chapter, Joel Avrin modelled the elementary fermions by twisted
+this chapter, Jack S. Avrin modelled the elementary fermions by twisted
 bands whose boundaries are the unknot and the trefoil, an independent
 knot-to-particle dictionary \cite{avrin-2012}. Two algebraic programmes
 also assign elementary particles to quantum knots or three-strand

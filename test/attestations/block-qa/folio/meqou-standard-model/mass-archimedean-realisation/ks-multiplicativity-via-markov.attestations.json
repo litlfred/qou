@@ -653,6 +653,21 @@
         "severity": "minor",
         "evidence": "The closer 'It avoids the wall-crossing archimedean apparatus entirely.' pairs an unqualified 'entirely' with a superiority claim over the cited work, the same construction as the sibling rem:ks-finiteness-via-diamond-lemma ('avoids this assumption completely') in this batch.",
         "notes": "proposed: 'No wall-crossing archimedean apparatus enters the argument.' Not applied inline because the two sibling KS-shortcut remarks should be de-inflated together for consistent register."
+      },
+      {
+        "field_hash": {
+          "md": "16bac2ca4b2f",
+          "ts": "870fd3bfbc84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of ks-multiplicativity-via-markov.md: 'It avoids the wall-crossing archimedean apparatus entirely.' replaced by 'No wall-crossing or archimedean input is used.'",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ],
     "trap-nonspeakable": [

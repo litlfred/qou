@@ -87,6 +87,7 @@ def main() -> int:
         lep[f"order_{order}"] = {"coefficients_MeV": [mp.nstr(c[k], 8) for k in range(order)],
                                  "max_abs_closure_residual_MeV": mp.nstr(max(abs(x) for x in res), 6)}
 
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
 
     wb = WitnessBuilder("heavy-residual-shape-diagnostic", engine="mpmath", output_dir=HERE)
@@ -107,7 +108,7 @@ def main() -> int:
         "citation": "AME2020 (Wang et al., Chin. Phys. C 45, 030003, 2021)",
     })
     wb.add_assertion("residual_rows_present", 1 if len(rows) > 2000 else 0, 1, 0, source="L1 residuals captured")
-    wb.save()
+    wb.save({"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     for k, v in bands.items():
         print(k, v)
     for k, v in ibands.items():

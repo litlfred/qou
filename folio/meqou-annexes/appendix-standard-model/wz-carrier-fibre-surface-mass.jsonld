@@ -15,13 +15,14 @@
   "title": "$W$ and $Z$ carrier masses on their fibre surfaces: $M_Z/M_W = (P_3/P_2)\\,([2]_q/2)^2$",
   "uses": [
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
-    "papers/meqou-standard-model/blocks/prop-torus-link-t2n-genus"
+    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus"
   ],
   "cites": [
     "references/atiyah1988",
     "references/kassel2008",
     "references/turaev1994",
-    "references/lickorish1997"
+    "references/lickorish1997",
+    "references/degrassi-gambino-giardino2015"
   ],
   "tags": [
     "appendix",

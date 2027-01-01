@@ -24,7 +24,7 @@
     "beyond-standard-model",
     "braiding"
   ],
-  "leanRef": "qou:MathlibExt.StrandsJoined.joined_crossing",
+  "leanRef": "qou:MathlibExt.StrandsJoined.strands_joined_complete",
   "text": "strands-joined.md",
   "provenance": "authored"
 }

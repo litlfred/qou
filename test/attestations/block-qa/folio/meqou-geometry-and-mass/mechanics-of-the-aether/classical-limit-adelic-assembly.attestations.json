@@ -390,6 +390,21 @@
         "severity": "major",
         "evidence": "Block-final line was 'The classical continuum is a low-resolution shadow of the unglued adelic motives.' - a metaphorical quotable closer restating the immediately preceding 'retaining only the real-valued shadow'.",
         "notes": "FIXED, merged with the preceding sentence: 'This is the rigorous mechanism behind the loss of quantum information. The classical continuum is a low-resolution shadow of the unglued adelic motives.' -> 'That collapse is the loss of quantum information: the classical continuum sees only the archimedean projection of the unglued adelic motives.' Content kept (mechanism = phase collapse; continuum = projection of the unglued adelic motives); the metaphor-as-closer and the announced significance are gone. Math delimiters re-checked."
+      },
+      {
+        "field_hash": {
+          "md": "5c129dbd4505",
+          "ts": "8b96351c575e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of classical-limit-adelic-assembly.md: 'low-resolution shadow' closer replaced by 'That collapse is the loss of quantum information: the classical continuum sees only the archimedean projection of the unglued adelic motives.'",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-meta-commentary": [
@@ -426,6 +441,21 @@
         "severity": "major",
         "evidence": "'This is the rigorous mechanism behind the loss of quantum information.' - announces the significance of the sentence before it rather than adding content.",
         "notes": "FIXED in the same edit (see trap-closing-aphorism): the announcement is now the subject of a substantive sentence rather than a stand-alone 'This is the ... mechanism behind ...' claim."
+      },
+      {
+        "field_hash": {
+          "md": "5c129dbd4505",
+          "ts": "8b96351c575e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of classical-limit-adelic-assembly.md: standalone 'This is the rigorous mechanism behind...' announcement merged cleanly into the substantive closing sentence.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-performed-warmth": [
@@ -462,6 +492,21 @@
         "severity": "minor",
         "evidence": "'the RIGOROUS mechanism behind the loss of quantum information' - a rigour claim in a remark that supplies no proof, and 'preferred reading' in the lead.",
         "notes": "FIXED: 'rigorous' removed in the merge above. 'preferred reading' left in the bold lead - it is an editorial signpost about which of two equivalent presentations to use, not a strength claim."
+      },
+      {
+        "field_hash": {
+          "md": "5c129dbd4505",
+          "ts": "8b96351c575e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of classical-limit-adelic-assembly.md: unsubstantiated 'rigorous' intensifier removed.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

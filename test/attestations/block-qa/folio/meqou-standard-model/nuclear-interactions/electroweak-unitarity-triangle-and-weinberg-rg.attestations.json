@@ -24,6 +24,22 @@
         "reviewed_at": "2026-12-09T05:30:00.000Z",
         "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
         "evidence": "Verified 1-to-1 correspondence between Items 1-4 of thm:electroweak-unitarity-triangle-and-weinberg-rg (and prf:electroweak-unitarity-triangle-and-weinberg-rg) and the four conjuncts of QOU.StandardModel.ElectroweakTriangleAndWeinbergRG.electroweak_triangle_and_weinberg_rg_package over [CommRing R] at Stage T2 (0 sorry, 0 custom axioms, 0 Matrix, 0 ModuleCat, 0 [Field], 0 R)."
+      },
+      {
+        "field_hash": {
+          "md": "6a9841e77c86",
+          "ts": "20f9804e5b85",
+          "lean": "f2a5c717505a",
+          "lean_statement": "97e520504be8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of thm:electroweak-unitarity-triangle-and-weinberg-rg (.md, prf:electroweak-unitarity-triangle-and-weinberg-rg, and sibling electroweak-unitarity-triangle-and-weinberg-rg.lean / QOU/StandardModel/ElectroweakTriangleAndWeinbergRG.lean): electroweak_triangle_and_weinberg_rg_package proves all 4 numbered items over [CommRing R] (0 sorry): (1) skew-Cayley CKM cleared row norm-squares D^2, pairwise orthogonality 0, det M = D^3, and N_{ub}(a,0,c) = 2ac; (2) cleared V-A neutron decay rate 2 Γ_n = f_C ρ_out (1 + 3 λ_1^2) Γ_{00} and bilinear update split; (3) one-loop SU(5) Weinberg difference B_1 - B_2 = 220 - 2 N_H and orthogonal sum 5 B_1(3,1) + 3 B_2(3,1) = 330; and (4) cleared sin^2 θ_W flow 8 N_W - 3 D_W = -15(b_1 - b_2)L and proton-lifetime elimination 115(u_U + 123t) - 333(u_U - 95t) + 218(u_U - 210t) = 0."
       }
     ]
   }

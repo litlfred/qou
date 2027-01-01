@@ -10,7 +10,7 @@
     "sections": 21,
     "arxiv": "1501.01574v3"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Knot Cabling and the Degree of the Colored Jones Polynomial",
   "author": [
     {
@@ -30,5 +30,8 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1501.01574",
-  "note": "arXiv:1501.01574 [math.GT]. arXiv preprint (metadata verified via arXiv API). Held at library/arxiv-1501.01574v3/. Rated supporting in the bean qou-jl8h library relevance triage (colored Jones degree and slopes under cabling)."
+  "note": "arXiv:1501.01574 [math.GT]. Published in New York J. Math. 21 (2015), 905-941; arXiv preprint metadata verified via arXiv API. Held at library/arxiv-1501.01574v3/. Rated supporting in the bean qou-jl8h library relevance triage (colored Jones degree and slopes under cabling).",
+  "container-title": "New York Journal of Mathematics",
+  "volume": "21",
+  "page": "905-941"
 }

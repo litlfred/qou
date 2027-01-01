@@ -16,11 +16,14 @@
   "uses": [
     "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression",
     "papers/meqou-annexes/blocks/conj-os-reflection-positivity-from-reeb",
-    "papers/meqou-annexes/blocks/prop-thermal-reflection-positivity-haar"
+    "papers/meqou-geometry-and-mass/blocks/prop-haar-state-thermal-reflection-positivity"
   ],
   "cites": [
     "references/gross-wilczek1973",
-    "references/politzer1973"
+    "references/politzer1973",
+    "references/nielsen1981",
+    "references/hughes1980",
+    "references/hughes1981"
   ],
   "tags": [
     "standard-model",

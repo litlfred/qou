@@ -70,6 +70,66 @@
         },
         "reviewed_tree": "4fd1ec1dfa92023e1f014c066f262e036fc80f76",
         "evidence": "Re-review after the 2026-12-29 edit: '{3,5,7}' is now called the three cabling-indecomposable indices, and a sentence scopes their reading as generations to the retired odd ladder N39. The mathematical content (genus-4 window, Adams semigroup, partition {3,5,7} u {9} with |{3,5,7}| = 3) is unchanged and matches bring_seifert_adams_primitive_generations_eq_three."
+      },
+      {
+        "field_hash": {
+          "md": "596c8dbd5f42",
+          "ts": "54763b9e28b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (52cf402ab5bf) is unchanged since prior pass (agent:rt3-rank2-review-2026-12-29, md=d1d11887cf0e), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "12b99687ede2",
+          "ts": "54763b9e28b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:01:00.000Z",
+        "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "77d252fdc4ff",
+          "ts": "54763b9e28b8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-phase2-vol012-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:22:00.000Z",
+        "reviewed_tree": "f6bac69c97a1e35f44e7e7caec1e22b3aa262c65",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired N-table reference cleanup: Replaced retired N39 anchor reference with plain prose 'superseded odd-winding torus-knot ladder'; mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "9166e5eb3b95",
+          "ts": "a987809c148d",
+          "lean": "e08957835bde",
+          "lean_statement": "52cf402ab5bf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ]
   }

@@ -5,5 +5,5 @@ export default prose({
   label: "prose:sm-fc-handedness",
   title: "Left and right",
   cites: ["tong-sm-lectures"],
-  uses: ["def:standard-model", "prop:sm-handedness"],
+  uses: ["def:standard-model", "prop:sm-handedness", "prop:sm-constituents-complete"],
 });

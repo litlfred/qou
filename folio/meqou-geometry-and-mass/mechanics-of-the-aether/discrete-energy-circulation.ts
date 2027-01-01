@@ -4,8 +4,8 @@ export default proposition({
   label: "prop:discrete-energy-circulation",
   title: "Energy and circulation on a finite $2$-complex",
   lean: {
-    ref: "qou:QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation",
-    validation: "not_checked",
+    ref: "qou:QOU.FluidDynamics.DEC.Complex2.discrete_energy_circulation_complete",
+    validation: "leanok",
   },
   proofs: ["prf:discrete-energy-circulation"],
   tags: ["navier-stokes", "energy", "circulation", "discrete-exterior-calculus"],

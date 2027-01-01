@@ -18,4 +18,12 @@ export default remark({
     "meqou-foundations:rem:yekutieli-stokes",
     "prop:confinement-operator-selection",
   ],
+  authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Wave-17 Track-2 Pillar 7 generic-QOU sphaleron, Sakharov, and ADM cogenesis pullback (#22098): added exact (r_V, N_g, N_H) sphaleron envelope 4/(3 r_V + 4) < C_sph < 4/(3 r_V + 2), universal nu_R equilibrium 1/(r_V + 1), algebraic Sakharov three-condition and CPT/unitarity uniform-B no-go exhaustion, and unique (r_V, r_D) = (3, 7) cogenesis lock straddling Planck Omega_DM/Omega_b = 5.364. Backed by QOU.StandardModel.GenericQOUSphaleronSakharovAndCogenesisPullbackBridge and dual-engine witness (max_rel_diff 5.30e-117, 0 fits, 0 fake retirements).",
+      see: "docs/audits/2026-12-30-vol1234-wave17-track2-bring-and-ae.md",
+    },
+  ],
 });

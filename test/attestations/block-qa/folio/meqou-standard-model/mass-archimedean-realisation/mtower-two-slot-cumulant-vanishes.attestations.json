@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "8b2c2872590baef396e76254fc7e06147ccbf07c",
         "evidence": "Two-slot cumulant factorisation on H_3 with Markov weights matches two_slot_cumulant; verified 2026-11-30, not re-checked here."
+      },
+      {
+        "field_hash": {
+          "md": "e3b072522196",
+          "ts": "75a1248aebc2",
+          "lean": "3563e3a1abd8",
+          "lean_statement": "dae6d9740751"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave4-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): mtower-two-slot-cumulant-vanishes.md matches QOU.MassTheory.Backing.MtowerMarkovMoves.two_slot_cumulant (MtowerMarkovMoves.lean:143-156) over any CommRing R with q*qi = 1, IsUnit (q^2 + 1), and IsUnit (q^4 + q^2 + 1): markovTrace3 factorises on (a + b σ_0)(c + d σ_1) for all z, a, b, c, d ∈ R; -proof.md matches markovWeights_two_slot_factor and markovWeights_markov_σ1 (0 sorry)."
       }
     ]
   }

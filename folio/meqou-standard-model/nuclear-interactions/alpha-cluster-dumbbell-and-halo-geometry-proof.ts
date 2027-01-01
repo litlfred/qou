@@ -7,7 +7,7 @@ export default proof({
     "Decidable $\\Lambda_{\\mathrm{FCC}}$ clique and octahedral void enumeration, cubic monotonicity enclosures, cleared Lane--Thomas threshold elimination, and Ikeda clique-hinge identities",
   uses: [
     "prop:alpha-cluster-dumbbell-and-halo-geometry",
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
   ],
   lean: {
     ref: "qou:QOU.Nuclear.AlphaClusterDumbBellAndHaloGeometry.alpha_cluster_dumbbell_and_halo_geometry_package",

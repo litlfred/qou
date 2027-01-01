@@ -12,7 +12,7 @@
   ],
   "label": "rem:alpha-cluster-dumbbell-and-halo-geometry-comparison",
   "kind": "remark",
-  "title": "Zero-parameter $85$-dps ${}^8\\mathrm{Be} \\to 2\\alpha$ R-matrix resonance width, ${}^6\\mathrm{Li}$ halo $12 / 12$ fusion sign scorecard, and Ikeda $3\\alpha / 4\\alpha$ cluster-ring benchmarks",
+  "title": "Zero-parameter $85$-dps ${}^8\\mathrm{Be} \\to 2\\alpha$ R-matrix resonance width, ${}^6\\mathrm{Li}$ halo $12 / 12$ fusion sign comparison, and Ikeda $3\\alpha / 4\\alpha$ cluster-ring benchmarks",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry",
     "papers/meqou-standard-model/blocks/prop-level-3a-two-row-isobaric-parabola",

@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:trace-ledger",
-  title: "The trace ledger: four traces, one Markov trace, and where the Euler characteristic is not",
+  title: "The trace catalogue: four traces, one Markov trace, and where the Euler characteristic is not",
   interprets: "meqou-geometry-and-mass:prop:markov-trace-frobenius-selection",
   uses: [
     "meqou-foundations:def:chern-character",

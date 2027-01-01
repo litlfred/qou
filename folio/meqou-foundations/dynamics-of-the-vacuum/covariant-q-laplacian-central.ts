@@ -3,8 +3,8 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:covariant-q-laplacian-central",
   title: "The covariant $q$-Laplacian commutes with $\\mathcal{U}_q(\\mathfrak{sl}_2)$",
-  lean: { ref: "qou:QOU.QuantumGroup.CovariantQLaplacian.casimir_isEndo",
-    validation: "not_checked",
+  lean: { ref: "qou:QOU.QuantumGroup.CovariantQLaplacian.covariant_q_laplacian_central",
+    validation: "leanok",
   },
   uses: ["def:covariant-q-laplacian"],
   proofs: ["prf:covariant-q-laplacian-central"],

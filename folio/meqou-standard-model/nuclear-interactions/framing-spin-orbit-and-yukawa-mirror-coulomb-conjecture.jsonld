@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
     "papers/meqou-standard-model/blocks/conj-strong-charge-symmetric",
-    "papers/meqou-standard-model/blocks/conj-site-packed-charge"
+    "papers/meqou-standard-model/blocks/def-site-packed-charge"
   ],
   "cites": [
     "references/mayer1949",

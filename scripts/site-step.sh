@@ -232,6 +232,7 @@ document)
     --index "Glossary=#sec:glossary-monoidal"
     --index "Notation register=#sec:notation-register-section"
     --index "Index of definitions=#sec:definition-index"
+    --index "How to build & verify=../../how-to-build/"
   )
   # The platform renderer resolves `:val[…]` only through a value registry the
   # content repository configures (scripts/preload-registry.ts). Without the
@@ -303,6 +304,15 @@ accuracy)
   # should also have an en/ version an be properly harnessed"). No redirect from
   # the old /accuracy/ (owner, 2026-11-28: "Breaking changes are okay. Clean break").
   python3 scripts/generate-accuracy-scorecard.py --html-out "$DIR/en/accuracy/index.html"
+  python3 -I - "$DIR/en/accuracy/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    note = '<p>Reproduce every witness, Lean 4 proof, and typeset PDF from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md">docs/HOW-TO-BUILD.md</a>.</p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        p.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
   python3 scripts/generate-accuracy-scorecard.py --check --qa-report \
     || echo "::warning::site-step accuracy: --check failed (reported, not gated; see test/results/compute-qa/accuracy-scorecard.json)"
   ;;
@@ -319,6 +329,15 @@ beans)
   set +e; bun run "$BOARD" --repo . --out "$DIR/en/beans" --title "Work plan" \
     --blocks-out "$DIR/assets/work-items/blocks.json"; rc=$?; set -e
   [ "$rc" = 3 ] && { echo "== site-step beans SKIPPED: no bean store is mounted."; exit 0; }
+  python3 -I - "$DIR/en/beans/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    note = '<p>Reproduce every witness, Lean 4 proof, and typeset PDF from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a>.</p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        p.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
   exit "$rc"
   ;;
 qa)
@@ -328,6 +347,15 @@ qa)
     exit 0
   fi
   bun run "$QAPAGE" --repo . --out "$DIR/en/qa"
+  python3 -I - "$DIR/en/qa/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    note = '<p class="sv-sub">Reproduce every QA check, Lean 4 proof, 80-dps witness, and typeset PDF locally (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a>.</p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        p.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
   ;;
 lean)
   case "${QOU_LEAN_RENDERER:-store}" in
@@ -343,13 +371,43 @@ lean)
     for pair in $LEAN_PACKAGES; do
       pkg=${pair%%:*}; paper=${pair#*:}
       rm -rf "$DIR/en/lean/$pkg"; mv "$STAGE/en/lean/$pkg" "$DIR/en/lean/$pkg"
+      python3 -I - "$DIR/en/lean/$pkg/index.html" <<'PY'
+import pathlib, sys
+p = pathlib.Path(sys.argv[1])
+if p.is_file():
+    s = p.read_text(encoding="utf-8")
+    link = '  <a class="lkg-howto" href="../../../how-to-build/" style="font-size:.85rem;white-space:nowrap">How to build &amp; verify</a>\n'
+    anchor = '  <form id="search"'
+    if "how-to-build/" not in s and anchor in s:
+        p.write_text(s.replace(anchor, link + anchor, 1), encoding="utf-8")
+PY
       if [ -f "$DIR/en/lean/$pkg/data/index.json" ]; then
         n=$(python3 -I -c 'import json,sys;t=json.load(open(sys.argv[1]))["totals"];print("{:,} modules, {:,} declarations".format(t["modules"],t["decls"]))' "$DIR/en/lean/$pkg/data/index.json")
       else
         n="not yet in the Lean store"
       fi
       title=$(python3 -I -c 'import json,sys;d=json.load(open("qou.json"));print(next((x["coverage"]["visualiser"][0]["title"] for x in d["directories"] if x["path"]==f"folio/{sys.argv[1]}/lean/"),sys.argv[1]))' "$paper")
-      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>, <a href=\"../$paper/\">its paper</a>; $n</li>"
+      if [ -f "folio/$paper/$paper.ts" ]; then
+        paper_links=", <a href=\"../$paper/\">its paper</a>"
+      elif [ "$paper" = "quantum-observable-universe" ]; then
+        vol_links=""
+        for vp in \
+          "meqou-foundations:Foundations" \
+          "meqou-geometry-and-mass:Geometry &amp; Mass" \
+          "meqou-standard-model:Standard Model" \
+          "meqou-empirics:Empirics" \
+          "meqou-annexes:Annexes"; do
+          vs=${vp%%:*}; vl=${vp#*:}
+          if [ -f "folio/$vs/$vs.ts" ]; then
+            [ -n "$vol_links" ] && vol_links="$vol_links, "
+            vol_links="${vol_links}<a href=\"../$vs/\">$vl</a>"
+          fi
+        done
+        paper_links=${vol_links:+, papers: $vol_links}
+      else
+        paper_links=""
+      fi
+      LIST="$LIST<li><a href=\"$pkg/\">$title</a> — Lake package <code>$pkg</code>${paper_links}; $n</li>"
       echo "== site-step lean: sub-KG $pkg -> /en/lean/$pkg/ ($n)"
     done
     rm -rf "$STAGE"
@@ -359,7 +417,8 @@ lean)
 <body><main class="fa-page-main"><h1>Lean</h1>
 <p>One Lean knowledge graph per Lake package. A declaration one package uses from another links to that package's graph, and a declaration that formalizes a content block links to that block in its paper.</p>
 <ul>$LIST</ul>
-<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p></main></body></html>
+<p>Some modules are not named by any block of a paper: <a href="without-blocks/">the list, by subject</a>.</p>
+<p>Reproduce and kernel-check every proof from scratch (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib web build guide</a> · <a href="https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md">MathlibContrib GitHub guide</a>.</p></main></body></html>
 HTML
     python3 -I scripts/build-lean-unlisted-pages.py --out "$DIR/en/lean/without-blocks" \
       --lean-site "$DIR/en/lean" --ref "${SITE_COMMIT:-$(git rev-parse HEAD)}"
@@ -456,9 +515,12 @@ python-api)
     || echo "::warning::site-step python-api: the builder failed; the hub has no Python table"
   ;;
 repo-files)
-  mkdir -p "$DIR/contributing"
+  mkdir -p "$DIR/contributing" "$DIR/how-to-build"
   cp LICENSE "$DIR/LICENSE.txt"
   python3 -I scripts/site-extras.py --contributing CONTRIBUTING.md --out "$DIR/contributing/index.html"
+  python3 -I scripts/site-extras.py --contributing docs/HOW-TO-BUILD.md \
+    --title "How to build and verify | Quantum Observable Universe" \
+    --out "$DIR/how-to-build/index.html"
   ;;
 simulations)
   # The double-slit simulation, /en/simulations/double-slit/ (owner, 2026-11-28:

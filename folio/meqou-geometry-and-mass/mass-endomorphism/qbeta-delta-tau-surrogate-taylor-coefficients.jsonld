@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Catalogue: Taylor coefficients of $\\Delta\\mathrm{tr}_M^{\\text{surr}}$ at $q = 1$, orders 0..7",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-qbeta-per-block-chi-closed-forms"
+    "papers/meqou-geometry-and-mass/blocks/prop-qbeta-per-block-chi-closed-forms"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-qbeta-delta-tau-surrogate-taylor-coefficients"

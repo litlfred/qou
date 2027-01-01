@@ -183,6 +183,23 @@
         "severity": "major",
         "evidence": "Lean: `def` returning three context fields (self-assuming). The statement asserts, unconditionally and without proof, separation decay, ‖ω*‖ ≥ c/(T*−t) and BKM divergence for the q → 1 weak limit, i.e. loss of regularity. The `.ts` `uses` lists `conj:q-aubin-lions`, but the `.md` carries no \"conditional\" label (root-of-unity-truncation does list it as a hypothesis). Should be a conjecture or carry its conditions",
         "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "d5f0bb460769",
+          "ts": "9377b3c0309d",
+          "lean": "6cf13a84b60e",
+          "lean_statement": "03c03d3c729b"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:vorticity-lower-bound, tracked by qou-ivc4); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

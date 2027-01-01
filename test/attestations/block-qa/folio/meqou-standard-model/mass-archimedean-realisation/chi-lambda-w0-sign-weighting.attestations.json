@@ -640,6 +640,23 @@
         "severity": "major",
         "evidence": "Block-final sentence 'The $c_k$ Markov-trace decomposition is thus governed by the maximal mixing element, not the identity.' restates the italic statement (which already says the coefficients require weighting by the character values at $w_0$ rather than a uniform Plancherel-weighted sum).",
         "notes": "proposed: move both closing sentences ('The longest element $w_0$ plays the role of central reversal.' + the restatement) into a follow-on remark with `interprets: prop:chi-lambda-w0-sign-weighting`; the proposition then carries only its claim (also satisfies clarity-stmt-pure). Not applied -- creating a sibling block is structural."
+      },
+      {
+        "field_hash": {
+          "md": "f3d2a0c6cf01",
+          "ts": "686e08e14d4e",
+          "lean": "63c5cd489de2",
+          "lean_statement": "3702ed90a148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of chi-lambda-w0-sign-weighting.md: trailing claim about the c_k Markov-trace decomposition replaced by a direct pointer to rem:chi-lambda-w0-sign-weighting-comparison.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-performed-warmth": [

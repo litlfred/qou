@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:53:10.284410+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:53:06.389699+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "floor_three_unreached_at_the_meson_cap",
@@ -33,11 +33,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "meson-braid-length-cap",
   "scriptFile": "meson_braid_length_cap_probe.py",
-  "scriptHash": "ae093bfa9a24",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "5ec7bbbe6ba0",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -47,15 +47,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -173,5 +173,7 @@
       "what_would_overturn_it": "A meson whose braid is not the sum of two constituent windings, a fourth generation winding above 7, or an exhaustive search at length 8-14 finding a floor-3 word."
     },
     "verdict": "The short-word vocabulary is LOAD-BEARING, not incidental. Crossing number in this framework is a quantum number -- the sum of two constituent generation windings from {3,5,7} -- so a meson braid is capped at 14 crossings. Measured, Dehornoy floor 3 is not reachable at that length (best found 2); it first appears at 18. So Ito's Theorem 2 cannot apply to ANY meson braid this framework admits, and the same length ceiling is why Giambrone's family excludes the corpus's carriers. The closed-3-braid geometric literature is built for complex braids; this framework structurally cannot supply one. That is a statement about applicability, not about whether Obstruction A is soluble -- it stays open, and now with one fewer route worth importing."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "combinatorial braid-word crossing-cap enumeration for meson words; never evaluates q0"
 }

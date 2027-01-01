@@ -18,7 +18,8 @@
     "papers/meqou-annexes/blocks/conj-bar-even-vertex-conjugate-mass",
     "papers/meqou-foundations/blocks/def-bar-involution"
   ],
-  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_norm_iff_lepton_square_lock",
+  "leanRef": "qou:QOU.StandardModel.BarEvenVertexConjugateMass.charm_lock_bar_even_vertex_package",
+  "leanVerified": true,
   "text": "charm-lock-coefficient-from-bar-even-mass-proof.md",
   "provenance": "authored"
 }

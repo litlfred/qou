@@ -19,7 +19,7 @@ This direct form is equivalent to the factorisation $\mathfrak{m}(K) = \rho_K m_
 
 **Calibrated form**
 
-One presents the calibrated form, where $\rho_K^{\mathrm{LO}}$ consumes CODATA \cite{codata2022} $m_p$ and $m_n$ as upstream inputs. This violates the [three-calibration discipline](../../meqou-standard-model/mass-theory/three-calibration-inputs.md) by injecting $m_p$ and $m_n$ as extraneous calibration constants. The proton and neutron rows are tautological by construction.
+One presents the calibrated form, where $\rho_K^{\mathrm{LO}}$ consumes CODATA \cite{codata2022} $m_p$ and $m_n$ directly as separate upstream constituent inputs. Whereas $m_p/m_e$ pins $q_0$ ($\mathrm{Cal}_q$), injecting an independent empirical neutron mass $m_n$ violates the [three-calibration discipline](../../meqou-standard-model/mass-theory/three-calibration-inputs.md) by introducing an unpermitted fourth empirical input. The proton and neutron rows are tautological by construction.
 
 See [Table 2](#tbl:recomputed-low-isotope-mass-table-table2-data).
 

@@ -75,3 +75,5 @@ The order matters. The categorical steps fix *shapes* (which knots,
 which blocks, which weights) without reference to any measurement;
 the measured world enters only at step five, in the three numbers
 described next.
+
+**Reduction of the leading dependency roots ($52 / 114 = 45.61\%$).** Pulling back the six highest-fan-out open roots of the $114$-node dependency graph simultaneously covers $52 / 114$ ($45.61\%$) of the framework while keeping every irreducible boundary explicit: beyond the top three roots ($45 / 114$), the continuum effective-theory root supplies exact geometric Wilsonian suppression $\varepsilon^{k+1} < \varepsilon^k < 1$ ($\varepsilon = \ln q_0 = 0.10434$, $\varepsilon^2 = 1.089\%$) and bar-even elimination of every linear $O(a/\xi)$ artifact while leaving four discrete-to-continuum convergence proofs open; the calibration-ratio root proves finite-cover degree monotonicity and exact integer-drift sensitivity; and the extended-sector rank-$2$ root proves minimal doublet rank and unconditional repulsive portal copositivity ($\lambda_p \ge 0$), reinforcing the separation between algebraic deduction and downstream effective-theory consistency.

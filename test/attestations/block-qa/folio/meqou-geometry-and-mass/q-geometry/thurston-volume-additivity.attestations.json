@@ -152,6 +152,23 @@
         "notes": "The Lean proof contains a sorry placeholder, indicating it is incomplete.",
         "evidence": "folio/meqou-standard-model/mass-theory/thurston-volume-additivity.lean:1 — sorry placeholder present",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "e6c5be14672c",
+          "ts": "030de6ca56fe",
+          "lean": "e35ed6586b9e",
+          "lean_statement": "44b5ef59614b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): statement is explicitly archimedean/hyperbolic (H^3 ideal triangulations and real Bloch-Wigner dilogarithm D(z_i)), and thurston-volume-additivity-proof.md works on the matching archimedean side (relative fundamental cycles, Kummer Lobachevsky formula, maximum on the closed angle simplex)."
       }
     ],
     "proof-narrative-lean-equiv": [

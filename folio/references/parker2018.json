@@ -1,0 +1,41 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "parker2018",
+  "type": "article-journal",
+  "title": "Measurement of the fine-structure constant as a test of the Standard Model",
+  "author": [
+    {
+      "family": "Parker",
+      "given": "Richard H."
+    },
+    {
+      "family": "Yu",
+      "given": "Chenghui"
+    },
+    {
+      "family": "Zhong",
+      "given": "Weicheng"
+    },
+    {
+      "family": "Estey",
+      "given": "Brian"
+    },
+    {
+      "family": "Müller",
+      "given": "Holger"
+    }
+  ],
+  "container-title": "Science",
+  "volume": "360",
+  "issue": "6385",
+  "page": "191-195",
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "DOI": "10.1126/science.aap7706",
+  "note": "Cs-133 atom-recoil determination of the fine-structure constant. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+}

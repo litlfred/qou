@@ -63,7 +63,7 @@ generators.
 
 This proposition is the **pair specialization** of the nuclear
 Markov-trace product formula
-([Markov trace factorization](#thm:markov-trace-factorization)),
+([Markov trace factorization](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)),
 obtained by setting $a_i = a_j = 1$ and $b_i = b_j = 0$. The
 general product formula $\prod_i (z\,a_i + b_i)$ instantiates at
 each pair generator to $z\cdot 1 + 0 = z$, and the product over

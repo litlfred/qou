@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-quotient-genus",
   title: "The quotients of Bring's surface: genus and holomorphic differentials",
-  lean: { ref: "qou:RiemannSurfaceField.bring_quotient_genus" },
+  lean: { ref: "qou:RiemannSurfaceField.bring_quotient_genus_complete" },
   uses: ["rem:brings-curve", "prop:bring-holomorphic-differentials", "prop:bring-orbifold-signatures"],
   cites: ["chevalley-weil1934"],
   tags: ["brings-surface", "riemann-surface", "holomorphic-differentials", "quotient", "genus"],

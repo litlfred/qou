@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Bridge: $z$-Taylor recursion vs $c_k$ ladder recursion — structural correspondence",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-qbeta-per-block-chi-closed-forms"
+    "papers/meqou-geometry-and-mass/blocks/prop-qbeta-per-block-chi-closed-forms"
   ],
   "cites": [
     "references/habiro2004cyclotomic",

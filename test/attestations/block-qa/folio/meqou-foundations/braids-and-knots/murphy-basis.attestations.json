@@ -74,6 +74,22 @@
         "reviewed_at": "2026-12-26T08:19:25.169855Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Only change since the 2026-12-23 pass (md 4ceedca27ba7): Mathas locator 'Thm. 3.20' -> 'Prop. 3.20' (8eb9ec598b6); statement otherwise identical. lean.ref murphyBasisT_isBasis (lean/BraidKnotOctonion/MurphyBasisCanonical.lean:71): linear independence and spanning of murphyBasisT = MurphyBasis.murphyBasis (Basis.mk of murphyStarFamily, i.e. the m_st = T*_{d(s)} x_lambda T_{d(t)}; murphyBasis_apply) transported along Hecke.algEquiv, which fixes T_i at the same q; any CommRing, [Invertible q], indexed by pairs of standard tableaux of one shape on n+1 boxes, as the .md states. Not vacuous: the family's values are the Murphy elements by murphyBasis_apply/murphyBasisT_apply. lean-direct exit 0 (18 missing oleans built in a private overlay); axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "fa53d9cc1b1b",
+          "ts": "087b310f63e5",
+          "lean": "d281fe2ecc81",
+          "lean_statement": "abacdea096f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip verification (qou-ksa9): prop:murphy-basis hypotheses (CommRing K, q : K, Invertible q, n : Nat) and conclusion (Module.Basis (StdTabPair n) K (HeckeAlgebra K q n) given by murphyElement K q T_S_pair) match QOU.BraidKnot.MurphyBasisCanonical.murphy_elements_isBasis (0 sorry) and murphy-basis-proof.md (spanning via Garnir straightening on composition lengths and linear independence via triangular dominance filtration and RSK card_stdTabPair_eq_factorial)."
       }
     ],
     "proof-substantive": [

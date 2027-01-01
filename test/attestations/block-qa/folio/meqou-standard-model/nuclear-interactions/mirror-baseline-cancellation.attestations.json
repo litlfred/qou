@@ -43,6 +43,22 @@
         "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
         "evidence": "mirror-baseline-cancellation.lean mirror_baseline_cancellation_complete proves crossing-statistic formulas, mirror-invariance of both bar-even statistics, writhe mirror difference 4(Z-N), uniqueness of writhe (∃! i : Fin 3) and affine mirror-difference characterization over [CommRing R], and mirror_baseline_cancels over [AddCommGroup K] (0 sorry).",
         "notes": "Created co-located complete bundle including uniqueness of writhe and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "82a04880266c",
+          "ts": "522e076d4906",
+          "lean": "8eb0f04ff7f3",
+          "lean_statement": "f48a6a8c9cdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

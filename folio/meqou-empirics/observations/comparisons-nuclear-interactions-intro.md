@@ -1,6 +1,6 @@
 This section uses [*The Eightfold Way and Flavor Structure*](#meqou-standard-model:chap:eightfold-way), [*Nuclear Interactions and Binding*](#meqou-standard-model:chap:nuclear-interactions) and [*Fluid Dynamics of the Brane*](#meqou-geometry-and-mass:chap:fluid-dynamics).
 
-This section is the nuclear scorecard of the paper. Each remark interprets one theorem or proposition of the nuclear-interactions chapter of Volume II and evaluates it, over $R = \mathbb{R}$ and with no fitted parameter beyond the proton anchor, against AME2020 \cite{ame2020,ame2020tables} binding energies, $Q_\alpha$ and $Q_{\beta^-}$ values, NUBASE2020 \cite{nubase2020} half-lives, and few-body observables.
+This section summarises the nuclear benchmarks of the paper. Each remark interprets one theorem or proposition of the nuclear-interactions chapter of Volume II and evaluates it, over $R = \mathbb{R}$ and with no fitted parameter beyond the proton anchor, against AME2020 \cite{ame2020,ame2020tables} binding energies, $Q_\alpha$ and $Q_{\beta^-}$ values, NUBASE2020 \cite{nubase2020} half-lives, and few-body observables.
 
 The section goes from small systems to large, in six steps.
 

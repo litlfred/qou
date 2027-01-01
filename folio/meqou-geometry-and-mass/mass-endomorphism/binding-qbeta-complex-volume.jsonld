@@ -20,7 +20,11 @@
     "references/neumann-cspaper",
     "references/baseilhac-benedetti2007",
     "references/neumann-zagier1985",
-    "references/kashaev1997"
+    "references/kashaev1997",
+    "references/askey1989qhermite",
+    "references/ismail-masson1994",
+    "references/terwilliger2001",
+    "references/zhedanov1991"
   ],
   "tags": [
     "tier:keystone",

@@ -46,7 +46,14 @@ import json
 import os
 import subprocess
 import sys
-from math import factorial
+from decimal import Decimal
+
+
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
 
 import mpmath as mp
 import sympy as sp
@@ -154,10 +161,11 @@ def main():
             mag_ne_q0 = True
         rows.append({"lambda": list(lam), "dim_q1": d, "Delta_lambda": target_sign(lam) * d,
                      "dim_q_q0": fmt(dq), "gap_pct": fmt(gap)})
+    max_gap_dec = Decimal(mp.nstr(max_gap, 15))
     check("magnitude_is_classical_not_substrate_q0",
           mag_ne_q0 and max_gap > 1,
           f"|Δ_λ|=dim(λ) is the q=1 ordinary dim; the substrate q-dimension dim_q(q₀) "
-          f"differs by up to {float(max_gap):.2f}% => magnitude anchor is q=1, not q₀")
+          f"differs by up to {max_gap_dec:.2f}% => magnitude anchor is q=1, not q₀")
 
     # 3. two-anchor: magnitude q=1, sign ζ₄, neither at q₀ (real, ≈1.11, not a root of unity).
     q0_not_root = abs(q0 - 1) > mp.mpf("1e-3") and q0 > 1    # real >1, not ζ₄
@@ -171,7 +179,7 @@ def main():
         "(-1)^{n(λ)}·dim(λ), so the magnitude |Δ_λ|=dim(λ) is not a seventh weight-ansatz — "
         "it is the ordinary dimension carried by the SAME object whose trace gives the sign "
         "(the ρ-grading g_ρ). The magnitude is the CLASSICAL q=1 dimension, NOT the substrate "
-        f"q₀ quantum dimension (dim_q(q₀) differs by up to {float(max_gap):.2f}%). So Δ_λ is a "
+        f"q₀ quantum dimension (dim_q(q₀) differs by up to {max_gap_dec:.2f}%). So Δ_λ is a "
         "two-anchor object: magnitude at q=1, sign at ζ₄, NEITHER at the substrate q₀. This "
         "REDUCES the whole Δ_λ closure to constructing the single object g_ρ (the principal "
         "ρ-grading) and pruning the substrate q-dimension. It does NOT derive g_ρ from the 13 "

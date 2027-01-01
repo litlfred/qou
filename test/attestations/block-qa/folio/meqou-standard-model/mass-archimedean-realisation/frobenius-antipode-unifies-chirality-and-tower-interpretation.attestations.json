@@ -653,6 +653,36 @@
         "severity": "minor",
         "evidence": "Two decorative intensifiers in a three-sentence block: This fraction carries a STRICT geometric meaning, and averaged over the COMPLETE symmetric group. Neither adds content - an identity is exact or it is not, and S_4 is the symmetric group whether or not it is called complete.",
         "notes": "FIXED INLINE (1 sentence, pure prose, no math or meaning change): carries a strict geometric meaning -> carries a geometric meaning. Delimiter balance re-verified after edit. NOT fixed: the complete symmetric group (structural - see the rigor note, where the |S_4| reading is the part that needs an author decision). RIGOR: (1) THE IDENTITY IS EXACT, not an approximation, and it is worth saying so. Vol(Borromean rings) = 2 V_oct = 8G where G is Catalan's constant, so Vol/24 = 8G/24 = G/3 identically - recomputed at 20 dps: 8G = 7.32772475342, 8G/24 = 0.305321864726 = G/3 to every digit. The APPROXIMATION in the block is in the blending parameter, which the first sentence states correctly. (2) NOTATION COLLISION: Vol(B_3) uses roman B_3 for the Borromean link while B_3 is the three-strand BRAID GROUP in this same chapter (beta in B_n appears in five sibling blocks). AGENTS.md SS7aa reserves calligraphic for braid words - write Vol(calligraphic-B_3) or Vol(6^3_2). (3) THE |S_4| READING IS A CHOICE, NOT A CONSEQUENCE. The exact content is Vol(Borromean) = 8G; dividing by 24 gives G/3 because 24 = 8.3, and identifying that 24 with |S_4| = 4! is an interpretation - one that also has to explain why a THREE-component link is averaged over a FOUR-element symmetry. Without that step the display reads as numerology. Proposed: state Vol = 8G first, then argue the 24."
+      },
+      {
+        "field_hash": {
+          "md": "b943df09dafc",
+          "ts": "79ef54beb17a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-antipode-unifies-chirality-and-tower-interpretation.md:7 still asserts 'averaged over the complete symmetric group of four nucleons'.",
+        "notes": "Cold re-review (qou-vstf Batch 13): decorative 'complete symmetric group' intensifier and unmotivated |S_4| identification remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "7ac100398777",
+          "ts": "79ef54beb17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed decorative 'complete symmetric group' intensifier and framed Vol(B_3)/24 = Vol(B_3)/|S_4| as a numerical match rather than a proved geometric averaging."
       }
     ],
     "trap-nonspeakable": [

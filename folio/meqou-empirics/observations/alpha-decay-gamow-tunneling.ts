@@ -15,7 +15,7 @@ export default remark({
     "meqou-foundations:def:quantum-planck-constant",
     "meqou-standard-model:def:borromean-baryon",
   ],
-  cites: ["gamow1928", "mayer1949", "ame2020", "ame2020tables"],
+  cites: ["gamow1928", "mayer1949", "haxel-jensen-suess1949", "perdew-parr-levy-balduz1982", "ame2020", "ame2020tables"],
   computation: {
     engine: "mpmath",
     script:

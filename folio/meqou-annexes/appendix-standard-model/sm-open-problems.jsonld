@@ -13,12 +13,17 @@
   "label": "prose:sm-open-problems",
   "kind": "prose",
   "title": "Open problems",
+  "uses": [
+    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization"
+  ],
   "cites": [
     "references/todorov2018",
     "references/muger2000-galois",
     "references/dgno2010",
     "references/deligne2002-categories-tensorielles",
-    "references/lohitsiri-tong2020-hypercharge-flt"
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/bharathram-birman-brendle2026-burau4",
+    "references/dobrescu-poppitz-2001"
   ],
   "tags": [
     "appendix",

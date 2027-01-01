@@ -332,6 +332,23 @@
         },
         "reviewed_tree": "03d4705fb1d80f0848497ae8282c177fb29e35de",
         "evidence": "Re-review after the 2026-12-29 wording fix: struck 'canonical Markov parameter ->' and added that v (v^2 = q) is a comparison normalisation; claims and the slope 1/[2]_v unchanged and still match deuteron_fusion_frame."
+      },
+      {
+        "field_hash": {
+          "md": "b9995d5060d5",
+          "ts": "ce552f7a5bad",
+          "lean": "13cdf733ca50",
+          "lean_statement": "c8fd31819884"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:stm0-half-power-ring-drain-w2",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Class (a) half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (u^2 = q / v^2 = q_0 / s^2 = q / bar-symmetric 1/(q+q^-1)); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after half-power Wave 2 cleanup."
       }
     ]
   }

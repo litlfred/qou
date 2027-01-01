@@ -18,7 +18,7 @@ export default remark({
   uses: [
     "rem:mass-comparison-table",
     "meqou-standard-model:rem:hecke-charge-mass-duality",
-    "meqou-standard-model:prop:y-lambda-closed-form-wenzl-bridge",
+    "meqou-foundations:prop:wenzl-markov-trace-weights",
     "meqou-standard-model:def:transfer-matrix-operator",
   ],
   cites: [

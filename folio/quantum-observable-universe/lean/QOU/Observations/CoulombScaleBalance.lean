@@ -3,7 +3,7 @@ import QOU.Observations.CoulombRadialIntegral
 /-!
 # QOU.Observations.CoulombScaleBalance — the Bohr scale balance from the radial equation
 
-`conj:bohr-model-closure`, items 1 and 2, assumes that the energy of level `n` at scale `s` is
+`rem:bohr-model-closure`, items 1 and 2, assumes that the energy of level `n` at scale `s` is
 `K/s² − κ/s` with `K = τ n²`. Both are proved here for the bound states of the radial Coulomb equation,
 when the scale is read as `1/s = ⟨1/r⟩`.
 

@@ -219,6 +219,23 @@
         "notes": "The Lean proof contains a sorry placeholder, indicating it is incomplete.",
         "evidence": "folio/meqou-standard-model/mass-theory/sl2-period-conserved-quantity.lean:1 — sorry placeholder present",
         "severity": "major"
+      },
+      {
+        "field_hash": {
+          "md": "bee18b72b1f4",
+          "ts": "2eebc340dba7",
+          "lean": "ba22696f4b42",
+          "lean_statement": "416019d2e83c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch5",
+          "version": "v1"
+        },
+        "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 5): sl2-period-conserved-quantity-proof.md proves invariance H_{n+1} = H_n and H_n = H_0 under a_{n+2} = tau*a_{n+1} - a_n by pure polynomial expansion and induction on n (matching sl2Invariant_eq_zeroth over [CommRing R]), isolating the archimedean growth bound limsup |a_n|^(1/n) <= ||B|| to the separate Fork reading paragraph."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -304,6 +321,22 @@
         "reviewed_at": "2026-12-09T23:34:47.726Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "1-to-1 match verified: sl2-period-conserved-quantity.lean proves one-step and global conservation of H_n over any CommRing R (sl2Invariant_succ, sl2Invariant_eq_zeroth), characteristic-root conic factorisation (sl2Invariant_root_factorization), geometric growth bound |a_n| <= max(|a_0|,|a_1|)*(|tau|+1)^n (sl2_geometric_growth_bound), and the super-geometric / factorial fork obstruction (no_sl2_recurrence_of_supergeometric), matching sl2-period-conserved-quantity-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "d7ad274afa21",
+          "ts": "2eebc340dba7",
+          "lean": "ba22696f4b42",
+          "lean_statement": "416019d2e83c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w11",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 11) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -28,4 +28,4 @@ This is Masbaum's Theorem 3.2, eq. (33). He works in the skein algebra of the so
 
 Masbaum takes $\lambda_i$ and $\mu_i$, the eigenvalues of the loop and of the twist, from Blanchet, Habegger, Masbaum and Vogel \cite{bhmv1992}. Part 3 proves them.
 
-Written with braces, and with $\{m\}! = \{1\}\{2\}\cdots\{m\}$, $c_{n,p}=\sum_{k}(-1)^k\mu_{2k}^{\,p}\{2k+1\}/(\{n+k+1\}!\{n-k\}!)$, and with $a$ written $q$ this is the inner sum in the proof of Theorem \ref{thm:coloured-jones-twist-knots}, where $f_{p,i}=q^{i(i+3)/2}\{i\}!\,c_{i,p}$.
+Written with braces, and with $\{m\}! = \{1\}\{2\}\cdots\{m\}$, $c_{n,p}=\sum_{k}(-1)^k\mu_{2k}^{\,p}\{2k+1\}/(\{n+k+1\}!\{n-k\}!)$, and with $a$ written $q$ this is the inner sum in the proof of [the twist-knot coloured Jones theorem](#meqou-geometry-and-mass:thm:coloured-jones-twist-knots), where $f_{p,i}=q^{i(i+3)/2}\{i\}!\,c_{i,p}$.

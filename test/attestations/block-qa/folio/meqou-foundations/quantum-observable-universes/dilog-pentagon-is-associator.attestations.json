@@ -602,6 +602,21 @@
         "severity": "major",
         "evidence": "lean/QOU/Core/DilogPentagonAssociator.lean:81 'structure QDilogData (H : Type*) [Add H] where args : DilogArgs H; eval : H -> H; five_term : FiveTerm args eval' and :101 'theorem pentagon_iff_isDilog ... : FiveTerm A f <-> exists L : QDilogData H, L.args = A and L.eval = f' proved by '<<A, f, hf>, rfl, rfl>' / 'L.five_term'; the .md itself says 'a q-dilogarithm datum is defined by this pentagon, so it restates that definition'.",
         "notes": "Definitional laundering: the structure's field is the claim, so the biconditional is a field projection and carries no content (the .ts caveat of 2026-11-21 concedes this). The .md and the Lean agree with each other, but the block is titled and kinded as a proposition 'pentagon coherence is equivalent to being a q-dilogarithm' while neither proves anything beyond the definition; the substantive categorical-to-scalar descent is cited, not proved. DilogArgs also leaves complement/division abstract rather than 1-x and x/y."
+      },
+      {
+        "field_hash": {
+          "md": "8f9e6fce7cf9",
+          "ts": "db64e02c41d7"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:dilog-pentagon-is-associator, restated 2026-12-08, tracking ['qou-61dc']); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

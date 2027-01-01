@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-ilp-crystal-limit",
-  lean: { ref: "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state" },
+  lean: { ref: "qou:QOU.PreTranscription.ConfinementILPPartition.q_ilp_crystal_limit", validation: "leanok" },
   title: "Crystal limit of the q-ILP partition function",
   uses: ["def:confinement-ilp"],
   proofs: ["prf:q-ilp-crystal-limit"],

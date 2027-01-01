@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:qmn-recursive-memoized",
   title:
-    "Recursive memoised q-Murnaghan-Nakayama: $50\\times$ speedup + storage reduction for batch character evaluation",
+    "Recursive memoised $q$-Murnaghan--Nakayama rule for batch character evaluation",
   lean: {
     ref: "qou:QOU.BraidsAndKnots.qmn_recursive_memoized",
     validation: "not_checked",

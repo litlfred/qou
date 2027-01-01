@@ -265,6 +265,23 @@
         },
         "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
         "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "026755064beb",
+          "ts": "4d66e5416e49",
+          "lean": "d74a56a39872",
+          "lean_statement": "cdef5d4291dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.CategoricalActionExists.categorical_action_every_item: bijectivity of M otimes M^vee -> End_R(M) for finite free M defines canonical coev_M(1) whose contraction ev_M o swap o (Phi otimes id) o coev_M equals Module.trace R M Phi.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ],
     "proof-rater-strategy-clarity": [

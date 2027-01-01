@@ -112,4 +112,10 @@ which this script writes:
 Regenerate it after recording verdicts or editing a block's Lean, and commit
 it. A block whose Lean changed since the witness reads `warn` (stale), never
 `pass`. The witness needs a Mathlib source tree for the reuse half; without
-one it records `reuse_index: unknown` and every reuse check warns.
+one it records `reuse_index: unknown` and every reuse check warns. (When
+recording per-block agent QA attestations via `qa-agent-entry.ts`, always pass
+`bun run --preload ./scripts/preload-registry.ts` so symlinked
+`node_modules/@litlfred/folio-assistant-sci` configures `LEAN_PACKAGES` and
+stamps all 4 `field_hash` keys `{ lean, lean_statement, md, ts }`; see
+[`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md)
+§"Record and gate".)

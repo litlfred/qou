@@ -25,6 +25,7 @@
     "instanton",
     "descent"
   ],
+  "leanRef": "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.CategoricalInstantonBPSTClass",
   "text": "categorical-instanton-bpst.md",
   "provenance": "authored"
 }

@@ -430,6 +430,35 @@
         "severity": "minor",
         "evidence": "Block-final sentence restates the section it closes: the display already gives Delta/N ~ 1/2 and the sentence before it says 'The threading carries half the Alexander weight of the pairwise construction'; the closer then repeats 'This propagates into the crossing energy, halving the predicted ring-closure barrier' - which is also the whole content of prop:chain-ring-comparison.",
         "notes": "Proposed: replace the closer with the cross-reference it is standing in for, e.g. 'prop:chain-ring-comparison carries this factor into the barrier estimate.'"
+      },
+      {
+        "field_hash": {
+          "md": "6629ae978c44",
+          "ts": "eb545d3067f3"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: threading-link-weight.md:26 still ends on 'This propagates into the crossing energy, halving the predicted ring-closure barrier.' immediately after 'The threading carries half the reduced Alexander weight of the pairwise construction.' and .md:2 'sets the ring-closure barrier' (and .md:18-20 equates general tilde{Delta}_{T(2,2m)}(q)/N to the m = 3, N = 6 specialization (q^2 + 1 + q^{-2})/6)."
+      },
+      {
+        "field_hash": {
+          "md": "d2734653788e",
+          "ts": "eb545d3067f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Specialized the ratio display explicitly to N=6 (T(2,6)) instead of equating general T(2,2m)/N to (q^2+1+q^{-2})/6, and replaced the redundant closing pair with one direct sentence."
       }
     ],
     "trap-performed-warmth": [

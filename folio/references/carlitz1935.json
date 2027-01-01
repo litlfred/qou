@@ -18,5 +18,8 @@
       ]
     ]
   },
-  "note": "Carlitz exponential, the period π̃, and the factorial built from D_i. Formalised: MathlibExt/FunctionField/CarlitzFactorial.lean. Page range not checked."
+  "note": "Carlitz exponential, the period π̃, and the factorial built from D_i. Formalised: MathlibExt/FunctionField/CarlitzFactorial.lean. Issue, page range, and DOI verified 2026-12-30 against Crossref (DOI 10.1215/S0012-7094-35-00114-4).",
+  "issue": "2",
+  "page": "137-168",
+  "DOI": "10.1215/S0012-7094-35-00114-4"
 }

@@ -22,12 +22,13 @@
     "papers/meqou-standard-model/blocks/sec-atomic-braid-mass-foundations",
     "papers/meqou-standard-model/blocks/prop-per-nucleon-shift-additive-linearity",
     "papers/meqou-standard-model/blocks/rem-wedderburn-functional-atomic-reading",
-    "papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified"
+    "papers/meqou-standard-model/blocks/rem-proton-residual-constant-fitted"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-atomic-mass-gb-nf",
   "cites": [
     "references/kassel1995",
     "references/jones1987",
+    "references/wenzl1988",
     "references/codata2022"
   ],
   "tags": [

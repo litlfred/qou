@@ -8,6 +8,7 @@ export default remark({
   uses: [
     "thm:nearest-neighbor-complex-cayley-su3",
     "ident:strong-cp-nearest-neighbor-su3-coupling",
+    "meqou-standard-model:def:standard-model",
   ],
   computation: {
     engine: "mpmath",

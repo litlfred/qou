@@ -894,6 +894,22 @@
         "severity": "major",
         "evidence": "The block was two sentences: the proposition 'The grouplike $\\exp_q$ is unique.' followed by 'This property is required for consistency across the theoretical framework.' The second sentence asserts nothing checkable, names no consistency requirement and cites no consumer; it is a quotable-sounding closer. The identical sentence appears verbatim in 6 .md blocks corpus-wide (grep 'This property is required for consistency'), so it is boilerplate rather than authored content, and agent:d02 already recorded it as a trap-closing-aphorism fail on hopf-structure-diagrams.md.",
         "notes": "FIXED. before: 'The grouplike $\\exp_q$ is unique.\\n This property is required for consistency across the theoretical framework.' -> after: 'The grouplike $\\exp_q$ is unique.' Deletion is safe here (unlike the hopf-structure-diagrams case d02 left unfixed): the sibling prop:q-dilogarithm-unique is exactly this one-line form, so the house style for a uniqueness proposition in this chapter is the bare statement. Math delimiters re-checked, balanced."
+      },
+      {
+        "field_hash": {
+          "md": "88bccacf9e7b",
+          "ts": "196041195aa3",
+          "lean": "4fee02b380ee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): restated conditionally on flow rigidity; boilerplate 'This property is required for consistency across the theoretical framework.' was removed."
       }
     ],
     "trap-meta-commentary": [

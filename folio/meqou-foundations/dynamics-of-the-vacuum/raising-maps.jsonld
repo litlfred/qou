@@ -15,7 +15,9 @@
   "title": "Raising maps exchange by the crossing scalar",
   "uses": [
     "papers/meqou-foundations/blocks/def-exterior-states",
-    "papers/meqou-foundations/blocks/prop-strand-degree-properties"
+    "papers/meqou-foundations/blocks/prop-strand-degree-properties",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-strand-degree"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-raising-maps"

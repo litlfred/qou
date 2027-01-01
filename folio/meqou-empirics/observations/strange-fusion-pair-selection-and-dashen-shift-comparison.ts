@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:strange-fusion-pair-selection-and-dashen-shift-comparison",
   title:
-    "Exhaustive fifteen-pair ladder audit, Dashen sign-reversal evaluation, and parameter-free comparison with $m_{K^\\pm}/m_{\\pi^\\pm}$",
+    "Exhaustive fifteen-pair ladder analysis, Dashen sign-reversal evaluation, and parameter-free comparison with $m_{K^\\pm}/m_{\\pi^\\pm}$",
   interprets: "meqou-standard-model:thm:strange-fusion-pair-selection-and-dashen-shift",
   uses: [
     "meqou-standard-model:thm:strange-fusion-pair-selection-and-dashen-shift",

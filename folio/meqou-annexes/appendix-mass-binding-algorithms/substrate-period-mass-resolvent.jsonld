@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
     "papers/meqou-geometry-and-mass/blocks/prop-mass-identity-unique",
-    "papers/meqou-standard-model/blocks/conj-knot-mass-formula-unified",
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-geometry-and-mass/blocks/prop-borromean-markov-trace-closed-form"
   ],

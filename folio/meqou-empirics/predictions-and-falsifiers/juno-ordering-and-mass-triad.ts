@@ -14,5 +14,10 @@ export default prose({
       date: "2026-12-29",
       body: "Owner card 2026-12-29 17:11Z ('Fix all the page errors', card cmsg_01CLiYvjTLE97k3bqmy2GDQMR7vZA3jxWC9KYfwW3b8xSy, bean qou-nurv): 16 tanh^2(ln q0) is m2/m3 and the splitting ratio is its square; normal ordering relabelled as assumed; JUNO comparison added from computations/standard_model/neutrino-juno-comparison.witness.json.",
     },
+    {
+      kind: "status",
+      date: "2026-12-30",
+      body: "Integrated PR #21867 (QOU.StandardModel.NeutrinoMSWDuneHyperKAndJunoBridge; witness computations/standard_model/neutrino-msw-dune-hyperk-juno.witness.json): JUNO effective dm2_ee identity and exact linear-cancellation O(Delta_21^3) normal-vs-inverted ordering phase discriminator.",
+    },
   ],
 });

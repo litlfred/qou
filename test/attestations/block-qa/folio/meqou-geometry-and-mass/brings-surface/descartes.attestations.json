@@ -405,6 +405,22 @@
         "reviewed_tree": "ee59e6f02652c6ed5e46a23284d8c528ab98342e",
         "evidence": "lean ref of thm:descartes, unchanged",
         "notes": "Item 2 no longer calls the existence of the Bring QOU a hypothesis; it cites thm:comodule-universe through rem:brings-is-qou-passage. The proved lifting and terminality statement is unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "ae6e8b29a582",
+          "ts": "c7e6813c804f",
+          "lean": "705c7b197be0",
+          "lean_statement": "01ba6eb19183"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (01ba6eb19183) is unchanged since prior pass (claude-opus-5-6, md=e17dd6bc11db), and the .md diff is purely non-mathematical citation/attribution prose."
       }
     ],
     "proof-rater-strategy-clarity": [

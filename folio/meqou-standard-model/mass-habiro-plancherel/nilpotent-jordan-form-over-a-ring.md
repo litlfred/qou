@@ -5,4 +5,4 @@ Let $N$ be a nilpotent endomorphism of a module $V$ over a ring $R$, commutative
 3. $N$ has a type exactly when every $Q_j$ is free of finite rank.
 4. The type is unique if finite free modules over $R$ have a well-defined rank, in particular if $R$ is commutative and not zero.
 
-Over a field the $Q_j$ of a finite-dimensional $V$ are always free, and this is the usual Jordan form: $\dim Q_j$ is the number of blocks of size $j+1$. Over a ring the ranks of the powers of $N$ are not enough. On $\mathbb{Z}^2$ the endomorphisms $e_2\mapsto e_1$ and $e_2\mapsto2e_1$, with $e_1\mapsto0$, have the same ranks, but $Q_0=0$ for the first and $Q_0=\mathbb{Z}/2$ for the second.
+When every finitely generated $R$-module is free (as for vector spaces), the $Q_j$ of a finitely generated $V$ are automatically free of finite rank, recovering the classical Jordan form in which $\operatorname{rank}_R Q_j$ counts blocks of size $j+1$. Over a ring the ranks of the powers of $N$ are not enough. On $\mathbb{Z}^2$ the endomorphisms $e_2\mapsto e_1$ and $e_2\mapsto2e_1$, with $e_1\mapsto0$, have the same ranks, but $Q_0=0$ for the first and $Q_0=\mathbb{Z}/2$ for the second.

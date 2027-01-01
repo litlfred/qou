@@ -334,6 +334,22 @@
         "reviewed_at": "2026-12-26T11:57:23.524739Z",
         "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
         "evidence": "stable-atom-decidable.lean:438 stable_atom_decidable: decideLPStable = true <-> forall v, 0 <= sum_w G v w * x w (LP form of def:stable-atom, LPStable at :387), plus lpOfWord_nf/lpOfWord_congr (verdict depends only on the Hecke element); data given, as the statement says; compiled, axioms propext/Classical.choice/Quot.sound; proof explains the finite sign check. r2 fail (old predicate) resolved."
+      },
+      {
+        "field_hash": {
+          "md": "9a1ff19466ba",
+          "ts": "4d66e0744ded",
+          "lean": "e71b47a7dbb5",
+          "lean_statement": "bfc80a7aca34"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:stable-atom-decidable (.md, prf:stable-atom-decidable, and sibling stable-atom-decidable.lean): QOU.BraidKnot.StableAtomDecidable.decideStableLP_iff and decideStableLPWord_iff prove over [CommRing R] [LinearOrder R] (0 sorry) that coordinatewise positivity G(q) x(K, q) ≥ 0 (StableLP, matching def:stable-atom) is decided by the finite Boolean check decideStableLP / decideStableLPWord, returning true iff the atom word's Hecke normal-form coordinate vector is LP-stable (and decideStableLPWord_congr proves invariance across equal elements of H_{n+1}(q))."
       }
     ],
     "proof-rater-strategy-clarity": [

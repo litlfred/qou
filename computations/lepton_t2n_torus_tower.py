@@ -43,10 +43,17 @@ Audit doc: docs/audits/2026-06-02-lepton-t2n-torus-tower.md
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from decimal import Decimal
 import sys
 import time
-from math import gcd
 from pathlib import Path
+
+
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 import mpmath as mp
 import sympy as sp
@@ -66,6 +73,10 @@ from experimental_constants import (  # noqa: E402
 
 START = time.monotonic()
 _WORK_DPS = 70
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # Promote the imported experimental ratios to mpmath at the working precision.
 with mp.workdps(max(_WORK_DPS, mp.mp.dps)):
@@ -383,12 +394,12 @@ def _run_main() -> None:
     for n, name, _ in LEPTON_TOWER:
         t = tower[f"T(2,{n})"]
         print(f"    n={n:2d} {name:14s} w={t['writhe']:2d} g={t['genus']} "
-              f"Z_{n}  {t['statistics']:14s} |tr_M|={float(mp.fabs(trM_sigma1_pow(Q0,n))):.6f}")
-    print(f"  Hopf cross-check: Wenzl={float(hopf_wenzl):.10f} census={float(hopf_census):.10f}")
-    print(f"  RAW direct ratio m_mu/m_e = {float(ratio_mu_e_direct):.6f}  "
-          f"CODATA={float(CAL2_MU_E):.4f}  miss={float(miss_mu):.1f}x")
-    print(f"  RAW direct ratio m_tau/m_e = {float(ratio_tau_e_direct):.6f}  "
-          f"CODATA={float(CAL_TAU_E):.4f}  miss={float(miss_tau):.1f}x")
+              f"Z_{n}  {t['statistics']:14s} |tr_M|={_d(mp.fabs(trM_sigma1_pow(Q0,n))):.6f}")
+    print(f"  Hopf cross-check: Wenzl={_d(hopf_wenzl):.10f} census={_d(hopf_census):.10f}")
+    print(f"  RAW direct ratio m_mu/m_e = {_d(ratio_mu_e_direct):.6f}  "
+          f"CODATA={_d(CAL2_MU_E):.4f}  miss={_d(miss_mu):.1f}x")
+    print(f"  RAW direct ratio m_tau/m_e = {_d(ratio_tau_e_direct):.6f}  "
+          f"CODATA={_d(CAL_TAU_E):.4f}  miss={_d(miss_tau):.1f}x")
 
 
 if __name__ == "__main__":

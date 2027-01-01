@@ -621,6 +621,21 @@
         "severity": "minor",
         "evidence": "Three sentences, of which the third ('This provides a categorical recovery of this quantum result.') restates the first and adds nothing; 'this ... this' in one clause. CONTRADICTION FINDING in notes.",
         "notes": "proposed: delete the third sentence. NOT fixed inline because the first sentence needs fixing in the same edit and that is a meaning change: it says the formulation 'derives the Bohr 1/n^2 dependency PURELY from the Hecke-algebraic gap', but the parent conjecture says the Hecke-algebraic gap is what OBSTRUCTS closure ('The absence of a per-generator additive decomposition into kinetic and Coulomb components constitutes a Hecke-algebraic gap. This obstructs immediate categorical closure.'). The remark asserts as a derivation what its parent states as the obstruction, and its parent is a conjecture block, so 'derives' overclaims twice over. The sibling rem:bohr-radius-round8-findings is the accurate one: 'This determines only ratios, not the absolute alpha_EM^2 scale.'"
+      },
+      {
+        "field_hash": {
+          "md": "b1fb7d09af32",
+          "ts": "2565406b2f3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): the redundant third sentence ('This provides a categorical recovery of this quantum result.') was removed."
       }
     ],
     "trap-performed-warmth": [
@@ -672,6 +687,21 @@
         "severity": "minor",
         "evidence": "'derives the Bohr 1/n^2 dependency PURELY from the Hecke-algebraic gap' - an unqualified maximal claim about an open conjecture, in a three-sentence remark that offers no support.",
         "notes": "proposed: 'The formulation recovers the relative 1/n^2 shell spacing from the Hecke spectral gap, without the additive kinetic/Coulomb split; the absolute scale is not determined.'"
+      },
+      {
+        "field_hash": {
+          "md": "b1fb7d09af32",
+          "ts": "2565406b2f3d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): 'derives the Bohr 1/n^2 dependency PURELY from the Hecke-algebraic gap' was replaced by a scoped two-sentence summary noting odd n = 2k+1 under a chosen identification and that even n are not reached."
       }
     ],
     "trap-nonspeakable": [

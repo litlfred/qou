@@ -53,6 +53,12 @@ export default definition({
     status: "verified",
   },
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body: "General QOU calibration-count theorem (Direct Owner Request #79): added N_cal(QOU) = 2 + k_conf^(light-quark) + (m_irr - 1), SM + Bring confining minimality (N_cal = 3), and pure-YM SU(7)_dark invariance (+0) backed by QOU.StandardModel.GeneralQouCalibrationCountBridge.",
+      see: "docs/audits/2026-12-30-general-qou-calibration-count-theorem.md",
+    },
     { kind: "status", date: "2026-12-27", body: "CAL-2 is stated with the proton ratio (owner card tap 2026-12-27 23:19:14Z, verbatim \"Fix both, merge when checks pass\", on \"Make both calibration pages say CAL 2 uses the proton?\"; it follows the 2026-11-28 proton-pin ruling). The definition used to be the root of $(1 - q^{-1})^2 = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$; that muon form is kept as the alternative on hold. The signed closed form of the Borromean trace is used, not its absolute value: with $|\\mathrm{tr}_M|$ the equation has a second root beyond the sign change. No producer and no value of $q_0$ changed. This note supersedes the CAL-2 wording of the older notes below." },
     { kind: "status", date: "2026-12-26", body: "Owner card taps by Carl, 2026-12-26: 13:12:03Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4ZtW16ujmMHUm2HxYRrynC), verbatim \"The doublet; h is its A+ part\" (the T(2,8) word carries the Higgs doublet H, the boson h is its bar-even A+ part, 4_1 is the Higgs mass mechanism); and 14:17:20Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM65R8QtkHasmi3fmeLxMZG1), verbatim \"Restate both definitions\" (def:higgs-boson is the A+ part of the T(2,8) word; def:higgs-field is the Higgs mass mechanism, symbol \\mathfrak{K}_H). Former wording: \"rederivation of the $4_1$ Higgs period coupling from\". Wording only: no number, statement, label or Lean changed." },
     {

@@ -476,6 +476,37 @@
         "severity": "minor",
         "evidence": "'the experimentally observed stable isotope $(Z_*, N_*)$ is the **unique** minimizer'; '$\\mathcal{V}$ coincides with the experimentally observed valley of stability **for all $A \\leq 238$**'; and 'For $A > 12$, the transfer matrix identities $C_{pp}^2 = h_A C_{pp} + \\mathbf{1}$ and $C_{nn}^2 = h_A C_{nn} + \\mathbf{1}$'.",
         "notes": "THREE failures, one of them algebraic. (1) 'unique minimizer' is falsified by roughly twenty mass numbers with two stable isotopes (A=36: 36S and 36Ar; A=40: 40Ar and 40Ca; A=50, 54, 58, ...), and the block CONTRADICTS ITSELF three paragraphs later, where verification step 3 reads 'Check that the minimizer matches the known stable isotope(s)' -- plural. (2) 'for all A <= 238' cannot hold: no stable nuclide exists at A = 5, A = 8, or anywhere above A = 209, so for a large part of the asserted range there is no observed valley point to coincide with. (3) SIGN ERROR: C_nn = sigma_0^{-1} = sigma - h, and (sigma - h)^2 = -h(sigma - h) + 1, so $C_{nn}^2 = -h_A C_{nn} + \\mathbf{1}$. The block gives both identities the same +h_A, which is right for C_pp = sigma_0 and wrong for C_nn. Minor also: 'demand closure $\\mathrm{dem}(\\mathcal{N}) = \\varnothing$' sets a magnitude equal to the empty set, where every other use in the block is numeric."
+      },
+      {
+        "field_hash": {
+          "md": "6cdca270a937",
+          "ts": "9ef0420a8e49",
+          "lean": "66389e1ec800"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch21",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: periodic-table-demand-conjecture.md:2,30,51 still claims 'the unique minimizer' (contradicted by isobaric pairs with two stable nuclides and .md:49 'stable isotope(s)'), asserts coincidence 'for all A <= 238' (despite unstable A = 5, 8 and A > 209), and writes C_{nn}^2 = +h_A C_{nn} + 1 instead of -h_A C_{nn} + 1 for C_{nn} = sigma_0^{-1}."
+      },
+      {
+        "field_hash": {
+          "md": "213039bde8b6",
+          "ts": "9ef0420a8e49",
+          "lean": "66389e1ec800"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Dropped 'unique minimizer' overclaim (allowing stable isobars), bounded valley-of-stability range to A<=209 (excluding unstable A=5,8 and actinides), and fixed C_{nn}^2 sign to -h_A C_{nn} + 1."
       }
     ],
     "trap-nonspeakable": [

@@ -23,6 +23,7 @@ export default proposition({
     "gardi-grunberg-karliner1998",
     "vanritbergen-vermaseren-larin1997",
     "czakon2005",
+    "pdg2024",
   ],
   tags: [
     "appendix",

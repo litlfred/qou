@@ -14,8 +14,8 @@
   "kind": "proof",
   "title": "Proof of the LP-duality steps toward confinement → NF-structure forcing",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-ordered-ring-farkas",
-    "papers/meqou-annexes/blocks/thm-lp-duality-ordered-ring",
+    "papers/meqou-foundations/blocks/prop-ordered-ring-farkas",
+    "papers/meqou-foundations/blocks/thm-lp-duality-ordered-ring",
     "papers/meqou-standard-model/blocks/prop-confinement-nf-partial-proof",
     "papers/meqou-standard-model/blocks/def-lp-duality-hypothesis-class",
     "papers/meqou-standard-model/blocks/prop-alpha-shift-torus-knot"

@@ -16,7 +16,7 @@ export default remark({
   cites: ["feray-meliot2012", "diaconis-ram2000"],
   uses: [
     "rem:markov-lambda-knot-operations",
-    "prop:jet-convergence-classical-limit",
+    "meqou-foundations:prop:standard-channel-share-upper-bound",
     "rem:hecke-convergence-bound",
     "meqou-foundations:prop:q-gaussian-obstruction-at-q0",
   ],

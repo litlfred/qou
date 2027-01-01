@@ -572,6 +572,21 @@
         "severity": "minor",
         "evidence": "8 spaced em-dashes in 377 words (21/1000): L14 and L31/33 are true paired parentheticals, L23 a run-in heading, L25 an appositive gloss of 'commensurable'; two were dash-for-colon substitutions.",
         "notes": "FIXED (2 of 8): 'linearly ordered abelian group — AddCommGroup + LinearOrder + IsOrderedCancelAddMonoid' -> '...abelian group: AddCommGroup...'; 'purely structural — it takes the per-place inequalities' -> 'purely structural: it takes...'. Remaining 6 are parentheticals/heading and were kept."
+      },
+      {
+        "field_hash": {
+          "md": "d42a0c865f5a",
+          "ts": "d484a4e2618d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): rewritten cleanly over an arbitrary linearly ordered abelian group; 0 em-dashes remain."
       }
     ],
     "trap-triples": [

@@ -492,6 +492,21 @@
         "severity": "minor",
         "evidence": "Opening sentence 'The element $v := q^{1/2}$ constitutes post-Archimedean naming.' is a noun-chain that parses on the page and stalls aloud; 'constitutes ... naming' has no speakable verb.",
         "notes": "proposed: 'We name $v := q^{1/2}$ on the post-Archimedean side of the wall.' Not applied: rewording touches the block's only definitional sentence."
+      },
+      {
+        "field_hash": {
+          "md": "fab9dcce73df",
+          "ts": "e0bb6bbc941d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch10",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "evidence": "Cold re-review of sqrt-q-ribbon-structure.md: 'constitutes post-Archimedean naming' replaced by 'is a post-Archimedean name'.",
+        "notes": "qou-vstf Batch 10 cold re-review."
       }
     ]
   }

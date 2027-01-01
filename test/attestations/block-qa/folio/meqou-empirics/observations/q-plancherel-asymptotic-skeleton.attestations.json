@@ -194,6 +194,20 @@
         },
         "reviewed_tree": "fafa21b73001d84a48c3ac9dc25ceb55b6ddc5b6",
         "evidence": "q-plancherel-asymptotic-skeleton.md 'What is still open': link to the retired conj replaced by prop:molien-weight-probability; the Molien weight f^lambda q^-kappa dim_q/[n]_q! is exactly w_lambda of that proposition and equals M_{n,q^2} by the block's own identification paragraph (line 30-38); 'has not yet been restated' history dropped. Lean of the conjecture untouched by this edit."
+      },
+      {
+        "field_hash": {
+          "md": "d21781101327",
+          "ts": "97a84b118db0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -516,6 +530,20 @@
         },
         "severity": "major",
         "evidence": "The Lean theorem is about a variance majorant 1/sqrt(n-3) that the page no longer states."
+      },
+      {
+        "field_hash": {
+          "md": "5c17a7376f1c",
+          "ts": "421c6aafdf8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold verification (qou-au2d): stale da-lean-narrative-divergence resolved on main. The unsourced 1/sqrt(n-3) Lean modules were retired, lean.ref was removed from q-plancherel-asymptotic-skeleton.ts, proved algebraic/row-law items were split into prop:q-plancherel-identities and thm:q-plancherel-row-law, and this block is purely kind:conjecture tracking qou-qpl2 with explicit 4-row proved-vs-open status table."
       }
     ],
     "da-citation-misuse": [
@@ -663,6 +691,20 @@
         },
         "severity": "major",
         "evidence": "The Lean theorem is about a variance majorant 1/sqrt(n-3) that the page no longer states."
+      },
+      {
+        "field_hash": {
+          "md": "5c17a7376f1c",
+          "ts": "421c6aafdf8d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold verification (qou-au2d): prior referee objection (mixing proved Plancherel identities with open asymptotic/tail claims under an unproved 1/sqrt(n-3) Lean ref) is fully resolved; block is an honest conjecture with proved prerequisites separated into prop:q-plancherel-identities and thm:q-plancherel-row-law and open obligations itemized in table and qou-qpl2."
       }
     ],
     "milnor-amalgamated-flow": [

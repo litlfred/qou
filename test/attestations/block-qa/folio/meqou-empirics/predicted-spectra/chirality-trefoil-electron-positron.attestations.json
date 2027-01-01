@@ -594,6 +594,35 @@
         "reviewed_sha": "eab758691e95d0500415fd2cf9a5525bbc661f7e",
         "severity": "minor",
         "evidence": "Unchanged by this PR: under the 'Open questions' heading, item 3 'The full theory models chirality reversal as a continuous rotation rather than a discrete flip' and item 4 'The QOU involutive axiom implies the CPT theorem' are stated as settled results without qualification. The new paragraphs themselves are measured."
+      },
+      {
+        "field_hash": {
+          "md": "37db7e11e695",
+          "ts": "2e48b85642ce"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/chirality-trefoil-electron-positron.md:27-29 under Open questions still states 'The full theory models chirality reversal as a continuous rotation rather than a discrete flip.' and 'The QOU involutive axiom implies the CPT theorem.' as settled claims."
+      },
+      {
+        "field_hash": {
+          "md": "aec17ce62752",
+          "ts": "2e48b85642ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Reframed Open questions items 3 and 4 explicitly as open questions rather than settled claims."
       }
     ],
     "trap-nonspeakable": [
@@ -626,6 +655,22 @@
         "reviewed_at": "2026-11-21T13:01:08.000Z",
         "reviewed_sha": "eab758691e95d0500415fd2cf9a5525bbc661f7e",
         "evidence": "Full read after the rebuild on e⁻ = σ₀σ₁σ₀, e⁺ = (e⁻)⁻¹: new 'Where the chirality lives' paragraph, antihadron paragraph on unknot-strand quark letters, time-reversal paragraph mapping e⁻ ↦ (e⁻)⁻¹; Open questions unchanged. Checked the mathematics: the mirror of the palindromic word σ₀σ₁σ₀ equals its inverse; the Hopf link is amphichiral as an unoriented link; writhe (exponent sum) ±3 and oriented linking number ±1 are correct. No nonspeakable instance found ('--' are en-dash compounds)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6a778c9d2ce9",
+          "ts": "2e48b85642ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }

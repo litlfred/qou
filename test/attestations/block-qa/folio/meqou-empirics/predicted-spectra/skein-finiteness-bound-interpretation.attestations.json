@@ -394,6 +394,21 @@
         "severity": "major",
         "evidence": "Block-final quotable line \"The genus strictly dictates the particle content.\" placed after \"No other torus knot fits on the Bring surface.\", which already states it.",
         "notes": "FIXED: closing line deleted; the preceding sentence carries the claim. The embeddability list it summarises was independently verified (see notes on trap-superlative)."
+      },
+      {
+        "field_hash": {
+          "md": "ad2d257bb621",
+          "ts": "f70823a58913"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 8): 'The genus strictly dictates the particle content.' was removed."
       }
     ],
     "trap-meta-commentary": [
@@ -467,6 +482,21 @@
         "severity": "minor",
         "evidence": "The stability boundary precisely traces the zero locus, \"The lattice $\\mathcal{L}(q)$ at $q = q_0$ reproduces the experimental nuclear chart\", \"These correspond exactly to the quarks, leptons, and force carriers.\" The embeddability arithmetic is CORRECT -- recomputed, genus $(m-1)(n-1)/2 \\le 4$ admits exactly T_{2,3}, T_{2,5}, T_{2,7}, T_{2,9}, T_{3,4}, T_{3,5} and excludes T_{2,11}, T_{3,7}, T_{4,5} -- but six knots cannot be \"exactly\" the Standard Model's 6 quarks + 6 leptons + 4 gauge bosons without a stated multiplicity map, and the sibling shell-construction-rules.md reports a +61% error on 60Co, which is not \"reproduces the nuclear chart\".",
         "notes": "proposed: keep the verified six-knot enumeration verbatim; qualify the correspondence and the chart claim. Structural; not edited."
+      },
+      {
+        "field_hash": {
+          "md": "ad2d257bb621",
+          "ts": "f70823a58913"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): all three overclaims ('precisely traces the zero locus', 'reproduces the experimental nuclear chart', 'correspond exactly to the quarks, leptons, and force carriers') were replaced by the proof that L(q) is infinite and the accurate three-strand Hopf/unknot scoping."
       }
     ],
     "trap-nonspeakable": [

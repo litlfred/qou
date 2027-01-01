@@ -630,6 +630,23 @@
         "severity": "minor",
         "evidence": "'The pattern is clear.' asserted confidence; 'a firm connection' inflated obligation 4.",
         "notes": "fixed: deleted 'The pattern is clear.'; 'This establishes a firm connection to the elliptic stability conjecture' -> 'This establishes a connection to the elliptic stability conjecture'"
+      },
+      {
+        "field_hash": {
+          "md": "b71cbd0d38b7",
+          "ts": "1f7c4112c832",
+          "lean": "8abb18a527a7",
+          "lean_statement": "59d65536d8d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): 'The pattern is clear.' and 'a firm connection' were removed."
       }
     ],
     "trap-nonspeakable": [

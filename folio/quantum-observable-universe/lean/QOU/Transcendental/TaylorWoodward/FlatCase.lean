@@ -16,5 +16,5 @@ The Airy asymptotics are proved here from the integral, without citing a uniform
 
 The paper prints `3^(-1/3)` in place of `3^(-2/3)`; the correct constant is the one in `Ai(0)`. The other cases are in
 `OscillatingCase` and `SingleTermCases`, and the whole theorem is in `HyperbolicAsymptotics`.
--- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6 (b)
+-- Ref: [taylor-woodward2005] Taylor, Woodward, Theorem 9.0.6 (b)
 -/

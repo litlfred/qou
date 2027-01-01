@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-categorical-neutrality-saturated-shells",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-categorical-neutrality-saturated-shells",
   "tags": [
     "categorical-mass",
     "global-section",

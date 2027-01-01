@@ -27,7 +27,7 @@
     "ground-state",
     "pre-transcription"
   ],
-  "leanRef": "qou:QOU.PreTranscription.ConfinementConeILP.partitionFn_ground_state",
+  "leanRef": "qou:QOU.PreTranscription.ConfinementILPPartition.q_ilp_crystal_limit",
   "text": "q-ilp-crystal-limit.md",
   "provenance": "authored"
 }

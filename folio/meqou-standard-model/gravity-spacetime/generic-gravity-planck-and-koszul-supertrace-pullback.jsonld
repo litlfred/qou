@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/thm-generic-gravity-planck-and-koszul-supertrace-pullback",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:generic-gravity-planck-and-koszul-supertrace-pullback",
+  "kind": "theorem",
+  "title": "Parametric $d$-dimensional cell entropy, exterior Koszul supertrace vanishing, colorless-Higgs vacuum obstruction, and Friedmann--sphaleron scaling laws",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-gravitational-constant",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-generic-gravity-planck-and-koszul-supertrace-pullback"
+  ],
+  "cites": [
+    "references/lee1986",
+    "references/jacobson1995",
+    "references/chamseddine-connes-1997",
+    "references/hawking1975"
+  ],
+  "tags": [
+    "gravity",
+    "newton-constant",
+    "koszul-duality",
+    "cosmological-constant",
+    "friedmann-equation",
+    "sphaleron",
+    "asymmetric-dark-matter"
+  ],
+  "leanRef": "qou:QOU.Core.GenericGravityPlanckAndCosmologyPullback.generic_gravity_planck_and_koszul_supertrace_package",
+  "text": "generic-gravity-planck-and-koszul-supertrace-pullback.md",
+  "leanSource": "generic-gravity-planck-and-koszul-supertrace-pullback.lean",
+  "provenance": "authored"
+}

@@ -55,6 +55,23 @@
         "reviewed_at": "2026-11-21T08:18:32.913Z",
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: only link targets changed; the Lean ref is still the definition derivedLightIsotopeFormula with no theorem for the sub-percent claim. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: derived-mass-formula-light-isotopes.lean:62 `noncomputable def derivedLightIsotopeFormula`; no theorem states the sub-percent claim"
+      },
+      {
+        "field_hash": {
+          "md": "89471b38c6a2",
+          "ts": "1465e5400469",
+          "lean": "310dae313d86",
+          "lean_statement": "2503b799d4da"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:derived-mass-formula-light-isotopes, renamed from prop:derived-mass-formula-light-isotopes); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "milnor-amalgamated-flow": [

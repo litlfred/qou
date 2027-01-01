@@ -7,8 +7,8 @@ set_option linter.unusedSectionVars false
 # How much several neighbours move the mean over an `SU(3)` link
 
 The Wilson weight of one link `g` is `exp ((β / 3) ∑ i ∈ I, Re tr (g sᵢ))`, with `sᵢ` in `SU(3)`
-and `#I ≤ 6`. If the `sᵢ` with `i ∈ J` change, then for `0 ≤ β ≤ 1/5` the mean of a function of `g`
-that varies by at most `D` moves by at most `#J (5 β / 18) D` (`su3_one_link`). The neighbours are
+and `#I ≤ 6`. If the `sᵢ` with `i ∈ J` change and `TiltRange β c` holds, then the mean of a
+function of `g` that varies by at most `D` moves by at most `#J c D` (`su3_one_link`). The neighbours are
 changed one at a time.
 
 Archimedean step: T3 `su3_one_link`
@@ -27,11 +27,11 @@ noncomputable def linkWeight {ι : Type*} (β : ℝ) (I : Finset ι) (s : ι →
 
 /-- **The influence of `#J` neighbours on the mean over one link.** -/
 theorem su3_one_link (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+ ℝ} (hm : GroupMean m)
-    {β : ℝ} (hβ : 0 ≤ β) (hβ' : β ≤ 1 / 5) {ι : Type*} [DecidableEq ι] {I J : Finset ι}
+    {β c : ℝ} (hc : TiltRange β c) {ι : Type*} [DecidableEq ι] {I J : Finset ι}
     (hI : I.card ≤ 6) (hJ : J ⊆ I) {s s' : ι → SU V} (hs : ∀ i ∈ I, i ∉ J → s i = s' i)
     {u : C(SU V, ℝ)} {D : ℝ} (hu : ∀ x y, u x - u y ≤ D) :
     |m (linkWeight β I s * u) / m (linkWeight β I s) -
-        m (linkWeight β I s' * u) / m (linkWeight β I s')| ≤ J.card * (5 * β / 18) * D := by
+        m (linkWeight β I s' * u) / m (linkWeight β I s')| ≤ J.card * c * D := by
   induction J using Finset.induction_on generalizing s with
   | empty =>
     have : linkWeight β I s = linkWeight β I s' := by
@@ -45,7 +45,7 @@ theorem su3_one_link (h3 : Module.finrank ℂ V = 3) {m : C(SU V, ℝ) →+ ℝ}
         · subst hij; rw [Function.update_self]
         · rw [Function.update_of_ne hij]
           exact hs i hi fun h => (mem_insert.1 h).elim hij hiJ
-    have h2 := su3_one_neighbour h3 hm hβ hβ' (K := I.erase j)
+    have h2 := su3_one_neighbour h3 hm hc (K := I.erase j)
       (by rw [card_erase_of_mem hjI]; omega) s (s' j) (s j) hu
     have e1 : ∑ i ∈ I.erase j, op (s i) + op (s j) = ∑ i ∈ I, op (s i) := sum_erase_add _ _ hjI
     have e2 : ∑ i ∈ I.erase j, op (s i) + op (s' j) =

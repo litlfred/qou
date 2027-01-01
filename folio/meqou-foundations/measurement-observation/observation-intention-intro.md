@@ -3,7 +3,7 @@
 
 This section uses [*Knots, Particles, and Confinement*](#meqou-standard-model:chap:knots-particles-confinement).
 
-[The previous section](#meqou-standard-model:sec:bundle-observation) lets an observation insert crossings that a :refterm[bundle initial condition]{#bundle-initial-conditions} does not determine. This section asks what such an insertion costs and what dynamics the bundle carries between observations.
+[The previous section](#sec:bundle-observation) lets an observation insert crossings that a :refterm[bundle initial condition]{#bundle-initial-conditions} does not determine. This section asks what such an insertion costs and what dynamics the bundle carries between observations.
 
 The first remarks read an observation as an intentional act: sorting lowers classical disorder at a quantum cost, and the braid word of the universe interleaves crossings from the autonomous flow with crossings injected by observers. The cost is then made exact. [The sorting-energy proposition](#prop:sorting-color-energy) proves that a sorting step, a transition from the antisymmetric eigenspace $\bigwedge^2(V)$ of a :refterm[Hecke]{#meqou-annexes:hecke-algebra} generator (eigenvalue $-q^{-1}$) to the symmetric eigenspace $\mathrm{Sym}^2(V)$ (eigenvalue $q$), deposits the gap $q + q^{-1}$ in the colour fibre; a table checks the count across the permutations of three strands.
 

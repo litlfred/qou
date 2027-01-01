@@ -19,6 +19,8 @@ export default remark({
     "prop:symmetric-block-domain-weight",
     "def:covalent-bond-shared-trefoil",
     "prop:tetrahedral-hbond-directions",
+    "prop:kutzelnigg-hybridization-and-zero-fit-lvap",
+    "thm:core-valence-koszul-hybridization-and-bond-angles",
     "meqou-geometry-and-mass:def:boltzmann-constant",
     "meqou-geometry-and-mass:def:quantum-temperature",
     "def:van-der-waals-hopf-channel",

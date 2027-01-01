@@ -586,6 +586,20 @@
         "severity": "minor",
         "evidence": "Final line is a quotable four-word closer: 'Closing one closes the other.' It is the aphoristic restatement of the earlier 'Pinning one constrains the other.'",
         "notes": "STRUCTURAL - part of the summary paragraph flagged under trap-thesis-restatement; proposed fix is the same deletion."
+      },
+      {
+        "field_hash": {
+          "md": "1b30ce013c01",
+          "ts": "160eadac0c36"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; the aphoristic closer 'Closing one closes the other.' was removed."
       }
     ],
     "trap-meta-commentary": [
@@ -622,6 +636,20 @@
         "severity": "minor",
         "evidence": "The entire final paragraph restates the block with no new content: 'A rigid cohomology fixes the structure. Three units - a scale, a modulus, and an orthogonal scale - provide the only freedom, matching the three measured calibrations. The even/odd split at the wall sorts every observable into either the mass channel or the decay channel. The remaining open numbers ... represent the two parities of one object.' Each sentence has an antecedent earlier in the block.",
         "notes": "STRUCTURAL (5 sentences). Proposed: delete the paragraph; every claim in it is already made, and 'Pinning one constrains the other' already appears verbatim in sense two paragraphs above."
+      },
+      {
+        "field_hash": {
+          "md": "1b30ce013c01",
+          "ts": "160eadac0c36"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant 5-sentence closing summary paragraph was removed; the remark now ends cleanly on the three specific calibration pins and their status."
       }
     ],
     "trap-performed-warmth": [

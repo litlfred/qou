@@ -653,6 +653,20 @@
         "severity": "minor",
         "evidence": "'It EMPIRICALLY VERIFIES the LP-duality hypothesis class on compound braids.' LP duality is a theorem, not a hypothesis class awaiting empirical verification, and the preamble cites no compute, no witness and no block for the claim. 'strict confinement-NF structural rules' and 'the EXACT NF-structure forcing rules' likewise assert strictness and exactness with nothing behind them at this point in the text.",
         "notes": "PROPOSED: name the block or witness each clause refers to, or soften to what the sub-section actually contains."
+      },
+      {
+        "field_hash": {
+          "md": "4a4fd6431077",
+          "ts": "a2b8e46911e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: section intro was completely rewritten; 'empirically verifies the LP-duality hypothesis class', 'strict confinement-NF structural rules', and 'exact NF-structure forcing rules' are all gone."
       }
     ],
     "trap-nonspeakable": [
@@ -672,6 +686,20 @@
         "severity": "minor",
         "evidence": "Two stacked noun chains in four sentences: 'strict confinement-NF structural rules', and 'the exact NF-structure forcing rules required for downstream normal-form evaluations' \u2014 nine words of stacked modifiers that abbreviates normal form to NF and then spells it out in the same sentence.",
         "notes": "NOT FIXED INLINE: repairing this requires knowing what 'NF-structure forcing rules' names, which the preamble does not say. PROPOSED: 'the rules that force the normal-form structure, which the downstream evaluations require', and use one spelling of normal form throughout."
+      },
+      {
+        "field_hash": {
+          "md": "4a4fd6431077",
+          "ts": "a2b8e46911e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: stacked 'confinement-NF' and 'NF-structure forcing rules' noun chains were replaced by plain prose naming normal-form rules and per-nucleon spectral shifts."
       }
     ]
   }

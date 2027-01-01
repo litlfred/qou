@@ -82,6 +82,39 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Ref `chi_block_antipode_pairing` exists in both the sibling and lean/QOU/BraidKnot/QBetaPerBlockChiClosedForms.lean:198; in both, `chi_block_3/21/111` are defined as the claimed closed forms, so the pairing and the q = 1 vanishing are identities between the stated rational functions (claimed value taken as definition). Δ_{T_β} is never constructed from Hoefsmit matrices, here or in the statement. The library copy's `chi_block_21` docstring says twice \"this is the GROUPED-frame form\" above a body that is the borromean form. Proof: proves only the pairing and the vanishing. The closed forms, which are the main claim, are not derived. Checked by hand: P(1) = −1; q⁶χ_bor = −Pχ_grp; the O(w) coefficients −2, −1, −2. Extension 4 builds z(q) = √q/(1+q) (convention C) and says the canonical weights \"require √q\". Under D they are rational: y_(3) = (q⁴+1)/(q²+1)², y_(2,1) = q²/(q²+1)², y_(1³) = 0 (sympy solve; Lean `canonicalInstance` already exists)"
+      },
+      {
+        "field_hash": {
+          "md": "9ce09233f7a8",
+          "ts": "01e0ccbb090a",
+          "lean": "a202463fd206",
+          "lean_statement": "68018a806821"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind conjecture (conj:qbeta-per-block-chi-closed-forms); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
+      },
+      {
+        "field_hash": {
+          "md": "ae365273c7ad",
+          "ts": "974f75a64655",
+          "lean": "a202463fd206",
+          "lean_statement": "68018a806821"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-completeness-cold-3rt-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS: prop:qbeta-per-block-chi-closed-forms (.md, upgraded from conj:) matches QOU.MassTheory.Vol1ExactAlgebraicConjecturesBridge.qbeta_per_block_chi_from_H3_representations (+ hecke_H3_V21_relations; 0 sorry, axioms [propext, Quot.sound] over [CommRing R] with q * qInv = 1) across all 6 conjuncts: exact closed forms for 4*chi_(3), 4*chi_(2,1), 4*chi_(1,1,1) on the 11-letter Borromean words B_n - B_p, antipode pairing q^4 chi_(1,1,1) = chi_(3), palindromy q^12 P(q^-1) = P(q) & P(1) = -1, and vanishing at q = 1."
       }
     ],
     "proof-statement-integrity": [
@@ -925,6 +958,22 @@
         "reviewed_sha": "5c28c86622bed6f4a44b0773b63c00c6654055b4",
         "evidence": "Zero.",
         "notes": "n/a"
+      },
+      {
+        "field_hash": {
+          "md": "ae365273c7ad",
+          "ts": "974f75a64655",
+          "lean": "a202463fd206",
+          "lean_statement": "68018a806821"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-completeness-cold-3rt-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cleaned all 3 U+2014 em-dashes in qbeta-per-block-chi-closed-forms.md (0 U+2014 and 0 --- remaining)."
       }
     ],
     "trap-triples": [

@@ -17,7 +17,9 @@
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/lem-su2-emergence-dagger-unitarity",
     "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
-    "papers/meqou-foundations/blocks/prop-fibre-functors-from-forms"
+    "papers/meqou-foundations/blocks/prop-fibre-functors-from-forms",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-strand-degree"
   ],
   "proofs": [
     "papers/meqou-foundations/blocks/prf-transcription-fibre-rank-two"

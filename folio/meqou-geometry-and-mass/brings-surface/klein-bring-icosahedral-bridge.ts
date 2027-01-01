@@ -29,6 +29,11 @@ export default conjecture({
     "poincare-sphere",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-31",
+      body: "Algebraic and group-theoretic core proved unconditionally in Lean v4.35.0 (`QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge.klein_bring_S5_parity_and_A5_closure` and `klein_icosahedral_syzygy_and_pentad_invariance`, standard Lean axioms only, syzygy theorem `[propext, Quot.sound]`, `fake_retirements = 0`): proves `S_5` parity obstruction (`∀ g ∈ A_5, g ≠ emTransposition`), exact `|A_5| = 60` / `|S_5| = 120` class census, degree-60 Klein syzygy `T_30^2 + H_20^3 = 1728 f_12^5` over ANY `[CommRing R]`, exact `ζ_5` pentad invariance `f_12(ζ x, y)^5 = f_12^5`, `H_20(ζ x, y) = H_20`, `T_30(ζ x, y) = T_30`, and 5-fold branch point `(0, 1)`. Spectral identification `w ↔ η` remains open.",
+    },
     { kind: "status", date: "2026-12-22", body: "The part that is Klein's theorem is now thm:klein-icosahedral-quotient, proved in Lean. The former sentence \"The EM involution $z\\mapsto 1/z$ is parity-odd, falling in the coset $S_5\\setminus A_5$\", read as a statement about the action on the projective line, was false: that map is not in the icosahedral group, and no Möbius action of S₅ extends it. It holds for permutations of the five coordinates of Bring's curve, and the text now says so. Open: the spectral identification of $w$ with $\\eta$." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: KNOWN-THEOREM core + FALSE sub-claim + VACUOUS-LEAN. Icosahedral A₅ ⊂ PGL₂(ℂ) with ℙ¹/A₅ = S²(2,3,5) is Klein (1884). Sub-claim \"EM involution z ↦ 1/z lies in the coset S₅∖A₅\" acting on ℙ(V)=ℙ¹ is false: S₅ is not a finite subgroup of PGL₂(ℂ) (only cyclic, dihedral, A₄, S₄, A₅). Lean class has G, P, act, KB, proj all free: satisfied by A₅ acting on itself with KB = Unit.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {

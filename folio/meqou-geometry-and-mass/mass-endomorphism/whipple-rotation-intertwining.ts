@@ -26,6 +26,11 @@ export default conjecture({
   ],
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-31",
+      body: "Algebraic core proved unconditionally over any `[CommRing R]` in Lean v4.35.0 (`QOU.MassTheory.Vol1ClusterBWave2AlgebraicBridge.whipple_hyperbolic_involution_and_order4_descent` and `whipple_shift_compatibility_and_hoefsmit_mixing`, axioms `[propext, Quot.sound]`, `fake_retirements = 0`): proves the cleared Whipple hyperbolic identity & involutivity `(c/s)^2 - (1/s)^2 = 1`, exact order-4 vs order-2 descent (`R_4^2(x, q, q⁻¹) = (-x, q, q⁻¹)`, `R_4^4 = id`, while `R_4^2` fixes `x^2`), bar-evenness `[d]_{q⁻¹} = [d]_q`, cleared Whipple `Γ`-shift compatibility, and Hoefsmit mixing numerator `(d+1)(d-1) = d^2 - 1`. Physical identification of the Ismail–Masson rotation with the toroidal Whipple exchange remains open.",
+    },
+    {
       kind: "caveat",
       date: "2026-11-28",
       body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN; KNOWN-THEOREM (analytic part).** `WhippleRotationIntertwining` is over a free `WindingLadderData`; rot = id with μ = ν satisfies it. The 50-digit constant C(ν,μ) = √(2/π)e^{−iπν}/Γ(ν+μ+½) is Whipple's formula for Legendre functions (Whipple 1917; DLMF §14.9), a theorem, not numerical evidence. The open identification (channel rotation = Whipple exchange) is a modelling statement with no precise form. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",

@@ -141,6 +141,35 @@
         "severity": "major",
         "evidence": "The block ends with a section literally headed '**Synthesis.**' whose three sentences restate the chain the block already walked: 'The framework processes discrete categorical data along a single chain: adelic stitching, motivic integration, and archimedean projection. It requires no continuous differential equations or Lebesgue measures. The Kashaev limit of the algebraic quantum volume exemplifies this mechanism.' Only the middle sentence adds anything; 'adelic stitching' is not developed in this block at all (it belongs to rem:adelic-base-ring-integration).",
         "notes": "NOT fixed - three sentences plus a heading, beyond the two-sentence inline budget, and removing 'adelic stitching' touches the block's scope. proposed: delete the '**Synthesis.**' heading and the first and third sentences; keep the one non-redundant claim, appended to the identification paragraph: 'The chain requires no continuous differential equations or Lebesgue measures.' If the Kashaev pointer is wanted, make it a cross-reference rather than an 'exemplifies this mechanism' closer."
+      },
+      {
+        "field_hash": {
+          "md": "4b5ce65f47d0",
+          "ts": "14d409fe29fe"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch19",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: archimedean-realization-functor-interpretation.md:20-21 still retains the redundant '**Synthesis.**' closing paragraph restating 'adelic stitching, motivic integration, and archimedean projection' and ending on 'exemplifies this mechanism.'"
+      },
+      {
+        "field_hash": {
+          "md": "973f70a8f92c",
+          "ts": "14d409fe29fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Removed the redundant '**Synthesis.**' restatement paragraph and prose em-dash while retaining the Kashaev-limit example for algebraic quantum volume."
       }
     ],
     "trap-performed-warmth": [

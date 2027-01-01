@@ -1038,6 +1038,23 @@
         "severity": "minor",
         "evidence": "'The Habiro elements ... universally extract a Phi_8^2 cyclotomic prefactor' and 'confirming it as a structural interference signature amongst the Habiro coefficients themselves' - a universal quantifier plus a confirmation verb, both resting on an observation over the deuteron-to-helium range only, in a block whose next paragraph says the categorical mechanism 'remains open'.",
         "notes": "Proposed: 'across the deuteron-to-helium pairs examined' and 'suggesting a structural interference signature'. Not applied - both are scope claims about what was checked, which needs the author or the producer's range."
+      },
+      {
+        "field_hash": {
+          "md": "305f18a10663",
+          "ts": "797e41f50237",
+          "lean": "59bcaebde730",
+          "lean_statement": "4a29d274117c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of cyclotomic-strand-doubling.md: trimmed to the exact Z[X] identity Phi_8(X) = Phi_4(X^2) plus a neutral pointer to rem:cyclotomic-strand-doubling-habiro-observation; 'universally extract' and 'confirming' removed.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-nonspeakable": [

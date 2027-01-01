@@ -526,6 +526,21 @@
         "severity": "minor",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/qu-structures-intro.md (7 lines, kind=prose, title=\"QU structures section intro\"). Opening sentence read 'We now assemble the differential-geometric vocabulary that *Quantum Observable Universes* equips with observability and measurability.' - the relative clause attaches the wrong subject and the sentence stalls aloud (the vocabulary is assembled here and equipped later, by the next chapter).",
         "notes": "FIX APPLIED: 'We now assemble the differential-geometric vocabulary that *Quantum Observable Universes* equips with observability and measurability.' -> 'We now assemble the differential-geometric vocabulary; *Quantum Observable Universes* later equips it with observability and measurability.'"
+      },
+      {
+        "field_hash": {
+          "md": "4650f023b266",
+          "ts": "26d922cfb61e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of qu-structures-intro.md: rewritten into three clear paragraphs opening with direct active clauses ('This section assembles the differential-geometric vocabulary of a quantum universe, which Quantum Observable Universes later equips with the observability axioms.').",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ]
   }

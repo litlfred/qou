@@ -70,6 +70,21 @@
         "severity": "minor",
         "evidence": "Roughly fifteen spaced em-dashes. Four of the five section headings use one template, 'Label — gloss' (Scope, Immediate corollary, Non-uniformity of the weights, Notation note), and at least three body dashes join independent clauses rather than set off a parenthetical: 'is not invariant under this automorphism — it is chiral, weighting ...'; 'at q = 1 only — the q-deformed sum ... is not 1'; 'from this proposition — and the identity ... holds exactly for all q'.",
         "notes": "proposed (structural, not applied): convert the four dashed headings to plain noun phrases ('Scope: which trace, in which channel' or just 'Scope'), and split the three clause-joining dashes into full stops. The appositive dashes (the 1/delta gloss, the 'which is writhe 0 with pi = id' parenthetical) should stay."
+      },
+      {
+        "field_hash": {
+          "md": "186fea07372a",
+          "ts": "a81cff7c9f48"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "severity": "minor",
+        "evidence": "Cold re-review: h3-markov-wenzl-weights-context.md:1,26,40,56,73,82 still retains all four 'Label — gloss' em-dash headings plus clause-joining spaced em-dashes."
       }
     ],
     "trap-triples": [

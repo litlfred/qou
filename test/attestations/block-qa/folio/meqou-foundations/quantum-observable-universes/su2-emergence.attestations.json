@@ -272,6 +272,28 @@
         },
         "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
         "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-delta (md 98c5d7b51217) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      },
+      {
+        "field_hash": {
+          "md": "4e6fac4ecdcc",
+          "ts": "e89f96a8bdb2",
+          "lean": "473c69dcfa7c",
+          "lean_statement": "5af992ef8580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-qou-2hop-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.091610Z",
+        "reviewed_sha": "41845ad5f894c42426d3b7557b85499a8ae4f3ea",
+        "evidence": "Verified 0 mathematical drift against QOU.su2_emergence_of_chiral: hypotheses (free fibre of rank N, unitary det-1 realisation G, degree-two fundamental strand V satisfying N0/N2/W2/W3) and conclusion (N = 2 and G <= SU(N, R)) match Lean verbatim; Option B explicitness, L4a/L4b fixes, and Milnor rewrite of the commentary preserve every mathematical claim.",
+        "carried_from": {
+          "reviewer": "agent:notation-carry-over-2026-12-29",
+          "reviewed_at": "",
+          "md": "b80cbe2b0d6a"
+        }
       }
     ],
     "voice-branch-jargon": [

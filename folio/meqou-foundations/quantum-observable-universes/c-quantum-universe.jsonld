@@ -17,7 +17,10 @@
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/def-categorical-time",
     "papers/meqou-foundations/blocks/def-categorical-reeb",
-    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two",
+    "papers/meqou-foundations/blocks/def-fundamental-object",
+    "papers/meqou-foundations/blocks/def-frobenius-pairing",
+    "papers/meqou-annexes/blocks/rem-glossary-monoidal-category"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
   "cites": [

@@ -16,7 +16,8 @@
   "cites": [
     "references/conway1976",
     "references/gonshor1986",
-    "references/ehrlich2012"
+    "references/ehrlich2012",
+    "references/robinson1966"
   ],
   "tags": [
     "surreal-numbers",

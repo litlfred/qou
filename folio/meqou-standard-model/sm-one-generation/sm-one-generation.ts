@@ -31,7 +31,17 @@ export default chapter({
     section({
       title: "Nothing missing, nothing extra",
       label: "sec:sm-og-complete",
-      blocks: ["sm-constituents-complete", "sm-constituents-complete-proof", "sm-constituents-scope", "sm-new-observations"],
+      blocks: [
+        "sm-constituents-complete",
+        "sm-constituents-complete-proof",
+        "sm-constituents-scope",
+        "sm-completeness-as-qou-corollary",
+        "sm-completeness-as-qou-corollary-proof",
+        "chiral-matter-anomaly-exhaustion-and-sm-uniqueness",
+        "chiral-matter-anomaly-exhaustion-and-sm-uniqueness-proof",
+        "chiral-matter-anomaly-exhaustion-and-sm-uniqueness-comparison",
+        "sm-new-observations",
+      ],
     }),
     section({
       title: "In this paper",

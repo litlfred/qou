@@ -60,7 +60,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Chapter overview",
+      title: "Volume and chapter overview",
       label: "sec:chapter-overview",
       blocks: [
         "chapter-overview",
@@ -105,6 +105,7 @@ export default chapter({
       renamedFrom: ["sec:introduction-why-not-the-reals"],
       blocks: [
         "intro-why-not-the-reals",
+        "intro-where-pieces-come-from",
         "intro-functor-boundary-architecture",
         "pre-transcription-functor-boundary-spine",
         "pre-transcription-functor-boundary-spine-proof",

@@ -8,7 +8,7 @@
    $$
    Weighting $\tfrac{1}{4}\bigl(\Sigma_{\mathrm{SO},4}(Z) + \Sigma_{\mathrm{SO},4}(N_n)\bigr)$ by $E_{\mathrm{TD}}(q_0)$ introduces exact $0\;\mathrm{MeV}$ net drift on closed harmonic-oscillator shells ($n \in \{2, 8, 20, 40, 70\}$) and parameter-free intruder closure peaks $\ell(\ell + 1) E_{\mathrm{TD}}(q_0) \in \{5.4444, 9.0740, 13.6111, 19.0555\}\;\mathrm{MeV}$ per species at $n \in \{28, 50, 82, 126\}$ [@mayer1949; @haxel-jensen-suess1949] ($+32.6666\;\mathrm{MeV}$ on doubly-magic ${}^{208}\mathrm{Pb}$), without the binary64 radial-grid discretization of the folded-Yukawa shell-term conjecture. Simultaneously, enforcing $\min(Z, N_n)$ strong placement eliminates the $30.9857\;\mathrm{MeV}$ unmirrored sublattice asymmetry between ${}^{40}\mathrm{Ar}$ ($320.6179\;\mathrm{MeV}$) and ${}^{40}\mathrm{Ti}$ ($289.6321\;\mathrm{MeV}$) identically ($353.8983\;\mathrm{MeV}$ on both). Across all $2{,}542$ measured $A \ge 2$ nuclides, mean / median absolute relative binding errors and the six-shape detrended distance-from-magic residual slope ($A \ge 16$, reference frontier diagnostic $-0.58\;\mathrm{MeV/step}$) move as follows:
 
-| $2{,}542$-nuclide binding arm ($0$ fitted parameters) | Mean / median $|B - B_{\mathrm{AME}}| / B_{\mathrm{AME}}$ | Magic-distance slope ($\mathrm{MeV/step}$) | ${}^{16}\mathrm{O}$ / ${}^{40}\mathrm{Ca}$ error | ${}^{56}\mathrm{Fe}$ / ${}^{120}\mathrm{Sn}$ / ${}^{208}\mathrm{Pb}$ error |
+| $2{,}542$-nuclide binding variant ($0$ fitted parameters) | Mean / median $|B - B_{\mathrm{AME}}| / B_{\mathrm{AME}}$ | Magic-distance slope ($\mathrm{MeV/step}$) | ${}^{16}\mathrm{O}$ / ${}^{40}\mathrm{Ca}$ error | ${}^{56}\mathrm{Fe}$ / ${}^{120}\mathrm{Sn}$ / ${}^{208}\mathrm{Pb}$ error |
 |---|---:|---:|---:|---:|
 | Unmirrored three-strand port-capped placement (no shell) | $33.89\%$ / $35.57\%$ | $-0.3345$ | $-9.46\%$ / $-22.31\%$ | $-29.90\%$ / $-33.28\%$ / $-39.01\%$ |
 | `A10` $\min(Z, N_n)$ contact budget, pre-shell ($B_{\mathrm{pre}}$) | $15.70\%$ / $16.06\%$ | $-0.7990$ | $-17.28\%$ / $-15.16\%$ | $-16.54\%$ / $-15.19\%$ / $-17.33\%$ |
@@ -17,9 +17,9 @@
 
    On the production mass table the Thomas--Dirac term lowers the mean binding error below both the pre-shell budget and the production shell term and flattens the magic-distance slope relative to $B_{\mathrm{pre}}$; the absolute error level is set by the production table, whose site-sum Coulomb raised every row by about $10$ percentage points.
 
-   *Comparison basis.* On the mass table of 15 December 2026, before the site-sum Coulomb replaced the ball Coulomb $c = q_0^2$, the same four arms read as follows. This table is a comparison, not a prediction:
+   *Comparison basis.* On the earlier mass table, before the site-sum Coulomb replaced the ball Coulomb $c = q_0^2$, the same four variants read as follows. This table is a comparison, not a prediction:
 
-| $2{,}542$-nuclide binding arm, 15 December 2026 table | Mean / median $|B - B_{\mathrm{AME}}| / B_{\mathrm{AME}}$ | Magic-distance slope ($\mathrm{MeV/step}$) | ${}^{16}\mathrm{O}$ / ${}^{40}\mathrm{Ca}$ error | ${}^{56}\mathrm{Fe}$ / ${}^{120}\mathrm{Sn}$ / ${}^{208}\mathrm{Pb}$ error |
+| $2{,}542$-nuclide binding variant, earlier ball-Coulomb table | Mean / median $|B - B_{\mathrm{AME}}| / B_{\mathrm{AME}}$ | Magic-distance slope ($\mathrm{MeV/step}$) | ${}^{16}\mathrm{O}$ / ${}^{40}\mathrm{Ca}$ error | ${}^{56}\mathrm{Fe}$ / ${}^{120}\mathrm{Sn}$ / ${}^{208}\mathrm{Pb}$ error |
 |---|---:|---:|---:|---:|
 | Unmirrored three-strand port-capped placement (no shell) | $23.78\%$ / $24.79\%$ | $-0.2875$ | $-8.62\%$ / $-7.59\%$ | $-21.48\%$ / $-29.40\%$ / $-33.76\%$ |
 | `A10` $\min(Z, N_n)$ contact budget, pre-shell ($B_{\mathrm{pre}}$) | $5.69\%$ / $5.09\%$ | $-0.7617$ | $-16.53\%$ / $-10.75\%$ | $-11.10\%$ / $-6.35\%$ / $-3.59\%$ |
@@ -35,3 +35,5 @@
 | Double-folded $Y_a * Y_a$ site-pair sum ($S_{1/2}$) | $1.83\%$ | $1.78\%$ | $+0.566$ ($\ge 0.4$) / $+0.543$ | $-22.16\%$ / $-7.76\%$ |
 | Single-Yukawa one-density convolution $(1 - e^{-\mu r_{ij}}) / r_{ij}$ ($d = \tfrac{3}{2}\bar\lambda_\pi$) | **$2.51\%$** | **$2.66\%$** | **$+0.299$ ($< 0.4$) / $+0.247$** | $-15.52\%$ / **$-0.68\%$** |
 | Single-Yukawa $(1 - e^{-\mu r_{ij}}) / r_{ij}$ ($d_{T=0} = q_0^2\bar\lambda_\pi$ at $A < 4$, $\tfrac{3}{2}\bar\lambda_\pi$ at $A \ge 4$) | **$2.51\%$** ($2.45\%$ all $37$) | **$2.66\%$** | **$+0.299$ ($< 0.4$)** | **$-0.97\%$** (`0.7563 MeV`) / **$-0.68\%$** |
+
+3. *Nuclear magnetic dipole moments (Schmidt, Sachs, and Arima--Horie) and Bohr--Mottelson intrinsic quadrupoles $Q_0$.* Applying the same spin--orbit shell assignments to odd-$A$ ground-state magnetic moments yields exact isovector meson-exchange cancellation in the isoscalar Sachs sum ($1.98\%$ median residual across aligned nuclei), while opposite-sign Arima--Horie core polarization closes $78.82\%$ of the classic ${}^{209}\mathrm{Bi}$ Schmidt anomaly. In the deformed electric-quadrupole sector, Helm surface invariance links charge radii directly to intrinsic $Q_0$ and spectroscopic $Q_s$ moments, matching ${}^{177}\mathrm{Hf}$ to $+0.89\%$.

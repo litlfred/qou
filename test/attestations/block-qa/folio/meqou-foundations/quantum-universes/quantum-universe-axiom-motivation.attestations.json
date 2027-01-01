@@ -119,6 +119,21 @@
         "severity": "major",
         "evidence": "Full-context read of folio/meqou-foundations/quantum-universes/quantum-universe-axiom-motivation.md (25 lines, kind=remark, title=\"What each axiom buys\"). L23 read 'The reading is that the total trace distributes over the channels with each contributing in inverse proportion to its quantum dimension' - announcing an interpretation rather than placing the statement. (L1 'This remark says which, in the loosest terms that are still honest; the precise consequences are proved later' was judged a legitimate epistemic scope note and left alone.)",
         "notes": "FIX APPLIED: 'The reading is that the total trace distributes over the channels with each contributing in inverse proportion to its quantum dimension' -> 'The total trace distributes over the channels, each contributing in inverse proportion to its quantum dimension'"
+      },
+      {
+        "field_hash": {
+          "md": "3c8a1c9801b4",
+          "ts": "e6f16370f250"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch11",
+          "version": "v1"
+        },
+        "reviewed_tree": "f3273b5421fb7e8519b9767d148992aab0dfdd0e",
+        "evidence": "Cold re-review of quantum-universe-axiom-motivation.md: rewritten around the ring-free Time and Frame axioms; meta-framing ('The reading is that the total trace distributes...') removed.",
+        "notes": "qou-vstf Batch 11 cold re-review."
       }
     ],
     "trap-thesis-restatement": [

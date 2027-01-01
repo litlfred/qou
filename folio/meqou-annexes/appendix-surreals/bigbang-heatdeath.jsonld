@@ -15,7 +15,7 @@
   "title": "Big Bang and heat-death functors as evaluations at named surreal endpoints",
   "uses": [
     "papers/meqou-annexes/blocks/conj-classical-limit-stpart",
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus"
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus"
   ],
   "cites": [
     "references/conway1976"

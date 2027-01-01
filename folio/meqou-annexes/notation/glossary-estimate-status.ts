@@ -10,6 +10,7 @@ export default remark({
     "estimate-status-conditional",
     "estimate-status-identification",
     "estimate-status-selected",
+    "estimate-status-external-formula",
     "estimate-status-unclassified",
     "estimate-status-by-construction",
     "estimate-status-within-1-sigma",
@@ -19,6 +20,11 @@ export default remark({
     "estimate-status-open",
   ],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Owner card 2026-12-30, option tapped \"1 External formula (Recommended)\": a status for a literature formula evaluated at model inputs, after the owner's \"imported formulas need to be tracked and derived\". This term is not yet a concept of the `estimate-status` SKOS scheme of folio-assistant-sci; adding it there is open.",
+    },
     {
       kind: "note",
       date: "2026-11-29",

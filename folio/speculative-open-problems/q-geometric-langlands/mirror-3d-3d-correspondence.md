@@ -55,10 +55,10 @@ The construction cited in Open Question 1 does not by itself produce the theory 
 **Open questions**
 
 1. Identify the 3d $\mathcal{N}{=}2$ theory $T[\mathcal{B}_3]$
-   explicitly (Dimofte–Gaiotto–Gukov 2014 provides the construction).
+   explicitly (Dimofte–Gaiotto–Gukov \cite{dimofte-gaiotto-gukov2014} provides the construction).
    The DGG theory realises only part of the flat $SL(2,\mathbb{C})$
    connections as vacua, and the closing (Dehn-filling) operation on it is
-   identified in \cite{arxiv-1803.04009v2} (§2.3, §4.1); both are stated for a
+   identified in \cite[§2.3, §4.1]{arxiv-1803.04009v2}; both are stated for a
    single torus boundary, while $\mathcal{B}_3$ has three cusps.
 2. Cross-check the $h^4 = -3/4$ coefficient as a 4-loop contribution
    in $T[\mathcal{B}_3]$ partition function.
@@ -71,4 +71,4 @@ The construction cited in Open Question 1 does not by itself produce the theory 
   — K-theoretic regulator parallel
 - [Kashaev–Murakami–Murakami volume conjecture](#meqou-standard-model:conj:kashaev-volume-conjecture)
   — Volume Conjecture is the leading-order 3d–3d statement
-- [Dimofte–Gaiotto–Gukov 2014; Terashima–Yamazaki 2011]
+- Dimofte–Gaiotto–Gukov \cite{dimofte-gaiotto-gukov2014}; Terashima–Yamazaki \cite{terashima-yamazaki2011}

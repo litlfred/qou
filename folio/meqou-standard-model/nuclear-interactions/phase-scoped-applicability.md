@@ -21,4 +21,4 @@ $$
 - ***Chemical and nuclear rearrangements.*** *Transitions between disconnected components of $\Omega(P)$ for a composite $P$ are realised physically as structural rearrangements. These transitions require an explicit cross-component analysis using the stratification of $\Omega(P)$.*
 
 **Practical reading.**
-*When encountering a confinement-framework statement, treat $q$ as ranging over a fixed open phase unless the text addresses boundary behaviour. Numerical witnesses evaluate at a single $q = q_0 \approx 1.110$. As long as that point lies in $\Omega_\alpha(P)$, the phase-scoped results apply wherever they hold. Auditing behaviour across $q$ ranges requires explicit stratification analysis.*
+*When encountering a confinement-framework statement, treat $q$ as ranging over a fixed open phase unless the text addresses boundary behaviour. Numerical witnesses evaluate at a single $q = q_0 \approx 1.110$. As long as that point lies in $\Omega_\alpha(P)$, the phase-scoped results apply wherever they hold. Analysing behaviour across $q$ ranges requires explicit stratification analysis.*

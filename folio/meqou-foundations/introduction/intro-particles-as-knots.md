@@ -43,7 +43,7 @@ braided-ribbon preon models of Sundance Bilson-Thompson
 \cite{bilson-thompson2005}, of Sundance Bilson-Thompson, Fotini
 Markopoulou, and Lee Smolin \cite{bilsonthompson2007}, and of Sundance
 Bilson-Thompson, Jonathan Hackett, and Louis H. Kauffman
-\cite{bilson-thompson-hackett-kauffman2009}, and in Joel Avrin's band
+\cite{bilson-thompson-hackett-kauffman2009}, and in Jack S. Avrin's band
 model, where the unknot and the trefoil bound the surfaces that model
 the elementary fermions \cite{avrin-2012}. This paper keeps the
 combinatorics of that lineage (knot and braid types and the algebra of

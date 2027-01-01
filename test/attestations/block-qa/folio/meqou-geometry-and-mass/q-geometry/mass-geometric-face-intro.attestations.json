@@ -653,6 +653,21 @@
         "severity": "minor",
         "evidence": "Three verbs upgrade conjectures to results in a two-paragraph intro: 'The mass-volume factorisation CONJECTURE ESTABLISHES the categorical mass endomorphism as the product of this topological volume and the Frobenius-packing density'; 'each layer GOVERNED BY the lifted crossing locality CONJECTURE'; 'The jet-tower bound SECURES geometric convergence'. A conjecture cannot establish or govern anything \u2014 this is the corpus's own 'conditional-proved is not premise-established' failure mode in miniature, and a section intro is exactly where a reader forms their epistemic picture of what follows.",
         "notes": "Proposed: 'The mass-volume factorisation conjecture WOULD IDENTIFY the categorical mass endomorphism with the product ...'; 'each layer CONJECTURALLY governed by ...'; 'The jet-tower bound GIVES geometric convergence' (if proved) or 'is conjectured to give'. Structural because it changes the epistemic status the intro asserts, so it needs the author's confirmation of which of the three are proved."
+      },
+      {
+        "field_hash": {
+          "md": "031a2e04c707",
+          "ts": "237e3df45902"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch12",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce65a698053de61bffb6891a4e5487333081c5cd",
+        "evidence": "Cold re-review of mass-geometric-face-intro.md: completely rewritten around Thurston additivity, Gromov-Thurston simplicial volume, shape fields, Kummer's identity, and Rivin concavity, with Habiro volume compatibility explicitly marked as a conjecture.",
+        "notes": "qou-vstf Batch 12 cold re-review."
       }
     ],
     "trap-nonspeakable": [

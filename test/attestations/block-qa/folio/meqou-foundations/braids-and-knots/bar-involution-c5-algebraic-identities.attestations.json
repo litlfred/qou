@@ -408,6 +408,21 @@
         "severity": "major",
         "evidence": "Para 2 'Corrected 2026-08-09' narrates audit history: 'this identity escaped every search...; exactly the TL/Hecke conflation the notation register now forbids'",
         "notes": "proposed: migrate the correction-history narration to authorNotes (kind caveat, date 2026-08-09); keep in prose only the math content — the factor is q^{1/2}+q^{-1/2} (not 1/z; 1/z=[2]_q/q^2 under convention D) and the 1/[2]_q^2 = y_{(2,1)} identification. Structural (>2 sentences)."
+      },
+      {
+        "field_hash": {
+          "md": "35d935d8775c",
+          "ts": "5b87a161f43c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 9): the 'Corrected 2026-08-09' audit-history narration was moved to authorNotes, leaving purely mathematical prose in .md."
       }
     ],
     "trap-thesis-restatement": [

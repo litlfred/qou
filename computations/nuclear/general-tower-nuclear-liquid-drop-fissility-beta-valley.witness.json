@@ -1,0 +1,308 @@
+{
+  "engine": "python+mpmath",
+  "engineVersion": "python-flint 0.9.0 + mpmath 1.3.0 + sympy 1.14.0",
+  "computedAt": "2026-12-31T00:12:46.678946+00:00",
+  "commitSha": "12a0aa8bf8445f0701e4afd50aaad16ba589506c",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_7_t20_identities_zero_defects",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact SymPy verification of unique d=3 linear fissility, beta-valley square completion, higher-d dilution, and Bohr-Wheeler threshold"
+    },
+    {
+      "name": "general_tower_unique_d3_and_strict_higher_d_dilution",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "d = 3 is uniquely linear in Z^2/A across d = 1..6 and Z_*(208, d) increases strictly with d = 3..6"
+    },
+    {
+      "name": "corollarial_d3_qou_beta_valley_and_bohr_wheeler_verified",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Zero-fit d=3 QOU bare LDM beta-valley hits 7 stable/fissile landmarks within <2.0 protons median & all 7 obey x < 1 with (Z^2/A)_crit in (40, 60)"
+    },
+    {
+      "name": "dual_engine_flint120_vs_mpmath100_parity",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Independent 120-dps python-flint arb vs 100-dps mpmath parity (< 1e-80, 0 quadrature calls)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 61,
+  "computation": "general-tower-nuclear-liquid-drop-fissility-beta-valley",
+  "scriptFile": "general_tower_nuclear_liquid_drop_fissility_beta_valley_probe.py",
+  "scriptHash": "832561238952",
+  "scriptCommitSha": "12a0aa8bf8445f0701e4afd50aaad16ba589506c",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/general_tower_nuclear_liquid_drop_fissility_beta_valley_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/general_tower_nuclear_liquid_drop_fissility_beta_valley_probe.py"
+  },
+  "description": "Zero-fit 120/100/85-dps dual-engine (flint.arb + mpmath + exact SymPy) General Tower Pillar T20 certification: d = 1..6 nuclear liquid-drop exponents, unique d = 3 linear Z^2/A fissility, higher-d neutron-excess dilution, and corollarial d = 3 zero-fit QOU beta-stability valley & Bohr-Wheeler fission ceiling vs real stable/fissile isotopes.",
+  "contentBlock": "QOU.Nuclear.GeneralTowerNuclearLiquidDropFissilityAndBetaValleyBridge",
+  "parameters": {
+    "flint_working_dps": 120,
+    "mpmath_crosscheck_dps": 100,
+    "output_dps": 85,
+    "duration_ms": 494
+  },
+  "data": {
+    "protocol": {
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "quadrature_calls": 0,
+      "flint_working_dps": 120,
+      "mpmath_crosscheck_dps": 100,
+      "output_dps": 85,
+      "lean_module": "QOU.Nuclear.GeneralTowerNuclearLiquidDropFissilityAndBetaValleyBridge",
+      "audit_doc": "docs/audits/2026-12-30-general-tower-nuclear-liquid-drop-fissility-beta-valley-audit.md"
+    },
+    "zero_fit_qou_d3_ldm_scales_85dps": {
+      "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "r0_fcc_fm": "1.172060153692189361974145460176644013719827724810673402693432406369608381008107635041",
+      "a_vol_MeV": "16.13451148459150177367371148797902448614187603677666124944233230858520596335283648789",
+      "a_surf_FCC111_MeV": "17.87746720745257392898498163187814230061840375947032790241525523762041142403195864578",
+      "j_sym_MeV": "29.28419942638332429564426486376943935861212563053126678403442843460291902719340104341",
+      "kappa_sv": "2.027066138900418357361851485582461356033168659873746906555015917876351895476524517233",
+      "a_coul_MeV": "0.7371453806312583634550023192394901770127211915900825360367976270896355696323727536138",
+      "bohr_wheeler_Z2_over_A_crit_QOU": "48.50458994165604048328187951473573709421294188028353733243465974867895768140268532814",
+      "liquid_drop_fission_ceiling_Z_crit_QOU": "139.2570389",
+      "liquid_drop_fission_ceiling_A_crit_QOU": "399.8079955"
+    },
+    "sympy_exact_verification": {
+      "total_symbolic_defects": 0,
+      "checks_count": 7,
+      "checks": {
+        "unique_linear_fissility_dim_defect": "0",
+        "beta_valley_square_completion_defect": "0",
+        "beta_valley_derivative_zero_defect": "0",
+        "higher_d_dilution_identity_defect": "0",
+        "bohr_wheeler_quadrupole_cleared_defect": "0",
+        "bohr_wheeler_critical_x1_defect": "0",
+        "fissility_growth_exponent_3_over_d_defect": "0"
+      }
+    },
+    "general_tower_d1_to_d6_table": {
+      "unique_linear_fissility_dim": 3,
+      "strict_higher_d_neutron_excess_dilution_d3_to_d6": true,
+      "dimensions": [
+        {
+          "d": 1,
+          "surface_exponent": "0/1",
+          "coulomb_exponent": "-1/1",
+          "fissility_A_denominator_exponent": "-1/1",
+          "linear_Z2_over_A_fissility": false,
+          "beta_valley_A_exponent_2_over_d": "2/1",
+          "fissility_growth_along_N_eq_Z_3_over_d": "3/1"
+        },
+        {
+          "d": 2,
+          "surface_exponent": "1/2",
+          "coulomb_exponent": "log(R)_2D",
+          "fissility_A_denominator_exponent": "log(A)/A^(1/2)",
+          "linear_Z2_over_A_fissility": false,
+          "beta_valley_A_exponent_2_over_d": "1/1",
+          "fissility_growth_along_N_eq_Z_3_over_d": "3/2"
+        },
+        {
+          "d": 3,
+          "surface_exponent": "2/3",
+          "coulomb_exponent": "1/3",
+          "fissility_A_denominator_exponent": "1/1",
+          "linear_Z2_over_A_fissility": true,
+          "beta_valley_A_exponent_2_over_d": "2/3",
+          "fissility_growth_along_N_eq_Z_3_over_d": "1/1",
+          "A208_u_factor": "35.10553182",
+          "A208_Z_star_QOU_ratio": "80.21586317",
+          "A208_proton_fraction_Z_over_A": "0.3856531883",
+          "A208_neutron_excess_N_minus_Z": "47.56827367"
+        },
+        {
+          "d": 4,
+          "surface_exponent": "3/4",
+          "coulomb_exponent": "1/2",
+          "fissility_A_denominator_exponent": "5/4",
+          "linear_Z2_over_A_fissility": false,
+          "beta_valley_A_exponent_2_over_d": "1/2",
+          "fissility_growth_along_N_eq_Z_3_over_d": "3/4",
+          "A208_u_factor": "14.42220510",
+          "A208_Z_star_QOU_ratio": "92.70731422",
+          "A208_proton_fraction_Z_over_A": "0.4457082414",
+          "A208_neutron_excess_N_minus_Z": "22.58537156"
+        },
+        {
+          "d": 5,
+          "surface_exponent": "4/5",
+          "coulomb_exponent": "3/5",
+          "fissility_A_denominator_exponent": "7/5",
+          "linear_Z2_over_A_fissility": false,
+          "beta_valley_A_exponent_2_over_d": "2/5",
+          "fissility_growth_along_N_eq_Z_3_over_d": "3/5",
+          "A208_u_factor": "8.457175325",
+          "A208_Z_star_QOU_ratio": "97.06659296",
+          "A208_proton_fraction_Z_over_A": "0.4666663123",
+          "A208_neutron_excess_N_minus_Z": "13.86681408"
+        },
+        {
+          "d": 6,
+          "surface_exponent": "5/6",
+          "coulomb_exponent": "2/3",
+          "fissility_A_denominator_exponent": "3/2",
+          "linear_Z2_over_A_fissility": false,
+          "beta_valley_A_exponent_2_over_d": "1/3",
+          "fissility_growth_along_N_eq_Z_3_over_d": "1/2",
+          "A208_u_factor": "5.924992137",
+          "A208_Z_star_QOU_ratio": "99.04360625",
+          "A208_proton_fraction_Z_over_A": "0.4761711839",
+          "A208_neutron_excess_N_minus_Z": "9.912787492"
+        }
+      ]
+    },
+    "corollarial_d3_beta_valley_and_fissility_audit": {
+      "median_abs_Z_err_7_stable_fissile": "1.7841368",
+      "all_7_stable_fissile_x_lt_1": true,
+      "landmarks": [
+        {
+          "nuclide": "16O",
+          "category": "stable_doubly_magic",
+          "A": 16,
+          "Z_exp": 8,
+          "a_sym_droplet_MeV": "16.22895266",
+          "Z_star_droplet_QOU": "7.461974246459520552985096054385924916143650829809638740652616527448100996922550987717",
+          "Z_star_bulk_Jsym_QOU": "7.692616509",
+          "Z_droplet_minus_exp": "-0.5380257535",
+          "Z2_over_A": "4.000000000",
+          "bohr_wheeler_fissility_x_QOU": "0.08246642234913062056655370906890114775787320732028901632293506739237654600559341027671",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "40Ca",
+          "category": "stable_doubly_magic",
+          "A": 40,
+          "Z_exp": 20,
+          "a_sym_droplet_MeV": "18.38630838",
+          "Z_star_droplet_QOU": "17.90141756153056414063336699801401760723939734198274129587824079698058996364537692087",
+          "Z_star_bulk_Jsym_QOU": "18.62884743",
+          "Z_droplet_minus_exp": "-2.098582438",
+          "Z2_over_A": "10.00000000",
+          "bohr_wheeler_fissility_x_QOU": "0.2061660558728265514163842726722528693946830183007225408073376684809413650139835256918",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "56Fe",
+          "category": "stable_peak_BE_per_A",
+          "A": 56,
+          "Z_exp": 26,
+          "a_sym_droplet_MeV": "19.14209552",
+          "Z_star_droplet_QOU": "24.54166970206327655600419580944983757250753314192122371620619164501226652893370513871",
+          "Z_star_bulk_Jsym_QOU": "25.63838474",
+          "Z_droplet_minus_exp": "-1.458330298",
+          "Z2_over_A": "12.07142857",
+          "bohr_wheeler_fissility_x_QOU": "0.2488718817321977656383495862972195351978673578058722099745718998091363620525943988708",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "90Zr",
+          "category": "stable_N50",
+          "A": 90,
+          "Z_exp": 40,
+          "a_sym_droplet_MeV": "20.16362255",
+          "Z_star_droplet_QOU": "38.02122708927161761489528407474820464454423157984813962419562406149451260282134310631",
+          "Z_star_bulk_Jsym_QOU": "39.95089240",
+          "Z_droplet_minus_exp": "-1.978772911",
+          "Z2_over_A": "17.77777778",
+          "bohr_wheeler_fissility_x_QOU": "0.3665174326628027580735720403062273233683253658679511836574891884105624266915262678965",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "120Sn",
+          "category": "stable_Z50",
+          "A": 120,
+          "Z_exp": 50,
+          "a_sym_droplet_MeV": "20.75469416",
+          "Z_star_droplet_QOU": "49.34121929545496605746294398756126491898946664517250745877569588283555570971125935630",
+          "Z_star_bulk_Jsym_QOU": "52.03356187",
+          "Z_droplet_minus_exp": "-0.6587807045",
+          "Z2_over_A": "20.83333333",
+          "bohr_wheeler_fissility_x_QOU": "0.4295126164017219821174672347338601445722562881265052933486201426686278437791323451912",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "208Pb",
+          "category": "stable_heaviest_doubly_magic",
+          "A": 208,
+          "Z_exp": 82,
+          "a_sym_droplet_MeV": "21.81933851",
+          "Z_star_droplet_QOU": "80.21586316605079535547153579646556905085391569507820856529039131168679417483413958364",
+          "Z_star_bulk_Jsym_QOU": "85.18165481",
+          "Z_droplet_minus_exp": "-1.784136834",
+          "Z2_over_A": "32.32692308",
+          "bohr_wheeler_fissility_x_QOU": "0.6664714229273489094825806968501097566393502956990665213406435013778123742086659743997",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "238U",
+          "category": "primordial_fissile_actinide",
+          "A": 238,
+          "Z_exp": 92,
+          "a_sym_droplet_MeV": "22.06637148",
+          "Z_star_droplet_QOU": "90.10131912468233930459514439030564300426782954827376305046102578290430786255503592668",
+          "Z_star_bulk_Jsym_QOU": "95.83773696",
+          "Z_droplet_minus_exp": "-1.898680875",
+          "Z2_over_A": "35.56302521",
+          "bohr_wheeler_fissility_x_QOU": "0.7331888642468924080623010436546001204019315407131578089887840445473477787724187233005",
+          "fission_barrier_stable_x_lt_1": true
+        },
+        {
+          "nuclide": "298Fl",
+          "category": "superheavy_island_forecast",
+          "A": 298,
+          "Z_exp": 114,
+          "a_sym_droplet_MeV": "22.46617802",
+          "Z_star_droplet_QOU": "109.0802646508940919327054148992186397504251626263247752435866539563087798722785837930",
+          "Z_star_bulk_Jsym_QOU": "116.3370528",
+          "Z_droplet_minus_exp": "-4.919735349",
+          "Z2_over_A": "43.61073826",
+          "bohr_wheeler_fissility_x_QOU": "0.8991053899742462624856812106203349968635236596765738725946846777108436173562852013054",
+          "fission_barrier_stable_x_lt_1": true
+        }
+      ]
+    },
+    "cross_engine_certification": {
+      "max_flint120_vs_mpmath100_diff": "4.4664197e-84",
+      "max_flint_arb_ball_radius": "3.0044547e-118",
+      "max_stage_t2_algebraic_resid": "0",
+      "elapsed_seconds_str": "0.494215"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

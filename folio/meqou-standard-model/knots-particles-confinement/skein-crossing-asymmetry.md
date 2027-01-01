@@ -2,13 +2,13 @@ The $R$-matrix braiding ([R-matrix](#meqou-foundations:rem:r-matrix-braiding)) g
 
 $$
   q  L_+ -  q^{-1} L_-
-  =  (q^{1/2} - q^{-1/2}) L_0
+  =  (\check{q} - \check{q}^{-1}) L_0, \qquad \check{q}^2 = q
 $$
 
 weights positive crossings by $q$ and negative crossings by $q^{-1}$. Because $q > 1$, positive crossings contribute *more* to the Skein polynomial than negative ones. This asymmetry is the topological origin of electromagnetic repulsion.
 
 **Emergent Coulomb repulsion.**
-For a :refterm[hadron]{#hadron} $\mathfrak{H}$ with Coulomb charge $Q(\mathfrak{H})$ ([Coulomb charge](#def:coulomb-charge)), the crossing energy ([crossing energy](#def:crossing-energy)) decomposes into a symmetric (strong) baseline and an antisymmetric (Coulomb) correction. The per-crossing repulsive correction between composites of the same charge relative to a mixed-charge baseline is
+For a :refterm[hadron]{#hadron} $\mathfrak{H}$ with Coulomb charge $Q(\mathfrak{H})$ ([Coulomb charge](#meqou-foundations:def:writhe-character)), the crossing energy ([crossing energy](#def:crossing-energy)) decomposes into a symmetric (strong) baseline and an antisymmetric (Coulomb) correction. The per-crossing repulsive correction between composites of the same charge relative to a mixed-charge baseline is
 
 $$
   \delta_{\mathrm{Coulomb}}
@@ -33,4 +33,4 @@ $$
 
 At $q = 1$ (:refterm[classical limit]{#meqou-foundations:classical-limit-functor}), the asymmetry vanishes and the electromagnetic interaction disappears. At $q \to \infty$ (deep-quantum regime), the ratio approaches $1$ and the two interactions balance.
 
-The [Coulomb charge](#def:coulomb-charge) definition in [Knots, Particles, and Confinement](#chap:knots-particles-confinement) details the specific assignment of Coulomb charges to protons and neutrons, and its consequences for nuclear stability, which require the Descartes universe ($\chi = -6$).
+The [Coulomb charge](#meqou-foundations:def:writhe-character) definition in [Knots, Particles, and Confinement](#chap:knots-particles-confinement) details the specific assignment of Coulomb charges to protons and neutrons, and its consequences for nuclear stability, which require the Descartes universe ($\chi = -6$).

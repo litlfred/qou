@@ -16,7 +16,10 @@
   "uses": [
     "papers/meqou-foundations/blocks/cor-vacuum-ring",
     "papers/meqou-foundations/blocks/def-categorical-trace",
-    "papers/meqou-foundations/blocks/ex-universal-temperley-lieb-vacuum-ring"
+    "papers/meqou-foundations/blocks/ex-universal-temperley-lieb-vacuum-ring",
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
   "examples": [
     "papers/meqou-foundations/blocks/ex-aether-parameter-su2"

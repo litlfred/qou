@@ -20,6 +20,8 @@ export default theorem({
     "hoefsmit1974",
     "wenzl1988",
     "koide1983prd",
+    "jantzen2003",
+    "kassel1995",
   ],
   computation: {
     engine: "mpmath",

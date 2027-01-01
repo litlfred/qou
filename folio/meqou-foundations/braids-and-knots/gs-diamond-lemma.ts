@@ -11,6 +11,12 @@ export default proposition({
   cites: ["bergman1978", "bokutchenli2011"],
   tags: ["groebner-shirshov", "diamond-lemma", "normal-form", "rewriting"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-30",
+      body: "Vol 1 Option C Anick-Koszul prose integration: noted that the leading-monomial obstruction set O governs both Bergman normal forms and Anick's n-chain free resolution (q-invariant Hilbert series and Anick bidegrees; Regime I quadratic Koszul collapse vs Regime II cubic-braid spectral quantization) in QOU.GrobnerShirshov.AnickKoszulUnification (#21838).",
+      see: "docs/audits/2026-12-30-vol1-anick-koszul-and-time-terminology-audit.md",
+    },
     { kind: "status", date: "2026-12-22", body: "`provedIn` removed: the proof of Bergman's lemma is written out in full, along the same steps as the Lean. `lean.ref` is `diamond_lemma`, which states both claims together." },
     {
       kind: "status",

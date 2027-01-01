@@ -7,24 +7,6 @@
     "path": "folio/meqou-standard-model/mass-archimedean-realisation/cl3-zeta5-pslq-independence"
   },
   "criteria": {
-    "milnor-amalgamated-flow": [
-      {
-        "result": "pass",
-        "notes": "Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.",
-        "reviewed_at": "2026-07-07T14:26:56.867355Z",
-        "reviewer": {
-          "kind": "agent",
-          "id": "milnor-editor",
-          "version": "v1",
-          "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.867355Z"
-        },
-        "field_hash": {
-          "md": "e62b1fb041be",
-          "ts": "b68a6d6ec899"
-        }
-      }
-    ],
     "proof-narrative-lean-equiv": [
       {
         "result": "pass",
@@ -73,6 +55,24 @@
         "reviewed_at": "2026-12-22T15:38:58.201Z",
         "reviewed_sha": "3327593f2942cc4d7d155694f900f90b143dc432",
         "notes": "Commentary only: depth-3 corrected to weight-3, depth 1. The proposition and Lean are unchanged. (RT-3 pass 21, 2026-12-22)"
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice.",
+        "reviewed_at": "2026-07-07T14:26:56.867355Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:56.867355Z"
+        },
+        "field_hash": {
+          "md": "e62b1fb041be",
+          "ts": "b68a6d6ec899"
+        }
       }
     ],
     "proof-statement-integrity": [
@@ -604,6 +604,22 @@
         "severity": "major",
         "evidence": "'The depth-3 surface for $\\mathbb{Q}(\\zeta_5)$ reduces cleanly to this single, certified real number.' is a placed closing flourish -- 'cleanly' and 'certified' both do rhetorical rather than mathematical work, and a PSLQ non-detection certifies nothing beyond its coefficient-norm bound.",
         "notes": "proposed: delete, or state plainly: 'Subject to that bound, $X$ is the only depth-3 generator over $\\mathbb{Q}(\\zeta_5)$ not reducible to $\\zeta(3)$ and Tate periods.'"
+      },
+      {
+        "field_hash": {
+          "md": "0b430a346788",
+          "ts": "94e93f7af304",
+          "lean": "e062f8aa7e8a",
+          "lean_statement": "d98a10bc13b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: closing flourish ('reduces cleanly to this single, certified real number') replaced by sober statement of open Q-linear independence and Zhao/Deligne-Goncharov MPV(3,5) dimension bounds."
       }
     ],
     "trap-meta-commentary": [
@@ -674,6 +690,22 @@
         "severity": "minor",
         "evidence": "'the negative PSLQ result provides the strongest unconditional canonical evidence that $X$ constitutes a genuinely independent depth-3 period' -- 'strongest' is unsupported (no comparison class is given) and 'canonical' is a token substitution for 'numerical'.",
         "notes": "proposed: 'the negative PSLQ result is unconditional numerical evidence that $X$ is an independent depth-3 period, within the stated coefficient-norm bound'. Reported separately: the italic statement says PSLQ 'certif[ies] that the difference admits no Q-linear relation', which asserts non-existence -- PSLQ can only report that none was found up to norm 10^8."
+      },
+      {
+        "field_hash": {
+          "md": "0b430a346788",
+          "ts": "94e93f7af304",
+          "lean": "e062f8aa7e8a",
+          "lean_statement": "d98a10bc13b1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch16",
+          "version": "v1"
+        },
+        "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
+        "evidence": "Cold re-review: 'strongest unconditional canonical evidence' and 'certifies that the difference admits no Q-linear relation' replaced by norm-bounded 70-dps PSLQ non-detection wording ('This is not a proof of irreducibility, but it is evidence...')."
       }
     ],
     "trap-nonspeakable": [

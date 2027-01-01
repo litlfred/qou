@@ -52,6 +52,23 @@
         "reviewed_at": "2026-12-26T13:09:12.969378Z",
         "reviewed_sha": "e334a786f8499b98e041ecf1b038ce8b821118b9",
         "evidence": "v1 fail (unproved closing sentence) resolved by option (a): folio/quantum-observable-universe/lean/QOU/LiftingDescent/ChenDividedPowerSignature.lean:223 piecewiseLinearSigDP_eq_factorial_mul (over a Q-algebra, piecewiseLinearSigDP xs w = |w|! * piecewiseLinearSig xs w; piecewiseLinearSig = chenSigMul of segmentSig = wordProd*(|w|!)^-1, ChenMultiplicativeIntegralBridge.lean:389,562, same segment order) is the 4th conjunct of the lean.ref bundle chen_signature_divided_powers :237, which carries items 1-4. Proof Part 4 explains the step (binomial(n,k)k!(n-k)! = n!, chenSigMulDP_factorial :208) and the induction. Compiled exit 0, axioms propext/Classical.choice/Quot.sound (/tmp/w1/chen.out)."
+      },
+      {
+        "field_hash": {
+          "md": "5d809d215d7b",
+          "ts": "1d470fb9d2f6",
+          "lean": "2658716848c8",
+          "lean_statement": "b41be74087b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against QOU/LiftingDescent/ChenDividedPowerSignature.lean :: chen_signature_divided_powers over [CommRing R]: (1) segment wordProd x is DP shuffle group-like, (2) closure under chenSigMulDP, (3) piecewiseLinearSigDP is DP shuffle group-like, and (4) over [Algebra Q R], piecewiseLinearSigDP xs w = |w|! * piecewiseLinearSig xs w.",
+        "notes": "Replaced divided-power coordinates with divided-power normalisation (qou-x2v3 Wave 4, issue #22430)."
       }
     ]
   }

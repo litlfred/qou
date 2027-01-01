@@ -15,7 +15,9 @@
   "title": "Phase operator, carrier and force of a strand",
   "uses": [
     "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
-    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category"
+    "papers/meqou-annexes/blocks/rem-glossary-braided-monoidal-category",
+    "papers/meqou-foundations/blocks/def-snake-identity",
+    "papers/meqou-foundations/blocks/def-categorical-trace"
   ],
   "cites": [
     "references/mueger2012-modular-categories"

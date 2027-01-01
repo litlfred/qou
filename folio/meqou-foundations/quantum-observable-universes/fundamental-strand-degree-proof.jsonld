@@ -19,6 +19,7 @@
     "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
   ],
   "leanRef": "qou:MathlibExt.Noether.fundamental_strand_degree",
+  "leanVerified": true,
   "text": "fundamental-strand-degree-proof.md",
   "provenance": "authored"
 }

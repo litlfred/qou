@@ -1,4 +1,4 @@
-The $\beta$-decay Skein operation requires the $T_{3,5}$ weak vertex, the $10$-crossing budget, the $\mathbb{Z}/2$ involution relating $\beta^\pm$, the lepton-pair decomposition, and the $10$-crossing $Q$-value.
+This remark records the structural pieces of the $\beta$-decay Skein operation: the $T_{3,5}$ weak vertex with its $10$-crossing budget, the $\mathbb{Z}/2$ involution relating $\beta^-$ and $\beta^+$, the emitted lepton-pair decomposition, and the resulting $Q$-value.
 
 **Setup.**
 A :refterm[nucleus]{#meqou-standard-model:stable-nucleus} $\mathcal{N}(Z, N)$ is a satellite link of $A = Z + N$ Borromean components. Its braid word in $B_{3A}$ reduces to a unique Gröbner–Shirshov normal form $\mathcal{N}(Z, N)$ in the Iwahori–Hecke algebra $H_{3A}(q)$.

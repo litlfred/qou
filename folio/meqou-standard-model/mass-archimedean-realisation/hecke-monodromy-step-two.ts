@@ -15,7 +15,7 @@ export default conjecture({
     status: "verified",
   },
   uses: ["prop:kz-flat-every-n"],
-  cites: ["kohno1987", "drinfeld1985", "drinfeld1990", "jones1987"],
+  cites: ["kohno1987", "drinfeld1990", "jones1987"],
   tags: [
     "tier:keystone",
     "step-2",

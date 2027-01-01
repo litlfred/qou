@@ -15,6 +15,9 @@ export default definition({
     "cor:vacuum-ring",
     "def:categorical-trace",
     "ex:universal-temperley-lieb-vacuum-ring",
+    "def:rigid-monoidal-category",
+    "meqou-annexes:rem:glossary-braided-monoidal-category",
+    "def:fundamental-object",
   ],
   examples: ["ex:aether-parameter-su2"],
   authorNotes: [
