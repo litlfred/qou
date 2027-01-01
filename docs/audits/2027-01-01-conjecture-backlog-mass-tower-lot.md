@@ -93,6 +93,19 @@ No content block changes in this PR. Each proposed change to a block is given as
 ### `canonical-closure-torus-chain`
 - Schubert's additivity of bridge number, b(K₁ # K₂) = b₁ + b₂ − 1, extended to links (Doll; Schultens), and Milnor's inf ∫κ = 2π·b give the statement, if each of the four nucleon links has b = 3.
 - The missing step is that none of the four is 2-bridge. Tracking: qou-72du.
+- **Progress (exact, sympy).** The closures are 3-braids, so b ≤ 3. Each nucleon word is given in the block, with its averaged letters resolved to one sign. The reduced Burau matrix at t = −1 gives H₁ of the double branched cover as coker(B − I). Results:
+
+  | link | branch | det | H₁ | 2-bridge test |
+  |---|---|---|---|---|
+  | L9a21 | σ⁻¹ | 50 | ℤ/50 (cyclic) | inconclusive |
+  | L11a252 | σ | 124 | ℤ/124 (cyclic) | inconclusive |
+  | L9n10 | σ | 28 | ℤ/28 | not 2-bridge |
+  | L11n202 | σ⁻¹ | 24 | ℤ/24 | not 2-bridge |
+
+  - The determinants of L9a21 and L11a252 match the block. H₁ is cyclic in all four cases, so homology does not exclude 2-bridge for any of them.
+  - L9n10 and L11n202 are non-alternating (as the block states, from the link tables), and every 2-bridge link is alternating (the Conway normal form gives an alternating diagram), so b = 3 for both.
+  - L9a21 and L11a252 stay open. The step still missing is to exclude 2-bridge for them, for example by matching them against the 2-bridge classification with p = 50 and p = 124 (Schubert normal forms).
+  - So the verdict stays B, with two of the four pieces settled.
 
 ### `seifert-gram-jacobian`, `hbar-derivative-reading`, `hecke-monodromy-step-two`
 Each is a proved mathematical part plus an identification:
