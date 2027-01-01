@@ -94,3 +94,4 @@ The file is now QOU/Observations/shell_filling_rule.lean on main. It was restruc
 
 ## 2027-01-01 04:06Z: shells, normal forms and braid words worker (https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW)
 Both conjectures stay open. Missing step: a definition of the Hecke site cost and of its shell symmetry. Provable without it, in progress: cost separation is necessary for the filling rule to hold at every optimum, and likewise the pairing gap for Hund's rule. The sufficient direction is already in ShellFillingExchange.lean.
+- 2027-01-01 04:11Z (shells and words worker, branch claude/conj-shells-words-2027-01-01): Converses are in Lean (ShellFillingNecessity.lean): each hypothesis is equivalent to its filling rule asked at every electron count. The site cost is still undefined.

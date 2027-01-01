@@ -24,3 +24,4 @@ Category: math. Verdict: open; card M. Checked against origin/main 13a638a0c2. L
 
 ## 2027-01-01 04:06Z: shells, normal forms and braid words worker (https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW)
 Part 1 is false as stated. Smallest case (Z, N) = (1, 2), proton first: (sigma_1 - h/2)^2 (sigma_2 - h) = (1 + h^2/4)(sigma_2 - h), which has no sigma_1 term. Lean in progress. Part 2 is not well posed: the potential V_i is not defined. Bean stays open until the block is restated on the owner's card.
+- 2027-01-01 04:11Z (shells and words worker, branch claude/conj-shells-words-2027-01-01): The (1,2) counterexample is in Lean (NucleusTritonMissingGenerator.lean, triton_repr_first). Restated text proposed; it stays a conjecture.

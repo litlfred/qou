@@ -74,3 +74,4 @@ CLAIM, lot of 12, branch claude/conj-shells-words-2027-01-01. Owner 2027-01-01, 
 - conj:hydrogen-shell-writhe: parts 1 and 2 D, part 3 open.
 - conj:optimal-normal-form-valley-coefficients: R, part 1 false (qou-5q6x).
 No page changes without the owner's card.
+- 2027-01-01 04:11Z (shells and words worker, branch claude/conj-shells-words-2027-01-01): Lean for the lot is pushed: QuotientAtomTermCount, NucleusTritonMissingGenerator, ShellFillingNecessity, BraidingFixesUnitFactor. Proposed texts: docs/audits/2027-01-01-shells-normal-forms-braid-words-conjectures.md. Waiting for the owner's card.
