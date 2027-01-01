@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:20:38Z",
- "generatedBy": "preview-index.yml run 53143893489",
+ "generatedAt": "2027-01-01T13:30:41Z",
+ "generatedBy": "preview-index.yml run 53145172342",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,140 @@
   }
  },
  "prs": [
+  {
+   "number": 22400,
+   "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6133e3f0a1eb2dea58735ff948f17ed530ecc019",
+   "branch": "claude/xg15-tv-divergence-proof",
+   "updatedAt": "2027-01-01T13:29:31Z",
+   "createdAt": "2027-01-01T03:57:13Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
+   "number": 22451,
+   "title": "Three conjecture blocks restated as remarks marked as readings (one-rule card, second application)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7fe9ffa719d18e7a5adcf60a6ac1afccc1cd8f71",
+   "branch": "claude/conjecture-lot-two-2027-01-01",
+   "updatedAt": "2027-01-01T13:27:14Z",
+   "createdAt": "2027-01-01T13:27:14Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22393,
+   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
+   "stage": "draft",
+   "labels": [],
+   "head": "b55e6f2ee610701dec423aca2849fe8de20dbe31",
+   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
+   "updatedAt": "2027-01-01T13:26:41Z",
+   "createdAt": "2027-01-01T03:39:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
+   "stage": "draft",
+   "labels": [],
+   "head": "f0063893f72069aab1c1ec37c4dc72eaed27d5d5",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T13:26:33Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
+   "number": 22403,
+   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7d0cec14302c172c5f7e68f27ff9f5f8916f7921",
+   "branch": "claude/backlog-r-card-restatements-2027-01-01",
+   "updatedAt": "2027-01-01T13:26:09Z",
+   "createdAt": "2027-01-01T03:59:35Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22392,
+   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "2a7bbdf33f626290f4f01abc2c8feae53c159e03",
+   "branch": "claude/conjecture-lot-triage-2027-01-01",
+   "updatedAt": "2027-01-01T13:22:54Z",
+   "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22395,
+   "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "6d916824195ce23b670bc800f3716c277392b697",
+   "branch": "claude/b9cj-kummer-level-2027-01-01",
+   "updatedAt": "2027-01-01T13:22:45Z",
+   "createdAt": "2027-01-01T03:40:25Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22407,
+   "title": "Surreal appendix: four conjecture blocks restated under the one-rule card (proved parts as propositions, readings as remarks)",
+   "stage": "ready",
+   "labels": [],
+   "head": "8fed6344d76f8c62aed820f0dd6e0a65a5f4ee86",
+   "branch": "claude/conjecture-lot-surreals-2027-01-01",
+   "updatedAt": "2027-01-01T13:22:20Z",
+   "createdAt": "2027-01-01T04:04:48Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22401,
+   "title": "audit: proposed S splits for three backlog conjectures (before/after, not applied)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3839102557a4f037b1f26abc87aab549a4194bcd",
+   "branch": "claude/backlog-s-splits-2027-01-01",
+   "updatedAt": "2027-01-01T13:21:00Z",
+   "createdAt": "2027-01-01T03:58:03Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22450,
+   "title": "computations: Wave 51 zero-drift float64 + q0Anchor drain (20 witnesses, -72 -> 0 hits, +5 q0Anchor)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "2decf2c0963418e7f7a9eab90b3b7ed25396bb68",
+   "branch": "claude/stabilize-witness-q0-wave51-2027-01-01",
+   "updatedAt": "2027-01-01T13:20:49Z",
+   "createdAt": "2027-01-01T13:20:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
   {
    "number": 22390,
    "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
@@ -661,18 +795,6 @@
    "thread": {}
   },
   {
-   "number": 22403,
-   "title": "Backlog R card: retire per-braid tower and remainder bound; Borromean becomes the exact Jones expansion (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8308a640ee3a42422e2e0125f4c1fcaca9276fcb",
-   "branch": "claude/backlog-r-card-restatements-2027-01-01",
-   "updatedAt": "2027-01-01T04:08:21Z",
-   "createdAt": "2027-01-01T03:59:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22408,
    "title": "b9cj: ns-obstruction pair to remarks, helicity to cited proposition (owner one-rule tap)",
    "stage": "merge",
@@ -685,60 +807,6 @@
    "createdAt": "2027-01-01T04:06:36Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22407,
-   "title": "Surreal appendix: four conjecture blocks restated under the one-rule card (proved parts as propositions, readings as remarks)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7697c62e937ee71841b803534d66841abb3fe199",
-   "branch": "claude/conjecture-lot-surreals-2027-01-01",
-   "updatedAt": "2027-01-01T04:06:54Z",
-   "createdAt": "2027-01-01T04:04:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
-   "stage": "draft",
-   "labels": [],
-   "head": "6c18d5da4e6549365c10582d8b0d78c5640998fc",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T04:06:33Z",
-   "createdAt": "2027-01-01T03:40:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
-   "number": 22392,
-   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d0b2cea0664478b11bf4486248f55dbb15512669",
-   "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T04:05:55Z",
-   "createdAt": "2027-01-01T03:39:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22393,
-   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
-   "stage": "draft",
-   "labels": [],
-   "head": "8acede503fc052f745aeeddd6eddf04ebb3bdf2b",
-   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
-   "updatedAt": "2027-01-01T04:03:45Z",
-   "createdAt": "2027-01-01T03:39:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
-   }
   },
   {
    "number": 22405,
@@ -787,33 +855,6 @@
    "createdAt": "2027-01-01T03:58:55Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22401,
-   "title": "audit: proposed S splits for three backlog conjectures (before/after, not applied)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7aa5f1aef054200f6ca668d085436a44e52c16af",
-   "branch": "claude/backlog-s-splits-2027-01-01",
-   "updatedAt": "2027-01-01T03:58:03Z",
-   "createdAt": "2027-01-01T03:58:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22400,
-   "title": "Draft: proof that the figure-eight Turaev-Viro-type state sum diverges at real q; abstract Lean step (qou-xg15)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e57fca176abcb82999813e83e28c761a2fad8da6",
-   "branch": "claude/xg15-tv-divergence-proof",
-   "updatedAt": "2027-01-01T03:57:14Z",
-   "createdAt": "2027-01-01T03:57:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
   },
   {
    "number": 22399,
@@ -1276,18 +1317,6 @@
    "thread": {}
   },
   {
-   "number": 22395,
-   "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bbbfdc8af499e1e4f760af13f1a1f604423f78d7",
-   "branch": "claude/b9cj-kummer-level-2027-01-01",
-   "updatedAt": "2027-01-01T03:40:25Z",
-   "createdAt": "2027-01-01T03:40:25Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22387,
    "title": "refactor(lean): strangle base-ring exceptions Wave 3 (16 EXC + 2 BASE -> 0 markers, -23 markers)",
    "stage": "merge",
@@ -1462,23 +1491,6 @@
    "branch": "claude/vstf-restore-3-stubs-2027-01-01",
    "updatedAt": "2027-01-01T00:43:09Z",
    "createdAt": "2027-01-01T00:43:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22290,
-   "title": "stabilize(witness): drain 20 Wave-25 q0-anchor-missing probes and 13 float64 hits",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1861cf5d1d5038b35dfca92a0cf34f0f406ad0d5",
-   "branch": "claude/stabilize-witness-q0-wave25-2026-12-31",
-   "updatedAt": "2027-01-01T00:30:02Z",
-   "createdAt": "2026-12-31T22:58:31Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
