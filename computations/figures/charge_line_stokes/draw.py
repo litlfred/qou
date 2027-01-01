@@ -59,10 +59,10 @@ assert turns(NEAR) == {"m*n1": 1, "m*n2": 0, "n1*n2": 0}
 # ---------- drawing ----------
 ACC, GREY, INK = "#b5332e", "#8a8f98", "#222222"
 
-def braid(ax, word, x0, y0, h=1.0, n=3, bg="white"):
+def braid(ax, word, x0, y0, h=1.0, n=3, bg="white", red=0):
     pos = list(range(n)); u = np.linspace(0, 1, 40); s = (1 - np.cos(np.pi * u)) / 2
     def line(xs, ys, st, z, halo):
-        col, lw = (ACC, 3.4) if st == 0 else (GREY, 2.6)
+        col, lw = (ACC, 3.4) if st == red else (GREY, 2.6)
         if halo: ax.plot(xs[6:-6], ys[6:-6], color=bg, lw=10, solid_capstyle="butt", zorder=z)
         ax.plot(xs, ys, color=col, lw=lw, solid_capstyle="round", zorder=z + .5)
     for k, (i, e) in enumerate(word):
