@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:32:48Z",
- "generatedBy": "preview-index.yml run 53195428318",
+ "generatedAt": "2027-01-01T20:38:02Z",
+ "generatedBy": "preview-index.yml run 53196168251",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -94,6 +94,149 @@
   }
  },
  "prs": [
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "e1ed6f94475dae0b936337a9ad14396e21e00bcf",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T20:37:42Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22512,
+   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
+   "stage": "ready",
+   "labels": [],
+   "head": "70ca1256d38aebe9eb74da81773e882f9823b813",
+   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
+   "updatedAt": "2027-01-01T20:37:41Z",
+   "createdAt": "2027-01-01T17:00:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "6d29642f7b601f94b71d46e13a053978a0c4ad7f",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T20:37:05Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22564,
+   "title": "Lean: chirality roots as a torsor under the idempotents, and what causal descent says about them",
+   "stage": "ready",
+   "labels": [],
+   "head": "acdafbe7be6b77f1036e8c1c8e9a908348b6b096",
+   "branch": "claude/chirality-roots-torsor-2027-01-01",
+   "updatedAt": "2027-01-01T20:36:49Z",
+   "createdAt": "2027-01-01T19:06:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
+   "stage": "ready",
+   "labels": [],
+   "head": "31e843f33ab3acb6d453f38a50a7771c709f0ba9",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T20:36:40Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22611,
+   "title": "Sinh row premise and q\u00b2 note; figure-eight Habiro variable is v\u00b2",
+   "stage": "ready",
+   "labels": [],
+   "head": "211f19661e03c04852a6a4c6d6fbd5d7d78c81ca",
+   "branch": "claude/sinh-row-named-premise-2027-01-01",
+   "updatedAt": "2027-01-01T20:36:01Z",
+   "createdAt": "2027-01-01T20:33:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPbuAr2vwW73j7mSpqu"
+   }
+  },
+  {
+   "number": 22613,
+   "title": "F2: the seesaw rung 14 is independent of the other premises",
+   "stage": "ready",
+   "labels": [],
+   "head": "8613379986c97a712bd88482a5d07fe41623e2ad",
+   "branch": "claude/selected-f2-f3-f10-2027-01-01",
+   "updatedAt": "2027-01-01T20:35:46Z",
+   "createdAt": "2027-01-01T20:35:46Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21687,
+   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "0bafc32de2c3b011d140c2e9f7e6f33e7ff52f9b",
+   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
+   "updatedAt": "2027-01-01T20:34:48Z",
+   "createdAt": "2026-12-30T01:43:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
+   }
+  },
+  {
+   "number": 22612,
+   "title": "Lean: star homogenisation is a theorem plus a smaller choice; the colour-tube factor 4 depends on the triangulation",
+   "stage": "ready",
+   "labels": [],
+   "head": "d6a399e6f9dce17b04509148c29b4b4a4d64ded0",
+   "branch": "claude/h1e0-selected-star-tube-2027-01-01",
+   "updatedAt": "2027-01-01T20:33:39Z",
+   "createdAt": "2027-01-01T20:33:39Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "6109ba08fbca4fd5b4817f5065af8a70c0ce8926",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T20:33:05Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 22610,
    "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
@@ -257,23 +400,6 @@
    "thread": {}
   },
   {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "e1ed6f94475dae0b936337a9ad14396e21e00bcf",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T20:26:13Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22603,
    "title": "Shell skewness 4: proof that nothing selects it",
    "stage": "ready",
@@ -289,21 +415,6 @@
    }
   },
   {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "draft",
-   "labels": [],
-   "head": "873dfe71a38467f10eade895b3b44ca78eecf675",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T20:25:12Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
    "number": 22602,
    "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
    "stage": "draft",
@@ -316,21 +427,6 @@
    "createdAt": "2027-01-01T20:25:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "6d29642f7b601f94b71d46e13a053978a0c4ad7f",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T20:23:29Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 20430,
@@ -391,21 +487,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "ready",
-   "labels": [],
-   "head": "f208a4103bdbab521e9eddade136dd99d221613e",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T20:18:55Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -553,21 +634,6 @@
    }
   },
   {
-   "number": 22564,
-   "title": "Lean: chirality roots as a torsor under the idempotents, and what causal descent says about them",
-   "stage": "draft",
-   "labels": [],
-   "head": "fc736f0f3ebacf9f73874e2d2c0eaabfdfa9b58e",
-   "branch": "claude/chirality-roots-torsor-2027-01-01",
-   "updatedAt": "2027-01-01T19:30:42Z",
-   "createdAt": "2027-01-01T19:06:39Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22558,
    "title": "Proposal: Schur\u2013Weyl duality as one general statement (no page changes)",
    "stage": "draft",
@@ -592,33 +658,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "1ae355a082c1d31c59fcedfe08eea1f6362729c0",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T19:26:21Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 21687,
-   "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
-   "stage": "draft",
-   "labels": [],
-   "head": "0bafc32de2c3b011d140c2e9f7e6f33e7ff52f9b",
-   "branch": "claude/pull-up-galois-braid-cells-2026-12-30",
-   "updatedAt": "2027-01-01T19:19:37Z",
-   "createdAt": "2026-12-30T01:43:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
    }
   },
   {
@@ -922,27 +961,6 @@
    "branch": "claude/dtg4-form-b-definition-2027-01-01",
    "updatedAt": "2027-01-01T19:01:51Z",
    "createdAt": "2027-01-01T17:05:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22512,
-   "title": "One-rule: tower depth 90 becomes a Selected definition (qou-aw45)",
-   "stage": "ready",
-   "labels": [],
-   "head": "fe03f6e068b07faddc272c67bc7cbc9de013761c",
-   "branch": "claude/dtg4-tower-depth-selected-2027-01-01",
-   "updatedAt": "2027-01-01T19:01:31Z",
-   "createdAt": "2027-01-01T17:00:01Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
