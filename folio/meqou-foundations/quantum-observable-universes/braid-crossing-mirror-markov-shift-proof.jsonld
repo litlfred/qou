@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-braid-crossing-mirror-markov-shift",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-crossing-mirror-markov-shift",
+  "kind": "proof",
+  "title": "Proof of prop:braid-crossing-mirror-markov-shift",
+  "tags": [
+    "braid-group",
+    "crossing-mirror",
+    "writhe-character",
+    "markov-trace",
+    "bar-involution"
+  ],
+  "text": "braid-crossing-mirror-markov-shift-proof.md",
+  "provenance": "authored"
+}

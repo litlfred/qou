@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-sl3-web-port-budget-and-polylog-moment",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:sl3-web-port-budget-and-polylog-moment",
+  "kind": "proof",
+  "title": "Proof of prop:sl3-web-port-budget-and-polylog-moment",
+  "tags": [
+    "sl3-webs",
+    "port-cap",
+    "permutation-invariance",
+    "polylogarithm",
+    "commutative-ring"
+  ],
+  "text": "sl3-web-port-budget-and-polylog-moment-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-two-row-markov-bar-covariant-cumulant-mixing",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-row-markov-bar-covariant-cumulant-mixing",
+  "kind": "proof",
+  "title": "Proof of prop:two-row-markov-bar-covariant-cumulant-mixing",
+  "tags": [
+    "bar-involution",
+    "markov-trace",
+    "temperley-lieb",
+    "wedderburn-weights",
+    "cumulants"
+  ],
+  "text": "two-row-markov-bar-covariant-cumulant-mixing-proof.md",
+  "provenance": "authored"
+}

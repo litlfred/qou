@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors](#meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors); here we record its Standard Model nuclear-sector specialisation.
+
 Let $b$ be a small deformation parameter and consider the axially symmetric drop whose radius in the direction with polar cosine $x = \cos\theta$ is
 $$
 r(x) = R_0\bigl(1 + c\,b^2 + b\,P(x)\bigr), \qquad P(x) = 3x^2 - 1 = 2P_2(x),

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ordered-hecke-word-transfer-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ordered-hecke-word-transfer-factorisation",
+  "kind": "proposition",
+  "title": "Ordered Iwahori--Hecke transfer-matrix reduction, Markov-trace product factorisation, and non-ordered obstruction",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ordered-hecke-word-transfer-factorisation"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "transfer-matrix",
+    "markov-trace",
+    "factorisation",
+    "chebyshev"
+  ],
+  "leanRef": "qou:QOU.Archimedean.generator_volume_decomposition_complete",
+  "text": "ordered-hecke-word-transfer-factorisation.md",
+  "provenance": "authored"
+}

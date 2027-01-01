@@ -109,6 +109,22 @@
         "reviewed_tree": "4c7dc49d1663e3a4718e6b0930ec226609be20da",
         "evidence": "Cold 4-key review (qou-rlct, Classes A-E PASS): QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete (promoted to Stage-T2 QOU/Nuclear/QBetaConventionDBarParityComplete.lean) proves all clauses of Items 1-3 of prop:qbeta-convention-d-bar-parity over [CommRing R] and [IsStrictOrderedRing R]: (1) z_sym bar-invariance, z(q^-1) = q^-4 z(q) = z(q) - h, framing factorisation z = q^2 zeta_cov with zeta_cov = q/(q^2+1) = 1/[2]_q bar-even, and alpha_cov closed form & bar-oddness; (2) direct bar-even sum h^2/4 = (q+1)^2 hbar_q^2/4, direct bar-odd projection alpha_M^odd = alpha_M - h^2/4, bar-oddness, (q^2-1)^3 gap to alpha_cov, quadratic cumulant shift + hbar_q^3 cross-term + degree-m binomial rung mixing, and two-anchor cubic swing decomposition; (3) polynomial Wedderburn weights y_(2,1) = zeta_cov^2, y_(3) = 1 - 2 zeta_cov^2, y_(3) + 2 y_(2,1) = 1 tied directly to the H_3(q) Markov trace trM character expansion (chi1 q, chi21 q qi u, chi1 (-qi)) at z = q^2 u and general z, plus s^6(1+s^2) - s(s^4+1) = s(s-1)(s^6+s^5+2s^4+s^3+s^2+s+1) > 0 and 3-block -> 2-block Wedderburn support collapse for s > 1. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound], 0 sorry).",
         "notes": "Cold Wave-8 review after Stage-T2 library promotion under Lean v4.35.0."
+      },
+      {
+        "field_hash": {
+          "md": "4e9bbfd38bcc",
+          "ts": "660cd20caee0",
+          "lean": "0f4ce6e8401e",
+          "lean_statement": "91523e025d1f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 2 nuclear-sector specialisation linked via uses[] + top callout to meqou-foundations:two-row-markov-bar-covariant-cumulant-mixing): QOU.Nuclear.QBetaConventionDBarParity.qbeta_convention_d_bar_parity_complete: RT1/RT2 items 1-3 over [CommRing R] (q*q^-1=1) and [IsStrictOrderedRing R] (q^-4 twist & bar-even 1/[2]_q, h^2/4 bar-even defect & binomial rung mixing + two-point difference separation, Wedderburn weights y_{2,1}=zeta_cov^2 & s>1 polynomial dominance) match 1-to-1; RT3 cleared-denominator polynomial ring identities match Lean proof."
       }
     ]
   }

@@ -71,6 +71,21 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "dd5e0bbe9790",
+          "ts": "95647a01bd6a",
+          "lean": "024c4e80fdc1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 2 nuclear-sector specialisation linked via uses[] + top callout to meqou-foundations:sl3-web-port-budget-and-polylog-moment): QOU.Nuclear.CKMWebPortCapAndModeSum (ckm_discharges_three_strand_port_cap + companion theorems): RT1/RT2 items 1-3 ((0,3)/(3,3) port counts & 3m unordered bond bound under 6-port and cap3Strand budgets + K_4/K_5 saturation, pivotal [3]_q traces & elliptic square [2]_q^2[3]_q + S_3/S_4 invariance, division-free finite n^2 p^n sum & Q[[X]] Li_{-2} identity) match 1-to-1; RT3 matches Lean proofs."
       }
     ]
   }

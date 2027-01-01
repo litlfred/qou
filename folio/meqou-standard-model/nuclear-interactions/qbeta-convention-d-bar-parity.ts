@@ -9,6 +9,7 @@ export default proposition({
   title:
     "Bar-parity obstruction of the $\\mathfrak{Q}_\\beta$ cumulant ladder at $z = q^3/(q^2+1)$, bar-covariant state $1/[2]_q$, and two-row Wedderburn parameterisation",
   uses: [
+    "meqou-foundations:prop:two-row-markov-bar-covariant-cumulant-mixing",
     "meqou-foundations:def:bar-involution",
     "meqou-foundations:def:quantum-planck-constant",
     "meqou-geometry-and-mass:prop:h3-markov-wenzl-weights",

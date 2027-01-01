@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:prop:hecke-h2-h3-bratteli-branching-weights](#meqou-foundations:prop:hecke-h2-h3-bratteli-branching-weights); here we record its Standard Model nuclear-sector specialisation.
+
 *Let $R$ be a field and let $\mathrm{tr}_M$ be any Markov trace on $H_3(q)$ ($q \in R$ with
 $q + q^{-1} \neq 0$), expanded in the Wedderburn basis as
 $y_{(3)}\chi^{(3)} + y_{(2,1)}\chi^{(2,1)} + y_{(1^3)}\chi^{(1^3)}$ and normalised by

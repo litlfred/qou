@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sl3-web-port-budget-and-polylog-moment",
+  "kind": "proposition",
+  "title": "Cautis--Kamnitzer--Morrison $\\mathfrak{sl}_3$ web port budgets, elliptic meridian reductions, and the division-free $\\mathrm{Li}_{-2}$ moment sum",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-sl3-web-port-budget-and-polylog-moment"
+  ],
+  "cites": [
+    "references/cautis-kamnitzer-morrison2014",
+    "references/morrison-peters-snyder2017",
+    "references/bressler-nest-tsygan2002a"
+  ],
+  "tags": [
+    "sl3-webs",
+    "port-cap",
+    "permutation-invariance",
+    "polylogarithm",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.Nuclear.CKMWebPortCapAndModeSum.ckm_discharges_three_strand_port_cap",
+  "text": "sl3-web-port-budget-and-polylog-moment.md",
+  "provenance": "authored"
+}

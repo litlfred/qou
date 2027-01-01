@@ -270,6 +270,22 @@
           "reviewed_at": "2026-12-11T19:05:07.040Z",
           "md": "b58ed65c25e2"
         }
+      },
+      {
+        "field_hash": {
+          "md": "889247cd4e66",
+          "ts": "e29af77a1b49",
+          "lean": "0a423e5f0add",
+          "lean_statement": "a49432fba735"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 2 nuclear-sector specialisation linked via uses[] + top callout to meqou-foundations:hecke-interface-band-excludes-branching-weights): QOU.QBeta.GramSignature.interface_never_equals_isospin_weight: RT1/RT2 [LinearOrder R] [IsStrictOrderedRing R] hypotheses 0 < q + q^-1, q - z < (z - h)(q + q^-1), z(q + q^-1) < z + q^-1, -h <= d <= 0 -> z + d != mu_- and z + d != mu_+ match 1-to-1; RT3 positive-denominator division and chained strict inequalities match Lean proof."
       }
     ]
   }

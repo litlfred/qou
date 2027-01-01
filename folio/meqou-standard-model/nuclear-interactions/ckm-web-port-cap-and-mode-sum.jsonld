@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Cautis--Kamnitzer--Morrison $\\mathfrak{sl}_3$ web port-cap discharge, $S_3/S_4$ permutation invariance, and division-free $\\mathrm{Li}_{-2}$ orbital mode sum",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "proofs": [

@@ -9,6 +9,7 @@ export default proposition({
   title:
     "Cautis--Kamnitzer--Morrison $\\mathfrak{sl}_3$ web port-cap discharge, $S_3/S_4$ permutation invariance, and division-free $\\mathrm{Li}_{-2}$ orbital mode sum",
   uses: [
+    "meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

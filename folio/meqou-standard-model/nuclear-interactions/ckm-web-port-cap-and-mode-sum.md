@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment](#meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment); here we record its Standard Model nuclear-sector specialisation.
+
 Let $R$ be a commutative ring with invertible parameter $q \in R^\times$ ($q q^{-1} = 1$), $[2]_q := q + q^{-1}$, and $[3]_q := q^2 + 1 + q^{-2}$, and let $K$ be a strict ordered field.
 
 1. **$\mathfrak{sl}_3$ web valence and $3A$ port-cap discharge.** A colour-singlet baryon ket in $\mathrm{Inv}_{\mathfrak{sl}_3}(V^{\otimes 3})$ is a trivalent $(0, 3)$-web with $3$ fundamental ports (handshaking bound $\lfloor 3A / 2\rfloor \ge 3\lfloor A / 2\rfloor$ across $A$ nodes), whereas a baryon density operator in $\mathrm{End}_{\mathfrak{sl}_3}(V^{\otimes 3})$ is a $(3, 3)$-web with $6 = 2 \times 3$ fundamental ports ($3$ conjugate quark--antiquark strand-pair ports), both satisfying the $\mathfrak{sl}_3$ neutrality congruence $(\text{out} - \text{in}) \equiv 0 \pmod 3$. For every symmetric zero-diagonal matrix $W \in M_A(R)$,

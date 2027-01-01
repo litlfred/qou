@@ -39,6 +39,21 @@
         },
         "reviewed_tree": "efac0557348e4e05c69a4caf841bd106953fc6bb",
         "notes": "[re-stamp] Attribution only: a historical note or a name was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 15:59Z (Add all 31 recommended)."
+      },
+      {
+        "field_hash": {
+          "md": "d0e3315a1c1e",
+          "ts": "826040af2c3a",
+          "lean": "57a934cfb45a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 2 nuclear-sector specialisation linked via uses[] + top callout to meqou-foundations:quadrupole-axisymmetric-jet-shape-factors): QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor (+ BohrWheelerSpheroidShapeFactors theorems): RT1/RT2 items 1-4 (b^3=0 jet volume conservation iff 5c+4=0, surface factor 1+(8/5)b^2, conditional shell-and-layer potential factor 1-(4/5)b^2, stiffness (2/5 E_s - 1/5 E_pot)alpha_2^2) match 1-to-1; RT3 jet_sqrt and PolarMean integration match Lean proof."
       }
     ]
   }

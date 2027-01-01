@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/hecke-h2-h3-bratteli-branching-weights",
+    "path": "folio/meqou-foundations/quantum-observable-universes/hecke-h2-h3-bratteli-branching-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b8743722bd50",
+          "ts": "da7478bd816c",
+          "lean": "0a423e5f0add",
+          "lean_statement": "a49432fba735"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 0 general pull-up): QOU.QBeta.GramSignature.branching_identity_isospin_weights_package: RT1/RT2 items 1-2 (mu_+ = y_3 + y_{2,1} and mu_- = y_{2,1} + y_{1^3} for q + q^-1 != 0; y_{1^3} = 0 and mu_- = y_{2,1} at z(q^2+1)=q^3 under q != 0, q^2-1 != 0, (q^2+1)(q^4+q^2+1) != 0, and w_0 trace) match 1-to-1; RT3 3x3 character elimination with (q^2-1) cancellation matches Lean proof."
+      }
+    ]
+  }
+}

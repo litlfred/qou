@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Exact factorization of the branching Q-value",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation",
     "papers/meqou-standard-model/blocks/def-spectator-normalization"
   ],
   "tags": [

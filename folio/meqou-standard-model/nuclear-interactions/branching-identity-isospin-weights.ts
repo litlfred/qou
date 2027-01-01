@@ -9,6 +9,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
+    "meqou-foundations:prop:hecke-h2-h3-bratteli-branching-weights",
     "prop:isospin-singlet-binds-more",
     "meqou-geometry-and-mass:prop:markov-branching-three-term",
   ],

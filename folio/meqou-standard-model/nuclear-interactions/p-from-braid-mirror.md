@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:prop:braid-crossing-mirror-markov-shift](#meqou-foundations:prop:braid-crossing-mirror-markov-shift); here we record its Standard Model nuclear-sector specialisation.
+
 *Let $\beta = \sigma_{i_1}^{\epsilon_1} \cdots \sigma_{i_\ell}^{\epsilon_\ell}$ be a signed braid word on $n \ge 2$ strands, and let its **mirror** be $\beta^* = \sigma_{i_1}^{-\epsilon_1} \cdots \sigma_{i_\ell}^{-\epsilon_\ell}$, which reverses every crossing. Let $H_n$ carry the Hecke quadratic $\sigma_i^2 = a\,\sigma_i + 1$ with $a = q - q^{-1}$, and let $\mathrm{tr}_{a,z}$ be a normalised Markov trace with parameter $z$. Then:*
 
 1. *the mirror is an involution, $(\beta^*)^* = \beta$, and it negates the writhe, $e(\beta^*) = -e(\beta)$;*
@@ -19,7 +21,7 @@ $$
   \qquad (q\text{ held fixed}).
 $$
 
-On the writhe, this gives $w(\beta^*) = -w(\beta)$ — a sign flip on
+On the writhe, this gives $w(\beta^*) = -w(\beta)$, a sign flip on
 the bar-anti-symmetric writhe quantity classified in
 [`bar-involution-table3-data`](../../meqou-foundations/braids-and-knots/bar-involution.md#tbl:bar-involution-table3-data).
 
@@ -85,7 +87,7 @@ The reading of the mirror as parity is a modelling choice. It is not settled at 
 
 **Cross-references**
 
-- The sibling $\mathbb{Z}/2$ factors — charge conjugation and word reversal:
+- The sibling $\mathbb{Z}/2$ factors, charge conjugation and word reversal:
   [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../../meqou-geometry-and-mass/brings-surface/c-from-color-flavor-swap.md),
   [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](../../meqou-geometry-and-mass/mass-endomorphism/t-from-trace-cyclicity.md)
 - Bar-involution: [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../../meqou-foundations/braids-and-knots/bar-involution.md) Tables 1-4

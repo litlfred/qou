@@ -11,6 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
+    "meqou-foundations:prop:braid-crossing-mirror-markov-shift",
     "prop:cpt-d6-d7-d8-closure",
     "meqou-foundations:def:bar-involution",
     "meqou-geometry-and-mass:prop:chirality-writhe-ribbon-derivation",

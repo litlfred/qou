@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds in general as [#meqou-foundations:prop:independent-product-single-site-flip-factorisation](#meqou-foundations:prop:independent-product-single-site-flip-factorisation); here we record its Standard Model nuclear-sector specialisation.
+
 Compute the branching $\mathcal{Q}_q$-value by summing over all $4^A$ channel configurations.
 
 **Statement**

@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-ordered-hecke-word-transfer-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ordered-hecke-word-transfer-factorisation",
+  "kind": "proof",
+  "title": "Proof of prop:ordered-hecke-word-transfer-factorisation",
+  "tags": [
+    "hecke-algebra",
+    "transfer-matrix",
+    "markov-trace",
+    "factorisation",
+    "chebyshev"
+  ],
+  "text": "ordered-hecke-word-transfer-factorisation-proof.md",
+  "provenance": "authored"
+}

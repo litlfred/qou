@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-independent-product-single-site-flip-factorisation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:independent-product-single-site-flip-factorisation",
+  "kind": "proof",
+  "title": "Proof of prop:independent-product-single-site-flip-factorisation",
+  "tags": [
+    "distributivity",
+    "product-sum-factorisation",
+    "combinatorics",
+    "spectator-cancellation"
+  ],
+  "text": "independent-product-single-site-flip-factorisation-proof.md",
+  "provenance": "authored"
+}

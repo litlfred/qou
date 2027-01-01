@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-fcc-zonotope-shadow-quadrupole-stiffness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-zonotope-shadow-quadrupole-stiffness",
+  "kind": "proof",
+  "title": "Proof of prop:fcc-zonotope-shadow-quadrupole-stiffness",
+  "tags": [
+    "fcc-lattice",
+    "zonotope",
+    "wulff-shape",
+    "quadrupole-stiffness",
+    "spherical-design",
+    "convex-geometry"
+  ],
+  "text": "fcc-zonotope-shadow-quadrupole-stiffness-proof.md",
+  "provenance": "authored"
+}

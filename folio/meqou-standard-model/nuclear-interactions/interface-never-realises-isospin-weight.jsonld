@@ -14,6 +14,7 @@
   "kind": "corollary",
   "title": "No admissible interface element realises either isospin weight: the two mechanisms compute on disjoint sets",
   "uses": [
+    "papers/meqou-foundations/blocks/cor-hecke-interface-band-excludes-branching-weights",
     "papers/meqou-standard-model/blocks/prop-interface-band-between-isospin-weights"
   ],
   "tags": [

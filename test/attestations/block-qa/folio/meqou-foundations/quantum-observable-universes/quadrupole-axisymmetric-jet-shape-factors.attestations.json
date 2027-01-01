@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/quadrupole-axisymmetric-jet-shape-factors",
+    "path": "folio/meqou-foundations/quantum-observable-universes/quadrupole-axisymmetric-jet-shape-factors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5dc3ab428f39",
+          "ts": "e8a79bd4160e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vol2-pullup-v2-8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a5ef6d90c6ad4be079daeb4c3df8994bac2a51c3",
+        "evidence": "Cold 3-RT review PASS (Vol 0 general pull-up): QOU.Nuclear.BohrWheelerSpheroid.PolarMean.surface_shape_factor (+ BohrWheelerSpheroidShapeFactors theorems): RT1/RT2 items 1-4 (b^3=0 jet volume conservation iff 5c+4=0, surface factor 1+(8/5)b^2, conditional shell-and-layer potential factor 1-(4/5)b^2, stiffness (2/5 E_s - 1/5 E_pot)alpha_2^2) match 1-to-1; RT3 jet_sqrt and PolarMean integration match Lean proof."
+      }
+    ]
+  }
+}
