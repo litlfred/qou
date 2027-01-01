@@ -1,0 +1,4 @@
+Let $R$ and $K$ be commutative rings, $L$ a logarithm on the units of $R$ (so $L(xy) = L(x) + L(y)$), $\Lambda \in K$, and $q \in R^\times$. The KMS free energy of a state of weight $Z$ is $F(Z) = -\Lambda\,L(Z)$, and a sector with $u$ up strands out of $n$ has $K$-weight $w(u, n) = q^{2u} q^{-n}$.
+
+1. *Pinned weights.* $F\bigl(w(1,3)\bigr) - F\bigl(w(2,3)\bigr) = 2\Lambda\,L(q)$.
+2. *Uniform weights.* Give every sector its $K$-weight times a trace: core weight $w(u_n, n_n)\,t_c$ and lepton weight $w(u_\Omega, n_\Omega)\,t_\Omega$ before, core weight $w(u_p, n_p)\,t_c$ and lepton weight $w(u_L, n_L)\,t_L$ after, with one coupling $\kappa$. If the up strands and the strands are conserved, $u_n + u_\Omega = u_p + u_L$ and $n_n + n_\Omega = n_p + n_L$, then the release is $\Lambda\,\bigl(L(t_L) - L(t_\Omega)\bigr)$.

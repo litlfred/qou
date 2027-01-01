@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-nine-strand-saddle-release",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nine-strand-saddle-release",
+  "kind": "proposition",
+  "title": "The KMS release of the nine-strand saddle under pinned and under uniform weights",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-nine-strand-saddle-release"
+  ],
+  "tags": [
+    "beta-decay",
+    "nine-strand",
+    "neutron"
+  ],
+  "leanRef": "qou:QOU.Nuclear.NineStrandBetaAmplitude.pinned_release",
+  "text": "nine-strand-saddle-release.md",
+  "provenance": "authored"
+}

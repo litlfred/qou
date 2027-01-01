@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T15:44:58.237269+00:00",
-  "commitSha": "1822a14a510cef53a23461019c41b941ab229708",
+  "computedAt": "2027-01-01T18:41:56.078287+00:00",
+  "commitSha": "815ccb6505410693c0a50eec627b53d5c8e91182",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 144,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "baeb97c55593",
-  "scriptCommitSha": "2bddc8363488c85d7d7dca51f20d03a7f209a80a",
+  "scriptHash": "a8330f061fd5",
+  "scriptCommitSha": "20d542a159a3bc406c060f08f90287a9234c0c9e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,7 +36,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -2221,12 +2221,6 @@
         "basis_excerpt": "C9-Lambda",
         "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)",
         "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
-          },
           {
             "label": "conj:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",

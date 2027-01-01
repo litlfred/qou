@@ -183,6 +183,8 @@ export default chapter({
         "chiral-mass-laws-content-proof",
         "neutron-lifetime-weak-bridge",
         "nine-strand-saddle-factorises",
+        "nine-strand-saddle-release",
+        "nine-strand-saddle-release-proof",
         "nine-strand-hopf-quantum",
         "weyl-balanced-finite-qdilog-scale",
         "tritium-mirror-coulomb-closure",
