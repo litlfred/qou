@@ -36,6 +36,9 @@
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point",
     "papers/meqou-empirics/blocks/conj-miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture"
   ],
+  "cites": [
+    "references/codata2022"
+  ],
   "tags": [
     "introduction",
     "plain-voice"

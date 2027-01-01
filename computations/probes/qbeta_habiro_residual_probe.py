@@ -135,7 +135,7 @@ def _assert_uses_proton_pin(q0) -> None:
     if rel > _STRADDLE_TOL:
         raise SystemExit(
             f"ANCHOR STRADDLE: this probe is declared PROTON but is computing "
-            f"at a q0 {float(rel):.3e} away from the proton pin "
+            f"at a q0 {mp.nstr(rel, 4)} away from the proton pin "
             f"(mu-p separation is 1.15e-8). See bean qou-m9xp."
         )
 
@@ -170,7 +170,7 @@ def _assert_anchor_matches_value(qpin: dict) -> None:
         raise SystemExit(
             f"ANCHOR STRADDLE in q-pinning-50-digit.witness.json: "
             f"q0Anchor says {layer!r} but derived_50_digit.q is "
-            f"{float(rel):.3e} away from the {layer} pin. Computing here would "
+            f"{mp.nstr(rel, 4)} away from the {layer} pin. Computing here would "
             f"produce a number belonging to neither layer. See bean qou-m9xp."
         )
 
@@ -284,7 +284,7 @@ def main() -> int:
           f"{q0_shift_worstcase:.1f} ppb  (<< {sigma_theory_ppb:.0f} ppb residual)")
     print()
     print("c_3 (the only known route below the N=2 residual) — registry-settled:")
-    print(f"  cross-anchor swing : {float(C3_CROSS_ANCHOR_SWING_PCT)} %  -> NEAR-MATCH (NOT derived)")
+    print(f"  cross-anchor swing : {mp.nstr(C3_CROSS_ANCHOR_SWING_PCT, 6)} %  -> NEAR-MATCH (NOT derived)")
     print(f"  dc_3/dq            : ~{mp.nstr(C3_DCDQ, 3)}  -> real-q rigidity-FALSIFIED")
 
     # --- witness -------------------------------------------------------

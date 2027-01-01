@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-hochschild-koszul-cohomology-deformation-exhaustion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hochschild-koszul-cohomology-deformation-exhaustion",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hochschild-koszul-cohomology-deformation-exhaustion"
+  ],
+  "tags": [
+    "hochschild-cohomology",
+    "koszul-duality",
+    "kunneth",
+    "proof"
+  ],
+  "text": "hochschild-koszul-cohomology-deformation-exhaustion-proof.md",
+  "provenance": "authored"
+}

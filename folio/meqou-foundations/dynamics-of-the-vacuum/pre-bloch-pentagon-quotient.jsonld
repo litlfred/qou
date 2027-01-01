@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-pre-bloch-pentagon-quotient",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:pre-bloch-pentagon-quotient",
+  "kind": "proposition",
+  "title": "Concrete presentation of the pre-Bloch group $\\mathcal{P}(F)$ by Suslin--Rogers pentagon relations",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-pre-bloch-pentagon-quotient"
+  ],
+  "cites": [
+    "references/bloch2000",
+    "references/suslin1991"
+  ],
+  "tags": [
+    "bloch-group",
+    "free-abelian-group",
+    "quotient-group",
+    "pentagon-relation"
+  ],
+  "leanRef": "qou:QOU.Archimedean.BlochQuotient.bloch_group_quotient_construction",
+  "text": "pre-bloch-pentagon-quotient.md",
+  "leanSource": "pre-bloch-pentagon-quotient.lean",
+  "provenance": "authored"
+}

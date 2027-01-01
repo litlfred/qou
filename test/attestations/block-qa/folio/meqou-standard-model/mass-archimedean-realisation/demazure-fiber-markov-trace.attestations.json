@@ -177,6 +177,22 @@
         },
         "reviewed_tree": "c41f05ec73f2a9e0c2cea6d1ef9790325bb769e3",
         "evidence": "Only the cited sentence on the Demazure module was removed and one phrase on shares reworded; the remaining statement is Demazure.fiber_trace: independence of the reduced word, the tableau sum for the longest permutation, positivity at x_i = q^(i-1), and saturation. Proof steps 1 to 6 unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "a1fb6f3d88a8",
+          "ts": "7b3c6c3e0ce3",
+          "lean": "d3247a144cc1",
+          "lean_statement": "eced5985051c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t1-repoint",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -10,7 +10,7 @@ export default remark({
     "prop:strand-charges-are-holomorphic-differentials",
     "prop:strand-order-coupling-ratio",
     "prop:label-trading-one-factor",
-    "prop:exchange-from-trace-action",
+    "meqou-foundations:prop:weighted-trace-action-exchange",
     "meqou-standard-model:prop:kz-flat-every-n",
     "meqou-geometry-and-mass:prop:drinfeld-kohno-theorem",
     "meqou-foundations:prop:dirac-power-expansion",

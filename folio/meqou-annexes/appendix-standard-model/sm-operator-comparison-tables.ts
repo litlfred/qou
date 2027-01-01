@@ -13,7 +13,7 @@ export default prose({
     "thm:qou-operator-exhaustion-vs-physics-sm",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
     "prop:two-port-transfer-channel-calculus",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
     "rem:gqou-row-channel-dictionary",
     "conj:physics-sm-completeness-against-qou",
     "conj:physics-sm-infrared-completeness-branch",
