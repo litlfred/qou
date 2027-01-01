@@ -6322,6 +6322,7 @@ import QOU.Observations.ElectronShellCapacity
 import QOU.Observations.EmbeddableKnotOperator
 import QOU.Observations.EnergyScaleOrientation
 import QOU.Observations.FigureEightKashaevOscillation
+import QOU.Observations.FullTurnReadsCharge
 import QOU.Observations.GabrielsHornDifferentialRedshift
 import QOU.Observations.GenuineDyadicBirthday
 import QOU.Observations.GonshorConvergence
@@ -6402,6 +6403,7 @@ import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.TorusLinkT2nConway
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import QOU.Observations.TransseriesDerivation
+import QOU.Observations.TurnIsNotStrength
 import QOU.Observations.VacuumRingSqrtQCriterion
 import QOU.Observations.VolumeOrderRule
 import QOU.Observations.WordBraidMatrix

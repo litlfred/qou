@@ -31,10 +31,11 @@ Words from the pages: muon σ₀⁴σ₁⁻¹, proton (σ₀σ₁⁻¹)³, both 
 - **No connector:** the mixed steps are only far commutations, coefficient 1. No binding.
 - **One connector crossing** (the page's proton-electron crossing is one σ⁻¹): the trace factorises. The factor is the same
   for every pair of words, so it knows nothing of the muon or the proton (**checked**).
-- **A full turn of one cluster round the other** (18 crossings; my choice of connector, the smallest that treats the
+- **A full turn of one cluster round the other** (18 crossings; the smallest connector that treats the
   three strands of each alike). **All binding sits in one kind of step: σ² → hσ + 1, h = q − 1/q, where the two strands are
   one of the muon and one of the proton.** Drop h in those steps and keep it in all others, and the normal form is that of
   the two separate words, with trace ratio 1 (**checked** at q = 2, in all three orders). Braid and commutation steps have coefficient 1.
+  `def:strand-force` already defines a force by one full turn; why no other power works is in `2027-01-01-full-turn-and-furey-charge.md`.
 - With h kept everywhere the result does not depend on the order (**checked** in three orders). Scaling the mixed h by 1/2 does
   depend on it, so "the share of one mixed step" has no meaning. Only all or nothing does.
 
