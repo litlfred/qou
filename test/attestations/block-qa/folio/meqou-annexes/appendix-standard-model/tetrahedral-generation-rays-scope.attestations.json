@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/tetrahedral-generation-rays-scope",
+    "path": "folio/meqou-annexes/appendix-standard-model/tetrahedral-generation-rays-scope"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f519dbe755ea",
+          "ts": "0190a460587f",
+          "lean": "482062a4a64a",
+          "lean_statement": "41e7cdb8589e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "qa-agent:claude-opus-4-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "f4e8d4bb0b5b7087140007b8ad99a1c5c9d7506a",
+        "evidence": "PR #22342 merge with origin/main: re-verified repointed cross-volume references to Vol 1 climax-volume-mass moved blocks."
+      }
+    ]
+  }
+}

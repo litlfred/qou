@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-w-mass-and-top-decay",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-w-mass-and-top-decay",
+  "kind": "prose",
+  "title": "The W mass, top decay and the strong coupling",
+  "cites": [
+    "references/pdg2024"
+  ],
+  "text": "smc-w-mass-and-top-decay.md",
+  "provenance": "authored"
+}

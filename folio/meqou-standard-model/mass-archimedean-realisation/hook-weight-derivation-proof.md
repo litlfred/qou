@@ -44,5 +44,5 @@ $|\beta_4| \cdot \alpha \approx 0.083 \times 3.74 \approx
 0.31$ MeV per unit $\Phi_4$.
 
 That the hook trace vanishes at magic numbers is part of the
-[shell-transition conjecture](#conj:shell-transition-knot), on which this
+[shell-transition reading](#rem:shell-transition-knot-interpretation), on which this
 sketch is conditional. $\square$

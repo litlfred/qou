@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "berndtevanswilliams1998",
+  "type": "book",
+  "title": "Gauss and Jacobi Sums",
+  "author": [
+    {
+      "family": "Berndt",
+      "given": "Bruce C."
+    },
+    {
+      "family": "Evans",
+      "given": "Ronald J."
+    },
+    {
+      "family": "Williams",
+      "given": "Kenneth S."
+    }
+  ],
+  "publisher": "John Wiley & Sons",
+  "collection-title": "Canadian Mathematical Society Series of Monographs and Advanced Texts",
+  "issued": {
+    "date-parts": [
+      [
+        1998
+      ]
+    ]
+  },
+  "note": "Checked against zbMATH (Zbl 0906.11001) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

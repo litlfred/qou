@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:31:25.865373+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-01T20:46:46.882404+00:00",
+  "commitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "assertions": [
     {
       "name": "operator_selection_sdp_duality_gap",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 60,
+  "durationMs": 142,
   "computation": "gap-a1-binding-k-sdp-feasibility",
   "scriptFile": "gap_a1_binding_k_sdp_feasibility.py",
-  "scriptHash": "e130e19d1ac2",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "243d56df869b",
+  "scriptCommitSha": "6a3cd69f03cf0c05828c25c8eb410751cb4aea01",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

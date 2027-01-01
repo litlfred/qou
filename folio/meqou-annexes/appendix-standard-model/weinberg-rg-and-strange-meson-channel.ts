@@ -10,7 +10,7 @@ export default theorem({
   uses: [
     "prop:neutral-lepton-fixes-charges",
     "meqou-foundations:def:aether-parameter",
-    "meqou-standard-model:conj:weinberg-angle-categorical",
+    "meqou-standard-model:rem:weinberg-angle-categorical",
   ],
   cites: [
     "georgi-quinn-weinberg1974",

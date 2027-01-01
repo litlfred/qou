@@ -1,4 +1,4 @@
-*Binding and the $\beta$-decay $Q$-value form
+*This remark records a reading, not a derived statement.* *Binding and the $\beta$-decay $Q$-value form
 the real and imaginary parts of a single complex fibre observable — the
 complexified mass-endomorphism convolution-defect*
 
@@ -96,14 +96,14 @@ same $\mathfrak{V}$.
   proven at $q=1$ via Plancherel duality
   ([Block-multiplicativity of per-generator $\hat{V}$ on the disjoint Hecke product](../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md)).
   The $q$-deformed case remains class-axiomatized (conjectural).
-- **Conjectural (the unification itself).** It is conjectured that the physical binding
+- **The reading (the unification itself).** The model reads the physical binding
   and $\mathfrak{Q}_\beta$ construct the Re/Im of the **same** $\mathfrak{V}$
   at a single normalization.
 - **Literature.** Geometric complex volumes carry a quantum tower: the quantum
   hyperbolic field theory partition functions $H_N$, whose $N = 1$ member
   coincides with the Cheeger–Chern–Simons invariant and which obey surgery
   formulas for cusped manifolds \cite[§6, Thm. 6.4]{baseilhac-benedetti2007}.
-  $\mathfrak{V}$ is only conjecturally such a volume.
+  $\mathfrak{V}$ is such a volume only in this reading.
 - **Fibre-level caveat (STRICT).** At the **archimedean / observable**
   level $\mathrm{Im}(q_0)=0$
 : binding and $\mathfrak{Q}_\beta$ both measure
@@ -132,7 +132,7 @@ The holomorphic tie hypothesis demands that a **single** Askey-Wilson three-term
 **The S channel through $\Phi_b$ (conditional wiring)**
 
 For a bar-odd decay observable $S(q_0)$, the
-conjecture's decay side takes the concrete form
+reading's decay side takes the concrete form
 $S(q_0) = \mathrm{Im}\,\mathfrak{V}\bigl(u(q_0)\bigr)$: the Chern–Simons
 part of the **deformed** complex volume at the aether deformation
 $u(q_0)$ (log meridian holonomy). The deformed volume itself is a

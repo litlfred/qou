@@ -19,6 +19,12 @@ Pure Stage-`T2` (`{R : Type*} [CommRing R]` and `[LinearOrder R] [IsStrictOrdere
 `0` `open Classical`, `0` `noncomputable`, `0` measured values in proofs) algebraic formalization
 uniting three open flavour-and-mass bridges:
 
+**Status (owner card 2027-01-01 16:34:16Z, "Label it as selected").** The CKM numbers this module
+supports (probe Pillar A) are *selected*, not derived: the headline arm was picked from eight arms by
+comparing with data. The theorems below are algebra and stay true, but none of them derives that arm.
+`unimodularCup_up_step_product_invariant` is about the diagonal rescaling `diag(v⁻¹, v)`, a torus
+element. It is not the action of the cup `Ê_{q⁻¹}`, which is antidiagonal.
+
 1. **§1 Unimodular Transcribed Quantum Cup `Ê_{q⁻¹} = v E_{q⁻¹}` (Weyl-Coset Bridge):**
    - From the transcribed cup `E_s = (0, 1; -s, 0)` (`s = q⁻¹ = v⁻²`, `v · v⁻¹ = 1`) on the
      rank-2 fibre `τ(V)`, proves that the unimodular `SL₂` normalization
@@ -29,8 +35,8 @@ uniting three open flavour-and-mass bridges:
        orientation reversal with scalar `μ = -1`, requiring zero holomorphy);
      * `unimodularCup_not_prop_hodgeJ`: off the classical point (`v ≠ v⁻¹`), `Ê_{q⁻¹}` is not
        proportional to the classical Hodge star `J = (0, -1; 1, 0)`;
-     * `unimodularCup_up_step_product_invariant`: acting on the opposite-chirality up steps
-       `(a_u, c_u) ↦ (v⁻¹ a_u, v c_u)` conserves the product `a_u c_u` identically.
+     * `unimodularCup_up_step_product_invariant`: the diagonal rescaling
+       `(a_u, c_u) ↦ (v⁻¹ a_u, v c_u)` (a torus element, not `Ê_{q⁻¹}`) conserves the product `a_u c_u`.
 
 2. **§2 Step-Determinant Boost & 2-Scaled Global Integer SOS Certificate (`∀ 0 < v`):**
    - `unimodularCup_stepDet_strict_boost`: proves
@@ -166,8 +172,8 @@ theorem unimodularCup_not_prop_hodgeJ (v vi : R) (hne : v ≠ vi) (c : R) :
   linear_combination h12 + h21
 
 /-- **Up-Sector Product Invariance:**
-Under the opposite-chirality cup action `(a_u, c_u) ↦ (v⁻¹ a_u, v c_u)`, the product `a_u c_u`
-is identically conserved (`det Ê_{q⁻¹} = 1`). -/
+Under the diagonal rescaling `(a_u, c_u) ↦ (v⁻¹ a_u, v c_u)` (the torus element `diag(v⁻¹, v)`, not
+the antidiagonal cup `Ê_{q⁻¹}`), the product `a_u c_u` is conserved. -/
 theorem unimodularCup_up_step_product_invariant (v vi au cu : R) (hvv : v * vi = 1) :
     (vi * au) * (v * cu) = au * cu := by
   linear_combination au * cu * hvv

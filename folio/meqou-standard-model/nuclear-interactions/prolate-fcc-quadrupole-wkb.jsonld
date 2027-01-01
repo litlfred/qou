@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb",
+  "@id": "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:prolate-fcc-quadrupole-wkb",
-  "kind": "conjecture",
+  "label": "def:prolate-fcc-quadrupole-wkb",
+  "kind": "definition",
   "title": "Polar-valence $\\Lambda_{\\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\\\"oman prolate spheroidal WKB $\\alpha$-tunneling",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
@@ -31,6 +31,7 @@
     "actinides",
     "fcc-lattice"
   ],
+  "leanRef": "qou:QOU.ProlateFccQuadrupoleWkb",
   "text": "prolate-fcc-quadrupole-wkb.md",
   "leanSource": "prolate-fcc-quadrupole-wkb.lean",
   "provenance": "authored"

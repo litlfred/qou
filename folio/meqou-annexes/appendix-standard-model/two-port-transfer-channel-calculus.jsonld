@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Two-port transfer-channel calculus: commutator gyrator of reciprocal steps, Kirchhoff-preserving Kron elimination, $K_4$ star--mesh elimination, and the non-reciprocal elimination term",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-transfer-matrix-identities",
+    "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
     "papers/meqou-foundations/blocks/prop-kron-reduction"
   ],
   "proofs": [

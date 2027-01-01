@@ -47,6 +47,12 @@ def _save_silent_witness(_wb, extra=None):
     _check_raw_float64(_payload, _out_path.name)
     return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import subprocess
@@ -141,8 +147,8 @@ def _main():
     # √[2]_q at q_0
     bracket_2_q0 = abs(quantum_integer(2, Q_0))
     sqrt_bracket_2 = mp.sqrt(bracket_2_q0)
-    print(f"\n√[2]_q at q_0 = {float(sqrt_bracket_2):.8f}")
-    print(f"For comparison: √2 = {float(mp.sqrt(2)):.8f}")
+    print(f"\n√[2]_q at q_0 = {_df(sqrt_bracket_2):.8f}")
+    print(f"For comparison: √2 = {_df(mp.sqrt(2)):.8f}")
 
     # Test at N = 2 (best ratio match per PR #1119)
     N = 2
@@ -158,7 +164,7 @@ def _main():
     print(f"\n{'jet order':<12} {'W = T(2,4)':>16} {'Z = T(2,6)':>16} {'H = T(2,8)':>16}")
     print("-" * 65)
     for j in range(n_orders):
-        print(f"{'h^{' + str(2*j) + '}':<12} {float(coeffs_W[j]):>+16.6f} {float(coeffs_Z[j]):>+16.6f} {float(coeffs_H[j]):>+16.6f}")
+        print(f"{'h^{' + str(2*j) + '}':<12} {_df(coeffs_W[j]):>+16.6f} {_df(coeffs_Z[j]):>+16.6f} {_df(coeffs_H[j]):>+16.6f}")
 
     # Now check ratios at EACH jet order, with and without √[2]_q correction
     print("\n" + "=" * 80)
@@ -196,9 +202,9 @@ def _main():
         d_wh = (wh - RATIO_W_H_EXP) / RATIO_W_H_EXP * 100
         total_dev = abs(d_wz) + abs(d_zh) + abs(d_wh)
 
-        print(f"h^{2*j:<5} {float(c_W_corr):>+14.4f} {float(wz):>10.4f} {float(RATIO_W_Z_EXP):>10.4f} "
-              f"{float(d_wz):>+9.2f} {float(zh):>10.4f} {float(RATIO_Z_H_EXP):>10.4f} {float(d_zh):>+9.2f} "
-              f"{float(wh):>10.4f} {float(RATIO_W_H_EXP):>10.4f} {float(d_wh):>+9.2f}")
+        print(f"h^{2*j:<5} {_df(c_W_corr):>+14.4f} {_df(wz):>10.4f} {_df(RATIO_W_Z_EXP):>10.4f} "
+              f"{_df(d_wz):>+9.2f} {_df(zh):>10.4f} {_df(RATIO_Z_H_EXP):>10.4f} {_df(d_zh):>+9.2f} "
+              f"{_df(wh):>10.4f} {_df(RATIO_W_H_EXP):>10.4f} {_df(d_wh):>+9.2f}")
 
         devs_per_jet_mp.append((2 * j, total_dev))
         per_jet_results.append({
@@ -235,7 +241,7 @@ def _main():
             marker = " ← MODERATE"
         else:
             marker = " ← FAILS"
-        print(f"  h^{jet}:  {float(dev):>8.2f}%{marker}")
+        print(f"  h^{jet}:  {_df(dev):>8.2f}%{marker}")
 
     # Honest assessment
     all_strong = all(d < 10 for _, d in devs_per_jet_mp)

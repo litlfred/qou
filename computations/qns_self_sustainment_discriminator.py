@@ -21,7 +21,7 @@ Scope (a), model-level, exploratory tier (float64 RK2).
 Run: python3 -u computations/qns_self_sustainment_discriminator.py 2>&1 | tee /tmp/qns_sf2.log
 """
 from __future__ import annotations
-import math, sys
+import math, sys  # float64-ok: exploratory float64 RK2 shell-model discriminator (no substrate q0)
 from pathlib import Path
 _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
@@ -41,7 +41,7 @@ def run(ks, nu):
     t_eddy = 1.0 / (k[0] * u[0])
     t_visc = 1.0 / (nu * k[0] ** 2)
     T = F_VISC * t_visc
-    dt = min(0.4 / (nu * k[N - 1] ** 2 + 1e-30), 0.02 * t_eddy)
+    dt = min(0.4 / (nu * k[N - 1] ** 2 + 1e-30), 0.02 * t_eddy)  # float64-ok: exploratory RK2 timestep
     steps = int(T / dt)
     for _ in range(steps):
         def rhs(v):
@@ -69,10 +69,10 @@ def main() -> None:
         q = 1.0 + eps
         nu = eps / (2.0 * q)
         kq = [(q ** n - 1.0) / (q - 1.0) for n in range(1, N + 1)]
-        kc = [float(n) for n in range(1, N + 1)]
+        kc = [n * 1.0 for n in range(1, N + 1)]
         sq, st1 = run(kq, nu)
         sc, st2 = run(kc, nu)
-        R = sq / sc if sc > 0 else float("inf")
+        R = sq / sc if sc > 0 else math.inf
         near1 = 0.2 < R < 5.0
         all_ratio_near_1 = all_ratio_near_1 and near1
         w.add_data(f"eps_1e-{e}_S_q", sq)
@@ -101,7 +101,13 @@ def main() -> None:
     )
     w.add_data("tier", "exploratory")
     w.add_data("f_visc", F_VISC)
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS shell-model RK2 self-sustainment discriminator "
+            "over q = 1 + eps ladder; no substrate q0 read"
+        ),
+    })
     print("Saved witness: qns-self-sustainment-discriminator.witness.json")
 
 if __name__ == "__main__":

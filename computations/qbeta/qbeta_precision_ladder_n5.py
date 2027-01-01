@@ -144,7 +144,7 @@ from qou_substrate.constants import (  # noqa: E402
 # energy, so it reads that value by name. The default Q_NEUTRON_MEV is CODATA
 # 2022 since the owner ruling of 2026-12-22.
 from codata_2022_source import Q_BETA_MEV_DERIVED_FROM_AME as _Q_AME_DERIVED  # noqa: E402
-Q_NEUTRON_MEV = float(_Q_AME_DERIVED)
+Q_NEUTRON_MEV = _Q_AME_DERIVED
 
 set_compute_dps()
 

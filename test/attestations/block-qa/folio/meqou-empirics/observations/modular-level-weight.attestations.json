@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "df171e2640e2ce3651d5848e67446e1b68784dbc",
         "evidence": "Independent review of QOU.Nuclear.ModularLevelWeight vs narrative statement and proof. estd_mul_inv (E*E^-1 = 1), modular_operator_std (E^-1*E^T = diag(-q, -q^-1)), and modular_ratio ((-q^-1)*q^2 = -q) prove the modular operator and eigenvalue ratio q^2. kms_density (rho*(1+t) = t for w1 = t*w0, w0 != 0) proves the stationary density at t = q^2. equidistant_levels (t^(k+1) = t*t^k) proves constant level step factor t; the narrative explicitly notes the logarithm label and unfixed energy unit. Non-vacuous, no sorry or axiom."
+      },
+      {
+        "field_hash": {
+          "md": "df1bc948e2e0",
+          "ts": "5a4ebe7ddbd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
       }
     ]
   }

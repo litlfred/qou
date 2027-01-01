@@ -46,6 +46,12 @@ propose production wiring.
 # working from the `probes/` cluster subdirectory. The bridge
 # module also puts every other cluster subdir on sys.path so
 # cross-cluster bare-name imports resolve. Idempotent.
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -233,8 +239,8 @@ def test_specialization(name: str, u: mpf, v: mpf) -> dict:
 
 def main() -> None:
     print("T2 empirical: Pentagon archimedean → Borromean h⁴ = −3/4")
-    print(f"50-dps mpmath; Q_0 = {Q_0}; h_0 = {float(H_0):.6f}")
-    print(f"Target: h⁴ coefficient of Borromean Markov trace = -3/4 = {float(H4_BORROMEAN_TARGET):.6f}")
+    print(f"50-dps mpmath; Q_0 = {Q_0}; h_0 = {_df(H_0):.6f}")
+    print(f"Target: h⁴ coefficient of Borromean Markov trace = -3/4 = {_df(H4_BORROMEAN_TARGET):.6f}")
     print("=" * 60)
 
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):
@@ -259,19 +265,19 @@ def main() -> None:
         results.append(r)
 
         if not r["converges"]:
-            print(f"\n{name:<30} | (u={float(u):.4f}, v={float(v):.4f})  "
-                  f"DIVERGES (max arg={float(r['_mp']['max_arg_abs']):.4f})")
+            print(f"\n{name:<30} | (u={_df(u):.4f}, v={_df(v):.4f})  "
+                  f"DIVERGES (max arg={_df(r['_mp']['max_arg_abs']):.4f})")
             continue
 
         match = "✓ MATCH" if r["matches_borromean_target_within_1pct"] else ""
         e = r["_mp"]
-        print(f"\n{name:<30} | u={float(e['u']):.4f}, v={float(e['v']):.4f}")
-        print(f"  α={float(e['alpha']):.4f}, β={float(e['beta']):.4f}, "
-              f"uv={float(e['uv']):.4f}")
-        print(f"  c₂ = {float(e['c2']):+.4f}, c₄ = {float(e['c4_residual']):+.4f}, "
-              f"c₆ = {float(e['c6']):+.4f}")
-        print(f"  vs target −3/4: diff = {float(e['diff']):+.4f} "
-              f"({float(e['rel_pct']):+.2f}%)  {match}")
+        print(f"\n{name:<30} | u={_df(e['u']):.4f}, v={_df(e['v']):.4f}")
+        print(f"  α={_df(e['alpha']):.4f}, β={_df(e['beta']):.4f}, "
+              f"uv={_df(e['uv']):.4f}")
+        print(f"  c₂ = {_df(e['c2']):+.4f}, c₄ = {_df(e['c4_residual']):+.4f}, "
+              f"c₆ = {_df(e['c6']):+.4f}")
+        print(f"  vs target −3/4: diff = {_df(e['diff']):+.4f} "
+              f"({_df(e['rel_pct']):+.2f}%)  {match}")
 
     print("\n" + "=" * 60)
     print("VERDICT SUMMARY")
@@ -280,7 +286,7 @@ def main() -> None:
     print(f"Specializations matching Borromean h⁴ = −3/4 within 1%: {len(matches)} of {len(results)}")
     if matches:
         for m in matches:
-            print(f"  → {m['name']}: c₄ = {float(m['_mp']['c4_residual']):.4f}")
+            print(f"  → {m['name']}: c₄ = {_df(m['_mp']['c4_residual']):.4f}")
     else:
         print(f"  → None. The Pentagon residual h⁴ at tested (u, v) does not")
         print(f"     match −3/4 within 1% at any standard specialization.")
@@ -295,8 +301,8 @@ def main() -> None:
         # selected in mpf, not on a truncated column
         best = min(converging, key=lambda r: abs(r["_mp"]["rel_pct"]))
         print(f"\nClosest match: {best['name']} "
-              f"(c₄ = {float(best['_mp']['c4_residual']):.4f}, "
-              f"{float(best['_mp']['rel_pct']):+.2f}% from target)")
+              f"(c₄ = {_df(best['_mp']['c4_residual']):.4f}, "
+              f"{_df(best['_mp']['rel_pct']):+.2f}% from target)")
 
     # `_mp` is working state -- every value has a lossless `fmt` twin.
     for r in results:
