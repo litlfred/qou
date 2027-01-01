@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Charge conjugation $C$ as the color-sheet flavor-swap $u \\leftrightarrow \\bar u$, $d \\leftrightarrow \\bar d$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-cpt-d6-d7-d8-closure",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
     "papers/meqou-standard-model/blocks/conj-inter-nucleon-channel-color-tube",
     "papers/meqou-foundations/blocks/def-bar-involution"
   ],
