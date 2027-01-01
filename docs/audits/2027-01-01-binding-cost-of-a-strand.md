@@ -154,5 +154,5 @@ The dimension count `D₃ + 2D₂₁ + D₁₁₁ = [k]³` is proved for every `
 
 1. Which colours are summed for `k ≥ 3`.
 2. Which slot function holds for `k ≥ 3`.
-3. Column removal for every colour.
+3. Column removal for every colour: now proved on paper in section 2b of `2027-01-01-general-binding-cost.md`; not in Lean.
 4. Whether averaged letters act on `F` or on the whole quark strand.

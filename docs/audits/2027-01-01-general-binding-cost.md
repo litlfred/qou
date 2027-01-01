@@ -108,7 +108,23 @@ So it is the cost of two independent labels, minus what is counted twice. *Lean:
 - **Colours.** `V_l` is the image of an idempotent `e_l` in `Y^{⊗|l|}`. A word coloured by `l` is the cabled word on `n|l|` copies of `Y`, cut by `e_l^{⊗n}`. No object outside the powers of `Y` is needed.
 - **Pullback.** The endomorphisms of `Y^{⊗n}` and their trace are the same in the universe of `Y` alone and in `U(D)`. The chart is unchanged by a trace-preserving isomorphism (*Lean*, `isCentreChart_map`). So the cost does not depend on the other strands or on the lines.
 - **Products.** For independent strands the commutant of `(Y ⊠ Y')^{⊗n}` is the product of the two, and charts multiply (*Lean*, `isChart_mul`).
-- **Column removal for every colour is still not proved.** Sliding `Λ³` through the three coloured strands does not work directly. In the crossing of two strands `S^{j−1}⊠Y`, one box passes over the neighbour's symmetric part and the other under it, so the slide leaves a full twist between a box and a neighbouring strand. The Howe-duality proof avoids this, because the determinant is a one-dimensional representation that commutes with the crossing up to a scalar.
+- **Column removal for every colour: proof below,** from quantum Howe duality.
+
+**Column removal.** *Let `n` strands of a degree-`k` strand, `k ≥ n`, each have the one-row colour `j ≥ 1`. For a shape `μ` of `nj` boxes with `n` rows, the braid representation on the multiplicity space of `V_μ` is the one for `μ` with one full column removed, at colour `j − 1`, with each crossing multiplied by `−q⁻¹`.* Here `q` is generic.
+
+*Why it holds.* The colour `j` enters a crossing only through an overall scalar. The rest depends on how far apart the two rows are, and removing a column does not change that.
+
+*Proof.*
+1. By quantum Howe duality `⊕ S^{j_1}Y ⊗ … ⊗ S^{j_n}Y = ⊕_μ V_μ ⊗ L_μ`, where `L_μ` is the simple `U_q(gl_n)`-module of shape `μ`. So the multiplicity space of `V_μ` in `(S^jY)^{⊗n}` is the subspace of `L_μ` of weight `(j, …, j)`, which has `sl_n`-weight zero.
+2. The same duality for factors `i` and `i + 1` uses the `i`-th `U_q(sl_2)`. In `S^jY ⊗ S^jY` the summand `V_(j+s, j−s)`, `0 ≤ s ≤ j`, is paired with the `sl_2`-module of highest weight `2s`.
+3. The crossing is `±q^{c(μ) − 2c((j))}` on that summand, with `c` the sum of the contents and sign `(−1)^{j−s}`. Since `c((j+s, j−s)) − 2c((j)) = s(s+1) − j`, the eigenvalue is
+
+       (−1)^j q^{−j} · (−1)^s q^{s(s+1)}.
+
+4. So the `i`-th crossing is `(−1)^j q^{−j}` times a function of the Casimir element of the `i`-th `U_q(sl_2)`, and that function does not depend on `j`.
+5. Removing a full column changes `L_μ` by the quantum determinant, which is trivial for `U_q(sl_n)`. So the two zero-weight spaces and the Casimir elements are the same. Only the scalar changes, from `(−1)^j q^{−j}` to `(−1)^{j−1} q^{−(j−1)}`, a factor `−q⁻¹`. ∎
+
+The two inputs are quoted, not proved here: quantum Howe duality (Zhang, *Howe duality and the quantum general linear group*; Toledano Laredo 2002) and the eigenvalues of the crossing (Reshetikhin). I have not read these papers in this session, so the exact places are still to be added. It is not in Lean. It agrees with the exact checks at colours 2 and 3. It covers one-row colours; for general labels `l` no such statement is claimed.
 
 ## 3. The slot function
 
@@ -227,7 +243,8 @@ No present number changes. Every coloured strand in them has degree two.
 | slot function from degree three on | **open** (owner, 2027-01-01: "slot on degree >= 3... keep open") |
 | `V ⊠ W`: colour held, or both strands coloured | **open** |
 | which `q` the slot uses when two coloured strands have different `q` | **open** |
-| column removal for every colour | **open**; checked at colours 2 and 3 |
+| column removal, every one-row colour | proved on paper from two quoted theorems (section 2b); not in Lean |
+| column removal for general labels `l` | **open** |
 
 Since chosen ingredients enter, a number computed with this formula at degree three or more is a selected estimate, not a derived one.
 
@@ -259,5 +276,5 @@ Searched today; only search summaries were read, so none is quoted as a proof.
 ## 9. Open
 
 - Existence of the centre average from the universe's own semisimplicity theorem (draft 22509), joined to `IsCentreAverage`.
-- Column removal for every colour.
+- Column removal for general labels, and a Lean proof for one-row colours. The places in the quoted papers.
 - A requirement from the universe that decides between the two slot functions. The owner keeps this open.

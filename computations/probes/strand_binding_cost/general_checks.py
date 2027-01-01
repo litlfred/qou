@@ -83,3 +83,12 @@ for k in (2, 3, 4, 5):
     target = sp.prod([(q ** m + q ** -m) for m in hts])
     assert zero(c2(1) / c2(2) - target)
 print("6 Verma slot, first coefficient 1 with the Weyl denominator as prefactor; second power sum 1/prod(q^ht + q^-ht): pass")
+
+# 7. crossing of S^j Y with itself on V_(j+s, j-s): exponent of q is s(s+1) - j, so one column less is a factor -1/q
+j, s = sp.symbols("j s")
+content2 = lambda a, b: a * (a - 1) / 2 + b * (b - 1) / 2 - b
+assert sp.expand(content2(j + s, j - s) - j * (j - 1) - (s * (s + 1) - j)) == 0
+eig = lambda j_, s_: (-1) ** (j_ - s_) * q ** (s_ * (s_ + 1) - j_)
+assert (eig(1, 1), eig(1, 0)) == (q, -1 / q)
+assert all(zero(eig(a, b) + eig(a - 1, b) / q) for a in range(1, 6) for b in range(a))
+print("7 crossing eigenvalues and column removal factor -1/q: pass")
