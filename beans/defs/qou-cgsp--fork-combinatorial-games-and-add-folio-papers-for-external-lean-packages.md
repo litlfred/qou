@@ -1,5 +1,6 @@
 ---
 # qou-cgsp
+$schema: bean/1.0.0
 title: Fork CombinatorialGames, audit & fix external Lean packages, and add mathlib4-style narrative folio papers for CombinatorialGames & schoenflies-lean
 status: todo
 type: feature
