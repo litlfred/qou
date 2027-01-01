@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-weak-axial-cabibbo-consequences",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-axial-cabibbo-consequences",
+  "kind": "proof",
+  "title": "Proof of the axial and Cabibbo consequences",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-weak-axial-cabibbo-consequences"
+  ],
+  "text": "weak-axial-cabibbo-consequences-proof.md",
+  "provenance": "authored"
+}

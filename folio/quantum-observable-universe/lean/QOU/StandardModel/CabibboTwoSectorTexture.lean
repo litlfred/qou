@@ -3,7 +3,7 @@ import QOU.StandardModel.ComplexSkewCayleyJarlskog
 /-!
 # `QOU.StandardModel.CabibboTwoSectorTexture`: the Cabibbo clause inside the CKM texture
 
-`conj:weak-axial-cabibbo-cayley` assumes a Cabibbo rotation with parameter `h/[2]`;
+`def:weak-axial-cabibbo-cayley` assumes a Cabibbo rotation with parameter `h/[2]`;
 `conj:common-scale-skew-cayley-ckm-texture` assumes one imaginary step `i a` in the up sector and
 one real step `b` in the down sector. Restricted to two generations the second gives the first at
 leading order exactly when `a² + b² = (h/[2])²`, so the two conjectures share one open input.

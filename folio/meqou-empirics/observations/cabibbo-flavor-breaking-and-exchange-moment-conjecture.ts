@@ -15,7 +15,7 @@ export default identification({
   },
   uses: [
     "meqou-standard-model:prop:cabibbo-flavor-breaking-and-exchange-moment",
-    "conj:weak-axial-cabibbo-cayley",
+    "def:weak-axial-cabibbo-cayley",
     "meqou-standard-model:conj:proton-borromean-assembly",
   ],
   cites: [

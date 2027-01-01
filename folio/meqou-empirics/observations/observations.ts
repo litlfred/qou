@@ -174,6 +174,8 @@ export default chapter({
         "electroweak-vev-tree-factor-pointer",
         "electroweak-unitarity-triangle-conjecture",
         "weak-axial-cabibbo-cayley",
+        "weak-axial-cabibbo-consequences",
+        "weak-axial-cabibbo-consequences-proof",
         "heavy-quark-yukawa-boundary-locks",
         "heavy-quark-q-clebsch-quantum-trace",
         "chiral-light-quark-mass-laws",

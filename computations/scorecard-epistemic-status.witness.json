@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T17:26:39.981736+00:00",
-  "commitSha": "f99cb75d37578850f3807e82678d1f65343dd2ae",
+  "computedAt": "2027-01-01T18:44:18.979152+00:00",
+  "commitSha": "4e57c6788770ad5d1670b12de2058107ad5e9ddc",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "f77db393561a",
-  "scriptCommitSha": "1683476fb96408aeec434366a4b975abdba7e187",
+  "scriptHash": "9cf29780c26a",
+  "scriptCommitSha": "4b2e8fa7f435d3fe0e62a3852bb2b816ac825f5c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -2318,20 +2318,12 @@
         "name": "MS-bar weak mixing angle (kappa-hat route)"
       },
       "g_a_zero": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
-        "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
-        "gloss": "reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter; identification: the class field only defines g_A^(0) as this expression, so a trivial instance exists; the factor 5/3 is cited [owner card 2026-12-13, flavour thread, PR 14089 audit]; the row label follows the ident: rule of 2026-12-15 and moves to Identification once these fields are an ident: block of their own, separate from the coefficient-4 choice in conj:weak-axial-cabibbo-cayley that v_ud_cayley shares",
-        "conjectures": [
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); before that: reflection-depleted axial coupling g_A^(0)(q_0) = (5/3)([3]_{q_0}/[2]_{q_0}^2); no fitted parameter; identification: the class field only defines g_A^(0) as this expression, so a trivial instance exists; the factor 5/3 is cited [owner card 2026-12-13, flavour thread, PR 14089 audit]; the row label follows the ident: rule of 2026-12-15 and moves to Identification once these fields are an ident: block of their own, separate from the coefficient-4 choice in def:weak-axial-cabibbo-cayley that v_ud_cayley shares",
         "name": "nucleon axial coupling"
       },
       "g_a_shared_g": {
@@ -2370,20 +2362,12 @@
         "name": "proton-to-neutron moment ratio"
       },
       "v_ud_cayley": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
-        "basis_excerpt": "WeakAxialAndCabibboCayleyClass",
-        "gloss": "unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; no fitted parameter; the class fields cabibbo_ud_cayley, cabibbo_us_cayley are identifications (they define V_ud, V_us as Cayley expressions), but the coefficient 4 in the Cayley form is a named choice, so the row stays conditional on it; misses the data by +17.2 sigma [PR 14089 audit]",
-        "conjectures": [
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); before that: unitary Cayley Cabibbo weight |V_ud(q_0)| = (1 + 4 P_q^coll)^{-1/2} with exact |V_ud|^2 + |V_us|^2 = 1; no fitted parameter; the class fields cabibbo_ud_cayley, cabibbo_us_cayley are identifications (they define V_ud, V_us as Cayley expressions), but the coefficient 4 in the Cayley form is a named choice, so the row stays conditional on it; misses the data by +17.2 sigma [PR 14089 audit]",
         "name": "Cabibbo matrix element"
       },
       "gamma_p_kms": {
@@ -2403,32 +2387,12 @@
         ]
       },
       "tau_n_bare": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
-        "basis_excerpt": "NeutronLifetimeWeakBridgeClass",
-        "gloss": "free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "rem:neutron-lifetime-weak-bridge",
-            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
-            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; before that: free-neutron lifetime tau_n^bare from Bring-Schwinger G_F, g_A^(0)(q_0), |V_ud(q_0)|, and bare phase space f_0(W_0); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass",
         "depends_on": [
           {
             "row": "v_weak",
@@ -2449,32 +2413,12 @@
         "name": "neutron lifetime, bare phase space"
       },
       "tau_n_coulomb": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/WeakDecayKMSPassivityAndCouplings.lean",
-        "basis_excerpt": "NeutronLifetimeWeakBridgeClass",
-        "gloss": "free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "rem:neutron-lifetime-weak-bridge",
-            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
-            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; before that: free-neutron lifetime tau_n^{f_C} with Behrens-Buhring Dirac Coulomb phase space f_C = 1.6887; conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and NeutronLifetimeWeakBridgeClass",
         "depends_on": [
           {
             "row": "v_weak",
@@ -2495,44 +2439,12 @@
         "name": "neutron lifetime, Coulomb phase space"
       },
       "tau_n_inner_sym3": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/InnerRadiativeBoxAndAtomicBetaShift.lean",
-        "basis_excerpt": "class InnerGammaWRadiativeBoxAndAtomicShiftClass",
-        "gloss": "free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "rem:neutron-lifetime-weak-bridge",
-            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
-            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
-          },
-          {
-            "label": "rem:neutron-outer-radiative-dressing",
-            "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
-            "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
-          },
-          {
-            "label": "conj:inner-gamma-w-radiative-box-beta-shift",
-            "md": "folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md",
-            "lean_ref": "qou:QOU.Nuclear.InnerRadiativeBoxAndAtomicBetaShift.InnerGammaWRadiativeBoxAndAtomicShiftClass",
-            "title": "Bring--Schwinger Plancherel inner $\\gamma W$ radiative box, $\\mathrm{SU}(6)$ constituent Born axial dressing, and neutral-atom electron-binding boundary shifts in weak beta decay"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also conj:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "depends_on": [
           {
             "row": "tau_n_outer",
@@ -2596,38 +2508,12 @@
         "name": "neutron lifetime with inner box, shared-G arm"
       },
       "tau_n_outer": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Transcendental/StandardModel/NeutronOuterRadiativeCorrection.lean",
-        "basis_excerpt": "class OuterRadiativeDressingClass",
-        "gloss": "free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card 2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "rem:neutron-lifetime-weak-bridge",
-            "md": "folio/meqou-empirics/observations/neutron-lifetime-weak-bridge.md",
-            "lean_ref": "qou:QOU.StandardModel.NeutronLifetimeWeakBridgeClass",
-            "title": "Reading: the free-neutron lifetime follows the Fermi golden rule on the model couplings"
-          },
-          {
-            "label": "rem:neutron-outer-radiative-dressing",
-            "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
-            "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; before that: free-neutron lifetime tau_n^{f_C} divided by (1 + delta_out), delta_out = (alpha/2pi) gbar the spectrum average of Sirlin's outer function with the model alpha and recoil endpoint (owner card 2026-12-04); the inner correction Delta_R^V and delta_RC^lambda are not included; conditional on OuterRadiativeDressingClass (no instance) and the tau_n^{f_C} classes",
         "depends_on": [
           {
             "row": "tau_n_coulomb",
@@ -2643,32 +2529,12 @@
         "name": "neutron lifetime with outer correction"
       },
       "ft_00_superallowed": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
-        "basis_excerpt": "class FccGamowTellerSelectionClass",
-        "gloss": "superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, |M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
-            "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
-            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also conj:fcc-gamow-teller-halflife-selection; before that: superallowed 0+ -> 0+ comparative half-life Ft = K_beta / (2 |V_ud(q_0)|^2) with |M_F|^2 = 2, |M_GT|^2 = 0 (3113.46 s vs Hardy-Towner 3072.27 +/- 0.72 s, +1.34%); zero fitted parameter, conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass (inner radiative correction Delta_R^V not included)",
         "depends_on": [
           {
             "row": "v_weak",
@@ -2683,32 +2549,12 @@
         ]
       },
       "t_half_3h_mirror": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
-        "basis_excerpt": "class FccGamowTellerSelectionClass",
-        "gloss": "triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements |M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
-            "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
-            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also conj:fcc-gamow-teller-halflife-selection; before that: triton K_3 mirror-doublet half-life t_{1/2}(3H -> 3He) with proved 64-state Slater matrix elements |M_F|^2 = 1, |M_GT|^2 = 3 (B_eff = 1 + 3 g_A^(0)(q_0)^2 = 5.72134) and Dirac-Coulomb phase space at measured AME2020 endpoint (3.7712e8 s vs 3.8878e8 s, -3.00%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
         "depends_on": [
           {
             "row": "v_weak",
@@ -2733,32 +2579,12 @@
         ]
       },
       "t_half_137cs_1u": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
-        "basis_excerpt": "class FccGamowTellerSelectionClass",
-        "gloss": "first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 1g_{7/2}, proved Mayer-Jensen S_MJ = 1/96, Behrens-Buhring 1u shape factor at ENSDF endpoint: 2.0782e9 s vs 9.490e8 s, +118.99%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
-        "conjectures": [
-          {
-            "label": "ident:electroweak-vev-fixed-point",
-            "md": "folio/meqou-empirics/observations/electroweak-vev-fixed-point.md",
-            "lean_ref": "qou:QOU.StandardModel.ElectroweakVevFixedPointClassP",
-            "title": "The electroweak scale is the Bring–Schwinger fixed point"
-          },
-          {
-            "label": "conj:weak-axial-cabibbo-cayley",
-            "md": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
-            "lean_ref": "qou:QOU.StandardModel.WeakAxialAndCabibboCayleyClass",
-            "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
-          },
-          {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
-            "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
-            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also conj:fcc-gamow-teller-halflife-selection; before that: first-forbidden unique 137Cs -> 137Ba*(11/2-) half-life (Delta n_osc = 1, 1h_{11/2} -> 1g_{7/2}, proved Mayer-Jensen S_MJ = 1/96, Behrens-Buhring 1u shape factor at ENSDF endpoint: 2.0782e9 s vs 9.490e8 s, +118.99%); conditional on ElectroweakVevFixedPointClassP, WeakAxialAndCabibboCayleyClass, and FccGamowTellerSelectionClass",
         "depends_on": [
           {
             "row": "v_weak",
@@ -2958,8 +2784,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 13,
-      "Conditional": 84,
+      "Selected": 22,
+      "Conditional": 75,
       "Identification": 1,
       "Unclassified": 0
     },

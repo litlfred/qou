@@ -4,7 +4,7 @@ import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 /-!
 # `QOU.StandardModel.WeakComparisonGap`: what the two weak-coupling conjectures still assume
 
-Algebra behind the open part of `conj:weak-axial-cabibbo-cayley` and
+Algebra behind the open part of `def:weak-axial-cabibbo-cayley` and
 `conj:shared-spin-isospin-element` (bean `qou-wk5c`). Everything is over a commutative ring, with
 no measured value, no axiom and no instance of either conjecture class.
 

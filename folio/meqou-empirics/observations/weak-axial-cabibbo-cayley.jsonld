@@ -5,14 +5,17 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-weak-axial-cabibbo-cayley",
+  "@id": "papers/meqou-empirics/blocks/def-weak-axial-cabibbo-cayley",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:weak-axial-cabibbo-cayley",
-  "kind": "conjecture",
-  "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight",
+  "label": "def:weak-axial-cabibbo-cayley",
+  "kind": "definition",
+  "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight (a choice of the model)",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-weak-axial-cabibbo-consequences"
+  ],
   "tags": [
     "weak-interaction",
     "axial-coupling",

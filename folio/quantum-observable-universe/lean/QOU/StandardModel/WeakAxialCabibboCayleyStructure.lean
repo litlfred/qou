@@ -5,7 +5,7 @@ import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 # `QOU.StandardModel.WeakAxialCabibboCayleyStructure` — what `WeakAxialAndCabibboCayleyClass` says
 
 Consequences and reformulations of the zero-instance hypothesis class
-`WeakAxialAndCabibboCayleyClass` (`conj:weak-axial-cabibbo-cayley`, bean `qou-wk5c`).
+`WeakAxialAndCabibboCayleyClass` (`def:weak-axial-cabibbo-cayley`, bean `qou-wk5c`).
 Everything is over a commutative ring `R` (ring-first, no fractions, no `ℝ`), with no `sorry`,
 no axiom and no instance. No measured value enters any statement.
 

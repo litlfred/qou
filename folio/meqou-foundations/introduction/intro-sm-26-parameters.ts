@@ -35,7 +35,7 @@ export default table({
     "meqou-annexes:prop:neutral-lepton-fixes-charges",
     "meqou-annexes:prop:hypercharge-fermat-cubic",
     "meqou-standard-model:conj:weinberg-angle-categorical",
-    "meqou-empirics:conj:weak-axial-cabibbo-cayley",
+    "meqou-empirics:def:weak-axial-cabibbo-cayley",
     "meqou-empirics:conj:heavy-quark-yukawa-boundary-locks",
     "meqou-empirics:conj:chiral-light-quark-mass-laws",
     "meqou-empirics:conj:baryon-number-superselection",
