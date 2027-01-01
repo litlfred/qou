@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The constant in Neumann's formula for a triangulation with ordered vertices",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-neumann-exact-constant",
     "papers/meqou-annexes/blocks/thm-complex-volume-rogers"
   ],
   "proofs": [

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The Chern–Simons invariant of the figure-eight knot is zero",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-cs-vanishing",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
     "papers/meqou-annexes/blocks/thm-chern-simons-exists",
     "papers/meqou-annexes/blocks/prop-chern-simons-exact-constant",

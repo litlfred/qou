@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Chern--Simons orientation-reversal proposition](#meqou-geometry-and-mass:prop:hyperbolic-cs-orientation-sign); this annex entry preserves the original cross-reference target and annex context.
+
 Let $\Gamma$ be a subgroup of $\mathrm{SL}(2, \mathbb{C})$, let $\bar\Gamma$ be the group of the complex conjugates of its elements, and let $g \in \mathrm{SL}(2, \mathbb{C})$. A [special singular frame field](#def:special-singular-frame-field) on $\mathbb{H}^3/\Gamma$ gives [a value of the complex volume](#thm:complex-volume-rogers) $V = \mathrm{Vol} + i\,\mathrm{CS}$.
 
 1. *If a frame field on $\mathbb{H}^3/\Gamma$ gives the complex volume $V$, then a frame field on $\mathbb{H}^3/\bar\Gamma$ gives $\overline{V}$, and a frame field on $\mathbb{H}^3/g\Gamma g^{-1}$ gives $V$.*

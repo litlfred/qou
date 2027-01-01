@@ -101,6 +101,20 @@
         },
         "reviewed_tree": "471e4b13bb68ff29956f760a23a27d89e81760ee",
         "notes": "Independent review of the statement and the narrative proof against the Lean at 667b1fe96e4 with the final wording: pass."
+      },
+      {
+        "field_hash": {
+          "md": "5cf73690ce21",
+          "ts": "15ad90fa20d3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero and promoted Vol 1 prop:depth-two-regulator-nonvanishing."
       }
     ],
     "proof-statement-integrity": [

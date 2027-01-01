@@ -67,6 +67,20 @@
         },
         "reviewed_tree": "555840b9b865082d166bd57ec71a6e7ccb9fbb41",
         "evidence": "Author review (not independent) after the proof's citation of Suslin's theorem became a link to thm:suslin-bloch-group. The Lean proof of item 3 uses SuslinTheorem.indBloch, the same theorem; statement and the other items are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "556328021128",
+          "ts": "b1a546ab104a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin and promoted Vol 1 prop:bloch-suslin-depth-two-models."
       }
     ],
     "proof-statement-integrity": [

@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:borel-rank-theorem",
   title: "Borel's rank theorem for orders in number fields",
   lean: { ref: "qou:KTheory.borel_rank_theorem", validation: "not_checked" },
-  uses: [],
+  uses: ["meqou-geometry-and-mass:thm:number-order-borel-rank"],
   cites: ["borel1974"],
   tags: ["borel-theorem", "k-theory", "arithmetic-groups", "number-fields"],
   authorNotes: [

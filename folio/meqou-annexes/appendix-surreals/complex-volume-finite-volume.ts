@@ -5,7 +5,7 @@ export default theorem({
   title: "The complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm",
   lean: { ref: "qou:QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume", validation: "not_checked" },
   proofs: ["prf:complex-volume-finite-volume"],
-  uses: ["thm:complex-volume-rogers", "thm:chern-simons-exists"],
+  uses: ["meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume", "thm:complex-volume-rogers", "thm:chern-simons-exists"],
   cites: ["neumann2004"],
   tags: ["hyperbolic-volume", "ideal-tetrahedron", "chern-simons", "bloch-group"],
   authorNotes: [

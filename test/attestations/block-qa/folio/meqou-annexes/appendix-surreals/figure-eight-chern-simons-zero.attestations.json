@@ -65,6 +65,20 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review PASS: prop:figure-eight-chern-simons-zero (.md + proof .md) matches QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons (FigureEightExists.lean:286-290) 1-to-1 (existence of IsChernSimons for rileyGroup_4_1 and vanishing modulo pi^2)."
+      },
+      {
+        "field_hash": {
+          "md": "e5d0676aef59",
+          "ts": "2aeebd22adcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons and promoted Vol 1 prop:figure-eight-cs-vanishing."
       }
     ]
   }

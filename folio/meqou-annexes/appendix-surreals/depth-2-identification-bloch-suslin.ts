@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin",
     validation: "not_checked",
   },
-  uses: ["def:weight-two-dilogarithm-model"],
+  uses: ["meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models", "def:weight-two-dilogarithm-model"],
   cites: ["bloch2000", "suslin1991"],
   tags: [
     "bloch-suslin",

@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Borel's regulator on $K_3$ is the Bloch–Wigner function",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-borel-regulator-equals-bloch-wigner",
     "papers/meqou-annexes/blocks/thm-suslin-bloch-group",
     "papers/meqou-annexes/blocks/thm-borel-rank-theorem"
   ],

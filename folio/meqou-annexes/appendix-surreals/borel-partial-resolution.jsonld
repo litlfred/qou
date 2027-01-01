@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-natural-field-k-ranks",
     "papers/meqou-annexes/blocks/thm-borel-rank-theorem"
   ],
   "tags": [

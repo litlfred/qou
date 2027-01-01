@@ -5,7 +5,7 @@ export default theorem({
   title: "The Chern–Simons invariant of a hyperbolic manifold of finite volume exists",
   lean: { ref: "qou:QOU.HyperbolicVolume.Neumann.exists_isChernSimons", validation: "not_checked" },
   proofs: ["prf:chern-simons-exists"],
-  uses: ["def:special-singular-frame-field"],
+  uses: ["meqou-geometry-and-mass:thm:hyperbolic-chern-simons-exists", "def:special-singular-frame-field"],
   cites: ["culler1986"],
   tags: ["hyperbolic-volume", "chern-simons", "frame-field", "cusp"],
   authorNotes: [

@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Neumann exact vertex-order and sign-system constant proposition](#meqou-geometry-and-mass:prop:neumann-exact-constant); this annex entry preserves the original cross-reference target and annex context.
+
 Item 3 of [the theorem on the complex volume](#thm:complex-volume-rogers) leaves a multiple of $\tfrac{\pi^2}{6}$ open. Two finite counts on the triangulation determine it. Let $N$, $M$, $z_i$ and $\lambda_j$ be as in the theorem, and let $0, 1, 2, 3$ be the vertices of each tetrahedron.
 
 **The order.** Let the vertices of each tetrahedron have an order that agrees across the faces: if two tetrahedra meet in a face, then they give the same order to its three vertices. For three vertices $u, v, w$ of a tetrahedron, let $d(u, v, w)$ be $0$, $1$ or $2$ if the largest of them is $w$, $v$ or $u$. Let

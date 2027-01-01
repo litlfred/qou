@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "7e4e926c39c80fb467a42402d1825795f2aadbfb",
         "evidence": "Read statement and proof against IsNumberOrder.borel_regulator_eq_blochWigner (axioms propext, Classical.choice, Quot.sound). One constant c, nonzero; item 1 is the clause on levelStraight phi N 3 (imAt w) = c * dilogRat at the Bloch class for every commutative ring with ManyUnits and every N; item 2 is the clause on borelRegulator R K 1 for IsNumberOrder R with fraction field K; the two isomorphisms are bijectivity of blochWignerRegulator and of dilogRat on inclBloch after base change to R. The narrative proof follows the Lean steps: straight simplices, volume form, ideal limit, rigidity of D, GL_2, stability, comparison with group cohomology, Borel independence."
+      },
+      {
+        "field_hash": {
+          "md": "cedee1399673",
+          "ts": "7a5645bca6da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against IsNumberOrder.borel_regulator_eq_blochWigner and promoted Vol 1 thm:borel-regulator-equals-bloch-wigner."
       }
     ]
   }

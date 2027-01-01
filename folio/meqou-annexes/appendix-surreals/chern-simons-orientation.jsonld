@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The Chern–Simons invariant changes sign with the orientation",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-hyperbolic-cs-orientation-sign",
     "papers/meqou-annexes/blocks/thm-complex-volume-rogers",
     "papers/meqou-annexes/blocks/def-special-singular-frame-field",
     "papers/meqou-annexes/blocks/thm-chern-simons-exists"

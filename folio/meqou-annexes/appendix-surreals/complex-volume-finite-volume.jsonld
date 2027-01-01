@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "The complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume",
     "papers/meqou-annexes/blocks/thm-complex-volume-rogers",
     "papers/meqou-annexes/blocks/thm-chern-simons-exists"
   ],

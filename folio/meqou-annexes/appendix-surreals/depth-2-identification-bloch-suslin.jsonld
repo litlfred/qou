@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Dilogarithms modulo products and $K_3^{\\mathrm{ind}}(F) \\otimes \\mathbb{Q}$",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models",
     "papers/meqou-annexes/blocks/def-weight-two-dilogarithm-model"
   ],
   "cites": [

@@ -63,6 +63,20 @@
         },
         "reviewed_tree": "cd3c883d4d12298e2ca8b799b7b6773a98ffce31",
         "evidence": "Only the status note changed. Statement and Lean statement are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "d7c7ada0206c",
+          "ts": "316da5b601bd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers and promoted Vol 1 thm:hyperbolic-complex-volume-rogers."
       }
     ]
   }

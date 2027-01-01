@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/bloch-suslin-depth-two-models",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/bloch-suslin-depth-two-models"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbbe928b8615",
+          "ts": "e89b0273369c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin: matches identification of depth-2 regulator classes via Bloch-Suslin complex B(F) and hyperbolic volume."
+      }
+    ]
+  }
+}

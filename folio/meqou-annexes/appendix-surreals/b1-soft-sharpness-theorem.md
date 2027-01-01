@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the depth-two regulator non-vanishing proposition](#meqou-geometry-and-mass:prop:depth-two-regulator-nonvanishing); this annex entry preserves the original cross-reference target and annex context.
+
 Let $F$ be a number field, $\sigma \colon F \to \mathbb{C}$ an embedding, and $z \in F$ such that $\sigma(z)$ is not real. Let $D$ be the Bloch–Wigner function and $\mathrm{Li}_2^q(x) = \sum_{n \geq 1} x^n / (n\,[n]_q)$.
 
 1. For every $n \geq 2$ the indecomposable part of $K_{2n-1}(F) \otimes \mathbb{Q}$ has finite dimension at least $1$.

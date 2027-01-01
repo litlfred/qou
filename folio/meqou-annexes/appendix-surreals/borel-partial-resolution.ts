@@ -11,7 +11,7 @@ export default proposition({
   // rem:k-theory-period-rosetta dropped from uses[] 2026-11-20 (owner choice, bean qou-tm3c):
   // linked in the .md only as background for why Borel's theorem matters; the proposition records Borel ranks, which do not depend on it. A remark carries no premise; the edge only put this block
   // downstream of a conjecture.
-  uses: ["thm:borel-rank-theorem"],
+  uses: ["meqou-geometry-and-mass:prop:bring-natural-field-k-ranks", "thm:borel-rank-theorem"],
   tags: [
     "borel-theorem",
     "k-theory",

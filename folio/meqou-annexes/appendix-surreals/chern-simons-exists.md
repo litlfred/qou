@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the hyperbolic Chern--Simons existence theorem](#meqou-geometry-and-mass:thm:hyperbolic-chern-simons-exists); this annex entry preserves the original cross-reference target and annex context.
+
 Let $\Gamma$ be a discrete torsion-free subgroup of $\mathrm{SL}(2, \mathbb{C})$ such that $M = \mathbb{H}^3/\Gamma$ has finite volume.
 
 1. *(existence) There is a [special singular frame field](#def:special-singular-frame-field) on $M$, and the integral in its complex volume converges. So the Chern–Simons invariant $\mathrm{CS}(M)$ exists.*

@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "cd3c883d4d12298e2ca8b799b7b6773a98ffce31",
         "evidence": "Lean exists_rogers_eq_complexVolume: for a countable subgroup of SL(2,C) that acts freely with a fundamental domain D of finite volume and every Chern-Simons value x, there is beta in extendedBloch with rogers beta = i (Vol + i x) modulo pi^2. No compactness or triangulation hypothesis. Discrete torsion-free subgroups of finite covolume satisfy the hypotheses by exists_isFundamentalDomain_of_torsionFree."
+      },
+      {
+        "field_hash": {
+          "md": "6eb0b0520714",
+          "ts": "ab343fa897f7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume and promoted Vol 1 thm:finite-volume-rogers-complex-volume."
       }
     ]
   }

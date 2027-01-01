@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/borel-regulator-equals-bloch-wigner",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/borel-regulator-equals-bloch-wigner"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8d17984c08e2",
+          "ts": "c3b243af4b28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against IsNumberOrder.borel_regulator_eq_blochWigner: matches identification of Borel regulator on K_3^{ind}(F) with Bloch-Wigner dilogarithm on Bloch group up to fixed rational scaling."
+      }
+    ]
+  }
+}

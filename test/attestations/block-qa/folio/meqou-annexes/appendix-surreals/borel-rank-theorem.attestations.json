@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "db4b9997094c54bf5f22525c9d9cc8d409f4f083",
         "evidence": "Independent agent reviews of 2026-12-23 (three rounds, then a check of the last added sentences): the statement matches KTheory.borel_rank_theorem in hypotheses (IsNumberOrder: domain, characteristic 0, finite over Z), ranges of n, finite dimension and counts r1, r2 for R and K; the definitions are not vacuous; each paragraph of the proof follows the Lean route (Hurewicz and Milnor-Moore, stable range 2, commensurability, Siegel cutoff, Matsushima, exact invariant forms, Poincare series, lattice induction, determinant twist). No false sentence remains."
+      },
+      {
+        "field_hash": {
+          "md": "2916bc8eb874",
+          "ts": "d8bba816e42d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against KTheory.borel_rank_theorem and promoted Vol 1 thm:number-order-borel-rank."
       }
     ]
   }

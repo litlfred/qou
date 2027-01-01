@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/hyperbolic-chern-simons-exists",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/hyperbolic-chern-simons-exists"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c9c5802ce4c8",
+          "ts": "39eb832a1059"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a12-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.HyperbolicVolume.Neumann.exists_isChernSimons: matches exact existence of a Chern-Simons invariant for any closed oriented hyperbolic 3-manifold."
+      }
+    ]
+  }
+}

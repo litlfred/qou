@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero",
     validation: "not_checked",
   },
-  uses: ["thm:borel-rank-theorem"],
+  uses: ["meqou-geometry-and-mass:prop:depth-two-regulator-nonvanishing", "thm:borel-rank-theorem"],
   cites: ["bloch2000", "suslin1991"],
   tags: [
     "soft-sharpness",

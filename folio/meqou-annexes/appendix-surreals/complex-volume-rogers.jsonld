@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "The complex volume is a value of the Rogers dilogarithm",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers",
     "papers/meqou-annexes/blocks/def-special-singular-frame-field",
     "papers/meqou-annexes/blocks/thm-chern-simons-exists"
   ],

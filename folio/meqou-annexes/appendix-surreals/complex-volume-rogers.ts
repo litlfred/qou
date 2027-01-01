@@ -5,7 +5,7 @@ export default theorem({
   title: "The complex volume is a value of the Rogers dilogarithm",
   lean: { ref: "qou:QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers", validation: "not_checked" },
   proofs: ["prf:complex-volume-rogers"],
-  uses: ["def:special-singular-frame-field", "thm:chern-simons-exists"],
+  uses: ["meqou-geometry-and-mass:thm:hyperbolic-complex-volume-rogers", "def:special-singular-frame-field", "thm:chern-simons-exists"],
   cites: ["neumann2004", "neumann-cspaper"],
   tags: ["hyperbolic-volume", "ideal-tetrahedron", "chern-simons", "bloch-group"],
   authorNotes: [

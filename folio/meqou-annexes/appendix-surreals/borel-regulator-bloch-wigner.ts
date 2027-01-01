@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:borel-regulator-bloch-wigner",
   title: "Borel's regulator on $K_3$ is the Bloch–Wigner function",
   lean: { ref: "qou:IsNumberOrder.borel_regulator_eq_blochWigner", validation: "not_checked" },
-  uses: ["thm:suslin-bloch-group", "thm:borel-rank-theorem"],
+  uses: ["meqou-geometry-and-mass:thm:borel-regulator-equals-bloch-wigner", "thm:suslin-bloch-group", "thm:borel-rank-theorem"],
   proofs: ["prf:borel-regulator-bloch-wigner"],
   cites: ["bloch2000", "suslin1991"],
   tags: ["borel-theorem", "k-theory", "bloch-group", "bloch-suslin", "number-fields"],

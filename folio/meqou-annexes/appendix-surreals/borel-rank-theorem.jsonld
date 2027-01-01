@@ -13,6 +13,9 @@
   "label": "thm:borel-rank-theorem",
   "kind": "theorem",
   "title": "Borel's rank theorem for orders in number fields",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-number-order-borel-rank"
+  ],
   "cites": [
     "references/borel1974"
   ],

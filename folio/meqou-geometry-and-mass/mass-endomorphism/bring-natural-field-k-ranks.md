@@ -1,0 +1,5 @@
+*For any number field $F$ with signature $(r_1, r_2)$ and every $n \ge 2$, the indecomposable part $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ (modulo products with lower positive even-degree $K$-groups) has the full Borel rank of [Borel's rank theorem](#thm:number-order-borel-rank): $r_2$ for even $n$ and $r_1 + r_2$ for odd $n$. Evaluating on the four Bring-natural number fields yields:*
+
+1. *$\mathbb{Q}(\zeta_6) = \mathbb{Q}(\sqrt{-3})$ and $\mathbb{Q}(i)$ each have signature $(0, 1)$, unit rank $0$, and $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}} \otimes \mathbb{Q} = \dim_{\mathbb{Q}} K_5^{\mathrm{ind}} \otimes \mathbb{Q} = 1$.*
+2. *$\mathbb{Q}(\zeta_5)$ has signature $(0, 2)$, unit rank $1$, and $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}} \otimes \mathbb{Q} = \dim_{\mathbb{Q}} K_5^{\mathrm{ind}} \otimes \mathbb{Q} = 2$.*
+3. *The Bring quintic $x^5 - 5x - 1$ is irreducible over $\mathbb{Q}$, and its root field has degree $5$, signature $(3, 1)$, unit rank $3$, $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}} \otimes \mathbb{Q} = 1$, and $\dim_{\mathbb{Q}} K_5^{\mathrm{ind}} \otimes \mathbb{Q} = 4$.*

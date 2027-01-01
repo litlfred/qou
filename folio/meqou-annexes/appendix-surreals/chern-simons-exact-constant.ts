@@ -5,7 +5,7 @@ export default proposition({
   title: "The constant in Neumann's formula for a triangulation with ordered vertices",
   lean: { ref: "qou:QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact", validation: "not_checked" },
   proofs: ["prf:chern-simons-exact-constant"],
-  uses: ["thm:complex-volume-rogers"],
+  uses: ["meqou-geometry-and-mass:prop:neumann-exact-constant", "thm:complex-volume-rogers"],
   cites: ["neumann2004"],
   tags: ["hyperbolic-volume", "ideal-tetrahedron", "chern-simons", "bloch-group"],
   authorNotes: [

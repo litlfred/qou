@@ -1,3 +1,5 @@
+*Volume 1 core:* The general mathematical statement below is promoted to Volume 1 in [the Bloch--Suslin depth-two dilogarithm model proposition](#meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models); this annex entry preserves the original cross-reference target and annex context.
+
 Let $F$ be a number field with $r_2$ pairs of complex-conjugate embeddings, and let $K_3^{\mathrm{ind}}(F)$ be the quotient of Quillen's group $K_3(F)$ by the Milnor symbols. All models are [weight-two dilogarithm models](#def:weight-two-dilogarithm-model) over $F$.
 
 1. In every model, the classes of all $\mathrm{Li}_2(z)$ modulo products span a space of infinite dimension. So this space is not isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$.
