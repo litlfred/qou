@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The anchor of the strong coupling and its scheme are one number, which the running law leaves free",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression",
-    "papers/meqou-annexes/blocks/prose-sm-params-strong-coupling"
+    "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-strong-scale-one-free-number"

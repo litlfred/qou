@@ -30,9 +30,9 @@ The bare cell is unchanged under `q ↔ q⁻¹`, the dressed cell is not (`bare_
 
 Quantum chromodynamics defined without perturbation theory fixes `Λ_MSbar/m_p`; lattice computations evaluate it. The model has no continuum limit of its gauge theory yet (bean qou-cfn4), so the choice stands for a missing computation, not for a free constant of nature.
 
-## Text on main that should change with the owner's agreement
+## Text corrected with this result
 
-`prose:sm-params-strong-coupling` says that the dressed anchor "is fixed on structural grounds", because the module identifies it with the MS-bar scale. The identification is the selection itself, so it is no ground for it. Not edited here.
+`prose:sm-params-strong-coupling` said that the dressed anchor "is fixed on structural grounds", because the module identifies it with the MS-bar scale. That identification is the selection itself. The sentence now says that the anchor is a choice and points to the proposition (owner card, 2027-01-01).
 
 ## Literature
 

@@ -5,7 +5,7 @@ export default proposition({
   title: "The anchor of the strong coupling and its scheme are one number, which the running law leaves free",
   lean: { ref: "qou:QOU.StandardModel.StrongScaleOneNumber.anchor_and_reading_one_free_number" },
   proofs: ["prf:strong-scale-one-free-number"],
-  uses: ["prop:exact-two-loop-qcd-upward-compression", "prose:sm-params-strong-coupling"],
+  uses: ["prop:exact-two-loop-qcd-upward-compression"],
   cites: ["celmaster-gonsalves1979"],
   tags: ["standard-model", "strong-coupling", "renormalisation-group", "lambda-qcd", "independence"],
   authorNotes: [
