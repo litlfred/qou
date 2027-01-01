@@ -17,7 +17,6 @@ export default proposition({
     "bar-involution",
     "q-borel",
   ],
-  uses: ["meqou-annexes:def:ecalle-borel-resummation"],
   authorNotes: [
     {
       kind: "status",
