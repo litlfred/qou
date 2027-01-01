@@ -152,6 +152,27 @@
         },
         "reviewed_tree": "7940de33e3dedbef0f53e558242d0249ad0b4abb",
         "evidence": "Independent review 2026-12-25. Only change is the units sentence y_f = 6Y_f (Q = T3 + Y). Checked against the cited Lean: Charges are 6-cleared (yL=-3yQ, ye=6yQ, yu=-4yQ, yd=2yQ; yH=3yQ), so yQ=1 <-> Y_Q=1/6 and yH=3 <-> Y_H=1/2; y_H^2=9y_Q^2=9 holds; sum of squares 120 matches. Beta coefficients are convention-free (30b1=123, 6b2=-19). Statement, proof and Lean agree. Non-blocking: the Lean docstring of genClearedY2Sum says 'Y_f = 6 y_f', the reverse letter roles of the new prose."
+      },
+      {
+        "field_hash": {
+          "md": "8624cba4443b",
+          "ts": "9a8f9388f7c9",
+          "lean": "bde3a2c63c30"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-vol45-editorial-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:20.007275Z",
+        "reviewed_sha": "34f97f8230def299b417fd2dfe2da6ec6504dcec",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: editorial prose cleanup replaced only 'ledger' -> 'register' in two prose phrases while preserving all theorem hypotheses, cleared identities, and channel ranks identically.",
+        "carried_from": {
+          "reviewer": "agent:s1-independent-review",
+          "reviewed_at": "",
+          "md": "4d5fa4948851"
+        }
       }
     ]
   }

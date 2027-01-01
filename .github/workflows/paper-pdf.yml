@@ -56,7 +56,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           WF: paper-pdf.yml
           # Extended regex over changed paths; empty means any change counts.
-          PATHS: "^(folio/|references\\.bib$|scripts/build-paper-pdf\\.sh$|scripts/publish-paper-pdf\\.sh$|scripts/lib/|\\.folio-assistant-pin$|\\.github/workflows/paper-pdf\\.yml$)"
+          PATHS: "^(folio/|references\\.bib$|ACCURACY\\.md$|scripts/generate-accuracy-scorecard\\.py$|scripts/templates/accuracy-scorecard\\.md\\.tmpl$|scripts/templates/accuracy-dashboard\\.md\\.tmpl$|scripts/build-paper-pdf\\.sh$|scripts/publish-paper-pdf\\.sh$|scripts/lib/|\\.folio-assistant-pin$|\\.github/workflows/paper-pdf\\.yml$)"
         run: |
           set -euo pipefail
           say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
@@ -122,6 +122,20 @@ jobs:
       - name: Platform checkout (at .folio-assistant-pin)
         run: bash scripts/setup-folio-assistant.sh
 
+      - name: Setup Python (for accuracy scorecard refresh)
+        if: ${{ !inputs.diff_branch }}
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
+      - name: Refresh accuracy scorecard & dashboard
+        if: ${{ !inputs.diff_branch }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install --no-cache-dir --quiet mpmath python-flint scipy
+          python3 -m pip install --no-deps --quiet -e tools/qou-substrate
+          python3 scripts/generate-accuracy-scorecard.py --write
+
       - name: Build and publish
         env:
           DIFF_BRANCH: ${{ inputs.diff_branch }}
@@ -151,6 +165,22 @@ jobs:
             else
               echo "::endgroup::"
               echo "::warning::paper $slug did not build or publish; gh-pages keeps its last good PDF (see papers/status.html)"
+              failed="$failed $slug"
+              why=$(grep -E '^refusing to publish|^==> pages=' "$plog" | tail -1 | tr '\t' ' ')
+              printf '%s\tfailed\t%s\n' "$slug" "${why:-the build stopped before the PDF gate; see the build log}" >> "$RESULTS"
+            fi
+          done
+          for f in folio/compilations/*.ts; do
+            [ -f "$f" ] || continue
+            slug=$(basename "$f" .ts)
+            echo "::group::composite $slug"
+            plog=$(mktemp)
+            if bash scripts/publish-paper-pdf.sh --composite "$slug" --stage "$STAGE" 2>&1 | tee "$plog"; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+              echo "::endgroup::"
+              printf '%s\tpublished\t\n' "$slug" >> "$RESULTS"
+            else
+              echo "::endgroup::"
+              echo "::warning::composite $slug did not build or publish; gh-pages keeps its last good PDF (see papers/status.html)"
               failed="$failed $slug"
               why=$(grep -E '^refusing to publish|^==> pages=' "$plog" | tail -1 | tr '\t' ' ')
               printf '%s\tfailed\t%s\n' "$slug" "${why:-the build stopped before the PDF gate; see the build log}" >> "$RESULTS"

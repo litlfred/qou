@@ -29,7 +29,7 @@
     "brings-surface",
     "rung-2b"
   ],
-  "leanRef": "qou:BraidKnotOctonion.KummerObstruction.not_detects_kummer",
+  "leanRef": "qou:QOU.KummerObstruction.not_detects_kummer",
   "text": "bsd-bring-h1-and-kummer-torsion-wall.md",
   "provenance": "authored"
 }

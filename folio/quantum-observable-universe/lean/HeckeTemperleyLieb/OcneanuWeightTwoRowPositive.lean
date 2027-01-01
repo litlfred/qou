@@ -49,28 +49,40 @@ namespace QOU.SchurWeyl
 
 open YoungDiagram
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **`xᵐ − 1` and `xᵏ − 1` have the same sign** for `x > 0`, `x ≠ 1`, `m, k ≥ 1`, so their ratio
-is positive. -/
-theorem pow_sub_one_div_pow_sub_one_pos {x : R} (hx : 0 < x) (hx1 : x ≠ 1) {m k : ℕ}
-    (hm : m ≠ 0) (hk : k ≠ 0) : 0 < (x ^ m - 1) / (x ^ k - 1) := by
+private theorem inverse_pos_of_pos {a : R} (ha : 0 < a) (hu : IsUnit a) : 0 < Ring.inverse a := by
+  by_contra h
+  have hle : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le (not_lt.mp h)
+  rw [Ring.mul_inverse_cancel _ hu] at hle
+  exact not_lt_of_ge hle zero_lt_one
+
+private theorem inverse_neg_of_neg {a : R} (ha : a < 0) (hu : IsUnit a) : Ring.inverse a < 0 := by
+  by_contra h
+  have hle : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonpos_of_nonneg ha.le (not_lt.mp h)
+  rw [Ring.mul_inverse_cancel _ hu] at hle
+  exact not_lt_of_ge hle zero_lt_one
+
+/-- **`xᵐ − 1` and `xᵏ − 1` have the same sign** for `x > 0`, `x ≠ 1`, `m, k ≥ 1`, so their
+product with the ring inverse of `xᵏ − 1` is positive whenever `xᵏ − 1` is a unit. -/
+theorem pow_sub_one_mul_inv_pow_sub_one_pos {x : R} (hx : 0 < x) (hx1 : x ≠ 1) {m k : ℕ}
+    (hm : m ≠ 0) (hk : k ≠ 0) (hu : IsUnit (x ^ k - 1)) :
+    0 < (x ^ m - 1) * Ring.inverse (x ^ k - 1) := by
   rcases lt_or_gt_of_ne hx1 with h | h
-  · apply div_pos_of_neg_of_neg
+  · apply mul_pos_of_neg_of_neg
     · have := pow_lt_one₀ hx.le h hm; linarith
-    · have := pow_lt_one₀ hx.le h hk; linarith
-  · apply div_pos
+    · exact inverse_neg_of_neg (by have := pow_lt_one₀ hx.le h hk; linarith) hu
+  · apply mul_pos
     · have := one_lt_pow₀ h hm; linarith
-    · have := one_lt_pow₀ h hk; linarith
+    · exact inverse_pos_of_pos (by have := one_lt_pow₀ h hk; linarith) hu
 
 /-- **The Ocneanu weight is strictly positive on the at-most-two-row shapes** at convention `D`,
-for every `q > 0` with `q ≠ 1`.
-
-Together with `ocneanuWeight_conventionD_eq_zero_of_three_rows`, the convention-`D` weights are
-nonnegative everywhere on `q > 0, q ≠ 1`, with support exactly the shapes of at most two rows. -/
+over any strictly ordered commutative ring `R`, for `q > 0` with `q ≠ 1` and unit denominators. -/
 theorem ocneanuWeight_conventionD_pos_of_two_rows (q : R) (hq : 0 < q) (hq1 : q ≠ 1)
-    (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
-    0 < ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu := by
+    (mu : YoungDiagram) (h : mu.rowLen 2 = 0)
+    (hq21u : IsUnit (q ^ 2 + 1))
+    (hdenu : ∀ c ∈ mu.cells, IsUnit (q ^ (2 * hookLength mu c) - 1)) :
+    0 < ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu := by
   have hq21 : (0 : R) < q ^ 2 + 1 := by positivity
   have hx : (0 : R) < q ^ 2 := by positivity
   have hx1 : q ^ 2 ≠ (1 : R) := by
@@ -79,10 +91,17 @@ theorem ocneanuWeight_conventionD_pos_of_two_rows (q : R) (hq : 0 < q) (hq1 : q 
     rcases mul_eq_zero.mp this with h3 | h3
     · exact hq1 (by linarith)
     · linarith
-  rw [ocneanuWeight_eq_div, ← Finset.prod_div_distrib]
+  have hinv_prod : Ring.inverse (∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1))
+      = ∏ c ∈ mu.cells, Ring.inverse (q ^ (2 * hookLength mu c) - 1) := by
+    have hprod_u : IsUnit (∏ c ∈ mu.cells, (q ^ (2 * hookLength mu c) - 1)) :=
+      IsUnit.prod_iff.mpr hdenu
+    apply hprod_u.mul_left_cancel
+    rw [Ring.mul_inverse_cancel _ hprod_u, ← Finset.prod_mul_distrib]
+    exact (Finset.prod_eq_one fun c hc => Ring.mul_inverse_cancel _ (hdenu c hc)).symm
+  rw [ocneanuWeight, hinv_prod, ← Finset.prod_mul_distrib]
   refine Finset.prod_pos fun c hc => ?_
   have hi : c.1 ≤ 1 := row_le_one_of_rowLen_two_eq_zero h hc
-  rw [ocneanuNumFactor_conventionD q hq21.ne' c.1 c.2]
+  rw [ocneanuNumFactor_conventionD q hq21u c.1 c.2]
   have hsplit : q ^ (2 * c.2 + 4) - q ^ (2 * c.1)
       = q ^ (2 * c.1) * ((q ^ 2) ^ (c.2 + 2 - c.1) - 1) := by
     rw [mul_sub, mul_one, ← pow_mul, ← pow_add]
@@ -90,13 +109,14 @@ theorem ocneanuWeight_conventionD_pos_of_two_rows (q : R) (hq : 0 < q) (hq1 : q 
     omega
   have hden : q ^ (2 * hookLength mu c) - 1 = (q ^ 2) ^ hookLength mu c - 1 := by
     rw [pow_mul]
-  have key : q ^ (2 * c.1) * ((q ^ 2) ^ (c.2 + 2 - c.1) - 1) / (q ^ 2 + 1)
-        / ((q ^ 2) ^ hookLength mu c - 1)
-      = q ^ (2 * c.1) / (q ^ 2 + 1)
-        * (((q ^ 2) ^ (c.2 + 2 - c.1) - 1) / ((q ^ 2) ^ hookLength mu c - 1)) := by
+  have huc : IsUnit ((q ^ 2) ^ hookLength mu c - 1) := by rw [← hden]; exact hdenu c hc
+  have key : q ^ (2 * c.1) * ((q ^ 2) ^ (c.2 + 2 - c.1) - 1) * Ring.inverse (q ^ 2 + 1)
+        * Ring.inverse ((q ^ 2) ^ hookLength mu c - 1)
+      = (q ^ (2 * c.1) * Ring.inverse (q ^ 2 + 1))
+        * (((q ^ 2) ^ (c.2 + 2 - c.1) - 1) * Ring.inverse ((q ^ 2) ^ hookLength mu c - 1)) := by
     ring
   rw [hsplit, hden, key]
-  exact mul_pos (div_pos (pow_pos hq _) hq21)
-    (pow_sub_one_div_pow_sub_one_pos hx hx1 (by omega) (hookLength_pos hc).ne')
+  exact mul_pos (mul_pos (pow_pos hq _) (inverse_pos_of_pos hq21 hq21u))
+    (pow_sub_one_mul_inv_pow_sub_one_pos hx hx1 (by omega) (hookLength_pos hc).ne' huc)
 
 end QOU.SchurWeyl

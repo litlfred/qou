@@ -5,7 +5,7 @@ import { remark } from "../../schema/builders";
  * LO ansatz from `def:atomic-mass-gb-nf`.  Categorically derived
  * from Markov multiplicativity (Wenzl 1988) for the constituent
  * piece, plus the Wedderburn-decomposed brane tower for binding
- * corrections matching T_2, T_3, ... of `conj:knot-mass-formula-unified`.
+ * corrections matching T_2, T_3, ... of `def:six-term-mass-expression`.
  *
  * Status:
  *   - constituent (LO) piece: PROVED via Markov multiplicativity

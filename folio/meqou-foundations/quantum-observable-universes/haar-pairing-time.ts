@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.OqSU2.Transmutation.three_axioms",
     validation: "leanok",
   },
-  uses: ["def:quantum-universe", "thm:comodule-universe", "prop:left-trace-equals-right-trace"],
+  uses: ["def:quantum-universe", "thm:comodule-universe", "prop:left-trace-equals-right-trace", "def:categorical-time", "def:frobenius-pairing", "def:universal-frame", "prop:strands-determine-aether", "def:quantum-observable-universe"],
   proofs: ["prf:haar-pairing-time"],
   foreshadows: ["prop:oq-su2-universal-frame"],
   tags: ["haar-state", "time-operator", "quantum-group", "transmutation"],

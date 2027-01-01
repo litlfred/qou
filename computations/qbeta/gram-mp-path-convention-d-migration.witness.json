@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:17:10.196138+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T23:57:03.306260+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "mp_path_and_f64_path_are_now_the_same_convention",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 15,
   "computation": "gram-mp-path-convention-d-migration",
   "scriptFile": "gram_mp_path_convention_d_migration_probe.py",
-  "scriptHash": "4780f438e3f8",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "485b968b96a5",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -58,15 +58,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

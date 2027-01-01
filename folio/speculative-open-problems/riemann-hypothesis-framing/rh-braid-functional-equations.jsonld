@@ -35,7 +35,7 @@
     "quantum-modular-forms",
     "speculative"
   ],
-  "leanRef": "qou:MathlibExt.BraidModular.three_term_iff",
+  "leanRef": "qou:BraidModular.three_term_iff",
   "text": "rh-braid-functional-equations.md",
   "provenance": "authored"
 }

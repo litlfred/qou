@@ -553,6 +553,21 @@
         "severity": "minor",
         "evidence": "Sixteen em-dashes in 1230 words (about one per 77), the highest density in the batch. Several append corrections to sentences that were already complete: 'which exists on that quotient, not on H_n (convention D) - enters the Frobenius co-Casimir', 'the co-Casimir sum must run over the two-row stratum only - which is precisely the sense in which...', 'what survives is sum dim^2 = C_n - the Catalan numbers 5, 14, 42'.",
         "notes": "PROPOSED (structural, not applied): the density is a symptom of layering corrections onto the original text in place. Moving the 2026-08-09 correction into authorNotes and rewriting the body under convention D would remove most of them at once."
+      },
+      {
+        "field_hash": {
+          "md": "4aacc1a4e07b",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: gram-matrix-spectral-connection.md:3,7,18,33,34,41,45,53,55,101,105,112,118 still retains ~15 spaced em-dashes across the layered correction blockquote and body."
       }
     ],
     "trap-triples": [
@@ -589,6 +604,21 @@
         "severity": "major",
         "evidence": "'So the Gram matrix is the **single algebraic object** whose block structure generates the entire spectral sequence and its mass-term identification.' — a grand closing claim, bolded, immediately after a paragraph whose own content is hedged ('generically') and which does not establish that the off-diagonal blocks encode the differentials.",
         "notes": "PROPOSED (not applied - it is a claim, not just a flourish): scope it to what the block shows, e.g. 'The diagonal blocks of G are the pairings on E_0^{p,*}; identifying the differentials with its off-diagonal blocks is the remaining step.'"
+      },
+      {
+        "field_hash": {
+          "md": "4aacc1a4e07b",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: gram-matrix-spectral-connection.md:139-141 still closes with 'So the Gram matrix is the **single algebraic object** whose block structure generates the entire spectral sequence and its mass-term identification.'"
       }
     ],
     "trap-meta-commentary": [
@@ -608,6 +638,21 @@
         "severity": "major",
         "evidence": "The block narrates its own text repeatedly rather than stating mathematics: '**This remark already contains its own refutation.**', 'The very next line then writes down ... which for that block is a division by zero', 'is the sharpest statement in this remark', 'see the correction above'. A struck-through sentence is also left in the published prose ('~~At q = q_0, det G != 0 (generically), confirming the Frobenius property.~~ **Retracted 2026-08-09**').",
         "notes": "AUTHORNOTES FLAG (AGENTS.md 4d, one-voice Cat. H): the whole opening blockquote plus the retraction are dated status content and belong in authorNotes (kinds 'caveat' and 'refined-framing', date 2026-08-09), with the body rewritten under convention D. Struck-through text should be deleted from the prose, not displayed. This single change would also clear the trap-em-dash fail."
+      },
+      {
+        "field_hash": {
+          "md": "4aacc1a4e07b",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: gram-matrix-spectral-connection.md:6-13,33,73-74,108-111 still narrates and corrects its own adjacent lines in-place ('The very next line then writes down... which for that block is a division by zero', 'entries shown as z^3 below are uncorrected', 'The inversion in the previous sentence is only valid...')."
       }
     ],
     "trap-thesis-restatement": [
@@ -661,6 +706,21 @@
         "severity": "minor",
         "evidence": "'the **single algebraic object** whose block structure generates the **entire** spectral sequence', 'is the sharpest statement in this remark', 'every statement above stands unchanged', and 'Computing G explicitly ... is equivalent to computing all pages E_r' — four maximal claims, none of them demonstrated in the block.",
         "notes": "The strongest of these, 'equivalent to computing all pages', would need the differentials to be recoverable from G; the block only says they are 'encoded in the off-diagonal blocks under filtered inversion'."
+      },
+      {
+        "field_hash": {
+          "md": "4aacc1a4e07b",
+          "ts": "7d1f72d68d44"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: gram-matrix-spectral-connection.md:111,117,139-143 still asserts 'is the sharpest statement in this remark', 'every statement above stands unchanged', 'the single algebraic object whose block structure generates the entire spectral sequence', and 'Computing G explicitly ... is equivalent to computing all pages E_r^{p,*}'."
       }
     ],
     "trap-nonspeakable": [

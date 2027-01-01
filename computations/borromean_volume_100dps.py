@@ -94,7 +94,7 @@ def main() -> int:
         "Λ(π/4) = G/2 (exact identity, to numerical precision)",
         computed=mp.fabs(delta_Lambda_vs_G_half / G_over_2),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
         unit="relative",
         source="Λ(π/4) = G/2 classical identity (see Lewin 1981 §1)",
     )
@@ -115,7 +115,7 @@ def main() -> int:
         "Vol(𝓑₃) via Lobachevsky == 8·G (at 100 dps)",
         computed=mp.fabs(delta_B3 / vol_B3_catalan),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
         unit="relative",
         source="Adams 1985 + Λ(π/4) = G/2; both sides should agree exactly",
     )
@@ -159,7 +159,14 @@ def main() -> int:
 
     out = w.set_audit_only(
         "docs/audits/2026-05-18-lambda-scale-derivation-search.md"
-    ).save()
+    ).save(
+        {
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "100-dps Lobachevsky-Catalan Borromean volume identity Vol(B_3) = 8*G; never reads q0"
+            ),
+        }
+    )
     print(f"\n→ wrote {out}")
     return 0
 

@@ -64,11 +64,18 @@ silently.
 
 import json
 import pathlib
+import shutil
 import subprocess
 import sys
 import tempfile
 import os
 import importlib.util
+
+for _qou_anc in pathlib.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 HERE = pathlib.Path(__file__).resolve().parent
 checks, detail = {}, {}
@@ -85,6 +92,7 @@ except SystemExit:
     pass
 finally:
     os.chdir(_cwd)
+    shutil.rmtree(_tmp, ignore_errors=True)
 checks["m3_probe_green"] = all(m3.checks.values())
 
 R, AL, Z1, Z2 = m3.R, m3.alpha_F, m3.z1, m3.z2

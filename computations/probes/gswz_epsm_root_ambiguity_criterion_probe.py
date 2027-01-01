@@ -73,9 +73,16 @@ SCOPE (STRICT).
 
 import json
 import pathlib
+import shutil as _shutil
 import subprocess
 import sys
-from math import gcd
+
+
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 HERE = pathlib.Path(__file__).resolve().parent
 checks, detail = {}, {}
@@ -138,6 +145,8 @@ import os as _os, tempfile as _tf, importlib.util as _iu
 _spec = _iu.spec_from_file_location(
     "m3conv", HERE / "gswz_epsm_descent_m3_probe.py")
 _m3 = _iu.module_from_spec(_spec)
+_m3_wit = HERE / "gswz_epsm_descent_m3.witness.json"
+_m3_wit_orig = _m3_wit.read_bytes() if _m3_wit.exists() else None
 _cwd = _os.getcwd(); _tmp = _tf.mkdtemp(prefix="epsm_ambig_")
 _os.makedirs(_os.path.join(_tmp, "computations", "probes"), exist_ok=True)
 _os.chdir(_tmp)
@@ -147,6 +156,9 @@ except SystemExit:
     pass
 finally:
     _os.chdir(_cwd)
+    if _m3_wit_orig is not None:
+        _m3_wit.write_bytes(_m3_wit_orig)
+    _shutil.rmtree(_tmp, ignore_errors=True)
 _R, _teich = _m3.R, _m3.teich
 _g24 = _R.pw(_m3.z624, 26)
 
@@ -377,7 +389,12 @@ from qou_substrate.witness import WitnessBuilder as _WB
 import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
+    witness,
+    script_path=__file__,
+    engine=None,
+    q0_anchor="independent",
+    q0_anchor_reason="exact F_25 and Q_25 Teichmuller root-ambiguity Hermite lattice test; never reads q0",
+)
 from qou_substrate.witness import atomic_write_json as _atomic_write_json
 _atomic_write_json(
     HERE / "gswz_epsm_root_ambiguity_criterion.witness.json",

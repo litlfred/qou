@@ -213,6 +213,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "512baa712e93",
+          "ts": "4b6636d51337",
+          "lean": "189e6202f66e",
+          "lean_statement": "b132c44addbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against BraidKnotOctonion/SeminormalSimpleSpectrum.lean :: seminormalRep_qJM_diag: q-Jucys-Murphy elements L_k act diagonally on simultaneous seminormal weight vectors v_T of S_lambda with content eigenvalue q^{2 c_T(k)}.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1017,6 +1034,23 @@
           "id": "agent:independent-review-a49d84de",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "512baa712e93",
+          "ts": "4b6636d51337",
+          "lean": "189e6202f66e",
+          "lean_statement": "b132c44addbe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Verified SeminormalSimpleSpectrum.lean :: seminormalRep_qJM_diag: direct inductive computation of q-JM diagonal eigenvalues on SYT weight lines.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

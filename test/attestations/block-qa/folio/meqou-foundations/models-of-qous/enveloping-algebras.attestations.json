@@ -424,6 +424,35 @@
         "severity": "minor",
         "evidence": "Block-final 'Together, these algebraic structures lift the infinitesimal q-commutation relations back to the substrate' restates the sentence that opens the same paragraph, 'We solve this lifting problem using the Lusztig integral form ..., its triangular decomposition, and the q-deformed PBW basis'. The two intervening sentences say what each tool does; the closer adds no fact, only the assurance that they suffice. Recorded minor rather than the category default because the paragraph is short and the restatement is one sentence.",
         "notes": "PROPOSED (not applied - deleting it leaves the block ending on the PBW basis, which may read abrupt as a section close): delete the final sentence, or replace it with the forward pointer to the p-adic/finite-field realisations that the non-archimedean intro says comes next."
+      },
+      {
+        "field_hash": {
+          "md": "71b7d3423149",
+          "ts": "1eb4fd14bf9c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch9",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 9): folio/meqou-foundations/models-of-qous/enveloping-algebras.md:3 still closes 'Together, these algebraic structures lift the infinitesimal q-commutation relations back to the aether', restating the paragraph opener."
+      },
+      {
+        "field_hash": {
+          "md": "67f110b55c4b",
+          "ts": "1eb4fd14bf9c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r7",
+          "version": "v1"
+        },
+        "reviewed_tree": "ba23f1046498781ac8349f2b0297a105110716c6",
+        "evidence": "Removed redundant closing restatement 'Together, these algebraic structures lift the infinitesimal q-commutation relations back to the aether.'"
       }
     ],
     "trap-performed-warmth": [

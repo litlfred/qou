@@ -631,7 +631,6 @@ export default chapter({
       label: "sec:parity-classification-discrepancy",
       blocks: [
         "intro-parity-classification-discrepancy",
-        "knot-mass-formula-unified",
         "rho-k-graded-expansion",
         "rho-k-graded-expansion-table2-data",
         "rho-k-graded-expansion-table1-data",
@@ -703,6 +702,8 @@ export default chapter({
         "proton-identity-second-mass-functional",
         "proton-identity-second-mass-functional-proof",
         "proton-twelve-weight-zero-search",
+        "proton-twelve-koszul-augmentation-and-cusp-neutrality",
+        "proton-twelve-koszul-augmentation-and-cusp-neutrality-proof",
       ],
       subsections: [
         section({

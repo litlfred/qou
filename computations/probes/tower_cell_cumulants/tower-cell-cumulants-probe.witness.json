@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T07:25:23.151988+00:00",
-  "commitSha": "ace6167de83c2d4a92a590398916d689a68badd2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:14:47.361061+00:00",
+  "commitSha": "66af8c091dc657baffee6efe591927b60ea2ec90",
   "assertions": [
     {
       "name": "P1: Moebius expansion exact (residual < 1e-40)",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 195,
+  "durationMs": 24,
   "computation": "tower-cell-cumulants-probe",
   "scriptFile": "tower_cell_cumulants_probe.py",
-  "scriptHash": "5815b0df7d27",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "98d8ccd8b2f4",
+  "scriptCommitSha": "66af8c091dc657baffee6efe591927b60ea2ec90",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -42,13 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

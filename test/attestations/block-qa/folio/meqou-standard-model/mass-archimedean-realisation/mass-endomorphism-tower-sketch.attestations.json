@@ -656,6 +656,20 @@
         "severity": "major",
         "evidence": "A whole paragraph narrates the document's own revision history in scholarly prose: 'Earlier versions of this proof identified the integral with the compact quantum dilogarithm Phi_q(V) = prod (1 - q^{-k}V)^{-1}, whose logarithm uses asymmetric q-integers ... so Li_2^q is the correct identification.' The mathematical content (symmetric [n]_q vs asymmetric (q^n - 1), and why the Hecke setting forces the symmetric form) is worth keeping; the 'earlier versions of this proof' framing is not.",
         "notes": "Proposed (structural — the paragraph is 4 sentences): keep the mathematics as a scope remark ('The compact quantum dilogarithm log Phi_q is a q-deformation of the same classical dilogarithm but uses the asymmetric q-integers (q^n - 1); the Hecke setting requires the symmetric [n]_q, hence Li_2^q.') and migrate the 'earlier versions' provenance to authorNotes in the .ts. Same defect and same fix as markov-trace-product-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "72db0640a708",
+          "ts": "c99494ebab0f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: meta-commentary ('Earlier versions of this proof...') relocated out of body prose into authorNotes."
       }
     ],
     "trap-thesis-restatement": [
@@ -726,6 +740,35 @@
         "severity": "minor",
         "evidence": "'canonical structural verification: the integration value matches -Li_2^q(-V) to all displayed digits at q_0 ~ 1.110 for V in {0.1, ..., 0.989}' does not parse: the sentence opens on a bare lowercase 'canonical' used as an adjective for a numerical spot-check, which is the known 'canonical' <- 'numerical(ly)' sweep substitution. Two further sweep artefacts in the same block: the escaped-bracket citation '(\\\\[definition of q-log])' and a stray escaped asterisk at the end of 'Termwise differentiation of Li_2^q gives\\\\*'.",
         "notes": "Proposed: restore 'Numerical structural verification:' (or 'Numerically:'), repair the citation to a real reference key, and delete the stray '\\\\*'. Not applied inline because the first is a token recovery, not a prose choice. MATH VERIFIED CORRECT independently: d/dz Li_2^q(z) = sum z^{n-1}/[n]_q = -ln_q(1-z)/z follows from ln_q(1-z) = -sum z^n/[n]_q, and the substitution u = -t carries Li_2^q(-V) = -int_0^{-V} ln_q(1-u)/u du to -int_0^V ln_q(1+t)/t dt, giving the stated int_0^V ln_q(1+t)/t dt = -Li_2^q(-V). The subproof is sound as written."
+      },
+      {
+        "field_hash": {
+          "md": "72db0640a708",
+          "ts": "c99494ebab0f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: mass-endomorphism-tower-sketch.md:23-24 still retains escaped-markdown sweep artefacts ('(\\[definition of q-log])' and 'gives\\*')."
+      },
+      {
+        "field_hash": {
+          "md": "f45e99a9c8c0",
+          "ts": "c99494ebab0f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed escaped-markdown sweep artefacts '(\\[definition of q-log])' and 'gives\\*' in the subproof."
       }
     ]
   }

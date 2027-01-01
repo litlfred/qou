@@ -150,7 +150,10 @@ def main() -> int:
             unit="relative gap, 60-dps Gram vs 90-dps Gram",
             source=("⟨g⟩²_G across two independent precision builds: "
                     "gram_matrix_mp(60) vs gram_matrix_mp(90) (mpmath)."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "rational Markov-trace tr_M difference over Q across H_n bond graphs; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

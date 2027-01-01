@@ -538,6 +538,21 @@
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "evidence": "Lean ref QOU.CategoricalNeutron.exists is Nonempty of a two-real structure witnessed by zeros: no H_3(q), no braid word, no normal form. The typed crossings for (u,d,d) have no formal definition in H_3(q), so the element n cannot yet be stated in Lean. The bare Borromean braid part could be backed via HeckeTemperleyLieb/HeckeDim3Dim.sixBasis and Hecke.sigmaInv; left as a gap.",
         "notes": "Lean ref QOU.CategoricalNeutron.exists is Nonempty of a two-real structure witnessed by zeros: no H_3(q), no braid word, no normal form. The typed crossings for (u,d,d) have no formal definition in H_3(q), so the element n cannot yet be stated in Lean. The bare Borromean braid part could be backed via HeckeTemperleyLieb/HeckeDim3Dim.sixBasis and Hecke.sigmaInv; left as a gap."
+      },
+      {
+        "field_hash": {
+          "md": "2c3640cf2dbb",
+          "ts": "3225b4632d1e"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind proof (prf:categorical-neutron-exists, companion proof block for prop:categorical-neutron-exists); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ]
   }

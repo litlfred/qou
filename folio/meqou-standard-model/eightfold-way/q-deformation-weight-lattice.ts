@@ -23,6 +23,7 @@ export default remark({
     "prop:quantum-weight-multiplicities",
     "prop:quantum-modules-no-symmetry",
   ],
+  cites: ["knutson-tao1999"],
   // The ref now names a DECLARATION, not the module.
   // `cartan_fixed_while_qSerre_moves` is the conjunction the file's own
   // docstring calls "the file's actual claim" — the Cartan datum constant in

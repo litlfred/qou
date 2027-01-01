@@ -837,6 +837,37 @@
         "severity": "minor",
         "evidence": "The conjecture statement (lines 3-4) carries FOUR spaced-dash clauses in a single sentence: '- the opening dtheta ~ +2.1 deg ... -' , '- the monodromy phase around the singular fibre zeta_l -', '- the signed-content-zero standard Wedderburn block V_(2,1) ...'. The dashes carry the whole definitional load; there is no main-clause skeleton left to parse.",
         "notes": "STRUCTURAL - not fixed. Proposed: split into three sentences - (1) name the residual dtheta_H2S = +2.1 deg above theta_0 = 90 deg; (2) state the equality to the q-deformed Chern-Simons holonomy of beta_3pz; (3) identify the chirality cell V_(2,1) as the signed-content-zero block in a following sentence. Math-adjacent, so left for the author."
+      },
+      {
+        "field_hash": {
+          "md": "58b5ab2c85b7",
+          "ts": "eaa4f7aa2f13",
+          "lean": "85725e1ae3f1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: h2s-angle-s3-braid-holonomy.md:1 still packs three spaced em-dashes and two parentheticals into a single 61-word opening conjecture sentence."
+      },
+      {
+        "field_hash": {
+          "md": "dbb810712f95",
+          "ts": "eaa4f7aa2f13",
+          "lean": "85725e1ae3f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Split the 61-word opening conjecture into two concise sentences with zero prose em-dashes."
       }
     ],
     "trap-triples": [
@@ -964,6 +995,37 @@
         "severity": "minor",
         "evidence": "Same sentence: 'the chiral 3p_z lone-pair braid beta_3pz on the chirality cell - the signed-content-zero standard Wedderburn block V_(2,1) (the q-Dirac kernel D_q^2(lambda)=0)' is a five-deep noun chain with two nested appositives; it parses on the page and stalls aloud.",
         "notes": "STRUCTURAL - same proposed split as trap-em-dash."
+      },
+      {
+        "field_hash": {
+          "md": "58b5ab2c85b7",
+          "ts": "eaa4f7aa2f13",
+          "lean": "85725e1ae3f1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: h2s-angle-s3-braid-holonomy.md:1 still retains the five-deep noun chain with nested appositives 'the chiral 3p_z lone-pair braid beta_{3p_z} on the chirality cell — the signed-content-zero standard Wedderburn block V_{(2,1)} (the q-Dirac kernel D_q^2(lambda)=0)'."
+      },
+      {
+        "field_hash": {
+          "md": "dbb810712f95",
+          "ts": "eaa4f7aa2f13",
+          "lean": "85725e1ae3f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Unpacked the nested five-deep noun chain on V_{(2,1)} into clear clause structure and fixed 'chiral lone's' typo."
       }
     ]
   }

@@ -710,6 +710,23 @@
         "severity": "major",
         "evidence": "Block-final line restated the proposition's own content ('the $a_8$ coefficients (1,2,3,5,7) match the partition numbers p(1..5)') before the genuine scope claim.",
         "notes": "fix applied: 'This result records the canonical coincidence that the $a_8$ coefficients $(1,2,3,5,7)$ match the partition numbers $p(1..5)$: a categorical Habiro-shell observation rather than a new deductive argument.' -> 'The coincidence recorded here is a categorical Habiro-shell observation rather than a new deductive argument.'"
+      },
+      {
+        "field_hash": {
+          "md": "fe2a0d1f8d8a",
+          "ts": "0a73cb4555fa",
+          "lean": "f2ae6bfd3f1a",
+          "lean_statement": "03d254b3054e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "evidence": "Cold re-review of a8-partition-function-identity.md: trailing restatement sentence removed; closes cleanly on the OEIS A000041 partition values.",
+        "notes": "qou-vstf Batch 13 cold re-review."
       }
     ],
     "trap-performed-warmth": [

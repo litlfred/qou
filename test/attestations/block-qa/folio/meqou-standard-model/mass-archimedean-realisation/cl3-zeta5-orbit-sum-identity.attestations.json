@@ -56,6 +56,23 @@
         "reviewed_sha": "fc0acd09a620bd43ef2368feb7d2196e1879cfb3",
         "evidence": "cl3_zeta5_half_orbit: 25*(sum' cos(2pi m/5)/m^3 + sum' cos(4pi m/5)/m^3) = -12*sum' 1/m^3, from cl3_orbit_sum_real at N=5 plus in-proof reflection k->5-k; compiled, standard axioms only",
         "notes": "Fraction-free boxed identity on real series; authorNote cites a non-existent decl name cl3_term_reflect (it is a local have)"
+      },
+      {
+        "field_hash": {
+          "md": "3bdc576b7c7f",
+          "ts": "2918a259a791",
+          "lean": "ff92bc270755",
+          "lean_statement": "5f82b06600fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ],
     "proof-statement-integrity": [
@@ -672,6 +689,41 @@
         "severity": "minor",
         "evidence": "'The Tate-rational imaginary parts reduce the unproved depth-3 elements.' -- the verb has no object of the right type; imaginary parts do not reduce elements, they reduce the count of unproved generators.",
         "notes": "proposed: 'The Tate-rational imaginary parts remove two of the unproved depth-3 generators.'"
+      },
+      {
+        "field_hash": {
+          "md": "fea04a1bd236",
+          "ts": "2918a259a791",
+          "lean": "ff92bc270755",
+          "lean_statement": "5f82b06600fc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch13",
+          "version": "v1"
+        },
+        "reviewed_tree": "eefb735db0fb44b824a5a51dcbee46f7acb8b099",
+        "severity": "minor",
+        "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/cl3-zeta5-orbit-sum-identity.md:11 still reads 'The Tate-rational imaginary parts reduce the unproved depth-3 elements.' (wrong object type for 'reduce').",
+        "notes": "Cold re-review (qou-vstf Batch 13): 'reduce the unproved depth-3 elements' phrasing remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "3bdc576b7c7f",
+          "ts": "2918a259a791",
+          "lean": "ff92bc270755",
+          "lean_statement": "5f82b06600fc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced 'The Tate-rational imaginary parts reduce the unproved depth-3 elements.' with clear phrasing stating that Tate-rational imaginary parts vanish in P_3/Tate, leaving the real parts to generate the regulator image.",
+        "notes": "Wave 1 block-QA drain: fixed wrong-object-type phrasing."
       }
     ]
   }

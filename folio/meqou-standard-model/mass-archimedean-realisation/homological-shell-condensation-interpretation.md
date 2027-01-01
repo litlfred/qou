@@ -66,5 +66,5 @@ The downstream cone affects the higher-magic-number predictions
 $n \in \{50, 82, 126\}$ where matrix evaluation remains unavailable.
 Any result quoting these higher-magic-number predictions therefore
 depends on this conjecture, and stays conjectural until either the
-conjecture is proved or the prediction is demoted to a numerical
+conjecture is proved or the prediction is reclassified as a numerical
 empirical claim.

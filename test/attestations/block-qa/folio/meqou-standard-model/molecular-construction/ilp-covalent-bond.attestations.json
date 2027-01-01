@@ -118,6 +118,23 @@
         "reviewed_sha": "23fc026edf21b04a988e283e396f6462faf5d87e",
         "severity": "major",
         "evidence": "Full read of the block after #8853. The PR narrows the statement to the V_s-power family and adds a remark on the ruled electron sigma0 sigma1 sigma0 and the ruled photon's term alphabet. Pre-existing, not introduced by #8853: lean.ref inverse_trefoil_not_gammaGamma still encodes only the odd-length side remark; the proposition (pass exactly for K = V_s^3 at q0) is a 40-digit numerical result and is not in Lean. The new QOU/Molecular/H2RuledElectronBond.lean proves chi_(2,1)(sigma0 sigma1 sigma0)=0 and the derived-insertion closed form (remark items 1 and 4) but is not the block's lean.ref and is not imported from QOU.lean. The .ts status note discloses that the selection result is not formalized."
+      },
+      {
+        "field_hash": {
+          "md": "9ee41cf6d132",
+          "ts": "dc17bfa81292",
+          "lean": "aa3ad117eb36",
+          "lean_statement": "50374932692e"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:ilp-covalent-bond, renamed from prop:ilp-covalent-bond); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

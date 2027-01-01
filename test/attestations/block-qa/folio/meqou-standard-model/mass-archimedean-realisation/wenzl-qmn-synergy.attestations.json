@@ -111,6 +111,22 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion proves, over a field at generic q and z = q^3/(q^2+1): a Markov trace on the Hecke tower exists, every such trace equals sum_lambda y_lambda * trace(seminormal rep lambda)(x) for all x (so for T_w), and y_lambda = s_lambda(1,Q)/(q^2+1)^|lambda| (the Wenzl-bridge form). It replaces a 0 = 0 placeholder. The cost bound is not encoded (the statement says it is not part of the proposition)."
+      },
+      {
+        "field_hash": {
+          "md": "3fd9ea05c75a",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT review PASS after removing unmeasured benchmark sentence: character expansion tr_M(T_w) = sum_{lambda |- n} y_lambda(q) chi_lambda(T_w; q) and s_1 s_2 s_1 non-power counterexample match QOU.MassTheory.Backing.WenzlQmnSynergy.markov_trace_character_expansion."
       }
     ],
     "milnor-amalgamated-flow": [
@@ -693,6 +709,39 @@
         "severity": "minor",
         "evidence": "\"This bypasses the ... Hoefsmit-seminormal bottleneck entirely.\" plus the performance line \"This synergy drops mass-formula calculation times from hours to seconds for large $n$\" - benchmark marketing inside a proposition block.",
         "notes": "FIX APPLIED: \"bottleneck entirely.\" -> \"bottleneck.\" Remaining (not applied): the hours-to-seconds sentence should carry the measurement or move to the algorithms appendix."
+      },
+      {
+        "field_hash": {
+          "md": "d0f399f2426e",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch17",
+          "version": "v1"
+        },
+        "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
+        "severity": "minor",
+        "evidence": "Cold re-review: wenzl-qmn-synergy.md:9 still asserts the unmeasured benchmark claim 'This synergy drops mass-formula calculation times from hours to seconds for large n.' inside a proposition with no computation or witness wired."
+      },
+      {
+        "field_hash": {
+          "md": "3fd9ea05c75a",
+          "ts": "afe739f57076",
+          "lean": "42d62ddd0a78",
+          "lean_statement": "077505c7247f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Removed unmeasured 'hours to seconds' benchmark sentence from line 9."
       }
     ],
     "trap-nonspeakable": [

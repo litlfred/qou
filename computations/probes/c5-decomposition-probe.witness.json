@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-21T22:17:03.761977+00:00",
-  "commitSha": "7c866e820e214e8c46907b57f89b24cf7ea128cd",
+  "computedAt": "2027-01-01T03:42:17.954264+00:00",
+  "commitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "assertions": [
     {
       "name": "lean_quantum_two_squared_eq_skein_squared_plus_four",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 5,
   "computation": "c5-decomposition-probe",
   "scriptFile": "c5_decomposition_probe.py",
-  "scriptHash": "8e373031c5f5",
-  "scriptCommitSha": "880a5082febdca0ce62bff7de78164c871ec49a4",
+  "scriptHash": "d1f44820f527",
+  "scriptCommitSha": "b1820567516792c689cb2dca92f9b10dbfb2858a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -657,6 +657,21 @@
         "severity": "minor",
         "evidence": "Two of the three sentences are noun piles. 'Observers misidentify the structurally required higher-order topological poles as massive dead star metallicities.' stacks four pre-modifiers on the object ('structurally required higher-order topological') and then a three-noun compound on the complement ('massive dead star metallicities', where 'dead star' is itself an unhyphenated compound modifier). 'A coherent conformal shift occurs.' is a bare nominalisation with no agent, sandwiched between two long sentences. The block does not survive being read aloud.",
         "notes": "Structural (three sentences, and the second half of the long sentence is a physics claim), not edited. Proposed fix: 'Emitted photons cross the domain interface into the relaxed $q_{baseline}$ intergalactic medium, where they undergo a coherent conformal shift. An observer who does not model that shift reads the resulting higher-order topological poles as metallicity lines from massive dead stars.' Separate item reported to the batch: this remark asserts an observational misidentification (a JWST-tagged empirical claim) with no citation, no witness and no quantitative shift, which is a strong claim for a remark to carry."
+      },
+      {
+        "field_hash": {
+          "md": "29eca2d186aa",
+          "ts": "ddf021ebf2e6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch8",
+          "version": "v1"
+        },
+        "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 8): rewritten into two clear cited paragraphs on conformal emission shifts across throat gradients (Penrose 2010, Matthee 2024, Greene 2024), removing the 'massive dead star metallicities' noun pile."
       }
     ]
   }

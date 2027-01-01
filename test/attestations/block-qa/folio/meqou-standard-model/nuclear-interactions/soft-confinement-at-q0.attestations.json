@@ -424,6 +424,35 @@
         "severity": "minor",
         "evidence": "Section 3 ('Numerical estimate') is three sentences of which two restate section 1 rather than estimating anything: 'The rapid saturation demonstrates soft confinement' repeats the section-1 claim, and 'The cutoff l_*(q0) ~ 10 is the horizon where grading effectively terminates' repeats 'Partitions exceeding l_* contribute negligibly'. The section's actual content is the table pointer in its first sentence.",
         "notes": "PROPOSED (not applied - would leave a one-line section, a structural edit): fold section 3 into the table reference, e.g. 'Numerical estimate. See Table tbl:soft-confinement-at-q0-table-data: the top ten partitions at depth 9 already carry > 0.99 of the total weight.' Note also that section 3 quotes l_* ~ 10 where section 1 quotes l_* ~ 9.6 - reported as an anomaly."
+      },
+      {
+        "field_hash": {
+          "md": "affa7818d596",
+          "ts": "1a6284789f3f"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: soft-confinement-at-q0.md:7-8 (Section 3 'Numerical estimate') still restates Section 1 via 'The weights saturate rapidly; this is the soft confinement. The cutoff ell_*(q_0) ~ 10 is the horizon where grading effectively terminates' (also drifting from Section 1's ell_*(q_0) ~ 9.6)."
+      },
+      {
+        "field_hash": {
+          "md": "14493cd9c497",
+          "ts": "1a6284789f3f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r3",
+          "version": "v1"
+        },
+        "reviewed_tree": "114f55af1f0b5687b7c8cd46acd1923ee916c5f7",
+        "evidence": "Remediated soft-confinement-at-q0.md:7-8: replaced Section 3 restatement with a direct table pointer aligned to Section 1's ell_*(q_0) ~ 9.6."
       }
     ],
     "trap-performed-warmth": [

@@ -38,6 +38,37 @@
         },
         "reviewed_tree": "b70acfa4d88dea2725640bb9ca65095812c75ece",
         "evidence": "Item 3 uses |N-Z| and item 4 takes the spin-orbit filling order as an input, as the Lean does; proof values tied to l match the Lean."
+      },
+      {
+        "field_hash": {
+          "md": "235a61d3fa40",
+          "ts": "14fd40defa5b",
+          "lean": "920c4af5c1b3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-vol3-editorial-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T11:53:00.000Z",
+        "reviewed_tree": "ec1c9b28bce4d3b530aeba7d8b84c7b28ec5f408",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after non-mathematical editorial wording cleanup: 1-word prose edit ('Decidable subshell-catalogue audit' -> 'Decidable subshell-catalogue verification'); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "8f61496b9a51",
+          "ts": "14fd40defa5b",
+          "lean": "8809e095508d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w13",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

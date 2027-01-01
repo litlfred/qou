@@ -30,7 +30,7 @@
     "spectrum",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneCovariant.casimir_on_degree",
+  "leanRef": "qou:QOU.QuantumGroup.QuantumPlaneCovariant.q_laplacian_diagonal_by_degree",
   "text": "q-laplacian-diagonal-by-degree.md",
   "provenance": "authored"
 }

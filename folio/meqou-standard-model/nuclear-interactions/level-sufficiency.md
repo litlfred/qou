@@ -15,7 +15,7 @@ $$
   \quad\text{in }\mathbb{C}(q),
 $$
 
-*where $T_w^{\downarrow} \in H_{n_0}(q)$ and $T_w^{\uparrow} \in H_{n_1}(q)$ are the Gröbner–Shirshov normal forms of $K$ at coarse and fine levels respectively. Consequently, every trace-class invariant $\mathcal{F}$ of $P$ takes the same value on $P$ and $P^{\uparrow}$:*
+*where $T_w^{\downarrow} \in H_{n_0}(q)$ and $T_w^{\uparrow} \in H_{n_1}(q)$ are the Gröbner–Shirshov reduced images of $K$ at coarse and fine levels respectively. Consequently, every trace-class invariant $\mathcal{F}$ of $P$ takes the same value on $P$ and $P^{\uparrow}$:*
 
 $$
   \mathcal{F}(P) \;=\; \mathcal{F}(P^{\uparrow}).

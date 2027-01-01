@@ -1027,6 +1027,20 @@
         "severity": "major",
         "evidence": "The first entry under \"Corollaries\" - \"**Generalisation**: the small-cases bridge verification at $n \\leq 4$ extends to all $n$ via the bar-eigenspace argument\" - is the proposition restated, word for word in substance: the block opens with \"This proposition extends the verification to all partitions of any $n$ via a structural bar-eigenspace argument\". A corollary that repeats its own theorem draws nothing.",
         "notes": "Structural (a labelled corollary; removing it changes the block's structure). Proposed: delete the \"Generalisation\" entry and keep the two corollaries that do say something new (the depth-2/depth-3 epistemic split, and the cyclotomic count)."
+      },
+      {
+        "field_hash": {
+          "md": "551ff8a7eea8",
+          "ts": "477f4e9d4c6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch20",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: the redundant '**Generalisation**' corollary was rewritten in .md:35-38 as '**Scope**', clarifying that the n <= 4 table does not extend automatically and pointing to item 4 of prop:cellular-depth-filtration."
       }
     ],
     "trap-performed-warmth": [

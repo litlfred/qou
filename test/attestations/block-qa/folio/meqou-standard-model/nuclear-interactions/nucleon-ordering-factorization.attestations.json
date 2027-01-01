@@ -368,6 +368,23 @@
         "severity": "critical",
         "evidence": "The master factorisation is still unproved. Until this branch, lean/QOU/Interactions/nucleon_ordering_factorization.lean carried factorization_ident (the conclusion verbatim) as a class field and the theorem body was ctx.factorization_ident, under a dated docstring asserting the opposite: \"The field is deleted and the body is a real sorry, so #print axioms now agrees with the prose.\" Commit b67ee924e84 \"Convert sorry to class fields for all 15 EXT_CITE files\" re-added the field and replaced the sorry with the projection in one diff, reverting a fix made 2026-08-08 and leaving that fixs own notice standing as a false claim. Measured 2026-09-03: 14 of those 15 files are still projecting, 8 with a docstring asserting a sorry the body lacks.",
         "notes": "Repaired to AGENTS.md 1a disposition 3. Restoring the sorry would undo what b67ee924e84 was for; the projection is 3b-cond item 5; naming over parameters is neither. Verdict stays fail because the Wedderburn block decomposition of H_3(q) evaluated on the nuclear braid word is unencoded - nothing here constructs tr_M, the W_* weights, or the standard-representation matrix product, and S(pi), A(pi) are not tied to q. What IS proved sorry-free: sub-claim (i) (scalar_channel_ordering_independent) and, newly, the propositions ordering-independence conclusion derived from the named decomposition (trace_ordering_independent). Verified lean-direct exit 0. Bean qou-z9ws."
+      },
+      {
+        "field_hash": {
+          "md": "ca2c9f4872b6",
+          "ts": "830c979958dc",
+          "lean": "645cfa29f9f0",
+          "lean_statement": "9c3f876053c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4a",
+          "version": "v1"
+        },
+        "reviewed_tree": "a72fc378a70020f5ef5900ab191db6e2e896aeb1",
+        "severity": "major",
+        "evidence": "Cold re-review (qou-vstf Batch 4A): lean.ref QOU.Interactions.nucleon_ordering_factorization_statement (QOU/Confinement/nucleon_ordering_factorization.lean:385-404) proves over [Monoid A] [CommRing R] under the stated channel-expansion hypothesis hdecomp (.md:5-12) the 3-channel product formula, permutation invariance of symmetric/alternating scalar products (List.Perm.prod_eq), and equality of trM ts.prod = trM ts'.prod given equal standard-channel 2x2 matrix traces."
       }
     ],
     "proof-no-self-assuming-projection": [

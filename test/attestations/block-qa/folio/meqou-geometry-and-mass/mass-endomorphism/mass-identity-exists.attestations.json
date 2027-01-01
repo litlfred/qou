@@ -213,6 +213,21 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a garbled sentence about uniqueness was deleted. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: Lean (sibling only) is `[Nonempty R] : Nonempty R := infer_instance` — the hypothesis is the conclusion. Proof: the composite (∫_A⊗id)∘Δ∘ϱ is a morphism 1→A, while step 3 types tr as End_C(A)→R, so `tr(…)` of the composite does not typecheck; def:mass-identity was revised to ‖∫_A∘Ψ∘ϱ‖ with \"no trace is applied\", and this block still carries the old formula. PR #7990 touches only mass-identity.{md,ts,lean}, not this block"
+      },
+      {
+        "field_hash": {
+          "md": "10847db7767f",
+          "ts": "67b708c079a4"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind remark (rem:mass-identity-exists, renamed from prop:mass-identity-exists); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

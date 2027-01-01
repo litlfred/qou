@@ -2,6 +2,10 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:least-action-principle",
+  lean: {
+    ref: "qou:QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.LeastActionPrincipleClass",
+    validation: "leanok",
+  },
   title: "Least-action principle for the word selection rules",
   tracking: ["qou-0fgy"],
   uses: [
@@ -10,6 +14,7 @@ export default conjecture({
     "def:categorical-action",
   ],
   authorNotes: [
+    { kind: "status", date: "2026-12-31", body: "Lean v4.35.0 Stage-T2 formalization (`QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.LeastActionPrincipleClass`, `0` global instances, `fake_retirements = 0`) with proved uniqueness theorem `least_action_minimizer_value_unique`." },
     {
       kind: "status",
       date: "2026-12-25",

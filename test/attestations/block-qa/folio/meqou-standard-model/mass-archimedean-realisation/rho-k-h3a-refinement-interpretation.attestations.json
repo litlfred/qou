@@ -458,6 +458,35 @@
         "evidence": "Three unqualified maximum-strength claims in a four-sentence block: 'The observed binding energy PRECISELY reflects the non-vanishing Delta_lambda terms'; 'Computing Delta_lambda across the Plancherel-dominant cone SYSTEMATICALLY reduces the residual'; and the closing 'Nine evaluation levels push the mass prediction accuracy to ONE PART PER BILLION'.",
         "notes": "PROPOSED: hedge or remove all three. The ppb claim is UNPROVENANCED \u2014 no citation, no derivation, no witness field, and the sibling witness computations/rho-k-h3a-refinement.witness.json contains no nine levels and no ppb figure, only a single Delta fitted at one isotope 'exactly by construction (single equation, single unknown)'. It is also an ABSOLUTE-MASS accuracy claim (excised 2026-08-11) and it quotes a retired target: L1 was upgraded from 1 ppb to 1 ppQ on 2026-05-26 'because the old target was noise', and the live L2 count is 1 of 5 scoreable. The 'systematically reduces' claim has no supporting compute either.",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "34246e756fc8",
+          "ts": "09a9c0bb562e"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "severity": "minor",
+        "evidence": "Cold re-review: rho-k-h3a-refinement-interpretation.md:1,3 still asserts 'precisely reflects', 'systematically reduces', and unprovenanced 'Nine evaluation levels push the mass prediction accuracy to one part per billion.'"
+      },
+      {
+        "field_hash": {
+          "md": "7967278bcb50",
+          "ts": "09a9c0bb562e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated rho-k-h3a-refinement-interpretation.md:1,3: removed 'precisely reflects', 'systematically reduces', and the unprovenanced 'Nine evaluation levels push the mass prediction accuracy to one part per billion' claim."
       }
     ],
     "trap-nonspeakable": [

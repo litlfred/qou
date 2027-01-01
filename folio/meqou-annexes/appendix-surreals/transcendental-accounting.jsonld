@@ -12,7 +12,7 @@
   ],
   "label": "rem:transcendental-accounting",
   "kind": "remark",
-  "title": "Transcendental-accounting ledger: every period in the paper, indexed by Goncharov depth",
+  "title": "Transcendental-period register: every period in the paper, indexed by Goncharov depth",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/rem-chirality-period-pairing",
     "papers/meqou-geometry-and-mass/blocks/rem-bring-embeddable-knots",
@@ -27,6 +27,10 @@
     "references/thurston1978",
     "references/neumann-zagier1985",
     "references/kashaev1997",
+    "references/murakami-murakami2001",
+    "references/kashaev-tirkkonen2014",
+    "references/livingston-moore-knotinfo",
+    "references/seifert1935",
     "references/zhao2008-mpl-roots-of-unity"
   ],
   "tags": [

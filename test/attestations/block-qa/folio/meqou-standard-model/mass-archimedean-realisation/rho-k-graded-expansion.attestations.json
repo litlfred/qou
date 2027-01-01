@@ -100,6 +100,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "Full review 2026-11-21. Improved: md:3 now scopes the pieces honestly - only LO is claimed proved, the single-generator piece is labelled an empirical model with alpha chosen against the mass table, the pair piece open; the 'single-generator (proved)' claim is gone. Lean unchanged: rhoKGradedExpansion (rho-k-graded-expansion.lean:80-84) is the class field GradedRhoKExpansion.graded_decomp 'lifted to a theorem' (its own docstring, :78-79); with higherPieces a free class function the decomposition holds for any data, so it is self-assuming and encodes nothing; rhoK_LO_when_no_binding (:96-102) is a division under hypotheses that the corrections vanish. ref 'QOU.BraidKnot.rhoKGradedExpansion' omits the GradedRhoKExpansion namespace (check). The md's LO 'proof' still rests on 'mass additivity for free constituents' (a physical premise, not Markov multiplicativity) and on m_p, m_n as inputs; the single-generator section still cites 0.18 % mean / 0.35 % max against data (md:~55), i.e. an empirical fit inside a block labelled a proposition with a Proof section - anti-fit discipline (no fitting except CAL-1/2/3). Absolute masses Z m_p + N m_n are also the excised absolute-mass target (owner 2026-08-11). No photon/electron/quark ruling conflicts."
+      },
+      {
+        "field_hash": {
+          "md": "fc6eaff850b2",
+          "ts": "3bf3a987f6d6",
+          "lean": "47433e838386",
+          "lean_statement": "2f3de13203c6"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind remark (rem:rho-k-graded-expansion); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [
@@ -1053,6 +1070,22 @@
         "severity": "major",
         "evidence": "'the bound atomic case receives **full coverage**'; 'the higher pieces and the interface contribution **close** the residual'; 'Finding the precise Wedderburn-coupling structure **closes** the six-term theorem's Kashaev limit at sub-percent accuracy'; 'verifies ... to **machine precision** (3.2e-14)'. Four maximum-strength claims, three of them asserting closure of a term the same block calls open, in the present tense.",
         "notes": "REPORT ONLY, not fixed (scope + math). PROPOSED wording: 'full coverage' -> 'coverage of the constituent and single-generator tiers'; 'close the residual' / 'closes the ... Kashaev limit' -> 'would close'. FINDINGS: (1) ACCURACY FIGURES CONTRADICT THE BLOCK'S OWN PRODUCTION WITNESS. 'Production wiring' says 'yielding 0.19% mean error and 0.30% maximum error across the published Z = 1..10 table' and names computations/rho-k-graded-atomic-mass.witness.json; that witness records mean_abs_err_pct = 0.310122 and max_abs_err_pct = 0.413107 (its own assertions single_gen_mean_abs_err_pct and single_gen_max_abs_err_pct carry the same values, passing only because the tolerances are 0.5 and 1.0). The quoted MAX (0.30%) is below the witness's MEAN (0.31%). The separate headline figure '0.18% mean / 0.35% max across Z = 1..20' cites a different witness (atomic-braid-mass-paper-formula.witness.json) and is not adjudicated here. (2) TABLE 1 IS DESTROYED -- rho-k-graded-expansion-table1-data.md is nothing but the boilerplate sentence, yet this block says 'See Table 1', then 'Both pair extensions degrade accuracy' (the reader cannot learn what the two extensions are) and '(see Table 1)' again in Production wiring. (3) VERIFIED CORRECT, do not re-flag: alpha = m_e * 8G = 0.51099895069 * 7.327724753 = 3.744460 MeV, matching the quoted 3.7445; the convention-D declaration z = q^3/(q^2+1) is CORRECT and explicitly labelled, which is the hygiene per-block-hopf-jones-absorption-pattern.md lacks; the Markov multiplicativity statement and the LO rearrangement are algebraically sound; all three named producer/witness files exist. (4) Minor: 'The **script** rho-k-markov-multiplicativity.witness.json' calls a witness a script; 'The leading-order piece **acts as** a theorem' and 'the single-generator piece **forms** the proved binding correction' are the forms/acts-for-is verb substitution recurring across this chapter."
+      },
+      {
+        "field_hash": {
+          "md": "fc6eaff850b2",
+          "ts": "3bf3a987f6d6",
+          "lean": "47433e838386",
+          "lean_statement": "2f3de13203c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch15",
+          "version": "v1"
+        },
+        "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
+        "evidence": "Cold re-review: rewritten with explicit scope and fitted single-generator caveat; 'full coverage', 'close the residual', 'closes the six-term theorem\\'s Kashaev limit', and contradicted 0.19%/0.30% claims removed."
       }
     ],
     "trap-nonspeakable": [

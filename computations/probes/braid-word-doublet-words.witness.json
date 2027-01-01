@@ -276,12 +276,12 @@
   "linked": 110,
   "minLinkedLength": 5
  },
- "allPassed": false,
+ "preregistered_all_claims_held": false,
  "q0Anchor": "independent",
  "q0AnchorReason": "exact integer/Fraction braid-word combinatorics; no q, no q_0 is read",
  "engine": "python",
- "computedAt": "2026-12-26T15:38:00.446071+00:00",
+ "computedAt": "2026-12-30T11:52:01.098366+00:00",
  "scriptFile": "braid_word_doublet_words_probe.py",
- "scriptHash": "1b6e603f21f5",
- "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
+ "scriptHash": "fa0db688e71b",
+ "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc"
 }

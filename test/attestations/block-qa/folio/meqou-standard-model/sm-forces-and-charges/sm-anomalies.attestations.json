@@ -23,6 +23,54 @@
         },
         "reviewed_tree": "13295b338de46e4508fbed338ef9acaf793c0f63",
         "evidence": "Statement equals the Lean over any commutative ring. The reviewer's one finding, a wrong closing sentence in the proof, was removed."
+      },
+      {
+        "field_hash": {
+          "md": "afec1166cb7c",
+          "ts": "7ffa9533d4cb",
+          "lean": "3ab5acc59f27",
+          "lean_statement": "c01893be20f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave4-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "1cc77fec8a54bffbb1124931c120c74f211430d1",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 4 anomaly sums of sm-anomalies.md match the 4 conjuncts of QOU.StandardModel.StrandGrid.anomalies (StandardModelCharges.lean:38-48) over arbitrary CommRing R for charge(i,j) = i*a + j*b and D = 3a + 2b across the 16 even-(i+j) Matter states: gravitational 8D, cubic 4D(9a^2 + 6ab + 5b^2), strong multiplet 2D, and weak doublet 2D; -proof.md matches the 6-position expansion (0 sorry)."
+      },
+      {
+        "field_hash": {
+          "md": "fb004cc37fce",
+          "ts": "7ffa9533d4cb",
+          "lean": "3ab5acc59f27",
+          "lean_statement": "c01893be20f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-sm-2hop-audit-20261231",
+          "version": "v1"
+        },
+        "reviewed_tree": "d03e56289627eb893547d5cb3f43ceb8cd8f3351",
+        "evidence": "Cold verification after Draft 3 def:standard-model notation and cross-link polish: every hypothesis and conclusion of sm-anomalies.md remains 100% logically identical to QOU.StandardModel.StrandGrid.anomalies (0 sorry, 0 hypothesis drift)."
+      },
+      {
+        "field_hash": {
+          "md": "9f3053295729",
+          "ts": "7ffa9533d4cb",
+          "lean": "3ab5acc59f27",
+          "lean_statement": "c01893be20f9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

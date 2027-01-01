@@ -15,7 +15,9 @@
   "title": "The charge part of a vertex: what is proved",
   "uses": [
     "papers/meqou-foundations/blocks/def-average-over-strands",
-    "papers/meqou-foundations/blocks/prop-vertex-operator-tower-graph"
+    "papers/meqou-foundations/blocks/prop-vertex-operator-tower-graph",
+    "papers/meqou-standard-model/blocks/def-mass-tower-colour-fidelity",
+    "papers/meqou-standard-model/blocks/def-photon"
   ],
   "tags": [
     "appendix",

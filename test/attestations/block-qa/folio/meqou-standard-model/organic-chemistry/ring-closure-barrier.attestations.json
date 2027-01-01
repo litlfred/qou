@@ -197,6 +197,23 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Lean ref `alexanderWeightDifference` is a `def` (never asserted). Siblings prove `(N-1) - N/2` facts in ℕ only, which match the statement only after identifying Δ_{T(2,N)}(q) with N/2 (its q=1 value); for q>1, [N/2]_q > N/2. `ΔE_open = (N-1) - Δ + E_activation` uses an undefined `E_activation`. `ring_opening_exceeds_closure` proves `N/2 < N-1`, which is not \"opening exceeds closure\""
+      },
+      {
+        "field_hash": {
+          "md": "8af5c1c36f6d",
+          "ts": "13c4f7567882",
+          "lean": "b4ebdffcb56b",
+          "lean_statement": "d1be46e3af24"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4d",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4D): .ts manifest is kind conjecture (conj:ring-closure-barrier, tracking ['qou-lg07']); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-rater-strategy-clarity": [

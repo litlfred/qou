@@ -542,6 +542,21 @@
         "severity": "minor",
         "evidence": "Three consecutive parallel sentences sharing one subject and adding nothing between them: 'Five table-data blocks tabulate the iteration converging to a fixed point. They exhibit the per-iteration corrections. They isolate the substrate-level $\\alpha_{\\mathrm{EM}}$ value within the substrate-flow precision band.' The reflex-triple shape in sentence form - three predicates where one would do - in a five-sentence block.",
         "notes": "Not fixed inline: the sentences are also factually wrong (see trap-meta-commentary), so the fix is a rewrite, not a merge. Proposed once the count is corrected: 'Thirteen table-data blocks record the intermediate symbolic computations, the automorphism check, and the closed-form characters.'"
+      },
+      {
+        "field_hash": {
+          "md": "f974628a2d2a",
+          "ts": "6d3a75ca34cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): the repetitive three-sentence 'Five table-data blocks... They exhibit... They isolate...' triple was replaced by accurate section prose."
       }
     ],
     "trap-closing-aphorism": [
@@ -578,6 +593,21 @@
         "severity": "minor",
         "evidence": "The block says nothing about the mathematics; it narrates the document. 'This continues the preceding sub-section.' / 'This Hartree-categorical derivation forms the structural backbone of this section.' / 'This section outputs ...' / 'The subsequent sub-section specializes to ...'. And the narration is inaccurate on both counts: it says 'Five table-data blocks', while predicted-spectra.ts lists THIRTEEN in this section (e-hartree-categorical-derivation-table1..13-data), and those tables do not 'tabulate the iteration converging to a fixed point' - they hold q-dimensions, S_4 characters, an automorphism action table, and a six-candidate closed-form menu. No iteration appears anywhere in the section.",
         "notes": "Structural - the block would need rewriting to describe what is actually there, so not fixed inline. Proposed: replace the two middle sentences with a substantive lead, e.g. 'The Hartree scale $E_h = m_e c_q^2 \\alpha_{EM}^2$ enters the molecular-binding framework as a conversion factor. This section asks whether the $\\alpha_{EM}^2$ comes from Hecke structure, and records the four mechanisms tried and the thirteen intermediate tables they produced.' The correct table count is 13."
+      },
+      {
+        "field_hash": {
+          "md": "f974628a2d2a",
+          "ts": "6d3a75ca34cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch7",
+          "version": "v1"
+        },
+        "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 7): rewritten to state the mathematical questions (E_h and a_0 from Hecke data), their conjectural status, and the accurate count of thirteen diagnostic tables."
       }
     ],
     "trap-thesis-restatement": [

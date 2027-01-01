@@ -1,11 +1,11 @@
 **Conditional on Borromean quark conjecture.**
-*The $Q$-value of free :refterm[neutron]{#categorical-neutron} $\beta^-$-decay $n \to p + e^- + \bar\nu_e$ is derived symbolically from the categorical three-calibration inputs $m_e$ ($H^0$) and $q_0$ ($H^1$). The value $\mathfrak{Q}_\beta(n)$ ($H^2$) is the $\beta$-decay datum being predicted, not used as input.*
+*The $Q$-value $\mathfrak{Q}_\beta(n)$ of free :refterm[neutron]{#categorical-neutron} $\beta^-$-decay $n \to p + e^- + \bar\nu_e$ is expressed as a closed rational function of $q_0$ multiplied by $m_e$, evaluated at the two inputs $(m_e, q_0)$.*
 
 **Single-wrap normal-form computation**
 
 A single wrap of typed crossings in $H_3(q)$ represents the proton and neutron. Let $h = q - q^{-1}$. A $uu$ crossing is $\sigma$, a $dd$ crossing is $\sigma^{-1} = \sigma - h$, and a mixed $ud$ crossing is the average $\tfrac12(\sigma + \sigma^{-1}) = \sigma - \tfrac h2$.
 
-This typed-crossing assignment is the only input in the construction that tells $u$ from $d$. It is a definition, not a derived result. No weight-preserving operator that commutes with the isospin lowering operator $F_3$ separates $uud$ from $udd$ beyond the pivot factor.
+This typed-crossing assignment is the only input in the construction that tells $u$ from $d$. It enters as a definition. No weight-preserving operator that commutes with the isospin lowering operator $F_3$ separates $uud$ from $udd$ beyond the pivot factor.
 
 **Proton** $[u, u, d]$: the typed crossing operators give:
 $$
@@ -27,7 +27,7 @@ $$
   \tfrac{h^2}{2}\gamma - \tfrac{h}{2}\sigma_0 - \tfrac{h}{2}\sigma_1.
 $$
 
-The $L_+$ and $L_-$ contributions cancel exactly because both nucleons share the same Hopf content at single wrap. In characters, $\chi_{(2,1)}(\Delta) = 0$: the two nucleons have the same two-dimensional character, and the difference lives in the one-dimensional characters, $\chi_{(3)}(\Delta) = -\tfrac hq\,\chi_{(3)}(p)$ and $\chi_{(1,1,1)}(\Delta) = hq\,\chi_{(1,1,1)}(p)$, with $\chi_{(3)}(p) = \tfrac{q^2+1}{2}$ ([trace difference](#prop:deuteron-binding-dressing-proton-net)).
+The common leading $L_+$ term cancels in $n - p$ because both single-wrap normal forms carry the same $L_+$ component. In characters, $\chi_{(2,1)}(\Delta) = 0$: the two nucleons have the same two-dimensional character, and the difference lives in the one-dimensional characters, $\chi_{(3)}(\Delta) = -\tfrac hq\,\chi_{(3)}(p)$ and $\chi_{(1,1,1)}(\Delta) = hq\,\chi_{(1,1,1)}(p)$, with $\chi_{(3)}(p) = \tfrac{q^2+1}{2}$ ([trace difference](#prop:deuteron-binding-dressing-proton-net)).
 
 **$Q$-value from two inputs**
 

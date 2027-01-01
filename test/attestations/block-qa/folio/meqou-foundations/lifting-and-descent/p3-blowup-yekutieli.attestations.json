@@ -105,6 +105,23 @@
         "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
         "severity": "major",
         "evidence": "[first real review 2026-11-21; no hashed entry existed] lean.ref points at the class QOU.FluidDynamics.BlowupYekutieli, not at the theorem blowup_yekutieli. The class takes 'smooth iff every obstruction vanishes' as an input field, and the theorem derives 'not smooth iff some obstruction is nonzero' from it by not_forall. That is pure logic. Also the obstruction is typed N -> N, not as classes in H^2(S,B). The md's mathematical content is not encoded: that kappa_n(v) is nonzero for n > s when v is in H^s, the obstruction level n* = floor(s*) + 1, and that the n-th jet needs n derivatives. The md does not derive these either: 'the n-th jet is undefined for n > s' is asserted, while an H^s field has weak derivatives up to order s, so the exact level formula needs an argument. Fix: point lean.ref at the theorem, and either encode the Sobolev-level claim or move it to a remark."
+      },
+      {
+        "field_hash": {
+          "md": "2993103a37ed",
+          "ts": "a18d2b81e2e9",
+          "lean": "0e3e8359f8d6",
+          "lean_statement": "295fa0de8e63"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch4c",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ce092a1668991e20209ab3149fca4fd76163a78",
+        "severity": "minor",
+        "evidence": "Cold re-review (qou-vstf Batch 4C): .ts manifest is kind definition (def:blowup-yekutieli, reclassified 2026-12-07 from prop:blowup-yekutieli); proof-narrative-lean-equiv has applies_to ['theorem', 'lemma', 'proposition', 'corollary']."
       }
     ],
     "proof-statement-integrity": [

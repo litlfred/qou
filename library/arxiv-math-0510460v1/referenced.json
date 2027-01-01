@@ -1,0 +1,95 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Brunnian links, claspers and Goussarov-Vassiliev finite type invariants",
+    "version": "v1",
+    "document_number": "arXiv:math/0510460v1",
+    "date": "2005-10-21",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0510460v1.pdf",
+    "sha256": "ddb5298d32e917aa33653750d76802dd28e225aa839eb3815e98c10052fc62d2",
+    "bytes": 246802,
+    "mtime": "2026-12-31T22:00:07Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "1. Introduction",
+      "page": 1
+    },
+    {
+      "level": 1,
+      "title": "2. Preliminaries",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "2.1. Preliminaries",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "2.2. Claspers and tree claspers",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "3. Brunnian links and Can-moves",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "3.1. Definition of Can-moves",
+      "page": 3
+    },
+    {
+      "level": 2,
+      "title": "3.2. Generalization to tangles",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "4. Brunnian links and the Goussarov-Vassiliev filtration",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "4.1. Definition of the Goussarov-Vassiliev filtration",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "4.2. Proof of Theorem ??",
+      "page": 6
+    },
+    {
+      "level": 2,
+      "title": "4.3. Remarks",
+      "page": 10
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "page": 10
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0510460"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}

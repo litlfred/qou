@@ -189,6 +189,21 @@
         "severity": "minor",
         "evidence": "Closing sentence read 'The general Cl_3 orbit-sum formula finalises the trilog substrate-flow data, priming it for the subsequent spectral computations.' - 'trilog substrate-flow data' is a three-noun chain and 'priming it for' is corporate register; also 'The sequence leverages ...' one sentence earlier.",
         "notes": "fix applied: 'leverages' -> 'uses'; 'finalises the trilog substrate-flow data, priming it for the subsequent spectral computations' -> 'completes the trilogarithm substrate-flow data used by the spectral computations that follow'. $$ delimiters still balance (0)."
+      },
+      {
+        "field_hash": {
+          "md": "ed4ac356cb0a",
+          "ts": "beca8d41e7f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch14",
+          "version": "v1"
+        },
+        "reviewed_tree": "4da073388094c207b96c7c782d1b5fcc79c1903f",
+        "evidence": "Cold re-review of intro-cyclotomic-depth-3-trilog.md: rewritten into two clear paragraphs on Kummer reflection, Cl_3 distribution relations, and Gauss-sum L(3, chi_5); 'leverages' and 'finalises the trilog substrate-flow data, priming it for...' eliminated.",
+        "notes": "qou-vstf Batch 14 cold re-review."
       }
     ]
   }

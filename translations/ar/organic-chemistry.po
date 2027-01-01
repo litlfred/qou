@@ -1,35 +1,36 @@
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
+"POT-Creation-Date: 2026-12-31T12:39:29.863Z\n"
 "Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
-msgctxt "title"
-msgid "Organic Chemistry from Hopf Chains"
-msgstr "الكيمياء العضوية من سلاسل هوبف"
-
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:17
 msgctxt "title"
 msgid "Covalent bonding as shared sub-Hopf links"
 msgstr "الترابط التساهمي بوصفه وصلات هوبف فرعية مشتركة"
 
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
-msgctxt "title"
-msgid "Molecular Hopf chains and rings"
-msgstr "سلاسل هوبف الجزيئية وحلقاتها"
-
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:53
 msgctxt "title"
 msgid "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier"
 msgstr "السلسلة الخطية $\\mathrm{C}_6$، والبنزين، وحاجز التحلّق"
 
-#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:31
+msgctxt "title"
+msgid "Molecular Hopf chains and rings"
+msgstr "سلاسل هوبف الجزيئية وحلقاتها"
+
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:68
 msgctxt "title"
 msgid "Organic chain taxonomy and the four-strand confinement toolbox"
 msgstr "تصنيف السلاسل العضوية وعدّة الحصر رباعية الخيوط"
+
+#: folio/meqou-standard-model/organic-chemistry/organic-chemistry.ts:4
+msgctxt "title"
+msgid "Organic Chemistry from Hopf Chains"
+msgstr "الكيمياء العضوية من سلاسل هوبف"
 
 #~ msgctxt "title"
 #~ msgid "Carbon chains, benzene, and organic chain taxonomy"

@@ -1,4 +1,4 @@
-# Audit Probe: Shell Closure vs Empirical Noble Gases
+# Empirical Comparison: Shell Closure vs Empirical Noble Gases
 
 **Target:** `prop:shell-closure-stability`
 

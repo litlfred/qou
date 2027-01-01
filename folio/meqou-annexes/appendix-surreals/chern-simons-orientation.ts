@@ -3,7 +3,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:chern-simons-orientation",
   title: "The Chern–Simons invariant changes sign with the orientation",
-  lean: { ref: "qou:QOU.HyperbolicVolume.Neumann.IsChernSimons.exists_add_eq", validation: "not_checked" },
+  lean: { ref: "qou:QOU.HyperbolicVolume.Neumann.chern_simons_orientation", validation: "leanok" },
   proofs: ["prf:chern-simons-orientation"],
   uses: ["thm:complex-volume-rogers", "def:special-singular-frame-field", "thm:chern-simons-exists"],
   cites: ["mostow1968", "prasad1973"],
