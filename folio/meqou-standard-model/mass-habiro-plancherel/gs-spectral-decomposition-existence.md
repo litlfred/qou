@@ -1,4 +1,4 @@
-*For every closed braid $K$ with normal form $T_w \in H_n(R, q_0)$, the categorical mass decomposes as*
+*For every closed braid $K$ with Hecke algebra image $T_w \in H_n(R, q_0)$, the categorical mass decomposes as*
 
 $$
   \mathfrak{m}(K, q_0) \;=\; \bigl|\,\mathrm{tr}_M^{(0)}(T_w, q_0)\,\bigr| \;+\; \sum_{\ell = 0}^{\ell(K, q_0) - 1} \mathrm{Res}_{q \to \zeta_\ell}\bigl[\Phi_q \cdot \mathrm{tr}_{M, \ell}(T_w)\bigr],
@@ -6,7 +6,7 @@ $$
 
 *where $\mathrm{tr}_M^{(0)}$ is the descended (level-$0$) Markov trace.*
 
-Here $\mathrm{tr}_{M, \ell}$ is the [graded Markov trace on the energy blocks](#prop:graded-trace-block-sum) and $\ell(K, q_0)$ the :refterm[confinement level]{#confinement-level} read from the block terms of the trace. The terms at levels above $\ell(K, q_0)$ are zero ([the residue sum stops at the confinement level](#prop:graded-trace-residue-vanishing)), so the finite range of the sum is not an extra assumption.
+Here $\mathrm{tr}_{M, \ell}$ is the [graded Markov trace on the energy blocks](#meqou-foundations:prop:block-energy-graded-markov-trace) and $\ell(K, q_0)$ the :refterm[confinement level]{#confinement-level} read from the block terms of the trace. The terms at levels above $\ell(K, q_0)$ are zero ([the residue sum stops at the confinement level](#meqou-foundations:prop:graded-trace-additive-cutoff)), so the finite range of the sum is not an extra assumption.
 
 Each term $\mathrm{Res}_{q \to \zeta_\ell}[\,\cdot\,]$ is the Habiro evaluation of [the residue-existence conjecture](#conj:gs-residue-at-root-existence), so the statement is conditional on its membership hypothesis at every level in the sum. The terms lie in $\mathbb{Z}[\zeta_\ell]$, and the right side is a real number only if each summand is bar-invariant or the non-real parts cancel; neither is shown. The level $\ell = 0$ of the sum has no primitive root of unity attached and needs a convention, which is open.
 

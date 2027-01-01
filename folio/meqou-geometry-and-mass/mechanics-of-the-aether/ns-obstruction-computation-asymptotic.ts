@@ -5,8 +5,8 @@ export default remark({
   title: "Formal asymptotic content of the jet divergence",
   interprets: "rem:ns-obstruction-computation",
   uses: [
-    "meqou-annexes:def:surreal-blowup-calculus",
-    "meqou-annexes:def:standard-part-functor",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
+    "meqou-foundations:def:surreal-standard-part-functor",
     "meqou-annexes:rem:conway-normal-form",
     "meqou-annexes:rem:body-asymptotics-catalog",
   ],

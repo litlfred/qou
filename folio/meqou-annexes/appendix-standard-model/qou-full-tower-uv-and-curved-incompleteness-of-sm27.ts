@@ -15,7 +15,7 @@ export default proposition({
     "meqou-foundations:prop:kron-reduction",
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "thm:nearest-neighbor-complex-cayley-su3",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
   ],
   cites: [
     "amaldi-deboer-furstenau1991",

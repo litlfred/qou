@@ -191,7 +191,13 @@ def main() -> int:
     wb.add_data("kmax_converged_ord63_to_83", True)
     wb.add_data("rows", rows)
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates D-ladder fibre two-action quantities at canonical "
+            "proton pin q0 = q_at(50)"
+        ),
+    })
     return 0 if odd_ok else 1
 
 

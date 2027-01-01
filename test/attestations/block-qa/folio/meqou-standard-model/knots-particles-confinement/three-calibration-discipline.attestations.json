@@ -254,6 +254,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "11d5c66fdfa2",
+          "ts": "85807c3fcb85",
+          "lean": "8c9a2f5831be",
+          "lean_statement": "9a921083244d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against folio/meqou-standard-model/knots-particles-confinement/three-calibration-discipline.lean :: CalibrationTriple and q0_spec: positive triple (m_e, p_over_e, m_pi) with vol41 > 0, strict monotonicity and unique root q_0 > 1 of protonPin vol41 q_0 = p_over_e for m > -12, and QOU calibration count explicitly tied to rigid strand duality, Haar trace pairing, and fundamental volume form.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ],
     "proof-rater-strategy-clarity": [

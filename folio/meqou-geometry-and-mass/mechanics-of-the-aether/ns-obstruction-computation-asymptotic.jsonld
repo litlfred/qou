@@ -14,8 +14,8 @@
   "kind": "remark",
   "title": "Formal asymptotic content of the jet divergence",
   "uses": [
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
-    "papers/meqou-annexes/blocks/def-standard-part-functor",
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus",
+    "papers/meqou-foundations/blocks/def-surreal-standard-part-functor",
     "papers/meqou-annexes/blocks/rem-conway-normal-form",
     "papers/meqou-annexes/blocks/rem-body-asymptotics-catalog"
   ],
