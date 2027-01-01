@@ -1558,6 +1558,7 @@ import MathlibExt.KanComplex.RationalWhitehead
 import MathlibExt.KanComplex.SimplicialGroup
 import MathlibExt.KashaevJones.ChangeOfRing
 import MathlibExt.KashaevJones.ColouredJones
+import MathlibExt.KashaevJones.ColouredJonesDestabilise
 import MathlibExt.KashaevJones.Enhanced
 import MathlibExt.KashaevJones.Fibre
 import MathlibExt.KashaevJones.JonesBraid
@@ -1651,6 +1652,7 @@ import MathlibExt.LieValuedForms
 import MathlibExt.LightConeForm
 import MathlibExt.LineRestriction
 import MathlibExt.LinearAlgebra.SignEquations
+import MathlibExt.LinearAlgebra.TraceSplitExact
 import MathlibExt.LinearAlgebra.TwistedInvariants
 import MathlibExt.LinearSimplices
 import MathlibExt.LinkDiagram.AlternatingRows
@@ -5274,6 +5276,7 @@ import QOU.MassTheory.SkeinSign
 import QOU.MassTheory.SpinOrbitSplitWithReebSource
 import QOU.MassTheory.StrandEndMergeCeiling
 import QOU.MassTheory.StrandLayoutForcesChain
+import QOU.MassTheory.SymmetricColourSaddle
 import QOU.MassTheory.TailDoubleRoot
 import QOU.MassTheory.TauFunctorTargetSpec
 import QOU.MassTheory.TauQuantumIntegerForm
