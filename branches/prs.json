@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:25:57Z",
- "generatedBy": "preview-index.yml run 53215892761",
+ "generatedAt": "2027-01-01T23:29:06Z",
+ "generatedBy": "preview-index.yml run 53216142620",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,37 +75,99 @@
  },
  "prs": [
   {
-   "number": 22555,
-   "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "777fac0dbe73a206007237d80eb09ba0dcd88e8f",
-   "branch": "claude/dtg4-cottingham-def-2027-01-01",
-   "updatedAt": "2027-01-01T23:24:44Z",
-   "createdAt": "2027-01-01T18:49:43Z",
+   "number": 22592,
+   "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
+   "stage": "ready",
+   "labels": [],
+   "head": "4338a6ae68036095bf329d13308b92aca2c231b0",
+   "branch": "claude/mass-organic-conjecture-sort-2027-01-01",
+   "updatedAt": "2027-01-01T23:28:32Z",
+   "createdAt": "2027-01-01T20:12:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22696,
+   "title": "From a link diagram to Nahm's equation: a section, two figures, 13 mismatches settled",
+   "stage": "ready",
+   "labels": [],
+   "head": "fc1ca7407af2e49c63555a5f0da8ec2837f976ea",
+   "branch": "claude/nahm-page-2027-01-01",
+   "updatedAt": "2027-01-01T23:28:19Z",
+   "createdAt": "2027-01-01T23:28:15Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
-   "number": 22695,
-   "title": "chore(lean): stale Lean rescue train 6 (#19406, #19480 gluing, #19567, #20084)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "99784193a2ded6a46fd79944502601238b095a0e",
-   "branch": "claude/stale-lean-rescue-train-6-2027-01-01",
-   "updatedAt": "2027-01-01T23:24:05Z",
-   "createdAt": "2027-01-01T23:24:03Z",
+   "number": 22468,
+   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c4db0fcf5c564fb9e5a0e6d82c3f06cde9653e1d",
+   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
+   "updatedAt": "2027-01-01T23:27:48Z",
+   "createdAt": "2027-01-01T13:44:26Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
+   }
+  },
+  {
+   "number": 22674,
+   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
+   "stage": "ready",
+   "labels": [],
+   "head": "abbac682b15d0ec907004ab5225de13509a9f2a6",
+   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
+   "updatedAt": "2027-01-01T23:26:46Z",
+   "createdAt": "2027-01-01T22:41:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
+   }
+  },
+  {
+   "number": 19480,
+   "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7fe833eab500896812c83d696c70848174c5eae6",
+   "branch": "claude/s-c-gammav-volume",
+   "updatedAt": "2027-01-01T23:26:03Z",
+   "createdAt": "2026-12-25T18:25:26Z",
+   "author": "litlfred",
+   "thread": {},
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
+   }
+  },
+  {
+   "number": 20084,
+   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9259c70105c5176c363786df9930088f2bb90687",
+   "branch": "claude/half-power-last-three-2026-12-26",
+   "updatedAt": "2027-01-01T23:26:02Z",
+   "createdAt": "2026-12-26T16:58:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   },
+   "checks": {
+    "preflight": "ok",
+    "qa": "",
+    "build": "",
+    "anyFail": false
    }
   },
   {
@@ -178,50 +240,6 @@
    }
   },
   {
-   "number": 22592,
-   "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c6e0bb8cf629aea88c2d51030e8adcbf57a5d37f",
-   "branch": "claude/mass-organic-conjecture-sort-2027-01-01",
-   "updatedAt": "2027-01-01T23:21:03Z",
-   "createdAt": "2027-01-01T20:12:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22692,
-   "title": "Quantum SL\u2099 and its strand are defined over the vacuum ring",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "60c1fb42a6844d46c9d3b826f2f82f36fe8bab84",
-   "branch": "claude/descent-v-w-2027-01-01",
-   "updatedAt": "2027-01-01T23:20:45Z",
-   "createdAt": "2027-01-01T23:17:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8bCRuShh6aEQjunEUE7ggR"
-   }
-  },
-  {
-   "number": 22674,
-   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
-   "stage": "ready",
-   "labels": [],
-   "head": "abbac682b15d0ec907004ab5225de13509a9f2a6",
-   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T23:20:35Z",
-   "createdAt": "2027-01-01T22:41:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
-   }
-  },
-  {
    "number": 22664,
    "title": "One wording for four points the paper told two ways (text for the owner)",
    "stage": "draft",
@@ -235,18 +253,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 22690,
-   "title": "KG backfill, mass theory group 9: no five-term relation over the Eisenstein integers",
-   "stage": "ready",
-   "labels": [],
-   "head": "ed24c2999fd130bf302a5fc5d619f85948459124",
-   "branch": "claude/mass-kg-backfill-9-2027-01-01",
-   "updatedAt": "2027-01-01T23:19:22Z",
-   "createdAt": "2027-01-01T23:15:24Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22408,
@@ -424,27 +430,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 19567,
-   "title": "Gauge-embedding premise: two models over \u2124, HiggsRealifiedDoubletEmbedding, named choice N71",
-   "stage": "draft",
-   "labels": [],
-   "head": "1db73b6528370bc8ded300ea1c2c9fa4c14acbc4",
-   "branch": "claude/gauge-embedding-premise-2026-12-25",
-   "updatedAt": "2027-01-01T22:43:27Z",
-   "createdAt": "2026-12-26T00:29:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
@@ -717,21 +702,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22468,
-   "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
-   "stage": "draft",
-   "labels": [],
-   "head": "5c63862e728e42cdc4de1b0f02657d0cf3ad0dde",
-   "branch": "claude/one-rule-accuracy-blocks-2027-01-01",
-   "updatedAt": "2027-01-01T13:52:20Z",
-   "createdAt": "2027-01-01T13:44:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
    }
   },
   {
@@ -1349,27 +1319,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20084,
-   "title": "Half-power: the last 3 new uses with a named root (owner card 2026-12-26)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9259c70105c5176c363786df9930088f2bb90687",
-   "branch": "claude/half-power-last-three-2026-12-26",
-   "updatedAt": "2026-12-29T10:09:26Z",
-   "createdAt": "2026-12-26T16:58:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -2102,42 +2051,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
    },
    "preview": "claude-project-thread-rordpb"
-  },
-  {
-   "number": 19406,
-   "title": "Vassiliev/Habiro A=3: r* as a variable under an interval hypothesis (no measured value in the statements)",
-   "stage": "ready",
-   "labels": [],
-   "head": "85fdb3e78d70a66c3639d6e65242431809560ba3",
-   "branch": "claude/rstar-producer-c3-lean-2026-12-25",
-   "updatedAt": "2026-12-27T04:19:57Z",
-   "createdAt": "2026-12-25T17:27:19Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19480,
-   "title": "Volume of \u210d\u00b3/\u0393_V is 2\u00b7Vol(4\u2081) with no hypothesis (Poincar\u00e9's theorem for the \u0393_V domain)",
-   "stage": "ready",
-   "labels": [],
-   "head": "7fe833eab500896812c83d696c70848174c5eae6",
-   "branch": "claude/s-c-gammav-volume",
-   "updatedAt": "2026-12-27T03:05:28Z",
-   "createdAt": "2026-12-25T18:25:26Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 20351,
