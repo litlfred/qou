@@ -98,7 +98,7 @@ It follows the introduction, its list of key results, the named choices, and the
 
 ## Five themes that stay with their main results
 
-The owner decided on 2027-01-01, on a card relayed by the swarm manager: *"C All five"*: *"All five themes stay with their main results."* The blocks below are my choice of main results; the owner has not seen them by name. They count as further starting points. The rest of these chapters is judged by reuse, like everything else.
+The owner decided on 2027-01-01, on a card: *"C All five"*: *"All five themes stay with their main results."* The blocks below are my choice of main results; the owner has not seen them by name. They count as further starting points. The rest of these chapters is judged by reuse, like everything else.
 
 | | Theme | Main results |
 |---|---|---|
@@ -108,7 +108,7 @@ The owner decided on 2027-01-01, on a card relayed by the swarm manager: *"C All
 | D | Information: a speed of light from the spread of braids, and rest energy from it. | [`def:information-speed-of-light`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/information-speed-of-light.md), [`prop:mass-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/mass-energy-equivalence.md), [`cor:braid-rest-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/braid-rest-energy.md), [`def:computational-horizon`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/computational-horizon.md) |
 | E | Measurement: the observer is part of the bundle. | [`def:observation`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/observation.md), [`def:bundle-initial-conditions`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.md), [`thm:cell-expansion-exhaustive`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/cell-expansion-exhaustive.md), [`prop:sorting-color-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/sorting-color-energy.md), [`thm:adiabatic-boundary-observational-uncertainty`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/adiabatic-boundary-observational-uncertainty.md) |
 
-Together they add 39 results to the 272 that the claims need.
+Together they add 45 results to the 290 that the claims need.
 
 Electrical networks are not a question: claim 32 needs [`def:electrical-network`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/electrical-network.md) and [`prop:kron-reduction`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/kron-reduction.md), so these stay. The rest of that chapter is judged by reuse.
 
@@ -124,24 +124,26 @@ Counted on main, commit `0542cb4ec9`, over 1906 propositions, theorems, lemmas a
 
 | Group | Results |
 |---|---|
-| Needed by the 35 claims, by declared dependencies (`uses[]`, including those of the proofs) | 272 |
-| Needed in addition by the main results of the five themes | 39 |
-| Outside that, but used by definitions or results in at least three chapters | 36 |
-| The rest, to be read | 1559 |
-| of these, used by no definition, result or conjecture | 713 |
+| Needed by the 35 claims, by declared dependencies (`uses[]`, including those of the proofs) | 290 |
+| Needed in addition by the main results of the five themes | 45 |
+| Outside that, but used by definitions or results in at least three chapters | 41 |
+| The rest, to be read | 1530 |
+| of these, used by no definition, result or conjecture | 699 |
 
-`uses[]` is incomplete. If every link in the text also counted as a dependency, the claims and themes would need 663 results instead of 311. Dependencies in Lean, traced from declaration to declaration, raised the first count, 271 for the claims alone, only to 275; 47 of 3420 Lean references could not be resolved. **Being in "the rest" is a reason to read a page, and not a verdict.**
+These numbers replace those of the first version of this page (271 for the claims, 311 with the themes). That version missed the dependencies of 1018 proofs, which are named by their result and not by themselves.
 
-Outside the needs of the claims, 277 results already have their Lean in `MathlibContrib`. They are listed in [`lean-already-general.md`](lean-already-general.md).
+`uses[]` is incomplete. If every link in the text also counted as a dependency, the claims and themes would need 685 results instead of 335. Dependencies in Lean, traced from declaration to declaration, raise the count for the claims alone from 290 only to 294; 47 of 3447 Lean references could not be resolved. **Being in "the rest" is a reason to read a page, and not a verdict.**
 
-The four chapters to be read first:
+Outside the needs of the claims, 261 results already have their Lean in `MathlibContrib`. They are listed in [`lean-already-general.md`](lean-already-general.md).
+
+The four chapters to be read first. The first proposal is [`chapter-knots-particles-confinement.md`](chapter-knots-particles-confinement.md).
 
 | Chapter | Results | Needed | Reused | To be read |
 |---|---|---|---|---|
 | nuclear-interactions | 178 | 6 | 1 | 171 |
 | mass-habiro-plancherel | 81 | 8 | 2 | 71 |
 | mass-archimedean-realisation | 129 | 4 | 1 | 124 |
-| knots-particles-confinement | 76 | 14 | 0 | 62 |
+| knots-particles-confinement | 76 | 17 | 0 | 59 |
 
 ## Literature checked
 

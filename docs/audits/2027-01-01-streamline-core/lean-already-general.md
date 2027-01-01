@@ -1,6 +1,6 @@
 # Pages whose Lean is already general mathematics
 
-277 results outside the needs of the 35 core claims have Lean in the package `MathlibContrib` already: 272 of them entirely, the others in part. They are the first candidates for a short statement with a citation. This list is made by script. No page on it has been read for this purpose, and it is not a proposal yet.
+261 results outside the needs of the 35 core claims have Lean in the package `MathlibContrib` already: 254 of them entirely, the others in part. They are the first candidates for a short statement with a citation. This list is made by script. No page on it has been read for this purpose, and it is not a proposal yet.
 
 "Users" counts the definitions, results and conjectures that use or link the page.
 
@@ -86,7 +86,7 @@ Literature checked: not applicable, an editorial list.
 | [`prop:fake-degree-euler-parity`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity.md) | The coinvariant Euler characteristic of $V_\lambda$ is concentrated only for $(2,2)$ | 242 | 1 | yes |
 | [`prop:q-difference-coefficient-recursions`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-observable-universes/q-difference-coefficient-recursions.md) | Which recursion a $q$-difference equation gives for the coefficients of its solution | 249 | 1 | yes |
 
-## mass-endomorphism (25)
+## mass-endomorphism (22)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
@@ -95,13 +95,10 @@ Literature checked: not applicable, an editorial list.
 | [`lem:topological-mass-cat-transient`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-cat-transient.md) | Transient terms localise to blow-up centres (categorical) | 87 | 2 | yes |
 | [`lem:topological-mass-holonomy`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-holonomy.md) | Descended term is the unknot-core holonomy | 211 | 1 | yes |
 | [`lem:topological-mass-transient-localisation`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-transient-localisation.md) | Transient terms are bounded by exceptional-divisor contributions | 102 | 1 | yes |
-| [`lem:topological-mass-cat-descended`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-cat-descended.md) | Trace of the descended term | 134 | 1 | yes |
-| [`prop:markov-trace-frobenius-selection`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-frobenius-selection.md) | Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy | 1450 | 4 | yes |
+| [`lem:topological-mass-cat-descended`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/topological-mass-cat-descended.md) | Trace of the descended term | 134 | 2 | yes |
+| [`prop:markov-trace-frobenius-selection`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-frobenius-selection.md) | Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy | 1450 | 5 | yes |
 | [`lem:markov-block-measure`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/markov-block-measure.md) | The block measure carried by the character expansion of a normalised trace | 328 | 0 | yes |
-| [`prop:convention-d-kills-antisymmetriser`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/convention-d-kills-antisymmetriser.md) | $z = q^{3}/(q^{2}+1)$ is the unique non-trivial Markov trace on $H_3(q)$ whose radical contains the three-strand antisymmetriser | 581 | 3 | yes |
 | [`prop:markov-branching-three-term`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/markov-branching-three-term.md) | Branching coherence of the Markov trace reduces to $[m+2]_q + [m]_q = [2]_q\,[m+1]_q$ | 458 | 2 | yes |
-| [`prop:gram-degeneracy-blocks-connes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/gram-degeneracy-blocks-connes.md) | A Lipschitz seminorm with nonzero kernel has no finite Connes sup | 751 | 3 | yes |
-| [`cor:finite-connes-forces-trivial-kernel`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/finite-connes-forces-trivial-kernel.md) | Finite Connes distance forces a trivial kernel --- hence the quotient by the radical | 186 | 0 | yes |
 | [`prop:gram-distance-euclidean`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/gram-distance-euclidean.md) | The distance read off a Gram matrix is the Euclidean distance of the realising vectors | 233 | 0 | yes |
 | [`prop:t-beta-markov-frobenius-collapse`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/t-beta-markov-frobenius-collapse.md) | Minimum-Frobenius-norm collapse $T_\beta = S \cdot 1$ on $H_n(R, q)$ | 188 | 4 | yes |
 | [`prop:tangent-tower-evaluation`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/tangent-tower-evaluation.md) | Natural evaluations of the constant lift are concentrated at level zero | 147 | 0 | yes |
@@ -116,34 +113,12 @@ Literature checked: not applicable, an editorial list.
 | [`prop:jonquiere-cyclotomic-bernoulli-rationality`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/jonquiere-cyclotomic-bernoulli-rationality.md) | Jonquière cyclotomic polylogarithm identity and Bernoulli rationality at roots of unity | 92 | 3 | yes |
 | [`prop:graded-quantum-torus-adjacent-level-lifts`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mass-endomorphism/graded-quantum-torus-adjacent-level-lifts.md) | Graded quantum-torus commutation of adjacent jet-level lifts | 254 | 2 | yes |
 
-## quantum-networks-and-entanglement (17)
-
-| Result | Title | Words | Users | Lean all general |
-|---|---|---|---|---|
-| [`prop:vacuum-network-principles`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/vacuum-network-principles.md) | Tellegen, Thomson, Rayleigh and the maximum principle over a commutative ring | 400 | 0 | yes |
-| [`prop:cellular-dirac-bridge`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/cellular-dirac-bridge.md) | The odd Dirac operator of a cell complex | 359 | 2 | yes |
-| [`prop:incoherent-transmission-composition`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/incoherent-transmission-composition.md) | Incoherent composition of transmissions | 255 | 0 | yes |
-| [`prop:ordered-ring-farkas`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/ordered-ring-farkas.md) | Farkas' lemma and Motzkin's transposition over an ordered commutative ring | 279 | 1 | yes |
-| [`prop:lp-weak-duality-ordered-ring`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/lp-weak-duality-ordered-ring.md) | Weak duality for a standard-form linear program over an ordered commutative ring | 153 | 2 | yes |
-| [`thm:lp-duality-ordered-ring`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/lp-duality-ordered-ring.md) | Linear programming duality with strict complementarity over an ordered commutative ring | 463 | 1 | yes |
-| [`prop:sdp-weak-duality`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/sdp-weak-duality.md) | Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring | 292 | 0 | yes |
-| [`prop:lagrangian-dual-function`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/lagrangian-dual-function.md) | The Lagrangian dual function of a finite candidate set over an ordered ring: concavity, supergradients and a Polyak-type step | 388 | 2 | yes |
-| [`prop:lagrangian-dual-ray-cells`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/lagrangian-dual-ray-cells.md) | Cells and monotonicity of the Lagrangian dual function along the ray to a maximiser, and two polynomial threshold bounds, over an ordered ring | 381 | 0 | yes |
-| [`prop:relaxed-vertex-rounding`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/relaxed-vertex-rounding.md) | Comparing value-zero mixtures on edges by slopes, over an ordered ring | 547 | 0 | yes |
-| [`prop:canonical-exact-penalty-and-resistance-sandwich`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/canonical-exact-penalty-and-resistance-sandwich.md) | An exact-penalty threshold over an ordered field, series and parallel resistance sandwiches, and a pair-count identity | 704 | 0 | yes |
-| [`prop:cascade-termination-light-cone`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/cascade-termination-light-cone.md) | Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone | 404 | 0 | yes |
-| [`prop:q-ilp-crystal-limit`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit.md) | Crystal limit of the q-ILP partition function | 163 | 0 | in part |
-| [`prop:kron-groebner-elimination`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/kron-groebner-elimination.md) | Kron reduction as commutative Buchberger elimination, and the Gröbner–Shirshov circuit dictionary | 567 | 4 | yes |
-| [`prop:rank-two-fibre-jimbo-braiding`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md) | The tensor square of the rank-two fibre: Jimbo's braiding and the quantum adjoint | 967 | 1 | yes |
-| [`prop:ohm-local-yang-baxter`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/ohm-local-yang-baxter.md) | Ohm's law as a local Yang–Baxter operator | 225 | 1 | yes |
-| [`thm:closed-labelled-braid-alexander`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/closed-labelled-braid-alexander.md) | Multivariable Alexander ideal and Morton's Burau formula for a component-labelled closed braid | 639 | 2 | yes |
-
 ## mass-archimedean-realisation (17)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
 | [`prop:crossed-module-euler-characteristic`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/crossed-module-euler-characteristic.md) | Borromean quaternion $h^2$ trace equals $-12$ | 140 | 1 | yes |
-| [`thm:mtower-jacobi-triple-product-rothe`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/mtower-jacobi-triple-product-rothe.md) | Formal Jacobi triple product from bilateral Rothe stabilization | 329 | 1 | yes |
+| [`thm:mtower-jacobi-triple-product-rothe`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/mtower-jacobi-triple-product-rothe.md) | Formal Jacobi triple product from bilateral Rothe stabilization | 329 | 2 | yes |
 | [`prop:mass-states-classification`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/mass-states-classification.md) | States on the $K_0$-valued binding cost, classified by their forcing axiom | 385 | 0 | yes |
 | [`prop:state-integral-lattice-finite-rank`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/state-integral-lattice-finite-rank.md) | The lattice of state integrals is spanned by max(A,B) of them | 314 | 0 | yes |
 | [`prop:weierstrass-gauss-manin-connection`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/weierstrass-gauss-manin-connection.md) | The algebraic Gauss--Manin connection of a Weierstrass family is traceless | 184 | 1 | yes |
@@ -154,7 +129,7 @@ Literature checked: not applicable, an editorial list.
 | [`prop:cyclotomic-cl3-orbit-sum-general`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-cl3-orbit-sum-general.md) | General orbit-sum identity: $\sum_k \mathrm{Cl}_3(2\pi k/N) = -(N^2-1)/N^2 \cdot \zeta(3)$ at every $N \geq 2$ | 84 | 3 | yes |
 | [`prop:cyclotomic-dimension-upper-bound`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-dimension-upper-bound.md) | Upper bound for the cyclotomic polylogarithm dimension count at a prime | 71 | 2 | yes |
 | [`prop:cyclotomic-orbit-sum-all-depths`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/cyclotomic-orbit-sum-all-depths.md) | Orbit sum at every depth for an $N$-dilation-invariant evaluation: $(N^{1-n} - 1)\,Z(n)$ for $n$ odd, $0$ for $n$ even | 218 | 2 | yes |
-| [`prop:partition-shadow-prices`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/partition-shadow-prices.md) | Shadow prices of the partition-indexed program: all optimal prices, their bound by $1$, and four mass-formula coefficients that exceed it | 444 | 0 | yes |
+| [`prop:partition-shadow-prices`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/partition-shadow-prices.md) | Shadow prices of the partition-indexed program: all optimal prices, their bound by $1$, and four mass-formula coefficients that exceed it | 444 | 1 | yes |
 | [`prop:spin-involution-lp-dual-invariance`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/spin-involution-lp-dual-invariance.md) | Spin involutions on Frobenius algebras leave the LP-dual shadow price invariant: $\sigma(c) = c \Rightarrow y_0^*(\sigma(\beta)^*) = y_0^*(\beta)$ | 88 | 1 | yes |
 | [`prop:pauli-factor-wedderburn`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/pauli-factor-wedderburn.md) | Pauli factor $F_{\mathrm{Pauli}}$ is the alt/sym Wedderburn-block trace ratio | 150 | 0 | yes |
 | [`prop:s4-s3-half-symmetric-projection`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-archimedean-realisation/s4-s3-half-symmetric-projection.md) | $S_3$-trivial share of the half-symmetric part of $H_4$ under $S_4 \downarrow S_3$ branching | 122 | 0 | yes |
@@ -195,8 +170,8 @@ Literature checked: not applicable, an editorial list.
 | [`prop:cyclotomic-expansion-criterion`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/cyclotomic-expansion-criterion.md) | Which functions of the colour have a cyclotomic expansion | 316 | 0 | yes |
 | [`prop:q-beta-bar-even-kernel-invariant`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/q-beta-bar-even-kernel-invariant.md) | Bar-evenness of the $\alpha_{\mathrm{EM}}$ kernel and failure of bar-evenness for the N=2 factor of the $\mathfrak{Q}_\beta$ ladder | 198 | 2 | yes |
 | [`prop:bar-even-ladder-variable`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/bar-even-ladder-variable.md) | A kernel is bar-even exactly when its ladder is clean in $q\,u$, not in $u$ | 199 | 1 | yes |
-| [`prop:infinite-ladder-screen`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/infinite-ladder-screen.md) | An infinite ladder stays within a finite factor of $1$ | 114 | 0 | yes |
-| [`prop:lp-duality-hypothesis-iff-bounded`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/lp-duality-hypothesis-iff-bounded.md) | An operator-selection LP has a zero-gap optimal pair exactly when it is feasible and bounded below | 223 | 0 | yes |
+| [`prop:infinite-ladder-screen`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/infinite-ladder-screen.md) | An infinite ladder stays within a finite factor of $1$ | 114 | 1 | yes |
+| [`prop:lp-duality-hypothesis-iff-bounded`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/lp-duality-hypothesis-iff-bounded.md) | An operator-selection LP has a zero-gap optimal pair exactly when it is feasible and bounded below | 223 | 1 | yes |
 | [`prop:nilpotent-jordan-form-over-a-ring`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-habiro-plancherel/nilpotent-jordan-form-over-a-ring.md) | The Jordan form of a nilpotent endomorphism over any ring | 235 | 0 | yes |
 
 ## brings-surface (14)
@@ -218,7 +193,25 @@ Literature checked: not applicable, an editorial list.
 | [`thm:lattice-weight-cut`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/lattice-weight-cut.md) | The cut at dimension four from the error order of the lattice action | 434 | 0 | yes |
 | [`prop:pointed-witt-glue-sign-blindness`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/brings-surface/pointed-witt-glue-sign-blindness.md) | Witt glue of (ℤ/3) × (ℤ/2) × (ℤ/30) has order two and is sign-blind | 481 | 1 | yes |
 
-## mechanics-of-the-aether (13)
+## quantum-networks-and-entanglement (13)
+
+| Result | Title | Words | Users | Lean all general |
+|---|---|---|---|---|
+| [`prop:vacuum-network-principles`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/vacuum-network-principles.md) | Tellegen, Thomson, Rayleigh and the maximum principle over a commutative ring | 400 | 0 | yes |
+| [`prop:incoherent-transmission-composition`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/incoherent-transmission-composition.md) | Incoherent composition of transmissions | 255 | 0 | yes |
+| [`prop:sdp-weak-duality`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/sdp-weak-duality.md) | Weak duality and the zero-slack optimality certificate for a semidefinite program over an ordered ring | 292 | 0 | yes |
+| [`prop:lagrangian-dual-function`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/lagrangian-dual-function.md) | The Lagrangian dual function of a finite candidate set over an ordered ring: concavity, supergradients and a Polyak-type step | 388 | 2 | yes |
+| [`prop:lagrangian-dual-ray-cells`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/lagrangian-dual-ray-cells.md) | Cells and monotonicity of the Lagrangian dual function along the ray to a maximiser, and two polynomial threshold bounds, over an ordered ring | 381 | 0 | yes |
+| [`prop:relaxed-vertex-rounding`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/relaxed-vertex-rounding.md) | Comparing value-zero mixtures on edges by slopes, over an ordered ring | 547 | 0 | yes |
+| [`prop:canonical-exact-penalty-and-resistance-sandwich`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/canonical-exact-penalty-and-resistance-sandwich.md) | An exact-penalty threshold over an ordered field, series and parallel resistance sandwiches, and a pair-count identity | 704 | 0 | yes |
+| [`prop:cascade-termination-light-cone`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/cascade-termination-light-cone.md) | Cascades of improving moves terminate under a potential, and synchronous local updates have a light cone | 404 | 0 | yes |
+| [`prop:q-ilp-crystal-limit`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/q-ilp-crystal-limit.md) | Crystal limit of the q-ILP partition function | 163 | 0 | in part |
+| [`prop:kron-groebner-elimination`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/kron-groebner-elimination.md) | Kron reduction as commutative Buchberger elimination, and the Gröbner–Shirshov circuit dictionary | 567 | 4 | yes |
+| [`prop:rank-two-fibre-jimbo-braiding`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/rank-two-fibre-jimbo-braiding.md) | The tensor square of the rank-two fibre: Jimbo's braiding and the quantum adjoint | 967 | 1 | yes |
+| [`prop:ohm-local-yang-baxter`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/ohm-local-yang-baxter.md) | Ohm's law as a local Yang–Baxter operator | 225 | 1 | yes |
+| [`thm:closed-labelled-braid-alexander`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/quantum-networks-and-entanglement/closed-labelled-braid-alexander.md) | Multivariable Alexander ideal and Morton's Burau formula for a component-labelled closed braid | 639 | 2 | yes |
+
+## mechanics-of-the-aether (11)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
@@ -230,8 +223,6 @@ Literature checked: not applicable, an editorial list.
 | [`prop:hecke-crossing-stochastic-tick`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/hecke-crossing-stochastic-tick.md) | The Hecke crossing as one step of an exclusion process | 605 | 2 | yes |
 | [`prop:stochastic-carrier-obstructions`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/stochastic-carrier-obstructions.md) | Two carriers of the crossing that cannot be made stochastic | 402 | 0 | yes |
 | [`prop:two-vortex-channel-algebra`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/two-vortex-channel-algebra.md) | Channel algebra of the two-vortex interaction | 167 | 0 | yes |
-| [`prop:kelvin-dispersion-derivation`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/kelvin-dispersion-derivation.md) | Eigenvalues of the $q$-Laplacian and the $q$-deformed Kelvin-wave model | 220 | 2 | yes |
-| [`thm:ns-singularity-descartes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/ns-singularity-descartes.md) | Topology of the Reeb bundle of the Descartes universe | 415 | 2 | yes |
 | [`prop:covariant-laplacian-multiplicity`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/p1-spectral-sobolev.md) | A left-covariant Laplacian has eigenvalues of unbounded multiplicity | 304 | 0 | yes |
 | [`prop:q-heat-kernel-habiro-expansion`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/q-heat-kernel-habiro-expansion.md) | The $q$-heat kernel has a unique expansion in the cyclotomic basis $(q;q)_n$ | 383 | 0 | yes |
 | [`prop:jvw-tractable-orders`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/mechanics-of-the-aether/jvw-tractable-orders.md) | Orders of the Jones-tractable points | 151 | 1 | yes |
@@ -245,25 +236,11 @@ Literature checked: not applicable, an editorial list.
 | [`prop:lepton-ladder-burau-alexander`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/lepton-ladder-burau-alexander.md) | The lepton ladder's Alexander polynomials from the coloured Burau matrices | 580 | 0 | yes |
 | [`prop:three-scalings-of-the-singlet`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/three-scalings-of-the-singlet.md) | Three scalings of the colour singlet | 275 | 4 | yes |
 | [`prop:colour-factor-per-baryon`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/colour-factor-per-baryon.md) | The scaling of the colour singlet is one factor for each baryon | 365 | 0 | yes |
-| [`prop:confinement-local-constancy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confinement-local-constancy.md) | Local constancy of confinement level off $\mathcal{B}$ | 159 | 0 | yes |
+| [`prop:confinement-local-constancy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confinement-local-constancy.md) | Local constancy of confinement level off $\mathcal{B}$ | 159 | 0 | in part |
 | [`prop:confinement-level-exists`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confinement-level-exists.md) | Existence of the confinement level, and its bound by the top level $m$ | 83 | 3 | yes |
 | [`prop:confinement-level-unique`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confinement-level-unique.md) | Uniqueness of the confinement level | 41 | 0 | yes |
 | [`prop:confinement-level-all-braids`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/confinement-level-all-braids.md) | All braids on $n$ strands lie in the same filtration levels | 138 | 1 | yes |
 | [`prop:live-blocks-audible`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/knots-particles-confinement/live-blocks-audible.md) | The live blocks are the audible blocks | 635 | 1 | yes |
-
-## q-geometry (9)
-
-| Result | Title | Words | Users | Lean all general |
-|---|---|---|---|---|
-| [`prop:facet-lid-cone-conductance`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/facet-lid-cone-conductance.md) | Lids over a polygonal facet: effective resistance and conductance between the lids | 203 | 0 | yes |
-| [`prop:tetrahedron-mirror-invariance`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/tetrahedron-mirror-invariance.md) | Planar tetrahedra are mirror invariant; the framing twist is not | 137 | 1 | yes |
-| [`thm:shaped-tetrahedra-qsc-and-nonabelian-stokes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/shaped-tetrahedra-qsc-and-nonabelian-stokes.md) | Simplicial non-abelian $2$-Stokes on $\Delta^3$, unipotent $U_3/U_4$ Steinberg--Stokes wall-crossing, division-free Thurston shape smoothness, and Jackson $q$-Schwarz--Christoffel cusp transport | 593 | 1 | yes |
-| [`prop:twisted-dolbeault-square`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/twisted-dolbeault-square.md) | The curvature term of a twisted Dolbeault operator on a surface | 557 | 0 | yes |
-| [`prop:truncated-habiro-quotient-algebraic-dependence`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/truncated-habiro-quotient-algebraic-dependence.md) | No three elements of the truncated Habiro quotient $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent | 76 | 0 | yes |
-| [`prop:m004-angle-structure-symmetric-optimum`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/m004-angle-structure-symmetric-optimum.md) | The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it | 463 | 0 | yes |
-| [`prop:l6a4-angle-structure-symmetric-point`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/l6a4-angle-structure-symmetric-point.md) | The Borromean-rings angle-structure system: three coordinate symmetries with a unique fixed feasible point, angles $(1/4, 1/4, 1/2)$ in every tetrahedron | 490 | 0 | yes |
-| [`thm:hecke-folded-walk-spectral-collapse`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse.md) | Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy | 501 | 0 | yes |
-| [`prop:even-braid-v21-eigenvalues`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues.md) | Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace | 208 | 0 | yes |
 
 ## observations (9)
 
@@ -279,11 +256,24 @@ Literature checked: not applicable, an editorial list.
 | [`prop:spin-orbit-ladder-ribbon-exclusion`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/spin-orbit-ladder-ribbon-exclusion.md) | The spin-orbit magic ladder, and why one ribbon twist cannot produce it | 283 | 0 | yes |
 | [`prop:fcc-bragg-reflection`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/fcc-bragg-reflection.md) | Bragg reflection from the face-centred cubic lattice | 471 | 0 | yes |
 
-## braids-and-knots (9)
+## q-geometry (9)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
-| [`prop:aether-massive-regime`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/substrate-massive-regime.md) | The Temperley--Lieb anisotropy $\Delta = \tfrac{1}{2}(q + q^{-1})$ exceeds unity for every positive $q \neq 1$ | 318 | 1 | yes |
+| [`prop:facet-lid-cone-conductance`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/facet-lid-cone-conductance.md) | Lids over a polygonal facet: effective resistance and conductance between the lids | 203 | 0 | yes |
+| [`prop:tetrahedron-mirror-invariance`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/tetrahedron-mirror-invariance.md) | Planar tetrahedra are mirror invariant; the framing twist is not | 137 | 1 | yes |
+| [`thm:shaped-tetrahedra-qsc-and-nonabelian-stokes`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/shaped-tetrahedra-qsc-and-nonabelian-stokes.md) | Simplicial non-abelian $2$-Stokes on $\Delta^3$, unipotent $U_3/U_4$ Steinberg--Stokes wall-crossing, division-free Thurston shape smoothness, and Jackson $q$-Schwarz--Christoffel cusp transport | 593 | 1 | yes |
+| [`prop:twisted-dolbeault-square`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/twisted-dolbeault-square.md) | The curvature term of a twisted Dolbeault operator on a surface | 557 | 0 | yes |
+| [`prop:truncated-habiro-quotient-algebraic-dependence`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/truncated-habiro-quotient-algebraic-dependence.md) | No three elements of the truncated Habiro quotient $\mathbb{Q}[q, q^{-1}]/((q; q)_{N+1})$ are algebraically independent | 76 | 0 | yes |
+| [`prop:m004-angle-structure-symmetric-optimum`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/m004-angle-structure-symmetric-optimum.md) | The figure-eight angle-structure polytope: two coordinate symmetries, a line of fixed points, and the regular point as the unique max-min point on it | 463 | 0 | yes |
+| [`prop:l6a4-angle-structure-symmetric-point`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/l6a4-angle-structure-symmetric-point.md) | The Borromean-rings angle-structure system: three coordinate symmetries with a unique fixed feasible point, angles $(1/4, 1/4, 1/2)$ in every tetrahedron | 490 | 0 | yes |
+| [`thm:hecke-folded-walk-spectral-collapse`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/hecke-folded-walk-spectral-collapse.md) | Folded-walk history sum, two-row Schur--Weyl sector collapse, and Gelfand--Tsetlin eigenbasis dichotomy | 501 | 0 | yes |
+| [`prop:even-braid-v21-eigenvalues`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/q-geometry/even-braid-v21-eigenvalues.md) | Eigenvalues of even braids on $V_{(2,1)}$ and the Borromean trace | 208 | 0 | yes |
+
+## braids-and-knots (8)
+
+| Result | Title | Words | Users | Lean all general |
+|---|---|---|---|---|
 | [`prop:chi-sym-alt-closed-form`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/chi-sym-alt-closed-form.md) | Closed form for $\chi_{\mathrm{sym}}(\beta)\,\chi_{\mathrm{alt}}(\beta)$ on words in $\sigma + d$, with the non-averaged letters carried exactly | 326 | 0 | yes |
 | [`prop:colour-ladder-green-function-unique`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/colour-ladder-green-function-unique.md) | The decaying Green function of the massive chain on Z is unique | 336 | 0 | yes |
 | [`prop:braid-stiffness-damping`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/braids-and-knots/braid-stiffness-damping.md) | Stiffness, damping and dissipation in the braid operations | 321 | 0 | yes |
@@ -326,15 +316,15 @@ Literature checked: not applicable, an editorial list.
 | [`prop:ggm-figure-eight-wronskian-all-indices`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/knot-stokes-data/ggm-figure-eight-wronskian-all-indices.md) | The $4_1$ Wronskian for every integer index: the three-term recurrence, $\det W_m = 2$, the cocycle $W_m J W_\ell^{\mathsf T} = 2P_{m,\ell}$ with $P_{m,\ell} \in \mathrm{SL}(2, \mathbb{Z}[T^{\pm 1}])$, and the symmetry $q \mapsto q^{-1}$ | 806 | 1 | yes |
 | [`prop:fivetwo-level-seven-ladder`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/knot-stokes-data/fivetwo-level-seven-ladder.md) | The level-seven ladder: three five-term instances give the three $\mathbb{Q}(\zeta_7)^{+}$ numerators, with the $7$ the determinant of the reflected system | 438 | 0 | yes |
 
-## measurement-observation (5)
+## information-theory (5)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
-| [`prop:curved-hodge-dirac-square`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/curved-hodge-dirac-square.md) | The square of a curved Hodge Dirac operator | 450 | 2 | yes |
-| [`prop:double-slit-aharonov-bohm`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/double-slit-aharonov-bohm.md) | The phase difference of two paths is a holonomy | 521 | 0 | yes |
-| [`prop:sorting-color-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/sorting-color-energy.md) | Sorting deposits energy $q + q^{-1}$ per crossing in the colour fibre | 221 | 1 | yes |
-| [`thm:cell-expansion-exhaustive`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/cell-expansion-exhaustive.md) | The cell expansion of an observable is exhaustive and unique | 167 | 3 | yes |
-| [`thm:cell-expansion-connected`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/cell-expansion-connected.md) | Separable observables are exactly those whose cell terms live on connected clusters | 149 | 2 | yes |
+| [`prop:site-count-power-law`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/site-count-power-law.md) | A constant correction to the ideal gas law needs a power law in the site count | 278 | 1 | yes |
+| [`prop:one-length-unit`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/one-length-unit.md) | With one mass there is one unit of length | 143 | 0 | yes |
+| [`prop:gravity-spectral-prefactor`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/gravity-spectral-prefactor.md) | The prefactor of the deep tail is not the Borromean energy scale | 233 | 0 | yes |
+| [`prop:horizon-conformal-invariance`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/horizon-conformal-invariance.md) | Conformal invariance at the jet horizon | 128 | 2 | yes |
+| [`prop:qou-is-ccc`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/qou-is-ccc.md) | Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology | 253 | 0 | yes |
 
 ## dynamics-of-the-vacuum (5)
 
@@ -346,16 +336,6 @@ Literature checked: not applicable, an editorial list.
 | [`thm:ordered-field-strict-dual-slack-uniqueness`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/ordered-field-strict-dual-slack-uniqueness.md) | Unique primal optimality under zero duality gap and strict dual slack over an ordered field | 137 | 1 | yes |
 | [`thm:commutative-ring-reduced-cost-decomposition`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/dynamics-of-the-vacuum/commutative-ring-reduced-cost-decomposition.md) | Reduced-cost decomposition over any commutative ring | 119 | 1 | yes |
 
-## information-theory (5)
-
-| Result | Title | Words | Users | Lean all general |
-|---|---|---|---|---|
-| [`prop:site-count-power-law`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/site-count-power-law.md) | A constant correction to the ideal gas law needs a power law in the site count | 278 | 1 | yes |
-| [`prop:one-length-unit`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/one-length-unit.md) | With one mass there is one unit of length | 143 | 0 | yes |
-| [`prop:gravity-spectral-prefactor`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/gravity-spectral-prefactor.md) | The prefactor of the deep tail is not the Borromean energy scale | 233 | 0 | yes |
-| [`prop:horizon-conformal-invariance`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/horizon-conformal-invariance.md) | Conformal invariance at the jet horizon | 128 | 2 | yes |
-| [`prop:qou-is-ccc`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/information-theory/qou-is-ccc.md) | Aeon boundaries satisfy the horizon-local conditions of a conformal cyclic cosmology | 253 | 0 | yes |
-
 ## particles-defined (4)
 
 | Result | Title | Words | Users | Lean all general |
@@ -365,15 +345,6 @@ Literature checked: not applicable, an editorial list.
 | [`prop:generation-twist-trace`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/generation-twist-trace.md) | The generation twist acts on traces by a recurrence with eigenvalues q² and q⁻² | 260 | 0 | yes |
 | [`prop:frobenius-positivity-separation`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/particles-defined/frobenius-positivity-separation.md) | Coordinatewise nonnegativity implies Frobenius positivity exactly when the Gram matrix is entrywise nonnegative | 267 | 0 | yes |
 
-## lifting-and-descent (4)
-
-| Result | Title | Words | Users | Lean all general |
-|---|---|---|---|---|
-| [`prop:descent-eigenspaces`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/descent-eigenspaces.md) | Eigenspaces of the descent projection | 225 | 7 | yes |
-| [`prop:crossed-module-inertia-central`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/crossed-module-inertia-central.md) | In a crossed module the kernel of the feedback is central | 168 | 1 | yes |
-| [`prop:energy-momentum-relation`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/energy-momentum-relation.md) | Energy--momentum relation on the causal cone | 120 | 1 | yes |
-| [`prop:gm-automorphisms`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/gm-automorphisms.md) | The automorphisms of the multiplicative group are $\pm 1$ | 208 | 0 | yes |
-
 ## mass-theory (3)
 
 | Result | Title | Words | Users | Lean all general |
@@ -382,19 +353,13 @@ Literature checked: not applicable, an editorial list.
 | [`prop:positive-pair-product-half-ceiling`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-theory/positive-pair-product-half-ceiling.md) | A product of positive factors has second-order coefficient below one half | 264 | 0 | yes |
 | [`prop:wedderburn-weight-canonical`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/mass-theory/wedderburn-weight-canonical.md) | Canonical q-deformed Wedderburn-block weight $\tilde w_\lambda$ and two named scalings, for all $\lambda$ | 502 | 7 | yes |
 
-## appendix-standard-model (2)
+## lifting-and-descent (3)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
-| [`prop:ckm-coupling-line-positivity-bit`](https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/ckm-coupling-line-positivity-bit.md) | Labelled weak strands, a positivity bit and an orientation mark exactly one coupling line | 451 | 0 | yes |
-| [`prop:balanced-writhe-neutral-state-low-strands`](https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/balanced-writhe-neutral-state-low-strands.md) | No balanced-writhe neutral state on two or three strands | 243 | 1 | yes |
-
-## surreal-and-period-foundations (2)
-
-| Result | Title | Words | Users | Lean all general |
-|---|---|---|---|---|
-| [`prop:q-affine-syracuse-lift`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/surreal-and-period-foundations/q-affine-syracuse-lift.md) | Evaluation at $q = 1$ projects $\mathcal{C}_q$-orbits to Syracuse trajectories and lifts periodicity | 142 | 1 | yes |
-| [`prop:q-affine-bounded-window`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/surreal-and-period-foundations/q-affine-bounded-window.md) | Bounded-support $\mathcal{C}_q$-orbits enter a finite cycle via $\mathbb{F}_2[q]$ pigeonhole | 84 | 0 | yes |
+| [`prop:descent-eigenspaces`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/descent-eigenspaces.md) | Eigenspaces of the descent projection | 225 | 8 | yes |
+| [`prop:crossed-module-inertia-central`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/crossed-module-inertia-central.md) | In a crossed module the kernel of the feedback is central | 168 | 1 | yes |
+| [`prop:gm-automorphisms`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/lifting-and-descent/gm-automorphisms.md) | The automorphisms of the multiplicative group are $\pm 1$ | 208 | 0 | yes |
 
 ## models-of-qous (2)
 
@@ -407,15 +372,22 @@ Literature checked: not applicable, an editorial list.
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
-| [`prop:mobius-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/mobius-energy.md) | Categorical recovery of Möbius energy | 344 | 2 | yes |
+| [`prop:mobius-energy`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/mobius-energy.md) | Categorical recovery of Möbius energy | 344 | 2 | in part |
 | [`lem:mobius-energy-frobenius-kernel`](https://github.com/litlfred/qou/blob/main/folio/meqou-geometry-and-mass/climax-volume-mass/mobius-energy-frobenius-kernel.md) | Classical limit of the Frobenius--Hopf kernel is the repulsive $1/r^2$ | 104 | 2 | yes |
 
-## molecular-construction (2)
+## appendix-standard-model (2)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
-| [`prop:shell-filling-exchange`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/shell-filling-exchange.md) | Aufbau and Hund follow from cost separation and a pairing gap | 209 | 0 | yes |
-| [`prop:p-shell-term-ratio`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/p-shell-term-ratio.md) | The p-shell term ratio: one-configuration value, the carbon shift, and Fock's pole kernel | 287 | 0 | yes |
+| [`prop:ckm-coupling-line-positivity-bit`](https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/ckm-coupling-line-positivity-bit.md) | Labelled weak strands, a positivity bit and an orientation mark exactly one coupling line | 451 | 0 | yes |
+| [`prop:balanced-writhe-neutral-state-low-strands`](https://github.com/litlfred/qou/blob/main/folio/meqou-annexes/appendix-standard-model/balanced-writhe-neutral-state-low-strands.md) | No balanced-writhe neutral state on two or three strands | 256 | 1 | yes |
+
+## surreal-and-period-foundations (2)
+
+| Result | Title | Words | Users | Lean all general |
+|---|---|---|---|---|
+| [`prop:q-affine-syracuse-lift`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/surreal-and-period-foundations/q-affine-syracuse-lift.md) | Evaluation at $q = 1$ projects $\mathcal{C}_q$-orbits to Syracuse trajectories and lifts periodicity | 142 | 1 | yes |
+| [`prop:q-affine-bounded-window`](https://github.com/litlfred/qou/blob/main/folio/meqou-foundations/surreal-and-period-foundations/q-affine-bounded-window.md) | Bounded-support $\mathcal{C}_q$-orbits enter a finite cycle via $\mathbb{F}_2[q]$ pigeonhole | 84 | 0 | yes |
 
 ## stochastic-mechanics (1)
 
@@ -423,8 +395,20 @@ Literature checked: not applicable, an editorial list.
 |---|---|---|---|---|
 | [`prop:joint-galois-braid-figure-8-verified`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/stochastic-mechanics/joint-galois-braid-figure-8-verified.md) | Bar intertwines the braid action on the figure-8 cell with its barred braid action | 240 | 0 | yes |
 
+## measurement-observation (1)
+
+| Result | Title | Words | Users | Lean all general |
+|---|---|---|---|---|
+| [`thm:cell-expansion-connected`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/measurement-observation/cell-expansion-connected.md) | Separable observables are exactly those whose cell terms live on connected clusters | 149 | 2 | yes |
+
 ## predicted-spectra (1)
 
 | Result | Title | Words | Users | Lean all general |
 |---|---|---|---|---|
 | [`prop:zeeman-lande-spin-half`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/predicted-spectra/zeeman-lande-spin-half.md) | The Landé factor on the spin–orbit block | 771 | 2 | yes |
+
+## molecular-construction (1)
+
+| Result | Title | Words | Users | Lean all general |
+|---|---|---|---|---|
+| [`prop:p-shell-term-ratio`](https://github.com/litlfred/qou/blob/main/folio/meqou-standard-model/molecular-construction/p-shell-term-ratio.md) | The p-shell term ratio: one-configuration value, the carbon shift, and Fock's pole kernel | 287 | 0 | yes |

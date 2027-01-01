@@ -1,0 +1,255 @@
+knotted-particles-history|S|250|outside history stays, in one paragraph
+knots-particles-confinement-chapter-thread|S|200|rewritten for the shorter chapter
+interactions-are-pairwise-intro|K||section opening
+pairwise-interaction-decomposition|K||claim 30 needs it
+crossing-energy-pair-cancellation|I|40|prop:crossing-energy-decomposition; it is the sum of the two parts there, and its Lean is in MathlibContrib
+nucleon-derivation-intro|S|150|shorter section
+crossing-energy|K||claims 29 and 32 need it; 16 users
+crossing-energy-crossing-sum|I|40|def:crossing-energy; one sentence with its citation
+unit-circle-photonic-sector|V||a reading of q on the unit circle that nothing uses
+antiparticle-crossing-reversal|S|100|which reversal makes the antiparticle; the proof repeats the braid mirror in Volume 0
+crossing-energy-decomposition|K||claim 32 needs it
+skein-crossing-asymmetry|K||claim 32 needs it
+skein-crossing-asymmetry@rem|K||claim 32 needs it
+coulomb-strong-ratio-q-rational|I|40|prop:crossing-energy-decomposition; the ratio of its two parts, tanh(ln q)
+hopf-diquark|K||theme C needs it
+quark-antiquark-production|K||theme C and the meson need it
+nucleon-word-characters|K||the characters of proton and neutron
+four-term-pair-nucleon|V||a conjecture that no claim needs; its bean goes with it
+four-term-pair-nucleon-table2-data|V||table of that conjecture
+four-term-pair-nucleon-table3-data|V||table of that conjecture
+confinement-universality|K||theme C needs it
+derived-atom|K||theme C needs it
+confinement-layer-operator-selection|K||theme C needs it
+nucleon-from-photons-summary|I|0|def:derived-atom; it repeats the six steps
+knot-operator-selection|I|60|prop:photons-cannot-hear-tl-kernel; the same degenerate line of the same trace
+hadron-algebra-intro|S|150|shorter section
+categorical-proton-properties|S|150|a walk through the proton definition; what is not in def:categorical-proton stays
+hadron-exists|I|0|def:hadron, which already gives the Hopf link as its example
+hadron-unique|I|40|def:hadron; equal elements have equal traces
+localized-hadron|K||claim 33 needs it
+hadron-fibre-embedding|K||claim 33 needs it
+su3-goldstone-cloud-and-unit-tetrahedron-weight|V||a meson cloud for baryon masses; nothing uses it
+strong-cp-real-q-orientation-and-edm-bounds|V||the strong CP question; nothing uses it
+skein-particle-generation-intro|S|150|half of its section leaves
+atomic-braid|K||main result of theme C; 21 users
+atomic-braid-scope|S|150|the cost and the order of the strands stay, the discussion goes
+atomic-braid-table1-data|K||part of the definition
+pn-crossing-trace-average|K||justifies the averaged crossing in the atom word
+knot-particle-generation|V||torus-knot generators (#22610)
+linking-operations|V||torus-knot generators (#22610)
+knot-particle-generation-table-data|V||torus-knot generators (#22610)
+knot-operator-energy-consumers|R||one sentence of cross-reference
+orbital-fourier-decomposition|V||a conjecture that nothing uses; its bean goes with it
+skein-particle-generation-knot-particle-generation-preamble|I|0|the section opening
+knot-particle-correspondence|I|40|rem:knot-particle-dictionary; Schur-Weyl is claim 19 already
+knot-particle-dictionary|S|350|claim 29; the torus-knot rows follow #22610
+knot-particle-dictionary-table1-data|K||the dictionary of claim 29
+knot-particle-dictionary-table2-data|K||the dictionary of claim 29
+knot-particle-dictionary-table3-data|K||the dictionary of claim 29
+knot-particle-dictionary-table4-data|K||the quark words; up and down quark use it
+linking-number-ladder|K||figure for the three leptons
+electroweak-nuclear-carriers-lepton-ladder-intro|S|150|shorter section
+nuclide|K||claim 32 speaks of nuclei of this kind
+deuteron|I|20|def:nuclide, as an example
+triton|I|15|def:nuclide, as an example
+helion|I|15|def:nuclide, as an example
+alpha-particle|I|15|def:nuclide, as an example
+graviton|V||only asks for an object that is not constructed; the gravity theme does not use it
+lepton-ladder-relation|S|150|the relation between the lepton words stays
+electron-higgs-conjugation|S|100|the electron word turns the photon vertex round; the other items go
+muon-braid-closure|K||figure for the dictionary
+figure-eight-braid-closure|K||figure for the dictionary
+tau-candidates-braid-closure|S|60|only the chosen tau word is shown
+tau-excluded-braid-closure|R||shows the words that were not chosen
+interaction-sector-taxonomy|V||a second definition of the three sectors, by bar parity; def:standard-model has the first
+interaction-sector-em-parity|V||proof that the electromagnetic cell of that table is mixed
+fusion-process|I|40|def:nuclide; a reaction regroups the blocks
+framed-q-integer-torus-alexander|M||general identity; nothing uses it
+lepton-ladder-burau-alexander|M|40|general Burau computation; one sentence with the three polynomials stays
+lepton-ladder-confinement-chirality|S|80|the characters of the three lepton words and of their mirrors
+cohomological-embedding-hadron|V||torus-knot generators (#22610)
+torus-knot-generators-interpretation|V||torus-knot generators (#22610)
+weak-vertex-left-projector|S|150|left-handedness from the crossing; its reference to T(3,5) goes
+borromean-reidemeister-intro|S|150|shorter section
+borromean-topological-confinement|K||what the Borromean rings say about a baryon
+typed-crossing-operator|K||11 users, most of them in the nuclear chapter
+nucleon-hecke-element|K||the nucleon as an element of the algebra
+colour-factor-nucleon-blind|S|120|statement stays for two nuclear results
+nucleon-block-spectral-coordinates|V||a way to compute block traces; nothing uses it
+fermion-boson-knot-link|K||claim 33 needs it; five users
+closure-winding-weight|V||statistics from winding; only a remark uses it
+winding-eigenforms|V||goes with closure-winding-weight
+fermion-boson-weight|V||goes with closure-winding-weight
+nuclear-spin-parity|K||short fact on the spin of nuclei
+fermion-boson-knot-link-table-data|S|80|the torus-knot rows go
+shell-transition-knot|V||magic numbers by counting, with a threshold put in by hand
+shell-transition-knot-table1-data|V||table of that count
+shell-transition-knot-table2-data|V||table of that count
+shell-transition-knot-table3-data|V||table of that count
+proton-borromean-assembly|K||the relation behind the second calibration; 12 users
+proton-normaliser-colour-closure|I|60|prop:three-scalings-of-the-singlet
+three-scalings-of-the-singlet|S|120|Lean is in MathlibContrib; the statement stays for three pages in Volume 3
+colour-factor-per-baryon|M||general; nothing uses it
+proton-borromean-assembly-pre-archimedean|I|80|conj:proton-borromean-assembly; the same relation written in the ring
+intro-confinement-level|S|150|shorter section
+confinement-level|K||claim 32 needs it
+confinement-local-constancy|M||general
+confinement-level-exists|M|30|general; one sentence stays in def:confinement-level
+confinement-level-unique|M||general; true by the definition
+confinement-level-all-braids|S|80|all braids on n strands have the same level; a reader must know this. Lean is in MathlibContrib
+cemetery-group|V||objects the trace cannot see; used by one speculative page
+cemetery-group-emergence|V||goes with cemetery-group
+lepton-meson-parallel|S|80|only the kaon ratio is left here
+lepton-meson-torus-knot-dictionary|R||orders the generations by the windings 3, 5, 7, which are superseded (point 1 of two-ways-told.md)
+lepton-meson-torus-knot-dictionary-comparison|R||table of that order
+c-equals-bar-iff-all-1dim|M|40|general; one sentence on mirror and bar stays
+frobenius-lepton-meson-bridge-interpretation|V||a reading that no claim needs
+hoefsmit-binding-amplitude-pion-reading|V||a reading that no claim needs
+meson-qcg-fusion-identity-mass-reading|I|0|rem:meson-em-sinh-ratio-reading
+meson-em-sinh-ratio-reading|S|150|the kaon ratio, marked as a fitted channel
+figure-eight-muon-anchor-reading|I|0|def:three-calibration-discipline, which already says it
+electroweak-higgs-torus-link-triplet-intro|S|200|shorter section
+spin-involution|K||the electroweak identification needs it
+spin-involution-isospin|I|30|def:spin-involution
+electroweak-triplet-bring-embedding|K||the electroweak identification needs it
+ew-triplet-far-commuting-minimal|K||the electroweak identification needs it
+ew-triplet-far-commuting-minimal-scope|K||says what the theorem does not prove
+even-twist-action-convexity|M|50|general; the statement stays in one sentence for the least-action page
+even-twist-action-convexity-reading|S|80|what least action can and cannot decide
+torus-knot-genus-four-unique|K||the strong coupling and the electroweak links need it
+force-carrier-bring-uniqueness|K||the alpha result needs it; the assumption gets a name (#22610)
+trace-fixing-symmetric-group-action|M||general averaging over a group; one page in Volume 3 links to it
+electroweak-higgs-torus-link-triplet|S|800|the identification and its table of steps stay; what the other pages prove goes
+three-generations-even-ladder|K||the reason for claim 28
+colour-invariant-h1-vanishes|K||supports a premise of the page before it
+lepton-boson-strand-label|K||tells the muon from the W, which close to the same link
+hoefsmit-ew-cell-content-context|S|150|a needed page links to it
+hoefsmit-ew-cell-content-table1-data|V||a column of candidate meanings
+self-dual-higgs-real-volume|K||the electroweak assignment needs it
+self-dual-higgs-real-volume-reading|I|30|prop:self-dual-higgs-real-volume
+ew-charge-involution-vacuum-idempotent-intro|S|150|shorter section
+ew-triplet-charge-spin-from-involution|K||charge and spin of W, Z and Higgs
+ew-triplet-charge-spin-slot-assignment|S|150|the assignment itself
+ew-slot-far-commutation-obstruction|K||a limit of the assignment; a needed conjecture uses it
+ew-slot-far-commutation-obstruction-constraints|I|30|prop:ew-slot-far-commutation-obstruction
+electroweak-higgs-torus-link-triplet-table1-data|K||table of the identification
+electroweak-higgs-torus-link-triplet-table2-data|K||table of the identification
+electroweak-higgs-torus-link-triplet-table3-data|K||table of the identification
+electroweak-triplet-carrier-details|S|250|repeats what four other pages prove
+higgs-vacuum-residual-idempotent|S|350|the statement stays; its general algebra can go to MathlibContrib
+higgs-bidoublet-vacuum|K||claim 29, the Higgs boson
+higgs-doublet-one-strand|K||claim 29, the Higgs boson
+higgs-singlet-adjoint-channels|M||general
+higgs-frobenius-nakayama|K||claim 22 links to it
+higgs-chiral-difference|M||general
+higgs-field-boson-frobenius-reading|S|120|one short reading stays
+ew-trace-ladder-order|M||general; nothing uses it
+g-action-on-aether|S|900|the conjecture stays, its discussion is cut
+higgs-vacuum-residual-graviton|V||goes with the graviton
+g-action-on-aether-table1-data|K||table of the conjecture
+g-action-on-aether-table2-data|K||table of the conjecture
+unmapped-torus-knots|V||torus-knot generators (#22610)
+qem-cartan-line-projection|I|60|prop:sm-charge, which has the same charges
+intro-confined-particles-shells|S|120|shorter section
+confined-particle|S|500|19 users; the format and the test stay, the discussion goes
+confined-particle-examples|S|120|two examples are enough
+collision-transition|V||collision energies between words; no claim needs them
+collision-gap-threshold|V||goes with the collisions
+collision-no-metastability|V||goes with the collisions
+collision-lagrangian-height|V||goes with the collisions
+collision-augmented-dirichlet-separation|V||goes with the collisions
+collision-augmented-dirichlet-numerics|V||goes with the collisions
+collision-fusion-bond-gaps|V||goes with the collisions
+tait-cap-upper-bound|M||a theorem on coloured graphs
+confinement-category-shell-dressing-qnormal-intro|S|100|shorter section
+confinement-category|K||four pages of the nuclear chapter use it; decided again with that chapter
+confinement-category-invertibility|I|20|def:confinement-category
+confinement-category-markov-functor|I|30|def:confinement-category
+confinement-category-atomic-chain|I|20|def:confinement-category
+dressed-particle|K||one nuclear result uses it; decided again with that chapter
+dressed-particle-examples|I|20|def:dressed-particle
+dressed-particle-properties|I|60|def:dressed-particle
+photon-pair-transfer|K||needed for the cubic
+photon-pair-cubic|K||the cubic of the photon vertex, close to claim 30; three users
+q-normal|V||a direction normal to the cubic; only its own page uses it
+q-normal-perpendicular|V||goes with q-normal
+photon-pair-polygon|V||goes with q-normal
+intro-atom-isotope-words|S|100|shorter section
+atom-word-remark|I|40|def:atom-word
+atom-word-exists|K||the atom word is well defined; three users
+inter-nucleon-channel-color-tube|V||a choice with free weights; the paper computes with the simple case only. Five users, so it waits for the nuclear chapter
+inter-nucleon-channel-color-tube-reading|V||goes with it
+atom-word-unique|I|30|prop:atom-word-exists
+isotope-word-properties|I|40|def:atom-word
+isotope-word-equivalence|I|20|def:atom-word
+atomic-mass-gb-nf|K||theme C needs it
+branch-mean-volume-linearity|V||volumes of atom words, and a volume is not a mass (claim 23)
+stable-atom-properties|I|40|def:stable-atom
+stable-atom-decidable|I|40|def:stable-atom
+unstable-atom|I|30|def:stable-atom
+intro-magic-shells|R||almost nothing is left of this section
+ilp-solution-count-unwrap|I|0|rem:gluon-stabiliser-ledger; the same count of words
+shell-schur-weyl-self-duality|S|80|theme C needs it, through the filling of shells; the proof is general and can go to MathlibContrib
+shell-schur-weyl-self-duality-interpretation|R||reading of that identity
+compound-beta-shell-calibration|V||a rule for decays across magic numbers, under two assumptions; nothing uses it
+compound-beta-shell-calibration-key-distinction|V||goes with it
+three-calibration-discipline|K||the calibrations themselves
+compound-beta-shell-calibration-interpretation|V||goes with it
+compound-beta-shell-calibration-table3-data|V||goes with it
+compound-beta-shell-calibration-table2-data|V||goes with it
+compound-beta-shell-calibration-table1-data|V||goes with it
+magic-shell-coupling-kappa|R||the page says that it claims no physical quantity
+magic-shell-coupling-kappa-remark|R||tells how the claim was withdrawn
+magic-shell-coupling-kappa-table-data|R||goes with it
+categorical-hadrons-intro|S|120|shorter section
+lepton-number-categorical|K||claim 29, the antineutrino
+gluon-stabiliser-ledger|S|150|no word is excluded in advance; two pages in Volume 0 link to it
+gluon-candidate-trace-order|I|60|rem:gluon-stabiliser-ledger
+categorical-neutron-properties|S|150|a walk through the neutron definition
+half-writhe-not-electric-charge|K||a negative worth keeping
+meson-scale-independence|K||why the pion mass is a calibration
+meson-scale-independence-calibration|I|60|prop:meson-scale-independence
+pion-mass-hyperbolic-threshold|V||where the pion sits on a ladder of volumes; nothing uses it
+gamma-gamma-endpoint-selection|V||goes with the collisions
+live-blocks-audible|M||general; Lean is in MathlibContrib
+twist-block-constraints|M||general
+classical-closure-order|M||general
+chebyshev-torus-coefficients|K||the crossing coefficients of the atomic braid; five users
+torus-hopf-stability|S|80|one line of algebra; the statement stays
+two-component-seifert-orbital-and-spin-stats|S|200|what the hydrogen shells use stays
+forces-as-double-braid-channels-table-data|V||a reading of the forces (#22610)
+kpc-zadachi-intro|K||exercises
+nucleon-hecke-element-examples|K||exercise
+nucleon-hecke-element-normal-form|K||exercise
+hadron-proton|S|150|exercise; repeats the proton page
+kpc-complements-intro|S|80|most of its section leaves
+two-particle-sufficiency|I|60|prop:pairwise-interaction-decomposition
+up-quark-properties|I|80|def:up-quark
+down-quark-properties|I|60|def:down-quark
+breit-wheeler-pair-production|V||its one user outside this list is a speculative page
+breit-wheeler-positron-amplitude|V||goes with it
+quark-antiquark-production-reduction|I|60|def:quark-antiquark-production
+derived-atom-normal-form|I|30|def:derived-atom
+hadron-interpretation|I|30|def:hadron
+hadron-operations|K||claim 33 needs it
+knot-factorization|K||two pages on mass link to it
+hadron-fibre-embedding-remark|I|20|def:hadron-fibre-embedding
+knot-particle-generation-consequences|V||torus-knot generators (#22610)
+knot-particle-generation-interpretation|V||torus-knot generators (#22610)
+knot-particle-correspondence-hadron-reading|R||reading of a page that is merged
+binding-knots-visual-inventory|R||pictures of knots that other pages show
+binding-knots-visual-inventory-table2-data|R||goes with it
+binding-knots-visual-inventory-table1-data|R||goes with it
+typed-crossing-operator-motivation|I|30|def:typed-crossing-operator
+colour-factor-nucleon-blind@rem|R||repeats the proposition
+nucleon-block-spectral-coordinates@rem|V||goes with the proposition
+shell-transition-knot-interpretation|V||goes with the count of shells
+confinement-level-properties|I|50|def:confinement-level
+confinement-level-unique-local-constancy|R||repeats two general statements
+cemetery-group-remark|V||goes with cemetery-group
+lepton-seifert-cutoff-and-boson-bar-plancherel-order|V||a third way to three generations, by the windings 3, 5, 7
+borromean-pure-braid-uniqueness-and-neutron-orientation|S|150|why the Borromean word: up to six letters no other word joins three strands without linking two. Worth a place in the main text
+ontological-agnosticism|V||a mechanism that nothing uses
+torus-knot-prime-powers|V||torus-knot generators (#22610)
+force-knot-identification|S|250|only the part on electromagnetism stays (#22610)

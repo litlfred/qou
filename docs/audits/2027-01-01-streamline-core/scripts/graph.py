@@ -33,6 +33,16 @@ for b in B:
     if b['kind']=='proof' and b.get('of'):
         r=res(b['of'],b['p']); 
         if r: par[b['id']]=r
+# most proofs are named by their result (`proofs: [...]`) and carry no `of`
+for b in B:
+    for x in b.get('proofs') or []:
+        r=res(x,b['p'])
+        if r and L[r]['kind']=='proof': par.setdefault(r,b['id'])
+for b in B:
+    if b['kind']=='proof' and b['id'] not in par:
+        for u in b['uses']:
+            r=res(u,b['p'])
+            if r and r.split(':')[-1]==b['id'].split(':')[-1]: par[b['id']]=r; break
 def fold(E):
     F=C.defaultdict(set)
     for a,S in E.items():
