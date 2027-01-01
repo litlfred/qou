@@ -18,8 +18,8 @@ Let `A = End(X^{⊗n})`, `τ` the quantum trace, `E(w)` the central element with
 
     x(w) = τ(E w)² / (τ(1) · τ((E w)²)).
 
-- **It is the earlier chart.** On blocks of dimension `D_μ` and multiplicity `d_μ` it is `(Σ D t)² / (τ(1) Σ D t²/d)`. *Lean:* `channel_isCentreAverage` (if the channel idempotents span the centre, the element built from them is the centre average, so it exists) and `isCentreChart_iff_isChart`. The definition needs no shapes, so it covers `V`, `W`, `W ⊠ F`, `V ⊠ W` and lines.
-- **When it exists.** `E` exists and is unique if `A` is semisimple with split blocks and every `D_μ` and `d_μ` is non-zero. Uniqueness needs only that the trace form is nondegenerate on the centre (*Lean*). The chart exists when `τ(1)` and `τ((E w)²)` are non-zero. Existence of `E` is not proved in the new files.
+- **It is the earlier chart.** On blocks of dimension `D_μ` and multiplicity `d_μ` it is `(Σ D t)² / (τ(1) Σ D t²/d)`. *Lean:* `channel_isCentreAverage` (existence is proved from given channel idempotents that span the centre; that a universe has them is not joined to this Lean yet) and `isCentreChart_iff_isChart`. The definition needs no shapes, so it covers `V`, `W`, `W ⊠ F`, `V ⊠ W` and lines.
+- **When it exists.** `E` exists and is unique if `A` is semisimple with split blocks and every `D_μ` and `d_μ` is non-zero. Uniqueness needs only that the trace form is nondegenerate on the centre (*Lean*). The chart exists when `τ(1)` and `τ((E w)²)` are non-zero. That these conditions give `E` is a hand argument; the new files prove existence only from given channel idempotents.
 - **When it is one.** `x = 1` exactly when `τ((τ(1) E w − τ(w))²) = 0` (*Lean*). This says that `E w` is a scalar if no non-zero central element has a square of trace zero. That holds for real `q > 0` with real mean eigenvalues and positive dimensions. **Over a general field it can fail**, so there `x = 1` is weaker than "scalar".
 - **Invariance** (*Lean*): scaling by a unit, conjugation, trace-preserving isomorphism, and transposition (the dual object).
 - **A line** (*Lean*): every endomorphism of `L^{⊗n}` is a scalar, so `x = 1` and the cost is zero.
@@ -255,13 +255,16 @@ Owner decisions, 2027-01-01 (verbatim in `docs/coordination/owner-rulings.md`): 
 
 | statement | theorem |
 |---|---|
-| one coloured strand of degree two gives the present formula, finite sums, any commutative ring | `generalCost_single_two` |
+| one coloured strand of degree two gives the present formula, finite sums, any commutative ring in which `q − q⁻¹` is a unit | `generalCost_single_two` |
 | the same over all colours, real `q > 1`: equal to `towerMassS` | `tsum_strandCost_two` |
 | a held strand that acts by a scalar drops out | `generalCost_held` |
 | at degree three `[2] dim V_(a,b) = [a+1][b+1][a+b+2]` | `weylDim_three` |
-| the dimension of a colour grows at most like `Π (q^{c_m})^{l_m}`, and each bound state is larger than `q^{c_m}`; any ordered commutative ring, no fractions | `weylDim_le`, `lt_weylDim_single` |
+| the dimension of a colour grows at most like `Π (q^{c_m})^{l_m}`, and each bound state is larger than `q^{c_m}`; any ordered commutative ring in which the Weyl denominator is a unit | `weylDim_le`, `lt_weylDim_single` |
+| the same bound for the weight of a colour, if the dimensions of the bound states are units too | `strandWeight_le` |
 | the total weight of one strand is finite at **every** degree, `q > 1` | `strandWeight_summable` |
 | if `0 ≤ f ≤ B` and the charts lie in `[0, 1]`, the cost converges, and stopping early costs at most `B` times the weight left out | `strandCost_summable`, `strandCost_remainder` |
+
+In Lean `weylDim` is the Weyl formula by definition. That it is the quantum dimension of the object `V_l` is standard, and is not joined to the Lean yet.
 
 The infinite sum is proved for one coloured strand type. For several types only finite sums are in Lean.
 
@@ -325,6 +328,6 @@ Searched today; only search summaries were read, so none is quoted as a proof.
 
 ## 9. Open
 
-- Joining the splitting theorem of draft #22562 to `channel_isCentreAverage`, which then gives the centre average in every universe where the quantum integers that occur are units.
+- Joining the splitting theorem of draft #22562 to `channel_isCentreAverage`, which then gives the centre average in every universe where the quantum integers and the multiplicities that occur are units. The multiplicities are needed too: for three strands the shape `(2,1)` has `d = 2`, which is not a unit in characteristic 2. Two things are still missing from `exists_channels` for this: that the sums of its idempotents over each shape span the centre, and their traces.
 - Column removal for general labels, and a Lean proof for one-row colours. The places in the quoted papers.
 - A requirement from the universe that decides between the two slot functions. The owner keeps this open.
