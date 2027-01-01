@@ -7,7 +7,6 @@ export default proposition({
   uses: [
     "prop:beta-decay-transfer-matrix",
     "meqou-foundations:prop:transfer-element-identities",
-    "meqou-foundations:prop:hecke-transfer-matrix-identities",
     "def:typed-crossing-operator",
   ],
   authorNotes: [

@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-beta-decay-transfer-matrix",
     "papers/meqou-foundations/blocks/prop-transfer-element-identities",
-    "papers/meqou-foundations/blocks/prop-hecke-transfer-matrix-identities",
     "papers/meqou-standard-model/blocks/def-typed-crossing-operator"
   ],
   "tags": [
