@@ -50,6 +50,8 @@ export default chapter({
         "ggm-figure-eight-wronskian-all-indices-proof",
         "garoufalidis-wheeler-modularity-on-generators",
         "garoufalidis-wheeler-modularity-on-generators-proof",
+        "finite-bilateral-rothe",
+        "finite-bilateral-rothe-proof",
         "garoufalidis-wheeler-pochhammer-monodromy",
         "garoufalidis-wheeler-pochhammer-monodromy-proof",
         "fivetwo-level-seven-ladder",

@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Experimental reference energies for $\\mathrm{C}_6$ ring closure",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-chain-ring-comparison"
+    "papers/meqou-standard-model/blocks/rem-chain-ring-comparison"
   ],
   "tags": [
     "extracted-table"
