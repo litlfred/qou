@@ -2,7 +2,7 @@
  "computation": "alpha-cluster-volume-additivity",
  "description": "A>=5 atom->knot rule constraint quantification + alpha-cluster volume-additivity test: exact AME2020 back-outs, supra-linearity of the linear-chain cluster measure C(A+1,3) vs linear B, the p^Z n^N ordering gap (unassigned ppp/nnn carriers), and zero-fit additivity predictions for 6Li/7Li/8Be/9Be/11B/12C/14N/16O/19F from A<=4 cluster values. Research-queue item research-atom-to-knot-rule-A5plus.",
  "audit_only": true,
- "computedAt": "2027-01-01T02:01:27.017750+00:00",
+ "computedAt": "2027-01-01T13:20:42.986700+00:00",
  "engine": "mpmath",
  "inputs": {
   "m_e_MeV": {
@@ -278,10 +278,10 @@
  "allPassed": true,
  "scriptFile": "alpha_cluster_volume_additivity_probe.py",
  "scriptHash": "ea5b17ce2e71",
- "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
- "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+ "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
+ "commitSha": "8acede503fc052f745aeeddd6eddf04ebb3bdf2b",
  "durationMs": 0,
- "engineVersion": "mpmath 1.4.1",
+ "engineVersion": "mpmath 1.3.0",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808"
 }

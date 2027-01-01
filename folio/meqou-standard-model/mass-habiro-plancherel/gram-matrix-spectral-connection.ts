@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "rem:e-infinity-page-identifications",
+  interprets: "conj:e-infinity-page-identifications",
   label: "rem:gram-matrix-spectral-connection",
   title:
     "Gram matrix of Markov pairing $\\leftrightarrow$ Frobenius co-Casimir / $E_\\infty$ pairing",
@@ -13,7 +13,7 @@ export default remark({
     "spectral-sequence",
   ],
   uses: [
-    "rem:e-infinity-page-identifications",
+    "conj:e-infinity-page-identifications",
     "meqou-foundations:prop:q-laplacian-spectral-tower",
   ],
   authorNotes: [

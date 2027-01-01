@@ -1,8 +1,8 @@
-import { remark } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
-export default remark({
-  label: "rem:e-infinity-page-identifications",
-  renamedFrom: ["prop:e-infinity-page-identifications", "conj:e-infinity-page-identifications"],
+export default conjecture({
+  label: "conj:e-infinity-page-identifications",
+  renamedFrom: ["prop:e-infinity-page-identifications"],
   title:
     "$E_\\infty$-page identifications with the six mass-formula terms",
   lean: {
@@ -29,7 +29,7 @@ export default remark({
     requires: ["mpmath"],
   },
   authorNotes: [
-    { kind: "status", date: "2027-01-01", body: "Now a remark (owner card 2027-01-01, \"A Yes, one rule (Recommended)\"; conjecture backlog, epic qou-cj90): the classes $E_\\infty^{p,*}(T_w)$ and their pairing with the trace are not defined in the corpus, so the correspondence of terms and pages is a reading. The Lean context it cites is inhabited trivially (caveat below) and proves nothing about it. The note of 2026-12-01 named `conj:jet-prefix-gb-filtration`, which is now the definition `def:jet-prefix-block-idempotent`; it is in the Recycle Bin, retired-blocks/conjecture-lot-2027-01-01." },
+    { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:jet-prefix-gb-filtration` (owner: propagation runs both ways). Flip back when `conj:jet-prefix-gb-filtration` is proved." },
     {
       kind: "caveat",
       date: "2026-11-24",

@@ -179,11 +179,12 @@ section and §4 differ, this section is what the pull request contains.
   on `q` is the classical one (the Jones–Wenzl idempotent on `k−1` strands has trace a multiple
   of `[k]_q`); it is cited, not proved in Lean. On the braid generators, kernel = radical is
   `JimboActionKernel.ker_jimbo_eq_traceRadicalIdeal`.
-- **Conjecture 5** is now `rem:crystal-basis-resolves-mass-tower-open-problems` and
-  **conjecture 3** is now `rem:e-infinity-page-identifications` (its note of 2026-12-01 is
-  dropped). Only the `.ts` of conjecture 3 changed, so #22272, which edits its `.md`, does not
-  conflict. Rename records: `renamedFrom` in both blocks, audit events `ae-2027-01-01-001` and
-  `-002`; the blocks that cite them are updated.
+- **Conjecture 5** is now `rem:crystal-basis-resolves-mass-tower-open-problems`. Rename record:
+  `renamedFrom` in the block, audit event `ae-2027-01-01-001`; the blocks that cite it are
+  updated.
+- **Conjecture 3** (`conj:e-infinity-page-identifications`) is approved to become a remark but
+  is **not changed in this pull request**: it waits for #22272, which edits the same block
+  (swarm manager #2, 2027-01-01 13:17Z).
 - **Old text:** Recycle Bin, `fsh-guts/retired-blocks/conjecture-lot-2027-01-01/` (commit
   `58dfd14ac7` on `cat/cat-harness/fsh-guts`).
 - **Not done:** `folio/meqou-annexes/notation/definition-index.md` still lists the two old

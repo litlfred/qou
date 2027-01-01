@@ -3,8 +3,8 @@
   "description": "Tests whether the Masbaum cyclotomic coefficient mixed-sign supplies the \u0394_\u03bb row-grading sign (-1)^{n(\u03bb)}. Identity sgn(w_0^{S_{\u03bb'}})=(-1)^{n(\u03bb)} confirmed; cyclotomic sign is per-integer-n while \u0394_\u03bb sign is per-partition \u2014 index-matching wall. scope-(a): needs GS-filtration refinement (qou-my68). No fit; no c_k.",
   "audit_only": true,
   "tier": "symbolic-exact (partition combinatorics)",
-  "computedAt": "2027-01-01T00:19:07.993240+00:00",
-  "commitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+  "computedAt": "2027-01-01T13:20:49.767224+00:00",
+  "commitSha": "8acede503fc052f745aeeddd6eddf04ebb3bdf2b",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "deltalambda_cyclotomic_sign_map_probe.py",
@@ -88,7 +88,7 @@
     ],
     "relatedPrune": "Option-E PROBE-4 KL-positivity (QOU.BraidsAndKnots.deltaSign_mixed); Nakayama refutation (deltalambda-grho-nakayama-morphism)"
   },
-  "scriptCommitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
+  "scriptCommitSha": "4e3a626fa8fc5a00b3f1fd87e65062279b2413e6",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

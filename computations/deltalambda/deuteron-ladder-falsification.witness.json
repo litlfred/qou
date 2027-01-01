@@ -2,7 +2,7 @@
  "computation": "deuteron-ladder-falsification",
  "description": "R10 falsification test of the R9 'resonance at k=A_light' reading. Deuteron ladder (6Li/10B/14N/18F, A_light=2) Model-G miss, computed with the SAME R8/R9 ledger (b + 14N reused from committed witnesses; 10B/18F/13C/17O deficits fresh from vendored AME2020). Pre-registered: resonance => peak at k=2; falsifier => peak at k=3 (fixed 3-alpha Brunnian onset). Result: peak at k=3 on the deuteron ladder AND the triton ladder AND the neutron (A_light=1) ladder \u2014 the peak is FIXED at k=3, does not track A_light; resonance FALSIFIED. R9's P1/P2 structural prunes stand. Falsification test, not a fit; nothing recomputed beyond the fresh AME deficits; nothing wired.",
  "audit_only": true,
- "computedAt": "2027-01-01T02:01:29.245353+00:00",
+ "computedAt": "2027-01-01T13:20:43.526500+00:00",
  "engine": "mpmath (witness-fed; no new tr_M compute)",
  "inputs": {
   "model_G_source": "alpha-activation-brunnian.witness.json (committed; 6Li/14N/9Be misses reused, ledger reused)",
@@ -128,8 +128,8 @@
  "allPassed": true,
  "scriptFile": "deuteron_ladder_falsification_probe.py",
  "scriptHash": "8f5d95bbf172",
- "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
- "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
+ "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
+ "commitSha": "8acede503fc052f745aeeddd6eddf04ebb3bdf2b",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
