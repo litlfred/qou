@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Cancellation in the ratio of parent and daughter Markov traces",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-markov-trace-factorization"
+    "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation"
   ],
   "examples": [
     "papers/meqou-empirics/blocks/ex-hadron-half-life-verification",

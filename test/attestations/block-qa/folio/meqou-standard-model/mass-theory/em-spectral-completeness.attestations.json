@@ -187,6 +187,22 @@
         },
         "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
         "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "e4c6f940089f",
+          "ts": "d6454a17eceb",
+          "lean": "85ab04775efc",
+          "lean_statement": "26387f86ce84"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [
