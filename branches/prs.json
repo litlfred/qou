@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:09:38Z",
- "generatedBy": "preview-index.yml run 53192685562",
+ "generatedAt": "2027-01-01T20:12:52Z",
+ "generatedBy": "preview-index.yml run 53193105499",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,6 +95,127 @@
  },
  "prs": [
   {
+   "number": 22592,
+   "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ad792df3dc3799497d4802e2a1e4100fd350b728",
+   "branch": "claude/mass-organic-conjecture-sort-2027-01-01",
+   "updatedAt": "2027-01-01T20:12:31Z",
+   "createdAt": "2027-01-01T20:12:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22591,
+   "title": "List the six assumptions behind the muon's mass and prove that none is forced",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "7e7de2059b2b7a620785258c70f3fb05c9c5d824",
+   "branch": "claude/muon-choice-assumptions-2027-01-01",
+   "updatedAt": "2027-01-01T20:12:31Z",
+   "createdAt": "2027-01-01T20:12:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMJaUpbc3CELWjd8izDQyp3M"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "d929aac8571f1e40a3308482f861e1addb4063f3",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T20:11:57Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22590,
+   "title": "Label choices fixed by the Standard Model axioms as \"SM axioms\"",
+   "stage": "ready",
+   "labels": [],
+   "head": "03fb3e3ea7e19770e24f07be05e930bf3c54b955",
+   "branch": "claude/sm-axioms-label-2027-01-01",
+   "updatedAt": "2027-01-01T20:11:55Z",
+   "createdAt": "2027-01-01T20:11:54Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM8AQvvFaTWi7uZa6tHXy1Cv"
+   }
+  },
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "67be44ee6b544e722f294343f1e40fbd45783647",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T20:11:39Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22563,
+   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
+   "stage": "ready",
+   "labels": [],
+   "head": "8d10f085d3a2b5580144e96002511ea9acc20149",
+   "branch": "claude/scorecard-show-every-version-2027-01-01",
+   "updatedAt": "2027-01-01T20:11:06Z",
+   "createdAt": "2027-01-01T19:06:16Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22582,
+   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "4021c6784dff173c3d6717860db3a1910c9a6480",
+   "branch": "claude/charge-line-stokes-figure-2027-01-01",
+   "updatedAt": "2027-01-01T20:10:51Z",
+   "createdAt": "2027-01-01T19:49:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "ready",
+   "labels": [],
+   "head": "e076e161fa6e1ef5958a0316a5ca089690a3d390",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T20:09:47Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
    "number": 22575,
    "title": "Extended Bloch group over any commutative ring; Rogers relations on rational cuts",
    "stage": "draft",
@@ -110,36 +231,6 @@
    }
   },
   {
-   "number": 22568,
-   "title": "Predicted spectra under the one rule: annular blob to proposition + reading, Bohr closure and Hartree to remarks (owner card)",
-   "stage": "ready",
-   "labels": [],
-   "head": "e548844e1d72914e93fbea13795e0c39b46aff44",
-   "branch": "claude/predicted-spectra-relabels-2027-01-01",
-   "updatedAt": "2027-01-01T20:09:05Z",
-   "createdAt": "2027-01-01T19:12:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22582,
-   "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
-   "stage": "draft",
-   "labels": [],
-   "head": "f7fef6d4731be5bbc74796a2186fc73e373681bc",
-   "branch": "claude/charge-line-stokes-figure-2027-01-01",
-   "updatedAt": "2027-01-01T20:08:19Z",
-   "createdAt": "2027-01-01T19:49:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22579,
    "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
    "stage": "ready",
@@ -152,23 +243,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
-   }
-  },
-  {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "c527abc585705d75aef6e6b78ddd456e0b1358dc",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T20:05:50Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
    }
   },
   {
@@ -214,36 +288,6 @@
    }
   },
   {
-   "number": 21481,
-   "title": "Area law for SU(3) at every coupling on a lattice of fixed width (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "8a43c9adba0bab94e8ab201abb17f4e55f6b16e1",
-   "branch": "claude/confinement-every-coupling-slab-2026-12-28",
-   "updatedAt": "2027-01-01T20:03:04Z",
-   "createdAt": "2026-12-29T08:00:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
-   "number": 21480,
-   "title": "The Haar state of SU_q(3) exists and is unique (Lean)",
-   "stage": "ready",
-   "labels": [],
-   "head": "dd1442fbba596b2ff015b69187c6443e2288aa54",
-   "branch": "claude/confinement-suq3-haar-existence-2026-12-28",
-   "updatedAt": "2027-01-01T20:03:02Z",
-   "createdAt": "2026-12-29T08:00:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
-  },
-  {
    "number": 22588,
    "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
    "stage": "ready",
@@ -259,32 +303,6 @@
    }
   },
   {
-   "number": 22587,
-   "title": "Lean: perfect pairing of level i with level 4 \u2212 i (volume duality, inverse half at k = 4)",
-   "stage": "ready",
-   "labels": [],
-   "head": "9e7d648ce9daf122a22ff981ab78f503a6937622",
-   "branch": "claude/volume-duality-inverse-2027-01-01",
-   "updatedAt": "2027-01-01T19:56:52Z",
-   "createdAt": "2027-01-01T19:56:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22586,
-   "title": "Koszul pair of a strand, and a map of where each piece comes from",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ba49ea23f11d711f885407f35a84370ec8e30ab8",
-   "branch": "claude/where-each-piece-comes-from-2027-01-01",
-   "updatedAt": "2027-01-01T19:55:51Z",
-   "createdAt": "2027-01-01T19:55:02Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22554,
    "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
    "stage": "draft",
@@ -295,21 +313,6 @@
    "createdAt": "2027-01-01T18:47:33Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22585,
-   "title": "The Bloch class of the figure-eight's geometric tetrahedra is 2[\u03b6]",
-   "stage": "ready",
-   "labels": [],
-   "head": "43f5f8fd7587cb71398ceaebea68419b3f1ea30e",
-   "branch": "claude/fig8-bloch-class-2027-01-01",
-   "updatedAt": "2027-01-01T19:53:48Z",
-   "createdAt": "2027-01-01T19:53:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
   },
   {
    "number": 22507,
@@ -558,27 +561,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22563,
-   "title": "Scorecard: list every computed version instead of the one nearest the measurement",
-   "stage": "ready",
-   "labels": [],
-   "head": "8025004c88a39c8523e3503ebb272c5fcde1ddd5",
-   "branch": "claude/scorecard-show-every-version-2027-01-01",
-   "updatedAt": "2027-01-01T19:17:21Z",
-   "createdAt": "2027-01-01T19:06:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
    },
    "checks": {
     "preflight": "ok",
@@ -1021,27 +1003,6 @@
    }
   },
   {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "4d53b3e813f308f3aa274aba40a9fe3727cbc320",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T18:50:20Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22555,
    "title": "One-rule: the Cottingham two-scale split becomes a definition (qou-ef88)",
    "stage": "ready",
@@ -1057,27 +1018,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "ready",
-   "labels": [],
-   "head": "e475544e60ae13cdc9b0cdb4bbb860709aae888a",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T18:48:18Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
