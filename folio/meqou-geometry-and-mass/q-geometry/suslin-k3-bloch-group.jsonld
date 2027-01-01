@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-suslin-k3-bloch-group",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:suslin-k3-bloch-group",
+  "kind": "theorem",
+  "title": "Suslin's theorem relating rational $K_3(R)$ modulo symbols to the Bloch group $B(R) \\otimes \\mathbb{Q}$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-suslin-k3-bloch-group"
+  ],
+  "cites": [
+    "references/suslin1991",
+    "references/loday1976"
+  ],
+  "tags": [
+    "bloch-group",
+    "k-theory",
+    "suslin",
+    "milnor-symbol",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:MilnorSymbol.exists_suslinEquiv",
+  "text": "suslin-k3-bloch-group.md",
+  "provenance": "authored"
+}

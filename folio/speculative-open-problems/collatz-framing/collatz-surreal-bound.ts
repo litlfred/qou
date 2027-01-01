@@ -10,7 +10,7 @@ export default remark({
     "meqou-foundations:prop:q-affine-balanced-holonomy",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
-    "meqou-annexes:lem:surreal-squeeze",
+    "meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze",
     "meqou-annexes:rem:conway-normal-form",
     "meqou-annexes:rem:calculus-up-to-epsilon",
   ],

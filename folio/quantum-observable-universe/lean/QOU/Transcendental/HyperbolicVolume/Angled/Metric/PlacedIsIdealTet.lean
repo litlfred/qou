@@ -30,7 +30,7 @@ theorem isIdealTet_of_placed {n : ℕ} (D : PlacedIdealGluing n) (hC : D.FaceCon
     (he : ∀ x k, x.coord k = 0 ↔ faceVal D (e x).1.1 (i, 1) k = 0) :
     IsIdealTet (fun j => D.angleOf (i, j)) fun x => vecHomeo.symm (e x).1 := by
   obtain ⟨act_i, act_mul, act_one, -⟩ := act_props
-  obtain ⟨D₀, h1, h2, -, T₀, hv₀, hT₀, -⟩ := exists_angleFrames hC.wellFormed hp
+  obtain ⟨D₀, h1, h2, -, T₀, hv₀, hT₀, -⟩ := exists_angleFrames hC.wellFormed hp.pos hp.tet
   let T : Frame :=
     { v := fun m => D.vtx (i, m)
       w := fun _ => 1

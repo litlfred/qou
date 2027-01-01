@@ -122,6 +122,22 @@
         "reviewed_sha": "0644b69d29baeb1c1a5686d98285b8bbd2f720ac",
         "evidence": "Steps 1-4 (chi21 equal, chi3 and chi111 differences, convention-D trace split, trace difference in the trivial channel) match QOU.MassTheory.NucleonCharacterChannels chi21_neutron_eq_proton, chi3_neutron_sub_proton, chi111_neutron_sub_proton, markov_trace_split_conventionD, markov_trace_neutron_sub_proton, chi3_twoProton, stated for doubled nucleons 2p, 2n with q*qi=1 and w(q^2+1)=1, as the proof says. Hand-checked the sigma0 sigma1 sigma0 basis case and the sign-channel algebra.",
         "notes": "minor: Step 5 (sign for q>1 and the E0 reading of Q_beta) is outside this module; the positivity is proved in neutron_qvalue_symbolic and markov_trace_neutron_eq_proton_iff."
+      },
+      {
+        "field_hash": {
+          "md": "cabc6c9d0580",
+          "ts": "0c0bde80f040",
+          "lean": "881a4ce990ae",
+          "lean_statement": "6c5b74776da6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
+        "notes": "Re-review by the editor of PR #22488, not an independent review. Only the quoted title of a linked definition changed (in -> over the exceptional divisor). The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
       }
     ],
     "proof-statement-integrity": [

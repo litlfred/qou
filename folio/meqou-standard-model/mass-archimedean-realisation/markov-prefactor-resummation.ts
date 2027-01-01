@@ -10,7 +10,7 @@ export default proposition({
   uses: [
     "meqou-foundations:thm:markov-trace-ring-level",
     "prop:jones-markov-weights-unique",
-    "prop:explicit-alpha-k-h3",
+    "meqou-geometry-and-mass:prop:hecke-h3-explicit-stratum-prefactors",
   ],
   cites: ["jones1987", "geckpfeiffer2000"],
   tags: ["alpha-k", "markov-trace", "resummation", "geometric-series", "q-dilogarithm"],

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-unitary-rephasing-quartet-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:unitary-rephasing-quartet-obstruction",
+  "kind": "proposition",
+  "title": "Rephasing quartets of unitary matrices and the threshold $n = 3$",
+  "tags": [
+    "algebra",
+    "unitary-matrix",
+    "rephasing",
+    "involution",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.MixingPhase.mixing_phase_three_generations",
+  "text": "unitary-rephasing-quartet-obstruction.md",
+  "provenance": "authored"
+}

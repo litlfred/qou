@@ -112,24 +112,24 @@ def main():
     print("=" * 72)
     print(" α_EM⁻¹ HABIRO / FULL-JONES candidates  vs  CODATA 137.035999084")
     print("=" * 72)
-    print(f"  q₀ = {float(q):.14f}")
-    print(f"  [9]_q  = {float(bra9):.8f}    V(T(2,9))(q₀) = {float(V_T29):.8f}")
-    print(f"  [10]_q = {float(bra10):.8f}    V(T(3,5))(q₀) = {float(V_T35):.8f}")
-    print(f"  Bring shift 2/(3π) = {float(bring_shift):.10f}")
+    print(f"  q₀ = {mp.nstr(q, 16)}")
+    print(f"  [9]_q  = {mp.nstr(bra9, 10)}    V(T(2,9))(q₀) = {mp.nstr(V_T29, 10)}")
+    print(f"  [10]_q = {mp.nstr(bra10, 10)}    V(T(3,5))(q₀) = {mp.nstr(V_T35, 10)}")
+    print(f"  Bring shift 2/(3π) = {mp.nstr(bring_shift, 12)}")
     print()
     print(f"  {'identification':52s} {'α⁻¹':>12s} {'no-shift Δ':>12s} {'+Bring Δ':>12s}")
     results = {}
     for name, alpha_inv in candidates.items():
-        err_noshift_ppm = float((alpha_inv - CODATA_alpha_inv) / CODATA_alpha_inv * 1e6)
+        err_noshift_ppm = float((alpha_inv - CODATA_alpha_inv) / CODATA_alpha_inv * 1e6)  # float64-ok: frozen witness JSON float err_no_shift_ppm (zero-drift)
         with_shift = alpha_inv + bring_shift
-        err_shift_ppm = float((with_shift - CODATA_alpha_inv) / CODATA_alpha_inv * 1e6)
+        err_shift_ppm = float((with_shift - CODATA_alpha_inv) / CODATA_alpha_inv * 1e6)  # float64-ok: frozen witness JSON float err_with_bring_ppm (zero-drift)
         results[name] = {
             "alpha_inv": mp.nstr(alpha_inv, 12),
             "alpha_inv_plus_bring": mp.nstr(with_shift, 12),
             "err_no_shift_ppm": err_noshift_ppm,
             "err_with_bring_ppm": err_shift_ppm,
         }
-        print(f"  {name:52s} {float(alpha_inv):>12.6f} "
+        print(f"  {name:52s} {mp.nstr(alpha_inv, 9):>12} "
               f"{err_noshift_ppm:>+10.2f} ppm {err_shift_ppm:>+10.4f} ppm")
 
     # ─── Honest read ────────────────────────────────────────────────────
