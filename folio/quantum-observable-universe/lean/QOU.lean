@@ -16738,6 +16738,7 @@ import MathlibExt.BringSchottkyPolynomial
 import MathlibExt.BringTessellationCentres
 import MathlibExt.KleinLinInjective
 import MathlibExt.FormChannels
+import MathlibExt.BraidedExteriorSelfDual
 import MathlibExt.NormalizerQuotient
 import MathlibExt.LinearTensorCategory
 import MathlibExt.LinearTensorFibre
