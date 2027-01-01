@@ -5394,7 +5394,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ew_ft_pred, 2)} s` | `{_fmt_fixed(ew_ft_exp, 2)} ± {_fmt_fixed(ew_ft_unc, 2)} s` | "
             f"**`{_fmt_rel_human(ew_ft_rel)}`** | `{_fmt_ppq(ew_ft_rel)}` | **`{_fmt_fixed(ew_ft_pull, 2, signed=True)}σ`** | "
             f"{ew_sel}, "
-            f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
+            f"[`rem:inner-gamma-w-radiative-box-beta-shift`](folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
             f"`166.7x` error reduction over tree-level `+1.34%` (Hardy–Towner 2020); agreement {_ag(None, ew_ft_pull)} |"
         ),
         (
@@ -5410,7 +5410,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(ew_tn_pred, 2)} s` | `878.4 ± 0.5 s` (`887.7 ± 2.2 s` beam) | "
             f"`{_fmt_rel_human(ew_tn_rel)}` | `{_fmt_ppq(ew_tn_rel)}` | `{_fmt_fixed(ew_tn_pull, 1, signed=True)}σ` | "
             f"{ew_sel}, "
-            f"[`conj:inner-gamma-w-radiative-box-beta-shift`](folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
+            f"[`rem:inner-gamma-w-radiative-box-beta-shift`](folio/meqou-empirics/observations/inner-gamma-w-radiative-box-beta-shift-conjecture.md): "
             f"sits strictly between bottle (`878.4 s`) and beam (`887.7 s`), `-0.40 s` from the `883.05 s` midpoint; uses the literature Wilkinson (1982) phase-space factor $f_C$ (built on the measured $\\Delta m_{{np}}$; row F25, External input) |"
         ),
         (

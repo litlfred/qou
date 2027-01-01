@@ -38,6 +38,12 @@ proton σ₀ divergence is sign-independent for finiteness; we report both.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import sys
@@ -378,13 +384,13 @@ def main():
 
     print("\n=== genuine derived V̂_i (std) ===")
     for n, d in vhat.items():
-        print(f"  {n}: g0={float(d['g0']):.6f}  g1={float(d['g1']):.6f}  "
-              f"∏={float(d['g0']*d['g1']):.6f}  (q₀={float(q):.5f})")
-    print(f"  p/n g0 signal: {float(out['pn_signal_g0_relative'])*100:.2f}%")
+        print(f"  {n}: g0={_df(d['g0']):.6f}  g1={_df(d['g1']):.6f}  "
+              f"∏={_df(d['g0']*d['g1']):.6f}  (q₀={_df(q):.5f})")
+    print(f"  p/n g0 signal: {_df(out['pn_signal_g0_relative'])*100:.2f}%")
     print("\n=== candidate 2 singularity class ===")
     print(" ", analytic["singularity_class"])
-    print(f"  Li_2^q continued at proton g0 (|V̂|={float(v0p):.4f}>q₀): "
-          f"re={float(mp.re(cont_v0)):.6f} im={float(mp.im(cont_v0)):.6f}")
+    print(f"  Li_2^q continued at proton g0 (|V̂|={_df(v0p):.4f}>q₀): "
+          f"re={_df(mp.re(cont_v0)):.6f} im={_df(mp.im(cont_v0)):.6f}")
     print("\n=== raw dimensionless towers (T1+T2+T3) ===")
     for cname, d in towers.items():
         for nuc in ("proton", "neutron"):
@@ -394,7 +400,7 @@ def main():
     print("\n=== p/n signal per candidate ===")
     for cname, d in out["pn_signal_per_candidate"].items():
         if "pn_relative" in d:
-            print(f"  {cname:22s} p/n={float(d['pn_relative'])*100:+.3f}%")
+            print(f"  {cname:22s} p/n={_df(d['pn_relative'])*100:+.3f}%")
         else:
             print(f"  {cname:22s} (divergent)")
 
