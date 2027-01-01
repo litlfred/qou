@@ -10,7 +10,7 @@ $$
 
 It is not a statement that can be proved or refuted, because the restriction $\tau|_{\mathrm{obs}}$ to observable scales is not defined in this paper. Without a fixed $G_{\mathrm{arch}}$ the containment is empty, since any group can be enlarged to receive an injection.
 
-**Where the three factors come from.** They are not selected here. Axiom **S0** of [the Standard Model](#meqou-standard-model:def:standard-model) has one strand $W$ of degree three, one strand $V$ of degree two and one line $L$, and each of these sectors gives one factor. What the reading adds is that the three factors survive at observable scales.
+**Where the three factors come from.** They are not selected here. Axiom **S0** of [the Standard Model](#meqou-standard-model:def:standard-model) has one strand $W$ of degree three, one strand $V$ of degree two and one line $L$, and each of these sectors is identified with one factor. What the reading adds is that the three factors survive at observable scales.
 
 The reading is deliberately *containment*, not isomorphism: the truncation may carry symmetry beyond the Standard Model factors, and the global form of the physical gauge group is $(\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\Gamma$ with $\Gamma \subseteq \mathbb{Z}_6$ undetermined by current experiment \cite{tong2017}; an isomorphism claim would overstate both what the framework supports and what experiment fixes. A completed derivation would, conversely, have to predict $\Gamma$ — a sharper falsifiable output than the containment itself.
 

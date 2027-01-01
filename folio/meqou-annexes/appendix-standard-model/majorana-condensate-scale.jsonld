@@ -14,6 +14,7 @@
   "kind": "definition",
   "title": "Majorana scale of the full-twist $B - L$ condensate, with exponent $k$",
   "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/prop-hecke-relations-from-braiding",
     "papers/meqou-foundations/blocks/prop-full-twist-twists",

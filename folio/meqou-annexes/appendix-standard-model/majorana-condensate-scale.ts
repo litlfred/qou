@@ -10,6 +10,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
+    "meqou-standard-model:def:standard-model",
     "meqou-foundations:def:aether-parameter",
     "meqou-foundations:prop:hecke-relations-from-braiding",
     "meqou-foundations:prop:full-twist-twists",

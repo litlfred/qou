@@ -8,6 +8,7 @@ export default definition({
     ref: "qou:QOU.StandardModel.StrongCPFluxPremise.PerGenerationZ5ChargePremise",
   },
   uses: [
+    "meqou-standard-model:def:standard-model",
     "conj:ckm-three-plus-one-lines",
     "prop:even-strand-generation",
     "thm:nearest-neighbor-complex-cayley-su3",

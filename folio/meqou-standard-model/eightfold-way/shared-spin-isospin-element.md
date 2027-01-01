@@ -6,4 +6,4 @@ with depletion factor $d$ (on the axial row, $d = [3]_q/[2]_q^2$). At $q^2 = 1$ 
 
 What is proved is the braid side: on the nucleon, every such component is a multiple of one fixed operator, so the two channels' elements are always proportional. What the choice adds is the dictionary: the proportionality constant is set to $1$, so the two channels read the same $G$.
 
-Exact equality is stronger than large-$N_c$ QCD supports. The values $3 - 4/[3]_q$ and $5/3$ that the magnetic and axial rows of the accuracy tables use are [equal only at $q^2 = 1$](#prop:shared-g-within-large-nc-band), so those two rows do not follow this choice together.
+Exact equality is stronger than large-$N_c$ QCD supports. The values $3 - 4/[3]_q$ and $5/3$ that the magnetic row and the $5/3$ axial row of the accuracy tables use are [equal only at $q^2 = 1$](#prop:shared-g-within-large-nc-band), so those two rows do not follow this choice together. A second axial row, the shared-$G$ form, reads the element of the magnetic row.

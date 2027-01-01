@@ -9,6 +9,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
+    "meqou-standard-model:def:standard-model",
     "prop:higgs-pair-on-strand-sets",
     "prop:swap-pair-flat-direction",
     "prop:colour-free-projector",

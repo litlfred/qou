@@ -14,7 +14,7 @@
   "kind": "proof",
   "title": "Proof of the comparison of the two elements",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-shared-spin-isospin-element"
+    "papers/meqou-standard-model/blocks/prop-shared-g-within-large-nc-band"
   ],
   "leanRef": "qou:QOU.StandardModel.SpinIsospinTwoElements.two_elements_compared",
   "leanVerified": true,
