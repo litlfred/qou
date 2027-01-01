@@ -26,7 +26,7 @@ export default prose({
     "meqou-foundations:tbl:intro-sm-26-parameters",
     "prop:qou-flat-d4-operator-exhaustion",
     "thm:gqou-multiindex-transfer-and-quantum-pressure-unification",
-    "prop:tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-standard-model:prop:transfer-matrix-identities",
     "meqou-foundations:prop:kron-reduction",

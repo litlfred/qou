@@ -129,6 +129,7 @@ export default chapter({
         "em-coupling-fixed-point-proof",
         "alpha-em-form-b-c-pin-sensitivity-comparison",
         "adstar-generic-homology-rhombus-and-small-t-window-comparison",
+        "multiscale-block-spin-and-ir-safe-sunset-comparison",
       ],
     }),
     section({

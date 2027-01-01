@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T18:41:45.558445+00:00",
-  "commitSha": "819da7cb2ddcbc6b3f4282f861b113d008534c17",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:15:15.710436+00:00",
+  "commitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "assertions": [
     {
       "name": "sympy_zero_defects",
@@ -76,11 +76,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 51,
+  "durationMs": 40,
   "computation": "jwst-dja-population-allsky-patch",
   "scriptFile": "jwst_dja_population_allsky_patch_probe.py",
-  "scriptHash": "19c3cfc9715e",
-  "scriptCommitSha": "819da7cb2ddcbc6b3f4282f861b113d008534c17",
+  "scriptHash": "bdee0e00d607",
+  "scriptCommitSha": "86c4c96cb51a1c14054c6628463af4065a1c62a1",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 85,
@@ -88,13 +88,15 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

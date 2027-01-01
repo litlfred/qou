@@ -190,6 +190,23 @@
         "severity": "minor",
         "evidence": "Lean optimal_nf_prefix_closed_count (sibling .lean; recompiled, no sorry, axioms propext, Classical.choice, Quot.sound) proves the count of surviving words for its own rules; the text differs in three places. (1) DEFINITION OF I_9 IN THE PROOF: 'Under I_9 a word w sigma_j is absorbed when its prefix w lies in S' omits 'of length at least 2', which both def:gs-quotient-ideals-I8-I9 and Lean IsI9Absorbable (w.length >= 2) require. As written, sigma_j = 1 sigma_j has prefix 1 in S by hypothesis 2, so every generator is absorbed and only 1 survives. This contradicts the later sentence 'both rules only absorb words of length 2 or more' and the theorem. The idea paragraph repeats it: a single generator does have a proper prefix, the empty word. (2) CLASS OF WORDS: the statement takes S to be any finite set of words, but the linked definition absorbs only REDUCED words. With A = 2, S = {1, sigma_0, sigma_0 sigma_0} satisfies both hypotheses, sigma_0 sigma_0 is not reduced, so under the linked definition it survives and the conclusion fails. Lean IsI8Absorbable and IsI9Absorbable have no reducedness condition. (3) LAST CLAUSE: 'so a normal form supported on S has, after the quotient, exactly A terms', with coefficients c_0, ..., c_{A-1}, is inside the theorem. Lean has lists of words only: no algebra element, no coefficient and no quotient map. Neither text nor definition says what happens to the coefficient of an absorbed word or that the c_i are non-zero; a normal form whose support is a proper subset of S can have fewer terms. What is proved is that exactly A words survive.",
         "notes": "Everything else matches: A >= 2, prefix-closure (equivalent to the Lean form because 1 is in S), bounded letters, all generators present, survivors exactly 1, sigma_0, ..., sigma_{A-2}, A distinct words. Smallest repair: in the statement say 'finite set of reduced words' (Lean covers it) and 'so exactly A words of the support survive'; in the proof restore 'of length at least 2' in the rule and say 'too short to have a non-empty proper prefix'. In the .ts, validation 'stub' and the note 'archimedean specialisation over R' are false of this Lean."
+      },
+      {
+        "field_hash": {
+          "md": "ea2fcf737d80",
+          "ts": "32ae85b805c7",
+          "lean": "297807afdaea",
+          "lean_statement": "b6176053ab06"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2b7cee2365f5184c3156049ee9c0888258e8b9e",
+        "evidence": "Sibling .lean recompiled: exit 0, no sorry; #print axioms optimal_nf_prefix_closed_count gives propext, Classical.choice, Quot.sound. Clause by clause: A >= 2 is hA. Letters sigma_0..sigma_{A-2} is h_bounded (g < A-1). Hypothesis 1 (w sigma_j in S implies w in S) implies IsPrefixClosed; checked by compiling the theorem in the .md form from the Lean one. Hypothesis 2 is h_nil and h_gen. The Lean does not ask that words be reduced, so it covers the stated case of reduced words. I_8 and I_9 relative to S, in the theorem's linked definition and in the proof, are IsI8Absorbable and IsI9Absorbable, with length at least 2 in I_9. Conclusion: survivors are exactly 1, sigma_0, ..., sigma_{A-2} (the iff with standardBasis (A-1)), and they are A words (length = A; the list has no repeats, checked separately, and the proof says distinct). Proof: both rules are stated correctly; long words absorbed, short words survive, and the count are each argued correctly, by the same route as the Lean. Non-vacuous: A = 3, S = {1, sigma_0, sigma_1, sigma_0 sigma_1} meets every hypothesis (compiled) and has an absorbed word. The paragraph after the theorem is true: it restricts the normal form to the surviving words and keeps their coefficients; it is outside the theorem and not claimed as proved in Lean. The three mismatches of the previous fail are gone.",
+        "notes": "Not part of the verdict: the .ts title names only prefix-closure, which alone is not enough (S = {1} leaves one word); the theorem itself states both hypotheses. The second .ts author note (specialisation over R) is false of this Lean, as the first note says. The .lean header cites QOU/Archimedean/OptimalNF.lean, which is no longer at that path."
       }
     ],
     "proof-statement-integrity": [
