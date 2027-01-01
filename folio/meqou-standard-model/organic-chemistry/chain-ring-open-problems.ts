@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:chain-ring-comparison",
+  interprets: "rem:chain-ring-comparison",
   label: "rem:chain-ring-open-problems",
   title: "Open problems: molecular-scale $q$, Hückel's rule, heteroatoms",
   tags: [
@@ -13,7 +13,7 @@ export default remark({
     "alexander-polynomial",
   ],
   uses: [
-    "conj:chain-ring-comparison",
+    "rem:chain-ring-comparison",
     "meqou-foundations:def:aether-parameter",
     "def:threading-link",
   ],
