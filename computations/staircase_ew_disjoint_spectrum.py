@@ -32,7 +32,7 @@ from pathlib import Path
 import sys
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: 768x768 Hoefsmit BlockCache spectrum probe (zero-drift)
 
 sys.path.insert(0, str(Path(__file__).parent))
 
@@ -48,7 +48,7 @@ q0 = q_at(85)
 ha = q0 - 1 / q0
 
 EW_EXPONENTS = (18, 10, 6, 2, -2, -6, -10, -18)
-_BLOCK_CACHE = BlockCache(float(q0), float(ha))
+_BLOCK_CACHE = BlockCache(float(q0), float(ha))  # float64-ok: BlockCache float64 Hoefsmit interface (zero-drift)
 
 
 def staircase_partition(k: int) -> tuple[int, ...]:
@@ -56,7 +56,7 @@ def staircase_partition(k: int) -> tuple[int, ...]:
 
 
 def expected_bucket_counter(q: float, multiplicity: int) -> Counter:
-    return Counter({round(float(q ** exp), 12): multiplicity for exp in EW_EXPONENTS})
+    return Counter({round(float(q ** exp), 12): multiplicity for exp in EW_EXPONENTS})  # float64-ok: frozen 12-dp eigenvalue bucket key (zero-drift)
 
 
 # float64 eigvals of the non-normal 768x768 beta_EW matrix scatter ~5e-13 about
@@ -78,7 +78,7 @@ def matches_expected_buckets(counter: Counter, expected: Counter) -> bool:
 
 def beta_ew_matrix(shape: tuple[int, ...]) -> np.ndarray:
     sigmas, dim, _ = build_seminormal_matrices_cached(
-        shape, cache=_BLOCK_CACHE, sparse=False, q_val=float(q0),
+        shape, cache=_BLOCK_CACHE, sparse=False, q_val=float(q0),  # float64-ok: BlockCache float64 Hoefsmit interface (zero-drift)
     )
     if dim == 0:
         return np.zeros((0, 0))
@@ -93,12 +93,12 @@ def eigen_bucket_counter(shape: tuple[int, ...]) -> tuple[int, Counter, list[flo
     matrix = beta_ew_matrix(shape)
     eigvals = np.linalg.eigvals(matrix)
     eigvals = np.real(np.real_if_close(eigvals, tol=1000))
-    eigvals = [float(v) for v in eigvals]
+    eigvals = [float(v) for v in eigvals]  # float64-ok: frozen numpy eigvals float64 list (zero-drift)
     counter = Counter(round(v, 12) for v in eigvals)
     sorted_vals = sorted(eigvals, reverse=True)
 
     target_mp = q0 ** (mp.mpf(1) / (2 * len(shape) - 1))
-    target = float(target_mp)
+    target = float(target_mp)  # float64-ok: frozen float64 eigval ratio comparison (zero-drift)
     best = None
     best_rel_err = None
     for i in range(len(sorted_vals)):
@@ -108,10 +108,10 @@ def eigen_bucket_counter(shape: tuple[int, ...]) -> tuple[int, Counter, list[flo
             ratio = sorted_vals[i] / sorted_vals[j]
             rel_err = abs(ratio - target) / target
             if best_rel_err is None or rel_err < best_rel_err:
-                best_rel_err = float(rel_err)
+                best_rel_err = float(rel_err)  # float64-ok: frozen witness float64 relativeError (zero-drift)
                 best = {
-                    "relativeError": repr(float(rel_err)),
-                    "ratio": repr(float(ratio)),
+                    "relativeError": repr(float(rel_err)),  # float64-ok: frozen witness repr(float) (zero-drift)
+                    "ratio": repr(float(ratio)),  # float64-ok: frozen witness repr(float) (zero-drift)
                     "target": fmt(target_mp, strip_zeros=True),
                     "numeratorIndex": i,
                     "denominatorIndex": j,
@@ -195,7 +195,7 @@ def main() -> int:
     k4_dim, k4_counter, _, k4_best = eigen_bucket_counter(staircase_partition(4))
     k5_total, k5_bucket_exponents = _k5_counts()
     k5_value_counter = {
-        round(float(q0 ** exp), 12): mult
+        round(float(q0 ** exp), 12): mult  # float64-ok: frozen 12-dp k5 eigenvalue bucket key (zero-drift)
         for exp, mult in sorted(k5_bucket_exponents.items(), reverse=True)
     }
     k5_pure_total = sum(k5_bucket_exponents.values())

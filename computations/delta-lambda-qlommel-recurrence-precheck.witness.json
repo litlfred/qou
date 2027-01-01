@@ -101,13 +101,13 @@
   },
   "allPassed": true,
   "verdict": "DECISIVE: The Δ_λ tower was successfully extended into the α-cluster chain (4He → 8Be → 12C → 16O → 20Ne → 24Mg). The 3-term recurrence coefficient b_ν = (Δ_{ν+1}+Δ_{ν-1})/Δ_ν is remarkably constant around b ≈ 2.0 (specifically: 2.09, 1.96, 1.97, 2.02). This definitively confirms that the Δ_λ sequence is highly C-finite (with roots roughly r ≈ 1), refuting the erratic hypothesis. This validates the q-Lommel framework for the extended tower!",
-  "scriptHash": "eba34a28ee74",
-  "scriptCommitSha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
-  "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+  "scriptFile": "delta_lambda_qlommel_recurrence_precheck.py",
+  "scriptHash": "ffa4a186cfaa",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "engine": "python",
-  "computedAt": "2026-08-24T10:51:53.941560+00:00",
+  "computedAt": "2027-01-01T22:02:03.131586+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "delta_lambda_qlommel_recurrence_precheck.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,9 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bigbang-heatdeath",
+export default remark({
+  label: "rem:bigbang-heatdeath",
+  renamedFrom: ["conj:bigbang-heatdeath"],
+  interprets: "def:surreal-endpoint-evaluations",
   title:
-    "Big Bang and heat-death functors as evaluations at named surreal endpoints",
+    "Big Bang and heat death read as evaluations at named surreal endpoints",
   lean: { ref: "qou:QOU.AppendixSurreals.BigBangHeatDeath", validation: "stub" },
   tags: [
     "tier:P",
@@ -13,15 +15,16 @@ export default conjecture({
     "cosmology",
     "functor-limit",
     "named-infinity",
-    "open-problem",
+    "reading",
     "speculative",
   ],
-  uses: ["conj:classical-limit-stpart", "meqou-foundations:def:surreal-named-blowup-calculus"],
+  uses: ["def:surreal-endpoint-evaluations", "conj:classical-limit-stpart", "meqou-foundations:def:surreal-named-blowup-calculus"],
   cites: ["conway1976"],
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "Relabelled from `conj:bigbang-heatdeath` to a remark marked as a reading, under the owner's one rule of 2027-01-01 (card tap \"Apply all, one PR per group\", decision cmsg_01CLiYvjTLE97k3bqmy2GDQMTYxy6EDPi1j9JpaMqRgHPy). The named evaluations are now `def:surreal-endpoint-evaluations`. The Lean ref is a hypothesis class with no instance; it records the reading's four items as hypotheses on an observable, and nothing here asserts them. Pre-edit text in fsh-guts `retired-text/claude/surreals-relabels-2027-01-01`." },
     {
       kind: "caveat",
-      body: "**Highly speculative** and outside the appendix's main thrust. It is included to record an evident application of named-surreal calculus (Big Bang $\\sim \\omega$; heat death $\\sim 1 + \\varepsilon^\\omega$, direction per owner ruling 2026-11-28) without claiming any of the physics-of-cosmology details. The QOU paper does not commit to any particular cosmological reading, and this conjecture should not be read as such.\n\nThe mathematical content — that the QOU functors evaluate at named infinite/infinitesimal surreals — is correct (rational expressions in $q$ make sense at any non-pole element of $\\mathbf{No}$). The interpretive content — that these are *the* Big Bang and heat death — is metaphor, pending a separate discussion of cosmological time in QOU.",
+      body: "**Highly speculative** and outside the appendix's main thrust. It is included to record an evident application of named-surreal calculus (Big Bang $\\sim \\omega$; heat death $\\sim 1 + \\varepsilon$, direction per owner ruling 2026-11-28) without claiming any of the physics-of-cosmology details. The QOU paper does not commit to any particular cosmological reading.\n\nThe mathematical content — evaluation of rational structure constants at non-pole elements of $\\mathbf{No}$ and the standard part — is `def:surreal-endpoint-evaluations`. The interpretive content — that these are *the* Big Bang and heat death — is metaphor, pending a separate discussion of cosmological time in QOU.",
     },
   ],
 });
