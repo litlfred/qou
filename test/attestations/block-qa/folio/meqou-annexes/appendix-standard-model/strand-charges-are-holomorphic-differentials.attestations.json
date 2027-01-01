@@ -22,6 +22,22 @@
         "reviewed_at": "2026-11-28T22:55:41.708Z",
         "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
         "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
+      },
+      {
+        "field_hash": {
+          "md": "24dff0105ef0",
+          "ts": "d3f7d7cef6bf",
+          "lean": "ae1526baeddc",
+          "lean_statement": "f7d6fe288960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Verified voice-branch-jargon after Annex C move-not-copy link/scope update."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -141,6 +157,22 @@
           "version": "v1"
         },
         "reviewed_tree": "b531e4add3cc2799e70a75cb2f19e2c110956401",
+        "evidence": "Items 1, 2: hodge_splitting (IsCompl of the eigenspaces, exchange by the mirror, stable under S5, isomorphic to the charge vectors with sgn(g) y o g^-1). Item 4: four_dim_irreps and strand_count_of_h0K. Item 3: that H0(B,K) is [4,1] x sgn is bring_forms_representation, with the inverse taken for the left action, and the passage to the surface of the Bring map is card_biholo_genus_four; the sentence that the eigenspaces of the Hodge star are the holomorphic differentials and their conjugates is cited, and the page says so."
+      },
+      {
+        "field_hash": {
+          "md": "24dff0105ef0",
+          "ts": "d3f7d7cef6bf",
+          "lean": "ae1526baeddc",
+          "lean_statement": "f7d6fe288960"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
         "evidence": "Items 1, 2: hodge_splitting (IsCompl of the eigenspaces, exchange by the mirror, stable under S5, isomorphic to the charge vectors with sgn(g) y o g^-1). Item 4: four_dim_irreps and strand_count_of_h0K. Item 3: that H0(B,K) is [4,1] x sgn is bring_forms_representation, with the inverse taken for the left action, and the passage to the surface of the Bring map is card_biholo_genus_four; the sentence that the eigenspaces of the Hodge star are the holomorphic differentials and their conjugates is cited, and the page says so."
       }
     ]

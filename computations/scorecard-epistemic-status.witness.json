@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T17:20:54.326477+00:00",
-  "commitSha": "a93616c0e905ca52ff643558b74e21352d6abe49",
+  "computedAt": "2027-01-01T18:07:59.531184+00:00",
+  "commitSha": "8920cf40654351a4616409123e15d6b96ee6ce2c",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "07e94fc6b7d0",
-  "scriptCommitSha": "20d542a159a3bc406c060f08f90287a9234c0c9e",
+  "scriptHash": "b3c2d8e9bee5",
+  "scriptCommitSha": "8920cf40654351a4616409123e15d6b96ee6ce2c",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -33,10 +33,8 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "38d039e3ce43a9e6"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -804,68 +802,12 @@
         "name": "binding with two-ended projector share"
       },
       "binding_quartet_cell_law_h": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
-        "basis_excerpt": "class QuartetCellTerm",
-        "gloss": "production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
-        "conjectures": [
-          {
-            "label": "conj:quartet-cell-term",
-            "md": "folio/meqou-empirics/observations/quartet-cell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
-            "title": "Each complete quartet carries half its bond energy as a cell term"
-          },
-          {
-            "label": "conj:coulomb-radius-law-h",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-h.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
-            "title": "Coulomb radius law H: one density, read by its second moment"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-h (owner cards 2027-01-01); before that: production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -889,80 +831,12 @@
         "name": "binding with quartet cell, Coulomb law H"
       },
       "binding_quartet_loop_law_h": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
-        "basis_excerpt": "class QuartetBondsCloseLoop",
-        "gloss": "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
-        "conjectures": [
-          {
-            "label": "conj:quartet-bonds-close-loop",
-            "md": "folio/meqou-empirics/observations/quartet-bonds-close-loop.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
-            "title": "A complete quartet closes its bonds' cup–caps into loops"
-          },
-          {
-            "label": "conj:closes-only-on-zero-weight",
-            "md": "folio/meqou-empirics/observations/closes-only-on-zero-weight.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
-            "title": "Bond loops close only on a spin–isospin singlet"
-          },
-          {
-            "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
-            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
-            "title": "A bond's energy counts both of its ends"
-          },
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:coulomb-radius-law-h",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-h.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH",
-            "title": "Coulomb radius law H: one density, read by its second moment"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:coulomb-radius-law-h (owner cards 2027-01-01); before that: bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -983,80 +857,12 @@
         "name": "binding with closed-loop quartet cell, Coulomb law H"
       },
       "binding_quartet_loop_law_l2": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
-        "basis_excerpt": "class QuartetBondsCloseLoop",
-        "gloss": "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
-        "conjectures": [
-          {
-            "label": "conj:quartet-bonds-close-loop",
-            "md": "folio/meqou-empirics/observations/quartet-bonds-close-loop.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetLoopHalf.QuartetBondsCloseLoop",
-            "title": "A complete quartet closes its bonds' cup–caps into loops"
-          },
-          {
-            "label": "conj:closes-only-on-zero-weight",
-            "md": "folio/meqou-empirics/observations/closes-only-on-zero-weight.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetSingletClosure.ClosesOnlyOnZeroWeight",
-            "title": "Bond loops close only on a spin–isospin singlet"
-          },
-          {
-            "label": "conj:bond-energy-counts-both-ends",
-            "md": "folio/meqou-empirics/observations/bond-energy-counts-both-ends.md",
-            "lean_ref": "qou:QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds",
-            "title": "A bond's energy counts both of its ends"
-          },
-          {
-            "label": "conj:bond-share-is-projector-trace",
-            "md": "folio/meqou-empirics/observations/bond-share-is-projector-trace.md",
-            "lean_ref": "qou:QOU.Nuclear.ProjectorBondShare.BondShareIsProjectorTrace",
-            "title": "A bond's share is the trace of its channel projector"
-          },
-          {
-            "label": "conj:coulomb-radius-law-l2",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-l2.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
-            "title": "Coulomb radius law L2: a linear skin"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -1077,68 +883,12 @@
         "name": "binding with closed-loop quartet cell, Coulomb law L2"
       },
       "binding_quartet_cell_law_l2": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
-        "basis_excerpt": "class QuartetCellTerm",
-        "gloss": "production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
-        "conjectures": [
-          {
-            "label": "conj:quartet-cell-term",
-            "md": "folio/meqou-empirics/observations/quartet-cell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.QuartetCellTerm",
-            "title": "Each complete quartet carries half its bond energy as a cell term"
-          },
-          {
-            "label": "conj:coulomb-radius-law-l2",
-            "md": "folio/meqou-empirics/observations/coulomb-radius-law-l2.md",
-            "lean_ref": "qou:QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2",
-            "title": "Coulomb radius law L2: a linear skin"
-          },
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:bond-share-is-contact-count",
-            "md": "folio/meqou-empirics/observations/bond-share-is-contact-count.md",
-            "lean_ref": "qou:QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount",
-            "title": "A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)"
-          },
-          {
-            "label": "conj:strong-charge-symmetric",
-            "md": "folio/meqou-standard-model/nuclear-interactions/strong-charge-symmetric.md",
-            "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
-            "title": "The strong part of the binding is charge symmetric"
-          },
-          {
-            "label": "conj:three-strand-port-cap",
-            "md": "folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md",
-            "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
-            "title": "Three-strand port cap of the production binding"
-          },
-          {
-            "label": "conj:linear-spectral-measure",
-            "md": "folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md",
-            "lean_ref": "qou:QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit",
-            "title": "The generator mode carries the electron unit"
-          },
-          {
-            "label": "conj:folded-yukawa-shell-term",
-            "md": "folio/meqou-empirics/observations/folded-yukawa-shell-term.md",
-            "lean_ref": "qou:QOU.Nuclear.FoldedYukawaShellTerm.ShellTerm",
-            "title": "Shell term of the folded-Yukawa well at the strand-pair bond range"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -1353,49 +1103,20 @@
         "name": "beta-decay Q-values with Pauli ladder and pairing"
       },
       "rank_two_fermi_hop_qbeta": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
-        "basis_excerpt": "theorem rank_two_fermi_hop_sylvester",
-        "gloss": "rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)",
-        "conjectures": [
-          {
-            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
-            "md": "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
-            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
-            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
-          },
-          {
-            "label": "conj:fcc-discrete-poisson-coulomb",
-            "md": "folio/meqou-empirics/observations/fcc-discrete-poisson-coulomb.md",
-            "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
-            "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
-          }
-        ],
-        "conjecture_missing": "continuum Fermi-gas Wigner-Seitz screening and the 3 w_tet surface-damped coupling reading (evaluated on the measured free-neutron Q_beta baseline)"
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in rem:fcc-discrete-poisson-coulomb (owner cards 2027-01-01); before that: rank-2 Fermi-hop Sylvester factorization, Kramers odd-even pairing step, and FCC surface coordination damping proved over CommRing R, evaluated with Weyl kinetic symmetry 11.6823 MeV and discrete FCC Poisson V_C(x) (conditional on SylvesterBoundaryDecayClass, FccDiscretePoissonCoulombClass, continuum Fermi-gas Wigner-Seitz screening, and 3 w_tet coupling; uses measured free-neutron Q_beta baseline)"
       },
       "sylvester_blob_qbeta_qalpha": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/AnnularBlobCoulombAndSylvesterDecay.lean",
-        "basis_excerpt": "class SylvesterBoundaryDecayClass",
-        "gloss": "no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction",
-        "conjectures": [
-          {
-            "label": "conj:annular-blob-coulomb-and-sylvester-decay",
-            "md": "folio/meqou-empirics/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
-            "lean_ref": "qou:QOU.Nuclear.AnnularBlobCoulombAndSylvesterDecay.SylvesterBoundaryDecayClass",
-            "title": "Annular blob Coulomb holonomy and Sylvester rank-$r$ boundary transition factorization"
-          },
-          {
-            "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
-            "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
-            "title": "Watson–FCC Thomson ground state with the annular blob"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in rem:watson-fcc-thomson-blob-coulomb (owner cards 2027-01-01); before that: no fitted parameter, conditional on SylvesterBoundaryDecayClass, Jackson 0s wavepacket overlap f_s(q_0) q_0^{-2} E_C^(bare), Wigner (Z/2Z)^2 sublattice hypergeometric homogenization, and odd-nucleon singlet surface pairing, with B(1,0) = 0 electromagnetic self-energy subtraction"
       },
       "binding_min_port_budget": {
         "status": "Conditional",
@@ -1729,40 +1450,24 @@
         "name": "Rydberg energy, Form C"
       },
       "coulomb_3h_3he_watson_fcc": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
-        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
-        "gloss": "zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; conditional on WatsonFccThomsonBlobCoulombClass",
-        "conjectures": [
-          {
-            "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
-            "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
-            "title": "Watson–FCC Thomson ground state with the annular blob"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in rem:watson-fcc-thomson-blob-coulomb (owner cards 2027-01-01); before that: zero-fit Borromean d_Bor = 8 G_q hbar c / m_p + q_0^{-2} annular blob & Watson-FCC Green's function; conditional on WatsonFccThomsonBlobCoulombClass",
         "rests_on": [
           "C3"
         ],
         "name": "helium-3 to tritium Coulomb split"
       },
       "coulomb_3h_3he_fcc_poisson": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean",
-        "basis_excerpt": "class FccDiscretePoissonCoulombClass",
-        "gloss": "zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), lattice Green function s (G(0) - 1) with Watson's origin value; conditional on FccDiscretePoissonCoulombClass",
-        "conjectures": [
-          {
-            "label": "conj:fcc-discrete-poisson-coulomb",
-            "md": "folio/meqou-empirics/observations/fcc-discrete-poisson-coulomb.md",
-            "lean_ref": "qou:QOU.Nuclear.FccDiscretePoissonCoulomb.FccDiscretePoissonCoulombClass",
-            "title": "FCC discrete Poisson Coulomb for the helium-3 to tritium split"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in rem:fcc-discrete-poisson-coulomb (owner cards 2027-01-01); before that: zero-fit, no blob: one nearest-neighbour pair on the FCC grid at spacing (3/2) lambda_bar_pi (N47), lattice Green function s (G(0) - 1) with Watson's origin value; conditional on FccDiscretePoissonCoulombClass",
         "rests_on": [
           "C3"
         ],
@@ -1809,26 +1514,12 @@
         "name": "hydrogen Lamb shift, derived chain"
       },
       "mirror_coulomb": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
-        "basis_excerpt": "class SitePackedCharge",
-        "gloss": "production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
-        "conjectures": [
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:coulomb-cell-fibre-steps",
-            "md": "folio/meqou-empirics/observations/coulomb-cell-fibre-steps.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps",
-            "title": "The Coulomb cell is two meridian steps"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
         "rests_on": [
           "C3",
           "A17"
@@ -1846,52 +1537,24 @@
         ]
       },
       "mirror_coulomb_site_sum": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CoulombSiteSum.lean",
-        "basis_excerpt": "class SitePackedCharge",
-        "gloss": "conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; no instance); pair count Z(Z-1) proved, spacing and placement assumed",
-        "conjectures": [
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: conditional on SitePackedCharge (site-packed charge, d = (3/2) lambda_pi, range lambda_pi/2; no instance); pair count Z(Z-1) proved, spacing and placement assumed",
         "rests_on": [
           "C3",
           "A13"
         ]
       },
       "binding_one_density": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OneDensityThreeReadings.lean",
-        "basis_excerpt": "class OneDensity",
-        "gloss": "conditional on OneDensity (one density per nucleus: FCC core c_fcc folded with the Yukawa range lambda_pi/2, read by Coulomb, shell term and ladder; no instance) and on the production strong part; units scaling proved, density assumed",
-        "conjectures": [
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: conditional on OneDensity (one density per nucleus: FCC core c_fcc folded with the Yukawa range lambda_pi/2, read by Coulomb, shell term and ladder; no instance) and on the production strong part; units scaling proved, density assumed",
         "rests_on": [
           "A1",
           "A2",
@@ -1903,33 +1566,12 @@
         ]
       },
       "binding_one_density_octahedral": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/OctahedralCellTerm.lean",
-        "basis_excerpt": "class OctahedralCellTerm",
-        "gloss": "conditional on OctahedralCellTerm (every complete FCC octahedron carries b rho^4 times its capped vertex weight; no instance) and on the one-density row's classes; weight from the per-vertex rho pattern, not derived",
-        "conjectures": [
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
-        "conjecture_missing": "the reading that every complete FCC octahedron carries a cell weight b rho^4 (Lean class OctahedralCellTerm)",
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: conditional on OctahedralCellTerm (every complete FCC octahedron carries b rho^4 times its capped vertex weight; no instance) and on the one-density row's classes; weight from the per-vertex rho pattern, not derived",
         "rests_on": [
           "A1",
           "A2",
@@ -1943,33 +1585,12 @@
         ]
       },
       "binding_one_density_octahedral_tf": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/EdgeLinkClosureShare.lean",
-        "basis_excerpt": "class EdgeShareLogAffineInClosure",
-        "gloss": "conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density row's classes; endpoints from the corpus, the interpolation is not derived",
-        "conjectures": [
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
-        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share, log-affine in the closed-dihedral fraction (Lean class EdgeShareLogAffineInClosure)",
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: conditional on EdgeShareLogAffineInClosure (edge share log-affine in the closed-dihedral fraction between z_D and 1/2; no instance), on OctahedralCellTerm and on the one-density row's classes; endpoints from the corpus, the interpolation is not derived",
         "rests_on": [
           "A1",
           "A2",
@@ -1981,39 +1602,12 @@
         ]
       },
       "binding_one_density_octahedral_tf_ladder": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/PauliLadderFermiSpacing.lean",
-        "basis_excerpt": "class FermiSpacing",
-        "gloss": "conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, spacing assumed",
-        "conjectures": [
-          {
-            "label": "conj:one-nuclear-density",
-            "md": "folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md",
-            "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
-            "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
-          },
-          {
-            "label": "conj:site-packed-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/site-packed-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
-            "title": "Nuclear charge sits on packed sites one bond apart"
-          },
-          {
-            "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md",
-            "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
-            "title": "Pauli-ladder spacing at the radius-law Fermi energy"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
-        "conjecture_missing": "the octahedral cell weight (OctahedralCellTerm) and the TF edge share (Lean class EdgeShareLogAffineInClosure)",
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: conditional on FermiSpacing (Pauli-ladder spacing at the FCC core density, Yukawa-folded; no instance) and on the TF row's classes; ladder energy proved, spacing assumed",
         "rests_on": [
           "A1",
           "A2",
@@ -2026,20 +1620,12 @@
         ]
       },
       "mirror_coulomb_watson_fcc": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
-        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
-        "gloss": "zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function & q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass",
-        "conjectures": [
-          {
-            "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
-            "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
-            "title": "Watson–FCC Thomson ground state with the annular blob"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in rem:watson-fcc-thomson-blob-coulomb (owner cards 2027-01-01); before that: zero-parameter Thomson electrostatic ground-state minimization on Lambda_FCC with Watson Green's function & q_0^{-2} annular blob across A=3..39; conditional on WatsonFccThomsonBlobCoulombClass",
         "rests_on": [
           "C3"
         ]
@@ -2521,10 +2107,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "rem:neutron-outer-radiative-dressing",
+            "label": "conj:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
+            "title": "Outer radiative dressing of the neutron-decay electron"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
@@ -2569,10 +2155,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "rem:neutron-outer-radiative-dressing",
+            "label": "conj:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
+            "title": "Outer radiative dressing of the neutron-decay electron"
           },
           {
             "label": "conj:inner-gamma-w-radiative-box-beta-shift",
@@ -2622,10 +2208,10 @@
             "title": "Free-neutron lifetime from the Fermi golden rule on the model couplings"
           },
           {
-            "label": "rem:neutron-outer-radiative-dressing",
+            "label": "conj:neutron-outer-radiative-dressing",
             "md": "folio/meqou-empirics/observations/neutron-outer-radiative-dressing.md",
             "lean_ref": "qou:QOU.StandardModel.NeutronOuterRadiativeCorrection.OuterRadiativeDressingClass",
-            "title": "Reading: the outer radiative dressing of the neutron-decay electron is Sirlin's function"
+            "title": "Outer radiative dressing of the neutron-decay electron"
           }
         ],
         "depends_on": [
@@ -2823,36 +2409,20 @@
         "conjecture_missing": "the saturation choice: the ground state attains the Tait cap nTait = min(C(A,2), 3 floor(A/2)) (the cap itself is proved, TaitCapBound.card_le_nTait)"
       },
       "dd_mirror_split_fcc": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
-        "basis_excerpt": "dq_dd_qou_fcc_mev",
-        "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry",
-        "conjectures": [
-          {
-            "label": "conj:uniform-sphere-fcc-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere charge on the FCC cell volume"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:uniform-sphere-fcc-charge (owner cards 2027-01-01); before that: positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio with 3He+3He vs t+t derived; MeV magnitude evaluated conditionally on uniform-sphere r_0^{FCC} geometry"
       },
       "dd_mirror_split_watson_fcc": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/KashiwaraCrystalAndA3D3RootLattice.lean",
-        "basis_excerpt": "class WatsonFccThomsonBlobCoulombClass",
-        "gloss": "positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)",
-        "conjectures": [
-          {
-            "label": "conj:watson-fcc-thomson-blob-coulomb",
-            "md": "folio/meqou-empirics/observations/watson-fcc-thomson-blob-coulomb.md",
-            "lean_ref": "qou:QOU.Nuclear.KashiwaraCrystalAndA3D3RootLattice.WatsonFccThomsonBlobCoulombClass",
-            "title": "Watson–FCC Thomson ground state with the annular blob"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in rem:watson-fcc-thomson-blob-coulomb (owner cards 2027-01-01); before that: positive mirror sign Q(d+d->t+p) > Q(d+d->3He+n) and 2:1 ratio derived; MeV magnitude evaluated conditionally on WatsonFccThomsonBlobCoulombClass (d_Bor = 8 G_q hbar c / m_p + q_0^{-2} blob)"
       },
       "nn_scatt_sign_dichotomy": {
         "status": "Conditional",
@@ -2895,26 +2465,12 @@
         "conjecture_missing": "the hypotheses of the Category-6 polarizability statement"
       },
       "be8_wkb_width": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/obs/collision_and_network_predictions_scorecard.py",
-        "basis_excerpt": "be8_quasibound_resonance_width",
-        "gloss": "zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1",
-        "conjectures": [
-          {
-            "label": "conj:uniform-sphere-fcc-charge",
-            "md": "folio/meqou-standard-model/nuclear-interactions/uniform-sphere-fcc-charge.md",
-            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.UniformSphereFccCharge",
-            "title": "Uniform-sphere charge on the FCC cell volume"
-          },
-          {
-            "label": "conj:alpha-preformation-unity",
-            "md": "folio/meqou-empirics/observations/alpha-preformation-unity.md",
-            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity",
-            "title": "The α-cluster formation probability is one"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:uniform-sphere-fcc-charge (owner cards 2027-01-01); before that: zero-parameter Gamow-Gurney-Condon WKB width from Form-B alpha_EM(q_0) and r_0^{FCC} conditional on measured Q_alpha^{AME} input and S_{alpha alpha} = 1",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -2958,8 +2514,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 13,
-      "Conditional": 84,
+      "Selected": 31,
+      "Conditional": 66,
       "Identification": 1,
       "Unclassified": 0
     },

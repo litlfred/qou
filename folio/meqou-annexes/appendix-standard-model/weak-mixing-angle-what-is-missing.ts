@@ -22,7 +22,7 @@ export default remark({
     "meqou-foundations:prop:split-bundle-reflection-single-norm",
     "conj:higgs-pair-scale",
     "prop:colour-free-projector",
-    "prop:stokes-area-on-bring",
+    "meqou-geometry-and-mass:prop:flat-nonabelian-stokes-on-bring",
     "prop:weak-triplet-quadratic-extension",
     "meqou-foundations:prop:qou-canonical-action",
     "conj:wz-carrier-fibre-surface-mass",
