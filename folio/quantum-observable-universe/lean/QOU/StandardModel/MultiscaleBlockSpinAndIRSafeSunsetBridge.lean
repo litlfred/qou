@@ -6,48 +6,48 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-# Multiscale Block-Spin Localization, Dyadic-Trace Lieb-Tropp & IR-Safe 2-Loop Sunset (`qou-afb4`)
+# Elementary Ordered-Ring Inequalities & Noncommutative `2 × 2` Schur-Complement Block Inversion (`qou-afb4`)
 
 Pure Stage-`T2` algebraic formalization over `[Ring A]` and
 `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (ring-only carrier, zero archimedean reals,
-zero unfinished proofs, purely kernel-checked).
+zero unfinished proofs, purely kernel-checked). These elementary inequalities and block-inversion
+identities supply the algebraic templates used in the Vol III multiscale sunset and block-spin
+comparisons; analytical lattice estimates and RG induction live outside this file.
 
 ## Mathematical Results Proved
 
-1. **Exact IR-Safe Momentum-Convolved 2-Loop Sunset vs. Naive `I_6` Factorization (`§1`):**
-   - `plancherel_shift_defect_identity`: exact commutative-ring Plancherel shift defect
-     `2 * v_p * v_r + (v_p - v_r)^2 = v_p^2 + v_r^2`, proving that every nonzero photon momentum
-     transfer `q ≠ 0` strictly reduces the 1-loop convolved trace below naive `G_link * I_4`.
-   - `sunset_cubic_am_gm_identity` & `sunset_eliminates_simultaneous_zero_mode_pileup`: exact
+1. **Quadratic, Cubic AM–GM, and Monomial Ordered-Ring Inequalities (`§1`):**
+   - `plancherel_shift_defect_identity` & `plancherel_shift_strict_when_distinct`:
+     `2 * v_p * v_r + (v_p - v_r)^2 = v_p^2 + v_r^2` and weighted inequality
+     `2 * (w * (v_p * v_r)) ≤ w * (v_p^2 + v_r^2)` (strict when `0 < w` and `v_p ≠ v_r`).
+   - `sunset_cubic_am_gm_identity` & `sunset_eliminates_simultaneous_zero_mode_pileup`:
      cleared cubic identity `2 * (a^3 + b^3 + c^3 - 3 * a * b * c) = (a + b + c) * ((a - b)^2 +
-     (b - c)^2 + (c - a)^2)` and strict zero-mode pileup suppression `a * b * c ≤ a * M^2 < a^3`
-     whenever momentum conservation forces two propagators away from the IR peak (`b, c ≤ M < a`).
-   - `sunset_411_strictly_beats_naive_i6`: exact strict suppression of the worst-case `(4, 1, 1)`
-     2-photon sunset `inv_d^4 * B_1^2 < inv_d^6 * G_link^2` whenever the momentum-convolved bubble
-     satisfies `B_1 < inv_d * G_link`.
-   - `sunset_headroom_lift_multiplicative`: cleared multiplicative headroom lift `L * t_naive ≤ t_sun`
-     from `L * C_sun ≤ C_naive`.
+     (b - c)^2 + (c - a)^2)` and monomial bound `a * b * c ≤ a * M^2 < a^3` under `0 < M < a`,
+     `b ≤ M`, `0 ≤ c ≤ M`.
+   - `sunset_411_strictly_beats_naive_i6`: `inv_d^4 * B_1^2 < inv_d^6 * G_link^2` from
+     `0 < inv_d`, `0 ≤ B_1 < inv_d * G_link`.
+   - `sunset_headroom_lift_multiplicative`: cleared reciprocal threshold lift `t_naive < t_sun`
+     and `L * t_naive ≤ t_sun` from `C_naive * t_naive = c_1 = C_sun * t_sun`, `L * C_sun ≤ C_naive`,
+     and `1 < L`.
 
-2. **Exact Dyadic Photon Shell Split `G = ∑ G_j`, Dyadic-Trace Lieb-Tropp & Schur-Complement
-   Block-Spin Reduction (`§2`):**
-   - `listSum_nonneg` & `dyadic_shell_telescoping_and_uv_suppression`: nonnegativity, exact
-     telescoping bound `5 * t * g_j ≤ 5 * t * G_tot`, and strict UV fluctuation-to-gap suppression
-     `σ_j * Δ_0 < σ_0 * Δ_j` across dyadic shells.
-   - `dyadic_trace_lieb_tropp_beats_uniform_max`: exact intrinsic-dimension trace reduction
-     `4 * N_IR * E_max + 4 * N_UV * E_UV < 4 * V * E_max` (strictly sharpening uniform `4V`
-     matrix-Gaussian concentration by `4 * N_UV * (E_max - E_UV) > 0`).
+2. **Nonnegative List Sums, Additive Splits, Weighted Differences & Noncommutative Schur Inverse (`§2`):**
+   - `listSum_nonneg` & `dyadic_shell_telescoping_and_uv_suppression`: nonnegativity of recursive
+     `listSum`, additive-split monotonicity `5 * t * g_j ≤ 5 * t * G_tot`, and cross-multiplied
+     strict inequality `σ_j * Δ_0 < σ_0 * Δ_j`.
+   - `dyadic_trace_lieb_tropp_beats_uniform_max`: exact weighted-sum identity and strict inequality
+     `4 * N_IR * E_max + 4 * N_UV * E_UV < 4 * V * E_max` with difference
+     `4 * N_UV * (E_max - E_UV)` from `N_IR + N_UV = V`, `0 < N_UV`, `E_UV < E_max`.
    - `cleared_schur_complement_block_spin_identity`: exact 8-equation noncommutative `[Ring A]`
-     verification of the `2 × 2` block-spin Schur-complement inverse (`D * D^{-1} = I` and
-     `D^{-1} * D = I`) isolating the effective IR operator `S_eff = D_II - D_IU * U_inv * D_UI`.
-   - `block_spin_schur_perturbation_quadratic_in_off_diag`: cleared positivity of the effective IR
-     gap `u_gap * (1 - y_II) - y_IU^2 > 0`, showing off-diagonal IR-UV coupling enters quadratically.
+     verification of the `2 × 2` Schur-complement block inverse (`D * D^{-1} = I` and
+     `D^{-1} * D = I`) for `S_eff = D_II - D_IU * U_inv * D_UI`.
+   - `block_spin_schur_perturbation_quadratic_in_off_diag`: positivity `0 < u_gap * (1 - y_II) - y_IU^2`
+     and `y_IU^2 < y_IU` from `0 < y_IU < 1` and `y_IU^2 < u_gap * (1 - y_II)`.
 
-3. **Zero-Global-Instance Tier-2 Quarantine & Honest Infinite-Volume Gap Accounting (`§3`):**
-   - `multiscale_unconditional_window_and_honest_gap_quarantine`: certifies finite-volume
-     unconditional crossing (`C_eff * t_phys < c_1` ⇒ `X_ν < X_0`, `P < X_0`, `-h^2` selection)
-     together with strictly positive thermodynamic-limit plateau `0 < t_old < t_plat < t_phys` and
-     explicit strictly positive remaining gap `0 < t_phys - t_plat` (enforcing zero premature
-     retirements of `qou-afb4` at infinite volume until full Balaban RG induction closes the gap).
+3. **Linear-Remainder Contraction & Ordered-Interval Accounting (`§3`):**
+   - `multiscale_unconditional_window_and_honest_gap_quarantine`: elementary ordered-ring
+     implications `X_ν < X_0`, `P < X_0`, `B + α * P < B + α * X_0`, `0 < t_plat`,
+     `0 < t_plat - t_old`, and `0 < t_phys - t_plat` from explicit hypotheses on the remainder
+     and ordered thresholds.
 
 No measured value enters any theorem in this file.
 -/
@@ -62,11 +62,9 @@ section IRSafeSunset
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Exact Plancherel Momentum-Shift Defect Identity:**
-For any two propagator weights `v_p = |D_0(p)|^{-2}` and `v_r = |D_0(p - q)|^{-2}`, the product
-`2 * v_p * v_r` falls strictly below `v_p^2 + v_r^2` by the nonnegative square `(v_p - v_r)^2`.
-Multiplying by any photon weight `w ≥ 0` proves pointwise that momentum conservation `q ≠ 0`
-strictly beats naive factorization `G_link * I_4`. -/
+/-- **Quadratic Square-Difference Identity and Weighted Inequality:**
+For any `w, v_p, v_r ∈ R` with `0 ≤ w`, `2 * v_p * v_r + (v_p - v_r)^2 = v_p^2 + v_r^2` and
+`2 * (w * (v_p * v_r)) ≤ w * (v_p^2 + v_r^2)`. -/
 theorem plancherel_shift_defect_identity (w v_p v_r : R) (hw : 0 ≤ w) :
     2 * v_p * v_r + (v_p - v_r) ^ 2 = v_p ^ 2 + v_r ^ 2 ∧
     2 * (w * (v_p * v_r)) ≤ w * (v_p ^ 2 + v_r ^ 2) := by
@@ -109,11 +107,9 @@ theorem sunset_cubic_am_gm_identity (a b c : R) (ha : 0 ≤ a) (hb : 0 ≤ b) (h
     mul_nonneg hsum_nonneg hsq_nonneg
   exact ⟨hid, by linarith⟩
 
-/-- **Momentum Conservation Eliminates Simultaneous Zero-Mode Pileup (`a * b * c < a^3`):**
-If `a` sits at an IR peak (`0 < M < a`) while momentum shifts `q_1, q_2 ≠ 0` force the other two
-propagators onto off-peak scales `0 ≤ b ≤ M` and `0 ≤ c ≤ M`, then the 2-loop sunset triple
-`a * b * c` is bounded by `a * M^2` and strictly beaten below naive pileup `a^3` by the exact
-positive gap `a * (a - M) * (a + M)`. -/
+/-- **Monomial Product Upper Bound (`a * b * c ≤ a * M^2 < a^3`):**
+Given `0 < M < a`, `b ≤ M`, and `0 ≤ c ≤ M` in a strictly ordered commutative ring `R`,
+`a * b * c ≤ a * M^2 < a^3`. -/
 theorem sunset_eliminates_simultaneous_zero_mode_pileup (a b c M : R)
     (hM : 0 < M) (ha : M < a) (hbM : b ≤ M) (hc0 : 0 ≤ c) (hcM : c ≤ M) :
     a * b * c ≤ a * M ^ 2 ∧ a * M ^ 2 < a ^ 3 ∧ a * b * c < a ^ 3 := by
@@ -130,11 +126,9 @@ theorem sunset_eliminates_simultaneous_zero_mode_pileup (a b c M : R)
   have h2 : a * M ^ 2 < a ^ 3 := by linarith
   exact ⟨h1, h2, lt_of_le_of_lt h1 h2⟩
 
-/-- **Worst-Case `(4, 1, 1)` 2-Photon Sunset Strictly Beats Naive `I_6` Factorization:**
-In the 6-propagator loop with external zero-momentum insertions and two internal photons
-`(q_1, q_2)`, at most 4 propagators share momentum `p` while 2 carry shifted momenta `p - q_1` and
-`p - q_2`. Whenever the momentum-convolved bubble satisfies `0 ≤ B_1 < inv_d * G_link` (`inv_d > 0`),
-the `(4, 1, 1)` integrand `inv_d^4 * B_1^2` strictly beats naive `inv_d^6 * G_link^2`. -/
+/-- **Strict Power-Product Comparison (`inv_d^4 * B_1^2 < inv_d^6 * G_link^2`):**
+Given `0 < inv_d`, `0 ≤ B_1`, and `B_1 < inv_d * G_link`, proves
+`inv_d^4 * B_1^2 < inv_d^6 * G_link^2`. -/
 theorem sunset_411_strictly_beats_naive_i6 (inv_d B_1 G_link : R)
     (hd : 0 < inv_d) (hB0 : 0 ≤ B_1) (hB_lt : B_1 < inv_d * G_link) :
     inv_d ^ 4 * B_1 ^ 2 < inv_d ^ 6 * G_link ^ 2 := by
@@ -198,11 +192,9 @@ theorem listSum_nonneg (gs : List R) (h : ∀ g ∈ gs, 0 ≤ g) : 0 ≤ listSum
     have hrest : 0 ≤ listSum rest := ih (fun x hx => h x (by simp [hx]))
     linarith
 
-/-- **Dyadic Shell Split Telescoping & Geometric UV Fluctuation-to-Gap Suppression:**
-Given a dyadic photon covariance split `G_tot = g_j + G_rem` (`g_j ≥ 0, G_rem ≥ 0`), coupling
-`t ≥ 0`, IR gap `Δ_0 > 0`, UV shell gap `Δ_j > Δ_0`, and shell fluctuation bound `σ_j ≤ σ_0`
-with `σ_0 > 0`, the shell carré du champ is strictly bounded by the total variance and the
-cleared fluctuation-to-gap ratio `σ_j / Δ_j` shrinks strictly below `σ_0 / Δ_0`. -/
+/-- **Additive-Split Monotonicity & Cross-Multiplied Ratio Comparison:**
+Given `0 ≤ t`, `0 ≤ G_rem`, `g_j + G_rem = G_tot`, `0 < σ_0`, `σ_j ≤ σ_0`, `0 < Δ_0`, and
+`Δ_0 < Δ_j`, proves `5 * t * g_j ≤ 5 * t * G_tot` and `σ_j * Δ_0 < σ_0 * Δ_j`. -/
 theorem dyadic_shell_telescoping_and_uv_suppression
     (t g_j G_rem G_tot σ_0 σ_j Δ_0 Δ_j : R)
     (ht : 0 ≤ t) (hrem : 0 ≤ G_rem) (hsplit : g_j + G_rem = G_tot)
@@ -218,11 +210,10 @@ theorem dyadic_shell_telescoping_and_uv_suppression
   have h2b : σ_0 * Δ_0 < σ_0 * Δ_j := mul_lt_mul_of_pos_left hΔ_lt hσ0
   exact ⟨h1, lt_of_le_of_lt h2a h2b⟩
 
-/-- **Exact Dyadic-Trace Lieb-Tropp Intrinsic-Dimension Reduction (Tropp 2015 §7):**
-Partitioning the `V = N_IR + N_UV` Brillouin-zone momentum modes into `N_IR` IR modes (variance
-exponential `E_max`) and `N_UV > 0` UV modes (strictly smaller exponential `E_UV < E_max`)
-strictly cuts the Lieb-Tropp trace MGF bound below the uniform-maximum `4 * V * E_max` bound by
-the exact positive margin `4 * N_UV * (E_max - E_UV)`. -/
+/-- **Weighted-Sum Difference Identity and Strict Inequality:**
+Given `N_IR + N_UV = V`, `0 < N_UV`, and `E_UV < E_max`, proves
+`4 * N_IR * E_max + 4 * N_UV * E_UV < 4 * V * E_max` with exact difference
+`4 * N_UV * (E_max - E_UV)`. -/
 theorem dyadic_trace_lieb_tropp_beats_uniform_max
     (N_IR N_UV V E_max E_UV : R)
     (hpart : N_IR + N_UV = V) (hNUV : 0 < N_UV) (hE : E_UV < E_max) :
@@ -334,14 +325,12 @@ section HonestQuarantine
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **Multiscale Unconditional Window & Honest Infinite-Volume Gap Quarantine (`fake_retirements = 0`):**
-Simultaneously certifies:
-1. On finite volume (e.g. `4^4` AP with Dyadic-Trace Lieb-Tropp), `C_eff * t_phys < c_1` implies
-   unconditionally `X_ν < X_0`, `P < X_0`, and `B + α * P < B + α * X_0` (`-h^2` selection).
-2. In the thermodynamic limit, the volume-independent plateau satisfies `0 < t_old < t_plat`
-   (strictly beating `#21784`'s `t_old`), while whenever `t_plat < t_phys` the remaining gap
-   `t_phys - t_plat` is strictly positive — quarantining infinite-volume closure until full
-   Balaban multiscale RG induction closes `t_plat > t_phys`. -/
+/-- **Linear-Remainder Contraction and Ordered-Interval Inequalities:**
+Under the explicit hypotheses `0 < α`, `0 < t_phys`, `0 ≤ V_var`,
+`X_ν = X_0 - c_1 * t_phys + R_2`, `R_2 ≤ C_eff * t_phys^2`, `P = X_ν - V_var`,
+`C_eff * t_phys < c_1`, and `0 < t_old < t_plat < t_phys`, proves
+`X_ν < X_0`, `P < X_0`, `B + α * P < B + α * X_0`, `0 < t_plat`,
+`0 < t_plat - t_old`, and `0 < t_phys - t_plat`. -/
 theorem multiscale_unconditional_window_and_honest_gap_quarantine
     (X_0 X_ν P B α c_1 C_eff R_2 V_var t_phys t_old t_plat : R)
     (hα : 0 < α) (ht_phys : 0 < t_phys) (hV : 0 ≤ V_var)
@@ -366,19 +355,19 @@ theorem multiscale_unconditional_window_and_honest_gap_quarantine
 
 end HonestQuarantine
 
-/-- **Bundled Ring-First Package Theorem:** Unites all unconditional Stage-`T2` spectral,
-dyadic-shell, noncommutative block-spin Schur-complement, and contraction-window identities
-over any strictly ordered commutative ring `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`
-and any associative ring `[Ring A]` (`0 sorry`, zero `[Field]` or `Matrix` binders):
-1. Momentum-shift Plancherel defect (weak and strict), cubic AM–GM sunset identity, and
-   simultaneous zero-mode pileup suppression;
-2. Worst-case `(4, 1, 1)` sunset strict domination over naive factorization and cleared
-   multiplicative headroom lift;
-3. Dyadic shell list-sum nonnegativity, telescoping bound and UV fluctuation-to-gap suppression,
-   and dyadic-trace intrinsic-dimension reduction;
-4. Exact 8-equation noncommutative `2 × 2` block-spin Schur-complement inverse over `[Ring A]`,
-   quadratic off-diagonal perturbation bound, and unconditional finite-volume window with
-   explicit positive remaining gap. -/
+/-- **Bundled Ring-First Package Theorem:** Unites the elementary ordered-ring inequalities
+over `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` and the noncommutative `2 × 2`
+Schur-complement block-inversion identities over `[Ring A]` (`0 sorry`, zero `[Field]` or
+`Matrix` binders):
+1. Quadratic square-difference identity (weak and strict), cubic AM–GM sum-of-squares identity,
+   and monomial product bound `a * b * c ≤ a * M^2 < a^3`;
+2. Strict power-product inequality `inv_d^4 * B_1^2 < inv_d^6 * G_link^2` and cleared reciprocal
+   threshold lift `t_naive < t_sun`, `L * t_naive ≤ t_sun`;
+3. Nonnegative recursive `listSum`, additive-split monotonicity and cross-multiplied strict
+   inequality, and weighted-sum difference identity;
+4. Exact 8-equation noncommutative `2 × 2` Schur-complement block inverse over `[Ring A]`,
+   quadratic perturbation positivity (`y_IU^2 < y_IU`), and linear-remainder contraction /
+   ordered-interval inequalities. -/
 theorem multiscale_block_spin_and_ir_safe_sunset_package
     {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     {A : Type*} [Ring A] :

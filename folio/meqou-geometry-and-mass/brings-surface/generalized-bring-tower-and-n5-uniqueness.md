@@ -14,7 +14,7 @@ Let $R$ be a :refterm[commutative ring]{#commutative-ring}. For each $N \in \mat
 
 2. *Certified tower values for $N = 3, \dots, 9$.* The triple $\bigl(\mathrm{bringDegree}(N),\, \mathrm{bringTwoGMinusTwo}(N),\, \mathrm{bringGenus}(N)\bigr)$ equals $(1, -2, 0)$ at $N = 3$, $(2, -2, 0)$ at $N = 4$, $(6, 6, 4)$ at $N = 5$, $(24, 96, 49)$ at $N = 6$, $(120, 960, 481)$ at $N = 7$, $(720, 9360, 4681)$ at $N = 8$, and $(5040, 95760, 47881)$ at $N = 9$.
 
-3. *Minimal-hyperbolic $N = 5$ uniqueness and super-factorial genus growth.* For every $N \ge 3$,
+3. *Threshold $N = 5$ below $49$ and super-factorial growth.* For every $N \ge 3$,
 
    $$
    0 < \mathrm{bringGenus}(N) \iff 5 \le N, \qquad 2 \le \mathrm{bringGenus}(N) \iff 5 \le N,
@@ -26,7 +26,7 @@ Let $R$ be a :refterm[commutative ring]{#commutative-ring}. For each $N \in \mat
    1 \le \mathrm{bringGenus}(N) \le 48 \iff N = 5,
    $$
 
-   so no elliptic ($g = 1$) curve occurs in the tower and $N = 5$ is the unique hyperbolic member with genus below $49$. Moreover, for every $N \ge 5$,
+   so the defined sequence skips $1, 2, 3$ and $5, \dots, 48$, taking a value in $\{1, \dots, 48\}$ if and only if $N = 5$. Moreover, for every $N \ge 5$,
 
    $$
    N \cdot \mathrm{bringGenus}(N) < \mathrm{bringGenus}(N + 1).
