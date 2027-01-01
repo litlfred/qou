@@ -663,6 +663,23 @@
         "reviewed_at": "2026-12-22T16:41:26.110Z",
         "reviewed_sha": "3d75d71abfa2eb1d3d5c48d5e4715ec13c5e7754",
         "evidence": "Independent reviewers, two rounds. TangentAlgebra.tower constructs A_0 = A, A_{n+1} = Sym(Omega^1) as commutative Hopf algebras; towerIncl, towerRetr are bialgebra maps with towerRetr_towerIncl. Working in R-modules and A_n = O(T^n G) are disclosed as not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "424b1a19132e",
+          "ts": "3726214a089c",
+          "lean": "73c6c1231dbd",
+          "lean_statement": "70ab3bc19b87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against recursive-brane-tower.lean :: QOU.RecursiveBraneTower over [CommRing R]: tower of levels connected by R-linear ascent embeddings and descent retractions satisfying (descent n).comp (ascent n) = LinearMap.id in a quantum universe, with zero em-dashes.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ],
     "proof-statement-integrity": [
@@ -888,6 +905,23 @@
         "reviewed_at": "2026-08-15T21:42:48.060Z",
         "reviewed_sha": "34c9a233637cf2fe4120081bfce029f7116c81d6",
         "evidence": "Full-block read in context (agent:q15): no load-bearing spaced dashes; any dashes are ranges or true parentheticals."
+      },
+      {
+        "field_hash": {
+          "md": "424b1a19132e",
+          "ts": "3726214a089c",
+          "lean": "73c6c1231dbd",
+          "lean_statement": "70ab3bc19b87"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold full-text check of folio/meqou-foundations/lifting-and-descent/recursive-brane-tower.md: zero U+2014 em-dashes present across the entire block.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ],
     "trap-triples": [

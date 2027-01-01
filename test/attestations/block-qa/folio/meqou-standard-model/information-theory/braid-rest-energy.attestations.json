@@ -71,6 +71,23 @@
         "reviewed_tree": "777df08b7475ce8b28a18a40701b38ca9e519dac",
         "evidence": "Read braid-rest-energy.md and QOU.Core.CategoricalHamiltonianLegendre.braidRestEnergy_eq_holonomyMass_div_sq (lean-direct ok, axioms propext/Classical.choice/Quot.sound). Narrative: with inertial mass defined as holonomy mass (def:braid-inertial-mass), E(beta) = m(beta) c_q^2 = m(beta)/(q-1)^2 for q>1. Lean: braidRestEnergy (braidInertialMass holonomyMass) q beta equals holonomyMass beta * lightconeSpeed q^2 and holonomyMass beta/(q-1)^2 under 1<q, proved by worldlineEnergy_rest (the Legendre rest-frame theorem). Same statement; the Lean is general in the braid-class type, which the narrative's QOU setting instantiates. Not vacuous: content is the Legendre computation of worldlineEnergy at zero velocity.",
         "notes": "Re-review after owner ruling 2026-12-27 (qou-2k68): conditional class replaced by a definition, PR #20828."
+      },
+      {
+        "field_hash": {
+          "md": "140c56db7c72",
+          "ts": "481f526779ff",
+          "lean": "090b8193e7d9",
+          "lean_statement": "3b697bd89c32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Core.CategoricalHamiltonianLegendre (canonicalHamiltonian_unit_clock_rest, dirac_lightcone_speed_eq_cq_ring, braidInertialMass) & mass_energy_equivalence over R (q > 1): rest energy E(beta) = m(beta) c_q^2 = m(beta)/(q - 1)^2 in an archimedean quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

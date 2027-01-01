@@ -221,6 +221,23 @@
         },
         "reviewed_tree": "f12f8bd19f3a13a7700af8e538166344e7a47e0b",
         "evidence": "Independent review 2026-12-29 (read-only subagent, own calculation, Lean statement read): only the reference for the order on braid words changed; passed, mathematics and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "ab9b708efc35",
+          "ts": "5aea24343477",
+          "lean": "4fec0495d994",
+          "lean_statement": "e37ba8cc3f1d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against ordering-jet-compatibility.lean :: ordering_jet_compatibility_items (ordering_extends, ordering_compatible, degLex_wellFounded, direct_limit_terminates): degree-lexicographic extension along strict-monotone jet alphabet inclusions, two-sided multiplication compatibility, and levelwise well-foundedness in a quantum universe.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ],
     "proof-statement-integrity": [
