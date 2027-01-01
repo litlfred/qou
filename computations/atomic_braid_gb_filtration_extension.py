@@ -45,10 +45,13 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from gb_filtration_jet_tracker import (  # noqa: E402
     HeckeElement, perm_to_canonical_word,
 )
+
+set_compute_dps(70)
 
 
 # ── Canonical disjoint atomic braid words ────────────────────────────
