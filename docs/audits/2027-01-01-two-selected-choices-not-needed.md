@@ -28,6 +28,11 @@ In the comprehensive mass table (after the shell-term repair of PR 22572) the ru
 ones, as computed beforehand in `computations/probes/mirror_better_side`. Binding error: median 16.706 % to 16.649 %, mean 16.348 % to 16.305 %.
 The beta energies of this table get slightly worse: median 194.47 % to 195.58 %. The rule was fixed before the rerun.
 
+Eight comparison rows (ladder plus edge share, one-cell, turnback, projector, two-ended, unknown mechanism, and the two quartet pairs) read an
+older saved table that always placed protons first. They now read both placements (`computations/probes/binding_error_budget/other_side.py`) and
+each arm takes the larger binding. Some comparison tables with their own code still place `min(Z, N)` first: the state-keyed TL4/TL6 arms and the
+N44 and recoil tables built on them. Their rows are Conditional, not Selected, so they are outside the count.
+
 The Lipkin–Nogami production arm uses the same rule for `A <= 16` only; its bulk part is read at equal numbers of protons
 and neutrons, where the two sides agree. There the other side binds more for four mirror pairs, `(5,6)`, `(6,7)`, `(6,8)`
 and `(7,8)`, by 4.17, 3.26, 7.47 and 4.23 MeV. This was computed by filling the same stars in the opposite order. On

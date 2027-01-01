@@ -4,102 +4,102 @@
   "all": {
    "P": {
     "n": 2542,
-    "mean_abs_pct": "6.107265966379393",
-    "median_signed_pct": "-5.3411035702318115"
+    "mean_abs_pct": "5.805291898248085",
+    "median_signed_pct": "-5.305432811189682"
    },
    "H4": {
     "n": 2542,
-    "mean_abs_pct": "2.5823316344700507",
-    "median_signed_pct": "-1.2875054575498492"
+    "mean_abs_pct": "2.5295087967672107",
+    "median_signed_pct": "-1.1661965634938343"
    },
    "L4": {
     "n": 2542,
-    "mean_abs_pct": "2.086974985243188",
-    "median_signed_pct": "0.5932083760277498"
+    "mean_abs_pct": "2.062605187920917",
+    "median_signed_pct": "0.6787078297523013"
    }
   },
   "light A<=20": {
    "P": {
     "n": 95,
-    "mean_abs_pct": "15.788392599123597",
-    "median_signed_pct": "-9.002307813704286"
+    "mean_abs_pct": "12.989717545405357",
+    "median_signed_pct": "-5.728344210622156"
    },
    "H4": {
     "n": 95,
-    "mean_abs_pct": "14.235265657102474",
-    "median_signed_pct": "5.951867493363793"
+    "mean_abs_pct": "15.964215421152877",
+    "median_signed_pct": "8.899881741660169"
    },
    "L4": {
     "n": 95,
-    "mean_abs_pct": "14.235611071255706",
-    "median_signed_pct": "6.064404649737194"
+    "mean_abs_pct": "15.952663569843113",
+    "median_signed_pct": "8.950383488686834"
    }
   },
   "21-40": {
    "P": {
     "n": 155,
-    "mean_abs_pct": "10.43578398583089",
-    "median_signed_pct": "-9.699178088292461"
+    "mean_abs_pct": "8.715511483462324",
+    "median_signed_pct": "-9.388745156945943"
    },
    "H4": {
     "n": 155,
-    "mean_abs_pct": "5.997172267824557",
-    "median_signed_pct": "2.983025887046433"
+    "mean_abs_pct": "5.215247166924787",
+    "median_signed_pct": "3.412682660221293"
    },
    "L4": {
     "n": 155,
-    "mean_abs_pct": "6.161286686373568",
-    "median_signed_pct": "3.409352254840489"
+    "mean_abs_pct": "5.610405286126503",
+    "median_signed_pct": "4.0104378111747625"
    }
   },
   "41-60": {
    "P": {
     "n": 179,
-    "mean_abs_pct": "12.12159350127967",
-    "median_signed_pct": "-11.637964739547504"
+    "mean_abs_pct": "11.026216127531262",
+    "median_signed_pct": "-11.206257833455485"
    },
    "H4": {
     "n": 179,
-    "mean_abs_pct": "2.8121702856094473",
-    "median_signed_pct": "-1.3292298839379009"
+    "mean_abs_pct": "1.7692551448501972",
+    "median_signed_pct": "-0.8818325554372873"
    },
    "L4": {
     "n": 179,
-    "mean_abs_pct": "2.4904417081607497",
-    "median_signed_pct": "-0.4137951481592681"
+    "mean_abs_pct": "1.5541733725238633",
+    "median_signed_pct": "-0.007726589311148314"
    }
   },
   "61-100": {
    "P": {
     "n": 419,
-    "mean_abs_pct": "7.731002421563757",
-    "median_signed_pct": "-7.534977987077836"
+    "mean_abs_pct": "7.638729322192582",
+    "median_signed_pct": "-7.416919486157262"
    },
    "H4": {
     "n": 419,
-    "mean_abs_pct": "1.2264227069092322",
-    "median_signed_pct": "0.17743027523610239"
+    "mean_abs_pct": "1.2496233142884752",
+    "median_signed_pct": "0.27133149312364796"
    },
    "L4": {
     "n": 419,
-    "mean_abs_pct": "1.6766534503294446",
-    "median_signed_pct": "1.419321037837782"
+    "mean_abs_pct": "1.7430682314580968",
+    "median_signed_pct": "1.5680554120105124"
    }
   },
   "101-150": {
    "P": {
     "n": 627,
-    "mean_abs_pct": "5.770682332045008",
+    "mean_abs_pct": "5.7700974282460615",
     "median_signed_pct": "-5.925365593304304"
    },
    "H4": {
     "n": 627,
-    "mean_abs_pct": "1.7078382039273066",
+    "mean_abs_pct": "1.7072533001283596",
     "median_signed_pct": "-1.0625562917645044"
    },
    "L4": {
     "n": 627,
-    "mean_abs_pct": "1.3994044845504825",
+    "mean_abs_pct": "1.399536611608498",
     "median_signed_pct": "0.6377111579632084"
    }
   },
@@ -132,8 +132,8 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-26T16:24:45.982375+00:00",
+ "computedAt": "2027-01-01T21:22:04.486689+00:00",
  "scriptFile": "quartet_weight_rows.py",
- "scriptHash": "bbe680bda488",
- "commitSha": "49628e34d03a3a0a6e47c1900cdbbe6f3838fb28"
+ "scriptHash": "bb206d097e7f",
+ "commitSha": "b458eeac61e108fa54a6b14b528a1281cef41e17"
 }
