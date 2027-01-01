@@ -1,4 +1,4 @@
-Let $\mathbf{C}$ be [the Standard Model](#def:standard-model), with strands $V$, $W$, $L$ and charges $x$, $y$, and let $\mathcal{G}$ be the matter of one generation.
+Let $\mathbf{C}$ be [the Standard Model](#def:standard-model), with strands $V$, $W$, $L$ and charges $x$, $y$, and let $\mathcal{G}$ be the matter of one generation, [split into its levels](#rem:standard-model-consequences).
 
 1. The :defterm[right-handed neutrino]{#right-handed-neutrino} $N$, written as a left-handed state, is the summand of $\mathcal{G}$ at levels $(0,0)$,
 $$

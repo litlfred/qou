@@ -83,7 +83,7 @@ def T29 : TorusKnot := ⟨2, 9, le_refl _, by decide, by decide⟩
 /-- `T_{3,5}` as a `TorusKnot`. -/
 def T35 : TorusKnot := ⟨3, 5, by decide, by decide, by decide⟩
 
-/-- The crossing numbers of the force carriers: `9` and `10`, both from
+/-- The crossing numbers of the two torus knots of genus `4`: `9` and `10`, both from
     `TorusKnot.crossingNumber` and from `c(T_{m,p}) = min (m(p−1)) (p(m−1))`. -/
 theorem force_carrier_crossing_numbers :
     T29.crossingNumber = 9 ∧ T35.crossingNumber = 10 ∧

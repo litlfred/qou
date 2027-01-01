@@ -18,7 +18,8 @@
     "papers/meqou-standard-model/blocks/prop-sm-neutrino-self-dual",
     "papers/meqou-standard-model/blocks/prop-sm-no-hidden-label",
     "papers/meqou-standard-model/blocks/def-neutrino-knot",
-    "papers/meqou-annexes/blocks/prop-majorana-exponent-free"
+    "papers/meqou-annexes/blocks/prop-majorana-exponent-free",
+    "papers/meqou-annexes/blocks/prop-even-strand-generation"
   ],
   "tags": [
     "neutrino",

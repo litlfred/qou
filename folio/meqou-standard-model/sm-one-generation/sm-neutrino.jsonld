@@ -15,8 +15,8 @@
   "title": "The neutrino from three strands",
   "uses": [
     "papers/meqou-standard-model/blocks/def-standard-model",
-    "papers/meqou-standard-model/blocks/prop-sm-charge",
-    "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum"
+    "papers/meqou-standard-model/blocks/rem-standard-model-consequences",
+    "papers/meqou-standard-model/blocks/prop-sm-charge"
   ],
   "tags": [
     "neutrino",

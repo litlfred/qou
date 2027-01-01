@@ -2,12 +2,12 @@
  "schema": "witness/v1",
  "engine": "mpmath",
  "scriptFile": "c3_w2_c1_pole_divisor.py",
- "commitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
+ "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
  "description": "Bean qou-wgnx. Pins the POLE DIVISOR of the C1 connection matrix and resolves the c+ near-constancy left open by c3_w2_c1_connection_matrix.py. The divisor is SYMBOLIC: every pole sits where a theta_p vanishes, and theta_p's zero set is the single p-orbit -p^Z. So c+ has simple poles at [-1] and [-T], c- at [-1] and [+T], with T = sqrt(q-1)/q^(3/4). [-1] comes from the COMMON numerator theta_p(z) of the 0-side character and therefore sits in both columns \u2014 a normalisation artifact, not connection data; [+-T] are tied to the inf-side exponents and are intrinsic. VERIFIED by the residue theorem on C*/p^Z: an elliptic function cannot have one simple pole per fundamental domain, and the two residues of each entry cancel with a leftover falling LINEARLY in eps (the O(eps) truncation of the limit estimate), so the divisor is complete. This also explains the c+ puzzle: both of its poles lie on the NEGATIVE real ray, which is why sampling only the positive axis made it look constant, and why the deviation grows with q. The pi^2 observation from the previous script is RETIRED as unnecessary.",
  "computation": {
   "script": "computations/qbeta/c3_w2_c1_pole_divisor.py",
-  "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
-  "scriptHash": "f05c3020450a"
+  "scriptCommitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
+  "scriptHash": "64713c7d8203"
  },
  "results": {
   "q": "1.1099785827513808075916690956",
@@ -50,10 +50,10 @@
  ],
  "verdict": "The pole divisor of the C1 connection matrix is SYMBOLIC and COMPLETE: c+ has simple poles at [-1] and [-T], c- at [-1] and [+T], all of them zeros of a theta_p, whose zero set is the single orbit -p^Z. The residue theorem on C*/p^Z confirms completeness (two cancelling residues per entry; a lone simple pole would have been impossible). The [-1] pole is a normalisation artifact of the 0-side character, shared by both columns; only [+-T] carry connection data. This also RESOLVES the c+ near-constancy: both its poles lie on the negative real ray, so the positive axis \u2014 the only region previously sampled \u2014 is maximally far from them. The pi^2 observation is retired as unnecessary. STILL OPEN: the Stokes multipliers themselves, and the converse of the theta zero locus (Jacobi triple product). Nothing wired to production.",
  "durationMs": 0,
- "scriptHash": "f05c3020450a",
- "scriptCommitSha": "b3feaeb101c607c89616b6a52e63ae2eeaecfc63",
- "computedAt": "2026-12-23T00:07:32.503332+00:00",
- "engineVersion": "mpmath 1.3.0",
+ "scriptHash": "64713c7d8203",
+ "scriptCommitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
+ "computedAt": "2027-01-01T23:24:01.999315+00:00",
+ "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Helicity as quantised topological charge",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-helicity-conservation",
+    "papers/meqou-geometry-and-mass/blocks/prop-helicity-conservation",
     "papers/meqou-geometry-and-mass/blocks/rem-trefoil-vortex-chirality-flip",
     "papers/meqou-geometry-and-mass/blocks/thm-helicity-asymptotic-linking"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-helicity-conservation",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-helicity-conservation",
   "cites": [
     "references/enciso2017",
     "references/khesin2003",

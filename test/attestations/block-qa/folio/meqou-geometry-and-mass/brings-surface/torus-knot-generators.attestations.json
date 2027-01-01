@@ -89,6 +89,119 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at 2026-12-22T11:39:37.019Z (md 75ce6045ca88) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "17a6fd4ceb1f",
+          "ts": "516dba3c1e60",
+          "lean": "9f5d405c57c8",
+          "lean_statement": "d03f5ae8df41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:37.019Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Statement now says the generators are the torus knots with Seifert genus at most g = 4 (T_{m,n} is a generator only if (m-1)(n-1)/2 <= 4), seven with the unknot. Lean torus_knot_generators: torusKnotPairs g finite, torusKnotPairs 4 = bringsTorusKnotFinset, fullTorusGeneratorFinset 4 has card 7. Same content; the removed 'cannot embed' wording was never formalised. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "fdfc1c22a4e2",
+          "ts": "c6e32a2d4c4e",
+          "lean": "9f5d405c57c8",
+          "lean_statement": "d03f5ae8df41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbe9b72e522546e1c3aa3411ced2ca6af2bfccd5",
+        "notes": "Re-read after the opening sentence changed from 'the genus forces torus knots to serve as generators' to 'the model imposes the genus bound; it is not derived from the geometry of M_0'. The displayed bound, the six pairs and the count 7 are unchanged and are what QOU.Torsion.torus_knot_generators proves (finiteness for every g, membership at g = 4 iff one of the six pairs, cardinality 7 with the unknot). The Lean takes the bound as the definition of the set, which is what the new sentence says; the proof text already said the criterion is not derived."
+      },
+      {
+        "field_hash": {
+          "md": "8af7d402c6d1",
+          "ts": "50f703284c78",
+          "lean": "de0936333757",
+          "lean_statement": "d0d66d60fc27"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "733f826884fcf0aaac1b6e51c1a5778b29030dad",
+        "notes": "Lean bundle: form with unit determinant factoring through rank 2G forces k<=G over any nontrivial commutative ring; standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued in the proof and named as not in Lean. Read by an independent referee agent 2027-01-01; its one gap (six pairs give six knots) is closed in Step 5."
+      },
+      {
+        "field_hash": {
+          "md": "8af7d402c6d1",
+          "ts": "8afe710916d8",
+          "lean": "9caf3fb04e98",
+          "lean_statement": "7042b85af08c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "7538950d74bc3847774205743229aa6ce01ef345",
+        "notes": "Lean bundle, coordinate-free: a perfect form of rank 2k that is the restriction of a form of rank 2G forces k<=G over any nontrivial commutative ring, by injectivity as in Step 1; the standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued and named as not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "8af7d402c6d1",
+          "ts": "8afe710916d8",
+          "lean": "9caf3fb04e98",
+          "lean_statement": "7042b85af08c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "1b9bcaa8d8e0335f5c4bc590957cc6e2db339976",
+        "notes": "Lean bundle, coordinate-free: a perfect form of rank 2k that is the restriction of a form of rank 2G forces k<=G over any nontrivial commutative ring, by injectivity as in Step 1; the standard form restricts iff k<=G; finiteness, six pairs at G=4, seven with the unknot. Topological steps, genus and Alexander values are cited or argued and named as not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "53cd46f78063",
+          "ts": "d93b80c9ca79",
+          "lean": "27881f0b9370",
+          "lean_statement": "79a646b3373c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "70aaecf18a07c07612aa08a0c2671073fd0b6d62",
+        "notes": "Lean bundle: perfect form of rank 2k restricted from rank 2G forces k<=G over any nontrivial commutative ring (Step 1); standard form restricts iff k<=G (Step 2); finiteness, six pairs at G=4, seven with the unknot (Steps 4, 5); genus exactly 4 iff (2,9) or (3,5), formula values 9 and 10 (Step 6). Topological steps, genus, crossing-number and Alexander formulas are cited and named as not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "53cd46f78063",
+          "ts": "d93b80c9ca79",
+          "lean": "27881f0b9370",
+          "lean_statement": "79a646b3373c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "a8224e12301673a5970917e9f23c1fd44edfcd08",
+        "notes": "As the verdict before; the proof's last paragraph now names exactly what Lean checks in Step 6: genus 4 only for (2,9) and (3,5), and the formula values 9 and 10 there. An independent referee compared narrative and Lean on 2027-01-01."
       }
     ],
     "voice-branch-jargon": [

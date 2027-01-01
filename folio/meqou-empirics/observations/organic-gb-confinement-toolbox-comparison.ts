@@ -7,7 +7,7 @@ export default remark({
   interprets: "meqou-standard-model:thm:organic-gb-confinement-toolbox",
   uses: [
     "meqou-standard-model:thm:organic-gb-confinement-toolbox",
-    "meqou-standard-model:conj:organic-gb-confinement-toolbox-hypothesis",
+    "meqou-standard-model:def:organic-gb-confinement-toolbox-hypothesis",
     "meqou-standard-model:ex:benzene-ring",
   ],
   cites: [
@@ -42,7 +42,7 @@ export default remark({
     {
       kind: "status",
       date: "2026-12-09",
-      body: "85-dps (95-dps working precision) proton-anchored zero-fit comparison (`computations/chemistry/organic-toolbox-95dps.witness.json`, `0` float64, `0` fitted chemical parameters, `selected = 'none'`, preregistered in `computations/chemistry/PREREGISTRATION_organic_toolbox_95dps.md`) evaluating `thm:organic-gb-confinement-toolbox` and `conj:organic-gb-confinement-toolbox-hypothesis` across all eight NIST gas-phase organic benchmark tracks B1--B8 and exact Chinese Remainder `{998244353, 1004535809, 469762049}` Markov alkyl subtree folding.",
+      body: "85-dps (95-dps working precision) proton-anchored zero-fit comparison (`computations/chemistry/organic-toolbox-95dps.witness.json`, `0` float64, `0` fitted chemical parameters, `selected = 'none'`, preregistered in `computations/chemistry/PREREGISTRATION_organic_toolbox_95dps.md`) evaluating `thm:organic-gb-confinement-toolbox` and `def:organic-gb-confinement-toolbox-hypothesis` across all eight NIST gas-phase organic benchmark tracks B1--B8 and exact Chinese Remainder `{998244353, 1004535809, 469762049}` Markov alkyl subtree folding.",
     },
   ],
 });

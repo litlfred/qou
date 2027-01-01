@@ -44,7 +44,6 @@ In-sandbox (pure int + Fraction, no numpy). Records dead routes so they are not 
 from __future__ import annotations
 
 import json
-import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -81,7 +80,10 @@ def hook_dim(lam):
         for j in range(li):
             hook = (li - j) + (conj[j] - i) - 1
             prod *= hook
-    return math.factorial(sum(lam)) // prod
+    f = 1
+    for _i in range(2, sum(lam) + 1):
+        f *= _i
+    return f // prod
 
 
 def content_sum(lam):

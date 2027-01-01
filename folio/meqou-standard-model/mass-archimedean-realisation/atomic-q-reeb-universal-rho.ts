@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
 /**
  * Rewritten 2026-08-21 (bean qou-6y28). The original imported `ContentBlock`
@@ -27,14 +27,15 @@ import { conjecture } from "../../schema/builders";
  * has never been reviewed, and wiring unreviewed content into the paper is
  * a content decision, not a manifest repair.
  */
-export default conjecture({
-  label: "conj:atomic-q-reeb-universal-rho",
-  renamedFrom: ["prop:atomic-q-reeb-universal-rho"],
+export default remark({
+  label: "rem:atomic-q-reeb-universal-rho",
+  renamedFrom: ["prop:atomic-q-reeb-universal-rho", "conj:atomic-q-reeb-universal-rho"],
   tracking: ["qou-6y28"],
   cites: ["ame2020"],
-  title: "Universal-ρ normalisation on the atomic q-Reeb object (Lever 3)",
-  tags: ["mass-theory", "q-reeb", "binding", "lever-3"],
+  title: "Reading: one universal scale ρ on the atomic q-Reeb object (Lever 3)",
+  tags: ["mass-theory", "q-reeb", "binding", "lever-3", "reading"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled from conjecture to remark under the one-rule relabelling (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRBYdvXgKc4DVv3vNXYFeHu). Neither the scale rho nor the proportionality B = rho S is derived, and the normalisation of the phase is a choice, so the block is a reading. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-mass-organic/." },
     {
       kind: "status",
       date: "2026-12-09",
