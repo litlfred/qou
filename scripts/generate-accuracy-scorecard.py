@@ -5027,22 +5027,25 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"${_fmt_fixed(bq_err_fac, 2)}\\times$ (companion row leaving scored $Q_{{\\beta^-}}$ unchanged); agreement {_ag('q_beta_borromean_quadrupole', bq_qb_pull)} |"
     )
     tri15 = n9sv["section6_fifteen_strand_tritium_mirror_doublet_bridge"]["kinematic_reduction_check_keV"]
-    tri_pred = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
+    # Owner ruling 2026-12-04 (16:41Z): scored on the model's Coulomb energy, never on the measured mirror split, which
+    # only restates the neutron row (qValueTritium_eq_kinematic). Every computed Coulomb reading is listed.
     tri_exp = _m(tri15["Q_beta_3H_AME2020_measured_atomic_MeV"])
-    tri_rel = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_rel_err_pct"]) / HUNDRED
-    tri_pull = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_pull_sigma"])
-    tri_wat = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_Coul_MeV"])
-    tri_wat_pct = _m(tri15["Q_beta_3H_weyl_2sinh_at_0p75783_rel_err_pct"])
-    tri_fcc = _m(tri15["Q_beta_3H_weyl_2sinh_at_FccDiscretePoisson_MeV"])
+    tri_ame = _m(tri15["Q_beta_3H_weyl_2sinh_at_AME2020_mirror_Coul_MeV"])
+    tri_qs = [_m(tri15[f"Q_beta_3H_weyl_2sinh_at_{k}_MeV"]) for k in ("cell_q0sq_Coul", "0p75783_Coul", "FccDiscretePoisson", "production_Coul")]
+    tri_rels = [v / tri_exp - 1 for v in tri_qs]
     beta_bench_rows.insert(5,
         f"| ${{}}^3\\mathrm{{H}} \\to {{}}^3\\mathrm{{He}}$, 15-strand $K_3$ mirror doublet | "
         f"$Q_{{\\beta^-}}(n) - \\Delta E_{{\\mathrm{{Coul}}}}({{}}^3\\mathrm{{He}} - {{}}^3\\mathrm{{H}})$ "
         f"($\\Delta B_{{\\mathrm{{strong+Tellegen}}}} \\equiv 0$ on $K_3$) | "
-        f"`{_fmt_fixed(tri_pred, 5)} MeV` | `{_fmt_fixed(tri_exp, 5)} MeV` | "
-        f"`{_fmt_rel_human(tri_rel)}` | `{_fmt_ppq(tri_rel)}` | `{_fmt_fixed(tri_pull, 1, signed=True)}σ` | "
+        f"{_list_all(tri_qs, 5, ' MeV')} | `{_fmt_fixed(tri_exp, 5)} MeV` | "
+        f"{_list_all([r * HUNDRED for r in tri_rels], 1, '%', True)} | {_ppq_range(tri_rels)} | — | "
         f"{_st('q_beta_tritium_15_strand')}: strong+Tellegen determinants cancel identically (`fifteen_strand_tritium_qbeta_reduction`); "
-        f"conditional on `C9-F`, `C9-H`, `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure` (at AME2020 mirror split `0.76375 MeV`; "
-        f"Watson–FCC Thomson-blob `0.75783 MeV` gives `{_fmt_fixed(tri_wat, 5)} MeV`, `{_fmt_fixed(tri_wat_pct, 2, signed=True)}%`, and `FccDiscretePoissonCoulomb` `{_fmt_fixed(_m(tri15["Delta_E_Coul_FccDiscretePoisson_n47_spacing_MeV"]), 5)} MeV` gives `{_fmt_fixed(tri_fcc, 5)} MeV`, beside `+97.50%` TM); "
+        f"conditional on `C9-F`, `C9-H`, `WeylBalancedFiniteQDilogScale` and `TritiumMirrorCoulombClosure`; "
+        f"one value for each Coulomb energy the model computes, none picked: cell coefficient $q_0^2$ "
+        f"(`{_fmt_fixed(_m(tri15['Delta_E_Coul_cell_q0sq_MeV']), 5)} MeV`), Watson–FCC (`0.75783 MeV`), discrete Poisson "
+        f"(`{_fmt_fixed(_m(tri15['Delta_E_Coul_FccDiscretePoisson_n47_spacing_MeV']), 5)} MeV`), cell coefficient $1$ "
+        f"(`{_fmt_fixed(_m(tri15['Delta_E_Coul_production_derived_MeV']), 5)} MeV`); a negative value says the decay is forbidden; "
+        f"the measured mirror split `0.76375 MeV` would give `{_fmt_fixed(tri_ame, 5)} MeV`, which restates the neutron row and is not a prediction; "
         f"agreement [discrepant]({gl_rel}) |"
     )
     _mn_o = obs["m_n_MeV"]
