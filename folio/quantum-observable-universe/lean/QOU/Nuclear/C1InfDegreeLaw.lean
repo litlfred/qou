@@ -1,8 +1,9 @@
 /-
 C1 ∞-side degree law: `deg_q(cₙ) = n²`.
 
-The C1 operator `L1 = (q²x−1)σ² − (q−1)σ − (q−1)` solved at `∞` with
-`f(x) = Σ cₙ x^{−n}` gives the exact recurrence
+For the C1 operator `L1 = (q²x−1)σ² − (q−1)σ − (q−1)`, the series
+`f(x) = Σ cₙ x^{−n}` with `c₀ = 1` solves `L1 f = q²x` exactly when (the equation
+`L1 f = 0` has no non-zero solution of this form: its `x¹` coefficient is `q²c₀`)
 
     c_{m+1} = c_m · f_m,   f_m = 1 + (q−1)qᵐ + (q−1)q^{2m},   c₀ = 1,
 

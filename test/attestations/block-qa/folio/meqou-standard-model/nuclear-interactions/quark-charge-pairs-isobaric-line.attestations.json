@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/quark-charge-pairs-isobaric-line",
+    "path": "folio/meqou-standard-model/nuclear-interactions/quark-charge-pairs-isobaric-line"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3ef4812c06f8",
+          "ts": "968ed6748318",
+          "lean": "c5f07b18c6cb",
+          "lean_statement": "287ca70df9df"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e7602ce7f90ee2a80218f96450361e5d7ae13428",
+        "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof and reading correct; (a) and (b) also by enumeration, (c) in exact fractions; Lean names match; the assembly of (a) is on paper only. No error found. Three optional clarifications (N times the neutron sum, epsilon nonzero, sign of T_z) applied afterwards, not re-reviewed."
+      }
+    ]
+  }
+}

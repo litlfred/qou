@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-two-nucleon-trace-mirror",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:two-nucleon-trace-mirror",
+  "kind": "proposition",
+  "title": "Mirror symmetry of the traces over two nucleon labels, and their range",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-two-block-full-twist-mirror",
+    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-standard-model/blocks/prop-nucleon-word-sector-trace"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-two-nucleon-trace-mirror"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "isospin",
+    "charge-symmetry",
+    "two-nucleon"
+  ],
+  "leanRef": "qou:QOU.QBeta.PairTermSectorSymmetry.readout_sectorSymm",
+  "text": "two-nucleon-trace-mirror.md",
+  "provenance": "authored"
+}
