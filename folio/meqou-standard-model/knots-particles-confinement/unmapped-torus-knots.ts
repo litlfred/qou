@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:unmapped-torus-knots",
-  title: "Unmapped genus-$4$ torus knot generators",
+  title: "Torus knots open for identification",
   interprets: "meqou-geometry-and-mass:prop:torus-embeddable-complete",
   tags: [
     "torus-knot",

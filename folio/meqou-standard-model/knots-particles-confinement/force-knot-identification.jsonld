@@ -12,7 +12,7 @@
   ],
   "label": "rem:force-knot-identification",
   "kind": "remark",
-  "title": "Force carriers from the involutive structure and saturating generators",
+  "title": "Electromagnetism from the involutive structure, and the open genus-$4$ torus knots",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-torus-knot-prime-powers",
     "papers/meqou-foundations/blocks/def-reeb-time-loop"

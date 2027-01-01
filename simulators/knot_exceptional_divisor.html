@@ -5,7 +5,7 @@
 <script src="lib/qou-theme.js"></script>
 <link rel="stylesheet" href="lib/qou-ui.css">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A knot in the exceptional divisor</title>
+<title>A link around the exceptional divisor</title>
 <script src="lib/figure-provenance.js"></script>
 <script src="lib/qou-sim.js"></script>
 <script src="lib/qou-exact.js"></script>
@@ -31,7 +31,7 @@ h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
 </style>
 </head>
 <body>
-<h1 data-qou-chrome>A knot in the exceptional divisor</h1>
+<h1 data-qou-chrome>A link around the exceptional divisor</h1>
 <p class="sub" data-qou-chrome>Two vortex cores approach a brane point <i>p</i> on the base <i>M</i>; the base pinches where <i>z</i> reaches a zero of the discriminant; blowing up replaces <i>p</i> by 𝒮<sub><i>p</i></sub> ≅ ℙ¹, and the two cores become the strands of one braid whose closure is a link round 𝒮<sub><i>p</i></sub>. The base is drawn schematically. The braid is σ₀<sup><i>n</i></sup> ∈ <i>B</i>₂; <i>n</i> = 2 is the electron word, whose closure is the Hopf link.</p>
 <div class="ctl" data-qou-chrome role="group" aria-label="braid exponent n">
   <span>braid σ₀<sup><i>n</i></sup>, <i>n</i> =</span>
@@ -214,7 +214,7 @@ document.querySelectorAll(".ctl button").forEach((b) => b.addEventListener("clic
 draw();
 if (window.QouSim) {
   QouSim.register({
-    ref: "sim:knot-exceptional-divisor", title: "A knot in the exceptional divisor", figure: "#fig",
+    ref: "sim:knot-exceptional-divisor", title: "A link around the exceptional divisor", figure: "#fig",
     engine: "JavaScript in the page (exact BigInt Laurent polynomials for the closure invariants)",
     empiricalInputs: false,
     uses: ["sec:approach-to-exceptional-divisor", "def:exceptional-divisor"],

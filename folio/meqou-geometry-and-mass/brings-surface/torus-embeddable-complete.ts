@@ -2,7 +2,7 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   authorNotes: [
-    { kind: "caveat", date: "2026-12-08", body: "torus_embeddable_iff proves both directions, with embeddability in $\\Sigma_4$ formalised as the genus bound $g(T_{m,n}) \\le 4$ (torusKnotEmbeddable); that the genus bound is the right embedding criterion is the modelling choice of prop:torus-knot-generators, not a theorem about $\\Sigma_4$." },
+    { kind: "caveat", date: "2026-12-08", body: "torus_embeddable_iff proves both directions, with embeddability in $\\Sigma_4$ formalised as the genus bound $g(T_{m,n}) \\le 4$ (torusKnotEmbeddable); that the genus bound decides whether a Seifert surface of smallest genus embeds in $\\Sigma_4$ is prop:torus-knot-generators (since 2027-01-01)." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "prop:torus-embeddable-complete",

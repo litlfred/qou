@@ -1,7 +1,13 @@
-The model takes torus knots as the generators of the particle spectrum, and it imposes one condition on them: the Seifert genus of a generator $T_{m,n}$ is at most the genus $g(M_0) = 4$ of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. This condition is a choice of the model; it is not derived from the geometry of $M_0$. It selects a finite, enumerable generator set $\mathcal{G}$ whose cardinality is entirely determined by $g$ (equivalently by $\chi_{\mathrm{eu}}(M_0) = 2 - 2g$).
+Surfaces are compact, connected and oriented, and $\Sigma_G$ is the closed surface of genus $G$.
 
-Let $(\mathbf{C}, A, \tau)$ be a Descartes universe, so that $g(M_0) = 4$ ([Descartes condition](#def:archimedean-condition)). The torus knot $T_{m,n}$ with $\gcd(m,n) = 1$ and $m < n$ is a generator only if:
+1. Let $F$ be a surface of genus $k$ with one boundary circle. Then $F$ embeds in $\Sigma_G$ if and only if $k \leq G$.
+2. Let $K$ be a knot of [Seifert genus](#meqou-foundations:prop:positive-braid-genus) $g(K)$. A Seifert surface of $K$ of smallest genus embeds in $\Sigma_G$ if and only if $g(K) \leq G$.
+3. For every $G$ only finitely many torus knots $T_{m,n}$ with $\gcd(m,n) = 1$ and $2 \leq m < n$ satisfy
 $$
-  g(T_{m,n}) =  \frac{(m-1)(n-1)}{2}  \leq  g(A) =  4.
+  g(T_{m,n}) = \frac{(m-1)(n-1)}{2} \leq G .
 $$
-The constraint $(m-1)(n-1) \leq 8$ admits exactly six coprime pairs with $m \geq 2$. Together with the unknot $\unknot$, the generator set has $|\mathcal{G}| = 7$.
+For $G = 4$ there are exactly six: $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{2,9}$, $T_{3,4}$ and $T_{3,5}$. Together with the unknot $\unknot$, which bounds a disc, they form a set $\mathcal{G}$ with $|\mathcal{G}| = 7$.
+
+**Knots on Bring's surface.** A knot lies on :refterm[Bring's surface]{#meqou-foundations:brings-surface} $M_0$, in the sense used here, if a Seifert surface of smallest genus embeds in it. Since $g(M_0) = 4$, this holds exactly if that genus is at most $4$. Among the torus knots these are the six of part 3. Only the surface itself is embedded in $M_0$; its position in space plays no part.
+
+That a knot of the model lies on Bring's surface is an assumption.

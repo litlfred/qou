@@ -7,7 +7,8 @@ Lean side of `def:knot-particle-generation`. The torus-knot generators are the t
 `T(m, n)` with `gcd(m, n) = 1` and `2 ≤ m < n` whose Seifert genus `(m - 1)(n - 1) / 2` is at
 most `4`, the genus of Bring's surface. This is the rule of `prop:torus-knot-generators`
 (`QOU.Torsion.torus_knot_generators`), restated here because that file is not in the `QOU`
-library. The bound is a choice of the model, not a theorem about Bring's surface.
+library. There it is proved that the bound decides whether a Seifert surface of smallest genus embeds
+in Bring's surface. The list does not generate the particles, which are words in strands.
 
 `isTorusKnotGenerator_iff` proves that there are exactly six. The number of linking operations
 is still carried as a field of the context class.
@@ -48,9 +49,9 @@ class KnotParticleGenerationContext where
   /-- Number of linking operations on the exceptional divisor /
       color-tube fibration. -/
   n_linking_ops : ℕ
-  /-- Proposition: the particle spectrum is generated. -/
+  /-- Abstract switch of the context. It is not a claim of the page. -/
   particle_spectrum_generated : Prop
-  /-- Hypothesis that the particle spectrum generation is active. -/
+  /-- The switch is on. -/
   generation_active : particle_spectrum_generated
   /-- Manuscript identity: there are exactly 2 linking operations,
       and every torus-knot generator has coprime indices. -/

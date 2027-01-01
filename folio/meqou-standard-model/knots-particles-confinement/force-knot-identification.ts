@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:force-knot-identification",
   title:
-    "Force carriers from the involutive structure and saturating generators",
+    "Electromagnetism from the involutive structure, and the open genus-$4$ torus knots",
   interprets: "meqou-geometry-and-mass:prop:torus-embeddable-complete",
   tags: [
     "force",

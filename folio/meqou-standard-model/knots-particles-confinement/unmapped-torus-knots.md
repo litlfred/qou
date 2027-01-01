@@ -1,11 +1,12 @@
-The particle dictionary assigns physical identities to five of the seven :refterm[torus knot generators]{#torus-knot-generators}. Two remain unassigned:
+The particle dictionary assigns physical identities to four of the seven :refterm[torus knot generators]{#torus-knot-generators}. Three are open for identification:
 
 | Generator | Knot | Genus | Crossings | Assignment |
 |-----------|------|-------|-----------|------------|
-| $T_{2,9}$ | $9_1$ | $4$ | $9$ | **?** |
-| $T_{3,5}$ | $10_{124}$ | $4$ | $10$ | **?** |
+| $T_{2,9}$ | $9_1$ | $4$ | $9$ | Open |
+| $T_{3,4}$ | $8_{19}$ | $3$ | $8$ | Open; proposed, not derived: colour binding |
+| $T_{3,5}$ | $10_{124}$ | $4$ | $10$ | Open; [not the weak carrier](#rem:torus-knot-generators-interpretation) (item 2) |
 
-Both saturate the Seifert genus limit of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. Their crossing numbers maximize complexity within $\mathcal{G}$.
+$T_{2,9}$ and $T_{3,5}$ saturate the Seifert genus limit of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. Their crossing numbers maximize complexity within $\mathcal{G}$.
 
 **The assignment gap.**
 Within the Bring-surface torus-knot generator set $\mathcal{G}$ (which supplies the quark-generation winding partners and the two-strand backup lepton tower alongside the primary three-strand charged-lepton link ladder $2^2_1, 4^2_1, 5^2_1$), the mapping uses:
@@ -14,7 +15,6 @@ Within the Bring-surface torus-knot generator set $\mathcal{G}$ (which supplies 
 - $T_{2,3}$: winding partner of the :refterm[up quark]{#up-quark} $\mathfrak{u}$; two-strand backup $e^-$ (primary $e^-: \sigma_0\sigma_1\sigma_0 \to 2^2_1$, genus 1)
 - $T_{2,5}$: winding partner of the charm quark $\mathfrak{c}$; two-strand backup $\mu^-$ (primary $\mu^-: \sigma_0^4\sigma_1^{-1} \to 4^2_1$, genus 2)
 - $T_{2,7}$: winding partner of $\mathfrak{b}^{\sigma}$; two-strand backup $\tau^-$ (primary $\tau^-: \sigma_0^6\sigma_1^{-1} \to T(2,6)$, genus 3)
-- $T_{3,4}$: Hopf${}^2$ color binding (genus 3, force carrier)
 
 Standard Model fermions exhaust at genus 3. Bring's surface supplies two additional genus-4 generators. Known matter particles do not require them.
 
@@ -34,12 +34,12 @@ On the torus, $T_{2,9}$ traces the trefoil pattern three times around the longit
 This three-fold structure aligns with the three color tubes. Each color fiber carries one copy of the trefoil pattern. $T_{2,9}$ wraps once through each :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} per longitudinal period, interpolating all three simultaneously.
 
 **Force interpretation.**
-The Standard Model matter/force distinction aligns with winding numbers:
+A proposed reading, not derived, aligns the Standard Model matter/force distinction with winding numbers:
 
 - **Matter generators** ($T_{2,3}$, $T_{2,5}$, $T_{2,7}$) have prime winding numbers. They do not factor through a lower generator.
-- **Force generators** ($T_{3,4}$, $T_{3,5}$, $T_{2,9}$) populate the $H^{0,1}$ antiholomorphic sector. The composite winding $9 = 3 \times 3$ of $T_{2,9}$ factors through $T_{2,3}$. The knot $T_{3,4}$ provides Hopf-squared color binding. The knot $T_{3,5}$ carries three-strand colour at the second-generation column; the production reading below identifies it with the $gg \to c\bar{c}$ vertex rather than a weak mediator.
+- **The other three** ($T_{3,4}$, $T_{3,5}$, $T_{2,9}$) are placed in the $H^{0,1}$ antiholomorphic sector. The composite winding $9 = 3 \times 3$ of $T_{2,9}$ factors through $T_{2,3}$. For $T_{3,4}$ Hopf-squared color binding is proposed. The knot $T_{3,5}$ carries three-strand colour at the second-generation column; the production reading below identifies it with the $gg \to c\bar{c}$ vertex rather than a weak mediator.
 
-A generator whose winding interpolates three matter copies binds rather than acts as a standalone particle. This yields the identification:
+A generator whose winding interpolates three matter copies binds rather than acts as a standalone particle. This suggests, and does not prove, the reading:
 
 $$
   T_{2,9} \longleftrightarrow \text{strong force (strong-binding knot)}.
@@ -49,26 +49,24 @@ The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per col
 
 **The structure of $T_{3,5}$.**
 
-The torus knot $T_{3,5}$ has 3-strand meridional winding. This places it in the force carrier family alongside $T_{3,4}$. Its longitudinal winding $n = 5$ matches $T_{2,5}$ (muon, charm). This creates a cross-link between the two winding families:
+The torus knot $T_{3,5}$ has 3-strand meridional winding. This places it in the same family as $T_{3,4}$. Its longitudinal winding $n = 5$ matches $T_{2,5}$ (muon, charm). This creates a cross-link between the two winding families:
 
 | $m \backslash n$ | $3$ | $4$ | $5$ | $7$ | $9$ |
 |------------------|-----|-----|-----|-----|-----|
-| $2$ | $e^-, u$ | — | $\mu, c$ | $\tau, b^{\sigma}$ | **force** |
-| $3$ | — | **force** | **force** | — | — |
+| $2$ | $e^-, u$ | — | $\mu, c$ | $\tau, b^{\sigma}$ | open |
+| $3$ | — | open | open | — | — |
 
 The knot $T_{3,5}$ sits at the intersection of the $m = 3$ (quark) row and the $n = 5$ (second-generation) column. Its knot group relation $x^3 = y^5$ intertwines the three-strand color structure with five-fold longitudinal winding.
 
-If $T_{2,9}$ carries the strong force, $T_{3,5}$ is the natural candidate for a flavor-changing interaction. It topologically connects the $m = 2$ and $m = 3$ families. The weak force changes quark flavor (e.g., $u \leftrightarrow d$ via $W^{\pm}$) and requires precisely this cross-family mediation. Alternatively, $T_{3,5}$ encodes the electroweak mixing between leptonic and quark sectors.
-
 **Production reading: $T_{3,5}$ as the $gg \to c\bar{c}$ vertex.**
-The pair-production mechanism sharpens the $T_{3,5}$ reading and disfavours the weak-mediator alternative above. Dominant second-generation quark production is gluon fusion $gg \to c\bar{c}$. Each incoming [gluon](#def:gluon) is a two-strand state, a quark strand and an antiquark strand in the colour octet, and the Frobenius Gram matrix selects the emergent pair by the colour-tube threading operation, which attaches the three-strand ($m = 3$) colour structure to the second-generation longitudinal winding $n = 5$. On this reading $T_{3,5}$ is the production vertex, and the second-generation quark is its coloured outgoing leg: a colour-threaded $T_{2,5}$. The uncoloured $T_{2,5}$ is the generation label the quark shares with the muon; $T_{3,5}$ is its coloured realisation under threading. This reading is more consistent than the weak-mediator guess, which collides with the electroweak-triplet assignment $W = T_{2,4}$: the charged weak boson is a genus-zero torus link, not $T_{3,5}$. It also reconciles the [Standard-Model appendix](#meqou-annexes:prose:sm-params-quark-masses), where the quark masses are open precisely because quarks carry no independent knot: the second-generation quark is a threaded constituent leg, not a standalone carrier. The identification fixes a channel, not a mass: $T_{3,5}$ has zero hyperbolic volume, and no second-generation quark mass is derived from it.
+$T_{3,5}$ is not the weak carrier. The pair-production mechanism suggests another reading, which is proposed and not derived. Dominant second-generation quark production is gluon fusion $gg \to c\bar{c}$. Each incoming [gluon](#def:gluon) is a two-strand state, a quark strand and an antiquark strand in the colour octet, and the Frobenius Gram matrix selects the emergent pair by the colour-tube threading operation, which attaches the three-strand ($m = 3$) colour structure to the second-generation longitudinal winding $n = 5$. On this reading $T_{3,5}$ is the production vertex, and the second-generation quark is its coloured outgoing leg: a colour-threaded $T_{2,5}$. The uncoloured $T_{2,5}$ is the generation label the quark shares with the muon; $T_{3,5}$ is its coloured realisation under threading. It agrees with the electroweak-triplet assignment $W = T_{2,4}$: the charged weak boson is a genus-zero torus link, not $T_{3,5}$. It also reconciles the [Standard-Model appendix](#meqou-annexes:prose:sm-params-quark-masses), where the quark masses are open precisely because quarks carry no independent knot: the second-generation quark is a threaded constituent leg, not a standalone carrier. The identification fixes a channel, not a mass: $T_{3,5}$ has zero hyperbolic volume, and no second-generation quark mass is derived from it.
 
 **Summary of candidate assignments.**
 
 | Generator | Structure | Candidate | Rationale |
 |-----------|-----------|-----------|-----------|
 | $T_{2,9}$ | Three-fold cover of $T_{2,3}$ | Strong force / strong-binding knot | Interpolates 3 color copies of the trefoil; zero volume = massless |
-| $T_{3,5}$ | Cross-link of $m = 3$, $n = 5$ | $gg \to c\bar{c}$ vertex / second-generation quark channel | Colour-threaded $T_{2,5}$; weak-mediator reading disfavoured by $W = T_{2,4}$ |
+| $T_{3,5}$ | Cross-link of $m = 3$, $n = 5$ | $gg \to c\bar{c}$ vertex / second-generation quark channel | Colour-threaded $T_{2,5}$; not the weak carrier |
 
 **Open problem.**
-Make the force interpretation precise. Identify $T_{2,9}$ and $T_{3,5}$ with specific gauge bosons. Compute their Skein interaction terms with matter generators. Compare coupling constants derived from the mass functional with Standard Model values.
+Decide whether $T_{2,9}$, $T_{3,4}$ and $T_{3,5}$ have a physical identification, and if so make it precise. Compute their Skein interaction terms with matter generators. Compare coupling constants derived from the mass functional with Standard Model values.

@@ -12,10 +12,14 @@
   ],
   "label": "prf:torus-knot-generators",
   "kind": "proof",
-  "title": "Proof of the finiteness of the torus-knot generator set",
+  "title": "Proof of the embedding criterion and the list of torus knots",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "cites": [
+    "references/hatcher2002",
+    "references/martelli2016"
   ],
   "tags": [
     "torus-knot",

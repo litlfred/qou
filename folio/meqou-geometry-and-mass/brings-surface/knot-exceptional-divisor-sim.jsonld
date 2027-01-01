@@ -11,7 +11,7 @@
   ],
   "label": "sim:knot-exceptional-divisor",
   "kind": "simulator",
-  "title": "A knot in the exceptional divisor",
+  "title": "A link around the exceptional divisor",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/sec-approach-to-exceptional-divisor",
     "papers/meqou-foundations/blocks/def-exceptional-divisor"

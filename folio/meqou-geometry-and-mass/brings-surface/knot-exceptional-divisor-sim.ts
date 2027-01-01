@@ -11,7 +11,7 @@ import { simulator } from "../../schema/builders";
  */
 export default simulator({
   label: "sim:knot-exceptional-divisor",
-  title: "A knot in the exceptional divisor",
+  title: "A link around the exceptional divisor",
   html: "simulators/knot_exceptional_divisor.html",
   uses: ["sec:approach-to-exceptional-divisor", "meqou-foundations:def:exceptional-divisor"],
   tags: ["exceptional-divisor", "blow-up", "braid", "hopf-link", "electron", "schematic-base", "simulation"],
