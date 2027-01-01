@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "meqou-standard-model:prop:schur-weyl-mass-decomposition",
+  interprets: "meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition",
   label: "rem:bw-mass-decomposition-dictionary",
   uses: [
     "meqou-standard-model:def:coulomb-charge",

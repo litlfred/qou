@@ -7,6 +7,7 @@ export default definition({
   label: "def:chebyshev-torus-coefficients",
   defines: ["chebyshev-torus-coefficients"],
   title: "Chebyshev crossing coefficients of $T_{2,n}$",
+  uses: ["meqou-foundations:def:hecke-chebyshev-crossing-coefficients"],
   tags: [
     "torus-knot",
     "chebyshev",

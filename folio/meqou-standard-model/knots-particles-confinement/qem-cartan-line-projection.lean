@@ -28,28 +28,30 @@ open MathlibExt.Electrical
 /-- **Abelian `Q_EM = T_3 + Y` Cartan-line projection from `SU_q(2) × H_4(q)`
 (`thm:qem-cartan-line-projection`).** -/
 theorem qem_cartan_line_projection :
-    (∀ (K : Type*) [Field K],
-      (2 : K) ≠ 0 →
-      Matrix.trace (weakT3Mat K) = 0 ∧
-        weakT3Mat K * weakT3Mat K = (1 / 4 : K) • (1 : Matrix (Fin 2) (Fin 2) K)) ∧
+    (∀ (K : Type*) [Field K] (h2 : (2 : K) ≠ 0),
+      Matrix.trace (weakT3Mat (Units.mk0 2 h2)) = 0 ∧
+        weakT3Mat (Units.mk0 2 h2) * weakT3Mat (Units.mk0 2 h2) =
+          (1 / 4 : K) • (1 : Matrix (Fin 2) (Fin 2) K)) ∧
     Fintype.card GenWeyl = 15 ∧
-    (∀ {K : Type*} [Field K],
-      (2 : K) ≠ 0 → (3 : K) ≠ 0 →
-      (qemChannel SMChannel.nuL = (0 : K) ∧
-       qemChannel SMChannel.eL  = (-1 : K) ∧
-       qemChannel SMChannel.eR  = (-1 : K) ∧
-       qemChannel SMChannel.uL  = (2 / 3 : K) ∧
-       qemChannel SMChannel.dL  = -(1 / 3 : K) ∧
-       qemChannel SMChannel.uR  = (2 / 3 : K) ∧
-       qemChannel SMChannel.dR  = -(1 / 3 : K)) ∧
-      (∑ f : GenWeyl, qemGen (K := K) f) = 0 ∧
-      (∑ f : GenWeyl, t3Gen (K := K) f * hyperchargeGen f) = 0 ∧
-      (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2 * hyperchargeGen f) = 0 ∧
-      (∑ f : GenWeyl, f.channel.chiralitySign * (hyperchargeGen (K := K) f) ^ 3) = 0 ∧
-      (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) = 2 ∧
-      (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 16 / 3 ∧
-      (∑ f : GenWeyl, (t3Gen (K := K) f) ^ 2) /
-        (∑ f : GenWeyl, (qemGen (K := K) f) ^ 2) = 3 / 8) ∧
+    (∀ {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0),
+      (qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.nuL = (0 : K) ∧
+       qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.eL  = (-1 : K) ∧
+       qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.eR  = (-1 : K) ∧
+       qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.uL  = (2 / 3 : K) ∧
+       qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.dL  = -(1 / 3 : K) ∧
+       qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.uR  = (2 / 3 : K) ∧
+       qemChannel (Units.mk0 2 h2) (Units.mk0 3 h3) SMChannel.dR  = -(1 / 3 : K)) ∧
+      (∑ f : GenWeyl, qemGen (Units.mk0 2 h2) (Units.mk0 3 h3) f) = 0 ∧
+      (∑ f : GenWeyl, t3Gen (Units.mk0 2 h2) f *
+        hyperchargeGen (Units.mk0 2 h2) (Units.mk0 3 h3) f) = 0 ∧
+      (∑ f : GenWeyl, (t3Gen (Units.mk0 2 h2) f) ^ 2 *
+        hyperchargeGen (Units.mk0 2 h2) (Units.mk0 3 h3) f) = 0 ∧
+      (∑ f : GenWeyl, f.channel.chiralitySign *
+        (hyperchargeGen (Units.mk0 2 h2) (Units.mk0 3 h3) f) ^ 3) = 0 ∧
+      (∑ f : GenWeyl, (t3Gen (Units.mk0 2 h2) f) ^ 2) = 2 ∧
+      (∑ f : GenWeyl, (qemGen (Units.mk0 2 h2) (Units.mk0 3 h3) f) ^ 2) = 16 / 3 ∧
+      (∑ f : GenWeyl, (t3Gen (Units.mk0 2 h2) f) ^ 2) /
+        (∑ f : GenWeyl, (qemGen (Units.mk0 2 h2) (Units.mk0 3 h3) f) ^ 2) = 3 / 8) ∧
     (∀ {R m : Type*} [CommRing R] [Fintype m] [DecidableEq m]
        (Q_ew : Matrix m m R) (X_c : Matrix (Fin 3) (Fin 3) R),
       Matrix.trace X_c = 0 →
@@ -61,9 +63,25 @@ theorem qem_cartan_line_projection :
         nonabelianCurvature (d12α • Q) (α1 • Q) (α2 • Q) = d12α • Q) := by
   refine ⟨?_, card_genWeyl, ?_, ?_, ?_⟩
   · intro K _ h2
-    exact ⟨trace_weakT3Mat K, weakT3Mat_sq h2⟩
+    obtain ⟨hsq, hquarter⟩ := weakT3Mat_sq (Units.mk0 (2 : K) h2) rfl
+    have h4 : (4 : K) ≠ 0 := left_ne_zero_of_mul_eq_one hquarter
+    exact ⟨trace_weakT3Mat _, by rw [hsq, eq_div_of_mul_eq h4 ((mul_comm _ _).trans hquarter)]⟩
   · intro K _ h2 h3
-    exact qem_values_and_anomaly_neutrality h2 h3
+    obtain ⟨⟨v1, v2, v3, v4, v5, v6, v7⟩, s1, s2, s3, s4, s5, s6, -⟩ :=
+      qem_values_and_anomaly_neutrality (Units.mk0 (2 : K) h2) (Units.mk0 (3 : K) h3) rfl rfl
+    have e : (((Units.mk0 (3 : K) h3)⁻¹ : Kˣ) : K) = 1 / 3 := by
+      rw [Units.val_inv_eq_inv_val, Units.val_mk0, one_div]
+    rw [e] at v4 v5 v6 v7 s6
+    rw [mul_one_div] at v4 v6 s6
+    have h16 : (16 : K) ≠ 0 := by
+      have h : (16 : K) = 2 ^ 4 := by norm_num
+      rw [h]; exact pow_ne_zero 4 h2
+    have h8 : (8 : K) ≠ 0 := by
+      have h : (8 : K) = 2 ^ 3 := by norm_num
+      rw [h]; exact pow_ne_zero 3 h2
+    refine ⟨⟨v1, v2, v3, v4, v5, v6, v7⟩, s1, s2, s3, s4, s5, s6, ?_⟩
+    rw [s5, s6, div_div_eq_mul_div, div_eq_div_iff h16 h8]
+    norm_num
   · intro R m _ _ _ Q_ew X_c hXc
     exact qem_colour_blind_and_trace_orthogonal Q_ew X_c hXc
   · intro R A _ _ _ Q d12α α1 α2

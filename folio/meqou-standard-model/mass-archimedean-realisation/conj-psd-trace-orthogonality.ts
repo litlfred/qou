@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:psd-trace-orthogonality"],
   title: "No Wedderburn block of a nuclear braid is both trace-dominant and PSD-dominant",
   lean: { ref: "qou:QOU.MassTheory.NucleusTraceOrthogonality.nucleus_traceOrthogonal", validation: "leanok" },
-  uses: ["def:dominant-blocks", "prop:schur-weyl-mass-decomposition"],
+  uses: ["def:dominant-blocks", "meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition"],
   proofs: ["prf:psd-trace-orthogonality"],
   cites: [],
   authorNotes: [

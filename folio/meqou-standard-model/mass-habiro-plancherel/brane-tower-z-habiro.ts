@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:brane-tower-z-habiro",
   lean: { ref: "qou:QOU.BraidKnot.BraneTowerZHabiro" },
-  title: "Brane tower lives in the $z$-Habiro ring",
+  title: "Brane-tower partial sums are Cauchy in the $z$-Habiro topology",
   uses: [
     "def:z-habiro-ring",
     "meqou-geometry-and-mass:def:habiro-ring",
@@ -17,12 +17,16 @@ export default conjecture({
     "regularization",
     "quantum-dilogarithm",
     "open-problem",
-    "partial-refutation-six-families",
     "closure-2026-05-11",
     "phase-3-leverage-15-users",
     "algebraic-cauchy-limit-half-open",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 17:48Z, verbatim option \"Open all of them\" (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMXC8VFafAiNhrPZDD6DCnPF, \"Open the relabel PRs for the sorted knot conjectures, plus the kbr1 Lean PR?\"), under the Jan 1 rule (ruling PR #22398): split. Clause 1 (partial sums Cauchy in the z-Habiro topology, algebraic limit in the z-completion) is a well-posed open question and stays this conjecture. Clause 2 (the level-selection rule n_star) has no referent at generic z and is matched to measured data: it is now rem:brane-tower-level-selection-reading, with the Phi_q(0.989) paragraph, the probed families and the structural findings. The Lean ref is unchanged. Pre-edit text in fsh-guts retired-text/b9cj-knot-relabels-2027-01-01.",
+    },
     {
       kind: "status",
       date: "2026-12-26",

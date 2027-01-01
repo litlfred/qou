@@ -76,7 +76,7 @@ def main() -> None:
     rows = []
     for name, Z, N in ISOTOPES:
         w = atom_braid_word_3A(Z, N)
-        kinds = [classify_crossing(_c, d, float(h),
+        kinds = [classify_crossing(_c, d, h,
                                    context=f"{name} gen {_g}")
                  for (_c, d, _g) in w]
         n_avg = sum(1 for k in kinds if _is_averaged_family(k))

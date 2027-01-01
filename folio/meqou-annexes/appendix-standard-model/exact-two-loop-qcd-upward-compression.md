@@ -10,7 +10,7 @@ corresponding in real normalization to $12\pi\,\beta_0(N_f) = b_0^{\mathrm{cl}}(
 
 1. **Simultaneous one-loop and two-loop asymptotic freedom across active quark thresholds.** At the three Standard Model active-flavour counts $N_f \in \{3, 4, 5\}$, the cleared pair $(b_0^{\mathrm{cl}}(N_f), b_1^{\mathrm{cl}}(N_f))$ evaluates to $(27, 96)$, $(25, 77)$, and $(23, 58)$ respectively, with constant unit-flavour decrements $b_0^{\mathrm{cl}}(N_f) - b_0^{\mathrm{cl}}(N_f + 1) = 2$ and $b_1^{\mathrm{cl}}(N_f) - b_1^{\mathrm{cl}}(N_f + 1) = 19$, and both coefficients are positive for every integer $0 \le N_f \le 8$.
 
-2. **Three-step upward logarithmic cascade and $2/23$ heavy-quark threshold suppression.** For any four logarithmic scale parameters $L_{\mathrm{IR}}, L_c, L_b, L_Z \in R$, the cleared three-step additive running across $N_f = 3 \to 4 \to 5$ decomposes identically as
+2. **Three-step upward logarithmic cascade and $2/23$ heavy-quark threshold suppression.** For any four logarithmic scale coordinates $L_{\mathrm{IR}}, L_c, L_b, L_Z \in R$, the cleared three-step additive running across $N_f = 3 \to 4 \to 5$ decomposes identically as
    $$
      27 (L_c - L_{\mathrm{IR}}) + 25 (L_b - L_c) + 23 (L_Z - L_b)
      \;=\;

@@ -20,7 +20,7 @@
     "papers/meqou-standard-model/blocks/prop-markov-pair-z2",
     "papers/meqou-standard-model/blocks/prop-shell-schur-weyl-self-duality"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-schur-weyl-mass-decomposition",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
   "tags": [
     "bethe-weizsacker",
     "schur-weyl",

@@ -80,8 +80,8 @@ optimal-truncation statement about the real-$q$ series and is not a consequence 
 **The state-integral face in the literature.** The geometric face of the table is
 treated on the $q$-difference side by Garoufalidis and Wheeler, who work out the
 $4_1$ equation $tq\,f(qt;q) + (1-2t)\,f(t;q) + tq^{-1} f(q^{-1}t;q) = 0$ completely:
-its solutions at $t = 0$ and $t = \infty$, their monodromy, residues, and
-Wronskians, the associated state integral, the $x$-deformation, and an analytic
+its solutions at $t = 0$ and $t = \infty$, their monodromy, residues and
+determinants, the associated state integral, the $x$-deformation, and an analytic
 lift of the colored Jones polynomial \cite[§1.5, Thm. 1.7, and \S§5.1--5.8]{garoufalidis-wheeler-modular}.
 That treatment concerns the state-integral face only; it makes no statement about
 the real-$q$ tail $S(q)$ of item 2.
