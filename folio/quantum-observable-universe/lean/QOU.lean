@@ -1367,6 +1367,7 @@ import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
 import MathlibExt.DualQuasiBialgebra.Balanced
 import MathlibExt.DualQuasiBialgebra.Basic
+import MathlibExt.DualQuasiBialgebra.CharacterProduct
 import MathlibExt.DualQuasiBialgebra.Coinner
 import MathlibExt.DualQuasiBialgebra.Comeasuring
 import MathlibExt.DualQuasiBialgebra.ComeasuringCoaction
@@ -17949,11 +17950,16 @@ import MathlibExt.ImaginarySquareRoot
 import MathlibExt.AlgebraicBPST
 import MathlibExt.CommutingBraidPairs
 import MathlibExt.CrossingNotPointwise
+import MathlibExt.ExteriorWeights
+import MathlibExt.FillEmpty
+import MathlibExt.Flip
 import MathlibExt.HaarForcesQuantumTwo
 import MathlibExt.InvariantConnectionForm
 import MathlibExt.InvariantFormsSimple
 import MathlibExt.LeastTraceVersusDegree
 import MathlibExt.PositiveWordTraceDegree
+import MathlibExt.ScalarRetract
+import MathlibExt.StrandWeights
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
 import QOU.Transcendental.MathlibExt.StateAxis.DiagBound
 import QOU.Transcendental.MathlibExt.StateAxis.DilogArg
@@ -18259,6 +18265,7 @@ import QOU.Nuclear.Cluster2DNuclearConjectureDischargeBridge
 import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
 import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
 import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
+import QOU.StandardModel.FlavourWeightFromStrands
 import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
 import QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge
 import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge
