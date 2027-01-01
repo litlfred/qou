@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2026-12-26T23:45:00Z
+updated_at: 2027-01-01T20:10:00Z
 parent: qou-qm2d
 targets:
     - 'prop:colour-factor-nucleon-blind'
@@ -98,3 +98,8 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 ## 2026-12-27T10:55Z — 20537 open
 - PR 20537 (mean crossings, mirror traces, colour; Coulomb exclusion corrected in five blocks) is open on the owner's tap of 10:43Z. Merge order: 20362, 20386, 20432, 20537. All four are ready and have no conflict with main b0849d111a.
 - 20 more small modules are labelled internal in 20537. ChargeSectorLogEnergy is one of them: it uses the earlier quark label and a reading that was dropped.
+
+## 2027-01-01T20:10Z — 20537 closed in the cleanup, branch ported to five volumes
+- PRs 20362, 20386, 20432 (19:27Z) and 20537 (19:39Z) were closed unmerged; the last one because it used the pre-split layout.
+- Branch claude/nuclear-kg-backfill-counting-2026-12-27 at b36a24278ab holds all of it on the five-volume layout, merged with main, local gates pass. 13 results, none on main yet. The Bring block is dropped (main has prop:bring-lattice-ranks).
+- Reopening waits for the owner's answer on a card. A fresh backfill should copy from this branch, not redraft.
