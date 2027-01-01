@@ -15,7 +15,7 @@
   "title": "Type-B Hecke boundary pole coupling for strong $n\\text{--}p$ isospin splitting and the proton--muon pin counterterm",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-type-b-higgs-pole-split",
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
   ],
   "cites": [

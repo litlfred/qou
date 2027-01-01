@@ -118,6 +118,10 @@ export default chapter({
         "vacuum-transfer-intro",
         "transfer-matrix-difference-equation",
         "transfer-element-identities",
+        "hecke-transfer-matrix-operator",
+        "hecke-transfer-matrix-identities",
+        "hecke-transfer-matrix-identities-proof",
+        "hecke-chebyshev-crossing-coefficients",
       ],
     }),
 

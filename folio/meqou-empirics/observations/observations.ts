@@ -213,7 +213,12 @@ export default chapter({
         "gibbs-vertex-state",
         "em-coupling-form-b-additive",
         "muon-lepton-relation",
+        "muon-lepton-relation-comparison",
+        "muon-law-and-its-unit",
+        "muon-law-and-its-unit-proof",
         "lepton-equipartition",
+        "equipartition-chooses-the-tau",
+        "equipartition-chooses-the-tau-proof",
         "sign-of-q-from-lepton-relation",
         "sign-of-q-from-lepton-relation-proof",
         "q-above-one-from-mass-relations",
@@ -308,7 +313,7 @@ export default chapter({
     // sec:beta-decay-observations was split into the categorical
     // β-decay mechanism (Q-value + half-life + tritium worked
     // example) and the magic-shell consequences (trace ratio,
-    // double-magic LR-fusion, magic-numbers-from-q, Strutinsky).
+    // magic-numbers-from-q, Strutinsky).
     section({
       title:
         "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium",
@@ -354,7 +359,6 @@ export default chapter({
         // trace-ratio table extracted from
         // trace-ratio-interpretation.md.
         "trace-ratio-interpretation-table-data",
-        "double-magic-delta-i-bound",
       ],
     }),
     section({
@@ -362,7 +366,6 @@ export default chapter({
       label: "sec:beta-decay-magic-shells-k12-barrier-bypass",
       blocks: [
         "beta-decay-magic-shells-k12-barrier-bypass-intro",
-        "double-magic-delta-i-bound-table1-data",
         "magic-numbers-from-q",
         "magic-numbers-from-q-computation",
         "spin-orbit-ladder-ribbon-exclusion",

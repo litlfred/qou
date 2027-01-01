@@ -1,4 +1,4 @@
-The Rosso--Jones inner product $\langle -, - \rangle_{\mathrm{RJ}}$ ([canonical inner product](#meqou-standard-model:prop:rj-canonical-inner-product)) is the archimedean :refterm[descent]{#meqou-foundations:descent} of the categorical trace $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R$ to the Iwahori--Hecke subalgebra.
+The Rosso--Jones inner product $\langle -, - \rangle_{\mathrm{RJ}}$ ([canonical inner product](#meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form)) is the archimedean :refterm[descent]{#meqou-foundations:descent} of the categorical trace $\mathrm{tr} \colon \mathrm{End}_{\mathbf{C}}(A) \to R$ to the Iwahori--Hecke subalgebra.
 
 The chain of identifications is:
 
@@ -11,4 +11,4 @@ The chain of identifications is:
 
 The :refterm[categorical action]{#meqou-foundations:categorical-action} ([canonical action](#meqou-foundations:prop:qou-canonical-action)) integrates the Lagrangian via $\mathrm{tr}$. In the archimedean realization, this becomes the Markov trace on the Hecke algebra. The Markov trace decomposes via Schur orthogonality into quantum-dimension weights $d_\lambda(q)$. These are the Rosso--Jones weights. The shell correction $F_{\mathrm{deg2}}$ in the Q-value formula ([spectral decomposition](#meqou-standard-model:cor:spectral-decomposition-qvalue)) uses exactly this inner product to weight the degree-$2$ torus knots $\tau(2,9)$ and $\tau(3,4)$.
 
-Schur orthogonality leaves no freedom in the weighting ([Proposition (ii)](#meqou-standard-model:prop:rj-canonical-inner-product)). The quantum dimensions are determined by $q$ alone.
+Schur orthogonality leaves no freedom in the weighting ([Proposition (ii)](#meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form)). The quantum dimensions are determined by $q$ alone.

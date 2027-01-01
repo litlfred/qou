@@ -4,7 +4,7 @@ export default remark({
   label: "rem:rj-inner-product-interpretation",
   title:
     "The Rosso--Jones inner product as archimedean descent of the categorical trace",
-  interprets: "meqou-standard-model:prop:rj-canonical-inner-product",
+  interprets: "meqou-geometry-and-mass:prop:rosso-jones-hecke-canonical-bilinear-form",
   tags: [
     "rosso-jones",
     "categorical-trace",
