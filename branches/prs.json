@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T03:52:37Z",
- "generatedBy": "preview-index.yml run 53084593602",
+ "generatedAt": "2027-01-01T03:56:26Z",
+ "generatedBy": "preview-index.yml run 53085045923",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,77 @@
  },
  "prs": [
   {
+   "number": 22399,
+   "title": "Restate two conjectures as propositions: obstruction reduction; Kummer class of the unit tangent bundle",
+   "stage": "draft",
+   "labels": [],
+   "head": "504f4c14261e072bcabc09e8b52aa7c88fc7651d",
+   "branch": "claude/restate-two-conjectures-2027-01-01",
+   "updatedAt": "2027-01-01T03:55:38Z",
+   "createdAt": "2027-01-01T03:55:38Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22392,
+   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
+   "stage": "draft",
+   "labels": [],
+   "head": "0ea858abd0f5a820b19ad5943414a5622b5d43ce",
+   "branch": "claude/conjecture-lot-triage-2027-01-01",
+   "updatedAt": "2027-01-01T03:55:34Z",
+   "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22393,
+   "title": "Conjecture backlog, filtration lot: restate conjectures 1, 7, 9, 10; hook weight of [2,2] as a proposition",
+   "stage": "draft",
+   "labels": [],
+   "head": "fdcc3b5b536f377330e24a69269f4de0b492a369",
+   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
+   "updatedAt": "2027-01-01T03:55:27Z",
+   "createdAt": "2027-01-01T03:39:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRq5DQ2E9WYR3PV4nNj"
+   }
+  },
+  {
+   "number": 22389,
+   "title": "b9cj: zero datum refutes conj:universality as stated (Lean, no page change)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "5c179fba538278dd664d53c8b8d345d9ba05d84b",
+   "branch": "claude/b9cj-universality-zero-datum-2027-01-01",
+   "updatedAt": "2027-01-01T03:53:32Z",
+   "createdAt": "2027-01-01T03:35:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22317,
+   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
+   "branch": "claude/xg15-sixj-volume-block",
+   "updatedAt": "2027-01-01T03:53:10Z",
+   "createdAt": "2026-12-31T23:37:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
+  {
    "number": 22374,
    "title": "Probe: the figure-eight Turaev-Viro-type state sum diverges at q0 (preregistered, convergence only) (qou-xg15)",
    "stage": "merge",
@@ -127,18 +198,6 @@
    }
   },
   {
-   "number": 22392,
-   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "74e2e32d8d540ccc904ab8a2169eb42de59f6391",
-   "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T03:50:12Z",
-   "createdAt": "2027-01-01T03:39:05Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22398,
    "title": "Owner rulings of 2027-01-01: conjecture relabelling rule, moves, strand binding",
    "stage": "ready",
@@ -147,18 +206,6 @@
    "branch": "claude/owner-rulings-2027-01-01",
    "updatedAt": "2027-01-01T03:50:08Z",
    "createdAt": "2027-01-01T03:50:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22393,
-   "title": "Conjecture backlog (qou-cj90): triage of ten conjectures, and a ladder-product lemma (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a896ed243f83ff874ec135c0af1b382f62383ccd",
-   "branch": "claude/conjecture-backlog-filtration-lot-2027-01-01",
-   "updatedAt": "2027-01-01T03:47:57Z",
-   "createdAt": "2027-01-01T03:39:19Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -630,24 +677,6 @@
    "thread": {}
   },
   {
-   "number": 22317,
-   "title": "Two remarks: the proved limits of a single quantum 6j symbol, with their regimes (qou-xg15)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "4f49cbceeb8d44458cdcf19ea3d24e2240a930fa",
-   "branch": "claude/xg15-sixj-volume-block",
-   "updatedAt": "2027-01-01T03:40:32Z",
-   "createdAt": "2026-12-31T23:37:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
-   }
-  },
-  {
    "number": 22395,
    "title": "b9cj: Kummer level of the NS obstruction, non-vacuous Lean (no page change)",
    "stage": "draft",
@@ -668,18 +697,6 @@
    "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
    "updatedAt": "2027-01-01T03:40:22Z",
    "createdAt": "2027-01-01T03:37:12Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22389,
-   "title": "b9cj: zero datum refutes conj:universality as stated (Lean, no page change)",
-   "stage": "draft",
-   "labels": [],
-   "head": "176f9293f016b8d43256e95b7dba75d8389f03f3",
-   "branch": "claude/b9cj-universality-zero-datum-2027-01-01",
-   "updatedAt": "2027-01-01T03:35:43Z",
-   "createdAt": "2027-01-01T03:35:43Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -831,91 +848,6 @@
    }
   },
   {
-   "number": 22370,
-   "title": "chore(witness): Wave 39 \u2014 drain 300 float64 hits & stamp q0Anchor across 20 producers (zero-drift)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e9e06a4f99bf21685b0de55133791bd18c9582e5",
-   "branch": "claude/stabilize-witness-q0-wave39-2027-01-01",
-   "updatedAt": "2027-01-01T02:44:03Z",
-   "createdAt": "2027-01-01T02:44:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22365,
-   "title": "precision(wave38): zero-drift float64 + q0Anchor drain across 20 witness pairs (-420 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "d547274d7b285701598da1d9e9f610cf0485322d",
-   "branch": "claude/stabilize-witness-q0-wave38-2027-01-01",
-   "updatedAt": "2027-01-01T02:24:33Z",
-   "createdAt": "2027-01-01T02:24:30Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22362,
-   "title": "stabilize(witnesses): Wave 37 \u2014 drain 311 float64-guard hits + 7 q0Anchor stamps (521 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "dbb30ecb2f649577116a04bcc7329d2f1c63368f",
-   "branch": "claude/stabilize-witness-q0-wave37-2027-01-01",
-   "updatedAt": "2027-01-01T02:08:31Z",
-   "createdAt": "2027-01-01T02:08:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22361,
-   "title": "folio: drain final 19 clean non-Lean monograph .md prose/statement blocks (Wave 4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ee885c64f950f4f633eaa3eba8a14fa523531005",
-   "branch": "claude/strangle-vacuum-aether-prose-w4-2027-01-01",
-   "updatedAt": "2027-01-01T02:08:28Z",
-   "createdAt": "2027-01-01T02:07:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
-   }
-  },
-  {
-   "number": 22359,
-   "title": "stabilize(witnesses): Wave 36 \u2014 drain 237 float64-guard hits + 20 q0Anchor stamps (501 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "54fd3b9261fd4dc3c893f51021ac7cc8db44ec44",
-   "branch": "claude/stabilize-witness-q0-wave36-2027-01-01",
-   "updatedAt": "2027-01-01T01:56:31Z",
-   "createdAt": "2027-01-01T01:56:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22354,
    "title": "stabilize(witnesses): Wave 35 zero-drift float64-guard + q0Anchor drain (20 witnesses, -118 -> 0 hits)",
    "stage": "merge",
@@ -926,23 +858,6 @@
    "branch": "claude/stabilize-witness-q0-wave35-2027-01-01",
    "updatedAt": "2027-01-01T01:29:04Z",
    "createdAt": "2027-01-01T01:29:02Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22344,
-   "title": "stabilize(witnesses): Wave 34 zero-drift float64-guard drain (20 producers, -217 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "2a5e8cc1738e79e1833e69c1ca690141b549091e",
-   "branch": "claude/stabilize-witness-q0-wave34-2027-01-01",
-   "updatedAt": "2027-01-01T00:55:22Z",
-   "createdAt": "2027-01-01T00:55:20Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -977,23 +892,6 @@
    "branch": "claude/vstf-restore-3-stubs-2027-01-01",
    "updatedAt": "2027-01-01T00:43:09Z",
    "createdAt": "2027-01-01T00:43:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22339,
-   "title": "stabilize(witnesses): Wave 33 zero-drift float64-guard drain (20 producers, -126 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "05e1351d051132b30afe769c56ba7ca17ff2a351",
-   "branch": "claude/stabilize-witness-q0-wave33-2027-01-01",
-   "updatedAt": "2027-01-01T00:38:54Z",
-   "createdAt": "2027-01-01T00:38:52Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1045,23 +943,6 @@
    "branch": "claude/koszul-slice-k9-paper-wiring-2026-12-31",
    "updatedAt": "2027-01-01T00:28:52Z",
    "createdAt": "2026-12-31T22:18:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22337,
-   "title": "stabilize(witness): Wave-32 zero-drift float64-guard drain across 20 stamped witnesses (-79 -> 0 hits; 421 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9ca0cb5f71795f06a985f744979eea51da635450",
-   "branch": "claude/stabilize-witness-q0-wave32-2027-01-01",
-   "updatedAt": "2027-01-01T00:24:56Z",
-   "createdAt": "2027-01-01T00:24:54Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1235,23 +1116,6 @@
    }
   },
   {
-   "number": 22335,
-   "title": "stabilize(witness): Wave-31 zero-drift float64-guard drain across 20 stamped witnesses (-75 -> 0 hits; 401 cumulative)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "1b3ce80b0dd75dfb7db9f7281ce364317d442cd7",
-   "branch": "claude/stabilize-witness-q0-wave31-2026-12-31",
-   "updatedAt": "2027-01-01T00:06:37Z",
-   "createdAt": "2027-01-01T00:02:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22329,
    "title": "vstf(phase2-r11): remediate final 9 clean non-PROVABLE Vol II blocks (100% Vols 0\u2013III drain!)",
    "stage": "merge",
@@ -1262,23 +1126,6 @@
    "branch": "claude/vstf-phase2-remediate-batch-r11-2026-12-31",
    "updatedAt": "2026-12-31T23:53:07Z",
    "createdAt": "2026-12-31T23:53:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22328,
-   "title": "stabilize(witness): Wave-30 zero-drift float64-guard drain across 20 stamped witnesses (-66 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ce7b67b7ecee21478c25dcfccd3a2490367d8836",
-   "branch": "claude/stabilize-witness-q0-wave30-2026-12-31",
-   "updatedAt": "2026-12-31T23:51:37Z",
-   "createdAt": "2026-12-31T23:51:35Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -1366,23 +1213,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   }
-  },
-  {
-   "number": 22320,
-   "title": "stabilize(witness): Wave-29 zero-drift float64-guard drain across 20 stamped witnesses (-31 -> 0 hits)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e79d01e12c3ae5cd2daeabeb67a94e199913c3ab",
-   "branch": "claude/stabilize-witness-q0-wave29-2026-12-31",
-   "updatedAt": "2026-12-31T23:42:03Z",
-   "createdAt": "2026-12-31T23:42:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
