@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-01T14:17:11Z
 parent: qou-geoc
 ---
 
@@ -36,3 +36,7 @@ Lean item done in PR #22263 (head 85df5e9199ab, not yet merged). QOU/BringsSurfa
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2026-12-31 correction: reopened. I closed this an hour ago, but 'Done when' also needs a content block (.ts/.md/.lean + .jsonld). The Lean half is done (#22263, merge 06613cc845e, BringCodeLogicalDimension.lean). Still open: the content block (math content, so owner card first) and part (b), the HaPPY descent.
+
+## 2027-01-01 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-01: content block landed: prop:bring-code-logical-dimension (owner-approved text), litlfred/qou#22476, merge 84aca990ef25e15b21f5397b91fb95338542e447. Part (a) is done: Lean (#22263) plus block. Part (b), the {5,4} HaPPY code descending to the quotient only without its boundary isometry, is still open, so the bean stays todo.
