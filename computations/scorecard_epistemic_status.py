@@ -538,6 +538,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(this row = the 8G backup x 1.000206) (red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "the sinh normaliser s - 1/s rests on one named premise, the Jackson grid weight is the pivotal weight of a letter of V "
                                      "(size from the crossing and W0, sign from W2; QOU.Audit.SelectedChoiceCuts, owner card 2027-01-01 'Named premise on the row'); "
+                                     "the Borromean octahedral state sum reads the grid step as q^(+-2), the ratio of V's two pivotal weights, not q^(+-1) (probe 2027-01-01, thm:borromean-n-dim-jones; owner card 2027-01-01 'Both: fix the page and add the note'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
     # 2026-12-17 audit: Conditional -> Selected. The row subtracts a Coulomb split from the Weyl-sinh
     # free-neutron value, which is the Selected row above (one selected ingredient, owner rule 2026-12-10).
