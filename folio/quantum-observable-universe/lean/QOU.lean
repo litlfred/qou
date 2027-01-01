@@ -6993,6 +6993,7 @@ import QOU.StandardModel.SmRowsReebKmsAndKernel
 import QOU.StandardModel.SmRowsReggeDeficit
 import QOU.StandardModel.SphericalCollapseVirialCubicAndCosmologyODE
 import QOU.StandardModel.SpinFlavourAxialCharge
+import QOU.StandardModel.SpinIsospinTwoElements
 import QOU.StandardModel.SpinLiftKinematics
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.SplitLeviBranch2
