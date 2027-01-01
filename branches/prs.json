@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:38:20Z",
- "generatedBy": "preview-index.yml run 53181552383",
+ "generatedAt": "2027-01-01T18:41:51Z",
+ "generatedBy": "preview-index.yml run 53181852692",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -120,6 +120,86 @@
  },
  "prs": [
   {
+   "number": 21487,
+   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
+   "stage": "ready",
+   "labels": [],
+   "head": "d5ab0b26a98391bada13621ebc07a0723a2e7ef4",
+   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
+   "updatedAt": "2027-01-01T18:41:25Z",
+   "createdAt": "2026-12-29T08:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
+   "stage": "draft",
+   "labels": [],
+   "head": "6d46098f9a6fb9ebbc23c01a29992937f7f9389d",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T18:41:00Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22487,
+   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
+   "stage": "ready",
+   "labels": [],
+   "head": "0587bbc52d0606788cd3517a0ca9c1faa65ae22f",
+   "branch": "claude/two-older-wordings-2027-01-01",
+   "updatedAt": "2027-01-01T18:40:52Z",
+   "createdAt": "2027-01-01T15:30:00Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   }
+  },
+  {
+   "number": 22549,
+   "title": "One-rule: Weyl-balanced release scale becomes a definition plus a proved bar-evenness proposition (qou-xl24)",
+   "stage": "ready",
+   "labels": [],
+   "head": "eb954c45fb92dd87dc71b6b668dc1167001218fb",
+   "branch": "claude/dtg4-weyl-scale-def-2027-01-01",
+   "updatedAt": "2027-01-01T18:40:08Z",
+   "createdAt": "2027-01-01T18:40:07Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 21442,
+   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "61669359d62ccb6c798e2df5197de55a957a3c3a",
+   "branch": "claude/volume-conjecture-statement",
+   "updatedAt": "2027-01-01T18:39:37Z",
+   "createdAt": "2026-12-28T22:27:26Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
+   },
+   "preview": "claude-volume-conjecture-statement"
+  },
+  {
    "number": 22528,
    "title": "Lean: W0 and W1 for the quantum universe of a datum over a field, together with the Standard Model axioms",
    "stage": "draft",
@@ -157,20 +237,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
-  },
-  {
-   "number": 22396,
-   "title": "Vol 2 -> Vol 1 pull-up (Tranche V2-7): Stratum traces, Markov weights, polyjets, and cyclotomic period bridges",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "b09018ac7305413b4585896e5ad0ef33714373af",
-   "branch": "claude/vol2-pullup-general-math-tranche7-2027-01-01",
-   "updatedAt": "2027-01-01T18:37:24Z",
-   "createdAt": "2027-01-01T03:43:06Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22547,
@@ -236,18 +302,6 @@
    "preview": "claude-bring-consistency-corrections-2027-01-01"
   },
   {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "draft",
-   "labels": [],
-   "head": "e9689e06b51c2a77a8004a185f68edc54c4000f9",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T18:34:28Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22545,
    "title": "One-rule: inner gamma-W box bundle becomes a reading (qou-nlwm)",
    "stage": "ready",
@@ -261,41 +315,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 22487,
-   "title": "fix(wording): reduced transition strength, and x_K for the normal form of a closed braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "7c0f7e24d7d843c440d8822eeb06bafe037e57ea",
-   "branch": "claude/two-older-wordings-2027-01-01",
-   "updatedAt": "2027-01-01T18:33:46Z",
-   "createdAt": "2027-01-01T15:30:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   }
-  },
-  {
-   "number": 21442,
-   "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "ccd0750c3c9c0f61c63a7a2349e913db7eabee9e",
-   "branch": "claude/volume-conjecture-statement",
-   "updatedAt": "2027-01-01T18:33:33Z",
-   "createdAt": "2026-12-28T22:27:26Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-statement"
   },
   {
    "number": 22480,
@@ -1002,27 +1021,6 @@
    }
   },
   {
-   "number": 21487,
-   "title": "CKM Hodge-dual premise: drop the redundant holomorphy clause",
-   "stage": "ready",
-   "labels": [],
-   "head": "b08f597f4259d978e6761d59e040250d7a6f76c6",
-   "branch": "claude/ckm-premise-no-holomorphy-2026-12-29",
-   "updatedAt": "2027-01-01T16:26:57Z",
-   "createdAt": "2026-12-29T08:17:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 20390,
    "title": "Linking-charge bridge: braid character, framing, linearity, named charge-reading premise",
    "stage": "ready",
@@ -1702,27 +1700,6 @@
    }
   },
   {
-   "number": 19831,
-   "title": "beans: qou-ku91, muon-side result on the slope",
-   "stage": "ready",
-   "labels": [],
-   "head": "a7f8a632357aa01f31d8b5be3c90aeae3f301d01",
-   "branch": "claude/beans-ku91-muon-slope",
-   "updatedAt": "2027-01-01T00:12:02Z",
-   "createdAt": "2026-12-26T12:17:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22324,
    "title": "N26: the Borromean word is not the cheapest zero-linking body in the colour-fidelity chart (preregistered probe)",
    "stage": "draft",
@@ -1978,246 +1955,6 @@
     "preflight": "ok",
     "qa": "skip",
     "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21423,
-   "title": "Correct wrong claims on six pages, each fully proved in Lean",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "1e384a33b47b20603941988cf97cf8b30087534b",
-   "branch": "claude/correct-six-pages-fully-proved-g0novz",
-   "updatedAt": "2026-12-30T12:08:20Z",
-   "createdAt": "2026-12-28T21:43:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21403,
-   "title": "Fifteen pages fully proved: Specht modules, Frobenius dual, regular representation, trace expansions, lifting",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "1ea11791234589c65ec0cb249a10c1c42d33940e",
-   "branch": "claude/fifteen-pages-traces-duals-g0novz",
-   "updatedAt": "2026-12-30T12:08:14Z",
-   "createdAt": "2026-12-28T20:51:07Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21391,
-   "title": "Nine pages: every item proved in Lean, Gram matrices to the q-Game of Life",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "38c21dbe74f4d8186203b217d02f2a9ae2f4fcf1",
-   "branch": "claude/nine-pages-gram-torus-life-g0novz",
-   "updatedAt": "2026-12-30T12:08:11Z",
-   "createdAt": "2026-12-28T20:00:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21369,
-   "title": "Three pages: every item proved in one Lean theorem, block list no longer cited",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "fd63c84ecb0e174ce26a5252180dd05350d70d26",
-   "branch": "claude/three-pages-every-item-g0novz",
-   "updatedAt": "2026-12-30T12:08:09Z",
-   "createdAt": "2026-12-28T18:31:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21368,
-   "title": "Six pages: every item proved in one Lean theorem, meander determinant for every n",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "aad44e933a4b22febffe1fd0ed84d6eba88b2bcd",
-   "branch": "claude/six-pages-every-item-g0novz",
-   "updatedAt": "2026-12-30T12:08:07Z",
-   "createdAt": "2026-12-28T18:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21340,
-   "title": "Nineteen pages: every item of each page proved in one Lean theorem",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "b08a7b2add2192f9c499ee321579d87aea762144",
-   "branch": "claude/nineteen-pages-every-item-g0novz",
-   "updatedAt": "2026-12-30T12:08:05Z",
-   "createdAt": "2026-12-28T17:06:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21327,
-   "title": "One Lean theorem for every item: 29 pages, from vertex words to the tritangent planes of Bring's curve",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "033b41214d7684ccdca6fdd8fdbbb3d7634bbc8d",
-   "branch": "claude/twenty-nine-pages-every-item-g0novz",
-   "updatedAt": "2026-12-30T12:08:03Z",
-   "createdAt": "2026-12-28T16:41:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21320,
-   "title": "Sixteen pages: one Lean theorem for every item",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "e5f3782fdc492fedaf75265e16f2c8a1f9e1fe94",
-   "branch": "claude/sixteen-pages-every-item-g0novz",
-   "updatedAt": "2026-12-30T12:08:01Z",
-   "createdAt": "2026-12-28T16:17:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21308,
-   "title": "One Lean theorem for every item on 31 more pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "a604f592e5914384b7e5f017ac9c434dd87fc835",
-   "branch": "claude/thirty-one-pages-every-item-g0novz",
-   "updatedAt": "2026-12-30T12:07:59Z",
-   "createdAt": "2026-12-28T15:56:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21275,
-   "title": "One Lean theorem for every item on 147 pages",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "needs-repin"
-   ],
-   "head": "b0094edef6f24d85f9087956511320ca1532c434",
-   "branch": "claude/every-item-147-pages-g0novz",
-   "updatedAt": "2026-12-30T12:07:57Z",
-   "createdAt": "2026-12-28T13:07:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt6Vx9S8JDg5t5LMy6H"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
     "anyFail": false
    }
   },
@@ -4984,48 +4721,6 @@
    "branch": "claude/proton-permutation-factor",
    "updatedAt": "2026-12-26T12:34:35Z",
    "createdAt": "2026-12-26T12:34:33Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19859,
-   "title": "Audit: F_Bor is a Khovanov-type count that is 1 for the muon; the factor 2 stays open",
-   "stage": "ready",
-   "labels": [],
-   "head": "3a5771517b8c1aa386dbde324a0ce521e5e14e4b",
-   "branch": "claude/proton-khovanov-count",
-   "updatedAt": "2026-12-26T12:31:48Z",
-   "createdAt": "2026-12-26T12:31:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpKceSaEt13ydNPC57JZH"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 19856,
-   "title": "Audit: the muon argument gives the proton slope's pole but not its factor",
-   "stage": "ready",
-   "labels": [],
-   "head": "d69086aaee9d335fd6213d4243dd42c56b1749cb",
-   "branch": "claude/proton-slope-from-gluing",
-   "updatedAt": "2026-12-26T12:28:40Z",
-   "createdAt": "2026-12-26T12:28:39Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
