@@ -56,6 +56,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at None (md f2ea2e1cc478) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "89ae045fa4e2",
+          "ts": "233e5dc9b359",
+          "lean": "bd3100864b91",
+          "lean_statement": "11c9e8f423b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w3-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against MathlibExt/TLAlgebra/TLGluedGenus.lean :: fusion_verlinde_sl2 over [CommRing K] [Nontrivial K] at level N >= 3: truncated Clebsch-Gordan fusion rules N_{ij}^l, Verlinde formula over D^2, SL_2(Z) S/T relations with non-vanishing D^2 and Gauss sum p, and genus-g Verlinde dimension sum_{l} (D^2/d_l^2)^{g-1}.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 3, issue #22353)."
       }
     ]
   }
