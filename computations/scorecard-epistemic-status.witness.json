@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T23:07:16.969032+00:00",
-  "commitSha": "760760b1048c51395a933edec10c9c8c11263a8f",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2027-01-01T23:40:27.911134+00:00",
+  "commitSha": "8bfcd1feaf100bf767f03f09df44841bc93a900a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "9a410a42c7e7",
-  "scriptCommitSha": "760760b1048c51395a933edec10c9c8c11263a8f",
+  "scriptHash": "0859d1c8c64f",
+  "scriptCommitSha": "8bfcd1feaf100bf767f03f09df44841bc93a900a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -28,15 +28,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -942,20 +942,12 @@
         "conjecture_missing": "formal Lean leaf ChargeQRepresentationContentLeaf (15-state SU(3) x SU(2) representation content + N37 orientation bit; chiral anomaly & neutral udd fully discharged)"
       },
       "alpha_form_b": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
-        "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -966,37 +958,21 @@
         "name": "fine-structure constant, Form B"
       },
       "alpha_form_c": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/alpha-em-schwinger-ladder.witness.json",
-        "basis_excerpt": "AlphaEmTwoLoopBlochSchwingerClass",
-        "gloss": "conditional on AlphaEmTwoLoopBlochSchwingerClass",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); conditional on AlphaEmTwoLoopBlochSchwingerClass",
         "name": "fine-structure constant, Form C"
       },
       "rydberg_form_b": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
-        "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; rival zero-defect statement of Form C",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; rival zero-defect statement of Form C",
         "depends_on": [
           {
             "row": "alpha_form_b",
@@ -1007,20 +983,12 @@
         "name": "Rydberg energy, Form B"
       },
       "rydberg_form_c": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/alpha-em-schwinger-ladder.witness.json",
-        "basis_excerpt": "AlphaEmTwoLoopBlochSchwingerClass",
-        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is -2x the alpha^-1 error; inherits its hypothesis",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is -2x the alpha^-1 error; inherits its hypothesis",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -1100,7 +1068,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
+        "gloss": "rests on a choice of the model, stated in def:site-packed-charge, def:coulomb-cell-fibre-steps (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
         "rests_on": [
           "C3",
           "A17"
@@ -1254,20 +1222,12 @@
         ]
       },
       "lvap_h2o_zerofit": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
-        "basis_excerpt": "theorem zerofit_eoh_and_lvap_cleared_bridge",
-        "gloss": "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
-        "conjectures": [
-          {
-            "label": "def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
-            "md": "folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md",
-            "lean_ref": "qou:QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass",
-            "title": "Equilateral $K_3$ $\\Delta(1232)$ axial meson-exchange coupling for ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ beta decay and two-center Rydberg coupling for $\\mathrm{O\\text{--}H}$ bond dissociation and water latent heat"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); 100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
         "depends_on": [
           {
             "row": "m_e",
@@ -1360,12 +1320,6 @@
         "basis_excerpt": "C9-Lambda",
         "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)",
         "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
-          },
           {
             "label": "rem:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
@@ -1839,8 +1793,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 59,
-      "Conditional": 36,
+      "Selected": 64,
+      "Conditional": 31,
       "Identification": 1,
       "Unclassified": 0
     },
@@ -1911,9 +1865,9 @@
           "status": "Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."
         },
         "A10": {
-          "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+          "item": "`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."
+          "status": "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout). The side of the placement is not a choice: since 2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), which gives a nucleus and its mirror the same strong part."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",

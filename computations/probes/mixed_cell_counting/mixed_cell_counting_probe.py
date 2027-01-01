@@ -33,7 +33,7 @@ for A in (24, 40, 60, 90, 121, 160, 201):
         fm = sum(1 for i, j, k, _ in tris if is_p[i] + is_p[j] + is_p[k] in (1, 2))
         fw = mp.fsum(cc for i, j, k, cc in tris if is_p[i] + is_p[j] + is_p[k] in (1, 2))
         return ep, tm, tw, fm, fw
-    zmax = min(len(pp), A // 2); zlo = max(2, int(A * 0.3))
+    zmax = min(len(pp), A // 2); zlo = max(2, (A * 3) // 10)
     zs = list(range(zlo, zmax + 1))
     rows = []
     for Z in zs:

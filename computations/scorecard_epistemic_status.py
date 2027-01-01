@@ -395,18 +395,22 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # proved in its corrected complex form (BlochSuslinComplex.lean); BringZeroModeBlochClass
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
-    "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
+    "alpha_form_b": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+                     "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); "
                      "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): "
                      "1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; "
                      "Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling "
                      "and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or "
                      "open: mu1 = 1/(8pi), the index 9 and the additive assembly"),
-    "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
+    "alpha_form_c": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+                     "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); "
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
-    "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
+    "rydberg_form_b": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+                       "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); "
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
                        "-2x the alpha^-1 error; rival zero-defect statement of Form C"),
-    "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
+    "rydberg_form_c": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+                       "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); "
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
     "coulomb_3h_3he_watson_fcc": ("Conditional", WATSON_FCC_LEAN, "class WatsonFccThomsonBlobCoulombClass",
@@ -495,11 +499,12 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                   "kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, "
                   "6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); "
                   "conditional on conj:h2s-angle-s3-braid-holonomy and Row3CoreValenceOrthogonalityPremise"),
-    "lvap_h2o_zerofit": ("Conditional", VSEPR_CLOSURE_LEAN, "theorem zerofit_eoh_and_lvap_cleared_bridge",
+    "lvap_h2o_zerofit": ("Selected", RULINGS, "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+                         "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); "
                          "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, "
                          "Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: "
                          "L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; "
-                         "0 empirical E_OH); conditional on def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise"),
+                         "0 empirical E_OH); conditional on conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise"),
     # Table 3.4a
     "beta_tm_rows": ("Conditional", FCC_GT_LEAN, "class BetaTransferMatrixPerQuarkScaleClass",
                      "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; "
@@ -698,8 +703,6 @@ CONJECTURES: dict[str, list[str]] = {
     # delta_m_np left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
-    "alpha_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
-    "rydberg_form_b": ["conj:alpha-em-two-loop-bloch-schwinger"],
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     # m_mu left this map on 2027-01-01 (Selected); it named conj:muon-lepton-relation,
@@ -708,7 +711,6 @@ CONJECTURES: dict[str, list[str]] = {
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
     "ckm_vub_vus_framed": ["conj:common-scale-skew-cayley-ckm-texture"],
     "theta_h2s": ["conj:h2s-angle-s3-braid-holonomy"],
-    "lvap_h2o_zerofit": ["def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis"],
     "delta_m_np_strong_type_b": ["ident:type-b-higgs-pole-split"],
     "m_n_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
     "delta_m_np_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
@@ -726,8 +728,6 @@ CONJECTURES: dict[str, list[str]] = {
     "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
-    "alpha_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
-    "rydberg_form_c": ["conj:alpha-em-two-loop-bloch-schwinger"],
     # mirror_coulomb_cell_q0sq left this map on 2026-12-17 (Selected); it named: ["conj:coulomb-cell-fibre-steps"],
     "mirror_coulomb": ["conj:site-packed-charge", "conj:coulomb-cell-fibre-steps"],
     "coulomb_3h_3he_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
@@ -741,7 +741,9 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
-    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "rem:nine-strand-hopf-quantum",
+    # q_beta_nine_strand also rests on def:nine-strand-saddle-factorises (a choice since 2027-01-01, owner card
+    # "Yes, the eight, one PR each"); PR 22468 moves the row to Selected.
+    "q_beta_nine_strand": ["rem:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named def:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
@@ -853,14 +855,12 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
            "full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). "
            "Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), "
            "not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."),
-    "A10": ("`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+    "A10": ("`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
             "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-            "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts "
-            "(`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) "
-            "and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: "
-            "`strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on "
-            "this identification and choice. The Lipkin–Nogami production arm does not use the choice since 2027-01-01: it "
-            "takes the better-bound of the two fillings (`QOU/Nuclear/StrongPlacementMirror.lean`)."),
+            "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains "
+            "is an identification (the strong part is a readout). The side of the placement is not a choice: since "
+            "2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), "
+            "which gives a nucleus and its mirror the same strong part."),
     "A11": ("`FermiSpacing`: Pauli-ladder spacing", "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
             "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class "
             "restated with its data as parameters (it had a trivial instance)."),
@@ -962,7 +962,7 @@ INVENTORY: dict[str, tuple[str, str, str]] = {
 _COULOMB_LATTICE_CHOICES_2027_01_01: dict[str, list[str]] = {
     "dd_mirror_split_fcc": ["def:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["def:uniform-sphere-fcc-charge"],
-    "mirror_coulomb": ["def:site-packed-charge"],
+    "mirror_coulomb": ["def:site-packed-charge", "def:coulomb-cell-fibre-steps"],
     "mirror_coulomb_site_sum": ["def:site-packed-charge"],
     "binding_one_density": ["def:site-packed-charge"],
     "binding_one_density_octahedral": ["def:site-packed-charge"],

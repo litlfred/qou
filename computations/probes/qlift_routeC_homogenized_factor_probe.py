@@ -76,7 +76,22 @@ import os
 import random
 from datetime import datetime, timezone
 from fractions import Fraction
-from math import gcd, isqrt, lcm
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+def isqrt(n: int) -> int:
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
+def lcm(a: int, b: int) -> int:
+    return 0 if a == 0 or b == 0 else abs(a // gcd(a, b) * b)
 
 from mpmath import mp
 # Path bridge: keeps flat-namespace imports working from this cluster

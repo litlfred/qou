@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/trace-radical-and-zero-divisors",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/trace-radical-and-zero-divisors"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6ddd5bdab365",
+          "ts": "2bd11adefb16",
+          "lean": "2114ee4c1520",
+          "lean_statement": "d90b3578911d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e3a2f3ef35faf2266e0110f2b45efc29b359a99d",
+        "evidence": "An independent review agent compared the statement with QOU.MassTheory.MarkovRadicalSharp.radical_iff_ideal and found them equal, with strands = generators + 1 and the range 3 to n + 2. It checked every step of the narrative proof, which follows the Lean steps smul_sym_mem, rad_incl, chi_sym and br_mem_of_rad_le. It asked for two citations in the proof (that the condition is enough, and the trace formula with the Jucys-Murphy product), for the inclusion of the ideal in the radical, and for a note on the other kernel in the linked theorem. All were added and not re-reviewed. Author and reviewer each compared the dimensions over small prime fields by computer, on up to four strands. The cases of roots of unity and q = 1 are not in the Lean."
+      }
+    ]
+  }
+}

@@ -1,16 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:ns-obstruction-tower",
-  renamedFrom: ["prop:ns-obstruction-tower"],
-  lean: { ref: "qou:QOU.FluidDynamics.ns_obstruction_tower", validation: "leanok" },
-  title:
-    "Conditional collision-locus criterion for the NS obstruction tower",
+export default remark({
+  label: "rem:ns-obstruction-tower",
+  renamedFrom: ["prop:ns-obstruction-tower", "conj:ns-obstruction-tower"],
+  title: "The NS obstruction tower on a collision curve",
   uses: [
     "def:ns-regular-qou",
     "prop:core-levi-form",
   ],
+  cites: ["hartshorne-1977"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 (relayed by swarm manager #2), verbatim option \"A Yes, one rule (Recommended)\" (\"The workers apply it. I check each text and land it on a green check, then show you a list of what changed.\"), approving milestone b9cj option 1 for this block: conjecture to remark. The conditional iff restated its sufficiency and necessity hypotheses and is removed; the vanishing of H^2 on a curve is cited (hartshorne-1977). The former Lean ref (MathlibContrib NsObstructionTowerContext) took both directions of the iff as class fields and is dropped. Pre-edit text in fsh-guts retired-text/b9cj-obstruction-remarks-helicity-2027-01-01." },
     {
       kind: "refined-framing",
       date: "2026-11-15",
