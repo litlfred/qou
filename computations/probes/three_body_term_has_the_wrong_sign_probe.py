@@ -173,7 +173,7 @@ sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: frozen seminormal float64 three-body sign probe (zero-drift)
 
 from _precision import set_compute_dps  # noqa: E402
 from codata_constants import (
@@ -197,10 +197,10 @@ except Exception:  # pragma: no cover
 set_compute_dps(85)
 _Q = q_at(mp.mp.dps)
 _H = _Q - 1 / _Q
-HF = float(_H)
-DPN = float(D_PN)
+HF = float(_H)  # float64-ok: frozen seminormal float64 probe constant (zero-drift)
+DPN = float(D_PN)  # float64-ok: frozen seminormal float64 probe constant (zero-drift)
 _ME_M = _ME if isinstance(_ME, mp.mpf) else mp.mpf(str(_ME))
-ALPHA = float(_qbeta_e0.order_zero_scaled(_ME_M, _Q))
+ALPHA = float(_qbeta_e0.order_zero_scaled(_ME_M, _Q))  # float64-ok: frozen seminormal float64 probe constant (zero-drift)
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
 AME = {"2H": AME_B_DEUTERON_MEV_VALIDATION, "3H": AME_B_TRITIUM_MEV_VALIDATION, "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
@@ -247,7 +247,7 @@ def trM(blks, word) -> float:
         m = np.eye(d)
         for c, dd, g in word:
             m = m @ (c * s[g] + dd * np.eye(d))
-        tot += wt * float(np.trace(m))
+        tot += wt * float(np.trace(m))  # float64-ok: frozen seminormal float64 matrix trace (zero-drift)
     return tot
 
 
@@ -273,13 +273,13 @@ def main() -> int:
                 w = w + [(1, bond_d(order[k], order[k + 1]), 3 * k + 2)]
             else:
                 w = w + band(bond_d(order[0], order[2]))
-        return float(np.log(trM(blks, base) / trM(blks, w)))
+        return float(np.log(trM(blks, base) / trM(blks, w)))  # float64-ok: frozen seminormal float64 log trace ratio (zero-drift)
 
     def rand_prefixes(n=20):
         out = []
         for _ in range(n):
             k = int(rng.integers(4, 12))
-            out.append([(1, float(rng.uniform(-0.4, 0.4)),
+            out.append([(1, float(rng.uniform(-0.4, 0.4)),  # float64-ok: seeded random test prefix generator (zero-drift)
                          int(rng.integers(0, 5))) for _ in range(k)])
         return out
 
@@ -297,7 +297,7 @@ def main() -> int:
     r1 = np.array(r1)
     spread1 = r1.max() - r1.min()
     _tel_wit = json.loads((HERE / "chain_telescopes_and_ordering_sensitivity_probe.witness.json").read_text(encoding="utf-8"))
-    F_pp = float(_tel_wit["data"]["transfer_scalars"]["pp"])
+    F_pp = float(_tel_wit["data"]["transfer_scalars"]["pp"])  # float64-ok: frozen upstream witness float64 comparison (zero-drift)
     ok = spread1 < 1e-12 and abs(r1.mean() - F_pp) < 1e-11
     print(f"     over {len(r1)} random prefix words, tr(P.A)/tr(P):")
     print(f"       min {r1.min():.12f}   max {r1.max():.12f}   "
@@ -325,7 +325,7 @@ def main() -> int:
     ok = spread2 > 0.1
     print(f"     same {len(r2)} prefixes: min {r2.min():.12f}   "
           f"max {r2.max():.12f}   spread {spread2:.6f}")
-    print(f"     {spread2 / max(spread1, 1e-18):.1e}x the k=1 spread.")
+    print(f"     {spread2 / max(spread1, 1e-18):.1e}x the k=1 spread.")  # float64-ok: display-only ratio floor (zero-drift)
     print(f"     Mechanism: the 1-3 bond is the band generator, which routes")
     print(f"     strand 2 THROUGH strands 3-5 — the middle nucleon — so it does")
     print(f"     not commute past the prefix. That failure to commute IS the")
@@ -410,7 +410,7 @@ def main() -> int:
     for pair in ("pp", "pn", "nn"):
         o = pair[0] + pair[1] + "p"
         base = free3(o)
-        L2[pair] = float(np.log(trM(blks, base)
+        L2[pair] = float(np.log(trM(blks, base)  # float64-ok: frozen seminormal float64 log trace ratio (zero-drift)
                                 / trM(blks, base + [(1, bond_d(*pair), 2)])))
     print(f"     bond constants from this machinery: L_pp {L2['pp']:.12f}  "
           f"L_pn {L2['pn']:.12f}  L_nn {L2['nn']:.12f}")
