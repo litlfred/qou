@@ -4,7 +4,7 @@ Status: proposal for the owner. No page is moved, changed or retired by this doc
 
 | | Now | After |
 |---|---|---|
-| Blocks, with their proofs | 430 | 57 |
+| Blocks, with their proofs | 430 | 56 |
 | Propositions, theorems and lemmas | 35 | 9 |
 | Words | 138,595 | about 11,000 |
 
@@ -19,18 +19,18 @@ Most of this chapter is not results but remarks and tables: 166 remarks and 69 t
 | Proposal | Blocks | Proofs with them | Words now | Words after |
 |---|---|---|---|---|
 | Keep | 2 | 0 | 538 | 538 |
-| Shorten | 46 | 9 | 19,548 | 8,830 |
+| Shorten | 45 | 9 | 19,396 | 8,750 |
 | Merge | 25 | 3 | 6,499 | 1,580 |
 | MathlibContrib | 9 | 9 | 5,206 | 0 |
 | Speculations | 231 | 14 | 91,095 | 0 |
-| Recycle Bin | 82 | 0 | 15,709 | 0 |
-| **All** | 395 | 35 | 138,595 | 10,948 |
+| Recycle Bin | 83 | 0 | 15,861 | 0 |
+| **All** | 395 | 35 | 138,595 | 10,868 |
 
 The table counts a proof with its result.
 
 ## The model of nuclear binding
 
-**Finding.** The paper has no single model of nuclear binding. `ACCURACY.md` names one baseline, the row `tetrahedral_3d_simplicial`, and lists its premises. Most of the other binding rows change one premise of it. The median error that the table gives first, for 2548 nuclei, belongs to neither: it comes from a later configuration (`lipkin-nogami-shared-core-qbeta-qalpha`, called the production arm), whose long theorem the accepted plan for the nuclear chapter sends to the speculations.
+**Finding.** The paper has no single model of nuclear binding. `ACCURACY.md` names one baseline, the row `tetrahedral_3d_simplicial`, and lists its premises. Many of the other binding rows are variants of it. The median error that the table gives first, for 2548 nuclei, does not belong to this baseline. It comes from a later configuration (`lipkin-nogami-shared-core-qbeta-qalpha`, called the production arm), whose long theorem the accepted plan for the nuclear chapter sends to the speculations.
 
 These are the premises of the baseline that I found on a page of the paper:
 
@@ -53,7 +53,7 @@ This corrects two places of the accepted plan for the nuclear chapter. `def:one-
 
 ## The identifications that rest on long theorems
 
-Five of the long theorems of the nuclear chapter were waiting for this one. Four carry an identification here (the unitarity triangle, the Higgs pole, the split of the diquark, the Cabibbo angle) and the fifth carries a conjecture (the split of neutron and proton). No claim needs them. I propose that each goes to the speculations together with its theorem. The electroweak scale stays, because it needs no such theorem.
+Six of the long theorems of the nuclear chapter were waiting for this one. Four carry an identification here (the unitarity triangle, the Higgs pole, the split of the diquark, the Cabibbo angle) and two carry a conjecture (the split of neutron and proton, the radiative shift of beta decay). No claim needs them. I propose that each goes to the speculations together with its theorem. The electroweak scale stays, because it needs no such theorem.
 
 Some rows of the accuracy table rest on them. Those rows stay in the table, and their links change to the speculative volume.
 
@@ -63,7 +63,7 @@ Some rows of the accuracy table rest on them. Those rows stay in the table, and 
 - *Used by* counts the definitions, results and conjectures anywhere in the paper that use or link the block. "Needed" are those that the 35 claims or the five themes need.
 - A proof goes where its result goes. For *Keep*, the proof is unchanged.
 - *Speculations* is `folio/speculative-open-problems`. *MathlibContrib* is the package of general Lean results; a proposal for it says what fits there, not that the Lean is ready.
-- I read the opening statement of each block, the pages on binding in full, and not the full proofs. Accuracy played no role.
+- I read the opening statement of each block, most of the pages on binding in full, and not the full proofs. Accuracy played no role.
 
 ## What must be settled before anything moves
 
@@ -109,7 +109,7 @@ Some rows of the accuracy table rest on them. Those rows stay in the table, and 
 
 | Block | Words | Proposal | After | Used by | Reason |
 |---|---|---|---|---|---|
-| [`sec:particle-conjectures-intro`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/particle-conjectures-intro.md) | 152 | Shorten | 80 | none | Section opening |
+| [`sec:particle-conjectures-intro`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/particle-conjectures-intro.md) | 152 | Recycle Bin | 0 | none | Section opening; the section goes or is joined to another |
 | [`conj:higgs-t28`](https://github.com/litlfred/qou/blob/main/folio/meqou-empirics/observations/higgs-t28.md) | 1051 | Speculations | 0 | 1 | Conjecture, stays open there |
 
 ### Double-slit experiment
