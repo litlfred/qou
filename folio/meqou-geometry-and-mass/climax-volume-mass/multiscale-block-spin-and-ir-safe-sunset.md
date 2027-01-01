@@ -1,6 +1,6 @@
-Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring} and let $A$ be an associative :refterm[ring]{#ring}. Write $\mathrm{listSum}(gs)$ for the recursive sum of a finite list $gs$ of elements of $R$ ($\mathrm{listSum}([]) := 0$, $\mathrm{listSum}(x :: xs) := x + \mathrm{listSum}(xs)$). Then all four algebraic families hold unconditionally \cite{glimm1981,wilson1971,schur1911,amelunxen-lotz-mccoy-tropp2014}:
+Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring} and let $A$ be an associative :refterm[ring]{#ring}. Write $\mathrm{listSum}(gs)$ for the recursive sum of a finite list $gs$ of elements of $R$ ($\mathrm{listSum}([]) := 0$, $\mathrm{listSum}(x :: xs) := x + \mathrm{listSum}(xs)$). Then the following four families of elementary ordered-ring inequalities and noncommutative block-inversion identities hold \cite{glimm1981,wilson1971,schur1911,amelunxen-lotz-mccoy-tropp2014}:
 
-1. *Plancherel shift defect, cleared cubic AM--GM identity, and simultaneous peak-pileup elimination.*
+1. *Quadratic square-difference, cleared cubic AM--GM, and monomial product inequalities.*
    - For all $w, v_p, v_r \in R$ with $0 \le w$,
 
      $$
@@ -21,7 +21,7 @@ Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring} and 
      a b c \le a M^2 < a^3 \qquad\text{and}\qquad a b c < a^3.
      $$
 
-2. *Strict $(4, 1, 1)$ sunset domination and multiplicative ceiling lift.*
+2. *Monomial power dominance and reciprocal-product threshold lift.*
    - For all $d_{\mathrm{inv}}, B_1, G_{\mathrm{link}} \in R$ with $0 < d_{\mathrm{inv}}$ and $0 \le B_1 < d_{\mathrm{inv}} G_{\mathrm{link}}$,
 
      $$
@@ -34,7 +34,7 @@ Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring} and 
      t_{\mathrm{naive}} < t_{\mathrm{sun}} \qquad\text{and}\qquad L\, t_{\mathrm{naive}} \le t_{\mathrm{sun}}.
      $$
 
-3. *Dyadic covariance shell telescoping, UV fluctuation-to-gap suppression, and intrinsic-dimension trace reduction.*
+3. *Nonnegative list sums, additive-split monotonicity, and weighted trace-difference identity.*
    - For every finite list $gs$ in $R$ whose entries satisfy $0 \le g$, one has $0 \le \mathrm{listSum}(gs)$.
    - For all $t, g_j, G_{\mathrm{rem}}, G_{\mathrm{tot}}, \sigma_0, \sigma_j, \Delta_0, \Delta_j \in R$ with $0 \le t$, $0 \le G_{\mathrm{rem}}$, $g_j + G_{\mathrm{rem}} = G_{\mathrm{tot}}$, $0 < \sigma_0$, $\sigma_j \le \sigma_0$, and $0 < \Delta_0 < \Delta_j$,
 
@@ -50,7 +50,7 @@ Let $R$ be a strictly ordered :refterm[commutative ring]{#commutative-ring} and 
 
      and $4 V E_{\max} - (4 N_{\mathrm{IR}} E_{\max} + 4 N_{\mathrm{UV}} E_{\mathrm{UV}}) = 4 N_{\mathrm{UV}}(E_{\max} - E_{\mathrm{UV}})$.
 
-4. *Noncommutative $2 \times 2$ block-spin Schur-complement inversion, quadratic off-diagonal perturbation, and contraction-window quarantine.*
+4. *Noncommutative $2 \times 2$ Schur-complement block inversion, quadratic perturbation, and linear-remainder contraction inequalities.*
    - Let $D_{II}, D_{IU}, D_{UI}, D_{UU}, U_{\mathrm{inv}}, S_{\mathrm{inv}} \in A$ satisfy $D_{UU} U_{\mathrm{inv}} = 1 = U_{\mathrm{inv}} D_{UU}$ and $(D_{II} - D_{IU} U_{\mathrm{inv}} D_{UI}) S_{\mathrm{inv}} = 1 = S_{\mathrm{inv}}(D_{II} - D_{IU} U_{\mathrm{inv}} D_{UI})$. Setting $\mathrm{inv}_{II} := S_{\mathrm{inv}}$, $\mathrm{inv}_{IU} := -(S_{\mathrm{inv}} D_{IU} U_{\mathrm{inv}})$, $\mathrm{inv}_{UI} := -(U_{\mathrm{inv}} D_{UI} S_{\mathrm{inv}})$, and $\mathrm{inv}_{UU} := U_{\mathrm{inv}} + U_{\mathrm{inv}} D_{UI} S_{\mathrm{inv}} D_{IU} U_{\mathrm{inv}}$, all eight right- and left-inverse block identities hold in $A$:
 
      $$

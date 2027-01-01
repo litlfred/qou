@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:generalized-bring-tower-and-n5-uniqueness",
   title:
-    "Generalized $S_N$ Bring power-sum curve tower, minimal-hyperbolic $N = 5$ uniqueness, Bring--Jerrard smoothness, and universal Hurwitz ceiling",
+    "Generalized $S_N$ Bring power-sum adjunction-genus tower, minimal-hyperbolic $N = 5$ uniqueness, Bring--Jerrard double-root elimination identity, and universal Hurwitz ceiling",
   lean: {
     ref: "qou:QOU.BringsSurface.GeneralizedBringTowerAndMinimalHyperbolicN5UniquenessBridge.generalized_bring_tower_n5_uniqueness_and_hurwitz_package",
   },

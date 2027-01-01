@@ -1,4 +1,4 @@
-Let $R$ be a :refterm[commutative ring]{#commutative-ring}. For each $N \in \mathbb{N}$, define the Bézout degree $\mathrm{bringDegree}(N) := (N - 2)! \in \mathbb{N}$, the doubled canonical-bundle shift $\mathrm{bringAdjunctionShiftTwice}(N) := N^2 - 5N + 2 \in \mathbb{Z}$, the canonical degree $\mathrm{bringTwoGMinusTwo}(N) := \mathrm{bringDegree}(N) \cdot \lfloor \mathrm{bringAdjunctionShiftTwice}(N) / 2 \rfloor \in \mathbb{Z}$, and the geometric genus $\mathrm{bringGenus}(N) := \max\bigl(0,\, \lfloor \mathrm{bringTwoGMinusTwo}(N) / 2 \rfloor + 1\bigr) \in \mathbb{N}$ of the $S_N$-symmetric power-sum complete-intersection tower $B_N \subset \mathbb{P}^{N-1}$ extending :refterm[Bring's surface]{#meqou-foundations:brings-surface} ($N = 5$) \cite{bring1786,klein1884ikosaeder,hurwitz1892,hartshorne-1977,edge1978}. Then all six statements hold unconditionally:
+Let $R$ be a :refterm[commutative ring]{#commutative-ring}. For each $N \in \mathbb{N}$, define the Bézout degree $\mathrm{bringDegree}(N) := (N - 2)! \in \mathbb{N}$, the doubled canonical-bundle shift $\mathrm{bringAdjunctionShiftTwice}(N) := N^2 - 5N + 2 \in \mathbb{Z}$, the canonical degree $\mathrm{bringTwoGMinusTwo}(N) := \mathrm{bringDegree}(N) \cdot \lfloor \mathrm{bringAdjunctionShiftTwice}(N) / 2 \rfloor \in \mathbb{Z}$, and the adjunction-formula genus $\mathrm{bringGenus}(N) := \max\bigl(0,\, \lfloor \mathrm{bringTwoGMinusTwo}(N) / 2 \rfloor + 1\bigr) \in \mathbb{N}$ (defined directly by this formula to model the complete-intersection genus of the $S_N$-symmetric power-sum tower $B_N \subset \mathbb{P}^{N-1}$ extending :refterm[Bring's surface]{#meqou-foundations:brings-surface} at $N = 5$ \cite{bring1786,klein1884ikosaeder,hurwitz1892,hartshorne-1977,edge1978}; smoothness of $B_N$ and identification of this formula with the geometric genus are classical external inputs rather than claims proved by the arithmetic below). For these defined sequences, all six statements hold:
 
 1. *Cleared canonical-bundle shift parity and canonical-degree identity.* For every $N \in \mathbb{N}$, the integer $\mathrm{bringAdjunctionShiftTwice}(N) = N^2 - 5N + 2$ is even, the cleared canonical-degree identity
 
@@ -32,7 +32,7 @@ Let $R$ be a :refterm[commutative ring]{#commutative-ring}. For each $N \in \mat
    N \cdot \mathrm{bringGenus}(N) < \mathrm{bringGenus}(N + 1).
    $$
 
-4. *Bring--Jerrard trinomial unique double-root smoothness over $R$.* For every integer $N \ge 1$ and all $a, b, r_1, r_2 \in R$ satisfying $r_1^N + a r_1 + b = 0$, $r_2^N + a r_2 + b = 0$, $N r_1^{N-1} + a = 0$, and $N r_2^{N-1} + a = 0$,
+4. *Bring--Jerrard trinomial double-root elimination identity over $R$.* For every integer $N \ge 1$ and all $a, b, r_1, r_2 \in R$ satisfying $r_1^N + a r_1 + b = 0$, $r_2^N + a r_2 + b = 0$, $N r_1^{N-1} + a = 0$, and $N r_2^{N-1} + a = 0$,
 
    $$
    (N - 1)\, a\, (r_1 - r_2) = 0.

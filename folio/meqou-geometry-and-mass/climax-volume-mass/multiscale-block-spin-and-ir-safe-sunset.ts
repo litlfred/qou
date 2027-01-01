@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:multiscale-block-spin-and-ir-safe-sunset",
   title:
-    "Momentum-shifted Plancherel sunset suppression, dyadic shell intrinsic-dimension bounds, noncommutative block-spin Schur inversion, and contraction-window quarantine",
+    "Elementary ordered-ring inequalities for quadratic and cubic sums, reciprocal threshold lifts, nonnegative list sums, and noncommutative $2 \\times 2$ Schur-complement block inversion",
   lean: {
     ref: "qou:QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge.multiscale_block_spin_and_ir_safe_sunset_package",
   },

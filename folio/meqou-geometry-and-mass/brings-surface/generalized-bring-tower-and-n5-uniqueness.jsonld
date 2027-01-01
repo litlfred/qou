@@ -12,7 +12,7 @@
   ],
   "label": "thm:generalized-bring-tower-and-n5-uniqueness",
   "kind": "theorem",
-  "title": "Generalized $S_N$ Bring power-sum curve tower, minimal-hyperbolic $N = 5$ uniqueness, Bring--Jerrard smoothness, and universal Hurwitz ceiling",
+  "title": "Generalized $S_N$ Bring power-sum adjunction-genus tower, minimal-hyperbolic $N = 5$ uniqueness, Bring--Jerrard double-root elimination identity, and universal Hurwitz ceiling",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-descartes",
     "papers/meqou-foundations/blocks/def-brings-surface",

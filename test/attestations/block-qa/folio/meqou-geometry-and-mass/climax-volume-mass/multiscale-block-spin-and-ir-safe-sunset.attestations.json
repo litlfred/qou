@@ -10,18 +10,18 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "ce043abd44a4",
-          "ts": "8c43ec26f0b4",
+          "md": "0443ecd29e7e",
+          "ts": "96810c81c5bc",
           "lean": "d17e5f1e4207"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:cold-reviewer-k8-sunset",
+          "id": "agent:koszul-k8-review-response",
           "version": "v1"
         },
-        "reviewed_tree": "c8f6b2a948c9b0cc01b3188f530d81a69bc44af2",
-        "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder ([CommRing R] [LinearOrder R] [IsStrictOrderedRing R], [Ring A]), helper-definition (listSum), hypothesis, and 4-item/12-subclaim equivalence between multiscale-block-spin-and-ir-safe-sunset.md and QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge.multiscale_block_spin_and_ir_safe_sunset_package (0 sorry, [propext, Classical.choice, Quot.sound], 0 [Field]/Matrix binders, 0 particle terms in Vol IB; alpha-renaming universally quantified t_phys -> t_target), with complete explanatory derivations in -proof.md."
+        "reviewed_tree": "fb962f2b583ea3f881073a01c2e6327e6d7ba11f",
+        "evidence": "Re-verified after merge-lane review edits against QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge.multiscale_block_spin_and_ir_safe_sunset_package: theorem and all 4 headings are retitled strictly by the elementary ordered-ring inequalities (quadratic square-difference, cubic AM-GM, monomial product, reciprocal threshold lift, nonnegative list sums, additive-split monotonicity, weighted trace difference, quadratic perturbation, linear-remainder contraction) and noncommutative 2x2 Schur-complement block-inversion identities actually proved in Lean."
       }
     ]
   }

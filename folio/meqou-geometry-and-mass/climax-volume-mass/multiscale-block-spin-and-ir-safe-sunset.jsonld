@@ -12,7 +12,7 @@
   ],
   "label": "thm:multiscale-block-spin-and-ir-safe-sunset",
   "kind": "theorem",
-  "title": "Momentum-shifted Plancherel sunset suppression, dyadic shell intrinsic-dimension bounds, noncommutative block-spin Schur inversion, and contraction-window quarantine",
+  "title": "Elementary ordered-ring inequalities for quadratic and cubic sums, reciprocal threshold lifts, nonnegative list sums, and noncommutative $2 \\times 2$ Schur-complement block inversion",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-knot-operator-energy",
     "papers/meqou-geometry-and-mass/blocks/thm-adstar-generic-homology-rhombus-and-small-t-window",
