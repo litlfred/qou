@@ -175,6 +175,23 @@
           "reviewed_at": "",
           "md": "e53ddff56c8d"
         }
+      },
+      {
+        "field_hash": {
+          "md": "51c69b4fb362",
+          "ts": "1af952452dee",
+          "lean": "7cac491f5f07",
+          "lean_statement": "1c114fbe03c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against CompactQuantumMetrics/OqSU2NoetherAxioms.lean :: comodule_universe_noether over [CommRing R]: right comodules of O_q(SU(2)) with Majid transmuted braided algebra A, Haar integral, and fundamental coaction on V = R^2 form a quantum observable universe.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

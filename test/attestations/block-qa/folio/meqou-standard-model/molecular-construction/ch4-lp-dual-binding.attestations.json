@@ -208,6 +208,23 @@
         "reviewed_tree": "395fb669f0ce3cc76412ba639574d9d80bc009ec",
         "evidence": "QOU.Molecular.SelectionStatements.ch4_no_symmetric_ordering",
         "notes": "Exchange s /= 1 with Phi invariant: no fixed ordering, no strict minimum, no equidistant triple, total 4 E0. Lean is over any strand type."
+      },
+      {
+        "field_hash": {
+          "md": "f4f0dcb32e82",
+          "ts": "2e99917bf507",
+          "lean": "0425a277ef13",
+          "lean_statement": "79820d811cf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.Molecular.SelectionStatements.ch4_no_symmetric_ordering: non-identity permutation symmetry s != 1 on bijective placements P ~= X admits no fixed placement and no strict global minimum, plus collinear equal-distance obstruction.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ],
     "proof-rater-strategy-clarity": [

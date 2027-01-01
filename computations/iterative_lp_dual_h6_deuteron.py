@@ -40,6 +40,7 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
 import sys
+from decimal import Decimal
 from itertools import combinations
 from pathlib import Path
 from typing import Tuple
@@ -47,6 +48,10 @@ from typing import Tuple
 sys.path.insert(0, str(Path(__file__).parent))
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
@@ -192,7 +197,7 @@ def main() -> int:
     print(f"    Σ_λ y_λ · χ^λ(β_D)               = {mp.nstr(tr_M_check, 12)}")
     print(f"    canonical |tr_M(β_D)| (markov-peel) = {mp.nstr(canon_tr_M_D, 12)}")
     err_rel = abs(tr_M_check - canon_tr_M_D) / canon_tr_M_D
-    print(f"    rel error          = {float(err_rel):.2e}")
+    print(f"    rel error          = {_d(err_rel):.2e}")
 
     # c_ℓ(λ) per partition × level ℓ ∈ {0..6}
     print("\n  c_ℓ(λ) = e_ℓ({q_0^{2c(□)} : □ ∈ λ}) per partition × level:")
@@ -218,10 +223,10 @@ def main() -> int:
         )
         u_l = m_e * tr_M_Pl_beta_D / qfact_6_q0
         u_levels[ell] = u_l
-        print(f"  {ell:<3} {float(u_l):<22.10f} {float(tr_M_Pl_beta_D):<22.10f}")
+        print(f"  {ell:<3} {_d(u_l):<22.10f} {_d(tr_M_Pl_beta_D):<22.10f}")
 
     sum_u = sum(u_levels.values())
-    print(f"\n  Σ_{{ℓ=0}}^{{6}} u^{{(ℓ)*}}(β_D) = {float(sum_u):.6f} MeV")
+    print(f"\n  Σ_{{ℓ=0}}^{{6}} u^{{(ℓ)*}}(β_D) = {_d(sum_u):.6f} MeV")
 
     # ── Comparisons ──
     print()

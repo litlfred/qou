@@ -33,8 +33,18 @@ from __future__ import annotations
 import mpmath  # display-only: mpmath.nstr in f-strings (mpf has no float __format__ on mpmath 1.3.0)
 
 import sys
-from math import comb
+from decimal import Decimal
 from pathlib import Path
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -120,7 +130,7 @@ def run():
     ame = mbd._ame_table()
 
     def Bsym(L, Z, N):
-        return E0 * (comb(Z, 2) * L["pp"] + Z * N * L["pn"] + comb(N, 2) * L["nn"])
+        return E0 * (_comb(Z, 2) * L["pp"] + Z * N * L["pn"] + _comb(N, 2) * L["nn"])
 
     def bame(Z, A):
         t = ame.get((Z, A))
@@ -154,32 +164,32 @@ def run():
 
 def report(res):
     print("# gg-production (flavor-blind) inter-nucleon bond — does the 78% gap collapse? (bean 754x)\n")
-    print(f"q₀ = {float(res['q0']):.10f}   E₀ = {float(res['E0_MeV']):.4f} MeV   "
-          f"δ_lead = {float(res['delta_lead']) * 100:.3f}%\n")
+    print(f"q₀ = {Decimal(mp.nstr(res['q0'], 20)):.10f}   E₀ = {Decimal(mp.nstr(res['E0_MeV'], 20)):.4f} MeV   "
+          f"δ_lead = {Decimal(mp.nstr(res['delta_lead'] * 100, 20)):.3f}%\n")
 
     print("## Per-bond log-suppression: production (flavor-only σ/σ⁻¹) vs gg (flavor-blind σ_avg)\n")
     print("| bond | L_prod | L_gg |")
     print("|---|--:|--:|")
     for b in ("pp", "pn", "nn"):
-        print(f"| {b} | {float(res['L_prod'][b]):.4f} | {float(res['L_gg'][b]):.4f} |")
+        print(f"| {b} | {Decimal(mp.nstr(res['L_prod'][b], 20)):.4f} | {Decimal(mp.nstr(res['L_gg'][b], 20)):.4f} |")
     print(f"\n| charge asymmetry L_nn/L_pp − 1 | production | gg |")
     print(f"|---|--:|--:|")
-    print(f"| | **{float(res['asym_prod']) * 100:.1f}%** | **{float(res['asym_gg']) * 100:.3f}%** |")
-    cf = (f"{float(res['collapse_factor']):.0f}× smaller" if res["collapse_factor"]
+    print(f"| | **{Decimal(mp.nstr(res['asym_prod'] * 100, 20)):.1f}%** | **{Decimal(mp.nstr(res['asym_gg'] * 100, 20)):.3f}%** |")
+    cf = (f"{Decimal(mp.nstr(res['collapse_factor'], 20)):.0f}× smaller" if res["collapse_factor"]
           else "complete to the limit of the arithmetic — cannot distinguish the gg channel from charge-symmetric here")
-    print(f"\nCollapse: production {float(res['asym_prod']) * 100:.1f}% → gg "
-          f"{float(res['asym_gg']) * 100:.3f}%  (**{cf}**).")
+    print(f"\nCollapse: production {Decimal(mp.nstr(res['asym_prod'] * 100, 20)):.1f}% → gg "
+          f"{Decimal(mp.nstr(res['asym_gg'] * 100, 20)):.3f}%  (**{cf}**).")
     print(f"The leading flavor-blind gg bond is EXACTLY charge-symmetric (L_pp=L_pn=L_nn); the "
           f"entire 78% lived in the σ-vs-σ⁻¹ inter-crossing sign choice. The sub-leading flavor "
           f"weighting (not added here) would reintroduce a split at the δ_lead ≈ "
-          f"{float(res['delta_lead']) * 100:.3f}% scale — the correct size.\n")
+          f"{Decimal(mp.nstr(res['delta_lead'] * 100, 20)):.3f}% scale — the correct size.\n")
 
     print("## Spurious mirror-nucleus split: production vs gg vs experiment\n")
     print("| mirror pair | ΔB_sym (prod) | ΔB_sym (gg) | ΔB_AME |")
     print("|---|--:|--:|--:|")
     for p in res["mirror_pairs"]:
         dba = f"{mpmath.nstr(p['dB_AME'], 7)}" if p["dB_AME"] is not None else "n/a"
-        print(f"| {p['pair']} | {float(p['dB_sym_prod']):+.3f} | {float(p['dB_sym_gg']):+.3f} | {dba} |")
+        print(f"| {p['pair']} | {Decimal(mp.nstr(p['dB_sym_prod'], 20)):+.3f} | {Decimal(mp.nstr(p['dB_sym_gg'], 20)):+.3f} | {dba} |")
     print("\nUnder the flavor-blind gg bond the mirror split collapses toward 0 — the residual to "
           "ΔB_AME is then the (unwired) Coulomb energy, the physically correct mirror-split source.\n")
 
@@ -187,10 +197,10 @@ def report(res):
     if mp.fabs(res["asym_gg"]) < mp.mpf("0.05"):
         print(f"- The 78% production asymmetry is a **flavor-only-projection artifact**: the "
               f"leading flavor-blind gg bond is EXACTLY charge-symmetric "
-              f"(L_nn/L_pp−1 = {float(res['asym_gg']) * 100:.3f}%). The whole gap was the σ-vs-σ⁻¹ "
+              f"(L_nn/L_pp−1 = {Decimal(mp.nstr(res['asym_gg'] * 100, 20)):.3f}%). The whole gap was the σ-vs-σ⁻¹ "
               f"inter-crossing sign; the intra-nucleon (uud vs udd) chains cancel in the L ratio.")
     else:
-        print(f"- The gg bond reduces the asymmetry to {float(res['asym_gg']) * 100:.3f}% but does not "
+        print(f"- The gg bond reduces the asymmetry to {Decimal(mp.nstr(res['asym_gg'] * 100, 20)):.3f}% but does not "
               f"fully collapse it — a genuine sub-leading flavor/SDP effect survives.")
     print("- The gg bond is flavor-blind at the gluon vertex (σ_avg for every bond type); the "
           "production σ/σ⁻¹ split over-states charge-symmetry breaking by spreading what should be "

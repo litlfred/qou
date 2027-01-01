@@ -349,6 +349,8 @@ export default chapter({
         "s1-action-and-loop-space",
         "motivic-galois-character-remark",
         "kummer-tower-motivic-galois",
+        "thrice-punctured-exceptional-divisor",
+        "thrice-punctured-exceptional-divisor-proof",
         "direct-limit-algebra-remark",
         "direct-limit-lusztig",
         "stack-like-structure",
