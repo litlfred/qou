@@ -652,6 +652,23 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "6d195557b4a3",
+          "ts": "b390b9d579b4",
+          "lean": "62f26f8f607a",
+          "lean_statement": "546849b666e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "14ea04811cd65adb5890ad355eaf99e8482502b6",
+        "evidence": "QOU.BringsSurface.hydrogen_shell_writhe_ruled proves levelWord 1 = s0 s1 s0, that exponentSum of levelWord n in B_{n+2} is n + 2 for n >= 1, and that writhe w forces n = w - 2. levelWord n is the product over [0,1,0] followed by [2,..,n], which is the e_n of the statement. The narrative proof (writhe as a homomorphism, three letters plus n - 1) is the same letter count and is correct. Non-vacuous: explicit words, no hypothesis beyond n >= 1.",
+        "notes": "Source read, not rebuilt. Closure type, orbital counting and energies lie outside the statement, cited or marked not derived. Editorial only: the closing paragraph announces 'What follows' but nothing follows it."
       }
     ],
     "milnor-amalgamated-flow": [
