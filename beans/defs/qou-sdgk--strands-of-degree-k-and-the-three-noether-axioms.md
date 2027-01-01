@@ -31,3 +31,4 @@ parent: qou-x2v3
 4. n = k for k >= 4 without a two-eigenvalue crossing: not known here.
 
 **Claim (2027-01-01 16:2xZ, thread "Prove the n = 2 Koszul dual ranks"):** open item 3, volume duality between levels i and k − i (first case k = 4, i = 2), in Lean on top of `MathlibExt/StrandDuality.lean` and `StrandDimension.lean`. Branch `claude/volume-duality-levels-2027-01-01`. Does not touch #22458 (`MathlibExt/KoszulPair/`).
+- 2027-01-01 ~16:4xZ, item 3 progress: **retract half proved** for every level (branch `claude/volume-duality-levels-2027-01-01`, `MathlibExt/StrandVolumeRetract.lean`, `VolumePair.retract`, standard axioms, no PR yet): for a strand of degree m + i, closing i strands shows the exterior state at level m is a retract of i antistrands. **The inverse half is open** (first case k = 4, i = 2); this thread works on it next.
