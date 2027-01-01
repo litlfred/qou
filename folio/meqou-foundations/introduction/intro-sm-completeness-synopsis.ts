@@ -9,7 +9,7 @@ export default prose({
   uses: [
     "thm:generic-qou-completeness",
     "rem:generic-qou-completeness-reader-guide",
-    "meqou-annexes:prop:gauge-hecke-braid-three-faithful",
+    "prop:hecke-braid-three-faithful",
     "tbl:intro-sm-26-parameters",
     "meqou-annexes:app:standard-model",
     "meqou-annexes:prop:qou-flat-d4-operator-exhaustion",
@@ -21,7 +21,7 @@ export default prose({
     "meqou-annexes:conj:physics-sm-completeness-against-qou",
     "meqou-annexes:conj:physics-sm-infrared-completeness-branch",
     "meqou-annexes:conj:physics-sm-infrared-incompleteness-branch",
-    "meqou-annexes:conj:gauge-hecke-realization",
+    "conj:groupoid-hecke-realization",
     "meqou-annexes:conj:sm-gauge-truncation",
     "meqou-annexes:conj:sm-hypercharge-invariant",
     "meqou-annexes:conj:sm-colour-stabilizer-action",
