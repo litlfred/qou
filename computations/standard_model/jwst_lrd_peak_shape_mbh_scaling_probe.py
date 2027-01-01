@@ -103,7 +103,7 @@ def _flag(cond: bool) -> str:
 
 
 def _median_arb(vals: list[flint.arb]) -> flint.arb:
-    s = sorted(vals, key=lambda x: float(x.str(20, radius=False)))
+    s = sorted(vals, key=lambda x: mp.mpf(x.str(20, radius=False)))
     n = len(s)
     if n % 2 == 1:
         return s[n // 2]
@@ -200,7 +200,7 @@ def _pearson_and_t_dual(
 def _ranks_dual(vals_a: list[flint.arb]) -> tuple[list[flint.arb], list[mp.mpf]]:
     """Average-tie ranks in [1, n] for exact Spearman rank correlation."""
     n = len(vals_a)
-    order = sorted(range(n), key=lambda i: float(vals_a[i].str(20, radius=False)))
+    order = sorted(range(n), key=lambda i: mp.mpf(vals_a[i].str(20, radius=False)))
     ra = [flint.arb(0)] * n
     rm = [mp.mpf(0)] * n
     i = 0

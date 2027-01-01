@@ -428,8 +428,8 @@ def main() -> int:
     # ── Sanity: target closed-form at q=1 ──
     lam_a = linking_weight_family_a_sym(q)
     print(f"\n  λ_A(q) = (3q²+4+3q⁻²)/4")
-    print(f"  λ_A(1) = {float(lam_a.subs(q, 1))}  (expect 5/2 = 2.5)")
-    print(f"  λ_A(q₀) ≈ {float(sp.N(lam_a.subs(q, sp.Float(str(q_0), 30)), 30)):.6f}")
+    print(f"  λ_A(1) = {sp.N(lam_a.subs(q, 1), 6)}  (expect 5/2 = 2.5)")
+    print(f"  λ_A(q₀) ≈ {sp.N(lam_a.subs(q, sp.Float(str(q_0), 30)), 7)}")
 
     # ── Sanity: Σ_{λ⊢4} dim_q(V_λ) should be 3q² + 4 + 3q⁻² ──
     sigma_4 = sp.Integer(0)
@@ -446,7 +446,7 @@ def main() -> int:
         "sigma_over_4_matches_3q2_plus_4_plus_3qinv2",
         computed=int(sigma_4.subs(q, 1)),
         expected=10.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
     )
 
     # ── B1, B2, B3 ──
@@ -461,9 +461,9 @@ def main() -> int:
         print(f"      residual: {b1['residual_S_minus_k_lambdaA_sym']}")
     print(f"  B2 (y_λ-weighted): {b2['verdict']}")
     print(
-        f"      Σ y_λ·(Σ dim_q) at q₀ = {float(mp.mpf(b2['weighted_sum_at_q0'])):.6f}  "
-        f"vs λ_A(q₀) = {float(mp.mpf(b2['lambda_A_at_q0'])):.6f}  "
-        f"rel err = {float(mp.mpf(b2['relative_error'])):.3e}"
+        f"      Σ y_λ·(Σ dim_q) at q₀ = {mp.nstr(mp.mpf(b2['weighted_sum_at_q0']), 7)}  "
+        f"vs λ_A(q₀) = {mp.nstr(mp.mpf(b2['lambda_A_at_q0']), 7)}  "
+        f"rel err = {mp.nstr(mp.mpf(b2['relative_error']), 4)}"
     )
     print(f"  B3 (per-source λ): {b3['verdict']}")
     for src in b3["per_source"]:
