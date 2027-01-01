@@ -130,6 +130,7 @@ export default chapter({
       label: "sec:vacuum-quantum-plane",
       blocks: [
         "vacuum-quantum-plane-intro",
+        "quantum-su2",
         "quantum-plane-covariant-action",
         "quantum-plane-module-algebra",
         "quantum-plane-module-algebra-proof",
@@ -204,6 +205,8 @@ export default chapter({
         "braiding-dirac-twist-defect",
         "braiding-dirac-twist-defect-proof",
         "categorical-dirac-operator",
+        "module-connection-twist",
+        "module-connection-twist-proof",
         "categorical-dirac-operator-exists",
         "categorical-dirac-operator-exists-proof",
         "dirac-square-varying-parameter",

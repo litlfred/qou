@@ -193,8 +193,6 @@ export default chapter({
         "categorical-connection-unique",
         "categorical-connection-unique-proof",
         "categorical-module-connection",
-        "module-connection-twist",
-        "module-connection-twist-proof",
         "categorical-jet",
         "categorical-hodge-star",
         "categorical-hodge-star-exists",
