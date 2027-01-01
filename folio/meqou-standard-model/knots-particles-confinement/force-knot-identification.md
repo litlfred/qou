@@ -38,14 +38,14 @@ The knot $T_{2,9}$ is open for identification. In the reading described here, wh
 | Winding | $9 = 3 \times 3$ | Interpolates 3 color copies of $T_{2,3}$ |
 | Genus | $4$ (saturating) | Maximal topological complexity |
 | Crossings | $9$ (all same sign) | Three crossing triples, one per :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} |
-| Hyperbolic volume | $0$ | Massless carrier |
+| Hyperbolic volume | $0$ | None: every torus knot has volume $0$ |
 | Meridional strands | $m = 2$ | Same winding family as leptons/quarks |
 
-The strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This provides the topological rigidity that confines quarks into baryons. Inside $\mathrm{Aut}(\Sigma_4) = S_5$, the subgroup $S_3$ that permutes $x_2, x_3, x_4$ is read as permuting the three $T_{2,3}$ periods of $T_{2,9}$.
+On this reading the strong force binds by interpolation. The knot $T_{2,9}$ wraps through all three color fibers in a single closed curve. This would provide the topological rigidity that confines quarks into baryons. Inside $\mathrm{Aut}(\Sigma_4) = S_5$, the subgroup $S_3$ that permutes $x_2, x_3, x_4$ is read as permuting the three $T_{2,3}$ periods of $T_{2,9}$.
 
-This topology forces confinement. The knot $T_{2,9}$ cannot continuously deform to separate the three color copies without breaking the torus embedding. Extracting a single color strand requires cutting $T_{2,9}$ into an open arc. This is topologically forbidden. 
+On this reading confinement would come from the topology. The knot $T_{2,9}$ cannot continuously deform to separate the three color copies without breaking the torus embedding. Extracting a single color strand requires cutting $T_{2,9}$ into an open arc. No continuous deformation does this.
 
-At scales smaller than the color tube radius, the three strands of $T_{2,9}$ are locally parallel. The binding from their global winding vanishes. This yields asymptotic freedom.
+At scales smaller than the color tube radius, the three strands of $T_{2,9}$ are locally parallel. The binding from their global winding vanishes. On this reading this would be asymptotic freedom.
 
 **III. Weak force.**
 No torus knot of the list is identified with the weak force. The knot $T_{3,5}$ has genus $4$, $10$ crossings, zero hyperbolic volume and the knot group $\langle x, y \mid x^3 = y^5 \rangle$, and [it is not the weak carrier](#rem:torus-knot-generators-interpretation). What follows is about a single crossing.
@@ -75,5 +75,5 @@ Both identities hold for every $q$ with $q \neq 0$ and $q + q^{-1} \neq 0$. Whic
 | Force | Source | Knot? | Mass | Parity |
 |-------|--------|-------|------|--------|
 | **EM** | Involutive structure ($\dagger$, $J$, $\omega$) | No | Massless (no topology) | Conserved |
-| **Strong** | $T_{2,9}$, three-fold cover of trefoil (proposed, not derived) | Genus $4$, vol $= 0$ | Massless (color-averaged crossings cancel) | Conserved |
+| **Strong** | $T_{2,9}$, three-fold cover of trefoil (proposed, not derived) | Genus $4$, vol $= 0$ | Open | Conserved |
 | **Weak** | No torus knot identified; $T_{3,5}$ is not the carrier | Open | Open | One-sided at a single crossing ($q \neq 1$) |

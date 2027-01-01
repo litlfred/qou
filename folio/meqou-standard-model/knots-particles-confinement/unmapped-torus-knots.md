@@ -31,7 +31,7 @@ The longitudinal winding number of $T_{2,9}$ factors as $9 = 3 \times 3$. This f
 
 On the torus, $T_{2,9}$ traces the trefoil pattern three times around the longitude. It is the unique three-fold cover of $T_{2,3}$ within $\mathcal{G}$. The knot group relation $x^2 = y^9 = (y^3)^3$ reflects this factorization: the longitudinal generator $y$ completes three $T_{2,3}$ periods before closing.
 
-This three-fold structure aligns with the three color tubes. Each color fiber carries one copy of the trefoil pattern. $T_{2,9}$ wraps once through each :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} per longitudinal period, interpolating all three simultaneously.
+On a proposed reading, not derived, this three-fold structure corresponds to the three color tubes: each color fiber carries one copy of the trefoil pattern, and $T_{2,9}$ wraps once through each :refterm[color tube]{#meqou-geometry-and-mass:color-tube-fibers} per longitudinal period, interpolating all three simultaneously.
 
 **Force interpretation.**
 A proposed reading, not derived, aligns the Standard Model matter/force distinction with winding numbers:
@@ -45,7 +45,7 @@ $$
   T_{2,9} \longleftrightarrow \text{strong force (strong-binding knot)}.
 $$
 
-The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per color tube. In the :refterm[Borromean baryon]{#borromean-baryon}, the three color fibers thread the three quark components. As their three-fold cover, $T_{2,9}$ supplies the topological rigidity that holds the configuration together. The zero hyperbolic volume of $T_{2,9}$ fits a massless carrier.
+The 9 crossings of $T_{2,9}$ provide exactly three crossing triples, one per color tube. In the :refterm[Borromean baryon]{#borromean-baryon}, the three color fibers thread the three quark components. As their three-fold cover, $T_{2,9}$ would supply the topological rigidity that holds the configuration together.
 
 **The structure of $T_{3,5}$.**
 
@@ -59,13 +59,13 @@ The torus knot $T_{3,5}$ has 3-strand meridional winding. This places it in the 
 The knot $T_{3,5}$ sits at the intersection of the $m = 3$ (quark) row and the $n = 5$ (second-generation) column. Its knot group relation $x^3 = y^5$ intertwines the three-strand color structure with five-fold longitudinal winding.
 
 **Production reading: $T_{3,5}$ as the $gg \to c\bar{c}$ vertex.**
-$T_{3,5}$ is not the weak carrier. The pair-production mechanism suggests another reading, which is proposed and not derived. Dominant second-generation quark production is gluon fusion $gg \to c\bar{c}$. Each incoming [gluon](#def:gluon) is a two-strand state, a quark strand and an antiquark strand in the colour octet, and the Frobenius Gram matrix selects the emergent pair by the colour-tube threading operation, which attaches the three-strand ($m = 3$) colour structure to the second-generation longitudinal winding $n = 5$. On this reading $T_{3,5}$ is the production vertex, and the second-generation quark is its coloured outgoing leg: a colour-threaded $T_{2,5}$. The uncoloured $T_{2,5}$ is the generation label the quark shares with the muon; $T_{3,5}$ is its coloured realisation under threading. It agrees with the electroweak-triplet assignment $W = T_{2,4}$: the charged weak boson is a genus-zero torus link, not $T_{3,5}$. It also reconciles the [Standard-Model appendix](#meqou-annexes:prose:sm-params-quark-masses), where the quark masses are open precisely because quarks carry no independent knot: the second-generation quark is a threaded constituent leg, not a standalone carrier. The identification fixes a channel, not a mass: $T_{3,5}$ has zero hyperbolic volume, and no second-generation quark mass is derived from it.
+$T_{3,5}$ is not the weak carrier. The pair-production mechanism suggests another reading, which is proposed and not derived. Dominant second-generation quark production is gluon fusion $gg \to c\bar{c}$. Each incoming [gluon](#def:gluon) is a two-strand state, a quark strand and an antiquark strand in the colour octet, and the Frobenius Gram matrix selects the emergent pair by the colour-tube threading operation, which attaches the three-strand ($m = 3$) colour structure to the second-generation longitudinal winding $n = 5$. On this reading $T_{3,5}$ is the production vertex, and the second-generation quark is its coloured outgoing leg: a colour-threaded $T_{2,5}$. The uncoloured $T_{2,5}$ is the generation label the quark shares with the muon; $T_{3,5}$ is its coloured realisation under threading. It agrees with the electroweak-triplet assignment $W = T_{2,4}$: the charged weak boson is a torus link, not $T_{3,5}$. It also reconciles the [Standard-Model appendix](#meqou-annexes:prose:sm-params-quark-masses), where the quark masses are open precisely because quarks carry no independent knot: the second-generation quark is a threaded constituent leg, not a standalone carrier. The identification fixes a channel, not a mass: $T_{3,5}$ has zero hyperbolic volume, and no second-generation quark mass is derived from it.
 
 **Summary of candidate assignments.**
 
 | Generator | Structure | Candidate | Rationale |
 |-----------|-----------|-----------|-----------|
-| $T_{2,9}$ | Three-fold cover of $T_{2,3}$ | Strong force / strong-binding knot | Interpolates 3 color copies of the trefoil; zero volume = massless |
+| $T_{2,9}$ | Three-fold cover of $T_{2,3}$ | Strong force / strong-binding knot | Interpolates 3 color copies of the trefoil |
 | $T_{3,5}$ | Cross-link of $m = 3$, $n = 5$ | $gg \to c\bar{c}$ vertex / second-generation quark channel | Colour-threaded $T_{2,5}$; not the weak carrier |
 
 **Open problem.**

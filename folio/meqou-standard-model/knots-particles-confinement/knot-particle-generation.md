@@ -8,7 +8,7 @@ $$
 
 *where $T_{m,n}$ winds $m$ times around the meridian and $n$ times around the longitude of $\mathbb{T}^2$. Two :refterm[linking operations]{#linking-operations}, which act on the :refterm[exceptional divisor]{#meqou-foundations:exceptional-divisor} and the color-tube fibration, build links from them.*
 
-A knot lies on Bring's surface, in the sense used here, if a Seifert surface of smallest genus embeds in it. [This holds exactly if that genus is at most $4$](#meqou-geometry-and-mass:prop:torus-knot-generators). Among the torus knots these are $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{2,9}$, $T_{3,4}$ and $T_{3,5}$. That a knot of the model lies on Bring's surface is an assumption. The particles themselves are given by words in the [strands $V$, $W$ and $L$](#def:standard-model), not by this list.
+A knot lies on Bring's surface, in the sense used here, if a Seifert surface of smallest genus embeds in it. [This holds exactly if that genus is at most $4$](#meqou-geometry-and-mass:prop:torus-knot-generators). Among the torus knots these are, up to mirror image, $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{2,9}$, $T_{3,4}$ and $T_{3,5}$. That a knot of the model lies on Bring's surface is an assumption. The particles themselves are given by words in the [strands $V$, $W$ and $L$](#def:standard-model), not by this list.
 
 See [Table](#tbl:knot-particle-generation-table-data).
 

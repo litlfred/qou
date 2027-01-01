@@ -48,7 +48,7 @@ $$
 
 **Table 1: Topological knot formulas.**
 
-This table lists each particle's knot content in the compact notation. The content is built from $T_{m,n}$ generators via the three knot-particle generation operations. All entries satisfy the embeddability closure and descend to the base manifold.
+This table lists each particle's knot content in the compact notation. It compares the particles with torus knots and links; it does not derive the particles from them. All entries satisfy the embeddability closure and descend to the base manifold.
 
 *Fundamental fermions* (knots, 1 component).
 

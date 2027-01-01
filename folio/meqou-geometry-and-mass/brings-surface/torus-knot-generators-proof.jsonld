@@ -15,7 +15,8 @@
   "title": "Proof of the embedding criterion and the list of torus knots",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
-    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus",
+    "papers/meqou-foundations/blocks/prop-one-variable-alexander-torus"
   ],
   "cites": [
     "references/hatcher2002",
