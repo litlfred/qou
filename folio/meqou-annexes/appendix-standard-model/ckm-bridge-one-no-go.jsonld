@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The up/down flip is not the image of an isometry of Bring's surface",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-ckm-fibre-is-h1-multiplicity-plane",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-h1-multiplicity-plane",
     "papers/meqou-annexes/blocks/conj-ckm-hodge-dual-coupling"
   ],
   "interprets": "papers/meqou-annexes/blocks/conj-ckm-hodge-dual-coupling",
