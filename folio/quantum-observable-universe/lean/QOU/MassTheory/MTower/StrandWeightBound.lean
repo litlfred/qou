@@ -165,28 +165,40 @@ theorem abs_slot_sub_le {f : R → R} {B : R} (hf : ∀ y, 0 ≤ y → y ≤ 1 �
   have b := hf 1 zero_le_one le_rfl
   exact abs_le.2 ⟨by linarith, by linarith⟩
 
-/-- Over an ordered field the units are automatic. -/
-theorem strandWeight_pos_field {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
-    (hq : 1 < q) (k : ℕ) (l : StrandColour k) : 0 < strandWeight q q⁻¹ k l := by
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ (by linarith)
-  have hu : IsUnit (weylNum q q⁻¹ k 0) := (weylNum_pos hqq hq k 0).ne'.isUnit
-  exact strandWeight_pos hqq hq hu (fun i => (weylDim_pos hqq hq hu _).ne'.isUnit) l
-
-/-- Each weight is below a constant times a product of geometric sequences. -/
-theorem strandWeight_le_field {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {q : K}
-    (hq : 1 < q) (k : ℕ) (l : StrandColour k) :
-    strandWeight q q⁻¹ k l ≤ ((1 - q⁻¹ ^ 2) ^ #(rootIntervals k))⁻¹ *
-      ∏ m, (q ^ rootsThrough k m / weylDim q q⁻¹ k (Pi.single m 1)) ^ l m := by
-  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ (by linarith)
-  have hu : IsUnit (weylNum q q⁻¹ k 0) := (weylNum_pos hqq hq k 0).ne'.isUnit
-  have hp : 0 < ∏ i, weylDim q q⁻¹ k (Pi.single i 1) ^ l i :=
+/-- **Each weight is below a constant times a product of powers of numbers below one.** Here
+`r m = q^{c_m} / dim Λᵐ`, written with `Ring.inverse`. -/
+theorem strandWeight_le (hqq : q * qi = 1) (hq : 1 < q) {k : ℕ} (hu : IsUnit (weylNum q qi k 0))
+    (hb : ∀ i, IsUnit (weylDim q qi k (Pi.single i 1))) (l : StrandColour k) :
+    strandWeight q qi k l * (1 - qi ^ 2) ^ #(rootIntervals k) ≤
+      ∏ m, (q ^ rootsThrough k m * Ring.inverse (weylDim q qi k (Pi.single m 1))) ^ l m := by
+  have hP : IsUnit (∏ i, weylDim q qi k (Pi.single i 1) ^ l i) :=
+    IsUnit.prod_univ_iff.2 fun i => (hb i).pow _
+  have hp : 0 < ∏ i, weylDim q qi k (Pi.single i 1) ^ l i :=
     prod_pos fun i _ => pow_pos (weylDim_pos hqq hq hu _) _
-  have hm : 0 < (1 - q⁻¹ ^ 2) ^ #(rootIntervals k) :=
-    pow_pos (by nlinarith [qi_pos hqq hq, qi_lt_one hqq hq]) _
-  simp_rw [div_pow]
-  rw [strandWeight, Ring.inverse_eq_inv', prod_div_distrib, ← mul_div_assoc, div_eq_mul_inv]
-  refine mul_le_mul_of_nonneg_right ?_ (inv_pos.2 hp).le
-  rw [← div_eq_inv_mul, le_div_iff₀ hm]
+  refine le_of_mul_le_mul_right ?_ hp
+  have e1 : strandWeight q qi k l * (1 - qi ^ 2) ^ #(rootIntervals k) *
+      ∏ i, weylDim q qi k (Pi.single i 1) ^ l i =
+      weylDim q qi k l * (1 - qi ^ 2) ^ #(rootIntervals k) := by
+    rw [strandWeight]
+    linear_combination weylDim q qi k l * (1 - qi ^ 2) ^ #(rootIntervals k) *
+      Ring.mul_inverse_cancel _ hP
+  have e2 : (∏ m, (q ^ rootsThrough k m * Ring.inverse (weylDim q qi k (Pi.single m 1))) ^ l m) *
+      ∏ i, weylDim q qi k (Pi.single i 1) ^ l i = ∏ m, (q ^ rootsThrough k m) ^ l m := by
+    rw [← prod_mul_distrib]
+    refine prod_congr rfl fun m _ => ?_
+    rw [← mul_pow, mul_assoc, Ring.inverse_mul_cancel _ (hb m), mul_one]
+  rw [e1, e2]
   exact weylDim_le hqq hq hu l
+
+/-- The ratio of the bound state `m` lies in `[0, 1)`. -/
+theorem ratio_mem (hqq : q * qi = 1) (hq : 1 < q) {k : ℕ} (hu : IsUnit (weylNum q qi k 0))
+    (hb : ∀ i, IsUnit (weylDim q qi k (Pi.single i 1))) (m : Fin (k - 1)) :
+    0 ≤ q ^ rootsThrough k m * Ring.inverse (weylDim q qi k (Pi.single m 1)) ∧
+      q ^ rootsThrough k m * Ring.inverse (weylDim q qi k (Pi.single m 1)) < 1 := by
+  have hd := weylDim_pos hqq hq hu (Pi.single m 1)
+  have hi := inverse_pos hd (hb m)
+  refine ⟨mul_nonneg (pow_nonneg (by linarith) _) hi.le, ?_⟩
+  have h := mul_lt_mul_of_pos_right (lt_weylDim_single hqq hq hu m) hi
+  rwa [Ring.mul_inverse_cancel _ (hb m)] at h
 
 end QOU.MTower.StrandBindingCost

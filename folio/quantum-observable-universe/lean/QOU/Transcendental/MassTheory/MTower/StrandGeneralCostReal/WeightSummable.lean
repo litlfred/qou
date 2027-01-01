@@ -21,11 +21,12 @@ open Finset
 theorem strandWeight_summable {q : ℝ} (hq : 1 < q) (k : ℕ) : Summable (strandWeight q q⁻¹ k) := by
   have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ (by linarith)
   have hu : IsUnit (weylNum q q⁻¹ k 0) := (weylNum_pos hqq hq k 0).ne'.isUnit
-  have hd := fun m => weylDim_pos hqq hq hu (Pi.single m 1)
-  exact Summable.of_nonneg_of_le (fun l => (strandWeight_pos_field hq k l).le)
-    (strandWeight_le_field hq k)
-    ((summable_prod_geometric (k - 1) (fun m => q ^ rootsThrough k m / weylDim q q⁻¹ k (Pi.single m 1))
-      (fun m => (div_pos (pow_pos (by linarith) _) (hd m)).le)
-      (fun m => (div_lt_one (hd m)).2 (lt_weylDim_single hqq hq hu m))).mul_left _)
+  have hb := fun i => (weylDim_pos hqq hq hu (Pi.single i 1)).ne'.isUnit
+  have hm : 0 < (1 - q⁻¹ ^ 2) ^ #(rootIntervals k) :=
+    pow_pos (by nlinarith [qi_pos hqq hq, qi_lt_one hqq hq]) _
+  exact Summable.of_nonneg_of_le (fun l => (strandWeight_pos hqq hq hu hb l).le)
+    (fun l => (le_div_iff₀ hm).2 (strandWeight_le hqq hq hu hb l))
+    ((summable_prod_geometric (k - 1) _ (fun m => (ratio_mem hqq hq hu hb m).1)
+      (fun m => (ratio_mem hqq hq hu hb m).2)).div_const _)
 
 end QOU.MTower.StrandBindingCost

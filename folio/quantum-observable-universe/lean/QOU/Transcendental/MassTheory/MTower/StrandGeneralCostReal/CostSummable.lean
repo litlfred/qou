@@ -20,10 +20,14 @@ open Finset
 theorem strandCost_summable {q : ℝ} (hq : 1 < q) (k : ℕ) {f : ℝ → ℝ} {B : ℝ}
     (hf : ∀ y, 0 ≤ y → y ≤ 1 → 0 ≤ f y ∧ f y ≤ B) {x : StrandColour k → ℝ}
     (hx : ∀ l, 0 ≤ x l ∧ x l ≤ 1) :
-    Summable fun l => strandWeight q q⁻¹ k l * (f (x l) - f 1) :=
-  Summable.of_norm_bounded ((strandWeight_summable hq k).mul_right B) fun l => by
-    rw [Real.norm_eq_abs, abs_mul, abs_of_pos (strandWeight_pos_field hq k l)]
+    Summable fun l => strandWeight q q⁻¹ k l * (f (x l) - f 1) := by
+  have hqq : q * q⁻¹ = 1 := mul_inv_cancel₀ (by linarith)
+  have hu : IsUnit (weylNum q q⁻¹ k 0) := (weylNum_pos hqq hq k 0).ne'.isUnit
+  have hb := fun i => (weylDim_pos hqq hq hu (Pi.single i 1)).ne'.isUnit
+  have hw := strandWeight_pos hqq hq hu hb
+  exact Summable.of_norm_bounded ((strandWeight_summable hq k).mul_right B) fun l => by
+    rw [Real.norm_eq_abs, abs_mul, abs_of_pos (hw l)]
     exact mul_le_mul_of_nonneg_left (abs_slot_sub_le hf (hx l).1 (hx l).2)
-      (strandWeight_pos_field hq k l).le
+      (hw l).le
 
 end QOU.MTower.StrandBindingCost
