@@ -2,7 +2,7 @@
 
 The count is at most $(\lceil Z/2\rceil + 1)!$ over every commutative ring, and it equals $24$ for $Z = 5$ and $Z = 6$. Both are proved. Equality is computed for $Z \le 12$ and open beyond.
 
-If the statement holds, an even electron never adds a term, and the odd electron $Z$ multiplies the count by $(Z+3)/2$, which grows without bound. So the count pairs the electrons and does not see the difference between $s$ and $p$ sub-shells.
+If the statement holds, an even electron never adds a term, and the odd electron $Z$ multiplies the count by $(Z+3)/2$, which grows without bound. So the count pairs the electrons, by one formula for $s$ and $p$ sub-shells alike.
 
 **Setup**
 
