@@ -164,7 +164,7 @@ def PhiQ_euler_mpfr(v, n_max: int = 50):
 def _phi_safe_per_block(v, cap_frac: float = 199 / 200) -> float:
     """Phi_q(|v|) with soft cap to avoid saturation (inlined from retired per_block_phi_q.py)."""
     a = abs(v)
-    q0_f = float(Q0_MP)
+    q0_f = float(Q0_MP)  # float64-ok: intentionally audits production float64 Branch D Phi_q cap (zero-drift)
     if a >= q0_f * cap_frac:
         return _ME_Phi_q(q0_f * cap_frac)
     return _ME_Phi_q(a)
@@ -346,12 +346,12 @@ def _branch_d_per_block(particle: str) -> dict:
     p = particle_braids()[particle]
     blocks = mass_per_block(p["cross"], p["n_strands"])
     return {
-        "m_sym": float(blocks["sym"]["block_mass"]),
-        "m_std": float(blocks["std"]["block_mass"]),
-        "m_alt": float(blocks["alt"]["block_mass"]),
-        "m_Hecke_sum_blocks": float(blocks["sum_blocks"]),
+        "m_sym": float(blocks["sym"]["block_mass"]),  # float64-ok: frozen witness JSON float Branch D audit (zero-drift)
+        "m_std": float(blocks["std"]["block_mass"]),  # float64-ok: frozen witness JSON float Branch D audit (zero-drift)
+        "m_alt": float(blocks["alt"]["block_mass"]),  # float64-ok: frozen witness JSON float Branch D audit (zero-drift)
+        "m_Hecke_sum_blocks": float(blocks["sum_blocks"]),  # float64-ok: frozen witness JSON float Branch D audit (zero-drift)
         "per_block_V_per_gen": {
-            b: [float(v) for v in blocks[b]["V_per_gen"]]
+            b: [float(v) for v in blocks[b]["V_per_gen"]]  # float64-ok: frozen witness JSON float Branch D audit (zero-drift)
             for b in ("sym", "std", "alt")
         },
     }
@@ -367,12 +367,12 @@ def _trace_phi_q_legacy(z_val: float) -> dict:
     final running product, and whether convergence was reached vs hitting
     max_iter = 2000.
     """
-    if abs(z_val) >= float(Q0_MP):
+    if abs(z_val) >= float(Q0_MP):  # float64-ok: intentionally audits legacy float64 Phi_q product loop (zero-drift)
         return {
             "z": z_val, "diverged_at_radius": True,
-            "iters": 0, "last_term": None, "product": float("inf"),
+            "iters": 0, "last_term": None, "product": mp.inf,
         }
-    qi_val = float(Q0_INV_MP)
+    qi_val = float(Q0_INV_MP)  # float64-ok: intentionally audits legacy float64 Phi_q product loop (zero-drift)
     coef = qi_val
     prod = 1.0
     iters = 0
@@ -411,7 +411,7 @@ def _main() -> int:
     print("PROTON RESIDUAL ROOT-CAUSE DIAGNOSTIC (Phase 1, 1ppb plan)")
     print("=" * 100)
     print(f"  q_0 = {Q0_STR}")
-    print(f"  z   = {mp.nstr(float(Z_MARKOV), 11)}")
+    print(f"  z   = {mp.nstr(Z_MARKOV, 11)}")
     print(f"  CODATA m_p = {M_P_MEV} MeV, m_e = {M_E_MEV} MeV")
     print(f"  Target ppb error: 1 (current: 544,145)")
     print()
@@ -432,7 +432,7 @@ def _main() -> int:
     print()
 
     # Four branches for proton
-    z_real = float(Z_MARKOV)
+    z_real = float(Z_MARKOV)  # float64-ok: intentionally audits legacy float64 Branch A/B/C comparison (zero-drift)
     branch_a = _branch_a_legacy_f64(Vp0, Vp1, z_real)
     branch_b = _branch_b_legacy_mpfr(Vp0, Vp1, z_real)
     branch_c = _branch_c_euler_mpfr(Vp0, Vp1, z_real)

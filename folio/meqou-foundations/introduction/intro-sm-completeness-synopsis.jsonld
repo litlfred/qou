@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/thm-generic-qou-completeness",
     "papers/meqou-foundations/blocks/rem-generic-qou-completeness-reader-guide",
-    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful",
     "papers/meqou-foundations/blocks/tbl-intro-sm-26-parameters",
     "papers/meqou-annexes/blocks/app-standard-model",
     "papers/meqou-annexes/blocks/prop-qou-flat-d4-operator-exhaustion",
@@ -28,7 +28,7 @@
     "papers/meqou-annexes/blocks/conj-physics-sm-completeness-against-qou",
     "papers/meqou-annexes/blocks/conj-physics-sm-infrared-completeness-branch",
     "papers/meqou-annexes/blocks/conj-physics-sm-infrared-incompleteness-branch",
-    "papers/meqou-annexes/blocks/conj-gauge-hecke-realization",
+    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization",
     "papers/meqou-annexes/blocks/conj-sm-gauge-truncation",
     "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant",
     "papers/meqou-annexes/blocks/conj-sm-colour-stabilizer-action",

@@ -1,5 +1,7 @@
 # The eta correction does not close the muon gap
 
+**Update, 1 January 2027, 20:09Z.** The factor is [not a separate choice](2027-01-01-muon-eta-factor-is-not-a-choice.md), and the owner took its row off the scorecard.
+
 1 January 2027. Scope: whether the correction that made the scorecard show the muon gap as closed is derived. It covers PR 21759, PR 21768 and the audit of 2026-12-31. Nothing here changes the Lean or q₀.
 
 ## The test, written before it was run

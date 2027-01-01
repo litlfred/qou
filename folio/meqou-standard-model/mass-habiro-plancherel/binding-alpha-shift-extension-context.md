@@ -41,7 +41,7 @@ Hecke-Wedderburn block structure on $H_{3A}(q)$ is open.
 With the deuteron calibration $\rho_0 \approx 1.451$ below, the ${}^4$He
 assignment gives $B = m_e \cdot 1.451 \cdot 8 \approx 5.93$ MeV against the
 measured $28.30$ MeV, a miss of $-79\%$
-([doubly-magic binding formula](#conj:magic-A-binding-formula)).
+([doubly-magic binding formula](#rem:magic-A-binding-formula)).
 
 The deuteron candidate $T(2, 3)$ is motivated by the following rationale:
 
