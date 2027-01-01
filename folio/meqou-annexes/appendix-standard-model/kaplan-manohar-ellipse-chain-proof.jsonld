@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-kaplan-manohar-ellipse-chain",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:kaplan-manohar-ellipse-chain",
+  "kind": "proof",
+  "title": "Polynomial expansion and ordered-ring inequalities",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-kaplan-manohar-ellipse-chain"
+  ],
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.kaplan_manohar_ellipse_statement",
+  "leanVerified": true,
+  "text": "kaplan-manohar-ellipse-chain-proof.md",
+  "provenance": "authored"
+}

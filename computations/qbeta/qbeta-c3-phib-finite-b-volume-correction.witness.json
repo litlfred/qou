@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-19T13:09:33.495784+00:00",
-  "commitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "computedAt": "2027-01-01T13:50:29.291270+00:00",
+  "commitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "assertions": [
     {
       "name": "twopib2_equals_i_t",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "qbeta-c3-phib-finite-b-volume-correction",
   "scriptFile": "qbeta_c3_phib_finite_b_volume_correction_probe.py",
-  "scriptHash": "f7dd51ed34ef",
-  "scriptCommitSha": "5bdd8f4ffd18732c5087f22265e1a1f4738cf8d2",
+  "scriptHash": "49d182568c9f",
+  "scriptCommitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,15 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -87,5 +87,11 @@
       "derived": "2pib2=i*t exact; Im V_b ~ t*kappa1 ~ 0.058 = right scale for S (no fit)",
       "open": "exact S sign-flip = bar-odd Q(sqrt-3) channel + kappa1(u) at meridian u=2 log q0; the state-integral saddle u(q0) is the wall"
     }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "Evaluates finite-b state-integral volume correction at both proton and muon q_0 anchors.",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
   }
 }

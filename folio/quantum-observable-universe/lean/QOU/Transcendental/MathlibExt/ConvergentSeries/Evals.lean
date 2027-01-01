@@ -1,19 +1,9 @@
-import QOU.Transcendental.MathlibExt.ConvergentSeries.Conv
+import MathlibContrib.Analysis.ConvergentSeries.Evals
 
 /-!
-# Values of power series, with a bound for the sum of the absolute values
+# `QOU.Transcendental.MathlibExt.ConvergentSeries.Evals` (import shim)
 
-Archimedean step: none.
+This module moved to `MathlibContrib.Analysis.ConvergentSeries.Evals` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.ConvergentSeries.Evals` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace ConvergentSeries
-
-open PowerSeries
-
-/-- The power series `p` converges absolutely for `|κ| ≤ ρ`, with `∑ |pₙ| ρⁿ ≤ M`, and its value at `κ` is `v`. -/
-def Evals (ρ : ℝ) (κ : ℂ) (p : ℂ⟦X⟧) (M : ℝ) (v : ℂ) : Prop :=
-  (∃ S ≤ M, HasSum (fun n => ‖coeff n p‖ * ρ ^ n) S) ∧ HasSum (fun n => coeff n p * κ ^ n) v
-
-end ConvergentSeries

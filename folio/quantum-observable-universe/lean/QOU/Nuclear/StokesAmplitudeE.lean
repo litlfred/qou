@@ -202,59 +202,6 @@ class GlobalBirkhoffSuppliesAmplitude {R : Type*} [CommRing R] [LinearOrder R]
       self-adjoint branching Schur complement, `A3OffBlockDerivation.magnitudeFactor_le_one`). -/
   gives_lift : evenFaceCorrectionR A (crossTermR B (Csa + E) D) = κ ∧ 1 < κ
 
-section FieldForm
-
-/-! Field forms of Parts 2–3, corollaries of the ring forms through `crossTerm_eq_R` and
-`evenFaceCorrection_eq_R`. -/
-
-variable {R : Type*} [Field R]
-
-/-- **A single-slope module's local Stokes data cannot produce the A=3 lift (sorry-free).**
-    Composing Part 1 with `A3AntiSelfAdjointLift.amplitude_nonzero` (a genuine lift forces
-    `E ≠ 0`): if the local-Stokes amplitude is drawn from a zero-dimensional isoformal
-    moduli (`d = 0`, pure isoclinic), it equals `0`, so the even-face correction stays at
-    the self-adjoint value `≤ 1` — **no lift**.
-
-    **Scope-(b) structural exclusion**, cited invariant = the emptiness of the RSZ
-    slope-pairing index set at `k = 1` (`rszIsoformalDim_one`, a proved dimension bound).
-    What is excluded is *the local Stokes datum of a single-slope carrier as a source of the
-    lift* — not resurgence's role in the magnitude generally, and not the ±i discontinuity's
-    existence (proved elsewhere). -/
-theorem pureIsoclinic_local_stokes_cannot_lift [LinearOrder R] [IsStrictOrderedRing R]
-    {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R) (hd : d = 0)
-    (hsa : evenFaceCorrection A (crossTerm B Csa D) ≤ 1) :
-    ¬ (1 < evenFaceCorrection A (crossTerm B (Csa + stokesAmplitude d coeff v) D)) := by
-  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa ⊢
-  exact pureIsoclinic_local_stokes_cannot_liftR A B D Csa coeff v hd hsa
-
-/-! ### Part 3 — the dichotomy: a local-Stokes lift FORCES ≥ 2 distinct slopes. -/
-
-/-- **A local-Stokes lift forces positive isoformal dimension (sorry-free).**  Contrapositive
-    of Part 2: if the local-Stokes amplitude produces a genuine lift `> 1`, the moduli
-    dimension is `≥ 1`, i.e. the carrier module has ≥ 2 distinct Newton slopes.  A pure
-    isoclinic carrier (like C1's `∞`) is thereby excluded as the source of the lift. -/
-theorem local_stokes_lift_forces_positive_dim [LinearOrder R] [IsStrictOrderedRing R]
-    {d : ℕ} (A B D Csa : R) (coeff v : Fin d → R)
-    (hsa : evenFaceCorrection A (crossTerm B Csa D) ≤ 1)
-    (hlift : 1 < evenFaceCorrection A (crossTerm B (Csa + stokesAmplitude d coeff v) D)) :
-    1 ≤ d := by
-  rw [crossTerm_eq_R, evenFaceCorrection_eq_R] at hsa hlift
-  exact local_stokes_lift_forces_positive_dimR A B D Csa coeff v hsa hlift
-
-
-/-- **Field form of `GlobalBirkhoffSuppliesAmplitude`**: over an ordered field the ring-form
-    conjecture is exactly the original field statement. -/
-theorem globalBirkhoffSuppliesAmplitude_iff_fieldForm [LinearOrder R] [IsStrictOrderedRing R]
-    (A B D Csa E κ : R) :
-    GlobalBirkhoffSuppliesAmplitude A B D Csa E κ ↔
-      ((∃ (k : ℕ) (r μ : Fin k → ℤ), 1 ≤ (rszIsoformalDim k r μ).toNat) ∧ E ≠ 0 ∧
-        (evenFaceCorrection A (crossTerm B (Csa + E) D) = κ ∧ 1 < κ)) := by
-  rw [crossTerm_eq_R, evenFaceCorrection_eq_R]
-  exact ⟨fun h => ⟨h.multislope, h.birkhoff_pins, h.gives_lift⟩,
-    fun h => ⟨h.1, h.2.1, h.2.2⟩⟩
-
-end FieldForm
-
 /-! ### Part 4 — even in the multi-slope branch, local data does NOT pin `E`. -/
 
 /-- **Positive isoformal dimension ⇒ the local amplitude is SURJECTIVE onto `R` (sorry-free).**

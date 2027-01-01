@@ -300,7 +300,7 @@ def main() -> int:
         (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab - h_hab * (mp.zeta(3) - mp.polylog(3, (1 - hbar_q0) ** 2)) / (8 * mp.pi), -h_hab, -t_em, one, two / t_em
     )
 
-    # Weak gauge coupling alpha_W(q_0) and M_W(q_0) (sin^2 theta_W = 3/13 tree / 0.23122 running; check both!)
+    # Weak gauge coupling alpha_W(q_0) and M_W(q_0) (sin^2 theta_W = 3/13 tree / 0.23129 running; check both!)
     sin2_tw_tree = three / mp.mpf(13)
     alpha_w_q0 = alpha_em / sin2_tw_tree
     mw_q0_gev = (mp.sqrt(four * pi * alpha_w_q0) * v_weak_gev) / two

@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "conj:q-birch-swinnerton-dyer",
     "rem:bsd-surreal-bound",
-    "quantum-observable-universe:rem:adelic-tate-squeeze",
+    "meqou-foundations:rem:adelic-tate-squeeze",
   ],
   cites: ["tate1967", "tate1974"],
   tags: ["birch-swinnerton-dyer", "adelic", "tate-thesis", "heuristic"],

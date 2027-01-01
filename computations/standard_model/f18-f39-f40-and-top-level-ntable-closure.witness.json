@@ -1,0 +1,268 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-30T22:51:19.079901+00:00",
+  "commitSha": "7a5108927cff7b8d49402cb03f7ce414f16b0b9d",
+  "assertions": [
+    {
+      "name": "sympy_all_12_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "defects",
+      "source": "SymPy exact Z/Q verification of 12 F18/F39/F40/N-table identities"
+    },
+    {
+      "name": "dual_engine_128_120_dps_agreement",
+      "computed": "6.66960265593e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "unit": "rel_err",
+      "source": "FLINT 128-dps arb vs mpmath 120-dps cross-engine agreement across all quantities"
+    },
+    {
+      "name": "cleared_identity_internal_residuals",
+      "computed": "7.7451838297e-121",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "unit": "abs_res",
+      "source": "Exact cleared identities [2]_q^2 - 2[2]_q = [2]_q |Q|, [2]_q^2 = 4 + h^2, and 1320 step"
+    },
+    {
+      "name": "f18_sm_bunif_exact_115_over_218",
+      "computed": "115.0000000000000000000000",
+      "expected": "115",
+      "passed": true,
+      "tolerance": "1e-20",
+      "unit": "cleared_num",
+      "source": "Exact F18/#22014 SM one-loop unification slope 218 * B_unif(N_H=1) = 115"
+    },
+    {
+      "name": "f39_abelian_deficit_equals_d2_Q_abs",
+      "computed": "1.000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-20",
+      "unit": "ratio",
+      "source": "Exact F39 custodial vs bare abelian S1 bidoublet deficit ratio ([2]_q^2 - 2[2]_q)/([2]_q |Q|) = 1"
+    },
+    {
+      "name": "ntable_top_level_partition_exact_12",
+      "computed": "12",
+      "expected": "12",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "rows",
+      "source": "Exact intro-named-choices.md active counted N-table partition 12 = 3 roots + 4 dependents + 5 reopened"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 81,
+  "computation": "f18-f39-f40-and-top-level-ntable-closure",
+  "scriptFile": "f18_f39_f40_and_top_level_ntable_closure_probe.py",
+  "scriptHash": "934a50a69338",
+  "scriptCommitSha": "7a5108927cff7b8d49402cb03f7ce414f16b0b9d",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/f18_f39_f40_and_top_level_ntable_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/f18_f39_f40_and_top_level_ntable_closure_probe.py"
+  },
+  "description": "Zero-fit 128/120/85-dps dual-engine (FLINT arb + mpmath + SymPy) closure and honesty boundary audit of F18 (N_H = 1 from one-loop unification B_unif = 115/218, custodial rho_0 = 1 Diophantine uniqueness, and Glashow-Weinberg NFC), F39 (Y = ±1/2 anomaly/charge quantization lock and exact custodial q_R = q vs abelian S1 quantum-pressure defect [2]_q |Q| at q_0), F40 (Bring-Weyl S_5 = W(A_4) std_4 uniqueness), and the 12 = 3 + 4 + 5 top-level N-table dependency hierarchy (fake_retirements = 0; F26, F39, F40 honestly OPEN).",
+  "auditOnly": "docs/audits/2026-12-30-f18-f39-f40-and-top-level-ntable-closure.md",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "flint_dps": 128,
+    "mpmath_dps": 120,
+    "output_dps": 85,
+    "numerical_quadrature_calls": 0,
+    "lean_module": "QOU.StandardModel.F18F39F40AndTopLevelNTableClosureBridge",
+    "lean_path": "folio/quantum-observable-universe/lean/QOU/StandardModel/F18F39F40AndTopLevelNTableClosureBridge.lean",
+    "dual_engine_quantity_count": 32,
+    "max_cross_engine_rel_err": "6.66960265593e-119",
+    "max_internal_residual": "7.7451838297e-121",
+    "sympy_stage_t2_polynomial_defects": {
+      "f18_bunif_ng_cancellation": 0,
+      "f18_bunif_1320_monotonicity": 0,
+      "f18_custodial_rho_diophantine_only_doublet": 0,
+      "f18_glashow_weinberg_nfc_vs_fcnc": 0,
+      "f39_sm_all_four_gauge_grav_anomalies": 0,
+      "f39_custodial_qR_factorization": 0,
+      "f39_abelian_S1_deficit_identity": 0,
+      "f40_a4_cartan_det_five": 0,
+      "f40_s5_burnside_and_4d_schur_orthogonality": 0,
+      "f40_bring_newton_e2_e3_identities": 0,
+      "f40_bring_cubic_selects_std4_over_sgn": 0,
+      "ntable_top_level_12_eq_3_plus_4_plus_5": 0
+    },
+    "top_level_ntable_inventory": {
+      "active_counted_total": 12,
+      "historical_roots": [
+        "N28",
+        "N47",
+        "N18"
+      ],
+      "placed_dependents": [
+        "N71",
+        "N5",
+        "N64",
+        "N73"
+      ],
+      "reopened_unplaced": [
+        "N20",
+        "N43",
+        "N44",
+        "N48",
+        "N69"
+      ],
+      "uncounted_identifications": [
+        "N26",
+        "N12",
+        "N72",
+        "N74"
+      ],
+      "uncounted_conventions": [
+        "N32",
+        "N37",
+        "N45"
+      ],
+      "f18_status": "Retired (derived from N12 on flat d<=4; independently locked by unification + rho_0=1 + Glashow-Weinberg NFC; UV H_2 rung k_H OPEN)",
+      "f39_status": "OPEN (Y = ±1/2 uniquely proved; irreducible open datum isolated as custodial q_R = q lifting bare abelian S1 q_R = 1)",
+      "f40_status": "OPEN (S_5 = W(A_4) and unique 4D irrep std_4 proved; irreducible open datum isolated as external identification of 5 Bring coordinates with W + V)",
+      "f26_status": "OPEN (Fefferman null-fibre obstruction & 26-decade polynomial hierarchy no-go)",
+      "fake_retirements": 0
+    },
+    "readable_summary": {
+      "F18_B_unif_ladder": "N_H=0: 0.500000, N_H=1: 0.5275229358 (115/218), N_H=2: 0.5555555556 (5/9), N_H=3: 0.5841121495 (125/214)",
+      "F18_custodial_rho0": "Doublet (I=1/2, Y=±1/2) unique for 1<=2I<=5; PDG 2024 rho_0=1.00031±0.00019 (+1.63s vs 1, +2633s vs triplet 1/2)",
+      "F39_q0_bidoublet_vs_abelian_S1": "[2]_q0^2 = 4.04370620853 vs 2[2]_q0 = 4.02179373341, exact deficit [2]_q0 |Q| = 0.0219124751183 (0.541891%)",
+      "F40_Bring_Weyl_S5_A4": "S_5 = W(A_4) (|S_5|=120, det A_4=5), std_4 uniquely selected over std_4*sgn by reflection trace +2 and Bring cubic p_3",
+      "N_table_top_level": "12 active counted = 3 historical roots (N28, N47, N18) + 4 dependents (N71, N5, N64, N73) + 5 reopened (N20, N43, N44, N48, N69); 0 fake retirements"
+    },
+    "internal_mathematical_residuals": {
+      "flint_f39_deficit_eq_d2_Q_abs": "0e-127",
+      "mpmath_f39_deficit_eq_d2_Q_abs": "3.87259191485e-121",
+      "flint_f39_tF_eq_4_plus_h2": "0e-127",
+      "mpmath_f39_tF_eq_4_plus_h2": "7.7451838297e-121",
+      "flint_f18_cross_1320": "0",
+      "mpmath_f18_cross_1320": "0.0"
+    },
+    "certified_values_85dps": {
+      "f18_B_unif_NH_0": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f18_B_unif_NH_1": "0.5275229357798165137614678899082568807339449541284403669724770642201834862385321100917",
+      "f18_B_unif_NH_2": "0.5555555555555555555555555555555555555555555555555555555555555555555555555555555555556",
+      "f18_B_unif_NH_3": "0.5841121495327102803738317757009345794392523364485981308411214953271028037383177570093",
+      "f18_B_unif_NH_4": "0.6132075471698113207547169811320754716981132075471698113207547169811320754716981132075",
+      "f18_b3_SM": "7.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f18_b2_SM": "3.166666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "f18_b1_SM": "-4.100000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f18_B_unif_step_NH1_to_NH2": "0.02803261977573904179408766564729867482161060142711518858307849133537206931702344546381",
+      "f18_B_unif_step_NH0_to_NH1": "0.02752293577981651376146788990825688073394495412844036697247706422018348623853211009174",
+      "f18_B_unif_MSSM_5_over_7": "0.7142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+      "f18_rho0_doublet_tree": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f18_rho0_complex_triplet_Y1": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "q0_proton_anchor": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "f39_qdim_2_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "f39_Q_abs_bulk_gap_q0": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+      "f39_h_q0": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "f39_F5_custodial_bidoublet_dim_q0": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "f39_bare_abelian_S1_bidoublet_dim_q0": "4.021793733414244599504983956183725631778481496968265833527864851809244056461432279815",
+      "f39_custodial_minus_abelian_deficit_q0": "0.02191247511827738989703537949366267798973246374524027550808594504604622390750562254884",
+      "f39_custodial_minus_abelian_rel_deficit_q0": "0.005418908790168888008321536670260736303618539342972047302944889844784369420609133422027",
+      "f39_Y_H_magnitude": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f39_Y_QL": "0.1666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "f39_Y_uR": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "f39_Y_dR": "-0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "f40_S5_order": "120.0000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f40_A4_cartan_det": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f40_bring_genus": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f40_bring_euler_neg": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "f40_schur_handle_ratio": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "emp_pdg2024_rho0_sigma_vs_doublet_1": "1.631578947368421052631578947368421052631578947368421052631578947368421052631578947368",
+      "emp_pdg2024_rho0_sigma_vs_triplet_half": "2633.210526315789473684210526315789473684210526315789473684210526315789473684210526316"
+    },
+    "cross_engine_rel_errors": {
+      "f18_B_unif_NH_0": "0.0",
+      "f18_B_unif_NH_1": "0.0",
+      "f18_B_unif_NH_2": "0.0",
+      "f18_B_unif_NH_3": "0.0",
+      "f18_B_unif_NH_4": "0.0",
+      "f18_b3_SM": "0.0",
+      "f18_b2_SM": "0.0",
+      "f18_b1_SM": "0.0",
+      "f18_B_unif_step_NH1_to_NH2": "2.11782370343e-122",
+      "f18_B_unif_step_NH0_to_NH1": "2.42036994678e-122",
+      "f18_B_unif_MSSM_5_over_7": "0.0",
+      "f18_rho0_doublet_tree": "0.0",
+      "f18_rho0_complex_triplet_Y1": "0.0",
+      "q0_proton_anchor": "0.0",
+      "f39_qdim_2_q0": "1.92580334624e-121",
+      "f39_Q_abs_bulk_gap_q0": "4.53819365021e-123",
+      "f39_h_q0": "9.68147978712e-122",
+      "f39_F5_custodial_bidoublet_dim_q0": "1.91536759356e-121",
+      "f39_bare_abelian_S1_bidoublet_dim_q0": "1.92580334624e-121",
+      "f39_custodial_minus_abelian_deficit_q0": "3.81208266618e-121",
+      "f39_custodial_minus_abelian_rel_deficit_q0": "9.30329698294e-122",
+      "f39_Y_H_magnitude": "0.0",
+      "f39_Y_QL": "0.0",
+      "f39_Y_uR": "0.0",
+      "f39_Y_dR": "0.0",
+      "f40_S5_order": "0.0",
+      "f40_A4_cartan_det": "0.0",
+      "f40_bring_genus": "0.0",
+      "f40_bring_euler_neg": "0.0",
+      "f40_schur_handle_ratio": "0.0",
+      "emp_pdg2024_rho0_sigma_vs_doublet_1": "6.66960265593e-119",
+      "emp_pdg2024_rho0_sigma_vs_triplet_half": "0.0"
+    },
+    "comparison_boundary_experimental": {
+      "pdg2024_electroweak_custodial": {
+        "citation": "PDG 2024 (S. Navas et al., Phys. Rev. D 110, 030001, 2024)",
+        "rho_0_obs": "1.00031",
+        "rho_0_unc": "0.00019",
+        "rho_0_tree_doublet": "1",
+        "m_H_GeV": "125.20",
+        "m_H_unc_GeV": "0.11"
+      },
+      "pdg2024_gauge_couplings_MZ": {
+        "alpha_em_inv_MZ": "127.951",
+        "alpha_em_inv_MZ_unc": "0.009",
+        "sin2_theta_W_MSbar_MZ": "0.23129",
+        "sin2_theta_W_MSbar_MZ_unc": "0.00004",
+        "alpha_s_MZ": "0.1180",
+        "alpha_s_MZ_unc": "0.0009"
+      },
+      "glashow_weinberg_1977_fcnc_context": {
+        "citation": "S. L. Glashow & S. Weinberg, Phys. Rev. D 15, 1958 (1977)",
+        "single_doublet_tree_FCNC": "0"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates F39 custodial bidoublet [2]_q^2 vs bare abelian S1 2[2]_q quantum-pressure defect [2]_q |Q| at the QOU proton-anchored q_0.",
+  "fitted_parameters": 0,
+  "selected": "none",
+  "fake_retirements": 0,
+  "leanModule": "QOU.StandardModel.F18F39F40AndTopLevelNTableClosureBridge",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

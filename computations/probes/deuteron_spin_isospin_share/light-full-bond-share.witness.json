@@ -1,5 +1,4 @@
 {
- "scriptFile": "probe.py",
  "description": "Conditional comparison column: production binding with bond share 1 on every A<=4 edge (cap3Strand occupancy at degree <= 3, unpolarised pair weight); scored rows and the bulk 1/2 unchanged",
  "row_id": "binding_light_full_bond_share",
  "prereg": "PREREGISTRATION.md",
@@ -51,5 +50,12 @@
  "mean_abs_pct": "6.17932262587868890701263531657925241535170803023804582298988",
  "mean_abs_pct_production": "35.0225418243402894181888709073497698557401762155743982084634",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-29T08:51:39.802254+00:00",
+ "scriptFile": "probe.py",
+ "scriptHash": "9a4a228cb941",
+ "commitSha": "9ec1a888f8a02458e91ecd8d23c518e7111674eb",
+ "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+ "durationMs": 0
 }

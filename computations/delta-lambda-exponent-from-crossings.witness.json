@@ -1,8 +1,8 @@
 {
   "engine": "python+combinatorial",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-22T21:11:36.719385+00:00",
-  "commitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T13:13:08.399626+00:00",
+  "commitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "assertions": [
     {
       "name": "closed_forms_sigma_inv_avg_exact",
@@ -27,26 +27,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 228,
+  "durationMs": 197,
   "computation": "delta-lambda-exponent-from-crossings",
   "scriptFile": "delta_lambda_exponent_from_crossings.py",
-  "scriptHash": "bc845ccab268",
-  "scriptCommitSha": "cfffcbe4b3d573de948a31289a9ae90d6d69536e",
+  "scriptHash": "4dda6853b4b5",
+  "scriptCommitSha": "d483b5509b5714d7a063155796ff153a12d6fbdf",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -177,5 +178,7 @@
       "per_nucleon_9": "intra-𝓑₃ count from Borromean/Bring, not derived"
     },
     "discipline": "closed-form combinatorial; derive-or-refute; slope DERIVED; offset+Z-coeff open; NOT wired"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

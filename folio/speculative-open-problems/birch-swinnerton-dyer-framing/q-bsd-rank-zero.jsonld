@@ -15,8 +15,8 @@
   "title": "Why categorical rank $r_q = 0$ comes from observability rather than arithmetic on $E(\\mathbb{Q})$",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
-    "papers/quantum-observable-universe/blocks/def-categorical-mordell-weil",
-    "papers/quantum-observable-universe/blocks/prop-color-elliptic"
+    "papers/meqou-annexes/blocks/def-categorical-mordell-weil",
+    "papers/meqou-geometry-and-mass/blocks/prop-color-elliptic"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-birch-swinnerton-dyer",
   "tags": [

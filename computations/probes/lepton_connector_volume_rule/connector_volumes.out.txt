@@ -1,0 +1,10 @@
+  warnings.warn('Plink failed to import tkinter, GUI will not be available')
+v3 = 1.0149416064
+g=1 trace=1 monodromy=None Vol_T=0 id=[] Vol_M=0 M_id=[] ratio=None
+g=2 trace=3 monodromy=RL Vol_T=2.0298832128 id=[m004(0,0), 4_1(0,0)] Vol_M=4.0597664256 M_id=[m203(0,0)(0,0), 6^2_2(0,0)(0,0)] ratio=2.0000000000
+g=3 trace=5 monodromy=RRRL Vol_T=2.9891202829 id=[m023(0,0)] Vol_M=5.97824056586 M_id=[v2731(0,0)(0,0), 9^2_51(0,0)(0,0)] ratio=2.0000000000
+g=4 trace=7 monodromy=RRRRRL Vol_T=3.2969024143 id=[s000(0,0)] Vol_M=6.59380482865 M_id=[t09018(0,0)(0,0), L11n136(0,0)(0,0)] ratio=2.0000000000
+g=5 trace=9 monodromy=RRRRRRRL Vol_T=3.43454088590 id=[t00000(0,0)] Vol_M=6.86908177181 M_id=[o9_24511(0,0)(0,0), L13n2661(0,0)(0,0)] ratio=2.00000000000
+g=6 trace=11 monodromy=RRRRRRRRRL Vol_T=3.5075035595 id=[o10_000000(0,0)] Vol_M=7.0150071190 M_id=[o10_062044(0,0)(0,0)] ratio=2.0000000000
+g=7 trace=13 monodromy=RRRRRRRRRRRL Vol_T=3.55064458472 id=[] Vol_M=7.1012891694 M_id=[] ratio=2.0000000000
+g=8 trace=15 monodromy=RRRRRRRRRRRRRL Vol_T=3.5781947802 id=[] Vol_M=7.1563895605 M_id=[] ratio=2.0000000000

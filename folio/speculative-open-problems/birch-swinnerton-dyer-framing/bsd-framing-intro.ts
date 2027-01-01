@@ -5,10 +5,10 @@ export default introduction({
   uses: [
     "conj:adelic-critical-line-persistence",
     "rem:rh-cech-patching",
-    "quantum-observable-universe:def:categorical-mordell-weil",
-    "quantum-observable-universe:prop:bring-frobenius-traces",
-    "quantum-observable-universe:prop:descartes-elliptic-curve",
+    "meqou-annexes:def:categorical-mordell-weil",
+    "meqou-foundations:prop:bring-frobenius-traces",
+    "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
   ],
-  cites: ["tate1974", "leitner2026"],
+  cites: ["tate1974", "leitner2026", "ulmer2002", "ulmer2011"],
   tags: ["birch-swinnerton-dyer", "elliptic-curve", "brings-surface", "rung-2b"],
 });

@@ -8,12 +8,12 @@ repo_root = _REPO
 lean_root = os.path.join(repo_root, 'folio/quantum-observable-universe/lean')
 
 # 1. Move borromean-quark.lean
-src_bq = os.path.join(repo_root, 'folio/quantum-observable-universe/observations/borromean-quark.lean')
+src_bq = os.path.join(repo_root, 'folio/meqou-empirics/observations/borromean-quark.lean')
 dst_bq = os.path.join(lean_root, 'QOU/Archimedean/BorromeanQuark.lean')
 shutil.copyfile(src_bq, dst_bq)
 
 # 2. Move and patch q-integer-mass-formula.lean
-src_q = os.path.join(repo_root, 'folio/quantum-observable-universe/mass-archimedean-realisation/q-integer-mass-formula.lean')
+src_q = os.path.join(repo_root, 'folio/meqou-standard-model/mass-archimedean-realisation/q-integer-mass-formula.lean')
 dst_q = os.path.join(lean_root, 'QOU/Interactions/QIntegerMassFormula.lean')
 
 with open(src_q, 'r') as f:

@@ -39,7 +39,7 @@ The family `H` is a hypothesis of the theorem. `RowIdempotents.exists` supplies 
 the place of the skein `H_n`. The skein itself is such a category (`OS.Ribbon`), and the theorem for it
 is `morton_powerSum_skein` in `OS.MortonPowerSums`.
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators, Theorem 3.9
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators, Theorem 3.9
 -/
 
 namespace QOU.OrientedSkein.Morton

@@ -1,23 +1,9 @@
-import Mathlib.Analysis.Complex.IntegerCompl
-
-set_option autoImplicit false
+import MathlibContrib.Analysis.Complex.IntegerComplementIm
 
 /-!
-# A non-real complex number is not an integer: the algebraic part
+# `QOU.Core.IntegerComplementIm` (import shim)
 
-**Moved out of `QOU.Transcendental.MassTheory.BernoulliInvExpSeries`** (per-theorem strangler,
-issue #11909); name, namespace and statement unchanged. Membership in `ℂ \ ℤ` of a number with
-nonzero imaginary part uses no analysis: an integer has zero imaginary part.
+This module moved to `MathlibContrib.Analysis.Complex.IntegerComplementIm` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.IntegerComplementIm` lines keep working.
 -/
-
-namespace QOU.Archimedean
-namespace BernoulliInvExpSeries
-
-open Complex
-
-theorem mem_integerComplement_of_im (z : ℂ) (h : z.im ≠ 0) : z ∈ integerComplement := by
-  rintro ⟨n, hn⟩
-  apply h; rw [← hn]; simp
-
-end BernoulliInvExpSeries
-end QOU.Archimedean

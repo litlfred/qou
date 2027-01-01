@@ -154,7 +154,7 @@ def main() -> int:
         expected=1.0, tolerance=0.0,
         source="Q_A(silver)=0 ∧ Δ(net)(silver)≠0 (genuine pole); "
                "u_silver>u_substrate (subdominant char root 3.12 vs 117.4)")
-    print(f"\n  witness: {w.save()}")
+    print(f"\n  witness: {w.save({'q0Anchor': 'proton', 'q0AnchorReason': 'compares silver pole u(1+sqrt(2)) against u_substrate = u(Q_MP) at canonical proton pin q_parameter.Q_MP'})}")
     return 0
 
 

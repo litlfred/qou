@@ -1,0 +1,64 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/piece-a-specht-character-trace",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/piece-a-specht-character-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f4a9721288ee",
+          "ts": "44fc89e89866",
+          "lean": "f4a23af6d2d8",
+          "lean_statement": "5ab2eada8577"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:17.740Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "trace_centralC2_specht_module proves part 1 (Tr(C2|S^mu) = contentSqSum(mu) * dim S^mu, any char-0 field). Part 2 (regular representation) is only trace_centralC2_regular_rep, which assumes the class SnIsotypicSpechtSplit encoding the Wedderburn split with C2 acting by contentSqSum on each block, i.e. the claim's core is a hypothesis."
+      },
+      {
+        "field_hash": {
+          "md": "f4a9721288ee",
+          "ts": "675fb965d6ae",
+          "lean": "d543dcfbd0fe",
+          "lean_statement": "783e0a3dbcb7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:31:02.723Z",
+        "reviewed_sha": "16f2c7352ed864978d30fc89df4095232bdc6497",
+        "evidence": "Read statement against centralC2_trace_specht_and_regular: C_2 central, trace on S^mu = dim * sum of squared contents, trace on the regular representation = sum over partitions of (sum of squared contents) * dim^2. Lean over any field of characteristic 0, the text over C. The narrative proof uses the same route (content eigenvalues on the seminormal basis, then the Wedderburn split). Reviewed by the agent that assembled the Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "f4a9721288ee",
+          "ts": "886e53a82821",
+          "lean": "4fa5cd61aa48",
+          "lean_statement": "010cf3081aaf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-batch4-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of lem:piece-a-specht-character-trace (.md, -proof.md, and BraidKnotOctonion/PieceASpechtCharacter.lean): QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular bundles all 3 claims over [Field k] [CharZero k] — centrality of C_2 = sum_{i < j} (i j) in k[S_n], Specht trace Tr(C_2|_{S^mu}) = contentSqSum(mu) * finrank(S^mu), and regular representation trace Tr(C_2) = sum_{mu |- n} contentSqSum(mu) * finrank(S^mu)^2."
+      }
+    ]
+  }
+}

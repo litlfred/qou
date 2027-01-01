@@ -13,11 +13,11 @@ Let $G$ be the classical group of $G_q$. As $q \to 1$ in the $\mathbb{G}_m$-fami
      \xrightarrow{ \sim }
      \mathrm{IndCoh}_{\mathrm{Nilp}}(\mathrm{LocSys}_{\check{G}}(X)),
    $$
-   the equivalence of the geometric Langlands theorem \cite{gaitsgory-raskin2024-glc1}. For local systems instead of $\mathcal{D}$-modules, a $q$-version of the spectral side is known: it is glued from the representations of the quantum group of $\check{G}$ along $X$ \cite{benzvi-nadler2016-betti}. A functor to it has been constructed \cite{bogdanova2026-quantum-betti}, and it is expected to be an equivalence.
+   the equivalence of the geometric Langlands theorem (proved in the series beginning with \cite{gaitsgory-raskin2024-glc1}). For local systems instead of $\mathcal{D}$-modules, a $q$-version of the spectral side is known: it is glued from the representations of the quantum group of $\check{G}$ along $X$ \cite{benzvi-nadler2016-betti}. A functor to it has been constructed \cite{bogdanova2026-quantum-betti}, and it is expected to be an equivalence.
 
 The degeneration has three parts:
 
-1. **Differential limit**: $d_q \to d$ and $d_q^2 \to 0$ ([non-vanishing of $d_q^2$](#quantum-observable-universe:prop:categorical-dq-squared)), so [quantum flat](#quantum-observable-universe:def:quantum-flatness) connections become flat connections.
+1. **Differential limit**: $d_q \to d$ and $d_q^2 \to 0$ ([non-vanishing of $d_q^2$](#meqou-foundations:prop:categorical-dq-squared)), so [quantum flat](#meqou-foundations:def:quantum-flatness) connections become flat connections.
 2. **Hecke limit**: the relation $(T-q)(T+q^{-1}) = 0$ becomes $(T-1)(T+1) = 0$, the relation of the symmetric group.
 3. **Dual group limit**: $\check{G}_q \to \check{G}$ as the deformation vanishes.
 

@@ -18,5 +18,14 @@
     }
   ],
   "genre": "Dissertation",
-  "note": "PDF library/klein-few-body-systems-in-lattice-effective-field-theory-the/ - Author read from the doc-id, not the extracted page; verify before citing. No year printed."
+  "note": "PDF library/klein-few-body-systems-in-lattice-effective-field-theory-the/ — Author, institution (Rheinische Friedrich-Wilhelms-Universität Bonn), defense date (11.01.2019), and publication year (2019) verified 2026-12-30 from pages 1-2 of the held dissertation PDF.",
+  "publisher": "Rheinische Friedrich-Wilhelms-Universität Bonn",
+  "publisher-place": "Bonn",
+  "issued": {
+    "date-parts": [
+      [
+        2019
+      ]
+    ]
+  }
 }

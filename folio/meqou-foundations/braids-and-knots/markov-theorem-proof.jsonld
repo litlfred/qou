@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-markov-theorem",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-theorem",
+  "kind": "proof",
+  "title": "Proof that closed braids are isotopic exactly when the braids are Markov equivalent",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-theorem",
+    "papers/meqou-foundations/blocks/prop-alexander-theorem",
+    "papers/meqou-foundations/blocks/def-polygonal-link-type"
+  ],
+  "cites": [
+    "references/markov1936",
+    "references/birman1974"
+  ],
+  "leanRef": "qou:QOU.MathlibExt.PL.GeomBraid.markovTheorem_linkTypes",
+  "leanVerified": true,
+  "text": "markov-theorem-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "singh1985",
+  "type": "article-journal",
+  "title": "The so-called Fibonacci numbers in ancient and medieval India",
+  "author": [
+    {
+      "family": "Singh",
+      "given": "Parmanand"
+    }
+  ],
+  "container-title": "Historia Mathematica",
+  "volume": "12",
+  "page": "229-244",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "URL": "https://courses.cs.cornell.edu/cs2110/2017fa/L25-Fibonacci/Singh-so-called-Fibs.pdf",
+  "note": "Read 2026-12-29 at the URL: Virahanka between about 600 and 800, Gopala before 1135, Hemachandra about 1150.",
+  "DOI": "10.1016/0315-0860(85)90021-7"
+}

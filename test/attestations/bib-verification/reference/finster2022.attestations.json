@@ -31,7 +31,7 @@
             {
               "action": "new-remark",
               "rationale": "Either use the paper (the CFS comparison block discusses matter content but never the baryogenesis mechanism this reference is for) or drop it from cites[]; and correct the ledger note, which names a second citation site that does not exist.",
-              "target": "folio/quantum-observable-universe/observations/cfs-comparison-summary.md",
+              "target": "folio/meqou-empirics/observations/cfs-comparison-summary.md",
               "bean": "qou-8j99"
             }
           ],

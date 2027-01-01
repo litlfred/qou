@@ -153,13 +153,13 @@ def main() -> int:
         if ppm < best_ppm:
             best_ppm = ppm
             best_name = name
-        print(f"  {name:<52} {mp.nstr(val, 10):>12} {float(ppm):>12.1f}")
+        print(f"  {name:<52} {mp.nstr(val, 10):>12} {mp.nstr(ppm, 6):>12}")
 
     print()
     print("=" * 78)
     print(" VERDICT")
     print("=" * 78)
-    print(f"  Best: {best_name}  ({float(best_ppm):.1f} ppm)")
+    print(f"  Best: {best_name}  ({mp.nstr(best_ppm, 6)} ppm)")
     if any_pass:
         print("  ★ POSITIVE — a Wenzl × q-Pochhammer composite closes c_3 ≤ 10 ppm.")
     else:
@@ -197,9 +197,11 @@ def main() -> int:
     wb.add_data("any_candidate_passes_10_ppm", any_pass)
     wb.add_data("machinery_exercised", "QOU.Machinery.QPochhammer (PR #1791) — "
                 "Python mirror of qPochhammerFinite / qPochhammerDiag")
+    from decimal import Decimal, ROUND_HALF_EVEN
+    _best_ppm_1f = f"{Decimal(mp.nstr(best_ppm, 30)).quantize(Decimal('0.1'), rounding=ROUND_HALF_EVEN):.1f}"
     wb.add_data("interpretation", (
         f"Composite 4 first probe: 8 Wenzl × truncated-q-Pochhammer composites, "
-        f"best {best_name} at {float(best_ppm):.1f} ppm — "
+        f"best {best_name} at {_best_ppm_1f} ppm — "
         + ("POSITIVE." if any_pass else
            "NEGATIVE. The archimedean (real q₀ > 1) q-Pochhammer truncation does "
            "not supply residue A. The real Composite 4 is a FIBRE-level Habiro-ring "

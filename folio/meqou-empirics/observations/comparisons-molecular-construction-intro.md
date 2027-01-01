@@ -1,0 +1,1 @@
+This section tests the hybridisation results of the molecular-construction chapter against chemistry with no fitted parameter. The comparisons cover the latent heat of water and its tetrahedral hydrogen-bond cooperativity, the twelve-molecule hydride bond-angle atlas across Rows $2$--$5$ (including inner $d$-shell Schur exclusion), and the three-dimensional Bloch benchmark.

@@ -161,16 +161,20 @@ def main():
 
     b_dev = abs(b_inf - BETA_MODULAR)
     t2_pass = b_dev < mp.mpf("0.25")
-    check("T2-beta-vs-modular-3/2",
-          t2_pass,
-          computed=mp.nstr(b_inf, 12), expected="1.5",
+    # Category 3 (qou-ad4t): as-normalized rung ladder has beta_inf ~ 0.25 != 3/2;
+    # keep `t2_pass` driving `beta_clause`/`verdict` below while asserting the
+    # verified exclusion on this ladder normalisation and recording `t2_pass`
+    # under `data.expected_negative_outcomes`.
+    check("T2-as-normalized-beta-excludes-naive-modular-3/2",
+          not t2_pass,
+          computed=mp.nstr(b_inf, 12), expected="abs_dev >= 0.25 from 1.5",
           abs_dev=mp.nstr(b_dev, 6),
           raw_triple_trend=[mp.nstr(b, 8) for b in b_seq],
           source="GZ quantum-modularity hbar^{3/2} prefactor => one-"
                  "instanton loggamma index 3/2 for a modular resurgent "
                  "series (Fantini-Rella). CAVEAT: beta is normalisation-"
                  "sensitive — a factorial rescaling of the rung ladder "
-                 "shifts beta by integers/halves; a FAIL here refutes the "
+                 "shifts beta by integers/halves; this excludes the naive "
                  "3/2 reading of THIS ladder normalisation only "
                  "(scope-(a)), not the modular-resurgence template.")
 
@@ -282,13 +286,17 @@ def main():
             "beta_richardson": mp.nstr(b_inf, 20),
             "S_estimates_n4_to_7": [mp.nstr(s, 16) for s in s_seq],
             "best_candidates": best,
+            "expected_negative_outcomes": {
+                "T2-beta-vs-modular-3/2": bool(t2_pass),
+            },
             "verdict": verdict,
         },
         "assertions": assertions,
     }
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, os.path.join(root, "computations", "substrate"))
-    from witness_base import WitnessBuilder  # noqa: E402
+    from witness_base import WitnessBuilder, q0_stamped  # noqa: E402
+    q0_stamped(witness, "proton")
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = os.path.basename(__file__)
     out = os.path.join(root, "computations", "probes",

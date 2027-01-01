@@ -32,7 +32,7 @@ qou has no `content/` directory.
 
 | Command | Purpose |
 |---|---|
-| `bun run folio-assistant-core/scripts/build-glossary.ts folio/quantum-observable-universe` | Write `folio/quantum-observable-universe/glossary.json` and `glossary/paper-quantum-observable-universe.glossary.json` |
+| `bun run folio-assistant-core/scripts/build-glossary.ts folio/quantum-observable-universe` | Write `folio/meqou-foundations/glossary.json` and `glossary/paper-quantum-observable-universe.glossary.json` |
 | the same with `--check` | Fail on a duplicate term or an out-of-date file |
 | `bun run cat-harness-tools/pipeline/glossary-candidates.ts folio/quantum-observable-universe` | Propose an owner block for each term |
 | `bun run cat-harness-tools/pipeline/apply-glossary-curation.ts folio/quantum-observable-universe [--write]` | Show, or write, the chosen `defines` entries |

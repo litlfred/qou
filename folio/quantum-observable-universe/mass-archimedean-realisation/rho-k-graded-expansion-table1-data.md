@@ -1,1 +1,0 @@
-The canonical values are rigorously evaluated via formal trace definitions.

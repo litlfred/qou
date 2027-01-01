@@ -5,7 +5,7 @@ import MathlibExt.FibreLoopScalar
 # The fibre rank is two unless the loop scalar is one
 
 `QOU.Core.VacuumNoetherianCoamenable` derived `n ≤ 2` for the fibre rank `n = rank τ(V)` from
-condition 3(b) (the Noetherian vacuum algebra), and took `n ≥ 2` from faithfulness on the
+axiom N0 (the Noetherian vacuum algebra), and took `n ≥ 2` from faithfulness on the
 Temperley–Lieb invariants. Here `n ≥ 2` is derived from the axioms instead, with one condition on
 a single scalar:
 
@@ -65,7 +65,7 @@ theorem QuantumObservableUniverse.loopScalar_eq_one_of_rank_one
   letI := Q.catInst; letI := Q.monInst; letI := Q.fibreMonoidal
   exact loopScalarOf_eq_one_of_rank_one Q.fibreFunctor Q.coform _ Q.coform_snake_left b
 
-/-- **The fibre rank is two** whenever the loop scalar is not `1`: condition 3(b) gives `n ≤ 2`,
+/-- **The fibre rank is two** whenever the loop scalar is not `1`: axiom N0 gives `n ≤ 2`,
 the volume form gives `n ≠ 0`, and the snake identity gives `n ≠ 1`. -/
 theorem QuantumObservableUniverse.fibreRank_eq_two (Q : QuantumObservableUniverse.{u, v, w} R)
     {n : ℕ} (b : letI := Q.catInst; Basis (Fin n) R (Q.fibreFunctor.obj Q.fundamentalObj))

@@ -295,6 +295,35 @@ end Complex2
 
 end Ordered
 
+section CompletePackage
+
+namespace Complex2
+
+/-- **Complete package for `prop:discrete-energy-circulation`** (`qou-96s3`): unites all four items
+over any commutative ring `R` (Hodge orthogonality and vanishing pressure work, exact energy
+equality, harmonic circulation, and vanishing total circulation) with the ordered-ring dissipation
+bound `⟨v, v̇⟩ ≤ 0` for `ν ≥ 0`. -/
+theorem discrete_energy_circulation_complete {R V E F : Type*} [CommRing R]
+    [Fintype V] [Fintype E] [Fintype F]
+    (C : Complex2 R V E F) (v vdot B : E → R) (p : V → R) (ν : R)
+    (hNS : vdot = -B - C.d0 *ᵥ p - ν • (C.lap1 *ᵥ v)) :
+    ((∀ (a : V → R) (w : F → R), (C.d0 *ᵥ a) ⬝ᵥ (C.d1ᵀ *ᵥ w) = 0) ∧
+      (C.divg v = 0 → v ⬝ᵥ (C.d0 *ᵥ p) = 0)) ∧
+    ((C.divg v = 0 → v ⬝ᵥ B = 0 → v ⬝ᵥ vdot = -ν * (C.vort v ⬝ᵥ C.vort v)) ∧
+      (∀ [LinearOrder R] [IsStrictOrderedRing R],
+        0 ≤ ν → C.divg v = 0 → v ⬝ᵥ B = 0 → v ⬝ᵥ vdot ≤ 0)) ∧
+    (∀ h : E → R, C.vort h = 0 → C.divg h = 0 → h ⬝ᵥ vdot = -(h ⬝ᵥ B)) ∧
+    (C.d1ᵀ *ᵥ (fun _ => (1 : R)) = 0 → ∑ f, C.vort v f = 0) :=
+  ⟨⟨C.exact_orth_coexact, C.pressure_orth_of_divFree v p⟩,
+    ⟨fun hinc hB => C.energy_equality v vdot B p ν hNS hB hinc,
+      fun [_] [_] hν hinc hB => C.energy_nonincreasing v vdot B p ν hν hNS hB hinc⟩,
+    fun h hc hcc => C.harmonic_circulation v vdot B h p ν hNS hc hcc,
+    fun hcl => (C.discrete_energy_circulation v vdot B p ν hNS).2.2.2.2 hcl⟩
+
+end Complex2
+
+end CompletePackage
+
 section Viscosity
 
 /-! Everything in this section is over a commutative ring: `qi` is an inverse of `q`

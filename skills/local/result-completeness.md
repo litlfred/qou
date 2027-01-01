@@ -50,7 +50,7 @@ stores (`<block>.qa.json`, `test/results/block-qa/`, `test/attestations/block-qa
 
 So a change to a result's statement makes its old verdict stale: rerun the agreement
 review ([`proof-narrative-lean-equivalence`](proof-narrative-lean-equivalence.md))
-and record it with `folio/pipeline/qa-agent-entry.ts` before the PR goes to merge.
+and record it with `bun run --preload ./scripts/preload-registry.ts ./folio/pipeline/qa-agent-entry.ts ...` before the PR goes to merge. Without `--preload ./scripts/preload-registry.ts`, symlinked `node_modules/@litlfred/folio-assistant-sci` leaves `LEAN_PACKAGES` unconfigured and silently writes a 2-key `{ md, ts }` `field_hash` (omitting `lean` and `lean_statement`) that this ratchet rejects; also run `rm -rf test/results/block-qa/folio` before `--paths` verification so gitignored derived reports do not mask missing committed `test/attestations/block-qa/` files.
 
 ## The tool
 

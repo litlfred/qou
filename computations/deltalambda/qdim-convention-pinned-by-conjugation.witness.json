@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:04:52.508100+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-30T19:32:27.443691+00:00",
+  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "assertions": [
     {
       "name": "hook_multiset_conjugation_invariant",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 14,
   "computation": "qdim-convention-pinned-by-conjugation",
   "scriptFile": "qdim_convention_pinned_by_conjugation_probe.py",
-  "scriptHash": "7e60a72eebc9",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "74ee0f4068b7",
+  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -44,15 +44,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -74,5 +74,7 @@
       "l1_spread_across_chain": "6.61x",
       "verdict": "convention PINNED by the #4399 structural filter (2 of 3 die on a proved invariant, not on taste) — hidden DOF closed; but the survivor still misses the magnitudes across the isotope chain (scope-(a)), so magnitude OPEN"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "S_6 partition hook-multiset conjugation invariance vs fake-degree n(lambda); never reads q0"
 }

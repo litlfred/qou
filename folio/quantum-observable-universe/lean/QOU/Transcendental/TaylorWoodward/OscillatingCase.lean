@@ -16,5 +16,5 @@ The paper prints `+ 2 Vol` in the phase. With exterior angles Schläfli's formul
 minus sign gives a phase whose derivative in `l` is the angle.
 
 The other cases are in `FlatCase` and `SingleTermCases`, and the whole theorem is in `HyperbolicAsymptotics`.
--- Ref: [arxiv-math-0305113v3] Taylor, Woodward, Theorem 9.0.6 (a)
+-- Ref: [taylor-woodward2005] Taylor, Woodward, Theorem 9.0.6 (a)
 -/

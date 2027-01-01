@@ -20,6 +20,7 @@
     ]
   },
   "DOI": "10.1023/B:MATH.0000027748.64886.23",
-  "URL": "https://arxiv.org/abs/math/0305071",
-  "note": "arXiv:math/0305071. Author, title and arXiv id verified from the arXiv listing; DOI read off the Springer article URL (2026-12-10). UNVERIFIED: volume and pages. Constructs a Dirac operator on quantized flag manifolds, relates it to the Heckenberger-Kolb calculi and recovers the Dabrowski-Sitarz spectral triple on the Podles sphere. Cited in rem:braiding-dirac-transcription as a post-transcription quantum-group Dirac operator."
+  "URL": "https://doi.org/10.1023/B:MATH.0000027748.64886.23",
+  "note": "arXiv:math/0305071. Author, title and arXiv id verified from the arXiv listing; DOI read off the Springer article URL (2026-12-10). UNVERIFIED: volume and pages. Constructs a Dirac operator on quantized flag manifolds, relates it to the Heckenberger-Kolb calculi and recovers the Dabrowski-Sitarz spectral triple on the Podles sphere. Cited in rem:braiding-dirac-transcription as a post-transcription quantum-group Dirac operator.",
+  "issue": "1"
 }

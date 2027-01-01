@@ -252,217 +252,161 @@ end Tower
 
 section Tower
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
+
+private theorem ringInverse_of_mul_eq_one {a b : K} (h : a * b = 1) : Ring.inverse a = b := by
+  let u : Kˣ := ⟨a, b, h, by rw [mul_comm]; exact h⟩
+  exact Ring.inverse_unit u
+
+private theorem mul_pow_inv_one {a b : K} (h : a * b = 1) (n : ℕ) : a ^ n * b ^ n = 1 := by
+  rw [← mul_pow, h, one_pow]
+
+private theorem eq_of_mul_unit_cancel {a b : K} (h : a * b = 1) {L R : K}
+    (heq : a * L = a * R) : L = R := by
+  linear_combination b * heq + (R - L) * h
 
 /-! ## The certificate -/
 
-/-- The Laurent-polynomial part of the certificate. `X` stands for `q^n`. -/
-def certW (q x X h0 h1 : K) : K :=
+/-- The Laurent-polynomial part of the certificate. `X` stands for `q^n` and `Xi` for `p^n`. -/
+def certW (q p x X Xi h0 h1 : K) : K :=
   q * ((q * x + 1) * (q * x ^ 2 - 1) * (q ^ 2 * x + 1) * (q ^ 3 * x ^ 2 - 1) * (q ^ 5 * x ^ 2 - 1))
     * ((-X ^ 4 * q ^ 3 * x + X ^ 3 * q ^ 5 * x ^ 2 + X ^ 3 * q ^ 2 * x + X ^ 3 * q ^ 2
         - X ^ 2 * q ^ 4 * x ^ 2 - X ^ 2 * q ^ 4 * x - X ^ 2 * q ^ 2 * x - X ^ 2 * q * x - X ^ 2 * q
-        + X * q ^ 4 * x ^ 2 + X * q ^ 3 * x ^ 2 + X * q ^ 3 * x + X * q + X - q ^ 2 * x) * h0 / X ^ 2
-      - (q ^ 2 * x - X) * (q * x * X - 1) * h1 / (q * X ^ 2))
+        + X * q ^ 4 * x ^ 2 + X * q ^ 3 * x ^ 2 + X * q ^ 3 * x + X * q + X - q ^ 2 * x) * h0 * Xi ^ 2
+      - (q ^ 2 * x - X) * (q * x * X - 1) * h1 * (p * Xi ^ 2))
 
 /-- The product part `R_n = ∏_{j<n} (1 − x⁻¹ q^{j−2})(1 − x q^{j+1})`. -/
-def certR (q x : K) (n : ℕ) : K :=
-  ∏ j ∈ range n, ((1 - x⁻¹ * q ^ j / q ^ 2) * (1 - x * q ^ (j + 1)))
+def certR (q p x y : K) (n : ℕ) : K :=
+  ∏ j ∈ range n, ((1 - y * q ^ j * p ^ 2) * (1 - x * q ^ (j + 1)))
 
-theorem certR_succ (q x : K) (n : ℕ) :
-    certR q x (n + 1) = certR q x n * ((1 - x⁻¹ * q ^ n / q ^ 2) * (1 - x * q ^ (n + 1))) := by
+theorem certR_succ (q p x y : K) (n : ℕ) :
+    certR q p x y (n + 1) = certR q p x y n * ((1 - y * q ^ n * p ^ 2) * (1 - x * q ^ (n + 1))) := by
   unfold certR; rw [Finset.prod_range_succ]
 
-/-- The telescoping certificate `G(n) = x · R_n · W(x, qⁿ, hₙ, h_{n+1})`. -/
-def certG (q x : K) (n : ℕ) : K :=
-  x * certR q x n * certW q x (q ^ n) (masbaumH q n) (masbaumH q (n + 1))
+/-- The telescoping certificate `G(n) = x · R_n · W(x, qⁿ, pⁿ, hₙ, h_{n+1})`. -/
+def certG (q p x y : K) (n : ℕ) : K :=
+  x * certR q p x y n * certW q p x (q ^ n) (p ^ n) (masbaumH q n) (masbaumH q (n + 1))
 
 /-- `G` vanishes at the top of the tower: `R_{N+3}(q^N)` contains `1 − q^{−N} q^{N}`. -/
-theorem certG_top {q : K} (hq : q ≠ 0) (N : ℕ) : certG q (q ^ N) (N + 3) = 0 := by
-  have hR : certR q (q ^ N) (N + 3) = 0 := by
+theorem certG_top {q p : K} (hq : q * p = 1) (N : ℕ) : certG q p (q ^ N) (p ^ N) (N + 3) = 0 := by
+  have hR : certR q p (q ^ N) (p ^ N) (N + 3) = 0 := by
     unfold certR
     refine Finset.prod_eq_zero (i := N + 2) (Finset.mem_range.mpr (by omega)) ?_
-    have : (q ^ N)⁻¹ * q ^ (N + 2) / q ^ 2 = 1 := by
-      rw [mul_div_assoc, pow_add, mul_div_cancel_right₀ _ (pow_ne_zero 2 hq),
-        inv_mul_cancel₀ (pow_ne_zero N hq)]
-    rw [this, sub_self, zero_mul]
+    have hN : q ^ N * p ^ N = 1 := mul_pow_inv_one hq N
+    have h2 : q ^ 2 * p ^ 2 = 1 := mul_pow_inv_one hq 2
+    have hterm : p ^ N * q ^ (N + 2) * p ^ 2 = 1 := by
+      rw [pow_add]
+      linear_combination (q ^ 2 * p ^ 2) * hN + h2
+    rw [hterm, sub_self, zero_mul]
   simp [certG, hR]
 
 /-- `G(0) = −rhs`. -/
-theorem certG_zero {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) : certG q x 0 = -fiveTwoRhs q x := by
+theorem certG_zero {q p x y : K} (hq : q * p = 1) : certG q p x y 0 = -fiveTwoRhs q x := by
   simp only [certG, certR, Finset.range_zero, Finset.prod_empty, pow_zero, zero_add,
-    masbaumH_zero, masbaumH_one, certW, fiveTwoRhs]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q*x*(q^2 + 1)*(q*x - 1)*(q*x + 1)*(q*x^2 - 1)*(q^2*x - 1)*(q^2*x
-      + 1)*(q^3*x^2 - 1)*(q^5*x^2 - 1)) * (mul_inv_cancel₀ hq)
+    masbaumH_zero, masbaumH_one, certW, fiveTwoRhs, one_mul, mul_one]
+  linear_combination (-q * x * (q ^ 2 + 1) * (q * x - 1) * (q * x + 1) * (q * x ^ 2 - 1)
+    * (q ^ 2 * x - 1) * (q ^ 2 * x + 1) * (q ^ 3 * x ^ 2 - 1) * (q ^ 5 * x ^ 2 - 1)) * hq
 
 /-! ### Local identity -/
 
 /-- The core products shared by all four colour shifts at `n = m + 3`. -/
 def coreP (q x : K) (m : ℕ) : K := ∏ j ∈ range m, (1 - x * q ^ (j + 4))
-def coreM (q x : K) (m : ℕ) : K := ∏ j ∈ range m, (1 - x⁻¹ * q ^ (j + 1))
+def coreM (q y : K) (m : ℕ) : K := ∏ j ∈ range m, (1 - y * q ^ (j + 1))
 
 theorem coreP_succ (q x : K) (m : ℕ) : coreP q x (m + 1) = coreP q x m * (1 - x * q ^ (m + 4)) := by
   unfold coreP; rw [Finset.prod_range_succ]
-theorem coreM_succ (q x : K) (m : ℕ) : coreM q x (m + 1) = coreM q x m * (1 - x⁻¹ * q ^ (m + 1)) := by
+theorem coreM_succ (q y : K) (m : ℕ) : coreM q y (m + 1) = coreM q y m * (1 - y * q ^ (m + 1)) := by
   unfold coreM; rw [Finset.prod_range_succ]
 
-theorem colourQ_core0 (q x : K) (m : ℕ) :
+theorem colourQ_core0 {q x y : K} (hx : x * y = 1) (m : ℕ) :
     colourQ q x (m + 3) = (1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3) * coreP q x m
-      * coreM q x m * ((1 - x⁻¹ * q ^ (m + 1)) * (1 - x⁻¹ * q ^ (m + 2)) * (1 - x⁻¹ * q ^ (m + 3))) := by
+      * coreM q y m * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)) * (1 - y * q ^ (m + 3))) := by
+  have hinv : Ring.inverse x = y := ringInverse_of_mul_eq_one hx
   induction m with
-  | zero => simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]; ring
+  | zero => simp [colourQ, hinv, coreP, coreM, Finset.prod_range_succ]; ring
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, hinv, ih, coreP_succ, coreM_succ]
     ring
 
-theorem colourQ_core1 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
-    colourQ q (q * x) (m + 3) = (1 - x * q ^ 2) * (1 - x * q ^ 3) * (1 - x⁻¹) * coreP q x m
-      * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x⁻¹ * q ^ (m + 1)) * (1 - x⁻¹ * q ^ (m + 2))) := by
+theorem colourQ_core1 {q p x y : K} (hq : q * p = 1) (hx : x * y = 1) (m : ℕ) :
+    colourQ q (q * x) (m + 3) = (1 - x * q ^ 2) * (1 - x * q ^ 3) * (1 - y) * coreP q x m
+      * coreM q y m * ((1 - x * q ^ (m + 4)) * (1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2))) := by
+  have hinv : Ring.inverse (q * x) = p * y :=
+    ringInverse_of_mul_eq_one (by linear_combination (x * y) * hq + hx)
   induction m with
   | zero =>
-    simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]
-    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-    · linear_combination (-x⁻¹*(q^2*x - 1)*(q^3*x - 1)*(q^4*x - 1)*(q^7*x*q⁻¹^4*x⁻¹^2
-        - q^7*q⁻¹^4*x⁻¹ + q^6*x*q⁻¹^4*x⁻¹^2
-        + q^6*x*q⁻¹^3*x⁻¹^2 - q^6*q⁻¹^4*x⁻¹ - q^6*q⁻¹^3*x⁻¹ - q^5*x^2*q⁻¹^3*x⁻¹^2
-        + q^5*x*q⁻¹^4*x⁻¹^2 + q^5*x*q⁻¹^3*x⁻¹^2 - q^5*q⁻¹^4*x⁻¹ - q^5*q⁻¹^3*x⁻¹
-        + q^5*q⁻¹^3 - q^5*q⁻¹^2*x⁻¹^2 - q^4*x^2*q⁻¹^3*x⁻¹^2 + q^4*x*q⁻¹^3*x⁻¹^2 - q^4*q⁻¹^3*x⁻¹
-        + q^4*q⁻¹^3 - q^4*q⁻¹*x⁻¹^2 + q^4*q⁻¹*x⁻¹ - q^3*x^2*q⁻¹^3*x⁻¹^2 + q^3*q⁻¹^3
-        + q^3*q⁻¹*x⁻¹ - q^3*x⁻¹^2 + q^3*x⁻¹ + q^2*q⁻¹*x⁻¹ + q^2*x⁻¹ - q^2
-        + q*x⁻¹ - q - 1)) * (mul_inv_cancel₀ hq)
-        + (q^3*q⁻¹^3*x⁻¹*(q*q⁻¹ - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^4*x - 1)*(q^2 + q
-        + 1)*(q^2*q⁻¹*x⁻¹ + q*x⁻¹ - x*x⁻¹ - 1)) * (mul_inv_cancel₀ hx)
+    simp only [colourQ, hinv, coreP, coreM, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, mul_one, zero_add, pow_zero, pow_one]
+    have e1 : p * y * q = y := by linear_combination y * hq
+    have e2 : p * y * q ^ 2 = y * q := by linear_combination (y * q) * hq
+    have e3 : p * y * q ^ 3 = y * q ^ 2 := by linear_combination (y * q ^ 2) * hq
+    rw [e1, e2, e3]; ring
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
-    simp only [pow_add, pow_succ, pow_zero, one_mul, div_eq_mul_inv, mul_inv, ← inv_pow]
-    clear ih
-    generalize coreP q x m = P
-    generalize coreM q x m = M
-    generalize q ^ m = Q
-    · linear_combination (-q^3*P*M*Q*x⁻¹*(q^2*x - 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q
-        - 1)*(q^4*x*Q^2*q⁻¹*x⁻¹^3 - q^4*Q^2*q⁻¹*x⁻¹^2 - q^3*x^2*Q*q⁻¹*x⁻¹^3
-        + q^3*x*Q*q⁻¹*x⁻¹^3 - q^3*Q^2*x⁻¹^3 + q^3*Q^2*x⁻¹^2 - q^3*Q*q⁻¹*x⁻¹^2
-        + q^3*Q*q⁻¹*x⁻¹ - q^2*x^2*Q*q⁻¹*x⁻¹^3 + q^2*x*Q*q⁻¹*x⁻¹^3 - q^2*Q*q⁻¹*x⁻¹^2
-        + q^2*Q*q⁻¹*x⁻¹ + q^2*Q*x⁻¹^2 - q^2*Q*x⁻¹ + q*x^3*q⁻¹*x⁻¹^3 - q*x^2*q⁻¹*x⁻¹^3
-        + q*Q*x⁻¹^2 - q*Q*x⁻¹ + q*q⁻¹*x⁻¹ - q*q⁻¹ - x⁻¹ + 1)) * (mul_inv_cancel₀ hq)
-        + (q^4*P*M*Q*q⁻¹*x⁻¹*(q*q⁻¹ - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q
-        - 1)*(q^3*Q^2*x⁻¹^2 - q^2*x*Q*x⁻¹^2 + q^2*Q*x⁻¹^2 - q^2*Q*x⁻¹ - q*x*Q*x⁻¹^2
-        + q*Q*x⁻¹^2 - q*Q*x⁻¹ + x^2*x⁻¹^2 - x*x⁻¹^2 + x*x⁻¹ - x⁻¹ + 1)) * (mul_inv_cancel₀ hx)
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, hinv, ih, coreP_succ, coreM_succ]
+    have e1 : p * y * q ^ (m + 3 + 1) = y * q ^ (m + 3) := by
+      rw [pow_succ]; linear_combination (y * q ^ (m + 3)) * hq
+    rw [e1]; ring
 
-theorem colourQ_core2 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
-    colourQ q (q ^ 2 * x) (m + 3) = (1 - x * q ^ 3) * (1 - x⁻¹ / q) * (1 - x⁻¹) * coreP q x m
-      * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x⁻¹ * q ^ (m + 1))) := by
+theorem colourQ_core2 {q p x y : K} (hq : q * p = 1) (hx : x * y = 1) (m : ℕ) :
+    colourQ q (q ^ 2 * x) (m + 3) = (1 - x * q ^ 3) * (1 - y * p) * (1 - y) * coreP q x m
+      * coreM q y m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - y * q ^ (m + 1))) := by
+  have hq2 : q ^ 2 * p ^ 2 = 1 := mul_pow_inv_one hq 2
+  have hinv : Ring.inverse (q ^ 2 * x) = p ^ 2 * y :=
+    ringInverse_of_mul_eq_one (by linear_combination (x * y) * hq2 + hx)
   induction m with
   | zero =>
-    simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]
-    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-    · linear_combination (-x⁻¹*(q^3*x - 1)*(q^4*x - 1)*(q^5*x - 1)*(q^10*x*q⁻¹^9*x⁻¹^2
-        - q^10*q⁻¹^9*x⁻¹ + q^9*x*q⁻¹^9*x⁻¹^2
-        + q^9*x*q⁻¹^8*x⁻¹^2 - q^9*q⁻¹^9*x⁻¹ - q^9*q⁻¹^8*x⁻¹ - q^8*x^2*q⁻¹^7*x⁻¹^2
-        + q^8*x*q⁻¹^9*x⁻¹^2 + q^8*x*q⁻¹^8*x⁻¹^2
-        + q^8*x*q⁻¹^7*x⁻¹^2 - q^8*q⁻¹^9*x⁻¹ - q^8*q⁻¹^8*x⁻¹ - q^8*q⁻¹^7*x⁻¹
-        + q^8*q⁻¹^7 - q^7*x^2*q⁻¹^7*x⁻¹^2 - q^7*x^2*q⁻¹^6*x⁻¹^2 + q^7*x*q⁻¹^8*x⁻¹^2
-        + q^7*x*q⁻¹^7*x⁻¹^2 + q^7*x*q⁻¹^6*x⁻¹^2 - q^7*q⁻¹^8*x⁻¹ - q^7*q⁻¹^7*x⁻¹
-        + q^7*q⁻¹^7 - q^7*q⁻¹^6*x⁻¹ + q^7*q⁻¹^6 - q^6*x^2*q⁻¹^7*x⁻¹^2 - q^6*x^2*q⁻¹^6*x⁻¹^2
-        + q^6*x*q⁻¹^7*x⁻¹^2 - q^6*q⁻¹^7*x⁻¹ + q^6*q⁻¹^7
-        + q^6*q⁻¹^6 - q^5*q⁻¹^5*x⁻¹^2 - q^4*q⁻¹^4*x⁻¹^2 + q^4*q⁻¹^3*x⁻¹ - q^3*q⁻¹^3*x⁻¹^2
-        + q^3*q⁻¹^3*x⁻¹ + q^3*q⁻¹^2*x⁻¹ + q^2*q⁻¹^3*x⁻¹ - q^2*q⁻¹^2*x⁻¹^2 + q^2*q⁻¹^2*x⁻¹
-        + q^2*q⁻¹*x⁻¹ - q^2*q⁻¹ + q*q⁻¹^2*x⁻¹ - q*q⁻¹*x⁻¹^2 + q*q⁻¹*x⁻¹ - q*q⁻¹ + q*x⁻¹ - q
-        + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hq)
-        + (q^6*q⁻¹^6*x⁻¹*(q*q⁻¹ - 1)*(q^3*x - 1)*(q^4*x - 1)*(q^5*x - 1)*(q^4*q⁻¹^3*x⁻¹
-        + q^3*q⁻¹^3*x⁻¹ + q^3*q⁻¹^2*x⁻¹ - q^2*x*q⁻¹*x⁻¹ + q^2*q⁻¹^3*x⁻¹ + q^2*q⁻¹^2*x⁻¹
-        + q^2*q⁻¹*x⁻¹ - q^2*q⁻¹ - q*x*q⁻¹*x⁻¹ - q*x*x⁻¹ + q*q⁻¹^2*x⁻¹ + q*q⁻¹*x⁻¹ - q*q⁻¹
-        + q*x⁻¹ - q - x*q⁻¹*x⁻¹ - x*x⁻¹ + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hx)
+    simp only [colourQ, hinv, coreP, coreM, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, mul_one, zero_add, pow_zero, pow_one]
+    have e1 : p ^ 2 * y * q = y * p := by linear_combination (y * p) * hq
+    have e2 : p ^ 2 * y * q ^ 2 = y := by linear_combination y * hq2
+    have e3 : p ^ 2 * y * q ^ 3 = y * q := by linear_combination (y * q) * hq2
+    rw [e1, e2, e3]; ring
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
-    simp only [pow_add, pow_succ, pow_zero, one_mul, div_eq_mul_inv, mul_inv, ← inv_pow]
-    clear ih
-    generalize coreP q x m = P
-    generalize coreM q x m = M
-    generalize q ^ m = Q
-    · linear_combination (q^2*P*M*Q*x⁻¹*(q*q⁻¹
-        + 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q^4*x^2*Q*q⁻¹^3*x⁻¹^3
-        - q^4*x*Q*q⁻¹^4*x⁻¹^3 - q^4*x*Q*q⁻¹^3*x⁻¹^3 + q^4*Q*q⁻¹^4*x⁻¹^2
-        + q^4*Q*q⁻¹^3*x⁻¹^2 - q^4*Q*q⁻¹^3*x⁻¹ - q^3*x^3*q⁻¹^3*x⁻¹^3 + q^3*x^2*q⁻¹^4*x⁻¹^3
-        + q^3*x^2*q⁻¹^3*x⁻¹^3 - q^3*x*q⁻¹^4*x⁻¹^3
-        + q^3*q⁻¹^4*x⁻¹^2 - q^3*q⁻¹^4*x⁻¹ - q^3*q⁻¹^3*x⁻¹ + q^3*q⁻¹^3
-        + q*Q*q⁻¹*x⁻¹^3 - q*Q*q⁻¹*x⁻¹^2 - q*Q*x⁻¹^2 + q*Q*x⁻¹ - q⁻¹*x⁻¹^2 + q⁻¹*x⁻¹
-        + x⁻¹ - 1)) * (mul_inv_cancel₀ hq) + (-q^5*P*M*Q*q⁻¹^3*x⁻¹*(q*q⁻¹ - 1)*(q*q⁻¹
-        + 1)*(q^3*x - 1)*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q*x*Q*x⁻¹^2 - q*Q*q⁻¹*x⁻¹^2
-        - q*Q*x⁻¹^2 + q*Q*x⁻¹ - x^2*x⁻¹^2 + x*q⁻¹*x⁻¹^2 + x*x⁻¹^2 - x*x⁻¹ - q⁻¹*x⁻¹^2 + q⁻¹*x⁻¹
-        + x⁻¹ - 1)) * (mul_inv_cancel₀ hx)
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, hinv, ih, coreP_succ, coreM_succ]
+    have e1 : p ^ 2 * y * q ^ (m + 3 + 1) = y * q ^ (m + 2) := by
+      rw [show m + 3 + 1 = (m + 2) + 2 by ring, pow_add]
+      linear_combination (y * q ^ (m + 2)) * hq2
+    rw [e1]; ring
 
-theorem colourQ_core3 {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
-    colourQ q (q ^ 3 * x) (m + 3) = (1 - x⁻¹ / q ^ 2) * (1 - x⁻¹ / q) * (1 - x⁻¹) * coreP q x m
-      * coreM q x m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x * q ^ (m + 6))) := by
+theorem colourQ_core3 {q p x y : K} (hq : q * p = 1) (hx : x * y = 1) (m : ℕ) :
+    colourQ q (q ^ 3 * x) (m + 3) = (1 - y * p ^ 2) * (1 - y * p) * (1 - y) * coreP q x m
+      * coreM q y m * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x * q ^ (m + 6))) := by
+  have hq2 : q ^ 2 * p ^ 2 = 1 := mul_pow_inv_one hq 2
+  have hq3 : q ^ 3 * p ^ 3 = 1 := mul_pow_inv_one hq 3
+  have hinv : Ring.inverse (q ^ 3 * x) = p ^ 3 * y :=
+    ringInverse_of_mul_eq_one (by linear_combination (x * y) * hq3 + hx)
   induction m with
   | zero =>
-    simp [colourQ, Ring.inverse_eq_inv', coreP, coreM, Finset.prod_range_succ]
-    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-    · linear_combination (-x⁻¹*(q^4*x - 1)*(q^5*x - 1)*(q^6*x - 1)*(q^13*x*q⁻¹^14*x⁻¹^2
-        - q^13*q⁻¹^14*x⁻¹ + q^12*x*q⁻¹^14*x⁻¹^2
-        + q^12*x*q⁻¹^13*x⁻¹^2 - q^12*q⁻¹^14*x⁻¹ - q^12*q⁻¹^13*x⁻¹ - q^11*x^2*q⁻¹^11*x⁻¹^2
-        + q^11*x*q⁻¹^14*x⁻¹^2 + q^11*x*q⁻¹^13*x⁻¹^2
-        + q^11*x*q⁻¹^12*x⁻¹^2 - q^11*q⁻¹^14*x⁻¹ - q^11*q⁻¹^13*x⁻¹ - q^11*q⁻¹^12*x⁻¹
-        + q^11*q⁻¹^11 - q^10*x^2*q⁻¹^11*x⁻¹^2 - q^10*x^2*q⁻¹^10*x⁻¹^2 + q^10*x*q⁻¹^13*x⁻¹^2
-        + q^10*x*q⁻¹^12*x⁻¹^2
-        + q^10*x*q⁻¹^11*x⁻¹^2 - q^10*q⁻¹^13*x⁻¹ - q^10*q⁻¹^12*x⁻¹ - q^10*q⁻¹^11*x⁻¹ + q^10*q⁻¹^11
-        + q^10*q⁻¹^10 - q^9*x^2*q⁻¹^11*x⁻¹^2 - q^9*x^2*q⁻¹^10*x⁻¹^2 - q^9*x^2*q⁻¹^9*x⁻¹^2
-        + q^9*x*q⁻¹^12*x⁻¹^2 + q^9*x*q⁻¹^11*x⁻¹^2
-        + q^9*x*q⁻¹^10*x⁻¹^2 - q^9*q⁻¹^12*x⁻¹ - q^9*q⁻¹^11*x⁻¹ + q^9*q⁻¹^11 - q^9*q⁻¹^10*x⁻¹
-        + q^9*q⁻¹^10 + q^9*q⁻¹^9 - q^5*q⁻¹^8*x⁻¹^2 - q^4*q⁻¹^7*x⁻¹^2
-        + q^4*q⁻¹^5*x⁻¹ - q^3*q⁻¹^6*x⁻¹^2 + q^3*q⁻¹^5*x⁻¹ + q^3*q⁻¹^4*x⁻¹ - q^2*q⁻¹^5*x⁻¹^2
-        + q^2*q⁻¹^5*x⁻¹ + q^2*q⁻¹^4*x⁻¹ + q^2*q⁻¹^3*x⁻¹ - q^2*q⁻¹^2 - q*q⁻¹^4*x⁻¹^2 + q*q⁻¹^4*x⁻¹
-        + q*q⁻¹^3*x⁻¹ + q*q⁻¹^2*x⁻¹ - q*q⁻¹^2 - q*q⁻¹ - q⁻¹^3*x⁻¹^2 + q⁻¹^3*x⁻¹
-        + q⁻¹^2*x⁻¹ - q⁻¹^2 + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hq)
-        + (q^9*q⁻¹^9*x⁻¹*(q*q⁻¹ - 1)*(q^4*x - 1)*(q^5*x - 1)*(q^6*x - 1)*(q^4*q⁻¹^5*x⁻¹
-        + q^3*q⁻¹^5*x⁻¹ + q^3*q⁻¹^4*x⁻¹ - q^2*x*q⁻¹^2*x⁻¹ + q^2*q⁻¹^5*x⁻¹ + q^2*q⁻¹^4*x⁻¹
-        + q^2*q⁻¹^3*x⁻¹ - q^2*q⁻¹^2 - q*x*q⁻¹^2*x⁻¹ - q*x*q⁻¹*x⁻¹ + q*q⁻¹^4*x⁻¹ + q*q⁻¹^3*x⁻¹
-        + q*q⁻¹^2*x⁻¹ - q*q⁻¹^2 - q*q⁻¹ - x*q⁻¹^2*x⁻¹ - x*q⁻¹*x⁻¹ - x*x⁻¹ + q⁻¹^3*x⁻¹
-        + q⁻¹^2*x⁻¹ - q⁻¹^2 + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hx)
+    simp only [colourQ, hinv, coreP, coreM, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, mul_one, zero_add, pow_zero, pow_one]
+    have e1 : p ^ 3 * y * q = y * p ^ 2 := by linear_combination (y * p ^ 2) * hq
+    have e2 : p ^ 3 * y * q ^ 2 = y * p := by linear_combination (y * p) * hq2
+    have e3 : p ^ 3 * y * q ^ 3 = y := by linear_combination y * hq3
+    rw [e1, e2, e3]; ring
   | succ m ih =>
-    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, Ring.inverse_eq_inv', ih, coreP_succ, coreM_succ]
-    simp only [pow_add, pow_succ, pow_zero, one_mul, div_eq_mul_inv, mul_inv, ← inv_pow]
-    clear ih
-    generalize coreP q x m = P
-    generalize coreM q x m = M
-    generalize q ^ m = Q
-    · linear_combination (-q*P*M*Q*x⁻¹*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q^7*x*Q
-        - 1)*(q^2*q⁻¹^2 + q*q⁻¹
-        + 1)*(q^6*x^3*q⁻¹^6*x⁻¹^3 - q^6*x^2*q⁻¹^8*x⁻¹^3 - q^6*x^2*q⁻¹^7*x⁻¹^3
-        - q^6*x^2*q⁻¹^6*x⁻¹^3 + q^6*x*q⁻¹^9*x⁻¹^3 + q^6*x*q⁻¹^8*x⁻¹^3
-        + q^6*x*q⁻¹^7*x⁻¹^3 - q^6*q⁻¹^9*x⁻¹^2 - q^6*q⁻¹^8*x⁻¹^2 + q^6*q⁻¹^8*x⁻¹ - q^6*q⁻¹^7*x⁻¹^2
-        + q^6*q⁻¹^7*x⁻¹ + q^6*q⁻¹^6*x⁻¹ - q^6*q⁻¹^6 - q⁻¹^3*x⁻¹^3 + q⁻¹^3*x⁻¹^2
-        + q⁻¹^2*x⁻¹^2 - q⁻¹^2*x⁻¹ + q⁻¹*x⁻¹^2 - q⁻¹*x⁻¹ - x⁻¹ + 1)) * (mul_inv_cancel₀ hq)
-        + (q^7*P*M*Q*q⁻¹^6*x⁻¹*(q*q⁻¹ - 1)*(q^4*x*Q - 1)*(q^5*x*Q - 1)*(q^6*x*Q - 1)*(q^7*x*Q
-        - 1)*(q^2*q⁻¹^2 + q*q⁻¹ + 1)*(x^2*x⁻¹^2 - x*q⁻¹^2*x⁻¹^2 - x*q⁻¹*x⁻¹^2 - x*x⁻¹^2 + x*x⁻¹
-        + q⁻¹^3*x⁻¹^2 + q⁻¹^2*x⁻¹^2 - q⁻¹^2*x⁻¹ + q⁻¹*x⁻¹^2 - q⁻¹*x⁻¹ - x⁻¹
-        + 1)) * (mul_inv_cancel₀ hx)
+    rw [show m + 1 + 3 = (m + 3) + 1 by ring, colourQ_succ, hinv, ih, coreP_succ, coreM_succ]
+    have e1 : p ^ 3 * y * q ^ (m + 3 + 1) = y * q ^ (m + 1) := by
+      rw [show m + 3 + 1 = (m + 1) + 3 by ring, pow_add]
+      linear_combination (y * q ^ (m + 1)) * hq3
+    rw [e1]; ring
 
-theorem certR_core {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
-    certR q x (m + 3) = (1 - x⁻¹ / q ^ 2) * (1 - x⁻¹ / q) * (1 - x⁻¹)
-      * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3)) * coreP q x m * coreM q x m := by
+theorem certR_core {q p x y : K} (hq : q * p = 1) (m : ℕ) :
+    certR q p x y (m + 3) = (1 - y * p ^ 2) * (1 - y * p) * (1 - y)
+      * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3)) * coreP q x m * coreM q y m := by
+  have hq2 : q ^ 2 * p ^ 2 = 1 := mul_pow_inv_one hq 2
   induction m with
   | zero =>
-    simp [certR, coreP, coreM, Finset.prod_range_succ]
-    try simp only [div_eq_mul_inv, mul_inv, ← inv_pow]
-    · linear_combination (-x⁻¹*(q*x - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^8*x*q⁻¹^9*x⁻¹^2
-        - q^8*q⁻¹^9*x⁻¹ - q^7*x^2*q⁻¹^7*x⁻¹^2 + q^7*x*q⁻¹^9*x⁻¹^2
-        + q^7*x*q⁻¹^8*x⁻¹^2 - q^7*q⁻¹^9*x⁻¹ - q^7*q⁻¹^8*x⁻¹
-        + q^7*q⁻¹^7 - q^6*x^2*q⁻¹^7*x⁻¹^2 - q^6*x^2*q⁻¹^6*x⁻¹^2 + q^6*x*q⁻¹^9*x⁻¹^2
-        + q^6*x*q⁻¹^8*x⁻¹^2 + q^6*x*q⁻¹^7*x⁻¹^2 - q^6*q⁻¹^9*x⁻¹ - q^6*q⁻¹^8*x⁻¹ - q^6*q⁻¹^7*x⁻¹
-        + q^6*q⁻¹^7 + q^6*q⁻¹^6 - q^2*q⁻¹^5*x⁻¹^2 + q^2*q⁻¹^3*x⁻¹ - q*q⁻¹^4*x⁻¹^2 + q*q⁻¹^3*x⁻¹
-        + q*q⁻¹^2*x⁻¹ - q*q⁻¹ - q⁻¹^3*x⁻¹^2 + q⁻¹^3*x⁻¹ + q⁻¹^2*x⁻¹
-        + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hq)
-        + (q^6*q⁻¹^6*x⁻¹*(q*x - 1)*(q*q⁻¹ - 1)*(q^2*x - 1)*(q^3*x - 1)*(q^2*q⁻¹^3*x⁻¹
-        - q*x*q⁻¹*x⁻¹ + q*q⁻¹^3*x⁻¹ + q*q⁻¹^2*x⁻¹ - q*q⁻¹ - x*q⁻¹*x⁻¹ - x*x⁻¹ + q⁻¹^3*x⁻¹
-        + q⁻¹^2*x⁻¹ + q⁻¹*x⁻¹ - q⁻¹ - 1)) * (mul_inv_cancel₀ hx)
+    simp only [certR, coreP, coreM, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, mul_one, zero_add, pow_zero, pow_one]
+    have e1 : y * q * p ^ 2 = y * p := by linear_combination (y * p) * hq
+    have e2 : y * q ^ 2 * p ^ 2 = y := by linear_combination y * hq2
+    rw [e1, e2]; ring
   | succ m ih =>
     rw [show m + 1 + 3 = (m + 3) + 1 by ring, certR_succ, ih, coreP_succ, coreM_succ]
-    rw [show x⁻¹ * q ^ (m + 3) / q ^ 2 = x⁻¹ * q ^ (m + 1) by
-      rw [mul_div_assoc, show m + 3 = (m + 1) + 2 by ring, pow_add,
-        mul_div_cancel_right₀ _ (pow_ne_zero 2 hq)]]
-    ring
+    have e1 : y * q ^ (m + 3) * p ^ 2 = y * q ^ (m + 1) := by
+      rw [show m + 3 = (m + 1) + 2 by ring, pow_add]
+      linear_combination (y * q ^ (m + 1)) * hq2
+    rw [e1]; ring
 
 /-- The four colour shifts weighted by the operator — the summand of the telescope. -/
 noncomputable def fiveTwoSummand (q x : K) (n : ℕ) : K :=
@@ -471,38 +415,256 @@ noncomputable def fiveTwoSummand (q x : K) (n : ℕ) : K :=
     + fiveTwoCoeff 2 q x * (masbaumH q n * colourQ q (q ^ 2 * x) n)
     + fiveTwoCoeff 3 q x * (masbaumH q n * colourQ q (q ^ 3 * x) n)
 
+private theorem clear_certW {q p x X Xi h0 h1 : K} (hq : q * p = 1) (hX : X * Xi = 1) :
+    q * X ^ 2 * certW q p x X Xi h0 h1 =
+      q * ((q * x + 1) * (q * x ^ 2 - 1) * (q ^ 2 * x + 1) * (q ^ 3 * x ^ 2 - 1) * (q ^ 5 * x ^ 2 - 1))
+        * (q * (-X ^ 4 * q ^ 3 * x + X ^ 3 * q ^ 5 * x ^ 2 + X ^ 3 * q ^ 2 * x + X ^ 3 * q ^ 2
+            - X ^ 2 * q ^ 4 * x ^ 2 - X ^ 2 * q ^ 4 * x - X ^ 2 * q ^ 2 * x - X ^ 2 * q * x - X ^ 2 * q
+            + X * q ^ 4 * x ^ 2 + X * q ^ 3 * x ^ 2 + X * q ^ 3 * x + X * q + X - q ^ 2 * x) * h0
+          - (q ^ 2 * x - X) * (q * x * X - 1) * h1) := by
+  have hX2 : X ^ 2 * Xi ^ 2 = 1 := mul_pow_inv_one hX 2
+  unfold certW
+  set A := q * ((q * x + 1) * (q * x ^ 2 - 1) * (q ^ 2 * x + 1) * (q ^ 3 * x ^ 2 - 1) * (q ^ 5 * x ^ 2 - 1))
+  set B := (-X ^ 4 * q ^ 3 * x + X ^ 3 * q ^ 5 * x ^ 2 + X ^ 3 * q ^ 2 * x + X ^ 3 * q ^ 2
+    - X ^ 2 * q ^ 4 * x ^ 2 - X ^ 2 * q ^ 4 * x - X ^ 2 * q ^ 2 * x - X ^ 2 * q * x - X ^ 2 * q
+    + X * q ^ 4 * x ^ 2 + X * q ^ 3 * x ^ 2 + X * q ^ 3 * x + X * q + X - q ^ 2 * x) * h0
+  set C := (q ^ 2 * x - X) * (q * x * X - 1) * h1
+  linear_combination (A * (q * B - C * (q * p))) * hX2 - (A * C) * hq
+
 set_option maxHeartbeats 8000000 in
-/-- **Local identity, bulk (`n ≥ 3`).** After the shared core products are factored
-out this is one Laurent-polynomial identity in `q, x, qⁿ, hₙ, h_{n+1}`. -/
-theorem local_step_bulk {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (m : ℕ) :
-    fiveTwoSummand q x (m + 3) = certG q x (m + 3 + 1) - certG q x (m + 3) := by
+/-- **Local identity, bulk (`n ≥ 3`).** Over any `[CommRing K]` with `q * p = 1` and `x * y = 1`,
+after clearing the unit factors `q^3 · x^3 · (q^{m+4})^2 · q`, this is one polynomial identity. -/
+theorem local_step_bulk {q p x y : K} (hq : q * p = 1) (hx : x * y = 1) (m : ℕ) :
+    fiveTwoSummand q x (m + 3) = certG q p x y (m + 3 + 1) - certG q p x y (m + 3) := by
+  have hq2 : q ^ 2 * p ^ 2 = 1 := mul_pow_inv_one hq 2
+  have hq3 : q ^ 3 * p ^ 3 = 1 := mul_pow_inv_one hq 3
+  have hx3 : x ^ 3 * y ^ 3 = 1 := mul_pow_inv_one hx 3
+  have hXm3 : q ^ (m + 3) * p ^ (m + 3) = 1 := mul_pow_inv_one hq (m + 3)
+  have hXm4 : q ^ (m + 3 + 1) * p ^ (m + 3 + 1) = 1 := mul_pow_inv_one hq (m + 3 + 1)
+  have hunit : (q ^ 3 * x ^ 4 * (q * (q ^ (m + 3 + 1)) ^ 2)) *
+      (p ^ 3 * y ^ 4 * (p * (p ^ (m + 3 + 1)) ^ 2)) = 1 := by
+    have hx4 : x ^ 4 * y ^ 4 = 1 := mul_pow_inv_one hx 4
+    have hX2 : (q ^ (m + 3 + 1)) ^ 2 * (p ^ (m + 3 + 1)) ^ 2 = 1 := mul_pow_inv_one hXm4 2
+    linear_combination (x ^ 4 * y ^ 4 * (q * p * ((q ^ (m + 3 + 1)) ^ 2 * (p ^ (m + 3 + 1)) ^ 2))) * hq3
+      + (q * p * ((q ^ (m + 3 + 1)) ^ 2 * (p ^ (m + 3 + 1)) ^ 2)) * hx4
+      + ((q ^ (m + 3 + 1)) ^ 2 * (p ^ (m + 3 + 1)) ^ 2) * hq + hX2
+  apply eq_of_mul_unit_cancel hunit
   unfold fiveTwoSummand certG
-  rw [colourQ_core0, colourQ_core1 hq hx, colourQ_core2 hq hx, colourQ_core3 hq hx,
-    certR_succ, certR_core hq hx, show m + 3 + 1 + 1 = (m + 3) + 2 by ring, masbaumH_rec q (m + 3)]
+  rw [colourQ_core0 hx, colourQ_core1 hq hx, colourQ_core2 hq hx, colourQ_core3 hq hx,
+    certR_succ, certR_core hq, show m + 3 + 1 + 1 = (m + 3) + 2 by ring, masbaumH_rec q (m + 3)]
+  have hc0 : x ^ 3 * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)) * (1 - y * q ^ (m + 3))) =
+      (x - q ^ (m + 1)) * (x - q ^ (m + 2)) * (x - q ^ (m + 3)) := by
+    have e1 : x * (1 - y * q ^ (m + 1)) = x - q ^ (m + 1) := by linear_combination -q ^ (m + 1) * hx
+    have e2 : x * (1 - y * q ^ (m + 2)) = x - q ^ (m + 2) := by linear_combination -q ^ (m + 2) * hx
+    have e3 : x * (1 - y * q ^ (m + 3)) = x - q ^ (m + 3) := by linear_combination -q ^ (m + 3) * hx
+    calc x ^ 3 * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)) * (1 - y * q ^ (m + 3)))
+        = (x * (1 - y * q ^ (m + 1))) * (x * (1 - y * q ^ (m + 2))) * (x * (1 - y * q ^ (m + 3))) := by ring
+      _ = _ := by rw [e1, e2, e3]
+  have hc1 : x ^ 3 * ((1 - y) * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)))) =
+      (x - 1) * (x - q ^ (m + 1)) * (x - q ^ (m + 2)) := by
+    have e0 : x * (1 - y) = x - 1 := by linear_combination -hx
+    have e1 : x * (1 - y * q ^ (m + 1)) = x - q ^ (m + 1) := by linear_combination -q ^ (m + 1) * hx
+    have e2 : x * (1 - y * q ^ (m + 2)) = x - q ^ (m + 2) := by linear_combination -q ^ (m + 2) * hx
+    calc x ^ 3 * ((1 - y) * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2))))
+        = (x * (1 - y)) * (x * (1 - y * q ^ (m + 1))) * (x * (1 - y * q ^ (m + 2))) := by ring
+      _ = _ := by rw [e0, e1, e2]
+  have hc2 : q * x ^ 3 * ((1 - y * p) * (1 - y) * (1 - y * q ^ (m + 1))) =
+      (q * x - 1) * (x - 1) * (x - q ^ (m + 1)) := by
+    have e0 : x * (1 - y) = x - 1 := by linear_combination -hx
+    have e1 : x * (1 - y * q ^ (m + 1)) = x - q ^ (m + 1) := by linear_combination -q ^ (m + 1) * hx
+    have ep : q * x * (1 - y * p) = q * x - 1 := by linear_combination -(q * p) * hx - hq
+    calc q * x ^ 3 * ((1 - y * p) * (1 - y) * (1 - y * q ^ (m + 1)))
+        = (q * x * (1 - y * p)) * (x * (1 - y)) * (x * (1 - y * q ^ (m + 1))) := by ring
+      _ = _ := by rw [ep, e0, e1]
+  have hc3 : q ^ 3 * x ^ 3 * ((1 - y * p ^ 2) * (1 - y * p) * (1 - y)) =
+      (q ^ 2 * x - 1) * (q * x - 1) * (x - 1) := by
+    have e0 : x * (1 - y) = x - 1 := by linear_combination -hx
+    have ep1 : q * x * (1 - y * p) = q * x - 1 := by linear_combination -(q * p) * hx - hq
+    have ep2 : q ^ 2 * x * (1 - y * p ^ 2) = q ^ 2 * x - 1 := by
+      linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    calc q ^ 3 * x ^ 3 * ((1 - y * p ^ 2) * (1 - y * p) * (1 - y))
+        = (q ^ 2 * x * (1 - y * p ^ 2)) * (q * x * (1 - y * p)) * (x * (1 - y)) := by ring
+      _ = _ := by rw [ep2, ep1, e0]
+  have hstep : x * (1 - y * q ^ (m + 3) * p ^ 2) = x - q ^ (m + 1) := by
+    have e1 : y * q ^ (m + 3) * p ^ 2 = y * q ^ (m + 1) := by
+      rw [show m + 3 = (m + 1) + 2 by ring, pow_add]
+      linear_combination (y * q ^ (m + 1)) * hq2
+    rw [e1]; linear_combination -q ^ (m + 1) * hx
+  set h2 := q * (1 + q - q ^ (m + 3 + 2) + q ^ (2 * (m + 3) + 4)) * masbaumH q (m + 3 + 1)
+    - q ^ 3 * (1 - q ^ (m + 3 + 1)) * masbaumH q (m + 3) with hh2
+  have hw4 := clear_certW hq hXm4 (x := x) (h0 := masbaumH q (m + 3 + 1)) (h1 := h2)
+  have hw3 := clear_certW hq hXm3 (x := x)
+    (h0 := masbaumH q (m + 3)) (h1 := masbaumH q (m + 3 + 1))
+  have hstep_pow : q * (q ^ (m + 3 + 1)) ^ 2 = q ^ 2 * (q * (q ^ (m + 3)) ^ 2) := by
+    rw [pow_succ]; ring
+  have hL :
+      q ^ 3 * x ^ 4 * (q * (q ^ (m + 3 + 1)) ^ 2) *
+        (fiveTwoCoeff 0 q x * (masbaumH q (m + 3) *
+            ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3) * coreP q x m * coreM q y m *
+              ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)) * (1 - y * q ^ (m + 3)))))
+          + fiveTwoCoeff 1 q x * (masbaumH q (m + 3) *
+            ((1 - x * q ^ 2) * (1 - x * q ^ 3) * (1 - y) * coreP q x m * coreM q y m *
+              ((1 - x * q ^ (m + 4)) * (1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)))))
+          + fiveTwoCoeff 2 q x * (masbaumH q (m + 3) *
+            ((1 - x * q ^ 3) * (1 - y * p) * (1 - y) * coreP q x m * coreM q y m *
+              ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - y * q ^ (m + 1)))))
+          + fiveTwoCoeff 3 q x * (masbaumH q (m + 3) *
+            ((1 - y * p ^ 2) * (1 - y * p) * (1 - y) * coreP q x m * coreM q y m *
+              ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x * q ^ (m + 6)))))) =
+      q ^ 3 * x * (q * (q ^ (m + 3 + 1)) ^ 2) * coreP q x m * coreM q y m * masbaumH q (m + 3) *
+        (fiveTwoCoeff 0 q x * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3) *
+            (x ^ 3 * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)) * (1 - y * q ^ (m + 3)))))
+          + fiveTwoCoeff 1 q x * ((1 - x * q ^ 2) * (1 - x * q ^ 3) * (1 - x * q ^ (m + 4)) *
+            (x ^ 3 * ((1 - y) * ((1 - y * q ^ (m + 1)) * (1 - y * q ^ (m + 2)))))))
+        + q ^ 2 * x * (q * (q ^ (m + 3 + 1)) ^ 2) * coreP q x m * coreM q y m * masbaumH q (m + 3) *
+          (fiveTwoCoeff 2 q x * ((1 - x * q ^ 3) * (1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) *
+            (q * x ^ 3 * ((1 - y * p) * (1 - y) * (1 - y * q ^ (m + 1))))))
+        + x * (q * (q ^ (m + 3 + 1)) ^ 2) * coreP q x m * coreM q y m * masbaumH q (m + 3) *
+          (fiveTwoCoeff 3 q x * ((1 - x * q ^ (m + 4)) * (1 - x * q ^ (m + 5)) * (1 - x * q ^ (m + 6)) *
+            (q ^ 3 * x ^ 3 * ((1 - y * p ^ 2) * (1 - y * p) * (1 - y))))) := by ring
+  have hR :
+      q ^ 3 * x ^ 4 * (q * (q ^ (m + 3 + 1)) ^ 2) *
+        (x * ((1 - y * p ^ 2) * (1 - y * p) * (1 - y) * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3))
+            * coreP q x m * coreM q y m * ((1 - y * q ^ (m + 3) * p ^ 2) * (1 - x * q ^ (m + 3 + 1))))
+            * certW q p x (q ^ (m + 3 + 1)) (p ^ (m + 3 + 1)) (masbaumH q (m + 3 + 1)) h2
+          - x * ((1 - y * p ^ 2) * (1 - y * p) * (1 - y) * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3))
+            * coreP q x m * coreM q y m)
+            * certW q p x (q ^ (m + 3)) (p ^ (m + 3)) (masbaumH q (m + 3)) (masbaumH q (m + 3 + 1))) =
+      x * ((1 - x * q) * (1 - x * q ^ 2) * (1 - x * q ^ 3)) * coreP q x m * coreM q y m *
+        (q ^ 3 * x ^ 3 * ((1 - y * p ^ 2) * (1 - y * p) * (1 - y))) *
+        ((x * (1 - y * q ^ (m + 3) * p ^ 2)) * (1 - x * q ^ (m + 3 + 1)) *
+          (q * (q ^ (m + 3 + 1)) ^ 2 * certW q p x (q ^ (m + 3 + 1)) (p ^ (m + 3 + 1)) (masbaumH q (m + 3 + 1)) h2)
+          - x * q ^ 2 * (q * (q ^ (m + 3)) ^ 2 * certW q p x (q ^ (m + 3)) (p ^ (m + 3))
+            (masbaumH q (m + 3)) (masbaumH q (m + 3 + 1)))) := by
+    rw [hstep_pow]; ring
+  rw [hL, hR, hc0, hc1, hc2, hc3, hstep, hw4, hw3, hh2]
+  have h2m : q ^ (2 * (m + 3) + 4) = (q ^ m) ^ 2 * q ^ 10 := by
+    rw [show 2 * (m + 3) + 4 = m + m + 10 by omega, pow_add, pow_add, sq]
+  have hm5 : q ^ (m + 3 + 2) = q ^ m * q ^ 5 := by
+    rw [show m + 3 + 2 = m + 5 by omega, pow_add]
+  have hm4 : q ^ (m + 3 + 1) = q ^ m * q ^ 4 := by
+    rw [show m + 3 + 1 = m + 4 by omega, pow_add]
+  rw [h2m, hm5, hm4]
+  simp only [fiveTwoCoeff, pow_add]
   generalize coreP q x m = P
-  generalize coreM q x m = M
+  generalize coreM q y m = M
   generalize masbaumH q (m + 3) = h0
   generalize masbaumH q (m + 3 + 1) = h1
-  simp only [fiveTwoCoeff, certW]
-  field_simp
+  generalize q ^ m = Q
   ring
 
 set_option maxHeartbeats 8000000 in
 /-- **Local identity, boundary (`n = 0, 1, 2`).** -/
-theorem local_step_low {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (n : ℕ) (hn : n < 3) :
-    fiveTwoSummand q x n = certG q x (n + 1) - certG q x n := by
+theorem local_step_low {q p x y : K} (hq : q * p = 1) (hx : x * y = 1) (n : ℕ) (hn : n < 3) :
+    fiveTwoSummand q x n = certG q p x y (n + 1) - certG q p x y n := by
+  have hq2 : q ^ 2 * p ^ 2 = 1 := mul_pow_inv_one hq 2
+  have hq3 : q ^ 3 * p ^ 3 = 1 := mul_pow_inv_one hq 3
+  have hi0 : Ring.inverse x = y := ringInverse_of_mul_eq_one hx
+  have hi1 : Ring.inverse (q * x) = p * y :=
+    ringInverse_of_mul_eq_one (by linear_combination (x * y) * hq + hx)
+  have hi2 : Ring.inverse (q ^ 2 * x) = p ^ 2 * y :=
+    ringInverse_of_mul_eq_one (by linear_combination (x * y) * hq2 + hx)
+  have hi3 : Ring.inverse (q ^ 3 * x) = p ^ 3 * y :=
+    ringInverse_of_mul_eq_one (by linear_combination (x * y) * hq3 + hx)
   unfold fiveTwoSummand certG
   rw [masbaumH_rec q n]
   generalize masbaumH q n = h0
   generalize masbaumH q (n + 1) = h1
-  interval_cases n <;>
-  · simp only [colourQ, Ring.inverse_eq_inv', certR, Finset.prod_range_succ, Finset.prod_range_zero, fiveTwoCoeff, certW,
-      mul_inv, one_mul, pow_zero, zero_add, mul_one, pow_one]
-    field_simp
-    ring
+  set h2 := q * (1 + q - q ^ (n + 2) + q ^ (2 * n + 4)) * h1 - q ^ 3 * (1 - q ^ (n + 1)) * h0 with hh2
+  have hunit : (q ^ 7 * x ^ 2) * (p ^ 7 * y ^ 2) = 1 := by
+    have hq7 : q ^ 7 * p ^ 7 = 1 := mul_pow_inv_one hq 7
+    have hx2 : x ^ 2 * y ^ 2 = 1 := mul_pow_inv_one hx 2
+    linear_combination (x ^ 2 * y ^ 2) * hq7 + hx2
+  apply eq_of_mul_unit_cancel hunit
+  interval_cases n
+  · simp only [colourQ, certR, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, pow_zero, zero_add, mul_one, pow_one]
+    have hw1 := clear_certW hq hq (x := x) (h0 := h1) (h1 := h2)
+    have hw0 := clear_certW hq (show (1 : K) * 1 = 1 by ring) (x := x) (h0 := h0) (h1 := h1)
+    have hL0 : q ^ 7 * x ^ 2 * (x * ((1 - y * p ^ 2) * (1 - x * q)) *
+        certW q p x q p h1 h2 - x * certW q p x 1 1 h0 h1) =
+        q ^ 2 * x ^ 2 * (q ^ 2 * x * (1 - y * p ^ 2)) * (1 - x * q) *
+          (q * q ^ 2 * certW q p x q p h1 h2) -
+        q ^ 6 * x ^ 3 * (q * 1 ^ 2 * certW q p x 1 1 h0 h1) := by ring
+    have ep2 : q ^ 2 * x * (1 - y * p ^ 2) = q ^ 2 * x - 1 := by
+      linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    rw [hL0, ep2, hw1, hw0, hh2]; simp only [fiveTwoCoeff]; ring
+  · simp only [colourQ, hi0, hi1, hi2, hi3, certR, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, pow_zero, zero_add, mul_one, pow_one, Nat.reduceAdd]
+    have hw2 := clear_certW hq hq2 (x := x) (h0 := h1) (h1 := h2)
+    have hw1 := clear_certW hq hq (x := x) (h0 := h0) (h1 := h1)
+    have ep0 : x * (1 - y * q) = x - q := by linear_combination -q * hx
+    have ep1 : x * (1 - p * y * q) = x - 1 := by linear_combination -(q * p) * hx - hq
+    have ep2 : q * x * (1 - p ^ 2 * y * q) = q * x - 1 := by
+      linear_combination -(q * p) * (q * p) * hx - (q * p + 1) * hq
+    have ep3 : q ^ 2 * x * (1 - p ^ 3 * y * q) = q ^ 2 * x - 1 := by
+      have h31 : q ^ 2 * (p ^ 3 * q) = 1 := by linear_combination (q ^ 2 * p ^ 2) * hq + hq2
+      linear_combination -(q ^ 2 * (p ^ 3 * q)) * hx - h31
+    have er0 : q ^ 2 * x * (1 - y * p ^ 2) = q ^ 2 * x - 1 := by
+      linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    have er1 : q * x * (1 - y * q * p ^ 2) = q * x - 1 := by
+      linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    apply eq_of_mul_unit_cancel hq
+    have hL1 : q * (q ^ 7 * x ^ 2 *
+        (fiveTwoCoeff 0 q x * (h0 * ((1 - x * q) * (1 - y * q))) +
+          fiveTwoCoeff 1 q x * (h0 * ((1 - q * x * q) * (1 - p * y * q))) +
+          fiveTwoCoeff 2 q x * (h0 * ((1 - q ^ 2 * x * q) * (1 - p ^ 2 * y * q))) +
+          fiveTwoCoeff 3 q x * (h0 * ((1 - q ^ 3 * x * q) * (1 - p ^ 3 * y * q))))) =
+        q ^ 8 * x * h0 * (fiveTwoCoeff 0 q x * (1 - x * q) * (x * (1 - y * q)) +
+          fiveTwoCoeff 1 q x * (1 - q * x * q) * (x * (1 - p * y * q))) +
+        q ^ 7 * x * h0 * (fiveTwoCoeff 2 q x * (1 - q ^ 2 * x * q) * (q * x * (1 - p ^ 2 * y * q))) +
+        q ^ 6 * x * h0 * (fiveTwoCoeff 3 q x * (1 - q ^ 3 * x * q) * (q ^ 2 * x * (1 - p ^ 3 * y * q))) := by ring
+    have hR1 : q * (q ^ 7 * x ^ 2 *
+        (x * ((1 - y * p ^ 2) * (1 - x * q) * ((1 - y * q * p ^ 2) * (1 - x * q ^ 2))) *
+            certW q p x (q ^ 2) (p ^ 2) h1 h2 -
+          x * ((1 - y * p ^ 2) * (1 - x * q)) * certW q p x q p h0 h1)) =
+        x * (q ^ 2 * x * (1 - y * p ^ 2)) * (1 - x * q) *
+          ((q * x * (1 - y * q * p ^ 2)) * (1 - x * q ^ 2) *
+              (q * (q ^ 2) ^ 2 * certW q p x (q ^ 2) (p ^ 2) h1 h2) -
+            q ^ 3 * x * (q * q ^ 2 * certW q p x q p h0 h1)) := by ring
+    rw [hL1, hR1, ep0, ep1, ep2, ep3, er0, er1, hw2, hw1, hh2]
+    simp only [fiveTwoCoeff]; ring
+  · simp only [colourQ, hi0, hi1, hi2, hi3, certR, Finset.prod_range_succ, Finset.prod_range_zero,
+      one_mul, pow_zero, zero_add, mul_one, pow_one, Nat.reduceAdd]
+    have hw3 := clear_certW hq hq3 (x := x) (h0 := h1) (h1 := h2)
+    have hw2 := clear_certW hq hq2 (x := x) (h0 := h0) (h1 := h1)
+    have e0a : x * (1 - y * q) = x - q := by linear_combination -q * hx
+    have e0b : x * (1 - y * q ^ 2) = x - q ^ 2 := by linear_combination -q ^ 2 * hx
+    have e1a : x * (1 - p * y * q) = x - 1 := by linear_combination -(q * p) * hx - hq
+    have e1b : x * (1 - p * y * q ^ 2) = x - q := by linear_combination -(q ^ 2 * p) * hx - q * hq
+    have e2a : q * x * (1 - p ^ 2 * y * q) = q * x - 1 := by linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    have e2b : x * (1 - p ^ 2 * y * q ^ 2) = x - 1 := by linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    have e3a : q ^ 2 * x * (1 - p ^ 3 * y * q) = q ^ 2 * x - 1 := by linear_combination -(q ^ 3 * p ^ 3) * hx - hq3
+    have e3b : q * x * (1 - p ^ 3 * y * q ^ 2) = q * x - 1 := by linear_combination -(q ^ 3 * p ^ 3) * hx - hq3
+    have er0 : q ^ 2 * x * (1 - y * p ^ 2) = q ^ 2 * x - 1 := by linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    have er1 : q * x * (1 - y * q * p ^ 2) = q * x - 1 := by linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    have er2 : x * (1 - y * q ^ 2 * p ^ 2) = x - 1 := by linear_combination -(q ^ 2 * p ^ 2) * hx - hq2
+    have hunit2 : (q ^ 3 * x) * (p ^ 3 * y) = 1 := by linear_combination (x * y) * hq3 + hx
+    apply eq_of_mul_unit_cancel hunit2
+    have hL2 : q ^ 3 * x * (q ^ 7 * x ^ 2 *
+        (fiveTwoCoeff 0 q x * (h0 * ((1 - x * q) * (1 - y * q) * ((1 - x * q ^ 2) * (1 - y * q ^ 2)))) +
+          fiveTwoCoeff 1 q x * (h0 * ((1 - q * x * q) * (1 - p * y * q) * ((1 - q * x * q ^ 2) * (1 - p * y * q ^ 2)))) +
+          fiveTwoCoeff 2 q x * (h0 * ((1 - q ^ 2 * x * q) * (1 - p ^ 2 * y * q) * ((1 - q ^ 2 * x * q ^ 2) * (1 - p ^ 2 * y * q ^ 2)))) +
+          fiveTwoCoeff 3 q x * (h0 * ((1 - q ^ 3 * x * q) * (1 - p ^ 3 * y * q) * ((1 - q ^ 3 * x * q ^ 2) * (1 - p ^ 3 * y * q ^ 2)))))) =
+        q ^ 10 * x * h0 * (fiveTwoCoeff 0 q x * (1 - x * q) * (1 - x * q ^ 2) * (x * (1 - y * q)) * (x * (1 - y * q ^ 2)) +
+          fiveTwoCoeff 1 q x * (1 - q * x * q) * (1 - q * x * q ^ 2) * (x * (1 - p * y * q)) * (x * (1 - p * y * q ^ 2))) +
+        q ^ 9 * x * h0 * (fiveTwoCoeff 2 q x * (1 - q ^ 2 * x * q) * (1 - q ^ 2 * x * q ^ 2) * (q * x * (1 - p ^ 2 * y * q)) * (x * (1 - p ^ 2 * y * q ^ 2))) +
+        q ^ 7 * x * h0 * (fiveTwoCoeff 3 q x * (1 - q ^ 3 * x * q) * (1 - q ^ 3 * x * q ^ 2) * (q ^ 2 * x * (1 - p ^ 3 * y * q)) * (q * x * (1 - p ^ 3 * y * q ^ 2))) := by ring
+    have hR2 : q ^ 3 * x * (q ^ 7 * x ^ 2 *
+        (x * ((1 - y * p ^ 2) * (1 - x * q) * ((1 - y * q * p ^ 2) * (1 - x * q ^ 2)) *
+              ((1 - y * q ^ 2 * p ^ 2) * (1 - x * q ^ 3))) *
+            certW q p x (q ^ 3) (p ^ 3) h1 h2 -
+          x * ((1 - y * p ^ 2) * (1 - x * q) * ((1 - y * q * p ^ 2) * (1 - x * q ^ 2))) *
+            certW q p x (q ^ 2) (p ^ 2) h0 h1)) =
+        x * (q ^ 2 * x * (1 - y * p ^ 2)) * (q * x * (1 - y * q * p ^ 2)) * (1 - x * q) * (1 - x * q ^ 2) *
+          ((x * (1 - y * q ^ 2 * p ^ 2)) * (1 - x * q ^ 3) *
+              (q * (q ^ 3) ^ 2 * certW q p x (q ^ 3) (p ^ 3) h1 h2) -
+            q ^ 2 * x * (q * (q ^ 2) ^ 2 * certW q p x (q ^ 2) (p ^ 2) h0 h1)) := by ring
+    rw [hL2, hR2, e0a, e0b, e1a, e1b, e2a, e2b, e3a, e3b, er0, er1, er2, hw3, hw2, hh2]
+    simp only [fiveTwoCoeff]; ring
 
-theorem local_step {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (n : ℕ) :
-    fiveTwoSummand q x n = certG q x (n + 1) - certG q x n := by
+theorem local_step {q p x y : K} (hq : q * p = 1) (hx : x * y = 1) (n : ℕ) :
+    fiveTwoSummand q x n = certG q p x y (n + 1) - certG q p x y n := by
   rcases Nat.lt_or_ge n 3 with h | h
   · exact local_step_low hq hx n h
   · obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le' h
@@ -511,36 +673,39 @@ theorem local_step {q x : K} (hq : q ≠ 0) (hx : x ≠ 0) (n : ℕ) :
 /-! ## The annihilation theorem -/
 
 /-- Past the colour, the tower's terms vanish, so the sum may be extended. -/
-theorem coloredJones52_eq_extended {q : K} (hq : q ≠ 0) {M L : ℕ} (hM : 1 ≤ M) (hL : M ≤ L) :
+theorem coloredJones52_eq_extended {q : K} (hq : IsUnit q) {M L : ℕ} (hM : 1 ≤ M) (hL : M ≤ L) :
     coloredJones52 q M = ∑ n ∈ range L, masbaumH q n * colourQ q (q ^ M) n := by
   unfold coloredJones52
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hL
   rw [Finset.sum_range_add]
   have : ∀ k ∈ range d, masbaumH q (M + k) * colourQ q (q ^ M) (M + k) = 0 := by
     intro k _
-    rw [colourQ_pow_eq_zero hq.isUnit hM (by omega), mul_zero]
+    rw [colourQ_pow_eq_zero hq hM (by omega), mul_zero]
   rw [Finset.sum_eq_zero this, add_zero]
 
-/-- **The `5₂` coloured Jones tower satisfies the order-3 recursion at every `q ≠ 0`**,
-roots of unity included, for every colour `N ≥ 0`:
+/-- **The explicit order-3 operator annihilates the coloured Jones tower of `5₂` at every unit
+`q` of every commutative ring**, roots of unity included, for every colour `N ≥ 0`:
 
     ∑_{j=0}^{3} a_j(q, q^N) · J_{N+j}(q) = rhs(q, q^N). -/
-theorem fiveTwoOperator_annihilates_field {q : K} (hq : q ≠ 0) :
+theorem fiveTwoOperator_annihilates {q : K} (hq : IsUnit q) :
     Annihilates (fiveTwoOperator (K := K)) q (coloredJones52 q) := by
+  obtain ⟨u, rfl⟩ := hq
+  have hqu : (u : K) * ((u⁻¹ : Kˣ) : K) = 1 := Units.mul_inv u
   intro N
-  show ∑ j ∈ range (3 + 1), fiveTwoCoeff j q (q ^ N) * coloredJones52 q (N + j)
-    = fiveTwoRhs q (q ^ N)
-  have hx : q ^ N ≠ 0 := pow_ne_zero _ hq
-  set x := q ^ N with hxdef
-  have h0 : fiveTwoCoeff 0 q x * coloredJones52 q (N + 0)
-      = fiveTwoCoeff 0 q x * ∑ n ∈ range (N + 3), masbaumH q n * colourQ q x n := by
+  show ∑ j ∈ range (3 + 1), fiveTwoCoeff j (u : K) ((u : K) ^ N) * coloredJones52 (u : K) (N + j)
+    = fiveTwoRhs (u : K) ((u : K) ^ N)
+  set x := (u : K) ^ N with hxdef
+  set y := ((u⁻¹ : Kˣ) : K) ^ N with hydef
+  have hx : x * y = 1 := mul_pow_inv_one hqu N
+  have h0 : fiveTwoCoeff 0 (u : K) x * coloredJones52 (u : K) (N + 0)
+      = fiveTwoCoeff 0 (u : K) x * ∑ n ∈ range (N + 3), masbaumH (u : K) n * colourQ (u : K) x n := by
     rcases Nat.eq_zero_or_pos N with hN | hN
     · subst hN; simp [hxdef, fiveTwoCoeff]
-    · rw [add_zero, coloredJones52_eq_extended hq hN (L := N + 3) (by omega)]
+    · rw [add_zero, coloredJones52_eq_extended u.isUnit hN (L := N + 3) (by omega)]
   have hshift : ∀ i : ℕ, 1 ≤ N + i → i ≤ 3 →
-      coloredJones52 q (N + i) = ∑ n ∈ range (N + 3), masbaumH q n * colourQ q (q ^ i * x) n := by
+      coloredJones52 (u : K) (N + i) = ∑ n ∈ range (N + 3), masbaumH (u : K) n * colourQ (u : K) ((u : K) ^ i * x) n := by
     intro i h1 h3
-    rw [coloredJones52_eq_extended hq h1 (L := N + 3) (by omega), hxdef, ← pow_add, add_comm i N]
+    rw [coloredJones52_eq_extended u.isUnit h1 (L := N + 3) (by omega), hxdef, ← pow_add, add_comm i N]
   have h1 := hshift 1 (by omega) (by omega)
   have h2 := hshift 2 (by omega) (by omega)
   have h3 := hshift 3 (by omega) (by omega)
@@ -549,18 +714,23 @@ theorem fiveTwoOperator_annihilates_field {q : K} (hq : q ≠ 0) :
   rw [h0, h1, h2, h3]
   simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
   have hloc : ∀ n ∈ range (N + 3),
-      fiveTwoCoeff 0 q x * (masbaumH q n * colourQ q x n)
-        + fiveTwoCoeff 1 q x * (masbaumH q n * colourQ q (q * x) n)
-        + fiveTwoCoeff 2 q x * (masbaumH q n * colourQ q (q ^ 2 * x) n)
-        + fiveTwoCoeff 3 q x * (masbaumH q n * colourQ q (q ^ 3 * x) n)
-      = certG q x (n + 1) - certG q x n := fun n _ => local_step hq hx n
-  rw [Finset.sum_congr rfl hloc, Finset.sum_range_sub, hxdef, certG_top hq N,
-    certG_zero hq hx]
+      fiveTwoCoeff 0 (u : K) x * (masbaumH (u : K) n * colourQ (u : K) x n)
+        + fiveTwoCoeff 1 (u : K) x * (masbaumH (u : K) n * colourQ (u : K) ((u : K) * x) n)
+        + fiveTwoCoeff 2 (u : K) x * (masbaumH (u : K) n * colourQ (u : K) ((u : K) ^ 2 * x) n)
+        + fiveTwoCoeff 3 (u : K) x * (masbaumH (u : K) n * colourQ (u : K) ((u : K) ^ 3 * x) n)
+      = certG (u : K) ((u⁻¹ : Kˣ) : K) x y (n + 1) - certG (u : K) ((u⁻¹ : Kˣ) : K) x y n :=
+    fun n _ => local_step hqu hx n
+  rw [Finset.sum_congr rfl hloc, Finset.sum_range_sub, hxdef, hydef, certG_top hqu N,
+    certG_zero hqu]
   ring
 
-end Tower
+/-- `coloredJones52` is q-holonomic at every unit `q` of a nontrivial commutative ring, with an
+explicit witness. -/
+theorem coloredJones52_qholonomic [Nontrivial K] {q : K} (hq : IsUnit q) :
+    IsQHolonomic q (coloredJones52 q) :=
+  ⟨fiveTwoOperator, fiveTwoOperator_nontrivial q, fiveTwoOperator_annihilates hq⟩
 
-/-! ## From the field to every commutative ring -/
+end Tower
 
 section Ring
 
@@ -593,29 +763,6 @@ theorem map_fiveTwo_sum (f : A →+* B) {q : A} (hq : IsUnit q) (N : ℕ) :
     f (∑ j ∈ range (3 + 1), fiveTwoCoeff j q (q ^ N) * coloredJones52 q (N + j))
       = ∑ j ∈ range (3 + 1), fiveTwoCoeff j (f q) (f q ^ N) * coloredJones52 (f q) (N + j) := by
   simp only [map_sum, map_mul, map_fiveTwoCoeff, map_coloredJones52 f hq, map_pow]
-
-/-- **The explicit order-3 operator annihilates the coloured Jones tower of `5₂` at every unit
-`q` of every commutative ring**, roots of unity included. -/
-theorem fiveTwoOperator_annihilates {q : A} (hq : IsUnit q) :
-    Annihilates (fiveTwoOperator (K := A)) q (coloredJones52 q) := by
-  obtain ⟨u, rfl⟩ := hq
-  intro N
-  show ∑ j ∈ range (3 + 1), fiveTwoCoeff j (u : A) ((u : A) ^ N) * coloredJones52 (u : A) (N + j)
-    = fiveTwoRhs (u : A) ((u : A) ^ N)
-  have key := atUnit_eq_of_field
-    (x := ∑ j ∈ range (3 + 1),
-      fiveTwoCoeff j (T 1 : ℤ[T;T⁻¹]) (T 1 ^ N) * coloredJones52 (T 1) (N + j))
-    (y := fiveTwoRhs (T 1) (T 1 ^ N))
-    (by
-      rw [map_fiveTwo_sum _ isUnit_T_one, map_fiveTwoRhs, map_pow]
-      exact fiveTwoOperator_annihilates_field genericQ_ne_zero N) u
-  rwa [map_fiveTwo_sum _ isUnit_T_one, map_fiveTwoRhs, map_pow, atUnit_T] at key
-
-/-- `coloredJones52` is q-holonomic at every unit `q` of a nontrivial commutative ring, with an
-explicit witness. -/
-theorem coloredJones52_qholonomic [Nontrivial A] {q : A} (hq : IsUnit q) :
-    IsQHolonomic q (coloredJones52 q) :=
-  ⟨fiveTwoOperator, fiveTwoOperator_nontrivial q, fiveTwoOperator_annihilates hq⟩
 
 end Ring
 

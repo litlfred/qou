@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  qou — Content-type pre-commit linting gateway (Process_PrecommitContentLint)
+
+  Source of truth: this file. Open it in bpmn.io or any BPMN 2.0 tool.
+
+  Owner directive, 2026-12-30 12:27-12:28Z (issue #21695 follow-up):
+  "can we add a linter (if not there) for authors on commit to catch these bugs?"
+  "(depends on type of content... so general process, with specific tools) (add to KG)"
+
+  Implemented at commit time by scripts/pretooluse-bash-dispatch.sh, with
+  diff-scoped pre-merge backstops in scripts/paper-preflight.sh /
+  scripts/strangler-ratchet-diff.py and shrink-only post-merge ratchets in
+  scripts/lint-gates.sh. Each hook carries a `# bpmn-node:` back-reference here.
+-->
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+                  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+                  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+                  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+                  xmlns:bootstrap.processes="https://litlfred.github.io/bootstrap/0.1.0/processes/ns#"
+                  xmlns:cat-harness.processes="https://litlfred.github.io/cat-harness/0.1.0/processes/ns#"
+                  id="Definitions_PrecommitContentLint"
+                  targetNamespace="https://litlfred.github.io/qou/workflows"
+                  exporter="qou" exporterVersion="1">
+
+  <bpmn:collaboration id="Collaboration_PrecommitContentLint">
+    <bpmn:participant id="Participant_PrecommitContentLint" name="Pre-commit content lint: route staged changes by content type to specific linters" processRef="Process_PrecommitContentLint" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_PrecommitContentLint" name="Pre-commit content lint: route staged changes by content type to specific linters" isExecutable="false">
+    <bpmn:documentation>Inspect the paths staged or modified in an authoring commit, route each content type (`folio/**/*.ts` block manifests, `folio/**/*.md` narrative prose, `computations/**` probes and witnesses, `*.lean` and ratchet baselines, `beans/defs/*.md` work items, and any deletions) in parallel to its dedicated fast linter, return one combined warn-only diagnostic to the authoring agent before push, and backstop publication-breaking defects in diff-scoped preflight (`scripts/paper-preflight.sh`, `scripts/strangler-ratchet-diff.py`) and post-merge shrink-only ratchets (`scripts/lint-gates.sh`).
+
+WHY ONE GENERAL PROCESS WITH SPECIFIC TOOLS (owner, 2026-12-30 12:28Z). Each content representation in `qou` fails in its own way: single-backslash LaTeX macros inside TypeScript manifest strings (`\mathrm`, `\tau`) crash `site-publish.yml` `JSON.parse` (#21695) or silently become ASCII control bytes; narrative Markdown leaks formalisation talk; Python probes leak `float64` literals; Lean files cross ring-first boundaries; file removals bypass the Recycle Bin. A monolithic full-repo gate on every commit would be too slow, while unconnected ad-hoc scripts go unrun. Routing by staged content type through one dispatcher (`scripts/pretooluse-bash-dispatch.sh`) runs only the matching `< 1s` checks on each commit and gives every new content linter one place to plug into the Knowledge Graph.</bpmn:documentation>
+    <bpmn:extensionElements>
+      <cat-harness.processes:policy enforcement="advisory" />
+    </bpmn:extensionElements>
+    <bpmn:laneSet id="Process_PrecommitContentLint_LaneSet">
+      <bpmn:lane id="Lane_AuthorAgent" name="Authoring agent (PreToolUse commit dispatcher)">
+        <bpmn:documentation>Runs `scripts/pretooluse-bash-dispatch.sh` automatically on `git commit`, classifying touched paths by content type, invoking matching warn-only checks in parallel, and amending any flagged defect before push.</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="authoring-agent"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>StartEvent_Commit</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ClassifyPaths</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_ContentTypeFork</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_TsManifests</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_MdProse</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Compute</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_LeanRatchets</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Beans</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Deletions</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_ContentTypeJoin</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_EmitHookContext</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_BackstopGates" name="Preflight and post-merge ratchet runner">
+        <bpmn:documentation>Enforces diff-scoped publication safety on PRs touching `folio/` (`scripts/paper-preflight.sh --base`) or Lean/baselines (`scripts/strangler-ratchet-diff.py`), and tracks whole-repo shrink-only counts on `main` (`scripts/lint-gates.sh`).</bpmn:documentation>
+        <bpmn:extensionElements><bootstrap.processes:role ref="build-pipeline"/></bpmn:extensionElements>
+        <bpmn:flowNodeRef>Task_BackstopPreflight</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Verdict</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_Clean</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_FixAtSource</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+
+    <bpmn:startEvent id="StartEvent_Commit" name="Author runs&#10;git commit">
+      <bpmn:documentation>Triggered on `git commit` via BOTH standard git hooks (`.githooks/pre-commit`, auto-enabled by `scripts/session-start.d/15-enable-githooks.sh` via `core.hooksPath=.githooks`) AND `scripts/pretooluse-bash-dispatch.sh` (Claude Code `PreToolUse` hook), or when an author runs `precommit-content-lint` tools directly before committing.</bpmn:documentation>
+      <bpmn:outgoing>Flow_1</bpmn:outgoing>
+    </bpmn:startEvent>
+
+    <bpmn:serviceTask id="Task_ClassifyPaths" name="Classify staged paths&#10;by content type">
+      <bpmn:documentation>Inspect staged and modified paths from the repository root (`$here/..`, independent of shell working directory) to select the active content-type branches.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="precommit-content-lint" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_1</bpmn:incoming>
+      <bpmn:outgoing>Flow_2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:inclusiveGateway id="Gateway_ContentTypeFork" name="Touched content&#10;types">
+      <bpmn:documentation>Inclusive fork: activates every branch whose path pattern matches at least one touched file in the commit.</bpmn:documentation>
+      <bpmn:incoming>Flow_2</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ts</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Md</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Comp</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Lean</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Bean</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Del</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+
+    <bpmn:serviceTask id="Task_TsManifests" name="Block manifests&#10;(folio/**/*.ts)">
+      <bpmn:documentation>`scripts/precommit-ts-escape-warn.sh` -> `python3 scripts/check-ts-string-escapes.py --staged` (Tool `ts-string-escapes-check`). Catches invalid JSON escapes (`\mathrm`, `\alpha`, `\{`) that crash `lean-kg-ingest.ts` `JSON.parse` (#21695) or drop backslashes, and silent JS control-character LaTeX collisions (`\tau`, `\nu`, `\frac`, `\rho`, `\beta`, `\varphi`).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="precommit-content-lint" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Ts</bpmn:incoming>
+      <bpmn:outgoing>Flow_Ts2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_MdProse" name="Narrative prose&#10;(folio/meqou-*/**/*.md)">
+      <bpmn:documentation>Dual execution via `.githooks/pre-commit` (`scripts/precommit-voice-ratchet-warn.sh --git-hook`, staged files) and `scripts/pretooluse-bash-dispatch.sh` (`scripts/precommit-voice-ratchet-warn.sh`, PreToolUse JSON stdin) -> `folio/pipeline/voice-leak-ratchet.ts --dirs ... --files ...` across all 5 split `folio/meqou-*` volumes (`meqou-foundations`, `meqou-geometry-and-mass`, `meqou-standard-model`, `meqou-empirics`, `meqou-annexes`, plus legacy `quantum-observable-universe` when present). Flags L1–L5 regressions above the locked baseline: formalisation talk (L1), backticked identifiers (L2), first/second person (L3), premature q and forward links (L4), and internal project/audit/meta-drafting jargon including `L5:audit-meta` (`audit`, `unwanted terms`, `ledger`, `transparent accounting`, `honest obstruction/gap`, `Wave/Mission/Pillar/Target/Arm/Cluster`, `PR #`, `bean qou-`, `fake retirement`, `quarantine`, `ratchet`, `strangler`, `scorecard`, `worktree`).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="one-voice-audit" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Md</bpmn:incoming>
+      <bpmn:outgoing>Flow_Md2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_Compute" name="Compute &amp; witnesses&#10;(computations/**)">
+      <bpmn:documentation>`scripts/precommit-precision-warn.sh`, `precommit-tolerance-floor-warn.sh`, `precommit-tolerance-tautology-warn.sh`, and `precommit-bootstrap-order-warn.sh`. Flags `float64` literals, import-time `mp.dps`, tolerance floors sized to residuals, tautological assertions, and bootstrap inversions.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="compute-audit" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Comp</bpmn:incoming>
+      <bpmn:outgoing>Flow_Comp2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_LeanRatchets" name="Lean &amp; baselines&#10;(*.lean, *baseline*.json)">
+      <bpmn:documentation>`scripts/strangler-ratchet-diff.py --base HEAD --warn --quiet` and `scripts/precommit-ledger-shrink-warn.sh`. Flags new transcendental, base-ring, `MathlibExt`-namespace, divided-power, matrix-use, or local-classical crossings added by the commit.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="strangler-guard" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Lean</bpmn:incoming>
+      <bpmn:outgoing>Flow_Lean2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_Beans" name="Work items&#10;(beans/defs/*.md)">
+      <bpmn:documentation>`scripts/precommit-bean-id-warn.sh` (and `prebranch-bean-loss-warn.sh` on branch switches). Checks bean naming/frontmatter conventions and warns before unpushed bean edits are stranded.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="precommit-content-lint" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Bean</bpmn:incoming>
+      <bpmn:outgoing>Flow_Bean2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_Deletions" name="Deletions &amp; Recycle Bin&#10;(any D path)">
+      <bpmn:documentation>`scripts/fsh-guts-deletion-guard.py --hook`. Warns whenever tracked KG content is removed without a byte-identical copy on `cat/cat-harness/fsh-guts` or recorded owner consent.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="fsh-guts-recycle-bin" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Del</bpmn:incoming>
+      <bpmn:outgoing>Flow_Del2</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:inclusiveGateway id="Gateway_ContentTypeJoin">
+      <bpmn:incoming>Flow_Ts2</bpmn:incoming>
+      <bpmn:incoming>Flow_Md2</bpmn:incoming>
+      <bpmn:incoming>Flow_Comp2</bpmn:incoming>
+      <bpmn:incoming>Flow_Lean2</bpmn:incoming>
+      <bpmn:incoming>Flow_Bean2</bpmn:incoming>
+      <bpmn:incoming>Flow_Del2</bpmn:incoming>
+      <bpmn:outgoing>Flow_3</bpmn:outgoing>
+    </bpmn:inclusiveGateway>
+
+    <bpmn:serviceTask id="Task_EmitHookContext" name="Emit combined warn-only&#10;PreToolUse context">
+      <bpmn:documentation>Aggregate non-empty stdout/stderr across all active content-type checks into one JSON `{systemMessage, hookSpecificOutput.additionalContext}` response (always exit 0 at commit time so authors amend immediately without deadlocking hooks).</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="precommit-content-lint" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_3</bpmn:incoming>
+      <bpmn:outgoing>Flow_4</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:serviceTask id="Task_BackstopPreflight" name="Diff-scoped preflight &amp;&#10;lint-gates ratchet">
+      <bpmn:documentation>`scripts/paper-preflight.sh --base` runs `check-ts-string-escapes.py --base` (blocking new or `title:` escapes before merge), `scripts/strangler-ratchet-diff.py` blocks new strangler crossings, and `scripts/lint-gates.sh` holds `ts-string-escapes:title` (`0`) and `ts-string-escapes` to shrink-only baselines on `main`.</bpmn:documentation>
+      <bpmn:extensionElements>
+        <bootstrap.processes:skill ref="precommit-content-lint" />
+        <cat-harness.processes:bean op="note" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_4</bpmn:incoming>
+      <bpmn:outgoing>Flow_5</bpmn:outgoing>
+    </bpmn:serviceTask>
+
+    <bpmn:exclusiveGateway id="Gateway_Verdict" name="New defect?">
+      <bpmn:incoming>Flow_5</bpmn:incoming>
+      <bpmn:outgoing>Flow_Clean</bpmn:outgoing>
+      <bpmn:outgoing>Flow_Defect</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+
+    <bpmn:endEvent id="EndEvent_Clean" name="Clean across all&#10;touched content types">
+      <bpmn:incoming>Flow_Clean</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:endEvent id="EndEvent_FixAtSource" name="Fix at source &amp; regenerate&#10;(.jsonld / witness), never raise baseline">
+      <bpmn:documentation>Fix the escape, voice leak, precision literal, or boundary crossing in the touched file, regenerate any derived `.jsonld` node (`scripts/kg-update-check.sh`), and amend/commit before merge.</bpmn:documentation>
+      <bpmn:incoming>Flow_Defect</bpmn:incoming>
+    </bpmn:endEvent>
+
+    <bpmn:sequenceFlow id="Flow_1" sourceRef="StartEvent_Commit" targetRef="Task_ClassifyPaths" />
+    <bpmn:sequenceFlow id="Flow_2" sourceRef="Task_ClassifyPaths" targetRef="Gateway_ContentTypeFork" />
+    <bpmn:sequenceFlow id="Flow_Ts" name="folio/**/*.ts" sourceRef="Gateway_ContentTypeFork" targetRef="Task_TsManifests" />
+    <bpmn:sequenceFlow id="Flow_Md" name="folio/**/*.md" sourceRef="Gateway_ContentTypeFork" targetRef="Task_MdProse" />
+    <bpmn:sequenceFlow id="Flow_Comp" name="computations/**" sourceRef="Gateway_ContentTypeFork" targetRef="Task_Compute" />
+    <bpmn:sequenceFlow id="Flow_Lean" name="*.lean / baselines" sourceRef="Gateway_ContentTypeFork" targetRef="Task_LeanRatchets" />
+    <bpmn:sequenceFlow id="Flow_Bean" name="beans/defs/*.md" sourceRef="Gateway_ContentTypeFork" targetRef="Task_Beans" />
+    <bpmn:sequenceFlow id="Flow_Del" name="deletions" sourceRef="Gateway_ContentTypeFork" targetRef="Task_Deletions" />
+    <bpmn:sequenceFlow id="Flow_Ts2" sourceRef="Task_TsManifests" targetRef="Gateway_ContentTypeJoin" />
+    <bpmn:sequenceFlow id="Flow_Md2" sourceRef="Task_MdProse" targetRef="Gateway_ContentTypeJoin" />
+    <bpmn:sequenceFlow id="Flow_Comp2" sourceRef="Task_Compute" targetRef="Gateway_ContentTypeJoin" />
+    <bpmn:sequenceFlow id="Flow_Lean2" sourceRef="Task_LeanRatchets" targetRef="Gateway_ContentTypeJoin" />
+    <bpmn:sequenceFlow id="Flow_Bean2" sourceRef="Task_Beans" targetRef="Gateway_ContentTypeJoin" />
+    <bpmn:sequenceFlow id="Flow_Del2" sourceRef="Task_Deletions" targetRef="Gateway_ContentTypeJoin" />
+    <bpmn:sequenceFlow id="Flow_3" sourceRef="Gateway_ContentTypeJoin" targetRef="Task_EmitHookContext" />
+    <bpmn:sequenceFlow id="Flow_4" sourceRef="Task_EmitHookContext" targetRef="Task_BackstopPreflight" />
+    <bpmn:sequenceFlow id="Flow_5" sourceRef="Task_BackstopPreflight" targetRef="Gateway_Verdict" />
+    <bpmn:sequenceFlow id="Flow_Clean" name="0 new findings" sourceRef="Gateway_Verdict" targetRef="EndEvent_Clean" />
+    <bpmn:sequenceFlow id="Flow_Defect" name="finding added" sourceRef="Gateway_Verdict" targetRef="EndEvent_FixAtSource" />
+  </bpmn:process>
+
+  <bpmndi:BPMNDiagram id="BPMNDiagram_PrecommitContentLint">
+    <bpmndi:BPMNPlane id="BPMNPlane_PrecommitContentLint" bpmnElement="Collaboration_PrecommitContentLint">
+      <bpmndi:BPMNShape id="Participant_PrecommitContentLint_di" bpmnElement="Participant_PrecommitContentLint" isHorizontal="true">
+        <dc:Bounds x="100" y="40" width="1280" height="820" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_AuthorAgent_di" bpmnElement="Lane_AuthorAgent" isHorizontal="true">
+        <dc:Bounds x="130" y="40" width="1250" height="620" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_BackstopGates_di" bpmnElement="Lane_BackstopGates" isHorizontal="true">
+        <dc:Bounds x="130" y="660" width="1250" height="200" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="StartEvent_Commit_di" bpmnElement="StartEvent_Commit">
+        <dc:Bounds x="172" y="332" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_ClassifyPaths_di" bpmnElement="Task_ClassifyPaths">
+        <dc:Bounds x="250" y="310" width="140" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_ContentTypeFork_di" bpmnElement="Gateway_ContentTypeFork">
+        <dc:Bounds x="435" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_TsManifests_di" bpmnElement="Task_TsManifests">
+        <dc:Bounds x="550" y="60" width="160" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_MdProse_di" bpmnElement="Task_MdProse">
+        <dc:Bounds x="550" y="155" width="160" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Compute_di" bpmnElement="Task_Compute">
+        <dc:Bounds x="550" y="250" width="160" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_LeanRatchets_di" bpmnElement="Task_LeanRatchets">
+        <dc:Bounds x="550" y="345" width="160" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Beans_di" bpmnElement="Task_Beans">
+        <dc:Bounds x="550" y="440" width="160" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_Deletions_di" bpmnElement="Task_Deletions">
+        <dc:Bounds x="550" y="535" width="160" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_ContentTypeJoin_di" bpmnElement="Gateway_ContentTypeJoin">
+        <dc:Bounds x="775" y="325" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_EmitHookContext_di" bpmnElement="Task_EmitHookContext">
+        <dc:Bounds x="875" y="310" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Task_BackstopPreflight_di" bpmnElement="Task_BackstopPreflight">
+        <dc:Bounds x="875" y="720" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Gateway_Verdict_di" bpmnElement="Gateway_Verdict" isMarkerVisible="true">
+        <dc:Bounds x="1095" y="735" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_Clean_di" bpmnElement="EndEvent_Clean">
+        <dc:Bounds x="1232" y="692" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_FixAtSource_di" bpmnElement="EndEvent_FixAtSource">
+        <dc:Bounds x="1232" y="792" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"><di:waypoint x="208" y="350" /><di:waypoint x="250" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"><di:waypoint x="390" y="350" /><di:waypoint x="435" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ts_di" bpmnElement="Flow_Ts"><di:waypoint x="460" y="325" /><di:waypoint x="460" y="98" /><di:waypoint x="550" y="98" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Md_di" bpmnElement="Flow_Md"><di:waypoint x="460" y="325" /><di:waypoint x="460" y="192" /><di:waypoint x="550" y="192" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Comp_di" bpmnElement="Flow_Comp"><di:waypoint x="460" y="325" /><di:waypoint x="460" y="288" /><di:waypoint x="550" y="288" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Lean_di" bpmnElement="Flow_Lean"><di:waypoint x="485" y="350" /><di:waypoint x="550" y="382" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Bean_di" bpmnElement="Flow_Bean"><di:waypoint x="460" y="375" /><di:waypoint x="460" y="478" /><di:waypoint x="550" y="478" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Del_di" bpmnElement="Flow_Del"><di:waypoint x="460" y="375" /><di:waypoint x="460" y="572" /><di:waypoint x="550" y="572" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Ts2_di" bpmnElement="Flow_Ts2"><di:waypoint x="710" y="98" /><di:waypoint x="800" y="98" /><di:waypoint x="800" y="325" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Md2_di" bpmnElement="Flow_Md2"><di:waypoint x="710" y="192" /><di:waypoint x="800" y="192" /><di:waypoint x="800" y="325" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Comp2_di" bpmnElement="Flow_Comp2"><di:waypoint x="710" y="288" /><di:waypoint x="800" y="288" /><di:waypoint x="800" y="325" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Lean2_di" bpmnElement="Flow_Lean2"><di:waypoint x="710" y="382" /><di:waypoint x="775" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Bean2_di" bpmnElement="Flow_Bean2"><di:waypoint x="710" y="478" /><di:waypoint x="800" y="478" /><di:waypoint x="800" y="375" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Del2_di" bpmnElement="Flow_Del2"><di:waypoint x="710" y="572" /><di:waypoint x="800" y="572" /><di:waypoint x="800" y="375" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"><di:waypoint x="825" y="350" /><di:waypoint x="875" y="350" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"><di:waypoint x="955" y="390" /><di:waypoint x="955" y="720" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"><di:waypoint x="1035" y="760" /><di:waypoint x="1095" y="760" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Clean_di" bpmnElement="Flow_Clean"><di:waypoint x="1120" y="735" /><di:waypoint x="1120" y="710" /><di:waypoint x="1232" y="710" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_Defect_di" bpmnElement="Flow_Defect"><di:waypoint x="1120" y="785" /><di:waypoint x="1120" y="810" /><di:waypoint x="1232" y="810" /></bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

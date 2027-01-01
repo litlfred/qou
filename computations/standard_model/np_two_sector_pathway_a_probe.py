@@ -494,7 +494,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
 
         data: dict[str, Any] = {
             "fitted_parameters": 0,
-            "selection_status": "uniquely_selected_by_structural_laws_zero_fit",
+            "selection_status": "selected_closest_of_five_pathways_scored_2026_12_09",  # owner card 2026-12-31; audit docs/audits/2026-12-31-pathway-a1-obstruction-check.md
             "calibration_inputs": {
                 "q0_proton_85dps": fmt(q0, OUT_DPS),
                 "vol_4_1_85dps": fmt(vol_41, OUT_DPS),
