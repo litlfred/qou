@@ -153,7 +153,13 @@ def _main() -> int:
                     "(complex-volume 𝔙_b=log Z coeffs) to rel err ≤ 2e-11 (κ₁ 1e-23); "
                     "moment a₂ gives 0.885 ≠ κ₂=0.731 (the Z-vs-logZ category error). "
                     "No fit; no c_k wired; L2 2/7."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "asymptotic hbar->0 Ohtsuki cumulants of the 4_1 Kashaev "
+                "invariant at roots of unity; no substrate q0 read"
+            ),
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")
