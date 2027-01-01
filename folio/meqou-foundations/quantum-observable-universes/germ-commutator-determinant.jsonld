@@ -28,7 +28,7 @@
     "fermion",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.Foundations.Vol0ReebFourierGermCurvatureAndFibreGrowthClosureBridge.specht_probe_commutator_exact",
+  "leanRef": "qou:CommutingBraidPairs.probes_commute_iff",
   "text": "germ-commutator-determinant.md",
   "provenance": "authored"
 }

@@ -30,4 +30,4 @@ consequences follow.
 2. **Antisymmetry.** Swapping the two observers negates the curvature,
    $F_q \mapsto -F_q$: the curvature is a genuine $2$-form on the loop.
 
-For probes that are single crossings of neighbouring strands, [a determinant decides](#prop:germ-commutator-determinant) whether $F_q \neq 0$; independence of the two directions does not.
+For probes that are combinations of two neighbouring crossings, [a determinant decides](#prop:germ-commutator-determinant) whether $F_q \neq 0$. In larger probe spaces, independence of the two directions is not enough.

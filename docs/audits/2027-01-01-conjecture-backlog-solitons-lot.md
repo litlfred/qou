@@ -1,6 +1,6 @@
 # Conjecture backlog, solitons lot: twelve conjectures (2027-01-01)
 
-Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" text below is a proposal and needs the owner's card. Labels: **Lean** = proved in the files of this branch or already on main; **hand** = argued here, not in Lean; **cited** = classical result, source not re-read for this note; **reading** = physical identification.
+Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" text below is a proposal and needs the owner's card. The exact page text is the diff of two branches: `claude/reeb-least-action-germ-restated-2027-01-01` (3.1, 3.2, 3.6, 3.7) and `claude/fibre-instanton-vertex-restated-2027-01-01` (3.3, 3.4, 3.8, 3.10, 3.11). Where the wording here is shorter, the branch wins. The texts of 3.5 and 3.9 are not applied on a branch. Labels: **Lean** = proved in the files of this branch or already on main; **hand** = argued here, not in Lean; **cited** = classical result, source not re-read for this note; **reading** = physical identification.
 
 ## 1. Result
 
@@ -14,7 +14,7 @@ Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" t
 | `fibre-preserves-fpdim` | settled given N0 | in Lean on main; the Catalan count is cited | proposition, given N0 |
 | `germ-commutator-q-curvature-conjecture` | false as stated | commuting independent pair; the determinant criterion is on main | proposition (the criterion) |
 | `least-action-principle` | true for positive words, false for the third rule | degree = crossing count on any number of strands | proposition |
-| `adelic-least-action` | false in general (on main), true on the stabiliser set | Φ₈ is cancelling; exact computation for the rest | proposition on that set |
+| `adelic-least-action` | false in general (on main), true on the stabiliser set | Φ₈ is cancelling (Lean); exact computation for the rest | stays a conjecture, known cases corrected |
 | `vertex-is-exceptional-divisor` | mixed | item 3 is a cited theorem; the crossing is not a map of points | item 3 a cited result, items 1 and 2 a reading |
 | `brane-boundary-exceptional-object` | item 1 false above level 1, item 2 not well posed | level 1 for SU(2); failure at every higher level | item 1 a proposition at level 1 |
 | `cosimplicial-crossed-groupoid` | settled for twisted cocycles | `prop:twisted-cocycle-lift` on main | stays a conjecture for general gerbes only |
@@ -25,7 +25,7 @@ Bean `qou-cjs1` (parent `qou-cj90`). **No page is changed here.** Each "after" t
 |---|---|
 | `InvariantConnectionForm` | `contract_invariantForm`, `exists_normalised_form`, `exists_normalised_invariantForm_iff`, `not_exists_normalised_of_zero`, `normalised_unique_iff` |
 | `HaarForcesQuantumTwo` | `one_add_sq_mul_integral`, `isUnit_two_of_integral`, `no_integral_zmod_two` |
-| `CommutingBraidPairs` | `jucysMurphy_commute`, `jucysMurphy_independent`, `probes_commute`, `generators_not_commute` |
+| `CommutingBraidPairs` | `jucysMurphy_commute`, `jucysMurphy_independent`, `probes_commute`, `probes_commute_iff`, `generators_not_commute` |
 | `PositiveWordTraceDegree` | `normal_form`, `trace_degree`, `hasDegree_rules`, `HasDegree.unique`, `fewest_crossings_least_degree` |
 | `LeastTraceVersusDegree` | `least_trace_ne_least_degree`, `phi8_cancelling` |
 | `CrossingNotPointwise` | `crossing_pure_iff` |
@@ -96,7 +96,7 @@ Polynomial growth is axiom N0 of the definition, so it is not a conjecture about
 
 **After:** "Let two observations at a point have directions w_i = h(a_i σ₁ + b_i σ₂ + c_i) in the three-strand Hecke algebra, i = 1, 2. In the representation below their curvature is h²(a₁b₂ − a₂b₁) times a fixed matrix with an entry −1, so over an integral domain with q² ≠ 1 the observations disagree exactly when a₁b₂ ≠ a₂b₁. Independence alone is not enough for larger probe spaces: σ₁² and σ₂σ₁²σ₂ are independent and commute."
 
-The last sentence of the page ("Extending this non-vanishing theorem … remains open") is then removed, because the extension is false. "Exactly when" is direct: in the algebra itself [w₁, w₂] = h²(a₁b₂ − a₂b₁)·[σ₁, σ₂], and the representation shows [σ₁, σ₂] ≠ 0 (Lean, `generators_not_commute`).
+The last sentence of the page ("Extending this non-vanishing theorem … remains open") is then removed, because the extension is false. "Exactly when" is direct: in the algebra itself [w₁, w₂] = h²(a₁b₂ − a₂b₁)·[σ₁, σ₂], and the representation shows that no non-zero scalar kills [σ₁, σ₂] (Lean, `probes_commute_iff`).
 
 ### 3.7 `conj:least-action-principle`
 
@@ -112,7 +112,7 @@ Two cautions from the pages themselves. The bond page says that fewest crossings
 
 On main, `AdelicCyclotomicObstruction` refutes the statement on general positive sets. For the stabiliser rule the set is fixed: 84 candidates, 52 distinct words. All 52 traces were factored exactly. The only cyclotomic factors are Φ₄ = q² + 1 and Φ₈ = q⁴ + 1, so at every other finite cyclotomic place every trace is a unit. At Φ₄ the pole orders are 1 and 2, and σ₀, σ₁ have order 1, the least. At Φ₈, σ₀² has a zero and σ₀ does not, so the statement would fail there, but that place is cancelling on every set containing both words (Lean, `phi8_cancelling`), so it is excluded by hypothesis. The Φ₄ count is an exact computation, not Lean.
 
-**After (kind: proposition):** the same definitions, with "Let F be the candidate set of the stabiliser rule" and "Then σ₀ and σ₁ minimise a_P over F at P = ∞ and at P = Φ₄; at every other non-cancelling cyclotomic place all traces are units. On general positive sets this fails: the full twists Δ² and Δ⁴ are a counterexample at Φ₄."
+**After (kind unchanged):** the block stays a conjecture, because the count over the 52 words is not in Lean. Only its "What is known" paragraph changes: the bound n ≤ 12 is removed, Φ₈ is named as excluded, and the full twists are named as a counterexample on general positive sets.
 
 ### 3.9 `conj:vertex-is-exceptional-divisor`
 
