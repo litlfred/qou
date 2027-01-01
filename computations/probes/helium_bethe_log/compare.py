@@ -10,7 +10,7 @@ import json
 import os
 
 import mpmath as mp
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 def main():
     with mp.workdps(50):
@@ -96,8 +96,8 @@ def main():
                     v2["prediction4"] = v2["prediction5"] = "not evaluated: check 2 or 3 failed"
             out["v2"] = v2
 
-        print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-        json.dump(out, open(os.path.join(HERE, "comparison.json"), "w"), indent=1, default=_mpf_strict_json_default)
+        print(json.dumps(out, indent=1))
+        atomic_write_json(os.path.join(HERE, "comparison.json"), out, indent=1, ensure_ascii=True)
 
 
 if __name__ == "__main__":

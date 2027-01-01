@@ -742,7 +742,7 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     # q_beta_nine_strand also rests on def:nine-strand-saddle-factorises (a choice since 2027-01-01, owner card
-    # "Yes, the eight, one PR each"); PR 22468 moves the row to Selected.
+    # "Yes, the eight, one PR each"); the row is Selected, see _ONE_RULE_CHOICES_2027_01_01.
     "q_beta_nine_strand": ["rem:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named def:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
@@ -1052,7 +1052,7 @@ _ONE_RULE_CHOICES_2027_01_01: dict[str, list[str]] = {
     "nuclear_rest_mass_3d": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
     "binding_contact_budget": ["def:bond-share-is-contact-count", "def:strong-charge-symmetric"],
     "mirror_coulomb": ["def:coulomb-cell-fibre-steps"],
-    "q_beta_nine_strand": ["def:nine-strand-electron-anchor"],
+    "q_beta_nine_strand": ["def:nine-strand-electron-anchor", "def:nine-strand-saddle-factorises"],
 }
 _ONE_RULE_EXCERPT = "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected"
 # What each relabelled row was Conditional on before, kept for the record (the map below holds

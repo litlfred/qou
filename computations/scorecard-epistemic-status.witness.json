@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T23:23:44.791148+00:00",
-  "commitSha": "37bae5332b50b8f451aef60ac339ad493e852a73",
+  "computedAt": "2027-01-01T23:25:45.148200+00:00",
+  "commitSha": "adb060e04fa2f615f1ee49fd34d3fa0a5b453f83",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "b0867ed0e591",
-  "scriptCommitSha": "840d4389d1aa65018714a3a05bf10aec94a8209b",
+  "scriptHash": "0b317ec6cb84",
+  "scriptCommitSha": "adb060e04fa2f615f1ee49fd34d3fa0a5b453f83",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1356,7 +1356,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated as def:nine-strand-electron-anchor (owner cards 2027-01-01); before that: 9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"
+        "gloss": "rests on a choice of the model, stated as def:nine-strand-electron-anchor, def:nine-strand-saddle-factorises (owner cards 2027-01-01); before that: 9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"
       },
       "q_beta_nine_strand_weyl_sinh": {
         "status": "Selected",
