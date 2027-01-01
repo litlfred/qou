@@ -8,7 +8,7 @@ export default conjecture({
   label: "conj:closed-edge-carries-turnback",
   title: "A closed edge carries the turnback",
   lean: { ref: "qou:QOU.Nuclear.TurnbackTraceShare.ClosedEdgeCarriesTurnback" },
-  uses: ["meqou-standard-model:conj:one-cell-edge-share-rule"],
+  uses: ["meqou-standard-model:def:one-cell-edge-share-rule"],
   tags: ["nuclear-binding", "edge-share"],
   authorNotes: [
     {

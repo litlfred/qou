@@ -7,7 +7,7 @@ export default proof({
     "Twisted-Leibniz unitary cancellation, incidence double-counting, boundary edge-share splitting, and Garland triangle-link sums of squares",
   uses: [
     "thm:equatorial-polar-kinetic-and-simplicial-hodge",
-    "conj:one-cell-edge-share-rule",
+    "def:one-cell-edge-share-rule",
   ],
   lean: {
     ref: "qou:QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge.equatorial_polar_kinetic_and_simplicial_hodge_package",

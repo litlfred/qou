@@ -5846,6 +5846,7 @@ import QOU.Nuclear.EdgeLinkArcFactor
 import QOU.Nuclear.EdgeLinkClosureShare
 import QOU.Nuclear.EdgeShareCappedByDegree
 import QOU.Nuclear.EdgeShareGluing
+import QOU.Nuclear.EdgeShareRulesClosedQuartet
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -5909,6 +5910,7 @@ import QOU.Nuclear.GammaGammaAtom
 import QOU.Nuclear.GammaGammaStaircaseTelescopes
 import QOU.Nuclear.GamowTellerIkedaAndSolarCaptureBridge
 import QOU.Nuclear.GeneralTowerNuclearLiquidDropFissilityAndBetaValleyBridge
+import QOU.Nuclear.GeneratorModeUnitChoice
 import QOU.Nuclear.GiantQuadrupoleResonanceEffectiveMassAndPygmyDipoleBridge
 import QOU.Nuclear.GiantMonopoleResonanceAndIncompressibilityBridge
 import QOU.Nuclear.GiantResonancesAndDipolePolarizability
