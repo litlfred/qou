@@ -1,3 +1,3 @@
-*The leading-order ansatz represents the $\Delta \equiv 0$ truncation. The observed binding energy precisely reflects the non-vanishing $\Delta_\lambda$ terms.*
+*The leading-order ansatz corresponds to the $\Delta \equiv 0$ truncation; the residual binding energy is parametrised by the non-vanishing block corrections $\Delta_\lambda$.*
 
-The block-binding correction $\Delta_\lambda$ operates locally within each partition. This categorical separation mirrors the empirical shell structure captured by liquid-drop formulas. Computing $\Delta_\lambda$ across the Plancherel-dominant cone systematically reduces the residual. Nine evaluation levels push the mass prediction accuracy to one part per billion.
+Each block-binding correction $\Delta_\lambda$ acts locally within its partition block, paralleling the shell-correction structure of liquid-drop models. Evaluating $\Delta_\lambda$ across the Plancherel-dominant cone refines the leading-order binding estimate; the convergence rate and achievable precision across higher levels remain to be established computationally.
