@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The $\{2\}_q$-adic valuation on $\mathbb{Z}[q^{\pm 1}]$ is defined in Volume 0 ([the $\{2\}_q$-adic valuation](#meqou-foundations:def:skein-two-q-adic-valuation)); this annex entry retains the canonical glossary anchor and contact-order reading at $q = -1$.
+
 For an element $P \in \mathcal{S}(q) \cong \mathbb{Z}[q^{\pm 1}]$ of the Skein module, define the $\{2\}_q$-**:defterm[adic valuation]{#two-q-adic-valuation}**:
 
 $$

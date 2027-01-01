@@ -40,6 +40,20 @@
         },
         "reviewed_tree": "372506caa9074a12148e7191535a3808346bf10b",
         "evidence": "Relabel [n]_q->{n}_q geometric; Lean states q^2+q+1 and q+1 (geometric), so narrative now matches Lean."
+      },
+      {
+        "field_hash": {
+          "md": "825652d003a6",
+          "ts": "7f10409c32f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.AppendixSurreals.BalancedHolonomyExclusion.balanced_holonomy_exclusion_and_classification and Vol 0 prop:q-affine-balanced-holonomy."
       }
     ]
   }

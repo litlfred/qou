@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The general categorical invariant Hom-group $E(\emptystrand) = \mathrm{Hom}_{\mathbf{C}}(\emptystrand, E)$ is defined in Volume 0 ([categorical invariant Hom-group](#meqou-foundations:def:categorical-invariant-hom-group)); this annex entry retains the Descartes elliptic curve specialisation and glossary anchor.
+
 Let $\mathbf{C}$ be the category of a :refterm[quantum observable universe]{#meqou-foundations:quantum-observable-universe} with :refterm[aether deformation parameter]{#meqou-foundations:aether-parameter} $q$ and Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#meqou-geometry-and-mass:prop:descartes-elliptic-curve)).
 
 The **invariant Hom-group** of an object $E_q \in \mathrm{Ob}(\mathbf{C})$ whose fibre-functor image is $\tau(E_q) = H^1(\mathcal{E}_q, \mathbb{Z})$ is

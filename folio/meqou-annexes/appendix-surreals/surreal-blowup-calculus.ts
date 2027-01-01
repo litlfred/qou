@@ -17,7 +17,7 @@ export default definition({
     "regularisation",
     "named-infinity",
   ],
-  uses: ["def:standard-part-functor"],
+  uses: ["meqou-foundations:def:surreal-named-blowup-calculus", "def:standard-part-functor"],
   cites: ["conway1976", "ehrlich2012"],
   authorNotes: [
     {

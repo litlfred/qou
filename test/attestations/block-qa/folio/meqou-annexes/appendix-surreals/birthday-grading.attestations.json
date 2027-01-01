@@ -278,6 +278,20 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "29bf8b01f972",
+          "ts": "782de3104b42"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.AppendixSurreals.BirthdayGrading and Vol 0 def:surreal-birthday-grading."
       }
     ],
     "proof-statement-integrity": [

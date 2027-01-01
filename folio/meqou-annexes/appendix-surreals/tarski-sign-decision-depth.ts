@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.Core.TarskiSign.tarski_sign_decision_depth",
     validation: "leanok",
   },
-  uses: ["def:birthday-grading", "def:sign-sequence-of-braid"],
+  uses: ["meqou-foundations:prop:ordered-field-tarski-sign-depth", "def:birthday-grading", "def:sign-sequence-of-braid"],
   cites: ["conway1976", "gonshor1986", "kashaev1997", "murakami-murakami2001"],
   tags: [
     "surreal-numbers",

@@ -13,6 +13,9 @@
   "label": "def:two-q-adic-valuation",
   "kind": "definition",
   "title": "The $\\{2\\}_q$-adic valuation on the Skein module",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-skein-two-q-adic-valuation"
+  ],
   "tags": [
     "contact-order",
     "adic-valuation",

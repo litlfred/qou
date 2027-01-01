@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* Finite-birthday Bernstein/Taylor sign-decision depth and Archimedean cut locatedness for algebraic roots in an ordered field are proved in Volume 0 ([Tarski sign decision depth](#meqou-foundations:prop:ordered-field-tarski-sign-depth)).
+
 Let $K$ be any ordered field and let $\alpha \in K$ be a root of a rational polynomial $p$. Follow $\alpha$ through Conway's sign-expansion recipe: start at $0$; at each step compare $\alpha$ with the current dyadic value $v$, take the sign $+$ if $v < \alpha$ and $-$ otherwise, and move to the next dyadic of Gonshor's construction. After $n$ signs, $\alpha$ lies in a dyadic window $\ell_n < \alpha \le h_n$ whose endpoints are born by day $n$.
 
 **Proposition.** Let $f \in \mathbb{Q}[x]$.

@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* Robinson's standard-part homomorphism $\mathrm{st} \colon \mathbf{No}_{\mathrm{fin}} \to \mathbb{R}$ and its functorial extension are defined in Volume 0 ([standard-part functor](#meqou-foundations:def:surreal-standard-part-functor)); this annex entry preserves the glossary anchor.
+
 **Archimedean specialisation.** The standard-part map realizes the quotient
 $\mathbf{No}_{\mathrm{fin}} / \mathbf{No}_{\mathrm{inf}} \cong \mathbb{R}$
 and underlies the :refterm[classical limit]{#meqou-foundations:classical-limit-functor} at $q = 1 + \varepsilon$; its

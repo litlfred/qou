@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Evaluation at $q = 1$ projects $\\mathcal{C}_q$-orbits to Syracuse trajectories and lifts periodicity",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift",
     "papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion"
   ],
   "cites": [

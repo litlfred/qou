@@ -62,6 +62,20 @@
         "reviewed_at": "2026-12-08T01:25:20.659Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "lean.ref now laurent_bounded_window (collatz_bounded_window.lean), bundling reaches_cycle_of_bounded_window and counterexample_shape, which now includes unboundedness of the Syracuse orbit via unbounded_of_not_eventually_periodic (pigeonhole on [-B,B]), the same argument the narrative proof now gives. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "97c931ca4843",
+          "ts": "34ed394a5b5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.AppendixSurreals.CollatzBoundedWindow.laurent_bounded_window and Vol 0 prop:q-affine-bounded-window."
       }
     ]
   }

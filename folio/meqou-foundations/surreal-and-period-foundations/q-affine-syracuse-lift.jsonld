@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-affine-syracuse-lift",
+  "kind": "proposition",
+  "title": "Evaluation at $q = 1$ projects $\\mathcal{C}_q$-orbits to Syracuse trajectories and lifts periodicity",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy"
+  ],
+  "cites": [
+    "references/lagarias2010"
+  ],
+  "tags": [
+    "laurent-polynomial",
+    "syracuse",
+    "periodic-cycle",
+    "coprimality"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.CollatzSyracuseLift.q_syracuse_lift",
+  "text": "q-affine-syracuse-lift.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/laurent-period-weight-grading",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/laurent-period-weight-grading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ef1d1a072db0",
+          "ts": "20c8269d9509"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.EightfoldWay.PeriodWeightGrading.period_weight_grading: matches [CommRing R] IsPWeight additivity, loop norm weight -1, L-fold amplitude weight Lw, unit realisation T -> pi with lambda^n rescaling, and genus-1/genus-4 Betti normalisations."
+      }
+    ]
+  }
+}

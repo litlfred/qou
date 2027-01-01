@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Bounded-support $\\mathcal{C}_q$-orbits enter a finite cycle via $\\mathbb{F}_2[q]$ pigeonhole",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-q-affine-bounded-window",
     "papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion",
     "papers/meqou-annexes/blocks/prop-q-syracuse-lift"
   ],

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The period symbol as a Laurent variable: loop count is minus the period weight",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-laurent-period-weight-grading",
     "papers/meqou-annexes/blocks/rem-transcendental-accounting",
     "papers/meqou-annexes/blocks/prop-meson-quotient-genus-reading"
   ],

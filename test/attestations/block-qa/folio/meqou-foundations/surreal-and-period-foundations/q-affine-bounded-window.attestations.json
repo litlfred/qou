@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-bounded-window",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-bounded-window"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "baa4cba3710f",
+          "ts": "fc6e4f45571b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.AppendixSurreals.CollatzBoundedWindow.laurent_bounded_window (MathlibContrib): matches bounded exponent window forcing cycle entry via F_2[q] pigeonhole and contrapositive unboundedness."
+      }
+    ]
+  }
+}

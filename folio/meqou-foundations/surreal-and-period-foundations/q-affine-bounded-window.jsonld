@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-q-affine-bounded-window",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-affine-bounded-window",
+  "kind": "proposition",
+  "title": "Bounded-support $\\mathcal{C}_q$-orbits enter a finite cycle via $\\mathbb{F}_2[q]$ pigeonhole",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy",
+    "papers/meqou-foundations/blocks/prop-q-affine-syracuse-lift"
+  ],
+  "tags": [
+    "laurent-polynomial",
+    "pigeonhole",
+    "mod-2-reduction",
+    "periodic-cycle"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.CollatzBoundedWindow.laurent_bounded_window",
+  "text": "q-affine-bounded-window.md",
+  "provenance": "authored"
+}

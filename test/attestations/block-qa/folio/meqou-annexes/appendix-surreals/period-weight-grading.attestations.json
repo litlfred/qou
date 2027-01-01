@@ -38,6 +38,20 @@
         },
         "reviewed_tree": "18e795ccaa8e2a829e4ed66cb097b9632d503e3d",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21147): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Compiled; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "d32c3cc42e02",
+          "ts": "aeeeefa1fd41"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.EightfoldWay.PeriodWeightGrading.period_weight_grading and Vol 0 prop:laurent-period-weight-grading."
       }
     ]
   }

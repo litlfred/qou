@@ -9,7 +9,7 @@ export default definition({
   },
   title:
     "Invariant Hom-group, finite-place Euler product, and monoidal localisation kernel",
-  uses: [
+  uses: ["meqou-foundations:def:categorical-invariant-hom-group", 
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-geometry-and-mass:prop:descartes-elliptic-curve",
     "meqou-foundations:def:local-q-zeta-function",

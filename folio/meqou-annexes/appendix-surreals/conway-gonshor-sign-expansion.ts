@@ -15,7 +15,7 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.conway_gonshor_sign_expansion",
     validation: "leanok",
   },
-  uses: ["def:birthday-grading"],
+  uses: ["meqou-foundations:thm:surreal-conway-gonshor-expansion", "def:birthday-grading"],
   proofs: ["prf:conway-gonshor-sign-expansion"],
   cites: ["conway1976", "gonshor1986"],
 });

@@ -9,7 +9,7 @@ export default proposition({
   },
   title:
     "Balanced-holonomy exclusion and periodic-orbit classification for $\\mathcal{C}_q$ on $\\mathbb{Z}[q^{\\pm 1}]$",
-  uses: [
+  uses: ["meqou-foundations:prop:q-affine-balanced-holonomy", 
     "def:two-q-adic-valuation",
   ],
   tags: [

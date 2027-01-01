@@ -1,0 +1,7 @@
+Let $R$ be any commutative ring and let $T$ be the indeterminate of the Laurent polynomial ring $R[T, T^{-1}]$, standing for a formal period symbol \cite{kontsevich-zagier2001}. Call $f \in R[T, T^{-1}]$ of **period weight** $n \in \mathbb{Z}$ if $f = c\,T^n$ for some $c \in R$, and call $c\,T^{-1}$ a **loop norm**. Then:
+
+1. Period weights add under multiplication ($c_1 T^m \cdot c_2 T^n$ has weight $m + n$), and constants $c \in R$ have weight $0$.
+2. Every loop norm $c\,T^{-1}$ has weight $-1$; in particular, for any unit $q \in R^\times$ and coefficients $c_8, c_2 \in R$, the genus-$4$ and genus-$1$ Habiro loop norms $([2]_q\, c_8)\,T^{-1}$ and $([2]_q\, c_2)\,T^{-1}$ have weight $-1$.
+3. A product of $L$ loop norms has weight $-L$; more generally, if $m$ has weight $w$ then $t\,m^L$ has weight $Lw$ for every $t \in R$.
+4. For any ring homomorphism $f \colon R \to S$ and units $\pi, \lambda \in S^\times$, the evaluation $\mathrm{realise}_{f,\pi} \colon R[T, T^{-1}] \to S$ sending $T \mapsto \pi$ maps $c\,T^n \mapsto f(c)\,\pi^n$; rescaling $\pi \mapsto \lambda\pi$ multiplies a weight-$n$ element by $\lambda^n$ and leaves constants invariant.
+5. Taking $S = R$, $f = \mathrm{id}_R$, and $\pi, q \in R^\times$: when $2 \in R^\times$, the realised genus-$1$ loop norm $([2]_q\, 2^{-1})\,T^{-1}$ equals the quotient Habiro norm $[2]_q\, 2^{-1}\pi^{-1}$; when $8 \in R^\times$, the Betti-route loop norm $8^{-1}\,T^{-1}$ realises to $(8\pi)^{-1}$.

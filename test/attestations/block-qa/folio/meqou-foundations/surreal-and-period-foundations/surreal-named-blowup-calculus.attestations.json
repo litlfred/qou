@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/surreal-named-blowup-calculus",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/surreal-named-blowup-calculus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0e1486a5cb4e",
+          "ts": "5eaa46f37d89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.AppendixSurreals.BlowupCalculus: matches named cutoff Lambda=omegaSurreal, Epsilon=1/omega, and renormalise X C := standardPart (X - C) with self/infinitesimal/real laws."
+      }
+    ]
+  }
+}

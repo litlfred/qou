@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Balanced-holonomy exclusion and periodic-orbit classification for $\\mathcal{C}_q$ on $\\mathbb{Z}[q^{\\pm 1}]$",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-q-affine-balanced-holonomy",
     "papers/meqou-annexes/blocks/def-two-q-adic-valuation"
   ],
   "tags": [

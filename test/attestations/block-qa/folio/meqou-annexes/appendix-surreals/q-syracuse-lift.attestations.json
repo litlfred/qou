@@ -54,6 +54,20 @@
         },
         "reviewed_tree": "1a40a3a395ccada341c37ad6cf07b4bdd9ed5ab4",
         "evidence": "Lean MathlibContrib CollatzSyracuseLift.q_syracuse_lift: two = T 1 + 1 and three = T 2 + T 1 + 1 are the geometric q-integers {2}_q, {3}_q the statement now defines; Step encodes {2}_q P' = P and {2}_q P' = {3}_q P + 1; the three conjuncts are items 1-3 (projection to the Syracuse map with parity, word-periodicity implies P(N+K) = P N, eventual integer periodicity puts P N on the three known cycles). Only notation changed in the block; claim unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "3a335b73c21b",
+          "ts": "a5f006fd30e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.AppendixSurreals.CollatzSyracuseLift.q_syracuse_lift and Vol 0 prop:q-affine-syracuse-lift."
       }
     ]
   }

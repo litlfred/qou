@@ -17,7 +17,7 @@ export default theorem({
     ref: "qou:QOU.AppendixSurreals.grothendieck_period_proton_pin_bridge",
     validation: "leanok",
   },
-  uses: [],
+  uses: ["meqou-foundations:thm:rational-volume-transcendence-transfer", ],
   cites: ["zagier1986", "bloch2000", "thurston1978", "lindemann1882", "kontsevich-zagier2001"],
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Status unchanged. Removed `rem:transcendental-accounting` from uses: the ledger is cited for context; parts 1-2 are unconditional (Lean `unconditional_cds1_transcendental_iff`) and part 3 is conditional only on the Grothendieck period conjecture, stated as an explicit antecedent (owner: propagation runs both ways)." },

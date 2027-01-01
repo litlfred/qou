@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Finite-$N$ signs are decided along the sign expansion, at a finite birthday",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-ordered-field-tarski-sign-depth",
     "papers/meqou-annexes/blocks/def-birthday-grading",
     "papers/meqou-annexes/blocks/def-sign-sequence-of-braid"
   ],

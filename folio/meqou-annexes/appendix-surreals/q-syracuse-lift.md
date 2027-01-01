@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* Evaluation at $q = 1$ projecting $\mathcal{C}_q$-orbits to integer Syracuse trajectories and lifting eventual periodicity to the three Laurent cycles is proved in Volume 0 ([Syracuse projection and periodicity lifting](#meqou-foundations:prop:q-affine-syracuse-lift)).
+
 Write $\{n\}_q = 1 + q + \cdots + q^{n-1}$ for the geometric $q$-integer, so that $\{2\}_q = 1 + q$ and $\{3\}_q = 1 + q + q^2$; with $v^2 = q$ and the balanced $q$-integer $[n]_v = (v^n - v^{-n})/(v - v^{-1})$, one has $\{n\}_q = v^{n-1}[n]_v$. Let $(P_j)_{j \ge 0}$ be a domain-stable sequence in $\mathbb{Z}[q^{\pm 1}]$ under $\mathcal{C}_q$, and let $\mathrm{ev}_1 \colon \mathbb{Z}[q^{\pm 1}] \to \mathbb{Z}$ denote evaluation at $q = 1$, alongside the integer Syracuse map $T(n) = n/2$ ($n$ even) and $T(n) = (3n + 1)/2$ ($n$ odd) \cite{lagarias2010}.
 
 1. **Projection to $T$.** For every $j \ge 0$, $\mathrm{ev}_1(P_j)$ is even on an even step ($\{2\}_q P_{j+1} = P_j$), odd on an odd step ($\{2\}_q P_{j+1} = \{3\}_q P_j + 1$), and satisfies $\mathrm{ev}_1(P_{j+1}) = T(\mathrm{ev}_1(P_j))$.

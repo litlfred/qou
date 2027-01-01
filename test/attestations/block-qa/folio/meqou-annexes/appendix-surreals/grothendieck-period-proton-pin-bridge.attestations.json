@@ -156,6 +156,21 @@
           "reviewed_at": "",
           "md": "a9bdd1f29287"
         }
+      },
+      {
+        "field_hash": {
+          "md": "915105bfd540",
+          "ts": "de83e24d87ea",
+          "lean": "019cde41bb04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.AppendixSurreals.grothendieck_period_proton_pin_bridge and Vol 0 thm:rational-volume-transcendence-transfer."
       }
     ]
   }

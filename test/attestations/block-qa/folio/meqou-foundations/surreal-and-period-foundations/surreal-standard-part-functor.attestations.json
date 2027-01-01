@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/surreal-standard-part-functor",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/surreal-standard-part-functor"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a3973e98dc9d",
+          "ts": "ef1bdee2faba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.AppendixSurreals.standardPart: matches Robinson standardPart (x : K) : R extracting unique real up to infinitesimal for IsFinite x."
+      }
+    ]
+  }
+}

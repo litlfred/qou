@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The Conway--Gonshor bijection between ordinal sign sequences and $\mathbf{No}$, the dyadic-rational characterisation of finite birthdays, and the natural-sum birthday bounds are proved in Volume 0 ([Conway--Gonshor sign expansions](#meqou-foundations:thm:surreal-conway-gonshor-expansion)).
+
 Let $\mathbf{No}$ be the ordered field of Conway's surreal numbers and $b(x)$ the birthday of $x \in \mathbf{No}$. For an ordinal $\alpha$ and a sequence of signs $s \colon \alpha \to \{+, -\}$ define $v_s(\beta)$ for $\beta \le \alpha$ by recursion:
 
 $$

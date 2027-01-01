@@ -13,6 +13,9 @@
   "label": "thm:grothendieck-period-proton-pin-bridge",
   "kind": "theorem",
   "title": "Unconditional transcendence transfer through a rational volume relation and conditional Grothendieck period independence across the Kummer–Bloch tuple",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-rational-volume-transcendence-transfer"
+  ],
   "cites": [
     "references/zagier1986",
     "references/bloch2000",

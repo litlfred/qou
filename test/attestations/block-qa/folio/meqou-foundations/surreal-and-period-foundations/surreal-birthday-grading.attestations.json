@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/surreal-birthday-grading",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/surreal-birthday-grading"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "868f4f64b05c",
+          "ts": "f80275340fd7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.AppendixSurreals.BirthdayGrading: matches monotone exhaustive ordinal-indexed K-submodule filtration on H over [BirthdayField K] and archimedeanPart at omega."
+      }
+    ]
+  }
+}

@@ -16,7 +16,7 @@ export default definition({
     "archimedean",
     "functor",
   ],
-  uses: [
+  uses: ["meqou-foundations:def:surreal-standard-part-functor", 
     "def:birthday-grading",
   ],
   cites: ["robinson1966", "alling1987"],

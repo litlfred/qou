@@ -15,7 +15,7 @@ export default definition({
     "grading",
     "filtration",
   ],
-  uses: [
+  uses: ["meqou-foundations:def:surreal-birthday-grading", 
     "meqou-foundations:def:rigid-monoidal-category",
   ],
   cites: ["conway1976", "gonshor1986"],

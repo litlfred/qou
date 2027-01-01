@@ -20,6 +20,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f8c09375b053",
+          "ts": "b2b37921f537",
+          "lean": "02226b519627"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Annex D signpost against QOU.CategoricalMordellWeil and Vol 0 def:categorical-invariant-hom-group."
       }
     ],
     "proof-statement-integrity": [

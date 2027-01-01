@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:period-weight-grading",
   title: "The period symbol as a Laurent variable: loop count is minus the period weight",
   lean: { ref: "qou:QOU.EightfoldWay.PeriodWeightGrading.period_weight_grading" },
-  uses: ["rem:transcendental-accounting", "prop:meson-quotient-genus-reading"],
+  uses: ["meqou-foundations:prop:laurent-period-weight-grading", "rem:transcendental-accounting", "prop:meson-quotient-genus-reading"],
   cites: ["kontsevich-zagier2001"],
   tags: ["appendix-surreals", "periods", "transcendental", "alpha-em", "meson", "scope"],
   authorNotes: [

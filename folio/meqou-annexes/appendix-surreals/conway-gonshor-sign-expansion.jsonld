@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "Sign expansions of the surreal numbers, their birthdays, and the dyadic rationals",
   "uses": [
+    "papers/meqou-foundations/blocks/thm-surreal-conway-gonshor-expansion",
     "papers/meqou-annexes/blocks/def-birthday-grading"
   ],
   "proofs": [

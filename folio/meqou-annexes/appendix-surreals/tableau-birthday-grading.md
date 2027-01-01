@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* Single-degree concentration of the birthday grading on two-row standard tableau sums (and non-invariance under stabilisation) is proved in Volume 0 ([birthday grading of a tableau sum](#meqou-foundations:prop:two-row-tableau-birthday-grading)).
+
 *Let $w$ assign to each two-row standard tableau with $n$ boxes a value in a commutative monoid, let $S$ be a finite set of such tableaux, and grade the sum $\sum_{t \in S} w(t)$ by the birthday $b(t) = |s(t)|$ of the [sign sequence](#prop:hoefsmit-is-surreal-construction) of $t$:*
 
 $$

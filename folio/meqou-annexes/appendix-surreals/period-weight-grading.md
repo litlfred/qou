@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The general formal period-weight grading on $R[T, T^{-1}]$ and unit realisations $T \mapsto \pi$ are proved in Volume 0 ([formal period-weight grading](#meqou-foundations:prop:laurent-period-weight-grading)); this annex entry records its application to the transcendental-period register and genus-1/genus-4 loop measures.
+
 *Let $R$ be a commutative ring and let $T$ be the variable of the Laurent ring $R[T, T^{-1}]$, standing for the period symbol $p$. Say $f$ has period weight $n \in \mathbb Z$ if $f = c\,T^n$ for some $c \in R$. Call $c\,T^{-1}$ a loop norm. Then:*
 
 1. *Weights add under products (`IsPWeight.mul`), and constants have weight $0$ (`isPWeight_C`).*

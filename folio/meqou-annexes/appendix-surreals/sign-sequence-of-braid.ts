@@ -17,7 +17,7 @@ export default definition({
     "gonshor",
     "functor",
   ],
-  uses: [
+  uses: ["meqou-foundations:def:braid-hecke-sign-sequence", 
     "meqou-foundations:prop:hoefsmit-seminormal-form",
     "def:birthday-grading",
   ],

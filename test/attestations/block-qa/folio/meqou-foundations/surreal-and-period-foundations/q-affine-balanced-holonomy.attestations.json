@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-balanced-holonomy",
+    "path": "folio/meqou-foundations/surreal-and-period-foundations/q-affine-balanced-holonomy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5c5ae879bc58",
+          "ts": "8f5dadcad065"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.AppendixSurreals.BalancedHolonomyExclusion.balanced_holonomy_exclusion_and_classification: matches [CommRing R] non-unit balanced-holonomy exclusion, rho^3=rho+1 coincidence, real positive-shift no-fixed-point, all-even cycle = 0, and exact Z[q^{+-1}] cycle set {0, -q^{-2}, q^{-1}, 1+q^{-1}}."
+      }
+    ]
+  }
+}

@@ -7,7 +7,7 @@ export default proposition({
     validation: "leanok",
   },
   title: "Evaluation at $q = 1$ projects $\\mathcal{C}_q$-orbits to Syracuse trajectories and lifts periodicity",
-  uses: [
+  uses: ["meqou-foundations:prop:q-affine-syracuse-lift", 
     "prop:balanced-holonomy-exclusion",
   ],
   cites: ["lagarias2010"],
