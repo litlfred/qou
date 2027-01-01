@@ -1,0 +1,14 @@
+# Retired to the Recycle Bin: retired-blocks/strand-axioms-2027-01-01
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/fundamental-strand-degree-scope.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/qou-axioms-notes.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-observable-universes/tannaka-krein-reconstruction.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-universes/fundamental-object-remark.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-foundations/quantum-universes/fundamental-object.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/sm-forces-and-charges/beyond-by-relation.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
+| 2027-01-01 | `folio/meqou-standard-model/sm-forces-and-charges/sm-axioms-account.md` | a038631c8f | superseded texts: sentences that said the strand axioms give quantum SL_k, and the reason why an elliptic strand is excluded; the pages stay, corrected in #22618 | A Yes, correct them (Recommended) | kept |
