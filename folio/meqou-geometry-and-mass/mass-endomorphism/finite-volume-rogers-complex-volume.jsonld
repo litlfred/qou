@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-finite-volume-rogers-complex-volume",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:finite-volume-rogers-complex-volume",
+  "kind": "theorem",
+  "title": "Rogers-dilogarithm representation of complex volume for every finite-volume hyperbolic 3-manifold",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-complex-volume-rogers",
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperbolic-chern-simons-exists"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-finite-volume-rogers-complex-volume"
+  ],
+  "cites": [
+    "references/neumann2004"
+  ],
+  "tags": [
+    "hyperbolic-volume",
+    "ideal-tetrahedron",
+    "chern-simons",
+    "bloch-group"
+  ],
+  "leanRef": "qou:QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume",
+  "text": "finite-volume-rogers-complex-volume.md",
+  "provenance": "authored"
+}

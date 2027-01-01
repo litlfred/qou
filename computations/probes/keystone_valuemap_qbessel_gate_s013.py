@@ -148,7 +148,7 @@ def verify_identity_numeric(coeffs: dict) -> mpf:
         lhs = (2 * mp.sinh(zv / 2) * 2 * mp.sinh(zv / 3)
                * 2 * mp.sinh(alpha_deg * zv / 5) / (2 * mp.sinh(zv)))
         xv = mp.e ** (-zv / 30)
-        nmax = int(30 * 80 / float(zv)) + 120  # x^n < 1e−34 beyond
+        nmax = int(mpf(2400) / zv) + 120  # x^n < 1e−34 beyond
         rhs = mp.fsum(c * xv ** n
                       for n in range(min(coeffs), nmax)
                       if (c := expansion_coeff(coeffs, n)))
@@ -364,7 +364,7 @@ def run():
     for eps_s in ("1e-2", "1e-3", "1e-4"):
         eps = mpf(eps_s)
         qv = 1 - eps
-        nmax = int((8280 / float(eps)) ** 0.5) + 200
+        nmax = int(mp.sqrt(mpf(8280) / eps)) + 200
         vals = {e: channel_value(e, qv, nterms=nmax) for e in DUAL_PAIR_REPS}
         lrat = {e: vals[e] / vals[1] for e in DUAL_PAIR_REPS}
         q1_gate.append({"eps": eps, "ratios": {str(e): lrat[e] for e in DUAL_PAIR_REPS}})

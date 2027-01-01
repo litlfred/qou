@@ -228,6 +228,22 @@
         },
         "reviewed_tree": "243fe7dd47a2df3e107fcbcb64583bbe0f7e6997",
         "evidence": "The field is now named; the duality items are OrderedRing.strong_duality_of_inv, which asks for inverses of positive elements. Statement unchanged otherwise."
+      },
+      {
+        "field_hash": {
+          "md": "3738ab1e2016",
+          "ts": "0ad7856c5e47",
+          "lean": "6e15f4cbcf56",
+          "lean_statement": "3f7021a25c10"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a1-pullup",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T22:50:34.000Z",
+        "evidence": "Full read of confinement-nf-partial-proof.md and confinement-nf-partial-proof.lean: only the cross-reference link #meqou-annexes:thm:lp-duality-ordered-ring -> #meqou-foundations:thm:lp-duality-ordered-ring (and matching uses[] entry) changed under qou-axp1 Tranche A1; the proposition statement (T1/T2/T3 over any linearly ordered field) and QOU.BraidKnot.ConfinementNFPartial.confinement_nf_partial_proof are unchanged."
       }
     ],
     "voice-scholarly-default": [

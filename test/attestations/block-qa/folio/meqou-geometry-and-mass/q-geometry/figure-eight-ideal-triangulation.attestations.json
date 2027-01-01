@@ -140,6 +140,22 @@
         },
         "reviewed_tree": "dcd2bc9f1d6614b26e53b68e436ee6b6ba0a9201",
         "evidence": "Read against Lean: only a citation of thurston1978 became a link to thm:figure-eight-complement, proved by QOU.Core.FigureEightComplement.figureEight_complement (complement of the drawn figure-eight knot = two regular ideal tetrahedra, complete, volume 2 Cl_2(pi/3)). The statement of this block and its Lean theorem are unchanged and still agree."
+      },
+      {
+        "field_hash": {
+          "md": "c19a805939e5",
+          "ts": "9f03682f931b",
+          "lean": "21c7f0fdec75",
+          "lean_statement": "47f06e6632e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

@@ -281,17 +281,18 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                    "proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); "
                                    "preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged"),
     # 2026-12-18 Carl "wire in compute" 16:39Z (via thread "Wire last week's results into production"): closed-loop q-form rows.
+    # 2026-12-28 owner card 21:02Z "Yes, wire one half": cell share exactly 1/2 (QuartetCellShareInvariant.share_half).
     "binding_quartet_loop_law_h": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
                                    "class QuartetBondsCloseLoop",
-                                   "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (u_Q - u_b)(4 + 2 w_like) b_pair "
-                                   "with u_Q = 2/[2] (the cup-cap closed inside the quartet, loop value [2]); Coulomb at law H; "
+                                   "bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, "
+                                   "the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; "
                                    "conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); "
-                                   "proved: (q^2+1)^2 (1 - 2 Delta) = (q - 1)^4, so the cell's 1/2 is the q = 1 value; only a complete quartet reaches the vacuum ring (QuartetSingletClosure); "
-                                   "preregistered (commit 38992a6721); production unchanged"),
+                                   "proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); "
+                                   "preregistered (commits 38992a6721, 5769a62a54)"),
     "binding_quartet_loop_law_l2": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetLoopHalf.lean",
                                     "class QuartetBondsCloseLoop",
                                     "as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, "
-                                    "BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); preregistered (commit 38992a6721); production unchanged"),
+                                    "BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)"),
     "binding_quartet_cell_law_l2": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/QuartetK4Share.lean",
                                     "class QuartetCellTerm",
                                     "production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, "

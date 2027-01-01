@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-laurent-period-weight-grading",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:laurent-period-weight-grading",
+  "kind": "proposition",
+  "title": "Formal period-weight grading on $R[T, T^{-1}]$ and unit realisations $T \\mapsto \\pi$",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-laurent-period-weight-grading"
+  ],
+  "cites": [
+    "references/kontsevich-zagier2001"
+  ],
+  "tags": [
+    "periods",
+    "transcendental",
+    "laurent-polynomial",
+    "betti-measure",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.PeriodWeightGrading.period_weight_grading",
+  "text": "laurent-period-weight-grading.md",
+  "provenance": "authored"
+}
