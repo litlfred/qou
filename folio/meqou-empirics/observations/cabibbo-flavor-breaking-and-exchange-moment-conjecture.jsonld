@@ -15,7 +15,7 @@
   "title": "Decoupled $(2,1)$ axial depletion, $\\mathrm{SU}(3)_F$ Ademollo--Gatto $q$-octet Cayley Cabibbo dressing, and two-body Siegert--Miyazawa exchange magnetic moment",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-cabibbo-flavor-breaking-and-exchange-moment",
-    "papers/meqou-empirics/blocks/conj-weak-axial-cabibbo-cayley",
+    "papers/meqou-empirics/blocks/def-weak-axial-cabibbo-cayley",
     "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
   ],
   "cites": [
