@@ -1061,6 +1061,20 @@
         },
         "reviewed_tree": "e919f44f9460514e71a1f230e1e12b4aeb33a37d",
         "evidence": "Refreshed definition-index.md and volume indices after merging origin/main (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "7391d88f9d60",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "d5314a5b57e15728fa7cfdafe872e2d7b73ba69f",
+        "evidence": "Refreshed merged files after syncing latest origin/main (PR #22336)."
       }
     ]
   }

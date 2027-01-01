@@ -29,7 +29,7 @@ export default table({
     "meqou-geometry-and-mass:prop:bring-five-strand-count",
     "thm:woronowicz-3d-kostant-quillen-bismut-spinor",
     "meqou-geometry-and-mass:prop:bring-orientation-twist-flips-levi-grading",
-    "meqou-annexes:prop:hecke-sign-channel-is-fermi",
+    "prop:two-strand-hecke-exclusion-and-symmetric-channels",
     "meqou-annexes:conj:sm-colour-stabilizer-action",
     "meqou-standard-model:prop:categorical-proton-unique",
     "meqou-annexes:prop:neutral-lepton-fixes-charges",
