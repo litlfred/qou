@@ -3354,6 +3354,7 @@ import MathlibExt.StrandAntisymmetriser
 import MathlibExt.StrandDimension
 import MathlibExt.ExteriorStatesOfASum
 import MathlibExt.StrandDuality
+import MathlibExt.StrandVolumeRetract
 import MathlibExt.RegularRank
 import MathlibExt.ExactChain
 import MathlibExt.VolumeFormChain
@@ -5025,6 +5026,7 @@ import QOU.MassTheory.H4GPMTCumulantRatio
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
 import QOU.MassTheory.HabiroPochhammerMuonGapAndYeBridge
 import QOU.MassTheory.HadronTetrahedronVacuum
+import QOU.MassTheory.ColourThetaVacuum
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
 import QOU.MassTheory.HeavyQuarkTriadAndYukawaThresholdBridge
@@ -5729,6 +5731,8 @@ import QOU.Nuclear.FccLatticeOtsukaAndTwoSidedBeta4
 import QOU.Nuclear.FccLayerOscillatorCount
 import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
+import QOU.Nuclear.FccPairGroundState
+import QOU.Nuclear.FoldedSecondMoment
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
 import QOU.Nuclear.FiniteFiltrationBetaDecay
@@ -6122,6 +6126,7 @@ import QOU.Nuclear.TracelessDifferenceEllipticity
 import QOU.Nuclear.TransferMatrixEdgeSignature
 import QOU.Nuclear.TransferMatrixGroebnerAndValleyDemand
 import QOU.Nuclear.TransferMatrixNoSurfaceTerm
+import QOU.Nuclear.TritiumMirrorClosure
 import QOU.Nuclear.TritonAxialMecAndRow2BondEnergy
 import QOU.Nuclear.TurnbackTraceShare
 import QOU.Nuclear.TwoBodyIsovectorCount
@@ -15183,6 +15188,12 @@ import QOU.Transcendental.Nuclear.FccContinuumPressureRadius.RadialModeSwave
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
 import QOU.Transcendental.Nuclear.FccLatticeGreen
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
+import QOU.Transcendental.Nuclear.YukawaSecondMoment
+import QOU.Transcendental.Nuclear.FccPairEnergy
+import QOU.Transcendental.Nuclear.FccPairEnergy.Decay
+import QOU.Transcendental.Nuclear.FccPairEnergy.Origin
+import QOU.Transcendental.Nuclear.FccPairEnergy.Poisson
+import QOU.Transcendental.Nuclear.FccPairEnergy.Walk
 import QOU.Transcendental.Nuclear.FccPairMultipole
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
 import QOU.Transcendental.Nuclear.FiveTwoArgSector

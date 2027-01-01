@@ -15,7 +15,7 @@
   "title": "Trace-dominant and PSD-dominant blocks, and the nuclear braid",
   "uses": [
     "papers/meqou-foundations/blocks/prop-murphy-basis",
-    "papers/meqou-standard-model/blocks/prop-schur-weyl-mass-decomposition",
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
     "papers/meqou-standard-model/blocks/def-atom-word"
   ],
   "cites": [

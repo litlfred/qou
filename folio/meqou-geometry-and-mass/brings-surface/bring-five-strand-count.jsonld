@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-five-strand-count",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-five-strand-count",
+  "kind": "proposition",
+  "title": "Five strands from Bring's S₅ symmetry (conditional)",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-odd-rank-exterior-chirality",
+    "papers/meqou-geometry-and-mass/blocks/def-color-tube-coordinates",
+    "papers/meqou-geometry-and-mass/blocks/lem-bring-map-euler-characteristic"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-five-strand-count"
+  ],
+  "tags": [
+    "brings-surface",
+    "strand-count",
+    "levi-grading",
+    "combinatorial-map"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrandCount.strandCount_eq_five",
+  "text": "bring-five-strand-count.md",
+  "provenance": "authored"
+}
