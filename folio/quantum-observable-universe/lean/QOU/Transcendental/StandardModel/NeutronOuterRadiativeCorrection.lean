@@ -107,12 +107,12 @@ noncomputable def sirlinG (M Em E : ℝ) : ℝ :=
     + 4 / b * spenceL (2 * b / (1 + b))
     + th / b * (2 * (1 + b ^ 2) + (Em - E) ^ 2 / (6 * E ^ 2) - 4 * th)
 
-/-- **Conjecture (open, no instance).** The first-order photon dressing of the electron line in
+/-- **Reading (no instance; `rem:neutron-outer-radiative-dressing`).** The first-order photon dressing of the electron line in
 the model's neutron decay is Sirlin's outer function: at each electron energy `E` in the open
 spectrum, the term of order `α` is `dressing E = (α / 2π) · g(E, E_m)`. The factor `1 + dressing E`
 is not the exact rate factor: it is negative near the endpoint (`NeutronOuterDressingEndpoint`). Here `α`, `M` and `Em` are the model's fine
 structure constant, nucleon-to-electron mass ratio and endpoint. The fields are hypotheses
-about given values; the identification is the content of the conjecture. -/
+about given values; the identification is the content of the reading. -/
 class OuterRadiativeDressingClass where
   /-- The model's fine-structure constant. -/
   alpha : ℝ

@@ -233,6 +233,8 @@ export default chapter({
         "seifert-gram-jacobian",
         "alpha-preformation-unity",
         "neutron-outer-radiative-dressing",
+        "sirlin-outer-dressing-endpoint",
+        "sirlin-outer-dressing-endpoint-proof",
         "beta-transfer-matrix-per-quark-scale",
         "fcc-gamow-teller-halflife-selection",
         "inner-gamma-w-radiative-box-beta-shift-conjecture",

@@ -709,13 +709,13 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
     "tau_n_inner_sym3": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
+                    "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
-                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
+                    "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                    "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
+                    "conj:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "conj:bridge-a-factorizable-action"],
     "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
@@ -1090,7 +1090,9 @@ _MEQOU_PAPERS = (
 
 
 def _conjecture_index() -> dict[str, dict[str, str]]:
-    """conj:/ident: label -> {md, lean_ref, title} for every conjecture or identification block."""
+    """conj:/ident:/rem: label -> {md, lean_ref, title} for every conjecture or identification block,
+    and every remark that records a reading with a Lean class (one-rule ruling, owner card 2027-01-01:
+    a physical reading becomes a remark marked as a reading; a row that rests on it stays Conditional)."""
     import re
     out: dict[str, dict[str, str]] = {}
     ts_files = []
@@ -1100,9 +1102,9 @@ def _conjecture_index() -> dict[str, dict[str, str]]:
             ts_files.extend(sorted(pdir.glob("*/*.ts")))
     for ts in ts_files:
         txt = ts.read_text(encoding="utf-8")
-        if "conjecture(" not in txt and "identification(" not in txt:
+        if "conjecture(" not in txt and "identification(" not in txt and "remark(" not in txt:
             continue
-        lab = re.search(r'label:\s*"((?:conj|ident):[^"]+)"', txt)
+        lab = re.search(r'label:\s*"((?:conj|ident|rem):[^"]+)"', txt)
         if not lab:
             continue
         ref = re.search(r'ref:\s*"([^"]+)"', txt)
@@ -1162,7 +1164,7 @@ def main() -> int:
         for lab in CONJECTURES.get(rid, []):
             c = conj_index.get(lab)
             if c is None:
-                failures.append(f"{rid}: {lab} is not a conjecture or identification block in the folio")
+                failures.append(f"{rid}: {lab} is not a conjecture, identification or reading block in the folio")
             elif not c["lean_ref"]:
                 failures.append(f"{rid}: {lab} has no lean.ref (a Conditional row needs a Lean class)")
             else:
