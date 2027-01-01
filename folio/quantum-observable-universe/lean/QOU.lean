@@ -3278,6 +3278,7 @@ import QOU.BringsSurface.BringConeTwoIAction
 import QOU.BringsSurface.BringCyclicCoordinates
 import QOU.BringsSurface.BringDualLaplacianSpectrum
 import QOU.BringsSurface.BringE8A4Pair
+import QOU.BringsSurface.BringEmbeddedHandle
 import QOU.BringsSurface.BringFamily
 import QOU.BringsSurface.BringFirstEigenvalueCuts
 import QOU.BringsSurface.BringFourValentUqLatticeGauge
@@ -3287,6 +3288,7 @@ import QOU.BringsSurface.BringH1Cup
 import QOU.BringsSurface.BringH1ModTwo
 import QOU.BringsSurface.BringH1Standard
 import QOU.BringsSurface.BringH1ThetaModel
+import QOU.BringsSurface.BringHandleIntersection
 import QOU.BringsSurface.BringHeckeCommensurability
 import QOU.BringsSurface.BringLatticeSpan
 import QOU.BringsSurface.BringLatticeSpanFiniteQuotient
