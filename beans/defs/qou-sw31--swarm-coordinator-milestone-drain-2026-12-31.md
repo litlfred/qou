@@ -327,3 +327,14 @@ The owner sees the final texts for the fine-structure, growth, vertex and solito
 **2027-01-01, addition to the handover.** Owner: "please merge all green and ready". Merged by this session, pinned: #22644, #22579, #21032, #20933, #21338, #21433, #19820. Not merged: #22618 (new conflict, author merges main), #22266 (fix after the merge lane's review not read by anybody), #19863 (contains #19859, closed unmerged), about 50 green requests in conflict with main. The lane is back with qou-sw29. Batch 1 of MathlibContrib waits for write access of session_01EucfRoSYFE3Skf39znbgGW to litlfred/mathlib4. Ribbon drawings: see qou-brv1.
 
 **Cards, 2027-01-01:** ribbon drawings "B All at once", placed "A Both (Recommended)" (qou-brv1); write access of the shells session to litlfred/mathlib4 "A Yes (Recommended)".
+
+## Owner card answers, 2027-01-01 about 22:30Z (coordinator session)
+
+- Fine structure: "A Say so, then derive (Recommended)". Given to the two-strand session.
+- First chapter knots-particles-confinement, 321 to 145 blocks: "A Accept (Recommended)". The owner sees the shortened texts before they land. Streamline session.
+- Theme results: "A Yes, as listed (Recommended)" (list in litlfred/qou#22647).
+- Definitions to simplify: photon, Standard Model, fundamental strand. Before/after to the owner first. Assembly session.
+- Standard Model sentence: "A Add it as a remark (Recommended)". Threshold words in prop:tannaka-krein-reconstruction: "A Delete them (Recommended)". Assembly session.
+- Sentence on selected rows: "A Add it (Recommended)", goes into litlfred/qou#22664.
+- litlfred/mathlib4 for the shells session: "A I'll approve it there (Recommended)"; waits for the owner's yes in that session.
+- Ribbon look: Figure 6 of the page in beans/notes/qou-brv0-folded-ribbons-2027-01-01/; see qou-brv1.
