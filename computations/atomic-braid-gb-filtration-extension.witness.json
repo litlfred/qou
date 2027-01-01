@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-11-21T04:37:57.334421+00:00",
-  "commitSha": "2f9ef58d2792aa97b41d03bd00bd30c583911694",
+  "computedAt": "2027-01-01T00:03:31.174123+00:00",
+  "commitSha": "3395e0f538839e33e3e3c2d9b12d8cbc992b6728",
   "assertions": [
     {
       "name": "ell_K_q_eq_n_strands_disjoint",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 28,
   "computation": "atomic-braid-gb-filtration-extension",
   "scriptFile": "atomic_braid_gb_filtration_extension.py",
-  "scriptHash": "5684e6dfb3b3",
-  "scriptCommitSha": "4368f190768ffff142d30a9a01fc47befb68ba1c",
+  "scriptHash": "13703a84219a",
+  "scriptCommitSha": "3395e0f538839e33e3e3c2d9b12d8cbc992b6728",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,14 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "8094096a28948d48"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1961,5 +1962,7 @@
         "N": 2
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic SymPy Grobner-Shirshov filtration-grade and reduction-step counts for atomic braid words over H_n; never evaluates q0"
 }

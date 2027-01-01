@@ -440,6 +440,20 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-antipode-neutron-tower-closure.md:5 still closes with 'This confirms the structural role of the antipode in mass generation. It ties the topological knot constraints to the algebraic trace invariant.'",
         "notes": "Cold re-review (qou-vstf Batch 13): terminal restatement/confirmation closer remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "b2cc0ba80f5a",
+          "ts": "98d92b8e6cd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated frobenius-antipode-neutron-tower-closure.md:5: removed closing thesis-restatement paragraph."
       }
     ],
     "trap-performed-warmth": [
@@ -492,6 +506,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-antipode-neutron-tower-closure.md:3-5 still asserts 'strictly antipode-invariant determinant yields a sub-ppm match at the optimal mixing value. This confirms the structural role...' with no numbers or witness.",
         "notes": "Cold re-review (qou-vstf Batch 13): unquantified 'strictly'/'optimal mixing value'/'confirms' claims remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "b2cc0ba80f5a",
+          "ts": "98d92b8e6cd6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated frobenius-antipode-neutron-tower-closure.md:3-5: removed unwitnessed 'sub-ppm match at the optimal mixing value' and stated the open zero-fit mixing derivation honestly."
       }
     ],
     "trap-nonspeakable": [

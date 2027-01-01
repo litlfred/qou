@@ -434,10 +434,17 @@ from __future__ import annotations
 
 import json
 import sys
+from decimal import Decimal
 from fractions import Fraction
 from itertools import permutations
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -936,9 +943,9 @@ def main() -> int:
             p_all *= t
     print(f"\n  anti-correlation, exact and distribution-free:"
           f"\n    conservative (one row per n, least extreme) = {p_cons}"
-          f" ~ {float(p_cons):.2e}   <- the result"
+          f" ~ {Decimal(p_cons.numerator) / Decimal(p_cons.denominator):.2e}   <- the result"
           f"\n    all six rows (assumes more independence)    = {p_all}"
-          f" ~ {float(p_all):.2e}"
+          f" ~ {Decimal(p_all.numerator) / Decimal(p_all.denominator):.2e}"
           f"\n  |t| = w*|chi| max relative residual = {mp.nstr(fact_max, 3)}"
           f"  (serialisation floor)", flush=True)
 

@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T17:47:48.263659+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:52:48.216051+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "all_mu_p_blocks_decompose_via_q_young_symmetrizers",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 24107,
+  "durationMs": 10909,
   "computation": "derived-chi-catalogue-matrix-m-mu-n-prototype",
   "scriptFile": "derived_chi_catalogue_matrix_m_mu_n.py",
-  "scriptHash": "692e26737072",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "33c72b68d366",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -27,15 +27,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -526,5 +526,7 @@
         ]
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "symbolic Hecke matrix-M prototype verification across partition blocks in indeterminate q; never evaluates physical q0"
 }

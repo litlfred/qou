@@ -23,6 +23,21 @@
         },
         "reviewed_tree": "5b6d09843fa8e32b36009bbc6a3cc1c8e5bcfa9d",
         "notes": "Clauses 1-4 are the four parts of nilpotent_classification, any ring, any modules. Proof text follows exists_isGen (lifts u_j), modelMap_surjective, modelMap_injective, gradedEquiv, blocks_shift. The Z^2 example and the field sentence are illustrations and are not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "2551aecfb38d",
+          "ts": "5b2becbf300a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-vacuum-aether-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Springer.nilpotent_classification over any ring R: projective subquotients Q_j = (N^j V cap ker N)/(N^{j+1} V cap ker N) classify nilpotent conjugacy, shift model of type mu iff Q_j free on rows of length j+1, existence iff all Q_j finite free, uniqueness under IBN/commutative nonzero R, and classical vector-space specialization.",
+        "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
       }
     ]
   }

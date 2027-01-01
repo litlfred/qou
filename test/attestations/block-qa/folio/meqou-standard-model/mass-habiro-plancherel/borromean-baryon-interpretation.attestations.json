@@ -481,6 +481,20 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: borromean-baryon-interpretation.md:3 still closes with the unqualified absolute 'The entire baryon mass originates directly from the Borromean linking.'"
+      },
+      {
+        "field_hash": {
+          "md": "518b0b24d1d1",
+          "ts": "58240ffb5af1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r2",
+          "version": "v1"
+        },
+        "reviewed_tree": "69b07d7599b19f365fd771c4388937e32a3c537f",
+        "evidence": "Remediated borromean-baryon-interpretation.md:3: replaced unqualified 'The entire baryon mass originates directly from the Borromean linking' with the exact hyperbolic-volume statement (8G approx 7.3277)."
       }
     ],
     "trap-nonspeakable": [

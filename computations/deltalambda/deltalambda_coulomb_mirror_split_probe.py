@@ -76,6 +76,7 @@ or tier change.  Nothing here is canonical.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
@@ -110,6 +111,10 @@ except ImportError:  # pragma: no cover
 
 set_compute_dps()
 q0 = Q_MP
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # CODATA masses for the length-scale selection table (printout / selection only)
 M_MU_MEV = mp.mpf("105.6583755")
@@ -154,15 +159,15 @@ def main() -> int:
 
     # ── the parameter-free radius + derived α ────────────────────────────────
     print(f"parameter-free radius  R(A) = λ̄_π·A^(1/3),  λ̄_π = ℏc/m_π = "
-          f"{float(lam_pi_fm):.5f} fm  (m_π = CAL-3)")
+          f"{_d(lam_pi_fm):.5f} fm  (m_π = CAL-3)")
     print(f"  ⇒ ℏc/R(A) = m_π/A^(1/3): NO empirical r₀ (the r₀={R0_FM} fm of "
           f"coulomb_energy.py is NOT used).")
     print(f"  caveats (both underived, named by pion-radius audit 2026-07-13):")
     print(f"    · coefficient EXACTLY 1 = Yukawa selection among 4 mass scales "
           f"(GAP1: measured 0.985±0.069)")
     print(f"    · A^(1/3) volume→radius extensivity = GAP2 OPEN")
-    print(f"α_EM derived (bare 1/(q₀[9]_q[10]_q)) = 1/{float(1/a_der):.6f}  "
-          f"(rel {float(a_rel):+.3e} vs CODATA — insensitive)\n")
+    print(f"α_EM derived (bare 1/(q₀[9]_q[10]_q)) = 1/{_d(1/a_der):.6f}  "
+          f"(rel {_d(a_rel):+.3e} vs CODATA — insensitive)\n")
 
     # ── the two geometries at A=3 ────────────────────────────────────────────
     ec_sphere = coulomb_mev(2, 3, COEF_SPHERE, a_der)
@@ -171,15 +176,15 @@ def main() -> int:
     r_pair = ec_pair / split_ame
     print("### The pp-Coulomb split E_C(³He) vs AME 0.764 MeV — two geometries")
     print(f"  {'geometry':<26}{'coef':>6}{'E_C(³He)':>11}{'pred/AME':>10}")
-    print(f"  {'uniform charged sphere':<26}{'3/5':>6}{float(ec_sphere):>11.4f}"
-          f"{float(r_sphere):>10.3f}×")
-    print(f"  {'single discrete pp pair':<26}{'1/2':>6}{float(ec_pair):>11.4f}"
-          f"{float(r_pair):>10.3f}×")
-    print(f"  {'AME split':<26}{'':>6}{float(split_ame):>11.4f}{'1.000':>10}×")
+    print(f"  {'uniform charged sphere':<26}{'3/5':>6}{_d(ec_sphere):>11.4f}"
+          f"{_d(r_sphere):>10.3f}×")
+    print(f"  {'single discrete pp pair':<26}{'1/2':>6}{_d(ec_pair):>11.4f}"
+          f"{_d(r_pair):>10.3f}×")
+    print(f"  {'AME split':<26}{'':>6}{_d(split_ame):>11.4f}{'1.000':>10}×")
     brackets = ec_pair < split_ame < ec_sphere
     print(f"\n  ⇒ the AME split BRACKETS between the geometries: "
-          f"{float(ec_pair):.3f} (1/2) < {float(split_ame):.3f} (AME) < "
-          f"{float(ec_sphere):.3f} (3/5)  [{'PASS' if brackets else 'FAIL'}]")
+          f"{_d(ec_pair):.3f} (1/2) < {_d(split_ame):.3f} (AME) < "
+          f"{_d(ec_sphere):.3f} (3/5)  [{'PASS' if brackets else 'FAIL'}]")
     print(f"    Both land NEAR ~0.76 MeV: the pp-Coulomb IS the right sign, order,")
     print(f"    and (to a geometry factor) magnitude of the mirror split.\n")
 
@@ -190,11 +195,11 @@ def main() -> int:
     ratio_sphere = B_3H / (B_3H - ec_sphere)
     ratio_pair = B_3H / (B_3H - ec_pair)
     print("### Forward test A — mirror RATIO B(³H)/B(³He) (isospin-ODD → Coulomb)")
-    print(f"  AME                         : {float(ratio_ame):.4f}")
-    print(f"  pred (3/5 sphere)           : {float(ratio_sphere):.4f}  "
-          f"(over by {float(100*(ratio_sphere/ratio_ame-1)):+.1f}%)")
-    print(f"  pred (1/2 pair)             : {float(ratio_pair):.4f}  "
-          f"(under by {float(100*(ratio_pair/ratio_ame-1)):+.1f}%)")
+    print(f"  AME                         : {_d(ratio_ame):.4f}")
+    print(f"  pred (3/5 sphere)           : {_d(ratio_sphere):.4f}  "
+          f"(over by {_d(100*(ratio_sphere/ratio_ame-1)):+.1f}%)")
+    print(f"  pred (1/2 pair)             : {_d(ratio_pair):.4f}  "
+          f"(under by {_d(100*(ratio_pair/ratio_ame-1)):+.1f}%)")
     print(f"  ⇒ the target ~1.10× mirror ratio is reproduced from Coulomb ALONE.\n")
 
     # ── forward test part B: absolute magnitude ratios ρ (isospin-even→strong)─
@@ -205,10 +210,10 @@ def main() -> int:
     print("### Forward test B — absolute magnitude ratios ρ=B/B_D (isospin-EVEN → STRONG)")
     print(f"  {'ρ':<6}{'AME':>8}   (target)")
     for nm, r in rho_ame.items():
-        print(f"  {nm:<6}{float(r):>8.3f}")
+        print(f"  {nm:<6}{_d(r):>8.3f}")
     print(f"  Coulomb correction fractions E_C/B: "
-          + ", ".join(f"{k} {float(v):.3f}" for k, v in frac.items())
-          + f"  (max {float(max_frac):.3f})")
+          + ", ".join(f"{k} {_d(v):.3f}" for k, v in frac.items())
+          + f"  (max {_d(max_frac):.3f})")
     print(f"  ⇒ ρ_4/ρ_3He/ρ_3H are set by the STRONG binding to <=11%; the Coulomb")
     print(f"    term shifts them by O(E_C/B) and CANNOT supply them.  These ratios")
     print(f"    ARE the open Δ_λ MAGNITUDE wall — this probe leaves them UNTOUCHED.\n")
@@ -227,7 +232,7 @@ def main() -> int:
     p_cont = pred_continuum(3, 1, 2, a_der, M_PI_PM_MEV_VALIDATION)  # its exact path
     cont_ok = abs(p_cont - ec_sphere) < mp.mpf("1e-9")
     print(f"consistency vs mirror_split_continuum_em (2026-07-13): its 3H/3He pred "
-          f"{float(p_cont):.4f} == this 3/5 pred {float(ec_sphere):.4f} "
+          f"{_d(p_cont):.4f} == this 3/5 pred {_d(ec_sphere):.4f} "
           f"[{'PASS' if cont_ok else 'FAIL'}]")
     print("  → this probe RECONFIRMS the known continuum-EM PARTIAL (split_AME/pred")
     print("    = 0.985±0.069 over 8 T_z pairs) by a focused A=3 route + Lean premise;")
@@ -241,7 +246,7 @@ def main() -> int:
         c = split_ame / (COEF_SPHERE * a_der * 2 * m / mp.cbrt(3))
         sel[lbl] = c
         tag = "   ← closest to 1 (Yukawa range) — still a SELECTION" if abs(c - 1) < mp.mpf("0.15") else ""
-        print(f"  {lbl:<20}: {float(c):>8.3f}{tag}")
+        print(f"  {lbl:<20}: {_d(c):>8.3f}{tag}")
     # m_π is the CLOSEST to 1 and the a-priori Yukawa scale; m_e/m_p miss by
     # orders of magnitude.  m_μ (~1.19 at A=3) is the nearest rival — the
     # selection is real but SOFT (a 2-bit Yukawa selection, not a derivation).
@@ -305,38 +310,41 @@ def main() -> int:
                  "entry, so B(3H)-B(3He)=E_C(3He). Scope-(b) structural premise."),
                 ("uniform_sphere_over_predicts",
                  int(abs(r_sphere - mp.mpf("1.1113")) < mp.mpf("2e-3")), 1,
-                 f"uniform-sphere 3/5 Coulomb E_C(3He)={float(ec_sphere):.4f} MeV = "
-                 f"{float(r_sphere):.4f}x AME split 0.764 (over-predicts ~1.11x); "
+                 f"uniform-sphere 3/5 Coulomb E_C(3He)={_d(ec_sphere):.4f} MeV = "
+                 f"{_d(r_sphere):.4f}x AME split 0.764 (over-predicts ~1.11x); "
                  "parameter-free radius, no fit"),
                 ("pairwise_under_predicts",
                  int(abs(r_pair - mp.mpf("0.9261")) < mp.mpf("2e-3")), 1,
-                 f"pairwise 1/2 Coulomb E_C(3He)={float(ec_pair):.4f} MeV = "
-                 f"{float(r_pair):.4f}x AME split (under-predicts ~0.93x)"),
+                 f"pairwise 1/2 Coulomb E_C(3He)={_d(ec_pair):.4f} MeV = "
+                 f"{_d(r_pair):.4f}x AME split (under-predicts ~0.93x)"),
                 ("AME_split_brackets_geometries", int(brackets), 1,
-                 f"pairwise {float(ec_pair):.4f} < AME {float(split_ame):.4f} < "
-                 f"uniform-sphere {float(ec_sphere):.4f}: the two model geometries "
+                 f"pairwise {_d(ec_pair):.4f} < AME {_d(split_ame):.4f} < "
+                 f"uniform-sphere {_d(ec_sphere):.4f}: the two model geometries "
                  "bracket the data — the parameter-free Coulomb lands near 0.764 MeV"),
                 ("magnitude_wall_untouched", int(mag_wall_open), 1,
                  f"absolute magnitude ratios rho=B/B_D are strong: Coulomb fraction "
-                 f"E_C/B <= {float(max_frac):.3f} (<0.12), so Coulomb cannot supply "
+                 f"E_C/B <= {_d(max_frac):.3f} (<0.12), so Coulomb cannot supply "
                  "rho_4/rho_3He/rho_3H — the Delta_lambda magnitude wall is untouched"),
                 ("reconfirms_continuum_em_partial", int(cont_ok), 1,
-                 f"this 3/5 A=3 pred {float(ec_sphere):.4f} equals the 2026-07-13 "
+                 f"this 3/5 A=3 pred {_d(ec_sphere):.4f} equals the 2026-07-13 "
                  "mirror_split_continuum_em pred via its exact code path — a "
                  "reconfirmation of a known PARTIAL, not a new crack"),
                 ("radius_is_yukawa_selection_not_derived", int(pion_selected), 1,
                  f"m_pi is the CLOSEST scale to radius-coefficient 1 "
-                 f"({float(sel['m_π (CAL-3)']):.3f}) and the a-priori Yukawa scale; the mass "
-                 f"extremes m_e ({float(sel['m_e (CAL-1)']):.0f}x) and m_p "
-                 f"({float(sel['m_p (phys pin)']):.2f}x) are excluded by orders of magnitude, "
-                 f"m_mu ({float(sel['m_μ (CAL-2 proxy)']):.2f}x) is the nearest rival — a SOFT "
+                 f"({_d(sel['m_π (CAL-3)']):.3f}) and the a-priori Yukawa scale; the mass "
+                 f"extremes m_e ({_d(sel['m_e (CAL-1)']):.0f}x) and m_p "
+                 f"({_d(sel['m_p (phys pin)']):.2f}x) are excluded by orders of magnitude, "
+                 f"m_mu ({_d(sel['m_μ (CAL-2 proxy)']):.2f}x) is the nearest rival — a SOFT "
                  "2-bit Yukawa SELECTION, the underived step (PARTIAL not crack)"),
             ]
             for name, comp, exp, src in asserts:
                 ok = ok and (comp == exp)
                 wb.add_assertion(name=name, computed=str(comp), expected=str(exp),
                                  tolerance=0, source=src)
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "proton",
+                "q0AnchorReason": "evaluates derived bare alpha_EM = 1/(q0[9]_q[10]_q) at proton-anchored Q_MP from q_parameter",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:  # pragma: no cover
             print(f"\n(witness skipped: {e})")
