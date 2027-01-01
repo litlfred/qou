@@ -27,7 +27,7 @@ open QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 /-- **Tetrahedra with the angles `p` and matching faces.** -/
 theorem exists_angleFrames {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin n × Fin 3 → ℝ}
-    (hp : IsAngled G Real.pi p) :
+    (hp : ∀ i c, 0 < p (i, c)) (ht : ∀ i, ∑ c, p (i, c) = Real.pi) :
     ∃ D : PlacedIdealGluing n, D.toGluing = G ∧ D.angleOf = p ∧ D.FaceConditions ∧
       ∃ T : Fin n → Frame, (∀ i m, (T i).v m = D.vtx (i, m) ∧ D.vtx (i, m) =
           (stdVertexOf 1 0 (D.angleOf (i, 0)) (D.angleOf (i, 2)) m 0,
@@ -36,7 +36,7 @@ theorem exists_angleFrames {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin 
           tetFace (fun j => D.angleOf (i, j)) k y = c * (T i).l k (HermitianCone.lift (vecHomeo y).1)) ∧
         ∀ i k, ∀ y ∈ (upperHalf : Set (Fin 3 → ℝ)), (T i).l k (HermitianCone.lift y) < 0 →
           0 < (T (D.partner i k).1).l (D.partner i k).2 (HermitianCone.lift (poincareExt (D.pair i k) y)) := by
-  obtain ⟨M, hM, hv⟩ := exists_facePairing h hp
+  obtain ⟨M, hM, hv⟩ := exists_facePairing h hp ht
   let D : PlacedIdealGluing n :=
     { toGluing := G
       g := fun _ => 1
@@ -48,10 +48,10 @@ theorem exists_angleFrames {n : ℕ} {G : Gluing n} (h : G.WellFormed) {p : Fin 
       V := fun i m => stdVertexOf 1 0 (p (i, 0)) (p (i, 2)) m }
   have hC : D.FaceConditions :=
     { wellFormed := h
-      α_pos := fun i => hp.pos i 0
-      β_pos := fun i => hp.pos i 1
-      γ_pos := fun i => hp.pos i 2
-      angle_sum := fun i => by rw [← hp.tet i, Fin.sum_univ_three]
+      α_pos := fun i => hp i 0
+      β_pos := fun i => hp i 1
+      γ_pos := fun i => hp i 2
+      angle_sum := fun i => by rw [← ht i, Fin.sum_univ_three]
       vertex_spec := fun i m => ⟨1, one_ne_zero, (one_smul _ _).symm⟩
       pair_partner := hM
       pair_vertex := fun i k m hm => (hv i k m hm).imp fun _ h => h.2 }

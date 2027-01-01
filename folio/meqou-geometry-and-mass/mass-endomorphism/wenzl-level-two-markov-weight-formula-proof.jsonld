@@ -14,7 +14,10 @@
   "kind": "proof",
   "title": "Proof of prop:wenzl-level-two-markov-weight-formula",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula"
+    "papers/meqou-geometry-and-mass/blocks/prop-wenzl-level-two-markov-weight-formula",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
+    "papers/meqou-geometry-and-mass/blocks/prop-markov-branching-three-term"
   ],
   "cites": [
     "references/wenzl1988",

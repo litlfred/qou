@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-decay-scale-channel-wise",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:decay-scale-channel-wise",
+  "kind": "proposition",
+  "title": "The decay scale compares the split with the electron's rewrite channel, not its whole mass",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-decay-energy-scale",
+    "papers/meqou-standard-model/blocks/def-mass-identity"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-decay-scale-channel-wise"
+  ],
+  "tags": [
+    "beta-decay"
+  ],
+  "leanRef": "qou:QOU.Nuclear.DecayScaleLiteralH.c3_contradicts_literal_H",
+  "text": "decay-scale-channel-wise.md",
+  "provenance": "authored"
+}

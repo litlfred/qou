@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "scheerbaum1976",
+  "type": "article-journal",
+  "title": "Spin-orbit splitting in nuclei near closed shells",
+  "author": [
+    {
+      "family": "Scheerbaum",
+      "given": "Robert R."
+    }
+  ],
+  "container-title": "Nuclear Physics A",
+  "volume": "257",
+  "issue": "1",
+  "page": "77-108",
+  "issued": {
+    "date-parts": [
+      [
+        1976
+      ]
+    ]
+  },
+  "DOI": "10.1016/0375-9474(76)90476-0",
+  "note": "Checked against Crossref (doi:10.1016/0375-9474(76)90476-0) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

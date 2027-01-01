@@ -630,6 +630,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free definition restatement per qou-x2v3 (chart-in-definition Wave 2); mathematical definition, equations, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after coordinate-free definition cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "c47265cc9c3b",
+          "ts": "180428b2a8bf",
+          "lean": "47806a3e440c",
+          "lean_statement": "a14d3f463dee"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ],
     "milnor-amalgamated-flow": [

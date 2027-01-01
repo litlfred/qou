@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kauffman1994",
+  "type": "book",
+  "title": "Temperley-Lieb Recoupling Theory and Invariants of 3-Manifolds (AM-134)",
+  "author": [
+    {
+      "family": "Kauffman",
+      "given": "Louis H."
+    },
+    {
+      "family": "Lins",
+      "given": "Sostenes"
+    }
+  ],
+  "publisher": "Princeton University Press",
+  "issued": {
+    "date-parts": [
+      [
+        1994
+      ]
+    ]
+  },
+  "DOI": "10.1515/9781400882533",
+  "note": "Checked against Crossref (doi:10.1515/9781400882533) on 2026-12-27: title, authors, publisher and year. Not ingested into library/."
+}

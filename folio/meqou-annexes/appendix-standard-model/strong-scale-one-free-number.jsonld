@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-strong-scale-one-free-number",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:strong-scale-one-free-number",
+  "kind": "proposition",
+  "title": "The anchor of the strong coupling and its scheme are one number, which the running law leaves free",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-exact-two-loop-qcd-upward-compression"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-strong-scale-one-free-number"
+  ],
+  "cites": [
+    "references/celmaster-gonsalves1979"
+  ],
+  "tags": [
+    "standard-model",
+    "strong-coupling",
+    "renormalisation-group",
+    "lambda-qcd",
+    "independence"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StrongScaleOneNumber.anchor_and_reading_one_free_number",
+  "text": "strong-scale-one-free-number.md",
+  "provenance": "authored"
+}

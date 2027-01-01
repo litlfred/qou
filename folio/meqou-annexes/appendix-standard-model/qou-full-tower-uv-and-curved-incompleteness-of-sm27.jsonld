@@ -19,7 +19,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
     "papers/meqou-foundations/blocks/prop-kron-reduction",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
     "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler"
   ],
   "proofs": [

@@ -5,7 +5,7 @@ import QOU.Observations.BohrModel
 /-!
 # QOU.Observations.BohrKineticScale — the kinetic scale `2 m τ = ħ²` from the Dirac operator
 
-Ring-first, no measured value, no fraction.  Item (3) of `conj:bohr-model-closure` asks for the
+Ring-first, no measured value, no fraction.  Item (3) of `rem:bohr-model-closure` asks for the
 kinetic coefficient `τ` of the Bohr scale balance with `2 m τ = ħ²`.  The Pauli elimination of
 `DiracCoulombReduction.resolvent_two_terms` gives the leading kinetic term `u T²`, where `u` is an
 inverse of twice the rest energy, `u (2M) = 1`.  Write the rest energy as `M = m c²` and the
