@@ -106,6 +106,22 @@
         },
         "reviewed_tree": "f48daa017e62ac33f252553341af6868e3fcf51d",
         "notes": "Read against CharTableRing.char_parabolic: identity over the fractions of the universal ring, descent to it, then base change to R on standard basis elements; same steps."
+      },
+      {
+        "field_hash": {
+          "md": "cb714b444a0f",
+          "ts": "551945e696c9",
+          "lean": "7f01cb78f330",
+          "lean_statement": "c9ed4123fbf3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "milnor-amalgamated-flow": [

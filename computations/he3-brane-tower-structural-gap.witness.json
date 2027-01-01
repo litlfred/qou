@@ -1,10 +1,10 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:55:18.635158+00:00",
+  "computedAt": "2027-01-01T18:06:31.868484+00:00",
   "computation": "he3-brane-tower-structural-gap",
   "scriptFile": "he3_brane_tower_structural_gap.py",
-  "scriptHash": "11c4326af80f",
+  "scriptHash": "a4ce7cbe89e0",
   "contentBlock": "conj:brane-tower-z-habiro",
   "description": "Isolates the ³He structural deficit of the per-generator brane-tower binding formula using the PRODUCTION −Li₂^q(−z) form (bounded) + exact production |V̂_i^full|. The tower sum is monotone in proton near-pole count (³He>T), but ³He is the less-bound mirror member (B_AME: ³He<T) — so the per-generator tower has the wrong Z-ordering at A=3. Structural, not a Φ_q artifact (li2q is bounded).",
   "parameters": {
@@ -110,8 +110,8 @@
     "terms-2-3-atom-per-gen-mpfr-50dps.witness.json",
     "AME2020"
   ],
-  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
-  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

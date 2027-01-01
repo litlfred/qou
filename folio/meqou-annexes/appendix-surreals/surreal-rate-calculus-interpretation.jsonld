@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Interpretation: the order separation behind the surreal squeeze",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-surreal-rate-calculus"
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus"
   ],
-  "interprets": "papers/meqou-annexes/blocks/prop-surreal-rate-calculus",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
   "tags": [
     "surreal",
     "rate-calculus",

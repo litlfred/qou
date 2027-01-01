@@ -1,4 +1,4 @@
-*[The anyonic reading](#rem:hecke-anyonic-aether), [the truncation conjecture](#conj:root-of-unity-mtc-truncation) and [the proposition on exchange statistics](#prop:exchange-statistics-at-one) organize into a single ladder indexed by the deformation parameter $q$:*
+*[The anyonic reading](#rem:hecke-anyonic-aether), [the truncation conjecture](#conj:root-of-unity-mtc-truncation) and [the proposition on exchange statistics](#meqou-foundations:prop:hecke-one-dimensional-exchange-channels) organize into a single ladder indexed by the deformation parameter $q$:*
 
 | $q$ regime | :refterm[Aether]{#meqou-annexes:aether} state | Observation image |
 |---|---|---|

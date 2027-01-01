@@ -428,9 +428,9 @@ def main() -> int:
     dq = Q0["muon"] - Q0["proton"]
     dO = results["muon"]["Odd"] - results["proton"]["Odd"]
     slopes = {(i, j): abs(dO[i, j]) / dq for i in range(3) for j in range(3)}
-    max_slope = max(float(v) for v in slopes.values())
+    max_slope = max(slopes.values())
     print(f"\n[H] anchor-dependence of O (Δq = {mp.nstr(dq, 4)}):")
-    print(f"     max |dO_ij/dq| = {max_slope:.4e}  (S-swing needs ~3.84e6; "
+    print(f"     max |dO_ij/dq| = {mp.nstr(max_slope, 5)}  (S-swing needs ~3.84e6; "
           "SRigidityPrune binds — this datum is smooth, NOT the swing)")
     honest_smooth = max_slope < 1e5
 

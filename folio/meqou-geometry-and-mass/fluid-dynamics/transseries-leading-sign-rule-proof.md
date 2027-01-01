@@ -1,0 +1,5 @@
+*Item 1.* Comparing $x$ with $0$ in the lexicographic Hahn-series order inspects the least exponent in $\operatorname{supp}(x)$, so $x > 0$ holds if and only if the coefficient at that leading exponent is positive \cite{edgar2010,costin2020}.
+
+*Item 2.* When every exponent in $\operatorname{supp}(e)$ exceeds the leading exponent $\alpha$ of $x$, $e_\alpha = 0$ and no term of $e$ precedes $\alpha$, so $x + e$ has the same leading exponent $\alpha$ and leading coefficient $x_\alpha$; item 1 then gives $x + e > 0 \iff x > 0$.
+
+*Item 3.* If $x = 0$ or $y = 0$, both sides vanish. Otherwise let $\alpha, \beta$ be the leading exponents of $x, y$; in the convolution product $xy$, the unique pair in $\operatorname{supp}(x) \times \operatorname{supp}(y)$ summing to $\alpha + \beta$ is $(\alpha, \beta)$ (by strict monotonicity of addition in $V \times_{\mathrm{lex}} \mathbb{Z}$), and $x_\alpha y_\beta \neq 0$ because $R$ has no zero divisors, so $\alpha + \beta$ is the leading exponent of $xy$ with coefficient $x_\alpha y_\beta$. $\square$

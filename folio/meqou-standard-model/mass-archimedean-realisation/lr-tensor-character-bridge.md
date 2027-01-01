@@ -9,8 +9,8 @@ $$
   \;}
 $$
 
-*Here $c^\nu_{\lambda_1, \ldots, \lambda_k}$ is the iterated [Littlewood–Richardson coefficient](#prop:lr-coefficient-hecke). It is a natural number that does not depend on $R$ or $q$: over the field $\mathbb{Q}(t)$ it is the multiplicity of $V_{\lambda_1} \otimes \cdots \otimes V_{\lambda_k}$ in the restriction of $V_\nu$ to $H_{n_1} \otimes \cdots \otimes H_{n_k}$.*
+*Here $c^\nu_{\lambda_1, \ldots, \lambda_k}$ is the iterated [Littlewood–Richardson coefficient](#meqou-foundations:prop:hecke-littlewood-richardson-branching). It is a natural number that does not depend on $R$ or $q$: over the field $\mathbb{Q}(t)$ it is the multiplicity of $V_{\lambda_1} \otimes \cdots \otimes V_{\lambda_k}$ in the restriction of $V_\nu$ to $H_{n_1} \otimes \cdots \otimes H_{n_k}$.*
 
 The bridge replaces one character computation in $H_n$ by a sum of products of characters in the parabolic factors $H_{n_i}$. For an $A$-nucleon braid that is $H_{3A}$ against $A$ copies of $H_3$, whose irreducible blocks have dimensions $1, 2, 1$; the cost of the right-hand side is then carried by the number of Littlewood–Richardson tuples contributing to $\nu$ rather than by $\dim V_\nu$. No asymptotic complexity bound is claimed here for either side.
 
-The coefficient $c^\nu_{\lambda_1, \ldots, \lambda_k}$ enters the identity as a *count*, not as a weight supplied by hand: it is the number of copies of $V_{\lambda_1} \otimes \cdots \otimes V_{\lambda_k}$ in $V_\nu$ over $\mathbb{Q}(t)$. That this number is also a number of Littlewood–Richardson tableaux is the [Littlewood–Richardson rule](#prop:lr-coefficient-hecke).
+The coefficient $c^\nu_{\lambda_1, \ldots, \lambda_k}$ enters the identity as a *count*, not as a weight supplied by hand: it is the number of copies of $V_{\lambda_1} \otimes \cdots \otimes V_{\lambda_k}$ in $V_\nu$ over $\mathbb{Q}(t)$. That this number is also a number of Littlewood–Richardson tableaux is the [Littlewood–Richardson rule](#meqou-foundations:prop:hecke-littlewood-richardson-branching).

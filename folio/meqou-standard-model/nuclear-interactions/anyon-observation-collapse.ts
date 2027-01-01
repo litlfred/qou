@@ -1,13 +1,13 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:exchange-statistics-at-one",
+  interprets: "meqou-foundations:prop:hecke-one-dimensional-exchange-channels",
   label: "rem:anyon-observation-collapse",
   title:
     "Anyon ladder: generic $q$ ↔ root-of-unity ↔ $q \\to 1$",
   uses: [
     "conj:root-of-unity-mtc-truncation",
-    "prop:exchange-statistics-at-one",
+    "meqou-foundations:prop:hecke-one-dimensional-exchange-channels",
   ],
   tags: [
     "anyon",

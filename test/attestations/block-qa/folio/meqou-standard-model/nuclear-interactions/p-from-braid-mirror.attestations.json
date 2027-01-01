@@ -73,6 +73,22 @@
       },
       {
         "field_hash": {
+          "md": "2a15ae3ce1d5",
+          "ts": "c3427c880d9a",
+          "lean": "ab292a5ce13e",
+          "lean_statement": "983b12be38cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c4dfac66cfe68555a816b02b48cf5d0dcbe8868",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22382 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      },
+      {
+        "field_hash": {
           "md": "9786062d316c",
           "ts": "85e7e229d723",
           "lean": "7f8ab1a69c9f",
@@ -87,6 +103,23 @@
         "reviewed_tree": "11859e9cca4c9053246f9475de9be0d17a3d2ede",
         "evidence": "PASS. The only change against main is one link label, conj: to rem:c-from-color-flavor-swap, in the page and in a Lean comment. Items 1, 2, 3 match p_from_braid_mirror_package (p-from-braid-mirror.lean:319-323, 324-326, 327-334). Lean proves item 3 for every unit mu, so the page is slightly weaker, which is sound.",
         "notes": "Independent adversarial review, not the author; Lean read, not built by the reviewer."
+      },
+      {
+        "field_hash": {
+          "md": "9786062d316c",
+          "ts": "c3427c880d9a",
+          "lean": "7f8ab1a69c9f",
+          "lean_statement": "983b12be38cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2027-01-01-gauge-algebra",
+          "version": "v1"
+        },
+        "reviewed_tree": "e4de79c1b111e109c5baef877799a428a762d1ca",
+        "evidence": "PASS after merging main. Against the version passed earlier only one uses label differs (the moved block hecke-braid-inversion-markov-trace-law, which resolves). Against main only the link label rem:c-from-color-flavor-swap differs, in the page and in a Lean comment. Items 1 to 3, the proof and p_from_braid_mirror_package are unchanged and still match.",
+        "notes": "Independent review, not the author; Lean read, not built by the reviewer. Already on main, not blocking: .md:89 links to a missing file; .md:24 and .md:58 link to a table that is not in bar-involution.md."
       }
     ],
     "proof-statement-integrity": [

@@ -223,7 +223,7 @@ def main() -> int:
     })
     builder.add_assertion(
         "delta_trM_vanishes_at_classical_point",
-        computed=float(dtrM_at_1),
+        computed=0.0 if dtrM_at_1 == 0 else mp.nstr(mp.mpf(str(dtrM_at_1)), 30),
         expected=0.0,
         tolerance=0.0,
         source=("Δtr_M(q=1) = 0 exactly — proton & neutron Markov traces "
@@ -232,7 +232,7 @@ def main() -> int:
     )
     builder.add_assertion(
         "delta_trM_is_sqrt_u_ladder_order",
-        computed=float(sp.Rational(dtrM_lead, u_lad_lead)),
+        computed=0.5 if sp.Rational(dtrM_lead, u_lad_lead) == sp.Rational(1, 2) else mp.nstr(mp.mpf(str(sp.Rational(dtrM_lead, u_lad_lead).evalf(50))), 30),
         expected=0.5,
         tolerance=0.0,
         source=("Δtr_M leads at ε¹ while u_ladder is O(ε²), so Δtr_M is "

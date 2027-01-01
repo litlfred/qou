@@ -192,12 +192,12 @@ These need only a field with a linear order (no compatibility axiom). -/
 
 section Windows
 
-variable {K : Type*} [Field K] [LinearOrder K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [Algebra ℚ K]
 
 /-- The sign of `α` against the current Gonshor value: `+` if the value lies
 strictly below `α`, else `-`. -/
 def signAt (α : K) (st : GonshorState) : Sign :=
-  if ((st.value : ℚ) : K) < α then Sign.plus else Sign.minus
+  if algebraMap ℚ K st.value < α then Sign.plus else Sign.minus
 
 /-- The Gonshor state after following `α` for `n` signs. -/
 def follow (α : K) : ℕ → GonshorState
@@ -229,8 +229,8 @@ theorem gonshor_signPrefix (α : K) (n : ℕ) :
 /-- **Window invariant.** After any number of signs, `α` lies in the
 half-open dyadic window `(lo, hi]` (each side only when present). -/
 theorem follow_window (α : K) (n : ℕ) :
-    ((follow α n).hasLo = true → (((follow α n).lo : ℚ) : K) < α) ∧
-    ((follow α n).hasHi = true → α ≤ (((follow α n).hi : ℚ) : K)) := by
+    ((follow α n).hasLo = true → algebraMap ℚ K (follow α n).lo < α) ∧
+    ((follow α n).hasHi = true → α ≤ algebraMap ℚ K (follow α n).hi) := by
   induction n with
   | zero => simp [follow, GonshorState.init]
   | succ n ih =>
@@ -244,7 +244,7 @@ theorem follow_window (α : K) (n : ℕ) :
       · simp only [hH]; simp
         exact hlt
     · -- sign `-`: new upper bound is the old value
-      have hle : α ≤ (((follow α n).value : ℚ) : K) := not_lt.mp hlt
+      have hle : α ≤ algebraMap ℚ K (follow α n).value := not_lt.mp hlt
       unfold GonshorState.step
       by_cases hL : (follow α n).hasLo = true
       · simp only [hL, if_true]; exact ⟨fun _ => ihLo hL, fun _ => hle⟩
@@ -261,8 +261,8 @@ both sides and `f` has a positivity certificate on it, then `0 < f α`. The
 least such `n` is the decision depth (the birthday of the deciding window). -/
 theorem pos_of_window {α : K} {f : K → K} {n : ℕ}
     (hLo : (follow α n).hasLo = true) (hHi : (follow α n).hasHi = true)
-    (hcert : ∀ x, (((follow α n).lo : ℚ) : K) ≤ x →
-      x ≤ (((follow α n).hi : ℚ) : K) → 0 < f x) : 0 < f α :=
+    (hcert : ∀ x, algebraMap ℚ K (follow α n).lo ≤ x →
+      x ≤ algebraMap ℚ K (follow α n).hi → 0 < f x) : 0 < f α :=
   hcert α ((follow_window α n).1 hLo).le ((follow_window α n).2 hHi)
 
 end Windows
@@ -300,7 +300,7 @@ theorem step_halves (st : GonshorState) (s : Sign) (hb : Bisecting st) :
 
 section Located
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K]
 
 omit [IsStrictOrderedRing K] in
 theorem follow_bisecting_of_bounds (α : K) (n : ℕ) (hL : (follow α n).hasLo = true)
@@ -328,8 +328,8 @@ open QOU.Core.LawvereCut in
 /-- The cut of `α` by all of its Gonshor windows. Its `ev` (interval
 soundness) is the window invariant; no axiom. -/
 def gonshorCut (α : K) : Cut K where
-  lower a := ∃ n, (follow α n).hasLo = true ∧ a ≤ (((follow α n).lo : ℚ) : K)
-  upper b := ∃ n, (follow α n).hasHi = true ∧ (((follow α n).hi : ℚ) : K) ≤ b
+  lower a := ∃ n, (follow α n).hasLo = true ∧ a ≤ algebraMap ℚ K (follow α n).lo
+  upper b := ∃ n, (follow α n).hasHi = true ∧ algebraMap ℚ K (follow α n).hi ≤ b
   lower_down _ _ h := fun ⟨n, hn, ha⟩ => ⟨n, hn, le_trans h ha⟩
   upper_up _ _ h := fun ⟨n, hn, hb⟩ => ⟨n, hn, le_trans hb h⟩
   ev _ _ := fun ⟨n, hn, ha⟩ ⟨m, hm, hb⟩ =>
@@ -346,13 +346,13 @@ open QOU.Core.LawvereCut in
 /-- After a bisecting stage `n`, `k` more signs give resolution `w / 2^k`. -/
 theorem gonshorCut_withinResolution (α : K) (n : ℕ) (hb : Bisecting (follow α n))
     (k : ℕ) : (gonshorCut α).WithinResolution
-      ((((follow α n).hi - (follow α n).lo : ℚ) : K) / 2 ^ k) := by
+      (algebraMap ℚ K (((follow α n).hi - (follow α n).lo) / 2 ^ k)) := by
   obtain ⟨⟨hL, hH, _⟩, hw⟩ := follow_halves α n hb k
   refine ⟨_, _, ⟨n + k, hL, le_refl _⟩, ⟨n + k, hH, le_refl _⟩, le_of_eq ?_⟩
-  rw [← Rat.cast_sub, hw]; push_cast; ring
+  rw [← map_sub, hw]
 
 open QOU.Core.LawvereCut in
-/-- **Located with no axiom.** In an Archimedean ordered field, once some
+/-- **Located with no axiom.** In an Archimedean ordered `ℚ`-algebra, once some
 window of `α` has both bounds, the Gonshor cut of `α` is located: Lawvere
 `coev = 0` is a theorem here, not the `Coev` hypothesis. -/
 theorem gonshorCut_located [Archimedean K] (α : K) {n : ℕ}
@@ -360,16 +360,27 @@ theorem gonshorCut_located [Archimedean K] (α : K) {n : ℕ}
     (gonshorCut α).Located := by
   intro ε hε
   have hb := follow_bisecting_of_bounds α n hL hH
-  set w : K := (((follow α n).hi - (follow α n).lo : ℚ) : K)
-  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (w / ε) (by norm_num : (1 : K) < 2)
+  set wQ : ℚ := (follow α n).hi - (follow α n).lo
+  set w : K := algebraMap ℚ K wQ
+  obtain ⟨k, hk⟩ := Archimedean.arch w hε
   obtain ⟨a, b, ha, hb', hab⟩ := gonshorCut_withinResolution α n hb k
   refine ⟨a, b, ha, hb', le_trans hab ?_⟩
-  have h2 : (0 : K) < 2 ^ k := by positivity
-  rw [div_le_iff₀ h2]
-  have := (div_lt_iff₀ hε).mp hk
-  linarith [mul_comm ε ((2 : K) ^ k)]
+  have h2k : (0 : K) < (2 : K) ^ k := by positivity
+  have hlt : (k : K) ≤ (2 : K) ^ k := by
+    exact_mod_cast (Nat.lt_two_pow_self (n := k)).le
+  have hmul : (2 : K) ^ k * algebraMap ℚ K (wQ / 2 ^ k) = w := by
+    have hq : (2 : ℚ) ^ k * (wQ / 2 ^ k) = wQ := by
+      rw [mul_div_cancel₀ _ (by positivity)]
+    have hmap := congrArg (algebraMap ℚ K) hq
+    simpa [map_mul, map_pow, map_ofNat] using hmap
+  have hbound : (2 : K) ^ k * algebraMap ℚ K (wQ / 2 ^ k) ≤ (2 : K) ^ k * ε := by
+    rw [hmul]
+    calc w ≤ k • ε := hk
+      _ = (k : K) * ε := nsmul_eq_mul k ε
+      _ ≤ (2 : K) ^ k * ε := mul_le_mul_of_nonneg_right hlt hε.le
+  exact le_of_mul_le_mul_left hbound h2k
 
-/-- **`prop:tarski-sign-decision-depth`, items 1–3.** Over an ordered field `K`:
+/-- **`prop:tarski-sign-decision-depth`, items 1–3.** Over an ordered `ℚ`-algebra `K`:
 1. a Bernstein form with nonnegative coefficients and positive end coefficients is positive
    on `[a, b]`, and so is a Taylor shift with nonnegative coefficients and positive constant
    term on `[m, ∞)`; a polynomial with no zero on `[m, b]` puts each of its roots `α ≤ b`
@@ -385,10 +396,10 @@ theorem tarski_sign_decision_depth :
         0 < taylorUp m n c x) ∧
     (∀ {p : K → K} {α m b : K}, p α = 0 → α ≤ b → (∀ x, m ≤ x → x ≤ b → p x ≠ 0) → α < m) ∧
     (∀ (α : K) (n : ℕ),
-        ((follow α n).hasLo = true → (((follow α n).lo : ℚ) : K) < α) ∧
-        ((follow α n).hasHi = true → α ≤ (((follow α n).hi : ℚ) : K))) ∧
+        ((follow α n).hasLo = true → algebraMap ℚ K (follow α n).lo < α) ∧
+        ((follow α n).hasHi = true → α ≤ algebraMap ℚ K (follow α n).hi)) ∧
     (∀ {α : K} {f : K → K} {n : ℕ}, (follow α n).hasLo = true → (follow α n).hasHi = true →
-        (∀ x, (((follow α n).lo : ℚ) : K) ≤ x → x ≤ (((follow α n).hi : ℚ) : K) → 0 < f x) →
+        (∀ x, algebraMap ℚ K (follow α n).lo ≤ x → x ≤ algebraMap ℚ K (follow α n).hi → 0 < f x) →
         0 < f α) ∧
     ([Archimedean K] → ∀ (α : K) {n : ℕ}, (follow α n).hasLo = true →
         (follow α n).hasHi = true → (gonshorCut α).Located) :=

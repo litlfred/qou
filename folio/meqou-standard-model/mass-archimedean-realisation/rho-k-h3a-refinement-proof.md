@@ -6,7 +6,7 @@ Write
 $$
 S \;:=\; \sum_{\lambda \in \Lambda} y_\lambda(q)\,\chi^\lambda(\mathcal{B}_K)\,\Delta_\lambda(K)
 $$
-for the Wedderburn correction sum. Its weights $y_\lambda\chi^\lambda(\mathcal{B}_K)$ are the per-block Markov-trace contributions supplied by the [closed form of the Wenzl weights](#prop:y-lambda-closed-form-wenzl-bridge). Nothing below uses their particular values, only the fact that $S$ is a finite sum over the fixed list $\Lambda$. The hypothesis reads $(\rho_K - \rho_K^{\mathrm{LO}})\,t = S$, and $t \ge 0$ because it is an absolute value.
+for the Wedderburn correction sum. Its weights $y_\lambda\chi^\lambda(\mathcal{B}_K)$ are the per-block Markov-trace contributions supplied by the [closed form of the Wenzl weights](#meqou-foundations:prop:wenzl-markov-trace-weights). Nothing below uses their particular values, only the fact that $S$ is a finite sum over the fixed list $\Lambda$. The hypothesis reads $(\rho_K - \rho_K^{\mathrm{LO}})\,t = S$, and $t \ge 0$ because it is an absolute value.
 
 **Quotient form.** Suppose $t > 0$. Then $t$ is invertible in $\mathbb{R}$, and multiplying the balance by $t^{-1}$ gives $\rho_K - \rho_K^{\mathrm{LO}} = S/t$. Adding $\rho_K^{\mathrm{LO}}$ to both sides gives the displayed decomposition. Because $t \ge 0$, the condition $t > 0$ is the same as $t \neq 0$.
 

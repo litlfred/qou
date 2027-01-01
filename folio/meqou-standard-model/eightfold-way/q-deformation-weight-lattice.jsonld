@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-a2-from-three-strands",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding",
-    "papers/meqou-standard-model/blocks/prop-quantum-weight-multiplicities",
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities",
     "papers/meqou-standard-model/blocks/prop-quantum-modules-no-symmetry"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-a2-from-three-strands",

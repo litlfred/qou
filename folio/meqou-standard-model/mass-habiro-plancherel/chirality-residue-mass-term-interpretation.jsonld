@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Physical interpretation: the chirality channel as confining background",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term",
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
     "papers/meqou-standard-model/blocks/rem-confinement-curvature-rank"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term",
+  "interprets": "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
   "tags": [
     "chirality",
     "confinement",

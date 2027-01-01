@@ -9,7 +9,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:even-strand-generation",
   title: "One generation is the even part of five odd strands",
-  uses: ["prop:fermi-pair-wedge", "prop:hecke-sign-channel-is-fermi", "meqou-standard-model:def:standard-model"],
+  uses: ["meqou-foundations:prop:exclusion-channel-exterior-square", "prop:hecke-sign-channel-is-fermi", "meqou-standard-model:def:standard-model"],
   cites: ["baez-huerta2010"],
   lean: {
     ref: "qou:QOU.StandardModel.OddExterior.even_strand_generation",
@@ -43,7 +43,7 @@ export default proposition({
       body:
         "Sorry-free (`OddExteriorAnomalyFreedom.lean`, even-part section). Input " +
         "left: the Z/2 sign choosing the even part as matter (chirality). That " +
-        "strands are odd follows from chirality (prop:odd-strands-force-chirality). " +
+        "strands are odd follows from chirality (meqou-foundations:prop:odd-rank-exterior-chirality). " +
         "Owner: try to derive the sign from upstream. Bean qou-h0zz.",
     },
   ],
