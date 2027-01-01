@@ -8,4 +8,4 @@ $$
 So the observations disagree exactly when $a_1 b_2 \neq a_2 b_1$.
 2. *Independence is not enough.* The elements $T_1^2$ and $T_2 T_1^2 T_2$ commute for every $q$. If also $q^2 + q^{-2} \neq 0$, they are linearly independent. Two observations with these directions, each multiplied by $h$, agree.
 
-Item 1 is the case of probes that are single crossings of neighbouring strands. Item 2 shows that a larger probe space contains independent directions along which two observers at the same point do agree, although they act on the same strands.
+Item 1 is the case of probes that are single crossings of neighbouring strands. Item 2 shows that a larger probe space contains independent directions along which two observers at the same point do agree, although they share strands. The scalar parts play no role in either item: they are central, so they do not change a commutator. Without them the two directions of item 2 are multiples of $T_1$ and of $T_1 T_2 T_1 + T_2$, which are again independent and commute.
