@@ -143,3 +143,7 @@ Order: Q10 compute fix, then 2, then 1.
 ## 2027-01-01 ~00:45Z: #22300 MERGED
 - conj:topological-mass-dilogarithm is retired (both copies in fsh-guts). prop:dilogarithm-heisenberg-simplex-integral and rem:dilogarithm-heisenberg-q-version are on main.
 - Still open in this bean, so not closed: the Lean formalisation of the analytic part (Riemann sums → integral, Fubini, Yekutieli Stokes on the cut-off simplex, tangential limit); children qou-q4ol, qou-t6pk and qou-h9l4 (Hain locator). Whether to close or re-scope this bean is the owner's call.
+
+## 2027-01-01 ~03:10Z: rename draft #22325 (head 1e1c95756f)
+- K₀ lift and the "rest mass" pages reworded to binding cost (5 pages, labels kept). The proton-identity proposition's items 1–3 still hold (the Lean already uses U|𝓜|). Its conclusion "a second mass functional" only worked under the mass reading and is replaced.
+- Card sent: approve / demote to remark / retire. About 13 further pages are flagged for a later card.
