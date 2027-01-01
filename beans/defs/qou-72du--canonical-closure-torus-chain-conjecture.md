@@ -57,3 +57,10 @@ Closed by the round-5 swarm manager. The work recorded above for this bean is no
 
 ## 2027-01-01 ~04:45Z (mass-tower worker)
 All four nucleon-block closures have bridge number 3. L9n10 and L11n202 are non-alternating, so not 2-bridge. L9a21 and L11a252 are not 2-bridge by exact bracket and Goeritz-form comparison with every S(p,q), p = 50 and p = 124. Audit: docs/audits/2027-01-01-nucleon-links-bridge-number.md (PR #22390). Promotion of the conjecture awaits an owner card, so this bean stays open.
+
+2027-01-01T13:45Z (mass-tower worker): literature check for bridge additivity of LINKS under connected sum (arXiv reachable via export.arxiv.org; springer blocked).
+- Schultens, arXiv math/0111032 (MPCPS 135, 2003): knots only (title and abstract).
+- Doll, Math. Ann. 294 (1992): a higher-genus bridge number; Taylor–Tomova (arXiv 1606.03408, §1) state it is NOT additive under connected sum. Not usable.
+- Taylor–Tomova 1606.03408: net extent is additive for knots, links, graphs, but only netext_{-2}(S^3,K) <= b(K)-1 is stated; no equality for links. Not usable as is.
+- Blair, arXiv 0712.1625: ABSTRACT says "Schubert proved that, given a composite LINK ... beta(K)=beta(K1)+beta(K2)-1"; its INTRO restates it for knots. Secondary and internally inconsistent; not citable for links without reading Schubert 1954 itself.
+Verdict: no published link statement verified. canonical-closure-torus-chain stays B. Next: meridional-rank route.
