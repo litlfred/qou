@@ -15,6 +15,7 @@
   "title": "The braids of a charged meson and of a baryon",
   "uses": [
     "papers/meqou-standard-model/blocks/def-hadron",
+    "papers/meqou-foundations/blocks/def-coherent-strands",
     "papers/meqou-foundations/blocks/def-bodies-by-turns",
     "papers/meqou-foundations/blocks/def-held-by-a-force",
     "papers/meqou-standard-model/blocks/def-categorical-proton",
