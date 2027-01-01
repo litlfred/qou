@@ -6,7 +6,7 @@ Research only. No page, witness, ruled choice or production number changes. Noth
 
 **Answer.** Yes, as a restatement. The cost of `def:mass-tower-colour-fidelity` is the case of degree two of a functional defined for every strand with a two-eigenvalue crossing. The restatement removes none of the present choices, and from degree three on it has two that degree two hides: which colours are summed, and which slot function is used.
 
-Files: `computations/probes/strand_binding_cost/` (preregistration, probe, output, two check scripts); Lean `QOU/MassTheory/MTower/StrandBindingCost.lean`.
+Files: `computations/probes/strand_binding_cost/` (preregistration, probe, output, two check scripts); Lean `QOU/MassTheory/MTower/StrandBindingCost.lean` (any degree) and `StrandBindingCostDegreeThree.lean` (degrees two and three).
 
 Notation: `k` is the degree, `j` the colour, `μ` a channel, `[m]` the balanced quantum integer, `h = q − q⁻¹`.
 
@@ -78,7 +78,7 @@ This is read off the definitions, before any number. By `def:labelled-mass-trace
 
 ## 5. Values for the three-strand words
 
-`p`, `n` and `G = (σ₀σ₁⁻¹)³` are the production words of cells P and G; `E = σ₀σ₁σ₀`. Pin: `q₀ = 1.10997858275138080759…` (`load_q_50dps`, the proton pin). Arithmetic: exact rational functions at colour one, 360-bit balls for the tower. One-row tower, Molien slot, colours up to 20.
+`p`, `n` and `G = (σ₀σ₁⁻¹)³` are the production words of cells P and G; `E = σ₀σ₁σ₀`. Pin: `q₀ = 1.10997858275138080759…` (`load_q_50dps`, the proton pin). Arithmetic: exact rational functions at colour one; 360-bit balls with error bounds for the tower, including the slot series and its remainder. One-row tower, Molien slot, colours up to 20.
 
 | word | `k = 2` | `k = 3`, bare `W` | quark strand, whole crossing averaged |
 |---|---|---|---|
@@ -109,6 +109,33 @@ Truncation error is at most `3.7·10⁻⁵` at `k = 2` and `1.2·10⁻⁷` at `k
 | C4, `0 ≤ x ≤ 1` | pass |
 
 The colour 3 check and `side_checks.py` were added after the first run.
+
+## 5a. Degrees two and three in Lean
+
+`StrandBindingCostDegreeThree.lean`, over any commutative ring. Inputs: the splitting into the channels `(3)`, `(2,1)`, `(1,1,1)` and their hook-content dimensions. The degree enters only through those dimensions. The channel traces are derived from the quadratic and braid relations, and do not depend on `k`. Write `h = q − q⁻¹` and `w = h⁴(h² + 3)`.
+
+| statement | degree two | degree three |
+|---|---|---|
+| dimensions of `(3)`, `(2,1)`, `(1,1,1)` | `[4]`, `[2]`, `0` | `[4][5]/[2]`, `[2][4]`, `1` |
+| `E = σ₀σ₁σ₀` | `x [2]³ = [4]` | `x [3]³ (q⁶D + q⁻⁶) = (q³D − q⁻³)²`, with `[2]D = [4][5]` |
+| `G = (σ₀σ₁⁻¹)³`, with `M` the dimension of `(2,1)` | `x [2]³ (2[2]³ − w(4−w)M) = 2([2]³ − wM)²` | the same with `[3]` for `[2]` in the cubes |
+
+The dimension count `D₃ + 2D₂₁ + D₁₁₁ = [k]³` is proved for every `k ≥ 2`. The words `p` and `n` are not in Lean. Their averaged letters are one of the open factors below.
+
+**Candidates at degree three.** Each is stated in Lean and none is chosen. No candidate was compared with a measured value.
+
+| factor | candidate | what it rests on |
+|---|---|---|
+| colours summed | one-row tower, `[2] D_(j) = [j+1][j+2]` | the definition at `k = 2`, where the one-row shapes are all the colours |
+| | every shape with at most two rows, `[2] D = [a+1][b+1][a+b+2]` | summing over all simple colours of `Y`. The first new colour, `(1,1)`, has dimension `[3]` |
+| slot function | levels `q⁻¹, q⁻³, …`; second normalised power sum `1/[2]` | the Hecke algebra only (Molien series) |
+| | weighted levels of `M(−ρ)` for `sl₃`; second normalised power sum `1/([2][4])` | the Verma module, and the choice of grading it by `K_{2ρ}` |
+| averaged letters | the crossing of `F` is averaged | reading colour as a spectator, held in the singlet |
+| | the whole crossing of `W ⊠ F` is averaged | reading the quark strand as one object |
+
+- The two slot candidates agree only if `[4] = 1`.
+- The two averaged letters are proportional only if `q⁸ = 1`. If they are not proportional the charts may still agree for a given word; for `p` and `n` they do not (section 5).
+- The averaged-letter choice is already present at `k = 2` for quark strands. It is not created by degree three.
 
 ## 6. What this does not fix
 

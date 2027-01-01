@@ -83,3 +83,16 @@ for k in (2, 3, 4):
     for j in range(N):
         assert zero(sp.expand(gen).coeff(x, j) - P.qdim((j,) if j else (), k))
 print("6 generating function of the one-row dimensions: pass (k = 2..4, j < 6)")
+
+# 7. the degree two and three charts of StrandBindingCostDegreeThree.lean against the exact x_1 of the probe
+h = q - 1 / q
+w = h ** 4 * (h ** 2 + 3)
+for k, M in ((2, qn(2)), (3, qn(2) * qn(4))):
+    N, xG, xE = qn(k) ** 3, P.x_one(P.WORDS["G"], k)["x1"], P.x_one(P.WORDS["E"], k)["x1"]
+    assert zero(xG * N * (2 * N - w * (4 - w) * M) - 2 * (N - w * M) ** 2)
+    if k == 2:
+        assert zero(xE * N - qn(4))
+    else:
+        D = qn(4) * qn(5) / qn(2)
+        assert zero(xE * N * (q ** 6 * D + q ** -6) - (q ** 3 * D - q ** -3) ** 2)
+print("7 Lean charts of E and G at degrees two and three: pass")

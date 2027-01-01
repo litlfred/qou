@@ -195,9 +195,9 @@ eigenvalues `q`, `−q̄`. The chart satisfies `x (δ² + A² − 1) = A²`, alt
 unknot. -/
 theorem chart_one_crossing (hqq : q * qi = 1) {δ A S L x : R} (hδ : IsUnit δ)
     (hδA : (q - qi) * δ * A = A ^ 2 - 1) (hdim : S + L = δ ^ 2) (hcurl : q * S - qi * L = A * δ)
-    (hx : IsChart (univ : Finset (Fin 2)) ![S, L] ![1, 1] ![q, -qi] (δ ^ 2) x) :
+    (hx : IsChart (univ : Finset Bool) (cond · S L) (fun _ => 1) (cond · q (-qi)) (δ ^ 2) x) :
     x * (δ ^ 2 + A ^ 2 - 1) = A ^ 2 := by
-  simp only [IsChart, Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one] at hx
+  simp only [IsChart, Fintype.sum_bool, cond_true, cond_false] at hx
   have hsq : S * q ^ 2 + L * qi ^ 2 = (q - qi) * (A * δ) + δ ^ 2 := by
     rw [← hcurl, ← hdim]
     linear_combination (S + L) * hqq
@@ -211,7 +211,7 @@ theorem chart_one_crossing (hqq : q * qi = 1) {δ A S L x : R} (hδ : IsUnit δ)
 theorem chart_one_crossing_degree (hqq : q * qi = 1) (k : ℕ) {S L x : R}
     (hδ : IsUnit (qIntSym q qi k)) (hdim : S + L = qIntSym q qi k ^ 2)
     (hcurl : q * S - qi * L = q ^ k * qIntSym q qi k)
-    (hx : IsChart (univ : Finset (Fin 2)) ![S, L] ![1, 1] ![q, -qi] (qIntSym q qi k ^ 2) x) :
+    (hx : IsChart (univ : Finset Bool) (cond · S L) (fun _ => 1) (cond · q (-qi)) (qIntSym q qi k ^ 2) x) :
     x * (qIntSym q qi k ^ 2 + (q ^ k) ^ 2 - 1) = (q ^ k) ^ 2 := by
   refine chart_one_crossing hqq hδ ?_ hdim hcurl hx
   have h1 : q ^ k * qi ^ k = 1 := by rw [← mul_pow, hqq, one_pow]

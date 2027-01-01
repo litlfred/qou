@@ -4,7 +4,6 @@ symmetrisers, against the two-row channels used by strand_binding_cost_probe.py.
 import sys
 from pathlib import Path
 
-import mpmath as mp
 from flint import arb, fmpq, fmpq_mat
 
 HERE = Path(__file__).resolve().parent
@@ -81,7 +80,7 @@ def model(mu):
 def main():
     P.E.set_q("1.5")
     words = {"G": P.CORE, "E": P.WORDS["E"], "mix": [P.S(0), P.S(0), P.I(1), P.S(0), P.I(1)]}
-    bad, count = mp.mpf(0), 0
+    bad, count = arb(0), 0
     for mu in ((3, 3, 3), (4, 3, 2), (4, 4, 1), (5, 2, 2), (5, 3, 1), (6, 2, 1), (7, 1, 1), (5, 4), (6, 3)):
         n, d, B = model(mu)
         inv = [b.inv() for b in B]
@@ -92,11 +91,12 @@ def main():
             t = sum((X[i, i] for i in range(d)), fmpq(0))
             dd, tt = P.channels(w, J, 3, arb(1))[tuple(list(mu) + [0] * (3 - len(mu)))]
             assert dd == d, (mu, d, dd)
-            bad = max(bad, abs(P.to_mp(tt) - mp.mpf(int(t.p)) / int(t.q)))
+            dev = abs(tt - arb(int(t.p)) / int(t.q)).upper()
+            bad = dev if dev > bad else bad
             count += 1
         print(mu, "dim", n, "cut", d, flush=True)
-    assert bad < mp.mpf(10) ** -50
-    print("colour 3:", count, "traces, max abs dev", mp.nstr(bad, 5))
+    assert bad < arb("1e-50")
+    print("colour 3:", count, "traces, max abs dev", bad.str(5, radius=False))
 
 
 if __name__ == "__main__":

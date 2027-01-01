@@ -19,11 +19,9 @@ for p in (COMP, COMP / "substrate", COMP / "qbeta", COMP.parent / "tools" / "qou
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
 import mtower_fusion_engine as E  # noqa: E402
-from _divided_power_commring import slot_f_commring_mpf  # noqa: E402
 from _li_2_q_util import load_q_50dps  # noqa: E402
 from flint import arb  # noqa: E402
 
-mp.mp.dps = 90
 K = 20
 # A letter is (g, a, b) = a * (crossing) + b * (inverse crossing), crossing UNFRAMED.
 S = lambda g: (g, Fraction(1), Fraction(0))
@@ -40,7 +38,6 @@ def check_words():
     """The letters above are those of production (d/h in {0, -1, -1/2})."""
     sys.path.insert(0, str(COMP / "probes" / "mtower"))
     import f2c_gg_bond_links_probe as F
-    mp.mp.dps = 90
     for nm, w in (("p", F.WP), ("n", F.WN), ("G", F.WG)):
         assert len(w) == len(WORDS[nm])
         for (c, d, g), (g2, a, b) in zip(w, WORDS[nm]):
@@ -162,31 +159,44 @@ def x_j(word, j, k, unframe=None):
     return num * num / (Dj3 * den)
 
 
-def to_mp(a):
-    return mp.mpf(a.mid().str(85, radius=False))
+def slot_f(x, N=70):
+    """f(x) = h ln E(x), E(x) = Sum_n x^n p^(n^2) / (p^2; p^2)_n, p = 1/q: the production slot function
+    (slot_f_commring_mpf), as a ball. For |x| <= 1 the term ratio x p^(2n+1)/(1 - p^(2n+2)) decreases in n and is
+    below 1/2 at n = N, so the remainder is at most the last term kept; it is added to the radius."""
+    p = 1 / E.Q()
+    assert abs(x) < arb("1.001") and arb("1.001") * p ** (2 * N + 1) / (1 - p ** (2 * N + 2)) < arb("0.5")
+    em1, term = arb(0), arb(1)
+    for n in range(1, N + 1):
+        term = term * x * p ** (2 * n - 1) / (1 - p ** (2 * n))
+        em1 += term
+    em1 += arb(0, abs(term).upper())
+    return (1 / p - p) * em1.log1p()
 
 
 def tower(word, k, xs=None):
-    qq = load_q_50dps()[0]
-    f = lambda x: slot_f_commring_mpf(x, qq, 1 / qq, eps=mp.mpf(10) ** -95)
-    f1 = f(mp.mpf(1))
-    tot, part, xv = mp.mpf(0), [], []
+    f1 = slot_f(arb(1))
+    tot, part, xv = arb(0), [], []
     Dk = D_arb((1,), k)
-    wsum = mp.mpf(1)
+    wsum = arb(1)
     for j in range(1, K + 1):
-        x = to_mp(x_j(word, j, k) if xs is None else xs(j))
-        assert -mp.mpf(10) ** -60 <= x <= 1 + mp.mpf(10) ** -60, "C4"
-        w = to_mp(D_arb((j,), k) / Dk ** j)
+        x = x_j(word, j, k) if xs is None else xs(j)
+        assert arb("-1e-60") < x < 1 + arb("1e-60"), "C4"
+        w = D_arb((j,), k) / Dk ** j
         wsum += w
-        tot += w * (f(x) - f1)
+        tot += w * (slot_f(x) - f1)
         part.append(tot)
         xv.append(x)
     # Sum_j w_j = prod_i [k]/([k] - q^(k-1-2i))
-    dk = to_mp(Dk)
-    full = mp.mpf(1)
+    full = arb(1)
     for i in range(k):
-        full *= dk / (dk - qq ** (k - 1 - 2 * i))
+        full *= Dk / (Dk - E.Q() ** (k - 1 - 2 * i))
     return {"cost": tot, "partial": part, "x": xv, "tail": f1 * (full - wsum), "total_weight": full}
+
+
+def dec(a, n):
+    """n digits of a ball whose radius is below the last digit shown."""
+    assert a.rad() < arb(10) ** -(n + 2)
+    return a.str(n, radius=False)
 
 
 # ---------------------------------------------------------------- C2: independent seminormal model
@@ -251,7 +261,7 @@ def seminormal_cut(mu, qv, j=2):
 def check_C2():
     qv = sp.Rational(3, 2)
     E.set_q("1.5")
-    bad = mp.mpf(0)
+    bad = arb(0)
     n_checked = 0
     words = {"G": CORE, "E": WORDS["E"], "s0s1": [S(0), S(1)], "mix": [S(0), S(0), I(1), S(0), I(1)]}
     for mu in ((6,), (5, 1), (4, 2), (3, 3), (4, 1, 1), (3, 2, 1), (2, 2, 2)):
@@ -269,7 +279,8 @@ def check_C2():
             t = P.trace()
             dd, tt = ch[key]
             assert dd == d
-            bad = max(bad, abs(to_mp(tt) - mp.mpf(t.p) / t.q))
+            dev = abs(tt - arb(int(t.p)) / int(t.q)).upper()
+            bad = dev if dev > bad else bad
             n_checked += 1
     return n_checked, bad
 
@@ -277,39 +288,41 @@ def check_C2():
 def main():
     out = {"words_match_production": check_words()}
     n2, bad = check_C2()
-    assert bad < mp.mpf(10) ** -50
-    out["C2_column_removal"] = {"traces_checked": n2, "max_abs_dev": mp.nstr(bad, 5), "q": "3/2", "colour": 2}
+    assert bad < arb("1e-50")
+    out["C2_column_removal"] = {"traces_checked": n2, "max_abs_dev": bad.str(5, radius=False), "q": "3/2", "colour": 2}
     print("C2", out["C2_column_removal"], flush=True)
 
     out["colour_one_exact"] = {}
+    x1 = {}
     for nm, w in WORDS.items():
         for k in (2, 3):
-            r = {a: str(b) for a, b in x_one(w, k).items()}
+            ex = x_one(w, k)
+            x1[nm, k] = ex["x1"]
+            r = {a: str(b) for a, b in ex.items()}
             out["colour_one_exact"][f"{nm},k={k}"] = r
             print(nm, k, r, flush=True)
 
-    qq = load_q_50dps()[0]
-    E.set_q(mp.nstr(qq, 90))
+    pin = mp.nstr(load_q_50dps()[0], 90)
+    E.set_q(pin)
     wit = json.loads((COMP / "mtower-colour-fidelity.witness.json").read_text())["data"]["pieces"]
-    out["pin"] = mp.nstr(qq, 50)
+    out["pin"] = pin[:52]
     out["tower"] = {}
     for nm, w in WORDS.items():
         for k in (2, 3, 4, 5):
             r = tower(w, k)
             out["tower"][f"{nm},k={k}"] = {
-                "cost_K20": mp.nstr(r["cost"], 30), "tail_bound": mp.nstr(r["tail"], 5),
-                "total_weight": mp.nstr(r["total_weight"], 20), "x": [mp.nstr(v, 25) for v in r["x"][:8]],
-                "partial": [mp.nstr(v, 20) for v in r["partial"][:8]]}
+                "cost_K20": dec(r["cost"], 30), "tail_bound": dec(r["tail"], 5),
+                "total_weight": dec(r["total_weight"], 20), "x": [dec(v, 25) for v in r["x"][:8]],
+                "partial": [dec(v, 20) for v in r["partial"][:8]]}
             if k == 2 and nm in wit:
-                dev = max(abs(a - mp.mpf(b)) for a, b in zip(r["partial"], wit[nm]["M_by_K"]))
-                out["tower"][f"{nm},k=2"]["C1_max_dev_from_witness"] = mp.nstr(dev, 5)
-                print("C1", nm, mp.nstr(dev, 5))
-            x1 = sp.sympify(out["colour_one_exact"].get(f"{nm},k={k}", {}).get("x1", "0"))
+                dev = max((abs(a - arb(b)).upper() for a, b in zip(r["partial"], wit[nm]["M_by_K"])))
+                out["tower"][f"{nm},k=2"]["C1_max_dev_from_witness"] = dev.str(5, radius=False)
+                print("C1", nm, dev.str(5, radius=False))
             if k in (2, 3):
-                v = sp.N(x1.subs(list(x1.free_symbols)[0], sp.Float(mp.nstr(qq, 80), 80)), 60)
-                assert abs(mp.mpf(str(v)) - r["x"][0]) < mp.mpf(10) ** -40, (nm, k)
-            print(nm, k, out["tower"][f"{nm},k={k}"]["cost_K20"], "tail", mp.nstr(r["tail"], 5),
-                  [mp.nstr(v, 8) for v in r["x"][:5]], flush=True)
+                v = sp.lambdify(q, x1[nm, k], modules=[])(E.Q())
+                assert abs(v - r["x"][0]) < arb("1e-60"), (nm, k)
+            print(nm, k, out["tower"][f"{nm},k={k}"]["cost_K20"], "tail", dec(r["tail"], 5),
+                  [dec(v, 8) for v in r["x"][:5]], flush=True)
 
     # quark strand W (x) F, colour held in the singlet: every crossing of W is -1/q^(1) times its unframing q^-3
     Q = E.Q()
@@ -319,7 +332,7 @@ def main():
         whole = tower(w, 2, xs=lambda j: x_j(w, j, 2, unframe=Q ** (-(2 * j + j * (j - 1))) * sgl))
         out["quark_strand_colour_singlet"][nm] = {
             "average_F_only": out["tower"][f"{nm},k=2"]["cost_K20"],
-            "average_whole_crossing": mp.nstr(whole["cost"], 30)}
+            "average_whole_crossing": dec(whole["cost"], 30)}
         print("W(x)F singlet", nm, out["quark_strand_colour_singlet"][nm], flush=True)
     (HERE / "strand_binding_cost.out.json").write_text(json.dumps(out, indent=1) + "\n")
 

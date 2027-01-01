@@ -5091,6 +5091,7 @@ import QOU.MassTheory.MTower.SlotStatisticTAdic
 import QOU.MassTheory.MTower.SpectralLoopCurrentBridge
 import QOU.MassTheory.MTower.SplayDefect
 import QOU.MassTheory.MTower.StrandBindingCost
+import QOU.MassTheory.MTower.StrandBindingCostDegreeThree
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
