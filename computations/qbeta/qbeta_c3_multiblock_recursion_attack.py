@@ -146,7 +146,10 @@ import _path_bridge as _pb  # noqa: F401, E402
 
 import sympy as sp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 
 def per_block_chi_diff(

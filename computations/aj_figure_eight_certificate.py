@@ -153,7 +153,9 @@ def main() -> int:
         "verdict": verdict,
         "tier": "structural-exact (symbolic identities; no fit)",
     }
+    from _precision import set_compute_dps  # noqa: E402
     from witness_base import WitnessBuilder  # noqa: E402
+    set_compute_dps(70)
     out = (
         WitnessBuilder.wrap_legacy(
             "aj-figure-eight-certificate", payload,
