@@ -4,8 +4,8 @@ export default remark({
   label: "rem:surreal-blowup-examples",
   title:
     "Blow-up calculus: examples, cohomological aspect, and significance for QOU",
-  interprets: "def:surreal-blowup-calculus",
-  uses: ["def:surreal-blowup-calculus"],
+  interprets: "meqou-foundations:def:surreal-named-blowup-calculus",
+  uses: ["meqou-foundations:def:surreal-named-blowup-calculus"],
   cites: ["conway1976"],
   tags: [
     "surreal-numbers",

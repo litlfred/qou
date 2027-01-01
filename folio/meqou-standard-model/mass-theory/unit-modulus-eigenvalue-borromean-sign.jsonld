@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Sign of the Borromean channel on the standard representation",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-unit-modulus-eigenvalue"
+    "papers/meqou-geometry-and-mass/blocks/prop-even-braid-v21-eigenvalues"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-unit-modulus-eigenvalue",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-even-braid-v21-eigenvalues",
   "text": "unit-modulus-eigenvalue-borromean-sign.md",
   "provenance": "authored"
 }

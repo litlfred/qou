@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-two-row-tableau-birthday-grading",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-row-tableau-birthday-grading",
+  "kind": "proof",
+  "text": "two-row-tableau-birthday-grading-proof.md",
+  "provenance": "authored"
+}

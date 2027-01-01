@@ -25,7 +25,7 @@ two-bridge, so its bridge number is $3$. A two-bridge link of determinant $50$ i
 $b(50, q)$ for some $q$ prime to $50$, and a computation finds $L9a21$ isometric
 to none of them. The second is that equality holds in the inequality of Step 2.
 
-**Step 4: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge)
+**Step 4: curvature.** [Milnor's theorem](#meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number)
 states that the infimum of total curvature over the isotopy
 class is $2\pi\,b(L)$; for knots this is \cite{milnor1950}, with Milnor's
 crookedness identified with the bridge number by Schubert \cite{schubert1954}. With the first three steps this gives $2\pi(2A+1)$.

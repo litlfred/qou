@@ -1,0 +1,91 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-kashaev-volume-zero"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "492450ceff67",
+          "ts": "ba72085e1471",
+          "lean": "e7021c70b7bb",
+          "lean_statement": "d0bdad8c8f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d36329b937c834dcd6350c06c2ec63589d17e6d",
+        "evidence": "Page, proof and Lean statement read together item by item; formulas compared numerically for several torus knots and colours"
+      },
+      {
+        "field_hash": {
+          "md": "492450ceff67",
+          "ts": "ba72085e1471",
+          "lean": "e7021c70b7bb",
+          "lean_statement": "d0bdad8c8f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "370e8c2f554da02b82b71b65d779ec5a36347bf0",
+        "evidence": "Reread statement, proof and Lean after the second reading: A(r) is the integral along the vertical ray from 0 with the factor (r - z)^(-3/2), which is ray (theta chi) (-1/2) (-3/2) (pi/2) r in Lean; the transformation is stated at the rational points where the series has a boundary value (EvenPeriodic.limit_formula). The decomposition into irreducible summands is over Q(u)."
+      },
+      {
+        "field_hash": {
+          "md": "ccfd7c4e4903",
+          "ts": "e9a4342933f8",
+          "lean": "e7021c70b7bb",
+          "lean_statement": "d0bdad8c8f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "25a67919a55b",
+          "ts": "9c7396d31ce7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidsAndKnots.torus_knot_kashaev: matches Kashaev R-matrix equality, partial-theta asymptotic expansion R_N + (2st)^{1/2} N^{3/2} e^{-3pi i/4} F_N, polynomial growth band, and 0 exponential growth."
+      },
+      {
+        "field_hash": {
+          "md": "49cd5c4553e5",
+          "ts": "3681fc8dfdb2",
+          "lean": "e7021c70b7bb",
+          "lean_statement": "d0bdad8c8f9b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}
