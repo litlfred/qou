@@ -3361,6 +3361,7 @@ import CompactQuantumMetrics.OqSLExterior
 import CompactQuantumMetrics.OqSLElementary
 import CompactQuantumMetrics.RibbonHopfProduct
 import CompactQuantumMetrics.DatumUniverse
+import CompactQuantumMetrics.OqSLCosemisimple
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
 import MathlibExt.StrandAntisymmetriser
