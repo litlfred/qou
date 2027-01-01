@@ -12,7 +12,7 @@ $$
 N_{k+1} \;=\; \sum_{j=1}^{d} a_j(q)\,N_{k+1-j}, \qquad a_j(q) = (-1)^{j-1}\,e_j(\{r_\lambda\}).
 $$
 
-The second statement follows from the first ([recursions from a $q$-difference equation](#prop:ladder-recursion-from-q-difference), item 3). The recursion is for the $N_k$ and not for the $c_k$. A $q$-difference equation $F(q\xi) = p(\xi)\,F(\xi)$ alone gives a recursion for the $c_k$ whose coefficients depend on $k$ through $q^k$, and in general none with constant coefficients (items 1 and 2).
+The second statement follows from the first ([recursions from a $q$-difference equation](#meqou-foundations:prop:q-difference-coefficient-recursions), item 3). The recursion is for the $N_k$ and not for the $c_k$. A $q$-difference equation $F(q\xi) = p(\xi)\,F(\xi)$ alone gives a recursion for the $c_k$ whose coefficients depend on $k$ through $q^k$, and in general none with constant coefficients (items 1 and 2).
 
 That $F$ has this form is a hypothesis. For the colored Jones function of a knot, a nonzero linear $q$-difference recursion, with coefficients polynomial in $q^{\pm 1}$ and $q^n$, always exists, since [the coloured Jones function is $q$-holonomic](#meqou-geometry-and-mass:prop:coloured-jones-q-holonomic) \cite[Thm. 1]{garoufalidis-le-2005}; that $F$ is of this kind is pending, and that theorem gives no bound on the depth.
 

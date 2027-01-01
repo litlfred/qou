@@ -12,7 +12,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:dictionary-flavor-layer",
   title: "The knot--particle--force dictionary: flavor supplement",
-  interprets: "prop:schur-weyl-eightfold",
+  interprets: "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
   lean: {
     ref: "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",
   },
@@ -21,7 +21,7 @@ export default remark({
     "meqou-foundations:prop:a2-from-three-strands",
     "rem:flavor-charge-assignments",
     "prop:meson-octet-decomposition",
-    "prop:schur-weyl-eightfold",
+    "meqou-foundations:prop:three-fold-quantum-schur-weyl-channels",
     "prop:color-su3-from-g2",
   ],
   computation: {

@@ -20,7 +20,7 @@ export default remark({
   uses: [
     "meqou-foundations:prop:a2-from-three-strands",
     "meqou-foundations:rem:hecke-algebra-from-braiding",
-    "prop:quantum-weight-multiplicities",
+    "meqou-foundations:prop:quantum-group-weight-multiplicities",
     "prop:quantum-modules-no-symmetry",
   ],
   cites: ["knutson-tao1999"],
