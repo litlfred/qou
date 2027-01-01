@@ -1,4 +1,4 @@
-The weights of the [Jones–Markov trace](#meqou-foundations:thm:jones-markov-trace) are known in the variable $q$, and go back to Wenzl \cite{wenzl1988}. What has to be checked is that the recipe writes the same weights in the variable $Q = q^2$. Each simplification then follows from a property of a Schur polynomial in two variables. Take $q$ to be an indeterminate, or a unit such that every $1 - q^m$ with $m \neq 0$ is a unit.
+The weights of the [Jones–Markov trace](#meqou-foundations:thm:jones-markov-trace) are known in the variable $q$, and go back to Wenzl \cite{wenzl1988}. What has to be checked is that the recipe writes the same weights in the variable $Q = q^2$. Each simplification can then be read off from the product over the cells, or from the trace of 1. Take $q$ to be an indeterminate, or a unit such that every $1 - q^m$ with $m \neq 0$ is a unit.
 
 **Step 2: the level.** Put $z_W = qz = q^4/(q^2+1)$. Then
 $$
