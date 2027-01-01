@@ -1,5 +1,6 @@
 ---
 # qou-tl64
+$schema: bean/1.0.0
 title: 'Streamline the main volumes: core narrative, reuse, and a destination for every other block'
 status: in-progress
 type: task
