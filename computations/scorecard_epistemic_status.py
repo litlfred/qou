@@ -741,7 +741,7 @@ CONJECTURES: dict[str, list[str]] = {
     "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:pauli-ladder-fermi-spacing", "conj:bridge-a-factorizable-action"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
-    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
+    "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "rem:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named conj:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
@@ -757,11 +757,11 @@ CONJECTURES: dict[str, list[str]] = {
     "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
     "beta_3d_sylvester_rows": ["conj:composite-beta-fns-and-3d-benchmark-qbeta"],
     "ft_00_superallowed": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                           "conj:fcc-gamow-teller-halflife-selection"],
+                           "rem:fcc-gamow-teller-halflife-selection"],
     "t_half_3h_mirror": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                         "conj:fcc-gamow-teller-halflife-selection"],
+                         "rem:fcc-gamow-teller-halflife-selection"],
     "t_half_137cs_1u": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
-                        "conj:fcc-gamow-teller-halflife-selection"],
+                        "rem:fcc-gamow-teller-halflife-selection"],
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
 NOT_YET: dict[str, str] = {

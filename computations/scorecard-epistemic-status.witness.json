@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T22:06:32.078339+00:00",
-  "commitSha": "25d88caf1d587bb608cc1c8f5b4e5d2e6918e0fa",
+  "computedAt": "2027-01-01T22:21:28.190869+00:00",
+  "commitSha": "d04b87ad79290d2c3b11a6896c1ef59eca66c1bc",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 9,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "772dc47a46fb",
-  "scriptCommitSha": "25d88caf1d587bb608cc1c8f5b4e5d2e6918e0fa",
+  "scriptHash": "eb7b481cf532",
+  "scriptCommitSha": "7d52763c177db9a33bc804515f1de7367d58e287",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1375,10 +1375,10 @@
             "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
           },
           {
-            "label": "conj:nine-strand-hopf-quantum",
+            "label": "rem:nine-strand-hopf-quantum",
             "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
             "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
-            "title": "C9-H: the electron's Hopf quantum is carried through"
+            "title": "C9-H (reading): the electron's Hopf quantum is carried through"
           },
           {
             "label": "conj:nine-strand-electron-anchor",
@@ -1756,10 +1756,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1796,10 +1796,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
@@ -1846,10 +1846,10 @@
             "title": "Reflection-depleted axial coupling and the Cayley Cabibbo weight"
           },
           {
-            "label": "conj:fcc-gamow-teller-halflife-selection",
+            "label": "rem:fcc-gamow-teller-halflife-selection",
             "md": "folio/meqou-empirics/observations/fcc-gamow-teller-halflife-selection.md",
             "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
-            "title": "Behrens--Bühring composite nuclear beta half-life law on $\\Lambda_{\\mathrm{FCC}}$ sector matrix elements"
+            "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength"
           }
         ],
         "depends_on": [
