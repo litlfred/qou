@@ -151,10 +151,10 @@ WITNESS["data"]["intertwining_hypothesis_test"] = {
     "molecular_braid_word": [1, 2, 3],
     "target_T29_channel":  list(target_T29),
     "target_T35_channel":  list(target_T35),
-    "lambda_31_contribution":  float(contrib_31),
-    "lambda_211_contribution": float(contrib_211),
-    "lambda_22_contribution":  float(contrib_22),
-    "total_trM": float(total_trM),
+    "lambda_31_contribution":  float(contrib_31),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "lambda_211_contribution": float(contrib_211),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "lambda_22_contribution":  float(contrib_22),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "total_trM": float(total_trM),  # float64-ok: frozen witness JSON float field (zero-drift)
     "supported": bool(intertwining_supported),
     "reference": "conj:force-carrier-intertwining-correspondence",
     "all_lambdas": {str(lam): v["trM_contribution"] for lam, v in bare.items()},
@@ -183,10 +183,10 @@ print(f"  δ_q(T_{{3,5}}) ≈ q^10 - q^-10 = {delta_T35:.10f}")
 print(f"  Match within 10⁻¹²?      = {identity_match}")
 
 WITNESS["data"]["alpha_em_identity"] = {
-    "alpha_em_definition":    float(alpha_def),
-    "alpha_em_via_delta_q":   float(alpha_via),
-    "delta_q_T29":            float(delta_T29),
-    "delta_q_T35_B2":         float(delta_T35),
+    "alpha_em_definition":    float(alpha_def),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "alpha_em_via_delta_q":   float(alpha_via),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "delta_q_T29":            float(delta_T29),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "delta_q_T35_B2":         float(delta_T35),  # float64-ok: frozen witness JSON float field (zero-drift)
     "match_within_1e_minus_12": bool(identity_match),
     "reference": "prop:alpha-em-categorical-trace-ratio",
 }
@@ -224,10 +224,10 @@ print(f"  f_(2,1,1)        = {f211}             ⟹ equal: {f31 == f211}")
 print(f"  Frobenius self-dual? {self_dual}")
 
 WITNESS["data"]["frobenius_self_dual_check"] = {
-    "dim_q_V_31":  float(dim31),
-    "dim_q_V_211": float(dim211),
-    "w_31":        float(w31),
-    "w_211":       float(w211),
+    "dim_q_V_31":  float(dim31),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "dim_q_V_211": float(dim211),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "w_31":        float(w31),  # float64-ok: frozen witness JSON float field (zero-drift)
+    "w_211":       float(w211),  # float64-ok: frozen witness JSON float field (zero-drift)
     "f_31":        int(f31),
     "f_211":       int(f211),
     "self_dual":   bool(self_dual),
