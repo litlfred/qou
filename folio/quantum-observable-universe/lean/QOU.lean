@@ -3665,6 +3665,8 @@ import QOU.Core.AlphaEmFormCConditionalContent
 import QOU.Core.AlphaEmT35Linchpin
 import QOU.Core.AlternatingSeriesStep
 import QOU.Core.AmplitudeVariance
+import QOU.Core.AngleLine
+import QOU.Core.AngleSimplex
 import QOU.Core.AngledGluing
 import QOU.Core.AngledGluingCorner
 import QOU.Core.AngledGluingAround
@@ -4928,6 +4930,8 @@ import QOU.MassTheory.AffineCumulantSecondDifference
 import QOU.MassTheory.AggregatorFamilyExclusions
 import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
+import QOU.MassTheory.IdealTetrahedronShapeIm
+import QOU.MassTheory.L6a4TetSum
 import QOU.MassTheory.FigureEightUniversalClass
 import QOU.MassTheory.FiveTwoUniversalClass
 import QOU.MassTheory.ChargeFormKnots
