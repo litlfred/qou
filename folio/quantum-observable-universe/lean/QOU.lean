@@ -2859,6 +2859,7 @@ import QOU.Algebra.BlockDetProd
 import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
+import QOU.Audit.SelectedChoiceCuts
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
