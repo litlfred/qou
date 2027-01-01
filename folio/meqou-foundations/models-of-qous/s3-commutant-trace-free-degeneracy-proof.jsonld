@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-s3-commutant-trace-free-degeneracy"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.s3_commutant_characterization",
   "text": "s3-commutant-trace-free-degeneracy-proof.md",
   "provenance": "authored"
 }

@@ -16,6 +16,9 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators"
   ],
+  "cites": [
+    "references/hall-harigaya2018"
+  ],
   "tags": [
     "algebra",
     "quadratic-form",

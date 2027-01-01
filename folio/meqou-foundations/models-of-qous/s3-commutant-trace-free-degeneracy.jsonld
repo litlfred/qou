@@ -13,6 +13,9 @@
   "label": "prop:s3-commutant-trace-free-degeneracy",
   "kind": "proposition",
   "title": "The $S_3$ commutant on $R^3$ and degeneracy on the trace-free plane",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-s3-commutant-trace-free-degeneracy"
+  ],
   "tags": [
     "algebra",
     "symmetric-group",

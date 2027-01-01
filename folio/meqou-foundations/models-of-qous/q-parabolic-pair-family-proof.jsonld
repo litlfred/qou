@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-q-parabolic-pair-family"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.ParabolicPairFamily.parabolic_pair_family",
   "text": "q-parabolic-pair-family-proof.md",
   "provenance": "authored"
 }

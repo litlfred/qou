@@ -21,6 +21,53 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of prop:q-parabolic-pair-family against QOU.EightfoldWay.ParabolicPairFamily.parabolic_pair_family: items 1-4 match all four conjuncts over [CommRing R] with unit q (even q-integer sum, parabolic index & Sym^2_q, q=1 value & CharZero injectivity, P_9 and P_3 specializations)."
+      },
+      {
+        "field_hash": {
+          "md": "0e206b5875ed",
+          "ts": "428efc61505d",
+          "lean": "f0be4da9e750",
+          "lean_statement": "3808c7c6ac8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "1912f6bb7d20f6f5f227ff99ad5309339f880201",
+        "evidence": "The named Lean theorem states every item of the block, with the page's hypotheses; compiled in this checkout; axioms propext, Classical.choice, Quot.sound at most (issue #21134)"
+      },
+      {
+        "field_hash": {
+          "md": "0e206b5875ed",
+          "ts": "23503d239a68"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r6-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:52:55.897212Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Compiled lean/QOU/EightfoldWay/ParabolicPairFamily.lean (rc=0); #print axioms on sum_qIntU_even_eq_pairProduct, pairProduct_sym2, alphaEm_tree_is_P9, mesonCore_ne_alphaEm_tree = propext, Classical.choice, Quot.sound. Item 1 = lean.ref :94 (sum_{m<N} [2m+2] = [N][N+1], every N, CommRing, q a unit). Items 2-4 are the declarations the .md names inline, all in the same file: pairProduct_parabolic :106 ([N+2]! = [N]! P_{N+1}), pairProduct_sym2 :111, pairProduct_at_one, pairProduct_index_injective, pairProduct_at_one_injective [CharZero], alphaEm_tree_is_P9, mesonCore_is_P3, mesonCore_ne_alphaEm_tree [CharZero]. Hypotheses match, including char 0 only where the .md says so. The proof explains the two recursions (qIntU_succ_succ_sub, qIntU_two_mul_succ) and the induction. The Scope paragraph correctly says N is selected, not derived. Nit (not a math issue): lean.ref covers item 1 only; a bundle theorem would make the ref cover all four items."
+      },
+      {
+        "field_hash": {
+          "md": "b1d854883fde",
+          "ts": "061ac794fa37",
+          "lean": "f0be4da9e750",
+          "lean_statement": "3808c7c6ac8e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a7-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
+        "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
       }
     ]
   }

@@ -7,3 +7,5 @@
 5. **Four-strand conjugate exchange.** *Toggling the four strands $\{0, 1, 2, 4\}$ exchanges $2T_3^L$ with $2T_3^R$, negates $6X \mapsto -6X$, and preserves subset cardinality modulo $2$.*
 6. **Empty-set kernel of signed functionals.** *For $y \in R^5$, the signed linear weight $\sum_{i=0}^4 y_i\,(2n_i - 1)$ vanishes on $\varnothing$ if and only if $\sum_{i=0}^4 y_i = 0$.*
 7. **Signed single-strand weights.** *On the ten signed basis weights $\pm e_i$ ($i \in \{0,\dots,4\}$), if $6Y = \pm 3$ (i.e. $Y = \pm \tfrac12$), then $6X = 0$, $3(2T_3^R) = 6Y$, and $2T_3^L \in \{1, -1\}$.*
+
+> **Scope.** Items 4 and 7 exhibit two distinct algebraic embeddings of a split-bundle doublet (as a subset of strands carrying a conjugate partner, versus as a strand-dual bidoublet with no partner); the proposition does not select between these two realizations. Because the exchange $S$ changes strand count by one while even-degree orthogonal generators are products of pairs of ladder operators \cite{baez-huerta2010}, $S$ itself is not an even-product automorphism.

@@ -21,6 +21,54 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of prop:braid-swap-split-bundle-ratio against QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio: items 1-6 and the cleared 3T+rYY' channel table match all seven conjuncts over [CommRing R] (associative braid scalar uniqueness, regular double-crossing square, 5r=3 iff, midpoint & 8r=3(1+r), 18!=0 no-ratio, balanced Levi sum zero, and table entries)."
+      },
+      {
+        "field_hash": {
+          "md": "f8b3427bc302",
+          "ts": "8ae7d81e3c20",
+          "lean": "66a77f6388e8",
+          "lean_statement": "4279f59112ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "ceec957f113e7b76f85473ecd7e07e92d1211dd5",
+        "evidence": "All six items and the table are conjuncts of StrandOrderMixingAngle.strand_order_coupling_ratio with the same hypotheses; 3T + rYY' gives the five entries; the steps were redone by hand. The exchange reading is worded as a reading.",
+        "notes": "Blind review in two rounds; the faults of the first round were fixed before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "755a8581f22a",
+          "ts": "8ae7d81e3c20",
+          "lean": "320d59042c88",
+          "lean_statement": "d3d349c9a6d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "blind-agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "5ec9fec75b40fbe1b9682bd122730c1f4f38cdfa",
+        "evidence": "All six items and the table are conjuncts of StrandOrderMixingAngle.strand_order_coupling_ratio with the same hypotheses (item 1 now in an associative algebra); 3T + rYY' gives the five entries; the steps were redone by hand.",
+        "notes": "Blind review in three rounds; the last one re-checked item 1 after it was restated for algebra elements."
+      },
+      {
+        "field_hash": {
+          "md": "7b7210dd4c0a",
+          "ts": "5982effd05a9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a7-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
+        "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
       }
     ]
   }

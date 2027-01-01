@@ -12,7 +12,7 @@ export default remark({
   interprets: "prop:neutral-lepton-fixes-charges",
   uses: [
     "prop:neutral-lepton-fixes-charges",
-    "prop:chirality-sign-is-hypercharge-sign",
+    "meqou-foundations:prop:split-bundle-levi-sign-involution",
     "meqou-standard-model:def:coulomb-charge",
     "meqou-geometry-and-mass:def:mass-identity",
     "meqou-standard-model:def:electron-knot",

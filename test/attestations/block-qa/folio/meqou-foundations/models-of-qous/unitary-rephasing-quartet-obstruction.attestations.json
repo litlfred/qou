@@ -21,6 +21,36 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold verification of prop:unitary-rephasing-quartet-obstruction against QOU.MixingPhase.mixing_phase_three_generations: items 1-3 match all three conjuncts over [CommRing R][StarRing R] and C (quartet_rephase, quartet_selfAdjoint, quartet_selfAdjoint_of_card_le_two, exists_not_rephasable, exists_rephasing), proof follows the exact Lean steps."
+      },
+      {
+        "field_hash": {
+          "md": "437d265d4073",
+          "ts": "acfb10d17811",
+          "lean": "398891d6a3b1",
+          "lean_statement": "723908573324"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "48e0055064117b37c45edaa6994acab9df7d973a",
+        "evidence": "Independent reading (project file lane2-reading-2026-12-23/mixing-phase/review.md): the three items match the three conjuncts of mixing_phase_three_generations; quartet V i j k l is Q_{ik;jl}; the proof follows quartet_rephase, quartet_selfAdjoint_of_card_le_two, exists_not_rephasable and exists_rephasing."
+      },
+      {
+        "field_hash": {
+          "md": "18e3a46c75da",
+          "ts": "392ed15254f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a7-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "9fa6b804c4218b8a49562aab411e53c62fb113fb",
+        "evidence": "Verified moved Vol 0 blocks (renamedFrom, exact original validation marks, full scope incl. 'The index N is selected, not derived') and repointed inbound references under 5-point move-do-not-copy conversion (PR #22338)."
       }
     ]
   }

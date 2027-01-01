@@ -13,6 +13,12 @@
   "label": "prop:split-bundle-ladder-pair-operators",
   "kind": "proposition",
   "title": "Commuting ladder pairs, toggle exchange, and balanced Levi weights on $2^5$ subsets",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm"
+  ],
+  "cites": [
+    "references/baez-huerta2010"
+  ],
   "tags": [
     "algebra",
     "split-strand-bundle",

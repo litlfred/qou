@@ -15,7 +15,7 @@
   "title": "Gauge content of a charged-lepton word",
   "uses": [
     "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges",
-    "papers/meqou-annexes/blocks/prop-chirality-sign-is-hypercharge-sign",
+    "papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution",
     "papers/meqou-standard-model/blocks/def-coulomb-charge",
     "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
     "papers/meqou-standard-model/blocks/def-electron-knot",
