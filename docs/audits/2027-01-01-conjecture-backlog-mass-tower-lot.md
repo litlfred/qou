@@ -24,7 +24,7 @@ No content block changes in this PR. Each proposed change to a block is given as
 | `conj:borromean-bloch-group-element` | **R** (not well posed) | §3 | card: split into an exact coefficient and a definition |
 | `conj:bring-figure-eight-depth-2-witness` | D + S | the identity is classical (Milnor; Thurston); "embedded in Bring" is an identification | prove the Cl₂ identity; card |
 | `conj:bring-trilog-depth-3-witness` | D + B | Li₃(e^{iθ}) = Cl₃(θ) + i S₃(θ) is definitional; the class in 𝒫₃/𝒫₂ is open | as above |
-| `conj:canonical-closure-torus-chain` | B → P | needs the bridge numbers of L9n10, L11a252, L9a21, L11n202 to be 3 | exact 2-bridge test |
+| `conj:canonical-closure-torus-chain` | B (narrowed) | needs the bridge numbers of L9n10, L11a252, L9a21, L11n202 to be 3 | exact 2-bridge test |
 | `conj:seifert-gram-jacobian` | S | the determinant ratio is proved; the Gram-Jacobian reading is an identification | card: split |
 | `conj:hbar-derivative-reading` | S | the 4₁ Kashaev asymptotic is proved (Andersen–Hansen); the muon reading is an identification | card: split |
 | `conj:hecke-monodromy-step-two` | S | Hecke monodromy of a flat connection is a theorem for KZ (Drinfeld–Kohno); "the aether connection is one" is an identification | card: split |
@@ -108,7 +108,13 @@ No content block changes in this PR. Each proposed change to a block is given as
     - Neutron (det 124): its Kauffman bracket, compared up to ±A^k and mirror, matches none of the 16 candidates.
     - Proton (det 50): the bracket matches exactly one candidate, S(50,19). But the linking form of the double branched cover separates them: the braid closure lies in a non-square class mod 50 (13/50), while S(50,19) lies in a square class. So the double covers are not homeomorphic, and the closure is neither S(50,19) nor a mutant of it. The form was computed by two independent routines.
     - This rests on one standard theorem: a Goeritz matrix presents the double cover with linking form ±G⁻¹ (Gordon–Litherland).
-  - **So all four nucleon links have b = 3, and the verdict moves from B to P:** b(L) = 2A+1 by Schubert's additivity for links (Doll; Schultens), and inf∫κ = 2π(2A+1) by Milnor.
+  - So all four nucleon links have b = 3. This confirms, independently and reproducibly, the block's own claim for L9a21 (its proof, Step 3, already states it), and adds L11a252. L11a252 was not needed: the block's Step 1 meridian count covers the σ branch.
+  - **Correction, 2027-01-01 13:30Z: the verdict stays B, not P.** An earlier line in this audit said B → P. That was wrong: I had not read the block's proof, whose "What is missing" list is still open after this computation. The missing items are:
+    - (i) that b(L) meridians generate the group of L (standard: a bridge presentation is a meridional presentation; citable, not yet cited);
+    - (ii) that for LINKS the bridge number of a connected sum equals the sum minus one (Schubert 1954 proves it for knots). The upper bound is elementary; the equality for links is what Step 3, protons on the σ⁻¹ branch, needs, and I have not located a reference for links;
+    - (iii) that the polygonal closure is isotopic to a smooth link (routine);
+    - (iv) that the braid closures are the table links L9n10, L11a252, L9a21, L11n202. The bridge numbers above are computed from the braids, so item (iv) only matters for the names.
+  - Missing step, narrowed: item (ii), bridge additivity for links, or another proof of b ≥ 2A+1 on the σ⁻¹ branch with protons.
   - Caveat: the table names (L9a21 …) were not checked against LinkInfo (no network). The verdict is about the braid closures given in the block.
 
 ### `seifert-gram-jacobian`, `hbar-derivative-reading`, `hecke-monodromy-step-two`
