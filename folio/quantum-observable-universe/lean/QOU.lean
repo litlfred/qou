@@ -1383,6 +1383,7 @@ import MathlibExt.DualQuasiBialgebra.LineProduct
 import MathlibExt.DualQuasiBialgebra.MatrixCoalgebra
 import MathlibExt.DualQuasiBialgebra.NoAntipode
 import MathlibExt.DualQuasiBialgebra.OfBialgebra
+import MathlibExt.DualQuasiBialgebra.ProductAntipode
 import MathlibExt.DualQuasiBialgebra.ProductFunctor
 import MathlibExt.DualQuasiBialgebra.Quasitriangular
 import MathlibExt.DualQuasiBialgebra.Split
