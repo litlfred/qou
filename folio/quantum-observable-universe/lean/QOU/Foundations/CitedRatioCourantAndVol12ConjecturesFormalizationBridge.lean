@@ -324,6 +324,32 @@ class DilogPentagonIsAssociatorClass {R : Type*} [CommRing R] (f : R → R) : Pr
     (1 - x * y) * v = y * (1 - x) →
     f y + f x = f (x * y) + f u + f v
 
+/-- **The carrier `DilogPentagonIsAssociatorClass` degenerates.**  At `x = y = 1` both cleared
+hypotheses read `0 = 0`, so the five-term relation holds for every `u`, `v`:
+`f 1 + f 1 = f 1 + f u + f v`.  Hence `f 1 = 0` and `2 • f u = 0` for every `u`, over every
+commutative ring. -/
+theorem DilogPentagonIsAssociatorClass.two_nsmul_eq_zero {R : Type*} [CommRing R]
+    {f : R → R} [h : DilogPentagonIsAssociatorClass f] : f 1 = 0 ∧ ∀ u, 2 • f u = 0 := by
+  have key : ∀ u v : R, f 1 + f 1 = f (1 * 1) + f u + f v := fun u v =>
+    h.five_term 1 1 u v (by ring) (by ring)
+  have h1 : f 1 = 0 := by
+    have := key 1 1
+    rw [mul_one] at this
+    linear_combination -this
+  refine ⟨h1, fun u => ?_⟩
+  have := key u u
+  rw [mul_one, h1] at this
+  rw [two_nsmul]; linear_combination -this
+
+/-- **The carrier forces `f = 0`** when the ring has no additive torsion (for instance over `ℝ` or
+`ℂ`).  So the class is not satisfied by the dilogarithm, and it is not a statement of the five-term
+relation: the cleared hypotheses need `1 - x * y` to be a unit. -/
+theorem DilogPentagonIsAssociatorClass.eq_zero {R : Type*} [CommRing R] [IsAddTorsionFree R]
+    {f : R → R} [DilogPentagonIsAssociatorClass f] : f = 0 := by
+  funext u
+  have h2 := (DilogPentagonIsAssociatorClass.two_nsmul_eq_zero (f := f)).2 u
+  simpa using (nsmul_eq_zero_iff_right (two_ne_zero)).mp h2
+
 /-- **Exact cleared algebraic pentagon-argument identities (`[CommRing R]`):**
 for `(1 - x y) u = x (1 - y)` and `(1 - x y) v = y (1 - x)`,
 `(1 - x y) (u + v) = x + y - 2 x y` and
