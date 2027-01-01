@@ -1,7 +1,7 @@
 **The grid structure**
 
-Most knot-indexed operations operate algebraically at depth $n=0$ without polylogarithms. They shift the knot-index axis strictly through structural translation. The archimedean image emerges at higher depths only post-realization via $\tau_{\mathrm{arch}}$.
+Most knot-indexed operations act algebraically at depth $n = 0$ without introducing polylogarithms; they translate along the knot-index axis within the Hecke algebra, while higher-depth archimedean values appear after applying the realisation map $\tau_{\mathrm{arch}}$.
 
-The bi-filtration separates input shape (depth-0 knot index) from output transcendence depth (post-realization polylogarithm). The interface coupling $\bowtie_K$ exemplifies this as a strict depth-0 convolution in the Hecke algebra, manipulating elements algebraically without generating higher-order transcendental terms.
+The bi-filtration separates input knot index (depth $0$) from output transcendence depth (the polylogarithmic weight under $\tau_{\mathrm{arch}}$). The interface coupling $\bowtie_K$ is a depth-$0$ convolution inside the Hecke algebra: it combines algebraic elements without increasing transcendence depth.
 
-This grid systematizes existing convolutions, predicts compositions between depths, and identifies open falsifiability targets like high-$n$ chiral entries.
+This grid organises the algebraic convolutions alongside their archimedean images and highlights higher-depth chiral entries as open targets.

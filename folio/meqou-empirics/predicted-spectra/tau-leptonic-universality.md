@@ -29,7 +29,7 @@ $$
   \bigl|\mathrm{tr}_{\mathrm{Markov}}(T_{3,5})\bigr|^2.
 $$
 
-The matrix-element ratio evaluates exactly to $1$. The branching ratio reduces to the pure phase-space ratio:
+Cancelling the common factor $|\mathrm{tr}_{\mathrm{Markov}}(T_{3,5})|^2$ reduces the branching ratio to the phase-space ratio:
 
 $$
   \frac{\mathrm{BR}(\tau \to e)}{\mathrm{BR}(\tau \to \mu)}
@@ -39,4 +39,4 @@ $$
 
 **Physical significance**
 
-Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, the cross-family mediator on the Bring surface. That trace $\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ is a property of the weak vertex alone, not the daughter channel. Universality is broken only by kinematics. The daughter mass enters through the phase-space integral, not the vertex operator.
+Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, the cross-family mediator on the Bring surface. That trace $\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ depends on the weak vertex alone rather than on the daughter channel. Lepton-flavour differences enter exclusively through the daughter mass in the kinematic phase-space factor $f(m_\ell^2 / m_\tau^2)$.

@@ -58,7 +58,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
 from sympy import cyclotomic_poly  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 from qbeta_ck_sseries_exact_rational import q, load_net_symbolic  # noqa: E402
 
 
@@ -146,7 +149,13 @@ def main() -> int:
         source="exact ℤ[q] division; cyclotomic content is Φ₁·Φ₂ only.")
     w.set_audit_only(
         "docs/audits/2026-07-04-zeta4-fibre-cyclotomic-refutation.md")
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exact algebraic analysis of the zeta_4 cyclotomic fibre over Q(i); "
+            "never evaluates physical q0"
+        ),
+    })
     print(f"\nWitness: {out}")
     return 0
 

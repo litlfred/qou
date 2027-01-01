@@ -12,6 +12,6 @@ $$
   \varepsilon(E) = \varepsilon(F) = 0, \qquad \varepsilon(K^{\pm 1}) = 1
 $$
 are well defined and make $\mathcal{U}_{q,c}$ a bialgebra over $R$.
-2. Let $M$ be the $4 \times 4$ matrix over $\mathcal{U}_{q,c}$ that is block diagonal with blocks $\bigl(\begin{smallmatrix} 1 & E \\ 0 & K \end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix} K^{-1} & F \\ 0 & 1 \end{smallmatrix}\bigr)$. Then $\Delta$ is the only algebra map $\Delta' \colon \mathcal{U}_{q,c} \to \mathcal{U}_{q,c} \otimes_R \mathcal{U}_{q,c}$ with $\Delta'(M_{ij}) = \sum_k M_{ik} \otimes M_{kj}$ for all $i, j$.
+2. Let $M$ be the $4 \times 4$ array over $\mathcal{U}_{q,c}$ that is block diagonal with blocks $\bigl(\begin{smallmatrix} 1 & E \\ 0 & K \end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix} K^{-1} & F \\ 0 & 1 \end{smallmatrix}\bigr)$. Then $\Delta$ is the only algebra map $\Delta' \colon \mathcal{U}_{q,c} \to \mathcal{U}_{q,c} \otimes_R \mathcal{U}_{q,c}$ with $\Delta'(M_{ij}) = \sum_k M_{ik} \otimes M_{kj}$ for all $i, j$.
 
-So the coproduct of $\mathcal{U}_q(\mathfrak{su}(2))$ is a matrix-coefficient coproduct, the same construction that gives the coproduct of a matrix bialgebra, and it is the only one for this matrix.
+So the coproduct of $\mathcal{U}_q(\mathfrak{su}(2))$ is a comultiplicative generator-array coproduct, the same construction that gives the coproduct of an endomorphism bialgebra, and it is the only one for this array.

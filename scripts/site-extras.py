@@ -415,7 +415,16 @@ def contributing(md: Path, out: Path, title: str | None = None) -> int:
         return f"{pre}https://github.com/{repo}/{kind}/main/{joined}{suffix}{rest}{post}"
 
     body = ATTR.sub(gh, body)
-    page_title = title or ("How to build and verify | qou" if md.name.upper().startswith("HOW-TO-BUILD") else "Contributing | qou")
+    is_howto = md.name.upper().startswith("HOW-TO-BUILD")
+    page_title = title or ("How to build and verify | qou" if is_howto else "Contributing | qou")
+    nav_html = (
+        '<p><a href="../">← Home</a> · <a href="../en/lean/">Lean visualizers</a> · '
+        '<a href="../en/accuracy/">Accuracy scorecard</a> · '
+        '<a href="https://litlfred.github.io/qou/papers/status.html">PDF build status</a> · '
+        '<a href="https://litlfred.github.io/mathlib4/how-to-build/">MathlibContrib build guide</a></p>\n'
+        if is_howto
+        else '<p><a href="../">← Home</a> · <a href="../how-to-build/">How to build &amp; verify locally</a></p>\n'
+    )
     out.write_text(f"""<!doctype html>
 <html lang="en">
 <head>
@@ -432,7 +441,7 @@ def contributing(md: Path, out: Path, title: str | None = None) -> int:
 </style>
 </head>
 <body><main class="fa-page-main">
-{body}
+{nav_html}{body}
 </main></body>
 </html>
 """, encoding="utf-8")

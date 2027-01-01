@@ -85,6 +85,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: three-parameters-wedderburn-context.md:9-15 still retains three consecutive spaced em-dashes doing identical colon work ('sees only +q eigenvalues — it controls...', 'sees only -q^{-1} eigenvalues — it controls...', 'mixes both eigenvalues — it controls...')."
+      },
+      {
+        "field_hash": {
+          "md": "99af9f26e4f8",
+          "ts": "313423b9476a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Replaced all three consecutive spaced em-dashes in lines 9-15 with direct coordinate clauses."
       }
     ],
     "trap-triples": [

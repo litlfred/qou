@@ -1,4 +1,4 @@
-Let $Q(A_3) = \{v \in \mathbb{Z}^4 \mid v_0 + v_1 + v_2 + v_3 = 0\}$ denote the root lattice of Wigner's spin--isospin Lie algebra $\mathfrak{sl}_4$ [@wigner1937; @cook-dallacasa1987], and let $D_3 = \{(x, y, z) \in \mathbb{Z}^3 \mid 2 \mid x + y + z\}$ denote the even-coordinate-sum face-centered cubic ($\mathrm{FCC}$) lattice with $12$-element nearest-neighbour shell $\mathcal{N}_{12} = \{(\pm 1, \pm 1, 0), (\pm 1, 0, \pm 1), (0, \pm 1, \pm 1)\}$.
+Let $Q(A_3) = \{v \in \mathbb{Z}^4 \mid v_0 + v_1 + v_2 + v_3 = 0\}$ denote the root lattice of Wigner's spin--isospin Lie algebra $\mathfrak{sl}_4$ [@wigner1937; @cook-dallacasa1987], and let $D_3 = \{(x, y, z) \in \mathbb{Z}^3 \mid 2 \mid x + y + z\}$ denote the even-sum face-centered cubic ($\mathrm{FCC}$) lattice with $12$-element nearest-neighbour shell $\mathcal{N}_{12} = \{(\pm 1, \pm 1, 0), (\pm 1, 0, \pm 1), (0, \pm 1, \pm 1)\}$.
 
 1. ($Q(A_3) \simeq_{\mathbb{Z}} D_3$ root-lattice isometry and root--weight separation.) *The $\mathbb{Z}$-linear map $\Phi : Q(A_3) \to D_3$ defined by*
    $$

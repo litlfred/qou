@@ -31,6 +31,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import sys
 import time
 import json
@@ -46,6 +47,10 @@ from _precision import set_compute_dps, fmt  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def main():
@@ -67,11 +72,11 @@ def main():
     print("=" * 70)
     print("  PROTON BRANE-TOWER CORRECTION PROBE")
     print("=" * 70)
-    print(f"  q₀       = {float(q0):.15f}")
-    print(f"  ℏ_q      = {float(hbar_q):.12f}")
-    print(f"  ℏ_q²     = {float(hbar_sq):.12f}")
-    print(f"  b        = {float(b):.12f}")
-    print(f"  u = b·ℏ² = {float(u):.12f}")
+    print(f"  q₀       = {_d(q0):.15f}")
+    print(f"  ℏ_q      = {_d(hbar_q):.12f}")
+    print(f"  ℏ_q²     = {_d(hbar_sq):.12f}")
+    print(f"  b        = {_d(b):.12f}")
+    print(f"  u = b·ℏ² = {_d(u):.12f}")
     print()
 
     # ── N=0 proton formula ───────────────────────────────────────
@@ -82,19 +87,19 @@ def main():
     mp_over_me_N0 = 2 * Vol / hbar_sq * F_Bor - 12
 
     mp_over_me_codata = m_p_codata / m_e
-    err_N0_ppb = float(mp.fabs(mp_over_me_N0 - mp_over_me_codata) / mp_over_me_codata * 1e9)
+    err_N0_ppb = mp.fabs(mp_over_me_N0 - mp_over_me_codata) / mp_over_me_codata * mp.mpf("1e9")
 
-    print(f"  m_p/m_e (N=0):    {float(mp_over_me_N0):.10f}")
-    print(f"  m_p/m_e (CODATA): {float(mp_over_me_codata):.10f}")
-    print(f"  Error (N=0):      {err_N0_ppb:.2f} ppb")
+    print(f"  m_p/m_e (N=0):    {_d(mp_over_me_N0):.10f}")
+    print(f"  m_p/m_e (CODATA): {_d(mp_over_me_codata):.10f}")
+    print(f"  Error (N=0):      {_d(err_N0_ppb):.2f} ppb")
     print()
 
     # ── Extract correction ratio ─────────────────────────────────
     R = mp_over_me_codata / mp_over_me_N0
     correction = R - 1
 
-    print(f"  Correction ratio R = CODATA/N0 = {float(R):.15f}")
-    print(f"  R - 1 = {float(correction):.6e}")
+    print(f"  Correction ratio R = CODATA/N0 = {_d(R):.15f}")
+    print(f"  R - 1 = {_d(correction):.6e}")
     print(f"  This is the total correction needed.")
     print()
 
@@ -107,7 +112,7 @@ def main():
     for k in range(1, 12):
         u_k = u ** k
         d_k = correction / u_k
-        print(f"    k={k:2d}: u^k = {float(u_k):.4e}  d_k = {float(d_k):+.6f}")
+        print(f"    k={k:2d}: u^k = {_d(u_k):.4e}  d_k = {_d(d_k):+.6f}")
         if mp.fabs(u_k) < mp.fabs(correction) * mp.mpf("0.01"):
             break
 
@@ -133,28 +138,27 @@ def main():
     for k in range(1, 8):
         d = correction / u**k
         # Check if d is close to an integer or simple rational
-        d_float = float(d)
-        nearest_int = round(d_float)
-        frac_part = abs(d_float - nearest_int)
-        is_near_int = frac_part < 0.1 * abs(d_float) if abs(d_float) > 0.1 else False
+        nearest_int = int(mp.nint(d))
+        frac_part = mp.fabs(d - nearest_int)
+        is_near_int = frac_part < mp.mpf("0.1") * mp.fabs(d) if mp.fabs(d) > mp.mpf("0.1") else False
 
         # Check small rationals p/q for q in 1..12
         best_rat = ""
-        best_rat_err = 1.0
+        best_rat_err = mp.mpf(1)
         for denom in range(1, 13):
-            numer = round(d_float * denom)
-            rat_val = numer / denom
-            rat_err = abs(d_float - rat_val) / abs(d_float) if abs(d_float) > 1e-10 else 1
+            numer = int(mp.nint(d * denom))
+            rat_val = mp.mpf(numer) / denom
+            rat_err = mp.fabs(d - rat_val) / mp.fabs(d) if mp.fabs(d) > mp.mpf("1e-10") else mp.mpf(1)
             if rat_err < best_rat_err:
                 best_rat_err = rat_err
                 best_rat = f"{numer}/{denom}"
 
-        marker = "★" if best_rat_err < 0.01 else "◆" if best_rat_err < 0.05 else " "
-        print(f"  {marker} k={k}: d_{k} = {d_float:+15.6f}  "
-              f"nearest_int={nearest_int:+6d} ({frac_part:.4f})  "
-              f"best_rat={best_rat:>6s} ({best_rat_err*100:.2f}%)")
+        marker = "★" if best_rat_err < mp.mpf("0.01") else "◆" if best_rat_err < mp.mpf("0.05") else " "
+        print(f"  {marker} k={k}: d_{k} = {_d(d):+15.6f}  "
+              f"nearest_int={nearest_int:+6d} ({_d(frac_part):.4f})  "
+              f"best_rat={best_rat:>6s} ({_d(best_rat_err * 100):.2f}%)")
 
-        if is_near_int and abs(d_float) > 0.5:
+        if is_near_int and mp.fabs(d) > mp.mpf("0.5"):
             best_k = k
             best_d = d
 
@@ -179,15 +183,15 @@ def main():
             ("3J²+b", 3*J**2+b),
         ]
         best_match = ""
-        best_err = 1.0
+        best_err = mp.mpf(1)
         for label, val in candidates:
             if val == 0:
                 continue
             err = mp.fabs(d / val - 1)
             if err < best_err:
                 best_err = err
-                best_match = f"d_{k} ≈ {label} ({err*100:.2f}%)"
-        if best_err < 0.20:
+                best_match = f"d_{k} ≈ {label} ({_d(err * 100):.2f}%)"
+        if best_err < mp.mpf("0.20"):
             print(f"    k={k}: {best_match}")
 
     print()
@@ -200,12 +204,12 @@ def main():
     wb.data["correction_ratio"] = fmt(R, 40)
     wb.data["correction_R_minus_1"] = fmt(correction, 20)
     wb.data["u_parameter"] = fmt(u, 20)
-    wb.data["err_N0_ppb"] = f"{err_N0_ppb:.4f}"
+    wb.data["err_N0_ppb"] = f"{_d(err_N0_ppb):.4f}"
 
     tower_coeffs = {}
     for k in range(1, 8):
-        d = float(correction / u**k)
-        tower_coeffs[f"d_{k}"] = f"{d:.10f}"
+        d = correction / u**k
+        tower_coeffs[f"d_{k}"] = f"{_d(d):.10f}"
     wb.data["tower_coefficients"] = tower_coeffs
     wb.data["finding"] = (
         "The 242 ppb m_p gap = correction ratio R-1 ≈ 2.42e-7. "
@@ -217,8 +221,8 @@ def main():
     wb.add_assertion(
         "correction_is_small",
         computed=mp.fabs(correction),
-        expected=0.0,
-        tolerance=1e-4,
+        expected=0,
+        tolerance="0.0001",
     )
     wb.save()
     print(f"✓ Witness: proton-brane-tower-correction-probe.witness.json")

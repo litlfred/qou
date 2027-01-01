@@ -152,7 +152,7 @@ def _main() -> None:
                        sp.expand((h * q) * e_plus))
 
     # 4. archimedean sign leg at q_0
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q0 = mp.mpf(Q0)
     h0 = q0 - 1 / q0
     singlet_coeff = -(h0 / q0)
     sign_ok = singlet_coeff < 0

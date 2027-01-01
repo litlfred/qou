@@ -391,7 +391,13 @@ def main() -> int:
     wb.add_data("scope", "(a); numeric identification, no wiring")
     wb.add_assertion("rungs_grow_finite_radius",
                      bool(abs(gN[KMAX] / gN[KMAX - 1]) > abs(gN[2] / gN[1])), True)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates eta-singularity net sign and growth rungs at canonical "
+            "proton pin q_parameter.Q_MP"
+        ),
+    })
     print(f"  Witness: {out}")
     return 0
 

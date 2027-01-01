@@ -322,7 +322,7 @@ def main() -> int:
                "genuinely testable ones. Default: none. A hit is surfaced, "
                "not a closure (needs A to ≥30 digits).",
     )
-    out = w.save()
+    out = w.save({"q0Anchor": "proton"})
     print(f"  Witness: {out.name}")
     return 0
 

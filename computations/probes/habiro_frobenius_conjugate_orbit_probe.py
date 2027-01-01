@@ -36,7 +36,11 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
-from math import gcd
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 from pathlib import Path
 from typing import Any
 
@@ -389,7 +393,10 @@ def main() -> int:
         wb.add_caveat(
             "A unit at one prime refutes the no-exception-set form (for-all p) but NOT "
             "the almost-every-prime form; one prime is not a positive density.")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Exact integer Galois-orbit norm in Z[zeta_2p] of Habiro Frobenius from symbolic coefficients; independent of q0.",
+    })
     print(f"\nWrote witness for habiro-frobenius-conjugate-orbit-probe")
     return 0
 

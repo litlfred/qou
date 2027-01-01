@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:23:18.101149+00:00",
-  "commitSha": "cf755205bcfae8e8a4151c0cbd83f84130d1a5ba",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T13:50:19.695511+00:00",
+  "commitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "assertions": [
     {
       "name": "structural_exponent_predictions_matching_empirical_count",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 217,
+  "durationMs": 287,
   "computation": "d-u-closed-form-proof",
   "scriptFile": "d_u_closed_form_proof.py",
-  "scriptHash": "b09aedc79fe7",
-  "scriptCommitSha": "eb66ed49217560dd71f8e57137ad161529ace705",
+  "scriptHash": "e750c4427ebe",
+  "scriptCommitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,14 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -241,5 +242,7 @@
     }
   ],
   "all_predictions_match": true,
-  "open_question_u_shift": "u^shift varies between isospin partners at the same A (T: 61, ³He: 58 at A=3; |ΔZ−ΔN|·1.5?).  Closed form for u^shift requires deeper Hecke-NF reduction analysis."
+  "open_question_u_shift": "u^shift varies between isospin partners at the same A (T: 61, ³He: 58 at A=3; |ΔZ−ΔN|·1.5?).  Closed form for u^shift requires deeper Hecke-NF reduction analysis.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Combinatorial/symbolic closed-form proof of D(u) crossing exponents; independent of substrate q_0."
 }
