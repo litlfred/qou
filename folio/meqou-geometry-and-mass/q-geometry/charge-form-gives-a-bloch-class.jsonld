@@ -14,6 +14,8 @@
   "kind": "proposition",
   "title": "A symmetric form on charged lines gives an element of the Bloch group",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-five-two-complement",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class",
     "papers/meqou-geometry-and-mass/blocks/prop-pre-archimedean-pretzel-237-bloch-class",
