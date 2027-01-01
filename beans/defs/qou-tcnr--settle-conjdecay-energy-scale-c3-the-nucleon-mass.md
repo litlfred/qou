@@ -34,3 +34,5 @@ litlfred/qou#18642 (kink weights) is merged. The energy scale is still open.
 
 ## Claim 2027-01-01 16:55Z
 Claimed by the thread "Derive generations, chirality and mixing" (session_01VQDpPeB3e8x3FGhd4Bq7v7), on the coordinator's relay of Carl's "drain open conjectures milestons" (2027-01-01 15:29Z). Plan: prove, refute, or sort under the one-rule ruling of 2027-01-01 (PR #22398). Any math PR waits for Carl's card.
+
+- 2027-01-01: one-rule relabel PR https://github.com/litlfred/qou/pull/22521 opened (ready, not merged), per owner card tap "Yes, all five, one PR each". Bean goal met once it merges.
