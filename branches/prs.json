@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:22:54Z",
- "generatedBy": "preview-index.yml run 53194304388",
+ "generatedAt": "2027-01-01T20:26:27Z",
+ "generatedBy": "preview-index.yml run 53194490461",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,6 +95,109 @@
  },
  "prs": [
   {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "e1ed6f94475dae0b936337a9ad14396e21e00bcf",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T20:26:01Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
+   "number": 22603,
+   "title": "Shell skewness 4: proof that nothing selects it",
+   "stage": "ready",
+   "labels": [],
+   "head": "d513ff6abe30da818d18b7eaff3f83a565f2e098",
+   "branch": "claude/shell-skewness-four-2027-01-01",
+   "updatedAt": "2027-01-01T20:25:42Z",
+   "createdAt": "2027-01-01T20:25:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
+   "stage": "draft",
+   "labels": [],
+   "head": "873dfe71a38467f10eade895b3b44ca78eecf675",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-01T20:25:12Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22602,
+   "title": "folio: two statements move from the networks chapter to Braids and Knots (plan A, step 1)",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "2e29bacc41e552e32de7a56a1963379556e3a27d",
+   "branch": "claude/exposition-a5-networks-to-braids-2027-01-01",
+   "updatedAt": "2027-01-01T20:25:10Z",
+   "createdAt": "2027-01-01T20:25:09Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22595,
+   "title": "The muon's eta factor is not a separate choice; drop its scorecard row",
+   "stage": "ready",
+   "labels": [],
+   "head": "f4e77a3ce6ae9681bd580af0b01cd7f901267154",
+   "branch": "claude/muon-eta-not-a-choice",
+   "updatedAt": "2027-01-01T20:24:05Z",
+   "createdAt": "2027-01-01T20:14:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22492,
+   "title": "Restate the palindromicity conjecture as a proved proposition",
+   "stage": "ready",
+   "labels": [],
+   "head": "6d29642f7b601f94b71d46e13a053978a0c4ad7f",
+   "branch": "claude/conj-palindromicity-2027-01-01",
+   "updatedAt": "2027-01-01T20:23:29Z",
+   "createdAt": "2027-01-01T15:48:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 20430,
+   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
+   "stage": "ready",
+   "labels": [],
+   "head": "bde96a7ecdc60bf2e2c72d3195b4632a79b0de54",
+   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
+   "updatedAt": "2027-01-01T20:23:09Z",
+   "createdAt": "2026-12-27T04:15:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22601,
    "title": "One strand of any degree: a short general chapter in the Foundations volume",
    "stage": "ready",
@@ -109,21 +212,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPeqEHyztCMMBUQU5qD"
-   }
-  },
-  {
-   "number": 22580,
-   "title": "The mass is the coloured Jones polynomial at two colours",
-   "stage": "ready",
-   "labels": [],
-   "head": "109b4b5cc643404aac086317be44929d42c201c4",
-   "branch": "claude/coloured-trace-ring-mass",
-   "updatedAt": "2027-01-01T20:20:55Z",
-   "createdAt": "2027-01-01T19:39:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -216,21 +304,6 @@
    }
   },
   {
-   "number": 22595,
-   "title": "The muon's eta factor is not a separate choice; drop its scorecard row",
-   "stage": "ready",
-   "labels": [],
-   "head": "5705982267ede1fe4595406f47bb7dc07a945b54",
-   "branch": "claude/muon-eta-not-a-choice",
-   "updatedAt": "2027-01-01T20:16:48Z",
-   "createdAt": "2027-01-01T20:14:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
    "number": 22597,
    "title": "Nuclear backfill: words of photon vertices and the spin of one strand (4 results)",
    "stage": "ready",
@@ -243,23 +316,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "67be44ee6b544e722f294343f1e40fbd45783647",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T20:16:03Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
    }
   },
   {
@@ -300,21 +356,6 @@
    "createdAt": "2027-01-01T20:12:31Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22492,
-   "title": "Restate the palindromicity conjecture as a proved proposition",
-   "stage": "ready",
-   "labels": [],
-   "head": "d929aac8571f1e40a3308482f861e1addb4063f3",
-   "branch": "claude/conj-palindromicity-2027-01-01",
-   "updatedAt": "2027-01-01T20:11:57Z",
-   "createdAt": "2027-01-01T15:48:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 22590,
@@ -479,21 +520,6 @@
    }
   },
   {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "draft",
-   "labels": [],
-   "head": "5618f26e5f6a3ed412d2746a929b3570b3fbbdc2",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-01T19:40:52Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
    "number": 22565,
    "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
    "stage": "draft",
@@ -548,24 +574,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
-   }
-  },
-  {
-   "number": 20430,
-   "title": "tnz6 b10: tet_sum and tet_im_pos beside the algebra they restate",
-   "stage": "ready",
-   "labels": [],
-   "head": "53535878c2c3db60b337d7d7e710960c3479a77b",
-   "branch": "claude/strangle-hyperbolic-volume-tnz6-b10",
-   "updatedAt": "2027-01-01T19:27:29Z",
-   "createdAt": "2026-12-27T04:15:33Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
    }
   },
   {
