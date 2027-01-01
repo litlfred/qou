@@ -75,6 +75,20 @@
         },
         "reviewed_tree": "e70d73ba12093ec851a62b91bf966875cc2e914a",
         "evidence": "Read the page, its proof and the Lean theorem named by lean.ref side by side on 2026-12-28 (issue 21150): the theorem is one conjunction with a conjunct for each item of the statement, under the hypotheses the page states; the proof in the text uses the same steps as the Lean proof. Axioms propext, Classical.choice, Quot.sound at most."
+      },
+      {
+        "field_hash": {
+          "md": "3ccca5e40bd2",
+          "ts": "ec780250c876"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review after cross-paper link repointing to Volume 0 (#22322): mathematical statement, proof, and Lean alignment unchanged; pass."
       }
     ]
   }

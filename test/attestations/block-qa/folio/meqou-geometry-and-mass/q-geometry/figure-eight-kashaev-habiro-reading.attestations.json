@@ -58,6 +58,22 @@
         },
         "reviewed_tree": "6e4d91b702f6ab68d568ef8f07c9ed43969623c4",
         "evidence": "Statement and proof unchanged and match the Lean reference; the closing scope paragraph now points to the proved coloured Jones formulas instead of citing them."
+      },
+      {
+        "field_hash": {
+          "md": "b7d050933df8",
+          "ts": "9be0ec0c6924",
+          "lean": "a889f85ce4cd",
+          "lean_statement": "795a48e26fbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

@@ -5,4 +5,4 @@
 3. *if $S_{ij}$ is nonempty, $\deg (AB)_{ij} = \max_{k \in S_{ij}} \bigl(\deg A_{ik} + \deg B_{kj}\bigr)$;*
 4. *if some diagonal entry of $A$ is nonzero and each is $0$ or has leading coefficient in $C$, $\deg \mathrm{tr}(A) = \max_{i : A_{ii} \neq 0} \deg A_{ii}$.*
 
-*So on such square arrays over $R[q]$ the degree sends composition to max-plus composition, which picks the best path through the intermediate index, and the trace to the best closed loop.*
+*So on such matrices the degree sends composition to max-plus composition, which picks the best path through the intermediate index, and the trace to the best closed loop.*

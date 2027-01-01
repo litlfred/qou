@@ -1,10 +1,10 @@
 {
   "engine": "scipy+mpmath",
-  "engineVersion": "mpmath 1.4.1; numpy 2.5.3",
-  "computedAt": "2026-12-21T21:58:50.586426+00:00",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T18:06:32.574960+00:00",
   "computation": "he3-pairknot-composite-lp",
   "scriptFile": "he3_pairknot_composite_lp_probe.py",
-  "scriptHash": "9832cc53e22e",
+  "scriptHash": "b14f1eba9ad8",
   "contentBlock": "def:coulomb-charge",
   "auditOnly": true,
   "auditDoc": "docs/audits/2026-06-18-he3-tower-charge-asymmetry-and-pairknot.md",
@@ -164,8 +164,8 @@
     "charge-coulomb-tn3he-derived.witness.json (coverage, B_pp — cited)",
     "he3-tower-charge-asymmetry.witness.json (spurious Δtower)"
   ],
-  "scriptCommitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
-  "commitSha": "56e4c4c95bdaeb7b5b2b7ad87ae2b15890ca5cbc",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

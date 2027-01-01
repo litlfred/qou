@@ -8,7 +8,7 @@ coefficient.
 
 Recall the aether identification $\varepsilon = q - 1
 \leftrightarrow 1/\omega$ ([surreal blow-up
-calculus](#def:surreal-blowup-calculus)), under which the level-$n$
+calculus](#meqou-foundations:def:surreal-named-blowup-calculus)), under which the level-$n$
 contribution sits at $\varepsilon$-order $n$. The element
 
 $$

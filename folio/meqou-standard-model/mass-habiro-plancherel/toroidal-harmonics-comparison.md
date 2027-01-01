@@ -1,4 +1,4 @@
-This remark compares the [toroidal change of variables](#prop:toroidal-harmonics-delta-lambda) with measured values. It is a comparison, not part of either proposition, and nothing in it determines $\Delta_\lambda$.
+This remark compares the [toroidal change of variables](#meqou-foundations:prop:toroidal-legendre-markov-variable-change) with measured values. It is a comparison, not part of either proposition, and nothing in it determines $\Delta_\lambda$.
 
 **The square $z^2$ has no toroidal reading.** Write $q = e^{\eta}$, so $\eta = \ln q$ and $[2]_q = q + q^{-1} = 2\cosh\eta$. The canonical Markov parameter is
 
@@ -18,4 +18,4 @@ $$
 
 which is $14.7\,\%$ below $c_\lambda^{\text{exp}}$. At the aether itself, $x = \cosh 2\eta_0$ gives $P_{-1/2}/P_{1/2} \approx 0.989206$, $4.8\,\%$ above it. Neither is a match.
 
-**What stays open.** Whether this $w$ is the variable of the generating function of the Markov-parameter recursion is **not established**: the recursion $4(n+1)a_{n+1} + 6n\,a_n + (2n-1)a_{n-1} = 0$ is written in the variable $q - 1$, which is a different quantity. The [toroidal proposition](#prop:toroidal-harmonics-delta-lambda) is a change of variables only; the identification with the $z$-recursion, and any statement that $B_{\text{sym}}$ is a discrete shadow of a toroidal JSJ decomposition, remain open. Evaluating $P_{n-1/2}^m$ over the SU(4) Plancherel measure is a *proposed* route to the $\Delta_\lambda$ normalization for heavy nuclei; that closure remains **open** (the $\Delta_\lambda$ gate — see the three-calibration discipline).
+**What stays open.** Whether this $w$ is the variable of the generating function of the Markov-parameter recursion is **not established**: the recursion $4(n+1)a_{n+1} + 6n\,a_n + (2n-1)a_{n-1} = 0$ is written in the variable $q - 1$, which is a different quantity. The [toroidal proposition](#meqou-foundations:prop:toroidal-legendre-markov-variable-change) is a change of variables only; the identification with the $z$-recursion, and any statement that $B_{\text{sym}}$ is a discrete shadow of a toroidal JSJ decomposition, remain open. Evaluating $P_{n-1/2}^m$ over the SU(4) Plancherel measure is a *proposed* route to the $\Delta_\lambda$ normalization for heavy nuclei; that closure remains **open** (the $\Delta_\lambda$ gate — see the three-calibration discipline).
