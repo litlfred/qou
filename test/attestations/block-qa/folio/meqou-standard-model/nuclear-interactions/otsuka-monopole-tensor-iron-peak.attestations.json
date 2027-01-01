@@ -69,6 +69,21 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 13) preserves the mathematical content and Lean theorem equivalence verbatim."
+      },
+      {
+        "field_hash": {
+          "md": "7d640713faff",
+          "ts": "a7de3fa4b7e5",
+          "lean": "8809e095508d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "c8cb4cdfc41aa974a5bb040488d01e35583c9d5d",
+        "evidence": "Re-compared after merging main into PR 21418. The only text change in this PR is one cross-reference target: the Wigner supermultiplet link now points at prop:spin-isospin-group-in-su4 instead of the retired conj:wigner-su4-from-spin-isospin. Statement and proof are otherwise unchanged and still match QOU.Nuclear.OtsukaMonopoleTensor.otsuka_monopole_tensor_iron_peak_package, whose Lean file this PR does not touch."
       }
     ]
   }
