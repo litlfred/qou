@@ -10,4 +10,4 @@ This is [the polar placement](#def:prolate-fcc-quadrupole-wkb) without its dista
 
 (c) The same quantity taken along the three axes sums to zero: $k(x,y,z) + k(y,z,x) + k(z,x,y) = 0$.
 
-By (b) the rule alone builds a needle along the axis, whatever the core. The bound is therefore part of the model and not a detail of the computation. By (c) the quantity $k$ has no preferred sign: making it least gives a prolate shape and making it greatest an oblate one, and choosing between them is a second choice.
+By (b) the added sites run off to infinity, whatever the core. Above the $208$-site core of the model the computed placement is a needle along the axis. The bound is therefore part of the model and not a detail of the computation. By (c) the quantity $k$ favours no axis and no sign on average. In the computed cases above that core, making it least gives a prolate shape and making it greatest an oblate one, and choosing between them is a second choice.

@@ -10,6 +10,7 @@ import Mathlib.Data.Finset.Prod
 import Mathlib.Order.Interval.Finset.Basic
 import Mathlib.Data.Int.Interval
 import Mathlib.Algebra.Order.Ring.Int
+import Mathlib.Algebra.Ring.Int.Parity
 
 /-!
 # The polar placement rule needs a distance bound
@@ -20,8 +21,8 @@ among the free sites bonded to an occupied one, a site with the least value of
 
 * `exists_lower`: every site is bonded to a site with a smaller `key`.
 * `key_lt_of_placed`: so each new site has a smaller `key` than every site already occupied.
-* `leaves_every_ball`: the added sites leave every ball, so without a bound on the distance the
-  rule builds a needle along the axis.
+* `leaves_every_ball`: the added sites leave every ball, so the rule needs a bound on the
+  distance.
 * `key_axes_sum`: the same number taken along the three axes sums to `0`.
 -/
 
@@ -38,6 +39,10 @@ def IsFcc (p : Site) : Prop := Even (p.1 + p.2.1 + p.2.2)
 /-- Two sites are bonded when their squared distance is `2`. -/
 def Bonded (p q : Site) : Prop :=
   (p.1 - q.1) ^ 2 + (p.2.1 - q.2.1) ^ 2 + (p.2.2 - q.2.2) ^ 2 = 2
+
+instance (p : Site) : Decidable (IsFcc p) := by unfold IsFcc; infer_instance
+
+instance (p q : Site) : Decidable (Bonded p q) := by unfold Bonded; infer_instance
 
 /-- The number that the polar rule makes least. -/
 def key (p : Site) : ℤ := (2 * p.1 - 1) ^ 2 + (2 * p.2.1 - 1) ^ 2 - 2 * (2 * p.2.2 - 1) ^ 2
@@ -82,6 +87,8 @@ def occupied (C : Finset Site) (s : ℕ → Site) (n : ℕ) : Finset Site :=
 /-- The polar rule without a distance bound. -/
 structure IsPolarPlacement (C : Finset Site) (s : ℕ → Site) : Prop where
   fcc : ∀ n, IsFcc (s n)
+  free : ∀ n, s n ∉ occupied C s n
+  touch : ∀ n, ∃ p ∈ occupied C s n, Bonded p (s n)
   least : ∀ n, ∀ q, IsFcc q → q ∉ occupied C s n → (∃ p ∈ occupied C s n, Bonded p q) →
     key (s n) ≤ key q
 
@@ -127,7 +134,6 @@ theorem mem_around {p q : Site} (h : Bonded p q) : q ∈ around p := by
 theorem exists_least (P : Finset Site) (hP : P.Nonempty) (hPf : ∀ p ∈ P, IsFcc p) :
     ∃ q, IsFcc q ∧ q ∉ P ∧ (∃ p ∈ P, Bonded p q) ∧
       ∀ q', IsFcc q' → q' ∉ P → (∃ p ∈ P, Bonded p q') → key q ≤ key q' := by
-  classical
   let T := (P.biUnion around).filter fun q => IsFcc q ∧ q ∉ P ∧ ∃ p ∈ P, Bonded p q
   have hT : ∀ q, q ∈ T ↔ IsFcc q ∧ q ∉ P ∧ ∃ p ∈ P, Bonded p q := by
     intro q
@@ -145,7 +151,7 @@ theorem exists_least (P : Finset Site) (hP : P.Nonempty) (hPf : ∀ p ∈ P, IsF
 /-- **The rule can always be carried out**: every finite non-empty core has a polar placement. -/
 theorem exists_isPolarPlacement (C : Finset Site) (hC : C.Nonempty) (hCf : ∀ p ∈ C, IsFcc p) :
     ∃ s, IsPolarPlacement C s := by
-  choose g g1 _ _ g4 using fun P : {P : Finset Site // P.Nonempty ∧ ∀ p ∈ P, IsFcc p} =>
+  choose g g1 g2 g3 g4 using fun P : {P : Finset Site // P.Nonempty ∧ ∀ p ∈ P, IsFcc p} =>
     exists_least P.1 P.2.1 P.2.2
   let next : {P : Finset Site // P.Nonempty ∧ ∀ p ∈ P, IsFcc p} →
       {P : Finset Site // P.Nonempty ∧ ∀ p ∈ P, IsFcc p} := fun P =>
@@ -163,7 +169,8 @@ theorem exists_isPolarPlacement (C : Finset Site) (hC : C.Nonempty) (hCf : ∀ p
       have e : (P (n + 1)).1 = insert (g (P n)) (P n).1 := rfl
       rw [e, ← ih]
       simp [occupied, Finset.range_add_one, Finset.image_insert, Finset.union_insert]
-  refine ⟨fun k => g (P k), ⟨fun n => g1 (P n), fun n q hq hn hb => ?_⟩⟩
+  refine ⟨fun k => g (P k), ⟨fun n => g1 (P n), fun n => by rw [hocc]; exact g2 (P n),
+    fun n => by rw [hocc]; exact g3 (P n), fun n q hq hn hb => ?_⟩⟩
   rw [hocc] at hn hb
   exact g4 (P n) q hq hn hb
 
@@ -179,7 +186,7 @@ theorem leaves_every_ball {C : Finset Site} {s : ℕ → Site} (h : IsPolarPlace
   have h4 := le_abs_self D
   linarith
 
-/-- **The unbounded rule can be carried out, and every way of doing so builds a needle.** -/
+/-- **The unbounded rule can be carried out, and every way of doing so leaves every ball.** -/
 theorem polar_placement_needs_bound (C : Finset Site) (hC : C.Nonempty)
     (hCf : ∀ p ∈ C, IsFcc p) :
     (∃ s, IsPolarPlacement C s) ∧

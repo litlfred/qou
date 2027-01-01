@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T20:19:46.161430+00:00",
-  "commitSha": "b60b490a497aab32f3aab2dfb813051b804ee0f4",
+  "computedAt": "2027-01-01T20:27:24.741951+00:00",
+  "commitSha": "110475ead39fb8f979117da256d9d72c4149430b",
   "assertions": [
     {
       "name": "bound_135_is_production_placement",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 53,
+  "durationMs": 61,
   "computation": "nuclear-geometry-choices",
   "scriptFile": "nuclear_geometry_choices_probe.py",
-  "scriptHash": "7a274db51cec",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "6d9a63d150d1",
+  "scriptCommitSha": "110475ead39fb8f979117da256d9d72c4149430b",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -153,7 +153,7 @@
     "lithium_six": {
       "clusters": 1211,
       "evaluated": 1211,
-      "halo_rank": 10,
+      "halo_rank": 11,
       "halo": {
         "bonds": 9,
         "tetrahedra": 1,

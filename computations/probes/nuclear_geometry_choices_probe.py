@@ -6,7 +6,7 @@
    and for the radial placement that the binding energy uses.
 2. Lithium-6. All 1,211 connected six-site clusters of the face-centred cubic lattice are listed up
    to symmetry. The production binding is evaluated on each, over the three axis choices and two
-   translations of the proton-site rule, and the alpha + d shape is ranked.
+   translations of the proton-site rule and every choice it leaves between equal sites, and the alpha + d shape is ranked.
 
 No measured mass or half-life is compared with anything here and no row is rescored. Exploratory: the
 first run came before this description was written.
@@ -124,6 +124,18 @@ def orientations(c: tuple[Point, ...]):
             yield [shift((p[(axis + 1) % 3], p[(axis + 2) % 3], p[axis]), s) for p in c]
 
 
+def proton_orders(c: list[Point]):
+    """Every site order that the proton-site rule (z even first) can pick three protons from."""
+    even = [p for p in c if p[2] % 2 == 0]
+    odd = [p for p in c if p[2] % 2 != 0]
+    if len(even) >= 3:
+        picks = [list(t) for t in combinations(even, 3)]
+    else:
+        picks = [even + list(t) for t in combinations(odd, 3 - len(even))]
+    for pick in picks:
+        yield pick + [p for p in c if p not in pick]
+
+
 def main() -> int:
     set_compute_dps(WORK_DPS)
     radial = build_fcc_shell_ordering(260)
@@ -144,7 +156,8 @@ def main() -> int:
     ranked = []
     for c in clusters:
         cen = census(c)
-        vals = [evaluate_sites_certified(ev, o, 3)["b_pred_beta_MeV"] for o in orientations(c)]
+        vals = [evaluate_sites_certified(ev, s, 3)["b_pred_beta_MeV"]
+                for o in orientations(c) for s in proton_orders(o)]
         ranked.append((max(vals), min(vals), cen, c))
     ranked.sort(key=lambda r: r[0], reverse=True)
     halo_rank = next(i for i, r in enumerate(ranked, 1) if r[3] == halo)
