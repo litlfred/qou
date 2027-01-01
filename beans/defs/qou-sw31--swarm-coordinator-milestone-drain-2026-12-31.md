@@ -323,3 +323,7 @@ The owner sees the final texts for the fine-structure, growth, vertex and solito
 2. Check CI on #22618, mark it ready and list it. List new heads of #22644, #22626 and #22546 when they arrive.
 3. Read the *two strands* answer on coherent strands and report it to the owner in plain words.
 4. Bring the streamline session's first chapter to the owner.
+
+**2027-01-01, addition to the handover.** Owner: "please merge all green and ready". Merged by this session, pinned: #22644, #22579, #21032, #20933, #21338, #21433, #19820. Not merged: #22618 (new conflict, author merges main), #22266 (fix after the merge lane's review not read by anybody), #19863 (contains #19859, closed unmerged), about 50 green requests in conflict with main. The lane is back with qou-sw29. Batch 1 of MathlibContrib waits for write access of session_01EucfRoSYFE3Skf39znbgGW to litlfred/mathlib4. Ribbon drawings: see qou-brv1.
+
+**Cards, 2027-01-01:** ribbon drawings "B All at once", placed "A Both (Recommended)" (qou-brv1); write access of the shells session to litlfred/mathlib4 "A Yes (Recommended)".
