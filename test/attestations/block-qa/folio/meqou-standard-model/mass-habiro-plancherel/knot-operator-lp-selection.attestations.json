@@ -124,6 +124,22 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:illustrations-thread-2026-12-22 at 2026-12-22T11:39:36.994Z (md b3fb4b4850f9) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "ddc3f562d781",
+          "ts": "beb4a379d19f",
+          "lean": "fb2fb08168ce",
+          "lean_statement": "e1fa181baabb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "198369fccb4928cd7ee6560e2c34e07f5852f4af",
+        "notes": "Only the target of one cross-reference changed (prop:torus-embeddable-complete was merged into prop:torus-knot-generators, part 3). Statement, proof and Lean declaration are as in the earlier verdict, which this carries over."
       }
     ],
     "proof-no-trivial-true": [
