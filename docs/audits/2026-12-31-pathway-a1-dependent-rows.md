@@ -77,3 +77,52 @@ full.
 ## 5. Literature
 
 None needed: this is a dependency trace inside the repository.
+
+## 6. Owner answer and what was then marked, 2026-12-31 / 2027-01-01
+
+Owner card tap (relayed), verbatim: *"A Only figures that use it (Recommended)"* — *"Each such figure is
+marked 'Selected input'; imported formulas keep that label too. Binding and alpha energies stay as they are.
+The neutron-lifetime row becomes Selected. No number moves."*
+
+Applied in this pull request. Each row below keeps its status word and gains the note "Selected input: …"
+naming the figure that uses the Pathway A1 split. No number changed.
+
+| Row | Figure marked | Status word (unchanged) |
+|---|---|---|
+| Unified free-neutron lifetime τ_n | whole row | Conditional → **Selected** (section 2) |
+| Primordial helium fraction Y_p | the helium fraction | External formula |
+| Neutrino scattering row | the reactor threshold only (not CEvNS, not CHARM-II) | External formula |
+| Muon capture and radiative neutron decay | the radiative branching figure only (not the capture rate) | External formula |
+| Neutron β-decay correlations | the arm shown | External formula |
+| Superallowed Ft and solar pp fusion | the arm shown | External formula |
+| Tritium half-life and mirror decays | the arm shown | External formula |
+| Isobaric analog states | the neutron–hydrogen mass difference | External formula |
+| Wave-2 model, rest-mass table row | rest-mass figures (not binding) | Conditional |
+| Target 5 synthesis, rest-mass table row | rest-mass figures (not binding) | Conditional |
+| Turaev–Viro N44, rest-mass table row | rest-mass figures (not binding) | Conditional |
+| Mission 8, rest-mass table row | rest-mass figure (not binding) | External formula |
+| Wave-2 / Target 5 / Turaev–Viro, "full 2,548-nuclide" rows (3 rows) | the β⁻ figure (not binding, not α) | Conditional |
+| Wave-2 / Target 5 / Turaev–Viro / Mission 8, β⁻ table rows (4 rows) | the β⁻ figures | Conditional; Mission 8 External formula |
+| Hartree–Thomas–Fermi–Scott composite Q_β⁻ (`coupled_qou_beyond_sm`) | the composite decay energy | Selected (already) |
+| Key results: Mission 8 rest masses; Mission 8 β⁻ decay energy | the headline figure | External formula; Selected input |
+| Section 2 summary: "1. Mass", "4. Weak β-decay" | as above | Conditional (text) |
+| Dashboard block of the introduction: Mission 8 rest masses; β⁻ decays | as above | conditional (its own label) |
+
+Not marked, as the owner's answer says: every binding figure and every α-decay figure of these models (in
+the two-mass α-decay energy the neutron masses cancel).
+
+**`coupled_qou_beyond_sm_predictive_probe.py`, read line by line for the split.** It reads `q_n_a1_MeV`
+from the 2026-12-09 Cottingham witness as `q_n_cott` (line 794) and uses it once, at line 1122:
+`q_bare_nuc = q_n_cott + d_sym + d_coul + d_sh_hf + (p_dau - p_par)`, the bare composite β⁻ energy of each
+of the 1,009 transitions. So its composite Q_β⁻ figures use the A1 split; nothing else in the file does. Its
+row was already Selected and is now also marked.
+
+**The other producers that read `q_n_cott`.** `unified_2548_nuclide_topological_atlas_weld_probe.py`
+(lines 743, 826) and `surface_symmetry_skin_and_alpha_quartet_probe.py` (lines 923, 1060) also use it in
+their composite β⁻ energy; their β⁻ rows were relabelled Selected on 2026-12-17 and are not marked again.
+`lipkin_nogami_shared_core_qbeta_qalpha_probe.py`, `dn2m_stage20_ln_fixed_point_probe.py` and
+`dn2m_stage8_species_d_scored_probe.py` only read and report it; no figure of theirs uses it.
+
+**A mismatch left as found.** The dashboard block of the introduction labels the Mission 8 rows
+"conditional", while the accuracy page labels them External formula. The dashboard has its own label
+mechanism; it was not changed here beyond the note.
