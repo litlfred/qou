@@ -1,4 +1,4 @@
-**Setup.** Consider a monatomic hydrogen gas comprising $N$ atoms of $\mathcal{A}(1,0)$ at :refterm[quantum temperature]{#meqou-geometry-and-mass:quantum-temperature} $T_q = \hbar_q$ in a region $U$ with :refterm[quantum volume]{#meqou-geometry-and-mass:quantum-volume} $V_q$. Each hydrogen atom combines a :refterm[proton]{#categorical-proton} (Borromean link $\mathcal{B}_3$ with Hopf binding $\mathcal{L}_H$) and an :refterm[electron]{#electron-knot} (the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link $T(2,2)$; in the backup reading, the trefoil $T_{2,3}$). We treat the atom as a single composite link $K_H = \mathcal{A}(1,0)$. This gives the simplest non-trivial gas.
+**Setup.** Consider a monatomic hydrogen gas comprising $N$ atoms of $\mathcal{A}(1,0)$ at :refterm[quantum temperature]{#meqou-geometry-and-mass:quantum-temperature} $T_q = \hbar_q$ in a region $U$ with :refterm[quantum volume]{#meqou-geometry-and-mass:quantum-volume} $V_q$. Each hydrogen atom combines a :refterm[proton]{#categorical-proton} (Borromean link $\mathcal{B}_3$) and an :refterm[electron]{#electron-knot} (the word $\sigma_0\sigma_1\sigma_0 \in B_3$, whose closure is the Hopf link $T(2,2)$; in the backup reading, the trefoil $T_{2,3}$). We treat the atom as a single composite link $K_H = \mathcal{A}(1,0)$. This gives the simplest non-trivial gas.
 
 **Single-atom partition function.** The atom $K_H$ sits in an $S^3$ fibre. Its internal degrees of freedom dictate the partition function:
 
@@ -7,7 +7,7 @@
 $$
   z_q^{(\mathrm{rot})} = \sum_{j=0}^{j_{\max}} [2j+1]_q e^{-\beta_q \, [j]_q [j+1]_q \, \hbar_q}.
 $$
-3. **Vibrational**: the writhe of the braid closure governing $q$-momentum $p_q(\beta)$. The amphichiral Borromean link has writhe $w(\mathcal{B}_3) = 0$. The electron word has writhe $3$ and the Hopf binding writhe $\pm 2$, so the total writhe of $K_H$ is odd and hence not zero.
+3. **Vibrational**: the writhe of the braid closure governing $q$-momentum $p_q(\beta)$. The amphichiral Borromean link has writhe $w(\mathcal{B}_3) = 0$. The electron word has writhe $3$, so the two together have writhe $0 + 3 = 3$. The Hopf link that joins electron and proton in the atom adds $\pm 2$, so the total writhe of $K_H$ is odd and hence not zero.
 4. **Internal (action)**: the :refterm[categorical action]{#meqou-foundations:categorical-action} $\mathfrak{S}_q(K_H) = \mathrm{tr}_\tau(\rho(\beta_H))$. Its role here is the Boltzmann weight of the internal state; its relation to the framing-corrected mass of [mass identity](#meqou-geometry-and-mass:def:mass-identity) is not used.
 
 The single-atom partition function evaluates to:

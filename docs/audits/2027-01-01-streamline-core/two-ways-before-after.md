@@ -429,3 +429,24 @@ Before:
 After:
 
 > The strands live on a base curve. The axioms for strands do not fix this curve; the :refterm[Descartes condition]{#meqou-geometry-and-mass:archimedean-condition} and the $S_5$ symmetry do, and the curve is then [Bring's surface](#def:brings-surface) ([Descartes theorem](#meqou-geometry-and-mass:thm:descartes)). The last section says how hyperbolic volume arises
+
+## After the second reading, 2027-01-01
+
+Another session read all changes against the pages. These places were corrected:
+
+- `eightfold-open-problems.md`, the row "Three generations" of the inventory. Before: it said that the count was "superseded as the generation assignment" and that the older filter "is kept below as a record". After:
+
+> **axiom** (S2 of the Standard Model), with a reason: on the ladder $T(2,2g)$ the count of three is proved, *conditional* on null-homologous components; why a generation should be such a link is open
+
+- `hydrogen-partition-function.md`, two places. The proton is the Borromean link, without "with Hopf binding". The writhe now reads:
+
+> The electron word has writhe $3$, so the two together have writhe $0 + 3 = 3$. The Hopf link that joins electron and proton in the atom adds $\pm 2$, so the total writhe of $K_H$ is odd and hence not zero.
+
+- `deconfinement-golden-threshold.md`: "the Hopf binding energy per baryon" is now "the binding energy of the Borromean word per baryon", and the number of links is "the number of crossings of the Borromean word". Both counts are six.
+- Author notes and declared dependencies of five pages.
+
+The removed passage on the odd windings is in the Recycle Bin word for word, in the copy `retired-blocks/2026-12-23-seven-cited-results/eightfold-way/eightfold-open-problems.md`.
+
+**Left for the owner:** how the kaon ratio is marked (the accuracy table says "selected", the page on the kaon says "0 fitted parameters"), and the sentence "The algebra forbids a fourth generation" among the key results.
+
+**Not changed:** `quarks-borromean-picture.md` on flavour and crossings belongs to the flavour audit (bean qou-flv1). `nucleon-borromean-topology.md` states its separate Hopf link as a model. `split-bundle-five-unique` links forward to the Standard Model in its text only, because a declared dependency would point from Volume 0 to Volume 2.
