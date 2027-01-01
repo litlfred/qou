@@ -6,7 +6,7 @@ export default remark({
     "Proton-anchored zero-parameter evaluation of Lipkin--Nogami number projection, shared-core isobaric shape relaxation with Hartree--TFSD atomic rearrangement, and Pauli pair-core blocking across $1{,}013$ $Q_{\\beta^-}$ transitions, $1{,}051$ $Q_\\alpha$ emitters, and six trans-lead WKB half-lives",
   interprets: "meqou-standard-model:thm:lipkin-nogami-shared-core-qbeta-qalpha",
   uses: [
-    "meqou-standard-model:conj:lipkin-nogami-shared-core-qbeta-qalpha",
+    "meqou-standard-model:def:lipkin-nogami-shared-core-qbeta-qalpha",
     "meqou-standard-model:prop:framing-spin-orbit-belt-scale",
     "meqou-standard-model:thm:nilsson-deformed-shell-and-oddodd-pairing",
     "meqou-standard-model:thm:composite-beta-shape-and-benchmark-upgrade",

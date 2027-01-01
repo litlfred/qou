@@ -40,8 +40,14 @@ def _save_silent_witness(_wb, extra=None):
     return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
 
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-import math, sys
+import sys
 from pathlib import Path
 from mpmath import mp
 sys.path.insert(0, str(Path(__file__).parent))
@@ -90,9 +96,9 @@ print("=" * 70)
 print("Corrections applied:")
 print("  1. Proton: B3 + uu(s0) + ud(s1) + 2*s0(gluon) + ud(s0)")
 print("  2. Neutron: B3 + ud(s0) + dd(s1inv) + L+L-(s0s1s1s0) + ud(s0)")
-print("  3. dim_std = [2]_q = {:.6f}".format(float(dim_std)))
-print("  4. Weights: w_sym={:.4f}, w_std={:.4f}, w_alt={:.4f}".format(float(w_sym), float(w_std), float(w_alt)))
-print("  5. E_mol = E_hartree/[2]_q^2 = {:.4f} eV".format(float(E_mol)))
+print("  3. dim_std = [2]_q = {:.6f}".format(_df(dim_std)))
+print("  4. Weights: w_sym={:.4f}, w_std={:.4f}, w_alt={:.4f}".format(_df(w_sym), _df(w_std), _df(w_alt)))
+print("  5. E_mol = E_hartree/[2]_q^2 = {:.4f} eV".format(_df(E_mol)))
 print()
 
 def hm(nf, c, d, g):
@@ -111,10 +117,10 @@ def nf_tr(nf): return sum(nf[i]*TR_M[i] for i in range(6))
 def show(label, nf):
     t = nf_tr(nf)
     Phi = mp.log(abs(t)) if abs(t) > mp.mpf("1e-300") else mp.inf
-    nf_str = ", ".join("{:+.6f}".format(float(v)) for v in nf)
+    nf_str = ", ".join("{:+.6f}".format(_df(v)) for v in nf)
     print("  " + label)
     print("    NF = [" + nf_str + "]")
-    print("    net={:.6f}, tr_M={:.6e}, Phi_1={:.6f}".format(float(sum(nf)), float(t), float(Phi)))
+    print("    net={:.6f}, tr_M={:.6e}, Phi_1={:.6f}".format(_df(sum(nf)), _df(t), _df(Phi)))
     return t, Phi
 
 # ── Build corrected proton ────────────────────────────────────
@@ -218,7 +224,7 @@ for label, ops in operators:
     writhe = sum(-1 if d < 0 else +1 for _, _, d in ops)
 
     show(label, nf)
-    print("    writhe={:+d}, binding={:.6f}, E={:.4f} eV".format(writhe, float(bind), float(E)))
+    print("    writhe={:+d}, binding={:.6f}, E={:.4f} eV".format(writhe, _df(bind), _df(E)))
     print()
     results.append((label, writhe, bind, E))
 
@@ -236,7 +242,7 @@ print("  {:>40s} {:>6s} {:>10s} {:>10s}".format("unbonded", "0", "0", "0"))
 for label, w, bind, E in results:
     marker = " <--" if mp.mpf("3.5") < E < mp.mpf("5.5") else ""
     print("  {:>40s} {:>+6d} {:>10.6f} {:>10.4f}{}".format(
-        label[:40], w, float(bind), float(E), marker))
+        label[:40], w, _df(bind), _df(E), marker))
 
 print()
 print("  Observed D_0(H2) = 4.478 eV")

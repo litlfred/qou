@@ -29,6 +29,12 @@ witnesses changed.  Emits `gap-a4-S-K-additive-probe.witness.json`.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import sys as _sys
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
@@ -125,8 +131,8 @@ def main() -> int:
     print("GAP-A-4 §4 direction 2 — additive S(K) sub-leading probe")
     print("=" * 78)
     print(f"  q₀                        = {Q_0_50DPS[:18]}...")
-    print(f"  ℏ_q²                      = {float(hbar2):.10f}")
-    print(f"  m_e·Vol(𝓑₃)/ℏ_q² (MeV)    = {float(geom_per_unit):.6f}")
+    print(f"  ℏ_q²                      = {_df(hbar2):.10f}")
+    print(f"  m_e·Vol(𝓑₃)/ℏ_q² (MeV)    = {_df(geom_per_unit):.6f}")
 
     # Step 1: Compute S_emp(K) per atom
     print()
@@ -138,9 +144,9 @@ def main() -> int:
         tr_M_K = closed_form_tau_M(Z, N, q_0, tau_p_H3, tau_n_H3)
         pred_uniform = M_E_MEV * vol_K / hbar2 * tr_M_K  # = m_e·Vol(K)/ℏ_q²·tr_M_K
         S_emp = m_K - pred_uniform
-        print(f"  {label:<4} {Z:>2} {N:>2} {float(vol_K):>10.4f} "
-              f"{float(m_K):>12.4f} {float(pred_uniform):>14.4f} "
-              f"{float(S_emp):>+14.4f}")
+        print(f"  {label:<4} {Z:>2} {N:>2} {_df(vol_K):>10.4f} "
+              f"{_df(m_K):>12.4f} {_df(pred_uniform):>14.4f} "
+              f"{_df(S_emp):>+14.4f}")
         rows.append({
             "label": label, "Z": Z, "N": N,
             "vol_K": str(vol_K),
@@ -183,11 +189,11 @@ def main() -> int:
             "S_over_Z_m_e": str(S / (Z * M_E_MEV)) if Z > 0 else "n/a (Z=0)",
             "S_over_A_m_e": str(S / (A * M_E_MEV)) if A > 0 else "n/a",
         }
-        print(f"  {r['label']:<4} {float(S / M_E_MEV):>+10.2f} "
-              f"{float(S / (M_E_MEV * hbar2)):>+16.2f} "
-              f"{float(S / (M_E_MEV * vol_K)):>+16.4f} "
-              f"{(float(S/(Z*M_E_MEV)) if Z>0 else 0):>+12.2f} "
-              f"{float(S / (A * M_E_MEV)):>+12.2f}")
+        print(f"  {r['label']:<4} {_df(S / M_E_MEV):>+10.2f} "
+              f"{_df(S / (M_E_MEV * hbar2)):>+16.2f} "
+              f"{_df(S / (M_E_MEV * vol_K)):>+16.4f} "
+              f"{(_df(S/(Z*M_E_MEV)) if Z>0 else 0):>+12.2f} "
+              f"{_df(S / (A * M_E_MEV)):>+12.2f}")
         derived.append(d)
     w.add_data("S_emp_normalised", derived)
 
