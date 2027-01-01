@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:900,height:900}});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));const t=Date.now();await p.goto('file://'+__dirname+'/strands-particles.html#still');await p.waitForTimeout(600);console.log(Date.now()-t,'ms');
+const s=await p.$$('.srow');for(const i of [1,5,7]){await s[i].screenshot({path:`z${i}.png`})}await b.close()})()

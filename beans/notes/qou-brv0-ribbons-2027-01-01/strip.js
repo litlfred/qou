@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1112,height:900},deviceScaleFactor:1});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,500)));await p.goto('file://'+__dirname+'/strands-particles.html#still');await p.waitForTimeout(500);
+console.log(await p.evaluate(()=>CL.flatMap(a=>a[2].length?[0,2].map(t=>{const s=onStrip(a[2],t);return a[0]+' type '+t+': rounds '+s.rounds+', line outside the strip '+(100*s.off).toFixed(0)+'%'}):[]).join('\n')));
+const s=await p.$$('.srow');for(let i=0;i<s.length;i++)await s[i].screenshot({path:`z${i}.png`});await b.close()})()

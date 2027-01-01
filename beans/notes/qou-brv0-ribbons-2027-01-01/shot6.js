@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1112,height:900},deviceScaleFactor:2});p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('file://'+__dirname+'/pds.html#still');await p.waitForTimeout(1500);
+const bx=await p.$$eval('main section',a=>a.map(e=>{const r=e.getBoundingClientRect();return[r.top+scrollY,r.height]}));console.log(bx.length);const cut=process.argv[2].split(',').map(Number);for(let k=0;k<cut.length-1;k++){const a=bx[cut[k]],z=bx[cut[k+1]-1];await p.screenshot({path:`pd${k}.png`,fullPage:true,clip:{x:16,y:a[0],width:1080,height:z[0]+z[1]-a[0]}})}
+await b.close()})()
