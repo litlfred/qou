@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Interpretation: cost dominates budget, and the downstream bounds",
   "uses": [
-    "papers/meqou-annexes/blocks/lem-surreal-squeeze"
+    "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze"
   ],
-  "interprets": "papers/meqou-annexes/blocks/lem-surreal-squeeze",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/lem-nonarchimedean-reeb-squeeze",
   "tags": [
     "surreal",
     "squeeze",
