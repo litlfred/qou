@@ -1,0 +1,391 @@
+{
+  "convention": "word left to right = bottom to top; in sigma_i the strand from lower left to upper right is in front (as figures/braid-closures)",
+  "fold_rule": "slot and orientation of a tetrahedron give the letter (QOU.BraidsAndKnots.QTetFoldRibbon.ruleQ_letter); neighbours share an edge in space exactly when signs differ",
+  "figures": {
+    "crossing": {
+      "block": "meqou-foundations:def:braid-group",
+      "source": "folio/meqou-foundations/quantum-observable-universes/braid-group.ts",
+      "words": [
+        [
+          1
+        ],
+        [
+          -1
+        ],
+        [
+          1,
+          -1
+        ]
+      ]
+    },
+    "braid-relation": {
+      "block": "meqou-foundations:def:braid-group",
+      "source": "folio/meqou-foundations/quantum-observable-universes/braid-group.ts",
+      "words": [
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          2,
+          1,
+          2
+        ]
+      ]
+    },
+    "hecke-relation": {
+      "block": "meqou-foundations:prop:braiding-hecke-relation",
+      "source": "folio/meqou-foundations/quantum-observable-universes/braiding-hecke-relation.ts",
+      "words": [
+        [
+          1
+        ],
+        [
+          -1
+        ]
+      ]
+    },
+    "time-of-a-pair": {
+      "block": "meqou-foundations:def:quantum-universe",
+      "source": "folio/meqou-foundations/quantum-universes/quantum-universe.ts",
+      "words": [
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "snake": {
+      "block": "meqou-foundations:def:snake-identity",
+      "source": "folio/meqou-foundations/quantum-universes/snake-identity.ts",
+      "words": []
+    },
+    "cap-and-cup": {
+      "block": "meqou-foundations:prop:tl-relations-from-self-dual-strand",
+      "source": "folio/meqou-foundations/dynamics-of-the-vacuum/tl-relations-from-self-dual-strand.ts",
+      "words": []
+    },
+    "pairing": {
+      "block": "meqou-foundations:def:frobenius-pairing",
+      "source": "folio/meqou-foundations/quantum-universes/frobenius-pairing.ts",
+      "words": []
+    },
+    "time-by-parts": {
+      "block": "meqou-foundations:prop:time-difference-by-parts",
+      "source": "folio/meqou-foundations/quantum-universes/time-difference-by-parts.ts",
+      "words": []
+    },
+    "discrete-stokes": {
+      "block": "meqou-geometry-and-mass:prop:discrete-energy-circulation",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/discrete-energy-circulation.ts",
+      "words": []
+    },
+    "stokes-crossings": {
+      "block": "meqou-foundations:rem:yekutieli-stokes",
+      "source": "folio/meqou-foundations/quantum-observable-universes/yekutieli-stokes-remark.ts",
+      "words": [
+        [
+          1,
+          2,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          2,
+          -1,
+          1,
+          1
+        ]
+      ]
+    },
+    "dirac-braiding": {
+      "block": "meqou-foundations:prop:braiding-dirac-twist-defect",
+      "source": "folio/meqou-foundations/dynamics-of-the-vacuum/braiding-dirac-twist-defect.ts",
+      "words": [
+        [
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    },
+    "dirac-connection": {
+      "block": "meqou-foundations:def:categorical-dirac-operator",
+      "source": "folio/meqou-foundations/dynamics-of-the-vacuum/categorical-dirac-operator.ts",
+      "words": []
+    },
+    "dirac-twisted": {
+      "block": "meqou-foundations:prop:module-connection-twist",
+      "source": "folio/meqou-foundations/quantum-universes/module-connection-twist.ts",
+      "words": []
+    },
+    "strands": {
+      "block": "meqou-standard-model:def:standard-model",
+      "source": "folio/meqou-standard-model/sm-forces-and-charges/standard-model.ts",
+      "words": []
+    },
+    "photon": {
+      "block": "meqou-standard-model:def:photon",
+      "source": "folio/meqou-standard-model/particles-defined/photon.ts",
+      "words": [
+        [],
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          1,
+          -2
+        ]
+      ]
+    },
+    "electron": {
+      "block": "meqou-standard-model:def:electron-knot",
+      "source": "folio/meqou-standard-model/particles-defined/electron-knot.ts",
+      "words": [
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 1
+        },
+        "writhe": 3
+      }
+    },
+    "positron": {
+      "block": "meqou-standard-model:def:positron-knot",
+      "source": "folio/meqou-standard-model/particles-defined/positron-knot.ts",
+      "words": [
+        [
+          -1,
+          -2,
+          -1
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": -1
+        },
+        "writhe": -3
+      }
+    },
+    "muon": {
+      "block": "meqou-standard-model:def:muon",
+      "source": "folio/meqou-standard-model/particles-defined/muon.ts",
+      "words": [
+        [
+          1,
+          1,
+          1,
+          1,
+          -2
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 2
+        },
+        "writhe": 3
+      }
+    },
+    "tau": {
+      "block": "meqou-standard-model:def:tau-lepton",
+      "source": "folio/meqou-standard-model/particles-defined/tau-lepton.ts",
+      "words": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          -2
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 3
+        },
+        "writhe": 5
+      }
+    },
+    "neutrino": {
+      "block": "meqou-standard-model:def:neutrino-knot",
+      "source": "folio/meqou-standard-model/particles-defined/neutrino-knot.ts",
+      "words": [
+        [
+          1
+        ]
+      ],
+      "closure": {
+        "components": 1,
+        "linking": {},
+        "writhe": 1
+      }
+    },
+    "pion": {
+      "block": "meqou-standard-model:def:pion",
+      "source": "folio/meqou-standard-model/particles-defined/pion.ts",
+      "words": [
+        [
+          1,
+          1
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 1
+        },
+        "writhe": 2
+      }
+    },
+    "proton": {
+      "block": "meqou-standard-model:def:categorical-proton",
+      "source": "folio/meqou-standard-model/particles-defined/categorical-proton.ts",
+      "words": [
+        [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2
+        ]
+      ],
+      "closure": {
+        "components": 3,
+        "linking": {
+          "0,1": 0,
+          "0,2": 0,
+          "1,2": 0
+        },
+        "writhe": 0
+      }
+    },
+    "neutron": {
+      "block": "meqou-standard-model:def:categorical-neutron",
+      "source": "folio/meqou-standard-model/particles-defined/categorical-neutron.ts",
+      "words": [
+        [
+          1,
+          -2,
+          1,
+          -2,
+          1,
+          -2
+        ]
+      ],
+      "closure": {
+        "components": 3,
+        "linking": {
+          "0,1": 0,
+          "0,2": 0,
+          "1,2": 0
+        },
+        "writhe": 0
+      }
+    },
+    "beta-vertex": {
+      "block": "meqou-standard-model:def:beta-decay-skein",
+      "source": "folio/meqou-standard-model/particles-defined/beta-decay-skein.ts",
+      "words": [
+        [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ]
+    },
+    "w-boson": {
+      "block": "meqou-standard-model:def:w-boson",
+      "source": "folio/meqou-standard-model/particles-defined/w-boson.ts",
+      "words": [
+        [
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 2
+        },
+        "writhe": 4
+      }
+    },
+    "z-boson": {
+      "block": "meqou-standard-model:def:z-boson",
+      "source": "folio/meqou-standard-model/particles-defined/z-boson.ts",
+      "words": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 3
+        },
+        "writhe": 6
+      }
+    },
+    "higgs": {
+      "block": "meqou-standard-model:def:higgs-boson",
+      "source": "folio/meqou-standard-model/particles-defined/higgs-boson.ts",
+      "words": [
+        [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "closure": {
+        "components": 2,
+        "linking": {
+          "0,1": 4
+        },
+        "writhe": 8
+      }
+    }
+  }
+}
