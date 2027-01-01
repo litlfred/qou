@@ -2163,6 +2163,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Terwilliger 2001 (Leonard pairs: classification via two tridiagonal ops) ──
   { id: "terwilliger2001" },
+  { id: "askey-wilson1979" },
+  { id: "berenstein-zwicknagl2008" },
 
   // ── Ponsot–Teschner 2001 (non-compact 6j / modular double: b ↔ 1/b) ──
   { id: "ponsot-teschner2001" },
@@ -2685,7 +2687,6 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "arxiv-1204.4824v2" },
   { id: "arxiv-1301.4504v4" },
   { id: "arxiv-1302.0342v1" },
-  { id: "garoufalidis2013" },
   { id: "tran2014" },
   { id: "morita2014" },
   // Morita 2012b: the divergent BILATERAL series 1ψ0 by first-kind q-Borel–Laplace.

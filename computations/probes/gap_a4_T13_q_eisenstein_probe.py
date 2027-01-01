@@ -257,14 +257,14 @@ def main():
         "E_4_at_q_zero_is_one",
         computed=fmt(abs(E4_at_zero - 1)),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source="E_4(q) = 1 + O(q); at q = 0 the constant term is 1.",
     )
     w.add_assertion(
         "E_6_at_q_zero_is_one",
         computed=fmt(abs(E6_at_zero - 1)),
         expected="0",
-        tolerance=1e-30,
+        tolerance="1e-30",
         source="E_6(q) = 1 + O(q); at q = 0 the constant term is 1.",
     )
 

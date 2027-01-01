@@ -213,7 +213,7 @@ def main():
         name="T4_algebraic_sign_partition_dominant",
         computed=int(T4_dominance_pct > 50),
         expected=1.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source=(
             f"T4 = Σ 1/dim_q V_λ is dominated by λ = (1,1,1) at "
             f"{mp.nstr(T4_dominance_pct, 4)}% of total (since dim_q V_(1,1,1) = 1 exactly). "
@@ -225,7 +225,7 @@ def main():
         name="pr1289_rectangular_conjecture_holds_at_proton",
         computed=int(pr1289_match),
         expected=1.0,
-        tolerance=1e-12,
+        tolerance="1e-12",
         source=(
             f"PR #1289 predicts dominant λ* = (A,A,A) for canonical T_w. "
             f"For proton (A=1): predicts (1,1,1). T4 dominant: "

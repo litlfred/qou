@@ -292,6 +292,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "c06741540cc2",
+          "ts": "fed146742819",
+          "lean": "e14f623c61d4",
+          "lean_statement": "b82ff5757b6d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against BraidKnotOctonion/CuspShapeBarParity.lean :: meridian_holonomy_boost: barEven(q)^2 - barOdd(q)^2 = 4 and hyperbolic addition laws for barEven(q q') and barOdd(q q') for any unit q.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

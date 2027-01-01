@@ -40,12 +40,26 @@ its value compared to this target.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import os
 import sys
-from math import comb
 from pathlib import Path
 
 import mpmath as mp
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # Path bridge (moved above the set_compute_dps() call — it is what
 # puts computations/substrate on sys.path so `_precision` resolves).
@@ -116,7 +130,7 @@ def main() -> int:
         "b4-value-cumulant-target", payload,
         script_path=__file__, engine="python+mpmath", output_dir=os.path.join(COMP, "probes"),
     )
-    wb.add_assertion("cumulant_reconstruction_exact", computed=mp.nstr(recon, 8), expected=mp.nstr(B["4He"], 8), tolerance=1e-6)
+    wb.add_assertion("cumulant_reconstruction_exact", computed=mp.nstr(recon, 8), expected=mp.nstr(B["4He"], 8), tolerance="1e-6")
     wb.add_assertion("b4_target_within_iceil_room", computed=str(bool(b4 < i_ceil_room)), expected="True")
     out = wb.save(extra={
         "auditOnly": True,
@@ -125,10 +139,10 @@ def main() -> int:
     })
 
     print("=== Value leg step 1 — connected 4-body cumulant target ===")
-    print(f"  b2 (pair)             = {float(b2):.4f} MeV")
-    print(f"  b3 (connected 3-body) = {float(b3):.4f} MeV")
-    print(f"  b4 (connected 4-body) = {float(b4):.4f} MeV   <- [1^4] TARGET (exact AME cumulant)")
-    print(f"  reconstruction 6b2+4b3+b4 = {float(recon):.4f} = B(4He)  (exact)")
+    print(f"  b2 (pair)             = {_d(b2):.4f} MeV")
+    print(f"  b3 (connected 3-body) = {_d(b3):.4f} MeV")
+    print(f"  b4 (connected 4-body) = {_d(b4):.4f} MeV   <- [1^4] TARGET (exact AME cumulant)")
+    print(f"  reconstruction 6b2+4b3+b4 = {_d(recon):.4f} = B(4He)  (exact)")
     print(f"  within I-ceil room (16.8 MeV): {bool(b4 < i_ceil_room)}")
     print("  existing forms connected b4: B_sym=0 (2-body), B_vol=0 (1-body) — orthogonal, no shortcut.")
     print("  remaining core: [1^4]-projected 4-nucleon Markov trace value. No fit to b4.")

@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "Demazure-fiber Markov-trace functional $T^{\\mathrm{Dem}}(\\lambda; w) = y_\\lambda \\cdot D_w(\\lambda) / D_{w_0}(\\lambda)$",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
-    "papers/meqou-standard-model/blocks/prop-macdonald-hook-telescope"
+    "papers/meqou-foundations/blocks/prop-macdonald-hook-content-telescope"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-demazure-fiber-markov-trace"

@@ -50,11 +50,12 @@ It does not come from the muon word: the muon closes to $T(2,4)$ and $4_1$ is th
 > The canonical operator-valued form replaces it with the
 > Wedderburn-graded expansion. The Skein form closes $m_\mu/m_e = 206.77$ because it evaluates the Kashaev $q \to 1$ limit (the hyperbolic volume $\mathrm{Vol}(4_1)$), dressed by the scalar $1/\hbar_q^2$. The lepton-sector factor $\xi_\ell(q)$ that replaces $1/\hbar_q^2$ remains open.
 
-The second input sets the **leptonic mass scale**, the
+The $\mathrm{Cal}_e$ input ($m_e$, listed first in the table above) sets the **leptonic mass scale**, the
 conversion from dimensionless natural units to MeV.  The
-electron is the natural choice: it is the simplest charged
-lepton, its mass is the most precisely measured particle mass
-in the Standard Model, and its brane tower is fully computable
+electron is a natural anchor: it is the lightest charged
+lepton, its mass in MeV is known to $3.1 \times 10^{-10}$ relative
+uncertainty (at the CODATA 2022 eV-conversion limit shared with the
+proton mass in MeV \cite{codata2022}), and its brane tower is computable
 from $q_0$ alone:
 
 $$
@@ -68,10 +69,10 @@ where $\mathrm{Li}_2(q^{-2}) = \sum_{n=1}^{\infty} q^{-2n}/n^2$
 converges in $\sim 20$ terms.  The conversion factor is then
 $m_e(\text{MeV}) / m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV.
 
-**$\mathrm{Cal}_q$ realization — the hadronic energy scale $\mathfrak{E}_0$ and
+**$\mathrm{Cal}_q$ realization: the hadronic energy scale $\mathfrak{E}_0$ and
 the $\mathfrak{Q}_\beta$ cross-check.** ($\mathrm{Cal}_\pi$ proper is the meson scale
 $m_\pi$; see below.) Under Convention U-1 ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)), the leptonic inputs ($m_e$, $q_0$) define a
-candidate backup hadronic scale in two forms — the order-zero value
+candidate backup hadronic scale in two forms: the order-zero value
 $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV and the tower-summed
 $\mathfrak{E}_0^{\text{full}} = \mathfrak{E}_0^{(N=0)}/(1-\hbar_q^2)
 \approx 4.228$ MeV ([beta-decay energy scale](../nuclear-interactions/beta-decay-energy-scale.md)). The free neutron $\beta$-decay Q-value
@@ -88,7 +89,7 @@ $$
 
 where $\mathrm{tr}_M(\mathfrak{n} - \mathfrak{p})$ is the convention-D Markov trace of the
 neutron–proton difference ([in characters](#prop:deuteron-binding-dressing-proton-net)).
-The free neutron is the simplest hadronic decay — one
+The free neutron is the simplest hadronic decay: one
 crossing change ($\mathfrak{d} \to \mathfrak{u}$) inside
 one nucleon, no nuclear environment. Once $\mathfrak{E}_0$ is chosen under Convention U-1, every $\mathfrak{E}_0$-scaled decay amplitude is determined without introducing a fourth empirical parameter.
 
@@ -133,7 +134,7 @@ all but three real parameters:
    $m_\pi$).**  The brane tower converts the single-level Hecke
    algebra to full particle masses, but the meson sector carries an
    orthogonal class ($\mathrm{Vol}(\mathrm{Hopf})=0$)
-   independent of $(m_e, q_0)$ — the charged-pion mass $m_\pi$ fixes
+   independent of $(m_e, q_0)$, and the charged-pion mass $m_\pi$ fixes
    it (SDP-validated). The hadronic $\beta$-decay scale $\mathfrak{E}_0$
    (backup to the Convention U-1 class unit $m_e/f$) is built from
    $(m_e, q_0)$ with zero new empirical inputs and cross-checked by

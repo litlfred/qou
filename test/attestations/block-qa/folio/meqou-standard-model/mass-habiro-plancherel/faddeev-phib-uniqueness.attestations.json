@@ -69,6 +69,23 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "severity": "minor",
         "evidence": "Cold re-review: faddeev-phib-uniqueness.md:48-49 still retains the Standing-section negation-contrast closer ('are the honest content of \"the physical Phi_b is a bona-fide meromorphic function\", not a mathematical gap.')."
+      },
+      {
+        "field_hash": {
+          "md": "4bf323776c75",
+          "ts": "db3fedf6ef1d",
+          "lean": "3a0390e21c21",
+          "lean_statement": "8c1fba5f91d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Replaced the Standing-section negation-contrast closer ('are the honest content of ..., not a mathematical gap.') with a plain statement of the admissible analytic function class, and removed em-dashes.",
+        "notes": "Wave 1 block-QA drain: removed negation-contrast."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -413,6 +430,23 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "4bf323776c75",
+          "ts": "db3fedf6ef1d",
+          "lean": "3a0390e21c21",
+          "lean_statement": "8c1fba5f91d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:drain-block-qa-trap-fails-w1",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Prose/clarity-only trap fix in .md; mathematical statement, quantifiers, formulas, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after Wave 1 prose trap cleanup."
       }
     ]
   }

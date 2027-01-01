@@ -107,6 +107,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (0e24a3ef1a04) is unchanged since prior pass (agent:restale-review-r1-2026-12-26, md=b7da09034dea), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "452c80765526",
+          "ts": "a369f25ac38e",
+          "lean": "eb0793c329fc",
+          "lean_statement": "0e24a3ef1a04"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against isobaric-perturbation-wigner-and-atomic-rearrangement.lean :: thm_isobaric_perturbation_wigner_and_atomic_rearrangement over strict linearly ordered commutative ring R: shared-A core cancellation along (Z,N)->(Z+1,N-1), Wigner linear-kink alpha-invariance and +8 beta^- offset, Racah-Lipkin-Nogami seniority gap, and atomic rearrangement bounds.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

@@ -71,7 +71,7 @@ export default proposition({
     status: "verified",
     requires: ["sympy"],
   },
-  uses: ["meqou-foundations:prop:demazure-fiber-principal-specialisation", "prop:macdonald-hook-telescope"],
+  uses: ["meqou-foundations:prop:macdonald-hook-content-telescope"],
   proofs: ["prf:demazure-fiber-markov-trace"],
   cites: ["lecouvey2007", "macdonald1995"],
   tags: [

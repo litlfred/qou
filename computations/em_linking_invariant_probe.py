@@ -130,22 +130,22 @@ def main() -> int:
     r_from_derived = alpha_hc / derived_dHe        # ≈ 6.06 fm (strong-bond proxy)
     r_from_ame = alpha_hc / ame_split              # ≈ 1.885 fm (≈ ³He charge radius)
 
-    print(f"q₀ = {float(q0):.6f}   dps = {DPS}")
-    print(f"derived Coulomb/strong ratio tanh(ln q₀) = {float(ratio):.5f}")
-    print(f"derived categorical pp-Coulomb dHe = {float(derived_dHe):.4f} MeV")
-    print(f"AME T−³He split = {float(ame_split):.4f} MeV  (POST-HOC check only)")
-    print(f"factor to explain = {float(factor):.4f}×\n")
+    print(f"q₀ = {mp.nstr(q0, 7)}   dps = {DPS}")
+    print(f"derived Coulomb/strong ratio tanh(ln q₀) = {mp.nstr(ratio, 6)}")
+    print(f"derived categorical pp-Coulomb dHe = {mp.nstr(derived_dHe, 5)} MeV")
+    print(f"AME T−³He split = {mp.nstr(ame_split, 5)} MeV  (POST-HOC check only)")
+    print(f"factor to explain = {mp.nstr(factor, 5)}×\n")
     print("DERIVED dimensionless EM-linking candidates vs the 3.2× factor:")
     for k, v in candidates.items():
-        print(f"  {k:38s} = {float(v):8.4f}   rel-miss {float(matches[k]*100):6.1f}%")
-    print(f"\nbest = {best_label!r} at {float(best_rel*100):.1f}% — "
+        print(f"  {k:38s} = {mp.nstr(v, 5):>8s}   rel-miss {mp.nstr(matches[k]*100, 4):>6s}%")
+    print(f"\nbest = {best_label!r} at {mp.nstr(best_rel*100, 4)}% — "
           f"{'NO match' if none_match else 'MATCH'} (gate: <1%)")
     print(f"\nLength-scale decode (the factor IS dimensionful):")
-    print(f"  r implied by derived dHe  = {float(r_from_derived):.3f} fm "
+    print(f"  r implied by derived dHe  = {mp.nstr(r_from_derived, 4)} fm "
           f"(strong-bond scale)")
-    print(f"  r implied by AME split    = {float(r_from_ame):.3f} fm "
+    print(f"  r implied by AME split    = {mp.nstr(r_from_ame, 4)} fm "
           f"(≈ ³He charge radius 1.97 fm)")
-    print(f"  ratio r_derived/r_ame     = {float(r_from_derived/r_from_ame):.3f}× "
+    print(f"  ratio r_derived/r_ame     = {mp.nstr(r_from_derived/r_from_ame, 4)}× "
           f"= the 3.2× factor")
 
     wb = WitnessBuilder("em-linking-invariant-probe", engine="mpmath")

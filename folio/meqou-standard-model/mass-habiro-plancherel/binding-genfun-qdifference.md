@@ -33,21 +33,21 @@ generating function to a $q$-recursive coefficient sequence (coefficients
 polynomial in $q^n$) and its
 confluent (differential) limit; they hold for *any* such $R$. What is
 **open** is the existence and identity of the kernel $R$ for the binding
-$G$. By the precision-floor obstruction — the $c_k$ information bound, which
-makes term data unmeasurable beyond low order — $R$ **cannot** be fixed by
+$G$. By the precision-floor obstruction (the $c_k$ information bound, which
+makes term data unmeasurable beyond low order), $R$ **cannot** be fixed by
 fitting the $B_n$; it must be derived from the fibre root-of-unity
 singularity structure of the Seiberg--Witten differential
 ([The Seiberg–Witten period is an algebraic residue sum](#meqou-geometry-and-mass:prop:sw-period-residue-sum)). This is the
 same $q$-difference machinery as the $\mathfrak{Q}_\beta$ precision ladder, applied to
 the binding series.
 
-> **Scope of the rank-1 hypothesis — unsatisfiable on both
+> **Scope of the rank-1 hypothesis: unsatisfiable on both
 > proposed carriers; the proposition survives only in rank $2$.** The
 > supposition above is a *first-order* (rank-1) $q$-difference relation. Two
 > carriers have been proposed for $G$, and neither admits one.
 >
-> The **raw** carrier — the ordinary generating function of the raw body terms
-> $B_n = I(n)/n$ — was excluded by the confluent/Gevrey growth argument
+> The **raw** carrier (the ordinary generating function of the raw body terms
+> $B_n = I(n)/n$) was excluded by the confluent/Gevrey growth argument
 > (proved).
 > That exclusion explicitly re-targeted the conjecture at the
 > **$q$-Borel / Gevrey-normalized** carrier $b_n = f_n/[n]_q!$, predicting depth
@@ -65,7 +65,7 @@ the binding series.
 > lone top-degree term cannot cancel. Hence no rational $a$ exists,
 > $\mathcal{K}$ is irreducible of rank $2$, and **no nonzero solution of
 > $L_{\mathcal{K}}$ obeys any scalar relation $G(qx) = R(q,x)G(x)$ with
-> $R \in K(x)$** — a fortiori none with $R\in\mathbb{Q}(q)[x,x^{-1}]$ of any
+> $R \in K(x)$**, and a fortiori none with $R\in\mathbb{Q}(q)[x,x^{-1}]$ of any
 > depth $d$; the depth never enters the argument, only the degrees do.
 > This exclusion is proved.
 >
@@ -89,14 +89,14 @@ the binding series.
 > $$G(qx) = \bigl(1 + (q-1)x + (q-1)x^2\bigr)\,G(x).$$
 >
 > **What survives.** The recurrence and its confluent limit are unaffected and the depth-$2$
-> prediction stands — but *depth $2$ means rank $2$*: the kernel is a $2\times2$
-> matrix $A(q,x)$ acting on $(G, \sigma G)$, whose $\tau$-image is a first-order
+> prediction stands, yet *depth $2$ means rank $2$*: the kernel is a rank-$2$
+> endomorphism $A(q,x)$ acting on $(G, \sigma G)$, whose $\tau$-image is a first-order
 > two-component system, which is what "Dirac-type" already asks for. Restated
 > in rank $2$ the proposition is intact; restated in rank $1$ it is vacuous.
 > The exclusion is over $K(x)$: after a degree-$2$ **ramified** base change
 > (adjoining $q^{1/2}$, $x^{1/2}$) the slope becomes the integer $1$ and a
-> scalar kernel does exist on the double cover, relating half-shifts — that is,
-> even and odd body orders separately. That ramification is the missing
+> scalar kernel does exist on the double cover, relating half-shifts (that is,
+> even and odd body orders separately). That ramification is the missing
 > structure, not a gap in the argument.
 
 **Geometric target of the kernel module (literature).** Fix $q\in\mathbb{C}$

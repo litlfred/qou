@@ -180,18 +180,19 @@
       },
       {
         "field_hash": {
-          "md": "a1d66687714d",
-          "ts": "c3e91845e0e9",
-          "lean": "d3247a144cc1"
+          "md": "a1fb6f3d88a8",
+          "ts": "7b3c6c3e0ce3",
+          "lean": "d3247a144cc1",
+          "lean_statement": "eced5985051c"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "id": "agent:vol2-pullup-t1-repoint",
           "version": "v1"
         },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem Demazure.fiber_trace (DemazureFiberTrace.lean:54). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+        "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
+        "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

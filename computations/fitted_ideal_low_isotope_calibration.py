@@ -122,12 +122,17 @@ mpmath end to end at 50 dps; no float64 in any arithmetic (AGENTS.md
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401,E402
+from decimal import Decimal
 import json
 import pathlib
 import sys
 import time
 
 import mpmath as mp  # noqa: E402
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 from _precision import (  # noqa: E402
     set_compute_dps, fmt, str_at_true_precision,
@@ -419,9 +424,9 @@ def main() -> int:
     print(f"{'atom':>5} {'A':>3} {'B_AME':>10} {'B_pred':>11} {'rel':>10}")
     for r in heldout_rows:
         print(f"{r['atom']:>5} {r['A']:>3} "
-              f"{float(mp.mpf(r['B_AME_MeV'])):>10.4f} "
-              f"{float(mp.mpf(r['B_fitted_on_low_MeV'])):>11.4f} "
-              f"{float(mp.mpf(r['rel_out_of_sample']))*100:>9.2f}%")
+              f"{_d(mp.mpf(r['B_AME_MeV'])):>10.4f} "
+              f"{_d(mp.mpf(r['B_fitted_on_low_MeV'])):>11.4f} "
+              f"{_d(mp.mpf(r['rel_out_of_sample']) * 100):>9.2f}%")
     print(f"  held-out rel-RMS, observational calibration = "
           f"{mp.nstr(rms_ho_obs*100, 6)}%")
     print(f"  held-out rel-RMS, calibration fitted on low  = "
@@ -447,11 +452,11 @@ def main() -> int:
           f"{'B_fit':>10} {'rel_fit':>9}")
     for r, row in zip(rows_out, isotopes):
         print(f"{r['atom']:>5} {r['A']:>2} "
-              f"{float(row['B_AME']):>10.5f} "
-              f"{float(mp.mpf(r['B_observational_MeV'])):>10.5f} "
-              f"{float(mp.mpf(r['rel_observational']))*100:>8.2f}% "
-              f"{float(mp.mpf(r['B_fitted_MeV'])):>10.5f} "
-              f"{float(mp.mpf(r['rel_fitted']))*100:>8.2f}%")
+              f"{_d(row['B_AME']):>10.5f} "
+              f"{_d(mp.mpf(r['B_observational_MeV'])):>10.5f} "
+              f"{_d(mp.mpf(r['rel_observational']) * 100):>8.2f}% "
+              f"{_d(mp.mpf(r['B_fitted_MeV'])):>10.5f} "
+              f"{_d(mp.mpf(r['rel_fitted']) * 100):>8.2f}%")
     print()
     print(f"observational ideal        rel-RMS = {mp.nstr(rms_obs*100, 6)}%")
     print(f"fitted ideal (scale only)  rel-RMS = "

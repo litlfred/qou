@@ -15,7 +15,7 @@
   "title": "Proof of the conjecture of Costin and Garoufalidis for torus knots",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-resurgence",
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion",
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion",
     "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants"
   ],
   "cites": [

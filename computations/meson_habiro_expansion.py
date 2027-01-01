@@ -240,8 +240,11 @@ def main():
     wb.add_data("seifert_exponent", {"x": mp.nstr(x_exact, 25), "delta_x": mp.nstr(delta_x, 25)})
     wb.add_data("correction", {"C": mp.nstr(C, 25), "four_u_sq": mp.nstr(4 * u ** 2, 25)})
     wb.add_assertion("R_near_1", computed=fabs(R_exact - 1), expected=0,
-                     tolerance=0.001, source="R = target/base ≈ 1")
-    wb.save()
+                     tolerance="0.001", source="R = target/base ≈ 1")
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates meson braid Habiro expansion and Wedderburn block decomposition at canonical proton anchor q_parameter.Q_MP",
+    })
 
 
 if __name__ == "__main__":

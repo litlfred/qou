@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-30T18:10:19.197792+00:00",
-  "commitSha": "3d4989548c192a26cad39aad5cc48f10403914dc",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T05:33:08.264079+00:00",
+  "commitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "assertions": [
     {
       "name": "sympy_exact_stage_t2_identities_zero_defects",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 259,
+  "durationMs": 13,
   "computation": "excited-hadrons-heavy-baryons-koszul",
   "scriptFile": "excited_hadrons_heavy_baryons_koszul_probe.py",
-  "scriptHash": "f3e113b6cd80",
-  "scriptCommitSha": "3d4989548c192a26cad39aad5cc48f10403914dc",
+  "scriptHash": "2a9039c326a8",
+  "scriptCommitSha": "29137cd5fe4c7721e6505e9432be4c5f03dcd820",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -66,13 +66,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -377,5 +379,8 @@
         "Lambda1405_WT3_favg_rel_vs_1426_pct": "0.34086"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates excited hadrons and heavy baryons Koszul probe at proton-pinned substrate q0.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

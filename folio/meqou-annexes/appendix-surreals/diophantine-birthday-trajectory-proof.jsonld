@@ -15,7 +15,7 @@
   "title": "Proof of the birthday-trajectory separation",
   "uses": [
     "papers/meqou-annexes/blocks/thm-diophantine-birthday-trajectory",
-    "papers/meqou-annexes/blocks/thm-conway-gonshor-sign-expansion"
+    "papers/meqou-foundations/blocks/thm-surreal-conway-gonshor-expansion"
   ],
   "leanVerified": true,
   "text": "diophantine-birthday-trajectory-proof.md",
