@@ -14,7 +14,7 @@ export default conjecture({
     "meqou-foundations:def:surreal-standard-part-functor",
     "meqou-standard-model:rem:hoefsmit-scattering-pipeline",
     "meqou-foundations:def:quantum-planck-constant",
-    "meqou-geometry-and-mass:conj:root-of-unity-truncation",
+    "meqou-geometry-and-mass:prop:root-of-unity-truncation",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
   ],
   cites: [
