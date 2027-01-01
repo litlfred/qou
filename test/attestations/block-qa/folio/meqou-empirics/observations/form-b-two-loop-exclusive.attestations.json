@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/form-b-two-loop-exclusive",
+    "path": "folio/meqou-empirics/observations/form-b-two-loop-exclusive"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3a8c0ffe1ff5",
+          "ts": "9cb62e55db9f",
+          "lean": "5ee8a2241a23",
+          "lean_statement": "e19e7f0e10d9"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-one-rule-dtg4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "92a3c2d400665277b2efffc1138549c9f035e799",
+        "evidence": "Statement and Lean formB_formC_exclusive agree (FormBMinimalKernelClass carries q>1, α>0, 2μ₁=a₀, a₀=1/(4π), additive assembly; FormCPinned fixes δ=ζ(3)−Li₃(q⁻²)), and the proof's route (Form B = fixed point with c₂=0, coeff_unique, positivity) matches the Lean; but the proof says 'b₁ = 4 is the first Betti number of the Bring surface' while the Lean coefficient uses firstBetti 4 = 2·4 = 8 (genus 4, b₁ = 8; c₂ = HΔ/(8π) = (q+q⁻¹)Δ/(64π²)), so the stated coefficient is wrong by a factor 2."
+      },
+      {
+        "field_hash": {
+          "md": "3a8c0ffe1ff5",
+          "ts": "9cb62e55db9f",
+          "lean": "5ee8a2241a23",
+          "lean_statement": "e19e7f0e10d9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-one-rule-dtg4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "92a3c2d400665277b2efffc1138549c9f035e799",
+        "evidence": "Re-review after fix: statement and Lean formB_formC_exclusive agree (FormBMinimalKernelClass carries q>1, α>0, 2μ₁=a₀, a₀=1/(4π), additive assembly; FormCPinned fixes δ=ζ(3)−Li₃(q⁻²)); the proof now gives b₁ = 8 (genus 4), matching firstBetti 4 = 8 and c₂ = (q+q⁻¹)Δ/(64π²), and its route (Form B as the c₂=0 fixed point, coefficient uniqueness since α≠0, strict positivity of HΔ/(πb₁)) is the Lean proof explained in words."
+      }
+    ]
+  }
+}
