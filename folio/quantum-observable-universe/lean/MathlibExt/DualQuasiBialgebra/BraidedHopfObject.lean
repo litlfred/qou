@@ -119,7 +119,7 @@ noncomputable def adC : Coaction R H H where
   rid_counit := LinearMap.congr_fun (f := (TensorProduct.rid R H).toLinearMap ∘ₗ
     TensorProduct.map .id Coalgebra.counit ∘ₗ adH) (g := .id) (ext_corep s.span fun _ _ hC i j => ad_counit s hC i j)
 
-/-- `O_q(SU(2))` with its adjoint coaction, as a comodule. -/
+/-- `H` with its adjoint coaction, as a comodule. -/
 noncomputable def aObj : Comod (ofBialgebra R H) := ⟨H, adC s⟩
 
 /-- The braided product, as a map of comodules. -/
@@ -229,7 +229,7 @@ theorem antipode_law_right' {ι : Type*} [Fintype ι] [DecidableEq ι] {C : ι �
       Coalgebra.counit (R := R) (C i j) • (1 : H) := by
   rw [comul_corep hC, counit_corep hC, map_sum, map_sum, ite_smul, one_smul, zero_smul, ← h]; rfl
 
-/-- **The braided Hopf algebra of `O_q(SU(2))`, as a Hopf object of its category of comodules.** -/
+/-- **The braided Hopf algebra of `H`, as a Hopf object of its category of comodules.** -/
 noncomputable instance hopfObj : HopfObj (aObj s) where
   mul_comul := Comod.Hom.ext (LinearMap.ext fun t => (coprod_bmul (s := s) t).trans (tensorμ_lin s _).symm)
   one_comul := Comod.Hom.ext (LinearMap.ext_ring (by
