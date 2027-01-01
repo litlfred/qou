@@ -1366,6 +1366,7 @@ import MathlibExt.DualFamily
 import MathlibExt.DualQuasiBialgebra.AlbuquerqueMajid
 import MathlibExt.DualQuasiBialgebra.Balanced
 import MathlibExt.DualQuasiBialgebra.CharacterBalancing
+import MathlibExt.DualQuasiBialgebra.BalancingAntipode
 import MathlibExt.DualQuasiBialgebra.Basic
 import MathlibExt.DualQuasiBialgebra.Coinner
 import MathlibExt.DualQuasiBialgebra.Comeasuring
@@ -3332,6 +3333,7 @@ import CompactQuantumMetrics.OqSLStrand
 import CompactQuantumMetrics.OqSLCrossingForm
 import CompactQuantumMetrics.OqSLCrossingStrand
 import CompactQuantumMetrics.OqSLTwist
+import CompactQuantumMetrics.OqSLTime
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
 import MathlibExt.StrandAntisymmetriser
