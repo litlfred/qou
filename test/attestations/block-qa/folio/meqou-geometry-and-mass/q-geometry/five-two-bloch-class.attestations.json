@@ -24,6 +24,23 @@
         "reviewed_tree": "bbfdb8b96b477b5df518b82e5dea0e21508f616d",
         "evidence": "All items match fiveTwo_blochClass. Face table equals ftGluing on all six pairs; the 72 steps of ftSide satisfy the stated property and the 36 glued sides differ by -1; the three short curves found by search; root argument matches eq_fiveTwoShape.",
         "notes": "Second reading, after one false step in the converse of item 1 was corrected. The reviewer did not write the block. The Lean was read, not recompiled."
+      },
+      {
+        "field_hash": {
+          "md": "4ebda05df0e2",
+          "ts": "2accc141563c",
+          "lean": "396e88f0b6eb",
+          "lean_statement": "aeb1dddf490d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-five-two-shapes-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9f43e612a2e9303ba406f1091473b73816df828f",
+        "evidence": "root_unique (any ring without zero divisors, with a conjugation) is the root argument of item 2, and shape_of_complete applies it with the complex conjugation; the note names it. The text of the page is unchanged since the second reading.",
+        "notes": "Third reading, of the one lemma that changed. The reviewer did not write the block. The Lean was read, not recompiled."
       }
     ]
   }
