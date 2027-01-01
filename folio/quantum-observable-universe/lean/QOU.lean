@@ -2880,6 +2880,7 @@ import QOU.Algebra.BlockDetProd
 import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
+import QOU.Audit.SelectedChoiceCuts
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
@@ -4851,6 +4852,8 @@ import QOU.LiftingDescent.FormalGroupInverse
 import QOU.LiftingDescent.FrobeniusNormRoute
 import QOU.LiftingDescent.GluedDeformation
 import QOU.LiftingDescent.GmFormalExp
+import QOU.LiftingDescent.HeisenbergIteratedIntegral
+import QOU.LiftingDescent.HeisenbergWindingShift
 import QOU.LiftingDescent.JetLevelTrace
 import QOU.LiftingDescent.TransientTraceNotDilog
 import QOU.LiftingDescent.MassNotHolonomyPlusDilog
@@ -5028,6 +5031,7 @@ import QOU.MassTheory.CanonicalOrderingSaddle
 import QOU.MassTheory.CanonicalTitsIso
 import QOU.MassTheory.CategoricalMassMarkov
 import QOU.MassTheory.FigureEightConeCurve
+import QOU.MassTheory.FiveTwoOhtsukiConjugateShape
 import QOU.MassTheory.MarkovRadicalSharp
 import QOU.MassTheory.CayleyMengerGram
 import QOU.MassTheory.CentreFusionDataProcessing
@@ -5222,6 +5226,14 @@ import QOU.MassTheory.MTower.SlotOrigin
 import QOU.MassTheory.MTower.SlotStatisticTAdic
 import QOU.MassTheory.MTower.SpectralLoopCurrentBridge
 import QOU.MassTheory.MTower.SplayDefect
+import QOU.MassTheory.MTower.StrandBindingCost
+import QOU.MassTheory.MTower.StrandBindingCostDegreeThree
+import QOU.MassTheory.MTower.StrandBindingCostGeneral
+import QOU.MassTheory.MTower.StrandColourCharacters
+import QOU.MassTheory.MTower.StrandColourFamily
+import QOU.MassTheory.MTower.StrandGeneralCost
+import QOU.MassTheory.MTower.StrandWeightBound
+import QOU.MassTheory.MTower.StrandColourNarrowing
 import QOU.MassTheory.MTower.SuqHaar
 import QOU.MassTheory.MTower.SuqStatesUpstream
 import QOU.MassTheory.MTower.SymmetricRunTail
@@ -6373,6 +6385,7 @@ import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
 import QOU.Observations.NucleusGeneratorSupport
+import QOU.Observations.NormalFormConjectures
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
@@ -11587,6 +11600,11 @@ import QOU.Transcendental.MassTheory.MTower.TruncationRenewal
 import QOU.Transcendental.MassTheory.MTower.TwoRowDepth
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound
 import QOU.Transcendental.MassTheory.MTower.WholeWordRatioBound.TailLe
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.CostRemainder
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.CostSummable
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.GeometricSummable
+import QOU.Transcendental.MassTheory.MTower.StrandGeneralCostReal.WeightSummable
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity
 import QOU.Transcendental.MassTheory.MarginalRatioExtensivity.LogRatioIndependentOfGrowth
 import QOU.Transcendental.MassTheory.MassComparison
@@ -18311,6 +18329,9 @@ import QOU.Gravity.A4StarHorizonEntropyAndHawkingBoundsBridge
 import QOU.StandardModel.PoissonFrickeSDualityHvpBridge
 import QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge
 import QOU.BraidsAndKnots.CupKoszul
+import QOU.BraidsAndKnots.StrandSeries.FigureEightDegree
+import QOU.BraidsAndKnots.StrandSeries.PowerSums
+import QOU.BraidsAndKnots.StrandSeries.VanishingColours
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree
 import QOU.StandardModel.MultiscaleBlockSpinAndIRSafeSunsetBridge
