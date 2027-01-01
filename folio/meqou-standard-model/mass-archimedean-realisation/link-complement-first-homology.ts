@@ -9,7 +9,7 @@ export default proposition({
     ref: "qou:BraidKnotOctonion.ClosedBraidPlane.link_complement_first_homology",
     validation: "leanok",
   },
-  uses: ["prop:artin-faithful-action"],
+  uses: ["meqou-foundations:prop:artin-faithful-action"],
   tags: ["link-complement", "fundamental-group", "homology", "borromean"],
   authorNotes: [
     {
