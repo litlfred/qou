@@ -534,3 +534,6 @@ No change; the bridge is open per the 2026-08-26 note. The latest note above poi
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Open; a real gap.** The word-depth → partition-depth bridge is assumed at five sites and stated nowhere. Under the 2027-01-01 rule it should become either a stated conjecture or a hypothesis at those sites. Left todo; a candidate for the open-conjectures lane.

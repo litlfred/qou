@@ -2,7 +2,7 @@
 # moqg
 $schema: bean/1.0.0
 title: 'Borromean stage 1 colored-Jones tower (ref: Habiro [H1] simple links, NOT Masbaum math/0306345 which is twist knots) — BLOCKED on R-matrix inverse at color>=3'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
@@ -30,3 +30,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Superseded for the volume conjecture.** The Borromean Kashaev volume limit is proved on main (`BorromeanVolume/TendstoLogBorromeanKashaevVol.lean`, `TendstoTwoPiLogBorromeanKashaev.lean`) by a route that does not need the coloured-Jones tower at colour ≥ 3. The R-matrix-inverse blocker only matters for a Habiro-tower construction, which no open block on main cites. Reopen if the tower is wanted for another purpose.

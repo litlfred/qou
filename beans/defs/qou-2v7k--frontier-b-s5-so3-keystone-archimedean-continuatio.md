@@ -76,3 +76,6 @@ No change; the wall is the Beasley–Witten localization construction. The lates
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Open research; the wall is stated.** By the bean's own re-scope, the wall is a genuine instance of bwS0_eq_hecke (Beasley–Witten localization), not the continuation. No progress possible in this drain; left todo.

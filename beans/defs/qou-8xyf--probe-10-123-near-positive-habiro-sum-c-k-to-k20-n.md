@@ -10,3 +10,6 @@ parent: qou-frv1
 ---
 
 From audit docs/audits/2026-11-27-knot-volume-conjecture.md section 7. PR #9456.
+
+## 2027-01-01T17:50:00Z — drain verdict (thread "5₂ Kashaev: algebraic route and horn split", epic qou-frv1 drain; main 0745b2f493e)
+**Open, computational.** Needs the cyclotomic (Habiro) expansion of the coloured Jones of 10₁₂₃ to k ≈ 20. Nothing on main computes it yet (the 8₁₈ sign result is in `EightEighteenHabiroSign.lean`). Tractable but heavy. Not started in this drain; left todo for a compute lane.
