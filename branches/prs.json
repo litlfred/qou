@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:16:08Z",
- "generatedBy": "preview-index.yml run 53193496460",
+ "generatedAt": "2027-01-01T20:19:28Z",
+ "generatedBy": "preview-index.yml run 53193831912",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -95,6 +95,122 @@
  },
  "prs": [
   {
+   "number": 22490,
+   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
+   "stage": "ready",
+   "labels": [],
+   "head": "f208a4103bdbab521e9eddade136dd99d221613e",
+   "branch": "claude/conj-shells-words-texts-2027-01-01",
+   "updatedAt": "2027-01-01T20:18:55Z",
+   "createdAt": "2027-01-01T15:38:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
+   "number": 22598,
+   "title": "Cut three selected choices: Lean and audit (no label change)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bbf40deb34d9b2dd28018a6ec527feadf311cb1c",
+   "branch": "claude/selected-choice-cuts-2027-01-01",
+   "updatedAt": "2027-01-01T20:18:31Z",
+   "createdAt": "2027-01-01T20:18:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22575,
+   "title": "Extended Bloch group over any commutative ring; Rogers relations on rational cuts",
+   "stage": "ready",
+   "labels": [],
+   "head": "dae061887ddeb5169750d050c5a55665dfbb21c6",
+   "branch": "claude/extended-bloch-any-ring-2027-01-01",
+   "updatedAt": "2027-01-01T20:18:04Z",
+   "createdAt": "2027-01-01T19:29:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
+   }
+  },
+  {
+   "number": 22554,
+   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
+   "stage": "ready",
+   "labels": [],
+   "head": "5b183eda7e0aef82c189645cecebf79188d37fc3",
+   "branch": "claude/port-cap-at-most-2027-01-01",
+   "updatedAt": "2027-01-01T20:18:04Z",
+   "createdAt": "2027-01-01T18:47:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22580,
+   "title": "The mass is the coloured Jones polynomial at two colours",
+   "stage": "ready",
+   "labels": [],
+   "head": "daeadf311a63056671a5927409b0e99f4272eb51",
+   "branch": "claude/coloured-trace-ring-mass",
+   "updatedAt": "2027-01-01T20:18:00Z",
+   "createdAt": "2027-01-01T19:39:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22595,
+   "title": "The muon's eta factor is not a separate choice; drop its scorecard row",
+   "stage": "ready",
+   "labels": [],
+   "head": "5705982267ede1fe4595406f47bb7dc07a945b54",
+   "branch": "claude/muon-eta-not-a-choice",
+   "updatedAt": "2027-01-01T20:16:48Z",
+   "createdAt": "2027-01-01T20:14:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
+   }
+  },
+  {
+   "number": 22597,
+   "title": "Nuclear backfill: words of photon vertices and the spin of one strand (4 results)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9d00f230a19e41e9292f6a195ae8ea72906cd340",
+   "branch": "claude/nuclear-kg-backfill-2027-01-01",
+   "updatedAt": "2027-01-01T20:16:37Z",
+   "createdAt": "2027-01-01T20:16:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
+   }
+  },
+  {
+   "number": 22557,
+   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "67be44ee6b544e722f294343f1e40fbd45783647",
+   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
+   "updatedAt": "2027-01-01T20:16:03Z",
+   "createdAt": "2027-01-01T18:53:29Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
+   }
+  },
+  {
    "number": 22596,
    "title": "Lean: Heisenberg winding shift over any commutative ring",
    "stage": "ready",
@@ -107,21 +223,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
-   }
-  },
-  {
-   "number": 22595,
-   "title": "The muon's eta factor is not a separate choice; drop its scorecard row",
-   "stage": "ready",
-   "labels": [],
-   "head": "5705982267ede1fe4595406f47bb7dc07a945b54",
-   "branch": "claude/muon-eta-not-a-choice",
-   "updatedAt": "2027-01-01T20:14:52Z",
-   "createdAt": "2027-01-01T20:14:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
    }
   },
   {
@@ -163,18 +264,6 @@
    "branch": "claude/notation-index-sync-2027-01-01",
    "updatedAt": "2027-01-01T20:14:30Z",
    "createdAt": "2027-01-01T19:28:49Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22554,
-   "title": "Port-cap conjecture: at most min(3, d) pairs, saturation as a condition",
-   "stage": "draft",
-   "labels": [],
-   "head": "2389df566ded661d82f811dc591f7e259b2f6d64",
-   "branch": "claude/port-cap-at-most-2027-01-01",
-   "updatedAt": "2027-01-01T20:13:05Z",
-   "createdAt": "2027-01-01T18:47:33Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -238,23 +327,6 @@
    }
   },
   {
-   "number": 22557,
-   "title": "Binding cost of a strand of any degree: Lean, probe and audit",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "67be44ee6b544e722f294343f1e40fbd45783647",
-   "branch": "claude/binding-cost-of-a-strand-2027-01-01",
-   "updatedAt": "2027-01-01T20:11:39Z",
-   "createdAt": "2027-01-01T18:53:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
    "number": 22563,
    "title": "Scorecard: list every computed version instead of the one nearest the measurement",
    "stage": "ready",
@@ -285,36 +357,6 @@
    }
   },
   {
-   "number": 22490,
-   "title": "Apply the owner's approved texts: two corrected conjectures, one retired block, Seifert title",
-   "stage": "ready",
-   "labels": [],
-   "head": "e076e161fa6e1ef5958a0316a5ca089690a3d390",
-   "branch": "claude/conj-shells-words-texts-2027-01-01",
-   "updatedAt": "2027-01-01T20:09:47Z",
-   "createdAt": "2027-01-01T15:38:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
-   "number": 22575,
-   "title": "Extended Bloch group over any commutative ring; Rogers relations on rational cuts",
-   "stage": "draft",
-   "labels": [],
-   "head": "dae061887ddeb5169750d050c5a55665dfbb21c6",
-   "branch": "claude/extended-bloch-any-ring-2027-01-01",
-   "updatedAt": "2027-01-01T20:09:07Z",
-   "createdAt": "2027-01-01T19:29:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
-   }
-  },
-  {
    "number": 22579,
    "title": "Lean: the open trace of \u03c3\u2080\u207f\u03c3\u2081\u207b\u00b9 has the class of R\u207fL, and no relation with the figure-eight class",
    "stage": "ready",
@@ -340,36 +382,6 @@
    "createdAt": "2027-01-01T17:15:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22580,
-   "title": "The mass is the coloured Jones polynomial at two colours",
-   "stage": "ready",
-   "labels": [],
-   "head": "b62e7aa46170c68b89d65d7956da7190ccc12eb6",
-   "branch": "claude/coloured-trace-ring-mass",
-   "updatedAt": "2027-01-01T20:04:22Z",
-   "createdAt": "2027-01-01T19:39:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 21511,
-   "title": "Confinement: SU(3) area law on the full four-dimensional lattice for beta up to 3/10",
-   "stage": "ready",
-   "labels": [],
-   "head": "7e9beb7b2dd6cbd3bca2d59bc2037c8b52cccbe5",
-   "branch": "claude/confinement-time-layers-2026-12-29",
-   "updatedAt": "2027-01-01T20:03:05Z",
-   "createdAt": "2026-12-29T09:02:29Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
-   }
   },
   {
    "number": 22588,
@@ -1456,26 +1468,6 @@
    "createdAt": "2027-01-01T03:58:03Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22409,
-   "title": "Vol 3 -> Vol 1 pull-up (Tranche V3-1): q-Plancherel concentration, Bring lattices, and Habiro quotient obstructions",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "31e4b23ff9fd34fefc7315bc9dd264d4dc61dab7",
-   "branch": "claude/vol3-pullup-general-math-tranche1-2027-01-01",
-   "updatedAt": "2027-01-01T04:12:18Z",
-   "createdAt": "2027-01-01T04:12:16Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22399,
