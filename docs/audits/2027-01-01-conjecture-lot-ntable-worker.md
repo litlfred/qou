@@ -95,21 +95,72 @@ Proposed change (needs the owner's card):
   same display. A conjecture, if wanted, would be the separate sentence "the
   programme is feasible for the atoms of the tower", which is open.
 
-## 3. The other six (first pass; not worked yet)
+## 3. The other six
 
 | label | verdict | reason | missing step or next action |
 |---|---|---|---|
+| q-plancherel-asymptotic-skeleton | P (convergence) + D/R (identification) | see §3.1 | owner's card on the wording; literature check of the identification |
+| composite-crossing-parity | D + S | the displayed decomposition is quantum Schur–Weyl duality (already noted by the 2026-11-28 conjecture audit, chunk C, citing Jimbo 1986); "simultaneously determines…" is a reading; the Lean proves an unrelated parity fact (`crossing_parity_eq_Z`) used by `rem:crossing-parity-test` | split; see §3.2 |
+| shell-space-is-self-square | S | `qCG_self_square` is proved for every n; "the orbital space of shell n is V⊗V" is an identification, not a statement with a proof obligation | see §3.2 |
 | confinement-phase-boundaries | B | items 1 and 3 partly proved in `prop:confinement-phase-boundaries-semialgebraic` | non-degeneracy at the aether parameters |
-| q-plancherel-asymptotic-skeleton | R + B | clauses 1–2 published or proved; clause 3 does not fix the limit space (to be checked) | q-deformed Kerov–Vershik convergence |
 | bring-equivariant-braid-labellings | B | (a) from cited braid-group theorems, induction not formalised; (b) open for 10 ≤ n ≤ 29 | write out the induction |
-| composite-crossing-parity | S | statement is a reading; title, label and Lean disagree | split: the parity fact (Lean has it) and a named identification |
 | palindromicity-orbital-type | B | Lean class has a free histogram field and the conclusion as a field | define the histogram in Lean, then a finite check |
-| shell-space-is-self-square | S | `qCG_self_square` proved for all n; "orbital space is V⊗V" is an identification | proposition + named identification |
+
+### 3.1 `conj:q-plancherel-asymptotic-skeleton`, clause 3
+
+Clause 3 has two halves.
+
+*Convergence.* As written the space K_q and the maps ι_n are free, so a
+one-point space satisfies it. With the natural choice it is a corollary of a
+result the paper already proves. Take K the non-increasing sequences in
+[0,1] with the product topology and ι_n(λ) = (λ_i / n). For 0 < q < 1,
+`thm:q-plancherel-row-law` gives, for every N,
+E Σ_{i ≤ N} (λ_i/n − (1−q)q^{i−1})² ≤ 4q / ((1−q²) n).
+The right side does not depend on N and tends to 0, so every coordinate
+converges in probability to a constant, and the pushforwards converge weakly
+to the point mass at α(q) = ((1−q)q^{i−1})_i. For q > 1 the same holds for
+the columns with q⁻¹. This argument was written here and has not been
+reviewed by a second reader, and weak convergence is not formalised in Lean;
+the inequality it rests on is (`mean_sq_rows_le`).
+
+*Identification.* "μ_∞ is identified with a measure on π_GNS(H_∞(q))" is not
+a defined statement. The defined statement nearest to it is that α(q) is the
+Thoma parameter of the character of the infinite symmetric group attached to
+the Markov trace on H_∞(q). I recall this from Kerov–Vershik's work on
+characters of the infinite Hecke algebra and from the introduction of
+Féray–Méliot, but I have NOT checked either source for this lot; it must be
+checked before it is cited.
+
+Proposed change (needs the owner's card):
+* before — clause 3 conjectural, "isolating two open problems";
+* after — clause 3 split: a corollary (kind corollary of the row law) stating
+  the weak convergence to the point mass at α(q) with the rate above; and a
+  remark stating the Thoma-parameter reading, as a citation if the literature
+  check confirms it, otherwise as an open question. The conjecture block then
+  has no conjectural clause left and would become a theorem-with-citations
+  or be retired in favour of the corollary.
+
+### 3.2 The two S items
+
+`conj:shell-space-is-self-square` — before: conjecture "the orbital state
+space of shell n is V_{j_n} ⊗ V_{j_n}". After: the block becomes a definition
+or identification ("the orbital object of shell n is taken to be
+V_{j_n} ⊗ V_{j_n}"), and the consequences stay where they already are, in
+`prop:shell-capacity-self-square`. Nothing new to prove.
+
+`conj:composite-crossing-parity` — before: as on main. After: (i) a cited
+statement of quantum Schur–Weyl duality for the displayed decomposition;
+(ii) the parity proposition n_K(A(Z,N)) ≡ Z (mod 2), which the Lean proves,
+under a label and title that say so; (iii) the sentence about nuclear shell
+structure and phase behaviour as a remark marked as a reading. The title
+"Sublimation from shell-filling representation theory" matches none of the
+three.
 
 ## 4. Literature
 
 Only the parity statement of §2.1 is new text here, and it is the standard
 decomposition of a group with an involution into fixed and negated elements
 away from the prime two; no source is needed and none was searched. No
-literature search was made for the six conjectures of §3; that is owed before
-any of them is worked.
+literature search was made for the six conjectures of §3. For §3.1 the two
+sources named there are recalled, not consulted; that check is owed before
+the wording changes.
