@@ -4,7 +4,7 @@ The volume form is a map and the size $[k]$ is an element of the ring. The hyper
 $$
   \sum_{i=0}^{k} (-t)^i \begin{bmatrix} k \\ i \end{bmatrix} = \prod_{j=0}^{k-1} \bigl(1 - t\, q^{\,k-1-2j}\bigr) .
 $$
-This is the $q$-binomial theorem. The series of the symmetric powers is the inverse of this product, as the [Koszul pair](#prop:koszul-dirac) predicts. As $k$ grows, such products become the quantum dilogarithm.
+This is the $q$-binomial theorem. The series of the symmetric powers is the inverse of this product, as the [Koszul pair](#prop:koszul-dirac) predicts. As a series in $t$ and $q$, and after a shift of $t$, the product is a quotient of two infinite products $\prod_{j \ge 0} (1 - x\, q^{2j})$. Each of these is a quantum dilogarithm.
 
 **2. Many colours.** Take a strand with two states, replace it by its symmetric power $S^{N-1} Y$, which has $N$ states, and close the knot with that. At an $N$-th root of unity $\zeta$ the normalised value of the figure-eight knot is a sum of products of the same kind, $\sum_m \prod_{j \le m} (1 - \zeta^j)(1 - \zeta^{-j})$. Kashaev's conjecture says that for a hyperbolic knot the growth rate of these values is the hyperbolic volume. It is [a theorem for the figure-eight knot and the Borromean rings](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture), and [for torus knots the rate is zero](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero). In general it is open.
 
