@@ -28,3 +28,5 @@ Part 1 is false as stated. Smallest case (Z, N) = (1, 2), proton first: (sigma_1
 - 2027-01-01 13:45Z (shells and words worker): Lean in #22464. The restated support claim is computed for A <= 8 apart from (1,2) and (2,3); no proof.
 
 - 2027-01-01 14:44Z (shells and words worker): generators and empty word proved in Lean for Z = 0 (all N) and Z = 1 (N odd), over Q[q, 1/q], in QOU/Observations/NucleusGeneratorSupport.lean (#22465). Open: Z = 1 with N even, Z >= 2, and the prefix-closed claim. The corrected statement waits for the owner. Stays open.
+
+**2027-01-01, PR #22490 (draft):** `conj:optimal-normal-form-valley-coefficients` restated on the owner's card with the exceptions (1,2) and (2,3); it stays open. The page of `thm:optimal-normal-form-valley` failed an independent review and was repaired; the repaired text passes and waits for the owner's yes.

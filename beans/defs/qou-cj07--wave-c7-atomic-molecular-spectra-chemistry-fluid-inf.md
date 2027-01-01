@@ -28,3 +28,7 @@ targets:
 Attack the 14 atomic/molecular spectra, chemistry, fluid, and information conjectures: `conj:bohr-radius-categorical`, `conj:e-hartree-categorical-derivation`, `conj:hydrogen-shell-writhe`, `conj:schwinger-measure-computational-time`, `conj:h2s-angle-s3-braid-holonomy`, `conj:palindromicity-orbital-type`, `conj:shell-closure-nf-term-count`, `conj:shell-space-is-self-square`, `conj:q-aubin-lions`, `conj:critical-exponent`, `conj:dispersion-suppression-scale`, `conj:quantum-computational-universality`, `conj:q-harmonic-flow`, `conj:wigner-axiom`.
 
 Status spelling only (2026-12-23): `open` is not a status that the bean tools know, so this bean was in no list of open work. It is now `todo`, which means the same. Nothing about the work was judged.
+
+**2027-01-01, PR #22490 (draft):** `conj:shell-closure-nf-term-count` was false; on the owner's card its statement is now "exactly (ceil(Z/2)+1)! terms". Proved in Lean: the upper bound for every Z and every commutative ring, and equality at Z = 5 and 6. Computed for Z <= 12. Open beyond, so this bean stays open.
+
+**2027-01-01, PR #22492 (draft):** `conj:palindromicity-orbital-type` is false, disproved in Lean at Z = 5 and 6 (histogram 1,3,5,6,5,3,1 over Z[q,1/q]). The histogram is symmetric whenever the term count is the largest possible. Restate or retire waits for the owner: `docs/audits/2027-01-01-palindromicity-orbital-type-false.md` on that branch.

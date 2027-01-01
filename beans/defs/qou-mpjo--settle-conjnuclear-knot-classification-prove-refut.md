@@ -30,3 +30,5 @@ Re-measured on main: the block was renamed conj:nuclear-knot-classification -> c
 
 ## 2027-01-01 04:06Z: shells, normal forms and braid words worker (https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW)
 The block is not well posed: the mixed proton-neutron crossing (sigma + sigma^-1)/2 is not a braid, so the word has no closure to classify. Proposal for the owner's card: retire or restate. Bean stays open.
+
+**2027-01-01:** the neighbouring `conj:nuclear-word-classification` is retired in PR #22490 (draft) on the owner's card. This bean's own conjecture is not touched.
