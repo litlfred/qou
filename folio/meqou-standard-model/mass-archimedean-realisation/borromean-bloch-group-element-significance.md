@@ -26,7 +26,7 @@ $K_3(\mathbb{C})$. It would also close the loop:
 - **Bar-symmetry status**: bar-symmetric.  The Beilinson regulator
   $r_2[z] = \mathrm{Im}\,\mathrm{Li}_2(z) + \ldots$ is bar-symmetric
   under $q \mapsto q^{-1}$ because $\mathrm{Li}_2^q$ is bar-symmetric
-  (per [the bar involution](../../meqou-foundations/braids-and-knots/bar-involution.md), Table 2 — Rogers
+  (per [the bar involution](../../meqou-foundations/quantum-observable-universes/bar-involution.md), Table 2 — Rogers
   q-dilog is bar-symmetric, Faddeev's $\Phi_q$ alone is bar-anti-
   symmetric).
 

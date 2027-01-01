@@ -16,7 +16,7 @@ export default conjecture({
     "meqou-standard-model:prop:cottingham-np-split",
     "meqou-standard-model:prop:type-b-higgs-pole-split",
     "meqou-standard-model:prop:borromean-diquark-quadrupole-split",
-    "meqou-standard-model:conj:proton-borromean-assembly",
+    "meqou-standard-model:def:proton-borromean-assembly",
   ],
   cites: [
     "cottingham1963",

@@ -83,6 +83,7 @@
 
 import Mathlib.Data.Fin.VecNotation
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
+import QOU.Core.AngleSimplex
 
 namespace QOU.Knot.MultiTetVolumeConcave
 
@@ -153,11 +154,6 @@ def m004Polytope : Set (Fin 2 → ℝ × ℝ) :=
   {x | (∀ i, x i ∈ tetSimplex) ∧
         2 * (x 0).1 + (x 0).2 - (x 1).1 - 2 * (x 1).2 = 0}
 
-/-- The regular ideal tetrahedron block `(π/3, π/3)` (third angle `π/3`) lies in
-the open angle simplex. -/
-theorem regTet_mem : ((Real.pi / 3, Real.pi / 3) : ℝ × ℝ) ∈ tetSimplex :=
-  ⟨by positivity, by positivity, by linarith [Real.pi_pos]⟩
-
 /-- **The regular ideal point is feasible for m004** — two regular ideal
 tetrahedra `(π/3, π/3)²`, the radian image of the on-`main` `GA_regular` /
 `Positive_regular`.  A concrete sanity anchor that `m004Polytope` is nonempty and
@@ -166,7 +162,9 @@ theorem m004_regular_mem :
     (![(Real.pi / 3, Real.pi / 3), (Real.pi / 3, Real.pi / 3)] : Fin 2 → ℝ × ℝ)
       ∈ m004Polytope := by
   refine ⟨fun i => ?_, ?_⟩
-  · fin_cases i <;> simpa using regTet_mem
+  · -- each block is the regular point of `QOU.Core.AngleSimplex` at `t = π/3`
+    fin_cases i <;>
+      exact QOU.Core.AngleSimplex.regular_mem (π := Real.pi) (by positivity) (by ring)
   · simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
     ring
 

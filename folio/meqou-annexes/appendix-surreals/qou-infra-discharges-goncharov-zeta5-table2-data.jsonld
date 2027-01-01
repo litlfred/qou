@@ -12,9 +12,9 @@
   ],
   "label": "tbl:qou-infra-discharges-goncharov-zeta5-table2-data",
   "kind": "table",
-  "title": "Scope of the $\\mathbb{Q}(\\zeta_5)$ depth-$3$ period conjecture versus general Beilinson--Goncharov",
+  "title": "Scope of the $\\mathbb{Q}(\\zeta_5)$ depth-$3$ programme versus general Beilinson--Goncharov",
   "uses": [
-    "papers/meqou-annexes/blocks/conj-qou-infra-discharges-goncharov-zeta5"
+    "papers/meqou-annexes/blocks/def-qou-infra-discharges-goncharov-zeta5"
   ],
   "tags": [
     "extracted-table"

@@ -49,7 +49,7 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
+import mpmath as _mp
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -68,16 +68,16 @@ from witness_base import WitnessBuilder
 from qou_substrate.precision import f64_repr_strings  # 53-bit angles: record them as such, not mpf-padded
 from experimental_constants import ANGLE_H2O_HOH_DEG, ANGLE_H2O_TETRAHEDRAL_DEG
 
-W_BOND = float(nf_tr(nf_of_word((0,))))      # z
-W_LONE = float(nf_tr(nf_of_word((0, 1, 0))))  # h z² + z
+W_BOND = float(nf_tr(nf_of_word((0,))))      # float64-ok: frozen witness parameter float (q-exact Markov trace z)
+W_LONE = float(nf_tr(nf_of_word((0, 1, 0))))  # float64-ok: frozen witness parameter float (q-exact Markov trace h z^2 + z)
 
 
 def _energy(x, wH, wL, n=1.0):
     th, ph = x
-    sH, cH = np.sin(th / 2), np.cos(th / 2)
-    sL, cL = np.sin(ph / 2), np.cos(ph / 2)
+    sH, cH = _mp.sin(th / 2), _mp.cos(th / 2)
+    sL, cL = _mp.sin(ph / 2), _mp.cos(ph / 2)
     dHH, dLL = 2 * sH, 2 * sL
-    dHL = np.sqrt(sH ** 2 + sL ** 2 + (cH + cL) ** 2)
+    dHL = _mp.sqrt(sH ** 2 + sL ** 2 + (cH + cL) ** 2)
     if min(dHH, dLL, dHL) < 1e-6:
         return 1e9
     return wH * wH / dHH ** n + wL * wL / dLL ** n + 4 * wH * wL / dHL ** n
@@ -123,6 +123,8 @@ def main() -> None:
     ctrl_ok = abs(th_ctrl - theta0) < 0.05
     narrows = th1 < theta0
 
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     from qou_substrate.precision import f64_repr_strings
     w = WitnessBuilder("h2o-bond-angle-magnitude-vsepr", engine="python")
     w.set_description(
@@ -145,8 +147,8 @@ def main() -> None:
     w.add_data("phi_LL_coulomb_n1_deg", preds[1.0][1])
     w.add_data("theta_pred_n2_deg", preds[2.0][0])
     w.add_data("theta_pred_n6_deg", preds[6.0][0])
-    w.add_data("narrowing_pred_n1_deg", f64_repr_strings(float(theta0 - preds[1.0][0])))
-    w.add_data("narrowing_observed_deg", f64_repr_strings(float(theta0 - theta_obs)))
+    w.add_data("narrowing_pred_n1_deg", f64_repr_strings(float(theta0 - preds[1.0][0])))  # float64-ok: explicit 53-bit angle via f64_repr_strings
+    w.add_data("narrowing_observed_deg", f64_repr_strings(float(theta0 - theta_obs)))  # float64-ok: explicit 53-bit angle via f64_repr_strings
     w.add_assertion(
         "model self-validates: equal weights ⇒ tetrahedral 109.47°",
         computed=bool(ctrl_ok), expected=True,
@@ -169,7 +171,10 @@ def main() -> None:
         "a tuned kernel/asymmetry, forbidden by the no-magnitude-fit rule. "
         "Self-validates at equal weights (109.47°).",
     )
-    w.save()
+    w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates trace-weighted VSEPR domain weights at the proton-pinned q_parameter",
+    })
     print("Done. Witness saved (h2o-bond-angle-magnitude-vsepr).")
 
 

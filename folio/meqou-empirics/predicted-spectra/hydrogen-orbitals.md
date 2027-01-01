@@ -35,7 +35,7 @@ $$
   \quad\text{for}\quad w = 3, 4, 5, \ldots
 $$
 
-This is item 1 of [the shell--writhe correspondence](#conj:hydrogen-shell-writhe). Where the added curls sit in the :refterm[brane]{#meqou-annexes:brane} tower is not derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$.
+This is [the shell--writhe correspondence](#prop:hydrogen-shell-writhe). Where the added curls sit in the :refterm[brane]{#meqou-annexes:brane} tower is not derived for the three-strand electron braid $\sigma_0\sigma_1\sigma_0$.
 
 **Backup reading.** If the electron is the trefoil $\sigma_0^3 \in B_2$, a level step adds two Reidemeister I curls on the same strand, $w \to w + 2$, and $n = (w - 1)/2$. That reading puts the ground state ($w = 3$) in the base space $\mathcal{S}_0$ and the extra curls of $w = 5$ in the blow-up $\mathcal{S}_1$. The sub-shell count below is also built on it.
 
@@ -64,7 +64,7 @@ The sum $\sum(2\ell + 1) = n^2$ matches standard quantum mechanics. The backup t
 
 *the space of sections of the normal bundle $N_{T_{2,3}}$ of the trefoil in the :refterm[Bring's surface]{#meqou-foundations:brings-surface}, at total framing twist $k = 2(n-1)$, has dimension $n^2$,*
 
-is false as written: a curve in a surface has a rank-one normal bundle, and even with rank two the modes $\ell < n$ span a space of dimension $4n - 2$, not $n^2$.
+is false as written: a curve in a surface has a rank-one normal bundle, and even with rank two the modes $\ell < n$ span a space of dimension $4n - 2$, not $n^2$. [The mode count](#prop:circle-modes-miss-atomic-shells) proves that for $n \ge 2$ no other knot, link or bundle rank gives $n^2$ either.
 
 The two ingredients of the count have different sources, and only one of them is representation-theoretic. The $2\ell + 1$ orientations are the dimension of the irreducible $\mathrm{SO}(3)$ representation $V_\ell$ carried by the mode, matching the spherical harmonics $Y_\ell^m$. The cutoff $\ell \leq n - 1$ is not: it is the length-and-framing bound already used above, that only modes of wavelength at least $L/n$ fit along the Seifert surface. In the eigenvalue form $\lambda_\ell \leq \lambda_{n-1}$ this is an arithmetic consequence rather than a group-theoretic one, and it is proved with no symmetry group entering the argument.
 

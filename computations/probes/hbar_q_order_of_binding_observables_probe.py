@@ -275,7 +275,7 @@ def main() -> int:
     block_orders = {}
     for name, (Z, N) in [("D", (1, 1)), ("4He", (2, 2)), ("12C", (6, 6))]:
         g = (lambda ZZ, NN: lambda e: BOA.spectral_b_over_a(
-            ZZ, NN, q=float(mp.exp(mp.mpf(e))))["B_over_A_spectral_only_MeV"])(Z, N)
+            ZZ, NN, q=float(mp.exp(mp.mpf(e))))["B_over_A_spectral_only_MeV"])(Z, N)  # float64-ok: BOA.spectral_b_over_a takes float q in this probe
         block_orders[name] = loglog_order(g, "1e-3", "1e-5")
     worst_block = max(abs(mp.mpf(v) - 2) for v in block_orders.values())
     w.add_assertion(

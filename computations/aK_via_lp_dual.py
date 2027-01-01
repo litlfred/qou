@@ -250,8 +250,8 @@ def main() -> int:
         # R vs C residual (ppm) — conjecture Step 4 asserts R = C
         # for A ∈ {2, 3, 4}; this row is the witness of that claim.
         if A >= 1 and not mp.isnan(aK_C):
-            R_vs_C_ppm = float((aK_R / aK_C - 1) * 1e6) if aK_C != 0 else None
-            D_chi_vs_C_ppm = float((aK_D_chi / aK_C - 1) * 1e6) if aK_C != 0 else None
+            R_vs_C_ppm = float((aK_R / aK_C - 1) * 1e6) if aK_C != 0 else None  # float64-ok: frozen witness JSON float R_vs_C_ppm (zero-drift)
+            D_chi_vs_C_ppm = float((aK_D_chi / aK_C - 1) * 1e6) if aK_C != 0 else None  # float64-ok: frozen witness JSON float D_chi_vs_C_ppm (zero-drift)
         else:
             R_vs_C_ppm = None
             D_chi_vs_C_ppm = None
@@ -325,7 +325,7 @@ def main() -> int:
                 # can, because float64 carries 16 digits at any exponent.
                 computed=mp.nstr(abs(R_val - 1), 30),
                 expected="0",
-                tolerance=1e-30,
+                tolerance="1e-30",
                 source="W_atom = W_free for free nucleon (R trivially 1)",
             )
 

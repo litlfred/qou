@@ -36,9 +36,9 @@ $\rho_F = 2$, entering the doubly-magic expression
 $2\,\mathfrak{m}_e \cdot 4\,\mathrm{Vol}(L6a4)$ (with
 $\mathrm{Vol}(L6a4) = 8G$). The categorical derivation of the integer
 $2$ (as opposed to $[2]_q$, $2\cos(\pi/3)$, or another natural candidate)
-is not closed in this conjecture; the value is consumed as an input
+is not given here; the value is an input
 hypothesis of the
-[doubly-magic light-nucleus binding formula](#conj:magic-A-binding-formula).
+[doubly-magic light-nucleus binding formula](#rem:magic-A-binding-formula).
 
 **Numerical comparison**
 

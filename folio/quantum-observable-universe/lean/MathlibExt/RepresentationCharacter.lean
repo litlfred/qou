@@ -49,7 +49,6 @@ no zero smul divisors by `GroupWithZero.toNoZeroSMulDivisors`. Otherwise instanc
 reach these through `Module.Free.of_divisionRing` or `Module.instFiniteDimensionalOfIsReflexive`,
 which choose a basis by Zorn's lemma. -/
 attribute [local instance high] Module.Free.self Module.Finite.self
-  GroupWithZero.toNoZeroSMulDivisors
 
 open scoped BigOperators TensorProduct
 
@@ -57,7 +56,7 @@ namespace RepresentationCharacter
 
 open Representation LinearMap Module
 
-variable {k G V W : Type*} [Field k] [Group G]
+variable {k G V W : Type*} [CommRing k] [Group G]
   [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
 
 /-- The **character** of a representation: `g ↦ tr (ρ g)`. -/
@@ -143,10 +142,13 @@ section Average
 variable [Fintype G] [Invertible (Fintype.card G : k)]
   [Module.Free k V] [Module.Finite k V]
 
-omit [Module.Free k V] in
+omit [Module.Free k V] [Module.Finite k V] in
 /-- **`⅟|G| • Σ_g χ_ρ(g) = dim_k ρ^G`.**  `FDRep.average_char_eq_finrank_invariants`
 without the category layer. -/
-theorem average_charOf (ρ : Representation k G V) :
+theorem average_charOf (ρ : Representation k G V)
+    [Module.Free k (invariants ρ)] [Module.Finite k (invariants ρ)]
+    [Module.Free k (LinearMap.ker (averageMap ρ))]
+    [Module.Finite k (LinearMap.ker (averageMap ρ))] :
     ⅟(Fintype.card G : k) • ∑ g : G, charOf ρ g = finrank k (invariants ρ) := by
   rw [← (isProj_averageMap ρ).trace]
   simp [charOf, averageMap, GroupAlgebra.average, _root_.map_sum]
@@ -187,9 +189,14 @@ identity from which both the vanishing on non-isomorphic simples and the nonzero
 diagonal are read off. -/
 theorem charPairing_eq_finrank_homG [Fintype G] [Invertible (Fintype.card G : k)]
     [Module.Free k V] [Module.Finite k V] [Module.Free k W] [Module.Finite k W]
-    (ρV : Representation k G V) (ρW : Representation k G W) :
+    (ρV : Representation k G V) (ρW : Representation k G W)
+    [hfree : Module.Free k (homG ρV ρW)] [hfin : Module.Finite k (homG ρV ρW)]
+    [Module.Free k (LinearMap.ker (averageMap (linHom ρV ρW)))]
+    [Module.Finite k (LinearMap.ker (averageMap (linHom ρV ρW)))] :
     ⅟(Fintype.card G : k) • ∑ g : G, charOf ρV g⁻¹ * charOf ρW g
       = finrank k (homG ρV ρW) := by
+  haveI : Module.Free k (invariants (linHom ρV ρW)) := hfree
+  haveI : Module.Finite k (invariants (linHom ρV ρW)) := hfin
   unfold homG
   rw [← average_charOf (linHom ρV ρW)]
   congr 1
@@ -232,16 +239,16 @@ theorem homG_eq_bot {ρV : Representation k G V} {ρW : Representation k G W}
 
 /-- The identity is always an equivariant self-map, so `Hom_G(V, V)` is nonzero
 whenever `V` is. -/
-theorem one_le_finrank_homG_self (ρ : Representation k G V) [Nontrivial V]
-    [Module.Finite k V] : 1 ≤ finrank k (homG ρ ρ) := by
+theorem one_le_finrank_homG_self [IsDomain k] (ρ : Representation k G V) [Nontrivial V]
+    [Module.Free k (homG ρ ρ)] [Module.Finite k (homG ρ ρ)] : 1 ≤ finrank k (homG ρ ρ) := by
   have hid : LinearMap.id ∈ homG ρ ρ := mem_homG_iff.mpr (fun _ _ => rfl)
   have hne : (⟨LinearMap.id, hid⟩ : homG ρ ρ) ≠ 0 := by
     intro h
     obtain ⟨x, hx⟩ := exists_ne (0 : V)
     have hzero : (LinearMap.id : V →ₗ[k] V) = 0 := congrArg Subtype.val h
     exact hx (by simpa using congrArg (fun m : V →ₗ[k] V => m x) hzero)
-  haveI : Nontrivial (homG ρ ρ) := ⟨⟨⟨LinearMap.id, hid⟩, 0, hne⟩⟩
-  exact Module.finrank_pos_iff.mpr inferInstance
+  have : Nontrivial (homG ρ ρ) := ⟨⟨⟨LinearMap.id, hid⟩, 0, hne⟩⟩
+  exact Module.finrank_pos_iff.mpr this
 
 /-- **`IsSimpleModule` over `k[G]` gives the stable-subspace form.**  Mathlib's
 `Representation.mapSubmodule` is an order isomorphism between the invariant
@@ -299,7 +306,10 @@ variable {k G}
 restated for the bilinear form. -/
 theorem charForm_charOf [Module.Free k V] [Module.Finite k V]
     [Module.Free k W] [Module.Finite k W]
-    (ρV : Representation k G V) (ρW : Representation k G W) :
+    (ρV : Representation k G V) (ρW : Representation k G W)
+    [Module.Free k (homG ρV ρW)] [Module.Finite k (homG ρV ρW)]
+    [Module.Free k (LinearMap.ker (averageMap (linHom ρV ρW)))]
+    [Module.Finite k (LinearMap.ker (averageMap (linHom ρV ρW)))] :
     charForm k G (charOf ρV) (charOf ρW) = finrank k (homG ρV ρW) :=
   charPairing_eq_finrank_homG ρV ρW
 
@@ -310,25 +320,29 @@ diagonal for `charForm` is no larger than the number of conjugacy classes.
 
 Applied to the characters of pairwise non-isomorphic simple modules, this is
 `#simples ≤ #conj classes`. -/
-theorem card_le_card_conjClasses_of_orthogonal {ι : Type*} [Fintype ι]
+theorem card_le_card_conjClasses_of_orthogonal [IsDomain k]
+    {ι : Type*} [Fintype ι]
     (χ : ι → (G → k))
     (hcf : ∀ i, χ i ∈ GroupAlgebraCenter.classFunctions k G)
     (hoff : ∀ i j, i ≠ j → charForm k G (χ i) (χ j) = 0)
     (hdiag : ∀ i, charForm k G (χ i) (χ i) ≠ 0) :
     Fintype.card ι ≤ Fintype.card (ConjClasses G) := by
-  haveI : Module.Finite k (G → k) := Module.Finite.pi
   -- the characters are independent in `G → k` …
   have hind : LinearIndependent k χ :=
     GramNondegenerate.linearIndependent_of_gram_diagonal (charForm k G) χ hoff
       fun i => mem_nonZeroDivisors_of_ne_zero (hdiag i)
   -- … hence independent inside the class functions …
   have hind' : LinearIndependent k (fun i => (⟨χ i, hcf i⟩ :
-      GroupAlgebraCenter.classFunctions k G)) := by
-    refine LinearIndependent.of_comp (GroupAlgebraCenter.classFunctions k G).subtype ?_
-    exact hind
-  -- … so there are at most `dim {class functions}` of them
-  have hcard := hind'.fintype_card_le_finrank
-  exact hcard.trans GroupAlgebraCenter.finrank_classFunctions_le
+      GroupAlgebraCenter.classFunctions k G)) :=
+    LinearIndependent.of_comp (GroupAlgebraCenter.classFunctions k G).subtype hind
+  -- … hence independent in `ConjClasses G → k` via `onClasses` …
+  have hind'' : LinearIndependent k (fun i =>
+      GroupAlgebraCenter.onClasses (k := k) (G := G) ⟨χ i, hcf i⟩) :=
+    hind'.map' (GroupAlgebraCenter.onClasses (k := k) (G := G))
+      (LinearMap.ker_eq_bot.mpr GroupAlgebraCenter.onClasses_injective)
+  -- … so there are at most `|ConjClasses G|` of them
+  have hcard := hind''.fintype_card_le_finrank
+  rwa [Module.finrank_fintype_fun_eq_card] at hcard
 
 end Count
 

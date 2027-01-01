@@ -74,7 +74,6 @@ export default chapter({
         "antiparticle-crossing-reversal-proof",
         "crossing-energy-decomposition",
         "crossing-energy-decomposition-proof",
-        "coulomb-charge",
         "skein-crossing-asymmetry-prop",
         "skein-crossing-asymmetry",
         "skein-crossing-asymmetry-prop-proof",
@@ -132,7 +131,8 @@ export default chapter({
         "linking-operations",
         "knot-particle-generation-table-data",
         "knot-operator-energy-consumers",
-        "orbital-fourier-decomposition",
+        "circle-modes-miss-atomic-shells",
+        "circle-modes-miss-atomic-shells-proof",
       ],
       subsections: [
         section({
@@ -207,6 +207,7 @@ export default chapter({
         "nuclear-spin-parity-proof",
         "fermion-boson-knot-link-table-data",
         "shell-transition-knot",
+        "shell-transition-knot-proof",
         "shell-transition-knot-table1-data",
         "shell-transition-knot-table2-data",
         "shell-transition-knot-table3-data",
@@ -397,6 +398,7 @@ export default chapter({
         "atom-word-remark",
         "atom-word-exists",
         "inter-nucleon-channel-color-tube",
+        "inter-nucleon-channel-color-tube-reading",
         "atom-word-exists-proof",
         "atom-word-unique",
         "atom-word-unique-proof",

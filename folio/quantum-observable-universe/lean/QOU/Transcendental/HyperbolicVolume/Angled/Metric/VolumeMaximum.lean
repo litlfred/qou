@@ -38,7 +38,7 @@ theorem isCritical_iff_exists_cover {n : ℕ} [NeZero n] {G : Gluing n} (h : G.W
     obtain ⟨D, rfl, rfl, hC⟩ := (isCritical_iff_complete h hc hr hp).1 hcrit
     exact exists_cover_of_conditions D hC hp
   · rintro ⟨q, hq, φ, hφ, hqφ⟩
-    have hH := completenessEquations_of_cover h hp hq hφ hqφ
+    have hH := completenessEquations_of_cover h hp.pos hp.tet hq hφ hqφ
     exact (volumeMaximization n G h hr p hp).2 ⟨edgeEquations_of_completenessEquations h hp hH, hH⟩
 
 end QOU.HyperbolicVolume.Angled

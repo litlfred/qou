@@ -7,7 +7,7 @@ export default remark({
   lean: { ref: "qou:QOU.BraidsAndKnots.CategoricalHiggsMechanism" },
   title:
     "Reading: the Higgs mechanism as topological linking",
-  uses: ["prop:electroweak-boson-linking-count", "conj:weinberg-angle-categorical", "ident:electroweak-higgs-torus-link-triplet"],
+  uses: ["prop:electroweak-boson-linking-count", "rem:weinberg-angle-categorical", "ident:electroweak-higgs-torus-link-triplet"],
   tags: [
     "tier:S",
     "higgs-mechanism",

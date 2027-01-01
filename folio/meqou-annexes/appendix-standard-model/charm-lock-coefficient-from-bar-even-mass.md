@@ -4,7 +4,7 @@ Let $R$ be a commutative ring with $q, q^{-1} \in R$, $q q^{-1} = 1$, and a ring
    $$
    g^2 - \overline{g}^{\,2} = (q^8 - q^{-8})\,[3]_q^2 .
    $$
-2. **The coefficient.** Assume [premise B](#conj:bar-even-vertex-conjugate-mass) for this vertex, with mass-square ratio $N = g\, g^{C}$ and conjugate-block coupling $g^{C} \in \{\overline{g}, g\}$, and assume $(q^8 - q^{-8})[3]_q^2 \neq 0$. Then $g^{C} = \overline{g}$, and the charm-lock coefficient is
+2. **The coefficient.** Assume [premise B](#def:bar-even-vertex-conjugate-mass) for this vertex, with mass-square ratio $N = g\, g^{C}$ and conjugate-block coupling $g^{C} \in \{\overline{g}, g\}$, and assume $(q^8 - q^{-8})[3]_q^2 \neq 0$. Then $g^{C} = \overline{g}$, and the charm-lock coefficient is
    $$
    c_{10} = N = [3]_q^2 .
    $$

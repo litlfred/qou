@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/content-sums-over-partitions",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/content-sums-over-partitions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8a3bd01afdba",
+          "ts": "c79e21399b32",
+          "lean": "229aecea2ea0",
+          "lean_statement": "4b2a47426e22"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "61e076754b5ac739c98134271cf7ab1e7367bdd0",
+        "evidence": "An independent review agent compared the five sums with QOU.Mass.JMClassSums.jm_class_sums: they agree. The Lean proof is an up-down recursion on partitions; the narrative proof counts square roots of permutations, a different route to the same statement, and the reviewer checked its counts. The expansion near q = 1 is commentary and is not in the Lean. Small corrections after the review (links, which sums the fourth-order term needs, why a root preserves the fixed points) were not re-reviewed. The author checked all five sums and the second-order formula by computer for n = 0 to 10."
+      }
+    ]
+  }
+}

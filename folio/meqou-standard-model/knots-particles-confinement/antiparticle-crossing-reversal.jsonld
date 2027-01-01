@@ -15,12 +15,11 @@
   "title": "Crossing reversal gives the mirror picture of the antiparticle",
   "uses": [
     "papers/meqou-standard-model/blocks/def-knot-particle-generation",
-    "papers/meqou-standard-model/blocks/def-coulomb-charge",
+    "papers/meqou-foundations/blocks/def-writhe-character",
     "papers/meqou-standard-model/blocks/def-antiparticle",
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-standard-model/blocks/def-electron-knot",
-    "papers/meqou-standard-model/blocks/def-positron-knot",
-    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger"
+    "papers/meqou-standard-model/blocks/def-positron-knot"
   ],
   "tags": [
     "trefoil",

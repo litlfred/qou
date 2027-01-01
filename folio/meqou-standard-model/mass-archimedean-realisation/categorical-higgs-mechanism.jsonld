@@ -15,7 +15,7 @@
   "title": "Reading: the Higgs mechanism as topological linking",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-electroweak-boson-linking-count",
-    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical",
+    "papers/meqou-standard-model/blocks/rem-weinberg-angle-categorical",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-electroweak-boson-linking-count",
