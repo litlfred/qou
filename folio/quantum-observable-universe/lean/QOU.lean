@@ -4992,6 +4992,7 @@ import QOU.MassTheory.EquidistantCoordinationCap
 import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
+import QOU.MassTheory.FigureEightClassIndependence
 import QOU.MassTheory.FigureEightGluingFromMonodromy
 import QOU.MassTheory.FiveTermPoleExclusion
 import QOU.MassTheory.FiveTwoAPolynomialFromFareyWord
@@ -10952,6 +10953,7 @@ import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.TwoPiReZetaEqThreeBloc
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwo
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoCLiTwoExt
 import QOU.Transcendental.MassTheory.FiveTwoOhtsukiBridge.VolumeConjectureFiveTwoWired
+import QOU.Transcendental.MassTheory.FigureEightClassIndependence
 import QOU.Transcendental.MassTheory.FormBMeasureBettiBridge
 import QOU.Transcendental.MassTheory.FormCDefectNoSecondOrderGerm
 import QOU.Transcendental.MassTheory.FormCMasslessBoseLine
