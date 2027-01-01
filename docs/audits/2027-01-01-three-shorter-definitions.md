@@ -1,6 +1,8 @@
 # Three shorter definitions, before and after
 
-1 January 2027. For the owner's approval: the definitions of the photon, the Standard Model and the fundamental strand. Each keeps its term, setting, conditions and notation. Consequences and explanations move to a remark right after it, word for word except for short linking words. The mathematics does not change, and every label and defined term stays where it was. Links are shown as plain text here.
+1 January 2027. Approved by the owner by card on the same day, together with the five deletions at the end of this page. The definitions of the photon, the Standard Model and the fundamental strand each keep their term, setting, conditions and notation. Consequences and explanations move to a remark right after it, word for word except for short linking words. The mathematics does not change, and every label and defined term stays where it was. Links are shown as plain text here.
+
+**Added after the approval.** Main gained one clause in the fundamental strand definition on the same day ("under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality"). It is a consequence, so it is in the remark, word for word; the "before" text below does not show it.
 
 **Left out, not moved.** One sentence of the fundamental strand page: "adjoining a fundamental strand of degree $k \ge 2$ to a bare quantum observable universe (axioms W0 and W1 in the next chapter) is the exact threshold at which Tannaka--Krein reconstruction becomes non-trivial". No theorem states it; it is the claim the owner had deleted from `prop:tannaka-krein-reconstruction`.
 
@@ -164,7 +166,7 @@
 
 > These explanations belong to the definition of a volume form and a fundamental strand, with its notation.
 >
-> **The volume form.** For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed.
+> **The volume form.** Under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality. For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed.
 >
 > **The relations.** In degree two $\partial_2\eta$ is spanned by $\tau(\eta)$ itself, and in degree three by its first derivatives.
 >
@@ -217,3 +219,57 @@
 >   \mathrm{Vac}_k(V) = \operatorname{coker}\Big(\bigoplus_{i=0}^{k-2} V^{\otimes i} \otimes \eta \otimes V^{\otimes (k-2-i)} \colon \bigoplus_{i=0}^{k-2} V^{\otimes (k-2)} \longrightarrow V^{\otimes k}\Big)
 > $$
 > and multiplication induced by $V^{\otimes j} \otimes V^{\otimes k} = V^{\otimes (j+k)}$, so that $\mathrm{Vac}(V)$ is the tensor algebra of $V$ modulo $\eta$ in any additive completion in which these cokernels exist. Its degree-zero component is the monoidal unit $\varnothing$, whose endomorphisms form the vacuum ring $\mathrm{End}(\varnothing)$. Any strong monoidal functor preserving these cokernels carries $\mathrm{Vac}(V)$ to $R\langle \tau(V)\rangle/(\tau(\eta))$, the first of the vacuum rings above.
+
+## The same claim on five other pages
+
+The owner's answer: "A Yes, and clean the five (Recommended)". Only the claim is deleted; the rest of each sentence changes as little as grammar needs.
+
+### Quantum observable universe (`quantum-observable-universe`)
+
+Before:
+
+> Adjoining such a strand is the exact threshold for non-abelian Tannakian symmetry. Specifically, **N1** excludes split abelian weights, and **N0** and **N2** bound the fibre rank by $k$.
+
+After:
+
+> **N1** excludes split abelian weights, and **N0** and **N2** bound the fibre rank by $k$.
+
+### Model of a quantum universe (`quantum-universe-model`)
+
+Before:
+
+> adjoining a fundamental strand of degree $k \ge 2$ then crosses the exact threshold at which Tannaka--Krein reconstruction becomes non-trivial, with positive-definite unitarity emerging as a theorem rather than an axiom.
+
+After:
+
+> once a fundamental strand of degree $k \ge 2$ is adjoined, positive-definite unitarity emerges as a theorem rather than an axiom.
+
+### Emergence of SU(2) (`su2-emergence`)
+
+Before:
+
+> adjoining a fundamental strand of degree $k \ge 2$ (**N0--N2**, **W2--W3**) is the exact Tannakian non-triviality threshold: the full gauge symmetry is reconstructed
+
+After:
+
+> with a fundamental strand of degree $k \ge 2$ (**N0--N2**, **W2--W3**) the full gauge symmetry is reconstructed
+
+### Notes on the axioms (`qou-axioms-notes`)
+
+Before:
+
+> crosses the Tannakian non-triviality threshold into a non-trivial quantum observable universe
+
+After:
+
+> gives a non-trivial quantum observable universe
+
+### Remark after the fundamental object (`fundamental-object-remark`)
+
+Before:
+
+> Adjoining such a fundamental strand of degree $k \ge 2$ to bare observability (axioms W0 and W1) marks the exact threshold at which Tannaka--Krein reconstruction becomes non-trivial.
+
+After:
+
+> (sentence deleted)

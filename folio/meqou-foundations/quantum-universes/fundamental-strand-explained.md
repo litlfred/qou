@@ -1,6 +1,6 @@
 These explanations belong to [the definition of a volume form and a fundamental strand](#def:fundamental-object), with its notation.
 
-**The volume form.** For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed.
+**The volume form.** Under any strong monoidal fibre functor $\tau$, every monoidal gauge automorphism preserves $\tau(\epsilon)$ automatically by naturality. For $k \ge 3$ no relation between $\eta$ and $\pi$ is assumed.
 
 **The relations.** In degree two $\partial_2\eta$ is spanned by $\tau(\eta)$ itself, and in degree three by its first derivatives.
 

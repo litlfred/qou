@@ -1,6 +1,15 @@
 {
  "$comment": "Exclusions for scripts/nonexact-compute-audit.py (milestone qou-sdx0): scope -> file -> {cluster: reason} (\"*\" = all clusters). Only where the non-exact step checks an exact value already proved, or the file is QA tooling that names the patterns, or an owner card admits an exploratory probe that runs outside production (the reason row says so).",
  "python": {
+  "computations/probes/shell_smoothing_box/hbar_expansion.py": {
+   "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
+  },
+  "computations/probes/shell_smoothing_box/hbar_oscillator_check.py": {
+   "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
+  },
+  "computations/probes/shell_smoothing_box/sensitivity.py": {
+   "*": "Diagnostic script: checks where the shell term's smoothing is stable and where its expansion in hbar fails, with numerical roots and quadrature; feeds no predicted value, paper text or proof. Owner card tap 2027-01-01 19:37:54Z \"Yes, mark it ready\", whose text admits these three scripts, PR #22572."
+  },
   "computations/probes/shell_term_from_levels/levels.py": {
    "*": "Diagnostic probe: compares a shell sum over the model's levels with measured nuclei, using numerical eigenvalues, a grid of fields and a refit of the smooth terms; feeds no predicted value, paper text or proof. Owner card tap 2026-12-24 07:13:53Z \"Admit them, then merge\", PR #18671."
   },
