@@ -129,3 +129,11 @@ Owner, verbatim: **"unpause 29 dec hold"**. All open items above may be worked. 
 **Standard Model = U(2, 3; one line)** with (x, y) = (-2, 3) up to a factor and three copies of the matter object: axioms S0, S1, S2 are checked by applying the two general theorems. Only what truly needs 2, 3 or 5 is proved here (rank two of F; ranks 1,3,3,1 and 1,2,1; sixteen states).
 
 **Assembly:** session_01EucfRoDDZKZe7AcLxLm1US, once 1, 3, 4, 5 are in. What S0 to S2 do not fix (why 2 and 3, why three copies, the values of q_i) is input, and is to be listed as such.
+
+### Progress 2027-01-01, 16:25Z
+
+- Crossing #22484, turn #22489, time #22495 and **frame #22497** drafted for every degree k: `slUniverse`, the comodules of O_q(SL_k) form a `StrandUniverse` over any commutative ring with r^k q = 1 (no quantum integer inverted, no coend, completion or integral). Independent check pending on the renamed heads.
+- Piece 5: condition 1 + q^2 + ... + q^(2(m-1)) not 0 for every m >= 1, over any field; route by the Hecke projection for every k at once. Ordinary pairing only; the passage to the braided product is part of the assembly.
+- Even total degree, by hand: even and odd parts are each self-dual when sum k_i x_i = 0, and never dual to each other. Odd total degree is what makes matter dual to antimatter.
+- The commutation with the weak sl2 does not fix the parameter of the empty/full sl2: it stays free.
+- New Lean structure with exactly the axioms of def:quantum-observable-universe and a family of strands; no new paper definition.
