@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
         "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the name of the model changed: M_F(q) is called a weight universe (every axiom but N1), and the scope text says so. The parts that Lean proves (part 2 and the braidings) are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "a25dc4a95842",
+          "ts": "f39caddc1ea7",
+          "lean": "898bef275dc5",
+          "lean_statement": "8a3281b7cea7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a13-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "bc0b0a3cc51260ddd8151b25d891953de167f71c",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 0 blocks in surreal-and-period-foundations (PR #22357); mathematical statement and Lean equivalence unchanged."
       }
     ]
   }

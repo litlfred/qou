@@ -15,7 +15,7 @@
   "title": "Formal Jacobi triple product from bilateral Rothe stabilization",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
-    "papers/meqou-standard-model/blocks/prop-mtower-product-form"
+    "papers/meqou-geometry-and-mass/blocks/prop-q-dilogarithm-product-form"
   ],
   "cites": [
     "references/andrews1976",

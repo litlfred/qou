@@ -8,7 +8,7 @@ export default remark({
   uses: [
     "prop:hoefsmit-is-surreal-construction",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
-    "thm:conway-gonshor-sign-expansion",
+    "meqou-foundations:thm:surreal-conway-gonshor-expansion",
   ],
   cites: ["gonshor1986"],
   tags: [
