@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:50:43Z",
- "generatedBy": "preview-index.yml run 53218700099",
+ "generatedAt": "2027-01-01T23:53:44Z",
+ "generatedBy": "preview-index.yml run 53218912323",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -70,6 +70,23 @@
  },
  "prs": [
   {
+   "number": 22394,
+   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "b8c4d4941225c322f7a8e7784b451b63cc44f62a",
+   "branch": "claude/conjecture-lot-ntable-2027-01-01",
+   "updatedAt": "2027-01-01T23:51:54Z",
+   "createdAt": "2027-01-01T03:40:09Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
+   }
+  },
+  {
    "number": 22468,
    "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
    "stage": "draft",
@@ -97,38 +114,6 @@
    "thread": {}
   },
   {
-   "number": 22701,
-   "title": "The Standard Model axioms allow a Majorana neutrino mass",
-   "stage": "ready",
-   "labels": [],
-   "head": "c8ac1ac005b6a7aded22b8913670b1c0a9e5ceb0",
-   "branch": "claude/majorana-from-axioms-2027-01-01",
-   "updatedAt": "2027-01-01T23:49:34Z",
-   "createdAt": "2027-01-01T23:42:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEHpV6iuUmEvQJ7fVrZCTPv"
-   }
-  },
-  {
-   "number": 22698,
-   "title": "N12 names the Higgs object: restriction of scalars (owner tap; replaces #19567)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "e73e8dad3fb829f287912c5b2b2705f07c684146",
-   "branch": "claude/n12-higgs-object-clause-2027-01-01",
-   "updatedAt": "2027-01-01T23:49:23Z",
-   "createdAt": "2027-01-01T23:35:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
    "number": 22582,
    "title": "Figure: non-abelian Stokes on a charge line, as a braid and on tetrahedra",
    "stage": "draft",
@@ -141,33 +126,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo6AtNiPESeouxwAUg"
-   }
-  },
-  {
-   "number": 22703,
-   "title": "Lean: the organic bond scales are a free choice (scaling lemma)",
-   "stage": "ready",
-   "labels": [],
-   "head": "b0082d840c897e5855cb0060db6fba9d19e03c68",
-   "branch": "claude/orgbond-scales-free-2027-01-01",
-   "updatedAt": "2027-01-01T23:46:40Z",
-   "createdAt": "2027-01-01T23:46:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22696,
-   "title": "From a link diagram to Nahm's equation: a section, two figures, 13 mismatches settled",
-   "stage": "ready",
-   "labels": [],
-   "head": "68c7b5511076b949ee286fe630ad388fa338ae28",
-   "branch": "claude/nahm-page-2027-01-01",
-   "updatedAt": "2027-01-01T23:46:09Z",
-   "createdAt": "2027-01-01T23:28:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
    }
   },
   {
@@ -582,29 +540,6 @@
    "createdAt": "2027-01-01T13:45:04Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22394,
-   "title": "Conjecture lot (N-table worker): six blocks relabelled under the one-rule card; two Lean lemmas; verdict note",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "f0063893f72069aab1c1ec37c4dc72eaed27d5d5",
-   "branch": "claude/conjecture-lot-ntable-2027-01-01",
-   "updatedAt": "2027-01-01T13:42:01Z",
-   "createdAt": "2027-01-01T03:40:09Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
   },
   {
    "number": 22393,
