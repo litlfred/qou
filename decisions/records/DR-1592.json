@@ -46,7 +46,7 @@
   "effects": [
     {
       "kind": "file",
-      "ref": "`folio/quantum-observable-universe/meqou-volumes.ts`; manifest `quantum-observable-universe.ts` (Part banners Mechanics / Elements / Empirical Comparisons); `scripts/check-meqou-volumes.ts`; migration plan https://claude.ai/artifact/EVnFVFGkFi9n6nYVJGY3Fh; data `/mnt/project-files/volume-reorg-2026-"
+      "ref": "`folio/meqou-foundations/meqou-volumes.ts`; manifest `quantum-observable-universe.ts` (Part banners Mechanics / Elements / Empirical Comparisons); `scripts/check-meqou-volumes.ts`; migration plan https://claude.ai/artifact/EVnFVFGkFi9n6nYVJGY3Fh; data `/mnt/project-files/volume-reorg-2026-"
     }
   ],
   "decidedAt": "2026-12-18",

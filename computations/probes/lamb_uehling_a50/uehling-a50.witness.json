@@ -1,0 +1,49 @@
+{
+  "q0Anchor": "independent",
+  "contact_moment": "2/5",
+  "J": "5*pi/64",
+  "J_by_s": "5*pi/64",
+  "A": "pi/16",
+  "B": "pi/32",
+  "cert_L2": [
+    true,
+    "2*pi",
+    true,
+    "12*pi"
+  ],
+  "cert_L2_F2_as_preregistered": false,
+  "coefficients": {
+    "1S": {
+      "Za4": "-4/15",
+      "Za5": "5*pi/48"
+    },
+    "2S": {
+      "Za4": "-4/15",
+      "Za5": "5*pi/48"
+    },
+    "3S": {
+      "Za4": "-4/15",
+      "Za5": "5*pi/48"
+    },
+    "2P": {
+      "Za4": "0",
+      "Za5": "0"
+    }
+  },
+  "dE5_2S_minus_2P_MHz": "0.242546911455",
+  "dE5_arithmetic_error_bound_MHz": "7.80e-41",
+  "lamb_derived_before_MHz": "1050.559",
+  "lamb_derived_after_MHz": "1050.801547",
+  "experiment_MHz": "1057.845(9)",
+  "P2_held": true,
+  "P3_held": true,
+  "scriptFile": "computations/probes/lamb_uehling_a50/uehling_a50_probe.py",
+  "q0AnchorReason": "exact SymPy Uehling moments plus comparison-scale CODATA/Form-C MHz conversion; never reads q0",
+  "scriptHash": "b6335a996b15",
+  "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+  "engine": "sympy",
+  "computedAt": "2026-12-30T11:51:44.763645+00:00",
+  "durationMs": 0,
+  "engineVersion": "sympy 1.14.0"
+}

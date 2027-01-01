@@ -1,0 +1,1 @@
+The four panels follow the four cases of [the remark on the exceptional divisors](#rem:bring-and-exceptional-divisor). In the second panel opposite points of the circle are the same direction, so the curve through the point meets the sphere once.

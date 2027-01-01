@@ -17,6 +17,9 @@ Precision & anti-fit discipline:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from fractions import Fraction
 import json
@@ -109,6 +112,38 @@ def solve_form_b_alpha_inv(q_val: mp.mpf) -> mp.mpf:
         for _ in range(40):
             fa = -h_term * h2 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
             dfa = -three * h_term * h2 * (a ** 2) + two * h_term * a + t_term
+            da = fa / dfa
+            a -= da
+            if abs(da) < mp.mpf(10) ** (-82):
+                break
+        return +(one / a)
+
+
+def solve_form_c_alpha_inv(q_val: mp.mpf) -> mp.mpf:
+    """Solve the canonical Form C cubic for `alpha_EM^{-1}(q)` at 85 dps (owner card 2026-12-15;
+    alpha consumers moved from Form B to Form C on owner tap "All four now", 2026-12-26):
+    (c2 - H h^2) a^3 + H a^2 + T a - 1 = 0, c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi).
+    Conditional on AlphaEmTwoLoopBlochSchwingerClass (bean qou-l4t2)."""
+    with mp.workdps(85):
+        q = +mp.mpf(q_val)
+        one = mp.mpf(1)
+        two = mp.mpf(2)
+        three = mp.mpf(3)
+        four = mp.mpf(4)
+        eight = mp.mpf(8)
+        h = q - one / q
+        h2 = h * h
+        two_q = q + one / q
+        q9 = (q ** 9 - q ** (-9)) / h
+        q10 = (q ** 10 - q ** (-10)) / h
+        t_term = q * q9 * q10 + two / (three * mp.pi)
+        h_term = two_q / (eight * mp.pi)
+        c2 = h_term * (mp.zeta(3) - mp.polylog(3, q ** (-2))) / (eight * mp.pi)
+        c3 = c2 - h_term * h2
+        a = (-t_term + mp.sqrt(t_term * t_term + four * h_term)) / (two * h_term)
+        for _ in range(40):
+            fa = c3 * (a ** 3) + h_term * (a ** 2) + t_term * a - one
+            dfa = three * c3 * (a ** 2) + two * h_term * a + t_term
             da = fa / dfa
             a -= da
             if abs(da) < mp.mpf(10) ** (-82):
@@ -273,7 +308,7 @@ def main() -> int:
         u_mev = codata("atomic mass constant energy equivalent in mev").value
         m_pi_pm_mev = +mp.mpf(str(M_PI_PM_MEV_VALIDATION))
 
-        alpha_q_inv = solve_form_b_alpha_inv(q0)
+        alpha_q_inv = solve_form_c_alpha_inv(q0)
         alpha_q = one / alpha_q_inv
 
         r_pi_fm = hbar_c_mev_fm / m_pi_pm_mev
@@ -561,8 +596,8 @@ def main() -> int:
         # C12: Electroweak Cartan-weight network projection sin^2(theta_W)
         # Unification post-tau module trace boundary value: Tr(T_3^2) / Tr(Q^2) = 3/8 = 0.375
         sin2_tw_tree = three / mp.mpf(8)
-        # PDG 2024 MS-bar effective weak mixing angle at M_Z: 0.23122 +/- 0.00004
-        sin2_tw_mz_pdg = mp.mpf("0.23122")
+        # PDG 2024 MS-bar effective weak mixing angle at M_Z: 0.23129 +/- 0.00004
+        sin2_tw_mz_pdg = mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))
         sin2_tw_mz_unc = mp.mpf("0.00004")
         sin2_tw_rg_shift = sin2_tw_tree - sin2_tw_mz_pdg
 
@@ -589,7 +624,7 @@ def main() -> int:
         wb.add_parameter("hbar_q0", fmt(hbar_q0, dps=OUT_DPS))
         wb.add_parameter("two_q0", fmt(two_q0, dps=OUT_DPS))
         wb.add_parameter("markov_z_q0", fmt(z_markov, dps=OUT_DPS))
-        wb.add_parameter("alpha_EM_inv_FormB", fmt(alpha_q_inv, dps=OUT_DPS))
+        wb.add_parameter("alpha_EM_inv_FormC", fmt(alpha_q_inv, dps=OUT_DPS))
         wb.add_parameter("hbar_c_MeV_fm", fmt(hbar_c_mev_fm, dps=OUT_DPS))
         wb.add_parameter("r_pi_fm", fmt(r_pi_fm, dps=OUT_DPS))
         wb.add_parameter("r0_FCC_fm", fmt(r0_fcc_fm, dps=OUT_DPS))

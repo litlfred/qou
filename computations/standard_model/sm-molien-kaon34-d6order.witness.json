@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T15:38:38.198036+00:00",
-  "commitSha": "55ec30639dbfff8736bdc33ba1ba9f539886c35d",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-29T18:11:56.175592+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "esvm_1gen_molien_weyl_hilbert_d5_eq_2_and_d6_eq_84",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 49,
+  "durationMs": 37,
   "computation": "sm-molien-kaon34-d6order",
   "scriptFile": "sm_molien_kaon34_d6order_probe.py",
-  "scriptHash": "e0c2cd3d00ab",
-  "scriptCommitSha": "55ec30639dbfff8736bdc33ba1ba9f539886c35d",
+  "scriptHash": "b071fb8b767f",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -58,15 +58,12 @@
     "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
-    "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "cc1fee268a99b49a"
+    "mpmath": "1.3.0",
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -136,9 +133,9 @@
       "q_order_4_row28_29_heavy_H2_matching_u4": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
       "q_order_14_row30_31_patisalam_seesaw_u14": "0.000000001312823438415558794352564197620870782925179865811118880264247546188782009478926188092",
       "comparison_scale_benchmarks_from_mZ_GeV": {
-        "M_H2_k2_GeV": "1693.415200646603063111500065710713186499040405303421411280842175814663982285496942939",
-        "M_4C_k7_GeV": "2516706.811955273474400747222087000477639045726221237021651292380856254422403338001375",
-        "M_R_k14_GeV": "69459149899.13185828661503061298951317402009096062541125981342242086487960209929895655"
+        "M_H2_k2_GeV": "1693.422628916239051351405980550299756222057565708587479568246519572700446295876799397",
+        "M_4C_k7_GeV": "2516717.851644055524914081933153952944862561375479365193626524325955723456589663349725",
+        "M_R_k14_GeV": "69459454585.95286961648131337525373764977413655494288699296687667746301735275663438066"
       },
       "warsaw_84_to_qou_catalog_summary": {
         "direct_uv_chiral_threshold_row31_patisalam_lq": 2,

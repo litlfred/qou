@@ -24,6 +24,7 @@ from mpmath import mpf, nstr, workdps
 from qou_substrate.constants import M_E_MEV_STR
 from qou_substrate.exact import q0_ball
 from qou_substrate.witness import atomic_write_json  # noqa: E402  (fills engine/scriptFile/commitSha, I14)
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 # Exact arithmetic (strangler nonexact-compute, milestone qou-sdx0).  q0 is the proton pin
 # (owner card 2026-12-26 21:07Z, "Move to proton"; it was the muon pin
@@ -256,7 +257,7 @@ def main() -> None:
     }
     path = Path(__file__).with_name("shell-algorithm-qvalue.witness.json")
     atomic_write_json(path, out, indent=2, ensure_ascii=True)
-    print(json.dumps(out, indent=2))
+    print(json.dumps(out, indent=2, default=_mpf_strict_json_default))
 
 
 if __name__ == "__main__":

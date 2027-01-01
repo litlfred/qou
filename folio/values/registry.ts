@@ -417,7 +417,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       name: "vdw_cosh_2lambda",
       description:
         "cosh(2λ)=(q²+q⁻²)/2 — the retained bar-even carrier of the Hopf link.",
-      symbol: "\cosh 2\lambda",
+      symbol: "\\cosh 2\\lambda",
       witnessFile:
         "computations/vdw-pskew-sinh-probe.witness.json",
       witnessPath: "data.cosh_2lambda",
@@ -428,7 +428,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       name: "vdw_bar_odd_residual",
       description:
         "The van der Waals bar-odd residual sinh(2λ)·(e₊−e₋) (P_skew channel, exact).",
-      symbol: "\sinh(2\lambda)(e_+-e_-)",
+      symbol: "\\sinh(2\\lambda)(e_+-e_-)",
       witnessFile:
         "computations/vdw-pskew-sinh-probe.witness.json",
       witnessPath: "data.vdw_bar_odd_residual",
@@ -709,9 +709,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
         "Tower-summed (N → ∞) hadronic energy scale " +
         "E_0^full = E_0^(N=0) / (1 - ℏ_q²) ≈ 4.228 MeV.  Geometric " +
         "brane-tower closed form; framework-derived from CAL-1 + CAL-2.  " +
-        "Note: currently overshoots E_0^(cal) by +1.75% — the geometric-" +
-        "series direction is an open finding pending categorical Li_2^q " +
-        "derivation review (conj:alpha-k-categorical-closure).",
+        "Note: currently overshoots E_0^(cal) by +1.75% — the geometric " +
+        "series is posited: the Markov prefactors z^k resum to 1/(1 - z x), " +
+        "not 1/(1 - x) (prop:markov-prefactor-resummation).",
       symbol: "\\mathbf{E}_0^{\\text{full}}",
       witnessFile:
         "computations/q-beta-form-a-n1-extension.witness.json",
@@ -723,8 +723,9 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     E_0_full_li2q_MeV: Object.freeze({
       name: "E_0_full_li2q_MeV",
       description:
-        "Aether symmetric q-dilogarithm tower form, candidate " +
-        "closure for conj:alpha-k-categorical-closure: " +
+        "Aether symmetric q-dilogarithm tower form, posited; it " +
+        "is not the sum of the Markov prefactors " +
+        "(prop:markov-prefactor-resummation): " +
         "E_0^(full,Li2q) = E_0^(N=0) · (1 + (-Li_2^q(-ℏ_q²))) ≈ 4.227 MeV. " +
         "Bounded analog of the geometric series form. At the substrate " +
         "level (no atom), agrees with geometric to 0.012% — both " +
@@ -1892,7 +1893,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       description: "Derived two-loop Bloch-Schwinger inverse fine-structure constant alpha_EM(q_0)^(-1) (85-dps).",
       symbol: "\\alpha_{\\mathrm{EM}}(q_0)^{-1}",
       witnessFile: "computations/eightfold_way/cottingham-inelastic-polarizability.witness.json",
-      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormB_85dps",
+      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormC_85dps",
       defaultPrecision: 9,
       units: null,
     }),
@@ -3180,8 +3181,8 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     igw_ctf_roberts: Object.freeze({
       name: "igw_ctf_roberts",
-      description: "Exact closed-form Roberts variational Thomas-Fermi virial coefficient 1225 / (144 * (12*pi)^(2/3)).",
-      symbol: "c_{\\mathrm{TF}}^{\\mathrm{Rob}}",
+      description: "Exact closed-form variational Thomas-Fermi virial coefficient 1225 / (144 * (12*pi)^(2/3)).",
+      symbol: "c_{\\mathrm{TF}}^{\\mathrm{var}}",
       witnessFile: "computations/probes/inner-gamma-w-radiative-box-beta-probe.witness.json",
       witnessPath: "data.superallowed_00_and_atomic_electron_binding.roberts_thomas_fermi_virial_c_TF",
       defaultPrecision: 6,
@@ -3398,7 +3399,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     cab_exch_ft_ag_rc_rel_pct: Object.freeze({
       name: "cab_exch_ft_ag_rc_rel_pct",
-      description: "Relative residual (%) of Ft^AG against Hardy & Towner 2020 Ft = 3072.27(72) s.",
+      description: "Relative residual (%) of Ft^AG against Hardy & Towner 2020 Ft = 3072.24(1.85) s.",
       symbol: "\\delta\\mathcal{F}t^{\\mathrm{AG}}(\\%)",
       witnessFile: "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
       witnessPath: "data.cabibbo_su3_flavor_breaking.downstream_superallowed_Ft_and_tau_n.Ft_ademollo_gatto_with_inner_RC_rel_pct",
@@ -3580,10 +3581,10 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     ew_tri_vud_rel_pct: Object.freeze({
       name: "ew_tri_vud_rel_pct",
-      description: "Relative residual (%) of |V_ud^*(q_0)| against PDG 2024.",
+      description: "Relative residual (%) of |V_ud^*(q_0)| against Hardy--Towner 2020.",
       symbol: "\\delta |V_{ud}^\\star|(\\%)",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
-      witnessPath: "data.skew_cayley_3x3_ckm_unitarity.V_ud_star_rel_pct_vs_pdg2024",
+      witnessPath: "data.skew_cayley_3x3_ckm_unitarity.V_ud_star_rel_pct_vs_hardy_towner2020",
       defaultPrecision: 3,
       units: null,
     }),
@@ -3688,7 +3689,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     ew_tri_ft_star_rel_pct: Object.freeze({
       name: "ew_tri_ft_star_rel_pct",
-      description: "Relative residual (%) of Ft^*(q_0) against Hardy & Towner 2020 Ft = 3072.27(72) s.",
+      description: "Relative residual (%) of Ft^*(q_0) against Hardy & Towner 2020 Ft = 3072.24(1.85) s.",
       symbol: "\\delta\\mathcal{F}t^\\star(\\%)",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.correlated_ft_and_tau_n_evaluation.superallowed_Ft_comparison.skew_cayley_3x3_star.rel_pct",
@@ -3715,7 +3716,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     }),
     ew_tri_mean_be_shift_pct: Object.freeze({
       name: "ew_tri_mean_be_shift_pct",
-      description: "Mean Roberts Thomas-Fermi atomic electron-binding phase-space shift (%) across 8 superallowed beta+ emitters.",
+      description: "Mean variational Thomas-Fermi atomic electron-binding phase-space shift (%) across 8 superallowed beta+ emitters.",
       symbol: "\\overline{\\delta f_0^{\\mathrm{TF}}}(\\%)",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.correlated_ft_and_tau_n_evaluation.superallowed_Ft_comparison.mean_beta_plus_atomic_Be_phase_space_shift_pct",
@@ -3855,7 +3856,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
       description: "Derived two-loop Bloch-Schwinger inverse fine-structure constant alpha_EM(q_0)^(-1) (85-dps).",
       symbol: "\\alpha_{\\mathrm{EM}}(q_0)^{-1}",
       witnessFile: "computations/eightfold_way/cottingham-type-b-np-split.witness.json",
-      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormB_85dps",
+      witnessPath: "data.calibration_inputs.alpha_EM_inv_FormC_85dps",
       defaultPrecision: 9,
       units: null,
     }),

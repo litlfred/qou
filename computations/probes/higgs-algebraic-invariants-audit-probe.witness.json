@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T00:41:59.443545+00:00",
-  "commitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "computedAt": "2026-12-29T18:10:45.681683+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "symbolic_oqsu2_podles_and_jimbo_identities_exact",
@@ -46,11 +46,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 10,
   "computation": "higgs-algebraic-invariants-audit-probe",
   "scriptFile": "higgs_algebraic_invariants_audit_probe.py",
-  "scriptHash": "65a592fdc8a4",
-  "scriptCommitSha": "24c006edf90a6ff8682d0136c023c0a79a1d0957",
+  "scriptHash": "16964e19708e",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 60,
@@ -58,7 +58,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
+    "python": "3.13.18",
     "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
@@ -89,7 +89,7 @@
       "m_H_PDG2022_GeV": "125.25000000000000000000000000000000000000000000000000000000000000000000000000000",
       "lambda_H_PDG2022": "0.12938384443304824441154790968415370550221712552823494728752907052568433600016853",
       "m_H_over_M_W_PDG2024": "1.5578107036028727422943117512678986477406767766756419125734734201659342136042165",
-      "m_H_over_M_Z_PDG2024": "1.3729936965113677736885278261518013414104549302756076484083362211528760489364782",
+      "m_H_over_M_Z_PDG2024": "1.3729876738167302715269553011361144010176777646181515111637496161775672237575120",
       "m_H_over_v_PDG2024": "0.50848906493121010938674020653956730515659350724597579603578805399889726947661584"
     },
     "oqsu2_and_podles_exact_invariants_proton_q0": {

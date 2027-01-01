@@ -1,0 +1,77 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-finite-duality/relaxed-vertex-rounding",
+    "path": "folio/meqou-annexes/appendix-finite-duality/relaxed-vertex-rounding"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f6dbf42c3b70",
+          "ts": "d6ddfff74e3f",
+          "lean": "0ae937f3f1f9",
+          "lean_statement": "286e8c5a7407"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1935a1a17b97cf99bcd7a3ab26795e5752ee10ef",
+        "evidence": "Independent review agent compared statement and narrative proof against the Lean module named in authorNotes (2026-12-26, bean qou-tbue): statement matches hypotheses, quantifiers and base ring; every identity checked; narrative follows the Lean route; review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "745cf0c6679b",
+          "ts": "8be7bb472d2d",
+          "lean": "0ae937f3f1f9",
+          "lean_statement": "286e8c5a7407"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "7b94ac4788fbfde802cc46600751f33c0e321add",
+        "evidence": "Parts 1 to 5 unchanged: crossVal_eq, mixture, crossVal_le_iff_slope_le, slope_le_of_margin, crossVal_le_of_margin. Part 6 is exists_vertex_or_edge: finite candidates, weights nonnegative with positive total and nonnegative value, conclusion a feasible candidate or an edge with x_a < 0 < x_b, cleared as stated. The narrative proof is the Lean one: shift the costs, sum the pair costs with weights w_a w_b, all terms vanish, contradiction."
+      },
+      {
+        "field_hash": {
+          "md": "c5d6d5c44588",
+          "ts": "8be7bb472d2d",
+          "lean": "0ae937f3f1f9",
+          "lean_statement": "286e8c5a7407"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a0869fa9953f6a6a87c4960152d528184d7b811b",
+        "evidence": "Parts 1 to 5: crossVal_eq, mixture, crossVal_le_iff_slope_le, slope_le_of_margin, crossVal_le_of_margin; part 6: exists_vertex_or_edge. The page now states the strict order hypothesis that the Lean assumes (IsStrictOrderedRing)."
+      },
+      {
+        "field_hash": {
+          "md": "c5d6d5c44588",
+          "ts": "dd3a7911c185",
+          "lean": "8b244545cecb",
+          "lean_statement": "8049a0b3cd5d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a14f0ab2b0bd78ca66344c4359d62eb2c6793b24",
+        "evidence": "One Lean theorem states every item of the block, clause by clause as on the page; the written proof is unchanged and proves the same items."
+      }
+    ]
+  }
+}

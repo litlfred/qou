@@ -202,7 +202,7 @@ theorem level_unique_of_wenzlMarkovParam_eq {q : R} (hq0 : q ≠ 0)
   rw [e r, e s] at h
   have key : (q ^ 2) ^ r / levelBracket r (q ^ 2) = (q ^ 2) ^ s / levelBracket s (q ^ 2) := by
     have h2 := congrArg (fun x : R => x * q) h
-    simp only at h2
+    beta_reduce at h2
     rwa [div_mul_cancel₀ _ hq0, div_mul_cancel₀ _ hq0] at h2
   refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (pow_ne_zero 2 hq0) hgen
     (wenzlMarkovParam_spec hbr) ?_
@@ -218,8 +218,9 @@ specialises back to a statement about the weight the merged convention-D chain w
 theorem wenzlWeight_two_eq_ocneanuWeight (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (mu : YoungDiagram) :
     wenzlWeight 2 (q ^ 2) mu = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21 mu, wenzlWeight, levelBracket_two,
-    add_comm (1 : R) (q ^ 2)]
+  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq.isUnit hq21.isUnit mu
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
+  rw [hbr, wenzlWeight, levelBracket_two, add_comm (1 : R) (q ^ 2)]
 
 /-- **The level-2 Markov parameter is `q · z_D`.**
 

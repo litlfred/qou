@@ -255,12 +255,12 @@ theorem εLev_compat (i j : ℕ) (h : (ρ i).range ≤ (ρ j).range) :
 
 /-- **The transposition shadow** `AR → A1`, over `q ↦ 1`. -/
 noncomputable def εP : AR →ₐ[R] A1 :=
-  Subalgebra.iSupLift (fun n => (ρ n).range) ρ_range_mono.directed_le εLev εLev_compat AR rfl
+  Subalgebra.iSupLift (fun n => (ρ n).range) ρ_range_mono.directed_le εLev εLev_compat AR le_rfl
 
 theorem εP_ρ (n : ℕ) (x : Hecke R (qU : R) ((qU⁻¹ : Rˣ) : R) n) :
     εP ⟨ρ n x, ρ_mem_AR n x⟩ = ρ1 n x := by
   have h := Subalgebra.iSupLift_inclusion (K := fun n => (ρ n).range)
-    (dir := ρ_range_mono.directed_le) (f := εLev) (hf := εLev_compat) (T := AR) (hT := rfl)
+    (dir := ρ_range_mono.directed_le) (f := εLev) (hf := εLev_compat) (T := AR) (hT := le_rfl)
     ((ρ n).rangeRestrict x) (le_iSup (fun n => (ρ n).range) n)
   rw [εLev_ρ] at h
   exact h

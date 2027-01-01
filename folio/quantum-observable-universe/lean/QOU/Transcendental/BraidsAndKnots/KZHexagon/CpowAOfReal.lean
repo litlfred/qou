@@ -18,5 +18,5 @@ variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
 omit [CompleteSpace R] in
 theorem cpowA_ofReal (A : R) {t : ℝ} (ht : 0 < t) : cpowA A t = FuchsianAnalytic.tpow A t := by
   unfold cpowA FuchsianAnalytic.tpow
-  rw [← Complex.ofReal_log ht.le, Complex.coe_smul, NormedSpace.exp_eq_exp ℝ ℂ R]
+  rw [← Complex.ofReal_log ht.le, Complex.coe_smul]
 end QOU.KZ.KZHexagon

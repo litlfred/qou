@@ -43,7 +43,7 @@
     },
     {
       "kind": "file",
-      "ref": "qou-6ks0; `folio/quantum-observable-universe/mass-endomorphism/gb-spectral-sequence.{ts,md}` part (2); lean.ref `QOU.BraidKnot.gb_spectral_sequence_length`; remark rem:gb-spectral-sequence-first-page in fsh-guts `retired-blocks/2026-12-20-gb-first-page-promoted`"
+      "ref": "qou-6ks0; `folio/meqou-geometry-and-mass/mass-endomorphism/gb-spectral-sequence.{ts,md}` part (2); lean.ref `QOU.BraidKnot.gb_spectral_sequence_length`; remark rem:gb-spectral-sequence-first-page in fsh-guts `retired-blocks/2026-12-20-gb-first-page-promoted`"
     }
   ],
   "decidedAt": "2026-12-20",

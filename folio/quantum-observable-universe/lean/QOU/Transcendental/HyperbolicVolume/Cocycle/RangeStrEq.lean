@@ -39,7 +39,8 @@ theorem range_str_eq (σ : C(Bary (Fin 4), H3)) :
   let f : Bary (Fin 4) := ⟨fun i => ⟨μ i * (v i).t / S, div_nonneg (mul_nonneg (hμ i)
     (v i).pos.le) hS.le⟩, by
       apply NNReal.coe_injective
-      simp only [NNReal.coe_sum, NNReal.coe_mk, NNReal.coe_one]
+      refine (NNReal.coe_sum _ _).trans ?_
+      change ∑ i, μ i * (v i).t / S = 1
       rw [← Finset.sum_div]; exact div_self hS.ne'⟩
   have hcomb : comb v f = S⁻¹ • liftH p := by
     rw [hp, Finset.smul_sum]

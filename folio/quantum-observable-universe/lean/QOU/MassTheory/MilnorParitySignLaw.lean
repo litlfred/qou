@@ -43,14 +43,15 @@ input as a proved premise — a "conditional-proved ≠ premise-established" /
 Free parameters introduced: **0** (no fitted constant; the crossing pattern is a
 hypothesis discharged by proved/measured facts, not a wired number).
 
-Self-contained (imports `Mathlib.Tactic` only); the two source objects are restated
-as local `def`s and cited by PR number rather than imported (matches #4378 style,
-avoids building sibling oleans).
+The A=3 trace `tauBorromean`, its deficit closed form and its bound `< 1` are imported
+from `QOU.MassTheory.BorromeanThreeBodyCluster`; the A=4 value is a local `def`.
 
 -- Ref: [leitner2026] folio/quantum-observable-universe/lean/QOU/MassTheory/BorromeanThreeBodyCluster.lean (#4360; A=3 proved)
 -- Ref: [leitner2026] computations/deltalambda/a4-h12-brunnian-deficit-measure.witness.json (#4378; A=4 measured τ_L₄>1)
 -/
 import Mathlib.Tactic
+import MathlibExt.NestedCommutatorExactOrder
+import QOU.MassTheory.BorromeanThreeBodyCluster
 
 namespace QOU.MassTheory.MilnorParitySignLaw
 
@@ -63,19 +64,6 @@ theorem leadingOrder_three : leadingOrder 3 = 4 := rfl
 theorem leadingOrder_four : leadingOrder 4 = 6 := rfl
 
 /-! ### 2. A=3 (Borromean, #4360): order + sign PROVED from the closed form -/
-
-/-- The Borromean `H₃` Markov-trace closed form (restated from #4360's
-`QOU.MassTheory.BorromeanThreeBodyCluster.tauBorromean`):
-`τ_Borr(h) = (4 + h² − 3h⁴ − h⁶)/(h²+4)`, `h = q − q⁻¹`. -/
-noncomputable def tauBorromean (h : ℝ) : ℝ := (4 + h ^ 2 - 3 * h ^ 4 - h ^ 6) / (h ^ 2 + 4)
-
-/-- **Trace-deficit closed form** (from #4360): `1 − τ_Borr = h⁴(3 + h²)/(h² + 4)`. -/
-theorem one_sub_tauBorromean (h : ℝ) :
-    1 - tauBorromean h = h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := by
-  unfold tauBorromean
-  have hd : h ^ 2 + 4 ≠ 0 := by positivity
-  rw [eq_div_iff hd, sub_mul, one_mul, div_mul_cancel₀ _ hd]
-  ring
 
 /-- **A=3 order law, PROVED.**  The deficit factors as `h^(leadingOrder 3) · r(h)`
 with cofactor `r(h) = (3 + h²)/(h² + 4)` — the leading power is exactly
@@ -90,17 +78,6 @@ theorem borromean_deficit_order (h : ℝ) :
 Milnor order is genuine, not an accidental extra vanishing. -/
 theorem borromean_cofactor_pos_at_zero :
     (0 : ℝ) < (3 + (0 : ℝ) ^ 2) / ((0 : ℝ) ^ 2 + 4) := by norm_num
-
-/-- **A=3 sign, PROVED.**  `τ_Borr < 1` for `h ≠ 0` (physical regime `q ≠ 1`);
-hence the deficit `1 − τ_Borr > 0` and the cluster sign is `+`. -/
-theorem tauBorromean_lt_one {h : ℝ} (hh : h ≠ 0) : tauBorromean h < 1 := by
-  have hdef : 1 - tauBorromean h = h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := one_sub_tauBorromean h
-  have hh2 : 0 < h ^ 2 := by positivity
-  have h4 : 0 < h ^ 4 := by nlinarith [mul_pos hh2 hh2]
-  have hnum : 0 < h ^ 4 * (3 + h ^ 2) := mul_pos h4 (by positivity)
-  have hden : 0 < h ^ 2 + 4 := by positivity
-  have hpos : 0 < h ^ 4 * (3 + h ^ 2) / (h ^ 2 + 4) := div_pos hnum hden
-  linarith
 
 /-! ### 3. A=4 (Helium, #4378): the MEASURED inputs (cited, NOT proved) -/
 
@@ -217,7 +194,9 @@ the parity crossing pattern holds at *every* Brunnian order `A ≥ 2` and every
 nonzero `h`.  For the *actual* Brunnian Markov-trace family this asserts the
 universal alternation `sign(1 − τ_A) = (−1)^(A−1)`.
 
-This carrier has **NO instance** — the honest open state — because the pattern is
+The leading-order half is proved for every `A ≥ 3`
+(`milnor_parity_leading_sign`, below); the claim at every nonzero `h` is not.
+This carrier has **NO instance** — the honest open state — because the all-`h` pattern is
 confirmed at only two orders (A=3 PROVED, A=4 MEASURED; #4360/#4378) and no general
 topological derivation of the order law or the crossing sign exists in the corpus.
 Fabricating an instance would launder the two-point pattern into a universal claim
@@ -237,5 +216,38 @@ theorem sign_law_general {τ : ℕ → ℝ → ℝ} [hc : MilnorParitySignConjec
     (0 < E0 * (1 - τ A h) ↔ paritySign A = 1) ∧
       (E0 * (1 - τ A h) < 0 ↔ paritySign A = -1) :=
   sign_law_of_crossing (le_trans (by norm_num) hA) hE (hc.crossing A hA h hh)
+
+/-! ### 8. The parity sign of the leading coefficient — PROVED at ring level -/
+
+open MathlibExt in
+/-- **Parity sign of the leading coefficient (proved, ring level).** For `A ≥ 3`
+distinct strands, write the Jones quantum-trace deficit of the length-`A` nested
+commutator as `tr(K W) − tr K = h^(2(A−1)) · L` over `ℤ[q, q⁻¹]`. At `q = 1`,
+`2 L(1) = −paritySign A · N` with `N ≥ 1`. The normalised deficit `1 − τ_A` is
+`−(tr(K W) − tr K) / tr K`, so its leading coefficient has sign
+`paritySign A = (−1)^(A−1)`: the sign law holds to leading order in `h` for every
+`A ≥ 3`. The claim at every nonzero `h` is `MilnorParitySignConjecture`, still open. -/
+theorem milnor_parity_leading_sign {ι : Type*} [Fintype ι] [DecidableEq ι] (A : ℕ)
+    (hA : 3 ≤ A) (c : ℕ → ι) (hc : ∀ i j, i ≤ A - 1 → j ≤ A - 1 → c i = c j → i = j) :
+    ∃ (L : LaurentPolynomial ℤ) (N : ℤ),
+      FlipCommutator.qtr (FlipCommutator.kappa (ι := ι))
+          ((NestedCommutatorTrace.W (B := FlipCommutator.Cent (FlipCommutator.kappa (ι := ι)))
+            (FlipCommutator.guC FlipCommutator.kappa FlipCommutator.kappa_swap
+              (LaurentPolynomial.T 1) (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1))
+              FlipCommutator.laurent_hecke c) (A - 2) :
+            (FlipCommutator.Cent (FlipCommutator.kappa (ι := ι)))ˣ) :
+            FlipCommutator.Cent (FlipCommutator.kappa (ι := ι))) -
+        FlipCommutator.qtr (FlipCommutator.kappa (ι := ι))
+          (1 : FlipCommutator.Cent (FlipCommutator.kappa (ι := ι))) =
+        (LaurentPolynomial.T 1 - LaurentPolynomial.T (-1)) ^ (2 * (A - 1)) * L ∧
+      1 ≤ N ∧ 2 * FlipCommutator.ev1 L = -paritySign A * N := by
+  obtain ⟨n, rfl⟩ : ∃ n, A = n + 3 := ⟨A - 3, by omega⟩
+  obtain ⟨L, hL, N, hN, hφ, -⟩ := FlipCommutator.exact_order_jones c n
+    (fun i j hi hj => hc i j (by omega) (by omega))
+  refine ⟨L, N, ?_, hN, ?_⟩
+  · rw [show n + 3 - 2 = n + 1 by omega, show n + 3 - 1 = n + 2 by omega]
+    exact hL
+  · rw [hφ, paritySign, show n + 3 - 1 = n + 1 + 1 by omega, pow_succ]
+    ring
 
 end QOU.MassTheory.MilnorParitySignLaw

@@ -53,6 +53,12 @@ import json
 import pathlib
 import sys
 
+for _qou_anc in pathlib.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+
 import sympy as sp
 
 a, h = sp.symbols("alpha h")

@@ -4,7 +4,7 @@
  "note": "Refresh 2026-12-11: first full translation of MEQOU Vol I (quantum-universes, quantum-observable-universes, models-of-qous, lifting-and-descent). Agent translation; back-translated blind by separate agents that saw only the target text; adjudicated against the English by agents that never saw the target. Round 1: 220 strings drawn with seed 'vol1-refresh-2026-12-11'. Round 2: every round-1 string whose translation changed, plus a fresh sample (seed 'vol1-refresh-2026-12-11-round2'). Every drift ruling was fixed in the catalogue afterwards (fixedAfter=true); round-2 drift fixes were not themselves re-run. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-heat-equation-unique-proof.md",
    "line": 13,
    "segment": "quantum-observable-universes#756",
    "round": 1,
@@ -28,7 +28,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-eigenspaces-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-eigenspaces-su2.md",
    "line": 1,
    "segment": "lifting-and-descent#136",
    "round": 1,
@@ -52,7 +52,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-lifting-su2.md",
    "line": 10,
    "segment": "lifting-and-descent#492",
    "round": 1,
@@ -76,7 +76,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-heat-partition.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-dilog-heat-partition.md",
    "line": 1,
    "segment": "quantum-observable-universes#1099",
    "round": 1,
@@ -100,7 +100,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md",
+   "block": "folio/meqou-foundations/quantum-universes/haar-integral-hypotheses.md",
    "line": 10,
    "segment": "quantum-universes#310",
    "round": 1,
@@ -124,7 +124,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/crossing-application-chains.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/crossing-application-chains.md",
    "line": 1,
    "segment": "quantum-observable-universes#416",
    "round": 1,
@@ -148,7 +148,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md",
    "line": 4,
    "segment": "quantum-observable-universes#825",
    "round": 1,
@@ -174,7 +174,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dirac-square-varying-parameter-proof.md",
    "line": 5,
    "segment": "quantum-observable-universes#1156",
    "round": 1,
@@ -198,7 +198,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/tannaka-krein-reconstruction-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#851",
    "round": 1,
@@ -222,7 +222,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-interpretation.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/braiding-induced-ordering-interpretation.md",
    "line": 3,
    "segment": "quantum-observable-universes#1912",
    "round": 1,
@@ -246,7 +246,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/localized-knot.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/localized-knot.md",
    "line": 1,
    "segment": "lifting-and-descent#266",
    "round": 1,
@@ -270,7 +270,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/pawlowski-leitner-inner-product.md",
    "line": 1,
    "segment": "quantum-observable-universes#1112",
    "round": 1,
@@ -296,7 +296,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-flow-bridge.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-flow-bridge.md",
    "line": 1,
    "segment": "quantum-observable-universes#536",
    "round": 1,
@@ -320,7 +320,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.md",
    "line": 17,
    "segment": "quantum-observable-universes#394",
    "round": 1,
@@ -344,7 +344,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-jet.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-jet.md",
    "line": 21,
    "segment": "quantum-universes#573",
    "round": 1,
@@ -368,7 +368,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/tower-geometric-lower-bound.md",
    "line": 9,
    "segment": "lifting-and-descent#543",
    "round": 1,
@@ -392,7 +392,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-heat-equation-unique-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#241",
    "round": 1,
@@ -416,7 +416,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/archimedean-lifting-intro.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/archimedean-lifting-intro.md",
    "line": 5,
    "segment": "lifting-and-descent#784",
    "round": 1,
@@ -440,7 +440,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
    "line": 9,
    "segment": "quantum-observable-universes#1037",
    "round": 1,
@@ -464,7 +464,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dilog-pentagon-is-associator.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dilog-pentagon-is-associator.md",
    "line": 15,
    "segment": "quantum-observable-universes#291",
    "round": 1,
@@ -488,7 +488,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/classical-limit-obstruction-properties.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/classical-limit-obstruction-properties.md",
    "line": 1,
    "segment": "lifting-and-descent#476",
    "round": 1,
@@ -512,7 +512,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-laplacian-spectral-tower.md",
    "line": 9,
    "segment": "quantum-observable-universes#224",
    "round": 1,
@@ -536,7 +536,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/cosmological-limits.md",
+   "block": "folio/meqou-foundations/models-of-qous/cosmological-limits.md",
    "line": 17,
    "segment": "models-of-qous#147",
    "round": 1,
@@ -560,7 +560,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-lemma-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-lemma-su2.md",
    "line": 1,
    "segment": "lifting-and-descent#358",
    "round": 1,
@@ -584,7 +584,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/betti-harmonic-intro.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/betti-harmonic-intro.md",
    "line": 3,
    "segment": "lifting-and-descent#494",
    "round": 1,
@@ -608,7 +608,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 21,
    "segment": "quantum-observable-universes#235",
    "round": 1,
@@ -632,7 +632,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-involution.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-involution.md",
    "line": 5,
    "segment": "lifting-and-descent#574",
    "round": 1,
@@ -656,7 +656,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/hilbert-series-vertex-weight.md",
    "line": 17,
    "segment": "quantum-observable-universes#283",
    "round": 1,
@@ -680,7 +680,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/p-adic-realisation.md",
+   "block": "folio/meqou-foundations/models-of-qous/p-adic-realisation.md",
    "line": 5,
    "segment": "models-of-qous#144",
    "round": 1,
@@ -704,7 +704,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/step-geometric.md",
+   "block": "folio/meqou-foundations/models-of-qous/step-geometric.md",
    "line": 16,
    "segment": "models-of-qous#70",
    "round": 1,
@@ -730,7 +730,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/hochschild-homology.md",
+   "block": "folio/meqou-foundations/quantum-universes/hochschild-homology.md",
    "line": 9,
    "segment": "quantum-universes#185",
    "round": 1,
@@ -754,7 +754,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-C-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-C-proof.md",
    "line": 3,
    "segment": "lifting-and-descent#603",
    "round": 1,
@@ -778,7 +778,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-hamiltonian.md",
    "line": 21,
    "segment": "quantum-observable-universes#25",
    "round": 1,
@@ -802,7 +802,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 15,
    "segment": "quantum-observable-universes#420",
    "round": 1,
@@ -826,7 +826,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/quantum-gap-collapse.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/quantum-gap-collapse.md",
    "line": 4,
    "segment": "lifting-and-descent#47",
    "round": 1,
@@ -850,7 +850,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/hochschild-kummer-connection.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/hochschild-kummer-connection.md",
    "line": 9,
    "segment": "lifting-and-descent#316",
    "round": 1,
@@ -876,7 +876,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-emergence-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/su2-emergence-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1326",
    "round": 1,
@@ -900,7 +900,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#383",
    "round": 1,
@@ -924,7 +924,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-dq-squared-proof.md",
    "line": 17,
    "segment": "quantum-observable-universes#970",
    "round": 1,
@@ -948,7 +948,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/odd-dirac-square-laplacian.md",
    "line": 8,
    "segment": "quantum-observable-universes#513",
    "round": 1,
@@ -972,7 +972,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md",
+   "block": "folio/meqou-foundations/quantum-universes/frobenius-pairing.md",
    "line": 15,
    "segment": "quantum-universes#377",
    "round": 1,
@@ -996,7 +996,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md",
+   "block": "folio/meqou-foundations/models-of-qous/physical-units-gap-linear.md",
    "line": 3,
    "segment": "models-of-qous#96",
    "round": 1,
@@ -1020,7 +1020,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md",
+   "block": "folio/meqou-foundations/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md",
    "line": 6,
    "segment": "quantum-universes#365",
    "round": 1,
@@ -1044,7 +1044,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/simple-objects-V.md",
+   "block": "folio/meqou-foundations/quantum-universes/simple-objects-V.md",
    "line": 5,
    "segment": "quantum-universes#85",
    "round": 1,
@@ -1068,7 +1068,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/closed-diagram-observer-independence.md",
+   "block": "folio/meqou-foundations/quantum-universes/closed-diagram-observer-independence.md",
    "line": 3,
    "segment": "quantum-universes#122",
    "round": 1,
@@ -1092,7 +1092,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-setting-explicit.md",
    "line": 3,
    "segment": "lifting-and-descent#792",
    "round": 1,
@@ -1116,7 +1116,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dirac-square-varying-parameter-proof.md",
    "line": 7,
    "segment": "quantum-observable-universes#754",
    "round": 1,
@@ -1140,7 +1140,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-trace-properties-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-trace-properties-proof.md",
    "line": 3,
    "segment": "quantum-universes#175",
    "round": 1,
@@ -1164,7 +1164,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dq-squared-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dq-squared-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1370",
    "round": 1,
@@ -1188,7 +1188,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dq-squared-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-dq-squared-proof.md",
    "line": 9,
    "segment": "quantum-observable-universes#1256",
    "round": 1,
@@ -1212,7 +1212,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe-su2.md",
+   "block": "folio/meqou-foundations/quantum-universes/quantum-universe-su2.md",
    "line": 7,
    "segment": "quantum-universes#15",
    "round": 1,
@@ -1236,7 +1236,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-exp-entire-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-exp-entire-proof.md",
    "line": 5,
    "segment": "quantum-observable-universes#885",
    "round": 1,
@@ -1260,7 +1260,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-categorical-jet-proof.md",
    "line": 3,
    "segment": "lifting-and-descent#619",
    "round": 1,
@@ -1284,7 +1284,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/closed-diagram-frame-coinvariant.md",
+   "block": "folio/meqou-foundations/quantum-universes/closed-diagram-frame-coinvariant.md",
    "line": 6,
    "segment": "quantum-universes#432",
    "round": 1,
@@ -1308,7 +1308,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-emergence.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/su2-emergence.md",
    "line": 23,
    "segment": "quantum-observable-universes#761",
    "round": 1,
@@ -1332,7 +1332,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-triple-remark.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-triple-remark.md",
    "line": 3,
    "segment": "lifting-and-descent#490",
    "round": 1,
@@ -1356,7 +1356,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/tower-geometric-lower-bound-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/tower-geometric-lower-bound-proof.md",
    "line": 24,
    "segment": "lifting-and-descent#447",
    "round": 1,
@@ -1380,7 +1380,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening.md",
    "line": 22,
    "segment": "quantum-observable-universes#368",
    "round": 1,
@@ -1404,7 +1404,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/r-matrix-braiding.md",
    "line": 1,
    "segment": "quantum-observable-universes#1108",
    "round": 1,
@@ -1428,7 +1428,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/palatini-trace-reversal.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/palatini-trace-reversal.md",
    "line": 13,
    "segment": "quantum-observable-universes#674",
    "round": 1,
@@ -1452,7 +1452,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-connection-exists-braided.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-connection-exists-braided.md",
    "line": 1,
    "segment": "quantum-universes#213",
    "round": 1,
@@ -1476,7 +1476,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-charge-circle.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-charge-circle.md",
    "line": 11,
    "segment": "quantum-observable-universes#344",
    "round": 1,
@@ -1500,7 +1500,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/c-quantum-observable-universe.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/c-quantum-observable-universe.md",
    "line": 9,
    "segment": "quantum-observable-universes#1448",
    "round": 1,
@@ -1524,7 +1524,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-resolvent-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-resolvent-unique-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#833",
    "round": 1,
@@ -1548,7 +1548,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle-base-not-fibre.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/substrate-line-bundle-base-not-fibre.md",
    "line": 6,
    "segment": "quantum-observable-universes#86",
    "round": 1,
@@ -1572,7 +1572,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-interpretation.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-laplacian-interpretation.md",
    "line": 1,
    "segment": "quantum-observable-universes#1104",
    "round": 1,
@@ -1596,7 +1596,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-lifting-su2.md",
    "line": 22,
    "segment": "lifting-and-descent#97",
    "round": 1,
@@ -1620,7 +1620,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
    "line": 15,
    "segment": "quantum-observable-universes#1975",
    "round": 1,
@@ -1646,7 +1646,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-harmonic-particle.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-harmonic-particle.md",
    "line": 1,
    "segment": "quantum-observable-universes#264",
    "round": 1,
@@ -1670,7 +1670,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-4-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/qou-exists-axiom-4-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#165",
    "round": 1,
@@ -1694,7 +1694,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/physicist-translation.md",
+   "block": "folio/meqou-foundations/models-of-qous/physicist-translation.md",
    "line": 7,
    "segment": "models-of-qous#186",
    "round": 1,
@@ -1718,7 +1718,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/affine-chart-origin-of-i-and-q.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/affine-chart-origin-of-i-and-q.md",
    "line": 1,
    "segment": "quantum-observable-universes#247",
    "round": 1,
@@ -1742,7 +1742,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/laplace-fourier-wick-rotation.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/laplace-fourier-wick-rotation.md",
    "line": 7,
    "segment": "quantum-observable-universes#1460",
    "round": 1,
@@ -1766,7 +1766,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-stratified-reduction.md",
    "line": 48,
    "segment": "lifting-and-descent#110",
    "round": 1,
@@ -1790,7 +1790,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/qu-to-qou-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/qu-to-qou-su2.md",
    "line": 3,
    "segment": "lifting-and-descent#205",
    "round": 1,
@@ -1814,7 +1814,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-setting-explicit.md",
    "line": 3,
    "segment": "lifting-and-descent#206",
    "round": 1,
@@ -1840,7 +1840,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/higher-forms.md",
+   "block": "folio/meqou-foundations/quantum-universes/higher-forms.md",
    "line": 7,
    "segment": "quantum-universes#160",
    "round": 1,
@@ -1864,7 +1864,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-transform-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-laplace-transform-exists-proof.md",
    "line": 7,
    "segment": "quantum-observable-universes#561",
    "round": 1,
@@ -1888,7 +1888,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/jackson-q-bessel-contiguity-recurrence.md",
    "line": 1,
    "segment": "quantum-observable-universes#689",
    "round": 1,
@@ -1912,7 +1912,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/jones-markov-trace.md",
    "line": 3,
    "segment": "quantum-observable-universes#1895",
    "round": 1,
@@ -1936,7 +1936,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/rigid-monoidal-category.md",
+   "block": "folio/meqou-foundations/quantum-universes/rigid-monoidal-category.md",
    "line": 1,
    "segment": "quantum-universes#46",
    "round": 1,
@@ -1960,7 +1960,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-contact-universal-computer.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-contact-universal-computer.md",
    "line": 1,
    "segment": "quantum-observable-universes#1080",
    "round": 1,
@@ -1984,7 +1984,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.md",
+   "block": "folio/meqou-foundations/quantum-universes/coend-ribbon-functional.md",
    "line": 1,
    "segment": "quantum-universes#224",
    "round": 1,
@@ -2008,7 +2008,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-induced-ordering-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/braiding-induced-ordering-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1959",
    "round": 1,
@@ -2032,7 +2032,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding-structure-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/r-matrix-braiding-structure-proof.md",
    "line": 25,
    "segment": "quantum-observable-universes#1402",
    "round": 1,
@@ -2056,7 +2056,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/frobenius-relation-su2.md",
+   "block": "folio/meqou-foundations/quantum-universes/frobenius-relation-su2.md",
    "line": 11,
    "segment": "quantum-universes#97",
    "round": 1,
@@ -2080,7 +2080,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-hamiltonian.md",
    "line": 40,
    "segment": "quantum-observable-universes#820",
    "round": 1,
@@ -2104,7 +2104,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/categorical-archimedean-bridge-proof.md",
+   "block": "folio/meqou-foundations/models-of-qous/categorical-archimedean-bridge-proof.md",
    "line": 18,
    "segment": "models-of-qous#164",
    "round": 1,
@@ -2128,7 +2128,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-heat-equation-exists-proof.md",
    "line": 14,
    "segment": "quantum-observable-universes#294",
    "round": 1,
@@ -2152,7 +2152,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/frobenius-pairing-unique-proof.md",
    "line": 3,
    "segment": "quantum-universes#589",
    "round": 1,
@@ -2176,7 +2176,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-remark.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-dirac-operator-remark.md",
    "line": 5,
    "segment": "quantum-observable-universes#2023",
    "round": 1,
@@ -2200,7 +2200,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/step-archimedean.md",
+   "block": "folio/meqou-foundations/models-of-qous/step-archimedean.md",
    "line": 5,
    "segment": "models-of-qous#18",
    "round": 1,
@@ -2224,7 +2224,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/reeb-decomposition.md",
+   "block": "folio/meqou-foundations/models-of-qous/reeb-decomposition.md",
    "line": 1,
    "segment": "models-of-qous#78",
    "round": 1,
@@ -2248,7 +2248,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-radial-coordinate.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/substrate-radial-coordinate.md",
    "line": 11,
    "segment": "quantum-observable-universes#1988",
    "round": 1,
@@ -2272,7 +2272,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/braiding-eigenvalue-extraction-proof.md",
    "line": 11,
    "segment": "quantum-observable-universes#1010",
    "round": 1,
@@ -2296,7 +2296,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/markov-moves-trace-identities-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/markov-moves-trace-identities-proof.md",
    "line": 3,
    "segment": "quantum-universes#236",
    "round": 1,
@@ -2320,7 +2320,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-logarithm-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-logarithm-unique-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1960",
    "round": 1,
@@ -2344,7 +2344,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-reduction-zero.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-reduction-zero.md",
    "line": 8,
    "segment": "lifting-and-descent#224",
    "round": 1,
@@ -2368,7 +2368,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-q-ext-deriv-exists-proof.md",
    "line": 15,
    "segment": "quantum-observable-universes#1179",
    "round": 1,
@@ -2392,7 +2392,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/qou-exists-axiom-1-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1902",
    "round": 1,
@@ -2416,7 +2416,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-stratified-reduction.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-stratified-reduction.md",
    "line": 20,
    "segment": "lifting-and-descent#148",
    "round": 1,
@@ -2440,7 +2440,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/outro-quantum-observable-universes.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/outro-quantum-observable-universes.md",
    "line": 1,
    "segment": "quantum-observable-universes#1086",
    "round": 1,
@@ -2464,7 +2464,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/crossing-application-chains-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/crossing-application-chains-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#164",
    "round": 1,
@@ -2488,7 +2488,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-basis.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/pawlowski-leitner-basis.md",
    "line": 1,
    "segment": "quantum-observable-universes#473",
    "round": 1,
@@ -2512,7 +2512,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-lichnerowicz.md",
    "line": 1,
    "segment": "quantum-observable-universes#662",
    "round": 1,
@@ -2536,7 +2536,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-u1-five-roles.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-u1-five-roles.md",
    "line": 6,
    "segment": "quantum-observable-universes#113",
    "round": 1,
@@ -2560,7 +2560,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/jones-markov-trace.md",
    "line": 9,
    "segment": "quantum-observable-universes#1288",
    "round": 1,
@@ -2584,7 +2584,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/categorical-q-reeb-flow.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/categorical-q-reeb-flow.md",
    "line": 7,
    "segment": "lifting-and-descent#816",
    "round": 1,
@@ -2608,7 +2608,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/ccg-crossed-module-structure-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/ccg-crossed-module-structure-proof.md",
    "line": 11,
    "segment": "lifting-and-descent#495",
    "round": 1,
@@ -2632,7 +2632,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/frobenius-relation-su2.md",
+   "block": "folio/meqou-foundations/quantum-universes/frobenius-relation-su2.md",
    "line": 14,
    "segment": "quantum-universes#292",
    "round": 1,
@@ -2656,7 +2656,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe.md",
    "line": 1,
    "segment": "quantum-observable-universes#142",
    "round": 1,
@@ -2680,7 +2680,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-fermion-action.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/observation-fermion-action.md",
    "line": 7,
    "segment": "quantum-observable-universes#785",
    "round": 1,
@@ -2704,7 +2704,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-involution-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-involution-su2.md",
    "line": 1,
    "segment": "lifting-and-descent#340",
    "round": 1,
@@ -2728,7 +2728,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-connection-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-connection-unique-proof.md",
    "line": 1,
    "segment": "quantum-universes#285",
    "round": 1,
@@ -2752,7 +2752,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-1-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/qou-exists-axiom-1-proof.md",
    "line": 7,
    "segment": "quantum-observable-universes#819",
    "round": 1,
@@ -2776,7 +2776,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-lichnerowicz.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-lichnerowicz.md",
    "line": 12,
    "segment": "quantum-observable-universes#186",
    "round": 1,
@@ -2800,7 +2800,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-q-ext-deriv-unique-proof.md",
    "line": 11,
    "segment": "quantum-observable-universes#1234",
    "round": 1,
@@ -2824,7 +2824,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
    "line": 25,
    "segment": "quantum-observable-universes#523",
    "round": 1,
@@ -2848,7 +2848,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/simple-objects-V.md",
+   "block": "folio/meqou-foundations/quantum-universes/simple-objects-V.md",
    "line": 6,
    "segment": "quantum-universes#323",
    "round": 1,
@@ -2872,7 +2872,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-generic-ground-ring.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-generic-ground-ring.md",
    "line": 11,
    "segment": "quantum-observable-universes#1459",
    "round": 1,
@@ -2896,7 +2896,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring.md",
    "line": 13,
    "segment": "quantum-observable-universes#741",
    "round": 1,
@@ -2920,7 +2920,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md",
+   "block": "folio/meqou-foundations/quantum-universes/haar-integral-hypotheses.md",
    "line": 3,
    "segment": "quantum-universes#63",
    "round": 1,
@@ -2944,7 +2944,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-lemma-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-lemma-proof.md",
    "line": 3,
    "segment": "lifting-and-descent#437",
    "round": 1,
@@ -2968,7 +2968,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two.md",
    "line": 23,
    "segment": "quantum-observable-universes#911",
    "round": 1,
@@ -2992,7 +2992,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/loop-parameter-lift-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1939",
    "round": 1,
@@ -3016,7 +3016,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-hodge-star-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-hodge-star-unique-proof.md",
    "line": 1,
    "segment": "quantum-universes#360",
    "round": 1,
@@ -3040,7 +3040,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/archimedean-models-intro.md",
+   "block": "folio/meqou-foundations/models-of-qous/archimedean-models-intro.md",
    "line": 1,
    "segment": "models-of-qous#110",
    "round": 1,
@@ -3064,7 +3064,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-reduction-two.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-reduction-two.md",
    "line": 1,
    "segment": "lifting-and-descent#798",
    "round": 1,
@@ -3088,7 +3088,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md",
+   "block": "folio/meqou-foundations/models-of-qous/categorical-action-vs-chern-simons.md",
    "line": 16,
    "segment": "models-of-qous#119",
    "round": 1,
@@ -3112,7 +3112,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-monoidal.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-laplace-monoidal.md",
    "line": 7,
    "segment": "quantum-observable-universes#1213",
    "round": 1,
@@ -3136,7 +3136,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-q-heat-resolvent.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-laplace-q-heat-resolvent.md",
    "line": 1,
    "segment": "quantum-observable-universes#1271",
    "round": 1,
@@ -3160,7 +3160,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-laplacian-spectral-tower.md",
    "line": 1,
    "segment": "quantum-observable-universes#891",
    "round": 1,
@@ -3184,7 +3184,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/full-twist-twists-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/full-twist-twists-proof.md",
    "line": 7,
    "segment": "quantum-universes#61",
    "round": 1,
@@ -3208,7 +3208,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe-su2-table1-data.md",
+   "block": "folio/meqou-foundations/quantum-universes/quantum-universe-su2-table1-data.md",
    "line": 6,
    "segment": "quantum-universes#118",
    "round": 1,
@@ -3232,7 +3232,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/haar-integral-hypotheses.md",
+   "block": "folio/meqou-foundations/quantum-universes/haar-integral-hypotheses.md",
    "line": 1,
    "segment": "quantum-universes#336",
    "round": 1,
@@ -3256,7 +3256,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/involutive-structure.md",
+   "block": "folio/meqou-foundations/quantum-universes/involutive-structure.md",
    "line": 3,
    "segment": "quantum-universes#161",
    "round": 1,
@@ -3280,7 +3280,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-basis.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/pawlowski-leitner-basis.md",
    "line": 13,
    "segment": "quantum-observable-universes#428",
    "round": 1,
@@ -3304,7 +3304,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/complex-substrate-interpretation.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/complex-substrate-interpretation.md",
    "line": 7,
    "segment": "quantum-observable-universes#1295",
    "round": 1,
@@ -3328,7 +3328,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-fourier-transform-properties.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-fourier-transform-properties.md",
    "line": 1,
    "segment": "quantum-observable-universes#1973",
    "round": 1,
@@ -3352,7 +3352,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
    "line": 1,
    "segment": "quantum-observable-universes#1150",
    "round": 1,
@@ -3376,7 +3376,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-self-duality-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-self-duality-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#855",
    "round": 1,
@@ -3400,7 +3400,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring-proof.md",
    "line": 14,
    "segment": "quantum-observable-universes#742",
    "round": 1,
@@ -3424,7 +3424,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-power-expansion-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dirac-power-expansion-proof.md",
    "line": 9,
    "segment": "quantum-observable-universes#595",
    "round": 1,
@@ -3448,7 +3448,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-C-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-C-proof.md",
    "line": 7,
    "segment": "lifting-and-descent#399",
    "round": 1,
@@ -3472,7 +3472,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/motivic-galois-character-remark.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/motivic-galois-character-remark.md",
    "line": 3,
    "segment": "lifting-and-descent#118",
    "round": 1,
@@ -3496,7 +3496,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/fermion-boson-decomposition.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/fermion-boson-decomposition.md",
    "line": 1,
    "segment": "quantum-observable-universes#658",
    "round": 1,
@@ -3520,7 +3520,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/cosmological-limits.md",
+   "block": "folio/meqou-foundations/models-of-qous/cosmological-limits.md",
    "line": 8,
    "segment": "models-of-qous#34",
    "round": 1,
@@ -3544,7 +3544,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe.md",
+   "block": "folio/meqou-foundations/quantum-universes/quantum-universe.md",
    "line": 32,
    "segment": "quantum-universes#126",
    "round": 1,
@@ -3568,7 +3568,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/ontological-transcription-counting-ring.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/ontological-transcription-counting-ring.md",
    "line": 12,
    "segment": "quantum-observable-universes#275",
    "round": 1,
@@ -3592,7 +3592,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-condition-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-condition-proof.md",
    "line": 7,
    "segment": "lifting-and-descent#71",
    "round": 1,
@@ -3616,7 +3616,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/loop-parameter-lift.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/loop-parameter-lift.md",
    "line": 1,
    "segment": "quantum-observable-universes#720",
    "round": 1,
@@ -3640,7 +3640,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/arc-space-brane-tower.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/arc-space-brane-tower.md",
    "line": 10,
    "segment": "lifting-and-descent#642",
    "round": 1,
@@ -3664,7 +3664,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md",
+   "block": "folio/meqou-foundations/quantum-universes/quantum-universe-frobenius-pairing-unique-intro.md",
    "line": 5,
    "segment": "quantum-universes#423",
    "round": 1,
@@ -3688,7 +3688,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/unit-simplicity.md",
+   "block": "folio/meqou-foundations/quantum-universes/unit-simplicity.md",
    "line": 5,
    "segment": "quantum-universes#266",
    "round": 1,
@@ -3712,7 +3712,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/categorical-action-vs-chern-simons.md",
+   "block": "folio/meqou-foundations/models-of-qous/categorical-action-vs-chern-simons.md",
    "line": 18,
    "segment": "models-of-qous#41",
    "round": 1,
@@ -3736,7 +3736,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/pivotal-structures-torsor-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/pivotal-structures-torsor-proof.md",
    "line": 5,
    "segment": "quantum-universes#552",
    "round": 1,
@@ -3760,7 +3760,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/mass-energy-equivalence.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/mass-energy-equivalence.md",
    "line": 1,
    "segment": "lifting-and-descent#286",
    "round": 1,
@@ -3784,7 +3784,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-laplacian-spectral-tower-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-laplacian-spectral-tower-proof.md",
    "line": 9,
    "segment": "quantum-observable-universes#1946",
    "round": 1,
@@ -3808,7 +3808,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/hilbert-series-vertex-weight.md",
    "line": 16,
    "segment": "quantum-observable-universes#409",
    "round": 1,
@@ -3832,7 +3832,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/fibre-rank-naturality.md",
    "line": 15,
    "segment": "quantum-observable-universes#1216",
    "round": 1,
@@ -3856,7 +3856,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-categorical-jet-proof.md",
    "line": 9,
    "segment": "lifting-and-descent#569",
    "round": 1,
@@ -3880,7 +3880,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-physical-roles.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/observation-physical-roles.md",
    "line": 12,
    "segment": "quantum-observable-universes#957",
    "round": 1,
@@ -3904,7 +3904,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/chern-character.md",
+   "block": "folio/meqou-foundations/quantum-universes/chern-character.md",
    "line": 17,
    "segment": "quantum-universes#71",
    "round": 1,
@@ -3928,7 +3928,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-tate-squeeze.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-tate-squeeze.md",
    "line": 4,
    "segment": "quantum-observable-universes#98",
    "round": 1,
@@ -3952,7 +3952,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/higher-forms-su2.md",
+   "block": "folio/meqou-foundations/quantum-universes/higher-forms-su2.md",
    "line": 1,
    "segment": "quantum-universes#262",
    "round": 1,
@@ -3976,7 +3976,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/crossing-application-chains.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/crossing-application-chains.md",
    "line": 5,
    "segment": "quantum-observable-universes#47",
    "round": 1,
@@ -4000,7 +4000,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/markov-trace-ring-level.md",
    "line": 1,
    "segment": "quantum-observable-universes#714",
    "round": 1,
@@ -4024,7 +4024,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-q-ext-deriv-unique.md",
    "line": 10,
    "segment": "quantum-observable-universes#94",
    "round": 1,
@@ -4048,7 +4048,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/jones-markov-trace-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/jones-markov-trace-proof.md",
    "line": 19,
    "segment": "quantum-observable-universes#1285",
    "round": 1,
@@ -4072,7 +4072,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/symmetric-point-channel-collapse-proof.md",
+   "block": "folio/meqou-foundations/models-of-qous/symmetric-point-channel-collapse-proof.md",
    "line": 1,
    "segment": "models-of-qous#33",
    "round": 1,
@@ -4096,7 +4096,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/levi-generalisation.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/levi-generalisation.md",
    "line": 3,
    "segment": "quantum-observable-universes#758",
    "round": 1,
@@ -4120,7 +4120,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/odd-dirac-square-laplacian.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/odd-dirac-square-laplacian.md",
    "line": 18,
    "segment": "quantum-observable-universes#479",
    "round": 1,
@@ -4144,7 +4144,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe-remark.md",
    "line": 1,
    "segment": "quantum-observable-universes#127",
    "round": 1,
@@ -4168,7 +4168,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-tower-splitting-bring.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-tower-splitting-bring.md",
    "line": 1,
    "segment": "lifting-and-descent#305",
    "round": 1,
@@ -4192,7 +4192,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/full-twist-twists.md",
+   "block": "folio/meqou-foundations/quantum-universes/full-twist-twists.md",
    "line": 1,
    "segment": "quantum-universes#220",
    "round": 1,
@@ -4216,7 +4216,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-contact-universal-computer.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-contact-universal-computer.md",
    "line": 3,
    "segment": "quantum-observable-universes#267",
    "round": 1,
@@ -4240,7 +4240,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-chart-transition-semidirect.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-chart-transition-semidirect.md",
    "line": 9,
    "segment": "quantum-observable-universes#1206",
    "round": 1,
@@ -4264,7 +4264,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/beta-eq-ln-q-dictionary.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/beta-eq-ln-q-dictionary.md",
    "line": 7,
    "segment": "quantum-observable-universes#1457",
    "round": 1,
@@ -4288,7 +4288,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-laplace-three-contexts.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-laplace-three-contexts.md",
    "line": 1,
    "segment": "quantum-observable-universes#805",
    "round": 1,
@@ -4314,7 +4314,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-exists.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/substrate-parameter-exists.md",
    "line": 3,
    "segment": "quantum-observable-universes#913",
    "round": 1,
@@ -4338,7 +4338,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/step-physical.md",
+   "block": "folio/meqou-foundations/models-of-qous/step-physical.md",
    "line": 1,
    "segment": "models-of-qous#114",
    "round": 1,
@@ -4362,7 +4362,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-q-ext-deriv-unique.md",
    "line": 12,
    "segment": "quantum-observable-universes#544",
    "round": 1,
@@ -4386,7 +4386,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-connection-exists.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-connection-exists.md",
    "line": 3,
    "segment": "quantum-universes#227",
    "round": 1,
@@ -4410,7 +4410,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/reeb-primes-as-orbits.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/reeb-primes-as-orbits.md",
    "line": 7,
    "segment": "lifting-and-descent#142",
    "round": 1,
@@ -4434,7 +4434,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md",
+   "block": "folio/meqou-foundations/models-of-qous/spatial-realization-base-generality.md",
    "line": 1,
    "segment": "models-of-qous#129",
    "round": 1,
@@ -4460,7 +4460,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/weak-equiv-invariance.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/weak-equiv-invariance.md",
    "line": 1,
    "segment": "lifting-and-descent#270",
    "round": 1,
@@ -4484,7 +4484,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/irreducible-connection.md",
+   "block": "folio/meqou-foundations/models-of-qous/irreducible-connection.md",
    "line": 1,
    "segment": "models-of-qous#19",
    "round": 1,
@@ -4508,7 +4508,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/r-matrix-braiding.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/r-matrix-braiding.md",
    "line": 7,
    "segment": "quantum-observable-universes#944",
    "round": 1,
@@ -4532,7 +4532,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/frobenius-pairing.md",
+   "block": "folio/meqou-foundations/quantum-universes/frobenius-pairing.md",
    "line": 3,
    "segment": "quantum-universes#209",
    "round": 1,
@@ -4556,7 +4556,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/qou-exists-axiom-2-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/qou-exists-axiom-2-proof.md",
    "line": 17,
    "segment": "quantum-observable-universes#183",
    "round": 1,
@@ -4580,7 +4580,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-reeb.md",
    "line": 9,
    "segment": "quantum-observable-universes#982",
    "round": 1,
@@ -4604,7 +4604,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/germ-commutator-q-curvature-proof.md",
    "line": 13,
    "segment": "quantum-observable-universes#407",
    "round": 1,
@@ -4628,7 +4628,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/brane-boundary-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/brane-boundary-su2.md",
    "line": 16,
    "segment": "lifting-and-descent#72",
    "round": 1,
@@ -4652,7 +4652,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md",
+   "block": "folio/meqou-foundations/models-of-qous/spatial-realization-base-generality.md",
    "line": 12,
    "segment": "models-of-qous#251",
    "round": 1,
@@ -4676,7 +4676,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-resolvent.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-resolvent.md",
    "line": 7,
    "segment": "quantum-observable-universes#358",
    "round": 1,
@@ -4700,7 +4700,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-unique.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-dirac-operator-unique.md",
    "line": 1,
    "segment": "quantum-observable-universes#315",
    "round": 1,
@@ -4724,7 +4724,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/trace-prefix-causal-site-proof.md",
    "line": 21,
    "segment": "quantum-universes#127",
    "round": 1,
@@ -4748,7 +4748,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/trace-monoid-braid-words.md",
+   "block": "folio/meqou-foundations/quantum-universes/trace-monoid-braid-words.md",
    "line": 7,
    "segment": "quantum-universes#344",
    "round": 1,
@@ -4772,7 +4772,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/vacuum-state-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/vacuum-state-proof.md",
    "line": 7,
    "segment": "lifting-and-descent#233",
    "round": 1,
@@ -4796,7 +4796,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/brane-boundary-structure-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/brane-boundary-structure-proof.md",
    "line": 1,
    "segment": "lifting-and-descent#390",
    "round": 1,
@@ -4822,7 +4822,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-C.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-C.md",
    "line": 9,
    "segment": "lifting-and-descent#819",
    "round": 1,
@@ -4846,7 +4846,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-dilog-archimedean.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-dilog-archimedean.md",
    "line": 1,
    "segment": "quantum-observable-universes#804",
    "round": 1,
@@ -4870,7 +4870,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/hilbert-series-vertex-weight.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/hilbert-series-vertex-weight.md",
    "line": 18,
    "segment": "quantum-observable-universes#1909",
    "round": 1,
@@ -4894,7 +4894,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/algebraic-filter-physical.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/algebraic-filter-physical.md",
    "line": 4,
    "segment": "lifting-and-descent#93",
    "round": 1,
@@ -4918,7 +4918,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/fai-projector-coadjoint-orbit-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/fai-projector-coadjoint-orbit-proof.md",
    "line": 9,
    "segment": "quantum-observable-universes#37",
    "round": 1,
@@ -4942,7 +4942,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-hamiltonian.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-hamiltonian.md",
    "line": 39,
    "segment": "quantum-observable-universes#818",
    "round": 1,
@@ -4966,7 +4966,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-physical.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-physical.md",
    "line": 1,
    "segment": "quantum-observable-universes#1241",
    "round": 1,
@@ -4992,7 +4992,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/trace-prefix-causal-site.md",
+   "block": "folio/meqou-foundations/quantum-universes/trace-prefix-causal-site.md",
    "line": 3,
    "segment": "quantum-universes#17",
    "round": 1,
@@ -5016,7 +5016,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/pre-archimedean-figure-eight-bloch-class.md",
    "line": 18,
    "segment": "quantum-observable-universes#429",
    "round": 1,
@@ -5040,7 +5040,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/germ-commutator-q-curvature.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/germ-commutator-q-curvature.md",
    "line": 33,
    "segment": "quantum-observable-universes#2013",
    "round": 1,
@@ -5066,7 +5066,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-notation-su2.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-action-notation-su2.md",
    "line": 4,
    "segment": "quantum-observable-universes#487",
    "round": 1,
@@ -5090,7 +5090,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/i-as-braiding-orientation.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/i-as-braiding-orientation.md",
    "line": 5,
    "segment": "quantum-observable-universes#202",
    "round": 1,
@@ -5114,7 +5114,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-remark.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe-remark.md",
    "line": 9,
    "segment": "quantum-observable-universes#110",
    "round": 1,
@@ -5138,7 +5138,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/braiding-eigenvalue-extraction.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/braiding-eigenvalue-extraction.md",
    "line": 4,
    "segment": "quantum-observable-universes#1366",
    "round": 1,
@@ -5162,7 +5162,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-action-exists-proof.md",
    "line": 16,
    "segment": "quantum-observable-universes#1016",
    "round": 1,
@@ -5186,7 +5186,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-categorical-jet-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-categorical-jet-proof.md",
    "line": 11,
    "segment": "lifting-and-descent#829",
    "round": 1,
@@ -5210,7 +5210,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/algebraic-filter-physical.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/algebraic-filter-physical.md",
    "line": 1,
    "segment": "lifting-and-descent#618",
    "round": 1,
@@ -5234,7 +5234,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/spectral-chart-correspondence-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/spectral-chart-correspondence-proof.md",
    "line": 7,
    "segment": "quantum-observable-universes#306",
    "round": 1,
@@ -5258,7 +5258,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/aether-as-observer-colimit.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/aether-as-observer-colimit.md",
    "line": 27,
    "segment": "quantum-observable-universes#347",
    "round": 1,
@@ -5282,7 +5282,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/crossing-application-chains-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/crossing-application-chains-proof.md",
    "line": 7,
    "segment": "quantum-observable-universes#50",
    "round": 1,
@@ -5306,7 +5306,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-physical.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-physical.md",
    "line": 1,
    "segment": "quantum-observable-universes#1241",
    "round": 2,
@@ -5330,7 +5330,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/pawlowski-leitner-inner-product.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/pawlowski-leitner-inner-product.md",
    "line": 1,
    "segment": "quantum-observable-universes#1112",
    "round": 2,
@@ -5354,7 +5354,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/spatial-realization-base-generality.md",
+   "block": "folio/meqou-foundations/models-of-qous/spatial-realization-base-generality.md",
    "line": 1,
    "segment": "models-of-qous#129",
    "round": 2,
@@ -5378,7 +5378,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-setting-explicit.md",
    "line": 3,
    "segment": "lifting-and-descent#206",
    "round": 2,
@@ -5402,7 +5402,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/internal-coend-reflection-equation-algebra.md",
    "line": 15,
    "segment": "quantum-observable-universes#1975",
    "round": 2,
@@ -5426,7 +5426,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/two-layer-pre-vs-post-tau-readout.md",
    "line": 4,
    "segment": "quantum-observable-universes#825",
    "round": 2,
@@ -5452,7 +5452,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/hochschild-kummer-connection.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/hochschild-kummer-connection.md",
    "line": 9,
    "segment": "lifting-and-descent#316",
    "round": 2,
@@ -5476,7 +5476,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection-unique.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-q-connection-unique.md",
    "line": 9,
    "segment": "quantum-observable-universes#1360",
    "round": 2,
@@ -5500,7 +5500,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/heisenberg-commutator-prop-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/heisenberg-commutator-prop-proof.md",
    "line": 13,
    "segment": "quantum-observable-universes#590",
    "round": 2,
@@ -5524,7 +5524,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/calabi-yau.md",
+   "block": "folio/meqou-foundations/models-of-qous/calabi-yau.md",
    "line": 7,
    "segment": "models-of-qous#126",
    "round": 2,
@@ -5548,7 +5548,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/grothendieck-group-of-a-qou-remark.md",
+   "block": "folio/meqou-foundations/quantum-universes/grothendieck-group-of-a-qou-remark.md",
    "line": 9,
    "segment": "quantum-universes#586",
    "round": 2,
@@ -5572,7 +5572,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/brane-boundary.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/brane-boundary.md",
    "line": 1,
    "segment": "lifting-and-descent#267",
    "round": 2,
@@ -5596,7 +5596,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/filtered-dynamical-slice.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/filtered-dynamical-slice.md",
    "line": 4,
    "segment": "quantum-observable-universes#136",
    "round": 2,
@@ -5620,7 +5620,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-dirac-operator-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-dirac-operator-exists-proof.md",
    "line": 17,
    "segment": "quantum-observable-universes#1333",
    "round": 2,
@@ -5646,7 +5646,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-condition.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-condition.md",
    "line": 4,
    "segment": "lifting-and-descent#524",
    "round": 2,
@@ -5670,7 +5670,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/substrate-line-bundle.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/substrate-line-bundle.md",
    "line": 15,
    "segment": "quantum-observable-universes#806",
    "round": 2,
@@ -5694,7 +5694,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/cosimplicial-crossed-groupoid-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/cosimplicial-crossed-groupoid-proof.md",
    "line": 3,
    "segment": "lifting-and-descent#520",
    "round": 2,
@@ -5718,7 +5718,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/motivic-perpetual-obstruction-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/motivic-perpetual-obstruction-proof.md",
    "line": 9,
    "segment": "lifting-and-descent#553",
    "round": 2,
@@ -5742,7 +5742,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-square-varying-parameter.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dirac-square-varying-parameter.md",
    "line": 14,
    "segment": "quantum-observable-universes#2012",
    "round": 2,
@@ -5766,7 +5766,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/qu-to-qou-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/qu-to-qou-su2.md",
    "line": 1,
    "segment": "lifting-and-descent#360",
    "round": 2,
@@ -5790,7 +5790,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/non-archimedean-models-intro.md",
+   "block": "folio/meqou-foundations/models-of-qous/non-archimedean-models-intro.md",
    "line": 3,
    "segment": "models-of-qous#146",
    "round": 2,
@@ -5814,7 +5814,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-reeb-derivation-su2.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-reeb-derivation-su2.md",
    "line": 7,
    "segment": "quantum-observable-universes#941",
    "round": 2,
@@ -5838,7 +5838,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/fibre-rank-naturality.md",
    "line": 11,
    "segment": "quantum-observable-universes#1229",
    "round": 2,
@@ -5862,7 +5862,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/physical-units-gap-linear.md",
+   "block": "folio/meqou-foundations/models-of-qous/physical-units-gap-linear.md",
    "line": 1,
    "segment": "models-of-qous#171",
    "round": 2,
@@ -5886,7 +5886,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/c-quantum-universe.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/c-quantum-universe.md",
    "line": 9,
    "segment": "quantum-observable-universes#1084",
    "round": 2,
@@ -5910,7 +5910,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/base-field-independence.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/base-field-independence.md",
    "line": 1,
    "segment": "quantum-observable-universes#242",
    "round": 2,
@@ -5934,7 +5934,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-physical-roles.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/observation-physical-roles.md",
    "line": 1,
    "segment": "quantum-observable-universes#1403",
    "round": 2,
@@ -5958,7 +5958,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/markov-trace-ring-level.md",
    "line": 7,
    "segment": "quantum-observable-universes#763",
    "round": 2,
@@ -5982,7 +5982,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/kummer-filtration-obstruction.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/kummer-filtration-obstruction.md",
    "line": 1,
    "segment": "lifting-and-descent#583",
    "round": 2,
@@ -6006,7 +6006,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/closed-diagram-observer-independence-proof.md",
+   "block": "folio/meqou-foundations/quantum-universes/closed-diagram-observer-independence-proof.md",
    "line": 3,
    "segment": "quantum-universes#187",
    "round": 2,
@@ -6030,7 +6030,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/frobenius-hopf-substrate-remark.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/frobenius-hopf-substrate-remark.md",
    "line": 9,
    "segment": "quantum-observable-universes#371",
    "round": 2,
@@ -6054,7 +6054,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/quantum-gauge-group.md",
    "line": 5,
    "segment": "quantum-observable-universes#1291",
    "round": 2,
@@ -6078,7 +6078,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/ccg-cosimplicial-identities-remark.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/ccg-cosimplicial-identities-remark.md",
    "line": 1,
    "segment": "lifting-and-descent#157",
    "round": 2,
@@ -6102,7 +6102,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/volume-from-rigidity.md",
    "line": 8,
    "segment": "quantum-observable-universes#909",
    "round": 2,
@@ -6126,7 +6126,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/unit-circle-photonic-sector.md",
+   "block": "folio/meqou-foundations/models-of-qous/unit-circle-photonic-sector.md",
    "line": 9,
    "segment": "models-of-qous#11",
    "round": 2,
@@ -6152,7 +6152,7 @@
    "fixedAfter": true
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/dirac-power-expansion.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/dirac-power-expansion.md",
    "line": 16,
    "segment": "quantum-observable-universes#1958",
    "round": 2,
@@ -6176,7 +6176,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/spin-labels-su2.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/spin-labels-su2.md",
    "line": 16,
    "segment": "quantum-observable-universes#118",
    "round": 2,
@@ -6200,7 +6200,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-fermion-action.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/observation-fermion-action.md",
    "line": 1,
    "segment": "quantum-observable-universes#1094",
    "round": 2,
@@ -6224,7 +6224,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-condition-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-lifting-condition-su2.md",
    "line": 7,
    "segment": "lifting-and-descent#582",
    "round": 2,
@@ -6248,7 +6248,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/jet-prolongation-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/jet-prolongation-su2.md",
    "line": 19,
    "segment": "lifting-and-descent#519",
    "round": 2,
@@ -6272,7 +6272,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/skew-poisson-integration-proof.md",
+   "block": "folio/meqou-foundations/models-of-qous/skew-poisson-integration-proof.md",
    "line": 3,
    "segment": "models-of-qous#37",
    "round": 2,
@@ -6296,7 +6296,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/scheme-notation.md",
+   "block": "folio/meqou-foundations/quantum-universes/scheme-notation.md",
    "line": 16,
    "segment": "quantum-universes#569",
    "round": 2,
@@ -6320,7 +6320,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-setting-explicit.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-setting-explicit.md",
    "line": 9,
    "segment": "lifting-and-descent#502",
    "round": 2,
@@ -6344,7 +6344,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/blowup-cohomological-address.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/blowup-cohomological-address.md",
    "line": 1,
    "segment": "lifting-and-descent#313",
    "round": 2,
@@ -6368,7 +6368,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening.md",
    "line": 20,
    "segment": "quantum-observable-universes#185",
    "round": 2,
@@ -6392,7 +6392,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/vacuum-monoid.md",
+   "block": "folio/meqou-foundations/quantum-universes/vacuum-monoid.md",
    "line": 12,
    "segment": "quantum-universes#163",
    "round": 2,
@@ -6416,7 +6416,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/q-heat-equation-unique-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/q-heat-equation-unique-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#404",
    "round": 2,
@@ -6440,7 +6440,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/weight-decomposition-su2.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/weight-decomposition-su2.md",
    "line": 3,
    "segment": "quantum-observable-universes#449",
    "round": 2,
@@ -6464,7 +6464,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-bundle-remark.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-bundle-remark.md",
    "line": 1,
    "segment": "quantum-observable-universes#1391",
    "round": 2,
@@ -6488,7 +6488,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-characters-and-quantum-dimension.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/su2-characters-and-quantum-dimension.md",
    "line": 17,
    "segment": "quantum-observable-universes#1386",
    "round": 2,
@@ -6512,7 +6512,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/markov-trace-ring-level-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1345",
    "round": 2,
@@ -6536,7 +6536,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/quantum-universe-exists.md",
+   "block": "folio/meqou-foundations/quantum-universes/quantum-universe-exists.md",
    "line": 1,
    "segment": "quantum-universes#421",
    "round": 2,
@@ -6560,7 +6560,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/descent-reduction.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/descent-reduction.md",
    "line": 4,
    "segment": "lifting-and-descent#104",
    "round": 2,
@@ -6584,7 +6584,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/calabi-yau.md",
+   "block": "folio/meqou-foundations/models-of-qous/calabi-yau.md",
    "line": 1,
    "segment": "models-of-qous#47",
    "round": 2,
@@ -6608,7 +6608,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/markov-trace-ring-level-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/markov-trace-ring-level-proof.md",
    "line": 5,
    "segment": "quantum-observable-universes#1427",
    "round": 2,
@@ -6632,7 +6632,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-lifting-proof.md",
    "line": 3,
    "segment": "lifting-and-descent#828",
    "round": 2,
@@ -6656,7 +6656,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/models-of-qous/main-commutative-diagram.md",
+   "block": "folio/meqou-foundations/models-of-qous/main-commutative-diagram.md",
    "line": 1,
    "segment": "models-of-qous#88",
    "round": 2,
@@ -6680,7 +6680,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/qu-to-qou-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/qu-to-qou-proof.md",
    "line": 5,
    "segment": "lifting-and-descent#239",
    "round": 2,
@@ -6704,7 +6704,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/woronowicz-3d-kostant-quillen-bismut-spinor.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/woronowicz-3d-kostant-quillen-bismut-spinor.md",
    "line": 21,
    "segment": "quantum-observable-universes#219",
    "round": 2,
@@ -6728,7 +6728,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/observation-energy-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/observation-energy-proof.md",
    "line": 15,
    "segment": "quantum-observable-universes#815",
    "round": 2,
@@ -6752,7 +6752,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/pivotal-structures-torsor.md",
+   "block": "folio/meqou-foundations/quantum-universes/pivotal-structures-torsor.md",
    "line": 5,
    "segment": "quantum-universes#364",
    "round": 2,
@@ -6776,7 +6776,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/yekutieli-lifting-condition-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/yekutieli-lifting-condition-su2.md",
    "line": 13,
    "segment": "lifting-and-descent#585",
    "round": 2,
@@ -6800,7 +6800,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/braid-action-tensor.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/braid-action-tensor.md",
    "line": 1,
    "segment": "quantum-observable-universes#642",
    "round": 2,
@@ -6824,7 +6824,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-action-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-action-exists-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#1153",
    "round": 2,
@@ -6848,7 +6848,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/brane-boundary-structure-proof.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/brane-boundary-structure-proof.md",
    "line": 7,
    "segment": "lifting-and-descent#21",
    "round": 2,
@@ -6872,7 +6872,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/lifting-and-descent/qu-to-qou-su2.md",
+   "block": "folio/meqou-foundations/lifting-and-descent/qu-to-qou-su2.md",
    "line": 5,
    "segment": "lifting-and-descent#15",
    "round": 2,
@@ -6896,7 +6896,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/categorical-coordinate-ring-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/categorical-coordinate-ring-proof.md",
    "line": 11,
    "segment": "quantum-observable-universes#1110",
    "round": 2,
@@ -6920,7 +6920,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-universes/categorical-connection-su2.md",
+   "block": "folio/meqou-foundations/quantum-universes/categorical-connection-su2.md",
    "line": 11,
    "segment": "quantum-universes#391",
    "round": 3,
@@ -6944,7 +6944,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two.md",
    "line": 4,
    "segment": "quantum-observable-universes#66",
    "round": 3,
@@ -6968,7 +6968,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/reeb-su2.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/reeb-su2.md",
    "line": 1,
    "segment": "quantum-observable-universes#431",
    "round": 3,
@@ -6992,7 +6992,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/first-step-causal-glide-and-spiroid-opening-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#454",
    "round": 3,
@@ -7016,7 +7016,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universe-exists-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/quantum-observable-universe-exists-proof.md",
    "line": 8,
    "segment": "quantum-observable-universes#501",
    "round": 3,
@@ -7040,7 +7040,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 17,
    "segment": "quantum-observable-universes#539",
    "round": 3,
@@ -7064,7 +7064,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/su2-volume-from-rigidity.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/su2-volume-from-rigidity.md",
    "line": 1,
    "segment": "quantum-observable-universes#555",
    "round": 3,
@@ -7088,7 +7088,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/transcription-fibre-rank-two-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/transcription-fibre-rank-two-proof.md",
    "line": 7,
    "segment": "quantum-observable-universes#587",
    "round": 3,
@@ -7112,7 +7112,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 13,
    "segment": "quantum-observable-universes#899",
    "round": 3,
@@ -7136,7 +7136,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/tannaka-krein-reconstruction.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/tannaka-krein-reconstruction.md",
    "line": 10,
    "segment": "quantum-observable-universes#915",
    "round": 3,
@@ -7160,7 +7160,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 9,
    "segment": "quantum-observable-universes#989",
    "round": 3,
@@ -7184,7 +7184,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 3,
    "segment": "quantum-observable-universes#1011",
    "round": 3,
@@ -7208,7 +7208,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 5,
    "segment": "quantum-observable-universes#1018",
    "round": 3,
@@ -7232,7 +7232,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 11,
    "segment": "quantum-observable-universes#1026",
    "round": 3,
@@ -7258,7 +7258,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 1,
    "segment": "quantum-observable-universes#1254",
    "round": 3,
@@ -7282,7 +7282,7 @@
    "fixedAfter": false
   },
   {
-   "block": "folio/quantum-observable-universe/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
+   "block": "folio/meqou-foundations/quantum-observable-universes/adelic-reeb-restricted-product-proof.md",
    "line": 15,
    "segment": "quantum-observable-universes#1969",
    "round": 3,

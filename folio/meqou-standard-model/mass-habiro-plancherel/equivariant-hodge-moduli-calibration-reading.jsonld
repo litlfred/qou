@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-equivariant-hodge-moduli-calibration-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:equivariant-hodge-moduli-calibration-reading",
+  "kind": "remark",
+  "title": "The three-parameter count and the calibrations",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-equivariant-hodge-moduli-three-parameters",
+    "papers/meqou-standard-model/blocks/conj-calibration-cohomology-alignment"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-equivariant-hodge-moduli-three-parameters",
+  "text": "equivariant-hodge-moduli-calibration-reading.md",
+  "provenance": "authored"
+}

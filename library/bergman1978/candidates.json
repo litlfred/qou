@@ -24,16 +24,17 @@
  "summary": {
   "candidates": 3,
   "by_kind": {
-   "result": 3
+   "result": 2,
+   "theorem": 1
   },
   "formalization_candidates": 2
  },
  "candidates": [
   {
-   "kind": "result",
-   "source_kind": "result",
-   "number": null,
-   "name": null,
+   "kind": "theorem",
+   "source_kind": "theorem",
+   "number": "1.2",
+   "name": "Diamond Lemma",
    "statement": "Diamond Lemma: over a commutative ring k, for a set S of rules rewriting a word to an element of the free algebra, and a semigroup partial order on words that is compatible with S and has the descending chain condition, these are equivalent: every overlap and inclusion ambiguity of S resolves; every ambiguity resolves relative to the order; every element has a unique reduced form; the irreducible words give a k-basis of the quotient by the ideal of S.",
    "section_file": null,
    "section_title": "Section 1, Theorem 1.2",
@@ -43,7 +44,7 @@
    "evidence_kind": "proof",
    "claim_domain": "math",
    "formalization_candidate": true,
-   "formalization_note": "Formalised in this folio as the UGB main theorem (unital-groebner-bases:thm:ugb-main) and used by the Hecke normal form (def:hecke-normal-form).",
+   "formalization_note": "Proved in Lean in the source's generality (partial orders, all four conditions, any commutative ring): BergmanDiamond.diamond_lemma in folio/quantum-observable-universe/lean/MathlibExt/BergmanDiamondLemma.lean, with the basis of irreducible words (irreducibleBasis). The case of a total order is the UGB main theorem (unital-groebner-bases:thm:ugb-main), used by the Hecke normal form (def:hecke-normal-form).",
    "route_to": "formalizer",
    "fair_use": "paraphrase in this folio's words with locator; no text of the source kept"
   },

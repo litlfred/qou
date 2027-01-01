@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T02:09:03.613221+00:00",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "computedAt": "2027-01-01T02:01:25.456633+00:00",
+  "commitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "assertions": [
     {
       "name": "at_least_one_candidate_respects_c2_structural",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 624,
+  "durationMs": 411,
   "computation": "qbeta-symbolic-tbeta-ck4-8-probe",
   "scriptFile": "qbeta_symbolic_tbeta_ck4_8_probe.py",
-  "scriptHash": "c8d347e7bf95",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "f0d7ca03ec8d",
+  "scriptCommitSha": "5bc610b521bdda8db3b103edb8a91e0f95c3d517",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -160,5 +160,7 @@
       "next_step": "probe 6.d' — build Hoefsmit-rep ρ_λ(𝓑₃) per Wedderburn block, form net(T_w), take Tr symbolically for exact unbiased c_4..c_8",
       "cross_anchor": "all bounded candidates q-stable (swing ~1e-8)"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "evaluates symbolic T_beta operator candidates and cross-anchor swing at both q_at(85) and q_muon_at(85)"
 }

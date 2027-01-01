@@ -1,6 +1,9 @@
 import Mathlib.Probability.Distributions.Gaussian.Real
 import QOU.MassTheory.SWJacksonMomentFactorization
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `SWGaussianLogNormalMoments`, step 1 of 3: `integral_exp_nat_mul_swGaussian`
 
@@ -34,7 +37,10 @@ theorem integral_exp_nat_mul_swGaussian (v : ℝ) (hv : 1 ≤ v) (k : ℕ) :
   have hv0 : 0 < v := lt_of_lt_of_le one_pos hv
   rw [← exp_log (pow_pos hv0 (k.choose 2)), log_pow, Nat.cast_choose_two]
   congr 1
-  simp only [NNReal.coe_mk]
-  ring
+  first
+    | (simp only [NNReal.coe_mk]; ring)
+    | (erw [NNReal.coe_mk]; ring)
+    | (simp; ring)
+    | (norm_num; ring)
 
 end QOU.Archimedean.SWGaussianLogNormalMoments

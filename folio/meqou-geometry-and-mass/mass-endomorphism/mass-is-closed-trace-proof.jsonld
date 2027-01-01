@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-mass-is-closed-trace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-is-closed-trace",
+  "kind": "proof",
+  "title": "Proof that the mass on an inner endomorphism algebra is the closed trace",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-mass-is-closed-trace"
+  ],
+  "text": "mass-is-closed-trace-proof.md",
+  "provenance": "authored"
+}

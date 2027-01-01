@@ -22,8 +22,9 @@ attribute [local instance] mobiusAction
 translates. -/
 theorem exists_invariant_extension {Γ : Subgroup SL2C} [Countable Γ] {D : Set (Fin 3 → ℝ)} (h : IsFundamentalDomain Γ D hypVolume)
     {A N : Set (Fin 3 → ℝ)} (hA : IsCompact A) (hAN : A ⊆ N) (hN : IsOpen N) (hNU : N ⊆ upperHalfSpace)
-    (hdis : ∀ γ : Γ, ∀ p ∈ N, γ • p ∈ N → γ = 1) {f : (Fin 3 → ℝ) → ℝ} (hf : ContDiff ℝ 1 f) (hfA : ∀ p, f p ≠ 0 → p ∈ A) (hf0 : ∀ p, 0 ≤ f p) :
-    ∃ F : (Fin 3 → ℝ) → ℝ, ContDiffOn ℝ 1 F upperHalfSpace ∧ (∀ γ : Γ, ∀ p, F (γ • p) = F p) ∧ (∀ p, 0 ≤ F p) ∧
+    (hdis : ∀ γ : Γ, ∀ p ∈ N, γ • p ∈ N → γ = 1) {m : ℕ∞} {f : (Fin 3 → ℝ) → ℝ} (hf : ContDiff ℝ m f)
+    (hfA : ∀ p, f p ≠ 0 → p ∈ A) (hf0 : ∀ p, 0 ≤ f p) (hm : (m : WithTop ℕ∞) ≤ 2 := by norm_num) :
+    ∃ F : (Fin 3 → ℝ) → ℝ, ContDiffOn ℝ m F upperHalfSpace ∧ (∀ γ : Γ, ∀ p, F (γ • p) = F p) ∧ (∀ p, 0 ≤ F p) ∧
       (∀ γ : Γ, ∀ p, γ • p ∈ N → F p = f (γ • p)) ∧ ∀ p, F p ≠ 0 → ∃ γ : Γ, γ • p ∈ A := by
   have huniq : ∀ (γ δ : Γ) (p : Fin 3 → ℝ), γ • p ∈ N → δ • p ∈ N → γ = δ := fun γ δ p h1 h2 => by
     have h3 := hdis (δ * γ⁻¹) (γ • p) h1 (by rwa [mul_smul, inv_smul_smul])
@@ -45,7 +46,7 @@ theorem exists_invariant_extension {Γ : Subgroup SL2C} [Countable Γ] {D : Set 
   refine ⟨F, fun p hp => ?_, fun γ p => ?_, fun p => ?_, fun γ p hp => hF p γ hp, hFA⟩
   · by_cases h1 : ∃ γ : Γ, γ • p ∈ N
     · obtain ⟨γ, hγ⟩ := h1
-      refine ((hf.contDiffAt.comp p ((contDiffAt_smul γ hp).of_le (by norm_num))).congr_of_eventuallyEq ?_).contDiffWithinAt
+      refine ((hf.contDiffAt.comp p ((contDiffAt_smul γ hp).of_le hm)).congr_of_eventuallyEq ?_).contDiffWithinAt
       filter_upwards [(contDiffAt_smul γ hp).continuousAt.preimage_mem_nhds (hN.mem_nhds hγ)] with q hq using hF q γ hq
     · push_neg at h1
       refine ((contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq ?_).contDiffWithinAt

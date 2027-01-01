@@ -66,7 +66,7 @@ theorem toIwahoriSq_symm_σ (hqi : q * qi = 1) (n : ℕ) (i : Fin n) :
 
 theorem rhoI_σ (hqi : q * qi = 1) (n : ℕ) (i : Fin n) :
     rhoI hqi n (QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) n i) = (-qi) • jEnd R q qi 3 i := by
-  simp only [rhoI, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+  simp only [rhoI, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
     toIwahoriSq_symm_σ, map_smul, jHom_σ]
 
 theorem jWord_smul {n : ℕ} (ω : List (Fin n)) (c : R) (f : V R n 3) :

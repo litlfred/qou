@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:02:26.644238+00:00",
-  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T01:53:21.784123+00:00",
+  "commitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "assertions": [
     {
       "name": "dilog_inversion_constant_is_minus_zeta2",
-      "computed": "5.43340744729602742050547157453e-71",
+      "computed": "4.04982280053584107095254098884e-71",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-30",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 106,
+  "durationMs": 30,
   "computation": "dilog-archimedean-partB-cusp-derivation",
   "scriptFile": "dilog_archimedean_partB_cusp_derivation_probe.py",
-  "scriptHash": "f1684478f321",
-  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "scriptHash": "2be7597a59c0",
+  "scriptCommitSha": "ceb1144d7cdd5081c263a99df81f0e4d588f2535",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,12 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -71,5 +74,7 @@
     "mechanism": "cusp crossing x=1 inverts x↔1/x ⇒ dilog inversion constant −ζ(2)",
     "open_residue": "sign-assembled Lean formalization (modular-completion) + x→1⁻ edge; block stays kind:conjecture",
     "verdict": "DERIVED (scope-(a) positive). The Part B cusp regulator ζ(2)=Li₂(1) is the (quantum-)dilogarithm INVERSION constant — theorem-forced, not fitted. The substrate continuation crosses the cusp x=1 (the k* completeness root), inverting x qᵏ↦(x qᵏ)⁻¹, and the classical inversion formula Li₂(z)+Li₂(1/z)=−ζ(2)−½log²(−z) carries −ζ(2) (D1, exact ∀z∉(0,1)). Its categorical realization is the Faddeev Φ_b inversion relation Φ_b(z)Φ_b(−z)=e^{iπz²}e^{iπ(b²+b⁻²)/12}, whose modular-anomaly constant has the semiclassical b→0 limit −ζ(2) (D2) — exactly the constant the bare / T_w-truncated partial product LACKS and the modular-complete Φ_b (whose semiclassical limit IS Li₂) CARRIES. The same ζ(2) is the extended-Bloch / Rogers normalization pairing the algebraic (Li₂) and geometric (Bloch–Wigner Vol) halves (D3). So the residual is closed at the level of VALUE + ORIGIN: ζ(2) is a standard theorem-forced constant, the modular anomaly of the quantum dilogarithm. Residual open content: the sign-assembled Lean formalization (modular-completion bookkeeping) and the x→1⁻ edge. No fit; nothing wired; block stays kind:conjecture."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure dilogarithm / Faddeev Phi_b inversion identity at b->0, independent of substrate q0"
 }

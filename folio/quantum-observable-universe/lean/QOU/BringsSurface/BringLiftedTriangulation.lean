@@ -17,7 +17,8 @@ triangle's `C₃`) giving 12 ramified and 12 unramified vertices. Vertex `v < 12
 point over icosahedron vertex `v` (degree 10); vertex `12 + v` is the unramified one (degree 5).
 The same probe checks that the generating vectors of signature `(2, 5, 5)` in `A₅` form one
 class under `Aut(A₅) = S₅`, so a genus-4 surface with such an `A₅`-action is unique, hence is
-Bring's curve. That identification is cited, not proved here.
+Bring's curve. `QOU.Brings.CurveChambers.bring_curve_homeo`
+proves without that argument that the realisation of the table is homeomorphic to Bring's curve.
 
 ## Results (all by `decide +kernel`)
 

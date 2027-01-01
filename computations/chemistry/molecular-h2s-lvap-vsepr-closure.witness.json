@@ -1,0 +1,757 @@
+{
+  "engine": "python-flint arb (134 dps) + mpmath (130 dps) + sympy (exact)",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T08:06:24.024246+00:00",
+  "commitSha": "8a106d6e2fae9da228e83b427d6d6f1d9f87aed8",
+  "assertions": [
+    {
+      "name": "sympy_pauling_sp3_max_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact 3(4 - (r_s+r_p)^2) = (3 r_s - r_p)^2"
+    },
+    {
+      "name": "sympy_zerofit_lvap_bridge_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact cleared polynomial L_vap(H2O) bridge from (E_Ry, q_0, eta_hyb)"
+    },
+    {
+      "name": "vsepr_and_pauling_stationarity_below_1e_120",
+      "computed": "3.02055452828e-129",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact analytic secant & closed-form Pauling-Coulson stationarity across all 9 molecules"
+    },
+    {
+      "name": "h2s_rel_error_below_0_35_pct_replaces_2_29_pct",
+      "computed": "0.32803366",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.35",
+      "source": "Row-3 Schur l=1 core-valence Koszul theta(H2S) = 92.4122 deg (+0.328%, 7.0x better than 90 deg)"
+    },
+    {
+      "name": "h2s_improvement_factor_over_6_5x",
+      "computed": "6.9832448",
+      "expected": "6.982",
+      "passed": true,
+      "tolerance": "0.1",
+      "source": "Improvement of 92.4122 deg over old Selected 90.0 deg (-2.11 deg -> +0.302 deg)"
+    },
+    {
+      "name": "ph3_angle_within_0_05_deg",
+      "computed": "0.015660009",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.05",
+      "source": "Row-3 K4 heteroleptic (3/4)[3]_q0 gives PH3 = 93.5162 deg vs 93.50 deg (+0.016 deg)"
+    },
+    {
+      "name": "h2se_angle_within_0_12_deg_and_refutes_d_shell",
+      "computed": "7.1708835",
+      "expected": "7.17",
+      "passed": true,
+      "tolerance": "0.2",
+      "source": "Row-4 Schur l=1 gives H2Se = 90.8308 deg (-0.089 deg); d-shell [5]_q degrades 7.17x"
+    },
+    {
+      "name": "zerofit_lvap_pure_QOU_rel_error_below_0_50_pct",
+      "computed": "0.4376433",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.50",
+      "source": "Zero-fit Wedderburn-Coulson-Bent + K4 cooperativity L_vap(H2O) = 40.4791 kJ/mol (-0.438%, 0 empirical E_OH)"
+    },
+    {
+      "name": "category3_zero_unclassified_and_zero_selected",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 7 Category 3 VSEPR rows classified: 2 Derived (CH4, CO2) + 5 Conditional"
+    },
+    {
+      "name": "dual_engine_max_rel_diff_below_1e_120",
+      "computed": "3.33049671034e-127",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "python-flint arb (134 dps) vs mpmath (130 dps) across all tracked quantities"
+    },
+    {
+      "name": "arb_max_rel_radius_below_1e_120",
+      "computed": "3.68651518181e-129",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "python-flint arb certified ball radius"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "molecular-h2s-lvap-vsepr-closure",
+  "scriptFile": "molecular_h2s_lvap_vsepr_closure_probe.py",
+  "scriptHash": "c6e569c29d4c",
+  "scriptCommitSha": "8a106d6e2fae9da228e83b427d6d6f1d9f87aed8",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/chemistry/molecular_h2s_lvap_vsepr_closure_probe.py"
+    ],
+    "reproduce": "python3 -u computations/chemistry/molecular_h2s_lvap_vsepr_closure_probe.py"
+  },
+  "description": "Unified 134/130-dps (85-dps output) zero-fit Category 3 molecular outliers closure: CH4/CO2/NH3/H2O/C2H4/H2S/PH3/H2Se/H2Te bond angles, zero-fit E_OH and L_vap(H2O) directly from (m_e, alpha_QOU(q_0), q_0) with 0 empirical chemistry literals, and exhaustive 7-row VSEPR epistemic classification (0 Unclassified, 0 Selected).",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "tracked_quantity_count": 66,
+    "dual_engine_max_rel_diff": "3.33049671034e-127",
+    "arb_max_rel_rad": "3.68651518181e-129",
+    "sympy_exact_checks": {
+      "ch4_cos_exact": "-1/3",
+      "ch4_s_exact": "1/4",
+      "co2_cos_exact": "-1",
+      "co2_s_exact": "1/2",
+      "pauling_sp3_max_identity_defect": "0",
+      "zerofit_eoh_bridge_defect": "0",
+      "zerofit_lvap_bridge_defect": "0",
+      "k4_cooperativity_defect": "0"
+    },
+    "qou_substrate_and_rydberg_scale": {
+      "q0_proton": {
+        "name": "q0_proton",
+        "arb": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "mpmath": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "rel_diff": "1.2184803592e-130",
+        "arb_rel_rad": "1.96093140812e-136"
+      },
+      "h_A": {
+        "name": "h_A",
+        "arb": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "mpmath": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "rel_diff": "8.08670458957e-131",
+        "arb_rel_rad": "8.46715909644e-135"
+      },
+      "q2_sym": {
+        "name": "q2_sym",
+        "arb": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "mpmath": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "rel_diff": "1.34515809797e-130",
+        "arb_rel_rad": "3.61700843089e-135"
+      },
+      "q3_sym": {
+        "name": "q3_sym",
+        "arb": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "mpmath": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+        "rel_diff": "1.33306601513e-130",
+        "arb_rel_rad": "4.241956802e-135"
+      },
+      "cooperativity_q2_minus_1": {
+        "name": "cooperativity_q2_minus_1",
+        "arb": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "mpmath": "1.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+        "rel_diff": "2.89880087472e-130",
+        "arb_rel_rad": "7.19502766313e-135"
+      },
+      "alpha_inv_QOU_FormC": {
+        "name": "alpha_inv_QOU_FormC",
+        "arb": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "mpmath": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "rel_diff": "1.47385656676e-130",
+        "arb_rel_rad": "3.23944465848e-132"
+      },
+      "alpha_cubic_residual": {
+        "name": "alpha_cubic_residual",
+        "arb": "0e-131",
+        "mpmath": "1.127072585178922824799674165343851738018629604499085941784946172656612572055800691265e-131",
+        "rel_diff": "1.12707258518e-131",
+        "arb_rel_rad": "3.2903742241e-132"
+      },
+      "E_Ry_QOU_eV": {
+        "name": "E_Ry_QOU_eV",
+        "arb": "13.60569312357021387721598777771354201455824044706656017084620199513945339553860626837",
+        "mpmath": "13.60569312357021387721598777771354201455824044706656017084620199513945339553860626837",
+        "rel_diff": "1.32541291348e-131",
+        "arb_rel_rad": "6.48521264376e-132"
+      },
+      "E_Ry_QOU_kJmol": {
+        "name": "E_Ry_QOU_kJmol",
+        "arb": "1312.749819795507380666388363332072095814632638615395181581474281131844858757832453391",
+        "mpmath": "1312.749819795507380666388363332072095814632638615395181581474281131844858757832453391",
+        "rel_diff": "3.51665583135e-131",
+        "arb_rel_rad": "6.4915387764e-132"
+      },
+      "E_cov0_Wedderburn_kJmol": {
+        "name": "E_cov0_Wedderburn_kJmol",
+        "arb": "434.4188067719649806837398317174889711409334165870620991459996244409294338111621503934",
+        "mpmath": "434.4188067719649806837398317174889711409334165870620991459996244409294338111621503934",
+        "rel_diff": "2.39103390164e-130",
+        "arb_rel_rad": "6.4953957393e-132"
+      }
+    },
+    "unified_nine_molecule_angle_atlas": {
+      "CH4": {
+        "formula": "CH4",
+        "epistemic_status": "Derived",
+        "mechanism": "Tier-1 T_d vector sum 4 + 12 cos(theta) = 0",
+        "pred_deg": {
+          "name": "CH4_pred_deg",
+          "arb": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "mpmath": "109.4712206344906913692459993399624359630068431009079482881711063560397464380603955634",
+          "rel_diff": "1.31783760213e-131",
+          "arb_rel_rad": "6.26122268063e-135"
+        },
+        "exp_deg": "109.47122063449069",
+        "err_deg": {
+          "name": "CH4_err_deg",
+          "arb": "0e-131",
+          "mpmath": "0.0",
+          "rel_diff": "0.0",
+          "arb_rel_rad": "1.37084737903e-132"
+        },
+        "rel_err_pct": {
+          "name": "CH4_rel_err_pct",
+          "arb": "0e-131",
+          "mpmath": "0.0",
+          "rel_diff": "0.0",
+          "arb_rel_rad": "1.25226365303e-132"
+        }
+      },
+      "CO2": {
+        "formula": "CO2",
+        "epistemic_status": "Derived",
+        "mechanism": "Tier-1 D_{inf h} vector sum 2 + 2 cos(theta) = 0",
+        "pred_deg": {
+          "name": "CO2_pred_deg",
+          "arb": "180.0000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "mpmath": "180.0",
+          "rel_diff": "0.0",
+          "arb_rel_rad": "0.0"
+        },
+        "exp_deg": "180.0",
+        "err_deg": {
+          "name": "CO2_err_deg",
+          "arb": "0",
+          "mpmath": "0.0",
+          "rel_diff": "0.0",
+          "arb_rel_rad": "0.0"
+        },
+        "rel_err_pct": {
+          "name": "CO2_rel_err_pct",
+          "arb": "0",
+          "mpmath": "0.0",
+          "rel_diff": "0.0",
+          "arb_rel_rad": "0.0"
+        }
+      },
+      "NH3": {
+        "formula": "NH3",
+        "epistemic_status": "Conditional",
+        "mechanism": "C3v AX3E1 + Row-2 K4 Coulson-Bent f_het=1/2",
+        "pred_deg": {
+          "name": "NH3_pred_deg",
+          "arb": "106.6533008294653204931510466840090865994140866945560991890797781183174778179810176813",
+          "mpmath": "106.6533008294653204931510466840090865994140866945560991890797781183174778179810176813",
+          "rel_diff": "0.0",
+          "arb_rel_rad": "1.70709612798e-134"
+        },
+        "exp_deg": "106.6700",
+        "err_deg": {
+          "name": "NH3_err_deg",
+          "arb": "-0.01669917053467950684895331599091340058591330544390081092022188168252218201898231867341",
+          "mpmath": "-0.01669917053467950684895331599091340058591330544390081092022188168252218201898231867341",
+          "rel_diff": "8.03374385428e-128",
+          "arb_rel_rad": "1.1072709727e-130"
+        },
+        "rel_err_pct": {
+          "name": "NH3_rel_err_pct",
+          "arb": "-0.01565498315803834897248834348074753968867845265201163487411819788368068062152650105317",
+          "mpmath": "-0.01565498315803834897248834348074753968867845265201163487411819788368068062152650105317",
+          "rel_diff": "1.07046812709e-127",
+          "arb_rel_rad": "1.19516911505e-130"
+        }
+      },
+      "H2O": {
+        "formula": "H2O",
+        "epistemic_status": "Conditional",
+        "mechanism": "C2v AX2E2 + Row-2 K4 Coulson-Bent f_het=2/3",
+        "pred_deg": {
+          "name": "H2O_pred_deg",
+          "arb": "104.4369525697260852125256035172600296883260359167535273263604503642901269972143085074",
+          "mpmath": "104.4369525697260852125256035172600296883260359167535273263604503642901269972143085074",
+          "rel_diff": "2.21018001546e-130",
+          "arb_rel_rad": "1.86158177206e-134"
+        },
+        "exp_deg": "104.4776",
+        "err_deg": {
+          "name": "H2O_err_deg",
+          "arb": "-0.04064743027391478747439648273997031167396408324647267363954963570987300278569149264071",
+          "mpmath": "-0.04064743027391478747439648273997031167396408324647267363954963570987300278569149264071",
+          "rel_diff": "1.43839081492e-128",
+          "arb_rel_rad": "4.97173199778e-131"
+        },
+        "rel_err_pct": {
+          "name": "H2O_rel_err_pct",
+          "arb": "-0.03890540199422152449366800418460063369943804532882902520688610353786170699335694219690",
+          "mpmath": "-0.0389054019942215244936680041846006336994380453288290252068861035378617069933569421969",
+          "rel_diff": "1.34527419051e-128",
+          "arb_rel_rad": "5.32536685145e-131"
+        }
+      },
+      "C2H4": {
+        "formula": "C2H4",
+        "epistemic_status": "Conditional",
+        "mechanism": "Planar C2v AX3 + Row-2 K3 Coulson-Bent sigma+pi f_het=1",
+        "pred_deg": {
+          "name": "C2H4_pred_deg",
+          "arb": "116.6125755720408785433655916247722359128518376628684356728053430568444932949798307447",
+          "mpmath": "116.6125755720408785433655916247722359128518376628684356728053430568444932949798307447",
+          "rel_diff": "8.65993252757e-131",
+          "arb_rel_rad": "1.27443465776e-134"
+        },
+        "exp_deg": "116.6000",
+        "err_deg": {
+          "name": "C2H4_err_deg",
+          "arb": "0.01257557204087854336559162477223591285183766286843567280534305684449329497983074466406",
+          "mpmath": "0.01257557204087854336559162477223591285183766286843567280534305684449329497983074466406",
+          "rel_diff": "3.05155585366e-127",
+          "arb_rel_rad": "1.20981096517e-130"
+        },
+        "rel_err_pct": {
+          "name": "C2H4_rel_err_pct",
+          "arb": "0.01078522473488725846105628196589700930689336438116266964437654960934244852472619610983",
+          "mpmath": "0.01078522473488725846105628196589700930689336438116266964437654960934244852472619610983",
+          "rel_diff": "3.33049671034e-127",
+          "arb_rel_rad": "1.46496316674e-130"
+        }
+      },
+      "C2H4_sigma_only_control": {
+        "formula": "C2H4",
+        "epistemic_status": "Conditional",
+        "mechanism": "Planar C2v AX3 + Row-2 K3 pure-sigma control f_het=2/3",
+        "pred_deg": {
+          "name": "C2H4_pred_deg",
+          "arb": "116.8178246753237684991889540721543730857738503920262463410335498497590618762782582875",
+          "mpmath": "116.8178246753237684991889540721543730857738503920262463410335498497590618762782582875",
+          "rel_diff": "4.93983829279e-131",
+          "arb_rel_rad": "1.27080366517e-134"
+        },
+        "exp_deg": "116.6000",
+        "err_deg": {
+          "name": "C2H4_err_deg",
+          "arb": "0.2178246753237684991889540721543730857738503920262463410335498497590618762782582874774",
+          "mpmath": "0.2178246753237684991889540721543730857738503920262463410335498497590618762782582874774",
+          "rel_diff": "1.21982214164e-128",
+          "arb_rel_rad": "6.97708196616e-132"
+        },
+        "rel_err_pct": {
+          "name": "C2H4_rel_err_pct",
+          "arb": "0.1868136152004875636268902848665292330822044528526984056891508145446499796554530767387",
+          "mpmath": "0.1868136152004875636268902848665292330822044528526984056891508145446499796554530767387",
+          "rel_diff": "1.35443979873e-128",
+          "arb_rel_rad": "8.45042527281e-132"
+        }
+      },
+      "H2S": {
+        "formula": "H2S",
+        "epistemic_status": "Conditional",
+        "mechanism": "Row-3 (n-2=1) Schur l=1 core-valence Koszul kappa_p=[3]_q0 (replaces Selected 90 deg)",
+        "pred_deg": {
+          "name": "H2S_pred_deg",
+          "arb": "92.41215180215677263888882199983468907297003156803544793826605719634767901888485937489",
+          "mpmath": "92.41215180215677263888882199983468907297003156803544793826605719634767901888485937489",
+          "rel_diff": "3.12221473236e-131",
+          "arb_rel_rad": "1.14354437042e-134"
+        },
+        "exp_deg": "92.1100",
+        "err_deg": {
+          "name": "H2S_err_deg",
+          "arb": "0.3021518021567726388888219998346890729700315680354479382660571963476790188848593748871",
+          "mpmath": "0.3021518021567726388888219998346890729700315680354479382660571963476790188848593748871",
+          "rel_diff": "1.62261674778e-129",
+          "arb_rel_rad": "3.66141624805e-132"
+        },
+        "rel_err_pct": {
+          "name": "H2S_rel_err_pct",
+          "arb": "0.3280336577535258266082097490334264172945734100916816179199405019516654205676466994757",
+          "mpmath": "0.3280336577535258266082097490334264172945734100916816179199405019516654205676466994757",
+          "rel_diff": "3.77942877017e-130",
+          "arb_rel_rad": "4.50083905504e-132"
+        }
+      },
+      "PH3": {
+        "formula": "PH3",
+        "epistemic_status": "Conditional",
+        "mechanism": "Row-3 (n-2=1) K4 heteroleptic Schur l=1 kappa_p=(3/4)[3]_q0",
+        "pred_deg": {
+          "name": "PH3_pred_deg",
+          "arb": "93.51566000885946268074270063080392855984096487553446259340118340432573799178290987357",
+          "mpmath": "93.51566000885946268074270063080392855984096487553446259340118340432573799178290987357",
+          "rel_diff": "1.54268590832e-131",
+          "arb_rel_rad": "1.07567185462e-134"
+        },
+        "exp_deg": "93.5000",
+        "err_deg": {
+          "name": "PH3_err_deg",
+          "arb": "0.01566000885946268074270063080392855984096487553446259340118340432573799178290987357046",
+          "mpmath": "0.01566000885946268074270063080392855984096487553446259340118340432573799178290987357046",
+          "rel_diff": "1.4009680638e-127",
+          "arb_rel_rad": "6.42350616403e-131"
+        },
+        "rel_err_pct": {
+          "name": "PH3_rel_err_pct",
+          "arb": "0.01674867257696543394941243936249043833258275458231293411891273189918501794963622841760",
+          "mpmath": "0.0167486725769654339494124393624904383325827545823129341189127318991850179496362284176",
+          "rel_diff": "8.85957674321e-128",
+          "arb_rel_rad": "8.06640776033e-131"
+        }
+      },
+      "H2Se": {
+        "formula": "H2Se",
+        "epistemic_status": "Conditional",
+        "mechanism": "Row-4 (n-2=2) Schur l=1 core-valence Koszul kappa_p=2[3]_q0",
+        "pred_deg": {
+          "name": "H2Se_pred_deg",
+          "arb": "90.83087573354444037084585564090466006893055721076073129128926196513818350356500730154",
+          "mpmath": "90.83087573354444037084585564090466006893055721076073129128926196513818350356500730154",
+          "rel_diff": "1.58828470757e-131",
+          "arb_rel_rad": "1.13757807315e-134"
+        },
+        "exp_deg": "90.9200",
+        "err_deg": {
+          "name": "H2Se_err_deg",
+          "arb": "-0.08912426645555962915414435909533993106944278923926870871073803486181649643499269846271",
+          "mpmath": "-0.08912426645555962915414435909533993106944278923926870871073803486181649643499269846271",
+          "rel_diff": "1.50330273551e-128",
+          "arb_rel_rad": "1.1912001952e-131"
+        },
+        "rel_err_pct": {
+          "name": "H2Se_rel_err_pct",
+          "arb": "-0.09802493010950245177534575351445218991359743647081908129205679153301418437636680429246",
+          "mpmath": "-0.09802493010950245177534575351445218991359743647081908129205679153301418437636680429246",
+          "rel_diff": "9.68690976829e-129",
+          "arb_rel_rad": "1.33154136558e-131"
+        }
+      },
+      "H2Se_d_shell_control": {
+        "formula": "H2Se",
+        "epistemic_status": "Conditional",
+        "mechanism": "Refuted d-shell control kappa = 2[3]_q0 + [5]_q0 (7.17x worse)",
+        "pred_deg": {
+          "name": "H2Se_pred_deg",
+          "arb": "90.28090026930144055110043510214156038329484030668133617238047022329026416969645296874",
+          "mpmath": "90.28090026930144055110043510214156038329484030668133617238047022329026416969645296874",
+          "rel_diff": "6.39184104157e-131",
+          "arb_rel_rad": "1.22467935154e-134"
+        },
+        "exp_deg": "90.9200",
+        "err_deg": {
+          "name": "H2Se_err_deg",
+          "arb": "-0.6390997306985594488995648978584396167051596933186638276195297767097358303035470312567",
+          "mpmath": "-0.6390997306985594488995648978584396167051596933186638276195297767097358303035470312567",
+          "rel_diff": "2.64529743413e-130",
+          "arb_rel_rad": "1.77441453892e-132"
+        },
+        "rel_err_pct": {
+          "name": "H2Se_rel_err_pct",
+          "arb": "-0.7029253527260882631979376351280682101904528083135325864711062216341133197355334703659",
+          "mpmath": "-0.7029253527260882631979376351280682101904528083135325864711062216341133197355334703659",
+          "rel_diff": "5.77225062506e-130",
+          "arb_rel_rad": "1.96985741763e-132"
+        }
+      },
+      "H2Te": {
+        "formula": "H2Te",
+        "epistemic_status": "Conditional",
+        "mechanism": "Row-5 (n-2=3) Schur l=1 core-valence Koszul kappa_p=3[3]_q0",
+        "pred_deg": {
+          "name": "H2Te_pred_deg",
+          "arb": "90.41266194442635415600359021970362024036510074550474572740763991247461705987943805337",
+          "mpmath": "90.41266194442635415600359021970362024036510074550474572740763991247461705987943805337",
+          "rel_diff": "3.19126298906e-131",
+          "arb_rel_rad": "1.1735388502e-134"
+        },
+        "exp_deg": "90.2500",
+        "err_deg": {
+          "name": "H2Te_err_deg",
+          "arb": "0.1626619444263541560035902197036202403651007455047457274076399124746170598794380533715",
+          "mpmath": "0.1626619444263541560035902197036202403651007455047457274076399124746170598794380533715",
+          "rel_diff": "4.20932257948e-129",
+          "arb_rel_rad": "6.52290071387e-132"
+        },
+        "rel_err_pct": {
+          "name": "H2Te_rel_err_pct",
+          "arb": "0.1802348414696444941868035675386373854460950088695243516982159695009607311683524137080",
+          "mpmath": "0.180234841469644494186803567538637385446095008869524351698215969500960731168352413708",
+          "rel_diff": "9.08299925044e-129",
+          "arb_rel_rad": "8.04959892395e-132"
+        }
+      }
+    },
+    "h2s_improvement_factor_vs_90deg": {
+      "name": "h2s_improvement_factor",
+      "arb": "6.983244795955968799191041841373359326917483264921439816500067466216860865777628149080",
+      "mpmath": "6.98324479595596879919104184137335932691748326492143981650006746621686086577762814908",
+      "rel_diff": "1.44611432912e-129",
+      "arb_rel_rad": "3.68652236208e-132"
+    },
+    "h2se_d_shell_refutation_factor": {
+      "name": "h2se_d_shell_refutation_factor",
+      "arb": "7.170883487913318988099111818655521728966692403349536803703031046702408949823151196119",
+      "mpmath": "7.170883487913318988099111818655521728966692403349536803703031046702408949823151196119",
+      "rel_diff": "1.48623225903e-128",
+      "arb_rel_rad": "1.36881603219e-131"
+    },
+    "zerofit_eoh_and_lvap_h2o_closure": {
+      "purged_empirical_E_OH_kJmol": "458.9",
+      "empirical_chemistry_constants_used": 0,
+      "s_bond_H2O_coulson_bent": {
+        "name": "s_bond_H2O_coulson_bent",
+        "arb": "0.1995610503623928654416002367410339100040076077869967694666241833778744778659607682245",
+        "mpmath": "0.1995610503623928654416002367410339100040076077869967694666241833778744778659607682245",
+        "rel_diff": "1.97671541664e-130",
+        "arb_rel_rad": "5.81616600871e-134"
+      },
+      "eta_hyb_pauling_amplitude": {
+        "name": "eta_hyb_pauling_amplitude",
+        "arb": "0.9981704283371831153023304402762145611086225063483707787793486955647396804142789158828",
+        "mpmath": "0.9981704283371831153023304402762145611086225063483707787793486955647396804142789158828",
+        "rel_diff": "0.0",
+        "arb_rel_rad": "1.6126254417e-134"
+      },
+      "eta_hyb_pauling_intensity": {
+        "name": "eta_hyb_pauling_intensity",
+        "arb": "0.9963442040068356131450935031808597176779664306679080744781014227986296171850942771926",
+        "mpmath": "0.9963442040068356131450935031808597176779664306679080744781014227986296171850942771926",
+        "rel_diff": "3.39362415312e-131",
+        "arb_rel_rad": "3.36333781119e-134"
+      },
+      "ax2e2_geom_weight": {
+        "name": "ax2e2_geom_weight",
+        "arb": "1.056421424945263955921712881886354161236037222235415010592724555406701157228877841987",
+        "mpmath": "1.056421424945263955921712881886354161236037222235415010592724555406701157228877841987",
+        "rel_diff": "2.13375563684e-131",
+        "arb_rel_rad": "4.56213027012e-135"
+      },
+      "cleared_lvap_bridge_rel_defect": {
+        "name": "cleared_lvap_bridge_rel_defect",
+        "arb": "0e-130",
+        "mpmath": "2.468278314111311153681181151191218868497751654731983760093356049796675034881613799739e-131",
+        "rel_diff": "2.46827831411e-131",
+        "arb_rel_rad": "2.61915214725e-131"
+      },
+      "arms": [
+        {
+          "arm": "pure_QOU_wedderburn_coulson_bent_amplitude",
+          "E_OH_kJmol": {
+            "name": "pure_QOU_wedderburn_coulson_bent_amplitude_E_OH_kJmol",
+            "arb": "458.0896907667413757279194676245278592902235464371515614967400176498356867471317914651",
+            "mpmath": "458.0896907667413757279194676245278592902235464371515614967400176498356867471317914651",
+            "rel_diff": "2.77136679898e-130",
+            "arb_rel_rad": "6.51924638752e-132"
+          },
+          "E_OH_rel_err_pct": {
+            "name": "pure_QOU_wedderburn_coulson_bent_amplitude_E_OH_rel_pct",
+            "arb": "-0.1765764291258714909741844357097713466499136114291650693527963282118791137215533961529",
+            "mpmath": "-0.1765764291258714909741844357097713466499136114291650693527963282118791137215533961529",
+            "rel_diff": "9.84724427486e-128",
+            "arb_rel_rad": "3.68651518181e-129"
+          },
+          "L_vap_bare_kJmol": {
+            "name": "pure_QOU_wedderburn_coulson_bent_amplitude_Lvap_bare_kJmol",
+            "arb": "40.04272710249942300286313054636097517803599692160225922617598205630004813021706811270",
+            "mpmath": "40.0427271024994230028631305463609751780359969216022592261759820563000481302170681127",
+            "rel_diff": "3.60278385969e-131",
+            "arb_rel_rad": "6.54034712352e-132"
+          },
+          "L_vap_bare_rel_err_pct": {
+            "name": "pure_QOU_wedderburn_coulson_bent_amplitude_Lvap_bare_rel_pct",
+            "arb": "-1.510866265343180749039204696950155746769321588896723255095107715030503651973662314734",
+            "mpmath": "-1.510866265343180749039204696950155746769321588896723255095107715030503651973662314734",
+            "rel_diff": "2.44680695055e-129",
+            "arb_rel_rad": "4.26490777003e-130"
+          },
+          "L_vap_koszul_coop_kJmol": {
+            "name": "pure_QOU_wedderburn_coulson_bent_amplitude_Lvap_coop_kJmol",
+            "arb": "40.47906736232503275748347926177567519326347209600273299160124494814181021229754724955",
+            "mpmath": "40.47906736232503275748347926177567519326347209600273299160124494814181021229754724955",
+            "rel_diff": "8.90986998364e-131",
+            "arb_rel_rad": "6.54971743617e-132"
+          },
+          "L_vap_koszul_coop_rel_err_pct": {
+            "name": "pure_QOU_wedderburn_coulson_bent_amplitude_Lvap_coop_rel_pct",
+            "arb": "-0.4376433029366830865939954699666104403584325060807905364359275201273822163525413838947",
+            "mpmath": "-0.4376433029366830865939954699666104403584325060807905364359275201273822163525413838947",
+            "rel_diff": "1.04815620184e-128",
+            "arb_rel_rad": "1.49053713579e-129"
+          }
+        },
+        {
+          "arm": "pure_QOU_wedderburn_coulson_bent_intensity",
+          "E_OH_kJmol": {
+            "name": "pure_QOU_wedderburn_coulson_bent_intensity_E_OH_kJmol",
+            "arb": "457.2515828494859961962572399111362955419734533347548793674841665110748060127485818410",
+            "mpmath": "457.251582849485996196257239911136295541973453334754879367484166511074806012748581841",
+            "rel_diff": "1.64062748131e-130",
+            "arb_rel_rad": "6.53675932078e-132"
+          },
+          "E_OH_rel_err_pct": {
+            "name": "pure_QOU_wedderburn_coulson_bent_intensity_E_OH_rel_pct",
+            "arb": "-0.3592105361765098722472782934983012547453795304521945156931430570767474367512351621277",
+            "mpmath": "-0.3592105361765098722472782934983012547453795304521945156931430570767474367512351621277",
+            "rel_diff": "4.03813995148e-128",
+            "arb_rel_rad": "1.81371629892e-129"
+          },
+          "L_vap_bare_kJmol": {
+            "name": "pure_QOU_wedderburn_coulson_bent_intensity_Lvap_bare_kJmol",
+            "arb": "39.96946606369078039814275129144801266064216579585548414834047284605378935793776494564",
+            "mpmath": "39.96946606369078039814275129144801266064216579585548414834047284605378935793776494564",
+            "rel_diff": "5.41408123915e-131",
+            "arb_rel_rad": "6.55786409199e-132"
+          },
+          "L_vap_bare_rel_err_pct": {
+            "name": "pure_QOU_wedderburn_coulson_bent_intensity_Lvap_bare_rel_pct",
+            "arb": "-1.691059193519491359070390605681647291629569825969736703789082209573285392582421364990",
+            "mpmath": "-1.69105919351949135907039060568164729162956982596973670378908220957328539258242136499",
+            "rel_diff": "5.14529614985e-129",
+            "arb_rel_rad": "3.81366875334e-130"
+          },
+          "L_vap_koszul_coop_kJmol": {
+            "name": "pure_QOU_wedderburn_coulson_bent_intensity_Lvap_coop_kJmol",
+            "arb": "40.40500800774166706041294714292334324832757344362862263388735206065736457563322659922",
+            "mpmath": "40.40500800774166706041294714292334324832757344362862263388735206065736457563322659922",
+            "rel_diff": "1.78524022165e-131",
+            "arb_rel_rad": "6.56723840113e-132"
+          },
+          "L_vap_koszul_coop_rel_err_pct": {
+            "name": "pure_QOU_wedderburn_coulson_bent_intensity_Lvap_coop_rel_pct",
+            "arb": "-0.6197997694328970154882378362315388535121296612425347814955553517048366194425889779904",
+            "mpmath": "-0.6197997694328970154882378362315388535121296612425347814955553517048366194425889779904",
+            "rel_diff": "1.33473956965e-128",
+            "arb_rel_rad": "1.05335895413e-129"
+          }
+        },
+        {
+          "arm": "ab_initio_Z8_clementi_raimondi_polar_covalent",
+          "E_OH_kJmol": {
+            "name": "ab_initio_Z8_clementi_raimondi_polar_covalent_E_OH_kJmol",
+            "arb": "458.7891565523044486718249537794942094502767661472653239970659772090218622335013399107",
+            "mpmath": "458.7891565523044486718249537794942094502767661472653239970659772090218622335013399107",
+            "rel_diff": "0.0",
+            "arb_rel_rad": "7.51201642312e-136"
+          },
+          "E_OH_rel_err_pct": {
+            "name": "ab_initio_Z8_clementi_raimondi_polar_covalent_E_OH_rel_pct",
+            "arb": "-0.02415416162465707739704646339197876437638567285567138874134294856790973338388757666158",
+            "mpmath": "-0.02415416162465707739704646339197876437638567285567138874134294856790973338388757666158",
+            "rel_diff": "1.36193636488e-128",
+            "arb_rel_rad": "1.00772979317e-131"
+          },
+          "L_vap_bare_kJmol": {
+            "name": "ab_initio_Z8_clementi_raimondi_polar_covalent_Lvap_bare_kJmol",
+            "arb": "40.10386909746979095256752928578466233811480522104226138919660566832962040073362860862",
+            "mpmath": "40.10386909746979095256752928578466233811480522104226138919660566832962040073362860862",
+            "rel_diff": "1.79864554405e-131",
+            "arb_rel_rad": "2.18485601792e-134"
+          },
+          "L_vap_bare_rel_err_pct": {
+            "name": "ab_initio_Z8_clementi_raimondi_polar_covalent_Lvap_bare_rel_pct",
+            "arb": "-1.360481350149320036973880793505024133323154140634426078666390367391542905935930814818",
+            "mpmath": "-1.360481350149320036973880793505024133323154140634426078666390367391542905935930814818",
+            "rel_diff": "9.36133392135e-129",
+            "arb_rel_rad": "1.73677067914e-132"
+          },
+          "L_vap_koszul_coop_kJmol": {
+            "name": "ab_initio_Z8_clementi_raimondi_polar_covalent_Lvap_coop_kJmol",
+            "arb": "40.54087561346480034880140345608405690227349063615965318213126150188190929039338161203",
+            "mpmath": "40.54087561346480034880140345608405690227349063615965318213126150188190929039338161203",
+            "rel_diff": "2.31303437994e-130",
+            "arb_rel_rad": "3.12155327474e-134"
+          },
+          "L_vap_koszul_coop_rel_err_pct": {
+            "name": "ab_initio_Z8_clementi_raimondi_polar_covalent_Lvap_coop_rel_pct",
+            "arb": "-0.2856196633671929832466648889882261301289061264735391639047113611877184976919555992017",
+            "mpmath": "-0.2856196633671929832466648889882261301289061264735391639047113611877184976919555992017",
+            "rel_diff": "4.58532276293e-128",
+            "arb_rel_rad": "1.16278010407e-131"
+          }
+        }
+      ]
+    },
+    "category3_epistemic_classification_manifest": {
+      "total_category3_vsepr_rows": 7,
+      "unclassified_count": 0,
+      "selected_count": 0,
+      "derived_count": 2,
+      "conditional_count": 5,
+      "rows": [
+        {
+          "row": "CH4",
+          "old_status": "Unclassified",
+          "new_status": "Derived",
+          "lean_theorem": "ch4_tetrahedral_angle_from_vector_sum"
+        },
+        {
+          "row": "CO2",
+          "old_status": "Unclassified",
+          "new_status": "Derived",
+          "lean_theorem": "co2_linear_angle_from_vector_sum"
+        },
+        {
+          "row": "NH3",
+          "old_status": "Unclassified",
+          "new_status": "Conditional",
+          "lean_theorem": "category3_vsepr_zero_unclassified_and_zero_selected"
+        },
+        {
+          "row": "H2O",
+          "old_status": "Unclassified",
+          "new_status": "Conditional",
+          "lean_theorem": "category3_vsepr_zero_unclassified_and_zero_selected"
+        },
+        {
+          "row": "C2H4",
+          "old_status": "Unclassified",
+          "new_status": "Conditional",
+          "lean_theorem": "category3_vsepr_zero_unclassified_and_zero_selected"
+        },
+        {
+          "row": "H2S",
+          "old_status": "Selected (-2.29%, fixed 90 deg)",
+          "new_status": "Conditional (+0.328%, 92.4122 deg)",
+          "lean_theorem": "h2s_ph3_h2se_coulson_orthogonality_ordering"
+        },
+        {
+          "row": "L_vap(H2O)",
+          "old_status": "Unclassified (empirical E_OH=458.9)",
+          "new_status": "Conditional (-0.438% pure QOU / -0.286% CR, 0 empirical E_OH)",
+          "lean_theorem": "zerofit_eoh_and_lvap_cleared_bridge"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Unified Category 3 molecular closure evaluated directly at proton-pinned q_0 = q_at(134) and derived Form-C Bloch-B3 alpha_QOU(q_0) with zero empirical chemistry constants.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

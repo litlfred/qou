@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/spacetime-aw3-unimodular-td-pachner",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/spacetime-aw3-unimodular-td-pachner"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "449162ad0ec6",
+          "ts": "07d02dc6b6d9",
+          "lean": "1b9e8b15d729"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot-04",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T05:24:00.000Z",
+        "reviewed_sha": "a7aef8ad3653ea7803241fd23ec9b586e8699f4e",
+        "notes": "Verified 1-to-1 correspondence between all 4 items of thm:spacetime-aw3-unimodular-td-pachner / prf:spacetime-aw3-unimodular-td-pachner and spacetime_open_interface_closures_package in QOU/Spacetime/OpenInterfaceClosures.lean (Stage T2, 0 sorry, 0 custom axioms, 0 Matrix/Module/[Field]/R/C)."
+      },
+      {
+        "field_hash": {
+          "md": "0c206926a990",
+          "ts": "1cc41d5daa28",
+          "lean": "80751f6afb03"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:author-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "09c580c8b39a7dac2aa41ddf2155669d2b92d0a1",
+        "notes": "Re-read all four items of the statement and proof against QOU/Spacetime/OpenInterfaceClosures.lean after the change to item 2. Item 1: tl3_rep_exact_relations, tl3_e2_and_hecke_sigma_bridge, hecke_h3_skein_and_braid, hecke_sigma2_skein_and_det, aw3_zhedanov_q_commutator_closure. Item 2: bring_joukowski_bar_folding, bring_branch_points_fold_to_three (z^3 c(w) identity, c(2)=200, c(-2)=-4, (36w+45)c+(-12w^2-21w+5)c'=25), takemura_q_heun_accessory_shift_and_bijection. Item 3: the four Part III theorems. Item 4: the KLV cocycle and the Regge jump. The step from these identities to six distinct zeros over C is in the narrative only. Written by the author of the item 2 change."
+      }
+    ]
+  }
+}

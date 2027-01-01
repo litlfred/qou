@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-spectral-decomposition-qvalue-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:spectral-decomposition-qvalue-comparison",
+  "kind": "remark",
+  "title": "Comparison of the degree-2 shell factor at the aether deformation parameter",
+  "uses": [
+    "papers/meqou-standard-model/blocks/cor-spectral-decomposition-qvalue",
+    "papers/meqou-empirics/blocks/rem-spectral-decomposition-qvalue-interpretation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/cor-spectral-decomposition-qvalue",
+  "text": "spectral-decomposition-qvalue-comparison.md",
+  "provenance": "authored"
+}

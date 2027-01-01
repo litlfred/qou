@@ -13,7 +13,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Linking.LinkEq`.
 
 Archimedean step: T2 `link_eq`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*.
 -/
 
 set_option autoImplicit false
@@ -61,14 +61,14 @@ theorem link_eq {a b : ℝ} {γ η : ℝ → S3} (hγ : ClosedCurve a γ) (hη :
       have h3 : dot4 (comb (fun s => flat p.v (γ s).v) (fun t => flat p.v (η t).v) p.v cA'.f cB'.f cD'.f σ ρ s t) p.v =
           cA'.f σ ρ * dot4 (flat p.v (γ s).v) p.v - cB'.f σ ρ * dot4 (flat p.v (η t).v) p.v + cD'.f σ ρ * dot4 p.v p.v := by
         simp only [comb, dot4, PiLp.add_apply, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
-      simp only at h2
+      (try simp only at h2)
       rw [h3, dot4_flat pp, dot4_flat pp, pp] at h2
       simpa [dot4] using h2
     have h4 : ρ = 1 / 2 := by simp only [cD'] at h1; linarith
     rw [comb, h1, zero_smul, add_zero] at h
     simp only [cA', cB', h4] at h
     have h5 : (1 / 2 : ℝ) • (flat p.v (γ s).v - flat p.v (η t).v) = 0 := by rw [← h]; module
-    exact hflat s hs t ht (sub_eq_zero.1 ((smul_eq_zero.1 h5).resolve_left (by norm_num)))
+    exact hflat s hs t ht (sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h5).resolve_left (by norm_num)))
   have d1 := coneInt_deform hx hy (fun _ => rfl) (fun _ => sub_self 1) n1
   have d2 := coneInt_deform hX hY (fun σ => by simp [cA']) (fun σ => by simp [cB']) n2
   rw [integral_cone (integrable_coneForm hx hy n1 hz), integral_cone (integrable_coneForm hx hy n1 ho)] at d1

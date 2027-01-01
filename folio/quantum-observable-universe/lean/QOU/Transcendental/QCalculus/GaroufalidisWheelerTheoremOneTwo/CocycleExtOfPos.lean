@@ -38,7 +38,8 @@ theorem cocycleExt_of_pos (hΩ : IsMeroCocycle Ω) (hT : Ω T = 1) (hS : Cocycle
     · left; rw [← mul_assoc, pow_mul, show 2 * 2 = 4 from rfl, SL2ZPresentation.S_pow_four, one_pow, one_mul]
     · right
       rw [show 2 * (2 * l + 1) = 4 * l + 2 by ring, pow_add, pow_mul, SL2ZPresentation.S_pow_four, one_pow, one_mul, sq]
-      simp [SL2ZPresentation.mul_entries, ModularGroup.S]
+      rw [show S * S = -1 from Subtype.ext (by decide)]
+      simp
   have hcomm : ∀ (k : ℕ) (g : SL(2, ℤ)), g * S ^ (2 * k) = S ^ (2 * k) * g := fun k g => by
     have h2 : S ^ 2 = -1 := by rw [sq]; exact Subtype.ext (by decide)
     rw [pow_mul, h2]; rcases neg_one_pow_eq_or SL(2, ℤ) k with h | h <;> rw [h] <;> simp

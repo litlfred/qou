@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-pair-terms",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-pair-terms",
+  "kind": "proposition",
+  "title": "Terms of a pair of bodies",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet",
+    "papers/meqou-foundations/blocks/prop-sector-independence",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete",
+    "papers/meqou-foundations/blocks/def-strand-force"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-pair-terms"
+  ],
+  "tags": [
+    "sector",
+    "force",
+    "completeness",
+    "double-braiding"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermAddresses.terms_of_a_pair",
+  "text": "sm-pair-terms.md",
+  "provenance": "authored"
+}

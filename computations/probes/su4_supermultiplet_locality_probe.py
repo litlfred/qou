@@ -38,9 +38,23 @@ not a magnitude closure.
 `-- Ref:` Wigner 1937 (SU(4) supermultiplet); scoping note §3 Lever 1.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import json
-import math
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 import os
 import sys
 from pathlib import Path
@@ -86,7 +100,7 @@ def main() -> int:
     sp = load_super_pairwise()
 
     # gate dimensions C(4,A) — the proved SU(4) [1^A] supermultiplet dimension
-    dim = {A: math.comb(4, A) for A in range(0, 9)}  # 1,4,6,4,1,0,0,0,0
+    dim = {A: _comb(4, A) for A in range(0, 9)}  # 1,4,6,4,1,0,0,0,0
 
     # locality-match checks
     A4 = sp.get("4He", {}).get("super_pairwise", mp.nan)

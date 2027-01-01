@@ -17,6 +17,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts" / "lib"))
+from paper_roots import paper_roots  # noqa: E402
+
 CATALOGUE = ROOT / "crates/qou-particles/catalogue.json"
 FOLIO = ROOT / "folio/quantum-observable-universe"
 README = ROOT / "README.md"
@@ -54,11 +57,14 @@ def closure(name: str | None) -> str:
 def block_paths() -> dict[str, str]:
     """Block label -> its narrative file, relative to the repository root."""
     paths = {}
-    for ts in sorted(FOLIO.glob("*/*.ts")):
-        m = re.search(r'^\s*label:\s*["\']([^"\']+)["\']', ts.read_text(encoding="utf-8"), re.M)
-        md = ts.with_suffix(".md")
-        if m and md.exists():
-            paths.setdefault(m.group(1), md.relative_to(ROOT).as_posix())
+    for paper in paper_roots(ROOT):
+        for ts in sorted(paper.glob("*/*.ts")):
+            if ts.parent.name == "lean":
+                continue
+            m = re.search(r'^\s*label:\s*["\']([^"\']+)["\']', ts.read_text(encoding="utf-8"), re.M)
+            md = ts.with_suffix(".md")
+            if m and md.exists():
+                paths.setdefault(m.group(1), md.relative_to(ROOT).as_posix())
     return paths
 
 

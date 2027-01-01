@@ -104,8 +104,9 @@ def main():
     tol_v = mp.mpf("1e-6")
     ratios = {n: heat_ratio(G, Fraction(1, 1000)) for n, G in metrics.items()}
     v1 = all(abs(r - 1) < tol_v for r in ratios.values())
+    from decimal import Decimal
     check("a0_universality_across_metrics", v1,
-          "Tr e^{tΔ}·(4πt)/Area = " + ", ".join(f"{n}:{float(r):.8f}" for n, r in ratios.items())
+          "Tr e^{tΔ}·(4πt)/Area = " + ", ".join(f"{n}:{Decimal(mp.nstr(r, 15)):.8f}" for n, r in ratios.items())
           + " at t=1e-3 — the leading heat coefficient is 1/(4π) PER UNIT AREA for every "
           "metric shape (square/hex/skew/9:1): the per-mode weight carries no metric data "
           "beyond area — a0 is UNIVERSAL")
@@ -115,7 +116,7 @@ def main():
            for t in (Fraction(1, 100), Fraction(3, 1000), Fraction(1, 1000))]
     v2 = all(abs(r - 1) < tol_v for r in seq)
     check("convergence_uniform_in_shape", v2,
-          f"anisotropic 9:1 ratios at t=1e-2,3e-3,1e-3: {[f'{float(r):.8f}' for r in seq]} — "
+          f"anisotropic 9:1 ratios at t=1e-2,3e-3,1e-3: {[f'{Decimal(mp.nstr(r, 15)):.8f}' for r in seq]} — "
           "flat-family approach is exponential (dual-lattice term), already exact at the "
           "checked scales even for the worst-conditioned shape")
 

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "probe.py",
  "id": "one-density-one-length",
  "prereg": "PREREGISTRATION.md",
  "pr13141_commit": "fc2d364905",

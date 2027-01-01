@@ -33,13 +33,6 @@ All 20 theorems are proved over arbitrary commutative or strictly ordered rings
 
 namespace QOU.StandardModel.BECFermiGasPauliLandauAndLorenzBridge
 
-private lemma lt_of_sq_lt_sq_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
-    {a b : K} (ha : 0 < a) (hb : 0 < b) (hsq : a ^ 2 < b ^ 2) : a < b := by
-  have hdiff : (b - a) * (b + a) = b ^ 2 - a ^ 2 := by ring
-  have hsum : 0 < b + a := by linarith
-  have hpos : 0 < b - a := pos_of_mul_pos_left (by linarith : 0 < (b - a) * (b + a)) (le_of_lt hsum)
-  linarith
-
 private lemma lt_of_cube_lt_cube_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {a b : K} (ha : 0 < a) (hb : 0 < b) (hc : a ^ 3 < b ^ 3) : a < b := by
   have hdiff : (b - a) * (b ^ 2 + b * a + a ^ 2) = b ^ 3 - a ^ 3 := by ring
@@ -138,7 +131,7 @@ theorem fermi_gas_sound_speed_vF_over_sqrt3 {K : Type*} [CommRing K] [LinearOrde
   have hlt_sq : cs ^ 2 < vF ^ 2 := by
     have hcs2 : 0 < cs ^ 2 := by positivity
     linarith
-  exact ⟨hsq, lt_of_sq_lt_sq_pos hcs hvF hlt_sq⟩
+  exact ⟨hsq, lt_of_pow_lt_pow_left₀ 2 hvF.le hlt_sq⟩
 
 /-- Theorem 9: Strict density monotonicity of degenerate Fermi gas pressure (`n₁ < n₂ ∧ E_{F1} < E_{F2} ⟹ P₁ < P₂`). -/
 theorem fermi_gas_pressure_strict_density_monotonicity {K : Type*} [CommRing K] [LinearOrder K]

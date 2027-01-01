@@ -1,0 +1,7 @@
+Everything commutes along one line $\mathbb{C}H$, so a product of exponentials is the exponential of a sum, and the sum is a Riemann sum.
+
+**Item 1.** Put $F(t) = \int_0^t a(s)\,ds$ and $U(t) = \exp(F(t)H)$. All values of $U$ and $H$ commute, so $U'(t) = a(t)\,H\,U(t)$ and $U(0) = 1$: this is the parallel transport of the connection. The path-ordered products of a continuous connection converge to the value at $t = 1$ of the solution of this equation, so the limit is $U(1) = \exp(F(1)H)$. One sees the same thing directly: the ordered product with $N$ factors is $\exp\bigl(\tfrac1N\sum_k a(t_k)\,H\bigr)$, and the sum converges to $F(1)$.
+
+**Item 2.** The pull-back of $f\,dz$ to the circle $t \mapsto z_0 + re^{2\pi i t}$ is continuous, because no pole lies on $\gamma$. By item 1 the multiplicative integral is $\exp((\oint_\gamma f\,dz)H)$. The integral of the holomorphic part is $0$ by Cauchy's theorem. A term $c\,(z-p)^k$ with $k \neq -1$ has a primitive on $\mathbb{C} \setminus \{p\}$, so its integral is $0$ as well. A term $c\,(z-p)^{-1}$ contributes $2\pi i\,c$. The sum is $2\pi i$ times the sum of the residues.
+
+**Item 3.** For $H = \mathrm{diag}(1,-1)$ one has $\exp(2\pi i\,c\,H) = \mathrm{diag}(e^{2\pi i c}, e^{-2\pi i c})$. Let $c$ and $c'$ be the residue sums enclosed by two circles of the family. By item 2 the common element is $\exp(2\pi i\,c\,H) = \exp(2\pi i\,c'\,H)$. The upper entries give $e^{2\pi i(c - c')} = 1$, so $c - c'$ is an integer. $\square$

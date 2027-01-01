@@ -23,7 +23,7 @@ namespace QOU.TripleLinking
 lemma integral_stdMap : ∫ q in Ioc (0 : ℝ) 1 ×ˢ Ioc (0 : ℝ) 1, 2 * π * deriv (fun u => cos (π * riseA u)) q.2 = -(4 * π) := by
   have c : ContDiff ℝ 1 fun u => cos (π * riseA u) := contDiff_cos.comp (contDiff_const.mul isSmoothStep_riseA.smooth)
   have h : ∫ u in (0 : ℝ)..1, deriv (fun u => cos (π * riseA u)) u = -2 := by
-    rw [intervalIntegral.integral_deriv_eq_sub (fun u _ => c.differentiable le_rfl u) ((c.continuous_deriv le_rfl).intervalIntegrable _ _)]
+    rw [intervalIntegral.integral_deriv_eq_sub (fun u _ => c.differentiable one_ne_zero u) ((c.continuous_deriv le_rfl).intervalIntegrable _ _)]
     rw [isSmoothStep_riseA.one (by norm_num), isSmoothStep_riseA.zero (by norm_num)]
     norm_num
   rw [Measure.volume_eq_prod, integral_const_mul, ← Measure.prod_restrict, integral_fun_snd]

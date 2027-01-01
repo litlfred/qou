@@ -7,9 +7,9 @@ export default remark({
   uses: [
     "sec:collatz-intro",
     "conj:q-collatz",
-    "conj:collatz-contact-boundary",
-    "quantum-observable-universe:rem:hausdorff-dimension-recurrence",
-    "quantum-observable-universe:def:operational-entropy",
+    "rem:collatz-contact-boundary",
+    "meqou-geometry-and-mass:rem:hausdorff-dimension-recurrence",
+    "meqou-geometry-and-mass:def:operational-entropy",
   ],
   tags: ["collatz", "hausdorff-recurrence", "heuristic"],
 });

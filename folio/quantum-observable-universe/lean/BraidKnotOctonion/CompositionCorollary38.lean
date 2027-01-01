@@ -90,8 +90,8 @@ theorem corollary_3_8 (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfCo
       ∈ spanDominating K q c (w * g)) ?_ ?_ ?_ ?_ hsupp
   · rintro y ⟨x, hx, rfl⟩
     exact xComp_mul_Tw_mem_spanDominating K q c hx
-  · dsimp only; rw [mul_zero]; exact Submodule.zero_mem _
-  · intro a b _ _ ha hb; dsimp only at ha hb ⊢; rw [mul_add]; exact add_mem ha hb
-  · intro k a _ ha; dsimp only at ha ⊢; rw [mul_smul_comm]; exact Submodule.smul_mem _ _ ha
+  · (try dsimp only); rw [mul_zero]; exact Submodule.zero_mem _
+  · intro a b _ _ ha hb; (try dsimp only at ha hb ⊢); rw [mul_add]; exact add_mem ha hb
+  · intro k a _ ha; (try dsimp only at ha ⊢); rw [mul_smul_comm]; exact Submodule.smul_mem _ _ ha
 
 end QOU.BraidKnot.CompositionCorollary38

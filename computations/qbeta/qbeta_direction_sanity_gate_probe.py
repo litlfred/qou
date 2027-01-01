@@ -2,7 +2,7 @@
 """qbeta_direction_sanity_gate_probe.py — verify the §4(d) direction-
 sanity formalize-first gate for the Q_β c_k precision ladder.
 
-Sibling probe to `rem:q-beta-direction-sanity-gate`. Codifies the
+Sibling probe to `q-beta-direction-sanity-gate` (retired; record docs/audits/2026-10-11-retired-label-records.md §E). Codifies the
 §4(d) formalize-first invariant from
 `docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md` +
 `docs/audits/2026-06-05-qbeta-formalize-first-gates-consolidation.md`:
@@ -167,7 +167,7 @@ def main() -> int:
     if all_pass:
         print(f"  ✓ §4(d) direction-sanity gate VERIFIED.")
         print()
-        print(f"    1. Target magnitude at q_0 ≈ {float(target_magnitude):.5f}")
+        print(f"    1. Target magnitude at q_0 ≈ {mp.nstr(target_magnitude, 6)}")
         print(f"       (close to 1 — ladder contributes ~0.18%)")
         print(f"    2. Gate ACCEPTS synthetic-passing candidate (F(q_0) = 1.001)")
         print(f"    3. Gate REJECTS synthetic-failing candidate")

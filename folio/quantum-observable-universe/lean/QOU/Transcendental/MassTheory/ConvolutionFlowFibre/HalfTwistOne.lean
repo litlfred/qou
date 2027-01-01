@@ -1,26 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Complex.Arg
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import QOU.Core.ConvolutionFlowFibre
+import MathlibContrib.Analysis.ConvolutionFlowFibre.HalfTwistOne
 
 /-!
-# `ConvolutionFlowFibre`, step 1 of 7: `halfTwist_one`
+# `QOU.Transcendental.MassTheory.ConvolutionFlowFibre.HalfTwistOne` (import shim)
 
-Split from `QOU.Transcendental.MassTheory.ConvolutionFlowFibre` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `ConvolutionFlowFibre.lean`.
-
-Archimedean step: T1 halfTwist_one
+This module moved to `MathlibContrib.Analysis.ConvolutionFlowFibre.HalfTwistOne` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MassTheory.ConvolutionFlowFibre.HalfTwistOne` lines keep working.
 -/
-
-namespace QOU.MassTheory.ConvolutionFlowFibre
-
-open Complex Real
-
-/-- The half twist at time `t`: rotate the relative coordinate by `π t`. -/
-noncomputable def halfTwist (t : ℝ) (r : ℂ) : ℂ := r * exp (↑(π * t) * I)
-
-/-- **One half twist exchanges**: `r ↦ −r`. -/
-theorem halfTwist_one (r : ℂ) : halfTwist 1 r = -r := by
-  unfold halfTwist
-  rw [mul_one, exp_pi_mul_I]; ring
-
-end QOU.MassTheory.ConvolutionFlowFibre

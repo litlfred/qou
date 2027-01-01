@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-reeb-u1-five-roles",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:reeb-u1-five-roles",
+  "kind": "remark",
+  "title": "Five roles of the Reeb $U(1)$, and the thermal circle apart from them",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-reeb-u1-chart-swap",
+    "papers/meqou-foundations/blocks/rem-affine-chart-origin-of-i-and-q",
+    "papers/meqou-foundations/blocks/def-frobenius-hopf-aether",
+    "papers/meqou-foundations/blocks/def-reeb-thermal-circle",
+    "papers/meqou-foundations/blocks/def-reeb-time-loop",
+    "papers/meqou-foundations/blocks/def-categorical-time"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-reeb-u1-chart-swap",
+  "tags": [
+    "reeb",
+    "chart-transition",
+    "wick-rotation",
+    "imaginary-unit",
+    "u1-action",
+    "knot-operator"
+  ],
+  "text": "reeb-u1-five-roles.md",
+  "provenance": "authored"
+}

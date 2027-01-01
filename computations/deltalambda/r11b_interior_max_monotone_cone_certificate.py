@@ -47,10 +47,28 @@ magnitudes not interpreted.
 Audit: docs/audits/2026-07-18-r11b-interior-max-monotone-cone-certificate.md
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import json
 import sys
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 HERE = Path(__file__).resolve().parent
 for _d in (HERE.parent, HERE.parent / "substrate"):
@@ -99,8 +117,8 @@ def main() -> int:
         interior = (m3 > m2) and (m3 > m4)
         all_interior = all_interior and interior
         falls[Al] = m4 / m3
-        print(f"  A_light={Al}: miss(2)={float(m2):7.3f} miss(3)={float(m3):7.3f} miss(4)={float(m4):7.3f}"
-              f"  interior_max={interior}  Δ(4−3)={float(m4-m3):+.3f}")
+        print(f"  A_light={Al}: miss(2)={mp.nstr(m2, 4):>7s} miss(3)={mp.nstr(m3, 4):>7s} miss(4)={mp.nstr(m4, 4):>7s}"
+              f"  interior_max={interior}  Δ(4−3)={mp.nstr(m4-m3, 4)}")
 
     # (2) the separating functional φ = e_4 − e_3 : ≥0 on every non-decreasing basis fn, <0 on miss
     print("\n--- (2) Farkas certificate  φ = e_{k=4} − e_{k=3} ---")
@@ -125,16 +143,16 @@ def main() -> int:
         phi_miss = lad[Al][4] - lad[Al][3]
         sep = phi_miss < 0
         separated = separated and sep
-        print(f"    A_light={Al}:  φ(miss) = miss(4)−miss(3) = {float(phi_miss):+.3f} MeV  {'< 0 ⇒ SEPARATED' if sep else ''}")
+        print(f"    A_light={Al}:  φ(miss) = miss(4)−miss(3) = {mp.nstr(phi_miss, 4)} MeV  {'< 0 ⇒ SEPARATED' if sep else ''}")
     print(f"\n  ⇒ φ separates miss from the monotone cone on all three ladders: {separated}")
     print("     miss ∉ cone(non-decreasing structural counts)  — scope-(b) EXCLUSION (proved invariant:")
     print("     monotone ⇒ φ ≥ 0; the (k=3,k=4) decrease is the Farkas witness). No fit.")
 
     # (3) the fall is not a separable parity factor either (A_light-dependent)
     print("\n--- (3) the fall miss(4)/miss(3) is A_light-DEPENDENT ⇒ not a separable parity factor ---")
-    print(f"  fall ratios: A_light=1 → {float(falls[1]):.3f},  A_light=2 → {float(falls[2]):.3f},  A_light=3 → {float(falls[3]):.3f}")
+    print(f"  fall ratios: A_light=1 → {mp.nstr(falls[1], 4)},  A_light=2 → {mp.nstr(falls[2], 4)},  A_light=3 → {mp.nstr(falls[3], 4)}")
     fall_separable = (max(falls.values()) / min(falls.values())) < mp.mpf("1.15")
-    print(f"  spread {float(max(falls.values())/min(falls.values())):.2f}× ⇒ separable parity factor: {fall_separable}")
+    print(f"  spread {mp.nstr(max(falls.values())/min(falls.values()), 3)}× ⇒ separable parity factor: {fall_separable}")
 
     # (4) conclusion
     print("\n### Net (scope-(b) via explicit certificate):")
@@ -176,7 +194,10 @@ def main() -> int:
                 "miss(3)<0 on all three ladders ⇒ miss ∉ monotone cone (scope-(b), proved "
                 "invariant). The missing channel is non-monotone (resonant); the fall is "
                 "A_light-dependent (not separable). No fit."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Farkas monotone-cone separation certificate on q0-independent deuteron-ladder-falsification residuals; never reads q0",
+    })
     print(f"\nWitness: {out}")
     return 0
 

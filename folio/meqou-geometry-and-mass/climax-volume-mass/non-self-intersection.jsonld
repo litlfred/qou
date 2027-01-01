@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/cor-non-self-intersection",
+  "@type": [
+    "folio-assistant-sci:Corollary",
+    "doco:Section"
+  ],
+  "label": "cor:non-self-intersection",
+  "kind": "corollary",
+  "title": "Obstruction to self-intersection",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-mobius-energy",
+    "papers/meqou-foundations/blocks/rem-r-matrix-braiding",
+    "papers/meqou-geometry-and-mass/blocks/lem-nsi-q-deformed-kernel"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-non-self-intersection"
+  ],
+  "tags": [
+    "self-avoidance",
+    "r-matrix",
+    "non-cocommutativity",
+    "knot-energy"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.non_self_intersection_of_uniform_contact",
+  "text": "non-self-intersection.md",
+  "provenance": "authored"
+}

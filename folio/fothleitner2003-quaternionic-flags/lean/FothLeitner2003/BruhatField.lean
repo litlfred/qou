@@ -228,7 +228,7 @@ theorem core (w : n → ℕ) (x y : n → B → ℍ[K]) (c : n → n → ℍ[K])
           split_ifs with h
           · exact N r r' p q _ hr h.1 h.2
           · rfl
-      rw [← h1]
+      refine Eq.trans ?_ h1
       have h2 : ∀ p q, (if w r' < w p ∧ w q < w r then
           ∑ b ∈ s, t b * (normSq (x r b) * normSq (y r' b) *
             (Tb x y c b * star (y q b * c p q * x p b)).re) else 0) =
@@ -698,7 +698,7 @@ theorem exists_smul_mem_contrSpan_alephU {t : Fin n × Fin n → K} (ht : ∀ b 
         _ = _ := by rw [hd.m'm, one_mul, mul_one]
     have e2 := perm_conj_apply (K := K) w⁻¹ (V * rt b.1 b.2 h * V') (w p) (w q)
     rw [inv_inv] at e2
-    rw [e1, e2, Equiv.Perm.inv_apply_self, Equiv.Perm.inv_apply_self, mul_rt_mul, ← mul_assoc,
+    rw [e1, e2, Equiv.Perm.inv_def, Equiv.symm_apply_apply, Equiv.symm_apply_apply, mul_rt_mul, ← mul_assoc,
       re_mul_comm]
     simp only [x, y, mul_assoc]
   have hcore := core (fun p => (w p : ℕ)) x y c (prs n) t ht hcne ?_

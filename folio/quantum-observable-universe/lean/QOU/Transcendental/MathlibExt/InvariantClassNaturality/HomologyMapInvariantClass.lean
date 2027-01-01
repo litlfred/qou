@@ -21,17 +21,15 @@ namespace SmoothAction
 
 /-- The action of `g` on the coefficients. -/
 noncomputable def coeffMap :
-    (Action.res _ α).obj (coeffRep (σ.comp f)) ⟶ coeffRep (σ.comp f') where
-  hom := ModuleCat.ofHom (σ g : F →ₗ[ℝ] F)
-  comm γ := ModuleCat.hom_ext <| LinearMap.ext fun v => DFunLike.congr_fun
-    ((map_mul σ _ _).symm.trans ((congrArg σ (h γ)).trans (map_mul σ _ _))) v
+    (Rep.res α (coeffRep (σ.comp f))) ⟶ coeffRep (σ.comp f') :=
+  Rep.ofHom ⟨(σ g : F →ₗ[ℝ] F), fun γ => LinearMap.ext fun v => DFunLike.congr_fun
+    ((map_mul σ _ _).symm.trans ((congrArg σ (h γ)).trans (map_mul σ _ _))) v⟩
 
 /-- The action of `g` on the forms of degree `n`, as a map of representations. -/
 noncomputable def formsMap (n : ℕ) :
-    (Action.res _ α).obj (Rep.of ((A.comap f).formsρ (σ.comp f) n)) ⟶
-      Rep.of ((A.comap f').formsρ (σ.comp f') n) where
-  hom := ModuleCat.ofHom (A.formsρ σ n g)
-  comm γ := ModuleCat.hom_ext (A.forms_comm σ h n γ)
+    (Rep.res α (Rep.of ((A.comap f).formsρ (σ.comp f) n))) ⟶
+      Rep.of ((A.comap f').formsρ (σ.comp f') n) :=
+  Rep.ofHom ⟨A.formsρ σ n g, A.forms_comm σ h n⟩
 
 /-- The action of `g` on the forms, as a map of complexes. -/
 noncomputable def resMap : groupCohomology.ResMap α ((A.comap f).formsComplex (σ.comp f))
@@ -39,7 +37,8 @@ noncomputable def resMap : groupCohomology.ResMap α ((A.comap f).formsComplex (
   f n := A.formsMap σ h n
   comm n := by
     rw [formsComplex_d, formsComplex_d]
-    exact Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun η => A.d_formsρ σ g η))
+    exact Rep.hom_ext (Representation.IntertwiningMap.ext
+      (LinearMap.ext fun η => A.d_formsρ σ g η))
 
 /-- The classes of the invariant forms of `G` correspond. -/
 theorem homologyMap_invariantClass {n : ℕ} (hcl : ∀ η ∈ (A.formsρ σ n).invariants, d η = 0)

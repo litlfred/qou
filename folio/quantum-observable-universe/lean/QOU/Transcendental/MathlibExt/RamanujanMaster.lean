@@ -70,7 +70,7 @@ theorem Admissible.hasMellin (H : Admissible φ A P C δ) {F : ℝ → ℂ}
     exact ContinuousAt.comp (f := fun y : ℝ => (σ : ℂ) + 2 * Real.pi * y * I) hd.continuousAt
       (by fun_prop)
   have hFv : ∀ x : ℝ, 0 < x → F x = (x : ℂ) ^ (-σ : ℂ) • 𝓕⁻ v (-Real.log x) := fun x hx => by
-    rw [H.eq_mellinInv hx (hF x hx) h0 h1, mellinInv_eq_fourierIntegralInv σ _ hx]
+    rw [H.eq_mellinInv hx (hF x hx) h0 h1, mellinInv_eq_fourierInv σ _ hx]
   have hinvc : Continuous (𝓕⁻ v) :=
     VectorFourier.fourierIntegral_continuous Real.continuous_fourierChar
       (by exact (innerSL ℝ (E := ℝ)).continuous₂.neg) hvi
@@ -115,12 +115,12 @@ theorem Admissible.hasMellin (H : Admissible φ A P C δ) {F : ℝ → ℂ}
     have := hinvi.comp_neg
     refine this.congr (ae_of_all _ fun u => ?_)
     show 𝓕⁻ v (-u) = 𝓕 v u
-    rw [Real.fourierIntegralInv_eq_fourierIntegral_neg, neg_neg]
+    rw [Real.fourierInv_eq_fourier_neg, neg_neg]
   constructor
   · have hcont : ContinuousOn F (Ioi 0) := by
       have : ContinuousOn (fun x : ℝ => (x : ℂ) ^ (-σ : ℂ) • 𝓕⁻ v (-Real.log x)) (Ioi 0) := by
         intro x hx
-        refine ContinuousAt.continuousWithinAt (ContinuousAt.smul ?_ ?_)
+        refine ContinuousAt.continuousWithinAt (ContinuousAt.fun_smul ?_ ?_)
         · exact continuousAt_ofReal_cpow_const _ _ (Or.inr (ne_of_gt hx))
         · exact hinvc.continuousAt.comp (Real.continuousAt_log (ne_of_gt hx)).neg
       exact this.congr fun x hx => hFv x hx
@@ -135,9 +135,9 @@ theorem Admissible.hasMellin (H : Admissible φ A P C δ) {F : ℝ → ℂ}
       have hx : 0 < x := hx
       rw [Real.norm_of_nonneg (Real.rpow_nonneg hx.le _)]
       exact hb1 x hx
-  · rw [mellin_eq_fourierIntegral]
+  · rw [mellin_eq_fourier]
     simp_rw [← hσ, hFu]
-    rw [hvc.fourier_inversion_inv hvi hfi]
+    rw [hvc.fourier_fourierInv_eq hvi hfi]
     simp only [hv, hG]
     have : (σ : ℂ) + 2 * Real.pi * ((s.im / (2 * Real.pi) : ℝ) : ℂ) * I = s := by
       have hpi : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero

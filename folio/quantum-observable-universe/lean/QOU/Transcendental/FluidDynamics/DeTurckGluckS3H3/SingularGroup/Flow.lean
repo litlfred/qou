@@ -8,5 +8,5 @@ continuous derivative `V' a` along the flow `x ↦ g a s * x`. For compactly sup
 (`integral_flow`), and `y ↦ ∫ k(x) V(y x) dx` can be differentiated under the integral when `k` is integrable on compact sets
 (`hasDerivAt_conv`).
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, §§5–7 (the integrations by parts; the reduction to one point by translation is ours).
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, §§5–7 (the integrations by parts; the reduction to one point by translation is ours).
 -/

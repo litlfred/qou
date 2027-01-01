@@ -23,6 +23,13 @@ and leaves the closed form OPEN.
 EXPLORATORY — asserts the finding, no production wiring, no fitted constant.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 import sys
 from pathlib import Path
 import mpmath as mp
@@ -83,9 +90,14 @@ def main() -> int:
     print(f"\n  M_A(A) vs parameter-free combinatorial counts (M_3 uses ³H/³He mean):")
     M3 = (M["T"] + M["3He"]) / 2
     obs = {2: M["D"], 3: M3, 4: M["4He"]}
-    import math
+    def _fact(k: int) -> int:
+        r = 1
+        for i in range(2, k + 1):
+            r *= i
+        return r
+
     cands = {
-        "(A−1)!": lambda a: math.factorial(a - 1),
+        "(A−1)!": lambda a: _fact(a - 1),
         "2A": lambda a: 2 * a,
         "C(A,2)": lambda a: a * (a - 1) // 2,
         "Cayley A^(A−2)": lambda a: a ** (a - 2),
@@ -127,7 +139,10 @@ def main() -> int:
                 source=(f"³H/³He multiplicity residual {mp.nstr(split_M*100, 3)}% (< 5%) after "
                         f"dividing out the {mp.nstr(split_V*100, 3)}% volume split — isospin is in "
                         "the volume; M_n(A) is a pure (n,A) count. Closed form left OPEN (no fit)."))
-            out = wb.save()
+            out = wb.save(extra={
+                "q0Anchor": "independent",
+                "q0AnchorReason": "computes body-order multiplicity M_A(A) = B_AME/(m_e*Vol_A) from AME2020 binding energies and link volumes; reads no q0",
+            })
             print(f"\nWitness: {out}")
         except Exception as e:
             print(f"\n(witness skipped: {e})")

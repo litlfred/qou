@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T18:07:46.756361+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:39:12.031080+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "completeness_Lp1_squared",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 55,
+  "durationMs": 20,
   "computation": "qbeta-c3-uq0-radius-branchpoint",
   "scriptFile": "qbeta_c3_uq0_radius_branchpoint_probe.py",
-  "scriptHash": "11891b623cb4",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "d7175d795c7b",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,15 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -68,5 +68,8 @@
       "on_anchor_singularity_refuted": true,
       "verdict": "R=2logφ≈0.962=O(1), not ~0.1; on-anchor-singularity REFUTED; muon boost-enhancement A≈2.05 must be geometric or [W] winding (favored)"
     }
-  }
+  },
+  "q0Anchor": "muon",
+  "q0AnchorReason": "compares nearest A-polynomial branchpoint radius R=2*log(phi) against muon anchor u_anchor = log(q_muon_at(50))",
+  "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"
 }

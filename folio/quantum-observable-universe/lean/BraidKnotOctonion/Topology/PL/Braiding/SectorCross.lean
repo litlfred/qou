@@ -326,7 +326,7 @@ theorem group_cross (h : Mv A B p) {z v : 𝕜} (hz0 : 0 < z) (hz1 : z < 1) (hv0
         · rintro rfl; rw [pq_snd e1 _ (Or.inl rfl)] at hr; exact lt_irrefl _ hr
       have m1 : w ∈ (univ.erase u).erase w' := by simp [hw.symm, hu2.symm]
       have m2 : w' ∈ univ.erase u := by simp [hu1.symm]
-      have hc := card_le_card hsub
+      have hc := Finset.card_le_card hsub
       rw [card_erase_of_mem m1, card_erase_of_mem m2, card_erase_of_mem (Finset.mem_univ u),
         card_univ, Fintype.card_fin] at hc
       have hc' : b ≤ m + 1 - 1 - 1 - 1 := hc

@@ -75,7 +75,7 @@ theorem nerveEquiv_Hmap (f : G →* H) (n : ℕ) (z : SSet.H k (N G) n) :
   exact congrArg (fun φ => φ.hom z) e
 
 theorem diag_eq : diag (N G) = nmap ((MonoidHom.id G).prod (MonoidHom.id G)) ≫ prodNerve G G := by
-  refine NatTrans.ext (funext fun Δ => funext fun x => ?_)
+  refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun x => ?_)
   have h₁ := congrArg (fun f => f.app _ x)
     ((nmap_comp ((MonoidHom.id G).prod (MonoidHom.id G)) (MonoidHom.fst G G)).symm.trans nmap_id)
   have h₂ := congrArg (fun f => f.app _ x)
@@ -97,7 +97,7 @@ theorem exch_nerveMul (μ : G × G →* G) : exch (N G) (N G) ≫ nerveMul μ =
     nerveMul (μ.comp (MulEquiv.prodComm (M := G) (N := G)).toMonoidHom) := by
   let s : G × G →* G × G := (MulEquiv.prodComm (M := G) (N := G)).toMonoidHom
   have e : prodNerve G G ≫ exch (N G) (N G) = nmap s ≫ prodNerve G G := by
-    refine NatTrans.ext (funext fun Δ => funext fun x => ?_)
+    refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun x => ?_)
     have h₁ := congrArg (fun f => f.app _ x) (nmap_comp s (MonoidHom.fst G G))
     have h₂ := congrArg (fun f => f.app _ x) (nmap_comp s (MonoidHom.snd G G))
     exact Prod.ext h₁ h₂

@@ -86,7 +86,7 @@ theorem electric_spectrum_even_eq_odd (f : ℚ → ℚ) :
     ∑ S ∈ evenSubsets, f (stateCharge (qWeight5 (1 / 6)) S) =
       ∑ S ∈ oddSubsets, f (stateCharge (qWeight5 (1 / 6)) S) := by
   have h4 : qWeight5 (1 / 6 : ℚ) 4 = 0 := by
-    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4]; norm_num
+    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4, invOf_eq_inv]; norm_num
   have hinv : Function.Involutive (fun S : Finset (Fin 5) => symmDiff S {4}) :=
     fun S => symmDiff_symmDiff_cancel_right _ _
   refine Finset.sum_equiv (Function.Involutive.toPerm _ hinv) (fun S => ?_) (fun S _ => ?_)
@@ -127,5 +127,35 @@ theorem no_hypercharge_bijection :
     · intro S _; simp
   rw [hypercharge_count_even, hypercharge_count_odd] at h
   exact absurd h (by norm_num)
+
+/-- **The two open signs are one sign.**
+1. `Q(-α)` on `S` is `-Q(α)` on `S` with the two isospin strands swapped, and the even part at `-α`
+   has the charge spectrum of the odd part at `α`.
+2. At `α = 1/6` strand `4` is neutral. Toggling it is an involution that exchanges the even and the
+   odd part, keeps the electric charge and fixes the colour strands.
+3. With `Y₀ = Q(1) - Q(0)`, six even states and no odd state have `Y₀ = 1`, so no bijection from the
+   even part to the odd part preserves the hypercharge. -/
+theorem chirality_sign_is_hypercharge_sign :
+    (∀ α : ℚ, (∀ S, stateCharge (qWeight5 (-α)) S =
+        -stateCharge (qWeight5 α) (S.map isoSwap.toEmbedding)) ∧
+      ∀ f : ℚ → ℚ, ∑ S ∈ evenSubsets, f (stateCharge (qWeight5 (-α)) S) =
+        ∑ S ∈ oddSubsets, f (stateCharge (qWeight5 α) S)) ∧
+    (qWeight5 (1 / 6 : ℚ) 4 = 0 ∧ ∀ S : Finset (Fin 5), symmDiff (symmDiff S {4}) {4} = S ∧
+      (S ∈ evenSubsets ↔ symmDiff S {4} ∈ oddSubsets) ∧
+      stateCharge (qWeight5 (1 / 6 : ℚ)) (symmDiff S {4}) = stateCharge (qWeight5 (1 / 6)) S ∧
+      ∀ i : Fin 5, i.1 < 3 → (i ∈ symmDiff S {4} ↔ i ∈ S)) ∧
+    ((∀ i, (hyper i : ℚ) = qWeight5 (1 : ℚ) i - qWeight5 0 i) ∧
+      (evenSubsets.filter (fun S => stateCharge hyper S = 1)).card = 6 ∧
+      (oddSubsets.filter (fun S => stateCharge hyper S = 1)).card = 0 ∧
+      ¬ ∃ e : Finset (Fin 5) ≃ Finset (Fin 5), (∀ S, S ∈ evenSubsets ↔ e S ∈ oddSubsets) ∧
+        ∀ S, stateCharge hyper (e S) = stateCharge hyper S) := by
+  have h4 : qWeight5 (1 / 6 : ℚ) 4 = 0 := by
+    obtain ⟨-, -, -, -, q4⟩ := qWeight5_apply (1 / 6 : ℚ); rw [q4, invOf_eq_inv]; norm_num
+  refine ⟨fun α => ⟨stateCharge_neg_alpha α, even_neg_alpha_eq_odd α⟩, ⟨h4, fun S =>
+    ⟨symmDiff_symmDiff_cancel_right _ _, toggle_even_iff_odd S, stateCharge_toggle _ 4 h4 S,
+      fun i hi => ?_⟩⟩, hyper_eq, hypercharge_count_even, hypercharge_count_odd,
+    no_hypercharge_bijection⟩
+  have : i ≠ 4 := by rintro rfl; exact absurd hi (by decide)
+  simp [mem_symmDiff, this]
 
 end QOU.EightfoldWay.ChiralitySignIsHyperchargeSign

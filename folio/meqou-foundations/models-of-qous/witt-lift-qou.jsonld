@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-witt-lift-qou",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:witt-lift-qou",
+  "kind": "remark",
+  "title": "Role in the QOU lifting theorem",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-skew-poisson-integration",
+    "papers/meqou-foundations/blocks/prop-jet-prolongation",
+    "papers/meqou-foundations/blocks/sec-enveloping-algebras-models",
+    "papers/meqou-foundations/blocks/ex-p-adic-realisation"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-skew-poisson-integration",
+  "text": "witt-lift-qou.md",
+  "provenance": "authored"
+}

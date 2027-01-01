@@ -20,7 +20,7 @@ namespace QOU.ConjectureAudit.ChunkS
 open QOU.AppendixSurreals
 open QOU.AppendixSurreals.SurrealField
 
-/-! ## `conj:infinitesimal-observability` -/
+/-! ## `prop:infinitesimal-relaxations-collapse`, part 2 -/
 
 /-- **In words.** In an ordered field, if a natural number `n` satisfies
 `n ≤ ε` for some `ε < 1`, then `n = 0`.
@@ -37,7 +37,7 @@ theorem natCast_le_infinitesimal_eq_zero {K : Type*} [CommRing K] [LinearOrder K
     have h1 : (1 : K) ≤ (n : K) := by exact_mod_cast hpos
     linarith
 
-/-! ## `conj:local-infinitesimal-field` -/
+/-! ## `prop:infinitesimal-relaxations-collapse`, part 3 -/
 
 universe u
 
@@ -49,7 +49,7 @@ The block asks `ε(x)` to be infinitesimal (item 2) and also writes
 `ε(x) = ofReal (q₀ − 1) + δ(x)`. By this theorem the two together force
 `q₀ = 1`, contradicting `q₀ − 1 ≈ 0.11`. -/
 theorem realShift_infinitesimal_eq_zero {K : Type u} [QOU.AppendixSurreals.SurrealBase K] (r : ℝ) (δ : K)
-    (hδ : IsInfinitesimal δ) (h : IsInfinitesimal (SurrealField.ofReal r + δ)) :
+    (hδ : IsInfinitesimal δ) (h : IsInfinitesimal (SurrealField.ofReal (K := K) r + δ)) :
     r = 0 := by
   have hsum : standardPart (SurrealField.ofReal (K := K) r + δ) = r := by
     rw [standardPart_add (ofReal_isFinite r) hδ.isFinite, standardPart_ofReal,
@@ -78,7 +78,7 @@ theorem orthogonal_projection_systems_degenerate {R : Type*} [Ring R]
         rw [Finset.sum_eq_zero (fun i hi => Finset.sum_eq_zero
           (fun j hj => horth i hi j hj)), zero_mul]
 
-/-! ## `conj:on-p-modular-hecke` -/
+/-! ## `prop:infinitesimal-relaxations-collapse`, part 4 -/
 
 /-- **In words.** Let `p ≥ 2`. For any finite type `Cells` that is the image of
 the symmetric group `S₁` (one element) under some surjection, there is no

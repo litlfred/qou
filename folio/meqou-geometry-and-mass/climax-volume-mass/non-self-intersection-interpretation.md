@@ -1,0 +1,1 @@
+Physically, the $R$-matrix gives the vortex filament $\varrho$ an exclusion zone of radius $\lvert \hbar_q \rvert$. The filament cannot pass through itself, because doing so would cost infinite categorical energy. This is the knot-theoretic analogue of the Pauli exclusion principle, with the non-cocommutativity of $\Delta_q$ serving as fermionic statistics.

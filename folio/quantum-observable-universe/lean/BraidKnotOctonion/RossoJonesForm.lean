@@ -91,7 +91,9 @@ theorem weight_eq_qDim {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOf
       rw [mul_sub, ← zpow_add₀ hq0, ← zpow_add₀ hq0, add_neg_cancel, zpow_zero, ← two_mul]
       norm_cast
     rw [← this, h0, mul_zero]
-  rw [ocneanuNumFactor_conventionD q h21]
+  have hnum := ocneanuNumFactor_conventionD q h21.isUnit i j
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hnum
+  rw [hnum]
   have e1 : (q ^ (2 * j + 4) - q ^ (2 * i) : K) =
       q ^ ((i : ℤ) + j + 2) * (q ^ (2 + content (i, j)) - q ^ (-(2 + content (i, j)))) := by
     rw [mul_sub, ← zpow_add₀ hq0, ← zpow_add₀ hq0, ← zpow_natCast, ← zpow_natCast]
@@ -116,16 +118,22 @@ theorem weight_eq_qDim {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOf
 /-- `d_λ = 0` exactly when `λ` has more than two rows. -/
 theorem qDim_eq_zero_iff {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (μ : YoungDiagram) : qDim q μ = 0 ↔ 2 < μ.colLen 0 := by
+  have hiff := ocneanuWeight_conventionD_eq_zero_iff q hq0.isUnit
+    (GenericParameter.sq_add_one_ne_zero hq2).isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact gen_of_notRootOfUnity hq2 k hk)
+    (fun i hi => (sub_ne_zero.mpr (by
+      intro hc; rw [← pow_mul] at hc; exact hq2 (2 * i) (by omega) hc.symm)).isUnit) μ
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hiff
   rw [← weight_eq_qDim hq0 hq2, mul_eq_zero, or_iff_right
-    (pow_ne_zero _ (add_inv_ne_zero hq0 hq2)), ocneanuWeight_conventionD_eq_zero_iff q hq0
-    (GenericParameter.sq_add_one_ne_zero hq2) (gen_of_notRootOfUnity hq2)]
+    (pow_ne_zero _ (add_inv_ne_zero hq0 hq2)), hiff]
 
 /-- `d_{(m,k)} = [m − k + 1]`. -/
 theorem qDim_twoRow {q : K} (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q) {m k : ℕ}
     (h : k ≤ m) : qDim q (twoRow m k h) = qNum q (m - k + 1) := by
-  have h1 := SpinSector.ocneanuWeight_twoRow_conventionD q hq0
-    (GenericParameter.sq_add_one_ne_zero hq2) (fun i hi => by
-      rw [← pow_mul]; exact hq2 _ (by omega)) h
+  have h1 := SpinSector.ocneanuWeight_twoRow_conventionD q hq0.isUnit
+    (GenericParameter.sq_add_one_ne_zero hq2).isUnit (fun i hi => (sub_ne_zero.mpr (by
+      intro hc; rw [← pow_mul] at hc; exact hq2 (2 * i) (by omega) hc.symm)).isUnit) h
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at h1
   rw [← weight_eq_qDim hq0 hq2, card_twoRow, qNum, eq_div_iff (sub_inv_ne_zero hq0 hq2)]
   have e : ((m : ℤ) - k + 1) = ((m - k + 1 : ℕ) : ℤ) := by push_cast [Nat.cast_sub h]; ring
   rw [e, zpow_neg, zpow_natCast, ← inv_pow, ← h1]; ring
@@ -206,7 +214,7 @@ theorem IsMinimalIdempotent.mul_eq_zero {lam mu : Nat.Partition (n + 1)} {P Q : 
     · rw [hP.other ν h, zero_mul]
   have hz' : SeminormalRep.seminormalRep q hq0 hq2 n (partitionShape_card_succ ν) (P * Q) = 0 :=
     LinearMap.toMatrixAlgEquiv'.symm.injective (hz.trans (map_zero _).symm)
-  rw [Ψ_apply, hz']; simp
+  rw [Ψ_apply, hz']; rfl
 
 theorem IsMinimalIdempotent.char_eq [DecidableEq (Nat.Partition (n + 1))]
     {lam : Nat.Partition (n + 1)} {P : Hecke K q q⁻¹ n}
@@ -339,18 +347,18 @@ section Torus
 open QOU.BraidKnot.TorusFullTwist
 
 theorem gamma_eq_cox (q : K) (n : ℕ) : gamma q n = cox (zσ q n) n := by
-  have : ∀ k, delta (heckeBraidFamily q n) k = cox (zσ q n) k := fun k => by
+  have : ∀ k, QOU.SchurWeyl.BraidMonoidTwist.asc (zσ q n) k = cox (zσ q n) k := fun k => by
     induction k with
     | zero => rfl
-    | succ k ih => rw [delta, cox, ih]; rfl
+    | succ k ih => rw [cox, ← ih]; rfl
   exact this n
 
 theorem zσ_family {q : K} (hq0 : q ≠ 0) (n : ℕ) : HeckeFamily n (q - q⁻¹) 1 (zσ q n) where
   quad i hi := by
     rw [zσ, dif_pos hi, one_smul]
     exact (σ_quadratic_qou K q q⁻¹ n (mul_inv_cancel₀ hq0) ⟨i, hi⟩)
-  braid i _ := (heckeBraidFamily q n).braid i
-  comm i j h _ := (heckeBraidFamily q n).far i j (by omega)
+  braid i h := zσ_braid q n i h
+  comm i j h hj := (zσ_far q n j i (by omega) hj).symm
 
 theorem zσ_markov {q z : K} (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ z) (n k : ℕ) (hk : k < n) :
     ∀ x ∈ Algebra.adjoin K (zσ q n '' Set.Iio k), T.tr n (x * zσ q n k) = z * T.tr n x := by

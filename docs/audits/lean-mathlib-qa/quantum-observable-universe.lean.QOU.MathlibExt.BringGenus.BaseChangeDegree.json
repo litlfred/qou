@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/MathlibExt/BringGenus/BaseChangeDegree.lean",
+  "verdicts": {
+    "mem_adjoin_iff": {
+      "hash": "c8aee440fa31",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `Algebra.mem_adjoin_iff` (Mathlib/Algebra/Algebra/Subalgebra/Lattice.lean:709); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

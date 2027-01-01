@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "perelman2002",
+  "type": "article",
+  "title": "The entropy formula for the Ricci flow and its geometric applications",
+  "author": [
+    {
+      "family": "Perelman",
+      "given": "Grisha"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "number": "arXiv:math/0211159",
+  "URL": "https://arxiv.org/abs/math/0211159",
+  "note": "Title, authors and date verified 2026-12-29 against the arXiv export API."
+}

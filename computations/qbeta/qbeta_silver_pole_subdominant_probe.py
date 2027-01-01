@@ -25,7 +25,7 @@ characteristic root". This probe checks that claim and finds it is
      u_silver = u(1+√2) ≈ 0.321, giving characteristic root
      1/u_silver ≈ 3.12 — far from the established dominant tail ratio
      1/u_substrate ≈ 117.4 (u_substrate = u(q₀) ≈ 0.00852,
-     conj:q-beta-radius-of-convergence-gate / PR #1727). Since
+     `q-beta-radius-of-convergence-gate` (retired; record docs/audits/2026-10-11-retired-label-records.md §E) / PR #1727). Since
      u_substrate < u_silver, the dominant (nearest-to-0) pole is at
      u_substrate and comes from a NON-Q_A source; the Q_A/silver zero
      contributes only the subdominant root 3.12.
@@ -154,7 +154,7 @@ def main() -> int:
         expected=1.0, tolerance=0.0,
         source="Q_A(silver)=0 ∧ Δ(net)(silver)≠0 (genuine pole); "
                "u_silver>u_substrate (subdominant char root 3.12 vs 117.4)")
-    print(f"\n  witness: {w.save()}")
+    print(f"\n  witness: {w.save({'q0Anchor': 'proton', 'q0AnchorReason': 'compares silver pole u(1+sqrt(2)) against u_substrate = u(Q_MP) at canonical proton pin q_parameter.Q_MP'})}")
     return 0
 
 

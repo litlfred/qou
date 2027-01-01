@@ -9,6 +9,7 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.Defs
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.HasFlowCutN
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff.IntegrableOfContinuous
 
+
 /-!
 # Cutoff functions at the identity of the 3-sphere: `integral_cutD_flux`
 
@@ -16,7 +17,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Cutoff`.
 
 Archimedean step: T2 `integral_cutD_flux`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§5–6.
 -/
 
 set_option autoImplicit false
@@ -37,7 +38,9 @@ lemma integral_cutD_flux (n : ℕ) : ∫ z, cutD n z * flux z ∂vol = 1 / (2 * 
     have h2 : Continuous fun z => im' a z a := by
       have := continuous_im_apply 0; have := continuous_im_apply 1; have := continuous_im_apply 2; have := continuous_re
       simp only [im', PiLp.add_apply, PiLp.smul_apply, cross_eq]
-      fin_cases a <;> simp <;> fun_prop
+      fin_cases a <;> simp <;>
+        refine (continuous_re.mul continuous_const).add
+          ((continuous_const.mul ?_).sub (continuous_const.mul ?_)) <;> assumption
     exact ((((continuousOn_const.mul continuousOn_kP).add (continuous_re.continuousOn.mul continuousOn_kP')).mul h1.neg).mul h1).add
       (continuousOn_kQ.mul h2.continuousOn)
   have dF : ∀ a z, z ≠ 1 → HasDerivAt (fun s => F a (flow a s * z)) (F' a z) 0 := fun a z hz => by

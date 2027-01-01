@@ -22,7 +22,9 @@ torus acts on the row index, which is what descends to `ℙ(V) = G_q / T_q`).  T
 4. `chart_coordinate_weight_doubled`: in doubled units (`m = 1`, the Cartan generator `ξ` of the
    torus normalised to weight `1` on `x = a`) `c` and `a⁻¹` have weight `−1` each, which are exactly
    the hypotheses of `QOU.Core.ReebStepReadings.chart_coordinate_thermal`; so the thermal step
-   multiplies `Z` by `q²` with no weight premise.
+   multiplies `Z` by `q²` with no weight premise.  The grading here is the left torus weight `ℓ`.
+   The thermal step reads `(ℓ + r)/2` (`def:reeb-thermal-circle`), and `Z` has right weight `r = 0`,
+   so its thermal weight is `ℓ/2 = −1`.
 5. `qdet_weight_zero`: if `m = 0` then `c, d` have weight `0` too, so the whole chart has weight `0`
    and the Reeb flow fixes it; a nontrivial flow needs `m ≠ 0`, and `m = ±1` is the choice of
    generator and of orientation (the orientation is the retired gauge N29).

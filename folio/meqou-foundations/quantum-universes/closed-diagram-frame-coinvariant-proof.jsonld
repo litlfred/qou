@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-closed-diagram-frame-coinvariant",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:closed-diagram-frame-coinvariant",
+  "kind": "proof",
+  "title": "Proof that closed diagrams are frame-coinvariant",
+  "uses": [
+    "papers/meqou-foundations/blocks/cor-closed-diagram-frame-coinvariant"
+  ],
+  "text": "closed-diagram-frame-coinvariant-proof.md",
+  "provenance": "authored"
+}

@@ -29,6 +29,9 @@ M_Z, and the W7 row y_e uses the PDG M_Z and top mass and the Buttazzo et al. (2
 couplings. No pin is adopted here.
 """
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import json
@@ -107,8 +110,8 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
             "m_H_unc_GeV": "0.11",
             "M_W_exCDF_GeV": "80.3692",
             "M_W_unc_GeV": "0.0133",
-            "M_Z_GeV": "91.1876",
-            "M_Z_unc_GeV": "0.0021",
+            "M_Z_GeV": _NI.str("M_Z_GEV_PDG2024"),
+            "M_Z_unc_GeV": _NI.uncertainty("M_Z_GEV_PDG2024"),
             "M_t_pole_GeV": "172.57",
             "alpha_s_MZ": "0.1180",
             "alpha_s_MZ_unc": "0.0009",

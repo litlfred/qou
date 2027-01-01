@@ -97,7 +97,7 @@ theorem P5.tri (hx : P5 x) : x 0 1 + x 0 2 + x 1 2 = x 3 4 := by
         (x 0 2 + x 1 2 + x 2 3 + x 2 4) - (x 0 3 + x 1 3 + x 2 3 + x 3 4) -
         (x 0 4 + x 1 4 + x 2 4 + x 3 4) := by module
   rw [r0, r1, r2, r3, r4] at e
-  have e' := (smul_eq_zero.mp (e.trans (by abel))).resolve_left two_ne_zero
+  have e' := (eq_zero_or_eq_zero_of_smul_eq_zero (e.trans (by abel))).resolve_left two_ne_zero
   exact sub_eq_zero.mp e'
 
 /-- A relabelled triangle identity. -/

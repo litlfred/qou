@@ -7,6 +7,8 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import MathlibExt.QuantumSixJ.QInt
+import MathlibExt.UnitGtOneDichotomy
 
 /-!
 # Active N-Table Conventions `N37` + `N45` Collapse Audit & `N32` Complete 7-Sector Parity Ledger
@@ -90,17 +92,13 @@ set_option autoImplicit false
 
 namespace QOU.StandardModel.N32N37N45ConventionCollapseAndParityLedgerBridge
 
+open MathlibExt.QuantumSixJ (qInt sub_mul_qInt)
+
 /-! ## §0. Core Constructive Definitions & Ordered-Ring Helpers -/
 
 section CoreDefs
 
 variable {R : Type*} [CommRing R]
-
-/-- Division-free balanced quantum integer `[k]_q` over any `[CommRing R]`. -/
-def qInt (q qi : R) : ℕ → R
-  | 0 => 0
-  | 1 => 1
-  | n + 2 => (q + qi) * qInt q qi (n + 1) - qInt q qi n
 
 /-- `N64` bulk quantum-pressure gap `|Q| = q + q⁻¹ - 2`. -/
 def bulkGap (q qi : R) : R := q + qi - 2
@@ -122,7 +120,7 @@ def wFG (q qi : R) (n : ℕ) : R := q ^ n - qi ^ n
 def cFG (q qi : R) (n : ℕ) : R := q ^ n + qi ^ n
 
 /-- Palindromic Borromean Markov core `t(q, q⁻¹) = 3 - (q - q⁻¹)⁴ [3]_q`. -/
-def borromeanCore (q qi : R) : R := 3 - (q - qi) ^ 4 * qInt q qi 3
+def borromeanCore (q qi : R) : R := 3 - (q - qi) ^ 4 * qInt (q + qi) 3
 
 /-- Borromean Galois nucleon trace difference `Δ_np(q, q⁻¹) = (q - q⁻¹) t(q, q⁻¹)`. -/
 def borromeanDeltaNP (q qi : R) : R := (q - qi) * borromeanCore q qi
@@ -130,42 +128,18 @@ def borromeanDeltaNP (q qi : R) : R := (q - qi) * borromeanCore q qi
 /-- `N66`/`N32` root-weighted domain-wall hopping symbol `S(q, z) = q z - q⁻¹ z⁻¹`. -/
 def hopSym (q qi z zi : R) : R := q * z - qi * zi
 
-/-- Cleared identity `(q - qi) * [k]_q = q^k - qi^k` for every `k : ℕ`. -/
-theorem h_mul_qInt_eq (q qi : R) (hinv : q * qi = 1) :
-    ∀ k : ℕ, (q - qi) * qInt q qi k = q ^ k - qi ^ k
-  | 0 => by simp [qInt]
-  | 1 => by simp [qInt]
-  | n + 2 => by
-      have ih1 := h_mul_qInt_eq q qi hinv (n + 1)
-      have ih0 := h_mul_qInt_eq q qi hinv n
-      simp only [qInt]
-      calc
-        (q - qi) * ((q + qi) * qInt q qi (n + 1) - qInt q qi n)
-            = (q + qi) * ((q - qi) * qInt q qi (n + 1)) - (q - qi) * qInt q qi n := by ring
-        _ = (q + qi) * (q ^ (n + 1) - qi ^ (n + 1)) - (q ^ n - qi ^ n) := by rw [ih1, ih0]
-        _ = q ^ (n + 2) - qi ^ (n + 2) + (q * qi - 1) * (q ^ n - qi ^ n) := by ring
-        _ = q ^ (n + 2) - qi ^ (n + 2) := by rw [hinv]; ring
-
-/-- Every quantum integer `[k]_q` is strictly `N32`-deck-invariant (`q ↔ qi`). -/
-theorem qInt_deck_even (q qi : R) : ∀ k : ℕ, qInt qi q k = qInt q qi k
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-      simp only [qInt, qInt_deck_even q qi (n + 1), qInt_deck_even q qi n]
-      ring
-
 /-- **Exact Snyder–Tingley Sign-Flip Law on Quantum Dimensions:**
 Under `τ_N45 : (q, qi) ↦ (-q, -qi)`, every `U_q(sl₂)` quantum dimension `[k + 1]_q = dim_q(V_k)`
 picks up the EXACT Snyder–Tingley character torsor `(-1)^k = (-1)^{2ρ^∨(λ_k)}`. -/
 theorem qInt_neg_sign (q qi : R) :
-    ∀ k : ℕ, qInt (-q) (-qi) (k + 1) = (-1 : R) ^ k * qInt q qi (k + 1)
+    ∀ k : ℕ, qInt (-q + -qi) (k + 1) = (-1 : R) ^ k * qInt (q + qi) (k + 1)
   | 0 => by simp [qInt]
   | 1 => by simp [qInt]; ring
   | n + 2 => by
       have ih1 := qInt_neg_sign q qi (n + 1)
       have ih0 := qInt_neg_sign q qi n
-      change (-q + -qi) * qInt (-q) (-qi) (n + 2) - qInt (-q) (-qi) (n + 1) =
-        (-1 : R) ^ (n + 2) * ((q + qi) * qInt q qi (n + 2) - qInt q qi (n + 1))
+      change (-q + -qi) * qInt (-q + -qi) (n + 2) - qInt (-q + -qi) (n + 1) =
+        (-1 : R) ^ (n + 2) * ((q + qi) * qInt (q + qi) (n + 2) - qInt (q + qi) (n + 1))
       rw [ih1, ih0]
       ring
 
@@ -216,16 +190,6 @@ private lemma pow_gt_one_of_gt_one {a : R} (ha : 1 < a) : ∀ n : ℕ, 1 < a ^ (
       have h1 : 1 * a < a ^ (k + 1) * a := mul_lt_mul_of_pos_right ih ha0
       linarith
 
-private lemma inv_bounds_of_gt_one {q qi : R} (hinv : q * qi = 1) (hq : 1 < q) :
-    0 < qi ∧ qi < 1 := by
-  have hq0 : (0 : R) < q := by linarith
-  have hqi0 : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq0.le
-  have h1 : q * qi < q * 1 := by
-    have : 0 < (q - 1) * qi := mul_pos (by linarith) hqi0
-    nlinarith
-  have hqi1 : qi < 1 := by nlinarith
-  exact ⟨hqi0, hqi1⟩
-
 private lemma pow_lt_one_of_pos_lt_one {a : R} (ha0 : 0 < a) (ha1 : a < 1) :
     ∀ n : ℕ, a ^ (n + 1) < 1
   | 0 => by simpa using ha1
@@ -259,7 +223,7 @@ theorem n45_clause_a_c_unified_by_sign_involution
     (k : ℕ) :
     ((-qB) * (-qiB) = 1) ∧
     ((-σ) * (-σ) = ((-qB) - (-qiB)) * (-σ) + 1) ∧
-    (qInt (-q) (-qi) (k + 1) = (-1 : R) ^ k * qInt q qi (k + 1)) ∧
+    (qInt (-q + -qi) (k + 1) = (-1 : R) ^ k * qInt (q + qi) (k + 1)) ∧
     (((-q) ^ 2 + 1) * (-z2) = (-q) ^ 3) ∧
     (((-q) ^ 2 + 1) * (-zInv) = -qi) := by
   refine ⟨?_, ?_, qInt_neg_sign q qi k, ?_, ?_⟩
@@ -434,18 +398,18 @@ theorem n45_positivity_uniquely_kills_sign_bit
     (hinv : q * qi = 1) (hq : 0 < q)
     (hz2 : (q ^ 2 + 1) * z2 = q ^ 3)
     (hzInv : (q ^ 2 + 1) * zInv = qi) :
-    (0 < qi ∧ 0 < qInt q qi 2 ∧ 0 < z2 ∧ 0 < zInv) ∧
-    (-q < 0 ∧ qInt (-q) (-qi) 2 < 0 ∧ -z2 < 0 ∧ -zInv < 0) := by
+    (0 < qi ∧ 0 < qInt (q + qi) 2 ∧ 0 < z2 ∧ 0 < zInv) ∧
+    (-q < 0 ∧ qInt (-q + -qi) 2 < 0 ∧ -z2 < 0 ∧ -zInv < 0) := by
   have hqi : 0 < qi := pos_of_mul_pos_right (by rw [hinv]; norm_num) hq.le
-  have h2 : qInt q qi 2 = q + qi := by simp [qInt]
-  have h2pos : 0 < qInt q qi 2 := by rw [h2]; linarith
+  have h2 : qInt (q + qi) 2 = q + qi := by simp [qInt]
+  have h2pos : 0 < qInt (q + qi) 2 := by rw [h2]; linarith
   have hq2p1 : 0 < q ^ 2 + 1 := by
     have : 0 < q ^ 2 := sq_pos_of_ne_zero (ne_of_gt hq)
     linarith
   have hq3 : 0 < q ^ 3 := pow_pos_of_pos hq 3
   have hz2_pos : 0 < z2 := pos_of_mul_pos_right (by rw [hz2]; exact hq3) hq2p1.le
   have hzInv_pos : 0 < zInv := pos_of_mul_pos_right (by rw [hzInv]; exact hqi) hq2p1.le
-  have h2neg : qInt (-q) (-qi) 2 = -qInt q qi 2 := by
+  have h2neg : qInt (-q + -qi) 2 = -qInt (q + qi) 2 := by
     have := qInt_neg_sign q qi 1
     simpa using this
   refine ⟨⟨hqi, h2pos, hz2_pos, hzInv_pos⟩,
@@ -599,10 +563,10 @@ theorem full_convention_group_z2_cubed_and_n37_irreducibility
      (e37.q = e.q ∧ e37.qi = e.qi ∧
       bulkGap e37.q e37.qi = bulkGap e.q e.qi ∧
       e37.q - e37.qi = e.q - e.qi ∧
-      qInt e37.q e37.qi 2 = qInt e.q e.qi 2 ∧
+      qInt (e37.q + e37.qi) 2 = qInt (e.q + e.qi) 2 ∧
       vermaPosSum e37.qi M = vermaPosSum e.qi M ∧
       e37.q ^ 6 = e.q ^ 6)) := by
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have h4q : -q < -qi ∧ -qi < 0 ∧ 0 < qi ∧ qi < q :=
     ⟨by linarith, by linarith, hqi0, by linarith⟩
   have h12ne : (-12 : S) ≠ 12 := by
@@ -709,9 +673,9 @@ theorem n32_sectors12_verma_and_chirality_flavor
     (wFG qi q n = -wFG q qi n ∧ cFG qi q n = cFG q qi n) ∧
     (4 * vi * (qi - q) ^ 5 = -(4 * vi * (q - qi) ^ 5)) ∧
     ((qi - q) * c5 = -((q - qi) * c5)) ∧
-    (q ^ 6 - qi ^ 6 = (q - qi) * qInt q qi 6 ∧ q ^ 6 * qi ^ 6 = 1) := by
-  have hq3 := qInt_deck_even q qi 3
-  have hq6 := h_mul_qInt_eq q qi hinv 6
+    (q ^ 6 - qi ^ 6 = (q - qi) * qInt (q + qi) 6 ∧ q ^ 6 * qi ^ 6 = 1) := by
+  have hq3 : qInt (qi + q) 3 = qInt (q + qi) 3 := by rw [add_comm]
+  have hq6 := sub_mul_qInt q qi hinv 6
   refine ⟨vermaPosSum_closed q qi hinv M, vermaMirSum_closed q qi hinv M,
     verma_square_gap q qi hinv M, ?_, ?_, ⟨?_, ?_⟩, by ring, by ring, ⟨hq6.symm, ?_⟩⟩
   · unfold borromeanCore
@@ -739,7 +703,7 @@ theorem n32_sectors345_f11_strongcp_curvedq
     {q qi θ Itop c1 γ : R} (hinv : q * qi = 1)
     (hStrongCP : θ * (-Itop) = θ * Itop)
     (hLinGrad : c1 * (-((q + qi) * γ)) = c1 * ((q + qi) * γ)) :
-    let q3 := qInt q qi 3
+    let q3 := qInt (q + qi) 3
     let g := -(q ^ 4) * q3
     let gBar := -(qi ^ 4) * q3
     let gradH := (q + qi) * γ
@@ -793,9 +757,9 @@ theorem n32_sectors67_n28_lorentzian_and_n64_bulk_gap
     let H := h ^ 2
     let Qgap := bulkGap q qi
     -- Sector 6 (N28):
-    (q ^ 2 + 2 + qi ^ 2 = qInt q qi 2 ^ 2 ∧ qInt q qi 2 ^ 2 = 4 + H) ∧
+    (q ^ 2 + 2 + qi ^ 2 = qInt (q + qi) 2 ^ 2 ∧ qInt (q + qi) 2 ^ 2 = 4 + H) ∧
     ((qi - q) ^ 2 = H ∧ ((qi - q) ^ 2) ^ 2 - 2 = H ^ 2 - 2 ∧
-     qInt qi q 2 * (qi - q) ^ 2 = qInt q qi 2 * H) ∧
+     qInt (qi + q) 2 * (qi - q) ^ 2 = qInt (q + qi) 2 * H) ∧
     ((qi - q) ^ 5 = -(h ^ 5) ∧ qi - q = -h) ∧
     -- Sector 7 (N64):
     (bulkGap qi q = Qgap ∧ q * Qgap = (q - 1) ^ 2 ∧ H = Qgap * (Qgap + 4)) ∧
@@ -807,8 +771,8 @@ theorem n32_sectors67_n28_lorentzian_and_n64_bulk_gap
      (-k1) ^ 2 + (-k2) ^ 2 + (-k3) ^ 2 + (-k4) ^ 2 + (-k5) ^ 2 =
        k1 ^ 2 + k2 ^ 2 + k3 ^ 2 + k4 ^ 2 + k5 ^ 2) := by
   intro h H Qgap
-  have h2def : qInt q qi 2 = q + qi := by simp [qInt]
-  have h2even := qInt_deck_even q qi 2
+  have h2def : qInt (q + qi) 2 = q + qi := by simp [qInt]
+  have h2even : qInt (qi + q) 2 = qInt (q + qi) 2 := by rw [add_comm]
   refine ⟨⟨?_, ?_⟩, ⟨by ring, by ring, ?_⟩, ⟨by ring, by ring⟩,
     ⟨?_, ?_, ?_⟩, by ring, ⟨?_, ?_⟩, ⟨by ring, by ring⟩⟩
   · rw [h2def]
@@ -859,7 +823,7 @@ theorem n32_seven_sector_unified_parity_ledger
     (m n : ℕ) :
     let h := q - qi
     let H := h ^ 2
-    let q3 := qInt q qi 3
+    let q3 := qInt (q + qi) 3
     let g := -(q ^ 4) * q3
     let gBar := -(qi ^ 4) * q3
     -- 1. N18 Verma positive-vs-mirror strict separation (M = m + 1 ≥ 1):
@@ -874,11 +838,11 @@ theorem n32_seven_sector_unified_parity_ledger
     -- 5. F18(d > 4) Curved-q(x) (c1 = 0, (∇h)² - (∇|Q|)² = 4 γ² > 0):
     (c1 = 0 ∧ 0 < ((q + qi) * γ) ^ 2 - ((q - qi) * γ) ^ 2) ∧
     -- 6. N28 Lorentzian Palatini vs Holst separation:
-    (0 < qInt q qi 2 * H ∧ (qi - q) ^ 5 < 0 ∧ 0 < h ^ 5) ∧
+    (0 < qInt (q + qi) 2 * H ∧ (qi - q) ^ 5 < 0 ∧ 0 < h ^ 5) ∧
     -- 7. N64 bulk gap |Q| > 0 and h² > 0:
     (0 < bulkGap q qi ∧ 0 < H) := by
   intro h H q3 g gBar
-  have ⟨hqi0, hqi1⟩ := inv_bounds_of_gt_one hinv hq
+  have ⟨hqi0, hqi1⟩ := UnitGtOneDichotomy.pos_and_lt_one hinv hq
   have hh_pos : 0 < h := by show 0 < q - qi; linarith
   have hH_pos : 0 < H := sq_pos_of_ne_zero (ne_of_gt hh_pos)
   have hq0 : (0 : S) < q := by linarith
@@ -943,10 +907,10 @@ theorem n32_seven_sector_unified_parity_ledger
   have hgrad_pos : 0 < ((q + qi) * γ) ^ 2 - ((q - qi) * γ) ^ 2 := by
     rw [h345.2.2.2.2.2.2]
     exact mul_pos (by norm_num) (sq_pos_of_ne_zero hγ)
-  have hq2_pos : 0 < qInt q qi 2 := by
-    have : qInt q qi 2 = q + qi := by simp [qInt]
+  have hq2_pos : 0 < qInt (q + qi) 2 := by
+    have : qInt (q + qi) 2 = q + qi := by simp [qInt]
     rw [this]; linarith
-  have hpal_pos : 0 < qInt q qi 2 * H := mul_pos hq2_pos hH_pos
+  have hpal_pos : 0 < qInt (q + qi) 2 * H := mul_pos hq2_pos hH_pos
   have hholst_neg : (qi - q) ^ 5 < 0 := by
     have : (qi - q) ^ 5 = -(h ^ 5) := by ring
     rw [this]; linarith

@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hughes1980",
+  "type": "article-journal",
+  "title": "Some comments on asymptotic freedom",
+  "author": [
+    {
+      "family": "Hughes",
+      "given": "Richard J."
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "97",
+  "issue": "2",
+  "page": "246-248",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1016/0370-2693(80)90593-6",
+  "note": "Reading of the sign of the one-loop beta function through the spin of the particle in the loop. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/. The DOI 10.1016/0370-2693(80)90594-8 quoted in bean qou-au8c belongs to a different paper (Fröhlich, Morchio and Strocchi, pp. 249-252)."
+}

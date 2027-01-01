@@ -5,6 +5,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import QOU.Core.QStep
+import Mathlib.Data.Rat.Cast.Lemmas
 
 /-!
 # Algebraic Jimbo State-Sum Trace & `q = 1` Classical Permutation Reduction
@@ -147,8 +148,8 @@ theorem sum_permMat_diag (π : Perm α) :
 theorem traceD_one (w : List (Letter α)) :
     traceD 1 w = (trClassical (wordPerm w) : ℝ) := by
   unfold traceD trClassical
-  simp only [kw_one, one_mul, wordMat_one, sum_permMat_diag, inv_one]
-  push_cast
+  simp only [kw_one, one_mul, wordMat_one, sum_permMat_diag, inv_one, Rat.cast_div,
+    Rat.cast_pow, Rat.cast_natCast, Rat.cast_ofNat]
   norm_num
 
 theorem trClassical_pos (π : Perm α) : 0 < trClassical π := by

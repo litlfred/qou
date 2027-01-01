@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "peskin-schroeder1995",
+  "type": "book",
+  "title": "An Introduction to Quantum Field Theory",
+  "author": [
+    {
+      "family": "Peskin",
+      "given": "Michael E."
+    },
+    {
+      "family": "Schroeder",
+      "given": "Daniel V."
+    }
+  ],
+  "publisher": "Addison-Wesley",
+  "publisher-place": "Reading, MA",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  },
+  "URL": "https://physics.weber.edu/schroeder/qftbook.html",
+  "note": "verified 2026-12-27 on Schroeder's book page (title, authors, Addison-Wesley Advanced Book Program, 1995). The place is the publisher's usual one and was not shown on that page."
+}

@@ -15,6 +15,7 @@ from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
 import tetrahedral_3d_simplicial_binding as TB
 from qou_substrate.constants import Q_50_DIGIT_STR
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 NB = [(1,1,0),(1,-1,0),(-1,1,0),(-1,-1,0),(1,0,1),(1,0,-1),(-1,0,1),(-1,0,-1),(0,1,1),(0,1,-1),(0,-1,1),(0,-1,-1)]
 BANDS = [28, 65, 120, 200]
@@ -112,5 +113,5 @@ out = dict(
 )
 out["W3_route_passes"] = bool(best[0] < pct[0.05])
 out["W4_max_named_minus_equal"] = mp.nstr(max(abs(v - named_d["equal"]) for v in named_d.values()), 6)
-json.dump(out, open(os.path.join(HERE, "probe.out.json"), "w"), indent=1)
-print(json.dumps(out, indent=1))
+json.dump(out, open(os.path.join(HERE, "probe.out.json"), "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

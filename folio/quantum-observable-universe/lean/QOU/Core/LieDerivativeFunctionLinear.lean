@@ -1,4 +1,6 @@
 import QOU.Core.LieDerivativeComplex
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 /-!
 # Lie derivatives along non-constant vector fields: the tensor (function-linear) forms

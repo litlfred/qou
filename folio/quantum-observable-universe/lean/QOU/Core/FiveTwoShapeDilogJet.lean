@@ -59,7 +59,7 @@ vertex part: it lies in `ℤ[t]`, and folding kills one pair at every order. The
 Numerical cross-checks (evidence, not proof): `computations/probes/five_two_exact_jet/`.
 
 -- Ref: [ohtsuki2016] T. Ohtsuki, On the asymptotic expansion of the Kashaev invariant of the 5₂ knot, Quantum Topol. 7 (2016), doi:10.4171/QT/83.
--- Ref: [andersen-kashaev2011] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
+-- Ref: [andersen-kashaev2014] J. E. Andersen, R. Kashaev, A TQFT from quantum Teichmüller theory, arXiv:1109.6295.
 -- Ref: [garoufalidis-kashaev2021] S. Garoufalidis, R. Kashaev, Resurgence of Faddeev's quantum dilogarithm, arXiv:2008.12465.
 -/
 
@@ -240,35 +240,44 @@ end Plastic
 
 /-! ## Ohtsuki's arguments are the plastic slots
 
-Over a field, with `y` a root of Ohtsuki's cubic `y³ − 3y² + 2y − 1` and `t = y − 1`:
-`t` is plastic, and `xy = t`, `(xy)⁻¹ = t² − 1`, `y = t + 1` (trivially), `y⁻¹ = t² − t`, `x⁻¹ = t²`
-where `x = 1 − 1/y`. -/
+Over any commutative ring `R`, with `y` a root of Ohtsuki's cubic `y³ − 3y² + 2y − 1` and
+`t = y − 1`: `t` is plastic, `y` is automatically a unit with inverse `yInv = t² − t`, and with
+`x = 1 − yInv`, we have `xy = t`, `(xy)⁻¹ = t² − 1`, `y = t + 1`, `y⁻¹ = t² − t`, `x⁻¹ = t²`. -/
 
 section Ohtsuki
 
-variable {K : Type*} [Field K] {y : K} (hy : y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0)
+variable {R : Type*} [CommRing R] {y : R} (hy : y ^ 3 - 3 * y ^ 2 + 2 * y - 1 = 0)
 include hy
 
-theorem ohtsuki_ne_zero : y ≠ 0 := by
-  rintro rfl; norm_num at hy
+theorem ohtsuki_ne_zero [Nontrivial R] : y ≠ 0 := by
+  rintro rfl
+  have h1 : (-1 : R) = 0 := by simpa using hy
+  exact one_ne_zero (neg_eq_zero.mp h1)
 
 theorem ohtsuki_plastic : (y - 1) ^ 3 - (y - 1) - 1 = 0 := by linear_combination hy
 
-theorem ohtsuki_args_xy : (1 - 1 / y) * y = y - 1 := by
-  rw [sub_mul, one_div, inv_mul_cancel₀ (ohtsuki_ne_zero hy), one_mul]
-
-theorem ohtsuki_args_xy_inv : ((1 - 1 / y) * y)⁻¹ = (y - 1) ^ 2 - 1 := by
-  rw [ohtsuki_args_xy hy]
-  exact inv_eq_of_mul_eq_one_right (t_mul_inv (ohtsuki_plastic hy))
-
-theorem ohtsuki_args_y_inv : y⁻¹ = (y - 1) ^ 2 - (y - 1) := by
-  apply inv_eq_of_mul_eq_one_right
+/-- Explicit inverse `y⁻¹ = (y - 1)² - (y - 1)` of a root of Ohtsuki's cubic. -/
+theorem ohtsuki_y_mul_inv : y * ((y - 1) ^ 2 - (y - 1)) = 1 := by
   have := tCube_mul_inv (ohtsuki_plastic hy)
   simpa using this
 
-theorem ohtsuki_args_x_inv : (1 - 1 / y)⁻¹ = (y - 1) ^ 2 := by
-  apply inv_eq_of_mul_eq_one_right
-  rw [one_div, ohtsuki_args_y_inv hy]
+/-- The unit `y : Rˣ` witnessing invertibility of any root of Ohtsuki's cubic over `[CommRing R]`. -/
+def ohtsukiUnit : Rˣ :=
+  ⟨y, (y - 1) ^ 2 - (y - 1), ohtsuki_y_mul_inv hy, by rw [mul_comm]; exact ohtsuki_y_mul_inv hy⟩
+
+theorem ohtsuki_args_xy : (1 - ((ohtsukiUnit hy)⁻¹ : Rˣ)) * y = y - 1 := by
+  change (1 - ((y - 1) ^ 2 - (y - 1))) * y = y - 1
+  linear_combination -hy
+
+theorem ohtsuki_args_xy_inv :
+    ((1 - ((ohtsukiUnit hy)⁻¹ : Rˣ)) * y) * ((y - 1) ^ 2 - 1) = 1 := by
+  rw [ohtsuki_args_xy hy]
+  exact t_mul_inv (ohtsuki_plastic hy)
+
+theorem ohtsuki_args_y_inv : (((ohtsukiUnit hy)⁻¹ : Rˣ) : R) = (y - 1) ^ 2 - (y - 1) := rfl
+
+theorem ohtsuki_args_x_inv : (1 - ((ohtsukiUnit hy)⁻¹ : Rˣ)) * (y - 1) ^ 2 = 1 := by
+  change (1 - ((y - 1) ^ 2 - (y - 1))) * (y - 1) ^ 2 = 1
   linear_combination (-(y - 1) + 1) * hy
 
 end Ohtsuki

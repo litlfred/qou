@@ -110,8 +110,8 @@ theorem qWeight5_sixth (i : Fin 5) :
   · exact q0.trans (by norm_num)
   · exact q1.trans (by norm_num)
   · exact q2.trans (by norm_num)
-  · exact q3.trans (by norm_num)
-  · exact q4.trans (by norm_num)
+  · exact q3.trans (by simp only [invOf_eq_inv]; norm_num)
+  · exact q4.trans (by simp only [invOf_eq_inv]; norm_num)
 
 /-- **The strand charge of each shape is the slot charge.** -/
 theorem stateCharge_slotSubset (s : Slot) (c : Fin 3) :
@@ -138,5 +138,30 @@ theorem slot_forced (σ : Gen1Quark → Slot)
   apply slotCharge_injective
   have h := (hσ x).trans (charge_from_slot x).symm
   split_ifs at h <;> linarith
+
+/-- **The slot is the shape of an even subset**, every item of `prop:slot-from-even-shape`. (1) The
+even subsets that meet colour once or twice are the twelve shapes, all different; the other four are
+`∅`, `{3,4}` and the complements of `{3}` and of `{4}`. (2) The charges of the shapes at `α = 1/6` do
+not depend on the colour. (3) They are distinct, and force the slot assignment. -/
+theorem slot_from_even_shape :
+    ((∀ S ∈ evenSubsets, IsQuark S ↔ ∃ s : Slot, ∃ c : Fin 3, slotSubset s c = S) ∧
+      (∀ (s : Slot) (c : Fin 3), slotSubset s c ∈ evenSubsets) ∧
+      (evenSubsets.filter IsQuark).card = 12 ∧
+      Function.Injective (fun p : Slot × Fin 3 => slotSubset p.1 p.2) ∧
+      evenSubsets.filter (fun S => ¬ IsQuark S) = {∅, {3, 4}, {3}ᶜ, {4}ᶜ}) ∧
+    (∀ c : Fin 3, stateCharge (qWeight5 (1 / 6 : ℚ)) (slotSubset colIso3 c) = 2 / 3 ∧
+      stateCharge (qWeight5 (1 / 6 : ℚ)) (slotSubset colIso4 c) = -(1 / 3) ∧
+      stateCharge (qWeight5 (1 / 6 : ℚ)) (slotSubset colCol c) = -(2 / 3) ∧
+      stateCharge (qWeight5 (1 / 6 : ℚ)) (slotSubset colour c) = 1 / 3 ∧
+      ∀ s : Slot, stateCharge (qWeight5 (1 / 6 : ℚ)) (slotSubset s c) = slotCharge s) ∧
+    Function.Injective slotCharge ∧
+    ∀ σ : Gen1Quark → Slot,
+      (∀ x, (if dual x then -1 else 1) * slotCharge (σ x) = smCharge x) ↔ σ = slot := by
+  obtain ⟨h1, h2, h3, h4⟩ := slotCharge_values
+  exact ⟨⟨quark_iff_slotSubset, slotSubset_mem_even, card_quarkEven, slotSubset_injective,
+    by decide +kernel⟩, fun c => ⟨(stateCharge_slotSubset _ c).trans h2,
+      (stateCharge_slotSubset _ c).trans h3, (stateCharge_slotSubset _ c).trans h4,
+      (stateCharge_slotSubset _ c).trans h1, fun s => stateCharge_slotSubset s c⟩,
+    slotCharge_injective, fun σ => ⟨slot_forced σ, fun h x => h ▸ charge_from_slot x⟩⟩
 
 end QOU.EightfoldWay.SlotFromEvenShape

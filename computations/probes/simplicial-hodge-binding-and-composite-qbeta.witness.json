@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-20T17:12:00.500520+00:00",
-  "commitSha": "977aeed249ddf123865b64973697337e29ac26bc",
+  "computedAt": "2026-12-27T23:54:10.958580+00:00",
+  "commitSha": "740fbe48a1cc811b1c17f566e9cbbf4a13b3cf0b",
   "assertions": [
     {
       "name": "nu_q0_over_nu1_enclosure_1_004536_to_1_004538",
@@ -29,28 +29,44 @@
       "source": "EquatorialPolarKineticAndSimplicialHodge.simplicial_hodge_general_face_grading & k4_tetrahedron_garland_hodge1_spectral_gap_four"
     },
     {
-      "name": "self_consistent_binding_2542_improves_over_production",
+      "name": "production_star_binding_2542_improves_over_production_baseline",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0,
-      "source": "conj:star-homogenized-one-cell-kinetic-binding across 2,542 AME2020 nuclides"
+      "source": "conj:star-homogenized-one-cell-kinetic-binding: star arms vs production baseline, current mass table"
     },
     {
-      "name": "self_consistent_qbeta_1009_improves_over_production",
+      "name": "production_star_qbeta_1009_improves_over_production_baseline",
       "computed": 1,
       "expected": 1,
       "passed": true,
       "tolerance": 0,
-      "source": "conj:star-homogenized-one-cell-kinetic-binding across 1,009 AME2020 composite beta- emitters"
+      "source": "conj:star-homogenized-one-cell-kinetic-binding: star arms vs production baseline, 1,009 composite beta- emitters"
+    },
+    {
+      "name": "comparison_2026_12_15_table_self_consistent_binding_2542_improves_over_production",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "COMPARISON arm on the 2026-12-15 mass table (not production): original 2,542-nuclide claim"
+    },
+    {
+      "name": "comparison_2026_12_15_table_self_consistent_qbeta_1009_improves_over_production",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "COMPARISON arm on the 2026-12-15 mass table (not production): original 1,009 composite Q_beta claim"
     }
   ],
   "allPassed": true,
   "durationMs": 5,
   "computation": "simplicial-hodge-binding-and-composite-qbeta",
   "scriptFile": "simplicial_hodge_binding_and_composite_qbeta_probe.py",
-  "scriptHash": "a4ff8cb0bb9a",
-  "scriptCommitSha": "17512756514167e9821596b6258d2fde843b5e85",
+  "scriptHash": "c0ab78cb3e0d",
+  "scriptCommitSha": "3cf260d7ed2046e168298e40e3a1264af62ef486",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 60,
@@ -59,14 +75,14 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -85,8 +101,8 @@
       "m_n_pred_MeV": "939.548178863163497154733500000000000000000000000000000000000",
       "m_pi_pm_MeV": "139.57039",
       "qn_t3_MeV": "0.765090485149249790793450339633060718126421813608166112240123",
-      "precompute_ms": "69452.6107850000000000000000000000000000000000000000000000000",
-      "o1_sweep_eval_ms": "114.081593000000000000000000000000000000000000000000000000000"
+      "precompute_ms": "76651.8944360000000000000000000000000000000000000000000000000",
+      "o1_sweep_eval_ms": "126.219412000000000000000000000000000000000000000000000000000"
     },
     "equatorial_polar_diffusivity_and_kinetic_scales": {
       "nu_q0_over_nu1": "1.00453673777898037128755258920151636154799430021675459772277",
@@ -206,6 +222,121 @@
       ]
     },
     "self_consistent_arms": {
+      "production_contact_budget_baseline": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_abs_rel_err": "0.159224027057832687552750287213773996916306697361779183695974",
+        "binding_median_abs_rel_err": "0.163154448267594995852039277992798676452208708163527113485329",
+        "binding_weighted_abs_rel_err": "0.165608242526171800393023160305559546661495369502484335635569",
+        "binding_mean_pct": "15.9224027057832687552750287213773996916306697361779183695974",
+        "binding_median_pct": "16.3154448267594995852039277992798676452208708163527113485329",
+        "binding_weighted_pct": "16.5608242526171800393023160305559546661495369502484335635569",
+        "binding_within_10pct_count": 115,
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 254,
+        "qbeta_heavy_a100_exothermic_count": 19,
+        "qbeta_heavy_a100_total": 588,
+        "qbeta_mean_abs_rel_err": "7.09910794478866671044798063821275022713695522504640519907333",
+        "qbeta_median_abs_rel_err": "1.89565494710965653894573994039655498186502174788783073769121",
+        "qbeta_mean_pct": "709.910794478866671044798063821275022713695522504640519907333",
+        "qbeta_median_pct": "189.565494710965653894573994039655498186502174788783073769121"
+      },
+      "discrete_one_cell_edge_share_only": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_abs_rel_err": "0.110153317800528017188787274831297470708268342462432529543839",
+        "binding_median_abs_rel_err": "0.113132981661272769279364109560698798899427983313540515065372",
+        "binding_weighted_abs_rel_err": "0.115754940437027216676405225304445085030462445668551158802316",
+        "binding_mean_pct": "11.0153317800528017188787274831297470708268342462432529543839",
+        "binding_median_pct": "11.3132981661272769279364109560698798899427983313540515065372",
+        "binding_weighted_pct": "11.5754940437027216676405225304445085030462445668551158802316",
+        "binding_within_10pct_count": 806,
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 264,
+        "qbeta_heavy_a100_exothermic_count": 23,
+        "qbeta_heavy_a100_total": 588,
+        "qbeta_mean_abs_rel_err": "6.97761737865985828985967361215293903415788500597350200313113",
+        "qbeta_median_abs_rel_err": "1.86177709900374784901609151198182521324837683205052749876407",
+        "qbeta_mean_pct": "697.761737865985828985967361215293903415788500597350200313113",
+        "qbeta_median_pct": "186.177709900374784901609151198182521324837683205052749876407"
+      },
+      "star_one_cell_pion_sphere_kin_kramers_no_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_abs_rel_err": "0.132984639044576958539720071352471713939136808439277932260439",
+        "binding_median_abs_rel_err": "0.136432929442569579827304031839340086802456611308772489589491",
+        "binding_weighted_abs_rel_err": "0.143937371660187561913888208042032422747812652803833202288493",
+        "binding_mean_pct": "13.2984639044576958539720071352471713939136808439277932260439",
+        "binding_median_pct": "13.6432929442569579827304031839340086802456611308772489589491",
+        "binding_weighted_pct": "14.3937371660187561913888208042032422747812652803833202288493",
+        "binding_within_10pct_count": 317,
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 668,
+        "qbeta_heavy_a100_exothermic_count": 267,
+        "qbeta_heavy_a100_total": 588,
+        "qbeta_mean_abs_rel_err": "3.18177986801030149933617965829643399902248436972508274872585",
+        "qbeta_median_abs_rel_err": "0.754246123099787669551532389522551003677035429062465098094188",
+        "qbeta_mean_pct": "318.177986801030149933617965829643399902248436972508274872585",
+        "qbeta_median_pct": "75.4246123099787669551532389522551003677035429062465098094188"
+      },
+      "star_one_cell_pion_sphere_kin_kramers_with_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_abs_rel_err": "0.135456157879488900835744998440053877594398436410957340774239",
+        "binding_median_abs_rel_err": "0.139224945411897313584653238441510900938721345512876534031764",
+        "binding_weighted_abs_rel_err": "0.146340611331344094567578986037409884893146231888208049771954",
+        "binding_mean_pct": "13.5456157879488900835744998440053877594398436410957340774239",
+        "binding_median_pct": "13.9224945411897313584653238441510900938721345512876534031764",
+        "binding_weighted_pct": "14.6340611331344094567578986037409884893146231888208049771954",
+        "binding_within_10pct_count": 298,
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 669,
+        "qbeta_heavy_a100_exothermic_count": 271,
+        "qbeta_heavy_a100_total": 588,
+        "qbeta_mean_abs_rel_err": "3.10764896679184159169174648270255788370804026200905458700541",
+        "qbeta_median_abs_rel_err": "0.817398666956973279666357340565285149909721009946877029046065",
+        "qbeta_mean_pct": "310.764896679184159169174648270255788370804026200905458700541",
+        "qbeta_median_pct": "81.7398666956973279666357340565285149909721009946877029046065"
+      },
+      "star_one_cell_fcc_q0sq_kin_kramers_no_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_abs_rel_err": "0.135455651962698089838542287488970792811218289404890903785359",
+        "binding_median_abs_rel_err": "0.138164929939275588165679209959487882659258751757400610154974",
+        "binding_weighted_abs_rel_err": "0.146372029828034966587636023364547227338053180851714975679414",
+        "binding_mean_pct": "13.5455651962698089838542287488970792811218289404890903785359",
+        "binding_median_pct": "13.8164929939275588165679209959487882659258751757400610154974",
+        "binding_weighted_pct": "14.6372029828034966587636023364547227338053180851714975679414",
+        "binding_within_10pct_count": 297,
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 705,
+        "qbeta_heavy_a100_exothermic_count": 299,
+        "qbeta_heavy_a100_total": 588,
+        "qbeta_mean_abs_rel_err": "2.96855381337265917266022322078649376919342852179599018476152",
+        "qbeta_median_abs_rel_err": "0.686314538421637438709521136353216730383845121589718728971092",
+        "qbeta_mean_pct": "296.855381337265917266022322078649376919342852179599018476152",
+        "qbeta_median_pct": "68.6314538421637438709521136353216730383845121589718728971092"
+      },
+      "hole_star_one_cell_pion_sphere_kin_kramers_no_shell": {
+        "n_binding_nuclides": 2542,
+        "binding_mean_abs_rel_err": "0.132459175131719910023321096182752073844100452107037970017626",
+        "binding_median_abs_rel_err": "0.135726308199663022795919625899031774244543885462307887230769",
+        "binding_weighted_abs_rel_err": "0.142905534295380467132508353392419553758257685516572722468795",
+        "binding_mean_pct": "13.2459175131719910023321096182752073844100452107037970017626",
+        "binding_median_pct": "13.5726308199663022795919625899031774244543885462307887230769",
+        "binding_weighted_pct": "14.2905534295380467132508353392419553758257685516572722468795",
+        "binding_within_10pct_count": 312,
+        "n_composite_qbeta": 1009,
+        "qbeta_exothermic_count": 658,
+        "qbeta_heavy_a100_exothermic_count": 254,
+        "qbeta_heavy_a100_total": 588,
+        "qbeta_mean_abs_rel_err": "2.72311960738876993780193993259847367829730695444448285419159",
+        "qbeta_median_abs_rel_err": "0.757655333847879499791416258838819099574594312226575328285634",
+        "qbeta_mean_pct": "272.311960738876993780193993259847367829730695444448285419159",
+        "qbeta_median_pct": "75.7655333847879499791416258838819099574594312226575328285634"
+      }
+    },
+    "comparison_basis": {
+      "ruling": "owner card 2026-12-27 'Two arms: production + old basis' (issue #20862)",
+      "production": "current mass-table-comprehensive witness (site-sum Coulomb); the claim arm",
+      "comparison": "mass table at 3751cff62b (2026-12-15), frozen in comparison_bases/mass-table-2026-12-15-pre-site-sum.json; labelled comparison, not a prediction"
+    },
+    "comparison_self_consistent_arms_2026_12_15_table": {
       "production_contact_budget_baseline": {
         "n_binding_nuclides": 2542,
         "binding_mean_abs_rel_err": "0.0584332522467533715703760515507601594200834566962850372721330",

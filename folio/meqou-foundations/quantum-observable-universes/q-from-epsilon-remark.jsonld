@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-q-from-epsilon-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-from-epsilon-remark",
+  "kind": "remark",
+  "title": "The aether deformation parameter as a derived quantity",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-q-from-epsilon",
+    "papers/meqou-foundations/blocks/def-reeb-epsilon"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-q-from-epsilon",
+  "tags": [
+    "definition-commentary"
+  ],
+  "text": "q-from-epsilon-remark.md",
+  "provenance": "authored"
+}

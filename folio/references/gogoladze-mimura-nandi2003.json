@@ -27,5 +27,8 @@
   },
   "URL": "https://doi.org/10.1016/S0370-2693(03)00564-1",
   "DOI": "10.1016/S0370-2693(03)00564-1",
-  "note": "arXiv:hep-ph/0302176. Title, authors and arXiv id from the arXiv abstract page opened in the gauge-Higgs prior-art search (R3-gaugehiggs, 2026-12-18); journal volume and pages not verified there, so omitted. Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md)."
+  "note": "arXiv:hep-ph/0302176. Phys. Lett. B 562(3-4) (2003), 307-315 (verified 2026-12-30 against Crossref DOI 10.1016/S0370-2693(03)00564-1). Added for the quark-mass premise audit (docs/audits/2026-12-18-quark-mass-premise-attacks.md).",
+  "volume": "562",
+  "issue": "3-4",
+  "page": "307-315"
 }

@@ -18,6 +18,9 @@ Strict precision and anti-fit invariants (REQ-W6-GLOBAL-01..05, NO FITTING, EXCE
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import argparse
 import sys
@@ -278,11 +281,12 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     # ── 1. Internal Zero-Fit Bring-Schwinger Electroweak Scales & Wave-5 Weinberg-Locked M_R(q_0) ──
     h_hab = q2 / (eight * pi)
     t_em = q0 * q9 * q10 + two / (three * pi)
-    # Form-B alpha cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
-    alpha_em_form_b = _solve_real_cubic_closed_form(
-        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab, -h_hab, -t_em, one, two / t_em
+    # Form-C alpha cubic (owner tap "Move them all to Form C", 2026-12-27): the Form-B coefficient
+    # h^2 H minus c2 = H (zeta(3) - Li_3(q^-2)) / (8 pi), q^-2 = (1 - hbar_q)^2.
+    alpha_em_form_c = _solve_real_cubic_closed_form(
+        (((1 / (1 - hbar_q0)) - (1 - hbar_q0)) ** 2) * h_hab - h_hab * (mp.zeta(3) - mp.polylog(3, (1 - hbar_q0) ** 2)) / (8 * mp.pi), -h_hab, -t_em, one, two / t_em
     )
-    inv_aem_0_qou = one / alpha_em_form_b
+    inv_aem_0_qou = one / alpha_em_form_c
 
     t_ew = q0 * (q2 / two) * q4 * q6 * q8 + one / pi
     # Form-B EW alpha_v cubic: alpha^3 coefficient is h^2 H, h = q - 1/q = 1/(1-hbar_q) - (1-hbar_q) (owner card 2026-12-19)
@@ -298,13 +302,13 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
     c2_w_os = one / (r_zw ** 2)
     s2_w_os = one - c2_w_os
 
-    mw_over_mp_l0 = mp.sqrt(pi * alpha_em_form_b / s2_w_os) * n_v
+    mw_over_mp_l0 = mp.sqrt(pi * alpha_em_form_c / s2_w_os) * n_v
     mz_over_mp_l0 = mw_over_mp_l0 * r_zw
     drho_yt1 = three / (mp.mpf(32) * (pi ** 2))
-    dr_weak_1l = (alpha_em_form_b / (four * pi * s2_w_os)) * (
+    dr_weak_1l = (alpha_em_form_c / (four * pi * s2_w_os)) * (
         ((seven - four * s2_w_os) / two) * mp.log(c2_w_os) + six
     )
-    dr_vp_l0 = (alpha_em_form_b / (three * pi)) * (
+    dr_vp_l0 = (alpha_em_form_c / (three * pi)) * (
         (mp.log((mz_over_mp_l0 * r_pe) ** 2) - five / three)
         + (mp.log((mz_over_mp_l0 * m_p_mev / m_mu_qou_mev) ** 2) - five / three)
         + (mp.mpf(14) / three) * (mp.log(mz_over_mp_l0 ** 2) - five / three)
@@ -557,7 +561,7 @@ def run_probe() -> tuple[dict[str, Any], list[dict[str, Any]]]:
             "computed": fmt(max_pmns_algebraic_defect, 15),
             "expected": "0",
             "passed": max_pmns_algebraic_defect < mp.mpf(10) ** (-88)
-            and abs(sin2_mz_w5_lock - mp.mpf("0.23122")) < one / mp.mpf(2000),
+            and abs(sin2_mz_w5_lock - mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))) < one / mp.mpf(2000),
             "tolerance": "1e-88",
             "source": "MR_Sweedler_k14 = 6.9359e10 GeV simultaneously locks 1-loop sin^2 theta_W(M_Z) = 0.231142 (-336 ppm) and column-3 PMNS unitarity < 1e-88",
         },

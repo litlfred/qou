@@ -53,7 +53,7 @@ theorem mk_ofW (w : Monomial (Fin n)) :
     rfl
 
 theorem lift_ofW_zero (w : Monomial (Fin n)) :
-    MonoidAlgebra.lift k (FreeMonoid (Fin n)) k (FreeMonoid.lift fun _ => (0 : k)) (ofW w) =
+    MonoidAlgebra.lift k k (FreeMonoid (Fin n)) (FreeMonoid.lift fun _ => (0 : k)) (ofW w) =
       if w = [] then 1 else 0 := by
   rw [ofW, MonoidAlgebra.lift_single, one_smul, FreeMonoid.lift_apply, FreeMonoid.toList_ofList]
   cases w with
@@ -62,10 +62,10 @@ theorem lift_ofW_zero (w : Monomial (Fin n)) :
 
 /-- The augmentation `ε : A → k`, `x_i ↦ 0`. -/
 noncomputable def aug : Alg ord E a b u hlead →ₐ[k] k :=
-  RingQuot.liftAlgHom k ⟨MonoidAlgebra.lift k (FreeMonoid (Fin n)) k (FreeMonoid.lift fun _ => 0),
+  RingQuot.liftAlgHom k ⟨MonoidAlgebra.lift k k (FreeMonoid (Fin n)) (FreeMonoid.lift fun _ => 0),
     by
       rintro _ _ ⟨p⟩
-      show _ = MonoidAlgebra.lift k (FreeMonoid (Fin n)) k (FreeMonoid.lift fun _ => 0)
+      show _ = MonoidAlgebra.lift k k (FreeMonoid (Fin n)) (FreeMonoid.lift fun _ => 0)
         (-((↑u⁻¹ : k) • rest E a b))
       rw [lift_ofW_zero, map_neg, map_smul, rest, map_sum]
       simp [lift_ofW_zero]⟩

@@ -83,7 +83,7 @@ theorem IsWeightBasis.coord_eq_zero (hb : IsWeightBasis Q S G b word deg)
 
 variable (Q S G) in
 /-- The elements with the word `w` and the degree `d`. -/
-def weightSpace (w : Fin n → I) (d : ℤ) : Submodule k M :=
+noncomputable def weightSpace (w : Fin n → I) (d : ℤ) : Submodule k M :=
   G d ⊓ LinearMap.eqLocus (Algebra.lsmul k k M (KLRAlgebra.e Q S w)) LinearMap.id
 
 omit [IsScalarTower k (KLRAlgebra Q S) M] in

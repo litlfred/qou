@@ -2,6 +2,7 @@ import Mathlib.LinearAlgebra.Trace
 import MathlibExt.LieCohomology.ProductPair
 import MathlibExt.LieCohomology.SymmetricInvariants
 import MathlibExt.LieCohomology.UnimodularPair
+import Mathlib.Algebra.Lie.OfAssociative
 
 /-!
 # Trace forms on products
@@ -16,6 +17,8 @@ set_option autoImplicit false
 namespace LieCohomology
 
 universe u
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 variable {R : Type*} [CommRing R]
 
@@ -70,7 +73,7 @@ variable {b : Module.Basis ι R V}
 /-- The trace is a trace form for `𝔤𝔩(V)` and an orthogonal group. -/
 theorem isTraceForm_orthogonal (hB : IsOrthonormalBasis B b) (hu : IsUnit (2 : R)) :
     IsTraceForm (skewAdjointLieSubalgebra B) (orthogonalConj B) (LinearMap.trace R V) where
-  map_lie := trace_lie
+  map_lie x y := LinearMap.trace_lie x y
   map_K X hX := by
     have := Module.Free.of_basis b
     have := Module.Finite.of_basis b

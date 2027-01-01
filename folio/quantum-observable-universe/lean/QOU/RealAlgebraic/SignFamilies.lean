@@ -202,7 +202,7 @@ theorem lineMatch_of_residual (H : OrderedLine K) {L : Multiset A[X]} {p : A[X]}
   have hdφ : (p.map φ).derivative ≠ 0 := fun h => by
     refine (hd φ h0).2 ?_
     have := congrArg (fun f => f.coeff (derivative p).natDegree) h
-    simpa only [derivative_map, coeff_map, coeff_zero] using this
+    simpa only [derivative_map, coeff_map, coeff_zero, Polynomial.leadingCoeff] using this
   let R : Set K := ⋃ g ∈ {g | g ∈ derivative p ::ₘ L ∧ g.map φ ≠ 0}, {x | (g.map φ).eval x = 0}
   have hR : R.Finite := by
     have hf : {g | g ∈ derivative p ::ₘ L ∧ g.map φ ≠ 0}.Finite :=

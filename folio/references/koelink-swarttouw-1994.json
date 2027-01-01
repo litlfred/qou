@@ -35,5 +35,5 @@
   "page": "690-710",
   "DOI": "10.1006/jmaa.1994.1330",
   "URL": "https://doi.org/10.1006/jmaa.1994.1330",
-  "note": "q-Hankel (q-Fourier–Bessel) transform built from the orthogonality of the Hahn–Exton q-Bessel zeros; the q-Lommel three-term recurrence. Reference for the q-Bessel contiguity ⟹ coefficient-recurrence derivation (QBesselContiguityRecurrence.lean). PDF library/arxiv-math-9703215v1/."
+  "note": "q-Hankel (q-Fourier–Bessel) transform built from the orthogonality of the Hahn–Exton q-Bessel zeros; the q-Lommel three-term recurrence. Reference for the q-Bessel contiguity ⟹ coefficient-recurrence derivation (QBesselContiguityRecurrence.lean). PDF library/arxiv-math-9703215v1/. ACCESS (checked 2026-12-27): free to read at arXiv:math/9703215v1; arXiv licence licenses (not an open licence). Light ingest: citation only, no full text in public qou. PDF kept in litlfred/qou-private uploads/ (private; not redistributable in public qou): uploads/math-9703215v1.pdf. arXiv:math/9703215 (preprint of this paper; title matches)."
 }

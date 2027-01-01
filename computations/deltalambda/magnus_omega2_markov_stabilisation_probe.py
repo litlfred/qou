@@ -90,10 +90,21 @@ binding functional must be a link invariant. That last premise is stated, not
 derived, and is where the remaining work sits. NO-FLOAT64: mpmath end to end.
 """
 from __future__ import annotations
+import sys as _sys_pb  # noqa: E402
+from pathlib import Path as _Path_pb  # noqa: E402
+# Put computations/ on sys.path, then let _path_bridge add its cluster
+# directories (computations/substrate holds _precision).
+_sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parents
+                                if (_p / "_path_bridge.py").is_file())))
+import _path_bridge  # noqa: E402,F401
 
 import os
 import sys
-from math import prod
+def prod(xs, start=1):
+    r = start
+    for x in xs:
+        r *= x
+    return r
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "hecke"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "substrate"))

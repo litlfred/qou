@@ -1,0 +1,383 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:48:57.754839+00:00",
+  "commitSha": "d81ae00243522ba4799b4a36f2f04ff91e48341d",
+  "assertions": [
+    {
+      "name": "Dual-engine FLINT 150-dps vs mpmath 140-dps max discrepancy across all certified quantities",
+      "computed": "8.59888141768587360229243595385629072585014041518467667987782e-137",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-120",
+      "source": "python-flint 150-dps arb vs mpmath 140-dps"
+    },
+    {
+      "name": "Exact 3-generation CKM GIM unitarity & loop cancellation max defect",
+      "computed": "5.09329939414580875174886478730719620514725270127640512623107e-142",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-130",
+      "source": "QOU.StandardModel.RareFCNCNa62Belle2AndGIMBridge.gim_three_generation_cancellation"
+    },
+    {
+      "name": "Exact leptonic B_s helicity scaling and B_d/B_s CKM ratio max relative defect",
+      "computed": "6.56042588629598510917086483295920618122111542906545767202593e-141",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-130",
+      "source": "QOU.StandardModel.RareFCNCNa62Belle2AndGIMBridge.leptonic_bs_helicity_scaling_cleared"
+    },
+    {
+      "name": "All Stage-T2 GIM, Grossman-Nir, Belle II, and B_s,d->ll checks passed",
+      "computed": "1.00000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.00000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.00000000000100000000000000000000000000000000000000000000000000000000000",
+      "source": "QOU.StandardModel.RareFCNCNa62Belle2AndGIMBridge.mission14_fcnc_premise_closure"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 248,
+  "computation": "rare-fcnc-na62-belle2-and-gim",
+  "scriptFile": "rare_fcnc_na62_belle2_and_gim_probe.py",
+  "scriptHash": "28b5a3a7d069",
+  "scriptCommitSha": "d81ae00243522ba4799b4a36f2f04ff91e48341d",
+  "precisionMetadata": {
+    "compute_dps": 140,
+    "output_dps": 60,
+    "guard_digits": 80,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/rare_fcnc_na62_belle2_and_gim_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/rare_fcnc_na62_belle2_and_gim_probe.py --write"
+  },
+  "description": "Certified 105-dps proton-pinned dual-engine (FLINT 150-dps + mpmath 140-dps) witness for Rare Electroweak FCNC Decays (NA62 2024 5sigma K+->pi+nunu, KOTO 2024 Grossman-Nir ceiling, Belle II 2024 B+->K+nunu excess audit, & LHCb/CMS/ATLAS B_s,d->l+l- helicity ladder) + Exact 3-Gen GIM Cancellation across #21750 and #21851 zero-fit CKM arms (selected = 'none', fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "work_dps": 140,
+    "flint_dps": 150,
+    "output_dps": 105,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "protocol": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps": 140,
+      "flint_dps": 150,
+      "output_dps": 105,
+      "lean_bridge": "QOU.StandardModel.RareFCNCNa62Belle2AndGIMBridge",
+      "audit_doc": "docs/audits/2026-12-30-rare-fcnc-na62-belle2-and-gim-audit.md"
+    },
+    "upstream_witness_sha256": {
+      "fcnc_21823": "8b190df22148317c8b14f5567322402c86f4a0478118a3d92d34bc3c5bebd553",
+      "ckm_21750": "65539a480e37f429add53788930d1a36b7437e7ab81963adee30abb101f894f9",
+      "ckm_bring_21851": "7026e35c729f298222986183e8198e92cfe393200b714837e4055283aedbc315",
+      "decay_const_21819": "d9c5fa3ff1ba49a0578bc22f24ee76d5f8f66b7a00d418d291649cfcde7209de",
+      "ew_higgs_21830": "3acebf90671368dd9da02b9b1491a0a41242b1f3574a4a538996017fdf1eee74",
+      "ewpo_21793": "d1ac1642f44edfe0707f16c5cc82f7a0588347f64a06f88959171b2829dbd517",
+      "rtau_tau_mass": "5650e31c79b96b8519c768296626415a4d8ef9e37afa9c9981a012fce20b8ed9"
+    },
+    "stage_t2_symbolic_verification": {
+      "all_polynomial_defects_zero": true,
+      "defects": {
+        "gim_three_generation_cancellation": "0",
+        "gim_quadratic_mass_difference_suppression": "0",
+        "grossman_nir_isospin_cauchy_schwarz_bound": "0",
+        "leptonic_bs_helicity_scaling_cleared": "0",
+        "bd_over_bs_ckm_decay_constant_ratio_cleared": "0",
+        "belle2_bk_nunu_channel_and_wilson_scaling": "0"
+      }
+    },
+    "universal_gim_and_helicity_invariants": {
+      "InamiLim_X0_xt_105dps": "1.49218501434693884851460970007397739919977340121005483635589012129534916815830374863976257517782325969836",
+      "InamiLim_Y0_xt_105dps": "0.950552183660206691557773554524237085205911379210211907642545615943412827818567584728771090910075309819732",
+      "InamiLim_X0_xc_105dps": "0.00153315212129873804812678766982015753274389225010196731628949415180757100573104426242918952762071483364008",
+      "InamiLim_X0_xu_105dps": "0.0000000112232790227499954580908774597814131680923928012007038876402385701182776717344571948951913851221651270545",
+      "GIM_top_over_charm_X0_ratio_short": "973.279163638",
+      "Grossman_Nir_isospin_ceiling_r_iso_short": "4.32575515062",
+      "NA62_2024_Grossman_Nir_ceiling_for_KOTO_x1e10": "5.62348169581",
+      "KOTO_UL90_over_NA62_GN_ceiling_ratio": "3.91216708616",
+      "Bs_helicity_ratio_mu_over_e_short": "42719.9705531",
+      "Bs_helicity_ratio_tau_over_mu_short": "212.11160448",
+      "max_gim_unitarity_defect": "5.0933e-142",
+      "max_gim_loop_identity_defect": "3.20333e-145",
+      "max_helicity_scaling_defect": "0.0",
+      "max_bd_over_bs_ratio_defect": "6.56043e-141"
+    },
+    "fcnc_predictions_by_ckm_arm": {
+      "QOU_21750_stage4A_unimodular_cup": {
+        "ckm_reconstructed": {
+          "V_ud_short": "0.974346869632",
+          "V_us_short": "0.225020043147",
+          "V_ub_short": "0.00376268779037",
+          "V_cb_short": "0.0416373232212",
+          "V_td_short": "0.00851930385413",
+          "V_ts_short": "0.0409297687054",
+          "J_CP_short": "3.11930302903e-5",
+          "gim_unitarity_defect": "1.14679e-142",
+          "gim_loop_identity_defect": "0.0"
+        },
+        "kaon_na62_koto": {
+          "BR_Kp_pi_nunu_105dps": "0.0000000000826623315459580949950557079375384911442772047120287281914657857719410591555744608073811250269342625174932",
+          "BR_Kp_pi_nunu_x1e11": "8.2662331546",
+          "pull_sigma_vs_NA62_2024": "-1.5779222818",
+          "BR_KL_pi0_nunu_105dps": "0.0000000000298717505190001097400799314484365539068331701373818193687477278497728192064901982242124066065558168473989",
+          "BR_KL_pi0_nunu_x1e11": "2.9871750519",
+          "KOTO_2024_UL90_headroom_factor": "73.6481780203",
+          "Grossman_Nir_ratio_KL_over_Kp_105dps": "0.36137077143042109208163425254142610743312303486737387345148374260710472754567348611644678477074703504323",
+          "Grossman_Nir_ratio_short": "0.36137077143",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "belle2_B_to_K_nunu": {
+          "BR_B_to_tau_nu_105dps": "0.0000890282507374343030697943097105644213785827481662586349890756390519253411735152215966341080025271313610444",
+          "BR_B_to_tau_nu_x1e4": "0.890282507374",
+          "BR_tree_tau_bg_105dps": "0.000000619636625132542749365768395585528372794935927237160099523966447801400374567665942312573391697588834272869",
+          "BR_SD_Becirevic23_105dps": "0.00000448468006327782789165710950408914528039843319776314986646412248401446789630258808680137367712500994683831",
+          "BR_tot_Becirevic23_105dps": "0.00000510431668841037064102287789967467365319336912500030996598808893181586827087025402911394706882259878111118",
+          "BR_tot_Becirevic23_x1e5": "0.510431668841",
+          "pull_sigma_Becirevic23_vs_BelleII_2024": "-2.55652618737",
+          "pull_sigma_Becirevic23_vs_WA24": "-1.9739208279",
+          "BR_SD_HPQCD23_105dps": "0.00000500615448924036601859398270223904589439825101145653938582041579610917346564009832945269619772094133600555",
+          "BR_tot_HPQCD23_105dps": "0.00000562579111437290876795975109782457426719318693869369948534438224391057384020776427176526958941853017027842",
+          "BR_tot_HPQCD23_x1e5": "0.562579111437",
+          "pull_sigma_HPQCD23_vs_BelleII_2024": "-2.4820298408",
+          "implied_NP_dCL_over_CLSM_for_BelleII_105dps": "1.23392111875552088245338274201564834687621417567180547505571946637809404086831533057247362482816009588636",
+          "implied_NP_dCL_over_CLSM_short": "1.23392111876"
+        },
+        "leptonic_B_to_ll": {
+          "BR_Bs_ee_105dps": "0.0000000000000862852786754477350106067850957893217694614786387520384523248073032273838261625163983266023296333580542307",
+          "BR_Bs_ee_x1e14": "8.62852786754",
+          "BR_Bs_mumu_NNLO_105dps": "0.00000000368610456417703574995975066989401655410198999870034394168472627683646438935209684049249454082080265146756",
+          "BR_Bs_mumu_x1e9": "3.68610456418",
+          "pull_sigma_Bs_mumu_vs_LHCb_CMS_ATLAS": "1.28186875621",
+          "BR_Bs_tautau_105dps": "0.000000781865553388620142975243344140163603699252400084142701319001810917213213915011093912361555423174276792061",
+          "BR_Bs_tautau_x1e7": "7.81865553389",
+          "BR_Bd_mumu_NNLO_105dps": "0.000000000102061291115675807202182779548676228095540668693570707586703262857619511925100842690183067029781369179605",
+          "BR_Bd_mumu_x1e10": "1.02061291116",
+          "Bd_mumu_below_UL95_1p5e10": true,
+          "ratio_Bd_over_Bs_mumu_105dps": "0.0276881160962025332290923367445017476454307788176553086181792498827201091465618586724503997042521515266242",
+          "ratio_Bd_over_Bs_mumu_short": "0.0276881160962",
+          "helicity_hierarchy_ee_lt_mumu_lt_tautau": true
+        }
+      },
+      "QOU_21851_arm3_bring_rank3_volume": {
+        "ckm_reconstructed": {
+          "V_ud_short": "0.974458576964",
+          "V_us_short": "0.224536351406",
+          "V_ub_short": "0.00372943415742",
+          "V_cb_short": "0.0413686961246",
+          "V_td_short": "0.00844162243791",
+          "V_ts_short": "0.0406696042371",
+          "J_CP_short": "3.06381137002e-5",
+          "gim_unitarity_defect": "5.0933e-142",
+          "gim_loop_identity_defect": "3.20333e-145"
+        },
+        "kaon_na62_koto": {
+          "BR_Kp_pi_nunu_105dps": "0.0000000000807170913747466268590830219866001530295615236621297386104232335724219224373468922321119171880087400767774",
+          "BR_Kp_pi_nunu_x1e11": "8.07170913747",
+          "pull_sigma_vs_NA62_2024": "-1.64276362084",
+          "BR_KL_pi0_nunu_105dps": "0.0000000000290608410630907356280515904524314578570817738641936359285636539573741329811284851093535494030387362689598",
+          "BR_KL_pi0_nunu_x1e11": "2.90608410631",
+          "KOTO_2024_UL90_headroom_factor": "75.7032460012",
+          "Grossman_Nir_ratio_KL_over_Kp_105dps": "0.3600333035808918033750766688367709261590860561490433736668253015311746702009192061194025600590496017813",
+          "Grossman_Nir_ratio_short": "0.360033303581",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "belle2_B_to_K_nunu": {
+          "BR_B_to_tau_nu_105dps": "0.0000874615883808801630918047574042248529391465337641452486406284762709851791707661801555511270830209709106959",
+          "BR_B_to_tau_nu_x1e4": "0.874615883809",
+          "BR_tree_tau_bg_105dps": "0.000000608732655130925935118961111533404976456459874998450930538774194846056847028532613882635844497825957538444",
+          "BR_SD_Becirevic23_105dps": "0.0000044279487589774691417160300202076879918171156033306495156962389820989350615653353019868102587024271121821",
+          "BR_tot_Becirevic23_105dps": "0.00000503668141410839507683499113174109296827357547832910044623501317694499190859386791586944610320025306972054",
+          "BR_tot_Becirevic23_x1e5": "0.503668141411",
+          "pull_sigma_Becirevic23_vs_BelleII_2024": "-2.56618836941",
+          "pull_sigma_Becirevic23_vs_WA24": "-1.99082964647",
+          "BR_SD_HPQCD23_105dps": "0.00000494282652164926787912487072023183775830747788278770178496324351490113681291014173245039284692363956708699",
+          "BR_tot_HPQCD23_105dps": "0.00000555155917678019381424383183176524273476393775778615271550201770974719365993867434633302869142146552462544",
+          "BR_tot_HPQCD23_x1e5": "0.555155917678",
+          "pull_sigma_HPQCD23_vs_BelleII_2024": "-2.49263440332",
+          "implied_NP_dCL_over_CLSM_for_BelleII_105dps": "1.24873378305839621998437558538053799113918862262474748880481028320630640548872384433431037199426622171915",
+          "implied_NP_dCL_over_CLSM_short": "1.24873378306"
+        },
+        "leptonic_B_to_ll": {
+          "BR_Bs_ee_105dps": "0.0000000000000851937679473445808864631192512256660992227491784402913468732653541582406496677193520561593330210304480361",
+          "BR_Bs_ee_x1e14": "8.51937679473",
+          "BR_Bs_mumu_NNLO_105dps": "0.00000000363947525801412836885021393016645114455420279168602509411321368746103904300299235791899283788432140357375",
+          "BR_Bs_mumu_x1e9": "3.63947525801",
+          "pull_sigma_Bs_mumu_vs_LHCb_CMS_ATLAS": "1.10916762227",
+          "BR_Bs_tautau_105dps": "0.000000771974936442616984922059351295653193541900058020749129825335419856375763107733813188033813660389494400882",
+          "BR_Bs_tautau_x1e7": "7.71974936443",
+          "BR_Bd_mumu_NNLO_105dps": "0.000000000100210792846066923792107737990356611828786064798366919649970671851507350695410425601941928174836560888329",
+          "BR_Bd_mumu_x1e10": "1.00210792846",
+          "Bd_mumu_below_UL95_1p5e10": true,
+          "ratio_Bd_over_Bs_mumu_105dps": "0.0275344069520469061901827949167879673786882789286494429821654743426454101658140198859945251593873310443118",
+          "ratio_Bd_over_Bs_mumu_short": "0.027534406952",
+          "helicity_hierarchy_ee_lt_mumu_lt_tautau": true
+        }
+      },
+      "QOU_21851_arm5_bring_invJV_ad_JM": {
+        "ckm_reconstructed": {
+          "V_ud_short": "0.974436188249",
+          "V_us_short": "0.224633238364",
+          "V_ub_short": "0.00374476350687",
+          "V_cb_short": "0.0415456849408",
+          "V_td_short": "0.00848785949714",
+          "V_ts_short": "0.0408414425808",
+          "J_CP_short": "3.09329729504e-5",
+          "gim_unitarity_defect": "4.70249e-142",
+          "gim_loop_identity_defect": "0.0"
+        },
+        "kaon_na62_koto": {
+          "BR_Kp_pi_nunu_105dps": "0.0000000000818580992736063979141960306519743221085705517663689221970369387557415809665894931971437816889116136813717",
+          "BR_Kp_pi_nunu_x1e11": "8.18580992736",
+          "pull_sigma_vs_NA62_2024": "-1.60473002421",
+          "BR_KL_pi0_nunu_105dps": "0.0000000000295731771924370766286919765127716131312565286625368363649859330469921440969688854738247551664641732657097",
+          "BR_KL_pi0_nunu_x1e11": "2.95731771924",
+          "KOTO_2024_UL90_headroom_factor": "74.3917363253",
+          "Grossman_Nir_ratio_KL_over_Kp_105dps": "0.361273685253676425410838941108943033883948281535647104357225477704354478270819506410581587868747748310302",
+          "Grossman_Nir_ratio_short": "0.361273685254",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "belle2_B_to_K_nunu": {
+          "BR_B_to_tau_nu_105dps": "0.000088182064807457605343753542561951971664254062837643857618015605431811927502173894334767404821861600726823",
+          "BR_B_to_tau_nu_x1e4": "0.881820648075",
+          "BR_tree_tau_bg_105dps": "0.000000613747171059904933192524656231185722783208277350001249021388613805411015415130304569981137560156741058688",
+          "BR_SD_Becirevic23_105dps": "0.00000446537983800119135273006405465756407805547358030070703280526220780851486194403484085923684398893773929764",
+          "BR_tot_Becirevic23_105dps": "0.00000507912700906109628592258871088874980083868185765070828182665082161392587735916514542921798154909448035633",
+          "BR_tot_Becirevic23_x1e5": "0.507912700906",
+          "pull_sigma_Becirevic23_vs_BelleII_2024": "-2.56012471299",
+          "pull_sigma_Becirevic23_vs_WA24": "-1.98021824773",
+          "BR_SD_HPQCD23_105dps": "0.00000498461005172226011467542034008286222666657515940544040871285083662345845054217842700565973282486073223922",
+          "BR_tot_HPQCD23_105dps": "0.00000559835722278216504786794499631404794944978343675544165773423945042886946595730873157564087038501747329791",
+          "BR_tot_HPQCD23_x1e5": "0.559835722278",
+          "pull_sigma_HPQCD23_vs_BelleII_2024": "-2.48594896817",
+          "implied_NP_dCL_over_CLSM_for_BelleII_105dps": "1.23903817686947105389116651722015592446337355563005182957054350633531265160352438084305362067374810339453",
+          "implied_NP_dCL_over_CLSM_short": "1.23903817687"
+        },
+        "leptonic_B_to_ll": {
+          "BR_Bs_ee_105dps": "0.0000000000000859139421936929301790017341728282738176735417681203111579204842460933560318717372862108996740098892000495",
+          "BR_Bs_ee_x1e14": "8.59139421937",
+          "BR_Bs_mumu_NNLO_105dps": "0.0000000036702410806111964580318812003226865311372855501246855476851792394691642579783112482094775921224939335572",
+          "BR_Bs_mumu_x1e9": "3.67024108061",
+          "pull_sigma_Bs_mumu_vs_LHCb_CMS_ATLAS": "1.22311511337",
+          "BR_Bs_tautau_105dps": "0.000000778500724436827953900818819553304203589398390979512764938938086385205720465162594365976055048098163105294",
+          "BR_Bs_tautau_x1e7": "7.78500724437",
+          "BR_Bd_mumu_NNLO_105dps": "0.000000000101310061752852286688707742068425087843761061033037394546487919015890561254158022586742848173353262128136",
+          "BR_Bd_mumu_x1e10": "1.01310061753",
+          "Bd_mumu_below_UL95_1p5e10": true,
+          "ratio_Bd_over_Bs_mumu_105dps": "0.0276031082230656534180853647289696206628791528811507279420272602998324530695465801016271943776333507484672",
+          "ratio_Bd_over_Bs_mumu_short": "0.0276031082231",
+          "helicity_hierarchy_ee_lt_mumu_lt_tautau": true
+        }
+      },
+      "QOU_21851_arm6_bring_qcolor_d3over3": {
+        "ckm_reconstructed": {
+          "V_ud_short": "0.974400596959",
+          "V_us_short": "0.224787167166",
+          "V_ub_short": "0.0037691012537",
+          "V_cb_short": "0.0418254909008",
+          "V_td_short": "0.00856088691568",
+          "V_ts_short": "0.0411131247727",
+          "J_CP_short": "3.14023511735e-5",
+          "gim_unitarity_defect": "1.03788e-142",
+          "gim_loop_identity_defect": "0.0"
+        },
+        "kaon_na62_koto": {
+          "BR_Kp_pi_nunu_105dps": "0.0000000000836869005720748855994186349825839092564464373952725765043596778873986069122448256116515973917584416637975",
+          "BR_Kp_pi_nunu_x1e11": "8.36869005721",
+          "pull_sigma_vs_NA62_2024": "-1.54376998093",
+          "BR_KL_pi0_nunu_105dps": "0.0000000000303963008866587443075803708719434588515444145063359217609221660320054896261091348052753710990215938812255",
+          "BR_KL_pi0_nunu_x1e11": "3.03963008867",
+          "KOTO_2024_UL90_headroom_factor": "72.3772280122",
+          "Grossman_Nir_ratio_KL_over_Kp_105dps": "0.363214561405343197604113022631373637321034831803646705708745993265981308239171689762573209913978078809538",
+          "Grossman_Nir_ratio_short": "0.363214561405",
+          "Grossman_Nir_bound_strictly_satisfied": true
+        },
+        "belle2_B_to_K_nunu": {
+          "BR_B_to_tau_nu_105dps": "0.0000893320048981670466364138885044919221554918520731679439987631787190516081123419842404553979669973918925375",
+          "BR_B_to_tau_nu_x1e4": "0.893320048982",
+          "BR_tree_tau_bg_105dps": "0.000000621750754091242644589440663991263778202223290429248890231391723884599192461900210313569569850301847572061",
+          "BR_SD_Becirevic23_105dps": "0.00000452487935183530837357259414719030431487026809415004062748692090624201961725929355264959847230290770825629",
+          "BR_tot_Becirevic23_105dps": "0.00000514663010592655101816203481118156809307249138457928951771831263012661880972119376296316804215320955582835",
+          "BR_tot_Becirevic23_x1e5": "0.514663010593",
+          "pull_sigma_Becirevic23_vs_BelleII_2024": "-2.55048141344",
+          "pull_sigma_Becirevic23_vs_WA24": "-1.96334247352",
+          "BR_SD_HPQCD23_105dps": "0.00000505102811367662330073219811779382807241332252370237093300865589533992887508014164016699364350092023247214",
+          "BR_tot_HPQCD23_105dps": "0.0000056727788677678659453216387817850918506155458141316198232400476192245280675420418504805632133512220800442",
+          "BR_tot_HPQCD23_x1e5": "0.567277886777",
+          "pull_sigma_HPQCD23_vs_BelleII_2024": "-2.4753173046",
+          "implied_NP_dCL_over_CLSM_for_BelleII_105dps": "1.22387079415363107778950555545536619348206818367015269013666576293578289915396109884971498991044840253855",
+          "implied_NP_dCL_over_CLSM_short": "1.22387079415"
+        },
+        "leptonic_B_to_ll": {
+          "BR_Bs_ee_105dps": "0.0000000000000870587132943716444233459362242757056500873776760333036083616850742065635667721151462339754323488675827103",
+          "BR_Bs_ee_x1e14": "8.70587132944",
+          "BR_Bs_mumu_NNLO_105dps": "0.00000000371914566832217635987632968202927731517483140481698100726100967035284999287243123684008591864476689887338",
+          "BR_Bs_mumu_x1e9": "3.71914566832",
+          "pull_sigma_Bs_mumu_vs_LHCb_CMS_ATLAS": "1.40424321601",
+          "BR_Bs_tautau_105dps": "0.000000788873955002636498973648838613624339625112050946056963514542653327794962776906656714067046780864029016366",
+          "BR_Bs_tautau_x1e7": "7.88873955003",
+          "BR_Bd_mumu_NNLO_105dps": "0.000000000103058426757378735193967299809548844895523597775206752022536590182522372009099474494674769629294771024055",
+          "BR_Bd_mumu_x1e10": "1.03058426757",
+          "Bd_mumu_below_UL95_1p5e10": true,
+          "ratio_Bd_over_Bs_mumu_105dps": "0.0277102420685424871809652240897118723469384731738501283567161197976098577996672910626680290822849444240803",
+          "ratio_Bd_over_Bs_mumu_short": "0.0277102420685",
+          "helicity_hierarchy_ee_lt_mumu_lt_tautau": true
+        }
+      }
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "mpmath_140dps",
+        "python_flint_150dps_arb"
+      ],
+      "num_certified_quantities": 86,
+      "max_abs_discrepancy": "8.59888e-137",
+      "tolerance": "1e-120",
+      "all_passed": true
+    },
+    "comparison_boundary_experimental": {
+      "note": "Strictly isolated 2024-2025 experimental benchmarks; zero experimental values enter QOU derivations or parameter fitting.",
+      "NA62_2024_5sigma_BR_Kp_pinn": {
+        "central": "13.0e-11",
+        "err_hi": "3.3e-11",
+        "err_lo": "3.0e-11"
+      },
+      "KOTO_2024_UL90_BR_KL_pi0nn": "2.2e-9",
+      "BelleII_2024_PRL_BR_Bp_Kp_nunu": {
+        "central": "2.3e-5",
+        "err": "0.7e-5"
+      },
+      "B_to_K_nunu_WA24": {
+        "central": "1.3e-5",
+        "err": "0.4e-5"
+      },
+      "LHCb_CMS_ATLAS_BR_Bs_mumu": {
+        "central": "3.34e-9",
+        "err": "0.27e-9"
+      },
+      "LHCb_CMS_ATLAS_UL95_BR_Bd_mumu": "1.5e-10"
+    },
+    "elapsed_ms": 247
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

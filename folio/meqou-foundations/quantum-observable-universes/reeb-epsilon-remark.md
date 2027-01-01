@@ -1,0 +1,3 @@
+**A scalar, not a derivation.** The number $\varepsilon$ is positive and smaller than every positive real number. The derivation $\xi_u$ has no such property. It kills the unit of $A$, so no pairing can make $\langle 1, \xi_u 1 \rangle$ positive, and it acts on the weights $n$ and $-n$ by numbers of [opposite sign](#prop:reeb-derivation-weights). What is infinitesimal and positive is the scalar.
+
+**At a real value of the parameter.** No real number is a Reeb infinitesimal. When $q > 1$ is real, $q - 1$ is an ordinary positive number, and the inequalities that hold for a Reeb infinitesimal need not hold for it.

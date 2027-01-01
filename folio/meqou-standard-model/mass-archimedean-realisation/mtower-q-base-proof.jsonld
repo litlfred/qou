@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-mtower-q-base",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mtower-q-base",
+  "kind": "proof",
+  "title": "Proof of the $q$-base expansion",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-mtower-q-base"
+  ],
+  "text": "mtower-q-base-proof.md",
+  "provenance": "authored"
+}

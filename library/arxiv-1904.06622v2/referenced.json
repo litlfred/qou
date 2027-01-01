@@ -1,0 +1,135 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Octahedral developing of knot complement II: Ptolemy coordinates and applications",
+    "version": "v2",
+    "document_number": "arXiv:1904.06622v2",
+    "date": "2023-07-27",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-1904.06622v2.pdf",
+    "sha256": "589bc240b535c02ee39272eb155a93bd3f948f59e10e8a9be9b9e860ade78667",
+    "bytes": 627565,
+    "mtime": "2026-12-31T22:19:10Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Gluing equation varieties and Ptolemy varieties",
+      "page": 2
+    },
+    {
+      "level": 2,
+      "title": "Main results",
+      "page": 3
+    },
+    {
+      "level": 1,
+      "title": "Ptolemy coordinates from developing maps",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "Developing maps and decorations",
+      "page": 4
+    },
+    {
+      "level": 2,
+      "title": "Ptolemy varieties",
+      "page": 5
+    },
+    {
+      "level": 1,
+      "title": "Ptolemy coordinates for an octahedral decomposition",
+      "page": 9
+    },
+    {
+      "level": 2,
+      "title": "Ptolemy coordinates of T4",
+      "page": 11
+    },
+    {
+      "level": 3,
+      "title": "Ptolemy coordinates on an octahedron",
+      "page": 11
+    },
+    {
+      "level": 3,
+      "title": "Gluing octahedra",
+      "page": 14
+    },
+    {
+      "level": 3,
+      "title": "Simplification",
+      "page": 16
+    },
+    {
+      "level": 2,
+      "title": "Ptolemy coordinates of T5",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "Ptolemy coordinates on an octahedron",
+      "page": 17
+    },
+    {
+      "level": 3,
+      "title": "Gluing octahedra",
+      "page": 19
+    },
+    {
+      "level": 3,
+      "title": "Simplification",
+      "page": 22
+    },
+    {
+      "level": 1,
+      "title": "The obstruction class and the cusp shape",
+      "page": 23
+    },
+    {
+      "level": 2,
+      "title": "Proof of Theorem 4.1",
+      "page": 25
+    },
+    {
+      "level": 2,
+      "title": "Proof of Theorem 4.2",
+      "page": 27
+    },
+    {
+      "level": 1,
+      "title": "Wirtinger generators of holonomy representation",
+      "page": 28
+    },
+    {
+      "level": 1,
+      "title": "Acknowledgment",
+      "page": 30
+    }
+  ],
+  "outline_source": "embedded",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/1904.06622v2"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "arXiv licence http://arxiv.org/licenses/nonexclusive-distrib/1.0/ (read on the export.arxiv.org abs page 2026-12-31) lets arXiv distribute, not this folio. Owner fair-use ruling 2026-12-04: no full paper in the KG, only short statements of results the folio cites, with links back to the source. PDF held in litlfred/qou-private, not in public qou."
+  }
+}

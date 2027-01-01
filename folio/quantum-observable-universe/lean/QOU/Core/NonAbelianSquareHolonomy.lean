@@ -130,6 +130,23 @@ def sqOp (d κ : Fin 4 → R) (U W : Fin 4 → E) : Fin 4 → Fin 4 → E
   | 3, 3 => sc (d 3)
   | _, _ => 0
 
+private lemma sqOp_apply_00 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 0 0 = sc (d 0) := rfl
+private lemma sqOp_apply_01 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 0 1 = sc (κ 0) * U 0 := rfl
+private lemma sqOp_apply_02 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 0 2 = 0 := rfl
+private lemma sqOp_apply_03 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 0 3 = sc (κ 3) * W 3 := rfl
+private lemma sqOp_apply_10 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 1 0 = sc (κ 0) * W 0 := rfl
+private lemma sqOp_apply_11 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 1 1 = sc (d 1) := rfl
+private lemma sqOp_apply_12 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 1 2 = sc (κ 1) * U 1 := rfl
+private lemma sqOp_apply_13 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 1 3 = 0 := rfl
+private lemma sqOp_apply_20 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 2 0 = 0 := rfl
+private lemma sqOp_apply_21 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 2 1 = sc (κ 1) * W 1 := rfl
+private lemma sqOp_apply_22 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 2 2 = sc (d 2) := rfl
+private lemma sqOp_apply_23 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 2 3 = sc (κ 2) * U 2 := rfl
+private lemma sqOp_apply_30 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 3 0 = sc (κ 3) * U 3 := rfl
+private lemma sqOp_apply_31 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 3 1 = 0 := rfl
+private lemma sqOp_apply_32 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 3 2 = sc (κ 2) * W 2 := rfl
+private lemma sqOp_apply_33 (d κ : Fin 4 → R) (U W : Fin 4 → E) : sqOp d κ U W 3 3 = sc (d 3) := rfl
+
 /-- Composition of two 4×4 operator-valued kernels over `E`. -/
 def compOp (S T : Fin 4 → Fin 4 → E) (A B : Fin 4) : E :=
   ∑ C : Fin 4, S A C * T C B
@@ -221,7 +238,9 @@ private lemma sqOp_sq_00 (d κ : Fin 4 → R) {U W : Fin 4 → E}
     compOp (sqOp d κ U W) (sqOp d κ U W) 0 0 = sc (d 0 ^ 2 + κ 0 ^ 2 + κ 3 ^ 2) := by
   unfold compOp
   rw [Fin.sum_univ_four]
-  dsimp only [sqOp]
+  dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10,
+    sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22,
+    sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, add_zero, sc_mul_pair_one (hUW 0), sc_mul_pair_one (hWU 3),
       ← map_mul, sq, ← map_add, ← map_add]
   congr 1; ring
@@ -231,7 +250,9 @@ private lemma sqOp_sq_11 (d κ : Fin 4 → R) {U W : Fin 4 → E}
     compOp (sqOp d κ U W) (sqOp d κ U W) 1 1 = sc (d 1 ^ 2 + κ 1 ^ 2 + κ 0 ^ 2) := by
   unfold compOp
   rw [Fin.sum_univ_four]
-  dsimp only [sqOp]
+  dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10,
+    sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22,
+    sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, add_zero, sc_mul_pair_one (hWU 0), sc_mul_pair_one (hUW 1),
       ← map_mul, sq, ← map_add, ← map_add]
   congr 1; ring
@@ -241,7 +262,9 @@ private lemma sqOp_sq_22 (d κ : Fin 4 → R) {U W : Fin 4 → E}
     compOp (sqOp d κ U W) (sqOp d κ U W) 2 2 = sc (d 2 ^ 2 + κ 2 ^ 2 + κ 1 ^ 2) := by
   unfold compOp
   rw [Fin.sum_univ_four]
-  dsimp only [sqOp]
+  dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10,
+    sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22,
+    sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, zero_add, sc_mul_pair_one (hWU 1), sc_mul_pair_one (hUW 2),
       ← map_mul, sq, ← map_add, ← map_add]
   congr 1; ring
@@ -251,81 +274,83 @@ private lemma sqOp_sq_33 (d κ : Fin 4 → R) {U W : Fin 4 → E}
     compOp (sqOp d κ U W) (sqOp d κ U W) 3 3 = sc (d 3 ^ 2 + κ 3 ^ 2 + κ 2 ^ 2) := by
   unfold compOp
   rw [Fin.sum_univ_four]
-  dsimp only [sqOp]
+  dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10,
+    sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22,
+    sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, add_zero, sc_mul_pair_one (hUW 3), sc_mul_pair_one (hWU 2),
       ← map_mul, sq, ← map_add, ← map_add]
   congr 1; ring
 
 private lemma sqOp_sq_01 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 0 1 = sc ((d 0 + d 1) * κ 0) * U 0 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, mul_zero, add_zero, add_zero]
   exact sc_lr_sum (d 0) (d 1) (κ 0) (U 0)
 
 private lemma sqOp_sq_10 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 1 0 = sc ((d 0 + d 1) * κ 0) * W 0 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [mul_zero, zero_mul, add_zero, add_zero]
   exact sc_rl_sum (d 0) (d 1) (κ 0) (W 0)
 
 private lemma sqOp_sq_12 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 1 2 = sc ((d 1 + d 2) * κ 1) * U 1 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [mul_zero, zero_mul, zero_add, add_zero]
   exact sc_lr_sum (d 1) (d 2) (κ 1) (U 1)
 
 private lemma sqOp_sq_21 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 2 1 = sc ((d 1 + d 2) * κ 1) * W 1 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, mul_zero, zero_add, add_zero]
   exact sc_rl_sum (d 1) (d 2) (κ 1) (W 1)
 
 private lemma sqOp_sq_23 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 2 3 = sc ((d 2 + d 3) * κ 2) * U 2 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, mul_zero, zero_add, zero_add]
   exact sc_lr_sum (d 2) (d 3) (κ 2) (U 2)
 
 private lemma sqOp_sq_32 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 3 2 = sc ((d 2 + d 3) * κ 2) * W 2 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [mul_zero, zero_mul, zero_add, zero_add]
   exact sc_rl_sum (d 2) (d 3) (κ 2) (W 2)
 
 private lemma sqOp_sq_30 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 3 0 = sc ((d 3 + d 0) * κ 3) * U 3 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, mul_zero, add_zero, add_zero]
   exact sc_rl_sum (d 0) (d 3) (κ 3) (U 3) |>.trans (by congr 2; ring)
 
 private lemma sqOp_sq_03 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 0 3 = sc ((d 3 + d 0) * κ 3) * W 3 := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [mul_zero, zero_mul, add_zero, add_zero]
   exact sc_lr_sum (d 0) (d 3) (κ 3) (W 3) |>.trans (by congr 2; ring)
 
 private lemma sqOp_sq_02 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 0 2 =
       sc (κ 0 * κ 1) * (U 0 * U 1) + sc (κ 3 * κ 2) * (W 3 * W 2) := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [mul_zero, zero_mul, zero_add, add_zero, sc_pull, sc_pull]
 
 private lemma sqOp_sq_20 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 2 0 =
       sc (κ 1 * κ 0) * (W 1 * W 0) + sc (κ 2 * κ 3) * (U 2 * U 3) := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, mul_zero, zero_add, add_zero, sc_pull, sc_pull]
 
 private lemma sqOp_sq_13 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 1 3 =
       sc (κ 0 * κ 3) * (W 0 * W 3) + sc (κ 1 * κ 2) * (U 1 * U 2) := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [mul_zero, zero_mul, add_zero, add_zero, sc_pull, sc_pull]
 
 private lemma sqOp_sq_31 (d κ : Fin 4 → R) (U W : Fin 4 → E) :
     compOp (sqOp d κ U W) (sqOp d κ U W) 3 1 =
       sc (κ 3 * κ 0) * (U 3 * U 0) + sc (κ 2 * κ 1) * (W 2 * W 1) := by
-  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp]
+  unfold compOp; rw [Fin.sum_univ_four]; dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10, sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22, sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
   rw [zero_mul, mul_zero, add_zero, add_zero, sc_pull, sc_pull]
 
 /-! ### The Non-Abelian Trace Powers `k = 1, 2, 3, 4` -/
@@ -373,7 +398,9 @@ theorem nonabelian_square_trace_three (τ : CyclicTrace R E) (d κ : Fin 4 → R
     rw [sqOp_sq_00 d κ huw hwu, sqOp_sq_11 d κ huw hwu, sqOp_sq_22 d κ huw hwu, sqOp_sq_33 d κ huw hwu,
         sqOp_sq_01, sqOp_sq_10, sqOp_sq_12, sqOp_sq_21,
         sqOp_sq_23, sqOp_sq_32, sqOp_sq_30, sqOp_sq_03]
-    dsimp only [sqOp]
+    dsimp only [sqOp_apply_00, sqOp_apply_01, sqOp_apply_02, sqOp_apply_03, sqOp_apply_10,
+      sqOp_apply_11, sqOp_apply_12, sqOp_apply_13, sqOp_apply_20, sqOp_apply_21, sqOp_apply_22,
+      sqOp_apply_23, sqOp_apply_30, sqOp_apply_31, sqOp_apply_32, sqOp_apply_33]
     simp only [mul_zero, add_zero, zero_add, sc_pull, huw, hwu, mul_one, ← map_mul,
       τ.map_add', τ.map_algebraMap]
     ring

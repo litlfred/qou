@@ -1,12 +1,9 @@
-import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Algebra.Order.Ring.Abs
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import QOU.BraidsAndKnots.NucleonIdempotentModifiedTrace
-import QOU.Nuclear.HolonomySpectrumSignObstruction
 import Mathlib.Tactic.LinearCombination
 
 /-
@@ -249,73 +246,76 @@ end FullTwistHyperbolicHolonomyBridge
 
 section OrderedEllipticReachabilityRestoration
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- For every `q > 0` in a strict linear ordered field, `1 ≤ C_KD^{(6)}(q)`. -/
-theorem one_le_kdFullTwistChar {q : K} (hq : 0 < q) :
-    1 ≤ kdFullTwistChar q := by
-  have hsub : kdFullTwistChar q - 1 = (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) := by
-    have hq0 : q ≠ 0 := ne_of_gt hq
-    unfold kdFullTwistChar
-    simp only [Ring.inverse_eq_inv']
-    all_goals try simp only [QStep.stepTwo]
-    all_goals try have eqn2K : (2 : K) * 2⁻¹ = 1 := mul_inv_cancel₀ (by norm_num)
-    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-    · linear_combination (-(q*q⁻¹ + 1)*(q^6*2⁻¹ - 1)*(q^2*q⁻¹^2 - q*q⁻¹ + 1)*(q^2*q⁻¹^2 + q*q⁻¹
-        + 1)) * (mul_inv_cancel₀ hq0) + (q^6*q⁻¹^6) * eqn2K
-  have hpos : 0 ≤ (q ^ 6 - 1) ^ 2 / (2 * q ^ 6) :=
-    div_nonneg (sq_nonneg _) (mul_nonneg (by norm_num) (pow_nonneg hq.le 6))
+private lemma ringInverse_pos_of_pos {a : K} (ha : 0 < a) (hau : IsUnit a) :
+    0 < Ring.inverse a := by
+  by_contra hle
+  push Not at hle
+  have h1 : a * Ring.inverse a ≤ 0 := mul_nonpos_of_nonneg_of_nonpos ha.le hle
+  rw [Ring.mul_inverse_cancel a hau] at h1
   linarith
 
-/-- For every `q > 1`, `(q + q⁻¹) / 2 < C_KD^{(6)}(q)`. -/
-theorem kdSingleWrap_lt_kdFullTwistChar {q : K} (hq : 1 < q) :
-    (q + q⁻¹) / 2 < kdFullTwistChar q := by
+/-- For every `q > 0` with `q` and `2` units in a strict linear ordered commutative ring,
+`1 ≤ C_KD^{(6)}(q)`. -/
+theorem one_le_kdFullTwistChar {q : K} (hq : 0 < q) (hqU : IsUnit q) (h2 : IsUnit (2 : K)) :
+    1 ≤ kdFullTwistChar q := by
+  have hsub := kdFullTwistChar_sub_one q hqU h2
+  have h2pos : 0 < Ring.inverse (2 : K) := ringInverse_pos_of_pos (by norm_num) h2
+  have hqinv : 0 < Ring.inverse q := ringInverse_pos_of_pos hq hqU
+  have hpos : 0 ≤ (q ^ 6 - 1) ^ 2 * (Ring.inverse 2 * Ring.inverse q ^ 6) :=
+    mul_nonneg (sq_nonneg _) (mul_nonneg h2pos.le (pow_nonneg hqinv.le 6))
+  linarith
+
+/-- For every `q > 1` with `q` and `2` units, `(q + q⁻¹) / 2 < C_KD^{(6)}(q)`. -/
+theorem kdSingleWrap_lt_kdFullTwistChar {q : K} (hq : 1 < q) (hqU : IsUnit q)
+    (h2 : IsUnit (2 : K)) :
+    (q + Ring.inverse q) * Ring.inverse 2 < kdFullTwistChar q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq
-  have hdiff : kdFullTwistChar q - (q + q⁻¹) / 2 =
-      (q ^ 5 - 1) * (q ^ 7 - 1) / (2 * q ^ 6) := by
-    have hq0' : q ≠ 0 := ne_of_gt hq0
-    unfold kdFullTwistChar
-    simp only [Ring.inverse_eq_inv']
-    all_goals try simp only [QStep.stepTwo]
-    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-    · linear_combination (-2⁻¹*(q^11*q⁻¹^5 + q^10*q⁻¹^4 + q^9*q⁻¹^3 + q^8*q⁻¹^2
-        + q^7*q⁻¹ - q^6*q⁻¹^5
-        + q^6 - q^5*q⁻¹^4 - q^4*q⁻¹^5 - q^4*q⁻¹^3 - q^3*q⁻¹^4 - q^3*q⁻¹^2 - q^2*q⁻¹^3 - q^2*q⁻¹
-        - q*q⁻¹^2 - q - q⁻¹)) * (mul_inv_cancel₀ hq0')
+  have hdiff := kdFullTwistChar_sub_singleWrap q hqU h2
   have hq5 : 1 < q ^ 5 := one_lt_pow₀ hq (by norm_num)
   have hq7 : 1 < q ^ 7 := one_lt_pow₀ hq (by norm_num)
   have hnum : 0 < (q ^ 5 - 1) * (q ^ 7 - 1) :=
     mul_pos (sub_pos.mpr hq5) (sub_pos.mpr hq7)
-  have hden : 0 < 2 * q ^ 6 := mul_pos (by norm_num) (pow_pos hq0 6)
-  have hpos : 0 < kdFullTwistChar q - (q + q⁻¹) / 2 := by
+  have h2pos : 0 < Ring.inverse (2 : K) := ringInverse_pos_of_pos (by norm_num) h2
+  have hqinv : 0 < Ring.inverse q := ringInverse_pos_of_pos hq0 hqU
+  have hden : 0 < Ring.inverse 2 * Ring.inverse q ^ 6 := mul_pos h2pos (pow_pos hqinv 6)
+  have hpos : 0 < kdFullTwistChar q - (q + Ring.inverse q) * Ring.inverse 2 := by
     rw [hdiff]
-    exact div_pos hnum hden
+    exact mul_pos hnum hden
   linarith
 
 /-- **Sub-Unit Remaining Factor Restoration via 6-Crossing Full-Twist Hyperbolic Boost:**
 if `0 < qBase`, `0 < qTarget`, `0 < q`, and `qTarget ≤ qBase * kdFullTwistChar q`, then
-`F_rem = qTarget / (qBase * kdFullTwistChar q)` lies in `(0, 1]`. -/
+`F_rem = qTarget * Ring.inverse (qBase * kdFullTwistChar q)` lies in `(0, 1]`. -/
 theorem subunit_remaining_factor_of_kdFullTwist_boost {qBase qTarget q : K}
-    (hBase : 0 < qBase) (hTarget : 0 < qTarget) (hq : 0 < q)
+    (hBase : 0 < qBase) (hTarget : 0 < qTarget) (hq : 0 < q) (hqU : IsUnit q) (h2 : IsUnit (2 : K))
+    (hDenU : IsUnit (qBase * kdFullTwistChar q))
     (hBoost : qTarget ≤ qBase * kdFullTwistChar q) :
-    0 < qTarget / (qBase * kdFullTwistChar q) ∧
-      qTarget / (qBase * kdFullTwistChar q) ≤ 1 := by
-  have hkd : 1 ≤ kdFullTwistChar q := one_le_kdFullTwistChar hq
+    0 < qTarget * Ring.inverse (qBase * kdFullTwistChar q) ∧
+      qTarget * Ring.inverse (qBase * kdFullTwistChar q) ≤ 1 := by
+  have hkd : 1 ≤ kdFullTwistChar q := one_le_kdFullTwistChar hq hqU h2
   have hkd_pos : 0 < kdFullTwistChar q := lt_of_lt_of_le zero_lt_one hkd
   have hDen : 0 < qBase * kdFullTwistChar q := mul_pos hBase hkd_pos
-  exact ⟨div_pos hTarget hDen, (div_le_one hDen).mpr hBoost⟩
+  have hInv : 0 < Ring.inverse (qBase * kdFullTwistChar q) := ringInverse_pos_of_pos hDen hDenU
+  refine ⟨mul_pos hTarget hInv, ?_⟩
+  have hle : qTarget * Ring.inverse (qBase * kdFullTwistChar q) ≤
+      (qBase * kdFullTwistChar q) * Ring.inverse (qBase * kdFullTwistChar q) :=
+    mul_le_mul_of_nonneg_right hBoost hInv.le
+  rwa [Ring.mul_inverse_cancel _ hDenU] at hle
 
 /-- **Algebraic Elliptic Discriminant & Trace-Interval Admissibility After Full-Twist Boost:**
 under the hypotheses of `subunit_remaining_factor_of_kdFullTwist_boost`, the remaining factor
-`F_rem = qTarget / (qBase * kdFullTwistChar q)` satisfies the Pell-circle / `SL₂` elliptic
-admissibility conditions `0 ≤ 1 - F_rem ^ 2` and `|2 * F_rem| ≤ 2`. -/
+`F_rem = qTarget * Ring.inverse (qBase * kdFullTwistChar q)` satisfies the Pell-circle / `SL₂`
+elliptic admissibility conditions `0 ≤ 1 - F_rem ^ 2` and `|2 * F_rem| ≤ 2`. -/
 theorem elliptic_discriminant_nonneg_of_kdFullTwist_boost {qBase qTarget q : K}
-    (hBase : 0 < qBase) (hTarget : 0 < qTarget) (hq : 0 < q)
+    (hBase : 0 < qBase) (hTarget : 0 < qTarget) (hq : 0 < q) (hqU : IsUnit q) (h2 : IsUnit (2 : K))
+    (hDenU : IsUnit (qBase * kdFullTwistChar q))
     (hBoost : qTarget ≤ qBase * kdFullTwistChar q) :
-    0 ≤ 1 - (qTarget / (qBase * kdFullTwistChar q)) ^ 2 ∧
-      |2 * (qTarget / (qBase * kdFullTwistChar q))| ≤ 2 := by
+    0 ≤ 1 - (qTarget * Ring.inverse (qBase * kdFullTwistChar q)) ^ 2 ∧
+      |2 * (qTarget * Ring.inverse (qBase * kdFullTwistChar q))| ≤ 2 := by
   obtain ⟨hPos, hLeOne⟩ :=
-    subunit_remaining_factor_of_kdFullTwist_boost hBase hTarget hq hBoost
+    subunit_remaining_factor_of_kdFullTwist_boost hBase hTarget hq hqU h2 hDenU hBoost
   refine ⟨?_, ?_⟩
   · nlinarith [mul_nonneg hPos.le (sub_nonneg.mpr hLeOne)]
   · rw [abs_of_pos (mul_pos (by norm_num) hPos)]

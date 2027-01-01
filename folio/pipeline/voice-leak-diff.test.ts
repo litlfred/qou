@@ -20,4 +20,7 @@ describe("voice-leak diff", () => {
   test("reading-order and advisory hits are ignored", () => {
     expect(added([], [hit("L4", "forward-link", "x"), hit("L1", "formalise", "x", true)])).toHaveLength(0);
   });
+  test("newly added L5:audit-meta hits are reported", () => {
+    expect(added([], [hit("L5", "audit-meta", "ledger")])).toHaveLength(1);
+  });
 });

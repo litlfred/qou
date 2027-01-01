@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hoste1984",
+  "type": "article-journal",
+  "title": "The Arf invariant of a totally proper link",
+  "author": [
+    {
+      "family": "Hoste",
+      "given": "Jim"
+    }
+  ],
+  "container-title": "Topology and its Applications",
+  "volume": "18",
+  "issue": "2-3",
+  "page": "163-177",
+  "issued": {
+    "date-parts": [
+      [
+        1984
+      ]
+    ]
+  },
+  "DOI": "10.1016/0166-8641(84)90008-7",
+  "URL": "https://doi.org/10.1016/0166-8641(84)90008-7",
+  "publisher": "Elsevier"
+}
