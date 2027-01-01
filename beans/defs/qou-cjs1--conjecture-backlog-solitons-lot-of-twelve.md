@@ -66,3 +66,10 @@ Found in review, older than this work, not fixed: in the Lean structure of def:c
 - #22466 head 2b26d1362a: the invariant-integral result now holds for every unit q (`CompactQuantumMetrics/OqSU2HaarUnit`); the sl2 claim is limited to fields with 2 not zero. Passed the manager's independent check. Still a draft: marking it ready was refused by the permission system and waits for the owner.
 - #22467 head cb62ff8da0: main merged, review corrections applied. New Lean `QOU/StandardModel/ElectromagneticProbesCommute`: in span{s0, s1, s0 s1^-1}, over an integral domain, two directions commute exactly when they are dependent. So the old germ conjecture holds for electromagnetic observation.
 - Open: `brane-boundary-structure` has a recorded warning, because its Lean covers only part of the statement; the result-completeness ratchet reports it.
+
+## 2027-01-01, evening
+
+- #22466 (Lean) merged into main at 2b26d1362a.
+- #22467 (pages): owner approved ("A Approve (Recommended)", 18:29:53Z; "4=A", 20:13:31Z: codimension of the brane boundary becomes a remark, corrections to five older pages accepted). Head c8bf2705f6, draft. Old texts in the Recycle Bin (f09627ff9b, e92f22d2c4, 575119d51f).
+- prop:brane-boundary is now proved in `MathlibExt/TangentAlgebraBoundary.lean`. Waiting for the checker's agreement verdict on that page; it is the only ratchet crossing left.
+- Still waiting for the owner: relabelling fibre-polynomial-growth and fibre-preserves-fpdim, splitting vertex-is-exceptional-divisor, and the soliton texts (sections 7 and 11).
