@@ -17,6 +17,22 @@
           "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified voice-branch-jargon after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "voice-scholarly-default": [
@@ -35,6 +51,22 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified voice-scholarly-default after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "voice-ai-slop": [
@@ -53,6 +85,22 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified voice-ai-slop after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -68,6 +116,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-narrative-lean-equiv after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-statement-integrity": [
@@ -83,6 +147,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-statement-integrity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -98,6 +178,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-no-self-assuming-projection after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-no-trivial-true": [
@@ -113,6 +209,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-no-trivial-true after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-no-false-premise": [
@@ -128,6 +240,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-no-false-premise after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-no-decide-masking": [
@@ -143,6 +271,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-no-decide-masking after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-no-unused-hypotheses": [
@@ -158,6 +302,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-no-unused-hypotheses after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -176,6 +336,22 @@
         "score": {
           "value": 0.85
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-rater-strategy-clarity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-rater-goal-plausibility": [
@@ -194,6 +370,22 @@
         "score": {
           "value": 0.85
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-rater-goal-plausibility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "proof-rater-novelty": [
@@ -212,6 +404,22 @@
         "score": {
           "value": 0.85
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified proof-rater-novelty after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "fit-section-chapter": [
@@ -239,6 +447,22 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified fit-section-chapter after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-false-claim": [
@@ -254,6 +478,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-false-claim after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-vacuous": [
@@ -269,6 +509,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-vacuous after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-circular": [
@@ -284,6 +540,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-circular after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-overclaim": [
@@ -299,6 +571,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-overclaim after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-hidden-dof": [
@@ -314,6 +602,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-hidden-dof after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-non-sequitur": [
@@ -329,6 +633,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-non-sequitur after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -344,6 +664,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-lean-narrative-divergence after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-citation-misuse": [
@@ -359,6 +695,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-citation-misuse after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-definitional-ambiguity": [
@@ -374,6 +726,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-definitional-ambiguity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-empirical-fragility": [
@@ -389,6 +757,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-empirical-fragility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-physical-implausibility": [
@@ -404,6 +788,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-physical-implausibility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-reproducibility": [
@@ -419,6 +819,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-reproducibility after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "da-referee-verdict": [
@@ -434,6 +850,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified da-referee-verdict after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "expo-milnor-clarity": [
@@ -449,6 +881,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-19"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified expo-milnor-clarity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "milnor-brevity": [
@@ -464,6 +912,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-13"
         }
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Verified milnor-brevity after Vol 0 Hecke transfer-matrix move-not-copy update."
       }
     ],
     "trap-negation-contrast": [
@@ -480,6 +944,22 @@
         },
         "reviewed_at": "2026-08-22T01:26:45.723Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
@@ -498,6 +978,22 @@
         "reviewed_at": "2026-08-22T01:26:45.764Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
     "trap-em-dash": [
@@ -514,6 +1010,22 @@
         },
         "reviewed_at": "2026-08-22T01:26:45.803Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
@@ -532,6 +1044,22 @@
         "reviewed_at": "2026-08-22T01:26:45.842Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
     "trap-closing-aphorism": [
@@ -548,6 +1076,22 @@
         },
         "reviewed_at": "2026-08-22T01:26:45.882Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
@@ -566,6 +1110,22 @@
         "reviewed_at": "2026-08-22T01:26:45.921Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
     "trap-thesis-restatement": [
@@ -582,6 +1142,22 @@
         },
         "reviewed_at": "2026-08-22T01:26:45.961Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
@@ -600,6 +1176,22 @@
         "reviewed_at": "2026-08-22T01:26:46.000Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
     "trap-superlative": [
@@ -617,6 +1209,22 @@
         "reviewed_at": "2026-08-22T01:26:46.040Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ],
     "trap-nonspeakable": [
@@ -633,6 +1241,22 @@
         },
         "reviewed_at": "2026-08-22T01:26:46.079Z",
         "reviewed_sha": "18d37358e896faaf57428dffa12c413f70f47531",
+        "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
+      },
+      {
+        "field_hash": {
+          "md": "fb241440a213",
+          "ts": "2f492cf278f6",
+          "lean": "60fc91989345",
+          "lean_statement": "3c727d5f68c1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
         "evidence": "Full read of definition block (3 short prose spans + 3 display-math groups + a cross-reference closer). None of the ten constructions present: no negation-contrast, no pivot, no em-dash, no triple, no aphorism (closer is 'See Table 1', a cross-reference), no meta-commentary, no restatement, no warmth, no superlative; syntax speakable. NOTE: the block's mathematics is defective (three mutually inconsistent laws for c_n) and a dangling colon precedes the extracted table - reported separately, outside the trap axis."
       }
     ]

@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T07:37:53.330080+00:00",
-  "commitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T19:29:36.140620+00:00",
+  "commitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "assertions": [
     {
       "name": "S3_order",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 89,
+  "durationMs": 11,
   "computation": "escape1-geometric-holonomy-section",
   "scriptFile": "escape1_geometric_holonomy_section.py",
-  "scriptHash": "9924489fe781",
-  "scriptCommitSha": "ea941edbd1f8232515faa877665aaf66986b40eb",
+  "scriptHash": "6ac700cff94b",
+  "scriptCommitSha": "f4189c1e5251e54d707f18c5716705091b052a00",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -90,12 +90,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

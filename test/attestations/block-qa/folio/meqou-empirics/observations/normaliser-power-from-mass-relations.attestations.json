@@ -23,6 +23,23 @@
         "reviewed_at": "2026-12-28T12:56:55Z",
         "reviewed_tree": "2fc8648c287d2eb07c0b65c7125b4c631cf3643a",
         "evidence": "The hypotheses are those of normaliser_power, with p the inverse of q and fact3 q p the q-factorial. Item 1 is its first two conjuncts, items 2 and 3 the last two, where the power q^(-3) is p^3. The proof uses the same substitution x = h^2, w = q + 1/q and the same bounds as the Lean. The reading, with the names of the masses, stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "69c41d9232fd",
+          "ts": "0864a1828711",
+          "lean": "7268ea113603",
+          "lean_statement": "9c2d55c6662f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-law-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "eda2a2a582820f90704ff70f90af6b9115579b06",
+        "evidence": "Carried forward from the verdict current on main 06c6940a03a. Since then only the link to the muon relation changed (conj: to def:) and, where present, the sentence outside the statement that called it a hypothesis now calls it a choice. Compared word by word with main: statement, hypotheses, items and proof text are unchanged, and the Lean declarations are unchanged (docstrings only).",
+        "notes": "Not a fresh independent reading."
       }
     ]
   }

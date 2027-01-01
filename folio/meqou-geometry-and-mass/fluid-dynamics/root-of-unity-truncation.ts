@@ -1,12 +1,17 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:root-of-unity-truncation",
-  lean: { ref: "qou:QOU.FluidDynamics.root_of_unity_truncation_conditional", validation: "not_checked" },
+export default proposition({
+  label: "prop:root-of-unity-truncation",
+  renamedFrom: ["conj:root-of-unity-truncation"],
   title:
-    "Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation",
-  uses: ["conj:vorticity-lower-bound", "meqou-foundations:prop:q-laplacian-spectral-tower", "prop:observable-mtc-verlinde"],
-  cites: ["verlinde1988"],
+    "Truncation of the representation category at roots of unity",
+  uses: ["meqou-foundations:prop:q-laplacian-spectral-tower", "prop:observable-mtc-modular", "prop:observable-mtc-verlinde", "meqou-foundations:def:aether-parameter"],
+  provedIn: {
+    cite: "bakalovkirillov2001",
+    locator:
+      "Ch. 3, Sec. 3.3: at q = e^{i pi/kappa} the semisimplified category of tilting modules of U_q(sl_2) is modular, with simple objects V_0, ..., V_{kappa-2} (highest weight lambda, dimension lambda + 1), and its fusion is given by the Verlinde formula; see also Kirby-Melvin 1991, Sec. 1-4, and Reshetikhin-Turaev. Lean: bean qou-rt7k",
+  },
+  cites: ["verlinde1988", "reshetikhin-turaev1990", "kirbymelvin1991", "bakalovkirillov2001"],
   tags: [
     "root-of-unity",
     "truncation",
@@ -16,6 +21,7 @@ export default conjecture({
     "accumulation-point",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> proposition (cited) on the owner card tap 2027-01-01 19:27:13Z, \"Yes, seven; N46 one waits\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMPyPu1Uriaj5NtVuDurG8f2), under the one-rule relabelling of the same day; old text in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-mass-loose/`: the truncation at roots of unity is a known fact (Reshetikhin-Turaev, Kirby-Melvin, Bakalov-Kirillov; Verlinde), cited with the two propositions already on the page. The vortex-collision part (finite-mode bound, aspect-ratio regimes, the singularity iff kappa(t) = O(1)), resting on six conjectures, moved to rem:root-of-unity-truncation-fluid-reading. The Lean stub root_of_unity_truncation_conditional (not_checked) is no longer referenced; its file is unchanged. No number changed." },
     {
       kind: "status",
       date: "2026-12-23",

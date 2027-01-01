@@ -703,6 +703,22 @@
         "reviewed_sha": "3e9fe99795a203dc1d9373992edb9a5c2e7fd240",
         "evidence": "Four-paragraph remark read in full; all ten categories clean. 'The continuous $SO(3)/S_3$ rotations remain excluded from the pipeline. Restricting to $S_3$ isolates the discrete crossing transformations.' is a scope statement about what the pipeline covers, not manufactured contrast (false-positive class: temporal/scope status). Noted for a separate axis: $SO(3)/S_3$ is a coset space, not a group, since $S_3$ is not normal in $SO(3)$, so 'the continuous $SO(3)/S_3$ rotations' names no set of rotations."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2f76d8bdb8ff",
+          "ts": "b9cf9fa5f43e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
+      }
     ]
   }
 }

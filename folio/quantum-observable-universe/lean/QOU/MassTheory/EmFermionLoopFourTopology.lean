@@ -2,7 +2,6 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
@@ -157,66 +156,61 @@ theorem petermannSommerfield_cleared_eqR {K : Type*} [CommRing K] (B : Weight3Pe
 
 end PetermannSommerfieldPeriodSpan
 
-/-! ## Field forms
+/-! ## Ring forms (`IsUnit` hypotheses, `Ring.inverse`)
 
-Each field statement is a corollary of the ring statement with suffix `R` above. -/
+Each statement is a corollary of the ring statement with suffix `R` above over any commutative ring. -/
 
-section FieldForms
+section RingForms
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **Exact `U_q(sl₂)` Singlet Four-Topology Resolution (`[Field K]`)**:
-For any `q : K` with `q ≠ 0` and `q ^ 2 + 1 ≠ 0`, setting the 1-vertex singlet tadpole to
-`m₁ = q ^ 3 / (q ^ 2 + 1)` reproduces `singletSameChiralityExcess q = (q⁴ - q²) / (q² + 1)`
-for `(+,+)`, `singletUnderChiralityExcess q = (1 - q²) / (q⁴ + q²)` for `(-,-)`, and proves
-that `-singletSameChiralityExcess q - singletUnderChiralityExcess q = -(hHecke q) ^ 2`. -/
+/-- **Exact `U_q(sl₂)` Singlet Four-Topology Resolution (`[CommRing K]`):**
+For any `q : K` with `IsUnit q` and `IsUnit (q ^ 2 + 1)`, setting the 1-vertex singlet tadpole to
+`m₁ = q ^ 3 * Ring.inverse (q ^ 2 + 1)` reproduces `(q⁴ - q²) * (q² + 1)⁻¹`
+for `(+,+)`, `singletUnderChiralityExcess q = (1 - q²) * (q⁴ + q²)⁻¹` for `(-,-)`, and proves
+that their negative sum equals `-(q - q⁻¹) ^ 2`. -/
 theorem uq_sl2_singlet_four_topology_sum (q : K)
-    (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    let m1 : K := q ^ 3 / (q ^ 2 + 1)
-    hHecke q * m1 = singletSameChiralityExcess q ∧
-    -(hHecke q * m1) + (hHecke q) ^ 2 = singletUnderChiralityExcess q ∧
-    -singletSameChiralityExcess q - singletUnderChiralityExcess q = -(hHecke q) ^ 2 := by
+    (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    let hq_skein : K := q - Ring.inverse q
+    let m1 : K := q ^ 3 * Ring.inverse (q ^ 2 + 1)
+    let sameEx : K := (q ^ 4 - q ^ 2) * Ring.inverse (q ^ 2 + 1)
+    hq_skein * m1 = sameEx ∧
+    -(hq_skein * m1) + hq_skein ^ 2 = singletUnderChiralityExcess q ∧
+    -sameEx - singletUnderChiralityExcess q = -hq_skein ^ 2 := by
   dsimp only
-  have hq4 : q ^ 4 + q ^ 2 ≠ 0 := by
+  have hq4 : IsUnit (q ^ 4 + q ^ 2) := by
     have hfac : q ^ 4 + q ^ 2 = q ^ 2 * (q ^ 2 + 1) := by ring
     rw [hfac]
-    exact mul_ne_zero (pow_ne_zero 2 hq) hq2
-  obtain ⟨h1, h2, h3⟩ := uq_sl2_singlet_four_topology_sumR q q⁻¹ (q ^ 2 + 1)⁻¹ (q ^ 4 + q ^ 2)⁻¹
-    (mul_inv_cancel₀ hq) (mul_inv_cancel₀ hq2) (mul_inv_cancel₀ hq4)
-  simp only [hHecke, singletSameChiralityExcess, singletUnderChiralityExcess, QStep.stepTwo,
-    div_eq_mul_inv, Ring.inverse_eq_inv']
+    exact (hq.pow 2).mul hq2
+  obtain ⟨h1, h2, h3⟩ := uq_sl2_singlet_four_topology_sumR q (Ring.inverse q)
+    (Ring.inverse (q ^ 2 + 1)) (Ring.inverse (q ^ 4 + q ^ 2))
+    (Ring.mul_inverse_cancel q hq) (Ring.mul_inverse_cancel _ hq2) (Ring.mul_inverse_cancel _ hq4)
+  simp only [singletUnderChiralityExcess]
   exact ⟨by linear_combination h1, by linear_combination h2, by linear_combination h3⟩
 
-/-- **Half-Averaged vs Un-Averaged Skein Vertex Bridge (`[Field K]`)**:
-Comparing the un-averaged skein vertex `S = hHecke q` (`-S * S_bar = -(hHecke q)²`) with the
-half-averaged vertex `S / 2` (`-(S/2)*(S_bar/2) = -(hHecke q)² / 4`):
-`(hHecke q / 2) ^ 2 = ((q + 1) / 2) ^ 2 * (hbarQ q) ^ 2` (which approaches `(hbarQ q)²` as `q → 1`). -/
+/-- **Half-Averaged vs Un-Averaged Skein Vertex Bridge (`[CommRing K]`):**
+Comparing the un-averaged skein vertex `S = q - q⁻¹` with the half-averaged vertex `S * 2⁻¹`:
+`((q - q⁻¹) * 2⁻¹) ^ 2 = ((q + 1) * 2⁻¹) ^ 2 * (1 - q⁻¹) ^ 2`. -/
 theorem half_averaged_skein_sq_eq_hbarQ_sq (q : K)
-    (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (hHecke q / 2) ^ 2 = ((q + 1) / 2) ^ 2 * (hbarQ q) ^ 2 := by
-  have _ := h2
-  simp only [hHecke, hbarQ, QStep.stepTwo, QStep.stepBwd, div_eq_mul_inv]
-  exact half_averaged_skein_sqR q q⁻¹ 2⁻¹ (mul_inv_cancel₀ hq)
+    (hq : IsUnit q) (_h2 : IsUnit (2 : K)) :
+    ((q - Ring.inverse q) * Ring.inverse (2 : K)) ^ 2 =
+      ((q + 1) * Ring.inverse (2 : K)) ^ 2 * (1 - Ring.inverse q) ^ 2 :=
+  half_averaged_skein_sqR q (Ring.inverse q) (Ring.inverse (2 : K))
+    (Ring.mul_inverse_cancel q hq)
 
 /-- **Cleared-Denominator Period-Span Identity (`144 · C_PS`)**:
-Over any field `K` in which `144 ≠ 0`, `144 * petermannSommerfieldCoeff B` equals the integer
-linear combination `197 + 12 * B.piSq - 72 * B.piSqLn2 + 108 * B.zeta3`. -/
+Over any commutative ring `K` in which `144` is a unit, `144 * petermannSommerfieldCoeff B` equals
+the integer linear combination `197 + 12 * B.piSq - 72 * B.piSqLn2 + 108 * B.zeta3`. -/
 theorem petermannSommerfield_cleared_eq
-    (B : Weight3PeriodBasis K) (h144 : (144 : K) ≠ 0) :
+    (B : Weight3PeriodBasis K) (h144 : IsUnit (144 : K)) :
     144 * petermannSommerfieldCoeff B =
       197 + 12 * B.piSq - 72 * B.piSqLn2 + 108 * B.zeta3 := by
-  have h12 : (12 : K) ≠ 0 := by
-    intro h0; apply h144; calc (144 : K) = 12 * 12 := by norm_num
-      _ = 0 := by rw [h0]; ring
-  have h2 : (2 : K) ≠ 0 := by
-    intro h0; apply h12; calc (12 : K) = 6 * 2 := by norm_num
-      _ = 0 := by rw [h0]; ring
-  have h4 : (4 : K) ≠ 0 := by
-    intro h0; apply h12; calc (12 : K) = 3 * 4 := by norm_num
-      _ = 0 := by rw [h0]; ring
-  exact petermannSommerfield_cleared_eqR B h144.isUnit h12.isUnit h2.isUnit h4.isUnit
+  have h12 : IsUnit (12 : K) := isUnit_of_mul_isUnit_left (y := (12 : K)) (by norm_num; exact h144)
+  have h2 : IsUnit (2 : K) := isUnit_of_mul_isUnit_left (y := (6 : K)) (by norm_num; exact h12)
+  have h4 : IsUnit (4 : K) := isUnit_of_mul_isUnit_left (y := (3 : K)) (by norm_num; exact h12)
+  exact petermannSommerfield_cleared_eqR B h144 h12 h2 h4
 
-end FieldForms
+end RingForms
 
 end EmFermionLoopFourTopology
 end QOU.Archimedean

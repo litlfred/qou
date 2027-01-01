@@ -127,11 +127,14 @@ def sgn_w0_young(part):
 
 def dim_classical(part):
     """Hook-length formula: |S_n irrep λ| = n! / ∏ hooks."""
-    import math
     h = 1
     for x in hooks(part):
         h *= x
-    return math.factorial(sum(part)) // h
+    n = sum(part)
+    nfact = 1
+    for i in range(2, n + 1):
+        nfact *= i
+    return nfact // h
 
 
 def _qint(k, q):
@@ -240,10 +243,10 @@ def main() -> int:
               f"{'breach':>8}")
         for d in r["rows"]:
             print(f"  {d['atom']:>4}"
-                  f"{float(d['classical_ceiling_over_target']):>8.3f}"
-                  f"{float(d['qgauss_ceiling_over_target']):>8.3f}"
-                  f"{float(d['q_inflation_factor']):>8.4f}"
-                  f"{float(d['qgauss_signed_net_over_target']):>10.3f}"
+                  f"{mp.nstr(mpf(d['classical_ceiling_over_target']), 5):>8}"
+                  f"{mp.nstr(mpf(d['qgauss_ceiling_over_target']), 5):>8}"
+                  f"{mp.nstr(mpf(d['q_inflation_factor']), 6):>8}"
+                  f"{mp.nstr(mpf(d['qgauss_signed_net_over_target']), 5):>10}"
                   f"{('YES' if d['breaches_target'] else 'no'):>8}")
 
     # anchor-stability of the inflation factor (per isotope)
@@ -251,8 +254,8 @@ def main() -> int:
         abs(mpf(a["q_inflation_factor"]) - mpf(b["q_inflation_factor"]))
         for a, b in zip(rp["rows"], rm["rows"])
     )
-    infl_max = max(float(d["q_inflation_factor"]) for d in rp["rows"])
-    print(f"\n  max q-inflation (proton anchor): {infl_max:.4f}×")
+    infl_max = max(mpf(d["q_inflation_factor"]) for d in rp["rows"])
+    print(f"\n  max q-inflation (proton anchor): {mp.nstr(infl_max, 6)}×")
     print(f"  inflation anchor drift: {mp.nstr(infl_drift,4)}")
     verdict_breach = rp["any_isotope_breaches_target"]
     print(f"  any isotope q-ceiling ≥ target: {verdict_breach}")
@@ -280,7 +283,7 @@ def main() -> int:
     w.add_data("m_e_MeV", str(M_E_MEV))
     w.add_data("proton_anchor", rp)
     w.add_data("muon_anchor", rm)
-    w.add_data("max_q_inflation_proton", str(infl_max))
+    w.add_data("max_q_inflation_proton", mp.nstr(infl_max, 17))
     w.add_data("inflation_anchor_drift", str(infl_drift))
     w.add_assertion(
         name="qgauss_inflation_anchor_stable",
