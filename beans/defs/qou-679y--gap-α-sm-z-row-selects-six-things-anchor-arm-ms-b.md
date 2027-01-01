@@ -58,3 +58,6 @@ S5 is a no-go on main: there is no adopted τ-word mass. The W1–W4 candidates 
 
 ### Update 2027-01-01T20:25Z
 S1 and S2 are one choice: the coupling sees only log Λ minus the log of the scheme factor. That number (Λ_MSbar / m_p) is independent of q, m_p and the running law, and the coupling fixes it, so the row needs it. Lean: `QOU/StandardModel/StrongScaleOneNumber.lean` (`anchor_and_reading_one_free_number`), two-loop real instance in `QOU/Transcendental/StandardModel/StrongScale/`. Branch `claude/strong-coupling-anchor-one-number-2027-01-01`, note `docs/audits/2027-01-01-strong-scale-one-free-number.md`. No PR until the owner taps. S6 is closed by PR 19937. Keep this bean open for S3 and the thresholds.
+
+### Update 2027-01-01T21:00Z
+S1 and S2 as one free number: merged in PR 22625, opened on the owner's tap. Open here: S3 and the thresholds.
