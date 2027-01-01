@@ -3,10 +3,10 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:left-right-one-coupling-comparison",
   title: "Comparison: the value 3/8 run down to the Z mass",
-  interprets: "prop:left-right-one-coupling",
+  interprets: "meqou-foundations:prop:split-bundle-reflection-single-norm",
   uses: [
-    "prop:left-right-one-coupling",
-    "prop:btest-weinberg-unification-scale-free",
+    "meqou-foundations:prop:split-bundle-reflection-single-norm",
+    "meqou-foundations:prop:two-stage-split-norm-ratio-scale-free",
     "thm:weinberg-rg-and-strange-meson-channel",
     "ident:two-stage-weinberg-chiral-threshold-rg",
     "rem:weinberg-rg-and-strange-meson-channel-comparison",

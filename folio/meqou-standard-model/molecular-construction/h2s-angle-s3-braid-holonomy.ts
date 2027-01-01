@@ -62,7 +62,7 @@ export default conjecture({
   },
   uses: [
     "prop:symmetric-block-domain-weight",
-    "prop:chirality-residue-mass-term",
+    "meqou-foundations:prop:partition-content-zero-stratified-split",
     "thm:row2-coulson-bent-and-bcs-alpha-preformation",
     "thm:core-valence-koszul-hybridization-and-bond-angles",
     "meqou-foundations:def:bar-involution",

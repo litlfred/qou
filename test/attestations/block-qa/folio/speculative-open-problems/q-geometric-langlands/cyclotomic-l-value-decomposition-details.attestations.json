@@ -259,6 +259,20 @@
         "reviewed_at": "2026-12-18T17:18:33.916453Z",
         "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
         "evidence": "cyclotomic-l-value-decomposition-details.md:29 field restated as F_{K,n} 'as in the proposition' (sufficiency only); K=5 n=3 identity Cl3(2pi/5)-Cl3(4pi/5)=(sqrt5/2)L((./5),3)=0.9557231435 verified (resid 3e-41); beta(3)=pi^3/32 verified (resid 1e-41)."
+      },
+      {
+        "field_hash": {
+          "md": "c1c4fb8b9c1e",
+          "ts": "7ef2dfb15e02"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 1 location (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ]
   }

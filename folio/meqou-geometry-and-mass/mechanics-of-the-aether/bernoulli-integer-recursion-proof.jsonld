@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bernoulli-integer-recursion",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bernoulli-integer-recursion",
+  "kind": "proof",
+  "title": "Proof of the division-free integer recursion for Bernoulli numbers",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bernoulli-integer-recursion"
+  ],
+  "text": "bernoulli-integer-recursion-proof.md",
+  "provenance": "authored"
+}

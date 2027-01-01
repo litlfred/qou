@@ -33,7 +33,7 @@ export default prose({
     "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "prop:even-strand-generation",
-    "prop:hypercharge-fermat-cubic",
+    "meqou-foundations:prop:levi-grading-fermat-cubic",
     "meqou-standard-model:prop:jucys-murphy-four-row-wigner-cusp",
     "meqou-foundations:prose:intro-sm-completeness-synopsis",
   ],
