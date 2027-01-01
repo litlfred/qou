@@ -6,7 +6,7 @@
 
 | Block | Verdict | Evidence |
 |---|---|---|
-| `conj:shell-closure-nf-term-count` | False. Restated, still a conjecture | `QOU/Observations/QuotientAtomTermCount.lean` |
+| `conj:shell-closure-nf-term-count` | False. Restated, still a conjecture | `HeckeTemperleyLieb/QuotientAtomTermCount.lean` |
 | `conj:optimal-normal-form-valley-coefficients` | Part 1 false at (1,2). Part 2 has no defined coefficient. Restated | `QOU/Observations/NucleusTritonMissingGenerator.lean` |
 | `conj:categorical-neutrality-saturated-shells` | Not well posed: $\Phi_n$ is not defined | `QOU/Observations/BraidingFixesUnitFactor.lean` |
 | `conj:shell-filling-cost-separation`, `conj:shell-filling-pairing-gap` | Open, blocked: the site cost is not defined. Each is now proved equivalent to its filling rule | `QOU/Observations/ShellFillingNecessity.lean` |

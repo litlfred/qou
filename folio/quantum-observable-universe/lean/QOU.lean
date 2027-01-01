@@ -6215,7 +6215,6 @@ import QOU.Observations.SDPRegimeSwitch
 import QOU.Observations.SecondOrderAdditive
 import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
-import QOU.Observations.QuotientAtomTermCount
 import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.BraidingFixesUnitFactor
