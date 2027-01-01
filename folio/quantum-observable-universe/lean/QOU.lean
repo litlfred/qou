@@ -3349,6 +3349,7 @@ import MathlibExt.KoszulPair.NoSelfPairing
 import MathlibExt.KoszulPair.NoPairingStrand
 import MathlibExt.KoszulPair.QuantumCrossing
 import MathlibExt.KoszulPair.StrandAntisymmetry
+import MathlibExt.KoszulPair.OneState
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
