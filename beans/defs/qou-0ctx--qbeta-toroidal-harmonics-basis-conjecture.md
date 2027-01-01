@@ -2,7 +2,7 @@
 # qou-0ctx
 $schema: bean/1.0.0
 title: 'Prove or refute conj:qbeta-toroidal-harmonics-basis (continuum limit of the Habiro trefoil trace governed by toroidal harmonics P_{n-1/2}^m)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -38,3 +38,5 @@ _2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: alge
 
 ## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
 **Sort under the 2027-01-01 rule: known fact plus reading → proposition (cited) with a remark; unsupported constants dropped.** The block's only precise mathematics is Step 3: the toroidal (Legendre P^m_{n−1/2}) ODE reduces to the parabolic-cylinder (Weber) equation near a simple turning point. That is a standard Liouville–Green/Olver result (Olver, *Asymptotics and Special Functions*, Ch. 11–12), so it becomes a cited proposition. Steps 1–2 (that the Habiro trefoil-trace continuum limit is governed by toroidal harmonics, and the mode projection) are not statements with a defined object. 'Governed by' and the 'f-map order gap' have no definition, so they become a remark marked as a reading. The constants c₄ = 2, C = −22 are stated and not derived, and the c_k frame was convention C (retired). They go to the Recycle Bin and are not reintroduced. No real open question remains here, so no conjecture survives. Relabel PR pending Carl's card.
+
+## 2027-01-01T19:56Z — relabel merged: PR #22536 (Carl tap "Open all of them"). Note: the Olver comparison equation at a simple turning point is Airy, not Weber (corrected in the PR).

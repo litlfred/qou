@@ -135,3 +135,5 @@ _2027-01-01T20:30:00Z_ — Claimed by the QOU project thread "5₂ Kashaev: alge
 
 ## 2027-01-01T21:00:00Z — settle verdict (thread "5₂ Kashaev: algebraic route and horn split", b9cj knot/q-series lane; main 0745b2f493e)
 **Sort: split the block.** `conj:brane-tower-z-habiro` clause 1 (the brane-tower partial sums are Cauchy in the z-Habiro topology, with an algebraic limit) is a defined, open mathematical question, so it stays a conjecture. Clause 2 (a canonical level-selection rule whose cyclotomic projection at q = q₀, z = z_i 'recovers the empirical brane-tower contribution to B uniformly') has no referent at generic z (Gap 1 here: Φ_q is not a class in R/(P_k)) and matches empirical data. Under the rule, an undefined statement becomes a remark marked as a reading. The numerical paragraph (Φ_q(0.989) ≈ 6.7·10⁵ vs the binding scale) stays as context in the remark. Relabel PR pending Carl's card.
+
+## 2027-01-01T19:56Z — relabel merged: PR #22536 (Carl tap "Open all of them"). Note: the Olver comparison equation at a simple turning point is Airy, not Weber (corrected in the PR).
