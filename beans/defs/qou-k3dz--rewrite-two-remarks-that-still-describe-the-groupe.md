@@ -1,5 +1,6 @@
 ---
 # qou-k3dz
+$schema: bean/1.0.0
 title: Rewrite two remarks that still describe the grouped nucleon word
 status: completed
 type: task

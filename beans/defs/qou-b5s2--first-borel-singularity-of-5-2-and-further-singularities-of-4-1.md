@@ -1,5 +1,6 @@
 ---
 # qou-b5s2
+$schema: bean/1.0.0
 title: First Borel singularity of 5_2, and the further singularities of 4_1, in Lean
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vact
+$schema: bean/1.0.0
 title: 'Volume form as a stationary action; relation to the canonical action and N28'
 status: completed
 type: task

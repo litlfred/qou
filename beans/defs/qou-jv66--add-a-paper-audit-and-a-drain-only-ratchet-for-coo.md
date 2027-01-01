@@ -1,5 +1,6 @@
 ---
 # qou-jv66
+$schema: bean/1.0.0
 title: Add a paper audit and a drain-only ratchet for coordinates in definitions and statements
 status: in-progress
 type: task

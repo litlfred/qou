@@ -1,5 +1,6 @@
 ---
 # qou-tkin
+$schema: bean/1.0.0
 title: "All inflections of the standard torus knots, and the differentiation behind them"
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-vwl3
+$schema: bean/1.0.0
 title: 'One model with V, W and L: the axioms are consistent'
 status: todo
 type: task

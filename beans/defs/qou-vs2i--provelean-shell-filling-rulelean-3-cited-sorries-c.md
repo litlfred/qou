@@ -1,5 +1,6 @@
 ---
 # qou-vs2i
+$schema: bean/1.0.0
 title: 'Shell filling: prove cost separation and the pairing gap from a defined site cost (two conjectures)'
 status: todo
 type: task

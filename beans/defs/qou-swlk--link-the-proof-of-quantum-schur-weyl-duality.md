@@ -1,5 +1,6 @@
 ---
 # qou-swlk
+$schema: bean/1.0.0
 title: "Link the paper's own proof where quantum Schur-Weyl duality is still cited"
 status: completed
 type: task

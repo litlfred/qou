@@ -1,5 +1,6 @@
 ---
 # qou-mabf
+$schema: bean/1.0.0
 title: "Align MagicABindingFormula.rho_F arity and conjecture carrier ref in magic-A-binding-formula.lean"
 status: todo
 type: bug

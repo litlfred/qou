@@ -1,5 +1,6 @@
 ---
 # qou-f3mi
+$schema: bean/1.0.0
 title: Derive the pair strength near the Fermi level (prop:wigner-term-range-active-orbitals)
 status: completed
 type: task

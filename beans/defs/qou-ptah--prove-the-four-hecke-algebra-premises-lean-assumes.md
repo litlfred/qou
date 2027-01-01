@@ -1,5 +1,6 @@
 ---
 # qou-ptah
+$schema: bean/1.0.0
 title: Prove the four Hecke-algebra premises Lean assumes from the literature (Lusztig q=1, Markov cyclicity, Schur criterion, Wenzl recipe)
 status: completed
 type: task

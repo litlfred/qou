@@ -1,5 +1,6 @@
 ---
 # qou-pf8c
+$schema: bean/1.0.0
 title: 3D PL Schönflies over any ordered field (issue 20666)
 status: todo
 type: task

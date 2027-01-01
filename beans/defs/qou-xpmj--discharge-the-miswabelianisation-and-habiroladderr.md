@@ -1,5 +1,6 @@
 ---
 # qou-xpmj
+$schema: bean/1.0.0
 title: Discharge the MISWAbelianisation and HabiroLadderRecursion premises
 status: completed
 type: task

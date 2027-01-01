@@ -1,5 +1,6 @@
 ---
 # qou-54xz
+$schema: bean/1.0.0
 title: Extend thm:descartes to universes whose Hopf algebra is not O_q(SU(2))
 status: completed
 type: task

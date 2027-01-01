@@ -1,5 +1,6 @@
 ---
 # qou-f8cs
+$schema: bean/1.0.0
 title: 'The Chern-Simons invariant of the figure-eight knot is 0'
 status: completed
 type: task

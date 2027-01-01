@@ -1,5 +1,6 @@
 ---
 # qou-9hrk
+$schema: bean/1.0.0
 title: Define network response without coordinates; resistance and conductance as its readings
 status: in-progress
 type: task

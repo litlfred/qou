@@ -1,5 +1,6 @@
 ---
 # qou-auzc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 35 ([4023:4143]) findings: 118/120 supported; missing constantin1993 & beiraodaveiga2002 JSONs (plus complete 4-key corpus census)"
 status: todo
 type: bug

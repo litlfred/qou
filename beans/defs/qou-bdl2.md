@@ -1,5 +1,6 @@
 ---
 # qou-bdl2
+$schema: bean/1.0.0
 title: "Bergman's Diamond Lemma (Theorem 1.2) in the source's generality: partial orders, all four conditions"
 status: completed
 type: task

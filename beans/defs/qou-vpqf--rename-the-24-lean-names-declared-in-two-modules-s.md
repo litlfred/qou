@@ -1,5 +1,6 @@
 ---
 # qou-vpqf
+$schema: bean/1.0.0
 title: Rename the 24 Lean names declared in two modules, so the whole library imports at once (issue 20905)
 status: completed
 type: task

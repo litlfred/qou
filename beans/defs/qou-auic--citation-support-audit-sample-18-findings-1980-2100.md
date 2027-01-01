@@ -1,5 +1,6 @@
 ---
 # qou-auic
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 18 ([1980:2100]) findings: knotted-particles-history.md:46-48 prose author-name misattribution ('Joel Avrin' vs Jack S. Avrin) and referenced-only library pointers"
 status: todo
 type: bug

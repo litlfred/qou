@@ -1,5 +1,6 @@
 ---
 # qou-au7d
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 39 ([4503:4623]) findings: 120/120 supported; enciso2017 extracted from references.ts + nekrasov2002/negadi1992 enriched in PR #22027"
 status: todo
 type: bug

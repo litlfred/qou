@@ -1,5 +1,6 @@
 ---
 # qou-rsid
+$schema: bean/1.0.0
 title: 'q-RH: identify the Reeb derivation xi_q with an operator whose spectrum is the Frobenius exponents (HasReebSpectralCoords instance)'
 status: todo
 type: task

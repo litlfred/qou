@@ -1,5 +1,6 @@
 ---
 # qou-1bdm
+$schema: bean/1.0.0
 title: Prove that the Bloch–Wigner regulator is injective on K₃^ind(F)⊗ℝ, by comparison with Borel's regulator
 status: completed
 type: task

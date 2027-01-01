@@ -1,5 +1,6 @@
 ---
 # qou-tl35
+$schema: bean/1.0.0
 title: "Toledano Laredo, A Kohno-Drinfeld theorem for quantum Weyl groups: library entry and the four cited results without a Lean tag"
 status: completed
 type: task

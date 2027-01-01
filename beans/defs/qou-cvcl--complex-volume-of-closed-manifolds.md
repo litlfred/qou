@@ -1,5 +1,6 @@
 ---
 # qou-cvcl
+$schema: bean/1.0.0
 title: Complex volume as a Rogers dilogarithm for compact hyperbolic manifolds
 status: completed
 type: task

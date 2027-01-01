@@ -1,5 +1,6 @@
 ---
 # qou-cvrd
+$schema: bean/1.0.0
 title: 'The complex volume of a hyperbolic 3-manifold is a value of the Rogers dilogarithm on the extended Bloch group'
 status: completed
 type: task

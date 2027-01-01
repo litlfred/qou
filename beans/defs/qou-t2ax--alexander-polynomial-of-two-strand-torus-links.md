@@ -1,5 +1,6 @@
 ---
 # qou-t2ax
+$schema: bean/1.0.0
 title: 'Alexander polynomial of the (2, m) torus links from the braid group presentation'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-8tjd
+$schema: bean/1.0.0
 title: Compare the coinvariant and the concentrated Euler characteristics of Δ_λ for every n
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-pvfg
+$schema: bean/1.0.0
 title: 'Does the degree-four gravity form on the frame come from the volume form of V?'
 status: todo
 type: task

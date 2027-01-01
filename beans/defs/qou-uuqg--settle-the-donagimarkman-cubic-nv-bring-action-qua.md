@@ -1,5 +1,6 @@
 ---
 # qou-uuqg
+$schema: bean/1.0.0
 title: Settle the Donagi–Markman cubic, NV Bring action, quantum-volume specialisation and categorical linking premises
 status: completed
 type: task

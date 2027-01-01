@@ -1,5 +1,6 @@
 ---
 # qou-auuc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 30 ([3423:3543]) findings: 120/120 sampled occurrences supported; 3 referenced-only library stubs"
 status: todo
 type: bug

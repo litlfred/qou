@@ -1,5 +1,6 @@
 ---
 # qou-d0g3
+$schema: bean/1.0.0
 title: "Derive n-p EM self-energy (-0.8854 MeV) from QOU postulates without imported Cloudy-Bag/Cottingham dispersion formula"
 status: todo
 type: task

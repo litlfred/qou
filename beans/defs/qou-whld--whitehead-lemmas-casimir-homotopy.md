@@ -1,5 +1,6 @@
 ---
 # qou-whld
+$schema: bean/1.0.0
 title: "Casimir homotopy over commutative rings, Whitehead's lemmas and Weyl's theorem"
 status: completed
 type: task

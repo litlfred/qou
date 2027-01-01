@@ -1,5 +1,6 @@
 ---
 # qou-aulc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 21 ([2340:2460]) findings: 120/120 sampled occurrences supported, referenced-only library pointers, and cross-ref to nuclear-regimes-shadow-price-kinks-prior-art.md:7"
 status: todo
 type: task

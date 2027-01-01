@@ -1,5 +1,6 @@
 ---
 # qou-aumc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 22 ([2460:2580]) findings: hartshorne-1977 Ch. I Ex. 7.2(b) arithmetic-vs-geometric genus locator narrowing and adjacent raw Witten-Veneziano citation"
 status: todo
 type: bug

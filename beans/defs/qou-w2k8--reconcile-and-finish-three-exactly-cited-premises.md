@@ -1,5 +1,6 @@
 ---
 # qou-w2k8
+$schema: bean/1.0.0
 title: Reconcile and finish three exactly-cited premises that the inventory still lists as open (KOYGammaEqPhi, McSpiritRolenCor16, ButruilleThm1)
 status: completed
 type: task

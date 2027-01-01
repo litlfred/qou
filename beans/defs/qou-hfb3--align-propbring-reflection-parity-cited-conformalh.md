@@ -1,5 +1,6 @@
 ---
 # qou-hfb3
+$schema: bean/1.0.0
 title: Align prop:bring-reflection-parity cited conformal/hyperbolic-isometry sentence with BringReflectionParityStatement.lean
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-6v7u
+$schema: bean/1.0.0
 title: Prove Khesin's helicity results on closed 3-manifolds (helicity03mmj definition 2.1, theorem 2.2)
 status: completed
 type: task

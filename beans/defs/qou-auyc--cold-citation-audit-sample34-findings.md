@@ -1,5 +1,6 @@
 ---
 # qou-auyc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 34 ([3903:4023]) findings: 119/120 supported; missing folio/references/enciso2017.json + duplicate garoufalidis2013/garoufalidis-kashaev2017"
 status: todo
 type: bug

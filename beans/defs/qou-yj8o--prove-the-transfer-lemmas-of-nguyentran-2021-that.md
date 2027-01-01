@@ -1,5 +1,6 @@
 ---
 # qou-yj8o
+$schema: bean/1.0.0
 title: Prove the transfer lemmas of Nguyen–Tran 2021 that StrongAJFigureEight assumes
 status: completed
 type: task

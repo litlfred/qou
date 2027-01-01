@@ -1,5 +1,6 @@
 ---
 # qcz15
+$schema: bean/1.0.0
 title: 'q-Collatz on Hecke algebras: a lift of the map and its Markov trace (C12)'
 status: todo
 type: feature

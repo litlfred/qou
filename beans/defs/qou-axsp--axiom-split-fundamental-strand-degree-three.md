@@ -1,5 +1,6 @@
 ---
 # qou-axsp
+$schema: bean/1.0.0
 title: 'Axiom split: fundamental strand; degree three is a theorem'
 status: completed
 type: task

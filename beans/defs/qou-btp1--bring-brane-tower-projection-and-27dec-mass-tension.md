@@ -1,4 +1,5 @@
 ---
+$schema: bean/1.0.0
 id: qou-btp1
 title: "Exploration & tension record: Bring/brane-tower projections, [CommRing R] EDs, and 27 Dec braid-trace mass ruling"
 type: research

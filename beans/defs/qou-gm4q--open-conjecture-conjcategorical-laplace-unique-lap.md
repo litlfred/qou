@@ -1,5 +1,6 @@
 ---
 # qou-gm4q
+$schema: bean/1.0.0
 title: Open conjecture conj:categorical-laplace-unique — Laplace transform is the Frobenius-pairing mate of the coproduct
 status: completed
 type: task

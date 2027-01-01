@@ -1,5 +1,6 @@
 ---
 # qou-x2v3
+$schema: bean/1.0.0
 title: 'Epic: coordinate-free definitions, charts only for computation'
 status: todo
 type: epic

@@ -1,5 +1,6 @@
 ---
 # qou-9zkw
+$schema: bean/1.0.0
 title: Discharge the RSK premises RSKInjective and RSKSurjective (Sagan 2001)
 status: completed
 type: task

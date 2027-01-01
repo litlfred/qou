@@ -1,5 +1,6 @@
 ---
 # qou-4jbd
+$schema: bean/1.0.0
 title: Correct the recurrence and closed form in def:chebyshev-torus-coefficients
 status: in-progress
 type: bug

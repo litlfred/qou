@@ -1,5 +1,6 @@
 ---
 # qou-aue6
+$schema: bean/1.0.0
 title: Prove arXiv 0906.1500 Theorem 14 in Lean (3-manifolds that are not link exteriors)
 status: completed
 type: task

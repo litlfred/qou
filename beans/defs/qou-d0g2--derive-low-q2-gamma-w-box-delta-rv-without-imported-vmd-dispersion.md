@@ -1,5 +1,6 @@
 ---
 # qou-d0g2
+$schema: bean/1.0.0
 title: "Derive low-Q^2 inner gamma-W box Delta_R^V from QOU postulates without imported VMD/dipole dispersion ansatz"
 status: todo
 type: task

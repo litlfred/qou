@@ -1,5 +1,6 @@
 ---
 # qou-aukc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 20 ([2220:2340]) findings: dimofte-gukov2010 §3.2->§3.3.1 locator, intro-particles-as-knots 'Joel Avrin'->Jack S. Avrin, universal-braid-branching retired muon pin, and adjacent Kang-Lee-Lee-Oh coauthor names"
 status: todo
 type: bug

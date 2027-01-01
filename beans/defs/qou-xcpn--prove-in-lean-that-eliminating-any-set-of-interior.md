@@ -1,5 +1,6 @@
 ---
 # qou-xcpn
+$schema: bean/1.0.0
 title: Prove in Lean that eliminating any set of interior vertices is independent of the order
 status: in-progress
 type: task

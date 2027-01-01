@@ -1,5 +1,6 @@
 ---
 # f3lk
+$schema: bean/1.0.0
 title: 'Lean: the witness of prop:hadron-exists (closure of sigma_1^{-2}) is non-split'
 status: completed
 type: task

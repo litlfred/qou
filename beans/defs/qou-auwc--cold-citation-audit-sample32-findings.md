@@ -1,5 +1,6 @@
 ---
 # qou-auwc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 32 ([3663:3783]) findings: retired muon-pin q_0 calibration source row in w-boson-mass-discrepancy-table1-data.md:3"
 status: todo
 type: bug

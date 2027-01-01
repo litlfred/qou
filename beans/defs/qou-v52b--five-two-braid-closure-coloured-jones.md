@@ -1,5 +1,6 @@
 ---
 # qou-v52b
+$schema: bean/1.0.0
 title: 'Coloured Jones polynomials of the braid closure of 5_2, so that 5_2 is a summand in the connected-sum theorem'
 status: in-progress
 type: task

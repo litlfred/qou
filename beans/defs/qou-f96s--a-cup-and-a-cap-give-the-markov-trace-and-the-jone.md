@@ -1,5 +1,6 @@
 ---
 # qou-f96s
+$schema: bean/1.0.0
 title: A cup and a cap give the Markov trace and the Jones polynomial
 status: in-progress
 type: task

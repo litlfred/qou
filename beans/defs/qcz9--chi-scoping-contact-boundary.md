@@ -1,5 +1,6 @@
 ---
 # qcz9
+$schema: bean/1.0.0
 title: 'Chip: scope contact-boundary to a QOU with 2|χ(A) (Descartes), map is χ-independent'
 status: completed
 type: task

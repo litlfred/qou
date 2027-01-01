@@ -1,5 +1,6 @@
 ---
 # qou-lgej
+$schema: bean/1.0.0
 title: Refresh docs/audits/2026-12-22-lean-external-inputs.md from the current inventory script
 status: completed
 type: task

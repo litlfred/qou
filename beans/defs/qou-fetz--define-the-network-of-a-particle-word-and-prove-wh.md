@@ -1,5 +1,6 @@
 ---
 # qou-fetz
+$schema: bean/1.0.0
 title: Define the network of a particle word, and prove when its resistance belongs to the braid
 status: todo
 type: task

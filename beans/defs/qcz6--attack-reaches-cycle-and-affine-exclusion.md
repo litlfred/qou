@@ -1,5 +1,6 @@
 ---
 # qcz6
+$schema: bean/1.0.0
 title: 'ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion'
 status: todo
 type: feature

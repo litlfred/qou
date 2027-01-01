@@ -1,5 +1,6 @@
 ---
 # qou-tweg
+$schema: bean/1.0.0
 title: 'Does a strand crossing have two eigenvalues? Not forced; elliptic strand allowed in Volume I'
 status: in-progress
 type: task

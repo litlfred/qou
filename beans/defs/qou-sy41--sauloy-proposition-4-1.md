@@ -1,5 +1,6 @@
 ---
 # qou-sy41
+$schema: bean/1.0.0
 title: 'Cited result in Lean: Sauloy 2004, Proposition 4.1 (the Lie algebra sheaf of the Stokes sheaf is a vector bundle)'
 status: completed
 type: task

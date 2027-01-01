@@ -1,5 +1,6 @@
 ---
 # qou-es2v
+$schema: bean/1.0.0
 title: Move information and computation to two closing chapters of Volume I (issue 21446)
 status: in-progress
 type: feature

@@ -1,5 +1,6 @@
 ---
 # qou-brpt
+$schema: bean/1.0.0
 title: 'Paper: three pages on Bring''s surface cite facts that Lean now proves'
 status: completed
 type: task

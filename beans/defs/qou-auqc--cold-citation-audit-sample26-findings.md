@@ -1,5 +1,6 @@
 ---
 # qou-auqc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 26 ([2940:3060]) findings: Zagier (2010) 7-cumulant published extent vs 8th cumulant Garoufalidis (2018)"
 status: todo
 type: bug

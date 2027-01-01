@@ -1,5 +1,6 @@
 ---
 # qou-nvth
+$schema: bean/1.0.0
 title: Derive the Wigner coefficient [5]_q! m_e (conj:wigner-coefficient-derivation)
 status: completed
 type: task

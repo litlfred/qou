@@ -1,5 +1,6 @@
 ---
 # qou-d0g4
+$schema: bean/1.0.0
 title: "Derive first-forbidden unique (1u) beta quenching from QOU postulates without imported Landau-Migdal RPA model"
 status: todo
 type: task

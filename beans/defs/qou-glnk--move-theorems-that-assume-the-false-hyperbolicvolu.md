@@ -1,5 +1,6 @@
 ---
 # qou-glnk
+$schema: bean/1.0.0
 title: Move theorems that assume the false HyperbolicVolumeIndependence class onto VolumeTripleAlgebraicallyIndependent
 status: completed
 type: task

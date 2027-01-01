@@ -1,5 +1,6 @@
 ---
 # qou-e9sy
+$schema: bean/1.0.0
 title: Prove or refute boundary-data inheritance across adjacent aeons, CCC-2 (conj:aeon-boundary-inheritance)
 status: completed
 type: task

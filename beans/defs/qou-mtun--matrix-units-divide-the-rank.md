@@ -1,5 +1,6 @@
 ---
 # qou-mtun
+$schema: bean/1.0.0
 title: "A ring homomorphism between matrix rings divides the sizes, over every nonzero commutative ring"
 status: completed
 type: task

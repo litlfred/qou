@@ -1,5 +1,6 @@
 ---
 # qou-jk6t
+$schema: bean/1.0.0
 title: 'Ideal q-tetrahedron: shape, mirror image, six per edge, and the figure-eight complement'
 status: in-progress
 type: task

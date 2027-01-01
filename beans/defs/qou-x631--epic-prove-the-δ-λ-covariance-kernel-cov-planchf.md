@@ -1,5 +1,6 @@
 ---
 # qou-x631
+$schema: bean/1.0.0
 title: Prove the Δ_λ covariance kernel Cov_Planch(f^λ,Σc²)≤0
 status: todo
 type: feature

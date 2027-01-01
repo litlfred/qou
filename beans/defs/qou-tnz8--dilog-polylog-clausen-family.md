@@ -1,5 +1,6 @@
 ---
 # qou-tnz8
+$schema: bean/1.0.0
 title: Dilog / polylog / Clausen family
 status: in-progress
 type: task

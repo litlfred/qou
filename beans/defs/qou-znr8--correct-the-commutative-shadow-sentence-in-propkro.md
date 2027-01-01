@@ -1,5 +1,6 @@
 ---
 # qou-znr8
+$schema: bean/1.0.0
 title: Correct the 'commutative shadow' sentence in prop:kron-groebner-elimination
 status: todo
 type: task

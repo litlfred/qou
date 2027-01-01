@@ -1,5 +1,6 @@
 ---
 # qou-auec
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 14 ([1500:1620]) findings: bokut2001 coauthor/q=1 scope blur, garoufalidis-zagier2021 duplicate key, and mario2023 typoed key"
 status: todo
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-i1xm
+$schema: bean/1.0.0
 title: Lean definition for def:braid-depth (PR 21562 follow-up)
 status: todo
 type: task

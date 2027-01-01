@@ -1,5 +1,6 @@
 ---
 # qou-flgf
+$schema: bean/1.0.0
 title: "Iwahori's theorem as functions on GL(V): the translation that the page left out"
 status: completed
 type: task

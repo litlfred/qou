@@ -1,5 +1,6 @@
 ---
 # qou-tfnb
+$schema: bean/1.0.0
 title: "The three-strand nucleon braid is not a Toffoli gate: correct the pages, add the two-control part of the flip"
 status: completed
 type: task

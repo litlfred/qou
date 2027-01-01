@@ -1,5 +1,6 @@
 ---
 # qou-w2sm
+$schema: bean/1.0.0
 title: "V tensor V over U_q(sl_d): every submodule is I Sym^2 + J Lambda^2, over a commutative ring"
 status: completed
 type: task

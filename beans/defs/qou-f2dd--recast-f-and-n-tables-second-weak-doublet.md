@@ -1,5 +1,6 @@
 ---
 # qou-f2dd
+$schema: bean/1.0.0
 title: 'Recast the F and N tables on the Standard Model axioms; the second weak doublet'
 status: completed
 type: task

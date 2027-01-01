@@ -1,5 +1,6 @@
 ---
 # qou-auoc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 24 ([2700:2820]) findings: Malkin Ch. 2 vs Ch. 3 locator and Dimofte-Garoufalidis Thms. 1.3-1.4 / §5.1 overclaim"
 status: todo
 type: bug

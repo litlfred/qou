@@ -1,5 +1,6 @@
 ---
 # qou-vrtx
+$schema: bean/1.0.0
 title: "Vortex lines move with an ideal barotropic fluid: Cauchy, Helmholtz and Kelvin, from the Euler equation"
 status: completed
 type: task

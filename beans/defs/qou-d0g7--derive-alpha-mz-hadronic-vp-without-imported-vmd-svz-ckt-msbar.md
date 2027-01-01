@@ -1,5 +1,6 @@
 ---
 # qou-d0g7
+$schema: bean/1.0.0
 title: "Derive Delta alpha_had^(5) and alpha_MSbar^{-1}(M_Z) from QOU postulates without imported Kallen-Sabry / VMD-SVZ / 3-loop CKT / DFS OS-to-MSbar formulas"
 status: todo
 type: task

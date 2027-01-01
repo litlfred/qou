@@ -1,5 +1,6 @@
 ---
 # qou-au8d
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 40 ([4623:4709], 100.00% completion!) findings: 86/86 supported; gromov1982 wrong-paper DOI & ebin-marsden1970 extraction repaired in PR #22027"
 status: todo
 type: bug

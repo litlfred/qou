@@ -1,5 +1,6 @@
 ---
 # qou-sfbd
+$schema: bean/1.0.0
 title: 'Derive where the surface, Coulomb and shell terms of the binding come from, now that prop:mass-categorical-descent proves the commutator (transient) part of every trace readout is zero. Candidate: the (Z,N) dependence of the mass element itself, e.g. bonds missing at the boundary of the nucleon graph in the atom-word factorisation prod (z + d_k) P_p^Z P_n^N. Literature first; preregister any probe; no measured value in any proof.'
 status: in-progress
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-gpsr
+$schema: bean/1.0.0
 title: "The Garsia–Procesi ring carries Springer's representation: a page for the proved theorem, in place of a citation"
 status: completed
 type: task

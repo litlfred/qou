@@ -1,5 +1,6 @@
 ---
 # qou-tm3c
+$schema: bean/1.0.0
 title: 'Follow-ups of the topological-mass split: provable blocks now depending on conj:topological-mass, stale labels in Lean/compute/generated files'
 status: todo
 type: task

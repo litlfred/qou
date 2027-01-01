@@ -1,5 +1,6 @@
 ---
 # qou-7crn
+$schema: bean/1.0.0
 title: 'Wenzl branching recursion: close branching_recursion field'
 status: todo
 type: task

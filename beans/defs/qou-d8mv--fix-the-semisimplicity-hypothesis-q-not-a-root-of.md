@@ -1,5 +1,6 @@
 ---
 # qou-d8mv
+$schema: bean/1.0.0
 title: Fix the semisimplicity hypothesis 'q not a root of unity' to 'q^(2k) − 1 a unit' across the Hecke files
 status: completed
 type: task

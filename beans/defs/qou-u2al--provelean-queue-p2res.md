@@ -1,5 +1,6 @@
 ---
 # qou-u2al
+$schema: bean/1.0.0
 title: PROVE(lean) queue (P2.RES)
 status: completed
 type: feature

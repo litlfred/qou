@@ -1,0 +1,31 @@
+---
+# qou-bpn1
+$schema: bean/1.0.0
+title: 'b9cj lot: bond and port networks - triage and P/R work'
+status: in-progress
+type: task
+priority: normal
+created_at: 2027-01-01T04:10:00Z
+updated_at: 2027-01-01T04:10:00Z
+parent: qou-cj90
+targets:
+    - 'conj:bond-share-is-projector-trace'
+    - 'conj:closed-edge-carries-turnback'
+    - 'conj:closes-only-on-zero-weight'
+    - 'conj:quartet-bonds-close-loop'
+    - 'conj:three-strand-port-cap'
+    - 'conj:per-nucleon-port-budget'
+    - 'conj:kirchhoff-tellegen-port-reduction-hypothesis'
+    - 'conj:coulomb-cell-fibre-steps'
+    - 'conj:gibbs-vertex-state'
+    - 'conj:linear-spectral-measure'
+    - 'conj:wigner-su4-from-spin-isospin'
+---
+
+CLAIMED by session_01EucfRm6QEdDzqJjxFoTDu5 (bond and port networks worker), assigned by swarm manager #2 (session_01EucfRmMzrEARLFNgZfhwsQ). Branch claude/conj-bond-networks-2027-01-01.
+
+Triage 2027-01-01 (before any new Lean; P = to be proved, not yet proved):
+- P: closes-only-on-zero-weight (read "closes" as: the cell's wedge vector is fixed by SL of the four-state space); per-nucleon-port-budget (min rule is the greatest local rule with the budget on every finite graph).
+- R: three-strand-port-cap (saturation fails at production's unequal bond energies, 8Be and 12C; the bound holds); kirchhoff-tellegen-port-reduction-hypothesis and wigner-su4-from-spin-isospin (not well posed: the reduced operator, and the projection coefficient, are not defined).
+- S: bond-share-is-projector-trace and closed-edge-carries-turnback (values proved; the two assign different shares to the same closed edge); quartet-bonds-close-loop; gibbs-vertex-state; linear-spectral-measure; coulomb-cell-fibre-steps.
+No change of wording, kind or label without an owner card. Work items on open conjectures stay open.

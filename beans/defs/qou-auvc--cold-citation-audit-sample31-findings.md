@@ -1,5 +1,6 @@
 ---
 # qou-auvc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 31 ([3543:3663]) findings: 120/120 sampled occurrences supported; adjacent intro-named-choices.md:54 N46 Zhang (1998) vs Walton-Wang (2016) scope blur"
 status: todo
 type: bug

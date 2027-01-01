@@ -1,5 +1,6 @@
 ---
 # qou-my13
+$schema: bean/1.0.0
 title: 'Cited result in Lean: Murakami-Yokota limit for the figure-eight knot at complex u near 0 (real and imaginary part non-zero)'
 status: in-progress
 type: task

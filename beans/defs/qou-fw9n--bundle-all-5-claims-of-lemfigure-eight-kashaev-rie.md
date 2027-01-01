@@ -1,5 +1,6 @@
 ---
 # qou-fw9n
+$schema: bean/1.0.0
 title: Bundle all 5 claims of lem:figure-eight-kashaev-riemann-squeeze into one Lean package theorem
 status: completed
 type: task

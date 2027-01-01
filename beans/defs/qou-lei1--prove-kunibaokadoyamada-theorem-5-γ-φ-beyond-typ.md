@@ -1,5 +1,6 @@
 ---
 # qou-lei1
+$schema: bean/1.0.0
 title: Prove Kuniba–Okado–Yamada Theorem 5 (Γ = Φ) beyond type A2, starting with C2
 status: in-progress
 type: task

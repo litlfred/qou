@@ -1,5 +1,6 @@
 ---
 # qou-5y62
+$schema: bean/1.0.0
 title: 'Prove the Lickorish–Wallace theorem in Lean: every 3-manifold bounded by tori is Dehn surgery on a closed braid'
 status: in-progress
 type: task

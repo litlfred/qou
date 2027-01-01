@@ -1,5 +1,6 @@
 ---
 # qou-vr0o
+$schema: bean/1.0.0
 title: Derive the q-Weitzenbock identity with curvature endomorphism c(R_q)
 status: in-progress
 type: task

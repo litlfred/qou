@@ -1,5 +1,6 @@
 ---
 # qou-ew5q
+$schema: bean/1.0.0
 title: Settle the q-beta structural-form, archimedean-remainder, scalar-LP and A3 cross-term premises
 status: in-progress
 type: task

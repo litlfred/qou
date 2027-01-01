@@ -1,5 +1,6 @@
 ---
 # qou-le2r
+$schema: bean/1.0.0
 title: Extend prop:lr-coefficient-hecke Lean proof to include q = 1 and the two vanishing clauses
 status: completed
 type: task

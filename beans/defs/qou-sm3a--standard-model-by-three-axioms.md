@@ -1,5 +1,6 @@
 ---
 # qou-sm3a
+$schema: bean/1.0.0
 title: 'Define the Standard Model by three axioms: Strands, Matter, Generations'
 status: completed
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-csor
+$schema: bean/1.0.0
 title: 'Orientation reversal changes the sign of the Chern-Simons invariant'
 status: completed
 type: task

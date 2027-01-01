@@ -1,5 +1,6 @@
 ---
 # qou-juqp
+$schema: bean/1.0.0
 title: Derive or refute conj:ckm-three-plus-one-lines (four C5 lines of H^{1,0}(Bring) = three generations + one coupling)
 status: todo
 type: task

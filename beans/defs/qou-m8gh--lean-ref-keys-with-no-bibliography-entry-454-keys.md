@@ -1,5 +1,6 @@
 ---
 # qou-m8gh
+$schema: bean/1.0.0
 title: 'Lean -- Ref: keys with no bibliography entry (454 keys, check-citation-keys.py)'
 status: in-progress
 type: task

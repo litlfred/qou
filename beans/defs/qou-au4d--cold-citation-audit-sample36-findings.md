@@ -1,5 +1,6 @@
 ---
 # qou-au4d
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 36 ([4143:4263]) findings: 120/120 sampled occurrences supported; Batch-15 CSL-JSON enrichments shipped in PR #21990"
 status: todo
 type: bug

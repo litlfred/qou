@@ -1,5 +1,6 @@
 ---
 # qou-s3lw
+$schema: bean/1.0.0
 title: 'GAP: depth correspondence soft sharpness beyond depth 2 (prop:b1-soft-sharpness-theorem)'
 status: todo
 type: task

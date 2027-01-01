@@ -1,5 +1,6 @@
 ---
 # qou-sdgk
+$schema: bean/1.0.0
 title: 'Strands of degree k and the three Noether axioms (N0 Continuum, N1, N2 One volume)'
 status: in-progress
 type: task

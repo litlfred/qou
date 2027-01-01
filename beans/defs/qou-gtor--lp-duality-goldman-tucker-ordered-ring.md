@@ -1,5 +1,6 @@
 ---
 # qou-gtor
+$schema: bean/1.0.0
 title: "LP duality with strict complementarity (Goldman-Tucker) over every linearly ordered commutative ring"
 status: completed
 type: task

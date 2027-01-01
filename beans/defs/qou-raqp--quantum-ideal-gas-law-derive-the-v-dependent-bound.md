@@ -1,5 +1,6 @@
 ---
 # qou-raqp
+$schema: bean/1.0.0
 title: 'quantum-ideal-gas-law: derive the V-dependent boundary term for the q-anomaly correction'
 status: todo
 type: task

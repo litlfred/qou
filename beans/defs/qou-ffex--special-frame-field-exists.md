@@ -1,5 +1,6 @@
 ---
 # qou-ffex
+$schema: bean/1.0.0
 title: 'Every cusped hyperbolic 3-manifold has a special singular frame field'
 status: completed
 type: task

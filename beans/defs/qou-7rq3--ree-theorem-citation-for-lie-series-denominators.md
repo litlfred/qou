@@ -1,5 +1,6 @@
 ---
 # qou-7rq3
+$schema: bean/1.0.0
 title: Cite and formalise Ree's theorem for rem:integral-shuffle-lie-denominators
 status: completed
 type: task

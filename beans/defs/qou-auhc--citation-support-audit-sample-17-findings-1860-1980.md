@@ -1,5 +1,6 @@
 ---
 # qou-auhc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 17 ([1860:1980]) findings: intro-named-choices.md:163 Artin-Schelter regularity n >= 3 overstatement on zhang1998"
 status: todo
 type: bug

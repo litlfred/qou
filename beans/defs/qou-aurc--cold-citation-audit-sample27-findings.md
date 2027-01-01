@@ -1,5 +1,6 @@
 ---
 # qou-aurc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 27 ([3060:3180]) findings: 120/120 sampled occurrences supported; minor externalized locator at mirror-3d-3d-correspondence.md:61"
 status: todo
 type: bug

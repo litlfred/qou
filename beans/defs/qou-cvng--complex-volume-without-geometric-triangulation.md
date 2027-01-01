@@ -1,5 +1,6 @@
 ---
 # qou-cvng
+$schema: bean/1.0.0
 title: Complex volume = Rogers dilogarithm for cusped manifolds without a geometric ideal triangulation
 status: completed
 type: task

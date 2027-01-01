@@ -1,5 +1,6 @@
 ---
 # qou-lv7q
+$schema: bean/1.0.0
 title: State the universe with a given loop value for models with an invariant Haar integral in Lean
 status: in-progress
 type: task

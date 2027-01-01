@@ -1,5 +1,6 @@
 ---
 # qou-augc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 16 ([1740:1860]) findings: 120/120 supported, unpopulated public library pointers, and raw arXiv reference keys"
 status: todo
 type: task

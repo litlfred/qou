@@ -1,5 +1,6 @@
 ---
 # qou-etrq
+$schema: bean/1.0.0
 title: 'Commutative separable algebras away from roots of unity: only the unit'
 status: completed
 type: task

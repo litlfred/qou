@@ -1,5 +1,6 @@
 ---
 # qou-eezr
+$schema: bean/1.0.0
 title: Prove Lemma 9.2 of Fortier Bourque 2023 in Lean (NoOneDimensionalRep, Bring triangle surface)
 status: todo
 type: task

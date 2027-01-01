@@ -1,5 +1,6 @@
 ---
 # qou-11n7
+$schema: bean/1.0.0
 title: Prove that the QOU fixes the Markov trace and it equals the Wenzl closed form (conj:wenzl-bridge-applicability-qou)
 status: completed
 type: task

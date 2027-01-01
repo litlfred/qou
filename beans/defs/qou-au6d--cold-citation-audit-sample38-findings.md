@@ -1,5 +1,6 @@
 ---
 # qou-au6d
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 38 ([4383:4503]) findings: 120/120 supported; nicolaescu2005 wrong-paper DOI & squier1987 dead-404 DOI repaired in PR #22027"
 status: todo
 type: bug

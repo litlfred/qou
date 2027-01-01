@@ -1,5 +1,6 @@
 ---
 # qou-f32q
+$schema: bean/1.0.0
 title: 'F32: narrow the power q^-3 in the normaliser of the Borromean observable'
 status: completed
 type: task

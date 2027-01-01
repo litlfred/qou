@@ -1,5 +1,6 @@
 ---
 # qou-d0g6
+$schema: bean/1.0.0
 title: "Derive baryon octet/decuplet pion-cloud splitting & negative GMO from QOU postulates without imported SU(6) Cloudy Bag model"
 status: in-progress
 type: task

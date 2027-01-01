@@ -1,5 +1,6 @@
 ---
 # qou-bs8c
+$schema: bean/1.0.0
 title: 'GAP: from least categorical action to the q-ILP, folding and non-abelian Stokes, for the pairing of two particles'
 status: todo
 type: task

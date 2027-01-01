@@ -1,5 +1,6 @@
 ---
 # qou-fnlf
+$schema: bean/1.0.0
 title: "The 168 symmetries of the Fano plane lift to the octonions with signs, and the extension does not split"
 status: completed
 type: task

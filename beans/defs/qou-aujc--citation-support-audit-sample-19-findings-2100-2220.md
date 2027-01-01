@@ -1,5 +1,6 @@
 ---
 # qou-aujc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 19 ([2100:2220]) findings: 120/120 supported, quantum-universe-model.md:8 locator syntax, and referenced-only library pointers"
 status: todo
 type: task

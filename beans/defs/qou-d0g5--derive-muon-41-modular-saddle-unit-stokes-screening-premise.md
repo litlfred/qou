@@ -1,5 +1,6 @@
 ---
 # qou-d0g5
+$schema: bean/1.0.0
 title: "Derive MuonModularSaddleScreeningPremise (unit Stokes multiplier S_inst = 1 multiplicative readout) from QOU discrete axioms"
 status: in-progress
 type: task

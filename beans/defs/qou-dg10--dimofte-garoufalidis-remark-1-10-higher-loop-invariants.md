@@ -1,5 +1,6 @@
 ---
 # qou-dg10
+$schema: bean/1.0.0
 title: 'Cited result in Lean: Dimofte and Garoufalidis 1202.6268, Remark 1.10 (the n-loop invariants lie in tau^(3-3n) Q[z, z prime, z double prime])'
 status: completed
 type: task

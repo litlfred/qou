@@ -1,5 +1,6 @@
 ---
 # qou-otpr
+$schema: bean/1.0.0
 title: Align prop:lamb-literature-cut-moment analytic branch-cut integral claim with ring-first Lean assembly
 status: in-progress
 type: task

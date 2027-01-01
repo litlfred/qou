@@ -1,5 +1,6 @@
 ---
 # qou-au5d
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 37 ([4263:4383]) findings: 120/120 sampled occurrences supported; wenzl1990 wrong-paper DOI repaired in PR #21990"
 status: todo
 type: bug

@@ -1,5 +1,6 @@
 ---
 # qou-w1dk
+$schema: bean/1.0.0
 title: Derive the linear-in-|D| isovector piece of the symmetry term (now labelled Reading (virial))
 status: completed
 type: task

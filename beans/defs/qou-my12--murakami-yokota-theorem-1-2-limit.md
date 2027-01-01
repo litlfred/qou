@@ -1,5 +1,6 @@
 ---
 # qou-my12
+$schema: bean/1.0.0
 title: 'Cited result in Lean: Murakami 1102.3530, Theorem 1.2 (Murakami-Yokota limit for the figure-eight knot near u = 0)'
 status: completed
 type: task

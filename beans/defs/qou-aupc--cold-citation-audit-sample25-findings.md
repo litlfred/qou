@@ -1,5 +1,6 @@
 ---
 # qou-aupc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 25 ([2820:2940]) findings: wrong-paper Besser (2000) citation for rigid cohomology and Frobenius weight-2 action"
 status: todo
 type: bug

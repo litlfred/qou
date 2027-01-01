@@ -1,5 +1,6 @@
 ---
 # qou-5zag
+$schema: bean/1.0.0
 title: Carry the corrected Habiro ladder recursion into KernelConstraints and the q-Bessel table row
 status: completed
 type: task

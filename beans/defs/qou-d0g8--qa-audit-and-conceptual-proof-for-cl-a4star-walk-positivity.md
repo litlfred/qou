@@ -1,5 +1,6 @@
 ---
 # qou-d0g8
+$schema: bean/1.0.0
 title: "QA audit & conceptual reason-bearing proof replacing brute-force 113,600-walk Cl(A4*) search (PR #21757) and L=4..24 trace census (PR #21766)"
 status: completed
 type: task

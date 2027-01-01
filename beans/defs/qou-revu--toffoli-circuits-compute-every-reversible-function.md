@@ -1,5 +1,6 @@
 ---
 # qou-revu
+$schema: bean/1.0.0
 title: "Toffoli circuits compute every reversible function: the group they generate, and the extra wire"
 status: completed
 type: task

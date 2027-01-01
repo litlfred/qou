@@ -1,5 +1,6 @@
 ---
 # qou-stpe
+$schema: bean/1.0.0
 title: 'Two steps left out: exterior derivative as a curl, and the relaxed optimum on an edge'
 status: completed
 type: task

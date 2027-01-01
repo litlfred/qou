@@ -1,5 +1,6 @@
 ---
 # qou-hbk3
+$schema: bean/1.0.0
 title: "The (2,1) block of the Hecke algebra on three strands: two identifications the pages leave unproved"
 status: completed
 type: task

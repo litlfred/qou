@@ -1,5 +1,6 @@
 ---
 # qou-lodm
+$schema: bean/1.0.0
 title: Prove the type-B folding premise TypeBFoldingCpt (Lusztig 2003)
 status: completed
 type: task

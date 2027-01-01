@@ -1,5 +1,6 @@
 ---
 # qou-yoqw
+$schema: bean/1.0.0
 title: Prove the DPP descent, Bring triangulation and SU(2)-emergence premises
 status: completed
 type: task

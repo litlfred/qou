@@ -1,5 +1,6 @@
 ---
 # qou-xwim
+$schema: bean/1.0.0
 title: 'Prove the 3D PL Schönflies theorem (Alexander 1924) in Lean: a PL 2-sphere in S³ bounds PL 3-balls on both sides'
 status: completed
 type: task

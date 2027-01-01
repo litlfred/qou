@@ -1,5 +1,6 @@
 ---
 # qou-56m5
+$schema: bean/1.0.0
 title: Replace the WenzlCriterion premise with isSemisimpleRing_hecke_iff_schur
 status: completed
 type: task

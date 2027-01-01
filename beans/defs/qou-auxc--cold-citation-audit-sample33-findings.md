@@ -1,5 +1,6 @@
 ---
 # qou-auxc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 33 ([3783:3903]) findings: 120/120 sampled occurrences supported; chari1994guide wrong-book DOI URL repaired in PR #21948"
 status: todo
 type: bug

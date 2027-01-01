@@ -1,5 +1,6 @@
 ---
 # fybg
+$schema: bean/1.0.0
 title: 'Derive `hτ` in OneLoopPrefactorInvariance: link the proved 1-loop invariant of the figure-eight knot to the saddle'
 status: completed
 type: task

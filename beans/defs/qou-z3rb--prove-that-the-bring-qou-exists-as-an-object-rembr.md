@@ -1,5 +1,6 @@
 ---
 # qou-z3rb
+$schema: bean/1.0.0
 title: Prove that the Bring QOU exists as an object (rem:brings-is-qou-passage)
 status: completed
 type: task

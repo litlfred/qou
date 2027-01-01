@@ -1,5 +1,6 @@
 ---
 # qou-ausc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 28 ([3183:3303]) findings: 120/120 sampled occurrences supported; referenced-only library pointers and externalized Boyd-Vandenberghe locator"
 status: todo
 type: bug

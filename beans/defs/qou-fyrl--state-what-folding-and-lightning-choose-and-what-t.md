@@ -1,5 +1,6 @@
 ---
 # qou-fyrl
+$schema: bean/1.0.0
 title: State what folding and lightning choose, and what they do not
 status: todo
 type: task

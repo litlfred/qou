@@ -1,5 +1,6 @@
 ---
 # qou-mb32
+$schema: bean/1.0.0
 title: 'Masbaum 2003, Theorem 3.2: prove the skein-theoretic input, so that the coefficients of omega^p are proved in the source form'
 status: completed
 type: task

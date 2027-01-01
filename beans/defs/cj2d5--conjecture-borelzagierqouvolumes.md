@@ -1,5 +1,6 @@
 ---
 # cj2d5
+$schema: bean/1.0.0
 title: 'Conjecture carrier: BorelZagierQouVolumes (BorelZagierQouVolumes.lean) — §3b, framework/substrate §3b carrier'
 status: todo
 type: task

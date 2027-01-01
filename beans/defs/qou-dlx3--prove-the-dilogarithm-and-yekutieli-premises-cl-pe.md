@@ -1,5 +1,6 @@
 ---
 # qou-dlx3
+$schema: bean/1.0.0
 title: 'Prove the dilogarithm and Yekutieli premises: Cl₂ pentagon, complex Li₂ summability, BlowupYekutieli'
 status: completed
 type: task

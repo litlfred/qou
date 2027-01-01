@@ -1,5 +1,6 @@
 ---
 # qou-vcdf
+$schema: bean/1.0.0
 title: 'The general volume conjecture in Lean: a statement with content, and its proved cases'
 status: in-progress
 type: task

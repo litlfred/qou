@@ -1,5 +1,6 @@
 ---
 # qou-qfnb
+$schema: bean/1.0.0
 title: Prove the remaining H5/H6 characters are non-negative in the B10 reading-3 window, and the (3,1) failure of the reverse word exactly
 status: completed
 type: task

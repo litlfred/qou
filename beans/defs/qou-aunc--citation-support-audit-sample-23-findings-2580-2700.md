@@ -1,5 +1,6 @@
 ---
 # qou-aunc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 23 ([2580:2700]) findings: 120/120 sampled occurrences supported; adjacent un-keyed Haxel-Jensen-Suess (1949) prose citation"
 status: todo
 type: bug

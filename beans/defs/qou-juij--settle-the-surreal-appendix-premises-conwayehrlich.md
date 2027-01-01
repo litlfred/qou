@@ -1,5 +1,6 @@
 ---
 # qou-juij
+$schema: bean/1.0.0
 title: Settle the surreal-appendix premises (Conway/Ehrlich/Robinson/Kashaev) and the Reeb ε premises
 status: completed
 type: task

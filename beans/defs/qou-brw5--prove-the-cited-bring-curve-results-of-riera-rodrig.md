@@ -1,5 +1,6 @@
 ---
 # qou-brw5
+$schema: bean/1.0.0
 title: Prove the cited Bring-curve results of Riera-Rodriguez and Braden-Disney-Hogg in Lean
 status: in-progress
 type: task

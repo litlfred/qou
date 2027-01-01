@@ -1,5 +1,6 @@
 ---
 # qou-autc
+$schema: bean/1.0.0
 title: "Cold citation-support audit Sample 29 ([3303:3423]) findings: Forster (1981) German-edition p. 204 vs p. 229 locator and wrong Kang-Lee-Lee-Oh / Bokut-Shiao author names in prose"
 status: todo
 type: bug

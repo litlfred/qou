@@ -1,5 +1,6 @@
 ---
 # qou-vsch
+$schema: bean/1.0.0
 title: 'Three-strand vertex sum as a character sum, for every number of colours and all weights'
 status: completed
 type: task

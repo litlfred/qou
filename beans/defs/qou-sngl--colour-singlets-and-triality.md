@@ -1,5 +1,6 @@
 ---
 # qou-sngl
+$schema: bean/1.0.0
 title: 'A product of a triples and b antitriples contains a colour singlet exactly when a = b mod 3'
 status: scrapped
 type: task

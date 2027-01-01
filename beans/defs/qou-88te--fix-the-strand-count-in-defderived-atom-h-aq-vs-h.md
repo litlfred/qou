@@ -1,5 +1,6 @@
 ---
 # qou-88te
+$schema: bean/1.0.0
 title: Fix the strand count in def:derived-atom (H_A(q) vs H_{3A}(q) and H_{A+Z}(q))
 status: completed
 type: task

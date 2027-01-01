@@ -1,5 +1,6 @@
 ---
 # qou-a026
+$schema: bean/1.0.0
 title: 'Conjecture: one-sided vertex weight equals the Hilbert series of Sym(V_2) at t = -o'
 status: completed
 type: task

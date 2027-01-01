@@ -1,5 +1,6 @@
 ---
 # qou-aufc
+$schema: bean/1.0.0
 title: "Citation-support audit Sample 15 ([1620:1740]) findings: stale drinfeld1985 sibling key in hecke-monodromy-step-two.md and referenced-only library path cleanup"
 status: todo
 type: bug

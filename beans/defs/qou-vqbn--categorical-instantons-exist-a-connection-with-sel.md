@@ -1,5 +1,6 @@
 ---
 # qou-vqbn
+$schema: bean/1.0.0
 title: 'Categorical instantons exist: a connection with self-dual curvature'
 status: in-progress
 type: task

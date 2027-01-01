@@ -1,5 +1,6 @@
 ---
 # qou-r16m
+$schema: bean/1.0.0
 title: 'Infinitesimal vacuum (conj:vacuum-epsilon): same gap as qou-8kbo'
 status: scrapped
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-ksu3
+$schema: bean/1.0.0
 title: 'Prove Suslin''s theorem: K_3^ind(R) ⊗ ℚ ≅ B(R) ⊗ ℚ for commutative rings with general position'
 status: completed
 type: task
