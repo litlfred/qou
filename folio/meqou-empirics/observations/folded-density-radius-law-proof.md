@@ -1,7 +1,7 @@
-The point is that squares of lengths add when independent displacements are folded, while a skin of fixed thickness adds to the length itself.
+The point is that squares of lengths add when uncorrelated displacements are added, while a skin of fixed thickness adds to the length itself.
 
-(a) Expand $|x + y|^2 = |x|^2 + 2\,x\cdot y + |y|^2$ and apply $C_A \otimes P$. Both total masses are $1$, so the outer terms give $C_A(r^2)$ and $P(r^2)$. The middle term is $2\sum_i C_A(x_i)\,P(x_i)$, which vanishes because $P$ is centred. Hence $(C_A * P)(r^2) = C_A(r^2) + P(r^2)$. Multiply by $5$ and insert the two definitions of a radius:
-$$3\,c(A)^2A^{2/3} = 3\,c_0^2A^{2/3} + 5\,P(r^2).$$
+(a) Write $x$ for $x^{(A)}$, expand $|x + y|^2 = |x|^2 + 2\,x\cdot y + |y|^2$ and take the expectation. The middle term is $2\sum_i \mathbb{E}(x_i)\,\mathbb{E}(y_i)$, because $x$ and $y$ are uncorrelated, and it vanishes because $y$ is centred. Hence $\mathbb{E}|x + y|^2 = \mathbb{E}|x|^2 + \mathbb{E}|y|^2$. Multiply by $5$ and insert the two definitions of a radius:
+$$3\,c(A)^2A^{2/3} = 3\,c_0^2A^{2/3} + 5\,\mathbb{E}|y|^2.$$
 The profile is the same for every $A$, so the right side of (a) is one constant.
 
 (b) By (a) the numbers $3\bigl(c(A)^2 - c_0^2\bigr)A^{2/3}$ and $3\bigl(c(3)^2 - c_0^2\bigr)3^{2/3}$ are equal. Cancel $3A^{2/3}$, which is not zero.

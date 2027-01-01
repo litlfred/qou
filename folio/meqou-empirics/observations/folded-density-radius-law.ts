@@ -7,6 +7,6 @@ export default proposition({
   proofs: ["prf:folded-density-radius-law"],
   tags: ["nuclear-binding", "coulomb", "nuclear-radius"],
   authorNotes: [
-    { kind: "status", date: "2027-01-01", body: "Beans qou-h1e0 and qou-djv9. Lean, sorry-free, over an integral domain of characteristic zero; a density is a linear functional on polynomials, so the finite, the discrete and the continuous case are one statement. (a) is `fold_sq` and `radius_sq_sub_core` (any commutative ring), (b) `lawH_of_fold`, (c) `agree_once`. The bundle is `folded_density_radius_law`. The older `OneRadiusLawMoments` assumes that the moments add; here it is proved." },
+    { kind: "status", date: "2027-01-01", body: "Beans qou-h1e0 and qou-djv9. Lean, sorry-free, over an integral domain of characteristic zero; a density enters only through an additive expectation on a commutative ring of observables, so the discrete and the continuous case are one statement. (a) is `fold_sq` and `radius_sq_sub_core` (any commutative ring), (b) `lawH_of_fold`, (c) `agree_once`. The bundle is `folded_density_radius_law`. The older `OneRadiusLawMoments` assumes that the moments add; here it is proved." },
   ],
 });
