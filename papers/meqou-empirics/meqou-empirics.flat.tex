@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -4157,6 +4157,8 @@ The Coulomb part rests on one proved result, the FCC site sum and its ball limit
 Let $L(A)$ be the fold-layer index of the tetrahedral shell hierarchy, $3A = 2L(L+1)(L+2)$, so that completed layers close at $A = 4, 16, 40, 80, 140, 224$. The asymmetry coefficient $a(A) = A\,d_A/8$ of the Pauli ladder of the Fermi-spacing conjecture obeys, for some constants $c_0, w$ and on every closed layer $n \ge 1$,
 $\omega_n\,(n+\allowbreak{}2) =\allowbreak{} c_0 +\allowbreak{} (n+\allowbreak{}2)\,w,\qquad 12\,a(A) =\allowbreak{} c_0 +\allowbreak{} \bigl(L(A)+\allowbreak{}2\bigr)\,w,$
 where $\omega_n$ is the layer-to-layer spacing of the ladder. Two instances are kept together as one family: the radius law ($w = 0$, constant coefficient $a = c_0/12$, here $a_{\mathrm{kin}} = \varepsilon_F/3$) and the fixed layer spacing ($c_0 = 0$, $a(A) = (L(A)+2)\,w/12$ with one spacing $w$ for every layer). The two meet exactly at $n = 2$ when $4w = c_0$.
+
+\textbf{Scope (the layer-averaged ladder).} The coefficient $a(A)$ belongs to the ladder averaged over the levels of each fold layer, not to the exact ladder. The fold layers are the label classes of the four spin–isospin cosets of the FCC lattice, so layer $n$ holds $4\binom{n+1}{2}$ states and closes at $4\binom{n+2}{3}$ (\href{../../quantum-observable-universe/lean/QOU/Nuclear/LayerSpacingExactLadder.lean}{\texttt{layer\allowbreak{}Size\_\allowbreak{}eq\_\allowbreak{}four\_\allowbreak{}labels}, \texttt{fold\allowbreak{}Closure\_\allowbreak{}eq\_\allowbreak{}four\_\allowbreak{}labels}}). Moving nucleons between levels of one layer costs nothing (\texttt{within\_\allowbreak{}layer\_\allowbreak{}transfer\_\allowbreak{}free}), so on a closed layer the exact cost of an excess $D = \vert N - Z\vert $ is $\omega D/2$, linear in $D$; no quadratic $a\,D^2/A$ agrees with it at both $D = 4$ and $D = 8$ (\texttt{closed\_\allowbreak{}layer\_\allowbreak{}not\_\allowbreak{}quadratic}). The quadratic form, and with it $a(A)$, exists only after the average over each layer. A preregistered test of the layer signature in measured binding energies found no layer fine structure beyond what the shell term already carries (see the audit), which is consistent with reading the law on the averaged ladder.
 
 The scored instance takes $w = E_0[3]_q$ with $E_0 = m_e/(q_0(q_0-1))$ and $[3]_q = q_0^2 + 1 + q_0^{-2}$. This value was specified prior to evaluation alongside three alternative candidates ($\varepsilon_F$, $a_{\mathrm{kin}}$, $E_0$); it is not derived, and the shape of the law is not empirically distinguished: a flat coefficient of the same size performs comparably on $Q_\beta$ (see the comparison analysis). The row is Conditional on this class and never Derived.
 

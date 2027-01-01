@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Annexes}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Annexes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1557,7 +1557,7 @@ For Item 3, substituting $P_U = Q_V - P_L$ into $a_0 Q_A = a_0 P_U - b_0 P_L$ gi
 For Item 4, expanding $(2 N_{\mathrm{gen}} -\allowbreak{} k_{\mathrm{top}})(2(r_W +\allowbreak{} 1) s_W -\allowbreak{} r_W)^2 +\allowbreak{} r_W(2 N_{\mathrm{gen}}(r_W +\allowbreak{} 2) -\allowbreak{} k_{\mathrm{top}} r_W)$ reproduces $W_{8 r_W}(r_W, N_{\mathrm{gen}}, k_{\mathrm{top}}, s_W)$ term by term. When $0 <\allowbreak{} 2 N_{\mathrm{gen}} -\allowbreak{} k_{\mathrm{top}}$ and $2(r_W + 1) s_W \neq r_W$, the squared deviation $(2(r_W + 1) s_W - r_W)^2$ is strictly positive, establishing the strict lower bound, while incrementing $N_{\mathrm{gen}} \mapsto\allowbreak{} N_{\mathrm{gen}} +\allowbreak{} 1$ adds $2(2(r_W +\allowbreak{} 1) s_W -\allowbreak{} r_W)^2 +\allowbreak{} 2 r_W(r_W +\allowbreak{} 2) >\allowbreak{} 0$ whenever $0 < r_W$. Direct ring arithmetic gives $K_{\mathrm{ch}}(p, h, 0) -\allowbreak{} (1 -\allowbreak{} p)^2 =\allowbreak{} 0$, $0 \cdot r_W(r_W +\allowbreak{} 1) =\allowbreak{} 0 =\allowbreak{} 2 d_{\mathrm{cov}} \cdot 0 \cdot r_W$, and $2(2 d_{\mathrm{cov}} -\allowbreak{} 1)(2 d_{\mathrm{cov}}) =\allowbreak{} 2 d_{\mathrm{cov}} \cdot 2(2 d_{\mathrm{cov}} -\allowbreak{} 1)$.
 \end{proof}
 
-\section{Hecke realization and hypercharge invariant}
+\phantomsection\label{rem:generic-qou-supertrace-diophantine-and-veltman-comparison}\section{Hecke realization and hypercharge invariant}
 \label{sec:sm-hecke-realization}
 \sectionannot{sec:sm-hecke-realization}
 \phantomsection\label{prose:intro-sm-hecke-realization}
@@ -5279,7 +5279,7 @@ Items 2 to 5 come from one fact: the terms of a quantity are fixed by the quanti
 \emph{Item 7.} The charges are $0$, $1$, $\tfrac23$ and $-\tfrac13$ three times each, $-\tfrac23$ and $\tfrac13$ three times each, $0$ and $-1$. They come in opposite pairs, so odd powers cancel. The squares add to $2 +\allowbreak{} 6 \cdot \tfrac49 +\allowbreak{} 6 \cdot \tfrac19 =\allowbreak{} \tfrac{16}{3}$, and the fourth powers to $2 +\allowbreak{} 6 \cdot \tfrac{16}{81} +\allowbreak{} 6 \cdot \tfrac1{81} =\allowbreak{} \tfrac{88}{27}$.
 \end{proof}
 
-\phantomsection\label{rem:sm-term-completeness-by-formula}\section{Results surface, gating objects, and open problems}
+\phantomsection\label{rem:sm-term-completeness-by-formula}\phantomsection\label{rem:generic-qou-flavor-yukawa-fcnc-and-jarlskog-comparison}\section{Results surface, gating objects, and open problems}
 \label{sec:sm-open-problems}
 \sectionannot{sec:sm-open-problems}
 \phantomsection\label{prose:sm-results-index}
@@ -6016,7 +6016,9 @@ This section uses \emph{$q$-Geometry}, \emph{The Mass Endomorphism}, \emph{Mass 
 
 The surreal lift keeps every algebraic relation of the paper, so the question it leaves is which relations among the real numbers produced by the archimedean realisation are forced by $q$-rational structure and which are accidents of the reals. This subsection answers it period by period. The \hyperref[rem:transcendental-accounting]{transcendental-period register} lists every period in the paper by Goncharov depth, from logarithms at depth one through Bloch--Wigner volumes at depth two to trilogarithms over $\mathbb{Q}(\zeta_5)$ at depth three, and the \hyperref[rem:k-theory-period-rosetta]{K-theory Rosetta} translates depth into the rank of an algebraic $K$-group. The \hyperref[prop:period-weight-grading]{period-weight grading} treats the period symbol as a Laurent variable, so that the period weight of an amplitude is minus its loop count once the per-loop measure is the Betti-route choice, and the archimedean step is one final evaluation at a unit of a target ring. Taking that unit to be the real number $\pi$ is a further choice outside these theorems.
 
-That translation is what makes Borel's theorem usable: the \hyperref[prop:borel-partial-resolution]{Borel partial resolution} computes the ranks for the number fields that occur. The \hyperref[thm:grothendieck-period-proton-pin-bridge]{transcendence-transfer theorem} separates what holds unconditionally, the transfer of algebraicity through a rational volume relation, from the joint independence of the volumes, which needs the Grothendieck period conjecture. At depth two the \hyperref[prop:depth-2-identification-bloch-suslin]{primitive combinations of dilogarithms are identified with $K_3^{\mathrm{ind}}$}, and the $q$-dilogarithm tends to the Bloch--Wigner function; at depth three the proposal that the paper's \refterm{hecke-algebra}{Hecke} and Bring infrastructure \hyperref[conj:qou-infra-discharges-goncharov-zeta5]{settles Goncharov's conjecture over $\mathbb{Q}(\zeta_5)$} is a conjecture.
+That translation is what makes Borel's theorem usable: the Borel partial resolution computes the ranks for the number fields that occur. The \hyperref[thm:grothendieck-period-proton-pin-bridge]{transcendence-transfer theorem} separates what holds unconditionally, the transfer of algebraicity through a rational volume relation, from the joint independence of the volumes, which needs the Grothendieck period conjecture. At depth two the primitive combinations of dilogarithms are identified with $K_3^{\mathrm{ind}}$, and the $q$-dilogarithm tends to the Bloch--Wigner function; at depth three the proposal that the paper's \refterm{hecke-algebra}{Hecke} and Bring infrastructure \hyperref[conj:qou-infra-discharges-goncharov-zeta5]{settles Goncharov's conjecture over $\mathbb{Q}(\zeta_5)$} is a conjecture.
+
+The underlying Borel and hyperbolic Chern--Simons results live in \emph{The Mass Endomorphism}: the Borel rank theorem, the Borel regulator--Bloch--Wigner theorem, the existence of the hyperbolic Chern--Simons invariant, its Rogers dilogarithm formulas for finite-volume manifolds, the exact Neumann constant, the vanishing on the figure-eight complement, and its orientation sign.
 
 \phantomsection\label{rem:transcendental-accounting}\begin{table}[htbp]
   \centering
@@ -6039,7 +6041,7 @@ $\mathrm{Vol}(K)$ for $K$ hyperbolic & \textbf{2} & shape param $z_K$ & Bring-em
 $\zeta(3)$ Apéry's constant & \textbf{3} & — & Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness) (orbit-sum cross-check) & $\mathrm{Li}_3^q(1)$ regularised; multiplicative identity $\sum_k \mathrm{Li}_3(\zeta_N^k) =\allowbreak{} (N^{1-3}-\allowbreak{}1)\zeta(3)$ & irrationality (Apéry 1978); transcendence open \\
 $\mathrm{Cl}_3(2\pi/5) =\allowbreak{} \mathrm{Re}\,\mathrm{Li}_3(\zeta_5)$ & \textbf{3} & $\zeta_5$ & Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness) & $\mathrm{Re}\,\mathrm{Li}_3^q(\zeta_5)$ & unknown geometric realisation (open: hyperbolic 4-mfd?) \\
 $S_3(2\pi/5) =\allowbreak{} \mathrm{Im}\,\mathrm{Li}_3(\zeta_5)$ & \textbf{3} & $\zeta_5$ & Bring trilog at $\zeta_5$ as depth-3 grouplike value (50-digit functional-equation cross-validated witness) & $\mathrm{Im}\,\mathrm{Li}_3^q(\zeta_5)$ & Jonquière Bernoulli collapse $S_3(2\pi/5) =\allowbreak{} \tfrac{4\pi^3}{125} \in \mathbb{Q}\pi^3$ ($B_3(1/5) = 6/125$); bar-pair partner of $\mathrm{Cl}_3$ (Chirality structure on Goncharov period classes via the bar involution) \\
-$\mathrm{CS}(K)$ for $K$ hyperbolic & \textbf{2} & shape param $z_K$ & $\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$ (paired with Vol), open & depth-2 partner of $\mathrm{Vol}(K)$ in $\mathcal{H}_q$; bar-twisted under $\lambda \leftrightarrow \lambda'$ & $i(\mathrm{Vol}(K) +\allowbreak{} i\,\mathrm{CS}(K)) \in \mathbb{C}/\pi^2\mathbb{Z}$ — complexified volume, \hyperref[thm:complex-volume-finite-volume]{one Rogers dilogarithm value on the extended Bloch group} \\
+$\mathrm{CS}(K)$ for $K$ hyperbolic & \textbf{2} & shape param $z_K$ & $\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$ (paired with Vol), open & depth-2 partner of $\mathrm{Vol}(K)$ in $\mathcal{H}_q$; bar-twisted under $\lambda \leftrightarrow \lambda'$ & $i(\mathrm{Vol}(K) +\allowbreak{} i\,\mathrm{CS}(K)) \in \mathbb{C}/\pi^2\mathbb{Z}$ — complexified volume, one Rogers dilogarithm value on the extended Bloch group \\
 $\zeta(n)$ multiple-zeta values & \textbf{$n$} & — & future / open & $\mathrm{Li}_n^q$ traces; conjecturally span $\mathcal{P}_n$ at every depth & Euler relations ($\zeta(\overline{2,3}) = ...$); MZV algebra is graded by depth $\times$ weight \\
 \bottomrule
 \end{tabular}
@@ -6179,63 +6181,7 @@ has absolute value at most $\lvert b \rvert^{D} \sum_{\beta} \lvert E_\beta \rve
 \emph{Part 3.} The Grothendieck period conjecture, in the Kontsevich--Zagier form \cite{kontsevich-zagier2001}, says that the transcendence degree of the periods of a motive equals the dimension of its motivic Galois group. Applied, as a hypothesis, to the four-dimensional Kummer--Bloch motive with periods $(\pi, \mathrm{Vol}(4_1), G, \mathrm{Vol}(5_2))$, it gives transcendence degree $4$, so the four are algebraically independent and each is transcendental. With $V = \mathrm{Vol}(4_1)$ transcendental, part 1 gives that $q_0$ is transcendental. For the Schanuel statement at $n = 1$: if $z_0 \ne 0$, Schanuel's conjecture gives $\mathrm{tr.deg}_{\mathbb{Q}}\,\mathbb{Q}(z_0, e^{z_0}) \ge\allowbreak{} 1$, so $z_0$ and $e^{z_0}$ are not both algebraic. This consequence is already a theorem, by the argument recalled in part 2; it shows what the conjecture says in its smallest case.
 \end{proof}
 
-\phantomsection\label{rem:k-theory-period-rosetta}\begin{theorem}[{Borel's rank theorem for orders in number fields}]
-  \label{thm:borel-rank-theorem}
-  \blockannot[drafted]{thm:borel-rank-theorem}{KTheory.borel_rank_theorem}{meqou-annexes/appendix-surreals/borel-rank-theorem.md}
-Let $R$ be a commutative domain of characteristic zero that is finitely generated as a $\mathbb{Z}$-module, and let $K$ be its field of fractions. The ring of integers of a number field is an example; $R$ need not be integrally closed. Let $r_1$ be the number of ring homomorphisms $R \to \mathbb{C}$ with real values and $r_2$ the number of complex-conjugate pairs of the others. Write $K_i$ for Quillen's groups $\pi_i(B\mathrm{GL}^+)$.
-
-\begin{enumerate}
-  \item For $n \geq 1$, $K_{2n}(R) \otimes \mathbb{Q} = 0$.
-  \item For $n \geq 2$, $K_{2n-1}(R) \otimes \mathbb{Q}$ has finite dimension
-\end{enumerate}
-\[
-\dim_{\mathbb{Q}} \bigl( K_{2n-1}(R) \otimes \mathbb{Q} \bigr) =
-\begin{cases}
-  r_2 & \text{if } n \text{ is even}, \\
-  r_1 + r_2 & \text{if } n \text{ is odd}.
-\end{cases}
-\]
-
-The same two statements hold with $K$ in place of $R$. For the ring of integers of a number field this is Borel's theorem \cite{borel1974}.
-\end{theorem}
-
-\begin{proof}[{Proof of Borel's rank theorem for orders in number fields}]
-  \label{prf:borel-rank-theorem}
-  \blockannot[drafted]{prf:borel-rank-theorem}{}{meqou-annexes/appendix-surreals/borel-rank-theorem-proof.md}
-  \uses{thm:borel-rank-theorem}
-The rational $K$-groups are the primitive part of the rational homology of $\mathrm{GL}(R) =\allowbreak{} \bigcup_m \mathrm{GL}_m(R)$, and that homology is, degree by degree, the homology of the arithmetic group $\mathrm{GL}_m(R)$ for one large $m$. Analysis on the symmetric space of $\mathrm{GL}_m(R \otimes \mathbb{R})$ then replaces the arithmetic group by the Lie group around it: in low degrees every real cohomology class of $\mathrm{GL}_m(R)$ comes from exactly one invariant differential form. Invariant forms are a matter of linear algebra, with one count for each real place and one for each complex pair, and the generators of that count are the ranks in the theorem.
-
-\textbf{From $K$-groups to homology.} The space $B\mathrm{GL}(R)^+$ has the homology of $\mathrm{GL}(R)$, and the block sum of matrices gives this homology a product. The universal cover of $B\mathrm{GL}(R)^+$ has the homology of the subgroup $E(R)$ generated by elementary matrices, again with the block-sum product. For a simply connected space with such a product, the rational homotopy groups are the primitive classes of the rational homology, by the Hurewicz map. In degrees at least $2$ the groups $E(R)$ and $\mathrm{GL}(R)$ have the same primitive classes. So for $i \ge 2$ the Hurewicz map identifies $K_i(R) \otimes \mathbb{Q}$ with the primitive classes of $H_i(\mathrm{GL}(R); \mathbb{Q})$, those with $\Delta x =\allowbreak{} x \otimes 1 +\allowbreak{} 1 \otimes x$. The product makes $H_*(\mathrm{GL}(R); \mathbb{Q})$ a connected graded bialgebra, commutative and cocommutative up to the usual signs, so by the theorem of Milnor and Moore it is the free graded-commutative algebra on its primitive classes. Hence the dimensions of the groups $H_n(\mathrm{GL}(R); \mathbb{Q})$ determine the number of primitive classes in each degree, and it is enough to compute the former.
-
-\textbf{From $\mathrm{GL}(R)$ to $\mathrm{GL}_m(R)$.} A nonzero $a \in R$ lies in finitely many maximal ideals, because $R/aR$ is finite. So whenever $a, b, c$ generate the unit ideal there are $s$ and $t$ such that $a + cs$ and $b + ct$ generate it: for $a \ne 0$ take $s = 0$ and choose $t$ by the Chinese remainder theorem so that $b + ct$ avoids each of these maximal ideals, and for $a = 0$ take $s = 1$ and $t = 0$. This says that $R$ has stable range $2$. For such a ring $H_n(\mathrm{GL}_m(R); \mathbb{Q}) \to\allowbreak{} H_n(\mathrm{GL}(R); \mathbb{Q})$ is an isomorphism once $m \ge 2n + 3$.
-
-\textbf{From $R$ to the ring of integers.} Let $\mathcal{O}$ be the ring of integers of $K$, which is a number field. Then $R \subseteq \mathcal{O}$, and $d\,\mathcal{O} \subseteq R$ for some integer $d \ge 1$. Only finitely many subgroups lie between $d\,\mathcal{O}^m$ and $\mathcal{O}^m$, and $R^m$ is one of them, so $\mathrm{GL}_m(R)$ and $\mathrm{GL}_m(\mathcal{O})$ share a subgroup of finite index in each. The next step holds for every subgroup of $\mathrm{GL}_m(K)$ commensurable with $\mathrm{GL}_m(\mathcal{O})$, so it does not matter that $R$ may fail to be integrally closed. A homomorphism $R \to \mathbb{C}$ is injective and extends uniquely to $K$, so $r_1$ and $r_2$ are the numbers of real and of complex places of $K$.
-
-\textbf{From the arithmetic group to invariant forms.} Let $\Gamma \subseteq \mathrm{GL}_m(K)$ be commensurable with $\mathrm{GL}_m(\mathcal{O})$, let $G$ be the group of elements of $\mathrm{GL}_m(K \otimes \mathbb{R})$ whose determinant has norm of absolute value $1$, and let $X$ be its symmetric space. As $X$ is contractible, and as forms can be averaged over $\Gamma$ with the function $\varphi$ constructed below, $H^*(\Gamma; \mathbb{R})$ is the cohomology of the $\Gamma$-invariant differential forms on $X$. The $G$-invariant forms are among them, and they are closed. The claim is that for $q \ge 1$ and $m \ge 16q + 2$ they give all of $H^q(\Gamma; \mathbb{R})$, each class once. By duality and extension of scalars, the dimension of $H^q(\Gamma; \mathbb{R})$ is that of $H_q(\Gamma; \mathbb{Q})$.
-
-The quotient $\Gamma \backslash X$ is not compact, and this is where the work lies. Reduction theory covers it by finitely many translates of a Siegel set, and only finitely many $\gamma \in \Gamma$ carry one of these translates to a set that meets another. This gives a function $\varphi$ on $X$ whose translates $\varphi_\gamma$ sum to $1$ and whose derivatives grow at most like a power of $\lVert g \rVert \, \lVert g^{-1} \rVert$ at the point of $X$ given by $g$ in a Siegel set. A cocycle $c$ of $\Gamma$ of degree $q$ is then represented by the form
-\[
-\sum_{\gamma_0, \dots, \gamma_q \in \Gamma} c(\gamma_0, \dots, \gamma_q)\, \varphi_{\gamma_0}\, d\varphi_{\gamma_1} \wedge \dots \wedge d\varphi_{\gamma_q},
-\]
-whose growth is bounded by a power that depends on $q$ but not on $m$. The volume of $\Gamma \backslash X$ is finite and concentrates away from the cusps more strongly as $m$ grows, so for $q$ small compared with $m$ this form is square-integrable, and Hilbert space methods apply.
-
-\emph{Every class is invariant.} A closed square-integrable form splits into its orthogonal projection to the forms invariant under the identity component $G^0$ of $G$ and a remainder with coefficients in a unitary representation of $G$ in which $G^0$ fixes no nonzero vector. Matsushima's vanishing theorem says that in degrees small compared with $m$ such a representation carries no harmonic forms: there the Laplacian is bounded below by the action of the Lie algebra, so the values of a harmonic form are fixed by $G^0$ and hence zero. A closed form has no component among the codifferentials, so the remainder is a mean-square limit of differentials of $\Gamma$-invariant forms. Evaluated on the cycles of $\Gamma$, averaged over straight simplices so that the evaluation is continuous in mean square, it gives zero, so its class is zero, and the class of the form is that of its $G^0$-invariant part. In degrees small compared with $m$ that part is invariant under all of $G$, because the forms that change sign under a real matrix of determinant $-1$ are of Pfaffian type and have degree at least of the order of $m$.
-
-\emph{No invariant form is lost.} If an invariant form is the differential of a $\Gamma$-invariant form, the same cutoff function yields such a primitive of controlled growth, hence a square-integrable one. The coefficients of its differential are sums of derivatives along $G$ of its own coefficients. The integral over $\Gamma \backslash G$ of a derivative along $G$ of a square-integrable function with square-integrable derivatives is zero, so every coefficient of the invariant form, which is a constant, is zero.
-
-\textbf{Counting invariant forms.} Invariant forms on $X$ are the invariant exterior forms on the tangent space at a point, that is, relative Lie algebra cohomology. For all of $\mathrm{GL}_m(K \otimes \mathbb{R})$ this is a product over the places of $K$. A real place contributes an exterior algebra with generators of degrees $1, 5, 9, 13, \dots$, and a complex place one with generators of degrees $1, 3, 5, 7, \dots$, up to a bound that grows with $m$. The norm condition on $G$ removes one of the $r_1 + r_2$ generators of degree $1$. So for $m$ large the dimension of $H_n(\mathrm{GL}_m(R); \mathbb{Q})$ is the coefficient of $X^n$ in
-\[
-(1 + X)^{r_1 + r_2 - 1} \prod_{i \ge 0} (1 + X^{4i+5})^{r_1} \prod_{i \ge 0} (1 + X^{2i+3})^{r_2}.
-\]
-
-This is the series of a free graded-commutative algebra with all generators in odd degrees, and the exponents can be read off from the coefficients one degree after another. So $H_*(\mathrm{GL}(R); \mathbb{Q})$ has no primitive class in positive even degrees, which is the first statement. In degree $2n - 1$ with $n \ge 2$ each complex place gives one primitive class, and each real place gives one exactly when $2n - 1 \equiv 1 \pmod 4$, that is, when $n$ is odd. This is the second statement. In degree $1$ the count is $r_1 + r_2 - 1$, the rank in Dirichlet's unit theorem, which is why the formula starts at $n = 2$.
-
-\textbf{The field of fractions.} The statement for $K$ follows from the one for $\mathcal{O}$ once $K_i(\mathcal{O}) \otimes \mathbb{Q} \to\allowbreak{} K_i(K) \otimes \mathbb{Q}$ is known to be bijective for $i \ge 2$. The comparison above gives more than dimensions: an inclusion between two subgroups of $\mathrm{GL}_m(K)$ commensurable with $\mathrm{GL}_m(\mathcal{O})$ induces an isomorphism on rational homology in low degrees, because the same invariant forms compute both. Now allow denominators at one prime after another. At a prime $\mathfrak{p}$ let $L_0 = \mathcal{O}_{\mathfrak{p}}^m$, over the localisation of $\mathcal{O}$ at $\mathfrak{p}$, and let $\cdots \supset L_0 \supset L_1 \supset \cdots$ be the standard family of lattices in $K^m$, in which $L_{n+1}$ arises from $L_n$ by multiplying one coordinate by a generator of the maximal ideal, the coordinates taking turns. For a finite set $S$ of primes consider the subgroups of $\mathrm{GL}_m(K)$ whose elements have determinant in $\mathcal{O}^\times$ and fix, at every prime outside $S$, each member of a given nonempty set of standard lattices, this set being $\{L_0\}$ at almost all primes. The claim is that every inclusion between two of these subgroups is an isomorphism on rational homology in low degrees. For $S = \emptyset$ the subgroups are commensurable with $\mathrm{GL}_m(\mathcal{O})$, because the residue fields are finite, and this is the case just treated. To add a prime $\mathfrak{p}$ to $S$, let the larger group act on the complex of those chains of lattices at $\mathfrak{p}$ whose smallest member contains $\mathfrak{p}$ times the largest, a model of the Bruhat--Tits building. This complex is acyclic. Every such chain can be moved into the standard family, by products of elementary matrices that approximate given ones modulo a power of $\mathfrak{p}$ and are found with the Chinese remainder theorem. It can be moved to only one chain of the family, because a determinant that is a unit at $\mathfrak{p}$ preserves the index of a lattice. So the homology of the larger group is assembled from that of the stabilisers of the standard chains. These stabilisers are groups of the kind considered for $S$, so by the claim for $S$ they all have the same rational homology in low degrees. The complex of the standard chains, which are the nondecreasing sequences of integers of spread at most $m$, is itself acyclic, so only this common homology remains, and it is that of the larger group. This proves the claim for $S \cup \{\mathfrak{p}\}$. The union over all $S$ is the group of elements of $\mathrm{GL}_m(K)$ with determinant in $\mathcal{O}^\times$.
-
-It remains to allow all determinants in $K^\times$. The map $h \mapsto\allowbreak{} \mathrm{diag}(h, \det h^{-1})$ sends $\mathrm{GL}_m(K)$ to matrices of determinant $1$. A primitive class is additive for the block sum, so on it this map is the sum of the inclusion $\mathrm{GL}_m(K) \subset \mathrm{GL}_{m+1}(K)$ and of a map through the commutative group $K^\times$. The homology of $K^\times$ has no primitive classes in degrees at least $2$, so there the second term is zero. Hence every primitive class of degree at least $2$ of $\mathrm{GL}(K)$ already comes from matrices of determinant $1$. The same formula holds for the subgroup with determinants in $\mathcal{O}^\times$, and there the map factors through $\mathrm{GL}_m(K)$. So a primitive class of the subgroup that vanishes in $\mathrm{GL}(K)$ has image zero, while by the formula its image is the class itself, and it is zero. So the primitive classes of degree at least $2$ are the same for $\mathcal{O}$ and for $K$.
-\end{proof}
-
-\begin{theorem}[{Suslin's theorem on $K_3$ and the Bloch group, for rings with many units}]
+\phantomsection\label{rem:k-theory-period-rosetta}\begin{theorem}[{Suslin's theorem on $K_3$ and the Bloch group, for rings with many units}]
   \label{thm:suslin-bloch-group}
   \blockannot[compiled]{thm:suslin-bloch-group}{MilnorSymbol.exists_suslinEquiv}{meqou-annexes/appendix-surreals/suslin-bloch-group-theorem.md}
 A commutative ring $R$ \emph{has many units} if for every finite set of linear forms on $R^N$, each of which takes the value $1$ somewhere, there is a vector on which all of them take unit values. Infinite fields, and more generally rings with finitely many maximal ideals and infinite residue fields, have many units.
@@ -6302,64 +6248,6 @@ The resulting map on $H_3(\mathrm{GL}(R))$ is zero on $H_3(R^\times)$. It is als
 \textbf{Conclusion.} Since $H_3(\mathrm{GL}_2(R)) \to I$ is surjective, $\bar\beta$ has the same image as $\beta$, namely $B(R) \otimes \mathbb{Q}$. If $\bar\beta(y) = 0$, write $y$ as the image of $x \in H_3(\mathrm{GL}_2(R))$. Then $\beta(x) = 0$, so $x$ comes from $H_3(R^\times \times R^\times)$. Its class in $I$ is a sum of two classes of $R^\times$, which are zero. So $y = 0$, and $\bar\beta$ is an isomorphism from $I$ onto $B(R) \otimes \mathbb{Q}$.
 \end{proof}
 
-\begin{theorem}[{Borel's regulator on $K_3$ is the Bloch–Wigner function}]
-  \label{thm:borel-regulator-bloch-wigner}
-  \blockannot[drafted]{thm:borel-regulator-bloch-wigner}{IsNumberOrder.borel_regulator_eq_blochWigner}{meqou-annexes/appendix-surreals/borel-regulator-bloch-wigner.md}
-  \uses{thm:suslin-bloch-group, thm:borel-rank-theorem}
-Let $D(z) =\allowbreak{} \operatorname{Im} \mathrm{Li}_2(z) +\allowbreak{} \log\vert z\vert  \, \arg(1 -\allowbreak{} z)$ be the Bloch–Wigner function. For a commutative ring $R$ with many units and a ring homomorphism $\sigma \colon R \to \mathbb{C}$ let $D_\sigma \colon B(R) \otimes \mathbb{Q} \to\allowbreak{} \mathbb{R}$ be the linear map given by $[u] \mapsto D(\sigma(u))$. It is defined because $D$ satisfies the five-term relation. Let $\beta$ be the isomorphism of \hyperref[thm:suslin-bloch-group]{Suslin's theorem} from $K_3(R) \otimes \mathbb{Q}$ modulo symbols onto $B(R) \otimes \mathbb{Q}$, and write $\beta$ also for the maps to $B(R) \otimes \mathbb{Q}$ that it gives on $K_3(R) \otimes \mathbb{Q}$ and on $H_3(\mathrm{GL}_N(R); \mathbb{Q})$.
-
-On the positive definite hermitian $N \times N$ matrices, the form $\operatorname{Im} \operatorname{tr}\bigl( (x^{-1} dx)^3 \bigr)$ is closed and invariant under $x \mapsto g x g^*$. Integrated over straight simplices, it gives a linear map $\omega_\sigma \colon H_3(\mathrm{GL}_N(R); \mathbb{Q}) \to\allowbreak{} \mathbb{R}$. \emph{Borel's regulator} on $K_3$ at a complex place of a number field is the class of this form in group cohomology, restricted to $K_3$.
-
-There is one real number $c \neq 0$ with the following properties.
-
-\begin{enumerate}
-  \item For every commutative ring $R$ with many units, every $\sigma \colon R \to \mathbb{C}$ and every $N$, one has $\omega_\sigma(x) =\allowbreak{} c\, D_\sigma(\beta(x))$ for all $x \in H_3(\mathrm{GL}_N(R); \mathbb{Q})$.
-  \item Let $K$ be a number field, and let $R \subseteq K$ be a subring that is finitely generated as a $\mathbb{Z}$-module and has $K$ as its field of fractions, for example the ring of integers. For every $x \in K_3(R) \otimes \mathbb{Q}$ and every complex place $\sigma$ of $K$, Borel's regulator of $x$ at $\sigma$ is $c\, D_\sigma(\beta(x_K))$, where $x_K$ is the image of $x$ in $K_3(K) \otimes \mathbb{Q}$.
-\end{enumerate}
-
-Let $K$ be a number field with $r_2$ complex places. The maps $D_\sigma$ at these places together give isomorphisms of real vector spaces
-\[
-B(K) \otimes \mathbb{R} \;\cong\; \mathbb{R}^{r_2}, \qquad K_3^{\mathrm{ind}}(K) \otimes \mathbb{R} \;\cong\; \mathbb{R}^{r_2},
-\]
-where $K_3^{\mathrm{ind}}(K) \otimes \mathbb{Q}$ is $K_3(K) \otimes \mathbb{Q}$ modulo symbols. In particular an element of $B(K) \otimes \mathbb{Q}$ is zero when $D_\sigma$ vanishes on it at every complex place. The relation between the regulator and the dilogarithm goes back to Bloch and Suslin \cite{bloch2000, suslin1991}.
-\end{theorem}
-
-\begin{proof}[{Proof: Borel's regulator on $K_3$ is the Bloch–Wigner function}]
-  \label{prf:borel-regulator-bloch-wigner}
-  \blockannot[drafted]{prf:borel-regulator-bloch-wigner}{}{meqou-annexes/appendix-surreals/borel-regulator-bloch-wigner-proof.md}
-  \uses{thm:borel-regulator-bloch-wigner, thm:suslin-bloch-group, thm:borel-rank-theorem}
-For $2 \times 2$ matrices the invariant form is a multiple of the volume form of hyperbolic space. So its integral over a straight simplex is a multiple of a volume. When the vertices go to the boundary, the simplex becomes ideal, and its volume is a function of one cross-ratio. This function has the properties that characterise $D$ up to a factor. Suslin's theorem says that nothing in $K_3$ modulo symbols is missed by $2 \times 2$ matrices, and Borel's theorem says that the regulator has no kernel, which gives $c \neq 0$ and the isomorphisms.
-
-\textbf{Straight simplices.} Let $X$ be the convex cone of positive definite hermitian $N \times N$ matrices, with $g \cdot x = g x g^*$. The straight simplex on $x_0, \dots, x_p \in X$ is the image of the standard simplex under the affine map to these vertices. The group acts by linear maps, so it takes straight simplices to straight simplices. For a closed invariant $p$-form $\omega$ on $X$ and a base point $x_0$, the function
-\[
-(g_0, \dots, g_p) \longmapsto \int_{[g_0 x_0, \dots, g_p x_0]} \omega
-\]
-is therefore invariant, and by Stokes' theorem it is a cocycle. Its class does not depend on $x_0$. This defines $\omega_\sigma$ on $H_3(\mathrm{GL}_N(R); \mathbb{Q})$, for $\omega =\allowbreak{} \operatorname{Im}\operatorname{tr}((x^{-1}dx)^3)$ and $R$ acting through $\sigma$.
-
-\textbf{The volume form.} Let $N = 2$. A hermitian matrix has four real coordinates $x = (a, d, b, b')$, for the matrix with diagonal $a, d$ and upper entry $b + b' i$. Its determinant $q(x) = ad - b^2 - b'^2$ is a quadratic form of signature $(1, 3)$, and $X$ is one half of the cone $q > 0$. A computation with matrix entries gives
-\[
-\omega_x(v_0, v_1, v_2) = \frac{6 \det(x, v_0, v_1, v_2)}{q(x)^2} .
-\]
-
-So $\omega$ is a multiple of the volume form of the hyperbolic space of rays in $X$. For a straight simplex with vertices $x_0, \dots, x_3$ the integral is $6 \det(x_0, \dots, x_3)$ times the integral over the unit cube of a function that depends only on the ten numbers $q(x_i)$ and $q(x_i, x_j)$. Here $q(x, y)$ is the polar form.
-
-\textbf{Ideal vertices.} The integral over the cube still converges when $q(x_i) = 0$, as long as $q(x_i, x_j) > 0$ for $i \neq j$, and it is a continuous function of the ten numbers there. Both follow from one bound. If all $q(x_i, x_j)$ are at least $\delta > 0$, the integrand is at most $\delta^{-2}$ times a fixed product of powers of the coordinates of the cube with exponents greater than $-1$.
-
-A nonzero vector $v \in \mathbb{C}^2$ gives the matrix $v v^*$ on the boundary of $X$, and $q(vv^*, ww^*) =\allowbreak{} \vert \det(v, w)\vert ^2$. So the integral extends to four vectors in $\mathbb{C}^2$ that are pairwise independent. Scaling a vector does not change the integral, and neither does the action of $\mathrm{GL}_2(\mathbb{C})$. So it depends only on the cross-ratio $z$ of the four lines. Call it $I(z)$, for $z \in \mathbb{C} \setminus \{0, 1\}$.
-
-\textbf{The function $I$ is $c D$.} The function $I$ is continuous. Stokes' theorem for a simplex of dimension four, with $d\omega = 0$, gives the five-term relation in the limit. Complex conjugation of the vectors reverses the orientation, so $I(\bar z) = -I(z)$. An odd permutation of the four lines also reverses it, so $I(z^{-1}) = I(1 - z) = -I(z)$. A continuous function on $\mathbb{C} \setminus \{0, 1\}$ with these signs and the five-term relation is a real multiple of the Bloch–Wigner function. So $I = c D$.
-
-\textbf{From simplices to the Bloch map.} Let $x$ be a cycle for $H_3(\mathrm{GL}_2(R))$. As $R$ has many units, $x$ is homologous to a cycle whose terms $(g_0, \dots, g_3)$ have first columns $g_i e_0$ in general position. Move the base point $x_0$ to the boundary point $e_0 e_0^*$. The value of $\omega_\sigma$ on the class does not change along the way, because it does not depend on the base point. In the limit each term contributes $I$ at the cross-ratio of the four vectors $\sigma(g_i e_0)$. The Bloch map $\beta$ is given by the same cross-ratios. Hence $\omega_\sigma(x) =\allowbreak{} c\, D_\sigma(\beta(x))$ on $\mathrm{GL}_2(R)$.
-
-\textbf{All sizes.} The trace of a block sum is the sum of the traces, so $\omega_\sigma$ is additive for block sums, and it is compatible with $\mathrm{GL}_N(R) \subset \mathrm{GL}_{N+1}(R)$. On $\mathrm{GL}_1(R)$ it is zero, because the form $(x^{-1}dx)^3$ vanishes for commuting matrices. So $\omega_\sigma$ is defined on $H_3(\mathrm{GL}(R); \mathbb{Q})$ modulo products and the image of $H_3(R^\times; \mathbb{Q})$. By \hyperref[thm:suslin-bloch-group]{Suslin's theorem} this quotient is the image of $H_3(\mathrm{GL}_2(R); \mathbb{Q})$, and $\beta$ is defined on it. Two linear maps on this quotient that agree on $\mathrm{GL}_2(R)$ are equal. This proves item 1.
-
-\textbf{The regulator in group cohomology.} The complex of differential forms on $X$ is a resolution of $\mathbb{R}$ by modules on which the group acts, and an invariant closed form gives a class in group cohomology through it. The cone from the base point is a contraction of this complex with square zero. Following the form through the resolution with this contraction gives an explicit cocycle, and it is the integral over the straight simplex. So the class of the form is given by $\omega_\sigma$, in every degree and without a sign. For $R \subseteq K$ as in item 2, a class of $K_3(R) \otimes \mathbb{Q}$ comes from some $\mathrm{GL}_N(R)$. There the regulator at $\sigma$ is $\omega_\sigma$, which is also the value on the image in $\mathrm{GL}_N(K)$. The field $K$ is infinite and so has many units. Item 2 follows from item 1 for $K$.
-
-\textbf{The constant is not zero.} The proof of \hyperref[thm:borel-rank-theorem]{Borel's theorem} shows that for large $N$ the invariant forms of low degree have independent classes on $\mathrm{GL}_N(\mathcal{O}_K)$, for each number field $K$. Let $K = \mathbb{Q}(\zeta_3)$, which has one complex place $\sigma$. If $c$ were zero, then by item 1 the class $\omega_\sigma$ would be zero on $\mathrm{GL}_N(K)$ for all $N$, and so on $\mathrm{GL}_N(\mathcal{O}_K)$. This contradicts the independence.
-
-\textbf{The isomorphisms.} Suppose that real numbers $r_\sigma$, one for each complex place of $K$, satisfy $\sum_\sigma r_\sigma D_\sigma = 0$ on $B(K) \otimes \mathbb{Q}$. By item 1 the form $\sum_\sigma r_\sigma\, \omega_\sigma$ has class zero on $\mathrm{GL}_N(\mathcal{O}_K)$ for all $N$, so all $r_\sigma$ are zero, again by independence. Hence no nonzero linear form on $\mathbb{R}^{r_2}$ vanishes on the image of $B(K) \otimes \mathbb{R}$, and the map to $\mathbb{R}^{r_2}$ is surjective. By \hyperref[thm:borel-rank-theorem]{Borel's theorem} the group $K_2(K) \otimes \mathbb{Q}$ is zero, so all symbols in $K_3(K) \otimes \mathbb{Q}$ are zero, and $K_3^{\mathrm{ind}}(K) \otimes \mathbb{Q}$ has dimension $r_2$. By Suslin's theorem so has $B(K) \otimes \mathbb{Q}$. A surjective linear map between real vector spaces of the same finite dimension is an isomorphism. As $B(K) \otimes \mathbb{Q}$ is contained in $B(K) \otimes \mathbb{R}$, an element on which all $D_\sigma$ vanish is zero.
-\end{proof}
-
 \begin{definition}[{Special singular frame fields and the Chern–Simons invariant}]
   \label{def:special-singular-frame-field}
   \blockannot[drafted]{def:special-singular-frame-field}{QOU.HyperbolicVolume.Neumann.FrameField}{meqou-annexes/appendix-surreals/special-singular-frame-field.md}
@@ -6383,392 +6271,6 @@ The \emph{complex volume} given by $s$ is
 \]
 if the first integral converges. The integral of $2h$ over $L_j$ is the length of $L_j$ plus $i$ times the torsion of its frame. The \emph{Chern–Simons invariant} $\mathrm{CS}(M)$ is the imaginary part of $V$, in $\mathbb{R}/\pi^2\mathbb{Z}$. This is the definition of Meyerhoff \cite{meyerhoff1986} in the normalisation of Neumann \cite{neumann-cspaper}.
 \end{definition}
-
-\begin{theorem}[{The Chern–Simons invariant of a hyperbolic manifold of finite volume exists}]
-  \label{thm:chern-simons-exists}
-  \blockannot[drafted]{thm:chern-simons-exists}{QOU.HyperbolicVolume.Neumann.exists_isChernSimons}{meqou-annexes/appendix-surreals/chern-simons-exists.md}
-  \uses{def:special-singular-frame-field}
-Let $\Gamma$ be a discrete torsion-free subgroup of $\mathrm{SL}(2, \mathbb{C})$ such that $M = \mathbb{H}^3/\Gamma$ has finite volume.
-
-\begin{enumerate}
-  \item \emph{(existence) There is a \hyperref[def:special-singular-frame-field]{special singular frame field} on $M$, and the integral in its complex volume converges. So the Chern–Simons invariant $\mathrm{CS}(M)$ exists.}
-  \item \emph{(uniqueness) Two special singular frame fields on $M$ give the same value of $\mathrm{CS}(M)$ in $\mathbb{R}/\pi^2\mathbb{Z}$.}
-\end{enumerate}
-
-This holds for compact $M$ and for $M$ with cusps. It includes every complete manifold and every hyperbolic Dehn filling in \hyperref[thm:complex-volume-rogers]{the theorem on the Rogers dilogarithm}, and the complement of the figure-eight knot, where \hyperref[prop:figure-eight-chern-simons-zero]{the value is $0$}. The assumption that $\Gamma$ lies in $\mathrm{SL}(2, \mathbb{C})$ and not only in $\mathrm{PSL}(2, \mathbb{C})$ is no restriction on $M$, since a discrete torsion-free subgroup of $\mathrm{PSL}(2, \mathbb{C})$ always lifts \cite{culler1986}.
-\end{theorem}
-
-\begin{proof}[{Proof: the Chern–Simons invariant exists}]
-  \label{prf:chern-simons-exists}
-  \blockannot[drafted]{prf:chern-simons-exists}{}{meqou-annexes/appendix-surreals/chern-simons-exists-proof.md}
-  \uses{thm:chern-simons-exists, def:special-singular-frame-field}
-The frame field is built from the ends of $M$ inwards. In a cusp the linear frame is available. It extends over the compact part because a frame field that is lifted to $\mathrm{SL}(2, \mathbb{C})$ amounts to a vector field in $\mathbb{C}^2$ without zeros, and $\mathbb{C}^2$ has more real dimensions than $M$. The only obstruction is a sign in some cusps. One closed curve in each of these cusps removes it, and this is why the frame field must be allowed to be singular.
-
-\textbf{Step 1: the cusps and their signs.} Since $M$ has finite volume, it has finitely many cusps, with disjoint horoball neighbourhoods, and the rest is compact. Move one cusp to $\infty$. The elements of $\Gamma$ that keep $\infty$ are $\chi(\sigma)\, T_\sigma$, where $T_\sigma$ is the translation by a number $\sigma$ in a lattice $\Lambda \subset \mathbb{C}$, and $\chi \colon \Lambda \to \{1, -1\}$ is a homomorphism. If $\chi$ is not trivial, there is a basis $\sigma_1, \sigma_2$ of $\Lambda$ with $\chi(\sigma_1) = 1$ and $\chi(\sigma_2) = -1$. By a change of coordinates we may assume that $\sigma_1 = 1$ and $Y = \operatorname{Im} \sigma_2 > 0$. Then $\chi(m + n \sigma_2) = (-1)^n$.
-
-\textbf{Step 2: the frame in a cusp.} Let $\ell(p)$ be the upper triangular matrix with positive diagonal that takes $(0,0,1)$ to $p$. It gives the frame $(t\partial_t, t\partial_x, t\partial_y)$, and $\ell(p +\allowbreak{} \sigma) =\allowbreak{} T_\sigma\, \ell(p)$. We look for a frame field on the cusp that is lifted to $\mathrm{SL}(2, \mathbb{C})$ and satisfies $s(\gamma p) = \gamma\, s(p)$ with the correct sign at the lower end of the cusp. Near $t = \infty$ only the frame matters, and the sign does not.
-
-If $\chi$ is trivial, take $s = \ell$. If $\chi$ is not trivial, $\ell$ has the wrong sign for $\sigma_2$. Fix a level $t_0$ and let
-\[
-  w(x, y, t) = 1 - \frac{t_0}{t}\, e^{2 \pi i y / Y}
-\]
-near this level, continued to the constant $1$ for large $t$. The zeros of $w$ are the lines $t = t_0$, $y \in \mathbb{Z} Y$. In $M$ they are one closed curve, which the translation by $1$ closes. Take the frame whose first vector is horizontal in the direction of the lines, and turn its second and third vector by $\arg w$.
-
-\begin{itemize}
-  \item For $t < t_0$ the number $w$ winds once around $0$ as $y$ grows by $Y$. The lift of the turn to $\mathrm{SL}(2, \mathbb{C})$ contains the square root of $w/\vert w\vert $, which is continuous there and changes its sign under $y \mapsto y + Y$. So the lifted frame field has exactly the sign $\chi$.
-  \item For $t > t_0$ the real part of $w$ is positive. So $\arg w$ is a continuous function between $-\tfrac{\pi}{2}$ and $\tfrac{\pi}{2}$, and it is $0$ for large $t$. Here the first vector can be turned smoothly from the horizontal direction to the vertical one, and the frame becomes the linear frame.
-  \item At the curve the frame has the singularity that the definition asks for, with the transverse coordinate $w$.
-\end{itemize}
-
-The group $\Gamma$ carries these frames to all horoballs over the cusps. The horoballs of different cusps are disjoint, and in one horoball the rule for the signs shows that the result does not depend on the choice of the element of $\Gamma$.
-
-\textbf{Step 3: the compact part.} Every matrix $g \in \mathrm{SL}(2, \mathbb{C})$ with $g\,(0,0,1) = p$ is $\ell(p) A$ with $A \in \mathrm{SU}(2)$. So a lifted frame field is a map $A$ to $\mathrm{SU}(2)$, and the condition $s(\gamma p) = \gamma\, s(p)$ becomes $A(\gamma p) = c_\gamma(p)\, A(p)$, where $c_\gamma(p) =\allowbreak{} \ell(\gamma p)^{-1} \gamma\, \ell(p)$ is in $\mathrm{SU}(2)$. A matrix in $\mathrm{SU}(2)$ is determined by its first column, which can be any unit vector in $\mathbb{C}^2$. So it is enough to find a smooth map $v$ to $\mathbb{C}^2 \setminus \{0\}$ with
-\[
-  v(\gamma p) = c_\gamma(p)\, v(p) ,
-\]
-and to divide it by its length. In the lower part of the cusps, Step 2 gives such a map. Multiply it by an invariant smooth function that is $1$ a little higher in the cusp and $0$ outside the cusps. This gives a smooth map $v$ with the rule above on the whole compact part, but it may have zeros there.
-
-The zeros can be removed. Cover the compact part by finitely many small balls that are disjoint from their translates. In one ball, add $\varphi u$ to $v$, where $\varphi$ is a bump function and $u \in \mathbb{C}^2$ is a constant vector, and carry this change to the translates of the ball by the rule. Where $\varphi \neq 0$, the new map is zero only if $u = -v/\varphi$. The values of $-v/\varphi$ are a smooth image of a set of dimension $3$ in the real vector space $\mathbb{C}^2$ of dimension $4$, so they have measure zero. Hence almost every small $u$ removes all zeros where $\varphi \neq 0$. A small $u$ also creates no new zero on the compact set where the zeros were removed before. After finitely many steps $v$ has no zeros. The maps $\varphi$ vanish in the upper part of the cusps, so the frame field agrees there with the one of Step 2. Together they are a special singular frame field on $M$.
-
-\textbf{Step 4: the integral converges.} Near a curve $L_j$ the form $h \wedge e \wedge f$ is not bounded. But there it is the sum of a smooth form and of $d\omega$, where the 2-form $\omega$ is $h' \wedge h$ for the forms $h'$ and $h$ of the frame $s$ and of the smooth frame near $L_j$. Cut $\omega$ off outside a small tube. The integral of $d\omega$ over the tube without the curve converges, and it is a multiple of $\int_{L_j} 2h$. What remains of $h \wedge e \wedge f$ is an invariant continuous form on all of $\mathbb{H}^3$. It is bounded, relative to the hyperbolic volume, on the compact part. In the cusps the matrix $s^{-1} ds$ of the linear frame is upper triangular, so $f = 0$ and the form is zero. A bounded form has a finite integral, because the volume of $M$ is finite. This proves item 1.
-
-\textbf{Step 5: uniqueness.} Two values for the same $M$ differ by a multiple of $\pi^2$. This is a theorem of Meyerhoff \cite{meyerhoff1986}, and it is also proved in Lean. The proof compares the two frame fields by a map to the group of rotations, and the degree of this map gives the multiple.
-\end{proof}
-
-\begin{theorem}[{The complex volume is a value of the Rogers dilogarithm}]
-  \label{thm:complex-volume-rogers}
-  \blockannot[drafted]{thm:complex-volume-rogers}{QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers}{meqou-annexes/appendix-surreals/complex-volume-rogers.md}
-  \uses{def:special-singular-frame-field, thm:chern-simons-exists}
-\textbf{The extended Bloch group.} Let $z \in \mathbb{C} \setminus \{0, 1\}$, and let $\log$ be the principal logarithm. A symbol $[z; p, q]$ with $p, q \in \mathbb{Z}$ stands for $z$ together with the logarithms $\log z + p\pi i$ of $\pm z$ and $-\log(1-z) + q\pi i$ of $\pm (1-z)^{-1}$. These triples are the points of a covering $\widehat{\mathbb{C}}$ of $\mathbb{C} \setminus \{0,1\}$. The \emph{extended pre-Bloch group} $\widehat{\mathcal{P}}(\mathbb{C})$ of Neumann \cite{neumann2004} is generated by the symbols, with two kinds of relations:
-
-\begin{itemize}
-  \item the five-term relation $\sum_{i=0}^{4} (-1)^i [x_i; p_i, q_i] =\allowbreak{} 0$ for $(x_0, \dots, x_4) =\allowbreak{} \bigl(x,\, y,\, \tfrac{y}{x},\, \tfrac{1-x^{-1}}{1-y^{-1}},\, \tfrac{1-x}{1-y}\bigr)$, for the lifts that a path joins to a lift with all $x_i$ in the upper half plane, all $p_i = q_i = 0$, and for the translates of these lifts that keep the linear relations between the ten logarithms;
-  \item the relation $[z; p, q] +\allowbreak{} [z; p', q'] =\allowbreak{} [z; p, q'] +\allowbreak{} [z; p', q]$.
-\end{itemize}
-
-The \emph{extended Bloch group} $\widehat{\mathcal{B}}(\mathbb{C})$ is the kernel of the homomorphism
-\[
-  \hat\nu \colon \widehat{\mathcal{P}}(\mathbb{C}) \to \mathbb{C} \wedge_{\mathbb{Z}} \mathbb{C}, \qquad [z; p, q] \mapsto (\log z + p \pi i) \wedge (-\log(1-z) + q \pi i),
-\]
-and the \emph{Rogers dilogarithm} is the homomorphism
-\[
-  R \colon \widehat{\mathcal{P}}(\mathbb{C}) \to \mathbb{C}/\pi^2\mathbb{Z}, \qquad [z; p, q] \mapsto \mathrm{Li}_2(z) + \tfrac12 \log z \log(1-z) + \tfrac{\pi i}{2}\bigl(p \log(1-z) + q \log z\bigr) - \tfrac{\pi^2}{6}.
-\]
-
-\textbf{The manifold.} Let $N$ be an oriented 3-manifold that is glued from $n$ ideal tetrahedra, with a pair of curves $\ell_j$, $m_j$ of intersection number $1$ on each cusp. Let $M$ be a hyperbolic manifold of the following kind. Either $M$ is $N$ with a complete hyperbolic structure in which the tetrahedra are geometric, with shape parameters $z_1, \dots, z_n$ in the upper half plane, or $M$ is a hyperbolic Dehn filling of some of the cusps of $N$, in which the tetrahedra are geometric in the same way and fill $M$ up to the added geodesics. Let $\lambda_j$ be the complex length of the closed geodesic that the filling adds at the $j$-th cusp, with $\lambda_j = 0$ if the cusp is complete. Let $\mathrm{CS}(M) \in \mathbb{R}/\pi^2\mathbb{Z}$ be \hyperref[def:special-singular-frame-field]{the Chern–Simons invariant}, which \hyperref[thm:chern-simons-exists]{exists and is unique}.
-
-Neumann's equation for integers $p_1, \dots, p_n$, $q_1, \dots, q_n$ says the following: if the three pairs of opposite edges of the $i$-th tetrahedron get the numbers $p_i$, $-q_i$ and $q_i - p_i + 1$, in the order of the shape parameters $z_i$, $\tfrac{1}{1-z_i}$ and $1 - \tfrac{1}{z_i}$, then the numbers add up to $2$ around every edge of $N$, and to $0$ with signs along every curve $\ell_j$ and $m_j$.
-
-\begin{enumerate}
-  \item \emph{(the exact value) There is a class $\beta \in \widehat{\mathcal{B}}(\mathbb{C})$ with}
-\end{enumerate}
-\[
-  R(\beta) = i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \quad \text{in } \mathbb{C}/\pi^2\mathbb{Z}.
-\]
-
-\begin{enumerate}
-  \item \emph{(whole numbers) Neumann's equation has a solution $p, q \in \mathbb{Z}^n$.}
-  \item \emph{(one symbol for each tetrahedron) For every such solution,}
-\end{enumerate}
-\[
-  i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \equiv R\Bigl(\sum_{i=1}^{n} [z_i; -p_i, q_i]\Bigr) - \frac{\pi i}{2} \sum_j \lambda_j \pmod{\tfrac{\pi^2}{6}\mathbb{Z}} .
-\]
-\emph{If no cusp is filled, then $\sum_i [z_i; -p_i, q_i]$ is in $\widehat{\mathcal{B}}(\mathbb{C})$.}
-
-The formula is due to Neumann \cite{neumann2004, neumann-cspaper}.
-\end{theorem}
-
-\begin{proof}[{Proof (cited): the complex volume is a value of the Rogers dilogarithm}]
-  \label{prf:complex-volume-rogers}
-  \blockannot[drafted]{prf:complex-volume-rogers}{}{meqou-annexes/appendix-surreals/complex-volume-rogers-proof.md}
-  \uses{thm:complex-volume-rogers, meqou-geometry-and-mass:thm:ideal-tetrahedron-volume, meqou-geometry-and-mass:prop:thurston-volume-additivity}
-Two facts about $\widehat{\mathcal{P}}(\mathbb{C})$ come first. The map $R$ is well defined: a path in the space of lifted five-term configurations keeps the alternating sum of the values of $R$ constant, because its derivative is a sum of logarithms that cancels by five linear relations between the ten logarithms, and at one point the sum is $0$. The same five relations show that $\hat\nu$ is well defined. Write $a_i$ and $b_i$ for the two logarithms of the $i$-th symbol. The relations are
-\[
-  a_2 = a_1 - a_0, \quad a_3 = a_1 - a_0 + b_1 - b_0, \quad b_3 = b_2 - b_1, \quad a_4 = b_1 - b_0, \quad b_4 = b_2 - b_1 - a_0 ,
-\]
-and with them $\sum_i (-1)^i a_i \wedge b_i = 0$ by expanding. The second relation of $\widehat{\mathcal{P}}(\mathbb{C})$ holds because $\pi i \wedge \pi i = 0$.
-
-\textbf{Step 1: the complex volume as a sum over the flags.} Divide each tetrahedron into $24$ small ones, with one vertex at an ideal vertex $v$, one on an edge at $v$, one on a face at this edge, and one inside. Give each of these points a vector in $\mathbb{C}^2$, compatible with the gluing, such that the vectors of the corners of every small tetrahedron are pairwise independent. For two such points $s$, $t$ choose a logarithm $c_{st}$ of $\pm\det(s, t)$. Four points $s, t, u, v$ then have the symbol whose two logarithms are
-\[
-  a = c_{sv} + c_{tu} - c_{su} - c_{tv}, \qquad b = -(c_{st} + c_{uv} - c_{su} - c_{tv}),
-\]
-the logarithms of the cross ratio and of its complement. The integral of the complex volume form of the frame field over a small tetrahedron is $i$ times the value of $R$ at this symbol, up to integrals over the faces. When the small tetrahedra are added, the faces cancel, and the curves where the frame field is singular give the torsion term in the definition of the Chern–Simons invariant. So the complex volume that the frame field defines is $iX$ modulo $i\pi^2$, where $X$ is the signed sum of the values of $R$ over all flags. Its imaginary part is $\mathrm{CS}(M)$ by definition. Its real part is $\mathrm{Vol}(M)$: step 5 expresses $X$ by the shape parameters, and the symplectic relation of step 3, for the logarithms and their complex conjugates, gives $-\operatorname{Im} X =\allowbreak{} \sum_i D(z_i)$ with the Bloch–Wigner function $D$. By the volume formula and additivity this sum is $\mathrm{Vol}(M)$. Let $\beta$ be minus the signed sum of the symbols of the flags. Then $R(\beta) =\allowbreak{} -X =\allowbreak{} i(\mathrm{Vol}(M) +\allowbreak{} i\,\mathrm{CS}(M))$ modulo $\pi^2$. It remains to show that $\hat\nu(\beta) = 0$.
-
-\textbf{Step 2: from the flags to the tetrahedra.} For three points let $\tau(s,t,u) =\allowbreak{} c_{st} \wedge c_{tu} +\allowbreak{} c_{tu} \wedge c_{su} +\allowbreak{} c_{su} \wedge c_{st}$. Expanding $a \wedge b$ gives
-\[
-  a \wedge b = \tau(s,t,u) - \tau(s,t,v) + \tau(s,u,v) - \tau(t,u,v).
-\]
-So $\hat\nu$ of a symbol is a sum over the faces of the four points. It has the five-term relation for any five points, and it is alternating. Inside one tetrahedron $T$ the sum over the $24$ flags is therefore the value at the four ideal vertices of $T$ and a sum of terms at the faces of $T$, each of them made of values $a \wedge b$ for four points in the face. At a face where two tetrahedra meet, the vectors on the two sides differ by scale factors, so $c_{st}$ changes to $c_{st} + \mu_s + \mu_t$. This does not change $a$ and $b$. The two sides have opposite orientations, so the terms at the faces cancel. What remains is the sum over the $n$ tetrahedra of the values at their ideal vertices.
-
-\textbf{Step 3: the sum over the tetrahedra is zero.} Let $e_{i,0}$, $e_{i,1}$, $e_{i,2}$ be the logarithms of $\pm z_i$, $\pm\tfrac{1}{1-z_i}$, $\pm\bigl(1-\tfrac{1}{z_i}\bigr)$ that come from the $c_{st}$ at the four ideal vertices of the $i$-th tetrahedron. The value of $\hat\nu$ there is $-e_{i,0} \wedge e_{i,1}$. The three logarithms add up to $0$ in each tetrahedron, and the logarithms around each edge of $N$ add up to $0$. For such numbers $e$, let $e(C)$ be the signed sum along a curve $C$ on a cusp. Then
-\[
-  2 \sum_{i} e_{i,0} \wedge e_{i,1} = \sum_j e(\ell_j) \wedge e(m_j).
-\]
-For numbers in place of $\wedge$, that is, for two solutions $x$, $y$ and the form $x_{i,0} y_{i,1} - y_{i,0} x_{i,1}$, this is the symplectic relation of Neumann and Zagier \cite{neumann-zagier1985}: it is Riemann's bilinear relation on the surface formed by the cusp triangles. The general case follows. The numbers $e_{i,c}$ generate a free abelian group of finite rank, and their coordinates in a basis are solutions in integers, to which the relation applies.
-
-The right side is $0$. At a complete cusp both $e(\ell_j)$ and $e(m_j)$ are multiples of $2\pi i$. At a filled cusp let $p\,m_j + q\,\ell_j$ be the curve that bounds a disk, and $r\,m_j + s\,\ell_j$ with $ps - qr = 1$ the curve that becomes the geodesic. The first curve is trivial in the group of $M$, so $p\,e(m_j) + q\,e(\ell_j) = 0$. With $\omega = r\,e(m_j) + s\,e(\ell_j)$ this gives $e(\ell_j) = p\,\omega$ and $e(m_j) = -q\,\omega$, and $\omega \wedge \omega = 0$. The same argument for the numbers $\tfrac12 e_{i,c}$ removes the factor $2$ on the left. So $\hat\nu(\beta) = 0$, and item 1 is proved.
-
-\textbf{Step 4: a solution in whole numbers.} The numbers $e_{i,c}$ differ from the principal logarithms of the shape parameters by $\pi i N_{i,c}$ with integers $N_{i,c}$. The principal logarithms add up to $\pi i$ in each tetrahedron and to $2\pi i$ around each edge. So the integers $-N_{i,c}$ add up to $1$ in each tetrahedron and to $2$ around each edge. Along a curve on a cusp, the logarithms $e$ and the principal logarithms give the same holonomy up to $2\pi i \mathbb{Z}$, so the sums of $N$ along the curves are even.
-
-These even sums can be removed. For a closed curve $C$ on the cusps, count for every side of the cusp triangles how often $C$ leaves the triangle through this side, minus how often it enters. A pair of opposite edges of a tetrahedron meets four such sides, one at each vertex. Let $t_C$ be the sum of the four counts. Then $t_C$ adds up to $0$ in each tetrahedron and around each edge, and its sum along a curve $C'$ is twice the intersection number of $C$ and $C'$. To see the last claim, compare $t_C$ with the count itself, whose sum along $C'$ is twice the intersection number by its definition. Let a face of a tetrahedron have the vertices $v$, $a$, $b$ in cyclic order. The count at $a$ minus the count at $b$ on this face is the same number seen from both sides of the face, because both the counts and the cyclic order are reversed. The other three counts in $t_C$ are differences of these numbers along the sides, so their sum along a closed curve is $0$.
-
-The curves $\ell_j$, $m_j$ have intersection number $1$, and all other pairs have intersection number $0$. So a combination of the $t_{\ell_j}$ and $t_{m_j}$ with integer coefficients has any given even sums along these curves. Subtracting it from $-N$ gives item 2. This step works over every commutative ring.
-
-\textbf{Step 5: one symbol for each tetrahedron.} The five-term relation for $R$ changes the sum over the flags in step 1 to a sum over the tetrahedra, as in step 2. This time the relations hold only up to the signs of the determinants and the order of the vertices, so constants appear that are multiples of $\tfrac{\pi^2}{2}$ and $\tfrac{\pi^2}{3}$. The symplectic relation, applied to $e$ and to the solution $(p, q)$, replaces the integers $N$ in the result by $p$ and $q$ and gives the term $\tfrac{\pi i}{2}\sum_j \lambda_j$. This is Neumann's formula
-\[
-  \mathrm{Vol}(M) + i\,\mathrm{CS}(M) = \alpha - \frac{\pi}{2}\sum_j \lambda_j - i \sum_i \Bigl( \mathrm{Li}_2(z_i) + \tfrac12 \log z_i \log(1-z_i) - \tfrac{\pi i}{2}\bigl(p_i \log(1-z_i) - q_i \log z_i\bigr) \Bigr),
-\]
-with a constant $\alpha$. For integers $p$, $q$ the constant is a multiple of $\tfrac{i\pi^2}{6}$. The sum on the right is $R\bigl(\sum_i [z_i; -\allowbreak{}p_i, q_i]\bigr)$ up to $n\tfrac{\pi^2}{6}$, and multiplication by $i$ gives the formula of item 3.
-
-Now let all cusps be complete. The numbers $\log z_i - p_i \pi i$, $-\log(1-z_i) + q_i \pi i$ and their negative sum are the principal logarithms of the shape parameters minus $\pi i$ times a solution of Neumann's equation. So they add up to $0$ in each tetrahedron and around each edge, and to $0$ along each curve $\ell_j$ and $m_j$. The coordinates of these numbers in a basis have the same property, and the relation of step 3 for two such integer solutions is $\sum_i (x_{i,0} y_{i,1} -\allowbreak{} y_{i,0} x_{i,1}) =\allowbreak{} 0$. Therefore $\hat\nu\bigl(\sum_i [z_i; -\allowbreak{}p_i, q_i]\bigr) =\allowbreak{} 0$.
-\end{proof}
-
-\begin{theorem}[{The complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm}]
-  \label{thm:complex-volume-finite-volume}
-  \blockannot[drafted]{thm:complex-volume-finite-volume}{QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume}{meqou-annexes/appendix-surreals/complex-volume-finite-volume.md}
-  \uses{thm:complex-volume-rogers, thm:chern-simons-exists}
-Let $\Gamma$ be a discrete torsion-free subgroup of $\mathrm{SL}(2, \mathbb{C})$ such that $M = \mathbb{H}^3/\Gamma$ has finite volume. Then there is a class $\beta$ in \hyperref[thm:complex-volume-rogers]{the extended Bloch group} $\widehat{\mathcal{B}}(\mathbb{C})$ with
-\[
-  R(\beta) = i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \quad \text{in } \mathbb{C}/\pi^2\mathbb{Z},
-\]
-where $R$ is the Rogers dilogarithm and $\mathrm{CS}(M)$ is \hyperref[thm:chern-simons-exists]{the Chern–Simons invariant}.
-
-\emph{The manifold $M$ can be compact or have cusps, and no ideal triangulation is assumed. In particular the theorem holds for the complement of every hyperbolic knot or link. The result is due to Neumann} \cite{neumann2004}.
-\end{theorem}
-
-\begin{proof}[{Proof: the complex volume of every hyperbolic manifold of finite volume}]
-  \label{prf:complex-volume-finite-volume}
-  \blockannot[drafted]{prf:complex-volume-finite-volume}{}{meqou-annexes/appendix-surreals/complex-volume-finite-volume-proof.md}
-  \uses{thm:complex-volume-finite-volume, thm:complex-volume-rogers, prf:complex-volume-rogers}
-The proof of \hyperref[thm:complex-volume-rogers]{the theorem for geometric triangulations} uses three facts about the tetrahedra: they are glued along their faces, they cover $M$ once, and any two closed curves around a vertex have proportional logarithms. The idea is to find tetrahedra with these properties that are not embedded in $M$. They can be flat, can overlap, and can have the opposite orientation, and the signs take care of this.
-
-\textbf{The ideal points.} Choose a set $S \subset \partial\mathbb{H}^3$ of points that $\Gamma$ permutes, as follows.
-
-\begin{itemize}
-  \item If $M$ is not compact, then it has cusps, and $S$ is the set of the points that are fixed by a parabolic element of $\Gamma$.
-  \item If $M$ is compact, then $\Gamma$ is not trivial, because $\mathbb{H}^3$ is not compact. Let $S$ be the orbit of a point $s_0$ that is fixed by some $\gamma_0 \neq 1$ in $\Gamma$.
-\end{itemize}
-
-In both cases every point of $S$ is fixed by an element $\neq 1$, and only $1 \in \Gamma$ fixes two different points of $S$. For the cusps, an element that fixes two of them keeps the horoballs at both, so it fixes the points of a segment between them. For the orbit of $s_0$, let $\gamma \neq 1$ fix $s$ and $\delta s \neq s$. Then $\gamma$ is not parabolic, so the stabilizer of $s$ is generated by one element $\delta_0$, and $\delta_0$ commutes with $\gamma$ and also fixes $\delta s$. The element $\delta^{-1}\delta_0\delta$ fixes $s$, so it is a power of $\delta_0$, and it fixes $\delta^{-1}s$. The only fixed points of this power are $s$ and $\delta s$, so $\delta^{-1}s = \delta s$. Then $\delta$ exchanges $s$ and $\delta s$. A matrix in $\mathrm{SL}(2, \mathbb{C})$ that exchanges two lines has the square $-1$, which acts as the identity on $\mathbb{H}^3$. This is a contradiction, since $\Gamma$ acts freely. Also only $1$ permutes three points of $S$: the sixth power of such an element is $1$, and an isometry of finite order has a fixed point in $\mathbb{H}^3$.
-
-An \emph{ideal chain} is an integral combination of ordered 4-tuples of points of $S$. Two chains are identified if they differ by translates by $\Gamma$, by permutations of a tuple with the sign of the permutation, or by tuples with a repeated point. An \emph{ideal cycle} is an ideal chain whose boundary is $0$ after the same identifications for triples.
-
-\textbf{Step 1: an ideal cycle.} The orientation of $M$ is represented by an integral singular chain $u$. If $M$ is compact, then $u$ is a cycle. If $M$ has cusps, then $M$ is a compact set together with disjoint quotients of horoballs, and the boundary of $u$ lies in these quotients. Choose a map $k \colon \mathbb{H}^3 \to S$ that commutes with $\Gamma$ and, if there are cusps, sends every horoball to its cusp. It exists because $\Gamma$ acts freely. Lift every simplex of $u$ to $\mathbb{H}^3$ and replace its vertices by their images under $k$. Two lifts differ by an element of $\Gamma$, so the result is an ideal chain $c$ that does not depend on the lifts, and the boundary of $c$ comes from the boundary of $u$. A simplex of the boundary of $u$ lies in one horoball quotient, so its three vertices go to one cusp, and it becomes $0$. Hence $c$ is an ideal cycle.
-
-Its signed volume is $\mathrm{Vol}(M)$. To see this, compare $c$ with the chain of the straight simplices that have the same vertices as the lifts. The signed volume is a cocycle that is invariant under $\Gamma$, also for tetrahedra that have some vertices in $\mathbb{H}^3$ and some in $S$. So moving the vertices from points to ideal points changes the volume by the volumes of prisms, and these cancel. If $M$ is compact, then the same argument works for the signed volume over any measurable set $B \subseteq \mathbb{H}^3$ that is invariant under $\Gamma$, and shows that this volume is $\mathrm{Vol}(B/\Gamma)$.
-
-\textbf{Step 2: a gluing.} Change the order of the vertices where a coefficient is negative, and leave out the tuples with a repeated point. Then $c$ is a sum of $n$ tetrahedra with four different vertices, all with coefficient $1$. Their faces cancel up to translates and signed permutations, so the faces can be put into pairs, and each pair is related by an element of $\Gamma$ that reverses the orientation of the face. This is an abstract gluing of $n$ ideal tetrahedra. Each tetrahedron has a shape parameter $z_i \in \mathbb{C} \setminus \{0, 1\}$. It can be real, when the tetrahedron is flat, or can lie in the lower half plane.
-
-\textbf{Step 3: the degree.} For a point $y \in \mathbb{H}^3$ let $m(y)$ be the sum of the signs of all pairs of an element $\gamma \in \Gamma$ and a tetrahedron that contains $\gamma y$. We show that $m(y) = 1$ for almost all $y$.
-
-If $M$ has cusps, then a compact set meets only finitely many translates of a tetrahedron. When $y$ crosses a face, the contributions of the two tetrahedra at this face change by opposite amounts. So $m(y)$ is a constant $m \in \mathbb{Z}$ for almost all $y$. By integration over a fundamental domain, the signed volume of $c$ is $m\,\mathrm{Vol}(M)$. By step 1 it is $\mathrm{Vol}(M)$, and $\mathrm{Vol}(M) > 0$, so $m = 1$.
-
-If $M$ is compact, then infinitely many translates of a tetrahedron can meet a compact set, so faces cannot be crossed one at a time. But the tetrahedra have finite volume, so the sum $m(y)$ converges for almost all $y$, and it defines an integrable function on $M$. By step 1 its integral over every measurable set $A \subseteq M$ is $\mathrm{Vol}(A)$. So $m(y) = 1$ for almost all $y$.
-
-In the same way, for every function $\kappa$ on $\mathbb{H}^3$ that is invariant under $\Gamma$, bounded and continuous, the signed integrals of $\kappa$ over the tetrahedra add up to $\int_M \kappa$. This replaces the additivity of the integral for a triangulation.
-
-\textbf{Step 4: the complex volume as a sum over the flags.} This is \hyperref[prf:complex-volume-rogers]{step 1 of the proof for geometric triangulations}. The points on the edges and faces and in the interiors of the tetrahedra only serve to define vectors in $\mathbb{C}^2$ that are compatible with the gluing, and the integral of the complex volume form over a small tetrahedron is computed from its four vectors, for every shape and orientation. By step 3 the integrals add up to the integral over $M$. So with $\beta$ minus the signed sum of the symbols of the flags, $R(\beta) = i(V + i\,\mathrm{CS}(M))$ modulo $\pi^2$, where $V$ is the sum of the values $D(z_i)$ of the Bloch–Wigner function. The number $D(z_i)$ is the signed volume of the $i$-th tetrahedron for every $z_i$, so $V = \mathrm{Vol}(M)$.
-
-\textbf{Step 5: $\hat\nu(\beta) = 0$.} As before, $\hat\nu(\beta)$ is up to sign the sum $\sum_i e_{i,0} \wedge e_{i,1}$ over the tetrahedra, where $e_{i,0}$, $e_{i,1}$, $e_{i,2}$ are logarithms of $\pm z_i$, $\pm\tfrac{1}{1-z_i}$, $\pm\bigl(1-\tfrac{1}{z_i}\bigr)$ that add up to $0$ in each tetrahedron and around each edge of the gluing. They define a closed form with values in $\mathbb{C}$ on the closed oriented surface $F$ of the triangles at the vertices of the tetrahedra. Riemann's bilinear relation on $F$ shows that the sum is $0$ if on each component of $F$ the integrals of the form along any two closed curves are integral multiples of one number $\omega$. Indeed, choose a basis of the free abelian group that the numbers $e_{i,c}$ generate. Each coordinate of the form then has integrals that are proportional to one homomorphism on the closed curves of that component, and the intersection pairing of two proportional cohomology classes is $0$.
-
-To see the condition, let $C$ be a closed curve on a component of $F$. When the tetrahedra along $C$ are developed in $\mathbb{H}^3$, the point $s \in S$ at their common vertex is fixed, and the last tetrahedron is the image of the first one under an element $\delta \in \Gamma$ that fixes $s$. The integral along $C$ is $2\mu(\delta)$, where $e^{\mu(\delta)}$ is the eigenvalue of $\delta$ on the vector of $s$, up to sign, and $\mu$ is additive on the stabilizer of $s$. There are two cases. If all elements of the stabilizer are parabolic or $1$, then their eigenvalues are $\pm 1$, and the integrals are integral multiples of $\omega = 2\pi i$. Otherwise the stabilizer is generated by one element $\delta_0$, and the integrals are integral multiples of $\omega = 2\mu(\delta_0)$. Here $F$ can have any number of components and any genus, and no pair of dual curves is chosen.
-
-So $\beta \in \widehat{\mathcal{B}}(\mathbb{C})$ and $R(\beta) =\allowbreak{} i(\mathrm{Vol}(M) +\allowbreak{} i\,\mathrm{CS}(M))$.
-\end{proof}
-
-\begin{proposition}[{The constant in Neumann's formula for a triangulation with ordered vertices}]
-  \label{prop:chern-simons-exact-constant}
-  \blockannot[drafted]{prop:chern-simons-exact-constant}{QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact}{meqou-annexes/appendix-surreals/chern-simons-exact-constant.md}
-  \uses{thm:complex-volume-rogers}
-Item 3 of \hyperref[thm:complex-volume-rogers]{the theorem on the complex volume} leaves a multiple of $\tfrac{\pi^2}{6}$ open. Two finite counts on the triangulation determine it. Let $N$, $M$, $z_i$ and $\lambda_j$ be as in the theorem, and let $0, 1, 2, 3$ be the vertices of each tetrahedron.
-
-\textbf{The order.} Let the vertices of each tetrahedron have an order that agrees across the faces: if two tetrahedra meet in a face, then they give the same order to its three vertices. For three vertices $u, v, w$ of a tetrahedron, let $d(u, v, w)$ be $0$, $1$ or $2$ if the largest of them is $w$, $v$ or $u$. Let
-\[
-  c = \sum_{i=1}^{n} \bigl( d(0,1,2) - d(0,1,3) + d(0,2,3) - d(1,2,3) \bigr) \pmod 3 ,
-\]
-with the order of the $i$-th tetrahedron in the $i$-th term.
-
-\textbf{The signs.} A \emph{system of signs} gives numbers modulo $2$ of three kinds: $s_i(a,b)$ and $K_i(a,b)$ for each directed edge $ab$ of the $i$-th tetrahedron, and $\chi_{i,k}(a)$ for each vertex $a$ of the face opposite the vertex $k$. They satisfy $s_i(b,a) = s_i(a,b) + 1$. If the face opposite $k$ glues the vertices $a, b$ of the $i$-th tetrahedron to the vertices $a', b'$ of the $i'$-th, then
-\[
-  s_{i'}(a',b') = s_i(a,b) + \chi_{i,k}(a) + \chi_{i,k}(b), \qquad \chi_{i,k}(a) = K_{i'}(a',b') + K_i(a,b) .
-\]
-The number of the system is
-\[
-  e = \sum_{i=1}^{n} \bigl( s_i(1,2) + s_i(0,3) \bigr) + \sum_{(i,k)} \sum_{a \neq k} \chi_{i,k}(a) \pmod 2 ,
-\]
-where $(i,k)$ runs over the faces of $N$, and each face is counted from one of its two sides, the side of the smaller pair $(i,k)$. A solution $p, q \in \mathbb{Z}^n$ of Neumann's equation \emph{has the parity of the system} if, modulo $2$,
-\[
-  p_i = s_i(1,3) + s_i(0,2) + s_i(1,2) + s_i(0,3), \qquad q_i = s_i(1,2) + s_i(0,3) + s_i(2,3) + s_i(0,1) + 1 .
-\]
-
-\emph{Let the vertices have such an order, and let $p, q$ be a solution of Neumann's equation that has the parity of a system of signs. Then}
-\[
-  i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \equiv R\Bigl(\sum_{i=1}^{n} [z_i; -p_i, q_i]\Bigr) - \frac{\pi i}{2} \sum_j \lambda_j - \Bigl(\frac{c}{3} + \frac{e}{2}\Bigr)\pi^2 \pmod{\pi^2\mathbb{Z}} .
-\]
-
-For a manifold with ordered simplices, Neumann gives the exact value in another form, with signs for the orientations of the tetrahedra \cite{neumann2004}.
-\end{proposition}
-
-\begin{proof}[{Proof: the constant in Neumann's formula for a triangulation with ordered vertices}]
-  \label{prf:chern-simons-exact-constant}
-  \blockannot[drafted]{prf:chern-simons-exact-constant}{}{meqou-annexes/appendix-surreals/chern-simons-exact-constant-proof.md}
-  \uses{prop:chern-simons-exact-constant, thm:complex-volume-rogers, prf:complex-volume-rogers}
-We follow step 5 of \hyperref[prf:complex-volume-rogers]{the proof of the theorem} and keep the constants. There the complex volume is a sum of values of $R$ over the flags of the triangulation. The five-term relation changes this sum to a sum over the tetrahedra. Two things can go wrong: the terms at a face have an order of the vertices, and the determinants of the labels have signs.
-
-\textbf{The part modulo three.} The term $\Phi(u, v, w)$ of a face changes its sign if $u$ and $v$ change places, and it goes to $\tfrac{\pi^2}{3} - \Phi$ if $v$ and $w$ change places. The four terms of a tetrahedron come with the signs of $\Phi(0,1,2) -\allowbreak{} \Phi(0,1,3) +\allowbreak{} \Phi(0,2,3) -\allowbreak{} \Phi(1,2,3)$. At a face where two tetrahedra meet, the two terms cancel after the vertices are put in the same order. So the sum of all terms is $C \tfrac{\pi^2}{3}$, plus multiples of $\tfrac{\pi^2}{2}$ from the signs, where the integer $C$ counts the changes of the order and depends on the gluing only.
-
-The same count applies to each other function with these two rules, in every abelian group. The number $d(u,v,w)$ modulo $3$ is such a function, with $1$ in place of $\tfrac{\pi^2}{3}$. If $u$ and $v$ change places, then $d$ goes from $0, 1, 2$ to $0, 2, 1$. If $v$ and $w$ change places, then $d$ goes from $0, 1, 2$ to $1, 0, 2$, which is $1 - d$ modulo $3$. The order agrees across the faces, so $d$ has the same value from both sides of a face. The count for $d$ gives $c = C$ modulo $3$. This is the reason to work modulo $3$: over the integers no function has the two rules, because the two ways to reverse three vertices by neighbouring exchanges give $-1 - x$ and $2 - x$.
-
-\textbf{The part modulo two.} The logarithms $c_{st}$ of $\pm\det(s,t)$ at the ideal vertices give a system of signs $S$: the number $s_i(a,b)$ is the sign of the determinant for the vertices $a$ and $b$, and $\chi_{i,k}(a)$ is the sign of the factor of the vertex $a$ at the face. The numbers $K$ exist because these factors belong to elements of the group of $M$, and the elements around an edge multiply to $1$. The logarithms $e_{i,0}$, $e_{i,1}$ of the theorem differ from the principal logarithms by $\pi i N_{i,0}$ and $\pi i N_{i,1}$. The parities of these integers are the numbers of $S$ in the definition of the parity: $N_{i,0} = p_i(S)$ and $N_{i,1} = q_i(S)$ modulo $2$.
-
-After the symplectic relation has replaced $N$ by the solution $(p,q)$, the terms with $\tfrac{\pi^2}{2}$ have the coefficient
-\[
-  \sum_i \bigl(N_{i,1}\, p_i + N_{i,0}\, q_i\bigr) + e(S) \pmod 2 .
-\]
-Let $T$ be the system of signs whose parity $p, q$ have. Then the coefficient is
-\[
-  \sum_i \bigl(q_i(S)\, p_i(T) + p_i(S)\, q_i(T)\bigr) + e(S),
-\]
-and it is equal to $e(T)$. To see this, choose a direction on every edge of $N$. This is possible because the two ends of an edge are different points in the universal cover. The sum of $s^S(a,b) + s^T(a,b)$ over the six edges of a tetrahedron, and the numbers $\chi^S + \chi^T$ on its faces, can be written as sums over the $24$ flags. A flag and its neighbour across the face have opposite orientations, and the numbers $K$ cancel around every edge. So the sum over all flags is $0$ modulo $2$, and expanding it gives the claim.
-
-\textbf{The value.} The dilogarithm $R$ includes the term $-\tfrac{\pi^2}{6}$ for each symbol, and these $n$ terms cancel the constant $n\tfrac{\pi^2}{6}$ of Neumann's formula. What remains is $C\tfrac{\pi^2}{3} +\allowbreak{} e\tfrac{\pi^2}{2}$ modulo $\pi^2$, with the sign in the statement.
-\end{proof}
-
-\begin{proposition}[{The Chern–Simons invariant of the figure-eight knot is zero}]
-  \label{prop:figure-eight-chern-simons-zero}
-  \blockannot[drafted]{prop:figure-eight-chern-simons-zero}{QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons}{meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero.md}
-  \uses{meqou-geometry-and-mass:thm:figure-eight-complement, thm:chern-simons-exists, prop:chern-simons-exact-constant, prop:chern-simons-orientation}
-The complement $M = S^3 \setminus 4_1$ of the figure-eight knot with its complete hyperbolic structure has \hyperref[thm:chern-simons-exists]{a Chern–Simons invariant}, and it is
-\[
-  \mathrm{CS}(4_1) = 0 \quad \text{in } \mathbb{R}/\pi^2\mathbb{Z} .
-\]
-So the complex volume $\mathrm{Vol}(4_1) +\allowbreak{} i\,\mathrm{CS}(4_1)$ is real modulo $i\pi^2$.
-
-The mirror image of $4_1$ gives only $2\,\mathrm{CS}(4_1) = 0$, because \hyperref[prop:chern-simons-orientation]{reversing the orientation changes the sign of $\mathrm{CS}$}. This leaves the two values $0$ and $\tfrac{\pi^2}{2}$. The proof below does not use the mirror image.
-\end{proposition}
-
-\begin{proof}[{Proof: the Chern–Simons invariant of the figure-eight knot is zero}]
-  \label{prf:figure-eight-chern-simons-zero}
-  \blockannot[drafted]{prf:figure-eight-chern-simons-zero}{}{meqou-annexes/appendix-surreals/figure-eight-chern-simons-zero-proof.md}
-  \uses{prop:figure-eight-chern-simons-zero, meqou-geometry-and-mass:thm:figure-eight-complement, prop:chern-simons-exact-constant}
-The complement is glued from two regular ideal tetrahedra, both with the shape $z = e^{i\pi/3}$. We apply \hyperref[prop:chern-simons-exact-constant]{the formula with its exact constant} to them. It needs a solution of Neumann's equation, an order of the vertices and a system of signs, and each of these is a finite check.
-
-\textbf{The gluing.} Let $T_0$ and $T_1$ be the tetrahedra with vertices $0,1,2,3$. The faces of $T_0$ are glued to faces of $T_1$ as follows, with the vertices in the given order:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l l}
-\toprule
-face of $T_0$ & face of $T_1$ \\
-\midrule
-$1, 2, 3$ & $3, 1, 0$ \\
-$0, 2, 3$ & $1, 2, 3$ \\
-$0, 1, 3$ & $1, 2, 0$ \\
-$0, 1, 2$ & $0, 3, 2$ \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-There are two edges, with six tetrahedra around each, and one cusp, a torus of eight triangles.
-
-\textbf{The solution.} The three pairs of opposite edges of $T_0$ get the numbers $1, 0, 0$, and those of $T_1$ get $0, 1, 0$. In the notation of the theorem this is $p = (1, 0)$ and $q = (0, -1)$. The numbers add up to $1$ in each tetrahedron and to $2$ around both edges. For the cusp take a curve through two triangles and a curve through eight triangles that meet once. They form a basis of the homology of the torus, and the numbers add up to $0$ along both.
-
-\textbf{The order.} Give the vertices $0,1,2,3$ of $T_0$ the ranks $0,3,1,2$, and those of $T_1$ the ranks $1,0,2,3$. The four lines of the table show that the order agrees across the faces: for example, the vertices $1,2,3$ of $T_0$ have the ranks $3,1,2$, and the vertices $3,1,0$ of $T_1$ have the ranks $3,0,1$. The number $d(0,1,2) -\allowbreak{} d(0,1,3) +\allowbreak{} d(0,2,3) -\allowbreak{} d(1,2,3)$ is $1 - 1 + 0 - 2 = -2$ for $T_0$ and $0$ for $T_1$. So $c = 1$ modulo $3$.
-
-\textbf{The signs.} Let $s_0(0,1) = s_0(0,3) = s_0(2,3) = 1$, and let $s_i(a,b) = 0$ for all other $a < b$. At the faces of $T_0$ let $\chi$ be $1$ at the vertices $2, 3$ of the face opposite $0$, at $0, 2$ of the face opposite $1$, at $1$ of the face opposite $2$, and at $1$ of the face opposite $3$. Let $\chi$ be $0$ at the other vertices of these faces. The values on the faces of $T_1$ are the same as on the faces they are glued to. These numbers form a system of signs. The parity is
-\[
-  p_0 = 0 + 0 + 0 + 1 = 1, \quad q_0 = 0 + 1 + 1 + 1 + 1 = 0, \quad p_1 = 0, \quad q_1 = 1 \pmod 2,
-\]
-as it must be for the solution. The number of the system is $e = 1 + 6 = 1$ modulo $2$, where $1$ comes from $s_0(0,3)$ and $6$ is the number of vertices with $\chi = 1$.
-
-\textbf{The dilogarithm.} For $z = e^{i\pi/3}$ we have $1 - z = \bar z$. Let $\ell = \log z = \tfrac{i\pi}{3}$, so $\log(1-z) = \bar\ell$. The reflection relation $\mathrm{Li}_2(z) +\allowbreak{} \mathrm{Li}_2(1-\allowbreak{}z) =\allowbreak{} \tfrac{\pi^2}{6} -\allowbreak{} \log z \log(1-\allowbreak{}z)$ becomes $2 \operatorname{Re} \mathrm{Li}_2(z) =\allowbreak{} \tfrac{\pi^2}{6} -\allowbreak{} \vert \ell\vert ^2$. Therefore
-\[
-  \operatorname{Re}\Bigl( \mathrm{Li}_2(z) + \tfrac12 \log z \log(1-z) \Bigr) = \frac{\pi^2}{12} .
-\]
-The symbols are $[z; -1, 0]$ and $[z; 0, -1]$. Their terms with $\tfrac{\pi i}{2}$ are $-\tfrac{\pi i}{2}\bar\ell =\allowbreak{} -\tfrac{\pi^2}{6}$ and $-\tfrac{\pi i}{2}\ell =\allowbreak{} \tfrac{\pi^2}{6}$, and they cancel. So the real part of $R$ at the sum of the two symbols is $2\bigl(\tfrac{\pi^2}{12} -\allowbreak{} \tfrac{\pi^2}{6}\bigr) =\allowbreak{} -\tfrac{\pi^2}{6}$.
-
-\textbf{The value.} No cusp is filled, so all $\lambda_j$ are $0$. The real part of the formula is
-\[
-  -\mathrm{CS}(4_1) = -\frac{\pi^2}{6} - \Bigl(\frac13 + \frac12\Bigr)\pi^2 = -\pi^2 ,
-\]
-which is $0$ modulo $\pi^2$.
-\end{proof}
-
-\begin{proposition}[{The Chern–Simons invariant changes sign with the orientation}]
-  \label{prop:chern-simons-orientation}
-  \blockannot[compiled]{prop:chern-simons-orientation}{QOU.HyperbolicVolume.Neumann.chern_simons_orientation}{meqou-annexes/appendix-surreals/chern-simons-orientation.md}
-  \uses{thm:complex-volume-rogers, def:special-singular-frame-field, thm:chern-simons-exists}
-Let $\Gamma$ be a subgroup of $\mathrm{SL}(2, \mathbb{C})$, let $\bar\Gamma$ be the group of the complex conjugates of its elements, and let $g \in \mathrm{SL}(2, \mathbb{C})$. A \hyperref[def:special-singular-frame-field]{special singular frame field} on $\mathbb{H}^3/\Gamma$ gives \hyperref[thm:complex-volume-rogers]{a value of the complex volume} $V = \mathrm{Vol} + i\,\mathrm{CS}$.
-
-\begin{enumerate}
-  \item \emph{If a frame field on $\mathbb{H}^3/\Gamma$ gives the complex volume $V$, then a frame field on $\mathbb{H}^3/\bar\Gamma$ gives $\overline{V}$, and a frame field on $\mathbb{H}^3/g\Gamma g^{-1}$ gives $V$.}
-  \item \emph{Let $M$ and $M'$ be hyperbolic manifolds of finite volume, so that \hyperref[thm:chern-simons-exists]{their invariants exist}. If there is an isometry $M \to M'$ that reverses the orientation, then}
-\[
-  \mathrm{CS}(M') = -\mathrm{CS}(M) \quad \text{in } \mathbb{R}/\pi^2\mathbb{Z} .
-\]
-  \item \emph{If $M$ has an isometry to itself that reverses the orientation, then $2\,\mathrm{CS}(M) = 0$, so $\mathrm{CS}(M)$ is $0$ or $\tfrac{\pi^2}{2}$ modulo $\pi^2$.}
-\end{enumerate}
-
-By the rigidity theorem of Mostow and Prasad \cite{mostow1968, prasad1973}, item 3 applies to the complement of each hyperbolic knot that is isotopic to its mirror image. The symmetry does not decide between the two values. For the figure-eight knot \hyperref[prop:figure-eight-chern-simons-zero]{the value is $0$}.
-\end{proposition}
-
-\begin{proof}[{Proof: the Chern–Simons invariant changes sign with the orientation}]
-  \label{prf:chern-simons-orientation}
-  \blockannot[drafted]{prf:chern-simons-orientation}{}{meqou-annexes/appendix-surreals/chern-simons-orientation-proof.md}
-  \uses{prop:chern-simons-orientation, thm:complex-volume-rogers}
-The idea is that a frame field can be moved by an isometry of $\mathbb{H}^3$. An isometry that keeps the orientation changes nothing in the complex volume. A reflection conjugates it.
-
-\textbf{The reflection.} Let $\rho(x, y, t) = (x, -y, t)$ on the upper half-space. For $g \in \mathrm{SL}(2, \mathbb{C})$ and $p \in \mathbb{H}^3$ we have $\rho(g p) = \bar g\, \rho(p)$. This is clear for $p = (0, 0, 1)$ from the formula for $g p$ in the entries of $g$, and every point is $k (0,0,1)$ for some $k$. So $\rho$ induces an isometry $\mathbb{H}^3/\Gamma \to\allowbreak{} \mathbb{H}^3/\bar\Gamma$ that reverses the orientation.
-
-\textbf{The frame field.} A frame at a point is an element of $\mathrm{SL}(2, \mathbb{C})$ up to sign. If $s$ is a special singular frame field for $\Gamma$, let $s'(p) = \overline{s(\rho(p))}$. This is the image of the frame of $s$ under $\rho$, with the sign of the third vector changed to make the frame positively oriented again. The conditions on $s$ go over to $s'$. The first vector is still tangent to the image of the link. Near the link the frame of $s$ turns once around it in the positive direction. The reflection reverses the direction of the turn, and it also reverses the orientation of the transverse disc, so the frame of $s'$ turns once in the positive direction. In a cusp a linear frame goes to a linear frame.
-
-\textbf{The two terms of the complex volume.} The complex volume is
-\[
-  V = \int_{\mathbb{H}^3/\Gamma} i\, s^*(h \wedge e \wedge f) \;-\; \frac{\pi}{2} \sum_j (\text{length} + i \cdot \text{torsion})_j ,
-\]
-where $h, e, f$ are the entries of $s^{-1} ds$, and the sum is over the curves of the link. The forms for $s'$ are the complex conjugates of the forms for $s$, pulled back by $\rho$. The map $\rho$ reverses the orientation, so the integral of $h \wedge e \wedge f$ becomes minus its conjugate. The factor $i$ also changes its sign under conjugation. Thus the first term becomes its conjugate. The length plus $i$ times the torsion of a curve is an integral of $2h$ along the curve, so it becomes its conjugate too. This gives $V' = \overline{V}$.
-
-\textbf{The translation.} For $g \in \mathrm{SL}(2, \mathbb{C})$ let $s'(p) = g\, s(g^{-1} p)$. This is a special singular frame field for $g \Gamma g^{-1}$. The form $s^{-1} ds$ is invariant under left multiplication by a constant, and $p \mapsto g^{-1} p$ keeps the hyperbolic volume and the orientation. So both terms stay the same, and item 1 is proved.
-
-\textbf{Items 2 and 3.} Let $M = \mathbb{H}^3/\Gamma$ and $M' = \mathbb{H}^3/\Gamma'$. An isometry that reverses the orientation lifts to the composition of $\rho$ with an element $g$ of $\mathrm{SL}(2, \mathbb{C})$, so $\Gamma =\allowbreak{} g\, \overline{\Gamma'}\, g^{-1}$ for lifts of the groups to $\mathrm{SL}(2, \mathbb{C})$. By item 1 each value $y$ of the invariant for $\Gamma'$ gives the value $-y$ for $\Gamma$. Meyerhoff proved that two values for the same group differ by a multiple of $\pi^2$ if the volume is finite \cite{meyerhoff1986}; this is also proved in Lean. Hence $\mathrm{CS}(M) +\allowbreak{} \mathrm{CS}(M') =\allowbreak{} 0$ modulo $\pi^2$. Item 3 is the case $M' = M$.
-\end{proof}
-
-\begin{proposition}[{Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence}]
-  \label{prop:borel-partial-resolution}
-  \blockannot[drafted]{prop:borel-partial-resolution}{QOU.AppendixSurreals.BorelPartialResolution.borel_partial_resolution_kGroups}{meqou-annexes/appendix-surreals/borel-partial-resolution.md}
-  \uses{thm:borel-rank-theorem}
-The depth correspondence (GS-depth $\leftrightarrow$ Goncharov period-depth correspondence) asserts both an inclusion and a sharpness condition. Via the K-theory translation (\hyperref[rem:k-theory-period-rosetta]{K-theory $\leftrightarrow$ depth filtration Rosetta}), the sharpness condition factors through Borel's theorem on the algebraic K-theory of number fields. This proposition records the explicit Borel dimensions for each Bring-natural number field.
-
-Let $F$ be a number field with $r_1$ real embeddings and $r_2$ pairs of complex embeddings. By \hyperref[thm:borel-rank-theorem]{Borel's rank theorem}, for $n \geq 2$ the space $K_{2n-1}(F) \otimes \mathbb{Q}$ has dimension $r_2$ if $n$ is even and $r_1 + r_2$ if $n$ is odd. The indecomposable part $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$, the quotient by the products of classes of lower positive degree, has the same dimension.
-
-Each hyperbolic Bring-embeddable knot $K$ has a shape parameter $z_K \in \overline{\mathbb{Q}}^\times$ generating a number field $F_K = \mathbb{Q}(z_K)$. For the Bring-natural fields:
-
-\begin{enumerate}
-  \item $\mathbb{Q}(\zeta_6) =\allowbreak{} \mathbb{Q}(\sqrt{-3})$ and $\mathbb{Q}(i)$ have signature $(r_1, r_2) = (0, 1)$, so $\dim K_3^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} \dim K_5^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 1$.
-  \item $\mathbb{Q}(\zeta_5)$ has signature $(0, 2)$, so $\dim K_3^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} \dim K_5^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 2$.
-  \item The Bring quintic $x^5 - 5x - 1$ is irreducible over $\mathbb{Q}$, and the field generated by one of its roots has degree $5$ and signature $(3, 1)$, so $\dim K_3^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 1$ and $\dim K_5^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 4$.
-\end{enumerate}
-
-The formula starts at $n = 2$. One step below, the unit group $\mathcal{O}_F^\times$ has rank $r_1 + r_2 - 1$ by Dirichlet's unit theorem, one less than the odd-$n$ value of the formula: the ranks are $0$ for $\mathbb{Q}(\zeta_6)$ and $\mathbb{Q}(i)$, $1$ for $\mathbb{Q}(\zeta_5)$, and $3$ for the quintic field.
-
-See \hyperref[tbl:borel-partial-resolution-table1-data]{Table 1}. What these ranks would give for the dimension of $\tau_{\mathrm{arch}}(G^{(n)})$ in $\mathcal{P}_n / \mathcal{P}_{n-1}$ at depths $2$ and $3$, and the conjectural inputs that reading rests on, are set out in the \hyperref[rem:borel-partial-resolution-depth-rows]{remark on the depth rows}.
-\end{proposition}
-
-\begin{proof}[{Proof of the explicit Borel dimensions for the Bring-natural number fields}]
-  \label{prf:borel-partial-resolution}
-  \blockannot[drafted]{prf:borel-partial-resolution}{}{meqou-annexes/appendix-surreals/borel-partial-resolution-proof.md}
-  \uses{prop:borel-partial-resolution, thm:borel-rank-theorem}
-The starting point is \hyperref[thm:borel-rank-theorem]{Borel's rank theorem}: for a number field $F$ with signature $(r_1, r_2)$ and $n \ge 2$, the rank of $K_{2n-1}(F) \otimes \mathbb{Q}$ is $r_2$ for even $n$ and $r_1 + r_2$ for odd $n$. The work is to see why the indecomposable part has the same rank and to compute the signature of each field, after which each tabulated field entry is the formula evaluated at $n = 2$ ($K_3$, rank $r_2$) and $n = 3$ ($K_5$, rank $r_1 + r_2$). The signature is read off from the infinite places: $r_1$ is the number of real places, $r_2$ the number of complex ones, and $r_1 + 2 r_2 = [F : \mathbb{Q}]$.
-
-\textbf{Indecomposable part.} Rationally, the decomposable part of $K_{2n-1}(F)$ is spanned by products of two classes of positive degrees that add to $2n - 1$, since a longer product is also a product of two. One of the two degrees is then even, and by the first part of that theorem $K_{2m}(F) \otimes \mathbb{Q} = 0$ for every $m \ge 1$, so all such products vanish after tensoring with $\mathbb{Q}$, whatever the product is, because it is bilinear. Hence $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ and $K_{2n-1}(F) \otimes \mathbb{Q}$ have the same rank, and the formula applies to the indecomposable part.
-
-\textbf{Cyclotomic fields.} $\mathbb{Q}(\zeta_6) =\allowbreak{} \mathbb{Q}(\zeta_3)$, $\mathbb{Q}(i) = \mathbb{Q}(\zeta_4)$ and $\mathbb{Q}(\zeta_5)$ are cyclotomic fields $\mathbb{Q}(\zeta_m)$ with $m > 2$. Every embedding into $\mathbb{C}$ sends $\zeta_m$ to a primitive $m$-th root of unity, which is not real because the only real roots of unity are $\pm 1$; so there are no real places, and the degree $\varphi(m)$ splits into $\varphi(m)/2$ complex places. This gives $(0, 1)$ for $m = 3, 4$ and $(0, 2)$ for $m = 5$, hence ranks $1, 1$ and $2, 2$: for a totally imaginary field the two depths agree.
-
-\textbf{The Bring quintic is irreducible.} Let $f(x) = x^5 - 5x - 1$. By Gauss's lemma it suffices to rule out a factorisation $f = gh$ over $\mathbb{Z}$ into monic factors with $g$ of degree $1$ or $2$. Such a $g$ divides $f$ at every integer, so $g(x) \mid f(x)$ for $x = 0, \pm 1, \pm 2$, where $f$ takes the values $-1, -5, 3, 21, -23$. For $g = x + a$, $g(0) = a \mid -1$ forces $a = \pm 1$, and then $g(1) = 1 + a \in \{0, 2\}$ does not divide $-5$. For $g = x^2 + bx + c$, $g(0) = c = \pm 1$, and $g(1) = 1 + b + c \mid -5$ bounds $b$ to a short range; checking the remaining pairs $(b, c)$ against $g(-1) \mid 3$, $g(2) \mid 21$ and $g(-2) \mid -23$ leaves none (for example $x^2 - x + 1$ passes all the other tests but $g(-2) = 7$ does not divide $23$). So $f$ is irreducible, and the field $F$ generated by a root has degree $5$.
-
-\textbf{The Bring quintic has three real roots.} The real places of $F$ correspond to the real roots of $f$, since an embedding of $F$ is fixed by where it sends the root. The values $f(-2) = -23$, $f(-1) = 3$, $f(0) = -1$, $f(1) = -5$, $f(2) = 21$ change sign on $(-2, -1)$, $(-1, 0)$ and $(1, 2)$, so by the intermediate value theorem $f$ has a root in each, three distinct real roots. By Rolle's theorem between two real roots of $f$ lies a real root of $f'(x) =\allowbreak{} 5(x^4 -\allowbreak{} 1) =\allowbreak{} 5(x^2 -\allowbreak{} 1)(x^2 +\allowbreak{} 1)$, whose only real roots are $\pm 1$; so $f$ has at most three real roots. Hence $r_1 = 3$, and $r_1 + 2 r_2 = 5$ gives $r_2 = 1$. The ranks are $r_2 = 1$ at depth 2 and $r_1 + r_2 = 4$ at depth 3, the one row of the table where the two depths differ.
-
-\textbf{Unit groups.} Dirichlet's unit theorem gives $\mathcal{O}_F^\times$ modulo torsion the rank $r_1 + r_2 - 1$: the logarithms of the absolute values of a unit at the $r_1 + r_2$ infinite places satisfy one linear relation, because the norm of a unit is $\pm 1$, and the units fill out a full lattice in the hyperplane it cuts. The signatures $(0, 1)$, $(0, 1)$, $(0, 2)$ and $(3, 1)$ of $\mathbb{Q}(\zeta_6)$, $\mathbb{Q}(i)$, $\mathbb{Q}(\zeta_5)$ and the quintic field give the ranks $0$, $0$, $1$ and $3$.
-\end{proof}
 
 \begin{table}[htbp]
   \centering
@@ -6834,75 +6336,11 @@ Let $\mathfrak{P}(R)$ be the pre-Bloch group: the abelian group with a generator
 for units $x, y$ such that $1 - x$, $1 - y$ and $x - y$ are units \cite{suslin1991}. The model \textbf{has only the five-term relations} if there is an injective linear map $\mathfrak{P}(R) \otimes \mathbb{Q} \to\allowbreak{} A/P$ that sends $\{z\}$ to the class of $\mathrm{Li}_2(z)$.
 \end{definition}
 
-\begin{proposition}[{Dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$}]
-  \label{prop:depth-2-identification-bloch-suslin}
-  \blockannot[drafted]{prop:depth-2-identification-bloch-suslin}{QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin}{meqou-annexes/appendix-surreals/depth-2-identification-bloch-suslin.md}
-  \uses{def:weight-two-dilogarithm-model}
-Let $F$ be a number field with $r_2$ pairs of complex-conjugate embeddings, and let $K_3^{\mathrm{ind}}(F)$ be the quotient of Quillen's group $K_3(F)$ by the Milnor symbols. All models are \hyperref[def:weight-two-dilogarithm-model]{weight-two dilogarithm models} over $F$.
-
-\begin{enumerate}
-  \item In every model, the classes of all $\mathrm{Li}_2(z)$ modulo products span a space of infinite dimension. So this space is not isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$.
-  \item $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} =\allowbreak{} r_2$.
-  \item In every model that has only the five-term relations, the Bloch map is an isomorphism of $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ onto the primitive part. So the primitive part has dimension $r_2$.
-  \item There is a model that has only the five-term relations.
-  \item Let $\mathrm{Li}_2^q(z) =\allowbreak{} \sum_{n \geq 1} z^n / (n\,[n]_q)$, and let $D$ be the Bloch–Wigner function. For every embedding $\sigma \colon F \to \mathbb{C}$ and every $z \in F$ with $z \neq 0, 1$ and $\vert \sigma(z)\vert  \leq 1$,
-\end{enumerate}
-\[
-\lim_{q \to 1} \Bigl( \operatorname{Im} \mathrm{Li}_2^q(\sigma(z)) + \log|\sigma(z)| \, \arg(1 - \sigma(z)) \Bigr) = D(\sigma(z)) .
-\]
-
-The theorems of Bloch and Suslin \cite{bloch2000, suslin1991} thus describe the depth-two quotient of the depth correspondence through the combinations $\sum_i n_i \mathrm{Li}_2(z_i)$ with $\sum_i n_i\, z_i \wedge (1 -\allowbreak{} z_i) =\allowbreak{} 0$, not through the single values $\mathrm{Li}_2(z)$. A single $\mathrm{Li}_2(z)$ has a class in $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ only if $z \wedge (1 - z)$ is torsion, as for $z = \zeta_6$. Nor is $\mathrm{Li}_2(z)$ modulo products the same as $D(z)$: for the prime number $z = 3$ the class of $\mathrm{Li}_2(z)$ is not zero in any model, while $D(3) = 0$ because $3$ is real.
-\end{proposition}
-
-\begin{proof}[{Proof: dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$}]
-  \label{prf:depth-2-identification-bloch-suslin}
-  \blockannot[drafted]{prf:depth-2-identification-bloch-suslin}{}{meqou-annexes/appendix-surreals/depth-2-identification-bloch-suslin-proof.md}
-  \uses{prop:depth-2-identification-bloch-suslin, def:weight-two-dilogarithm-model, thm:borel-rank-theorem, thm:suslin-bloch-group}
-The cobracket decides everything. It shows that the values $\mathrm{Li}_2(z)$ are too independent to fit in a space of finite dimension, and its kernel is the Bloch group, which Suslin's theorem identifies with $K_3^{\mathrm{ind}}$. The last item is a statement about functions and needs only the continuity of the dilogarithm up to the unit circle.
-
-\textbf{Item 1.} The classes of $\mathrm{Li}_2(p)$, for the odd prime numbers $p$, are linearly independent modulo products in every model. The reason is that the largest prime in a relation can be seen by a valuation, and no other term can cancel it.
-
-For a prime $\ell$, the $\ell$-adic valuation is a linear form on $\mathbb{Q}^\times \otimes \mathbb{Q}$. The map $\mathbb{Q}^\times \otimes \mathbb{Q} \to\allowbreak{} U$ is injective, so the valuation extends to a linear form $v_\ell$ on $U$. Applying a linear form $v$ to one factor of the cobracket gives a linear map $A/P \to U$, which sends the class of $\mathrm{Li}_2(z)$ to
-\[
-v(\log(1 - z)) \log z - v(\log z) \log(1 - z) .
-\]
-
-Suppose that $\sum_p c_p\, \mathrm{Li}_2(p) = 0$ modulo products, and let $m$ be the largest prime with $c_m \neq 0$. Take $v = v_m$. For a prime $p < m$, neither $p$ nor $p - 1$ is divisible by $m$, so its term is zero. For $p = m$ the valuation of $m$ is $1$ and that of $m - 1$ is $0$. What remains is $c_m \log(1 - m) = 0$ in $U$. But $m - 1 \geq 2$ has a prime divisor $\ell$, and $v_\ell(\log(1 - m)) \geq 1$. So $c_m = 0$, a contradiction. There are infinitely many odd primes, so the span has infinite dimension. By item 2 the space $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ has finite dimension, so the two are not isomorphic.
-
-\textbf{Item 2.} By \hyperref[thm:borel-rank-theorem]{Borel's rank theorem}, $K_2(F) \otimes \mathbb{Q} = 0$ and $K_3(F) \otimes \mathbb{Q}$ has dimension $r_2$. A Milnor symbol $\{a, b, c\} \in K_3(F)$ is the product of $\{a, b\} \in K_2(F)$ with $c$, so it is zero rationally. Hence $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q} =\allowbreak{} K_3(F) \otimes \mathbb{Q}$.
-
-\textbf{Item 3.} Let $\varphi \colon \mathfrak{P}(F) \otimes \mathbb{Q} \to\allowbreak{} A/P$ be the injective map with $\varphi(\{z\}) = \mathrm{Li}_2(z)$. Its image is the span of the classes of the dilogarithms. The cobracket of $\varphi(\{z\})$ is $\log z \otimes \log(1 -\allowbreak{} z) -\allowbreak{} \log(1 -\allowbreak{} z) \otimes \log z$, which is the image of $z \wedge (1 - z)$ under the injection $a \wedge b \mapsto\allowbreak{} a \otimes b -\allowbreak{} b \otimes a$ of $\Lambda^2 F^\times \otimes \mathbb{Q}$ into $U \otimes U$. So $\varphi$ identifies the primitive part with the kernel of
-\[
-\mathfrak{P}(F) \otimes \mathbb{Q} \to \Lambda^2 F^\times \otimes \mathbb{Q}, \qquad \{z\} \mapsto z \wedge (1 - z) .
-\]
-
-This kernel is the rational Bloch group. By \hyperref[thm:suslin-bloch-group]{Suslin's theorem} the Bloch map is an isomorphism of $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ onto it. That theorem holds for every ring with many units, and an infinite field such as $F$ is one. The composite is the isomorphism of the statement, and the dimension is that of item 2.
-
-\textbf{Item 4.} Put
-\[
-A = (U \otimes U) \oplus (\mathfrak{P}(F) \otimes \mathbb{Q}), \qquad ab = (a \otimes b + b \otimes a,\, 0) .
-\]
-
-The coproduct is the identity on $U \otimes U$. On the second summand it sends $\{z\}$ to half of the antisymmetric tensor $\log z \otimes \log(1 -\allowbreak{} z) -\allowbreak{} \log(1 -\allowbreak{} z) \otimes \log z$. This respects the five-term relations because $z \wedge (1 - z)$ does. The missing symmetric half is put into the first summand:
-\[
-\mathrm{Li}_2(z) = \Bigl( -\tfrac12 \bigl( \log z \otimes \log(1 - z) + \log(1 - z) \otimes \log z \bigr),\, \{z\} \Bigr) .
-\]
-
-Then $\Delta\, \mathrm{Li}_2(z) =\allowbreak{} -\log(1 -\allowbreak{} z) \otimes \log z$. The first component of $\mathrm{Li}_2(z)$ is a product, so the class of $\mathrm{Li}_2(z)$ modulo products is that of $\{z\}$. All products lie in the first summand, so $\mathfrak{P}(F) \otimes \mathbb{Q} \to\allowbreak{} A/P$ is injective.
-
-\textbf{Item 5.} Write $z$ for $\sigma(z)$. For $q > 0$ one has $[n]_q \geq n$, so the terms of $\mathrm{Li}_2^q(z)$ are at most $1/n^2$ in absolute value when $\vert z\vert  \leq 1$. As $[n]_q \to n$, dominated convergence gives $\mathrm{Li}_2^q(z) \to\allowbreak{} \sum_{n \geq 1} z^n / n^2$. It remains to see that this series is the analytic dilogarithm $-\int_0^1 \log(1 - tz)\, dt/t$, whose imaginary part enters
-\[
-D(z) = \operatorname{Im} \mathrm{Li}_2(z) + \log|z| \, \arg(1 - z) .
-\]
-
-For $\vert z\vert  < 1$ this is the integration of the series of the logarithm term by term. For $\vert z\vert  = 1$ and $z \neq 1$, take $rz$ with $r < 1$ and let $r \to 1$: the series converges to its value at $z$ by the same bound $1/n^2$, and the integral is continuous at $z$, because $1 - z$ has positive real part and so stays off the cut of the logarithm.
-\end{proof}
-
 \begin{conjecture}[{QOU's Hecke-NF + Bring-$S_5$ infrastructure discharges Goncharov's depth-3 conjecture at $F = \mathbb{Q}(\zeta_5)$}]
   \label{conj:qou-infra-discharges-goncharov-zeta5}
   \blockannot[stubbed]{conj:qou-infra-discharges-goncharov-zeta5}{QOU.AppendixSurreals.QouInfraDischargesGoncharovZeta5}{meqou-annexes/appendix-surreals/qou-infra-discharges-goncharov-zeta5.md}
-  \uses{prop:depth-2-identification-bloch-suslin, meqou-standard-model:rem:conway-kt-vol-injectivity-test, thm:complex-volume-finite-volume}
-The depth-two dilogarithms are described by a proved result: \hyperref[prop:depth-2-identification-bloch-suslin]{their primitive part is $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$}. The depth-3 case requires Goncharov's motivic conjecture. The proposal is that QOU's infrastructure discharges Goncharov's conjecture for $F = \mathbb{Q}(\zeta_5)$. The motivic setting for polylogarithm values at $N$-th roots of unity, here $N = 5$, is the motivic fundamental group of $\mathbb{P}^1 \setminus \{0, \infty, \mu_N\}$, constructed in the category of mixed Tate motives over $\mathbb{Z}[\zeta_N, 1/N]$ in \cite[§5]{deligne-goncharov2005}.
+  \uses{meqou-geometry-and-mass:prop:bloch-suslin-depth-two-models, meqou-standard-model:rem:conway-kt-vol-injectivity-test, meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume}
+The depth-two dilogarithms are described by a proved result: their primitive part is $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$. The depth-3 case requires Goncharov's motivic conjecture. The proposal is that QOU's infrastructure discharges Goncharov's conjecture for $F = \mathbb{Q}(\zeta_5)$. The motivic setting for polylogarithm values at $N$-th roots of unity, here $N = 5$, is the motivic fundamental group of $\mathbb{P}^1 \setminus \{0, \infty, \mu_N\}$, constructed in the category of mixed Tate motives over $\mathbb{Z}[\zeta_N, 1/N]$ in \cite[§5]{deligne-goncharov2005}.
 
 Goncharov's conjecture asserts $K_5^{\mathrm{ind}}(F) \otimes \mathbb{Q} \cong\allowbreak{} \mathfrak{B}_3(F) \otimes \mathbb{Q}$, with $\mathfrak{B}_3(F)$ the weight-3 Bloch group modulo the 22-term relation. For $F = \mathbb{Q}(\zeta_5)$, Borel gives $\dim_\mathbb{Q} K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q} =\allowbreak{} 2$. The Goncharov regulator maps this rank-2 space into $\mathcal{P}_3 / \mathcal{P}_2$ over $\mathbb{Q}(\zeta_5)$.
 
@@ -6911,7 +6349,7 @@ The reduced target for QOU is to prove that $\{\mathrm{Li}_3(\zeta_5^k) : k =\al
 See \hyperref[tbl:qou-infra-discharges-goncharov-zeta5-table1-data]{Table 1}.
 
 \textbf{First route: relations from Hecke reduced words.}
-A relation between depth-3 periods over $\mathbb{Q}(\zeta_5)$ would have to come from an equality of Hecke reduced words whose trace evaluations are trilogarithm values. Pairs of knots with the same Jones polynomial do not supply such relations: the volume and the Chern–Simons invariant of a hyperbolic knot are the two parts of \hyperref[thm:complex-volume-finite-volume]{a single Rogers dilogarithm value on the extended Bloch group}, so any relation between them is a relation in weight $2$ and says nothing about $K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$. No family of reduced-word equalities with trilogarithm values is known here, so this route has no source of relations at present.
+A relation between depth-3 periods over $\mathbb{Q}(\zeta_5)$ would have to come from an equality of Hecke reduced words whose trace evaluations are trilogarithm values. Pairs of knots with the same Jones polynomial do not supply such relations: the volume and the Chern–Simons invariant of a hyperbolic knot are the two parts of a single Rogers dilogarithm value on the extended Bloch group, so any relation between them is a relation in weight $2$ and says nothing about $K_5^{\mathrm{ind}}(\mathbb{Q}(\zeta_5)) \otimes \mathbb{Q}$. No family of reduced-word equalities with trilogarithm values is known here, so this route has no source of relations at present.
 
 \textbf{Second route — direct construction of the 22-term-style relation.}
 Express Goncharov's 22-term relation restricted to $z \in \{\zeta_5^k\}$ as an element $G_{22}(\zeta_5) \in \mathbb{Q}\langle \mathrm{Li}_3(\zeta_5), \mathrm{Li}_3(\zeta_5^2), \ldots \rangle$ that equals $0$ modulo $\mathcal{P}_2$. Find a Hecke element $\beta \in H_n(q)$ such that $\tau_{\mathrm{arch}}(\mathrm{tr}_M(\beta))$ at $q \to \zeta_5$ equals $G_{22}(\zeta_5)$, and the Hecke NF of $\beta$ reduces to the identity element modulo depth-$\leq 2$ terms. Then $\mathrm{tr}_M(\beta) =\allowbreak{} 0 \pmod{\text{depth} \leq 2}$, so $G_{22}(\zeta_5) = 0$ in $\mathcal{P}_3 / \mathcal{P}_2$ by NF reduction alone.
@@ -6968,48 +6406,7 @@ Joint Galois $\times$ braid action (The bar involution and the braid action on t
 \phantomsection\label{prose:intro-surreal-b1-theorem-rows}
 This section uses \emph{$q$-Geometry} and \emph{Post-Wall Archimedean Period and Three-Calibration Realisation}.
 
-The previous subsection reduces the depth correspondence to statements about $K$-groups; this one tests it knot family by knot family, which is where cited theorems can do the work. The depth-two limit, the sign theorem, the limit theorem in weight $n$, the figure-eight trace evaluation and the torus-knot rows are proved; the hyperbolic rows are stated as a conjecture with an argument that names the inputs it still needs. The \hyperref[prop:b1-soft-sharpness-theorem]{first result} says that the $q$-dilogarithm at a non-real shape or its inverse, corrected by a product of depth-one functions, has a non-zero limit, by Borel's rank bound and the positivity of the volume of an ideal tetrahedron. In higher weight, a \hyperref[prop:single-valued-polylog-sign]{sign theorem} shows that the single-valued polylogarithm of even weight vanishes only on the real line, and a \hyperref[prop:depth-n-polylog-limit]{limit theorem} shows that it is the limit of the $q$-polylogarithm of weight $n$, up to products. At the figure-eight knot the braid-side input is a \hyperref[prop:b1-figure-8-row-theorem]{proved trace evaluation}, whose classical limit is the hyperbolic volume; it is also the value of a \hyperref[rem:b1-figure-8-row-depth-reading]{generator of $K_3^{\mathrm{ind}}(\mathbb{Q}(\zeta_6)) \otimes \mathbb{Q}$}. On the \hyperref[prop:b1-torus-knot-rows-theorem]{torus-knot rows} the volume vanishes because torus knots are not hyperbolic, and the Chern--Simons values are rational multiples of $\pi^2$, which are products of two depth-one periods; Kashaev and Tirkkonen proved the volume conjecture for torus knots. The \hyperref[conj:b1-hyperbolic-rows-theorem]{hyperbolic rows} reduce to the Volume Conjecture, which is proved at the Borromean rings and the Whitehead link.
-
-\begin{proposition}[{The depth-two limit at a non-real shape parameter is not zero}]
-  \label{prop:b1-soft-sharpness-theorem}
-  \blockannot[drafted]{prop:b1-soft-sharpness-theorem}{QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero}{meqou-annexes/appendix-surreals/b1-soft-sharpness-theorem.md}
-  \uses{thm:borel-rank-theorem}
-Let $F$ be a number field, $\sigma \colon F \to \mathbb{C}$ an embedding, and $z \in F$ such that $\sigma(z)$ is not real. Let $D$ be the Bloch–Wigner function and $\mathrm{Li}_2^q(x) =\allowbreak{} \sum_{n \geq 1} x^n / (n\,[n]_q)$.
-
-\begin{enumerate}
-  \item For every $n \geq 2$ the indecomposable part of $K_{2n-1}(F) \otimes \mathbb{Q}$ has finite dimension at least $1$.
-  \item If $\vert \sigma(z)\vert  \leq 1$, then, for $x = \sigma(z)$,
-\end{enumerate}
-\[
-\lim_{q \to 1} \bigl( \operatorname{Im} \mathrm{Li}_2^q(x) + \log|x| \, \arg(1 - x) \bigr) = D(\sigma(z)) .
-\]
-
-\begin{enumerate}
-  \item If $\vert \sigma(z)\vert  \geq 1$, the same limit for $x = \sigma(z)^{-1}$ is $-D(\sigma(z))$.
-  \item $D(\sigma(z)) \neq 0$.
-\end{enumerate}
-
-The case of interest is the shape $z_K$ of an ideal tetrahedron of positive volume in a hyperbolic knot complement, with $F = \mathbb{Q}(z_K)$. There the $q$-dilogarithm at the shape, or at its inverse if $\vert z_K\vert  > 1$, corrected by a product of two functions of depth one, has a non-zero limit as $q \to 1$. For real $\sigma(z)$ the function $D$ vanishes, so item 4 fails there.
-
-This does not prove the soft-sharpness half of the depth correspondence, which asks for more even at $n = 2$: that the period obtained in the limit is not a period of depth at most $n - 1$. That is a transcendence statement of the type of the period conjecture, and a non-zero real number does not give it. For $n \geq 3$ the analogue of $D$ is the single-valued polylogarithm $D_n$. For every even $n$ its value at every non-real number is \hyperref[prop:single-valued-polylog-sign]{non-zero}. For odd $n \geq 3$ this holds at the shapes $\zeta_6$ and $i$, but $D_n$ vanishes at some non-real numbers. For every $n \geq 2$ the value $D_n(\sigma(z))$ is the \hyperref[prop:depth-n-polylog-limit]{limit attached to the $q$-polylogarithm of weight $n$}, up to products with powers of $\log\vert \sigma(z)\vert $.
-\end{proposition}
-
-\begin{proof}[{Proof: the depth-two limit at a non-real shape parameter is not zero}]
-  \label{prf:b1-soft-sharpness-theorem}
-  \blockannot[drafted]{prf:b1-soft-sharpness-theorem}{}{meqou-annexes/appendix-surreals/b1-soft-sharpness-theorem-proof.md}
-  \uses{prop:b1-soft-sharpness-theorem, prop:depth-2-identification-bloch-suslin, thm:borel-rank-theorem, meqou-geometry-and-mass:thm:ideal-tetrahedron-volume}
-A non-real embedding is used twice. It gives $F$ a complex place, which makes the $K$-groups non-zero, and it gives an ideal tetrahedron of shape $\sigma(z)$, whose volume makes the limit non-zero.
-
-\textbf{Item 1.} The embedding $\sigma$ and its complex conjugate are different, because they differ at $z$. So $F$ has $r_2 \geq 1$ pairs of complex-conjugate embeddings. By \hyperref[thm:borel-rank-theorem]{Borel's rank theorem}, $K_{2n-1}(F) \otimes \mathbb{Q}$ has dimension $r_2$ when $n$ is even and $r_1 + r_2$ when $n$ is odd, which is at least $1$ in both cases. A product of positive degree that lands in the odd degree $2n - 1$ has a factor in some $K_{2m}(F)$ with $m \geq 1$, and these groups are zero rationally by the same theorem. So nothing is decomposable, and the indecomposable part has the full dimension.
-
-\textbf{Items 2 and 3.} Item 2 is the limit in the \hyperref[prop:depth-2-identification-bloch-suslin]{description of the depth-two dilogarithms}: a non-real number is neither $0$ nor $1$. If $\vert \sigma(z)\vert  \geq 1$, the inverse lies in the closed unit disc, where the same limit applies, and $D(1/x) = -D(x)$.
-
-\textbf{Item 4.} Let $x = \sigma(z)$ and suppose first that $\operatorname{Im} x > 0$. The triangle with vertices $0, 1, x$ has angles $\alpha, \beta, \gamma > 0$ with $\alpha + \beta + \gamma = \pi$, and the volume of an ideal tetrahedron gives
-\[
-D(x) = \Lambda(\alpha) + \Lambda(\beta) + \Lambda(\gamma), \qquad \Lambda(\theta) = -\int_0^\theta \log|2 \sin t| \, dt ,
-\]
-the volume of the ideal tetrahedron with vertices $0, 1, \infty, x$. The sum is never negative on triples of non-negative angles with sum $\pi$. Now fix $\beta$ and change $\alpha$ and $\gamma$ by opposite amounts. Along such a segment the sum is strictly concave: its value at the midpoint is greater than the mean of its values at the ends. Every triple of positive angles is the midpoint of such a segment, and the mean at the ends is at least $0$. So $D(x) > 0$. If $\operatorname{Im} x < 0$, then $D(x) = -D(\bar x) < 0$.
-\end{proof}
+The previous subsection reduces the depth correspondence to statements about $K$-groups; this one tests it knot family by knot family, which is where cited theorems can do the work. The depth-two limit, the sign theorem, the limit theorem in weight $n$, the figure-eight trace evaluation and the torus-knot rows are proved; the hyperbolic rows are stated as a conjecture with an argument that names the inputs it still needs. The first result says that the $q$-dilogarithm at a non-real shape or its inverse, corrected by a product of depth-one functions, has a non-zero limit, by Borel's rank bound and the positivity of the volume of an ideal tetrahedron. In higher weight, a \hyperref[prop:single-valued-polylog-sign]{sign theorem} shows that the single-valued polylogarithm of even weight vanishes only on the real line, and a \hyperref[prop:depth-n-polylog-limit]{limit theorem} shows that it is the limit of the $q$-polylogarithm of weight $n$, up to products. At the figure-eight knot the braid-side input is a \hyperref[prop:b1-figure-8-row-theorem]{proved trace evaluation}, whose classical limit is the hyperbolic volume; it is also the value of a \hyperref[rem:b1-figure-8-row-depth-reading]{generator of $K_3^{\mathrm{ind}}(\mathbb{Q}(\zeta_6)) \otimes \mathbb{Q}$}. On the \hyperref[prop:b1-torus-knot-rows-theorem]{torus-knot rows} the volume vanishes because torus knots are not hyperbolic, and the Chern--Simons values are rational multiples of $\pi^2$, which are products of two depth-one periods; Kashaev and Tirkkonen proved the volume conjecture for torus knots. The \hyperref[conj:b1-hyperbolic-rows-theorem]{hyperbolic rows} reduce to the Volume Conjecture, which is proved at the Borromean rings and the Whitehead link.
 
 \begin{proposition}[{Where the single-valued polylogarithm vanishes}]
   \label{prop:single-valued-polylog-sign}
@@ -7060,7 +6457,7 @@ Let $n \ge 2$. For $q > 0$ let $[k]_q =\allowbreak{} q^{k-1} +\allowbreak{} q^{k
 \[
   \mathrm{Li}_m^q(z) = \sum_{k \ge 1} \frac{z^k}{k^{m-b}\,[k]_q^{\,b}}, \qquad 0 \le b \le m .
 \]
-For $m = 2$ and $b = 1$ it is the $q$-dilogarithm of the \hyperref[prop:b1-soft-sharpness-theorem]{depth-two limit}. In each weight $m \le n$ choose one value of $b$. Let $c = (c_0, \dots, c_n)$ be real numbers with $c_0 = 1$, and write $\Re_n$ for the imaginary part if $n$ is even and for the real part if $n$ is odd. For $0 < \vert z\vert  \le 1$ let
+For $m = 2$ and $b = 1$ it is the $q$-dilogarithm of the depth-two limit. In each weight $m \le n$ choose one value of $b$. Let $c = (c_0, \dots, c_n)$ be real numbers with $c_0 = 1$, and write $\Re_n$ for the imaginary part if $n$ is even and for the real part if $n$ is odd. For $0 < \vert z\vert  \le 1$ let
 \[
   f_c^q(z) = \Re_n\Bigl(\mathrm{Li}_n^q(z) + \sum_{r=1}^{n-1} c_r (\log|z|)^r\, \mathrm{Li}_{n-r}^q(z) + c_n (\log|z|)^n\Bigr),
 \]
@@ -7181,7 +6578,7 @@ All dependence on $q$ has cancelled. The number $\mathrm{Li}_2^q(\zeta_6)$ is a 
 \phantomsection\label{rem:b1-figure-8-row-depth-reading}\begin{proposition}[{Period depths at the torus-knot rows}]
   \label{prop:b1-torus-knot-rows-theorem}
   \blockannot[compiled]{prop:b1-torus-knot-rows-theorem}{QOU.AppendixSurreals.B1TorusKnotRowsTheorem.b1_torus_knot_rows}{meqou-annexes/appendix-surreals/b1-torus-knot-rows-theorem.md}
-  \uses{meqou-geometry-and-mass:prop:torus-links-not-hyperbolic, thm:complex-volume-finite-volume, meqou-standard-model:thm:torus-knot-kashaev-invariants}
+  \uses{meqou-geometry-and-mass:prop:torus-links-not-hyperbolic, meqou-geometry-and-mass:thm:finite-volume-rogers-complex-volume, meqou-standard-model:thm:torus-knot-kashaev-invariants}
 At every torus knot the volume and the Chern–Simons values lie in the step of the period filtration that the GS-depth $\leftrightarrow$ Goncharov period-depth correspondence predicts, and this needs no part of Goncharov's or Beilinson's conjectures. Here $\mathcal{P}_\bullet$ is the complex version of the filtration, so that $i\pi = \log(-1)$ belongs to it.
 
 Among the Bring-natural torus-knot generators of Bring-embeddable knots: genus-bounded table and per-knot witness targets for the depth correspondence, seven entries naming six distinct knots since $T(2, 5) \cong T(5, 2)$:
@@ -7190,7 +6587,7 @@ Among the Bring-natural torus-knot generators of Bring-embeddable knots: genus-b
 \]
 none are hyperbolic, because torus links are not hyperbolic. Thus, the volume is zero for each: $\mathrm{Vol}(T(p, q)) = 0$ in $\mathcal{P}_2 / \mathcal{P}_1$. This depth-2 row of the depth correspondence holds trivially.
 
-The remaining content is the Chern–Simons invariant, which has depth 2 like the volume: for a hyperbolic knot the number $i(\mathrm{Vol}(K) +\allowbreak{} i\,\mathrm{CS}(K))$ is \hyperref[thm:complex-volume-finite-volume]{a single value of the Rogers dilogarithm on the extended Bloch group}, and here it is elementary. A torus knot has no hyperbolic structure to single out one representation, so the invariant is evaluated on each of the $(p-1)(q-1)/2$ components of irreducible $\mathrm{SL}(2, \mathbb{C})$-characters, at the characters whose meridian has trace $\pm 2$. Such a component meets the abelian characters at two points, indexed by integers $0 < k < pq$ divisible by neither $p$ nor $q$. Up to the sign, which depends on orientation conventions, its value is \cite{dubois-kashaev2007}
+The remaining content is the Chern–Simons invariant, which has depth 2 like the volume: for a hyperbolic knot the number $i(\mathrm{Vol}(K) +\allowbreak{} i\,\mathrm{CS}(K))$ is a single value of the Rogers dilogarithm on the extended Bloch group, and here it is elementary. A torus knot has no hyperbolic structure to single out one representation, so the invariant is evaluated on each of the $(p-1)(q-1)/2$ components of irreducible $\mathrm{SL}(2, \mathbb{C})$-characters, at the characters whose meridian has trace $\pm 2$. Such a component meets the abelian characters at two points, indexed by integers $0 < k < pq$ divisible by neither $p$ nor $q$. Up to the sign, which depends on orientation conventions, its value is \cite{dubois-kashaev2007}
 \[
   \mathrm{CS}_k(T(p, q)) = -\frac{k^2}{p q} \cdot \pi^2 \pmod{\pi^2 \mathbb{Z}}.
 \]
@@ -7340,8 +6737,8 @@ The rows above have different strengths, so this subsection collects them. The \
 Layer & Status & Discharger \\
 \midrule
 \textbf{Inclusion} $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$, all $n$ & \textbf{theorem} & regulator definition \\
-\textbf{Soft sharpness}, all $n$, Bring-natural $F$ & conjectural; at $n = 2$ the limit $D(z_K) \neq 0$ is a \textbf{theorem}, and its independence of the depth-one periods is open; the single-valued polylogarithm $D_n(z_K)$ is \hyperref[prop:single-valued-polylog-sign]{non-zero} for even $n$ and, at $\zeta_6$, $i$ and $\zeta_5$, for every $n \geq 2$, and it is the \hyperref[prop:depth-n-polylog-limit]{limit of the $q$-polylogarithm of weight $n$} up to products & \hyperref[prop:b1-soft-sharpness-theorem]{The depth-two limit at a non-real shape parameter is not zero} \\
-\textbf{Strong sharpness, depth 2}, any $F$ & \textbf{theorem} for the classes modulo products: the primitive part is $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$; for the real periods open & \hyperref[prop:depth-2-identification-bloch-suslin]{Dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$} \\
+\textbf{Soft sharpness}, all $n$, Bring-natural $F$ & conjectural; at $n = 2$ the limit $D(z_K) \neq 0$ is a \textbf{theorem}, and its independence of the depth-one periods is open; the single-valued polylogarithm $D_n(z_K)$ is \hyperref[prop:single-valued-polylog-sign]{non-zero} for even $n$ and, at $\zeta_6$, $i$ and $\zeta_5$, for every $n \geq 2$, and it is the \hyperref[prop:depth-n-polylog-limit]{limit of the $q$-polylogarithm of weight $n$} up to products & The depth-two limit at a non-real shape parameter is not zero \\
+\textbf{Strong sharpness, depth 2}, any $F$ & \textbf{theorem} for the classes modulo products: the primitive part is $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$; for the real periods open & Dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ \\
 \textbf{figure-8 row} & trace evaluation and class: \textbf{theorem}; independence of the depth-one periods: open & \hyperref[prop:b1-figure-8-row-theorem]{The trace evaluation at the figure-8 row}; \hyperref[rem:b1-figure-8-row-depth-reading]{its depth reading} \\
 \textbf{7 torus-knot rows} & \textbf{theorem} on the depth of the periods, from cited inputs & \hyperref[prop:b1-torus-knot-rows-theorem]{Period depths at the torus-knot rows} (+ Kashaev–Tirkkonen) \\
 \textbf{Borromean row} & \textbf{theorem} & \hyperref[conj:b1-hyperbolic-rows-theorem]{The depth correspondence conditionally reduces to the Volume Conjecture at Borromean rings} (+ van der Veen 2008) \\
@@ -10757,7 +10154,7 @@ sum identity & — & $\sum y_\lambda d_\lambda = 1$ & $\sum w_\lambda(1) = 1$ & 
 The $y_\lambda$ vector $(1/2, 1/4, 0)$ is not uniform and $y_{(1^3)} = 0$ identically (Temperley–Lieb quotient — Jones factors through TL). The Wenzl-bridge $y_\lambda = w_\lambda(q)$ fails at $\lambda = (2,1)$ here ($1/4 \neq 2/3$) because the bridge identity uses a different (non-Jones, Schur-element) normalisation of $y_\lambda$. They coincide on the self-conjugate stratum after matching normalisation conventions. When in doubt, one cites the source proposition.
   \item \textbf{$\check{q}$} (q-háček, meaning "little hook" in Czech) = spinor information rate satisfying $\check{q}^2 = q$. This is the eigenvalue of the elementary half-twist on the spin-½ fundamental rep of $\mathrm{SU}_q(2)$. One reserves it exclusively for this purpose. The háček diacritic encodes the relation $\check{q}^2 = q$ in the glyph, making every occurrence self-documenting. The relation to $q$ is exactly analogous to $i$ vs $-1$. The spinor rate $\check{q}$ opens up the 2-D spinor (spin-½) representation from the 1-D adjoint (spin-1) representation. Older text writes $r$ for this; one reserves $r$ for radius / generic-real contexts. One never uses $r$ or $t$ for $\check{q}$ ($t$ clashes with the $V_K(t)$ knot variable and with time-like usage). One reserves $\iota$ for involution / inclusion.
   \item \textbf{$u$} = LP shadow-price $u_\lambda, u_0$ (Schrijver convention for operator-selection LP dual variables, see Table 3 row 15) or the $Q_\beta$ precision-ladder step variable $u_{\text{ladder}} = b\,\hbar_q^2$ with $Q_\beta =\allowbreak{} Q_{\text{base}} \prod_k (1 +\allowbreak{} c_k\,u_{\text{ladder}}^k)$, $b$ the Hoefsmit coupling and $\hbar_q = (q-1)/q$. At $q_0$, $u_{\text{ladder}} \approx 0.00852$. The older Habiro convention writing $u$ for $\check{q}$ is not used. The Habiro-ring expansion is written as $\mathrm{tr}_M =\allowbreak{} \sum_m a_m(\check{q})\,(\check{q};\check{q})_m / D(\check{q})$ with $\check{q}$ the spinor rate above. When a computation uses both the ladder step and either the LP shadow-price $u_\lambda$ or the older Habiro $u$, the ladder variable is written $u_{\text{ladder}}$ to keep contexts unambiguous.
-  \item \textbf{"Borel"} = three unrelated senses, never to be cross-linked: (i) the Lie-theoretic \textbf{Borel subalgebra} (Armand Borel) of the $q$-oper chapter (\href{speculative-open-problems:def:q-oper}{$q$-Oper}); (ii) the K-theoretic \textbf{Borel regulator} (Armand Borel, 1977) of \href{../appendix-surreals/borel-partial-resolution.md}{Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence} and \href{../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md}{Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)}; (iii) \textbf{Écalle–Borel resummation} (Émile Borel) — the Borel transform $\mathcal{B}$, lateral/median Laplace–Borel sums, alien derivatives $\Delta_\omega$ (\href{../appendix-surreals/ecalle-borel-resummation.md}{Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums}). Resummation statements bear neither on regulator transcendence (ℚ-linear independence of volumes) nor on flag/oper data; conflating the senses is a notation violation.
+  \item \textbf{"Borel"} = three unrelated senses, never to be cross-linked: (i) the Lie-theoretic \textbf{Borel subalgebra} (Armand Borel) of the $q$-oper chapter (\href{speculative-open-problems:def:q-oper}{$q$-Oper}); (ii) the K-theoretic \textbf{Borel regulator} (Armand Borel, 1977) of \href{../../meqou-geometry-and-mass/mass-endomorphism/bring-natural-field-k-ranks.md}{Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence} and \href{../../meqou-empirics/predicted-spectra/borel-zagier-qou-volumes.md}{Rational linear independence of QOU hyperbolic volumes (Borel--Zagier)}; (iii) \textbf{Écalle–Borel resummation} (Émile Borel) — the Borel transform $\mathcal{B}$, lateral/median Laplace–Borel sums, alien derivatives $\Delta_\omega$ (\href{../appendix-surreals/ecalle-borel-resummation.md}{Écalle–Borel resummation: the Borel transform $\mathcal{B}$ and its lateral and median sums}). Resummation statements bear neither on regulator transcendence (ℚ-linear independence of volumes) nor on flag/oper data; conflating the senses is a notation violation.
   \item \textbf{$\ell$} = Wenzl principal-specialisation length (number of points in $s_\lambda(1, q^2, \ldots, q^{2(\ell-1)})$). Older text writes $r_W$ for this quantity.
   \item \textbf{$\mathcal{A}$ vs $\mathcal{B}_K$ — two different braids, never both called "the atomic braid" or both written $\mathcal{A}$.} $\mathcal{A} \in H_{A+Z}(q)$ is the \textbf{neutral atom}: $Z$ protons, $N$ neutrons and $Z$ \textbf{electrons} on $A + Z$ strands, with the six crossing types of \href{../../meqou-standard-model/knots-particles-confinement/atomic-braid.md}{Atomic braid $H_{A+Z}(q)$} including the three electronic ones ($\mathfrak{p}e$, $\mathfrak{n}e$, $ee$). $\mathcal{B}_K \in H_{3A}(q)$ is the \textbf{electron-free nuclear core} — three quark strands per nucleon, no electron content — and keeps the entry it already has in Table 3. They are not two conventions for one object: $H_{A+Z}$ cannot hold the $3A$ word at any $A$ (the proton's word needs $3$ strands and $A+Z$ gives it $2$), and $A+Z < 3A$ strictly for every $Z \geq 1$. \textbf{Convention: $\mathcal{A}$ denotes the $A+Z$ neutral-atom braid; a $3A$ nuclear-core element is written $\mathcal{B}_K$ and never $\mathcal{A}$.} The derived atom is a third object: its six steps place three quark strands on each nucleon and one strand on each electron, so it lies in $H_{3A+Z}(q)$, and it is written \textbackslash\{\}mathcal\{A\}\textasciicircum{}\{\textbackslash\{\}mathrm\{der\}\}$(Z, N)$. Its electron-free part after step 5 is $\mathcal{B}_K$. On the recorded $\Phi_3$ column of the $Z=1$–$20$ mass table, the $A+Z$ strand count reproduces all $19$ rows parameter-free whereas the nucleon-only, $3A$, and $3A+Z$ counts reproduce none.
   \item One does not use numerical $q \approx 1.110$ (or any specific value of the aether deformation parameter) outside the introduction, Information-Theoretic Perspectives (for falsifiability computations), and Physical Observations. Geometry chapters use symbolic $q$.
@@ -11456,7 +10853,13 @@ Each rule of the completed \hyperref[rem:glossary-groebner-shirshov-basis]{Gröb
 \phantomsection\label{prose:intro-glossary-std-groups}
 Associative composition laws with identity and inverses capture discrete and continuous symmetries from finite permutation groups to Lie groups and group actions on manifolds or module spaces. Quotients by normal subgroups, centralizers, and semidirect products organize stabilizer chains and Galois or covering transformations throughout the text.
 
-\phantomsection\label{rem:glossary-monoid}\phantomsection\label{rem:glossary-group}\phantomsection\label{rem:glossary-abelian-group}\phantomsection\label{rem:glossary-subgroup}\phantomsection\label{rem:glossary-normal-subgroup}\phantomsection\label{rem:glossary-cyclic-group}\phantomsection\label{rem:glossary-group-homomorphism}\phantomsection\label{rem:glossary-group-action}\phantomsection\label{rem:glossary-orbit}\phantomsection\label{rem:glossary-stabilizer}\phantomsection\label{rem:glossary-symmetric-group}\phantomsection\label{rem:glossary-groupoid}\phantomsection\label{rem:glossary-lie-group}\section{Glossary of standard terms: linear algebra and representations}
+\phantomsection\label{rem:glossary-monoid}\begin{remark}[{Group}]
+  \label{rem:glossary-group}
+  \blockannot[drafted]{rem:glossary-group}{}{meqou-annexes/notation/glossary-group.md}
+\textbf{\defterm{group}{Group}.} A group is a monoid in which every element $g$ has an inverse $g^{-1}$ with $g^{-1} g = 1$.
+\end{remark}
+
+\phantomsection\label{rem:glossary-abelian-group}\phantomsection\label{rem:glossary-subgroup}\phantomsection\label{rem:glossary-normal-subgroup}\phantomsection\label{rem:glossary-cyclic-group}\phantomsection\label{rem:glossary-group-homomorphism}\phantomsection\label{rem:glossary-group-action}\phantomsection\label{rem:glossary-orbit}\phantomsection\label{rem:glossary-stabilizer}\phantomsection\label{rem:glossary-symmetric-group}\phantomsection\label{rem:glossary-groupoid}\phantomsection\label{rem:glossary-lie-group}\section{Glossary of standard terms: linear algebra and representations}
 \label{sec:glossary-std-linear}
 \sectionannot{sec:glossary-std-linear}
 \phantomsection\label{prose:intro-glossary-std-linear}
@@ -11474,7 +10877,13 @@ Modules and vector spaces over rings or fields support linear maps, tensor produ
 \textbf{\defterm{determinant}{Determinant}.} The determinant of a square matrix $A$ over a commutative ring is $\det A =\allowbreak{} \sum_{\sigma} \operatorname{sgn}(\sigma) \prod_i A_{\sigma(i), i}$, the sum over all permutations $\sigma$ of the index set.
 \end{remark}
 
-\phantomsection\label{rem:glossary-eigenvalue}\phantomsection\label{rem:glossary-positive-semidefinite}\phantomsection\label{rem:glossary-representation}\phantomsection\label{rem:glossary-inner-product-space}\phantomsection\label{rem:glossary-hilbert-space}\section{Glossary of standard terms: combinatorics and number theory}
+\begin{remark}[{Eigenvalue}]
+  \label{rem:glossary-eigenvalue}
+  \blockannot[drafted]{rem:glossary-eigenvalue}{}{meqou-annexes/notation/glossary-eigenvalue.md}
+\textbf{\defterm{eigenvalue}{Eigenvalue}.} A scalar $a$ is an eigenvalue of a linear endomorphism $f$ when there is a nonzero vector $v$ with $f(v) = a v$, that is, when the kernel of $f - a$ is nonzero.
+\end{remark}
+
+\phantomsection\label{rem:glossary-positive-semidefinite}\phantomsection\label{rem:glossary-representation}\phantomsection\label{rem:glossary-inner-product-space}\phantomsection\label{rem:glossary-hilbert-space}\section{Glossary of standard terms: combinatorics and number theory}
 \label{sec:glossary-std-numbers}
 \sectionannot{sec:glossary-std-numbers}
 \phantomsection\label{prose:intro-glossary-std-numbers}
@@ -11952,8 +11361,8 @@ thm & Basepoint-free aether coalgebra as a flat observer coend colimit & Ch 4 & 
 thm & BCS particle-number variance positivity, single-shell Racah--Lipkin--Nogami seniority-zero exactness, sub-critical pairing stabilization, species-resolved four-parity steps, shared-$A$-core quadratic shape relaxation, and Pauli pair-core $Q_\alpha$ blocking & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference/QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference.lipkin_nogami_isobaric_and_alpha_package}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Lipkin\allowbreak{}Nogami\allowbreak{}Isobaric\allowbreak{}And\allowbreak{}Alpha\allowbreak{}Difference.\allowbreak{}lipkin\_\allowbreak{}nogami\_\allowbreak{}isobaric\_\allowbreak{}and\_\allowbreak{}alpha\_\allowbreak{}package}} \\
 thm & Behrens--B"uhring uniform-sphere $1\mathrm{u}$ shape-factor enhancement, Wigner $\mathrm{SU}(4)$ $+16$ linear-cusp excess, and rank-$2$ Fermi-hop / radial-star $Q_{\beta^-}$ telescoping & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade/QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.composite_beta_shape_and_benchmark_package}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Composite\allowbreak{}Beta\allowbreak{}Shape\allowbreak{}And\allowbreak{}Benchmark\allowbreak{}Upgrade.\allowbreak{}composite\_\allowbreak{}beta\_\allowbreak{}shape\_\allowbreak{}and\_\allowbreak{}benchmark\_\allowbreak{}package}} \\
 thm & Binding closure, conditional on the body-order series and the per-term mass identity & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.BindingClosureConditional/QOU.Mass.binding_closure_conditional}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}binding\_\allowbreak{}closure\_\allowbreak{}conditional}} \\
-\hyperref[thm:borel-rank-theorem]{thm} & Borel's rank theorem for orders in number fields & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MathlibExt.BorelRankFields/KTheory.borel_rank_theorem}{\texttt{KTheory.\allowbreak{}borel\_\allowbreak{}rank\_\allowbreak{}theorem}} \\
-\hyperref[thm:borel-regulator-bloch-wigner]{thm} & Borel's regulator on $K_3$ is the Bloch–Wigner function & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BorelBlochWigner/IsNumberOrder.borel_regulator_eq_blochWigner}{\texttt{Is\allowbreak{}Number\allowbreak{}Order.\allowbreak{}borel\_\allowbreak{}regulator\_\allowbreak{}eq\_\allowbreak{}bloch\allowbreak{}Wigner}} \\
+thm & Borel's rank theorem for orders in number fields & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MathlibExt.BorelRankFields/KTheory.borel_rank_theorem}{\texttt{KTheory.\allowbreak{}borel\_\allowbreak{}rank\_\allowbreak{}theorem}} \\
+thm & Borel's regulator on $K_3$ is the Bloch–Wigner function & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MathlibExt.BorelBlochWigner/IsNumberOrder.borel_regulator_eq_blochWigner}{\texttt{Is\allowbreak{}Number\allowbreak{}Order.\allowbreak{}borel\_\allowbreak{}regulator\_\allowbreak{}eq\_\allowbreak{}bloch\allowbreak{}Wigner}} \\
 thm & Bring $S_5$ coordinate-permutation Schur quadratic isotropy on the $A_4$ hyperplane $W_4$, parity $O(a^2 k^4)$ dispersion, and exact discrete Helmholtz Green's function correlation pole & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64/QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Bring\allowbreak{}S5\allowbreak{}Hyperplane\allowbreak{}Schur\allowbreak{}Quadratic\allowbreak{}Isotropy\allowbreak{}N64.\allowbreak{}joint\_\allowbreak{}n64\_\allowbreak{}n65\_\allowbreak{}w4\_\allowbreak{}isotropic\_\allowbreak{}dispersion\_\allowbreak{}and\_\allowbreak{}pole}} \\
 thm & Bring genus-$4$ Seifert ceiling, Chebyshev--Adams trace cabling semigroup $V_a \circ V_b = V_{ab}$, Seifert satellite Alexander factorisation of $T(2, 9)$, and derivation of $N_{\mathrm{gen}} = 3$ cabling-indecomposable generations & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.ThreeGenerationBringGenusAndAdamsCablingPrimitivity/QOU.EightfoldWay.Wall2AdamsCabling.bring_seifert_adams_primitive_generations_eq_three}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Wall2\allowbreak{}Adams\allowbreak{}Cabling.\allowbreak{}bring\_\allowbreak{}seifert\_\allowbreak{}adams\_\allowbreak{}primitive\_\allowbreak{}generations\_\allowbreak{}eq\_\allowbreak{}three}} \\
 thm & Categorical exterior-unit $\mathrm{SU}_q(2)$ trace pin, cubic Gelfand--Kirillov growth of the matrix-coefficient aether coend, and scale-chart separation of Convention U-1 from $E_0$ & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.FibreRankTwoAndE0Closure/QOU.BraidsAndKnots.FibreRankTwoAndE0Closure.fibre_rank_two_and_e0_closure_package}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Fibre\allowbreak{}Rank\allowbreak{}Two\allowbreak{}And\allowbreak{}E0\allowbreak{}Closure.\allowbreak{}fibre\_\allowbreak{}rank\_\allowbreak{}two\_\allowbreak{}and\_\allowbreak{}e0\_\allowbreak{}closure\_\allowbreak{}package}} \\
@@ -12070,7 +11479,7 @@ thm & The Borromean word is the shortest non-trivial pure zero-linking three-bra
 thm & The Casimir homotopy, Whitehead's lemmas and Weyl's theorem & Ch 13 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.LieCohomology.WhiteheadStatement/LieCohomology.whitehead_lemmas}{\texttt{Lie\allowbreak{}Cohomology.\allowbreak{}whitehead\_\allowbreak{}lemmas}} \\
 thm & The cell expansion of an observable is exhaustive and unique & Ch 32 & \texttt{QOU.\allowbreak{}Core.\allowbreak{}Cell\allowbreak{}Expansion.\allowbreak{}cell\_\allowbreak{}expansion\_\allowbreak{}exhaustive} \\
 thm & The channel ranks of the crossing & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.ChannelRanks/QOU.QuantumObservableUniverses.channel_ranks_items}{\texttt{QOU.\allowbreak{}Quantum\allowbreak{}Observable\allowbreak{}Universes.\allowbreak{}channel\_\allowbreak{}ranks\_\allowbreak{}items}} \\
-\hyperref[thm:chern-simons-exists]{thm} & The Chern–Simons invariant of a hyperbolic manifold of finite volume exists & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Existence/QOU.HyperbolicVolume.Neumann.exists_isChernSimons}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Chern\allowbreak{}Simons}} \\
+thm & The Chern–Simons invariant of a hyperbolic manifold of finite volume exists & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Existence/QOU.HyperbolicVolume.Neumann.exists_isChernSimons}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}exists\_\allowbreak{}is\allowbreak{}Chern\allowbreak{}Simons}} \\
 thm & The closure of a braid is its quantum trace & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.BraidClosureQuantumTrace/BraidKnotOctonion.BraidClosureQuantumTrace.braid_closure_is_quantum_trace}{\texttt{Braid\allowbreak{}Knot\allowbreak{}Octonion.\allowbreak{}Braid\allowbreak{}Closure\allowbreak{}Quantum\allowbreak{}Trace.\allowbreak{}braid\_\allowbreak{}closure\_\allowbreak{}is\_\allowbreak{}quantum\_\allowbreak{}trace}} \\
 thm & The coloured Jones polynomial of every twist knot & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.TwistKnotColouredJones/QOU.Mass.QuantumSl2.TwistKnot.eval_cj_twistKnot}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Quantum\allowbreak{}Sl2.\allowbreak{}Twist\allowbreak{}Knot.\allowbreak{}eval\_\allowbreak{}cj\_\allowbreak{}twist\allowbreak{}Knot}} \\
 thm & The coloured Jones polynomial of the Borromean rings & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.BorromeanColouredJonesBraid/QOU.Mass.QuantumSl2.FigureEightClosure.colouredJones_borromean}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Quantum\allowbreak{}Sl2.\allowbreak{}Figure\allowbreak{}Eight\allowbreak{}Closure.\allowbreak{}coloured\allowbreak{}Jones\_\allowbreak{}borromean}} \\
@@ -12079,8 +11488,8 @@ thm & The comodules of $\mathcal{O}_q(\mathrm{SU}(2))$ form a quantum observable
 thm & The complement of the Borromean rings is two regular ideal octahedra, with volume $8G$ & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.BorromeanComplement.BorromeanQuotient/QOU.Core.BorromeanComplement.borromean_quotient}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Borromean\allowbreak{}Complement.\allowbreak{}borromean\_\allowbreak{}quotient}} \\
 thm & The complement of the figure-eight knot is two regular ideal tetrahedra, with volume $2\,\mathrm{Cl}_2(\pi/3)$ & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.FigureEightComplement.HyperbolicStructure/QOU.Core.FigureEightComplement.figureEight_complement}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Figure\allowbreak{}Eight\allowbreak{}Complement.\allowbreak{}figure\allowbreak{}Eight\_\allowbreak{}complement}} \\
 thm & The complement of the knot $5_2$ is three ideal tetrahedra of one shape, with volume $3\,D(y)$ & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.FiveTwoComplement/QOU.Core.FiveTwoComplement.fiveTwo_complement}{\texttt{QOU.\allowbreak{}Core.\allowbreak{}Five\allowbreak{}Two\allowbreak{}Complement.\allowbreak{}five\allowbreak{}Two\_\allowbreak{}complement}} \\
-\hyperref[thm:complex-volume-rogers]{thm} & The complex volume is a value of the Rogers dilogarithm & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeRogers/QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}complex\allowbreak{}Volume\_\allowbreak{}eq\_\allowbreak{}rogers}} \\
-\hyperref[thm:complex-volume-finite-volume]{thm} & The complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ComplexVolume/QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}exists\_\allowbreak{}rogers\_\allowbreak{}eq\_\allowbreak{}complex\allowbreak{}Volume}} \\
+thm & The complex volume is a value of the Rogers dilogarithm & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeRogers/QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}complex\allowbreak{}Volume\_\allowbreak{}eq\_\allowbreak{}rogers}} \\
+thm & The complex volume of every hyperbolic manifold of finite volume is a value of the Rogers dilogarithm & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Cycle.ComplexVolume/QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}exists\_\allowbreak{}rogers\_\allowbreak{}eq\_\allowbreak{}complex\allowbreak{}Volume}} \\
 thm & The conjecture of Costin and Garoufalidis for torus knots & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.CrewPartialTheta.Corollary15.AllTorusKnots/QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Crew\allowbreak{}Partial\allowbreak{}Theta.\allowbreak{}costin\_\allowbreak{}garoufalidis\_\allowbreak{}all\_\allowbreak{}torus\_\allowbreak{}knots}} \\
 \bottomrule
 \end{tabular}
@@ -12327,7 +11736,7 @@ prop & Binding along an isobar with an isospin factor $4ZN/A^2$ is strictly conc
 prop & Binding isovector coefficient as the $W_\lambda$ chiral residue (conditional) & Ch 25 & \texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}binding\_\allowbreak{}isovector\_\allowbreak{}mirror\_\allowbreak{}from\_\allowbreak{}chiral} \\
 prop & Binding-energy error amplification: $\mathcal{A} = M_{\mathrm{atom}}/B$ & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassTheory.BindingErrorAmplification/QOU.MassTheory.BindingErrorAmplification.binding_rel_error}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Binding\allowbreak{}Error\allowbreak{}Amplification.\allowbreak{}binding\_\allowbreak{}rel\_\allowbreak{}error}} \\
 prop & Block-multiplicativity of per-generator $\hat{V}$ on the disjoint Hecke product & Ch 22 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.BlockMultiplicativityVFree/QOU.BraidKnot.block_multiplicativity_v_free}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}block\_\allowbreak{}multiplicativity\_\allowbreak{}v\_\allowbreak{}free}} \\
-\hyperref[prop:borel-partial-resolution]{prop} & Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BorelPartialResolutionKGroups/QOU.AppendixSurreals.BorelPartialResolution.borel_partial_resolution_kGroups}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}Borel\allowbreak{}Partial\allowbreak{}Resolution.\allowbreak{}borel\_\allowbreak{}partial\_\allowbreak{}resolution\_\allowbreak{}k\allowbreak{}Groups}} \\
+prop & Borel's theorem gives the $K$-group ranks of the Bring-natural fields, not the sharpness of the depth correspondence & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Observations.BorelPartialResolutionKGroups/QOU.AppendixSurreals.BorelPartialResolution.borel_partial_resolution_kGroups}{\texttt{QOU.\allowbreak{}Appendix\allowbreak{}Surreals.\allowbreak{}Borel\allowbreak{}Partial\allowbreak{}Resolution.\allowbreak{}borel\_\allowbreak{}partial\_\allowbreak{}resolution\_\allowbreak{}k\allowbreak{}Groups}} \\
 prop & Borromean $h^4 = -3/4$ derived as $(-3) \cdot (1/4)$ via R-matrix + Markov normalisation & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation/QOU.MassTheory.Backing.BorromeanH4CategoricalDerivation.borromean_h4_categorical_derivation}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Borromean\allowbreak{}H4\allowbreak{}Categorical\allowbreak{}Derivation.\allowbreak{}borromean\_\allowbreak{}h4\_\allowbreak{}categorical\_\allowbreak{}derivation}} \\
 prop & Borromean baryon $\lambda_{\text{scale}}$ exact form $5/2 + (3/4)\,h^2$ & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.Backing.LambdaScaleSubstrateForm/QOU.MassTheory.Backing.LambdaScaleSubstrateForm.lambda_scale_substrate_form}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Backing.\allowbreak{}Lambda\allowbreak{}Scale\allowbreak{}Substrate\allowbreak{}Form.\allowbreak{}lambda\_\allowbreak{}scale\_\allowbreak{}substrate\_\allowbreak{}form}} \\
 prop & Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) =\allowbreak{} (4 +\allowbreak{} h^2 -\allowbreak{} 3h^4 -\allowbreak{} h^6)/(h^2 +\allowbreak{} 4)$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon/QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.borromean_markov_trace_closed_form_complete}{\texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}Cited\allowbreak{}Borromean\allowbreak{}Connected\allowbreak{}Sum\allowbreak{}And\allowbreak{}Coend\allowbreak{}Ribbon.\allowbreak{}borromean\_\allowbreak{}markov\_\allowbreak{}trace\_\allowbreak{}closed\_\allowbreak{}form\_\allowbreak{}complete}} \\
@@ -12495,7 +11904,7 @@ prop & Diamond lemma for Gröbner--Shirshov bases over a commutative ring & Ch 7
 prop & Difference observables are formed pre-archimedean: fold commutes with the delta, the archimedean realisation does not & Ch 25 & \texttt{QOU.\allowbreak{}Particle\allowbreak{}Interactions.\allowbreak{}fold\_\allowbreak{}commutes\_\allowbreak{}sub} \\
 prop & Differences of framed $q$-integers are the Alexander polynomials of the $(2, 2n+1)$ torus knots & Ch 7 & \texttt{QOU.\allowbreak{}Braids\allowbreak{}And\allowbreak{}Knots.\allowbreak{}QInteger\allowbreak{}Alexander\allowbreak{}Torus.\allowbreak{}framed\_\allowbreak{}q\_\allowbreak{}integer\_\allowbreak{}torus\_\allowbreak{}alexander} \\
 prop & Dihedral $D_4$-action on the moduli line $\mathbb{C}^\times$ generated by $\sigma\colon q \mapsto iq$ and $\tau\colon q \mapsto q^{-1}$; golden octet as $D_4$-orbit & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.ModuliSymmetryD4/QOU.Archimedean.ModuliSymmetryD4.moduli_symmetry_d4_statement}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}Moduli\allowbreak{}Symmetry\allowbreak{}D4.\allowbreak{}moduli\_\allowbreak{}symmetry\_\allowbreak{}d4\_\allowbreak{}statement}} \\
-\hyperref[prop:depth-2-identification-bloch-suslin]{prop} & Dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.DepthTwoIdentification/QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin}{\texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}depth\_\allowbreak{}two\_\allowbreak{}identification\_\allowbreak{}bloch\_\allowbreak{}suslin}} \\
+prop & Dilogarithms modulo products and $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.DepthTwoIdentification/QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin}{\texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}depth\_\allowbreak{}two\_\allowbreak{}identification\_\allowbreak{}bloch\_\allowbreak{}suslin}} \\
 prop & Dimension of the irreducible $\mathcal{U}_q(\mathfrak{gl}_N)$-modules & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BraidKnotOctonion.QuantumGLNotRootOfUnity/QOU.SchurWeyl.QuantumGL.weyl_module_dimension}{\texttt{QOU.\allowbreak{}Schur\allowbreak{}Weyl.\allowbreak{}Quantum\allowbreak{}GL.\allowbreak{}weyl\_\allowbreak{}module\_\allowbreak{}dimension}} \\
 prop & Diquark squared-charge quadrupole $S_3$ cancellation, $\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity/QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Diquark\allowbreak{}Quadrupole\allowbreak{}Isobaric\allowbreak{}Identity.\allowbreak{}diquark\_\allowbreak{}quadrupole\_\allowbreak{}and\_\allowbreak{}cottingham\_\allowbreak{}type\_\allowbreak{}b\_\allowbreak{}package}} \\
 prop & Direct axiomatic closed form of the Markov trace for atomic-braid words in $H_n(q)$ & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.MarkovTraceAxiomaticClosedForm/QOU.BraidKnot.markov_trace_axiomatic_closed_form}{\texttt{QOU.\allowbreak{}Braid\allowbreak{}Knot.\allowbreak{}markov\_\allowbreak{}trace\_\allowbreak{}axiomatic\_\allowbreak{}closed\_\allowbreak{}form}} \\
@@ -13090,8 +12499,8 @@ prop & The centre of $\mathcal{U}_q(\mathfrak{su}(2))$ is the polynomial ring in
 \hyperref[prop:odd-torus-character-bend-strip]{prop} & The characters of three odd torus knots bend by less than 25/21 & Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance/QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance.h2_lepton_character_bend_lt_25_over_21}{\texttt{QOU.\allowbreak{}Eightfold\allowbreak{}Way.\allowbreak{}Tau\allowbreak{}Hecke\allowbreak{}Chain\allowbreak{}Higgs\allowbreak{}T28\allowbreak{}Level\allowbreak{}And\allowbreak{}Phase\allowbreak{}Invariance.\allowbreak{}h2\_\allowbreak{}lepton\_\allowbreak{}character\_\allowbreak{}bend\_\allowbreak{}lt\_\allowbreak{}25\_\allowbreak{}over\_\allowbreak{}21}} \\
 prop & The charged pion and the charged kaon have the same state & Ch 14 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.Particles.MesonPairState/QOU.StandardModel.Particles.MesonPairState.meson_pair_state}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Particles.\allowbreak{}Meson\allowbreak{}Pair\allowbreak{}State.\allowbreak{}meson\_\allowbreak{}pair\_\allowbreak{}state}} \\
 prop & The chart-transition group of $\mathbb{P}_q(V)$ is a semidirect product & Ch 4 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QuantumObservableUniverses.CategoricalChartTransitionSemidirect/QOU.ChartTransition.chart_transition_semidirect}{\texttt{QOU.\allowbreak{}Chart\allowbreak{}Transition.\allowbreak{}chart\_\allowbreak{}transition\_\allowbreak{}semidirect}} \\
-\hyperref[prop:chern-simons-orientation]{prop} & The Chern–Simons invariant changes sign with the orientation & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ExistsAddEq/QOU.HyperbolicVolume.Neumann.IsChernSimons.exists_add_eq}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}Is\allowbreak{}Chern\allowbreak{}Simons.\allowbreak{}exists\_\allowbreak{}add\_\allowbreak{}eq}} \\
-\hyperref[prop:figure-eight-chern-simons-zero]{prop} & The Chern–Simons invariant of the figure-eight knot is zero & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Existence.FigureEightExists/QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}figure\allowbreak{}Eight\_\allowbreak{}exists\_\allowbreak{}chern\allowbreak{}Simons}} \\
+prop & The Chern–Simons invariant changes sign with the orientation & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Orientation.ExistsAddEq/QOU.HyperbolicVolume.Neumann.IsChernSimons.exists_add_eq}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}Is\allowbreak{}Chern\allowbreak{}Simons.\allowbreak{}exists\_\allowbreak{}add\_\allowbreak{}eq}} \\
+prop & The Chern–Simons invariant of the figure-eight knot is zero & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.Existence.FigureEightExists/QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}figure\allowbreak{}Eight\_\allowbreak{}exists\_\allowbreak{}chern\allowbreak{}Simons}} \\
 prop & The chiral relations leave the pion decay constant free & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.PionDecayConstantUndetermined/QOU.StandardModel.PionDecayConstantUndetermined.existsUnique_solution}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Pion\allowbreak{}Decay\allowbreak{}Constant\allowbreak{}Undetermined.\allowbreak{}exists\allowbreak{}Unique\_\allowbreak{}solution}} \\
 prop & The chiral sum rules leave the $\rho$ mass free & Ch 21 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.StandardModel.RhoMassUndetermined/QOU.StandardModel.RhoMassUndetermined.rho_mass_not_function_of_decay_constant}{\texttt{QOU.\allowbreak{}Standard\allowbreak{}Model.\allowbreak{}Rho\allowbreak{}Mass\allowbreak{}Undetermined.\allowbreak{}rho\_\allowbreak{}mass\_\allowbreak{}not\_\allowbreak{}function\_\allowbreak{}of\_\allowbreak{}decay\_\allowbreak{}constant}} \\
 prop & The chirality part of the curvature-rank mass & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.MassTheory.ContentSplit/QOU.MassTheory.ContentSplit.content_split}{\texttt{QOU.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}Content\allowbreak{}Split.\allowbreak{}content\_\allowbreak{}split}} \\
@@ -13132,7 +12541,7 @@ prop & The confinement locus is open, and the active support is constant on a st
 prop & The connection defect is the jet of the coaction defect & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.PreTranscription.T2CoactionDefect/QOU.PreTranscription.T2CoactionDefect.connection_jet_of_coaction}{\texttt{QOU.\allowbreak{}Pre\allowbreak{}Transcription.\allowbreak{}T2\allowbreak{}Coaction\allowbreak{}Defect.\allowbreak{}connection\_\allowbreak{}jet\_\allowbreak{}of\_\allowbreak{}coaction}} \\
 prop & The connection matrix of the ramified binding operator is $p$-elliptic with exact theta pole divisor and closed-form cross-ratio & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.Nuclear.C1ConnectionAnalyticDischarge.ConnChiC1ConnMatrixEqClosedForm/QOU.QBeta.C1Analytic.connChi_c1ConnMatrix_eq_closedForm}{\texttt{QOU.\allowbreak{}QBeta.\allowbreak{}C1\allowbreak{}Analytic.\allowbreak{}conn\allowbreak{}Chi\_\allowbreak{}c1\allowbreak{}Conn\allowbreak{}Matrix\_\allowbreak{}eq\_\allowbreak{}closed\allowbreak{}Form}} \\
 prop & The connection on the first jets of a fibre bundle & Ch 6 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MathlibExt.VerticalConnection/MathlibExt.VerticalConnection.fibre_jet_connection}{\texttt{Mathlib\allowbreak{}Ext.\allowbreak{}Vertical\allowbreak{}Connection.\allowbreak{}fibre\_\allowbreak{}jet\_\allowbreak{}connection}} \\
-\hyperref[prop:chern-simons-exact-constant]{prop} & The constant in Neumann's formula for a triangulation with ordered vertices & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeExact/QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}complex\allowbreak{}Volume\_\allowbreak{}eq\_\allowbreak{}rogers\_\allowbreak{}exact}} \\
+prop & The constant in Neumann's formula for a triangulation with ordered vertices & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.HyperbolicVolume.Neumann.ComplexVolumeExact/QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact}{\texttt{QOU.\allowbreak{}Hyperbolic\allowbreak{}Volume.\allowbreak{}Neumann.\allowbreak{}complex\allowbreak{}Volume\_\allowbreak{}eq\_\allowbreak{}rogers\_\allowbreak{}exact}} \\
 prop & The content generating function $C_n(q) =\allowbreak{} \sum_\lambda f^\lambda q^{\mathrm{content}(\lambda)}$ is palindromic and bar-even & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassEndomorphism.ContentGenfunPalindromic/QOU.Mass.ContentGenfun.content_genfun_palindromic}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}Content\allowbreak{}Genfun.\allowbreak{}content\_\allowbreak{}genfun\_\allowbreak{}palindromic}} \\
 prop & The content sum of a two- or four-row Young shape grows with $(N - Z)^2$ and a linear Wigner term & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.TetrahedralAlphaSimplexCoordination/QOU.Nuclear.TetrahedralAlphaSimplexCoordination.four_mul_quark_fourRow_spinPaired_content_diff_eq}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Tetrahedral\allowbreak{}Alpha\allowbreak{}Simplex\allowbreak{}Coordination.\allowbreak{}four\_\allowbreak{}mul\_\allowbreak{}quark\_\allowbreak{}four\allowbreak{}Row\_\allowbreak{}spin\allowbreak{}Paired\_\allowbreak{}content\_\allowbreak{}diff\_\allowbreak{}eq}} \\
 prop & The content sum of a two-row shape is the quantum Casimir of the paired spin module & Ch 25 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Nuclear.TwoRowSpinDuality/QOU.Nuclear.TwoRowSpinDuality.jm_spectral}{\texttt{QOU.\allowbreak{}Nuclear.\allowbreak{}Two\allowbreak{}Row\allowbreak{}Spin\allowbreak{}Duality.\allowbreak{}jm\_\allowbreak{}spectral}} \\
@@ -13148,7 +12557,7 @@ prop & The decaying Green function of the massive chain on Z is unique & Ch 7 & 
 prop & The degree of the Conway polynomial, and the genus of closed positive braids and torus links & Ch 7 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.BraidsAndKnots.GenBraid.GenusFormula/QOU.MathlibExt.PL.GeomBraid.genus_of_positive_braids_and_torus_links}{\texttt{QOU.\allowbreak{}Mathlib\allowbreak{}Ext.\allowbreak{}PL.\allowbreak{}Geom\allowbreak{}Braid.\allowbreak{}genus\_\allowbreak{}of\_\allowbreak{}positive\_\allowbreak{}braids\_\allowbreak{}and\_\allowbreak{}torus\_\allowbreak{}links}} \\
 prop & The degree-zero block of the Dolbeault–Dirac square is the Laplacian & Ch 9 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Lichnerowicz.DolbeaultDiracSquare/QOU.Lichnerowicz.DolbeaultDirac.dolbeault_reading}{\texttt{QOU.\allowbreak{}Lichnerowicz.\allowbreak{}Dolbeault\allowbreak{}Dirac.\allowbreak{}dolbeault\_\allowbreak{}reading}} \\
 prop & The depth-2 prolongation recurrence has a conserved first integral & Ch 23 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/MassHabiroPlancherel.Sl2PeriodConservedQuantity/QOU.Mass.sl2Invariant_eq_zeroth}{\texttt{QOU.\allowbreak{}Mass.\allowbreak{}sl2\allowbreak{}Invariant\_\allowbreak{}eq\_\allowbreak{}zeroth}} \\
-\hyperref[prop:b1-soft-sharpness-theorem]{prop} & The depth-two limit at a non-real shape parameter is not zero & Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.DepthTwoRegulator/QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero}{\texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}depth\_\allowbreak{}two\_\allowbreak{}regulator\_\allowbreak{}ne\_\allowbreak{}zero}} \\
+prop & The depth-two limit at a non-real shape parameter is not zero & Ch 11 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.Transcendental.MassTheory.DepthTwoRegulator/QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero}{\texttt{QOU.\allowbreak{}Transcendental.\allowbreak{}Mass\allowbreak{}Theory.\allowbreak{}depth\_\allowbreak{}two\_\allowbreak{}regulator\_\allowbreak{}ne\_\allowbreak{}zero}} \\
 prop & The Descartes elliptic curve $\mathcal{E}_q$ & Ch 10 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.DescartesEllipticCurve/QOU.Archimedean.descartes_elliptic_curve_statement}{\texttt{QOU.\allowbreak{}Archimedean.\allowbreak{}descartes\_\allowbreak{}elliptic\_\allowbreak{}curve\_\allowbreak{}statement}} \\
 prop & The descended mass contribution is counted once, at level 0 & Ch 24 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QOU.LiftingDescent.DescendedLevelZeroTelescope/QOU.Descent.Telescope.trace_telescope}{\texttt{QOU.\allowbreak{}Descent.\allowbreak{}Telescope.\allowbreak{}trace\_\allowbreak{}telescope}} \\
 prop & The deviation from the classical point is a coordinate of the multiplicative formal group & Ch 3 & \href{https://litlfred.github.io/qou/en/lean/qou/#/m/QCalculus.MultiplicativeFormalGroupLogarithm/QCalculus.MultiplicativeFormalGroupLogarithm.aether_parameter_formal_group_every_item}{\texttt{QCalculus.\allowbreak{}Multiplicative\allowbreak{}Formal\allowbreak{}Group\allowbreak{}Logarithm.\allowbreak{}aether\_\allowbreak{}parameter\_\allowbreak{}formal\_\allowbreak{}group\_\allowbreak{}every\_\allowbreak{}item}} \\
@@ -20981,12 +20390,6 @@ L.~A. Bokut and L.-S. Shiao.
 \newblock {Gr{\"o}bner-Shirshov bases for Coxeter groups}.
 \newblock {\em Communications in Algebra}, 29(9):4305--4319, 2001.
 
-\bibitem{borel1974}
-Armand Borel.
-\newblock {Stable real cohomology of arithmetic groups}.
-\newblock {\em Annales scientifiques de l'{\'{E}}cole Normale
-  Sup{\'{e}}rieure}, 7(2):235--272, 1974.
-
 \bibitem{bovier-eckhoff-gayrard-klein2002}
 Anton Bovier, Michael Eckhoff, V{\'{e}}ronique Gayrard, and Markus Klein.
 \newblock {Metastability and low lying spectra in reversible Markov chains}.
@@ -21149,11 +20552,6 @@ Samuel Crew, Veronica Fantini, Ankush Goswami, Robert Osburn, and Campbell
 \newblock {Resurgence, Habiro elements and strange identities}.
 \newblock {\em Communications in Number Theory and Physics}, 19(2):289--317,
   2025.
-
-\bibitem{culler1986}
-Marc Culler.
-\newblock {Lifting representations to covering groups}.
-\newblock {\em Advances in Mathematics}, 59(1):64--70, 1986.
 
 \bibitem{czakon2005}
 M.~Czakon.
@@ -21950,16 +21348,6 @@ Walter~D. Neumann.
 \newblock In {\em Topology '90 (Columbus, OH, 1990)}, number~1 in Ohio State
   University Mathematical Research Institute Publications, pages 243--272. de
   Gruyter, 1992.
-
-\bibitem{neumann2004}
-Walter~D. Neumann.
-\newblock {Extended Bloch group and the Cheeger-Chern-Simons class}.
-\newblock {\em Geometry \& Topology}, 8(1):413--474, 2004.
-
-\bibitem{neumann-zagier1985}
-Walter~D. Neumann and Don Zagier.
-\newblock {Volumes of hyperbolic three-manifolds}.
-\newblock {\em Topology}, 24(3):307--332, 1985.
 
 \bibitem{ohtsuki2016}
 Tomotada Ohtsuki.

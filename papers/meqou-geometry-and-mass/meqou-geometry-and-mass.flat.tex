@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/8f53f5968286c4fa6b4f907f84b1370ddf172218}{\texttt{8f53f5968}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/0745b2f493eef04113eaf77e2adfab16182d37f0}{\texttt{0745b2f49}})}
 \end{center}
 
 \vspace{0.8em}
@@ -12086,7 +12086,7 @@ partition $(n)$ has the contents $0, \dots, n - 1$, and $(1^n)$ has $0, -1, \dot
 \begin{proposition}[{Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy}]
   \label{prop:markov-trace-frobenius-selection}
   \blockannot[compiled]{prop:markov-trace-frobenius-selection}{QOU.BraidsAndKnots.markovWeights_eq_jones_of_fibre_categorical}{meqou-geometry-and-mass/mass-endomorphism/markov-trace-frobenius-selection.md}
-  \uses{meqou-foundations:lem:feynman-eigenbasis-decomposition, prop:convention-d-kills-antisymmetriser, prop:markov-trace-hecke-functional, meqou-standard-model:prop:y-lambda-closed-form-wenzl-bridge, thm:hecke-radical-is-tl-kernel}
+  \uses{meqou-foundations:lem:feynman-eigenbasis-decomposition, prop:convention-d-kills-antisymmetriser, prop:markov-trace-hecke-functional, meqou-foundations:prop:wenzl-markov-trace-weights, thm:hecke-radical-is-tl-kernel}
 \emph{Let $R \supseteq \mathbb{Q}(q)$ with $q$ generic; write $[m]_q = (q^m - q^{-m})/(q - q^{-1})$, so that $[2]_q = q + q^{-1}$. A \textbf{Markov trace} on the tower $H_1 \subset H_2 \subset \cdots$ is a compatible family of linear functionals $\tau_n \colon H_n(R,q) \to R$ satisfying M1 ($\tau(1) = 1$), M2 (cyclicity, $\tau(xy) = \tau(yx)$) and M3 ($\tau(x \sigma_{n-1}) = z \, \tau(x)$ for $x \in H_{n-1}$), for a parameter $z \in R$.}
 
 \emph{Let $\tau$ be a cyclic functional on $H_3(R, q)$ satisfying M1 and M3 for an unknown parameter $z$, and write $\tau =\allowbreak{} y_{(3)}\chi_{(3)} +\allowbreak{} y_{(2,1)}\chi_{(2,1)} +\allowbreak{} y_{(1^3)}\chi_{(1^3)}$ for its expansion in the irreducible characters. Suppose $\tau$ is the categorical trace of the fibre action on $V^{\otimes 3}$, where the mass fibre $V$ is two-dimensional, the fundamental of $\mathrm{SU}_q(2)$. Then $\tau$ puts no weight on the channel $V^{\otimes 3}$ lacks and nonzero weight on the two-row channel it supplies,}
@@ -16464,7 +16464,275 @@ $g$ & Canonical knots / links & Braid word & Vol (depth-2 period) \\
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:algebraic-quantum-volume-structure}\phantomsection\label{rem:habiro-ring-remark}\phantomsection\label{rem:phi-q-piece-remark}%
+\phantomsection\label{rem:algebraic-quantum-volume-structure}\phantomsection\label{rem:habiro-ring-remark}\phantomsection\label{rem:phi-q-piece-remark}\section{Chern--Simons complex volume, Neumann's Rogers formula, and Borel regulators}
+\label{sec:chern-simons-complex-volume-and-borel-regulators}
+\sectionannot{sec:chern-simons-complex-volume-and-borel-regulators}
+\phantomsection\label{rem:chern-simons-borel-regulators-intro}\begin{theorem}[{Existence and uniqueness modulo $\pi^2$ of the Chern--Simons invariant for finite-volume hyperbolic 3-manifolds}]
+  \label{thm:hyperbolic-chern-simons-exists}
+  \blockannot[drafted]{thm:hyperbolic-chern-simons-exists}{QOU.HyperbolicVolume.Neumann.exists_isChernSimons}{meqou-geometry-and-mass/mass-endomorphism/hyperbolic-chern-simons-exists.md}
+\emph{Let $\Gamma \le\allowbreak{} \mathrm{SL}(2, \mathbb{C})$ be a discrete torsion-free subgroup (every discrete torsion-free subgroup of $\mathrm{PSL}(2, \mathbb{C})$ lifts to $\mathrm{SL}(2, \mathbb{C})$ \cite{culler1986}) such that $M = \mathbb{H}^3 / \Gamma$ has finite hyperbolic volume.}
+
+\begin{enumerate}
+  \item \textbf{Existence.} \emph{There exists a special singular frame field on $M$ whose complex-volume integral converges, defining a Chern--Simons invariant $\mathrm{CS}(M) \in \mathbb{R}$.}
+  \item \textbf{Uniqueness modulo $\pi^2$.} \emph{Any two special singular frame fields on $M$ yield values of $\mathrm{CS}(M)$ differing by an integer multiple of $\pi^2$, so $\mathrm{CS}(M)$ is well-defined in $\mathbb{R} / \pi^2 \mathbb{Z}$.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of existence and uniqueness modulo $\pi^2$ of the Chern--Simons invariant}]
+  \label{prf:hyperbolic-chern-simons-exists}
+  \blockannot[drafted]{prf:hyperbolic-chern-simons-exists}{}{meqou-geometry-and-mass/mass-endomorphism/hyperbolic-chern-simons-exists-proof.md}
+  \uses{thm:hyperbolic-chern-simons-exists}
+Because $M = \mathbb{H}^3 / \Gamma$ has finite volume, it decomposes into a compact core and finitely many disjoint cusp neighborhoods. In each cusp, the standard parabolic linear frame field is available up to a sign obstruction on the lift to $\mathrm{SL}(2, \mathbb{C})$, which is resolved by introducing a single singular closed geodesic in each affected cusp. Because a lifted frame field corresponds to a nonvanishing section of a $\mathbb{C}^2$-bundle (real rank $4 > \dim M = 3$), the boundary frame extends smoothly across the compact core without further obstruction, and the complex-volume integral converges absolutely. Any two special singular frame fields differ by a map into $\mathrm{SL}(2, \mathbb{C})$ whose degree changes the Chern--Simons integral by an integer multiple of $\pi^2$.
+\end{proof}
+
+\begin{theorem}[{Neumann's formula expressing hyperbolic complex volume via the Rogers dilogarithm}]
+  \label{thm:hyperbolic-complex-volume-rogers}
+  \blockannot[drafted]{thm:hyperbolic-complex-volume-rogers}{QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers}{meqou-geometry-and-mass/mass-endomorphism/hyperbolic-complex-volume-rogers.md}
+  \uses{thm:hyperbolic-chern-simons-exists}
+\emph{Let $\widehat{\mathcal{P}}(\mathbb{C})$ be Neumann's extended pre-Bloch group \cite{neumann2004,neumann-cspaper} generated by symbols $[z; p, q]$ ($z \in \mathbb{C} \setminus \{0, 1\}$, $p, q \in \mathbb{Z}$) modulo lifted five-term relations and $[z; p, q] +\allowbreak{} [z; p', q'] =\allowbreak{} [z; p, q'] +\allowbreak{} [z; p', q]$, let $\widehat{\mathcal{B}}(\mathbb{C}) =\allowbreak{} \ker\hat\nu$ be the extended Bloch group where $\hat\nu([z; p, q]) =\allowbreak{} (\log z +\allowbreak{} p\pi i) \wedge (-\log(1 -\allowbreak{} z) +\allowbreak{} q\pi i)$, and let the Rogers dilogarithm $R \colon \widehat{\mathcal{P}}(\mathbb{C}) \to\allowbreak{} \mathbb{C} / \pi^2\mathbb{Z}$ send}
+\[
+  [z; p, q] \;\longmapsto\; \mathrm{Li}_2(z) + \tfrac12\log z \log(1 - z) + \tfrac{\pi i}{2}\bigl(p\log(1 - z) + q\log z\bigr) - \tfrac{\pi^2}{6}.
+\]
+
+\emph{Let $N$ be an oriented 3-manifold glued from $n$ ideal tetrahedra with meridian--longitude pairs $(\ell_j, m_j)$ on each cusp, and let $M$ be either a complete geometric hyperbolic structure on $N$ or a geometric hyperbolic Dehn filling with tetrahedron shapes $z_1, \dots, z_n$ in the upper half-plane, filled-geodesic complex lengths $\lambda_j$ ($\lambda_j = 0$ at complete cusps), and Chern--Simons invariant $\mathrm{CS}(M) \in \mathbb{R}/\pi^2\mathbb{Z}$ (\hyperref[thm:hyperbolic-chern-simons-exists]{Chern--Simons existence}). Neumann's combinatorial flattening equation asks for $p, q \in \mathbb{Z}^n$ whose edge flattenings $(p_i, -q_i, q_i - p_i + 1)$ sum to $2$ around every edge and to $0$ along every $\ell_j, m_j$. Then:}
+
+\begin{enumerate}
+  \item \textbf{Exact extended Bloch class.} \emph{There exists $\beta \in \widehat{\mathcal{B}}(\mathbb{C})$ such that $R(\beta) =\allowbreak{} i\bigl(\mathrm{Vol}(M) +\allowbreak{} i\,\mathrm{CS}(M)\bigr)$ in $\mathbb{C} / \pi^2\mathbb{Z}$.}
+  \item \textbf{Existence of integral flattenings.} \emph{Neumann's equation admits an integral solution $p, q \in \mathbb{Z}^n$.}
+  \item \textbf{Tetrahedron-by-tetrahedron evaluation modulo $\frac{\pi^2}{6}$.} \emph{For every integral solution $p, q \in \mathbb{Z}^n$,}
+\[
+  i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \;\equiv\; R\!\Bigl(\sum_{i=1}^n [z_i; -p_i, q_i]\Bigr) - \frac{\pi i}{2}\sum_j \lambda_j \pmod{\tfrac{\pi^2}{6}\mathbb{Z}},
+\]
+\emph{and whenever every cusp is complete ($\lambda_j = 0$), $\sum_{i=1}^n [z_i; -p_i, q_i]$ lies in $\widehat{\mathcal{B}}(\mathbb{C})$.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of Neumann's Rogers-dilogarithm formula for hyperbolic complex volume}]
+  \label{prf:hyperbolic-complex-volume-rogers}
+  \blockannot[drafted]{prf:hyperbolic-complex-volume-rogers}{}{meqou-geometry-and-mass/mass-endomorphism/hyperbolic-complex-volume-rogers-proof.md}
+  \uses{thm:hyperbolic-complex-volume-rogers}
+Differentiating the Rogers dilogarithm along any path of lifted five-term configurations cancels via the five linear relations among the ten lifted logarithms, proving that both $\hat\nu$ and $R$ are well-defined on $\widehat{\mathcal{P}}(\mathbb{C})$ \cite{neumann2004}. Passing to the developing map of the geometric ideal triangulation assigns an extended flattening to each tetrahedron; the gluing and cusp holonomy equations yield a $\mathbb{Z}$-linear system of Neumann's form that admits integral solutions $(p, q) \in \mathbb{Z}^n$. Integrating the complex-volume $3$-form over a special singular frame field decomposes it into a sum over the ideal tetrahedra plus the cusp filling contribution $-\frac{\pi i}{2}\sum_j \lambda_j$, matching $R(\sum_i [z_i; -p_i, q_i])$ modulo $\frac{\pi^2}{6}\mathbb{Z}$, and adjusting by the flag five-term coboundary lifts to an exact class $\beta \in \widehat{\mathcal{B}}(\mathbb{C})$ modulo $\pi^2\mathbb{Z}$. When all $\lambda_j = 0$, the edge and cusp equations force $\hat\nu(\sum_i [z_i; -\allowbreak{}p_i, q_i]) =\allowbreak{} 0$.
+\end{proof}
+
+\begin{theorem}[{Rogers-dilogarithm representation of complex volume for every finite-volume hyperbolic 3-manifold}]
+  \label{thm:finite-volume-rogers-complex-volume}
+  \blockannot[drafted]{thm:finite-volume-rogers-complex-volume}{QOU.HyperbolicVolume.Neumann.exists_rogers_eq_complexVolume}{meqou-geometry-and-mass/mass-endomorphism/finite-volume-rogers-complex-volume.md}
+  \uses{thm:hyperbolic-complex-volume-rogers, thm:hyperbolic-chern-simons-exists}
+\emph{Let $\Gamma \le\allowbreak{} \mathrm{SL}(2, \mathbb{C})$ be a countable subgroup acting freely on $\mathbb{H}^3$ with a fundamental domain $D$ of finite hyperbolic volume, and let $\mathrm{CS}(M) \in \mathbb{R}/\pi^2\mathbb{Z}$ be the Chern--Simons invariant of $M = \mathbb{H}^3/\Gamma$ (\hyperref[thm:hyperbolic-chern-simons-exists]{Chern--Simons existence}). Then, without assuming any geometric ideal triangulation of $M$, there exists a class $\beta$ in \hyperref[thm:hyperbolic-complex-volume-rogers]{the extended Bloch group} $\widehat{\mathcal{B}}(\mathbb{C})$ such that \cite{neumann2004}}
+\[
+  R(\beta) \;=\; i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \quad \text{in } \mathbb{C}/\pi^2\mathbb{Z}.
+\]
+\end{theorem}
+
+\begin{proof}[{Proof of the Rogers-dilogarithm complex-volume theorem for general finite-volume hyperbolic 3-manifolds}]
+  \label{prf:finite-volume-rogers-complex-volume}
+  \blockannot[drafted]{prf:finite-volume-rogers-complex-volume}{}{meqou-geometry-and-mass/mass-endomorphism/finite-volume-rogers-complex-volume-proof.md}
+  \uses{thm:finite-volume-rogers-complex-volume, thm:hyperbolic-complex-volume-rogers}
+Choose a $\Gamma$-invariant set $S \subset \partial\mathbb{H}^3$ consisting of the cusp fixed points (when $M$ is non-compact) or an orbit of boundary points (when $M$ is compact), and construct a degree-$1$ algebraic ideal $3$-cycle representing the fundamental class of $M$ whose simplices may overlap, degenerate, or reverse orientation with signed multiplicities. Extending the proof of \hyperref[thm:hyperbolic-complex-volume-rogers]{Neumann's formula} from embedded geometric triangulations to arbitrary degree-$1$ ideal cycles produces a class $\beta \in \widehat{\mathcal{B}}(\mathbb{C})$ whose Rogers dilogarithm evaluates to $i(\mathrm{Vol}(M) +\allowbreak{} i\,\mathrm{CS}(M))$ in $\mathbb{C}/\pi^2\mathbb{Z}$.
+\end{proof}
+
+\begin{proposition}[{Exact vertex-order and sign-system constant modulo $\pi^2$ in Neumann's complex-volume formula}]
+  \label{prop:neumann-exact-constant}
+  \blockannot[drafted]{prop:neumann-exact-constant}{QOU.HyperbolicVolume.Neumann.complexVolume_eq_rogers_exact}{meqou-geometry-and-mass/mass-endomorphism/neumann-exact-constant.md}
+  \uses{thm:hyperbolic-complex-volume-rogers}
+\emph{In the setting of \hyperref[thm:hyperbolic-complex-volume-rogers]{Neumann's complex-volume theorem}, suppose the vertices $0, 1, 2, 3$ of each tetrahedron carry a face-consistent total ordering, and define $c \pmod 3$ by}
+\[
+  c \;=\; \sum_{i=1}^n \bigl(d(0, 1, 2) - d(0, 1, 3) + d(0, 2, 3) - d(1, 2, 3)\bigr) \pmod 3,
+\]
+\emph{where $d(u, v, w) \in \{0, 1, 2\}$ is $0, 1, 2$ according as the largest vertex among $u, v, w$ is $w, v, u$. Suppose further that a compatible mod-$2$ sign system $(s_i(a, b), K_i(a, b), \chi_{i,k}(a))$ (satisfying $s_i(b, a) = s_i(a, b) + 1$, $s_{i'}(a', b') =\allowbreak{} s_i(a, b) +\allowbreak{} \chi_{i,k}(a) +\allowbreak{} \chi_{i,k}(b)$, and $\chi_{i,k}(a) =\allowbreak{} K_{i'}(a', b') +\allowbreak{} K_i(a, b)$ across glued faces) has invariant}
+\[
+  e \;=\; \sum_{i=1}^n \bigl(s_i(1, 2) + s_i(0, 3)\bigr) + \sum_{(i, k)}\sum_{a \neq k} \chi_{i,k}(a) \pmod 2.
+\]
+\emph{Then for every integral solution $(p, q) \in \mathbb{Z}^n$ of Neumann's equation matching the parity of the sign system ($p_i \equiv\allowbreak{} s_i(1,3)+\allowbreak{}s_i(0,2)+\allowbreak{}s_i(1,2)+\allowbreak{}s_i(0,3)$ and $q_i \equiv\allowbreak{} s_i(1,2)+\allowbreak{}s_i(0,3)+\allowbreak{}s_i(2,3)+\allowbreak{}s_i(0,1)+\allowbreak{}1 \pmod 2$) \cite{neumann2004},}
+\[
+  i\bigl(\mathrm{Vol}(M) + i\,\mathrm{CS}(M)\bigr) \;\equiv\; R\!\Bigl(\sum_{i=1}^n [z_i; -p_i, q_i]\Bigr) - \frac{\pi i}{2}\sum_j \lambda_j - \Bigl(\frac{c}{3} + \frac{e}{2}\Bigr)\pi^2 \pmod{\pi^2\mathbb{Z}}.
+\]
+\end{proposition}
+
+\begin{proof}[{Proof of the exact vertex-order and sign-system constant modulo $\pi^2$}]
+  \label{prf:neumann-exact-constant}
+  \blockannot[drafted]{prf:neumann-exact-constant}{}{meqou-geometry-and-mass/mass-endomorphism/neumann-exact-constant-proof.md}
+  \uses{prop:neumann-exact-constant, thm:hyperbolic-complex-volume-rogers}
+Tracking the $\frac{\pi^2}{6}\mathbb{Z}$ indeterminacy in \hyperref[thm:hyperbolic-complex-volume-rogers]{Neumann's formula} splits it into its mod-$3$ and mod-$2$ components. On each face, permuting two vertices shifts the flag contribution by $0$ or $\pm \frac{\pi^2}{3}$ according to the position $d(u, v, w)$ of the largest vertex; summing the alternating boundary contributions over all $n$ tetrahedra yields the exact mod-$3$ shift $\frac{c}{3}\pi^2$. Tracking the $\pm 1$ determinant signs of the lifted flag labels across glued faces via the mod-$2$ cocycle $(s_i, K_i, \chi_{i,k})$ and matching the parities of $(p_i, q_i)$ accounts for the exact mod-$2$ shift $\frac{e}{2}\pi^2$, upgrading the congruence from modulo $\frac{\pi^2}{6}\mathbb{Z}$ to modulo $\pi^2\mathbb{Z}$.
+\end{proof}
+
+\begin{proposition}[{Orientation reversal negates the hyperbolic Chern--Simons invariant modulo $\pi^2$}]
+  \label{prop:hyperbolic-cs-orientation-sign}
+  \blockannot[compiled]{prop:hyperbolic-cs-orientation-sign}{QOU.HyperbolicVolume.Neumann.chern_simons_orientation}{meqou-geometry-and-mass/mass-endomorphism/hyperbolic-cs-orientation-sign.md}
+  \uses{thm:hyperbolic-complex-volume-rogers, thm:hyperbolic-chern-simons-exists}
+\emph{Let $\Gamma \le\allowbreak{} \mathrm{SL}(2, \mathbb{C})$, let $\bar\Gamma$ be its entrywise complex conjugate, and let $g \in \mathrm{SL}(2, \mathbb{C})$.}
+
+\begin{enumerate}
+  \item \emph{If a special singular frame field on $\mathbb{H}^3/\Gamma$ yields complex volume $V = \mathrm{Vol} + i\,\mathrm{CS}$, then $\mathbb{H}^3/\bar\Gamma$ admits one yielding $\overline{V}$, and $\mathbb{H}^3/(g\Gamma g^{-1})$ admits one yielding $V$.}
+  \item \emph{If $M$ and $M'$ are finite-volume hyperbolic 3-manifolds admitting an orientation-reversing isometry $M \to M'$, then $\mathrm{CS}(M') = -\mathrm{CS}(M)$ in $\mathbb{R}/\pi^2\mathbb{Z}$.}
+  \item \emph{If $M$ admits an orientation-reversing self-isometry (as for any amphichiral hyperbolic knot complement by Mostow--Prasad rigidity \cite{mostow1968,prasad1973}), then $2\,\mathrm{CS}(M) = 0$ in $\mathbb{R}/\pi^2\mathbb{Z}$, so $\mathrm{CS}(M) \in \{0, \tfrac{\pi^2}{2}\} \pmod{\pi^2}$.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} Orientation-reversing symmetry alone does not decide between the two values $0$ and $\tfrac{\pi^2}{2}$ modulo $\pi^2$.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) that orientation reversal negates the hyperbolic Chern--Simons invariant}]
+  \label{prf:hyperbolic-cs-orientation-sign}
+  \blockannot[drafted]{prf:hyperbolic-cs-orientation-sign}{}{meqou-geometry-and-mass/mass-endomorphism/hyperbolic-cs-orientation-sign-proof.md}
+  \uses{prop:hyperbolic-cs-orientation-sign}
+\emph{Item 1.} Conjugating $\Gamma$ by $g \in \mathrm{SL}(2, \mathbb{C})$ pulls back the frame field by an orientation-preserving isometry of $\mathbb{H}^3$, leaving $V$ unchanged. The reflection $\rho(x, y, t) = (x, -y, t)$ on upper half-space satisfies $\rho(g p) = \bar g\,\rho(p)$, inducing an orientation-reversing isometry $\mathbb{H}^3/\Gamma \to\allowbreak{} \mathbb{H}^3/\bar\Gamma$ that conjugates the complex connection and transforms $V \mapsto \overline{V}$.
+
+\emph{Items 2 and 3.} Any orientation-reversing isometry $M \to M'$ lifts to $\rho$ composed with an element of $\mathrm{SL}(2, \mathbb{C})$, so by item 1 and uniqueness modulo $\pi^2$ (\hyperref[thm:hyperbolic-chern-simons-exists]{Chern--Simons existence}), $\mathrm{CS}(M') \equiv\allowbreak{} -\mathrm{CS}(M) \pmod{\pi^2}$. Taking $M' = M$ forces $2\,\mathrm{CS}(M) \equiv\allowbreak{} 0 \pmod{\pi^2}$, leaving $0$ or $\tfrac{\pi^2}{2}$ modulo $\pi^2$.
+\end{proof}
+
+\begin{proposition}[{Vanishing of the Chern--Simons invariant of the figure-eight knot complement modulo $\pi^2$}]
+  \label{prop:figure-eight-cs-vanishing}
+  \blockannot[drafted]{prop:figure-eight-cs-vanishing}{QOU.HyperbolicVolume.Neumann.figureEight_exists_chernSimons}{meqou-geometry-and-mass/mass-endomorphism/figure-eight-cs-vanishing.md}
+  \uses{thm:figure-eight-complement, thm:hyperbolic-chern-simons-exists, prop:neumann-exact-constant, prop:hyperbolic-cs-orientation-sign}
+\emph{The figure-eight knot complement $M = S^3 \setminus 4_1$ equipped with \hyperref[thm:figure-eight-complement]{its complete hyperbolic structure} has a well-defined \hyperref[thm:hyperbolic-chern-simons-exists]{Chern--Simons invariant} satisfying}
+\[
+  \mathrm{CS}(4_1) \;=\; 0 \quad \text{in } \mathbb{R}/\pi^2\mathbb{Z}.
+\]
+\emph{Hence its complex volume $\mathrm{Vol}(4_1) +\allowbreak{} i\,\mathrm{CS}(4_1)$ is real modulo $i\pi^2$, resolving the $\{0, \tfrac{\pi^2}{2}\}$ ambiguity left by amphichirality (\hyperref[prop:hyperbolic-cs-orientation-sign]{orientation reversal}).}
+\end{proposition}
+
+\begin{proof}[{Proof that $\mathrm{CS}(4_1) = 0$ modulo $\pi^2$}]
+  \label{prf:figure-eight-cs-vanishing}
+  \blockannot[drafted]{prf:figure-eight-cs-vanishing}{}{meqou-geometry-and-mass/mass-endomorphism/figure-eight-cs-vanishing-proof.md}
+  \uses{prop:figure-eight-cs-vanishing, prop:neumann-exact-constant}
+The complete hyperbolic complement $S^3 \setminus 4_1$ is glued from two regular ideal tetrahedra $T_0, T_1$ of shape $z = e^{i\pi/3}$ (with $\lambda = 0$). Exhibiting a face-consistent vertex ordering on $T_0, T_1$, a compatible mod-$2$ sign system, and an integral Neumann flattening $(p, q) \in \mathbb{Z}^2$ matching its parity allows direct evaluation of \hyperref[prop:neumann-exact-constant]{Neumann's exact constant formula}: the real parts of $R([e^{i\pi/3}; -\allowbreak{}p_0, q_0]) +\allowbreak{} R([e^{i\pi/3}; -\allowbreak{}p_1, q_1])$ and the $(\frac{c}{3} + \frac{e}{2})\pi^2$ shift sum to an integer multiple of $\pi^2$, proving $\mathrm{CS}(4_1) \equiv\allowbreak{} 0 \pmod{\pi^2}$.
+\end{proof}
+
+\begin{theorem}[{Borel's rational $K$-theory rank theorem for orders in number fields and their fraction fields}]
+  \label{thm:number-order-borel-rank}
+  \blockannot[drafted]{thm:number-order-borel-rank}{KTheory.borel_rank_theorem}{meqou-geometry-and-mass/mass-endomorphism/number-order-borel-rank.md}
+\emph{Let $R$ be a commutative domain of characteristic zero that is finitely generated as a $\mathbb{Z}$-module, and let $K$ be its field of fractions. Let $r_1$ be the number of real embeddings $R \to \mathbb{R}$ and $r_2$ the number of complex-conjugate pairs of non-real embeddings $R \to \mathbb{C}$, and write $K_i$ for Quillen's algebraic $K$-groups \cite{borel1974}. Then:}
+
+\begin{enumerate}
+  \item \emph{For every $n \ge 1$, $K_{2n}(R) \otimes \mathbb{Q} = 0$ and $K_{2n}(K) \otimes \mathbb{Q} = 0$.}
+  \item \emph{For every $n \ge 2$, $K_{2n-1}(R) \otimes \mathbb{Q}$ and $K_{2n-1}(K) \otimes \mathbb{Q}$ are finite-dimensional over $\mathbb{Q}$ with}
+\[
+  \dim_{\mathbb{Q}}\bigl(K_{2n-1}(R) \otimes \mathbb{Q}\bigr)
+  \;=\; \dim_{\mathbb{Q}}\bigl(K_{2n-1}(K) \otimes \mathbb{Q}\bigr)
+  \;=\; \begin{cases}
+    r_2 & \text{if } n \text{ is even}, \\
+    r_1 + r_2 & \text{if } n \text{ is odd}.
+  \end{cases}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof of Borel's rational $K$-theory rank theorem for number orders}]
+  \label{prf:number-order-borel-rank}
+  \blockannot[drafted]{prf:number-order-borel-rank}{}{meqou-geometry-and-mass/mass-endomorphism/number-order-borel-rank-proof.md}
+  \uses{thm:number-order-borel-rank}
+Rational $K$-theory $K_*(R) \otimes \mathbb{Q}$ is the primitive part of the Hopf algebra $H_*(\mathrm{GL}(R); \mathbb{Q})$, which in each fixed degree agrees with the homology of the arithmetic group $\mathrm{GL}_m(R)$ for $m$ sufficiently large \cite{borel1974}. Passing to real cohomology, Borel's stability theorem identifies $H^k(\mathrm{GL}_m(R); \mathbb{R})$ in the stable range with the Lie-group invariant differential forms on the symmetric space of $\mathrm{GL}_m(R \otimes \mathbb{R}) \cong\allowbreak{} \prod_{r_1} \mathrm{GL}_m(\mathbb{R}) \times \prod_{r_2} \mathrm{GL}_m(\mathbb{C})$. The primitive invariant generators sit exclusively in odd degrees $2n - 1$ ($n \ge 2$): each real place contributes a generator for odd $n$, and each complex place contributes a generator for every $n \ge 2$, yielding $0$ in even degrees $2n$, $r_2$ for even $n \ge 2$, and $r_1 + r_2$ for odd $n \ge 3$. Quillen's localisation sequence (together with finiteness of $K_i$ of finite residue fields) transfers the same rational ranks from $R$ to its fraction field $K$.
+\end{proof}
+
+\begin{theorem}[{Proportionality of Borel's $K_3$ regulator to the Bloch--Wigner dilogarithm}]
+  \label{thm:borel-regulator-equals-bloch-wigner}
+  \blockannot[drafted]{thm:borel-regulator-equals-bloch-wigner}{IsNumberOrder.borel_regulator_eq_blochWigner}{meqou-geometry-and-mass/mass-endomorphism/borel-regulator-equals-bloch-wigner.md}
+  \uses{thm:number-order-borel-rank}
+\emph{Let $D(z) =\allowbreak{} \operatorname{Im}\mathrm{Li}_2(z) +\allowbreak{} \log\vert z\vert \,\arg(1 -\allowbreak{} z)$ be the Bloch--Wigner function. For a commutative ring $R$ with many units and a homomorphism $\sigma \colon R \to \mathbb{C}$, let $D_\sigma \colon B(R) \otimes \mathbb{Q} \to\allowbreak{} \mathbb{R}$ send $[u] \mapsto D(\sigma(u))$, and let $\beta$ be Suslin's map into $B(R) \otimes \mathbb{Q}$ \cite{suslin1991,bloch2000}. Let $\omega_\sigma \colon H_3(\mathrm{GL}_N(R); \mathbb{Q}) \to\allowbreak{} \mathbb{R}$ be the straight-simplex integral of the invariant $3$-form $\operatorname{Im}\operatorname{tr}((x^{-1}dx)^3)$ on positive-definite Hermitian matrices. Then there exists a nonzero real constant $c \neq 0$ such that:}
+
+\begin{enumerate}
+  \item \emph{For every commutative ring $R$ with many units, every $\sigma \colon R \to \mathbb{C}$, and every $N$, $\omega_\sigma(x) =\allowbreak{} c\,D_\sigma(\beta(x))$ for all $x \in H_3(\mathrm{GL}_N(R); \mathbb{Q})$.}
+  \item \emph{For every number order $R$ with fraction field $K$, every $x \in K_3(R) \otimes \mathbb{Q}$, and every complex place $\sigma$ of $K$, Borel's regulator of $x$ at $\sigma$ equals $c\,D_\sigma(\beta(x_K))$.}
+  \item \emph{For every number field $K$ with $r_2$ complex places, the maps $(D_\sigma)$ across the complex places induce $\mathbb{R}$-linear isomorphisms $B(K) \otimes \mathbb{R} \cong\allowbreak{} \mathbb{R}^{r_2}$ and $K_3^{\mathrm{ind}}(K) \otimes \mathbb{R} \cong\allowbreak{} \mathbb{R}^{r_2}$.}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Proof that Borel's $K_3$ regulator is a nonzero multiple of the Bloch--Wigner map}]
+  \label{prf:borel-regulator-equals-bloch-wigner}
+  \blockannot[drafted]{prf:borel-regulator-equals-bloch-wigner}{}{meqou-geometry-and-mass/mass-endomorphism/borel-regulator-equals-bloch-wigner-proof.md}
+  \uses{thm:borel-regulator-equals-bloch-wigner, thm:number-order-borel-rank}
+On $2 \times 2$ positive-definite Hermitian matrices (the symmetric space $\mathbb{H}^3$), the invariant $3$-form $\operatorname{Im}\operatorname{tr}((x^{-1}dx)^3)$ is a constant multiple of the hyperbolic volume form. Sending the four vertices of a straight simplex to $\partial\mathbb{H}^3$ evaluates its integral to a constant multiple $c$ of the ideal tetrahedron volume $D(\sigma(u))$ of the cross-ratio $u$. By Suslin's theorem \cite{suslin1991}, $H_3(\mathrm{GL}_2(R); \mathbb{Q})$ surjects onto $K_3(R) \otimes \mathbb{Q}$ modulo symbols, extending $\omega_\sigma =\allowbreak{} c\,D_\sigma \circ \beta$ to all $N$. For a number field $K$, \hyperref[thm:number-order-borel-rank]{Borel's rank theorem} gives $\dim_{\mathbb{Q}}(K_3^{\mathrm{ind}}(K) \otimes \mathbb{Q}) =\allowbreak{} r_2$ and injectivity of Borel's regulator after base change to $\mathbb{R}$, forcing $c \neq 0$ and the real isomorphisms $B(K) \otimes \mathbb{R} \cong\allowbreak{} K_3^{\mathrm{ind}}(K) \otimes \mathbb{R} \cong\allowbreak{} \mathbb{R}^{r_2}$.
+\end{proof}
+
+\begin{proposition}[{Signatures, unit ranks, and indecomposable $K_3^{\mathrm{ind}}$ and $K_5^{\mathrm{ind}}$ ranks of the cyclotomic and Bring quintic fields}]
+  \label{prop:bring-natural-field-k-ranks}
+  \blockannot[drafted]{prop:bring-natural-field-k-ranks}{QOU.AppendixSurreals.BorelPartialResolution.borel_partial_resolution_kGroups}{meqou-geometry-and-mass/mass-endomorphism/bring-natural-field-k-ranks.md}
+  \uses{thm:number-order-borel-rank}
+\emph{For any number field $F$ with signature $(r_1, r_2)$ and every $n \ge 2$, the indecomposable part $K_{2n-1}^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ (modulo products with lower positive even-degree $K$-groups) has the full Borel rank of \hyperref[thm:number-order-borel-rank]{Borel's rank theorem}: $r_2$ for even $n$ and $r_1 + r_2$ for odd $n$. Evaluating on the four Bring-natural number fields yields:}
+
+\begin{enumerate}
+  \item \emph{$\mathbb{Q}(\zeta_6) =\allowbreak{} \mathbb{Q}(\sqrt{-3})$ and $\mathbb{Q}(i)$ each have signature $(0, 1)$, unit rank $0$, and $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} \dim_{\mathbb{Q}} K_5^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 1$.}
+  \item \emph{$\mathbb{Q}(\zeta_5)$ has signature $(0, 2)$, unit rank $1$, and $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} \dim_{\mathbb{Q}} K_5^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 2$.}
+  \item \emph{The Bring quintic $x^5 - 5x - 1$ is irreducible over $\mathbb{Q}$, and its root field has degree $5$, signature $(3, 1)$, unit rank $3$, $\dim_{\mathbb{Q}} K_3^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 1$, and $\dim_{\mathbb{Q}} K_5^{\mathrm{ind}} \otimes \mathbb{Q} =\allowbreak{} 4$.}
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} The formula starts at $n = 2$. One step below, the unit group $\mathcal{O}_F^\times$ has rank $r_1 + r_2 - 1$ by Dirichlet's unit theorem, one less than the odd-$n$ value of the formula: the ranks are $0$ for $\mathbb{Q}(\zeta_6)$ and $\mathbb{Q}(i)$, $1$ for $\mathbb{Q}(\zeta_5)$, and $3$ for the quintic field. What these ranks would give for $\tau_{\mathrm{arch}}(G^{(n)})$ in $\mathcal{P}_n / \mathcal{P}_{n-1}$ at depths $2$ and $3$, and the conjectural inputs that reading rests on, are not part of what is proved here.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of the Borel $K$-group and unit ranks of the Bring-natural number fields}]
+  \label{prf:bring-natural-field-k-ranks}
+  \blockannot[drafted]{prf:bring-natural-field-k-ranks}{}{meqou-geometry-and-mass/mass-endomorphism/bring-natural-field-k-ranks-proof.md}
+  \uses{prop:bring-natural-field-k-ranks, thm:number-order-borel-rank}
+By \hyperref[thm:number-order-borel-rank]{Borel's rank theorem}, $K_{2m}(F) \otimes \mathbb{Q} = 0$ for all $m \ge 1$, so every product in $K_{2n-1}(F) \otimes \mathbb{Q}$ having a positive even-degree factor vanishes and the indecomposable rank equals the full rank ($r_2$ for even $n$, $r_1 + r_2$ for odd $n$). The cyclotomic signatures $(0, 1)$, $(0, 1)$, $(0, 2)$ follow from $\varphi(3) = \varphi(4) = 2$ and $\varphi(5) = 4$ with no real embeddings. Reducing $x^5 - 5x - 1$ modulo $11$ yields a quintic with neither roots nor quadratic factors over $\mathbb{F}_{11}$, proving irreducibility over $\mathbb{Q}$, and evaluating $f(x) = x^5 - 5x - 1$ at its critical points $\pm 1$ ($f(-1) = 3 > 0$, $f(1) = -5 < 0$) and endpoints $\pm 2$ ($f(-2) = -23 < 0$, $f(2) = 21 > 0$) shows it has exactly $3$ real roots and $1$ complex-conjugate pair, giving signature $(3, 1)$. Dirichlet's unit theorem gives unit rank $r_1 + r_2 - 1 \in \{0, 0, 1, 3\}$, and evaluating $(r_2, r_1 + r_2)$ gives $(1, 1)$, $(1, 1)$, $(2, 2)$, and $(1, 4)$.
+\end{proof}
+
+\begin{proposition}[{Nonvanishing of the depth-two $q \to 1$ regulator on $K_3^{\mathrm{ind}}(F)$ at a non-real shape parameter}]
+  \label{prop:depth-two-regulator-nonvanishing}
+  \blockannot[drafted]{prop:depth-two-regulator-nonvanishing}{QOU.Transcendental.MassTheory.depth_two_regulator_ne_zero}{meqou-geometry-and-mass/mass-endomorphism/depth-two-regulator-nonvanishing.md}
+  \uses{thm:number-order-borel-rank}
+\emph{Let $K$ be a number field (the fraction field of a number order $R$), let $\sigma \colon K \to \mathbb{C}$ be an embedding, and let $z \in K$ satisfy $\operatorname{Im}\sigma(z) \neq 0$. Put $\mathrm{Li}_2^q(x) =\allowbreak{} \sum_{n \ge 1} x^n / (n\,[n]_q)$ and let $D$ be the Bloch--Wigner dilogarithm \cite{bloch2000,suslin1991}. Then:}
+
+\begin{enumerate}
+  \item \emph{For every $n \ge 2$, the indecomposable part of $K_{2n-1}(K) \otimes \mathbb{Q}$ has finite dimension at least $1$.}
+  \item \emph{If $\vert \sigma(z)\vert  \le 1$, then $\lim_{q \to 1}\bigl(\operatorname{Im}\mathrm{Li}_2^q(\sigma(z)) +\allowbreak{} \log\vert \sigma(z)\vert \,\arg(1 -\allowbreak{} \sigma(z))\bigr) =\allowbreak{} D(\sigma(z))$.}
+  \item \emph{If $\vert \sigma(z)\vert  \ge 1$, then $\lim_{q \to 1}\bigl(\operatorname{Im}\mathrm{Li}_2^q(\sigma(z)^{-1}) +\allowbreak{} \log\vert \sigma(z)^{-1}\vert \,\arg(1 -\allowbreak{} \sigma(z)^{-1})\bigr) =\allowbreak{} -D(\sigma(z))$.}
+  \item \emph{$D(\sigma(z)) \neq 0$.}
+\end{enumerate}
+
+For real $\sigma(z)$ the function $D$ vanishes, so item 4 fails there.
+
+\begin{quote}
+\textbf{Scope.} This does not prove the soft-sharpness half of the depth correspondence, which asks for more even at $n = 2$: that the period obtained in the limit is not a period of depth at most $n - 1$. That is a transcendence statement of the type of the period conjecture, and a non-zero real number does not give it.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of non-vanishing of the depth-two $q$-dilogarithm limit at non-real algebraic parameters}]
+  \label{prf:depth-two-regulator-nonvanishing}
+  \blockannot[drafted]{prf:depth-two-regulator-nonvanishing}{}{meqou-geometry-and-mass/mass-endomorphism/depth-two-regulator-nonvanishing-proof.md}
+  \uses{prop:depth-two-regulator-nonvanishing, thm:number-order-borel-rank}
+\emph{Item 1.} Since $\operatorname{Im}\sigma(z) \neq 0$, $\sigma$ and $\bar\sigma$ are distinct complex embeddings of $K$, so $r_2 \ge 1$. By \hyperref[thm:number-order-borel-rank]{Borel's rank theorem}, both $r_2$ and $r_1 + r_2$ are at least $1$, and $K_{2m}(K) \otimes \mathbb{Q} = 0$ leaves the full rank indecomposable.
+
+\emph{Items 2 and 3.} For $\vert x\vert  \le 1$ and $q > 0$, $[n]_q \ge n$ bounds $\vert x^n / (n[n]_q)\vert  \le\allowbreak{} 1/n^2$, so dominated convergence yields $\lim_{q \to 1}\mathrm{Li}_2^q(x) =\allowbreak{} \mathrm{Li}_2(x)$, giving $D(x)$ for $x = \sigma(z)$ when $\vert \sigma(z)\vert  \le 1$ and $D(\sigma(z)^{-1}) = -D(\sigma(z))$ when $\vert \sigma(z)\vert  \ge 1$.
+
+\emph{Item 4.} On $\mathbb{C} \setminus \mathbb{R}$, the Bloch--Wigner dilogarithm $D(w)$ is strictly positive for $\operatorname{Im} w > 0$ and strictly negative for $\operatorname{Im} w < 0$; hence $D(\sigma(z)) \neq 0$.
+\end{proof}
+
+\begin{proposition}[{Bloch--Suslin identification of primitive weight-two dilogarithm models with $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$}]
+  \label{prop:bloch-suslin-depth-two-models}
+  \blockannot[drafted]{prop:bloch-suslin-depth-two-models}{QOU.Transcendental.MassTheory.depth_two_identification_bloch_suslin}{meqou-geometry-and-mass/mass-endomorphism/bloch-suslin-depth-two-models.md}
+  \uses{thm:number-order-borel-rank}
+\emph{Let $F$ be a number field with $r_2$ pairs of complex-conjugate embeddings, let $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ be the quotient of $K_3(F) \otimes \mathbb{Q}$ by Milnor symbols, and consider weight-two dilogarithm models $M$ over $F$ (carrying classes $\mathrm{Li}_2(z)$ modulo products and a cobracket landing in $\Lambda^2_{\mathbb{Z}} F^\times \otimes \mathbb{Q}$) \cite{bloch2000,suslin1991}. Then:}
+
+\begin{enumerate}
+  \item \emph{In every weight-two model, the span of all classes $\mathrm{Li}_2(z)$ modulo products is infinite-dimensional over $\mathbb{Q}$, and hence is not isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$.}
+  \item \emph{$\dim_{\mathbb{Q}}\bigl(K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}\bigr) =\allowbreak{} r_2$.}
+  \item \emph{In every model satisfying only the five-term relations, the Bloch map induces a $\mathbb{Q}$-linear isomorphism from $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ onto the cobracket-primitive subspace, which therefore has dimension $r_2$.}
+  \item \emph{A weight-two dilogarithm model satisfying only the five-term relations exists.}
+  \item \emph{For every embedding $\sigma \colon F \to \mathbb{C}$ and every $z \in F \setminus \{1\}$ with $\vert \sigma(z)\vert  \le 1$,}
+\[
+  \lim_{q \to 1}\Bigl(\operatorname{Im}\mathrm{Li}_2^q(\sigma(z)) + \log|\sigma(z)|\,\arg(1 - \sigma(z))\Bigr) \;=\; D(\sigma(z)).
+\]
+\end{enumerate}
+
+\begin{quote}
+\textbf{Scope.} The theorems of Bloch and Suslin \cite{bloch2000, suslin1991} describe the depth-two quotient through combinations $\sum_i n_i [z_i]$ in the Bloch group, not the full infinite-dimensional span of all $\mathrm{Li}_2(z)$ modulo products.
+\end{quote}
+\end{proposition}
+
+\begin{proof}[{Proof of the Bloch--Suslin identification for weight-two dilogarithm models}]
+  \label{prf:bloch-suslin-depth-two-models}
+  \blockannot[drafted]{prf:bloch-suslin-depth-two-models}{}{meqou-geometry-and-mass/mass-endomorphism/bloch-suslin-depth-two-models-proof.md}
+  \uses{prop:bloch-suslin-depth-two-models, thm:number-order-borel-rank}
+\emph{Item 1.} Under the cobracket $[z] \mapsto z \wedge (1 - z)$, the classes of $\mathrm{Li}_2(p)$ for distinct odd primes $p$ map to linearly independent elements $p \wedge (1 -\allowbreak{} p) \in \Lambda^2_{\mathbb{Z}} F^\times \otimes \mathbb{Q}$ (detected by the $p$-adic valuation at the largest prime in any finite relation). Hence their span is infinite-dimensional and cannot be isomorphic to the finite-dimensional space $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$.
+
+\emph{Items 2–4.} \hyperref[thm:number-order-borel-rank]{Borel's rank theorem} gives $\dim_{\mathbb{Q}}(K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}) =\allowbreak{} r_2$. When a model has only the five-term relations, its quotient modulo products is $\mathcal{P}(F) \otimes \mathbb{Q}$, whose cobracket kernel is the rational Bloch group $B(F) \otimes \mathbb{Q}$, isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ by Suslin's theorem \cite{suslin1991}. The universal pre-Bloch group $\mathcal{P}(F) \otimes \mathbb{Q}$ itself provides an explicit witness model.
+
+\emph{Item 5.} Dominated convergence for $[n]_q \ge n$ gives $\mathrm{Li}_2^q(\sigma(z)) \to\allowbreak{} \mathrm{Li}_2(\sigma(z))$ on $\vert w\vert  \le 1$, yielding $D(\sigma(z))$.
+\end{proof}
  \clearpage
 \chapter{q-Hyperbolic Geometry}
 \label{chap:climax-volume-mass}
@@ -23789,6 +24057,13 @@ S.~Blanes, F.~Casas, J.~A. Oteo, and J.~Ros.
 \newblock {The Magnus expansion and some of its applications}.
 \newblock {\em Physics Reports}, 470(5-6):151--238, 2009.
 
+\bibitem{bloch2000}
+Spencer~J. Bloch.
+\newblock {\em {Higher Regulators, Algebraic K-Theory, and Zeta Functions of
+  Elliptic Curves}}.
+\newblock Number~11 in CRM Monograph Series. American Mathematical Society,
+  2000.
+
 \bibitem{bohm1952}
 David Bohm.
 \newblock {A Suggested Interpretation of the Quantum Theory in Terms of
@@ -23815,6 +24090,12 @@ Valentin Bonzom, Maït{\'{e}} Dupuis, Florian Girelli, and Etera~R. Livine.
 \newblock {Deformed phase space for 3d loop gravity and hyperbolic discrete
   geometries}.
 \newblock 2014.
+
+\bibitem{borel1974}
+Armand Borel.
+\newblock {Stable real cohomology of arithmetic groups}.
+\newblock {\em Annales scientifiques de l'{\'{E}}cole Normale
+  Sup{\'{e}}rieure}, 7(2):235--272, 1974.
 
 \bibitem{bourbaki1968}
 Nicolas Bourbaki.
@@ -23948,6 +24229,11 @@ Francesco Costantino.
 Richard Courant and David Hilbert.
 \newblock {\em {Methods of Mathematical Physics, Vol. 1}}.
 \newblock Wiley-Interscience, 1953.
+
+\bibitem{culler1986}
+Marc Culler.
+\newblock {Lifting representations to covering groups}.
+\newblock {\em Advances in Mathematics}, 59(1):64--70, 1986.
 
 \bibitem{culler2024}
 Marc Culler, Nathan~M. Dunfield, Matthias Goerner, and Jeffrey~R. Weeks.
@@ -24745,6 +25031,11 @@ Walter~D. Neumann.
   University Mathematical Research Institute Publications, pages 243--272. de
   Gruyter, 1992.
 
+\bibitem{neumann2004}
+Walter~D. Neumann.
+\newblock {Extended Bloch group and the Cheeger-Chern-Simons class}.
+\newblock {\em Geometry \& Topology}, 8(1):413--474, 2004.
+
 \bibitem{neumann-reid}
 Walter~D. Neumann and Alan~W. Reid.
 \newblock {Arithmetic of hyperbolic manifolds}.
@@ -24961,6 +25252,12 @@ Richard~P. Stanley.
 \newblock {\em {Enumerative Combinatorics, Volume 2}}.
 \newblock Number~62 in Cambridge Studies in Advanced Mathematics. Cambridge
   University Press, 1999.
+
+\bibitem{suslin1991}
+A.~A. Suslin.
+\newblock {$K_3$ of a field, and the Bloch group}.
+\newblock {\em Proceedings of the Steklov Institute of Mathematics},
+  183:217--239, 1991.
 
 \bibitem{tao2016}
 Terence Tao.
