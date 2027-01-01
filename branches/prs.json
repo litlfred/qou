@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T22:27:23Z",
- "generatedBy": "preview-index.yml run 53209093200",
+ "generatedAt": "2027-01-01T22:30:39Z",
+ "generatedBy": "preview-index.yml run 53209228077",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,19 +80,115 @@
  },
  "prs": [
   {
+   "number": 22518,
+   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
+   "stage": "ready",
+   "labels": [],
+   "head": "bc16cbf8449918449df22269f7407d804d5d79a9",
+   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
+   "updatedAt": "2027-01-01T22:30:03Z",
+   "createdAt": "2027-01-01T17:27:48Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22669,
+   "title": "Braids, operators and particles as ribbons on tetrahedra",
+   "stage": "draft",
+   "labels": [],
+   "head": "82f2df0cda990e34c07edafdfa02e5117ca060ef",
+   "branch": "claude/ribbons-on-tetrahedra-2027-01-01",
+   "updatedAt": "2027-01-01T22:29:57Z",
+   "createdAt": "2027-01-01T22:29:57Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22626,
+   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
+   "stage": "ready",
+   "labels": [],
+   "head": "c0ee767430028a1a316542e82f1f1e6a9e39438a",
+   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
+   "updatedAt": "2027-01-01T22:29:22Z",
+   "createdAt": "2027-01-01T20:57:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "e9540d9472f404b68eb84bd9991e7b765883c0c9",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T22:29:06Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
+   "stage": "draft",
+   "labels": [],
+   "head": "3a47ae7f2e55904f44c6b4e48458181dae3d2cf3",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T22:28:33Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22538,
+   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "2a7deb66588faf9386d67c1892e751355dfe641d",
+   "branch": "claude/nuclear-one-rule-2027-01-01",
+   "updatedAt": "2027-01-01T22:27:27Z",
+   "createdAt": "2027-01-01T18:25:14Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
    "number": 22647,
    "title": "Assessment: the core narrative as a list of claims",
    "stage": "draft",
    "labels": [],
    "head": "497a54f3965bb7aa042f6ba690ec2aa86628ef7d",
    "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:27:01Z",
+   "updatedAt": "2027-01-01T22:27:18Z",
    "createdAt": "2027-01-01T21:53:49Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
+  },
+  {
+   "number": 22651,
+   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
+   "stage": "draft",
+   "labels": [],
+   "head": "cb9c3fae68fdb8d7cc324a97e6a649cd3955ed81",
+   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
+   "updatedAt": "2027-01-01T22:27:12Z",
+   "createdAt": "2027-01-01T22:02:00Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22668,
@@ -105,21 +201,6 @@
    "createdAt": "2027-01-01T22:26:45Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22518,
-   "title": "One-rule: neutron lifetime bridge becomes a reading (qou-4uqv)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0a1bd27b5eb53becb29fd1431025113f78147a42",
-   "branch": "claude/dtg4-lifetime-bridge-reading-2027-01-01",
-   "updatedAt": "2027-01-01T22:26:40Z",
-   "createdAt": "2027-01-01T17:27:48Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
   },
   {
    "number": 22619,
@@ -217,21 +298,6 @@
    }
   },
   {
-   "number": 22538,
-   "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "a0846c4c5eb9f49b9cb66e480e2d310874a158b1",
-   "branch": "claude/nuclear-one-rule-2027-01-01",
-   "updatedAt": "2027-01-01T22:22:05Z",
-   "createdAt": "2027-01-01T18:25:14Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
-   }
-  },
-  {
    "number": 22662,
    "title": "Move five chemistry results to the chapter that first uses them",
    "stage": "draft",
@@ -258,78 +324,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
-   }
-  },
-  {
-   "number": 22660,
-   "title": "Coherent strands: full turns and roots of q",
-   "stage": "ready",
-   "labels": [],
-   "head": "9ca6df0217a6576728f4874ddedf608e54550117",
-   "branch": "claude/coherent-kummer-turns-2027-01-01",
-   "updatedAt": "2027-01-01T22:17:55Z",
-   "createdAt": "2027-01-01T22:17:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
-   }
-  },
-  {
-   "number": 22656,
-   "title": "Decay energy scale: name channel-wise premise H (no number moves)",
-   "stage": "ready",
-   "labels": [],
-   "head": "08f55c67e7723fa16ce715c7178ce0d0b89d44be",
-   "branch": "claude/decay-scale-channel-wise-h-2027-01-01",
-   "updatedAt": "2027-01-01T22:16:24Z",
-   "createdAt": "2027-01-01T22:11:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 22659,
-   "title": "KG backfill: Bloch classes of twist knots, content sums over partitions (MassTheory group 4)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d588c78be8be9b4befc37d34aacd8891c8315e5e",
-   "branch": "claude/mass-kg-backfill-4-2027-01-01",
-   "updatedAt": "2027-01-01T22:15:48Z",
-   "createdAt": "2027-01-01T22:15:48Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22610,
-   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
-   "stage": "draft",
-   "labels": [],
-   "head": "3a47ae7f2e55904f44c6b4e48458181dae3d2cf3",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T22:14:31Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
-   "number": 22655,
-   "title": "Matter crossings without roots of q; N71: F is coherent with W",
-   "stage": "ready",
-   "labels": [],
-   "head": "812857ca62ce860ced635d75d7797fcc53f94ee6",
-   "branch": "claude/matter-without-roots-2027-01-01",
-   "updatedAt": "2027-01-01T22:13:52Z",
-   "createdAt": "2027-01-01T22:09:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP5nVocJr3HsuBD61644J9c"
    }
   },
   {
@@ -360,21 +354,6 @@
    }
   },
   {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "ready",
-   "labels": [],
-   "head": "4eb126c34c5192b5ccbf505129b382ba89069c9f",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T22:13:01Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
-  },
-  {
    "number": 22508,
    "title": "Two fundamental strands: their meeting, and the two-sided complexes of their sum and product",
    "stage": "ready",
@@ -398,18 +377,6 @@
    "branch": "claude/two-early-lemmas-2027-01-01",
    "updatedAt": "2027-01-01T22:06:07Z",
    "createdAt": "2027-01-01T22:06:07Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22651,
-   "title": "MathlibContrib: next batches (survey) and the ruling on QOU names",
-   "stage": "draft",
-   "labels": [],
-   "head": "7821c2c534929f2b35f9df3b1d22fca996608d1d",
-   "branch": "claude/mathlib-contrib-batch8-2027-01-01",
-   "updatedAt": "2027-01-01T22:02:00Z",
-   "createdAt": "2027-01-01T22:02:00Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -471,18 +438,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
    }
-  },
-  {
-   "number": 22626,
-   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
-   "stage": "ready",
-   "labels": [],
-   "head": "800a9c9bd9fb4f19b1306bf4765691384a8750ac",
-   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
-   "updatedAt": "2027-01-01T21:23:00Z",
-   "createdAt": "2027-01-01T20:57:15Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22604,
@@ -1255,27 +1210,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXpgmgSzZ3qTmyTuZkfY4Nm"
-   },
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21408,
-   "title": "beans: qou-sq52 loop invariants (Rogers-Ramanujan trace proof)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d0fd0b800e381a27e576c1a2ea73b2f9f470d29e",
-   "branch": "claude/bean-sq52-trace-lemma-2026-12-28",
-   "updatedAt": "2027-01-01T00:12:02Z",
-   "createdAt": "2026-12-28T20:58:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    },
    "checks": {
     "preflight": "",
