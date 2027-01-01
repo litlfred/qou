@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T23:13:31Z",
- "generatedBy": "preview-index.yml run 53214335548",
+ "generatedAt": "2027-01-01T23:16:19Z",
+ "generatedBy": "preview-index.yml run 53214670850",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -75,16 +75,165 @@
  },
  "prs": [
   {
+   "number": 22610,
+   "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
+   "stage": "draft",
+   "labels": [],
+   "head": "389c327ac006353113f914cd6db3d6342325f874",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T23:16:09Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
+   "number": 22691,
+   "title": "chore(witnesses): Wave 68 \u2014 drain 14 float64 hits + stamp 6 q0Anchor (20/20 bit-exact)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "6cc58dc4c51347f9b1d307fb3a0da6daccbe5207",
+   "branch": "claude/stabilize-witness-q0-wave68-2027-01-01",
+   "updatedAt": "2027-01-01T23:16:08Z",
+   "createdAt": "2027-01-01T23:16:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 22614,
+   "title": "Say what is forced and what is chosen in four nuclear model choices",
+   "stage": "ready",
+   "labels": [],
+   "head": "19c7dfb75fa7faae037208fbae39f2bb31adf4a8",
+   "branch": "claude/nuclear-geometry-choices-2027-01-01",
+   "updatedAt": "2027-01-01T23:16:06Z",
+   "createdAt": "2027-01-01T20:39:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 22647,
+   "title": "Assessment: the core narrative as a list of claims",
+   "stage": "draft",
+   "labels": [],
+   "head": "5d01229c04ac97d421b64a7404164c0826aac7d8",
+   "branch": "claude/streamline-core-2027-01-01",
+   "updatedAt": "2027-01-01T23:16:05Z",
+   "createdAt": "2027-01-01T21:53:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22674,
+   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
+   "stage": "ready",
+   "labels": [],
+   "head": "e25b00f36a559bcdb30f5110b93c27c11613f1b1",
+   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
+   "updatedAt": "2027-01-01T23:15:45Z",
+   "createdAt": "2027-01-01T22:41:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
+   }
+  },
+  {
+   "number": 22690,
+   "title": "KG backfill, mass theory group 9: no five-term relation over the Eisenstein integers",
+   "stage": "ready",
+   "labels": [],
+   "head": "1d2c65534bb4c5c579791db580b1ab15415743fc",
+   "branch": "claude/mass-kg-backfill-9-2027-01-01",
+   "updatedAt": "2027-01-01T23:15:24Z",
+   "createdAt": "2027-01-01T23:15:24Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22592,
+   "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
+   "stage": "ready",
+   "labels": [],
+   "head": "abc85afb13f19e057dfe343512bf7188a8213274",
+   "branch": "claude/mass-organic-conjecture-sort-2027-01-01",
+   "updatedAt": "2027-01-01T23:15:21Z",
+   "createdAt": "2027-01-01T20:12:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22670,
+   "title": "Kaon\u2013pion: the addend is a reading; \u03b5_EM = 1 from the charge-only premise",
+   "stage": "ready",
+   "labels": [],
+   "head": "b4cdca7df4e7f6db1dfc3fa1bcb8e6ba290d36a5",
+   "branch": "claude/kaon-pion-em-readings-2027-01-01",
+   "updatedAt": "2027-01-01T23:15:15Z",
+   "createdAt": "2027-01-01T22:34:11Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22665,
+   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
+   "stage": "ready",
+   "labels": [],
+   "head": "d4ec265ed0be8ae9eebe224176539186135aa49b",
+   "branch": "claude/mass-table-better-side-2027-01-01",
+   "updatedAt": "2027-01-01T23:15:09Z",
+   "createdAt": "2027-01-01T22:24:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
    "number": 22676,
    "title": "Three shorter definitions: photon, Standard Model, fundamental strand",
    "stage": "draft",
    "labels": [],
    "head": "43f82ab699386ce6cb1a696f7eca5696f0b05e69",
    "branch": "claude/three-shorter-definitions-2027-01-01",
-   "updatedAt": "2027-01-01T23:13:07Z",
+   "updatedAt": "2027-01-01T23:13:36Z",
    "createdAt": "2027-01-01T22:44:02Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22672,
+   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
+   "stage": "ready",
+   "labels": [],
+   "head": "2c3c3e8bba8931a4a4d4df760764a504732108e5",
+   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
+   "updatedAt": "2027-01-01T23:13:35Z",
+   "createdAt": "2027-01-01T22:39:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
   },
   {
    "number": 22652,
@@ -161,38 +310,6 @@
    }
   },
   {
-   "number": 22552,
-   "title": "One-rule: nine-strand saddle weights become a definition plus a proved release proposition (qou-8mrf)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ef8a54dc91f30617500e7299a8ac70db266124f",
-   "branch": "claude/dtg4-saddle-weights-def-2027-01-01",
-   "updatedAt": "2027-01-01T23:11:12Z",
-   "createdAt": "2027-01-01T18:43:00Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22665,
-   "title": "Mass table: take the better-bound of the two proton placements, so no mirror side is chosen",
-   "stage": "ready",
-   "labels": [],
-   "head": "dec541898c5790e0ff9d2652c3421696e6e34c6e",
-   "branch": "claude/mass-table-better-side-2027-01-01",
-   "updatedAt": "2027-01-01T23:08:41Z",
-   "createdAt": "2027-01-01T22:24:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
    "number": 22685,
    "title": "Scorecard: relabel the 24 nuclear rows Selected (owner card 2027-01-01)",
    "stage": "ready",
@@ -208,36 +325,6 @@
    }
   },
   {
-   "number": 22671,
-   "title": "The Bloch class 3[y] of the 5\u2082 complement: forced shapes of its three tetrahedra",
-   "stage": "ready",
-   "labels": [],
-   "head": "a8a78e211bddbba2044298edf1f47e6bea61b2d0",
-   "branch": "claude/five-two-forced-shapes-2027-01-01",
-   "updatedAt": "2027-01-01T23:07:44Z",
-   "createdAt": "2027-01-01T22:37:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM3WxzQfYgGnvzEcP55Tdeeh"
-   }
-  },
-  {
-   "number": 22672,
-   "title": "A remark after the Standard Model; Tannaka\u2013Krein says only what is proved",
-   "stage": "draft",
-   "labels": [],
-   "head": "2c3c3e8bba8931a4a4d4df760764a504732108e5",
-   "branch": "claude/standard-model-remark-and-tannaka-wording-2027-01-01",
-   "updatedAt": "2027-01-01T23:00:02Z",
-   "createdAt": "2027-01-01T22:39:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
-  },
-  {
    "number": 22669,
    "title": "Braids, operators and particles as ribbons on tetrahedra",
    "stage": "draft",
@@ -250,36 +337,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRpUBk3MYvSHYmQH6xU"
-   }
-  },
-  {
-   "number": 22674,
-   "title": "Charge forms and the Bloch group: one general section, factor 2 for the bundles R\u1d43L, two knots on the strand page",
-   "stage": "draft",
-   "labels": [],
-   "head": "f5fd755b99ca2ae558767344b4ae006ea94aa6bc",
-   "branch": "claude/punctured-torus-bundle-class-2027-01-01",
-   "updatedAt": "2027-01-01T22:57:08Z",
-   "createdAt": "2027-01-01T22:41:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXT3uqL4HVX5jDkDTjtustN"
-   }
-  },
-  {
-   "number": 22647,
-   "title": "Assessment: the core narrative as a list of claims",
-   "stage": "draft",
-   "labels": [],
-   "head": "a455f7791ca40dc5917462de6250b65dde184300",
-   "branch": "claude/streamline-core-2027-01-01",
-   "updatedAt": "2027-01-01T22:56:23Z",
-   "createdAt": "2027-01-01T21:53:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
   },
   {
@@ -376,36 +433,6 @@
    }
   },
   {
-   "number": 22670,
-   "title": "Kaon\u2013pion: the addend is a reading; \u03b5_EM = 1 from the charge-only premise",
-   "stage": "ready",
-   "labels": [],
-   "head": "c3c92c42dd5253b7dc91b0140fa3e0d81fee7ae7",
-   "branch": "claude/kaon-pion-em-readings-2027-01-01",
-   "updatedAt": "2027-01-01T22:34:12Z",
-   "createdAt": "2027-01-01T22:34:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
-  },
-  {
-   "number": 22610,
-   "title": "Surfaces inside Bring's surface: one theorem; the assumption behind the fine-structure constant",
-   "stage": "draft",
-   "labels": [],
-   "head": "3a47ae7f2e55904f44c6b4e48458181dae3d2cf3",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T22:28:33Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
-  },
-  {
    "number": 22667,
    "title": "feat(lean): column rule and list of the simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
    "stage": "draft",
@@ -455,33 +482,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu97fQFPVj6XkhCRb7pAfb8E"
    }
-  },
-  {
-   "number": 22614,
-   "title": "Say what is forced and what is chosen in four nuclear model choices",
-   "stage": "ready",
-   "labels": [],
-   "head": "f5039f5188946d6a4fd9023265e6fdff64b53668",
-   "branch": "claude/nuclear-geometry-choices-2027-01-01",
-   "updatedAt": "2027-01-01T20:44:40Z",
-   "createdAt": "2027-01-01T20:39:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
-   "number": 22592,
-   "title": "Sort 9 mass and organic conjectures (definition, remarks, 3 propositions)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ad792df3dc3799497d4802e2a1e4100fd350b728",
-   "branch": "claude/mass-organic-conjecture-sort-2027-01-01",
-   "updatedAt": "2027-01-01T20:12:31Z",
-   "createdAt": "2027-01-01T20:12:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22590,
