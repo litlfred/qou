@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T22:51:57.190106+00:00",
-  "commitSha": "9edbfe1c349160084fda287c0b9e85b3057ea812",
+  "computedAt": "2027-01-01T23:02:59.872085+00:00",
+  "commitSha": "a1e7abcf5f509bd295fd454ea2ca8c4fe09fdf97",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "c354e8890652",
-  "scriptCommitSha": "263d823fe74afcf8155f5af17dc1f299d1e3e41f",
+  "scriptHash": "286a7d1126ed",
+  "scriptCommitSha": "a1e7abcf5f509bd295fd454ea2ca8c4fe09fdf97",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -1259,7 +1259,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis (owner cards 2027-01-01); before that: 100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
+        "gloss": "rests on a choice of the model, stated in def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis (owner cards 2027-01-01); before that: 100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
         "depends_on": [
           {
             "row": "m_e",
@@ -1296,7 +1296,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:composite-beta-fns-and-3d-benchmark-qbeta (owner cards 2027-01-01); before that: 3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on conj:composite-beta-fns-and-3d-benchmark-qbeta"
+        "gloss": "rests on a choice of the model, stated in def:composite-beta-fns-and-3d-benchmark-qbeta (owner cards 2027-01-01); before that: 3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta"
       },
       "q_beta_free_neutron": {
         "status": "Selected",
@@ -1553,7 +1553,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
         "basis_excerpt": "This definition records a choice of the model",
-        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also conj:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also rem:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "depends_on": [
           {
             "row": "tau_n_outer",
@@ -1880,7 +1880,7 @@
         "A5": {
           "item": "`EdgeShareLogAffineInClosure`: TF edge share, log-affine in the closed-dihedral fraction",
           "where": "`QOU/Nuclear/EdgeLinkClosureShare.lean`",
-          "status": "Open. Its Conditional row (one density + octahedra + TF edges, 4.77 % mean) merged in PR #12792."
+          "status": "Open. Its Conditional row (one density + octahedra + TF edges) merged in PR #12792."
         },
         "A6": {
           "item": "`OctahedralCellTerm`: every complete octahedron carries b·ρ⁴ × its cap",

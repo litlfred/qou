@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
     "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
     "papers/meqou-foundations/blocks/prop-sign-line-bar-normaliser",
-    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly"
+    "papers/meqou-standard-model/blocks/def-proton-borromean-assembly"
   ],
   "cites": [
     "references/geckpfeiffer2000"
