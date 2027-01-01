@@ -32,11 +32,16 @@ for the `g` that yields 9.243 would be a fit (Rule-14) and is refused.**
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import os
 import sys
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 # Path bridge (moved above the set_compute_dps() call — it is what
 # puts computations/substrate on sys.path so `_precision` resolves).
@@ -139,9 +144,9 @@ def main() -> int:
     )
 
     print("=== Antisymmetric-Hecke exchange derivation (one shot each, no tuning) ===")
-    print(f"  z={float(z):.4f}  λ_−={float(lam_minus):.4f}  −h/2={float(-h/2):.4f}")
-    print(f"  cand-1  g=λ_−·z={float(g1):+.4f}  det={float(d1):+.4f}  -> UNPHYSICAL (det<0)")
-    print(f"  cand-2  g=−h/2={float(g2):+.4f}  -ln det={float(val2):.4f}  ~{float(mev2):.2f} MeV  -> 28× below 9.243")
+    print(f"  z={_d(z):.4f}  λ_−={_d(lam_minus):.4f}  −h/2={_d(-h/2):.4f}")
+    print(f"  cand-1  g=λ_−·z={_d(g1):+.4f}  det={_d(d1):+.4f}  -> UNPHYSICAL (det<0)")
+    print(f"  cand-2  g=−h/2={_d(g2):+.4f}  -ln det={_d(val2):.4f}  ~{_d(mev2):.2f} MeV  -> 28× below 9.243")
     print("  VERDICT: neither naive principled exchange works; correct entries need the 4-nucleon")
     print("           [1^4] writhe structure (genuine derivation). No fit to 9.243 (refused).")
     print("witness ->", out)

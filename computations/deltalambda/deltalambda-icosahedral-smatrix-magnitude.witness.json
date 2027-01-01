@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:36:24.362857+00:00",
-  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T03:16:04.474330+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "preflight_det_closed_forms_verified",
@@ -41,11 +41,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 4,
   "computation": "deltalambda-icosahedral-smatrix-magnitude",
   "scriptFile": "deltalambda_icosahedral_smatrix_magnitude_probe.py",
-  "scriptHash": "d0998168bc66",
-  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "scriptHash": "485fea97f5ad",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -53,12 +53,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -209,5 +212,7 @@
     },
     "verdict": "HONEST NEGATIVE (scope-(a)). The Σ(2,3,5) S-matrix supplies a finite parameter-free palette of magnitude candidates; NONE reproduces all four AME binding ratios simultaneously (coherent gate FAILS for every below-ceiling entry). Two structural findings stand: (1) the RAW vacuum-row entries (2/√5)sin(π/5)=0.526, (2/√5)sin(2π/5)=0.851, 2/√5=0.894 ALL exceed the physicality ceiling 1/√5=0.447 and are excluded — only the vacuum-row NORMALIZATIONS 1/D and the golden 1/φ² survive; (2) the Ê₈ second-flat-connection normalization S_00(ζ²)=1/√(10−2√5)=0.42533 reproduces the ⁴He/D ratio strikingly (12.77 vs AME 12.72, 0.4%), but the SAME m fails the 3-body: it under-predicts ρ_3H (2.9 vs 3.8) and over-splits the ³H/³He mirror (~2.4× vs AME 1.10×). The ⁴He/D near-match is a single-ratio hit across a finite menu (menu-coincidence caution, per the keystone_qhankel discipline), NOT a coherent realisation. The √5 ceiling is a genuine algebraic coincidence with the icosahedral S-matrix eigenvalue, but the exchange magnitude m is NOT one of its vacuum-row entries: this construction, ALONE, does not reproduce the four-isotope magnitudes. Consistent with the map's #3943 finding that the residual is collective/non-additive (the mirror over-split is the sharp diagnostic). No fit; nothing wired."
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "q0-independent: tests Sigma(2,3,5) S-matrix vacuum-row scales in Q(sqrt(5)) against AME2020 binding ratios; reads no q0"
 }

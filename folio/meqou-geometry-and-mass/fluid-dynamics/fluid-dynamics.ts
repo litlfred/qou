@@ -183,6 +183,8 @@ export default chapter({
         "vorticity-lower-bound-argument",
         "root-of-unity-truncation",
         "root-of-unity-truncation-interpretation",
+        "six-j-hyperbolic-asymptotics-real-q",
+        "six-j-volume-root-of-unity",
         "tv-rt-string-net-root-of-unity-only",
         "quantum-integers-vanish-only-at-roots-of-unity",
         "quantum-integers-vanish-only-at-roots-of-unity-proof",

@@ -278,7 +278,10 @@ def main() -> int:
                 "operator-level extraction toward c_4..c_8."),
     )
 
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates Q_beta Stage-C per-block chi closed form at proton-pinned Q_50_DIGIT_STR.",
+    })
     print(f"  Witness: qbeta-stage-c-per-block-chi-closed-form-probe.witness.json")
     return 0 if all_match else 1
 

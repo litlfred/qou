@@ -26,11 +26,17 @@ Strict precision, anti-fit & brutal-honesty invariants:
 from __future__ import annotations
 
 import argparse
-import math
 import sys
 import time
 from pathlib import Path
 from typing import Any
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[1]
@@ -113,7 +119,7 @@ def verify_sympy_and_combinatorial_stage_t2() -> dict[str, Any]:
     sub_bring_pairs: list[dict[str, int]] = []
     for p in range(2, 51):
         for k in range(p, 51):
-            d = math.gcd(p, k)
+            d = _gcd(p, k)
             two_g = (p - 1) * (k - 1) + 1 - d
             if two_g % 2 != 0:
                 raise AssertionError(f"Odd 2g for ({p}, {k}): {two_g}")

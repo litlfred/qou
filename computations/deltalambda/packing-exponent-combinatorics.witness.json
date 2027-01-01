@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+sympy",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T02:36:32.492086+00:00",
-  "commitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T02:59:29.681285+00:00",
+  "commitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "assertions": [
     {
       "name": "equipartition_class_refuted_integer_exponents",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 52,
+  "durationMs": 21,
   "computation": "packing-exponent-combinatorics",
   "scriptFile": "packing_exponent_combinatorics_probe.py",
-  "scriptHash": "2302b1ab3bfd",
-  "scriptCommitSha": "206760d8eafd7b0ffd0057a7894e30b7f879ed73",
+  "scriptHash": "fe28f7654f9c",
+  "scriptCommitSha": "2fa58a191aab5b299521e52599f8e6dabbfb7f53",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -82,12 +82,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -173,5 +176,8 @@
       "39K/39Ca"
     ],
     "caveat": "sigma_p is OLS-internal (6 dof); correlated systematics (3/5 uniform sphere, omitted exchange/Nolen-Schiffer terms) are absorbed into p*"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates alpha_derived(q0) and [A]_q0 at proton-anchored Q_MP from q_parameter",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

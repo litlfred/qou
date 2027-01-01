@@ -30,10 +30,15 @@ from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 set_compute_dps(85)
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import json, time
 from q_parameter import Q_MP
 from pathlib import Path
 from mpmath import mp, mpf, fabs
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 # CODATA/PDG masses that are in the canonical registry routed through
 # codata_constants (I9 — no hardcoded literals). Quark + remaining meson
@@ -159,7 +164,7 @@ for n in [1, 2, 3, 4, 5, 6, 7, 8, 9]:
     elif n == 8: particles = "Higgs boson"
     elif n == 9: particles = "(unmapped)"
     knot = f"T(2,{n})"
-    print(f"{n:>3} | {knot:>8} | {particles:>20} | {float(mpf(props['net'])):>8.4f} | {float(mpf(props['tr_M'])):>10.6f} | {props['crossings']:>4}")
+    print(f"{n:>3} | {knot:>8} | {particles:>20} | {_d(mpf(props['net'])):>8.4f} | {_d(mpf(props['tr_M'])):>10.6f} | {props['crossings']:>4}")
 
 # 2. Quark generation analysis
 print("\n### Quark generation cross-check ###\n")
@@ -188,8 +193,8 @@ print("Meson braid: π+ = σ_0²  [Hopf link T(2,2), 2 crossings, 2 strands]")
 print()
 
 nf_pi, net_pi = meson_nf_h3(q0)
-print(f"PION π+ (ūd):  NF = {float(mpf(nf_pi['1'])):+.4f}·1 {float(mpf(nf_pi['sigma_0'])):+.4f}σ₀")
-print(f"  net = {float(net_pi):.6f}")
+print(f"PION π+ (ūd):  NF = {_d(mpf(nf_pi['1'])):+.4f}·1 {_d(mpf(nf_pi['sigma_0'])):+.4f}σ₀")
+print(f"  net = {_d(net_pi):.6f}")
 print(f"  Quark content: u̅ = T_{2,3}^σ (3 crossings) + d = T_{2,3}^σ (3 crossings)")
 print()
 
@@ -225,15 +230,15 @@ meson_rows = [
 for row in meson_rows:
     name, quarks, xings, mass = row
     cr = xings / 6
-    mr = float(mass / PDG['pi_pm'])
-    print(f"{name:>8} | {quarks:>6} | {xings:>5} | {float(mass):>12.3f} | {cr:>12.4f} | {mr:>10.4f}")
+    mr = _d(mass / PDG['pi_pm'])
+    print(f"{name:>8} | {quarks:>6} | {xings:>5} | {_d(mass):>12.3f} | {cr:>12.4f} | {mr:>10.4f}")
 
 # 5. Key structural ratios
 print("\n### Key structural ratios ###\n")
 
 # The kaon/pion mass ratio candidates
 mk_mpi_mp = PDG['K_pm'] / PDG['pi_pm']
-mk_mpi = float(mk_mpi_mp)
+mk_mpi = _d(mk_mpi_mp)
 print(f"m_K/m_π (PDG)         = {mk_mpi:.10f}")
 print()
 
@@ -241,12 +246,12 @@ print()
 tr3 = markov_trace_h2(3, q0)
 tr5 = markov_trace_h2(5, q0)
 tr7 = markov_trace_h2(7, q0)
-print(f"tr_M(σ^3)             = {float(tr3):.10f}  [trefoil]")
-print(f"tr_M(σ^5)             = {float(tr5):.10f}  [cinquefoil]")
-print(f"tr_M(σ^7)             = {float(tr7):.10f}  [septafoil]")
-print(f"tr_M(σ^5)/tr_M(σ^3)  = {float(tr5/tr3):.10f}  (miss vs m_K/m_π: {abs(float(tr5/tr3)-mk_mpi)/mk_mpi*100:.1f}%)")
-print(f"tr_M(σ^7)/tr_M(σ^3)  = {float(tr7/tr3):.10f}")
-print(f"tr_M(σ^7)/tr_M(σ^5)  = {float(tr7/tr5):.10f}")
+print(f"tr_M(σ^3)             = {_d(tr3):.10f}  [trefoil]")
+print(f"tr_M(σ^5)             = {_d(tr5):.10f}  [cinquefoil]")
+print(f"tr_M(σ^7)             = {_d(tr7):.10f}  [septafoil]")
+print(f"tr_M(σ^5)/tr_M(σ^3)  = {_d(tr5/tr3):.10f}  (miss vs m_K/m_π: {_d(fabs(tr5/tr3 - mk_mpi_mp) / mk_mpi_mp * 100):.1f}%)")
+print(f"tr_M(σ^7)/tr_M(σ^3)  = {_d(tr7/tr3):.10f}")
+print(f"tr_M(σ^7)/tr_M(σ^5)  = {_d(tr7/tr5):.10f}")
 print()
 
 # Lepton mass ratio check
@@ -345,6 +350,9 @@ witness = {
 witness['allPassed'] = all(a['passed'] for a in witness['assertions'])
 
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
+_sub_py = str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python")
+if _sub_py not in _sys.path:
+    _sys.path.insert(0, _sub_py)
 _sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
