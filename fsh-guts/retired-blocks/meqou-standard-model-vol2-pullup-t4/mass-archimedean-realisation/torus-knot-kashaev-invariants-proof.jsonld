@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-torus-knot-kashaev-invariants",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:torus-knot-kashaev-invariants",
+  "kind": "proof",
+  "title": "Proof of the expansion and the growth of the Kashaev invariants of a torus knot",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-torus-knot-kashaev-invariants",
+    "papers/meqou-geometry-and-mass/blocks/thm-torus-knot-n-dim-jones"
+  ],
+  "cites": [
+    "references/murakami-murakami2001"
+  ],
+  "leanVerified": true,
+  "text": "torus-knot-kashaev-invariants-proof.md",
+  "provenance": "authored"
+}
