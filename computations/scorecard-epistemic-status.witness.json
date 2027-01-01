@@ -2098,9 +2098,9 @@
           "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice."
         },
         "A11": {
-          "item": "`FermiSpacing`: Pauli-ladder spacing",
+          "item": "`FermiSpacing` (selected, a chosen definition, see the Pauli-ladder spacing page): Pauli-ladder spacing",
           "where": "`QOU/Nuclear/PauliLadderFermiSpacing.lean`",
-          "status": "Open. PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class restated with its data as parameters (it had a trivial instance)."
+          "status": "Selected ingredient: since 2027-01-01 the spacing is a definition whose spacing is a choice, not a derivation; the axioms leave it free (docs/audits/2026-12-23-pauli-ladder-spacing-not-fixed.md). PR #12799 (merged): 3A·d = 8ε from the 3D Weyl count (`FermiSpacingFromWeylCount.lean`); class restated with its data as parameters (it had a trivial instance)."
         },
         "A12": {
           "item": "`PairBonus`: one like-pair bonus from the T = 1 interface",
