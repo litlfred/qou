@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-quadratic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:figure-eight-quadratic",
+  "kind": "proposition",
+  "title": "The figure-eight quadratic is the quadratic of the aether ring, reached by $q \\mapsto q^n$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-aether-parameter",
+    "papers/meqou-geometry-and-mass/blocks/prop-figure-eight-kashaev-habiro-reading",
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-quadratic"
+  ],
+  "cites": [
+    "references/kashaev1997"
+  ],
+  "tags": [
+    "figure-eight",
+    "aether-ring",
+    "vacuum-ring",
+    "gluing-equations",
+    "kashaev",
+    "five-two"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.StationaryRing.figure_eight_quadratic_every_item",
+  "text": "figure-eight-quadratic.md",
+  "provenance": "authored"
+}

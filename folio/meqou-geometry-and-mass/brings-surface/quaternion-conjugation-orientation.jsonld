@@ -13,10 +13,6 @@
   "label": "prop:quaternion-conjugation-orientation",
   "kind": "proposition",
   "title": "Quaternion conjugation, orientation and the cone chirality",
-  "uses": [
-    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
-    "papers/meqou-geometry-and-mass/blocks/prop-complex-volume-levi-sign-placement"
-  ],
   "tags": [
     "brings-surface",
     "quaternions",

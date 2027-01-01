@@ -41,9 +41,11 @@ its regulator value), in the pattern of `QOU.Core.MassInRing`.
 * **The figure-eight.** `figureEight_complement` proves that the complement of the knot is glued from two regular ideal tetrahedra, and
   `figureEight_blochClass` proves that any two ideal tetrahedra which form this complete manifold have the class `fig8Class ζ`. Over a commutative ring,
   `shapeClass_figGluing` derives the class from the gluing equations.
-* **The 2–3 move.** The file `QOU/BraidsAndKnots/ShapedPachnerMove.lean` computes the shapes of the five tetrahedra on five points of the projective line. That they are
-  the five shapes of `shapeClass_pachner23` is cited (Neumann–Zagier §2; Dupont–Sah).
-* **The Whitehead link.** That the four tetrahedra of `shapeClass_whitehead` are those of the complement is cited (Thurston, ch. 4).
+* **The 2–3 move.** Take five points of the projective line over a commutative ring. `ShapedPachnerMove.five_shapes` (`QOU/BraidsAndKnots/PachnerShapes.lean`) proves that
+  the shapes of the five tetrahedra on them are the five shapes of `shapeClass_pachner23`, and `shapeClass_five_points` that the two sides have the same class. The move
+  does not change the glued space (`Glue.IsMove.exists_homeomorph`).
+* **The Whitehead link.** `whitehead_blochClass` proves that the complement of the link is glued from four ideal tetrahedra, and that every complete hyperbolic structure
+  formed by them has the class `whiteheadClass i`. Over a commutative ring, `shapeClass_whGluing` derives the class from the gluing equations.
 
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
 -- Ref: [neumann-zagier1985] Neumann, Zagier, Volumes of hyperbolic three-manifolds, Topology 24 (1985) 307-332.

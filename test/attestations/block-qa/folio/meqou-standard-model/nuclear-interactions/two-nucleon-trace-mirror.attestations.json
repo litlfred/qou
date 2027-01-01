@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "abcd9f6cdcff62523cf9ece9a1f06025b214c430",
         "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement, proof, all 16 table entries and the determinant correct, recomputed with exact 64 by 64 operators, also at other values of q; Lean names match. One error found in the scope (strands beside the pair); corrected. Two clarifications added. These changes were not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "a603151091bd",
+          "ts": "2d61e6df2714"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ]
   }
