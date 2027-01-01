@@ -12,7 +12,7 @@
   ],
   "label": "thm:nuclear-pairing-odd-even-staggering-and-bcs-gap",
   "kind": "theorem",
-  "title": "Nuclear BCS pairing gap, three- and four-point odd--even mass staggering, Kramers $A^{-1/2}$ law, and even--even binding hierarchy",
+  "title": "Algebraic identities for odd--even mass-staggering filters, BCS quasiparticle bounds, and conditional $A^{-1/2}$ pairing scaling",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-isovector-pairing-isospin-energy",
     "papers/meqou-standard-model/blocks/prop-quasi-spin-pairing-gap"

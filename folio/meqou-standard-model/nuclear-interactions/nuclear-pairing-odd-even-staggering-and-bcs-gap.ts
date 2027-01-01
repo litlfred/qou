@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:nuclear-pairing-odd-even-staggering-and-bcs-gap",
   title:
-    "Nuclear BCS pairing gap, three- and four-point odd--even mass staggering, Kramers $A^{-1/2}$ law, and even--even binding hierarchy",
+    "Algebraic identities for odd--even mass-staggering filters, BCS quasiparticle bounds, and conditional $A^{-1/2}$ pairing scaling",
   lean: {
     ref: "qou:QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge.nuclear_pairing_odd_even_staggering_and_bcs_gap_package",
     validation: "leanok",

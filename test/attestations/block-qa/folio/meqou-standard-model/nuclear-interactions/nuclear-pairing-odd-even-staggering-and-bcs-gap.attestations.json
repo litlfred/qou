@@ -22,6 +22,38 @@
         },
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "Cold line-by-line review against QOU.Nuclear.NuclearPairingOddEvenStaggeringAndBCSGapBridge.nuclear_pairing_odd_even_staggering_and_bcs_gap_package: over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R], all 4 bundled families (3-point linear annihilation, even/odd 2*Delta extraction, Delta=0 collapse, quadratic curvature bias -2*c2, and 4-point quadratic-background annihilation & curvature-free 4*Delta extraction; BCS dispersion bounds Delta^2<=E_k^2, Delta<=E_k, strict Delta<E_k off Fermi level, 2*Delta two-quasiparticle floor, 4*u^2*v^2<=1 occupation ceiling, and magic-shell floor delta_gap^2<=4*E_k^2; cleared Kramers law 4*A*Delta^2=9*w_tet^2 strict mass antitonicity, tetrahedral-weight monotonicity, and Bohr-Mottelson law 64*Delta_Kram^2=w_tet^2*Delta_BM^2; and even-even/odd-A/odd-odd binding hierarchy, 2*Delta isobaric mass-parabola splitting, and 2*Delta one-neutron separation staggering) match verbatim with zero sorry and standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "e764a77ebcf4",
+          "ts": "4b3600ec7eb9",
+          "lean": "db0ce807e19f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "8a6239b116cd0a3940b87954308923df2ef59edb",
+        "notes": "Matches nuclear_pairing_odd_even_staggering_and_bcs_gap_package 1-to-1 (Lean EXIT 0, 0 sorry)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "e764a77ebcf4",
+          "ts": "4b3600ec7eb9",
+          "lean": "db0ce807e19f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "8a6239b116cd0a3940b87954308923df2ef59edb",
+        "notes": "Stated 4 A Delta^2 = 9 w_tet^2 explicitly as an assumed hypothesis, labeled the two parity-shift items as definition restatements, dropped 'zero fitted parameters', and labeled both 3/2 and G_0 = 5 w_tet as selected."
       }
     ]
   }
