@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-s5-index-five-subgroups-are-point-stabilisers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s5-index-five-subgroups-are-point-stabilisers",
+  "kind": "proposition",
+  "title": "Index-five subgroups of S₅ are point stabilisers",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-strands-as-bring-elliptic-quotients"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-s5-index-five-subgroups-are-point-stabilisers"
+  ],
+  "tags": [
+    "brings-surface",
+    "symmetric-group",
+    "stabilisers",
+    "elliptic-quotients"
+  ],
+  "leanRef": "qou:QOU.StandardModel.IndexFive.eq_stab_of_index_five",
+  "text": "s5-index-five-subgroups-are-point-stabilisers.md",
+  "provenance": "authored"
+}

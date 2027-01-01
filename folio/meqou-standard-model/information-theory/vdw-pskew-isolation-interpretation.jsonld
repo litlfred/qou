@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/def-bar-involution",
     "papers/meqou-standard-model/blocks/rem-im-q-vs-p-skew",
     "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
-    "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness",
     "papers/meqou-foundations/blocks/prop-alpha-em-habiro-bar-involution"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-vdw-pskew-isolation",

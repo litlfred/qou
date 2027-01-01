@@ -1,4 +1,4 @@
-If the archimedean truncation of [the truncation conjecture](#conj:sm-gauge-truncation) is the right picture — observable-scale symmetry descending from the fibre's discrete automorphisms rather than a continuous rotation group — then atomic orbital degeneracies inherit a specific discrete fingerprint. Restricting the $(2l+1)$-dimensional $\mathrm{SO}(3)$ representations to the icosahedral group $A_5 \subset S_5$ (the orientation-preserving automorphisms of the Bring fibre) gives, by exact character arithmetic:
+If the archimedean truncation of [the truncation conjecture](#conj:sm-gauge-truncation) is the right picture — observable-scale symmetry descending from the fibre's discrete automorphisms rather than a continuous rotation group — then atomic orbital degeneracies inherit a specific discrete fingerprint. Restricting the $(2l+1)$-dimensional $\mathrm{SO}(3)$ representations to the icosahedral group $A_5 \subset S_5$ (the even permutations; all of $S_5$ preserves the orientation of Bring's surface) gives, by exact character arithmetic:
 
 | orbital | $2l+1$ | $A_5$ decomposition |
 |---|---|---|

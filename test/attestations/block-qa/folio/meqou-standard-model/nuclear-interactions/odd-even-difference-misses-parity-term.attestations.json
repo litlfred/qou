@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/odd-even-difference-misses-parity-term",
+    "path": "folio/meqou-standard-model/nuclear-interactions/odd-even-difference-misses-parity-term"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "288a9f3563ff",
+          "ts": "e1fffec4575a",
+          "lean": "9180283616df",
+          "lean_statement": "635871301694"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "470641b13caa1c3471aa7f7653d9ea0964b5ecad",
+        "evidence": "Independent review agent, 2026-12-27, from the Lean statements (no Lean build). Statement and proof correct. One substantive error found in the reading: a pairing force can change the curvature, so the difference is G/2 in the one-shell model and not free of pairing. Title, name and reading were rewritten to speak of the parity term, with this example (checked symbolically by the author). These changes were not re-reviewed."
+      }
+    ]
+  }
+}

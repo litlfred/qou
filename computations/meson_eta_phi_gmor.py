@@ -148,7 +148,7 @@ def main():
                     computed=1 if miss_eta < mp.mpf("0.15") else 0,
                     expected=1, tolerance=0,
                     source="η GMO from [3]_q[4]_q fusion within η-η′ mixing scale")
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save(extra={'q0Anchor': 'proton', 'q0AnchorReason': 'Evaluates eta/phi GMOR fusion relations at proton-pinned Q_MP.'})}")
 
 
 if __name__ == "__main__":

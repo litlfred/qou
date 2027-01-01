@@ -790,7 +790,7 @@ theorem exists_hwSpace_equiv_specht (q : L) (hq : q ≠ 0)
   have h₂ : Function.Surjective ρ₂ := by
     intro M
     have : LinearMap.toMatrix' M ∈ ρ.range := by
-      rw [seminormalRep_range_eq_top]; trivial
+      rw [show ρ.range = ⊤ from seminormalRepOf_range_eq_top ..]; trivial
     obtain ⟨z, hz⟩ := this
     refine ⟨z, ?_⟩
     change Matrix.toLin' (ρ z) = M

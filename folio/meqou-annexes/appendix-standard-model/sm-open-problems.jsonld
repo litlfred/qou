@@ -13,6 +13,9 @@
   "label": "prose:sm-open-problems",
   "kind": "prose",
   "title": "Open problems",
+  "uses": [
+    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization"
+  ],
   "cites": [
     "references/todorov2018",
     "references/muger2000-galois",

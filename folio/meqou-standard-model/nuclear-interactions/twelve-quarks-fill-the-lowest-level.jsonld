@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-twelve-quarks-fill-the-lowest-level",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:twelve-quarks-fill-the-lowest-level",
+  "kind": "proposition",
+  "title": "Twelve quarks fill the lowest level, as four nucleons do",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-wigner-spin-isospin-singlet",
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-twelve-quarks-fill-the-lowest-level"
+  ],
+  "cites": [
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "spin-isospin",
+    "colour",
+    "young-diagram",
+    "alpha-particle",
+    "shell-closure"
+  ],
+  "leanRef": "qou:QOU.Nuclear.TwelveQuarkWignerPauliBinding.su4WeylDim_light_nuclei_and_shell_closure",
+  "text": "twelve-quarks-fill-the-lowest-level.md",
+  "provenance": "authored"
+}

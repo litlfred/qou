@@ -18,7 +18,9 @@
     "papers/meqou-standard-model/blocks/def-up-quark",
     "papers/meqou-standard-model/blocks/def-down-quark",
     "papers/meqou-standard-model/blocks/def-strange-quark",
-    "papers/meqou-standard-model/blocks/def-antiparticle"
+    "papers/meqou-standard-model/blocks/def-antiparticle",
+    "papers/meqou-standard-model/blocks/def-labelled-mass-trace",
+    "papers/meqou-standard-model/blocks/def-borromean-baryon"
   ],
   "tags": [
     "quark",

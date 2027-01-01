@@ -9,8 +9,8 @@ export default conjecture({
     "Inter-nucleon color-tube extensive strong channel across complete $\\Lambda_{\\mathrm{FCC}}$ octahedral cavities",
   uses: [
     "thm:color-tube-extensive-channel-and-spectral-pair-weight",
-    "conj:inter-nucleon-channel-color-tube",
-    "prop:ckm-web-port-cap-and-mode-sum",
+    "def:inter-nucleon-channel-color-tube",
+    "meqou-foundations:prop:sl3-web-port-budget-and-polylog-moment",
     "prop:level-3a-two-row-isobaric-parabola",
   ],
   cites: ["wigner1937", "turaev-viro1992", "balsam2010", "danielewicz-lee2009"],
