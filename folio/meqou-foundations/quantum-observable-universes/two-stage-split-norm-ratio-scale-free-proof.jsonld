@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free"
   ],
+  "leanRef": "qou:QOU.StandardModel.BTestWeinbergRG.btest_weinberg_package",
   "text": "two-stage-split-norm-ratio-scale-free-proof.md",
   "provenance": "authored"
 }

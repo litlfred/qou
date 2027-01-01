@@ -16,6 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic"
   ],
+  "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.hypercharge_fermat_cubic",
   "text": "levi-grading-fermat-cubic-proof.md",
   "provenance": "authored"
 }

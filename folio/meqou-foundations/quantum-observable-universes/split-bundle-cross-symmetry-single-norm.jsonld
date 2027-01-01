@@ -23,6 +23,7 @@
     "split-bundle",
     "levi-grading",
     "bilinear-form",
+    "brings-surface",
     "ring-first"
   ],
   "leanRef": "qou:QOU.StandardModel.OneMoreSymmetry.one_more_symmetry",

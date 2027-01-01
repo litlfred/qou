@@ -12,7 +12,7 @@ export default proposition({
     "prop:quaternion-conjugation-orientation",
     "meqou-annexes:prop:hypercharge-sign-is-bring-orientation",
     "prop:bring-reflection-parity",
-    "meqou-annexes:prop:braid-chirality-blind-to-hypercharge-sign",
+    "meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign",
   ],
   lean: {
     ref: "qou:QOU.Tetraplectic.bring_cone_twoI_action",

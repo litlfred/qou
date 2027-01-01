@@ -1,8 +1,10 @@
-Split a five-strand bundle into a **split strand bundle** $(p, r)$ of two blocks with $p + r = 5$. In a block of size $p \ge 1$, the complement of a single-strand subset in $\{1,\dots,p\}$ is a $(p-1)$-strand subset, so the fundamental $1$-strand layer is self-conjugate if and only if $p = 2$. Assume:
+Split a five-strand bundle into a **split strand bundle** $(k, m)$ of a first block of size $k$ and a second block of size $m$, with $k + m = 5$. In a block of size $k \ge 1$, the conjugate of a single strand is its complement in $\{1,\dots,k\}$, a $(k-1)$-strand state, so the fundamental $1$-strand layer is self-conjugate if and only if $k = 2$. Suppose:
 
-- *(A)* the first block has rank at least $2$ and its fundamental layer is not self-conjugate ($p \ge 2$ and $p \ne 2$);
-- *(B)* the second block has rank at least $2$ ($r \ge 2$).
+- *(C)* the first block is non-abelian and its fundamental layer is not self-conjugate: $k \ge 2$ and $k \neq 2$;
+- *(W)* the second block is non-abelian: $m \ge 2$.
 
-Then $(p, r) = (3, 2)$ is the unique solution. The $(3, 2)$ split satisfies both conditions and its rank-$2$ block has a self-conjugate fundamental layer. Every other partition of $5$ violates one condition: $(4, 1)$ and $(5, 0)$ fail $r \ge 2$, $(2, 3)$ has a self-conjugate first block, and $(1, 4)$ fails $p \ge 2$.
+Then $k = 3$ and $m = 2$. The split $3 + 2$ satisfies both conditions, and its rank-$2$ fundamental layer is self-conjugate. Every other split of $5$ fails one condition: $4 + 1$ and $5 + 0$ have an abelian second block ($m < 2$), $2 + 3$ has a self-conjugate first fundamental ($k = 2$), and $1 + 4$ has an abelian first block ($k < 2$).
 
-**Proof.** The complement bijection sends $1$-subsets of a $p$-element set to $(p-1)$-subsets, which coincides with the $1$-subsets if and only if $p - 1 = 1$, i.e. $p = 2$. With $p \ge 3$, $r \ge 2$, and $p + r = 5$, the unique non-negative integer solution is $p = 3$, $r = 2$. $\square$
+**Proof.** The complement of a $1$-subset of $\{1,\dots,k\}$ is a $(k-1)$-subset, and the two layers coincide if and only if $k - 1 = 1$, checked for $k = 1,\dots,5$. With $k \ge 3$, $m \ge 2$, and $k + m = 5$, the unique non-negative integer solution is $(k, m) = (3, 2)$. $\square$
+
+> **Scope.** This is the strand form of "the fundamental representation of $\mathrm{SU}(k)$ is self-conjugate only for $k = 2$". Conditions (C) and (W) are inputs, not derived from the braid or Bring structure: (C) is the complex-type requirement on the first block, and (W) asks for a rank-$2$ doublet in the second block. Given them and five strands, the $3 + 2$ split follows with no count chosen to match empirical data.

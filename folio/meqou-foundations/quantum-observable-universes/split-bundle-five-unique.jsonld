@@ -16,7 +16,8 @@
   "tags": [
     "split-bundle",
     "exterior-algebra",
-    "combinatorics"
+    "combinatorics",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.ColourCount.colour_strand_count_every_item",
   "text": "split-bundle-five-unique.md",

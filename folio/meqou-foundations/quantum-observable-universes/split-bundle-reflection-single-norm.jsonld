@@ -19,6 +19,12 @@
   "proofs": [
     "papers/meqou-foundations/blocks/prf-split-bundle-reflection-single-norm"
   ],
+  "cites": [
+    "references/pati-salam1974",
+    "references/senjanovic-mohapatra1975",
+    "references/mohapatra-senjanovic1980",
+    "references/bertolini-diluzio-malinsky2009"
+  ],
   "tags": [
     "split-bundle",
     "levi-grading",

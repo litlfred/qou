@@ -21,12 +21,20 @@
   ],
   "cites": [
     "references/giveon-hall-sarid1991",
-    "references/giunti-kim-lee1991"
+    "references/giunti-kim-lee1991",
+    "references/langacker-polonsky1993",
+    "references/deshpande-keith-pal1993",
+    "references/lindner-weiser1996",
+    "references/bertolini-diluzio-malinsky2009",
+    "references/chang-mohapatra-parida1984",
+    "references/mohapatra-senjanovic1980",
+    "references/georgi-quinn-weinberg1974"
   ],
   "tags": [
     "split-bundle",
     "affine-elimination",
     "split-norm-ratio",
+    "renormalization-group",
     "ring-first"
   ],
   "leanRef": "qou:QOU.StandardModel.BTestWeinbergRG.btest_weinberg_package",

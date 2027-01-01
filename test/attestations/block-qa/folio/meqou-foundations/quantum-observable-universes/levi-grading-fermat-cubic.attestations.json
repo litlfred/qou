@@ -23,6 +23,58 @@
         },
         "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
         "evidence": "Read particle-free Volume 0 statement against verified Lean theorem (lean hash `637a0222e594`, lean_statement hash `29cceffc02f0`): all quantified hypotheses, ring assumptions, and items match the Lean theorem statement verbatim; 0 sorry, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "f5e7bc0eecd4",
+          "ts": "1792ec2f2921",
+          "lean": "637a0222e594",
+          "lean_statement": "29cceffc02f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold 3-round-trip verification of moved Volume 0 proposition, full Annex C scope caveats, and linked Lean theorem: pass."
+      }
+    ],
+    "voice-status-leak": [
+      {
+        "field_hash": {
+          "md": "f5e7bc0eecd4",
+          "ts": "1792ec2f2921",
+          "lean": "637a0222e594",
+          "lean_statement": "29cceffc02f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review: scholarly monograph statement, proof, and scope remarks; zero status or migration narration."
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "f5e7bc0eecd4",
+          "ts": "1792ec2f2921",
+          "lean": "637a0222e594",
+          "lean_statement": "29cceffc02f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ce82d3241b810a0372e4517c15c8e81576f04689",
+        "notes": "Cold review: zero bean IDs, branch names, or agent workflow jargon in .md prose."
       }
     ]
   }

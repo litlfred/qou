@@ -28,7 +28,8 @@
     "levi-grading",
     "cubic-balance",
     "number-theory",
-    "split-bundle"
+    "split-bundle",
+    "key-result"
   ],
   "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.hypercharge_fermat_cubic",
   "text": "levi-grading-fermat-cubic.md",
