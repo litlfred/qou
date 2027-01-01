@@ -12,11 +12,18 @@
   ],
   "label": "rem:borromean-bloch-group-element-significance",
   "kind": "remark",
-  "title": "Consequences of the Borromean Bloch-group element",
+  "title": "The Borromean complement as a Bloch-group class (cited facts)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element"
+    "papers/meqou-standard-model/blocks/prop-borromean-bloch-group-element",
+    "papers/meqou-annexes/blocks/thm-complex-volume-finite-volume"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-borromean-bloch-group-element",
+  "interprets": "papers/meqou-standard-model/blocks/prop-borromean-bloch-group-element",
+  "cites": [
+    "references/thurston1978",
+    "references/neumann2004",
+    "references/goncharov1999",
+    "references/kegel2024"
+  ],
   "text": "borromean-bloch-group-element-significance.md",
   "provenance": "authored"
 }
