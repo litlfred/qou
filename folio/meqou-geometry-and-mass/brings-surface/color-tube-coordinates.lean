@@ -98,7 +98,7 @@ def ColorTubeCoordinates.h3 {R : Type*} [CommRing R]
     (c : ColorTubeCoordinates R) : R :=
   c.σ ^ 2 * c.g + c.b ^ 2 * c.r + c.r ^ 2 * c.σ + c.g ^ 2 * c.b
 
-/-- **Weak-ratio recovery** (`eq:weak-ratio-recovery`). The Lagrange `z = S/D`
+/-- **Pair-ratio recovery** (`eq:weak-ratio-recovery`). The Lagrange `z = S/D`
     relation `z·(χ_ζ − z) = p₁(c) + 4z` rearranges to the quadratic
     `z² − (χ_ζ − 4)·z + p₁(c) = 0` determining the pair ratio. -/
 -- Ref: [leitner2026] Chapter 5, §Color tube constraints

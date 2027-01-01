@@ -83,7 +83,7 @@ transcendental continuum required for geometric measurement. See
    $D_n$ at $n \geq 3$ is open in the literature (Goncharov 1995
    conjectures); the QOU framework can take it as input where
    needed.
-3. **Torsion in the Bloch group.** [Suslin's theorem](#meqou-annexes:thm:suslin-bloch-group)
+3. **Torsion in the Bloch group.** [Suslin's theorem](#meqou-geometry-and-mass:thm:suslin-k3-bloch-group)
    is proved here with rational coefficients. The integral
    statement \cite{suslin1991}, which also sees torsion, is not
    proved here.

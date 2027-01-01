@@ -963,6 +963,20 @@
         },
         "reviewed_tree": "9f3362f6f8f7ea6554de83440435b038ff5862ad",
         "evidence": "Refreshed QA hashes after clean merge of origin/main (PR #22396 Move-don-t-copy); statement, proof, and Lean theorem unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "d76e6a7e3920",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-remerge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "040f9d9ccda94a3ccb8edf6b1e73cbf5f188740e",
+        "evidence": "Re-attested definition-index.md after clean merge of latest origin/main."
       }
     ]
   }
