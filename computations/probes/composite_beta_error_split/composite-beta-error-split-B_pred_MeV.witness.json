@@ -11,57 +11,62 @@
   "binding_column": "B_pred_MeV",
   "n_transitions": 1009,
   "dQn_MeV": "-0.0172395148508",
-  "M1_median_rel_total": "1.22076",
-  "M2_median_rel_binding_only": "1.21375",
+  "M1_median_rel_total": "1.94468",
+  "M2_median_rel_binding_only": "1.94231",
   "M3_median_rel_neutron_only": "0.00407724",
-  "M4_share_qn": "5.61142e-6",
-  "M4_share_dB": "0.996202",
-  "M4_share_cross": "0.00379227",
-  "rms_dDB_MeV": "7.2637771",
+  "M4_share_qn": "2.61671e-6",
+  "M4_share_dB": "0.997077",
+  "M4_share_cross": "0.00292051",
+  "rms_dDB_MeV": "10.641723",
   "frame_check_max_abs_MeV": "3.95e-5",
   "scored": {
-   "exothermic": 455,
-   "mean_abs_rel_err": "3.81482800016",
-   "median_abs_rel_err": "1.22076311972"
+   "exothermic": 205,
+   "mean_abs_rel_err": "7.22355189919",
+   "median_abs_rel_err": "1.94468451506"
   },
   "by_band": {
    "1-19": {
     "n": 37,
-    "median_rel_total": "0.64289",
-    "median_rel_binding_only": "0.64205",
-    "rms_dDB": "11.4279",
-    "mean_dDB": "-9.68357"
+    "median_rel_total": "0.73594",
+    "median_rel_binding_only": "0.73378",
+    "rms_dDB": "13.0447",
+    "mean_dDB": "-11.24"
    },
    "20-59": {
     "n": 180,
-    "median_rel_total": "0.79066",
-    "median_rel_binding_only": "0.78941",
-    "rms_dDB": "8.56069",
-    "mean_dDB": "-6.29318"
+    "median_rel_total": "1.0245",
+    "median_rel_binding_only": "1.0198",
+    "rms_dDB": "10.8134",
+    "mean_dDB": "-8.84783"
    },
    "60-149": {
     "n": 493,
-    "median_rel_total": "1.1062",
-    "median_rel_binding_only": "1.102",
-    "rms_dDB": "6.62868",
-    "mean_dDB": "-5.56971"
+    "median_rel_total": "1.7763",
+    "median_rel_binding_only": "1.774",
+    "rms_dDB": "9.78085",
+    "mean_dDB": "-9.04918"
    },
    "150-399": {
     "n": 299,
-    "median_rel_total": "2.9829",
-    "median_rel_binding_only": "2.9706",
-    "rms_dDB": "6.73227",
-    "mean_dDB": "-5.4878"
+    "median_rel_total": "5.3755",
+    "median_rel_binding_only": "5.3676",
+    "rms_dDB": "11.5314",
+    "mean_dDB": "-10.8274"
    }
   },
   "M5_n_with_corpus_coulomb": 1009,
   "M6_diag_coeffs": {
-   "asym": "13.8732",
-   "pairing": "-8.03385",
-   "coulomb": "0.112934",
-   "const": "3.32911"
+   "asym": "15.4778",
+   "pairing": "-8.323",
+   "coulomb": "-0.0503489",
+   "const": "3.79455"
   },
-  "M6_rms_after_shapes_MeV": "3.10272",
-  "M6_median_rel_after_shapes_with_Qn_exp": "0.49601"
- }
+  "M6_rms_after_shapes_MeV": "3.08871",
+  "M6_median_rel_after_shapes_with_Qn_exp": "0.48468"
+ },
+ "engine": "python",
+ "computedAt": "2027-01-01T19:05:51.504287+00:00",
+ "scriptFile": "composite_beta_error_split_probe.py",
+ "scriptHash": "9af8427ad80f",
+ "commitSha": "551020b9423c41b9191212088d1af967b76365d6"
 }
