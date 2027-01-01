@@ -11,7 +11,7 @@ $$
 2. *Let all $1 - l^i$, $1 - p^i$ and $1 - r^i$ with $i \geq 1$ be units. There are coefficients $h_j$ such that (P) holds for $f = e_p$ and $g = e_r$ if and only if $p = l$ and $r = l$.*
 3. *If $l = 1$, so that $a$ and $b$ commute, then (P) holds for all $f$ and $g$, with $H = 1$.*
 
-*Proof.* The idea is that (P) links each coefficient of $f$ to the next one by a rule that contains only $l$, and that the first two coefficients of a quantum exponential already determine its parameter.
+*Proof.* The idea is that (P) links each coefficient of $f$ to the next one by a rule that contains $l$ and $f_1$, but not $p$ or $r$. For a quantum exponential, the coefficients of $x$ and $x^2$ together then determine the parameter.
 
 *Item 1.* Write every product with the powers of $b$ on the left. Compare the coefficients of $b\,a^{n+1}$ in (P). On the left, moving $b$ past $a^{n+1}$ gives $l^{\,n+1} f_{n+1} g_1$. On the right, the one factor $b$ comes either from $g$ or from $H$, and this gives $g_1 f_{n+1} + h_1 f_n$. So
 $$
@@ -19,7 +19,7 @@ $$
 $$
 For $n = 0$ this is $-h_1 = (1-l)\,f_1 g_1$. Insert this, and cancel the unit $g_1$. The coefficients of $b^{n+1} a$ give the rule for $g$ in the same way.
 
-*Item 2.* Let (P) hold for $e_p$ and $e_r$. The rule for $f = e_p$ and $n = 1$ is
+*Item 2.* Let (P) hold for $e_p$ and $e_r$. Their first coefficients $1/(1-p)$ and $1/(1-r)$ are units, so item 1 applies. The rule for $f = e_p$ and $n = 1$ is
 $$
   \frac{1 - l^2}{(1-p)(1-p^2)} = \frac{1-l}{(1-p)^2} ,
 $$
@@ -27,4 +27,4 @@ and after clearing the denominators it is $(1-l)(1-p)(l-p) = 0$. Since $1-l$ and
 
 *Item 3.* All factors commute, so $f(a)\,g(b) = g(b)\,f(a)$. $\square$
 
-**Remark (not part of the proved statement).** The pentagon is the quantum form of a [2--3 move](#meqou-geometry-and-mass:thm:two-three-move) of tetrahedra \cite{faddeev_kashaev1994}. By item 2, a 2--3 move between tetrahedra that carry two parameters forces the parameters to be equal, as soon as the two arguments do not commute. By item 3, it gives no condition if they commute.
+**Remark (not part of the proved statement).** The classical limit of the pentagon is the five-term relation \cite{faddeev_kashaev1994}, which is the relation of a [2--3 move](#meqou-geometry-and-mass:thm:two-three-move) of tetrahedra. So if all $1 - l^i$ are units, this relation forces two quantum exponentials to share one parameter. If $a$ and $b$ commute, it gives no condition.

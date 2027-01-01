@@ -15,6 +15,7 @@
   "title": "The complement of the Whitehead link is four ideal tetrahedra of the shape $i$, with the Bloch class $4[i]$",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/thm-two-three-move",
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement",
     "papers/meqou-geometry-and-mass/blocks/prop-gluing-criterion",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
     "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class"

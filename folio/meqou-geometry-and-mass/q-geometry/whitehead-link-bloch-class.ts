@@ -4,7 +4,7 @@ export default theorem({
   label: "thm:whitehead-link-bloch-class",
   title: "The complement of the Whitehead link is four ideal tetrahedra of the shape $i$, with the Bloch class $4[i]$",
   lean: { ref: "qou:QOU.Core.WhiteheadComplement.whitehead_blochClass", validation: "not_checked" },
-  uses: ["thm:two-three-move", "prop:gluing-criterion", "thm:ideal-tetrahedron-volume", "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class"],
+  uses: ["thm:two-three-move", "thm:figure-eight-complement", "prop:gluing-criterion", "thm:ideal-tetrahedron-volume", "meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class"],
   cites: ["thurston1978", "neumann-yang1999"],
   tags: ["bloch-group", "whitehead-link", "knot-complement", "ideal-tetrahedron", "hyperbolic-volume"],
   authorNotes: [
