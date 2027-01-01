@@ -120,3 +120,50 @@ In the two bullets, "with the $2+1$ crossing-orientation partition (two up, one 
 **`pn-averaging-uniqueness`.** No change. It proves that `z − h/2` is the only constant average unchanged under `q ↦ q⁻¹`. That is a possible new reason for the average. The page itself says that requiring this invariance is an assumption.
 
 **`hoefsmit-V21-cos-symmetrization`.** No change. It uses no flavour letter.
+
+### Chapter "Knots, Particles and Confinement"
+
+The pages below stay under the accepted chapter list (#22647; the acceptance reached this audit through the swarm manager). Only the changed passages are given. Shortening is done by the streamlining session.
+
+**`def:nucleon-hecke-element`.** The formula gets its letters from the pair, with the types of `def:typed-crossing-operator`.
+
+> **Before:** $\mathfrak N(f_1, f_2, f_3) = \mathcal B_3 \cdot C(f_1, f_2; \sigma_0) \cdot C(f_1, f_3; \sigma_0) \cdot C(f_2, f_3; \sigma_1)$, where $C(f_i, f_j; \sigma_k)$ is the typed crossing operator for the quark pair at positions $i, j$.
+>
+> **After:** $\mathfrak N(f_1, f_2, f_3) = \mathcal B_3 \cdot C(s_{12}; \sigma_0) \cdot C(s_{13}; \sigma_0) \cdot C(s_{23}; \sigma_1)$, where $C(s; \sigma_k)$ is the typed crossing operator, with $s_{ij} = +$ if $f_i = f_j$ and $s_{ij} = 0$ if $f_i \ne f_j$. So two quarks of equal flavour cross by $\sigma_k$, and an up and a down quark carry the average of $\sigma_k$ and $\sigma_k^{-1}$. The average is a choice.
+
+Consequence, to be added as one sentence: "Exchanging up and down everywhere does not change the element."
+
+**`ex:nucleon-hecke-element-examples`.** The proton is unchanged. In the neutron the last factor changes.
+
+> **Before:** $C(\mathfrak d, \mathfrak d; \sigma_1) = \sigma_1 - h\mathbf 1$.
+>
+> **After:** $C(+; \sigma_1) = \sigma_1$.
+>
+> **Added:** The proton $[\mathfrak u, \mathfrak u, \mathfrak d]$ and the neutron $[\mathfrak u, \mathfrak d, \mathfrak d]$ have the same kinds of letters, one $\sigma$ and two averages. The elements differ only because the equal pair stands at a different place.
+
+**`def:atomic-braid`, table 1.** One row changes. The text of the definition stays.
+
+| | Before | After |
+|---|---|---|
+| nn | `σ⁻¹`, `c = 1`, `d = −(q − q⁻¹)`, "strong inverse" | `σ`, `c = 1`, `d = 0`, "strong repulsion" |
+
+Not decided here: the row pe has `σ⁻¹` for "EM attraction". No flavour is involved, but the ruling gives `σ⁻¹` to the antiparticle, and neither partner is one. This is a further question, not part of this correction.
+
+**`categorical-proton-properties`, step 2.**
+
+> **Before:** Quark flavor specifies the crossing eigenvalue. The u-u crossing preserves the eigenvalue $+q$. The d-type crossings impose a full $-h$ shift. Mixed u-d crossings incur a half-shift $-\tfrac12 h$.
+>
+> **After:** Two quarks of equal flavour cross by $\sigma_k$. An up and a down quark carry the average $\sigma_k - \tfrac12 h$.
+
+The sentence "The Skein corrections isolate the crossing asymmetry between the u and d components." goes. The pair formula after it stays, subject to question c.
+
+**`categorical-neutron-properties`.**
+
+- Step 2: "The two down quarks induce stronger $-h$ shifts than the single down quark of the proton." goes.
+- Its traces 0.4083 and 0.415 and the neutron row of the table (0.911, −0.182, −1.122, 0.415) go. The trace with the present letters is 0.6263; the three characters are not recomputed. The proton row stays.
+- "This splitting arises from the Skein resolution asymmetry between the u-u and d-d crossing pairs within the rigid $\mathcal B_3$ structure." goes, and with it "≈ 1.293 MeV" as a result of this page: with equal letters the splitting can come only from the two dressed masses, which are fixed by the nucleon masses.
+- Coulomb charge: the sum $\tfrac23 - \tfrac13 - \tfrac13 = 0$ stays. Everything after it goes, and is replaced by:
+
+> The quark charges are those of [the flavour weight](#def:nuclear-isospin), $Q = f + B/2$.
+
+**`intro-atom-isotope-words`.** In the last paragraph, $\mathrm{nn} \mapsto \sigma^{-1}$ becomes $\mathrm{nn} \mapsto \sigma$. If the colour-tube definition leaves the chapter, the whole paragraph goes.
