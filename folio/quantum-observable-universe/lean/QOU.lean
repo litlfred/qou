@@ -6358,6 +6358,7 @@ import QOU.Observations.MesonElectronMassCoincidence
 import QOU.Observations.MesonElectronSeparatingInvariants
 import QOU.Observations.MolecularOrderingSelection
 import QOU.Observations.MolecularSelectionStatements
+import QOU.Observations.MuonProtonPair
 import QOU.Observations.NeutralPairResponse
 import QOU.Observations.RingOfElectrons
 import QOU.Observations.NVTowerDepthNinetyBridge
