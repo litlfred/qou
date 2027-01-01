@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:16:45Z",
- "generatedBy": "preview-index.yml run 53179024712",
+ "generatedAt": "2027-01-01T18:22:18Z",
+ "generatedBy": "preview-index.yml run 53179565418",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,6 +125,48 @@
  },
  "prs": [
   {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "cb62ff8da0a10bee5d1557b1b5b03dcc49c10aea",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T18:19:52Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22526,
+   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
+   "stage": "ready",
+   "labels": [],
+   "head": "2634eb893bd17c1b20d12afe3eb71c54780d1988",
+   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
+   "updatedAt": "2027-01-01T18:19:50Z",
+   "createdAt": "2027-01-01T17:45:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22536,
+   "title": "b9cj knot relabels: toroidal harmonics and Pachner pentagon to cited propositions, brane-tower n\u22c6 to a reading",
+   "stage": "ready",
+   "labels": [],
+   "head": "a4edbab4658852c07bf2bc3e80da28aac7043924",
+   "branch": "claude/b9cj-knot-relabels-2027-01-01",
+   "updatedAt": "2027-01-01T18:17:41Z",
+   "createdAt": "2027-01-01T18:17:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
+   }
+  },
+  {
    "number": 22535,
    "title": "b9cj: T2 braid relabels (#14952): root-of-unity truncation to a cited proposition with a reading remark; dilog pentagon to a reading",
    "stage": "ready",
@@ -164,23 +206,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22352,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A11): promote 11 Annex D Bernoulli, saddle-torsion, polylog & non-archimedean theorems to Vol 1",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "bd3996aa92dfca89b17c52655762a8a7ed410732",
-   "branch": "claude/axp1-tranche-a11-surreals-calculus-torsion-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T18:11:29Z",
-   "createdAt": "2027-01-01T01:20:01Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
    }
   },
   {
@@ -272,18 +297,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMEQBbwcwBiFW8e4cUVZro7E"
    }
-  },
-  {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "670e22f633186432c18fa740603a7db16db9bf04",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T18:08:50Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22527,
@@ -429,21 +442,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22526,
-   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
-   "stage": "ready",
-   "labels": [],
-   "head": "91febd7f44b3466972048258dbc04a7a62c7c613",
-   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
-   "updatedAt": "2027-01-01T17:54:04Z",
-   "createdAt": "2027-01-01T17:45:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
    }
   },
   {
