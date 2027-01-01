@@ -717,7 +717,8 @@ _KEY_ROWS = [  # (table, first-cell prefix, label)
     ("Table 3.1a", "Tau/electron", "Tau-to-electron mass ratio"),
     ("Table 3.1a", "Two-sector Pathway A1 split", "Neutron − proton mass difference (Pathway A1)"),
     ("Table 3.1a", "Higgs boson mass $m_H$ (custodial", "Higgs boson mass $m_H$ (custodial Bring–Goldstone)"),
-    ("Table 3.1a", "Bottom-quark mass $\\overline{m}_b(\\overline{m}_b)$", "Bottom-quark mass $\\overline{m}_b(\\overline{m}_b)$ (two-stage 4-loop QCD)"),
+    # m_b (two-stage 4-loop QCD) left out of the key results: it is the k_H = 2 display row, not a
+    # prediction (owner tap 2027-01-01 21:42:58Z, "Stop counting it").
     ("Table 3.1a", "Wave-5 $N_H=2$ 2-loop 3-threshold seesaw", "Neutrino seesaw mass $m_3$ (Wave-5 $N_H=2$ 2-loop RG)"),
     ("Table 3.3a", "Electric charge", "Electric charge of p and n"),
     ("Table 3.3a", "Fine-structure $\\alpha_{\\mathrm{EM}}^{-1}$ (2-loop", "Fine-structure constant 1/α (Form C)"),
@@ -3871,15 +3872,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$ (two-stage Sweedler $M_{{H_2}}^{{(k_H)}}$ running, $k_H = 2$ display row) | `{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 5)} GeV` | "
         f"`{_fmt_fixed(mb2_exp, 3)} ± {_fmt_fixed(mb2_unc, 3)} GeV` | `{_fmt_sci(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']) * (_m(obs['m_e_MeV']['sigma_pred']) / _m(obs['m_e_MeV']['pred'])), 3)} GeV` | "
         f"`{_fmt_rel_human(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']) / HUNDRED)}` | `{_fmt_ppq(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']) / HUNDRED)}` | "
-        f"**`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']), 2, signed=True)}σ`** | No | "
+        f"— | No | "
         f"{_st('mb_twostage_sweedler')}: [`thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales`](folio/meqou-standard-model/particles-defined/miyazawa-mec-twostage-mb-and-cat6-pion-scales.md) & "
         f"`QOU.StandardModel.FlavorVubVusKaonPionAndTwoStageMbClosureBridge` ([witness](computations/standard_model/flavor-vub-vus-mkmpi-and-twostage-mb-closure.witness.json)): "
         f"`selected = none`: $k_H$ is free, proved independent (`QOU.StandardModel.SelectedKHAndHiggsMidpointIndependence.kH_independent`), and the value column is the $k_H = 2$ display row, not a prediction; "
         f"the $k_H$ family at $k_U = 7$ is {mb2_family} (range `{_fmt_fixed(mb2_fam_lo, 5)}–{_fmt_fixed(mb2_fam_hi, 5)} GeV` over $k_H = 1..7$; a rung $k_H \\ge k_U$ reads the one-doublet endpoint, and the coupled $k_H = 14$ member is `{_fmt_fixed(_m(cb_rungs_mb14), 5)} GeV`); "
         f"`+3 y_t^2` 1HDM Higgs-leg cancellation + unified 4-loop QCD + CKS $n_f = 5 \\to 4$ matching at the $k_H = 2$ display row ($M_{{H_2}} = 1.6910\\;\\mathrm{{TeV}}$) yields "
-        f"**`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 5)} GeV`** (`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']), 3, signed=True)}%`, **`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']), 2, signed=True)}σ`**), "
+        f"**`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 5)} GeV`** (`{_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']), 3, signed=True)}%`; no pull is shown and the row is not counted in the summaries, because a display row is not a prediction: owner tap 2027-01-01 21:42:58Z, \"Stop counting it\"), "
         f"alongside $m_c = {_fmt_fixed(_m(_flvc_p2['mc_k7_GeV_85dps']), 5)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(_flvc_p2['mc_k7_pull_sigma']), 2, signed=True)}σ`) and $m_t^{{\\mathrm{{pole}}}} = {_fmt_fixed(_m(_flvc_p2['mt_pole_GeV_85dps']), 4)}\\;\\mathrm{{GeV}}$ (`{_fmt_fixed(_m(_flvc_p2['mt_pole_pull_sigma']), 2, signed=True)}σ`), `0` fit; "
-        f"agreement {_ag('mb_twostage_sweedler', _m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']))} |"
+        f"no agreement verdict (display row) |"
     )
     kp_em = kpsc["dashen_and_short_distance_em_arms"]
     kp_a0 = kp_em["arms"]["arm_0_bare_strong_3x4"]
@@ -4818,7 +4819,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tr_lv_pl = tr_lv_res / _m(obs["L_h2o_kJmol"]["sigma_exp"])
     mol_rows.append(
         f"| $L_{{\\mathrm{{vap}}}}(\\mathrm{{H_2O}})$ (ab initio $Z=8$ Clementi–Raimondi / Slater–Coulson `0` fit) | "
-        f"**[Conditional]({gl_rel})** on [`conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
+        f"**[Conditional]({gl_rel})** on [`def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
         f"polar-covalent $E_{{\\mathrm{{OH}}}} = {_fmt_fixed(_m(tr_pc['E_OH_pred_kJmol']), 2)}\\;\\mathrm{{kJ/mol}}$ (`{_fmt_fixed(_m(tr_pc['E_OH_rel_vs_458p9_pct']), 3, signed=True)}%`; Wedderburn–Coulson–Bent `{_fmt_fixed(_m(tr_wb['L_vap_H2O_pred_kJmol']), 2)}`, Slater $Z_{{\\mathrm{{eff}}}}=91/20$ `{_fmt_fixed(_m(tr_sl['L_vap_H2O_pred_kJmol']), 2)} kJ/mol`, no arm selected) | "
         f"`{_fmt_fixed(tr_lv_pred, 4)} kJ/mol` | `{_fmt_fixed(tr_lv_exp, 4)} kJ/mol` | "
         f"`{_fmt_fixed(tr_lv_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(tr_lv_rf)}` | "
@@ -5597,7 +5598,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$K_3$ Hall–Post $P_D={_fmt_fixed(_m(tr_hp['P_S_percent']) * mpf(0) + _m(tr_hp['P_D_percent']), 2)}\\%$ + Chemtob–Rho $\\Delta(1232)$ MEC + Sirlin outer RC | "
         f"`{_fmt_sci(tr_t_pred, 4)} s` | `{_fmt_sci(tr_t_exp, 4)} ± {_fmt_sci(tr_t_unc, 1)} s` | "
         f"**`{_fmt_rel_human(tr_t_rel)}`** | `{_fmt_ppq(tr_t_rel)}` | `{_fmt_fixed(tr_t_pull, 1, signed=True)}σ` | "
-        f"**[Conditional]({gl_rel})** (arm A1, the equilateral $K_3$ coupling the conjecture names, fixed on 2026-12-25 as the arm the conjecture states, whatever its miss; the endpoint is the measured one, `F30` AME $Q_\\beta$) on [`conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
+        f"**[Conditional]({gl_rel})** (arm A1, the equilateral $K_3$ coupling the conjecture names, fixed on 2026-12-25 as the arm the conjecture states, whatever its miss; the endpoint is the measured one, `F30` AME $Q_\\beta$) on [`def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
         f"[`thm:triton-axial-mec-and-zerofit-h2o-lvap`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.md) (`9.2x` closer than bare $S$-wave `-3.00%`; $[9]_{{q_0}}$ arm `{_fmt_fixed(_m(tr_q9['rel_err_pct']), 2, signed=True)}%`, Reeb Sturm–Liouville + inner-box `{_fmt_fixed(_m(tr_sl_arm['rel_err_pct']), 2, signed=True)}%` at measured $Q_{{\\beta^-}}^{{\\mathrm{{AME}}}} = 18.592\\;\\mathrm{{keV}}$); agreement {_ag(None, tr_t_pull)} |"
     )
     mm_d2 = mmcs["target_d2_miyazawa_isovector_magnetic_mec"]
@@ -6829,7 +6830,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("m_k", "$m_K$", _m(obs["m_k_pm_MeV"]["pull_exp"])),
         ("m_n", "$m_n$", _m(obs["m_n_MeV"]["pull_exp"])),
         ("delta_m_np", "$\\Delta m_{np}$", _m(obs["delta_m_np_MeV"]["pull_exp"])),
-        ("mb_twostage_sweedler", "$m_b$", _m(_flvc_p2["mb_twostage_k7_kH2_pull_sigma"])),
+        # m_b two-stage Sweedler row left out: it is the k_H = 2 display row, not a prediction
+        # (owner tap 2027-01-01 21:42:58Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKGL6cw53rsZ1ApvEqqwRFz, "Stop counting it").
         ("neutrino_seesaw_2loop_nh2", "$m_3$", None),
     ]
     cat3_pairs = [
@@ -6894,10 +6896,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     exec_rows = [
         (
-            f"| **1. Mass** (Elementary, Hadrons, Higgs & Neutrinos) | $m_\\mu$, $m_\\tau/m_e$, $m_H$, $m_b$, $m_n$ & $\\Delta m_{{np}}$ (Pathway A1, one of five computed pathways, none chosen), Wave-5 $m_3$ (+ 3 pins) | `8` (+3 pins) | "
-            f"`{_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)} ppb` ($m_\\mu$), `+61.1 ppm` ($m_\\tau/m_e$), `-0.01%` ($m_H$), `-0.17%` ($m_b$), `+0.038 ppm` ($m_n$ A1), `+5.36%` ($m_3$) | `0.0027%` | `3.8e+07` to `5.36e+13` | "
-            f"**`2 / 8`** ($m_\\tau/m_e$, $m_H$; $m_b$ at `-1.03σ`) | **`3 / 8`** ($m_\\tau/m_e, m_H, m_b$) | "
-            f"**$m_\\mu$ discrepant** (`{_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)} ppb`, `{_fmt_fixed(_m(obs['m_mu_MeV']['pull_exp']), 2, signed=True)}σ`), **$m_H = 125.193\\;\\mathrm{{GeV}}$** (`-0.064σ`), **$m_\\tau/m_e$** (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24, Koide balance discharged), **Pathway A1 $\\Delta m_{{np}}$** (`{_fmt_fixed(npa_ev, 1, signed=True)} eV`), **two-stage 4L $m_b$** (`-0.17%`, `-1.03σ`), & **Wave-5 $N_H=2$ $m_3 = 52.82\\;\\mathrm{{meV}}$** (`+5.36%`, $\\Sigma m_\\nu = 61.87\\;\\mathrm{{meV}}$) | "
+            f"| **1. Mass** (Elementary, Hadrons, Higgs & Neutrinos) | $m_\\mu$, $m_\\tau/m_e$, $m_H$, $m_n$ & $\\Delta m_{{np}}$ (Pathway A1, one of five computed pathways, none chosen), Wave-5 $m_3$ (+ 3 pins) | `7` (+3 pins) | "
+            f"`{_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)} ppb` ($m_\\mu$), `+61.1 ppm` ($m_\\tau/m_e$), `-0.01%` ($m_H$), `+0.038 ppm` ($m_n$ A1), `+5.36%` ($m_3$) | `0.0027%` | `3.8e+07` to `5.36e+13` | "
+            f"**`2 / 7`** ($m_\\tau/m_e$, $m_H$) | **`2 / 7`** ($m_\\tau/m_e, m_H$) | "
+            f"**$m_\\mu$ discrepant** (`{_fmt_fixed(_m(obs['m_mu_MeV']['rel_ppb']), 2, signed=True)} ppb`, `{_fmt_fixed(_m(obs['m_mu_MeV']['pull_exp']), 2, signed=True)}σ`), **$m_H = 125.193\\;\\mathrm{{GeV}}$** (`-0.064σ`), **$m_\\tau/m_e$** (`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ` / `{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24, Koide balance discharged), **Pathway A1 $\\Delta m_{{np}}$** (`{_fmt_fixed(npa_ev, 1, signed=True)} eV`), & **Wave-5 $N_H=2$ $m_3 = 52.82\\;\\mathrm{{meV}}$** (`+5.36%`, $\\Sigma m_\\nu = 61.87\\;\\mathrm{{meV}}$) | "
             f"**Not at `1 ppQ`** (input floor `3.13e5 ppQ`) | Conditional (Gauss-law `-12` & Koide discharged; zero free fits) |"
         ),
         (
@@ -6950,7 +6952,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ),
     ]
     _exec_derived = [
-        _derived_within(cat1_pairs, 8),
+        _derived_within(cat1_pairs, 7),
         f"`0 / {len(nuclide_records)}`",
         f"`0 / {len(nuclide_records)}`",
         _derived_within(cat3_pairs, 22),
@@ -7698,7 +7700,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Triton $\\beta^-$ half-life, $D$-state & $\\Delta(1232)$ axial exchange ($10^8\\;\\mathrm{{s}}$) | ${_fmt_fixed(tr_t_pred / mpf('1e8'), 4)}$ | "
             f"${_fmt_fixed(tr_t_exp / mpf('1e8'), 4)}${_src('nubase2020')} | {_pct(tr_t_rel, 2)}{_sig(tr_t_pull)} | "
-            f"{_ref('conditional', 'conditional')} on [triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | {_agree(None, tr_t_pull)} |"
+            f"{_ref('conditional', 'conditional')} on [triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#meqou-standard-model:def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | {_agree(None, tr_t_pull)} |"
         ),
         (
             f"| Hydrogen sulfide angle $\\theta(\\mathrm{{H_2S}})$ (Row-3 Schur $\\ell=1$ Koszul, deg) | ${_fmt_fixed(_m(_mh2s_h2s['pred_deg']['arb']), 2)}$ | "
@@ -7717,11 +7719,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"$+0.28\\% / -1.28\\% / +0.36\\%$ (${_fmt_fixed(oc_ase, 2)}$ benzene stabilization, ${_fmt_fixed(oc_co, 2)}$ $\\mathrm{{C{{=}}O}}$) | "
             f"{_ref('conditional', 'conditional')} on [organic-gb-confinement-toolbox-hypothesis](#conj:organic-gb-confinement-toolbox-hypothesis) | {_agree(None, oc_ch2_pull)} |"
         ),
-        (
-            f"| Bottom-quark mass $\\overline{{m}}_b(\\overline{{m}}_b)$, two-stage Sweedler 4-loop QCD (GeV) | ${_fmt_fixed(_m(_flvc_p2['mb_twostage_k7_kH2_GeV_85dps']), 4)}$ | "
-            f"${_fmt_fixed(mb2_exp, 3)} \\pm {_fmt_fixed(mb2_unc, 3)}${_src('pdg2024')} | {_pct(_m(_flvc_p2['mb_twostage_k7_kH2_rel_pct']) / HUNDRED, 2)}{_sig(_m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']))} | "
-            f"{_made('mb_twostage_sweedler')} | {_agree('mb_twostage_sweedler', _m(_flvc_p2['mb_twostage_k7_kH2_pull_sigma']))} |"
-        ),
+        # m_b two-stage Sweedler (k_H = 2 display row) dropped from this table: not a prediction
+        # (owner tap 2027-01-01 21:42:58Z, "Stop counting it").
         (
             f"| Neutrino seesaw mass $m_3$ (Wave-5 $N_H=2$ 2-loop 3-threshold RG, meV) | ${_fmt_fixed(_m(_n2rg_6b['spectrum_R1_two_way_85dps']['m_nu3_meV']), 2)}$ ($\\Sigma m_\\nu = {_fmt_fixed(_m(_n2rg_6b['spectrum_R1_two_way_85dps']['sum_m_nu_meV']), 2)}$) | "
             f"$50.13$ (NuFIT 6.0){_src('pdg2024')} | ${_fmt_fixed(_m(_n2rg_6b['comparisons']['vs_nufit60_ic24_arm_A']['m3_rel_pct']), 2, signed=True)}\\%$ (clears DESI $<72$ meV) | "
@@ -7885,9 +7884,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "beta_6_emitter_behrens_buhring_q3d_median_abs_dex": _hv(saog_bb_q3d),
         "mu_p_over_mu_n_miyazawa_chiral_1loop_pred": _hv(mm_mu_pred),
         "mu_p_over_mu_n_miyazawa_chiral_1loop_rel_pct": _hv(mm_mu_rel * HUNDRED),
-        "mb_msbar_twostage_sweedler_kH2_GeV": _hv(mb2_pred),
-        "mb_msbar_twostage_sweedler_kH2_rel_pct": _hv(mb2_rel * HUNDRED),
-        "mb_msbar_twostage_sweedler_kH2_sigma": _hv(abs(mb2_pull)),
         "nn_a_t_tait_cushion_fm": _hv(mm_at_t),
         "nn_a_s_tait_gyrator_fm": _hv(mm_as_g),
         "proton_alpha_E_tait_gyrator_1e4fm3": _hv(mm_ae_g),
@@ -8197,8 +8193,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "ckm_q0_framed_4loop_V_us_sigma": _hv(_m(_flvc_ckm["pulls_sigma_vs_pdg2024_global"]["V_us"])),
         "ckm_q0_framed_4loop_V_ub_sigma": _hv(_m(_flvc_ckm["pulls_sigma_vs_pdg2024_global"]["V_ub"])),
         "mk_over_mpi_strong_core_ratio": _hv(_m(_flvc_p1["strong_core_85dps"])),
-        "mb_twostage_sweedler_4loop_GeV": _hv(_m(_flvc_p2["mb_twostage_k7_kH2_GeV_85dps"])),
-        "mb_twostage_sweedler_4loop_sigma": _hv(_m(_flvc_p2["mb_twostage_k7_kH2_pull_sigma"])),
         "seesaw_2loop_nh2_m3_meV": _hv(_m(_n2rg_6b["spectrum_R1_two_way_85dps"]["m_nu3_meV"])),
         "seesaw_2loop_nh2_sum_mnu_meV": _hv(_m(_n2rg_6b["spectrum_R1_two_way_85dps"]["sum_m_nu_meV"])),
         "seesaw_2loop_nh2_m3_rel_pct": _hv(_m(_n2rg_6b["comparisons"]["vs_nufit60_ic24_arm_A"]["m3_rel_pct"])),

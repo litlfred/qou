@@ -35,6 +35,12 @@ exists; gap is absence of explicit production knot atlas for H_4
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 # Path bridge (subdirectory refactor — Phase 5, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
 # working from the cluster subdirectory. The bridge module
@@ -151,8 +157,8 @@ def main(argv: list[str] | None = None) -> int:
     h_amp = Q0 - QI
     z_mark = Q0 ** 3 / (Q0 ** 2 + 1)
 
-    print(f"  Substrate: q_0 = {Q0}, h_0 = {float(h_amp):.6f}")
-    print(f"  Markov z = q³/(q² + 1) = {float(z_mark):.10f}")
+    print(f"  Substrate: q_0 = {Q0}, h_0 = {_df(h_amp):.6f}")
+    print(f"  Markov z = q³/(q² + 1) = {_df(z_mark):.10f}")
     print()
 
     # H_4 partitions: 5 total
@@ -174,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
             "dim": d_lam,
             "dim_q": dq,
         }
-        print(f"    {shape}: dim = {d_lam}, dim_q = {float(dq):.6f}")
+        print(f"    {shape}: dim = {d_lam}, dim_q = {_df(dq):.6f}")
     print()
 
     constraint_words = {
@@ -204,7 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  {'word':<10} " + "  ".join(f"{str(s):<14}" for s in shapes))
     for name in constraint_words:
         row = chi_table[name]
-        print(f"  {name:<10} " + "  ".join(f"{float(row[s]):>14.6f}" for s in shapes))
+        print(f"  {name:<10} " + "  ".join(f"{_df(row[s]):>14.6f}" for s in shapes))
     print()
 
     A = mp.matrix([
@@ -214,24 +220,24 @@ def main(argv: list[str] | None = None) -> int:
     b = mp.matrix([expected_z[name] for name in constraint_words])
     cond_A = _cond_frob_mp(A)
     print(f"  Solving 5x5 linear system A · y = b...")
-    print(f"  A condition number: {float(cond_A):.2e}")
+    print(f"  A condition number: {_df(cond_A):.2e}")
     y_vec = mp.lu_solve(A, b)
     y_vals = [y_vec[i] for i in range(len(shapes))]
     print()
-    print(f"  Jones-Markov weights y_λ at H_{n}(q) = q_0 = {float(Q0):.6f}:")
+    print(f"  Jones-Markov weights y_λ at H_{n}(q) = q_0 = {_df(Q0):.6f}:")
     y_dict = {}
     for shape, y_val in zip(shapes, y_vals):
         y_dict[str(shape)] = _fmt(y_val)
-        print(f"    y_{shape} = {float(y_val):+.10f}")
+        print(f"    y_{shape} = {_df(y_val):+.10f}")
     sum_y_d = mp.fsum(yv * data[s]["dim"] for s, yv in zip(shapes, y_vals))
-    print(f"    Σ y_λ · dim_λ = {float(sum_y_d):.10f}  (should = 1 — tr_M(1) normalization)")
+    print(f"    Σ y_λ · dim_λ = {_df(sum_y_d):.10f}  (should = 1 — tr_M(1) normalization)")
     print()
 
     # Verify: Σ y_λ · χ^λ(σ_0) = z
     sum_y_chi_s0 = mp.fsum(y_vals[i] * chi_table["s0"][shape] for i, shape in enumerate(shapes))
-    print(f"  Verify: Σ y_λ · χ^λ(σ_0) = {float(sum_y_chi_s0):.10f}")
-    print(f"                   expected = {float(z_mark):.10f}")
-    print(f"                   |gap|    = {float(abs(sum_y_chi_s0 - z_mark)):.2e}")
+    print(f"  Verify: Σ y_λ · χ^λ(σ_0) = {_df(sum_y_chi_s0):.10f}")
+    print(f"                   expected = {_df(z_mark):.10f}")
+    print(f"                   |gap|    = {_df(abs(sum_y_chi_s0 - z_mark)):.2e}")
     print()
 
     # Apply: evaluate tr_M on a benchmark 4-strand braid:
@@ -241,7 +247,7 @@ def main(argv: list[str] | None = None) -> int:
         y_vals[i] * chi_braid_word(shape, data[shape]["sigmas"], bench_word, h_amp)
         for i, shape in enumerate(shapes)
     )
-    print(f"    tr_M = {float(tr_M_bench):.10f}")
+    print(f"    tr_M = {_df(tr_M_bench):.10f}")
     print()
 
     # H_3 sanity: re-do H_3 atlas weights for cross-check via the same flow
@@ -271,7 +277,7 @@ def main(argv: list[str] | None = None) -> int:
     y3_vec = mp.lu_solve(A3, b3)
     y3 = [y3_vec[i] for i in range(len(shapes3))]
     for shape, yv in zip(shapes3, y3):
-        print(f"    y_{shape} = {float(yv):+.10f}")
+        print(f"    y_{shape} = {_df(yv):+.10f}")
     print()
 
     # Witness

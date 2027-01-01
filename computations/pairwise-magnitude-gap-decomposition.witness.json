@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:43:58.301427+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-01T22:46:49.000444+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "durationMs": 0,
   "computation": "pairwise-magnitude-gap-decomposition",
   "scriptFile": "pairwise_magnitude_gap_probe.py",
-  "scriptHash": "4af2d8d63a25",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "6794b95ff2e2",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
