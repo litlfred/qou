@@ -92,8 +92,6 @@ export default chapter({
         "bounded-width-trace-cost-proof",
         "geometry-of-incompleteness",
         "geometry-of-incompleteness-proof",
-        "cocenter-trace-and-outer-derivation-wall",
-        "cocenter-trace-and-outer-derivation-wall-proof",
         "incompleteness-horizon",
       ],
     }),

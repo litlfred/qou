@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The FCC site-sum Coulomb energy has the uniform-ball limit $c_{\\mathrm{fcc}}$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-site-packed-charge"
+    "papers/meqou-standard-model/blocks/def-site-packed-charge"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-fcc-site-sum-ball-limit"
