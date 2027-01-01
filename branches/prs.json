@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T14:12:10Z",
- "generatedBy": "preview-index.yml run 53149795284",
+ "generatedAt": "2027-01-01T14:15:36Z",
+ "generatedBy": "preview-index.yml run 53149955517",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,6 +110,50 @@
  },
  "prs": [
   {
+   "number": 22334,
+   "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "e13b1f5ad0c36596db1436e7699d7ec4d92eb3ea",
+   "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
+   "updatedAt": "2027-01-01T14:15:06Z",
+   "createdAt": "2027-01-01T00:02:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "3bfa333eaf2ac0d2d88de5b65ac0a4811e8c494c",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T14:13:08Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22464,
+   "title": "Lean: filling converse, unit-factor braiding, three-nucleon counterexample",
+   "stage": "draft",
+   "labels": [],
+   "head": "72bd2937bfeac7f67c0723cea86486d5315cb216",
+   "branch": "claude/conj-shells-words-lean-2027-01-01",
+   "updatedAt": "2027-01-01T14:12:49Z",
+   "createdAt": "2027-01-01T13:41:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
+   }
+  },
+  {
    "number": 22347,
    "title": "feat(foundations): [CommRing R] exceptional divisor, Kim P^1\\{0,1,inf} wiring, & Bring Cover A/B + higgs-t28 alignment",
    "stage": "merge",
@@ -118,7 +162,7 @@
    ],
    "head": "69477c19993db66c8964746a4edcb08fce4b5898",
    "branch": "claude/qou-commring-ed-kim-bring-bridge-2027-01-01",
-   "updatedAt": "2027-01-01T14:11:50Z",
+   "updatedAt": "2027-01-01T14:12:04Z",
    "createdAt": "2027-01-01T00:59:42Z",
    "author": "litlfred",
    "thread": {
@@ -127,20 +171,18 @@
    }
   },
   {
-   "number": 22478,
-   "title": "Strangle base-ring exceptions Wave 12 (A\u2192M): generalize 16 core Lean modules to [CommRing]",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "06a220982df65052b492ef1eb853e59a6595c75c",
-   "branch": "claude/strangle-base-ring-exceptions-w12-2027-01-01",
-   "updatedAt": "2027-01-01T14:11:44Z",
-   "createdAt": "2027-01-01T14:11:02Z",
+   "number": 22465,
+   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
+   "stage": "draft",
+   "labels": [],
+   "head": "e9ae4b9ffd6dcf4a27b0c6aeddb166dce32cc59a",
+   "branch": "claude/conj-shells-words-2027-01-01",
+   "updatedAt": "2027-01-01T14:12:00Z",
+   "createdAt": "2027-01-01T13:41:50Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
    }
   },
   {
@@ -233,21 +275,6 @@
    }
   },
   {
-   "number": 22464,
-   "title": "Lean: quotient-atom term count, filling converse, unit-factor braiding, three-nucleon counterexample",
-   "stage": "draft",
-   "labels": [],
-   "head": "e3278ec10efdd36199892adcc2d1e7d68814b0eb",
-   "branch": "claude/conj-shells-words-lean-2027-01-01",
-   "updatedAt": "2027-01-01T14:03:58Z",
-   "createdAt": "2027-01-01T13:41:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
-  },
-  {
    "number": 22461,
    "title": "Gauge-algebra readings: two conjectures become remarks, and the proved baryon part is split off",
    "stage": "draft",
@@ -260,21 +287,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "d02e0606857b349c092702d6602a4e8d112a2809",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T14:03:25Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
   },
   {
@@ -305,21 +317,6 @@
    "createdAt": "2027-01-01T14:01:40Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22465,
-   "title": "Shell conjectures: three relabelled, four proposed texts for the owner",
-   "stage": "draft",
-   "labels": [],
-   "head": "e9ae4b9ffd6dcf4a27b0c6aeddb166dce32cc59a",
-   "branch": "claude/conj-shells-words-2027-01-01",
-   "updatedAt": "2027-01-01T13:58:40Z",
-   "createdAt": "2027-01-01T13:41:50Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoSYFE3Skf39znbgGW"
-   }
   },
   {
    "number": 22473,
@@ -941,20 +938,6 @@
    "branch": "claude/axp1-tranche-a7-split-strand-algebra-vol0-2027-01-01",
    "updatedAt": "2027-01-01T03:46:41Z",
    "createdAt": "2027-01-01T00:34:42Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22334,
-   "title": "Strangulation pull-up (qou-axp1 Tranche A5a): promote 6 Annex C skew-Cayley, tetrahedral-drift, pressure, ellipse, trace-action, and full-twist cores into Volume 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "6b638e314df8ef09eb75bc9230854d2bd06fdf6e",
-   "branch": "claude/axp1-tranche-a5a-cayley-pressure-vol1-2026-12-31",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T00:02:15Z",
    "author": "litlfred",
    "thread": {}
   },
