@@ -16,8 +16,6 @@ export default prose({
     "meqou-foundations:prop:tetrahedral-drift-sweedler-euler",
     "rem:gqou-row-channel-dictionary",
     "conj:physics-sm-completeness-against-qou",
-    "conj:physics-sm-infrared-completeness-branch",
-    "conj:physics-sm-infrared-incompleteness-branch",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:kron-reduction",
     "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",

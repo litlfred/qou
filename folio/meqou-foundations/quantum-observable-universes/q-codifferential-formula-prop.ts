@@ -10,7 +10,6 @@ export default proposition({
   },
   uses: [
     "def:categorical-q-ext-deriv",
-    "ex:reeb-decomposition",
   ],
   authorNotes: [
     {

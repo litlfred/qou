@@ -14,7 +14,6 @@ export default lemma({
     "prop:mobius-energy",
     "lem:mobius-energy-frobenius-kernel",
     "meqou-foundations:thm:jones-markov-trace",
-    "meqou-annexes:rem:mobius-surreal-renormalization",
   ],
   cites: ["freedman1994", "ohara1991"],
 });

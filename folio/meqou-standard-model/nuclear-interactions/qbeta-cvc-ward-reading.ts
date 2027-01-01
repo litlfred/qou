@@ -9,7 +9,7 @@ export default conjecture({
   title: "CVC Ward reading of the nucleon mass split",
   lean: { ref: "qou:QOU.Nuclear.CVCWard.CVCWardReading" },
   tags: ["beta-decay"],
-  uses: ["conj:decay-energy-scale"],
+  uses: ["def:decay-energy-scale"],
   cites: ["gonzalez-alonso-martin-camalich2014", "kaiser2001", "gasser-rusetsky-scimemi2003", "ward1950", "takahashi1957"],
   authorNotes: [
     { kind: "note", date: "2026-12-27", body: "Owner card 2026-12-27 \"Preregister the CVC reading\", after both papers were ingested and read (library/arxiv-1309.4434v1, library/arxiv-nucl-th-0105043v1). Audit docs/audits/2026-12-27-cds1-literature-pass-2.md. Lean: QOU/Nuclear/CVCWardReading.lean (class CVCWardReading; split_eq_of_cvcWardReading, qbeta_eq_of_cvcWardReading)." },

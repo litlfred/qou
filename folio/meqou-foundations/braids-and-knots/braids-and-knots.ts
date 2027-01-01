@@ -113,6 +113,8 @@ export default chapter({
             "sign-line-bar-normaliser",
             "sign-line-bar-normaliser-proof",
             "borromean-word-minimal",
+            "three-strand-braids-modulo-full-twists",
+            "three-strand-braids-modulo-full-twists-proof",
             "borromean-character-fibre",
             "virtual-subword",
           ],

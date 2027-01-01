@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-pieces-axioms",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:pieces-axioms",
+  "kind": "prose",
+  "title": "What the axioms put in",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-foundations/blocks/def-coherent-strands",
+    "papers/meqou-foundations/blocks/prop-fundamental-strand-degree"
+  ],
+  "text": "pieces-axioms.md",
+  "provenance": "authored"
+}
