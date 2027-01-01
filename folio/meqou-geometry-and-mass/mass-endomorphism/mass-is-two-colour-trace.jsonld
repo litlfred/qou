@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-mass-is-two-colour-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mass-is-two-colour-trace",
+  "kind": "proposition",
+  "title": "The mass is the coloured Jones polynomial at two colours",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-mass-is-two-colour-trace"
+  ],
+  "cites": [
+    "references/murakami-murakami2001"
+  ],
+  "tags": [
+    "mass",
+    "coloured-jones",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ColouredTraceRingMass.mass_eq_colouredJones",
+  "text": "mass-is-two-colour-trace.md",
+  "provenance": "authored"
+}

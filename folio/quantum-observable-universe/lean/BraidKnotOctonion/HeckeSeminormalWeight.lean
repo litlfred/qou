@@ -102,12 +102,12 @@ noncomputable def jmEigen (q : Rˣ) {l : Partition} {m : ℕ}
     (e : Fin (m + 1) ≃ {c // c ∈ cells l}) : ℕ → R :=
   fun k => ((q ^ (2 * cellContent (e (entryIdx m k)).1.1 (e (entryIdx m k)).1.2) : Rˣ) : R)
 
-/-- The twist `θ_λ = q^{c(λ)}` of a unit `q` of any commutative ring, as a unit. -/
-def thetaUnit (q : Rˣ) (l : List ℕ) : Rˣ := q ^ contentSum l
+/-- The twist `θ_λ = q^{c(λ)}` of a unit `q` of any monoid, as a unit. -/
+def thetaUnit {M : Type*} [Monoid M] (q : Mˣ) (l : List ℕ) : Mˣ := q ^ contentSum l
 
-/-- Over a field this is `theta`. -/
-theorem theta_eq_thetaUnit {F : Type*} [Field F] (q : Fˣ) (l : List ℕ) :
-    theta (q : F) l = thetaUnit q l := by
+/-- Over any group with zero, `theta` agrees with `thetaUnit`. -/
+theorem theta_eq_thetaUnit {F : Type*} [GroupWithZero F] (q : Fˣ) (l : List ℕ) :
+    theta (q : F) l = (thetaUnit q l : F) := by
   simp [theta, thetaUnit]
 
 /-- The eigenvalues multiply to `θ_λ²`, for **every** tableau — the same tableau-independence

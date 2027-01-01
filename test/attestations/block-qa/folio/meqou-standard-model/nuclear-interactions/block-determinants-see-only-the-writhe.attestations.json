@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/block-determinants-see-only-the-writhe",
+    "path": "folio/meqou-standard-model/nuclear-interactions/block-determinants-see-only-the-writhe"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d511502ac8d",
+          "ts": "dc3cb6499305",
+          "lean": "2eb38730c08a",
+          "lean_statement": "6a7a51b483ac"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2d517aa346316d1e51c999702f41e41c8586cfe5",
+        "evidence": "Independent review agent, 2027-01-01, from the Lean statements (no Lean build). Statement and proof correct, recomputed on ten shapes with two to six strands; Lean names match. One false sentence of commentary (two crossings of opposite sign can be told apart), one claim about the earlier proposition and one link in the proof corrected, not re-reviewed."
+      }
+    ]
+  }
+}
