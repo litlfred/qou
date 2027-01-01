@@ -8,4 +8,4 @@ There is a commutative separable algebra $A$ on the object $V_0 \oplus V_k$ with
    * If $4 \mid m$, each of $M_m$ and $M_{m+1}$ is its own dual, and for $R \neq 0$ neither is dual to the other.
    * If $m \equiv 2 \pmod 4$, they are dual to each other, and for $R \neq 0$ neither is its own dual.
 
-Over a field, part 1 says that the $M_c$ are the simple $A$-modules, and part 2 lists the simple local ones. Over the complex numbers these two parts are a theorem of Kirillov and Ostrik \cite{kirillov-ostrik2002}.
+Whenever $(0)$ is a maximal ideal of $R$, part 1 says that the $M_c$ are the simple $A$-modules, and part 2 lists the simple local ones. Over the complex numbers these two parts are a theorem of Kirillov and Ostrik \cite{kirillov-ostrik2002}.

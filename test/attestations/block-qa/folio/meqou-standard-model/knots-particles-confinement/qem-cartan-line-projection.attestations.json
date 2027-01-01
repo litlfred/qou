@@ -56,6 +56,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (45604d94010c) is unchanged since prior pass (agent:s1-independent-review, md=79576c4c03cd), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "9780e27e49a4",
+          "ts": "447c23aae4a6",
+          "lean": "da5f2dceba5d",
+          "lean_statement": "45604d94010c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

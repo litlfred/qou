@@ -73,6 +73,7 @@ del _sys, _Path, _bridge
 
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from decimal import Decimal
 import json
 import sys
 import time
@@ -93,6 +94,10 @@ try:
 except ImportError:
     print("ERROR: qou_substrate not available", file=sys.stderr)
     sys.exit(1)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def main() -> int:
@@ -154,10 +159,10 @@ def main() -> int:
     print("=" * 78)
     print(f"q_proton = {fmt(q)[:30]}")
     print(f"m_e = {m_e} MeV; A = {A}; 8G = {fmt(8 * G)[:18]}...")
-    print(f"B_pred (ρ_F=2)      = {float(B_pred_postulated):.6f} MeV")
-    print(f"B_AME              = {float(B_AME):.6f} MeV")
+    print(f"B_pred (ρ_F=2)      = {_d(B_pred_postulated):.6f} MeV")
+    print(f"B_AME              = {_d(B_AME):.6f} MeV")
     print(f"required ρ_F       = {fmt(rho_F_required)[:25]}")
-    print(f"gap (ρ_F)          = {fmt(gap_rho_F)[:18]} = {float(gap_pct):.4f}%")
+    print(f"gap (ρ_F)          = {fmt(gap_rho_F)[:18]} = {_d(gap_pct):.4f}%")
     print()
 
     print(f"Top 8 trace-dominant partitions (from H_12 cache):")
@@ -165,8 +170,8 @@ def main() -> int:
     print("-" * 100)
     for e in top:
         print(f"  {str(e['partition']):<20} {e['dim']:>5} "
-              f"{float(e['y']):>22.6e} {float(e['chi']):>22.6e} "
-              f"{float(e['fraction']) * 100:>13.4f}%")
+              f"{_d(e['y']):>22.6e} {_d(e['chi']):>22.6e} "
+              f"{_d(e['fraction'] * 100):>13.4f}%")
     print()
 
     # Scenarios:
@@ -183,7 +188,7 @@ def main() -> int:
 
     print(f"(a) ALL gap concentrated in (9,3):")
     delta_rho_93 = gap_rho_F / nine_three_frac
-    print(f"    Δρ_F^(9,3) = {fmt(gap_rho_F)[:14]} / {float(nine_three_frac):.6f}")
+    print(f"    Δρ_F^(9,3) = {fmt(gap_rho_F)[:14]} / {_d(nine_three_frac):.6f}")
     print(f"               = {fmt(delta_rho_93)[:18]}")
     print()
     print(f"    Interpretation: at (9,3) the local ρ_F^(9,3) needs to be")
@@ -192,16 +197,16 @@ def main() -> int:
 
     # (b) Σ |contrib| weighted (i.e. distribute Δ proportionally)
     sum_abs = sum(abs(e["contribution"]) for e in entries)
-    print(f"(b) Spread proportional to |contribution| (sum|c|={float(sum_abs):.6e}):")
-    print(f"    Each Δρ_F^λ ∝ |c_λ|/Σ|c| · gap_total = gap/A=4 ≈ {float(gap_rho_F/A):.6e}")
+    print(f"(b) Spread proportional to |contribution| (sum|c|={_d(sum_abs):.6e}):")
+    print(f"    Each Δρ_F^λ ∝ |c_λ|/Σ|c| · gap_total = gap/A=4 ≈ {_d(gap_rho_F/A):.6e}")
     print(f"    (trivial — this is just splitting gap uniformly across A=4)")
     print()
 
     # (c) only top-3: equal split
     top3_frac = sum(e["fraction"] for e in top[:3])
-    print(f"(c) Localized to top 3 trace-dominant ({float(top3_frac)*100:.1f}% of tr_M):")
+    print(f"(c) Localized to top 3 trace-dominant ({_d(top3_frac * 100):.1f}% of tr_M):")
     delta_top3 = gap_rho_F / 3
-    print(f"    Δρ_F^each = gap/3 = {float(delta_top3):.6e}")
+    print(f"    Δρ_F^each = gap/3 = {_d(delta_top3):.6e}")
     print()
 
     # Now ask: is delta_rho_93 a recognizable substrate quantity?
@@ -235,7 +240,7 @@ def main() -> int:
     print("-" * 60)
     for name, val in candidates_str:
         ratio = delta_rho_93 / val
-        print(f"  {name:<28} {float(ratio):>22.6f}")
+        print(f"  {name:<28} {_d(ratio):>22.6f}")
 
     # PSLQ on delta_rho_93 in some natural basis
     print()
@@ -251,9 +256,9 @@ def main() -> int:
         rhs = " + ".join(rhs_terms)
         check = sum(mp.mpf(rel[i]) * ([delta_rho_93] + basis)[i] for i in range(len(rel)))
         if abs(check) < mp.mpf("1e-28"):
-            print(f"  ⭐ Δρ_F^(9,3) = {rhs}  (resid {float(abs(check)):.3e})")
+            print(f"  ⭐ Δρ_F^(9,3) = {rhs}  (resid {_d(abs(check)):.3e})")
         else:
-            print(f"  pslq output: {rel} (residual {float(abs(check)):.3e}) — likely junk")
+            print(f"  pslq output: {rel} (residual {_d(abs(check)):.3e}) — likely junk")
     else:
         print("  no PSLQ relation found at tol 1e-30, maxcoeff 1000")
 
@@ -265,7 +270,7 @@ def main() -> int:
     verdict = (
         f"Localizing the +5.87% gap to the (9,3) trace-dominant channel "
         f"requires Δρ_F^(9,3) = {fmt(delta_rho_93)[:14]} (relative correction "
-        f"{float(delta_rho_93 / 2 * 100):.2f}% of ρ_F=2). This is a "
+        f"{_d(delta_rho_93 / 2 * 100):.2f}% of ρ_F=2). This is a "
         f"NUMERICAL LOCAL CORRECTION; the PSLQ search above tries to "
         f"identify it as a substrate combination. If no clean PSLQ hit: "
         f"the gap likely distributes across multiple channels (scenario b/c), "

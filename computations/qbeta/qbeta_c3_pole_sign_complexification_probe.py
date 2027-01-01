@@ -162,18 +162,18 @@ def main() -> int:
                                "iterates; limit real; cusp Im=√3/2 unreachable",
         "open": "u(q0) — required phase strictly interior, 0 < |arg m²| < π"})
     wb.add_assertion("pole_is_negative_of_magnitude",
-                     computed=fmt(mp.fabs(k0_res)), expected=0.0, tolerance=1e-45,
+                     computed=fmt(mp.fabs(k0_res)), expected=0.0, tolerance="1e-45",
                      source="1 + q^{2k+1}·x_k = 0 at x_k = −q^{-(2k+1)} (Φ_q pole)")
     wb.add_assertion("fixed_k_family_anchor_blind",
-                     computed=float(0 if all_same_sign else 1), expected=0.0,
+                     computed=0.0 if all_same_sign else 1.0, expected=0.0,
                      tolerance=0.5,
                      source="sign[ImV_lead] identical at both anchors for all k in 0..19")
     wb.add_assertion("no_odd_integer_crosses_boundary",
-                     computed=float(0 if crossing_odd is None else 1), expected=0.0,
+                     computed=0.0 if crossing_odd is None else 1.0, expected=0.0,
                      tolerance=0.5,
                      source="no odd (2k+1) strictly between π/log q at the two anchors")
     wb.add_assertion("measured_flip_present",
-                     computed=float(1 if flip_measured else 0), expected=1.0,
+                     computed=1.0 if flip_measured else 0.0, expected=1.0,
                      tolerance=0.5,
                      source="S(muon) > 0 > S(proton), the anchor-blind witness targets")
     wb.save()

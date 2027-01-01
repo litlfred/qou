@@ -36,7 +36,7 @@ $$
 
 5. **(:refterm[Classical limit]{#meqou-foundations:classical-limit-functor}.)** Every target-flip amplitude vanishes as $q \to 1$: each carries the factor $(q-1)$.
 
-6. **(Toffoli diagonals.)** The diagonal is $\hat V_0 \hat V_1$ with $\hat V_i = z\,a_i + b_i$ and $(a_i, b_i)$ rational in $q$. For the all-proton ordering every crossing has $(c,d) = (1,0)$, giving $P_{7,7}(q) = z + \hbar_\times z^2$ with $\hbar_\times = q - q^{-1}$. At $z = q^3/(q^2+1)$, the odd- and even-channel diagonal entries are
+6. **(Toffoli diagonals.)** The diagonal is $\hat V_0 \hat V_1$ with $\hat V_i = z\,a_i + b_i$ and $(a_i, b_i)$ rational in $q$. For the all-proton configuration every crossing has $(c,d) = (1,0)$, giving $P_{7,7}(q) = z + \hbar_\times z^2$ with $\hbar_\times = q - q^{-1}$. At $z = q^3/(q^2+1)$, the odd- and even-channel diagonal entries are
 $$
   P_{7,7}(q) = \frac{q^3(q^4 + 1)}{(q^2 + 1)^2},
   \qquad

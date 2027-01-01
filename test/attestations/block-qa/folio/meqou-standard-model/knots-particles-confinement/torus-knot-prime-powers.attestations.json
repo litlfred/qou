@@ -407,6 +407,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.md:81 still ends on 'The genus-4 boundary separates matter from force across both winding families.'",
         "notes": "Cold re-review (qou-vstf Batch 12): quotable closing aphorism remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "689f5e5ebbd6",
+          "ts": "5babb97714e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed closing aphorism 'The genus-4 boundary separates matter from force across both winding families.'"
       }
     ],
     "trap-meta-commentary": [
@@ -459,6 +473,20 @@
         "severity": "major",
         "evidence": "folio/meqou-standard-model/knots-particles-confinement/torus-knot-prime-powers.md:81 repeats the 'Matter vs. force dichotomy' thesis after the summary table and preceding two sentences already delivered it.",
         "notes": "Cold re-review (qou-vstf Batch 12): terminal thesis restatement remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "689f5e5ebbd6",
+          "ts": "5babb97714e4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed redundant post-table thesis restatement paragraph already delivered by the table and preceding section."
       }
     ],
     "trap-performed-warmth": [

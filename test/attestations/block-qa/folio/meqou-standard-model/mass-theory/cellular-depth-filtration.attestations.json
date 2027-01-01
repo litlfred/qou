@@ -145,6 +145,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (03d73a998a4d) is unchanged since prior pass (agent:session, md=a43a291f83aa), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "aaf00684193c",
+          "ts": "0f321835827c",
+          "lean": "657c98bed343",
+          "lean_statement": "03d73a998a4d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling cellular-depth-filtration.lean :: QOU.MassCore.CellularDepth.cellular_depth_filtration over [CommRing R] [Nontrivial R] under QIntUnits q: central idempotents e_lambda span Z(H_n) freely over R, are primitive when idempotents are {0,1}, and induce the delta-graded filtration.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
       }
     ]
   }

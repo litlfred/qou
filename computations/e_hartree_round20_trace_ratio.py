@@ -141,15 +141,13 @@ def _main() -> None:
     chi22_5_ok = sp.simplify(chi22_5 - h * (q ** 2 + q ** -2) ** 2) == 0
 
     # archimedean reference values at q_0 (orders of magnitude; NO experiment)
-    q0 = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q0 = mp.mpf(Q0)
     def ev(e):
-        return (mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 60)), 50)))
-                if HAVE_MP else float(sp.N(e.subs(q, sp.Float(str(q0), 30)))))
+        return mp.mpf(str(sp.N(e.subs(q, sp.Float(str(q0), 60)), 50)))
     C0, a0, rho0 = ev(C), ev(alpha_em), ev(rho)
-    C_is_order1 = mp.mpf("0.1") < C0 < mp.mpf("10") if HAVE_MP else 0.1 < C0 < 10
+    C_is_order1 = mp.mpf("0.1") < C0 < mp.mpf("10")
     # rho is alpha^2-scale: |log10(rho0) - log10(a0^2)| < 1 (within an order of mag of alpha^2)
-    import math
-    rho_alpha2_scale = abs(math.log10(float(rho0)) - math.log10(float(a0) ** 2)) < 1
+    rho_alpha2_scale = abs(mp.log10(rho0) - mp.log10(a0 ** 2)) < 1
 
     print("=" * 74)
     print("conj:e-hartree ROUND 20 — trace-ratio on the activated (2,2) block")

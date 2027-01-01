@@ -110,6 +110,22 @@
           "reviewed_at": "2026-12-07T19:39:24.531Z",
           "md": "c75b9b04e195"
         }
+      },
+      {
+        "field_hash": {
+          "md": "dd94a52ff985",
+          "ts": "54fc6e9c0a34",
+          "lean": "1961f9fff4a5",
+          "lean_statement": "2763a1f3219d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w7",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 7) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ],
     "proof-statement-integrity": [

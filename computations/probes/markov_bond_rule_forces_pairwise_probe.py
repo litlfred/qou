@@ -230,9 +230,10 @@ def main() -> int:
     print()
     print("4. against AME2020")
     print(f"     model  b3 = 0 (exactly, for every f)")
-    print(f"     AME    b3 = +{float(B3_AME):.6f} MeV,   b3/b2 = "
-          f"{float(R_MEASURED):.10f}  (= {R_MEASURED}, the canonical fraction; "
-          f"the rounded MeV quotient gives {float(B3_AME / B2_AME):.10f})")
+    from decimal import Decimal
+    print(f"     AME    b3 = +{Decimal(B3_AME.numerator) / Decimal(B3_AME.denominator):.6f} MeV,   b3/b2 = "
+          f"{Decimal(R_MEASURED.numerator) / Decimal(R_MEASURED.denominator):.10f}  (= {R_MEASURED}, the canonical fraction; "
+          f"the rounded MeV quotient gives {Decimal((B3_AME / B2_AME).numerator) / Decimal((B3_AME / B2_AME).denominator):.10f})")
     chk("ame_b3_is_nonzero_so_the_family_is_excluded",
         B3_AME != 0,
         "b3 = +1.426222 MeV != 0 instantiates "

@@ -651,6 +651,20 @@
         "reviewed_tree": "f1c404b6c1813347d46ea7de2b23a18c9c1726ad",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 8): while 'precisely matches' and 'closely matches the empirical crossover' were repaired, folio/meqou-empirics/predicted-spectra/schrodinger-color-falsifiability.md:25 still asserts 'This function constitutes the unique analytic one-parameter extension of [n]_q = (q^n - q^{-n})/(q - q^{-1}) to a projective chromaticity 2-simplex metric' without a uniqueness hypothesis (and arsinh grows logarithmically whereas [n]_q = sinh(n ln q)/sinh(ln q) grows exponentially)."
+      },
+      {
+        "field_hash": {
+          "md": "612fedb3f017",
+          "ts": "d3eb1dd11148"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r9",
+          "version": "v1"
+        },
+        "reviewed_tree": "21b0fd7242ff5824bcbb2c7fcc472cd5db397beb",
+        "evidence": "Replaced unproved uniqueness claim and [n]_q conflation on line 25 with a clean ansatz description of arsinh(eta d)/eta with eta = sinh(ln q)."
       }
     ],
     "trap-nonspeakable": [

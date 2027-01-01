@@ -16,7 +16,7 @@ $$
 $$
 with damping $\gamma = -h$ and stiffness $k = -1$. The bar involution $q \mapsto q^{-1}$ sends $\gamma$ to $+h$. The critical damping $\gamma_c = 2(x - x^{-1})$ satisfies $\gamma_c^{2} = 4V(x)$.
 
-3. *Open Temperley–Lieb chain.* On $N$ sites with one flipped spin, let bond $(i, i+1)$ act by the matrix with rows $(q, -1)$ and $(-1, q^{-1})$. Then $v_j = q^{j}$ is annihilated by the chain, and at an interior site $v_j = \omega^{j}$ has eigenvalue $[2] - (\omega + \omega^{-1})$.
+3. *Open Temperley–Lieb chain.* On $N$ sites with one flipped spin, let bond $(i, i+1)$ act on adjacent sites by $(v_i, v_{i+1}) \mapsto (q\,v_i - v_{i+1},\, -v_i + q^{-1}v_{i+1})$. Then $v_j = q^{j}$ is annihilated by the chain, and at an interior site $v_j = \omega^{j}$ has eigenvalue $[2] - (\omega + \omega^{-1})$.
 
 4. *Real $q$.* Let $R = \mathbb R$ and $q > 0$, $q \ne 1$.
    - The gap $q(1 - q^{-1})^{2}$ is positive.

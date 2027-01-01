@@ -36,8 +36,7 @@ literals):
      4 * P_s - 2` (`pauli_cmi_operator_identity`).
    - Over `[CommRing R]`, proves the Wigner supermultiplet `(S=1, T=0)` vs `(S=0, T=1)` pair-count
      identities (`wigner_pair_count_decomposition`).
-   - Over any `[CommRing R]` in which `2, 3, 5` are units (field form: any `[Field F]` with
-     `char ≠ 2, 3, 5`), assembles the `n`-quark chromomagnetic eigenvalue
+   - Over any `[CommRing R]` in which `2, 3, 5` are units, assembles the `n`-quark chromomagnetic eigenvalue
      `cmiEigenvalue n κ S_cas T_cas = n(n - 5) - 2 κ + (4/3) S_cas + 4 T_cas` from pair-transposition
      sums, proving `(-8, +8)` on `(N, Δ)` (splitting `16`), `+8/3` on `(0s)^6` `(S=1, T=0)`
      (short-range repulsive core `+56/3`), `+8` on `(0s)^6` `(S=0, T=1)` (repulsive core `+24`,
@@ -638,110 +637,9 @@ theorem pauli_collective_schur_superradianceR
 
 end CollectivePauliSuperradiance
 
-/-! ## §5. Field forms
+/-! ## §5. Archimedean `ℝ` specialisation -/
 
-The original field statements. Each is a corollary of the ring statement of the same name with
-suffix `R`: at a field `Ring.inverse x = x⁻¹`, so `a * Ring.inverse b = a / b`. -/
-
-section FieldForms
-
-variable {F : Type*} [Field F]
-
-theorem pauliHiddenFraction_eq_R (A : ℕ) : pauliHiddenFraction F A = pauliHiddenFractionR F A :=
-  rfl
-
-theorem cmiEigenvalue_eq_R (n κ S_cas T_cas : F) :
-    cmiEigenvalue n κ S_cas T_cas = cmiEigenvalueR n κ S_cas T_cas :=
-  rfl
-
-theorem collectiveSchurShift_eq_R (vSq Δ₀ c : F) :
-    collectiveSchurShift vSq Δ₀ c = collectiveSchurShiftR vSq Δ₀ c :=
-  rfl
-
-/-- **Exact `(0s)^{3A}` Hidden-Colour Fractions & Matveev–Sorba / Harvey `6q` Sum Rule.**
-Over any field `F` of characteristic `≠ 2, 3, 5, 7, 11`:
-1. `pauliHiddenFraction` evaluates to `(0, 4/5, 41/42, 461/462)` for `A = 1, 2, 3, 4`;
-2. At `A = 2` (`6q`), `P_{NN} = 1/9`, `P_{ΔΔ} = 4/45`, and `P_{88} = 4/5` satisfy
-   `1/9 + 4/45 = 1/5 = 1 / d_2` and `1/9 + 4/45 + 4/5 = 1`. -/
-theorem pauliHiddenFraction_and_harvey_sum_rule (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) (h5 : (5 : F) ≠ 0)
-    (h7 : (7 : F) ≠ 0) (h11 : (11 : F) ≠ 0) :
-    pauliHiddenFraction F 1 = 0 ∧
-    pauliHiddenFraction F 2 = 4 / 5 ∧
-    pauliHiddenFraction F 3 = 41 / 42 ∧
-    pauliHiddenFraction F 4 = 461 / 462 ∧
-    ((1 : F) / 9 + 4 / 45 = 1 / 5 ∧ (1 : F) / 9 + 4 / 45 + 4 / 5 = 1) := by
-  have hR := pauliHiddenFractionR_and_harvey_sum_rule (R := F) h3.isUnit h5.isUnit
-  simp only [pauliHiddenFraction_eq_R]
-  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv] using hR
-
-/-- **Exact Chromomagnetic Operator Sum Assembly, Repulsive Core & `6q` Pauli Norm (`[Field F]`).**
-Over any field `F` with `(2 : F) ≠ 0`, `(3 : F) ≠ 0`, and `(5 : F) ≠ 0`:
-1. Summing `4 P_t - 2 P_{st} + (4/3) P_s - 2/3` over all `n(n-1)/2` pairs with
-   `∑ P_s = S_cas + n(n-4)/4`, `∑ P_t = T_cas + n(n-4)/4`, and `∑ P_{st} = κ` equals
-   `cmiEigenvalue n κ S_cas T_cas`;
-2. `N` (`n=3, κ=3, S_cas=3/4, T_cas=3/4`) has `-8` and `Δ` (`S_cas=T_cas=15/4`) has `+8` (gap `16`);
-3. `(0s)^6` deuteron `(S=1, T=0)` has `+8/3` (short-range repulsive core `+56/3` above `2N = -16`),
-   while `(0s)^6` dinucleon `(S=0, T=1)` has `+8` (core `+24`, exceeding deuteron by `+16/3`);
-4. `(0s)^9` (`S=T=1/2`) has `+40` (core `+64` above `3N`) and `(0s)^{12}` (`S=T=0`) has `+96`
-   (core `+128` above `4N`);
-5. Karl–Paton `6q` spin-isospin exchange `(1/4)(1 + (1/9)(1) + (1/9)(-3) + (25/81)(-3)) = -1/27`
-   yields the exact antisymmetrizer norm `(1/20)(1 - 9(1/3)(-1/27) - 9(1/3)(-1/27) + 1) = 1/9`. -/
-theorem cmi_spectrum_and_pauli_norm (h2 : (2 : F) ≠ 0) (h3 : (3 : F) ≠ 0) (h5 : (5 : F) ≠ 0) :
-    (∀ n κ S_cas T_cas : F,
-      4 * (T_cas + n * (n - 4) / 4) - 2 * κ + (4 / 3) * (S_cas + n * (n - 4) / 4) -
-        (2 / 3) * (n * (n - 1) / 2) = cmiEigenvalue n κ S_cas T_cas) ∧
-    (cmiEigenvalue (3 : F) 3 (3 / 4) (3 / 4) = -8 ∧
-      cmiEigenvalue (3 : F) 3 (15 / 4) (15 / 4) = 8) ∧
-    (cmiEigenvalue (6 : F) 3 2 0 = 8 / 3 ∧
-      cmiEigenvalue (6 : F) 3 2 0 - 2 * (-8) = 56 / 3 ∧
-      cmiEigenvalue (6 : F) 3 0 2 = 8 ∧
-      cmiEigenvalue (6 : F) 3 0 2 - cmiEigenvalue (6 : F) 3 2 0 = 16 / 3) ∧
-    (cmiEigenvalue (9 : F) 0 (3 / 4) (3 / 4) = 40 ∧
-      cmiEigenvalue (12 : F) (-6) 0 0 = 96) ∧
-    (((1 : F) / 4) * (1 + (1 / 9) * 1 + (1 / 9) * (-3) + (25 / 81) * (-3)) = -1 / 27 ∧
-      ((1 : F) / 20) * (1 - 9 * (1 / 3) * (-1 / 27) - 9 * (1 / 3) * (-1 / 27) + 1) = 1 / 9) := by
-  have hR := cmi_spectrum_and_pauli_normR (R := F) h2.isUnit h3.isUnit h5.isUnit
-  simp only [cmiEigenvalue_eq_R]
-  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv] using hR
-
-/-- **Exact `d = 3` Inter-Nucleon Pauli Interface Identity (`[3]_q² - [2]_q [4]_q = 1`).**
-Over any field `F` with `q ≠ 0` and `[3]_q = q² + 1 + q⁻² ≠ 0`, the diagonal Pauli expectation on
-`|Φ_fac⟩` at axial distance `d = 3` satisfies `1 - ([2]_q [4]_q) / [3]_q² = 1 / [3]_q²` (`1/9` at
-`q = 1`). -/
-theorem pauli_interface_d3_identity (q : F)
-    (hq : q ≠ 0) (hq3 : q ^ 2 + 1 + q⁻¹ ^ 2 ≠ 0) :
-    let q2 := q + q⁻¹
-    let q3 := q ^ 2 + 1 + q⁻¹ ^ 2
-    let q4 := q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3
-    q3 ^ 2 - q2 * q4 = 1 ∧
-    1 - (q2 * q4) / q3 ^ 2 = 1 / q3 ^ 2 := by
-  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv] using
-    pauli_interface_d3_identityR q q⁻¹ (mul_inv_cancel₀ hq) hq3.isUnit
-
-/-- **Collective `K_4` vs `K_2` Pauli Superradiance Amplification Theorem (§7c Ordered Field).**
-Over any `[Field F] [LinearOrder F] [IsStrictOrderedRing F]`, if `0 < v2Sq` and hidden-space Pauli
-self-attraction grows strictly from `A = 2` to `A = 4` (`0 < c2 < c4 < Δ₀`), then with complete-graph
-pair count `C(4, 2) = 6 * C(2, 2)`:
-1. Both `A = 2` and `A = 4` collective shifts are strictly negative, with `v2Sq / Δ₀ < |E_trial(2)|`;
-2. `|E_trial(4)| = 6 * ((Δ₀ - c2) / (Δ₀ - c4)) * |E_trial(2)|`;
-3. `6 * |E_trial(2)| < |E_trial(4)|` (strict super-pairwise enhancement beyond `6 : 1`!). -/
-theorem pauli_collective_schur_superradiance
-    [LinearOrder F] [IsStrictOrderedRing F]
-    (v2Sq Δ₀ c2 c4 : F)
-    (hv2 : 0 < v2Sq) (hc2 : 0 < c2) (hc24 : c2 < c4) (hc4 : c4 < Δ₀) :
-    collectiveSchurShift v2Sq Δ₀ c2 < 0 ∧
-    v2Sq / Δ₀ < -collectiveSchurShift v2Sq Δ₀ c2 ∧
-    collectiveSchurShift (6 * v2Sq) Δ₀ c4 < 0 ∧
-    -collectiveSchurShift (6 * v2Sq) Δ₀ c4 =
-      6 * ((Δ₀ - c2) / (Δ₀ - c4)) * (-collectiveSchurShift v2Sq Δ₀ c2) ∧
-    6 * (-collectiveSchurShift v2Sq Δ₀ c2) < -collectiveSchurShift (6 * v2Sq) Δ₀ c4 := by
-  have hR := pauli_collective_schur_superradianceR v2Sq Δ₀ c2 c4 hv2 hc2 hc24 hc4
-    (show (0 : F) < Δ₀ by linarith).ne'.isUnit (show (0 : F) < Δ₀ - c2 by linarith).ne'.isUnit
-    (sub_pos.mpr hc4).ne'.isUnit
-  simp only [collectiveSchurShift_eq_R]
-  simpa only [div_eq_mul_inv, Ring.inverse_eq_inv] using hR
-
-/-- Archimedean `ℝ` specialisation of `pauli_collective_schur_superradiance` (prescribed `§7c` `_real` bridge). -/
+/-- Archimedean `ℝ` specialisation of `pauli_collective_schur_superradianceR` (prescribed `§7c` `_real` bridge). -/
 theorem pauli_collective_schur_superradiance_real
     (v2Sq Δ₀ c2 c4 : ℝ)
     (hv2 : 0 < v2Sq) (hc2 : 0 < c2) (hc24 : c2 < c4) (hc4 : c4 < Δ₀) :
@@ -750,9 +648,11 @@ theorem pauli_collective_schur_superradiance_real
     collectiveSchurShift (6 * v2Sq) Δ₀ c4 < 0 ∧
     -collectiveSchurShift (6 * v2Sq) Δ₀ c4 =
       6 * ((Δ₀ - c2) / (Δ₀ - c4)) * (-collectiveSchurShift v2Sq Δ₀ c2) ∧
-    6 * (-collectiveSchurShift v2Sq Δ₀ c2) < -collectiveSchurShift (6 * v2Sq) Δ₀ c4 :=
-  pauli_collective_schur_superradiance (F := ℝ) v2Sq Δ₀ c2 c4 hv2 hc2 hc24 hc4
-
-end FieldForms
+    6 * (-collectiveSchurShift v2Sq Δ₀ c2) < -collectiveSchurShift (6 * v2Sq) Δ₀ c4 := by
+  have hR := pauli_collective_schur_superradianceR v2Sq Δ₀ c2 c4 hv2 hc2 hc24 hc4
+    (show (0 : ℝ) < Δ₀ by linarith).ne'.isUnit (show (0 : ℝ) < Δ₀ - c2 by linarith).ne'.isUnit
+    (sub_pos.mpr hc4).ne'.isUnit
+  simpa only [collectiveSchurShift, collectiveSchurShiftR, div_eq_mul_inv, Ring.inverse_eq_inv]
+    using hR
 
 end QOU.Nuclear.TwelveQuarkWignerPauliBinding

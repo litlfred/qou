@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T12:43:17.446744+00:00",
-  "commitSha": "04d097c402ea664830ddafa73e663a0329bd62a7",
+  "computedAt": "2027-01-01T03:16:04.994327+00:00",
+  "commitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "assertions": [
     {
       "name": "genus-4 coprime torus-knot sector is UNIQUE: {(2,9),(3,5)} (crossings 9,10) -- so the force-carrier complexity cplx is the only one (no molecular-vs-free distinction; LEG 1 discharged)",
@@ -29,15 +29,15 @@
   "allPassed": true,
   "computation": "e-hartree-round24-molecular-reuse",
   "scriptFile": "e_hartree_round24_molecular_reuse.py",
-  "scriptHash": "97ffe9f15a59",
-  "scriptCommitSha": "9cd6824af687405c94b955f11707b3a552398be3",
+  "scriptHash": "a52acdc73a52",
+  "scriptCommitSha": "58622877cc85fc85f7d35c4c0c084c1f682e54d6",
   "precisionMetadata": {
     "enumeration": "exact integer arithmetic (Diophantine; no rounding)",
     "cplx_eval": "float64 reference value; structural check tol=1.0",
     "stdlib_only": true
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "stdlib_only": true,
     "note": "no sympy/mpmath/qou_substrate required (integer enumeration + float64 reference eval)"
   },

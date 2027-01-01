@@ -30,9 +30,14 @@ Run: python3 -u computations/qbeta/qbeta_c3_phib_lever_phase_scan.py \\
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(mp.mpf(x), 20))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -126,10 +131,10 @@ def main() -> int:
                          "max_err": max(errs.values())})
     rows.sort(key=lambda r: r["max_err"])
     n_pass = sum(1 for r in rows if r["max_err"] < GATE)
-    print(f"\n[D1] {len(rows)} lever-class candidates; gate {float(GATE):.0e}; passes: {n_pass}")
+    print(f"\n[D1] {len(rows)} lever-class candidates; gate {_d(GATE):.0e}; passes: {n_pass}")
     for r in rows[:8]:
         print(f"    |U|={r['U']:9s} κ={r['kappa']:10s}: "
-              f"err(μ) {float(r['err_muon']):.3e}  err(p) {float(r['err_proton']):.3e}")
+              f"err(μ) {_d(r['err_muon']):.3e}  err(p) {_d(r['err_proton']):.3e}")
     top8_ser = [{
         "U": r["U"], "kappa": r["kappa"],
         "err_muon": mp.nstr(r["err_muon"], 30),
@@ -167,7 +172,7 @@ def main() -> int:
                         "branch_spacing_pi_u3_proton": mp.nstr(mp.pi * sub["proton"]["u"] ** 3, 8)})
             print(f"    |U|={Uname:9s}: κ_req(μ) = {mp.nstr(kreq['muon'], 8):>14s}"
                   f"  κ_req(p) = {mp.nstr(kreq['proton'], 8):>14s}"
-                  f"  spread {float(spread):.2e}")
+                  f"  spread {_d(spread):.2e}")
         else:
             print(f"    |U|={Uname:9s}: INFEASIBLE (below the |S(proton)| floor)")
         d2.append(row)
@@ -194,7 +199,12 @@ def main() -> int:
         "remains the only rate-compatible family (round 1); this finite menu "
         "does not identify the member. No fit; nothing wired.")
     wb.add_data("verdict", verdict)
-    wb.save()
+    from qou_substrate._witness_q0 import q0_comparison
+    wb.save(extra=q0_comparison(
+        muon=anchors["muon"],
+        proton=anchors["proton"],
+        reason="evaluates u^3-lever phase-law direct cross-anchor gate and required-kappa stability across proton and muon anchors",
+    ))
     print("\nVERDICT:", verdict)
     print("witness -> computations/qbeta/qbeta-c3-phib-lever-phase-scan.witness.json")
     return 0
