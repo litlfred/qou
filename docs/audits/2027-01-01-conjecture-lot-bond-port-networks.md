@@ -4,7 +4,7 @@ Work item `qou-bpn1`, milestone b9cj. Owner, verbatim: *"then drain math conject
 *"dispatch agents. work tractable conjectures. restate if needed"*.
 
 **Where things are.** Five Lean files and this document are in one pull request. The page changes of
-sections 4.1, 4.2 and 4.5 are in a second one, on branch `claude/conj-bond-pages-2027-01-01`. Nothing lands without the owner's card. The texts of sections 4.3, 4.4, 4.6 and 4.8 are proposals and
+sections 4.1, 4.2 and 4.5 are in a second one, on branch `claude/conj-bond-pages-2027-01-01`. Nothing lands without the owner's card. The texts of sections 4.3, 4.6 and 4.8 are proposals and
 are not applied. The generated index files of the annexes are not regenerated here.
 
 ## 1. Verdicts
@@ -143,23 +143,40 @@ Lean for the added sentence: `QOU.Nuclear.BondShareReadingsClash.closed_edge_pro
 `closed-edge-carries-turnback` has no scorecard row. Under the new rule it can become a remark; its
 trace values are proved already.
 
-### 4.4 Not applied: `three-strand-port-cap`
+### 4.4 Applied after the owner's card: `three-strand-port-cap`
 
-Before (two passages):
+**Correction.** The first version of this section proposed "when all bond energies are equal, exactly
+$\min(3, d)$ pairs". That is false. Take five nucleons that are all bonded to each other, so $d = 4$ for
+each. Under the cap of three, at most 7 bonds fit, because $5 \cdot 3 = 15$ is odd, and then one
+nucleon has 2 pairs. Equal energies give $\min(3, d)$ pairs on every nucleon only if some placement does
+so; then every placement of lowest energy does. In Lean this is `PortSaturation.saturated_of_ge_full`,
+for exactly three pairs on every nucleon. For $\min(3, d)$ the same count works: no nucleon exceeds its
+bound and the totals agree, so every bound is attained.
 
-> In the production binding network a nucleon of degree $d$ places its quark strand pairs on its bonds, at most one pair on each bond and $\min(3, d)$ pairs in all,
+Owner card of 2027-01-01, *"A Correct it (Recommended)"*. Before (four passages):
+
+> at most one pair on each bond and $\min(3, d)$ pairs in all,
 
 > What the conjecture asserts is the placement: one pair per bond (P1) and three pairs, or all $d$ when $d < 3$ (P2).
 
+> With $b = 3$, a nucleon with one to three bonds gives each bond its full weight,
+
+> The placement fixes each nucleon's total, $\min(3, d)$, but not how that total is split among its bonds.
+
 After:
 
-> In the production binding network a nucleon of degree $d$ places its quark strand pairs on its bonds, at most one pair on each bond and at most $\min(3, d)$ pairs in all,
+> at most one pair on each bond and at most $\min(3, d)$ pairs in all,
 
-> What the conjecture asserts is the placement: one pair per bond, at most three pairs in all (P1), and, when all bond energies are equal, exactly $\min(3, d)$ pairs (P2).
+> What the conjecture asserts is the placement: one pair per bond and at most three pairs in all (P1); and, when every bond lowers the energy by the same amount and some placement gives every nucleon $\min(3, d)$ pairs, exactly $\min(3, d)$ pairs on each nucleon (P2). The Lean statement is the saturated case.
 
-The page already says that P2 fails for unequal bond energies, so this brings the claim in line with
-its own text. Rows that use the even split rest on the separate class `ThreeStrandPortCap` and do not
-change.
+> With $b = 3$ and saturation, a nucleon with one to three bonds gives each bond its full weight,
+
+> A saturated placement fixes each nucleon's total, $\min(3, d)$, but not how that total is split among its bonds.
+
+The page already said that P2 fails for unequal bond energies, so this brings the claim in line with
+its own text. It stays a conjecture, and its work item stays open. The Lean class
+`SaturatedBudgetPlacement` assumes saturation. Rows that use the even split rest on the separate class
+`ThreeStrandPortCap` and do not change.
 
 ### 4.5 `kirchhoff-tellegen-port-reduction-hypothesis` (in the page pull request)
 
