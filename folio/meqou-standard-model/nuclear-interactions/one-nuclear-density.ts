@@ -5,7 +5,7 @@ export default definition({
   renamedFrom: ["conj:one-nuclear-density"],
   title: "One nuclear density for the Coulomb term, the shell term and the Pauli ladder",
   lean: { ref: "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity" },
-  uses: ["def:site-packed-charge", "conj:pauli-ladder-fermi-spacing"],
+  uses: ["def:site-packed-charge", "def:pauli-ladder-fermi-spacing"],
   cites: ["krappe-nix-sierk1979", "moller1995"],
   tags: ["coulomb", "nuclear-radius", "binding", "shell-term", "pauli-ladder"],
   authorNotes: [

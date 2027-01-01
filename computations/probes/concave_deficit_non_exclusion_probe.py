@@ -56,6 +56,12 @@ the q0 pin can move anything here.
 PRECISION.  Exact `fractions.Fraction` where the statement is rational; mpmath at
 the repo compute dps for the one exponential member.  No float arithmetic.
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -116,14 +122,14 @@ def main():
     s = secants(X, PHI)
     print("AME2020 light-nucleus grid, bond-count reading  x = [1, 3, 6]")
     print(f"  Phi (MeV)        {[str(v) for v in PHI]}")
-    print(f"  secant slopes    {float(s[0]):.8f}  {float(s[1]):.8f}  "
-          f"{float(s[2]):.8f}")
+    print(f"  secant slopes    {_df(s[0]):.8f}  {_df(s[1]):.8f}  "
+          f"{_df(s[2]):.8f}")
     convex = s[0] <= s[1] <= s[2]
     print(f"  convex through the origin (s0 <= s1 <= s2): {convex}\n")
 
     # ---- Check 1/2/3: the deficit at a ray of c, exactly. ----------------
     print("The deficit psi := c*x - Phi, over a ray of c above the top secant")
-    print(f"  top secant slope s2 = {float(s[2]):.8f};  any c > s2 qualifies\n")
+    print(f"  top secant slope s2 = {_df(s[2]):.8f};  any c > s2 qualifies\n")
     print(f"    {'c':>10} {'concave':>9} {'increasing':>11} {'det3(x,psi,Phi)':>18}")
     deficit_rows = []
     for c in (F(7), F(8), F(10), F(1000), F("6.7319176")):
@@ -136,7 +142,7 @@ def main():
                              "deficit_increasing": bool(increasing),
                              "det3": str(d),
                              "deficit_secants": [str(v) for v in t]})
-        print(f"    {float(c):>10.6f} {str(concave):>9} {str(increasing):>11}"
+        print(f"    {_df(c):>10.6f} {str(concave):>9} {str(increasing):>11}"
               f" {str(d):>18}")
     print()
 
