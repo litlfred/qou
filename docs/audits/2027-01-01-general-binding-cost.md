@@ -8,7 +8,7 @@ Research only. No page, ruled choice or production number changes. Nothing is co
 
 The owner added, verbatim (relayed): "colors -> characters--> maybe not just one set"; "use shur-weyl on QOU pullback?"; "pullback to commring R", "or aether ring/vaccume ring". Sections 2a, 3a, 3b and 4a answer these.
 
-Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, `StrandWeightBound.lean`, `StrandColourNarrowing.lean`, and `Transcendental/…/StrandGeneralCostReal.lean` with its parts. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
+Lean, over any commutative ring: `QOU/MassTheory/MTower/StrandBindingCostGeneral.lean`, `StrandColourFamily.lean`, `StrandColourCharacters.lean`, `StrandGeneralCost.lean`, `StrandWeightBound.lean`, `StrandColourNarrowing.lean`, `StrandWordChart.lean`, and `Transcendental/…/StrandGeneralCostReal.lean` with its parts. Exact checks of the hand statements: `computations/probes/strand_binding_cost/general_checks.py`.
 
 Notation: `Y` a strand of degree `k`, `L` a line, `[m]` the balanced quantum integer, `h = q − q⁻¹`, `p = q⁻¹`.
 
@@ -18,8 +18,8 @@ Let `A = End(X^{⊗n})`, `τ` the quantum trace, `E(w)` the central element with
 
     x(w) = τ(E w)² / (τ(1) · τ((E w)²)).
 
-- **It is the earlier chart.** On blocks of dimension `D_μ` and multiplicity `d_μ` it is `(Σ D t)² / (τ(1) Σ D t²/d)`. *Lean:* `channel_isCentreAverage` (existence is proved from given channel idempotents that span the centre; that a universe has them is not joined to this Lean yet) and `isCentreChart_iff_isChart`. The definition needs no shapes, so it covers `V`, `W`, `W ⊠ F`, `V ⊠ W` and lines.
-- **When it exists.** `E` exists and is unique if `A` is semisimple with split blocks and every `D_μ` and `d_μ` is non-zero. Uniqueness needs only that the trace form is nondegenerate on the centre (*Lean*). The chart exists when `τ(1)` and `τ((E w)²)` are non-zero. That these conditions give `E` is a hand argument; the new files prove existence only from given channel idempotents.
+- **It is the earlier chart.** On blocks of dimension `D_μ` and multiplicity `d_μ` it is `(Σ D t)² / (τ(1) Σ D t²/d)`. *Lean:* `channel_isCentreAverage` (from given channel idempotents that span the centre), `exists_word_chart` (for every word in the crossings of a strand these idempotents exist, and the numbers `t` are computed from the word) and `isCentreChart_iff_isChart`. The definition needs no shapes, so it covers `V`, `W`, `W ⊠ F`, `V ⊠ W` and lines.
+- **When it exists.** `E` exists and is unique if `A` is semisimple with split blocks and every `D_μ` and `d_μ` is non-zero. Uniqueness needs only that the trace form is nondegenerate on the centre (*Lean*). The chart exists when `τ(1)` and `τ((E w)²)` are non-zero. That these conditions give `E` is a hand argument; in Lean it is proved for the crossings of a strand, if the quantum integers up to the number of strands and the multiplicities `d_μ` of the shapes that occur are units (`exists_word_chart`).
 - **When it is one.** `x = 1` exactly when `τ((τ(1) E w − τ(w))²) = 0` (*Lean*). This says that `E w` is a scalar if no non-zero central element has a square of trace zero. That holds for real `q > 0` with real mean eigenvalues and positive dimensions. **Over a general field it can fail**, so there `x = 1` is weaker than "scalar".
 - **Invariance** (*Lean*): scaling by a unit, conjugation, trace-preserving isomorphism, and transposition (the dual object).
 - **A line** (*Lean*): every endomorphism of `L^{⊗n}` is a scalar, so `x = 1` and the cost is zero.
@@ -105,8 +105,8 @@ So it is the cost of two independent labels, minus what is counted twice. *Lean:
 ## 2b. Schur–Weyl as the source of the chart and the colours
 
 - **Chart.** In `Y^{⊗n}` the endomorphisms are the combinations of crossings, and `Y^{⊗n} = ⊕_μ V_μ ⊗ S_μ` over shapes with at most `k` rows. So the centre average is a combination of crossings, and `k` enters only through the dimensions `D_μ`. (On main: `prop:quantum-schur-weyl-duality`; inside a universe: draft 22509.)
-- **Splitting over a ring.** When the quantum integers that occur are units, the channel idempotents exist in the algebra of crossings over a commutative ring (Lean `exists_channels`, draft #22562, not merged).
-- **Over any commutative ring** with `q` a unit, the endomorphisms of `Y^{⊗n}` are exactly the combinations of crossings, with no quantum integer inverted (Lean `OqMat.isHom_iff_mem_crossings`, draft #22562, not merged). So the closed trace of a word needs no field. The splitting into channels still needs more.
+- **Splitting over a ring.** When the quantum integers that occur are units, the channel idempotents exist in the algebra of crossings over a commutative ring (Lean `exists_channels`, #22562, and `exists_shape_channels` with their traces, draft #22640).
+- **Over any commutative ring** with `q` a unit, the endomorphisms of `Y^{⊗n}` are exactly the combinations of crossings, with no quantum integer inverted (Lean `OqMat.isHom_iff_mem_crossings`, #22562). So the closed trace of a word needs no field. The splitting into channels still needs more.
 - **Colours.** `V_l` is the image of an idempotent `e_l` in `Y^{⊗|l|}`. A word coloured by `l` is the cabled word on `n|l|` copies of `Y`, cut by `e_l^{⊗n}`. No object outside the powers of `Y` is needed.
 - **Pullback.** The endomorphisms of `Y^{⊗n}` and their trace are the same in the universe of `Y` alone and in `U(D)`. The chart is unchanged by a trace-preserving isomorphism (*Lean*, `isCentreChart_map`). So the cost does not depend on the other strands or on the lines.
 - **Products.** For independent strands the commutant of `(Y ⊠ Y')^{⊗n}` is the product of the two, and charts multiply (*Lean*, `isChart_mul`).
@@ -219,7 +219,7 @@ with no division inside (*Lean*, `chart_cleared`; `m = 2` for three strands at c
 
 - The mirror word has chart `b(x)` (*Lean*, `chart_bar`).
 - If a word and its mirror have the same channel traces, `b(x) = x` (*Lean*, `chart_bar_fixed`), so `x` is a fraction over the vacuum ring. The word `G` is such a case. `E` is fixed at degree two and not at degree three (exact check at colour one).
-- The trace of a combination of *hooks*, a crossing plus `q⁻¹`, comes from the vacuum ring. A single crossing is such a combination only if `q` is itself in that ring (Lean `qtr_mem`, `g_mem_hookAlg_iff`, draft #22562, not merged).
+- The trace of a combination of *hooks*, a crossing plus `q⁻¹`, comes from the vacuum ring. A single crossing is such a combination only if `q` is itself in that ring (Lean `qtr_mem`, `g_mem_hookAlg_iff`, #22562).
 - The slot function is the series `f(x) = Σ_n (−1)^{n−1} x^n / (n [n])`. Its coefficients are fixed by `b` (*Lean*, `slot_coeff`, `bar_qIntSym`). So, term by term, the cost of a word equal to its mirror lies over the vacuum ring with `n` and `[n]` inverted, and the mirror of any other word has the cost with `q` and `q⁻¹` exchanged.
 
 **Where real numbers enter.** Only in the last step, at two places.
@@ -351,6 +351,6 @@ Searched today; only search summaries were read, so none is quoted as a proof.
 
 ## 9. Open
 
-- Joining the splitting theorem of draft #22562 to `channel_isCentreAverage`, which then gives the centre average in every universe where the quantum integers and the multiplicities that occur are units. The multiplicities are needed too: for three strands the shape `(2,1)` has `d = 2`, which is not a unit in characteristic 2. Two things are still missing from `exists_channels` for this: that the sums of its idempotents over each shape span the centre, and their traces.
+- The chart of a word in a colour `l` other than the strand itself. There each strand is replaced by a cable with a projector, and the channels are those of the corner cut out by the projectors. For the strand itself the chart is built from the word (`exists_word_chart`). It needs the multiplicities to be units as well as the quantum integers: for three strands the shape `(2,1)` has `d = 2`, which is not a unit in characteristic 2.
 - Column removal for general labels, and a Lean proof for one-row colours. The places in the quoted papers.
 - A requirement from the universe that decides between the two slot functions. The owner keeps this open.

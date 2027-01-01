@@ -19,6 +19,9 @@
     "papers/meqou-standard-model/blocks/def-mtower-slot-ratio",
     "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
+  "cites": [
+    "references/klimyk-schmudgen1997"
+  ],
   "tags": [
     "mass-tower",
     "q-dilogarithm",

@@ -5,6 +5,7 @@ export default definition({
   title: "The binding cost in the colour--fidelity chart",
   lean: { ref: "qou:QOU.MTower.ColourFidelity.towerMassS", validation: "validated" },
   uses: ["prop:mtower-radial-trace-log", "prop:mtower-verma-origin", "def:mtower-slot-ratio", "meqou-foundations:def:fundamental-object"],
+  cites: ["klimyk-schmudgen1997"],
   tags: ["mass-tower", "q-dilogarithm", "colour-tower", "definition"],
   authorNotes: [
     { kind: "status", date: "2027-01-01", body: "Two sentences corrected after an independent check. The word acts on colour by a number only on the singlet of three quarks; averages on flavour are a third choice, not a consequence of the second. The general formula is shown; the weight is said to be multiplicative; character is separated from algebra map. Owner card tap 20:22:14Z in the swarm manager session, verbatim option \"A Correct both (Recommended)\". Audit: docs/audits/2027-01-01-general-binding-cost.md sections 2c and 7. No number changed." },
