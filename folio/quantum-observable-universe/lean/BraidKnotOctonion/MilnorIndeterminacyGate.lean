@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.MilnorIndeterminacyGate
+import MathlibContrib.LowDimTopology.Links.MilnorIndeterminacyGate
 
 /-!
 # `BraidKnotOctonion.MilnorIndeterminacyGate` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.MilnorIndeterminacyGate` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.Links.MilnorIndeterminacyGate` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import BraidKnotOctonion.MilnorIndeterminacyGate` lines keep working.
 -/

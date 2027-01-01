@@ -44,7 +44,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps()
 
 EXPECT = {
     "4_1": {"c1_degrees": [2], "irreducible": 2, "abelian": 1, "total": 3},
@@ -146,7 +149,10 @@ def main() -> int:
                      expected="[[2], [3]]", tolerance="exact",
                      source="Galois-orbit degrees vs known 4_1/5_2 trace "
                             "fields (internal consistency)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "4_1 and 5_2 SL(2,C) boundary-parabolic connection counts from certified Ptolemy ideals; never reads q0",
+    })
 
     print(f"\n  RESULT: {'CERTIFIED — R1 counts now locally computed' if all_ok else 'MISMATCH'}")
     return 0 if all_ok else 1

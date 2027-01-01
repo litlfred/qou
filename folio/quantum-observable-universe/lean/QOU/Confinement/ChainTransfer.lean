@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Confinement.ChainTransfer
+import MathlibContrib.Algebra.Group.ChainTransfer
 
 /-!
 # `QOU.Confinement.ChainTransfer` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Confinement.ChainTransfer` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Group.ChainTransfer` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Confinement.ChainTransfer` lines keep working.
 -/

@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Core.GrowthExponentTrichotomy
+import MathlibContrib.Data.Real.GrowthExponentTrichotomy
 
 /-!
 # `QOU.Core.GrowthExponentTrichotomy` (import shim)
 
-This module moved to `MathlibContrib.Data.Core.GrowthExponentTrichotomy` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Real.GrowthExponentTrichotomy` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.GrowthExponentTrichotomy` lines keep working.
 -/

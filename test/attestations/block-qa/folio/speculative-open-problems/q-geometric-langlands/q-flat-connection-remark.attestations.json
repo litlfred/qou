@@ -491,6 +491,20 @@
         "severity": "major",
         "evidence": "'curvature that is not chosen but forced, arising solely from the perpetual d_q^2 obstruction rather than from any connection form.' The 'not X but Y' is pure assertion-by-denial AND is redundant: the very next clause states the positive content ('arising solely from ... rather than from any connection form').",
         "notes": "fix applied: 'curvature that is not chosen but forced, arising solely from' -> 'curvature arising solely from'"
+      },
+      {
+        "field_hash": {
+          "md": "9744b81595aa",
+          "ts": "35786e134fa9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten; 'not chosen but forced' was removed."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -600,6 +614,20 @@
         "severity": "major",
         "evidence": "The HKR identification is stated twice, near-verbatim: paragraph 2 ('The Hochschild-Kostant-Rosenberg comparison ... identifies the q-curvature F_q^intr with the gerbe-theoretic obstruction class kappa_0 = e(xi) in H^2(S, G_m). The Kummer filtration pulls back to a filtration on HH^2 that measures the n-divisibility of the q-curvature.') and the bolded '**The HKR identification.**' paragraph, which says the same two things again.",
         "notes": "proposed (NOT applied - structural, deletes a whole paragraph): delete the duplicated sentences from paragraph 2 and keep the bolded sub-section, OR vice versa. Note the two copies also disagree on notation - one writes F_q^intr, the other F_q, for the same object (reported as ANOMALY 20)."
+      },
+      {
+        "field_hash": {
+          "md": "9744b81595aa",
+          "ts": "35786e134fa9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: completely rewritten into 'Why \"flat\"' and 'The limit q -> 1'; the duplicated HKR identification paragraph was removed."
       }
     ],
     "trap-performed-warmth": [

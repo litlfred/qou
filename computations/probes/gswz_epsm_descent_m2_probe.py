@@ -78,6 +78,12 @@ import pathlib
 import sys
 import time
 
+for _qou_anc in pathlib.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+            sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+
 P5 = 5
 W = 8
 MOD = P5**W
@@ -587,10 +593,14 @@ print(json.dumps(detail, indent=1))
 npass = sum(checks.values())
 print(f"{npass}/{len(checks)} checks pass")
 
+import os as _os
 import subprocess
+from qou_substrate.witness import WitnessBuilder as _WB
+from qou_substrate.witness import atomic_write_json as _atomic_write_json
 
+_here = pathlib.Path(__file__).resolve().parent
 _sha = subprocess.run(
-    ["git", "rev-parse", "HEAD"], capture_output=True, text=True
+    ["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=_here
 ).stdout.strip()
 witness = {
     "schema": "probe-witness/v1",
@@ -615,18 +625,11 @@ witness = {
         "computation; m = 3 and general m | 24 queued"
     ),
 }
-# Provenance stamp (bean qou-4un2): this producer writes its
-# witness directly, so nothing else records which script made
-# it -- and a re-run of an unstamped producer DELETES the
-# scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-from qou_substrate.witness import WitnessBuilder as _WB
-import os as _os  # noqa: E402 -- provenance stamp
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _WB.stamp_staleness_metadata(
-    witness, script_path=__file__, engine=None, q0_anchor=False)
-from qou_substrate.witness import atomic_write_json as _atomic_write_json
+    witness, script_path=__file__, engine="python3-int-exact", q0_anchor=False)
 _atomic_write_json(
-    pathlib.Path(__file__).resolve().parent / "gswz_epsm_descent_m2.witness.json",
+    _here / "gswz_epsm_descent_m2.witness.json",
     witness,
     indent=1,
     ensure_ascii=True,

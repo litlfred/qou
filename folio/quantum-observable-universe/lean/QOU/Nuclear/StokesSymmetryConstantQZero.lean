@@ -86,7 +86,7 @@ theorem symmetry_reading_qzero :
     intro _
     have h : Splus0 0 1 + Splus0 1 0 = 3 * Splus0 0 0 := eq65_holds_qzero
     exact_mod_cast h
-  have hne : ∀ _ : Unit, (Splus0 0 0 : ℚ) ≠ 0 := by
+  have hne : ∀ _ : Unit, IsUnit (Splus0 0 0 : ℚ) := by
     intro _
     have h : Splus0 0 0 = 1 := by decide
     rw [h]; norm_num

@@ -1,0 +1,1732 @@
+{
+ "preregistration": "computations/probes/adelic_least_action/PREREGISTRATION.md",
+ "places": [
+  "inf",
+  "0",
+  "Phi1",
+  "Phi2",
+  "Phi3",
+  "Phi4",
+  "Phi5",
+  "Phi6",
+  "Phi7",
+  "Phi8",
+  "Phi9",
+  "Phi10",
+  "Phi11",
+  "Phi12"
+ ],
+ "claims": {
+  "C0": true,
+  "A1": true,
+  "A2": false
+ },
+ "gluon": {
+  "count": 84,
+  "selected": [
+   "s0",
+   "s1"
+  ],
+  "cells": {
+   "inf": {
+    "status": "non-cancelling",
+    "verdict": "holds",
+    "min_action": 1,
+    "argmin": [
+     "s0",
+     "s1"
+    ],
+    "argmin_count": 2,
+    "selected_action": {
+     "s0": 1,
+     "s1": 1
+    }
+   },
+   "0": {
+    "status": "cancelling",
+    "verdict": "cancelling",
+    "min_action": -6,
+    "argmin": [
+     "Lm",
+     "Lp",
+     "s0.s1",
+     "s1.s0"
+    ],
+    "argmin_count": 4,
+    "selected_action": {
+     "s0": -3,
+     "s1": -3
+    }
+   },
+   "Phi1": {
+    "status": "non-cancelling",
+    "verdict": "holds",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi2": {
+    "status": "cancelling",
+    "verdict": "cancelling",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi3": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 1,
+    "argmin": [
+     "s0",
+     "s0.s0",
+     "s0.s0.s0",
+     "s1",
+     "s1.s1",
+     "s1.s1.s1"
+    ],
+    "argmin_count": 6,
+    "selected_action": {
+     "s0": 1,
+     "s1": 1
+    }
+   },
+   "Phi5": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi6": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi7": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi8": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": -2,
+    "argmin": [
+     "Lm.Lp",
+     "Lm.s0.s1",
+     "Lp.Lm",
+     "Lp.s1.s0",
+     "s0.Lp.s1",
+     "s0.s1.Lm",
+     "s1.Lm.s0",
+     "s1.s0.Lp"
+    ],
+    "argmin_count": 8,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi9": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi10": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi11": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   },
+   "Phi12": {
+    "status": "cone undetermined",
+    "verdict": "cone undetermined",
+    "min_action": 0,
+    "argmin": [
+     "Lm",
+     "Lm.Lm",
+     "Lm.Lm.Lm",
+     "Lm.Lm.Lp",
+     "Lm.Lm.s0",
+     "Lm.Lm.s1",
+     "Lm.Lp",
+     "Lm.Lp.Lm",
+     "Lm.Lp.Lp",
+     "Lm.Lp.s0",
+     "Lm.Lp.s1",
+     "Lm.s0"
+    ],
+    "argmin_count": 84,
+    "selected_action": {
+     "s0": 0,
+     "s1": 0
+    }
+   }
+  }
+ },
+ "bond": {
+  "nucleon=V^3,atom2=pe": {
+   "feasible_positive": 6,
+   "selected": [
+    "s5.s5"
+   ],
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 2,
+     "argmin": [
+      "s5.s5"
+     ],
+     "argmin_count": 1,
+     "selected_action": {
+      "s5.s5": 2
+     }
+    },
+    "0": {
+     "status": "cancelling",
+     "verdict": "cancelling",
+     "min_action": -3,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 4,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi2": {
+     "status": "cancelling",
+     "verdict": "cancelling",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 1,
+     "argmin": [
+      "s5.s5",
+      "s5.s5.s5"
+     ],
+     "argmin_count": 2,
+     "selected_action": {
+      "s5.s5": 1
+     }
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": -1,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": -1
+     }
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    }
+   }
+  },
+  "nucleon=V^3,atom2=ep": {
+   "feasible_positive": 5,
+   "selected": [
+    "s5.s5"
+   ],
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 2,
+     "argmin": [
+      "s5.s5"
+     ],
+     "argmin_count": 1,
+     "selected_action": {
+      "s5.s5": 2
+     }
+    },
+    "0": {
+     "status": "non-cancelling",
+     "verdict": "fails",
+     "min_action": -3,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 4,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi2": {
+     "status": "cancelling",
+     "verdict": "cancelling",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 1,
+     "argmin": [
+      "s5.s5"
+     ],
+     "argmin_count": 1,
+     "selected_action": {
+      "s5.s5": 1
+     }
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": -1,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": -1
+     }
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    }
+   }
+  },
+  "nucleon=V^6,atom2=pe": {
+   "feasible_positive": 6,
+   "selected": [
+    "s5.s5"
+   ],
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 2,
+     "argmin": [
+      "s5.s5"
+     ],
+     "argmin_count": 1,
+     "selected_action": {
+      "s5.s5": 2
+     }
+    },
+    "0": {
+     "status": "cancelling",
+     "verdict": "cancelling",
+     "min_action": -3,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 4,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi2": {
+     "status": "cancelling",
+     "verdict": "cancelling",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 1,
+     "argmin": [
+      "s5.s5",
+      "s5.s5.s5"
+     ],
+     "argmin_count": 2,
+     "selected_action": {
+      "s5.s5": 1
+     }
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": -1,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": -1
+     }
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 6,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    }
+   }
+  },
+  "nucleon=V^6,atom2=ep": {
+   "feasible_positive": 5,
+   "selected": [
+    "s5.s5"
+   ],
+   "cells": {
+    "inf": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 2,
+     "argmin": [
+      "s5.s5"
+     ],
+     "argmin_count": 1,
+     "selected_action": {
+      "s5.s5": 2
+     }
+    },
+    "0": {
+     "status": "non-cancelling",
+     "verdict": "fails",
+     "min_action": -3,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 4,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi1": {
+     "status": "non-cancelling",
+     "verdict": "holds",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi2": {
+     "status": "cancelling",
+     "verdict": "cancelling",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi3": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi4": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 1,
+     "argmin": [
+      "s5.s5"
+     ],
+     "argmin_count": 1,
+     "selected_action": {
+      "s5.s5": 1
+     }
+    },
+    "Phi5": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi6": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi7": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi8": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": -1,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": -1
+     }
+    },
+    "Phi9": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi10": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi11": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    },
+    "Phi12": {
+     "status": "cone undetermined",
+     "verdict": "cone undetermined",
+     "min_action": 0,
+     "argmin": [
+      "s4.s5.s4",
+      "s5.s4.s5",
+      "s5.s5",
+      "s5.s5.s6",
+      "s6.s5.s5"
+     ],
+     "argmin_count": 5,
+     "selected_action": {
+      "s5.s5": 0
+     }
+    }
+   }
+  }
+ },
+ "descriptive_positive_H3_len_le_6": {
+  "inf": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     1,
+     1
+    ],
+    "2": [
+     2,
+     2
+    ],
+    "3": [
+     3,
+     3
+    ],
+    "4": [
+     4,
+     4
+    ],
+    "5": [
+     5,
+     5
+    ],
+    "6": [
+     6,
+     6
+    ]
+   }
+  },
+  "0": {
+   "weakly_monotone_in_crossings": "no",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     -3,
+     -3
+    ],
+    "2": [
+     -6,
+     0
+    ],
+    "3": [
+     -3,
+     1
+    ],
+    "4": [
+     -2,
+     2
+    ],
+    "5": [
+     -1,
+     3
+    ],
+    "6": [
+     -2,
+     4
+    ]
+   }
+  },
+  "Phi1": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi2": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi3": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi4": {
+   "weakly_monotone_in_crossings": "no",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     1,
+     1
+    ],
+    "2": [
+     1,
+     2
+    ],
+    "3": [
+     1,
+     2
+    ],
+    "4": [
+     1,
+     2
+    ],
+    "5": [
+     1,
+     2
+    ],
+    "6": [
+     1,
+     2
+    ]
+   }
+  },
+  "Phi5": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi6": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi7": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi8": {
+   "weakly_monotone_in_crossings": "no",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     -1,
+     0
+    ],
+    "3": [
+     -1,
+     0
+    ],
+    "4": [
+     -2,
+     0
+    ],
+    "5": [
+     -1,
+     0
+    ],
+    "6": [
+     -1,
+     0
+    ]
+   }
+  },
+  "Phi9": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi10": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi11": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  },
+  "Phi12": {
+   "weakly_monotone_in_crossings": "increasing",
+   "action_range_by_length": {
+    "0": [
+     0,
+     0
+    ],
+    "1": [
+     0,
+     0
+    ],
+    "2": [
+     0,
+     0
+    ],
+    "3": [
+     0,
+     0
+    ],
+    "4": [
+     0,
+     0
+    ],
+    "5": [
+     0,
+     0
+    ],
+    "6": [
+     0,
+     0
+    ]
+   }
+  }
+ },
+ "preregistered_all_claims_held": false,
+ "scriptFile": "computations/probes/adelic_least_action/adelic_least_action_probe.py",
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "python",
+ "computedAt": "2026-12-30T11:52:00.853183+00:00",
+ "scriptHash": "95a3c2b185f3",
+ "commitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "q0AnchorReason": "q stays symbolic; the bond feasible sets read reading3_every_level flags from h2-ruled-electron.witness.json, computed at the proton pin",
+ "scriptCommitSha": "9b3ea6c0197173b61e417566a65fe14fe366a6fc",
+ "durationMs": 0
+}

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-hecke-1d-irrep-closed-form-character",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-1d-irrep-closed-form-character",
+  "kind": "proof",
+  "title": "Proof of Universal closed form for 1-d Hecke irrep characters",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-hecke-1d-irrep-closed-form-character"
+  ],
+  "text": "hecke-1d-irrep-closed-form-character-proof.md",
+  "provenance": "authored"
+}

@@ -47,7 +47,7 @@ LaTeX label: `conj:quantum-langlands-dual`
 
 namespace QOU.Conjectures
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **Conjecture class** (`conj:quantum-langlands-dual`).
 
@@ -59,23 +59,23 @@ map `dualParam` (Langlands parameter inversion `q ↦ q⁻¹`), and a
 root datum.
 
 Two content fields, not bare `True`:
-* `dualParam_eq` — the dual parameter is literally `q⁻¹`;
+* `dualParam_eq` — the dual parameter is literally `Ring.inverse q`;
 * `dualParam_involutive` — the duality is a genuine `ℤ/2` action
-  (`dualParam (dualParam q) = q` for invertible `q`).
+  (`dualParam (dualParam q) = q` for every unit `q`).
 
 This is a **primary** conjecture (no other conjecture class in its
 signature). -/
-class QuantumLanglandsDual (R : Type*) [Field R] where
+class QuantumLanglandsDual (R : Type*) [CommRing R] where
   /-- The abstract Iwahori–Hecke algebra `H_n(q)` at strand count `n`
       and parameter `q` (carried abstractly; not in Mathlib). -/
   Hecke : ℕ → R → Type*
   /-- The Langlands dual parameter map. -/
   dualParam : R → R
-  /-- The Langlands dual parameter is the inverse `q ↦ q⁻¹`. -/
-  dualParam_eq : ∀ q : R, dualParam q = q⁻¹
-  /-- **`ℤ/2` duality.**  The dual-parameter map is involutive on the
-      invertible parameters: `dualParam (dualParam q) = q`. -/
-  dualParam_involutive : ∀ q : R, q ≠ 0 → dualParam (dualParam q) = q
+  /-- The Langlands dual parameter is the inverse `q ↦ Ring.inverse q`. -/
+  dualParam_eq : ∀ q : R, dualParam q = Ring.inverse q
+  /-- **`ℤ/2` duality.**  The dual-parameter map is involutive on
+      units: `dualParam (dualParam q) = q`. -/
+  dualParam_involutive : ∀ q : R, IsUnit q → dualParam (dualParam q) = q
 
 -- No instance: this is an OPEN primary conjecture (AGENTS.md §3b-tax).
 -- The `Hecke ≡ Unit` model discharges `dualParam_eq`/`dualParam_involutive`
@@ -190,16 +190,25 @@ def langlandsDualH3UnitsNegInvEquiv (S : Type*) [CommRing S] (q : Sˣ) :
     H3A S ((q : S) - (↑(q⁻¹) : S)) ≃ₐ[S] H3A S ((↑(-q⁻¹) : S) - (↑((-q⁻¹)⁻¹) : S)) :=
   h3AlgEquivOfEq S (by simp [Units.val_neg, inv_inv]; ring)
 
-/-- Field-level `H_3(R, q - q⁻¹) ≃ₐ[R] H_3(R, (-q⁻¹) - (-q⁻¹)⁻¹)` and
-    `H_3(R, q - q⁻¹) ≃ₐ[R] H_3(R, q⁻¹ - (q⁻¹)⁻¹)` for every `q : R`! -/
-def langlandsDualH3NegInvEquiv (q : R) :
-    H3A R (q - q⁻¹) ≃ₐ[R] H3A R ((-q⁻¹) - (-q⁻¹)⁻¹) :=
-  h3AlgEquivOfEq R (by rw [inv_neg, inv_inv]; ring)
+/-- Ring-level `H_3(R, q - q⁻¹) ≃ₐ[R] H_3(R, (-q⁻¹) - (-q⁻¹)⁻¹)` and
+    `H_3(R, q - q⁻¹) ≃ₐ[R] H_3(R, q⁻¹ - (q⁻¹)⁻¹)` for any unit `q : R`. -/
+noncomputable def langlandsDualH3NegInvEquiv (q : R) (hq : IsUnit q) :
+    H3A R (q - Ring.inverse q) ≃ₐ[R] H3A R ((-Ring.inverse q) - Ring.inverse (-Ring.inverse q)) :=
+  h3AlgEquivOfEq R (by
+    have hinv : Ring.inverse (-Ring.inverse q) = -q :=
+      Ring.inverse_unit ⟨-Ring.inverse q, -q,
+        by rw [neg_mul_neg, Ring.inverse_mul_cancel q hq],
+        by rw [neg_mul_neg, Ring.mul_inverse_cancel q hq]⟩
+    rw [hinv]; ring)
 
-def langlandsDualH3InvEquiv (q : R) :
-    H3A R (q - q⁻¹) ≃ₐ[R] H3A R (q⁻¹ - (q⁻¹)⁻¹) :=
-  (langlandsSignTwistH3Equiv R (q - q⁻¹)).trans
-    (h3AlgEquivOfEq R (by rw [inv_inv]; ring))
+noncomputable def langlandsDualH3InvEquiv (q : R) (hq : IsUnit q) :
+    H3A R (q - Ring.inverse q) ≃ₐ[R] H3A R (Ring.inverse q - Ring.inverse (Ring.inverse q)) :=
+  (langlandsSignTwistH3Equiv R (q - Ring.inverse q)).trans
+    (h3AlgEquivOfEq R (by
+      have hinv : Ring.inverse (Ring.inverse q) = q :=
+        Ring.inverse_unit ⟨Ring.inverse q, q, Ring.inverse_mul_cancel q hq,
+          Ring.mul_inverse_cancel q hq⟩
+      rw [hinv]; ring))
 
 end UnconditionalQuantumLanglands
 

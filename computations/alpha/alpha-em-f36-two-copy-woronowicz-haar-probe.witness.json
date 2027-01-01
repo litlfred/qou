@@ -1,0 +1,136 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T19:04:47.629948+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "assertions": [
+    {
+      "name": "v4_tensor_v9half_18_strata_all_odd_no_singlet",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 18 weight strata W in {-17,-15,...,+17} are odd; W=0 (q^0=1) is strictly absent"
+    },
+    {
+      "name": "m_plus_half_9_weight_pairs_universal_and_unique_contractive_max",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "All 9 pairs of M=+1/2 equal q^-1/([9][10]) to 6.284e-89; q^-17 < q^-1 < 1 < q < q^17 strictly"
+    },
+    {
+      "name": "v_half_doublet_bar_even_odd_unification_with_form_b",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Max residual across [2]_q sum, h diff, modular prod=1, Casimir=4, h^2 split: 6.434e-86"
+    },
+    {
+      "name": "form_c_proton_residual_within_0p16_sigma_and_6x_inside_codata22",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Form C (proton): 137.035999173696 (-0.0241122 ppb, -0.15734 sigma; 6.355x inside CODATA-22 1-sigma; (alpha/pi)^3 = 3.793x |diff_C|)"
+    },
+    {
+      "name": "small_t_charge_conjugation_reweighting_quadratic_consistency",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PR #21626 at t=0.0918: |X_nu-X_hat|/X=0.0002000 << 1-X_nu/X=0.01880 (ratio to t^2 = 0.02373)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 4,
+  "computation": "alpha-em-f36-two-copy-woronowicz-haar-probe",
+  "scriptFile": "alpha_em_f36_two_copy_woronowicz_haar_probe.py",
+  "scriptHash": "52f74d227d2a",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_f36_two_copy_woronowicz_haar_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_f36_two_copy_woronowicz_haar_probe.py"
+  },
+  "description": "F36 Two-Copy Woronowicz Haar Selection of q^-1/([9]_q [10]_q), V_{1/2} Doublet Unification with Form B, Form-C Residual Scale Audit, and Small-t Reweighting Bridge",
+  "auditOnly": "docs/audits/2026-12-30-alpha-f36-two-copy-woronowicz-haar-selection.md",
+  "data": {
+    "q0Comparison": {
+      "alpha_bare_inv_F36": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "136.8232197292728544486002485378877742490211335004679",
+          "proton": "136.8232088535825843080461054044414784949299951797474"
+        },
+        "q0AnchorReason": "F36 two-copy Woronowicz Haar bare inverse coupling q*[9]_q*[10]_q at proton vs muon pin"
+      },
+      "FormC_alpha_inv": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "137.0360100493403826849606044220646097644446220391639",
+          "proton": "137.0359991736957606848708288816549009369674552300971"
+        },
+        "q0AnchorReason": "Form C two-loop Bloch-B3 inverse fine-structure constant at proton vs muon pin"
+      },
+      "FormC_c2_Bloch_B3": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.0008778190182682538637271878525377493189282566554929702",
+          "proton": "0.0008778189359769490700997887611234390756786888459647883"
+        },
+        "q0AnchorReason": "Form C two-loop Bloch-B3 coefficient c_2 = [2]_q Delta_B3(q) / (64 pi^2)"
+      }
+    },
+    "f36AndFormCBenchmarks": {
+      "alpha_bare_proton": "0.007308701560055656891420380639412235606267646151677753",
+      "alpha_bare_inv_proton": "136.8232088535825843080461054044414784949299951797474",
+      "four_extreme_inv_couplings_proton": {
+        "q_m17_stretched": "726.4293064628003492981948036500557870744967972538582",
+        "q_m1_F36_doublet_M_plus_half": "136.8232088535825843080461054044414784949299951797474",
+        "q_p1_doublet_M_minus_half": "111.0530711503805320803519424591670576206678348904569",
+        "q_p17_stretched": "20.91688401425801103327095830295027299118343658333482"
+      },
+      "FormA_proton": "137.0359993131690075022036578649181983715074426855331",
+      "FormB_proton": "137.0359991269509124201727004964200067399556755057180",
+      "FormC_proton": "137.0359991736957606848708288816549009369674552300971",
+      "CODATA22_alpha_inv": "137.035999177",
+      "CODATA22_uncertainty": "0.000000021",
+      "FormC_diff_proton": "-0.000000003304239315129171118345099063032544769902869470936271",
+      "FormC_ppb_proton": "-0.02411219923942256846660638745329403692434004100869936",
+      "FormC_sigma_proton": "-0.1573447292918652913497666220491687985668033081398224",
+      "scale_Hq_h4_alpha3": "0.00000000005939258017626489985043529480279135550482167472648325",
+      "scale_c2_h2_alpha3": "0.00000000001490884729281596436105061578204327819292935958568050",
+      "scale_alpha_over_pi_cubed": "0.00000001253274980324768609879161904625540425641527484754708",
+      "FormC_ppb_muon": "79.33930097187020421109228724928775670774823883590253",
+      "FormC_sigma_muon": "517.7304944135695525915268861792592677161506612685685"
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873579",
+    "muon": "1.109978595642739046681795129380001752700065561029012"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins via q0_comparison"
+}

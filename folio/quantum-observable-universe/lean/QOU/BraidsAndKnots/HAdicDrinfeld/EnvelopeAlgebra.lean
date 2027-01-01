@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.BraidsAndKnots.HAdicDrinfeld.EnvelopeAlgebra
+import MathlibContrib.LowDimTopology.HAdicDrinfeld.EnvelopeAlgebra
 
 /-!
 # `QOU.BraidsAndKnots.HAdicDrinfeld.EnvelopeAlgebra` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.BraidsAndKnots.HAdicDrinfeld.EnvelopeAlgebra` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.HAdicDrinfeld.EnvelopeAlgebra` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.BraidsAndKnots.HAdicDrinfeld.EnvelopeAlgebra` lines keep working.
 -/

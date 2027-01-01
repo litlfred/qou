@@ -131,7 +131,10 @@ def main() -> int:
                 "≤2 rows, all zero blocks >2 rows (exact two-row dominance). The CPT alt-block-doubling "
                 "mechanism for ρ_F=2m_e requires the alt channel populated — it is structurally empty, "
                 "so the mechanism is refuted under the canonical convention. ρ_F=2 stays open. No fit."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 4He H_12 two-row dominance at canonical proton pin q_parameter.Q_MP",
+    })
     print(f"\nWitness: {out.name}")
     return 0
 

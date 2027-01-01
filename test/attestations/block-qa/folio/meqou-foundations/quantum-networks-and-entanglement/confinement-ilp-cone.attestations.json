@@ -1,0 +1,45 @@
+{
+  "schema": "block-qa-attestations/v1",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/confinement-ilp-cone",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/confinement-ilp-cone"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5ba31e4a76f5",
+          "ts": "0a7143393a9a",
+          "lean": "1678073e21de",
+          "lean_statement": "3401a9b405ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5.5-braid-interactions",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:58:08.782Z",
+        "reviewed_sha": "41daa08832b05f141925fc8eb71824f200772f53",
+        "notes": "Narrative statement and proof checked item by item against the Lean (sorry-free, ring ℤ / ℤ[X]); same hypotheses, same conclusions."
+      },
+      {
+        "field_hash": {
+          "md": "5ba31e4a76f5",
+          "ts": "0a7143393a9a",
+          "lean": "1678073e21de",
+          "lean_statement": "3401a9b405ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave3-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:confinement-ilp-cone (.md, prf:confinement-ilp-cone, and QOU/PreTranscription/ConfinementConeILP.lean): QOU.PreTranscription.ConfinementConeILP.confinement_ilp_cone bundles all 4 numbered items over ℤ (0 sorry): (1) 0 ∈ F(g) and ℕ-linear cone closure, (2) F(g') ⊆ F(g) under constraint-row inclusion, (3) nonnegativity and additivity of the network Laplacian form L_c(x), and (4) non-integrality ¬ ∃ n : ℤ, 3n = 1 of unit star-triangle elimination."
+      }
+    ]
+  }
+}

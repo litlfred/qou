@@ -305,7 +305,10 @@ def main() -> int:
         computed="1" if lsq_close else "0", expected="1", tolerance="0.5",
         source=("least squares over all four manifolds, p free, lands within "
                 "1e-2 of -1/2 across ~1 decade of |tau|"))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic 1-loop asymptotic prefactor exponent audit; reads no value of q0.",
+    })
     print(f"  witness -> {out.name}")
     return 0 if (exact_half and lsq_close) else 1
 

@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.MassTheory.StaircaseMinimisers
+import MathlibContrib.Order.StaircaseMinimisers
 
 /-!
 # `QOU.MassTheory.StaircaseMinimisers` (import shim)
 
-This module moved to `MathlibContrib.Algebra.MassTheory.StaircaseMinimisers` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Order.StaircaseMinimisers` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.StaircaseMinimisers` lines keep working.
 -/

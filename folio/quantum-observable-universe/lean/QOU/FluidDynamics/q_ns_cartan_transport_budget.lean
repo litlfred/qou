@@ -81,16 +81,18 @@ end CommRing
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
 /-- **Transport along the Cartan field dissipates the Haar energy** of a self-adjoint
-    state, for `0 < q`, `q ≠ 1` and a positive inverse step `c⁻¹`. -/
-theorem haarState_cartan_transport_dissipates (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1)
-    (s : Kˣ) (cinv : K) (hc : 0 < cinv) (u : OqSU2 K q) (hu : compactStar q u = u) :
+    state, over any strictly ordered commutative ring where `0 < q`, every `q^n - 1` (`n > 0`)
+    is a unit, and `cinv` is a positive unit. -/
+theorem haarState_cartan_transport_dissipates (hq0 : 0 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1))
+    (s : Kˣ) (cinv : Kˣ) (hc : 0 < ((cinv⁻¹ : Kˣ) : K)) (u : OqSU2 K q)
+    (hu : compactStar q u = u) :
     haarState q (cartanX q s cinv u * u) + haarState q (u * cartanX q s cinv u) ≤ 0 := by
-  refine (haarState_cartan_transport_energy q s (Units.mk0 cinv hc.ne') u).trans_le ?_
-  exact mul_nonpos_of_nonneg_of_nonpos (by simpa using hc.le)
-    (haarState_cartan_nonpos q hq0 hq1 s cinv u hu)
+  refine (haarState_cartan_transport_energy q s cinv u).trans_le ?_
+  exact mul_nonpos_of_nonneg_of_nonpos hc.le (haarState_cartan_nonpos q hq0 hq s cinv u hu)
 
 /-- **The energy budget of a twisted transport**, every item of `prop:twisted-transport-energy-budget`.
 (a) The exact budget. (b) The one-sided difference `c⁻¹(θ - 1)`. (c) The balanced difference. (d) On
@@ -104,18 +106,19 @@ theorem twisted_transport_energy_budget {k A : Type*} [CommRing k] [Ring A] [Alg
       (∀ f, φ (D f) = 0) ∧ ∀ u, φ (D u * u) + φ (u * D u) = -(c : k) * φ (D u * D u)) ∧
     (∀ θ : A ≃ₐ[k] A, (∀ f, φ (θ f) = φ f) → ∀ c : kˣ, ∃ C : A →ₗ[k] A,
       (∀ f, C f = ((c⁻¹ : kˣ) : k) • (θ f - θ.symm f)) ∧ ∀ u, φ (C u * u) + φ (u * C u) = 0) ∧
-    (0 < (q : K) → (q : K) ≠ 1 → ∀ (s : Kˣ) (c : K), 0 < c → ∃ X : OqSU2 K q →ₗ[K] OqSU2 K q,
-      (∀ f, X f = c⁻¹ • (f - torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹ f)) ∧
+    (0 < (q : K) → (∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) → ∀ (s : Kˣ) (c : Kˣ), 0 < (c : K) →
+      ∃ X : OqSU2 K q →ₗ[K] OqSU2 K q,
+      (∀ f, X f = ((c⁻¹ : Kˣ) : K) • (f - torusScaleAlgHom q (s ^ 2) (s ^ 2)⁻¹ f)) ∧
       (∀ f, haarState q (X f) = 0) ∧
-      (∀ u, haarState q (X u * u) + haarState q (u * X u) = c * haarState q (X u * X u)) ∧
+      (∀ u, haarState q (X u * u) + haarState q (u * X u) = (c : K) * haarState q (X u * X u)) ∧
       ∀ u, compactStar q u = u → haarState q (X u * u) + haarState q (u * X u) ≤ 0) := by
   refine ⟨fun X θ hl hd u => twisted_energy_budget X θ hl φ hd u, fun θ hθ c => ⟨qDiff θ c,
     qDiff_apply θ c, qDiff_leibniz θ c, qDiff_div_free θ c φ hθ, qDiff_energy_budget θ c φ hθ⟩,
     fun θ hθ c => ⟨qCen θ c, qCen_apply θ c, qCen_energy_conserving θ c φ hθ⟩,
-    fun hq0 hq1 s c hc => ⟨cartanX q s c⁻¹, (cartanField q (s ^ 2) c⁻¹ 0 0).1,
-      haarState_cartan_div_free q s c⁻¹, fun u => ?_, fun u hu =>
-      haarState_cartan_transport_dissipates q hq0 hq1 s c⁻¹ (inv_pos.2 hc) u hu⟩⟩
-  simpa using haarState_cartan_transport_energy q s (Units.mk0 c⁻¹ (inv_ne_zero hc.ne')) u
+    fun hq0 hq s c hc => ⟨cartanX q s ((c⁻¹ : Kˣ) : K), (cartanField q (s ^ 2) ((c⁻¹ : Kˣ) : K) 0 0).1,
+      haarState_cartan_div_free q s ((c⁻¹ : Kˣ) : K), fun u => ?_, fun u hu =>
+      haarState_cartan_transport_dissipates q hq0 hq s c⁻¹ (by simpa using hc) u hu⟩⟩
+  simpa using haarState_cartan_transport_energy q s c⁻¹ u
 
 end Ordered
 

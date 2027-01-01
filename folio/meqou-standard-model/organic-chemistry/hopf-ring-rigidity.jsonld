@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hopf-ring-rigidity",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hopf-ring-rigidity",
+  "kind": "remark",
+  "title": "Crossing-energy efficiency and rigidity of the Hopf ring",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-molecular-hopf-ring",
+    "papers/meqou-standard-model/blocks/def-threading-link"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-molecular-hopf-ring",
+  "tags": [
+    "molecular",
+    "hopf-ring",
+    "crossing-energy",
+    "alexander-polynomial",
+    "rigidity",
+    "non-local"
+  ],
+  "text": "hopf-ring-rigidity.md",
+  "provenance": "authored"
+}

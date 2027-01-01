@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.Core.MobiusKernel
+import MathlibContrib.LowDimTopology.MobiusKernel
 
 /-!
 # `QOU.Core.MobiusKernel` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.Core.MobiusKernel` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.MobiusKernel` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.MobiusKernel` lines keep working.
 -/

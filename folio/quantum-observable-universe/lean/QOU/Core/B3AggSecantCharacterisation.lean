@@ -1,9 +1,9 @@
-import MathlibContrib.Analysis.Core.B3AggSecantCharacterisation
+import MathlibContrib.Analysis.Convex.B3AggSecantCharacterisation
 
 /-!
 # `QOU.Core.B3AggSecantCharacterisation` (import shim)
 
-This module moved to `MathlibContrib.Analysis.Core.B3AggSecantCharacterisation` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Analysis.Convex.B3AggSecantCharacterisation` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.B3AggSecantCharacterisation` lines keep working.
 -/

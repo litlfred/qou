@@ -2,7 +2,7 @@
 delta_lambda_k_star_search_phase5d_5.py — Phase 5d.5 probe.
 
 Search for the depth-stratified Frobenius-reciprocity candidate knots
-K_1^*, K_2^* (per [`depth-stratified-frobenius-reciprocity.md`](folio/quantum-observable-universe/braids-and-knots/depth-stratified-frobenius-reciprocity.md))
+K_1^*, K_2^* (per [`depth-stratified-frobenius-reciprocity.md`](folio/meqou-foundations/braids-and-knots/depth-stratified-frobenius-reciprocity.md))
 that close the 1.82× variance residual at low curvature-rank.
 
 At curvature-rank k = 3, the named candidate is K_3^* = 6_1 (chirality
@@ -272,7 +272,7 @@ def main() -> int:
             for K_name, data in ranked[:5]:
                 Zn = data["Z_norm"]
                 n_part = len(data["chi_values"])
-                print(f"      {K_name:<8} |Z_norm| = {float(abs(Zn)):>12.4f}  "
+                print(f"      {K_name:<8} |Z_norm| = {mp.nstr(abs(Zn), 8):>12}  "
                       f"(over {n_part} depth-{k} partitions of {n})")
 
     builder.add_data("per_n_per_k_per_knot", _serialise(per_n))

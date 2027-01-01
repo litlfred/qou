@@ -509,6 +509,20 @@
         "severity": "major",
         "evidence": "Opening: 'The quantum differential does not square to zero, and this single defect organises the entire section.' Setup then reframe, with the second clause carrying the claim.",
         "notes": "fix applied: -> 'The failure of the quantum differential to square to zero organises this section.'"
+      },
+      {
+        "field_hash": {
+          "md": "31b3859b28b5",
+          "ts": "30f6834469c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'The quantum differential does not square to zero, and this single defect...' was rewritten in .md:1 to 'The failure of the quantum differential to square to zero organises this section.'"
       }
     ],
     "trap-em-dash": [
@@ -636,6 +650,20 @@
         "severity": "minor",
         "evidence": "'this **single** defect organises the **entire** section' - two intensifiers in one clause.",
         "notes": "fix applied jointly with the pivot fix; both intensifiers removed."
+      },
+      {
+        "field_hash": {
+          "md": "31b3859b28b5",
+          "ts": "30f6834469c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "notes": "Cold re-review: 'this single defect organises the entire section' was simplified in .md:1 to 'organises this section'."
       }
     ],
     "trap-nonspeakable": [
@@ -655,6 +683,35 @@
         "severity": "minor",
         "evidence": "Five sentences take a block title as their grammatical subject: 'We open with the Definition: q-Langlands dual group, the deformation...'; 'The Conjecture: q-Geometric Langlands correspondence then states...'; 'The Proposition: Obstruction to q-flatness and its proof calibrate...'; 'The Conjecture: Kummer filtration on q-local systems reads...'; 'The Conjecture: Fibre-functor mediation ... asserts...'. Each parses as an index entry rather than a sentence and stalls aloud at the colon.",
         "notes": "proposed (NOT applied - structural, five sentences): recast as 'The definition of the q-Langlands dual group introduces...', 'The q-Geometric Langlands conjecture states...', etc., moving the block kind into an ordinary noun phrase."
+      },
+      {
+        "field_hash": {
+          "md": "31b3859b28b5",
+          "ts": "30f6834469c6"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s7-vstf-batch22",
+          "version": "v1"
+        },
+        "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
+        "severity": "minor",
+        "evidence": "Cold re-review: q-gl-conjecture-intro.md:10-25 still retains four sentences using colon-prefixed block labels as bare grammatical subjects ('opens with the Definition: q-Langlands dual group', 'The Conjecture: q-Geometric Langlands correspondence then states', 'The Proposition: Obstruction to q-flatness and its proof calibrate', 'The Proposition: Kummer filtration on q-local systems reads')."
+      },
+      {
+        "field_hash": {
+          "md": "10e94457fdf1",
+          "ts": "30f6834469c6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-trap-drain-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold re-review PASS: Replaced colon-prefixed bare label subjects ('Definition: ...', 'The Conjecture: ...', 'The Proposition: ...') with natural scholarly prose and resolved cross-reference links (#def:q-langlands-dual, #conj:q-geometric-langlands, #prop:q-gl-obstruction-calc, #prop:q-gl-kummer-filtration); cleaned U+2014."
       }
     ]
   }

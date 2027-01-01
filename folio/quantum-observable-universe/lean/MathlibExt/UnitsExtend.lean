@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.UnitsExtend
+import MathlibContrib.Algebra.Group.UnitsExtend
 
 /-!
 # `MathlibExt.UnitsExtend` (import shim)
 
-This module moved to `MathlibContrib.Algebra.UnitsExtend` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Group.UnitsExtend` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.UnitsExtend` lines keep working.
 -/

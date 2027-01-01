@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/ManifoldForms/ExtDerivExtDerivApply.lean",
+  "verdicts": {
+    "extDeriv_extDeriv_apply": {
+      "hash": "0ddc6ec1e611",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `extDeriv_extDeriv_apply` (Mathlib/Analysis/Calculus/DifferentialForm/Basic.lean:223); the statements differ: local `theorem extDeriv_extDeriv_apply {r s : WithTop ℕ∞} [IsManifold I r M] (hr : minSmoothness 𝕜 2 ≤ r) {ω : ManifoldForm I M`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "yes",
+        "to": "mathlib4",
+        "route": "Mathlib.Geometry.Manifold (extDeriv on manifolds)",
+        "evidence": "Mathlib at the pinned rev has extDeriv_extDeriv_apply only on normed spaces (Analysis/Calculus/DifferentialForm/Basic.lean:223); this is the manifold version, already in a MathlibExt tree with no TODO upstream tag."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

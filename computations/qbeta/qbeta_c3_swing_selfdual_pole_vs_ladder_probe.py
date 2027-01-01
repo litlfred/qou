@@ -139,7 +139,7 @@ def main() -> int:
     print("\n[4] FINDING 3 — the swing IS 1/u³ (capstone reproduced):")
     print(f"    S'(q*) = {mp.nstr(prefactor,6)} × (1/u³)   (smooth O(1) prefactor)")
 
-    pole_form_dead = float(scale_gap) > 1e4  # >4 orders => decisively not the pole form
+    pole_form_dead = scale_gap > mp.mpf("1e4")  # >4 orders => decisively not the pole form
     ladder_form_ok = mp.mpf("1") < abs(prefactor) < mp.mpf("10")
 
     verdict = (is_simple_zero and pole_form_dead and ladder_form_ok)
@@ -227,7 +227,14 @@ def main() -> int:
         computed=1.0 if repro else 0.0, expected=1.0, tolerance=0.5,
         source="S(proton)/S(muon) from c3_target_at match the committed anchor-blind witness "
                "(measured at the live CODATA 2022 pins)")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "comparison",
+        "q0Values": {
+            "muon": mp.nstr(qm, 50),
+            "proton": mp.nstr(qp, 50),
+        },
+        "q0AnchorReason": "Deliberate cross-anchor probe testing self-dual pole vs 1/u^3 ladder swing across proton (q_at) and muon (q_muon_at) pins.",
+    })
     print("\n  RESULT: self-dual-pole reinterpretation of the swing REFUTED (scope-(a)); "
           "q* is a simple zero; the 1/u³ capstone stands.")
     return 0 if verdict else 1

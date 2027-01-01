@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.PairPartitionWeight
+import MathlibContrib.Data.Fintype.PairPartitionWeight
 
 /-!
 # `MathlibExt.PairPartitionWeight` (import shim)
 
-This module moved to `MathlibContrib.Algebra.PairPartitionWeight` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.Fintype.PairPartitionWeight` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.PairPartitionWeight` lines keep working.
 -/

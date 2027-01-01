@@ -39,6 +39,8 @@ Everything is over `ℚ`; no measured value enters.
 --   A 5 (1990) 2721.
 -- Ref: [bilson-thompson2005] S. O. Bilson-Thompson, arXiv:hep-ph/0503213.
 -/
+import Mathlib.Algebra.Field.Rat
+import Mathlib.Tactic.Linarith
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 
 namespace QOU.StandardModel.TwistChargeAnomalyReduction

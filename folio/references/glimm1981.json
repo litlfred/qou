@@ -18,9 +18,11 @@
   "issued": {
     "date-parts": [
       [
-        1981
+        1987
       ]
     ]
   },
-  "DOI": "10.1007/978-1-4612-4728-9"
+  "DOI": "10.1007/978-1-4612-4728-9",
+  "edition": "2",
+  "note": "The DOI is the second edition (1987, Crossref/OpenAlex); the key keeps the first-edition year 1981."
 }

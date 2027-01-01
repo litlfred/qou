@@ -26,6 +26,10 @@ import time
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+_SUBSTRATE_PY = os.path.abspath(os.path.join(HERE, "..", "..", "..", "tools", "qou-substrate", "python"))
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
+from qou_substrate.witness import q0_stamped  # noqa: E402
 _src = open(os.path.join(HERE, "sequential_capture_cluster_probe.py")).read().split("rows = []")[0]
 _g = {"__name__": "clu_lib", "__file__": os.path.join(HERE, "sequential_capture_cluster_probe.py")}
 exec(_src, _g)
@@ -89,7 +93,17 @@ if __name__ == "__main__":
               "c2": f"{float(c2):.4e}", "ctri": f"{float(ctri):.4e}", "c3": f"{float(c3):.4e}",
               "S_300": f"{S(300):.4e}", "threshold_1_over_3e": f"{thr:.4e}", "A_max_KP": Amax}
     print(checks)
+    payload = q0_stamped(
+        {
+            "q0Anchor": "proton",
+            "q0Source": q0src,
+            "description": __doc__.strip(),
+            "engine": "python-flint exact Q[h, z], exact rational evaluation",
+            "exploratory": True,
+            "checks": checks,
+            "rows": rows,
+        },
+        "proton",
+    )
     with open(os.path.join(HERE, "sequential-capture-smallness.witness.json"), "w") as fh:
-        json.dump({"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
-                   "engine": "python-flint exact Q[h, z], exact rational evaluation", "exploratory": True,
-                   "checks": checks, "rows": rows}, fh, indent=1)
+        json.dump(payload, fh, indent=1)

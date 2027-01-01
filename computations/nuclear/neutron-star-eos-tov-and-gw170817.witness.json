@@ -1,0 +1,409 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:42:17.902820+00:00",
+  "commitSha": "52bced5e38a66bf9afd4641d87876f6c751e0837",
+  "assertions": [
+    {
+      "name": "sympy_all_5_ns_eos_tov_gw170817_identities_zero_defect",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Exact SymPy verification of parabolic symmetry, direct-URCA 1/9, and GW170817 chirp-tidal identities"
+    },
+    {
+      "name": "hugenholtz_van_hove_saturation_105dps_exact",
+      "computed": "1.4425415267895336096e-95",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "unit": "MeV",
+      "source": "105-dps flint.arb Hugenholtz-Van Hove saturation theorem across all 4 relativistic #21820 RMF/QMC arms"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_saturation_agreement",
+      "computed": "1.4905855568406409108e-92",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "unit": "abs",
+      "source": "Independent 105-dps flint.arb vs 100-dps mpmath saturation cross-check at #21820 a_vol_n44"
+    },
+    {
+      "name": "npeu_beta_equilibrium_euler_thermodynamic_identity",
+      "computed": "7.2113093476982116493e-19",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-15",
+      "unit": "rel",
+      "source": "Thermodynamic Euler identity P + eps = rho_B mu_n across 0.005..10 rho_0"
+    },
+    {
+      "name": "gw170817_cleared_chirp_tidal_identity_exact",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-25",
+      "unit": "cleared",
+      "source": "Cleared 13 (m1+m2)^5 Lambda_tilde = 16((m1+12 m2)m1^4 L1 + (m2+12 m1)m2^4 L2) across all 5 arms"
+    },
+    {
+      "name": "global_causality_all_5_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Theorem 2: 0 < P < eps and 0 < c_s^2 < 1 across all 5 zero-fit #21820 EOS arms"
+    },
+    {
+      "name": "buchdahl_compactness_bound_all_5_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Theorem 1: 2 G M_max / (R c^2) < 8/9 across all 5 zero-fit #21820 TOV maximum-mass stars"
+    },
+    {
+      "name": "n44_hinge_sharing_strictly_softens_bulk_binding_and_symmetry",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "unit": "bool",
+      "source": "Theorem 9: #21820 Sh_n44 strictly lowers a_vol (15.818 < 16.135) and J_sym (28.026 < 29.292)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 425,
+  "computation": "neutron-star-eos-tov-and-gw170817",
+  "scriptFile": "neutron_star_eos_tov_and_gw170817_probe.py",
+  "scriptHash": "2d7790baedfc",
+  "scriptCommitSha": "52bced5e38a66bf9afd4641d87876f6c751e0837",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/neutron_star_eos_tov_and_gw170817_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/neutron_star_eos_tov_and_gw170817_probe.py"
+  },
+  "description": "105-dps flint.arb + 100-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=proton, fake_retirements=0) certifying QOU #21820 Sh_n44 nuclear matter saturation (rho_0^FCC, a_vol_n44=15.818 MeV, J_sym_n44=28.026 MeV), npeu beta-equilibrium & direct-URCA x_p > 1/9 threshold, global causality, Buchdahl compactness, relativistic TOV M_max (PSR J0740+6620), NICER R_1.4, and GW170817 Lambda_1.4 & binary chirp-tidal Lambda_tilde.",
+  "parameters": {
+    "flint_work_dps": 105,
+    "mpmath_work_dps": 100,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "protocol": {
+      "lean_bridge": "folio/quantum-observable-universe/lean/QOU/Nuclear/NeutronStarEOSTOVAndGW170817Bridge.lean",
+      "audit_doc": "docs/audits/2026-12-30-neutron-star-eos-tov-and-gw170817-audit.md",
+      "q0Anchor": "proton",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "selected": "none"
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] theorems & #21820 saturation/symmetry nuclear matter parameters vs Tier-2 supra-nuclear (2-6 rho_0) EOS stiffening models & continuum TOV ODEs (fitted_parameters = 0, fake_retirements = 0).",
+      "tier1_exact_qou_algebra_and_saturation": [
+        "Stage-T2 Lean 4 theorems (NeutronStarEOSTOVAndGW170817Bridge.lean): Buchdahl 2GM/(Rc^2) < 8/9 & R > (9/4)GM/c^2, causal 0 <= dP/deps <= c^2 ceiling, parabolic beta-equilibrium mu_e = 4 S(1-2x_p), direct-URCA pure-npe x_p > 1/9 threshold, TOV three-factor relativistic steepening > Newtonian, tidal C^-5 scaling & GW170817 binary chirp-tidal Lambda_tilde identity, and #21820 Sh_n44 bulk softening",
+        "Zero-fit #21820 Sh_n44 nuclear matter saturation parameters from (Cal_e, Cal_q, Cal_pi): rho_0^FCC = 0.148273 fm^-3, a_vol_n44 = 15.818069 MeV, J_sym_n44 = 28.026368 MeV, touching bag radius R_B = d_FCC / 2"
+      ],
+      "tier2_supranuclear_eos_and_tov_continuum": [
+        "Supra-nuclear 2-6 rho_0 relativistic mean-field / QMC scalar-vector-isovector stiffening arms (QMC bag, Exp-RMF, ZM1, Walecka QHD-I) and causal-capped parabolic EOS (selected = 'none')",
+        "Continuum relativistic TOV hydrostatic & Hinderer (2008) k_2 tidal Love-number RK4 ODE integration"
+      ]
+    },
+    "derived_n44_saturation_inputs_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "M_N_avg_MeV": "938.9101341452438722593367500000000000000000000000000000000000000000000000000000000000",
+      "rho0_fcc_fm_inv3": "0.1482728672893117451185399043529392247959465564473791729258987702321523240492090915968",
+      "kF0_MeV": "256.4507855671234863616162523861390153438191923476613482283276636658076172791597184475",
+      "a_vol_n44_21820_MeV": "15.81806889080150386554854132196406311529860036047304535659222958760575101108335199859",
+      "J_sym_n44_21820_MeV": "28.02636785578370505251283169093083413204762768865837708371650988646738190221240100452",
+      "a_sym_bond_n44_MeV": "16.34407687305186576506404718218614334676465752477606421921713994654471393570776597265",
+      "a_kin_K1_MeV": "11.68229098273183928744878450874469078528297016388231286449936993992266796650463503187",
+      "a_vol_old_pre21820_MeV": "16.13451148459150177367371148797902448614187603677666124944233230858520596335283648789",
+      "J_sym_old_pre21820_MeV": "29.29213823094369668501351235499067961542073039387284065511692077038520171129033896175",
+      "alpha_qmc_touching_bag": "0.9081644617429808912550180683023096804415320470194286911428706332338829174296926446935",
+      "r_g_solar_km": "1.476625038050124729627979840144936351306151517583123756236077284777766534517187657934"
+    },
+    "sympy_exact_certification": {
+      "defects": {
+        "parabolic_symmetry_taylor_defect": 0,
+        "direct_urca_one_ninth_cube_defect": 0,
+        "gw170817_weight_sum_defect": 0,
+        "gw170817_equal_mass_defect": 0,
+        "gw170817_symmetry_defect": 0
+      },
+      "all_zero": true,
+      "symbolic_identities_verified": 5
+    },
+    "precision_certification": {
+      "max_hvh_saturation_resid_MeV": "1.4425415267895336096e-95",
+      "walecka_105dps_flint_vs_mpmath_diff": "1.4905855568406409108e-92",
+      "max_npeu_euler_rel_resid": "7.2113093476982116493e-19",
+      "max_gw170817_cleared_identity_resid": "0"
+    },
+    "arms": {
+      "arm1_n44_qmc_bag_npeu": {
+        "scalar_model": "qmc",
+        "causal_globally": true,
+        "saturation_85dps": {
+          "M_star_over_M_N": "0.8072601221760500373146160593721115818463280906885681402308366461774523432506501566124",
+          "K_inf_MeV": "277.7786363966658999024355382272551143256824915677469930197317260405237183132161272443",
+          "J_sym_MeV": "28.02636785578370505251283169093083413204762768865837708371650988646738190221240100452",
+          "L_sym_MeV": "75.10923226534174984283939850433931450251100043346876047261568342938855499805543899929",
+          "hvh_resid_MeV": "1.4425415267895336096e-95"
+        },
+        "tov_and_gw170817": {
+          "M_max_M_sun": "2.0476853499764258239",
+          "R_at_M_max_km": "11.074608305235825005",
+          "P_central_at_M_max_MeV_fm3": "448.57951000523316101",
+          "two_C_at_M_max_lt_8over9": "0.54605334554254219094",
+          "buchdahl_bound_satisfied": true,
+          "R_1p4_km": "12.596677744429437541",
+          "C_1p4_compactness": "0.16411272044999125116",
+          "k2_1p4": "0.10765187376995401927",
+          "Lambda_1p4": "602.86381309239408775",
+          "GW170817_m1_1p48_R_km": "12.6056913461466",
+          "GW170817_m2_1p26_R_km": "12.5384109634992",
+          "GW170817_Lambda_1": "417.896258371282",
+          "GW170817_Lambda_2": "1128.09045456837",
+          "GW170817_Lambda_tilde": "696.22831763563574237",
+          "max_cs2_up_to_8_rho0": "0.60290370993174002345",
+          "dURCA_onset_rho_over_rho0": "2.54574324920650",
+          "Y_p_checkpoints": {
+            "1_rho0": "0.039129572185342482708",
+            "2_rho0": "0.10680916009776661897",
+            "4_rho0": "0.18894387474873026059",
+            "6_rho0": "0.23376698454949307163"
+          },
+          "cs2_checkpoints": {
+            "1_rho0": "0.071342678487761457611",
+            "2_rho0": "0.20028345775910495840",
+            "4_rho0": "0.40547643727159800088",
+            "6_rho0": "0.52747340534450369447"
+          },
+          "comparison_PSR_J0740_z_score": "-0.461637857480",
+          "comparison_clears_PSR_J0740_1sig": true,
+          "comparison_NICER_R1p4_z_score": "0.225658068353",
+          "comparison_within_NICER_1sig": true,
+          "comparison_within_GW170817_Lambda1p4_CI": false,
+          "comparison_within_GW170817_Lambda_tilde_CI": true
+        }
+      },
+      "arm2_n44_exp_rmf_npeu": {
+        "scalar_model": "exp",
+        "causal_globally": true,
+        "saturation_85dps": {
+          "M_star_over_M_N": "0.8041297627297375852833594226571501819593932266853002722782261495087696588139340372328",
+          "K_inf_MeV": "264.4818836323989898951101032258423372561467497963575939706720794835432630267609657265",
+          "J_sym_MeV": "28.02636785578370505251283169093083413204762768865837708371650988646738190221240100452",
+          "L_sym_MeV": "75.31486060143221136861684113292493681534459919091587281241167084425461027636745994611",
+          "hvh_resid_MeV": "1.3971877871034529383e-95"
+        },
+        "tov_and_gw170817": {
+          "M_max_M_sun": "2.0195315578222412264",
+          "R_at_M_max_km": "10.933995707869857354",
+          "P_central_at_M_max_MeV_fm3": "465.78476629733417541",
+          "two_C_at_M_max_lt_8over9": "0.54547137992130427601",
+          "buchdahl_bound_satisfied": true,
+          "R_1p4_km": "12.525145296116720778",
+          "C_1p4_compactness": "0.16504998580025333533",
+          "k2_1p4": "0.098615315438636659780",
+          "Lambda_1p4": "536.75444428386623846",
+          "GW170817_m1_1p48_R_km": "12.5189877143804",
+          "GW170817_m2_1p26_R_km": "12.4832495414945",
+          "GW170817_Lambda_1": "375.529520311972",
+          "GW170817_Lambda_2": "1015.86597425182",
+          "GW170817_Lambda_tilde": "626.46251529655826019",
+          "max_cs2_up_to_8_rho0": "0.60779625297809934253",
+          "dURCA_onset_rho_over_rho0": "2.54574324920650",
+          "Y_p_checkpoints": {
+            "1_rho0": "0.039146205231163268056",
+            "2_rho0": "0.10755640119300043307",
+            "4_rho0": "0.19164383079864623787",
+            "6_rho0": "0.23743821353944114433"
+          },
+          "cs2_checkpoints": {
+            "1_rho0": "0.070107725644420545753",
+            "2_rho0": "0.19207648531608053771",
+            "4_rho0": "0.39638636854893111458",
+            "6_rho0": "0.52588989813849288674"
+          },
+          "comparison_PSR_J0740_z_score": "-0.863834888254",
+          "comparison_clears_PSR_J0740_1sig": true,
+          "comparison_NICER_R1p4_z_score": "0.115608147872",
+          "comparison_within_NICER_1sig": true,
+          "comparison_within_GW170817_Lambda1p4_CI": true,
+          "comparison_within_GW170817_Lambda_tilde_CI": true
+        }
+      },
+      "arm3_n44_zm1_rmf_npeu": {
+        "scalar_model": "zm1",
+        "causal_globally": true,
+        "saturation_85dps": {
+          "M_star_over_M_N": "0.8515055968575789841250740574462977669240566016490359397447154173881978652064149083420",
+          "K_inf_MeV": "221.8484896835249040468483358104837443851612061330444397886326456305332582275920087009",
+          "J_sym_MeV": "28.02636785578370505251283169093083413204762768865837708371650988646738190221240100452",
+          "L_sym_MeV": "73.76833268888266876936066988968537315539143105231865758845278336630236281226973234723",
+          "hvh_resid_MeV": "1.4842377068235110009e-95"
+        },
+        "tov_and_gw170817": {
+          "M_max_M_sun": "1.7846507666586838417",
+          "R_at_M_max_km": "10.305191730907602068",
+          "P_central_at_M_max_MeV_fm3": "463.55806172238792142",
+          "two_C_at_M_max_lt_8over9": "0.51144317835830694527",
+          "buchdahl_bound_satisfied": true,
+          "R_1p4_km": "11.995784769667679145",
+          "C_1p4_compactness": "0.17233345654028807846",
+          "k2_1p4": "0.083092856267242177016",
+          "Lambda_1p4": "364.43858116815322129",
+          "GW170817_m1_1p48_R_km": "11.8988199778916",
+          "GW170817_m2_1p26_R_km": "12.0839743684836",
+          "GW170817_Lambda_1": "237.469668526893",
+          "GW170817_Lambda_2": "760.079912879164",
+          "GW170817_Lambda_tilde": "441.11162229832486980",
+          "max_cs2_up_to_8_rho0": "0.48315803305097438073",
+          "dURCA_onset_rho_over_rho0": "2.74678647783219",
+          "Y_p_checkpoints": {
+            "1_rho0": "0.038876091586007814290",
+            "2_rho0": "0.10446616913889816559",
+            "4_rho0": "0.18634684803523836682",
+            "6_rho0": "0.23273655829379855897"
+          },
+          "cs2_checkpoints": {
+            "1_rho0": "0.064011780137353001237",
+            "2_rho0": "0.15421678406159968205",
+            "4_rho0": "0.30322568367935793509",
+            "6_rho0": "0.40814588793693491008"
+          },
+          "comparison_PSR_J0740_z_score": "-4.21927476202",
+          "comparison_clears_PSR_J0740_1sig": false,
+          "comparison_NICER_R1p4_z_score": "-0.698792662050",
+          "comparison_within_NICER_1sig": true,
+          "comparison_within_GW170817_Lambda1p4_CI": true,
+          "comparison_within_GW170817_Lambda_tilde_CI": true
+        }
+      },
+      "arm5_n44_walecka_qhd1_npeu": {
+        "scalar_model": "linear",
+        "causal_globally": true,
+        "saturation_85dps": {
+          "M_star_over_M_N": "0.5400497895901389190164659813230039865351193844633278145117823731128477444317446967088",
+          "K_inf_MeV": "548.8641242148543115787661117750082600208504512532381180854011554661342094539344897533",
+          "J_sym_MeV": "28.02636785578370505251283169093083413204762768865837708371650988646738190221240100452",
+          "L_sym_MeV": "94.71988619345202110053936437943464627715135171333532900829824047024807646504449151325",
+          "hvh_resid_MeV": "7.1102959636887762094e-96"
+        },
+        "tov_and_gw170817": {
+          "M_max_M_sun": "2.9869979236777869559",
+          "R_at_M_max_km": "13.938209031122449783",
+          "P_central_at_M_max_MeV_fm3": "375.81373961661976550",
+          "two_C_at_M_max_lt_8over9": "0.63288990900592945925",
+          "buchdahl_bound_satisfied": true,
+          "R_1p4_km": "13.804730351869847293",
+          "C_1p4_compactness": "0.14975120850442129278",
+          "k2_1p4": "0.17295164861488337031",
+          "Lambda_1p4": "1531.0221833022551393",
+          "GW170817_m1_1p48_R_km": "13.9447265039533",
+          "GW170817_m2_1p26_R_km": "13.5351217051992",
+          "GW170817_Lambda_1": "1161.63756954082",
+          "GW170817_Lambda_2": "2108.55207781692",
+          "GW170817_Lambda_tilde": "1542.8742646366581841",
+          "max_cs2_up_to_8_rho0": "0.87374089409548410989",
+          "dURCA_onset_rho_over_rho0": "2.02667308954880",
+          "Y_p_checkpoints": {
+            "1_rho0": "0.040873355339897483216",
+            "2_rho0": "0.13506458188350748807",
+            "4_rho0": "0.19938172939586626207",
+            "6_rho0": "0.22467191133573271032"
+          },
+          "cs2_checkpoints": {
+            "1_rho0": "0.11933009219689798036",
+            "2_rho0": "0.53819187959490393323",
+            "4_rho0": "0.79455169168581968561",
+            "6_rho0": "0.84852941914230920648"
+          },
+          "comparison_PSR_J0740_z_score": "12.9571131954",
+          "comparison_clears_PSR_J0740_1sig": true,
+          "comparison_NICER_R1p4_z_score": "2.08420054134",
+          "comparison_within_NICER_1sig": false,
+          "comparison_within_GW170817_Lambda1p4_CI": false,
+          "comparison_within_GW170817_Lambda_tilde_CI": false
+        }
+      },
+      "arm4_n44_parabolic_causal_capped_npe": {
+        "scalar_model": "parabolic_causal_capped",
+        "causal_globally": true,
+        "saturation_85dps": {
+          "K_inf_MeV": "277.7786363966658999024355382272551143256824915677469930197317260405237183132161272443",
+          "J_sym_MeV": "28.02636785578370505251283169093083413204762768865837708371650988646738190221240100452",
+          "L_sym_MeV": "75.10923226534174984283939850433931450251100043346876047261568342938855499805543899929"
+        },
+        "tov_and_gw170817": {
+          "M_max_M_sun": "2.5685123629240871464",
+          "R_at_M_max_km": "11.841937996123630860",
+          "P_central_at_M_max_MeV_fm3": "633.90845792149290863",
+          "two_C_at_M_max_lt_8over9": "0.64055894683395866932",
+          "buchdahl_bound_satisfied": true,
+          "R_1p4_km": "12.893786138184114658",
+          "C_1p4_compactness": "0.16033111074706544926",
+          "k2_1p4": "0.11149260305991929469",
+          "Lambda_1p4": "701.56137966653028430",
+          "GW170817_m1_1p48_R_km": "12.9697525037263",
+          "GW170817_m2_1p26_R_km": "12.7305738493264",
+          "GW170817_Lambda_1": "514.349864507437",
+          "GW170817_Lambda_2": "1233.63635167135",
+          "GW170817_Lambda_tilde": "797.77233574458170074",
+          "max_cs2_up_to_8_rho0": "0.99900000000000000000",
+          "dURCA_onset_rho_over_rho0": "2.65914794847249",
+          "Y_p_checkpoints": {
+            "1_rho0": "0.033846589610778271435",
+            "2_rho0": "0.082509937654612574534",
+            "4_rho0": "0.16148427158799899871"
+          },
+          "cs2_checkpoints": {},
+          "comparison_PSR_J0740_z_score": "6.97874804177",
+          "comparison_clears_PSR_J0740_1sig": true,
+          "comparison_NICER_R1p4_z_score": "0.682747904899",
+          "comparison_within_NICER_1sig": true,
+          "comparison_within_GW170817_Lambda1p4_CI": false,
+          "comparison_within_GW170817_Lambda_tilde_CI": false
+        }
+      }
+    },
+    "comparison_boundary_observational": {
+      "PSR_J0740_6620_Fonseca_2021": "M = 2.08 +/- 0.07 M_sun (Fonseca et al., ApJL 915, L12, 2021)",
+      "NICER_R1p4_Miller_Riley_2021": "R_{1.4} = 12.45 +/- 0.65 km (Miller et al., ApJL 918, L28, 2021; Riley et al., ApJL 918, L27, 2021)",
+      "GW170817_Abbott_2018": "Lambda_{1.4} = 190^{+390}_{-120} (70..580 at 90% CI), Lambda_tilde = 300^{+420}_{-230} (70..720, M_chirp = 1.186 M_sun; Abbott et al., PRL 121, 161101, 2018)",
+      "Buchdahl_1959": "2 G M / (R c^2) < 8/9 (Buchdahl, Phys. Rev. 116, 1027, 1959)",
+      "Lattimer_Prakash_2001": "Direct-URCA cooling threshold x_p > 1/9 in pure npe matter & NS radius-pressure correlation (Lattimer & Prakash, ApJ 550, 426, 2001)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

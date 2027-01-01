@@ -47,7 +47,10 @@ from pathlib import Path
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps
 from witness_base import WitnessBuilder
+
+set_compute_dps()
 
 
 def alpha_star_from_min_eig(min_eig: float) -> float:
@@ -173,7 +176,10 @@ def main() -> int:
         "min_eig (would need higher --max-dim-psd to check)."
     )
 
-    out_path = out.save()
+    out_path = out.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "reads Wedderburn PSD minimum eigenvalues from proton-anchored joint-tower-sdp-rust.witness.json",
+    })
     print(f"Witness: {out_path}")
     return 0
 

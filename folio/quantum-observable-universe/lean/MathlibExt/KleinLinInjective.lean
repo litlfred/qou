@@ -1,9 +1,9 @@
-import MathlibContrib.LinearAlgebra.KleinLinInjective
+import MathlibContrib.Algebra.Ring.KleinLinInjective
 
 /-!
 # `MathlibExt.KleinLinInjective` (import shim)
 
-This module moved to `MathlibContrib.LinearAlgebra.KleinLinInjective` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Ring.KleinLinInjective` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.KleinLinInjective` lines keep working.
 -/

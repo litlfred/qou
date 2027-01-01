@@ -361,7 +361,7 @@ theorem val13 (q : K) (hq : 1 < q) :
 theorem orth_intertwine_1 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 0 q = orth42 0 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  fin_cases a <;> fin_cases b <;> simp [Ring.inverse_eq_inv, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
   · linear_combination (hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2) * val0 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val0 q hq
   · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
@@ -376,7 +376,7 @@ theorem orth_intertwine_1 (q : K) (hq : 1 < q) :
 theorem orth_intertwine_2 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 1 q = orth42 1 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  fin_cases a <;> fin_cases b <;> simp [Ring.inverse_eq_inv, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
   · linear_combination (hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2) * val0 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val0 q hq
   · linear_combination (hB (-3) q * hB (-2) q ^ 2) * val0 q hq
@@ -397,7 +397,7 @@ theorem orth_intertwine_2 (q : K) (hq : 1 < q) :
 theorem orth_intertwine_3 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 2 q = orth42 2 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  fin_cases a <;> fin_cases b <;> simp [Ring.inverse_eq_inv, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
   · linear_combination (hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2) * val0 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val6 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val8 q hq
@@ -416,7 +416,7 @@ theorem orth_intertwine_3 (q : K) (hq : 1 < q) :
 theorem orth_intertwine_4 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 3 q = orth42 3 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  fin_cases a <;> fin_cases b <;> simp [Ring.inverse_eq_inv, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
   · linear_combination (hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2) * val10 q hq
   · linear_combination (hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2) * val12 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val13 q hq
@@ -437,7 +437,7 @@ theorem orth_intertwine_4 (q : K) (hq : 1 < q) :
 theorem orth_intertwine_5 (q : K) (hq : 1 < q) :
     hoefsmitD q * young42 4 q = orth42 4 q * hoefsmitD q := by
   refine kop_diag_intertwine fun a b => ?_
-  fin_cases a <;> fin_cases b <;> simp [-mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
+  fin_cases a <;> fin_cases b <;> simp [Ring.inverse_eq_inv, -mul_eq_mul_left_iff, -mul_eq_mul_right_iff]
   · linear_combination (hB (-4) q * hB (-3) q ^ 2 * hB (-2) q ^ 2) * val0 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val6 q hq
   · linear_combination (hB (-3) q ^ 2 * hB (-2) q ^ 2) * val8 q hq

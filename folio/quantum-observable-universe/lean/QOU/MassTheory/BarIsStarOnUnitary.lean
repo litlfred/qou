@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.MassTheory.BarIsStarOnUnitary
+import MathlibContrib.Algebra.Star.BarIsStarOnUnitary
 
 /-!
 # `QOU.MassTheory.BarIsStarOnUnitary` (import shim)
 
-This module moved to `MathlibContrib.Algebra.MassTheory.BarIsStarOnUnitary` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Star.BarIsStarOnUnitary` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.BarIsStarOnUnitary` lines keep working.
 -/

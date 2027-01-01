@@ -29,7 +29,9 @@ ROOT=$(git rev-parse --show-toplevel)
 cd "$ROOT"
 PLAT=${PLATFORM_DIR:-folio-assistant}
 PUBLISH=1; [ "${1:-}" = "--no-publish" ] && PUBLISH=0
-export QA_HOME=test/results
+# QA_HOME may be set by the caller (publish-main-local.sh runs the writers into
+# build/qa-run while the site builds beside them); default test/results.
+export QA_HOME=${QA_HOME:-test/results}
 unset INSTANCE
 SHA=$(git rev-parse HEAD)
 
@@ -41,6 +43,13 @@ else
   echo "qa-publish-local: no kg-audit.ts in $PLAT; the kg axis reads unknown"
 fi
 
+# kg-audit writes to the DECLARED qa directory (test/results), whatever QA_HOME
+# says; carry its results over when QA_HOME is elsewhere, or they go unpublished.
+if [ "$(mkdir -p "$QA_HOME" test/results && cd "$QA_HOME" && pwd -P)" != "$(cd test/results && pwd -P)" ]; then
+  for f in test/results/kg-qa test/results/kg-qa.manifest.json; do
+    [ -e "$f" ] && { rm -rf "$QA_HOME/$(basename "$f")"; cp -r "$f" "$QA_HOME/"; }
+  done
+fi
 python3 -c '
 import json, sys
 for w in json.load(open(sys.argv[1], encoding="utf-8")).get("qa", {}).get("writers", []):

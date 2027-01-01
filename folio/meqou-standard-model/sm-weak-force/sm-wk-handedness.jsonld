@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prose-sm-wk-handedness",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-wk-handedness",
+  "kind": "prose",
+  "title": "Handedness",
+  "cites": [
+    "references/klute2020-mit-8701",
+    "references/lee-yang-1956",
+    "references/wu1957parity",
+    "references/sudarshan-marshak1958",
+    "references/feynman-gellmann1958",
+    "references/pdg2024"
+  ],
+  "text": "sm-wk-handedness.md",
+  "provenance": "authored"
+}

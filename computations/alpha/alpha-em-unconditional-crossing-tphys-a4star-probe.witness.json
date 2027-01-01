@@ -1,0 +1,98 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T18:01:38.873448+00:00",
+  "commitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "assertions": [
+    {
+      "name": "unconditional_all_field_threshold_strictly_crosses_t_phys_on_4to4",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "t_*^uncond(4^4, 40-shell)=0.093973944 > t_phys=0.091701237 (1.02478x t_phys; C_eff*t_phys/c1=0.929006 < 1.0)"
+    },
+    {
+      "name": "unconditional_window_beats_pr21784_by_over_2p00e6x",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Gain vs PR #21784 (4.679e-8): 2008241.6x (> 9.38e10x over Dec 29 1e-12)"
+    },
+    {
+      "name": "outer_complement_shell_ordered_and_below_1e_minus_4_at_t_phys",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "C_last=7350.19 < C_sup=23636.9; outer tail at t_phys=+5.50431e-5 << 1e-4"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 6,
+  "computation": "alpha-em-unconditional-crossing-tphys-a4star-probe",
+  "scriptFile": "alpha_em_unconditional_crossing_tphys_a4star_probe.py",
+  "scriptHash": "cb7b0f7824ef",
+  "scriptCommitSha": "e4f3ea8151ee3755fce1b2e50d7cd2538b95c93e",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 52,
+    "guard_digits": 33,
+    "truncation_bound": "1e-52"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_unconditional_crossing_tphys_a4star_probe.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_unconditional_crossing_tphys_a4star_probe.py"
+  },
+  "description": "HISTORIC UNCONDITIONAL ALL-FIELD CROSSING OF t_phys = 4 pi alpha = 0.0917012 on 4^4 AP via gamma_5/C +/-lambda Spectral Symmetry + A<->-A Even-Parity Neumann Layer Cake",
+  "auditOnly": "docs/audits/2026-12-30-alpha-unconditional-crossing-tphys-a4star.md",
+  "data": {
+    "q0Comparison": {
+      "t_star_uncond_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.09397394526752932261010954648050962318827902485048433",
+          "proton": "0.09397394396301482525630105042528963518829580085370055"
+        },
+        "q0AnchorReason": "Unconditional all-field threshold t_*^uncond (> t_phys) on 4^4 AP at proton vs muon pin"
+      },
+      "C_eff_t_phys_over_c1_4to4": {
+        "q0Anchor": "comparison",
+        "q0Values": {
+          "muon": "0.9290057087348486291908444230574172235417156742209408",
+          "proton": "0.9290057441851242232910348972824950601893219726128542"
+        },
+        "q0AnchorReason": "Unconditional curvature-to-slope ratio C_eff*t_phys/c_1 (< 1.0) on 4^4 AP"
+      }
+    },
+    "unconditionalCrossingBenchmarks": {
+      "t_phys_4pi_alpha_CODATA22": "0.09170123682703297573264479816314457824992458548985929",
+      "t_sup_old_PR21784_proton": "0.00000004679414356855947770679410658848015613477760340867767",
+      "t_uncond_40shell_4to4_proton": "0.09397394396301482525630105042528963518829580085370055",
+      "t_uncond_over_t_phys_proton": "1.024783822057587221805184093500402818825782974423116",
+      "C_eff_t_phys_over_c1_proton": "0.9290057441851242232910348972824950601893219726128542",
+      "outer_tail_ratio_at_t_phys_proton": "0.00005504310593943609524116871339117313632075905911864320",
+      "gain_vs_PR21784_proton": "2008241.561795672842489642726292654608348675678537999"
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873579",
+    "muon": "1.109978595642739046681795129380001752700065561029012"
+  },
+  "q0AnchorReason": "evaluates unconditional 4^4 AP all-field crossing at both proton and muon q0 pins via q0_comparison"
+}

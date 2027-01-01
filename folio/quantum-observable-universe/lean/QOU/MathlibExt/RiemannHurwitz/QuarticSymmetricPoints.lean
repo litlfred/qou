@@ -23,7 +23,7 @@ weight is `n - 2` (`weight_of_orders`). For the sign change, `A = x - a` and `B 
 transposition, `A = x + y - 2a` and `B = x - y`; for the cyclic permutation, `A = x + y + 1` and
 `B = ζ x + ζ² y + 1`. In the last case `n = 2` for every `t`.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2.
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2.
 -/
 
 set_option autoImplicit false

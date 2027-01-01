@@ -1,9 +1,9 @@
-import MathlibContrib.LowDimTopology.BraidsAndKnots.HeckeKZGauge
+import MathlibContrib.LowDimTopology.HeckeKZGauge
 
 /-!
 # `QOU.BraidsAndKnots.HeckeKZGauge` (import shim)
 
-This module moved to `MathlibContrib.LowDimTopology.BraidsAndKnots.HeckeKZGauge` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LowDimTopology.HeckeKZGauge` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.BraidsAndKnots.HeckeKZGauge` lines keep working.
 -/

@@ -48,7 +48,10 @@ _EN = ("DiracConeCount DiracConeGoldenRule DiracConeAbsorbance HoneycombGapless 
        "ConstructiveStrataClassification").split()
 PAPER_MODULES = {"MathlibExt.Electrical." + u: "QOU.Electrical." + u for u in _EN}
 PAPER_MODULES["ToricConicOpt.ElectricalCollisionSaddle"] = "QOU.Electrical.ElectricalCollisionSaddle"
-BASE_ROOTS = {"Mathlib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
+# MathlibContrib is a base library too: a module that imports an already moved
+# module directly (not through its qou shim) is not held back for it (owner
+# note 2026-12-29 19:02Z).
+BASE_ROOTS = {"Mathlib", "MathlibContrib", "Lean", "Init", "Std", "Aesop", "Batteries", "Qq",
               "ProofWidgets", "ImportGraph", "Plausible", "LeanSearchClient"}
 
 # Theme packages (draft 3 of the hierarchy). First match wins.
@@ -96,6 +99,10 @@ VOCAB = re.compile(
 AXIOM = re.compile(r"^\s*(?:private\s+|protected\s+)?axiom\s", re.M)
 # Modules held in qou although the tests call them core, with the reason.
 HOLD = {
+    "QOU.MassTheory.GammaGammaIsospinChannel":
+        "declares six names that QOU.Core.GammaGammaIsospinChannel also declares",
+    "QOU.MassTheory.S5So3WLambdaLift":
+        "declares QOU.MassTheory.reweight_is_coefficient_ratio, as does S5So3GeometricWLambda",
     "BraidKnotOctonion.spectral_sequence_h3_explicit":
         "declares QOU.BraidKnot.inversionCount, as does sorting_color_energy with another type; "
         "the two cannot be imported together until one is renamed",
@@ -153,7 +160,7 @@ def area(m, imp, mods, memo):
     memo[m] = collections.Counter()
     c = collections.Counter()
     for x in imp[m]:
-        if x.startswith("Mathlib."):
+        if x.startswith(("Mathlib.", "MathlibContrib.")):
             a = x.split(".")[1]
             c[a] += 1 if a in WEAK_AREAS else 3
         elif x in mods:
@@ -190,6 +197,10 @@ def plan():
         if m in PAPER_MODULES:
             rows[m] = {"lib": cur_lib, "target": "QOU", "new": PAPER_MODULES[m],
                        "why": "paper: QOU model content (volume-structure card, 2026-12-28); held at its current path until its strangler debt is cleared"}
+            continue
+        if "." not in m:
+            rows[m] = {"lib": cur_lib, "target": "QOU", "new": m,
+                       "why": "Lake library root: stays with its package in qou"}
             continue
         if m in HOLD:
             rows[m] = {"lib": cur_lib, "target": "QOU", "new": m, "why": HOLD[m]}

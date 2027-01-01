@@ -1,0 +1,45 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-electroweak-unitarity-triangle-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:electroweak-unitarity-triangle-comparison",
+  "kind": "remark",
+  "title": "Rational $3 \\times 3$ skew-Cayley CKM unitarity, sub-$0.3\\sigma$ correlated superallowed $\\mathcal{F}t^\\star$, free-neutron $\\tau_n^\\star$, and scheme-separated two-coupling Georgi--Quinn--Weinberg running",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+    "papers/meqou-standard-model/blocks/prop-meson-octet-decomposition",
+    "papers/meqou-standard-model/blocks/prop-magnetic-axial-joint-closure",
+    "papers/meqou-standard-model/blocks/rem-magnetic-axial-g-tension",
+    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
+  "cites": [
+    "references/kobayashi-maskawa1973",
+    "references/gellmannoakesrenner1968",
+    "references/georgi-quinn-weinberg1974",
+    "references/sirlin1980",
+    "references/marciano-sirlin2006",
+    "references/hardy-towner2020",
+    "references/flag2024",
+    "references/pdg2024",
+    "references/cirigliano-et-al2022"
+  ],
+  "tags": [
+    "ckm-unitarity",
+    "cayley-transform",
+    "weinberg-angle",
+    "renormalization-group",
+    "beta-decay",
+    "comparison-boundary"
+  ],
+  "text": "electroweak-unitarity-triangle-comparison.md",
+  "provenance": "authored"
+}

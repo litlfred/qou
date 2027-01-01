@@ -1,9 +1,9 @@
-import MathlibContrib.QuantumAlgebra.HeckeFlip
+import MathlibContrib.QuantumAlgebra.Hecke.HeckeFlip
 
 /-!
 # `MathlibExt.HeckeFlip` (import shim)
 
-This module moved to `MathlibContrib.QuantumAlgebra.HeckeFlip` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.QuantumAlgebra.Hecke.HeckeFlip` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import MathlibExt.HeckeFlip` lines keep working.
 -/

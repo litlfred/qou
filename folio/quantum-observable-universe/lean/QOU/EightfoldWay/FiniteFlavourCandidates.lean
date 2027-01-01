@@ -1,9 +1,9 @@
-import MathlibContrib.Data.EightfoldWay.FiniteFlavourCandidates
+import MathlibContrib.Data.ZMod.FiniteFlavourCandidates
 
 /-!
 # `QOU.EightfoldWay.FiniteFlavourCandidates` (import shim)
 
-This module moved to `MathlibContrib.Data.EightfoldWay.FiniteFlavourCandidates` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Data.ZMod.FiniteFlavourCandidates` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.EightfoldWay.FiniteFlavourCandidates` lines keep working.
 -/

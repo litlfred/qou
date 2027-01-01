@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T11:33:17.373346+00:00",
-  "commitSha": "464bb4c16c505c1246d1d39fb170de4925d6afac",
+  "computedAt": "2026-12-29T08:56:02.020092+00:00",
+  "commitSha": "9ec1a888f8a02458e91ecd8d23c518e7111674eb",
   "assertions": [
     {
       "name": "R1_baseline_reproduces_committed_production",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1,
+  "durationMs": 0,
   "computation": "he4-pairing-dropped-row",
   "scriptFile": "he4_dropped_row_probe.py",
-  "scriptHash": "92c90a73305b",
-  "scriptCommitSha": "83a0634016ecad24878730302af50f082c666de4",
+  "scriptHash": "265c18709517",
+  "scriptCommitSha": "dcee2ea885845998d473cd62b18e886a15ab4a73",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -41,8 +41,8 @@
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -55,28 +55,28 @@
     "premise": "like edge of the He-4 tetrahedron = the one-slot pair interaction (issue #18788); not derived",
     "removed_term_MeV": "2.544794178165128481275856768530657572042",
     "production_arm": {
-      "qalpha_1051_median_pct": "17.9335843503007854139316912337658528705884003258188998107586",
-      "qalpha_heavy_A_ge_150_median_pct": "15.5369567465117476593776870802605895833053923448164125803831",
-      "qalpha_midheavy_150_to_209_median_pct": "23.0060989508298547155747608218723533104073307873668043206275",
-      "Q_alpha_208Pb_neutral_MeV": "0.259782523526278273784582791314025536291298266243543152870156",
-      "pb_N108_to_122_qalpha_median_signed_MeV": "-1.82870278407069635925067662272815448303442040912032570059988",
-      "binding_2548_median_pct": "0.557108202726769427669377434212208128000269033446445904392496"
+      "qalpha_1051_median_pct": "17.9335840897690953327734053947629524186989177324861089762815",
+      "qalpha_heavy_A_ge_150_median_pct": "15.5369563765949387329259260116179745823199255984520334089755",
+      "qalpha_midheavy_150_to_209_median_pct": "23.0060994282309134490503231608714310442590228547666935167971",
+      "Q_alpha_208Pb_neutral_MeV": "0.259782513998796871259788334453554656179567126424967536243728",
+      "pb_N108_to_122_qalpha_median_signed_MeV": "-1.82870279372837133857155595187827083867236714349676011047259",
+      "binding_2548_median_pct": "0.557108211666664966747037866490553734960971118318949280241978"
     },
     "he4_dropped_arm": {
-      "qalpha_1051_median_pct": "68.0270612047739657993060363196806753387759424913582176449428",
-      "qalpha_heavy_A_ge_150_median_pct": "56.4821236278622269759006240339239780473604678159795723631875",
-      "qalpha_midheavy_150_to_209_median_pct": "87.6091727498025104408768738106766389392414850529155320792138",
-      "Q_alpha_208Pb_neutral_MeV": "-2.28501165463885020749127397721663203575084023315193482057104",
-      "pb_N108_to_122_qalpha_median_signed_MeV": "-4.37349696223582484052653339125881205507655890851580367404107",
-      "binding_2548_median_pct": "0.557108202726769427669377434212208128000269033446445904392496"
+      "qalpha_1051_median_pct": "68.0270613952884400875614960087064090937675073429024397947944",
+      "qalpha_heavy_A_ge_150_median_pct": "56.4821237800354215480171239068083404563394950389922125952575",
+      "qalpha_midheavy_150_to_209_median_pct": "87.6091729877257886752585944201697704883821633803877917220222",
+      "Q_alpha_208Pb_neutral_MeV": "-2.28501166416633161001606843407710291586257137297051043719746",
+      "pb_N108_to_122_qalpha_median_signed_MeV": "-4.37349697189349981984741272040892841071450564289223808391378",
+      "binding_2548_median_pct": "0.557108211666664966747037866490553734960971118318949280241978"
     },
     "B_he4_MeV": {
-      "production": "29.1028687858739481836989202454",
-      "he4_dropped": "26.5580746077088197024230634769"
+      "production": "29.1028687860992583086795100555",
+      "he4_dropped": "26.558074607934129827403653287"
     },
     "max_qalpha_shift_deviation_MeV": "0.0"
   },
   "q0Anchor": "proton",
-  "q0AnchorReason": "reruns the lipkin-nogami production arms, which evaluate at the proton pin (their witness is stamped proton)",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reruns the lipkin-nogami production arms, which evaluate at the proton pin (their witness is stamped proton)"
 }

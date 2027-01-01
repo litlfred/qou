@@ -1,9 +1,9 @@
-import MathlibContrib.GroupTheory.Core.InvolutionReturn
+import MathlibContrib.Logic.Function.InvolutionReturn
 
 /-!
 # `QOU.Core.InvolutionReturn` (import shim)
 
-This module moved to `MathlibContrib.GroupTheory.Core.InvolutionReturn` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Logic.Function.InvolutionReturn` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.InvolutionReturn` lines keep working.
 -/

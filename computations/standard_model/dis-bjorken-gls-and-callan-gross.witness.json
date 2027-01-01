@@ -1,0 +1,365 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:31:46.258400+00:00",
+  "commitSha": "2551225e5caeb1c3b353ba582f707fe103f9bc12",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy ring verification of all 3 algebraic sections of DISBjorkenGLSAndCallanGrossSumRuleBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "2.5378917391408736955e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max FLINT vs mpmath relative diff across 79 pure derived quantities"
+    },
+    {
+      "name": "flint_arb_ball_radius_tight",
+      "computed": "8.2468166708587595633e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max FLINT Arb relative ball radius across 79 pure derived quantities"
+    },
+    {
+      "name": "lean_strict_orderings_verified_numerically",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "1/4 < 3/7 < 2/3 < 1 < 4, Gamma1(D0) < Gamma1(D1) < Gamma1(D3), GLS(2) < GLS(3) < GLS(4), S_G < 1/3"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 88,
+  "computation": "dis-bjorken-gls-and-callan-gross",
+  "scriptFile": "dis_bjorken_gls_and_callan_gross_probe.py",
+  "scriptHash": "6c9d58e2f41a",
+  "scriptCommitSha": "2551225e5caeb1c3b353ba582f707fe103f9bc12",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/dis_bjorken_gls_and_callan_gross_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/dis_bjorken_gls_and_callan_gross_probe.py"
+  },
+  "description": "Certified 120/115/85-dps dual FLINT+mpmath + SymPy witness for QOU.MassTheory.DISBjorkenGLSAndCallanGrossSumRuleBridge: Callan-Gross spin-1/2 identity, Nachtmann bounds 1/4 <= F_2^n/F_2^p <= 4, 4-loop Baikov-Chetyrkin-Kuhn Bjorken polarized and Gross-Llewellyn Smith sum rules from #21826 g_A and #21900 alpha_s(M_Z), and Gottfried sea-quark asymmetry (selected='none', fitted_parameters=0, fake_retirements=0, 0 measurement-based gates).",
+  "data": {
+    "policy_and_governance": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q0Anchor": "proton",
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "raw_float64_count": 0,
+      "flint_dps": 120,
+      "work_dps_mpmath": 115,
+      "output_dps": 85,
+      "lean_module": "QOU.MassTheory.DISBjorkenGLSAndCallanGrossSumRuleBridge",
+      "upstream_continuity": [
+        "#21770",
+        "#21807",
+        "#21826",
+        "#21860",
+        "#21900",
+        "#21945"
+      ]
+    },
+    "sympy_stage_t2_certifications": {
+      "section1_callan_gross_and_nachtmann_defects": 0,
+      "section2_bjorken_gls_4loop_inversion_defects": 0,
+      "section3_gottfried_and_sullivan_cloud_defects": 0
+    },
+    "upstream_anchors_85dps": {
+      "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "alpha_s_MZ_21900_85dps": "0.1178757475757304250640213",
+      "alpha_s_mb_nf4_85dps": "0.2247451554639520436225519473113043695615421422040393106492290975839306972539871112178",
+      "alpha_s_mc_nf3_85dps": "0.382624359407584066717676278045897297848146924028872610690424831891413223242882760128",
+      "gA_D0_21826_85dps": "1.259091425546534624020350949509633991244237206949510604481894269571763069968317516511",
+      "gA_D1_21826_85dps": "1.272811576982795813013770187307799678847219327574137604415334885377767376830831208798",
+      "gA_D3_21826_85dps": "1.275647351193151751745043590649816712106618527648667285021564260329041330018053764804"
+    },
+    "pillar1_callan_gross_and_nachtmann_bounds": {
+      "lower_bound_scalar_diquark_1_over_4_85dps": "0.25",
+      "pqcd_helicity_retention_3_over_7_85dps": "0.4285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+      "su6_valence_2_over_3_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "isospin_sea_limit_1_85dps": "1.0",
+      "upper_bound_4_85dps": "4.0",
+      "pqcd_3_over_7_pull_vs_MARATHON2022_sigma": "-0.714286",
+      "su6_2_over_3_pull_vs_MARATHON2022_sigma": "7.22222",
+      "scalar_diquark_1_over_4_pull_vs_MARATHON2022_sigma": "-6.66667"
+    },
+    "pillar2_bjorken_and_gls_4loop_sum_rules": {
+      "bck2010_exact_4loop_wilson_coefficients": {
+        "nf_3": {
+          "c1_85dps": "-1.0",
+          "c2_85dps": "-3.583333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "c3_Bj_85dps": "-20.21526641956912364119943935253946176041871430527326560882462763573273209404369178823",
+          "c3_GLS_85dps": "-18.97572713652535538775543130557593399803262604026132302805973059905189063995539219348",
+          "c4_Bj_85dps": "-175.7494960422964456210729011228526520574565814671422984847848391630996712264864869471"
+        },
+        "nf_4": {
+          "c1_85dps": "-1.0",
+          "c2_85dps": "-3.25",
+          "c3_Bj_85dps": "-13.85026074432532194910880106727281902625463626062638390428787657651341467171900478408",
+          "c3_GLS_85dps": "-12.19754170026696427785012367132144867640651857394379379660134719427229273293460532441",
+          "c4_Bj_85dps": "-102.402021383740643983546417886717072386884260685870040432538803282240509448746962208"
+        }
+      },
+      "q2_evolution_grid": [
+        {
+          "grid_id": "Q2_2_nf3",
+          "Q2_GeV2": 2,
+          "n_f": 3,
+          "alpha_s_4L_85dps": "0.3589984336535773417459713312820940942019448559756296353469011946085506802012045499606",
+          "C_Bj_3L_85dps": "0.8087698551412400015826157583786924245995271063833346705957404459077323873786932387085",
+          "C_Bj_4L_85dps": "0.7788013684941596460789353550291772814551398426119353636179189786202977110993870642825",
+          "C_GLS_4L_85dps": "0.7806510133027905891224896360790566267744753668791308291181225279078784097142235073626",
+          "bjorken_sum_rule_arms": {
+            "D0_bare_tier1_K3": {
+              "Gamma1_pn_4L_85dps": "0.1634303542124839143459187857234250413389198312623809315937949682519895899265056105954"
+            },
+            "D1_self_dual_koszul": {
+              "Gamma1_pn_4L_85dps": "0.1652112329982351350077977309127469156425490089494861514186510027437004706323857810687"
+            },
+            "D3_pcac_a1_W5": {
+              "Gamma1_pn_4L_85dps": "0.1655793171375294100129625932404634860406853502519211827266888453829964208804542205659"
+            }
+          },
+          "gls_sum_rule_Nc_sweep": {
+            "Nc_2": {
+              "S_GLS_4L_85dps": "1.561302026605581178244979272158113253548950733758261658236245055815756819428447014725"
+            },
+            "Nc_3": {
+              "S_GLS_4L_85dps": "2.341953039908371767367468908237169880323426100637392487354367583723635229142670522088"
+            },
+            "Nc_4": {
+              "S_GLS_4L_85dps": "3.12260405321116235648995854431622650709790146751652331647249011163151363885689402945"
+            }
+          }
+        },
+        {
+          "grid_id": "Q2_3_nf3",
+          "Q2_GeV2": 3,
+          "n_f": 3,
+          "alpha_s_4L_85dps": "0.3170752663444080739596803923708931884864904041325740046411386023682215678137284538383",
+          "C_Bj_3L_85dps": "0.8417867664270829057632773352497810818589821968200604784197168516281033869304436517305",
+          "C_Bj_4L_85dps": "0.8235501584952233061659493812263817002970975316195209041563037953430830362995341301492",
+          "C_GLS_4L_85dps": "0.824824535054623290985563743054738173420377983576874500723893453590336619393962324141",
+          "bjorken_sum_rule_arms": {
+            "D0_bare_tier1_K3": {
+              "Gamma1_pn_4L_85dps": "0.1728208238448042074147972993353040949672880092913912461866876996324766595580405141357",
+              "pull_vs_world_Q2_3_sigma": "-0.353242",
+              "rel_err_vs_world_Q2_3_pct": "-1.80635"
+            },
+            "D1_self_dual_koszul": {
+              "Gamma1_pn_4L_85dps": "0.1747040293264561020614908058657891962673344672216757135406043681645988098151201822837",
+              "pull_vs_world_Q2_3_sigma": "-0.143997",
+              "rel_err_vs_world_Q2_3_pct": "-0.736347"
+            },
+            "D3_pcac_a1_W5": {
+              "Gamma1_pn_4L_85dps": "0.1750932630431886520712193280748319988309848627691863430870794381092736059088366134175",
+              "pull_vs_world_Q2_3_sigma": "-0.100749",
+              "rel_err_vs_world_Q2_3_pct": "-0.515191"
+            }
+          },
+          "gls_sum_rule_Nc_sweep": {
+            "Nc_2": {
+              "S_GLS_4L_85dps": "1.649649070109246581971127486109476346840755967153749001447786907180673238787924648282",
+              "pull_vs_CCFR_Q2_3_sigma": "-10.6294",
+              "rel_err_vs_CCFR_Q2_3_pct": "-34.014"
+            },
+            "Nc_3": {
+              "S_GLS_4L_85dps": "2.474473605163869872956691229164214520261133950730623502171680360771009858181886972423",
+              "pull_vs_CCFR_Q2_3_sigma": "-0.31908",
+              "rel_err_vs_CCFR_Q2_3_pct": "-1.02106"
+            },
+            "Nc_4": {
+              "S_GLS_4L_85dps": "3.299298140218493163942254972218952693681511934307498002895573814361346477575849296564",
+              "pull_vs_CCFR_Q2_3_sigma": "9.99123",
+              "rel_err_vs_CCFR_Q2_3_pct": "31.9719"
+            }
+          }
+        },
+        {
+          "grid_id": "Q2_5_nf3",
+          "Q2_GeV2": 5,
+          "n_f": 3,
+          "alpha_s_4L_85dps": "0.2776167880556761224760576017029549209277896645666817365227724591935442795933121479827",
+          "C_Bj_3L_85dps": "0.8697000519745785730715545573431242260815582440080859254786985348222070399910299554896",
+          "C_Bj_4L_85dps": "0.8589829466561896311993951525428047189168460163798182551194833470143155467964511555533",
+          "C_GLS_4L_85dps": "0.8598383045200933672736620477719777775196061870179505885052575172294282732941953022156",
+          "bjorken_sum_rule_arms": {
+            "D0_bare_tier1_K3": {
+              "Gamma1_pn_4L_85dps": "0.1802563438042507849346174462817515348323563083529437925808321895534449701183125285435",
+              "pull_vs_world_Q2_5_sigma": "-0.092957",
+              "rel_err_vs_world_Q2_5_pct": "-0.41086"
+            },
+            "D1_self_dual_koszul": {
+              "Gamma1_pn_4L_85dps": "0.1822205731557989163442824650835348061402404295461775445238929868514046513601504205215",
+              "pull_vs_world_Q2_5_sigma": "0.152572",
+              "rel_err_vs_world_Q2_5_pct": "0.67435"
+            },
+            "D3_pcac_a1_W5": {
+              "Gamma1_pn_4L_85dps": "0.1826265534370094452764896233802274417254137419835064131881743015368640285041475152096",
+              "pull_vs_world_Q2_5_sigma": "0.203319",
+              "rel_err_vs_world_Q2_5_pct": "0.898648"
+            }
+          },
+          "gls_sum_rule_Nc_sweep": {
+            "Nc_2": {
+              "S_GLS_4L_85dps": "1.719676609040186734547324095543955555039212374035901177010515034458856546588390604431"
+            },
+            "Nc_3": {
+              "S_GLS_4L_85dps": "2.579514913560280101820986143315933332558818561053851765515772551688284819882585906647"
+            },
+            "Nc_4": {
+              "S_GLS_4L_85dps": "3.439353218080373469094648191087911110078424748071802354021030068917713093176781208863"
+            }
+          }
+        },
+        {
+          "grid_id": "Q2_5_nf4",
+          "Q2_GeV2": 5,
+          "n_f": 4,
+          "alpha_s_4L_85dps": "0.2854128066833210856223329517584059540325275739318536092725036824066954218246144006213",
+          "C_Bj_3L_85dps": "0.8719403195294984421396689221645018040637049393792646920046915574825430783429586382064",
+          "C_Bj_4L_85dps": "0.8649643774810800834200729967657201717037299694120765402388815834755352147595641490403",
+          "C_GLS_4L_85dps": "0.8662036584553162096305463236996336711025663142347229326575849357386905883788508604593",
+          "bjorken_sum_rule_arms": {
+            "D0_bare_tier1_K3": {
+              "Gamma1_pn_4L_85dps": "0.1815115385149373356016862666635664481173279399729689324763988666089183783927949488429",
+              "pull_vs_world_Q2_5_sigma": "0.0639423",
+              "rel_err_vs_world_Q2_5_pct": "0.282618"
+            },
+            "D1_self_dual_koszul": {
+              "Gamma1_pn_4L_85dps": "0.1834894455559393032924303825406410792017598196465021655382913697170992517751850914582",
+              "pull_vs_world_Q2_5_sigma": "0.311181",
+              "rel_err_vs_world_Q2_5_pct": "1.37538"
+            },
+            "D3_pcac_a1_W5": {
+              "Gamma1_pn_4L_85dps": "0.1838982528350288742902011486028871738011897790375182468753747518808381745330258743122",
+              "pull_vs_world_Q2_5_sigma": "0.362282",
+              "rel_err_vs_world_Q2_5_pct": "1.60124"
+            }
+          },
+          "gls_sum_rule_Nc_sweep": {
+            "Nc_2": {
+              "S_GLS_4L_85dps": "1.732407316910632419261092647399267342205132628469445865315169871477381176757701720919"
+            },
+            "Nc_3": {
+              "S_GLS_4L_85dps": "2.598610975365948628891638971098901013307698942704168797972754807216071765136552581378"
+            },
+            "Nc_4": {
+              "S_GLS_4L_85dps": "3.464814633821264838522185294798534684410265256938891730630339742954762353515403441837"
+            }
+          }
+        },
+        {
+          "grid_id": "Q2_10_nf4",
+          "Q2_GeV2": 10,
+          "n_f": 4,
+          "alpha_s_4L_85dps": "0.2476824088044139031017334398943162480168814677655194875329872731922150210273568116069",
+          "C_Bj_3L_85dps": "0.8941719411809069261788121925948643163886868941837666399256294463953629845644666638692",
+          "C_Bj_4L_85dps": "0.8902156368670445845453887592631872630919601033602580819697596844511253983587945764795",
+          "C_GLS_4L_85dps": "0.8910255433987386509820732703846937190066835389368047165299811509066158425664395981629",
+          "bjorken_sum_rule_arms": {
+            "D0_bare_tier1_K3": {
+              "Gamma1_pn_4L_85dps": "0.1868104792111238949809923322606644249685717273352494458657000396701897542117274968538"
+            },
+            "D1_self_dual_koszul": {
+              "Gamma1_pn_4L_85dps": "0.1888461281025811534516333002749976575632177062814579150834090744880107532137160035321"
+            },
+            "D3_pcac_a1_W5": {
+              "Gamma1_pn_4L_85dps": "0.1892668698600283455276533300438845283303663996137792448779261423227370028785486474761"
+            }
+          },
+          "gls_sum_rule_Nc_sweep": {
+            "Nc_2": {
+              "S_GLS_4L_85dps": "1.782051086797477301964146540769387438013367077873609433059962301813231685132879196326"
+            },
+            "Nc_3": {
+              "S_GLS_4L_85dps": "2.673076630196215952946219811154081157020050616810414149589943452719847527699318794489"
+            },
+            "Nc_4": {
+              "S_GLS_4L_85dps": "3.564102173594954603928293081538774876026734155747218866119924603626463370265758392652"
+            }
+          }
+        }
+      ]
+    },
+    "pillar3_gottfried_sum_rule_and_chiral_pion_cloud": {
+      "symmetric_sea_SG_1_over_3_85dps": "0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "symmetric_sea_pull_vs_NMC_sigma": "3.78205",
+      "NMC_implied_dbar_minus_ubar_85dps": "0.1475",
+      "NMC_implied_dbar_minus_ubar_unc": "0.039",
+      "E866_implied_SG_85dps": "0.2546666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "QOU_21860_PL_orbital_85dps": "0.1633832273623282943311108341291669422966063757381387007941893182093745476870971094398",
+      "QOU_armA_DeltaSea_eq_PL_SG_85dps": "0.2244111817584478037792594439138887051355957495079075328038737878604169682086019270401",
+      "QOU_armA_pull_vs_NMC_SG_sigma": "-0.407262",
+      "QOU_armB_Npi_2_over_3_PL_DeltaSea_85dps": "0.1089221515748855295540738894194446281977375838254258005294595454729163651247314062932",
+      "QOU_armB_Npi_SG_85dps": "0.2607185656167429802972840737203702478681749441163827996470269696847224232501790624712",
+      "QOU_armB_pull_vs_E866_DeltaSea_sigma": "-0.756487",
+      "QOU_armB_pull_vs_NMC_SG_sigma": "0.989176"
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 79,
+      "max_rel_diff_flint_vs_mpmath": "2.53789173914e-115",
+      "worst_diff_quantity": "bck_nf4_c4_Bj",
+      "max_flint_arb_rel_radius": "8.24681667086e-119",
+      "worst_rad_quantity": "Q2_5_nf3_alpha_s"
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: Published JLab/COMPASS/SLAC Bjorken polarized DIS sum-rule data, CCFR GLS data, NMC/E866/SeaQuest Gottfried sea-asymmetry measurements, and SLAC/MARATHON F_2^n/F_2^p benchmarks enter strictly as post-derivation comparison targets.",
+      "bjorken_world_average": {
+        "Q2_3GeV2_Gamma1_pn": "0.176",
+        "Q2_3GeV2_Gamma1_pn_unc": "0.009",
+        "Q2_5GeV2_Gamma1_pn": "0.181",
+        "Q2_5GeV2_Gamma1_pn_unc": "0.008"
+      },
+      "ccfr_gls_1993": {
+        "Q2_3GeV2_S_GLS": "2.50",
+        "Q2_3GeV2_S_GLS_unc": "0.08"
+      },
+      "gottfried_nmc_e866_seaquest": {
+        "nmc1994_S_G": "0.235",
+        "nmc1994_S_G_unc": "0.026",
+        "e866_2001_int_dbar_minus_ubar": "0.118",
+        "e866_2001_int_dbar_minus_ubar_unc": "0.012",
+        "seaquest2021_note": "Nature 590, 561 (2021): dbar(x)/ubar(x) > 1 persists out to x = 0.45"
+      },
+      "nachtmann_slac_marathon2022": {
+        "marathon2022_F2n_over_F2p_x_to_1": "0.45",
+        "marathon2022_F2n_over_F2p_unc": "0.03",
+        "slac_callan_gross_R_avg": "0.18"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "evaluates proton-anchored q0 via qou_substrate.constants.q_at(WORK_DPS)"
+}

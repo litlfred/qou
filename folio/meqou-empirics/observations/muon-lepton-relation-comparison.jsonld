@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-muon-lepton-relation-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:muon-lepton-relation-comparison",
+  "kind": "remark",
+  "title": "The muon relation against experiment and its alternatives",
+  "uses": [
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation"
+  ],
+  "interprets": "papers/meqou-empirics/blocks/def-muon-lepton-relation",
+  "tags": [
+    "muon-mass"
+  ],
+  "text": "muon-lepton-relation-comparison.md",
+  "provenance": "authored"
+}

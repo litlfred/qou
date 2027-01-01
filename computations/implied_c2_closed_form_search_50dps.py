@@ -396,7 +396,10 @@ def main() -> int:
         "reading is not supported."
     )
 
-    out = w.save()
+    out = w.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "Evaluates implied c_2 closed-form search at proton-pinned Q_50_DIGIT_STR.",
+    })
     print(f"\n  Witness emitted: {out.name}")
     return 0
 

@@ -231,6 +231,17 @@ def _git_renamed_from(k: str, dropped: set[str]) -> str | None:
             for old_k in sorted(dropped):
                 if old_full in _baseline_key_candidates(old_k):
                     return old_k
+    # The five-paper split (PR 21664) moved folio/quantum-observable-universe/<chapter>/
+    # to folio/meqou-<paper>/<chapter>/. Where the move also rewrote the file's
+    # links, a short file can fall under git's rename-similarity threshold, so
+    # map the folder directly before asking git.
+    for cand in _baseline_key_candidates(k):
+        m = re.match(r"folio/meqou-[^/]+/(.+)$", cand)
+        if m:
+            old_full = f"folio/quantum-observable-universe/{m.group(1)}"
+            for old_k in sorted(dropped):
+                if old_full in _baseline_key_candidates(old_k):
+                    return old_k
     for cand in _baseline_key_candidates(k):
         if not (ROOT / cand).exists():
             continue

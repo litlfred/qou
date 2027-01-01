@@ -1,39 +1,9 @@
-import Mathlib.Data.Set.Basic
-import MathlibExt.MagicNumbers
+import MathlibContrib.Data.Set.MagicLadder
 
 /-!
-# QOU.LiftingDescent.MagicLadder — the magic numbers as a set
+# `QOU.LiftingDescent.MagicLadder` (import shim)
 
-The seven nuclear magic numbers `{2, 8, 20, 28, 50, 82, 126}` are defined
-once, as the finset `MagicNumbers.magicSet`. This module gives the same data
-as a `Set ℕ`, with a membership lemma for each number.
+This module moved to `MathlibContrib.Data.Set.MagicLadder` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.LiftingDescent.MagicLadder` lines keep working.
 -/
-
-namespace QOU.LiftingDescent.MagicLadder
-
-/-- The seven nuclear magic numbers, via coercion of the canonical
-    `MagicNumbers.magicSet : Finset ℕ`. -/
-def magicLadder : Set ℕ := (MagicNumbers.magicSet : Set ℕ)
-
-theorem two_mem_magicLadder : 2 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-theorem eight_mem_magicLadder : 8 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-theorem twenty_mem_magicLadder : 20 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-theorem twentyeight_mem_magicLadder : 28 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-theorem fifty_mem_magicLadder : 50 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-theorem eightytwo_mem_magicLadder : 82 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-theorem onetwentysix_mem_magicLadder : 126 ∈ magicLadder := by
-  unfold magicLadder MagicNumbers.magicSet; simp
-
-end QOU.LiftingDescent.MagicLadder

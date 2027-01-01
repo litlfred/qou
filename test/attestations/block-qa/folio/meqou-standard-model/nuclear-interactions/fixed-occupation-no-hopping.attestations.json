@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/fixed-occupation-no-hopping",
+    "path": "folio/meqou-standard-model/nuclear-interactions/fixed-occupation-no-hopping"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5f4ae4aa2ce1",
+          "ts": "840e777207c6",
+          "lean": "2d0c60fe840f",
+          "lean_statement": "7967d5950d56"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0e4eb8c14491bfb43156e0df11672f94e9675cae",
+        "evidence": "Independent review by a separate agent (2026-12-26) compared the statement with the Lean theorem statements and checked the proof line by line: match, proof correct. The title and one remark were narrowed after the review to what is proved."
+      },
+      {
+        "field_hash": {
+          "md": "c39c935e88b4",
+          "ts": "09e002795193"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "71912f609c5dd08c4653ea9865a38d51f040e0e4",
+        "evidence": "Independent agent review 2027-01-01 of the diff: only links, labels and matching nouns changed after the blocks it cites were relabelled; statement and proof unchanged and still in agreement with Lean. PASS."
+      }
+    ]
+  }
+}

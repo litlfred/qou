@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/ckm-three-plus-one-lines",
+    "path": "folio/meqou-annexes/appendix-standard-model/ckm-three-plus-one-lines"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ff39642f340e",
+          "ts": "4fb32d643a92",
+          "lean": "43c5c35a9f5b",
+          "lean_statement": "385991de2571"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "414e438bc5db1ef7c9dd6a7a3eb889857df99251",
+        "notes": "Narrative parts 1-4 match CkmCouplingLinePositivity.lean: trace_sum/trace_prod/trace_galois_swap/exactly_one_trace_positive/positivity_not_galois_invariant (part 1), marks_one_line (2), swap_and_reverse_fix_line/swap_moves_line (3), no_*_leaves_two/galois_moves_line/galois_orbit_full (4)."
+      },
+      {
+        "field_hash": {
+          "md": "88e9a8df388f",
+          "ts": "fc9254932c6c",
+          "lean": "43c5c35a9f5b",
+          "lean_statement": "385991de2571"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-chart-drain-w4-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against sibling ckm-three-plus-one-lines.lean and QOU.StandardModel.CkmCyclicSelectionRuleTexture.ThreePlusOneLinesPremise: zero-instance Z/5 eigenline selection-rule premise, nearest-neighbour texture under generation-2 middle-line labelling, and D_5/real no-go + S_5 uniqueness.",
+        "notes": "Coordinate-free phrasing of shared generation labelling (qou-x2v3 Wave 4, issue #22430)."
+      }
+    ]
+  }
+}

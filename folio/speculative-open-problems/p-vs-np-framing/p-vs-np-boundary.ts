@@ -14,10 +14,10 @@ export default conjecture({
   ],
   uses: [
     "sec:p-vs-np-boundary-intro",
-    "quantum-observable-universe:conj:p-bandwidth-bound",
-    "quantum-observable-universe:def:polynomial-observable-subcategory",
-    "quantum-observable-universe:def:computational-boundary",
-    "quantum-observable-universe:rem:aether-gm-torsion",
+    "meqou-standard-model:conj:p-bandwidth-bound",
+    "meqou-standard-model:def:polynomial-observable-subcategory",
+    "meqou-standard-model:def:computational-boundary",
+    "meqou-geometry-and-mass:rem:aether-gm-torsion",
   ],
   cites: ["cook1971", "freedman2003"],
 });

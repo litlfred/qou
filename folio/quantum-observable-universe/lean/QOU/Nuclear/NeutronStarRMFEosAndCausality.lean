@@ -53,7 +53,7 @@ direct-URCA, relativistic TOV, and GW170817 tidal deformability laws backing
 -- Ref: [lattimer1991] J. M. Lattimer, C. J. Pethick, M. Prakash, P. Haensel, Phys. Rev. Lett. 66 (1991) 2701
 -- Ref: [hinderer2008] T. Hinderer, Astrophys. J. 677 (2008) 1216–1220
 -- Ref: [abbott2018-gw170817] B. P. Abbott et al. (LIGO/Virgo), Phys. Rev. Lett. 121 (2018) 161101
--- Ref: [riley2021-nicer] T. E. Riley et al., Astrophys. J. Lett. 918 (2021) L27; M. C. Miller et al., L28
+-- Ref: [riley2021] T. E. Riley et al., Astrophys. J. Lett. 918 (2021) L27; M. C. Miller et al., L28
 -- Ref: [fonseca2021] E. Fonseca et al., Astrophys. J. Lett. 915 (2021) L12
 -/
 

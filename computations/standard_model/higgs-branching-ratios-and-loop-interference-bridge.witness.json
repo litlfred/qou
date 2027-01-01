@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T13:42:33.285504+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:11:38.573444+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_fermion_bottom_tau_ratio_defect",
@@ -102,11 +102,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 14,
   "computation": "higgs-branching-ratios-and-loop-interference-bridge",
   "scriptFile": "higgs_branching_ratios_and_loop_interference_probe.py",
-  "scriptHash": "3374c08ae6ea",
-  "scriptCommitSha": "a374dd31f3f5a1161a5d6931b3c9b428ca5c6403",
+  "scriptHash": "ac72dd553ec8",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 105,
     "output_dps": 85,
@@ -138,9 +138,9 @@
       "SU(3)_c x SU(2)_L x U(1)_Y QOU gauge substrate (N_c = 3, Q_t = +2/3)",
       "Custodial 1-loop Higgs m_H & torus-link Plancherel M_W"
     ],
-    "A_half_tau_t_rel_diff_vs_substrate": "1.0182924407527576161e-11",
-    "A_1_tau_W_rel_diff_vs_substrate": "9.2811913693425061958e-11",
-    "yt_sign_flip_boost_rel_diff_vs_substrate": "7.6465656990959830283e-11"
+    "A_half_tau_t_rel_diff_vs_substrate": "5.5284e-86",
+    "A_1_tau_W_rel_diff_vs_substrate": "8.20345e-86",
+    "yt_sign_flip_boost_rel_diff_vs_substrate": "6.1327e-86"
   },
   "precision": {
     "work_dps": 105,
@@ -164,62 +164,62 @@
     "alpha_em_inv_0": "137.0359991736957606848708"
   },
   "total_width_and_branching_ratios_85dps": {
-    "Gamma_H_total_MeV": "4.056560875497861025923765",
+    "Gamma_H_total_MeV": "4.056560875498105306182835",
     "lhchwg_SM_Gamma_H_MeV": "4.07",
-    "rel_diff_Gamma_H_percent": "-0.330199619217",
+    "rel_diff_Gamma_H_percent": "-0.330199619211",
     "simplex_sum_residual": "0e-89",
     "channels": {
       "bb": {
         "partial_width_MeV": "2.405196435550834894491402",
-        "BR_percent": "59.29151587687305555992797",
+        "BR_percent": "59.29151587686948511015448",
         "lhchwg_SM_BR_percent": "58.24",
-        "rel_diff_vs_lhchwg_percent": "1.80548742595"
+        "rel_diff_vs_lhchwg_percent": "1.80548742594"
       },
       "WW": {
         "partial_width_MeV": "0.8082850450883902511664448",
-        "BR_percent": "19.92537693617600562034760",
+        "BR_percent": "19.92537693617480574281847",
         "lhchwg_SM_BR_percent": "21.37",
-        "rel_diff_vs_lhchwg_percent": "-6.76005177269"
+        "rel_diff_vs_lhchwg_percent": "-6.76005177270"
       },
       "gg": {
         "partial_width_MeV": "0.3607931190507272884771334",
-        "BR_percent": "8.894063965117920494021464",
+        "BR_percent": "8.894063965117384906286861",
         "lhchwg_SM_BR_percent": "8.19",
-        "rel_diff_vs_lhchwg_percent": "8.59662961072"
+        "rel_diff_vs_lhchwg_percent": "8.59662961071"
       },
       "tautau": {
         "partial_width_MeV": "0.2591369059581742756974307",
-        "BR_percent": "6.388093607158562542904293",
+        "BR_percent": "6.388093607158177861098888",
         "lhchwg_SM_BR_percent": "6.27",
-        "rel_diff_vs_lhchwg_percent": "1.88347060859"
+        "rel_diff_vs_lhchwg_percent": "1.88347060858"
       },
       "cc": {
         "partial_width_MeV": "0.1191829804855535731767701",
-        "BR_percent": "2.938030123137897351627109",
+        "BR_percent": "2.938030123137720427680529",
         "lhchwg_SM_BR_percent": "2.89",
-        "rel_diff_vs_lhchwg_percent": "1.66194197709"
+        "rel_diff_vs_lhchwg_percent": "1.66194197708"
       },
       "ZZ": {
-        "partial_width_MeV": "0.08758324444483334494411369",
-        "BR_percent": "2.159051648253257588742485",
+        "partial_width_MeV": "0.08758324444504870911141627",
+        "BR_percent": "2.159051648258436607048650",
         "lhchwg_SM_BR_percent": "2.62",
-        "rel_diff_vs_lhchwg_percent": "-17.5934485400"
+        "rel_diff_vs_lhchwg_percent": "-17.5934485398"
       },
       "gamgam": {
         "partial_width_MeV": "0.009181173644087863547911016",
-        "BR_percent": "0.2263289995114657232644201",
+        "BR_percent": "0.2263289995114520940577269",
         "lhchwg_SM_BR_percent": "0.227",
-        "rel_diff_vs_lhchwg_percent": "-0.295594928870"
+        "rel_diff_vs_lhchwg_percent": "-0.295594928876"
       },
       "Zgam": {
-        "partial_width_MeV": "0.006284689833501808359925108",
-        "BR_percent": "0.1549265505039534121661080",
+        "partial_width_MeV": "0.006284689833530724451692733",
+        "BR_percent": "0.1549265505046569055356037",
         "lhchwg_SM_BR_percent": "0.153",
-        "rel_diff_vs_lhchwg_percent": "1.25918333592"
+        "rel_diff_vs_lhchwg_percent": "1.25918333638"
       },
       "mumu": {
         "partial_width_MeV": "0.0009172814417577260626338805",
-        "BR_percent": "0.02261229326788170699855488",
+        "BR_percent": "0.02261229326788034531879038",
         "lhchwg_SM_BR_percent": "0.0218",
         "rel_diff_vs_lhchwg_percent": "3.72611590771"
       }
@@ -240,7 +240,7 @@
   "comparison_boundary_experimental": {
     "source": "LHCHWG CERN-2017-002-M (m_H=125.09-125.25 GeV), PDG 2024 (PRD 110, 030001), ATLAS & CMS Run-2",
     "m_p_GeV": "0.93827208943",
-    "M_Z_GeV": "91.1876",
+    "M_Z_GeV": "91.1880",
     "m_mu_GeV": "0.1056583755",
     "m_b_mb_MSbar_GeV": "4.183",
     "lhchwg_Gamma_H_MeV": "4.07",

@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/strands-split",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/strands-split"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e2c443081c04",
+          "ts": "1f5418a82738",
+          "lean": "b1f6a75453df",
+          "lean_statement": "b0d8ac06e072"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_tree": "19e58574cbb1ffbde4a8284a9ae0839a59572c09",
+        "evidence": "Fresh reviewer compared statement, narrative proof and Lean item by item; statement and Lean agree, examples checked by hand."
+      },
+      {
+        "field_hash": {
+          "md": "e2c443081c04",
+          "ts": "1f5418a82738",
+          "lean": "b1f6a75453df",
+          "lean_statement": "b0d8ac06e072"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave3-20261230",
+          "version": "v1"
+        },
+        "reviewed_tree": "ad46b8877c22d3de9dbfca9f0ba3911b5014a1ad",
+        "evidence": "Cold 3-round-trip independent verification (RT-1/RT-2/RT-3): all 4 items of strands-split.md match MathlibExt.StrandsSplit.strands_split over R-linear braided monoidal C for DualClosed S, T: (1) Separated R S T extends to Generated S and Generated T, (2) Separated R S T ↔ sideBySide bijective on Generated S/T via snake-identity bend_sideBySide, (3) Generated (S ∨ T) decomposes into SumOf sorted X ⊗ Y via sort_words, (4) split_three bijectivity for three independent DualClosed families; -proof.md matches step-by-step (0 sorry)."
+      }
+    ]
+  }
+}

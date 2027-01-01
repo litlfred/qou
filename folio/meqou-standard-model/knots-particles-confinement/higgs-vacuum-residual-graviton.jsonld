@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-higgs-vacuum-residual-graviton",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-vacuum-residual-graviton",
+  "kind": "remark",
+  "title": "Graviton candidate 3: the symmetric square of the Higgs-vacuum residual",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-higgs-vacuum-residual-idempotent",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity",
+    "papers/meqou-standard-model/blocks/conj-g-action-on-aether",
+    "papers/meqou-standard-model/blocks/def-higgs-bidoublet-vacuum"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-higgs-vacuum-residual-idempotent",
+  "tags": [
+    "graviton",
+    "categorical-higgs",
+    "residual",
+    "interpretation",
+    "open-problem"
+  ],
+  "text": "higgs-vacuum-residual-graviton.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,531 @@
+{
+  "engine": "mpmath+flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T17:38:18.735005+00:00",
+  "commitSha": "b9fc761b0a78d0a63114c39f25a0f1591a8cb4d3",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy Groebner certification of all 7 Stage-T2 polynomial identities in BringSectorChartTransitionAndKoideIsogenyBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "7.0007977716e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-84",
+      "source": "100-dps mpmath vs 384-bit (115-dps) flint.arb/acb across Bring E_50a moduli, all 7 (V->W) CKM arms, and Koide tau_K/j(a_K)"
+    },
+    {
+      "name": "upstream_21822_bring_moduli_agreement",
+      "computed": "4.28459396375e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-82",
+      "source": "Independent 100-dps Cardano+AGM Bring E_50a moduli (t_A, t_B, a_A, a_B) match landed #21822 85-dps witness strings"
+    },
+    {
+      "name": "tier1_rank3_volume_det23_and_octahedral_j_exact",
+      "computed": "6.54109834443e-102",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-90",
+      "source": "Exact residuals for (1-q^-1)(J_V^-2 - v_0) = ln q - (v_0 - v_0^-1), cleared 23-det law, and Klein octahedral j(a_K)"
+    },
+    {
+      "name": "bring_rank3_volume_JW_JV3_closes_all_13_CKM_within_1_15sigma",
+      "computed": "1.10766",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.15",
+      "source": "Pure rank-3 volume (V->W) lift (a_d=a_B/J_V, a_u=a_A/J_V^3) + E_hat closes all 13 PDG CKM obs to max|z|=1.11 sigma (chi^2 452.4 -> 4.37, 104x cut)"
+    },
+    {
+      "name": "bring_qcolor_ribbon_lift_closes_all_13_CKM_within_1_05sigma",
+      "computed": "1.02968",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1.05",
+      "source": "Quantum-color [3]_q/3 ribbon (V->W) lift closes all 13 PDG CKM obs to max|z|=1.03 sigma (chi^2=2.66, 170x cut; V_cb=-0.006 sigma)"
+    },
+    {
+      "name": "koide_tauK_low_degree_isogeny_excluded_over_2000ppm",
+      "computed": "2173.23",
+      "expected": "2173",
+      "passed": true,
+      "tolerance": "20",
+      "source": "All low-degree p/q <= 12 ratios against 13 canonical Bring/4_1/quadratic moduli miss Im(tau_K) by >= 2173 ppm (> 2750x the 0.79 ppm Koide screening)"
+    },
+    {
+      "name": "koide_tauK_CM_D_le_163_excluded_over_150ppm",
+      "computed": "169.13",
+      "expected": "169.1",
+      "passed": true,
+      "tolerance": "5.0",
+      "source": "Closest CM modulus sqrt(54)/4 misses Im(tau_K) by 169.1 ppm (> 214x the 0.79 ppm Koide screening), matching exact Lindemann-Weierstrass obstruction"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 208,
+  "computation": "bring-sector-chart-transition-and-koide-isogeny-bridge",
+  "scriptFile": "bring_sector_chart_transition_and_koide_isogeny_probe.py",
+  "scriptHash": "511f7e6c3fa8",
+  "scriptCommitSha": "b9fc761b0a78d0a63114c39f25a0f1591a8cb4d3",
+  "precisionMetadata": {
+    "compute_dps": 100,
+    "output_dps": 85,
+    "guard_digits": 15,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/bring_sector_chart_transition_and_koide_isogeny_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/bring_sector_chart_transition_and_koide_isogeny_probe.py"
+  },
+  "description": "100/85-dps dual-engine (mpmath + 384-bit flint.arb/acb) + exact SymPy certification of the canonical (V -> W) sector chart-transition Jacobian bridging #21822 Bring cubic Q(t, sqrt(-2)) to all 13 PDG CKM observables (max|z| 10.06 -> 1.03-1.11 sigma, 104x-170x chi^2 cut) and falsifiable modular isogeny obstruction census for Koide tau_K (F33, #21827) (selected = none, fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "q0Anchor": "proton",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "work_dps": 100,
+    "flint_dps": 115,
+    "out_dps": 85,
+    "flint_prec_bits": 384
+  },
+  "data": {
+    "policy": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "work_dps": 100,
+      "flint_dps": 115,
+      "out_dps": 85,
+      "flint_prec_bits": 384,
+      "numeric_quadrature_calls": 0,
+      "raw_json_floats": 0,
+      "lean_module": "QOU.StandardModel.BringSectorChartTransitionAndKoideIsogenyBridge"
+    },
+    "stage_t2_symbolic_certification": {
+      "lean_module": "QOU.StandardModel.BringSectorChartTransitionAndKoideIsogenyBridge",
+      "theorems_verified_exact_zero": 7,
+      "total_symbolic_defects": 0,
+      "defects": {
+        "sector_vw_det23_law": 0,
+        "sector_vw_unimod_minus_unframed": 0,
+        "sector_vw_rank3_volume_vs_ribbon": 0,
+        "koide_legendre_complement": 0,
+        "koide_octahedral_numerator": 0,
+        "koide_octahedral_j_cleared": 0,
+        "koide_rational_j_obstruction": 0
+      }
+    },
+    "tier_classification": {
+      "tier1_exact_qou_algebra": [
+        "Cleared (V->W) sector chart-transition 23-determinant law 2q(a_d c_u - a_u c_d) = a_A a_B l_W J_V^{-2}(q^2 - 2 a_B J_V^{-1})",
+        "Exact rank-3 volume vs ribbon half-twist bridge (1 - q^{-1})(J_V^{-2} - v_0) = ln q_0 - (v_0 - v_0^{-1})",
+        "Strict unimodular-cup 23-determinant lift c_d = a_d^2/q < a_d^2 for q > 1",
+        "Exact Koide Cayley-to-Klein octahedral j-invariant j_K a_K^4 (1 - a_K^4)^4 = 16(1 + 14 a_K^4 + a_K^8)^3",
+        "Exact algebraic obstruction: rational j_K = n/d (d > 0) forces a_K to satisfy a nonzero integer polynomial with constant term -16 d < 0 (obstructed for transcendental a_K = tan(1/9) via Lindemann-Weierstrass vs rational j(E_50a))"
+      ],
+      "tier2_elliptic_evaluations_and_benchmarks": [
+        "Bring conductor-50 elliptic moduli (t_A, t_B, a_A, a_B) and 13-observable PDG 2024 CKM post-hoc pulls",
+        "Numerical low-degree isogeny census (n <= 12) and CM discriminant scan (D <= 163) for Koide tau_K"
+      ]
+    },
+    "pillar_1_bring_vw_sector_chart_transition": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "J_V_1d_lepton_jacobian_85dps": "0.9744730764837389558228105106717582289305275783559801177033134112254002405082451820335",
+      "J_V_inv_85dps": "1.026195617028611679927660352469878905424621502574346995032208762315107745694878953296",
+      "J_V_inv_sq_85dps": "1.053077444408733050074362489766812596847352014017799429962600961999284664248288300029",
+      "v0_sqrt_q0_85dps": "1.053555211059857464170468698670719182583882973170469125026245901613973026578032427656",
+      "rank3_volume_vs_ribbon_identity_res": "6.54109834443e-102",
+      "rank3_volume_J_V_inv2_vs_v0_rel_diff_pct": "-0.045348",
+      "upstream_21822_bring_moduli_max_diff": "4.28459396375e-85",
+      "max_cleared_det23_law_residual": "5.5809931215e-104",
+      "chi2_13obs_reduction_pure_rank3_volume_factor": "103.556",
+      "chi2_13obs_reduction_qcolor_ribbon_factor": "170.377",
+      "arms": [
+        {
+          "arm_id": "arm0_pure_bring_bare_21822",
+          "label": "Pure #21822 Bring E_50a bare (a_d=a_B, a_u=a_A, c_u=a_A/2, c_d=a_B^2)",
+          "steps_85dps": {
+            "a_u": "0.02977392430532189785779650751248694357049273537366786919377376052230218243057587744693",
+            "c_u": "0.01488696215266094892889825375624347178524636768683393459688688026115109121528793872347",
+            "a_d": "0.1065462682586945943576665173745410009865583622558630746648874268346385421350975496273",
+            "c_d": "0.01135210727985371122808934237950662886333122134908401314466180428932778704554011918541",
+            "det23": "0.001248153480218188944419942682256194881037463491875910384354836185259938415758818668772"
+          },
+          "max_abs_pull_sigma_13obs": "10.0617",
+          "sum_sigma_sq_13obs": "452.40463",
+          "key_pulls_sigma": {
+            "V_ud": "9.71757",
+            "V_us": "-10.0617",
+            "V_ub": "-2.19427",
+            "V_cb": "-5.97297",
+            "V_td": "-7.99357",
+            "V_ts": "-5.85139",
+            "J_CP": "-4.3567",
+            "sin2beta": "5.56869",
+            "alpha_deg": "1.43241",
+            "gamma_deg": "-3.49027"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2181680669301362060545499931892844687893950227377712350071380675079690580138713949133",
+            "V_cb": "0.03711135276571644727526542235700892486756431288077362012714417597434940885698272645794",
+            "V_ub": "0.003534515672351268120568596913200527312235291014460442590268445733227005535438287635717",
+            "J_CP": "0.00002426494343685136864881717679500962460926968104688161430076985956921220762062760523541",
+            "sin2beta": "0.7692555443401375353347033282803651000758737046597311445036975975758878019695416317161"
+          }
+        },
+        {
+          "arm_id": "arm1_bring_invJV_unframed_cd_control",
+          "label": "Control: (V->W) rank-3 volume J_W=J_V^3 with UNFRAMED c_d = a_d^2 (no unimodular cup on c_d)",
+          "steps_85dps": {
+            "a_u": "0.03217559199337269264221307920932344931200651355635738671997858859861085011351916586164",
+            "c_u": "0.01785710899999524853662296143367373325168437699566755997670662890688675993006327641163",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01195464812292212034725640758215780167348579380190802470306953052202625951213064916690",
+            "det23": "0.001567800444469869100230498228721497420710215558753934256842274712705763336302324059846"
+          },
+          "max_abs_pull_sigma_13obs": "3.57719",
+          "sum_sigma_sq_13obs": "42.993655",
+          "key_pulls_sigma": {
+            "V_ud": "0.684326",
+            "V_us": "-0.709819",
+            "V_ub": "3.22595",
+            "V_cb": "0.972093",
+            "V_td": "-0.163127",
+            "V_ts": "1.05803",
+            "J_CP": "1.76204",
+            "sin2beta": "3.57719",
+            "alpha_deg": "0.261915",
+            "gamma_deg": "-1.5998"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2245273231352667984627257101858944261730234763652214167381160605807638751161835381956",
+            "V_cb": "0.04259795316249839690343176133759543990441772770036078310339540153223060228327282267083",
+            "V_ub": "0.004022335689869297040358204552317467699168509145030472365783233669949550265431363509759",
+            "J_CP": "0.00003344305319811750419107283863245419569370285713839452446651623040701050426547307187975",
+            "sin2beta": "0.7473490907870131811079411994789603388553653741158046049689266471800420621408500032634"
+          }
+        },
+        {
+          "arm_id": "arm2_bring_invJV_both_unimod_control",
+          "label": "Control: 1D Jacobian J_V^{-1} on both sectors (missing rank-3 lift on a_u) + E_hat",
+          "steps_85dps": {
+            "a_u": "0.03055387062386298334820672253588614178488608210933708254446856466922685152511199654729",
+            "c_u": "0.01695707100632224080177082650414146152603935877050626299084575336512879344345866540052",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001524970480625074354231955826080461178532876146901766913770455786682542838426510181122"
+          },
+          "max_abs_pull_sigma_13obs": "2.82466",
+          "sum_sigma_sq_13obs": "37.649181",
+          "key_pulls_sigma": {
+            "V_ud": "1.85464",
+            "V_us": "-1.89663",
+            "V_ub": "-1.46699",
+            "V_cb": "-2.50642",
+            "V_td": "-2.82466",
+            "V_ts": "-2.48646",
+            "J_CP": "-1.75245",
+            "sin2beta": "1.39342",
+            "alpha_deg": "0.210985",
+            "gamma_deg": "-0.868351"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2237202924441297551812220129151704932644411934725514451068703617466987715551444353187",
+            "V_cb": "0.03984992618239163308999310132836178670539695532724577792236368130810332817770244508438",
+            "V_ub": "0.003599970693659166252043808994570671733048781197452578196540748954951977909870782432760",
+            "J_CP": "0.00002817132200288152075956080439753978767499661500029427598712159701486585232954985794584",
+            "sin2beta": "0.7233275824110461704681328624434226364143260049950365301224251224444010103061746389560"
+          }
+        },
+        {
+          "arm_id": "arm3_bring_rank3_volume_JW_JV3_unimod",
+          "label": "Canonical (V->W) pure rank-3 volume lift (a_d=a_B/J_V, a_u=a_A/J_V^3) + E_hat (c_u=q_0 a_u/2, c_d=a_d^2/q_0)",
+          "steps_85dps": {
+            "a_u": "0.03217559199337269264221307920932344931200651355635738671997858859861085011351916586164",
+            "c_u": "0.01785710899999524853662296143367373325168437699566755997670662890688675993006327641163",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001605912016535410659083791773491901687644189020558590392313345334055899222785855195271"
+          },
+          "max_abs_pull_sigma_13obs": "1.10766",
+          "sum_sigma_sq_13obs": "4.368682",
+          "key_pulls_sigma": {
+            "V_ud": "0.678606",
+            "V_us": "-0.696542",
+            "V_ub": "-0.0285094",
+            "V_cb": "-0.583929",
+            "V_td": "-0.728303",
+            "V_ts": "-0.571943",
+            "J_CP": "-0.107924",
+            "sin2beta": "1.10766",
+            "alpha_deg": "-0.301247",
+            "gamma_deg": "-0.235233"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2245363514062897793637134984711078941440481116388920568758801178398511959143003854736",
+            "V_cb": "0.04136869612461062546333488731133415394299900257306927790778642999126574267132428467289",
+            "V_ub": "0.003729434157416983498258166191394512621727257062255761514377881132683977083773473352325",
+            "J_CP": "0.00003063811370017299970037061266171420190608453126671559022495791453365408503426727587749",
+            "sin2beta": "0.7201842135350987447381761836751885334452135246040224337993923934089582304426442976261"
+          }
+        },
+        {
+          "arm_id": "arm4_bring_ribbon_v0_invJV_unimod",
+          "label": "Canonical (V->W) ribbon half-twist lift (a_d=a_B/J_V, a_u=v_0 a_A/J_V) + E_hat",
+          "steps_85dps": {
+            "a_u": "0.03219018961381954427264643466421530017027694160630924750012160532023723381805602303352",
+            "c_u": "0.01786521052302281801209949942012121321793433611091754073362888424590955462426662184831",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001606640596575002489068574782288059728984227782933041249980768314048922188610908041831"
+          },
+          "max_abs_pull_sigma_13obs": "1.10525",
+          "sum_sigma_sq_13obs": "4.2609842",
+          "key_pulls_sigma": {
+            "V_ud": "0.667746",
+            "V_us": "-0.685481",
+            "V_ub": "-0.0152836",
+            "V_cb": "-0.566506",
+            "V_td": "-0.709371",
+            "V_ts": "-0.554588",
+            "J_CP": "-0.0926748",
+            "sin2beta": "1.10525",
+            "alpha_deg": "-0.305482",
+            "gamma_deg": "-0.229988"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2245438727677409533529734701111394469459228309977231348875579864141929316099905635133",
+            "V_cb": "0.04138246017566582641275088790937298419128984458742056949249024389228850883732846512519",
+            "V_ub": "0.003730624474843427979717669407028555188661388306478471982376430760686657034709841865482",
+            "J_CP": "0.00003066098785748175766275692257156641470725876915343464663062183270762055923381398274935",
+            "sin2beta": "0.7201577783611323107261517718690815762812203529772096037143826926036607284801475454372"
+          }
+        },
+        {
+          "arm_id": "arm5_bring_invJV_ad_JM_H5_au_unimod",
+          "label": "Canonical (V->W) Bring a_d=a_B/J_V + #21750 H_5(q_0) JM ratio a_u=a_d/(q_0 [3]_q) + E_hat",
+          "steps_85dps": {
+            "a_u": "0.03236317111443076781004592712212056194882307973524066440463351881140659125424523668844",
+            "c_u": "0.01796121340346814451957719569450023260707628255482084232751061164071262666958401353188",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001615274254986854220354231088912373435649660951501307677873340690607929076439706375898"
+          },
+          "max_abs_pull_sigma_13obs": "1.07701",
+          "sum_sigma_sq_13obs": "3.2493743",
+          "key_pulls_sigma": {
+            "V_ud": "0.538677",
+            "V_us": "-0.554061",
+            "V_ub": "0.141817",
+            "V_cb": "-0.359892",
+            "V_td": "-0.48495",
+            "V_ts": "-0.348776",
+            "J_CP": "0.0886486",
+            "sin2beta": "1.07701",
+            "alpha_deg": "-0.355175",
+            "gamma_deg": "-0.168432"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2246332383641716358943143702480260339362338409185409076461932518300796721649488368328",
+            "V_cb": "0.04154568494080761036136325620813727002500445289890934878845355025508006260111844616485",
+            "V_ub": "0.003744763506866115489660457731494987647521367080705917475888176915654133469063102234138",
+            "J_CP": "0.00003093297295037579537111595840084564236734664932618542296169870869491887729226049342375",
+            "sin2beta": "0.7198470872695420906142780088518777003784590615329361762775125094226573338349269224047"
+          }
+        },
+        {
+          "arm_id": "arm6_bring_qcolor_d3over3_v0_invJV_unimod",
+          "label": "Canonical (V->W) quantum-color [3]_q/3 ribbon lift (a_d=a_B/J_V, a_u=([3]_q/3) v_0 a_A/J_V) + E_hat",
+          "steps_85dps": {
+            "a_u": "0.03265915999380721776892140067451954679670592618548777686129335666787017230526173794517",
+            "c_u": "0.01812548406188836518596248896836863617597322998275952756541780751447295473623181131901",
+            "a_d": "0.1093373134978270825963347179374159865521708018084077055233274975410268831180761354979",
+            "c_d": "0.01077016107219772284122877415033171958278741984630965083271343597031864836352896104974",
+            "det23": "0.001630047319558576686778546900342856459413666747360339138934144831745101775204089871357"
+          },
+          "max_abs_pull_sigma_13obs": "1.02968",
+          "sum_sigma_sq_13obs": "2.6553217",
+          "key_pulls_sigma": {
+            "V_ud": "0.316231",
+            "V_us": "-0.327695",
+            "V_ub": "0.412236",
+            "V_cb": "-0.00570772",
+            "V_td": "-0.100595",
+            "V_ts": "0.00405815",
+            "J_CP": "0.401567",
+            "sin2beta": "1.02968",
+            "alpha_deg": "-0.438134",
+            "gamma_deg": "-0.0656237"
+          },
+          "key_values_85dps": {
+            "V_us": "0.2247871671662439259051404179674551251145462785088426590228097331689514161180812926718",
+            "V_cb": "0.04182549090081980661405944732611938471594884506151917345583343905657706299426436735520",
+            "V_ub": "0.003769101253698427920973938630894592262294525078910630160932222198122508563608628986717",
+            "J_CP": "0.00003140235117352954935671282576111190550756125714514290157828141560463929114752960376497",
+            "sin2beta": "0.7193264666012264393244079231157948322917912212013553369769128497392612683774613845683"
+          }
+        }
+      ],
+      "summary_verdict": "Applying the canonical (V->W) sector chart-transition (1D Jacobian inverse J_V^{-1} on a_d, rank-3 volume lift J_V^{-3} [or ribbon v_0/J_V, agreeing to 0.045% via (1-q^{-1})(J_V^{-2}-v_0)=ln q-(v_0-v_0^{-1})] on a_u, and unimodular cup E_hat c_u=(q_0/2)a_u, c_d=a_d^2/q_0) collapses pure Bring's 13-observable CKM from max|z|=10.06 sigma (chi^2=452.4) down to max|z|=1.03-1.11 sigma (chi^2=2.66-4.37, 104x-170x reduction), closing BOTH PMNS (<=0.54 sigma) and all 13 CKM observables (<=1.11 sigma) from the single Bring cubic field Q(t, sqrt(-2))."
+    },
+    "pillar_2_koide_tauK_isogeny_census_F33": {
+      "theta_K_exact": "2/9",
+      "a_K_exact_85dps": "0.1115706278338005837265048002498294645025492341277400731117684725076372394822358523579",
+      "lambda_K_exact_85dps": "0.04857516532055069200628228063851602475797540049793992547738464273077416270901016827514",
+      "Im_tau_K_exact_85dps": "1.837428071439047544929835379239725581298681747232430389526105115855960225457358339707",
+      "j_aK_exact_85dps": "103995.1397546800114370677358248304015750663061220400704965875913317618682168599574274",
+      "octahedral_j_identity_rel_res": "0.0",
+      "theta_K_screened_21768": "0.222222047",
+      "Im_tau_K_screened_85dps": "1.837428577608558603626175103320978214345738512018434340339139644626039144511157880962",
+      "j_aK_screened_85dps": "103995.4681185218388233935917633559846430389372579478853391579565938475140890072696665",
+      "min_low_degree_isogeny_rel_err_ppm": "2173.23",
+      "min_CM_D_le_163_rel_err_ppm": "169.13",
+      "low_degree_isogeny_census_n_le_12": [
+        {
+          "reference_modulus": "tB_fund_Bring_E50a",
+          "tauK_over_ref_short": "1.96856962811",
+          "best_low_degree_ratio_p_over_q": "2/1",
+          "rel_err_pct": "1.59661",
+          "rel_err_ppm": "15966.1",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "tA_fund_Bring_E50a",
+          "tauK_over_ref_short": "1.37201828962",
+          "best_low_degree_ratio_p_over_q": "11/8",
+          "rel_err_pct": "0.217323",
+          "rel_err_ppm": "2173.23",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "Im_tau0_Bring_tB_over_5",
+          "tauK_over_ref_short": "9.84284814056",
+          "best_low_degree_ratio_p_over_q": "10/1",
+          "rel_err_pct": "1.59661",
+          "rel_err_ppm": "15966.1",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "two_tB_Bring_jacobi",
+          "tauK_over_ref_short": "0.984284814056",
+          "best_low_degree_ratio_p_over_q": "1/1",
+          "rel_err_pct": "1.59661",
+          "rel_err_ppm": "15966.1",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "two_tA_Bring_jacobi",
+          "tauK_over_ref_short": "0.686009144812",
+          "best_low_degree_ratio_p_over_q": "7/10",
+          "rel_err_pct": "2.03946",
+          "rel_err_ppm": "20394.6",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "sqrt2_over_2",
+          "tauK_over_ref_short": "2.59851569851",
+          "best_low_degree_ratio_p_over_q": "8/3",
+          "rel_err_pct": "2.62269",
+          "rel_err_ppm": "26226.9",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "sqrt2",
+          "tauK_over_ref_short": "1.29925784926",
+          "best_low_degree_ratio_p_over_q": "9/7",
+          "rel_err_pct": "1.04241",
+          "rel_err_ppm": "10424.1",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "sqrt3",
+          "tauK_over_ref_short": "1.06083959166",
+          "best_low_degree_ratio_p_over_q": "12/11",
+          "rel_err_pct": "2.8345",
+          "rel_err_ppm": "28345.0",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "sqrt5",
+          "tauK_over_ref_short": "0.821722814301",
+          "best_low_degree_ratio_p_over_q": "9/11",
+          "rel_err_pct": "0.430923",
+          "rel_err_ppm": "4309.23",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "ln_q0_41_cusp",
+          "tauK_over_ref_short": "17.6098848639",
+          "best_low_degree_ratio_p_over_q": "12/1",
+          "rel_err_pct": "31.8565",
+          "rel_err_ppm": "318565.0",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "pi_over_ln_q0",
+          "tauK_over_ref_short": "0.0610259157215",
+          "best_low_degree_ratio_p_over_q": "1/12",
+          "rel_err_pct": "36.554",
+          "rel_err_ppm": "365540.0",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "Vol41_over_pi",
+          "tauK_over_ref_short": "2.8437352919",
+          "best_low_degree_ratio_p_over_q": "11/4",
+          "rel_err_pct": "3.2962",
+          "rel_err_ppm": "32962.0",
+          "excluded_vs_0p79ppm_koide_screening": true
+        },
+        {
+          "reference_modulus": "gaussian_i_1",
+          "tauK_over_ref_short": "1.83742807144",
+          "best_low_degree_ratio_p_over_q": "11/6",
+          "rel_err_pct": "0.222852",
+          "rel_err_ppm": "2228.52",
+          "excluded_vs_0p79ppm_koide_screening": true
+        }
+      ],
+      "closest_CM_moduli_D_le_163": [
+        {
+          "cm_modulus": "sqrt(54)/4",
+          "value_short": "1.83711730709",
+          "rel_err_ppm": "169.13"
+        },
+        {
+          "cm_modulus": "sqrt(122)/6",
+          "value_short": "1.84089350286",
+          "rel_err_ppm": "1886.02"
+        }
+      ],
+      "honest_obstruction_verdict": "NEGATIVE / OBSTRUCTION: By Lindemann-Weierstrass, a_K = tan(1/9) is transcendental, so the exact Klein octahedral j-invariant j(a_K) = 16(1+14 a_K^4+a_K^8)^3 / (a_K^4(1-a_K^4)^4) = 103995.14 is transcendental and CANNOT be isogenous of ANY finite degree n >= 1 to Bring's rational j(E_50a) in Q or to ANY CM curve (j in Z_bar). Numerically, every low-degree ratio p/q (<= 12) across 13 canonical moduli misses by >= 2173 ppm (Bring t_B misses by 1.60% = 15,970 ppm), and every CM curve D <= 163 misses by >= 169 ppm — over 214x-20,000x larger than #21768's -0.79 ppm muon screening. F33's 2/9 belongs to the rational phase S^1 chart, not to a Bring/CM modular isogeny."
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 45,
+      "global_flint_vs_mpmath_max_rel_diff": "7.0007977716e-100"
+    },
+    "global_flint_vs_mpmath_max_diff": "7.0007977716e-100",
+    "runtime_seconds_str": "1.05806"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

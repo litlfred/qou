@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-surreals/complex-volume-rogers-proof",
+    "path": "folio/meqou-annexes/appendix-surreals/complex-volume-rogers-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "516d598a7d7c",
+          "ts": "f1c009f573a6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "7e69bd0c19080d655eb97d0b77fc065690c26212",
+        "evidence": "Steps 1 to 5 follow the nine modules listed in ComplexVolumeRogers and the ring files AngledGluingDual, AngledGluingAlternating, AlternatingQuad"
+      },
+      {
+        "field_hash": {
+          "md": "516d598a7d7c",
+          "ts": "b1ab793c3685"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:clear-stalled-items-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "ec6974a417987e50f43d53ceb882b970ac119177",
+        "evidence": "Only the Lean note changed: the names for step 3 are exists_generator_or_sq_eq_one, LabelData.exists_dep_of_cyclic and LabelData.sum_edgeLog_form_of_dep. The narrative proof is unchanged and proves the same facts for the two curves at a cusp."
+      }
+    ]
+  }
+}

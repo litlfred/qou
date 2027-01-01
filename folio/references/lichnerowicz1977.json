@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lichnerowicz1977",
+  "type": "article-journal",
+  "title": "Les variétés de Poisson et leurs algèbres de Lie associées",
+  "author": [
+    {
+      "family": "Lichnerowicz",
+      "given": "André"
+    }
+  ],
+  "container-title": "Journal of Differential Geometry",
+  "volume": "12",
+  "issue": "2",
+  "page": "253-300",
+  "issued": {
+    "date-parts": [
+      [
+        1977
+      ]
+    ]
+  },
+  "DOI": "10.4310/jdg/1214433987",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

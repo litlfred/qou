@@ -102,7 +102,15 @@ for lab in ("q0 proton",):
             if abs(float(c["rel_to_req"])) < 0.01:
                 hits.append((op, k, c["rel_to_req"]))
 check("no K1-K4 candidate within 1 % of kappa_req (prediction 2)", not hits, hits)
+from pathlib import Path
+import sys
+_HERE = Path(__file__).resolve().parent
+if str(_HERE.parents[2] / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_HERE.parents[2] / "tools" / "qou-substrate" / "python"))
+if str(_HERE.parents[1] / "substrate") not in sys.path:
+    sys.path.insert(0, str(_HERE.parents[1] / "substrate"))
 from witness_base import WitnessBuilder as _WB_prov  # noqa: E402  provenance (bean qou-7aum)
-json.dump(_WB_prov.stamp_staleness_metadata({"q0Anchor": "proton", "q0AnchorReason": "evaluates <p|E|p> at the proton pin Q_50_DIGIT_STR", "preregistration": "PREREGISTRATION_H_provisional_channel_split.md", "target_GM_over_GA": str(sp.N(TARGET, 20)),
-           "results": out, "checks": checks}, script_path=__file__, engine=None), open("channel-split.witness.json", "w"), indent=1, default=str)
+with (_HERE / "channel-split.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(_WB_prov.stamp_staleness_metadata({"q0Anchor": "proton", "q0AnchorReason": "evaluates <p|E|p> at the proton pin Q_50_DIGIT_STR", "preregistration": "PREREGISTRATION_H_provisional_channel_split.md", "target_GM_over_GA": str(sp.N(TARGET, 20)),
+               "results": out, "checks": checks}, script_path=__file__, engine=None), _wf, indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

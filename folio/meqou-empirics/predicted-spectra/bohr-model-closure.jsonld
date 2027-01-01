@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-bohr-model-closure",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bohr-model-closure",
+  "kind": "remark",
+  "title": "Closure of the Bohr model: the open premises",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-bohr-model-from-scale-balance",
+    "papers/meqou-standard-model/blocks/prop-rydberg-scale-balance",
+    "papers/meqou-standard-model/blocks/prop-rydberg-content-ladder",
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
+    "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+    "papers/meqou-empirics/blocks/cor-bohr-kinetic-scale-from-dirac",
+    "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
+    "papers/meqou-foundations/blocks/cor-vacuum-ring",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "tags": [
+    "hydrogen",
+    "bohr-model",
+    "gap",
+    "named-hypothesis",
+    "open",
+    "reading",
+    "programme"
+  ],
+  "text": "bohr-model-closure.md",
+  "leanSource": "bohr-model-closure.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bocklandt-schedler-wemyss2010",
+  "type": "article-journal",
+  "title": "Superpotentials and higher order derivations",
+  "author": [
+    {
+      "family": "Bocklandt",
+      "given": "Raf"
+    },
+    {
+      "family": "Schedler",
+      "given": "Travis"
+    },
+    {
+      "family": "Wemyss",
+      "given": "Michael"
+    }
+  ],
+  "container-title": "Journal of Pure and Applied Algebra",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "volume": "214",
+  "page": "1501-1522",
+  "note": "arXiv:0802.0162. Proposition 7.1: the four-dimensional Sklyanin algebra is the ring of the second derivatives of a form of degree four, and the complex of derivatives of the form resolves it.",
+  "DOI": "10.1016/j.jpaa.2009.07.013",
+  "URL": "https://doi.org/10.1016/j.jpaa.2009.07.013"
+}

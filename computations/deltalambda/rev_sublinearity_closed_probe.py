@@ -101,7 +101,7 @@ need scoping:
 
   * `S_n` is a RESCALING of the corpus's own `S^bal(n;q)`, stated as
     `prop:binding-period-involution-statistic`
-    (`folio/quantum-observable-universe/mass-theory/binding-period-involution-statistic.md:8-11`):
+    (`folio/meqou-standard-model/mass-theory/binding-period-involution-statistic.md:8-11`):
     with `[k] = (q^k - q^{-k})/(q - q^{-1})` and `dim_q^bal(lambda) = prod_k [k] / prod_c [h(c)]`,
         S_n  =  S^bal(n; q) / ( (q - q^{-1})^n * [n]_q! )
     verified here to 1e-38 for n = 1..9.  Since `Z_n = S^bal * q^{n(n-1)/2}`, the sinh sum is `Z_n`

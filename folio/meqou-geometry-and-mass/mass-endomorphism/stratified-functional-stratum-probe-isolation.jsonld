@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-stratified-functional-stratum-probe-isolation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:stratified-functional-stratum-probe-isolation",
+  "kind": "proposition",
+  "title": "Per-stratum probe elements isolating every coefficient of a stratified idempotent functional",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-stratified-functional-stratum-probe-isolation"
+  ],
+  "tags": [
+    "orthogonal-idempotents",
+    "stratified-functional",
+    "stratum-probe"
+  ],
+  "leanRef": "qou:QOU.MassTheory.StratifiedMass.mass_tower_coefficient_stratification",
+  "text": "stratified-functional-stratum-probe-isolation.md",
+  "provenance": "authored"
+}

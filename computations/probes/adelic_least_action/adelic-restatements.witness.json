@@ -1,0 +1,328 @@
+{
+ "preregistration": "computations/probes/adelic_least_action/PREREGISTRATION-restatements.md",
+ "R1": {
+  "S1 gluon": {
+   "status": "non-cancelling",
+   "holds_numerically": true,
+   "min": 1,
+   "argmin_count": 2,
+   "argmin": [
+    "s0",
+    "s1"
+   ],
+   "selected": {
+    "s0": 1,
+    "s1": 1
+   },
+   "verdict": "holds"
+  },
+  "S2 bond nucleon=V^3,atom2=pe": {
+   "status": "non-cancelling",
+   "holds_numerically": true,
+   "min": 2,
+   "argmin_count": 1,
+   "argmin": [
+    "s5.s5"
+   ],
+   "selected": {
+    "s5.s5": 2
+   },
+   "verdict": "holds"
+  },
+  "S2 bond nucleon=V^3,atom2=ep": {
+   "status": "non-cancelling",
+   "holds_numerically": true,
+   "min": 2,
+   "argmin_count": 1,
+   "argmin": [
+    "s5.s5"
+   ],
+   "selected": {
+    "s5.s5": 2
+   },
+   "verdict": "holds"
+  },
+  "S2 bond nucleon=V^6,atom2=pe": {
+   "status": "non-cancelling",
+   "holds_numerically": true,
+   "min": 2,
+   "argmin_count": 1,
+   "argmin": [
+    "s5.s5"
+   ],
+   "selected": {
+    "s5.s5": 2
+   },
+   "verdict": "holds"
+  },
+  "S2 bond nucleon=V^6,atom2=ep": {
+   "status": "non-cancelling",
+   "holds_numerically": true,
+   "min": 2,
+   "argmin_count": 1,
+   "argmin": [
+    "s5.s5"
+   ],
+   "selected": {
+    "s5.s5": 2
+   },
+   "verdict": "holds"
+  },
+  "S3 H4 (fresh)": {
+   "status": "non-cancelling",
+   "holds_numerically": true,
+   "min": 1,
+   "argmin_count": 3,
+   "argmin": [
+    "s1",
+    "s2",
+    "s3"
+   ],
+   "selected": {
+    "s1": 1,
+    "s2": 1,
+    "s3": 1
+   },
+   "verdict": "holds"
+  }
+ },
+ "R2": {
+  "S1 gluon": {
+   "inf": {
+    "status": "non-cancelling",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 2,
+    "argmin": [
+     "s0",
+     "s1"
+    ],
+    "selected": {
+     "s0": 1,
+     "s1": 1
+    },
+    "verdict": "holds"
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 6,
+    "argmin": [
+     "s0",
+     "s0.s0",
+     "s0.s0.s0",
+     "s1",
+     "s1.s1",
+     "s1.s1.s1"
+    ],
+    "selected": {
+     "s0": 1,
+     "s1": 1
+    },
+    "verdict": "holds"
+   },
+   "is_test": false
+  },
+  "S2 bond nucleon=V^3,atom2=pe": {
+   "inf": {
+    "status": "non-cancelling",
+    "holds_numerically": true,
+    "min": 2,
+    "argmin_count": 1,
+    "argmin": [
+     "s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 2
+    },
+    "verdict": "holds"
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 2,
+    "argmin": [
+     "s5.s5",
+     "s5.s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 1
+    },
+    "verdict": "holds"
+   },
+   "is_test": false
+  },
+  "S2 bond nucleon=V^3,atom2=ep": {
+   "inf": {
+    "status": "non-cancelling",
+    "holds_numerically": true,
+    "min": 2,
+    "argmin_count": 1,
+    "argmin": [
+     "s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 2
+    },
+    "verdict": "holds"
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 1,
+    "argmin": [
+     "s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 1
+    },
+    "verdict": "holds"
+   },
+   "is_test": false
+  },
+  "S2 bond nucleon=V^6,atom2=pe": {
+   "inf": {
+    "status": "non-cancelling",
+    "holds_numerically": true,
+    "min": 2,
+    "argmin_count": 1,
+    "argmin": [
+     "s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 2
+    },
+    "verdict": "holds"
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 2,
+    "argmin": [
+     "s5.s5",
+     "s5.s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 1
+    },
+    "verdict": "holds"
+   },
+   "is_test": false
+  },
+  "S2 bond nucleon=V^6,atom2=ep": {
+   "inf": {
+    "status": "non-cancelling",
+    "holds_numerically": true,
+    "min": 2,
+    "argmin_count": 1,
+    "argmin": [
+     "s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 2
+    },
+    "verdict": "holds"
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 1,
+    "argmin": [
+     "s5.s5"
+    ],
+    "selected": {
+     "s5.s5": 1
+    },
+    "verdict": "holds"
+   },
+   "is_test": false
+  },
+  "S3 H4 (fresh)": {
+   "inf": {
+    "status": "non-cancelling",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 3,
+    "argmin": [
+     "s1",
+     "s2",
+     "s3"
+    ],
+    "selected": {
+     "s1": 1,
+     "s2": 1,
+     "s3": 1
+    },
+    "verdict": "holds"
+   },
+   "Phi4": {
+    "status": "cone undetermined",
+    "holds_numerically": true,
+    "min": 1,
+    "argmin_count": 9,
+    "argmin": [
+     "s1",
+     "s1.s1",
+     "s1.s1.s1",
+     "s2",
+     "s2.s2",
+     "s2.s2.s2",
+     "s3",
+     "s3.s3",
+     "s3.s3.s3"
+    ],
+    "selected": {
+     "s1": 1,
+     "s2": 1,
+     "s3": 1
+    },
+    "verdict": "holds"
+   },
+   "is_test": true
+  }
+ },
+ "bar_equal": {
+  "S1 gluon": {
+   "words": 84,
+   "equal": 84
+  },
+  "S2 bond nucleon=V^3,atom2=pe": {
+   "words": 6,
+   "equal": 6
+  },
+  "S2 bond nucleon=V^3,atom2=ep": {
+   "words": 5,
+   "equal": 5
+  },
+  "S2 bond nucleon=V^6,atom2=pe": {
+   "words": 6,
+   "equal": 6
+  },
+  "S2 bond nucleon=V^6,atom2=ep": {
+   "words": 5,
+   "equal": 5
+  },
+  "S3 H4 (fresh)": {
+   "words": 399,
+   "equal": 399
+  }
+ },
+ "claims": {
+  "R1": true,
+  "R1_any_noncancelling": true,
+  "R2_on_S3": true
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808",
+ "engine": "python",
+ "computedAt": "2026-12-29T23:18:10.457809+00:00",
+ "scriptFile": "adelic_restatements_probe.py",
+ "scriptHash": "8c9febd3fe6e",
+ "commitSha": "1d4ff19927c84ce322f05e340231e7dcb47f80e0",
+ "q0AnchorReason": "q symbolic; S2 reads reading3 flags from h2-ruled-electron.witness.json (proton pin)"
+}

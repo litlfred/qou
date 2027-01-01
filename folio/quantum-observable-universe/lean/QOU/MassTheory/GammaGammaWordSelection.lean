@@ -275,7 +275,7 @@ theorem h2_psdFeasible_iff_even {q : ℝ} (hq : 0 < q) (k : ℕ) :
     (h2Blocks q).PSDFeasible k ↔ Even k := by
   unfold WedderburnBlocks.PSDFeasible h2Blocks
   simp only [Matrix.posSemidef_diagonal_iff]
-  rw [← vertex_psd_iff_even hq k]
+  rw [← vertex_psd_iff_even hq hq.ne'.isUnit k]
   constructor
   · intro h
     exact ⟨by simpa using h true 0, by simpa using h false 0⟩

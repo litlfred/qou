@@ -11,7 +11,7 @@ set_option linter.unusedSectionVars false
 /-!
 # Hadji–Morton: the elements `Q_{λ,μ}` are linearly independent
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.4
 -/
 

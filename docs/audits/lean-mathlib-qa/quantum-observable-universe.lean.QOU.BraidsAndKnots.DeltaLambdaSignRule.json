@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/DeltaLambdaSignRule.lean",
+  "verdicts": {
+    "Partition.ext": {
+      "hash": "5b5b7be59294",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `Partition.ext` (Mathlib/Order/Partition/Basic.lean:66); the statements differ: local `@[ext] theorem Partition.ext {n : ℕ} {Λ Λ' : Partition n} (h : Λ.parts = Λ'.parts) : Λ = Λ'`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

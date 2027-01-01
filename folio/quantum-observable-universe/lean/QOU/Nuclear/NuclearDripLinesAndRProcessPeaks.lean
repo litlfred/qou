@@ -7,6 +7,15 @@ import Mathlib.Tactic.Ring
 /-!
 # Nuclear Drip Lines, Saha r-Process Waiting Points, and Fission Cycling (N43 Wave-8, Stage-T2)
 
+**Status (owner card 2027-01-01, "Move them to comparisons").** Not derived from QOU;
+comparison only. The probe this file backs builds its shell table with a Strutinsky smoothing
+of order 4 and width 6/5 ħω₀, which QOU does not derive. Under the owner ruling of 2026-12-15
+("No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a
+derivation unless QOU itself drives it") no derivation may cite this module, its probe, its
+witness or its audit page. The theorems below are true algebra; any "zero fit" reading of the
+numbers they are attached to is withdrawn, and the scorecard shows those numbers as comparisons.
+
+
 Pure ring-theoretic and ordered-ring algebraic certification of nuclear drip-line
 crossings, odd-even pairing staggering, Saha `(n, gamma) <-> (gamma, n)` equilibrium
 waiting-point trapping at magic neutron shells `N in {50, 82, 126}`, solar r-process

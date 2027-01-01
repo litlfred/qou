@@ -232,7 +232,7 @@
       "paths": [
         "computations/probes/the_torsion_half_is_not_an_invariant_probe.py",
         "computations/probes/the_torsion_half_is_not_an_invariant_probe.witness.json",
-        "content/quantum-observable-universe/mass-theory/frenet-framing-is-not-an-invariant.md"
+        "content/meqou-standard-model/mass-theory/frenet-framing-is-not-an-invariant.md"
       ],
       "why_this_is_here": "the cheaper-looking answer to 'the route needs an upper bound' is 'go acquire one'. Recorded as a LIVE scan so a future acquisition flips this assertion; but note the precision argument above is independent of it, so acquiring the source would not rescue the route"
     },

@@ -78,18 +78,18 @@ def main() -> int:
     # numeric coefficient in units of h^2 at m=q0 (exactly 1, all orders)
     q0 = mp.mpf(Q0_STR)
     h2 = (q0 - 1 / q0) ** 2
-    dev_q0 = float(-(q0 - 1 / q0) ** 2)
-    coeff_in_h2 = dev_q0 / float(-h2)   # = 1 exactly
+    dev_q0 = -(q0 - 1 / q0) ** 2
+    coeff_in_h2 = dev_q0 / (-h2)   # = 1 exactly
 
     # B. complex volume u^2 term imaginary (trefoil A-poly l=-m^6): V=(1/i)∫ log l dlog m
     V_over_i = sp.integrate(sp.I * sp.pi + 6 * lm, lm) / sp.I     # (1/i)(iπ lm + 3 lm^2)
     Vu = sp.expand(V_over_i.subs(lm, u / 2))
     u2_coeff = sp.simplify(Vu.coeff(u, 2))                        # = -3i/4 (imaginary)
     u2_is_imaginary = sp.simplify(sp.re(u2_coeff)) == 0
-    re_vol_u2_at_real = float(sp.re(u2_coeff))                    # Re part = 0 -> Vol face vanishes at φ=0
+    re_vol_u2_at_real = mp.mpf(str(sp.N(sp.re(u2_coeff), 30)))    # Re part = 0 -> Vol face vanishes at φ=0
 
     g2_target = mp.mpf("1.00865")
-    r_resid = float(g2_target - 1)
+    r_resid = g2_target - 1
 
     result = {
         "A_coloring_exact": {

@@ -2,7 +2,7 @@
  "computation": "alpha-activation-brunnian-derive-or-refute",
  "description": "R6-a derive-or-refute of the k>=3 activation of the alpha.alpha inter-cluster pair term via the Brunnian/Milnor mechanism: (I1) k=2 structural zero (8Be), (I2) k>=3 triple activation, (I3) Milnor-indeterminacy alpha-only gate (9Be adjudication), counting-rule adjudication (Boolean-gated C(k,2) flat vs C(k,3)/spectator-additive ~2x non-flat), the 3*b unification check, and Model G (gated pairs + 0.78*A_light linear term, zero new constants) across all nine witness isotopes. All inputs from committed witnesses; nothing recomputed, nothing tuned.",
  "audit_only": true,
- "computedAt": "2026-12-23T03:02:03.213383+00:00",
+ "computedAt": "2027-01-01T02:17:04.525404+00:00",
  "engine": "mpmath",
  "inputs": {
   "deficit_source": "alpha-cluster-volume-additivity.witness.json (committed; consistency-checked to 1e-9 MeV)",
@@ -320,11 +320,11 @@
  ],
  "allPassed": true,
  "scriptFile": "alpha_activation_brunnian_probe.py",
- "scriptHash": "901b3f24f519",
- "scriptCommitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
- "commitSha": "52520957181d405aec0e6fae06b8e6832a9b3e34",
+ "scriptHash": "cb55ef9f27b9",
+ "scriptCommitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
+ "commitSha": "530c45e1a5869c9420cba0d9299137dbe4457041",
  "durationMs": 0,
- "engineVersion": "mpmath 1.3.0",
+ "engineVersion": "mpmath 1.4.1",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

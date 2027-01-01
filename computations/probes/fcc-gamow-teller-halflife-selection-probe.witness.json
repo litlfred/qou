@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-27T14:26:54.335193+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T15:21:16.485330+00:00",
+  "commitSha": "60baca37709f14160946f721d5305d5d7b057ea0",
   "assertions": [
     {
       "name": "ew_cleared_fixed_point_cubic_vanishes",
@@ -158,10 +158,10 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18058,
+  "durationMs": 8729,
   "computation": "fcc-gamow-teller-halflife-selection-probe",
   "scriptFile": "fcc_gamow_teller_halflife_selection_probe.py",
-  "scriptHash": "81cf833c37ff",
+  "scriptHash": "1834fea36441",
   "scriptCommitSha": "645fdb37ca0750756b677970eff97f3779939c6c",
   "precisionMetadata": {
     "compute_dps": 110,
@@ -235,12 +235,12 @@
       "M_F_sq": "2",
       "M_GT_sq": "0",
       "Ft_pred_s": "3113.4596969457051505592606145261043841177765656722",
-      "Ft_exp_s": "3072.27",
-      "Ft_exp_unc_s": "0.72",
-      "Ft_rel_err": "0.013406926131396378105",
-      "Ft_rel_pct": "1.34069261314",
-      "Ft_dex_err": "0.005783868151186082",
-      "Ft_z_pull": "57.2079124246"
+      "Ft_exp_s": "3072.24",
+      "Ft_exp_unc_s": "1.85",
+      "Ft_rel_err": "0.013416821910301653048",
+      "Ft_rel_pct": "1.34168219103",
+      "Ft_dex_err": "0.005788108956216004",
+      "Ft_z_pull": "22.2809172679"
     },
     "nuclide_halflives": {
       "3H": {
@@ -324,12 +324,12 @@
         "B_eff": "0.13114825724397559014549748491688841093357970639932",
         "phase_space_integral": "0.000087847624806875789008155864745109245382520382002623",
         "t_half_pred_s": "540481329.70553846171228775495478524784301845589646",
-        "t_half_exp_s": "908500000.0",
-        "t_half_exp_unc_s": "900000.0",
-        "rel_err": "-0.40508384182109140153",
-        "rel_pct": "-40.5083841821",
-        "dex_err": "-0.2255442352897956",
-        "z_pull": "-408.909633661"
+        "t_half_exp_s": "912310730.66",
+        "t_half_exp_unc_s": "946707.78",
+        "rel_err": "-0.40756881231186015116",
+        "rel_pct": "-40.7568812312",
+        "dex_err": "-0.2273620867404018",
+        "z_pull": "-392.760478798"
       },
       "137Cs": {
         "label": "137Cs -> 137Ba*",
@@ -346,12 +346,12 @@
         "B_eff": "0.016393532155496948768187185614611051366697463299915",
         "phase_space_integral": "0.00018277518004060650742725894848860160390001313762098",
         "t_half_pred_s": "2078181558.6359159264569856896137339128965563258652",
-        "t_half_exp_s": "949000000.0",
-        "t_half_exp_unc_s": "900000.0",
-        "rel_err": "1.18986465609685556",
-        "rel_pct": "118.98646561",
-        "dex_err": "0.3404172742343331",
-        "z_pull": "1254.64617626"
+        "t_half_exp_s": "947970057.04",
+        "t_half_exp_unc_s": "1262277.04",
+        "rel_err": "1.1922438828130899193",
+        "rel_pct": "119.224388281",
+        "dex_err": "0.3408888669054935",
+        "z_pull": "895.375155993"
       },
       "210Bi": {
         "label": "210Bi -> 210Po",
@@ -378,8 +378,8 @@
     },
     "cohort_summary": {
       "n_composite_benchmarks": 6,
-      "mean_abs_dex": "0.3033558339410391",
-      "median_abs_dex": "0.3066473422082619"
+      "mean_abs_dex": "0.3037374079613335",
+      "median_abs_dex": "0.3068831385438421"
     }
   },
   "q0Anchor": "proton",

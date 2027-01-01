@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-symmetric-dilogarithm-log-product",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:symmetric-dilogarithm-log-product",
+  "kind": "proposition",
+  "title": "The symmetric q-dilogarithm is the logarithm of a product",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-symmetric-dilogarithm-log-product"
+  ],
+  "tags": [
+    "q-dilogarithm",
+    "q-pochhammer",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.Li2qLogProduct.li2q_log_product",
+  "text": "symmetric-dilogarithm-log-product.md",
+  "provenance": "authored"
+}

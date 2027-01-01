@@ -132,10 +132,12 @@ def main() -> int:
     print(f"    |ΔVol|  = {mp.nstr(vol_swing,6)}   d/dq = {mp.nstr(vol_swing/abs(dq),6)}")
     print(f"    |ΔIm𝔙|  = {mp.nstr(im_swing,6)}   d/dq = {mp.nstr(im_swing/abs(dq),6)}")
     print(f"    |ΔRe𝔙|  = {mp.nstr(re_swing,6)}   d/dq = {mp.nstr(re_swing/abs(dq),6)}")
-    max_sens = max(float(vol_swing / abs(dq)), float(im_swing / abs(dq)),
-                   float(re_swing / abs(dq)))
-    print(f"    max |d𝔙/dq| = {max_sens:.4e}   (N_odd needs ~3.84e6 for the S-swing)")
-    swing_sensitive = max_sens > 1e5     # is it anywhere near the 2e6 lever?
+    from decimal import Decimal
+    import re as _re
+    _fe = lambda x, spec: _re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(Decimal(mp.nstr(x, 20)), spec))
+    max_sens = max(vol_swing / abs(dq), im_swing / abs(dq), re_swing / abs(dq))
+    print(f"    max |d𝔙/dq| = {_fe(max_sens, '.4e')}   (N_odd needs ~3.84e6 for the S-swing)")
+    swing_sensitive = max_sens > mp.mpf("1e5")     # is it anywhere near the 2e6 lever?
     print(f"    ⇒ 5₂ quantum volume is {'SWING-SENSITIVE (!)' if swing_sensitive else 'ANCHOR-SMOOTH (O(1) slope)'} "
           f"— {'candidate for N_odd' if swing_sensitive else 'like every classical invariant, NOT the swing'}")
 
@@ -169,13 +171,13 @@ def main() -> int:
     wb.add_data("cs_over_pi2", mp.nstr(cs1 / mp.pi ** 2, 12))
     wb.add_data("anchor_swings", {
         "vol": mp.nstr(vol_swing, 12), "im_V": mp.nstr(im_swing, 12),
-        "re_V": mp.nstr(re_swing, 12), "max_d_dq": f"{max_sens:.6e}"})
+        "re_V": mp.nstr(re_swing, 12), "max_d_dq": _fe(max_sens, ".6e")})
     wb.add_data("swing_target", "N_odd=S·u³ needs d/dq ~ 3.84e6 (the 1/u³-amplified "
                 "smooth-numerator slope); a classical/quantum invariant smooth in "
                 "q₀ gives O(1)–O(10) slope.")
     wb.add_data("verdict",
                 (f"5₂ QUANTUM VOLUME COMPUTED + Vol VALIDATED (2.82812). The "
-                 f"anchor-dependent 𝔙_q(5₂) has max |d𝔙/dq| = {max_sens:.3e} — "
+                 f"anchor-dependent 𝔙_q(5₂) has max |d𝔙/dq| = {_fe(max_sens, '.3e')} — "
                  f"{'SWING-SENSITIVE, a genuine N_odd candidate' if swing_sensitive else 'ANCHOR-SMOOTH (O(1) slope), ~6 orders below the 3.84e6 the S-swing needs'}. "
                  f"5₂ is chiral (Re 𝔙 ≠ 0), so it IS the nonzero bar-odd/CS home "
                  f"4₁ lacks, and being anchor-dependent it is not excluded by the "

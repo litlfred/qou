@@ -37,9 +37,23 @@ Audit: docs/audits/2026-07-11-keystone-c8-superexp-proof.md
 """
 from __future__ import annotations
 import sys
+from decimal import Decimal, localcontext
 from fractions import Fraction
-from math import factorial
 from pathlib import Path
+
+
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
+
+
+def _dec_q(fr: Fraction, places: int) -> str:
+    with localcontext() as ctx:
+        ctx.prec = 30
+        q = Decimal(10) ** (-places)
+        return str((Decimal(fr.numerator) / Decimal(fr.denominator)).quantize(q))
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "substrate"))
@@ -121,16 +135,16 @@ def main() -> int:
         lb = Fraction(factorial(k), 9 * Ik)
         ok = (S1 == kfact3) and (Sg <= Ik) and (wstd >= lb)  # exact ≥, no tolerance
         all_ok &= ok
-        rr = f"{float(lb) / float(prev):.3f}" if prev else "—"
+        rr = _dec_q(lb / prev, 3) if prev else "—"
         rows[k] = {"w_std": wstd, "S1": S1, "Sg": Sg, "I": Ik, "lb": lb}
-        print(f"{k:>3}{float(wstd):>11.2f}{S1:>12}{kfact3:>12}{Sg:>9}{Ik:>8}{float(lb):>11.2f}"
+        print(f"{k:>3}{_dec_q(wstd, 2):>11}{S1:>12}{kfact3:>12}{Sg:>9}{Ik:>8}{_dec_q(lb, 2):>11}"
               f"{'✓' if wstd >= lb else '✗':>6}{rr:>8}")
         prev = lb
 
     print(f"\n  (A) S1 = k!/3 exact: {all(rows[k]['S1'] == factorial(k)//3 for k in rows)}")
     print(f"  (C) Σf^(λ/(2,1)) ≤ I(k): {all(rows[k]['Sg'] <= rows[k]['I'] for k in rows)}")
-    print(f"  ⇒ w_std ≥ k!/(9 I(k)); LB ratios rise ({float(rows[3]['lb']):.2f}→{float(rows[12]['lb']):.1f}, "
-          f"ratio {float(rows[12]['lb'])/float(rows[11]['lb']):.2f}) → super-exponential.")
+    print(f"  ⇒ w_std ≥ k!/(9 I(k)); LB ratios rise ({_dec_q(rows[3]['lb'], 2)}→{_dec_q(rows[12]['lb'], 1)}, "
+          f"ratio {_dec_q(rows[12]['lb'] / rows[11]['lb'], 2)}) → super-exponential.")
     print(f"\nVERDICT: {'C8 PROVED (super-exp lower bound)' if all_ok else 'FAIL'}. "
           "The bound uses only the exact identity S1=k!/3, Cauchy–Schwarz, and Σf≤I(k).")
 
@@ -158,7 +172,10 @@ def main() -> int:
             computed=str(int(all_ok)), expected="1", tolerance=0,
             source=("S1=k!/3 exact (k=3..12), Σf^(λ/(2,1))≤I(k), Cauchy–Schwarz ⇒ "
                     "w_std(k)≥k!/(9 I(k)); k!/I(k) super-exponential. Proves C8's growth class."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact S_k Plancherel Cauchy-Schwarz lower bound against involution numbers I(k); never reads q0",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness emit skipped: {e})")

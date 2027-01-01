@@ -34,5 +34,6 @@
     ]
   },
   "URL": "https://arxiv.org/abs/1107.5588",
-  "note": "arXiv:1107.5588v2. Journal data from the M_tower bibliography (section E); pages not verified. Uses: eqs. (49)-(50) (Y–Δ), Theorem 4.7, Lemma 5.11 (Y–Δ = four cluster mutations), Prop. 4.9 (quantum). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1107.5588v2.pdf); PDF stays in qou-private."
+  "note": "arXiv:1107.5588v2. Journal data from the M_tower bibliography (section E); pages not verified. Uses: eqs. (49)-(50) (Y–Δ), Theorem 4.7, Lemma 5.11 (Y–Δ = four cluster mutations), Prop. 4.9 (quantum). Ingested 2026-11-30 (F12, bean qou-mtlb) from the owner upload in litlfred/qou-private commit 2ec34800a11a (uploads/1107.5588v2.pdf); PDF stays in qou-private.",
+  "DOI": "10.24033/asens.2201"
 }

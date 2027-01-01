@@ -1,9 +1,9 @@
-import MathlibContrib.QuantumAlgebra.OcneanuWeight
+import MathlibContrib.QuantumAlgebra.Hecke.OcneanuWeight
 
 /-!
 # `HeckeTemperleyLieb.OcneanuWeight` (import shim)
 
-This module moved to `MathlibContrib.QuantumAlgebra.OcneanuWeight` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.QuantumAlgebra.Hecke.OcneanuWeight` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import HeckeTemperleyLieb.OcneanuWeight` lines keep working.
 -/

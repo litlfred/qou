@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.Core.RydbergBindingShape
+import MathlibContrib.Algebra.Polynomial.RydbergBindingShape
 
 /-!
 # `QOU.Core.RydbergBindingShape` (import shim)
 
-This module moved to `MathlibContrib.Algebra.Core.RydbergBindingShape` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Polynomial.RydbergBindingShape` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.RydbergBindingShape` lines keep working.
 -/

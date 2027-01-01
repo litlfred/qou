@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "1.14.0",
-  "computedAt": "2026-12-22T21:59:53.455848+00:00",
-  "commitSha": "59d959e3e123a01c00a4f3ebaaa99c7036cda176",
+  "computedAt": "2027-01-01T18:04:51.941889+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "exact_structural_checks_holding_count",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 73383,
+  "durationMs": 31095,
   "computation": "aj-operator-aw-shape-probe",
   "scriptFile": "aj_operator_aw_shape_probe.py",
-  "scriptHash": "16f1adc80025",
-  "scriptCommitSha": "59d959e3e123a01c00a4f3ebaaa99c7036cda176",
+  "scriptHash": "290feb2e8003",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -34,12 +34,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -79,5 +82,7 @@
   "structural_identity": "J_N(4_1;q) = sum_{k=0}^{N-1} prod_{j=1}^{k} (Lambda_N - lam_j), Lambda_N = q^N + q^{-N}, lam_j = q^j + q^{-j}; all Habiro cyclotomic coefficients equal 1; termination via Lambda_N = lam_N",
   "tier": "structural-exact (all checks exact sympy identities; no fit, no parameters)",
   "verdict": "DEGENERATE-AW: the proved 4_1 cyclotomic (Habiro/Newton) ladder has a bar-EVEN multiplier A_k = Lambda - lam_(k+1) (consistent with 1jrh's requirement) but IDENTICALLY ZERO lower coefficient B_k — the Newton-interpolation boundary of the AW three-term shape, NOT the q-Hermite bottom (whose C_n = 1 - q^n != 0). Scope (a): the knot-side proved AJ structure, as-is, supplies no Casoratian sign and no (a,b,c,d) identification; the 1jrh gate (measure c3^even first) STANDS.",
-  "scope": "(a) scope-limited: constrains this identification as-is, not the AW ingredient"
+  "scope": "(a) scope-limited: constrains this identification as-is, not the AW ingredient",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy test of the 4_1 Habiro-Le AJ ladder vs Askey-Wilson three-term shape; no substrate q0 read"
 }

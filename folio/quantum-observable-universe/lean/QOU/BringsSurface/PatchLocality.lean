@@ -1,9 +1,9 @@
-import MathlibContrib.Data.BringsSurface.PatchLocality
+import MathlibContrib.LinearAlgebra.Matrix.PatchLocality
 
 /-!
 # `QOU.BringsSurface.PatchLocality` (import shim)
 
-This module moved to `MathlibContrib.Data.BringsSurface.PatchLocality` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.LinearAlgebra.Matrix.PatchLocality` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.BringsSurface.PatchLocality` lines keep working.
 -/

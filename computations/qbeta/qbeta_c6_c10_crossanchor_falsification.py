@@ -191,7 +191,7 @@ def main() -> int:
         swings[k] = swing_pct
         max_swing_pct = max(max_swing_pct, abs(swing_pct))
     form_anchor_stable = bool(max_swing_pct < mpf(str(MAX_SWING_PCT)))
-    print(f"    max |swing| over c_6..c_10 = {float(max_swing_pct):.3e}%  "
+    print(f"    max |swing| over c_6..c_10 = {mp.nstr(max_swing_pct, 4)}%  "
           f"({'STABLE' if form_anchor_stable else 'UNSTABLE'})")
     print()
 
@@ -215,7 +215,7 @@ def main() -> int:
                 pattern_breaks_at = k
         print(f"    c_{k:<3}{mp.nstr(cf, 6):>14}{mp.nstr(c, 6):>16}"
               f"{mp.nstr(raw[k], 6):>16}  {role:<8} "
-              f"{'MATCH' if matches else 'MISS'} ({float(err_pct):.2g}%)")
+              f"{'MATCH' if matches else 'MISS'} ({mp.nstr(err_pct, 3)}%)")
     print()
 
     # ── Verdict ─────────────────────────────────────────────────────────
@@ -223,16 +223,16 @@ def main() -> int:
     print(" VERDICT")
     print("=" * 78)
     print(f"  Silver exactness: {'✓ all c_6..c_10' if silver_ok else '✗'}")
-    print(f"  Form anchor-stability (swing {float(max_swing_pct):.1e}% < 1%): "
+    print(f"  Form anchor-stability (swing {mp.nstr(max_swing_pct, 2)}% < 1%): "
           f"{'✓ STABLE' if form_anchor_stable else '✗'}")
     print(f"  APPLIED rungs c_6/c_7 recovered by bias correction "
-          f"({float(match_pct[6]):.2g}%, {float(match_pct[7]):.2g}%) — self-consistency, NOT")
+          f"({mp.nstr(match_pct[6], 3)}%, {mp.nstr(match_pct[7], 3)}%) — self-consistency, NOT")
     print(f"    independent validation (these forms are imposed in the extraction).")
     if pattern_breaks_at is not None:
         print(f"  ★ Pell-Lucas pattern BREAKS at the first FREE rung c_{pattern_breaks_at}:")
         print(f"    closed = {mp.nstr(cf_p[pattern_breaks_at], 6)} vs bias-corrected "
               f"= {mp.nstr(corr[pattern_breaks_at], 6)} "
-              f"({float(match_pct[pattern_breaks_at]):.2g}% off).")
+              f"({mp.nstr(match_pct[pattern_breaks_at], 3)}% off).")
     print()
     print("  → EMPIRICAL — SILVER-ANCHORED. The closed forms are exact only at the")
     print("  silver structural anchor; the free-rung extraction (c_8+) does not")
@@ -300,9 +300,9 @@ def main() -> int:
     wb.add_data("verdict", (
         "EMPIRICAL — SILVER-ANCHORED. Against PR #1824's bias-corrected q₀ "
         "extraction: the c_6/c_7 forms (which the extraction IMPOSES) are "
-        f"recovered (self-consistency, {float(match_pct[6]):.2g}%/{float(match_pct[7]):.2g}%), "
+        f"recovered (self-consistency, {__import__('decimal').Decimal(mp.nstr(match_pct[6], 10)):.2g}%/{__import__('decimal').Decimal(mp.nstr(match_pct[7], 10)):.2g}%), "
         f"but {break_clause}. The forms are anchor-stable (swing "
-        f"{float(max_swing_pct):.2e}% < 1%) and EXACT only at the silver structural "
+        f"{__import__('decimal').Decimal(mp.nstr(max_swing_pct, 10)):.2e}% < 1%) and EXACT only at the silver structural "
         "anchor; they are not q₀ production coefficients. Stays empirical — "
         "silver-anchored, no production wire (§8). Falsification test; no fit, "
         "no production change."

@@ -1,9 +1,9 @@
-import MathlibContrib.Data.Core.FlavourCellUnitPole
+import MathlibContrib.Algebra.Ring.FlavourCellUnitPole
 
 /-!
 # `QOU.Core.FlavourCellUnitPole` (import shim)
 
-This module moved to `MathlibContrib.Data.Core.FlavourCellUnitPole` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.Ring.FlavourCellUnitPole` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.Core.FlavourCellUnitPole` lines keep working.
 -/

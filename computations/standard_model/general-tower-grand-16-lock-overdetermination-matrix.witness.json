@@ -1,0 +1,379 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:25:33.910401+00:00",
+  "commitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
+  "assertions": [
+    {
+      "name": "sympy_all_4_algebraic_lock_identities_zero_defects",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "defects=0"
+    },
+    {
+      "name": "exact_d1_to_d9_score_vector_and_16_to_1_gap",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "scores=[1, 1, 16, 1, 1, 1, 1, 0, 0]"
+    },
+    {
+      "name": "exact_14_individually_unique_locks_plus_L03_and_L08",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "counts=[1, 1, 6, 1, 1, 1, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]"
+    },
+    {
+      "name": "all_5_domains_individually_select_d3_uniquely",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "5/5 single-domain survivors select d=3 uniquely"
+    },
+    {
+      "name": "overdetermination_exceeds_47_bits",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "bits=47.133838, P=6.4759143e-15"
+    },
+    {
+      "name": "dual_engine_7_pairs_115dps_parity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "source": "max_rel=3.0794337e-119, max_rad=4.157059e-128"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 12,
+  "computation": "general-tower-grand-16-lock-overdetermination-matrix",
+  "scriptFile": "general_tower_grand_16_lock_overdetermination_matrix_probe.py",
+  "scriptHash": "a54576059a36",
+  "scriptCommitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_grand_16_lock_overdetermination_matrix_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_grand_16_lock_overdetermination_matrix_probe.py"
+  },
+  "description": "Dual-engine 128/120/85-dps certified General Tower Master Synthesis Pillar T26: Grand 9x16 Overdetermination Matrix across d=1..9 and 5 independent domains, proving d=3 scores 16/16 vs max runner-up 1/16 (16:1 gap, 47.13 bits) and 5-domain single-survivor uniqueness with zero fake retirements.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": "0",
+    "fake_retirements": "0",
+    "quadrature_calls": "0",
+    "sm_assumptions": "0",
+    "sympy_stage_t2_certification": {
+      "sympy_exact_identity_defects": "0",
+      "identities_verified": "4",
+      "schottky_g4_factorization_defect": "0",
+      "wilson_fisher_d3_defect": "0",
+      "chandrasekhar_d3_defect": "0",
+      "derrick_d3_product_defect": "0"
+    },
+    "lock_definitions_16": [
+      {
+        "id": "L01",
+        "domain": "I_Surfaces_Lattices",
+        "pr": "#22097",
+        "desc": "Minimal hyperbolic symmetric Bring curve 2 <= g(B_{d+2}) <= 48"
+      },
+      {
+        "id": "L02",
+        "domain": "I_Surfaces_Lattices",
+        "pr": "#22129",
+        "desc": "Unique 1-equation Schottky codimension (g-2)(g-3)/2 = 1"
+      },
+      {
+        "id": "L03",
+        "domain": "I_Surfaces_Lattices",
+        "pr": "#22127",
+        "desc": "Positive 2-shell A_{d+1}* 4th-moment fluid isotropy d <= 6"
+      },
+      {
+        "id": "L04",
+        "domain": "II_Gauge_QFT_Conformal",
+        "pr": "#22121",
+        "desc": "Marginal Yang-Mills / Yukawa / quartic [g_YM^2] = 3 - d = 0"
+      },
+      {
+        "id": "L05",
+        "domain": "II_Gauge_QFT_Conformal",
+        "pr": "#22132",
+        "desc": "Maxwell p=1 Hodge electric-magnetic self-duality d = 2*1 + 1"
+      },
+      {
+        "id": "L06",
+        "domain": "II_Gauge_QFT_Conformal",
+        "pr": "#22141",
+        "desc": "Even-D conformal anomaly + zero Dirac a_4 R^2 scalaron (D = 4)"
+      },
+      {
+        "id": "L07",
+        "domain": "II_Gauge_QFT_Conformal",
+        "pr": "#22142",
+        "desc": "Wilson-Fisher phi^4 mean-field hyperscaling (D - 2)*3 = D + 2"
+      },
+      {
+        "id": "L08",
+        "domain": "III_Spinors_Topology_Solitons",
+        "pr": "#22124",
+        "desc": "Chiral Weyl spinors + zero pure gravitational anomaly D % 4 = 0"
+      },
+      {
+        "id": "L09",
+        "domain": "III_Spinors_Topology_Solitons",
+        "pr": "#22124",
+        "desc": "Complex chiral Weyl + minimal massive Majorana D % 8 = 4"
+      },
+      {
+        "id": "L10",
+        "domain": "III_Spinors_Topology_Solitons",
+        "pr": "#22137",
+        "desc": "Bose/Fermi (d>=3) + 1D loop knotting & self-linking (1+1+1 = d)"
+      },
+      {
+        "id": "L11",
+        "domain": "III_Spinors_Topology_Solitons",
+        "pr": "#22145",
+        "desc": "E_2 + E_4 Derrick soliton stabilization (2 - d < 0 and 0 < 4 - d)"
+      },
+      {
+        "id": "L12",
+        "domain": "IV_Gravity_Waves_Cosmology",
+        "pr": "#22138",
+        "desc": "Propagating Weyl curvature (D>=4) + zero extra Lovelock ((D-1)/2 = 1)"
+      },
+      {
+        "id": "L13",
+        "domain": "IV_Gravity_Waves_Cosmology",
+        "pr": "#22132",
+        "desc": "Distortion-free Huygens light-cone signals (Odd d, d>=3, (d-3)/2=0)"
+      },
+      {
+        "id": "L14",
+        "domain": "IV_Gravity_Waves_Cosmology",
+        "pr": "#22107,#22142",
+        "desc": "Polya IR-finite transience (d>=3) + Kepler circular orbit stability (d<4)"
+      },
+      {
+        "id": "L15",
+        "domain": "V_Quantum_Atoms_Stars",
+        "pr": "#22135",
+        "desc": "Stable finite-size ionizable Gauss-law atoms (2 < d < 4)"
+      },
+      {
+        "id": "L16",
+        "domain": "V_Quantum_Atoms_Stars",
+        "pr": "#22146",
+        "desc": "Bound stars (d>=3) + scale-free Chandrasekhar d + 1 = 2(d - 1)"
+      }
+    ],
+    "dimension_score_table_d1_to_d9": [
+      {
+        "d_spatial": "1",
+        "D_spacetime": "2",
+        "N_permutohedral": "3",
+        "genus_B_N": "0",
+        "score_out_of_16": "1",
+        "passing_locks": "L03"
+      },
+      {
+        "d_spatial": "2",
+        "D_spacetime": "3",
+        "N_permutohedral": "4",
+        "genus_B_N": "0",
+        "score_out_of_16": "1",
+        "passing_locks": "L03"
+      },
+      {
+        "d_spatial": "3",
+        "D_spacetime": "4",
+        "N_permutohedral": "5",
+        "genus_B_N": "4",
+        "score_out_of_16": "16",
+        "passing_locks": "L01,L02,L03,L04,L05,L06,L07,L08,L09,L10,L11,L12,L13,L14,L15,L16"
+      },
+      {
+        "d_spatial": "4",
+        "D_spacetime": "5",
+        "N_permutohedral": "6",
+        "genus_B_N": "49",
+        "score_out_of_16": "1",
+        "passing_locks": "L03"
+      },
+      {
+        "d_spatial": "5",
+        "D_spacetime": "6",
+        "N_permutohedral": "7",
+        "genus_B_N": "481",
+        "score_out_of_16": "1",
+        "passing_locks": "L03"
+      },
+      {
+        "d_spatial": "6",
+        "D_spacetime": "7",
+        "N_permutohedral": "8",
+        "genus_B_N": "4681",
+        "score_out_of_16": "1",
+        "passing_locks": "L03"
+      },
+      {
+        "d_spatial": "7",
+        "D_spacetime": "8",
+        "N_permutohedral": "9",
+        "genus_B_N": "47881",
+        "score_out_of_16": "1",
+        "passing_locks": "L08"
+      },
+      {
+        "d_spatial": "8",
+        "D_spacetime": "9",
+        "N_permutohedral": "10",
+        "genus_B_N": "524161",
+        "score_out_of_16": "0",
+        "passing_locks": "NONE"
+      },
+      {
+        "d_spatial": "9",
+        "D_spacetime": "10",
+        "N_permutohedral": "11",
+        "genus_B_N": "6168961",
+        "score_out_of_16": "0",
+        "passing_locks": "NONE"
+      }
+    ],
+    "five_domain_resilience_summary": [
+      {
+        "domain": "I_Surfaces_Lattices",
+        "lock_count": "3",
+        "scores_d1_to_d9": "1,1,3,1,1,1,0,0,0",
+        "unique_full_score_dim": "3"
+      },
+      {
+        "domain": "II_Gauge_QFT_Conformal",
+        "lock_count": "4",
+        "scores_d1_to_d9": "0,0,4,0,0,0,0,0,0",
+        "unique_full_score_dim": "3"
+      },
+      {
+        "domain": "III_Spinors_Topology_Solitons",
+        "lock_count": "4",
+        "scores_d1_to_d9": "0,0,4,0,0,0,1,0,0",
+        "unique_full_score_dim": "3"
+      },
+      {
+        "domain": "IV_Gravity_Waves_Cosmology",
+        "lock_count": "3",
+        "scores_d1_to_d9": "0,0,3,0,0,0,0,0,0",
+        "unique_full_score_dim": "3"
+      },
+      {
+        "domain": "V_Quantum_Atoms_Stars",
+        "lock_count": "2",
+        "scores_d1_to_d9": "0,0,2,0,0,0,0,0,0",
+        "unique_full_score_dim": "3"
+      }
+    ],
+    "overdetermination_metrics_85dps": {
+      "score_vector_d1_to_d9": [
+        "1",
+        "1",
+        "16",
+        "1",
+        "1",
+        "1",
+        "1",
+        "0",
+        "0"
+      ],
+      "lock_pass_counts_L01_to_L16": [
+        "1",
+        "1",
+        "6",
+        "1",
+        "1",
+        "1",
+        "1",
+        "2",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "individually_unique_d3_locks": "14",
+      "max_non_d3_score": "1",
+      "overdetermination_ratio": "16 : 1",
+      "null_coincidence_numerator": "12",
+      "null_coincidence_denominator_9pow16": "1853020188851841",
+      "null_coincidence_prob_85dps": "6.475914332825148183874990219966100259256245722593768302442262337337946373361209394104e-15",
+      "log10_null_coincidence_prob_85dps": "-14.18869890498157316571838721145958853166761502698735472710497992720788735774464579536",
+      "overdetermination_bits_85dps": "47.13383752235584162506590726238231177155424663846691287412833229077404506162511543819",
+      "bring_g4_alpha_inv_tree_85dps": "136.8232088535825843080461054044414784949299951797473600635303837071518822852329365417",
+      "chandrasekhar_gamma_d3_85dps": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "dual_engine_verification": {
+      "n_pairs_checked": "7",
+      "max_rel_diff": "3.07943370036e-119",
+      "worst_key": "bring_g4_alpha_inv_tree",
+      "max_rel_arb_radius": "4.15705900807e-128"
+    },
+    "comparison_boundary_literature": [
+      {
+        "ref": "Ehrenfest, P. (1917), Proc. Amsterdam Acad. 20, 200; Tangherlini, F. R. (1963), Nuovo Cimento 27, 636",
+        "role": "Classical Kepler orbital stability and quantum hydrogen bound-state uniqueness in d = 3 (L14, L15)"
+      },
+      {
+        "ref": "Barrow, J. D., & Tipler, F. J. (1986), The Anthropic Cosmological Principle; Tegmark, M. (1997), Class. Quantum Grav. 14, L69",
+        "role": "Multi-domain dimensionality selection across physics (atoms, waves, orbits, stability)"
+      },
+      {
+        "ref": "Lovelock, D. (1971), J. Math. Phys. 12, 498",
+        "role": "Unique Einstein-Hilbert action with propagating Weyl curvature and zero extra Lovelock terms in D = 4 (L12)"
+      },
+      {
+        "ref": "Hadamard, J. (1923), Lectures on Cauchy's Problem; Courant, R., & Hilbert, D. (1962)",
+        "role": "Sharp distortion-free Huygens light-cone propagation uniquely at d = 3 (L13)"
+      },
+      {
+        "ref": "Alvarez-Gaume, L., & Witten, E. (1984), Nucl. Phys. B 234, 269",
+        "role": "Pure gravitational anomaly cancellation in D = 0 mod 4 and chiral Weyl/Majorana spinor structure (L08, L09)"
+      },
+      {
+        "ref": "Derrick, G. H. (1964), J. Math. Phys. 5, 1252; Chandrasekhar, S. (1931), ApJ 74, 81",
+        "role": "Unique d = 3 E_2 + E_4 soliton stability (L11) and scale-free Chandrasekhar threshold gamma_UR = gamma_crit = 4/3 (L16)"
+      },
+      {
+        "ref": "QOU General Tower Landed Pillars: PRs #22097, #22107, #22121, #22124, #22127, #22129, #22132, #22135, #22137, #22138, #22140, #22141, #22142, #22145, #22146",
+        "role": "Individual formal proofs of locks L01 through L16 unified in this Grand Overdetermination Matrix"
+      }
+    ]
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "canonical QOU q_0 = q_at(MP_DPS) pinned to proton mass ratio",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

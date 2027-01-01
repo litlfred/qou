@@ -72,7 +72,10 @@ theorem denomProd_factor (q : ℝ) (l : List ℕ) (hq : 1 < q) :
       = (-1 : ℝ) * q ^ (Partition.hookLength l i j) * (q - q⁻¹)
           * qBracket q (Partition.hookLength l i j) := by
     intro i j
-    rw [← pow_mul, QOU.MathlibExt.NormalizedSumTelescopeBridge.one_sub_qsq_pow_eq q hq0 hden]; ring
+    have hcell := QOU.MathlibExt.NormalizedSumTelescopeBridge.one_sub_qsq_pow_eq q hq0.isUnit
+      (by rw [Ring.inverse_eq_inv]; exact hden.isUnit) (Partition.hookLength l i j)
+    rw [Ring.inverse_eq_inv] at hcell
+    rw [← pow_mul, hcell]; ring
   -- inner row: aggregate the four factors over a row's cells
   have row : ∀ i, (∏ j ∈ Finset.range ((l[i]?).getD 0), (1 - (q ^ 2) ^ (Partition.hookLength l i j)))
       = (-1 : ℝ) ^ ((l[i]?).getD 0)

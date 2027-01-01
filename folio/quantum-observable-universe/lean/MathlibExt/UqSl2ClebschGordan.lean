@@ -1,5 +1,5 @@
 import MathlibExt.UqSl2WeightStrings
-import MathlibExt.Sl2ClebschGordan
+import MathlibExt.Sl2LieClebschGordan
 import Mathlib.RingTheory.FiniteType
 import Mathlib.RingTheory.OrzechProperty
 

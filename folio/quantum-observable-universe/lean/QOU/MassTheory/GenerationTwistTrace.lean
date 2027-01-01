@@ -1,9 +1,9 @@
-import MathlibContrib.Algebra.MassTheory.GenerationTwistTrace
+import MathlibContrib.Algebra.GenerationTwistTrace
 
 /-!
 # `QOU.MassTheory.GenerationTwistTrace` (import shim)
 
-This module moved to `MathlibContrib.Algebra.MassTheory.GenerationTwistTrace` in the `MathlibContrib` package of
+This module moved to `MathlibContrib.Algebra.GenerationTwistTrace` in the `MathlibContrib` package of
 litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
 `import QOU.MassTheory.GenerationTwistTrace` lines keep working.
 -/

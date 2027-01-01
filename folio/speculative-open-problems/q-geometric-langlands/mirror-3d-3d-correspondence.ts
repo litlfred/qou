@@ -9,8 +9,8 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "quantum-observable-universe:conj:borromean-bloch-group-element",
-    "quantum-observable-universe:conj:kashaev-volume-conjecture",
+    "meqou-standard-model:conj:borromean-bloch-group-element",
+    "meqou-standard-model:conj:kashaev-volume-conjecture",
   ],
   cites: [
     "dimofte-gaiotto-gukov2014",
