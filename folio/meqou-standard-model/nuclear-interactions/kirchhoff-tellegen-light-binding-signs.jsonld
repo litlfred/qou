@@ -15,7 +15,7 @@
   "title": "Conditional light-binding signs",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
-    "papers/meqou-standard-model/blocks/conj-kirchhoff-tellegen-port-reduction-hypothesis",
+    "papers/meqou-standard-model/blocks/rem-kirchhoff-tellegen-port-reduction-reading",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
