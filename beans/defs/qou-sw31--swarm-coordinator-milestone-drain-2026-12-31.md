@@ -166,3 +166,13 @@ qou-sw29 records the owner at 13:30:49Z: "merge" / "you are active merge manager
 ## 2027-01-01 ~14:50Z: restoring standard words after the qou-x2v3 waves
 
 Owner card ~14:25Z, verbatim: "A I prepare it (Recommended)" ("One draft request: the false sentence first, then the standard words. Edits that are real improvements stay."). Measured: 14 merged waves, 945 word edits of 705 kinds on 335 pages. List: notes/qou-sw31-wording-waves-swaps.json (before, after, count, files), made by the .py beside it. Given to its own interactive child session. Landing is qou-sw29's.
+
+## 2027-01-01 ~15:35Z: coordinator state
+
+Owner cards this afternoon (verbatim options), all relayed:
+- Bring / projection / SU(2) consistency check: "A Fix all", "A Pair everywhere", "A Hopf bundle"; list in `beans/notes/qou-brv0-bring-consistency-2027-01-01.md`; session_01EucfRoaFqZY55mV3v86Df5 drafts the corrections and owes a before/after table for the owner.
+- Handle remark #22482: "A Approve"; lands after the Lean proof of the embedded handle (session_01EucfRpATPmS5f9QqjhyG6t).
+- Standard words #22483: "A Land it"; session_01EucfRpKbK2ns918EkGrNuH marks it ready, then it goes on the qou-sw29 list. Two older wordings: "A Fix both", separate small draft request.
+- Strands of degree k: "A Go on" (twist for every k and the rest of W2; not Time or Frame), session_01EucfRoDDZKZe7AcLxLm1US; #22481, #22484 frozen.
+- Shells texts: shell closure, nuclear form and Seifert title approved; nuclear word classification to the Recycle Bin (owner first sees the three citing sentences); homological shell condensation "B Keep it open" (stays an open conjecture). session_01EucfRoSYFE3Skf39znbgGW, new draft request on top of #22465.
+- Independent Lean check of twelve requests: session_01EucfRqcjydQ5w8ygtVgAs8. PASS results go to qou-sw29.
