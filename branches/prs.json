@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T16:49:47Z",
- "generatedBy": "preview-index.yml run 53168007011",
+ "generatedAt": "2027-01-01T16:57:10Z",
+ "generatedBy": "preview-index.yml run 53169292974",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,6 +125,126 @@
  },
  "prs": [
   {
+   "number": 22357,
+   "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "74fcd76e93fdcc9a370892a8039a12ea38c8213b",
+   "branch": "claude/axp1-tranche-a13-surreals-final-vol0-2027-01-01",
+   "updatedAt": "2027-01-01T16:55:27Z",
+   "createdAt": "2027-01-01T01:50:03Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21418,
+   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "e5a619542a09957686fcb3102c55cd65acfa5983",
+   "branch": "claude/spin-isospin-in-su4",
+   "updatedAt": "2027-01-01T16:53:36Z",
+   "createdAt": "2026-12-28T21:13:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-spin-isospin-in-su4"
+  },
+  {
+   "number": 22511,
+   "title": "Volume duality at every level, retract half (Lean)",
+   "stage": "ready",
+   "labels": [],
+   "head": "411a5905a5c44f322a6d7d9be15b8a67628eeef4",
+   "branch": "claude/volume-duality-levels-2027-01-01",
+   "updatedAt": "2027-01-01T16:53:10Z",
+   "createdAt": "2027-01-01T16:53:10Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22510,
+   "title": "Refresh the canted isovector witness after #22493 (scorecard check red on main)",
+   "stage": "ready",
+   "labels": [],
+   "head": "56c0fdcaf255bdb77afce5441355171558e36b20",
+   "branch": "claude/canted-witness-refresh-2027-01-01",
+   "updatedAt": "2027-01-01T16:53:01Z",
+   "createdAt": "2027-01-01T16:53:01Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21425,
+   "title": "Replace the Borromean duality conjecture by the first homology of link complements",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview",
+    "needs-repin"
+   ],
+   "head": "a932cadadeff656ef6dcfa5530b5c6415da989c3",
+   "branch": "claude/link-complement-first-homology",
+   "updatedAt": "2027-01-01T16:52:22Z",
+   "createdAt": "2026-12-28T21:48:36Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   },
+   "preview": "claude-link-complement-first-homology"
+  },
+  {
+   "number": 22509,
+   "title": "Lean: integral and complete reducibility for O_q(SL_k), every k (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e09b5cdcb372ad8a91a03bb2505aab4c0b984d23",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-01T16:51:47Z",
+   "createdAt": "2027-01-01T16:51:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22473,
+   "title": "Transcendental accounting: Im Li\u2083(\u03b6\u2085) row has depth none (Tate-rational)",
+   "stage": "ready",
+   "labels": [],
+   "head": "75e7413fa46509b4ed1c2b7e75bf195671754a2a",
+   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
+   "updatedAt": "2027-01-01T16:49:41Z",
+   "createdAt": "2027-01-01T13:54:47Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
+   }
+  },
+  {
+   "number": 22508,
+   "title": "Research note: two fundamental strands, their mixing and their two-sided Koszul complexes",
+   "stage": "draft",
+   "labels": [],
+   "head": "2f7d14afc8770387cd91420973317ffd2c1df812",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-01T16:49:33Z",
+   "createdAt": "2027-01-01T16:49:33Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22492,
    "title": "Restate the palindromicity conjecture as a proved proposition",
    "stage": "draft",
@@ -197,32 +317,6 @@
    }
   },
   {
-   "number": 21425,
-   "title": "Replace the Borromean duality conjecture by the first homology of link complements",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "e290c21cb22ba06c5301e0af20a28cc30e960fb0",
-   "branch": "claude/link-complement-first-homology",
-   "updatedAt": "2027-01-01T16:42:57Z",
-   "createdAt": "2026-12-28T21:48:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-link-complement-first-homology",
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22504,
    "title": "Take the measured 1836 out of the cusp-neutrality Lean witness",
    "stage": "ready",
@@ -238,21 +332,6 @@
     "qa": "",
     "build": "",
     "anyFail": false
-   }
-  },
-  {
-   "number": 22473,
-   "title": "Transcendental accounting: Im Li\u2083(\u03b6\u2085) row has depth none (Tate-rational)",
-   "stage": "draft",
-   "labels": [],
-   "head": "75e7413fa46509b4ed1c2b7e75bf195671754a2a",
-   "branch": "claude/trilog-zeta5-imag-part-2027-01-01",
-   "updatedAt": "2027-01-01T16:41:51Z",
-   "createdAt": "2027-01-01T13:54:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRosd83tRSqn9uD9X2X"
    }
   },
   {
@@ -426,32 +505,6 @@
    "thread": {},
    "checks": {
     "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 21418,
-   "title": "Replace the helium-4 closure conjecture by a theorem on spin and isospin in SU(4)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "d7a4a0ac6e9bf317a9fda8e09a0af0d5b4a2df2a",
-   "branch": "claude/spin-isospin-in-su4",
-   "updatedAt": "2027-01-01T16:32:29Z",
-   "createdAt": "2026-12-28T21:13:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-spin-isospin-in-su4",
-   "checks": {
-    "preflight": "",
     "qa": "",
     "build": "",
     "anyFail": false
@@ -1388,46 +1441,6 @@
    "branch": "claude/vol2-pullup-general-math-tranche4-2027-01-01",
    "updatedAt": "2027-01-01T03:46:41Z",
    "createdAt": "2027-01-01T02:50:40Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22369,
-   "title": "Promote 11 Vol 2 Habiro, spectral-collapse, Brunnian, crystal, and skein-barrier theorems to Vol 1 (Tranche V2-3)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3aa6240f83c242d231e66268d42ff2298232ccc9",
-   "branch": "claude/vol2-pullup-general-math-tranche3-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T02:34:57Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22357,
-   "title": "Promote final 14 Annex D surreal, valuation, and period-algebra blocks to Vol 0 (qou-axp1 Tranche A13)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5fabcd0bc4fec3c35df0ef1b42d667b13acdf114",
-   "branch": "claude/axp1-tranche-a13-surreals-final-vol0-2027-01-01",
-   "updatedAt": "2027-01-01T03:46:41Z",
-   "createdAt": "2027-01-01T01:50:03Z",
    "author": "litlfred",
    "thread": {},
    "checks": {
