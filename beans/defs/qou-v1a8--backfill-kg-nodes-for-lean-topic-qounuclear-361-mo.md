@@ -5,7 +5,7 @@ title: Backfill KG nodes for Lean topic QOU.Nuclear (361 modules)
 status: in-progress
 type: task
 created_at: 2026-11-28T20:58:27Z
-updated_at: 2027-01-01T19:50:00Z
+updated_at: 2027-01-01T19:57:00Z
 parent: qou-qm2d
 targets:
     - 'prop:colour-factor-nucleon-blind'
@@ -103,3 +103,6 @@ PR 20195 (braid traces and isospin) is open on the owner's tap of 22:14Z; it mer
 - PRs 20362, 20386, 20432 (19:27Z) and 20537 (19:39Z) were closed unmerged; the last one because it used the pre-split layout.
 - Branch claude/nuclear-kg-backfill-counting-2026-12-27 at b36a24278ab holds all of it on the five-volume layout, merged with main, local gates pass. 13 results, none on main yet. The Bring block is dropped (main has prop:bring-lattice-ranks).
 - Reopened on the owner's tap of 19:47Z; open, ready, mergeable. A fresh backfill should copy from this branch, not redraft.
+
+## 2027-01-01T19:57Z — 20537 merged
+- All 13 results are on main. 249 of 645 QOU.Nuclear modules still have neither a block nor an internal label. The owner is asked on a card which Claude takes them.
