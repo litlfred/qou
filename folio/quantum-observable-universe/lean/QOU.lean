@@ -4705,6 +4705,7 @@ import QOU.FluidDynamics.ElectronPairPressure
 import QOU.FluidDynamics.ElectronPhotonCrystalPressure
 import QOU.FluidDynamics.EquatorialPolarKineticAndSimplicialHodge
 import QOU.FluidDynamics.EuclideanColeHopf
+import QOU.FluidDynamics.HelicityFramedIsotopy
 import QOU.FluidDynamics.NsKummerLevel
 import QOU.FluidDynamics.UniversalityZeroDatum
 import QOU.FluidDynamics.ReversibleViscosityNoGo
@@ -18696,3 +18697,5 @@ import QOU.Transcendental.AetherVolume.NotVacuum
 import QOU.Transcendental.AetherVolume.RegularShape
 import QOU.Core.RileyMappingTorusLetterGluing
 import QOU.StandardModel.HiggsGaugeEmbeddingPremise
+import QOU.StandardModel.SymmetricSquareOnStrandSets
+import QOU.Core.QKostantSquare

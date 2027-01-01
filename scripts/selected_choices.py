@@ -58,18 +58,21 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "F10": ("Neutrinos and electroweak", "neutrino mixing version (F10)"),
     "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass"),
     "WZSURF": ("Neutrinos and electroweak", "$W$ and $Z$ masses read on the carriers' fibre surfaces"),
+    "GENUS4": ("Neutrinos and electroweak", "the two torus knots of genus 4 set the electromagnetic coupling (N76)"),
     "ORGBOND": ("Molecules", "Hartree--Wedderburn organic bond scales at $q_0$"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
+    (r"^Fine-structure|^Rydberg constant|^Water latent heat|^\$L_\{\\mathrm\{vap", "GENUS4"),
     (r"^\$D_0\(\\mathrm\{C\{-\}C\}\)|^Homologous \$\\Delta_f H|^Cycloalkane ring strain|^Carbonyl \$D\(", "ORGBOND"),
     (r"^Muon |assumed .*eta", "MUON"),
     (r"^Tau", "MUON EQUI"),
-    (r"^Free-neutron lifetime .*shared-\$G\$", "GSHARE AXCAB"),
+    (r"^Free-neutron lifetime .*shared-\$G\$", "GSHARE AXCAB GENUS4"),
+    (r"^Free-neutron lifetime \$\\tau_n\^\{f_C,|^Triton \$K_3\$ mirror half-life|^First-forbidden unique", "AXCAB GENUS4"),
     (r"shared-\$G\$", "GSHARE"),
-    (r"^Free-neutron lifetime \$\\tau_n\^|^Nucleon axial coupling|^Superallowed .*comparative half-life|^Triton \$K_3\$ mirror|^First-forbidden unique|^Cabibbo angle", "AXCAB"),
+    (r"^Free-neutron lifetime \$\\tau_n\^|^Nucleon axial coupling|^Superallowed .*comparative half-life|^Cabibbo angle", "AXCAB"),
     (r"^Electroweak mixing .*on-shell", "WZSURF HREAD ALPHAS F19 F2"),
     (r"^Neutron − proton|^Neutron β-decay|^Free-neutron lifetime \$\\tau_n\$ |^Two-sector Pathway A1|^Unified free-neutron", "-"),
     (r"^Meson ratio|^Charged kaon|^Strange |\\mathcal\{F\}t\^\\star|V_\{us\}\^\\star|\\tau_n\^\\star", "PAIR34 EM34"),
@@ -117,7 +120,7 @@ RULES: list[tuple[str, str]] = [
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
     (r"Pion-Compton|1D Ruled", "LEN"),
     (r"K_4 \\vee K_3", "LI6"),
-    (r"Gamow WKB resonance", "BALL"),
+    (r"Gamow WKB resonance", "BALL GENUS4"),
     (r"^Mirror-nuclei Coulomb, ball", "FIBRE BALL"),
     (r"Coulomb|Sylvester|branch split", "LEN"),
     (r"[Ss]implicial|All AME2020|[Tt]etrahedral", "EUNIT CONTACT LEN FIBRE"),
