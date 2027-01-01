@@ -4,9 +4,9 @@ export default remark({
   label: "rem:hoefsmit-is-surreal-construction-context",
   title:
     "Hoefsmit-as-surreal — eigencomponent recursion, tableau counting, and consequences",
-  interprets: "prop:hoefsmit-is-surreal-construction",
+  interprets: "meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding",
   uses: [
-    "prop:hoefsmit-is-surreal-construction",
+    "meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding",
     "meqou-foundations:prop:hoefsmit-seminormal-form",
     "meqou-foundations:thm:surreal-conway-gonshor-expansion",
   ],

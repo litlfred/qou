@@ -8,7 +8,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:linking-does-not-fix-charge",
   title: "The linking number does not fix the charge sign",
-  uses: ["prop:chirality-sign-is-hypercharge-sign"],
+  uses: ["meqou-foundations:prop:split-bundle-levi-sign-involution"],
   lean: {
     ref: "qou:QOU.EightfoldWay.LinkingDoesNotFixCharge.linking_does_not_fix_charge",
   },

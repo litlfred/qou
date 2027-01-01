@@ -456,6 +456,22 @@
         "reviewed_sha": "04d20c218f60cda2e71c464724d579497de85ca2",
         "evidence": "Prose parses aloud; technical terms but no stalling noun chains"
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ddf5184b9c7e",
+          "ts": "347fdf6af34d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol3-pullup-t1-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "fb4993893118c4d2a20e9b955954c4459c94f99c",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, exact original leanok marks, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22409)."
+      }
     ]
   }
 }

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "The indices 9 and 3 as 2-strand torus-knot labels of a genus: a reading",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-parabolic-pair-family",
+    "papers/meqou-foundations/blocks/prop-q-parabolic-pair-family",
     "papers/meqou-standard-model/blocks/prop-torus-knot-genus-four-unique",
     "papers/meqou-foundations/blocks/prop-positive-braid-genus",
     "papers/meqou-empirics/blocks/rem-em-coupling-chern-simons"

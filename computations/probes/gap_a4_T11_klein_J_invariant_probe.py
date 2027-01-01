@@ -200,7 +200,7 @@ def test_J_invariant_orbits() -> dict:
             # did not parse under a strict loader. The marker keeps the fact.
             "vertex": 0,
             "face": 1,
-            "edge": json_safe_float(float("inf")),
+            "edge": json_safe_float(mp.inf),
         },
         "riemann_hurwitz_lift": rh_check,
         "riemann_hurwitz_branching_sum": rh_sum,

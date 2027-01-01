@@ -30,7 +30,7 @@ keep their labels.
 
 ## Base ring (§7c)
 
-`variable {k : Type} [Field k] [CharZero k]`. No `ℝ`.
+`variable {k : Type} [CommRing k] [CharZero k]`. No `ℝ`.
 -/
 
 namespace QOU.BraidKnot.SpechtRegularMultiplicity
@@ -43,7 +43,7 @@ open RegularHom
 open Equiv (Perm)
 open Module
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [CharZero k]
 
 omit [CharZero k] in
 /-- Lean v4.35 port: `RegularHom.finrank_homG_regular` for a representation on a submodule,

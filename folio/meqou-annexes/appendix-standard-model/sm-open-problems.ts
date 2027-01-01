@@ -3,6 +3,7 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:sm-open-problems",
   title: "Open problems",
+  uses: ["meqou-foundations:conj:groupoid-hecke-realization"],
   cites: ["todorov2018", "muger2000-galois", "dgno2010", "deligne2002-categories-tensorielles", "lohitsiri-tong2020-hypercharge-flt", "bharathram-birman-brendle2026-burau4", "dobrescu-poppitz-2001"],
   tags: ["appendix", "standard-model", "open-problem", "epistemic-status"],
   authorNotes: [

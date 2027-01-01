@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:hydrogen-shell-writhe",
+  interprets: "prop:hydrogen-shell-writhe",
   label: "rem:hydrogen-orbitals",
   title:
     "Hydrogen orbitals: the electron word around the Borromean anchor",
@@ -17,7 +17,7 @@ export default remark({
   ],
   uses: [
     "ex:hydrogen-knot-structure",
-    "conj:hydrogen-shell-writhe",
+    "prop:hydrogen-shell-writhe",
     "prop:circle-modes-miss-atomic-shells",
   ],
   authorNotes: [

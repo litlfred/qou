@@ -14,7 +14,7 @@ export default identification({
     "meqou-empirics:ident:electroweak-vev-fixed-point",
     "meqou-foundations:prop:hecke-relations-from-braiding",
     "meqou-geometry-and-mass:prop:markov-trace-hecke-functional",
-    "conj:majorana-condensate-scale",
+    "def:majorana-condensate-scale",
   ],
   cites: [
     "minkowski1977",

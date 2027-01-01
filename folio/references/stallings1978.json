@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "stallings1978",
+  "type": "article-journal",
+  "title": "Constructions of fibred knots and links",
+  "author": [
+    {
+      "family": "Stallings",
+      "given": "John R."
+    }
+  ],
+  "container-title": "Proceedings of Symposia in Pure Mathematics",
+  "page": "55-60",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "DOI": "10.1090/pspum/032.2/520522",
+  "note": "Checked against Crossref (doi:10.1090/pspum/032.2/520522) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Algebraic and geometric topology (Stanford 1976), Part 2, Proc. Sympos. Pure Math. 32, AMS."
+}

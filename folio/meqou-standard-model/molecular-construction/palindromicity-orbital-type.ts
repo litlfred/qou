@@ -1,28 +1,26 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
 /**
- * Palindromicity of the NF histogram characterises orbital type.
+ * The word-length histogram of the quotient atom is symmetric whenever the
+ * normal form has the largest possible number of terms.
  */
-export default conjecture({
-  authorNotes: [
-    {
-      kind: "caveat",
-      date: "2026-11-28",
-      body: "Conjecture audit 2026-11-28 (chunk C): **VACUOUS-LEAN; EMPIRICAL-IN-STATEMENT.** `PalindromicityOrbitalType Z` has a free `histogram` field, so any Z is inhabited (instance for Z = 2). \"Occupied sub-shells are s-type\" is aufbau data, which turns the statement into \"palindromic iff Z ≤ 4\"; evidence is Z ≤ 6. The quotient-atom NF in H_{Z+1} is not defined in Lean for Z ≥ 3, so it cannot yet be stated precisely. Audit table: docs/audits/2026-11-28-conjecture-audit-C.md.",
-    },
-  ],
-  label: "conj:palindromicity-orbital-type",
-  title: "Palindromicity and orbital type",
-  lean: { ref: "qou:QOU.Molecular.PalindromicityOrbitalType",
-    validation: "not_checked",
+export default proposition({
+  label: "prop:palindromicity-orbital-type",
+  renamedFrom: ["conj:palindromicity-orbital-type"],
+  proofs: ["prf:palindromicity-orbital-type"],
+  title: "The word-length histogram of the quotient atom is symmetric",
+  lean: {
+    ref: "qou:QOU.Molecular.PalindromicHistogram.palindromicity_statement",
+    validation: "leanok",
   },
   uses: ["conj:shell-closure-nf-term-count"],
   cites: ["iwahori1964", "jones1987"],
-  tags: [
-    "tier:E",
-    "normal-form",
-    "palindromicity",
-    "orbital-type",
-    "poincare-duality",
+  tags: ["normal-form", "palindromicity", "hecke-algebra", "quotient-atom"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-01",
+      body: "Conjecture restated as a proposition on the owner's card of 2027-01-01. The conjecture said that the symmetry breaks at $Z = 5$; it does not, and the cited Lean gives the full histograms at $Z = 5$ and $6$. The two tables, one of them with a defect of $2\\ell$ for each sub-shell, are in the Recycle Bin. The reference to `conj:shell-closure-nf-term-count` is for the definition of the atom and the proved counts at $Z = 5$ and $6$, not for the open statement. Independent computation: PR #22453. Bean qou-cj07.",
+    },
   ],
 });

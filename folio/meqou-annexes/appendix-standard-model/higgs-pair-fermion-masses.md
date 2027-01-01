@@ -1,4 +1,4 @@
-[The conjecture on the Higgs pair](#conj:higgs-pair-scale) has no bidoublet. This remark says which terms can join a left and a right matter doublet, and tests the heaviest one, the top quark's. The mechanism is that of Hall and Harigaya \cite{hall-harigaya2018}, \cite{hall-harigaya2019}.
+[The Higgs pair model](#def:higgs-pair-scale) has no bidoublet. This remark says which terms can join a left and a right matter doublet, and tests the heaviest one, the top quark's. The mechanism is that of Hall and Harigaya \cite{hall-harigaya2018}, \cite{hall-harigaya2019}.
 
 *Which terms exist.* A left matter doublet and a right one form an invariant, at lowest order, only together with one $H_L$ and one $H_R$. For quarks the charge $X = \tfrac12(B - L)$ is $\tfrac16$ on the left doublet $Q$ and $-\tfrac16$ on the right one $Q^c$. It is $\tfrac12$ on both Higgs doublets. So the charges leave two terms:
 $$
@@ -28,5 +28,5 @@ The measured angle is $0.23129(4)$. The second and third rows miss it. So one li
 *What stays open.*
 
 - *Neutrinos.* A complete light $45$ contains triplets of the left isospin. They would give the heaviest neutrino a mass of the order $y_t v^2/v_R$, between tens of electronvolts and about a kiloelectronvolt. A strong suppression is needed. Hall and Harigaya obtain it from the mixing of the lepton doublet with a heavy one.
-- *Down quarks and charged leptons.* One $10$ without further splitting gives both the same coupling in each generation, at $M_U$. The measured masses do not have this in any generation. For the third the ratio is off by about a quarter \cite{hall-harigaya2019}, and for the first two by more. [The colour-free condensate](#prop:colour-free-projector) splits a $10$ only at second order, because the $210$ does not occur in the symmetric square of the $10$.
+- *Down quarks and charged leptons.* One $10$ without further splitting gives both the same coupling in each generation, at $M_U$. The measured masses do not have this in any generation. For the third the ratio is off by about a quarter \cite{hall-harigaya2019}, and for the first two by more. [The colour-free condensate](#meqou-foundations:prop:split-bundle-block-neutral-projector) splits a $10$ only at second order, because the $210$ does not occur in the symmetric square of the $10$.
 - *The numbers.* Neither $x$ nor $m$ nor the pattern of the generations is derived from strands.

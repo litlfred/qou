@@ -12,7 +12,7 @@
   ],
   "label": "thm:two-component-seifert-orbital-and-spin-stats",
   "kind": "theorem",
-  "title": "Direct braid-word Seifert genus and first-Betti orbital readout, exact Chebyshev shell eigenvalues, and Reshetikhin–Turaev $2\\pi$-ribbon spin–statistics on the Hopf-electron family",
+  "title": "Two-cycle permutation, Euler-relation arithmetic, Chebyshev shell eigenvalues and spin parity on the Hopf-electron family",
   "uses": [
     "papers/meqou-standard-model/blocks/def-electron-knot",
     "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link",

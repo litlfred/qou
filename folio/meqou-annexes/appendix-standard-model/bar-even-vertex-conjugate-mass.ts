@@ -1,12 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:bar-even-vertex-conjugate-mass",
+export default definition({
+  label: "def:bar-even-vertex-conjugate-mass",
+  renamedFrom: ["conj:bar-even-vertex-conjugate-mass"],
   lean: {
     ref: "qou:QOU.StandardModel.BarEvenVertexConjugateMass.BarEvenVertexConjugateMass",
   },
   title:
-    "Premise B: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even",
+    "Premise B, a choice: the mass squared of a Yukawa vertex is its coupling times the coupling of its conjugate block, and is bar-even",
   uses: [
     "meqou-foundations:def:bar-involution",
     "meqou-standard-model:def:antiparticle",
@@ -24,6 +25,7 @@ export default conjecture({
     "bar-involution",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card tap of 2027-01-01 19:55:52Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM7i4tTQWFrcaxQJYDjdHaW8, option \"Yes, all twelve\"). Kind conjecture -> definition: the statement is a choice of the model. The Lean class is kept as the formal statement of the choice and has no instance. No number changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-sm-annex-eightfold/`." },
     {
       kind: "status",
       date: "2026-12-18",
