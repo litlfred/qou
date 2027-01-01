@@ -11,7 +11,9 @@ The choice is this: the undressed muon has mass $m_e\,\mathrm{Vol}(4_1)$, and an
 5. *The count.* The strand counts as its two letters, and not as its loop value $q + q^{-1}$. [Every count that leaves the factor invertible is possible](#prop:muon-dressing-not-fixed).
 6. *The undressed mass.* It is $m_e\,\mathrm{Vol}(4_1)$. [It can be any number](#prop:muon-law-and-its-unit), also for [a mass that respects the five-term relation](#prop:muon-word-and-step-independent).
 
-Each statement says that the other conditions on the mass still hold when this one is changed. They are conditions on an additive mass of classes, and [the three axioms of the Standard Model](#meqou-standard-model:def:standard-model) say nothing about mass.
+Assumptions 2 to 5 are together one assumption: *the law has the form $m(B)/\hbar_q^2$ for every $q$*, where $m(B)$ is the undressed mass. [That form already fixes them](#prop:muon-law-form-fixes-letters), when every letter weighs a positive whole power of $q^{-1}$. So the choice comes down to three things: the step, the form of the law, and the undressed mass.
+
+Each statement in the list says that the other conditions on the mass still hold when this one is changed. They are conditions on an additive mass of classes, and [the three axioms of the Standard Model](#meqou-standard-model:def:standard-model) say nothing about mass.
 
 The same rule does not extend to the tau. The connector $\tau e^{-1}$ is also hyperbolic, and the rule would force $m_\tau \le 2\,m_\mu$ ([connector monodromies](#meqou-standard-model:prop:lepton-connector-monodromy)), far below the measured ratio.
 

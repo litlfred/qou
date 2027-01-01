@@ -5024,6 +5024,7 @@ import QOU.MassTheory.ElectronPionRelations
 import QOU.MassTheory.EmCouplingBringZeroMode
 import QOU.MassTheory.EmGermMomentVanishing
 import QOU.MassTheory.EquidistantCoordinationCap
+import QOU.MassTheory.EquipartitionScaling
 import QOU.MassTheory.ExteriorSquarePermIrreducible
 import QOU.MassTheory.ExtremalPrincipleDoesNotDetermine
 import QOU.MassTheory.FeynmanHistoryVsSpectralCollapse
@@ -5211,6 +5212,7 @@ import QOU.MassTheory.MuonElectronUnit
 import QOU.MassTheory.MuonLawWeightGrading
 import QOU.MassTheory.MuonLawFromThreeChoices
 import QOU.MassTheory.MuonLeptonRelation
+import QOU.MassTheory.MuonLetterList
 import QOU.MassTheory.MuonPoleFromVacuumRing
 import QOU.MassTheory.MuonUnitRule
 import QOU.MassTheory.MuonVersusTau
