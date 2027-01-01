@@ -11,7 +11,7 @@ The complete structure of the figure-eight complement has two tetrahedra with th
 * `sol_iff`: over every commutative ring, a solution is one element `ζ` with `ζ² − ζ + 1 = 0`, and both
   shapes are `ζ`.
 * `ringEquiv`: **the universal gluing ring is `ℤ[x]/(x² − x + 1)`**.
-* `nzClass_eq`: the class of every solution is `2[ζ]`, so `fig8Class` over every ring is the image of
+* `blochClass_eq`: the class of every solution is `2[ζ]`, so `fig8Class` over every ring is the image of
   the class over `ℤ[x]/(x² − x + 1)`.
 * `extUniv_mem`: the universal extended class is in the extended Bloch group.
 * `addOrderOf_gen_eq_zero`: over a ring that maps to `𝔽₃` there is no five-term relation, so each
@@ -27,42 +27,54 @@ set_option autoImplicit false
 namespace QOU.Archimedean.FigureEightUniversalClass
 
 open QOU.Archimedean.PreArchimedeanBloch QOU.Archimedean.TriangulationBlochClass
-  QOU.Archimedean.NeumannZagierBloch QOU.Archimedean.PreBlochRingHom
-  QOU.Archimedean.UniversalGluingRing QOU.Core.ExtendedBlochRing Matrix Polynomial
+  QOU.Archimedean.PreBlochRingHom QOU.Core.GluingLattice
+  QOU.Archimedean.UniversalGluingRing QOU.Core.ExtendedBlochRing Polynomial
 
 noncomputable section
 
-/-- The exponents of `z₀, z₁`. -/
-def figA : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; 0, 1]
+/-- **The gluing equations of the figure-eight knot.** The equation of `(m, n)` is
+`(z₀ z₁ (1 − z₀)(1 − z₁)) ^ m · (z₁ (1 − z₀)) ^ n = 1`. -/
+def fig8 : ℤ × ℤ →+ ExpVec (Fin 2) :=
+  AddMonoidHom.mk' (fun x => (![x.1, x.1 + x.2], ![x.1 + x.2, x.1])) fun x y => by
+    refine Prod.ext (funext fun i => ?_) (funext fun i => ?_) <;> fin_cases i <;>
+      simp [add_add_add_comm]
 
-/-- The exponents of `1 − z₀, 1 − z₁`. -/
-def figB : Matrix (Fin 2) (Fin 2) ℤ := !![1, 1; 1, 0]
+theorem fig8_z₀ (x : ℤ × ℤ) : (fig8 x).1 0 = x.1 := rfl
+theorem fig8_z₁ (x : ℤ × ℤ) : (fig8 x).1 1 = x.1 + x.2 := rfl
+theorem fig8_c₀ (x : ℤ × ℤ) : (fig8 x).2 0 = x.1 + x.2 := rfl
+theorem fig8_c₁ (x : ℤ × ℤ) : (fig8 x).2 1 = x.1 := rfl
 
-theorem figAB_isSymm : (figA * figBᵀ).IsSymm := by
-  unfold figA figB; decide
+/-- The equations are isotropic. -/
+theorem isotropic_fig8 : Isotropic fig8 := by
+  rintro ⟨m, n⟩ ⟨m', n'⟩
+  simp only [omega, fig8_z₀, fig8_z₁, fig8_c₀, fig8_c₁, Fin.sum_univ_two]
+  ring
 
-theorem det_figB : figB.det = -1 := by
-  simp [figB, Matrix.det_fin_two]
+/-- No denominator is needed: the equations can be solved for `log (1 − z₀)` and `log (1 − z₁)`. -/
+theorem clears_fig8 : Clears fig8 1 := by
+  intro i
+  fin_cases i
+  · exact ⟨(0, 1), by funext j; fin_cases j <;> simp [fig8_c₀, fig8_c₁]⟩
+  · exact ⟨(1, -1), by funext j; fin_cases j <;> simp [fig8_c₀, fig8_c₁]⟩
 
 variable {R : Type*} [CommRing R]
 
 /-- The two rows, in `R`. -/
-theorem sol_eqs (s : NZSolution R (Fin 2) figA figB) :
+theorem sol_eqs (s : Solution R fig8) :
     (s.w 0 : R) * (1 - s.w 1) = 1 ∧ (s.w 1 : R) * (1 - s.w 0) = 1 := by
-  have h0 := congrArg (Units.val) (s.rows 0)
-  have h1 := congrArg (Units.val) (s.rows 1)
-  simp only [Fin.prod_univ_two, figA, figB, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-    Matrix.cons_val_one, Matrix.cons_val_fin_one, zpow_one, zpow_zero, one_mul, mul_one, Units.val_mul,
-    Units.val_one, s.hw'] at h0 h1
+  have h0 := congrArg (Units.val) (s.rows (1, 0))
+  have h1 := congrArg (Units.val) (s.rows (0, 1))
+  simp only [Fin.prod_univ_two, fig8_z₀, fig8_z₁, fig8_c₀, fig8_c₁, add_zero, zero_add, zpow_one, zpow_zero, one_mul, mul_one,
+    Units.val_mul, Units.val_one, s.hw'] at h0 h1
   have h2 : (s.w 1 : R) * (1 - s.w 0) = 1 := by linear_combination h1
   exact ⟨by linear_combination h0 - (s.w 0 : R) * (1 - s.w 1) * h2, h2⟩
 
 /-- Both shapes are equal. -/
-theorem sol_eq (s : NZSolution R (Fin 2) figA figB) : (s.w 1 : R) = s.w 0 := by
+theorem sol_eq (s : Solution R fig8) : (s.w 1 : R) = s.w 0 := by
   linear_combination (sol_eqs s).2 - (sol_eqs s).1
 
 /-- The shape is a root of `x² − x + 1`. -/
-theorem sol_root (s : NZSolution R (Fin 2) figA figB) : (s.w 0 : R) ^ 2 - s.w 0 + 1 = 0 := by
+theorem sol_root (s : Solution R fig8) : (s.w 0 : R) ^ 2 - s.w 0 + 1 = 0 := by
   have h := (sol_eqs s).1
   rw [sol_eq] at h
   linear_combination -h
@@ -72,18 +84,20 @@ def rootUnit {ζ : R} (h : ζ ^ 2 - ζ + 1 = 0) : Rˣ :=
   ⟨ζ, 1 - ζ, by linear_combination -h, by linear_combination -h⟩
 
 /-- The solution at a root. -/
-def rootSol {ζ : R} (h : ζ ^ 2 - ζ + 1 = 0) : NZSolution R (Fin 2) figA figB where
+def rootSol {ζ : R} (h : ζ ^ 2 - ζ + 1 = 0) : Solution R fig8 where
   w _ := rootUnit h
   w' _ := (rootUnit h)⁻¹
   hw' _ := rfl
-  rows k := by
-    fin_cases k <;> simp [Fin.prod_univ_two, figA, figB]
+  rows := by
+    rintro ⟨m, n⟩
+    simp only [Fin.prod_univ_two, fig8_z₀, fig8_z₁, fig8_c₀, fig8_c₁, inv_zpow]
+    group
 
 /-- **Solutions over `R` are the roots of `x² − x + 1` in `R`.** -/
-def solEquiv : NZSolution R (Fin 2) figA figB ≃ {ζ : R // ζ ^ 2 - ζ + 1 = 0} where
+def solEquiv : Solution R fig8 ≃ {ζ : R // ζ ^ 2 - ζ + 1 = 0} where
   toFun s := ⟨s.w 0, sol_root s⟩
   invFun ζ := rootSol ζ.2
-  left_inv s := NZSolution.ext_w fun i => by
+  left_inv s := Solution.ext_w fun i => by
     fin_cases i
     · rfl
     · exact (sol_eq s).symm
@@ -103,9 +117,9 @@ theorem eval_root {ζ : R} (h : ζ ^ 2 - ζ + 1 = 0) : phi6.eval₂ (Int.castRin
   (eval₂_phi6 _ _).trans h
 
 /-- **The universal gluing ring of the figure-eight knot is `ℤ[x]/(x² − x + 1)`.** -/
-def ringEquiv : GluingRing figA figB ≃+* AdjoinRoot phi6 :=
+def ringEquiv : GluingRing fig8 ≃+* AdjoinRoot phi6 :=
   RingEquiv.ofRingHom (lift (rootSol root_eq))
-    (AdjoinRoot.lift (Int.castRingHom _) _ (eval_root (sol_root (univ figA figB))))
+    (AdjoinRoot.lift (Int.castRingHom _) _ (eval_root (sol_root (univ fig8))))
     (by
       refine AdjoinRoot.ringHom_ext (RingHom.ext_int _ _) ?_
       rw [RingHom.comp_apply, AdjoinRoot.lift_root, lift_univ_w]
@@ -117,26 +131,25 @@ def ringEquiv : GluingRing figA figB ≃+* AdjoinRoot phi6 :=
       rw [AdjoinRoot.lift_root]
       fin_cases i
       · rfl
-      · exact (sol_eq (univ figA figB)).symm)
+      · exact (sol_eq (univ fig8)).symm)
 
 /-- **The class of every solution is `2[ζ]`.** -/
-theorem nzClass_eq [Nontrivial R] [DecidableEq R] (s : NZSolution R (Fin 2) figA figB) :
-    nzClass s = fig8Class (s.w 0 : R) := by
-  rw [nzClass, nzSum, Fin.sum_univ_two, sol_eq, ← two_nsmul]
+theorem blochClass_eq [Nontrivial R] [DecidableEq R] (s : Solution R fig8) :
+    s.blochClass = fig8Class (s.w 0 : R) := by
+  rw [Solution.blochClass, shapeClass, Fin.sum_univ_two, sol_eq, ← two_nsmul]
   rfl
 
 /-- **The figure-eight class over every ring is the image of the universal one.** -/
-theorem preMap_fig8 [Nontrivial R] [DecidableEq R] [Nontrivial (GluingRing figA figB)]
-    [DecidableEq (GluingRing figA figB)] {ζ : R} (h : ζ ^ 2 - ζ + 1 = 0) :
-    preMap (lift (rootSol h)) (nzClass (univ figA figB)) = fig8Class ζ := by
-  rw [preMap_lift_univ, nzClass_eq]
+theorem preMap_fig8 [Nontrivial R] [DecidableEq R] [Nontrivial (GluingRing fig8)]
+    [DecidableEq (GluingRing fig8)] {ζ : R} (h : ζ ^ 2 - ζ + 1 = 0) :
+    preMap (lift (rootSol h)) ((univ fig8).blochClass) = fig8Class ζ := by
+  rw [preMap_lift_univ, blochClass_eq]
   rfl
 
 /-- **The universal extended class of the figure-eight knot is in the extended Bloch group.** -/
-theorem extUniv_mem : extUniv figA figB ∈ ExtBloch (univLog figA figB) := by
-  have h := det_smul_extUniv_mem figAB_isSymm
-  rw [det_figB, neg_one_zsmul] at h
-  exact neg_mem_iff.1 h
+theorem extUniv_mem : extUniv fig8 ∈ ExtBloch (univLog fig8) := by
+  have h := smul_extUniv_mem isotropic_fig8 clears_fig8
+  rwa [one_zsmul] at h
 
 /-! ### No five-term relation over a ring that maps to `𝔽₃` -/
 

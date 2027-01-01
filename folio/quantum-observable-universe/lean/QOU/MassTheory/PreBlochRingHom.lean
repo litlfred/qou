@@ -26,6 +26,8 @@ namespace QOU.Archimedean.PreBlochRingHom
 open QOU.Archimedean.SubstantiveFillers QOU.Archimedean.PreArchimedeanBloch
   QOU.Archimedean.TriangulationBlochClass QOU.Core.ExtendedBlochRing
 
+open QOU.Core.AlternatingSquare (antisymm_of_alternating)
+
 noncomputable section
 
 variable {R S : Type*} [CommRing R] [Nontrivial R] [DecidableEq R]
@@ -89,7 +91,7 @@ theorem preMap_shapeClass {ι : Type*} [Fintype ι] {z : ι → R} (h0 : ∀ i, 
 /-- **Base change takes the Bloch group to the Bloch group.** -/
 theorem preMap_mem_blochGroup {p : PreBloch R} (hp : p ∈ BlochGroup R) :
     preMap φ p ∈ BlochGroup S := by
-  let m : Additive Rˣ →ₗ[ℤ] Additive Sˣ := (Units.map (φ : R →* S)).toAdditive.toIntLinearMap
+  let m := (Units.map (φ : R →* S)).toAdditive.toIntLinearMap
   have hu : ∀ {z : R}, IsUnit z → u (φ z) = m (u z) := by
     rintro _ ⟨z, rfl⟩
     rw [u_units]
@@ -98,7 +100,7 @@ theorem preMap_mem_blochGroup {p : PreBloch R} (hp : p ∈ BlochGroup R) :
       (ExteriorAlgebra.map m) (delta (wedge R) g) := by
     intro g
     have : (delta (wedge S)).comp (preGenMap φ) =
-        ((ExteriorAlgebra.map m).toLinearMap.toAddMonoidHom).comp (delta (wedge R)) := by
+        (AddMonoidHomClass.toAddMonoidHom (ExteriorAlgebra.map m)).comp (delta (wedge R)) := by
       ext e
       change delta (wedge S) (FreeAbelianGroup.lift _ (FreeAbelianGroup.of e)) =
         ExteriorAlgebra.map m (FreeAbelianGroup.lift _ (FreeAbelianGroup.of e))
@@ -157,20 +159,16 @@ theorem forget_mem_blochGroup (hD : D.sgn = ⊥) {p : ExtPre D} (hp : p ∈ ExtB
     rintro e _ ⟨s, hs, rfl⟩
     rw [hD, Subgroup.mem_bot] at hs
     rw [hs, one_mul, u_units]; rfl
-  let q : ⋀[ℤ]^2 E →+ ExteriorAlgebra ℤ (Additive Rˣ) :=
-    ((ExteriorAlgebra.map D.ex.toIntLinearMap).toLinearMap ∘ₗ (⋀[ℤ]^2 E).subtype).toAddMonoidHom
   have h : (deltaP (wedge R) (wedge_antisymm (F := R))).comp (forget (D := D)) =
-      q.comp (dehn (D := D) exteriorPower.wedge
-        (antisymm_of_alternating exteriorPower.wedge_self)) :=
+      dehn (((wedge R).comp D.ex).compl₂ D.ex)
+        (antisymm_of_alternating fun a => wedge_self (D.ex a)) :=
     ExtPre.hom_ext fun t => by
       simp only [AddMonoidHom.comp_apply, forget_of, dehn_of, cls, deltaP_mk]
-      rw [delta_gen _ t.he.isUnit t.hf.isUnit, hu t.he, hu t.hf, wedge_apply]
-      change _ = ExteriorAlgebra.map D.ex.toIntLinearMap (ExteriorAlgebra.ιMulti ℤ 2 ![t.e, t.f])
-      simp [ExteriorAlgebra.ιMulti_apply, ExteriorAlgebra.map_apply_ι]
-  have h' := DFunLike.congr_fun h p
-  rw [ExtBloch, AddMonoidHom.mem_ker] at hp
-  rw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, hp, map_zero] at h'
-  exact h'
+      rw [delta_gen _ t.he.isUnit t.hf.isUnit, hu t.he, hu t.hf]
+      rfl
+  rw [BlochGroup, AddMonoidHom.mem_ker]
+  exact (DFunLike.congr_fun h p).trans 
+    (dehn_eq_zero _ (fun a => wedge_self (D.ex a)) hp)
 
 end Forget
 

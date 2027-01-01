@@ -1,4 +1,4 @@
-import MathlibExt.AlternatingFiveTerm
+import QOU.Core.AlternatingSquare
 import QOU.Core.RingInverse
 import Mathlib.GroupTheory.FreeAbelianGroup
 import Mathlib.GroupTheory.QuotientGroup.Basic
@@ -36,6 +36,8 @@ There is no order, limit or field. The logarithm of a complex number enters only
 set_option autoImplicit false
 
 namespace QOU.Core.ExtendedBlochRing
+
+open QOU.Core.AlternatingSquare (wedge wedge_self antisymm_of_alternating lift_wedge)
 
 noncomputable section
 
@@ -213,24 +215,27 @@ def dehn {A : Type*} [AddCommGroup A] (β : E →+ E →+ A) (hβ : ∀ a b, β 
     (hβ : ∀ a b, β b a = -β a b) (t : Flat D) : dehn β hβ (ExtPre.of t) = β t.e t.f :=
   FreeAbelianGroup.lift_apply_of _ _
 
-/-- An alternating form is antisymmetric. -/
-theorem antisymm_of_alternating {A : Type*} [AddCommGroup A] {β : E →+ E →+ A}
-    (hβ : ∀ a, β a a = 0) (a b : E) : β b a = -β a b := by
-  have h := hβ (a + b)
-  simp only [map_add, AddMonoidHom.add_apply, hβ, zero_add, add_zero] at h
-  exact eq_neg_of_add_eq_zero_left h
-
 variable (D)
 
-/-- **The extended Bloch group**: the kernel of `[z; e, f] ↦ e ∧ f`, with values in the second exterior
-power of `E` over the integers. -/
+/-- **The extended Bloch group**: the kernel of `[z; e, f] ↦ e ∧ f`, with values in the
+alternating square of the group `E`. -/
 def ExtBloch : AddSubgroup (ExtPre D) :=
-  (dehn (D := D) exteriorPower.wedge (antisymm_of_alternating exteriorPower.wedge_self)).ker
+  (dehn (D := D) wedge (antisymm_of_alternating wedge_self)).ker
+
+variable {D}
+
+/-- On the extended Bloch group the Dehn invariant of every alternating pairing is zero. -/
+theorem dehn_eq_zero {A : Type*} [AddCommGroup A] (β : E →+ E →+ A) (hβ : ∀ a, β a a = 0)
+    {p : ExtPre D} (hp : p ∈ ExtBloch D) : dehn β (antisymm_of_alternating hβ) p = 0 := by
+  have h : dehn (D := D) β (antisymm_of_alternating hβ) =
+      (AlternatingSquare.lift β hβ).comp (dehn wedge (antisymm_of_alternating wedge_self)) :=
+    ExtPre.hom_ext fun t => by simp only [AddMonoidHom.comp_apply, dehn_of, lift_wedge]
+  rw [h, AddMonoidHom.comp_apply, (AddMonoidHom.mem_ker).1 hp, map_zero]
 
 /-! ### Functoriality -/
 
 variable {R' E' R'' E'' : Type*} [CommRing R'] [AddCommGroup E'] [CommRing R''] [AddCommGroup E'']
-variable {D} {D' : LogData R' E'} {D'' : LogData R'' E''}
+variable {D' : LogData R' E'} {D'' : LogData R'' E''}
 
 /-- A map of rings with logarithms. -/
 structure Hom (D : LogData R E) (D' : LogData R' E') where
@@ -327,18 +332,12 @@ theorem map_comp (ψ : Hom D' D'') (φ : Hom D D') : map (ψ.comp φ) = (map ψ)
 /-- **The induced map takes the extended Bloch group to the extended Bloch group.** -/
 theorem map_mem_extBloch (φ : Hom D D') {p : ExtPre D} (hp : p ∈ ExtBloch D) :
     map φ p ∈ ExtBloch D' := by
-  let w : ⋀[ℤ]^2 E →ₗ[ℤ] ⋀[ℤ]^2 E' := exteriorPower.map 2 φ.log.toIntLinearMap
-  have h : (dehn (D := D') exteriorPower.wedge
-        (antisymm_of_alternating exteriorPower.wedge_self)).comp (map φ) =
-      w.toAddMonoidHom.comp (dehn (D := D) exteriorPower.wedge
-        (antisymm_of_alternating exteriorPower.wedge_self)) :=
+  have h : (dehn (D := D') wedge (antisymm_of_alternating wedge_self)).comp (map φ) =
+      (AlternatingSquare.map φ.log).comp
+        (dehn (D := D) wedge (antisymm_of_alternating wedge_self)) :=
     ExtPre.hom_ext fun t => by
-      simp only [AddMonoidHom.comp_apply, map_of, dehn_of, Hom.flat]
-      change _ = exteriorPower.map 2 φ.log.toIntLinearMap (exteriorPower.ιMulti ℤ 2 ![t.e, t.f])
-      rw [exteriorPower.map_apply_ιMulti, exteriorPower.wedge_apply]
-      congr 1
-      funext i
-      fin_cases i <;> rfl
+      simp only [AddMonoidHom.comp_apply, map_of, dehn_of, AlternatingSquare.map_wedge]
+      rfl
   have h' := DFunLike.congr_fun h p
   rw [ExtBloch, AddMonoidHom.mem_ker] at hp ⊢
   rw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, hp, map_zero] at h'
