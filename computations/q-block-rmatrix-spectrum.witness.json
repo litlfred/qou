@@ -1,13 +1,13 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:55.602586+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
-  "durationMs": 46,
+  "computedAt": "2027-01-01T22:54:15.437458+00:00",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
+  "durationMs": 93,
   "computation": "q-block-rmatrix-spectrum",
   "scriptFile": "q_block_rmatrix_spectrum.py",
-  "scriptHash": "b810c9bf33aa",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "5e1e89e2001e",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
