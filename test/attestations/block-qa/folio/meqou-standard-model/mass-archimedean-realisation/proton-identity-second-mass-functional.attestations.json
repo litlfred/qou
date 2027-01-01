@@ -57,6 +57,22 @@
         },
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Cold 3-RT review PASS: prop:proton-identity-second-mass-functional (.md + -proof.md) matches QOU.MassTheory.MTower.ProtonSecondFunctional.proton_identity_second_mass_functional (0 sorry, standard axioms over strict ordered commutative ring K with q * qi = 1 and 1 < q) across all 3 items and exact q-domains: Item 1 single-tower non-equality on 1 < q <= 21/20 & v >= 2; Item 2 paired-tower strict pole excess & non-equality on 1 < q <= 21/20 & v >= 2; Item 3 constant bound 12 q^2(q^2 - 1) <= ((q + qi)^2 - 1)(q^4 + 1) on 1 < q <= 23/20."
+      },
+      {
+        "field_hash": {
+          "md": "92c6fbdb59c4",
+          "ts": "3f6b723363ef",
+          "lean": "a791ab9ada71",
+          "lean_statement": "ff067aa9ac97"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
       }
     ]
   }

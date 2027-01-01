@@ -44,6 +44,22 @@
           "reviewed_at": "2026-12-28T04:13:20Z",
           "md": "3569d8893e7d"
         }
+      },
+      {
+        "field_hash": {
+          "md": "aa86a08847ee",
+          "ts": "c6d8c3589a6c",
+          "lean": "210e023708d0",
+          "lean_statement": "ce804c39149e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
       }
     ]
   }

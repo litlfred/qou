@@ -38,6 +38,21 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Conditional banner on conj:pauli-ladder-fermi-spacing; Lean item 4 takes the FermiSpacing instance."
+      },
+      {
+        "field_hash": {
+          "md": "2a299eb9183b",
+          "ts": "cab7da5213f9",
+          "lean": "b15598d16c96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
       }
     ]
   }

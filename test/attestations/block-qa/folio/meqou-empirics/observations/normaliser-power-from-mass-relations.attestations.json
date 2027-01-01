@@ -23,6 +23,22 @@
         "reviewed_at": "2026-12-28T12:56:55Z",
         "reviewed_tree": "2fc8648c287d2eb07c0b65c7125b4c631cf3643a",
         "evidence": "The hypotheses are those of normaliser_power, with p the inverse of q and fact3 q p the q-factorial. Item 1 is its first two conjuncts, items 2 and 3 the last two, where the power q^(-3) is p^3. The proof uses the same substitution x = h^2, w = q + 1/q and the same bounds as the Lean. The reading, with the names of the masses, stands outside the proposition. Reviewed by the agent that wrote both, so not an independent reading."
+      },
+      {
+        "field_hash": {
+          "md": "8adaa786a474",
+          "ts": "fc3e7af39135",
+          "lean": "7268ea113603",
+          "lean_statement": "9c2d55c6662f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
       }
     ]
   }

@@ -454,6 +454,22 @@
         "reviewed_tree": "f09a881c4fa232506991ca5a03299542491fa5d7",
         "evidence": "Read on the merge of #20854 with main. The italic statement matches QOU.ParticleInteractions.meson_scale_independence over an ordered commutative ring: item 1 (rescaling by any c > 0 keeps positivity and every homogeneous ratio condition) and item 2 (some positive assignment satisfying them has a different pion mass, c = 2). The merge joins two edits outside the statement: main's volume-normalisation paragraph and this branch's phrase 'mass word of a charged meson'. Statement and Lean unchanged. Not compiled here.",
         "notes": "By the session that merged main into #20854; not the author of either edit."
+      },
+      {
+        "field_hash": {
+          "md": "07f21f01b190",
+          "ts": "ee0a9e670974",
+          "lean": "a83d414de067",
+          "lean_statement": "0471b3ba8d96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "relabel-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
+        "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
       }
     ],
     "proof-rater-strategy-clarity": [
