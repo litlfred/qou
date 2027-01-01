@@ -17,7 +17,10 @@
     "papers/meqou-foundations/blocks/prf-quantum-schur-weyl-duality"
   ],
   "cites": [
-    "references/jimbo1986"
+    "references/jimbo1986",
+    "references/du1995weyl",
+    "references/du-parshall-scott1998",
+    "references/harterich1999"
   ],
   "tags": [
     "schur-weyl",
