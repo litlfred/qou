@@ -28,4 +28,6 @@ Opened 2026-12-07 by the thread "Staff every remaining open gap" (owner, 15:34Z:
 
 Related beans: qou-serz (inner gamma-W box), qou-jbnv (radiative factor on ft), qou-tcl1 (EM rank-one nucleon scale).
 
+## 2027-01-01 claim
+Claimed by the thread "Settle the bond share conjectures" (https://claude.ai/code/session_01VQDpPbuJHwREowuM1JUNfh), coordinator ask 18:00Z. Branch `claude/sm-annex-conjectures-2027-01-01`. Only `conj:shared-g-within-large-nc-band` and `conj:shared-spin-isospin-element`; the rest of this epic is free.
 - 2027-01-01 18:3xZ: claimed by the dtg4 thread ("Derive generations, chirality and mixing") to sort under the one-rule ruling of 2027-01-01; owner card pending.
