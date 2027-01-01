@@ -1,5 +1,16 @@
 #!/usr/bin/env python3
-"""Target 5 Mission 7: Microscopic Pauli Collective-Mode Threshold & Unified Sub-1.40 MeV Nuclear Mass Probe.
+"""
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+Target 5 Mission 7: Microscopic Pauli Collective-Mode Threshold & Unified Sub-1.40 MeV Nuclear Mass Probe.
 
 Pure Tier-1, zero-fit (`selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`),
 zero-Walecka-RMF, zero-CM-recoil (`cm = 0`), `95`-dps mpmath + `105`-dps python-flint Arb
@@ -856,6 +867,7 @@ def _run_main(t0_ns: int) -> int:
     )
 
     # ── Stage 3: Build 95-dps Strutinsky + Octupole Excess + 105-dps FLINT Multi-Multipole Tables ──
+    # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
     db_sph_hvh, str_hvh_resid = _build_hermite4_strutinsky_95dps(c_so_hvh, d_thomas, gamma_str, 185)
     db_hvh_sym = _build_sym_binom_1d(db_sph_hvh)
     dchi3_tab = _build_strutinsky_octupole_excess_95dps(c_so_hvh, d_thomas, 185)

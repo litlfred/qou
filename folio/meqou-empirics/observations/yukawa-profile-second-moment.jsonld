@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-yukawa-profile-second-moment",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:yukawa-profile-second-moment",
+  "kind": "proposition",
+  "title": "The second moment of the unit Yukawa profile",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-folded-density-radius-law"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-yukawa-profile-second-moment"
+  ],
+  "tags": [
+    "nuclear-radius",
+    "yukawa"
+  ],
+  "leanRef": "qou:QOU.Transcendental.Nuclear.YukawaSecondMoment.yukawa_second_moment",
+  "text": "yukawa-profile-second-moment.md",
+  "provenance": "authored"
+}
