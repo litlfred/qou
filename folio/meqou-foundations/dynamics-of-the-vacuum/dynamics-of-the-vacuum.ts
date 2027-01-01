@@ -25,6 +25,8 @@ export default chapter({
         "dynamics-of-the-vacuum-intro",
         "vacuum-aether-ring-intro",
         "substrate-parameter",
+        "vacuum-ring-strand",
+        "vacuum-ring-strand-proof",
         "aether-parameter-formal-group",
         "q-generic-ground-ring",
         "hyperbolic-coordinate-o",

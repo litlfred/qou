@@ -27,12 +27,13 @@ conjugation `x ↦ x̄` (`deck`, `q ↔ q⁻¹`). `A` is taken as a `K`-module o
 * `exists_form_iff`: an invertible form with loop value `-δ` exists if and only if
   `(δ + 2) v` is a square for some unit `v`.
 * `sub_two_mem_sq`: if such an invertible form is antisymmetric modulo an ideal `I`, then `δ − 2 ∈ I²`.
-  `no_classical_limit`: so if `δ − 2` is neither a unit nor a zero divisor, as in `ℤ[δ]`, no
+  `no_classical_limit`: so if `δ − 2` is neither a unit nor a zero divisor, as in `ℤ[δ, (δ + 2)⁻¹]`, no
   such form becomes antisymmetric at `δ = 2`.
 * `unique_form`: an invertible form with loop value `-δ` that takes a unit value `a = E(e, e)` is
   `a · cup` on `e` and its image under `q`. So up to a scale there is one such form.
 * `jordan_at_two`: at `δ = 2` the operator `q` is not the identity, but `(q − 1)² = 0`.
 * `mirror_crossing`: a semilinear map that fixes the cup-cap `e` sends the crossing `q − e` to its inverse.
+* `vacuum_ring_strand_every_item`: all of this in one statement.
 -/
 
 set_option autoImplicit false
@@ -246,5 +247,53 @@ theorem mirror_crossing {B : Type*} [Ring B] (φ : B →+* B) {q qi e : B} (hq :
   constructor
   · rw [sub_mul, mul_sub, mul_sub, hq, he, ← hie]; abel
   · rw [sub_mul, mul_sub, mul_sub, hqi, he, ← hqe]; abel
+
+/-! ### One statement -/
+
+/-- **The strand of degree two over the vacuum ring is the quadratic extension.** Every item of
+`prop:vacuum-ring-strand`, over any commutative ring. -/
+theorem vacuum_ring_strand_every_item {B : Type*} [Ring B] :
+    -- 1. the form, its entries and its determinant
+    ((∀ x y : AetherExt K δ, cupLin δ x y = ((1 + qRoot δ) * (x * deck K δ y)).snd) ∧
+      (cupLin δ 1 1 = 1 ∧ cupLin δ 1 (qRoot δ) = -1 ∧ cupLin δ (qRoot δ) 1 = 1 + δ ∧
+        cupLin δ (qRoot δ) (qRoot δ) = 1) ∧
+      cupLin δ 1 1 * cupLin δ (qRoot δ) (qRoot δ) - cupLin δ 1 (qRoot δ) * cupLin δ (qRoot δ) 1 = δ + 2) ∧
+    -- 2. the root acts on the strand
+    ((∀ u x y : AetherExt K δ, u * deck K δ u = 1 → cupLin δ (u * x) (u * y) = cupLin δ x y) ∧
+      (∀ x y : AetherExt K δ, cupLin δ (qRoot δ * x) (qRoot δ * y) = cupLin δ x y) ∧
+      ∀ x y : AetherExt K δ, cupLin δ y x = -cupLin δ (qiRoot δ * x) y) ∧
+    -- 3. the standard form over the extension
+    (∀ x y : AetherExt K δ, ofBase K δ (cupLin δ x y) * (qRoot δ - qiRoot δ) =
+      (1 + qRoot δ) * (x * deck K δ y - qiRoot δ * (deck K δ x * y))) ∧
+    -- 4. the dual element, the loop value and the Hopf algebra over the vacuum ring
+    (IsUnit (δ + 2) → ∃ D : MathlibExt.BilinearFormHopf.DualForm K (AetherExt K δ), D.E = cupLin δ ∧
+      ∑ i, D.E (D.a i) (D.b i) = -δ ∧
+      ∃ H : HopfAlgebra K D.Alg, H.toBialgebra = (inferInstance : Bialgebra K D.Alg)) ∧
+    -- 5. there is one such form up to scale
+    (∀ a b c d : K, IsUnit (a * d - b * c) → 2 * (a * d) - b ^ 2 - c ^ 2 = -δ * (a * d - b * c) →
+      IsUnit (δ + 2) → IsUnit a → ∃ x y : K, IsUnit y ∧ ∀ s t s' t' : K,
+        a * ((s + t * x) * (s' + t' * x)) + b * ((s + t * x) * (t' * y)) +
+          c * ((t * y) * (s' + t' * x)) + d * ((t * y) * (t' * y)) =
+        a * cupLin δ (⟨s, t⟩ : AetherExt K δ) ⟨s', t'⟩) ∧
+    -- 6. when a form with this loop value exists
+    ((∃ a b c d : K, IsUnit (a * d - b * c) ∧
+        2 * (a * d) - b ^ 2 - c ^ 2 = -δ * (a * d - b * c)) ↔
+      ∃ v s : K, IsUnit v ∧ (δ + 2) * v = s ^ 2) ∧
+    -- 7. no form with the classical limit
+    (¬IsUnit (δ - 2) → (∀ x : K, (δ - 2) * x = 0 → x = 0) → ∀ a b c d : K, IsUnit (a * d - b * c) →
+      2 * (a * d) - b ^ 2 - c ^ 2 = -δ * (a * d - b * c) →
+      ¬(δ - 2 ∣ a ∧ δ - 2 ∣ d ∧ δ - 2 ∣ b + c)) ∧
+    -- 8. the mirror inverts the crossing
+    (∀ (φ : B →+* B) (q qi e : B), q * qi = 1 → qi * q = 1 → q * e = e * q → e * e = q * e + qi * e →
+      φ q = qi → φ e = e → (q - e) * φ (q - e) = 1 ∧ φ (q - e) * (q - e) = 1) := by
+  refine ⟨⟨fun _ _ => rfl, cup_basis, cup_det⟩, ⟨cup_norm_one, cup_qRoot, cup_flip⟩, standard_form,
+    fun h => ?_, fun a b c d hu h h2 ha => ?_, exists_form_iff,
+    fun hn h0 _ _ _ _ hu h => no_classical_limit hn h0 hu h,
+    fun φ _ _ _ hq hqi hqe he h1 h2 => mirror_crossing φ hq hqi hqe he h1 h2⟩
+  · obtain ⟨v, hv⟩ := h.exists_right_inv
+    exact ⟨dualForm v hv, rfl, cup_loop v hv, vacuumHopf v hv, rfl⟩
+  · obtain ⟨w, hw⟩ := hu.exists_right_inv
+    obtain ⟨x, y, hf, hy⟩ := unique_form (δ := δ) hw h
+    exact ⟨x, y, hy h2 ha, hf⟩
 
 end BraidKnotOctonion.VacuumRingStrand
