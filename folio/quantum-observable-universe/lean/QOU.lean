@@ -6451,6 +6451,7 @@ import QOU.StandardModel.CkmMirrorWeightLines
 import QOU.StandardModel.CkmVacuumMirrorDeck
 import QOU.StandardModel.CkmMirrorNullLine
 import QOU.StandardModel.CkmFlipWeylCoset
+import QOU.StandardModel.CkmCupConjugationFlip
 import QOU.StandardModel.CliffordTraces
 import QOU.StandardModel.CloudyBagHQETIsgurWiseAndKaonRGBridge
 import QOU.StandardModel.CloudyBagZemachRadiusAndPure21cmHyperfine

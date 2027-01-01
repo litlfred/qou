@@ -72,3 +72,23 @@ No. Nothing on main forces it, so the step is free. Lean: `QOU/StandardModel/Ckm
   from the identification *the up/down flip on τ(V) is the Higgs conjugation H ↦ τ(coev)·H̄*. This is a
   modelling choice and is not adopted here. The premise wording is unchanged.
 - Literature: automorphisms of the quantum plane at generic q (Alev–Chamarie, Comm. Algebra 20 (1992)).
+
+## The Higgs-conjugation reading (2027-01-01)
+
+Owner tap 2027-01-01 16:25:34Z, "Lean + audit only, keep premise": the reading is recorded as a stronger
+candidate, and the premise wording is unchanged.
+
+Lean: `QOU/StandardModel/CkmCupConjugationFlip.lean` (no sorry). Take the flip to be the negated cup
+X = −E_s, the q-deformed iσ₂ of H̃ = iσ₂H*, with its sign being the orientation bit.
+- `negCup_mirror`: Xᵀ E_s X = −s·E_sᵀ, so μ = −s ≠ 0.
+- `negCup_gives_premise`: X is an instance of `VacuumOrientationReversalPremise`. So the reading implies
+  the premise.
+- `negCup_up_steps`: the up steps are i·s·c^u·φ_d. The reading fixes the up/down scale ratio at
+  s = q⁻¹, which the premise leaves free. This has not been compared with data; preregister before any
+  comparison.
+- `negCup_classical`: at q = 1 the flip is J.
+
+What the reading needs: main has no Higgs doublet as a vector in τ(V); the Higgs is σ₀⁸ and 4₁. So it
+needs the identification "the down coupling lies along the Higgs direction in τ(V), and the up coupling
+along its cup conjugate". Literature: Peskin–Schroeder §20.2 (H̃ in the Yukawa terms); Kassel, Quantum
+Groups, Ch. VII (the weight-basis cup). No measured value enters.
