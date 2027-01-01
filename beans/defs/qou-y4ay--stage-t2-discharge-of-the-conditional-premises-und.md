@@ -11,7 +11,7 @@ tags:
     - unstaffed
 parent: qou-10v9
 created_at: 2026-12-10T15:00:00Z
-updated_at: 2026-12-31T23:55:00Z
+updated_at: 2027-01-01T03:40:00Z
 ---
 
 Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion ("anything outstaning on accuract? Q_alpha bad still") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arms; `selected = "none"`).
@@ -46,3 +46,13 @@ No proof work was attempted in this pass.
 **Proposed for this item** (for the swarm manager / owner; nothing changed): split it. Keep the Form C half here. Replace the Cottingham half by qou-ef87 (derive the anchor, settle A3) plus one item to state point 1 as an identification block with the model quantity named in Lean, so that the row's label rests on something a reader can check. As they stand, the two classes should not be cited on the page as the "conjecture" the row is conditional on.
 
 Form C half: not read in this pass.
+
+## 2027-01-01 03:40Z — split (swarm manager's instruction; session_01EucfRoPjLK5N2ghvXT4GRo)
+
+This item now covers the **Form C half only** (`FormCPinned` / `AlphaEmTwoLoopBlochSchwingerClass`). Nothing is closed as solved.
+
+The Cottingham half is carried by two items under qou-ef00:
+- **qou-ef87**: derive the anchor `q * Λ_D = m_p`, and prove or drop the A3 double-counting claim.
+- **qou-ef88**: state "the split is strong term + EM self-energy + recoil" as an identification naming the model quantity in Lean.
+
+Survey of the other classes cited on the page for the same defect: `docs/audits/2027-01-01-hypothesis-classes-cited-on-accuracy-page.md` (PR #22376).
