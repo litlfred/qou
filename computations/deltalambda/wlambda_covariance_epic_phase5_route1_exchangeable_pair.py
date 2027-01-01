@@ -40,9 +40,15 @@ The kernel remains an honest §3b conjecture.  In-sandbox (exact `Fraction`).
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -76,7 +82,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def contents(l):
@@ -119,7 +125,7 @@ def build_chain(n):
     idx = {p: i for i, p in enumerate(P)}
     N = len(P)
     dm = {p: dim(p) for p in P}
-    fact = math.factorial(n)
+    fact = _factorial(n)
     K = [[Fr(0)] * N for _ in range(N)]
     for a in P:
         for mu in corners_remove(a):
