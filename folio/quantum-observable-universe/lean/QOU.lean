@@ -3762,6 +3762,7 @@ import QOU.Core.Cech.TwistedGluing
 import QOU.Core.ChainTraceFactorLogCuts
 import QOU.Core.ChainTraceFactorRealAlgebra
 import QOU.Core.CharPDenominatorCountermodels
+import QOU.Core.ChargeForm
 import QOU.Core.ChimneyStar
 import QOU.Core.ClassicalLimitObstruction
 import QOU.Core.ClassicalLogBindingCycleCount
@@ -4909,6 +4910,7 @@ import QOU.MassTheory.AlphaEmTwoLoopC2InvariantSet
 import QOU.MassTheory.AnnularLabelStrandCount
 import QOU.MassTheory.FigureEightUniversalClass
 import QOU.MassTheory.FiveTwoUniversalClass
+import QOU.MassTheory.ChargeFormKnots
 import QOU.MassTheory.LabelledMassClosure
 import QOU.MassTheory.Archimedean
 import QOU.MassTheory.ArchimedeanMassFormula
@@ -8560,6 +8562,7 @@ import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.DilogConj
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.FlatConj
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Mirror
 import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.Volume
+import QOU.Transcendental.QCalculus.ExtendedBloch.RingForm.ChargeValue
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.Value
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.LogChoice
 import QOU.Transcendental.MassTheory.FiveTwoExtendedClass.ComplexVolume
