@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T18:25:51Z",
- "generatedBy": "preview-index.yml run 53180157746",
+ "generatedAt": "2027-01-01T18:29:26Z",
+ "generatedBy": "preview-index.yml run 53180377257",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -125,6 +125,81 @@
  },
  "prs": [
   {
+   "number": 22514,
+   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
+   "stage": "ready",
+   "labels": [],
+   "head": "b9670bd3740be1d7abb9a93f811ea9890f4fb303",
+   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
+   "updatedAt": "2027-01-01T18:29:05Z",
+   "createdAt": "2027-01-01T17:05:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
+   }
+  },
+  {
+   "number": 22540,
+   "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
+   "stage": "ready",
+   "labels": [],
+   "head": "5f535e770a0e884af80226735f2766e4f85c1f20",
+   "branch": "claude/dtg4-nine-strand-hopf-reading-2027-01-01",
+   "updatedAt": "2027-01-01T18:28:46Z",
+   "createdAt": "2027-01-01T18:28:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
+   }
+  },
+  {
+   "number": 22526,
+   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
+   "stage": "ready",
+   "labels": [],
+   "head": "6de1493e6764b9db197a9b94384984b96727414a",
+   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
+   "updatedAt": "2027-01-01T18:28:17Z",
+   "createdAt": "2027-01-01T17:45:45Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
+   }
+  },
+  {
+   "number": 22539,
+   "title": "Strand of degree k: bring the seven stacked requests to main",
+   "stage": "ready",
+   "labels": [],
+   "head": "8ad5c5ede89ca20b1d2e438ddc6407010dfc79e5",
+   "branch": "claude/exterior-powers-strand-2027-01-01",
+   "updatedAt": "2027-01-01T18:27:28Z",
+   "createdAt": "2027-01-01T18:27:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22483,
+   "title": "Restore standard mathematical words after the qou-x2v3 waves",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "caf941d22fe46b7b7dddc9f82e3840349cc7196d",
+   "branch": "claude/restore-standard-words-2027-01-01",
+   "updatedAt": "2027-01-01T18:26:46Z",
+   "createdAt": "2027-01-01T14:50:24Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
+   },
+   "preview": "claude-restore-standard-words-2027-01-01"
+  },
+  {
    "number": 22538,
    "title": "Nuclear interactions: nine conjectures become definitions, the pair bonus splits, q0-Stokes becomes a remark",
    "stage": "ready",
@@ -150,21 +225,6 @@
    "createdAt": "2027-01-01T13:44:08Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22526,
-   "title": "math(mass-tower): the values of q where the \u03bb = \u22121 exterior cube survives are algebraic units",
-   "stage": "ready",
-   "labels": [],
-   "head": "2634eb893bd17c1b20d12afe3eb71c54780d1988",
-   "branch": "claude/verma-cube-bad-q-units-2027-01-01",
-   "updatedAt": "2027-01-01T18:19:50Z",
-   "createdAt": "2027-01-01T17:45:45Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMGg2ucap8MzKjeTRWwRNd2e"
-   }
   },
   {
    "number": 22536,
@@ -379,30 +439,6 @@
    }
   },
   {
-   "number": 22506,
-   "title": "Exterior powers of the strand of O_q(SL_k); trivial determinant and N0, N2 for every degree",
-   "stage": "ready",
-   "labels": [],
-   "head": "8ad5c5ede89ca20b1d2e438ddc6407010dfc79e5",
-   "branch": "claude/exterior-powers-strand-2027-01-01",
-   "updatedAt": "2027-01-01T17:58:18Z",
-   "createdAt": "2027-01-01T16:47:35Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22500,
-   "title": "W0 and W1 for the comodules of any Hopf algebra with crossing and time",
-   "stage": "ready",
-   "labels": [],
-   "head": "c68cab4ea9043d1b057a68dfe70916082fe6784d",
-   "branch": "claude/ribbon-hopf-duals-2027-01-01",
-   "updatedAt": "2027-01-01T17:58:17Z",
-   "createdAt": "2027-01-01T16:32:24Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22528,
    "title": "Lean: W0 and W1 for the quantum universe of a datum over a field, together with the Standard Model axioms",
    "stage": "draft",
@@ -427,21 +463,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMWFMqpEJUmVETkb5oXEmRVB"
-   }
-  },
-  {
-   "number": 22514,
-   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
-   "stage": "ready",
-   "labels": [],
-   "head": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
-   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
-   "updatedAt": "2027-01-01T17:50:55Z",
-   "createdAt": "2027-01-01T17:05:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
    }
   },
   {
@@ -563,24 +584,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMP4JzKgqUKKnUHb9BGr56fs"
    }
-  },
-  {
-   "number": 22483,
-   "title": "Restore standard mathematical words after the qou-x2v3 waves",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "078770e5425678a19eecac8cfbe683aedbe40c60",
-   "branch": "claude/restore-standard-words-2027-01-01",
-   "updatedAt": "2027-01-01T17:29:44Z",
-   "createdAt": "2027-01-01T14:50:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpKbK2ns918EkGrNuH"
-   },
-   "preview": "claude-restore-standard-words-2027-01-01"
   },
   {
    "number": 22519,
@@ -810,60 +813,6 @@
    "preview": "claude-volume-conjecture-connected-sums-five-two",
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22497,
-   "title": "Frame for the quantum SU(k) strand, every k: a quantum universe of each degree",
-   "stage": "ready",
-   "labels": [],
-   "head": "09ca793fca6a736d66378ebecfe50f7fbf68aea7",
-   "branch": "claude/frame-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T16:34:43Z",
-   "createdAt": "2027-01-01T16:14:11Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22495,
-   "title": "Time for the quantum SU(k) strand, every k",
-   "stage": "ready",
-   "labels": [],
-   "head": "4bf1d9561fbeff4ee5afd4f73e74a72ae1454053",
-   "branch": "claude/time-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T16:34:43Z",
-   "createdAt": "2027-01-01T15:55:57Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 22489,
-   "title": "The full turn of the quantum SU(k) strand for every k, and W2",
-   "stage": "ready",
-   "labels": [],
-   "head": "d87c310dfafa02c59b466448ddecec3f3d10e275",
-   "branch": "claude/twist-oq-sl-k-2027-01-01",
-   "updatedAt": "2027-01-01T16:34:43Z",
-   "createdAt": "2027-01-01T15:38:05Z",
-   "author": "litlfred",
-   "thread": {},
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
