@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-weak-triplet-vertex",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-triplet-vertex",
+  "kind": "proof",
+  "title": "Proof that the weak triplet has one vertex with a strand",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-weak-triplet-vertex"
+  ],
+  "text": "weak-triplet-vertex-proof.md",
+  "provenance": "authored"
+}
