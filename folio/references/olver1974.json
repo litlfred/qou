@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "olver1974",
+  "type": "book",
+  "title": "Asymptotics and Special Functions",
+  "author": [
+    {
+      "family": "Olver",
+      "given": "Frank W. J."
+    }
+  ],
+  "publisher": "Academic Press",
+  "publisher-place": "New York",
+  "issued": {
+    "date-parts": [
+      [
+        1974
+      ]
+    ]
+  },
+  "note": "Reprinted by A K Peters, Wellesley MA, 1997. Chapter 11 (differential equations with a parameter: turning points; Airy comparison equation at a simple turning point) and Chapter 12 (simple poles and other transition points) give the Liouville-Green method with error bounds. Cited from prop:qbeta-toroidal-harmonics-basis (b9cj knot relabels, 2027-01-01). Metadata from the standard citation; not checked against a publisher record (egress to publisher and Crossref hosts closed in this session)."
+}

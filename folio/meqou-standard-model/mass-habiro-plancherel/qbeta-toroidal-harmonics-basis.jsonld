@@ -5,14 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-qbeta-toroidal-harmonics-basis",
+  "@id": "papers/meqou-standard-model/blocks/prop-qbeta-toroidal-harmonics-basis",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:qbeta-toroidal-harmonics-basis",
-  "kind": "conjecture",
-  "title": "Toroidal harmonics global basis",
+  "label": "prop:qbeta-toroidal-harmonics-basis",
+  "kind": "proposition",
+  "title": "Liouville normal form of the toroidal-harmonic equation and its turning points",
+  "cites": [
+    "references/olver1974",
+    "references/olver1975"
+  ],
   "tags": [
     "qbeta",
     "toroidal-harmonics",

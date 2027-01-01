@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-brane-tower-level-selection-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:brane-tower-level-selection-reading",
+  "kind": "remark",
+  "title": "A level-selection rule $n_\\star$ for the brane tower (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro",
+    "papers/meqou-geometry-and-mass/blocks/def-quantum-dilogarithm-disambiguation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro",
+  "cites": [
+    "references/ame2020",
+    "references/ame2020tables"
+  ],
+  "tags": [
+    "brane-tower",
+    "level-selection",
+    "reading",
+    "partial-refutation-six-families"
+  ],
+  "text": "brane-tower-level-selection-reading.md",
+  "provenance": "authored"
+}

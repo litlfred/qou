@@ -12,7 +12,7 @@
   ],
   "label": "conj:brane-tower-z-habiro",
   "kind": "conjecture",
-  "title": "Brane tower lives in the $z$-Habiro ring",
+  "title": "Brane-tower partial sums are Cauchy in the $z$-Habiro topology",
   "uses": [
     "papers/meqou-standard-model/blocks/def-z-habiro-ring",
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
@@ -26,7 +26,6 @@
     "regularization",
     "quantum-dilogarithm",
     "open-problem",
-    "partial-refutation-six-families",
     "closure-2026-05-11",
     "phase-3-leverage-15-users",
     "algebraic-cauchy-limit-half-open"
