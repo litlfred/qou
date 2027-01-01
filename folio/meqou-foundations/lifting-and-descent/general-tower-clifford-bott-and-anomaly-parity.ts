@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:general-tower-clifford-bott-and-anomaly-parity",
   title:
-    "General-tower Clifford spinor dimensions, Bott mod-$8$ reality--chirality exhaustion, and characteristic-polygon parity across $d = 1 \\dots 9$",
+    "Defined Bott mod-$8$ and mod-$4$ parity predicates on $d = 1 \\dots 9$, dimension-formula evaluations, and odd/even power sums $w^k + (-w)^k$",
   lean: {
     ref: "qou:QOU.Foundations.GeneralTowerCliffordBottSpinor.general_tower_clifford_bott_and_anomaly_parity_package",
     validation: "leanok",

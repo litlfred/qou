@@ -3,7 +3,7 @@ import { theorem } from "../../schema/builders";
 export default theorem({
   label: "thm:koszul-uv-cutoff-and-all-six-unwanted-terms",
   title:
-    "Classical and $q$-Koszul supertrace moment vanishing, odd-syzygy multiplicity balance, unified all-six unwanted terms certificate, and physical supertrace obstruction",
+    "Alternating binomial and Cauchy $q$-product moment vanishing, syzygy multiplicity balance, and non-vanishing physical degree-of-freedom supertrace counts",
   lean: {
     ref: "qou:QOU.Algebra.KoszulUVCutoffAndAllSixUnwantedTermsBridge.koszul_uv_cutoff_and_all_six_unwanted_terms_package",
     validation: "leanok",

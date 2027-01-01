@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:general-tower-clifford-bott-and-anomaly-parity-comparison",
   title:
-    "130-dps tower census and Tier-2 continuum index comparison for Bott mod-$8$ spinor chirality and anomaly parity",
+    "130-dps parity-predicate census and Tier-2 continuum index comparison across $d = 1 \\dots 9$",
   interprets:
     "meqou-foundations:thm:general-tower-clifford-bott-and-anomaly-parity",
   uses: [

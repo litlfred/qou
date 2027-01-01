@@ -10,18 +10,18 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "0874bf5353d1",
-          "ts": "eec33c8f5265",
+          "md": "d547badba81f",
+          "ts": "962a9a3c1c20",
           "lean": "67900f48d99a"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:koszul-k13-cold-reviewer",
+          "id": "agent:koszul-k13-review-response",
           "version": "v1"
         },
-        "reviewed_tree": "e6f272501b200b70fdf23a869abd246d0a457b55",
-        "evidence": "Cold line-by-line review against QOU.Foundations.GeneralTowerCliffordBottSpinor.general_tower_clifford_bott_and_anomaly_parity_package: all 7 grouped conjuncts (Weyl iff odd d, Bott mod-8 exhaustive real vs symplectic dichotomy, mod-8 periodicity of all 4 classes, exact d=1..9 Dirac and odd-d Weyl dimensions, Majorana-Weyl {1,9}, symplectic-only {4,5,6}, d=3 complex-chiral+massive-Majorana uniqueness and no-doubling identities, odd-d anomaly-polygon ladder, D mod 4 = 2 Pontryagin divisibility lock and d=3 uniqueness, and ring-generic opposite-weight odd vanishing vs even positivity) match verbatim over [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] with zero sorry and standard axioms."
+        "reviewed_tree": "6b15fa8b7678fbb4af61a3e969d84c856505617d",
+        "evidence": "Re-verified after merge-lane review edits against QOU.Foundations.GeneralTowerCliffordBottSpinor.general_tower_clifford_bott_and_anomaly_parity_package: retitled strictly to defined Bott mod-8 and mod-4 parity predicates on d=1..9, dimension-formula evaluations, and odd/even power sums w^k+(-w)^k; explicitly stated that Weyl/Majorana/anomaly predicates and dimension formulas are defined directly as parity/arithmetic conditions on d and that d=3 is the sole solution within d=1..9 of adjoining the three defined parity conditions."
       }
     ]
   }

@@ -12,7 +12,7 @@
   ],
   "label": "rem:koszul-uv-cutoff-and-all-six-unwanted-terms-comparison",
   "kind": "remark",
-  "title": "85-dps audit of $q$-Koszul UV supertrace residuals, physical spectrum non-cancellation, and the all-six unwanted-terms ledger",
+  "title": "85-dps audit of alternating binomial / $q$-product residuals, physical supertrace non-cancellation, and open $a_0, a_2$ status",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-koszul-uv-cutoff-and-all-six-unwanted-terms",
     "papers/meqou-annexes/blocks/rem-witness-computation-method"

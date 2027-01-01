@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:koszul-uv-cutoff-and-all-six-unwanted-terms-comparison",
   title:
-    "85-dps audit of $q$-Koszul UV supertrace residuals, physical spectrum non-cancellation, and the all-six unwanted-terms ledger",
+    "85-dps audit of alternating binomial / $q$-product residuals, physical supertrace non-cancellation, and open $a_0, a_2$ status",
   interprets:
     "meqou-standard-model:thm:koszul-uv-cutoff-and-all-six-unwanted-terms",
   uses: [

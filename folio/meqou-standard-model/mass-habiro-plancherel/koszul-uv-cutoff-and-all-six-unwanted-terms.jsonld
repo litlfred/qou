@@ -12,7 +12,7 @@
   ],
   "label": "thm:koszul-uv-cutoff-and-all-six-unwanted-terms",
   "kind": "theorem",
-  "title": "Classical and $q$-Koszul supertrace moment vanishing, odd-syzygy multiplicity balance, unified all-six unwanted terms certificate, and physical supertrace obstruction",
+  "title": "Alternating binomial and Cauchy $q$-product moment vanishing, syzygy multiplicity balance, and non-vanishing physical degree-of-freedom supertrace counts",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-graded-trace-residue-vanishing",
     "papers/meqou-foundations/blocks/def-aether-parameter"
