@@ -128,6 +128,7 @@ export default chapter({
         "borromean-octahedral-tiling-proof",
         "borromean-complement",
         "borromean-complement-proof",
+        "generic-qou-discrete-symmetry-cpt-exhaustion-comparison",
       ],
     }),
     section({
@@ -257,6 +258,9 @@ export default chapter({
         "markov-trace-ratio-exact-proof",
         "markov-axiom-recursive-ascent",
         "per-braid-mass-tower",
+        "qcd-running-alpha-s-cks-and-r-ratio",
+        "qcd-running-alpha-s-cks-and-r-ratio-proof",
+        "qcd-running-alpha-s-cks-and-r-ratio-comparison",
       ],
     }),
     section({

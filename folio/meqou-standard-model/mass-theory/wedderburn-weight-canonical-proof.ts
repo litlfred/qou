@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:wedderburn-weight-canonical",
     "prop:wedderburn-as-noncomm-fourier",
-    "prop:plancherel-weight-boundedness",
+    "meqou-foundations:prop:split-hecke-plancherel-weights",
     "meqou-geometry-and-mass:rem:markov-z-reconciliation",
   ],
   cites: ["wenzl1988"],

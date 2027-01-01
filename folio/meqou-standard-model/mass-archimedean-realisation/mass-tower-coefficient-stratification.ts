@@ -11,7 +11,7 @@ export default proposition({
   },
   uses: [
     "prop:unified-curvature-rank-mass-formula",
-    "prop:plancherel-weight-boundedness",
+    "meqou-foundations:prop:split-hecke-plancherel-weights",
   ],
   tags: [
     "mass-tower",

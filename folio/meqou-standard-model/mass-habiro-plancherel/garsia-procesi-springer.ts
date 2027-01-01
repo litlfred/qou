@@ -5,7 +5,7 @@ export default theorem({
   title: "The Garsia–Procesi ring carries Springer's representation",
   proofs: ["prf:garsia-procesi-springer"],
   lean: { ref: "qou:QOU.Springer.springer_gp_ring" },
-  uses: ["prop:nilpotent-fixed-flag-count", "thm:specht-module-recognition"],
+  uses: ["meqou-foundations:prop:nilpotent-fixed-flag-point-count", "thm:specht-module-recognition"],
   cites: ["garsia-procesi1992", "deconcini-procesi1981", "tanisaki1982"],
   tags: ["springer-correspondence", "springer-fibre", "specht-module"],
   authorNotes: [

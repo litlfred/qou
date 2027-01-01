@@ -1271,7 +1271,7 @@
         "conj:p-from-braid-mirror"
       ]
     },
-    "prop:three-parameters-wedderburn": {
+    "prop:hecke-three-strand-wedderburn": {
       "derived": [
         "rem:three-parameters-wedderburn-context"
       ],
