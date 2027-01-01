@@ -1694,7 +1694,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     f31u = loaded["computations/standard_model/su3-goldstone-cloud-and-f31-unit-weight-bridge.witness.json"]["data"]
     d0g4 = loaded["computations/standard_model/discrete-fcc-koszul-1u-quenching-d0g4-and-pure-beta-closure.witness.json"]["data"]
     p12m = loaded["computations/standard_model/proton12-and-muon-unconditional-closure.witness.json"]["closure_results"]
-    _p12m_r3 = p12m["pillar2_route_II_typeB_vs_route_III_eta_dichotomy"]["route_III_dedekind_eta_koszul_screening_CLOSED"]
     _p12m_r2 = p12m["pillar2_route_II_typeB_vs_route_III_eta_dichotomy"]["route_II_typeB_boundary_pole_OBSTRUCTED"]
     mh2s = loaded["computations/chemistry/molecular-h2s-lvap-vsepr-closure.witness.json"]["data"]
     _mh2s_h2s = mh2s["unified_nine_molecule_angle_atlas"]["H2S"]
@@ -2944,18 +2943,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     elem_rows = [
         _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input $\\mathrm{Cal}_e$", rid="m_e"),
         _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + ": the muon relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ is a choice of the model, and the proton identity fixes $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
-        (
-            f"| Muon $m_\\mu$ with an assumed $\\eta$ correction (unproved) | `{_fmt_mev_11sig(_m(_p12m_r3['m_mu_screened_MeV_85dps']))} MeV` | "
-            f"`{_fmt_mev_11sig(mmu_tb_exp)} ± {_fmt_sci(mmu_tb_sexp, 2)} MeV` | "
-            f"`{_fmt_sci(_m(obs['m_mu_MeV']['sigma_pred']), 3)} MeV` | `{_fmt_rel_human(_m(_p12m_r3['rel_residual_vs_CODATA2022_ppb']) / TEN_9)}` | "
-            f"`{_fmt_ppq(_m(_p12m_r3['rel_residual_vs_CODATA2022_ppb']) / TEN_9)}` | "
-            f"**`{_fmt_fixed(_m(_p12m_r3['pull_MeV_sigma']), 4, signed=True)}σ`** | No | "
-            f"{_st('m_mu_eta_screened')}: **assumed correction, not derived and not counted in the headline** ([audit](docs/audits/2027-01-01-muon-eta-correction-is-assumed.md)). "
-            f"It divides the muon law by $1 + E_\\hbar$ with $E_\\hbar = \\sqrt{{2\\hbar_q/(\\pi\\sqrt{{3}})}}\\,\\eta(q_0^{{-1}}) = {_fmt_fixed(_m(_p12m_r3['E_hbar_ppb']), 3)}\\;\\mathrm{{ppb}}$ "
-            f"and leaves the same factor in the proton law alone; `MuonKoszulEtaDressingPremise`, which states it, has no instance "
-            f"([witness](computations/standard_model/proton12-and-muon-unconditional-closure.witness.json)); "
-            f"agreement {_ag('m_mu_eta_screened', _m(_p12m_r3['pull_MeV_sigma']))} |"
-        ),
         (
             f"| Tau/electron $m_\\tau / m_e$ | `{_fmt_fixed(mtau_pred, 6)}` | "
             f"`{_fmt_fixed(mtau_exp_cod, 2)} ± {_fmt_fixed(mtau_sig_cod, 2)}` | "
@@ -5285,8 +5272,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     # docs/audits/2026-12-13-flavour-texture-derivation-preregistration.md, Addendum A, fixed before
     # any rescore): it realises ComplexSkewCayleyJarlskogClass as stated (au, ad, cd, w23 with the
     # [2]_q0[3]_q0 down and [3]_q0 up norms and nothing else); the framed arm adds a q0 factor on the
-    # 2-3 down step that no Lean class or content block derives, and register F9 / Lean
-    # F9F10SkewCayleyAndOctantSymmetryBridge force sigma_cd = 0 (no ribbon dressing on c_d).
+    # 2-3 down step that no Lean class or content block derives. Both arms satisfy
+    # ComplexSkewCayleyJarlskogClass, so the class does not fix the framing; the declared arm rests on
+    # the preregistered reason above only. (F9F10SkewCayleyAndOctantSymmetryBridge does NOT select it:
+    # its sixteen-subset exclusion tests positivity at v = 2; at v = q0^(1/2) every subset, the
+    # unframed (0,0,0,0) included, is positive, and its exponents s in {0,1} do not contain the
+    # framed arm's factor q0 = v^2. Owner card 2027-01-01 20:16Z, "Fix the wrong citation only".)
     ck_un = ckm3["candidate_arms"]["arms"][1]
     assert ck_un["arm_id"] == "common_2gev_tbm_unframed", ck_un["arm_id"]
     vub_p = _m(ck_un["pdg_2024_comparisons"]["V_ub"]["model"])
@@ -6767,7 +6758,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
 
     cat1_pairs = [
         ("m_mu", "$m_\\mu$", _m(obs["m_mu_MeV"]["pull_exp"])),
-        ("m_mu_eta_screened", "$m_\\mu^{\\eta}$", _m(_p12m_r3["pull_MeV_sigma"])),
         ("m_tau_over_m_e", "$m_\\tau/m_e$", mtau_pull_cod),
         ("mk_over_mpi", "$m_K/m_\\pi$", _m(obs["mk_over_mpi"]["pull_exp"])),
         ("mk_over_mpi_charged_core", "$(m_K/m_\\pi)_{\\mathrm{core}}$", None),
@@ -7989,10 +7979,6 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "koszul_hydrides_8mol_MAE_deg": _hv(_m(_cv_sum["all_8_bent_pyramidal_MAE_3_over_4_deg"])),
         "koszul_lvap_h2o_kJmol": _hv(_cv_lv_pred),
         "koszul_lvap_h2o_err_pct": _hv(abs(_m(_cv_lv_cb["L_vap_koszul_coop_rel_err_pct"]))),
-        "muon_route3_eta_screened_MeV": _hv(_m(_p12m_r3["m_mu_screened_MeV_85dps"])),
-        "muon_route3_eta_screened_ppb": _hv(_m(_p12m_r3["rel_residual_vs_CODATA2022_ppb"])),
-        "muon_route3_eta_screened_sigma": _hv(_m(_p12m_r3["pull_MeV_sigma"])),
-        "muon_route3_gap_collapse_factor": _hv(_m(_p12m_r3["gap_collapse_factor"])),
         "muon_route2_typeB_alpha_obstruction_sigma": _hv(_m(_p12m_r2["induced_FormC_alpha_inv_pull_sigma"])),
         "h2s_row3_schur_deg": _hv(_m(_mh2s_h2s["pred_deg"]["arb"])),
         "h2s_row3_schur_rel_err_pct": _hv(_m(_mh2s_h2s["rel_err_pct"]["arb"])),

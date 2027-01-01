@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-bond-share-closed-strands",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bond-share-closed-strands",
+  "kind": "proposition",
+  "title": "The share of one bond on closed strands depends only on their number, and is one half for four",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-bond-share-closed-strands"
+  ],
+  "cites": [
+    "references/temperley-lieb1971",
+    "references/jones1983",
+    "references/kauffman1987"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "temperley-lieb"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.CupCapTrace.bond_share_closed_strands",
+  "text": "bond-share-closed-strands.md",
+  "provenance": "authored"
+}

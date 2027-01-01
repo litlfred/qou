@@ -787,6 +787,22 @@
         "evidence": "The Frobenius-comultiplication sentence carries two parenthetical glosses but reads aloud.",
         "notes": "Separate (non-trap) finding: uses[] declares only def:crossing-energy, prop:hecke-mass-trace, def:frobenius-pairing, but the prose links three further blocks that all exist and are immediate neighbours — def:coulomb-charge, def:hecke-mass-element, def:vertex-operator. Proposed fix: add the three to uses[]."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "937107acb7bc",
+          "ts": "62bf9a8f2b32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      }
     ]
   }
 }

@@ -16,7 +16,7 @@ export default remark({
   },
   uses: [
     "meqou-standard-model:thm:generic-qou-supertrace-diophantine-and-veltman",
-    "thm:photon-twisted-koszul-and-generic-bsm-pullback",
+    "meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [

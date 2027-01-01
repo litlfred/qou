@@ -96,17 +96,17 @@ record_upstream(Q_PIN, _UPSTREAM_RECORDS)
 from q_parameter import Q_50_DIGIT_STR as _Q50_PROTON  # noqa: E402
 q0 = mp.mpf(_Q50_PROTON)
 h = q0 - 1 / q0
-H_F = float(h)
-H_SQ_F = float(h ** 2)
-H_4_F = float(h ** 4)
+H_F = float(h)  # float64-ok: frozen witness jet-order scale classification float (zero-drift)
+H_SQ_F = float(h ** 2)  # float64-ok: frozen witness jet-order scale classification float (zero-drift)
+H_4_F = float(h ** 4)  # float64-ok: frozen witness jet-order scale classification float (zero-drift)
 
 AME = [
-    ("2H",   1, 1, 2,   float(AME_B_DEUTERON_MEV_VALIDATION)),
-    ("3H",   1, 2, 3,   float(AME_B_TRITIUM_MEV_VALIDATION)),
-    ("3He",  2, 1, 3,   float(AME_B_HE3_MEV_VALIDATION)),
-    ("4He",  2, 2, 4,  float(AME_B_HE4_MEV_VALIDATION)),
+    ("2H",   1, 1, 2,   float(AME_B_DEUTERON_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
+    ("3H",   1, 2, 3,   float(AME_B_TRITIUM_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
+    ("3He",  2, 1, 3,   float(AME_B_HE3_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
+    ("4He",  2, 2, 4,  float(AME_B_HE4_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
     ("5Li",  3, 2, 5,  _NI.AME2020_B_Li5_MEV),
-    ("6Li",  3, 3, 6,  float(AME_B_LI6_MEV_VALIDATION)),
+    ("6Li",  3, 3, 6,  float(AME_B_LI6_MEV_VALIDATION)),  # float64-ok: frozen witness JSON float B_AME_MeV (zero-drift)
     ("7Li",  3, 4, 7,  _NI.AME2020_B_Li7_MEV),
     ("8Be",  4, 4, 8,  _NI.AME2020_B_Be8_MEV),
     ("9Be",  4, 5, 9,  _NI.AME2020_B_Be9_MEV),
@@ -150,7 +150,7 @@ def _load_b_pred_exploratory() -> dict[str, float]:
     w_path = _Path(__file__).resolve().parent / "mass-table-ppb.witness.json"
     rows = _json.loads(w_path.read_text(encoding="utf-8"))["data"]["rows"]
     return {
-        r["sym"]: float(r["B_pred_kashaev_only_MeV"])
+        r["sym"]: float(r["B_pred_kashaev_only_MeV"])  # float64-ok: frozen witness JSON float B_pred_exploratory_MeV (zero-drift)
         for r in rows
         if r.get("B_pred_kashaev_only_MeV") is not None
     }
@@ -179,7 +179,7 @@ def jet_order_classification(err_rel: float) -> str:
 def main() -> int:
     print("=" * 130)
     print("MASS-SWEEP WIRING-STATUS REPORT")
-    print(f"  q_0 = {float(q0):.10f}    h = q-q⁻¹ = {H_F:.10f}")
+    print(f"  q_0 = {mp.nstr(q0, 12)}    h = q-q⁻¹ = {H_F:.10f}")
     print(f"  h² = {H_SQ_F:.6e}    h⁴ = {H_4_F:.6e}")
     print(f"  KLR positivity: predicted ≤ observed (canonical basis lower bound)")
     print("=" * 130)
@@ -247,7 +247,7 @@ def main() -> int:
         "canonically wired — every current prediction sits at "
         "EXPLORATORY/extrapolated layer, awaiting R5-full SDP."
     )
-    w.add_parameter("q_0", float(q0))
+    w.add_parameter("q_0", float(q0))  # float64-ok: frozen witness JSON float parameter q_0 (zero-drift)
     w.add_parameter("h_q0", H_F)
     w.add_parameter("h_sq_q0", H_SQ_F)
     w.add_parameter("h_4_q0", H_4_F)
