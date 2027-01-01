@@ -8,7 +8,6 @@ import QOU.Confinement.ConfinementSDP
 import QOU.Confinement.DemandStability
 import QOU.Confinement.demand_stability
 import QOU.Confinement.DerivedAtom
-import QOU.Confinement.DoubleMagicDeltaI
 import QOU.Confinement.GramIndefinite
 import HeckeTemperleyLieb.HeckeEnergyPositivity
 import QOU.Confinement.HeckeEngine

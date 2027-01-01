@@ -1,6 +1,6 @@
-The [shared-word determinant](quark-word-mass-determinant.md) names the generation-2 word mass $m_1$ as the geometric mean of charm and strange, $m_1^2 = m_c m_s$, but the generation word does not fix $m_1$ (nor $m_0$, $m_2$). Two rules both agree with the corpus definitions and disagree with each other. Reading the quark's own knot type, an unknot inside $\mathcal{B}_3$, as the word gives $m_0 = m_1 = m_2 = 1$. Reading the word as the braid-class [mass](../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md) $F = q^{-2\,\mathrm{lk}}[3]_q + q^{-6\,\mathrm{lk}}$ of the descent link $T(2,4)$ gives
+The [shared-word determinant](quark-word-mass-determinant.md) names the generation-2 word mass $m_1$ as the geometric mean of charm and strange, $m_1^2 = m_c m_s$, but the generation word does not fix $m_1$ (nor $m_0$, $m_2$). Two rules both agree with the corpus definitions and disagree with each other. Reading the quark's own knot type, an unknot inside $\mathcal{B}_3$, as the word gives $m_0 = m_1 = m_2 = 1$. Reading the word as the braid-class [mass](../../meqou-geometry-and-mass/mass-endomorphism/mass-identity.md) $F = \bigl(q^{-2\,\mathrm{lk}}[3]_q + q^{-6\,\mathrm{lk}}\bigr)/[2]_q^2$ of the descent link $T(2,4)$ gives
 $$
-m_1 = \frac{(q^2+1)(q^8+q^4-q^2+1)}{q^{12}} .
+m_1 = \frac{q^8+q^4-q^2+1}{q^{10}(q^2+1)} .
 $$
 Each of these may further be multiplied by Markov-invariant factors $q^{s\,\mathrm{lk}}[2]_q^{t}[3]_q^{u}$, and nothing in the word alone chooses among them.
 
