@@ -19,7 +19,6 @@ export default proposition({
   uses: [
     "prop:braid-action-tensor",
     "def:braid-group",
-    "rem:hecke-algebra-from-braiding",
     "unital-groebner-bases:def:admissible-system",
   ],
   authorNotes: [

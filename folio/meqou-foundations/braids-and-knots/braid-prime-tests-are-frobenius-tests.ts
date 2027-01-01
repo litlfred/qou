@@ -7,9 +7,6 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.BraidPrimeFrobenius.braid_prime_tests_are_frobenius_tests",
     validation: "leanok",
   },
-  uses: [
-    "meqou-geometry-and-mass:prop:stern-brocot-located-cuts",
-  ],
   authorNotes: [
     {
       kind: "note",

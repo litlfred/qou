@@ -8,7 +8,7 @@ export default proposition({
   title:
     "$Q(A_3) \\simeq_{\\mathbb{Z}} D_3$ root-lattice isometry, Kashiwara crystal saturation, and Watson--Cserti $12$-neighbour harmonic identity",
   uses: [
-    "conj:wigner-su4-from-spin-isospin",
+    "prop:spin-isospin-group-in-su4",
   ],
   cites: [
     "wigner1937",

@@ -15,7 +15,6 @@ export default proposition({
     status: "verified",
     requires: ["sympy"],
   },
-  uses: ["prop:macdonald-hook-content-telescope"],
   proofs: ["prf:demazure-fiber-principal-specialisation"],
   cites: ["lecouvey2007", "macdonald1995"],
   tags: ["demazure", "markov-trace", "schur-polynomial", "tableaux"],
