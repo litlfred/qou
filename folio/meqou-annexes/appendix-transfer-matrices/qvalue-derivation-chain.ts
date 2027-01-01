@@ -11,10 +11,10 @@ export default remark({
     "derivation-chain",
     "zero-parameters",
   ],
-  interprets: "meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta",
+  interprets: "meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta",
   uses: [
     "meqou-standard-model:thm:lipkin-nogami-shared-core-qbeta-qalpha",
-    "meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta",
+    "meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta",
     "meqou-geometry-and-mass:def:mass-identity",
   ],
   cites: ["ame2020"],

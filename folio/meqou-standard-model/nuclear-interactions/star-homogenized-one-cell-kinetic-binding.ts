@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:star-homogenized-one-cell-kinetic-binding",
+export default definition({
+  label: "def:star-homogenized-one-cell-kinetic-binding",
+  renamedFrom: ["conj:star-homogenized-one-cell-kinetic-binding"],
   title:
     "Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing",
   uses: [
@@ -20,6 +21,7 @@ export default conjecture({
     "pairing",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",
       date: "2026-12-08",

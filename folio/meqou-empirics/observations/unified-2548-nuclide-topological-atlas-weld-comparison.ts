@@ -6,7 +6,7 @@ export default remark({
     "Proton-anchored zero-parameter evaluation of the unified $2{,}548$-nuclide ($A = 2\\dots 270$) simplicial topological atlas weld across $1{,}119$ exothermic $Q_\\alpha$ emitters, $1{,}013$ isobaric $Q_{\\beta^-}$ transitions including ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$, and ${}^8\\mathrm{Be} / {}^5\\mathrm{He} / {}^5\\mathrm{Li}$ unbound resonances",
   interprets: "meqou-standard-model:thm:unified-2548-nuclide-topological-atlas-weld",
   uses: [
-    "meqou-standard-model:conj:unified-2548-nuclide-topological-atlas-weld",
+    "meqou-standard-model:def:unified-2548-nuclide-topological-atlas-weld",
     "meqou-standard-model:prop:simplicial-jm4-topological-regime-boundary",
     "meqou-standard-model:thm:droplet-isobaric-and-davies-nix-slope-laws",
     "meqou-standard-model:thm:radial-star-self-consistent-qalpha-and-prolate-wkb",

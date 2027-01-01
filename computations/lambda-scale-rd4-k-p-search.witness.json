@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T23:28:18.798977+00:00",
-  "commitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
-  "durationMs": 48,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T22:46:54.970578+00:00",
+  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "durationMs": 29,
   "computation": "lambda-scale-rd4-k-p-search",
   "scriptFile": "lambda_scale_rd4_k_p_search.py",
-  "scriptHash": "c17b78d3a22e",
-  "scriptCommitSha": "d7ae5ab01442c40905c8e5c0060da74232300511",
+  "scriptHash": "fe881f1ab46c",
+  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -76,5 +79,8 @@
       }
     ],
     "conclusion": "No integer combination of standard small-volume hyperbolic 3-manifolds matches Vol(K_p) = 18.03 to 1 ppm. The closest candidates (9·Vol(4_1) = 18.27, 5·V_oct = 18.32) are off by ~1%. q-deformed Vol candidates including the Family A factor Vol(B_3)·(5/2 + 3h²/4) match λ_p's q-rational form but not the CODATA target exactly. The Borromean baryon mass formula's structural status remains conjectural; foundational paper-level work needed."
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "searches hyperbolic 3-manifold volume combinations for proton-pinned target Vol(K_p) at q_0",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

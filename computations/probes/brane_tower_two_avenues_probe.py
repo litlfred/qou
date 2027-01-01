@@ -33,6 +33,12 @@ Output: brane-tower-two-avenues-probe.witness.json
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -78,8 +84,8 @@ def apply_S(c: float, d: float) -> tuple[float, float]:
         (1, -h/2)     ↔ (1, -h/2)   (self-dual)
     Generic: c·σ + d ↦ c·(σ - h) + d = c·σ + (d - c·h).
     """
-    h_f = float(H_VAL)
-    return (float(c), float(d) - float(c) * h_f)
+    h_f = float(H_VAL)  # float64-ok: frozen witness chain tuples
+    return (float(c), float(d) - float(c) * h_f)  # float64-ok: frozen witness chain tuples
 
 
 def per_gen_chain_volume_full(chain: list[tuple[float, float]]) -> mp.mpf:
@@ -112,8 +118,8 @@ def atom_per_gen_chains(Z: int, N: int, include_inter: bool = True):
         else:
             base_g0 = 2 * k
             base_g1 = 2 * k + 1
-        chains[base_g0].extend([(float(c), float(d)) for c, d in intra_g0])
-        chains[base_g1].extend([(float(c), float(d)) for c, d in intra_g1])
+        chains[base_g0].extend([(float(c), float(d)) for c, d in intra_g0])  # float64-ok: frozen witness chain tuples
+        chains[base_g1].extend([(float(c), float(d)) for c, d in intra_g1])  # float64-ok: frozen witness chain tuples
     if include_inter:
         for k in range(A - 1):
             inter_pos = 3 * k + 2
@@ -121,9 +127,9 @@ def atom_per_gen_chains(Z: int, N: int, include_inter: bool = True):
             if pair == ('p', 'p'):
                 chains[inter_pos].append((1.0, 0.0))
             elif pair == ('n', 'n'):
-                chains[inter_pos].append((1.0, -float(H_VAL)))
+                chains[inter_pos].append((1.0, -float(H_VAL)))  # float64-ok: frozen witness chain tuples
             else:
-                chains[inter_pos].append((1.0, -float(H_VAL) / 2))
+                chains[inter_pos].append((1.0, -float(H_VAL) / 2))  # float64-ok: frozen witness chain tuples
     return chains
 
 
@@ -206,7 +212,7 @@ def kahler_2nd_derivative_tr_M(chains, eps: mp.mpf = mp.mpf("1e-15")) -> mp.mpf:
 def main() -> int:
     print("=" * 95)
     print("  T2/T3 brane-tower — exploring two avenues for trace-form restoration")
-    print(f"  q_0 = {float(Q0):.10f}")
+    print(f"  q_0 = {_df(Q0):.10f}")
     print("=" * 95)
 
     atoms = [
@@ -228,13 +234,13 @@ def main() -> int:
         T2_orig = T2_legacy(chains)
         T2_S = T2_legacy(S_apply_to_chains(chains))
         T2_sym = (T2_orig + T2_S) / 2
-        print(f"  {iso:<6} {Z + N:>3}  {float(T2_orig):>+14.4e}  "
-              f"{float(T2_S):>+14.4e}  {float(T2_sym):>+14.4e}")
+        print(f"  {iso:<6} {Z + N:>3}  {_df(T2_orig):>+14.4e}  "
+              f"{_df(T2_S):>+14.4e}  {_df(T2_sym):>+14.4e}")
         rows.append({
             "iso": iso, "Z": Z, "N": N, "A": Z + N,
-            "T2_legacy": float(T2_orig),
-            "T2_S_image": float(T2_S),
-            "T2_S_symmetrized": float(T2_sym),
+            "T2_legacy": float(T2_orig),  # float64-ok: frozen witness JSON float field
+            "T2_S_image": float(T2_S),  # float64-ok: frozen witness JSON float field
+            "T2_S_symmetrized": float(T2_sym),  # float64-ok: frozen witness JSON float field
         })
 
     # Avenue 2 isospin check: is T2_sym(T) == T2_sym(³He)?
@@ -258,10 +264,10 @@ def main() -> int:
     chains_T_S = S_apply_to_chains(chains_T)
     T2_T_S = T2_legacy(chains_T_S)
     T2_3He = T2_legacy(chains_3He)
-    print(f"    T2(S(T))  = {float(T2_T_S):.6e}")
-    print(f"    T2(³He)   = {float(T2_3He):.6e}")
-    print(f"    ratio     = {float(T2_T_S / T2_3He) if T2_3He else 'n/a':.6f}")
-    if abs(float(T2_T_S / T2_3He) - 1) < 0.01:
+    print(f"    T2(S(T))  = {_df(T2_T_S):.6e}")
+    print(f"    T2(³He)   = {_df(T2_3He):.6e}")
+    print(f"    ratio     = {_df(T2_T_S / T2_3He) if T2_3He else 'n/a':.6f}")
+    if abs(T2_T_S / T2_3He - 1) < mp.mpf("0.01"):
         print(f"    ✓ S maps T's atomic braid onto ³He's (within 1%)")
     else:
         print(f"    ✗ S does NOT map T to ³He at the atomic-braid level")
@@ -284,13 +290,13 @@ def main() -> int:
             d1 = kahler_derivative_tr_M(chains)
             d2 = kahler_2nd_derivative_tr_M(chains)
             dt = time.time() - t_start
-            print(f"  {iso:<6} {Z + N:>3}  {float(tr_q0):>+14.4e}  "
-                  f"{float(d1):>+14.4e}  {float(d2):>+14.4e}  ({dt:.2f}s)")
+            print(f"  {iso:<6} {Z + N:>3}  {_df(tr_q0):>+14.4e}  "
+                  f"{_df(d1):>+14.4e}  {_df(d2):>+14.4e}  ({dt:.2f}s)")
             kahler_rows.append({
                 "iso": iso, "Z": Z, "N": N, "A": Z + N,
-                "tr_M_global_at_q0": float(tr_q0),
-                "d_dq_tr_M": float(d1),
-                "d2_dq2_tr_M": float(d2),
+                "tr_M_global_at_q0": float(tr_q0),  # float64-ok: frozen witness JSON float field
+                "d_dq_tr_M": float(d1),  # float64-ok: frozen witness JSON float field
+                "d2_dq2_tr_M": float(d2),  # float64-ok: frozen witness JSON float field
             })
         except Exception as e:
             print(f"  {iso:<6}: ERROR {type(e).__name__}: {e}")

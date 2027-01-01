@@ -18,6 +18,14 @@ the midpoint 125.2474 GeV at +0.43σ), the other versions are listed as computed
 because the reading is independent of the premise (`higgs_reading_independent`). The producer still emits the key
 `m_H_tree_1loop_midpoint_*`; no reader uses it now.
 
+**Owner tap, m̄_b display row.** Carl, 2027-01-01 21:42:58Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMKGL6cw53rsZ1ApvEqqwRFz,
+verbatim option "Stop counting it" on "Should the m̄_b k_H = 2 display row still count in the summaries?" (consequence:
+"Category 1 summaries, headline and paper table drop the m̄_b display row (it is not a prediction); small follow-up PR.").
+Applied on the same branch through the generator: the ACCURACY row keeps its value and shows no pull ("—", no agreement
+verdict); the Category 1 row goes from 8 to 7 observables (within 1σ 2/8 → 2/7, within 3σ 3/8 → 2/7, Derived-within-1σ
+0/8 → 0/7) and drops the "two-stage 4L m_b" headline; the key-results table, the dashboard table (Part 2, 21 → 20 rows)
+and the five m_b keys of `accuracy-headlines.witness.json` drop it.
+
 - Preregistration (committed before any Lean was compiled):
   [`docs/audits/2027-01-01-selected-kH-higgs-midpoint/PREREGISTRATION.md`](2027-01-01-selected-kH-higgs-midpoint/PREREGISTRATION.md)
 - Lean:
