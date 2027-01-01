@@ -55,6 +55,20 @@
         },
         "reviewed_tree": "1d539acbdfb53b02a1d38d96b8cbdd47e881eba0",
         "evidence": "Read statement, proof and Lean together. The items are the conjuncts of costin_garoufalidis_all_torus_knots with s = n+1: resurgent germ with singular set pi^2 l^2/(st), l > 0 divisible neither by s nor by t; median resummation for Re x > 0, analytic, radial limits at the points of Q/(2 pi i), no continuation across the imaginary axis; the limit at -1/(2 pi i alpha). c agrees with preExp. The narrative follows formalSeries_eq and jet_eq_of_values, isResurgentGerm_borelFn, isMedianResummation (rays from 0, ray in MedianSum), the limits at rational points, value_eq and not_analytic. lean-direct exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "c0679f1868ad",
+          "ts": "290edfe1c47e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots and Vol 1 thm:torus-knot-costin-garoufalidis-resurgence."
       }
     ]
   }

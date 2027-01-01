@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "The volume conjecture for the figure-eight knot and the Borromean rings",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-borromean-volume-conjecture",
     "papers/meqou-standard-model/blocks/conj-kashaev-volume-conjecture",
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
     "papers/meqou-geometry-and-mass/blocks/thm-coloured-jones-twist-knots",

@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* Milnor's theorem equating infimal total curvature to $2\pi$ times the bridge number is proved in Volume 1 ([Milnor's total-curvature bridge theorem](#meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number)).
+
 *Let $L \subset \mathbb{R}^3$ be a tame knot or link, with total curvature $\int \kappa\, ds$ summed over its components. The infimum of the total curvature over smooth representatives of the isotopy class of $L$ equals $2\pi\, b(L)$, where $b(L)$ is the bridge number.*
 
 **Proof.** The theorem is due to Milnor \cite{milnor1950}. The idea is that a direction $u$ sees the curve as a height function, that the total curvature is $2\pi$ times the average number of maxima of these heights, and that a curve squeezed onto one line has little curvature apart from its turning points on that line.

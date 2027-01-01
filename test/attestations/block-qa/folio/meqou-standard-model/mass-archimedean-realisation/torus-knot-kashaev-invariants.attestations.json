@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "370e8c2f554da02b82b71b65d779ec5a36347bf0",
         "evidence": "Reread statement, proof and Lean after the second reading: A(r) is the integral along the vertical ray from 0 with the factor (r - z)^(-3/2), which is ray (theta chi) (-1/2) (-3/2) (pi/2) r in Lean; the transformation is stated at the rational points where the series has a boundary value (EvenPeriodic.limit_formula). The decomposition into irreducible summands is over Q(u)."
+      },
+      {
+        "field_hash": {
+          "md": "120943b361c5",
+          "ts": "543473ab75ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.BraidsAndKnots.torus_knot_kashaev and Vol 1 thm:torus-knot-kashaev-volume-zero."
       }
     ]
   }

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-error",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-error"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbf084e944a3",
+          "ts": "2ac5d1eb5fb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Archimedean.dilogarithm_limit_error: matches explicit two-sided finite-q trapezoid bounds with constant l^2/12 for finite, infinite, and Euler-reflection q-Pochhammer products."
+      }
+    ]
+  }
+}

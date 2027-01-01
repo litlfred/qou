@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/torus-knot-costin-garoufalidis-resurgence"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f794787cb9ae",
+          "ts": "84188fa0e5cf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MassTheory.CrewPartialTheta.costin_garoufalidis_all_torus_knots: matches Borel resurgence avoiding pi^2 l^2/(st), median resummation with imaginary-axis natural boundary, and root-of-unity radial limits."
+      }
+    ]
+  }
+}

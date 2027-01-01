@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/figure-eight-borromean-volume-conjecture",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/figure-eight-borromean-volume-conjecture"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25b1d11b3415",
+          "ts": "96df1aff3f23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Knot.FigureEightVolume.volume_conjecture_figureEight_borromean: matches volume limits 2 Cl_2(pi/3) and 8 Cl_2(pi/2) plus explicit finite-N bands [-3,4] (N>=36) and <=5 (N>=400)."
+      }
+    ]
+  }
+}

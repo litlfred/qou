@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The branch integers and Rogers reflection sum of the $5_2$ cubic are proved in Volume 1 ([$5_2$ cubic branch data and reflection sum](#meqou-geometry-and-mass:prop:five-two-cubic-branch-reflection)).
+
 *Let $\log$ be the principal branch of the logarithm, and let
 $$
 \mathrm{Li}(y) = -\int_0^1 \frac{\log(1 - yz)}{z}\,dz

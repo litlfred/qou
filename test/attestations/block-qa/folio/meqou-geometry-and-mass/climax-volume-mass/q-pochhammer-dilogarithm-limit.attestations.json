@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-limit",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/q-pochhammer-dilogarithm-limit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "709cc4e23940",
+          "ts": "381cc6d2c50d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Archimedean.dilogarithm_limit: matches uniform convergence below branch point (q<1, 0<=x<1), off-resonance convergence above (x>1), and regularized log limit across (q>1)."
+      }
+    ]
+  }
+}

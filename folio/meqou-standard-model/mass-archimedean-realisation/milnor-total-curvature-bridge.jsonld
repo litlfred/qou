@@ -13,6 +13,9 @@
   "label": "prop:milnor-total-curvature-bridge",
   "kind": "proposition",
   "title": "Milnor's theorem: the least total curvature in an isotopy class is $2\\pi$ times the bridge number",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-milnor-total-curvature-bridge-number"
+  ],
   "cites": [
     "references/milnor1950"
   ],

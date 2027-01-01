@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The uniform Riemann-sum bound and squeeze $\frac{2\pi}{N}\log\langle 4_1\rangle_N \to 2\,\mathrm{Cl}_2(\pi/3)$ are proved in Volume 1 ([figure-eight Kashaev squeeze](#meqou-geometry-and-mass:lem:figure-eight-kashaev-squeeze)).
+
 *For $N \ge 2$ put $h = \pi/N$ and*
 
 $$

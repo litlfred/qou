@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* Uniform convergence of the rescaled $q$-Pochhammer logarithm to $\mathrm{Li}_2$ below, above, and across the branch point is proved in Volume 1 ([$q$-Pochhammer dilogarithm limit](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit)).
+
 Let $\Phi_n(x;q) = \prod_{k<n}(1 - xq^k)^{-1}$ be the [$q$-Pochhammer partial product](#def:q-pochhammer-partial-product), and let $\eta > 0$.
 
 **Theorem.** *Let $q \to 1$ and $n \to \infty$ with $n\,|1-q| \to \infty$.*

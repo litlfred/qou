@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-limit",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:q-pochhammer-dilogarithm-limit",
+  "kind": "theorem",
+  "title": "Uniform convergence of the rescaled $q$-Pochhammer logarithm to $\\mathrm{Li}_2$ across the branch point",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-pochhammer-dilogarithm-limit"
+  ],
+  "cites": [
+    "references/faddeev1994",
+    "references/kashaev1997",
+    "references/zagier1986"
+  ],
+  "tags": [
+    "q-pochhammer",
+    "dilogarithm",
+    "archimedean",
+    "saddle-point"
+  ],
+  "leanRef": "qou:QOU.Archimedean.dilogarithm_limit",
+  "text": "q-pochhammer-dilogarithm-limit.md",
+  "provenance": "authored"
+}

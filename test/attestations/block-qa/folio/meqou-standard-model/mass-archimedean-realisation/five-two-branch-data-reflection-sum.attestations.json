@@ -90,6 +90,20 @@
         },
         "reviewed_tree": "1d17128174c6d89334f5658d784c04469613f19b",
         "evidence": "Closing remark says at x = 1 after the second reading; Lean branch_data_and_reflection_sum unchanged, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "ad3dd5637bea",
+          "ts": "420459cef468"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum and Vol 1 prop:five-two-cubic-branch-reflection."
       }
     ]
   }

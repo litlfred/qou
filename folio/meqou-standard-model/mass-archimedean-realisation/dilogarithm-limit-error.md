@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The explicit two-sided finite-$q$ error bounds with constant $1/12$ and finite-$q$ Euler reflection are proved in Volume 1 ([finite-$q$ dilogarithm error bounds](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-error)).
+
 Let $\Phi_n(x;q) = \prod_{k<n}(1 - xq^k)^{-1}$ be the [$q$-Pochhammer partial product](#def:q-pochhammer-partial-product) and $\Phi_\infty = \lim_n \Phi_n$. For $0 < q < 1$ write $\ell = \log(1/q)$.
 
 **Theorem.** *Let $0 < q < 1$ and $0 \le x < 1$.*

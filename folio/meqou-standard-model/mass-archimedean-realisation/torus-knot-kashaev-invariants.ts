@@ -7,7 +7,7 @@ export default theorem({
     ref: "qou:QOU.BraidsAndKnots.torus_knot_kashaev",
     validation: "leanok",
   },
-  uses: ["thm:torus-knot-coloured-jones", "conj:kashaev-volume-conjecture", "meqou-geometry-and-mass:prop:torus-link-simplicial-volume-zero"],
+  uses: ["meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero", "thm:torus-knot-coloured-jones", "conj:kashaev-volume-conjecture", "meqou-geometry-and-mass:prop:torus-link-simplicial-volume-zero"],
   cites: ["kashaev-tirkkonen2014", "dubois-kashaev2007"],
   proofs: ["prf:torus-knot-kashaev-invariants"],
   tags: ["volume-conjecture", "kashaev", "torus-knot", "partial-theta", "asymptotics", "classical"],

@@ -118,6 +118,20 @@
         },
         "reviewed_tree": "c311a25a1bcba44a449c9cd9204a167aa54fbb76",
         "evidence": "Page, proof and Lean written together and compared item by item: Artin word of the rhombi, face table, matrices and edge relations recomputed by program. borromean_quotient compiles; standard axioms only."
+      },
+      {
+        "field_hash": {
+          "md": "64e4bce73437",
+          "ts": "a170a33659c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling and Vol 1 prop:borromean-ideal-octahedra-volume."
       }
     ]
   }

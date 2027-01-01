@@ -14,6 +14,7 @@
   "kind": "theorem",
   "title": "The dilogarithm limit with an explicit two-sided error",
   "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-q-pochhammer-dilogarithm-error",
     "papers/meqou-standard-model/blocks/def-q-pochhammer-partial-product",
     "papers/meqou-standard-model/blocks/thm-dilogarithm-archimedean-limit"
   ],

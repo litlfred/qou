@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/q-dilogarithm-product-form",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/q-dilogarithm-product-form"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0d721cc37969",
+          "ts": "941cd20691dc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Transcendental.MassTheory.Backing.MtowerProductForm.product_form: matches absolute convergence and identity -Li_2^q(-x) = h sum_{m>=0} ln(1 + x q^{-(2m+1)}) for |q|>1, |x|<|q|."
+      }
+    ]
+  }
+}

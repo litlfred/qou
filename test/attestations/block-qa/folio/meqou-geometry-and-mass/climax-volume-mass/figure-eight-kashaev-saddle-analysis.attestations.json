@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/figure-eight-kashaev-saddle-analysis",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/figure-eight-kashaev-saddle-analysis"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6356b0b139df",
+          "ts": "aeceb4e13126"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Knot.FigureEightVolume.kashaev_saddle: matches log-sine sum for P_N(k), max-term squeeze bounds, critical points pi/3 and 5pi/3, and global minimum Cl_2(5pi/3) = -Cl_2(pi/3)."
+      }
+    ]
+  }
+}

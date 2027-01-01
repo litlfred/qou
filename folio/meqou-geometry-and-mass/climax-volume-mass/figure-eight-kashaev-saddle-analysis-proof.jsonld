@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-figure-eight-kashaev-saddle-analysis",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:figure-eight-kashaev-saddle-analysis",
+  "kind": "proof",
+  "text": "figure-eight-kashaev-saddle-analysis-proof.md",
+  "provenance": "authored"
+}

@@ -15,7 +15,7 @@ export default lemma({
     ref: "qou:QOU.Knot.FigureEightVolume.figure_eight_kashaev_riemann_squeeze_package",
     validation: "leanok",
   },
-  uses: [
+  uses: ["meqou-geometry-and-mass:lem:figure-eight-kashaev-squeeze", 
     "lem:figure-eight-kashaev-saddle",
     "meqou-geometry-and-mass:prop:figure-eight-kashaev-habiro-reading",
   ],

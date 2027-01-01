@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/borromean-ideal-octahedra-volume",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/borromean-ideal-octahedra-volume"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e90edec5adcf",
+          "ts": "e473f3a98a89"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Archimedean.KnotComplementPoincare.borromean_octahedral_tiling: matches SL(2, Z[i]) Borromean holonomy, two-octahedron fundamental domain, and volume 8 D(i) = 8 Cl_2(pi/2) = 8G."
+      }
+    ]
+  }
+}

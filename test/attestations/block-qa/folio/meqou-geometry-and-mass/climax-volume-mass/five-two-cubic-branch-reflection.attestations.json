@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/climax-volume-mass/five-two-cubic-branch-reflection",
+    "path": "folio/meqou-geometry-and-mass/climax-volume-mass/five-two-cubic-branch-reflection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8b42d3a0ab74",
+          "ts": "2b0bdb005c79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.QBeta.FiveTwoComplexPentagon.branch_data_and_reflection_sum: matches root triple (a, conj(a), t) of y^3-2y^2+3y-1, branch integers (+1,-1,0), and three-root Rogers reflection sum."
+      }
+    ]
+  }
+}

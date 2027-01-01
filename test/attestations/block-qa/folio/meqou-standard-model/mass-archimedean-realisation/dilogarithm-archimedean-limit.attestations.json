@@ -581,6 +581,21 @@
         "reviewed_at": "2026-12-22T17:57:28.851Z",
         "reviewed_sha": "e2d62d92b35a786260ab67af66b72c75b2bd0bc8",
         "notes": "Parts 1-3 match the three conjuncts of QOU.Archimedean.dilogarithm_limit: ranges, uniformity in x (part 1), distance conditions, limits, and regLog as R_n. The proof block follows archimedeanLimit_uniform, offResonanceArchimedeanLimit and regLog_limit."
+      },
+      {
+        "field_hash": {
+          "md": "b5ab43a631e3",
+          "ts": "845b730965c1",
+          "lean": "6c10488295da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-4-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Archimedean.dilogarithm_limit and Vol 1 thm:q-pochhammer-dilogarithm-limit."
       }
     ],
     "milnor-amalgamated-flow": [

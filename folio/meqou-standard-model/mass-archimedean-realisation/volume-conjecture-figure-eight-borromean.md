@@ -1,3 +1,5 @@
+> *General Volume 1 foundation:* The volume conjecture with explicit finite-$N$ bands for $4_1$ and $B_3$ is proved in Volume 1 ([figure-eight and Borromean volume conjecture](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture)).
+
 *Let $\zeta_N = e^{2\pi i/N}$. For the figure-eight knot,*
 
 $$
