@@ -3371,6 +3371,7 @@ import CompactQuantumMetrics.DatumObservability
 import CompactQuantumMetrics.DatumStrand
 import CompactQuantumMetrics.DatumExteriorDuality
 import CompactQuantumMetrics.UniverseModelDescent
+import CompactQuantumMetrics.UniverseModelComponents
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
 import MathlibExt.StrandAntisymmetriser
