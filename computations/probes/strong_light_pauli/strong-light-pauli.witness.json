@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T19:19:40.781600+00:00",
-  "commitSha": "ea335fa6fcb1276dec020fadeef14e4e580305fa",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2027-01-01T20:52:46.583438+00:00",
+  "commitSha": "bac0f884826af67117b31fd64d712fe706860015",
   "assertions": [
     {
       "name": "base_ground_state_mean",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 9,
   "computation": "strong-light-pauli",
   "scriptFile": "probe.py",
   "scriptHash": "9887932c1ad1",
-  "scriptCommitSha": "3df9c44ded2e77f71a71f9ebc7629559e557ffe5",
+  "scriptCommitSha": "8d6d9e433f29ccbea6a5a5ccfb0a02179b64d295",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -28,14 +28,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
+    "mpmath": "1.3.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
