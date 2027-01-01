@@ -22,7 +22,7 @@ export default conjecture({
   uses: [
     "meqou-foundations:prop:reeb-u1-chart-swap",
     "meqou-foundations:def:projective-line-object",
-    "prop:three-parameters-wedderburn",
+    "meqou-foundations:prop:hecke-three-strand-wedderburn",
   ],
   cites: [
     "domagala-lewandowski-2004",

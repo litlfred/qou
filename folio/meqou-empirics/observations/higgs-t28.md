@@ -4,7 +4,7 @@
 
 The Bring's surface ($\chi = -6$, genus $4$) has three color tubes $(r, g, b)$ ([color tube coordinates](#meqou-geometry-and-mass:def:color-tube-coordinates)), forming three colour-tube sheets $(c_r, c_g, c_b)$, one for each color fiber. The Borromean link $\mathcal{B}_3$ ([Borromean quark](#meqou-standard-model:def:borromean-quark)) lies at the intersection of these three colour-tube sheets.
 
-The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link proposition](#meqou-standard-model:prop:torus-link-t2n-genus)), and on the Bring's surface they interact with the colour-tube sheets by genus:
+The torus links $T(2, 2k)$ have Seifert genus $k - 1$ ([the torus-link proposition](#meqou-foundations:prop:two-strand-torus-conway-genus)), and on the Bring's surface they interact with the colour-tube sheets by genus:
 
 | Link | Genus | Sheets spanned | Role |
 |------|------:|:----------------:|------|
