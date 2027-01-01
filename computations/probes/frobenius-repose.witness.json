@@ -1,16 +1,16 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T13:02:16.831670+00:00",
-  "commitSha": "98c4eeceb4cb3b87c81e0ab23c77e42ba9a53f02",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T22:05:23.362506+00:00",
+  "commitSha": "4e2f9c57256f970e0207f207c1b283b7d38cc9f8",
   "assertions": [
     {
-      "name": "gram_full_rank_forces_unique_solve",
-      "computed": 5,
-      "expected": 6,
-      "passed": false,
+      "name": "gram_exactly_singular",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
       "tolerance": 0,
-      "source": "np.linalg.matrix_rank(gram_matrix()) — invertible ⇒ Gx=nf unique"
+      "source": "MPFR kernel dimension of gram_matrix; replaces gram_full_rank_forces_unique_solve (expected rank 6), which the 2026-08-23 correction in this file's docstring already showed false"
     },
     {
       "name": "repose_is_non_selective",
@@ -21,27 +21,28 @@
       "source": "neither variant reproduces the census AND is chart-selective"
     }
   ],
-  "allPassed": false,
-  "durationMs": 111473,
+  "allPassed": true,
+  "durationMs": 2235970,
   "computation": "frobenius-repose",
   "scriptFile": "frobenius_repose_probe.py",
-  "scriptHash": "4c6a0b8e5201",
-  "scriptCommitSha": "cd816982242e2d18d7818fddea30a2fa465625c6",
+  "scriptHash": "10123e016e1e",
+  "scriptCommitSha": "4e2f9c57256f970e0207f207c1b283b7d38cc9f8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e186e42e6d8dd38a"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -85,12 +86,12 @@
     "gram_kernel_dim": 1,
     "gram_singular_evidence": "det(G) tracks working precision: -2.008684335e-57 at 60 dps, +5.724314033e-117 at 120 dps (sign flip) — an exactly-zero determinant seen through floating point.",
     "variant_a_shadow_prices_G_invT_t": [
-      0.7765649663446181,
-      0.2012967070964,
-      0.2012967070964,
-      -0.1813518839232302,
-      -0.1813518839232302,
-      0.16338322805625738
+      "0.77656496634461811045883736749364629595793833085252",
+      "0.20129670709639999810151826380095288551400391618006",
+      "0.20129670709639999810151826380095288551400391618006",
+      "-0.18135188392323021697819653260023328493483862561418",
+      "-0.18135188392323021697819653260023328493483862561418",
+      "0.16338322805625739104067866233689162388375244697535"
     ],
     "per_nucleus_sample": [
       {
@@ -102,17 +103,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.38785200437692297,
-          "rel_resid": 0.18900705649871205,
+          "resid": "0.3878520043769229020584519198056438075175013256410367571",
+          "rel_resid": "0.1890070564987120186041908962411578512648771691455484479",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -133,8 +134,9 @@
           "active_count": 6,
           "gram_kernel_dim": 1,
           "nf_out_of_range_fraction": 0.368662953153363,
-          "nf_out_of_range_fraction_str": "0.36866295315336298315785902228912623983441817329007",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction_str": "0.3686629531533630084845418172930664818054663792241",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -148,7 +150,7 @@
           "active_count": 0,
           "duality_gap": null,
           "nf_out_of_range_fraction": 0.368662953153363,
-          "nf_out_of_range_fraction_str": "0.36866295315336298315785902228912623983441817329007",
+          "nf_out_of_range_fraction_str": "0.3686629531533630084845418172930664818054663792241",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.368663 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -161,17 +163,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.43050741813557925,
-          "rel_resid": 0.2096344947489433,
+          "resid": "0.4305074181355792286249452500470257403556914049618238727",
+          "rel_resid": "0.209634494748943289077752773391618325419119656531016456",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -192,8 +194,9 @@
           "active_count": 6,
           "gram_kernel_dim": 1,
           "nf_out_of_range_fraction": 0.40860239318942615,
-          "nf_out_of_range_fraction_str": "0.40860239318942613102612539338662039970645350181824",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction_str": "0.40860239318942615029596757958413175866874933484884",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -207,7 +210,7 @@
           "active_count": 0,
           "duality_gap": null,
           "nf_out_of_range_fraction": 0.40860239318942615,
-          "nf_out_of_range_fraction_str": "0.40860239318942613102612539338662039970645350181824",
+          "nf_out_of_range_fraction_str": "0.40860239318942615029596757958413175866874933484884",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.408602 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -220,17 +223,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.3551401616018704,
-          "rel_resid": 0.1690165511557337,
+          "resid": "0.3551401616018703394623854672018823960922863082941564919",
+          "rel_resid": "0.1690165511557336835075869653337543068023359335265957453",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -251,8 +254,9 @@
           "active_count": 6,
           "gram_kernel_dim": 1,
           "nf_out_of_range_fraction": 0.32249839312142986,
-          "nf_out_of_range_fraction_str": "0.3224983931214298585001175072577486996005197065079",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction_str": "0.32249839312142984329005787464435769504283383904193",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -266,7 +270,7 @@
           "active_count": 0,
           "duality_gap": null,
           "nf_out_of_range_fraction": 0.32249839312142986,
-          "nf_out_of_range_fraction_str": "0.3224983931214298585001175072577486996005197065079",
+          "nf_out_of_range_fraction_str": "0.32249839312142984329005787464435769504283383904193",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.322498 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -279,17 +283,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.360950904840828,
-          "rel_resid": 0.17288267280831796,
+          "resid": "0.3609509048408277633409913198112795187628451606182542791",
+          "rel_resid": "0.1728826728083179143746329443432052570509486675297191104",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -310,8 +314,9 @@
           "active_count": 6,
           "gram_kernel_dim": 1,
           "nf_out_of_range_fraction": 0.3318059435507224,
-          "nf_out_of_range_fraction_str": "0.33180594355072240482051394608860756083266068619944",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction_str": "0.33180594355072237771541718469850500176514729606288",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -325,7 +330,7 @@
           "active_count": 0,
           "duality_gap": null,
           "nf_out_of_range_fraction": 0.3318059435507224,
-          "nf_out_of_range_fraction_str": "0.33180594355072240482051394608860756083266068619944",
+          "nf_out_of_range_fraction_str": "0.33180594355072237771541718469850500176514729606288",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.331806 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -338,17 +343,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.2639394683900814,
-          "rel_resid": 0.12093003411825316,
+          "resid": "0.263939468390081312131598494808031179716951496091346474",
+          "rel_resid": "0.1209300341182531459929933545235229856405030381235967275",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -368,9 +373,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 0.22318953347439247,
-          "nf_out_of_range_fraction_str": "0.22318953347439247458628854123296980318012989173365",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 0.22318953347439252,
+          "nf_out_of_range_fraction_str": "0.22318953347439253022992324038456584607708792724735",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -383,8 +389,8 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 0.22318953347439247,
-          "nf_out_of_range_fraction_str": "0.22318953347439247458628854123296980318012989173365",
+          "nf_out_of_range_fraction": 0.22318953347439252,
+          "nf_out_of_range_fraction_str": "0.22318953347439253022992324038456584607708792724735",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.22319 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -397,17 +403,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.2697002989713876,
-          "rel_resid": 0.11938889107509465,
+          "resid": "0.2697002989713878982799127598631255655726125779523332801",
+          "rel_resid": "0.119388891075094781984067426725288945286600186791141543",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -427,9 +433,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 0.21421673888538953,
-          "nf_out_of_range_fraction_str": "0.21421673888538952260579893120348857170351188572034",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 0.2142167388853897,
+          "nf_out_of_range_fraction_str": "0.21421673888538970698633963842571561190358535901692",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -442,8 +449,8 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 0.21421673888538953,
-          "nf_out_of_range_fraction_str": "0.21421673888538952260579893120348857170351188572034",
+          "nf_out_of_range_fraction": 0.2142167388853897,
+          "nf_out_of_range_fraction_str": "0.21421673888538970698633963842571561190358535901692",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.214217 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -456,17 +463,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.26203275697897266,
-          "rel_resid": 0.10935801111614735,
+          "resid": "0.2620327569789730104030628947557784648512830398136842388",
+          "rel_resid": "0.1093580111161475126748580609671110627798943754135255081",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -486,9 +493,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 0.18768907056997775,
-          "nf_out_of_range_fraction_str": "0.18768907056997774350647097698503909127229505953572",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 0.187689070569978,
+          "nf_out_of_range_fraction_str": "0.18768907056997799125270596794851782296218154374597",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -501,8 +509,8 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 0.18768907056997775,
-          "nf_out_of_range_fraction_str": "0.18768907056997774350647097698503909127229505953572",
+          "nf_out_of_range_fraction": 0.187689070569978,
+          "nf_out_of_range_fraction_str": "0.18768907056997799125270596794851782296218154374597",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.187689 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -515,17 +523,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.09985799802636841,
-          "rel_resid": 0.020314209141752998,
+          "resid": "0.09985799802636857468821820226932073428816105883868049252",
+          "rel_resid": "0.02031420914175305232358475014404406415273024982911883312",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -545,9 +553,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 0.025502132659621722,
-          "nf_out_of_range_fraction_str": "0.0255021326596217208648467727519232212969217671065",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 0.025502132659621795,
+          "nf_out_of_range_fraction_str": "0.025502132659621796642439344867899268531575759307122",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -560,8 +569,8 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 0.025502132659621722,
-          "nf_out_of_range_fraction_str": "0.0255021326596217208648467727519232212969217671065",
+          "nf_out_of_range_fraction": 0.025502132659621795,
+          "nf_out_of_range_fraction_str": "0.025502132659621796642439344867899268531575759307122",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.0255021 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -574,17 +583,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 0.06480051971323274,
-          "rel_resid": 0.0026077644348253344,
+          "resid": "0.06480051971323432594389660441782450164162499520164855969",
+          "rel_resid": "0.002607764434825406938338863599610498310233436565547363203",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -604,9 +613,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 0.002717108928683117,
-          "nf_out_of_range_fraction_str": "0.0027171089286831171220766511922387303648877238578841",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 0.002717108928683217,
+          "nf_out_of_range_fraction_str": "0.0027171089286832170922269227903632182355288810541975",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -619,8 +629,8 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 0.002717108928683117,
-          "nf_out_of_range_fraction_str": "0.0027171089286831171220766511922387303648877238578841",
+          "nf_out_of_range_fraction": 0.002717108928683217,
+          "nf_out_of_range_fraction_str": "0.0027171089286832170922269227903632182355288810541975",
           "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 0.00271711 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
@@ -633,17 +643,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 4.589389937671455,
-          "rel_resid": 7.640879630195318e-16,
+          "resid": "0.0119119038700144863130355418028140628102441408810687442",
+          "rel_resid": "1.983213997357998268603393250024980762393380139415741602e-18",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -663,9 +673,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 5.46120020973156e-16,
-          "nf_out_of_range_fraction_str": "5.4612002097315591918110358898689461976466353370783e-16",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 1.9832139973579986e-18,
+          "nf_out_of_range_fraction_str": "1.9832139973579985987888784785846575162199605842918e-18",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -678,9 +689,9 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 5.46120020973156e-16,
-          "nf_out_of_range_fraction_str": "5.4612002097315591918110358898689461976466353370783e-16",
-          "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 5.4612e-16 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
+          "nf_out_of_range_fraction": 1.9832139973579986e-18,
+          "nf_out_of_range_fraction_str": "1.9832139973579985987888784785846575162199605842918e-18",
+          "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 1.98321e-18 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       },
       {
@@ -692,17 +703,17 @@
         "variant_a": {
           "feasible": false,
           "overflow": false,
-          "resid": 1.3333716536735328e+16,
-          "rel_resid": 7.360798264952376e-16,
+          "resid": "1057.0658348720845982121125305672193483985665807267624",
+          "rel_resid": "5.835468559594980013806392602106458778179285182934064935e-29",
           "x_star": null,
           "primal_obj": null,
           "y_star": [
-            0.7765649663446181,
-            0.2012967070964,
-            0.2012967070964,
-            -0.1813518839232302,
-            -0.1813518839232302,
-            0.16338322805625738
+            "0.77656496634461811045883736749364629595793833085252",
+            "0.20129670709639999810151826380095288551400391618006",
+            "0.20129670709639999810151826380095288551400391618006",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "-0.18135188392323021697819653260023328493483862561418",
+            "0.16338322805625739104067866233689162388375244697535"
           ],
           "y_star_str": [
             "0.77656496634461811045883736749364629595793833085252",
@@ -722,9 +733,10 @@
           ],
           "active_count": 6,
           "gram_kernel_dim": 1,
-          "nf_out_of_range_fraction": 5.668897132132877e-16,
-          "nf_out_of_range_fraction_str": "5.6688971321328771701472758226451835359034417654926e-16",
-          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)"
+          "nf_out_of_range_fraction": 5.83546855959498e-29,
+          "nf_out_of_range_fraction_str": "5.8354685595949800138063926021067809217221624553121e-29",
+          "y_method": "minimum-norm G+ t at 50 dps (G is exactly singular)",
+          "arithmetic": "mpf/exact throughout (atom.build_atom_nf_mp, 60 dps)"
         },
         "variant_b": {
           "feasible": false,
@@ -737,19 +749,21 @@
           "active_set": [],
           "active_count": 0,
           "duality_gap": null,
-          "nf_out_of_range_fraction": 5.668897132132877e-16,
-          "nf_out_of_range_fraction_str": "5.6688971321328771701472758226451835359034417654926e-16",
-          "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 5.6689e-16 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
+          "nf_out_of_range_fraction": 5.83546855959498e-29,
+          "nf_out_of_range_fraction_str": "5.8354685595949800138063926021067809217221624553121e-29",
+          "solution_undefined_reason": "Gx = nf has no solution: right-hand side is not in range(G): kernel component 5.83547e-29 of ||rhs||. No solution exists; do not record one.. No net RHS can make the stacked system consistent."
         }
       }
     ],
     "full_chart": {
       "n_total": 3558,
-      "n_finite_f64": 2222,
-      "n_overflow_heavy": 1336,
-      "variant_a_feasible": 0,
+      "n_finite_f64": 3558,
+      "n_overflow_heavy": 0,
+      "variant_a_feasible": 2772,
       "variant_b_feasible": 0,
-      "variant_a_active_count_hist": {},
+      "variant_a_active_count_hist": {
+        "6": 2772
+      },
       "variant_b_active_count_hist": {}
     },
     "selectivity_verdict": {
@@ -775,9 +789,9 @@
       "recovers_selective_nu_sdp": false
     },
     "findings": [
-      "G (H_3 NF Gram at q_0) is 6x6 rank-6 (invertible), so the Frobenius demand Gx=nf has a UNIQUE solution x=G⁻¹nf. Removing the inconsistent net row leaves a determined linear solve, not an optimisation.",
-      "Variant (a) [drop net]: nf ∈ range(G) is MATHEMATICALLY GUARANTEED for every finite nf (G full-rank), so feasibility is universal in exact arithmetic. The measured f64 count (0/3558) is capped by two infra effects, NOT physics: the 1336 heavy-A build_atom_nf/G⁻¹nf overflows, and f64 ill-conditioning of G⁻¹nf at large-magnitude nf (rel-resid > 1e-9). Both vanish with the mpfr native path. The Frobenius shadow prices y=G⁻ᵀt are nucleus-INDEPENDENT, so the active-channel set is CONSTANT across the whole chart — zero selective power.",
-      "Variant (b) [net RHS = 1ᵀG⁻¹nf]: identical unique point x=G⁻¹nf; the net row is now redundant (implied by Gx=nf). The canonical HiGHS solver reports 0/3558 feasible (lower than (a) only because HiGHS's own feasibility tolerance rejects large-RHS problems — again f64 conditioning, not range(G)); same non-selective active-count histogram (all count 1).",
+      "G (H_3 NF Gram at q_0) is 6x6 with exact rank 5 (kernel dimension 1, det(G) tracks working precision). So Gx=nf is solvable only when nf has no component along ker(G), and then only up to a kernel vector.",
+      "Variant (a) [drop net], solved in mpmath at 60 dps (2026-12-27, issue 20958): 2772/3558 nuclei pass, 0 overflow (the old float64 run overflowed on 1336 and passed 0). A pass means the kernel component of nf is below the solver's cutoff 10^(-0.8*50) = 1e-40 of ||nf||, not that it is exactly zero. Measured: that fraction is 0.32 at A=2, 2.7e-3 at A=16, 5.8e-29 at A=56 (the same at 60 and 100 dps), and below working precision from about A=120 on. So the light nuclei fail and the heavy ones pass on a threshold, which is a statement about how fast the kernel component decays with A, not about selectivity. The shadow prices y=G^+t do not depend on nf, so every passing nucleus has the same 6 active channels: zero selective power.",
+      "Variant (b) [net RHS = 1^T x]: solved by pyhecke's exact rational simplex (solve_frobenius_dual_lp), 0/3558 feasible. Exact arithmetic on 60-digit inputs has no tolerance, so any kernel component, however small, makes Gx=nf infeasible. Non-selective either way.",
       "VERDICT (honest NEGATIVE, and STRONGER after the 2026-08-23 correction): re-posing does NOT recover a selective ν_SDP. G is exactly singular (kernel dimension 1), so the Frobenius test is not an invertible linear solve — and the census nf vectors are not in range(G) (kernel component 0.17–0.41 of ‖nf‖), so `Gx = nf` has NO solution for any of them. The test was previously reported as feasible for 20 of them; that was a false positive, not selectivity: `|G⁻¹| ~ 7.6e15` made x large enough that `Gx` reproduced nf to 2e-16 through round-off alone, and the relative-residual check passed on it. Either way the test cannot discriminate the census {'2H': 1, '3H': 2, '3He': 2}: it now admits nothing rather than everything. ν_SDP stays underived. No fit wired. Bean `qou/ftuv`."
     ]
   }
