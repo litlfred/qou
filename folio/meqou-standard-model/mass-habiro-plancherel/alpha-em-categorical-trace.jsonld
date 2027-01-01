@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Historical empirical $\\alpha_{EM}$ forms (superseded by the pre-archimedean trace-ratio)",
   "uses": [
-    "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness"
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness"
   ],
   "interprets": "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
   "cites": [
