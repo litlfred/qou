@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "A left and a right doublet on the sets of isospin strands",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prop-left-right-one-coupling"
   ],

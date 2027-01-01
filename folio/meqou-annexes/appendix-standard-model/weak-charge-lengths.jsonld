@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The lengths of weak isospin and hypercharge on the five strands",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-s5-twisted-bilinear-form-lengths",
     "papers/meqou-annexes/blocks/prop-strand-charges-are-holomorphic-differentials"
   ],
   "tags": [

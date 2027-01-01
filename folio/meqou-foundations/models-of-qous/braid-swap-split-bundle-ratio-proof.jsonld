@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-braid-swap-split-bundle-ratio",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-swap-split-bundle-ratio",
+  "kind": "proof",
+  "title": "Proof of braid-relation scalar uniqueness and split $(3, 2)$ exchange ratios",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-braid-swap-split-bundle-ratio"
+  ],
+  "text": "braid-swap-split-bundle-ratio-proof.md",
+  "provenance": "authored"
+}

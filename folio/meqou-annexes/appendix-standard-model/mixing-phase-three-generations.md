@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the rephasing quartet obstruction for unitary matrices](#meqou-foundations:prop:unitary-rephasing-quartet-obstruction); this block records its Standard Model specialisation.
+
 *Let $R$ be a commutative ring with an involution $x \mapsto \bar x$, and let $V = (V_{ij})$ be an $n \times n$ matrix over $R$. A rephasing of $V$ is a matrix $W_{ij} = a_i V_{ij} b_j$ with $a_i \bar a_i = 1$ and $b_j \bar b_j = 1$. Call $V$ unitary when $\sum_j V_{ij}\overline{V_{kj}} = \delta_{ik}$, and call an element $x$ real when $\bar x = x$. For rows $i, k$ and columns $j, l$ put*
 
 $$

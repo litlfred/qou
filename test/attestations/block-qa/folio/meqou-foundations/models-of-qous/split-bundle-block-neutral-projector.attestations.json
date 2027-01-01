@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/split-bundle-block-neutral-projector",
+    "path": "folio/meqou-foundations/models-of-qous/split-bundle-block-neutral-projector"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3a28aa66fc08",
+          "ts": "9cf0edf34ed4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:split-bundle-block-neutral-projector against QOU.StandardModel.ColourFreeProjector.colour_free_projector: items 1-6 match all six conjuncts on Fin 5 -> Bool (4P formula, parity-half traces tr(P)=4 and tr(Ps_i)=0, four odd A-neutral subsets, root stabilizer iff, conjugate exchange invariance, and reversed nonzero linear sum)."
+      }
+    ]
+  }
+}

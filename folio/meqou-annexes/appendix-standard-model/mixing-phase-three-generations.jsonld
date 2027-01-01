@@ -13,6 +13,9 @@
   "label": "prop:mixing-phase-three-generations",
   "kind": "proposition",
   "title": "A phase in the mixing matrix needs three generations",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-unitary-rephasing-quartet-obstruction"
+  ],
   "cites": [
     "references/kobayashi-maskawa1973"
   ],

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/s3-commutant-trace-free-degeneracy",
+    "path": "folio/meqou-foundations/models-of-qous/s3-commutant-trace-free-degeneracy"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "49e93820b6a4",
+          "ts": "dbea9609cd44"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:s3-commutant-trace-free-degeneracy against QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.s3_invariant_overlap_doublet_degeneracy_no_go (and s3_commutant_characterization): items 1-3 match the S_3 commutant a*1+b*J, trace-free plane scalar action, orthogonality relations, commutativity, and symmetry over [CommRing R]."
+      }
+    ]
+  }
+}

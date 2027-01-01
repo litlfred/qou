@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the split $(3, 2)$ parity involution and balanced Levi sign asymmetry](#meqou-foundations:prop:split-bundle-levi-sign-involution); this block records its Standard Model specialisation.
+
 On five strands with charge $Q(\alpha) = T_3 + \alpha Y_0$,
 $Y_0 = (-2,-2,-2,3,3)$:
 

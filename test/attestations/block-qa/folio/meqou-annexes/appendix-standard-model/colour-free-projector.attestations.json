@@ -40,6 +40,20 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (37ca6457cfec) is unchanged since prior pass (blind-agreement-review, md=1f67a53ab60e), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "59859d473edb",
+          "ts": "1bb14dcb4a96"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:split-bundle-block-neutral-projector; mathematical statement and QOU.StandardModel.ColourFreeProjector.colour_free_projector agreement unchanged."
       }
     ]
   }

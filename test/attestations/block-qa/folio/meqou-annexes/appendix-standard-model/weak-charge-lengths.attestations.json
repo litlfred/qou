@@ -24,6 +24,20 @@
         "reviewed_tree": "f6734a2e3965a9b1539e9f914d7ac71b9db1f49a",
         "evidence": "All six items are conjuncts of BringAreaWeakAngle.weak_charge_lengths with the same regularity hypotheses; Lean asks invariance under swaps only, which generate S5. Steps redone by hand: 2B(x,y) = (sum x_i y_i) B(r,r), values 18, 30, 0. Not vacuous: dotForm.",
         "notes": "Blind review in three rounds; faults of the first two rounds fixed before this verdict."
+      },
+      {
+        "field_hash": {
+          "md": "c95a66071f5b",
+          "ts": "d4b031ab5e8a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:s5-twisted-bilinear-form-lengths; mathematical statement and QOU.StandardModel.BringAreaWeakAngle.weak_charge_lengths agreement unchanged."
       }
     ]
   }

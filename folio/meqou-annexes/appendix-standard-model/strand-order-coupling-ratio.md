@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the braid-relation scalar uniqueness and split $(3, 2)$ exchange ratios](#meqou-foundations:prop:braid-swap-split-bundle-ratio); this block records its Standard Model specialisation.
+
 Let $R$ be a commutative ring, and let $a, b, \beta, \gamma, c, r$ be elements of $R$.
 
 1. **The braid relation leaves one factor.** Let $\sigma$, $\tau$ and $S$ be elements of an associative $R$-algebra, for instance a Hecke algebra, with $\sigma\tau\sigma = \tau\sigma\tau$, and suppose that no nonzero element of $R$ multiplies $S$ to zero. If $\sigma S = c_1 S$ and $\tau S = c_2 S$ with units $c_1, c_2$, then $c_1 = c_2$.

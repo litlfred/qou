@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-ladder-pair-operators",
+  "kind": "proposition",
+  "title": "Commuting ladder pairs, toggle exchange, and balanced Levi weights on $2^5$ subsets",
+  "tags": [
+    "algebra",
+    "split-strand-bundle",
+    "balanced-levi-grading",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPairOnStrandSets.higgs_pair",
+  "text": "split-bundle-ladder-pair-operators.md",
+  "provenance": "authored"
+}

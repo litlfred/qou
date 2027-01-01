@@ -24,6 +24,20 @@
         "reviewed_tree": "9f3a22ea9dd3fceb5b1b1dd1a58b78d5bc2e97ad",
         "evidence": "Blind review 2026-12-28 in two rounds: every numbered item compared with the Lean theorem (definitions, signs, factors), identities recomputed",
         "notes": "The first round found items the Lean theorem did not cover and prose errors; both fixed. The second round passes the statement and the proof."
+      },
+      {
+        "field_hash": {
+          "md": "38daf0a2bd86",
+          "ts": "2af5d2bfbb45"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:split-bundle-ladder-pair-operators; mathematical statement and QOU.StandardModel.HiggsPairOnStrandSets.higgs_pair agreement unchanged."
       }
     ]
   }

@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The chirality sign is the hypercharge sign",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-levi-sign-involution",
     "papers/meqou-annexes/blocks/prop-even-strand-generation",
     "papers/meqou-annexes/blocks/prop-neutral-lepton-fixes-charges"
   ],

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/s5-twisted-bilinear-form-lengths",
+    "path": "folio/meqou-foundations/models-of-qous/s5-twisted-bilinear-form-lengths"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "80cdef5a2054",
+          "ts": "6d74fa9217ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:s5-twisted-bilinear-form-lengths against QOU.StandardModel.BringAreaWeakAngle.weak_charge_lengths: items 1-6 match all conjuncts over [CommRing R] (2B(x,y)=(sum x_i y_i)B(r,r), 18/30/0 lengths, 5B(T,T)=3B(Y,Y) & 8g'^2=3(g^2+g'^2), dotForm existence, equal-weight iff under IsRegular 36, and fixed vectors under (3 4) and (0 1)(1 2),(0 1)(3 4))."
+      }
+    ]
+  }
+}

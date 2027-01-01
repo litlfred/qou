@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/braid-swap-split-bundle-ratio",
+    "path": "folio/meqou-foundations/models-of-qous/braid-swap-split-bundle-ratio"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7b7210dd4c0a",
+          "ts": "1d5530f2e1cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:braid-swap-split-bundle-ratio against QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio: items 1-6 and the cleared 3T+rYY' channel table match all seven conjuncts over [CommRing R] (associative braid scalar uniqueness, regular double-crossing square, 5r=3 iff, midpoint & 8r=3(1+r), 18!=0 no-ratio, balanced Levi sum zero, and table entries)."
+      }
+    ]
+  }
+}

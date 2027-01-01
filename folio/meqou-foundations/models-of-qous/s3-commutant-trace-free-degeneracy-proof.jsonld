@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-s3-commutant-trace-free-degeneracy",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:s3-commutant-trace-free-degeneracy",
+  "kind": "proof",
+  "title": "Proof of the $S_3$ commutant and trace-free degeneracy on $R^3$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-s3-commutant-trace-free-degeneracy"
+  ],
+  "text": "s3-commutant-trace-free-degeneracy-proof.md",
+  "provenance": "authored"
+}

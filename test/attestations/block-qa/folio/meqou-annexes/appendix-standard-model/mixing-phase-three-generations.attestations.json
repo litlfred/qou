@@ -23,6 +23,20 @@
         },
         "reviewed_tree": "48e0055064117b37c45edaa6994acab9df7d973a",
         "evidence": "Independent reading (project file lane2-reading-2026-12-23/mixing-phase/review.md): the three items match the three conjuncts of mixing_phase_three_generations; quartet V i j k l is Q_{ik;jl}; the proof follows quartet_rephase, quartet_selfAdjoint_of_card_le_two, exists_not_rephasable and exists_rephasing."
+      },
+      {
+        "field_hash": {
+          "md": "a9b4e8a408bf",
+          "ts": "705f8ee60455"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:unitary-rephasing-quartet-obstruction; mathematical statement and QOU.MixingPhase.mixing_phase_three_generations agreement unchanged."
       }
     ]
   }

@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the $S_3$ commutant and trace-free degeneracy on $R^3$](#meqou-foundations:prop:s3-commutant-trace-free-degeneracy); this block records its Standard Model specialisation.
+
 *Let $R$ be a commutative ring, let $S_3$ act on $R^3$ by permuting coordinates, and let $J$ be the $3\times 3$ matrix with all entries $1$.*
 
 1. *A $3 \times 3$ matrix $M$ over $R$ commutes with $S_3$ if and only if $M = a\cdot 1 + b\,J$ for some $a, b \in R$.*

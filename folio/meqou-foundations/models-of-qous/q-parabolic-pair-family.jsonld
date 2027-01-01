@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-q-parabolic-pair-family",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-parabolic-pair-family",
+  "kind": "proposition",
+  "title": "The parabolic $q$-integer pair family $P_N = [N]_q[N+1]_q$",
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "algebra",
+    "quantum-integers",
+    "hecke-algebra",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.ParabolicPairFamily.parabolic_pair_family",
+  "text": "q-parabolic-pair-family.md",
+  "provenance": "authored"
+}

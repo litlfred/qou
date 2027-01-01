@@ -41,6 +41,20 @@
         "reviewed_tree": "352ada992fd51a6419eeaba07c8739c9baa83588",
         "evidence": "Blind review 2026-12-28 of commit 282089f80a and recheck at 2744fe1e9c: every numbered item compared with the Lean theorem, claims recomputed independently",
         "notes": "Pass for the statement and the proof. In swap-pair-flat-direction only one sentence outside the items changed since the earlier verdict."
+      },
+      {
+        "field_hash": {
+          "md": "561d1be710e7",
+          "ts": "6f949e4554e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:swap-symmetric-quartic-flat-direction; mathematical statement and QOU.StandardModel.HiggsPairOnStrandSets.swap_flat agreement unchanged."
       }
     ]
   }

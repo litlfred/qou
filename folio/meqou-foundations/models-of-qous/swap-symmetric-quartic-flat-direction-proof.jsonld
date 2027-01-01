@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-swap-symmetric-quartic-flat-direction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:swap-symmetric-quartic-flat-direction",
+  "kind": "proof",
+  "title": "Proof of the exchange-symmetric degree-two elimination identities",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-swap-symmetric-quartic-flat-direction"
+  ],
+  "text": "swap-symmetric-quartic-flat-direction-proof.md",
+  "provenance": "authored"
+}

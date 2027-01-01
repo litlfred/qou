@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the exchange-symmetric degree-two elimination identities](#meqou-foundations:prop:swap-symmetric-quartic-flat-direction); this block records its Standard Model specialisation.
+
 Let $R$ be a commutative ring, let $\lambda, v, y \in R$, and let $a$ and $b$ stand for the squared lengths $|H_L|^2$ and $|H_R|^2$ of two doublets. Put
 $$
 2V(a, b) = -2\lambda v\,(a + b) + \lambda\,(a + b)^2 + 2y\,ab .

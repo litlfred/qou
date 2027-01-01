@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-s3-commutant-trace-free-degeneracy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:s3-commutant-trace-free-degeneracy",
+  "kind": "proposition",
+  "title": "The $S_3$ commutant on $R^3$ and degeneracy on the trace-free plane",
+  "tags": [
+    "algebra",
+    "symmetric-group",
+    "commutant",
+    "commutative-ring"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge.s3_invariant_overlap_doublet_degeneracy_no_go",
+  "text": "s3-commutant-trace-free-degeneracy.md",
+  "provenance": "authored"
+}

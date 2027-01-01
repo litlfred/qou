@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-split-bundle-ladder-pair-operators",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:split-bundle-ladder-pair-operators",
+  "kind": "proof",
+  "title": "Proof of the split-bundle ladder pairs and balanced Levi weights",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators"
+  ],
+  "text": "split-bundle-ladder-pair-operators-proof.md",
+  "provenance": "authored"
+}

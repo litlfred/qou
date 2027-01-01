@@ -75,6 +75,20 @@
         },
         "reviewed_tree": "b01123c65c138fdabe088afa4110b1b828706b05",
         "evidence": "Compared item by item: the theorem named by lean.ref states every item of the page, and its proof follows the page's proof."
+      },
+      {
+        "field_hash": {
+          "md": "1f342628b399",
+          "ts": "1e20418f44cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:split-bundle-levi-sign-involution; mathematical statement and QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.chirality_sign_is_hypercharge_sign agreement unchanged."
       }
     ]
   }

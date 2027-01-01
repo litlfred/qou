@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the split-bundle commuting ladder pairs and balanced Levi weights](#meqou-foundations:prop:split-bundle-ladder-pair-operators); this block records its Standard Model specialisation.
+
 Let $R$ be a commutative ring. Take the free module on the $32$ [sets of strands](#prop:even-strand-generation), with the colour strands $0, 1, 2$ and the isospin strands $3, 4$, and let $n_i$ be $1$ if strand $i$ is present and $0$ if not. Let $L_+$ move strand $4$ to the place of strand $3$, and let $L_-$ move it back. Let $D_+$ add both isospin strands to a state that has neither, and let $D_-$ remove both. Each operator is zero on every other state. Let $S$ add strand $4$ if it is absent and remove it if it is present. In adding or removing the pair, and in $S$, signs are chosen so that no sign appears.
 
 1. **Two isospins.** $[L_+, L_-] = n_3 - n_4 = 2T_3^L$ and $[D_+, D_-] = n_3 + n_4 - 1 = 2T_3^R$. The operators $L_\pm$ commute with $D_\pm$.

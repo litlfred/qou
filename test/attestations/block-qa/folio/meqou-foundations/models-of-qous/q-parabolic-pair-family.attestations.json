@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/q-parabolic-pair-family",
+    "path": "folio/meqou-foundations/models-of-qous/q-parabolic-pair-family"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8616a323e1bb",
+          "ts": "eafc26dd19f0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:q-parabolic-pair-family against QOU.EightfoldWay.ParabolicPairFamily.parabolic_pair_family: items 1-4 match all four conjuncts over [CommRing R] with unit q (even q-integer sum, parabolic index & Sym^2_q, q=1 value & CharZero injectivity, P_9 and P_3 specializations)."
+      }
+    ]
+  }
+}

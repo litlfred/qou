@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-unitary-rephasing-quartet-obstruction",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unitary-rephasing-quartet-obstruction",
+  "kind": "proof",
+  "title": "Proof of the rephasing quartet obstruction for unitary matrices",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-unitary-rephasing-quartet-obstruction"
+  ],
+  "text": "unitary-rephasing-quartet-obstruction-proof.md",
+  "provenance": "authored"
+}

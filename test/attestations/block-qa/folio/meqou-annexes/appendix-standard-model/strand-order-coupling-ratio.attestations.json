@@ -41,6 +41,20 @@
         "reviewed_tree": "5ec9fec75b40fbe1b9682bd122730c1f4f38cdfa",
         "evidence": "All six items and the table are conjuncts of StrandOrderMixingAngle.strand_order_coupling_ratio with the same hypotheses (item 1 now in an associative algebra); 3T + rYY' gives the five entries; the steps were redone by hand.",
         "notes": "Blind review in three rounds; the last one re-checked item 1 after it was restated for algebra elements."
+      },
+      {
+        "field_hash": {
+          "md": "fd1f8cc27539",
+          "ts": "30ace9caf931"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Re-verified after adding Volume 0 core pointer to prop:braid-swap-split-bundle-ratio; mathematical statement and QOU.StandardModel.StrandOrderMixingAngle.strand_order_coupling_ratio agreement unchanged."
       }
     ]
   }

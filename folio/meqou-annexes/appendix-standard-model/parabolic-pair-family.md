@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the parabolic $q$-integer pair family $P_N = [N]_q[N+1]_q$](#meqou-foundations:prop:q-parabolic-pair-family); this block records its Standard Model specialisation.
+
 *Let $R$ be a commutative ring and $q \in R$ a unit. For $N \ge 0$ put $P_N = [N]_q[N+1]_q$. Then:*
 
 1. *For every $N$, $\sum_{m=1}^{N} [2m]_q = P_N$ (`sum_qIntU_even_eq_pairProduct`). This is the quantum Clebsch–Gordan count for $V_N \otimes V_{N+1}$ \cite{kassel1995}.*

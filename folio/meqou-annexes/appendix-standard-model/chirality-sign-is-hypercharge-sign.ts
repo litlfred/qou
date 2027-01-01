@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:chirality-sign-is-hypercharge-sign",
   title: "The chirality sign is the hypercharge sign",
-  uses: ["prop:even-strand-generation", "prop:neutral-lepton-fixes-charges"],
+  uses: ["meqou-foundations:prop:split-bundle-levi-sign-involution", "prop:even-strand-generation", "prop:neutral-lepton-fixes-charges"],
   lean: {
     ref: "qou:QOU.EightfoldWay.ChiralitySignIsHyperchargeSign.chirality_sign_is_hypercharge_sign",
   },

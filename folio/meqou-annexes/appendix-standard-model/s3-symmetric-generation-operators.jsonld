@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Permutation-symmetric generation operators do not split the doublet",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-s3-commutant-trace-free-degeneracy",
     "papers/meqou-annexes/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock"
   ],
   "proofs": [

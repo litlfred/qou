@@ -1,3 +1,5 @@
+*Volume 0 core:* The ring-theoretic and combinatorial statement below is proved in full particle-free generality in [the split $(3, 2)$ block-neutral projector and stabilizer](#meqou-foundations:prop:split-bundle-block-neutral-projector); this block records its Standard Model specialisation.
+
 Call a [set of strands](#prop:even-strand-generation) *colour-free* if it contains none of the colour strands $0, 1, 2$ or all three. Let $P$ be the projector onto the colour-free sets, and let $s_i$ be $1$ if strand $i$ is present and $-1$ if not. A root of $\mathrm{SO}(10)$ changes two strands $i \neq j$ whose presence has given values, and sends every other state to zero.
 
 1. **Formula.** $4P = 1 + s_0s_1 + s_0s_2 + s_1s_2$.

@@ -148,6 +148,32 @@ export default chapter({
       ],
     }),
 
+    // ── Split-strand algebra, mixing phases, and invariant forms (qou-axp1 Tranche A7) ──
+    section({
+      title: "Split-strand algebra, mixing phases, and invariant forms",
+      label: "sec:split-strand-algebra-and-mixing",
+      blocks: [
+        "split-strand-algebra-intro",
+        "unitary-rephasing-quartet-obstruction",
+        "unitary-rephasing-quartet-obstruction-proof",
+        "q-parabolic-pair-family",
+        "q-parabolic-pair-family-proof",
+        "s3-commutant-trace-free-degeneracy",
+        "s3-commutant-trace-free-degeneracy-proof",
+        "split-bundle-levi-sign-involution",
+        "split-bundle-ladder-pair-operators",
+        "split-bundle-ladder-pair-operators-proof",
+        "split-bundle-block-neutral-projector",
+        "split-bundle-block-neutral-projector-proof",
+        "swap-symmetric-quartic-flat-direction",
+        "swap-symmetric-quartic-flat-direction-proof",
+        "braid-swap-split-bundle-ratio",
+        "braid-swap-split-bundle-ratio-proof",
+        "s5-twisted-bilinear-form-lengths",
+        "s5-twisted-bilinear-form-lengths-proof",
+      ],
+    }),
+
     section({
       title: "Задачи: geometric, $p$-adic and finite-field realisations",
       label: "sec:models-qou-zadachi",

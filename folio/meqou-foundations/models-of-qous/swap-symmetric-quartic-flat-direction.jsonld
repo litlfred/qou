@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-swap-symmetric-quartic-flat-direction",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:swap-symmetric-quartic-flat-direction",
+  "kind": "proposition",
+  "title": "Exchange-symmetric degree-two forms and elimination of the quadratic term",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators"
+  ],
+  "tags": [
+    "algebra",
+    "quadratic-form",
+    "commutative-ring",
+    "flat-direction"
+  ],
+  "leanRef": "qou:QOU.StandardModel.HiggsPairOnStrandSets.swap_flat",
+  "text": "swap-symmetric-quartic-flat-direction.md",
+  "provenance": "authored"
+}

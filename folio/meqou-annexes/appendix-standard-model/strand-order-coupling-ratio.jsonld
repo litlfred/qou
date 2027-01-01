@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "One factor for swapping like strands fixes the ratio of the couplings",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-braid-swap-split-bundle-ratio",
     "papers/meqou-annexes/blocks/prop-joint-volume-form-charges",
     "papers/meqou-annexes/blocks/prop-weak-mixing-bidoublet"
   ],
