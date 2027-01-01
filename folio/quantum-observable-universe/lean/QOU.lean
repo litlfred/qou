@@ -18378,6 +18378,7 @@ import QOU.StandardModel.CosmologicalConstantKoszulVacuumAndDESIBridge
 import QOU.BraidsAndKnots.CupKoszul
 import QOU.BraidsAndKnots.StrandSeries.FigureEightDegree
 import QOU.BraidsAndKnots.StrandSeries.PowerSums
+import QOU.BraidsAndKnots.StrandSeries.StationaryRing
 import QOU.BraidsAndKnots.StrandSeries.VanishingColours
 import QOU.StandardModel.AdStarGenericAndSmallTWindowBridge
 import QOU.StandardModel.N20QuantumTorusLevelDegree

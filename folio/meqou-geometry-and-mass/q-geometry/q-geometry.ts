@@ -281,6 +281,8 @@ export default chapter({
         "coloured-jones-q-holonomic",
         "coloured-jones-twist-knots",
         "figure-eight-kashaev-habiro-reading",
+        "figure-eight-quadratic",
+        "figure-eight-quadratic-proof",
       ],
     }),
     section({
