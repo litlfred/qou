@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:37:06Z",
- "generatedBy": "preview-index.yml run 53145713305",
+ "generatedAt": "2027-01-01T13:40:09Z",
+ "generatedBy": "preview-index.yml run 53146260377",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -109,6 +109,84 @@
   }
  },
  "prs": [
+  {
+   "number": 22461,
+   "title": "Proposed wording for four gauge-algebra conjecture pages (owner to read)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c24f74b66f82d29c44dbbd1947d6065f5f3f6c6d",
+   "branch": "claude/conj-gauge-algebra-pages-2027-01-01",
+   "updatedAt": "2027-01-01T13:39:19Z",
+   "createdAt": "2027-01-01T13:39:18Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22460,
+   "title": "Draft wording: two bond conjectures split into proposition and open part; port reduction becomes a reading",
+   "stage": "draft",
+   "labels": [],
+   "head": "6bc9e02fa6e79b6128d85caa831092707a83c5cf",
+   "branch": "claude/conj-bond-pages-2027-01-01",
+   "updatedAt": "2027-01-01T13:39:00Z",
+   "createdAt": "2027-01-01T13:39:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22459,
+   "title": "Bond and port conjectures: five Lean results and the lot audit (no page change)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f422df2a2b51bf2642c8c69cf73ed9dc2d6b9fc1",
+   "branch": "claude/conj-bond-networks-2027-01-01",
+   "updatedAt": "2027-01-01T13:38:59Z",
+   "createdAt": "2027-01-01T13:38:59Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "cbe02cd98cbd1bdca1d0fa8759080efcf788225b",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T13:38:04Z",
+   "createdAt": "2027-01-01T13:38:04Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22392,
+   "title": "conjecture lot (Bring worker): seven blocks restated on the owner's cards; colour-elliptic branch points simple in Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "2a7bbdf33f626290f4f01abc2c8feae53c159e03",
+   "branch": "claude/conjecture-lot-triage-2027-01-01",
+   "updatedAt": "2027-01-01T13:37:47Z",
+   "createdAt": "2027-01-01T03:39:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 22457,
+   "title": "Draft: conjecture lot (6j lane), Lean only: degenerate dilog-pentagon carrier; Markov trace at q = 1 with 2z = 1",
+   "stage": "draft",
+   "labels": [],
+   "head": "4c3bdea8c21d15fdbcaf9b34d3c8c367d34b68d0",
+   "branch": "claude/conjecture-lot-6j-lean",
+   "updatedAt": "2027-01-01T13:37:02Z",
+   "createdAt": "2027-01-01T13:37:01Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpt9tZKHoAX6iuAxzo"
+   }
+  },
   {
    "number": 22456,
    "title": "Hain 1994 locator for prop:dilogarithm-heisenberg-simplex-integral",
@@ -275,18 +353,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqfVRenZDWsqBJLfS1"
    }
-  },
-  {
-   "number": 22392,
-   "title": "conjecture lot (holography worker): colour-elliptic branch points simple in Lean; before/after for R verdicts (draft)",
-   "stage": "draft",
-   "labels": [],
-   "head": "2a7bbdf33f626290f4f01abc2c8feae53c159e03",
-   "branch": "claude/conjecture-lot-triage-2027-01-01",
-   "updatedAt": "2027-01-01T13:22:54Z",
-   "createdAt": "2027-01-01T03:39:05Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22395,
@@ -636,20 +702,6 @@
    }
   },
   {
-   "number": 22420,
-   "title": "Drain half-power strangler ratchet (qou-stm0 / qou-ewqp Wave 2): 23 class (a) .md files, 41 -> 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "a92f22909422a5eaf6af97ec99b19bedcfa3bdab",
-   "branch": "claude/stm0-half-power-ring-drain-w2-2027-01-01",
-   "updatedAt": "2027-01-01T05:20:42Z",
-   "createdAt": "2027-01-01T05:20:31Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22419,
    "title": "chore(computations): Wave 46 \u2014 stamp 20 q0Anchor-missing witnesses (701 cumulative zero-drift)",
    "stage": "merge",
@@ -664,51 +716,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22418,
-   "title": "Drain half-power strangler ratchet (qou-stm0 / qou-ewqp Wave 1): 18 class (a) .md files, 28 -> 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "0bc600a02f9fe6b1060c0fe0c7cf51713696b6b3",
-   "branch": "claude/stm0-half-power-ring-drain-w1-2027-01-01",
-   "updatedAt": "2027-01-01T05:00:27Z",
-   "createdAt": "2027-01-01T05:00:14Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22416,
-   "title": "Drain live non-da-* block-QA fail backlog (Wave 1, A->M): 18 blocks, 23 fails -> 0",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "ae58ca54b1b593c45437011650547f16f03890c6",
-   "branch": "claude/drain-block-qa-trap-fails-w1-2027-01-01",
-   "updatedAt": "2027-01-01T04:47:17Z",
-   "createdAt": "2027-01-01T04:46:54Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22415,
-   "title": "qa(ratchets): empty proved-result-axiom-baseline.json (2 -> 0) and cold-attest 3 disjoint result-completeness blocks",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9d8f542df438159d1f66807bf1a7a777f74ac4eb",
-   "branch": "claude/drain-proved-result-axiom-and-completeness-2027-01-01",
-   "updatedAt": "2027-01-01T04:45:58Z",
-   "createdAt": "2027-01-01T04:45:56Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
