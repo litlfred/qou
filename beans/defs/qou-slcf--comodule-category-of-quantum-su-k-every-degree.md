@@ -9,7 +9,7 @@ tags:
     - axioms
     - coordinate-free
 created_at: 2027-01-01T14:25:00Z
-updated_at: 2027-01-01T17:46:00Z
+updated_at: 2027-01-01T17:58:00Z
 parent: qou-sdgk
 ---
 
@@ -40,7 +40,7 @@ So general k costs no more than k = 3 for everything except possibly the crossin
    - Time: draft PR #22495 (head `4bf1d9561f`, stacked on #22489): `sl_time_moves`, `sl_dualsKeepTime`.
    - Frame: draft PR #22497 (head `09ca793fca`, stacked on #22495): `slUniverse : StrandUniverse`, and for a general Hopf algebra with a dual quasitriangular form whose coefficients span, `HopfTransmutation.frame_universal`. No coend, completion or integral was needed.
 6. **Open, small:** the k = 2 files (`OqSU2Transmutation` to `OqSU2UniversalFrame`, `OqSU2Comodules`) hold the same argument as the new general files in `MathlibExt/DualQuasiBialgebra/`; they could be derived from them.
-7. **W0 and W1** (hold lifted by the owner, see qou-vwl3). W0 **done** for every k, draft PR #22500 (head `c68cab4ea9`, stacked on #22497): `RibbonHopf.rigid`. W1 there is reduced to an invariant functional that detects every element for the ordinary product; that functional is piece 5 of qou-vwl3.
+7. **W0 and W1** (hold lifted by the owner, see qou-vwl3). W0 **done** for every k, draft PR #22500 (head `c68cab4ea9`, stacked on #22497): `RibbonHopf.rigid`. W1 **done** over a field in draft PR #22528: `slRibbon_observability`, every k >= 1, with the integral of #22509.
    - **Exterior powers, every k: done**, draft PR #22506 (head `8ad5c5ede8`, stacked on #22500): `strandExterior`, rank k choose j, and `strand_hasTrivialDet`, if 1 + q^2 is a unit. N0 and N2 now hold for every k >= 2.
    - **Elementary strand, independent strands: done**, draft PR #22519 (head `a0f471a18b`, stacked on #22506): `strand_elementary`, `separated_factors`.
    - The product of strands and lines is draft PR #22525; its state is in qou-vwl3.
