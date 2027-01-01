@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T22:24:57.048036+00:00",
-  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "computedAt": "2027-01-01T00:13:25.832580+00:00",
+  "commitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "assertions": [
     {
       "name": "two_is_the_unique_graded_prime",
@@ -14,18 +14,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 13,
   "computation": "qbeta-dladder-padic-graded-prime",
   "scriptFile": "qbeta_dladder_padic_graded_prime_probe.py",
-  "scriptHash": "68c9f4958bf3",
-  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "scriptHash": "c637f15b4e97",
+  "scriptCommitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",

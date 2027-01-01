@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-31T22:25:11.926090+00:00",
-  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "computedAt": "2027-01-01T00:13:20.809974+00:00",
+  "commitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "assertions": [
     {
       "name": "checks_failed",
@@ -20,18 +20,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3452,
+  "durationMs": 3188,
   "computation": "hecke-conjugation-duality-sign",
   "scriptFile": "hecke_conjugation_duality_sign_probe.py",
-  "scriptHash": "c6469d519974",
-  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "scriptHash": "51f896dc648a",
+  "scriptCommitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",

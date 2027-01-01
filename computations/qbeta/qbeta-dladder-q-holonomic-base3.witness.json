@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T22:25:05.055883+00:00",
-  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "computedAt": "2027-01-01T00:13:28.771676+00:00",
+  "commitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "assertions": [
     {
       "name": "q_holonomic_base3_recurrence_absent",
@@ -14,18 +14,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 651,
+  "durationMs": 623,
   "computation": "qbeta-dladder-q-holonomic-base3",
   "scriptFile": "qbeta_dladder_q_holonomic_base3_probe.py",
-  "scriptHash": "569a9ca01586",
-  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "scriptHash": "c794624a76de",
+  "scriptCommitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-31T22:25:08.049085+00:00",
-  "commitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "computedAt": "2027-01-01T00:13:23.532162+00:00",
+  "commitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "assertions": [
     {
       "name": "two_adic_parity_grading_exact",
@@ -22,18 +22,16 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 439,
+  "durationMs": 430,
   "computation": "qbeta-dladder-coupled-qsqrt3-recurrence",
   "scriptFile": "qbeta_dladder_coupled_qsqrt3_recurrence_probe.py",
-  "scriptHash": "51bcd2c3968e",
-  "scriptCommitSha": "4982b53e4786cdcc3f9deef2d3bf77d9869f916c",
+  "scriptHash": "c23f1a8cdabb",
+  "scriptCommitSha": "45bd0769d056b80eafed0a8086f3af348bcff36d",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 15,
-    "guard_digits": 0,
-    "truncation_bound": "1e-15",
-    "output_dps_declared": 60,
-    "output_capped_by_compute": true
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.12",
