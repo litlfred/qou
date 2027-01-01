@@ -11,7 +11,6 @@ export default definition({
     },
   ],
   uses: [
-    "prop:alpha-shift-torus-knot",
     "meqou-geometry-and-mass:prop:categorical-mass-markov",
     "unital-groebner-bases:cor:pbw",
   ],
