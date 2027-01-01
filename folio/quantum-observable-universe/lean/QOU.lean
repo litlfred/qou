@@ -3339,6 +3339,8 @@ import MathlibExt.VolumeFormChain
 import MathlibExt.VolumeFormActionChain
 import MathlibExt.VolumeFormGrowth
 import MathlibExt.NoetherAxioms
+import MathlibExt.KoszulPair.Splitting
+import MathlibExt.KoszulPair.Pair
 import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
