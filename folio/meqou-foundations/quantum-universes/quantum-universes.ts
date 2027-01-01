@@ -94,6 +94,7 @@ export default chapter({
         "closed-diagram-frame-coinvariant",
         "closed-diagram-frame-coinvariant-proof",
         "frame-vs-framing",
+        "convolution-action-backscatter-reading",
         "trace-prefix-causal-site",
         "trace-prefix-causal-site-proof",
         "trace-normal-form",
