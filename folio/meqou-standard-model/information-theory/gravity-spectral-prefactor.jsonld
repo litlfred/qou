@@ -15,7 +15,7 @@
   "title": "The prefactor of the deep tail is not the Borromean energy scale",
   "uses": [
     "papers/meqou-standard-model/blocks/def-binding-scale-catalan",
-    "papers/meqou-standard-model/blocks/prop-unified-curvature-rank-mass-formula",
+    "papers/meqou-foundations/blocks/prop-orthogonal-idempotent-stratified-functional",
     "papers/meqou-standard-model/blocks/prop-molien-weight-probability",
     "papers/meqou-standard-model/blocks/def-deep-block-trace-mass",
     "papers/meqou-standard-model/blocks/prop-plancherel-term-7-rescaling",

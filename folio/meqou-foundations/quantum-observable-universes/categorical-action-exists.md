@@ -5,4 +5,4 @@ $$
   = \mathrm{ev}_M \circ \mathrm{swap} \circ (\Phi \otimes \mathrm{id}_{M^\vee}) \circ \mathrm{coev}_M
 $$
 
-is the scalar $\mathrm{tr}_R(\Phi) \in R$, the module trace of $\Phi$. For any free generating family $(b_i)_{i \in I}$ of $M$ and dual linear forms $(b_i^\vee)_{i \in I}$ satisfying $b_i^\vee(b_j) = \delta_{ij}$, $\mathrm{coev}_M(1) = \sum_{i \in I} b_i \otimes b_i^\vee$.
+is the scalar $\mathrm{tr}_R(\Phi) \in R$, the module trace of $\Phi$. In any finite basis $(b_i)_{i \in I}$ of $M$ with dual basis $(b_i^\vee)_{i \in I}$, $\mathrm{coev}_M(1) = \sum_{i \in I} b_i \otimes b_i^\vee$.

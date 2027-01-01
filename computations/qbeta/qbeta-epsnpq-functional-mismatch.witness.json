@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:30:18.872433+00:00",
-  "commitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T04:56:14.804961+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "assertions": [
     {
       "name": "epsNPq_is_the_coordinate_sum_of_the_NF_vector",
@@ -55,11 +55,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 370,
+  "durationMs": 101,
   "computation": "qbeta-epsnpq-functional-mismatch",
   "scriptFile": "qbeta_epsnpq_functional_mismatch_probe.py",
-  "scriptHash": "176fd8468b93",
-  "scriptCommitSha": "d986c61323ab9414716291122a2ac7d088f0c181",
+  "scriptHash": "7f40c0c52ce5",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -67,12 +67,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -86,5 +89,8 @@
     "coordinate_sum_epsNPq": "-0.187207194529378320729836545290980788975650514906271500863721",
     "augmentation_on_same_vector": "-0.210199349900502936568794845696942029965574442560246746965312",
     "gap_coordinate_sum_minus_augmentation": "0.0229921553711246158389583004059612409899239276539752461015909"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates Q_beta eps(n,p,q) functional mismatch at proton-pinned Q_MP.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

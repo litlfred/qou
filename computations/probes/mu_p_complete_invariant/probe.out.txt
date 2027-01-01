@@ -1,0 +1,5 @@
+p(m) = m^2/(2 sqrt(-3)) + m/6 solves the recursion at order t
+phase term: -m^2/(2 sqrt 3) = -36 m^2/(72 sqrt 3), to be added to +-11/(72 sqrt 3)
+first reading: the correction 11 - 36 m^2 (sign fixed by the numerical run) must vanish
+11 + 36 m^2 and 11 - 36 m^2 are 11 modulo 36, so never 0; smallest size: 11 at m = 0
+second reading: 36 m^2 would lie between 32.085368 and 32.096978 so between 0 and 36: no whole m

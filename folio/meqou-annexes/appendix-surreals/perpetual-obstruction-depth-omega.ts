@@ -6,7 +6,7 @@ export default remark({
   interprets: "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
   uses: [
     "meqou-foundations:conj:motivic-perpetual-obstruction-euler",
-    "def:surreal-blowup-calculus",
+    "meqou-foundations:def:surreal-named-blowup-calculus",
     "rem:conway-normal-form",
     "meqou-geometry-and-mass:rem:tangent-tower-evaluation",
   ],

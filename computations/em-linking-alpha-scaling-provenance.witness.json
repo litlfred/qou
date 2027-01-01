@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-25T17:56:19.318090+00:00",
-  "commitSha": "e98303953e0d692ddda3c1473e97d29120199f41",
+  "computedAt": "2027-01-01T16:36:13.424739+00:00",
+  "commitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "assertions": [
     {
       "name": "scale_absorbs_multiplicative_factor",
@@ -36,8 +36,8 @@
   "durationMs": 6,
   "computation": "em-linking-alpha-scaling-provenance",
   "scriptFile": "em_linking_alpha_scaling_provenance_probe.py",
-  "scriptHash": "5844b9f01ae7",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "4d28aaff83c1",
+  "scriptCommitSha": "d77d7ba681f4507cea9c8acd11a871b5645a2a95",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -45,10 +45,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "c7ea7ebb0d76c4e2"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -128,12 +133,14 @@
     "upstream_witness_hashes": [
       {
         "path": "em-linking-mirror-series.witness.json",
-        "sha256": "23ff1a347a0b112fea54e7712a47b0e8dd702d52abd577615f3c4e0421ac7b02",
-        "size_bytes": 10833,
-        "commitSha": "f8dae9f5eb2a3b3dcc28b8cde7a0acbee1479679",
-        "scriptCommitSha": "4f8a97edee323aa204716d5fceeee47bedf576d2",
-        "computedAt": "2026-08-24T14:40:43.555797+00:00"
+        "sha256": "d7a13606eae6c4e7eb67655d201621d95dac92f39c268d226b905784393915fa",
+        "size_bytes": 10856,
+        "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "computedAt": "2026-12-16T02:34:33.572542+00:00"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Pure hyperbolic EM-linking alpha-scaling provenance audit; reads no value of q0."
 }

@@ -9,7 +9,7 @@ export default proposition({
   title: "The hypercharge sign in the complex volume",
   uses: [
     "prop:hypercharge-sign-is-bring-orientation",
-    "prop:braid-chirality-blind-to-hypercharge-sign",
+    "meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign",
   ],
   lean: {
     ref: "qou:QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement",

@@ -230,6 +230,22 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Half-power notation cleanup per qou-ewqp using cleared algebraic unit relation (q-hacek^2 = q / u^2 = q) or expanded Laurent identity -(q - 2 + q^-1); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after half-power Wave 3 cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "0cf4315c3776",
+          "ts": "db94d8034682",
+          "lean": "c8746f8a3d5a",
+          "lean_statement": "3a8670d71180"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-rater-strategy-clarity": [

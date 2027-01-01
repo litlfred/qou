@@ -601,6 +601,20 @@
         "reviewed_tree": "3355d9e957f9e2144fe3acde3eb465147bcb18a3",
         "severity": "minor",
         "evidence": "Cold re-review: pre-tau-vs-post-tau.md:16 still ends with a sloganized closing aphorism ('Any violation of the wall boundary breaks the formal derivation.')."
+      },
+      {
+        "field_hash": {
+          "md": "21868fa00f7f",
+          "ts": "23d283b76cf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r4",
+          "version": "v1"
+        },
+        "reviewed_tree": "80a61afda29b5653fd5728834bc72de07022128a",
+        "evidence": "Remediated pre-tau-vs-post-tau.md:16: replaced sloganized closing aphorism ('Any violation of the wall boundary breaks the formal derivation.') with a clear explanation of keeping the two registers separate."
       }
     ],
     "trap-meta-commentary": [

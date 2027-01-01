@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.BraidKnot.graded_trace_residue_split_of_section",
     validation: "not_checked",
   },
-  uses: ["prop:schur-weyl-mass-decomposition"],
+  uses: ["meqou-geometry-and-mass:prop:two-row-schur-weyl-markov-decomposition"],
   proofs: ["prf:graded-trace-residue-split"],
   tags: [
     "filtration",

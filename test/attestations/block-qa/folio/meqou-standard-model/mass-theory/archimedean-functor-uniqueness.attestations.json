@@ -73,6 +73,22 @@
         "reviewed_at": "2026-12-26T09:32:41.340675Z",
         "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
         "evidence": "Change since last agent pass (skf0, 2026-12-25): one voice edit in the orientation remark (afd086bda69). BlochSuslinComplex.lean:86 archimedean_functor_uniqueness_complex takes (C1) as ContinuousOn {0,1}^c, BlochSymmetric, SuslinFiveTerm (line 56, Suslin orientation as printed, x != y) and [BlochSuslinRigidity D], returns exists c, f = c D off {0,1}; proof (mass-archimedean-realisation/archimedean-functor-uniqueness-proof.md) matches. The instance blochSuslinRigidity_blochD (BlochRigidity/Instance.lean) was not compiled here (346-module closure not in the restored cache). Wording nit: (C1) says 'functional on B(C)' but f(z)=tau([z]) needs the pre-Bloch group P(C), which the proof uses. Compiled with lean-direct against an overlay /tmp/r3/ov with every stale/missing QOU dependency rebuilt from current sources (exit 0); #print axioms = propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "da37e62fbc2d",
+          "ts": "881da05850ef",
+          "lean": "03464fc14253",
+          "lean_statement": "cea013d41c83"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

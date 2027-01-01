@@ -1,4 +1,4 @@
-The flavour of a quark is its weight in the [nuclear isospin](#def:nuclear-isospin) $F = \mathbb{C}^2$, on which the crossing is taken to be that of the weak doublet $V$. The down line $\mathfrak{d}$ is the $K = q$ weight line of $F$, and the up line $\mathfrak{u}$ is the $K = q^{-1}$ weight line. So the :refterm[neutron]{#categorical-neutron} $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ is the weight space $W_{\mathfrak{n}}$ of weight $(2,1)$ in $F^{\otimes 3}$ (two $\mathfrak{d}$ factors), and the :refterm[proton]{#categorical-proton} $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ is the weight space $W_{\mathfrak{p}}$ of weight $(1,2)$. Both are preserved by the braiding $\sigma_1, \sigma_2$, and $K^{\otimes 3}$ acts on them by the scalars $q$ and $q^{-1}$.
+The flavour of a quark is its weight in the [nuclear isospin](#def:nuclear-isospin) $F = \mathbb{C}^2$, on which the crossing is taken to be that of the weak doublet $V$. The down line $\mathfrak{d}$ is the basis vector $e_1$, on which $K = \mathrm{diag}(q, q^{-1})$ acts by $q$, and the up line $\mathfrak{u}$ is $e_2$, on which $K$ acts by $q^{-1}$. So the :refterm[neutron]{#categorical-neutron} $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ is the weight space $W_{\mathfrak{n}}$ of weight $(2,1)$ in $F^{\otimes 3}$ (two copies of $e_1$), and the :refterm[proton]{#categorical-proton} $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ is the weight space $W_{\mathfrak{p}}$ of weight $(1,2)$. Both are preserved by the braiding $\sigma_1, \sigma_2$, and $K^{\otimes 3}$ acts on them by the scalars $q$ and $q^{-1}$.
 
 For a braid word $w$ in $\sigma_1, \sigma_2$, the **per-state traced volume** of a nucleon is
 
@@ -8,7 +8,7 @@ $$
   \Phi_w(\mathfrak{p}) = \log\bigl\lvert \mathrm{Tr}_{W_{\mathfrak{p}}}(K^{\otimes 3} w) \bigr\rvert .
 $$
 
-The braiding acts on $W_{\mathfrak{n}}$ and $W_{\mathfrak{p}}$ by conjugate endomorphisms, so every word has the same plain trace on the two spaces. The quantum traces therefore differ only by the scalars of $K^{\otimes 3}$, and whenever that plain trace is non-zero,
+The braiding acts on $W_{\mathfrak{n}}$ and $W_{\mathfrak{p}}$ by conjugate matrices, so every word has the same plain trace on the two spaces. The quantum traces therefore differ only by the scalars of $K^{\otimes 3}$, and whenever that plain trace is non-zero,
 
 $$
   \Delta\Phi_w = \Phi_w(\mathfrak{n}) - \Phi_w(\mathfrak{p}) = 2 \log q ,

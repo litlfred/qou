@@ -24,6 +24,6 @@ The choice of which order to use is an expository convention dictated by physics
 - **Difference observables** are computed via **delta-then-archimedean**. Form $x_{\mathfrak n} - x_{\mathfrak p}$ in the fibre (for the nucleons, the element difference whose Markov trace is $\mathrm{tr}_M(\mathfrak n - \mathfrak p) = \sum_\lambda y_\lambda \chi_\lambda(\mathfrak n - \mathfrak p)$), then apply $\tau$.
 - **Absolute observables** are computed via **archimedean-then-(no delta)**. Each is a full $\tau$-image of its own braid tower.
 
-**Necessity of pre-archimedean differencing for binding**
+**Necessity of the ordering for binding**
 
 Folding works for binding precisely because binding is a pre-archimedean delta. Computing the absolute masses first and then subtracting would interleave the nonlinear $\tau$ with the subtraction, breaking fold-invariance.

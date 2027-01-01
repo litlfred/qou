@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/graded-quantum-torus-adjacent-level-lifts-proof",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/graded-quantum-torus-adjacent-level-lifts-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f1df999a5007",
+          "ts": "f2582f8d8bf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ac6b60e7f6187239a4980bac6a667e3bc7fcec4a",
+        "notes": "Narrative follows MathlibExt.GradedQuantumTorus volume_lifts, scalar_lift, scalar_lift_forces step by step"
+      },
+      {
+        "field_hash": {
+          "md": "f1df999a5007",
+          "ts": "bbdcc5111c88"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22396): canonical Vol 1 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ]
+  }
+}

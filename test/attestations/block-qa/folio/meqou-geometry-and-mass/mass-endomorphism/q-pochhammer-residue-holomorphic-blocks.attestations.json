@@ -1,0 +1,161 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/q-pochhammer-residue-holomorphic-blocks",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/q-pochhammer-residue-holomorphic-blocks"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2a0bc9a453c3",
+          "ts": "6ae9d9bfa800",
+          "lean": "5c1e8bd87956",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:23.628Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks bundles: pole splitting of (X;q)_{M+1} and q^{m(m+1)/2} prod_{j!=m}(1-q^{j-m}) = (-1)^m (q;q)_m (q;q)_{M-m}; the squared residue pair and the GK framing twist; SL2(R[[q]]) invariance of the block pairing, composition across two walls and the 4_1 shear jump; over any CommRing with q a unit."
+      },
+      {
+        "field_hash": {
+          "md": "bf30f7540118",
+          "ts": "6ae9d9bfa800"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-theory at 2026-12-07T19:39:23.628Z (md hash 2a0bc9a453c3) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-theory",
+          "reviewed_at": "2026-12-07T19:39:23.628Z",
+          "md": "2a0bc9a453c3"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "4769117524ed",
+          "ts": "6ae9d9bfa800",
+          "lean": "5c1e8bd87956",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:illustrations-thread-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:39:39.963Z",
+        "reviewed_sha": "898bd5ac9fd40d29e99cf54f6809f3807148244d",
+        "notes": "Only the names of the two summands changed (Hahn-Exton nu = 0, x = 1 is the (-1)^m q^{m(m+1)/2}/(q;q)_m^2 form). The identities stated and formalised are unchanged. Owner card 2026-12-22 11:25Z (audit fixes, passes 16-20)."
+      },
+      {
+        "field_hash": {
+          "md": "931d52c0b2b6",
+          "ts": "6ae9d9bfa800"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r5-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T13:48:22.525088Z",
+        "reviewed_sha": "42da0b60bcade248aa1a5b33eafc3bc8579c5956",
+        "evidence": "Items 1-3 match lean/QOU/MassTheory/Backing/StateIntegralResidueBlocks.lean state_integral_residue_holomorphic_blocks (q unit in CommRing; punctured product at q^-m = (-1)^m (q;q)_m (q;q)_{M-m}; squared pair q^{m(m+1)}, hahnExtonBlockDenom=(q;q)_m^2, framing twist; SL2(R[[q]]) pairing invariance, two-wall composition, shear !![1,3;0,1]). Proof .md lower/upper factor split and associativity argument match; analytic identifications are cited, stated in Scope. Compiled against rebuilt QPochhammer/StateIntegralResidueHolomorphicBlocks overlay: exit 0, axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "a49609faee53",
+          "ts": "cfaf4385570b",
+          "lean": "733850e26a96",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "dcd2bc9f1d6614b26e53b68e436ee6b6ba0a9201",
+        "evidence": "Read against Lean: only a citation of thurston1978 became a link to thm:figure-eight-complement, proved by QOU.Core.FigureEightComplement.figureEight_complement (complement of the drawn figure-eight knot = two regular ideal tetrahedra, complete, volume 2 Cl_2(pi/3)). The statement of this block and its Lean theorem are unchanged and still agree."
+      },
+      {
+        "field_hash": {
+          "md": "1cd54cc6ebe8",
+          "ts": "d5f8b9924bf5",
+          "lean": "733850e26a96",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (a36c3b01a5be) is unchanged since prior pass (agent:claude-opus-5-6, md=a49609faee53), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "024107661d34",
+          "ts": "d5f8b9924bf5",
+          "lean": "733850e26a96",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-wave31-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c2b0c7086372f61d48c0fa3638ee8482ef5bd08a",
+        "evidence": "Cold independent verification after clarifying single-tetrahedron Phi_b simple-pole residues at X=q^{-m} vs two-tetrahedron 4_1 double-pole residues under garoufalidis-kashaev2017 §1.3, §2.1 (qou-au7c Item 2): Items 1-3 of thm:state-integral-residue-holomorphic-blocks / prf:state-integral-residue-holomorphic-blocks match QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks and QOU.BraidsAndKnots.StateIntegralResidueHolomorphicBlocks (qPochhammerFinite_factor_pole, truncated_qPochhammer_pole_residue, two_tetrahedra_residue_sq_eq_hahnExton_block, hahnExton_twist_eq_gk_g0_numer, holomorphicBlockPairing_naStokes_invariant, stokesRotateLeft_comp, stokesRotateRight_comp, stokesShear41_q0_jump_and_invariance; 0 sorry, 0 custom axioms)."
+      },
+      {
+        "field_hash": {
+          "md": "af5423300cd0",
+          "ts": "0c483cdc842c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "337fc832a2b4ad3d722d6b9b33a773fd7c0cd395",
+        "evidence": "Cold-read verification (Tranche V2-7): inspected full statement, narrative proof, and Lean theorem QOU.MassTheory.Backing.StateIntegralResidueBlocks.state_integral_residue_holomorphic_blocks. Vol 1 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "af5423300cd0",
+          "ts": "55f2a79ae57e",
+          "lean": "733850e26a96",
+          "lean_statement": "a36c3b01a5be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22396): canonical Vol 1 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ]
+  }
+}

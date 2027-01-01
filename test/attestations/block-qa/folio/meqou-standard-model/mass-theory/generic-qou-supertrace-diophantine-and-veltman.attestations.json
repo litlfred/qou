@@ -1,0 +1,60 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-theory/generic-qou-supertrace-diophantine-and-veltman",
+    "path": "folio/meqou-standard-model/mass-theory/generic-qou-supertrace-diophantine-and-veltman"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "90508272c9d0",
+          "ts": "d041a908832c",
+          "lean": "cd7d55ea5f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-k10-supertrace",
+          "version": "v1"
+        },
+        "reviewed_tree": "19dc28dd665fdda797dab3a6e2a49820d7394d0b",
+        "evidence": "Cold review PASS (Classes A-E, REQ-NPE-1..4, Milnor H1-H8): exact 1-to-1 binder ([CommRing R] [LinearOrder R] [IsStrictOrderedRing R]), 8 helper definitions, hypothesis, and 3-item/9-subclaim conjunct equivalence between generic-qou-supertrace-diophantine-and-veltman.md and QOU.StandardModel.GenericQOUSupertraceDiophantineAndVeltmanExhaustion.generic_qou_supertrace_diophantine_and_veltman_package (0 sorry, [propext, Classical.choice, Quot.sound], 0 [Field]/Matrix binders), with complete explanatory derivations in -proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "2aabbf23bc9b",
+          "ts": "e346c0d67d13",
+          "lean": "cd7d55ea5f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "f07e711f79ad545cb3e9e865c1d536c20371b652",
+        "notes": "Matches generic_qou_supertrace_diophantine_and_veltman_package 1-to-1 (Lean EXIT 0, 0 sorry)."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "2aabbf23bc9b",
+          "ts": "e346c0d67d13",
+          "lean": "cd7d55ea5f54"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:merge-lane-remediation",
+          "version": "v1"
+        },
+        "reviewed_tree": "f07e711f79ad545cb3e9e865c1d536c20371b652",
+        "notes": "Dropped exhaustion/uniqueness/unconditionally overclaims; labeled dof/Veltman formulas as entered definitions; pruned trivial 0+0+x=x clause; kept a_0 and a_2 explicitly open."
+      }
+    ]
+  }
+}
