@@ -313,37 +313,14 @@ Gell-Mann--Nishijima relation.
    larger Lie group from $V$ alone.
 
 6. **Three generations.**
-   *Superseded as the generation assignment by the even lepton ladder
-   $T(2,2g)$ (named choice N5); the odd-winding
-   reduction below is kept as the record of the earlier route, and former
-   N39 (essential boundary) is retired.*
    The $A_2$ root system and eightfold-way classification are
-   generation-independent.  Why there are exactly three generations
-   of fermions is a separate open problem, not addressed here.
-
-   **Reduction to one premise.**  The Seifert-genus filter
-   $g(T(2,n)) = (n-1)/2 \le g(\Sigma_4) = 4$ admits $n \in \{3,5,7,9\}$.
-   Refine its own premise rather than adding a filter: the minimal Seifert
-   surface $F$ of the lepton sits in the aether surface $\Sigma_4$, so
-   $\partial F$ is a separating curve with sides of genus $k = g(K)$ and
-   $4 - k$.  *Premise (labelled, not derived):* a lepton is stable on the
-   aether only if $\partial F$ is essential (not null-homotopic).  By the
-   cited classification (a separating curve is null-homotopic iff it bounds a
-   disk; Epstein 1966, Farb--Margalit §1.3), this means $0 < k < 4$, so
-   $n \in \{3, 5, 7\}$, and for a genus-$g$ aether there are exactly $g - 1$
-   generations.  The single criterion removes both ends: $n = 1$ (the
-   Seifert side is a disk) and $n = 9$ (the complement is a disk).  Among all
-   torus knots the essential ones are $T(2,3), T(2,5), T(2,7), T(3,4)$.
-   All of this is proved, with no empirical input.
-
-   *What stays open.*  (i) The essentiality premise itself.  (ii) The count
-   is of curves with a chosen side; the complement involution $k \mapsto 4-k$
-   pairs $n = 3 \leftrightarrow 7$ and fixes $n = 5$, so up to that
-   involution there are only $2$ curve types.  Whether the electron and the
-   tau are distinct or complementary views of one curve type is not settled,
-   and this is the same three-versus-two tension that the $S_5$-equivariant
-   filter exhibits.  (iii) Why leptons are the two-strand
-   ladder is the dictionary's premise; $T(3,4)$ also passes.
+   generation-independent.  That there are three generations is the third
+   axiom of [the Standard Model](#def:standard-model).  Bring's surface
+   offers a reason for the number.  Suppose a generation is a link
+   $T(2,2k)$, and its Seifert surface is drawn on Bring's surface so that
+   each boundary curve bounds but cannot be shrunk.  Then $k$ is $1$, $2$
+   or $3$ ([three generations](#prop:three-generations-even-ladder)).
+   *Open:* why a generation should be such a link, drawn in this way.
 
 7. **Spin--flavour--colour selection rule.**
    The identification $\lambda = (3) \leftrightarrow$ decuplet,

@@ -4,7 +4,7 @@ $$
   \mathcal{A}(1, 0)
   = 
   \underbrace{
-    \mathcal{B}_3(\nu_r, \nu_g, \nu_b) \oplus \mathcal{L}_H
+    \mathcal{B}_3(\nu_r, \nu_g, \nu_b)
   }_{\mathfrak{p}\text{ (proton)}}
    \oplus 
   \underbrace{T_{2,3}}_{e^-\text{ (electron)}}
@@ -14,7 +14,7 @@ $$
 
 See [Table 1](#tbl:hydrogen-knot-structure-table1-data).
 
-Total: **3 unknots** + **1 trefoil**, linked by **1 Borromean** + **2 Hopf** links.
+Total: **3 unknots** + **1 trefoil**, linked by **1 Borromean** + **1 Hopf** link.
 
 **Mass budget.**
 

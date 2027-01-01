@@ -23,7 +23,7 @@ $$
 where $\mathfrak{S}^{\mathrm{ex}}_q(K_H) = \mathfrak{S}_q(K_H) - \mathfrak{S}_q(\unknot) = \mathrm{tr}_\tau(\rho(\beta_H)) - 1$ is the excess action over the vacuum loop. A single species has one fixed action, so its thermal expectation is this value. This form is not derived, and by [the site-count power law](#prop:site-count-power-law) no count of sites gives a constant correction that is not an integer. The partition function above is volume-independent apart from the site factor $|U|$, so if the law is extended to $K_H$ the correction for this gas is zero and $P_q V_q = N \hbar_q$; this extension is not proved. The excess action fixes only the zero point of the proposed correction: it vanishes on the vacuum loop $\unknot$, which carries no pressure because it is not counted in $N$.
 
 **Simplicity of hydrogen.** Among all atoms $\mathcal{A}(Z, N)$:
-- Hydrogen has the simplest link: one Borromean link $\mathcal{B}_3$ ($6$ crossings), its Hopf binding $\mathcal{L}_H$, and one electron word of $3$ crossings (in either reading).
+- Hydrogen has the simplest link: one Borromean link $\mathcal{B}_3$ ($6$ crossings) and one electron word of $3$ crossings (in either reading).
 - The amphichiral Borromean link has $w = 0$.
 - The proton mass dominates the atomic mass. This dominance is not read off the volume term: $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ alone does not give the proton-to-electron mass ratio. The electron's closure is a torus link (the Hopf link $T(2,2)$, or the trefoil $T_{2,3}$ in the backup reading), so its volume is $0$ and the volume term $\mathrm{Vol}/\hbar_q^2$ assigns it zero mass. Its mass is not produced by the volume term.
 
