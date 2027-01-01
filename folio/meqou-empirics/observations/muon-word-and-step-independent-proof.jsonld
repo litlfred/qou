@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-muon-word-and-step-independent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:muon-word-and-step-independent",
+  "kind": "proof",
+  "title": "Proof: the muon's word and its step from the electron are independent",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-muon-word-and-step-independent"
+  ],
+  "text": "muon-word-and-step-independent-proof.md",
+  "provenance": "authored"
+}
