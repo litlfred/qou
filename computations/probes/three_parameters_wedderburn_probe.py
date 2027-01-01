@@ -184,7 +184,7 @@ def main() -> int:
         .add_assertion(
             name="eigenvalue_structure_per_block",
             computed=fmt(max_eigenvalue_residue),
-            expected=0.0, tolerance=1e-40,
+            expected=0.0, tolerance="1e-40",
             unit=(
                 "max over λ ∈ {(3), (2,1), (1^3)} of |σ_1 eigenvalues "
                 "− expected {+q, −q⁻¹}|"
@@ -199,7 +199,7 @@ def main() -> int:
         .add_assertion(
             name="hecke_quadratic_per_block",
             computed=fmt(max_hecke_residue),
-            expected=0.0, tolerance=1e-40,
+            expected=0.0, tolerance="1e-40",
             unit="max over the 3 blocks of |σ² − hσ − 𝟙|_∞",
             source="Defining relation of H_3(q).",
         )
