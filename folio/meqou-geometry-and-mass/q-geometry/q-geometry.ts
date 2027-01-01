@@ -265,6 +265,7 @@ export default chapter({
         "five-two-volume-constant",
         "five-two-complement",
         "five-two-complement-proof",
+        "five-two-bloch-class",
         "five-two-four-ideal-tetrahedra",
         "five-two-four-ideal-tetrahedra-proof",
         "five-two-triangulation-classes-agree",
