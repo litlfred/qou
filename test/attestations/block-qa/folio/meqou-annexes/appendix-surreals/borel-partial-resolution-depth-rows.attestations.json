@@ -21,6 +21,20 @@
         },
         "reviewed_tree": "8e85eba77b7d76c0174f089d4b2322336907f1a2",
         "evidence": "Read again after the citation of Milnor became a link to thm:ideal-tetrahedron-volume; the mathematics of the block and its Lean reference are unchanged and agree."
+      },
+      {
+        "field_hash": {
+          "md": "d50b4eb39d39",
+          "ts": "6d5078bf6e1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-repoint-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Re-attested after pure cross-reference link repointing to moved Vol 1 blocks in q-geometry (PR #22346); mathematical statement and Lean equivalence unchanged."
       }
     ]
   }

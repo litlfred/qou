@@ -3,8 +3,8 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:hbar-square-cone-jackson",
   title: "The factor $1/\\hbar_q^2$ as a double Jackson sum of angular momentum over the connector's cone",
-  interprets: "conj:muon-lepton-relation",
-  uses: ["conj:muon-lepton-relation", "meqou-standard-model:rem:vol41-from-connector", "meqou-standard-model:rem:cal2-carrier-stokes-relation", "meqou-foundations:def:aether-parameter", "meqou-standard-model:prop:cone-sum-figure-eight-volume", "meqou-geometry-and-mass:thm:figure-eight-complement"],
+  interprets: "def:muon-lepton-relation",
+  uses: ["def:muon-lepton-relation", "meqou-standard-model:rem:vol41-from-connector", "meqou-standard-model:rem:cal2-carrier-stokes-relation", "meqou-foundations:def:aether-parameter", "meqou-standard-model:prop:cone-sum-figure-eight-volume", "meqou-geometry-and-mass:thm:figure-eight-complement"],
   lean: { ref: "qou:QOU.MassTheory.ConeJacksonVolume.cone_double_telescope" },
   tags: ["cal-q", "muon", "jackson-derivative", "angular-momentum", "punctured-torus-bundle", "open-derivation"],
   authorNotes: [

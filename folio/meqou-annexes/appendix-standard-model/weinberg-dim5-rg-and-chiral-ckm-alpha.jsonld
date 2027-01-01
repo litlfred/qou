@@ -17,7 +17,7 @@
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
-    "papers/meqou-annexes/blocks/thm-higgs-plancherel-and-spectral-quartic"
+    "papers/meqou-foundations/blocks/thm-plancherel-quantum-dimension-and-spectral-quartic"
   ],
   "proofs": [
     "papers/meqou-annexes/blocks/prf-weinberg-dim5-rg-and-chiral-ckm-alpha"

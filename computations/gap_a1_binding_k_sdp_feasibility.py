@@ -162,9 +162,9 @@ def main() -> int:
     print("  Step 2 — per-block χ^λ(K) at H_6(q_0):")
     print(f"    {'λ':<16}{'χ^λ(K)':>12}{'y_λ':>12}{'|y_λ·χ^λ|':>14}{'dim_q':>8}")
     for r in per_lambda_mp:
-        print(f"    {str(tuple(r['lambda'])):<16}{float(r['chi_K']):>12.6f}"
-              f"{float(r['y_lambda']):>12.6f}{float(r['abs_y_chi']):>14.6f}"
-              f"{float(r['dim_q']):>8.3f}")
+        print(f"    {str(tuple(r['lambda'])):<16}{mp.nstr(r['chi_K'], 8):>12}"
+              f"{mp.nstr(r['y_lambda'], 8):>12}{mp.nstr(r['abs_y_chi'], 8):>14}"
+              f"{mp.nstr(r['dim_q'], 6):>8}")
     print(f"    dominant λ*(K) = {tuple(dominant['lambda'])} "
           f"(by |y_λ·χ^λ|)")
     print()
@@ -177,14 +177,14 @@ def main() -> int:
     sdp_d = sdp.to_dict()
     Z = list(sdp_d.get("Z_star") or [])
     if Z:
-        sdp_d["y0_star"] = float(Z[0])
-        sdp_d["y_star"] = [float(v) for v in Z[1:]]
+        sdp_d["y0_star"] = float(Z[0])  # float64-ok: frozen witness JSON float SDP dual field (zero-drift)
+        sdp_d["y_star"] = [float(v) for v in Z[1:]]  # float64-ok: frozen witness JSON float SDP dual field (zero-drift)
         Z_s = list(sdp_d.get("Z_star_str") or [])
         if Z_s:
             sdp_d["y0_star_str"] = Z_s[0]
             sdp_d["y_star_str"] = Z_s[1:]
     else:
-        sdp_d["y0_star"] = float("nan")
+        sdp_d["y0_star"] = mp.nan
         sdp_d["y_star"] = []
     sdp_d["active_set"] = [
         i for i, yi in enumerate(sdp_d["y_star"]) if yi > 1e-9
@@ -202,9 +202,9 @@ def main() -> int:
     n_equations = 1
     constraint_rhs_in_me_units = B_AME_D_MEV / M_E_MEV
     print("  Step 4 — DECISIVE map test χ^λ(K) → Δ_λ → B:")
-    print(f"    Σ_λ y_λ·χ^λ(K) (Schur-Weyl-like sum)   = {float(sum_y_chi):+.6f}")
+    print(f"    Σ_λ y_λ·χ^λ(K) (Schur-Weyl-like sum)   = {mp.nstr(sum_y_chi, 8)}")
     print(f"    binding eq:  B/m_e = Σ_λ y_λ χ^λ Δ_λ   (target |B|/m_e ≈ "
-          f"{float(constraint_rhs_in_me_units):.3f})")
+          f"{mp.nstr(constraint_rhs_in_me_units, 6)})")
     print(f"    unknowns {{Δ_λ}} : p(6) = {n_unknowns}")
     print(f"    equations       : {n_equations}")
     print(f"    → underdetermined: {n_unknowns - n_equations}-dim solution set")

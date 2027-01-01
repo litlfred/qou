@@ -336,6 +336,22 @@
         "reviewed_at": "2026-12-07T23:57:05.746Z",
         "reviewed_sha": "590d8293eba90fc9bf27dd6d95c8fdce86d280b5",
         "notes": "Independent review (observations drain, bean qou-dtrs). Statement items: (1) the unit word (s0 s1^-1)^3 has n+ = n- = 3, writhe 0, Q = 0; (2) the symmetric channel vanishes and N units carry crossing energy 3N(q - q^-1), all antisymmetric. Lean QOU.Observations.strangelet_crossing_energy_unit proves the counts by decide on the explicit word, Q = 0, symChannel 3 3 q = 0, crossingEnergy 3 3 q = asymChannel 3 3 q, and N * crossingEnergy 3 3 q = 3N(q - q^-1), for every real q (no value of q used). Narrative proof reads the counts off the word and applies the channel split; same steps. Sorry-free."
+      },
+      {
+        "field_hash": {
+          "md": "0d1556bfc9fb",
+          "ts": "7fb7db511adc",
+          "lean": "af5f04b3bc9c",
+          "lean_statement": "e9c39cdcfd5b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-axp1-a5-prep-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
+        "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
       }
     ],
     "proof-rater-strategy-clarity": [

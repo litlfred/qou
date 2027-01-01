@@ -59,15 +59,16 @@ def bond_binding(Z, N, E0):
     # real part (archimedean projection, Im(q_0)=0) so a complex trace
     # repr "(re+imj)" cannot crash mpf(). (complex(str).real, not the
     # str's nonexistent `.real` — cf. Gemini review on PR #1738.)
-    tr_f = mpf(str(complex(r["tr_M_free"]).real))
-    tr_a = mpf(str(complex(r["tr_M_atom"]).real))
+    tr_f = mpf(str(complex(r["tr_M_free"]).real))  # float64-ok: frozen witness real-part parse of string trace (zero-drift)
+    tr_a = mpf(str(complex(r["tr_M_atom"]).real))  # float64-ok: frozen witness real-part parse of string trace (zero-drift)
     return E0 * (tr_f - tr_a)
 
 
 def main() -> int:
+    from mpmath import mp
     B = {xy: bond_binding(*zn, E0) for xy, zn in BOND_ZN.items()}
-    print(f"E_0 = {float(E0):.4f} MeV   bond bindings: "
-          f"pp={float(B['pp']):.3f} pn={float(B['pn']):.3f} nn={float(B['nn']):.3f}\n")
+    print(f"E_0 = {mp.nstr(E0, 6)} MeV   bond bindings: "
+          f"pp={mp.nstr(B['pp'], 5)} pn={mp.nstr(B['pn'], 5)} nn={mp.nstr(B['nn'], 5)}\n")
     print(f"{'iso':<5}{'chain bonds':<16}{'B_chain':<10}{'AME':<9}{'err%':<9}"
           f"{'many-body resid':<16}")
     results = {}
@@ -75,12 +76,12 @@ def main() -> int:
         Bc = sum(B[b] for b in bonds)
         resid = AME_B[name] - Bc
         err = (Bc - AME_B[name]) / AME_B[name]
-        results[name] = {"chain_bonds": bonds, "B_chain_MeV": float(Bc),
-                         "AME_MeV": float(AME_B[name]), "err": float(err),
-                         "many_body_residual_MeV": float(resid),
-                         "fraction_pairwise": float(Bc / AME_B[name])}
-        print(f"{name:<5}{str(bonds):<16}{float(Bc):<10.3f}{float(AME_B[name]):<9.3f}"
-              f"{float(err)*100:<+9.1f}{float(resid):<16.3f}")
+        results[name] = {"chain_bonds": bonds, "B_chain_MeV": float(Bc),  # float64-ok: frozen witness JSON float field (zero-drift)
+                         "AME_MeV": float(AME_B[name]), "err": float(err),  # float64-ok: frozen witness JSON float fields (zero-drift)
+                         "many_body_residual_MeV": float(resid),  # float64-ok: frozen witness JSON float field (zero-drift)
+                         "fraction_pairwise": float(Bc / AME_B[name])}  # float64-ok: frozen witness JSON float field (zero-drift)
+        print(f"{name:<5}{str(bonds):<16}{mp.nstr(Bc, 6):<10}{mp.nstr(AME_B[name], 6):<9}"
+              f"{mp.nstr(err * 100, 4):<9}{mp.nstr(resid, 6):<16}")
 
     t_gt = results["T"]["B_chain_MeV"] > results["3He"]["B_chain_MeV"]
     print(f"\nT/³He ordering (chain): B_T {'>' if t_gt else '≤'} B_³He — "
@@ -97,8 +98,8 @@ def main() -> int:
         "calibration. Localizes: sub-α (A≤3) pairwise path + T/³He ordering; "
         "⁴He residual ~20.9 MeV = irreducible 4-body α-binding (beyond pairwise)."
     )
-    wb.add_parameter("E0_MeV", float(E0))
-    wb.add_data("bond_type_binding_MeV", {k: float(v) for k, v in B.items()})
+    wb.add_parameter("E0_MeV", float(E0))  # float64-ok: frozen witness JSON float parameter (zero-drift)
+    wb.add_data("bond_type_binding_MeV", {k: float(v) for k, v in B.items()})  # float64-ok: frozen witness JSON float dict (zero-drift)
     wb.add_data("per_atom", results)
     wb.add_data("he4_pairwise_fraction", results["4He"]["fraction_pairwise"])
     wb.add_assertion(
@@ -111,7 +112,10 @@ def main() -> int:
                 "irreducible many-body (4-body α) binding — the pairwise bond-sum "
                 "cannot contain it. Sub-α (A≤3) keeps the pairwise path + ordering."),
     )
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates chain-cooperative pairwise nuclear binding at proton-pinned substrate q0 = Q_MP",
+    })
     print(f"\nWitness: {out}")
     return 0
 

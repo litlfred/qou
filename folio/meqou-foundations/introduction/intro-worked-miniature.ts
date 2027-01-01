@@ -17,7 +17,7 @@ export default prose({
   uses: [
     "meqou-standard-model:def:three-calibration-discipline",
     "thm:jones-markov-trace",
-    "meqou-empirics:conj:muon-lepton-relation",
+    "meqou-empirics:def:muon-lepton-relation",
     "meqou-standard-model:ident:electroweak-higgs-torus-link-triplet",
   ],
   lean: {

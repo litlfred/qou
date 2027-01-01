@@ -133,6 +133,7 @@ export default chapter({
         "lepton-continuant-recurrence-proof",
         "lepton-connector-monodromy",
         "lepton-connector-monodromy-proof",
+        "lepton-layers-on-bring-handle",
         "muon-lepton-relation-pre-archimedean",
         "muon-lepton-relation-pre-archimedean-proof",
         "muon-cone-bloch-mass",
@@ -163,8 +164,6 @@ export default chapter({
       label: "sec:particles-defined-weak-higgs",
       blocks: [
         "pd-weak-bosons-guide",
-        "weak-triplet-vertex",
-        "weak-triplet-vertex-proof",
         "w-boson",
         "z-boson",
         "pd-higgs-guide",
