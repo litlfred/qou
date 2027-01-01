@@ -15,7 +15,7 @@
   "title": "Role and extraction of the Wenzl A-operator",
   "uses": [
     "papers/meqou-standard-model/blocks/def-wenzl-A-operator",
-    "papers/meqou-standard-model/blocks/prop-lr-coefficient-hecke"
+    "papers/meqou-foundations/blocks/prop-hecke-littlewood-richardson-branching"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-wenzl-A-operator",
   "text": "wenzl-A-operator-remark.md",

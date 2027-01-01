@@ -4,7 +4,7 @@ export default remark({
   interprets: "rem:beta-decay-energy-scale",
   label: "rem:negative-debt-confinement",
   title:
-    "Negative coefficient debt, confinement, and the nine-strand direction",
+    "Negative coefficient debt and confinement in nucleon normal forms",
   tags: [
     "beta-decay",
     "confinement",

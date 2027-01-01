@@ -30,7 +30,7 @@ $\beta_1$. This gives $J_N(L_1)$. The framing factors agree because the writhe i
 sum of the two links.
 
 *Step 4: the limit.* For the summands the limit is known: it is the volume for
-[the figure-eight knot and the Borromean rings](#thm:volume-conjecture-figure-eight-borromean) and for [the knot $5_2$](#thm:volume-conjecture-five-two), and $0$ for [torus knots](#thm:torus-knot-kashaev-invariants).
+[the figure-eight knot and the Borromean rings](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture) and for [the knot $5_2$](#thm:volume-conjecture-five-two), and $0$ for [torus knots](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero).
 For $5_2$ the theorem is about a diagram. The closed braid has [the same polynomials at $q^{-1}$](#thm:coloured-jones-five-two-braid), and at a root of unity this is the complex conjugate, with the same absolute value.
 In each case $J_N \ne 0$ for large $N$, because the absolute value grows, or stays above $1/2$ for torus knots. By step 2 the value at $L$ is the product of the values at
 the summands, so it is not $0$ for large $N$, and the logarithm of its absolute value is the sum of their logarithms. So the limits add. $\square$

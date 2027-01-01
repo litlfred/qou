@@ -10,8 +10,8 @@ export default theorem({
   },
   uses: [
     "conj:kashaev-volume-conjecture",
-    "thm:volume-conjecture-figure-eight-borromean",
-    "thm:torus-knot-kashaev-invariants",
+    "meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture",
+    "meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero",
     "thm:volume-conjecture-five-two",
     "thm:coloured-jones-five-two-braid",
     "prop:connected-sum-multiplicativity",

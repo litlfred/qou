@@ -105,6 +105,22 @@
         },
         "reviewed_tree": "c0ff3109c843c808763bf548e6a49a54d0c71c10",
         "evidence": "R13: frobenius-self-duality-forces-lp-dual-extraction.lean:317 tl_frobenius_lp_dual_extraction compiled (private overlay, 198-module cone rebuilt), axioms propext/Classical.choice/Quot.sound. Statement items 1-4 = the four Lean conjuncts (dualCone_eq_genCone; frobenius_lp_dual_extraction: Θ=u0•1+Σu•a+Σv•b, IsGLB N u0, perturbation bound, complementary slackness; bddBelow_iff; price_extraction for orthogonal idempotents). Hypotheses stated: q nonzero real (ℝˣ), z(q+q⁻¹)=q² (z=q³/(q²+1)), t(toTL x)=T.tr n x ('t the functional τ descends to'), feasibility and BddBelow. Strong duality proved via OperatorSelectionStrongDuality.shadow_prices (Farkas, std axioms), not assumed. Non-vacuous: ocneanuTraceFamily gives T, item 3 of markov_quotient_frobenius_self_duality gives t with t(1)=1. Narrative item 2 uses ⪯_t (dual cone), implied by the Lean genCone equality via genCone_subset_dualCone. No Matrix/!![/field_simp/sorry."
+      },
+      {
+        "field_hash": {
+          "md": "2cb12d8e6acb",
+          "ts": "59eda3cddcf6",
+          "lean": "4082e5a5bd43",
+          "lean_statement": "dd6066247564"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
       }
     ],
     "proof-statement-integrity": [

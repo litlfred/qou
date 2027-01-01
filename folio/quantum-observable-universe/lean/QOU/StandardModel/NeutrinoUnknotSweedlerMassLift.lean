@@ -136,8 +136,8 @@ theorem lepton_selfEnergy_projects_neutral_slot {R : Type*} [CommRing R] (a b : 
     fin_cases i <;> fin_cases j <;>
       simp [leptonE, leptonF, leptonDiag, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- Over a field `K`, `leptonE * leptonDiag 0 me * leptonF = me • Pu` (using `YukawaVacuumPairing.Pu`). -/
-theorem lepton_selfEnergy_zero_bare_nu_eq_Pu {K : Type*} [Field K] (me : K) :
+/-- Over any commutative ring `K`, `leptonE * leptonDiag 0 me * leptonF = me • Pu`. -/
+theorem lepton_selfEnergy_zero_bare_nu_eq_Pu {K : Type*} [CommRing K] (me : K) :
     (leptonE : Matrix (Fin 2) (Fin 2) K) * leptonDiag 0 me * leptonF = me • Pu := by
   rw [(lepton_selfEnergy_projects_neutral_slot (0 : K) me).2.2]
   rfl
@@ -187,74 +187,78 @@ theorem sweedlerMassLift_at_one_eq_zero {k : ℕ} (hk : 1 ≤ k) (me : K) :
 
 end SweedlerMassLiftGenericRing
 
-section SweedlerMassLiftOrderedField
+section SweedlerMassLiftOrderedRing
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
-/-- For `1 ≤ q` in any strict ordered field, the `T(3,5)` Convention-D weak vertex trace
-`W(q) = q²(q¹² + q⁸ - 1)/(q² + 1)²` is strictly positive. -/
-theorem weakVertexTrace_pos_of_one_le (q : F) (hq1 : 1 ≤ q) :
-    0 < weakVertexTrace q := by
+private theorem ringInverse_pos {x : F} (hx : 0 < x) (hxu : IsUnit x) : 0 < Ring.inverse x := by
+  by_contra hle
+  have h1 : x * Ring.inverse x ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hx.le (not_lt.mp hle)
+  rw [Ring.mul_inverse_cancel x hxu] at h1
+  linarith
+
+/-- For `1 ≤ q` in any strict ordered commutative ring with `(q² + 1)²` a unit, the `T(3,5)`
+Convention-D weak vertex trace `W(q) = q²(q¹² + q⁸ - 1) · ((q² + 1)²)⁻¹` is strictly positive. -/
+theorem weakVertexTrace_pos_of_one_le (q : F) (hq1 : 1 ≤ q) (hdenu : IsUnit ((q ^ 2 + 1) ^ 2)) :
+    0 < weakVertexTraceR q := by
   have hq0 : 0 < q := lt_of_lt_of_le zero_lt_one hq1
   have hq8 : 1 ≤ q ^ 8 := one_le_pow₀ hq1
   have hq12 : 1 ≤ q ^ 12 := one_le_pow₀ hq1
   have hnum : 0 < q ^ 2 * (q ^ 12 + q ^ 8 - 1) :=
     mul_pos (pow_pos hq0 2) (by linarith)
   have hden : 0 < (q ^ 2 + 1) ^ 2 := by positivity
-  unfold weakVertexTrace
-  exact div_pos hnum hden
+  unfold weakVertexTraceR
+  exact mul_pos hnum (ringInverse_pos hden hdenu)
 
 /-- **Strict Positivity of the Sweedler Neutrino Mass Lift (`q > 1`):**
-for `0 < me` and `1 < q` in any strict ordered field `F`, `0 < sweedlerMassLift k me q` for all `k`. -/
-theorem sweedlerMassLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) :
+for `0 < me` and `1 < q` (`IsUnit q`) in any strict ordered commutative ring `F`,
+`0 < sweedlerMassLift k me q` for all `k`. -/
+theorem sweedlerMassLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) (hqu : IsUnit q) :
     0 < sweedlerMassLift k me q := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [(sweedlerMassLift_eq k me q (ne_of_gt hq0).isUnit).1]
+  rw [(sweedlerMassLift_eq k me q hqu).1]
   have hq2 : 0 < q ^ 2 - 1 := by nlinarith
   exact mul_pos hme (pow_pos hq2 k)
 
 /-- **Strict Positivity of the 2-Loop `T(3,5)` Weak Self-Energy Neutrino Mass Lift (`q > 1`).** -/
-theorem t35TwoLoopSweedlerLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) :
+theorem t35TwoLoopSweedlerLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q)
+    (hqu : IsUnit q) (hdenu : IsUnit ((q ^ 2 + 1) ^ 2)) :
     0 < t35TwoLoopSweedlerLift k me q := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [(sweedlerMassLift_eq k me q (ne_of_gt hq0).isUnit).2, ← weakVertexTrace_eq_R]
-  have hw : 0 < weakVertexTrace q := weakVertexTrace_pos_of_one_le q (le_of_lt hq1)
+  rw [(sweedlerMassLift_eq k me q hqu).2]
+  have hw : 0 < weakVertexTraceR q := weakVertexTrace_pos_of_one_le q (le_of_lt hq1) hdenu
   have hq2 : 0 < q ^ 2 - 1 := by nlinarith
   exact mul_pos (mul_pos hme (pow_pos hw 2)) (pow_pos hq2 k)
 
-/-- **Strict Positivity of the Weinberg See-Saw Scale (`v_EW ≠ 0`, `M_UV > 0`).** -/
-theorem weinbergSeesawScale_pos {vEW mUV : F} (hv : vEW ≠ 0) (hm : 0 < mUV) :
+/-- **Strict Positivity of the Weinberg See-Saw Scale (`v_EW ≠ 0`, `M_UV > 0`, `IsUnit M_UV`).** -/
+theorem weinbergSeesawScale_pos {vEW mUV : F} (hv : vEW ≠ 0) (hm : 0 < mUV) (hmu : IsUnit mUV) :
     0 < weinbergSeesawScale vEW mUV := by
   unfold weinbergSeesawScale
-  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv]
-  exact div_pos (sq_pos_of_ne_zero hv) hm
+  exact mul_pos (sq_pos_of_ne_zero hv) (ringInverse_pos hm hmu)
 
 /-- **Strict Exponential Suppression Across Channel Count `k` (`1 < q`, `q² < 2`):**
-in the sub-unit Sweedler deformation window `1 < q` and `q² < 2` (`0 < q² - 1 < 1`), higher
-channel counts strictly suppress the induced neutrino scale: `k₁ < k₂ → m_ν^{(k₂)} < m_ν^{(k₁)}`. -/
+in the sub-unit Sweedler deformation window `1 < q` (`IsUnit q`) and `q² < 2` (`0 < q² - 1 < 1`),
+higher channel counts strictly suppress the induced neutrino scale: `k₁ < k₂ → m_ν^{(k₂)} < m_ν^{(k₁)}`. -/
 theorem sweedlerMassLift_strictAnti {k₁ k₂ : ℕ} {me q : F}
-    (hk : k₁ < k₂) (hme : 0 < me) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) :
+    (hk : k₁ < k₂) (hme : 0 < me) (hq1 : 1 < q) (hqu : IsUnit q) (hq2 : q ^ 2 < 2) :
     sweedlerMassLift k₂ me q < sweedlerMassLift k₁ me q := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [(sweedlerMassLift_eq k₂ me q (ne_of_gt hq0).isUnit).1,
-    (sweedlerMassLift_eq k₁ me q (ne_of_gt hq0).isUnit).1]
+  rw [(sweedlerMassLift_eq k₂ me q hqu).1, (sweedlerMassLift_eq k₁ me q hqu).1]
   have hs0 : 0 < q ^ 2 - 1 := by nlinarith
   have hs1 : q ^ 2 - 1 < 1 := by linarith
   exact mul_lt_mul_of_pos_left (pow_lt_pow_right_of_lt_one₀ hs0 hs1 hk) hme
 
-end SweedlerMassLiftOrderedField
+end SweedlerMassLiftOrderedRing
 
 section ArchimedeanSpecialization
 
 /-- Prescribed `§7c` archimedean `ℝ` specialization of `sweedlerMassLift_pos`. -/
 theorem sweedlerMassLift_pos_real (k : ℕ) {me q : ℝ} (hme : 0 < me) (hq1 : 1 < q) :
     0 < sweedlerMassLift k me q :=
-  sweedlerMassLift_pos (F := ℝ) k hme hq1
+  sweedlerMassLift_pos (F := ℝ) k hme hq1 (lt_trans zero_lt_one hq1).ne'.isUnit
 
 /-- Prescribed `§7c` archimedean `ℝ` specialization of `t35TwoLoopSweedlerLift_pos`. -/
 theorem t35TwoLoopSweedlerLift_pos_real (k : ℕ) {me q : ℝ} (hme : 0 < me) (hq1 : 1 < q) :
     0 < t35TwoLoopSweedlerLift k me q :=
-  t35TwoLoopSweedlerLift_pos (F := ℝ) k hme hq1
+  t35TwoLoopSweedlerLift_pos (F := ℝ) k hme hq1 (lt_trans zero_lt_one hq1).ne'.isUnit
+    (by positivity : (0 : ℝ) < (q ^ 2 + 1) ^ 2).ne'.isUnit
 
 end ArchimedeanSpecialization
 
@@ -380,37 +384,37 @@ Although `ν_L` is electrically neutral (`2T₃ + Y = 0`), over any field `K` wi
 1. Every `q^{2T₃}`-invariant bilinear `B : L ⊗ L → K` satisfies `B 0 0 = 0` (`ν_L ν_L` killed)
    and `B 1 1 = 0`;
 2. Every `q^Y`-invariant bilinear `B : L ⊗ L → K` vanishes identically (`B = 0`). -/
-theorem bare_majorana_bilinear_forbidden {K : Type*} [Field K]
-    (q : K) (hq2 : q ^ 2 ≠ 1) (B : Matrix (Fin 2) (Fin 2) K) :
+theorem bare_majorana_bilinear_forbidden {K : Type*} [CommRing K] [IsDomain K]
+    (q : K) (hqu : IsUnit q) (hq2 : q ^ 2 ≠ 1) (B : Matrix (Fin 2) (Fin 2) K) :
     (Invariant q ![1, -1] ![1, -1] B → B 0 0 = 0 ∧ B 1 1 = 0) ∧
     (Invariant q ![-1, -1] ![-1, -1] B → B = 0) := by
   have hsub : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
-  have hinv2 : (q⁻¹) ^ 2 - 1 ≠ 0 := by
+  have hinv2 : Ring.inverse q ^ 2 - 1 ≠ 0 := by
     intro hz
-    have h1 : (q⁻¹) ^ 2 = 1 := sub_eq_zero.mp hz
+    have h1 : Ring.inverse q ^ 2 = 1 := sub_eq_zero.mp hz
+    have e := Ring.mul_inverse_cancel q hqu
     apply hq2
-    calc q ^ 2 = ((q⁻¹) ^ 2)⁻¹ := by rw [inv_pow, inv_inv]
-      _ = 1 := by rw [h1, inv_one]
+    linear_combination (q * Ring.inverse q + 1) * e - q ^ 2 * h1
   refine ⟨?_, ?_⟩
   · intro hT3
     have h00 := hT3 0 0
     have h11 := hT3 1 1
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one, QuarkState.YukawaVacuumPairing.ringZpow,
-      Ring.inverse_eq_inv', ← sq] at h00 h11
+      ← sq] at h00 h11
     norm_num at h00 h11
     have e00 : (q ^ 2 - 1) * B 0 0 = 0 := by linear_combination h00
-    have e11 : ((q⁻¹) ^ 2 - 1) * B 1 1 = 0 := by linear_combination h11
+    have e11 : (Ring.inverse q ^ 2 - 1) * B 1 1 = 0 := by linear_combination h11
     exact ⟨(mul_eq_zero.mp e00).resolve_left hsub, (mul_eq_zero.mp e11).resolve_left hinv2⟩
   · intro hY
-    have cell0 : ∀ i j : Fin 2, q⁻¹ * q⁻¹ * B i j = B i j → B i j = 0 := by
+    have cell0 : ∀ i j : Fin 2, Ring.inverse q * Ring.inverse q * B i j = B i j → B i j = 0 := by
       intro i j hij
       rw [← sq] at hij
-      have eij : ((q⁻¹) ^ 2 - 1) * B i j = 0 := by linear_combination hij
+      have eij : (Ring.inverse q ^ 2 - 1) * B i j = 0 := by linear_combination hij
       exact (mul_eq_zero.mp eij).resolve_left hinv2
     ext i j
     have hij := hY i j
     fin_cases i <;> fin_cases j <;>
-      · simp only [QuarkState.YukawaVacuumPairing.ringZpow, Ring.inverse_eq_inv'] at hij
+      · simp only [QuarkState.YukawaVacuumPairing.ringZpow] at hij
         norm_num at hij
         exact cell0 _ _ hij
 
@@ -587,46 +591,55 @@ theorem dm_splitting_sum_rule (m₁ m₂ m₃ : R) :
 
 end CommRingS3
 
-section HierarchyRatiosOrderedField
+section HierarchyRatiosOrderedRing
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- **Minimal Normal Hierarchy (`NH`, `a = 0`, `0 < ε`, `2ε < b`) Signs & Exact Ratios:**
 for eigenvalues `(m₁, m₂, m₃) = (0, 6ε, 3b)`, both `Δm₂₁² > 0` and `Δm₃₂² > 0`, with exact ratios
-`Δm₂₁² / Δm₃₁² = (2ε / b)²` and `Δm₂₁² / Δm₃₂² = (2ε)² / (b² - (2ε)²)`. -/
-theorem nh_splittings_pos_and_ratios {b ε : F} (hε : 0 < ε) (hb : 2 * ε < b) :
+`Δm₂₁² · (Δm₃₁²)⁻¹ = (2ε · b⁻¹)²` and `Δm₂₁² · (Δm₃₂²)⁻¹ = (2ε)² · (b² - (2ε)²)⁻¹`. -/
+theorem nh_splittings_pos_and_ratios {b ε : F} (hε : 0 < ε) (hb : 2 * ε < b)
+    (hbu : IsUnit b) (hdiffu : IsUnit (b ^ 2 - (2 * ε) ^ 2)) (h9u : IsUnit (9 : F)) :
     0 < dm21Sq (0 : F) (6 * ε) ∧
     0 < dm32Sq (6 * ε) (3 * b) ∧
-    dm21Sq (0 : F) (6 * ε) / dm31Sq (0 : F) (3 * b) = (2 * ε / b) ^ 2 ∧
-    dm21Sq (0 : F) (6 * ε) / dm32Sq (6 * ε) (3 * b) = (2 * ε) ^ 2 / (b ^ 2 - (2 * ε) ^ 2) := by
+    dm21Sq (0 : F) (6 * ε) * Ring.inverse (dm31Sq (0 : F) (3 * b)) = (2 * ε * Ring.inverse b) ^ 2 ∧
+    dm21Sq (0 : F) (6 * ε) * Ring.inverse (dm32Sq (6 * ε) (3 * b)) =
+      (2 * ε) ^ 2 * Ring.inverse (b ^ 2 - (2 * ε) ^ 2) := by
   have hb0 : 0 < b := by linarith
   have hdiff : 0 < b ^ 2 - (2 * ε) ^ 2 := by nlinarith
   unfold dm21Sq dm32Sq dm31Sq
   refine ⟨by nlinarith, by nlinarith, ?_, ?_⟩
-  · rw [div_pow, div_eq_div_iff (by apply ne_of_gt; nlinarith) (by positivity)]
-    ring
-  · have hden9 : (3 * b) ^ 2 - (6 * ε) ^ 2 = 9 * (b ^ 2 - (2 * ε) ^ 2) := by ring
-    rw [hden9]
-    rw [div_eq_div_iff (by apply ne_of_gt; nlinarith) (ne_of_gt hdiff)]
-    ring
+  · have hden : (3 * b) ^ 2 - (0 : F) ^ 2 = 9 * b ^ 2 := by ring
+    rw [hden, Ring.mul_inverse_rev, ← Ring.inverse_pow]
+    have e9 := Ring.mul_inverse_cancel (9 : F) h9u
+    linear_combination 4 * ε ^ 2 * Ring.inverse b ^ 2 * e9
+  · have hden : (3 * b) ^ 2 - (6 * ε) ^ 2 = 9 * (b ^ 2 - (2 * ε) ^ 2) := by ring
+    rw [hden, Ring.mul_inverse_rev]
+    have e9 := Ring.mul_inverse_cancel (9 : F) h9u
+    linear_combination 4 * ε ^ 2 * Ring.inverse (b ^ 2 - (2 * ε) ^ 2) * e9
 
 /-- **Minimal Inverted Hierarchy (`IH`, `m₃ = 0`, `0 < a`, `0 < ε`) Sign Flip & Exact Ratio:**
 for eigenvalues `(m₁, m₂, m₃) = (a, a + 6ε, 0)`, `Δm₂₁² > 0` while `Δm₃₂² < 0`, and
-`Δm₂₁² / (-Δm₃₂²) = 1 - (a / (a + 6ε))² < 1`. -/
-theorem ih_splittings_sign_and_ratio {a ε : F} (ha : 0 < a) (hε : 0 < ε) :
+`Δm₂₁² · (-Δm₃₂²)⁻¹ = 1 - (a · (a + 6ε)⁻¹)²`. -/
+theorem ih_splittings_sign_and_ratio {a ε : F} (ha : 0 < a) (hε : 0 < ε)
+    (hsumu : IsUnit (a + 6 * ε)) :
     0 < dm21Sq a (a + 6 * ε) ∧
     dm32Sq (a + 6 * ε) 0 < 0 ∧
-    dm21Sq a (a + 6 * ε) / (-dm32Sq (a + 6 * ε) 0) = 1 - (a / (a + 6 * ε)) ^ 2 := by
+    dm21Sq a (a + 6 * ε) * Ring.inverse (-dm32Sq (a + 6 * ε) 0) =
+      1 - (a * Ring.inverse (a + 6 * ε)) ^ 2 := by
   have hsum : 0 < a + 6 * ε := by linarith
   unfold dm21Sq dm32Sq
   refine ⟨by nlinarith, by nlinarith, ?_⟩
-  rw [div_pow, one_sub_div (by positivity), div_eq_div_iff (by apply ne_of_gt; nlinarith) (by positivity)]
-  ring
+  have hden : -((0 : F) ^ 2 - (a + 6 * ε) ^ 2) = (a + 6 * ε) ^ 2 := by ring
+  rw [hden, ← Ring.inverse_pow]
+  have e := Ring.mul_inverse_cancel _ (hsumu.pow 2)
+  rw [← Ring.inverse_pow] at e
+  linear_combination e
 
 /-- **Strict Cosmological Mass-Sum Inequality (`∑ m_ν(NH) < ∑ m_ν(IH)` at Matched Splittings):**
-over any strict ordered field `F`, let `(0, m₂, m₃)` (`0 < m₂`, `0 < m₃`) be a minimal NH mass
-triple and `(n₁, n₂, 0)` (`0 < n₁`, `0 < n₂`) a minimal IH mass triple sharing the same solar
-splitting `m₂² = n₂² - n₁²` and atmospheric scale `m₃² = n₂²` in the hierarchical regime
+over any strict ordered commutative ring `F`, let `(0, m₂, m₃)` (`0 < m₂`, `0 < m₃`) be a minimal
+NH mass triple and `(n₁, n₂, 0)` (`0 < n₁`, `0 < n₂`) a minimal IH mass triple sharing the same
+solar splitting `m₂² = n₂² - n₁²` and atmospheric scale `m₃² = n₂²` in the hierarchical regime
 `2 m₂² < m₃²` (`Δm₂₁² / |Δm₃₂|² < 1/2`). Then `m₃ = n₂`, `m₂ < n₁`, and `m₂ + m₃ < n₁ + n₂`. -/
 theorem nh_mass_sum_lt_ih_of_matched_splittings {m₂ m₃ n₁ n₂ : F}
     (hm₂ : 0 < m₂) (hm₃ : 0 < m₃) (hn₁ : 0 < n₁) (hn₂ : 0 < n₂)
@@ -646,7 +659,7 @@ theorem nh_mass_sum_lt_ih_of_matched_splittings {m₂ m₃ n₁ n₂ : F}
     linarith
   exact ⟨hm3_eq, hm2_lt, by linarith⟩
 
-end HierarchyRatiosOrderedField
+end HierarchyRatiosOrderedRing
 
 section HierarchyArchimedean
 

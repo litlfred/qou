@@ -3,7 +3,7 @@ import { proof } from "../../schema/builders";
 export default proof({
   label: "prf:hoefsmit-is-surreal-construction",
   title: "Proof of Hoefsmit seminormal form is Conway's $\\{L \\mid R\\}$ construction",
-  uses: ["prop:hoefsmit-is-surreal-construction", "meqou-foundations:prop:hoefsmit-seminormal-form", "def:sign-sequence-of-braid", "thm:conway-gonshor-sign-expansion"],
+  uses: ["prop:hoefsmit-is-surreal-construction", "meqou-foundations:prop:hoefsmit-seminormal-form", "meqou-foundations:def:braid-hecke-sign-sequence", "meqou-foundations:thm:surreal-conway-gonshor-expansion"],
   cites: ["gonshor1986", "conway1976", "hoefsmit1974"],
   authorNotes: [
     { kind: "status", date: "2026-12-23", body: "The birthday statement is now proved in Lean, not cited: `birthday_hoefsmitGonshor` and `conway_gonshor_sign_expansion`, on the surreal numbers of Mathlib. This supersedes the pending items in the notes below." },

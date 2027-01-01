@@ -1,6 +1,6 @@
 **Idea.** Nothing about $^4\mathrm{He}$ or its braid word is used. The trace is a weighted sum $\sum_\lambda y_\lambda\,\chi^\lambda_q(\beta)$, and at the canonical Markov parameter every weight $y_\lambda$ with three or more rows is exactly zero, whatever the characters are. The proof only has to say why those weights vanish and why the others do not.
 
-**Step 1: the canonical parameter has level $2$.** Put $Q = q^2$. The [closed form of the weights](#prop:y-lambda-closed-form-wenzl-bridge) holds at every Markov parameter $z$ and is written in the variable $X$ with $X(1 - Q + qz) = qz$. For $z = q^3/(q^2+1)$ one has $qz = Q^2/(1+Q)$ and $1 - Q + qz = 1/(1+Q)$, so $X = Q^2$. (The denominator $1 + Q = (1 - Q^2)/(1 - Q)$ is a unit.) Hence $y_\lambda$ is the quotient of
+**Step 1: the canonical parameter has level $2$.** Put $Q = q^2$. The [closed form of the weights](#meqou-foundations:prop:wenzl-markov-trace-weights) holds at every Markov parameter $z$ and is written in the variable $X$ with $X(1 - Q + qz) = qz$. For $z = q^3/(q^2+1)$ one has $qz = Q^2/(1+Q)$ and $1 - Q + qz = 1/(1+Q)$, so $X = Q^2$. (The denominator $1 + Q = (1 - Q^2)/(1 - Q)$ is a unit.) Hence $y_\lambda$ is the quotient of
 
 $$
 s_{\lambda, Q^2}(Q) = Q^{n(\lambda)}\prod_{x\in\lambda}\frac{1 - Q^{\,2 + c(x)}}{1 - Q^{\,h(x)}}

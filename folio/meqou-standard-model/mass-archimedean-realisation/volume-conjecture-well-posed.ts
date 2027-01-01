@@ -11,8 +11,8 @@ export default theorem({
   uses: [
     "thm:hyperbolic-volume-topological-invariant",
     "thm:borromean-complement",
-    "thm:coloured-jones-borromean-rings",
-    "thm:volume-conjecture-figure-eight-borromean",
+    "meqou-geometry-and-mass:thm:borromean-n-dim-jones",
+    "meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture",
   ],
   foreshadows: ["conj:kashaev-volume-conjecture"],
   cites: ["garoufalidis-le-2011", "vanderveen2008", "culler1986"],

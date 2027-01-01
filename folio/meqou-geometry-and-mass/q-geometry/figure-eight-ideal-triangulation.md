@@ -22,7 +22,7 @@ argument; there are two tetrahedra. $\square$
 So the volume constant $2\,\mathrm{Cl}_2(\pi/3)$ fixed in the
 [Habiro reading of $\langle 4_1 \rangle_N$](#prop:figure-eight-kashaev-habiro-reading), the value
 of this triangulation, and the limit in
-[the volume conjecture for $4_1$](#meqou-standard-model:thm:volume-conjecture-figure-eight-borromean) are one object.
+[the volume conjecture for $4_1$](#thm:figure-eight-borromean-volume-conjecture) are one object.
 The shapes and edge equations are those of Thurston's triangulation of the figure-eight complement
 \cite{thurston1978}; the volume of the regular ideal tetrahedron is [$\mathrm{Cl}_2(\pi/3)$](#thm:ideal-tetrahedron-volume).
 

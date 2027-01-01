@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Multiplicativity and tableau independence of the sign-sequence surreal",
   "uses": [
-    "papers/meqou-annexes/blocks/def-sign-sequence-of-braid"
+    "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-sign-sequence-of-braid",
+  "interprets": "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence",
   "text": "sign-sequence-of-braid-remark.md",
   "provenance": "authored"
 }

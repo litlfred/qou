@@ -39,10 +39,10 @@ $$
 |\varphi| \le N, \qquad |E| \le 2 N^5 \sum_{l<N} |(q)_l|^2 = 2N^5\, \langle 4_1 \rangle_N .
 $$
 
-The last sum is [the Kashaev invariant of the figure-eight knot](#thm:volume-conjecture-figure-eight-borromean). It grows like $e^{N\,\mathrm{Vol}(4_1)/2\pi}$ up to a power of $N$.
+The last sum is [the Kashaev invariant of the figure-eight knot](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture). It grows like $e^{N\,\mathrm{Vol}(4_1)/2\pi}$ up to a power of $N$.
 Since [$\mathrm{Vol}(4_1) < \mathrm{Vol}(5_2)$](#meqou-geometry-and-mass:prop:figure-eight-volume-below-five-two), the term $E$ will be negligible.
 
-*Step 3: the trefoil factor.* The sum $T$ is, up to a root of unity, [the Kashaev invariant of the trefoil knot](#thm:torus-knot-kashaev-invariants). For this knot the finite sum in
+*Step 3: the trefoil factor.* The sum $T$ is, up to a root of unity, [the Kashaev invariant of the trefoil knot](#meqou-geometry-and-mass:thm:torus-knot-kashaev-volume-zero). For this knot the finite sum in
 the expansion has four terms, with equal phases, and the constant is $1$: $|T| \sim N^{3/2}$. Hence also $|T - \varphi| \sim N^{3/2}$.
 
 *Step 4: $S$ as a contour integral.* The quotient of two successive terms of $S$ is $-q^{-l}(1-q^l)^3$. This recursion has an analytic solution $f(z)$ on the strip $|\operatorname{Re} z| < 1$, built
