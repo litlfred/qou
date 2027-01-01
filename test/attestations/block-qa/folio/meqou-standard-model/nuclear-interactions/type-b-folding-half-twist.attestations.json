@@ -58,20 +58,6 @@
         "reviewed_tree": "bc045365805db61f3dc8c34713bc460ff37fd8d1",
         "evidence": "On IwahoriHecke K q n over any [CommRing K], QOU.BraidsAndKnots.HalfTwist.halfTwist_folding_complete proves all three items of type-b-folding-half-twist.md sorry-free: (1) Δ σ_a = σ_{n-1-a} Δ for every a < n (halfTwist_mul_σ); (2) Δ x = θ(x) Δ for all x ∈ H and centrality of Δ^2 for every diagram-fold algebra map θ (halfTwist_mul_eq_fold_mul, halfTwist_sq_commute); and (3) under [Invertible q], IsUnit Δ, explicit unit u = Δ with θ(x) = u x u^{-1}, and θ(x) = x ↔ x Δ = Δ x (halfTwist_isUnit, fold_fixed_iff_commute). type-b-folding-half-twist-proof.md matches the Garside and FreeAlgebra inductions cleanly.",
         "notes": "Independent cold 3-round-trip narrative/Lean equivalence review (qou-ub3r, qou-ub4p, qou-fw9n, qou-96s3; 2026-12-30)."
-      },
-      {
-        "field_hash": {
-          "md": "b548500e75c5",
-          "ts": "1ba487591fe3"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.BraidsAndKnots.HalfTwist.halfTwist_folding_complete (HeckeFoldHalfTwist.lean:258). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

@@ -11,7 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-foundations:prop:hecke-one-dimensional-exchange-channels", "prop:lusztig-canonical-basis-q-eq-1",
+    "prop:lusztig-canonical-basis-q-eq-1",
     "meqou-foundations:prop:hecke-standard-basis",
     "meqou-annexes:prop:hecke-sign-channel-is-fermi",
   ],

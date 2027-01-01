@@ -23,20 +23,6 @@
         },
         "reviewed_tree": "6bcd17d2491c7b2f7715b5e9e86a68afbc350d7f",
         "notes": "Compared with shares_converge. Statement: weights d_q^2 with d_q = [n]!/prod [h], q > 0, shares tend to 1/4, 1/2, 1/4 (Lean: n = m+3, Archimedean ordered commutative ring, 4L = 1). Proof: reduction to the trace of a 3-cycle and conjugation (converges_of_trace, rowSum_eq), short diagrams (traceSum_le), long diagrams for q != 1 (mul_longSum_le_of_pow_le, power_growth) and q = 1 (sum_long_cube_le, factorial_growth), in the same order."
-      },
-      {
-        "field_hash": {
-          "md": "086d8c3cf681",
-          "ts": "4a02ee86a7ce"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.ClassicalShare.shares_converge (ClassicalShareLimit.lean:295). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

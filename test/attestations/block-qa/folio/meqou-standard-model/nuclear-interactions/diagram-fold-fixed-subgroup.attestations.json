@@ -42,20 +42,6 @@
         "reviewed_at": "2026-12-29T08:26:19Z",
         "evidence": "Generic.fixed_subgroup_of_diagram_involution (items 1-3); axioms propext, Classical.choice, Quot.sound",
         "notes": "Re-attested after a link-only edit: the pointer to the retired conj:type-b-folding-cpt was replaced by a pointer to prop:type-b-fold-not-parity. Statement, proof and Lean unchanged. Previous verdict: Items 1 and 2 are the first conjunct, item 3 the second; the narrative proof follows CoxeterCriterion, DiagramFixedSubgroup and TypeBFixedSubgroup step by step."
-      },
-      {
-        "field_hash": {
-          "md": "19ffdc8bde1c",
-          "ts": "876c82261ca6"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution (TypeBFixedSubgroup.lean:458). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

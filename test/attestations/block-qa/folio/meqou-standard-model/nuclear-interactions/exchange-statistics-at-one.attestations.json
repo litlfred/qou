@@ -39,20 +39,6 @@
         },
         "reviewed_tree": "5fa42f8421015e6f1c11dc292a8c625368d10d08",
         "notes": "[re-stamp] Attribution only: a historical note was added outside the mathematical statement; statement, proof steps and Lean unchanged. Owner card 2026-12-29 16:30Z (Add all eight)."
-      },
-      {
-        "field_hash": {
-          "md": "755146505ca4",
-          "ts": "d96f6565a0be"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.ExchangeStatisticsAtOne.exchange_statistics (ExchangeStatisticsAtOne.lean:229). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-substantive": [

@@ -9,7 +9,6 @@ export default proposition({
     ref: "qou:QOU.BraidsAndKnots.HalfTwist.halfTwist_folding_complete",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:hecke-diagram-fold-half-twist"],
   authorNotes: [
     {
       kind: "status",

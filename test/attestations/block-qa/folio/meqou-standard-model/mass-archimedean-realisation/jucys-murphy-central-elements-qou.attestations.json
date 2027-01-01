@@ -108,21 +108,6 @@
         "reviewed_tree": "930cb7606492b0efc009124708b326abfb3402fc",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 5): lean.ref QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum (BraidKnotOctonion/JucysMurphySpectrum.lean:137-147) proves sorry-free over [CommRing R] (q*qi = 1, GenericUnits q) all three clauses: pairwise commutation of multiplicative Jucys-Murphy elements heckeJMFin, centrality of elementary symmetric polynomials heckeJMElemSymm in Hecke R q qi n, and scalar action (contentMultiset q mu).esymm d • 1 on every seminormal block mu |- n+1."
-      },
-      {
-        "field_hash": {
-          "md": "d956e4f3c590",
-          "ts": "2074641ff655",
-          "lean": "2dc31a769c54"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum (JucysMurphySpectrum.lean:137). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "voice-scholarly-default": [

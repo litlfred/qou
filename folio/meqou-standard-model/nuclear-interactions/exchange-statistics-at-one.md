@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-one-dimensional-exchange-channels](#meqou-foundations:prop:hecke-one-dimensional-exchange-channels); here we record its Standard Model reading.
-
 Let $R$ be an integral domain, $q \in R$ a unit and $n \ge 2$. The Hecke algebra $H_n(q)$ has generators $\sigma_1, \dots, \sigma_{n-1}$ with the braid relations and $\sigma_i^2 = (q - q^{-1})\,\sigma_i + 1$. At $q = 1$ the map $\sigma_i \mapsto s_i$ is an isomorphism $H_n(1) \cong R[S_n]$, by [the Kazhdan–Lusztig basis proposition](#prop:lusztig-canonical-basis-q-eq-1), where $s_i$ exchanges $i$ and $i+1$.
 
 1. *$\sigma_i^2 = 1$ if and only if $q = q^{-1}$, that is, $q = 1$ or $q = -1$.*

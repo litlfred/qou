@@ -9,7 +9,6 @@ export default proposition({
     ref: "qou:QOU.IwahoriHecke.Generic.fixed_subgroup_of_diagram_involution",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:prop:coxeter-diagram-involution-fixed-subgroup"],
   authorNotes: [
     {
       kind: "status",

@@ -17,7 +17,7 @@ export default lemma({
     ref: "qou:QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:lem:jucys-murphy-c2-specht-regular-trace", "prop:jucys-murphy-central-elements-qou"],
+  uses: ["prop:jucys-murphy-central-elements-qou"],
   cites: ["macdonald1995", "jucys1974", "murphy1992", "sagan2001", "serre1977"],
   tags: [
     "piece-a",

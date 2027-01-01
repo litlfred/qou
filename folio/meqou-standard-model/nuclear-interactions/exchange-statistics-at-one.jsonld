@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Bose and Fermi exchange as the one-dimensional representations of the Hecke algebra at $q = 1$",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-hecke-one-dimensional-exchange-channels",
     "papers/meqou-standard-model/blocks/prop-lusztig-canonical-basis-q-eq-1",
     "papers/meqou-foundations/blocks/prop-hecke-standard-basis",
     "papers/meqou-annexes/blocks/prop-hecke-sign-channel-is-fermi"

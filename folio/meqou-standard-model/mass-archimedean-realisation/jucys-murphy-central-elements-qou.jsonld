@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Elementary symmetric polynomials in Jucys–Murphy elements are central in $H_n(q)$ with closed-form spectrum on each Wedderburn block",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-hecke-jucys-murphy-central-spectrum",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
   ],
   "cites": [

@@ -13,9 +13,6 @@
   "label": "prop:type-b-folding-half-twist",
   "kind": "proposition",
   "title": "The diagram fold of the Hecke algebra on $n$ generators is conjugation by the half twist",
-  "uses": [
-    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist"
-  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-type-b-folding-half-twist"
   ],

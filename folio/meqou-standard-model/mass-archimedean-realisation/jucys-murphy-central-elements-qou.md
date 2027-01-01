@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-jucys-murphy-central-spectrum](#meqou-foundations:prop:hecke-jucys-murphy-central-spectrum); here we record its Standard Model reading.
-
 *In the Iwahori-Hecke algebra $H_n(q)$, with $\sigma_i^2 = (q - q^{-1})\sigma_i + 1$, the multiplicative Jucys-Murphy elements*
 
 $$

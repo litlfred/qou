@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The shares of the three channels tend to the classical shares",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-channel-shares-classical-limit",
     "papers/meqou-standard-model/blocks/prop-jet-convergence-classical-limit"
   ],
   "tags": [

@@ -265,20 +265,6 @@
         },
         "reviewed_tree": "247d6f156dcb0235d26b994f390647a021c89101",
         "evidence": "Compared with QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal: part 1 is its first clause (all n', all words w' with the same link type: n+1 <= n'+1 and letters >= letters), part 2 its second and third (every regular projection has finitely many double points, at least w.length; one has exactly w.length), the torus sentence the clause for k >= n+1 with length k*n and full twist, T(3,5) the last clause crossingNumber = 10. IsRegularProj and doublePoints are the diagram and the crossings of the text. No hypothesis beyond beta = alpha Delta^2 with alpha positive."
-      },
-      {
-        "field_hash": {
-          "md": "4b1c2dbc0272",
-          "ts": "acaf30e4a711"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.MathlibExt.PL.GeomBraid.positive_fullTwist_minimal (CrossingNumber.lean:103). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-rater-strategy-clarity": [

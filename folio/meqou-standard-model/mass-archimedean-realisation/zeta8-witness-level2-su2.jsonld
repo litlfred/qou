@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Level-2 SU(2) Verlinde witness at $q = \\zeta_8$: $(\\zeta_8;\\zeta_8)_7 = 8$, $\\mathrm{ord}(\\sigma_i) = 8$, and $[4]_q = 0$",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-primitive-eighth-root-hecke-order",
     "papers/meqou-standard-model/blocks/prop-cyclotomic-strand-doubling",
     "papers/meqou-standard-model/blocks/prop-habiro-pochhammer-bridge"
   ],

@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:primitive-eighth-root-hecke-order](#meqou-foundations:prop:primitive-eighth-root-hecke-order); here we record its Standard Model reading.
-
 *Let $\zeta$ be a primitive 8th root of unity in a field $R$ (in the analytic model, $\zeta = \zeta_8 = e^{i\pi/4} \in \mathbb{C}$). Then the following three algebraic identities hold:*
 
 1. *$(\zeta;\zeta)_7 \;:=\; \prod_{k=1}^{7}\,(1 - \zeta^k) \;=\; 8$.*

@@ -58,20 +58,6 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip review of lem:piece-a-specht-character-trace (.md, -proof.md, and BraidKnotOctonion/PieceASpechtCharacter.lean): QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular bundles all 3 claims over [Field k] [CharZero k] — centrality of C_2 = sum_{i < j} (i j) in k[S_n], Specht trace Tr(C_2|_{S^mu}) = contentSqSum(mu) * finrank(S^mu), and regular representation trace Tr(C_2) = sum_{mu |- n} contentSqSum(mu) * finrank(S^mu)^2."
-      },
-      {
-        "field_hash": {
-          "md": "d9672fbff199",
-          "ts": "23fdf5e15cbc"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
-          "version": "v1"
-        },
-        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
-        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular (PieceASpechtCharacter.lean:115). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ]
   }

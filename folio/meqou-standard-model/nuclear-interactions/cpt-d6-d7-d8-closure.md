@@ -1,5 +1,3 @@
-> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:hecke-braid-inversion-markov-trace-law](#meqou-foundations:prop:hecke-braid-inversion-markov-trace-law); here we record its Standard Model reading.
-
 *Let $H_n$ be the Hecke algebra over a commutative ring $R$, with generators satisfying $\sigma_i^2 = a\,\sigma_i + 1$, where $a = q - q^{-1}$. Let $\mathrm{tr}_{a,z}$ be a normalised Markov trace on $H_n$ with parameter $z$. On a signed braid word $\beta$, let $T$ be word reversal and $P$ the mirror, which replaces every crossing $\sigma_i^{\pm 1}$ by $\sigma_i^{\mp 1}$. Charge conjugation $C$ acts on flavour labels and not on crossings, so on braid words $\mathrm{CPT}(\beta) = P(T(\beta)) = \beta^{-1}$. Then, for every number of strands and every braid word $\beta$:*
 
 1. *(qCPT) $\mathrm{tr}_{a,z}(\mathrm{CPT}(\beta)) = \mathrm{tr}_{-a,\,z-a}(\beta)$, where $\mathrm{tr}_{-a,\,z-a}$ is any normalised Markov trace for the quadratic $x^2 = -a\,x + 1$ with parameter $z - a$. With $a = q - q^{-1}$, the data $(-a, z - a)$ are the data at $q^{-1}$.*

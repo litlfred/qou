@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Positive closed braids with a full twist are minimal diagrams; the $T_{3,5}$ box braid",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-positive-full-twist-braid-minimality",
     "papers/meqou-foundations/blocks/def-polygonal-link-type",
     "papers/meqou-foundations/blocks/prop-markov-theorem",
     "papers/meqou-standard-model/blocks/rem-virtual-particles-exceptional-divisor",
