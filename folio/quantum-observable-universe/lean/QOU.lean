@@ -1372,6 +1372,7 @@ import MathlibExt.DualQuasiBialgebra.Transmutation
 import MathlibExt.DualQuasiBialgebra.BraidedBialgebra
 import MathlibExt.DualQuasiBialgebra.BraidedAntipode
 import MathlibExt.DualQuasiBialgebra.BraidedHopfObject
+import MathlibExt.DualQuasiBialgebra.BraidedIntegral
 import MathlibExt.DualQuasiBialgebra.UniversalFrame
 import MathlibExt.DualQuasiBialgebra.Basic
 import MathlibExt.DualQuasiBialgebra.Coinner
@@ -3341,6 +3342,7 @@ import CompactQuantumMetrics.OqSLCrossingStrand
 import CompactQuantumMetrics.OqSLTwist
 import CompactQuantumMetrics.OqSLTime
 import CompactQuantumMetrics.OqSLUniverse
+import CompactQuantumMetrics.RibbonHopfUniverse
 import MathlibExt.FundamentalComoduleMaps
 import MathlibExt.FundamentalStrand
 import MathlibExt.StrandAntisymmetriser
