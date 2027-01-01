@@ -1,9 +1,9 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T19:23:09Z",
- "generatedBy": "",
- "checksIncluded": true,
+ "generatedAt": "2027-01-01T19:26:46Z",
+ "generatedBy": "preview-index.yml run 53187365421",
+ "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
   "session": "https://claude.ai/code/session_01Qmmkt7UnF4zS51fUvHvmxc",
@@ -99,6 +99,93 @@
   }
  },
  "prs": [
+  {
+   "number": 22467,
+   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
+   "stage": "draft",
+   "labels": [],
+   "head": "1ae355a082c1d31c59fcedfe08eea1f6362729c0",
+   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
+   "updatedAt": "2027-01-01T19:26:21Z",
+   "createdAt": "2027-01-01T13:44:08Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "draft",
+   "labels": [],
+   "head": "320d23e29c50b25d05dff653fdace31f13fa1419",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T19:25:49Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22565,
+   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
+   "stage": "draft",
+   "labels": [],
+   "head": "b264122a97f9918ba197b57a8c798fa98bb81bb3",
+   "branch": "claude/generation-as-exterior-object-2027-01-01",
+   "updatedAt": "2027-01-01T19:24:56Z",
+   "createdAt": "2027-01-01T19:06:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22564,
+   "title": "Lean: chirality roots as a torsor under the idempotents, and what causal descent says about them",
+   "stage": "draft",
+   "labels": [],
+   "head": "c30ed7938188bf0b4a8048e78f92d89e39f1121e",
+   "branch": "claude/chirality-roots-torsor-2027-01-01",
+   "updatedAt": "2027-01-01T19:24:54Z",
+   "createdAt": "2027-01-01T19:06:39Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22514,
+   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
+   "stage": "ready",
+   "labels": [],
+   "head": "927b803feb30901a8467bfc4860e4891c7793a0e",
+   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
+   "updatedAt": "2027-01-01T19:23:24Z",
+   "createdAt": "2027-01-01T17:05:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
+   }
+  },
+  {
+   "number": 22551,
+   "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
+   "stage": "draft",
+   "labels": [],
+   "head": "9e6cfc61e85906acbe91f4fe9ec818457411069c",
+   "branch": "claude/standard-model-assembly-2027-01-01",
+   "updatedAt": "2027-01-01T19:22:31Z",
+   "createdAt": "2027-01-01T18:42:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
   {
    "number": 21687,
    "title": "Pull the Galois braid cells and the Reeb divisor up to Volume 1",
@@ -265,18 +352,6 @@
    }
   },
   {
-   "number": 22467,
-   "title": "Proposed page text: five conjectures restated as propositions, four corrected",
-   "stage": "draft",
-   "labels": [],
-   "head": "297d43b6834e8576c7b2d68f4abb29a23df29ccd",
-   "branch": "claude/fibre-instanton-vertex-restated-2027-01-01",
-   "updatedAt": "2027-01-01T19:14:00Z",
-   "createdAt": "2027-01-01T13:44:08Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22542,
    "title": "Say that the muon and tau masses are not their trace masses",
    "stage": "ready",
@@ -413,30 +488,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 22565,
-   "title": "Lean: the generation as the even exterior object, and its dual exactly for neutral charges",
-   "stage": "draft",
-   "labels": [],
-   "head": "7e4e467ccbfc6ad2b35a8b035410515daf500982",
-   "branch": "claude/generation-as-exterior-object-2027-01-01",
-   "updatedAt": "2027-01-01T19:06:40Z",
-   "createdAt": "2027-01-01T19:06:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22564,
-   "title": "Lean: chirality roots as a torsor under the idempotents, and what causal descent says about them",
-   "stage": "draft",
-   "labels": [],
-   "head": "6c2e3fe0af6ae3615738ad85cd6e03875c2936bd",
-   "branch": "claude/chirality-roots-torsor-2027-01-01",
-   "updatedAt": "2027-01-01T19:06:39Z",
-   "createdAt": "2027-01-01T19:06:39Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22408,
@@ -737,27 +788,6 @@
    }
   },
   {
-   "number": 22514,
-   "title": "Move the Strutinsky-smoothing scorecard rows to comparisons",
-   "stage": "ready",
-   "labels": [],
-   "head": "65d80d3b67fe84f2c2d70dbb6c88e7119ef86546",
-   "branch": "claude/strutinsky-rows-to-comparisons-2027-01-01",
-   "updatedAt": "2027-01-01T19:00:53Z",
-   "createdAt": "2027-01-01T17:05:27Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01VQDpPex5oirMh8eCZHW8q1"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 22540,
    "title": "One-rule: nine-strand Hopf quantum becomes a reading (qou-84z7)",
    "stage": "ready",
@@ -1025,18 +1055,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 22551,
-   "title": "Lean: the Standard Model in a quantum observable universe, assembled from strands",
-   "stage": "draft",
-   "labels": [],
-   "head": "2d7fbbcbba8e003177d2839697780e8defb4ad3d",
-   "branch": "claude/standard-model-assembly-2027-01-01",
-   "updatedAt": "2027-01-01T18:42:02Z",
-   "createdAt": "2027-01-01T18:42:02Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20390,
