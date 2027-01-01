@@ -2,13 +2,13 @@
 # qou-uf8n
 $schema: bean/1.0.0
 title: 'LEAN: prove Frob_p != 0 at every prime for the atomic Markov trace (six-factor cyclotomic non-divisibility; computed in habiro_frobenius_all_primes_probe)'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - 13a-sweep
 created_at: 2026-12-27T18:05:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T22:04:17Z
 parent: qou-rtxm
 ---
 
@@ -35,3 +35,6 @@ All exact, no float. So nothing is left to compute. What is left is the Lean hal
 ## 2026-12-27T18:30Z — PR #20933 opened (owner card: separate PR)
 
 https://github.com/litlfred/qou/pull/20933, branch claude/uf8n-trace-factor-cyclotomic-2026-12-27, head 5b57f2a136. lean-direct exit 0, KG PASS, preflight pass, strangler clean. Close this bean when it merges.
+
+## 2027-01-01T22:04:17Z — PR #20933 merged; bean left open (thread "Drain public release and backlog epics")
+The six-factor cyclotomic non-divisibility (AtomicTraceFactorCyclotomic.lean) is on main. The bean stays open, because its full subject, Frob_p != 0 for the atomic Markov trace, still needs the step P = NUM / G with NUM a product of these factors, which is only in habiro_frobenius_all_primes_probe. Released to todo; no one holds it.
