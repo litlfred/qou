@@ -13,6 +13,9 @@
   "label": "prop:baryon-residue-ground-state",
   "kind": "proposition",
   "title": "The proton is lowest in its baryon residue class, from a mass floor per baryon",
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-baryon-residue-ground-state"
+  ],
   "tags": [
     "proton-decay"
   ],

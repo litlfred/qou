@@ -12,7 +12,7 @@
   ],
   "label": "prf:baryon-residue-ground-state",
   "kind": "proof",
-  "title": "Leaving one baryon inside the residue class costs at least n - 1 baryons",
+  "title": "Leaving one baryon inside the residue class needs |B| at least n - 1",
   "uses": [
     "papers/meqou-empirics/blocks/prop-baryon-residue-ground-state"
   ],
