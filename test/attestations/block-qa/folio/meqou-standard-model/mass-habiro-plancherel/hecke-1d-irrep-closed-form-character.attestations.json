@@ -917,6 +917,22 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "73f8a5d01288",
+          "ts": "b1fd4978d641",
+          "lean": "d818e507ec27",
+          "lean_statement": "78c8123beec8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-22488",
+          "version": "v1"
+        },
+        "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
+        "notes": "Re-review by the editor of PR #22488, not an independent review. Only the quoted title of a linked definition changed (in -> over the exceptional divisor). The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
       }
     ],
     "proof-no-decide-masking": [

@@ -15,7 +15,7 @@
   "title": "Parity regime dispatch for Q-values",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-parity-regime-selection",
-    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization",
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation",
     "papers/meqou-standard-model/blocks/prop-confinement-lp",
     "papers/meqou-standard-model/blocks/def-Q-value-transition"
   ],

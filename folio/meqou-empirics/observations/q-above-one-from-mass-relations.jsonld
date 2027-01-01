@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The two mass relations give $q > 1$",
   "uses": [
-    "papers/meqou-empirics/blocks/conj-muon-lepton-relation",
+    "papers/meqou-empirics/blocks/def-muon-lepton-relation",
     "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
     "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
     "papers/meqou-empirics/blocks/prop-sign-of-q-from-lepton-relation"

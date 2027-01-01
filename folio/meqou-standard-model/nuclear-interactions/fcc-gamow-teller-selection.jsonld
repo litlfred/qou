@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
-    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization"
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-fcc-gamow-teller-selection"
