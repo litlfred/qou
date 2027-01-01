@@ -4,23 +4,11 @@ On the primary electron braid $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ ([electro
 
 1. ***Exact two-cycle invariance under :refterm[photon]{#photon} curls and internal full twists.*** *The permutation $\pi(e_n)$ fixes strand $1$ uniquely and permutes the remaining $n + 1$ strands in the single $(n+1)$-cycle $(0, 2, 3, \dots, n+1)$, partitioning $\{0, \dots, n+1\}$ into $r = 2$ disjoint cycles of lengths $1$ and $n + 1$ with permutation sign $\mathrm{sgn}\,\pi(e_n) = (-1)^n$. Appending any sequence of $\ell$ internal full-twist pairs $\sigma_{i_1}^2 \cdots \sigma_{i_\ell}^2$, each with $\pi(\sigma_i^2) = 1$ \cite{kassel2008}, produces a decorated positive word $w_{n,\ell} \in B_{n+2}$ of strand count $s = n + 2$ and crossing count $c = n + 2 + 2\ell$ with identical permutation $\pi(w_{n,\ell}) = \pi(e_n)$ ($r = 2$).*
 
-2. ***Seifert genus $g = \ell$, first Betti rank $b_1 = 2\ell + 1$, $n^2$ multiplicity, and $\Delta\ell = \pm 1$ selection rules.*** *On the connected Seifert surface $\Sigma_{n,\ell}$ built from $s = n + 2$ Seifert disks and $c = n + 2 + 2\ell$ half-twisted bands (Seifert's algorithm \cite{seifert1935}, in the braid form of \cite{bennequin1983}), the Euler characteristic $\chi(\Sigma_{n,\ell}) = s - c = -2\ell = 2 - 2g - r$ ($r = 2$) determines the Seifert genus and integral first Betti rank directly from $(s, c)$:*
+2. ***Genus, first Betti number and shell sum from the two Euler relations.*** *Let $s = n + 2$, $c = n + 2 + 2\ell$ and $r = 2$, and let $g, b_1 \in \mathbb{N}$ satisfy*
 
-$$
-  g(\Sigma_{n,\ell}) \;=\; \frac{c - s}{2} \;=\; \ell,
-  \qquad
-  b_1(\Sigma_{n,\ell}) \;=\; \mathrm{rank}\,H_1(\Sigma_{n,\ell}; \mathbb{Z}) \;=\; 1 - \chi(\Sigma_{n,\ell}) \;=\; c - s + 1 \;=\; 2\ell + 1,
-$$
+$$s - c = 2 - 2g - r, \qquad 1 - b_1 = s - c.$$
 
-*with $g = 0$ and $b_1 = 1$ (an annulus) on the undecorated curl word $e_n$. Summing $b_1(\Sigma_{n,\ell}) = \lvert\{-\ell, \dots, +\ell\}\rvert = 2\ell + 1$ across the $n$ subshells $0 \le \ell \le n - 1$ gives*
-
-$$
-  \sum_{\ell=0}^{n-1} b_1(\Sigma_{n,\ell}) \;=\; \sum_{\ell=0}^{n-1} (2\ell + 1) \;=\; n^2,
-  \qquad
-  2 \sum_{\ell=0}^{n-1} (2\ell + 1) \;=\; 2n^2,
-$$
-
-*and inserting or resolving a single internal full-twist pair ($\lvert c' - c\rvert = 2$ at fixed $s$ and $r = 2$) holds if and only if $\lvert g' - g\rvert = 1$ ($\Delta\ell = \pm 1$, forbidding $\Delta\ell = 0$ and $\lvert\Delta\ell\rvert \ge 2$) while negating spatial parity $(-1)^{g'} = -(-1)^g$.*
+*Then $g = \ell$ and $b_1 = 2\ell + 1$; in particular $g = 0$ and $b_1 = 1$ at $\ell = 0$. Moreover $\sum_{\ell=0}^{n-1}(2\ell + 1) = n^2$. For crossing counts $c, c' \ge s$ of the same parity as $s$, put $g = (c - s)/2$ and $g' = (c' - s)/2$: then $\lvert c' - c\rvert = 2$ if and only if $\lvert g' - g\rvert = 1$, and in that case $(-1)^{g'} = -(-1)^g$.*
 
 3. ***Denominator- and root-free Chebyshev shell :refterm[transfer matrix]{#transfer-matrix-operator} over $R$.*** *The $2 \times 2$ photon–electron transfer matrix*
 
@@ -30,10 +18,10 @@ $$
 
 *has $\det T_{\gamma e}(q) = -1$, trace $q - q^{-1}$, exact square discriminant $(q - q^{-1})^2 + 4 = (q + q^{-1})^2$, factored Hecke annihilator $\bigl(T_{\gamma e}(q) - q I_2\bigr)\bigl(T_{\gamma e}(q) + q^{-1} I_2\bigr) = 0$ (eigenvalues $q$ and $-q^{-1}$ in $R$), and exact shell-amplitude recurrence $\widehat{V}(k + 2) = (q - q^{-1})\widehat{V}(k + 1) + \widehat{V}(k)$ for $\widehat{V}(k) = (T_{\gamma e}(q)^k v_0)_0$.*
 
-4. ***Reshetikhin–Turaev $2\pi$-ribbon twist and spin–statistics across matter–boson composites.*** *In $U_q(\mathfrak{sl}_2)$ representation theory \cite{reshetikhin-turaev1990,kassel1995}, let $\varepsilon_{2\pi}(2j) = (-1)^{2j} \in R$ be the topological $2\pi$-ribbon twist sign on spin-$j$ irreducibles ($2j \in \mathbb{N}$). Clebsch–Gordan admissibility $2j \equiv 2j_1 + 2j_2 \pmod 2$ makes $\varepsilon_{2\pi}$ multiplicative across tensor products, so every irreducible summand $V_j$ occurring in $V_{1/2}^{\otimes m_{\mathrm{matter}}} \otimes \bigotimes_{r} V_{s_r}$ ($s_r \in \mathbb{N}$ integer-spin gauge or curl bosons) satisfies*
+4. ***Sign of the spins reached by the Clebsch–Gordan rule.*** *Say that $c \in \mathbb{N}$ is admissible for $a, b \in \mathbb{N}$ if $c \le a + b$, $a \le b + c$, $b \le a + c$ and $c \equiv a + b \pmod 2$, and that $2j$ is reached from a finite list of natural numbers if it is obtained from $0$ by coupling the entries one at a time through admissible triples. If $2j$ is reached from a list of $m$ entries equal to $1$ and any number of even entries, then $(-1)^{2j} = (-1)^m$ in $R$. Both $1$ and $3$ are reached from $(1, 1, 1)$.*
 
-$$
-  \varepsilon_{2\pi}(2j) \;=\; (-1)^{m_{\mathrm{matter}}} \;\in\; R,
-$$
+**The surface.** Seifert's algorithm \cite{seifert1935}, in the braid form of \cite{bennequin1983}, gives the closure of $w_{n,\ell}$ a surface made of $s$ disks and $c$ half-twisted bands. It is connected, because every generator of $B_{n+2}$ occurs in the word, and it has $r = 2$ boundary circles by item 1. For such a surface the two relations of item 2 hold, with $g$ its genus and $b_1$ the rank of its first homology. So this surface has genus $\ell$ and first Betti number $2\ell + 1$.
 
-*depending solely on the fundamental spinor-strand count $m_{\mathrm{matter}}$ and remaining invariant under adjoining all $n - 1$ spin-$1$ photon curls on $e_n$ and all $\ell$ internal full twists. Over $\mathbb{Z}$, this assigns $-1$ (fermion) to $e_1 \in B_3$ (both $V_{1/2}$ hook and $V_{3/2}$ quartet channels of $V_{1/2}^{\otimes 3}$), to every excited shell $e_n$, to individual quarks ($m_{\mathrm{matter}} = 3$), to three-component Borromean nucleons ($3$ quarks or $9$ sub-strands), and to ${}^3\mathrm{He}$ / ${}^3\mathrm{H}$ ($9$ or $27$), while assigning $+1$ (boson) to spin-$1$ photons ($m_{\mathrm{matter}} = 0$), quark–antiquark mesons ($6$), ${}^2\mathrm{H}$ ($6$ or $18$), and ${}^4\mathrm{He}$ ($12$ or $36$).*
+**The modules.** For generic $q$ the admissible triples are the Clebsch–Gordan rule for the irreducible $U_q(\mathfrak{sl}_2)$-modules \cite{kassel1995}: $V_j$ is a summand of $V_{j_1} \otimes V_{j_2}$ exactly when $2j$ is admissible for $2j_1, 2j_2$. So every summand of $V_{1/2}^{\otimes m}$ tensored with integer-spin modules has sign $(-1)^m$, which is read as its $2\pi$-rotation sign \cite{reshetikhin-turaev1990}.
+
+**Reading: particles and nuclei.** Counting spin-$1/2$ strands gives $-1$ for $e_1$ and every $e_n$ ($m = 3$), for a quark ($3$), for a nucleon ($3$ or $9$) and for ${}^3\mathrm{He}$ and ${}^3\mathrm{H}$ ($9$ or $27$). It gives $+1$ for the photon ($0$), a meson ($6$), ${}^2\mathrm{H}$ ($6$ or $18$) and ${}^4\mathrm{He}$ ($12$ or $36$). Internal full twists do not change the strand count. The strand counts are the model's assignments.
