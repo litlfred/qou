@@ -2,13 +2,13 @@
 # 95jh
 $schema: bean/1.0.0
 title: 'Three unused placeholder definitions left in the braid and knot Lean files'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-06-22T02:25:51Z
-updated_at: 2026-12-31T22:33:52Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-5p7n
 ---
 
@@ -61,3 +61,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2026-12-31 (b9cj sweep qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV): re-measured on main. All three defs are still present (Demazure.lean:7, TritiumWitness.lean:51, DeuteronWitness.lean:51), and HeckeAlgebra.lean:9 still imports Demazure. Not done; binning needs an owner card, as the body says.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-ncxf`). Verified on `main 636d864766` (2026-12-27): all five TODO markers and legacy `QOU/BraidKnot` stubs are gone.

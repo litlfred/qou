@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T11:29:16Z
-updated_at: 2026-12-15T11:57:42Z
-parent: qou-cdx1
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-9nd1
 ---
 
 Parent: qou-cdx1. Split out of qou-cds2, which migrated pyhecke's mpmath path to

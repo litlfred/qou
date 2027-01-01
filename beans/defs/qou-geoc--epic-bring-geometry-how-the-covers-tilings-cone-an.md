@@ -8,7 +8,7 @@ priority: high
 tags:
     - bring-geometry
 created_at: 2026-12-27T04:20:00Z
-updated_at: 2026-12-27T15:30:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: b9cj
 targets:
     - 'conj:klein-bring-icosahedral-bridge'
@@ -140,3 +140,8 @@ This epic is the one place that lists every connection, its status, the routes t
 ## Done when
 
 Every row of the first table is proved, cited with its source read, or recorded as a named choice; every conflict is settled; and the pictures (qou-geos) are placed.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Merged Bring-surface/cochain/homological-code/q-6j slice of completed session `qou-qrrb` (PR #9428 ported in #9513): `qou-0lqx`, `qou-b7fc`, `qou-mqfl`, `qou-r43g`, `qou-sscx` (intact), `qou-xg15`.
+- Re-homed Bring/Lorenz hyperbolic volume gaps `qou-lz7k` and `qou-lz9c` from retired handover `qou-s028`.

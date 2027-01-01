@@ -2,12 +2,12 @@
 # qou-1oif
 $schema: bean/1.0.0
 title: S_n / Specht / SYT / RSK residuals (programme sp00 completed)
-status: todo
+status: scrapped
 type: epic
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:06Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-59vq
 ---
 
@@ -57,3 +57,7 @@ Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25
 
 ## 2026-12-25 — epic goal re-checked, stays open (thread "Drain work items on epics")
 All children are closed. The epic names 'residuals' of programme sp00 without listing them, so main gives nothing to check it against. It needs a re-scoped list of residuals, or the owner scrapping it.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-59vq`). All 18 child items already closed (`17 completed, 1 scrapped`); Dec-25 auditor noted unspecified residuals. Note merged into `qou-59vq` and empty shell scrapped.

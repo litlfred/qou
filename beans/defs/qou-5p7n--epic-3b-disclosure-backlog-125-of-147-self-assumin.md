@@ -2,7 +2,7 @@
 # qou-5p7n
 $schema: bean/1.0.0
 title: 'EPIC: §3b disclosure backlog — 125 of 147 self-assuming projections lack the disclosure sentence'
-status: in-progress
+status: scrapped
 type: epic
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - vacuity
     - issue-2472
 created_at: 2026-08-10T01:47:52Z
-updated_at: 2026-12-07T14:20:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: b9cj
 ---
 
@@ -60,3 +60,7 @@ Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25
 Claimed by the b9cj milestone sibling. Re-measured on main e38f29984 with `folio/pipeline/lean-vacuity-axiom-audit.ts`: 70 `proof-no-self-assuming-projection` hits (was 147); about 32 have no disclosure in the docstring. Adding the disclosure sentence (docstring only; no statement, kind or proof changes).
 
 2026-12-07: PR https://github.com/litlfred/qou/pull/12876 (issue #12875) adds the disclosure sentence to 24 of the 25 undisclosed exempt hits (docstring only). Remaining: the 10 counted hits, which are a defect question, not a disclosure one; audit `docs/audits/2026-12-07-5p7n-disclosure-remeasure.md`.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-ncxf`). Aug-2026 §3b disclosure campaign superseded; summary and 4 open Lean items (`cnd4`, `qou-1n7g`, `qou-9w89`, `qou-yl86`) merged into `qou-ncxf`, and resolved placeholder item `95jh` completed.

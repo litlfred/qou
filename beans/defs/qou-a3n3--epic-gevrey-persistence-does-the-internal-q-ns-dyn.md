@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-07-25T03:32:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: b9cj
 targets:
     - 'def:qns-unit-layers'
@@ -311,3 +311,8 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Consistent with the 2026-11-21 Part A (the energy-small class diverges as q -> 1+). "Leray" here is the Leray energy inequality, not the DSS profile, so the 2026-11-22 Galerkin dead end does not touch it.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Merged `qou-i6e2` (Nov-25 q-NS fluid/holography session, 11 completed items; remaining DEC Stokes task `qou-4k93` moved here).
+- Merged fluid/q-NS/XXZ slice of completed session `qou-qrrb` (PR #9428 ported in #9513): live items `qou-0nqs` ($\nu_q = \hbar_q/2$), `qou-a9s4`, `qou-n7bq`, `qou-7k15`, `qou-wm01` re-homed here intact.

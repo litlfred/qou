@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T18:28:32Z
-updated_at: 2026-11-29T10:25:20Z
-parent: qou-5p7n
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-ncxf
 ---
 
 Per AGENTS.md 3b/3b-cond; sorry only with -- Ref:.

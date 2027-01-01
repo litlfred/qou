@@ -2,11 +2,11 @@
 # qou-j79y
 $schema: bean/1.0.0
 title: 'EPIC [Q-Drain-2]: Proof Vacuity, Triviality Oracle & Blind Round-Trip Audit Remediations'
-status: in-progress
+status: scrapped
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:45Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-ncxf
 blocking:
     - qou-xip2
@@ -58,3 +58,7 @@ Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old p
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-rtxm.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-ncxf`). Temporary 2026-11-23 `Q-Drain-2` batch shell retired; notes and live task `qou-ja3t` merged into `qou-ncxf`.

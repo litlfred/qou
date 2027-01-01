@@ -2,14 +2,14 @@
 # qou-pddf
 $schema: bean/1.0.0
 title: Formalize citation-justified conjecture classes to Lean (published papers ≠ infallible)
-status: todo
+status: scrapped
 type: epic
 priority: normal
 tags:
     - formalization
     - conjecture-discipline
 created_at: 2026-08-01T19:00:16Z
-updated_at: 2026-12-23T03:24:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: b9cj
 ---
 
@@ -37,3 +37,7 @@ Two more citation-only classes proved. `LittlewoodMertens`: for every Dirichlet 
 2026-12-23 (lane: open conjectures). Three more cited classes are now proved in Lean, saved on local branches and offered to the owner on one card with Haberland (#17888): Koblitz–Ogus criterion (#17914, class DeligneKoblitzOgus removed); Gauss-sum criterion (#17932): the class StickelbergerTateType was FALSE (F_16, N = 5, m = [1/5] − 3[2/5]) and is replaced by a proved criterion over integral domains; Gross–Koblitz formula (#17959, class GrossKoblitz removed, MoritaGamma.gaussSum_eq in QOU/Transcendental/MathlibExt/GrossKoblitz/). Patch: /mnt/project-files/open-conjectures-lane/koblitz-ogus-stickelberger-grosskoblitz.patch. Standard axioms only.
 
 - 2026-12-23 (thread "Prove cited information and knot results in Lean"): on main through PR #18092: Freedman-Larsen-Wang density, modularity and Verlinde formulas. PR #18155: quantum determinant and O_q(SL_n) for every n, and the twist of symmetric powers (the classes Sl2CasimirTwist and WeightTwist are now derived).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-pcit`). Standing policy merged into active `qou-pcit` (`provedIn` Lean formalisation epic, 81+ open items); redundant 0-child wrapper deprecated.

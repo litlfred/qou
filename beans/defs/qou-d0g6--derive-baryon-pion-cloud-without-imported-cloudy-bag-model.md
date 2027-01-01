@@ -5,7 +5,7 @@ title: "Derive baryon octet/decuplet pion-cloud splitting & negative GMO from QO
 status: in-progress
 type: task
 priority: high
-parent: qou-s028
+parent: qou-qs0e
 tags:
   - mass
   - baryons
@@ -13,7 +13,7 @@ tags:
   - conditional-input
   - f-table
 created_at: 2026-12-30T13:20:00Z
-updated_at: 2026-12-30T13:20:00Z
+updated_at: 2027-01-01T05:18:00Z
 ---
 
 ## Conditional / External Input Audit

@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-12-31T22:28:47Z
-parent: qou-qrrb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-geoc
 ---
 
 Statement: (a) the closed Bring surface code has logical space H_1(Bring; Z2) of dimension 8, identified with the 8 harmonic 1-cochains (over Q) of bring54_cochain_complex_probe; (b) the universal-cover {5,4} HaPPY code descends to the quotient only without its boundary isometry. Source: pastawski2015 §3 pp. 8-11 Thm 1 ({5,4} pentagon code), §4.1 pp. 11-13. Derived: the k = 8 identification is the cellular homology of the exact map; d_Z = 6 and d_X = 4 are measured. Lean candidate: the GF(2) rank statement on the explicit incidence matrices (decide / norm_num on 24x60). Scope: no perfect tensors in QOU; a closed surface has no boundary.

@@ -6,8 +6,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-25T15:52:43Z
-updated_at: 2027-01-01T04:30:00Z
-parent: qou-qrrb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-a3n3
 targets:
     - 'rem:schrodinger-jet-coaction'
     - 'rem:madelung-fluid'

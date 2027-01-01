@@ -9,8 +9,8 @@ tags:
     - migration
     - tools
 created_at: 2026-10-04T16:35:45Z
-updated_at: 2026-12-27T14:45:00Z
-parent: qou-k3er
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-n4r9
 ---
 
 From the TOOLS migration analysis (2026-10-04), story T13. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.

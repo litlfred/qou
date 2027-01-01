@@ -5,14 +5,14 @@ title: "Derive g_A lower-Dirac fraction P_L (3 Q_A + 4 P_L = 3) from QOU postula
 status: todo
 type: task
 priority: high
-parent: qou-s028
+parent: qou-wk5c
 tags:
   - beta-decay
   - derivation-gap
   - conditional-input
   - f-table
 created_at: 2026-12-30T13:08:00Z
-updated_at: 2026-12-31T15:35:00Z
+updated_at: 2027-01-01T05:18:00Z
 ---
 
 ## Conditional / External Input Audit

@@ -2,13 +2,13 @@
 # qou-zf5a
 $schema: bean/1.0.0
 title: Derive a dispersion (London) interaction between molecules
-status: in-progress
+status: scrapped
 type: task
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-27T12:55:19Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-zfe5
 ---
 
@@ -54,3 +54,7 @@ Batch 1 is approved and open as litlfred/qou#20527, with the merge manager.
 
 ## 2026-12-27 12:55Z
 Batch 1 (litlfred/qou#20527) is merged.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-zfm0`). Deferred with parent `qou-zfe4..6` per owner Option B (2027-01-01); benchmark scope & London-dispersion blocker preserved in `qou-zfm0`.

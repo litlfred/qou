@@ -5,7 +5,7 @@ title: "Derive MuonModularSaddleScreeningPremise (unit Stokes multiplier S_inst 
 status: in-progress
 type: task
 priority: high
-parent: qou-s028
+parent: qou-afb0
 tags:
   - mass
   - muon
@@ -13,7 +13,7 @@ tags:
   - conditional-input
   - f-table
 created_at: 2026-12-30T13:08:00Z
-updated_at: 2026-12-30T13:08:00Z
+updated_at: 2027-01-01T05:18:00Z
 ---
 
 ## Conditional / External Input Audit

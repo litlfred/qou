@@ -2,11 +2,11 @@
 # qou-5bkr
 $schema: bean/1.0.0
 title: 'Session: prepare qou for public release (PR #9194)'
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-23T21:14:50Z
-updated_at: 2026-12-27T15:00:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-5vkl
 ---
 
@@ -39,3 +39,7 @@ Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics 
 ## 2026-12-27T15:00:00Z — thread "Drain stability epic, fourth sibling"
 
 The repo is public (owner 2026-12-27: "It is open now"); this epic's name is stale. qou-vluq completed. Only qou-1o0d and qou-hdgf remain, both parked as draft until qou-5vkl closes.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-ufju`). PR #9194 rebase-merged (2026-11-23); summary and 2 owner-deferred release drafts (`qou-1o0d`, `qou-hdgf`) moved under `qou-ufju`.

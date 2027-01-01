@@ -2,13 +2,13 @@
 # qou-iv9f
 $schema: bean/1.0.0
 title: "JetHorizonTransfer.transfer INSTANCE = the counting→decision wall. Constructing it = proving P≠NP. Decompose: formalize degree-graded jet structure (A₀/A₁, horizon ideal \U0001D525); the NP-witness≡deg≥1 / P-answer≡deg-0 identification is the irreducible open bridge (no Mathlib P/NP; natural-proofs barrier). HONEST WALL — do not fabricate instance"
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:29:22Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-b1je
 ---
 
@@ -31,3 +31,7 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qou-b1je` (P≠NP-in-QOU) per owner Option B (2027-01-01); key technical summary preserved in `b9cj` and `folio/speculative-open-problems/`.

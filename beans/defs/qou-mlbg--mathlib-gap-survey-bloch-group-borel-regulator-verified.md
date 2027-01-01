@@ -2,7 +2,7 @@
 # qou-mlbg
 $schema: bean/1.0.0
 title: 'Mathlib gap SURVEY (verified): Bloch group, Borel regulator, polylogarithm — and why Route 9 is not formalizable'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - mathlib-gap
     - bloch-group
 created_at: 2026-08-07T18:05:00Z
-updated_at: 2026-11-29T10:26:08Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-n4nr
 ---
 
@@ -171,3 +171,7 @@ Bloch / Borel-regulator side belongs to the sibling thread "Work dilogarithm and
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-frv1`). Verified Mathlib gap survey (Bloch group/Borel regulator/polylog) complete; key finding merged into `qou-frv1`.

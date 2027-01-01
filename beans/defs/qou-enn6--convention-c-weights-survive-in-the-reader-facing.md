@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T19:55:48Z
-updated_at: 2026-12-15T12:33:21Z
-parent: qou-cdx1
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-9nd1
 ---
 
 Found 2026-08-30 draining `qou-58zw`'s tolerance-floor audit. The producer

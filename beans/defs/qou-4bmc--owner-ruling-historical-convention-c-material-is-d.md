@@ -2,13 +2,13 @@
 # qou-4bmc
 $schema: bean/1.0.0
 title: 'OWNER RULING: historical convention-C material is deprecated and leaves the corpus; audit-only'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T19:33:50Z
-updated_at: 2026-12-15T12:33:25Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-cdx1
 ---
 
@@ -166,3 +166,7 @@ Checked, stays open: its work is not a site count the audits close (a detector t
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-9nnz`). Owner ruling 2026-08-10 (historical convention-C material deprecated, audit-only) enacted and preserved in `qou-9nnz`.

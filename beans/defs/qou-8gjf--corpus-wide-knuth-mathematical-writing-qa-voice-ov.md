@@ -3,10 +3,10 @@
 $schema: bean/1.0.0
 title: Corpus-Wide Knuth & Trent Mathematical Writing QA, Voice Overlay (K1-K20), and Authoring Audit Sweep (post folio-assistant-sci#294)
 status: todo
-type: epic
+type: task
 priority: normal
 created_at: 2026-12-10T00:31:49Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-mub3
 ---
 

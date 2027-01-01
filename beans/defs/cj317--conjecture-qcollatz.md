@@ -2,13 +2,13 @@
 # cj317
 $schema: bean/1.0.0
 title: 'Conjecture carrier: QCollatz (QCollatz.lean) — §3b, famous-open (aspirational §3b encoding)'
-status: todo
+status: scrapped
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-11-29T10:23:35Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qcz14
 ---
 
@@ -41,3 +41,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22, re-measured on main (thread "Make the conjecture carriers honest statements", via the drain manager)
 The carrier is now an honest class with no instance and no code-level sorry, so the "instance := sorry" this bean describes no longer exists. The file path above is stale: carriers moved (for example He4DemandClosure is now in QOU/Confinement/NuclearOperatorRegimes.lean, and QCollatz is in the collatz_* files under QOU/Observations). What remains is the open research conjecture itself, which moves forward only through a genuine derivation.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qcz14` (q-Collatz) per owner Option B (2027-01-01); conjecture summary preserved in `b9cj` and `folio/speculative-open-problems/`.

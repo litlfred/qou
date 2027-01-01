@@ -11,7 +11,7 @@ tags:
     - handoff
     - stability
 created_at: 2026-12-14T11:30:00Z
-updated_at: 2026-12-22T09:31:15Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-5vkl
 ---
 
@@ -40,3 +40,8 @@ Process docs: cat-harness skill `swarm-handover-work-item` and its BPMN, linked 
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-5vkl; children unchanged.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Retired Dec-01 continuity handover `qou-s028` (all 12 real physics derivation tasks re-homed to their topical epics `qou-wk5c`, `qou-afb0`, `qou-qs0e`, `qou-v2g2`, `qou-geoc`, `qou-e5dy`).
+- Retired Nov-23 backlog-drain umbrella `qou-xip2` (its 2 live GitHub-issue clusters moved to `qou-9nnz` [`qou-9f1c`] and `qou-1qhv` [`qou-nr6r`]).

@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 related: [qou-h0v1, qou-rbib]
 parent: qou-rtxm
 targets:
@@ -155,3 +155,8 @@ Per owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all fl
 | `qou-pcg3` | 23 | Cited Lean formalisation: SU(2), Hecke, torus knots & surreals (elxh..elyd) |
 | `qou-pcg4` | 6 | Cited Lean formalisation: Bring surface, hyperbolic volume & geometry |
 | `qou-pcg5` | 8 | Cited Lean formalisation: Algebraic foundations, crystals, homology & number fields |
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Merged `qou-pddf` standing policy: citation-only conjecture classes are interim under §3b and stay tracked here until formalized in Lean (never axiomatized as proved).
+- Merged `qou-d61a` (`formalise-literature-result` process): core BPMN workflows (`formalise-literature-result.bpmn`, `generalise-literature-result.bpmn`), `literature-verdict` schema/tests, `cited-result-audit` tools, skills, and 5-locale translations are shipped in `litlfred/folio-assistant-sci`; the 6 downstream FLR follow-up tasks (`qou-awow`, `qou-j5xf`, `qou-jje1`, `qou-trbh`, `qou-vlt7`, `qou-wm8a`) are preserved under `qou-pcg5`.

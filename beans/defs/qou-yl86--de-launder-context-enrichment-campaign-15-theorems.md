@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T19:20:09Z
-updated_at: 2026-11-29T10:24:23Z
-parent: qou-5p7n
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-ncxf
 ---
 
 ## Round 89 Formalization (`litlfred/qou#8474`)

@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-08-26T04:22:51Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-10v9
 ---
 
@@ -198,3 +198,7 @@ Per owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all fl
 | `qou-avg2` | 7 | Attack-vector queue: Stokes constants (A_omega), DT counts & Habiro modularity |
 | `qou-avg3` | 4 | Attack-vector queue: Cusp shape, boost & E0 tower |
 | `qou-avg4` | 3 | Attack-vector queue: Braid words, flavour split & GS infrastructure |
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Retired temporary 2026-11-23 `Q-Drain-6` batch shell `qou-rp3g`; preserved its `C1ConnectionAlgebraicIdentities.lean` / `StokesDTBPSBridge` notes and moved its 2 live tasks (`qou-f96s`, `qou-jk6t`) directly here.

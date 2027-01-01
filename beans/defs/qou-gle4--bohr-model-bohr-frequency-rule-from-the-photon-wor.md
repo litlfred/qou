@@ -5,8 +5,8 @@ title: 'Bohr model: Bohr frequency rule from the photon word'
 status: todo
 type: task
 created_at: 2026-12-15T13:37:08Z
-updated_at: 2026-12-15T13:37:08Z
-parent: qou-ktne
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-afb0
 targets:
     - 'conj:bohr-model-closure'
 ---

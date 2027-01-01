@@ -8,8 +8,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-27T20:52:47Z
-parent: qou-xip2
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-9nnz
 ---
 
 Actionable GitHub Issues cluster (`4` open issues on `litlfred/qou`).

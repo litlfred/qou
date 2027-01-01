@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T13:20:00Z
-updated_at: 2026-11-29T10:26:06Z
-parent: qou-5p7n
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-ncxf
 targets:
     - 'prop:transfer-matrix-level-independence'
     - 'conj:magic-numbers-bring'

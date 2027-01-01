@@ -2,13 +2,13 @@
 # qou-5h5x
 $schema: bean/1.0.0
 title: 'D4: convention-D completion — class B drained, class A (gram.py) documented blocked'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-14T16:21:57Z
-updated_at: 2026-12-15T12:33:21Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-cdx1
 ---
 
@@ -210,3 +210,7 @@ Checked, stays open: its work is not a site count the audits close (a detector t
 
 ## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
 Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-9nnz`). PR #4928 class-B drain complete; `gram.py` status preserved in `qou-9nnz` / `qou-9nd1`.

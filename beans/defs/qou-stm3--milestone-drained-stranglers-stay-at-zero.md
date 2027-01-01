@@ -2,13 +2,13 @@
 # qou-stm3
 $schema: bean/1.0.0
 title: 'Milestone: drained stranglers stay at zero (boundary, MathlibExt namespace, divided powers, AME2020)'
-status: todo
+status: completed
 type: epic
 priority: medium
 tags:
     - strangler
 created_at: 2026-12-11T14:50:00Z
-updated_at: 2026-12-22T09:31:07Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-stm0
 ---
 
@@ -25,3 +25,7 @@ Exit criteria:
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-stm0; children unchanged.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-stm0`). All four drained stranglers (`transcendental-boundary-audit`, `mathlibext-namespace-audit`, `divided-power-survey`, `ame2020-single-source`) reached 0 and are enforced by `strangler-ratchet-diff.py`; note preserved in `qou-stm0`.

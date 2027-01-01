@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-11-19T16:50:58Z
-updated_at: 2026-11-28T17:23:42Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-rtxm
 ---
 
@@ -35,3 +35,8 @@ Pass 3 done: 20 blocks at --offset 40 (population 408), four blind legs + my adj
 
 ## 2026-11-22 applicability review (owner instruction 2026-11-22; wave 2, session_01Qmmkt63qmS4AFFfqMq2Z2e)
 **APPLIES**: the audit is method-only; its verdicts compare Lean to text and do not depend on physics rulings. Pass 3 (#9136) restated 8 blocks on owner ruling. Premise check against docs/coordination/owner-rulings.md on main: the bean rests on no retired premise (photon form, trefoil electron, convention C, z=1 Q_β base, census selection, absolute mass, muon pin A, virtual photons, adopted quark charges).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Merged `qou-5p7n` (Aug-2026 §3b disclosure backlog; `95jh` verified resolved on `main`, remaining 4 Lean/honesty items `cnd4`, `qou-1n7g`, `qou-9w89`, `qou-yl86` moved here).
+- Merged `qou-j79y` (`Q-Drain-2` temporary batch shell retired; remaining Lean backing gap `qou-ja3t` moved here).

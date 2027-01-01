@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:33:20Z
-updated_at: 2026-12-22T19:01:27Z
-parent: qou-d61a
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-pcg5
 ---
 
 ## 2026-12-15 re-measure on main 088284e8f4 (T3-honesty drain, manager call; thread 'Pinpoint outstanding decay, binding and mass errors')

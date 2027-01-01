@@ -10,8 +10,8 @@ tags:
     - lorenz-knots
     - bring
 created_at: 2026-12-28T00:00:00Z
-updated_at: 2026-12-29T00:00:00Z
-parent: qou-s028
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-geoc
 ---
 
 From the probe in `computations/probes/lorenz_modular_knots/` and the audit `docs/audits/2026-12-27-bring-tilings-lorenz-modular-knots-volume.md` (issue #21080). These are the four hyperbolic Lorenz knots found among the words of length 11 or less. Their Jones polynomials are exact: the Temperley–Lieb Markov trace, cross-checked by a state sum. Their volumes come from SnapPy.

@@ -2,14 +2,14 @@
 # qou-n72n
 $schema: bean/1.0.0
 title: 'Epic: exact solutions — replace every numerical search behind a paper-cited value with an exact solution'
-status: todo
+status: completed
 type: epic
 priority: normal
 tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-sdx0
 ---
 
@@ -30,3 +30,7 @@ All children are completed. The second clause of 'Done when' (no paper-cited wit
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from epic `qou-sdx0` to nearest legal milestone ancestor `qou-stm0` (`epic` requires a `milestone` parent).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-sdx0`). All 14/14 child tasks completed; remaining standing exact-solution strangler enforcement continues under parent `qou-sdx0`.

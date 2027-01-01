@@ -2,11 +2,11 @@
 # qou-v57s
 $schema: bean/1.0.0
 title: 'The cusp shape parameter is INDEX-BLIND: tau_arch is not a function of the algebraic seed (scope-(b), pigeonhole)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-10-10T12:34:17Z
-updated_at: 2026-11-29T10:25:57Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-n4nr
 targets:
     - 'conj:shared-denominator-cusp-holonomy'
@@ -382,3 +382,7 @@ P3-related: P3 (PR #14569) derives the cusp holonomy/shape from the gluing data;
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-frv1`). Measurement complete (PR #7586: cusp shape parameter index-blind, scope-b pigeonhole); recorded in `qou-frv1`.

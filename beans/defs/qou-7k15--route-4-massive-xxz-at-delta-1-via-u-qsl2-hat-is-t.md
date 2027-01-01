@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-11-25T16:28:32Z
-parent: qou-qrrb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-a3n3
 ---
 
 Statement: at real q0 > 1 the TL / XXZ chain is in the massive phase; Jimbo-Miwa vertex operators, corner transfer matrices and q-KZ describe it. Test whether the convention-D TL quotient at q0 is that chain and whether q-KZ gives a usable continuum object. Source: granssamuelsson2020 §2.2 pp. 8-9 (q = e^{i gamma}), §2.4 pp. 10-11. Corpus: braids-and-knots/tl-is-the-xxz-chain.md and the KZ / Habiro q-difference material (grep first). Jimbo-Miwa not ingested. Overlaps the sibling #9415/#9430 Virasoro thread: coordinate.

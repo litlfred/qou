@@ -2,13 +2,13 @@
 # qou-mvsp
 $schema: bean/1.0.0
 title: 'Split MEQOU into five papers: Vol 0-3 and Annexes'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - reorg-2026-12-29
 created_at: 2026-12-29T20:55:00Z
-updated_at: 2026-12-29T22:55:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-5vkl
 related: [qou-v5c1, qou-estr, qou-es2v]
 ---
@@ -49,3 +49,7 @@ The Lean split thread moves library files into litlfred/mathlib4 and leaves one-
 2026-12-30 01:45Z: PR 21664 (issue 21655, stacked on 21640) is ready: five folders folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}, lean/ untouched at folio/quantum-observable-universe/lean. origin/main merged in; main's new chapter appendix-closed-access-index is Annex K. All five preflights pass, KG check passes, strangler clean. About 620 review sidecars had their md hash carried where the text differs only in link targets. Waiting on: cat-harness-tools PR 2777 + repin (qualified refterms, 2 simulator refs). Stacked on 21664: 21674 (gravity/stochastic to Vol 1), 21682 (measurement to Vol 0). Scripts: /mnt/project-files/meqou-split/. Still open: site/PDF per paper, Vol 1/2 intros, "Volume I/II/III" prose, README links.
 
 2026-12-30 04:01Z: PR 21664 merged (merge commit 1416b836a5). Five meqou-* papers are on main. Four ratchets (matrix-use, local-classical, strangler-dodge, half-power) now scan the meqou-* folders too (scripts/lib/paper_roots.py). Still open: the two simulator refs and the qualified refterms, which need folio-assistant#3249 re-pinned to cat-harness-tools >= 4eebc33 (PR 2777); site and PDF per paper; Vol 1/2 intros; "Volume I/II/III" prose; README links. Sibling stack 21674/21682/21687 rebasing onto main.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-mv01`). Five `meqou-*` paper folders landed on `origin/main` (PR #21664, `1416b836a5`); remaining per-paper site/PDF/link checklist preserved in `qou-mv01` under `qou-ufju`.

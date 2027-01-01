@@ -2,13 +2,13 @@
 # qou-s028
 $schema: bean/1.0.0
 title: 'Stability: Swarm & Merge-Manager Continuity Handover'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - stability
 created_at: 2026-11-24T08:06:16Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-swrm
 blocked_by:
     - qou-nt00
@@ -375,3 +375,7 @@ Session: https://claude.ai/code/session_0151ZZJy1AVkFZ7kVUxgipSw
 - Closed with evidence: `qou-cmii` (#9401, #9404 merged), `qou-ssf9` (trace done; residuals split to `qou-kvs7`).
 - `qou-mba8` is not mechanical and not ready. It is blocked_by `qou-qzvs` (still in-progress), it changes annex prose, and the owner's choice of structure is needed. The options brief exists on branch `claude/annex-mba-consolidation-options-20261123` (196f34d7152) with no PR. Recommendation: put that brief in front of the owner once qzvs lands.
 - Skipped as instructed (math or taken): slfm, pa4q, 2k68, rf43, zspc.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-swrm`). Dec-01 swarm handover wrapper closed; summary preserved in `qou-swrm` and all 12 real physics derivation tasks re-homed to their topical epics (`qou-wk5c`, `qou-afb0`, `qou-qs0e`, `qou-v2g2`, `qou-geoc`, `qou-e5dy`).

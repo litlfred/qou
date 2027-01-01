@@ -2,13 +2,13 @@
 # qou-wgta
 $schema: bean/1.0.0
 title: 'P0: convention-C excision is INCOMPLETE -- 174 py + 61 lean + tools/ Rust core + a shipped package still on C, incl. 3 hybrids and the registry itself'
-status: todo
+status: scrapped
 type: bug
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T12:42:32Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-cdx1
 ---
 
@@ -705,3 +705,7 @@ Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on 
 
 ## R3-C re-measure 2026-12-15
 Not re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-9nnz`). Superseded 2026-08-09 pre-migration snapshot (replaced by `docs/coordination/convention-d-migration-status.md` & `qou-9nd1`).

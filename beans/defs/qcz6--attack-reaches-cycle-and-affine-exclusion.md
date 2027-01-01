@@ -2,13 +2,13 @@
 # qcz6
 $schema: bean/1.0.0
 title: 'ATTACK: q-Collatz reaches_cycle convergence + affine (A≠1) cycle exclusion'
-status: todo
+status: scrapped
 type: feature
 priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:46:17Z
-updated_at: 2026-12-27T07:53:43Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qcz14
 targets:
     - 'conj:q-collatz'
@@ -65,3 +65,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-27 07:55Z reconcile suggestion (so(N) thread, on main 636d864766)
 Suggested to merge into qcz7, which covers the same convergence question.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qcz14` (q-Collatz) per owner Option B (2027-01-01); conjecture summary preserved in `b9cj` and `folio/speculative-open-problems/`.

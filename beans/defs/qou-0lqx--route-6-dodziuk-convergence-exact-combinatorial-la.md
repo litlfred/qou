@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:01Z
-updated_at: 2026-11-25T16:28:33Z
-parent: qou-qrrb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-geoc
 ---
 
 Statement: under S5-equivariant refinement of the Bring triangulation with geometric (cotan / circumcentric) weights, the discrete lambda_1 converges to the Laplace-Beltrami lambda_1 (Dodziuk). Compute exact or interval discrete lambda_1 for 2-3 refinements (start from the 240 (2,4,5) triangles); compare with the fortierbourque2023 LP brackets (§8.2 pp. 26-28, Table 3) and Cook's non-rigorous FreeFEM 1.9156 (float; do not treat as data). Note: the unit-weight lambda_1(Delta_0) = 2 is a different operator. Dodziuk not ingested.

@@ -3,10 +3,10 @@
 $schema: bean/1.0.0
 title: 'Lead tracker: basis-free confinement level, ribbon twist jets, braided Cartan (PR 13853)'
 status: in-progress
-type: epic
+type: task
 priority: normal
 created_at: 2026-12-12T16:24:24Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-sm8w
 ---
 

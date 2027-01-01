@@ -2,13 +2,13 @@
 # qou-t7az
 $schema: bean/1.0.0
 title: 'RELATED-WORK + ROAST: McPhail-Snyder 2601.05136 diagrammatic state integrals vs the qnnq braid->data gap — verdict: relocates the gap, does NOT close it (ρ is an INPUT; k∈Z^E is SUMMED not selected; root-of-unity/fibre object, not q₀; targets Volume Conjecture not c₃)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T18:52:13Z
-updated_at: 2026-12-15T14:30:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-n4nr
 ---
 
@@ -100,3 +100,7 @@ Grouped on theme card C (other math) for the owner. (thread "Draw the nine paper
 ## Re-check 2026-12-15
 
 Literature re-check 2026-12-15: arXiv 2601.05136 is now v3 (2026-11-25). The abstract still says Z_N^psi(K, rho, mu) takes the representation rho as an input, rewrites the state sum as contour integrals over a space of hyperbolic structures, and leaves exponential growth (Volume Conjecture asymptotics) unproved. The bean title's verdict stands: it relocates the braid-to-data gap and does not close it. Source: https://arxiv.org/abs/2601.05136.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-frv1`). Related-work assessment of McPhail-Snyder 2601.05136 complete; verdict merged into `qou-frv1`.

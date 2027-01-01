@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T19:27:04Z
-updated_at: 2026-11-29T10:25:58Z
-parent: qou-cdx1
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-9nd1
 targets:
     - 'prop:gram-matrix-h3-symbolic'
     - 'prop:spectrahedral-phase-collapse'

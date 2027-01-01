@@ -9,7 +9,7 @@ tags:
     - quantum-pressure
     - gist-triage
 created_at: 2026-12-08T14:04:34Z
-updated_at: 2026-12-22T09:31:09Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-0uga
 ---
 
@@ -20,3 +20,7 @@ Verified references for the open formalisation beans were added in PR https://gi
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-0uga; children unchanged.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Consolidated duplicate gist `35e9fe5c` review wrapper `qou-lcdm` into `qou-o9iw`; all 6 children (`qou-84z7`, `qou-9a1x`, `qou-kblq`, `qou-o9um`, `qou-ugl9`, `qou-uk3z`) preserved here.

@@ -3,13 +3,13 @@
 $schema: bean/1.0.0
 title: 'EPIC: Size of theta_QCD: exactly zero or bounded'
 status: in-progress
-type: epic
+type: task
 priority: high
 tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-sm8w
 targets:
     - 'def:sector-labelled-mass'

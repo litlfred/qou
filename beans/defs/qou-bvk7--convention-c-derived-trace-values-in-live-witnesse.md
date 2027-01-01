@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T12:49:41Z
-updated_at: 2026-12-15T12:33:20Z
-parent: qou-cdx1
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-9nd1
 ---
 
 Parent: qou-cdx1. Surfaced while resolving qou-uabo; distinct from qou-pvem,

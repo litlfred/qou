@@ -12,8 +12,8 @@ tags:
     - "5_2"
     - reorg-2026-10-04
 created_at: 2026-08-09T19:15:46Z
-updated_at: 2026-11-29T10:25:51Z
-parent: qou-n4nr
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-frv1
 ---
 
 **Why this bean exists.** The figure-eight volume conjecture is *machine-proved in this

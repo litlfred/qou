@@ -9,7 +9,7 @@ tags:
     - platform
     - migration
 created_at: 2026-09-26T11:18:14Z
-updated_at: 2026-12-07T16:10:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-5vkl
 ---
 
@@ -83,3 +83,7 @@ Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25
 
 ## 2026-12-07 — picked up (session https://claude.ai/code/session_01Qmmkt4s47BGsjsqQdA34Se, thread "Finish the cat-harness migration")
 Owner (project chat, 2026-12-07): "keep draining stability ... what open gaps still? launch agents dedicated". Open children re-triaged: 15 todo → p7z5 closed today; bnq7 moving (qou-private#9, qou#12948); mechanical stories next (s12u re-measure, pjfi, 4rhu, feso, 2dsk classify-only); owner-scope items put to the owner on one card (j34j/6r66, mp5u, dma0, 9iks, 1yul, 7ko6, bje0). Also carries the qou-306p detangler stubs (cat-harness-tools#2648).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Collapsed the 4 tiny Oct-2026 migration sub-epic wrappers (`qou-5lsb` content/sidecars, `qou-7vh1` skills/rulings, `qou-ahxm` Lean content nodes, `qou-k3er` computations/Tool nodes) directly into `qou-n4r9`; all 7 remaining live migration tasks (`qou-ghum`, `qou-36aa`, `qou-1f1w`, `qou-ag7m`, `qou-qg1u`, `qou-6u3n`, `qou-co63`) are preserved directly under `qou-n4r9`.

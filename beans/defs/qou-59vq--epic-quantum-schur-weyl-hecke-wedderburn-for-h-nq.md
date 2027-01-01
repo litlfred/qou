@@ -6,7 +6,7 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-08-02T19:32:20Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-rtxm
 ---
 
@@ -124,3 +124,7 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-12-03 — tracker drain (thread "Drain the bean tracker", session https://claude.ai/code/session_0151ZZJypLeTKo9DvKHHZBmx)
 
 Epic status in-progress -> todo. Epic itself not updated since before 2026-11-25, and after this drain it has no in-progress child (qou-n4r9's only one, qou-kb8t, was closed in the same drain). Its open children are unchanged and still open. Set back to in-progress when someone picks the epic up.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Retired empty residual shell `qou-1oif` ($S_n$/Specht/SYT/RSK residuals, 17/18 completed, 1 scrapped; `QOU.Foundations.IsotypicBlockSpolyLaurentHolonomy` landed in PR `#8276`).

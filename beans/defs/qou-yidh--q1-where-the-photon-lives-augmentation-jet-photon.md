@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T10:30:31Z
-updated_at: 2026-12-22T11:00:00Z
-parent: qou-y2o9
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-afb0
 targets:
     - 'prop:photon-augmentation-jet'
     - 'prop:photon-response-determines-q'

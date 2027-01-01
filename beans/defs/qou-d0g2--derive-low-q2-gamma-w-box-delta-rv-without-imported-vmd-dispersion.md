@@ -5,14 +5,14 @@ title: "Derive low-Q^2 inner gamma-W box Delta_R^V from QOU postulates without i
 status: todo
 type: task
 priority: high
-parent: qou-s028
+parent: qou-wk5c
 tags:
   - beta-decay
   - derivation-gap
   - conditional-input
   - f-table
 created_at: 2026-12-30T13:08:00Z
-updated_at: 2026-12-31T15:35:00Z
+updated_at: 2027-01-01T05:18:00Z
 ---
 
 ## Conditional / External Input Audit

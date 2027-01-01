@@ -10,8 +10,8 @@ tags:
     - canonical-lift
     - volume-conjecture
 created_at: 2026-12-28T00:00:00Z
-updated_at: 2026-12-28T00:00:00Z
-parent: qou-s028
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-geoc
 ---
 
 Owner question (2026-12-27): can tilings of Bring's surface give hyperbolic volume and connect to Jones polynomials, the Markov trace and the volume conjecture? Torus-knot complements, and every Seifert-fibred manifold built from Bring, have volume 0 (docs/audits/2026-12-05-non-hyperbolic-knots-su2-bring.md).

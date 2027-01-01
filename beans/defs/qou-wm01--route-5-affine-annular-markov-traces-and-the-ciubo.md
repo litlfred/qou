@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:28:00Z
-updated_at: 2026-11-25T16:28:32Z
-parent: qou-qrrb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-a3n3
 ---
 
 Statement: does the density theorem (trace map injective on the cocenter for admissible q) say anything about the annular / affine braid closures and Markov traces in the corpus? q0 is admissible (Def 6.5, §6.3, pp. 14-15: infinite order). Source: ciubotaru2014 §1.2 pp. 2-4 Thm 1.1, §1.3 p. 4 Thm 1.3. Scope: affine Hecke only; finite H_n(q0) is semisimple. Sibling #9415 owns the cocenter thread: coordinate before formalising.

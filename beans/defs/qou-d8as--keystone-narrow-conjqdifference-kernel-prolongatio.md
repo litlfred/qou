@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-19T18:18:17Z
-updated_at: 2026-11-29T10:26:00Z
-parent: qou-n4nr
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-frv1
 targets:
     - 'conj:qdifference-kernel-prolongation-symbol'
 ---

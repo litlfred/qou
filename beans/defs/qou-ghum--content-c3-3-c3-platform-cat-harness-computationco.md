@@ -10,8 +10,8 @@ tags:
     - content
     - upstream-fa
 created_at: 2026-10-04T16:35:55Z
-updated_at: 2026-12-27T14:45:00Z
-parent: qou-5lsb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-n4r9
 ---
 
 From the CONTENT migration analysis (2026-10-04), story C3. Full report: docs/audits/2026-10-04-workplan-and-migration/CONTENT_report.md.

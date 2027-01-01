@@ -3,11 +3,11 @@
 $schema: bean/1.0.0
 title: Pre-Transcription & Functor-Boundary Lean/Paper Strangulation (T0..T4 Bruguières–Bressler + T5 Archimedean Boundary Organization)
 status: todo
-type: epic
+type: task
 priority: high
 created_at: 2026-12-08T21:51:01Z
-updated_at: 2026-12-22T09:31:08Z
-parent: qou-stm0
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-stm1
 ---
 
 Epic under Stability milestone `qou-5vkl` governing the 6-stage Functor-Boundary Organization (`T0..T5`) across both the Lean library (`folio/quantum-observable-universe/lean/QOU/`) and upfront paper exposition (Ch. 0, Ch. 2, App. G):

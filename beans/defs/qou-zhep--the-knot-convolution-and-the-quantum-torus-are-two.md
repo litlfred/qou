@@ -2,13 +2,13 @@
 # qou-zhep
 $schema: bean/1.0.0
 title: The knot convolution and the quantum torus are two layers with no morphism between them (44 files vs 9, zero overlap)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T10:28:53Z
-updated_at: 2026-11-29T10:24:05Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-n4nr
 targets:
     - 'conj:isospin-from-canonical-bowtie'
@@ -79,3 +79,7 @@ No change. The latest note above points at batch PR #8238, which is still open a
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-frv1`). Corpus measurement complete (2026-09-04: 44 vs 9 files, zero morphism overlap); recorded in `qou-frv1`.

@@ -2,13 +2,13 @@
 # qou-hrom
 $schema: bean/1.0.0
 title: 'NEXT (bridge x new infra): (1) wire MagnitudeTraceCommutator.trace_comp_conjOp -> the bridge''s haltsObserved_of_halts converse-failure (obs=tr_M conjugation-invariant => observed-halting can''t separate conjugate states = the lossy shadow, the ALGEBRAIC reason observable easy/halting hard). (2) The shared descent measure mu on the Skein len-filtration is the JOINT q-Collatz + q-NS wall (regular_and_halts_of_len_orbit_descent); P-vs-NP = same descent + poly rate. Formalize a candidate mu ([2]_q-adic valuation) as the one-missing-lemma for both legs. Honest: don''t conflate q-NS(magnitude) with P-vs-NP(quantifier).'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T15:42:49Z
-updated_at: 2026-12-22T13:40:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qcz14
 ---
 
@@ -40,3 +40,7 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 ## 2026-12-22 (drain lane B1, https://claude.ai/code/session_01Qmmkt7ncJ28xZtYxXPmZax)
 
 Item (1) is done on main: `haltsObserved_relabel_iff`, `obs_iterate_relabel` and `trace_obs_collapses_conj` (`QOU/InformationTheory/SkeinShadowConjInvariance.lean`), recompiled today, standard axioms at most. Only item (2), a descent measure on the length filtration, is left; it is open mathematics.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qcz14` (q-Collatz) per owner Option B (2027-01-01); conjecture summary preserved in `b9cj` and `folio/speculative-open-problems/`.

@@ -2,13 +2,13 @@
 # qou-151z
 $schema: bean/1.0.0
 title: 'PROBE B: the non-algebraic leg (algebrization barrier) — the Millennium-hard clause'
-status: todo
+status: scrapped
 type: task
 priority: deferred
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:21:00Z
-updated_at: 2026-11-29T10:25:27Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-b1je
 ---
 
@@ -25,3 +25,7 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qou-b1je` (P≠NP-in-QOU) per owner Option B (2027-01-01); key technical summary preserved in `b9cj` and `folio/speculative-open-problems/`.

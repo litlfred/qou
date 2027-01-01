@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T10:30:32Z
-updated_at: 2026-11-29T10:24:52Z
-parent: qou-y2o9
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-afb0
 ---
 
 2026-11-25: observable layer audible from 1-photon response under D (audible_q); states not audible (cocenter; mutants share HOMFLY); S5 has no Gassmann pair; Bring Laplace isospectrality OPEN. PR #9415.

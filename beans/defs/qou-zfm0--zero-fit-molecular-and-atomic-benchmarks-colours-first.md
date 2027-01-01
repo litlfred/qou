@@ -9,7 +9,7 @@ tags:
     - zero-fit-benchmarks
     - github-issue
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-22T11:22:39Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-10v9
 targets:
     - 'prop:rydberg-scale-balance'
@@ -50,3 +50,13 @@ dataset licence field on download.
 
 
 Also tracks GitHub issue https://github.com/litlfred/qou/issues/13849 (#13849: Molecular colours: electronic transition energies (polyene, carbonyl family, diatomic bands), preregistered), linked 2026-12-22 when the owner chose "File all of them".
+
+## Pass-2 Deferred / Future Benchmarks (2027-01-01, Owner Option B)
+
+Active zero-fit benchmark epics remain **`qou-zfe1`** (colours of H, H2O, O/O2, C), **`qou-zfe2`** (NIST ASD atomic levels), and **`qou-zfe3`** (HITRAN rovibrational lines). The following three speculative chemistry/chromatography epics were merged here and deprecated (`scrapped`) until dispersion/solvation is derived:
+
+| Deprecated Epic | Children Archived | Dataset & Deferred Scope / Blocker |
+|---|---|---|
+| `qou-zfe4` | `qou-zf4b` | NIST CCCBDB (SRD 101) AXnEm geometries & organic-toolbox enthalpies (conditional on `conj:organic-gb-confinement-toolbox-hypothesis`; H2S sp3/pure-p switch selected, bond lengths unpredicted). |
+| `qou-zfe5` | `qou-zf5a`, `qou-zf5b` | NIST WebBook Kovats alkane retention indices (`I_x - I_y` on squalane; C6 isomer elution-order sign test). Blocked on deriving intermolecular London dispersion (`C_6` / polarizability ratios) and finite-$T$ solvation free energy (`qou-zf5a`). |
+| `qou-zfe6` | `qou-zf6a` | METLIN SMRT (~80k reversed-phase C18 pairwise elution order, Domingo-Almenara 2019). Blocked behind `qou-zfe5` plus aqueous solvation and the hydrophobic effect. |

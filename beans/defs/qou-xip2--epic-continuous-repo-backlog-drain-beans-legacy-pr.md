@@ -2,11 +2,11 @@
 # qou-xip2
 $schema: bean/1.0.0
 title: 'EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, & Open Issues #2472..#9158)'
-status: in-progress
+status: completed
 type: epic
 priority: high
 created_at: 2026-11-23T20:54:33Z
-updated_at: 2026-12-27T14:12:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-5vkl
 ---
 
@@ -32,3 +32,7 @@ Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old p
 ## 2026-12-27T14:12:00Z — claimed by thread "Drain stability epic, fourth sibling"
 
 Owner 2026-12-27 14:07Z: one agent per epic in qou-5vkl. This thread owns epics qou-5bkr, qou-xip2, qou-nu9d. Re-measuring on main 801f7d798f before working.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-swrm`). Nov-23 backlog-drain umbrella superseded by Dec-31 swarm stabilization; summary merged into `qou-swrm` and its 2 live GitHub-issue clusters moved to `qou-9nnz` (`qou-9f1c`) and `qou-1qhv` (`qou-nr6r`).

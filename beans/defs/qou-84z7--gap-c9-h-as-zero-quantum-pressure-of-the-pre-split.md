@@ -8,8 +8,8 @@ priority: normal
 tags:
     - conjecture
 created_at: 2026-12-03T13:01:57Z
-updated_at: 2026-12-22T11:24:41Z
-parent: qou-lcdm
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-o9iw
 targets:
     - 'conj:nine-strand-hopf-quantum'
 ---

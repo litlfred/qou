@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2027-01-01T03:20:00Z
-updated_at: 2027-01-01T03:20:00Z
-parent: qou-qrrb
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-a3n3
 targets:
     - 'conj:bohr-model-closure'
     - 'rem:q-navier-stokes-viscosity'

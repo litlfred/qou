@@ -5,7 +5,7 @@ title: "Derive first-forbidden unique (1u) beta quenching from QOU postulates wi
 status: todo
 type: task
 priority: medium
-parent: qou-s028
+parent: qou-wk5c
 tags:
   - beta-decay
   - nuclear
@@ -13,7 +13,7 @@ tags:
   - conditional-input
   - f-table
 created_at: 2026-12-30T13:08:00Z
-updated_at: 2026-12-31T15:35:00Z
+updated_at: 2027-01-01T05:18:00Z
 ---
 
 ## Conditional / External Input Audit

@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-12-29T21:10:00Z
-updated_at: 2026-12-29T21:55:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-0uga
 ---
 
@@ -31,3 +31,8 @@ Both pull requests are marked ready. First https://github.com/litlfred/mathlib4/
 
 ## 2026-12-29, 22:43Z, both merged
 mathlib4 PR 49 (22:42Z, merge commit) and then qou PR 21618 (22:42:47Z) are merged; main pins the right commit. Still open: the steps listed under "Left open" in PR 21618. The light-strand part of spin 1/2 is worked on in its own thread.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Merged `qou-ktne` (Bohr/Zeeman/g=2 session, PR #14740; remaining Bohr frequency rule `qou-gle4` moved here) and `qou-y2o9` (photon jet / audibility session, 6 completed items; remaining `qou-asw0`, `qou-yidh` moved here).
+- Re-homed QED/electroweak precision items `qou-d0g5`, `qou-d0g7`, `qou-vewd` from retired handover `qou-s028`.

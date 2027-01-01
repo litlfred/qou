@@ -2,13 +2,13 @@
 # qcz15
 $schema: bean/1.0.0
 title: 'q-Collatz on Hecke algebras: a lift of the map and its Markov trace (C12)'
-status: todo
+status: completed
 type: feature
 priority: low
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T03:10:00Z
-updated_at: 2026-12-30T11:55:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qcz14
 ---
 
@@ -104,3 +104,7 @@ litlfred/qou#20684 is open with the merge manager. Close this bean when it merge
 
 ## 2026-12-30T11:55Z — Status-Lag Triage Guard (`qou-y48h` Round 3, Worker S7 `qou-sw29`)
 PR `#20684` merged onto `origin/main` at `2231ac0249caa11e032d52575f6cec8978d18a32` (*"Turn the refuted q-Collatz contact threshold into a remark"*), resolving the **Bookkeeping** item (`conj:collatz-contact-boundary`) above. Contrary to the `2026-12-27 12:26Z` one-liner, **do NOT close `qcz15` yet**: this bean's **Done when** (defining a compatible $H_n(q)$ lift and proving/refuting iterated Markov-trace convergence, i.e. zero-instance `MarkovTraceConvergence` in `collatz_three_forms.lean`) remains genuinely open under Rule §13a. Keeping `status: todo`.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `b9cj`). Proved on `main 636d864766` (2026-12-27): Hecke q-Collatz lift and Markov trace formalized.

@@ -2,13 +2,13 @@
 # qou-zfe4
 $schema: bean/1.0.0
 title: 'Epic: CCCBDB geometries, rotational constants and enthalpies'
-status: todo
+status: scrapped
 type: epic
 priority: normal
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-zfm0
 targets:
     - 'rem:h2-bond-length-interpretation'
@@ -23,3 +23,7 @@ Preregistration rule (all children): before the first run, commit a preregistrat
 
 ## 2026-12-29 tracker hygiene (qou-w3yy)
 Re-pointed `parent` from epic `qou-zfm0` to nearest legal milestone ancestor `qou-10v9` (`epic` requires a `milestone` parent).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-zfm0`). Deferred CCCBDB benchmark scope merged into `qou-zfm0` Deferred Benchmarks table per owner Option B (2027-01-01); `qou-zfe1..3` stay open.

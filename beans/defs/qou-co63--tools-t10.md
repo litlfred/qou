@@ -10,8 +10,8 @@ tags:
     - tools
     - upstream-fa
 created_at: 2026-10-04T16:35:44Z
-updated_at: 2026-12-27T17:17:10Z
-parent: qou-k3er
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-n4r9
 ---
 
 From the TOOLS migration analysis (2026-10-04), story T10. Full report: docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md.

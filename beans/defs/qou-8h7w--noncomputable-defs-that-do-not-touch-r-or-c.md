@@ -3,13 +3,13 @@
 $schema: bean/1.0.0
 title: 'Noncomputable defs that do not touch ℝ or ℂ (1,794)'
 status: in-progress
-type: epic
+type: task
 priority: medium
 tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-ifwe
 ---
 

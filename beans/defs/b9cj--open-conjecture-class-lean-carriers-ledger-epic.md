@@ -6,7 +6,7 @@ status: in-progress
 type: milestone
 priority: normal
 created_at: 2026-07-05T13:20:00Z
-updated_at: 2026-12-07T13:55:00Z
+updated_at: 2027-01-01T05:18:00Z
 ---
 
 Ledger of all 23 open §3b conjecture-class Lean carriers (`instance : X := sorry`) across the QOU lean tree. Per AGENTS.md §3b/§1a these are HONEST conjecture placeholders — the `sorry` IS the conjecture, not missing proof; filling with a fabricated instance is an audit-dodge. Beans below track each for status/backing; famous-open encodings (RH/BSD/Collatz/…) are aspirational and NOT action items to 'prove'. Corpus also has ~153 conj: content-block labels (58 already bean-referenced); this epic scopes the open LEAN carriers specifically. One child bean per carrier.
@@ -57,3 +57,15 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-12-07 claim (thread "Close open formal conjectures", session https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV)
 
 Claimed by the b9cj milestone sibling. Milestone owned by this sibling: mechanical items first (p88a, 5p7n, za1a), then one research front by owner card.
+
+## Pass-2 Archived Speculative Digests (2027-01-01, Owner Option B)
+
+Preserved before deprecating `qou-b1je` (P≠NP-in-QOU) and `qcz14` (q-Collatz) so zero technical context is lost; full narrative prose lives in `folio/speculative-open-problems/`:
+
+### 1. P≠NP-in-QOU (`qou-b1je`, 10 child items archived)
+- **Core conditional framing:** Always conditional on a QOU (`Given a QOU, then P≠NP-in-QOU`), never bare P≠NP.
+- **Preserved open walls & probes:** `qou-iv9f` / `qou-yi7h` (`JetHorizonTransfer.transfer` counting→decision wall in `QOU/InformationTheory/JetHorizonTransfer.lean`); `qou-l1h5` (faithfulness leg / no Mathlib P/NP/\#P infra); `qou-151z` (Aaronson–Wigderson algebrization barrier); `qou-0ylf` (Kontsevich-integral tail / Vogel $\Lambda$ non-Lie weight); `qou-dilv` (Xuhua He cocenter $\to \mathrm{HH}^1$ class-polynomial lift); `qou-qd27` (Bring $\Sigma_4$ adjoint Reidemeister torsion as non-algebraic $\mathrm{HH}^1$ pairing); `qou-cwdx` / `qou-l525` / `qou-f9wl` (weaker counting / monotone-depth / GCT models).
+
+### 2. q-Collatz on $\mathbb{Z}[q^{\pm 1}]$ (`qcz14`, 5 conjecture items archived; `qcz15` proved)
+- **Proved on `origin/main` (`636d864766`):** All 5 finite Lean gaps under `QOU/Observations/` (`DomainStableOrbit`, `reaches_of_descent_of_forward`, `qTwoDvd_oddBranch`, `qcollatz_vTwo`) plus `qcz15` (Hecke algebra q-Collatz lift & Markov trace).
+- **Preserved open conjectures:** `cj317` (`QCollatz.lean` §3b conjecture carrier), `qcz6` / `qcz7` (`reaches_cycle` convergence over the domain-stable cone and affine $A\neq 1$ cycle exclusion), `qou-hrom` / `qou-i5so` (shared Skein length-filtration descent measure $\mu$, candidate $[2]_q$-adic valuation, linking q-Collatz halting and q-NS regularity).

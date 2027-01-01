@@ -8,8 +8,8 @@ priority: deferred
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T07:04:17Z
-updated_at: 2026-11-22T21:33:05Z
-parent: qou-n4nr
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-frv1
 ---
 
 `QOU/Archimedean/HyperbolicVolumeIndependence.lean:39`.

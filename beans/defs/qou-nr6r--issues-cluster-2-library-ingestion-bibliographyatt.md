@@ -6,8 +6,8 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-11-23T20:55:54Z
-updated_at: 2026-12-27T14:45:00Z
-parent: qou-xip2
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-1qhv
 ---
 
 Actionable GitHub Issues cluster (`16` open issues on `litlfred/qou`).

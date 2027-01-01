@@ -2,13 +2,13 @@
 # qou-dchz
 $schema: bean/1.0.0
 title: Convention D breaks three exploratory constructions that were valid under C — Phi_q divergence, Im-cancellation failure, 4-body determinant ceiling
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T21:29:51Z
-updated_at: 2026-12-15T12:33:20Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-cdx1
 ---
 
@@ -111,3 +111,7 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 ## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-9nnz`). 2026-08-24 observation of C-era exploratory constructions under Convention D documented and preserved in `qou-9nnz`.

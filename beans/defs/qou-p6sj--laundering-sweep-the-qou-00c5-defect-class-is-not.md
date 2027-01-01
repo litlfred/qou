@@ -2,13 +2,13 @@
 # qou-p6sj
 $schema: bean/1.0.0
 title: 'Laundering sweep: the qou-00c5 defect class is NOT mechanically detectable — two detectors, both failed'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T20:27:08Z
-updated_at: 2026-12-22T11:10:07Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-cdx1
 ---
 
@@ -90,3 +90,7 @@ _2026-12-22T11:01:59Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open research, released.** No work on main since its last recorded wall or since its batch PR was closed on 2026-11-20; what remains is a derivation or a new probe, not a chore, so it needs the owner's pick. Listed on this lane's research card.
 Checked against qou `main` at `9f00384e0b`.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-9nnz`). Negative finding on proximity detector for `qou-00c5` class documented and preserved in `qou-9nnz`.

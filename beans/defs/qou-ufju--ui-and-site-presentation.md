@@ -6,7 +6,7 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-12-03T13:45:00Z
-updated_at: 2026-12-22T09:31:03Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-lpep
 ---
 
@@ -36,3 +36,8 @@ New children, in suggested order:
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Milestone demoted to an epic under qou-lpep; children unchanged.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Merged completed 5-paper split epic `qou-mvsp` (PR `#21664` landed the five `meqou-*` paper folders): remaining per-paper site/PDF/intro/link checklist tracked in `qou-mv01`.
+- Merged completed public-release session `qou-5bkr` (PR `#9194` rebase-merged 2026-11-23): 2 owner-deferred release drafts (`qou-1o0d`, `qou-hdgf`) preserved here.

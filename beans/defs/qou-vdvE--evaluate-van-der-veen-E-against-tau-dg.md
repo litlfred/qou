@@ -15,8 +15,8 @@ tags:
     - van-der-veen
     - gukov-murakami
 created_at: 2026-08-08T14:07:16Z
-updated_at: 2026-11-29T10:24:50Z
-parent: qou-n4nr
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-frv1
 ---
 
 ## The ask — RESTATED 2026-08-08, after qou-vdvS closed

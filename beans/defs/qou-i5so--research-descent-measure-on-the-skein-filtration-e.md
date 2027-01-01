@@ -2,13 +2,13 @@
 # qou-i5so
 $schema: bean/1.0.0
 title: 'RESEARCH: descent measure on the Skein filtration ell — one lemma buys q-Collatz halting AND q-NS regularity'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T21:16:08Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qcz14
 ---
 
@@ -29,3 +29,7 @@ Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"
 
 
 Correction 2026-11-22T22:00:00Z: the reset note above lists "photon norm 1" among the rulings checked. That wording was wrong: the 2026-11-22 ruling keeps the photon as 1 + phi0 s0 + phi1 s1 + phi01 s0 s1^-1 with its fixed constant term 1, not a norm-one definition. No verdict here depended on it.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qcz14` (q-Collatz) per owner Option B (2027-01-01); conjecture summary preserved in `b9cj` and `folio/speculative-open-problems/`.

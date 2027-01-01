@@ -3,14 +3,14 @@
 $schema: bean/1.0.0
 title: 'Lean cleanup: move generic mathematics into MathlibExt (mathlib-contrib)'
 status: todo
-type: epic
+type: task
 priority: normal
 tags:
     - constructive
     - lean-cleanup
 created_at: 2026-11-29T14:25:21Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-stm0
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-stm1
 targets:
     - 'rem:mathlib-upstreaming-laurent-pl-links'
 ---

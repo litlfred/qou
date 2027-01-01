@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T02:30:00Z
-updated_at: 2026-11-29T10:23:44Z
-parent: qou-n4nr
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-frv1
 targets:
     - 'prop:gb-spectral-sequence'
     - 'def:hecke-normal-form'

@@ -9,8 +9,8 @@ tags:
     - migration
     - leannodes
 created_at: 2026-10-04T16:35:47Z
-updated_at: 2026-12-30T11:50:00Z
-parent: qou-ahxm
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-n4r9
 ---
 
 From the LEANNODES migration analysis (2026-10-04), story L3. Full report: docs/audits/2026-10-04-workplan-and-migration/LEANNODES_report.md.

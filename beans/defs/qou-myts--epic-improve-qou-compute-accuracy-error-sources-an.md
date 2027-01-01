@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-27T14:17:38Z
-updated_at: 2026-12-04T22:20:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-10v9
 ---
 
@@ -59,3 +59,7 @@ Labelled in PR litlfred/qou#11576; derivations tracked in:
 - `qou-694w`: proton-pin offset 12 (q0 master parameter; value change needs Carl's tap)
 - `qou-alds`: C_q ≈ 0.088 in SkewSYT ConvergenceBound
 - `qou-sdx13`: c_S fitted to 4He B/A (parent qou-sdx0)
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+- Preserved from completed epic `qou-2swo` (GPU compute crates `#11112` / PR `#11114`): `qou-modular`, `qou-tower`, `qou-scene`, `qou-shaders`, and native `wgpu` runner `qou-shaders-native` are all landed on `origin/main`; only an optional future `wasm` binding crate for the new core remains deferred.

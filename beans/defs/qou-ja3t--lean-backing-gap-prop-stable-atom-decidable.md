@@ -8,8 +8,8 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-19T09:00:00Z
-parent: qou-j79y
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-ncxf
 targets:
     - 'prop:stable-atom-decidable'
 ---

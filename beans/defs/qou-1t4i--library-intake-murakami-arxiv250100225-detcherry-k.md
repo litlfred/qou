@@ -5,8 +5,8 @@ title: 'Library intake: Murakami arXiv:2501.00225, Detcherry-Kalfagianni-Yang ar
 status: todo
 type: task
 created_at: 2026-11-27T14:54:15Z
-updated_at: 2026-12-22T10:49:51Z
-parent: qou-yvgk
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-frv1
 ---
 
 From audit docs/audits/2026-11-27-knot-volume-conjecture.md section 7. PR #9456.

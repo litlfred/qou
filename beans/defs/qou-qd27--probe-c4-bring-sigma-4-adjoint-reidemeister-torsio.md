@@ -2,13 +2,13 @@
 # qou-qd27
 $schema: bean/1.0.0
 title: 'PROBE C4: Bring Sigma_4 adjoint Reidemeister torsion as a non-algebraic HH^1 pairing'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T17:21:00Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-b1je
 ---
 
@@ -25,3 +25,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8348, closed o
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Never run as an attack; gated on Clausen infra. #8348 closed.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated with parent `qou-b1je` (P≠NP-in-QOU) per owner Option B (2027-01-01); key technical summary preserved in `b9cj` and `folio/speculative-open-problems/`.

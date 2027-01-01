@@ -2,13 +2,13 @@
 # qou-zf5b
 $schema: bean/1.0.0
 title: Preregistered elution-order signs for C6 isomers
-status: todo
+status: scrapped
 type: task
 priority: low
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-19T04:02:30Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-zfe5
 ---
 
@@ -27,3 +27,7 @@ See docs/audits/2026-12-19-zfm0-blocked-narrowing.md (branch claude/project-thre
 
 ## Triage 2026-12-22 (Bohr thread, https://claude.ai/code/session_01Qmmkt4sgoMU66tAbhNUM3z), not run
 Still waits on qou-zf5a (a route for the C6 elution order).
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `qou-zfm0`). Deferred with parent `qou-zfe4..6` per owner Option B (2027-01-01); benchmark scope & London-dispersion blocker preserved in `qou-zfm0`.

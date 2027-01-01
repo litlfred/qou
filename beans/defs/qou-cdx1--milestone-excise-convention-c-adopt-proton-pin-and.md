@@ -2,13 +2,13 @@
 # qou-cdx1
 $schema: bean/1.0.0
 title: 'MILESTONE: excise convention C, adopt proton pin + colour weighting (owner ruling 2026-08-15)'
-status: in-progress
+status: completed
 type: epic
 priority: high
 tags:
     - compute-accuracy
 created_at: 2026-08-15T00:00:00Z
-updated_at: 2026-11-27T14:18:27Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-10v9
 ---
 
@@ -163,3 +163,7 @@ Recorded 2026-11-17 from the stale-sibling-session sweep (table: /mnt/project-fi
 - Branch: `feat/round85-ggmstep-idemtrace-twoterm-eigensq-unitmod-43c1`
 - Commit 1 (code + probe): `4103b27750247f45abd9da411449897b55423ff9`
 - Commit 2 (witness): `0b78d3fa642f030c9f702df899938c1a0f6021df` (`scriptSha256 = ca001053ab02413fb88b46bac992e2fe195beece1f88e3e47eda2323f11e5732`)
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-9nnz`). Convention D is canonical across production; summary merged into `qou-9nnz`, `qou-4cu3` moved to `qou-9nnz`, and all 11 live residual gaps preserved under `qou-9nd1`.

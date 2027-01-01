@@ -2,11 +2,11 @@
 # qou-d61a
 $schema: bean/1.0.0
 title: 'Epic: formalise-literature-result process (litlfred/folio-assistant-sci)'
-status: in-progress
+status: completed
 type: epic
 priority: normal
 created_at: 2026-11-25T16:33:19Z
-updated_at: 2027-01-01T05:05:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: qou-pcit
 ---
 
@@ -20,3 +20,7 @@ Owner 2026-11-25: 'make sure process is fomalized in bpmn : ingest paper, extrac
 folio-assistant-sci#257 is merged (860d8c4, 16:00Z), via the fast gate; the full tier was skipped. FLR1-4 are completed. FLR5-12 are open: the checker, the cite-formalisation-status registry entry, the qou worked example and the cat-harness proposals. If sci main-qa goes red on render:bpmn, bpmn:checklist, readme:sync or translate-bpmn, check the hand-patched generated files from #257 first.
 
 These 13 beans had never reached cat/cat-harness/beans: they existed only in a stale local mount (qou-na9p). They are pushed now.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `completed` (preserved/merged into `qou-pcit`). Core `formalise-literature-result` BPMN/schemas/tools/skills/translations shipped in `litlfred/folio-assistant-sci`; summary merged into `qou-pcit` and 6 downstream FLR follow-up tasks (`qou-awow`, `qou-j5xf`, `qou-jje1`, `qou-trbh`, `qou-vlt7`, `qou-wm8a`) preserved under `qou-pcg5`.

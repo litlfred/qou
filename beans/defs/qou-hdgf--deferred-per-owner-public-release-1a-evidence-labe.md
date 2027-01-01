@@ -8,8 +8,8 @@ priority: deferred
 tags:
     - held-public-release
 created_at: 2026-11-23T21:31:06Z
-updated_at: 2026-12-23T07:14:30Z
-parent: qou-5bkr
+updated_at: 2027-01-01T05:18:00Z
+parent: qou-ufju
 ---
 
 DEFERRED per owner directive 2026-11-23 ('dont work public release'; related: qou-hksc). Do NOT touch PR #9194 until owner lifts hold. Scope when unheld: merge #9194 after owner OK; create GitHub labels evidence:lean, evidence:python, evidence:citation; test build.yml Actions run on main; replace deleted TeX PDF build workflow.

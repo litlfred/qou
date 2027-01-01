@@ -2,11 +2,11 @@
 # qou-b1je
 $schema: bean/1.0.0
 title: 'EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard'
-status: todo
+status: scrapped
 type: epic
 priority: normal
 created_at: 2026-07-24T16:00:13Z
-updated_at: 2026-11-22T21:58:00Z
+updated_at: 2027-01-01T05:18:00Z
 parent: b9cj
 ---
 
@@ -50,3 +50,7 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-11-22T21:58:00Z: applicability review — APPLIES
 
 Owner instruction 2026-11-22 ("reviewed for applicability ... critical analysis"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Epic; children open, no retired premise.
+
+## Pass-2 Consolidation (2027-01-01, Owner Option B)
+
+Status set to `scrapped` (preserved/merged into `b9cj`). Deprecated speculative P≠NP-in-QOU branch per owner Option B (2027-01-01); full digest of all 10 child items and Lean/speculative pointers preserved in `b9cj` and `folio/speculative-open-problems/`.
