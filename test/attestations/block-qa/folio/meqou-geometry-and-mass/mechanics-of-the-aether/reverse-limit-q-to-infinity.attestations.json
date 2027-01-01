@@ -202,6 +202,22 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (2b8f8e7ee978) is unchanged since prior pass (agent:claude-opus-5-5, md=ede8b3f36203), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "4530bb38f3a9",
+          "ts": "cbf9e867275a"
+        },
+        "result": "pass",
+        "evidence": "reverse_crystal states the whole proposition; the string lemma, both existence cases and the Hecke paragraph were followed by hand. Only in the text: the bar map carries A_0 onto A_∞. Cited, not checked: Kashiwara, Lusztig.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:13:24.000Z",
+        "reviewed_sha": "b1be686d4be08e12e4ff99b4ea4f3552476326b7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "voice-scholarly-default": [

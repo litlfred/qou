@@ -25,7 +25,7 @@
       },
       {
         "field_hash": {
-          "md": "1f639c1e355e",
+          "md": "c089f8627e3b",
           "ts": "0be4d052f171"
         },
         "result": "pass",
@@ -56,7 +56,7 @@
       },
       {
         "field_hash": {
-          "md": "1f639c1e355e",
+          "md": "c089f8627e3b",
           "ts": "6dc641c15db8",
           "lean": "37f6b0ff0b66",
           "lean_statement": "2af382b1b546"
@@ -72,7 +72,7 @@
       },
       {
         "field_hash": {
-          "md": "1f639c1e355e",
+          "md": "c089f8627e3b",
           "ts": "6dc641c15db8",
           "lean": "3b6f98be46e3",
           "lean_statement": "36f30b1727dc"
@@ -85,6 +85,22 @@
         },
         "reviewed_tree": "5d0445c09574ce9e5541d004d83db50d15499921",
         "evidence": "The Lean theorem named in lean.ref states every item of the page, including the clauses of the second reading, and the narrative proof follows the same steps. Compiled with exit 0; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "c3c637c76bb0",
+          "ts": "7d904d19b622"
+        },
+        "result": "pass",
+        "evidence": "Every item is in the named theorem. Only in the text: the two matrices satisfy the H_3(q) relations and are irreducible; Lean has the relations and that there is no common eigenvector.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:13:24.000Z",
+        "reviewed_sha": "b1be686d4be08e12e4ff99b4ea4f3552476326b7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ]
   }

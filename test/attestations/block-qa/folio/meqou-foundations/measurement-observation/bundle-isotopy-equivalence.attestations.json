@@ -143,7 +143,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "No false claims identified in 'Isotopy equivalence of bundle initial conditions': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -212,7 +212,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Isotopy equivalence of bundle initial conditions'.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -281,7 +281,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Isotopy equivalence of bundle initial conditions'.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -316,7 +316,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "The argument flow in 'Isotopy equivalence of bundle initial conditions' is logically sound, mapping onto the cited dependencies.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -385,7 +385,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "No citations are present in 'Isotopy equivalence of bundle initial conditions', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -420,7 +420,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "Key terms and symbols in 'Isotopy equivalence of bundle initial conditions' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -455,7 +455,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "The algebraic and logical relations in 'Isotopy equivalence of bundle initial conditions' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -490,7 +490,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "The physical concepts described in 'Isotopy equivalence of bundle initial conditions' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",
@@ -525,7 +525,7 @@
         "reviewed_sha": "f3d72fed878bb395c3da0a8557bada5ec408ece0",
         "notes": "The derivation steps and formal definitions in 'Isotopy equivalence of bundle initial conditions' are reproducible.",
         "severity": "minor",
-        "evidence": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.ts:1"
+        "evidence": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.ts:1"
       },
       {
         "result": "pass",

@@ -109,7 +109,7 @@
       },
       {
         "field_hash": {
-          "md": "6fbbe0b94e6d",
+          "md": "9a5b013181ae",
           "ts": "e4de0860990e"
         },
         "result": "pass",
@@ -138,6 +138,22 @@
         },
         "reviewed_tree": "cfa931b81737ed62bcf6322dd6333e1943435254",
         "notes": "Re-review by the editor of PR #22488, not an independent review. Only the quoted title of a linked definition changed (in -> over the exceptional divisor). The displayed claims, the hypotheses and the Lean theorem are unchanged from the text whose agreement passed, so that pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "6cd55b6d303e",
+          "ts": "0c0bde80f040"
+        },
+        "result": "pass",
+        "evidence": "lean.ref states the trace identity, for 2p and 2n with denominators cleared; the three character identities are chi21_neutron_eq_proton, chi3_neutron_sub_proton and chi111_neutron_sub_proton. The formula for Q_β needs q > 1, which only the proof says.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:13:24.000Z",
+        "reviewed_sha": "b1be686d4be08e12e4ff99b4ea4f3552476326b7",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
       }
     ],
     "proof-statement-integrity": [
