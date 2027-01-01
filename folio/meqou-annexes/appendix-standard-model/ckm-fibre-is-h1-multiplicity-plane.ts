@@ -10,7 +10,7 @@ export default proposition({
   uses: [
     "meqou-geometry-and-mass:lem:bring-map-euler-characteristic",
     "meqou-foundations:prop:transcription-fibre-rank-two",
-    "prop:hypercharge-sign-is-bring-orientation",
+    "meqou-geometry-and-mass:prop:levi-grading-sign-is-bring-orientation",
   ],
   cites: ["riera-rodriguez-1992", "farkas-kra1992"],
   lean: {

@@ -6,7 +6,7 @@ export default proof({
   uses: [
     "prop:wenzl-qmn-synergy",
     "meqou-foundations:prop:wenzl-markov-trace-weights",
-    "prop:y-lambda-recipe-from-partition",
+    "meqou-geometry-and-mass:prop:wenzl-level-two-markov-weight-formula",
   ],
   cites: ["wenzl1988", "ram1991"],
 });

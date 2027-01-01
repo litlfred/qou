@@ -12,7 +12,7 @@ export default theorem({
     ref: "qou:QOU.Archimedean.EmSpectral.TwoStrand.em_spectral_completeness_two_strand",
     validation: "not_checked",
   },
-  uses: ["prop:wedderburn-trace-identity"],
+  uses: ["meqou-foundations:prop:hecke-wedderburn-trace-normalisation"],
   computation: {
     engine: "python",
     script: "computations/rt_c23_singlet_sign_core.py",

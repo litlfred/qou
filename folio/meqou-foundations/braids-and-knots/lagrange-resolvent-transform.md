@@ -1,4 +1,4 @@
-Let $C_n$ act by cyclic shift on a regular orbit $(x_j)_{j \in \mathbb{Z}/n\mathbb{Z}}$ spanning an $n$-dimensional vector space $V$, and let $\zeta = e^{2\pi i/n}$. The **Lagrange resolvent transform** is the discrete Fourier transform on $C_n$:
+Let $C_n$ act on an $n$-dimensional vector space $V$ with coordinates $x_0, \ldots, x_{n-1}$, and let $\zeta = e^{2\pi i/n}$. The **Lagrange resolvent transform** is the discrete Fourier transform on $C_n$:
 $$
   w_k =  \frac{1}{\sqrt{n}}\sum_{j=0}^{n-1}\zeta^{kj}x_j,
   \qquad k \in \{0, \ldots, n-1\}.
