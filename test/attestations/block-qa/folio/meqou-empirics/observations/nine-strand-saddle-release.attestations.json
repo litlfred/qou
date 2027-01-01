@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/nine-strand-saddle-release",
+    "path": "folio/meqou-empirics/observations/nine-strand-saddle-release"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6b02d6510779",
+          "ts": "e89872db792f",
+          "lean": "0073a18add30",
+          "lean_statement": "b202b7d34aad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-one-rule-dtg4-batch2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9ebb026dbbb2c92d7d47e3bd26c5820888793eca",
+        "evidence": "Item 1 is pinned_release (via kWeight q 2 3 = q^2 kWeight q 1 3) and item 2 is uniform_release_eq_lepton_ratio with the same two conservation hypotheses and arbitrary kappa; the proof's log-expansion ((2u-n)L(q) per sector cancels by conservation, t_c and kappa cancel) matches the Lean and the sign of Lambda(L t_L - L t_Omega) checks. Minor: the statement leaves implicit that t_c, t_Omega, t_L, kappa are units of R (Lean: R^x)."
+      }
+    ]
+  }
+}
