@@ -121,6 +121,22 @@
         "reviewed_at": "2026-12-07T18:40:33.596Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Maximality is now formal: subset_confBand_of_barInvariant and bar_self_dual_confinement_band_maximal (sibling .lean, verified exit 0, sorry-free) prove that every connected bar-invariant subset of R_{>0} avoiding both golden nodes lies in B, a superset of the narrative's interval case. lean.ref should point to bar_self_dual_confinement_band_maximal."
+      },
+      {
+        "field_hash": {
+          "md": "9cb090e732d7",
+          "ts": "7f07b850dfb5",
+          "lean": "2cb9362aae8f",
+          "lean_statement": "2f478e772cf6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -1,6 +1,6 @@
 At this Markov parameter the Wenzl bridge evaluates Schur functions in only two variables, $1$ and $Q$. The numerator is then a Schur polynomial with integer coefficients, and the denominator, a sum of Schur functions weighted by their dimensions, collapses by the Frobenius expansion to a power of $1 + Q$, which is the cyclotomic polynomial $\Phi_8$ in $\check q$.
 
-By the [Wenzl bridge](#prop:y-lambda-closed-form-wenzl-bridge),
+By the [Wenzl bridge](#meqou-foundations:prop:wenzl-markov-trace-weights),
 
 $$
   y_\lambda \;=\; \frac{s_\lambda(1, Q, \ldots, Q^{r-1})}

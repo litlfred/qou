@@ -12,7 +12,7 @@ the mathematical content of the proposition: the decomposition, the weight
 table, the non-injectivity of the weight map, and the diquark projectors. The
 comparison with measured hyperon masses is not part of the proof.
 
-*Decomposition.* By [the Schur--Weyl proposition](#prop:schur-weyl-eightfold)
+*Decomposition.* By [the Schur--Weyl proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)
 at $N = 3$, $V^{\otimes 3} \cong V_{(3)} \otimes S^{(3)} \oplus V_{(2,1)} \otimes
 S^{(2,1)} \oplus V_{(1^3)} \otimes S^{(1^3)}$ with flavour dimensions
 $10, 8, 1$ and multiplicities $1, 2, 1$. As a flavour representation this is
@@ -85,5 +85,5 @@ separate $\Lambda$ from $\Sigma^0$.
 
 What is not proved: that $\dim V = 3$ is supplied by the framework (at
 $\dim V = 2$ there is no octet, by the row cap in
-[the Schur--Weyl proposition](#prop:schur-weyl-eightfold)), and any
+[the Schur--Weyl proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)), and any
 identification of the trace difference with a mass difference. $\square$

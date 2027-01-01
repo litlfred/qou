@@ -109,6 +109,22 @@
         "reviewed_at": "2026-12-07T20:10:27.994Z",
         "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
         "evidence": "y_lambda_cyclotomic_factorization over a commutative ring with ť, ť⁴+1 and every 1-ť^{4i} units: for every Young diagram λ there is P_λ ∈ ℤ[ť] with Φ₈(ť)^{|λ|}·y_λ = P_λ(ť) at z = q³(q²+1)⁻¹, q = ť² (so y_λ = P_λ/Φ₈^n with Φ₈(ť) a unit); P_λ = 0 with three or more rows, ť^{4b}Σ_{i≤a-b} ť^{4i} on two rows."
+      },
+      {
+        "field_hash": {
+          "md": "903534902db3",
+          "ts": "8255cb606933",
+          "lean": "e4af19ffe7ec",
+          "lean_statement": "4a3b93f517ea"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ],
     "milnor-amalgamated-flow": [
