@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:lem:jucys-murphy-c2-specht-regular-trace](#meqou-foundations:lem:jucys-murphy-c2-specht-regular-trace); here we record its Standard Model reading.
+
 *Let $C_2 = \sum_{i} L_i^2$ be the sum of the squared Jucys–Murphy elements,
 a central element of $\mathbb{C}[S_n]$. Then on the irreducible Specht module
 $S^\mu$,*

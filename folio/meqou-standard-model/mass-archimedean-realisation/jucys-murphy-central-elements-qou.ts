@@ -53,7 +53,7 @@ export default proposition({
     ref: "qou:QOU.SchurWeyl.JucysMurphySpectrum.jm_commute_central_spectrum",
     validation: "leanok",
   },
-  uses: ["meqou-foundations:rem:hecke-algebra-from-braiding"],
+  uses: ["meqou-foundations:prop:hecke-jucys-murphy-central-spectrum", "meqou-foundations:rem:hecke-algebra-from-braiding"],
   cites: ["murphy1992", "jucys1974", "kassel1995", "mathas1999"],
   tags: [
     "jucys-murphy",

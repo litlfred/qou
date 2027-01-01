@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-demazure-fiber-principal-specialisation",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:demazure-fiber-principal-specialisation",
+  "kind": "proposition",
+  "title": "Demazure-fiber functional under principal specialisation and saturation at the longest word",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-demazure-fiber-principal-specialisation"
+  ],
+  "cites": [
+    "references/lecouvey2007",
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "demazure",
+    "markov-trace",
+    "schur-polynomial",
+    "tableaux"
+  ],
+  "leanRef": "qou:Demazure.fiber_trace",
+  "text": "demazure-fiber-principal-specialisation.md",
+  "provenance": "authored"
+}

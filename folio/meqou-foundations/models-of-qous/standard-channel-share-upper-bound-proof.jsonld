@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-standard-channel-share-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:standard-channel-share-upper-bound",
+  "kind": "proof",
+  "title": "Proof of prop:standard-channel-share-upper-bound",
+  "tags": [
+    "convergence",
+    "classical-limit",
+    "branching-rule",
+    "symmetric-group"
+  ],
+  "text": "standard-channel-share-upper-bound-proof.md",
+  "provenance": "authored"
+}

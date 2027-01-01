@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-coxeter-diagram-involution-fixed-subgroup",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:coxeter-diagram-involution-fixed-subgroup",
+  "kind": "proof",
+  "title": "Proof of prop:coxeter-diagram-involution-fixed-subgroup",
+  "tags": [
+    "type-b-folding",
+    "coxeter-group",
+    "weight-function"
+  ],
+  "text": "coxeter-diagram-involution-fixed-subgroup-proof.md",
+  "provenance": "authored"
+}

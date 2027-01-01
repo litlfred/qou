@@ -177,6 +177,21 @@
         },
         "reviewed_tree": "c41f05ec73f2a9e0c2cea6d1ef9790325bb769e3",
         "evidence": "Only the cited sentence on the Demazure module was removed and one phrase on shares reworded; the remaining statement is Demazure.fiber_trace: independence of the reduced word, the tableau sum for the longest permutation, positivity at x_i = q^(i-1), and saturation. Proof steps 1 to 6 unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "a1d66687714d",
+          "ts": "c3e91845e0e9",
+          "lean": "d3247a144cc1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem Demazure.fiber_trace (DemazureFiberTrace.lean:54). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "milnor-amalgamated-flow": [

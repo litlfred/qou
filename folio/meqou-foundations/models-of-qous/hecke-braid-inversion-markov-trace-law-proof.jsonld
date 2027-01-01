@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-braid-inversion-markov-trace-law",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-braid-inversion-markov-trace-law",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-braid-inversion-markov-trace-law",
+  "tags": [
+    "discrete-symmetry",
+    "markov-trace",
+    "braid-inversion",
+    "hecke-algebra"
+  ],
+  "text": "hecke-braid-inversion-markov-trace-law-proof.md",
+  "provenance": "authored"
+}

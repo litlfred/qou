@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:demazure-fiber-principal-specialisation](#meqou-foundations:prop:demazure-fiber-principal-specialisation); here we record its Standard Model reading.
+
 *Let $\lambda$ be a partition and let $S_n$ permute the variables of $\mathbb{Z}[x_1, \dots, x_n]$. For $w \in S_n$ with reduced word $s_{i_1} \cdots s_{i_k}$ put $\pi_w = \pi_{i_1} \cdots \pi_{i_k}$, where*
 
 $$

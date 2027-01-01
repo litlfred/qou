@@ -11,7 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "prop:cyclotomic-strand-doubling",
+    "meqou-foundations:prop:primitive-eighth-root-hecke-order", "prop:cyclotomic-strand-doubling",
     "prop:habiro-pochhammer-bridge",
   ],
   cites: [

@@ -13,6 +13,9 @@
   "label": "prop:diagram-fold-fixed-subgroup",
   "kind": "proposition",
   "title": "The subgroup fixed by a diagram involution is a Coxeter group, of type $\\mathrm{B}$ for $S_n$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-coxeter-diagram-involution-fixed-subgroup"
+  ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-diagram-fold-fixed-subgroup"
   ],

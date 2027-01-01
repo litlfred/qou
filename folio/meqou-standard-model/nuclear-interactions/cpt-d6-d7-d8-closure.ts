@@ -11,7 +11,7 @@ export default proposition({
     validation: "leanok",
   },
   uses: [
-    "meqou-foundations:def:bar-involution",
+    "meqou-foundations:prop:hecke-braid-inversion-markov-trace-law", "meqou-foundations:def:bar-involution",
   ],
   cites: [
     "wigner1937",

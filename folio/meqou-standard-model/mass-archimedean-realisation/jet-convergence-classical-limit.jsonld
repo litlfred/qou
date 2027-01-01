@@ -13,6 +13,9 @@
   "label": "prop:jet-convergence-classical-limit",
   "kind": "proposition",
   "title": "A bound for the share of the standard channel",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-standard-channel-share-upper-bound"
+  ],
   "cites": [
     "references/feray-meliot2012"
   ],

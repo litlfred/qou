@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/hecke-braid-inversion-markov-trace-law",
+    "path": "folio/meqou-foundations/models-of-qous/hecke-braid-inversion-markov-trace-law"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6f23ffe29194",
+          "ts": "553333c06216"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law (MarkovTraceSymmetries.lean:458). Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "6f23ffe29194",
+          "ts": "9482fe9e7f40"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5, post-title-escape fix): inspected full statement, narrative proof, and Lean theorem QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law (MarkovTraceSymmetries.lean:458). Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion with zero sorry."
+      }
+    ]
+  }
+}

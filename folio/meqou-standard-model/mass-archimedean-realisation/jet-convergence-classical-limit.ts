@@ -5,7 +5,7 @@ export default proposition({
   renamedFrom: ["conj:jet-convergence-classical-limit"],
   title: "A bound for the share of the standard channel",
   lean: { ref: "qou:QOU.BraidKnot.ClassicalShare.standard_channel_bound", validation: "leanok" },
-  uses: [],
+  uses: ["meqou-foundations:prop:standard-channel-share-upper-bound", ],
   cites: ["feray-meliot2012"],
   tags: ["convergence", "classical-limit", "branching-rule", "wedderburn", "symmetric-group"],
   authorNotes: [

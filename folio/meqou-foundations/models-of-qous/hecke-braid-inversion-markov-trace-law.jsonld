@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-braid-inversion-markov-trace-law",
+  "kind": "proposition",
+  "title": "Braid inversion preserves normalised Markov traces with $(q, \\mu)$ exchanged for $(q^{-1}, \\mu^{-1})$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-bar-involution"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-braid-inversion-markov-trace-law"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "discrete-symmetry",
+    "markov-trace",
+    "braid-inversion",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
+  "text": "hecke-braid-inversion-markov-trace-law.md",
+  "provenance": "authored"
+}

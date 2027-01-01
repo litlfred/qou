@@ -14,6 +14,7 @@
   "kind": "lemma",
   "title": "Trace of the central element $C_2 = \\sum_i L_i^2$ on $S^\\mu$ and on the regular representation",
   "uses": [
+    "papers/meqou-foundations/blocks/lem-jucys-murphy-c2-specht-regular-trace",
     "papers/meqou-standard-model/blocks/prop-jucys-murphy-central-elements-qou"
   ],
   "cites": [

@@ -711,6 +711,21 @@
         },
         "reviewed_tree": "21782905082711ac0b35d0316e139ce3c6e54214",
         "evidence": "1-to-1 statement and proof equivalence verified: zeta8-witness-level2-su2.md states items 1-3 over any field R with primitive 8th root zeta ((1) (zeta;zeta)_7 = 8, (2) zeta^k != 1 for 1 <= k <= 7 and ord(sigma) = 8 in any R-algebra A with sigma^2 = (zeta - zeta^{-1})*sigma + 1 and character phi(sigma) = zeta, (3) [4]_zeta = 0), matching QOU.BraidKnot.Zeta8Witness.zeta8_witness (zeta8-witness-level2-su2.lean:272-284, compiled exit 0 via lean-overlay-env.sh, 0 sorry) and zeta8-witness-level2-su2-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "76a80638f3b9",
+          "ts": "0649f8108d20",
+          "lean": "e8b8309f8a61"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.Zeta8Witness.zeta8_witness (zeta8-witness-level2-su2.lean:275). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-no-decide-masking": [

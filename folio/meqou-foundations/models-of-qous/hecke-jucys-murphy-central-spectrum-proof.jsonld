@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-jucys-murphy-central-spectrum",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-jucys-murphy-central-spectrum",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-jucys-murphy-central-spectrum",
+  "tags": [
+    "jucys-murphy",
+    "central-element",
+    "hecke-algebra",
+    "wedderburn-block",
+    "cell-content"
+  ],
+  "text": "hecke-jucys-murphy-central-spectrum-proof.md",
+  "provenance": "authored"
+}

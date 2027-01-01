@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-channel-shares-classical-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:channel-shares-classical-limit",
+  "kind": "proof",
+  "title": "Proof of prop:channel-shares-classical-limit",
+  "tags": [
+    "convergence",
+    "classical-limit",
+    "branching-rule",
+    "symmetric-group",
+    "hook-length"
+  ],
+  "text": "channel-shares-classical-limit-proof.md",
+  "provenance": "authored"
+}

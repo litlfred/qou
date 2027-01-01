@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/models-of-qous/jucys-murphy-c2-specht-regular-trace",
+    "path": "folio/meqou-foundations/models-of-qous/jucys-murphy-c2-specht-regular-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "cd7ed5ede8de",
+          "ts": "c7c9c5133e70"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular (PieceASpechtCharacter.lean:115). Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
+      },
+      {
+        "field_hash": {
+          "md": "cd7ed5ede8de",
+          "ts": "4818756d5848"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5, post-title-escape fix): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.PieceA.centralC2_trace_specht_and_regular (PieceASpechtCharacter.lean:115). Vol 0 model-independent foundation matches every quantifier, hypothesis, and conclusion with zero sorry."
+      }
+    ]
+  }
+}

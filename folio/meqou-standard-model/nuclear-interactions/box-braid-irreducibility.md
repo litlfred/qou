@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The model-independent statement holds over arbitrary quantum observable universes as [#meqou-foundations:prop:positive-full-twist-braid-minimality](#meqou-foundations:prop:positive-full-twist-braid-minimality); here we record its Standard Model reading.
+
 *Let $\beta$ be a positive braid on $n + 1$ strands with $c$ crossings that contains the full twist: $\beta = \alpha\,\Delta^2$ with $\alpha$ positive. Let $K$ be the [link type](#meqou-foundations:def:polygonal-link-type) of its closure.*
 
 1. *Every braid whose closure has type $K$ has at least $n + 1$ strands, and every word for it has at least $c$ crossings.*

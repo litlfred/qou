@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-positive-full-twist-braid-minimality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:positive-full-twist-braid-minimality",
+  "kind": "proof",
+  "title": "Proof of prop:positive-full-twist-braid-minimality",
+  "tags": [
+    "braid-index",
+    "crossing-number",
+    "full-twist",
+    "skein-relation",
+    "torus-links"
+  ],
+  "text": "positive-full-twist-braid-minimality-proof.md",
+  "provenance": "authored"
+}

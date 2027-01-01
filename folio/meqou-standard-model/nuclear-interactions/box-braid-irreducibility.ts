@@ -30,7 +30,7 @@ export default proposition({
   // downstream of a conjecture.
   cites: ["franks1987", "morton1986"],
   uses: [
-    "meqou-foundations:def:polygonal-link-type",
+    "meqou-foundations:prop:positive-full-twist-braid-minimality", "meqou-foundations:def:polygonal-link-type",
     "meqou-foundations:prop:markov-theorem",
     "rem:virtual-particles-exceptional-divisor",
     "ex:photon-wavefront"

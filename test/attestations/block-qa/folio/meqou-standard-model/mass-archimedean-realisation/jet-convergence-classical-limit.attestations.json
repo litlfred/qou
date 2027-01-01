@@ -54,6 +54,20 @@
         },
         "reviewed_tree": "08d8c3ad531d85e9daeb7aa2960c3d72f3a32c2f",
         "notes": "standard_channel_bound states (2n-5)s <= n-1 for n=m+3 and that s does not converge to [2]/(2+[2]) for q>1. The narrative proof follows hook_le: the trace of the square of the last Jucys-Murphy element is a sum of squares of integers."
+      },
+      {
+        "field_hash": {
+          "md": "0050bf550ae4",
+          "ts": "d1845e5b21d2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-5-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold-read verification (Tranche V2-5): inspected full statement, narrative proof, and Lean theorem QOU.BraidKnot.ClassicalShare.standard_channel_bound (ClassicalShareBound.lean:98). Vol 2 Standard Model specialisation citing Vol 0 foundation matches every quantifier, hypothesis, and conclusion of the Lean theorem with no unproved claims and zero sorry."
       }
     ],
     "proof-statement-integrity": [
