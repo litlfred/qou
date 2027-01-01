@@ -1,14 +1,14 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
 /**
  * Conditional hypothesis coupling the four-strand Type-B (3, 1) strong nucleon split (#13260)
  * with the dispersive relativistic Cottingham electromagnetic self-energy (`qou-w4m3`).
  * Formalised as `CottinghamTypeBNucleonSplitClass` with zero global instances.
  */
-export default conjecture({
-  label: "conj:cottingham-np-split",
-  title:
-    "Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy closure for the nucleon mass difference",
+export default definition({
+  label: "def:cottingham-np-split",
+  renamedFrom: ["conj:cottingham-np-split"],
+  title: "Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy for the nucleon mass difference (a choice of the model)",
   lean: {
     ref: "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass",
   },
@@ -34,6 +34,7 @@ export default conjecture({
   },
   tags: ["cottingham", "isospin", "type-b-hecke", "diquark", "beta-decay"],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:23:13Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM3zGKXcaDhR2xb3mQuP3bnB), option \"Yes, the eight, one PR each\", applying the one-rule ruling of 2027-01-01. Was conj:cottingham-np-split. The strong split at the Type-B (3,1) character and the Cottingham self-energy at the Reeb dipole scale are choices of scale, combined additively: a definition. The proved pieces already sit in prop:type-b-higgs-pole-split and prop:cottingham-np-split. No Conditional accuracy row names it. Old text in fsh-guts/retired-blocks/one-rule-2027-01-01-dtg4/ (69289c4a7f). Bean qou-ef88. No number changes." },
     { kind: "note", date: "2026-12-11", body: "Owner card 2026-12-11, verbatim \"Extend the Dec 7 rule to all\": the cited Lean is restated symbolic in q (and in the masses); its q0-window, decimal-q0 and measured-mass enclosures are retired to fsh-guts (retired-lean/q0-windows-2026-12-11). The evaluation at q_0 stays in prose (Evaluation at q0), with no Lean." },
     {
       kind: "status",
