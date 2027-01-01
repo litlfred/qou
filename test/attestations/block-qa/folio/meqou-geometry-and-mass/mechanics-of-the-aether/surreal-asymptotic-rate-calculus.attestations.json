@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/surreal-asymptotic-rate-calculus",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/surreal-asymptotic-rate-calculus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6106b34cc4b4",
+          "ts": "4820dd52bcb5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:surreal-asymptotic-rate-calculus against QOU.AlgebraicSubstrate.surreal_rate_asymptotic_calculus: items 1-4 match all four conjuncts over ordered field embeddings K -> F (positivity, Delta_q < iota(lambda), iota(lambda) < Omega_q, and squeeze Delta_q < iota(delta)^2 Omega_q <= E(iota(delta)))."
+      },
+      {
+        "field_hash": {
+          "md": "6106b34cc4b4",
+          "ts": "ba5c95316b1b",
+          "lean": "8b5a5f06215b",
+          "lean_statement": "ecbebaa51bdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (mechanics-of-the-aether) with renamedFrom, full scope/caveat and 'What is not claimed' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (8 leanok, 3 not_checked), 1 live sibling .lean file moved via git mv, and 83 superseded Annex D files retired to cat/cat-harness/fsh-guts (3e6836b535f)."
+      }
+    ]
+  }
+}

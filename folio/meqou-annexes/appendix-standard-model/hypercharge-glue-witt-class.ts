@@ -10,7 +10,7 @@ export default proposition({
   title: "The hypercharge glue as a Witt-class condition is blind to the sign of hypercharge",
   uses: [
     "conj:sm-hypercharge-invariant",
-    "prop:braid-chirality-blind-to-hypercharge-sign",
+    "meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign",
     "prop:hypercharge-sign-is-bring-orientation",
   ],
   lean: {

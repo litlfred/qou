@@ -34,8 +34,6 @@ export default chapter({
         "no-volume-mass-element",
         "no-volume-mass-element-proof",
         "hecke-mass-trace",
-        "hecke-generator-poly-reduction",
-        "hecke-generator-poly-reduction-proof",
         "nuclear-word-classification",
         "hoefsmit-scattering-pipeline",
         "gauge-conformal-invariance",
@@ -70,8 +68,6 @@ export default chapter({
       blocks: [
         "wedderburn-trace-staircase-catalan-intro",
         "reidemeister-mass-invariance",
-        "wedderburn-trace-identity",
-        "wedderburn-trace-identity-proof",
         "symbolic-character-table",
         "symbolic-character-table-proof",
         "symbolic-character-table-pairs",
@@ -123,8 +119,6 @@ export default chapter({
       renamedFrom: ["sec:mass-algebraic-consolidated"],
       blocks: [
         "mass-algebraic-consolidated-intro",
-        "markov-trace-factorization",
-        "markov-trace-factorization-proof",
         "skein-polynomial-transfer-matrix",
         "skein-polynomial-transfer-matrix-proof",
         "skein-polynomial-sign",

@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-22T18:11:00.132069+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2027-01-01T18:07:56.193414+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "m004_symmetry_group_nontrivial",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 62,
+  "durationMs": 41,
   "computation": "qbeta-krvm-ga-symmetry-fixed-locus",
   "scriptFile": "qbeta_krvm_ga_symmetry_fixed_locus_probe.py",
-  "scriptHash": "2af4d722fde5",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "915c144a4410",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -44,15 +44,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -267,5 +267,7 @@
     },
     "method": "rref of augmented system for invariance; adjoin x_i - x_sigma(i) = 0 for the fixed locus; sympy Rational",
     "verdict": "THE TWO ANCHORS ARE NOT EXPLAINED THE SAME WAY. Bean qou-krvm's hypothesis (ii) — 'the symmetric point is UNIQUE' — is FALSE for the muon anchor and TRUE for the proton anchor. m004 has |Sym| = 4 with a 1-parameter fixed locus (a LINE), so symmetry cuts 3 dimensions to 1 but does not pin the point; the Casson-Rivin objective finishes on that line, where min(t, 1-2t) is uniquely maximised at t = 1/3, the regular ideal TETRAHEDRON (proved sorry-free, QOU/Knot/M004AngleStructure.lean). L6a4 has |Sym| = 16 with a UNIQUE symmetric point, exactly the regular ideal OCTAHEDRON point (1/4, 1/4, 1/2 per tet), so there (i) and (ii) both hold and `symmetric_point_optimal` applies directly — the vanishing offset at the proton anchor is forced by SYMMETRY ALONE. Exact rational arithmetic throughout; the m004 group is complete (exhaustive over all 720 permutations) and every L6a4 graph-automorphism candidate was verified against the algebra. Scope (a): no A_omega derived, no theta proposed, nothing wired."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact rational sympy symmetry-group and fixed-locus computation on SnapPy triangulations of m004 and L6a4; no substrate q0 read"
 }

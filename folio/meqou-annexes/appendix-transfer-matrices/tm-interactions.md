@@ -30,7 +30,7 @@ $$
 
 **3. Photon absorption**
 
-Photon absorption multiplies the word by the [photon](#meqou-standard-model:def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Its operator is left multiplication $L_\gamma$ on $H_3(q)$, not a $2 \times 2$ factor at one generator: the vertex $\sigma_0\sigma_1^{-1}$ uses two adjacent generators, so it cannot be grouped into the per-generator chain $M_i$ ([factorization caveat](#meqou-standard-model:thm:markov-trace-factorization)). On the blocks of $H_3(q)$, $L_\gamma$ acts as in [the photon's action](#meqou-standard-model:rem:transfer-matrix-operator-properties).
+Photon absorption multiplies the word by the [photon](#meqou-standard-model:def:photon) $\gamma(\varphi) = 1 + \varphi_0\sigma_0 + \varphi_1\sigma_1 + \varphi_{01}\sigma_0\sigma_1^{-1}$. Its operator is left multiplication $L_\gamma$ on $H_3(q)$, not a $2 \times 2$ factor at one generator: the vertex $\sigma_0\sigma_1^{-1}$ uses two adjacent generators, so it cannot be grouped into the per-generator chain $M_i$ ([factorization caveat](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation)). On the blocks of $H_3(q)$, $L_\gamma$ acts as in [the photon's action](#meqou-standard-model:rem:transfer-matrix-operator-properties).
 
 Appending one generator $\sigma_i$ to the chain, $M_i^{(n+1)} = T_{pp}\,M_i^{(n)}$, is a different operation. Its powers solve the [transfer-matrix difference equation](#meqou-foundations:prop:transfer-matrix-difference-equation), with characteristic roots $q$ and $-q^{-1}$.
 

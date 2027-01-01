@@ -76,7 +76,16 @@ import sys as _sys, pathlib as _pl  # noqa: E402
 _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent.parent))
 import _path_bridge  # noqa: F401, E402
 import sys  # noqa: E402
-from math import comb  # noqa: E402
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 
 import mpmath as mp  # noqa: E402
 
@@ -84,7 +93,7 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import ame_binding_mev  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps(65)
+set_compute_dps(70)
 
 C2F = mp.mpf(15) / 8                                   # SU(4) fundamental Casimir
 
