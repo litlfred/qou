@@ -48,3 +48,15 @@ Proposals of the session for bean qou-flv1. The owner has not approved the texts
 - `def:canonical-braid-interface-composition`: in table 1 the row (n,n) becomes σ with content (1, 0). The sentence on asymmetric counts becomes "The two like pairs carry the same generator σ, so a trace sees only n_pp + n_nn and n_pn, and exchanging Z and N changes nothing in the interfaces." The paragraph on the ³He anomaly goes.
 - `rem:quarks-borromean-picture`: up and down quarks are the same unknot with the same positive crossings and differ in their flavour weight, +½ and −½.
 - `inter-nucleon-channel-color-tube`: proposed for the Recycle Bin, because its content is a sign by flavour pair, and with like pairs equal that split is 0.
+
+### Wording for the first chapter, knots-particles-confinement (not approved by the owner)
+
+To be used when the shortened texts are written. Only the changed passages.
+
+- `def:nucleon-hecke-element`: 𝔑 = B₃ · C(s₁₂;σ₀) · C(s₁₃;σ₀) · C(s₂₃;σ₁), with s_ij = + if the two flavours are equal and 0 if not. "So two quarks of equal flavour cross by σ_k, and an up and a down quark carry the average of σ_k and σ_k⁻¹. The average is a choice. Exchanging up and down everywhere does not change the element."
+- `ex:nucleon-hecke-element-examples`: the proton is unchanged; the last factor of the neutron becomes σ₁ (was σ₁ − h). Add: "The proton and the neutron have the same kinds of letters, one σ and two averages. The elements differ only because the equal pair stands at a different place."
+- `tbl:atomic-braid-table1-data`, row nn: σ, c = 1, d = 0, "strong repulsion". The text of the definition stays.
+- `categorical-proton-properties`, step 2: "Two quarks of equal flavour cross by σ_k. An up and a down quark carry the average σ_k − ½h." The sentence on the asymmetry of the u/d crossing goes.
+- `categorical-neutron-properties`: these go: "stronger −h shifts", the traces 0.4083 and 0.415, the neutron row of the table, and the 1.293 MeV splitting with its reason. In the charge paragraph only the sum ⅔ − ⅓ − ⅓ = 0 stays, followed by "The quark charges are those of the flavour weight, Q = f + B/2."
+- `intro-atom-isotope-words`: nn ↦ σ, or the paragraph goes if the colour-tube definition leaves.
+- `rem:typed-crossing-operator-motivation` merges into its definition: "The type is a choice of letter. It is not the flavour of a quark: up and down quarks both carry positive crossings and differ in their flavour weight. Reversing every crossing of a word gives the antiparticle."
