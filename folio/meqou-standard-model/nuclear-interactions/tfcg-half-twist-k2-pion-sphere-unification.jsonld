@@ -20,7 +20,7 @@
     "papers/meqou-standard-model/blocks/def-one-nuclear-density",
     "papers/meqou-standard-model/blocks/conj-t1-interface-pairing",
     "papers/meqou-standard-model/blocks/conj-three-strand-port-cap",
-    "papers/meqou-standard-model/blocks/conj-linear-spectral-measure"
+    "papers/meqou-standard-model/blocks/def-linear-spectral-measure"
   ],
   "cites": [
     "references/turaev-viro1992",
