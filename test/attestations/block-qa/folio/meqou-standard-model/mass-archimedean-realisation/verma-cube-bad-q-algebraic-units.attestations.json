@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-archimedean-realisation/verma-cube-bad-q-algebraic-units",
+    "path": "folio/meqou-standard-model/mass-archimedean-realisation/verma-cube-bad-q-algebraic-units"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d36c64b572ac",
+          "ts": "d5db424cc8cd",
+          "proof_md": "f273b834830d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T17:55:00Z",
+        "reviewed_tree": "f49bbb6c4c955e163230502fa6c68655d617fece",
+        "evidence": "Independent review agent (2027-01-01) read the statement, proof and the five Lean files (MathlibContrib RingTheory/LowestTerm/{UnitEnds,Recurrence,Determinant}, QuantumAlgebra/QRacah/{CoeffLeads,BlockLead}, fork PR 54) and ran normalised_coeffs_check.py, inv.py and lc.py (all pass). It confirmed: the reduction (the context proof uses the hypothesis on q only for full rank of the lambda = n block), the lowest terms of P_y and c_y against CoeffLeads/PP_lead, the exponent xy - C(s,2)_+ and sign against ex/sgn, the tie step -2(-1)^s + (-1)^s, the anti-diagonals (x + y = n sign +1 at odd n; x + y = n + 1 sign -1 at even n), that one maximal minor gives full column rank, the rational-root step, and that nothing is claimed about q0. It returned fail on six wording points: w not truncated, 'constant coefficient +-1' ignoring the factor q^(2E), q = 0 not excluded, the invariance check overstated (inv.py is per depth), non-Lean steps not all labelled (specialisation to integer power series, identification of the entries, passage to the end coefficients of N'), and three smaller phrasings. All were fixed after the review (inv_symbolic.py added: 0 0), which was the reviewer's condition for pass. Lean covers the entry lowest terms, the determinant lowest term and the rational-root step; the two rational-function identities are computer-algebra checks, labelled in the proof."
+      }
+    ]
+  }
+}
