@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "Wedderburn--Bratteli recursion for Jones--Markov weights $y_\\lambda$ at $H_n(R, q)$",
   "uses": [
-    "papers/meqou-standard-model/blocks/prop-explicit-alpha-k-h3",
+    "papers/meqou-geometry-and-mass/blocks/prop-hecke-h3-explicit-stratum-prefactors",
     "papers/meqou-foundations/blocks/thm-jones-markov-trace"
   ],
   "proofs": [
