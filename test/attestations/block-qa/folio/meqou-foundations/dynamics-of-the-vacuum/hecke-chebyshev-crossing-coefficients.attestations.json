@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/hecke-chebyshev-crossing-coefficients",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/hecke-chebyshev-crossing-coefficients"
+  },
+  "criteria": {
+    "chart-in-definition": [
+      {
+        "field_hash": {
+          "md": "a4e5721af0bc",
+          "ts": "7787689082b6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "a4ecf1f5062470dbfa9621fa565dc21b87268f10",
+        "evidence": "Explicit 2x2 matrix / basis coordinates are the algebraic regular-representation object being defined on the ordered Hecke basis (sigma, 1), not an unannounced coordinate chart on an abstract manifold."
+      }
+    ]
+  }
+}

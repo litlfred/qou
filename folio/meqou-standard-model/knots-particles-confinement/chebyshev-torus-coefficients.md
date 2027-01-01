@@ -1,4 +1,4 @@
-The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$.
+The torus knot $T_{2,n}$ is the closure of $\sigma^n$ in $H_2(q)$ (see the ring-first [Hecke--Chebyshev crossing coefficients](#meqou-foundations:def:hecke-chebyshev-crossing-coefficients) in Volume 0 for the universal power sequence $T_+^n = T(h; a_n, a_{n-1})$ over any commutative ring).
 Its **:defterm[crossing coefficients]{#chebyshev-torus-coefficients}** $(c_n, d_n)$ in the $2 \times 2$ transfer matrix of a crossing,
 $$
   T(c, d) = \begin{pmatrix} c(q - q^{-1}) + d & c \\ c & d \end{pmatrix},
