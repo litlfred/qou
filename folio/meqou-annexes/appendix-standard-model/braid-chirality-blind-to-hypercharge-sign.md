@@ -5,5 +5,3 @@
 So the orientation reversal $c$ leaves the orientation of $UT(\Sigma_4)$ unchanged, while in the reflection-odd copy it sends $Y$ to $-Y$ ([hypercharge sign as Bring orientation](hypercharge-sign-is-bring-orientation.md)). A rule giving $Y$ for one orientation of the base and $-Y$ for the other reads the same lift orientation in both cases, so it would force $Y = -Y$, which is false. $\square$
 
 **Consequence.** The corpus fixes crossing signs on $UT(\Sigma_4)$ from $q_0 > 1$ and the canonical contact orientation $\alpha\wedge d\alpha$. Every orientation-reversing isometry of Bring's surface preserves that structure, so braid chirality is blind to the orientation of Bring's surface and cannot fix the hypercharge sign. A source that sees the orientation of the base directly, such as the complex structure of Bring's curve, is not excluded. The sign stays open.
-
-*Volume 0 core:* Standard Model specialization of Volume 0 [unit-tangent lifts preserve orientation and cannot distinguish a Levi grading from its negative](#meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign) (identifying the Levi grading $Y$ with hypercharge).

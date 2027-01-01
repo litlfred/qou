@@ -24,22 +24,6 @@
         "reviewed_tree": "5687569ab5f8b419cd269b12e62e61427349eca6",
         "evidence": "Two blind reviews compared items 1-3, the hypotheses and the narrative proof with the bundle left_right_one_coupling; norms, group orders 24, 120 and 1920 recomputed.",
         "notes": "First round asked for the explicit form in item 3 and weaker wording; both fixed; second round passed."
-      },
-      {
-        "field_hash": {
-          "md": "f55cbede31fb",
-          "ts": "9414e274e91d",
-          "lean": "41376056bdf6",
-          "lean_statement": "1f0f8067a102"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a4-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:split-bundle-reflection-single-norm` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `1f0f8067a102`)."
       }
     ]
   }

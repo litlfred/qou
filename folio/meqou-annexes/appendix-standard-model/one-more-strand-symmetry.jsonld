@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "One symmetry between a colour and an isospin strand leaves one coupling",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-split-bundle-cross-symmetry-single-norm",
     "papers/meqou-annexes/blocks/prop-weak-charge-lengths"
   ],
   "tags": [

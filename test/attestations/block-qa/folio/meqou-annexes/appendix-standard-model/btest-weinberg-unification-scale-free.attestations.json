@@ -55,22 +55,6 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (37d22f797581) is unchanged since prior pass (agent:revive-reviewer-session_01Qmmkt5ZMWZazqDu6gwQaua, md=4e4288b38488), and the .md diff is purely non-mathematical citation/attribution prose."
-      },
-      {
-        "field_hash": {
-          "md": "caf944cdc0ed",
-          "ts": "985beb070145",
-          "lean": "5b0a54501139",
-          "lean_statement": "37d22f797581"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a4-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:two-stage-split-norm-ratio-scale-free` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `37d22f797581`)."
       }
     ]
   }

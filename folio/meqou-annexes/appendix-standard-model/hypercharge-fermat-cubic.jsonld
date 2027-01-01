@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Gauge anomalies and Fermat's cubic",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic",
     "papers/meqou-annexes/blocks/conj-sm-hypercharge-invariant"
   ],
   "proofs": [

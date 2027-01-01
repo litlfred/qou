@@ -7,7 +7,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:colour-strand-count",
   title: "Three colour strands from complex colour and a weak doublet",
-  uses: ["meqou-foundations:prop:split-bundle-five-unique", "prop:strand-count-from-bring", "prop:hypercharge-sign-is-bring-orientation"],
+  uses: ["prop:strand-count-from-bring", "prop:hypercharge-sign-is-bring-orientation"],
   lean: {
     ref: "qou:QOU.StandardModel.ColourCount.colour_strand_count_every_item",
   },

@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Two-stage B-test: the Weinberg ratio without the unification scale or the unified coupling",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg"
   ],
   "proofs": [

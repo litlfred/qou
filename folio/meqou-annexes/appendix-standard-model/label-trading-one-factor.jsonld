@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "A crossing that trades labels leaves one factor for both kinds of strand",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-split-bundle-label-trading-one-factor",
     "papers/meqou-annexes/blocks/prop-strand-order-coupling-ratio"
   ],
   "cites": [

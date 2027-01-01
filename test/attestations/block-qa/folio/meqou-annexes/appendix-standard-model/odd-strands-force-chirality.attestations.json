@@ -41,7 +41,7 @@
         "reviewed_at": "2026-12-07T23:36:13.314Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "severity": "major",
-        "evidence": "[disagree] Items 1-3 match: even_card_compl_iff (l.50), evenPart_dichotomy (l.57), evenPart_image_compl_eq_iff (l.69); the f-symmetry in item 4 is evenPart_vectorlike_of_even (l.101) over any CommRing. But the odd-moment clause of item 4 ('every odd moment ... vanishes') is evenPart_odd_moment_zero (l.111-112), which needs `[NoZeroSMulDivisors \u2115 K]`, while md:20 says verbatim 'The argument holds for every n and over any commutative ring.' That is false for the odd-moment clause: in characteristic 2, x = \u2212x so the symmetry gives no vanishing. Narrative overreaches the Lean (hypothesis mismatch).",
+        "evidence": "[disagree] Items 1-3 match: even_card_compl_iff (l.50), evenPart_dichotomy (l.57), evenPart_image_compl_eq_iff (l.69); the f-symmetry in item 4 is evenPart_vectorlike_of_even (l.101) over any CommRing. But the odd-moment clause of item 4 ('every odd moment ... vanishes') is evenPart_odd_moment_zero (l.111-112), which needs `[NoZeroSMulDivisors ℕ K]`, while md:20 says verbatim 'The argument holds for every n and over any commutative ring.' That is false for the odd-moment clause: in characteristic 2, x = −x so the symmetry gives no vanishing. Narrative overreaches the Lean (hypothesis mismatch).",
         "notes": "Proposed fix: Narrow md:20 to: 'Items 1-3 and the symmetry of item 4 hold for every n over any commutative ring; the vanishing of odd moments needs 2 (Lean: every positive integer) to be a non-zero-divisor, e.g. characteristic 0.'"
       },
       {
@@ -59,7 +59,7 @@
         },
         "reviewed_at": "2026-12-08T00:02:51.813Z",
         "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
-        "notes": "Re-review after statement scoping. Item 1 = even_card_compl_iff (:50), item 2 = evenPart_dichotomy (:57), item 3 = evenPart_image_compl_eq_iff (:69), using the test state S = \u2205 as the proof says. The f-symmetry in item 4 = evenPart_vectorlike_of_even (:101) over any CommRing with the traceless hypothesis htr. The odd-moment clause is now scoped to 'a ring with no additive torsion such as Q' (.md:10). That matches the hypothesis '[NoZeroSMulDivisors \u2115 K]' of evenPart_odd_moment_zero (:111-112). .md:21-24 now says that 'any commutative ring' covers only items 1-3 and the symmetry, and explains why characteristic 2 fails. The chir"
+        "notes": "Re-review after statement scoping. Item 1 = even_card_compl_iff (:50), item 2 = evenPart_dichotomy (:57), item 3 = evenPart_image_compl_eq_iff (:69), using the test state S = ∅ as the proof says. The f-symmetry in item 4 = evenPart_vectorlike_of_even (:101) over any CommRing with the traceless hypothesis htr. The odd-moment clause is now scoped to 'a ring with no additive torsion such as Q' (.md:10). That matches the hypothesis '[NoZeroSMulDivisors ℕ K]' of evenPart_odd_moment_zero (:111-112). .md:21-24 now says that 'any commutative ring' covers only items 1-3 and the symmetry, and explains why characteristic 2 fails. The chir"
       },
       {
         "field_hash": {
@@ -94,22 +94,6 @@
         },
         "reviewed_tree": "be4844e5f6618593de90d398a070f98143eb17b9",
         "evidence": "One bundling Lean theorem states every item; compiled with lean-direct, standard axioms only (issue 21094)"
-      },
-      {
-        "field_hash": {
-          "md": "cda8dba20ca6",
-          "ts": "4724b379f1d7",
-          "lean": "8a7497202a57",
-          "lean_statement": "5d3197701b02"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a4-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:odd-rank-exterior-chirality` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `5d3197701b02`)."
       }
     ]
   }

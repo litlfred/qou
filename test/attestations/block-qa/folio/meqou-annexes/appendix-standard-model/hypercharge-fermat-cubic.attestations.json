@@ -40,22 +40,6 @@
         },
         "reviewed_tree": "75ceeb68e98e7fd49504a04351d7a1885dc421c9",
         "evidence": "Compared item by item: hypercharge_fermat_cubic states items (i) to (iii), and the proof page's argument is the Lean proof."
-      },
-      {
-        "field_hash": {
-          "md": "8fb6a0dc78b8",
-          "ts": "e9b05301061d",
-          "lean": "637a0222e594",
-          "lean_statement": "29cceffc02f0"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a4-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:levi-grading-fermat-cubic` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `29cceffc02f0`)."
       }
     ]
   }

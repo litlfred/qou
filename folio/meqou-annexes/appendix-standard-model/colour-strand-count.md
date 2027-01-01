@@ -8,5 +8,3 @@
 *Proof.* The complement of a $1$-subset of $\{1,\dots,k\}$ is a $(k-1)$-subset, and the layers agree exactly when $k - 1 = 1$, checked for $k = 1,\dots,5$. With $k \ge 3$, $m \ge 2$ and $k + m = 5$, the only solution is $(3,2)$. $\square$
 
 **Scope.** This is the strand form of "the fundamental of $\mathrm{SU}(k)$ is self-conjugate only for $k = 2$". Conditions (C) and (W) are inputs, not derived from the braid or Bring structure. (C) is the complex-type requirement on colour; (W) asks for a weak doublet. Given them and five strands ([the Bring strand-count proposition](strand-count-from-bring.md)), the $3 + 2$ split follows with no count chosen to match data.
-
-*Volume 0 core:* Standard Model specialization of Volume 0 [unique $(3, 2)$ split of a five-strand bundle](#meqou-foundations:prop:split-bundle-five-unique) (identifying the rank-$3$ complex-type block as colour and the rank-$2$ block as weak isospin).

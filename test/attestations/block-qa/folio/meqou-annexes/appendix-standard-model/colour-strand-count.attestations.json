@@ -40,7 +40,7 @@
         },
         "reviewed_at": "2026-12-07T23:35:45.695Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
-        "notes": "Exposition: ok. Self-conjugacy: conjLayer_eq (l.46) complement of a 1-subset is a (k-1)-subset; selfConj_iff (l.60) SelfConj k \u2194 k = 2 for k = 1..5 by decide. (C) = ColourOK (2 \u2264 k \u2227 \u00acSelfConj k, equivalent to the narrative's k \u2265 2, k \u2260 2 via selfConj_iff), (W) = WeakOK (2 \u2264 m). colour_weak_split (l.73) forces (3,2); three_two_ok (l.82) and split_alternatives (l.88) cover the 'satisfies both' and 'every other split fails' sentences. The final step is trivial arithmetic, but the narrative states (C), (W) explicitly as inputs (.md:3-4, Scope), so it is not overclaiming."
+        "notes": "Exposition: ok. Self-conjugacy: conjLayer_eq (l.46) complement of a 1-subset is a (k-1)-subset; selfConj_iff (l.60) SelfConj k ↔ k = 2 for k = 1..5 by decide. (C) = ColourOK (2 ≤ k ∧ ¬SelfConj k, equivalent to the narrative's k ≥ 2, k ≠ 2 via selfConj_iff), (W) = WeakOK (2 ≤ m). colour_weak_split (l.73) forces (3,2); three_two_ok (l.82) and split_alternatives (l.88) cover the 'satisfies both' and 'every other split fails' sentences. The final step is trivial arithmetic, but the narrative states (C), (W) explicitly as inputs (.md:3-4, Scope), so it is not overclaiming."
       },
       {
         "field_hash": {
@@ -75,22 +75,6 @@
         },
         "reviewed_tree": "6e9390e6879f4f4089a1a8820c86eb5209bcab10",
         "evidence": "Read the Lean theorem named by lean.ref against the statement and the narrative proof. One theorem states every numbered item of the block with the same hypotheses, over a commutative ring where the page says so; the narrative proof follows the same steps. Compiled with exit 0, axioms propext, Classical.choice, Quot.sound only."
-      },
-      {
-        "field_hash": {
-          "md": "c04b554929ed",
-          "ts": "475481b842da",
-          "lean": "e531ef9b6129",
-          "lean_statement": "2016cb4d3f73"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:axp1-tranche-a4-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "e89d59889fadbedd74b99a11cf04fd126888edd0",
-        "evidence": "Mathematical statement unchanged; added upstream specialization pointer to Volume 0 `meqou-foundations:prop:split-bundle-five-unique` in prose and `uses[]`. Re-read against Lean theorem (unchanged lean_statement hash `2016cb4d3f73`)."
       }
     ]
   }

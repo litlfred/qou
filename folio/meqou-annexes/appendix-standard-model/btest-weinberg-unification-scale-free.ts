@@ -7,7 +7,7 @@ export default proposition({
   },
   title:
     "Two-stage B-test: the Weinberg ratio without the unification scale or the unified coupling",
-  uses: ["meqou-foundations:prop:two-stage-split-norm-ratio-scale-free", "thm:two-stage-weinberg-chiral-threshold-rg"],
+  uses: ["thm:two-stage-weinberg-chiral-threshold-rg"],
   cites: [
     "giveon-hall-sarid1991",
     "giunti-kim-lee1991",

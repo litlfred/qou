@@ -8,7 +8,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:odd-strands-force-chirality",
   title: "Chiral matter forces an odd number of strands",
-  uses: ["meqou-foundations:prop:odd-rank-exterior-chirality", "prop:even-strand-generation"],
+  uses: ["prop:even-strand-generation"],
   lean: {
     ref: "qou:QOU.StandardModel.OddStrands.odd_strands_force_chirality",
   },
