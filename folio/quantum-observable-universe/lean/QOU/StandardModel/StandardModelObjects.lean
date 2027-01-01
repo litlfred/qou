@@ -103,8 +103,9 @@ dual of `G`, and the states of the three generations add to `G ⊞ G ⊞ G`. -/
 theorem exists_standardModel_objects {K : Type u} [CommRing K] (hK : IsField K) (s : Kˣ)
     (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
     ∃ D : UniverseDatum K, Observability D.model ∧
-      (∀ j, ∃ (Y : D.model.base.C) (S : MathlibExt.Noether.FundamentalStrand D.model.transcribe D.model.fibre Y),
-        S.degree = (D.strand j).k) ∧
+      (∀ j, ∃ S : MathlibExt.Noether.FundamentalStrand D.model.transcribe D.model.fibre
+        (show D.model.base.C from D.Y j),
+        S.degree = (D.strand j).k ∧ S.crossing = (D.strand j).antiScalar) ∧
       ∃ (i j : Fin D.n) (g : D.G) (M : Position → D.Cat), (D.strand i).k = 2 ∧ (D.strand j).k = 3 ∧
         Axioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
           (-2 * k) (3 * k) 3 (fun _ => M) ∧

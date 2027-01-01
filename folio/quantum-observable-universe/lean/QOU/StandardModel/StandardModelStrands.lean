@@ -8,7 +8,8 @@ import QOU.StandardModel.StandardModelObservable
 degrees two and three and whole charges, such that
 
 * its model satisfies W0 and W1 of `def:quantum-observable-universe` (`Observability`);
-* every strand satisfies N0, N1, N2, W2 and W3 of `def:fundamental-object`, in its degree (`FundamentalStrand`);
+* every strand `D.Y j` satisfies N0, N1, N2, W2 and W3 of `def:fundamental-object`, in its degree and with the scalar of its
+  exterior powers (`FundamentalStrand`); these include the two strands in the axioms below;
 * the axioms of `def:standard-model` hold (`Axioms`).
 -/
 
@@ -29,7 +30,8 @@ variable {K : Type u} [CommRing K]
 strand.** -/
 theorem exists_standardModel (hK : IsField K) (s : Kˣ) (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
     ∃ D : UniverseDatum K, Observability D.model ∧
-      (∀ j, ∃ (Y : D.model.base.C) (S : FundamentalStrand D.model.transcribe D.model.fibre Y), S.degree = (D.strand j).k) ∧
+      (∀ j, ∃ S : FundamentalStrand D.model.transcribe D.model.fibre (show D.model.base.C from D.Y j),
+        S.degree = (D.strand j).k ∧ S.crossing = (D.strand j).antiScalar) ∧
       ∃ (i j : Fin D.n) (g : D.G) (M : Fin 3 → Position → D.Cat), (D.strand i).k = 2 ∧ (D.strand j).k = 3 ∧
         Axioms (D.strand i).antiScalar (D.strand j).antiScalar (D.line g) (D.line g⁻¹) (D.Y i) (D.Y' i) (D.Y j) (D.Y' j)
           (-2 * k) (3 * k) 3 M := by

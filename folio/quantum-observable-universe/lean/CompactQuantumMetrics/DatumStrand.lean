@@ -101,11 +101,12 @@ theorem exists_fundamentalStrand [Nontrivial R] (hs : (D.strand j).Regular) :
   exact ⟨Comod.alongStrand (slBalancing (D.strand j).q (D.strand j).r (D.strand j).det) D.ribbon.time
     (D.strandIncl_crossing j) (RibbonHopf.incl_time D.factor j.succ) (RibbonHopf.proj_incl D.factor j.succ) S h4, h1, h2, h3⟩
 
-/-- The same, for the model of the datum: its transcription and its fibre functor. -/
+/-- The same, for the model of the datum: its transcription and its fibre functor. The object is the strand `D.Y j`. -/
 theorem exists_fundamentalStrand_model [Nontrivial R] (hs : (D.strand j).Regular) :
-    ∃ (Y : D.model.base.C) (S : FundamentalStrand D.model.transcribe D.model.fibre Y), S.degree = (D.strand j).k :=
-  let ⟨S, h, _⟩ := D.exists_fundamentalStrand j hs
-  ⟨D.Y j, S, h⟩
+    ∃ S : FundamentalStrand D.model.transcribe D.model.fibre (show D.model.base.C from D.Y j),
+      S.degree = (D.strand j).k ∧ S.crossing = (D.strand j).antiScalar :=
+  let ⟨S, h, _, h'⟩ := D.exists_fundamentalStrand j hs
+  ⟨S, h, h'⟩
 
 end UniverseDatum
 
