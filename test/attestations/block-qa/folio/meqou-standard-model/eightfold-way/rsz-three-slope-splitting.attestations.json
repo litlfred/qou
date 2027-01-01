@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Slope sum, scalar profile and palindromic r slopes match rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting."
+      },
+      {
+        "field_hash": {
+          "md": "66eac4f2f9e4",
+          "ts": "95f68f370c93",
+          "lean": "e21f3d023e89",
+          "lean_statement": "c2af9161d28f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t9-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "657e9a70bb46793e07defe652a41254d4a8459c4",
+        "evidence": "Verified moved Vol 1 statements/proofs (renamedFrom, computation, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22402)."
       }
     ]
   }

@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "meqou-standard-model:rem:borromean-baryon-interpretation",
     "meqou-foundations:prop:partition-content-zero-stratified-split",
-    "meqou-standard-model:cor:gauge-coupling-uniqueness",
+    "meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness",
     "meqou-geometry-and-mass:prop:braid-exclusion-symmetric-character-ratio",
     "meqou-standard-model:prop:force-carrier-bring-uniqueness",
   ],

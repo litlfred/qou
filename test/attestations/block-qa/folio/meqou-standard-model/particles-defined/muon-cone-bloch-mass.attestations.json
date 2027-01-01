@@ -41,6 +41,23 @@
         },
         "reviewed_tree": "0d1065f75cbe51e40f34fa97b3e51271c3ebc9e2",
         "evidence": "Audited muon-cone-bloch-mass.md and muon-cone-bloch-mass-proof.md against QOU.MassTheory.MuonRelation.muon_cone_bloch_mass (QOU/MassTheory/MuonConeBlochMass.lean:142-164) and MuonBlochRelation (QOU/MassTheory/MuonBlochRelation.lean:61-67; 0 sorry, no Nonempty stub, standard axioms). Over any (R : Type u) [CommRing R], geomSeries R := invUnitsSub 1 has all coefficients 1 (coeff_geomSeries) and coneSeries R := geomSeries R * geomSeries R formalizes C(p) in R[[p]]. Item 1 (.md:9 <-> conjunct 1) proves forall n : Nat, coeff n (coneSeries R) = n + 1 and (Finset.antidiagonal n).card = n + 1 via coeff_mul, coeff_geomSeries, and Finset.Nat.card_antidiagonal (-proof.md:3). Item 2 (.md:10 <-> conjunct 2) proves (1 - X)^2 * coneSeries R = 1 (one_sub_X_sq_mul_coneSeries) from (1 - X) * geomSeries R = 1 (-proof.md:1,5). Item 3 (.md:11-15 <-> conjunct 3) scopes [CommRing K] [CommRing E] [Algebra K E] [CommRing F] [Nontrivial F] [DecidableEq F] (phi : R[[X]] ->+* K) {q mE : K} (hp : phi X = Ring.inverse q) {zeta : F} (hzeta : zeta^2 - zeta + 1 = 0) (iota : PreBloch F ->+ E) strictly inside Item 3 and proves IsUnit (hbarQ q) and MuonBlochRelation q mE zeta iota (algebraMap K E (phi (coneSeries R) * mE) * iota (fig8Class zeta)) (coneBlochMass_relation, -proof.md:7). Item 4 (.md:16 <-> conjunct 4) proves exists q : Localization.Away (X : Z[[X]]), Function.Injective (algebraMap Z[[X]] _) and algebraMap Z[[X]] _ X = Ring.inverse q and Nontrivial (Localization.Away (X : Z[[X]])) (coneBlochMass_model, -proof.md:9)."
+      },
+      {
+        "field_hash": {
+          "md": "c5809f4d11af",
+          "ts": "5ba6159e238b",
+          "lean": "bc0ca26ebbcb",
+          "lean_statement": "c2f0abdab6e1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-muon-law-author",
+          "version": "v1"
+        },
+        "reviewed_tree": "eda2a2a582820f90704ff70f90af6b9115579b06",
+        "evidence": "Carried forward from the verdict current on main 06c6940a03a. Since then only the link to the muon relation changed (conj: to def:) and, where present, the sentence outside the statement that called it a hypothesis now calls it a choice. Compared word by word with main: statement, hypotheses, items and proof text are unchanged, and the Lean declarations are unchanged (docstrings only).",
+        "notes": "Not a fresh independent reading."
       }
     ]
   }

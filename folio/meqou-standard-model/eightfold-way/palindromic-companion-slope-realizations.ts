@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.palindromic_companion_slope_realizations_r1_r2_r4",
     validation: "not_checked",
   },
-  uses: ["prop:rsz-three-slope-splitting", "meqou-foundations:rem:colour-tower-ladder", "thm:chiral-quark-b3-slots-and-jarlskog-cp"],
+  uses: ["prop:rsz-three-slope-splitting", "meqou-foundations:rem:colour-tower-ladder", "meqou-geometry-and-mass:thm:bring-zeta5-ring-and-skew-plaquette-invariant"],
   cites: ["garoufalidis-le-2005"],
   proofs: ["prf:palindromic-companion-slope-realizations"],
   tags: ["eightfold-way", "q-difference", "coloured-jones", "newton-polygon"],

@@ -20,7 +20,7 @@ from fractions import Fraction
 from itertools import combinations, permutations, product
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # float64-ok: exact int64/object integer tensor arithmetic only; no floating-point arrays
 from qou_substrate.witness import WitnessBuilder
 
 W_DIR = Path(__file__).resolve().parent
