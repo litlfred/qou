@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-shapes-of-two-punctured-torus-bundles",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:shapes-of-two-punctured-torus-bundles",
+  "kind": "proposition",
+  "title": "Exact shapes of the punctured-torus bundles $R^4L$ and $R^6L$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-equations-give-a-bloch-class",
+    "papers/meqou-geometry-and-mass/blocks/prop-gluing-matrices-of-punctured-torus-bundles",
+    "papers/meqou-geometry-and-mass/blocks/cor-figure-eight-bloch-class",
+    "papers/meqou-standard-model/blocks/def-muon",
+    "papers/meqou-standard-model/blocks/def-tau-lepton",
+    "papers/meqou-standard-model/blocks/prop-lepton-connector-monodromy"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-shapes-of-two-punctured-torus-bundles"
+  ],
+  "tags": [
+    "bloch-group",
+    "gluing-equations",
+    "punctured-torus-bundle",
+    "lepton",
+    "shape-field"
+  ],
+  "leanRef": "qou:QOU.Archimedean.LeptonBundleNahm.tauClass_mem_blochGroup",
+  "text": "shapes-of-two-punctured-torus-bundles.md",
+  "provenance": "authored"
+}
