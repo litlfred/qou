@@ -17,6 +17,7 @@ allow three unrelated numbers: the first factor is the quantum exponential with 
 * `pentagon_iff`: the pentagon holds for some middle factor exactly when `p = l` and `r = l`, if all `1 - l ^ (i + 1)` are units.
 * `pentagon_of_commute`: if `l = 1`, so that `a` and `b` commute, the pentagon holds for all `p` and `r`. A model in which the two parts commute puts no condition on the
   parameters.
+* `mixed_pentagon`: the three statements above together.
 * `charge_comm`: on functions on the integers, let `T s t` shift by `s` and multiply by the phase `u ^ (t m)`. Two such operators commute up to the number
   `u ^ (t s' - t' s)`. So they can have a commutator that is not `1` only if the two pairs (shift, phase) are not proportional.
 
@@ -168,6 +169,20 @@ theorem pentagon_of_commute (f g : ℕ → K) : IsPentagon 1 f g fun j => if j =
     · simp [hd, hi]
     · simp [hd]
   · intro h; simp at h
+
+/-- **The pentagon fixes the parameters of its factors.**
+
+1. If series with constant term `1` and with units as first coefficients solve the pentagon for `a b = l · b a`, then their coefficients satisfy the recursion of the quantum
+exponential with the parameter `l`.
+2. The pentagon holds for the quantum exponentials with the parameters `p` and `r` and some middle factor exactly when `p = l` and `r = l`.
+3. If `l = 1`, the pentagon holds for any two series. -/
+theorem mixed_pentagon :
+    (∀ (l : K) (f g h : ℕ → K), f 0 = 1 → g 0 = 1 → h 0 = 1 → IsUnit (f 1) → IsUnit (g 1) → IsPentagon l f g h →
+      ∀ n, (1 - l ^ (n + 1)) * f (n + 1) = (1 - l) * f 1 * f n ∧ (1 - l ^ (n + 1)) * g (n + 1) = (1 - l) * g 1 * g n) ∧
+    (∀ l p r : K, (∀ i : ℕ, IsUnit (1 - l ^ (i + 1))) → (∀ i : ℕ, IsUnit (1 - p ^ (i + 1))) → (∀ i : ℕ, IsUnit (1 - r ^ (i + 1))) →
+      ((∃ h : ℕ → K, h 0 = 1 ∧ IsPentagon l (expCoeff p) (expCoeff r) h) ↔ p = l ∧ r = l)) ∧
+    ∀ f g : ℕ → K, IsPentagon 1 f g fun j => if j = 0 then 1 else 0 :=
+  ⟨fun _ _ _ _ hf hg hh uf ug hp n => exp_of_pentagon hf hg hh uf ug hp n, fun _ _ _ ul hp hr => pentagon_iff ul hp hr, pentagon_of_commute⟩
 
 /-- The operator that raises the charge by `s` and multiplies by the phase `u ^ (t m)` at the charge `m`. -/
 def shiftPhase (u : Kˣ) (s t : ℤ) (f : ℤ → K) : ℤ → K := fun m => ((u ^ (t * m) : Kˣ) : K) * f (m - s)

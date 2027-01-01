@@ -17135,6 +17135,7 @@ import QOU.Core.WhiteheadTable
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
+import QOU.Transcendental.SimplexGluing.TwoThreeMoveClass
 import QOU.Transcendental.WhiteheadComplement.BlochClass
 import QOU.Transcendental.WhiteheadComplement.Complement
 import QOU.Transcendental.WhiteheadComplement.CompleteShapes

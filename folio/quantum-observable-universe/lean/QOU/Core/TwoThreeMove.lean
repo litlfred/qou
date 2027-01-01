@@ -25,6 +25,12 @@ namespace QOU.Core.SimplexGluing
 
 open Finset
 
+/-- The entries of a list of two. -/
+theorem at2 {α : Type*} (a b : α) : ![a, b] 0 = a ∧ ![a, b] 1 = b := ⟨rfl, rfl⟩
+
+/-- The entries of a list of four. -/
+theorem at4 {α : Type*} (a b c d : α) : ![a, b, c, d] 0 = a ∧ ![a, b, c, d] 1 = b ∧ ![a, b, c, d] 2 = c ∧ ![a, b, c, d] 3 = d := ⟨rfl, rfl, rfl, rfl⟩
+
 namespace Point
 
 variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
@@ -72,12 +78,12 @@ def down (h3 : 3 * θ = 2) (s : Fin 2) (p : Point (Fin 4) R 2) : Point (Fin 4) R
   have hmM := min_le_max (a := p.coord 0) (b := p.coord 1)
   have hsum : ∑ i, downFun θ s p.coord i = 1 := by
     rw [Fin.sum_univ_four]
-    fin_cases s <;> simp only [downFun, Fin.zero_eta, Fin.mk_one, Matrix.cons_val] <;> linear_combination hs + hM + min (p.coord 0) (p.coord 1) * h3
+    fin_cases s <;> simp only [downFun, Fin.zero_eta, Fin.mk_one, at2, at4] <;> linear_combination hs + hM + min (p.coord 0) (p.coord 1) * h3
   have hnn : ∀ i, 0 ≤ downFun θ s p.coord i := fun i => by
     have := mul_nonneg hθ.le hm
     have := n 2
     have := n 3
-    fin_cases s <;> fin_cases i <;> simp only [downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] <;> linarith
+    fin_cases s <;> fin_cases i <;> simp only [downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4] <;> linarith
   { coord := downFun θ s p.coord
     nonneg := hnn
     sum_eq := hsum
@@ -95,7 +101,7 @@ def down (h3 : 3 * θ = 2) (s : Fin 2) (p : Point (Fin 4) R 2) : Point (Fin 4) R
       have n2 := n 2
       have n3 := n 3
       fin_cases s <;> fin_cases i <;>
-        simp only [downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] at hi hsum k0 k1 k2 k3 <;>
+        simp only [downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4] at hi hsum k0 k1 k2 k3 <;>
         first
         | exact small hi
         | exact big (z _ hm (by linarith)) (by linarith) (by linarith)
@@ -109,7 +115,7 @@ def up (h3 : 2 * η = 3) (s : Fin 2) (p : Point (Fin 4) R 2) : Point (Fin 4) R 2
   have hs : p.coord 0 + p.coord 1 + p.coord 2 + p.coord 3 = 1 := by rw [← p.sum_eq, Fin.sum_univ_four]
   have hsum : ∑ i, upFun η s p.coord i = 1 := by
     rw [Fin.sum_univ_four]
-    fin_cases s <;> simp only [upFun, Fin.zero_eta, Fin.mk_one, Matrix.cons_val]
+    fin_cases s <;> simp only [upFun, Fin.zero_eta, Fin.mk_one, at2, at4]
     · linear_combination hs + min (p.coord 1) (min (p.coord 2) (p.coord 3)) * h3
     · linear_combination hs + min (p.coord 0) (min (p.coord 2) (p.coord 3)) * h3
   have key : ∀ x : R, 0 ≤ x → 0 ≤ min x (min (p.coord 2) (p.coord 3)) ∧ min x (min (p.coord 2) (p.coord 3)) ≤ x ∧
@@ -122,7 +128,7 @@ def up (h3 : 2 * η = 3) (s : Fin 2) (p : Point (Fin 4) R 2) : Point (Fin 4) R 2
     obtain ⟨b0, b1, b2, b3⟩ := key _ (n 1)
     have := mul_nonneg hη.le a0
     have := mul_nonneg hη.le b0
-    fin_cases s <;> fin_cases i <;> simp only [upFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] <;> linarith
+    fin_cases s <;> fin_cases i <;> simp only [upFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4] <;> linarith
   { coord := upFun η s p.coord
     nonneg := hnn
     sum_eq := hsum
@@ -140,7 +146,7 @@ def up (h3 : 2 * η = 3) (s : Fin 2) (p : Point (Fin 4) R 2) : Point (Fin 4) R 2
       rw [Fin.sum_univ_four] at hsum
       have k0 := hnn 0; have k1 := hnn 1; have k2 := hnn 2; have k3 := hnn 3
       fin_cases s <;> fin_cases i <;>
-        simp only [upFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] at hi hsum k0 k1 k2 k3 <;>
+        simp only [upFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4] at hi hsum k0 k1 k2 k3 <;>
         first
         | (have e := z _ b0 (by linarith); rw [e] at hi hsum k0 k1 k2 k3;
            first
@@ -232,7 +238,7 @@ theorem rep_iff (hθ : 3 * θ = 2) (hη : 2 * η = 3) (s : Fin 2) (k : Fin 3) (p
         ((bip s k).symm (vert s i) = ![1, 0] s ∨ (bip s k).symm (vert s i) = 2 ∨ (bip s k).symm (vert s i) = 3)) s k i
       rw [e]
       rcases e' with e' | e' | e' <;> rw [e'] <;> fin_cases s <;>
-        simp only [Point.downFun, Fin.zero_eta, Fin.mk_one, Matrix.cons_val, le_refl] <;> linarith
+        simp only [Point.downFun, Fin.zero_eta, Fin.mk_one, at2, at4, le_refl] <;> linarith
     · have e : (((p.down hθ s).map (bip s k)).map (bip s k)⁻¹).coord = Point.downFun θ s p.coord :=
         funext fun j => congrArg (Point.downFun θ s p.coord) ((bip s k).symm_apply_apply j)
       change p.coord i = Point.upFun η s (((p.down hθ s).map (bip s k)).map (bip s k)⁻¹).coord i
@@ -246,12 +252,12 @@ theorem rep_iff (hθ : 3 * θ = 2) (hη : 2 * η = 3) (s : Fin 2) (k : Fin 3) (p
       · have h : p.coord 1 ≤ p.coord 0 := h
         have e1 := min_eq_right h
         have e2 := max_eq_left h
-        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] <;>
+        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4] <;>
           rw [e1, m1 _ _ _ n2 n3] <;> first | (rw [e2, c]; ring) | (rw [c]; ring) | ring
       · have h : p.coord 0 ≤ p.coord 1 := h
         have e1 := min_eq_left h
         have e2 := max_eq_right h
-        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] <;>
+        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4] <;>
           rw [e1, m1 _ _ _ n2 n3] <;> first | (rw [e2, c]; ring) | (rw [c]; ring) | ring
   · rintro ⟨h, rfl⟩
     have c : ∀ m, θ * (η * m) = m := fun m => by linear_combination m * hθη
@@ -268,21 +274,21 @@ theorem rep_iff (hθ : 3 * θ = 2) (hη : 2 * η = 3) (s : Fin 2) (k : Fin 3) (p
       fin_cases s
       · have hm : min (q'.coord 1) (min (q'.coord 2) (q'.coord 3)) = q'.coord 1 := min_eq_left (le_min low.1 low.2)
         have h2 : η * q'.coord 1 + (q'.coord 1 - q'.coord 1) ≤ q'.coord 0 + η * q'.coord 1 := by linarith [n 0]
-        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, hm, min_eq_right h2,
+        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4, hm, min_eq_right h2,
           max_eq_left h2] <;> first | ring1 | linear_combination c (q'.coord 1)
       · have hm : min (q'.coord 0) (min (q'.coord 2) (q'.coord 3)) = q'.coord 0 := min_eq_left (le_min low.1 low.2)
         have h2 : η * q'.coord 0 + (q'.coord 0 - q'.coord 0) ≤ q'.coord 1 + η * q'.coord 0 := by linarith [n 1]
-        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, hm, min_eq_left h2,
+        fin_cases i <;> simp only [Point.upFun, Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4, hm, min_eq_left h2,
           max_eq_right h2] <;> first | ring1 | linear_combination c (q'.coord 0))
     rw [e1, back] at e
     refine e ?_
     change Point.upFun η s q'.coord _ ≤ Point.upFun η s q'.coord _
     fin_cases s
     · have hm : min (q'.coord 1) (min (q'.coord 2) (q'.coord 3)) = q'.coord 1 := min_eq_left (le_min low.1 low.2)
-      simp only [Point.upFun, Fin.zero_eta, Matrix.cons_val, hm]
+      simp only [Point.upFun, Fin.zero_eta, at2, at4, hm]
       linarith [n 0]
     · have hm : min (q'.coord 0) (min (q'.coord 2) (q'.coord 3)) = q'.coord 0 := min_eq_left (le_min low.1 low.2)
-      simp only [Point.upFun, Fin.mk_one, Matrix.cons_val, hm]
+      simp only [Point.upFun, Fin.mk_one, at2, at4, hm]
       linarith [n 1]
 
 /-- Every point of the second cut has a name in the first. -/
@@ -329,15 +335,15 @@ theorem up_next (hη : 2 * η = 3) {s : Fin 2} {k : Fin 3} {q : Point (Fin 4) R 
   have m1 : min (q.coord (vert s k)) (min (q.coord (vert s (k + 1))) (q.coord (vert s (k + 2)))) = q.coord (vert s k) := min_eq_left (le_min h1 h2)
   have f2 : ((q.map (bip s k)⁻¹).up hη s).coord 2 = q.coord (vert s (k + 1)) - q.coord (vert s k) := by
     change Point.upFun η s (q.map (bip s k)⁻¹).coord 2 = _
-    fin_cases s <;> simp only [Point.upFun, Fin.zero_eta, Fin.mk_one, Matrix.cons_val, c0] at t0 t1 t2 t3 m1 ⊢ <;> rw [t1, t2, t3, m1]
+    fin_cases s <;> simp only [Point.upFun, Fin.zero_eta, Fin.mk_one, at2, at4, c0] at t0 t1 t2 t3 m1 ⊢ <;> rw [t1, t2, t3, m1]
   refine ⟨f2, fun e => Point.ext (funext fun i => ?_)⟩
   have m2 : min (q.coord (vert s (k + 1))) (min (q.coord (vert s (k + 2))) (q.coord (vert s k))) = q.coord (vert s k) := by
     rw [e]; exact min_eq_left (le_min h2 le_rfl)
   change Point.upFun η s (q.map (bip s k)⁻¹).coord ((Equiv.swap 2 3).symm i) = Point.upFun η s (q.map (bip s (k + 1))⁻¹).coord i
-  fin_cases s <;> simp only [Fin.zero_eta, Fin.mk_one, Matrix.cons_val] at t0 t1 t2 t3 u0 u1 u2 u3 m1 m2 e <;> fin_cases i
+  fin_cases s <;> simp only [Fin.zero_eta, Fin.mk_one, at2, at4] at t0 t1 t2 t3 u0 u1 u2 u3 m1 m2 e <;> fin_cases i
   all_goals
     simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, (by decide : (Equiv.swap (2 : Fin 4) 3).symm 0 = 0), (by decide : (Equiv.swap (2 : Fin 4) 3).symm 1 = 1),
-      (by decide : (Equiv.swap (2 : Fin 4) 3).symm 2 = 3), (by decide : (Equiv.swap (2 : Fin 4) 3).symm 3 = 2), Point.upFun, Matrix.cons_val, c0, t0, t1, t2, t3, u0, u1,
+      (by decide : (Equiv.swap (2 : Fin 4) 3).symm 2 = 3), (by decide : (Equiv.swap (2 : Fin 4) 3).symm 3 = 2), Point.upFun, at2, at4, c0, t0, t1, t2, t3, u0, u1,
       u2, u3, m1, m2] <;> linarith
 
 variable {G : Glue (T ⊕ Fin 3) (Fin 4)} {G' : Glue (T ⊕ Fin 2) (Fin 4)}
@@ -354,7 +360,7 @@ theorem rep_out (hθ : 3 * θ = 2) {t : T ⊕ Fin 3} {k : Fin 4} (ho : Outer t k
         have h0 : θ * p.coord 0 = 0 := by rw [hp, mul_zero]
         have h1 := min_eq_left (hp.trans_le (n 1))
         have h2 := max_eq_right (hp.trans_le (n 1))
-        fin_cases i <;> simp only [Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, h1, h2] <;> linarith)
+        fin_cases i <;> simp only [Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4, h1, h2] <;> linarith)
       have := Rep.near (T := T) (hθ := hθ) 1 i p (hp.trans_le (n 1))
       rwa [e] at this
     · have e : p.down hθ 0 = p := Point.ext (funext fun i => by
@@ -362,7 +368,7 @@ theorem rep_out (hθ : 3 * θ = 2) {t : T ⊕ Fin 3} {k : Fin 4} (ho : Outer t k
         have h0 : θ * p.coord 1 = 0 := by rw [hp, mul_zero]
         have h1 := min_eq_right (hp.trans_le (n 0))
         have h2 := max_eq_left (hp.trans_le (n 0))
-        fin_cases i <;> simp only [Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val, h1, h2] <;> linarith)
+        fin_cases i <;> simp only [Point.downFun, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, at2, at4, h1, h2] <;> linarith)
       have := Rep.near (T := T) (hθ := hθ) 0 i p (hp.trans_le (n 0))
       rwa [e] at this
 
