@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "Skew-primitive coproducts commute with braid generators on any number of strands",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-skew-primitive-coproduct-braid-commutation",
     "papers/meqou-foundations/blocks/prop-quantum-schur-weyl-duality"
   ],
   "cites": [

@@ -4,7 +4,7 @@
 
 *Part 3: growth.* For large $N$ we have $\frac{2\pi}{N}\log J_N > V/2$, that is $J_N > e^{VN/4\pi}$. Since $V > 0$, this exponential eventually exceeds $C N^d$.
 
-*Part 4: the figure-eight knot.* The [volume conjecture holds for $4_1$](#meqou-standard-model:thm:volume-conjecture-figure-eight-borromean), so part 1 gives the identity at every infinite index. The same theorem bounds the logarithm from below for $N \ge 36$:
+*Part 4: the figure-eight knot.* The [volume conjecture holds for $4_1$](#meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture), so part 1 gives the identity at every infinite index. The same theorem bounds the logarithm from below for $N \ge 36$:
 $$
   \log J_N \ge \frac{N V}{2\pi} + \frac32\log N - 3 .
 $$

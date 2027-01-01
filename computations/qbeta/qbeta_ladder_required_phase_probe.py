@@ -44,6 +44,7 @@ Anchor: the experimental (proton) pin, per the 2026-08-07 owner directive.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp
@@ -145,11 +146,11 @@ def main() -> int:
               f"{'rel':>10} {'c₃':>12}")
         print("  " + "-" * 74)
         for row in r["rows"]:
-            print(f"  {row['convention']:>5} {float(row['z']):>14.9f} "
-                  f"{float(row['alpha']):>14.9f} "
-                  f"{float(row['alpha_minus_required']):>14.3e} "
-                  f"{float(row['rel_dev_from_required']):>9.2%} "
-                  f"{float(row['c3_implied']):>12.4f}")
+            print(f"  {row['convention']:>5} {Decimal(mp.nstr(row['z'], 20)):>14.9f} "
+                  f"{Decimal(mp.nstr(row['alpha'], 20)):>14.9f} "
+                  f"{Decimal(mp.nstr(row['alpha_minus_required'], 20)):>14.3e} "
+                  f"{Decimal(mp.nstr(row['rel_dev_from_required'], 20)):>9.2%} "
+                  f"{Decimal(mp.nstr(row['c3_implied'], 20)):>12.4f}")
 
     # ── Is α_C the required phase as a FUNCTION of q, or only at q₀? ────────
     #
@@ -209,9 +210,9 @@ def main() -> int:
         if row["d_alpha_required_dq"] is None:
             print(f"  {row['rel_step']:>8}   — {row['note']}")
             continue
-        print(f"  {row['rel_step']:>8} {float(row['d_alpha_required_dq']):>18.6f} "
-              f"{float(row['d_alpha_C_dq']):>18.6f} "
-              f"{float(row['slope_ratio']):>12.2f}")
+        print(f"  {row['rel_step']:>8} {Decimal(mp.nstr(row['d_alpha_required_dq'], 20)):>18.6f} "
+              f"{Decimal(mp.nstr(row['d_alpha_C_dq'], 20)):>18.6f} "
+              f"{Decimal(mp.nstr(row['slope_ratio'], 20)):>12.2f}")
 
     live = [r for r in slope_rows if r["d_alpha_required_dq"] is not None]
     if live:
@@ -219,7 +220,7 @@ def main() -> int:
         opposed = s["d_alpha_required_dq"] * s["d_alpha_C_dq"] < 0
         print(f"""
   α_required and α_C move in {'OPPOSITE' if opposed else 'the same'} directions with q
-  (slopes {float(s['d_alpha_required_dq']):+.3f} vs {float(s['d_alpha_C_dq']):+.3f}, ratio {float(s['slope_ratio']):.1f}).
+  (slopes {Decimal(mp.nstr(s['d_alpha_required_dq'], 20)):+.3f} vs {Decimal(mp.nstr(s['d_alpha_C_dq'], 20)):+.3f}, ratio {Decimal(mp.nstr(s['slope_ratio'], 20)):.1f}).
 
   {'They therefore CROSS at the substrate anchor rather than coincide.' if opposed else ''}
   {'The ~2e-5 rad agreement at q0 is a transversal crossing of two curves' if opposed else ''}
@@ -272,7 +273,7 @@ def main() -> int:
 
   PREDICTED swing, from slopes only = {mp.nstr(predicted, 9)}
   OBSERVED  c₃(muon) − c₃(proton)   = {mp.nstr(observed, 9)}
-  agreement                         = {float(swing['rel_agreement']):.3%}
+  agreement                         = {Decimal(mp.nstr(swing['rel_agreement'], 20)):.3%}
 
   The swing is the two curves crossing at an angle, differenced over an
   11.5 ppb anchor gap. Scope-(a): this removes the swing as EVIDENCE FOR
@@ -280,7 +281,7 @@ def main() -> int:
 
   It also fixes the S_leak genericity window. S_leak := c₃ + V changes sign
   across the anchors exactly when V lies between −c₃(p) and −c₃(m), so that
-  window's width IS |c₃(p) − c₃(m)| = the swing = {float(mp.fabs(observed)):.4f} — the 0.049
+  window's width IS |c₃(p) − c₃(m)| = the swing = {Decimal(mp.nstr(mp.fabs(observed), 20)):.4f} — the 0.049
   AGENTS.md already flags as making the Vol(4₁) offset non-unique. Same
   number, same phenomenon, now traced to the slope mismatch.
 """)
@@ -293,19 +294,19 @@ def main() -> int:
     print(" Reading")
     print("=" * 78)
     print(f"""
-  The ladder pins α to a window of half-width ~{float(p['alpha_window_for_c3_le_1']):.1e} rad
+  The ladder pins α to a window of half-width ~{Decimal(mp.nstr(p['alpha_window_for_c3_le_1'], 20)):.1e} rad
   (that is what |c₃| ≤ 1 means as a statement about the phase). Against that:
 
-    convention C misses by {float(cC['alpha_minus_required']):.2e} rad  ({float(cC['rel_dev_from_required']):+.2%})
-    convention D misses by {float(cD['alpha_minus_required']):.2e} rad  ({float(cD['rel_dev_from_required']):+.2%})
+    convention C misses by {Decimal(mp.nstr(cC['alpha_minus_required'], 20)):.2e} rad  ({Decimal(mp.nstr(cC['rel_dev_from_required'], 20)):+.2%})
+    convention D misses by {Decimal(mp.nstr(cD['alpha_minus_required'], 20)):.2e} rad  ({Decimal(mp.nstr(cD['rel_dev_from_required'], 20)):+.2%})
 
   So "c₃: −2 → −974" is the SAME fact as "the phase error grows from
-  ~{float(abs(cC['rel_dev_from_required'])):.2%} to ~{float(abs(cD['rel_dev_from_required'])):.0%}". The three-orders-of-magnitude appearance
-  comes from dividing by u³ ≈ {float(p['u']**3):.1e}, a magnifier applied identically to
+  ~{Decimal(mp.nstr(abs(cC['rel_dev_from_required']), 20)):.2%} to ~{Decimal(mp.nstr(abs(cD['rel_dev_from_required']), 20)):.0%}". The three-orders-of-magnitude appearance
+  comes from dividing by u³ ≈ {Decimal(mp.nstr(p['u'] ** 3, 20)):.1e}, a magnifier applied identically to
   both conventions — not from D failing by three orders of magnitude.
 
   What this does establish, scope-(a): the required phase is set by the
-  measured Q-value to a part in ~10⁴ of α, and z_D sits ~{float(abs(cD['rel_dev_from_required'])):.0%} away. A D-frame
+  measured Q-value to a part in ~10⁴ of α, and z_D sits ~{Decimal(mp.nstr(abs(cD['rel_dev_from_required']), 20)):.0%} away. A D-frame
   ladder therefore cannot be recovered by substituting z_D into α = (z−1)h/2
   — the gap is far outside the window, so the FUNCTIONAL FORM of the phase
   must change, not the value of z inside it. That prunes the whole
@@ -313,7 +314,7 @@ def main() -> int:
 
   What it does NOT establish: that convention C's α is derived. C lands
   inside the window, but the ladder inverts against CODATA, so landing there
-  is agreement-to-{float(abs(cC['rel_dev_from_required'])):.0e}, not a derivation. Per
+  is agreement-to-{Decimal(mp.nstr(abs(cC['rel_dev_from_required']), 20)):.0e}, not a derivation. Per
   content/.../q-beta-cos-resummation.ts, the eigenphase identification is
   AXIOMATISED (class QOU.Interactions.QBetaCosResummation), and (z−1)h/2
   first enters the corpus as the O(h) Taylor coefficient of the Form-A/Form-B
@@ -420,7 +421,7 @@ def main() -> int:
                 "fibre content: "
                 f"{mp.nstr(swing['predicted_swing'], 8)} vs measured "
                 f"{mp.nstr(swing['observed_swing'], 8)}, agreeing to "
-                f"{float(swing['rel_agreement']):.2%}. Scope-(a): removes the "
+                f"{Decimal(mp.nstr(swing['rel_agreement'], 20)):.2%}. Scope-(a): removes the "
                 "cross-anchor swing as EVIDENCE FOR a complex-analytic "
                 "fibre-level c₃(q) (the reading in AGENTS.md's fibre-vs-"
                 "observable banner and registry §9g's 'REFUTED-as-real-q "

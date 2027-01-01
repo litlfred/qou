@@ -222,45 +222,69 @@ theorem ocneanuWeight_transpose_reflect_of_mul_eq_one (q qi z : R) (hqi : q * qi
 
 end Ring
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+private theorem ri_ri {a : R} (ha : IsUnit a) : Ring.inverse (Ring.inverse a) = a := by
+  obtain ⟨u, rfl⟩ := ha
+  rw [Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+
+private theorem mul_ringInverse_mul_left {u a b : R} (hu : IsUnit u) :
+    (u * a) * Ring.inverse (u * b) = a * Ring.inverse b := by
+  by_cases hb : IsUnit b
+  · have hub : IsUnit (u * b) := hu.mul hb
+    have hinv : Ring.inverse (u * b) = Ring.inverse u * Ring.inverse b := by
+      apply hub.mul_left_cancel
+      rw [Ring.mul_inverse_cancel _ hub]
+      symm
+      calc (u * b) * (Ring.inverse u * Ring.inverse b)
+          = (u * Ring.inverse u) * (b * Ring.inverse b) := by ring
+        _ = 1 := by rw [Ring.mul_inverse_cancel _ hu, Ring.mul_inverse_cancel _ hb, mul_one]
+    rw [hinv]
+    calc (u * a) * (Ring.inverse u * Ring.inverse b)
+        = (u * Ring.inverse u) * (a * Ring.inverse b) := by ring
+      _ = a * Ring.inverse b := by rw [Ring.mul_inverse_cancel _ hu, one_mul]
+  · have hnb : ¬ IsUnit (u * b) := fun h => hb (isUnit_of_mul_isUnit_right h)
+    rw [Ring.inverse_non_unit _ hb, Ring.inverse_non_unit _ hnb, mul_zero, mul_zero]
 
 /-- **Sign-transpose identity.** `w_{μ'}(q, h − z) = w_μ(q, z)`, `h = q − q⁻¹`. -/
-theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
-    ocneanuWeight q (q - q⁻¹ - z) mu.transpose = ocneanuWeight q z mu :=
-  ocneanuWeight_transpose_reflect_of_mul_eq_one q q⁻¹ z (mul_inv_cancel₀ hq) mu
+theorem ocneanuWeight_transpose_reflect (q z : R) (hq : IsUnit q) (mu : YoungDiagram) :
+    ocneanuWeight q (q - Ring.inverse q - z) mu.transpose = ocneanuWeight q z mu :=
+  ocneanuWeight_transpose_reflect_of_mul_eq_one q (Ring.inverse q) z (Ring.mul_inverse_cancel _ hq) mu
 
-/-- **Bar identity.** `w_μ(q⁻¹, z − h) = w_μ(q, z)`, `h = q − q⁻¹`. -/
-theorem ocneanuWeight_bar (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
-    ocneanuWeight q⁻¹ (z - (q - q⁻¹)) mu = ocneanuWeight q z mu := by
-  rw [ocneanuWeight_eq_div, ocneanuWeight_eq_div]
+/-- **Bar identity.** `w_μ(q⁻¹, z − h) = w_μ(q, z)`, `h = q − q⁻¹`, over any commutative ring `R`. -/
+theorem ocneanuWeight_bar (q z : R) (hq : IsUnit q) (mu : YoungDiagram) :
+    ocneanuWeight (Ring.inverse q) (z - (q - Ring.inverse q)) mu = ocneanuWeight q z mu := by
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have e' : Ring.inverse q * q = 1 := Ring.inverse_mul_cancel _ hq
   have hnum : ∀ c : ℕ × ℕ,
-      q⁻¹ ^ (2 * c.1) * (q⁻¹ ^ 2 - 1 - q⁻¹ * (z - (q - q⁻¹))) + q⁻¹ ^ (2 * c.2 + 1) * (z - (q - q⁻¹))
-        = (-1) * (q⁻¹ ^ 2) ^ (c.1 + c.2 + 1)
+      Ring.inverse q ^ (2 * c.1) * (Ring.inverse q ^ 2 - 1 - Ring.inverse q * (z - (q - Ring.inverse q)))
+          + Ring.inverse q ^ (2 * c.2 + 1) * (z - (q - Ring.inverse q))
+        = (-1) * (Ring.inverse q ^ 2) ^ (c.1 + c.2 + 1)
             * (q ^ (2 * c.1) * (q ^ 2 - 1 - q * z) + q ^ (2 * c.2 + 1) * z) := by
     intro c
-    have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-    have eA : q⁻¹ ^ (2 * c.1) * q ^ (2 * c.1) = 1 := by
-      rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
-    have eB : q⁻¹ ^ (2 * c.2) * q ^ (2 * c.2) = 1 := by
-      rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
+    have eA : Ring.inverse q ^ (2 * c.1) * q ^ (2 * c.1) = 1 := by
+      rw [← mul_pow, e', one_pow]
+    have eB : Ring.inverse q ^ (2 * c.2) * q ^ (2 * c.2) = 1 := by
+      rw [← mul_pow, e', one_pow]
     linear_combination
-      (-(q⁻¹ ^ (2 * c.2)) * q⁻¹ ^ 2 * (-q ^ 2 + q * z + 1)) * eA
-      + (q⁻¹ ^ (2 * c.1) * q * q⁻¹ ^ 2 * z) * eB
-      + (q⁻¹ ^ (2 * c.1) * q⁻¹ * z + q⁻¹ ^ (2 * c.1) + q⁻¹ ^ (2 * c.2) * q * q⁻¹
-          - q⁻¹ ^ (2 * c.2) * q⁻¹ * z) * e
-  have hden : ∀ c : ℕ × ℕ, q⁻¹ ^ (2 * hookLength mu c) - 1
-      = (-1) * (q⁻¹ ^ 2) ^ hookLength mu c * (q ^ (2 * hookLength mu c) - 1) := by
+      (-(Ring.inverse q ^ (2 * c.2)) * Ring.inverse q ^ 2 * (-q ^ 2 + q * z + 1)) * eA
+      + (Ring.inverse q ^ (2 * c.1) * q * Ring.inverse q ^ 2 * z) * eB
+      + (Ring.inverse q ^ (2 * c.1) * Ring.inverse q * z + Ring.inverse q ^ (2 * c.1)
+          + Ring.inverse q ^ (2 * c.2) * q * Ring.inverse q
+          - Ring.inverse q ^ (2 * c.2) * Ring.inverse q * z) * e
+  have hden : ∀ c : ℕ × ℕ, Ring.inverse q ^ (2 * hookLength mu c) - 1
+      = (-1) * (Ring.inverse q ^ 2) ^ hookLength mu c * (q ^ (2 * hookLength mu c) - 1) := by
     intro c
-    have eH : q⁻¹ ^ (2 * hookLength mu c) * q ^ (2 * hookLength mu c) = 1 := by
-      rw [← mul_pow, inv_mul_cancel₀ hq, one_pow]
+    have eH : Ring.inverse q ^ (2 * hookLength mu c) * q ^ (2 * hookLength mu c) = 1 := by
+      rw [← mul_pow, e', one_pow]
     linear_combination eH
+  unfold ocneanuWeight
   simp only [hnum, hden, Finset.prod_mul_distrib, Finset.prod_pow_eq_pow_sum, sum_hookLength]
-  have h0 : (∏ _c ∈ mu.cells, (-1 : R)) * (q⁻¹ ^ 2) ^ ∑ c ∈ mu.cells, (c.1 + c.2 + 1) ≠ 0 := by
-    refine mul_ne_zero ?_ (pow_ne_zero _ (pow_ne_zero _ (inv_ne_zero hq)))
+  have hu : IsUnit ((∏ _c ∈ mu.cells, (-1 : R)) * (Ring.inverse q ^ 2) ^ ∑ c ∈ mu.cells, (c.1 + c.2 + 1)) := by
+    refine IsUnit.mul ?_ ((hq.ringInverse.pow 2).pow _)
     rw [Finset.prod_const]
-    exact pow_ne_zero _ (by norm_num)
-  exact mul_div_mul_left _ _ h0
-
+    exact (isUnit_one.neg).pow _
+  exact mul_ringInverse_mul_left hu
 
 /-- The one-row diagram `(2)`. -/
 def row2 : YoungDiagram where
@@ -279,142 +303,143 @@ def row2 : YoungDiagram where
 theorem ocneanuWeight_row2 (q z : R) :
     ocneanuWeight q z row2
       = ((q ^ 2 - 1) * ((q ^ 2 - 1 - q * z) + q ^ 3 * z))
-          / ((q ^ 4 - 1) * (q ^ 2 - 1)) := by
+          * Ring.inverse ((q ^ 4 - 1) * (q ^ 2 - 1)) := by
   have h00 : hookLength row2 (0, 0) = 2 := by decide
   have h01 : hookLength row2 (0, 1) = 1 := by decide
-  rw [ocneanuWeight_eq_div]
-  show (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) / (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) = _
+  unfold ocneanuWeight
+  show (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _)
+      * Ring.inverse (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) = _
   rw [Finset.prod_pair (by decide), Finset.prod_pair (by decide), h00, h01]
+  congr 1
   ring
 
 theorem ocneanuWeight_row2_transpose (q z : R) :
     ocneanuWeight q z row2.transpose
       = ((q ^ 2 - 1) * (q ^ 2 * (q ^ 2 - 1 - q * z) + q * z))
-          / ((q ^ 4 - 1) * (q ^ 2 - 1)) := by
-  rw [ocneanuWeight_eq_div]
+          * Ring.inverse ((q ^ 4 - 1) * (q ^ 2 - 1)) := by
+  unfold ocneanuWeight
   rw [prod_cells_transpose, prod_cells_transpose]
   have h00 : hookLength row2.transpose (0, 0) = 2 := by
     exact (hookLength_transpose row2 (c := (0, 0)) (by decide)).trans (by decide)
   have h10 : hookLength row2.transpose (1, 0) = 1 := by
     exact (hookLength_transpose row2 (c := (0, 1)) (by decide)).trans (by decide)
-  show (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) / (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) = _
+  show (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _)
+      * Ring.inverse (∏ c ∈ ({(0, 0), (0, 1)} : Finset (ℕ × ℕ)), _) = _
   rw [Finset.prod_pair (by decide), Finset.prod_pair (by decide)]
   simp only [Prod.swap_prod_mk, h00, h10]
+  congr 1
   ring
 
-/-- **The sign-transpose involution has exactly one fixed Markov parameter, `z = h/2`.**
-
-The weight system is transpose-symmetric (`w_{μ'} = w_μ` for every `μ`) iff `z = (q − q⁻¹)/2`.
-The `n = 2` pair `(2) ↔ (1,1)` alone already forces it. -/
-theorem transpose_symmetric_iff_half (q z : R) (hq : q ≠ 0) (hq2 : q ^ 2 - 1 ≠ 0)
-    (hq4 : q ^ 4 - 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
+/-- **The sign-transpose involution has exactly one fixed Markov parameter, `z = h/2`**,
+over any commutative ring `R` in which `q`, `q² − 1`, `q⁴ − 1`, and `2` are units. -/
+theorem transpose_symmetric_iff_half (q z : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 - 1))
+    (hq4 : IsUnit (q ^ 4 - 1)) (h2 : IsUnit (2 : R)) :
     (∀ mu : YoungDiagram, ocneanuWeight q z mu.transpose = ocneanuWeight q z mu)
-      ↔ z = (q - q⁻¹) / 2 := by
+      ↔ z = (q - Ring.inverse q) * Ring.inverse 2 := by
   constructor
   · intro h
     have e := h row2
     rw [ocneanuWeight_row2_transpose, ocneanuWeight_row2] at e
-    have hd : (q ^ 4 - 1) * (q ^ 2 - 1) ≠ 0 := mul_ne_zero hq4 hq2
-    rw [div_left_inj' hd] at e
-    -- e : (q²−1)(q²(q²−1−qz)+qz) = (q²−1)((q²−1−qz)+q³z)
+    have hd : IsUnit ((q ^ 4 - 1) * (q ^ 2 - 1)) := hq4.mul hq2
+    have e' : (q ^ 2 - 1) * (q ^ 2 * (q ^ 2 - 1 - q * z) + q * z)
+        = (q ^ 2 - 1) * ((q ^ 2 - 1 - q * z) + q ^ 3 * z) :=
+      hd.ringInverse.mul_right_cancel e
     have e2 : (q ^ 2 - 1) * ((q ^ 2 - 1) * ((q ^ 2 - 1) - 2 * q * z)) = 0 := by
-      linear_combination e
-    rcases mul_eq_zero.mp e2 with h' | h'
-    · exact absurd h' hq2
-    rcases mul_eq_zero.mp h' with h'' | h''
-    · exact absurd h'' hq2
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (q*2⁻¹ - z) * (mul_inv_cancel₀ hq) + (-q*z*q⁻¹) * (mul_inv_cancel₀ h2)
-        + (-q⁻¹*2⁻¹) * h''
+      linear_combination e'
+    have h' : (q ^ 2 - 1) * ((q ^ 2 - 1) - 2 * q * z) = 0 :=
+      hq2.mul_left_cancel (by rw [e2, mul_zero])
+    have h'' : (q ^ 2 - 1) - 2 * q * z = 0 :=
+      hq2.mul_left_cancel (by rw [h', mul_zero])
+    linear_combination (q * Ring.inverse 2 - z) * Ring.mul_inverse_cancel _ hq
+      + (-q * z * Ring.inverse q) * Ring.mul_inverse_cancel _ h2
+      + (-Ring.inverse q * Ring.inverse 2) * h''
   · rintro rfl mu
-    have := ocneanuWeight_transpose_reflect q ((q - q⁻¹) / 2) hq mu
-    have hh : q - q⁻¹ - (q - q⁻¹) / 2 = (q - q⁻¹) / 2 := by
-      linear_combination (-(q - q⁻¹)) * (mul_inv_cancel₀ h2)
+    have := ocneanuWeight_transpose_reflect q ((q - Ring.inverse q) * Ring.inverse 2) hq mu
+    have hh : q - Ring.inverse q - (q - Ring.inverse q) * Ring.inverse 2
+        = (q - Ring.inverse q) * Ring.inverse 2 := by
+      linear_combination (-(q - Ring.inverse q)) * Ring.mul_inverse_cancel _ h2
     rwa [hh] at this
 
 /-! ### Bar-invariance of the parameter does not single out `h/2` -/
 
 /-- The parameter condition for a bar-invariant Markov trace: `z(q) − z(q⁻¹) = q − q⁻¹`. -/
-def BarInvariantParam (zf : R → R) (q : R) : Prop := zf q - zf q⁻¹ = q - q⁻¹
+def BarInvariantParam (zf : R → R) (q : R) : Prop := zf q - zf (Ring.inverse q) = q - Ring.inverse q
 
-theorem barInvariant_half (q : R) (h2 : (2 : R) ≠ 0) :
-    BarInvariantParam (fun x : R => (x - x⁻¹) / 2) q := by
+theorem barInvariant_half (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    BarInvariantParam (fun x : R => (x - Ring.inverse x) * Ring.inverse 2) q := by
   unfold BarInvariantParam
-  simp only [inv_inv]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ h2)
+  dsimp only
+  rw [ri_ri hq]
+  linear_combination (q - Ring.inverse q) * Ring.mul_inverse_cancel _ h2
 
 /-- The rank-`k` Ocneanu parameter `z_k = h q^{2k}/(q^{2k} − 1)` is bar-invariant. -/
-theorem barInvariant_rank (k : ℕ) (q : R) (hq : q ≠ 0) (hk : q ^ (2 * k) - 1 ≠ 0) :
-    BarInvariantParam (fun x : R => (x - x⁻¹) * x ^ (2 * k) / (x ^ (2 * k) - 1)) q := by
+theorem barInvariant_rank (k : ℕ) (q : R) (hq : IsUnit q) (hk : IsUnit (q ^ (2 * k) - 1)) :
+    BarInvariantParam (fun x : R => (x - Ring.inverse x) * x ^ (2 * k) * Ring.inverse (x ^ (2 * k) - 1)) q := by
   unfold BarInvariantParam
-  simp only [inv_inv, inv_pow]
+  dsimp only
+  rw [ri_ri hq]
   set Q := q ^ (2 * k) with hQ
-  have hQ0 : Q ≠ 0 := pow_ne_zero _ hq
-  have hk' : Q⁻¹ - 1 ≠ 0 := by
-    intro h
-    apply hk
-    have : Q⁻¹ = 1 := by linear_combination h
-    rw [inv_eq_one] at this
-    rw [this]; ring
-  have h1Q : 1 - Q ≠ 0 := fun h => hk (by linear_combination -h)
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-q*q^(2*k)*(Q - 1)⁻¹ - q*Q⁻¹*(Q⁻¹ - 1)⁻¹
-      + q - q^(2*k)*Q*q⁻¹*(Q - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ + q^(2*k)*Q*q⁻¹*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹
-      + q^(2*k)*q⁻¹*(Q - 1)⁻¹
-      + Q^2*q⁻¹*(Q - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ - Q^2*q⁻¹*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ - Q*q⁻¹*(Q
-      - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ + q⁻¹*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹
-      + q⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ - q⁻¹) * (mul_inv_cancel₀ hq)
-      + (q*q⁻¹*(q - q⁻¹)*(q^(2*k)*Q*(Q - 1)⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ - q^(2*k)*Q*(Q - 1)⁻¹*Q⁻¹*(Q⁻¹
-      - 1)⁻¹ - q^(2*k)*(Q - 1)⁻¹ - Q⁻¹*(Q⁻¹ - 1)⁻¹ + 1)) * (mul_inv_cancel₀ hk)
-      + (-(Q - 1)⁻¹*(q^2*Q*q⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ - q^2*Q*q⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ - q
-      - Q*q⁻¹*Q⁻¹^2*(Q⁻¹ - 1)⁻¹ + Q*q⁻¹*Q⁻¹*(Q⁻¹ - 1)⁻¹ + q⁻¹)) * hQ
-      + (-q⁻¹*(Q - 1)⁻¹*(q^2*q^(2*k)*Q*(Q - 1)⁻¹ - q^2*q^(2*k)*(Q - 1)⁻¹ - q^2*Q - q^2*Q⁻¹*(Q⁻¹
-      - 1)⁻¹ + q^2 - q*q^(2*k)*Q*q⁻¹*(Q - 1)⁻¹ + q*q^(2*k)*q⁻¹*(Q - 1)⁻¹ + q*Q*q⁻¹ - q*q⁻¹
-      + Q⁻¹*(Q⁻¹ - 1)⁻¹)) * (mul_inv_cancel₀ hQ0)
-      + (-q*Q*q⁻¹*(Q - 1)⁻¹*Q⁻¹*(q - q⁻¹)*(Q - 1)*(q^(2*k)*(Q - 1)⁻¹ - 1)) * (mul_inv_cancel₀ hk')
+  have hQ0 : IsUnit Q := hq.pow (2 * k)
+  have hQi : Ring.inverse q ^ (2 * k) = Ring.inverse Q := by
+    rw [hQ, ← Ring.inverse_pow]
+  rw [hQi]
+  have hk' : IsUnit (Ring.inverse Q - 1) := by
+    have : Ring.inverse Q - 1 = -(Ring.inverse Q * (Q - 1)) := by
+      linear_combination Ring.inverse_mul_cancel _ hQ0
+    rw [this]
+    exact (hQ0.ringInverse.mul hk).neg
+  have eQ := Ring.mul_inverse_cancel _ hQ0
+  have ek := Ring.mul_inverse_cancel _ hk
+  have h1 : Ring.inverse Q * Ring.inverse (Ring.inverse Q - 1) = -Ring.inverse (Q - 1) := by
+    apply hk'.mul_left_cancel
+    rw [← mul_assoc, mul_comm (Ring.inverse Q - 1) (Ring.inverse Q), mul_assoc,
+      Ring.mul_inverse_cancel _ hk', mul_one]
+    linear_combination Ring.inverse (Q - 1) * eQ - Ring.inverse Q * ek
+  rw [mul_assoc (Ring.inverse q - q), h1]
+  linear_combination (q - Ring.inverse q) * ek
 
 /-- Convention D, `z_D = q³/(q²+1)`, is bar-invariant. -/
-theorem barInvariant_conventionD (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    BarInvariantParam (fun x : R => x ^ 3 / (x ^ 2 + 1)) q := by
+theorem barInvariant_conventionD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    BarInvariantParam (fun x : R => x ^ 3 * Ring.inverse (x ^ 2 + 1)) q := by
   unfold BarInvariantParam
-  simp only [inv_pow]
-  have h' : (q ^ 2)⁻¹ + 1 ≠ 0 := by
-    intro h
-    apply hq2
-    have : (q ^ 2)⁻¹ * (q ^ 2 + 1) = 0 := by
-      rw [mul_add, inv_mul_cancel₀ (pow_ne_zero 2 hq)]; linear_combination h
-    rcases mul_eq_zero.mp this with h1 | h1
-    · exact absurd h1 (inv_ne_zero (pow_ne_zero 2 hq))
-    · exact h1
-  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  have eD : (q ^ 2 + 1) * (q ^ 2 + 1)⁻¹ = 1 := mul_inv_cancel₀ hq2
-  have eE : ((q ^ 2)⁻¹ + 1) * ((q ^ 2)⁻¹ + 1)⁻¹ = 1 := mul_inv_cancel₀ h'
-  simp only [div_eq_mul_inv, ← inv_pow] at eE ⊢
-  generalize q⁻¹ = r at e eE ⊢
-  generalize (q ^ 2 + 1)⁻¹ = D at eD ⊢
-  generalize (r ^ 2 + 1)⁻¹ = E at eE ⊢
+  dsimp only
+  have h' : IsUnit (Ring.inverse q ^ 2 + 1) := by
+    have : Ring.inverse q ^ 2 + 1 = Ring.inverse q ^ 2 * (q ^ 2 + 1) := by
+      have e2 : Ring.inverse q ^ 2 * q ^ 2 = 1 := by
+        rw [← mul_pow, Ring.inverse_mul_cancel _ hq, one_pow]
+      linear_combination -e2
+    rw [this]
+    exact (hq.ringInverse.pow 2).mul hq2
+  have e : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have eD : (q ^ 2 + 1) * Ring.inverse (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq2
+  have eE : (Ring.inverse q ^ 2 + 1) * Ring.inverse (Ring.inverse q ^ 2 + 1) = 1 :=
+    Ring.mul_inverse_cancel _ h'
+  generalize Ring.inverse q = r at e eE ⊢
+  generalize Ring.inverse (q ^ 2 + 1) = D at eD ⊢
+  generalize Ring.inverse (r ^ 2 + 1) = E at eE ⊢
   linear_combination (q - E * r) * eD + (D * q - r) * eE + E * D * (q - r) * e
 
 /-- The mirror `h − z` of a bar-invariant parameter is bar-invariant. -/
-theorem barInvariant_reflect (zf : R → R) (q : R) (h : BarInvariantParam zf q) :
-    BarInvariantParam (fun x : R => (x - x⁻¹) - zf x) q := by
+theorem barInvariant_reflect (zf : R → R) (q : R) (hq : IsUnit q) (h : BarInvariantParam zf q) :
+    BarInvariantParam (fun x : R => (x - Ring.inverse x) - zf x) q := by
   unfold BarInvariantParam at h ⊢
-  simp only [inv_inv]
+  dsimp only
+  rw [ri_ri hq]
   linear_combination -h
-
 
 /-- **Bar-invariance fixes only the bar-odd part of the parameter.** Writing `z = h/2 + u`,
 the trace is bar-invariant iff `u` is bar-even: `u(q) = u(q⁻¹)`.  Any bar-even `u` is allowed. -/
-theorem barInvariant_iff_even (u : R → R) (q : R) (h2 : (2 : R) ≠ 0) :
-    BarInvariantParam (fun x : R => (x - x⁻¹) / 2 + u x) q ↔ u q = u q⁻¹ := by
+theorem barInvariant_iff_even (u : R → R) (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R)) :
+    BarInvariantParam (fun x : R => (x - Ring.inverse x) * Ring.inverse 2 + u x) q
+      ↔ u q = u (Ring.inverse q) := by
   unfold BarInvariantParam
-  simp only [inv_inv]
+  dsimp only
+  rw [ri_ri hq]
   generalize u q = a
-  generalize u q⁻¹ = b
-  have e : (q - q⁻¹) / 2 + a - ((q⁻¹ - q) / 2 + b) - (q - q⁻¹) = a - b := by
-    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-    · linear_combination (q - q⁻¹) * (mul_inv_cancel₀ h2)
+  generalize u (Ring.inverse q) = b
+  have e : (q - Ring.inverse q) * Ring.inverse 2 + a
+      - ((Ring.inverse q - q) * Ring.inverse 2 + b) - (q - Ring.inverse q) = a - b := by
+    linear_combination (q - Ring.inverse q) * Ring.mul_inverse_cancel _ h2
   constructor
   · intro h
     linear_combination -e + h

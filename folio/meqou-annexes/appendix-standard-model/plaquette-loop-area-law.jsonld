@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "A loop tiled by plaquettes obeys the area law, and the Creutz ratio removes the perimeter",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-plaquette-tiling-area-law-creutz-ratio",
     "papers/meqou-foundations/blocks/def-aether-parameter"
   ],
   "proofs": [

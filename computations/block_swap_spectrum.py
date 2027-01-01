@@ -33,7 +33,7 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: diagnostic block-swap eigenvalue overview (Lagrange projector verified in mpmath)
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -88,7 +88,7 @@ def beta_matrix(shape: tuple[int, ...], word: list[int], q: mp.mpf):
 
 
 def _to_np(M, dim):
-    return np.array([[complex(M[i, j]) for j in range(dim)] for i in range(dim)])
+    return np.array([[complex(M[i, j]) for j in range(dim)] for i in range(dim)])  # float64-ok: diagnostic spectrum helper
 
 
 def spectrum(m: int, n: int, q: mp.mpf, start: int = 0):
@@ -112,7 +112,7 @@ def lagrange_spectral_projector(B, target, eigs, tol: float = 1e-6):
         if abs(mu - target) < tol:
             continue
         P = P @ (B - mu * np.eye(dim, dtype=complex)) / (target - mu)
-    resid = float(np.max(np.abs(P @ P - P)))
+    resid = float(np.max(np.abs(P @ P - P)))  # float64-ok: numpy helper (main assertion uses mpmath Lagrange projector)
     return P, resid
 
 
@@ -148,7 +148,7 @@ def main() -> int:
     for m, n in demos:
         spec, word = spectrum(m, n, q0)
         all_ev = [e for evs in spec.values() for e in evs]
-        distinct = sorted(set(complex(round(e.real, 5), round(e.imag, 5)) for e in all_ev),
+        distinct = sorted(set(complex(round(e.real, 5), round(e.imag, 5)) for e in all_ev),  # float64-ok: diagnostic overview
                           key=lambda z: (z.real, z.imag))
         # pick the largest-|λ| block and verify a Lagrange projector is idempotent in mpmath
         big = max(spec, key=lambda s: len(spec[s]))
@@ -204,7 +204,13 @@ def main() -> int:
         source="max ‖P²−P‖ over the demo blocks — the full-matrix spectral "
                "projector built from β's actual spectrum is idempotent.",
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "verifies block-swap Lagrange spectral projector idempotency at "
+            "proton-pinned substrate q0 = Q_MP"
+        ),
+    })
     print(f"\n Witness: {out}")
     return 0
 

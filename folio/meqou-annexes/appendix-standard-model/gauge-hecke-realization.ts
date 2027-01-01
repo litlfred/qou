@@ -7,12 +7,7 @@ export default conjecture({
     ref: "qou:QOU.StandardModel.GaugeHeckeRealization",
     validation: "not_checked",
   },
-  uses: [
-    "meqou-foundations:conj:groupoid-hecke-realization",
-    "meqou-foundations:def:gauge-action-groupoid",
-    "meqou-foundations:rem:hecke-algebra-from-braiding",
-  ],
-  cites: ["bigelow2001"],
+  uses: ["meqou-foundations:def:gauge-action-groupoid", "meqou-foundations:rem:hecke-algebra-from-braiding"],
   tags: [
     "appendix",
     "standard-model",

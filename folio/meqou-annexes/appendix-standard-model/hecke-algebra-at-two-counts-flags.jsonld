@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "At parameter 2 the three-strand Hecke algebra counts the flags of the Fano plane",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-three-strand-hecke-at-two-fano-flags",
     "papers/meqou-foundations/blocks/def-hecke-normal-form",
     "papers/meqou-annexes/blocks/prop-hecke-algebra-of-flags"
   ],

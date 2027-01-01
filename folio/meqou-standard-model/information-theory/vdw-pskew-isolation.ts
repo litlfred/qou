@@ -24,7 +24,7 @@ export default proposition({
     "rem:im-q-vs-p-skew",
     "meqou-foundations:prop:alpha-em-habiro-bar-involution",
     "thm:em-spectral-completeness",
-    "cor:gauge-coupling-uniqueness",
+    "meqou-geometry-and-mass:cor:two-channel-symmetric-vanishing-functional-uniqueness",
   ],
   tags: [
     "van-der-waals",

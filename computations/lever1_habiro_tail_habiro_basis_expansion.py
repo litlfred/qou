@@ -194,7 +194,13 @@ def main() -> int:
             source=("closed forms verified (n=4,5) + (q-1)^2 root all n; round-trip exact; "
                     "c0=0 universally; depth k_max grows %s with heights %s."
                     % (kmaxs, heights)))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": (
+                "pure symbolic expansion of Habiro tail polynomials in the "
+                "Habiro basis over Z[q]; never evaluates numerical q0"
+            ),
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

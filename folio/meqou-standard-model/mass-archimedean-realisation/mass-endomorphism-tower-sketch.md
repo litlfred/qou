@@ -19,9 +19,9 @@ $$
 *where $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ is the symmetric
 q-integer.*
 
-*Subproof.*  The q-deformed natural log has Taylor series
-$\ln_q(1-z) = -\sum_{n\geq 1} z^n/[n]_q$ (\[definition of q-log]).
-Termwise differentiation of $\mathrm{Li}_2^q$ gives\*
+*Subproof.*  The $q$-deformed natural logarithm has Taylor series
+$\ln_q(1-z) = -\sum_{n\geq 1} z^n/[n]_q$ by definition.
+Termwise differentiation of $\mathrm{Li}_2^q$ gives
 
 $$
   \frac{d}{dz}\mathrm{Li}_2^q(z)

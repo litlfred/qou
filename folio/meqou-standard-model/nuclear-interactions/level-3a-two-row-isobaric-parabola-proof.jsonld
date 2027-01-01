@@ -15,7 +15,7 @@
   "title": "Content-sum elimination, Abel binomial summation, parity four-colouring, and cleared Weyl Fermi cube identities",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-level-3a-two-row-isobaric-parabola",
-    "papers/meqou-standard-model/blocks/prop-branching-qvalue-factorization"
+    "papers/meqou-foundations/blocks/prop-independent-product-single-site-flip-factorisation"
   ],
   "leanRef": "qou:QOU.Nuclear.Level3ATwoRowIsobaricParabola.level_3a_two_row_isobaric_parabola_package",
   "text": "level-3a-two-row-isobaric-parabola-proof.md",

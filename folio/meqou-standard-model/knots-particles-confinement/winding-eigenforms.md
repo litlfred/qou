@@ -1,4 +1,4 @@
-Let the ground field be $\mathbb{R}$ or $\mathbb{C}$, and let $\Delta$ be a linear operator on $\mathcal{O}_q(\mathrm{SL}_2)$ that commutes with the left coaction, preserves the right torus weights, and is self-adjoint for an inner product. Let the circle have weight $r\,\ell' + s\,r'$ as in the [winding form](#prop:winding-form).
+Let the ground field be $\mathbb{R}$ or $\mathbb{C}$, and let $\Delta$ be a linear operator on $\mathcal{O}_q(\mathrm{SL}_2)$ that commutes with the left coaction, preserves the right torus weights, and is self-adjoint for an inner product. Let the circle have weight $r\,\ell' + s\,r'$ as in the [winding form](#meqou-geometry-and-mass:prop:oriented-closed-braid-winding-form).
 
 1. The winding form of every oriented closed braid is a finite sum of eigenforms of $\Delta$ with real eigenvalues. Each of them has the weight of the winding form, $(r+s)\,w$.
 2. If the closure is a knot, the winding form is itself an eigenform.

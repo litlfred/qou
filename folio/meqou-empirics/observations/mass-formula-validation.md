@@ -10,7 +10,7 @@ The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. The neutron 
 
 The derivation chain yields:
 
-- **Mass ratios**: $m_\mu/m_e = 206.768$, :refterm[conditional]{#meqou-annexes:estimate-status-conditional} on the [lepton relation](#conj:muon-lepton-relation).
+- **Mass ratios**: $m_\mu/m_e = 206.768$, :refterm[selected]{#meqou-annexes:estimate-status-selected}, by the choice in the [lepton relation](#def:muon-lepton-relation).
 - **$Q$-values**: mass differences predicting higher-order spectral components.
 - **Half-life ratios**: $\log_q(ft)$ values.
 
@@ -101,6 +101,6 @@ See [Table 9](#tbl:mass-formula-validation-table9-data).
 
 The Hecke engine scales as $O(A^2)$. Cobalt ($A = 60$) marks the current boundary.
 
-**Sub-$1.50\;\mathrm{MeV}$ and sub-$0.10\%$ zero-parameter global mass table**
+**A global mass-table comparison below $1.50\;\mathrm{MeV}$ (comparison only, not derived)**
 
-Applying Strutinsky renormalization to the collective rotational--vibrational zero-point energy across the full $2{,}542$-nuclide AME2020 mass table breaks both the $1.50\;\mathrm{MeV}$ global root-mean-square barrier and the $0.10\%$ median binding-error barrier with zero fitted parameters: the one-dimensional renormalized variant reaches $1.4782\;\mathrm{MeV}$ global RMS ($8.81\;\mathrm{ppm}$ atomic-mass residual), and the two-dimensional variant reaches $1.4746\;\mathrm{MeV}$ global RMS ($0.0972\%$ median binding error, $8.47\;\mathrm{ppm}$ atomic-mass residual) while preserving bit-exact $0.0\;\mathrm{MeV}$ strong-force mirror symmetry. The remaining actinide band ($A = 201\text{--}270$) retains a $1.87\text{--}1.96\;\mathrm{MeV}$ residual and stays explicitly open.
+A comparison probe applies a Strutinsky renormalization to the collective rotational--vibrational zero-point energy across the full $2{,}542$-nuclide AME2020 mass table. It is not derived from QOU: its shell table uses a Strutinsky smoothing of order $4$ and width $\tfrac65\hbar\omega_0$, which QOU does not derive, so no derivation may cite it. It is also not zero fit: its zero-point baseline is a mean over nuclei with $A$ from $50$ to $270$, which overlaps the $A \ge 50$ nuclei it is scored on. With those inputs the one-dimensional renormalized variant reaches $1.4782\;\mathrm{MeV}$ global RMS ($8.81\;\mathrm{ppm}$ atomic-mass residual), and the two-dimensional variant reaches $1.4746\;\mathrm{MeV}$ global RMS ($0.0972\%$ median binding error, $8.47\;\mathrm{ppm}$ atomic-mass residual) while preserving bit-exact $0.0\;\mathrm{MeV}$ strong-force mirror symmetry. The remaining actinide band ($A = 201\text{--}270$) retains a $1.87\text{--}1.96\;\mathrm{MeV}$ residual and stays explicitly open.

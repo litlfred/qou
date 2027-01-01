@@ -8,7 +8,7 @@ export default proposition({
   title:
     "Self-consistent $Q_\\alpha$ error decomposition and Mayer--Jensen seniority-$0$ $\\alpha$-preformation algebra",
   uses: [
-    "prop:branching-qvalue-factorization",
+    "meqou-foundations:prop:independent-product-single-site-flip-factorisation",
   ],
   cites: ["mayer1949", "mayer1955", "gamow1928"],
   proofs: ["prf:seniority-alpha-preformation-and-qalpha-split"],

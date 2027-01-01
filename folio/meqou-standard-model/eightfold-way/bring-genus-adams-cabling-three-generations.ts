@@ -11,7 +11,7 @@ export default theorem({
   uses: [
     "meqou-foundations:def:aether-parameter",
     "rem:dictionary-flavor-layer",
-    "prop:torus-link-t2n-genus",
+    "meqou-foundations:prop:two-strand-torus-conway-genus",
   ],
   cites: ["seifert1950", "edge1978", "braden-disney-hogg-2022"],
   computation: {

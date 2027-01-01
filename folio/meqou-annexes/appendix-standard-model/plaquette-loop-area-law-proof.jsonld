@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof: A loop tiled by plaquettes obeys the area law, and the Creutz ratio removes the perimeter",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-plaquette-loop-area-law",
-    "papers/meqou-foundations/blocks/prop-plaquette-tiling-area-law-creutz-ratio"
+    "papers/meqou-annexes/blocks/prop-plaquette-loop-area-law"
   ],
   "leanRef": "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item",
   "text": "plaquette-loop-area-law-proof.md",

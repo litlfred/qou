@@ -14,8 +14,7 @@
   "kind": "proposition",
   "title": "The Hecke sign channel is Fermi exchange",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-two-strand-hecke-exclusion-and-symmetric-channels",
-    "papers/meqou-annexes/blocks/prop-fermi-pair-wedge"
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square"
   ],
   "tags": [
     "appendix",

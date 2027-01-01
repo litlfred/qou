@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-standard-channel-share-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:standard-channel-share-upper-bound",
+  "kind": "proposition",
+  "title": "Uniform upper bound for the $(2,1)$ restriction share under non-negative partition weights",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-standard-channel-share-upper-bound"
+  ],
+  "cites": [
+    "references/feray-meliot2012"
+  ],
+  "tags": [
+    "convergence",
+    "classical-limit",
+    "branching-rule",
+    "symmetric-group"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.ClassicalShare.standard_channel_bound",
+  "text": "standard-channel-share-upper-bound.md",
+  "provenance": "authored"
+}

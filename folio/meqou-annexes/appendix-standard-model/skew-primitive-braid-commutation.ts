@@ -8,10 +8,7 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:skew-primitive-braid-commutation",
   title: "Skew-primitive coproducts commute with braid generators on any number of strands",
-  uses: [
-    "meqou-foundations:prop:skew-primitive-coproduct-braid-commutation",
-    "meqou-foundations:prop:quantum-schur-weyl-duality",
-  ],
+  uses: ["meqou-foundations:prop:quantum-schur-weyl-duality"],
   lean: {
     ref: "qou:QOU.StandardModel.BraidedColour.sig_comm_skewPow",
   },

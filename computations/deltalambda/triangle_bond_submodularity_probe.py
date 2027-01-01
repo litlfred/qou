@@ -47,6 +47,7 @@ whichever way it lands.
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from itertools import combinations
 from pathlib import Path
 
@@ -104,7 +105,7 @@ def main() -> int:
     print("=" * 78)
     print(" GAP-3: does the non-adjacent (1–3) band bond open the μ₃ sign door?")
     print("=" * 78)
-    print(f" E₀ = {float(E0):.4f} MeV   q₀ = {float(q0):.6f}   h = {float(H):.6f}")
+    print(f" E₀ = {Decimal(mp.nstr(E0, 20)):.4f} MeV   q₀ = {Decimal(mp.nstr(q0, 20)):.6f}   h = {Decimal(mp.nstr(H, 20)):.6f}")
 
     results, all_super, baseline_ok = {}, True, True
     pn_ref = _pn_d(H)
@@ -119,8 +120,8 @@ def main() -> int:
         pn_d = min((d for d in d_by_gen.values() if d != 0),
                    key=lambda d: abs(abs(d) - abs(pn_ref)), default=pn_ref)
         band = band_word(mp.mpf(1), pn_d)
-        print(f"\n {name}: adjacent templates {[(g, round(float(d_by_gen[g]), 6)) for g in sorted(d_by_gen)]}"
-              f"  → p–n d = {float(pn_d):.6f}  (0↔2 bond is p–n)")
+        print(f"\n {name}: adjacent templates {[(g, mp.nstr(d_by_gen[g], 6)) for g in sorted(d_by_gen)]}"
+              f"  → p–n d = {Decimal(mp.nstr(pn_d, 20)):.6f}  (0↔2 bond is p–n)")
 
         def g_of(subset):
             w = [x for x in full if x[2] % 3 != 2 or x[2] in subset]
@@ -148,13 +149,13 @@ def main() -> int:
                 pass
             else:
                 all_super = False
-            print(f"      {k:26s}{float(v):+11.6f}  {float(c3):+10.4f} MeV  {mod}")
+            print(f"      {k:26s}{Decimal(mp.nstr(v, 20)):+11.6f}  {Decimal(mp.nstr(c3, 20)):+10.4f} MeV  {mod}")
         # triple Ursell
         tri = (g[frozenset([ga, gb, "c"])] - g[frozenset([ga, gb])] - g[frozenset([ga, "c"])]
                - g[frozenset([gb, "c"])] + g[frozenset([ga])] + g[frozenset([gb])]
                + g[frozenset(["c"])] - g[e])
-        print(f"      triple Ursell Δ³g = {float(tri):+.6f}   "
-              f"c₄ = {float(-E0*tri):+.4f} MeV")
+        print(f"      triple Ursell Δ³g = {Decimal(mp.nstr(tri, 20)):+.6f}   "
+              f"c₄ = {Decimal(mp.nstr(-E0 * tri, 20)):+.4f} MeV")
 
         # baseline: the #4404 adjacent pair, convention D (see _c3_baseline_4404)
         c3_adj = -E0 * pairs["a·b (adjacent, #4404)"]
@@ -162,7 +163,7 @@ def main() -> int:
         ok = abs(c3_adj - expect) < BASE_TOL
         baseline_ok &= ok
         print(f"      baseline check vs #4404, convention D ({mp.nstr(expect, 6)} MeV): "
-              f"{float(c3_adj):+.6f} → {ok}")
+              f"{Decimal(mp.nstr(c3_adj, 20)):+.6f} → {ok}")
         results[name] = {k: fmt(v) for k, v in pairs.items()}
         results[name]["triple_ursell"] = fmt(tri)
         results[name]["c3_adjacent_MeV"] = fmt(c3_adj)
@@ -202,7 +203,10 @@ def main() -> int:
                     "principle (no universal sign theorem per the FKG epic)")})
     wb.add_assertion("baseline_reproduces_4404_c3", str(bool(baseline_ok)), "True")
     wb.add_assertion("all_measured_pairs_supermodular", str(bool(all_super)), "True")
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates H9 Hecke character traces and Wenzl weights at proton-anchored Q_MP / Q_50_DIGIT_STR",
+    })
     print("\nwitness → triangle-bond-submodularity.witness.json")
     ok = baseline_ok
     print("ALL ASSERTIONS PASS" if ok and all_super else

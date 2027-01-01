@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-diagram-fold-half-twist",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-diagram-fold-half-twist",
+  "kind": "proof",
+  "title": "Proof of prop:hecke-diagram-fold-half-twist",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist"
+  ],
+  "cites": [
+    "references/garside1969"
+  ],
+  "tags": [
+    "type-b-folding",
+    "half-twist",
+    "garside",
+    "hecke-algebra"
+  ],
+  "text": "hecke-diagram-fold-half-twist-proof.md",
+  "provenance": "authored"
+}

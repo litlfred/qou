@@ -15,7 +15,7 @@
   "title": "The perpetual obstruction as a single surreal grade",
   "uses": [
     "papers/meqou-foundations/blocks/conj-motivic-perpetual-obstruction-euler",
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus",
     "papers/meqou-annexes/blocks/rem-conway-normal-form",
     "papers/meqou-geometry-and-mass/blocks/rem-tangent-tower-evaluation"
   ],

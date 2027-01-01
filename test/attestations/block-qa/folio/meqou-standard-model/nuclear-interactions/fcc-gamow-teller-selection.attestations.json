@@ -118,6 +118,58 @@
         },
         "reviewed_tree": "4fd1ec1dfa92023e1f014c066f262e036fc80f76",
         "evidence": "Re-review after the 2026-12-29 edit: the statement now names the belt activation rule N(N+1) > 6 and labels it a selection. The Lean fcc_gamow_teller_selection_package (QOU/Nuclear/FccGamowTellerSelection.lean) derives the closures from that same threshold (borromeanBeltActive, beltMagicClosure, docstring L25 and L89), so the statement now matches the Lean more exactly; items 1-4 are otherwise unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "2f6daa6bf567",
+          "ts": "877f847385b6",
+          "lean": "ee260b49d3f7",
+          "lean_statement": "e3155898db2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package: cumulative |S_3|=6 belt closures (2,8,20,28,50,82,126,184) and discrete beta^- selection benchmarks, 2-torsion-free [CommRing R] Fermi/GT parity orthogonality, and Z^{X_3} Slater quartet F_3 = N_3, G_3 = 3 N_3 = 108 identities (zero em-dashes).",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
+      },
+      {
+        "field_hash": {
+          "md": "2f6daa6bf567",
+          "ts": "653bf19e2fdb",
+          "lean": "ee260b49d3f7",
+          "lean_statement": "e3155898db2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vol2-pullup-t8-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "323ab6e92951442258166f6402dc319086c18244",
+        "evidence": "Verified moved Vol 0 statements/proofs (renamedFrom, full scope, exact Lean refs) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22406)."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "2f6daa6bf567",
+          "ts": "877f847385b6",
+          "lean": "ee260b49d3f7",
+          "lean_statement": "e3155898db2a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w2-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold full-text check of folio/meqou-standard-model/nuclear-interactions/fcc-gamow-teller-selection.md: zero U+2014 em-dashes present across the entire block.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 2, issue #22368)."
       }
     ]
   }

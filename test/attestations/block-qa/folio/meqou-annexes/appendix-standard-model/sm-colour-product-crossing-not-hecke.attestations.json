@@ -58,21 +58,6 @@
         "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
         "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
         "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
-      },
-      {
-        "field_hash": {
-          "md": "acbb069b56d3",
-          "ts": "781f31048bc7"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:s2-axp1-tranche-a2-2026-12-31",
-          "version": "v1"
-        },
-        "reviewed_tree": "54e659ff3e48d0d280350d2b390644a30478a08a",
-        "evidence": "MathlibContrib.QuantumAlgebra.ProductCrossingCubic:40 (prod_crossing_cubic), :84 (product_not_monic_quadratic), :106 (product_not_hecke); delegates general proof to meqou-foundations:prop:product-of-hecke-crossings-is-cubic.",
-        "notes": "3-RT pass (qou-axp1 Tranche A2 Annex C specialization). RT1/RT2: States both items over [CommRing R] with exact unit and nontriviality hypotheses and notes H_n ⊗ H_n is not excluded. RT3: Delegates cleanly to prop:product-of-hecke-crossings-is-cubic."
       }
     ]
   }

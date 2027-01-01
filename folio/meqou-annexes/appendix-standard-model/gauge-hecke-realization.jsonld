@@ -14,12 +14,8 @@
   "kind": "conjecture",
   "title": "Hecke realization of the gauge symmetry",
   "uses": [
-    "papers/meqou-foundations/blocks/conj-groupoid-hecke-realization",
     "papers/meqou-foundations/blocks/def-gauge-action-groupoid",
     "papers/meqou-foundations/blocks/rem-hecke-algebra-from-braiding"
-  ],
-  "cites": [
-    "references/bigelow2001"
   ],
   "tags": [
     "appendix",

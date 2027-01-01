@@ -5,10 +5,7 @@ export default proposition({
   title: "A loop tiled by plaquettes obeys the area law, and the Creutz ratio removes the perimeter",
   lean: { ref: "qou:QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading.plaquette_loop_every_item" },
   proofs: ["prf:plaquette-loop-area-law"],
-  uses: [
-    "meqou-foundations:prop:plaquette-tiling-area-law-creutz-ratio",
-    "meqou-foundations:def:aether-parameter",
-  ],
+  uses: ["meqou-foundations:def:aether-parameter"],
   cites: ["creutz1980"],
   tags: ["standard-model", "confinement", "wilson-loop", "area-law"],
   authorNotes: [

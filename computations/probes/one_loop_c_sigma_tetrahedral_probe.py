@@ -93,7 +93,7 @@ _sys_pb.path.insert(0, str(next(_p for _p in _Path_pb(__file__).resolve().parent
                                 if (_p / "_path_bridge.py").is_file())))
 import _path_bridge  # noqa: E402,F401
 
-import math
+import math  # float64-ok: vectorized N<=64000 Kashaev asymptotic check (exact constant in mpmath)
 import pathlib
 import sys
 
@@ -106,7 +106,7 @@ from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
 _UPSTREAM_RECORDS: list = []
 
-import numpy as np  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: vectorized N<=64000 Kashaev sum (exact constant in mpmath)
 from mpmath import mp, mpf, sqrt, cot, sin, pi, fabs, clsin  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -143,7 +143,7 @@ def kashaev_log(N: int) -> float:
 
 def c_sigma_N(N: int) -> float:
     return math.exp(kashaev_log(N) - 1.5 * math.log(N)
-                    - float(VOL_41) * N / (2 * math.pi))
+                    - float(VOL_41) * N / (2 * math.pi))  # float64-ok: vectorized N<=64000 Kashaev check
 
 
 def main() -> int:
@@ -190,13 +190,13 @@ def main() -> int:
     vals = {}
     for N in Ns:
         vals[N] = c_sigma_N(N)
-        print(f"    {N:7d} {vals[N]:20.15f} {vals[N]/float(target)-1:15.3e}")
+        print(f"    {N:7d} {vals[N]:20.15f} {mp.nstr(mpf(vals[N])/target-1, 4):>15}")
     rich = 2 * vals[64000] - vals[32000]
-    rel = abs(rich / float(target) - 1)
-    numeric_ok = rel < 1e-9
+    rel = fabs(mpf(rich) / target - 1)
+    numeric_ok = rel < mpf("1e-9")
     print(f"\n    Richardson (32000, 64000) = {rich:.15f}")
-    print(f"    3^(-1/4)                  = {float(target):.15f}")
-    print(f"    relative                  = {rel:.3e}   -> {numeric_ok}")
+    print(f"    3^(-1/4)                  = {mp.nstr(target, 16)}")
+    print(f"    relative                  = {mp.nstr(rel, 4)}   -> {numeric_ok}")
 
     # the corpus's own extrapolated value, for the record
     corpus_rel = fabs(target / cs41_corpus - 1)
@@ -317,7 +317,13 @@ def main() -> int:
         "k_equals_2_pow_minus_half_on_the_knot_side",
         computed="1" if k_ok else "0", expected="1", tolerance="0.5",
         source="c_sigma |tau_DG|^{1/2} against 2^{-1/2}, with both derived")
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "asymptotic N->inf one-loop tetrahedral constant 3^(-1/4) of the "
+            "4_1 Kashaev invariant; no substrate q0 read"
+        ),
+    })
     print(f"\n  witness -> {out.name}")
     return 0 if all_ok else 1
 

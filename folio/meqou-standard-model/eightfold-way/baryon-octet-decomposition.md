@@ -3,7 +3,7 @@ octet.  Unlike the decuplet, its weight diagram is degenerate --- and that
 degeneracy is the one piece of eightfold-way structure in this chapter which
 constrains rather than describes.*
 
-Conditional on $N = 3$ ([Proposition](#prop:schur-weyl-eightfold)), the
+Conditional on $N = 3$ ([Proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)), the
 three-fold product decomposes as
 
 $$
@@ -15,7 +15,7 @@ $$
 $$
 
 > **Scope.** The decomposition is quantum Schur--Weyl duality at $N = 3$
-> ([Proposition](#prop:schur-weyl-eightfold)), and the
+> ([Proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)), and the
 > weight table below follows from it by the subtraction count in the proof.
 > The table is checked by counting: the weights of the $27$ words of length three
 > are those of the decuplet, twice the octet table, and one $(0,0)$. It is
@@ -122,7 +122,7 @@ The decomposition above, and everything drawn from it, is conditional on
 $N = 3$.  The framework's single-fibre construction gives $\dim V = 2$, at
 which the Schur--Weyl row cap removes the singlet entirely and there is no
 octet to carry a weight diagram --- a proved obstruction, not an approximation
-([Proposition](#prop:schur-weyl-eightfold)).  No construction here supplies
+([Proposition](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)).  No construction here supplies
 $N = 3$, and no parameter is fitted to the empirical hadron masses: what is
 established is that weight-only formulas are excluded structurally, while the
 internal $H_3(q_0)$ diquark sub-projectors split $\Lambda$ from $\Sigma^0$ at

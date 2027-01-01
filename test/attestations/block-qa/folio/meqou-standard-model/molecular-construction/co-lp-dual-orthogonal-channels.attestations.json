@@ -147,6 +147,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: co-lp-dual-orthogonal-channels.md:29 still repeats 'CO is isoelectronic with N_2. Both carry three shared orthogonal channels...' from .md:25 while claiming D_0(CO) ~ 11.09 eV 'is consistent with three occupied channels' right after .md:27 notes 3 b_sigma (~2.59 eV) underbinds D_0."
+      },
+      {
+        "field_hash": {
+          "md": "0218d8bf3d5d",
+          "ts": "388d01185dcb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Removed the redundant and contradictory closing paragraph, moved the observed D_0(CO) witness token into the underbinding limitation in line 27, and removed spaced em-dashes."
       }
     ],
     "trap-performed-warmth": [

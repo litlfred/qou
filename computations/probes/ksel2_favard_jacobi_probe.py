@@ -507,7 +507,7 @@ def block_k4_pins(wb: WitnessBuilder):
         out[tag] = entry
     wb.add_assertion(
         "k4_favard_positivity_at_q0_pins", computed=all(_ok), expected=True,
-        tolerance=float(TOL_PIN),
+        tolerance="1e-25",
         source=f"60 dps, q0 muon + proton pins + q = 1.2, both frames: "
                f"Jacobi beta_k > 0 (k <= {K_PIN - 1}), moment "
                "reproduction rel < 1e-25 (measured < 1e-59)")
@@ -598,7 +598,7 @@ def block_k7_indeterminacy(wb: WitnessBuilder):
     assert _ok[-1], frac
     wb.add_assertion(
         "k7_fibre_indeterminacy_reverified", computed=all(_ok), expected=True,
-        tolerance=float(TOL_30),
+        tolerance="1e-30",
         source="theta-translate reindex identity exact (sympy) + "
                "numeric u-independence (q = 1.2, u in {1, 1.3}, "
                "k <= 8, rel < 1e-59) + support offset 0.878 of a "

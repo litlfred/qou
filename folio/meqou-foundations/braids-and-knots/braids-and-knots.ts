@@ -379,6 +379,38 @@ export default chapter({
     }),
 
     section({
+      title: "Cocenter factorisation, Hecke branching, Markov factorisation, and formal ladders",
+      label: "sec:cocenter-markov-branching-and-ladder-algebra",
+      blocks: [
+        "cocenter-markov-branching-intro",
+        "hochschild-cocenter-cyclic-trace-factorisation",
+        "hochschild-cocenter-cyclic-trace-factorisation-proof",
+        "hecke-h3-cocenter-length-filtration",
+        "hecke-h3-cocenter-length-filtration-proof",
+        "hecke-littlewood-richardson-branching",
+        "hecke-littlewood-richardson-branching-proof",
+        "partition-a-function-euler-characteristic",
+        "partition-a-function-euler-characteristic-proof",
+        "formal-q-exponential-ladder-mode-obstructions",
+        "formal-q-exponential-ladder-mode-obstructions-proof",
+        "shifted-ladder-leading-bias-cancellation",
+        "shifted-ladder-leading-bias-cancellation-proof",
+        "toroidal-legendre-markov-variable-change",
+        "toroidal-legendre-markov-variable-change-proof",
+        "orthogonal-idempotent-stratified-functional",
+        "orthogonal-idempotent-stratified-functional-proof",
+        "partition-content-zero-stratified-split",
+        "partition-content-zero-stratified-split-proof",
+        "hecke-single-generator-polynomial-reduction",
+        "hecke-single-generator-polynomial-reduction-proof",
+        "markov-trace-generator-ordered-factorisation",
+        "markov-trace-generator-ordered-factorisation-proof",
+        "hecke-wedderburn-trace-normalisation",
+        "hecke-wedderburn-trace-normalisation-proof",
+      ],
+    }),
+
+    section({
       title: "Задачи: the braid group action and the trefoil operator algebra",
       label: "sec:braids-zadachi",
       blocks: [

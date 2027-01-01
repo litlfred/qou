@@ -41,6 +41,7 @@ pre-stated rule, tolerance pre-stated); nothing wired; 1/(8pi) stays
 phase-4. Self-contained (sympy + mpmath + corpus y_lambda_at; #3934 theta
 machinery).
 """
+from decimal import Decimal
 import datetime
 import hashlib
 import os
@@ -49,6 +50,10 @@ import sys
 
 import mpmath as mp
 import sympy as sp
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 _here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(_here))
@@ -167,15 +172,15 @@ def main():
         mdev = max(devs_mp)
         max_devs_mp[p] = mdev
         results[p] = {"c": mp.nstr(c, 10), "max_rel_dev": fmt(mdev),
-                      "devs": [f"{float(d):.3%}" for d in devs_mp]}
+                      "devs": [f"{_d(d):.3%}" for d in devs_mp]}
     v2 = max_devs_mp[1] > mp.mpf("0.01")
     check("shape_p1_killed", v2,
           f"t = c/|λ| (c = {results[1]['c']} pinned at q*=0.8): max rel dev "
-          f"{float(max_devs_mp[1]):.2%} over the 6-point grid — O(1) miss vs the "
+          f"{_d(max_devs_mp[1]):.2%} over the 6-point grid — O(1) miss vs the "
           "pre-stated 1% pass bar. KILLED (scope-(a): this shape, alone, as-is)")
     v3 = max_devs_mp[2] > mp.mpf("0.01")
     check("shape_p2_killed", v3,
-          f"t = c/λ² (c = {results[2]['c']}): max rel dev {float(max_devs_mp[2]):.2%} — "
+          f"t = c/λ² (c = {results[2]['c']}): max rel dev {_d(max_devs_mp[2]):.2%} — "
           "O(1) miss. KILLED (scope-(a))")
 
     # V4: the curves genuinely differ in shape (not a tolerance artifact)
@@ -193,7 +198,7 @@ def main():
         "pre-stated method and tolerance; no fit; nothing wired): with the anchor q=1 ↔ t=∞ "
         "forced by consistency-1 and the canonical rate λ = ln q from the corpus, the "
         "one-constant dictionaries t = c/|λ|^p (p = 1, 2) pinned at a single point miss the "
-        f"overdetermined curve test by {float(max_devs_mp[1]):.1%} / {float(max_devs_mp[2]):.1%} — O(1), structural. Within this class "
+        f"overdetermined curve test by {_d(max_devs_mp[1]):.1%} / {_d(max_devs_mp[2]):.1%} — O(1), structural. Within this class "
         "the HEAT family does not realize the Markov deformation. NOT a refutation of the "
         "τ-identification: it REDIRECTS the geometric family to the MODULAR direction "
         "(deform τ₀, not proper time) as the next candidate. The identification remains "
@@ -217,7 +222,7 @@ def main():
         "description": "Bean qou-tq20 tranche 6: q<->heat-time dictionary shape adjudication. "
                        "Anchor q=1 <-> t=inf forced (consistency-1); canonical rate lambda = ln q "
                        "(corpus); reciprocal power-law dictionaries t = c/|lambda|^p (p=1,2) pinned "
-                       f"at one point FAIL the overdetermined curve test by {float(max_devs_mp[1]):.1%}/{float(max_devs_mp[2]):.1%} (O(1), "
+                       f"at one point FAIL the overdetermined curve test by {_d(max_devs_mp[1]):.1%}/{_d(max_devs_mp[2]):.1%} (O(1), "
                        "structural). Heat family does not realize the Markov deformation in this "
                        "class; geometric family redirected to the MODULAR direction. Identification "
                        "stays open. Nothing wired.",

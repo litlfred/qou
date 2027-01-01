@@ -81,53 +81,55 @@ theorem sumOp_derivativeOnly_const (ks : Finset ℤ) (c : ℤ → ℤ → R)
     simp [monomialCoeff, hc]
   · simp [monomialCoeff, he]
 
-section Field
-variable {K : Type*} [Field K]
+section Units
+variable {K : Type*} [CommRing K]
 
 /-! ## Dictionary (a): `σ` = unit `t`-shift, `x = q^e` -/
 
-/-- `L_K = (q²x − 1)σ² − (q − 1)σ − (q − 1)` on the coefficient model, `x = q^e`. -/
-def c1KernelOp (q : K) (f : ℤ → K) : ℤ → K :=
-  shiftOp 2 (fun e => q ^ (e + 2) - 1) f + shiftOp 1 (fun _ => -(q - 1)) f
-    + shiftOp 0 (fun _ => -(q - 1)) f
+/-- `L_K = (q²x − 1)σ² − (q − 1)σ − (q − 1)` on the coefficient model, `x = q^e` (`q : Kˣ`). -/
+def c1KernelOp (q : Kˣ) (f : ℤ → K) : ℤ → K :=
+  shiftOp 2 (fun e => ((q ^ (e + 2) : Kˣ) : K) - 1) f + shiftOp 1 (fun _ => -((q : K) - 1)) f
+    + shiftOp 0 (fun _ => -((q : K) - 1)) f
 
-theorem c1KernelOp_apply (q : K) (f : ℤ → K) (e : ℤ) :
-    c1KernelOp q f e = (q ^ (e + 2) - 1) * f (e + 2) - (q - 1) * f (e + 1) - (q - 1) * f e := by
+theorem c1KernelOp_apply (q : Kˣ) (f : ℤ → K) (e : ℤ) :
+    c1KernelOp q f e =
+      (((q ^ (e + 2) : Kˣ) : K) - 1) * f (e + 2) - ((q : K) - 1) * f (e + 1) -
+        ((q : K) - 1) * f e := by
   simp [c1KernelOp, shiftOp]; ring
 
 /-- On the body-order index it is the corpus's recurrence
 `[m+2]_q b_{m+2} = b_{m+1} + b_m` in the geometric q-integer `qint` of
 `qlift_normalized_kernel_exists`, up to the overall factor `q − 1`. -/
-theorem c1KernelOp_eq_recurrence (q : K) (f : ℤ → K) (m : ℕ) :
+theorem c1KernelOp_eq_recurrence (q : Kˣ) (f : ℤ → K) (m : ℕ) :
     c1KernelOp q f m
-      = (q - 1) * (QOU.Mass.QDifferenceConfluentObstruction.qint q (m + 2) * f (m + 2)
+      = ((q : K) - 1) * (QOU.Mass.QDifferenceConfluentObstruction.qint (q : K) (m + 2) * f (m + 2)
           - f (m + 1) - f m) := by
   rw [c1KernelOp_apply]
-  have hgeom : q ^ ((m : ℤ) + 2) - 1
-      = (q - 1) * QOU.Mass.QDifferenceConfluentObstruction.qint q (m + 2) := by
-    have h := geom_sum_mul q (m + 2)
+  have hgeom : ((q ^ ((m : ℤ) + 2) : Kˣ) : K) - 1
+      = ((q : K) - 1) * QOU.Mass.QDifferenceConfluentObstruction.qint (q : K) (m + 2) := by
+    have h := geom_sum_mul (q : K) (m + 2)
     unfold QOU.Mass.QDifferenceConfluentObstruction.qint
     rw [mul_comm] at h
-    rw [show ((m : ℤ) + 2) = ((m + 2 : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
+    rw [show ((m : ℤ) + 2) = ((m + 2 : ℕ) : ℤ) by push_cast; ring, zpow_natCast, Units.val_pow_eq_pow_val]
     exact h.symm
   rw [hgeom]
   ring
 
 /-- The shift-2 term is derivative-like: `q^0 − 1 = 0`. -/
-theorem c1Kernel_shiftTwo_annihilatesConstants (q : K) :
-    AnnihilatesConstants 2 (fun e : ℤ => q ^ (e + 2) - 1) := by
-  show q ^ ((-2 : ℤ) + 2) - 1 = 0
+theorem c1Kernel_shiftTwo_annihilatesConstants (q : Kˣ) :
+    AnnihilatesConstants 2 (fun e : ℤ => ((q ^ (e + 2) : Kˣ) : K) - 1) := by
+  show ((q ^ ((-2 : ℤ) + 2) : Kˣ) : K) - 1 = 0
   norm_num
 
 /-- The shift-1 term is **not**: its multiplier is the constant `−(q − 1)`. -/
-theorem c1Kernel_shiftOne_not_annihilatesConstants (q : K) (hq : q ≠ 1) :
-    ¬ AnnihilatesConstants 1 (fun _ : ℤ => (-(q - 1) : K)) := by
+theorem c1Kernel_shiftOne_not_annihilatesConstants (q : Kˣ) (hq : (q : K) ≠ 1) :
+    ¬ AnnihilatesConstants 1 (fun _ : ℤ => (-((q : K) - 1) : K)) := by
   intro h
-  have h' : -(q - 1) = (0 : K) := h
+  have h' : -((q : K) - 1) = (0 : K) := h
   exact hq (sub_eq_zero.mp (neg_eq_zero.mp h'))
 
 /-- The kernel does not kill the constant seed: its value at `e = 0` is `−(q − 1)`. -/
-theorem c1KernelOp_const_ne_zero (q : K) (hq : q ≠ 1) :
+theorem c1KernelOp_const_ne_zero (q : Kˣ) (hq : (q : K) ≠ 1) :
     c1KernelOp q (monomialCoeff 0) ≠ 0 := by
   intro h
   have h0 := congrFun h 0
@@ -135,7 +137,7 @@ theorem c1KernelOp_const_ne_zero (q : K) (hq : q ≠ 1) :
   exact hq (sub_eq_zero.mp h0).symm
 
 /-- **No derivative-only shift-sum is the C1 kernel** (dictionary (a)). -/
-theorem derivativeOnly_ne_c1KernelOp (q : K) (hq : q ≠ 1) (ks : Finset ℤ)
+theorem derivativeOnly_ne_c1KernelOp (q : Kˣ) (hq : (q : K) ≠ 1) (ks : Finset ℤ)
     (c : ℤ → ℤ → K) (h : DerivativeOnly ks c) : sumOp ks c ≠ c1KernelOp q := by
   intro heq
   apply c1KernelOp_const_ne_zero q hq
@@ -143,7 +145,7 @@ theorem derivativeOnly_ne_c1KernelOp (q : K) (hq : q ≠ 1) (ks : Finset ℤ)
   exact sumOp_derivativeOnly_const ks c h
 
 /-- Level 1: the kernel's residue slot is dead on a power-series seed. -/
-theorem c1KernelOp_residue_one (q : K) (f : ℤ → K) (hf : PowerSeriesSupported f) :
+theorem c1KernelOp_residue_one (q : Kˣ) (f : ℤ → K) (hf : PowerSeriesSupported f) :
     c1KernelOp q f (-2) = 0 := by
   rw [c1KernelOp_apply]
   have h1 := hf (-1) (by norm_num)
@@ -152,27 +154,31 @@ theorem c1KernelOp_residue_one (q : K) (f : ℤ → K) (hf : PowerSeriesSupporte
 
 /-- Level 2: the kernel's residue reads the branch value and the leading square-root
 coefficient, `(q − 1)² (f 0 − f 1)`. -/
-theorem c1KernelOp_residue_two (q : K) (f : ℤ → K) (hf : PowerSeriesSupported f) :
-    c1KernelOp q (c1KernelOp q f) (-2) = (q - 1) ^ 2 * (f 0 - f 1) := by
+theorem c1KernelOp_residue_two (q : Kˣ) (f : ℤ → K) (hf : PowerSeriesSupported f) :
+    c1KernelOp q (c1KernelOp q f) (-2) = ((q : K) - 1) ^ 2 * (f 0 - f 1) := by
   simp only [c1KernelOp_apply]
   have h1 := hf (-1) (by norm_num)
   have h2 := hf (-2) (by norm_num)
-  norm_num [h1, h2]
+  have hz : ((-2 : ℤ) + 2) = 0 := by norm_num
+  have ho : ((-2 : ℤ) + 1 + 2) = 1 := by norm_num
+  have ht : ((-2 : ℤ) + 1) = -1 := by norm_num
+  rw [hz, ho, ht, zpow_zero, zpow_one, Units.val_one, h1, h2]
   ring
 
 /-! ## Dictionary (b): the ramified double cover, `x^{1/2} = u^e`, `q = u²`, `σ` = shift 2 -/
 
-/-- `L_K` on the double cover: `q²x − 1 = u^{2e+4} − 1`, `σ` the `t`-shift by 2. -/
-def c1KernelOpCover (u : K) (f : ℤ → K) : ℤ → K :=
-  shiftOp 4 (fun e => u ^ (2 * e + 4) - 1) f + shiftOp 2 (fun _ => -(u ^ 2 - 1)) f
-    + shiftOp 0 (fun _ => -(u ^ 2 - 1)) f
+/-- `L_K` on the double cover: `q²x − 1 = u^{2e+4} − 1`, `σ` the `t`-shift by 2 (`u : Kˣ`). -/
+def c1KernelOpCover (u : Kˣ) (f : ℤ → K) : ℤ → K :=
+  shiftOp 4 (fun e => ((u ^ (2 * e + 4) : Kˣ) : K) - 1) f + shiftOp 2 (fun _ => -((u : K) ^ 2 - 1)) f
+    + shiftOp 0 (fun _ => -((u : K) ^ 2 - 1)) f
 
-theorem c1KernelOpCover_apply (u : K) (f : ℤ → K) (e : ℤ) :
+theorem c1KernelOpCover_apply (u : Kˣ) (f : ℤ → K) (e : ℤ) :
     c1KernelOpCover u f e
-      = (u ^ (2 * e + 4) - 1) * f (e + 4) - (u ^ 2 - 1) * f (e + 2) - (u ^ 2 - 1) * f e := by
+      = (((u ^ (2 * e + 4) : Kˣ) : K) - 1) * f (e + 4) - ((u : K) ^ 2 - 1) * f (e + 2) -
+          ((u : K) ^ 2 - 1) * f e := by
   simp [c1KernelOpCover, shiftOp]; ring
 
-theorem c1KernelOpCover_const_ne_zero (u : K) (hu : u ^ 2 ≠ 1) :
+theorem c1KernelOpCover_const_ne_zero (u : Kˣ) (hu : (u : K) ^ 2 ≠ 1) :
     c1KernelOpCover u (monomialCoeff 0) ≠ 0 := by
   intro h
   have h0 := congrFun h 0
@@ -180,7 +186,7 @@ theorem c1KernelOpCover_const_ne_zero (u : K) (hu : u ^ 2 ≠ 1) :
   exact hu (sub_eq_zero.mp h0).symm
 
 /-- **No derivative-only shift-sum is the C1 kernel** (dictionary (b)). -/
-theorem derivativeOnly_ne_c1KernelOpCover (u : K) (hu : u ^ 2 ≠ 1) (ks : Finset ℤ)
+theorem derivativeOnly_ne_c1KernelOpCover (u : Kˣ) (hu : (u : K) ^ 2 ≠ 1) (ks : Finset ℤ)
     (c : ℤ → ℤ → K) (h : DerivativeOnly ks c) : sumOp ks c ≠ c1KernelOpCover u := by
   intro heq
   apply c1KernelOpCover_const_ne_zero u hu
@@ -189,7 +195,7 @@ theorem derivativeOnly_ne_c1KernelOpCover (u : K) (hu : u ^ 2 ≠ 1) (ks : Finse
 
 /-- Under the cover dictionary every shift is even, so the kernel commutes with the
 covering monodromy: it has no odd component. -/
-theorem c1KernelOpCover_comm_mono (u : K) (f : ℤ → K) :
+theorem c1KernelOpCover_comm_mono (u : Kˣ) (f : ℤ → K) :
     c1KernelOpCover u (mono f) = mono (c1KernelOpCover u f) := by
   unfold c1KernelOpCover
   rw [mono_add, mono_add,
@@ -199,13 +205,15 @@ theorem c1KernelOpCover_comm_mono (u : K) (f : ℤ → K) :
 
 /-- Under the cover dictionary the residue is alive already at level 1, from the branch
 value: `−(u² − 1) f 0`. -/
-theorem c1KernelOpCover_residue_one (u : K) (f : ℤ → K) (hf : PowerSeriesSupported f) :
-    c1KernelOpCover u f (-2) = -(u ^ 2 - 1) * f 0 := by
+theorem c1KernelOpCover_residue_one (u : Kˣ) (f : ℤ → K) (hf : PowerSeriesSupported f) :
+    c1KernelOpCover u f (-2) = -((u : K) ^ 2 - 1) * f 0 := by
   rw [c1KernelOpCover_apply]
   have h2 := hf (-2) (by norm_num)
-  norm_num [h2]
+  have hz : (2 * (-2 : ℤ) + 4) = 0 := by norm_num
+  have h0 : ((-2 : ℤ) + 2) = 0 := by norm_num
+  rw [hz, h0, zpow_zero, Units.val_one, h2]
   ring
 
-end Field
+end Units
 
 end QOU.Mass.C1KernelAsShiftSum

@@ -14,8 +14,7 @@
   "kind": "proof",
   "title": "Proof that the Hecke representation of $B_3$ is faithful",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful",
-    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful"
+    "papers/meqou-annexes/blocks/prop-gauge-hecke-braid-three-faithful"
   ],
   "cites": [
     "references/kassel2008",
