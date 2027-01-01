@@ -16,28 +16,29 @@
 
 ## Status table
 
-Status words: *main* = proved in Lean on main; *hand* = proved below, not in Lean; *computed* = exact ranks over one finite field, no proof; *source* = rests on a cited result; *false* = refuted below.
+Status words: *main* = proved in Lean on main; *Lean* = proved in Lean in this pull request; *hand* = proved below, not in Lean; *computed* = exact ranks over one finite field, no proof; *source* = rests on a cited result; *false* = refuted below.
 
 | # | Statement | Status | Hypotheses |
 |---|---|---|---|
 | A1 | `M_{Y,Y'} = r·id` | main (`Separated.meets_by_scalar`) | independent, scalar endomorphisms |
 | A2 | `r = 1` in degrees 2 and 3 | main (`Separated.independent`) | A1, and volume forms that stay epimorphisms |
-| A3 | `r^gcd(k,k') = 1` on `Y ⊗ Y'`; `r = 1` if coprime | hand | as A2, any `k, k'` |
-| A4 | every `ζ` with `ζ^gcd(k,k') = 1` occurs | hand | quantum SU(k), SU(k') over any `R` |
+| A3 | `r^gcd(k,k') = 1` on `Y ⊗ Y'`; `r = 1` if coprime | Lean (`meet_gcd`, `transparent_of_coprime`, `Separated.meets_by_root`) | as A2, any `k, k'` |
+| A4 | every `ζ` with `ζ^gcd(k,k') = 1` occurs | Lean for two lines whose `k` and `k'` copies are trivial (`every_root_occurs`); hand for the strands themselves | lines: any `R`; strands: quantum SU(k), SU(k') over any `R` |
 | A5 | "coprime strands link only through the crossing of a line with itself" | **false** as stated, see below | |
 | B1 | every process between `Y`-composites and `Y'`-composites factors through the vacuum; processes side by side split | main (`strands_split`) | independent |
 | B2 | `m` copies of `Y` and `n` of `Y'` go to the vacuum only if `k ∣ m` and `k' ∣ n` | **false** in general; hand under the hypothesis in B | |
 | B3 | copies of one strand mix by matrices, different ones do not | hand | scalar endomorphisms; no process `Y → Y'` or back |
 | C1 | `Λ^n(Y ⊕ Y') = ⊕ Λ^i Y ⊗ Λ^j Y'`, top degree `k + k'`, volume the product | main (`exterior_states_of_a_sum`, `sum_splits`) | exterior powers with duals |
 | C2 | `r` does not change these states | main (`mixed_rule_unit`) | `r` a unit |
-| C3 | `D² = ∂² = 0`, `D∂ + ∂D = ⟨n⟩ + ⟨n'⟩` | hand | two eigenvalues each; any `R` |
-| C4 | exact in bidegree `(n,n')` if `⟨n⟩` and `⟨n'⟩` generate the unit ideal | hand | as C3 |
+| C3 | `D² = ∂² = 0`, `D∂ + ∂D = ⟨n⟩ + ⟨n'⟩` | Lean (`two_strands`) | two eigenvalues each; any `R` |
+| C4 | exact in bidegree `(n,n')` if `⟨n⟩` and `⟨n'⟩` generate the unit ideal | Lean (`two_strands_exact`) | as C3 |
 | C5 | `D` exact in every bidegree except `(0,0)` | hand, from #22481 | quantum SU(k) strands, any unit `q` |
 | C6 | `Y ⊕ Y'` is itself a strand with two eigenvalues | **false** unless `a = b = a' = b'` and `r = ab` | `R` faithful on the objects |
 | D1 | the crossing of `Y ⊠ Y'` has eigenvalues `aa', -ab', -ba', bb'` | hand | none |
 | D2 | the Segre pair `⊕ S^n ⊗ S'^n` and its dual is Koszul, and the dual does not end | source, and hand for the last clause | `k, k' ≥ 2`, a field, both factors Koszul |
 | D3 | `Λ(Y ⊠ Y')` dies above degree `max(k,k')` when `q² + q⁻² - q'² - q'⁻²` is a unit | hand | `q + q⁻¹`, `q' + q'⁻¹` units |
-| D4 | for `q' = q` there is a two-sided complex, with bracket `Σ_i J_i` | hand for the bracket, `d` and `∂` (sketch), and computed in six cases | `q` a unit, any `R` |
+| D4 | for `q' = q` there is a two-sided complex, with bracket `Σ_i J_i` | Lean (`d_d`, `del_del`, `d_del_add_del_d`, `two_of_crossings`) | `a b = a' b' = 1`, `a = a'`, `b = b'`, any `R` |
+| D4′ | for `q' = q` the top degree is `k k'`, with a volume form | hand, from D5 | as D5 |
 | D5 | `Λ^n` splits by shapes in the `k × k'` box | main (`prop:quantum-skew-howe-duality`) | `1 - q^m` units, same `q` on both sides |
 | E1 | `k, k', (a,b), (a',b'), r` are invariants of the pair | hand | quantum SU(k) family, `q` not a root of unity |
 | E2 | they determine the pair up to braided equivalence | hand for even degrees; *source* needed for odd ones | as E1 |
@@ -135,11 +136,32 @@ In the quantum SU(k) family: `k`, `k'`, `(a,b)`, `(a',b')` and `r`, with two rel
 
 No new definitions. (1) `prop:independent-strands-meet`, item 3: state `r^gcd(k,k') = 1` for volume forms of any degrees, with (2, 3) as the instance. (2) `prop:exterior-states-of-a-sum`: one more item, C3 with C4. (3) A proposition for D4, next to `prop:quantum-skew-howe-duality`, once it is in Lean.
 
-## Lean plan
+## Lean
 
-1. `MathlibExt/StrandsMeet.lean`: A3, with main's degree 2 and 3 statement as an instance.
-2. `MathlibExt/KoszulPair/TwoStrands.lean`, on #22458: C3, C4.
-3. `MathlibExt/KoszulPair/ProductPair.lean`, on #22458: D4.
+All over an arbitrary commutative ring, with no number inverted.
+
+| File | Content | Needs |
+|---|---|---|
+| `MathlibExt/StrandsMeet.lean` | A3, the meeting of strands with lines attached (A5), and main's degree 2 and 3 statement as the instance `transparent_two_three` | main |
+| `MathlibExt/StrandsMeetExample.lean` | A4 for lines: modules graded by `Z/k × Z/k'`, with a pairing of the two groups as the crossing | main |
+| `MathlibExt/KoszulPair/TwoStrands.lean` | C3, C4, and the weighted form of C4 | #22458 |
+| `MathlibExt/KoszulPair/ProductPair.lean` | D4 | #22458 |
+
+Three remarks on what these say.
+
+- In `meet_gcd` the scalar `r` need not be a unit, and the conclusion is an equation of endomorphisms of `Y ⊗ Y'`. It gives `r^gcd(k,k') = 1` in `R` only if `R` acts faithfully there.
+- In `two_strands` the degrees `n`, `n'` are fixed and the strands are given by their crossings. The top degree `k + k'` is the statement C1, which is on main.
+- In `ProductPair` the condition on the two parameters is the hypothesis that both crossings have the same two eigenvalues. The other case `q'² = q⁻²` comes from replacing one crossing by its inverse, up to sign; this step is not written in Lean. The value of `Σ J_i` on a shape is not proved there either.
+
+Not in Lean: A4 for the strands themselves, B2, B3, C5, D1, D3, D4′, E1, E2.
+
+## Papers needed from the owner
+
+None of these could be opened from this environment. What rests on them stays open.
+
+1. B. Vallette, *Manin products, Koszul duality, Loday algebras and Deligne conjecture*, arXiv:math/0609002. For D2.
+2. J. Backelin, R. Fröberg, *Koszul algebras, Veronese subrings and rings with linear resolutions*. For D2: a Segre product of Koszul algebras is Koszul. No DOI or arXiv number was found.
+3. D. Kazhdan, H. Wenzl, *Reconstructing monoidal categories*. For E2, odd degrees. No DOI or arXiv number was found.
 
 ## Literature checked
 

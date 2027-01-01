@@ -3344,6 +3344,8 @@ import MathlibExt.VolumeFormGrowth
 import MathlibExt.NoetherAxioms
 import MathlibExt.KoszulPair.Splitting
 import MathlibExt.KoszulPair.Pair
+import MathlibExt.KoszulPair.TwoStrands
+import MathlibExt.KoszulPair.ProductPair
 import MathlibExt.KoszulPair.Trace
 import MathlibExt.KoszulPair.CubeChain
 import MathlibExt.KoszulPair.QuantumForm
