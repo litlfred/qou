@@ -294,6 +294,8 @@ export default chapter({
         "inter-shell-operator",
         "bond-factor-tree-vs-cycle",
         "bond-factor-tree-vs-cycle-proof",
+        "bond-share-closed-strands",
+        "bond-share-closed-strands-proof",
         "bonded-tree-trace",
         "bonded-tree-trace-proof",
         "closed-bond-cycle-negative-trace",
@@ -589,6 +591,36 @@ export default chapter({
     }),
 
     section({
+      title: "Words of Photon Vertices and the Spin of One Strand",
+      label: "sec:words-of-photon-vertices",
+      blocks: [
+        "intro-words-of-photon-vertices",
+        "lepton-pair-word-reduces-to-four-crossings",
+        "lepton-pair-word-reduces-to-four-crossings-proof",
+        "block-determinants-see-only-the-writhe",
+        "block-determinants-see-only-the-writhe-proof",
+        "junction-words-order-the-isospin-channels",
+        "junction-words-order-the-isospin-channels-proof",
+        "strand-spin-on-the-mixed-block",
+        "strand-spin-on-the-mixed-block-proof",
+      ],
+    }),
+
+    section({
+      title: "The Nucleon Sectors: Added Strands, Isospin, and Counting",
+      label: "sec:nucleon-sectors-strands-and-counting",
+      blocks: [
+        "intro-nucleon-sectors-strands-and-counting",
+        "added-strand-keeps-the-sector-ratio",
+        "added-strand-keeps-the-sector-ratio-proof",
+        "isospin-loop-on-the-nucleon-sectors",
+        "isospin-loop-on-the-nucleon-sectors-proof",
+        "twelve-quarks-fill-the-lowest-level",
+        "twelve-quarks-fill-the-lowest-level-proof",
+      ],
+    }),
+
+    section({
       title: "Coulomb Energy, Mirror Nuclei, and the Tensor Force",
       label: "sec:coulomb-isospin-tensor",
       blocks: [
@@ -722,6 +754,7 @@ export default chapter({
         "hecke-braid-generators-generate-proof",
         "hecke-anyonic-substrate",
         "root-of-unity-mtc-truncation",
+        "root-of-unity-anyon-reading",
         "anyon-observation-collapse",
       ],
     }),

@@ -16,7 +16,7 @@ export default remark({
   uses: [
     "conj:tau-M-asymptotic-rep-theory",
     "prop:habiro-residue-sum-equivalence",
-    "conj:q-beta-c-k-recursion-from-habiro-q-difference",
+    "rem:q-beta-c-k-recursion-from-habiro-q-difference",
     "meqou-geometry-and-mass:thm:explicit-central-idempotent-cross-checks",
   ],
   cites: ["kashiwara1990", "macdonald1995", "habiro2002"],

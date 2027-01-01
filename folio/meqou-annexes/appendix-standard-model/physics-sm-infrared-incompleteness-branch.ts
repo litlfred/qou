@@ -12,7 +12,7 @@ export default conjecture({
     "thm:qou-operator-exhaustion-vs-physics-sm",
     "meqou-foundations:def:quantum-observable-universe",
     "meqou-foundations:def:aether-parameter",
-    "conj:gauge-hecke-realization",
+    "meqou-foundations:conj:groupoid-hecke-realization",
   ],
   cites: [
   ],
