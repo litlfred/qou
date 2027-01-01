@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T21:54:24Z",
- "generatedBy": "preview-index.yml run 53205227451",
+ "generatedAt": "2027-01-01T21:57:34Z",
+ "generatedBy": "preview-index.yml run 53205576741",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -80,6 +80,111 @@
  },
  "prs": [
   {
+   "number": 22588,
+   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
+   "stage": "ready",
+   "labels": [],
+   "head": "3991ee3409312a60ac98840e2747e67b47ddbfbc",
+   "branch": "claude/shell-smoothing-width-order-2027-01-01",
+   "updatedAt": "2027-01-01T21:57:17Z",
+   "createdAt": "2027-01-01T19:57:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22507,
+   "title": "beans: claim four bond-share items of qou-dtg1",
+   "stage": "ready",
+   "labels": [],
+   "head": "f6f69d58efd0ad2cc4b35e35df9cfb8fbddef9a7",
+   "branch": "claude/beans-claim-bond-share-2027-01-01",
+   "updatedAt": "2027-01-01T21:57:01Z",
+   "createdAt": "2027-01-01T16:48:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22572,
+   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
+   "stage": "ready",
+   "labels": [],
+   "head": "4a6e0048680feaee1d13336af303616e7ccf4c62",
+   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
+   "updatedAt": "2027-01-01T21:56:10Z",
+   "createdAt": "2027-01-01T19:25:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
+   }
+  },
+  {
+   "number": 22644,
+   "title": "The Standard Model: every object with a dual is built from V, W and L",
+   "stage": "draft",
+   "labels": [],
+   "head": "4ccef49487978ab118dc43d4ccd136d39d140df7",
+   "branch": "claude/standard-model-every-dualisable-object-2027-01-01",
+   "updatedAt": "2027-01-01T21:55:15Z",
+   "createdAt": "2027-01-01T21:48:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
+   "stage": "draft",
+   "labels": [],
+   "head": "53f27de6d89a03fa264a40f0e1fb1c0e6489042c",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T21:54:58Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
+   }
+  },
+  {
+   "number": 22645,
+   "title": "Charge forms: Nahm's equation over any commutative ring, and its Rogers value",
+   "stage": "ready",
+   "labels": [],
+   "head": "1c4566a58b0d3c4705fc8d77be211445158beab1",
+   "branch": "claude/charge-form-rogers-2027-01-01",
+   "updatedAt": "2027-01-01T21:54:55Z",
+   "createdAt": "2027-01-01T21:50:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
+   "stage": "draft",
+   "labels": [],
+   "head": "dca72b83d1055dda3f5d1d6dc34501754492d180",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T21:54:49Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
+   }
+  },
+  {
    "number": 22647,
    "title": "Assessment: the core narrative as a list of claims",
    "stage": "draft",
@@ -90,21 +195,6 @@
    "createdAt": "2027-01-01T21:53:49Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22610,
-   "title": "Basic torus knots: the genus bound as a theorem about surfaces; open identifications",
-   "stage": "draft",
-   "labels": [],
-   "head": "400bb01ddf06793eddb0ac50548093d46dd82b70",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T21:53:38Z",
-   "createdAt": "2027-01-01T20:31:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoaFqZY55mV3v86Df5"
-   }
   },
   {
    "number": 22619,
@@ -166,48 +256,6 @@
    }
   },
   {
-   "number": 22645,
-   "title": "Charge forms: Nahm's equation over any commutative ring, and its Rogers value",
-   "stage": "ready",
-   "labels": [],
-   "head": "0d2bc3fadd42c3a67700a3bf8b1d782f3ede32f5",
-   "branch": "claude/charge-form-rogers-2027-01-01",
-   "updatedAt": "2027-01-01T21:50:05Z",
-   "createdAt": "2027-01-01T21:50:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
-   }
-  },
-  {
-   "number": 22644,
-   "title": "The Standard Model: every object with a dual is built from V, W and L",
-   "stage": "draft",
-   "labels": [],
-   "head": "4ccef49487978ab118dc43d4ccd136d39d140df7",
-   "branch": "claude/standard-model-every-dualisable-object-2027-01-01",
-   "updatedAt": "2027-01-01T21:48:10Z",
-   "createdAt": "2027-01-01T21:48:10Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: audit, Lean, and page corrections",
-   "stage": "draft",
-   "labels": [],
-   "head": "b4a832439f33daba5c03c10523926b9231584eb2",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T21:47:47Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpEHLQUEMLnEwfKjZQ"
-   }
-  },
-  {
    "number": 22523,
    "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
    "stage": "ready",
@@ -235,36 +283,6 @@
    "thread": {}
   },
   {
-   "number": 22606,
-   "title": "Settle twelve Standard Model and eightfold-way conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "1bf6a52727edff242e6fe613deb3f109d17a95e3",
-   "branch": "claude/sm-annex-conjectures-2027-01-01",
-   "updatedAt": "2027-01-01T21:43:24Z",
-   "createdAt": "2027-01-01T20:26:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
-   "number": 22639,
-   "title": "paper: figure-eight torsions and A-polynomial, two punctured-torus bundles, knots at q = 1",
-   "stage": "ready",
-   "labels": [],
-   "head": "df90e69839f1365fc299c82f5e6e237926024c9d",
-   "branch": "claude/mass-kg-backfill-2-2027-01-01",
-   "updatedAt": "2027-01-01T21:40:31Z",
-   "createdAt": "2027-01-01T21:40:31Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
    "number": 22611,
    "title": "Sinh row premise and q\u00b2 note; figure-eight Habiro variable is v\u00b2",
    "stage": "ready",
@@ -277,21 +295,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01VQDpPbuAr2vwW73j7mSpqu"
-   }
-  },
-  {
-   "number": 22572,
-   "title": "Repair the box-size fault in the nuclear shell term and rerun the mass table",
-   "stage": "draft",
-   "labels": [],
-   "head": "064b0604057e2a985a70b1e2adda4114ffde76ff",
-   "branch": "claude/shell-smoothing-not-derived-2027-01-01",
-   "updatedAt": "2027-01-01T21:37:36Z",
-   "createdAt": "2027-01-01T19:25:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
   },
   {
@@ -412,36 +415,6 @@
    }
   },
   {
-   "number": 22638,
-   "title": "paper: gluing equations and the Bloch group, and two more results from the mass-theory files",
-   "stage": "ready",
-   "labels": [],
-   "head": "202963574dc02f15f276941e0a87a438cbf662d9",
-   "branch": "claude/mass-kg-backfill-1-2027-01-01",
-   "updatedAt": "2027-01-01T21:25:22Z",
-   "createdAt": "2027-01-01T21:25:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMXrRbwJWT4dd97jo1k3zCeB"
-   }
-  },
-  {
-   "number": 22637,
-   "title": "Extended Bloch class of 5_2 over any commutative ring, its volume and its mirror image",
-   "stage": "ready",
-   "labels": [],
-   "head": "eb73696b6b385782a2155b686cbd7cdaf6c172ae",
-   "branch": "claude/five-two-extended-class-2027-01-01",
-   "updatedAt": "2027-01-01T21:24:55Z",
-   "createdAt": "2027-01-01T21:24:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMPG81o9Y4TmKCbGuZpvS7YN"
-   }
-  },
-  {
    "number": 22626,
    "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
    "stage": "ready",
@@ -478,21 +451,6 @@
    "createdAt": "2027-01-01T20:26:27Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22507,
-   "title": "beans: claim four bond-share items of qou-dtg1",
-   "stage": "ready",
-   "labels": [],
-   "head": "85e84331118c694e3c12da0fe06665b425778c53",
-   "branch": "claude/beans-claim-bond-share-2027-01-01",
-   "updatedAt": "2027-01-01T21:09:10Z",
-   "createdAt": "2027-01-01T16:48:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
   },
   {
    "number": 22602,
@@ -551,21 +509,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22588,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them",
-   "stage": "ready",
-   "labels": [],
-   "head": "87469042802ecbe8fa5932706dd3bd0cbf592caf",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T20:30:49Z",
-   "createdAt": "2027-01-01T19:57:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
    }
   },
   {
