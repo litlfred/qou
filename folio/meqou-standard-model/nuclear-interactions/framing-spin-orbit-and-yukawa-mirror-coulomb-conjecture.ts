@@ -1,9 +1,10 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:framing-spin-orbit-and-yukawa-mirror-coulomb",
+export default definition({
+  label: "def:framing-spin-orbit-and-yukawa-mirror-coulomb",
+  renamedFrom: ["conj:framing-spin-orbit-and-yukawa-mirror-coulomb"],
   title:
-    "Conditional identification of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential",
+    "The model's choice of the framing Thomas--Dirac spin--orbit energy carrier, charge-symmetric mirror placement, and single-Yukawa packed-site Coulomb potential",
   lean: {
     ref: "qou:QOU.Nuclear.FramingSpinOrbitShellAndYukawaMirrorCoulomb.FramingSpinOrbitAndYukawaMirrorCoulombClass",
   },
@@ -22,6 +23,7 @@ export default conjecture({
     "yukawa-potential",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): FramingSpinOrbitAndYukawaMirrorCoulombClass" },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): forward-link [strong charge symmetry](#conj:strong-charge-symmetric) | forward-link [packed $\\Lambda_{\\mathrm{FCC}}$ sites](#conj:site-packed-charge)" },
     {

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/hecke-three-strand-wedderburn",
-    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/hecke-three-strand-wedderburn"
+    "id": "folio/meqou-foundations/braids-and-knots/hecke-three-strand-wedderburn",
+    "path": "folio/meqou-foundations/braids-and-knots/hecke-three-strand-wedderburn"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
