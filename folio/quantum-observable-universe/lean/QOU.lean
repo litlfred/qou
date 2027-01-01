@@ -2647,6 +2647,9 @@ import BraidKnotOctonion.FlagLie
 import BraidKnotOctonion.G2Lie
 import BraidKnotOctonion.SU2Quaternion
 import BraidKnotOctonion.TwistorLie
+import BraidKnotOctonion.VacuumRingArray
+import BraidKnotOctonion.VacuumRingHopf
+import BraidKnotOctonion.VacuumRingStrand
 import QOU.Transcendental.BraidKnotOctonion.ButruilleLocalMap.InChart
 import QOU.Transcendental.MathlibExt.InvariantFrames.ConnectionNatural
 import QOU.Transcendental.MathlibExt.InvariantFrames.Flip
@@ -3418,6 +3421,8 @@ import CompactQuantumMetrics.OqSLShapeChannels
 import CompactQuantumMetrics.OqSLCrossingBasis
 import CompactQuantumMetrics.OqSLCrossingKernel
 import CompactQuantumMetrics.OqSLVacuumForm
+import CompactQuantumMetrics.OqSLVacuumHopf
+import CompactQuantumMetrics.OqSLVacuumStrand
 import CompactQuantumMetrics.OqSLVacuumRing
 import CompactQuantumMetrics.OqSLFundamentalMaps
 import CompactQuantumMetrics.OqSLGaugeRigid
@@ -3490,6 +3495,8 @@ import MathlibExt.GaugeTerminal
 import MathlibExt.FreeComoduleMaps
 import MathlibExt.TensorBialgebra
 import MathlibExt.BilinearFormHopf
+import MathlibExt.BilinearFormScale
+import MathlibExt.QuadraticDescent
 import MathlibExt.TorusGaugeCounterexample
 import QOU.BringsSurface.DescentComptonOrthogonalSplit
 import QOU.BringsSurface.DualFrameGaussianExponents
@@ -3561,7 +3568,6 @@ import QOU.Confinement.AtomicityLieChain
 import QOU.Confinement.AtomicityLieRank
 import QOU.Confinement.AtomicityRankOneOrderSeparation
 import QOU.Confinement.AtomicityRankOneToSingleObject
-import QOU.Confinement.AtomicitySelfDualChain
 import QOU.Confinement.AtomicitySelfDualToSymplectic
 import QOU.Confinement.AtomicityTangentForm
 import QOU.Confinement.LieRankEquiv
@@ -3589,7 +3595,6 @@ import QOU.Confinement.CartanEnergyTransport
 import QOU.Confinement.ChainILPOptimum
 import QOU.Confinement.ChainLocalDP
 import QOU.Confinement.ChainTransfer
-import QOU.Confinement.ChannelSeparation
 import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
@@ -5812,6 +5817,7 @@ import QOU.Nuclear.CottinghamDipoleAndThresholdObstruction
 import QOU.Nuclear.CoulombBarrierArc
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.CoulombCellFibreSteps
+import QOU.Nuclear.CoulombCellMirrorInvariance
 import QOU.Nuclear.CoulombCellPionEigenvalue
 import QOU.Nuclear.CoulombHeckePairWeight
 import QOU.Nuclear.CoulombIsospinChannel
@@ -5883,7 +5889,9 @@ import QOU.Nuclear.FccOctahedralCavities
 import QOU.Nuclear.FccOctahedralMoves
 import QOU.Nuclear.FccPairGroundState
 import QOU.Nuclear.FoldedSecondMoment
+import QOU.Nuclear.LithiumSixGeometryEnergy
 import QOU.Nuclear.MirrorSplittingExchangeSkin
+import QOU.Nuclear.PolarPlacementNeedsBound
 import QOU.Nuclear.FccUpTetrahedraCounting
 import QOU.Nuclear.FermiSpacingFromWeylCount
 import QOU.Nuclear.FiniteFiltrationBetaDecay
@@ -8958,6 +8966,8 @@ import QOU.Transcendental.EightEighteenHabiroSign.C1EightEighteenNegAtKashaev
 import QOU.Transcendental.EightEighteenHabiroSign.CosTwoPiDivFive
 import QOU.Transcendental.EightEighteenHabiroSign.GoldenQuadraticNeg
 import QOU.Transcendental.FiveTwoComplement
+import QOU.Transcendental.FiveTwoComplement.BlochClass
+import QOU.Transcendental.FiveTwoComplement.CompleteShapes
 import QOU.Transcendental.EightfoldWay.CottinghamElasticBornReal
 import QOU.Transcendental.EightfoldWay.CottinghamInelasticPolarizabilityReal
 import QOU.Transcendental.EightfoldWay.MesonKaonPionSchwingerBridge
@@ -17202,6 +17212,9 @@ import QOU.Core.MixedPentagon
 import QOU.Core.TwoThreeMove
 import QOU.Core.WhiteheadShapes
 import QOU.Core.WhiteheadTable
+import QOU.Core.FiveTwoShapes
+import QOU.MassTheory.FiveTwoShapeClass
+import QOU.MassTheory.FiveTwoGluingSolutions
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
@@ -18675,3 +18688,5 @@ import QOU.Transcendental.AetherVolume.RealShape
 import QOU.Transcendental.AetherVolume.LoopValue
 import QOU.Transcendental.AetherVolume.NotVacuum
 import QOU.Transcendental.AetherVolume.RegularShape
+import QOU.Core.RileyMappingTorusLetterGluing
+import QOU.StandardModel.HiggsGaugeEmbeddingPremise

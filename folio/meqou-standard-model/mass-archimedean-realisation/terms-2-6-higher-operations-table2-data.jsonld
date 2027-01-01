@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Comparison of Markov traces $\\mathrm{tr}_M(\\sigma_0^k)$ with inverse $q$-Pochhammer factors $1/(q;q)_k$ at $q_0$",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-terms-2-6-higher-operations"
+    "papers/meqou-standard-model/blocks/rem-terms-2-6-higher-operations"
   ],
   "tags": [
     "extracted-table"

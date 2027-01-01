@@ -41,6 +41,8 @@ export default chapter({
         "threading-link-alexander",
         "threading-link-weight",
         "molecular-hopf-ring",
+        "chain-ring-linking-weights",
+        "chain-ring-linking-weights-proof",
         "ring-closure-barrier",
         "hopf-ring-rigidity",
         "chain-spring-modes",

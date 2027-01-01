@@ -505,7 +505,7 @@ end FromanJensenProlateWkb
 /-- **`[Conditional]` Hypothesis Carrier `ProlateFccQuadrupoleWkbClass` (`0` global instances):**
 records the physical reading coupling a nuclide's zero-fit `Λ_FCC` polar-valence cluster inertia
 quadrupole `Q₂₀ = (I_x + I_y) - 2 I_z > 0` above the closed `(82, 126)` core to Fröman's
-three-dimensional spheroidal WKB barrier transmission (`conj:prolate-fcc-quadrupole-wkb`). -/
+three-dimensional spheroidal WKB barrier transmission (`def:prolate-fcc-quadrupole-wkb`). -/
 class ProlateFccQuadrupoleWkbClass (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     (Mx My Mz T_trans_sph T_pole T_eq : R) : Prop where
   prolate_quadrupole_pos : 0 < massQuadrupole20 Mx My Mz

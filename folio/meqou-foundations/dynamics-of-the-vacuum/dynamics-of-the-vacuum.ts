@@ -27,6 +27,8 @@ export default chapter({
         "substrate-parameter",
         "vacuum-ring-strand",
         "vacuum-ring-strand-proof",
+        "vacuum-ring-quantum-sl",
+        "vacuum-ring-quantum-sl-proof",
         "aether-parameter-formal-group",
         "q-generic-ground-ring",
         "hyperbolic-coordinate-o",

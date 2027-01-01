@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content",
     "papers/meqou-standard-model/blocks/ident-electroweak-higgs-torus-link-triplet",
-    "papers/meqou-standard-model/blocks/conj-categorical-higgs-mechanism",
+    "papers/meqou-standard-model/blocks/rem-categorical-higgs-mechanism",
     "papers/meqou-standard-model/blocks/prop-weak-spectral-completeness"
   ],
   "interprets": "papers/meqou-foundations/blocks/thm-hoefsmit-ew-cell-content",

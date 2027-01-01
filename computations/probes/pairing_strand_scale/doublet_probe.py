@@ -4,7 +4,7 @@ import sys
 sys.path.insert(0, _os_rr.path.join(_REPO, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
 import json, os, mpmath as mp
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, atomic_write_json  # q0Anchor stamp (qou-3f7a)
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 q = q_at(mp.mp.dps)
@@ -24,5 +24,5 @@ res = {
  "spin_passes_both": bool(rel(T2)<0.01 and count_rel_y11<0.02),
 }
 res["T3_exactly_one"] = res["isospin_passes_both"] != res["spin_passes_both"]
-print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
-json.dump(q0_stamped(res, "proton"), open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doublet.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+print(json.dumps(res, indent=1))
+atomic_write_json(os.path.join(os.path.dirname(os.path.abspath(__file__)), "doublet.witness.json"), q0_stamped(res, "proton"), indent=1, ensure_ascii=True)
