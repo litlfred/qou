@@ -23,6 +23,6 @@ export default remark({
     { kind: "status", date: "2026-12-04", body: "ZetaCarlsonType is now proved (ZetaGrowth.lean, zetaCarlsonType, type pi/2 + 1): Abel summation bound for zeta on Re w >= 1 (Mathlib LSeries_eq_mul_integral') plus the functional equation; the disc |s| <= 1 by compactness. The Carlson reduction is unconditional: zeta_neg_eq_of_interpolation'. Sorry-free, no axioms. RH stays open." },
     { kind: "status", date: "2026-12-23", body: "Gross–Koblitz formula proved in Lean (MoritaGamma.gaussSum_eq_of_normed, QOU/Transcendental/MathlibExt/GrossKoblitz/GaussSumEqOfNormed.lean, over every complete ultrametric field over ℚ_p), replacing the cited class GrossKoblitz; owner ruling \"Do all formalization that is necessary\" (2026-12-22). Proof by Dwork's exponential." },
   ],
-  cites: ["hasse1930", "sondow1994", "lang1978-distributions", "kontsevich-zagier2001", "gross-koblitz1979", "chudnovsky1984-contributions", "nesterenko1996", "wolfart-wustholz1985", "grinspan2002", "waldschmidt2006-periods", "waldschmidt2004-open-diophantine", "anderson-brownawell-papanikolas2004", "carlson1914", "boas1954"],
+  cites: ["hasse1930", "sondow1994", "lang1978-distributions", "kontsevich-zagier2001", "gross-koblitz1979", "chudnovsky1984-contributions", "nesterenko1996", "wolfart-wustholz1985", "grinspan2002", "waldschmidt2006-periods", "waldschmidt2004-open-diophantine", "anderson-brownawell-papanikolas2004", "carlson1914", "boas1954", "tate1967"],
   tags: ["riemann-hypothesis", "analytic-continuation", "hasse-series", "non-analytic"],
 });

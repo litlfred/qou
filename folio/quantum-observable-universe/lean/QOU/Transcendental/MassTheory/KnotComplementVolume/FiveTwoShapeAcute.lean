@@ -33,7 +33,8 @@ theorem fiveTwoShape_acute :
   have hns : Complex.normSq fiveTwoShape * S.t = 1 := by
     have h := congrArg Complex.re S.hprod
     rw [Complex.mul_conj] at h
-    simpa [Complex.ofReal_mul] using h
+    simp only [Complex.ofReal_mul, Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero] at h
+    exact h
   have hz : fiveTwoShape ≠ 0 := S.ne_zero
   have hnpos : 0 < Complex.normSq fiveTwoShape := Complex.normSq_pos.mpr hz
   refine ⟨?_, ?_, ?_⟩

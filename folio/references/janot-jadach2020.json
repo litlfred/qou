@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "janot-jadach2020",
+  "type": "article-journal",
+  "title": "Improved Bhabha cross section at LEP and the number of light neutrino species",
+  "author": [
+    {
+      "family": "Janot",
+      "given": "Patrick"
+    },
+    {
+      "family": "Jadach",
+      "given": "Stanisław"
+    }
+  ],
+  "container-title": "Physics Letters B",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "volume": "803",
+  "page": "135319",
+  "DOI": "10.1016/j.physletb.2020.135319",
+  "note": "arXiv:1912.02067 [hep-ph]",
+  "URL": "https://doi.org/10.1016/j.physletb.2020.135319",
+  "publisher": "Elsevier BV"
+}

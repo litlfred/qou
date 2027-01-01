@@ -1,4 +1,5 @@
 {
+ "scriptFile": "boundary_probe.py",
  "20": {
   "GN": {
    "n_e": 63,

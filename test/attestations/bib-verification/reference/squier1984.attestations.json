@@ -26,7 +26,7 @@
               "useForFolio": "Supplies the standard invariant-form statement for the braid representation the corpus's Burau-at-i computation uses, and a citable anchor for the corpus's otherwise unsourced unitarity assertion.",
               "targets": [
                 "QOU.Machinery.HeckeMonodromyJordan",
-                "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.md"
+                "folio/meqou-standard-model/information-theory/q-game-of-life-proof.md"
               ]
             }
           ],
@@ -46,7 +46,7 @@
             {
               "action": "cite-in-block",
               "rationale": "q-game-of-life-proof asserts generator unitarity with respect to the Markov trace form with no citation at all; the invariant-Hermitian-form result is the nearest published statement, and citing it will also force the block to say which form it means.",
-              "target": "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.md",
+              "target": "folio/meqou-standard-model/information-theory/q-game-of-life-proof.md",
               "bean": "qou-1rgm"
             }
           ],

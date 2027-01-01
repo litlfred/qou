@@ -177,7 +177,7 @@ def counit : Uq q c →ₐ[R] R :=
 @[simp] theorem counit_Kinv : counit q c (Kinv q c) = 1 := by simp [counit]
 
 theorem comul_coassoc :
-    (Algebra.TensorProduct.assoc R R (Uq q c) (Uq q c) (Uq q c)).toAlgHom.comp
+    (Algebra.TensorProduct.assoc R R R (Uq q c) (Uq q c) (Uq q c)).toAlgHom.comp
       ((Algebra.TensorProduct.map (comul q c) (.id R _)).comp (comul q c))
       = (Algebra.TensorProduct.map (.id R _) (comul q c)).comp (comul q c) := by
   apply hom_ext <;>
@@ -554,7 +554,7 @@ theorem rep_surjective (hc : c * (qz q 1 - qz q (-1)) = 1)
   intro f
   have hf : f = ∑ a : Fin (n + 1), ∑ b : Fin (n + 1), f (vec n b) a • unitEnd n a b := by
     refine end_ext n fun p hp => ?_
-    simp only [LinearMap.coeFn_sum, Finset.sum_apply, LinearMap.smul_apply, unitEnd_vec n _ _ p hp,
+    simp only [LinearMap.sum_apply, Finset.sum_apply, LinearMap.smul_apply, unitEnd_vec n _ _ p hp,
       smul_ite, smul_zero]
     have hin : ∀ a : Fin (n + 1), (∑ b : Fin (n + 1),
         if p = (b : ℕ) then f (vec n (b : ℕ)) a • vec (R := R) n (a : ℕ) else 0)

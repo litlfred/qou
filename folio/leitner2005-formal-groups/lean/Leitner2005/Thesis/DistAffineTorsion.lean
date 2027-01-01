@@ -3,6 +3,9 @@ import Mathlib.RingTheory.Polynomial.Pochhammer
 import Mathlib.FieldTheory.Finite.Basic
 import Mathlib.LinearAlgebra.Lagrange
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The family `B_λ` of the affine group has `λ`-torsion outside `λ B_λ`
 

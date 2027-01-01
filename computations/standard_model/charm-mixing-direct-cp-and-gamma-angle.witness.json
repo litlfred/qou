@@ -1,0 +1,319 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T22:06:58.649358+00:00",
+  "commitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "assertions": [
+    {
+      "name": "sympy_all_stage_t2_identities_zero",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy symbolic certification of Lean Stage-T2 identities"
+    },
+    {
+      "name": "arm6_angle_closure_alpha_plus_beta_plus_gamma_minus_pi",
+      "computed": "0e-134",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Exact unitarity-triangle closure (135-dps FLINT arb)"
+    },
+    {
+      "name": "arm6_tangent_closure_defect",
+      "computed": "0e-132",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Cleared tan(alpha)+tan(beta)+tan(gamma)-tan(alpha)tan(beta)tan(gamma)=0"
+    },
+    {
+      "name": "s4a_tangent_closure_defect",
+      "computed": "0e-132",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "Cleared tangent closure on Stage 4A CKM"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_max_rel_diff",
+      "computed": "1.31438e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "135-dps FLINT arb vs 130-dps mpmath parity across 22 observables"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "charm-mixing-direct-cp-and-gamma-angle",
+  "scriptFile": "charm_mixing_direct_cp_and_gamma_angle_probe.py",
+  "scriptHash": "1e7813ccbae1",
+  "scriptCommitSha": "147ecd9025ab4bcc89965e3d704be180becf4154",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/charm_mixing_direct_cp_and_gamma_angle_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/charm_mixing_direct_cp_and_gamma_angle_probe.py"
+  },
+  "meta": {
+    "lean_file": "folio/quantum-observable-universe/lean/QOU/StandardModel/CharmMixingDirectCPAndGammaAngleBridge.lean",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "quadrature_calls": 0,
+    "raw_json_floats": 0,
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85
+  },
+  "sympy_algebraic_certification": {
+    "all_zero": true,
+    "count": 11,
+    "defects": {
+      "unitarity_triangle_tangent_closure_cleared": "0",
+      "sin2_cos2_gamma_cleared_identities": "0",
+      "jarlskog_area_linear_cleared": "0",
+      "jarlskog_area_squared_cleared": "0",
+      "gim_two_flavor_box_factorization": "0",
+      "gim_bilinear_kernel_quartic_suppression": "0",
+      "gim_three_flavor_unitarity_reduction": "0",
+      "gim_three_flavor_bilinear_perfect_square": "0",
+      "uspin_exact_antisymmetry_doubling": "0",
+      "uspin_breaking_polarization_identities": "0",
+      "charm_direct_cp_ckm_factorization_cleared": "0"
+    }
+  },
+  "zero_fit_predictions": {
+    "q0_anchor_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "su3_hadronic_breaking_indicator_sq": "0.004157656255821022152061731331958494490733680915820092127150780302496654131865204939298",
+    "R_M_time_integrated_mixing_HFLAV24": "2.908370000000000000000000000000000000000000000000000000000000000000000000000000000000e-5",
+    "ckm_sets": {
+      "bring_arm6_21851": {
+        "source": "PR #21851 Bring (V->W) arm6 exact unitary CKM row/column derivation (85 dps)",
+        "unitarity_triangle": {
+          "V_cs_unitary": "0.9735401586215141838877280874861787956290474478991246850155478566240928377007194637205",
+          "V_cd_unitary": "0.2246557096138498804767873756216468715816445453125115536079445397195163696595006367670",
+          "V_tb_unitary": "0.9991178219742878795830710216340614536880552663099984594711083423938040727483505098203",
+          "tan_gamma": "2.194458516716958816744747887319672839144928060355284163344683623087946700782255152032",
+          "gamma_rad": "1.143217964848672154663907192981913978118658399405831741388434123230568262640014938493",
+          "gamma_deg": "65.50156444936421488968360596961070768785612308097813352515312952171572142104317907975",
+          "sin2_gamma": "0.8280501211945174046876598040602684214303343073220747856577809681530828571079008400542",
+          "cos2_gamma": "0.1719498788054825953123401959397315785696656926779252143422190318469171428920991599458",
+          "sin_gamma": "0.9099725936502249432389593558067525805998136814892309035089733863308883381383735303768",
+          "tan_beta": "0.4244634897969833662114669386851878872996356258182900477524503611287305148995752159303",
+          "beta_rad": "0.4014161307196211121566438773351748508949422330304574540770202574080100530165492287632",
+          "beta_deg": "22.99945011870604219286867345139176137220608942262380680195280145934389372585415804377",
+          "tan_alpha": "-38.21431845069777272137529095072528271666125874429299812909886247220893841486142341502",
+          "alpha_rad": "1.596958558021499971642092312962414055183568766938816625509490211669238090629644831372",
+          "alpha_deg": "91.49898543192974291744772057899753093993778749639805967289406901894038485310266287648",
+          "angle_closure_defect_rad": "0e-134",
+          "tan_closure_defect": "0e-132",
+          "sin2_cos2_defect": "0e-135",
+          "R_u_exact": "0.3908560496603687834775190884690935723599004564667162768216045891020085996608546618336",
+          "R_u_apex": "0.3908560496603687834775190884690935723599004564667162768216045891020085996608546618332",
+          "J_from_gamma": "3.140235117352954935671282576111190550756125714514290157828141560463929114752960376496e-5",
+          "J_from_eb": "3.140235117352954935671282576111190550756125714514290157828141560463929114752960376493e-5",
+          "J_area_rel_diff": "8.6074647326098163422e-85",
+          "gamma_pull_vs_HFLAV24_sigma": "-0.03645761135",
+          "gamma_pull_vs_LHCb24_sigma": "0.3219873033",
+          "gamma_pull_vs_CKMfitter_sigma": "0.001564449364",
+          "alpha_pull_vs_HFLAV24_sigma": "1.644218985",
+          "beta_pull_vs_HFLAV24_sigma": "1.142071598"
+        },
+        "charm_mixing_gim": {
+          "lambda_s_mag": "0.2188393343791059366419930963077938692601364218602001745985877376273364683348074504174",
+          "lambda_b_mag": "0.0001576445101908321224898431155060625239699084258727863975082959233423152979487035517036",
+          "dm_SD_dim6_p0_GeV": "1.178252298645635144252362283799285107357166410557300411003716847680100040597812732771e-22",
+          "x_D_SD_dim6_p0": "7.344699728242125355771778709333481340787879570690481030473066402822565405159073958504e-11",
+          "ratio_exp_to_SD_dim6_p0": "55414110.18274685263719005409480015439310193852861347093065016801929448824042221972407",
+          "dm_SD_OPE_mc_GeV": "4.661364713871259258609065171782452801245395503794711410757945466034698360190677777011e-19",
+          "x_D_SD_OPE_mc": "2.905687023616357393007514893525832703673394175799511380356453422804521690801076652809e-7",
+          "ratio_exp_to_SD_OPE_mc": "14007.01440630231052820199207362561172272651759232372850337221611898885570853447444202",
+          "S0_xb_inami_lim": "0.002712269128817578596835230866822348853071139993437406338009179285744035256772651335825",
+          "x_D_SD_b_quark_box": "5.103140652798288766722191031010874019497442855160890938774336107610202365231429195047e-8",
+          "ratio_exp_to_SD_b_quark_box": "79754.80741978432797166307032816505165642118371499975446210996393444290518674150501020"
+        },
+        "charm_direct_cp": {
+          "r_CKM_pure_QOU": "-0.0006557093790264572262677816161760315627440243905318011439730898669642595093718168019719",
+          "r_CKM_pure_QOU_e4": "-6.557093790264572262677816161760315627440243905318011439730898669642595093718168019719",
+          "two_r_CKM_uspin_doubled": "-0.001311418758052914452535563232352063125488048781063602287946179733928519018743633603944",
+          "two_r_CKM_uspin_doubled_e4": "-13.11418758052914452535563232352063125488048781063602287946179733928519018743633603944",
+          "Delta_ACP_naive_pQCD_015_e4": "-1.967128137079371678803344848528094688232073171595403431919269600892778528115450405916",
+          "implied_P_over_T_sin_delta_vs_LHCb2019": "1.174300726250449530292857955023112492305045715906951351015358261261371815030594858077",
+          "implied_P_over_T_sin_delta_vs_LHCb2019_unc": "0.2211345523458638725876161084134432615379631542941661635028921401076609262070600706768",
+          "implied_P_over_T_sin_delta_vs_HFLAV24": "1.166675396859212845031216020250235138458909055414049069515258532292142127920006579778",
+          "implied_P_over_T_sin_delta_vs_HFLAV24_unc": "0.1982585641721538168026903040948111999995531728154593190025929531999718648752952357792",
+          "pqcd_enhancement_factor_vs_LHCb2019": "7.828671508336330201952386366820749948700304772713009006769055075075812100203965720512"
+        }
+      },
+      "unimodular_cup_stage4a_21750": {
+        "source": "PR #21750 Unimodular-Cup Stage 4A exact unitary CKM derivation (85 dps)",
+        "unitarity_triangle": {
+          "V_cs_unitary": "0.9734940853521903568923222625412218107670031476001689497559444735668477971553917155101",
+          "V_cd_unitary": "0.2248901934261969679567027343774893678760105361847606202447917523400467533547598626579",
+          "V_tb_unitary": "0.9991257055523905375103845694805510623719636421962388358004002523024544405598977848054",
+          "tan_gamma": "2.175982188954747403050890715651226872935269804413155227359884303782599366936993824550",
+          "gamma_rad": "1.140018668515065031048963962475432431020449458795402805215653388348406606402404243591",
+          "gamma_deg": "65.31825827203684847419636346207316568773162608563345935613760786338862344312318326035",
+          "sin2_gamma": "0.8256289972127404942348338626477187447545928920256317994141669235279453017914570987346",
+          "cos2_gamma": "0.1743710027872595057651661373522812552454071079743682005858330764720546982085429012654",
+          "sin_gamma": "0.9086412918268355331384433330728885627717911238172343286242190684437287474714898105536",
+          "tan_beta": "0.4252855723434010127879772389688945172251226350744401668315891308558983617600489680397",
+          "beta_rad": "0.4021125049176529482428542882258803158678829818467801732194845054952816079869920356530",
+          "beta_deg": "23.03934942121507379795330360615183862406804325313232749628081812252652429204063615460",
+          "tan_alpha": "-34.87600695373256725109220992465224608278034870607603954102035904924921519334950244571",
+          "alpha_rad": "1.599461480157075259170825132578190137308836958732922842539806698464128191896812719384",
+          "alpha_deg": "91.64239230674807772785033293177499568820033066123421314758157401408485226483618058505",
+          "angle_closure_defect_rad": "0e-134",
+          "tan_closure_defect": "0e-132",
+          "sin2_cos2_defect": "0e-135",
+          "R_u_exact": "0.3915240627054129959645726937819780782910117803484601285739302506039847994776408525198",
+          "R_u_apex": "0.3915240627054129959645726937819780782910117803484601285739302506039847994776408525197",
+          "J_from_gamma": "3.119303029025059245442298204863021617463509791563869804777104460583690249748327517901e-5",
+          "J_from_eb": "3.119303029025059245442298204863021617463509791563869804777104460583690249748327517900e-5",
+          "J_area_rel_diff": "7.3343280633908394669e-86",
+          "gamma_pull_vs_HFLAV24_sigma": "-0.1043487881",
+          "gamma_pull_vs_LHCb24_sigma": "0.2565208114",
+          "gamma_pull_vs_CKMfitter_sigma": "-0.1817417280",
+          "alpha_pull_vs_HFLAV24_sigma": "1.676087179",
+          "beta_pull_vs_HFLAV24_sigma": "1.199070602"
+        },
+        "charm_mixing_gim": {
+          "lambda_s_mag": "0.2190556810896144539598459100859632756958637758403249840486464246236528574085266166442",
+          "lambda_b_mag": "0.0001566682477081076424801790739221612144699853599446772392328644045919878738491480964737",
+          "dm_SD_dim6_p0_GeV": "1.180583113747457870481998326277543785148559037715873141954516306199168611022220186784e-22",
+          "x_D_SD_dim6_p0": "7.359228990832674036823673437160475673439504496641864947880471380425369930546676513787e-11",
+          "ratio_exp_to_SD_dim6_p0": "55304706.58094703569156013629191233340615517415432781375001641119885176660498512518337",
+          "dm_SD_OPE_mc_GeV": "4.670585811324396784916297824582502931713406818580265821270024021200736732483546942240e-19",
+          "x_D_SD_OPE_mc": "2.911435044819965696831692865329911110174973728226923344428356506565798990528923633025e-7",
+          "ratio_exp_to_SD_OPE_mc": "13979.36047806169222724541658380549363132915911862481781475935019923963428931605427138",
+          "S0_xb_inami_lim": "0.002712269128817578596835230866822348853071139993437406338009179285744035256772651335825",
+          "x_D_SD_b_quark_box": "5.040130802938231369870826534286844488425820159142276253538968951797064092794235906442e-8",
+          "ratio_exp_to_SD_b_quark_box": "80751.87250353350255003469874147340457575188766553903410478814971690570193333718064566"
+        },
+        "charm_direct_cp": {
+          "r_CKM_pure_QOU": "-0.0006500526382866389981822771069777193486481426636612347752012831450579240667830009428713",
+          "r_CKM_pure_QOU_e4": "-6.500526382866389981822771069777193486481426636612347752012831450579240667830009428713",
+          "two_r_CKM_uspin_doubled": "-0.001300105276573277996364554213955438697296285327322469550402566290115848133566001885743",
+          "two_r_CKM_uspin_doubled_e4": "-13.00105276573277996364554213955438697296285327322469550402566290115848133566001885743",
+          "Delta_ACP_naive_pQCD_015_e4": "-1.950157914859916994546831320933158045944427990983704325603849435173772200349002828614",
+          "implied_P_over_T_sin_delta_vs_LHCb2019": "1.184519459884832478275704871030116850029084199556783139483677755385903507112941843561",
+          "implied_P_over_T_sin_delta_vs_LHCb2019_unc": "0.2230588593289619601947755925965804457846976739425111106819912656246181928978916458654",
+          "implied_P_over_T_sin_delta_vs_HFLAV24": "1.176827775080385514131057436802648558795129107351868963253264263467813224599221441980",
+          "implied_P_over_T_sin_delta_vs_HFLAV24_unc": "0.1999838049156210677608332899141755720828323973277685819907507898703473453567304411207",
+          "pqcd_enhancement_factor_vs_LHCb2019": "7.896796399232216521838032473534112333527227997045220929891185035906023380752945623741"
+        }
+      }
+    }
+  },
+  "dual_engine_crosscheck": {
+    "flint_dps": 135,
+    "mpmath_dps": 130,
+    "output_dps": 85,
+    "checked_quantities": 22,
+    "max_abs_diff": "3.60663e-129",
+    "max_rel_diff": "1.31438e-130",
+    "all_below_1e120": true,
+    "per_quantity_abs_diff": {
+      "q0": "0.0",
+      "su3_hadronic_sq": "0.0",
+      "R_M_exp": "0.0",
+      "arm6_V_cs": "0.0",
+      "arm6_V_cd": "2.81768e-131",
+      "arm6_gamma_deg": "1.44265e-129",
+      "arm6_beta_deg": "3.60663e-130",
+      "arm6_alpha_deg": "1.44265e-129",
+      "arm6_tan_gamma": "0.0",
+      "arm6_tan_alpha": "3.60663e-129",
+      "arm6_sin2_gamma": "0.0",
+      "arm6_J_from_gamma": "4.12746e-135",
+      "arm6_x_D_sd_dim6": "5.24834e-141",
+      "arm6_x_D_sd_ope_mc": "1.07486e-137",
+      "arm6_x_D_sd_b_box": "4.03073e-138",
+      "arm6_r_CKM": "1.10066e-134",
+      "arm6_two_r_CKM": "2.20131e-134",
+      "arm6_implied_p_lhcb": "2.25415e-131",
+      "s4a_gamma_deg": "0.0",
+      "s4a_alpha_deg": "0.0",
+      "s4a_r_CKM": "1.10066e-134",
+      "s4a_x_D_sd_ope_mc": "1.07486e-137"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "source": "HFLAV 2024 (arXiv:2411.18639 / PDG 2024 PRD 110, 030001), LHCb 2019 PRL 122 211803 (Delta A_CP), LHCb 2021 PRL 127 111801 (x_D), LHCb 2024 gamma combination, Belle II 2024 (sin 2beta)",
+    "gamma_HFLAV24_deg": {
+      "val": "65.6",
+      "unc_plus": "0.9",
+      "unc_minus": "2.7"
+    },
+    "gamma_LHCb24_deg": {
+      "val": "64.6",
+      "unc": "2.8"
+    },
+    "gamma_CKMfitter_deg": {
+      "val": "65.5",
+      "unc": "1.0"
+    },
+    "alpha_HFLAV24_deg": {
+      "val": "84.1",
+      "unc_plus": "4.5",
+      "unc_minus": "3.8"
+    },
+    "beta_HFLAV24_deg": {
+      "val": "22.2",
+      "unc": "0.7"
+    },
+    "x_D_HFLAV24": {
+      "val": "0.00407",
+      "unc": "0.00044"
+    },
+    "y_D_HFLAV24": {
+      "val": "0.00645",
+      "unc_plus": "0.00024",
+      "unc_minus": "0.00023"
+    },
+    "Delta_ACP_LHCb2019_e4": {
+      "val": "-15.4",
+      "unc": "2.9"
+    },
+    "Delta_ACP_HFLAV24_e4": {
+      "val": "-15.3",
+      "unc": "2.6"
+    },
+    "m_D0_GeV_PDG24": "1.86484",
+    "tau_D0_s_PDG24": "0.4103e-12",
+    "m_d_2GeV_GeV_PDG24": "0.00467",
+    "m_b_MSbar_GeV_PDG24": "4.183",
+    "m_Kplus_GeV_PDG24": "0.493677",
+    "m_piplus_GeV_PDG24": "0.13957039",
+    "note": "External experimental values are strictly post-hoc benchmarks; zero fitted parameters."
+  },
+  "honest_epistemic_verdict": {
+    "unitarity_triangle_gamma": "Pure zero-fit QOU CKM (Bring arm6 #21851) yields gamma = 65.501564 deg (-0.036 sigma vs HFLAV 2024 65.6 +0.9/-2.7 deg, +0.32 sigma vs LHCb 2024 64.6 +/- 2.8 deg, +0.002 sigma vs CKMfitter 65.5 +/- 1.0 deg), and Stage 4A (#21750) yields 65.318258 deg, with exact alpha + beta + gamma = pi and tangent closure certified to < 1e-125.",
+    "charm_mixing_gim_suppression": "Exact Stage-T2 GIM cancellation eliminates both constant and linear m_q^2 terms, suppressing short-distance x_D^SD to 7.345e-11 (local dim-6 1/M_W^2, ~5.54e7x below HFLAV 2024), 2.906e-7 (finite-m_c OPE 1/m_c^2, ~1.40e4x below HFLAV 2024 x_D = 4.07e-3), and 5.103e-8 (3rd-generation b-quark box, ~7.98e4x below HFLAV 2024). Observed x_D = 0.407% and y_D = 0.645% are unambiguously dominated by non-perturbative long-distance SU(3)_F / U-spin breaking hadronic rescattering (scale ((m_K^2 - m_pi^2)/m_D^2)^2 = 0.00416).",
+    "direct_charm_cp_delta_acp": "Pure QOU CKM fixes the exact weak-phase factor Im(V_cb* V_ub / (V_cs* V_us)) = -6.557e-4 (arm6; -6.501e-4 Stage 4A) and the exact U-spin doubled baseline 2*r_CKM = -13.114e-4, predicting the negative sign of LHCb Delta A_CP = (-15.4 +/- 2.9)e-4. Matching LHCb's magnitude without BSM requires a non-perturbative Delta I = 1/2 / f_0 / rho rescattering ratio |P/T| sin(delta) = 1.174 +/- 0.221 (~7.8x above a naive perturbative 0.15 benchmark), reported transparently with zero fitted parameters."
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates charm-mixing, direct-CP, and gamma-angle observables at canonical proton pin q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

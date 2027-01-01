@@ -34,8 +34,8 @@ def specialUnitary : Subgroup (W →L[ℂ] W)ˣ where
     rw [e, map_mul, hg.2, hh.2, mul_one]⟩
   inv_mem' {g} hg := by
     have h1 : ((g⁻¹ : (W →L[ℂ] W)ˣ) : W →L[ℂ] W) = star (g : W →L[ℂ] W) :=
-      Units.inv_eq_of_mul_eq_one_right (unitary.mul_star_self_of_mem hg.1)
-    refine ⟨by rw [h1]; exact unitary.star_mem hg.1, ?_⟩
+      Units.inv_eq_of_mul_eq_one_right (Unitary.mul_star_self_of_mem hg.1)
+    refine ⟨by rw [h1]; exact Unitary.star_mem hg.1, ?_⟩
     have e : (g : W →L[ℂ] W).toLinearMap * ((g⁻¹ : (W →L[ℂ] W)ˣ) : W →L[ℂ] W).toLinearMap = 1 := by
       have := g.mul_inv
       exact congrArg ContinuousLinearMap.toLinearMap this
@@ -68,17 +68,17 @@ theorem exists_eq_smul_of_commute {T : W →L[ℂ] W}
       rw [star_sub, star_smul, hPs, star_one, star_ofNat]
     have h2 : ((2 : ℂ) • P - 1) * ((2 : ℂ) • P - 1) = 1 := by
       simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, hPP]; module
-    exact unitary.mem_iff.2 ⟨by rw [hs, h2], by rw [hs, h2]⟩
+    exact Unitary.mem_iff.2 ⟨by rw [hs, h2], by rw [hs, h2]⟩
   obtain ⟨z, hz, hd, hz1⟩ := exists_phase hu
   have hz0 : z ≠ 0 := fun h => by rw [h, norm_zero] at hz1; exact zero_ne_one hz1
   have h1 := hT ⟨z • ((2 : ℂ) • P - 1), star (z • ((2 : ℂ) • P - 1)),
-    unitary.mul_star_self_of_mem hz, unitary.star_mul_self_of_mem hz⟩ ⟨hz, hd⟩
+    Unitary.mul_star_self_of_mem hz, Unitary.star_mul_self_of_mem hz⟩ ⟨hz, hd⟩
   have h2 : P * T = T * P := by
     have h3 : (z * 2) • (P * T - T * P) = 0 := by
       have h4 : z • ((2 : ℂ) • P - 1) * T - T * z • ((2 : ℂ) • P - 1) = 0 := sub_eq_zero.2 h1
       simp only [mul_sub, sub_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one] at h4
       rw [← h4]; module
-    exact sub_eq_zero.1 ((smul_eq_zero.1 h3).resolve_left (mul_ne_zero hz0 two_ne_zero))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_left (mul_ne_zero hz0 two_ne_zero))
   have h3 := congrArg (fun A : W →L[ℂ] W => A v) h2
   simp only [ContinuousLinearMap.mul_apply] at h3
   rw [hPv, hPv v, inv_mul_cancel₀ hn, one_smul] at h3

@@ -29,7 +29,7 @@ at least `6πr(1 - 1/p - 1/q - 1/r)`, then no such representation occurs. -/
 theorem oneDimensionalRep_of_courant (hC : CourantTwoDomains) :
     (∀ p q r : ℕ, 2 ≤ p → p ≤ q → q ≤ r → ∀ Λ, IsTriangleSurface p q r Λ →
       ∀ D, IsFundamentalSet Λ D → ∀ l, IsFirstEigenvalue Λ l → ∀ f, IsEigenfunction Λ l f →
-      (∀ g ∈ Λ.normalizer, ∃ c : ℝ, ∀ z, f (g • z) = c * f z) →
+      (∀ g ∈ Subgroup.normalizer (Λ : Set SL(2, ℝ)), ∃ c : ℝ, ∀ z, f (g • z) = c * f z) →
       area D ≤ ENNReal.ofReal (4 * Real.pi * r * (1 - 1 / p - 1 / q - 1 / r))) ∧
     NoOneDimensionalRep :=
   ⟨fun _ _ _ hp hpq hqr _ hΛ _ hD _ hl _ hf hchar =>

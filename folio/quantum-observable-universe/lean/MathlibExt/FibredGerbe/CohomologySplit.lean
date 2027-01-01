@@ -51,12 +51,12 @@ noncomputable abbrev freeOpen (U : Opens X) : AbSheaf X :=
 
 /-- The morphisms from the free abelian sheaf on `U` are the sections over `U`. -/
 noncomputable def secEquiv (U : Opens X) (F : AbSheaf X) :
-    (freeOpen U ⟶ F) ≃ F.val.obj (op U) :=
+    (freeOpen U ⟶ F) ≃ F.obj.obj (op U) :=
   ((sheafificationAdjunction (Opens.grothendieckTopology X) AddCommGrpCat.{u}).homEquiv _ F).trans
-    (((AddCommGrpCat.adj.whiskerRight (Opens X)ᵒᵖ).homEquiv (yoneda.obj U) F.val).trans yonedaEquiv)
+    (((AddCommGrpCat.adj.whiskerRight (Opens X)ᵒᵖ).homEquiv (yoneda.obj U) F.obj).trans yonedaEquiv)
 
 theorem secEquiv_comp {U : Opens X} {F G : AbSheaf X} (f : freeOpen U ⟶ F) (g : F ⟶ G) :
-    secEquiv U G (f ≫ g) = (g.val.app (op U)).hom (secEquiv U F f) := by
+    secEquiv U G (f ≫ g) = (g.hom.app (op U)).hom (secEquiv U F f) := by
   simp only [secEquiv, Equiv.trans_apply]
   rw [Adjunction.homEquiv_naturality_right]
   erw [Adjunction.homEquiv_naturality_right]
@@ -80,8 +80,8 @@ variable {S : ShortComplex (AbSheaf X)} (hS : S.ShortExact) {U : Opens X}
 include hS
 
 /-- If `H¹(U, F) = 0`, the sections over `U` of a quotient by `F` lift. -/
-theorem exists_lift (h : Vanishes S.X₁ 1 U) (s : S.X₃.val.obj (op U)) :
-    ∃ t : S.X₂.val.obj (op U), (S.g.val.app (op U)).hom t = s := by
+theorem exists_lift (h : Vanishes S.X₁ 1 U) (s : S.X₃.obj.obj (op U)) :
+    ∃ t : S.X₂.obj.obj (op U), (S.g.hom.app (op U)).hom t = s := by
   obtain ⟨x, hx⟩ := Ext.covariant_sequence_exact₃ (freeOpen U) hS
     (Ext.mk₀ ((secEquiv U S.X₃).symm s)) (zero_add 1) (h.eq_zero _)
   obtain ⟨f, rfl⟩ := (Ext.mk₀_bijective _ _).2 x
@@ -100,8 +100,8 @@ theorem vanishes_quotient [Injective S.X₂] (h : Vanishes S.X₁ 2 U) : Vanishe
 
 omit [HasExt.{w} (AbSheaf X)] in
 /-- A section of `S.X₂` that vanishes in `S.X₃` comes from `S.X₁`. -/
-theorem exists_kernel (s : S.X₂.val.obj (op U)) (h : (S.g.val.app (op U)).hom s = 0) :
-    ∃ t : S.X₁.val.obj (op U), (S.f.val.app (op U)).hom t = s := by
+theorem exists_kernel (s : S.X₂.obj.obj (op U)) (h : (S.g.hom.app (op U)).hom s = 0) :
+    ∃ t : S.X₁.obj.obj (op U), (S.f.hom.app (op U)).hom t = s := by
   haveI := hS.mono_f
   have h0 : secEquiv U S.X₃ 0 = 0 := by
     have := secEquiv_comp (0 : freeOpen U ⟶ S.X₂) (0 : S.X₂ ⟶ S.X₃)
@@ -113,16 +113,16 @@ theorem exists_kernel (s : S.X₂.val.obj (op U)) (h : (S.g.val.app (op U)).hom 
   rw [← secEquiv_comp, hS.exact.lift_f, Equiv.apply_symm_apply]
 
 omit [HasExt.{w} (AbSheaf X)] in
-theorem injective_sections : Function.Injective (S.f.val.app (op U)).hom := by
+theorem injective_sections : Function.Injective (S.f.hom.app (op U)).hom := by
   haveI := hS.mono_f
   intro s t h
   refine (secEquiv U S.X₁).symm.injective ((cancel_mono S.f).1 ((secEquiv U S.X₂).injective ?_))
   rw [secEquiv_comp, secEquiv_comp, Equiv.apply_symm_apply, Equiv.apply_symm_apply, h]
 
 omit [HasExt.{w} (AbSheaf X)] hS in
-theorem comp_sections (s : S.X₁.val.obj (op U)) :
-    (S.g.val.app (op U)).hom ((S.f.val.app (op U)).hom s) = 0 := by
-  have h : S.f.val ≫ S.g.val = 0 := congrArg Sheaf.Hom.val S.zero
+theorem comp_sections (s : S.X₁.obj.obj (op U)) :
+    (S.g.hom.app (op U)).hom ((S.f.hom.app (op U)).hom s) = 0 := by
+  have h : S.f.hom ≫ S.g.hom = 0 := congrArg InducedCategory.Hom.hom S.zero
   rw [← AddCommGrpCat.comp_apply, ← NatTrans.comp_app, h]
   rfl
 
@@ -144,19 +144,19 @@ theorem exists_shortExact : ∃ (S : ShortComplex (AbSheaf X)) (_ : S.X₁ = F),
 
 /-- **`H¹(U, F) = 0` splits the 1-cocycles of a cover of `U`.** -/
 theorem splitOne_of_cohomology (hU : ⨆ k, V k = U) (h1 : Vanishes F 1 U) :
-    CentralFiltration.SplitOne F.val V := by
+    CentralFiltration.SplitOne F.obj V := by
   obtain ⟨S, rfl, hS, hI⟩ := exists_shortExact F
   have hV : ∀ k, V k ≤ U := fun k => (le_iSup V k).trans hU.le
   intro c hc
   obtain ⟨e, he⟩ := splitOne_of_injective (V := V) S.X₂
-    (fun k l => (S.f.val.app _).hom (c k l)) fun k l m => by
+    (fun k l => (S.f.hom.app _).hom (c k l)) fun k l m => by
       rw [rsL_app, rsL_app, rsL_app, ← map_add, hc]
-  obtain ⟨q, hq⟩ := S.X₃.exists_glue hV hU.ge (fun k => (S.g.val.app _).hom (e k)) fun k l => by
+  obtain ⟨q, hq⟩ := S.X₃.exists_glue hV hU.ge (fun k => (S.g.hom.app _).hom (e k)) fun k l => by
     have := comp_sections (S := S) (c k l)
     rw [he, map_sub, sub_eq_zero] at this
     rw [rsL_app, rsL_app, this]
   obtain ⟨d, rfl⟩ := exists_lift hS h1 q
-  choose f hf using fun k => exists_kernel hS (e k - rsL S.X₂.val (hV k) d) (by
+  choose f hf using fun k => exists_kernel hS (e k - rsL S.X₂.obj (hV k) d) (by
     rw [map_sub, ← hq k, rsL_app, sub_self])
   refine ⟨f, fun k l => injective_sections hS ?_⟩
   rw [map_sub, ← rsL_app, ← rsL_app, hf, hf, he]
@@ -166,20 +166,20 @@ theorem splitOne_of_cohomology (hU : ⨆ k, V k = U) (h1 : Vanishes F 1 U) :
 /-- **`H²(U, F) = 0` splits the 2-cocycles of a cover of `U`** by open sets with
 `H¹(V k, F) = 0`. -/
 theorem splitTwo_of_cohomology (hU : ⨆ k, V k = U) (h2 : Vanishes F 2 U)
-    (h1 : ∀ k, Vanishes F 1 (V k)) : SplitTwo F.val V := by
+    (h1 : ∀ k, Vanishes F 1 (V k)) : SplitTwo F.obj V := by
   obtain ⟨S, rfl, hS, hI⟩ := exists_shortExact F
   intro c hc
   obtain ⟨b, hb⟩ := splitTwo_of_injective (V := V) S.X₂
-    (fun k l m => (S.f.val.app _).hom (c k l m)) fun k l m p T hk hl hm hp hT => by
+    (fun k l m => (S.f.hom.app _).hom (c k l m)) fun k l m p T hk hl hm hp hT => by
       rw [rsL_app, rsL_app, rsL_app, rsL_app, ← map_add, ← map_add, hc k l m p T hk hl hm hp hT]
   obtain ⟨e', he'⟩ := splitOne_of_cohomology S.X₃ hU (vanishes_quotient hS h2)
-    (fun k l => (S.g.val.app _).hom (b k l)) fun k l m => by
+    (fun k l => (S.g.hom.app _).hom (b k l)) fun k l m => by
       have := comp_sections (S := S) (c k l m)
       rw [hb, map_sub, map_add, sub_eq_zero] at this
       rw [rsL_app, rsL_app, rsL_app, this]
   choose e he using fun k => exists_lift hS (h1 k) (e' k)
   choose f hf using fun k l => exists_kernel hS
-    (b k l - (rsL S.X₂.val inf_le_right (e l) - rsL S.X₂.val inf_le_left (e k))) (by
+    (b k l - (rsL S.X₂.obj inf_le_right (e l) - rsL S.X₂.obj inf_le_left (e k))) (by
       rw [map_sub, map_sub, he' k l, ← rsL_app, ← rsL_app, he, he, sub_self])
   refine ⟨f, fun k l m => injective_sections hS ?_⟩
   rw [map_sub, map_add, ← rsL_app, ← rsL_app, ← rsL_app, hf, hf, hf, hb]
@@ -199,7 +199,7 @@ for `i > 1`, and that `𝒢(T)` is nonempty, for `T` in `B`; this is not used.
 
 Cited result: arxiv-0801.0083v4#theorem:6.10 -/
 theorem yekutieli_theorem_6_10 {𝒢 : FibredGroupoid.{w₁, w₂} (Opens X)} {F : ℕ → AbSheaf X}
-    {B : Set (Opens X)} (Λ : CentralFiltration 𝒢 (fun n => (F n).val) B)
+    {B : Set (Opens X)} (Λ : CentralFiltration 𝒢 (fun n => (F n).obj) B)
     (h𝒢 : FibredGroupoid.IsGerbe.{u} 𝒢 (Opens.grothendieckTopology X)) (hE : Enough B)
     (hB : ∀ T ∈ B, ∀ n, Vanishes (F n) 1 T) (U : Opens X) :
     ((∀ n, Vanishes (F n) 1 U) → ∀ x y : 𝒢.Obj U, Nonempty (𝒢.Hom (𝟙 U) x y)) ∧

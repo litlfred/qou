@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.CompactSurface.PoleSpace.PowMemPoleSpace
+import Mathlib.Analysis.Complex.Polynomial.Basic
 
 /-!
 # Functions with a bounded pole at one point: `ord_of_isAlgebraic`

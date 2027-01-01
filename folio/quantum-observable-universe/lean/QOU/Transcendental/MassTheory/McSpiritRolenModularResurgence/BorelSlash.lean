@@ -30,7 +30,7 @@ theorem IsBorelLaplaceSum.moebius {φ : PowerSeries ℂ} {θ : ℝ} {w s : ℂ} 
   set B' : ℂ → ℂ := fun u => exp (-α * u) * B (C * u) with hB'
   have hmul : ∀ {u : ℂ}, AnalyticAt ℂ B (C * u) → AnalyticAt ℂ B' u := fun {u} hu => by
     refine AnalyticAt.mul (by fun_prop) ?_
-    exact AnalyticAt.comp' (g := B) (f := fun u : ℂ => C * u) hu (by fun_prop)
+    exact AnalyticAt.comp (g := B) (f := fun u : ℂ => C * u) hu (by fun_prop)
   have hc0 : Tendsto (fun u : ℂ => C * u) (𝓝 0) (𝓝 0) := by
     have : Continuous fun u : ℂ => C * u := by fun_prop
     simpa using this.tendsto 0
@@ -45,7 +45,7 @@ theorem IsBorelLaplaceSum.moebius {φ : PowerSeries ℂ} {θ : ℝ} {w s : ℂ} 
   refine ⟨h0, B', ⟨hmul (by simpa using hg.1), ?_⟩, fun t ht => hmul ?_, ?_, ?_⟩
   · filter_upwards [hc0.eventually hg.2] with u h1
     have h2 : HasSum (fun n : ℕ => (-(α : ℂ)) ^ n / n.factorial * u ^ n) (exp (-α * u)) := by
-      have := NormedSpace.expSeries_div_hasSum_exp ℂ (-(α : ℂ) * u)
+      have := NormedSpace.expSeries_div_hasSum_exp (-(α : ℂ) * u)
       rw [← exp_eq_exp_ℂ] at this
       exact this.congr_fun fun n => by rw [mul_pow]; ring
     have h3 : HasSum (fun n : ℕ => PowerSeries.coeff n (borel 1 φ) * (C : ℂ) ^ n * u ^ n)

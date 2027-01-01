@@ -26,6 +26,9 @@ input instead of empirical fits.
 
 Status: EXPLORATORY (per `local/production-vs-exploratory-discipline`).
 """
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02).
@@ -64,7 +67,7 @@ H_0 = Q_0 - mpf(1) / Q_0   # ≈ 0.20856
 
 # SM masses
 M_W_GEV = mpf("80.379")
-M_Z_GEV = mpf("91.1876")
+M_Z_GEV = mpf(_NI.str("M_Z_GEV_PDG2024"))
 M_H_GEV = mpf("125.10")
 RATIO_W_Z_SM = M_W_GEV / M_Z_GEV  # 0.8819 (cos θ_W)
 RATIO_Z_H_SM = M_Z_GEV / M_H_GEV  # 0.7290

@@ -46,20 +46,57 @@
  *
  * Usage: bun run scripts/conditional-on-class-hypothesis-audit.ts [witness.json]
  */
+import { existsSync, readdirSync, statSync } from "node:fs";
 import { readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
-const REPO = "/home/user/qou";
+const REPO = resolve(import.meta.dir, "..");
 const LAKE_ROOTS: Record<string, string> = {
   qou: "folio/quantum-observable-universe/lean",
   ugb: "folio/unital-groebner-bases/lean",
   leitner2005: "folio/leitner2005-formal-groups/lean",
 };
-const PAPER = join(REPO, "folio/quantum-observable-universe");
+const folioDir = join(REPO, "folio");
+const PAPER_ROOTS = [
+  join(REPO, "folio/quantum-observable-universe"),
+  ...(existsSync(folioDir)
+    ? readdirSync(folioDir)
+        .filter((d) => d.startsWith("meqou-") && statSync(join(folioDir, d)).isDirectory())
+        .sort()
+        .map((d) => join(folioDir, d))
+    : []),
+];
+const writeOut = process.argv.includes("--write");
 const witnessPath = process.argv.slice(2).find((a) => !a.startsWith("--")) ??
   join(REPO, "docs/audits/2026-05-01-p3-1-conjectural-propagation.witness.json");
 
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+const declModProc = Bun.spawnSync(["python3", "-I", join(REPO, "scripts/lean-decl-modules.py")], { cwd: REPO });
+const DECL_INDEX: { decls: Record<string, string>; modules: string[]; aliases: Record<string, string> } =
+  declModProc.exitCode === 0
+    ? JSON.parse(declModProc.stdout.toString())
+    : { decls: {}, modules: [], aliases: {} };
+const MODULE_SET = new Set(DECL_INDEX.modules);
+
+function resolvePaperFile(repoRel: string): string {
+  const direct = join(REPO, repoRel);
+  if (existsSync(direct)) return direct;
+  const oldPrefix = "folio/quantum-observable-universe/";
+  const oldContentPrefix = "content/quantum-observable-universe/";
+  const key = repoRel.startsWith(oldPrefix)
+    ? repoRel.slice(oldPrefix.length)
+    : repoRel.startsWith(oldContentPrefix)
+      ? repoRel.slice(oldContentPrefix.length)
+      : null;
+  if (key) {
+    for (const r of PAPER_ROOTS) {
+      const cand = join(r, key);
+      if (existsSync(cand)) return cand;
+    }
+  }
+  return direct;
+}
 
 const leanCache = new Map<string, string[]>();
 async function filesUnder(root: string, ext: string): Promise<string[]> {
@@ -98,11 +135,16 @@ async function resolveDecl(tsAbs: string): Promise<{ file: string; sig: string }
   const re = new RegExp(
     String.raw`^\s*(?:@\[[^\]]*\]\s*)?(?:noncomputable\s+|private\s+|protected\s+|scoped\s+)*` +
     DECL_KW + String.raw`\s+` + esc(decl) + String.raw`\b`, "m");
-  const cands = [
-    tsAbs.replace(/\.ts$/, ".lean"),
-    join(REPO, lakeRoot, declPath.replace(/\./g, "/") + ".lean"),
-    ...(await filesUnder(join(REPO, lakeRoot), ".lean")),
-  ];
+  const cands: string[] = [tsAbs.replace(/\.ts$/, ".lean")];
+  const mod = MODULE_SET.has(declPath)
+    ? declPath
+    : DECL_INDEX.decls[declPath] ?? DECL_INDEX.decls[DECL_INDEX.aliases[declPath] ?? ""];
+  if (mod) cands.push(join(REPO, lakeRoot, mod.replace(/\./g, "/") + ".lean"));
+  const parts = declPath.split(".");
+  for (let k = parts.length; k >= 1; k--) {
+    const p = join(REPO, lakeRoot, parts.slice(0, k).join("/") + ".lean");
+    if (!cands.includes(p)) cands.push(p);
+  }
   for (const f of cands) {
     let text: string;
     try { text = await readFile(f, "utf8"); } catch { continue; }
@@ -115,12 +157,15 @@ async function resolveDecl(tsAbs: string): Promise<{ file: string; sig: string }
   return null;
 }
 
-// label -> .ts path, over the whole paper
+// label -> .ts path, over all MEQOU paper roots
 const byLabel = new Map<string, string>();
-for (const f of await filesUnder(PAPER, ".ts")) {
-  const t = await readFile(f, "utf8").catch(() => "");
-  const m = t.match(/label:\s*"([^"]+)"/);
-  if (m) byLabel.set(m[1], f);
+for (const root of PAPER_ROOTS) {
+  for (const f of await filesUnder(root, ".ts")) {
+    if (f.includes("/lean/")) continue;
+    const t = await readFile(f, "utf8").catch(() => "");
+    const m = t.match(/label:\s*"([^"]+)"/);
+    if (m) byLabel.set(m[1], f);
+  }
 }
 
 /** Every `class` / `structure` name declared anywhere in the Lake tree. */
@@ -132,9 +177,12 @@ for (const root of Object.values(LAKE_ROOTS)) {
   }
 }
 // Content-block siblings live outside the Lake globs but are equally real.
-for (const f of await filesUnder(PAPER, ".lean")) {
-  const t = await readFile(f, "utf8").catch(() => "");
-  for (const m of t.matchAll(/^\s*(?:class|structure)\s+(\w+)/gm)) ALL_CARRIERS.add(m[1]);
+for (const root of PAPER_ROOTS) {
+  for (const f of await filesUnder(root, ".lean")) {
+    if (f.includes("/lean/")) continue;
+    const t = await readFile(f, "utf8").catch(() => "");
+    for (const m of t.matchAll(/^\s*(?:class|structure)\s+(\w+)/gm)) ALL_CARRIERS.add(m[1]);
+  }
 }
 
 const w = JSON.parse(await readFile(witnessPath, "utf8"));
@@ -164,7 +212,8 @@ const localCtx: string[] = [];
 const localCtxDetail: { label: string; file: string }[] = [];
 
 for (const b of conditional) {
-  const d = await resolveDecl(join(REPO, b.file));
+  const tsPath = byLabel.get(b.label) ?? resolvePaperFile(b.file);
+  const d = await resolveDecl(tsPath);
   if (!d) { unresolvedDecl.push(b.label); continue; }
   const cone = new Set<string>();
   for (const c of b.conj) for (const n of classNames.get(c) ?? []) cone.add(n);
@@ -382,8 +431,9 @@ if (unresolvedDecl.length) {
   console.log("\nlean.ref does not resolve to any declaration (a separate defect):");
   for (const l of unresolvedDecl.sort()) console.log(`  ${l}`);
 }
-await Bun.write(
-  join(REPO, "docs/audits/2026-09-03-conditional-on-class-hypothesis.witness.json"),
+if (writeOut) {
+  await Bun.write(
+    join(REPO, "docs/audits/2026-09-03-conditional-on-class-hypothesis.witness.json"),
   JSON.stringify({
     audit: "conditional-on-class-hypothesis (AGENTS.md §3b-cond item 2)",
     generated: new Date().toISOString(),
@@ -410,7 +460,8 @@ await Bun.write(
       binds_no_carrier: fails.length,
     },
   }, null, 2) + "\n",
-);
+  );
+}
 
 if (localCtx.length) {
   console.log("\nBinds a LOCALLY-MINTED context class rather than the conjecture's own.");

@@ -52,7 +52,7 @@ theorem inside_sphere (c : Plane) {ρ : ℝ} (hρ : 0 < ρ) : inside (sphere c �
         intro he
         have : dist x c ≤ t * dist x c := le_mul_of_one_le_left hpos.le ht
         linarith
-      have hxR : x ∈ R := ⟨1, left_mem_Ici, by simp⟩
+      have hxR : x ∈ R := ⟨1, self_mem_Ici, by simp⟩
       have hRK := hRc.subset_connectedComponentIn hxR hRsub
       obtain ⟨C, hC⟩ := (isBounded_iff_subset_closedBall c).1 (hb.subset hRK)
       set t := max 1 ((|C| + 1) / dist x c)

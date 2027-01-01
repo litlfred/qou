@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.NotUnique`.
 
 Archimedean step: T2 `cdiff_turn`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
 -/
 
 set_option autoImplicit false
@@ -22,7 +22,7 @@ lemma cdiff_turn (n : ℕ∞) : CDiff n turnField := by
   refine ContDiffOn.smul (cdiff_bu n) (contDiffOn_euclidean.2 fun j => ?_)
   fin_cases j
   · simpa using (cdiff_hy n 1).neg
-  · simpa using cdiff_hy n 0
+  · first | simpa using cdiff_hy n 0 | exact cdiff_hy n 0 | simpa [CDiff] using cdiff_hy n 0
   · simpa using contDiffOn_const
 
 end QOU.FluidDynamics.H3

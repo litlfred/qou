@@ -1,0 +1,1 @@
+*An atom word $K$ is **:defterm[unstable at $q$]{#unstable-atom}** if and only if it fails the [stable atom](#def:stable-atom) condition: for its Hecke algebra element $T_K \in H_{n(K)}(q)$, the Markov--Frobenius pairing $\mathrm{tr}_M(T_v T_K)$ is strictly negative for at least one reduced word $T_v$ ($v \in S_{n(K)}$).*

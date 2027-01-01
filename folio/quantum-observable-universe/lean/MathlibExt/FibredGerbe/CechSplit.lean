@@ -37,14 +37,14 @@ abbrev AbSheaf (X : Type u) [TopologicalSpace X] :=
 abbrev AbSheaf.top (F : AbSheaf X) : TopCat.Sheaf AddCommGrpCat.{u} (TopCat.of X) := F
 
 theorem AbSheaf.ext_of_cover (F : AbSheaf X) {U : Opens X} {ι : Type u} {V : ι → Opens X}
-    (hV : ∀ k, V k ≤ U) (hU : U ≤ ⨆ k, V k) {s t : F.val.obj (op U)}
-    (h : ∀ k, rsL F.val (hV k) s = rsL F.val (hV k) t) : s = t :=
+    (hV : ∀ k, V k ≤ U) (hU : U ≤ ⨆ k, V k) {s t : F.obj.obj (op U)}
+    (h : ∀ k, rsL F.obj (hV k) s = rsL F.obj (hV k) t) : s = t :=
   F.top.eq_of_locally_eq' V U (fun k => homOfLE (hV k)) hU s t h
 
 theorem AbSheaf.exists_glue (F : AbSheaf X) {U : Opens X} {ι : Type u} {V : ι → Opens X}
-    (hV : ∀ k, V k ≤ U) (hU : U ≤ ⨆ k, V k) (s : ∀ k, F.val.obj (op (V k)))
-    (h : ∀ k l, rsL F.val (inf_le_left : V k ⊓ V l ≤ V k) (s k) = rsL F.val inf_le_right (s l)) :
-    ∃ t : F.val.obj (op U), ∀ k, rsL F.val (hV k) t = s k :=
+    (hV : ∀ k, V k ≤ U) (hU : U ≤ ⨆ k, V k) (s : ∀ k, F.obj.obj (op (V k)))
+    (h : ∀ k l, rsL F.obj (inf_le_left : V k ⊓ V l ≤ V k) (s k) = rsL F.obj inf_le_right (s l)) :
+    ∃ t : F.obj.obj (op U), ∀ k, rsL F.obj (hV k) t = s k :=
   (F.top.existsUnique_gluing' V U (fun k => homOfLE (hV k)) hU s h).exists
 
 /-! ### Discontinuous sections -/
@@ -80,7 +80,7 @@ def discont : AbSheaf X := ⟨discontPresheaf M, discontPresheaf_isSheaf M⟩
 
 variable {ι : Type w'} {V : ι → Opens X}
 
-theorem splitOne_discont : CentralFiltration.SplitOne (discont M).val V := by
+theorem splitOne_discont : CentralFiltration.SplitOne (discont M).obj V := by
   intro c hc
   let c' : ∀ k l (p : X), p ∈ V k → p ∈ V l → M p := fun k l p hk hl =>
     (show ∀ q : (V k ⊓ V l : Opens X), M q from c k l) ⟨p, hk, hl⟩
@@ -92,7 +92,7 @@ theorem splitOne_discont : CentralFiltration.SplitOne (discont M).val V := by
   refine funext fun p : (V k ⊓ V l : Opens X) => ?_
   exact eq_sub_of_add_eq' (h (i p ⟨k, p.2.1⟩) k l p (hi _ _) p.2.1 p.2.2)
 
-theorem splitTwo_discont : SplitTwo (discont M).val V := by
+theorem splitTwo_discont : SplitTwo (discont M).obj V := by
   intro c hc
   let c' : ∀ k l m (p : X), p ∈ V k → p ∈ V l → p ∈ V m → M p := fun k l m p hk hl hm =>
     (show ∀ q : (V k ⊓ V l ⊓ V m : Opens X), M q from c k l m) ⟨p, ⟨hk, hl⟩, hm⟩
@@ -142,33 +142,33 @@ theorem SplitTwo.of_retract {F G : (Opens X)ᵒᵖ ⥤ AddCommGrpCat.{u}} (i : F
 
 /-- The map of a sheaf into the discontinuous sections of its stalks. -/
 noncomputable def toDiscont (F : AbSheaf X) :
-    F ⟶ discont fun p => TopCat.Presheaf.stalk (X := TopCat.of X) F.val p where
-  val :=
+    F ⟶ discont fun p => TopCat.Presheaf.stalk (X := TopCat.of X) F.obj p where
+  hom :=
     { app := fun T => AddCommGrpCat.ofHom
-        { toFun := fun s p => (TopCat.Presheaf.germ (X := TopCat.of X) F.val T.unop p.1 p.2).hom s
+        { toFun := fun s p => (TopCat.Presheaf.germ (X := TopCat.of X) F.obj T.unop p.1 p.2).hom s
           map_zero' := funext fun _ => map_zero _
           map_add' := fun _ _ => funext fun _ => map_add _ _ _ }
       naturality := fun T T' f => by
         ext s
         refine funext fun p => ?_
-        exact TopCat.Presheaf.germ_res_apply (X := TopCat.of X) F.val f.unop p.1 p.2 s }
+        exact TopCat.Presheaf.germ_res_apply (X := TopCat.of X) F.obj f.unop p.1 p.2 s }
 
 instance (F : AbSheaf X) : Mono (toDiscont F) := by
-  haveI : ∀ T, Mono ((toDiscont F).val.app T) := fun T => by
+  haveI : ∀ T, Mono ((toDiscont F).hom.app T) := fun T => by
     refine ConcreteCategory.mono_of_injective _ fun s t h => ?_
     exact TopCat.Presheaf.section_ext F.top T.unop s t fun p hp => congrFun h ⟨p, hp⟩
-  haveI : Mono (toDiscont F).val := NatTrans.mono_of_mono_app _
+  haveI : Mono (toDiscont F).hom := NatTrans.mono_of_mono_app _
   exact Sheaf.Hom.mono_of_presheaf_mono _ _ _
 
 variable (I : AbSheaf X) [Injective I]
 
-theorem splitOne_of_injective : CentralFiltration.SplitOne I.val V :=
-  SplitOne.of_retract (toDiscont I).val (Injective.factorThru (𝟙 I) (toDiscont I)).val
-    (congrArg Sheaf.Hom.val (Injective.comp_factorThru (𝟙 I) (toDiscont I))) (splitOne_discont _)
+theorem splitOne_of_injective : CentralFiltration.SplitOne I.obj V :=
+  SplitOne.of_retract (toDiscont I).hom (Injective.factorThru (𝟙 I) (toDiscont I)).hom
+    (congrArg InducedCategory.Hom.hom (Injective.comp_factorThru (𝟙 I) (toDiscont I))) (splitOne_discont _)
 
-theorem splitTwo_of_injective : SplitTwo I.val V :=
-  SplitTwo.of_retract (toDiscont I).val (Injective.factorThru (𝟙 I) (toDiscont I)).val
-    (congrArg Sheaf.Hom.val (Injective.comp_factorThru (𝟙 I) (toDiscont I))) (splitTwo_discont _)
+theorem splitTwo_of_injective : SplitTwo I.obj V :=
+  SplitTwo.of_retract (toDiscont I).hom (Injective.factorThru (𝟙 I) (toDiscont I)).hom
+    (congrArg InducedCategory.Hom.hom (Injective.comp_factorThru (𝟙 I) (toDiscont I))) (splitTwo_discont _)
 
 end Retract
 

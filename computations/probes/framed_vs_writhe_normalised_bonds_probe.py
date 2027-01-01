@@ -119,10 +119,10 @@ assumed. AME is a comparison target only.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import json
 import sys
 import warnings
-from math import comb
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
@@ -150,6 +150,20 @@ except Exception:  # pragma: no cover
     _HAVE_WB = False
 
 ISO = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li")]
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - i + 1) // i
+    return r
 
 
 def ame():
@@ -217,13 +231,13 @@ def _main() -> int:
     d4 = alpha * 4 * dL
     ok = dL > 0 and abs(d4 / mp.mpf("28.2957")) < mp.mpf("1e-3")
     print(f"     correcting raises L_pn by {mp.nstr(dL, 8)} "
-          f"({float(100 * dL / L_pn_framed):.4f} % of L_pn)")
+          f"({_d(100 * dL / L_pn_framed):.4f} % of L_pn)")
     print(f"     on 4He's four p-n bonds: {mp.nstr(d4, 8)} MeV of 28.2957, "
-          f"{float(100 * d4 / mp.mpf('28.2957')):.4f} %")
+          f"{_d(100 * d4 / mp.mpf('28.2957')):.4f} %")
     print(f"     nothing in the arc's conclusions moves — but L_pn is consumed")
     print(f"     by at least five probes, so the fix belongs upstream")
     assertions.append(("A3_sign_impact_is_small_but_shared", ok,
-                       f"dL_pn = {mp.nstr(dL, 6)}, {float(100 * d4 / mp.mpf('28.2957')):.4f}% "
+                       f"dL_pn = {mp.nstr(dL, 6)}, {_d(100 * d4 / mp.mpf('28.2957')):.4f}% "
                        f"of 4He"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -243,11 +257,11 @@ def _main() -> int:
     ok = sp_n < sp_f and compress > mp.mpf("0.5")
     print(f"     the term is +0.1173 e: raises p-p, lowers n-n, barely moves p-n")
     print(f"     spread nn-pp: framed {mp.nstr(sp_f, 8)} -> normalised "
-          f"{mp.nstr(sp_n, 8)}, compressed {float(100 * compress):.0f} %")
+          f"{mp.nstr(sp_n, 8)}, compressed {_d(100 * compress):.0f} %")
     print(f"     that spread is what the mirror-pair ordering depends on")
     assertions.append(("A4_writhe_term_compresses_the_spread", ok,
                        f"nn-pp spread {mp.nstr(sp_f, 6)} -> {mp.nstr(sp_n, 6)}, "
-                       f"compressed {float(100 * compress):.0f}%"))
+                       f"compressed {_d(100 * compress):.0f}%"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A5. how much rides on it, per isotope ─────────────────────────
@@ -257,25 +271,25 @@ def _main() -> int:
     rows = {}
     for lbl, Z, N in ISO:
         A = Z + N
-        mult = {"pp": comb(Z, 2), "pn": Z * N, "nn": comb(N, 2)}
+        mult = {"pp": _comb(Z, 2), "pn": Z * N, "nn": _comb(N, 2)}
         bf = alpha * sum(mult[k] * framed[k] for k in framed)
         bn = alpha * sum(mult[k] * norm[k] for k in norm)
         bame = B[(Z, A)]
         rows[lbl] = (bf, bn, bame)
-        print(f"     {lbl:<5s} {float(bf):10.5f} {float(bn):12.5f} "
-              f"{float(bame):10.5f} {float(100 * (bf / bame - 1)):9.2f}% "
-              f"{float(100 * (bn / bame - 1)):8.2f}%")
+        print(f"     {lbl:<5s} {_d(bf):10.5f} {_d(bn):12.5f} "
+              f"{_d(bame):10.5f} {_d(100 * (bf / bame - 1)):9.2f}% "
+              f"{_d(100 * (bn / bame - 1)):8.2f}%")
     diffs = {k: abs(rows[k][0] - rows[k][1]) / rows[k][2] for k in rows}
     worst = max(diffs, key=lambda k: diffs[k])
     sym = [lbl for lbl, Z, N in ISO if Z == N]
     ok = diffs[worst] > mp.mpf("0.05") and max(diffs[k] for k in sym) < mp.mpf("1e-3")
     print(f"     the two conventions differ by up to "
-          f"{float(100 * diffs[worst]):.1f} % of AME ({worst}) — not negligible,")
+          f"{_d(100 * diffs[worst]):.1f} % of AME ({worst}) — not negligible,")
     print(f"     and ONLY where Z != N: at Z = N the p-p and n-n shifts are equal")
     print(f"     and opposite and cancel, so {', '.join(sym)} move by "
-          f"< {float(100 * max(diffs[k] for k in sym)):.2f} % while the mirror")
-    print(f"     pair 3H/3He splits by {float(100 * diffs['3H']):.1f} / "
-          f"{float(100 * diffs['3He']):.1f} %")
+          f"< {_d(100 * max(diffs[k] for k in sym)):.2f} % while the mirror")
+    print(f"     pair 3H/3He splits by {_d(100 * diffs['3H']):.1f} / "
+          f"{_d(100 * diffs['3He']):.1f} %")
     print(f"     TRAP: framed 3He at -0.01 % is a COINCIDENCE, not agreement —")
     print(f"     this table is the naive sum, and the measured H_9 trace of the")
     print(f"     three-bond word is 7.0196 (pairwise_ceiling_is_overstated).")
@@ -284,8 +298,8 @@ def _main() -> int:
     print(f"     probe does not settle (framing is Tw in Lk = Wr + Tw)")
     assertions.append(("A5_convention_choice_is_material", ok,
                        f"framed vs normalised differ by up to "
-                       f"{float(100 * diffs[worst]):.1f}% of AME ({worst}), and "
-                       f"cancel to <{float(100 * max(diffs[k] for k in sym)):.2f}% "
+                       f"{_d(100 * diffs[worst]):.1f}% of AME ({worst}), and "
+                       f"cancel to <{_d(100 * max(diffs[k] for k in sym)):.2f}% "
                        f"at Z = N"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -321,11 +335,11 @@ def _main() -> int:
     print("  from pp and nn. Worth 0.0095 % on 4He, so no conclusion moves, but")
     print("  L_pn is shared by five probes and the fix belongs upstream.")
     print(f"  The choice is material — the writhe term compresses the bond-type")
-    print(f"  spread by {float(100 * compress):.0f} %, and that spread is what "
+    print(f"  spread by {_d(100 * compress):.0f} %, and that spread is what "
           f"the mirror ordering")
     print(f"  rests on: the two conventions agree to "
-          f"{float(100 * max(diffs[k] for k in sym)):.2f} % at Z = N and part by")
-    print(f"  {float(100 * diffs[worst]):.1f} % at {worst}. It is a physics "
+          f"{_d(100 * max(diffs[k] for k in sym)):.2f} % at Z = N and part by")
+    print(f"  {_d(100 * diffs[worst]):.1f} % at {worst}. It is a physics "
           f"question, not a bookkeeping one.")
     print("  My no-distance-decay result is untouched: conjugation preserves")
     print("  writhe, so it holds framed and normalised alike.")
@@ -368,7 +382,7 @@ def _main() -> int:
                          "as_coded": mp.nstr(coded[k], 12),
                          "matches": bool(match[k])} for k in beta})
         wb.add_data("sign_impact", {"dL_pn": mp.nstr(dL, 10),
-                                    "pct_of_L_pn": f"{float(100 * dL / L_pn_framed):.4f}",
+                                    "pct_of_L_pn": f"{_d(100 * dL / L_pn_framed):.4f}",
                                     "MeV_on_4He": mp.nstr(d4, 8)})
         wb.add_data("framed_vs_normalised",
                     {k: {"framed": mp.nstr(framed[k], 12),
@@ -376,9 +390,9 @@ def _main() -> int:
         wb.add_data("spread_compression",
                     {"framed_nn_minus_pp": mp.nstr(sp_f, 10),
                      "normalised_nn_minus_pp": mp.nstr(sp_n, 10),
-                     "compressed_pct": f"{float(100 * compress):.1f}"})
+                     "compressed_pct": f"{_d(100 * compress):.1f}"})
         wb.add_data("convention_gap_pct_of_AME",
-                    {k: f"{float(100 * diffs[k]):.4f}" for k in diffs})
+                    {k: f"{_d(100 * diffs[k]):.4f}" for k in diffs})
         wb.add_data("isotope_table",
                     {k: {"framed": mp.nstr(v[0], 10),
                          "normalised": mp.nstr(v[1], 10),

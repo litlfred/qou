@@ -147,5 +147,15 @@
     "NOT_proved": "the 5_2 sum rule itself. The chain still passes through Route 8's analytic transport (envelope theorem + the branch integer k=0 on |x|=1), which is argued via integrality and local constancy on a collision-free arc, but not proved. That is now the weakest link -- and it is analytic, not arithmetic.",
     "also_not_proved": "the three extension formulas are verified on generic points here, not derived; they are standard facts about the real Rogers dilogarithm.",
     "sum_rule_status": "verified to 80 dps; numerators now derived; transport still argued"
-  }
+  },
+  "scriptFile": "qbeta_5two_route11_fiveterm_certificate_probe.py",
+  "scriptHash": "81b7c2b3a735",
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:29:25.962127+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

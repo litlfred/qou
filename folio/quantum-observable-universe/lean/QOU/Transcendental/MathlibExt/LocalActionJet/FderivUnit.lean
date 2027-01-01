@@ -21,7 +21,7 @@ theorem fderiv_unit (hA : ContDiffAt ℝ 2 A (0, o)) (h0 : ∀ᶠ u in 𝓝 o, A
     fderiv ℝ A (0, o) (0, v) = v := by
   have h1 : HasFDerivAt (fun u : E => A (0, u))
       ((fderiv ℝ A (0, o)).comp (ContinuousLinearMap.inr ℝ V E)) o :=
-    (hA.differentiableAt one_le_two).hasFDerivAt.comp o
+    (hA.differentiableAt two_ne_zero).hasFDerivAt.comp o
       ((hasFDerivAt_const 0 o).prodMk (hasFDerivAt_id o))
   exact DFunLike.congr_fun (h1.unique ((hasFDerivAt_id o).congr_of_eventuallyEq h0)) v
 

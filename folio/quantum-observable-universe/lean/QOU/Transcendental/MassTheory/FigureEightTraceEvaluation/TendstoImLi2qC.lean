@@ -26,6 +26,7 @@ theorem tendsto_im_Li2qC (θ : ℝ) :
         Complex.norm_real, Real.norm_of_nonneg (by positivity)]
       push_cast; rw [one_div, sq, mul_inv]
   convert h using 2
+  all_goals try rfl
   rw [Complex.im_tsum hs, Cl_2]
   refine tsum_congr fun n => ?_
   rw [Complex.im_mul_ofReal, ← Complex.exp_nat_mul,

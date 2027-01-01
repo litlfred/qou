@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-networks-and-entanglement/active-pair-emission-test",
+    "path": "folio/meqou-foundations/quantum-networks-and-entanglement/active-pair-emission-test"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f89b401858ca",
+          "ts": "f8356354df63",
+          "lean": "a91ddd96aad1",
+          "lean_statement": "8272e58131d0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "octet-gluon-thread-2026-12-27",
+          "version": "v1"
+        },
+        "reviewed_tree": "567015f9dabf40329b3568d8a39739092979b973",
+        "evidence": "Independent read at c10f41ae41. Items 1 to 3 are the conjuncts of emission_test over a linearly ordered commutative ring. The matrices in Lean are those of the text, and their crossing and braid relations are the lemmas rel22, rel_cup, rel31 and rel211. That they are the blocks named by the partitions is standard and not proved. Compiled; axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Hashes: md f89b401858ca, proof md fa6fbf9fb7d4, ts f8356354df63, EmissionPositive.lean a91ddd96aad1, FourStrandBlocks.lean 76d24723f85f."
+      }
+    ]
+  }
+}

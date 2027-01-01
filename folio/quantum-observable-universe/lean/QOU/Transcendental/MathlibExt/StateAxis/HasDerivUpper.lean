@@ -34,7 +34,7 @@ theorem hasDerivAt_upper (A : ℕ) (m : ℝ) {z₀ V : ℂ} {s : ℝ} :
       (Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds (mem_ball_zero_iff.2 h1))
         fun y hy => (cLiTwoExt_eq_cLiTwo (mem_ball_zero_iff.1 hy)).symm)
     have i : HasDerivAt (fun z => -exp (c * z)) (-(exp (c * z) * c)) z := by
-      simpa using (((hasDerivAt_id z).const_mul c).cexp).neg
+      simpa using (((hasDerivAt_id z).const_mul c).cexp).fun_neg
     refine (HasDerivAt.comp (h₂ := cLiTwo) (h := fun z => -exp (c * z)) z d i).congr_deriv ?_
     rw [sub_neg_eq_add]; field_simp
   have sq : ∀ z : ℂ, HasDerivAt (fun z : ℂ => z ^ 2) (2 * z) z := fun z => by simpa using hasDerivAt_pow 2 z

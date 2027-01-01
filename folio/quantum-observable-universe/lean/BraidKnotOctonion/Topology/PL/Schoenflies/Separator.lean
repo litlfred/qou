@@ -4,7 +4,7 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.Topology.PL.Seifert.Complex
 import BraidKnotOctonion.Topology.PL.Schoenflies.LatticeShift
-import Mathlib.Analysis.NormedSpace.HahnBanach.Separation
+import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Analysis.Convex.StdSimplex
 
 set_option autoImplicit false
@@ -46,7 +46,7 @@ theorem exists_separator {A B : Finset V} (h : MeetsProperly p A B) :
     simp only [M, LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.smul_apply,
       LinearMap.proj_apply, smul_eq_mul]
   let K : Set (V → ℝ) := stdSimplex ℝ V ∩ {c | ∀ v, ε v = 0 → c v = 0}
-  have hKc := (isCompact_stdSimplex V).inter_right (t := {c | ∀ v, ε v = 0 → c v = 0}) (by
+  have hKc := (isCompact_stdSimplex ℝ V).inter_right (t := {c | ∀ v, ε v = 0 → c v = 0}) (by
     rw [Set.setOf_forall]
     refine isClosed_iInter fun v => ?_
     by_cases hv : ε v = 0

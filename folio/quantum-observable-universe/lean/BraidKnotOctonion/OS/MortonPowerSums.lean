@@ -23,7 +23,7 @@ diagrams up to Reidemeister moves. Its endomorphisms of `n` upward strands are M
   soon as every `1 + s^{-2} + ⋯ + s^{-2n}` is a unit.
 * `hypotheses_satisfiable`: the hypotheses hold with `s ≠ s⁻¹` in a skein category that is not zero.
 
--- Ref: [arxiv-math-0102098v1] Morton, Skein theory and the Murphy operators, Theorem 3.9
+-- Ref: [morton-2001-skein-murphy] Morton, Skein theory and the Murphy operators, Theorem 3.9
 -/
 
 namespace QOU.OrientedSkein.OS

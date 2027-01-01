@@ -13,6 +13,7 @@ Archimedean step: T3 `conj_mem_Cl`
 namespace QOU.PathTower
 
 open Finset QOU.InformationTheory
+open scoped commutatorElement
 
 universe u
 

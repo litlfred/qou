@@ -4,6 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import BraidKnotOctonion.GelfandZetlinTrace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The first three labels of a standard tableau
 
@@ -78,14 +81,14 @@ private theorem f12 : (f1 : Fin (m + 3)) ≠ f2 := by simp [f1, f2]
 
 private theorem jm1 : jucysMurphy (k := ℚ) (m + 3) f1 = single (swap f0 f1) 1 := by
   have h : univ.filter (fun j : Fin (m + 3) => j.val < (f1 : Fin (m + 3)).val) = {f0} := by
-    ext j; simp only [f0, f1, mem_filter, mem_univ, true_and, mem_singleton, Fin.ext_iff]; omega
+    ext j; simp only [f0, f1, Finset.mem_filter, Finset.mem_univ, true_and, mem_singleton, Fin.ext_iff]; omega
   rw [jucysMurphy, h, sum_singleton]
 
 private theorem jm2 : jucysMurphy (k := ℚ) (m + 3) f2 =
     single (swap f0 f2) 1 + single (swap f1 f2) 1 := by
   have h : univ.filter (fun j : Fin (m + 3) => j.val < (f2 : Fin (m + 3)).val) = {f0, f1} := by
     ext j
-    simp only [f0, f1, f2, mem_filter, mem_univ, true_and, mem_singleton, mem_insert, Fin.ext_iff]
+    simp only [f0, f1, f2, Finset.mem_filter, Finset.mem_univ, true_and, mem_singleton, mem_insert, Fin.ext_iff]
     omega
   rw [jucysMurphy, h, sum_pair f01]
 
@@ -291,7 +294,7 @@ theorem sum_card_sq : ∑ i : PartitionIndex (m + 3), Fintype.card (SYT i.1) ^ 2
   have h2 : ∀ i : PartitionIndex (m + 3),
       (finrank ℚ (SpechtSubmodule (k := ℚ) i.1) : ℚ) = Fintype.card (SYT i.1) := fun i => by
     rw [← h1 i, map_one, LinearMap.trace_one]
-  rw [show (1 : MonoidAlgebra ℚ (Perm (Fin (m + 3)))) 1 = 1 from Finsupp.single_eq_same,
+  rw [show (1 : MonoidAlgebra ℚ (Perm (Fin (m + 3)))).coeff 1 = 1 from Finsupp.single_eq_same,
     mul_one] at h
   have : ((∑ i : PartitionIndex (m + 3), Fintype.card (SYT i.1) ^ 2 : ℕ) : ℚ) =
       ((m + 3).factorial : ℚ) := by

@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "sachse1890",
+  "type": "article-journal",
+  "title": "Ueber die geometrischen Isomerien der Hexamethylenderivate",
+  "author": [
+    {
+      "family": "Sachse",
+      "given": "H."
+    }
+  ],
+  "container-title": "Berichte der deutschen chemischen Gesellschaft",
+  "volume": "23",
+  "issue": "1",
+  "page": "1363-1370",
+  "issued": {
+    "date-parts": [
+      [
+        1890
+      ]
+    ]
+  },
+  "DOI": "10.1002/cber.189002301216",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (OpenAlex).",
+  "publisher": "Wiley",
+  "URL": "https://doi.org/10.1002/cber.189002301216"
+}

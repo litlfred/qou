@@ -1,0 +1,370 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:05:51.021836+00:00",
+  "commitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
+  "assertions": [
+    {
+      "name": "sympy_exact_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "exact SymPy algebraic identities"
+    },
+    {
+      "name": "dual_engine_flint_mpmath_120dps_parity",
+      "computed": "3.89505205081e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "FLINT 135-dps vs mpmath 130-dps"
+    },
+    {
+      "name": "dual_engine_flint_arb_radius_bound",
+      "computed": "2.89304491899e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-125",
+      "source": "FLINT Arb enclosure radius"
+    },
+    {
+      "name": "equipartition_lock_unique_d_eq_3",
+      "computed": "3",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "0",
+      "source": "f_trans(d) = f_rot_poly(d) <=> d = 3"
+    },
+    {
+      "name": "metal_c_over_t_quadratic_plot_unique_d_eq_3",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0",
+      "source": "C/T = gamma + beta * T^{d-1} gives T^2 uniquely at d = 3"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "general-tower-t27-debye-equipartition-sommerfeld",
+  "scriptFile": "general_tower_t27_debye_equipartition_sommerfeld_probe.py",
+  "scriptHash": "aeb119307661",
+  "scriptCommitSha": "7a4b2a8c8f914fa658f8b9006b75e7972e55d272",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 85,
+    "guard_digits": 45,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/general_tower_t27_debye_equipartition_sommerfeld_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/general_tower_t27_debye_equipartition_sommerfeld_probe.py"
+  },
+  "data": {
+    "governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "flint_arb_dps": 135,
+      "mpmath_dps": 130,
+      "witness_output_dps": 85,
+      "SI_2019_R_gas_exact_J_molK": "207861565453831/25000000000000"
+    },
+    "sympy_algebraic_checks": {
+      "sympy_defects": 0,
+      "equipartition_lock_solution_d_ge_1": [
+        3
+      ],
+      "debye_3d_exact_rational_pi4_coeff": "12/5",
+      "debye_3d_zero_point_exact": "9/8",
+      "crossover_3d_exact_coeff": "5/(24*pi^2)"
+    },
+    "pillar1_rotational_equipartition_and_adiabatic_ladder_d1_to_d6": [
+      {
+        "d": 1,
+        "f_trans": 1,
+        "f_rot_lin": 0,
+        "f_rot_poly_dim_SO_d": 0,
+        "f_diat_total": 1,
+        "f_poly_total": 1,
+        "equipartition_regime": "translation_dominated",
+        "gamma_mono_exact": "3/1",
+        "gamma_mono_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "gamma_diat_exact": "3/1",
+        "gamma_diat_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "gamma_poly_exact": "3/1",
+        "gamma_poly_85dps": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "d": 2,
+        "f_trans": 2,
+        "f_rot_lin": 1,
+        "f_rot_poly_dim_SO_d": 1,
+        "f_diat_total": 3,
+        "f_poly_total": 3,
+        "equipartition_regime": "translation_dominated",
+        "gamma_mono_exact": "2/1",
+        "gamma_mono_85dps": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "gamma_diat_exact": "5/3",
+        "gamma_diat_85dps": "1.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "gamma_poly_exact": "5/3",
+        "gamma_poly_85dps": "1.666666666666666666666666666666666666666666666666666666666666666666666666666666666667"
+      },
+      {
+        "d": 3,
+        "f_trans": 3,
+        "f_rot_lin": 2,
+        "f_rot_poly_dim_SO_d": 3,
+        "f_diat_total": 5,
+        "f_poly_total": 6,
+        "equipartition_regime": "exact_equipartition_lock",
+        "gamma_mono_exact": "5/3",
+        "gamma_mono_85dps": "1.666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "gamma_diat_exact": "7/5",
+        "gamma_diat_85dps": "1.400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "gamma_poly_exact": "4/3",
+        "gamma_poly_85dps": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+        "d": 4,
+        "f_trans": 4,
+        "f_rot_lin": 3,
+        "f_rot_poly_dim_SO_d": 6,
+        "f_diat_total": 7,
+        "f_poly_total": 10,
+        "equipartition_regime": "rotation_dominated",
+        "gamma_mono_exact": "3/2",
+        "gamma_mono_85dps": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "gamma_diat_exact": "9/7",
+        "gamma_diat_85dps": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+        "gamma_poly_exact": "6/5",
+        "gamma_poly_85dps": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      {
+        "d": 5,
+        "f_trans": 5,
+        "f_rot_lin": 4,
+        "f_rot_poly_dim_SO_d": 10,
+        "f_diat_total": 9,
+        "f_poly_total": 15,
+        "equipartition_regime": "rotation_dominated",
+        "gamma_mono_exact": "7/5",
+        "gamma_mono_85dps": "1.400000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "gamma_diat_exact": "11/9",
+        "gamma_diat_85dps": "1.222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+        "gamma_poly_exact": "17/15",
+        "gamma_poly_85dps": "1.133333333333333333333333333333333333333333333333333333333333333333333333333333333333"
+      },
+      {
+        "d": 6,
+        "f_trans": 6,
+        "f_rot_lin": 5,
+        "f_rot_poly_dim_SO_d": 15,
+        "f_diat_total": 11,
+        "f_poly_total": 21,
+        "equipartition_regime": "rotation_dominated",
+        "gamma_mono_exact": "4/3",
+        "gamma_mono_85dps": "1.333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "gamma_diat_exact": "13/11",
+        "gamma_diat_85dps": "1.181818181818181818181818181818181818181818181818181818181818181818181818181818181818",
+        "gamma_poly_exact": "23/21",
+        "gamma_poly_85dps": "1.095238095238095238095238095238095238095238095238095238095238095238095238095238095238"
+      }
+    ],
+    "pillar2_debye_phonons_dulong_petit_and_sommerfeld_d1_to_d6": [
+      {
+        "d": 1,
+        "debye_int_prefactor_d2_d1fact": 2,
+        "zeta_arg": 2,
+        "closed_form": "pi^2 / 3",
+        "debye_cv_prefactor_85dps": "3.289868133696452872944830333292050378437899802413596875471116458740014940806401747667",
+        "dulong_petit_NkB": 1,
+        "dulong_petit_molar_J_molK_85dps": "8.314462618153240000000000000000000000000000000000000000000000000000000000000000000000",
+        "debye_zero_point_exact": "1/4",
+        "debye_zero_point_85dps": "0.2500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "sommerfeld_prefactor_pi2d_over_6_85dps": "1.644934066848226436472415166646025189218949901206798437735558229370007470403200873834",
+        "c_over_t_phonon_exponent_d_minus_1": 0
+      },
+      {
+        "d": 2,
+        "debye_int_prefactor_d2_d1fact": 24,
+        "zeta_arg": 3,
+        "closed_form": "24 * zeta(3)",
+        "debye_cv_prefactor_85dps": "28.84936567583026284959371587627479977835967101617197316301451732820411693887151416447",
+        "dulong_petit_NkB": 2,
+        "dulong_petit_molar_J_molK_85dps": "16.62892523630648000000000000000000000000000000000000000000000000000000000000000000000",
+        "debye_zero_point_exact": "2/3",
+        "debye_zero_point_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+        "sommerfeld_prefactor_pi2d_over_6_85dps": "3.289868133696452872944830333292050378437899802413596875471116458740014940806401747667",
+        "c_over_t_phonon_exponent_d_minus_1": 1
+      },
+      {
+        "d": 3,
+        "debye_int_prefactor_d2_d1fact": 216,
+        "zeta_arg": 4,
+        "closed_form": "12 * pi^4 / 5",
+        "debye_cv_prefactor_85dps": "233.7818184816058493674567984528922669993462056144450120595228625359300530963852708563",
+        "dulong_petit_NkB": 3,
+        "dulong_petit_molar_J_molK_85dps": "24.94338785445972000000000000000000000000000000000000000000000000000000000000000000000",
+        "debye_zero_point_exact": "9/8",
+        "debye_zero_point_85dps": "1.125000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "sommerfeld_prefactor_pi2d_over_6_85dps": "4.934802200544679309417245499938075567656849703620395313206674688110022411209602621501",
+        "c_over_t_phonon_exponent_d_minus_1": 2
+      },
+      {
+        "d": 4,
+        "debye_int_prefactor_d2_d1fact": 1920,
+        "zeta_arg": 5,
+        "closed_form": "1920 * zeta(5)",
+        "debye_cv_prefactor_85dps": "1990.901289875270258556221733997505602669595365443672598990449941575302892389660450355",
+        "dulong_petit_NkB": 4,
+        "dulong_petit_molar_J_molK_85dps": "33.25785047261296000000000000000000000000000000000000000000000000000000000000000000000",
+        "debye_zero_point_exact": "8/5",
+        "debye_zero_point_85dps": "1.600000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "sommerfeld_prefactor_pi2d_over_6_85dps": "6.579736267392905745889660666584100756875799604827193750942232917480029881612803495335",
+        "c_over_t_phonon_exponent_d_minus_1": 3
+      },
+      {
+        "d": 5,
+        "debye_int_prefactor_d2_d1fact": 18000,
+        "zeta_arg": 6,
+        "closed_form": "400 * pi^6 / 21",
+        "debye_cv_prefactor_85dps": "18312.17511572008451486132273623656950223271482059136411316335595207797929223524216189",
+        "dulong_petit_NkB": 5,
+        "dulong_petit_molar_J_molK_85dps": "41.57231309076620000000000000000000000000000000000000000000000000000000000000000000000",
+        "debye_zero_point_exact": "25/12",
+        "debye_zero_point_85dps": "2.083333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+        "sommerfeld_prefactor_pi2d_over_6_85dps": "8.224670334241132182362075833230125946094749506033992188677791146850037352016004369168",
+        "c_over_t_phonon_exponent_d_minus_1": 4
+      },
+      {
+        "d": 6,
+        "debye_int_prefactor_d2_d1fact": 181440,
+        "zeta_arg": 7,
+        "closed_form": "181440 * zeta(7)",
+        "debye_cv_prefactor_85dps": "182954.8928881760777018128674447471240617992444289569108923518522995513722259010246212",
+        "dulong_petit_NkB": 6,
+        "dulong_petit_molar_J_molK_85dps": "49.88677570891944000000000000000000000000000000000000000000000000000000000000000000000",
+        "debye_zero_point_exact": "18/7",
+        "debye_zero_point_85dps": "2.571428571428571428571428571428571428571428571428571428571428571428571428571428571429",
+        "sommerfeld_prefactor_pi2d_over_6_85dps": "9.869604401089358618834490999876151135313699407240790626413349376220044822419205243002",
+        "c_over_t_phonon_exponent_d_minus_1": 5
+      }
+    ],
+    "pillar3_comparison_boundary_experimental_3d_metals": [
+      {
+        "metal": "Cu",
+        "theta_D_K": "343",
+        "T_F_K": "81200",
+        "gamma_free_mJ_molK2_85dps": "0.5052983796109493158393991346199377995388241060638410313130798987706081433294389777512",
+        "gamma_exp_mJ_molK2": "0.695000000000",
+        "m_star_over_m_band_and_ep_85dps": "1.375424952945841660832441122829229595580679178955969442512801427386352598793162931042",
+        "beta_debye_mJ_molK4_85dps": "0.04816843734859186394514819398483020533312574184549164554568367544242933207402392571244",
+        "beta_exp_mJ_molK4": "0.0478000000000",
+        "T_star_free_K_85dps": "3.238863714422980570183369826135823541173928868154129484982862559968236639247606022276",
+        "T_star_exp_K_85dps": "3.813102274261063587908025982313654995017972037095241844296864761640912135303247849309",
+        "quarantine_note": "m*/m = (m_band/m)(1 + lambda_ep) is quarantined Tier-2 solid-state renormalization"
+      },
+      {
+        "metal": "Ag",
+        "theta_D_K": "225",
+        "T_F_K": "63800",
+        "gamma_free_mJ_molK2_85dps": "0.6431070285957536747046898076981026539585034077176158580348289620716830915101950625924",
+        "gamma_exp_mJ_molK2": "0.646000000000",
+        "m_star_over_m_band_and_ep_85dps": "1.004498429150375214992325449005601799197975975915839553802257650874349595788716936072",
+        "beta_debye_mJ_molK4_85dps": "0.1706464913531257574575565236168868756316936312113184821845877276373635680033059122565",
+        "beta_exp_mJ_molK4": "0.170000000000",
+        "T_star_free_K_85dps": "1.941301304718415592095786189693228200206735479249408457753002390907199823176783506788",
+        "T_star_exp_K_85dps": "1.949358868961792781367682639979920059850516780067498206398350001144016354492049871370",
+        "quarantine_note": "m*/m = (m_band/m)(1 + lambda_ep) is quarantined Tier-2 solid-state renormalization"
+      },
+      {
+        "metal": "Au",
+        "theta_D_K": "165",
+        "T_F_K": "64200",
+        "gamma_free_mJ_molK2_85dps": "0.6391001312213253028996761640364322324385127322801229243399079093484950348652717288691",
+        "gamma_exp_mJ_molK2": "0.729000000000",
+        "m_star_over_m_band_and_ep_85dps": "1.140666328149354861288367702846316718404646681037344343030719598898724121242475331645",
+        "beta_debye_mJ_molK4_85dps": "0.4327061670299019018927522668722713788557220175343349942697096775177325634944834364130",
+        "beta_exp_mJ_molK4": "0.432000000000",
+        "T_star_free_K_85dps": "1.215312349103883473630654975445079911975252225579411178184609007323647653837194069572",
+        "T_star_exp_K_85dps": "1.299038105676657970145584756129404275207103940357785471041855234588949762681600027811",
+        "quarantine_note": "m*/m = (m_band/m)(1 + lambda_ep) is quarantined Tier-2 solid-state renormalization"
+      },
+      {
+        "metal": "Na",
+        "theta_D_K": "158",
+        "T_F_K": "37600",
+        "gamma_free_mJ_molK2_85dps": "1.091229479372582033142532173700503971344481846074039674005906589898228224424213962590",
+        "gamma_exp_mJ_molK2": "1.38000000000",
+        "m_star_over_m_band_and_ep_85dps": "1.264628591956158204225709766831397123285435752164782620992739137119875671513265729275",
+        "beta_debye_mJ_molK4_85dps": "0.4928033559640307564513100831839879978415146337349643197936216975531713494742952400309",
+        "beta_exp_mJ_molK4": "0.492000000000",
+        "T_star_free_K_85dps": "1.488062651526659930282995372780862040481848138007169650673560384869484922153492909796",
+        "T_star_exp_K_85dps": "1.674777014644184745320093936512759719309499593345063743432865222002371843945364781803",
+        "quarantine_note": "m*/m = (m_band/m)(1 + lambda_ep) is quarantined Tier-2 solid-state renormalization"
+      }
+    ],
+    "pillar3_comparison_boundary_experimental_3d_gases": [
+      {
+        "gas_class": "monatomic (He, Ar)",
+        "d": 3,
+        "gamma_pred_exact": "5/3",
+        "gamma_pred_10dps": "1.666666667",
+        "gamma_exp_298K": "1.667"
+      },
+      {
+        "gas_class": "diatomic (N2, O2)",
+        "d": 3,
+        "gamma_pred_exact": "7/5",
+        "gamma_pred_10dps": "1.400000000",
+        "gamma_exp_298K": "1.400"
+      },
+      {
+        "gas_class": "non-linear polyatomic (CH4)",
+        "d": 3,
+        "gamma_pred_exact": "4/3",
+        "gamma_pred_10dps": "1.333333333",
+        "gamma_exp_298K": "1.31"
+      }
+    ],
+    "dual_engine_certification": {
+      "certified_quantity_count": 69,
+      "max_rel_diff_flint_vs_mpmath": "3.89505205081e-130",
+      "max_rel_diff_label": "Au_T_star_free_K",
+      "max_arb_ball_radius": "2.89304491899e-131",
+      "max_arb_ball_radius_label": "d6_debye_cv_prefactor"
+    }
+  },
+  "q0Anchor": "proton",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "description": "General Tower Pillar T27: d-dimensional rotational-translational equipartition (f_trans = f_rot_poly <=> d = 3), Debye T^d crystal phonons vs d N k_B Dulong-Petit, and Sommerfeld C/T = gamma + beta T^{d - 1} metals across d = 1..6.",
+  "lean_theorems": [
+    "QOU.Foundations.GeneralTowerDebyePhononsRotationalEquipartitionAndSommerfeldBridge.equipartition_trans_eq_rot_poly_iff_d_eq_three",
+    "QOU.Foundations.GeneralTowerDebyePhononsRotationalEquipartitionAndSommerfeldBridge.equipartition_regime_trichotomy",
+    "QOU.Foundations.GeneralTowerDebyePhononsRotationalEquipartitionAndSommerfeldBridge.debye_odd_dimension_pi_prefactors",
+    "QOU.Foundations.GeneralTowerDebyePhononsRotationalEquipartitionAndSommerfeldBridge.sommerfeld_electronic_heat_capacity_cleared",
+    "QOU.Foundations.GeneralTowerDebyePhononsRotationalEquipartitionAndSommerfeldBridge.metal_c_over_t_power_law_uniqueness",
+    "QOU.Foundations.GeneralTowerDebyePhononsRotationalEquipartitionAndSommerfeldBridge.sommerfeld_debye_crossover_3d_cleared"
+  ],
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

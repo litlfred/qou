@@ -251,30 +251,32 @@ theorem eigenphase_forced {R : Type*} [CommRing R] (h2 : IsUnit (2 : R))
   unfold algCosPhase
   linear_combination (ζ + Ring.inverse ζ) * e2 + Ring.inverse ζ * hchar - (ζ - t) * e
 
-/-! ## Field forms
+/-! ## Unit-ring specializations (formerly `FieldForm`)
 
-Over a field every nonzero element is a unit and `Ring.inverse = (·)⁻¹`. Phase inversion
-`ζ ↦ ζ⁻¹` is then an involution on all of `K` (it fixes `0`), so the parity holds with no
-hypothesis on `ζ`. -/
+Over any commutative ring, phase inversion `ζ ↦ Ring.inverse ζ` is an involution on units, so the
+parity holds for every unit `ζ`. -/
 
-section FieldForm
+section UnitForm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- Phase-inversion parity over a field, for every `ζ`. -/
-theorem algCosPhase_inv_field (ζ : K) : algCosPhase ζ⁻¹ = algCosPhase ζ := by
+/-- Phase-inversion parity for a unit `ζ` over any commutative ring. -/
+theorem algCosPhase_inv_field {ζ : K} (hζ : IsUnit ζ) :
+    algCosPhase (Ring.inverse ζ) = algCosPhase ζ := by
   unfold algCosPhase
-  simp only [Ring.inverse_eq_inv', inv_inv]
+  obtain ⟨u, rfl⟩ := hζ
+  simp only [Ring.inverse_unit, inv_inv]
   ring
 
-/-- Phase-inversion invariance of the Markov-symmetrised character over a field. -/
-theorem hoefsmit_V21_symmetrization_even_field (ζ trace_unsym : K) :
-    markovSymmetrizedV21Character ζ⁻¹ trace_unsym
+/-- Phase-inversion invariance of the Markov-symmetrised character for a unit `ζ` over any
+commutative ring. -/
+theorem hoefsmit_V21_symmetrization_even_field {ζ : K} (hζ : IsUnit ζ) (trace_unsym : K) :
+    markovSymmetrizedV21Character (Ring.inverse ζ) trace_unsym
       = markovSymmetrizedV21Character ζ trace_unsym := by
   unfold markovSymmetrizedV21Character
-  rw [algCosPhase_inv_field]
+  rw [algCosPhase_inv_field hζ]
 
-end FieldForm
+end UnitForm
 
 end
 

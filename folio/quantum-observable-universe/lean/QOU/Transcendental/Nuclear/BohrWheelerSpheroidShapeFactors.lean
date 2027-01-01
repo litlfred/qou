@@ -29,7 +29,8 @@ theorem even_quartic_integral (a₀ a₂ a₄ : ℝ) :
     intro x _
     have := ((((hasDerivAt_id x).const_mul (15 * a₀)).add
       ((hasDerivAt_pow 3 x).const_mul (5 * a₂))).add ((hasDerivAt_pow 5 x).const_mul (3 * a₄)))
-    convert this using 1; ring
+    convert this using 1 <;> first | rfl | ring | (funext t; simp only [Pi.add_apply, Pi.sub_apply, id]) |
+      (funext t; simp only [Pi.add_apply, Pi.sub_apply, id]; ring)
   rw [← integral_const_mul, integral_eq_sub_of_hasDerivAt hd
     (Continuous.intervalIntegrable (by fun_prop) _ _)]
   ring

@@ -1,5 +1,6 @@
 import QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 import Mathlib.GroupTheory.Perm.Fin
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The count 12 as an `S_3` fixed-point count on the nucleon sectors
@@ -146,7 +147,7 @@ theorem labelled_count_zD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
   have ev := Ring.mul_inverse_cancel _ hq2
   have key : ∀ u v : R, u * v = 1 → Ring.inverse u = v := fun u v h => by
     calc Ring.inverse u = Ring.inverse u * (u * v) := by rw [h, mul_one]
-      _ = v := by rw [← mul_assoc, Ring.inverse_mul_cancel u (isUnit_of_mul_eq_one u v h), one_mul]
+      _ = v := by rw [← mul_assoc, Ring.inverse_mul_cancel u (IsUnit.of_mul_eq_one (a := u) v h), one_mul]
   have hz : Ring.inverse (q ^ 3 * Ring.inverse (q ^ 2 + 1)) =
       (q ^ 2 + 1) * Ring.inverse q ^ 3 := by
     apply key
@@ -154,44 +155,5 @@ theorem labelled_count_zD (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
         + (q^3*Ring.inverse q^3) * ev
   rw [hz, ← Ring.inverse_pow]
   · linear_combination (3*(q^2*Ring.inverse q^2 + q*Ring.inverse q + Ring.inverse q^2 + 1)) * e
-
-end QOU.MassTheory.NucleonSectorBurnsideCount
-
-/-! ## Field forms
-
-Over a field `Ring.inverse = ⁻¹` and `IsUnit = (≠ 0)`; the original field statements follow. -/
-
-namespace QOU.MassTheory.NucleonSectorBurnsideCount
-
-open Matrix QOU.BraidsAndKnots.NucleonWeightSpaceTraces
-
-variable {K : Type*} [Field K]
-
-theorem labelledCount_eq (q z : K) : labelledCount q z = 3 + 3 * q * z⁻¹ := by
-  simp [labelledCount, Ring.inverse_eq_inv]
-
-theorem own_sector_sum_q_field (q : K) (hq : q ≠ 0) :
-    trace (1 : Matrix (Fin 3) (Fin 3) K) + trace (A₁ q) + trace (A₂ q)
-      + trace (A₁ q * A₂ q) + trace (A₂ q * A₁ q) + trace (A₁ q * A₂ q * A₁ q)
-      = 1 + 4 * q - 2 * q⁻¹ + 2 * q ^ 2 + q ^ 3 := by
-  simpa [Ring.inverse_eq_inv] using own_sector_sum_q q hq.isUnit
-
-theorem labelled_count_proton_field (q : K) (hq : q ≠ 0) :
-    3 + q⁻¹ * A₁ q 0 0 + q⁻¹ * A₂ q 2 2 + q⁻¹ * (A₁ q * A₂ q * A₁ q) 1 1 = 6 := by
-  simpa only [Ring.inverse_eq_inv] using labelled_count_proton q hq.isUnit
-
-theorem labelled_count_neutron_field (q : K) (hq : q ≠ 0) :
-    3 + q⁻¹ * B₁ q 2 2 + q⁻¹ * B₂ q 0 0 + q⁻¹ * (B₁ q * B₂ q * B₁ q) 1 1 = 6 := by
-  simpa only [Ring.inverse_eq_inv] using labelled_count_neutron q hq.isUnit
-
-theorem labelled_count_uuu_field (q : K) (hq : q ≠ 0) :
-    1 + q⁻¹ * q + q⁻¹ * q + q⁻¹ * q ^ 3 + q⁻¹ ^ 2 * q ^ 2 + q⁻¹ ^ 2 * q ^ 2 = 5 + q ^ 2 := by
-  simpa only [Ring.inverse_eq_inv] using labelled_count_uuu q hq.isUnit
-
-theorem labelled_count_zD_field (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    3 + 3 * q * (q ^ 3 / (q ^ 2 + 1))⁻¹ = 6 + 3 / q ^ 2 := by
-  have := labelled_count_zD q hq.isUnit hq2.isUnit
-  simp only [labelledCount, Ring.inverse_eq_inv] at this
-  simpa only [div_eq_mul_inv] using this
 
 end QOU.MassTheory.NucleonSectorBurnsideCount

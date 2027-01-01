@@ -1,0 +1,5 @@
+This section uses [*Knots, Particles, and Confinement*](#meqou-standard-model:chap:knots-particles-confinement).
+
+Which multi-nucleon words survive? A closure is stable when no single move lowers its action, and torus links are the natural candidates because their complements carry no hyperbolic volume. This section gives the criterion and its weak-interaction counterpart.
+
+The central result is the [crossing-count criterion](#meqou-standard-model:prop:torus-hopf-stability): a torus-knot composite is stable when its crossing count stays within the torus–Hopf factorisation. The [valley remark](#rem:stable-nucleus-valley) explains how the criterion confines hadrons to a valley, and a [comparison](#rem:torus-hopf-stability-comparison) evaluates the stability margin over $\mathbb{R}$. The second result concerns decay rather than stability: the [weak vertex](#meqou-standard-model:prop:weak-vertex-left-projector) acts through the left projector, which is the algebraic source of the chirality of weak decays. A closing remark states what this identity does and does not cover. The genus-four uniqueness of the force-carrier knots is proved in Volume II.

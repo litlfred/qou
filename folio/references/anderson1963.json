@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "anderson1963",
+  "type": "article-journal",
+  "title": "Plasmons, Gauge Invariance, and Mass",
+  "author": [
+    {
+      "family": "Anderson",
+      "given": "P. W."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "130",
+  "issue": "1",
+  "page": "439-442",
+  "issued": {
+    "date-parts": [
+      [
+        1963
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.130.439",
+  "URL": "https://doi.org/10.1103/PhysRev.130.439",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

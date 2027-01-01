@@ -107,7 +107,7 @@ def up : Baseˣ ≃* Ring.{u}ˣ := Units.mapEquiv ULift.ringEquiv.symm.toMulEqui
 def univ : AdmissibleUnit Ring.{u} where
   u := up x
   oneSub := up y
-  val_oneSub := ULift.ext _ _ (by
+  val_oneSub := ULift.ext (by
     change algebraMap ℤ[X] Base (1 - X) = 1 - algebraMap ℤ[X] Base X
     rw [map_sub, map_one])
 

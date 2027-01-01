@@ -1,0 +1,44 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/sm-bond-from-colour",
+    "path": "folio/meqou-annexes/appendix-standard-model/sm-bond-from-colour"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "fc53379947dd",
+          "ts": "7de9f1e1f659",
+          "lean": "5b5ca48187ec"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "480002da2a8be3ffd5ec0f097ba974bcea050c70",
+        "evidence": "Three independent read-only reviewers (separate subagents, 2026-12-29). The first found that colour alone does not select the exchange and that the draft overclaimed; the second asked for item 2 to cover any exchange with a product rule; both were done. The third compared all five items with the five conjuncts, redid item 2 by hand and passed it, asking for three wording changes, made afterwards (the letter S for a weight, 'no q of its own', the condition that 2 can be cancelled). The Lean file was then moved from QOU/StandardModel unchanged but for its namespace. No reviewer compiled the Lean; the authoring session did (v4.35.0; axioms propext, Classical.choice, Quot.sound)."
+      },
+      {
+        "field_hash": {
+          "md": "3f3ec0dd8f90",
+          "ts": "7de9f1e1f659",
+          "lean": "5b5ca48187ec",
+          "lean_statement": "f28732216d57"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-s2-wave2-20261229",
+          "version": "v1"
+        },
+        "reviewed_tree": "312bb416055ea7e63f93f771ae4f017ab35647bc",
+        "evidence": "Cold 3-round-trip independent review against QOU.SkewHowe.BondFromColour.bond_from_colour (BraidKnotOctonion/SkewHowe/BondFromColour.lean:645-699). Over any CommRing R with unit q, QExt q m 3 realizes Lambda_q(m,3) and singlet/proton/neutron match [xyw], p = [012] - q[003], n = [112] - q^2[013]. All 5 numbered items match the 5 conjuncts of bond_from_colour: (1) no_additive_exchange proves q^2 = 1 for any additive derivation D on two flavours with torsion-free x1*y1 and x2*x1; (2) merge_fixes_exchange + merge_example prove v_0 = q, v_1 = q^-1, D = rowOp up_0 and verify E satisfies the product rule; (3) flavour_colour_commute + raiseAll_product prove flavour moves commute with colourOp and raiseAll acts as 1 x E + E x K across two nucleons; (4) singlet_neutral + proton_neutron prove colour neutrality and Ep = 0, En = p, Kp = q*p, Kn = q^-1*n; (5) under IsLeftRegular (q + q^-1), pair_independent + raising_leaves_two prove linear independence of pp, pn, np, nn and B commutes with raiseAll on equal-charge combinations iff k = a*I + b*bond(q, q^-1). Narrative proof steps match Lean lemmas including see_nucleon basis extraction; 0 sorry."
+      }
+    ]
+  }
+}

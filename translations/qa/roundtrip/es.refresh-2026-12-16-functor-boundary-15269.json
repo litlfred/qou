@@ -5,7 +5,7 @@
  "note": "Refresh 2026-12-16 (Issue #15269 tau factorization diagram paragraph in prose:intro-functor-boundary-architecture, 1 new segment). Agent translation back-translated blind by a separate agent session (session_686bc1db21da4a978841ca0f0b6aa2f1, TOOLS_USED: send_message only, 0 repo files read, zero English msgids) and adjudicated against the English source. Unreviewed by a person.",
  "payloads": [
   {
-   "block": "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md",
+   "block": "folio/meqou-foundations/introduction/intro-functor-boundary-architecture.md",
    "line": 23,
    "segment": "F01",
    "locale": "es",

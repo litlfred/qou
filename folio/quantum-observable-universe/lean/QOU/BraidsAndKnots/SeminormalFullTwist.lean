@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.SeminormalGeneral
 import HeckeTemperleyLieb.FullTwistMurphy
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The full twist acts on every seminormal module by `q^{2κ_λ}`
 

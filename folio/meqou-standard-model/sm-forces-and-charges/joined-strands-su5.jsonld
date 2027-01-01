@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-joined-strands-su5",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:joined-strands-su5",
+  "kind": "remark",
+  "title": "SU(5): what it means that two strands mix",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-strands-joined",
+    "papers/meqou-foundations/blocks/prop-independent-strands-meet",
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-sm-charge"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-strands-joined",
+  "cites": [
+    "references/georgi-glashow1974"
+  ],
+  "tags": [
+    "beyond-standard-model",
+    "braiding",
+    "force"
+  ],
+  "text": "joined-strands-su5.md",
+  "provenance": "authored"
+}

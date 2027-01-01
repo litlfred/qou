@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-proton-borromean-assembly-pre-archimedean",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:proton-borromean-assembly-pre-archimedean",
+  "kind": "proposition",
+  "title": "The proton identity before the archimedean step",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-proton-borromean-assembly",
+    "papers/meqou-standard-model/blocks/prop-muon-lepton-relation-pre-archimedean",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-figure-eight-bloch-class",
+    "papers/meqou-foundations/blocks/def-f-bor-borromean-observable",
+    "papers/meqou-standard-model/blocks/rem-calibration-inputs"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-proton-borromean-assembly-pre-archimedean"
+  ],
+  "cites": [
+    "references/neumann-zagier1985",
+    "references/thurston1978",
+    "references/zagier-dilogarithm"
+  ],
+  "tags": [
+    "proton-mass",
+    "muon-mass",
+    "bloch-group",
+    "pre-archimedean",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ProtonRelation.ProtonBlochRelation.toProtonIdentity",
+  "text": "proton-borromean-assembly-pre-archimedean.md",
+  "provenance": "authored"
+}

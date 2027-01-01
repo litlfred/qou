@@ -108,7 +108,7 @@ theorem q_sq_add_one : (qU : R) ^ 2 + 1 = algebraMap L R d := by
 theorem q_pow_eq_one {m : ℕ} (h : (qU : R) ^ m = 1) : m = 0 := by
   rw [qpow, ← map_one (algebraMap L R)] at h
   have h' : (T (m : ℤ) : L) = T 0 := by rw [T_zero]; exact algebraMap_injective h
-  have := (Finsupp.single_left_inj (one_ne_zero (α := ℤ))).mp h'
+  have := (Finsupp.single_left_inj (one_ne_zero (α := ℤ))).mp (congrArg AddMonoidAlgebra.coeff h')
   exact_mod_cast this
 
 /-! ## The convention-D trace over `R`, by descent from the fraction field -/

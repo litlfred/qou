@@ -41,6 +41,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -88,10 +89,10 @@ def main() -> None:
     print("β-decay knot-operator T_β: SDP identification + symbolic τ_M")
     print("=" * 78)
     print()
-    print(f"q_0 = {float(Q_0):.10f}")
-    print(f"E_0 = m_e / (q_0(q_0-1)) = {float(E_0):.6f} MeV")
-    print(f"Q_β CODATA = {float(Q_BETA_MEV):.10f} MeV")
-    print(f"Target Markov trace τ_M(T_β) at q_0 = Q_β/E_0 = +{float(n_target):.10f}")
+    print(f"q_0 = {Decimal(mp.nstr(Q_0, 20)):.10f}")
+    print(f"E_0 = m_e / (q_0(q_0-1)) = {Decimal(mp.nstr(E_0, 20)):.6f} MeV")
+    print(f"Q_β CODATA = {Decimal(mp.nstr(Q_BETA_MEV, 20)):.10f} MeV")
+    print(f"Target Markov trace τ_M(T_β) at q_0 = Q_β/E_0 = +{Decimal(mp.nstr(n_target, 20)):.10f}")
     print()
 
     # Step 1: SDP via min-L2-norm Moore-Penrose pseudoinverse in 85-dps mpmath
@@ -102,8 +103,8 @@ def main() -> None:
     print("STEP 1: SDP-identified T_β (min-norm) NF coefficients")
     print(f"{'name':6s} {'x_i*':>14s} {'t_i (TR_M)':>14s} {'t_i · x_i*':>14s}")
     for name, x, t_i in zip(NF_NAMES, x_star, t):
-        print(f"{name:6s} {float(x):>14.10f} {float(t_i):>14.6f} {float(x * t_i):>14.10f}")
-    print(f"  Sum t·x* = {float(sum_tx):.10f}  (target {float(n_target):.10f})")
+        print(f"{name:6s} {Decimal(mp.nstr(x, 20)):>14.10f} {Decimal(mp.nstr(t_i, 20)):>14.6f} {Decimal(mp.nstr(x * t_i, 20)):>14.10f}")
+    print(f"  Sum t·x* = {Decimal(mp.nstr(sum_tx, 20)):.10f}  (target {Decimal(mp.nstr(n_target, 20)):.10f})")
     print()
 
     # Step 2: τ_M(T_β)(q) symbolic with 80-dps coefficients
@@ -116,8 +117,8 @@ def main() -> None:
     # Verify at q=1 and q=q_0
     val_at_1 = mp.mpf(str(sp.N(tau_sym_mp.subs(q_sym, 1), 80)))
     val_at_q0 = mp.mpf(str(sp.N(tau_sym_mp.subs(q_sym, q0_sym), 80)))
-    print(f"  τ_M(T_β)(q=1)   = {float(val_at_1):.10f}")
-    print(f"  τ_M(T_β)(q=q_0) = {float(val_at_q0):.10f}  (target {float(n_target):.10f})")
+    print(f"  τ_M(T_β)(q=1)   = {Decimal(mp.nstr(val_at_1, 20)):.10f}")
+    print(f"  τ_M(T_β)(q=q_0) = {Decimal(mp.nstr(val_at_q0, 20)):.10f}  (target {Decimal(mp.nstr(n_target, 20)):.10f})")
     print()
 
     # Step 3: Taylor expand around q=1
@@ -132,7 +133,7 @@ def main() -> None:
         a_k = mp.mpf(str(sp.N(tau_series.coeff(eps, k), 80)))
         taylor_coeffs.append(a_k)
         if abs(a_k) > mpf("1e-14"):
-            print(f"  a_{k:2d} = {float(a_k):>16.10e}")
+            print(f"  a_{k:2d} = {Decimal(mp.nstr(a_k, 20)):>16.10e}")
     print()
 
     # Step 4: precision-ladder factorization
@@ -141,13 +142,13 @@ def main() -> None:
     Q_A_sym = sp.Abs(q_sym ** 2 - 2 * q_sym - 1) * (q_sym + 1) / (2 * q_sym ** 3)
     print(f"  Q_A(q) / m_e = {Q_A_sym}")
     Q_A_at_q0 = abs(Q_0 ** 2 - 2 * Q_0 - 1) * (Q_0 + 1) / (2 * (Q_0 ** 3))
-    print(f"  Q_A(q_0) / m_e = {float(Q_A_at_q0):.6f}")
-    print(f"  Q_β(q_0) / m_e = {float(Q_BETA_MEV / M_E_MEV):.6f}")
+    print(f"  Q_A(q_0) / m_e = {Decimal(mp.nstr(Q_A_at_q0, 20)):.6f}")
+    print(f"  Q_β(q_0) / m_e = {Decimal(mp.nstr(Q_BETA_MEV / M_E_MEV, 20)):.6f}")
     print()
     print("  CRUCIAL: τ_M(T_β)(q_0) = Q_β/E_0 = 0.18689")
     print("           Q_A(q_0) / E_0 = ?")
     Q_A_over_E_0 = Q_A_at_q0 * M_E_MEV / E_0
-    print(f"  Q_A(q_0) / E_0 = {float(Q_A_over_E_0):.6f}")
+    print(f"  Q_A(q_0) / E_0 = {Decimal(mp.nstr(Q_A_over_E_0, 20)):.6f}")
     print()
     print("  These differ — Q_A is a SYMBOLIC closed form; τ_M(T_β) at")
     print("  q_0 matches Q_β EXACTLY (by construction). The c_k come from")

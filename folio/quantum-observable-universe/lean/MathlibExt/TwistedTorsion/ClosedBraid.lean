@@ -105,7 +105,7 @@ theorem acts_aff (w : Word n) (X : Fin (n + 1) → (Module.End R A)ˣ) (z : Fin 
     obtain ⟨i, _ | _⟩ := g <;> refine funext fun k => ?_ <;> by_cases h2 : k = i.succ <;>
       by_cases h1 : k = i.castSucc
     all_goals first
-      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ _).ne)
+      | (exact absurd (h1.symm.trans h2) (Fin.castSucc_lt_succ (i := _)).ne)
       | (subst h1; simp only [acts, act, twistedBurau, LinearMap.comp_apply, stepLin, LinearMap.coe_mk, AddHom.coe_mk,
           stepBurau, put_castSucc]
          try (refine Equiv.ext fun a => ?_
@@ -163,8 +163,8 @@ braid with `b` components, a representation `ρ` in `SL₂` over an integral dom
 `φ` to the integers that is positive on the meridians: the torsion for `-φ` is `(-1) ^ b` times the torsion for `φ`,
 up to a power of `t`.
 
-Cited result: arxiv-0906.1500v4#theorem:14 (part; missing: the three-manifolds that are not exteriors of links in the
-three-sphere) -/
+Cited result: arxiv-0906.1500v4#theorem:14 (part; the three-manifolds that are not exteriors of links in the
+three-sphere are in `surgeryTorsion_inv`) -/
 def TwistedTorsionDuality (k : Type*) [CommRing k] [IsDomain k] : Prop := (2 : k) ≠ 0 →
   ∀ (n : ℕ) (w : Word n) (ρ : Fin (n + 1) → SL2 k) (e : Fin (n + 1) → ℤ), acts w ρ = ρ → final w e = e →
     (∀ i, 0 < e i) → ∃ m : ℤ, adjointTorsion w ρ (-e) = (-1) ^ components w * RatFunc.X ^ m * adjointTorsion w ρ e

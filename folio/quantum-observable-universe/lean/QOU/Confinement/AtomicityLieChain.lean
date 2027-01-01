@@ -31,6 +31,9 @@ namespace QOU.Atomicity.LieChain
 
 open LieAlgebra LieSubalgebra Module
 
+-- v4.35 port: `LieRing.ofAssociativeRing` is no longer a global instance.
+attribute [local instance 100] LieRing.ofAssociativeRing
+
 /-! ## Rank invariance under Lie equivalence -/
 
 section Invariance
@@ -85,6 +88,7 @@ end Invariance
 section Transport
 
 variable {K : Type*} [Field K]
+
 
 /-- The index equivalence `Fin 1 ⊕ Fin 1 ≃ Fin 2`. -/
 abbrev idx : Fin 1 ⊕ Fin 1 ≃ Fin 2 := finSumFinEquiv
@@ -160,7 +164,7 @@ theorem jetTowerChain_of_selfDual {K G : Type*} [Field K] [Infinite K] (h2 : (2 
     (𝔤 : LieSubalgebra K (Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) K))
     [QOU.Atomicity.SelfDualToSymplectic (Fin 1) K 𝔤]
     [QOU.Atomicity.RankGroupEqRankLie K 𝔤 G] :
-    IsTotal (Fin (QOU.Atomicity.groupRank G) → ℕ) QOU.Atomicity.RankOneToSingleObject.genLe :=
+    Std.Total (α := Fin (QOU.Atomicity.groupRank G) → ℕ) QOU.Atomicity.RankOneToSingleObject.genLe :=
   QOU.Atomicity.RankOneToSingleObject.singleGenerator_forces_genTotal
     (QOU.Atomicity.subsingleton_fin_of_le_one (group_rank_le_one_of_selfDual h2 𝔤))
 

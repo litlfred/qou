@@ -89,7 +89,7 @@ theorem third_lead {z : ℂ} {p c : ℝ} (h : IsCrit z p c) {G G' : ℂ → ℂ 
       have : ‖csq σ‖ ^ 2 < 1 := by rw [← norm_pow, sq]; linarith
       exact lt_of_pow_lt_pow_left₀ 2 zero_le_one (by rwa [one_pow])
     have h1 : DifferentiableAt ℂ (fun σ => st G (-1) (csq σ)) σ :=
-      ((st_conj (A := 2) (D := 1) rfl two_ne_zero one_ne_zero hG hG' (-1) pos small).1.comp' an).differentiableAt
+      ((st_conj (A := 2) (D := 1) rfl two_ne_zero one_ne_zero hG hG' (-1) pos small).1.fun_comp an).differentiableAt
     exact h1.mul ((differentiableAt_const _).div differentiableAt_id s0).cexp
   · have := bd σ s0 s1 s2 s3
     rwa [pow_zero, one_mul, ← hg] at this

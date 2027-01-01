@@ -11,7 +11,7 @@
   ],
   "container-title": "Reviews of Modern Physics",
   "volume": "69",
-  "page": "731",
+  "page": "731-808",
   "issued": {
     "date-parts": [
       [
@@ -20,5 +20,6 @@
     ]
   },
   "DOI": "10.1103/RevModPhys.69.731",
-  "note": "Cited in rem:transport-material-boundary. Not ingested in library/ at the time of citing; bibliographic details not yet checked against the source."
+  "note": "Cited in rem:transport-material-boundary. Bibliographic fields verified 2026-12-30 against doi.org CSL-JSON (Rev. Mod. Phys. 69(3) (1997), 731-808, DOI 10.1103/RevModPhys.69.731); not ingested in library/.",
+  "issue": "3"
 }

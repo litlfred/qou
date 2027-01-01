@@ -24,7 +24,7 @@ it is an integer, constant under deformations through disjoint curves, and the s
 frame of `S³` the differential of the left translation by `y x⁻¹` from `x` to `y` is the identity, since it maps `x a` to `y a`. The
 gradient at `y` of `ϕ(d(x, y))` is `ϕ'(d(x, y))` times `gradDist x y`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 1.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 1.
 -/
 
 set_option autoImplicit false

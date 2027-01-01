@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prf-stokes-area-on-bring",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:stokes-area-on-bring",
+  "kind": "proof",
+  "title": "Proof of the pairing of periods from non-abelian Stokes",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-stokes-area-on-bring",
+    "papers/meqou-geometry-and-mass/blocks/thm-shaped-tetrahedra-qsc-and-nonabelian-stokes"
+  ],
+  "cites": [
+    "references/yekutieli2015"
+  ],
+  "text": "stokes-area-on-bring-proof.md",
+  "provenance": "authored"
+}

@@ -153,7 +153,7 @@ theorem minor_tmul {y : Fin n → Fin n → B} {z : Fin n → Fin n → C}
     ?_) J
   rw [← mon_coactArray]
   let Φ : B ⊗[R] Ext R q n →ₐ[R] (B ⊗[R] C) ⊗[R] Ext R q n :=
-    ((Algebra.TensorProduct.assoc R R B C (Ext R q n)).symm : _ →ₐ[R] _).comp
+    ((Algebra.TensorProduct.assoc R R R B C (Ext R q n)).symm : _ →ₐ[R] _).comp
       (Algebra.TensorProduct.map (AlgHom.id R B) (coact hz))
   have hΦ : ∀ b (I : Finset (Fin n)), Φ (b ⊗ₜ basis (Fin n) R (-(q : R)) I) =
       ∑ J, (b ⊗ₜ[R] minor q z I J) ⊗ₜ[R] basis (Fin n) R (-(q : R)) J := fun b I => by
@@ -218,11 +218,11 @@ theorem minor_singleton (y : Fin n → Fin n → B) (i : Fin n) (J : Finset (Fin
 theorem minor_eq_zero {y : Fin n → Fin n → B} (hy : IsFRT (R := R) (q := q) y)
     {I J : Finset (Fin n)} (h : I.card ≠ J.card) : minor q y I J = 0 := by
   induction I using Finset.induction_on_min generalizing J with
-  | h0 =>
+  | empty =>
     rw [minor_empty, if_neg]
     rintro rfl
     exact h rfl
-  | step m I hm ih =>
+  | insert m I hm ih =>
     have hmI : m ∉ I := fun hi => lt_irrefl _ (hm m hi)
     have h1 : coeff (-(q : R)) {m} I = 1 := by
       rw [coeff_of_disjoint _ (by simpa using hmI), inv_eq_zero (by simpa using hm), pow_zero]

@@ -120,7 +120,7 @@ if __name__ == '__main__':
         sys.exit(selftest())
     if not args:
         args = (glob.glob("folio/quantum-observable-universe/lean/QOU/FluidDynamics/*.lean")
-                + glob.glob("folio/quantum-observable-universe/fluid-dynamics/*.lean"))
+                + glob.glob("folio/meqou-geometry-and-mass/fluid-dynamics/*.lean"))
     paths = []
     for a in args:
         paths += glob.glob(os.path.join(a, "*.lean")) if os.path.isdir(a) else [a]

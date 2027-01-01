@@ -16,14 +16,15 @@
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
     "papers/speculative-open-problems/blocks/rem-collatz-three-forms",
-    "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift",
-    "papers/quantum-observable-universe/blocks/prop-laurent-bounded-window",
-    "papers/quantum-observable-universe/blocks/prop-balanced-holonomy-exclusion"
+    "papers/meqou-annexes/blocks/prop-q-syracuse-lift",
+    "papers/meqou-annexes/blocks/prop-laurent-bounded-window",
+    "papers/meqou-annexes/blocks/prop-balanced-holonomy-exclusion"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-q-collatz",
   "cites": [
     "references/hicksmullenyucaszavislak2008",
-    "references/lagarias2010"
+    "references/lagarias2010",
+    "references/tao2022"
   ],
   "tags": [
     "collatz",

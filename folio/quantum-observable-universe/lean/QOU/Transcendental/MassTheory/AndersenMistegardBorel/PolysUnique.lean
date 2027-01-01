@@ -41,7 +41,7 @@ theorem polys_unique (X : SeifertWRTData) {M : ℕ} (hM : 0 < M) (hθ : ∀ θ �
     (h' : X.HasAsymptoticExpansion Z' c') : Z = Z' := by
   have h1 := (h' 0).sub (h 0)
   have hz : Tendsto (fun k : ℕ => (k : ℝ) ^ (-(((0 : ℕ) : ℝ) + 1 / 2))) atTop (𝓝 0) := by
-    simpa using (tendsto_rpow_neg_atTop (y := 1 / 2) (by norm_num)).comp tendsto_natCast_atTop_atTop
+    simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using (tendsto_rpow_neg_atTop (y := 1 / 2) (by norm_num)).comp tendsto_natCast_atTop_atTop
   have h3 := h1.trans_tendsto hz
   have h4 := phases_independent (Finset.univ : Finset X.csStar) (z := fun θ => exp (2 * π * I * θ)) (M := M)
     (D := fun θ => Z θ - Z' θ) ?_ hM (fun θ _ => hθ θ θ.2) (h3.congr fun k => ?_)

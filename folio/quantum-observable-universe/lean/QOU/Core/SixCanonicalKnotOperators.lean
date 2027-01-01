@@ -6,8 +6,8 @@ import QOU.Core.QReebFlowOnColorCoords
 The six canonical knot operators as $q$-Reeb-flow trajectories on
 the color sectors.  Conditional on a `QReebFlowOnColorCoords q`
 instance, the boundary permutation induced by each canonical
-braid word equals the corresponding element of $S_3$, realising
-$\rho: B_3 \to S_3$ explicitly as a flow-trajectory computation.
+braid word equals the corresponding element of $S_3$, computed as a
+flow trajectory for each of the six canonical words.
 
 LaTeX label: `prop:six-canonical-knot-operators`
 
@@ -169,10 +169,11 @@ theorem boundary_perm_realises_S3 :
 
 /-! ### The footprint of a word is the composite of its letters' footprints
 
-The table above is tied to the braid words: `wordPerm` is the permutation
-map `B₃ → S₃` on words in `σ₁, σ₂` (a letter goes to its adjacent
+The table above is tied to the braid words: `wordPerm` sends a word in
+`σ₁, σ₂` to a permutation of the colour sectors (a letter goes to its adjacent
 transposition, a word to the composite, so concatenation goes to
-composition), and each table row is `wordPerm` of its canonical word. -/
+composition), and each table row is `wordPerm` of its canonical word. No map
+out of `B₃` is constructed here. -/
 
 /-- The footprint of one letter: `σ₁ ↦ (r g)`, `σ₂ ↦ (g b)`. -/
 -- Ref: [leitner2026] prop:six-canonical-knot-operators
@@ -202,7 +203,7 @@ theorem letterPerm_involutive (a : Fin 2) (s : ColorSector) :
   fin_cases a <;> cases s <;> rfl
 
 /-- The braid relation holds for footprints: `σ₁σ₂σ₁` and `σ₂σ₁σ₂` have the
-    same footprint, so `wordPerm` factors through `B₃`. -/
+    same footprint. -/
 -- Ref: [leitner2026] prop:six-canonical-knot-operators
 theorem wordPerm_braid_relation : wordPerm [0, 1, 0] = wordPerm [1, 0, 1] := by
   funext s; cases s <;> rfl

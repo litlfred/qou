@@ -96,7 +96,7 @@ end OrderedRing
 
 section AtomicClockBridge
 
-variable {M : Type*} [AddCommMonoid M] {K : Type*} [Field K] [CharZero K]
+variable {M : Type*} [AddCommMonoid M] {K : Type*} [CommRing K] [CharZero K]
 
 /-- Under `PlanckStepAtomicity`, any additive substrate clock `T` (e.g. Borel or
 Thomae–Jackson proper time) scales strictly proportionally to a Reeb clock `T_reeb`

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-framing-spin-orbit-belt-scale",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:framing-spin-orbit-belt-scale",
+  "kind": "proof",
+  "title": "Proof of the ribbon spin--orbit shape, equatorial belt unification, and coupling-window proposition",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-framing-spin-orbit-belt-scale",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe",
+    "papers/meqou-foundations/blocks/def-categorical-lagrangian",
+    "papers/meqou-standard-model/blocks/prop-shell-closure-stability",
+    "papers/meqou-standard-model/blocks/prop-light-nuclei-v3-bond-deficit",
+    "papers/meqou-standard-model/blocks/prop-demand-stability"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package",
+  "text": "framing-spin-orbit-belt-scale-proof.md",
+  "provenance": "authored"
+}

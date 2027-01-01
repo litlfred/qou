@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-positive-word-pole-order",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:positive-word-pole-order",
+  "kind": "proof",
+  "title": "Proof of Pole order at $q = 0$ of a positive braid word: at most its length, attained on $V_{(1^n)}$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-positive-word-pole-order"
+  ],
+  "text": "positive-word-pole-order-proof.md",
+  "provenance": "authored"
+}

@@ -1,6 +1,9 @@
 import MathlibExt.FibredGerbe.Defs
 import Mathlib.CategoryTheory.Sites.Spaces
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The obstruction to lifting objects along a central extension of gerbes
 

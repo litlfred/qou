@@ -1,4 +1,5 @@
 {
+ "scriptFile": "inter_quartet_score.py",
  "probe": "strong_volume_inter_quartet/score",
  "beans": [
   "qou-h1e0",

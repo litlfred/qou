@@ -25,13 +25,14 @@ theorem hasMFDerivAt_symm (x : C.Space) {u : E6} (hu : u ∈ C.φ.target) :
   have hy' : C.sec x • (C.φ.symm u : C.Space) = y := (C.chartAt_symm_apply x u).symm
   have h1 : ((C.sec y)⁻¹ * C.sec x) • C.φ.symm u ∈ C.φ.source := by
     have : ((C.sec y)⁻¹ * C.sec x) • (C.φ.symm u : C.Space) = C.base := by
-      rw [mul_smul, hy', sec_inv_smul]
+      rw [mul_smul, hy']; erw [sec_inv_smul]
     exact this ▸ C.mem
   refine ⟨((chartAt E6 x).continuousAt_symm (by rw [chartAt_target]; exact hu)), ?_⟩
   have h2 := ((C.contDiffAt_move hu h1).differentiableAt (by simp)).hasFDerivAt
   refine (h2.congr_of_eventuallyEq (Eventually.of_forall fun v => ?_)).hasFDerivWithinAt
   change C.φ ((C.sec y)⁻¹ • ((chartAt E6 x).symm v)) = C.φ (((C.sec y)⁻¹ * C.sec x) • C.φ.symm v)
   rw [chartAt_symm_apply, mul_smul]
+  rfl
 
 end ChartedAction
 

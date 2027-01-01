@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kazhdan-lusztig1980",
+  "type": "paper-conference",
+  "title": "Schubert varieties and Poincaré duality",
+  "author": [
+    {
+      "family": "Kazhdan",
+      "given": "David"
+    },
+    {
+      "family": "Lusztig",
+      "given": "George"
+    }
+  ],
+  "container-title": "Geometry of the Laplace Operator",
+  "collection-title": "Proceedings of Symposia in Pure Mathematics",
+  "volume": "36",
+  "page": "185-203",
+  "publisher": "American Mathematical Society",
+  "publisher-place": "Providence, RI",
+  "issued": {
+    "date-parts": [
+      [
+        1980
+      ]
+    ]
+  },
+  "DOI": "10.1090/pspum/036/573434",
+  "note": "Metadata verified 2026-12-29 against Crossref and OpenAlex (DOI 10.1090/pspum/036/573434). Proves, for Weyl groups, that the coefficients of the Kazhdan-Lusztig polynomials are dimensions of intersection cohomology stalks, hence non-negative; confirmed against the held account in library/arxiv-math-0510265v3 (Khovanov, Proposition 3 and the sentence citing [KL2]). Added 2026-12-29 (citation audit Q113)."
+}

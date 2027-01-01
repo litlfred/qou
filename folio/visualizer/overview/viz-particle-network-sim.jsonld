@@ -13,8 +13,8 @@
   "kind": "simulator",
   "title": "Networks and braid-word reconnection on a finite ring (Rust/WASM)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-electrical-network",
-    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure"
+    "papers/meqou-foundations/blocks/def-electrical-network",
+    "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure"
   ],
   "tags": [
     "visualizer",

@@ -1,0 +1,78 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-knot-stokes-data/garoufalidis-wheeler-modularity-on-generators",
+    "path": "folio/meqou-annexes/appendix-knot-stokes-data/garoufalidis-wheeler-modularity-on-generators"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "11a7ec18637a",
+          "ts": "3a792b7c0dcc",
+          "lean": "bca21f02e462",
+          "lean_statement": "1985260e9b48"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "11a7ec18637a",
+          "ts": "c4f058f9980f",
+          "lean": "c818d2fcf13a",
+          "lean_statement": "5d2f8e476169"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "44e6d8da981977896994b381d0e8475f484f6167",
+        "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "11a7ec18637a",
+          "ts": "c4f058f9980f",
+          "lean": "ddd92f238f31",
+          "lean_statement": "5d2f8e476169"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "523d65b17a6e4100a12ecab1646187890b6c182b",
+        "evidence": "Read page, proof page and Lean statement item by item on 2026-12-28: the named theorem states every item, same hypotheses and constants; compiled with lean-direct, axioms propext, Classical.choice, Quot.sound"
+      },
+      {
+        "field_hash": {
+          "md": "b80811e25040",
+          "ts": "c4f058f9980f",
+          "lean": "ddd92f238f31",
+          "lean_statement": "5d2f8e476169"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.QCalculus.GaroufalidisWheelerSlash.modularity_on_generators: group-cocycle modularity extends from any generating set s subseteq G (hence {S,T} in SL(2,Z)) to all of G, and T-trivial cocycle regularity extends across cut(gamma) for all gamma with lower row != (0,-1).",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
+      }
+    ]
+  }
+}

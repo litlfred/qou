@@ -32,10 +32,10 @@ noncomputable def gen (i : Fin n) : MonoidAlgebra R (Equiv.Perm (Fin (n + 1))) :
   MonoidAlgebra.of R _ ((cs).simple i)
 
 theorem An_adj (i : Fin n) (hi : (i : ℕ) + 1 < n) :
-    CoxeterMatrix.Aₙ n i ⟨(i : ℕ) + 1, hi⟩ = 3 := by
+    CoxeterMatrix.A n i ⟨(i : ℕ) + 1, hi⟩ = 3 := by
   rw [An_val]; simp
 
-theorem An_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : CoxeterMatrix.Aₙ n i j = 2 := by
+theorem An_far (i j : Fin n) (h : (j : ℕ) + 2 ≤ (i : ℕ)) : CoxeterMatrix.A n i j = 2 := by
   rw [An_val]
   have h1 : (i : ℕ) ≠ j := by omega
   have h2 : ¬((j : ℕ) + 1 = i ∨ (i : ℕ) + 1 = j) := by omega
@@ -89,13 +89,12 @@ theorem specialise_Tw (w : Equiv.Perm (Fin (n + 1))) :
 /-- The group-element basis of `R[S_{n+1}]`, indexed through `w ↦ w⁻¹`. -/
 noncomputable def invBasis :
     Module.Basis (Equiv.Perm (Fin (n + 1))) R (MonoidAlgebra R (Equiv.Perm (Fin (n + 1)))) :=
-  (Finsupp.basisSingleOne).reindex (Equiv.inv _)
+  (MonoidAlgebra.basis _ R).reindex (Equiv.inv _)
 
 theorem invBasis_apply (w : Equiv.Perm (Fin (n + 1))) :
     invBasis R n w = MonoidAlgebra.of R _ w⁻¹ := by
   unfold invBasis
-  erw [Module.Basis.reindex_apply, Finsupp.coe_basisSingleOne]
-  rfl
+  erw [Module.Basis.reindex_apply, MonoidAlgebra.basis_apply]
 
 theorem specialise_toLinearMap :
     (specialise R n).toLinearMap

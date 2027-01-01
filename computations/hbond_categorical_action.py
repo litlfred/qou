@@ -46,7 +46,6 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import sys
-from math import isclose
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
@@ -124,11 +123,11 @@ def main() -> None:
     print("=" * 74)
     print("Hydrogen bond as the h²-suppressed weak crossing  (no fit)")
     print("=" * 74)
-    print(f"  q₀ = {float(Q0):.10f}")
-    print(f"  h  = q₀ − q₀⁻¹ = {float(h):.6f}   (q-deformation parameter)")
-    print(f"  h² = {float(h2):.6f}   ← predicted E_HB / E_covalent ratio")
+    print(f"  q₀ = {mp.nstr(Q0, 11)}")
+    print(f"  h  = q₀ − q₀⁻¹ = {mp.nstr(h, 7)}   (q-deformation parameter)")
+    print(f"  h² = {mp.nstr(h2, 7)}   ← predicted E_HB / E_covalent ratio")
     print(f"     measured H-bond/covalent ratio ≈ 0.044  (20.1 / 460 kJ/mol)")
-    print(f"  ℏ_q = (q₀−1)/q₀ = {float(hbar_q):.6f}   (= T_q, quantum temperature)")
+    print(f"  ℏ_q = (q₀−1)/q₀ = {mp.nstr(hbar_q, 7)}   (= T_q, quantum temperature)")
     print()
     hdr = f"  {'mol':5s} {'per':>3s} {'sp3':>4s} {'E_cov':>7s} {'h²Ecov':>7s} " \
           f"{'n_HB':>4s} {'L_pred':>7s} {'L_obs':>7s} {'err%':>7s}  tier"
@@ -154,8 +153,8 @@ def main() -> None:
             tier = "dispersion(no-HB)"
         rows.append((name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, lobs_s, err, tier))
         print(f"  {name:5s} {period:>3d} {('sp3' if sp3 else 'p'):>4s} "
-              f"{float(ecov):7.0f} {float(e_hb):7.2f} {n_hb:4d} {float(l_pred):7.2f} {float(lobs):7.2f} "
-              f"{float(err):+7.1f}  {tier}")
+              f"{ecov:7d} {mp.nstr(e_hb, 5):>7s} {n_hb:4d} {mp.nstr(l_pred, 5):>7s} {mp.nstr(lobs, 5):>7s} "
+              f"{mp.nstr(err, 4):>7s}  {tier}")
 
     # Headline near-matches (period-2 hydrogen-bonders), no fit.
     # row = (name, period, sp3, ecov, e_hb, n_hb, l_pred, lobs, lobs_s, err, tier)
@@ -164,8 +163,8 @@ def main() -> None:
     print()
     print(f"  HEADLINE (no fit): the sp³ flip gates the H-bond, so E_HB = h²·E_cov")
     print(f"    reproduces the latent heat of the period-2 (sp³) hydrogen-bonders:")
-    print(f"    H₂O to {float(abs(h2o[9])):.1f}%  ({float(h2o[6]):.1f} vs {float(h2o[7]):.1f} kJ/mol)")
-    print(f"    HF  to {float(abs(hf[9])):.1f}%  ({float(hf[6]):.1f} vs {float(hf[7]):.1f} kJ/mol)")
+    print(f"    H₂O to {mp.nstr(abs(h2o[9]), 3)}%  ({mp.nstr(h2o[6], 4)} vs {mp.nstr(h2o[7], 4)} kJ/mol)")
+    print(f"    HF  to {mp.nstr(abs(hf[9]), 3)}%  ({mp.nstr(hf[6], 4)} vs {mp.nstr(hf[7], 4)} kJ/mol)")
     print(f"  Period-3+ (H₂S/Se/Te) are pure-p ⇒ H-bond correctly OFF; their L is")
     print(f"    dispersion (separate physics). SAME flip as the bond-angle base.")
 
@@ -174,8 +173,8 @@ def main() -> None:
     dS_water = _NI.DS_VAP_H2O_KJ_PER_MOL_K  # kJ/mol/K, measured ΔS_vap(H₂O) (Trouton-violating)
     t_boil_water = h2o[6] / dS_water
     print()
-    print(f"  T_boil(H₂O) ≈ L_pred/ΔS_vap = {float(h2o[6]):.1f}/{float(dS_water):.4f} "
-          f"= {float(t_boil_water):.0f} K  (obs 373 K; ΔS_vap is the next q-quantity)")
+    print(f"  T_boil(H₂O) ≈ L_pred/ΔS_vap = {mp.nstr(h2o[6], 4)}/{mp.nstr(dS_water, 5)} "
+          f"= {int(mp.nint(t_boil_water))} K  (obs 373 K; ΔS_vap is the next q-quantity)")
 
     w.set_description(
         "Models the hydrogen bond as the h²-suppressed weak crossing of the "
@@ -212,7 +211,7 @@ def main() -> None:
 
     w.add_assertion(
         "h² ≈ measured H-bond/covalent energy ratio 0.044",
-        computed=bool(isclose(h2, 0.044, abs_tol=0.003)),
+        computed=bool(abs(h2 - mp.mpf("0.044")) <= mp.mpf("0.003")),
         expected=True, source="h=q₀−q₀⁻¹; ratio 20.1/460 kJ/mol ≈ 0.0437",
     )
     w.add_assertion(

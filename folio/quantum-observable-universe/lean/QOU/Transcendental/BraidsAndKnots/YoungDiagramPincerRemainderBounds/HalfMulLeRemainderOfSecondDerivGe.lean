@@ -60,7 +60,8 @@ theorem half_mul_le_remainder_of_second_deriv_ge
     have hquad : HasDerivAt (fun t : ℝ => (1 / 2 : ℝ) * m * t ^ 2) (m * θ) θ := by
       have hp := ((hasDerivAt_id θ).pow 2).const_mul ((1 / 2 : ℝ) * m)
       convert hp using 1
-      simp only [id]
+      · first | rfl | (funext t; simp only [Pi.mul_apply, Pi.pow_apply, id])
+      try simp only [id]
       ring
     exact ((hd1 θ).sub hlin).sub hquad
   have hdiffΨ : Differentiable ℝ Ψ := fun θ => (hdΨ θ).differentiableAt

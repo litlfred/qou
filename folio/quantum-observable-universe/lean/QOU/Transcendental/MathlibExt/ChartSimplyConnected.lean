@@ -1,19 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.Analysis.Convex.Contractible
-import Mathlib.Topology.OpenPartialHomeomorph
+import MathlibContrib.Topology.ChartSimplyConnected
 
 /-!
-# The source of a chart onto a vector space is simply connected
+# `QOU.Transcendental.MathlibExt.ChartSimplyConnected` (import shim)
 
-Archimedean step: T3 `simplyConnectedSpace_source`
+This module moved to `MathlibContrib.Topology.ChartSimplyConnected` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.ChartSimplyConnected` lines keep working.
 -/
-
-/-- **The source of a chart onto a real vector space is simply connected.** -/
-theorem simplyConnectedSpace_source {X E : Type*} [TopologicalSpace X] [AddCommGroup E]
-    [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul ℝ E]
-    (φ : OpenPartialHomeomorph X E) (h : φ.target = Set.univ) : SimplyConnectedSpace φ.source := by
-  have e : φ.source ≃ₜ E :=
-    φ.toHomeomorphSourceTarget.trans ((Homeomorph.setCongr h).trans (Homeomorph.Set.univ E))
-  have := RealTopologicalVectorSpace.contractibleSpace (E := E)
-  have : ContractibleSpace φ.source := e.contractibleSpace
-  infer_instance

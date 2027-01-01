@@ -167,7 +167,7 @@ theorem lie_tangent {a : G2 ℝ ℂ} (ha : a.2 = 0) (X : Fin 3 → ℂ) :
     rw [ha, map_zero, map_zero, LinearMap.zero_apply, smul_zero, add_zero, sub_zero]
 
 /-- The metric `Re ∑ Xᵢ Yᵢ*` on the tangent space of the six-sphere. -/
-def tangentForm : LinearMap.BilinForm ℝ (compl (G2.shift ℝ hω hstar)) :=
+noncomputable def tangentForm : LinearMap.BilinForm ℝ (compl (G2.shift ℝ hω hstar)) :=
   (sphereForm Complex.reLm).compl₁₂ (G2.tangent hω hstar).symm.toLinearMap
     (G2.tangent hω hstar).symm.toLinearMap
 
