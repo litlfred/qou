@@ -8,7 +8,7 @@ Status: proposal for the owner. No page is moved, changed or retired by this doc
 | Propositions, theorems and lemmas | 129 | 29 |
 | Words | 172,446 | about 18,000 |
 
-This is the largest chapter and the deepest cut. Only 4 of its 129 results are needed by the claims and the themes, and 55 are used by no other definition, result or conjecture.
+This chapter has the most blocks, and the cut is the deepest. Only 4 of its 129 results are needed by the claims and the themes, and 55 are used by no other definition, result or conjecture.
 
 **What stays:** the mass chart built from slots, with its assumptions; what a trace can see, and the weight of each block; the Borromean complement and the volume conjecture, by which a volume enters; the closed atom word as a chain of nucleons; the photon's action on blocks; Koide's relation; the step from the electron to the muon; the inversion of q; and the relation for the proton mass.
 
