@@ -309,12 +309,17 @@ ephemeral.
    Skill authors updating skill docs should refer to this rule
    rather than restating the policy in their own words.
 
-8b. **Generated indices are regenerated, never merged by hand.** On a
-   conflict in `folio/meqou-annexes/notation/definition-index.md`,
-   `volume-index-*.md` or `notation-sources.md`, resolve the conflict, then run
-   `bun scripts/gen-volume-indices.ts` and commit its output;
-   `bun scripts/gen-volume-indices.ts --check` must exit 0 before the head
-   goes to the merge steward. The same holds for every other generated file
+8b. **Generated indices are regenerated, never merged by hand.** The Annex F
+   indices are written on main by `.github/workflows/notation-index-sync.yml`
+   (owner, 2027-01-01: "Regenerate on main after merge"). A PR does not commit
+   `bun scripts/gen-volume-indices.ts` output: not the Lean column of
+   `folio/meqou-annexes/notation/definition-index.md`, not `volume-index-*.md`,
+   not `notation-sources.md`. It edits `definition-index.md` ROWS only when it
+   adds, removes or relabels a block. On a conflict in these files, take
+   main's copy of `volume-index-*.md` and `notation-sources.md`; for
+   `definition-index.md` take main's copy and re-apply only the PR's own row
+   additions, removals and relabels (the script rewrites only the Lean column,
+   so it cannot restore a PR's rows). The same holds for every other generated file
    (block `.jsonld` nodes: [`kg-update`](kg-update.md); ACCURACY.md:
    [`accuracy-scorecard`](accuracy-scorecard.md); `references.bib`: keep both
    sides in `folio/references/` and in ORDER in `folio/schema/references.ts`,

@@ -1,0 +1,103 @@
+# Notation index sync: regenerate the Annex F indices on main and commit them.
+#
+# Writes, with `bun scripts/gen-volume-indices.ts`:
+#   folio/meqou-annexes/notation/definition-index.md   (its Lean column only)
+#   folio/meqou-annexes/notation/volume-index-<n>.md
+#   folio/meqou-annexes/notation/notation-sources.md
+#
+# Why: each PR used to commit its own run of the generator, made on its own
+# base. Every main merge that touched these files then conflicted with every
+# open PR that carried a run. On 2027-01-01 one merge (#22406) made 10 of 14
+# open PRs conflict in definition-index.md alone. The owner chose, 2027-01-01
+# 19:27Z, "Regenerate on main after merge": PRs leave the generated output
+# alone, and this workflow writes it on main.
+#
+# A PR still edits definition-index.md ROWS when it adds, removes or relabels
+# a block (the rows come from the platform's generate-index or by hand; this
+# script rewrites only the Lean column of existing rows).
+#
+# Runs hourly at :08 when main moved and touched a watched path (the
+# repository's hourly-if-changed Actions policy), and by hand. Nothing is
+# force-pushed; a lost push race starts again from the new main. The push uses
+# GITHUB_TOKEN, which starts no other workflow, so this cannot loop.
+name: Notation index sync
+
+on:
+  schedule:
+    - cron: "8 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read # the `changed` job reads this workflow's earlier runs
+
+concurrency:
+  group: notation-index-sync
+  cancel-in-progress: false
+
+jobs:
+  changed:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      run: ${{ steps.c.outputs.run }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WF: notation-index-sync.yml
+          PATHS: "^(folio/.*\\.(ts|lean)$|folio/.*/lakefile\\.toml$|folio/meqou-annexes/notation/|scripts/gen-volume-indices\\.ts$|scripts/lean-doc-links\\.ts$|scripts/lean-decl-modules\\.py$|scripts/lib/mathlib_contrib_src\\.py$|qou\\.json$|\\.github/workflows/notation-index-sync\\.yml$)"
+        run: |
+          set -euo pipefail
+          say() { echo "run=$1" >> "$GITHUB_OUTPUT"; echo "$2"; }
+          [ "$GITHUB_EVENT_NAME" = schedule ] || { say true "$GITHUB_EVENT_NAME: always runs"; exit 0; }
+          last=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WF/runs?branch=main&status=completed&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID) | select(.conclusion == \"success\" or .conclusion == \"failure\")][0].head_sha // \"\"")
+          [ -n "$last" ] || { say true "no earlier run: syncing"; exit 0; }
+          [ "$last" != "$GITHUB_SHA" ] || { say false "main is still ${GITHUB_SHA:0:12}: nothing to sync"; exit 0; }
+          compare_json=$(gh api "repos/$GITHUB_REPOSITORY/compare/$last...$GITHUB_SHA" 2>/dev/null) \
+            || { say true "cannot compare ${last:0:12}...${GITHUB_SHA:0:12}: syncing"; exit 0; }
+          files=$(printf '%s' "$compare_json" | jq -r '.files[].filename')
+          n=$(printf '%s\n' "$files" | grep -c . || true)
+          if [ "$n" -ge 300 ] || printf '%s\n' "$files" | grep -Eq "$PATHS"; then
+            say true "main moved ${last:0:12} -> ${GITHUB_SHA:0:12} and touched a watched path"
+          else
+            say false "main moved, but none of $n changed file(s) is a watched path"
+          fi
+
+  sync:
+    needs: changed
+    if: needs.changed.outputs.run == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4 # the platform's version
+
+      - name: Regenerate the notation indices and commit them to main
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TARGETS=(folio/meqou-annexes/notation/definition-index.md
+                   folio/meqou-annexes/notation/notation-sources.md)
+          for try in 1 2 3 4; do
+            git fetch -q --depth=1 origin main
+            git checkout -q -B main FETCH_HEAD
+            # Lean names that moved to MathlibContrib resolve only with its
+            # source; scripts/lib/mathlib_contrib_src.py fetches the pinned rev.
+            bun scripts/gen-volume-indices.ts
+            mapfile -t vols < <(git ls-files 'folio/meqou-annexes/notation/volume-index-*.md')
+            if git diff --quiet -- "${TARGETS[@]}" "${vols[@]}"; then echo "notation indices are up to date"; exit 0; fi
+            git add -- "${TARGETS[@]}" "${vols[@]}"
+            git commit -q -m "notation: regenerate the Annex F indices on main" \
+              -m "Written by notation-index-sync.yml (run $GITHUB_RUN_ID): bun scripts/gen-volume-indices.ts"
+            if git push -q origin HEAD:main; then echo "pushed $(git rev-parse --short HEAD)"; exit 0; fi
+            echo "main moved during try $try; starting again from the new main"
+          done
+          echo "::error::main moved during every try; the next run will sync"; exit 1
