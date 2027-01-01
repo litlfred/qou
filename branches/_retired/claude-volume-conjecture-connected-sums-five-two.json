@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-volume-conjecture-connected-sums-five-two",
+  "branch": "claude/volume-conjecture-connected-sums-five-two",
+  "pr": 21415,
+  "prClosedAt": "2027-01-01T20:56:52Z",
+  "prMerged": true,
+  "buildRecord": {
+    "builtAt": "2026-12-28T23:32:00Z",
+    "commit": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

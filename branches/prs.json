@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T20:55:13Z",
- "generatedBy": "preview-index.yml run 53197998523",
+ "generatedAt": "2027-01-01T20:58:31Z",
+ "generatedBy": "preview-index.yml run 53198529604",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -31,11 +31,6 @@
    "commit": "1a350fec742b31e2ad50444a385d68f9a58de3e6",
    "builtAt": "2026-12-28T23:35:13Z",
    "newPages": 16
-  },
-  "claude-volume-conjecture-connected-sums-five-two": {
-   "commit": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
-   "builtAt": "2026-12-28T23:32:00Z",
-   "newPages": 11
   },
   "claude-link-complement-first-homology": {
    "commit": "f4b3e1dfa063967f771bdcf71cd0b6c3676e3fc4",
@@ -95,24 +90,85 @@
  },
  "prs": [
   {
-   "number": 21415,
-   "title": "Volume conjecture: proofs for 5_2 and for connected sums",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "03d034313c350bd6aa902b617f356d87fcdae988",
-   "branch": "claude/volume-conjecture-connected-sums-five-two",
-   "updatedAt": "2027-01-01T20:54:44Z",
-   "createdAt": "2026-12-28T21:00:27Z",
+   "number": 22625,
+   "title": "The strong-coupling anchor and its scheme are one free number (Lean and paper)",
+   "stage": "ready",
+   "labels": [],
+   "head": "88638c56c0ea45ad6bccb03f58ae0c06fd28ae27",
+   "branch": "claude/strong-coupling-anchor-one-number-2027-01-01",
+   "updatedAt": "2027-01-01T20:58:01Z",
+   "createdAt": "2027-01-01T20:56:42Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgR4gMFFeS7gJFv1FQkUfkZg"
-   },
-   "preview": "claude-volume-conjecture-connected-sums-five-two"
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM9jnye2k5X2HYZvUgh5hpw1"
+   }
+  },
+  {
+   "number": 22618,
+   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
+   "stage": "draft",
+   "labels": [],
+   "head": "7a9bdba4e1b694a6fee5567f58b5450480e6d0c5",
+   "branch": "claude/strand-closing-forms-2027-01-01",
+   "updatedAt": "2027-01-01T20:57:52Z",
+   "createdAt": "2027-01-01T20:45:51Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22626,
+   "title": "Plan A, step A3: 17 citations in Volume 2 that point forward without need",
+   "stage": "draft",
+   "labels": [],
+   "head": "800a9c9bd9fb4f19b1306bf4765691384a8750ac",
+   "branch": "claude/exposition-a3-citations-volume-2-2027-01-01",
+   "updatedAt": "2027-01-01T20:57:15Z",
+   "createdAt": "2027-01-01T20:57:15Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22615,
+   "title": "Exposition plan A: drop 26 forward citations that are not used (Volumes 0 and 1)",
+   "stage": "draft",
+   "labels": [],
+   "head": "c81f12d329da2a049a79646ecf558a6fe25fe7a4",
+   "branch": "claude/exposition-a1-citations-volume-0-2027-01-01",
+   "updatedAt": "2027-01-01T20:57:13Z",
+   "createdAt": "2027-01-01T20:41:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22610,
+   "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
+   "stage": "draft",
+   "labels": [],
+   "head": "ce5a48c72fb9fbc242f7f3e3e3f71f2fb69244e0",
+   "branch": "claude/bring-consistency-corrections-2027-01-01",
+   "updatedAt": "2027-01-01T20:56:41Z",
+   "createdAt": "2027-01-01T20:31:20Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22523,
+   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
+   "stage": "ready",
+   "labels": [],
+   "head": "fd58e755aca5d3885881d074ed5e1e021947820b",
+   "branch": "claude/bond-share-pages-2027-01-01",
+   "updatedAt": "2027-01-01T20:55:47Z",
+   "createdAt": "2027-01-01T17:38:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
   },
   {
    "number": 22608,
@@ -229,33 +285,6 @@
    }
   },
   {
-   "number": 22618,
-   "title": "Closing forms of a fundamental strand: forced in degree two, not in degree three",
-   "stage": "draft",
-   "labels": [],
-   "head": "ac5593e73c3b98fee84aa46cb13c5456714bdf60",
-   "branch": "claude/strand-closing-forms-2027-01-01",
-   "updatedAt": "2027-01-01T20:45:51Z",
-   "createdAt": "2027-01-01T20:45:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22523,
-   "title": "Bond-share pages: one-cell rule becomes a definition with a proved proposition; two pages retired",
-   "stage": "ready",
-   "labels": [],
-   "head": "a4169f4850dd4705d2610f1482b39de04394b001",
-   "branch": "claude/bond-share-pages-2027-01-01",
-   "updatedAt": "2027-01-01T20:45:07Z",
-   "createdAt": "2027-01-01T17:38:55Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
-  },
-  {
    "number": 22614,
    "title": "Say what is forced and what is chosen in four nuclear model choices",
    "stage": "ready",
@@ -337,21 +366,6 @@
    "createdAt": "2027-01-01T20:25:09Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22615,
-   "title": "Exposition plan A: drop 26 forward citations that are not used (Volumes 0 and 1)",
-   "stage": "draft",
-   "labels": [],
-   "head": "c81f12d329da2a049a79646ecf558a6fe25fe7a4",
-   "branch": "claude/exposition-a1-citations-volume-0-2027-01-01",
-   "updatedAt": "2027-01-01T20:42:32Z",
-   "createdAt": "2027-01-01T20:41:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
   },
   {
    "number": 22601,
@@ -466,18 +480,6 @@
    "branch": "claude/h1e0-selected-star-tube-2027-01-01",
    "updatedAt": "2027-01-01T20:33:39Z",
    "createdAt": "2027-01-01T20:33:39Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22610,
-   "title": "Basic torus knots: one rule, genus at most 4, on both pages; figure title",
-   "stage": "draft",
-   "labels": [],
-   "head": "6d1e72dabfafb71af59e4697e8f30643e7a448de",
-   "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T20:31:20Z",
-   "createdAt": "2027-01-01T20:31:20Z",
    "author": "litlfred",
    "thread": {}
   },

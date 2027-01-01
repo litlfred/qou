@@ -21,7 +21,7 @@
     "blockedBy": "ns:blockedBy"
   },
   "@id": "./index.jsonld",
-  "prov:generatedAtTime": "2027-01-01T20:55:13Z",
+  "prov:generatedAtTime": "2027-01-01T20:58:31Z",
   "prov:wasGeneratedBy": {
     "@type": [
       "prov:Activity",
@@ -103,23 +103,6 @@
       "newPages": 16,
       "pr": 21442,
       "title": "Volume conjecture: a Lean statement with both sides defined, proved for the Borromean rings"
-    },
-    {
-      "@id": "./claude-volume-conjecture-connected-sums-five-two/",
-      "@type": [
-        "prov:Entity",
-        "PreviewGraph"
-      ],
-      "prov:wasDerivedFrom": {
-        "@id": "./claude-volume-conjecture-connected-sums-five-two/_build-record.json"
-      },
-      "slug": "claude-volume-conjecture-connected-sums-five-two",
-      "branch": "claude/volume-conjecture-connected-sums-five-two",
-      "commit": "666d3c2cd6ab8b6564a68ddaf41b3ff29583e350",
-      "builtAt": "2026-12-28T23:32:00Z",
-      "newPages": 11,
-      "pr": 21415,
-      "title": "Volume conjecture: proofs for 5_2 and for connected sums"
     },
     {
       "@id": "./claude-link-complement-first-homology/",
