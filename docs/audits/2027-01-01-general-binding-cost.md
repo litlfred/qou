@@ -105,6 +105,7 @@ So it is the cost of two independent labels, minus what is counted twice. *Lean:
 ## 2b. Schur–Weyl as the source of the chart and the colours
 
 - **Chart.** In `Y^{⊗n}` the endomorphisms are the combinations of crossings, and `Y^{⊗n} = ⊕_μ V_μ ⊗ S_μ` over shapes with at most `k` rows. So the centre average is a combination of crossings, and `k` enters only through the dimensions `D_μ`. (On main: `prop:quantum-schur-weyl-duality`; inside a universe: draft 22509.)
+- **Over any commutative ring** with `q` a unit, the endomorphisms of `Y^{⊗n}` are exactly the combinations of crossings, with no quantum integer inverted (Lean `OqMat.isHom_iff_mem_crossings`, draft #22562, not merged). So the closed trace of a word needs no field. The splitting into channels still needs more.
 - **Colours.** `V_l` is the image of an idempotent `e_l` in `Y^{⊗|l|}`. A word coloured by `l` is the cabled word on `n|l|` copies of `Y`, cut by `e_l^{⊗n}`. No object outside the powers of `Y` is needed.
 - **Pullback.** The endomorphisms of `Y^{⊗n}` and their trace are the same in the universe of `Y` alone and in `U(D)`. The chart is unchanged by a trace-preserving isomorphism (*Lean*, `isCentreChart_map`). So the cost does not depend on the other strands or on the lines.
 - **Products.** For independent strands the commutant of `(Y ⊠ Y')^{⊗n}` is the product of the two, and charts multiply (*Lean*, `isChart_mul`).
