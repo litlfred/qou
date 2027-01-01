@@ -1,4 +1,4 @@
-*For a braid word $T_w$ write $u = q^{1/2}$ and
+*For a braid word $T_w$ let $u$ satisfy $u^2 = q$ and
 $\mathrm{tr}_M(T_w, q) = p_w(u)/d_w(u)$ in lowest terms, with
 $p_w, d_w \in \mathbb{Z}[u]$. The numerator $p_w$, like every polynomial in
 $\mathbb{Z}[u]$, admits a unique finite Habiro expansion with integer
