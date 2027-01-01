@@ -13,6 +13,9 @@
   "label": "prop:quantum-weight-multiplicities",
   "kind": "proposition",
   "title": "Highest-weight modules of $\\mathcal{U}_q(\\mathfrak{g})$ have the weight multiplicities of $\\mathfrak{g}$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-group-weight-multiplicities"
+  ],
   "cites": [
     "references/rosso1988",
     "references/chari1994guide",

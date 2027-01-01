@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fake-degree-euler-parity"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9a2d44fad9aa",
+          "ts": "88919598a2b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated: matches |f_lambda(-1)| < f_lambda(1) for dim V_lambda > 1 with lambda != (2,2), and f_{(2,2)}(-1) = 2."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/wenzl-markov-trace-weights",
+    "path": "folio/meqou-foundations/quantum-observable-universes/wenzl-markov-trace-weights"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d0f06525002",
+          "ts": "9c54028df4e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.MassTheory.MarkovTraceClosedForm.markov_coefficient_iff: matches [CommRing K] GenericUnits q character-expansion equivalence for normalized hookContent products y_lambda."
+      }
+    ]
+  }
+}

@@ -137,6 +137,21 @@
         "reviewed_tree": "9ce39985504ebdd289dac555e5336846feb08157",
         "evidence": "The .md, .ts and .lean differ from main 53a6a4f216 (the parent before the #13530 merge 042ee0aac5) only by the label rename 'aether parameter' -> 'aether deformation parameter' (checked by undoing the rename and comparing byte for byte); the verdict was fresh there, so statement, narrative proof and Lean agree as reviewed.",
         "notes": "Rename-only re-review after #13530 merged (Dec 25)."
+      },
+      {
+        "field_hash": {
+          "md": "1de06d35ae72",
+          "ts": "355f6605c03a",
+          "lean": "533753851e4c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.Archimedean.golden_skew_dual_node and Vol 0 prop:bar-dual-golden-node."
       }
     ],
     "milnor-amalgamated-flow": [

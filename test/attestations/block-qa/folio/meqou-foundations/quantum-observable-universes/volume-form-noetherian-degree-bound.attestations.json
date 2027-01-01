@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/volume-form-noetherian-degree-bound",
+    "path": "folio/meqou-foundations/quantum-observable-universes/volume-form-noetherian-degree-bound"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "179cbb58aaa2",
+          "ts": "0a0fe2afe1ba"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree: matches [Nontrivial R] [IsNoetherianRing R] k <= 3 iff for q-antisymmetric volume form, k <= j+2 for distinct-letter forms, k <= 3 for n >= 3, and degree-4 Serre counterexample for n=2."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:block-energy-graded-markov-trace",
+  "kind": "proposition",
+  "title": "Graded Markov trace decomposition by block level over any commutative ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-block-energy-graded-markov-trace"
+  ],
+  "tags": [
+    "graded-trace",
+    "markov-trace",
+    "wedderburn-block",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum",
+  "text": "block-energy-graded-markov-trace.md",
+  "provenance": "authored"
+}

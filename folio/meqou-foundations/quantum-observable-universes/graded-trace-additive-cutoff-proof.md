@@ -1,0 +1,1 @@
+By item 1 of [the graded Markov trace decomposition](#prop:block-energy-graded-markov-trace), $\mathrm{tr}_{M, \ell}(x) = 0$ in $R$ for every $\ell > L$. Because $\mathrm{res} \colon R \to M$ is additive, $\mathrm{res}(0) = 0$. $\square$

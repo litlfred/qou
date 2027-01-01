@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The graded Markov trace on the energy blocks",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace",
     "papers/meqou-standard-model/blocks/def-confinement-level",
     "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
   ],

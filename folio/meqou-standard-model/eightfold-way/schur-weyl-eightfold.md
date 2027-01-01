@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The general $N$-dimensional three-fold quantum Schur--Weyl channel dimensions and rank-$3$ exclusion-channel threshold are proved in Volume 0 ([three-fold quantum Schur--Weyl channels](#meqou-foundations:prop:three-fold-quantum-schur-weyl-channels)); this Volume 2 entry applies the $N = 3$ dimensions $(10, 8, 1)$ to the eightfold-way multiplets.
+
 *Let $V$ be the $N$-dimensional vector representation of $\mathcal{U}_q(\mathfrak{gl}_N)$, with $q \in \mathbb{C}^{\times}$ not a root of unity. In the decomposition of $V^{\otimes 3}$ by
 [quantum Schur--Weyl duality](#meqou-foundations:prop:quantum-schur-weyl-duality) with $H_3(q)$, the modules labelled by
 $(3)$, $(2,1)$ and $(1^3)$ have dimensions $\binom{N+2}{3}$, $2\binom{N+1}{3}$ and $\binom{N}{3}$ and

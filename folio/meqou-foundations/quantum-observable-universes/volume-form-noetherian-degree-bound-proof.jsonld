@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-volume-form-noetherian-degree-bound",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:volume-form-noetherian-degree-bound",
+  "kind": "proof",
+  "text": "volume-form-noetherian-degree-bound-proof.md",
+  "provenance": "authored"
+}

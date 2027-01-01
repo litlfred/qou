@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Closed form for Jones-Markov $y_\\lambda$ via Wenzl Schur-element bridge ($Q = q^2$, $z_{\\mathrm{GL}} = q z$)",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-wenzl-markov-trace-weights",
     "papers/meqou-standard-model/blocks/prop-wedderburn-weight-canonical"
   ],
   "cites": [

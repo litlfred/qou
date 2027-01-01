@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The general Noetherian degree-$3$ bound for first-derivative quotients of volume forms over any commutative Noetherian ring is proved in Volume 0 ([volume-form Noetherian degree bound](#meqou-foundations:prop:volume-form-noetherian-degree-bound)); this Volume 2 entry applies $k = 3$ to the flavoured vacuum ring.
+
 Let $R$ be a nonzero commutative Noetherian ring. Let $w$ be a form of degree $k$ on $n$ letters, that is, a coefficient $w(i_1, \dots, i_k) \in R$ for each word in $x_1, \dots, x_n$. For $0 \le j \le k$ its $j$-fold derivatives are the elements
 $$
 \partial_u w = \sum_{v} w(uv)\, x_{v_1} \cdots x_{v_{k-j}} \in R\langle x_1, \dots, x_n\rangle ,

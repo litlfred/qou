@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The ring-first Wenzl Schur-element closed form for Jones--Markov trace weights $y_\lambda$ is proved in Volume 0 ([Wenzl Markov trace weights](#meqou-foundations:prop:wenzl-markov-trace-weights)).
+
 *Let $K$ be a commutative ring and let $q \in K$ be a unit such that $1 - q^m$ is a unit for every $m \neq 0$. Put $Q = q^2$. Let $\sigma_i$ be the symmetric Hecke generators, with eigenvalues $q, -q^{-1}$, let $\mathrm{tr}$ be the normalised Jones-Markov trace with $\mathrm{tr}(x\,\sigma_n) = z\,\mathrm{tr}(x)$, and let $X \in K$ satisfy*
 
 $$

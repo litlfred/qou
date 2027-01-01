@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The coinvariant Euler characteristic of $V_\\lambda$ is concentrated only for $(2,2)$",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-fake-degree-euler-parity",
     "papers/meqou-standard-model/blocks/prop-delta-lambda-dt-index-unification"
   ],
   "proofs": [

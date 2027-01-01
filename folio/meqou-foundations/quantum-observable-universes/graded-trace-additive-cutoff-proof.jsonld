@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-graded-trace-additive-cutoff",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:graded-trace-additive-cutoff",
+  "kind": "proof",
+  "text": "graded-trace-additive-cutoff-proof.md",
+  "provenance": "authored"
+}

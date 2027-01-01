@@ -24,6 +24,20 @@
         "reviewed_tree": "73fe49f935968f04b1fe8ec84147c0570c0cd9bf",
         "evidence": "lean/HeckeTemperleyLieb/BlockEnergyLevel.lean",
         "notes": "Parts 1 and 2 match the two conjuncts of graded_trace_block_sum (gradedTrace_eq_zero, sum_gradedTrace)."
+      },
+      {
+        "field_hash": {
+          "md": "4b3a42bf170c",
+          "ts": "8f6f0ec2e607"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum and Vol 0 prop:block-energy-graded-markov-trace."
       }
     ]
   }

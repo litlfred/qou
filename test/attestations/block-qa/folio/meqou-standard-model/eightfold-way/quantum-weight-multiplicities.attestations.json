@@ -24,6 +24,20 @@
         "reviewed_at": "2026-12-23T00:58:39.132Z",
         "reviewed_sha": "7c029c70e0de94dc151c23d5a2cba7c0a8b0a59a",
         "notes": "Read against QuantumWeight.quantum_weight_multiplicities clause by clause: existence, uniqueness, classification, complete reducibility, weight multiplicities, reflection invariance, tensor rule. The Lean is more general (semisimple types, any field of characteristic 0). It encodes a type-1 module as a weight module (QWt), and the g-module as the case q = 1. Review by the session that wrote the Lean, not an independent one."
+      },
+      {
+        "field_hash": {
+          "md": "fffa59bc4321",
+          "ts": "49a5263dc7be"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QuantumWeight.quantum_weight_multiplicities and Vol 0 prop:quantum-group-weight-multiplicities."
       }
     ]
   }

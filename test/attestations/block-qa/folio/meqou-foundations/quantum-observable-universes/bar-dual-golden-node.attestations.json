@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/bar-dual-golden-node",
+    "path": "folio/meqou-foundations/quantum-observable-universes/bar-dual-golden-node"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d8a6f73cc22b",
+          "ts": "914a62ffe60d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Archimedean.golden_skew_dual_node: matches qGold * qGoldDual = 1, qGoldDual = phi^2 = (3+sqrt(5))/2, Q-irreducibility of s^2 +- s - 1, and reciprocal pairing {phi^{-1}, phi}."
+      },
+      {
+        "field_hash": {
+          "md": "fb4788ac40f7",
+          "ts": "914a62ffe60d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.Archimedean.golden_skew_dual_node: matches qGold * qGoldDual = 1, qGoldDual = phi^2 = (3+sqrt(5))/2, Q-irreducibility of s^2 +- s - 1, and reciprocal pairing {phi^{-1}, phi}."
+      }
+    ]
+  }
+}

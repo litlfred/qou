@@ -143,6 +143,21 @@
         "reviewed_tree": "74e229d07af92a4837c41b11fddb4488dc17c161",
         "evidence": "markov_coefficient_iff in QOU/MassTheory/MarkovTraceClosedForm.lean, y-lambda-closed-form-wenzl-bridge.md and -proof.md",
         "notes": "Same statement: over a commutative ring with q and 1-q^m units and X(1-Q+qz)=qz, the coefficients are determined by the trace and equal the normalised hook-content product; hookContent_level gives the Schur polynomial at X=Q^r. Same route: uniqueness of the trace, weights at integer levels by adding a box, interpolation in z over the universal ring, projectors for uniqueness of the coefficients."
+      },
+      {
+        "field_hash": {
+          "md": "60544c998638",
+          "ts": "a4a929d243a6",
+          "lean": "39b237ca2191"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.MassTheory.MarkovTraceClosedForm.markov_coefficient_iff and Vol 0 prop:wenzl-markov-trace-weights."
       }
     ],
     "milnor-amalgamated-flow": [

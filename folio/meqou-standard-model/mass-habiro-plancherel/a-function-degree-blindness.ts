@@ -8,7 +8,7 @@ export default remark({
     ref: "qou:QOU.BraidsAndKnots.jetorder_valuation_cannot_force_single_degree",
     validation: "leanok",
   },
-  uses: ["prop:delta-lambda-dt-index-unification", "prop:fake-degree-euler-not-concentrated"],
+  uses: ["meqou-foundations:rem:valuation-degree-blindness", "prop:delta-lambda-dt-index-unification", "prop:fake-degree-euler-not-concentrated"],
   cites: ["macdonald1995"],
   tags: ["a-function", "fake-degree", "springer-correspondence", "delta-lambda", "limitative"],
   authorNotes: [

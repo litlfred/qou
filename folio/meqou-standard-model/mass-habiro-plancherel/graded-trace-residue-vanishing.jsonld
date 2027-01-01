@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "The residue spectral sum stops at the confinement level",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-graded-trace-additive-cutoff",
     "papers/meqou-standard-model/blocks/prop-graded-trace-block-sum"
   ],
   "tags": [

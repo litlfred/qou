@@ -1,0 +1,5 @@
+Let $\mathfrak{g}$ be a finite-dimensional semisimple Lie algebra with symmetrisable Cartan matrix $(a_{ij})$, symmetrising positive integers $(d_i)$, and Weyl group $W$, and let $q$ lie in a field $K$ of characteristic $0$ such that $q$ is not a root of unity \cite{rosso1988,lusztig1993,chari1994guide}.
+
+1. For every dominant integral weight $\lambda$, there is a unique (up to isomorphism) finite-dimensional irreducible type-$1$ $\mathcal{U}_q(\mathfrak{g})$-module $L_q(\lambda)$ of highest weight $\lambda$, and these exhaust all finite-dimensional irreducible type-$1$ modules.
+2. Every finite-dimensional type-$1$ $\mathcal{U}_q(\mathfrak{g})$-module is completely reducible.
+3. The weight multiplicities of $L_q(\lambda)$ equal those of the classical irreducible $\mathfrak{g}$-module $L(\lambda)$ (the case $q = 1$), so $L_q(\lambda)$ and $L(\lambda)$ share the same $W$-invariant formal character, and tensor products $L_q(\lambda_1) \otimes L_q(\lambda_2)$ decompose with the classical Littlewood--Richardson / Clebsch--Gordan multiplicities.

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/q-difference-coefficient-recursions",
+    "path": "folio/meqou-foundations/quantum-observable-universes/q-difference-coefficient-recursions"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "20c8f9bc7b3b",
+          "ts": "53abca7d718f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.QBeta.QDifferenceLadder.ladder_recursions: matches [CommRing R] exact (q^k-p_0)c_k identity, no constant-coefficient recursion for F(q xi)=(1-xi)F(xi), and finite-mode normalized recursion."
+      }
+    ]
+  }
+}

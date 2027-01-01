@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/valuation-degree-blindness",
+    "path": "folio/meqou-foundations/quantum-observable-universes/valuation-degree-blindness"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "26cdde89378e",
+          "ts": "22ded91fe0c2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.BraidsAndKnots.jetorder_valuation_cannot_force_single_degree: matches identical bottom degree and total dim with distinct graded Euler characteristics on non-1d blocks."
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/block-energy-graded-markov-trace",
+    "path": "folio/meqou-foundations/quantum-observable-universes/block-energy-graded-markov-trace"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "93d8cf02a767",
+          "ts": "e71a7dc67ea9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QOU.HeckeTL.BlockEnergyLevel.graded_trace_block_sum: matches [CommRing R] graded Markov trace decomposition by block level and vanishing above support level."
+      }
+    ]
+  }
+}

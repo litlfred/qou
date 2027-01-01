@@ -1,3 +1,5 @@
+> *General Volume 0 foundation:* The vanishing of every additive map on graded Markov traces above the support level is proved in Volume 0 ([graded trace additive cutoff](#meqou-foundations:prop:graded-trace-additive-cutoff)); this Volume 2 entry applies it to the Habiro residue reading.
+
 *Let $R$ be a commutative ring, and let the :refterm[confinement level]{#confinement-level} $\ell(K)$ of a closed braid $K$ with normal form $T_w$ be computed over $R$, so that a trace term counts as zero only when it is zero in $R$. Then for every additive map $\mathrm{res} \colon R \to M$ into a commutative additive monoid, and every $\ell > \ell(K)$,*
 
 $$

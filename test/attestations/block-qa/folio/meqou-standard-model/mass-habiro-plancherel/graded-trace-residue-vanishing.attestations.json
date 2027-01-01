@@ -40,6 +40,20 @@
         },
         "reviewed_tree": "56acca4d29457ffe6fb366d068d54340b27c5163",
         "evidence": "Stated for any additive map res, as map_gradedTrace_eq_zero; residue reading follows as conditional application."
+      },
+      {
+        "field_hash": {
+          "md": "2255cef8d585",
+          "ts": "643ae5407a28"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero and Vol 0 prop:graded-trace-additive-cutoff."
       }
     ]
   }

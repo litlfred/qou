@@ -1,0 +1,17 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-three-fold-quantum-schur-weyl-channels",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:three-fold-quantum-schur-weyl-channels",
+  "kind": "proof",
+  "text": "three-fold-quantum-schur-weyl-channels-proof.md",
+  "provenance": "authored"
+}

@@ -51,6 +51,20 @@
         },
         "reviewed_tree": "999d7611d7a3b08d38359371d510ef75aaef41eb",
         "evidence": "Independent review 2026-12-29: statement, narrative proof and the Lean theorem in lean.ref have the same items."
+      },
+      {
+        "field_hash": {
+          "md": "ee7446439f8c",
+          "ts": "3197eac05c72"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.BraidsAndKnots.DegreeThreeReason.derivatives_bound_degree and Vol 0 prop:volume-form-noetherian-degree-bound."
       }
     ],
     "proof-substantive": [

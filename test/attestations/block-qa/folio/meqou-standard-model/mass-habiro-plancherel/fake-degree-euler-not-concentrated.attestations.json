@@ -39,6 +39,20 @@
         },
         "reviewed_tree": "7735ce7fd8dfedf6676cfba8bfba339370a4afab",
         "notes": "Narrative matches FakeDegreeParity.lean / its Lean ref after the qou-8tjd update."
+      },
+      {
+        "field_hash": {
+          "md": "ce0e968aeeed",
+          "ts": "b3893629174d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of narrowed Vol 2 specialization against QOU.BraidsAndKnots.FakeDegreeParity.euler_tableaux_ne_concentrated and Vol 0 prop:fake-degree-euler-parity."
       }
     ]
   }

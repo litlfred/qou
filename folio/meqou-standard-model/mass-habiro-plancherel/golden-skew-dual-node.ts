@@ -24,5 +24,5 @@ export default proposition({
     ref: "qou:QOU.Archimedean.golden_skew_dual_node",
     validation: "leanok",
   },
-  uses: ["rem:golden-ratio-degeneration"],
+  uses: ["meqou-foundations:prop:bar-dual-golden-node", "rem:golden-ratio-degeneration"],
 });

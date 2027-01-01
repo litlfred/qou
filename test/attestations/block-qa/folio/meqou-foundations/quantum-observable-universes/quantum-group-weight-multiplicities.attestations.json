@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/quantum-group-weight-multiplicities",
+    "path": "folio/meqou-foundations/quantum-observable-universes/quantum-group-weight-multiplicities"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3e685b328f61",
+          "ts": "35cb580b2a11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-2-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification against QuantumWeight.quantum_weight_multiplicities: matches highest-weight classification, complete reducibility, and classical weight-multiplicity & tensor-product equality for U_q(g) at non-root-of-unity q in char 0."
+      }
+    ]
+  }
+}

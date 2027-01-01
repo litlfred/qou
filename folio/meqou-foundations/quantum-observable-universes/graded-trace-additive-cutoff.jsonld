@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-graded-trace-additive-cutoff",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:graded-trace-additive-cutoff",
+  "kind": "proposition",
+  "title": "Vanishing of every additive functional on graded Markov traces above the support level",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-block-energy-graded-markov-trace"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-graded-trace-additive-cutoff"
+  ],
+  "tags": [
+    "graded-trace",
+    "finiteness",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.HeckeTL.BlockEnergyLevel.map_gradedTrace_eq_zero",
+  "text": "graded-trace-additive-cutoff.md",
+  "provenance": "authored"
+}
