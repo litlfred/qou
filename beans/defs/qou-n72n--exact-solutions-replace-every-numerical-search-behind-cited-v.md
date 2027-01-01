@@ -9,8 +9,8 @@ tags:
     - exact-solutions
     - compute-accuracy
 created_at: 2026-12-11T05:08:17Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-stm0
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-sdx0
 ---
 
 Owner, 2026-12-11, verbatim: "bean to find exact solutions".

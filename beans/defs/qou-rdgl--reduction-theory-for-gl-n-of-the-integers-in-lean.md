@@ -7,8 +7,8 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-22T23:07:54Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg5
 ---
 
 Part 5 of the list on qou-g7f9 (Borel's rank theorem, issue #17599). Interface agreed with the lead thread; the torus coordinates and all constants stay explicit, because Borel's growth conditions on forms need them.

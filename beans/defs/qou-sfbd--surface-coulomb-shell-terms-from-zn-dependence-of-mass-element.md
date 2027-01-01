@@ -6,8 +6,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-15T11:50:00Z
-updated_at: 2026-12-27T17:14:03Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g2
 ---
 
 Opened by thread "Formalise the mass categorical descent" after the owner asked (2026-12-15 11:35Z) "what to do about tension?" — the tension being that the old reading placed surface, Coulomb, exchange and shell terms in the commutator sector, which PR #14577 proves silent for all trace readouts. Not started; nothing enters the paper without a card.

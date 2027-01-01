@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:32Z
-updated_at: 2026-12-07T23:43:32Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg1
 targets:
     - 'conj:per-nucleon-port-budget'
 ---

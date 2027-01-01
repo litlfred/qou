@@ -9,8 +9,8 @@ tags:
     - lean-strangler
     - base-ring
 created_at: 2026-12-23T11:15:00Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg4
 ---
 
 PR 18168 adds 68 Lean files (BringGenus, Plucker, RiemannHurwitz, BringTritangent*) with field binders: 82 base-ring crossings (67 field-class, 15 field-tactic) and 66 new post-transcription modules.

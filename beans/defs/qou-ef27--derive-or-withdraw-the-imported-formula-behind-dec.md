@@ -10,9 +10,9 @@ tags:
     - external-formula
     - derivation-gap
     - unstaffed
-parent: qou-ef00
+parent: qou-efd2
 created_at: 2026-12-31T15:45:00Z
-updated_at: 2026-12-31T15:45:00Z
+updated_at: 2027-01-01T05:05:00Z
 ---
 
 Owner, 2026-12-30, verbatim: *"imported formulas need to be tracked and derived."*

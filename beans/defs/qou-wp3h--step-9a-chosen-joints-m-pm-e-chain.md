@@ -9,8 +9,8 @@ tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-10-04T15:09:58Z
-updated_at: 2026-11-27T14:18:49Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-myts
 ---
 
 Sub-epic P1.9A of PROGRAM: L2 at 1 ppQ (mass and binding accuracy) (work-plan reorganisation 2026-10-04).

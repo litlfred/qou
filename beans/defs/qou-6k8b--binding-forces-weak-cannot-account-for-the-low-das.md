@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-08T21:46:35Z
-updated_at: 2026-12-22T11:47:39Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g3
 ---
 
 Asked whether the weak force is a missing binding term. Analysed all four contributions against the measured low-dashboard misses.

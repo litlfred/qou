@@ -8,8 +8,8 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg3
 ---
 
 Options doc section 5b, which supersedes 3a on the owner ruling of 18:21Z: "Not the icosahedron. Rather the stellated dodecahedron". The probe computations/probes/icosahedral_volume/small_stellated_120cell.py gives counts 120/1200/720/120, chi -480, numerical density 4, and stabilizers 120/12/20/120. Next: an exact (non-floating) density proof, and how the 4-fold covering enters the q-tower (4a). The cell stabilizer is A5 x C2, not S5.

@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-10-10T07:01:20Z
-updated_at: 2026-12-07T15:55:00Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avtq
 ---
 
 Arc-level container created 2026-10-10 on owner instruction ("reorganize this Arc within

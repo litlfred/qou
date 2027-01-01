@@ -2,13 +2,13 @@
 # qou-0qmr
 $schema: bean/1.0.0
 title: A=4 / mu_4 helium interface operator
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T00:53:31Z
-updated_at: 2026-11-29T10:26:40Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -59,3 +59,7 @@ touch the walled magnitude. That is the honest next step here, if this bean is w
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `scrapped`. Already-walled duplicate (`Corpus-grep result 2026-08-07: the obvious attack is already WALLED — do not re-run it`). Formalized in `folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/A4InterfaceMagnitude.lean`; open scalar gap stays in `qou-foh0`.

@@ -2,14 +2,14 @@
 # qou-i5d7
 $schema: bean/1.0.0
 title: Re-open a coordinating branch/ledger owner for the fragmented bk-crossing binding arc
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-03T15:53:59Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -26,3 +26,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `scrapped`. Obsolete 2026-09-03 temporary branch-coordination bean for the fragmented `bk-crossing` arc; superseded by the consolidated `qou-v2om` hierarchy.

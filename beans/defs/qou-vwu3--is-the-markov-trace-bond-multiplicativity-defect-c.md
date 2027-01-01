@@ -2,13 +2,13 @@
 # qou-vwu3
 $schema: bean/1.0.0
 title: Is the Markov-trace bond-multiplicativity defect CHARGE-sensitive? The n=4 cross term is derived on BARE generators; the production bonds are charge-dressed
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T17:46:48Z
-updated_at: 2026-12-14T23:53:07Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -304,3 +304,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
 This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Question answered and landed on `origin/main`: `computations/probes/dressed_interleaved_cross_term_charge_parity_probe.py` (11/11) and `folio/quantum-observable-universe/lean/QOU/MassTheory/BondChannelTzParity.lean`.

@@ -7,8 +7,8 @@ type: task
 tags:
     - lean-formalisation
 created_at: 2026-12-23T01:09:49Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg5
 targets:
     - 'prop:borel-partial-resolution'
 ---

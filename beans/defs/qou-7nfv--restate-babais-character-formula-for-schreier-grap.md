@@ -8,8 +8,8 @@ priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T16:10:09Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg1
 ---
 
 From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). R2. Babai, JCTB 27 (1979) 180-189. Explains why spec is indexed by S5 x C2 types; transfers to dual, medial and Hashimoto operators.

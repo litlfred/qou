@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:22Z
-updated_at: 2026-11-29T10:25:46Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 ---
 
 Extracted 2026-10-04 from the prose of session log `qou-9ot5` (work had no bean).

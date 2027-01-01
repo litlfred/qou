@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:22:59Z
-updated_at: 2026-11-29T10:23:32Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 ---
 
 Formalize-first session (branch claude/a4-interface-magnitude-2026-08-02) reduced the A=4 >=4-body magnitude to a SINGLE under-determined scalar m (per-pair bond magnitude) in (0,1/sqrt5).

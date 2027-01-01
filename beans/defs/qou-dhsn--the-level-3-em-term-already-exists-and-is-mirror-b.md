@@ -2,13 +2,13 @@
 # qou-dhsn
 $schema: bean/1.0.0
 title: The level-3 EM term already exists and is mirror-blind; crossing counts are affine so no Coulomb term can be built from them
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:35:18Z
-updated_at: 2026-11-29T10:26:07Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 targets:
     - 'def:crossing-energy'
@@ -104,3 +104,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). PR #8255 closed unmerged; statement stands as a no-go note, open for the owner to accept or scrap. Grouped under Theme C (Coulomb radius and shape).
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. No-go measurement record complete (crossing counts are affine so no Coulomb term can be built from them; production Coulomb moved to `coulomb_energy_mev`).

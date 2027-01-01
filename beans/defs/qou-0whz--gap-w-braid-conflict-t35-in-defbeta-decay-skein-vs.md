@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-12-22T16:50:34Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg4
 targets:
     - 'def:beta-decay-skein'
     - 'thm:hoefsmit-ew-cell-content'

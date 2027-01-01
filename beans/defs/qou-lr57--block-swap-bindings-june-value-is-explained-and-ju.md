@@ -2,13 +2,13 @@
 # qou-lr57
 $schema: bean/1.0.0
 title: block_swap_binding's June value is explained — and June's y_lambda table violated the two-row cap by 7%
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-27T06:21:30Z
-updated_at: 2026-11-29T10:25:22Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -88,3 +88,7 @@ commits back to 2026-03-12); the default just does not show it.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Historical provenance question fully answered (June `y_lambda` table pre-`acfc4fb2b8` reproduced the 3.3x move to 7 sig figs and violated the two-row cap). No open action remains.

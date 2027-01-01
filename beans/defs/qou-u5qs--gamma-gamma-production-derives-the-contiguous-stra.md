@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T19:44:28Z
-updated_at: 2026-12-14T23:51:08Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 ---
 
 ## 2026-09-14 — the measurement (probe 15/15, exact combinatorics, read-only)

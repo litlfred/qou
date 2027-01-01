@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T09:38:29Z
-updated_at: 2026-11-29T10:24:26Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg1
 ---
 
 **PR #4567 finding.** 5₂ (chiral, 3×3 Stokes block) splits the DT spectrum

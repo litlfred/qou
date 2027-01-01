@@ -9,11 +9,11 @@ tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-22T23:46:34Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T05:05:00Z
 targets:
     - 'prop:euler-char-stability'
     - 'lem:unit-tangent-euler-number'
-parent: qou-pcit
+parent: qou-pcg5
 ---
 
 Shared Lean core for the two statements that stay cited after qou-e4fb and qou-n0wz closed on their finite models: the multiplicativity of the Euler characteristic for the smooth sphere bundle in `prop:euler-char-stability` (via Mayer–Vietoris over a finite trivialising cover), and the Euler number of the tangent bundle of a smooth closed surface in `lem:unit-tangent-euler-number` (via the Gysin sequence). Route comparison: `/mnt/project-files/milestone-drain-2026-12-22/round5/temporary-results/ALLOCATION.md`, section "Route comparison for the triangulation row". Mathlib defines singular homology but proves none of these.

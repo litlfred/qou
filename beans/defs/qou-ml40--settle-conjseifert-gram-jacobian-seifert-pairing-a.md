@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:44:42Z
-updated_at: 2026-12-07T23:44:42Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg4
 targets:
     - 'conj:seifert-gram-jacobian'
 ---

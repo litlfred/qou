@@ -9,8 +9,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:39:25Z
-updated_at: 2026-12-22T16:05:00Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg1
 targets:
     - 'conj:linear-spectral-measure'
 ---

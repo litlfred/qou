@@ -8,8 +8,8 @@ priority: high
 tags:
     - graph-theory
 created_at: 2026-11-29T19:45:00Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg3
 targets:
     - 'prop:operator-selection-lp'
     - 'rem:waist-pairing-bridge'

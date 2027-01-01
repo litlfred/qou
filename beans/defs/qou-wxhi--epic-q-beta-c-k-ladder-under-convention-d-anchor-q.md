@@ -8,8 +8,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-15T17:33:01Z
-updated_at: 2026-11-27T14:18:50Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avtq
 ---
 
 Epic opened 2026-11-15 on owner request (project thread "Re-derive the c_k ladder under convention D").

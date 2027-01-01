@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:36:22Z
-updated_at: 2026-12-25T15:30:00Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg4
 targets:
     - 'conj:em-coupling-form-b-additive'
 ---

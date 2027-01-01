@@ -7,8 +7,8 @@ type: epic
 tags:
     - reorg-2026-10-04
 created_at: 2026-10-04T15:10:06Z
-updated_at: 2026-12-25T14:06:17Z
-parent: qou-rtxm
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-59vq
 ---
 
 Sub-epic P3.SN of Lean / Mathlib foundations (work-plan reorganisation 2026-10-04).

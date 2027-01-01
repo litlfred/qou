@@ -9,7 +9,7 @@ tags:
     - lean-hierarchy
     - lcc
 created_at: 2026-12-28T01:32:09Z
-updated_at: 2026-12-30T13:05:00Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-5vkl
 ---
 
@@ -94,3 +94,13 @@ Across the live placement plan (`211` movable modules held back because they imp
 - **Active Open-PR Disjointness Map (`0` active `MathlibContrib` batch PRs on `litlfred/mathlib4` or `litlfred/qou`):**
   - `litlfred/mathlib4`: only `#34` (`module-pages` doc pilot).
   - `litlfred/qou` Lean-touching open PRs to stay disjoint from: `#21703` (`4` `ElectricalNetworks` ring-first restatements), `#21707` (`MathlibExt/SL2ClebschGordan` case-collision fix), `#21721` (`speculative-open-problems` `lean.ref` repairs), `#21731` (`lean-validation-sync.py` `MathlibContrib` support), `#21540` (`5` `Transcendental` splits).
+
+## Sub-Epic Organization (2027-01-01)
+
+Per owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all flat direct open children remain open with exact IDs intact under thematic sub-epics:
+
+| Sub-Epic | Open Children | Domain |
+|---|---:|---|
+| `qou-tcg1` | 3 | Lean refactor: Core/Mathlib4 extraction & electrical modules |
+| `qou-tcg2` | 17 | Citation-support audit findings: Samples 10..25 & QOU/Speculations audit |
+| `qou-tcg3` | 15 | Citation-support audit findings: Samples 26..40 |

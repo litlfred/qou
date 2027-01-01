@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-07T18:26:48Z
-updated_at: 2026-12-24T00:50:54Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g3
 ---
 
 Owner 2026-09-07: 'fixing binding where most of the gap is shape'. State (docs/audits/2026-09-04-binding-law-options-decision-frame.md, 2026-09-05-binding-law-arc-synthesis.md, 2026-09-07-1ppq-reanalysis §2b/§5.3): additive law B = E₀·log(tr_M(free)/tr_M(atom)) adopted (Option B); scale freedom 0.99 %, residual band 22.5 % — shape residual is 22.7× the scale freedom. Joint fit of the residual shape gives symmetry : surface : Coulomb ≈ 3 : 1.8 : 1, symmetry energy leads (corr −0.804 vs surface −0.178). Derived isospin coefficient κ = +2(q₀−1) = +0.2200 has the WRONG SIGN (data ≈ −0.15); layout-free bond counting (1.181) beats every isospin-resolved variant. Lean already: QOU/Hecke/SymmetrySignAmGm.lean (symmetry sign is AM-vs-GM; equal-weight p–n bond always wrong-signed; crossing weight 1/(q²+1) < ½), BindingExtensivity.lean, CoordinationSaturation, ChainBondOrderDependence, BodyOrderRecurrenceDepth, MayerThreeBodySign. Pruned: complete graph, linear chain, per-block Δ_λ reweighting (qou-bmz8 ℓ¹ ceiling). Task: formalize-first — what edge set / bond weighting does the braid geometry FORCE, and does it produce a negative-signed (N−Z)² term with no new constant? Anti-fit: the SEMF coefficients are targets to check against, never to search on. Honest negative is a result.

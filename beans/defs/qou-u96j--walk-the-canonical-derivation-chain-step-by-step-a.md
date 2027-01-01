@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T07:49:59Z
-updated_at: 2026-12-05T09:30:00Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g6
 targets:
     - 'rem:markov-axioms-primitive'
     - 'lem:feynman-eigenbasis-decomposition'

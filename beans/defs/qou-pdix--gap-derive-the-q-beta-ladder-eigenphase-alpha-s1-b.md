@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-22T15:35:20Z
-updated_at: 2026-12-23T02:33:47Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg1
 targets:
     - 'prop:q-beta-cos-resummation'
     - 'prop:beta-decay-transfer-matrix'

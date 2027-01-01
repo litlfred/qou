@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T11:44:24Z
-updated_at: 2026-12-04T17:57:17Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 ---
 
 # The only option that ANSWERS the question rather than choosing

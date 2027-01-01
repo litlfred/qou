@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T12:46:31Z
-updated_at: 2026-12-22T10:36:41Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg1
 blocked_by:
     - qou-cds1
 ---

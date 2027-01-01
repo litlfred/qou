@@ -2,13 +2,13 @@
 # qou-tower
 $schema: bean/1.0.0
 title: 'There is no tower: the production chain reduces every nucleus to the same 6 dims'
-status: todo
+status: scrapped
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T00:00:00Z
-updated_at: 2026-12-14T23:53:03Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 targets:
     - 'prop:gb-spectral-sequence'
@@ -758,3 +758,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
 This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)
+
+## Triage Closeout (2027-01-01)
+
+Status set to `scrapped`. Obsolete finding on retired `H_3` Gröbner–Shirshov chain normal form (`computations/probes/gamma_chain_tower_magic_probe.py` landed on `origin/main`); active binding derivation work continues under `qou-h7mh`, `qou-sfbd`, `qou-qve5`.

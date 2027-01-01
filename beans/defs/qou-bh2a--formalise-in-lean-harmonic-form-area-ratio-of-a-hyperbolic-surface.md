@@ -9,9 +9,9 @@ tags:
     - result-completeness
     - lean-formalisation
     - provedin-citation
-parent: qou-pcit
+parent: qou-pcg4
 created_at: 2026-12-28T01:15:00Z
-updated_at: 2026-12-28T01:15:00Z
+updated_at: 2027-01-01T05:05:00Z
 targets:
     - 'prop:bring-harmonic-area-ratio'
 ---

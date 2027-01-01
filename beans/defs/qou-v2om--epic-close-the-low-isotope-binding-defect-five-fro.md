@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-08-26T03:37:39Z
-updated_at: 2026-12-01T22:32:54Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-10v9
 ---
 
@@ -96,3 +96,16 @@ Claimed 2026-11-23 by claude/w4-colour-reconn-stokes-aomega-20261123 (Worker 16,
   5. **`PR #10804`** (`749e4fd25a50` -> **`18df0a5863fc68a115f8e8324888c0c24a0f55d9`**): Child D `qou-94jv` `completed` (`whole_nucleus_weight_state_probe` $K_3/K_4$ loop routing + `owner-rulings.md` rescue; follow-up Child G `qou-rmkn` minted).
   6. **`PR #10824`** (`17e4fbc0312e` -> **`eabac6f6f8347f6492b4df4f7f048b43bcbb1878`**): `/en/beans/` & `/en/accuracy/` link fixes.
   7. **`PR #10825`** (`1b18de02c6bd` -> **`b592952fd42fb7beef15ee3a6f8338ed088acd8b`**): Child E `qou-bb5h` `completed` (`GammaGammaEndpointSelection.lean` & Hopf meson $\sigma_0^{\pm 2}$; superseded draft `#10153` closed). All 6 initial child beans (`A..F`) of `qou-ijm3` are now `completed`!
+
+## Sub-Epic Organization (2027-01-01)
+
+Tier-1 evidence-based triage completed on `2027-01-01`: `150 -> 129` open descendants (`15 completed`, `6 scrapped`, `0` false closures). Surviving open children are grouped under 6 thematic sub-epics below (`qou-8p6w` remains a direct active sub-epic with its 3 `2026-12-31` items; `qou-8ffl` and `qou-uhx0` are also nested under `qou-v2om`).
+
+| Sub-Epic | Open Children | Domain |
+|---|---:|---|
+| `qou-v2g1` | 26 | Binding front: Delta_lambda magnitude, A=2..4 deuteron/triton/4He & two-row stratum |
+| `qou-v2g2` | 24 | Binding front: Many-body cumulants (b3, b4), cluster/halo geometry & coordination |
+| `qou-v2g3` | 16 | Binding front: Isospin, asymmetry, pairing, shell/spin-orbit & Coulomb shape |
+| `qou-v2g4` | 22 | Binding front: q-Difference kernel R(q,x), resurgence, Stokes & Ptolemy/Bring geometry |
+| `qou-v2g5` | 21 | Binding front: Magnus engine, braid/Hecke selection (gamma-gamma/SDP) & framing |
+| `qou-v2g6` | 16 | Binding front: Compute hygiene, legacy wiring & exposition/scope cleanup |

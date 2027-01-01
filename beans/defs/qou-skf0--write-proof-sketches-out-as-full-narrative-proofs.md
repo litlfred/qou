@@ -9,8 +9,8 @@ tags:
     - narrative-proof
     - proof-sketch
 created_at: 2026-12-18T18:55:00Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-lpep
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-uisz
 ---
 
 Owner, 2026-12-18 (thread "Add proof sketch and Lean-verified labels"): *"dispatch agent to work sketches -> full proofs. put in appropriate milestone"*. Milestone qou-lpep (Exposition & paper), epic qou-uisz (Fill missing narrative proofs).

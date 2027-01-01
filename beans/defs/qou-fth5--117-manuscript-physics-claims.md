@@ -10,8 +10,8 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-24T06:44:05Z
-updated_at: 2026-10-04T15:26:04Z
-parent: qou-mub3
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mbg4
 ---
 
 Physics derivations. Domain-specific.

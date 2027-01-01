@@ -10,10 +10,10 @@ tags:
     - identification
     - neutron-proton
     - unstaffed
-parent: qou-ef00
+parent: qou-efd4
 related: [qou-ef87, qou-y4ay]
 created_at: 2027-01-01T03:40:00Z
-updated_at: 2027-01-01T03:40:00Z
+updated_at: 2027-01-01T05:05:00Z
 ---
 
 Split out of qou-y4ay (Cottingham half) on the swarm manager's instruction, 2027-01-01.

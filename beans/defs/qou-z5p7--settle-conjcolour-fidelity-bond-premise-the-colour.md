@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:34:08Z
-updated_at: 2026-12-07T23:34:08Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg1
 ---
 
 Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/colour-fidelity-bond-premise.ts` (conj:colour-fidelity-bond-premise, "The colour-fidelity bond premise"). Lean carrier: `QOU.Nuclear.NuclearBindingConjectures.ColourFidelityBondPremise`.

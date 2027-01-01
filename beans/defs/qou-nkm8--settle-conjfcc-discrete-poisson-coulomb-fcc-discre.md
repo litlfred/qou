@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:37:18Z
-updated_at: 2026-12-22T10:37:10Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg2
 targets:
     - 'conj:fcc-discrete-poisson-coulomb'
     - 'conj:bohr-radius-categorical'

@@ -5,8 +5,8 @@ title: 'GAP: no pairing term in production binding (residual ~ +10/sqrt(A) MeV)'
 status: todo
 type: task
 created_at: 2026-12-04T06:50:22Z
-updated_at: 2026-12-26T12:45:00Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g3
 targets:
     - 'conj:t1-interface-pairing'
 ---

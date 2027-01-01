@@ -7,8 +7,8 @@ type: epic
 tags:
     - migration
 created_at: 2026-10-04T16:35:38Z
-updated_at: 2026-12-03T14:30:00Z
-parent: qou-5vkl
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-n4r9
 ---
 
 QA sidecars split into qa-reports results and attestations; library and docs declared; derived indexes checked for unique statements. Source: CONTENT and REST analyses 2026-10-04.

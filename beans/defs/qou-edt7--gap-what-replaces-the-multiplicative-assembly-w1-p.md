@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T03:16:24Z
-updated_at: 2026-12-14T23:53:06Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g2
 ---
 
 Opened 2026-08-30 after #6059 merged (207ee81f). The merged tranche 3 named the

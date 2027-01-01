@@ -9,8 +9,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-13T16:07:28Z
-updated_at: 2026-12-22T11:26:45Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg2
 ---
 
 

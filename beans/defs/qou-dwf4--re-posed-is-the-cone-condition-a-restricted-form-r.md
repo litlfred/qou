@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-31T03:18:55Z
-updated_at: 2026-11-29T10:26:49Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 targets:
     - 'prop:toffoli-lp-stability'
     - 'rem:markov-z-reconciliation'

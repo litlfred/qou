@@ -6,8 +6,8 @@ status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:45Z
-updated_at: 2026-12-22T09:31:05Z
-parent: qou-rtxm
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-ncxf
 blocking:
     - qou-xip2
 targets:

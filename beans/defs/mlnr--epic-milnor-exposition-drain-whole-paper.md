@@ -8,8 +8,8 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-06T11:10:00Z
-updated_at: 2026-10-04T15:46:33Z
-parent: qou-mub3
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mbg1
 ---
 
 Owner directive: "do all chapters" — bring every narrative `.md` block up to

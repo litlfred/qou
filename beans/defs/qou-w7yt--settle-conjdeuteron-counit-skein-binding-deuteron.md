@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:35:06Z
-updated_at: 2026-12-07T23:35:06Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg3
 targets:
     - 'conj:deuteron-counit-skein-binding'
 ---

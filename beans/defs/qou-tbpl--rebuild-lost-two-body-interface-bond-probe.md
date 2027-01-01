@@ -9,8 +9,8 @@ tags:
     - compute
     - provenance
 created_at: 2026-10-13T14:10:00Z
-updated_at: 2026-11-29T10:24:19Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g6
 ---
 
 Owner ruling 2026-10-13 (option 1, "delete + bean"): the producer

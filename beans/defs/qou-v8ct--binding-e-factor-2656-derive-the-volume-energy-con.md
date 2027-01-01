@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T18:27:14Z
-updated_at: 2026-12-15T16:20:00Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 targets:
     - 'rem:energy-scale-planck'
 ---

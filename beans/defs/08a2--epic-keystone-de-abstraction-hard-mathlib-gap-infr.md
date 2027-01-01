@@ -9,8 +9,8 @@ tags:
     - keystone-infra
     - lean
 created_at: 2026-06-25T17:06:53Z
-updated_at: 2026-12-03T14:30:00Z
-parent: qou-rtxm
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dxbw
 ---
 
 Make the still-abstracted keystone §3b classes (post #2791/#2797) genuinely faithful. Corpus-grep (2026-06-25) found QOU already has substantial Lean infra (IwahoriHecke/*, MathlibExt/Q*, BraidKnot/Cl3Zeta5OrbitSum, BringTrilog*, BraidLinkTypes, ζ5/Goncharov), so most work is WIRING keystones to existing infra; only geometric-Langlands / motivic-Galois / Jones-polynomial are genuinely research-grade. Cached Mathlib: YoungDiagram, PresentedGroup, RootsOfUnity+IsPrimitiveRoot, Complex.Circle, Nat.Choose.

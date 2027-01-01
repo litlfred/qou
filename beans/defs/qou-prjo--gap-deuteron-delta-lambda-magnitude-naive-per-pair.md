@@ -10,8 +10,8 @@ tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-08-02T19:09:10Z
-updated_at: 2026-12-15T12:56:48Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 targets:
     - 'prop:ground-state-ordering'
 ---

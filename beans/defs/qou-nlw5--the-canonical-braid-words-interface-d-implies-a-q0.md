@@ -2,13 +2,13 @@
 # qou-nlw5
 $schema: bean/1.0.0
 title: The canonical braid word's interface d implies a q0 matching NEITHER pin — 7.2e-5 off both
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-26T04:15:44Z
-updated_at: 2026-11-29T10:23:31Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -85,3 +85,7 @@ Was in-progress with no bean update since 2026-08-26 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Measurement record complete (2026-08-26: verified `computations/interface_composition.py` guard is not buggy; mismatch diagnosed). No remaining action.

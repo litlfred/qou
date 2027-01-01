@@ -9,8 +9,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:34:39Z
-updated_at: 2026-12-26T16:13:34Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg4
 targets:
     - 'conj:decay-energy-scale'
 ---

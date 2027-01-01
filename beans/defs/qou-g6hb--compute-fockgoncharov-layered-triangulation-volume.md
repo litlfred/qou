@@ -8,8 +8,8 @@ priority: deferred
 tags:
     - graph-theory
 created_at: 2026-11-29T17:10:49Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg3
 ---
 
 Shear coordinates on the punctured disc give exact algebraic shape parameters for pseudo-Anosov braid mapping tori. Possible exact-arithmetic route to hyperbolic volumes of qou braid words; separate from Bring's closed surface. Speculative applicability.

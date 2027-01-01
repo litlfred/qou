@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-08-26T04:22:51Z
-updated_at: 2026-11-27T14:18:26Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-10v9
 ---
 
@@ -187,3 +187,14 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 - **`qou-dq2q` (absorbing `qou-ynff`, `qou-5gh6`, `qou-7lim`, `qou-ized`, `status: in-progress`):** Computed exact closed-form bar-odd resolvent projections over $K_{5_2}$ ($\Delta = -23$, $\mathbb{Q}(\sqrt{-23})$) and Masbaum cyclotomic-coefficient-asymmetry ratios (`computations/qbeta/five_two_disc_neg23_cyclotomic_asymmetry_probe.py`, `computations/qbeta/five-two-disc-neg23-cyclotomic-asymmetry.witness.json`) and formalized 8 sorry-free theorems in `QOU/QBeta/FiveTwoSumRuleIntegrand.lean`.
 - **`qou-0e66` (absorbing `qou-t7az`, `status: in-progress`):** Formalized the written negative and 4 structural obstructions (`mcphailSnyder_archimedean_bridge_exclusion`) in `QOU/QBeta/McPhailSnyderBridgeExclusion.lean`.
 - **`qou-6tdg` (`status: in-progress`):** Completed the §§0–10 currency and notation-disambiguation pass on `docs/canonical-derivation-cheat-sheet.md` (added `§0.1 Notation Disambiguation Table`).
+
+## Sub-Epic Organization (2027-01-01)
+
+Per owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all flat direct open children remain open with exact IDs intact under thematic sub-epics:
+
+| Sub-Epic | Open Children | Domain |
+|---|---:|---|
+| `qou-avg1` | 8 | Attack-vector queue: Q_beta c3 ladder, bar-parity & eigenphase |
+| `qou-avg2` | 7 | Attack-vector queue: Stokes constants (A_omega), DT counts & Habiro modularity |
+| `qou-avg3` | 4 | Attack-vector queue: Cusp shape, boost & E0 tower |
+| `qou-avg4` | 3 | Attack-vector queue: Braid words, flavour split & GS infrastructure |

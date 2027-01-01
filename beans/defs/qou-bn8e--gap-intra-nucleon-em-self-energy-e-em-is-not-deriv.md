@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T10:36:54Z
-updated_at: 2026-11-29T10:26:37Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g3
 targets:
     - 'rem:isospin-mass-split-em-localisation'
     - 'prop:crystal-isospin-degeneracy'

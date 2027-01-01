@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-09-14T20:06:19Z
-updated_at: 2026-11-29T10:23:18Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g6
 targets:
     - 'prop:gb-spectral-sequence'
     - 'def:confinement-level'

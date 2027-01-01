@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - provedin-citation
 created_at: 2026-12-11T14:40:00Z
-updated_at: 2026-12-19T14:40:00Z
+updated_at: 2027-01-01T05:05:00Z
 related: [qou-h0v1, qou-rbib]
 parent: qou-rtxm
 targets:
@@ -143,3 +143,15 @@ Two files claimed id `qou-pcit` (both the same epic, filed 2026-12-11 and 2026-1
 > Children: qou-vaxh, qou-eocf, qou-lxvm, qou-n7c8, and one bean per provedIn block that named none (filed 2026-12-12). Related: qou-mr0u, qou-rbib, qou-qy9v.
 
 Open follow-up: both sessions filed per-block children, so some blocks have two child beans (e.g. `qou-37dd` and `qou-9aj2`, Markov theorem). Not merged here; reconcile through qou-bstl.
+
+## Sub-Epic Organization (2027-01-01)
+
+Per owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all flat direct open children remain open with exact IDs intact under thematic sub-epics:
+
+| Sub-Epic | Open Children | Domain |
+|---|---:|---|
+| `qou-pcg1` | 26 | Cited Lean formalisation: One-theorem-per-page sweeps (elvo..elwo) |
+| `qou-pcg2` | 18 | Cited Lean formalisation: Open page proofs & remarks (elwp..elxg) |
+| `qou-pcg3` | 23 | Cited Lean formalisation: SU(2), Hecke, torus knots & surreals (elxh..elyd) |
+| `qou-pcg4` | 6 | Cited Lean formalisation: Bring surface, hyperbolic volume & geometry |
+| `qou-pcg5` | 8 | Cited Lean formalisation: Algebraic foundations, crystals, homology & number fields |

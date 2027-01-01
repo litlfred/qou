@@ -8,8 +8,8 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T11:52:20Z
-updated_at: 2026-11-29T10:25:18Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g4
 ---
 
 OPENED 2026-09-06 from the owner proposal: "if we fix on brings, then every

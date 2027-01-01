@@ -7,8 +7,8 @@ type: epic
 tags:
     - migration
 created_at: 2026-10-04T16:35:38Z
-updated_at: 2026-12-03T14:30:00Z
-parent: qou-5vkl
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-n4r9
 ---
 
 qou skills become a declared skills graph with overlays on folio-assistant skills; owner rulings become nodes; AGENTS.md becomes a bootstrap pointer. Source: SKILLS2 analysis 2026-10-04.

@@ -7,8 +7,8 @@ type: epic
 tags:
     - migration
 created_at: 2026-10-04T16:35:37Z
-updated_at: 2026-12-03T14:30:00Z
-parent: qou-5vkl
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-n4r9
 ---
 
 Every lean.ref lands in a CI-built Lake target by lakefile edits only; no .lean file is changed. Source: LEANNODES analysis 2026-10-04 (938 sibling files, 654/1,309 lean.refs compiled today).

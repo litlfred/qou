@@ -2,14 +2,14 @@
 # qou-bmz8
 $schema: bean/1.0.0
 title: The ell-1 binding ceiling bounds exactly the CENTRE of H_n, not the family tr_M(.w) — qou-fvzm's 'not a Hecke-trace object at all' is broader than its evidence
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - needs-owner
 created_at: 2026-09-02T21:56:13Z
-updated_at: 2026-12-22T17:44:51Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -442,3 +442,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-22 — ceiling values refreshed (https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 l1-ceiling-d-frame-remeasure.json re-run on main (PR litlfred/qou#17446). The D-frame ceilings quoted above (0.5661 / 0.3604 / 0.6925 / 0.4335) were stale: since the qou-92u9 chi-cache regen (0a03025fe44) they are deuteron 0.1469, tritium 0.0692, 3He 0.1037, 4He 0.0440 (C frame 0.147 / 0.064 / 0.092 / 0.053). The ceiling is still < 1 everywhere, with more margin.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Scope correction complete and updated post chi-cache regeneration (`0a03025fe44`, PR #17446: D-frame ceilings `< 1` everywhere with margin).

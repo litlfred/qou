@@ -8,8 +8,8 @@ priority: high
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-zfm0
 ---
 
 Dataset: HITRAN2024 via HAPI (registration). Observables: overtone/fundamental ratios, nu1/nu3, nu2/nu1, isotopologue

@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T04:34:20Z
-updated_at: 2026-12-30T11:50:00Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g3
 targets:
     - 'prop:ground-state-ordering'
 ---

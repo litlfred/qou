@@ -8,8 +8,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:43:09Z
-updated_at: 2026-12-27T02:40:00Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg3
 targets:
     - 'conj:pauli-ladder-fermi-spacing'
     - 'prop:rydberg-scale-balance'

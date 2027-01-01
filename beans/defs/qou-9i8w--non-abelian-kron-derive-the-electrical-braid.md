@@ -5,8 +5,8 @@ title: 'Non-abelian Kron: derive the electrical braid relation from elimination;
 status: in-progress
 type: task
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-12-25T15:30:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg2
 ---
 
 From NonabelianKron.lean (PR #10404) open items: (1) prove `electrical_braid` from `elim_comm` / `elim_star_center` (both sides as Schur complements of one Laplacian); (2) bridge to ElectricalTL.lean's TL3(d) realisation with e' = -e; (3) induction from two eliminations to full Kron over a ring with pivot-unit bookkeeping.

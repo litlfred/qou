@@ -8,8 +8,8 @@ priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-11-28T17:23:42Z
-parent: qou-0uga
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-4iop
 targets:
     - 'rem:knot-basis-color-content'
 ---

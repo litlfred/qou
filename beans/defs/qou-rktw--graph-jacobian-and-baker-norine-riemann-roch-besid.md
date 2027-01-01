@@ -8,8 +8,8 @@ priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T16:10:08Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg1
 ---
 
 From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Rank 4 / R3. Baker-Norine Adv. Math. 215 (2007) Thm 1.12. Caveat: graph genus E-V+1 = 31, not 4; an analogy, not an identity.

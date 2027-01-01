@@ -9,8 +9,8 @@ tags:
     - lean-hierarchy
     - citations
 created_at: 2026-12-28T04:30:00Z
-updated_at: 2026-12-30T23:27:30Z
-parent: qou-tcvs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tcg2
 # unblocked 2026-12-29 (core #1028, sci #386, qou #21091 merged)
 ---
 

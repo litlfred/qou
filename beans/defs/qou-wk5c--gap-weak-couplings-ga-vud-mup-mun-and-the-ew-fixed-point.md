@@ -9,9 +9,9 @@ tags:
     - accuracy-frontier
     - weak-interaction
     - unstaffed
-parent: qou-10v9
+parent: qou-myts
 created_at: 2026-12-07T15:55:00Z
-updated_at: 2026-12-07T15:55:00Z
+updated_at: 2027-01-01T05:05:00Z
 targets:
     - 'conj:weak-axial-cabibbo-cayley'
     - 'conj:shared-g-within-large-nc-band'

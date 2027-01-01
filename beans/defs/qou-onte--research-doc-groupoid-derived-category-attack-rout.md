@@ -2,14 +2,14 @@
 # qou-onte
 $schema: bean/1.0.0
 title: 'Research doc: groupoid + derived-category attack routes on the binding gap, with lit requests'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - compute-accuracy
     - reorg-2026-10-04
 created_at: 2026-09-05T17:47:03Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -33,3 +33,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Research document written and landed on `origin/main` at `docs/audits/2026-09-05-binding-gap-groupoids-derived-categories-full-tower.md` (887 lines). Follow-on routes stay tracked in their dedicated beans (`qou-dk8a`, `qou-8uxw`, `qou-v1eu`, `qou-lzzi`).

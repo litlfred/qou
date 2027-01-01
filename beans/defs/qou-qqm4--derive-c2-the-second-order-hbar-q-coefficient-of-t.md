@@ -8,8 +8,8 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-27T13:28:01Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g2
 targets:
     - 'prop:pn-averaging-uniqueness'
 ---

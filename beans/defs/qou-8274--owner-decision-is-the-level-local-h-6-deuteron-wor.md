@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-09-12T07:39:47Z
-updated_at: 2026-11-29T10:23:46Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 ---
 
 Residual of `qou-w6x3` (option 2 of `qou-hxz4`, PR #7202). Nothing is enacted;

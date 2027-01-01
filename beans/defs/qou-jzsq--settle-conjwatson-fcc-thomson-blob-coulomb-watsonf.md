@@ -10,8 +10,8 @@ tags:
     - observations
     - github-issue
 created_at: 2026-12-07T23:46:47Z
-updated_at: 2026-12-22T11:22:40Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg2
 targets:
     - 'conj:watson-fcc-thomson-blob-coulomb'
 ---

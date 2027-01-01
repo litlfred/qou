@@ -8,8 +8,8 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-17T23:08:24Z
-updated_at: 2026-11-29T10:24:04Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 ---
 
 From PR #2485: compare chi_lambda on the free two-nucleon word vs the bound deuteron word at H6. Left: exact (mpmath/symbolic) compute, report per-partition difference. No fitting.

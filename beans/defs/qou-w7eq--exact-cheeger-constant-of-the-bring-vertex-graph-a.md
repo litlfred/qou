@@ -8,8 +8,8 @@ priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T16:10:06Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg1
 ---
 
 From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-2026-11-29/report.md). Option D, deferred. Known: 1 <= h <= 6/5 (lower bound lambda_1/2; upper from a 15-vertex cut found by search). Reduce by S5 x C2 orbits. Jac = (Z/2)^6 + Z/8 + Z/336 + (Z/1680)^3. Also Hoffman bound alpha<=90/7 is attained (alpha=12); expander mixing lemma for confinement chapter statements.

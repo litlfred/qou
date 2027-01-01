@@ -9,8 +9,8 @@ tags:
     - lean-strangler
     - per-theorem
 created_at: 2026-12-27T02:56:36Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg5
 ---
 
 The proof of Khesin's Theorem 2.5 (qou-uw6v, issue 18485, branch `claude/khesin-suitable-paths-179835`) has one statement per file. `scripts/transcendental-per-theorem-audit.py` first counted 105 of these files as elementary. 62 were moved to `MathlibExt/CurvePieces/` and 2 unused ones were dropped. 41 remain, each with debt 1.

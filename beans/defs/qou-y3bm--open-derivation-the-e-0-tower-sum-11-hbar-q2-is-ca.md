@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-09-12T19:04:21Z
-updated_at: 2026-12-13T16:48:40Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg3
 targets:
     - 'prop:brane-tower-q-laplacian-decay'
     - 'prop:delta-max-uniform-bound'

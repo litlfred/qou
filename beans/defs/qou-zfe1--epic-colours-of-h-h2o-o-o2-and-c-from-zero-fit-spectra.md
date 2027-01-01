@@ -8,8 +8,8 @@ priority: critical
 tags:
     - zero-fit-benchmarks
 created_at: 2026-12-11T19:20:00Z
-updated_at: 2026-12-31T15:35:00Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-zfm0
 ---
 
 First epic of qou-zfm0. Question: do QOU's predicted visible lines and bands match the colours of hydrogen, water,

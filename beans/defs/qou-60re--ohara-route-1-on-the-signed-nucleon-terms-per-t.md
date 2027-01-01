@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-05T09:30:00Z
-updated_at: 2026-12-05T09:30:00Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g4
 ---
 
 Owner, 2026-12-02: "correct, then redo". The correction is done: PR #10886, merged, withdrew route 1's sign-erased candidate rows and its conjugacy claim. This bean is the **redo**: route 1's link Möbius energy (`computations/probes/ohara_link_energy/`), run on the four signed braid terms of each nucleon (`pyhecke.atom.build_nucleon_nf`). Results are reported **per term with no combining**, because owner default B4 defines no energy for a sum.

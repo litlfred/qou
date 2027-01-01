@@ -7,9 +7,9 @@ type: task
 priority: normal
 tags:
     - conjecture
-parent: qou-pcit
+parent: qou-pcg4
 created_at: 2026-12-22T18:53:05Z
-updated_at: 2027-01-01T04:07:57Z
+updated_at: 2027-01-01T05:05:00Z
 targets:
     - 'conj:klein-bring-icosahedral-bridge'
     - 'thm:klein-icosahedral-quotient'

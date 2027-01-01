@@ -8,8 +8,8 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg3
 ---
 
 Options doc 5c. Use QOU.QTetrahedron.QTet, QTet.Admissible and FaceGlue from PR #10419 (photon thread), not local definitions. The mathematics only; the reading of gamma-gamma as a reaction at a tetrahedron is [S] and stays out of proofs.

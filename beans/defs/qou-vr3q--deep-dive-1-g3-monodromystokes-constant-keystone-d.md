@@ -10,8 +10,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-18T17:08:37Z
-updated_at: 2026-12-22T09:47:16Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg2
 targets:
     - 'conj:stokes-dt-bps-bridge'
 ---

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-15T11:35:54Z
-updated_at: 2026-10-04T15:25:19Z
-parent: qou-mub3
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mbg3
 ---
 

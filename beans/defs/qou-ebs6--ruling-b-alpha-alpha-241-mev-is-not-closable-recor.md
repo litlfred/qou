@@ -2,13 +2,13 @@
 # qou-ebs6
 $schema: bean/1.0.0
 title: 'RULING: b_alpha-alpha 2.41 MeV is NOT closable — record the non-closability and its falsification condition'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:47:13Z
-updated_at: 2026-11-29T10:23:51Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -74,3 +74,7 @@ Formalized in Lean 4 (`v4.24.0`, zero `sorry`) under `QOU.MassTheory` (`AlphaClu
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Ruling recorded (`b_alpha-alpha = 2.41 MeV` is not closable without fitting; falsification condition documented). No remaining action.

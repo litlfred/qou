@@ -9,8 +9,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-07T08:37:59Z
-updated_at: 2026-12-22T11:27:32Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 ---
 
 option-e.md:782 two_pow_ne_three_pow excludes r* as a ratio of INTEGER VASSILIEV WEIGHTS. It says nothing about log_2 3 arising as a ratio of LOGARITHMS of normalization factors -- a different mechanism. Per AGENTS.md 'Before declaring refuted', re-scope that row to scope-(a) regardless of how qou-l2t2 turns out.

@@ -11,10 +11,10 @@ tags:
     - derivation-gap
     - neutron-proton
     - unstaffed
-parent: qou-ef00
+parent: qou-efd4
 related: [qou-y4ay, qou-b090]
 created_at: 2026-12-31T23:50:00Z
-updated_at: 2026-12-31T23:50:00Z
+updated_at: 2027-01-01T05:05:00Z
 ---
 
 Owner card tap 2026-12-31 (relayed), verbatim: *"A Selected, with a way back (Recommended)"* ("Label it 'Selected' now, and open one work item to derive its key assumption (the length scale tied to the proton mass). If that is proved, the label can go back. No number moves.").

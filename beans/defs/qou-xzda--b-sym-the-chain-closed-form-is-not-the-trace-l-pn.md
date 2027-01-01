@@ -9,8 +9,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T21:46:07Z
-updated_at: 2026-12-22T11:44:25Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g6
 ---
 
 MEASURED. `mass_binding_dashboard` documents the chain closed form as reproducing the exact p(3A) trace to |chain - exact| ~ 1e-13. It does not. The gap is 1.6561 MeV, CONSTANT across every isotope:

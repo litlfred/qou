@@ -8,8 +8,8 @@ priority: high
 tags:
     - convention-d
 created_at: 2026-11-15T18:54:18Z
-updated_at: 2026-12-30T11:50:00Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg4
 targets:
     - 'def:down-quark'
     - 'def:neutron-proton-mass-splitting'

@@ -9,8 +9,8 @@ priority: medium
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T11:45:00Z
-updated_at: 2026-12-22T11:43:54Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg1
 ---
 
 *** REWRITTEN 2026-08-08 (same day). The original title was "Prove c_3^even = 0".

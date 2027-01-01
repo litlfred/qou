@@ -5,9 +5,9 @@ title: 'EPIC: M_tower from the categorical Markov tower (Wedderburn blocks, Frob
 status: in-progress
 type: epic
 priority: high
-parent: qou-10v9
+parent: qou-mfx1
 created_at: 2026-11-30T12:10:00Z
-updated_at: 2026-12-30T00:01:49Z
+updated_at: 2027-01-01T05:05:00Z
 ---
 
 Owner, 2026-11-30, verbatim: "We should be able to go from the categorical definition of a mouse [Markov] Tower and look it down through the whataburn [Wedderburn] blocks and what not and the frobenius bearing [pairing] and get something like the mass Tower formula that we have or something akin to it. We just need to make sure that we break up all the operators and figure out the characters that are being represented and keep track of all the explanation [exponentials] and poly logarithms. What do we need to do? What gaps do we need to close?" Then "go" (probes P1-P3 before the principles) and "dispath multple agens?" (parallelise).

@@ -10,8 +10,8 @@ tags:
     - fourth-wall-lean
     - exposition
 created_at: 2026-11-19T08:34:29Z
-updated_at: 2026-11-20T16:40:00Z
-parent: qou-lpep
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mub3
 targets:
     - 'def:quantum-universe'
     - 'rem:q-generic-ground-ring'

@@ -9,8 +9,8 @@ tags:
     - lean-formalisation
     - library
 created_at: 2026-12-22T23:50:00Z
-updated_at: 2026-12-28T20:55:00Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg4
 ---
 
 The library links of these results pointed at unrelated theorems (qou-ld71). Prove them: pjm-v154-n1-p09-s Theorems 1, 2, 3; s40879-023-00706-0 Theorems 2.12 and 3.4, Propositions 3.3, 3.9, 4.6.

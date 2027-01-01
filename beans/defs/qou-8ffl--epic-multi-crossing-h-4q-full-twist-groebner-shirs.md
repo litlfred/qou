@@ -8,8 +8,8 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T09:36:33Z
-updated_at: 2026-11-27T14:18:23Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2om
 ---
 
 Owner directive (2026-11-19): **"work both"** — execute BOTH the multi-crossing `H_4(q_2t)` / Gröbner–Shirshov **Compute** AND the **Paper + Lean Derivations** across light, medium, and heavy nuclei (`^4He`, `^12C`, `^56Fe -> ^208Pb -> ^238U`), while retiring the non-Lean dead-exploratory script `computations/alpha/alpha_cluster_recursion.py` (`64 m_e G + Vol(7^2_1)`).

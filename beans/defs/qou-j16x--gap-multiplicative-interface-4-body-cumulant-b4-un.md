@@ -2,13 +2,13 @@
 # qou-j16x
 $schema: bean/1.0.0
 title: 'GAP: multiplicative interface 4-body cumulant b4 undershoots He4 target (6.3% production / 36% bar-invariant)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:36:28Z
-updated_at: 2026-11-29T10:24:40Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 targets:
     - 'conj:qdifference-kernel-prolongation-symbol'
@@ -50,3 +50,7 @@ board, not re-attacked here:
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Option-E front-4 measurement record complete (PR #4605: multiplicative interface 4-body cumulant `b4` undershoot measured). Successor assembly/A=4 gaps stay tracked in `qou-edt7` and `qou-foh0`.

@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-15T11:22:44Z
-updated_at: 2026-11-27T14:18:29Z
-parent: qou-avtq
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-avg1
 blocked_by:
     - qou-cds1
 ---

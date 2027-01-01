@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T05:47:43Z
-updated_at: 2026-12-14T23:53:07Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 ---
 
 `computations/qbeta/qbeta_loop_value_pinned_probe.py` (8/8), symbolic in `q`.

@@ -5,8 +5,8 @@ title: Royden decomposition D = D0 + HD and HD/R = reduced l2 cohomology for inf
 status: todo
 type: task
 created_at: 2026-11-29T18:05:00Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg2
 ---
 
 Finite-level version is proved (`MathlibExt/Electrical/Harmonic.lean`: royden_split, royden_orthogonal, dirichlet_principle, solutions_affine). The infinite statements are not: D = D0 (+) HD (Royden 1952; Soardi, Potential Theory on Infinite Networks, LNM 1590, Ch. III), free current = wired current + HD projection, free = wired iff HD = constants (Lyons-Peres, Probability on Trees and Networks, Ch. 9), and for bounded degree HD/R = reduced l2-cohomology in degree 1. These need l2 / energy-closure, i.e. a completion; decide whether to formalise over R (archimedean) or to state them as cut-valued statements on exhaustions over Q.

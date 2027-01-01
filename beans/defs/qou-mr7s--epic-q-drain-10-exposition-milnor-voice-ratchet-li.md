@@ -2,11 +2,11 @@
 # qou-mr7s
 $schema: bean/1.0.0
 title: 'EPIC [Q-Drain-10]: Exposition, Milnor Voice Ratchet, Liquid :val Wiring & Citation/Library Sweeps'
-status: in-progress
+status: scrapped
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:51Z
-updated_at: 2026-12-22T09:31:04Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-lpep
 blocking:
     - qou-xip2
@@ -46,3 +46,7 @@ Parent `qou-hksc` -> `qou-5vkl`. An epic's parent must be a milestone; the old p
 
 
 - 2026-12-22 (bean qou-ftqw, thread "Consolidate the milestone hierarchy"): owner tapped "Merge to 7 and re-home epics" on the card "Merge the qou milestones down to seven?".  Moved under qou-lpep.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `scrapped`. Empty 2026-11-23 temporary swarm-batch index card (`Q-Drain-10`, 0 child beans parented here; 12/15 cited beans completed). Every still-open cited bean remains open under its real topical epic.

@@ -10,8 +10,8 @@ tags:
     - observations
     - github-issue
 created_at: 2026-12-07T23:44:19Z
-updated_at: 2026-12-22T11:22:33Z
-parent: qou-dtrs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-dtg3
 targets:
     - 'conj:ruled-trace-deuteron-bond'
 ---

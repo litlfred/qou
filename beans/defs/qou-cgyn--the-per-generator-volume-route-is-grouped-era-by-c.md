@@ -2,13 +2,13 @@
 # qou-cgyn
 $schema: bean/1.0.0
 title: The per-generator volume route is grouped-era by construction and cannot express the borromean ordering
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T19:38:09Z
-updated_at: 2026-12-14T23:53:10Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -109,3 +109,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8321, closed o
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
 This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)
+
+## Triage Closeout (2027-01-01)
+
+Status set to `scrapped`. Obsolete grouped-era volume-route finding (`terms-2-3-atom-per-gen` grouped product); grouped era retired by `7db032fb48` / `qou-hu1f`.

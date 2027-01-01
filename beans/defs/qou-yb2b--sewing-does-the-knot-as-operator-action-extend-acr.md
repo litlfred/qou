@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T09:23:16Z
-updated_at: 2026-11-29T10:24:16Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g4
 ---
 
 THE OWNER'S ASK, verbatim (2026-09-04): "remember the knots themselves are operators and sewing should be able to extend the not actions to the knot compliment, or show that they degenerate there."

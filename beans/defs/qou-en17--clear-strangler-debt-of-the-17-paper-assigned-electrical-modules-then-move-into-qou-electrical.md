@@ -9,8 +9,8 @@ tags:
     - lean-hierarchy
     - strangler
 created_at: 2026-12-28T03:50:00Z
-updated_at: 2026-12-28T05:20:00Z
-parent: qou-tcvs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tcg1
 ---
 
 Ruling (2026-12-28, volume-structure card option C, then the follow-up card A+B via swarm manager): the 17 QOU-specific network modules belong to the paper as `QOU.Electrical.<name>`, but stay at their old paths (`MathlibExt/Electrical/`, `ToricConicOpt/ElectricalCollisionSaddle`) until each is clean, so the paper's strangler baselines never grow. Recorded in `scripts/lean-placement-plan.py` `PAPER_MODULES` and `folio/lean-electrical-networks/structure.md` §"Assigned to the paper". PR #21091 (commits 71c36b5370, 350d13a2e1).

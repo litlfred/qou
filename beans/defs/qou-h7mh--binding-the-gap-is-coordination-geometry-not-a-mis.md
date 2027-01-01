@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T20:51:00Z
-updated_at: 2026-12-27T12:55:19Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g2
 ---
 
 MEASUREMENT (read-only, this session). B_AME / B_sym_chain on the most-bound isotope at each A:

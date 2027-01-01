@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-21T16:25:00Z
-updated_at: 2026-11-29T10:25:56Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 ---
 
 Follows item 2 (`he4_rho_F_cpt_mechanism_refuted.py`, PR #5389): the CPT alt-block-doubling

@@ -6,8 +6,8 @@ status: in-progress
 type: task
 priority: high
 created_at: 2026-12-22T23:55:00Z
-updated_at: 2026-12-26T14:30:00Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg4
 targets:
     - 'lem:nucleon-borromean-topology'
 ---

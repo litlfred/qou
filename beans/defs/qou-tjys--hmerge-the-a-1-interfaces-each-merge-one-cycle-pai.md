@@ -9,8 +9,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T22:01:59Z
-updated_at: 2026-12-22T11:08:25Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g2
 ---
 
 Successor to qou-qro1 (OrbitCount.lean, merged as a08dce2497). That bean proved

@@ -10,8 +10,8 @@ tags:
     - decision-log
     - github-issue
 created_at: 2026-12-11T16:30:00Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-0uga
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-nt00
 ---
 
 Epic for the register group "Fibre" of the N-table milestone qou-nt00. Its children are one task per open named choice (decision-log records, kind named-choice).

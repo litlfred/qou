@@ -6,8 +6,8 @@ status: in-progress
 type: task
 priority: normal
 created_at: 2026-12-23T19:40:00Z
-updated_at: 2026-12-23T19:40:00Z
-parent: qou-pcit
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-pcg5
 targets:
     - 'conj:root-of-unity-mtc-truncation'
 ---

@@ -9,8 +9,8 @@ tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:31:56Z
-updated_at: 2026-12-26T16:13:34Z
-parent: qou-lpep
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-uisz
 targets:
     - 'prop:algebraic-gns-embedding'
 ---
@@ -35,3 +35,14 @@ Markov-trace positivity is proved in litlfred/qou#18608, which is with the merge
 
 ## 2026-12-26 16:15Z
 Positivity of the Markov trace is merged: litlfred/qou#18608 (Lean) and #18803 (paper text). This bean stays open, because its scope is every open key of the observations chapter in docs/audits/result-completeness-baseline.json, not only positivity.
+
+## Sub-Epic Organization (2027-01-01)
+
+Per owner approval (`2027-01-01`, 2-3 level hierarchy & domain grouping), all flat direct open children remain open with exact IDs intact under thematic sub-epics:
+
+| Sub-Epic | Open Children | Domain |
+|---|---:|---|
+| `qou-dtg1` | 8 | Observations conjectures: Bond share, port cap & cell network |
+| `qou-dtg2` | 5 | Observations conjectures: Coulomb, FCC packing & mirror splitting |
+| `qou-dtg3` | 6 | Observations conjectures: Shell/Pauli ladder, deuteron & proton assembly |
+| `qou-dtg4` | 9 | Observations conjectures: Electroweak, neutron decay, leptons & mass scale |

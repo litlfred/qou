@@ -5,8 +5,8 @@ title: Free vs wired currents for the gamma^m braid-word direct limit (recurrenc
 status: todo
 type: task
 created_at: 2026-11-29T18:05:00Z
-updated_at: 2026-12-15T12:40:00Z
-parent: qou-tpzf
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tpg2
 ---
 
 The Kirchhoff work (PR #10391, MathlibExt/Electrical/) proves free/wired exhaustion monotonicity and both limits as Dedekind cuts in Q (`Exhaustion.wiredLimit_le_freeLimit`). For a FIXED braid word the network is a fixed finite graph, so HD = constants trivially and the t-adic tower is an inverse limit of coefficient rings (`starMesh_map`). The real free-vs-wired question is the DIRECT limit in word length, gamma^m as m -> infinity (photon 1 + phi0 sigma0 + phi1 sigma1 + phi01 sigma0 sigma1^-1, letters as Lam-Pylyavskyy generators with e' = -e, owner choice 2026-11-29).

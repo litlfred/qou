@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-02T20:08:58Z
-updated_at: 2026-11-27T14:18:48Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 ---
 
 ## What was attempted (branch `claude/deuteron-symbolic-closed-form-2026-08-02`, PR #4621)

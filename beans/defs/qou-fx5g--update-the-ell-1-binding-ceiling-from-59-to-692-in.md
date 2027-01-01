@@ -2,14 +2,14 @@
 # qou-fx5g
 $schema: bean/1.0.0
 title: Update the ell-1 binding ceiling from 59% to 69.2% in downstream artifacts (D frame, proton pin)
-status: todo
+status: scrapped
 pr: 8302
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-16T13:08:39Z
-updated_at: 2026-12-22T11:44:40Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -27,3 +27,7 @@ _2026-12-22T11:35:25Z_ — Claimed by claude/project-thread-y44opg (drain round 
 ## 2026-12-22 — drain round 4 re-check (lane D2-10v9-part1; https://claude.ai/code/session_01Qmmkt7RJdYHrpgmKHJvLSg)
 **Open, released.** No work on main since its last recorded section; what remains is a derivation, a content re-scope or a new probe, which needs the owner's pick (ask-before-changing). Kept open on the owner's lane card (2026-12-22, "Fix the three defects, keep rest").
 Checked against qou `main` at `6395eb2455`.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `scrapped`. Obsolete stale numerical target (`59% -> 69.2%` D-frame ceiling): `qou-bmz8` and commit `0a03025fe44` / PR #17446 proved `69.2%` came from stale pre-regen chi caches (post-regen ceilings are `0.1469 / 0.0692 / 0.1037 / 0.0440`).

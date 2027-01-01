@@ -2,13 +2,13 @@
 # qou-gw96
 $schema: bean/1.0.0
 title: 'Delta element fork: the bar involution separates the two models — Delta_S is exactly bar-odd, Delta_L has no definite parity'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T00:50:31Z
-updated_at: 2026-11-29T10:25:40Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -75,3 +75,7 @@ Was in-progress with no bean update since 2026-08-29 and no main commit naming i
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Measurement completed and landed on `origin/main` in `computations/qbeta/qbeta_delta_bar_parity_probe.py` (14/14). No remaining action.

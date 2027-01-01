@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-21T21:21:48Z
-updated_at: 2026-12-22T11:48:53Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g1
 ---
 
 Opened from PR #5413 (reconciling the two deuteron adjudications of

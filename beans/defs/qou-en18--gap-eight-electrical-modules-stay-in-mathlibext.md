@@ -9,8 +9,8 @@ tags:
     - lean-hierarchy
     - strangler
 created_at: 2026-12-28T05:20:00Z
-updated_at: 2026-12-30T17:35:00Z
-parent: qou-tcvs
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-tcg1
 ---
 
 Split from qou-en17 on the swarm manager's A+B choice (2026-12-28 04:24Z, for the owner's 01:29Z ask "do lean refactor so paper content is light"): leave these in `MathlibExt/Electrical/` (one in `ToricConicOpt/`) with this bean saying why, and restate only the two Facet files.

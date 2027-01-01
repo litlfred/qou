@@ -8,8 +8,8 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-08T07:40:02Z
-updated_at: 2026-12-15T16:02:04Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g5
 targets:
     - 'prop:confinement-sdp'
     - 'conj:canonical-knot-id-sdp'

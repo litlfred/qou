@@ -6,8 +6,8 @@ status: todo
 type: epic
 priority: normal
 created_at: 2026-12-10T00:31:49Z
-updated_at: 2026-12-22T09:31:04Z
-parent: qou-lpep
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mub3
 ---
 
 ## Deferred Queue Item (DO NOT RUN TODAY — Queued per Owner Directive 2026-12-09)

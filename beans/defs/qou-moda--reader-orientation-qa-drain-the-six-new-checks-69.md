@@ -6,8 +6,8 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-11-29T16:44:49Z
-updated_at: 2026-12-19T03:40:07Z
-parent: qou-mub3
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mbg1
 ---
 
 Run of cat-harness-tools#2586 over main e42ca60 (3,986 blocks). #10347 fixed the first few. Full hit list in qou-reader-qa.json.

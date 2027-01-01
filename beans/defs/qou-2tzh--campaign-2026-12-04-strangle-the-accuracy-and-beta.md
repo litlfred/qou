@@ -9,8 +9,8 @@ tags:
     - compute-accuracy
     - github-issue
 created_at: 2026-12-04T09:40:22Z
-updated_at: 2026-12-22T11:22:39Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-myts
 ---
 
 Campaign lead thread 'Run research campaign on accuracy and beta decay gaps'. Ranked gap table: docs/audits/2026-12-04-accuracy-gap-campaign.md (branch claude/project-thread-0y7yza). Child threads: E0 scale, extensive many-body term, shell+Coulomb shape, n-p/Q_beta, asymmetry+pairing, composite beta, error attribution (issue #11256).

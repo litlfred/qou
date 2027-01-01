@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T09:35:00Z
-updated_at: 2026-12-19T03:31:53Z
-parent: qou-mub3
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mbg3
 targets:
     - 'conj:dilog-pentagon-is-associator'
 ---

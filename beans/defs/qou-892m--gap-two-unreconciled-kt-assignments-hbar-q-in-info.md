@@ -9,8 +9,8 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-19T17:31:15Z
-updated_at: 2026-12-22T11:48:40Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g6
 ---
 
 Found doing the literature check on the S-vs-H question (qou-y0mc, already closed).

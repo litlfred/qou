@@ -9,8 +9,8 @@ tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2026-12-22T09:31:13Z
-parent: qou-0uga
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-sm8w
 ---
 
 Open item from the SM / eightfold-way hub thread "Run the stability epic on SM and 8-fold gaps" (Carl, 2026-12-04: "make sure each is epic under milestone and siblings attacking").

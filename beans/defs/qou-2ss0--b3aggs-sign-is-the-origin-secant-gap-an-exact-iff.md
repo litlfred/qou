@@ -8,8 +8,8 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-13T07:58:29Z
-updated_at: 2026-12-14T23:53:04Z
-parent: qou-v2om
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-v2g2
 ---
 
 ## Result (2026-09-13) — the convexity route analysed; convexity is the WRONG invariant

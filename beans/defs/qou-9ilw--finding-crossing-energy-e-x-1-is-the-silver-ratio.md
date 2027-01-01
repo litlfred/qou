@@ -2,13 +2,13 @@
 # qou-9ilw
 $schema: bean/1.0.0
 title: 'FINDING: crossing energy E_x = 1 IS the silver-ratio beta-decay null (h=2 branch); E_x=0 is the h=0 branch'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T14:01:38Z
-updated_at: 2026-12-15T11:57:44Z
+updated_at: 2027-01-01T05:05:00Z
 parent: qou-v2om
 ---
 
@@ -329,3 +329,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+## Triage Closeout (2027-01-01)
+
+Status set to `completed`. Identity finding recorded (`E_x = 1` iff `h = 2` silver-ratio beta-decay null, already in Lean `QOU.ParticleInteractions.beta_decay_null_iff_h_zero_or_two`). No remaining action.

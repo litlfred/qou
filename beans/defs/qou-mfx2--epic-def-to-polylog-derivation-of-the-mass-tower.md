@@ -6,8 +6,8 @@ status: in-progress
 type: epic
 priority: critical
 created_at: 2026-11-30T12:45:00Z
-updated_at: 2026-12-30T00:01:49Z
-parent: qou-10v9
+updated_at: 2027-01-01T05:05:00Z
+parent: qou-mfx1
 targets:
     - 'def:mass-identity'
     - 'conj:topological-mass'
