@@ -1,0 +1,90 @@
+{
+  "walk": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "charges": [
+    [
+      "3/10",
+      "1/5"
+    ],
+    [
+      "3/2",
+      "1/5"
+    ]
+  ],
+  "word_read_from_positions": [
+    [
+      0,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "crossing_points": [
+    [
+      "2/5",
+      "0"
+    ],
+    [
+      "8/5",
+      "0"
+    ],
+    [
+      "6/5",
+      "4/5"
+    ],
+    [
+      "0",
+      "4/5"
+    ]
+  ],
+  "turns": {
+    "m*n1": 1,
+    "m*n2": 1,
+    "n1*n2": 0
+  },
+  "pierced": {
+    "near triangle": "n1",
+    "middle triangle": null,
+    "far triangle": "n2"
+  },
+  "edge_path": "walk = far . middle . near in the free group on the edges",
+  "lid_pierced": "front",
+  "exit_height": [
+    "3/5",
+    "3/5"
+  ]
+}
