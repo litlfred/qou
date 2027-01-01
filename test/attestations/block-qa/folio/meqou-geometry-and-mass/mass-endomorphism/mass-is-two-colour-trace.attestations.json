@@ -24,6 +24,23 @@
         "reviewed_tree": "17060e5e27799e86b4f2d6a65ed276ed22f3d3d4",
         "evidence": "Page statement = mass_eq_colouredJones multiplied by [2]^c (c = n+1, u = [2]^-1); knot case n = 0; framing-corrected form = jonesFn_eq_colouredJones. Proof steps: crossing = jonesOp_two, writhe factor = mat_rep with braidWritheZ_toMass, weights = mat_tens, loop normalisation = jonesFn_eq_colouredJones.",
         "notes": "Recorded by the author of the page and of the Lean, not by a cold reader. The Lean takes the component count as the exponent n + 1; the page takes it from the definition of the mass."
+      },
+      {
+        "field_hash": {
+          "md": "ee2daf861485",
+          "ts": "e05a20248ade",
+          "lean": "f92cac2b086f",
+          "lean_statement": "1073f62fd678"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "400158dc7fe268eeae3d110c3f094695838dc17d",
+        "evidence": "Page statement = mass_eq_colouredJones multiplied by [2]^c (c = n+1, u = [2]^-1); knot case n = 0; framing-corrected form = jonesFn_eq_colouredJones. Proof steps: crossing = jonesOp_two, writhe factor = rep_two with braidWritheZ_toMass, weights = tr_mul_tens, loop = tr_loop.",
+        "notes": "Recorded by the author of the page and of the Lean, not by a cold reader. The Lean takes the component count as the exponent n + 1; the page takes it from the definition of the mass."
       }
     ]
   }

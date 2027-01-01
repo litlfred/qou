@@ -25,6 +25,7 @@ namespace QOU.MassTheory.ColouredTraceRingMass
 
 open MathlibExt.KashaevJones QOU.Mass.QuantumSl2.FigureEightClosure QOU.IwahoriHecke.JonesNormalisation
 open QOU.Knot.FigureEightVolume Real
+open QOU.Torsion.ColouredTraceTwoColours (toMass)
 
 /-- **The coloured trace of the figure-eight braid gives the ring mass at two colours and the volume at many.** -/
 theorem figureEight_mass_and_volume :

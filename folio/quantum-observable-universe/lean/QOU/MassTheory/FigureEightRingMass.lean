@@ -20,6 +20,7 @@ set_option autoImplicit false
 namespace QOU.MassTheory.ColouredTraceRingMass
 
 open MathlibExt.KashaevJones QOU.Mass.QuantumSl2.FigureEightClosure QOU.IwahoriHecke.JonesNormalisation
+open QOU.Torsion.ColouredTraceTwoColours (toMass)
 
 variable {R : Type*} [CommRing R]
 
