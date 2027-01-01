@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Blow-up calculus: examples, cohomological aspect, and significance for QOU",
   "uses": [
-    "papers/meqou-annexes/blocks/def-surreal-blowup-calculus"
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-surreal-blowup-calculus",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus",
   "cites": [
     "references/conway1976"
   ],

@@ -10,9 +10,9 @@ export default proposition({
   title: "The action of Bring's symmetries on the quaternion cone through 2I",
   uses: [
     "prop:quaternion-conjugation-orientation",
-    "meqou-annexes:prop:hypercharge-sign-is-bring-orientation",
+    "prop:levi-grading-sign-is-bring-orientation",
     "prop:bring-reflection-parity",
-    "meqou-annexes:prop:braid-chirality-blind-to-hypercharge-sign",
+    "meqou-foundations:prop:unit-tangent-lift-blind-to-levi-sign",
   ],
   lean: {
     ref: "qou:QOU.Tetraplectic.bring_cone_twoI_action",

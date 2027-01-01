@@ -15,7 +15,7 @@
   "title": "The Rosso–Jones sum of the trefoil is Habiro's cyclotomic sum",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-habiro-coloured-jones-root-value",
-    "papers/meqou-standard-model/blocks/thm-knot-cyclotomic-expansion"
+    "papers/meqou-geometry-and-mass/blocks/thm-knot-habiro-cyclotomic-expansion"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-habiro-trefoil-cyclotomic-expansion"

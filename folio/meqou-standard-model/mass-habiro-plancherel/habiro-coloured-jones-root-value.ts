@@ -6,7 +6,7 @@ export default proposition({
   lean: { ref: "qou:QCalculus.HabiroSeries.evalRoot_coloredJones",
     validation: "not_checked",
   },
-  uses: ["prop:habiro-cyclotomic-series", "thm:knot-cyclotomic-expansion"],
+  uses: ["prop:habiro-cyclotomic-series", "meqou-geometry-and-mass:thm:knot-habiro-cyclotomic-expansion"],
   cites: ["habiro2008", "lovejoy-osburn"],
   proofs: ["prf:habiro-coloured-jones-root-value"],
   tags: ["habiro-ring", "cyclotomic-expansion", "coloured-jones", "kashaev-invariant", "root-of-unity", "commutative-ring"],

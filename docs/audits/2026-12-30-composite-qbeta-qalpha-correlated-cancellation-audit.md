@@ -1,4 +1,6 @@
-# Composite Nuclear $Q_\beta$ & $Q_\alpha$ Correlated Cancellation, Fixed-Level Strutinsky–BCS Pairing, Relativistic Dirac Electron Binding, and Derived-$Q_\alpha$ Gamow WKB Audit
+# Composite Nuclear $Q_\beta$ & $Q_\alpha$ Correlated Cancellation, Fixed-Level Strutinsky–BCS Pairing, Relativistic Dirac Electron Binding, and Derived-$Q_\alpha$ Gamow WKB Audit (comparison only)
+
+> **Status (owner card 2027-01-01 16:29:01Z, "Do both").** Not derived from QOU; comparison only. The probe behind this page builds its shell table with a Strutinsky smoothing of order 4 (Hermite–Gaussian) and width $\gamma = 6/5\,\hbar\omega_0$, which QOU does not derive. The owner ruling of 2026-12-15 says: *"No standard fix (a Strutinsky order or plateau width, a textbook pairing G) enters a derivation unless QOU itself drives it."* So no derivation may cite this page, its probe, its witness or its Lean bridge, and any "zero fit" wording below does not hold for numbers that pass through that table. The numbers below are kept as a record.
 
 **Date:** 2026-12-30  
 **Status:** Certified Stage-`T2` Lean `v4.35.0` bridge (`18` theorems, complete machine-checked proofs) + `105/95`-dps dual-engine (`python-flint` Arb + `mpmath`, `85`-dps output, `max_dual_engine_parity = 4.60e-93`) zero-fit audit (`selected = "none"`, `fitted_parameters = 0`, `fake_retirements = 0`, `q0Anchor = "proton"`).

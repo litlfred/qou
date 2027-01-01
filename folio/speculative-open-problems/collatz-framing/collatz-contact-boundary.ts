@@ -6,7 +6,7 @@ export default remark({
   uses: [
     "conj:q-collatz",
     "def:collatz-contact-boundary",
-    "meqou-annexes:def:two-q-adic-valuation",
+    "meqou-foundations:def:skein-two-q-adic-valuation",
     "meqou-foundations:def:reeb-bundle",
   ],
   tags: ["collatz", "contact-boundary", "counterexample"],

@@ -15,7 +15,7 @@
   "title": "Error bounds for the Markov chain: outer $q$-Plancherel, inner Perron--Frobenius",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-markov-lambda-knot-operations",
-    "papers/meqou-standard-model/blocks/prop-jet-convergence-classical-limit",
+    "papers/meqou-foundations/blocks/prop-standard-channel-share-upper-bound",
     "papers/meqou-standard-model/blocks/rem-hecke-convergence-bound",
     "papers/meqou-foundations/blocks/prop-q-gaussian-obstruction-at-q0"
   ],

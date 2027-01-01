@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-volume-conjecture-dilogarithm-geometry-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:volume-conjecture-dilogarithm-geometry-intro",
+  "kind": "remark",
+  "title": "Scope: hyperbolic tilings, $q$-Pochhammer dilogarithm limits, volume-conjecture asymptotics, and total-curvature bridge bounds",
+  "tags": [
+    "volume-conjecture",
+    "dilogarithm",
+    "hyperbolic-volume",
+    "kashaev",
+    "resurgence",
+    "total-curvature"
+  ],
+  "text": "volume-conjecture-dilogarithm-geometry-intro.md",
+  "provenance": "authored"
+}

@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: 105/95/85-dps proton-pinned zero-fit python-flint Arb + mpmath certification of actinide asymmetric fission fragment mass distribution (230Th*, 234U*, 236U*, 240Pu*, 246Cm*, 252Cf) & 258Fm bimodal symmetric re-emergence, universal doubly-magic 132Sn heavy-peak pinning, linear 1:1 light-peak shift, Viola TKE systematics, and QOU FCC scission Coulomb TKE (+42 MeV compact-mode jump in 258Fm).
 """
+STATUS (owner card 2027-01-01 16:29:01Z, "Do both"; follows the card of 15:48:48Z,
+"Keep, label as not derived"):
+  Not derived from QOU. Comparison only. This probe builds its shell table with
+  _build_hermite4_strutinsky_95dps: a Strutinsky smoothing of order 4 (Hermite-Gaussian)
+  and width gamma = 6/5 hbar*omega_0. QOU derives neither. Under the owner ruling of
+  2026-12-15 ("No standard fix (a Strutinsky order or plateau width, a textbook pairing
+  G) enters a derivation unless QOU itself drives it") no derivation may cite this
+  probe, its witness, its audit page or its Lean bridge, and any "zero fit" wording
+  below does not hold for numbers that pass through that table.
+
+
 asymmetric_fission_sn132_pinning_and_fm258_probe.py — Certified 105-dps
 python-flint Arb / 95-dps mpmath / 85-dps output, zero-float64 evaluator for
 Nuclear Wave-20 backing Stage-T2 Lean module
@@ -233,6 +244,7 @@ def main() -> int:
     with mp.workdps(WORK_DPS):
         c_so_rmf_mp = mp.mpf(_fmt_arb(c_so_rmf_a, WORK_DPS + 5))
         gamma_strut = mp.mpf(6) / mp.mpf(5)
+        # Strutinsky order 4 and width 6/5 hbar*omega_0: standard choices, not derived from QOU (comparison only; owner ruling 2026-12-15, owner card 2027-01-01).
         db_sph_mp, strut_resid_mp = _build_hermite4_strutinsky_95dps(
             c_so_rmf_mp, d_thomas_mp, gamma_strut, max_m=120
         )
