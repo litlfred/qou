@@ -1145,6 +1145,20 @@
         },
         "reviewed_tree": "1786414c788027f5747bba4db312e6f1fc59faee",
         "evidence": "PR #22614 merge with origin/main: updated definition-index.md for def:coulomb-cell-fibre-steps, def:prolate-fcc-quadrupole-wkb, and 3 new propositions."
+      },
+      {
+        "field_hash": {
+          "md": "cf52c3d80ac9",
+          "ts": "cbecaf7064f6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0f3e76db7a6d6a1d9c40e96b1d781db0be82af78",
+        "evidence": "PR #22592 merge with origin/main: updated definition-index.md for 6 relabelled mass/organic conjectures and 3 new propositions."
       }
     ]
   }

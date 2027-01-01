@@ -58,11 +58,13 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "F10": ("Neutrinos and electroweak", "neutrino mixing version (F10)"),
     "HREAD": ("Neutrinos and electroweak", "reading of the Plancherel premise for the Higgs mass"),
     "WZSURF": ("Neutrinos and electroweak", "$W$ and $Z$ masses read on the carriers' fibre surfaces"),
+    "ORGBOND": ("Molecules", "Hartree--Wedderburn organic bond scales at $q_0$"),
 }
 
 # (pattern on the first two cells, codes). "-" means: every computed version is shown, so the row makes no choice itself.
 RULES: list[tuple[str, str]] = [
     (r"^Start value grid", "-"),
+    (r"^\$D_0\(\\mathrm\{C\{-\}C\}\)|^Homologous \$\\Delta_f H|^Cycloalkane ring strain|^Carbonyl \$D\(", "ORGBOND"),
     (r"^Muon |assumed .*eta", "MUON"),
     (r"^Tau", "MUON EQUI"),
     (r"^Free-neutron lifetime .*shared-\$G\$", "GSHARE AXCAB"),
