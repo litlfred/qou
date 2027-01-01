@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T15:44:58.237269+00:00",
-  "commitSha": "1822a14a510cef53a23461019c41b941ab229708",
+  "computedAt": "2027-01-01T16:36:54.420144+00:00",
+  "commitSha": "41841ae5c40382b3c80ea3f939688ef93a61ace5",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 144,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "baeb97c55593",
-  "scriptCommitSha": "2bddc8363488c85d7d7dca51f20d03a7f209a80a",
+  "scriptHash": "88b4e69cc049",
+  "scriptCommitSha": "41841ae5c40382b3c80ea3f939688ef93a61ace5",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -36,7 +36,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
   "invocation": {
     "argv": [
@@ -133,7 +133,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
         "basis_excerpt": "theorem discharge_muonLeptonRelation_of_two_letter_koszul",
-        "gloss": "bare unscreened lepton carrier m_mu/m_e = Vol(4_1)/hbar_q^2 evaluated at proton-pinned q0; ProtonKoszulAugmentationPremise (Gauss-law colour-singlet projection) and MuonLeptonRelation (2-letter Koszul resolution) are constructively discharged in ProtonTwelveAndMuonUnconditionalClosureBridge, leaving minimal leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise); the +211.21 ppb (+9.70 sigma) bare residual is collapsed 511.5x by Route-III S-modular Dedekind-eta screening (m_mu_eta_screened)",
+        "gloss": "bare unscreened lepton carrier m_mu/m_e = Vol(4_1)/hbar_q^2 evaluated at proton-pinned q0; ProtonKoszulAugmentationPremise (Gauss-law colour-singlet projection) and MuonLeptonRelation (2-letter Koszul resolution) are constructively discharged in ProtonTwelveAndMuonUnconditionalClosureBridge, leaving minimal leaf MinimalResidualSubstrateBridge (F31UnitWeightPremise + MuonKoszulEtaDressingPremise); the +211.21 ppb (+9.70 sigma) residual is open; the eta-corrected variant (m_mu_eta_screened) is an unproved assumption",
         "conjectures": [
           {
             "label": "conj:muon-lepton-relation",
@@ -161,7 +161,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean",
         "basis_excerpt": "theorem screened_muonLeptonRelation_of_eta_dressing",
-        "gloss": "Route-III S-modular Dedekind-eta Koszul screening (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e with unit instanton coefficient S_inst = 1 (zero fitted parameters, selected = none): collapses m_mu/m_e 511.54x from +211.21 ppb to 206.768282785 (+0.413 ppb, +0.0186 sigma; m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022) while keeping proton integer c = 12 exact and preserving Form-C 1/alpha = 137.0359991737 (-0.024 ppb, -0.157 sigma); conditional on MinimalResidualSubstrateBridge",
+        "gloss": "ASSUMED correction (1 + E_hbar) hbar_q^2 m_mu = Vol(4_1) m_e, not derived: the theorem takes it as its hypothesis, and the proton law keeps the same factor uncorrected (docs/audits/2027-01-01-muon-eta-correction-is-assumed.md); it gives m_mu/m_e = 206.768282785 (+0.413 ppb, +0.0186 sigma; m_mu = 105.658375539 MeV, +0.0171 sigma vs CODATA 2022); conditional on MuonKoszulEtaDressingPremise (zero instances) inside MinimalResidualSubstrateBridge",
         "conjectures": [
           {
             "label": "conj:muon-lepton-relation",
@@ -187,7 +187,7 @@
           "D6",
           "D7"
         ],
-        "name": "muon mass with Dedekind-eta Koszul screening"
+        "name": "muon mass with an assumed eta correction (unproved)"
       },
       "m_tau_over_m_e": {
         "status": "Conditional",
@@ -3167,7 +3167,7 @@
         "D6": {
           "item": "`MuonLeptonRelation`: m_μ = m_e·Vol(4₁)/ħ_q² (discharged via 2-letter Koszul resolution)",
           "where": "`QOU/MassTheory/ProtonTwelveAndMuonUnconditionalClosureBridge.lean`",
-          "status": "Algebraic carrier discharged (discharge_muonLeptonRelation_of_two_letter_koszul & screened_muonLeptonRelation_of_eta_dressing); Route-III S-modular Dedekind-eta screening collapses m_μ/m_e 511.54x to +0.413 ppb (+0.0186σ) while preserving c = 12 and Form-C 1/α; minimal leaf MuonKoszulEtaDressingPremise inside MinimalResidualSubstrateBridge remains open."
+          "status": "Algebraic carrier discharged (discharge_muonLeptonRelation_of_two_letter_koszul); the +211.21 ppb residual is open; the eta correction (screened_muonLeptonRelation_of_eta_dressing) is taken as a hypothesis, not derived; MuonKoszulEtaDressingPremise has no instance."
         },
         "D7": {
           "item": "Proton identity: m_p/m_e = 2(Vol/ħ_q²)F_Bor − 12 (Gauss-law colour-singlet discharge of ProtonKoszulAugmentationPremise)",
