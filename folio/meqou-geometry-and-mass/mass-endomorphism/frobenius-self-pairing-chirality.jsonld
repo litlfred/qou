@@ -12,22 +12,28 @@
   ],
   "label": "def:frobenius-self-pairing-chirality",
   "kind": "definition",
-  "title": "Frobenius self-pairing chirality factor $a_K(\\beta) = \\tau(\\beta\\beta^{\\ast})/\\tau(1)$",
+  "title": "Chirality factor $a_K(\\beta) = \\mathrm{tr}_M(\\beta\\Delta_n^{2w(\\beta)})/\\mathrm{tr}_M(\\beta)$: the ribbon-framed writhe factor (blackboard framing)",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace",
+    "papers/meqou-foundations/blocks/def-braid-closure"
+  ],
   "cites": [
-    "references/jones1987"
+    "references/jones1987",
+    "references/kassel1995"
   ],
   "tags": [
     "chirality",
-    "frobenius",
-    "self-pairing",
-    "antipode",
-    "categorical"
+    "writhe",
+    "ribbon",
+    "kauffman-framing",
+    "blackboard-framing",
+    "framed-invariant",
+    "term-5"
   ],
   "defines": [
     "frobenius-self-pairing-chirality"
   ],
   "leanRef": "qou:QOU.BraidKnot.ChiralityWritheRibbon.chiralityFactor",
   "text": "frobenius-self-pairing-chirality.md",
-  "leanSource": "frobenius-self-pairing-chirality.lean",
   "provenance": "authored"
 }

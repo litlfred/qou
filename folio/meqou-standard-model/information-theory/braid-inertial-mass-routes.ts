@@ -15,6 +15,7 @@ export default remark({
     "meqou-geometry-and-mass:prop:q-heat-kernel-peter-weyl",
   ],
   authorNotes: [
+    { kind: "note", date: "2027-01-01", body: "Owner card tap 2027-01-01 18:16Z, \"Yes, add the note and open the PR\". The mass at q = 1 is 1, not 2^c: def:mass-identity divides by one loop value per component. The argument needs only a nonzero value." },
     {
       kind: "note",
       date: "2026-12-27",

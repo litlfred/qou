@@ -4,3 +4,5 @@ $$
   = \mathfrak{m}(\beta) \cdot c_q^2
   = \frac{\mathfrak{m}(\beta)}{(q - 1)^2}.
 $$
+
+**The muon and the tau.** Here $\mathfrak{m}(\beta)$ is the mass of a braid class, read from its trace. For $q > 1$ it falls along the [charged lepton braids](#def:charged-lepton-braids): the class of the muon has less of it than the class of the electron, and the class of the tau has less still ([equipartition chooses the tau](#meqou-empirics:prop:equipartition-chooses-the-tau), item 3). This is the reverse of the order of the measured masses. So the trace mass of these two classes is not compared with the measured mass of the muon or the tau. Those are read by the two rules of :refterm[N5]{#meqou-foundations:named-choice-n5}.

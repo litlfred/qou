@@ -2,13 +2,23 @@
 """Certified 85-dps Unimodular Quantum-Cup CKM Closure, GMO Nonet Curvature-Singlet Lift,
 and Heavy-Quark SO(10) Mixing Bridge Probe.
 
+STATUS (owner card 2027-01-01 16:34:16Z, "Label it as selected"): SELECTED, NOT DERIVED.
+  The Pillar A CKM result is SELECTED. The headline arm (Stage 4A) was picked from the eight arms
+  below by comparing with PDG data, and factors (ribbon v, asym-IH, the v^{+-1} up rescaling) were
+  added round by round to shrink the sin 2 beta miss. It is not derived and not zero fit. The
+  "unimodular cup" step (a_u, c_u) |-> (v^-1 a_u, v c_u) is the diagonal rescaling diag(v^-1, v), a
+  torus element of the vacuum algebra. It is not the cup E_hat, which is antidiagonal. Under
+  conj:ckm-hodge-dual-coupling both up steps get the same factor X_21 (PR #21487,
+  CkmMirrorNullLine). Do not use this arm in a derivation. No number in the witness changes.
+
 Companions:
   - Pure Stage-T2 Lean (zero sorry, zero custom axioms, pure [CommRing R] / [IsStrictOrderedRing R]):
       `folio/quantum-observable-universe/lean/QOU/StandardModel/UnimodularCupCKMAndMassBridge.lean`
   - Audit note (with literature-first section and anti-fit ledger):
       `docs/audits/2026-12-30-unimodular-cup-ckm-gmo-heavy-quark-bridge.md`
 
-Evaluates three zero-fit (`fitted_parameters = 0`, `selected = "none"`, `q0Anchor = "proton"`,
+Evaluates three flavor-and-mass bridges (Pillar A is SELECTED, see STATUS; `selected = "none"` below refers only to
+the witness field, not to the headline arm) (`fitted_parameters = 0`, `q0Anchor = "proton"`,
 zero raw float64) flavor-and-mass bridges at `WORK_DPS = 100` (`OUT_DPS = 85`) in `mpmath` with
 independent 384-bit `python-flint` (`flint.arb` / `flint.acb`) ball-arithmetic cross-certification:
 
@@ -18,13 +28,13 @@ independent 384-bit `python-flint` (`flint.arb` / `flint.acb`) ball-arithmetic c
        `#21487` (CkmMirrorNullLine / CkmFlipWeylCoset: transcribed cup E_{q^-1} = (0, 1; -q^-1, 0)).
        Normalizing E_{q^-1} to unimodular SL_2 (`det = 1`, `E_hat^2 = -I_2`, `E_hat^T E_s E_hat = -E_s^T`):
            E_hat_{q^-1} = v E_{q^-1} = (0, v; -v^-1, 0),    v = q_0^{1/2}.
-       Acting on the opposite-chirality Jucys-Murphy H_5(q_0) up steps (+i a_u, -i c_u) maps
-           (a_u, c_u) |-> (v^-1 a_u, v c_u)   [conserving a_u * c_u identically].
+       The arm then rescales the Jucys-Murphy H_5(q_0) up steps (+i a_u, -i c_u) by diag(v^-1, v),
+           (a_u, c_u) |-> (v^-1 a_u, v c_u)   [a torus element, not E_hat; see STATUS].
        Paired with Wave 15 ribbon framing a_d = v h / [2] (or asym-IH 2(q-1)/[2], or non-N40 P7 1/(3[3])),
        this breaks Wave 18's homogeneous-scaling rigidity on (rho_bar, eta_bar, sin 2 beta),
        collapsing sin 2 beta from +3.34 sigma to +1.12 sigma and bringing ALL 13 PDG 2024 CKM
-       observables simultaneously inside 1.12 sigma (sum(sigma^2) = 2.76, zero fitted parameters,
-       zero N40, zero external quark masses), plus downstream superallowed Ft and tau_n checks.
+       observables simultaneously inside 1.12 sigma (sum(sigma^2) = 2.76; SELECTED: best of eight arms
+       by comparison with data, see STATUS; zero N40, zero external quark masses), plus downstream superallowed Ft and tau_n checks.
 
   2. Pillar B -- GMO Pseudoscalar Nonet Rung Curvature & Pivotal Singlet Mixing (`#20201` + `#19845` + `#20037`):
        Certifies QOU's derived pivotal coupling `x^2 = 2 q_0^-2 / (q_0^2 + 1)` together with
@@ -566,6 +576,8 @@ def main() -> int:
     # =========================================================================
     # 1. Pillar A: Unimodular Quantum-Cup CKM Closure (All 8 Arms, selected="none")
     # =========================================================================
+    # SELECTED (owner card 2027-01-01): the headline arm among these was picked by comparing with
+    # PDG data, and arms were added to shrink the sin 2 beta miss. Not derived; see STATUS.
     arm_specs = [
         ("stage2_wave14_unframed", "Wave 14 unframed JM H_5(q_0) baseline", au0, cu0, ad0, cd0),
         ("stage3A_wave15_ribbon_ad", "Wave 15 Stage 3A: ribbon a_d = v h/[2]", au0, cu0, ad_rib, cd0),

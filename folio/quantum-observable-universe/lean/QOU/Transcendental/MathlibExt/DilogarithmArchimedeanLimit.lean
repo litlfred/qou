@@ -25,11 +25,9 @@ These were previously defined only in the content-block sibling
 sibling, not a Lake module — is not importable.  Downstream blocks that
 need the concrete primitives (`mass-theory/cl2-pentagon-and-faddeev-partial`,
 and the `dilogarithm-archimedean-limit` block itself) now import this
-module, giving the definitions a single source of truth.  The conjecture
-class `ArchimedeanLimit` and its boundary instance were promoted here too
-(2026-06-29) so that the sibling `phi-q-wkb-greens-function.lean`, whose
-`WKBGreensFunction` class `extends ArchimedeanLimit`, can import the class
-rather than depend on a non-importable content sibling.
+module, giving the definitions a single source of truth.  The
+class `ArchimedeanLimit` and its boundary instance are here for the same
+reason.
 
 -- Ref: [leitner2026] conj:dilogarithm-archimedean-limit
 -- Ref: [leitner2026] def:q-pochhammer-partial-product
