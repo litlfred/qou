@@ -20,3 +20,5 @@ $$
   \qquad
   -Q_{\mathrm{bulk}}\,q^{-2} = (q - 1)^2 q^{-3}.
 $$
+
+> **Scope.** The vanishing off-diagonal second moment is a property of the chosen tetrahedral bond vectors, and the drift and pressure readings are names attached to these ring identities rather than further consequences of them.

@@ -6,7 +6,7 @@ export default prose({
   uses: [
     "prop:cleared-skew-cayley-unitarity",
     "prop:tetrahedral-drift-sweedler-euler",
-    "prop:braided-monodromy-pressure",
+    "rem:braided-monodromy-pressure",
     "prop:cleared-algebraic-ellipse-chain",
     "prop:weighted-trace-action-exchange",
     "prop:framing-scalar-full-twist-obstruction",

@@ -16,6 +16,9 @@
   "proofs": [
     "papers/meqou-foundations/blocks/prf-tetrahedral-drift-sweedler-euler"
   ],
+  "cites": [
+    "references/reshetikhin-turaev1990"
+  ],
   "tags": [
     "tetrahedral",
     "laurent-polynomial",

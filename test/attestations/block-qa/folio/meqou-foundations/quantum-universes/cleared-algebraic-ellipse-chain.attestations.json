@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "1f8403fee6277c63f71191f00ecef71b36e50595",
         "evidence": "Read particle-free Volume 0 statement against verified Lean theorem: all quantified ring/order hypotheses and identities match the Lean theorem statement verbatim; 0 sorry, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "76da29953e58",
+          "ts": "8c9d04afa912",
+          "lean": "4ae7f4d066af",
+          "lean_statement": "2539435f868a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a5a-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "e97186fe89dfae2d74c819fca3a8577e2fc097ec",
+        "evidence": "Verified moved Vol 0 statement against source Annex C block and Lean ref after move-not-copy conversion (renamedFrom, scope sentences, kind, and lean.validation preserved from source)."
       }
     ]
   }

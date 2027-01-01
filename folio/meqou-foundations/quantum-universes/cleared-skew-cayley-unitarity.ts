@@ -2,10 +2,11 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:cleared-skew-cayley-unitarity",
+  renamedFrom: ["prop:skew-cayley-ckm-cleared-unitarity"],
   title: "Cleared two-sector skew-Cayley unitary, real cubic determinant, and the $(0,2)$ entry",
   lean: {
     ref: "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement",
-    validation: "leanok",
+    validation: "trivial",
   },
   uses: [],
   proofs: ["prf:cleared-skew-cayley-unitarity"],
@@ -14,8 +15,8 @@ export default proposition({
   authorNotes: [
     {
       kind: "status",
-      date: "2026-12-31",
-      body: "Promoted from Annex C (`prop:skew-cayley-ckm-cleared-unitarity`) under bean `qou-axp1` Tranche A5a; particle-free `[CommRing R]` cleared skew-Cayley unitary backed directly by `QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.skewCayley_ckm_cleared_statement`.",
+      date: "2027-01-01",
+      body: "Moved from Annex C (`prop:skew-cayley-ckm-cleared-unitarity`) under bean `qou-axp1` Tranche A5a (owner move-not-copy ruling, 2027-01-01); kind (`proposition`) and `validation: \"trivial\"` (owner card 2026-12-29, RT-3 rank 3, bean qou-da6d) preserved from source.",
     },
   ],
 });

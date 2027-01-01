@@ -28,3 +28,5 @@ $$
   \end{aligned}
 $$
 *At orthogonal holonomy $(c_\varphi, s_\varphi) = (0, 1)$, this simplifies to $\operatorname{Re} v_{02} = 2 a_2 c_2(1 - a_1^2 + c_1^2) + 2 a_1 c_1(1 + a_2^2 - c_2^2)$ and $\operatorname{Im} v_{02} = -4 a_1 c_2$; under the pentagon relation $4 c_\varphi^2 + 2 c_\varphi - 1 = 0$ and $c_\varphi^2 + s_\varphi^2 = 1$ (see \cite{edge1978}), one has $4 s_\varphi^2 = 3 + 2 c_\varphi$ and $\operatorname{Re} v_{02} = 2 a_2 c_2(1 - a_1^2 + c_1^2) + 2 a_1 c_1 s_\varphi (1 + a_2^2 - c_2^2)$.*
+
+The vanishing $\operatorname{Im}\det V_c = 0$ is the statement read as $\bar{\theta}_{\mathrm{tree}} = 0$, and the pentagon relation $4 c_\varphi^2 + 2 c_\varphi - 1 = 0$ is the cosine relation read as a Bring $\mathbb{Z}_5$ holonomy \cite{edge1978}; both readings are interpretations of the polynomial identities, not part of what is proved.

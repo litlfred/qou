@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-cleared-skew-cayley-unitarity",
     "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler",
-    "papers/meqou-foundations/blocks/prop-braided-monodromy-pressure",
+    "papers/meqou-foundations/blocks/rem-braided-monodromy-pressure",
     "papers/meqou-foundations/blocks/prop-cleared-algebraic-ellipse-chain",
     "papers/meqou-foundations/blocks/prop-weighted-trace-action-exchange",
     "papers/meqou-foundations/blocks/prop-framing-scalar-full-twist-obstruction"
