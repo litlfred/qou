@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-complex-volume-levi-sign-placement",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:complex-volume-levi-sign-placement",
+  "kind": "proposition",
+  "title": "Chiral knot complements versus the unit tangent bundle for the Levi grading sign",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-levi-grading-sign-is-bring-orientation",
+    "papers/meqou-foundations/blocks/prop-unit-tangent-lift-blind-to-levi-sign"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-complex-volume-levi-sign-placement"
+  ],
+  "tags": [
+    "brings-surface",
+    "chirality",
+    "complex-volume",
+    "levi-grading"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ComplexVolumeSign.complex_volume_sign_placement",
+  "text": "complex-volume-levi-sign-placement.md",
+  "provenance": "authored"
+}

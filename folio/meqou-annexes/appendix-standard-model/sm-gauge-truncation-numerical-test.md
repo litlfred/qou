@@ -8,7 +8,7 @@ $$
   6y_Q^3 + 3y_u^3 + 3y_d^3 + 2y_L^3 + y_e^3 = 18\,y_Q\,(2y_Q - y_u)(4y_Q + y_u)
 $$
 
-Over an integral domain of characteristic other than $2$ and $3$ with $y_Q \neq 0$ this leaves $y_u = 2y_Q$ or $y_u = -4y_Q$, the same pattern up to exchanging $u^c$ and $d^c$ \cite{geng-marshak1989}. [The Fermat-cubic proposition](#prop:hypercharge-fermat-cubic) reaches it over $\mathbb{Q}$ without the gravitational condition.
+Over an integral domain of characteristic other than $2$ and $3$ with $y_Q \neq 0$ this leaves $y_u = 2y_Q$ or $y_u = -4y_Q$, the same pattern up to exchanging $u^c$ and $d^c$ \cite{geng-marshak1989}. [The Fermat-cubic proposition](#meqou-foundations:prop:levi-grading-fermat-cubic) reaches it over $\mathbb{Q}$ without the gravitational condition.
 
 *The quotient is not selected.* The record with rank $4$, dimension $12$ and hypercharges $(1,-4,2,-3,6)$ passes for $\gamma = 1, 2, 3$ and $6$. So the test does not decide between the four global forms \cite{tong2017}.
 

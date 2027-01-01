@@ -5,6 +5,6 @@ $$
   \langle \delta_1 * \mu, f \rangle = \langle \mu, (1 + t) f' \rangle .
 $$
 So left convolution by $\delta_1$ is the transpose of the invariant derivation $(1 + t)\,d/dt$ of $\widehat{\mathbb{G}}_m$.
-2. If every positive integer is a unit in $R$, then $\langle \delta_1 * \mu, \log(1 + t) \rangle = \mu_0$ for every $\mu$, where $\log$ is the [formal logarithm](#prop:gm-formal-logarithm). So $\log(1 + t)$ is the formal parameter whose invariant derivative is $1$: it is dual to $\delta_1$.
+2. If every positive integer is a unit in $R$, then $\langle \delta_1 * \mu, \log(1 + t) \rangle = \mu_0$ for every $\mu$, where $\log$ is the [formal logarithm](#prop:gm-formal-logarithm). So $\log(1 + t)$ is the coordinate whose invariant derivative is $1$: it is dual to $\delta_1$.
 
 In the variable $q = 1 + t$, the derivation $(1 + t)\,d/dt$ is $q\,\partial_q$.

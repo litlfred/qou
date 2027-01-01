@@ -1,8 +1,8 @@
 {
   "engine": "mpmath+flint",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2027-01-01T16:46:11.892745+00:00",
-  "commitSha": "2eb58e1690a7826b9c52823ef527b35de60d4408",
+  "computedAt": "2027-01-01T18:07:56.743811+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "l4t2_formc_cubic_roots_exact_lt_1e110",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 5,
   "computation": "two-loop-bloch-c2-and-atomic-colours",
   "scriptFile": "two_loop_bloch_c2_and_atomic_colours_probe.py",
-  "scriptHash": "fab6f289c00b",
-  "scriptCommitSha": "2eb58e1690a7826b9c52823ef527b35de60d4408",
+  "scriptHash": "ce25cf317991",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 120,
     "output_dps": 60,
@@ -96,7 +96,7 @@
     "flint_dps": 130,
     "work_dps": 120,
     "output_dps": 85,
-    "duration_ms": 19
+    "duration_ms": 18
   },
   "data": {
     "anti_fit_protocol": {
@@ -631,5 +631,8 @@
         "h2o_open_blocker": "Vibrational anharmonicity sign ([n]_q > n for q0 > 1 points opposite to Morse softening)"
       }
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates Form B / Bloch B3 / atomic-colour observables at proton-pinned substrate q0 via q_at(WORK_DPS)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,13 +1,13 @@
 import { proposition } from "../../schema/builders";
 
 /**
- * Replaces the Fermi-exchange input of prop:fermi-pair-wedge by the -q^{-1}
+ * Replaces the Fermi-exchange input of meqou-foundations:prop:exclusion-channel-exterior-square by the -q^{-1}
  * eigenspace of the Jimbo braiding on two strands. At q = 1 the two coincide.
  */
 export default proposition({
   label: "prop:hecke-sign-channel-is-fermi",
   title: "The Hecke sign channel is Fermi exchange",
-  uses: ["prop:fermi-pair-wedge"],
+  uses: ["meqou-foundations:prop:exclusion-channel-exterior-square"],
   lean: {
     ref: "qou:QOU.EightfoldWay.HeckeSignChannelIsFermi.hecke_sign_channel_is_fermi",
   },

@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/fluid-dynamics/transseries-leading-sign-rule",
+    "path": "folio/meqou-geometry-and-mass/fluid-dynamics/transseries-leading-sign-rule"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2ffbcceb65f6",
+          "ts": "cd19f923693a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:transseries-leading-sign-rule against QOU.Observations.TransseriesDepthOne.transseries_sign_rule: items 1-3 match all three conjuncts (0 < toLex x <-> 0 < x.leadingCoeff, orderTop_lt tail invariance, and leadingCoeff_mul over NoZeroDivisors)."
+      },
+      {
+        "field_hash": {
+          "md": "c47fe7b0d125",
+          "ts": "9560ec93c4be",
+          "lean": "5beac461a02a",
+          "lean_statement": "2bd385b5fd32"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a10-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "782e8229a7c1188e518ef2b9914b2ea57ad1a4d6",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (fluid-dynamics) with renamedFrom, full scope/caveat paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (9 leanok, 1 not_checked), 2 live sibling .lean files moved via git mv, and 70 superseded Annex D files retired to cat/cat-harness/fsh-guts (57445bc76ae)."
+      }
+    ]
+  }
+}

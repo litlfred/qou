@@ -14,14 +14,14 @@
   "kind": "remark",
   "title": "Comparison: the value 3/8 run down to the Z mass",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-left-right-one-coupling",
-    "papers/meqou-annexes/blocks/prop-btest-weinberg-unification-scale-free",
+    "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
+    "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free",
     "papers/meqou-annexes/blocks/thm-weinberg-rg-and-strange-meson-channel",
     "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-annexes/blocks/rem-weinberg-rg-and-strange-meson-channel-comparison",
     "papers/meqou-annexes/blocks/conj-wz-carrier-fibre-surface-mass"
   ],
-  "interprets": "papers/meqou-annexes/blocks/prop-left-right-one-coupling",
+  "interprets": "papers/meqou-foundations/blocks/prop-split-bundle-reflection-single-norm",
   "cites": [
     "references/pdg2024",
     "references/chamseddine-connes-1997"

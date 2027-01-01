@@ -12,6 +12,9 @@
   ],
   "label": "prose:intro-sm-hecke-realization",
   "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-levi-grading-fermat-cubic"
+  ],
   "text": "intro-sm-hecke-realization.md",
   "provenance": "authored"
 }

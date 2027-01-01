@@ -15,12 +15,12 @@ import { remark } from "../../schema/builders";
  * number changes: every L in the corpus remains a correct free energy.
  */
 export default remark({
-  interprets: "thm:markov-trace-factorization",
+  interprets: "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
   label: "rem:bond-log-ratio-is-a-free-energy",
   title:
     "The bond log-ratio is a free-energy difference; that it is the binding energy is a separate, open claim",
   uses: [
-    "thm:markov-trace-factorization",
+    "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
     "meqou-geometry-and-mass:def:mass-identity",
     "rem:canonical-trace-factorises-over-chain",
     "rem:pn-bond-cannot-be-extremal",

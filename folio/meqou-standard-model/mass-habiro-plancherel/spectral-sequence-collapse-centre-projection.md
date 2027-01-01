@@ -25,7 +25,7 @@ idempotents of two-row partitions contribute.
 
 **Binning by depth.** If each $e_\lambda$ carries a GB-filtration depth
 $\mathrm{depth}(\lambda)$, the terms of this trace can be grouped by it. The
-[curvature-rank mass](#prop:unified-curvature-rank-mass-formula) is a different sum, of the logarithms of
+[curvature-rank mass](#meqou-foundations:prop:orthogonal-idempotent-stratified-functional) is a different sum, of the logarithms of
 the terms, and it does not equal the trace or its logarithm for any depth.
 The word-level curvature rank does not supply a depth, since
 [every standard basis word has rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank).

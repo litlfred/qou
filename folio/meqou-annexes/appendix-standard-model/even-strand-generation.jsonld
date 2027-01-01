@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "One generation is the even part of five odd strands",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-fermi-pair-wedge",
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square",
     "papers/meqou-annexes/blocks/prop-hecke-sign-channel-is-fermi",
     "papers/meqou-standard-model/blocks/def-standard-model"
   ],

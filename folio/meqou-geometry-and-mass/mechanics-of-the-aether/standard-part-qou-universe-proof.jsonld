@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-standard-part-qou-universe",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:standard-part-qou-universe",
+  "kind": "proof",
+  "title": "Proof of standard-part behaviour for surreal weight universes",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-standard-part-qou-universe"
+  ],
+  "text": "standard-part-qou-universe-proof.md",
+  "provenance": "authored"
+}

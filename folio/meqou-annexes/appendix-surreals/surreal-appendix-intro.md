@@ -19,7 +19,7 @@ Four distinct uses motivate the lift:
    composed with Robinson's standard-part map \cite{robinson1966}.
    The classical regime becomes a quotient, not a limit. For
    sequences this is proved at the hyperreals
-   ([limit transfer](#thm:hyperreal-limit-transfer)); for the functor
+   ([limit transfer](#meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer)); for the functor
    it is a [conjecture](#conj:classical-limit-stpart).
 
 2. **A grading source aligned with braid combinatorics.** Gonshor's
@@ -31,7 +31,7 @@ Four distinct uses motivate the lift:
    The Hoefsmit seminormal form ([Hoefsmit seminormal
    form](#meqou-foundations:prop:hoefsmit-seminormal-form)) turns out to *be* the
    surreal $\{L \mid R\}$ construction in disguise
-   ([Hoefsmit is surreal construction](#prop:hoefsmit-is-surreal-construction)).
+   ([Hoefsmit is surreal construction](#meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding)).
 
 3. **Named values for blow-ups and singularities.** The Möbius
    energy integral, renormalisation scales, and hyperbolic-volume

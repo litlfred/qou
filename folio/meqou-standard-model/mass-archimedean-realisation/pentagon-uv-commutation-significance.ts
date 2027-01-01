@@ -1,8 +1,8 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:pentagon-uv-commutation",
+  interprets: "meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts",
   label: "rem:pentagon-uv-commutation-significance",
   title: "The pentagon commutation and the mass tower",
-  uses: ["prop:pentagon-uv-commutation"],
+  uses: ["meqou-geometry-and-mass:prop:graded-quantum-torus-adjacent-level-lifts"],
 });

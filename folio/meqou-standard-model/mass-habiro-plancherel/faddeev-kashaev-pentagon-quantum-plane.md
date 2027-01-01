@@ -4,6 +4,6 @@ $$
   \Phi_q(v)\,\Phi_q(u) \;=\; \Phi_q(u)\,\Phi_q(-vu)\,\Phi_q(v).
 $$
 
-The middle argument is $-vu = -q^{-1}uv$, not $uv$. The sign and the power of $q$ come from the non-commutativity of $u$ and $v$. If $u$ and $v$ commuted, the outer factors would cancel and the identity would reduce to $\Phi_q(-uv) = 1$, which is false. So the factor $-q^{-1}$ cannot be dropped, and the non-commutative factor sequence of the triple product is part of the statement.
+The middle argument is $-vu = -q^{-1}uv$, not $uv$. The sign and the power of $q$ come from the non-commutativity of $u$ and $v$. If $u$ and $v$ commuted, the outer factors would cancel and the identity would reduce to $\Phi_q(-uv) = 1$, which is false. So the factor $-q^{-1}$ cannot be dropped, and the ordering of the three factors is part of the statement.
 
 This is the pentagon identity behind the [quantum Bloch group](#meqou-geometry-and-mass:def:quantum-bloch-group), written in the normalisation of $\Phi_q$ used in this paper. In Kirillov's normalisation $e_p(x) = \sum_{j \geq 0} x^j/(p;p)_j$ with $ab = p\,ba$, it reads $e_p(a)\,e_p(b) = e_p(b)\,e_p(-ba)\,e_p(a)$ \cite[§2.5, Thm. I, eq. (2.60)]{kirillov1995}; it is due to Faddeev and Kashaev \cite{faddeev_kashaev1994}.
