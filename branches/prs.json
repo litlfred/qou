@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-01T13:49:41Z",
- "generatedBy": "preview-index.yml run 53147253987",
+ "generatedAt": "2027-01-01T13:52:31Z",
+ "generatedBy": "preview-index.yml run 53147637098",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -110,21 +110,31 @@
  },
  "prs": [
   {
-   "number": 22471,
-   "title": "refactor(lean): strangle base-ring exceptions Wave 11 (Z->N, 16 core modules -> CommRing)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "9e718e14bcb596d19993a39afb21d2cea30b5ef0",
-   "branch": "claude/strangle-base-ring-exceptions-w11-2027-01-01",
-   "updatedAt": "2027-01-01T13:49:01Z",
-   "createdAt": "2027-01-01T13:48:59Z",
+   "number": 22458,
+   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
+   "stage": "draft",
+   "labels": [],
+   "head": "433ada9e3c27e05885084a3c9a4281b2dbfea56d",
+   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
+   "updatedAt": "2027-01-01T13:50:26Z",
+   "createdAt": "2027-01-01T13:38:04Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
    }
+  },
+  {
+   "number": 22390,
+   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
+   "stage": "draft",
+   "labels": [],
+   "head": "d848f630568369e8e5ac939918065bc7f9a1ecaa",
+   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
+   "updatedAt": "2027-01-01T13:50:05Z",
+   "createdAt": "2027-01-01T03:37:12Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22356,
@@ -156,23 +166,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoPjLK5N2ghvXT4GRo"
-   }
-  },
-  {
-   "number": 22470,
-   "title": "qou-x2v3 Wave 12: restate 25 disjoint A..M statement blocks in coordinate-free form (Batch 5)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4ef8f118297c513be15056e0fcd8f334ed7669ae",
-   "branch": "claude/x2v3-chart-in-definition-statements-w12-2027-01-01",
-   "updatedAt": "2027-01-01T13:48:17Z",
-   "createdAt": "2027-01-01T13:48:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_686bc1db21da4a978841ca0f0b6aa2f1"
    }
   },
   {
@@ -246,21 +239,6 @@
    "createdAt": "2027-01-01T13:45:04Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22458,
-   "title": "Koszul pair of a strand of degree k, and the quantum volume form in every degree (Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a042b3765561fd87f16f86a3a323677146e5cbb9",
-   "branch": "claude/koszul-bicomplex-strand-degree-k-2027-01-01",
-   "updatedAt": "2027-01-01T13:44:59Z",
-   "createdAt": "2027-01-01T13:38:04Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
-   }
   },
   {
    "number": 22463,
@@ -539,18 +517,6 @@
    "branch": "claude/backlog-s-splits-2027-01-01",
    "updatedAt": "2027-01-01T13:21:00Z",
    "createdAt": "2027-01-01T03:58:03Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22390,
-   "title": "Conjecture backlog (mass-tower lot): triage of 11, Lean refutation of per-braid-mass-tower",
-   "stage": "draft",
-   "labels": [],
-   "head": "b1c3fbfb40bcf7435e7c1e4fb19f36394a513421",
-   "branch": "claude/conjecture-backlog-mass-tower-lot-2027-01-01",
-   "updatedAt": "2027-01-01T13:20:13Z",
-   "createdAt": "2027-01-01T03:37:12Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -1223,23 +1189,6 @@
    }
   },
   {
-   "number": 22329,
-   "title": "vstf(phase2-r11): remediate final 9 clean non-PROVABLE Vol II blocks (100% Vols 0\u2013III drain!)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "14b5befa28f5fcfd90626a29382ae40bd496ffdb",
-   "branch": "claude/vstf-phase2-remediate-batch-r11-2026-12-31",
-   "updatedAt": "2026-12-31T23:53:07Z",
-   "createdAt": "2026-12-31T23:53:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22308,
    "title": "Koszul Slice K14: Wire Generic-QOU CPT exhaustion & 4-loop QCD alpha_s/R(s) bridges into monograph",
    "stage": "merge",
@@ -1323,23 +1272,6 @@
    }
   },
   {
-   "number": 22310,
-   "title": "docs(meqou-empirics): VSTF Phase-2 remediation Batch R9 (12 remaining Vol III non-PROVABLE blocks + 12 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "4027aa470c9c8914df62a0be23e438a2957f7c9e",
-   "branch": "claude/vstf-phase2-remediate-batch-r9-2026-12-31",
-   "updatedAt": "2026-12-31T23:30:21Z",
-   "createdAt": "2026-12-31T23:30:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22309,
    "title": "Strangulation pull-up (qou-axp1 Tranche A6b-prep): promote ring-first Hecke transfer-matrix operator, identities, and Chebyshev coefficients into Volume 0",
    "stage": "merge",
@@ -1364,23 +1296,6 @@
    "createdAt": "2026-12-31T23:17:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22307,
-   "title": "docs(meqou-empirics): VSTF Phase-2 remediation Batch R8 (15 non-PROVABLE blocks + 24 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "3c537084e3e183633538d08745a9c15b5103268c",
-   "branch": "claude/vstf-phase2-remediate-batch-r8-2026-12-31",
-   "updatedAt": "2026-12-31T23:24:20Z",
-   "createdAt": "2026-12-31T23:24:18Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22304,
@@ -1414,23 +1329,6 @@
    "thread": {}
   },
   {
-   "number": 22292,
-   "title": "docs(meqou-standard-model): VSTF Phase-2 remediation Batch R6 (15 non-PROVABLE blocks + 20 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "5e5b460418f2fd76e9fd4b55aa31860bd1757686",
-   "branch": "claude/vstf-phase2-remediate-batch-r6-2026-12-31",
-   "updatedAt": "2026-12-31T23:00:06Z",
-   "createdAt": "2026-12-31T23:00:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
    "number": 22289,
    "title": "Strangulation pull-up (qou-axp1 Tranche A1): promote Annex I finite duality into Volume 0",
    "stage": "merge",
@@ -1443,23 +1341,6 @@
    "createdAt": "2026-12-31T22:58:07Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22287,
-   "title": "docs(meqou-standard-model): VSTF Phase-2 remediation Batch R5 (15 non-PROVABLE blocks + 18 pass attestations)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "aaf3bc8f69187ffe659e554c0cc675936f4b3aa3",
-   "branch": "claude/vstf-phase2-remediate-batch-r5-2026-12-31",
-   "updatedAt": "2026-12-31T22:52:49Z",
-   "createdAt": "2026-12-31T22:52:47Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22236,
@@ -1503,23 +1384,6 @@
    "branch": "claude/koszul-slice-k10-paper-wiring-2026-12-31",
    "updatedAt": "2026-12-31T22:32:10Z",
    "createdAt": "2026-12-31T22:32:08Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
-  },
-  {
-   "number": 22272,
-   "title": "docs(vstf): Phase-2 Batch R3 remediation of 15 non-PROVABLE monograph defects (meqou-standard-model)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "cab97a511db6162e9754160a74736b11a5a0bf8e",
-   "branch": "claude/vstf-phase2-remediate-batch-r3-2026-12-31",
-   "updatedAt": "2026-12-31T22:30:16Z",
-   "createdAt": "2026-12-31T22:30:13Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
