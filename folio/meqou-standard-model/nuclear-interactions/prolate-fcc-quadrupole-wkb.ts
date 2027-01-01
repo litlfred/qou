@@ -1,7 +1,8 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:prolate-fcc-quadrupole-wkb",
+export default definition({
+  label: "def:prolate-fcc-quadrupole-wkb",
+  renamedFrom: ["conj:prolate-fcc-quadrupole-wkb"],
   title:
     "Polar-valence $\\Lambda_{\\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\\\"oman prolate spheroidal WKB $\\alpha$-tunneling",
   uses: [
@@ -23,6 +24,7 @@ export default conjecture({
     "fcc-lattice",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Kind conjecture -> definition on the owner's card tap of 2027-01-01 18:04Z, \"Apply all 12, open one PR\" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMFbRowKhrbJ7FRYK9pY4ogd), under the one-rule relabelling of the same day: the block fixes a choice of the model, so it is a definition. The Lean class is kept as the formal statement of the choice. No predicted value changed. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-nuclear-interactions/`." },
     {
       kind: "status",
       date: "2026-12-08",

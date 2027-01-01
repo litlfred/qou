@@ -40,9 +40,19 @@ EXPLORATORY, scope-(a). No production wiring, no fitted constant.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import sys
 from itertools import combinations
-from math import gcd
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -188,13 +198,13 @@ def main() -> int:
     # triton: is its single triple irreducible? compute for the natural triton link.
     m3T, _ = analyse("triton T (Borromean 3-core)", BOR)   # natural 3-body model
     e3 = (BT - e2 * 3) / max(m3T, 1)
-    print(f"\n  e2 = {float(e2):.4f} MeV (deuteron bond)")
-    print(f"  e3 = {float(e3):.4f} MeV (triton 3-body, per-order pin; M3(T)={m3T})")
+    print(f"\n  e2 = {_df(e2):.4f} MeV (deuteron bond)")
+    print(f"  e3 = {_df(e3):.4f} MeV (triton 3-body, per-order pin; M3(T)={m3T})")
 
     # --- ⁴He surplus over the pairwise backbone ---
     surplus = BHe - e2 * 6
     print(f"\n  ⁴He magic surplus over C(4,2)=6 pairwise backbone: "
-          f"B(⁴He) - 6*e2 = {float(BHe):.3f} - {float(6*e2):.3f} = {float(surplus):.4f} MeV")
+          f"B(⁴He) - 6*e2 = {_df(BHe):.3f} - {_df(6*e2):.3f} = {_df(surplus):.4f} MeV")
 
     # --- ⁴He link models: M3_irreducible + M4 ---
     results = {}
@@ -205,11 +215,11 @@ def main() -> int:
 
     # --- energy test: does e3*M3(⁴He) reproduce the surplus (3-body attribution)? ---
     print("\n=== energy test: is the ⁴He surplus a 3-body (e3*M3) term? ===")
-    print(f"  target surplus = {float(surplus):.4f} MeV;  e3 = {float(e3):.4f} MeV")
+    print(f"  target surplus = {_df(surplus):.4f} MeV;  e3 = {_df(e3):.4f} MeV")
     for nm, (m3, m4) in results.items():
         e3pred = e3 * m3
-        print(f"  {nm:>34}: M3_irr={m3} M4={m4}  e3*M3 = {float(e3pred):.4f} MeV "
-              f"({'MATCH' if abs(e3pred-surplus) < 1 else f'off by {float(e3pred-surplus):+.2f}'})")
+        print(f"  {nm:>34}: M3_irr={m3} M4={m4}  e3*M3 = {_df(e3pred):.4f} MeV "
+              f"({'MATCH' if abs(e3pred-surplus) < 1 else f'off by {_df(e3pred-surplus):+.2f}'})")
 
     print("\nHONEST READING: report which model (if any) gives M3_irr with e3*M3 ~ surplus,")
     print("and whether the surplus is 3-body (M3) or forced to 4-body (M4) by the mu-bar")

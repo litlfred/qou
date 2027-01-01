@@ -22,6 +22,6 @@ export default remark({
     "hecke-algebra",
     "beta-decay",
   ],
-  uses: ["meqou-standard-model:cor:spectral-decomposition-qvalue", "meqou-standard-model:conj:composite-beta-fns-and-3d-benchmark-qbeta", "rem:qvalue-observation"],
+  uses: ["meqou-standard-model:cor:spectral-decomposition-qvalue", "meqou-standard-model:def:composite-beta-fns-and-3d-benchmark-qbeta", "rem:qvalue-observation"],
   computation: { engine: "python", status: "verified", script: "computations/spectral_decomposition_qvalue_d.py", witness: ["computations/spectral-decomposition-qvalue-d.witness.json"] },
 });
