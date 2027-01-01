@@ -75,7 +75,7 @@ $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$.
 
 The Beilinson regulator extends to higher orders via the formal
 $q$-expansion of $\Phi_q$ around $q = 1$ (the archimedean limit per
-[$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#thm:dilogarithm-archimedean-limit)):
+[$(1{-}q)\,\log\Phi_n(x; q) \to \mathrm{Li}_2(x)$](#meqou-geometry-and-mass:thm:q-pochhammer-dilogarithm-limit)):
 
 $$
   \log \Phi_q(z)
