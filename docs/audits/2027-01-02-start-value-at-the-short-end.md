@@ -16,7 +16,7 @@ Let x₀ = 1/alpha at the short end l₀, with a weak part w₀ and a hypercharg
 - Since w₀ ≤ x₀, the same inequality is necessary for x₀.
 - The hypercharge part rises with length (41/(12π) per unit), so it needs only y₀ ≥ 0.
 - K₀ = 0 is the case w₀ = 0. It leaves no room at all.
-- For a start value of order 1 the short end is close to the weak length: if all of x₀ = 1.3392 is weak, l_Z/l₀ < 14.3; for 0.9334 it is < 6.4. A smaller weak share makes the room smaller. The two values 1.3392 and 0.9334 come from the session that studies the surface of the strands (#22926, a draft, `docs/audits/2027-01-02-surface-of-the-strands.md`). They were not checked here.
+- For a start value of order 1 the short end is close to the weak length: if all of x₀ = 1.3392 is weak, l_Z/l₀ < 14.3; for 0.9334 it is < 6.4. A smaller weak share makes the room smaller. The two values are the periods Im τ₁ = 1.3392 and Im τ₅ = 0.9334 on the page `folio/meqou-empirics/predicted-spectra/generic-aether-hilbert-bring-genus-and-loop-koszul-comparison.md`, item 3. Their use as a start value is the question of the session that studies the surface of the strands (#22926). They were not checked here.
 
 **A bound without a length.** Put the condition into the formula. Then, for l₀ shorter than l_Z,
 

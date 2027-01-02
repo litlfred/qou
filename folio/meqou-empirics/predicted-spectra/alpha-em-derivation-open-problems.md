@@ -72,7 +72,7 @@ $$
   \alpha \;=\; 2 f c \ln q .
 $$
 
-The number $f$ is the same for all charges. It says how often two charges meet in the time that light needs for their distance $r$. Every positive value of $f$ is compatible with these assumptions. The formula $q\,[9]_q[10]_q$ above corresponds to one choice of this number (:refterm[N76]{#meqou-foundations:named-choice-n76}).
+The number $f$ is the same for all charges. It says how often two charges meet in the time that light needs for their distance $r$. Every positive value of $f$ is compatible with these assumptions. The formula $q\,[9]_q[10]_q$ above is a choice of this number (:refterm[N76]{#meqou-foundations:named-choice-n76}).
 
 Three attempts to fix $f$ do not fix it. The duration of a meeting stays free under these assumptions. For an action built from the second and fourth powers of the twisted Dirac operator of a cell complex, with weights that contain no lengths, invariance under the $2$–$3$ move removes the term of light. Refining a lattice in four dimensions classically selects no strength. Other principles are not excluded.
 
