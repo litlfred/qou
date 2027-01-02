@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-content-sums-over-partitions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:content-sums-over-partitions",
+  "kind": "proposition",
+  "title": "Sums of contents over all partitions of a number",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-hook-product-divides-q-factorial",
+    "papers/meqou-geometry-and-mass/blocks/prop-content-genfun-palindromic"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-content-sums-over-partitions"
+  ],
+  "tags": [
+    "partition",
+    "content",
+    "involution",
+    "jucys-murphy"
+  ],
+  "leanRef": "qou:QOU.Mass.JMClassSums.jm_class_sums",
+  "text": "content-sums-over-partitions.md",
+  "provenance": "authored"
+}

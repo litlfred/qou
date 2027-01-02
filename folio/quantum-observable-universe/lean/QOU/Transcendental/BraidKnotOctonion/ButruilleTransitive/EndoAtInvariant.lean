@@ -43,6 +43,8 @@ theorem endoAt_invariant (x : M) : ∀ᶠ p in 𝓝 ((0, chartAt E6 x x) : V × 
   set y := (unitChart p.1 : G) • (chartAt E6 x).symm p.2 with hy
   change (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x) ((chartAt E6 x).symm (chartAt E6 x y)) :
     E6 →L[ℝ] E6) (S.J ((chartAt E6 x).symm (chartAt E6 x y)) (dChartSymm x (chartAt E6 x y) _)) = _
-  rw [(chartAt E6 x).left_inv h2, dChartSymm_mfderiv h2]
+  rw [(chartAt E6 x).left_inv h2]
+  exact congrArg (fun a : E6 => (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (chartAt E6 x) y : E6 →L[ℝ] E6)
+    ((S.J y : E6 →L[ℝ] E6) a)) (dChartSymm_mfderiv h2 _)
 
 end QOU.Eightfold.ButruilleNK

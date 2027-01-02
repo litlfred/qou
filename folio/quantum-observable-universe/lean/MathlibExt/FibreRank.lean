@@ -41,7 +41,6 @@ theorem map_mate (A : S ⊗ T ⟶ P) (s : H.obj S) :
       H.map (A ▷ Tᘁ) (H.map (α_ S T Tᘁ).inv (H.mu _ _ (s ⊗ₜ H.mu _ _ k))) =
         H.mu _ _ ((H.map A ∘ₗ mu₂ S T s).rTensor _ k) := fun k => by
     induction k with
-    | zero => simp
     | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, ha, hb]
     | tmul a b =>
       rw [FibreFunctor.map_iso_inv (α_ S T Tᘁ) (H.assoc S T Tᘁ s a b), FibreFunctor.map_whiskerRight]
@@ -59,7 +58,6 @@ theorem map_mate_eq_zero_iff (A : S ⊗ T ⟶ P) (s : H.obj S) :
         TensorProduct.rid R _ (((FibreCoend.pair T Tᘁ).flip t).lTensor _ (l.rTensor _ k)) =
           l (TensorProduct.rid R _ (((FibreCoend.pair T Tᘁ).flip t).lTensor _ k)) := fun l k => by
       induction k with
-      | zero => simp
       | add a b ha hb => simp only [map_add, ha, hb]
       | tmul a b => simp
     have h2 := h1 (H.map A ∘ₗ mu₂ S T s) (cop T Tᘁ)
@@ -90,7 +88,7 @@ theorem eq_zero_of_pv {X : C} {m : ℕ} {M : Type*} [AddCommGroup M] [Module R M
     refine LinearMap.ext fun t => ?_
     obtain ⟨r, rfl⟩ := H.unit.surjective t
     have h1 : f (H.unit 1) = 0 := h Fin.elim0
-    rw [FibreFunctor.unit_eq, map_smul, h1, smul_zero, LinearMap.zero_apply]
+    rw [FibreFunctor.unit_eq]; erw [map_smul, h1, smul_zero]; rfl
   | succ m ih =>
     refine dual_ext_mu (F := H) (X := X) (Y := pow X m) fun a s => ?_
     have h1 : f ∘ₗ mu₂ X (pow X m) a = 0 := ih fun v => by
@@ -126,7 +124,7 @@ theorem map_altPow (sH : IsSymm H) {X Y Q : C} (q : X ⊗ Y ⟶ Q) (m : ℕ)
   | zero => exact H.left_unit _ _
   | succ m ih =>
     have h := ih (Fin.tail x) (Fin.tail y)
-    rw [altPow, H.map_comp, H.map_comp]
+    rw [altPow]; erw [H.map_comp, H.map_comp]
     refine (congrArg (fun t => H.map (ins Q m) (H.map (q ⊗ₘ altPow q m) t))
       (map_tensorμ sH (x 0) (pv H X m (Fin.tail x)) (y 0) (pv H Y m (Fin.tail y)))).trans ?_
     beta_reduce

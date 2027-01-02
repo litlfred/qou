@@ -1,5 +1,7 @@
 import MathlibExt.QuantumKoszul.RigidComplex
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Injective dimension of the dual over a ring of finite global dimension
 
@@ -34,22 +36,24 @@ theorem ext_eq_zero_of_projectiveDimension [HasExt.{w} (ModuleCat.{u} L)] [Modul
   induction m with
   | zero =>
     intro M _ _ _ _ hM i x
-    haveI : Projective (ModuleCat.of R M) := (projective_iff_hasProjectiveDimensionLT_one _).2 hM
+    haveI : Projective (ModuleCat.of R M) := projective_iff_hasProjectiveDimensionLT_one.2 hM
     haveI : Module.Projective R M := (IsProjective.iff_projective M).2 this
     exact hW M i x
   | succ m ih =>
     intro M _ _ _ _ hM i x
     let π : (M →₀ L) →ₗ[L] M := Finsupp.linearCombination L id
     have hπ : Function.Surjective π := Finsupp.linearCombination_id_surjective L M
-    let S : ShortComplex (ModuleCat.{u} L) := ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker π).subtype)
-      (ModuleCat.ofHom π) (ModuleCat.hom_ext (LinearMap.ext fun y => y.2))
+    let S : ShortComplex (ModuleCat.{u} L) := ShortComplex.mk (X₁ := ModuleCat.of L (LinearMap.ker π))
+      (X₂ := ModuleCat.of L (M →₀ L)) (X₃ := ModuleCat.of L M) (ModuleCat.ofHom (LinearMap.ker π).subtype)
+      (ModuleCat.ofHom π) (ModuleCat.hom_ext (LinearMap.ext fun y : LinearMap.ker π => y.2))
     have hS : S.ShortExact :=
       { exact := (ShortComplex.moduleCat_exact_iff S).2 fun y hy => ⟨⟨y, hy⟩, rfl⟩
         mono_f := (ModuleCat.mono_iff_injective _).2 Subtype.val_injective
         epi_g := (ModuleCat.epi_iff_surjective _).2 hπ }
     let S' : ShortComplex (ModuleCat.{u} R) :=
-      ShortComplex.mk (ModuleCat.ofHom ((LinearMap.ker π).subtype.restrictScalars R))
-        (ModuleCat.ofHom (π.restrictScalars R)) (ModuleCat.hom_ext (LinearMap.ext fun y => y.2))
+      ShortComplex.mk (X₁ := ModuleCat.of R (LinearMap.ker π)) (X₂ := ModuleCat.of R (M →₀ L)) (X₃ := ModuleCat.of R M)
+        (ModuleCat.ofHom ((LinearMap.ker π).subtype.restrictScalars R))
+        (ModuleCat.ofHom (π.restrictScalars R)) (ModuleCat.hom_ext (LinearMap.ext fun y : LinearMap.ker π => y.2))
     have hS' : S'.ShortExact :=
       { exact := (ShortComplex.moduleCat_exact_iff S').2 fun y hy => ⟨⟨y, hy⟩, rfl⟩
         mono_f := (ModuleCat.mono_iff_injective _).2 Subtype.val_injective

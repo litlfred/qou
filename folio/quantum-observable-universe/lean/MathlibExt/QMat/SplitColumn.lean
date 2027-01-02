@@ -1,6 +1,7 @@
 import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.Order.WithBot
 import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.TensorProduct.Maps
 import MathlibExt.QMat.Columns
 
 /-!

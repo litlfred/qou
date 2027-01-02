@@ -878,7 +878,7 @@ class TetrahedralSimplicialEvaluator:
     ) -> dict[str, mp.mpf]:
         """Per-piece breakdown (E, F, T, H, S) of `strong_contact_budget_mev`.
 
-        Same mirror placement (`min(Z, N)` protons on `p_pref`), contact-dependent bond budget
+        Same mirror placement (the better-bound of the two fillings of `p_pref`), contact-dependent bond budget
         (`s = 1/2` on uncapped edges), and three-strand-capped cells (`F`, `T`, `H`) as production
         `strong_contact_budget_mev`.  Returns `{"E", "F", "T", "H", "S"}` with
         `S = E + (F + T + H)` bit-for-bit identical to `strong_contact_budget_mev`.
@@ -889,15 +889,21 @@ class TetrahedralSimplicialEvaluator:
             return {"E": z0, "F": z0, "T": z0, "H": z0, "S": z0}
         s = mp.mpf(1) / 2 if bond_share is None else mp.mpf(bond_share)
         comp = self.complex_for_a(a_val)
+        # Mirror rule (owner card 2027-01-01 20:19Z): of the two placements, Z or N nucleons on the
+        # p_pref sites, the nucleus takes the one that binds more. Every strong count below depends
+        # only on like/unlike structure, so the two candidates of a nuclide are those of its mirror
+        # and both get the same strong part (QOU/Nuclear/StrongPlacementMirror.lean). Before that
+        # date min(Z, N) was placed there, which binds less for some pairs
+        # (computations/probes/mirror_better_side).
+        kinds = {z_val, n_val}
+        return max(
+            (self._strong_pieces_at(comp, k, s) for k in sorted(kinds)), key=lambda d: d["S"]
+        )
+
+    def _strong_pieces_at(self, comp: dict, z_lab: int, s: mp.mpf) -> dict[str, mp.mpf]:
+        """Pieces of the strong part with `z_lab` nucleons of one species filling `p_pref` first."""
         pp, npf = comp["p_pref"], comp["n_pref"]
-        # Mirror rule (owner rulings 2026-12-05 and 2026-12-07; Conditional on StrongChargeSymmetric,
-        # QOU/Nuclear/MirrorPlacementSymmetry.lean): the strong part is evaluated with min(Z, N)
-        # protons on the p_pref sites. Every strong count below depends only on like/unlike
-        # structure, so a nuclide and its mirror get the same strong part. First wired in PR 11776
-        # (5739ae4766), lost in 284522f70e; restored here, full-table score in
-        # computations/probes/odd_odd_nz_wire.
-        z_lab = min(z_val, n_val)
-        is_p = [False] * a_val
+        is_p = [False] * (len(pp) + len(npf))
         for idx in (pp[:z_lab] if z_lab <= len(pp) else pp + npf[: z_lab - len(pp)]):
             is_p[idx] = True
         b_like = self.b_pair_mev * self.w_like_ratio

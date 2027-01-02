@@ -1,4 +1,5 @@
 {
+ "scriptFile": "photon_stopping_depth_exact.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "exact arithmetic over Z[q]; never reads q0",
  "n": 5,

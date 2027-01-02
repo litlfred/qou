@@ -75,13 +75,13 @@ theorem eq_scalar_of_commute {n : Type*} [Fintype n] [DecidableEq n] (t : n)
   ext i j
   by_cases hij : i = j
   · subst hij
-    simp [smul_apply]
+    simp [smul_apply (A := _)]
     by_cases hit : i = t
     · subst hit; rfl
     · have := congrFun (congrFun (hx (single t i 1)) t) i
       simp [mul_apply, single, Matrix.of_apply] at this
       exact this.symm
-  · simp [smul_apply, hij]
+  · simp [smul_apply (A := _), hij]
     have := congrFun (congrFun (hx (single i i 1)) i) j
     simp [mul_apply, single, Matrix.of_apply, hij] at this
     exact this.symm

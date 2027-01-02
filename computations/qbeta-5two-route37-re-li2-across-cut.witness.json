@@ -1,4 +1,5 @@
 {
+  "scriptFile": "qbeta_5two_route37_re_li2_across_cut_probe.py",
   "probe": "qbeta_5two_route37_re_li2_across_cut",
   "bean": "qou-glbl",
   "dps": 70,

@@ -1,4 +1,5 @@
 {
+ "scriptFile": "swave_spread_probe.py",
  "d_fm": "2.1207254",
  "AME": "0.763755",
  "arms": {

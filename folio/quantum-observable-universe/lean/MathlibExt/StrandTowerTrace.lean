@@ -129,8 +129,9 @@ theorem exists_smul_capN
     show ((c • 𝟙 (strands V n)) ⊗ₘ (e • 𝟙 V)) ▷ _ ≫ ε_ (costrands V' (n + 1)) (strands V (n + 1)) = _
     rw [tensorHom_def, MonoidalLinear.smul_whiskerRight, MonoidalLinear.whiskerLeft_smul,
       id_whiskerRight, whiskerLeft_id, Linear.smul_comp, Linear.comp_smul, Category.comp_id,
-      smul_smul, MonoidalLinear.smul_whiskerRight, id_whiskerRight, Linear.smul_comp,
-      Category.id_comp]
+      smul_smul, MonoidalLinear.smul_whiskerRight, id_whiskerRight]
+    erw [Linear.smul_comp, Category.id_comp]
+    rfl
 
 /-- The trace of the identity of `n` strands is the `n`-th power of that of one strand. -/
 theorem closedTrace_id_strands {d : R} (hd : closedTrace V' (𝟙 V) = d • 𝟙 _) (n : ℕ) :

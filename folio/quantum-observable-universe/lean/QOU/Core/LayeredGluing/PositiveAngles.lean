@@ -31,7 +31,7 @@ theorem exists_pos_layerAngle {n : ℕ} {w : Fin (n + 1) → Bool} {R : Type*} [
   have hnext : ∀ i, f (k (finRotate (n + 1) i)) = f (k i + 1) := fun i => by
     have e : k (finRotate (n + 1) i) = if i - h = Fin.last n then 0 else k i + 1 := by
       simp only [k]
-      rw [finRotate_succ_apply, ← sub_add_eq_add_sub, Fin.val_add_one]
+      rw [finRotate_apply, ← sub_add_eq_add_sub, Fin.val_add_one]
     rw [e]
     split_ifs with hl
     · have : (k i : R) = n := by simp only [k]; rw [hl, Fin.val_last]
@@ -42,7 +42,7 @@ theorem exists_pos_layerAngle {n : ℕ} {w : Fin (n + 1) → Bool} {R : Type*} [
     rw [Equiv.symm_apply_apply]
     have e : k (finRotate (n + 1) x) = if x - h = Fin.last n then 0 else k x + 1 := by
       simp only [k]
-      rw [finRotate_succ_apply, ← sub_add_eq_add_sub, Fin.val_add_one]
+      rw [finRotate_apply, ← sub_add_eq_add_sub, Fin.val_add_one]
     rw [if_neg] at e
     · rw [e]; push_cast; rw [add_sub_cancel_right]
     · intro hl

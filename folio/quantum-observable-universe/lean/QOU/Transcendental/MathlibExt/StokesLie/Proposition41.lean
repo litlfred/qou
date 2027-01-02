@@ -96,7 +96,7 @@ theorem sauloy_proposition_4_1 [Fintype ι] {q : ℂˣ} (hq : 1 < ‖(q : ℂ)�
         rfl
     · intro h z hz i j hd
       have := congrFun (congrFun (h _ hd z hz) i) j
-      simpa only [level, if_true] using this
+      simpa only [level, if_true, Pi.zero_apply] using this
   · have h1 := M.level_lieSection hq (inv_preimage q D) hf d
     refine ⟨(M.lieSection_iff hq (fun _ _ h => h) (inv_preimage q D) _).2 ⟨fun z hz i j h =>
       h1.support z hz i j fun h' => h h'.1, h1.holo, fun i j => ?_⟩, M.exists_section q h1⟩

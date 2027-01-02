@@ -31,6 +31,8 @@ section Small
 
 variable (σ : K ≃ₐ[R] K) (ρ : R →+* ℂ) (ψ : K →+* ℂ) (hψ : ∀ r, ψ (algebraMap R K r) = ρ r)
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 include hψ in
 /-- The matrix `Q` at a point near `t = 0`. -/
 theorem movesSolutions_small {q : Rˣ} {t : K} (hσ : σ t = q • t) {a : Fin (n + 1) → R}

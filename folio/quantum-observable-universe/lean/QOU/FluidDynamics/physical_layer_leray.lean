@@ -488,8 +488,9 @@ theorem hboot_of_local_bootstrap (Ωp : ℕ → K) (δ c lam : K) (H : ℕ)
       rw [Nat.add_succ]
       exact hqstep (g + i)) H
     (by
-      show (H : K) * (δ * c * Ωp (g + 0)) ≤ 1 / 4
-      simpa using hh)
+      show 4 * ((H : K) * (δ * c * Ωp (g + 0))) ≤ 1
+      simp only [add_zero]
+      linarith)
   have h2 : Ωp (g + j) ≤ 2 * Ωp g := by simpa using hshift j hj
   linarith
 

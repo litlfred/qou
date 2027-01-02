@@ -61,7 +61,17 @@ float64 in any claim: no `float(` outside display, no `statistics`.
 from __future__ import annotations
 
 import json
-import math
+def _isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n == 0:
+        return 0
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
 import pathlib as _pl
 import re
 import sys as _sys
@@ -90,7 +100,7 @@ A_TXT, P_TXT = json.dumps(A), json.dumps(P)
 
 def ceil_sqrt(n: int) -> int:
     """ceil(sqrt(n)) by exact integer arithmetic — no float rounding."""
-    r = math.isqrt(n)
+    r = _isqrt(n)
     return r if r * r == n else r + 1
 
 

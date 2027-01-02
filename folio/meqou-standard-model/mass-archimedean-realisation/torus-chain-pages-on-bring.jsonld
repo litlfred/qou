@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-torus-chain-pages-on-bring",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:torus-chain-pages-on-bring",
+  "kind": "remark",
+  "title": "The pages of the torus knots $T(2, 2g+1)$ embed on Bring's surface, and their complements carry the Bring frame",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+    "papers/meqou-geometry-and-mass/blocks/prop-cohomological-embedding",
+    "papers/meqou-foundations/blocks/def-brings-surface"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+  "cites": [
+    "references/milnor1950"
+  ],
+  "tags": [
+    "mass-theory",
+    "brings-surface",
+    "torus-knots",
+    "open-book",
+    "reeb-flow",
+    "lean-formalised",
+    "draft"
+  ],
+  "leanRef": "qou:QOU.Mass.TorusKnotPages.pages_embed_on_bring",
+  "sorryFree": true,
+  "text": "torus-chain-pages-on-bring.md",
+  "provenance": "authored"
+}

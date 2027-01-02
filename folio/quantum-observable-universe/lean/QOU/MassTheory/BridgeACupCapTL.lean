@@ -1,6 +1,9 @@
 import QOU.MassTheory.BridgeAHeckeNStrand
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The cup-caps of a self-dual object satisfy the Temperley–Lieb relations on every `V^{⊗(n+2)}`
 
@@ -241,7 +244,7 @@ noncomputable def localAlg : (n : ℕ) → ℕ → (End (X ⊗ X) →ₐ[K] End 
 
 omit [BraidedCategory C] in
 theorem localN_eq_localAlg (f : End (X ⊗ X)) :
-    ∀ n i : ℕ, localN X f n i = localAlg (K := K) X n i f
+    ∀ n i : ℕ, localN X f.asHom n i = (localAlg (K := K) X n i f).asHom
   | 0, _ => rfl
   | m + 1, 0 => rfl
   | m + 1, i + 1 => by
@@ -250,15 +253,16 @@ theorem localN_eq_localAlg (f : End (X ⊗ X)) :
 variable (V : C) [ExactPairing V V]
 
 /-- The cup-cap as an element of `End (V ⊗ V)`. -/
-noncomputable abbrev cupCapE : End (V ⊗ V) := cupCap V
+noncomputable abbrev cupCapE : End (V ⊗ V) := End.of (cupCap V)
 
 /-- The cup-cap on strands `i, i+1` as an element of `End (V^{⊗(n+2)})`. -/
-noncomputable abbrev cupCapNE (n i : ℕ) : End (tpow V (n + 1)) := cupCapN V n i
+noncomputable abbrev cupCapNE (n i : ℕ) : End (tpow V (n + 1)) := End.of (cupCapN V n i)
 
 omit [MonoidalPreadditive C] [MonoidalLinear K C] [BraidedCategory C] in
 /-- With loop value `η ≫ ε = d • 𝟙`, the two-strand cup-cap satisfies `e² = d e`. -/
 theorem cupCap_sq (d : K) (hloop : η_ V V ≫ ε_ V V = d • 𝟙 (𝟙_ C)) :
     cupCapE V * cupCapE V = d • cupCapE V := by
+  apply End.ext
   show (ε_ V V ≫ η_ V V) ≫ (ε_ V V ≫ η_ V V) = d • (ε_ V V ≫ η_ V V)
   rw [Category.assoc, ← Category.assoc (η_ V V), hloop, Linear.smul_comp, Linear.comp_smul,
     Category.id_comp]
@@ -267,27 +271,34 @@ omit [BraidedCategory C] in
 /-- **TL relation `Eᵢ² = d Eᵢ`**, every `n`. -/
 theorem cupCapN_sq (d : K) (hloop : η_ V V ≫ ε_ V V = d • 𝟙 (𝟙_ C)) (n i : ℕ) :
     cupCapNE V n i * cupCapNE V n i = d • cupCapNE V n i := by
-  unfold cupCapNE cupCapN
-  rw [localN_eq_localAlg (K := K), ← map_mul, cupCap_sq V d hloop, map_smul]
+  have h : ∀ j, cupCapNE V n j = localAlg (K := K) V n j (cupCapE V) :=
+    fun j => End.ext (localN_eq_localAlg (K := K) V (cupCapE V) n j)
+  rw [h, ← map_mul, cupCap_sq V d hloop, map_smul]
 
 omit [Preadditive C] [MonoidalPreadditive C] [BraidedCategory C] in
 /-- The TL relations in `End (V^{⊗(n+2)})` as an algebra (where `x * y = y ≫ x`). -/
 theorem cupCapNE_iji (n i : ℕ) (hi : i + 1 ≤ n) :
     cupCapNE V n i * cupCapNE V n (i + 1) * cupCapNE V n i = cupCapNE V n i := by
-  simp only [End.mul_def]; exact cupCapN_iji V n i hi
+  apply End.ext
+  simp only [End.mul_asHom, Category.assoc]; exact cupCapN_iji V n i hi
 
 omit [Preadditive C] [MonoidalPreadditive C] [BraidedCategory C] in
 theorem cupCapNE_jij (n i : ℕ) (hi : i + 1 ≤ n) :
     cupCapNE V n (i + 1) * cupCapNE V n i * cupCapNE V n (i + 1) = cupCapNE V n (i + 1) := by
-  simp only [End.mul_def]; exact cupCapN_jij V n i hi
+  apply End.ext
+  simp only [End.mul_asHom, Category.assoc]; exact cupCapN_jij V n i hi
 
 /-- **Every crossing is of Kauffman form**, given the two-strand skein `β = a • 1 + b • e`. -/
 theorem crossE_eq_skein (a b : K) (hskein : braidEnd V = a • 1 + b • cupCapE V) (n i : ℕ) :
     crossE V n i = a • 1 + b • cupCapNE V n i := by
-  unfold crossE cupCapNE cupCapN
-  rw [crossN_eq_localN, localN_eq_localAlg (K := K), localN_eq_localAlg (K := K)]
-  have : (β_ V V).hom = braidEnd V := rfl
-  rw [this, hskein, map_add, map_smul, map_smul, map_one]
+  have hc : crossE V n i = localAlg (K := K) V n i (braidEnd V) := by
+    apply End.ext
+    show crossN V n i = _
+    rw [crossN_eq_localN]
+    exact localN_eq_localAlg (K := K) V (braidEnd V) n i
+  have he : cupCapNE V n i = localAlg (K := K) V n i (cupCapE V) :=
+    End.ext (localN_eq_localAlg (K := K) V (cupCapE V) n i)
+  rw [hc, he, hskein, map_add, map_smul, map_smul, map_one]
 
 /-- **The loop value is forced, every `n`.** In a `K`-linear braided category with `V` self-dual,
 loop value `d` and a Kauffman-form braiding `β_{V,V} = a • 1 + b • e` (`b` a unit), the cup-caps
@@ -304,7 +315,8 @@ theorem loopValue_cupCap (d a : K) (b : Kˣ) (hloop : η_ V V ≫ ε_ V V = d �
   refine loopValue_of_braid a d b (cupCapN_sq V d hloop n i) (cupCapN_sq V d hloop n (i + 1))
     (cupCapNE_iji V n i hi) (cupCapNE_jij V n i hi) hfaith ?_
   rw [← crossE_eq_skein V a b hskein, ← crossE_eq_skein V a b hskein]
-  simp only [End.mul_def]
+  apply End.ext
+  simp only [End.mul_asHom, Category.assoc]
   exact crossN_braid V n i hi
 
 /-- **The loop value is forced by the fusion rule, every `n`.** Given `End(V ⊗ V) ≃ₐ K × K`

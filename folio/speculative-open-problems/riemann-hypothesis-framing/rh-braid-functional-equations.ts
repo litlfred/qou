@@ -10,7 +10,7 @@ export default remark({
     "conj:classical-riemann-hypothesis",
   ],
   lean: {
-    ref: "qou:MathlibExt.BraidModular.three_term_iff",
+    ref: "qou:BraidModular.three_term_iff",
     validation: "leanok",
   },
   authorNotes: [

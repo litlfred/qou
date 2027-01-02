@@ -107,7 +107,6 @@ NO FLOAT64: exact `fractions.Fraction` throughout; AME from the vendored table.
 import itertools
 import sys
 from fractions import Fraction as F
-from math import comb
 from pathlib import Path
 
 _R = Path(__file__).resolve().parents[1]
@@ -115,8 +114,21 @@ for _p in (str(_R), str(_R / "substrate")):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+from _precision import set_compute_dps  # noqa: E402
 from substrate.codata_constants import ame_binding_mev as B  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - i + 1) // i
+    return res
 
 
 def R(Z, A):
@@ -127,7 +139,7 @@ def body_order_coeffs(Bs):
     """Solve B(A) = sum_k mu_k C(A,k) triangularly. Exact."""
     mu = {}
     for A in range(2, 8):
-        mu[A] = Bs[A] - sum(mu[k] * comb(A, k) for k in mu)
+        mu[A] = Bs[A] - sum(mu[k] * _comb(A, k) for k in mu)
     return mu
 
 
@@ -160,10 +172,11 @@ def main():
             central = mu
 
     ok = True
+    from decimal import Decimal
     print("body-order coefficients mu_k, B(A) = sum_k mu_k C(A,k), EXACT")
     for k in range(2, 8):
         flag = "  *** NEGATIVE" if central[k] < 0 else ""
-        print(f"   mu_{k} = {float(central[k]):>14.5f}{flag}")
+        print(f"   mu_{k} = {Decimal(central[k].numerator) / Decimal(central[k].denominator):>14.5f}{flag}")
     print(f"\nsign patterns over 27 mirror conventions: {len(patterns)} -> "
           f"{list(patterns)}")
 

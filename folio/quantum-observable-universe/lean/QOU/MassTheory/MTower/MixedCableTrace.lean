@@ -36,7 +36,14 @@ variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [RightRigidCategory 
   {ι : Type} [Fintype ι] (F : ι → C)
 
 /-- The right trace, read as an element of the commutative ring `End (𝟙_ C)`. -/
-noncomputable abbrev tr {X : C} (f : X ⟶ X) : End (𝟙_ C) := qTrRight f
+noncomputable abbrev tr {X : C} (f : X ⟶ X) : End (𝟙_ C) := End.of (qTrRight f)
+
+omit [MonoidalCategory C] [RightRigidCategory C] [PivotalCategory C] [MonoidalPreadditive C]
+  [HasFiniteBiproducts C] in
+/-- Lean v4.35 port: `End X` is a structure; `End.of` commutes with finite sums. -/
+theorem end_of_sum {X : C} {κ : Type*} (s : Finset κ) (f : κ → (X ⟶ X)) :
+    End.of (∑ i ∈ s, f i) = ∑ i ∈ s, End.of (f i) := by
+  ext1; rw [End.sum_asHom]
 
 /-- The trace is additive over a direct-sum cable. -/
 theorem qTrRight_biproduct_map (p : ∀ i, F i ⟶ F i) :
@@ -56,11 +63,12 @@ theorem biproduct_map_comp (p r : ∀ i, F i ⟶ F i) :
   simp
 
 /-- The action of a closed diagram on a channel. -/
-def scal (s : End (𝟙_ C)) (X : C) : X ⟶ X := (λ_ X).inv ≫ (s ▷ X) ≫ (λ_ X).hom
+def scal (s : End (𝟙_ C)) (X : C) : X ⟶ X := (λ_ X).inv ≫ (s.asHom ▷ X) ≫ (λ_ X).hom
 
 omit [Preadditive C] [MonoidalPreadditive C] [HasFiniteBiproducts C] in
 theorem qTrRight_scal_comp (s : End (𝟙_ C)) {X : C} (f : X ⟶ X) :
     tr (scal s X ≫ f) = tr f * s := by
+  ext1
   unfold tr scal
   rw [Category.assoc, Category.assoc, qTrRight_leftScalar_comp]; rfl
 
@@ -70,7 +78,7 @@ theorem qTrRight_glued_scalars (a b : ι → End (𝟙_ C)) :
     tr (biproduct.map (fun i => scal (a i) (F i)) ≫ biproduct.map (fun i => scal (b i) (F i)))
       = ∑ i, tr (𝟙 (F i)) * a i * b i := by
   unfold tr
-  rw [biproduct_map_comp, qTrRight_biproduct_map]
+  rw [biproduct_map_comp, qTrRight_biproduct_map, end_of_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have h := qTrRight_scal_comp (a i) (scal (b i) (F i))
   have h' := qTrRight_scal_comp (b i) (𝟙 (F i))
@@ -83,7 +91,7 @@ theorem qTrRight_glued_scalars (a b : ι → End (𝟙_ C)) :
 theorem qTrRight_piece (a : ι → End (𝟙_ C)) :
     tr (biproduct.map (fun i => scal (a i) (F i))) = ∑ i, tr (𝟙 (F i)) * a i := by
   unfold tr
-  rw [qTrRight_biproduct_map]
+  rw [qTrRight_biproduct_map, end_of_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   have h' := qTrRight_scal_comp (a i) (𝟙 (F i))
   rw [Category.comp_id] at h'
@@ -100,7 +108,7 @@ theorem cable_two_mul_defect (a b : ι → End (𝟙_ C)) :
       = ∑ i, ∑ j, tr (𝟙 (F i)) * tr (𝟙 (F j)) * (a i - a j) * (b i - b j) := by
   have hd : tr (𝟙 (⨁ F)) = ∑ i, tr (𝟙 (F i)) := by
     unfold tr
-    rw [show 𝟙 (⨁ F) = biproduct.map (fun i => 𝟙 (F i)) by ext; simp, qTrRight_biproduct_map]
+    rw [show 𝟙 (⨁ F) = biproduct.map (fun i => 𝟙 (F i)) by ext; simp, qTrRight_biproduct_map, end_of_sum]
   rw [hd, qTrRight_glued_scalars, qTrRight_piece, qTrRight_piece]
   exact two_mul_defect_eq Finset.univ (fun i => tr (𝟙 (F i))) a b
 

@@ -2,7 +2,7 @@
 
 Pre-registration: computations/probes/mtower/f8h_preregistration.md.
 Formula and constants as in
-folio/quantum-observable-universe/computations/probes/electroweak_bring_schwinger_bridge_probe.py.
+folio/meqou-foundations/computations/probes/electroweak_bring_schwinger_bridge_probe.py.
 mpmath only (no float64).
 """
 from __future__ import annotations

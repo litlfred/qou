@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:12.144659+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 5,
+  "computedAt": "2027-01-01T22:54:16.567467+00:00",
+  "commitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
+  "durationMs": 15,
   "computation": "build-six-term-substrate-model-b",
   "scriptFile": "build_six_term_substrate_model_b.py",
-  "scriptHash": "912fd52d2f06",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "8ca49d01d6f8",
+  "scriptCommitSha": "381eed8acda4636caa2afd8da89e760a64803e11",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -161,11 +161,11 @@
     "upstream_witness_hashes": [
       {
         "path": "atomic-tr-m-mpfr-50dps-proton.witness.json",
-        "sha256": "8998562d7fc2a6ca75130798c75627819fc11a17d1e8b5cfbf160df63190d764",
-        "size_bytes": 8546,
-        "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "scriptCommitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-        "computedAt": "2026-11-24T15:47:19.436915+00:00"
+        "sha256": "b255a35036a31b37a4075566086bc7dfda70f6b3a2cdb0b34ebf238a0178170a",
+        "size_bytes": 8531,
+        "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "computedAt": "2026-12-16T11:53:06.004054+00:00"
       }
     ]
   },

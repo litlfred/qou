@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/fothleitner2003-quaternionic-flags/lean/FothLeitner2003/UnitaryLieGroup.lean",
+  "verdicts": {
+    "isUnit_of_invertible": {
+      "hash": "9fb5f5ad89e9",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `isUnit_of_invertible` (Mathlib/Algebra/Group/Invertible/Basic.lean:29); the statements differ: local `lemma isUnit_of_invertible {a : A} (h : (mulB A a).IsInvertible) : IsUnit a`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

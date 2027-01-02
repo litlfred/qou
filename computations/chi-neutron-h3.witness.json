@@ -1,4 +1,5 @@
 {
+  "scriptFile": "yekutieli_volume_join.py",
   "description": "Symbolic χ^λ_q(β_atomic(0, 1)) — neutron — for the canonical atomic braid word at H_3, per partition λ ⊢ 3.  Incrementally saved per partition so a SIGTERM/timeout mid-loop preserves work done so far.",
   "atom": "neutron",
   "Z": 0,

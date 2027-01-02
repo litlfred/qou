@@ -1,25 +1,9 @@
-/-
-Copyright (c) 2026 litlfred. All rights reserved.
+import MathlibContrib.LowDimTopology.RibbonFromBalanced
 
-# Ribbon = balanced + dual compatibility — moved to `QOU.MathlibExt.Ribbon`
+/-!
+# `BraidKnotOctonion.RibbonFromBalanced` (import shim)
 
-`BalancedCategory` stops one axiom short of a **ribbon** category: the dual-compatibility condition
-`θ_{Xᘁ} = (θ_X)ᘁ`.  Mathlib has neither, so both now live in
-[`QOU/MathlibExt/Ribbon.lean`](../MathlibExt/Ribbon.lean) as an upstream candidate.
-
-This file is a **forwarding alias** for `QOU.BraidKnot.Balanced.RibbonCategory`.
-
-The scope note this file carried is preserved there and still holds: `ofSymmetric` gives `θ = 𝟙` and
-`𝟙ᘁ = 𝟙`, so a symmetric rigid category is ribbon with the trivial twist — `q = 1` stays a
-describable member rather than an excluded one, which is why the fix is "add the twist" and not
-"forbid symmetric".
-
--- Ref: [leitner2026] docs/coordination/s5-so3-keystone.md
+This module moved to `MathlibContrib.LowDimTopology.RibbonFromBalanced` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import BraidKnotOctonion.RibbonFromBalanced` lines keep working.
 -/
-import MathlibExt.Ribbon
-
-namespace QOU.BraidKnot.Balanced
-
-export MathlibExt (RibbonCategory)
-
-end QOU.BraidKnot.Balanced

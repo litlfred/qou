@@ -54,7 +54,23 @@ from __future__ import annotations
 
 import sys
 from fractions import Fraction as F
-from math import comb, factorial
+def factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))

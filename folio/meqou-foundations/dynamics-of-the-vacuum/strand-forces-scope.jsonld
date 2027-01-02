@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-strand-forces-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:strand-forces-scope",
+  "kind": "remark",
+  "title": "What the definitions do not decide",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-force",
+    "papers/meqou-foundations/blocks/def-strand-degree",
+    "papers/meqou-foundations/blocks/def-strand-sector",
+    "papers/meqou-foundations/blocks/def-exterior-states"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-strand-force",
+  "cites": [
+    "references/kazhdanwenzl1993",
+    "references/furey2016"
+  ],
+  "tags": [
+    "scope",
+    "open-question"
+  ],
+  "text": "strand-forces-scope.md",
+  "provenance": "authored"
+}

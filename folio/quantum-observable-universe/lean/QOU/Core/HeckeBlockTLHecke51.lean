@@ -2,6 +2,9 @@ import QOU.MassTheory.BondCubicTL6
 import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.MassTheory.HeckeTransport
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Temperley–Lieb module `S6D4` is the Hecke block `(5,1)`
 
@@ -79,8 +82,9 @@ theorem intertwineP_1 (q qi : R) (hq : q * qi = 1) :
     tlIso q * (dY q • (q • 1 - kop (tlE1S6D4 q qi))) = youngP_1 q * tlIso q := by
   simp only [tlIso, youngP_1, dY]
   refine ext_ent fun a b => ?_
+  simp only [ent_mul, ent_smul, ent_sub, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [ent_mul, ent_smul, ent_sub, ent_one, ent_kop, tlE1S6D4, Fin.sum_univ_succ] <;>
+    simp [tlE1S6D4, Fin.sum_univ_succ] <;>
     first | ring1 | grind
 
 set_option maxHeartbeats 8000000 in
@@ -88,8 +92,9 @@ theorem intertwineP_2 (q qi : R) (hq : q * qi = 1) :
     tlIso q * (dY q • (q • 1 - kop (tlE2S6D4 q qi))) = youngP_2 q * tlIso q := by
   simp only [tlIso, youngP_2, dY]
   refine ext_ent fun a b => ?_
+  simp only [ent_mul, ent_smul, ent_sub, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [ent_mul, ent_smul, ent_sub, ent_one, ent_kop, tlE2S6D4, Fin.sum_univ_succ] <;>
+    simp [tlE2S6D4, Fin.sum_univ_succ] <;>
     first | ring1 | grind
 
 set_option maxHeartbeats 8000000 in
@@ -97,8 +102,9 @@ theorem intertwineP_3 (q qi : R) (hq : q * qi = 1) :
     tlIso q * (dY q • (q • 1 - kop (tlE3S6D4 q qi))) = youngP_3 q * tlIso q := by
   simp only [tlIso, youngP_3, dY]
   refine ext_ent fun a b => ?_
+  simp only [ent_mul, ent_smul, ent_sub, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [ent_mul, ent_smul, ent_sub, ent_one, ent_kop, tlE3S6D4, Fin.sum_univ_succ] <;>
+    simp [tlE3S6D4, Fin.sum_univ_succ] <;>
     first | ring1 | grind
 
 set_option maxHeartbeats 8000000 in
@@ -106,8 +112,9 @@ theorem intertwineP_4 (q qi : R) (hq : q * qi = 1) :
     tlIso q * (dY q • (q • 1 - kop (tlE4S6D4 q qi))) = youngP_4 q * tlIso q := by
   simp only [tlIso, youngP_4, dY]
   refine ext_ent fun a b => ?_
+  simp only [ent_mul, ent_smul, ent_sub, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [ent_mul, ent_smul, ent_sub, ent_one, ent_kop, tlE4S6D4, Fin.sum_univ_succ] <;>
+    simp [tlE4S6D4, Fin.sum_univ_succ] <;>
     first | ring1 | grind
 
 set_option maxHeartbeats 8000000 in
@@ -115,8 +122,9 @@ theorem intertwineP_5 (q qi : R) (hq : q * qi = 1) :
     tlIso q * (dY q • (q • 1 - kop (tlE5S6D4 q qi))) = youngP_5 q * tlIso q := by
   simp only [tlIso, youngP_5, dY]
   refine ext_ent fun a b => ?_
+  simp only [ent_mul, ent_smul, ent_sub, ent_one, ent_kop]
   fin_cases a <;> fin_cases b <;>
-    simp [ent_mul, ent_smul, ent_sub, ent_one, ent_kop, tlE5S6D4, Fin.sum_univ_succ] <;>
+    simp [tlE5S6D4, Fin.sum_univ_succ] <;>
     first | ring1 | grind
 
 set_option maxHeartbeats 8000000 in

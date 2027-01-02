@@ -17,10 +17,14 @@
   "issued": {
     "date-parts": [
       [
-        2022
+        2023
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/2108.04184",
-  "note": "Cited in QOU/Mathlib/QOper.lean. arXiv:2108.04184. The Lean's inline URL was arXiv:2108.01557, which does not resolve to a Koroteev-Zeitlin paper -- a likely digit transposition; repointed to 2108.04184 (the real KZ 'q-Opers II: Generalized Minors', Crelle 2022) in the same change (bib triage 2026-09-03). Crelle DOI not verifiable this session, so omitted."
+  "note": "Cited in QOU/Mathlib/QOper.lean. arXiv:2108.04184. The Lean's inline URL was arXiv:2108.01557, which does not resolve to a Koroteev-Zeitlin paper -- a likely digit transposition; repointed to 2108.04184 (the real KZ 'q-Opers II: Generalized Minors', Crelle 2022) in the same change (bib triage 2026-09-03). Crelle DOI not verifiable this session, so omitted.",
+  "volume": "2023",
+  "issue": "795",
+  "page": "271-296",
+  "DOI": "10.1515/crelle-2022-0084"
 }

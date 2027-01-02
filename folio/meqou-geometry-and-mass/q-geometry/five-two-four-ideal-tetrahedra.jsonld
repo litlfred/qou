@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-five-two-four-ideal-tetrahedra",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:five-two-four-ideal-tetrahedra",
+  "kind": "proposition",
+  "title": "Four ideal tetrahedra of shapes $\\theta, \\varepsilon, \\varepsilon, \\theta$ triangulate $\\mathbb{H}^3$ modulo Riley's group of $5_2$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-ideal-gluing-presentation",
+    "papers/meqou-foundations/blocks/prop-pre-archimedean-five-two-bloch-class"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-five-two-four-ideal-tetrahedra"
+  ],
+  "cites": [
+    "references/riley1972"
+  ],
+  "tags": [
+    "five-two-knot",
+    "ideal-tetrahedron",
+    "gluing-equations",
+    "poincare-polyhedron"
+  ],
+  "leanRef": "qou:QOU.Archimedean.FiveTwoFourTetrahedra.four_tetrahedra_tile",
+  "text": "five-two-four-ideal-tetrahedra.md",
+  "provenance": "authored"
+}

@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. eps_3 is computed from K = Q(alpha), alpha^3-alpha^2+1 = 0, in exact 5-adic arithmetic; the substrate modulus plays no role in CGZ's construction and no anchor is imported.",
  "scriptFile": "gswz_epsm_v1_lift_and_value_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
  "beans": [
   "qou-w4gn",
   "qou-y3xv",
@@ -69,5 +69,9 @@
    }
   }
  },
- "scope": "scope-(a) VALUE AT ONE PLACE. eps_3(2[z_1] + [z_2]) = zeta_3 (CORRECTED: the raw readout 2 is a power of the mu_24 generator, not of zeta_3; see gswz_epsm_five_term_validation_probe.py). It is computed at the degree-1 place of K = Q(alpha), alpha^3 - alpha^2 + 1 = 0, and is reported as an exponent of zeta_3 in the chi^{-1}-eigenspace of B^x/(B^x)^3, B = Q_25 = F_3. CGZ Prop 2.5 applies there: w_{Q_5} = 4 is coprime to 3 (Theorem 1.2's hypothesis, which the fields of Addenda 27-29 violated); Lambda^2(F^x/(F^x)^3) = 0 so the obstruction vanishes; and the lift is unique because S = F^x/F^{x3} sits in the trivial character while chi^{-1} is nontrivial. H is not needed: all four of z_1, z_2, 1 - z_1, 1 - z_2 are units of Z_5, hence cubes, so the cube roots stay in Q_5 and the eqn-(21) shift ratio is a cube in B -- which is why root-independence HOLDS here (measured over all 9 root choices) and failed in Addenda 27-29, where 1 - X was not a cube in the field used. The Lemma 2.4(e) eigenvector condition is verified. Control at the degree-2 place: K_v = Q_25 contains mu_3, M = 0, S is the whole order-9 group, the lift is ambiguous by all of it, and the cube roots genuinely leave the field. This is a value at ONE place of ONE field where the arithmetic is trivial; it does not construct CGZ's lift in general and does not revive the fields of Addenda 27-29. The m = 2 result of PR #4968 is untouched. Nothing is wired to production."
+ "scope": "scope-(a) VALUE AT ONE PLACE. eps_3(2[z_1] + [z_2]) = zeta_3 (CORRECTED: the raw readout 2 is a power of the mu_24 generator, not of zeta_3; see gswz_epsm_five_term_validation_probe.py). It is computed at the degree-1 place of K = Q(alpha), alpha^3 - alpha^2 + 1 = 0, and is reported as an exponent of zeta_3 in the chi^{-1}-eigenspace of B^x/(B^x)^3, B = Q_25 = F_3. CGZ Prop 2.5 applies there: w_{Q_5} = 4 is coprime to 3 (Theorem 1.2's hypothesis, which the fields of Addenda 27-29 violated); Lambda^2(F^x/(F^x)^3) = 0 so the obstruction vanishes; and the lift is unique because S = F^x/F^{x3} sits in the trivial character while chi^{-1} is nontrivial. H is not needed: all four of z_1, z_2, 1 - z_1, 1 - z_2 are units of Z_5, hence cubes, so the cube roots stay in Q_5 and the eqn-(21) shift ratio is a cube in B -- which is why root-independence HOLDS here (measured over all 9 root choices) and failed in Addenda 27-29, where 1 - X was not a cube in the field used. The Lemma 2.4(e) eigenvector condition is verified. Control at the degree-2 place: K_v = Q_25 contains mu_3, M = 0, S is the whole order-9 group, the lift is ambiguous by all of it, and the cube roots genuinely leave the field. This is a value at ONE place of ONE field where the arithmetic is trivial; it does not construct CGZ's lift in general and does not revive the fields of Addenda 27-29. The m = 2 result of PR #4968 is untouched. Nothing is wired to production.",
+ "scriptHash": "ad45340bae08",
+ "scriptCommitSha": "c2060c5f7183f17d7ad441a9aa74921d6c69c7b4",
+ "computedAt": "2027-01-01T23:58:40.320877+00:00",
+ "durationMs": 0
 }

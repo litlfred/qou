@@ -24,7 +24,7 @@ theorem ConstCurvature3Space.vol_singleton (x : X.M) : X.vol {x} = 0 := by
     have h := (ENNReal.continuous_ofReal.continuousAt.comp hc).tendsto
     simp only [Function.comp_def, hv0, ENNReal.ofReal_zero] at h
     exact h.mono_left nhdsWithin_le_nhds
-  refine le_antisymm (ge_of_tendsto ht ?_) (zero_le _)
+  refine le_antisymm (ge_of_tendsto ht ?_) zero_le
   filter_upwards [Ioo_mem_nhdsGT pi_pos] with r hr
   rw [← X.ball_volume x r hr.1 fun _ => hr.2.le]
   exact measure_mono (singleton_subset_iff.mpr (Metric.mem_ball_self hr.1))

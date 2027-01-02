@@ -53,7 +53,7 @@ theorem exists_offdiagonal_tangent {k : ℕ} (hk : B.a ^ k ≠ B.b ^ k) (hk1 : �
       rw [hx'] at h4
       simp only [mul_add, add_mul, smul_mul_assoc, mul_smul_comm, one_mul, mul_one] at h4
       rw [← h4]; module
-    exact sub_eq_zero.1 ((smul_eq_zero.1 h3).resolve_left (sub_ne_zero.2 (Ne.symm hk)))
+    exact sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_left (sub_ne_zero.2 (Ne.symm hk)))
   have hbk : B.b ^ k ≠ 0 := fun h => by
     have := congrArg (· ^ k) B.hb
     simp only [mul_pow, one_pow, h, mul_zero] at this

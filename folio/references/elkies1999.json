@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "elkies1999",
+  "type": "chapter",
+  "title": "The Klein Quartic in Number Theory",
+  "author": [
+    {
+      "family": "Elkies",
+      "given": "Noam D."
+    }
+  ],
+  "container-title": "The Eightfold Way",
+  "page": "51-102",
+  "publisher": "Cambridge University Press",
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "ISBN": "9781009701730",
+  "DOI": "10.1017/9781009701730.004",
+  "note": "Chapter in S. Levy (ed.), The Eightfold Way: The Beauty of Klein's Quartic Curve, MSRI Publications 35. Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

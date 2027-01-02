@@ -122,6 +122,8 @@ theorem succAbove_val {n : ℕ} (i : Fin (n + 1)) (k : Fin n) :
   rw [Fin.succAbove]
   split_ifs with h h' h' <;> first | rfl | (simp [Fin.lt_iff_val_lt_val] at h; omega)
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The boundary of a prism**: `∂ D τ + D ∂ τ = τ' - τ`. -/
 theorem sbd_prS (p : C(Y, M)) {n : ℕ} (τ τ' : C(Δ (n + 1), Y)) :
     sbd (n + 1) (P.prS R p τ τ') + ∑ i : Fin (n + 2), (-1 : R) ^ (i : ℕ) •
@@ -155,8 +157,6 @@ theorem sbd_prS (p : C(Y, M)) {n : ℕ} (τ τ' : C(Δ (n + 1), Y)) :
         ((0 : Fin (n + 2)).predAbove ∘ (0 : Fin (n + 3)).succAbove) τ τ' = τ' := by
       refine Eq.trans ?_ (P.pr_id 1 τ τ')
       congr 1
-      refine funext fun k => Fin.ext ?_
-      simp
     have h2 : P.pr (th (Fin.last (n + 1)) ∘ (Fin.last (n + 2)).succAbove)
         ((Fin.last (n + 1)).predAbove ∘ (Fin.last (n + 2)).succAbove) τ τ' = τ := by
       refine Eq.trans ?_ (P.pr_id 0 τ τ')
@@ -199,6 +199,8 @@ variable (R) in
 def lvts {n : ℕ} (l : C(Δ n, M) → C(Δ n, Y)) : SC (singular M) R n →ₗ[R] C R Y (n + 1) :=
   lmapDomain R R fun σ => vts (l σ)
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **Every relative cycle is straight up to a boundary and a chain off `K`.** The straight chain is
 spanned by the vertices of any lifts `l` of the simplices. -/
 theorem Cusps.Quot.straighten (Q : H.Quot st p K H.B) (P : Paths Γ H.B)

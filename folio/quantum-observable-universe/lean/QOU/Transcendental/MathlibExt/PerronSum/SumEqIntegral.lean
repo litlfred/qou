@@ -43,10 +43,11 @@ theorem sum_eq_integral {f : ℕ → ℂ} {c : ℝ} (hc : 0 < c) (hf : LSeriesSu
         refine continuous_const.div ?_ fun t => ?_
         · exact Continuous.const_cpow (by fun_prop) (Or.inl hk')
         · rw [Ne, cpow_eq_zero_iff]; simp [hk]
-    refine Integrable.bdd_mul ?_ hmeas.aestronglyMeasurable ⟨_, hsum⟩
+    refine Integrable.bdd_mul ?_ hmeas.aestronglyMeasurable (Filter.Eventually.of_forall hsum)
     refine Integrable.bdd_mul (integrable_inv hc)
       (Continuous.const_cpow (by fun_prop) (Or.inl hx0)).aestronglyMeasurable
-      ⟨x ^ (c + 1), fun t => le_of_eq ?_⟩
+      (show ∀ᵐ t : ℝ ∂volume, ‖(x : ℂ) ^ ((c : ℂ) + t * I + 1)‖ ≤ x ^ (c + 1) from
+        Filter.Eventually.of_forall fun t => le_of_eq ?_)
     rw [norm_cpow_eq_rpow_re_of_pos hx]; simp
   rw [← smul_sub, ← integral_sub (hint _ (by positivity)) (hint _ hn')] at h
   have hfin : HasSum (fun k : ℕ => (if k = 0 then 0 else f k * ((max ((n + 1 : ℝ) - k) 0 : ℝ) : ℂ))

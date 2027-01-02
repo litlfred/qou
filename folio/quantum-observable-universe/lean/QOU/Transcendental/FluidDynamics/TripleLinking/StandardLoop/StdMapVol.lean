@@ -30,7 +30,7 @@ lemma stdMap_vol {j : Fin 3} (hj : j ≠ 2) {x : E3} (h0 : 0 < x 2) (h1 : x 2 < 
   have fr : ∀ᶠ y : E3 in 𝓝 x, Int.fract (y 2) = y 2 := by
     filter_upwards [(continuous_apply (2 : Fin 3)).continuousAt (Ioo_mem_nhds h0 h1)] with y hy
     exact Int.fract_eq_self.2 ⟨hy.1.le, hy.2⟩
-  have dA : HasDerivAt riseA (deriv riseA (x 2)) (x 2) := (isSmoothStep_riseA.smooth.differentiable le_rfl _).hasDerivAt
+  have dA : HasDerivAt riseA (deriv riseA (x 2)) (x 2) := (isSmoothStep_riseA.smooth.differentiable one_ne_zero _).hasDerivAt
   have dc : HasDerivAt (fun u => cos (π * riseA u)) (-sin (π * riseA (x 2)) * (π * deriv riseA (x 2))) (x 2) := (dA.const_mul π).cos
   rw [dc.deriv]
   rcases lt_or_ge (x 2) (1 / 2) with h | h
@@ -59,7 +59,7 @@ lemma stdMap_vol {j : Fin 3} (hj : j ≠ 2) {x : E3} (h0 : 0 < x 2) (h1 : x 2 < 
       filter_upwards [fr, (continuous_apply (2 : Fin 3)).continuousAt (Ioi_mem_nhds ((by norm_num : (1 : ℝ) / 3 < 1 / 2).trans_le h))] with y hy hy'
       rw [stdMap, hy, stdW_conj_right _ (le_of_lt hy')]
     have z : pDer (stdMap j) j x = 0 := by
-      have dB : HasDerivAt riseB (deriv riseB (x 2)) (x 2) := (isSmoothStep_riseB.smooth.differentiable le_rfl _).hasDerivAt
+      have dB : HasDerivAt riseB (deriv riseB (x 2)) (x 2) := (isSmoothStep_riseB.smooth.differentiable one_ne_zero _).hasDerivAt
       have d1 : HasFDerivAt (fun y : E3 => π * (1 - riseB (y 2))) (π • -(deriv riseB (x 2) • (ContinuousLinearMap.proj 2 : E3 →L[ℝ] ℝ))) x :=
         ((HasDerivAt.comp_hasFDerivAt (h₂ := riseB) (f := fun y : E3 => y 2) x dB (ContinuousLinearMap.proj 2 : E3 →L[ℝ] ℝ).hasFDerivAt).const_sub 1).const_mul π
       rw [pDer, e.fderiv_eq, hasFDerivAt_sphPt d1 (hasFDerivAt_const (0 : ℝ) x)]

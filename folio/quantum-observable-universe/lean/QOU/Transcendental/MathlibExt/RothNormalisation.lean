@@ -83,7 +83,7 @@ theorem log_taylorConst_le (r qd : Fin m → ℕ) {H B θ cH : ℝ}
     Real.log (taylorConst r H B) ≤ θ * ∑ h, (r h : ℝ) * Real.log (qd h) := by
   have hboxcast : (((∏ h, (r h + 1) : ℕ)) : ℝ) = ∏ h, ((r h : ℝ) + 1) := by push_cast; ring
   have hbox : Real.log (((∏ h, (r h + 1) : ℕ)) : ℝ) ≤ ∑ h, (r h : ℝ) := by
-    rw [hboxcast, Real.log_prod _ _ (fun h _ => by positivity)]
+    rw [hboxcast, Real.log_prod (fun h _ => by positivity)]
     refine Finset.sum_le_sum (fun h _ => ?_)
     have := Real.log_le_sub_one_of_pos (x := ((r h : ℝ) + 1)) (by positivity)
     linarith
@@ -203,7 +203,7 @@ theorem roth_contradiction_of_normalisation (hm : 1 ≤ m) {p q F : ℕ} (hp : 0
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, |α h| ≤ B)
     (P : MvPolynomial (Fin m) ℤ) (hdeg : ∀ h, degreeOf h P ≤ r h)
     (hA : InRothPolySet a r P) (hκ : InRothFracSet Hh (fun h => (pn h : ℚ) / (qd h : ℚ)))
-    {H : ℝ} (hHpos : 0 < H) (hH : ∀ k, |((coeff k P : ℤ) : ℝ)| ≤ H)
+    {H : ℝ} (hHpos : 0 < H) (hH : ∀ k, |((P.coeff k : ℤ) : ℝ)| ≤ H)
     {cH θ L' : ℝ} (hθ0 : 0 ≤ θ)
     (hHlog : Real.log H ≤ cH * ∑ h, (r h : ℝ))
     (hpt : ∀ h, 2 + cH + Real.log (2 * B) + Real.log 2 ≤ θ * Real.log (qd h))

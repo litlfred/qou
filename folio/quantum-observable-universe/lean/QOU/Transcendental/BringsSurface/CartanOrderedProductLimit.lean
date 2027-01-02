@@ -30,14 +30,14 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A] [Nor
 direction `H` converge to `exp ((∫₀¹ a) H)`. -/
 -- Ref: [leitner2026] brings-surface/mi-sw-abelianisation
 theorem tendsto_orderedProd_cartan (H : A) {a : ℝ → ℂ} (ha : ContinuousOn a (Icc 0 1)) :
-    Tendsto (eulerOrderedProd fun t => a t • H) atTop (𝓝 (exp ℂ ((∫ t in (0 : ℝ)..1, a t) • H))) := by
+    Tendsto (eulerOrderedProd fun t => a t • H) atTop (𝓝 (exp ((∫ t in (0 : ℝ)..1, a t) • H))) := by
   let b : ℝ → ℂ := IccExtend zero_le_one ((Icc (0 : ℝ) 1).restrict a)
   have hb : Continuous b := (continuousOn_iff_continuous_restrict.mp ha).Icc_extend'
   have hab : ∀ t ∈ Icc (0 : ℝ) 1, b t = a t := fun t ht => by
-    simp [b, IccExtend_of_mem _ _ ht]
+    simp only [b, IccExtend_of_mem _ _ ht]; rfl
   let F : ℝ → ℂ := fun t => ∫ s in (0 : ℝ)..t, b s
   have hF : ∀ t, HasDerivAt F (b t) t := fun t => hb.integral_hasStrictDerivAt 0 t |>.hasDerivAt
-  have hU : IsLinearFundSol (fun t => a t • H) fun t => exp ℂ (F t • H) := by
+  have hU : IsLinearFundSol (fun t => a t • H) fun t => exp (F t • H) := by
     refine ⟨by simp [F], fun t ht => ?_⟩
     have h := (hasDerivAt_exp_smul_const' (𝕂 := ℂ) H (F t)).scomp t (hF t)
     rw [← smul_mul_assoc, hab t ht] at h

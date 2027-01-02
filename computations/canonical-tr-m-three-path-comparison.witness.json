@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T16:48:28.058960+00:00",
-  "commitSha": "63191e01e9c280664670a65a72d6d838552c2d84",
+  "computedAt": "2026-12-30T23:20:47.682435+00:00",
+  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "durationMs": 0,
   "computation": "canonical-tr-m-three-path-comparison",
   "scriptFile": "canonical_tr_m_three_path_comparison.py",
-  "scriptHash": "79c79523f9af",
-  "scriptCommitSha": "6085f21fdcfc7839831eefcfafb6eb7c14e9591e",
+  "scriptHash": "c6c7158b842c",
+  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
   "precisionMetadata": {
     "compute_dps": 50,
     "output_dps": 50,
@@ -17,15 +17,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -90,5 +90,8 @@
     "pr_524_initial_claim": "pyhecke SW (FAR off canonical, orders of magnitude wrong)",
     "T_eq_3He_on_canonical": true,
     "T_3He_canonical_ratio": "2.0105739941177456788145639864856630024719646581358"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "compares three tr_M(q0) paths across proton-anchored atomic-tr-m-mpfr-50dps-proton, markov-peel-atomic-tr-m, and canonical-isospin-pyhecke witnesses"
 }

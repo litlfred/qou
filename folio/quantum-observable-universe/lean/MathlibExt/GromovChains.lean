@@ -1,5 +1,6 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 
+import MathlibExt.TopologicalSimplexMaps
 import Mathlib.AlgebraicTopology.SingularSet
 import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
 import Mathlib.Algebra.Category.ModuleCat.Adjunctions
@@ -199,7 +200,7 @@ end Chains
 section Lifts
 variable {E X : Type} [TopologicalSpace E] [TopologicalSpace X] {p : E → X} (hp : IsCoveringMap p)
 variable {A B : Type} [TopologicalSpace A] [TopologicalSpace B]
-  [SimplyConnectedSpace A] [LocPathConnectedSpace A] [SimplyConnectedSpace B] [LocPathConnectedSpace B]
+  [SimplyConnectedSpace A] [LocallyPathConnectedSpace A] [SimplyConnectedSpace B] [LocallyPathConnectedSpace B]
 include hp
 
 /-- Two lifts of the same map from a simply connected, locally path-connected space agree
@@ -215,7 +216,7 @@ lemma comp_bijOn [Nonempty B] (σ : C(A, X)) (θ : C(B, A)) :
     Set.BijOn (fun F : C(A, E) => F.comp θ) {F | p ∘ F = σ} {G | p ∘ G = σ.comp θ} := by
   obtain ⟨b⟩ := ‹Nonempty B›
   refine ⟨fun F hF => ?_, fun F hF G hG h => ?_, fun H hH => ?_⟩
-  · simp only [Set.mem_setOf_eq] at hF ⊢
+  · simp only [Set.mem_ofPred_eq] at hF ⊢
     ext x; exact congrFun hF (θ x)
   · exact lift_eq_of_eq_at hp hF hG (θ b) (congrArg (fun K : C(B, E) => K b) h)
   · have hHb : p (H b) = σ (θ b) := congrFun hH b
@@ -228,7 +229,7 @@ lemma comp_bijOn [Nonempty B] (σ : C(A, X)) (θ : C(B, A)) :
 lemma eval_bijOn (σ : C(A, X)) (a : A) :
     Set.BijOn (fun F : C(A, E) => F a) {F | p ∘ F = σ} (p ⁻¹' {σ a}) := by
   refine ⟨fun F hF => ?_, fun F hF G hG h => lift_eq_of_eq_at hp hF hG a h, fun e he => ?_⟩
-  · simp only [Set.mem_setOf_eq] at hF; simp [← hF]
+  · simp only [Set.mem_ofPred_eq] at hF; simp [← hF]
   · obtain ⟨F, ⟨hF0, hF⟩, -⟩ := hp.existsUnique_continuousMap_lifts σ a e he
     exact ⟨F, hF, hF0⟩
 
@@ -245,7 +246,7 @@ abbrev SS (Y : TopCat.{0}) (x : SimplexCategory) : Type := (TopCat.toSSet.obj Y)
 
 /-- The simplex `σ` as a continuous map. -/
 abbrev toMap {Y : TopCat.{0}} {x : SimplexCategory} : SS Y x ≃ C(x.toTopObj, Y) :=
-  Y.toSSetObjEquiv (Opposite.op x)
+  Y.toSSetCoordEquiv (Opposite.op x)
 
 /-- The first vertex of the topological simplex. -/
 def vertex (x : SimplexCategory) : x.toTopObj :=
@@ -257,7 +258,7 @@ def liftSet {x : SimplexCategory} (σ : SS X x) : Set (SS E x) :=
 
 lemma mem_liftSet_iff {x : SimplexCategory} (σ : SS X x) (τ : SS E x) :
     τ ∈ liftSet p σ ↔ ⇑p ∘ toMap τ = toMap σ := by
-  simp only [liftSet, Set.mem_setOf_eq]
+  simp only [liftSet, Set.mem_ofPred_eq]
   constructor
   · rintro rfl; rfl
   · intro h
@@ -265,7 +266,7 @@ lemma mem_liftSet_iff {x : SimplexCategory} (σ : SS X x) (τ : SS E x) :
     exact ContinuousMap.ext (fun a => congrFun h a)
 
 variable [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
-  [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj]
+  [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj]
 
 include hp
 
@@ -296,7 +297,7 @@ lemma card_liftFinset {x : SimplexCategory} (σ : SS X x) :
     (liftFinset p hp hfin σ).card = Set.ncard (⇑p ⁻¹' {toMap σ (vertex x)}) := by
   have h := liftSet_bijOn p hp σ (vertex x)
   rw [liftFinset, ← Set.ncard_eq_toFinset_card _ (liftSet_finite p hp hfin σ), ← h.image_eq,
-    Set.ncard_image_of_injOn h.injOn]
+    Set.InjOn.ncard_image h.injOn]
 
 variable (R) in
 /-- The transfer on one simplex: the sum of its lifts. -/
@@ -312,24 +313,34 @@ lemma tr_single {x : SimplexCategory} (σ : SS X x) (a : R) :
     tr R p hp hfin x (Finsupp.single σ a) = a • trSimplex R p hp hfin σ := by
   simp [tr]
 
+omit hp hfin [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
+  [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj] in
+/-- A simplicial operator restricts the continuous map. -/
+lemma toMap_map {Y : TopCat.{0}} {x y : SimplexCategory} (θ : y ⟶ x) (τ : SS Y x) :
+    toMap ((TopCat.toSSet.obj Y).map θ.op τ) = (toMap τ).comp
+      ⟨SimplexCategory.toTopMap θ, SimplexCategory.continuous_toTopMap θ⟩ :=
+  ContinuousMap.ext fun p => TopCat.toSSetCoordEquiv_map θ.op τ p
+
 /-- Lifting commutes with every simplicial operator. -/
 lemma mapDomain_trSimplex {x y : SimplexCategory} (θ : y ⟶ x) (σ : SS X x) :
     Finsupp.mapDomain ((TopCat.toSSet.obj E).map θ.op) (trSimplex R p hp hfin σ) =
       trSimplex R p hp hfin ((TopCat.toSSet.obj X).map θ.op σ) := by
-  simp only [trSimplex, Finsupp.mapDomain_finset_sum, Finsupp.mapDomain_single]
+  simp only [trSimplex, Finsupp.mapDomain_finsetSum, Finsupp.mapDomain_single]
   have hb := comp_bijOn hp (toMap σ) ⟨SimplexCategory.toTopMap θ, SimplexCategory.continuous_toTopMap θ⟩
   refine Finset.sum_nbij ((TopCat.toSSet.obj E).map θ.op) (fun τ hτ => ?_) (fun τ hτ τ' hτ' h => ?_)
     (fun ρ hρ => ?_) (fun _ _ => rfl)
   · rw [mem_liftFinset, mem_liftSet_iff] at hτ ⊢
+    rw [toMap_map, toMap_map]
     exact hb.mapsTo hτ
   · rw [Finset.mem_coe, mem_liftFinset, mem_liftSet_iff] at hτ hτ'
-    exact toMap.injective (hb.injOn hτ hτ' (congrArg toMap h))
-  · rw [Finset.mem_coe, mem_liftFinset, mem_liftSet_iff] at hρ
+    exact toMap.injective (hb.injOn hτ hτ'
+      ((toMap_map θ τ).symm.trans ((congrArg toMap h).trans (toMap_map θ τ'))))
+  · rw [Finset.mem_coe, mem_liftFinset, mem_liftSet_iff, toMap_map] at hρ
     obtain ⟨F, hF, hFρ⟩ := hb.surjOn hρ
     refine ⟨toMap.symm F, ?_, toMap.injective ?_⟩
     · rw [Finset.mem_coe, mem_liftFinset, mem_liftSet_iff]; simpa using hF
-    · show (toMap (toMap.symm F)).comp _ = toMap ρ
-      simpa using hFρ
+    · rw [toMap_map, Equiv.apply_symm_apply]
+      exact hFρ
 
 lemma tr_naturality {x y : SimplexCategory} (θ : y ⟶ x) (c : SS X x →₀ R) :
     Finsupp.mapDomain ((TopCat.toSSet.obj E).map θ.op) (tr R p hp hfin x c) =
@@ -375,7 +386,7 @@ lemma push_tr (k : ℕ) (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k) (n : ℕ) 
   | zero => simp
   | add c d hc hd => simp [hc, hd, smul_add]
   | single σ a =>
-    rw [tr_single, map_smul, push_eq, trSimplex, Finsupp.mapDomain_finset_sum]
+    rw [tr_single, map_smul, push_eq, trSimplex, Finsupp.mapDomain_finsetSum]
     have h1 : ∀ τ ∈ liftFinset p hp hfin σ,
         Finsupp.mapDomain ((TopCat.toSSet.map p).app _) (Finsupp.single τ (1 : R)) =
           Finsupp.single σ 1 := by
@@ -435,7 +446,7 @@ theorem exists_rep_of_push_eq_smul {X : TopCat.{0}} (f : X ⟶ X) (n : ℕ) (z :
 section TransferBounds
 variable {E X : TopCat.{0}} (p : E ⟶ X) (hp : IsCoveringMap p) (hfin : ∀ x, (p ⁻¹' {x}).Finite)
 variable [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
-  [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj]
+  [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj]
 variable (k : ℕ) (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k)
 include hk
 
@@ -460,7 +471,7 @@ end TransferBounds
 /-- A self-cover with `k` sheets whose transfer fixes the class of `z`: `a = k`, `c = 1`. -/
 theorem exists_rep_of_selfCover {X : TopCat.{0}} (p : X ⟶ X) (hp : IsCoveringMap p)
     (hfin : ∀ x, (p ⁻¹' {x}).Finite) [∀ x : SimplexCategory, SimplyConnectedSpace x.toTopObj]
-    [∀ x : SimplexCategory, LocPathConnectedSpace x.toTopObj] (k : ℕ)
+    [∀ x : SimplexCategory, LocallyPathConnectedSpace x.toTopObj] (k : ℕ)
     (hk : ∀ x, Set.ncard (⇑p ⁻¹' {x}) = k) (n : ℕ) (z : Chain R X n)
     (hz : tr R p hp hfin _ z - z ∈ boundaries R X n) :
     ∀ b ∈ boundaries R X n, ∃ b₀ ∈ boundaries R X n, l1 ((k : R) • z + b₀) ≤ l1 (z + b) := by

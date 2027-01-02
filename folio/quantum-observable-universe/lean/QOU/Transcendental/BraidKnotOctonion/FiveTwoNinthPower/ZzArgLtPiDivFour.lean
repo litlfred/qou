@@ -24,6 +24,6 @@ theorem zz_arg_lt_pi_div_four : zz.arg < π / 4 := by
   have hre : 0 < zz.re := by linarith [fiveTwoRootData.x_pos]
   have hlt : zz.im / zz.re < 1 := (div_lt_one hre).mpr (by linarith [fiveTwoRootData.y_lt_x])
   rw [zz_arg_eq_arctan, ← Real.arctan_one]
-  exact Real.arctan_lt_arctan hlt
+  exact Real.arctan_strictMono hlt
 
 end QOU.Knot.FiveTwoNinthPower

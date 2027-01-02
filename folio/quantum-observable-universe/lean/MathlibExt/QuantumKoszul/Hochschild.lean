@@ -2,6 +2,8 @@ import MathlibExt.QuantumKoszul.VanDenBergh
 import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hochschild homology with twisted coefficients
 

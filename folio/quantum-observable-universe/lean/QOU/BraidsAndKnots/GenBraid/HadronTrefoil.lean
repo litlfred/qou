@@ -7,6 +7,9 @@ import BraidKnotOctonion.Topology.PL.GenBraid.CycleEdges
 import QOU.BraidsAndKnots.GenBraid.Conjugation
 import QOU.Transcendental.BraidKnotOctonion.UnknotReal.PolygonalLinkSingleK
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -154,8 +157,8 @@ theorem single_deltaEquiv_of (r : Fin 4) (e : Fin 2 → Fin 4)
     (Equiv.swap 0 1) (P₀ := fun p j => B.pos (e p) j) (P₁ := T.pos)
     (lam₀ := fun p => lvl (e p)) (lam₁ := lvl) (ζ₀ := fun _ => 0) (ζ₁ := fun _ => 0)
     (fun p => B.pos_zero (e p)) (fun p => T.pos_zero p)
-    (fun p => by simp only; rw [B.pos_last, geomBraid_perm, hσ])
-    (fun p => by simp only; rw [T.pos_last, hTperm])
+    (fun p => by (try simp only); rw [B.pos_last, geomBraid_perm, hσ])
+    (fun p => by (try simp only); rw [T.pos_last, hTperm])
     (fun p j => B.pos_fst_le _ _) (fun p j => T.pos_fst_le _ _)
     (fun r => by linarith [one_le_lvl (e r)]) (fun r => by linarith [one_le_lvl r])
     hsep (fun t ht => LevelClosure.distinct_mix hT hD ht) hL hL').1

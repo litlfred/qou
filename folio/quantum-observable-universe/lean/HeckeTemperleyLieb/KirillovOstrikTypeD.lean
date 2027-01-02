@@ -117,7 +117,7 @@ theorem indec_of_finrank {X : C} (h : finrank K (X ⟶ X) = 1) : Indec X := by
     rw [sub_smul, sub_eq_zero, mul_smul]
     simpa only [Linear.smul_comp, Linear.comp_smul, Category.comp_id] using he
   have h2 : c * (c - 1) = 0 := by
-    have := (smul_eq_zero.1 h1).resolve_right h0; linear_combination this
+    have := (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_right h0; linear_combination this
   rcases mul_eq_zero.1 h2 with h3 | h3
   · left; rw [h3, zero_smul]
   · right; rw [sub_eq_zero.1 h3, one_smul]
@@ -134,10 +134,10 @@ theorem LevelRules.finrank_hom (hk : 1 ≤ k) (hL : LevelRules L k)
   have e0 : L 0 ⊗ L 1 ≅ L 1 := whiskerRightIso hL.unit (L 1) ≪≫ λ_ (L 1)
   have st : ∀ X, ∀ b < k, finrank K (X ⟶ L (b + 1) ⊗ L 1) =
       finrank K (X ⟶ L (b + 2)) + finrank K (X ⟶ L b) := fun X b hb => by
-    rw [(hL.step b hb).finrank_to K]; simp
+    rw [(hL.step b hb).finrank_to K]; (try simp) <;> (try rfl)
   have st' : ∀ X, ∀ a < k, finrank K (L (a + 1) ⊗ L 1 ⟶ X) =
       finrank K (L (a + 2) ⟶ X) + finrank K (L a ⟶ X) := fun X a ha => by
-    rw [(hL.step a ha).finrank_from K]; simp
+    rw [(hL.step a ha).finrank_from K]; (try simp) <;> (try rfl)
   refine diagonal (fun i j => finrank K (L i ⟶ L j)) (fun a ha b hb => ?_) (fun a ha => ?_)
     (fun b hb => ?_) ?_ (fun a _ => finrank_eq_zero_of_id K (Or.inr hL.top)) fun b hb => ?_
   all_goals beta_reduce
@@ -159,10 +159,10 @@ theorem LevelRules.finrank_top_tensor (hL : LevelRules L k) (X : C) :
   have e0 (Y : C) : L 0 ⊗ Y ≅ Y := whiskerRightIso hL.unit Y ≪≫ λ_ Y
   have st : ∀ Y, ∀ a < k, finrank K (X ⟶ (L (a + 1) ⊗ L 1) ⊗ Y) =
       finrank K (X ⟶ L (a + 2) ⊗ Y) + finrank K (X ⟶ L a ⊗ Y) := fun Y a ha => by
-    refine (((hL.step a ha).map (tensorRight Y)).finrank_to K X).trans ?_; simp
+    refine (((hL.step a ha).map (tensorRight Y)).finrank_to K X).trans ?_; (try simp) <;> (try rfl)
   have st' : ∀ Y, ∀ b < k, finrank K (X ⟶ Y ⊗ (L (b + 1) ⊗ L 1)) =
       finrank K (X ⟶ Y ⊗ L (b + 2)) + finrank K (X ⟶ Y ⊗ L b) := fun Y b hb => by
-    refine (((hL.step b hb).map (tensorLeft Y)).finrank_to K X).trans ?_; simp
+    refine (((hL.step b hb).map (tensorLeft Y)).finrank_to K X).trans ?_; (try simp) <;> (try rfl)
   have := corner (k := k) (fun a b => finrank K (X ⟶ L a ⊗ L b)) (fun a ha b hb => ?_)
     (fun a ha => ?_) (fun b _ => finrank_eq_zero_of_id K (Or.inr ?_))
   all_goals beta_reduce
@@ -204,7 +204,7 @@ theorem braiding_eq_id (hk : 1 ≤ k) (hL : LevelRules L k)
   have hkk := hL.finrank_hom K hk h1 k le_rfl k le_rfl
   rw [if_pos rfl] at hkk
   have h0 : (c - 1) • 𝟙 (L k) = 0 := by rw [sub_smul, one_smul, ht, sub_self]
-  rw [sub_eq_zero.1 ((smul_eq_zero.1 h0).resolve_right (indec_of_finrank K hkk).1), one_smul]
+  rw [sub_eq_zero.1 ((eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_right (indec_of_finrank K hkk).1), one_smul]
 
 variable (K) in
 /-- **The evaluation `L k ⊗ L k ⟶ 1` is an isomorphism.** -/
@@ -246,8 +246,8 @@ theorem typeD [HasBinaryBiproducts C] (hk : 1 ≤ k) (hL : LevelRules L k) (hC :
   have hs : IsSum (BinaryBiproduct.bicone (𝟙_ C) (L k)).pt
       (fun b : Bool => cond b (𝟙_ C) (L k)) := by
     refine ⟨Bool.rec biprod.inr biprod.inl, Bool.rec biprod.snd biprod.fst, ?_, ?_, ?_⟩
-    · rintro (_ | _) <;> simp
-    · rintro (_ | _) (_ | _) h <;> simp at h ⊢
+    · rintro (_ | _) <;> first | exact biprod.inr_snd | exact biprod.inl_fst | simp
+    · rintro (_ | _) (_ | _) h <;> simp at h ⊢ <;> first | exact biprod.inr_fst | exact biprod.inl_snd
     · rw [Fintype.sum_bool]; exact biprod.total
   have hh := hL.finrank_hom K hk h1 j hj
   rw [hs.finrank_to K]

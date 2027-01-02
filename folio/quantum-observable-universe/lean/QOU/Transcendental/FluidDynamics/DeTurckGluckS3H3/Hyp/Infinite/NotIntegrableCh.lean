@@ -9,7 +9,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Infinite`.
 
 Archimedean step: T3 `not_integrable_ch`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2 (1).
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2 (1).
 -/
 
 set_option autoImplicit false
@@ -59,7 +59,7 @@ lemma not_integrable_ch {f : H3 → ℝ} (hf : Integrable f vol) (hf0 : ∀ y, 0
           by_cases hx : dist x 1 ∈ Ici (8 : ℝ)
           · rw [hG, indicator_of_mem hx, ← ch]
             exact ENNReal.ofReal_le_ofReal (h x (by rw [ch]; exact h8 hx))
-          · rw [hG, indicator_of_notMem hx]; exact zero_le _
+          · rw [hG, indicator_of_notMem hx]; exact zero_le
       _ ≤ I := setLIntegral_le_lintegral _ _
   have hp : ENNReal.ofReal (2 * π * κ) ≠ 0 := (ENNReal.ofReal_pos.2 (by positivity)).ne'
   obtain ⟨n, hn⟩ := ENNReal.exists_nat_mul_gt hp hIf.ne

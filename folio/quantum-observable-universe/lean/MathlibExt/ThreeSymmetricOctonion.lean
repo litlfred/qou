@@ -21,6 +21,8 @@ a derivation is `S`-linear on `S³` and preserves both parts of the product, so 
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section Octonion
 
 variable (R : Type*) {S : Type*} [CommRing R] [CommRing S] [Algebra R S] [StarRing S] [Star R]
@@ -107,15 +109,20 @@ theorem act_apply (x : G2 R S) (u : S × (Fin 3 → S)) : act x u =
     (herm u.2 x.2 - herm x.2 u.2,
       x.1.1 u.2 + (star u.1 - u.1) • x.2 - crossStar R x.2 u.2) := rfl
 
+/-- `act_apply` for a pair, with the two members as separate arguments. -/
+theorem act_mk (A : g2Isotropy R S) (X : Fin 3 → S) (u : S × (Fin 3 → S)) :
+    act ((A, X) : G2 R S) u =
+      (herm u.2 X - herm X u.2, A.1 u.2 + (star u.1 - u.1) • X - crossStar R X u.2) := rfl
+
 theorem act_tangent_mem (X : Fin 3 → S) : act (R := R) ((0, X) : G2 R S) ∈ octDer R S := by
   intro u v
   have h : ∀ Y, (0 : g2Isotropy R S).1 Y = 0 := fun _ => rfl
   refine Prod.ext ?_ (funext fun i => ?_)
-  · simp only [act_apply, octMul_apply, h, Prod.fst_add, herm_eq, zero_add, Pi.add_apply,
+  · simp only [act_mk, octMul_apply, h, Prod.fst_add, herm_eq, zero_add, Pi.add_apply,
       Pi.sub_apply, Pi.smul_apply, smul_eq_mul, crossStar_apply, Fin.isValue, Fin.reduceAdd,
       star_add, star_sub, star_mul, star_star]
     ring
-  · simp only [act_apply, octMul_apply, h, Prod.snd_add, herm_eq, zero_add, Pi.add_apply,
+  · simp only [act_mk, octMul_apply, h, Prod.snd_add, herm_eq, zero_add, Pi.add_apply,
       Pi.sub_apply, Pi.smul_apply, smul_eq_mul, crossStar_apply, Fin.isValue, Fin.reduceAdd,
       star_add, star_sub, star_mul, star_star]
     fin_cases i <;>
@@ -126,7 +133,7 @@ theorem act_isotropy_mem (A : g2Isotropy R S) : act ((A, 0) : G2 R S) ∈ octDer
   intro u v
   have h1 := (mem_g2Isotropy (R := R)).mp A.2
   have h2 : ∀ u, act ((A, 0) : G2 R S) u = (0, A.1 u.2) := fun u => by
-    rw [act_apply]
+    rw [act_mk]
     simp [herm_eq]
   rw [h2, h2, h2]
   refine Prod.ext ?_ ?_
@@ -139,7 +146,7 @@ theorem act_mem (x : G2 R S) : act x ∈ octDer R S := by
   have h : act x = act ((x.1, 0) : G2 R S) + act (R := R) ((0, x.2) : G2 R S) := by
     refine LinearMap.ext fun u => ?_
     have h : (0 : g2Isotropy R S).1 u.2 = 0 := rfl
-    rw [LinearMap.add_apply, act_apply, act_apply, act_apply, h]
+    rw [LinearMap.add_apply, act_apply, act_mk, act_mk, h]
     refine Prod.ext ?_ ?_
     · simp [herm_eq]
     · simp [add_sub_assoc]
@@ -227,7 +234,8 @@ theorem actHom_injective [Invertible (3 : R)] (hω : ω * ω + ω + 1 = 0) (hsta
   refine ext (fun X => ?_) h1
   have h2 := congrArg Prod.snd (h (0, X))
   rw [act_apply, h1] at h2
-  simpa using h2
+  have h3 : x.1.1 X = 0 := by simpa using h2
+  exact h3
 
 /-- **The Lie algebra `G2` is the algebra of derivations of the octonions**, if `S` is spanned over
 `R` by `1` and `ω - ω²`. -/
@@ -279,7 +287,7 @@ theorem actHom_surjective [Invertible (2 : R)] [Invertible (3 : R)] (hω : ω * 
   have hE : E ∈ octDer R S := sub_mem D.2 (act_mem _)
   have hE1 : E (ω - ω * ω, 0) = 0 := by
     change D.1 _ - act _ _ = 0
-    rw [act_apply, sub_eq_zero]
+    rw [act_mk, sub_eq_zero]
     refine Prod.ext (h5.trans (by simp [herm_eq])) ?_
     have h6 : (algebraMap R S ⅟2) * 2 = 1 := by
       rw [← map_ofNat (algebraMap R S) 2, ← map_mul, invOf_mul_self, map_one]
@@ -335,7 +343,9 @@ theorem actHom_surjective [Invertible (2 : R)] [Invertible (3 : R)] (hω : ω * 
     linear_combination h1
   refine ⟨((⟨A, hA⟩, X) : G2 R S), Subtype.ext (LinearMap.ext fun u => ?_)⟩
   have h : D.1 u = E u + act ((0, X) : G2 R S) u := (sub_add_cancel _ _).symm
-  rw [h, hEA, actHom_apply, act_apply, act_apply]
+  rw [h, hEA]
+  change act ((⟨A, hA⟩, X) : G2 R S) u = _
+  rw [act_mk, act_mk]
   refine Prod.ext (zero_add _).symm ?_
   change A u.2 + _ - _ = A u.2 + ((0 : Fin 3 → S) + _ - _)
   rw [zero_add, add_sub_assoc]

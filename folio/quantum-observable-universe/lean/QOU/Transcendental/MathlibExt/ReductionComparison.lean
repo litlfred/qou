@@ -156,7 +156,8 @@ theorem comparison [Countable Γ] [MeasurableSpace A] [BorelSpace A] {l : Measur
       ring
     rw [h₁]
     simp only [h₂]
-    rw [lintegral_const_mul _ ((hw.pow _).measurable.ennreal_ofReal)]
+    rw [lintegral_const_mul _ (f := fun g => ENNReal.ofReal (weight g ^ (16 * (q + 1))))
+      ((hw.pow _).measurable.ennreal_ofReal)]
     exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top hint)
   have hν₀ : ν ≠ 0 := fun h => isOpen_univ.measure_ne_zero ν univ_nonempty (by rw [h]; rfl)
   have hBS (s : Aˣ) (hs : s ∈ S) : (C * weight s) ^ (8 * (q + 1)) ≤ B ((s⁻¹ : Aˣ) : Aˣ ⧸ Λ) := by

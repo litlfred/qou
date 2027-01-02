@@ -1,4 +1,5 @@
 {
+ "scriptFile": "skin_probe.py",
  "id": "coulomb-skin-step-count",
  "prereg": "PREREGISTRATION-skin.md",
  "data": {

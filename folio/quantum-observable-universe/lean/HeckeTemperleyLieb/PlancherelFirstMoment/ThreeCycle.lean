@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.PlancherelFirstMoment.Current
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The sum of squared contents as a 3-cycle operator
 
@@ -136,7 +139,7 @@ theorem dimFun_succ (n : ℕ) : (dimFun (n + 1) : (Fin N → ℕ) → R) = power
   iterate_succ_apply' _ _ _
 
 theorem dimFun_homog (n : ℕ) : Homog n (dimFun n : (Fin N → ℕ) → R) := by
-  simpa using vac_homog.iterate_one (N := N) (R := R) n
+  simpa [dimFun] using vac_homog.iterate_one (N := N) (R := R) n
 
 theorem raise_two_zero : raise (fun x => 2 * boxContent N x - 1) 2 (vac : (Fin N → ℕ) → R) =
     dimFun 2 := by

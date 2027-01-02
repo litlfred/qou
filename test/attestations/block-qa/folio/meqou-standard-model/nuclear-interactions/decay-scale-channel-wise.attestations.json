@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/decay-scale-channel-wise",
+    "path": "folio/meqou-standard-model/nuclear-interactions/decay-scale-channel-wise"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "60e27ff4a5fc",
+          "ts": "26736fc65a31",
+          "lean": "bc5b32078cbf",
+          "lean_statement": "705b86bda822"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "701621316d0c640d23df34bd778c1795cac33c43",
+        "evidence": "Checked hypothesis by hypothesis: q*qi=1 and 0<q (ordered comm ring); literal H hH; N hN; electron class mass hMe = kappa*[4]*qi^3 with [4]=(q+qi)(q^2+qi^2); C3 hC3; unit hLambda with m_rw=(q+qi)(q-qi)qi^2 and count (q+qi)^2; m_e,T,eps,kappa nonzero; conclusion False. Proof narrative follows the Lean: C3+N+H force E, substitute, multiply by q^3, cancel [2], no_sol via q^4+q^2+3+2q^-2+q^-4>0. Lean compiles (lean 4.35, exit 0).",
+        "notes": "Agreement review, thread Narrow the mass tower's unknowns, 2027-01-01"
+      },
+      {
+        "field_hash": {
+          "md": "f620c8abe6a3",
+          "ts": "0978f04976eb",
+          "lean": "bc5b32078cbf",
+          "lean_statement": "705b86bda822"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "3b1e5f247464adfe6c2ab4626d9733562cb35706",
+        "evidence": "Hotfix: repointed dead label links (meqou-geometry-and-mass:def:mass-identity, prop:alpha-cluster-dumbbell-and-halo-geometry); mathematical statement unchanged."
+      }
+    ]
+  }
+}

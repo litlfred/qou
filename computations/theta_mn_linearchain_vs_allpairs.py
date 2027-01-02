@@ -19,8 +19,17 @@ and contrasts the two multiplicities. EXPLORATORY — asserts the finding, no fi
 """
 from __future__ import annotations
 import json, re, sys
-from math import comb
 from pathlib import Path
+
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "substrate"))

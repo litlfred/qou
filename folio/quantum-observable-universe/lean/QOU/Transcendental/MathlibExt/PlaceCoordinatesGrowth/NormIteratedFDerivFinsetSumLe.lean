@@ -17,7 +17,7 @@ theorem norm_iteratedFDeriv_finset_sum_le {E V ι : Type*} [NormedAddCommGroup E
     [NormedAddCommGroup V] [NormedSpace ℝ V] {o : E} (T : Finset ι) {u : ι → E → V}
     (hu : ∀ i ∈ T, ContDiffAt ℝ ∞ (u i) o) (j : ℕ) :
     ‖iteratedFDeriv ℝ j (fun y => ∑ i ∈ T, u i y) o‖ ≤ ∑ i ∈ T, ‖iteratedFDeriv ℝ j (u i) o‖ := by
-  have h := iteratedFDerivWithin_sum_apply (𝕜 := ℝ) (i := j) uniqueDiffOn_univ (Set.mem_univ o)
+  have h := iteratedFDerivWithin_fun_sum_apply (𝕜 := ℝ) (i := j) uniqueDiffOn_univ (Set.mem_univ o)
     (f := u) (u := T) fun i hi => ((hu i hi).of_le (by exact_mod_cast le_top)).contDiffWithinAt
   simp only [iteratedFDerivWithin_univ] at h
   rw [h]

@@ -26,7 +26,7 @@ theorem exists_separating {V : Type u} [AddCommGroup V] [Module K V] [FiniteDime
       ∀ v, (∀ i, f i v = 0) → v = 0 := by
   let T := Σ ν : Fin (m + 1) → ℕ, {f : V →ₗ[K] rows K m ν // Intertwines ρ (rowsClassical K m ν) f}
   let S : Set (Submodule K V) := {N | ∃ (k : ℕ) (t : Fin k → T), N = ⨅ i, LinearMap.ker (t i).2.1}
-  obtain ⟨N, ⟨k, t, rfl⟩, hmin⟩ := (IsWellFounded.wf (r := ((· < ·) : Submodule K V → Submodule K V → Prop))).has_min S ⟨_, 0, Fin.elim0, rfl⟩
+  obtain ⟨N, ⟨k, t, rfl⟩, hmin⟩ := (wellFounded_lt (α := Submodule K V)).has_min S ⟨_, 0, Fin.elim0, rfl⟩
   refine ⟨k, fun i => (t i).1, fun i => (t i).2.1, fun i => (t i).2.2, fun v hv => ?_⟩
   by_contra h0
   obtain ⟨ν, f, hf, hfv⟩ := exists_map ρ h0

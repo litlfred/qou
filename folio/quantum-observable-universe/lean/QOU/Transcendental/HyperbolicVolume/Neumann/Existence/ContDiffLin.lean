@@ -18,9 +18,9 @@ open QOU.Core.MobiusDivisionRing QOU.Archimedean.HyperbolicVolume QOU.Archimedea
 /-- **The linear frame is smooth.** -/
 theorem contDiffOn_lin : SmoothOn lin upperHalfSpace := by
   have hx : ∀ k : Fin 3, ContDiffOn ℝ (⊤ : ℕ∞) (fun p : Fin 3 → ℝ => ((p k : ℝ) : ℂ)) upperHalfSpace := fun k =>
-    (Complex.ofRealCLM.contDiff.comp (contDiff_apply ℝ ℝ k)).contDiffOn
+    (Complex.ofRealCLM.contDiff.comp (contDiff_apply ℝ (fun _ => ℝ) k)).contDiffOn
   have hs : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : Fin 3 → ℝ => Real.sqrt (p 2)) upperHalfSpace :=
-    (contDiff_apply ℝ ℝ 2).contDiffOn.sqrt fun p hp => ne_of_gt hp
+    (contDiff_apply ℝ (fun _ => ℝ) 2).contDiffOn.sqrt fun p hp => ne_of_gt hp
   have hr : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : Fin 3 → ℝ => ((Real.sqrt (p 2) : ℝ) : ℂ)) upperHalfSpace := Complex.ofRealCLM.contDiff.comp_contDiffOn hs
   have hi : ContDiffOn ℝ (⊤ : ℕ∞) (fun p : Fin 3 → ℝ => (((Real.sqrt (p 2))⁻¹ : ℝ) : ℂ)) upperHalfSpace :=
     Complex.ofRealCLM.contDiff.comp_contDiffOn (hs.inv fun p hp => (Real.sqrt_pos.2 hp).ne')

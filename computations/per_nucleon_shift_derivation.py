@@ -179,7 +179,8 @@ for (Z, N), shift in EMPIRICAL_SHIFT.items():
     cancel = Fraction(total) - pole  # cancellation count
     print(f"  {ATOM_NAMES[(Z, N)]:<6} {cnt['sigma']:>4} {cnt['sigma_inv']:>4} "
           f"{cnt['averaged']:>4} {cnt['averaged_weighted']:>5} {total:>5}  "
-          f"{shift:>5} {float(pole):>6.1f}  {float(cancel):>7.1f}")
+          f"{shift:>5} {Decimal(pole.numerator) / Decimal(pole.denominator):>6.1f}  "
+          f"{Decimal(cancel.numerator) / Decimal(cancel.denominator):>7.1f}")
     gen_counts[(Z, N)] = {
         "sigma":     cnt['sigma'],
         "sigma_inv": cnt['sigma_inv'],
@@ -231,7 +232,8 @@ for (Z1, N1), (Z2, N2) in [
     dcancel = g2["cancellation"] - g1["cancellation"]
     transition = f"{ATOM_NAMES[(Z1, N1)]:>3}→{ATOM_NAMES[(Z2, N2)]:<3} (+{nuc_type[0]})"
     print(f"  {transition:<22}  {dsigma:>+3} {dsiginv:>+5} {davg:>+5} "
-          f"{dtotal:>+7}  {float(dpole):>+6.1f} {float(dcancel):>+8.1f}")
+          f"{dtotal:>+7}  {Decimal(dpole.numerator) / Decimal(dpole.denominator):>+6.1f} "
+          f"{Decimal(dcancel.numerator) / Decimal(dcancel.denominator):>+8.1f}")
     new_nuc_deltas.append({
         "from": [Z1, N1], "to": [Z2, N2], "added": nuc_type,
         "d_sigma": dsigma, "d_sigma_inv": dsiginv, "d_averaged": davg,
@@ -373,7 +375,9 @@ for (Z, N), shift in EMPIRICAL_SHIFT.items():
     avg_part = Fraction(avg, 2)
     sigma_sq_part = cancel - avg_part
     print(f"  {ATOM_NAMES[(Z, N)]:<6} {len(crosses):>4} {adj:>7} {avg:>4}  "
-          f"cancel = {float(cancel)}, avg_part = {float(avg_part)}, σ²_part = {float(sigma_sq_part)}")
+          f"cancel = {Decimal(cancel.numerator) / Decimal(cancel.denominator)}, "
+          f"avg_part = {Decimal(avg_part.numerator) / Decimal(avg_part.denominator)}, "
+          f"σ²_part = {Decimal(sigma_sq_part.numerator) / Decimal(sigma_sq_part.denominator)}")
     adjacency_analysis[(Z, N)] = {
         "sigma_sq_adjacencies": adj,
         "averaged_count": avg,
@@ -411,7 +415,8 @@ c_adj = (_s22 * _t1 - _s12 * _t2) / _det
 c_avg = (_s11 * _t2 - _s12 * _t1) / _det
 _preds = [r[0] * c_adj + r[1] * c_avg for r in _rows]
 rss = sum((p_ - y) ** 2 for p_, y in zip(_preds, _rhs))
-print(f"    c_adj = {c_adj} (≈ {float(c_adj):.4f}), c_avg = {c_avg} (≈ {float(c_avg):.4f})")
+print(f"    c_adj = {c_adj} (≈ {Decimal(c_adj.numerator) / Decimal(c_adj.denominator):.4f}), "
+      f"c_avg = {c_avg} (≈ {Decimal(c_avg.numerator) / Decimal(c_avg.denominator):.4f})")
 print(f"    Residual sum of squares: {rss}")
 print(f"    Predictions vs actual:")
 for k, p_, y in zip(EMPIRICAL_SHIFT, _preds, _rhs):
@@ -460,7 +465,10 @@ for assertion in WITNESS["assertions"]:
         expected=assertion["expected"],
         source=assertion.get("source", ""),
     )
-out_path = _witness.save()
+out_path = _witness.save(extra={
+    "q0Anchor": "independent",
+    "q0AnchorReason": "pure combinatorial per-nucleon braid-crossing and pole-shift arithmetic independent of substrate q0",
+})
 all_passed = all(a["passed"] for a in WITNESS["assertions"])
 
 print()

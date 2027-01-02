@@ -25,9 +25,13 @@ exact-order refinement #4471's general `MilnorExactOrder` conjecture requires.
   descends to a weight system on `ChordDiagram m` (mod 1T + 4T), and every
   weight system is so realized.
 * `BrunnianVassilievBridge` — the **Milnor = leading-Vassiliev bridge**
-  (Habiro 2006, Theorems 1.1–1.2): no Vassiliev invariant of order `< 2(A−1)`
+  (Habiro 2005, Theorems 2 and 3, restated as Habiro–Meilhan 2007, Theorem 1.1;
+  Habiro–Meilhan 2007, Theorem 1.2): no Vassiliev invariant of order `< 2(A−1)`
   separates an `A`-component Brunnian link from the unlink, and one of order
-  `2(A−1)` separates them by `±μ̄(12…A) = ±1`.
+  `2(A−1)` separates them by `±μ̄(12…A) = ±1`. The separation by `±1` is not part
+  of the cited theorems, which give the difference in degree `2(A−1)` as a
+  quadratic form in the Milnor invariants; see
+  `docs/audits/2026-12-31-habiro-clasper-plan.md`.
 
 ## References
 
@@ -35,9 +39,11 @@ exact-order refinement #4471's general `MilnorExactOrder` conjecture requires.
   <https://doi.org/10.1016/0040-9383(95)93237-2>.
 * Habegger–Masbaum, *The Kontsevich integral and Milnor's invariants*, Topology
   39 (2000) 1253–1289, <https://doi.org/10.1016/S0040-9383(99)00041-5>.
-* Habiro, *Brunnian links, claspers, and Goussarov–Vassiliev finite type
+* Habiro, *Brunnian links, claspers and Goussarov–Vassiliev finite type
   invariants*, Math. Proc. Cambridge Philos. Soc. 142 (2007) 459–468,
-  <https://arxiv.org/abs/math/0510534>.
+  <https://arxiv.org/abs/math/0510460>.
+* Habiro–Meilhan, *Finite type invariants and Milnor invariants for Brunnian
+  links*, <https://arxiv.org/abs/math/0510534>.
 * Meilhan–Yasuhara, *Milnor invariants and the HOMFLYPT polynomial*, Geom.
   Topol. 16 (2012) 889–917, <https://doi.org/10.2140/gt.2012.16.889>.
 -/
@@ -72,8 +78,8 @@ class SymbolIsWeightSystem (K : Type u) (S : VassilievSetup.{u, v} K)
 
 /-! ## Conjecture class 2 — the Milnor = leading-Vassiliev bridge -/
 
-/-- **Cited class: Milnor = leading Vassiliev for Brunnian links** (Habiro 2006,
-Theorems 1.1 and 1.2). For families `brunnian unlink : ℕ → K`, where `brunnian A` is
+/-- **Cited class: Milnor = leading Vassiliev for Brunnian links** (Habiro 2005,
+Theorems 2 and 3; Habiro–Meilhan 2007, Theorems 1.1 and 1.2). For families `brunnian unlink : ℕ → K`, where `brunnian A` is
 an `A`-component Brunnian link with `μ̄(12…A) = ±1` and `unlink A` the `A`-component
 unlink:
 

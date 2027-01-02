@@ -76,10 +76,10 @@ theorem exists_density_le (hI : ∀ x : M, extChartAt I x x ∈ interior (range 
       _ ≤ C * volume B := (hcmp B inter_subset_right hB).1
       _ ≤ C * volume (h '' (A ∩ U)) := by
           rw [← measure_toMeasurable (h '' (A ∩ U))]
-          exact mul_le_mul_left' (measure_mono inter_subset_left) _
+          exact mul_le_mul_right (measure_mono inter_subset_left) _
       _ ≤ C * ((L : ℝ≥0∞) ^ 3 * volume A) := by
-          refine mul_le_mul_left' ((volume_image_le (hL.mono fun z hz => hz.2.1)).trans ?_) _
-          exact mul_le_mul_left' (measure_mono inter_subset_left) _
+          refine mul_le_mul_right ((volume_image_le (hL.mono fun z hz => hz.2.1)).trans ?_) _
+          exact mul_le_mul_right (measure_mono inter_subset_left) _
       _ = _ := (mul_assoc _ _ _).symm
 
 end

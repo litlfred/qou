@@ -30,7 +30,7 @@ theorem phi_inv {q : ℂ} (hq : q ≠ 0) {A : Fin (n + 1) → ℂ} {B : Fin n �
   unfold phi
   refine tsum_congr fun k => ?_
   have h1 : ∀ x : ℂ, x ≠ 0 → qPochFin x q k = (∏ l ∈ Finset.range k, (-q ^ l)) * x ^ k * qPochFin x⁻¹ q⁻¹ k := fun x hx => by
-    simpa using qPochFinRing_inv (Units.mk0 x hx) (Units.mk0 q hq) k
+    simpa using! qPochFinRing_inv (Units.mk0 x hx) (Units.mk0 q hq) k
   have h2 : (∏ l ∈ Finset.range k, (-q ^ l)) ≠ 0 := Finset.prod_ne_zero_iff.2 fun l _ => neg_ne_zero.2 (pow_ne_zero l hq)
   rw [Finset.prod_congr rfl fun i _ => h1 _ (integrand i), Finset.prod_congr rfl fun i _ => h1 _ (hB i), h1 q hq]
   simp only [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ, Fintype.card_fin, Finset.prod_pow, div_pow, mul_pow]

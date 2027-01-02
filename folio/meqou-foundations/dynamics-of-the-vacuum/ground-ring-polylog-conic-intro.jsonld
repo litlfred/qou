@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-ground-ring-polylog-conic-intro",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:ground-ring-polylog-conic-intro",
+  "kind": "remark",
+  "title": "Scope: ground-ring step identities, weight-two polylogarithm identities, and exact conic-duality certificates",
+  "tags": [
+    "ground-ring",
+    "bloch-group",
+    "polylogarithm",
+    "conic-optimization",
+    "ring-first"
+  ],
+  "text": "ground-ring-polylog-conic-intro.md",
+  "provenance": "authored"
+}

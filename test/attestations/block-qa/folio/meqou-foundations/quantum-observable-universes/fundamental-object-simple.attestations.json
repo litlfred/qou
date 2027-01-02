@@ -1,0 +1,141 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/fundamental-object-simple",
+    "path": "folio/meqou-foundations/quantum-observable-universes/fundamental-object-simple"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-23",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-23T16:27:51Z",
+        "reviewed_sha": "94d3d365538e9e725e75f1136525c25cb1c1fc37",
+        "field_hash": {
+          "md": "e2305cf3822f",
+          "ts": "7ae47e5e81e5",
+          "proof_md": "fce05ce2b019"
+        },
+        "result": "pass",
+        "evidence": "PASS; only text changed since the pass at 58bddf0ca5. The Lean is unchanged since 58bddf0ca5 and compiles with default options (axioms: propext, Classical.choice, Quot.sound). EXISTENCE MODEL, compared with QOU/Core/QFaithfulObservableUniverseWitness.lean: the fundamental object is objVf with weights (1,0) and (-1,0); the braiding sends e_i x e_i to q e_i x e_i and e_0 x e_1, e_1 x e_0 to q^{-1} times the flip. Morphisms are the maps that commute with the weight idempotents, so the two projections are endomorphisms and V0 is not simple, as the text says. The new sentence that names N68 states the form of the braiding as a condition. The term (q - q^{-1}) e_1 x e_0 is what forces phi_11 = phi_00 in the proof, so it is what excludes this model. The snake identity written out is the one the round trip uses."
+      },
+      {
+        "field_hash": {
+          "md": "a94207e21db0",
+          "ts": "7ae47e5e81e5",
+          "proof_md": "fce05ce2b019"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:antigravity-w7-independent-review-2026-12-24",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-24T16:23:38.485Z",
+        "evidence": "Verified byte-for-byte that folio/meqou-foundations/quantum-observable-universes/fundamental-object-simple.md differs from prior PASS-attested main (e2305cf3822f) ONLY by pure symbol alpha-renaming V_0 -> V_{\\mathrm f} (2026-12-18 owner ruling); zero mathematical claims, hypotheses, or Lean theorem bindings changed.",
+        "notes": "Independent re-attestation by Antigravity W7 after replaying prose-only V_0 -> V_f rename (PR #15439) onto current origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "1a007bf96a70",
+          "ts": "7ae47e5e81e5",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "dd70c4a92850f6e686ab1f0a3f498aec3e83df92",
+        "evidence": "Independent review 2026-12-29 (separate reviewing agent, sources read, not compiled by it): PASS. fundamental_object_simple has the page's hypotheses and both conclusions; coefficient comparison checked. V_0 renamed V_f afterwards, as the reviewer asked."
+      },
+      {
+        "field_hash": {
+          "md": "c0fb50fb6d92",
+          "ts": "99aa785c9b41",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "0578a1a958711427c84c3ed3040616ab553c8f82",
+        "evidence": "Only the history phrase 'the former named choice N68' was removed; the statement (V_f simple when its braiding is a multiple of c_q) is unchanged and matches fundamental_object_simple."
+      },
+      {
+        "field_hash": {
+          "md": "2f8678f499e3",
+          "ts": "99aa785c9b41",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-rank5-6a-review-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "6057c1ff4fcaf60ade663adcd5cd4db98566b663",
+        "evidence": "After merging main: only the history phrase 'the former named choice N68' was removed; the statement matches fundamental_object_simple."
+      },
+      {
+        "field_hash": {
+          "md": "33647646af2f",
+          "ts": "a84c9bbf6672",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-delta",
+          "version": "v1"
+        },
+        "reviewed_tree": "fd489c4b81e2e7d19c009230d69197a47c55deef",
+        "evidence": "Review of the change by the authoring thread, 2026-12-29 (not independent). The earlier review covers the statement; since then only the comment on the example changed (weight model, excluded by N1). Items and Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "6d87f5770168",
+          "ts": "00d4ea2147ac",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:authoring-thread-strands-of-degree-k",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d3025b8b95238aa69859b31ca454ca66a25fded",
+        "evidence": "Review by the authoring thread, 2026-12-29 (not independent). Since the last review only the comment on the example changed (weight model, excluded by N1). Items and Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "b4bd971560d0",
+          "ts": "00d4ea2147ac",
+          "lean": "b8da3410f5da",
+          "lean_statement": "19d50fdba165"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:notation-carry-over-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "761491dc39490442b3deb19891c0f3d6d2b5e278",
+        "evidence": "Carried over, not a fresh review. The pass by agent:authoring-thread-strands-of-degree-k (md 6d87f5770168) stands: since then only notation changed, the empty strand to \\emptystrand and the unknot to \\unknot. A script checked that the text is otherwise identical after normalising those symbols. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMPhEangbYq4JWSzGfjc6veb, 2026-12-29 13:44Z."
+      }
+    ]
+  }
+}

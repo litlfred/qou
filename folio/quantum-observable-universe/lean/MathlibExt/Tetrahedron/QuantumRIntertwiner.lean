@@ -316,7 +316,7 @@ theorem IsQSL3.map {A B : Type*} [Ring A] [Algebra K A] [Ring B] [Algebra K B] {
 
 theorem isQSL3_arrT : IsQSL3 q (arrT q α₁ μ₁ α₂ μ₂) := by
   have h := (isQSL3_arr₁₂₁ q α₁ μ₁ α₂ μ₂).map revConj
-  simpa only [revConj_apply] using h
+  exact h
 
 local macro "opket" : tactic => `(tactic| (simp [arrT, arr₁₂₁, arr₂₁₂, arr, Fin.sum_univ_three,
     mat₁, mat₂, blk₁, blk₂, rev, ap₁, ap₂, ap₃, am₁, am₂, am₃, k₁, k₂, k₃, lift_ket, smul_smul]))
@@ -734,13 +734,13 @@ theorem isIntertwiner_iff (R : F3 K →ₗ[K] F3 K) : IsIntertwiner q α₁ μ�
       ∧ R (ket K 0 0 0) (0, 0, 0) = 1 := by
   refine ⟨fun h => ⟨fun i j => ?_, h.norm⟩, fun h => ⟨fun f => ?_, h.2⟩⟩
   · rw [inter_iff]
-    simpa [pi₂₁₂, pi₁₂₁] using h.inter (tGen q i j)
+    (have hsf := h.inter (tGen q i j); simp [pi₂₁₂, pi₁₂₁] at hsf ⊢; exact hsf)
   · suffices H : Inter R (revConj (pi₁₂₁ q α₁ μ₁ α₂ μ₂ f)) (pi₂₁₂ q α₁ μ₁ α₂ μ₂ f) by
       rw [inter_iff, revConj_apply] at H
       exact H
     induction f using aq_induction with
     | hs r => intro v; simp [Algebra.algebraMap_eq_smul_one]
-    | ht i j => rw [revConj_apply]; simpa [pi₂₁₂, pi₁₂₁] using h.1 i j
+    | ht i j => rw [revConj_apply]; (have hsf := h.1 i j; simp [pi₂₁₂, pi₁₂₁] at hsf ⊢; exact hsf)
     | hm a b ha hb =>
       intro v
       rw [map_mul, map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, ha, hb]

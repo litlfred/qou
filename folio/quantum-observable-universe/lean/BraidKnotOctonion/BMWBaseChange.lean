@@ -1,5 +1,8 @@
 import BraidKnotOctonion.BMWVectorKernel
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The kernel theorem over a larger ring
 
@@ -276,7 +279,8 @@ theorem vector_ker_le_baseChange {κ : Type*} [Fintype κ] (l : Module.Basis κ 
       · intro c hc
         refine hθ c ?_
         simpa only [AlgHom.comp_apply, hE, AlgHom.restrictScalars_apply] using hc
-      · simpa only [map_sum, map_smul] using h0
+      · simp only [map_sum, map_smul] at h0
+        exact h0
   let J := baseMap (vecMap (algebraMap K L) N) (n + 2)
   have hJ (b) (hb : b ∈ tower K (BMW.T : Fin (n + 1) → BMW (n + 1) (q - q') r r' _) BMW.E k) :
       ∀ u, tensorRep h' n (φ b) (J u) = J (tensorRep h n b u) := by

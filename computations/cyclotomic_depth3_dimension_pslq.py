@@ -219,7 +219,10 @@ def main() -> None:
             "the independence this witness's `conclusion` asserts"
         ),
     )
-    out = builder.save()
+    out = builder.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "70-dps PSLQ Borel-rank dimension test on cyclotomic depth-3 polylogarithms; never reads q0",
+    })
     print(f"\nwitness: {out}")
 
 

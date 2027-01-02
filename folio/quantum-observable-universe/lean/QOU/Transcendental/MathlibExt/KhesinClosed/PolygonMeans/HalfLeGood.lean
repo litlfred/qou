@@ -35,7 +35,7 @@ lemma half_le_good {Ω : Type*} [MeasurableSpace Ω] {π : Measure Ω} {G : Set 
       rw [← mul_div_assoc, hTg, mul_comm, mul_div_assoc, ENNReal.div_self (by norm_num) (by simp),
         mul_one]
     have h4 : T * π {v | T ≤ F v} ≤ T * (g / 2) := h1.trans (by rw [h3]; exact le_self_add)
-    exact (ENNReal.mul_le_mul_left hT0 hT1).1 h4
+    exact (ENNReal.mul_le_mul_iff_right hT0 hT1).1 h4
   have h5 : π G ≤ π (G ∩ {v | p v ∧ F v ≤ T}) + π {v | T ≤ F v} := by
     refine le_trans (measure_mono_ae ?_) (measure_union_le _ _)
     filter_upwards [hp] with v hv hvG

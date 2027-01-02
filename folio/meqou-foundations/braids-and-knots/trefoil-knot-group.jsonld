@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-trefoil-knot-group",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:trefoil-knot-group",
+  "kind": "remark",
+  "title": "Trefoil knot group",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-braid-group",
+  "tags": [
+    "trefoil",
+    "knot-group",
+    "braid-group"
+  ],
+  "text": "trefoil-knot-group.md",
+  "provenance": "authored"
+}

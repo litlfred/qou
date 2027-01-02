@@ -116,14 +116,14 @@
         "docs/audits/2026-12-04-rust-hardcoded-constants-audit.md",
         "docs/audits/scripts/qbeta_derived_ladder_tiers_probe.py",
         "docs/coordination/2026-06-22-constant-discipline-remaining-backlog.md",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
         "qou-mass/src/qou_mass/_internal/codata_2022_source.py",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/meson-to-proton-via-borromean.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/flavor-split-substrate-codata-comparison.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/six-term-per-derivation-weights-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/meson-to-proton-via-borromean.attestations.json",
         "tools/qou-substrate/python/qou_substrate/_constants_masses.py"
       ]
     },
@@ -199,12 +199,12 @@
         "docs/coordination/2026-06-22-constant-discipline-remaining-backlog.md",
         "docs/coordination/codata-constants-unify-2026-05-23.md",
         "folio/pipeline/witness-substitution-audit.ts",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
-        "folio/quantum-observable-universe/mass-theory/delta-skein-substrate-identity.lean",
-        "folio/quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.lean",
-        "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.lean",
-        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md",
-        "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md",
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
+        "folio/meqou-standard-model/mass-theory/delta-skein-substrate-identity.lean",
+        "folio/meqou-standard-model/mass-theory/kashaev-density-equals-sdp-multiplicity.lean",
+        "folio/meqou-standard-model/mass-theory/partition-sum-proton-residual.lean",
+        "folio/meqou-empirics/observations/coupled-qou-beyond-sm-predictive-system-comparison.md",
+        "folio/meqou-empirics/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md",
         "folio/values/registry.ts",
         "papers/pbs-spacetime-survey/scripts/render_storyboard_visuals.py",
         "papers/pbs-spacetime-survey/survey-article.md",
@@ -212,10 +212,10 @@
         "qou-mass/src/qou_mass/_internal/codata_constants.py",
         "scripts/rust-constant-provenance-check.py",
         "skills/local/compute-audit.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/magic-A-binding-formula.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/mass-formula-regime-switching-table1-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/q-integer-mass-formula.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/magic-A-binding-formula.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/mass-formula-regime-switching-table1-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/q-integer-mass-formula.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/six-term-per-derivation-weights-table2-data.attestations.json"
       ]
     },
     {
@@ -292,15 +292,15 @@
         "docs/coordination/2026-06-02-yekutieli-multicell-and-coulomb-channel.md",
         "folio/quantum-observable-universe/lean/QOU/StandardModel/FormLadderAnchorDominance.lean",
         "folio/quantum-observable-universe/lean/QOU/StandardModel/FormLadderAnchorDominanceChecks.lean",
-        "folio/quantum-observable-universe/observations/fine-structure-data.md",
-        "folio/quantum-observable-universe/observations/substrate-consistency-window-table1-data.md",
+        "folio/meqou-empirics/observations/fine-structure-data.md",
+        "folio/meqou-empirics/observations/substrate-consistency-window-table1-data.md",
         "qou-mass/src/qou_mass/_internal/experimental_constants.py",
         "schemas/witness-schema/tests/test_python.py",
         "scripts/drain-literals-to-named-inputs.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-categorical-trace-ratio-table-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-shift-multiplicative-chain-proof.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-fixed-point.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio-table-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-shift-multiplicative-chain-proof.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-fixed-point.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
       ]
     },
     {
@@ -377,25 +377,25 @@
         "docs/coordination/2026-05-24-q-beta-pr1127-queued-work.md",
         "docs/coordination/2026-06-22-constant-discipline-remaining-backlog.md",
         "folio/pipeline/witness-substitution-audit.ts",
-        "folio/quantum-observable-universe/braids-and-knots/hecke-log-decomposition-table-data.ts",
+        "folio/meqou-foundations/braids-and-knots/hecke-log-decomposition-table-data.ts",
         "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MuPCarrierOrderWindow.lean",
         "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MuPCorrectionAdmissibility.lean",
         "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QSubstrate.lean",
         "folio/quantum-observable-universe/lean/QOU/Core/MassComputationChainRoadmap.lean",
-        "folio/quantum-observable-universe/mass-theory/calibration-inputs.md",
-        "folio/quantum-observable-universe/mass-theory/calibration-inputs.ts",
-        "folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.md",
-        "folio/quantum-observable-universe/observations/epistemic-status-of-calibrations.ts",
-        "folio/quantum-observable-universe/observations/knot-volumes-verification-table2-data.md",
-        "folio/quantum-observable-universe/information-theory/local-substrate-q.lean",
-        "folio/quantum-observable-universe/observations/substrate-consistency-window-table1-data.md",
+        "folio/meqou-standard-model/mass-theory/calibration-inputs.md",
+        "folio/meqou-standard-model/mass-theory/calibration-inputs.ts",
+        "folio/meqou-standard-model/mass-theory/conj-im-q-physical-role.md",
+        "folio/meqou-empirics/observations/epistemic-status-of-calibrations.ts",
+        "folio/meqou-empirics/observations/knot-volumes-verification-table2-data.md",
+        "folio/meqou-standard-model/information-theory/local-substrate-q.lean",
+        "folio/meqou-empirics/observations/substrate-consistency-window-table1-data.md",
         "qou-mass/src/qou_mass/_internal/codata_2022_source.py",
         "skills/local/compute-audit.md",
         "skills/local/precision-goals.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-inputs.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/three-halves-structural-factor.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/information-theory/local-substrate-q.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/calibration-inputs.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/three-halves-structural-factor.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/topological-mass-trefoil.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/information-theory/local-substrate-q.attestations.json",
         "tools/qou-substrate/python/qou_substrate/_constants_f64.py",
         "tools/qou-substrate/python/qou_substrate/codata.py",
         "tools/qou-substrate/python/qou_substrate/constants.py",
@@ -437,10 +437,10 @@
         "docs/coordination/2026-06-13-qbeta-habiro-element-ledger.md",
         "docs/d-error-budget.md",
         "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QBetaWenzlDecomposition.lean",
-        "folio/quantum-observable-universe/mass-theory/calibration-inputs.md",
+        "folio/meqou-standard-model/mass-theory/calibration-inputs.md",
         "scripts/drain-reference-literals.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/binding-scale-catalan-proof.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/binding-scale-catalan-proof.attestations.json"
       ]
     },
     {
@@ -483,12 +483,12 @@
         "docs/audits/2026-12-04-rust-hardcoded-constants-audit.md",
         "docs/audits/scripts/qbeta_derived_ladder_tiers_probe.py",
         "docs/coordination/2026-06-22-constant-discipline-remaining-backlog.md",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
         "qou-mass/src/qou_mass/_internal/codata_2022_source.py",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/flavor-split-substrate-codata-comparison.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/flavor-split-substrate-codata-comparison.attestations.json",
         "tools/qou-substrate/python/qou_substrate/_constants_masses.py"
       ]
     },
@@ -517,18 +517,18 @@
         "docs/audits/2026-12-05-outside-review-alpha-lepton-standalone-paper.md",
         "docs/coordination/2026-05-30-alpha-em-4pi-rt-2loop-derivation-plan.md",
         "docs/coordination/2026-05-30-alpha-em-4pi-thread.md",
-        "folio/quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel-comparison.md",
-        "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
-        "folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md",
-        "folio/quantum-observable-universe/observations/alpha-cluster-dumbbell-and-halo-geometry-comparison.md",
-        "folio/quantum-observable-universe/observations/few-body-tensor-hall-post-comparison.md",
-        "folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
-        "folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
-        "folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md",
-        "folio/quantum-observable-universe/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.md",
-        "folio/quantum-observable-universe/observations/unified-2548-nuclide-topological-atlas-weld-comparison.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation.ts",
+        "folio/meqou-annexes/appendix-standard-model/weinberg-rg-and-strange-meson-channel-comparison.md",
+        "folio/meqou-foundations/introduction/accuracy-dashboard.md",
+        "folio/meqou-standard-model/mass-theory/proton-muon-stokes-ahat-and-factor-two.md",
+        "folio/meqou-empirics/observations/alpha-cluster-dumbbell-and-halo-geometry-comparison.md",
+        "folio/meqou-empirics/observations/few-body-tensor-hall-post-comparison.md",
+        "folio/meqou-empirics/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
+        "folio/meqou-empirics/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
+        "folio/meqou-empirics/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md",
+        "folio/meqou-empirics/observations/shared-cluster-octupole-alpha-and-spin-projected-beta-comparison.md",
+        "folio/meqou-empirics/observations/unified-2548-nuclide-topological-atlas-weld-comparison.md",
+        "folio/meqou-empirics/observations/fine-structure-observation.md",
+        "folio/meqou-empirics/observations/fine-structure-observation.ts",
         "papers/pbs-spacetime-survey/scripts/render_storyboard_visuals.py",
         "papers/pbs-spacetime-survey/slides/section-04-fine-structure-and-electroweak.md",
         "papers/pbs-spacetime-survey/slides/section-09-the-honest-scoreboard-and-open-frontiers.md",
@@ -600,9 +600,9 @@
         "docs/audits/2026-08-22-alpha-em-derivation-redteam.md",
         "docs/audits/2026-08-28-alpha-em-lean-vs-compute-divergence.md",
         "docs/observable-sector-tracker.md",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.ts",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.ts",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.attestations.json",
+        "folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.ts",
+        "folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.ts",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.attestations.json",
         "tools/pyhecke/python/pyhecke/constants.py"
       ]
     },
@@ -629,8 +629,8 @@
         "docs/audits/2026-05-24-m-mu-over-m-e-operator-rederivation.md",
         "docs/audits/2026-05-28-spectral-phase-correction-derived.md",
         "skills/local/scientific-accuracy.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/three-halves-structural-factor.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/three-halves-structural-factor.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/topological-mass-trefoil.attestations.json"
       ]
     },
     {
@@ -780,7 +780,7 @@
         "computations/probes/w10_continuum_ecat_intranuc_em/PREREGISTRATION.md",
         "docs/audits/2026-06-01-e0-lambda-composite-structure.md",
         "docs/audits/2026-11-22-np-gap-at-q-one-unit-map.md",
-        "folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py",
+        "folio/meqou-foundations/computations/probes/np_two_term_qed_mup_tension_probe.py",
         "scripts/drain-literals-to-named-inputs.py"
       ]
     },
@@ -808,8 +808,8 @@
         "qou-mass/src/qou_mass/_internal/codata_constants.py",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/rho-k-h3a-refinement.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/rho-k-h3a-refinement.attestations.json"
       ]
     },
     {
@@ -835,7 +835,7 @@
         "docs/audits/2026-12-04-named-inputs-flagged-values.md",
         "scripts/drain-literals-to-named-inputs.py",
         "test/attestations/bib-verification/reference/codata2022.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
       ]
     },
     {
@@ -854,9 +854,9 @@
         "computations/probes/error_attribution/error_attribution_probe.py",
         "docs/audits/2026-09-06-hardcoded-constant-arc-full-analysis.md",
         "docs/audits/2026-12-04-error-attribution.md",
-        "folio/quantum-observable-universe/observations/composite-beta-shape-and-benchmark-upgrade-comparison.md",
-        "folio/quantum-observable-universe/observations/fine-structure-data.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
+        "folio/meqou-empirics/observations/composite-beta-shape-and-benchmark-upgrade-comparison.md",
+        "folio/meqou-empirics/observations/fine-structure-data.md",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
       ]
     },
     {
@@ -902,10 +902,10 @@
         "docs/audits/2026-10-04-workplan-and-migration/S3_tex_tables_report.md",
         "docs/coordination/2026-05-22-cal4-lambda-scale.md",
         "docs/coordination/2026-07-02-lambda-a-excision-consumer-lanes.md",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
-        "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
-        "folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-table2-data.md",
-        "folio/quantum-observable-universe/mass-theory/six-term-per-derivation-weights-table3-data.md",
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
+        "folio/meqou-foundations/introduction/accuracy-dashboard.md",
+        "folio/meqou-standard-model/mass-theory/six-term-per-derivation-weights-table2-data.md",
+        "folio/meqou-standard-model/mass-theory/six-term-per-derivation-weights-table3-data.md",
         "translations/qa/roundtrip/ar.json",
         "translations/qa/roundtrip/es.json",
         "translations/qa/roundtrip/fr.json",
@@ -930,14 +930,14 @@
         "docs/coordination/trace-convention-registry.md",
         "folio/pipeline/trace-convention-audit.ts",
         "folio/pipeline/witness-substitution-audit.ts",
-        "folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.ts",
-        "folio/quantum-observable-universe/knots-particles-confinement/meson-em-sinh-ratio-reading.md",
-        "folio/quantum-observable-universe/observations/fine-structure-data.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation-table2-data.md",
-        "folio/quantum-observable-universe/observations/hadron-half-life-verification-table6-data.md",
-        "folio/quantum-observable-universe/observations/precision-tests-intro.md",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.md",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.md"
+        "folio/meqou-foundations/braids-and-knots/meson-em-sinh-closed-form.ts",
+        "folio/meqou-standard-model/knots-particles-confinement/meson-em-sinh-ratio-reading.md",
+        "folio/meqou-empirics/observations/fine-structure-data.md",
+        "folio/meqou-empirics/observations/fine-structure-observation-table2-data.md",
+        "folio/meqou-empirics/observations/hadron-half-life-verification-table6-data.md",
+        "folio/meqou-empirics/observations/precision-tests-intro.md",
+        "folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.md",
+        "folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.md"
       ]
     },
     {
@@ -958,13 +958,13 @@
         "docs/audits/2026-06-02-lepton-t2n-torus-tower.md",
         "docs/audits/2026-06-21-constant-consistency-axis2-clean.md",
         "docs/coordination/2026-11-22-l2-1ppq-coordination-plan.md",
-        "folio/quantum-observable-universe/observations/skein-mass-relation.md",
-        "folio/quantum-observable-universe/observations/terminal-resolution-cz.md",
+        "folio/meqou-empirics/observations/skein-mass-relation.md",
+        "folio/meqou-empirics/observations/terminal-resolution-cz.md",
         "papers/pbs-spacetime-survey/slides/section-02-rules-of-the-game-and-three-calibrations.md",
         "papers/pbs-spacetime-survey/slides/section-05-neutrinos-sweedler-and-generations.md",
         "papers/pbs-spacetime-survey/survey-article.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism-conjecture.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.attestations.json"
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-conjecture.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/topological-mass-trefoil.attestations.json"
       ]
     },
     {
@@ -1010,10 +1010,10 @@
         "computations/m_p_substrate_identity_50dps.py",
         "docs/audits/2026-05-25-proton-mass-identity-12-me-ocneanu.md",
         "docs/audits/2026-05-30-qbeta-ck-mp-dk-deep-audit.md",
-        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md",
-        "folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md",
+        "folio/meqou-empirics/observations/coupled-qou-beyond-sm-predictive-system-comparison.md",
+        "folio/meqou-empirics/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md",
         "qou-mass/src/qou_mass/data/m-p-borromean-verification-50dps.witness.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism-conjecture.attestations.json"
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-conjecture.attestations.json"
       ]
     },
     {
@@ -1145,7 +1145,7 @@
         "computations/named_inputs.json",
         "docs/audits/2026-12-04-named-inputs-flagged-values.md",
         "scripts/drain-literals-to-named-inputs.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
       ]
     },
     {
@@ -1165,8 +1165,8 @@
         "computations/m_p_substrate_identity_50dps.py",
         "docs/audits/2026-05-25-proton-mass-identity-12-me-ocneanu.md",
         "docs/coordination/2026-06-22-constant-discipline-remaining-backlog.md",
-        "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.lean",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism-conjecture.attestations.json"
+        "folio/meqou-standard-model/mass-theory/partition-sum-proton-residual.lean",
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-conjecture.attestations.json"
       ]
     },
     {
@@ -1186,7 +1186,7 @@
         "docs/audits/2026-07-11-precision-status-and-vacuity-sweep-followup.md",
         "docs/audits/2026-12-06-binding-to-mass-propagation.md",
         "docs/audits/2026-12-06-neutron-mass-offset-decomposition.md",
-        "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.md",
+        "folio/meqou-standard-model/mass-theory/partition-sum-proton-residual.md",
         "qou-mass/src/qou_mass/data/m-p-borromean-verification-50dps.witness.json"
       ]
     },
@@ -1244,10 +1244,10 @@
         "docs/audits/2026-06-24-fbor-q3-exact-habiro-ratio-fit.md",
         "docs/coordination/2026-05-20-lambda-p-followons-ledger.md",
         "folio/quantum-observable-universe/lean/QOU/Transcendental/Nuclear/FccPauliKineticSymReal.lean",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.md",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.attestations.json",
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
     {
@@ -1267,8 +1267,8 @@
         "computations/probes/np_splitting_residual_probe.py",
         "computations/probes/np_two_term_qed_mup_tension_probe.py",
         "docs/audits/2026-11-15-np-splitting-error-budget.md",
-        "folio/quantum-observable-universe/computations/probes/np_two_term_qed_mup_tension_probe.py",
-        "folio/quantum-observable-universe/mass-theory/neutron-proton-splitting.ts"
+        "folio/meqou-foundations/computations/probes/np_two_term_qed_mup_tension_probe.py",
+        "folio/meqou-standard-model/mass-theory/neutron-proton-splitting.ts"
       ]
     },
     {
@@ -1287,7 +1287,7 @@
         "computations/delta_lambda_empirical_tabulation.py",
         "computations/named_inputs.json",
         "docs/audits/2026-12-04-named-inputs-flagged-values.md",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -1327,7 +1327,7 @@
         "docs/audits/2026-11-27-nucleon-split-gibbs-energy.md",
         "docs/audits/2026-11-27-nucleon-split-single-element-theorem.md",
         "docs/audits/2026-11-27-nucleon-split-v3-diagonal.md",
-        "folio/quantum-observable-universe/mass-theory/derived-mass-formula-light-isotopes-context.md"
+        "folio/meqou-standard-model/mass-theory/derived-mass-formula-light-isotopes-context.md"
       ]
     },
     {
@@ -1346,8 +1346,8 @@
         "docs/audits/2026-05-25-proton-mass-identity-12-me-ocneanu.md",
         "docs/coordination/2026-05-22-cal4-lambda-scale.md",
         "docs/coordination/2026-07-02-lambda-a-excision-consumer-lanes.md",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/f-bor-borromean-observable.attestations.json"
+        "folio/meqou-annexes/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
+        "test/attestations/block-qa/folio/meqou-foundations/braids-and-knots/f-bor-borromean-observable.attestations.json"
       ]
     },
     {
@@ -1379,7 +1379,7 @@
       "adjudicated_sites": 0,
       "record_sites": 10,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation-table11-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table11-data.attestations.json"
       ]
     },
     {
@@ -1392,7 +1392,7 @@
       "adjudicated_sites": 0,
       "record_sites": 10,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table2-data.attestations.json"
       ]
     },
     {
@@ -1405,7 +1405,7 @@
       "adjudicated_sites": 0,
       "record_sites": 10,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/e-hartree-categorical-derivation-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/e-hartree-categorical-derivation-table2-data.attestations.json"
       ]
     },
     {
@@ -1418,7 +1418,7 @@
       "adjudicated_sites": 0,
       "record_sites": 10,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
       ]
     },
     {
@@ -1431,7 +1431,7 @@
       "adjudicated_sites": 0,
       "record_sites": 10,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-projection-table1-data.attestations.json"
       ]
     },
     {
@@ -1447,10 +1447,10 @@
         "computations/audits/hardcoded-literal-audit.witness.json",
         "computations/compute_audit_scan.py",
         "docs/coordination/2026-05-20-lambda-p-followons-ledger.md",
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.md",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table.attestations.json",
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
     {
@@ -1467,7 +1467,7 @@
         "computations/hydrogen_step_by_step.py",
         "computations/probes/confinement_layer_tower_chem/PREREGISTRATION.md",
         "computations/substrate/codata_constants.py",
-        "folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
+        "folio/meqou-empirics/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
         "qou-mass/src/qou_mass/_internal/codata_constants.py"
       ]
     },
@@ -1525,10 +1525,10 @@
         "docs/audits/2026-05-28-meson-mass-ratio-derived-vs-fitted.md",
         "docs/audits/2026-08-02-ppq-attack-vectors-roast.md",
         "docs/audits/2026-09-06-hardcoded-constant-arc-full-analysis.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation.md",
+        "folio/meqou-empirics/observations/fine-structure-observation.md",
         "papers/pbs-spacetime-survey/slides/section-04-fine-structure-and-electroweak.md",
         "papers/pbs-spacetime-survey/survey-article.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/bring-residue-resolvent-context.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/bring-residue-resolvent-context.attestations.json"
       ]
     },
     {
@@ -1543,11 +1543,11 @@
       "files": [
         "ACCURACY.md",
         "computations/probes/muon_type_b_discharge_verify.py",
-        "folio/quantum-observable-universe/appendix-standard-model/sm-operator-comparison-tables.md",
-        "folio/quantum-observable-universe/appendix-standard-model/sm-params-intro.md",
-        "folio/quantum-observable-universe/appendix-standard-model/sm-params-intro.ts",
-        "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
-        "folio/quantum-observable-universe/observations/type-b-muon-equipartition-discharge-comparison.ts"
+        "folio/meqou-annexes/appendix-standard-model/sm-operator-comparison-tables.md",
+        "folio/meqou-annexes/appendix-standard-model/sm-params-intro.md",
+        "folio/meqou-annexes/appendix-standard-model/sm-params-intro.ts",
+        "folio/meqou-foundations/introduction/intro-sm-26-parameters.md",
+        "folio/meqou-empirics/observations/type-b-muon-equipartition-discharge-comparison.ts"
       ]
     },
     {
@@ -1566,7 +1566,7 @@
         "computations/per-observable-100x-status.witness.json",
         "docs/audits/2026-08-25-4b-meson-route-does-not-transport.md",
         "docs/audits/2026-08-28-alpha-em-lean-vs-compute-divergence.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation-table1-data.md"
+        "folio/meqou-empirics/observations/fine-structure-observation-table1-data.md"
       ]
     },
     {
@@ -1617,7 +1617,7 @@
       "files": [
         "computations/probes/alpha_em_4pi_derived_form_probe.py",
         "docs/audits/2026-11-20-ew-vev-fixed-point-derivation.md",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
         "translations/qa/roundtrip/ar.json",
         "translations/qa/roundtrip/es.json",
         "translations/qa/roundtrip/fr.json",
@@ -1636,7 +1636,7 @@
       "record_sites": 8,
       "files": [
         "docs/audits/2026-06-26-l2-dashboard-status-and-tnjb-caveat.md",
-        "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+        "folio/meqou-foundations/introduction/accuracy-dashboard.md",
         "skills/local/precision-goals.md",
         "translations/qa/roundtrip/ar.json",
         "translations/qa/roundtrip/es.json",
@@ -1660,8 +1660,8 @@
         "docs/audits/2026-11-27-nucleon-split-gibbs-coulomb.md",
         "docs/audits/2026-11-27-nucleon-split-scale-ratio.md",
         "docs/audits/2026-11-27-nucleon-split-two-scale-em.md",
-        "folio/quantum-observable-universe/observations/strange-fusion-pair-selection-and-dashen-shift-comparison.md",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
+        "folio/meqou-empirics/observations/strange-fusion-pair-selection-and-dashen-shift-comparison.md",
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
         "tools/pyhecke/python/pyhecke/constants.py"
       ]
     },
@@ -1732,8 +1732,8 @@
         "computations/probes/mass_ratio_premise/PREREGISTRATION.md",
         "docs/audits/2026-05-18-210x-scale-gap-root-cause-v2.md",
         "papers/pbs-spacetime-survey/slides/section-02-rules-of-the-game-and-three-calibrations.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form-proof.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/markov-trace-axiomatic-closed-form.attestations.json"
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-axiomatic-closed-form-proof.attestations.json",
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/markov-trace-axiomatic-closed-form.attestations.json"
       ]
     },
     {
@@ -1764,7 +1764,7 @@
       "adjudicated_sites": 0,
       "record_sites": 7,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/terminal-resolution.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/terminal-resolution.attestations.json"
       ]
     },
     {
@@ -1844,8 +1844,8 @@
       "files": [
         "computations/probes/mn_own_identity/LITERATURE-COMPARISON.md",
         "computations/probes/mn_own_identity/RESULT.md",
-        "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.md",
-        "folio/quantum-observable-universe/mass-theory/partition-sum-proton-residual.ts"
+        "folio/meqou-standard-model/mass-theory/partition-sum-proton-residual.md",
+        "folio/meqou-standard-model/mass-theory/partition-sum-proton-residual.ts"
       ]
     },
     {
@@ -1861,8 +1861,8 @@
         "docs/audits/2026-12-05-strange-breaking-ms-over-mhat.md",
         "docs/audits/2026-12-14-np-pair-mean-impact.md",
         "papers/pbs-spacetime-survey/scripts/render_storyboard_visuals.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-inputs.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/three-halves-structural-factor.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/calibration-inputs.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/three-halves-structural-factor.attestations.json"
       ]
     },
     {
@@ -1875,7 +1875,7 @@
       "adjudicated_sites": 0,
       "record_sites": 6,
       "files": [
-        "folio/quantum-observable-universe/observations/neutron-proton-cottingham-kms-comparison.md",
+        "folio/meqou-empirics/observations/neutron-proton-cottingham-kms-comparison.md",
         "translations/qa/roundtrip/ar.refresh-2026-12-04.json",
         "translations/qa/roundtrip/es.refresh-2026-12-04.json",
         "translations/qa/roundtrip/fr.refresh-2026-12-04.json",
@@ -1896,7 +1896,7 @@
         "ACCURACY.md",
         "computations/m-p-borromean-verification-50dps.witness.json",
         "computations/mass-table-comprehensive.witness.json",
-        "folio/quantum-observable-universe/appendix-knot-periodic-table/master-atlas-nuclides-summary.md",
+        "folio/meqou-annexes/appendix-knot-periodic-table/master-atlas-nuclides-summary.md",
         "qou-mass/src/qou_mass/data/m-p-borromean-verification-50dps.witness.json"
       ]
     },
@@ -1914,7 +1914,7 @@
         "computations/probes/error_attribution/error_attribution_probe.py",
         "docs/audits/2026-09-06-hardcoded-constant-arc-full-analysis.md",
         "docs/audits/2026-12-04-error-attribution.md",
-        "folio/quantum-observable-universe/observations/fine-structure-data.md"
+        "folio/meqou-empirics/observations/fine-structure-data.md"
       ]
     },
     {
@@ -1993,7 +1993,7 @@
       "files": [
         "computations/alpha/alpha-em-habiro-torus-knot-jones.witness.json",
         "docs/audits/2026-09-07-substrate-branch-and-the-q-eq-1-interface.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
       ]
     },
     {
@@ -2144,7 +2144,7 @@
         "computations/mass_endomorphism.py",
         "docs/audits/2026-05-17-compute-paper-lean-audit-atom-braid-mass-endo.md",
         "qou-mass/src/qou_mass/_internal/mass_endomorphism.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism-conjecture.attestations.json"
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/mass-endomorphism-conjecture.attestations.json"
       ]
     },
     {
@@ -2205,7 +2205,7 @@
         "computations/probes/light_hadron_error_budget/light_hadron_error_budget_probe.out.json",
         "computations/test_exact_production_cuts.py",
         "docs/audits/2026-11-24-np-splitting-qbeta-legendre-coulomb-cds1-15sj-37y0.md",
-        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/meqou-empirics/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -2252,7 +2252,7 @@
       "files": [
         "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.py",
         "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.witness.json",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.ts"
       ]
     },
     {
@@ -2283,8 +2283,8 @@
       "files": [
         "computations/standard_model/PREREGISTRATION_coupled_qou_beyond_sm_predictive.md",
         "docs/coordination/2026-09-05-owner-gated-bean-triage.md",
-        "folio/quantum-observable-universe/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
-        "folio/quantum-observable-universe/observations/coupled-qou-beyond-sm-predictive-system-comparison.md"
+        "folio/meqou-empirics/observations/isobaric-perturbation-wigner-and-atomic-rearrangement-comparison.md",
+        "folio/meqou-empirics/observations/coupled-qou-beyond-sm-predictive-system-comparison.md"
       ]
     },
     {
@@ -2328,8 +2328,8 @@
       "files": [
         "docs/audits/2026-11-20-crossing-covariant-qed-operator.md",
         "docs/coordination/trace-convention-registry.md",
-        "folio/quantum-observable-universe/observations/fine-structure-data.md",
-        "folio/quantum-observable-universe/observations/fine-structure-data.ts"
+        "folio/meqou-empirics/observations/fine-structure-data.md",
+        "folio/meqou-empirics/observations/fine-structure-data.ts"
       ]
     },
     {
@@ -2358,7 +2358,7 @@
       "files": [
         "ACCURACY.md",
         "computations/probes/np_qbeta_strangle/near_hit_redteam/near_hit_redteam_probe.py",
-        "folio/quantum-observable-universe/nuclear-interactions/nine-strand-conditional-discharge.ts"
+        "folio/meqou-standard-model/nuclear-interactions/nine-strand-conditional-discharge.ts"
       ]
     },
     {
@@ -2532,7 +2532,7 @@
       "files": [
         "computations/probes/alpha_em_4pi_derived_form_probe.py",
         "docs/audits/2026-06-10-alpha-em-legacy-empirical-forms.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation.md"
+        "folio/meqou-empirics/observations/fine-structure-observation.md"
       ]
     },
     {
@@ -2561,7 +2561,7 @@
       "files": [
         "computations/probes/borromean-diquark-quadrupole-split-probe.witness.json",
         "computations/probes/borromean_diquark_quadrupole_split_probe.py",
-        "folio/quantum-observable-universe/observations/borromean-diquark-quadrupole-split-comparison.ts"
+        "folio/meqou-empirics/observations/borromean-diquark-quadrupole-split-comparison.ts"
       ]
     },
     {
@@ -2617,7 +2617,7 @@
       "files": [
         "docs/audits/2026-08-15-owner-ruling-convention-d-proton-color.md",
         "docs/coordination/trace-convention-registry.json",
-        "folio/quantum-observable-universe/mass-endomorphism/h3-markov-wenzl-weights-context.ts"
+        "folio/meqou-geometry-and-mass/mass-endomorphism/h3-markov-wenzl-weights-context.ts"
       ]
     },
     {
@@ -2632,7 +2632,7 @@
       "files": [
         "docs/audits/2026-11-24-alpha-em-two-loop-bloch-schwinger-l4t2-9y43.md",
         "docs/audits/2026-11-24-mK-mpi-post-9360-derivation-adjudication.md",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
       ]
     },
     {
@@ -2646,7 +2646,7 @@
       "record_sites": 3,
       "files": [
         "docs/audits/2026-11-24-mK-mpi-post-9360-derivation-adjudication.md",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
       ]
     },
     {
@@ -2660,8 +2660,8 @@
       "record_sites": 3,
       "files": [
         "docs/audits/2026-12-03-coulomb-error-cartan-and-graph-circuit.md",
-        "folio/quantum-observable-universe/observations/hydrogen-knot-structure.md",
-        "folio/quantum-observable-universe/observations/substrate-consistency-window-table2-data.md"
+        "folio/meqou-empirics/observations/hydrogen-knot-structure.md",
+        "folio/meqou-empirics/observations/substrate-consistency-window-table2-data.md"
       ]
     },
     {
@@ -2676,7 +2676,7 @@
       "files": [
         "docs/audits/2026-12-05-alpha-lepton-honest-labels-in-main-volume.md",
         "docs/audits/2026-12-05-outside-review-alpha-lepton-standalone-paper.md",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
       ]
     },
     {
@@ -2704,8 +2704,8 @@
       "adjudicated_sites": 0,
       "record_sites": 3,
       "files": [
-        "folio/quantum-observable-universe/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
-        "folio/quantum-observable-universe/observations/nilsson-deformed-shell-and-oddodd-pairing-comparison.md",
+        "folio/meqou-empirics/observations/framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison.md",
+        "folio/meqou-empirics/observations/nilsson-deformed-shell-and-oddodd-pairing-comparison.md",
         "qou-mass/CHANGELOG.md"
       ]
     },
@@ -2719,8 +2719,8 @@
       "adjudicated_sites": 0,
       "record_sites": 3,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/q-beta-cos-resummation-table-data.attestations.json",
-        "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/observations/q-beta-cos-resummation-table-data.attestations.json",
+        "test/attestations/block-qa/folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.attestations.json"
       ]
     },
     {
@@ -3072,7 +3072,7 @@
       "record_sites": 1,
       "files": [
         "computations/meson-em-sinh-closed-form.witness.json",
-        "folio/quantum-observable-universe/braids-and-knots/meson-em-sinh-closed-form.ts"
+        "folio/meqou-foundations/braids-and-knots/meson-em-sinh-closed-form.ts"
       ]
     },
     {
@@ -3290,7 +3290,7 @@
       "record_sites": 2,
       "files": [
         "computations/probes/gap2b_mtau_s3_circulant_koide_test/RESULTS.md",
-        "folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md"
+        "folio/meqou-standard-model/mass-theory/proton-muon-stokes-ahat-and-factor-two.md"
       ]
     },
     {
@@ -3345,7 +3345,7 @@
       "record_sites": 2,
       "files": [
         "computations/probes/mn_own_identity/RESULT.md",
-        "folio/quantum-observable-universe/observations/fine-structure-observation-table2-data.md"
+        "folio/meqou-empirics/observations/fine-structure-observation-table2-data.md"
       ]
     },
     {
@@ -3401,7 +3401,7 @@
       "record_sites": 1,
       "files": [
         "computations/probes/retired_q0_refresh_to_live_muon_pin_probe.witness.json",
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-bring-zero-mode.ts"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.ts"
       ]
     },
     {
@@ -3605,7 +3605,7 @@
       "record_sites": 2,
       "files": [
         "docs/audits/2026-07-11-precision-status-and-vacuity-sweep-followup.md",
-        "folio/quantum-observable-universe/appendix-standard-model/sm-operator-comparison-tables.md"
+        "folio/meqou-annexes/appendix-standard-model/sm-operator-comparison-tables.md"
       ]
     },
     {
@@ -3699,7 +3699,7 @@
       "record_sites": 2,
       "files": [
         "docs/audits/2026-11-24-mK-mpi-post-9360-derivation-adjudication.md",
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md"
       ]
     },
     {
@@ -3740,8 +3740,8 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
-        "folio/quantum-observable-universe/observations/few-body-tensor-hall-post-comparison.md"
+        "folio/meqou-foundations/introduction/accuracy-dashboard.md",
+        "folio/meqou-empirics/observations/few-body-tensor-hall-post-comparison.md"
       ]
     },
     {
@@ -3754,8 +3754,8 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
-        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.md"
+        "folio/meqou-empirics/observations/triton-axial-mec-and-zerofit-h2o-lvap-comparison.md",
+        "folio/meqou-empirics/observations/organic-gb-confinement-toolbox-comparison.md"
       ]
     },
     {
@@ -3768,8 +3768,8 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/observations/organic-gb-confinement-toolbox-comparison.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion.attestations.json"
+        "folio/meqou-empirics/observations/organic-gb-confinement-toolbox-comparison.md",
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/molecular-bond-binding-from-trefoil-insertion.attestations.json"
       ]
     },
     {
@@ -3782,8 +3782,8 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
       ]
     },
     {
@@ -3796,8 +3796,8 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.md",
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
+        "folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.md",
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
       ]
     },
     {
@@ -3811,7 +3811,7 @@
       "record_sites": 1,
       "files": [
         "scripts/drain-literals-to-named-inputs.py",
-        "test/attestations/block-qa/folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.attestations.json"
       ]
     },
     {
@@ -3824,7 +3824,7 @@
       "adjudicated_sites": 0,
       "record_sites": 2,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/em-coupling-fixed-point.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/em-coupling-fixed-point.attestations.json"
       ]
     },
     {
@@ -7633,7 +7633,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/introduction/accuracy-dashboard.md"
+        "folio/meqou-foundations/introduction/accuracy-dashboard.md"
       ]
     },
     {
@@ -7672,7 +7672,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -7685,7 +7685,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -7698,7 +7698,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table-table2-data.md"
+        "folio/meqou-empirics/observations/recomputed-low-isotope-mass-table-table2-data.md"
       ]
     },
     {
@@ -7711,7 +7711,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/meqou-empirics/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -7724,7 +7724,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/meqou-empirics/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -7737,7 +7737,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
+        "folio/meqou-empirics/observations/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md"
       ]
     },
     {
@@ -7750,7 +7750,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md"
+        "folio/meqou-empirics/observations/lipkin-nogami-shared-core-qbeta-qalpha-comparison.md"
       ]
     },
     {
@@ -7763,7 +7763,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/observations/alpha-em-two-loop-bloch-schwinger.md"
+        "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md"
       ]
     },
     {
@@ -7776,7 +7776,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "folio/quantum-observable-universe/predicted-spectra/em-coupling-chern-simons.md"
+        "folio/meqou-empirics/predicted-spectra/em-coupling-chern-simons.md"
       ]
     },
     {
@@ -7854,7 +7854,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
+        "test/attestations/block-qa/folio/meqou-geometry-and-mass/mass-endomorphism/tau-M-asymptotic-rep-theory-scope.attestations.json"
       ]
     },
     {
@@ -7867,7 +7867,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/bring-residue-resolvent-context.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/bring-residue-resolvent-context.attestations.json"
       ]
     },
     {
@@ -7880,7 +7880,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/hoefsmit-V21-cos-symmetrization.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/hoefsmit-V21-cos-symmetrization.attestations.json"
       ]
     },
     {
@@ -7893,7 +7893,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/molecular-bond-binding-from-trefoil-insertion.attestations.json"
+        "test/attestations/block-qa/folio/meqou-standard-model/mass-theory/molecular-bond-binding-from-trefoil-insertion.attestations.json"
       ]
     },
     {
@@ -7906,7 +7906,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
       ]
     },
     {
@@ -7919,7 +7919,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
       ]
     },
     {
@@ -7932,7 +7932,7 @@
       "adjudicated_sites": 0,
       "record_sites": 1,
       "files": [
-        "test/attestations/block-qa/folio/quantum-observable-universe/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
+        "test/attestations/block-qa/folio/meqou-empirics/predicted-spectra/alpha-em-derivation-open-problems.attestations.json"
       ]
     },
     {

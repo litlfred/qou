@@ -83,7 +83,7 @@ theorem hbarQ_eq_map (φ : R⟦X⟧ →+* K) {q : K} (hp : φ X = Ring.inverse q
 theorem hbarQ_isUnit_of_map (φ : R⟦X⟧ →+* K) {q : K} (hp : φ X = Ring.inverse q) :
     IsUnit (hbarQ q) := by
   rw [hbarQ_eq_map φ hp]
-  exact isUnit_of_mul_eq_one _ (φ (geomSeries R)) (by rw [← map_mul, one_sub_X_mul_geomSeries, map_one])
+  exact IsUnit.of_mul_eq_one (φ (geomSeries R)) (by rw [← map_mul, one_sub_X_mul_geomSeries, map_one])
 
 /-- **The cone-sum Bloch mass satisfies the restated muon premise.** With
 `μ_cone = (Σ_{γ ∈ ℕ²} q^{−|γ|₁}) · m_e · ι(2[ζ])`, the cone sum evaluated through `φ`. -/
@@ -108,7 +108,7 @@ theorem coneBlochMass_model :
         algebraMap ℤ⟦X⟧ (Localization.Away (X : ℤ⟦X⟧)) X = 1 := by
       rw [mul_comm]; exact IsLocalization.Away.mul_invSelf X
     have hu : IsUnit (IsLocalization.Away.invSelf (X : ℤ⟦X⟧) :
-        Localization.Away (X : ℤ⟦X⟧)) := isUnit_of_mul_eq_one _ _ h
+        Localization.Away (X : ℤ⟦X⟧)) := IsUnit.of_mul_eq_one (a := _) _ h
     calc algebraMap ℤ⟦X⟧ (Localization.Away (X : ℤ⟦X⟧)) X
         = Ring.inverse (IsLocalization.Away.invSelf (X : ℤ⟦X⟧)) *
             (IsLocalization.Away.invSelf (X : ℤ⟦X⟧) *
@@ -121,5 +121,47 @@ theorem coneBlochMass_model :
     exact hinj.nontrivial
 
 end Mass
+
+section Bundled
+
+universe u
+
+/-- **Bundled statement of `prop:muon-cone-bloch-mass`.** Over any commutative ring `R`, with
+`coneSeries R = (∑ pⁿ)² ∈ R⟦p⟧`:
+1. (*Counting.*) For every `n : ℕ`, the coefficient of `pⁿ` in `coneSeries R` is `n + 1`, equal to
+   the cardinality `(Finset.antidiagonal n).card` of `{γ ∈ ℕ² | |γ|₁ = n}`.
+2. (*Inverse square of `ħ_q`.*) `(1 - p)² · coneSeries R = 1` in `R⟦p⟧`.
+3. (*Cone-sum Bloch mass.*) For every commutative ring `K` with `φ : R⟦p⟧ →+* K` sending
+   `p ↦ q⁻¹`, commutative `K`-algebra `E`, `mE : K`, sixth-cyclotomic root `ζ ∈ F`
+   (`ζ² - ζ + 1 = 0`), and additive map `ι : PreBloch F →+ E`, `ħ_q = 1 - q⁻¹` is a unit of `K`
+   and `μ_cone = φ(C(p)) · mE · ι(2[ζ])` satisfies `MuonBlochRelation q mE ζ ι μ_cone`
+   (`ħ_q² · μ_cone = mE · ι(2[ζ])`).
+4. (*Existence of such a ring.*) `K = ℤ⟦p⟧[p⁻¹]` (`Localization.Away (X : ℤ⟦X⟧)`) is a nontrivial
+   ring into which `ℤ⟦p⟧` embeds injectively, with `q = p⁻¹` satisfying
+   `algebraMap ℤ⟦X⟧ K X = Ring.inverse q`. -/
+theorem muon_cone_bloch_mass (R : Type u) [CommRing R] :
+    (∀ n : ℕ, coeff n (coneSeries R) = n + 1 ∧ (Finset.antidiagonal n).card = n + 1) ∧
+    (1 - X) ^ 2 * coneSeries R = 1 ∧
+    (∀ {K E F : Type u} [CommRing K] [CommRing E] [Algebra K E]
+      [CommRing F] [Nontrivial F] [DecidableEq F]
+      (φ : R⟦X⟧ →+* K) {q mE : K}, φ X = Ring.inverse q →
+      ∀ {ζ : F}, ζ ^ 2 - ζ + 1 = 0 → ∀ (ι : PreBloch F →+ E),
+      IsUnit (hbarQ q) ∧
+        MuonBlochRelation q mE ζ ι
+          (algebraMap K E (φ (coneSeries R) * mE) * ι (fig8Class ζ))) ∧
+    (∃ (q : Localization.Away (X : ℤ⟦X⟧)),
+      Function.Injective (algebraMap ℤ⟦X⟧ (Localization.Away (X : ℤ⟦X⟧))) ∧
+      algebraMap ℤ⟦X⟧ (Localization.Away (X : ℤ⟦X⟧)) X = Ring.inverse q ∧
+      Nontrivial (Localization.Away (X : ℤ⟦X⟧))) := by
+  refine ⟨fun n => ⟨coeff_coneSeries R n, Finset.Nat.card_antidiagonal n⟩,
+    one_sub_X_sq_mul_coneSeries R, ?_, ?_⟩
+  · intro K E F _ _ _ _ _ _ φ q mE hp ζ hζ ι
+    exact ⟨hbarQ_isUnit_of_map φ hp, coneBlochMass_relation φ hp hζ ι⟩
+  obtain ⟨q, hq, hnt⟩ := coneBlochMass_model
+  refine ⟨q, ?_, hq, hnt⟩
+  exact IsLocalization.injective (Localization.Away (X : ℤ⟦X⟧))
+    (powers_le_nonZeroDivisors_of_noZeroDivisors X_ne_zero)
+
+end Bundled
 
 end QOU.MassTheory.MuonRelation

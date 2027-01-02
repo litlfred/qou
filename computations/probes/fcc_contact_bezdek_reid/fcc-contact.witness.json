@@ -1,4 +1,5 @@
 {
+ "scriptFile": "probe.py",
  "P1": false,
  "P2": true,
  "P3": false,

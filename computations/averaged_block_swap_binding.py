@@ -168,7 +168,7 @@ def main() -> int:
     print(f" {'σ block-perm':>14}{'tr_M(W_atom·β)':>18}{'tr_M(W_free·β)':>18}")
     print(" " + "-" * 60)
     for nm in sigma:
-        print(f" {nm:>14}{float(at[nm]):>18.8f}{float(fr[nm]):>18.8f}")
+        print(f" {nm:>14}{mp.nstr(at[nm], 10):>18}{mp.nstr(fr[nm], 10):>18}")
     print(" " + "-" * 60)
 
     G = len(sigma)
@@ -187,15 +187,15 @@ def main() -> int:
     S_free_scalar = (_h2(pp[1], pp[2]) * _h2(pn[1], pn[2])) / (pp[1] ** 2 * pn[1] ** 2)
     exact_over_scalar = S_free / S_free_scalar
 
-    print(f"  S_atom (exact H₁₂ block-level) = {float(S_atom):.6f}")
-    print(f"  S_free (exact H₁₂ block-level) = {float(S_free):.6f}")
-    print(f"  S_free (scalar Frobenius, H₃)  = {float(S_free_scalar):.6f}   "
-          f"→ exact/scalar = {float(exact_over_scalar):.3f} (5.5× gap)")
-    print(f"  BINDING SIGNAL  log(S_free/S_atom) = {float(signal):+.6f}  "
+    print(f"  S_atom (exact H₁₂ block-level) = {mp.nstr(S_atom, 8)}")
+    print(f"  S_free (exact H₁₂ block-level) = {mp.nstr(S_free, 8)}")
+    print(f"  S_free (scalar Frobenius, H₃)  = {mp.nstr(S_free_scalar, 8)}   "
+          f"→ exact/scalar = {mp.nstr(exact_over_scalar, 5)} (5.5× gap)")
+    print(f"  BINDING SIGNAL  log(S_free/S_atom) = {mp.nstr(signal, 8)}  "
           f"(sign-only task 1: −0.357903)")
     print("  ⇒ " + ("POSITIVE (averaged): symmetrization RELIEVES the under-"
                      "prediction — OPPOSITE sign to sign-only."
-                     if float(signal) > 0 else
+                     if signal > 0 else
                      "negative: symmetrization deepens the under-prediction."))
     print(f"\n wall: {time.monotonic()-t0:.1f}s ({nproc} processes)")
 

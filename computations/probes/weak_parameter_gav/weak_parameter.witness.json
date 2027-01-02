@@ -1,4 +1,5 @@
 {
+ "scriptFile": "weak_parameter_probe.py",
  "W1_b=q0": {
   "b": "1.109978583",
   "g_A": "1.2545035",

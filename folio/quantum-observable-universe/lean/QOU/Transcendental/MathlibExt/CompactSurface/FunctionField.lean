@@ -21,6 +21,8 @@ namespace CompactSurface
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [ConnectedSpace X]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 variable (X) in
 /-- **The meromorphic functions on a compact Riemann surface are a function field**: a finite
 separable extension of `ℂ(x)`. -/
@@ -49,7 +51,7 @@ theorem exists_functionField : ∃ (_ : Algebra ℂ[X] (Mero X)) (_ : Algebra (R
     obtain ⟨e⟩ : Nonempty (Fin (d + 1) ↪ s) := Function.Embedding.nonempty_of_card_le hc'
     exact hnot (fun i => (e i : Mero X)) (hs.comp e e.injective)
   haveI : FiniteDimensional (RatFunc ℂ) (Mero X) :=
-    Module.rank_lt_aleph0_iff.1 (hrank.trans_lt (Cardinal.nat_lt_aleph0 _))
+    Module.rank_lt_aleph0_iff.1 (hrank.trans_lt Cardinal.natCast_lt_aleph0)
   haveI : CharZero (RatFunc ℂ) :=
     charZero_of_injective_algebraMap (algebraMap ℂ (RatFunc ℂ)).injective
   exact ⟨i1, i2, i3, i4, i5, inferInstance, inferInstance⟩

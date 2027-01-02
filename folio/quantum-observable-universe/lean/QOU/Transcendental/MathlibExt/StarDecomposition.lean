@@ -23,6 +23,8 @@ Archimedean step: T3 `StarDecomposition.exists_add_eq`
 
 namespace MathlibExt.StarDecomposition
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open Set Function MeasureTheory Filter SmoothVectors EquivariantDecomposition CasimirDecomposition
   LieCohomology PositiveTrace
 open scoped Topology InnerProductSpace ContDiff

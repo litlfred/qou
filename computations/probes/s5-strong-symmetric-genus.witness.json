@@ -1,4 +1,5 @@
 {
+  "scriptFile": "s5_strong_symmetric_genus_probe.py",
   "probe": "s5_strong_symmetric_genus_probe",
   "bean": "qou-qhcr",
   "arithmetic": "exact enumeration in S5",

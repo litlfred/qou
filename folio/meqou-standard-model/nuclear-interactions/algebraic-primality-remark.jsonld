@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-algebraic-primality-remark",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:algebraic-primality-remark",
+  "kind": "remark",
+  "title": "Algebraic primality as a magic-number surrogate",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-algebraic-primality"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-algebraic-primality",
+  "text": "algebraic-primality-remark.md",
+  "provenance": "authored"
+}

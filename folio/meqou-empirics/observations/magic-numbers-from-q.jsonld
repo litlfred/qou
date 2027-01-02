@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-magic-numbers-from-q",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:magic-numbers-from-q",
+  "kind": "remark",
+  "title": "Reading: the Wedderburn-weighted Hoefsmit character data at $q_0$ as a carrier of nuclear shell structure",
+  "tags": [
+    "magic-numbers",
+    "shell-closure",
+    "hoefsmit",
+    "wedderburn",
+    "seminormal-form",
+    "block-diagonal"
+  ],
+  "leanRef": "qou:QOU.AtomicMass.magic_numbers_from_q",
+  "text": "magic-numbers-from-q.md",
+  "leanSource": "magic-numbers-from-q.lean",
+  "provenance": "authored"
+}

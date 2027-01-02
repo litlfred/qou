@@ -26,8 +26,7 @@
   The trace-form Gram matrix of the trace-free parts in the two-dimensional block is
   computed in `computations/probes/photon_jet_spectral/` and is not formalised here.
 
-  Generic commutative ring `R` (§7c), except (4) and the field version of (1), which
-  need division.
+  Generic commutative ring `R` (§7c), with `[IsDomain K]` and explicit unit hypotheses for (4).
 
   -- Ref: [leitner2026] predicted-spectra, def:photon
   -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
@@ -35,7 +34,6 @@
 import QOU.StandardModel.Photon
 import Mathlib.Algebra.Algebra.Hom
 import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Module
@@ -137,35 +135,39 @@ end Gram
 
 section Audible
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- **The aether deformation parameter is audible.** Under convention D the single-photon response
 `1 + z(φ₀+φ₁) + z(z−h)φ₀₁` fixes `h` and `z`; these fix `q` up to `q⁴ + 1 = 0`. -/
-theorem audible_q {q p : K} (hq : q ≠ 0) (hp : p ≠ 0)
-    (hq2 : q ^ 2 + 1 ≠ 0) (hp2 : p ^ 2 + 1 ≠ 0)
-    (hh : q - q⁻¹ = p - p⁻¹) (hz : q ^ 3 / (q ^ 2 + 1) = p ^ 3 / (p ^ 2 + 1)) :
+theorem audible_q {q p : K} (hq : IsUnit q) (hp : IsUnit p)
+    (hq2 : IsUnit (q ^ 2 + 1)) (hp2 : IsUnit (p ^ 2 + 1))
+    (hh : q - Ring.inverse q = p - Ring.inverse p)
+    (hz : q ^ 3 * Ring.inverse (q ^ 2 + 1) = p ^ 3 * Ring.inverse (p ^ 2 + 1)) :
     q = p ∨ q ^ 4 + 1 = 0 := by
   -- from `hh`: (q - p)(q p + 1) = 0
-  have eq := mul_inv_cancel₀ hq
-  have ep := mul_inv_cancel₀ hp
+  have eq := Ring.mul_inverse_cancel q hq
+  have ep := Ring.mul_inverse_cancel p hp
+  have eq2 := Ring.mul_inverse_cancel (q ^ 2 + 1) hq2
+  have ep2 := Ring.mul_inverse_cancel (p ^ 2 + 1) hp2
   have h1 : (q - p) * (q * p + 1) = 0 := by
     linear_combination (q * p) * hh + p * eq - q * ep
   rcases mul_eq_zero.mp h1 with h | h
   · exact Or.inl (sub_eq_zero.mp h)
   · right
     -- p = -q⁻¹
-    have hpq : p = -q⁻¹ := by
-      linear_combination q⁻¹ * h - p * eq
-    subst hpq
-    have hz' : q ^ 3 * ((-q⁻¹) ^ 2 + 1) = (-q⁻¹) ^ 3 * (q ^ 2 + 1) := by
-      rw [div_eq_div_iff hq2 hp2] at hz
-      exact hz
+    have hpq : p = -Ring.inverse q := by
+      linear_combination Ring.inverse q * h - p * eq
+    have hz' : q ^ 3 * (p ^ 2 + 1) = p ^ 3 * (q ^ 2 + 1) := by
+      linear_combination (q ^ 2 + 1) * (p ^ 2 + 1) * hz
+        - q ^ 3 * (p ^ 2 + 1) * eq2 + p ^ 3 * (q ^ 2 + 1) * ep2
+    rw [hpq] at hz'
     have key : (q ^ 4 + 1) * (q ^ 2 + 1) = 0 := by
-      linear_combination q ^ 3 * hz' + (-q⁻¹ ^ 2 * q ^ 4 - q⁻¹ ^ 2 * q ^ 2 - q⁻¹ * q ^ 5
-        - q⁻¹ * q ^ 3 - q⁻¹ * q - q ^ 4 - q ^ 2 - 1) * eq
+      linear_combination q ^ 3 * hz' + (-Ring.inverse q ^ 2 * q ^ 4 - Ring.inverse q ^ 2 * q ^ 2
+        - Ring.inverse q * q ^ 5 - Ring.inverse q * q ^ 3 - Ring.inverse q * q
+        - q ^ 4 - q ^ 2 - 1) * eq
     rcases mul_eq_zero.mp key with h' | h'
     · exact h'
-    · exact absurd h' hq2
+    · exact absurd h' hq2.ne_zero
 
 end Audible
 

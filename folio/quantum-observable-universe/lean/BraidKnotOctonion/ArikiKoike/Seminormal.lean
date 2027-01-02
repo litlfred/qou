@@ -199,7 +199,7 @@ theorem incl_actg (i : Fin n) (v : Tab s n →₀ R) :
   refine LinearMap.congr_fun (f := (incl s n) ∘ₗ actg q u s n i) (g := op _ _ _ _ ∘ₗ incl s n)
     (Finsupp.lhom_ext' fun L => LinearMap.ext_ring ?_)
   have hij : ((i.succ : Fin (n + 1)) : ℕ) = (i.castSucc : Fin (n + 1)) + 1 := by simp
-  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ _
+  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := _)
   have hu := L.std.unit_near S le_rfl hlt (by omega)
   simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, incl_single, op_single]
   simp only [actg, Finsupp.linearCombination_single, one_smul, map_add, map_smul, incl_single]
@@ -224,7 +224,7 @@ theorem end_ext {F G : Module.End R (Tab s n →₀ R)}
 theorem actg_quad (i : Fin n) : actg q u s n i * actg q u s n i
     = 1 + ((q : R) - ((q⁻¹ : Rˣ) : R)) • actg q u s n i := by
   refine end_ext fun L => ?_
-  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ _
+  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := _)
   have hu := L.std.unit_near S le_rfl hlt (by simp)
   simp only [Module.End.mul_apply, LinearMap.add_apply, LinearMap.smul_apply, Module.End.one_apply,
     map_add, map_smul, incl_actg S, incl_single]
@@ -242,7 +242,7 @@ theorem actg_braid {i j : Fin n} (h : (j : ℕ) = i + 1) :
       = actg q u s n j * actg q u s n i * actg q u s n j := by
   refine end_ext fun L => ?_
   have e : j.castSucc = i.succ := Fin.ext (by simp [h])
-  have h1 : i.castSucc < i.succ := Fin.castSucc_lt_succ _
+  have h1 : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := _)
   have h2 : i.succ < j.succ := by rw [Fin.lt_def]; simp [h]
   have u1 := L.std.unit_near S le_rfl h1 (by simp)
   have u2 := L.std.unit_near S le_rfl h2 (by simp [h])
@@ -267,7 +267,7 @@ theorem actg_conj (i : Fin n) (D : Module.End R (Tab s n →₀ R))
     (hD : ∀ L, D (Finsupp.single L 1) = (ct q u (L.wd i.castSucc) : R) • Finsupp.single L 1)
     (L : Tab s n) : (actg q u s n i * D * actg q u s n i) (Finsupp.single L 1)
       = (ct q u (L.wd i.succ) : R) • Finsupp.single L 1 := by
-  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ _
+  have hlt : i.castSucc < i.succ := Fin.castSucc_lt_succ (i := _)
   have hu := L.std.unit_near S le_rfl hlt (by simp)
   have hD' : ∀ v, incl s n (D v) = dia (fun L => (ct q u (L i.castSucc) : R)) (incl s n v) := by
     refine LinearMap.congr_fun (f := (incl s n) ∘ₗ D) (g := dia _ ∘ₗ incl s n)

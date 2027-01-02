@@ -1,26 +1,9 @@
-import Mathlib.NumberTheory.LSeries.RiemannZeta
-import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
-import Mathlib.Analysis.MellinTransform
-import Mathlib.Analysis.Analytic.Order
-import Mathlib.Analysis.Complex.CauchyIntegral
-import QOU.Core.RiemannXiAlgebra
+import MathlibContrib.ArithmeticGeometry.Zeta.WeilPositivity.DifferentiableRiemannXi
 
 /-!
-# `WeilPositivity`, step 1 of 2: `differentiable_riemannXi`
+# `QOU.Transcendental.Zeta.WeilPositivity.DifferentiableRiemannXi` (import shim)
 
-Split from `QOU.Transcendental.Zeta.WeilPositivity` so that each module carries one archimedean step
-(issue #12834). The file's overview is in `WeilPositivity.lean`.
-
-Archimedean step: T1 differentiable_riemannXi
+This module moved to `MathlibContrib.ArithmeticGeometry.Zeta.WeilPositivity.DifferentiableRiemannXi` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Zeta.WeilPositivity.DifferentiableRiemannXi` lines keep working.
 -/
-
-namespace QOU.Transcendental.Zeta.Weil
-open Complex ComplexConjugate
-open scoped ComplexOrder
-
-theorem differentiable_riemannXi : Differentiable ℂ riemannXi := by
-  unfold riemannXi
-  exact (((differentiable_id.mul (differentiable_id.sub_const 1)).mul
-    differentiable_completedZeta₀).add_const 1).div_const 2
-
-end QOU.Transcendental.Zeta.Weil

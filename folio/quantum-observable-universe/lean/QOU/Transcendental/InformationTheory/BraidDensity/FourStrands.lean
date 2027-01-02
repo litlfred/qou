@@ -40,11 +40,16 @@ theorem offDiag_four {m : ℕ} (hm : 4 ≤ m) (B : Braiding (Fin m))
     simp only [away]; split_ifs <;> simp
   have hRs : star R = R := by
     funext d
-    show star (LinearMap.toContinuousLinearMap (E := EuclideanSpace ℂ (P B.toData 3 d))
-      (if d.val = 1 then 0 else 1)) = LinearMap.toContinuousLinearMap
-      (E := EuclideanSpace ℂ (P B.toData 3 d)) (if d.val = 1 then 0 else 1)
+    let r : EuclideanSpace ℂ (P B.toData 3 d) →L[ℂ] EuclideanSpace ℂ (P B.toData 3 d) := R d
+    have hr : r = if d.val = 1 then 0 else 1 := by
+      refine ContinuousLinearMap.ext fun x => ?_
+      change WithLp.toLp 2 ((if d.val = 1 then 0 else 1 : Module.End ℂ (P B.toData 3 d → ℂ))
+        (WithLp.ofLp x)) = _
+      split_ifs <;> rfl
+    change star r = r
+    rw [hr]
     split_ifs
-    · rw [map_zero]; exact star_zero (EuclideanSpace ℂ (P B.toData 3 d) →L[ℂ] EuclideanSpace ℂ (P B.toData 3 d))
+    · exact star_zero (EuclideanSpace ℂ (P B.toData 3 d) →L[ℂ] EuclideanSpace ℂ (P B.toData 3 d))
     · exact star_one _
   have htw : ((twist B ^ k : unitary (Lev B.toData 3)) : Lev B.toData 3) = C • 1 + (D - C) • R := by
     have h1 : (twist B : Lev B.toData 3) = xc B ^ 6 • 1 + (B.a ^ 6 - xc B ^ 6) • R := by

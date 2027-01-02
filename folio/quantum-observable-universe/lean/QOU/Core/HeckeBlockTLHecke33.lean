@@ -2,6 +2,9 @@ import QOU.MassTheory.BondCubicTL6
 import QOU.Core.HeckeBlockHoefsmitOrth42
 import QOU.MassTheory.HeckeTransport
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Temperley–Lieb module `S6D0` is the Hecke block `(3,3)`
 

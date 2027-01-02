@@ -13,7 +13,7 @@ set_option autoImplicit false
 multiplied by a power of `s`. For large `m` its coefficients count the cells of each content in `mu` and in
 `lam`, so it determines the pair.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, Theorem 3.4
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, Theorem 3.4
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

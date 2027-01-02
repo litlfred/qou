@@ -1,4 +1,5 @@
 {
+ "scriptFile": "tangent_followups_probe.py",
  "q0Anchor": "independent",
  "q0AnchorReason": "symbolic in q over Q(q); never reads the substrate q0",
  "P8_rank_1_V_V2": 3,

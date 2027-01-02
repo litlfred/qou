@@ -21,6 +21,6 @@ noncomputable def gammaShift (hp2 : p ≠ 2) (a : ℕ) : C(ℤ_[p], ℤ_[p]) :=
 theorem hasSum_gammaDiff (hp2 : p ≠ 2) (a : ℕ) (z : ℤ_[p]) :
     HasSum (fun k => mahler k z * gammaDiff hp2 a k) (gammaZp hp2 (-(a : ℤ_[p]) - p * z)) := by
   have h := ContinuousMap.hasSum_apply (PadicInt.hasSum_mahler (gammaShift hp2 a)) z
-  simpa only [mahlerTerm_apply, smul_eq_mul] using h
+  first | exact h | simpa [mahlerTerm_apply, smul_eq_mul, Function.comp_def] using h | (convert h using 2 <;> simp [mahlerTerm_apply, smul_eq_mul, Function.comp_def])
 
 end MoritaGamma

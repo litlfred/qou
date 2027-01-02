@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-bigbang-heatdeath",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bigbang-heatdeath",
+  "kind": "remark",
+  "title": "Big Bang and heat death read as evaluations at named surreal endpoints",
+  "uses": [
+    "papers/meqou-annexes/blocks/def-surreal-endpoint-evaluations",
+    "papers/meqou-annexes/blocks/prop-classical-limit-stpart",
+    "papers/meqou-foundations/blocks/def-surreal-named-blowup-calculus"
+  ],
+  "interprets": "papers/meqou-annexes/blocks/def-surreal-endpoint-evaluations",
+  "cites": [
+    "references/conway1976"
+  ],
+  "tags": [
+    "tier:P",
+    "surreal-numbers",
+    "big-bang",
+    "heat-death",
+    "cosmology",
+    "functor-limit",
+    "named-infinity",
+    "reading",
+    "speculative"
+  ],
+  "leanRef": "qou:QOU.AppendixSurreals.BigBangHeatDeath",
+  "text": "bigbang-heatdeath.md",
+  "provenance": "authored"
+}

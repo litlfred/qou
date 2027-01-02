@@ -1,6 +1,7 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import MathlibExt.BraidThreeDimThree.FiniteImage
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 
 /-!
 # The normal form of a three-dimensional representation of the three-strand braid group

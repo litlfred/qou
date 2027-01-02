@@ -20,9 +20,9 @@ variable {ρ} {p : E ⟶ K}
 
 /-- **The realization of a simplicial covering is a covering map.** -/
 theorem isCoveringMap_toTop (surj : ∀ n, Function.Surjective (p.app (op ⦋n⦌)))
-    (orb : ∀ n (x y : E _⦋n⦌), p.app _ x = p.app _ y ↔ ∃ g, (ρ g).app _ x = y)
+    (orb : ∀ n (x y : E _⦋n⦌), p.app _ x = p.app _ y ↔ ∃ g, (ρ g).asHom.app _ x = y)
     (l : E ⟶ indiscrete D) (σ : G → D → D) (hσ : ∀ g, g ≠ 1 → ∀ d, σ g d ≠ d)
-    (hl : ∀ g, ρ g ≫ l = l ≫ indiscrete.map (σ g)) : IsCoveringMap (toTop.map p) := by
+    (hl : ∀ g, (ρ g).asHom ≫ l = l ≫ indiscrete.map (σ g)) : IsCoveringMap (toTop.map p) := by
   letI := realizationAction ρ
   haveI := continuousConstSMul_realization ρ
   exact IsCoveringMap.of_mulAction (G := G) (isQuotientMap_toTop_map surj)

@@ -2,6 +2,9 @@ import QOU.BraidsAndKnots.HAdicDrinfeld.WeightForm
 import QOU.BraidsAndKnots.HAdicDrinfeld.BMWRepMaps
 import QOU.BraidsAndKnots.AssociatorLaws.StrandWordsCap
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Drinfeld's braids for `so(N)` and `sp(N)` as operators on `(k^N)^{⊗n}`
 
@@ -74,7 +77,7 @@ lemma revRat_rat (n : ℕ) (a : ℚ) (x : End (strandPow X n)) :
     revRat X n (a • x) = a • revRat X n x := map_smul (revRat X n) a x
 
 lemma revRat_strand (f : X ⊗ X ⟶ X ⊗ X) (n : ℕ) :
-    (fun i => revRat X (n + 2) (strand f (n + 1) i)) = rstrand (Rep.flipEnd f) n :=
+    (fun i => revRat X (n + 2) (End.of (strand f (n + 1) i))) = rstrand (Rep.flipEnd f) n :=
   funext fun i => Rep.revEnd_strand f n i
 
 lemma flipEnd_braiding : Rep.flipEnd (β_ X X).hom = flip2 k X.V := by
@@ -83,7 +86,7 @@ lemma flipEnd_braiding : Rep.flipEnd (β_ X X).hom = flip2 k X.V := by
   exact LinearEquiv.apply_symm_apply (TensorProduct.comm k X.V X.V) _
 
 lemma revRat_braiding (n : ℕ) :
-    (fun i => revRat X (n + 2) (strand (β_ X X).hom (n + 1) i)) = rstrand (flip2 k X.V) n := by
+    (fun i => revRat X (n + 2) (End.of (strand (β_ X X).hom (n + 1) i))) = rstrand (flip2 k X.V) n := by
   rw [revRat_strand, flipEnd_braiding]
 
 lemma revRat_one (n : ℕ) : revRat X n (c • 1) = c • 1 := by rw [revRat_smul, map_one]
@@ -95,7 +98,7 @@ set_option smartUnfolding false in
 operators `crossOp`. -/
 theorem revEnd_crossing [ExactPairing X X] {M : ℕ} (hE : FreeAlgebra.algebraMapInv E = 1)
     (hΦ : AssocU4 M E Φ) (hc : c ^ M = 0)
-    (ht : (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) =
+    (ht : ((Rep.infBraiding U).t X X).asHom =
       (β_ X X).hom - s • capCup X) {Q : Module.End k (X.V ⊗[k] X.V)}
     (hQ : Rep.flipEnd (capCup X) = Q) (n : ℕ) (i : Fin (n + 1)) :
     Rep.revEnd X (n + 2)
@@ -113,7 +116,7 @@ theorem words_abstract [ExactPairing X X] {M : ℕ} {δ₀ : k} (h0 : s * s = 1)
     (hη : η_ X X ≫ (β_ X X).hom = (algebraMap ℚ k s) • η_ X X)
     (hδ : η_ X X ≫ ε_ X X = δ₀ • 𝟙 _) (hu : IsUnit δ₀) (hu' : IsUnit (1 + δ₀))
     (hK : ∀ f : 𝟙_ (Rep.Plain D U) ⟶ 𝟙_ (Rep.Plain D U), ∃ c : k, f = c • 𝟙 _)
-    (ht : (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) =
+    (ht : ((Rep.infBraiding U).t X X).asHom =
       (β_ X X).hom - s • capCup X) {Q : Module.End k (X.V ⊗[k] X.V)}
     (hQ : Rep.flipEnd (capCup X) = Q) :
     ∃ (a a' : k) (r : kˣ) (δ : k), (∀ v : X.V, (a * a') • v = v) ∧
@@ -125,7 +128,7 @@ theorem words_abstract [ExactPairing X X] {M : ℕ} {δ₀ : k} (h0 : s * s = 1)
       ∀ n, IsBMWRep (n + 1) (eval c 0 E - eval (-c) 0 E) r ((r⁻¹ : kˣ) : k) δ
         (crossOp Q s c E Φ n) fun i => a' • capOp Q s c Φ n i := by
   subst hQ
-  have ht1 : (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) =
+  have ht1 : ((Rep.infBraiding U).t X X).asHom =
       (1 : k) • ((β_ X X).hom - algebraMap ℚ k s • (ε_ X X ≫ η_ X X)) := by
     refine ht.trans ?_
     rw [one_smul]
@@ -179,7 +182,7 @@ theorem form_residue {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fi
     (U : CounitData (formData H (algebraMap ℚ k (-1 / 2)))) :
     letI := Rep.formPairing H U
     letI X := Rep.formObj H U
-    (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) = (β_ X X).hom - s • capCup X := by
+    ((Rep.infBraiding U).t X X).asHom = (β_ X X).hom - s • capCup X := by
   letI := Rep.formPairing H U
   have hκ : -(2 * algebraMap ℚ k (-1 / 2)) = 1 := by
     rw [← map_ofNat (algebraMap ℚ k) 2, ← map_mul, ← map_neg, ← map_one (algebraMap ℚ k)]
@@ -228,7 +231,7 @@ theorem words_form {V : Type u} {ι : Type*} [AddCommGroup V] [Module k V] [Fint
   let U : CounitData (formData H κ) := formCounit H κ
   let X := Rep.formObj H U
   letI := Rep.formPairing H U
-  have ht : (show X ⊗ X ⟶ X ⊗ X from (Rep.infBraiding U).t X X) =
+  have ht : ((Rep.infBraiding U).t X X).asHom =
       (β_ X X).hom - s • capCup X := form_residue H U
   exact words_abstract h0 hE hΦ hc (Rep.formCup_braiding H U) (Rep.formPairing_loop H U) hu hu'
     (Rep.unit_end H U) ht ((flipEnd_form H U).trans hQ.symm)

@@ -21,7 +21,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {g : E → E →
 
 lemma continuous_fderiv_apply (hg : ContDiff ℝ 1 g) :
     Continuous fun q : E × E × E × E => fderiv ℝ g q.1 q.2.1 q.2.2.1 q.2.2.2 := by
-  have h := hg.continuous_fderiv le_rfl
+  have h := hg.continuous_fderiv one_ne_zero
   exact (((h.comp continuous_fst).clm_apply (continuous_fst.comp continuous_snd)).clm_apply
     (continuous_fst.comp (continuous_snd.comp continuous_snd))).clm_apply
       (continuous_snd.comp (continuous_snd.comp continuous_snd))

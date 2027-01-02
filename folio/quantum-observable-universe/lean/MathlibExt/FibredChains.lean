@@ -1,5 +1,8 @@
 import MathlibExt.ConfigurationValue
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Alternating chains on families of configurations
 
@@ -64,7 +67,7 @@ theorem rep_single (g : G) (v : V) (z : Chains k W) :
 theorem rep_apply (g : G) (z : V →₀ Chains k W) (v : V) :
     rep k G V W g z (g • v) = AlternatingChains.rep k G W g (z v) := by
   change mapDomain (g • ·) (mapRange.linearMap (AlternatingChains.rep k G W g) z) (g • v) = _
-  rw [mapDomain_apply (MulAction.injective g), mapRange.linearMap_apply, mapRange_apply]
+  rw [mapDomain_apply_of_injective (MulAction.injective g), mapRange.linearMap_apply, mapRange_apply]
 
 /-- The boundary map. -/
 def bdF : (V →₀ Chains k W) →ₗ[k] (V →₀ Chains k W) := mapRange.linearMap (bd k)
@@ -146,19 +149,19 @@ abbrev C (n : ℕ) : Rep k G := subRep (rep k G V W) (X.chains k n) (X.rep_mem k
 abbrev Z (n : ℕ) : Rep k G := subRep (rep k G V W) (X.cycles k n) (X.rep_mem_cycles k n)
 
 /-- The inclusion of the cycles. -/
-def incl (n : ℕ) : X.Z k n ⟶ X.C k n where
-  hom := ModuleCat.ofHom (Submodule.inclusion fun _ hz v => (hz v).1)
-  comm _ := rfl
+def incl (n : ℕ) : X.Z k n ⟶ X.C k n :=
+  Rep.ofHom ⟨(Submodule.inclusion fun _ hz v => (hz v).1), fun _ => rfl⟩
 
 /-- The boundary map to the cycles. -/
-def toZ (n : ℕ) : X.C k (n + 1) ⟶ X.Z k n where
-  hom := ModuleCat.ofHom ((bdF k).restrict (X.bd_mem k n))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (bdF_rep k g z.1))
+def toZ (n : ℕ) : X.C k (n + 1) ⟶ X.Z k n :=
+  Rep.ofHom ⟨(bdF k).restrict (X.bd_mem k n),
+    fun g => LinearMap.ext fun z => Subtype.ext (bdF_rep k g z.1)⟩
 
 /-- `0 → Z_{n+1} → C_{n+1} → Z_n → 0`. -/
 abbrev sequence (n : ℕ) : ShortComplex (Rep k G) :=
   ShortComplex.mk (X.incl k (n + 1)) (X.toZ k n)
-    (Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (Finsupp.ext fun v => (z.2 v).2))))
+    (Rep.hom_ext (Representation.IntertwiningMap.ext
+      (LinearMap.ext fun z => Subtype.ext (Finsupp.ext fun v => (z.2 v).2))))
 
 variable {X} (h : ∀ v, (X.fib v).GeneralPosition)
 
@@ -208,7 +211,7 @@ include h in
 theorem exists_value [Algebra ℚ k] (hψ : ∀ v, (X.fib v).IsCocycle k n (ψ v))
     (hg : ∀ (g : G) (v x), x ∈ X.S v (n + 1) → ψ (g • v) (g • x) = ψ v x) :
     ∃ φ : X.Z k n ⟶ Rep.trivial k G M, ∀ (v x) (hx : x ∈ X.S v (n + 1)),
-      φ.hom.hom ((X.toZ k n).hom.hom ⟨single v (wedge k x), single_mem (wedge_mem k hx)⟩) = ψ v x := by
+      φ.hom ((X.toZ k n).hom ⟨single v (wedge k x), single_mem (wedge_mem k hx)⟩) = ψ v x := by
   choose χ hχ using fun v => exists_total k (Y := X.fib v) (ψ := ψ v) (hψ v).perm
   let T : (V →₀ Chains k W) →ₗ[k] M := lsum k χ
   have hT (v z) : T (single v z) = χ v z := by
@@ -239,15 +242,15 @@ theorem exists_value [Algebra ℚ k] (hψ : ∀ v, (X.fib v).IsCocycle k n (ψ v
       exact Finset.sum_congr rfl fun i _ => by rw [map_smul, hχ v _ (X.face_mem i hx)]
     exact hle hw
   let T' : X.C k (n + 1) ⟶ Rep.trivial k G M :=
-    { hom := ModuleCat.ofHom (T ∘ₗ Submodule.subtype _)
-      comm := fun g => ModuleCat.hom_ext (LinearMap.ext fun z => hTg g z.1 z.2) }
+    Rep.ofHom ⟨T ∘ₗ Submodule.subtype _, fun g => LinearMap.ext fun z => hTg g z.1 z.2⟩
   have hS := sequence_shortExact k h n
   have := hS.mono_f
   have := hS.epi_g
-  have hw : X.incl k (n + 1) ≫ T' = 0 := Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => hz z.1 z.2))
+  have hw : X.incl k (n + 1) ≫ T' = 0 :=
+    Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => hz z.1 z.2))
   refine ⟨hS.exact.desc T' hw, fun v x hx => ?_⟩
   have e := hS.exact.g_desc T' hw
-  exact (congrArg (fun F => F.hom.hom ⟨single v (wedge k x), single_mem (wedge_mem k hx)⟩) e).trans
+  exact (congrArg (fun F => F.hom ⟨single v (wedge k x), single_mem (wedge_mem k hx)⟩) e).trans
     ((hT v _).trans (hχ v x hx))
 
 end Value

@@ -121,7 +121,6 @@ theorem cauchy_eq_laplace {X : Type*} [MeasurableSpace X] {μ : Measure X} [SFin
     ← sw, integral_const_mul]
   congr 2
   refine intervalIntegral.integral_congr fun s _ => ?_
-  simp only
   rw [← integral_const_mul]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only

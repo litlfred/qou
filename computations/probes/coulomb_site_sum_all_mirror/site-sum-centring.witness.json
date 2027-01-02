@@ -1,4 +1,5 @@
 {
+ "scriptFile": "centring_probe.py",
  "id": "coulomb-site-sum-centring",
  "prereg": "PREREGISTRATION-centring.md",
  "q0_anchor": "proton",

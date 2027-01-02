@@ -10,7 +10,7 @@
     "sections": 14,
     "arxiv": "2507.13873v1"
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "Probing the singularity at the holographic screen via q-holography",
   "author": [
     {
@@ -27,5 +27,17 @@
     }
   ],
   "URL": "https://arxiv.org/abs/2507.13873",
-  "note": "PDF library/arxiv-2507.13873v1/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/arxiv-2507.13873v1/ — registered from library intake; arXiv:2507.13873 (2025); published JHEP 08 (2026) 139, verified 2026-12-29 against the DOI record and the arXiv journal reference. The key keeps the arXiv year 2025.",
+  "container-title": "Journal of High Energy Physics",
+  "volume": "2026",
+  "issue": "8",
+  "page": "139",
+  "issued": {
+    "date-parts": [
+      [
+        2026
+      ]
+    ]
+  },
+  "DOI": "10.1007/JHEP08(2026)139"
 }

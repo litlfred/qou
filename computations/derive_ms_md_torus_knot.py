@@ -20,6 +20,7 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import sys
 import time
+from decimal import Decimal
 from pathlib import Path
 import mpmath as mp
 
@@ -63,9 +64,9 @@ def main():
     print("  Derive m_s/m_d = 2[3]_q[4]_q − 1 from torus-knot invariants?")
     print("=" * 70)
     print()
-    print(f"  Target (GMOR fusion): 2[3]_q[4]_q − 1 = {float(target):.4f}")
+    print(f"  Target (GMOR fusion): 2[3]_q[4]_q − 1 = {mp.nstr(target, 6)}")
     print(f"  PDG m_s/m_d ≈ 17–22 (scheme-dependent)")
-    print(f"  Lepton gen-2/gen-1: m_μ/m_e = Vol(4₁)/ℏ² = {float(vol/eps):.2f}")
+    print(f"  Lepton gen-2/gen-1: m_μ/m_e = Vol(4₁)/ℏ² = {mp.nstr(vol/eps, 5)}")
     print()
 
     # ---------------------------------------------------------------
@@ -78,8 +79,8 @@ def main():
     print("-" * 70)
     print()
     print(f"  If quarks used the lepton mechanism (Vol(4₁)/ℏ²), m_s/m_d")
-    print(f"  would be ~{float(vol/eps):.0f} — but it's ~20. Factor "
-          f"{float(vol/eps)/20:.1f}× smaller.")
+    print(f"  would be ~{mp.nstr(vol/eps, 3)} — but it's ~20. Factor "
+          f"{mp.nstr((vol/eps)/20, 3)}× smaller.")
     print(f"  ⟹ quark masses are confinement-dressed, NOT bare knots.")
     print()
 
@@ -105,9 +106,9 @@ def main():
         m = abs(val / target - 1) * 100
         if best is None or m < best[2]:
             best = (name, val, m)
-        print(f"    {name:<22s} = {float(val):>9.4f}  ({float(m):.1f}% vs 24)")
+        print(f"    {name:<22s} = {mp.nstr(val, 6):>9s}  ({mp.nstr(m, 3)}% vs 24)")
     print()
-    print(f"  Best torus-knot candidate: {best[0]} = {float(best[1]):.3f} ({float(best[2]):.1f}%)")
+    print(f"  Best torus-knot candidate: {best[0]} = {mp.nstr(best[1], 5)} ({mp.nstr(best[2], 3)}%)")
     print()
 
     # ---------------------------------------------------------------
@@ -133,9 +134,9 @@ def main():
     print("=" * 70)
     print()
     print(f"  m_s/m_d = 2[3]_q[4]_q − 1 does NOT reduce to a clean bare")
-    print(f"  torus-knot ratio T(2,5)/T(2,3) (best {float(best[2]):.0f}% miss).")
+    print(f"  torus-knot ratio T(2,5)/T(2,3) (best {Decimal(mp.nstr(best[2], 12)):.0f}% miss).")
     print(f"  This is EXPECTED and informative: the lepton gen-2/gen-1")
-    print(f"  ratio is {float(vol/eps):.0f} (bare knot, Vol(4₁)/ℏ²), but the")
+    print(f"  ratio is {Decimal(mp.nstr(vol/eps, 12)):.0f} (bare knot, Vol(4₁)/ℏ²), but the")
     print(f"  quark ratio is ~20 — quark masses are CONFINEMENT-DRESSED.")
     print(f"  So 2[3]_q[4]_q−1 is a property of the qq̄ MESON fusion (H₃),")
     print(f"  not of the isolated quark knots. The honest status: the")
@@ -149,7 +150,7 @@ def main():
     w.set_description(
         "Tests whether m_s/m_d = 2[3]_q[4]_q−1 (≈24) derives from a bare "
         "torus-knot ratio T(2,5)/T(2,3). It does NOT (best candidate "
-        f"{float(best[2]):.0f}% off). Informative negative: the lepton gen-2/gen-1 "
+        f"{Decimal(mp.nstr(best[2], 12)):.0f}% off). Informative negative: the lepton gen-2/gen-1 "
         f"ratio is Vol(4₁)/ℏ²≈207 (bare knot) but the quark ratio is ~20 — "
         "quark masses are confinement-dressed, so 2[3]_q[4]_q−1 is a qq̄ "
         "meson-fusion (H₃) property, not an isolated-quark-knot invariant. "
@@ -170,7 +171,7 @@ def main():
                     computed=1 if (vol / eps) / 20 > 5 else 0,
                     expected=1, tolerance=0,
                     source="lepton gen-2/1 ratio (207) ≫ quark (20): confinement dressing")
-    print(f"  Witness: {w.save()}")
+    print(f"  Witness: {w.save({'q0Anchor': 'proton', 'q0AnchorReason': 'evaluates 2[3]_q[4]_q - 1 and torus-knot ratios at canonical proton pin q_parameter.Q_MP'})}")
 
 
 if __name__ == "__main__":

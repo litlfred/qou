@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-fivefold-crystallographic-obstruction",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fivefold-crystallographic-obstruction",
+  "kind": "remark",
+  "title": "Crystallographic restriction and the weak force as non-lattice 5-fold symmetry",
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-universe",
+  "cites": [
+    "references/bourbaki1968",
+    "references/humphreys1990",
+    "references/shechtman1984"
+  ],
+  "tags": [
+    "five-fold",
+    "crystallographic-restriction",
+    "penrose",
+    "weak-force",
+    "parity-violation"
+  ],
+  "text": "fivefold-crystallographic-obstruction.md",
+  "provenance": "authored"
+}

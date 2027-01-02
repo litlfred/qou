@@ -60,6 +60,12 @@ stays a phase-4 identification.
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import hashlib
 import json
 import subprocess
@@ -193,7 +199,7 @@ def main() -> int:
     print("=" * 78)
     print("α_EM per-loop fibre-level rho — concrete grounding on Bring period data")
     print("=" * 78)
-    print(f"  Jac(Bring) ~ E_5τ₀³ × E_τ₀;  j(τ₀)={j_tau0}={float(j_tau0):.4f},  j(5τ₀)={j_5tau0}={float(j_5tau0)}")
+    print(f"  Jac(Bring) ~ E_5τ₀³ × E_τ₀;  j(τ₀)={j_tau0}={_df(j_tau0):.4f},  j(5τ₀)={j_5tau0}={_df(j_5tau0)}")
     print(f"  both real ⇒ anti-holomorphic real structure exists (Braden–Northover) = rho's target")
     print("-" * 78)
     print("  CONTROLS:")

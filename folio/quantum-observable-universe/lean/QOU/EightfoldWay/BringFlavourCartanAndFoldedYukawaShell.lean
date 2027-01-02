@@ -9,6 +9,8 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
+import Mathlib.Data.Fintype.Basic
+
 
 /-!
 # Stage-`T2` Bring Trace-Zero `A₄ ⊃ A₃ ⊃ A₂` Flavour Cartan Lattice and Folded-Yukawa Shell Algebra

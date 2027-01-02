@@ -55,7 +55,7 @@ def main() -> int:
     # `y_lambda_at`, whose own docstring verifies ONLY that the mass channel is
     # unaffected while noting the function has ~155 consumers. The atom/binding
     # channel appears never to have been re-checked.
-    assert abs(float(ta) - 0.5751722439177718708265353439861808891524943528928) < 1e-12, \
+    assert abs(ta - mp.mpf("0.5751722439177718708265353439861808891524943528928")) < mp.mpf("1e-12"), \
         f"D tr_M_atom(q0) drifted: {float(ta)}"
 
     # 2. explicit q=q0 reproduces q=None.
@@ -88,7 +88,7 @@ def main() -> int:
     # tr_free/tr_atom = PROD 1/(z + d_b) holds to 4.45e-31 over 16 nuclei,
     # A = 2..10, using the bar image throughout
     # (computations/substrate/bar_involution_is_isospin_probe.py).
-    assert abs(float(ta_i) - (-0.0014808531711619370338)) < 1e-12, \
+    assert abs(ta_i - mp.mpf("-0.0014808531711619370338")) < mp.mpf("1e-12"), \
         f"D tr_M_atom(q0^-1) = {float(ta_i)}"
 
     # 4. bar-norm: the deuteron has NONE, and that is the correct answer.

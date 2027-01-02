@@ -133,11 +133,11 @@ $$
 ### On-Screen Text
 - **Title:** An Unsolved Puzzle: Evolving $\sin^2\theta_W = 3/8$ Downward
 - **Tension:**
-  - Short $4$-step span $\longrightarrow$ stops at **$0.342$** vs. measured **$0.23122$** ($+48\%$ off)
-  - Long single-step span $\longrightarrow$ hits $0.23122$ while pulling strong force down to $0.074$
+  - Short $4$-step span $\longrightarrow$ stops at **$0.342$** vs. measured **$0.23129$** ($+48\%$ off)
+  - Long single-step span $\longrightarrow$ lands at $0.23122$ ($0.00007$ below the measured $0.23129$) while pulling strong force down to $0.074$
 
 ### Host Narration
-"Right below that green box sits a coral warning box—an unsolved puzzle we refuse to sweep under the rug. Remember our starting weak mixing ratio, three-eighths equals 0.375. If you evolve it downward across only the four-step weak span, it stops at 0.342, missing the measured 0.23122 by forty-eight percent. If instead you evolve across a much wider single-step energy span, it hits 0.23122 cleanly, yet pulls the single-step strong force down to 0.074. Because inventing an extra particle mass threshold by hand is against the rules, reconciling those two curves stays openly unsolved. Next, in Section five, we turn to the lightest known matter particles: neutrinos."
+"Right below that green box sits a coral warning box—an unsolved puzzle we refuse to sweep under the rug. Remember our starting weak mixing ratio, three-eighths equals 0.375. If you evolve it downward across only the four-step weak span, it stops at 0.342, missing the measured 0.23129 by forty-eight percent. If instead you evolve across a much wider single-step energy span, it lands at 0.23122, just below the measured 0.23129, yet pulls the single-step strong force down to 0.074. Because inventing an extra particle mass threshold by hand is against the rules, reconciling those two curves stays openly unsolved. Next, in Section five, we turn to the lightest known matter particles: neutrinos."
 
 ### Animation Notes
-- Focus on the lower-right coral card of `sec04-electroweak-higgs-rg.svg`, contrasting `0.342` against `0.2312`, then transition to the plain unknotted loop of Section 5.
+- Focus on the lower-right coral card of `sec04-electroweak-higgs-rg.svg`, contrasting `0.342` against `0.2313`, then transition to the plain unknotted loop of Section 5.

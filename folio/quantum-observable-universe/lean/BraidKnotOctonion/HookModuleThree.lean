@@ -43,7 +43,7 @@ def hook : Nat.Partition (2 + 1) where
 theorem partition_three (p : Nat.Partition (2 + 1)) :
     p = rowPart 2 ∨ p = hook ∨ p = colPart 2 := by
   have hm := QOU.Mathlib.DominoPattern.mem_lists 3 3 3 (p.parts.sort (· ≥ ·))
-    (Multiset.sort_sorted _ _)
+    (Multiset.pairwise_sort _ _)
     (fun a ha => ⟨p.parts_pos ((Multiset.mem_sort _).1 ha),
       (Multiset.le_sum_of_mem ((Multiset.mem_sort _).1 ha)).trans p.parts_sum.le⟩)
     (by rw [← Multiset.sum_coe, Multiset.sort_eq, p.parts_sum])
@@ -61,12 +61,13 @@ theorem partition_three (p : Nat.Partition (2 + 1)) :
   · exact Or.inl (Nat.Partition.ext he)
 
 theorem shape_hook : shape hook = hookShape 1 := by
-  have h : ∀ (l l' : List ℕ) (hl : l.Sorted (· ≥ ·)) (hl' : l'.Sorted (· ≥ ·)), l = l' →
+  have h : ∀ (l l' : List ℕ) (hl : l.SortedGE) (hl' : l'.SortedGE), l = l' →
       YoungDiagram.ofRowLens l hl = YoungDiagram.ofRowLens l' hl' := by
     rintro l _ hl hl' rfl; rfl
-  exact Subtype.ext (h _ _ (Multiset.sort_sorted _ _) (hookRows_sorted 1)
-    (List.eq_of_perm_of_sorted (Multiset.coe_eq_coe.1 (Multiset.sort_eq _ _))
-      (Multiset.sort_sorted _ _) (hookRows_sorted 1)))
+  exact Subtype.ext (h _ _ (List.sortedGE_iff_pairwise.2 (Multiset.pairwise_sort _ _))
+    (List.sortedGE_iff_pairwise.2 (hookRows_sorted 1))
+    (List.Perm.eq_of_pairwise' (Multiset.pairwise_sort _ _) (hookRows_sorted 1)
+      (Multiset.coe_eq_coe.1 (Multiset.sort_eq _ _))))
 
 /-- `x_{(2,1)} = 1 + σ_0`. -/
 theorem xl_hook : xl K q hook = 1 + σ K q 2 0 := by
@@ -174,7 +175,7 @@ theorem smul_comm' (a : K) (h : QOU.Hecke.IwahoriHecke K q 2) (v : cellModule K 
 
 theorem σ_zero_vec (a b : K) : σ K q 2 0 • vec K q a b = vec K q (q * a - b) (-b) := by
   rw [vec, vec, smul_add, smul_comm' K q a, smul_comm' K q b, σ_zero_z,
-    σ_zero_σ_one_z, smul_smul, sub_smul, neg_smul, mul_comm q a, smul_sub, smul_neg]
+    σ_zero_σ_one_z, smul_smul, sub_smul (q * a) b (z K q), neg_smul b (σ K q 2 1 • z K q), mul_comm q a, smul_sub, smul_neg]
   abel
 
 theorem σ_one_vec (a b : K) :

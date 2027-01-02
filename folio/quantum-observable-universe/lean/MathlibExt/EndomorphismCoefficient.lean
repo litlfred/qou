@@ -64,12 +64,12 @@ theorem endCoeff_apply (ρ : M →ₗ[R] M ⊗[R] A) (t : Module.Dual R M ⊗[R]
 theorem lTensor_dualTensorHom (t : Module.Dual R M ⊗[R] M) (s : Module.Dual R M ⊗[R] N)
     (ht : dualTensorHom R M M t = LinearMap.id) :
     (dualTensorHom R M N s).lTensor _ t = s := by
-  refine TensorProduct.induction_on s (by simp) (fun φ n => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn s (fun φ n => ?_) (fun x y hx hy => by
     rw [map_add, LinearMap.lTensor_add, LinearMap.add_apply, hx, hy])
   have h : ∀ u : Module.Dual R M ⊗[R] M,
       (dualTensorHom R M N (φ ⊗ₜ n)).lTensor _ u = (φ ∘ₗ dualTensorHom R M M u) ⊗ₜ n := by
     intro u
-    refine TensorProduct.induction_on u (by simp) (fun ψ m => ?_) (fun x y hx hy => by
+    refine TensorProduct.inductionOn u (fun ψ m => ?_) (fun x y hx hy => by
       rw [map_add, map_add, hx, hy, LinearMap.comp_add, add_tmul])
     have : φ ∘ₗ dualTensorHom R M M (ψ ⊗ₜ m) = φ m • ψ := by
       ext x; simp [mul_comm]
@@ -90,7 +90,7 @@ theorem exists_dualTensorHom (t : Module.Dual R M ⊗[R] M)
   have h : ∀ u : Module.Dual R M ⊗[R] M,
       dualTensorHom R M N (a.lTensor _ u) = a ∘ₗ dualTensorHom R M M u := by
     intro u
-    refine TensorProduct.induction_on u (by simp) (fun ψ m => ?_) (fun x y hx hy => by
+    refine TensorProduct.inductionOn u (fun ψ m => ?_) (fun x y hx hy => by
       rw [map_add, map_add, map_add, hx, hy, LinearMap.comp_add])
     ext x; simp
   rw [h, ht, LinearMap.comp_id]
@@ -102,7 +102,7 @@ theorem endCoeff_comm (ρ : M →ₗ[R] M ⊗[R] A) (ρ' : N →ₗ[R] N ⊗[R] 
     (f : M →ₗ[R] N) (hf : ρ' ∘ₗ f = f.rTensor A ∘ₗ ρ) (a : N →ₗ[R] M) :
     endCoeff ρ' t' (f ∘ₗ a) = endCoeff ρ t (a ∘ₗ f) := by
   obtain ⟨s, rfl⟩ := exists_dualTensorHom t' ht' a
-  refine TensorProduct.induction_on s (by simp) (fun φ m => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn s (fun φ m => ?_) (fun x y hx hy => by
     rw [map_add, LinearMap.comp_add, LinearMap.add_comp, map_add, map_add, hx, hy])
   have h1 : f ∘ₗ dualTensorHom R N M (φ ⊗ₜ m) = dualTensorHom R N N (φ ⊗ₜ f m) := by
     ext x; simp
@@ -219,7 +219,7 @@ include hρ ht
 theorem endCoeff_actR_comp (χ : A →ₗ[R] R) (a : Module.End R M) :
     endCoeff ρ t (actR ρ χ ∘ₗ a) = onSecond χ (endCoeff ρ t a) := by
   obtain ⟨s, rfl⟩ := exists_dualTensorHom t ht a
-  refine TensorProduct.induction_on s (by simp) (fun φ m => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn s (fun φ m => ?_) (fun x y hx hy => by
     rw [map_add, LinearMap.comp_add, map_add, map_add, map_add, hx, hy])
   have h1 : actR ρ χ ∘ₗ dualTensorHom R M M (φ ⊗ₜ m) =
       dualTensorHom R M M (φ ⊗ₜ actR ρ χ m) := by ext x; simp
@@ -229,19 +229,19 @@ theorem endCoeff_actR_comp (χ : A →ₗ[R] R) (a : Module.End R M) :
   have e1 : ∀ u : M ⊗[R] A, TensorProduct.lid R A (φ.rTensor A (ρ (TensorProduct.rid R M
       (χ.lTensor M u)))) = G (TensorProduct.assoc R M A A (ρ.rTensor A u)) := by
     intro u
-    refine TensorProduct.induction_on u (by simp) (fun x c => ?_) (fun x y hx hy => by
+    refine TensorProduct.inductionOn u (fun x c => ?_) (fun x y hx hy => by
       simp only [map_add, hx, hy])
     have : ∀ v : M ⊗[R] A, χ c • TensorProduct.lid R A (φ.rTensor A v) =
         G (TensorProduct.assoc R M A A (v ⊗ₜ[R] c)) := by
       intro v
-      refine TensorProduct.induction_on v (by simp) (fun x z => ?_) (fun s t hs ht => by
+      refine TensorProduct.inductionOn v (fun x z => ?_) (fun s t hs ht => by
         simp only [map_add, smul_add, add_tmul, hs, ht])
       simp [G, smul_smul]
     simpa only [LinearMap.lTensor_tmul, rid_tmul, map_smul, LinearMap.rTensor_tmul] using this (ρ x)
   have e2 : ∀ u : M ⊗[R] A, onSecond χ (TensorProduct.lid R A (φ.rTensor A u)) =
       G (comul.lTensor M u) := by
     intro u
-    refine TensorProduct.induction_on u (by simp) (fun x c => ?_) (fun x y hx hy => by
+    refine TensorProduct.inductionOn u (fun x c => ?_) (fun x y hx hy => by
       simp only [map_add, hx, hy])
     simp [G, onSecond]
   have h2 : actR ρ χ m = TensorProduct.rid R M (χ.lTensor M (ρ m)) := rfl
@@ -251,7 +251,7 @@ theorem endCoeff_actR_comp (χ : A →ₗ[R] R) (a : Module.End R M) :
 theorem endCoeff_comp_actR (χ : A →ₗ[R] R) (a : Module.End R M) :
     endCoeff ρ t (a ∘ₗ actR ρ χ) = onFirst χ (endCoeff ρ t a) := by
   obtain ⟨s, rfl⟩ := exists_dualTensorHom t ht a
-  refine TensorProduct.induction_on s (by simp) (fun φ m => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn s (fun φ m => ?_) (fun x y hx hy => by
     rw [map_add, LinearMap.add_comp, map_add, map_add, map_add, hx, hy])
   have h1 : dualTensorHom R M M (φ ⊗ₜ m) ∘ₗ actR ρ χ =
       dualTensorHom R M M ((φ ∘ₗ actR ρ χ) ⊗ₜ m) := by ext x; simp
@@ -261,19 +261,20 @@ theorem endCoeff_comp_actR (χ : A →ₗ[R] R) (a : Module.End R M) :
   have e1 : ∀ u : M ⊗[R] A, TensorProduct.lid R A ((φ ∘ₗ actR ρ χ).rTensor A u) =
       G (TensorProduct.assoc R M A A (ρ.rTensor A u)) := by
     intro u
-    refine TensorProduct.induction_on u (by simp) (fun x c => ?_) (fun x y hx hy => by
+    refine TensorProduct.inductionOn u (fun x c => ?_) (fun x y hx hy => by
       simp only [map_add, hx, hy])
     have : ∀ v : M ⊗[R] A, φ (TensorProduct.rid R M (χ.lTensor M v)) • c =
         G (TensorProduct.assoc R M A A (v ⊗ₜ[R] c)) := by
       intro v
-      refine TensorProduct.induction_on v (by simp) (fun x z => ?_) (fun s t hs ht => by
+      refine TensorProduct.inductionOn v (fun x z => ?_) (fun s t hs ht => by
         simp only [map_add, add_smul, add_tmul, hs, ht])
       simp [G, smul_smul]
-    simpa only [LinearMap.rTensor_tmul, lid_tmul, LinearMap.comp_apply] using this (ρ x)
+    simp only [LinearMap.rTensor_tmul, lid_tmul, LinearMap.comp_apply]
+    exact this (ρ x)
   have e2 : ∀ u : M ⊗[R] A, onFirst χ (TensorProduct.lid R A (φ.rTensor A u)) =
       G (comul.lTensor M u) := by
     intro u
-    refine TensorProduct.induction_on u (by simp) (fun x c => ?_) (fun x y hx hy => by
+    refine TensorProduct.inductionOn u (fun x c => ?_) (fun x y hx hy => by
       simp only [map_add, hx, hy])
     simp [G, onFirst]
   rw [e1, e2, hρ]
@@ -307,18 +308,18 @@ theorem endCoeff_map (ρ : M →ₗ[R] M ⊗[R] A) (ρ' : N →ₗ[R] N ⊗[R] A
     endCoeff (prodCoaction ρ ρ') T (TensorProduct.map a b) = endCoeff ρ t a * endCoeff ρ' t' b := by
   obtain ⟨s, rfl⟩ := exists_dualTensorHom t ht a
   obtain ⟨s', rfl⟩ := exists_dualTensorHom t' ht' b
-  refine TensorProduct.induction_on s (by simp) (fun φ m => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn s (fun φ m => ?_) (fun x y hx hy => by
     rw [map_add, TensorProduct.map_add_left, map_add, map_add, add_mul, hx, hy])
-  refine TensorProduct.induction_on s' (by simp) (fun ψ n => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn s' (fun ψ n => ?_) (fun x y hx hy => by
     rw [map_add, TensorProduct.map_add_right, map_add, map_add, mul_add, hx, hy])
   rw [map_dualTensorHom, endCoeff_dualTensorHom _ T hT, endCoeff_dualTensorHom ρ t ht,
     endCoeff_dualTensorHom ρ' t' ht', coeff_tmul, coeff_tmul, coeff_tmul]
   simp only [prodCoaction, LinearMap.comp_apply, TensorProduct.map_tmul, LinearEquiv.coe_coe]
   generalize ρ m = u
   generalize ρ' n = v
-  refine TensorProduct.induction_on u (by simp) (fun x c => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn u (fun x c => ?_) (fun x y hx hy => by
     simp only [add_tmul, map_add, add_mul, hx, hy])
-  refine TensorProduct.induction_on v (by simp) (fun y d => ?_) (fun x y hx hy => by
+  refine TensorProduct.inductionOn v (fun y d => ?_) (fun x y hx hy => by
     simp only [tmul_add, map_add, mul_add, hx, hy])
   simp [smul_smul, mul_comm]
 

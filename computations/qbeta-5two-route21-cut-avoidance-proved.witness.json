@@ -80,5 +80,15 @@
     "vacuity": "G5 exhibits a phi in (0,pi) where x*y is genuinely real and checks the conclusion there. A no-solution theorem with unsatisfiable hypotheses would prove nothing, and this is the gate that would have caught it.",
     "still_not_proved": "the passage from 'F is continuous' to 'no factor meets the cut' -- Log's continuity off (-inf,0] composed with continuity of the root multiset -- is NOT formalised; nor is the one-sided limit at phi = pi, where the arc genuinely touches the cut. So hcont is not yet a theorem end to end.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route21_cut_avoidance_proved_probe.py",
+  "scriptHash": "b4d09f03a14f",
+  "scriptCommitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "commitSha": "4dcf25e7f78e283bfcda59762f36898b4215b03f",
+  "engine": "mpmath",
+  "computedAt": "2026-12-30T17:44:18.530566+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

@@ -189,15 +189,15 @@ theorem n44_no_colour_twist (x : LaurentPolynomial ℤ) (k : ℤ) (hk : ¬ (3 : 
   have hfac : x * x ^ 2 = T (2 * k) := by rw [← hx]; ring
   obtain ⟨a, ha | ha⟩ := n44_aether_factor_monomial x (x ^ 2) (2 * k) hfac
   · rw [ha, T_pow] at hx
-    have := congrArg (fun f : LaurentPolynomial ℤ => f (2 * k)) hx
-    simp only [T, Finsupp.single_apply] at this
+    have := congrArg (fun f : LaurentPolynomial ℤ => f.coeff (2 * k)) hx
+    simp only [T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply] at this
     split_ifs at this with h
     · exact hk ⟨a, by push_cast at h; rw [← h]⟩
     · exact absurd this (by norm_num)
   · have hx6 : (T ((6 : ℕ) * a) : LaurentPolynomial ℤ) = T ((2 : ℕ) * (2 * k)) := by
       rw [← T_pow, ← T_pow, ← hx, ha]; ring
-    have := congrArg (fun f : LaurentPolynomial ℤ => f ((2 : ℕ) * (2 * k))) hx6
-    simp only [T, Finsupp.single_apply] at this
+    have := congrArg (fun f : LaurentPolynomial ℤ => f.coeff ((2 : ℕ) * (2 * k))) hx6
+    simp only [T, AddMonoidAlgebra.coeff_single, Finsupp.single_apply] at this
     split_ifs at this with h
     · exact hk ⟨a, by push_cast at h; omega⟩
     · exact absurd this (by norm_num)

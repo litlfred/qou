@@ -1,4 +1,5 @@
 {
+ "scriptFile": "required_phase_probe.py",
  "q0": "1.1099785827513808076",
  "base_MeV": "0.9483441794",
  "Q_codata_MeV": "0.7823335593",

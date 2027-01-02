@@ -66,7 +66,10 @@ import _path_bridge as _pb  # noqa: E402, F401
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import sympy as sp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 # Build the exact d_k with the SAME machinery as the merged structure probe.
 # core.ORD must be set BEFORE importing the probe module (it captures ORD at
@@ -247,7 +250,13 @@ def main() -> int:
         print("    non-holonomic does not imply divergent, and D(ũ) is convergent")
         print("    (ρ=0.142799996644689…); φ(w)log(1−w/ρ)+ψ(w) is convergent AND")
         print("    not low-order P-finite. (Gloss re-scoped 2026-08-14.)")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "searches exact coupled recurrences over Q(sqrt(3)) for the formal "
+            "D-ladder series; never evaluates q0"
+        ),
+    })
     return 0
 
 

@@ -84,7 +84,7 @@ if [ -f "$BUILT_FILE" ]; then
   while IFS= read -r mod; do
     [ -z "$mod" ] && continue
     rel="${mod//.//}"
-    for ext in olean ilean trace; do
+    for ext in olean olean.server olean.private ir ir.sig ilean trace olean.hash olean.private.hash ir.sig.hash ilean.hash; do
       f="$MLLIB/$rel.$ext"
       [ -f "$f" ] || continue
       echo "$f" >> "$LIST"
@@ -118,7 +118,7 @@ if [ "$n_ml" -eq 0 ] && [ -d "$MLLIB" ]; then
     [ -f "$ol" ] || continue
     rel="${ol#"$MLLIB"/}"; rel="${rel%.olean}"
     mod="${rel//\//.}"
-    for ext in olean ilean trace; do
+    for ext in olean olean.server olean.private ir ir.sig ilean trace olean.hash olean.private.hash ir.sig.hash ilean.hash; do
       f="$MLLIB/$rel.$ext"
       [ -f "$f" ] || continue
       echo "$f" >> "$LIST"
@@ -245,20 +245,22 @@ fi
 #    imports another.  The seed is mathlib + rev-independent deps only; the small
 #    paper libs rebuild fast against the restored mathlib.  (Set SEED_PAPER=1 to
 #    include them, e.g. right after a full `lake build QOU` at the pinned rev.)
-for pkg in batteries aesop Qq plausible importGraph LeanSearchClient proofwidgets; do
+for pkg in batteries aesop Qq plausible importGraph LeanSearchClient proofwidgets mathlib-contrib-direct; do
   d=".lake/packages/$pkg/.lake/build"
   [ -d "$d" ] || continue
   # NB: the -o alternatives must be parenthesised, else -type f binds to the
   # last -name only and the other branches emit directories too.
-  find "$d" \( -name '*.olean' -o -name '*.ilean' -o -name '*.trace' \
-            -o -name '*.c' -o -name '*.setup.json' \) -type f 2>/dev/null \
+  find "$d" \( -name '*.olean' -o -name '*.olean.server' -o -name '*.olean.private' \
+            -o -name '*.ir' -o -name '*.ir.sig' -o -name '*.ilean' -o -name '*.trace' \
+            -o -name '*.hash' -o -name '*.c' -o -name '*.setup.json' \) -type f 2>/dev/null \
     | sed 's#^\./##' >> "$LIST" || true
 done
 if [ "${SEED_PAPER:-0}" = "1" ]; then
   for paperbuild in folio/*/lean/.lake/build; do
     [ -d "$paperbuild" ] || continue
-    find "$paperbuild" \( -name '*.olean' -o -name '*.ilean' -o -name '*.trace' \
-                       -o -name '*.c' -o -name '*.setup.json' \) -type f 2>/dev/null \
+    find "$paperbuild" \( -name '*.olean' -o -name '*.olean.server' -o -name '*.olean.private' \
+                       -o -name '*.ir' -o -name '*.ir.sig' -o -name '*.ilean' -o -name '*.trace' \
+                       -o -name '*.hash' -o -name '*.c' -o -name '*.setup.json' \) -type f 2>/dev/null \
       >> "$LIST" || true
   done
 fi

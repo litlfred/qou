@@ -104,7 +104,7 @@ theorem letters_canonicalWord (a : Bool) (f : Flavour) (fs : List Flavour) :
         (signedWord (f :: fs)).map fun x => (x.1, sign a x.2) := by
   obtain ⟨h1, h2⟩ := letters_extendAll a fs f 0 ⟨2, blockBraid a f⟩ rfl []
     (by simp [letters_block])
-  exact ⟨by rw [canonicalWord, h1, List.length_cons]; ring, by simpa using h2⟩
+  exact ⟨by rw [canonicalWord, h1, List.length_cons]; ring, h2⟩
 
 /-! ### The connected sum -/
 

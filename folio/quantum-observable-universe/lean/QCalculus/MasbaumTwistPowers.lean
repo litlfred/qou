@@ -44,7 +44,7 @@ def IsSeriesMul (b c d : ℕ → K) : Prop :=
   ∀ N, Rpoly A N ∣ partialSum A b N * partialSum A c N - partialSum A d N
 
 /-- The even part of the skein module, spanned by the even powers of `z`. -/
-def evenPart (K : Type*) [CommRing K] : Submodule K K[X] :=
+noncomputable def evenPart (K : Type*) [CommRing K] : Submodule K K[X] :=
   Submodule.span K (Set.range fun k : ℕ => (X : K[X]) ^ (2 * k))
 
 /-- `⟨∑ d_n R_n, x⟩ = v` for the Hopf pairing: the sum has finitely many non-zero terms. -/

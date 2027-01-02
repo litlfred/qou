@@ -1,4 +1,5 @@
 {
+ "scriptFile": "hahn_exton_zero_ratio_probe.py",
  "id": "hahn-exton-zero-ratio",
  "prereg": "PREREGISTRATION.md",
  "q0Anchor": "proton",

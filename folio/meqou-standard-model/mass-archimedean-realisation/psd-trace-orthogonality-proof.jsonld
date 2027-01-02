@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-psd-trace-orthogonality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:psd-trace-orthogonality",
+  "kind": "proof",
+  "title": "Proof that no block of a nuclear braid is both trace-dominant and PSD-dominant",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-psd-trace-orthogonality",
+    "papers/meqou-standard-model/blocks/def-dominant-blocks",
+    "papers/meqou-foundations/blocks/prop-murphy-basis"
+  ],
+  "cites": [
+    "references/mathas1999"
+  ],
+  "leanRef": "qou:QOU.MassTheory.NucleusTraceOrthogonality.nucleus_traceOrthogonal",
+  "leanVerified": true,
+  "text": "psd-trace-orthogonality-proof.md",
+  "provenance": "authored"
+}

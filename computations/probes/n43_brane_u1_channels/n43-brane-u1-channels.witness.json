@@ -1,4 +1,5 @@
 {
+ "scriptFile": "n43_brane_u1_channels_probe.py",
  "description": "N43 brane U(1) channels: exact sympy, symbolic q; preregistered claims H1-H4",
  "H1": {
   "orbital_generator": "[1, -1]",

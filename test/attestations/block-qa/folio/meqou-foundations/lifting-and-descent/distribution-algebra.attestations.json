@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/distribution-algebra",
+    "path": "folio/meqou-foundations/lifting-and-descent/distribution-algebra"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c4b4fb8e2382",
+          "ts": "a9beb61620e0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r1-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:23:12.365948Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "First review. lean/QOU/LiftingDescent/Distributions.lean: Dist = finitely supported (σ→₀ℕ)→₀R, pair :31, tensor with pair_tensor_embed_mul (⟨μ⊠ν,P(X)Q(Y)⟩=⟨μ,P⟩⟨ν,Q⟩), conv :462 with pair_conv :464 (= transpose of f ↦ f(F(X,Y))), conv_assoc :530, one_conv/conv_one (one = δ_0, ⟨ε,f⟩=f(0)); R-bilinearity is convF_add/smul_left/right (Cartier.lean:56-95, conv_eq_convF). Statement matches. Proof md explains well-definedness, associativity via substitution compatibility (pair_tensor_pullback, pullback_pullback) and units. Compiled lean-direct; #print axioms of conv_assoc, one_conv, conv_one standard."
+      },
+      {
+        "field_hash": {
+          "md": "c4b4fb8e2382",
+          "ts": "070823bfd685",
+          "lean": "536b527d8521",
+          "lean_statement": "79f0e345377f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "11a3c1ce30eeccd3fd43b1dc6c98dca50138034c",
+        "evidence": "The theorem named in lean.ref (…_every_item) states each item of the page over the ring of the page; the narrative proof and the Lean proof use the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "678711029114",
+          "ts": "070823bfd685",
+          "lean": "536b527d8521",
+          "lean_statement": "79f0e345377f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w8-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Cold 3-RT check against TwistedFrobeniusHopf/DistributionAlgebra.lean :: FormalGroups.distribution_algebra_every_item: nondegenerate power-series pairing, external product characterization, associative unital convolution algebra over formal group law F in indeterminates indexed by iota, and commutativity iff F is commutative.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 8, issue #22440)."
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-sign-sequence-of-braid-invariant",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sign-sequence-of-braid-invariant",
+  "kind": "remark",
+  "title": "The sign-sequence functor as a transfinite refinement of the crossing number",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence",
+    "papers/meqou-foundations/blocks/prop-hoefsmit-seminormal-form",
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-braid-hecke-sign-sequence",
+  "tags": [
+    "surreal-numbers",
+    "braid-group",
+    "hecke-algebra",
+    "sign-sequence",
+    "knot-invariant"
+  ],
+  "text": "sign-sequence-of-braid-invariant.md",
+  "provenance": "authored"
+}

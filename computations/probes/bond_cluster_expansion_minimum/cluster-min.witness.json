@@ -1,4 +1,5 @@
 {
+ "scriptFile": "cluster_min_probe.py",
  "id": "bond-cluster-expansion-minimum",
  "minima_r_over_lam": {
   "C(k,2)": {

@@ -1,0 +1,55 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-27T15:09:30.179000+00:00",
+  "commitSha": "a2f236694eb0da5d129a4251d82255904507051c",
+  "assertions": [
+    {
+      "name": "q_matches_package_Q_50_DIGIT_STR_to_40_digits",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "qou_substrate.constants.Q_50_DIGIT_STR"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 3,
+  "computation": "q0-proton-pin-50-digit",
+  "scriptFile": "q0_proton_pin_50_digit.py",
+  "scriptHash": "05a750c30312",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 70,
+    "output_dps": 60,
+    "guard_digits": 10,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.10.0",
+    "pyhecke_native_build": "d7b5be883335d9eb"
+  },
+  "invocation": {
+    "argv": [
+      "computations/q0_proton_pin_50_digit.py"
+    ],
+    "reproduce": "python3 -u computations/q0_proton_pin_50_digit.py"
+  },
+  "description": "Proton pin of the substrate parameter q0 to 50 digits, read from qou_substrate.constants.q_at(). Defining field for a bare q_0 in the paper (owner card 2026-12-27 15:07Z, bean qou-a28x). The muon pin q_0^(mu) is q-pinning-50-digit.derived_50_digit.q.",
+  "data": {
+    "q": "1.1099785827513808075916690956107688798744991218736",
+    "q_inv": "0.90091828395574149216082288248109393601474162661055",
+    "hbar_q": "0.099081716044258507839177117518906063985258373389446",
+    "source": "qou_substrate.constants.q_at (proton pin, m_p/m_e)"
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads qou_substrate.constants.q_at, the proton pin",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

@@ -6,7 +6,7 @@ export default remark({
   interprets: "conj:p-vs-np-boundary",
   uses: [
     "conj:p-vs-np-boundary",
-    "quantum-observable-universe:def:jet-horizon",
+    "meqou-standard-model:def:jet-horizon",
   ],
   cites: ["arxiv-1301.4504v4"],
   tags: ["P-vs-NP", "event-horizon", "jet-horizon", "dictionary"],

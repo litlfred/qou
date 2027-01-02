@@ -43,7 +43,7 @@ theorem totalRho_cone (g γ : Γ) (t : TotalForms F U) :
   have h₁ := A.formsρ_coneOp σ B.convex B.L B.act_eq g ⟨_, B.mapsTo γ hp⟩ ⟨_, B.mapsTo (g * γ) hp⟩
     ((B.v_mul g γ p).trans (congrFun (B.act_eq g).symm _)) (t (n + 1))
   have h₂ := congrArg (fun η : smoothForms F U n => η.1 x) h₁
-  dsimp only at h₂
+  try dsimp only at h₂
   rw [hT, coneOp_apply _ _ _ hx', coneOp_apply _ _ _ hx] at h₂
   exact h₂
 

@@ -67,7 +67,7 @@ Pure Stage-`T2` constructive ring-first formalization over `[CommRing R]` and
    Concrete `ℤ` Non-Vacuity Witness (`fake_retirements = 0`).**
 
 -- Ref: [ellis-gaillard1979] J. Ellis & M. K. Gaillard, Nucl. Phys. B 150 (1979) 141–162.
--- Ref: [khriplovich1986] I. B. Khriplovich, Phys. Lett. B 173 (1986) 193–196.
+-- Ref: [khriplovich1986-induced-theta] I. B. Khriplovich, Phys. Lett. B 173 (1986) 193–196.
 -- Ref: [vafa-witten1984] C. Vafa & E. Witten, Phys. Rev. Lett. 53 (1984) 535–536.
 -- Ref: [abel2020-nedm] C. Abel et al. (nEDM), Phys. Rev. Lett. 124 (2020) 081803.
 -- Ref: [ayres2021-n2edm] N. J. Ayres et al. (n2EDM), Eur. Phys. J. C 81 (2021) 512.

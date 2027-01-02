@@ -56,6 +56,7 @@ lemma isUnit_Hc_one (hNR : NonResonant (Mc ρ κ c 0)) : IsUnit (cseries (Hc ρ 
       (Complex.ofReal_mem_slitPlane.2 (hs_pos τ hτ)) (hnorm τ hτ)
     have := (hY.scomp τ (hsd τ)).hasDerivWithinAt (s := Icc 0 1)
     convert this using 1
+    all_goals try (funext xx; rfl)
     simp only [X, smul_mul_assoc, smul_smul, Y]
   have hX : ContinuousOn X (Icc 0 1) := by
     intro τ hτ

@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-row2-coulson-bent-and-bcs-alpha-preformation-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:row2-coulson-bent-and-bcs-alpha-preformation-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison: row-$2$ Coulson--Bent hydride and alkene bond angles and $24.2$-decade BCS Kramers actinide $\\alpha$-decay half-lives",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-row2-coulson-bent-and-bcs-alpha-preformation",
+    "papers/meqou-empirics/blocks/rem-alpha-decay-gamow-tunneling",
+    "papers/meqou-foundations/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/thm-row2-coulson-bent-and-bcs-alpha-preformation",
+  "cites": [
+    "references/bent1961",
+    "references/kutzelnigg1984",
+    "references/bardeen-cooper-schrieffer1957",
+    "references/froman1957",
+    "references/gamow1928",
+    "references/mayer1949",
+    "references/ame2020"
+  ],
+  "tags": [
+    "molecular-geometry",
+    "bents-rule",
+    "alpha-decay",
+    "bcs-pairing",
+    "froman-wkb",
+    "actinides",
+    "benchmarks"
+  ],
+  "text": "row2-coulson-bent-and-bcs-alpha-preformation-comparison.md",
+  "provenance": "authored"
+}

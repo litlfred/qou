@@ -44,7 +44,8 @@ noncomputable def colouredJonesLink (x : M.carrier) : R :=
 
 theorem colouredJonesLink_close (a : AnyBraid) :
     colouredJonesLink M hM hA N r (M.close a) = colouredJones N r (lib a) := by
-  rw [colouredJonesLink, show M.close a = closureEquiv M hM hA (Quot.mk _ a) from rfl, Equiv.symm_apply_apply]
+  exact congrArg (Quot.lift (fun a => colouredJones N r (lib a)) (fun _ _ h => colouredJones_markov N r (lib_markov (.rel _ _ h))))
+    ((closureEquiv M hM hA).symm_apply_apply (Quot.mk _ a))
 
 variable {N r} [Invertible (N : R)] (hr : (Polynomial.cyclotomic (4 * N) R).IsRoot (r : R))
 

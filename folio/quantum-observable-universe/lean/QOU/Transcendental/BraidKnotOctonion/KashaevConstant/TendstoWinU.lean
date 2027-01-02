@@ -46,15 +46,18 @@ theorem tendsto_winU : Tendsto winU atTop (𝓝 0) := by
     have he := Real.tendsto_exp_neg_atTop_nhds_zero.comp tendsto_pi_sq_div_gaussCoeff
     have := (he.const_mul 2).div ((tendsto_const_nhds (x := (1 : ℝ))).sub he)
       (by norm_num : (1 : ℝ) - 0 ≠ 0)
-    simpa [winX, Function.comp] using this
+    convert this using 1
+    all_goals first | (funext N; simp [winX, Function.comp]) | simp
   have hS : Tendsto winS atTop (𝓝 0) := by
     have := ((tendsto_gaussCoeff_zero.div_const π).sqrt)
-    simpa [winS] using this
+    rw [zero_div, Real.sqrt_zero] at this
+    exact this
   have hP : Tendsto winPhi atTop (𝓝 0) := tendsto_phi
   have hE : Tendsto (fun N : ℕ => Real.exp (kashaevTilt N (5 * N / 6) ^ 2
       / kashaevGaussCoeff N (5 * N / 6))) atTop (𝓝 1) := by
     have := (Real.continuous_exp.tendsto 0).comp tendsto_tilt_sq_div_gaussCoeff
-    simpa using this
+    rw [Real.exp_zero] at this
+    exact this
   have hT := (hE.mul (hP.const_mul 5)).mul hS
   have h := ((hB.mul (((tendsto_const_nhds (x := (1 : ℝ))).add hX).add hT)).add (hX.add hT)).add
     (((tendsto_const_nhds (x := (57 : ℝ))).add (hP.const_mul 2)).mul hS)

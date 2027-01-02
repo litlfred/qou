@@ -29,7 +29,7 @@ theorem integral_log_sin_eq {a b : ℝ} (h0 : 0 ≤ a) (hab : a ≤ b) (hbπ : b
     exact Real.log_mul two_ne_zero ht
   have hsplit2 : ∫ t in a..b, (Real.log 2 + Real.log (Real.sin t))
       = (b - a) * Real.log 2 + ∫ t in a..b, Real.log (Real.sin t) := by
-    rw [intervalIntegral.integral_add intervalIntegral.intervalIntegrable_const hls,
+    rw [intervalIntegral.integral_add intervalIntegrable_const hls,
       intervalIntegral.integral_const, smul_eq_mul]
   linarith [hneg, hsplit, hsplit2]
 

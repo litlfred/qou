@@ -1,4 +1,5 @@
 {
+ "scriptFile": "two_dim_cross_term_probe.py",
  "id": "coulomb-two-dim-cross-term",
  "prereg": "PREREGISTRATION.md",
  "lambda_pi_fm": "1.41381693107902375203576065229",

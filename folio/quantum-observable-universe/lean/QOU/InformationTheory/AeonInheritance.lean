@@ -110,7 +110,7 @@ noncomputable def isColimit_quotient (L : Approach.{w, w'} A₀ 𝒜 Y) (q : Jet
   have epi : ∀ X, Epi (q.p.app X) := fun X =>
     ⟨fun _ _ h => Cofork.IsColimit.hom_ext (q.isCokernel X) h⟩
   let pre : ∀ s : Cocone (L.F ⋙ q.Q), Cocone (L.F ⋙ A) := fun s =>
-    (Cocones.precompose (Functor.whiskerLeft L.F q.p)).obj s
+    (Cocone.precompose (Functor.whiskerLeft L.F q.p)).obj s
   have kill : ∀ (s : Cocone (L.F ⋙ q.Q)), i.app Y ≫ hA.desc (pre s) = 0 := fun s =>
     L.horizon.eq_of_src _ _
   refine

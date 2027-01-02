@@ -1,8 +1,8 @@
 {
   "engine": "snappy-ptolemy-magma-fixtures",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-31T07:36:50.918791+00:00",
-  "commitSha": "96e12ad26463262cfe07a0846e71935b79ba0103",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T20:04:42.452272+00:00",
+  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "assertions": [
     {
       "name": "fourone_connection_count",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 38,
+  "durationMs": 50,
   "computation": "dt-crossknot-connection-count-certified",
   "scriptFile": "dt_crossknot_connection_count_certified_probe.py",
-  "scriptHash": "7a2dd3e21252",
-  "scriptCommitSha": "4f32aa8b5c316ecebbe6cfa6fd8ef20c43a09547",
+  "scriptHash": "672fec58daa0",
+  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,14 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -111,5 +112,7 @@
       "abelian_convention": "the (L-1) factor of the full A-polynomial; reducible reps excluded from the ptolemy variety by nondegeneracy (audit convention)",
       "six_one": "no bundled data; dtMax=recursionOrder+1 third-knot test remains open"
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "4_1 and 5_2 SL(2,C) boundary-parabolic connection counts from certified Ptolemy ideals; never reads q0"
 }

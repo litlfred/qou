@@ -81,7 +81,7 @@ theorem thetaKernel_kernelNorm {ℓ : ℂ} (hℓ : 0 < ℓ.re) (a : ℂ) {ρ : �
         (fun k => by rw [norm_norm]; exact hb k) hs'
   change ∫ k : ℤ, ‖(theta (Complex.exp ℓ)⁻¹
       (Complex.exp (a + k * ℓ - (w + n * ℓ))))⁻¹‖ ∂Measure.count ≤ _
-  rw [integral_countable' hi]
+  rw [integral_countable hi]
   simp only [Measure.real, Measure.count_singleton, ENNReal.toReal_one, one_smul]
   exact Summable.tsum_le_tsum hb ((integrable_count_iff.1 hi).of_norm) hs'
 

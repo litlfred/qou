@@ -2,12 +2,12 @@
  "schema": "witness/v1",
  "engine": "sympy",
  "scriptFile": "c3_w2_c1_ramification_leading_blocks.py",
- "commitSha": "873379b030c56608c4e20bed48e5139281fb6571",
+ "commitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
  "description": "W2 \u221e-side: ramification of the C1 q-difference module. Slope \u00bd at \u221e makes the companion nilpotent, so no leading block is readable. Ramifying with index 2 (x=z\u00b2, q=p\u00b2) integralises the slope to 1 and yields the edge polynomial p\u2074T\u00b2 \u2212(p\u00b2\u22121), whose roots are the two leading blocks B\u2081,\u2082 = \u00b1\u221a(q\u22121)/q. These index the two Stokes sectors; the multipliers themselves still need the q-Borel/theta resummation.",
  "computation": {
   "script": "computations/qbeta/c3_w2_c1_ramification_leading_blocks.py",
-  "scriptCommitSha": "873379b030c56608c4e20bed48e5139281fb6571",
-  "scriptHash": "45c86b983b65"
+  "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+  "scriptHash": "1bf881391411"
  },
  "results": {
   "operator": "L1 = (q^2 x - 1) s^2 - (q-1) s - (q-1)   [C1, RSZ route-A]",
@@ -80,5 +80,11 @@
  ],
  "verdict": "CONFIRMED: the \u221e-side ramification is index 2; the leading blocks are B_{1,2} = \u00b1sqrt(q-1)/q, distinct for q != 1. This unblocks the 'compute the A_i' step recorded open in 2026-08-01-c1-inf-slope-half-rsz-stokes.md. The two Stokes multipliers remain open.",
  "scope": "Leading exponential data only. Does NOT compute the Stokes multipliers. Symbolic, no fit, nothing wired.",
- "durationMs": 302
+ "durationMs": 154,
+ "scriptHash": "1bf881391411",
+ "scriptCommitSha": "fcdfde36277aa8303fa3a2cb0f0c5c4ca9800397",
+ "computedAt": "2026-12-30T17:29:24.875034+00:00",
+ "engineVersion": "sympy 1.14.0",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

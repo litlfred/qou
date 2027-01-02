@@ -69,7 +69,7 @@ theorem IsModel.exists_fundamental [CompactSpace X] [T2Space X] (h : IsModel E) 
       exact Subtype.ext ((h.invariant_act S g b.1.1).1)
   have hfree : ∀ (g : Perm (Fin 5)) (y : Y), g • y = y → g = 1 := fun g y hy =>
     h.free S y.2 (congrArg (fun z : Y => z.1.1) hy)
-  haveI : LocPathConnectedSpace (TriC ℝ) := convex_triC.locPathConnectedSpace
+  haveI : LocallyPathConnectedSpace (TriC ℝ) := convex_triC.locPathConnectedSpace
   haveI : ContractibleSpace (TriC ℝ) := convex_triC.contractibleSpace ⟨_, centre_mem⟩
   obtain ⟨s₀, hs₀⟩ := MathlibExt.FreeQuotientSection.exists_section T' hq hfib hfree
   -- the section as a function on the plane

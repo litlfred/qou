@@ -1,4 +1,5 @@
 {
+ "scriptFile": "proton_side_probe.py",
  "id": "alpha-qs-proton-side",
  "prereg": "PREREGISTRATION-proton-side.md",
  "S_req": {

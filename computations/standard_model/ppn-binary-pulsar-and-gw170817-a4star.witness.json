@@ -1,0 +1,278 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:33:17.058634+00:00",
+  "commitSha": "750b6f48630177a9c999783f3d24703c10a76e94",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_ppn_pm_gw_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact polynomial verification of QOU/Gravity/PPNBinaryPulsarAndGW170817A4StarBridge.lean"
+    },
+    {
+      "name": "sympy_4d_a4star_3S1_plus_S2_Ok4_isotropy_alpha_1_over_24",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact 4D A_4* Voronoi 3*S_1 + S_2 fourth-order dispersion isotropy (C2=12, C4=6, alpha_lat=1/24)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_115dps_parity",
+      "computed": "2.67137720929e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Cross-engine relative parity across all 13 physical observables (FLINT 384-bit vs mpmath 115-dps)"
+    },
+    {
+      "name": "peters_mathews_eccentricity_ordering_and_mass_ratio_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Stage-T2 Peters-Mathews strict monotonicity 1 < f(e_J0737) < f(e_B1913) and 4*nu <= 1"
+    },
+    {
+      "name": "a4star_planck_and_so10_gut_clear_gw170817_by_gt_60_dex",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact A_4* O(k^4) group-velocity shift clears GW170817 3e-15 bound by > 60 dex"
+    },
+    {
+      "name": "gw170817_exact_nonlinear_a_max_inversion_closure",
+      "computed": "1.29303875097e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Exact quadratic inversion of (1 - alpha_lat x) v_g^2 = c^2 (1 - 2 alpha_lat x)^2 at a_max"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 58,
+  "computation": "ppn-binary-pulsar-and-gw170817-a4star",
+  "scriptFile": "standard_model/ppn_binary_pulsar_and_gw170817_a4star_probe.py",
+  "scriptHash": "bdd7dd3e552c",
+  "scriptCommitSha": "750b6f48630177a9c999783f3d24703c10a76e94",
+  "precisionMetadata": {
+    "flint_bits": 384,
+    "mpmath_work_dps": 115,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_rel_diff": "2.67137720929e-114",
+    "parity_diffs_by_observable": {
+      "T_sun_rel": "1.96558675877e-116",
+      "l_Pl_rel": "1.89013263213e-115",
+      "mercury_dphi_cy_rel": "9.44778490372e-116",
+      "solar_limb_deflection_rel": "2.17390006124e-115",
+      "psr_b1913_fe_rel": "3.25354198103e-115",
+      "psr_b1913_pdot_rel": "2.67137720929e-114",
+      "psr_j0737_fe_rel": "4.827081188e-115",
+      "psr_j0737_pdot_rel": "1.40587541799e-114",
+      "gw170817_dvg_planck_rel": "1.63219771161e-115",
+      "gw170817_dvg_bidoublet_rel": "4.91139832488e-115",
+      "gw170817_a_max_rel": "2.12436073074e-115",
+      "lvk_lambda_g_rel": "0.0",
+      "lvk_dvg_mg_rel": "0.0"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ppn_binary_pulsar_and_gw170817_a4star_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ppn_binary_pulsar_and_gw170817_a4star_probe.py"
+  },
+  "description": "Zero-fit Post-Newtonian Precision Gravity (PPN), Binary-Pulsar Quadrupole Decay (PSR B1913+16, Double Pulsar PSR J0737-3039A/B), and GW170817 4D A_4* Lattice Dispersion Bridge (115/85-dps FLINT+mpmath+SymPy)",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads landed Super-K-allowed SO(10) M_GUT benchmarks from so10-heavy-threshold-and-weinberg-alphas-closure.witness.json (#21778) computed at the proton pin (does not call q_at directly).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.PPNBinaryPulsarAndGW170817A4StarBridge",
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean theorems certify cleared polynomial and order identities over [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R]. Physical SI/IAU numerical evaluations and empirical comparisons live strictly in this dual-engine witness with zero parameter fitting (`selected = none`, `fitted_parameters = 0`).",
+  "symbolic_stage_t2_and_a4star_verification": {
+    "ppn_identities_all_exact": true,
+    "ppn_identities_detail": {
+      "shapiro_residual_zero": true,
+      "perihelion_residual_zero": true,
+      "nordtvedt_residual_zero": true,
+      "beta_free_triangle_zero": true,
+      "observable_triangle_zero": true,
+      "gamma_free_beta_inv_zero": true,
+      "shapiro_peri_beta_inv_zero": true
+    },
+    "peters_mathews_diff_factor_zero": true,
+    "symmetric_mass_ratio_ceiling_zero": true,
+    "a4star_subluminal_defect_zero": true,
+    "a4star_exact_24_defect_zero": true,
+    "massive_graviton_defect_zero": true,
+    "a4star_shell_counts": {
+      "S1_count": 10,
+      "S2_count": 20,
+      "total_voronoi_neighbors": 30,
+      "S1_norm2": "4/5",
+      "S2_norm2": "6/5",
+      "hodge_weight_ratio_wI_over_wII": "3"
+    },
+    "a4star_isotropy_moments": {
+      "C2_exact": "12",
+      "C4_exact": "6",
+      "C2_anisotropy_defect_zero": true,
+      "C4_anisotropy_defect_zero": true,
+      "alpha_lat_exact": "1/24",
+      "leading_dvg_over_c_coeff_of_ak2": "1/16",
+      "next_order_dvg_over_c_coeff_of_ak4": "5/4608",
+      "z4_hypercubic_alpha_axis": "1/12",
+      "z4_hypercubic_alpha_diag": "1/48",
+      "z4_hypercubic_anisotropy_ratio": "4"
+    }
+  },
+  "constants_and_scales": {
+    "T_sun_s": "4.925490947641266978197229498498379006272904695898399673003372502378850819913513828070e-6",
+    "r_g_sun_m": "1476.625038050124729627979840144936351306151517583123756236077284777766534517187657934",
+    "l_Pl_m": "1.616255024423705286500047697249314156917498590079876463568563666973739718761228679345e-35",
+    "hbar_c_GeV_m": "1.973269804593024658908944081867211037272727035563164005962674339804382849551786220439e-16"
+  },
+  "pillar1_ppn_solar_system": {
+    "gr_ppn_gamma": "1",
+    "gr_ppn_beta": "1",
+    "gr_kappa_shap": "1",
+    "gr_kappa_peri": "1",
+    "gr_nordtvedt_eta_N": "0",
+    "mercury_dphi_per_orbit_rad": "5.018653553231743043612680613332756367195291672359508384081108755828506726863373021507e-7",
+    "mercury_dphi_arcsec_per_julian_century": "42.98051851397367975204845916223735337675185761496707935221701740848995953048664963107",
+    "solar_limb_deflection_rad": "8.490010280581427222239355125168528683663369369458811305080220122338746784632385556615e-6",
+    "solar_limb_deflection_arcsec": "1.751190325559984248770977830146513531172057617071122443295997011413964778563352232021"
+  },
+  "pillar2_binary_pulsars": {
+    "PSR_B1913_16_Hulse_Taylor": {
+      "P_b_days": "0.322997448918",
+      "e": "0.6171340",
+      "m_p_Msun": "1.438",
+      "m_c_Msun": "1.390",
+      "M_tot_Msun": "2.8280000000000000000",
+      "symmetric_mass_ratio_nu": "0.2499279782494313282611348627285440202941288269057255291097911569293926765883296755620",
+      "peters_mathews_num_96f_s7": "212.5763291991244175703276320000000000000000000000000000000000000000000000000000000000",
+      "peters_mathews_f_e": "11.85683668817043830875778954506334494196707602728288326653799516067163853421227487790",
+      "orbital_v_over_c": "0.001463744652041918177374634407809421822449611340393901560161809262821926370932910441586",
+      "Pdot_GR_s_per_s": "-2.402101851081485368488963847861560599736684357446480993239820233386283347572498707367e-12"
+    },
+    "PSR_J0737_3039AB_Double_Pulsar": {
+      "P_b_days": "0.1022515592973",
+      "e": "0.087777023",
+      "m_A_Msun": "1.338185",
+      "m_B_Msun": "1.248868",
+      "M_tot_Msun": "2.5870530000000000000",
+      "symmetric_mass_ratio_nu": "0.2497020127985581321374107942350981128351327457773389506585180380608387768218820345031",
+      "peters_mathews_num_96f_s7": "98.25199975306923793841731844376068611700000000000000000000000000000000000000000000000",
+      "peters_mathews_f_e": "1.051543049918405981614094275233400443146032121212690024739137474211674863920805508553",
+      "orbital_v_over_c": "0.002084892558320400337799643739652506632106321764092139655748656607907070300997116452573",
+      "Pdot_GR_s_per_s": "-1.247810378456158136183206571621924632069013725854016243159295567342067772688894841284e-12"
+    }
+  },
+  "pillar3_gw170817_a4star_dispersion": {
+    "reference_frequency_Hz": "100",
+    "wavenumber_k_inv_m": "2.095845021951681812130606289821675823610725656997752639244143088021124538287223355451e-6",
+    "gw170817_speed_bound_envelope": "3e-15",
+    "a4star_alpha_lat_exact": "1/24",
+    "planck_spacing_a_Pl": {
+      "a_Pl_m": "1.616255024423705286500047697249314156917498590079876463568563666973739718761228679345e-35",
+      "ak_at_100Hz": "3.387420047142816629591252657498457191502781422128118531545435797607310777512255058028e-41",
+      "dvg_over_c_exact": "7.171634109865651273290726203370251617717313658583358458102977664447621743286138723726e-83",
+      "dvg_over_c_leading": "7.171634109865651273290726203370251617717313658583358458102977664447621743286138723583e-83",
+      "margin_below_gw170817_dex": "67.621503130566805368"
+    },
+    "so10_gut_spacings_from_21778": {
+      "Bidoublet_100__k15__k22__kH1__WHfin": {
+        "M_U_GeV": "8249269726871747.266738190078897515770732999680369371276108841975089700159228705681600",
+        "a_GUT_m": "2.392053927107217504533245539927629908986172761102206413295952909501502675258221986287e-32",
+        "ak_at_100Hz": "5.013374315367632956103577555292940238818620055430957302286881153732202852391862263525e-38",
+        "dvg_over_c_exact": "1.570870126624242654005596898815355798119524618818737985025820396262895244000470674703e-76",
+        "dvg_over_c_leading": "1.570870126624242654005596898815355798119524618818737985025820396262895244000402129343e-76",
+        "margin_below_gw170817_dex": "61.280980973958476270",
+        "superk_status_from_21778": "ALLOWED"
+      },
+      "Doublet_110__p45vR__Seesaw_k12__kH1__WHfin": {
+        "M_U_GeV": "4866216178295460.996131178241295889664209870361501238693318081207490163471692739612895",
+        "a_GUT_m": "4.055039341232517809852582408190909408032132817650822908477439310591233933880504345490e-32",
+        "ak_at_100Hz": "8.498734017140399643598422090241195807145028178247285156563109326541983710181089022612e-38",
+        "dvg_over_c_exact": "4.514279993381212171441805266977297064181681850644290194059122455837597665751745940566e-76",
+        "dvg_over_c_leading": "4.514279993381212171441805266977297064181681850644290194059122455837597665751179864903e-76",
+        "margin_below_gw170817_dex": "60.822532762492471704",
+        "superk_status_from_21778": "ALLOWED"
+      },
+      "HiggsPair_010__p54MWR__k23__NH1__WHfin": {
+        "M_U_GeV": "35549159591923253.96051167061369178335253203618430481608619593811694122279804351506395",
+        "a_GUT_m": "5.550819842844752596415921873413913726565056210347449812318816215546063729973274639527e-33",
+        "ak_at_100Hz": "1.163365813537679149202415367431084339591113563504041867154592030941173526837930457197e-38",
+        "dvg_over_c_exact": "8.458875100676162814869571115483422215316720659073927296934442247086916135722046911141e-78",
+        "dvg_over_c_leading": "8.458875100676162814869571115483422215316720659073927296934442247086916135722027035428e-78",
+        "margin_below_gw170817_dex": "62.549808642277750356",
+        "superk_status_from_21778": "ALLOWED"
+      }
+    },
+    "macroscopic_a4star_cell_ceiling_from_gw170817": {
+      "a_max_exact_m": "0.1045349349342860393619145548061366165151290112190680708698687592621447403698237504390",
+      "a_max_leading_m": "0.1045349349342860829181374440920019582927288412050259718166401176959392773318076012352",
+      "log10_a_max_over_l_Pl": "33.810751565283402503"
+    },
+    "lvk_gwtc3_massive_graviton_bound": {
+      "m_g_upper_eV": "1.27e-23",
+      "lambda_g_lower_m": "97625353097008080.50216751539990256474936847457511506870776264844952140748736891023105",
+      "lambda_g_lower_pc": "3.163822224414770874546086676759032583505314612870527857822132542420650926794425626435",
+      "dvg_over_c_at_100Hz_upper": "4.715048614108425236048265393041587461855678227840183163600915165457714420968675863974e-22"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical comparisons ONLY. Never used to fit parameters, select arms (`selected = none`), or gate mathematical pass/fail assertions.",
+    "mercury_messenger_park2017": {
+      "observed_arcsec_per_century": "42.9799",
+      "uncertainty_arcsec_per_century": "0.0009",
+      "gr_minus_obs_sigma": "0.68723775"
+    },
+    "cassini_bertotti2003": {
+      "observed_gamma_minus_1": "2.1e-5",
+      "uncertainty": "2.3e-5",
+      "gr_minus_obs_sigma": "-0.91304348"
+    },
+    "llr_nordtvedt_hofmann_muller2018": {
+      "upper_bound_abs_eta_N": "4.4e-4",
+      "gr_prediction_eta_N": "0"
+    },
+    "psr_b1913_16_weisberg_huang2016": {
+      "observed_intrinsic_over_gr_ratio": "0.9983",
+      "uncertainty": "0.0016",
+      "gr_minus_obs_sigma": "1.0625",
+      "published_Pdot_GR_s_per_s": "-2.40263e-12"
+    },
+    "psr_j0737_3039ab_kramer2021_prx": {
+      "observed_intrinsic_over_gr_ratio": "0.999963",
+      "uncertainty": "0.000063",
+      "gr_minus_obs_sigma": "0.58730159",
+      "relative_precision_percent": "0.0063"
+    },
+    "gw170817_lvk_fermi2017": {
+      "bounds_delta_c_over_c": "[-3e-15, +7e-16]",
+      "a4star_planck_margin_dex": "67.6215031306",
+      "a4star_bidoublet_gut_margin_dex": "61.2809809740"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl_status": "OPEN",
+    "fake_retirements": 0,
+    "explanation": "Solar-system PPN, binary-pulsar quadrupole decay, and GW170817 propagation confirm the Einstein-Hilbert continuum limit and clear the 4D A_4* UV lattice by >60 orders of magnitude, but they constrain deviations from GR rather than deriving the dimensionless Newton scale Mbar_Pl / M_GUT (F26 remains honestly OPEN per #21859 and #21872)."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

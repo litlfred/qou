@@ -1,5 +1,8 @@
 import BraidKnotOctonion.BlockSites
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The residues with trivial strands, as coefficient arrays
 

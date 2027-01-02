@@ -217,9 +217,9 @@ def main() -> None:
     # 1. Δτ_M_canonical_explicit(1) = 0 (q²-1 factor)
     wn.add_assertion(
         "delta_tau_M_canonical_explicit_vanish_at_one",
-        computed=float(val_at_one),
+        computed=0.0 if val_at_one == 0 else str(val_at_one),
         expected=0.0,
-        tolerance=float(mpf(10) ** -(OUTPUT_DPS - 2)),
+        tolerance="1e-58",
     )
     # 2. Cross-anchor swing of the explicit instance is non-zero
     wn.add_assertion(

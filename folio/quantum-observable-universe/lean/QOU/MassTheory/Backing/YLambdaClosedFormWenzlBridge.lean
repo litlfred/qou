@@ -58,7 +58,7 @@ theorem y_lambda_closed_form_wenzl_bridge (q qi : K) (hqi : q * qi = 1)
             Ring.inverse (∑ μ : {μ : YoungDiagram // μ.cells.card = n + 1},
               (Fintype.card (StandardYoungTableau μ.1) : K) * schurPrincipal r (q ^ 2) μ.1))
           * (SeminormalRep.seminormalRepOf q qi hqi hq2 n ν.2 x).trace) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hQ : IsUnit (q ^ 2) := hq.pow 2
   have hQ1 : IsUnit (1 - q ^ 2) := by simpa using isUnit_one_sub_sq_pow hq2 (m := 1) one_pos
   refine ⟨?_, ?_, ?_⟩

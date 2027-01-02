@@ -42,7 +42,6 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import sys
-from math import gcd
 from pathlib import Path
 from typing import Dict, List, Tuple
 
@@ -52,8 +51,11 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import partitions_of, standard_young_tableaux  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
+
+set_compute_dps(70)
 
 
 # ──────────────────────────────────────────────────────────────────────
@@ -246,7 +248,7 @@ def main() -> None:
     print(" α_shift(T_{p,k})  via symbolic Hoefsmit seminormal traces")
     print("=" * 78)
     for (p, k, expected) in TEST_BENCH:
-        if gcd(p, k) != 1:
+        if sp.gcd(p, k) != 1:
             print(f"  (p, k) = ({p}, {k}) — gcd ≠ 1, skipping")
             continue
         print(f"\n  T_{{{p},{k}}}  in B_{p}")
@@ -312,7 +314,10 @@ def main() -> None:
     )
 
     w.add_parameter("test_bench", [list(t) for t in TEST_BENCH])
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Symbolic Laurent pole order at q = 0; independent of substrate q_0.",
+    })
     print(f"\nWitness written: {out}")
     print(f"All passed: {all(a.passed for a in w.assertions)}")
 

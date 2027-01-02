@@ -78,7 +78,7 @@ theorem rev_ne (d : Fin nF × Fin 3) : T.rev d ≠ d := fun h =>
   T.vert_ne_tgt d (by rw [← T.tgt_rev d, h, tgt])
 
 theorem vert_rot (d : Fin nF × Fin 3) : T.vert (T.rot d) = T.vert d := by
-  rw [rot, Perm.mul_apply, T.vert_rev, Perm.apply_inv_self]
+  rw [rot, Perm.mul_apply, T.vert_rev, Perm.inv_def, Equiv.apply_symm_apply]
 
 /-! ### Edges -/
 
@@ -124,7 +124,7 @@ theorem deg_vert (d : Fin nF × Fin 3) : T.deg (T.vert d) = #{y | T.rot.SameCycl
   | succ n ih => rw [add_comm, zpow_add, zpow_one, Perm.mul_apply, T.vert_rot, ih]
   | pred n ih =>
     rw [← ih, sub_eq_neg_add, zpow_add, zpow_neg_one, Perm.mul_apply, ← T.vert_rot (T.rot⁻¹ _),
-      Perm.apply_inv_self]
+      Perm.inv_def, Equiv.apply_symm_apply]
 theorem card_cycle_eq_minimalPeriod {α : Type*} [Fintype α] [DecidableEq α] (π : Perm α) (d : α) :
     #{y | π.SameCycle d y} = Function.minimalPeriod π d := by
   rw [← card_range (Function.minimalPeriod π d)]

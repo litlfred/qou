@@ -108,7 +108,7 @@ theorem eventually_ker {N : ℕ} {ε : ℤˣ} {d : ℂˣ → Fin N → ℂˣ} (h
     (Θ := fun j => (kzVec h M κ (σ j) : Op (N + 1) M)) (E := fun j => tangle (zPar κ)
       (rPar (sgn ℂ ε : ℂ) (N + 1 : ℕ) κ) (kzVec h M κ (σ j) : Op (N + 1) M))
     (by rw [← mz, ← mr', ← mr, ← hδ]; exact bmw)
-    (fun c hc => (smul_eq_zero.1 hc).resolve_right hcups) G hG' (fun j => ?_) hx
+    (fun c hc => (eq_zero_or_eq_zero_of_smul_eq_zero hc).resolve_right hcups) G hG' (fun j => ?_) hx
   exact (mt G _ _ _).trans (congrArg _ (hG' j))
 
 end QOU.KohnoBCD.BMWTensor

@@ -96,7 +96,7 @@ theorem bound_of_strip {φ : ℂ → ℂ → ℂ} {b₀ : ℂ} (hb : 0 < b₀.re
         refine mul_le_mul ?_ ((hC _ l1 l2 l3).trans (le_max_left _ _)) (norm_nonneg _) (by linarith)
         refine (norm_sub_le _ _).trans ?_
         rw [norm_one, norm_exp]
-        refine add_le_add_left (Real.exp_le_exp.2 ?_) 1
+        refine add_le_add_right (Real.exp_le_exp.2 ?_) 1
         have hre : (σ * (2 * Real.pi * I * (b * (w - b)))).re =
             2 * Real.pi * (b.re * -(σ * (w - b).im) + -(σ * b.im) * (w - b).re) := by
           simp; ring

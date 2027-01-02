@@ -8,7 +8,7 @@
  *   bun scripts/gen-volume-indices.ts          # write the .md bodies
  *   bun scripts/gen-volume-indices.ts --check  # exit 1 if any would change
  *
- * Writes, under folio/quantum-observable-universe/notation/:
+ * Writes, under folio/meqou-annexes/notation/:
  *   notation-sources.md       every notation block in the paper, by volume
  *   volume-index-<n>.md       for each volume n in meqou-volumes.ts: its
  *                             definitions (with Lean names) and its notation
@@ -38,16 +38,25 @@
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
-import manifest from "../folio/quantum-observable-universe/quantum-observable-universe";
-import { meqouVolumes, annexes } from "../folio/quantum-observable-universe/meqou-volumes";
+import { meqouVolumes, annexes } from "../folio/meqou-foundations/meqou-volumes";
 import { leanCell, leanLinker } from "./lean-doc-links";
 
-const paperDir = join(import.meta.dir, "..", "folio", "quantum-observable-universe");
-const outDir = join(paperDir, "notation");
+// MEQOU is five papers (owner rulings 2026-12-29); the indices live in the
+// Annexes paper's notation chapter.
+const folioDir = join(import.meta.dir, "..", "folio");
+const MEQOU_PAPERS = ["meqou-foundations", "meqou-geometry-and-mass", "meqou-standard-model", "meqou-empirics", "meqou-annexes"];
+const manifest = { chapters: [] as { dir: string; paper: string }[] };
+for (const p of MEQOU_PAPERS)
+  for (const c of (await import(join(folioDir, p, `${p}.ts`))).default.chapters as { dir: string }[])
+    manifest.chapters.push({ dir: c.dir, paper: p });
+const outDir = join(folioDir, "meqou-annexes", "notation");
+/** A link target from the Annexes paper: another paper's label is `paper:label`. */
+const at = (e: Entry, label: string) => (e.paper === "meqou-annexes" ? label : `${e.paper}:${label}`);
 const check = process.argv.includes("--check");
 
 interface Entry {
   chapter: string;
+  paper: string;
   chapterTitle: string;
   chapterLabel: string;
   section: string;
@@ -62,9 +71,9 @@ const SKIP_CHAPTERS = new Set(["notation"]);
 
 async function collect(): Promise<Entry[]> {
   const entries: Entry[] = [];
-  for (const ref of manifest.chapters as { dir: string }[]) {
+  for (const ref of manifest.chapters) {
     if (SKIP_CHAPTERS.has(ref.dir)) continue;
-    const chDir = join(paperDir, ref.dir);
+    const chDir = join(folioDir, ref.paper, ref.dir);
     const ch = (await import(join(chDir, `${ref.dir}.ts`))).default;
     const visit = async (s: any) => {
       for (const name of s.blocks ?? []) {
@@ -74,6 +83,7 @@ async function collect(): Promise<Entry[]> {
         if (!b?.label) continue;
         entries.push({
           chapter: ref.dir,
+          paper: ref.paper,
           chapterTitle: ch.title,
           chapterLabel: ch.label,
           section: s.title ?? "",
@@ -140,7 +150,7 @@ function notationSources(all: Entry[]): string {
     lines.push("| Notation | Where | Chapter |");
     lines.push("|----------|-------|---------|");
     for (const e of inVol)
-      lines.push(`| ${shortTitle(e.title)} | [${e.label}](#${e.label}) | [${cell(e.chapterTitle)}](#${e.chapterLabel}) |`);
+      lines.push(`| ${shortTitle(e.title)} | [${e.label}](#${at(e, e.label)}) | [${cell(e.chapterTitle)}](#${at(e, e.chapterLabel)}) |`);
     lines.push("");
   }
   return lines.join("\n");
@@ -154,7 +164,7 @@ function volumeIndex(n: string, all: Entry[]): string {
   const chapters = dirs
     .map((d) => inVol.find((e) => e.chapter === d))
     .filter((e): e is Entry => !!e)
-    .map((e) => `[${cell(e.chapterTitle)}](#${e.chapterLabel})`);
+    .map((e) => `[${cell(e.chapterTitle)}](#${at(e, e.chapterLabel)})`);
   const lines: string[] = [HEADER];
   lines.push(
     `This volume covers ${chapters.join(", ")}. It has ${plural(defs.length, "definition")} and ${plural(notes.length, "notation block")}. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.\n`,
@@ -164,7 +174,7 @@ function volumeIndex(n: string, all: Entry[]): string {
     lines.push("| Definition | Title | Chapter | Lean |");
     lines.push("|------------|-------|---------|------|");
     for (const e of [...defs].sort((a, b) => a.title.localeCompare(b.title)))
-      lines.push(`| [${e.label}](#${e.label}) | ${shortTitle(e.title)} | ${cell(e.chapterTitle)} | ${leanName(e.lean)} |`);
+      lines.push(`| [${e.label}](#${at(e, e.label)}) | ${shortTitle(e.title)} | ${cell(e.chapterTitle)} | ${leanName(e.lean)} |`);
     lines.push("");
   }
   if (notes.length) {
@@ -172,7 +182,7 @@ function volumeIndex(n: string, all: Entry[]): string {
     lines.push("| Notation | Where | Chapter |");
     lines.push("|----------|-------|---------|");
     for (const e of notes)
-      lines.push(`| ${shortTitle(e.title)} | [${e.label}](#${e.label}) | ${cell(e.chapterTitle)} |`);
+      lines.push(`| ${shortTitle(e.title)} | [${e.label}](#${at(e, e.label)}) | ${cell(e.chapterTitle)} |`);
     lines.push("");
   }
   return lines.join("\n");
@@ -203,10 +213,11 @@ const orphanRows: string[] = [];
 /** Every block label in the paper's directory, notation chapter included. An old
  *  label kept in `renamedFrom` does not count: the render defines no anchor for it. */
 const allLabels = new Set<string>();
-for (const f of new Bun.Glob("**/*.ts").scanSync(paperDir)) {
-  const m = /\blabel:\s*"([^"]+)"/.exec(readFileSync(join(paperDir, f), "utf8"));
-  if (m) allLabels.add(m[1]!);
-}
+for (const p of MEQOU_PAPERS)
+  for (const f of new Bun.Glob("**/*.ts").scanSync(join(folioDir, p))) {
+    const m = /\blabel:\s*"([^"]+)"/.exec(readFileSync(join(folioDir, p, f), "utf8"));
+    if (m) allLabels.add(m[1]!);
+  }
 function linkDefinitionIndex(cur: string): string {
   const leanOf = new Map(all.map((e) => [e.label, e.lean]));
   return cur

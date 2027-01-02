@@ -1,4 +1,5 @@
 {
+ "scriptFile": "charge_symmetry_probe.py",
  "rows": [
   {
    "A": 3,

@@ -29,6 +29,8 @@ set_option autoImplicit false
 
 namespace LieCohomology
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe v w
 
 variable (V : Type v) [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
@@ -39,11 +41,11 @@ variable [LieModule.IsTrivial (Module.End ℝ V) M]
 /-- **The cohomology of `𝔤𝔩_N(ℝ)` relative to `O(N)`** in degree `n ≤ N`, for trivial
 coefficients. -/
 noncomputable def relCohomologyRealEquiv (n : ℕ) (hn : n ≤ Module.finrank ℝ V) :
-    relCohomology (skewAdjointLieSubalgebra (bilinFormOfRealInner (F := V)))
-        (orthogonalSymmetries M (bilinFormOfRealInner (F := V))) n ≃ₗ[ℝ]
+    relCohomology (skewAdjointLieSubalgebra ((innerₗ V)))
+        (orthogonalSymmetries M ((innerₗ V))) n ≃ₗ[ℝ]
       (DistinctOneModFour (Fintype.card (Fin n)) → M) :=
   relCohomologyOrthogonalGroupEquiv M (b := (stdOrthonormalBasis ℝ V).toBasis) (fun i j => by
-      rw [OrthonormalBasis.coe_toBasis, bilinFormOfRealInner_apply_apply]
+      rw [OrthonormalBasis.coe_toBasis, innerₗ_apply_apply]
       exact orthonormal_iff_ite.mp (stdOrthonormalBasis ℝ V).orthonormal i j)
     (Fin.castLEEmb hn) (isUnit_iff_ne_zero.mpr two_ne_zero)
 
@@ -54,27 +56,27 @@ variable [LieModule.IsTrivial (Module.End ℝ V') M]
 
 /-- The inclusion `(𝔤𝔩(V), O(V)) → (𝔤𝔩(V'), O(V'))` of an isometry `V → V'`. -/
 noncomputable def realInclusion (j : V →ₗᵢ[ℝ] V') :
-    RelHom (skewAdjointLieSubalgebra (bilinFormOfRealInner (F := V')))
-      (orthogonalSymmetries M (bilinFormOfRealInner (F := V')))
-      (skewAdjointLieSubalgebra (bilinFormOfRealInner (F := V)))
-      (orthogonalSymmetries M (bilinFormOfRealInner (F := V))) :=
+    RelHom (skewAdjointLieSubalgebra ((innerₗ V')))
+      (orthogonalSymmetries M ((innerₗ V')))
+      (skewAdjointLieSubalgebra ((innerₗ V)))
+      (orthogonalSymmetries M ((innerₗ V))) :=
   orthogonalInclusion (b := (stdOrthonormalBasis ℝ V).toBasis)
     (b' := (stdOrthonormalBasis ℝ V').toBasis)
     (fun i k => by
-      rw [OrthonormalBasis.coe_toBasis, bilinFormOfRealInner_apply_apply]
+      rw [OrthonormalBasis.coe_toBasis, innerₗ_apply_apply]
       exact orthonormal_iff_ite.mp (stdOrthonormalBasis ℝ V).orthonormal i k)
     (fun i k => by
-      rw [OrthonormalBasis.coe_toBasis, bilinFormOfRealInner_apply_apply]
+      rw [OrthonormalBasis.coe_toBasis, innerₗ_apply_apply]
       exact orthonormal_iff_ite.mp (stdOrthonormalBasis ℝ V').orthonormal i k)
     (j := j.toLinearMap) (fun x y => j.inner_map_map x y) LinearMap.id
 
 /-- **Stability at a real place**: for `n ≤ dim V` the restriction
 `Hⁿ(𝔤𝔩(V'), O(V'); M) → Hⁿ(𝔤𝔩(V), O(V); M)` is an isomorphism. -/
 noncomputable def relMapRealEquiv (j : V →ₗᵢ[ℝ] V') (n : ℕ) (hn : n ≤ Module.finrank ℝ V) :
-    relCohomology (skewAdjointLieSubalgebra (bilinFormOfRealInner (F := V')))
-        (orthogonalSymmetries M (bilinFormOfRealInner (F := V'))) n ≃ₗ[ℝ]
-      relCohomology (skewAdjointLieSubalgebra (bilinFormOfRealInner (F := V)))
-        (orthogonalSymmetries M (bilinFormOfRealInner (F := V))) n :=
+    relCohomology (skewAdjointLieSubalgebra ((innerₗ V')))
+        (orthogonalSymmetries M ((innerₗ V'))) n ≃ₗ[ℝ]
+      relCohomology (skewAdjointLieSubalgebra ((innerₗ V)))
+        (orthogonalSymmetries M ((innerₗ V))) n :=
   LinearEquiv.ofBijective (relMap (realInclusion M j) n).hom <|
     relMap_orthogonalInclusion_bijective _ _ _ _ Function.bijective_id (Fin.castLEEmb hn)
       (Fin.castLEEmb (hn.trans (LinearMap.finrank_le_finrank_of_injective j.injective)))

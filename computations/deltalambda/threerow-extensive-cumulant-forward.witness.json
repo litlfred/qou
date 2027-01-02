@@ -1,7 +1,7 @@
 {
   "engine": "python-stdlib-exact",
   "engineVersion": "fractions + math (exact integers, no float64)",
-  "computedAt": "2026-11-18T22:03:11.802487+00:00",
+  "computedAt": "2026-12-31T23:46:18.908966+00:00",
   "assertions": [
     {
       "name": "s1_s2_zero",
@@ -85,7 +85,7 @@
   "allPassed": true,
   "computation": "threerow-extensive-cumulant-forward",
   "scriptFile": "threerow_extensive_cumulant_forward_probe.py",
-  "scriptHash": "1a069c9abb13",
+  "scriptHash": "d8b91d1d9b7a",
   "q0_anchor": "none (q₀-free construction; ratio-only test)",
   "description": "LEAD 1 (bean qou-prjo): the q₀-free ≥3-row extensive cumulant built FORWARD from the proved Δ_λ=(−1)^{n(λ)}f^λ restricted to ℓ(λ)≥3, fed into the derived C(A,k) cluster basis. free_parameters=0, no q₀, no AME inversion. Re-derives μ₂=0 combinatorially (0-fit) but gives the (−,+) sign order vs the derived (+,−) window and |ν₄/ν₃|=2 vs ~9.75; extensive AME ratio B_ext(4)/B_ext(3)=6.0 vs AME 3.336. scope-(a); nothing wired. Forward, q₀-free twin of deltalambda_kappa_interface_residual_simplex_probe.py.",
   "contentBlock": "rem:ohtsuki-tower-bar-parity",
@@ -304,8 +304,8 @@
       }
     }
   },
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
-  "commitSha": "dbbda13e9feb9f7ece8365033b12502cc8e2e16d",
+  "scriptCommitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
+  "commitSha": "b5b8196346b490b98e7318b5a1bc13b21d1bd9a7",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

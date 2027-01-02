@@ -140,7 +140,7 @@ theorem genericUnits_genT : GenericUnits genT := by
   rw [genT, ← map_pow, LaurentPolynomial.T_pow, ← map_one (algebraMap (LaurentPolynomial ℤ) GenericField)] at h
   have h1 := algebraMap_generic_injective h
   have h2 : (LaurentPolynomial.T (↑m * 1) : LaurentPolynomial ℤ) = LaurentPolynomial.T 0 := h1
-  have h3 := (Finsupp.single_left_injective (one_ne_zero (α := ℤ))) h2
+  have h3 := (AddMonoidAlgebra.single_left_injective (one_ne_zero (α := ℤ))) h2
   omega
 
 /-! ## Trace functions -/

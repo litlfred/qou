@@ -73,8 +73,8 @@ theorem integral_weight_sq_mul_deriv4_eq {g₂ g₃ g₄ : ℝ → ℝ} {a b : �
       volume a b :=
     ((hwc.mul hc4).sub (hw2c.mul hc2)).intervalIntegrable
   have hftc := integral_eq_sub_of_hasDerivAt hF hint
-  rw [integral_sub (hwc.mul hc4).intervalIntegrable
-    (hw2c.mul hc2).intervalIntegrable] at hftc
+  rw [integral_sub (hwc.fun_mul hc4).intervalIntegrable
+    (hw2c.fun_mul hc2).intervalIntegrable] at hftc
   -- both boundary terms vanish: `w` and `w′` have double/simple roots at `a`, `b`
   have hb : (b - a) ^ 2 * (b - b) ^ 2 * g₃ b
       - (4 * (b - a) ^ 3 - 6 * (b - a) * (b - a) ^ 2 + 2 * (b - a) ^ 2 * (b - a))

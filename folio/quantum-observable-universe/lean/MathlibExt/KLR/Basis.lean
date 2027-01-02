@@ -10,6 +10,9 @@ import Mathlib.RingTheory.TensorProduct.Free
 import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import Mathlib.SetTheory.Cardinal.Order
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The basis theorem for the Khovanov–Lauda–Rouquier algebras
 
@@ -312,7 +315,7 @@ noncomputable def spec : Coeffs I →+* k :=
   MvPolynomial.eval₂Hom (Int.castRingHom k) fun t => Q t.1 t.2.1 t.2.2
 
 theorem flip_apply (f : ℕ × ℕ →₀ k) (p : ℕ × ℕ) : flip f p = f p.swap := by
-  have h := Finsupp.mapDomain_apply (Prod.swap_injective (α := ℕ) (β := ℕ)) f p.swap
+  have h := Finsupp.mapDomain_apply_of_injective (Prod.swap_injective (α := ℕ) (β := ℕ)) f p.swap
   rwa [Prod.swap_swap] at h
 
 theorem eval₂_one (u v : A) : eval₂ (Finsupp.single (0, 0) (1 : k)) u v = 1 := by
@@ -534,7 +537,7 @@ theorem exists_isRed (w : Perm (Fin n)) : ∃ L, IsRed n L ∧ wordPerm n L = w 
   obtain _ | N := n
   · exact ⟨[], ⟨by simp, by simp⟩, Subsingleton.elim _ _⟩
   · obtain ⟨L, hL, h⟩ :=
-      (QOU.Hecke.SymmetricCoxeter.permCoxeterSystem N).exists_reduced_word' w
+      (QOU.Hecke.SymmetricCoxeter.permCoxeterSystem N).exists_isReduced w
     exact ⟨L.map Fin.val, (isRed_map_val L).2 hL, by rw [wordPerm_map_val, h]⟩
 
 end BasisTheorem

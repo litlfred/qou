@@ -63,10 +63,13 @@ def main() -> int:
     # deliberately loose (1-keV bands) so the check fails on bit-rot rather
     # than on a CODATA edition bump; replacing them with table values would
     # collapse each window to a point and destroy the check.
-    from fractions import Fraction
-    e_in_window = float(M_E_MEV) > _NI.M_E_MEV_6DP and float(M_E_MEV) < 0.511000
-    p_in_window = float(M_P_MEV) > Fraction(938272, 1000) and float(M_P_MEV) < Fraction(9382722, 10000)  # noqa: P31
-    n_in_window = float(M_N_MEV) > Fraction(939565, 1000) and float(M_N_MEV) < Fraction(939566, 1000)  # noqa: P31
+    from decimal import Decimal
+    _me_d = Decimal(str(M_E_MEV))
+    _mp_d = Decimal(str(M_P_MEV))
+    _mn_d = Decimal(str(M_N_MEV))
+    e_in_window = _me_d > Decimal(str(_NI.M_E_MEV_6DP)) and _me_d < Decimal("0.511000")
+    p_in_window = _mp_d > Decimal("938.272") and _mp_d < Decimal("938.2722")  # noqa: P31
+    n_in_window = _mn_d > Decimal("939.565") and _mn_d < Decimal("939.566")  # noqa: P31
 
     # engine must be a witness-schema enum value; the CODATA provenance
     # lives in the "source" parameter below.

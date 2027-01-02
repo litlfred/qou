@@ -80,11 +80,11 @@
   ],
   "allPassed": true,
   "scriptFile": "tower_e0_pole_conditioning_probe.py",
-  "scriptHash": "d331f45fd488",
-  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
-  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
+  "scriptHash": "290fca055c88",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "engine": "python",
-  "computedAt": "2026-12-16T02:08:35.715494+00:00",
+  "computedAt": "2027-01-01T22:02:57.452418+00:00",
   "durationMs": 0,
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

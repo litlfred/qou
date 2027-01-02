@@ -37,11 +37,9 @@ noncomputable def swap (C D : Type*) [AddCommGroup C] [Module R C] [Coalgebra R 
       generalize (comul (R := R) c) = s
       generalize (comul (R := R) d) = t
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, TensorProduct.add_tmul, ha, hb]
       | tmul d₁ d₂ =>
         induction s with
-        | zero => simp
         | add a b ha hb =>
           simp only [map_add, TensorProduct.tmul_add, TensorProduct.add_tmul, ha, hb]
         | tmul c₁ c₂ => rfl }

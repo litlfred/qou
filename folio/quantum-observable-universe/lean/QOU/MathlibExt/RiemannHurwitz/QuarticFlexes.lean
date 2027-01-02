@@ -16,7 +16,7 @@ import QOU.MathlibExt.RiemannHurwitz.QuarticCanonical
 The gaps at `p` are the orders of the canonical space, shifted by 1. A quartic `𝒞_t` has no function
 of degree 2 (`finrank_L_eq_one`), so 1 and 2 are gaps, and `m = 1`. So the gaps are `1, 2, n + 1`.
 
--- Ref: [reyes-carocca-2022] Reyes-Carocca, §4, Theorem 2.
+-- Ref: [reyescarocca2022] Reyes-Carocca, §4, Theorem 2.
 -/
 
 set_option autoImplicit false

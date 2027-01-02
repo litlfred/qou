@@ -262,21 +262,23 @@ theorem coeff_ptr_mem (hqi : q * qi = 1) (hz : q - qi ∈ Φ.F 1) : ∀ (n : ℕ
 
 variable (Φ) in
 /-- Laurent polynomials in `v` whose coefficients have degree at most `d`. -/
-def CoeffIn (d : ℤ) (p : K[T;T⁻¹]) : Prop := ∀ i, p i ∈ Φ.F d
+def CoeffIn (d : ℤ) (p : K[T;T⁻¹]) : Prop := ∀ i, p.coeff i ∈ Φ.F d
 
 theorem CoeffIn.add {d : ℤ} {p r : K[T;T⁻¹]} (hp : CoeffIn Φ d p) (hr : CoeffIn Φ d r) :
-    CoeffIn Φ d (p + r) := fun i => add_mem (hp i) (hr i)
+    CoeffIn Φ d (p + r) := fun i => by
+  rw [AddMonoidAlgebra.coeff_add]; exact add_mem (hp i) (hr i)
 
 theorem CoeffIn.sum {ι : Type*} (s : Finset ι) {d : ℤ} (f : ι → K[T;T⁻¹])
     (h : ∀ i ∈ s, CoeffIn Φ d (f i)) : CoeffIn Φ d (∑ i ∈ s, f i) :=
-  Finset.sum_induction f (CoeffIn Φ d) (fun _ _ => CoeffIn.add) (fun _ => zero_mem _) h
+  Finset.sum_induction f (CoeffIn Φ d) (fun _ _ => CoeffIn.add) 
+    (fun _ => by rw [AddMonoidAlgebra.coeff_zero]; exact zero_mem _) h
 
 theorem CoeffIn.mono {c d : ℤ} (h : c ≤ d) {p : K[T;T⁻¹]} (hp : CoeffIn Φ c p) :
     CoeffIn Φ d p := fun i => Φ.mono h (hp i)
 
 theorem coeffIn_single {d i : ℤ} {a : K} (ha : a ∈ Φ.F d) :
-    CoeffIn Φ d (Finsupp.single i a : K[T;T⁻¹]) := fun j => by
-  rw [Finsupp.single_apply]
+    CoeffIn Φ d (AddMonoidAlgebra.single i a : K[T;T⁻¹]) := fun j => by
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   split_ifs
   exacts [ha, zero_mem _]
 
@@ -298,7 +300,8 @@ theorem coeffIn_D_pow (hzi : zinv ∈ Φ.F (-1)) : ∀ m : ℕ, CoeffIn Φ (-(m 
   | m + 1 => by
     have hD : CoeffIn Φ (-1) (D zinv) := by
       have := (coeffIn_C hzi).mul ((coeffIn_T (Φ := Φ) (-1)).add
-        (p := T (-1)) (r := -T 1) fun i => neg_mem (coeffIn_T (Φ := Φ) 1 i))
+        (p := T (-1)) (r := -T 1) fun i => by
+          rw [AddMonoidAlgebra.coeff_neg]; exact neg_mem (coeffIn_T (Φ := Φ) 1 i))
       rwa [add_zero, ← sub_eq_add_neg] at this
     rw [pow_succ]
     exact ((coeffIn_D_pow hzi m).mul hD).mono (by push_cast; omega)
@@ -321,7 +324,7 @@ theorem wordImage_mem (hz : q - qi ∈ Φ.F 1) {n : ℕ} (w : List (Letter n)) :
 /-- **Morton's bound for closed braids.** For a braid word with `c` letters on `n + 1` strands, every
 coefficient of the HOMFLY polynomial of its closure has degree at most `c - n` in `z`. -/
 theorem homfly_mem (hqi : q * qi = 1) (hz : q - qi ∈ Φ.F 1) (hzi : zinv ∈ Φ.F (-1)) {n : ℕ}
-    (w : List (Letter n)) (i : ℤ) : homfly zinv q qi n w i ∈ Φ.F ((w.length : ℤ) - n) := by
+    (w : List (Letter n)) (i : ℤ) : (homfly zinv q qi n w).coeff i ∈ Φ.F ((w.length : ℤ) - n) := by
   refine CoeffIn.mono (c := 0 + ((w.length : ℤ) - n)) (by omega)
     ((coeffIn_T _).mul (CoeffIn.sum _ _ fun k hk => ?_)) i
   rw [Finset.mem_range] at hk
@@ -413,14 +416,14 @@ theorem eval_homfly (u : Kˣ) (hu : (u : K) = q) (hui : ((u⁻¹ : Kˣ) : K) = q
     ← mul_zpow, inv_mul_cancel, one_zpow, Units.val_one]
 
 theorem eval₂_eq_sum (x : Kˣ) (p : K[T;T⁻¹]) :
-    LaurentPolynomial.eval₂ (RingHom.id K) x p = ∑ i ∈ p.support, p i * ((x ^ i : Kˣ) : K) := by
-  change _ = Finsupp.sum p fun i a => a * ((x ^ i : Kˣ) : K)
-  induction p using Finsupp.induction_linear with
+    LaurentPolynomial.eval₂ (RingHom.id K) x p = ∑ i ∈ p.coeff.support, p.coeff i * ((x ^ i : Kˣ) : K) := by
+  change _ = Finsupp.sum p.coeff fun i a => a * ((x ^ i : Kˣ) : K)
+  induction p using AddMonoidAlgebra.induction_linear with
   | zero => simp
   | add p r hp hr =>
-    rw [map_add, hp, hr, Finsupp.sum_add_index' (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _]
+    rw [map_add, hp, hr, AddMonoidAlgebra.coeff_add, Finsupp.sum_add_index' (fun _ => zero_mul _) fun _ _ _ => add_mul _ _ _]
   | single i a =>
-    rw [Finsupp.sum_single_index (zero_mul _)]
+    rw [AddMonoidAlgebra.coeff_single, Finsupp.sum_single_index (zero_mul _)]
     exact (congrArg (LaurentPolynomial.eval₂ (RingHom.id K) x) (single_eq_C_mul_T a i)).trans
       (by rw [eval₂_C_mul_T, RingHom.id_apply])
 
@@ -450,7 +453,7 @@ degree exactly `c - n` in `z`. -/
 theorem bottom_not_mem (u : Kˣ) (hu : (u : K) ∈ Φ.F 1) (hui : ((u⁻¹ : Kˣ) : K) ∈ Φ.F (-1))
     (hz : ((u : K) - ((u⁻¹ : Kˣ) : K)) * zinv = 1) (hzi : zinv ∈ Φ.F (-1))
     (h1 : (1 : K) ∉ Φ.F (-1)) {n : ℕ} {w : List (Letter n)} (hw : ∀ l ∈ w, l.2 = true) :
-    homfly zinv (u : K) ((u⁻¹ : Kˣ) : K) n w ((w.length : ℤ) - n)
+    (homfly zinv (u : K) ((u⁻¹ : Kˣ) : K) n w).coeff ((w.length : ℤ) - n)
       ∉ Φ.F ((w.length : ℤ) - n - 1) := by
   intro hb
   refine h1 ?_

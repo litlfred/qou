@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-hyperelliptic-z5-classification-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:hyperelliptic-z5-classification-interpretation",
+  "kind": "remark",
+  "title": "Fixed-point symmetry, tight minimality, and the abstract $\\mathbb{Z}_5$",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification",
+    "papers/meqou-standard-model/blocks/rem-bring-z5-descent"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/thm-hyperelliptic-z5-classification",
+  "tags": [
+    "hyperelliptic",
+    "z5",
+    "minimal-genus",
+    "bring",
+    "branch-divisor"
+  ],
+  "text": "hyperelliptic-z5-classification-interpretation.md",
+  "provenance": "authored"
+}

@@ -134,11 +134,11 @@ def main() -> int:
     wb.add_data("cyclotomic_collapse", rows)
     wb.add_data("bring_modulus_N", 5)
     wb.add_data("partitions_of_5", int(p5))
-    wb.add_assertion("C1_cyclotomic_collapse_exact", computed=float(c1), expected=1.0,
+    wb.add_assertion("C1_cyclotomic_collapse_exact", computed=1.0 if c1 else 0.0, expected=1.0,
                      tolerance=0.5, source="∏(1−xζ^k)=1−x^N as a polynomial identity (multipoint mpmath check, 1e-40), N=2..8")
-    wb.add_assertion("C2_finite_shift_recursion", computed=float(c2), expected=1.0,
+    wb.add_assertion("C2_finite_shift_recursion", computed=1.0 if c2 else 0.0, expected=1.0,
                      tolerance=0.5, source="shift factors N-periodic ⇒ recursion closes in ≤N steps")
-    wb.add_assertion("C3_bring_partition_index", computed=float(c3), expected=1.0,
+    wb.add_assertion("C3_bring_partition_index", computed=1.0 if c3 else 0.0, expected=1.0,
                      tolerance=0.5, source="N=5: p(5)=7 partitions, ζ₅ 5 roots — the S₅ organization")
     ok = c1 and c2 and c3
     print(f"\n  ALL GATES: {'OK' if ok else 'FAIL'}")

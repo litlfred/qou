@@ -51,8 +51,8 @@ theorem killing_eq_zero [FiniteDimensional ℝ E] (hC : 0 < C)
         max 1 (3 * (4 * (C * B)) / (2 * c)) * ‖(Y u, fderiv ℝ Y u)‖ := by
     filter_upwards [hY.eventually (by simp), hg.eventually (by simp), hK.eventually_nhds, hlow,
       hB1, hB2, hsymm] with u k1 k2 k3 k4 k5 k6 k7
-    refine ⟨(k1.differentiableAt one_le_two).hasFDerivAt.prodMk
-      ((k1.fderiv_right (m := 1) le_rfl).differentiableAt le_rfl).hasFDerivAt, ?_⟩
+    refine ⟨(k1.differentiableAt two_ne_zero).hasFDerivAt.prodMk
+      ((k1.fderiv_right (m := 1) le_rfl).differentiableAt one_ne_zero).hasFDerivAt, ?_⟩
     have n1 := norm_fst_le (Y u, fderiv ℝ Y u)
     have n2 := norm_snd_le (Y u, fderiv ℝ Y u)
     have b3 := norm_fderiv_fderiv_le hC hT hc k1 k2 k3 k4 k5 k6 k7 n1 n2

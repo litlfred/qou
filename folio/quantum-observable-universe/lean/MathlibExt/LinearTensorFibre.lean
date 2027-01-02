@@ -129,9 +129,20 @@ theorem fibre_faithful (hF : Independent F) [G.Faithful] : (fibre F G).Faithful 
     obtain ⟨g, rfl⟩ := exists_sum_pure B t
     have key := hB (G.obj X.snd →ₗ[R] G.obj Y.snd) (fun i => (G.map (g i)).hom) fun x l => by
       refine LinearMap.ext fun y => ?_
-      have h1 := congrArg (fun φ => TensorProduct.lid R _ (l.rTensor _ (φ.hom (x ⊗ₜ[R] y)))) h0
-      rw [Functor.map_sum] at h1
-      simpa [fibre_map_pure, ModuleCat.hom_sum] using h1
+      have e : (fibre F G).map (∑ i, pure (B i) (g i)) =
+          (∑ i, F.map (B i) ⊗ₘ G.map (g i) :
+            F.obj X.fst ⊗ G.obj X.snd ⟶ F.obj Y.fst ⊗ G.obj Y.snd) := by
+        rw [Functor.map_sum]
+        exact Finset.sum_congr rfl fun i _ => fibre_map_pure F G (B i) (g i)
+      have e' : (∑ i, F.map (B i) ⊗ₘ G.map (g i) :
+            F.obj X.fst ⊗ G.obj X.snd ⟶ F.obj Y.fst ⊗ G.obj Y.snd).hom =
+          ∑ i, (F.map (B i) ⊗ₘ G.map (g i)).hom := ModuleCat.hom_sum _ _
+      have h0' : (∑ i, F.map (B i) ⊗ₘ G.map (g i) :
+          F.obj X.fst ⊗ G.obj X.snd ⟶ F.obj Y.fst ⊗ G.obj Y.snd) = 0 := e.symm.trans h0
+      have h1 := congrArg (fun φ : F.obj X.fst ⊗ G.obj X.snd ⟶ F.obj Y.fst ⊗ G.obj Y.snd =>
+        TensorProduct.lid R _ (l.rTensor _ (φ.hom (x ⊗ₜ[R] y)))) h0'
+      rw [e'] at h1
+      simpa using h1
     refine Finset.sum_eq_zero fun i _ => ?_
     have : g i = 0 := G.map_injective (by rw [G.map_zero]; exact ModuleCat.hom_ext (congrFun key i))
     rw [this, pure_zero_right]

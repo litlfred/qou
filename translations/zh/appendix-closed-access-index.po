@@ -1,0 +1,19 @@
+#
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-31T12:39:30.213Z\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Translation-Status: machine-unreviewed\n"
+"X-Translator: agent\n"
+
+#: folio/meqou-annexes/appendix-closed-access-index/appendix-closed-access-index.ts:15
+msgctxt "title"
+msgid "Closed-access references by publisher and venue"
+msgstr ""
+
+#: folio/meqou-annexes/appendix-closed-access-index/appendix-closed-access-index.ts:12
+msgctxt "title"
+msgid "Index of Closed-Access References"
+msgstr ""

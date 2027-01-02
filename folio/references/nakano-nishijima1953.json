@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nakano-nishijima1953",
+  "type": "article-journal",
+  "title": "Charge Independence for V-particles",
+  "author": [
+    {
+      "family": "Nakano",
+      "given": "Tadao"
+    },
+    {
+      "family": "Nishijima",
+      "given": "Kazuhiko"
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics",
+  "volume": "10",
+  "issue": "5",
+  "page": "581-582",
+  "issued": {
+    "date-parts": [
+      [
+        1953
+      ]
+    ]
+  },
+  "DOI": "10.1143/PTP.10.581",
+  "URL": "https://doi.org/10.1143/PTP.10.581",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

@@ -30,7 +30,7 @@ noncomputable def realCount : ℕ := (univ.filter fun i => Module.finrank R (S i
 noncomputable def complexCount : ℕ := (univ.filter fun i => ¬Module.finrank R (S i) = 1).card
 
 theorem realCount_add_complexCount : realCount R S + complexCount R S = Fintype.card ι := by
-  rw [realCount, complexCount, filter_card_add_filter_neg_card_eq_card, card_univ]
+  rw [realCount, complexCount, card_filter_add_card_filter_not, card_univ]
 
 /-- In a family indexed by two sets, with places of rank `1` on the first and not on the second, the two
 counts are the sizes of the two sets. -/

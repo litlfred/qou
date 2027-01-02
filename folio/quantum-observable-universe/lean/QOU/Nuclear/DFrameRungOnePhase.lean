@@ -67,16 +67,16 @@ namespace QOU.QBeta
 
 open QOU.Interactions.QBetaCounitTrace
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The Q_beta ladder's rung-1 phase, `alpha = (z-1)*h/2`.
 
-Stated over a general field with `z` and `h` free — unlike
+Stated over a general commutative ring with `z` and `h` free — unlike
 `EigenphaseCarrierVacuity.eigenphase`, which is pinned to the excised
 convention C via `markovZC`, and unlike `BraidImageEigenphaseExclusion.alphaOf`,
 which is `ℝ`- and function-valued. A claim holding "identically in q and z"
 needs the free form. -/
-def rungOnePhase (z h : K) : K := (z - 1) * h / 2
+noncomputable def rungOnePhase (z h : K) : K := (z - 1) * h * Ring.inverse 2
 
 /-- **(D1).** Twice the rung-1 phase is exactly the counit-minus-trace gap on
 the neutron−proton difference, identically in both variables.
@@ -85,14 +85,12 @@ This is the bridge the corpus was missing: `eps_sub_trMNP` gives the gap as
 `h*(z-1)`, and this identifies that gap with `2*alpha`. Together they make
 `alpha` derived rather than asserted.
 
-`(2 : K) ≠ 0` is necessary — see the module docstring. -/
-theorem rungOnePhase_eq_counit_sub_trace (z h : K) (h2 : (2 : K) ≠ 0) :
+`IsUnit (2 : K)` is necessary — see the module docstring. -/
+theorem rungOnePhase_eq_counit_sub_trace (z h : K) (h2 : IsUnit (2 : K)) :
     2 * rungOnePhase z h = epsNP h - trMNP h z := by
   rw [eps_sub_trMNP]
   unfold rungOnePhase
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (h*(z - 1)) * (mul_inv_cancel₀ h2)
+  linear_combination (h * (z - 1)) * Ring.mul_inverse_cancel (2 : K) h2
 
 /-- **The falsifiable content.** Leave the Ocneanu weight on the sigma-
 generators as an unknown `w`; then (D1) holds **iff** `w = z`.
@@ -102,18 +100,17 @@ Markov parameter. This is the precise form of the claim that `z` enters the
 five-rung ladder in exactly one place, and it is what stops
 `rungOnePhase_eq_counit_sub_trace` from being arithmetic on chosen constants.
 
-`h ≠ 0` is necessary and its sharpness is recorded below. -/
-theorem generatorWeight_forced (z h w : K) (h2 : (2 : K) ≠ 0) (hh : h ≠ 0) :
+`IsUnit h` is necessary and its sharpness is recorded below. -/
+theorem generatorWeight_forced (z h w : K) (h2 : IsUnit (2 : K)) (hh : IsUnit h) :
     2 * rungOnePhase z h = epsNP h - trMNP h w ↔ w = z := by
   rw [eps_sub_trMNP, rungOnePhase_eq_counit_sub_trace z h h2, eps_sub_trMNP]
   constructor
   · intro hyp
-    -- cancel the nonzero `h`, then the shared `- 1`
-    have h1 : z - 1 = w - 1 := mul_left_cancel₀ hh hyp
+    have h1 : z - 1 = w - 1 := hh.mul_left_cancel hyp
     exact (sub_left_inj.mp h1).symm
   · rintro rfl; rfl
 
-/-- Sharpness of `h ≠ 0`: at the classical point `h = 0` the weight is
+/-- Sharpness of `IsUnit h`: at the classical point `h = 0` the weight is
 genuinely unpinned — (D1) holds for EVERY `w`.
 
 This is the same degeneracy the corpus records when it warns that a theorem
@@ -121,7 +118,7 @@ evaluated only at the classical point `q = 1` is convention-agnostic by
 accident of sitting on the coincidence, so it says nothing about which
 convention is right.
 
-Note this needs NO `(2 : K) ≠ 0`: at `h = 0` both sides vanish even in
+Note this needs NO `IsUnit (2 : K)`: at `h = 0` both sides vanish even in
 characteristic two, so the lemma is strictly stronger than (D1) is there. -/
 theorem generatorWeight_unpinned_at_classical (z w : K) :
     2 * rungOnePhase z (0 : K) = epsNP (0 : K) - trMNP (0 : K) w := by

@@ -14,8 +14,8 @@
   "kind": "definition",
   "title": "$q$-Langlands dual group",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
-    "papers/quantum-observable-universe/blocks/def-quantum-su2"
+    "papers/meqou-foundations/blocks/def-quantum-gauge-group",
+    "papers/meqou-foundations/blocks/def-quantum-su2"
   ],
   "tags": [
     "geometric-langlands",

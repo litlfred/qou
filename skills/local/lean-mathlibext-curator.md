@@ -58,6 +58,133 @@ Cohesive, specialized mathematical theories designed as standalone **Lean Reserv
 3. **Is it a small, general-purpose lemma fitting an existing `Mathlib.*` file?**
    - **Yes** → Curate under Tier-A `MathlibExt` with a `TODO upstream: Mathlib.<Module>` docstring tag (first verify via `lean_leansearch` / `lean_loogle` or `grep` in `.lake/packages/mathlib/Mathlib/` that Mathlib4 does not already have it!).
 
+The placement is re-checked per theorem afterwards by [`lean-mathlib-qa-audit`](lean-mathlib-qa-audit.md) (reuse and contribute verdicts, one ledger file per Lean file).
+
+---
+
+## 2a. Lean themes first, LCC as a second index (owner rulings 2026-12-27, 2026-12-28)
+
+The Lean package tree is the main hierarchy. The Library of Congress
+Classification (2024 Class Q schedule) is a second index laid over it, and
+more than one classification may be recorded. This replaces the 2026-12-27
+layout "own package, QA folders", which the owner superseded on 2026-12-28:
+*"Keep lean hierarchy and themes=lean package with extended mathlib contrib
+thematic areas. add LCC as secondary hierarchy. Support multiple."*
+
+1. **Papers are as light as possible.** Each paper (forth, UGB, the 2005
+   thesis, QOU, speculations) is its own top-level package and keeps only
+   what is specific to it. Anything general goes to the core.
+2. **`MathlibContrib` keeps Mathlib's own areas.** A file sits at
+   `MathlibContrib/<Mathlib area>/<File>.lean` (for example
+   `MathlibContrib/RingTheory/…`) and declares the namespace it would have
+   upstream, so a `TODO upstream` PR moves it without renaming.
+3. **Themes extend that area list.** A subject Mathlib has no area
+   for gets its own theme folder inside `MathlibContrib` (owner card
+   2026-12-29, superseding one Lake package per theme) with a Mathlib-style name (QuantumAlgebra,
+   LowDimTopology, ArithmeticGeometry, QSeries, ComplexGeometry, RandomWalks,
+   HomologicalAlgebra, ElectricalNetworks, OperatorAlgebras,
+   ConicOptimization; AnalyticMechanics reserved). Analytic results (over ℝ
+   or ℂ) go in an `Analytic` sub-namespace of their package.
+4. **Every package, area, module and paper records its classifications.**
+   The record is a list per scheme; the first entry is where it shelves, the
+   rest are cross-listings. In a module docstring:
+
+   ```
+   Classification:
+     LCC QA612.2 (Mathematics > Geometry > Topology > Algebraic topology >
+       Low-dimensional topology > Knot theory. Link theory)
+     LCC QC20.7.K56 (Physics > Mathematical physics > Knot polynomials)
+   ```
+
+   An LCC number must be a concept in
+   [`lcc-class-q-2024/classification-scheme.json`](https://github.com/litlfred/folio-assistant-core/tree/main/library/corpus/lcc-class-q-2024)
+   (QA, QB or QC; skill `classification-scheme-ingestion`), with the heading
+   path read from that file, never from memory or the 2015 outline. Another
+   scheme (for example MSC 2020) is added beside LCC under its own name; no
+   file moves when one is added.
+   Papers carry their numbers in
+   [`folio/classifications.json`](../../folio/classifications.json), checked
+   by `python3 scripts/check-paper-classifications.py` (every paper in
+   `folio/folio.ts` needs at least one LCC number, and every number must be in
+   the scheme).
+5. **`MathlibContrib` lives in the fork, not in qou (owner rulings
+   2026-12-28 12:59Z, 2026-12-29 09:42Z).** It is the Lake package in the
+   `MathlibContrib/` directory of
+   [litlfred/mathlib4](https://github.com/litlfred/mathlib4/tree/main/MathlibContrib),
+   on the same Lean and Mathlib revisions as qou. The theme "packages" of
+   item 3 are **folders inside it**, `MathlibContrib/<Theme>/<File>.lean`
+   (namespace `MathlibContrib.<Theme>.…` for the module, the declarations keep
+   their own namespaces), not separate Lake packages. qou has one
+   requirement, `mathlibContrib`, pinned by commit in
+   `folio/quantum-observable-universe/lean/lakefile.toml` and both lake
+   manifests. As a Lean author:
+   - **New general results are written in the fork**, on a branch there,
+     with a pull request against the fork's `main`, merged with a merge
+     commit so the pinned commit keeps its name. Then a qou pull request
+     moves the `rev` (lakefile plus both `lake-manifest.json` files).
+   - **Moving an existing qou module**: the fork copy keeps the file's body
+     byte-for-byte (only `import` lines change), and the old qou path keeps a
+     one-line import shim (`import MathlibContrib.<Area>.<File>` plus a
+     docstring naming where it went), so importers and content blocks do not
+     change. Move a module only when everything it imports is Mathlib or
+     already in `MathlibContrib` (BP008 applies in the fork too).
+   - **Verification without Lake**: `scripts/lean-mathlib-contrib-direct.sh`
+     builds the pinned commit's oleans for `lean`-direct
+     (`lean -DautoImplicit=false -s 65536`); it needs the Mathlib oleans of
+     the same toolchain (`lake-cache/mathlib-v4-35-0` for Lean 4.35).
+   - **Licence**: in the fork every file is Apache 2.0, the same licence as
+     Mathlib (owner choice 2026-12-29, litlfred/mathlib4#42); the qou copy keeps
+     the licence stated there. The batch script rewrites CC BY and MIT header
+     lines to the fork's form when it copies a file.
+
+   Tracker: issue #21316, epic `qou-tcvs`; placement plan
+   `docs/coordination/lean-placement-plan.json`.
+6. **Module names are tidy and grouped by subject (owner 2026-12-29 17:07Z,
+   *"that should be a QA audit = tidy, organized names w/ approparite smenatic
+   grouping"*).** In `MathlibContrib` a module name says what the mathematics
+   is, the way a Mathlib name does:
+   - no folder named after a qou chapter or bucket (`MassTheory`, `Nuclear`,
+     `StandardModel`, `Core`, `Analytic`, `MathlibExt`, …);
+   - file names in UpperCamelCase, never snake_case, with no segment repeated;
+   - a file in a Mathlib area sits in the topic folder it builds on
+     (`Algebra/Polynomial/…`, `Data/Nat/…`), and a theme file in its keyword
+     family (`LowDimTopology/Knots/…`, `QuantumAlgebra/Hecke/…`);
+   - no physics words in a file name (mass, nucleon, quark, photon, …);
+     Bring's surface is a mathematical object and is allowed.
+   The check is `python3 scripts/mathlib-contrib-naming-audit.py`
+   (`MATHLIB_CONTRIB_SRC=<fork>/MathlibContrib` to point at a checkout). Its
+   baseline `docs/audits/mathlib-contrib-naming-baseline.json` only drains:
+   `--check` fails on a new finding. Declarations keep their namespaces;
+   renaming them is a separate change.
+
+   **A batch, end to end** (batches of about 1,000, one owner approval each):
+   1. `python3 scripts/lean-placement-plan.py --write` on current qou main.
+   2. `python3 scripts/mathlib-contrib-batch.py --fork <mathlib4 checkout>
+      --names batch.json` (`--dry-run` lists the selection first). It takes the
+      next modules in dependency order, copies them into the fork, names them
+      with `mathlib-contrib-tidy-names.py --only <batch>`, writes the qou shims
+      and regenerates the fork's root import list. Only the file header counts
+      as imports: an indented `import` inside a docstring is text.
+   3. Regenerate the plan again (the batch script has already recorded the analytic
+      definitions of moved `QOU/Transcendental/` modules for the per-theorem
+      strangler), then build every fork module plus the root
+      with lean-direct, and compile every qou shim against that build.
+   4. One fork PR and one qou PR (re-pin `mathlibContrib` in the paper
+      lakefile and both manifests); run `scripts/kg-update-check.sh --check`,
+      `scripts/paper-preflight.sh` and the strangler diff; then ask the owner.
+
+   **The tidy script is not idempotent over the whole package**: a second
+   whole-package pass still proposes moves, because topic weights shift as
+   the package grows. Run it whole-package never again; batches use `--only`,
+   which keeps every other name fixed and suffixes a clashing new name with
+   its origin marker (`Analytic`).
+7. **No file moves follow from this section by themselves.** Moving modules
+   is a refactor of the paper's Lean and waits for the owner's go-ahead
+   (`ask-owner-before-changing`).
+
+Rulings: [`owner-rulings.md`](../../docs/coordination/owner-rulings.md), rows
+of 2026-12-27, 2026-12-28 and 2026-12-29; requirement node `req-lean-placement`.
+
 ---
 
 ## 3. Strict Mathlib4 & Lean Reservoir Standards (`BP001`–`BP008`)

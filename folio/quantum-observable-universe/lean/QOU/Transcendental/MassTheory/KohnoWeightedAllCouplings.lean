@@ -65,7 +65,7 @@ theorem weighted_trace_word_kz_eq_jimbo (c : ℂ) (f : ℕ → ℂ) (ℓ : List 
         jimboEnd (qC κ) (qC_ne_zero κ) m (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod) := by
   -- both sides read through the coordinate bridge, to use continuity of the entries in `κ`
   simp only [kzEnd, jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe]
-  rw [← AlgEquiv.apply_symm_apply toEnd (wdiag f), trace_toEnd_mul, trace_toEnd_mul]
+  rw [← AlgEquiv.apply_symm_apply toEnd (wdiag f)]; erw [trace_toEnd_mul, trace_toEnd_mul]
   have key : (fun κ : ℂ => (toEnd.symm (wdiag (N := m + 1) f) *
         kzHeckeC m c κ (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod).trace) =
       (fun κ : ℂ => (toEnd.symm (wdiag (N := m + 1) f) *
@@ -81,7 +81,7 @@ theorem weighted_trace_word_kz_eq_jimbo (c : ℂ) (f : ℕ → ℂ) (ℓ : List 
       have h := weighted_trace_kz_eq_jimbo c κ (by simpa using hκ) f
         (ℓ.map (Hecke.σ ℂ (qC κ) (qC κ)⁻¹ m)).prod
       simp only [kzEnd, jimboEnd, AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe] at h
-      rwa [← AlgEquiv.apply_symm_apply toEnd (wdiag f), trace_toEnd_mul, trace_toEnd_mul] at h
+      rw [← AlgEquiv.apply_symm_apply toEnd (wdiag f)] at h; erw [trace_toEnd_mul, trace_toEnd_mul] at h; exact h
   exact congrFun key κ
 
 end AllCouplings

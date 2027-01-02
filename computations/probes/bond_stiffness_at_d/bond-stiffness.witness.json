@@ -1,4 +1,5 @@
 {
+ "scriptFile": "bond_stiffness_probe.py",
  "id": "bond-stiffness-at-d",
  "prereg": "PREREGISTRATION.md",
  "rows": {

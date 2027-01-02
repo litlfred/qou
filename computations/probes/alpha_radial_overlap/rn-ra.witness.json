@@ -1,4 +1,5 @@
 {
+ "scriptFile": "rn_ra_probe.py",
  "id": "alpha-radial-rn-ra",
  "prereg": "PREREGISTRATION-rn-ra.md",
  "data": {

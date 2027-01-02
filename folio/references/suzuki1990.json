@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "suzuki1990",
+  "type": "article-journal",
+  "title": "New Type of Dipole Vibration in Nuclei",
+  "author": [
+    {
+      "family": "Suzuki",
+      "given": "Y."
+    },
+    {
+      "family": "Ikeda",
+      "given": "K."
+    },
+    {
+      "family": "Sato",
+      "given": "H."
+    }
+  ],
+  "container-title": "Progress of Theoretical Physics",
+  "volume": "83",
+  "issue": "2",
+  "page": "180-184",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1143/ptp.83.180",
+  "note": "Checked against Crossref (doi:10.1143/ptp.83.180) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

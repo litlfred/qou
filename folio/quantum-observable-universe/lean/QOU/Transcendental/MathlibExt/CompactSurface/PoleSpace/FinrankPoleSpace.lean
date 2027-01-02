@@ -19,6 +19,8 @@ namespace CompactSurface
 variable {X : Type u} [TopologicalSpace X] [ChartedSpace ℂ X] [T2Space X] [IsManifold 𝓘(ℂ) 1 X]
   [CompactSpace X] [ConnectedSpace X]
 
+-- the module structure on `Mero X` is only found up to unfolding of its field structure
+set_option backward.isDefEq.respectTransparency false in
 /-- **The space of functions with one pole of order at most `m` has dimension at most `m + 1`.** -/
 theorem finrank_poleSpace (P : X) (m : ℕ) :
     FiniteDimensional ℂ (poleSpace P m) ∧ Module.finrank ℂ (poleSpace P m) ≤ m + 1 := by

@@ -17,6 +17,6 @@ variable {R : Type*} [CommRing R]
 lemma hasDerivAt_cos_mul (k r : ℝ) :
     HasDerivAt (fun r => Real.cos (k * r)) (-Real.sin (k * r) * k) r := by
   have h := (Real.hasDerivAt_cos (k * r)).comp r ((hasDerivAt_id r).const_mul k)
-  simpa using h
+  simpa [Function.comp_def] using h
 
 end QOU.Nuclear.FccContinuumPressureRadius

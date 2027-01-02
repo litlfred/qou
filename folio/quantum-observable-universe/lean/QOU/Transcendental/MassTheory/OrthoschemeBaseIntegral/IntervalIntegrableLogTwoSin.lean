@@ -1,5 +1,8 @@
 import QOU.Transcendental.MassTheory.OrthoschemeBaseIntegral.AeSinNeZero
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `OrthoschemeBaseIntegral`, step 3 of 12: `intervalIntegrable_log_two_sin`
 
@@ -22,7 +25,7 @@ endpoints, and the constant `log 2` splits off almost everywhere. -/
 theorem intervalIntegrable_log_two_sin (a b : ℝ) :
     IntervalIntegrable (fun t => Real.log (2 * Real.sin t)) volume a b := by
   have hbase : IntervalIntegrable (fun t => Real.log 2 + Real.log (Real.sin t)) volume a b :=
-    (intervalIntegral.intervalIntegrable_const).add intervalIntegrable_log_sin
+    (intervalIntegrable_const).add intervalIntegrable_log_sin
   have hae : ∀ᵐ t : ℝ, Real.log 2 + Real.log (Real.sin t) = Real.log (2 * Real.sin t) := by
     filter_upwards [ae_sin_ne_zero] with t ht
     exact (Real.log_mul two_ne_zero ht).symm

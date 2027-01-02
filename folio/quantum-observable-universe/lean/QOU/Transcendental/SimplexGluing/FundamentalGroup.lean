@@ -129,7 +129,7 @@ theorem exists_universal_cocycle (hc : 1 ≤ c) (hV : c < Fintype.card V)
         rw [this]
         exact has t p q
     refine MonoidHom.ext fun x => ?_
-    obtain ⟨δ, hδ⟩ := pathClass_surjective (Iso.inv x)
+    obtain ⟨δ, hδ⟩ := pathClass_surjective (Groupoid.inv x.asHom)
     have hx : loop r (pathClass δ) = x := by rw [hδ]; exact loop_inv r hr x
     have := hall _ _ δ
     have hb : a' b = 1 := by

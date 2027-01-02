@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pmns_charged_lepton_z3_equivariance_probe.py",
  "generator_independent": false,
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P5",
  "q0": "1.10997858275138080759166909561",

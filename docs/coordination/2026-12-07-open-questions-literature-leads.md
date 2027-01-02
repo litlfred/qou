@@ -4,7 +4,7 @@ Requested by the owner on 2026-12-07 01:00Z: *"Having sibling research all of th
 
 ## 1. What was inventoried
 
-- `folio/quantum-observable-universe/appendix-standard-model/sm-open-problems.md` (12 rows) and its sibling ledger `eightfold-way/eightfold-open-problems.md`.
+- `folio/meqou-annexes/appendix-standard-model/sm-open-problems.md` (12 rows) and its sibling ledger `eightfold-way/eightfold-open-problems.md`.
 - `docs/coordination/research-queue.md` (stale since 2026-12-01; no open question that is not also a bean).
 - Open beans (1,898 todo or in progress; 374 have GAP, OPEN, Tension, Research or Derive in the title) and the 197 open issues.
 - Handover bean `qou-cohd` §2, §6, §8D, §8G and §8I (branch `cat/cat-harness/beans`).

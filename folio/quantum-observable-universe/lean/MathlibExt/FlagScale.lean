@@ -36,6 +36,8 @@ theorem sS_pow_zero {X : AffineSimplicial.{u}} (r : ℕ) (y : SC X k 0) : (sS 0 
   | zero => simp
   | succ r ih => rw [pow_succ, Module.End.mul_apply, h, ih]
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false in
 /-- **The sum over the faces at the cone points.** -/
 theorem sum_cones [DecidableEq F] (h : Flags Γ ε v p q) (hε : ∀ x, ε x = 1 ∨ ε x = -1) {γ : F → Γ} (hv : ∀ x, v (h.r 3 x) = γ x • v x)
     (hq : ∀ x j, j ≠ 2 → q (h.r 3 x) j = γ x • q x j) (hs : ∀ (γ : Γ) {n : ℕ} (w : Fin (n + 1) → Y), str (fun j => γ • w j) = γ • str w)

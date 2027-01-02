@@ -1,4 +1,5 @@
 {
+ "scriptFile": "capacity_probe.py",
  "id": "coulomb-capacity-radius",
  "prereg": "PREREGISTRATION-capacity.md",
  "data": {

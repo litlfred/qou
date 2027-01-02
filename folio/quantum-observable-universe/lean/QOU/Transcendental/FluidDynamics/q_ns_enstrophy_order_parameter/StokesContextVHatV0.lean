@@ -19,6 +19,6 @@ open QOU.QInteger
 /-- In `stokesContext`, the initial amplitudes are the given `a`, independent of `q`. -/
 theorem stokesContext_v_hat_v₀ (q : ℝ) (hq : 1 < q) (a : ℕ → ℝ) (k : ℕ) :
     (stokesContext q hq a).v_hat k (stokesContext q hq a).v₀ = a k := by
-  simp [stokesContext]
+  first | rfl | simp [stokesContext] | (unfold stokesContext; simp)
 
 end QOU.FluidDynamics.EnstrophyOrderParameter

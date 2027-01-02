@@ -1,0 +1,361 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:23:24.262391+00:00",
+  "commitSha": "68ffd6f2762dee040b03ee48df04c461ef55672b",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact polynomial-ring verification of Stage-T2 Lean module"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_under_1e105",
+      "computed": "1.4256260806627828943e-139",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Independent python-flint (150 dps) vs mpmath (140 dps) cross-certification"
+    },
+    {
+      "name": "flint_ball_radius_under_1e105",
+      "computed": "4.4078905872618199062e-149",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "python-flint rigorous arb interval enclosure"
+    },
+    {
+      "name": "th229_geometric_coulomb_matches_fadeev_within_1sigma",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "beta2=0.240: dEC=63.29457 keV, K_alpha=7574.986 (0.728255s vs Fadeev 5900+-2300)"
+    },
+    {
+      "name": "th229_constructive_q_enhancement_and_1e4x_leap",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Fadeev balanced K_q=-162960.73 vs pure Coulomb -40317.003 (4.04x constructive); leaps over Yb+ E3/E2: geom_coul=19618.5x, fadeev_bal=61763.7x"
+    },
+    {
+      "name": "clock_ladder_redshift_cancellation_exact_1e125",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "max_redshift_cancel_err=6.20493e-139; strict tightening H(2.28e-15) -> Yb_E3E2(3.79e-20) -> Th229(6.13646e-25) yr^-1"
+    },
+    {
+      "name": "anti_fit_and_honest_non_retirement",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "selected='none', fitted_parameters=0, fake_retirements=0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 2,
+  "computation": "th229-nuclear-clock-and-optical-clock-q-drift",
+  "scriptFile": "th229_nuclear_clock_and_optical_clock_q_drift_probe.py",
+  "scriptHash": "66135960fd5b",
+  "scriptCommitSha": "68ffd6f2762dee040b03ee48df04c461ef55672b",
+  "precisionMetadata": {
+    "compute_dps": 140,
+    "output_dps": 105,
+    "guard_digits": 35,
+    "truncation_bound": "1e-105"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/th229_nuclear_clock_and_optical_clock_q_drift_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/th229_nuclear_clock_and_optical_clock_q_drift_probe.py --write"
+  },
+  "description": "Certified 105-dps dual FLINT+mpmath witness for Th-229 VUV nuclear clock (8.3557 eV, JILA/PTB 2024) prolate-rotor Coulomb amplification and unified optical/microwave atomic-clock Reeb-clock drift (dq/q_0) sensitivity ladder using #21857 kappa_alpha and #21820 a_C(q_0). selected=none, fitted_parameters=0, fake_retirements=0.",
+  "parameters": {
+    "work_dps": 140,
+    "out_dps": 105,
+    "flint_dps": 150,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "anti_fit_declaration": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "comparison_boundary_isolated": true
+    },
+    "lean_companion_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/Th229NuclearClockAndOpticalClockQDriftBridge.lean",
+    "lean_commring_symbolic_verification": {
+      "defects_by_theorem": {
+        "nuclear_clock_coulomb_amplification_cleared": 0,
+        "nuclear_clock_differential_q_elasticity_cleared": 0,
+        "two_clock_ratio_common_redshift_cancellation": 0,
+        "prolate_rotor_coulomb_shift_cleared": 0
+      },
+      "total_defects": 0
+    },
+    "precision_certification": {
+      "work_dps": 140,
+      "output_dps": 105,
+      "flint_dps": 150,
+      "certified_quantity_count": 31,
+      "max_dual_engine_rel_diff": "1.4256260806627828943e-139",
+      "max_flint_rel_ball_radius": "4.4078905872618199062e-149",
+      "max_two_clock_redshift_cancellation_err": "6.2049258254928093859e-139"
+    },
+    "q0_proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "frozen_qou_elasticities": {
+      "kappa_alpha_FormC_21857": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+      "kappa_mu_full": "-20.99698540389890963458389463074624840655320743402129026438893067508826796681371034968",
+      "kappa_Xq_TypeB": "20.78707170653658309301454192516338464305210649428398560076581234528391306314212559280",
+      "aC_QOU_21820_MeV": "0.7371457253506225686368479110956765200495110063459112880024249183784503262357586190300",
+      "r0_fcc_21820_fm": "1.172060153430234596184035211626708487248250567391644214844329265880512898335745393920"
+    },
+    "part1_th229_geometric_coulomb_and_q_elasticity": {
+      "R0_QOU_fm_105dps": "7.17070289901174268020794433164699596948700231193683917982162460673083382975353376324462415993081532960674",
+      "r20_QOU_fm2_105dps": "30.851388039537246445811046344449157360169273588225874282435216025150406241651080750516153767479140373794",
+      "EC0_QOU_MeV_105dps": "965.103832137914670597074045853222047218031114528053779665379548131631719273808037179502023264386924589688",
+      "prolate_rotor_arms": {
+        "beta2_0p230_low": {
+          "beta2_ground": "0.230",
+          "delta_beta2_sq": "0.0018138881",
+          "delta_r2_quad_fm2_105dps": "0.0222661607518777976291473479515529898691016585797138391567802029246740801789836639682103751140003159288819",
+          "delta_r2_vol_fm2_105dps": "-0.0117661607518777976291473479515529898691016585797138391567802029246740801789836639682103751140003159288819",
+          "positive_sign_criterion_3quad_gt_5tot": true,
+          "Delta_E_C_keV_105dps": "44.7290086299622667166850852264449959478276308962003905811272273925914070764213579878277758488607227916423",
+          "K_alpha_Th229_105dps": "5353.09178311908769000457579513609510389251132636327334035448094093738056222629917957542181892431833920166",
+          "pull_vs_Fadeev2020_5900pm2300_sigma": "-0.237786",
+          "K_q_pure_coulomb_105dps": "-36579.7654054687806138502137047502118178664680047591325675835082852875646957197983522567024330826639204753",
+          "K_q_balanced_strong_KXq_eq_minus_Ka_105dps": "-147854.86815283703530945399974649991426508922713506398553988451390695908578753838465781458084105545565095",
+          "constructive_enhancement_ratio": "4.0419851"
+        },
+        "beta2_0p240_canonical": {
+          "beta2_ground": "0.240",
+          "delta_beta2_sq": "0.0019750464",
+          "delta_r2_quad_fm2_105dps": "0.0242444396844642938268220650663412517289273257881194165487814685909494710455474299540438110882120642250207",
+          "delta_r2_vol_fm2_105dps": "-0.0137444396844642938268220650663412517289273257881194165487814685909494710455474299540438110882120642250207",
+          "positive_sign_criterion_3quad_gt_5tot": true,
+          "Delta_E_C_keV_105dps": "63.2945711559999292929284532574269639385364282020898969929569394810793312211221213785812824575932053365503",
+          "K_alpha_Th229_105dps": "7574.9867736676341810840648712748791626008872780860429959225974354429440767897682957841115146910462380622",
+          "pull_vs_Fadeev2020_5900pm2300_sigma": "0.728255",
+          "K_q_pure_coulomb_105dps": "-51762.8410564703705483976142791627137949604540557577451735950321474232588365500775562116626483664723228214",
+          "K_q_balanced_strong_KXq_eq_minus_Ka_105dps": "-209224.634296765684714527484565964199427400527985232727735169520149055038210573530833881018327229035672113",
+          "constructive_enhancement_ratio": "4.0419851"
+        },
+        "beta2_0p250_high": {
+          "beta2_ground": "0.250",
+          "delta_beta2_sq": "0.0021430625",
+          "delta_r2_quad_fm2_105dps": "0.0263069006992885132669510254626098651572562128777337419149104476898323253532415689605510102953689932997187",
+          "delta_r2_vol_fm2_105dps": "-0.0158069006992885132669510254626098651572562128777337419149104476898323253532415689605510102953689932997187",
+          "positive_sign_criterion_3quad_gt_5tot": true,
+          "Delta_E_C_keV_105dps": "82.6501576193157902766715390769613560990626211380172547414602563392901457549590874668136616879738786280502",
+          "K_alpha_Th229_105dps": "9891.43048721824648029459603575999445785004518520127093470637846162959540048359779991657524006486894112958",
+          "pull_vs_Fadeev2020_5900pm2300_sigma": "1.7354",
+          "K_q_pure_coulomb_105dps": "-67592.0050330464962248406489205714924519307799387137455500751314930540888982667516199093871281304427848419",
+          "K_q_balanced_strong_KXq_eq_minus_Ka_105dps": "-273205.879851074276647476436824554624383852735254557586619615590486559329034588895996163048897920640375028",
+          "constructive_enhancement_ratio": "4.0419851"
+        }
+      },
+      "fadeev2020_5900_benchmark": {
+        "K_q_pure_coulomb_105dps": "-40317.0027035317408272139145304772185735059945799039177456357708877059241821736344406685",
+        "K_q_balanced_strong_105dps": "-162960.7257720975810759997118889411879675134228961794327901540637248810112547121754381885",
+        "constructive_enhancement_ratio": "4.0419851"
+      }
+    },
+    "part2_world_clock_q_drift_ladder": {
+      "measured_atomic_clocks": [
+        {
+          "clock_pair": "H_1S2S_over_Cs",
+          "reference": "Fischer et al. PRL 92, 230802 (2004); Matveev et al. PRL 110, 230801 (2013)",
+          "dK_alpha": "-2.83",
+          "dK_mu": "1",
+          "dK_Xq": "-0.009",
+          "Delta_K_q_QOU_105dps": "-1.84557453213997167207943599599635809494712306007525508053324135700806633089870380762675",
+          "sigma_dR_over_R_yr_inv": "4.2e-15",
+          "bound_abs_qdot_over_q0_yr_inv_105dps": "0.00000000000000227571410791523887973782570757672281575704171098987475172568266118648114048965507185144563005102481752036",
+          "bound_abs_qdot_over_q0_short": "2.27571e-15"
+        },
+        {
+          "clock_pair": "Sr_over_Cs",
+          "reference": "Schwarz et al. PRL 125, 251302 (2020); Lange et al. PRL 126, 011102 (2021)",
+          "dK_alpha": "-2.77",
+          "dK_mu": "1",
+          "dK_Xq": "-0.009",
+          "Delta_K_q_QOU_105dps": "-2.25557794946402327371211987257748235162684503885393898981089326434066894970046958159965",
+          "sigma_dR_over_R_yr_inv": "3.0e-17",
+          "bound_abs_qdot_over_q0_yr_inv_105dps": "0.0000000000000000133003605604180887260497123938741391687064733246354325226406469640076419099417823421690388006998745826055",
+          "bound_abs_qdot_over_q0_short": "1.33004e-17"
+        },
+        {
+          "clock_pair": "Al_plus_over_Hg_plus",
+          "reference": "Rosenband et al. Science 319, 1808 (2008)",
+          "dK_alpha": "2.948",
+          "dK_mu": "0",
+          "dK_Xq": "0",
+          "Delta_K_q_QOU_105dps": "-20.14483457118840202688586780268590514486367322399266940917529704694187533712675836120182",
+          "sigma_dR_over_R_yr_inv": "7.9e-17",
+          "bound_abs_qdot_over_q0_yr_inv_105dps": "0.00000000000000000392160083126160720929124025787724028958058334493265551297338255744193318791886777167143089542269861392834",
+          "bound_abs_qdot_over_q0_short": "3.9216e-18"
+        },
+        {
+          "clock_pair": "Yb_plus_E3_over_Sr",
+          "reference": "BACON Nature 591, 564 (2021); Filzinger et al. PRL 130, 253001 (2023)",
+          "dK_alpha": "-6.01",
+          "dK_mu": "0",
+          "dK_Xq": "0",
+          "Delta_K_q_QOU_105dps": "41.06867563529250209687383497087594637741881820766483824597813271781569564997687169295215",
+          "sigma_dR_over_R_yr_inv": "2.2e-18",
+          "bound_abs_qdot_over_q0_yr_inv_105dps": "0.0000000000000000000535688080019172259663835965721448000634045185069088030391123863487971563924400446933428088530791594820735",
+          "bound_abs_qdot_over_q0_short": "5.35688e-20"
+        },
+        {
+          "clock_pair": "Yb_plus_E3_over_Yb_plus_E2",
+          "reference": "Lange et al. PRL 126, 011102 (2021); Filzinger et al. PRL 130, 253001 (2023)",
+          "dK_alpha": "-6.95",
+          "dK_mu": "0",
+          "dK_Xq": "0",
+          "Delta_K_q_QOU_105dps": "47.49206250670264385578588237064689306540112920853088615799467926602647001120453548519425",
+          "sigma_dR_over_R_yr_inv": "1.8e-18",
+          "bound_abs_qdot_over_q0_yr_inv_105dps": "0.0000000000000000000379010703050844048727493621790361312678816272863138934779017524866767585254032965004959127647227172843081",
+          "bound_abs_qdot_over_q0_short": "3.79011e-20"
+        }
+      ],
+      "projected_th229_nuclear_clock_1e_19": {
+        "Th229_Sr87_QOU_geom_pure_coulomb": {
+          "description": "Projected 10^-19/yr Th-229/Sr-87 (QOU #21820 geometric K_alpha, K_Xq = 0)",
+          "Delta_K_q_105dps": "-51762.4310530530464967959815952861326707037743337789664896857544955159262339312757904376897483664723228214",
+          "projected_bound_abs_qdot_over_q0_yr_inv_105dps": "0.00000000000000000000000193190308039254678839621790575274420494042482145245317839146421567490608409951468605207683641924165394426",
+          "projected_bound_short": "1.9319e-24",
+          "sensitivity_leap_over_Yb_E3_E2": "19618.5"
+        },
+        "Th229_Sr87_Fadeev5900_pure_coulomb": {
+          "description": "Projected 10^-19/yr Th-229/Sr-87 (Fadeev 2020 K_alpha = 5900, K_Xq = 0)",
+          "Delta_K_q_105dps": "-40316.5927001144167756122818466006374492493148579251390617264932357985915795548326748945271",
+          "projected_bound_abs_qdot_over_q0_yr_inv_105dps": "0.00000000000000000000000248036833727062962472318990762148157732467815717788429177450373113402162424582953083182572586258772806674",
+          "projected_bound_short": "2.48037e-24",
+          "sensitivity_leap_over_Yb_E3_E2": "15280.4"
+        },
+        "Th229_Sr87_Fadeev5900_balanced_strong": {
+          "description": "Projected 10^-19/yr Th-229/Sr-87 (Fadeev K_alpha = +5900, K_Xq = -5900 constructive QOU)",
+          "Delta_K_q_105dps": "-162960.3157686802570243980792050646068432567431742006541062447860729736786520933736724145271",
+          "projected_bound_abs_qdot_over_q0_yr_inv_105dps": "0.000000000000000000000000613646331797420617110857059248056646328864853898482535342786442893753215235862717665280891090755169764903",
+          "projected_bound_short": "6.13646e-25",
+          "sensitivity_leap_over_Yb_E3_E2": "61763.7"
+        },
+        "Th229_Sr87_QOU_geom_balanced_strong": {
+          "description": "Projected 10^-19/yr Th-229/Sr-87 (QOU geometric K_alpha, K_Xq = -K_alpha constructive QOU)",
+          "Delta_K_q_105dps": "-209224.224293348360662925851882087618303143848263253949051260242497147705607954729068107045427229035672113",
+          "projected_bound_abs_qdot_over_q0_yr_inv_105dps": "0.00000000000000000000000047795612739274565817262876962009544749092302797314514271113357352625167452184816750829320595029111961428",
+          "projected_bound_short": "4.77956e-25",
+          "sensitivity_leap_over_Yb_E3_E2": "79298.2"
+        }
+      }
+    },
+    "tier2_and_comparison_boundary": {
+      "policy_note": "Published JILA/PTB 2024 Th-229 VUV isomer spectroscopy, Thielking 2018 delta<r^2>, Fadeev-Berengut-Flambaum 2020 K_alpha benchmark, and world optical/microwave atomic-clock drift bounds are isolated strictly from Tier-1 QOU differential-q elasticity algebra.",
+      "th229_jila_ptb_2024": {
+        "Z": 90,
+        "A": 229,
+        "E_iso_eV": "8.355733554021",
+        "nu_iso_kHz": "2020407384335",
+        "delta_r2_tot_fm2": "0.0105",
+        "delta_r2_tot_unc_fm2": "0.0013",
+        "Q0_m_over_Q0_g": "1.01700",
+        "Q0_m_over_Q0_g_unc": "0.00004",
+        "beta2_ground_arms": {
+          "beta2_0p230_low": "0.230",
+          "beta2_0p240_canonical": "0.240",
+          "beta2_0p250_high": "0.250"
+        },
+        "Fadeev2020_K_alpha_ref": "5900",
+        "Fadeev2020_K_alpha_unc": "2300",
+        "projected_frac_stability_yr_inv": "1e-19"
+      },
+      "atomic_clock_comparisons": [
+        {
+          "clock_pair": "H_1S2S_over_Cs",
+          "reference": "Fischer et al. PRL 92, 230802 (2004); Matveev et al. PRL 110, 230801 (2013)",
+          "dK_alpha": "-2.83",
+          "dK_mu": "1",
+          "dK_Xq": "-0.009",
+          "sigma_dR_over_R_yr_inv": "4.2e-15"
+        },
+        {
+          "clock_pair": "Sr_over_Cs",
+          "reference": "Schwarz et al. PRL 125, 251302 (2020); Lange et al. PRL 126, 011102 (2021)",
+          "dK_alpha": "-2.77",
+          "dK_mu": "1",
+          "dK_Xq": "-0.009",
+          "sigma_dR_over_R_yr_inv": "3.0e-17"
+        },
+        {
+          "clock_pair": "Al_plus_over_Hg_plus",
+          "reference": "Rosenband et al. Science 319, 1808 (2008)",
+          "dK_alpha": "2.948",
+          "dK_mu": "0",
+          "dK_Xq": "0",
+          "sigma_dR_over_R_yr_inv": "7.9e-17"
+        },
+        {
+          "clock_pair": "Yb_plus_E3_over_Sr",
+          "reference": "BACON Nature 591, 564 (2021); Filzinger et al. PRL 130, 253001 (2023)",
+          "dK_alpha": "-6.01",
+          "dK_mu": "0",
+          "dK_Xq": "0",
+          "sigma_dR_over_R_yr_inv": "2.2e-18"
+        },
+        {
+          "clock_pair": "Yb_plus_E3_over_Yb_plus_E2",
+          "reference": "Lange et al. PRL 126, 011102 (2021); Filzinger et al. PRL 130, 253001 (2023)",
+          "dK_alpha": "-6.95",
+          "dK_mu": "0",
+          "dK_Xq": "0",
+          "sigma_dR_over_R_yr_inv": "1.8e-18"
+        }
+      ]
+    },
+    "upstream_witness_hashes": {
+      "quantum_pressure_wronskian_21857": {
+        "commitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+        "sha256": "582171f33555253f9bc74c8feec5d154df8fbb652d1ab6628b694177db9c1590"
+      },
+      "target5_n44_21820": {
+        "commitSha": "2b415f39aa65a16377419255d874c93a6389d9e8",
+        "sha256": "b79a94cc4c4ba9a79c8ceaec113e05619ca93dfeaf4a2e15d88493d55b6bcf2d"
+      },
+      "th229_coupled_drift_legacy": {
+        "commitSha": "9798d20453b79452a5333b9a48d982d837f74d03",
+        "sha256": "868812da1f7319ab6e85fc7228cc6ba1743414f884d53e35500c86db1df391b8"
+      },
+      "master_atlas_80dps": {
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "sha256": "e1c475bbed388387e9f453f360ec79ec21b8c8028d8b5dba4194a3d81ed94900"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357",
+  "q0AnchorReason": "Proton anchor q_0=1.1099785827... fixes #21857 Form C kappa_alpha=-6.83339, coupled kappa_mu=-20.9970 and kappa_Xq=+20.7871, and #21820 a_C(q_0) & r0_fcc"
+}

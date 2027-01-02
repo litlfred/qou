@@ -140,5 +140,6 @@
   }
  ],
  "q0Anchor": "independent",
- "q0AnchorReason": "evaluates at fixed q = 0.15, 0.27 test points, not the substrate anchor"
+ "q0AnchorReason": "evaluates at fixed q = 0.15, 0.27 test points, not the substrate anchor",
+ "scriptFile": "aomega_m3_pretzel_block_orthogonality_probe.py"
 }

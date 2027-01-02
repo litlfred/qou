@@ -42,6 +42,7 @@ theorem isTerminal_gauge_iff_of_base (h𝓑 : ∀ b : 𝓑, Nonempty (Limits.IsT
 
 variable (𝓑 R)
 
+set_option backward.isDefEq.respectTransparency false in
 /-- **The Descartes theorem over any Hopf algebra.** `R` is a commutative ring and `𝓑` any category.
 
 (1) A morphism of `𝓑` lifts exactly when the bialgebras have a map, and its lifts are gauge equivalent

@@ -1,0 +1,284 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T19:05:04.419765+00:00",
+  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "assertions": [
+    {
+      "name": "sympy_and_24dim_h4_algebra_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exhaustive 256-subset FKP deck-group census + exact 24-dim H_4(q) Ocneanu Markov-trace certification (8/8 checks)"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "1.8853364683759093618e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Dual 120-dps python-flint (flint.arb) vs 115-dps mpmath agreement across all 5 patches, 6 pin arms, F33 bound, and saddle benchmark"
+    },
+    {
+      "name": "flint_arb_rigorous_ball_radii_sub_1e95",
+      "computed": "4.1222709429988553750e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "source": "Rigorous python-flint Arb ball error radii across all certified quantities"
+    },
+    {
+      "name": "fixed_newton_pin_residuals_sub_1e105",
+      "computed": "4.1581639062579596874e-112",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact proton/shifted-pin equation residuals after 14 fixed central-difference Newton steps"
+    },
+    {
+      "name": "connected_axis_window_bound_and_chirality_all_patches",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ProtonMuonSeamFKPCoveringAndAxisBridge Theorems 4-6 (Delta_axis(V^3) > 1.6e-5 and 0 < kappa_- < kappa_+ across all 5 patches)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 19,
+  "computation": "proton-muon-seam-fkp-covering-and-axis",
+  "scriptFile": "proton_muon_seam_fkp_covering_and_axis_probe.py",
+  "scriptHash": "9a960dc73f94",
+  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 60,
+    "guard_digits": 55,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/proton_muon_seam_fkp_covering_and_axis_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/proton_muon_seam_fkp_covering_and_axis_probe.py"
+  },
+  "description": "Certified 85-dps dual-engine (120-dps flint.arb + 115-dps mpmath + exact SymPy 24-dim H_4(q)) audit of the F31/F33 proton-muon-tau seam: complete SL_2(F_2)-invariant subgroup uniqueness of Rule M vs Rule T (ratio 4/2 = 2), mod-2 pure-braid period 3 & 12 canonical tetrahedra of M_{V^3}, connected H_4(q) braid-axis covariance kappa_M(V^3, L_axis^{+-1}) & perfect-square shift Delta_axis(V^3), and 6-arm muon/Form-C alpha^-1 triangulation obstruction.",
+  "data": {
+    "lean_companion": "QOU.MassTheory.ProtonMuonSeamFKPCoveringAndAxisBridge",
+    "anti_fit_contract": {
+      "fitted_parameters": 0,
+      "free_parameters": 0,
+      "selected": "none",
+      "fake_retirements": 0,
+      "measurement_based_gates": 0,
+      "numerical_quadrature_calls": 0,
+      "mp_findroot_calls": 0,
+      "working_dps_mpmath": 115,
+      "working_dps_flint": 120,
+      "output_dps": 85,
+      "sympy_defects": {
+        "fkp_256_subset_subgroup_classification_defect": 0,
+        "fkp_quarter_lattice_freeness_and_orbifold_defect": 0,
+        "h4_braid_axis_commutator_defect": 0,
+        "h4_type_b_disconnected_zero_covariance_defect": 0,
+        "h4_tr_v3_and_tr_laxis_closed_forms_defect": 0,
+        "h4_connected_axis_covariance_closed_forms_defect": 0,
+        "h4_perfect_square_conditional_shift_and_h4_scaling_defect": 0,
+        "rep21_borromean_cube_h4_scaling_defect": 0
+      },
+      "global_max_mpmath_vs_flint_rel_diff": "1.8853364683759093618e-115",
+      "global_max_flint_arb_radius": "4.1222709429988553750e-112",
+      "max_pin_residual": "4.1581639062579596874e-112"
+    },
+    "f31_fkp_covering_and_twelve_tetrahedra_verdict": {
+      "verdict": "RULE_M_VS_RULE_T_UNIQUELY_FORCED_BY_SL2_F2_SUBGROUP_LATTICE_ZERO_VOLUME_COUNTERTERM_REMAINS_PREMISE",
+      "fkp_deck_group": "D = F_2^2 x <-I> (order 8), exact 4 SL_2(F_2)-invariant subgroups of orders (1, 2, 4, 8)",
+      "rule_m_uniqueness": "H_M = <-I> (order 2) is the UNIQUE minimal smooth SL_2(F_2)-invariant quotient of P_w preserving all 4 punctures (1 braid axis + 3 colour strands)",
+      "rule_t_uniqueness": "H_T = F_2^2 (order 4) is the UNIQUE smooth SL_2(F_2)-invariant quotient of P_w collapsing all 4 punctures into 1 colourless puncture",
+      "covering_ratio": "deg(P_w -> T_w) / deg(P_w -> M_w) = |H_T| / |H_M| = 4 / 2 = 2 identically for every pseudo-Anosov 3-braid word w",
+      "pure_braid_period_and_12": "ord_{SL_2(F_2)}(RL) = 3 forces V^3 = (RL)^3 as minimal pure-braid power, giving 2 * (2 * 3) = 12 canonical regular ideal tetrahedra of M_{V^3} (each touching all 4 distinct cusps), vs 2 for muon 4_1 and 4 for tau m023 (all 1-cusp)",
+      "honest_open_premise": "Per ProtonConstantNoGo, why each 4-distinct-cusp Rule-M tetrahedron contributes -m_e (while 1-cusp Rule-T tetrahedra contribute 0) remains isolated in zero-instance RuleMFourCuspVacuumPremise (fake_retirements = 0)."
+    },
+    "f33_universal_lepton_connector_bound": {
+      "monodromy_family": "R^{2g-3} L for g >= 2 (trace 2g - 1, Rule-T tetrahedra 2g - 2, mod-2 image always V_2 != I)",
+      "v3_regular_tet_85dps": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136",
+      "v8_regular_oct_85dps": "3.663862376708876060218414059729536443096597497126688537065992478487052079105019077917",
+      "gueritaud_futer_ratio_bound_v8_over_v3_85dps": "3.609924308522294908442346328532256558910196371408677492976972640242938984400544093073"
+    },
+    "connected_h4_axis_and_muon_gap_verdict": {
+      "verdict": "PROTON_SIDE_CONNECTED_AXIS_SHIFT_OBSTRUCTED_BY_FORM_C_ALPHA_TRIANGULATION_AND_SCALE",
+      "exact_connected_covariance": "kappa_M(V^3, L_axis^{+-1}) = q^{+-3} * h^6 * [3]_q^2 * (q^2 + q^{-2}) / [2]_q^5 (strictly nonzero, vs 0 for disconnected Type-B D_1 = sigma_0^2)",
+      "exact_perfect_square_conditional_shift": "Delta_axis(V^3; q) = (h^3 * [3]_q / ([2]_q * (q^2 + q^{-2})))^2 = h^4 * Delta_axis(V; q) (bar-even, chirality-independent)",
+      "smooth_41_saddle_benchmark_ppb_85dps": "216.314836198637249085022983335909890958572426219119272276199782170845811721894663791",
+      "summary": "Replacing disconnected Type-B by the true connected 4-strand braid-axis closure V^3 * L_axis (L12n2208, complement M_{V^3}) yields the exact bar-even perfect-square shift Delta_axis(V^3; q_0) = 4.5795e-5 (45,861 ppb). In F_Bor(q) this overshoots m_mu by 188x (-39,772 ppb, -1,788 sigma); as a per-tetrahedron counterterm 12*Delta_axis (-2.16 sigma) or 12*kappa_- (+0.55 sigma) it moves q_0 by +11 to +14 ppb and blows up Form-C 1/alpha from -0.157 sigma to +488 to +635 sigma (just as Type-B blows up Form-C 1/alpha to +520.1 sigma). Holding q_0 fixed at c = 12 leaves Form-C 1/alpha at -0.157 sigma and localizes the +211.206 ppb muon tension strictly to the muon-side readout (where the smooth 4_1 saddle benchmark E(ln q_0) = 216.315 ppb is the sole surviving scale) or to Form-C's underived terms / muonium hyperfine theory."
+    },
+    "five_patch_connected_axis_sweep": [
+      {
+        "patch": "q_1105",
+        "q_85dps": "1.105",
+        "delta_axis_V3_85dps": "0.00003520286045769785037089382738723564068859477753745143205229234395094862179391139848139",
+        "delta_axis_V1_85dps": "0.02199183504082655325548142419314874302150551580800188669223715604467328750999308206732",
+        "kappa_pos_V3_85dps": "0.00004965781012702133860282042383617928582581278552949558267664117727944042319480501989029",
+        "kappa_neg_V3_85dps": "0.0000272780860748655113852954837498653249585055515254021661490956312424171145838460308875",
+        "twelve_delta_axis_V3_85dps": "0.0004224343254923742044507259286468276882631373304494171846275081274113834615269367817767",
+        "twelve_kappa_neg_V3_85dps": "0.00032733703289838613662354580499838389950206661830482599378914757490900537500615237065",
+        "window_bound_gt_1p6e_5": "1"
+      },
+      {
+        "patch": "q_0_proton_anchor",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "delta_axis_V3_85dps": "0.00004579502891635326705332077680346174538864228094392451509474576536491221800045799393363",
+        "delta_axis_V1_85dps": "0.02397353462355083367950835476840495295783753421984695218839584910548904544875467616849",
+        "kappa_pos_V3_85dps": "0.00006574279069419262150587158123805494060167505217362846874144781167776805658382829686491",
+        "kappa_neg_V3_85dps": "0.00003515284999443119919083661566906134950807097827860830926505691897299577930211490428974",
+        "twelve_delta_axis_V3_85dps": "0.0005495403469962392046398493216415409446637073713270941811369491843789466160054959272036",
+        "twelve_kappa_neg_V3_85dps": "0.0004218341999331743902900393880287361940968517393432997111806830276759493516253788514769",
+        "window_bound_gt_1p6e_5": "1"
+      },
+      {
+        "patch": "q_1120",
+        "q_85dps": "1.12",
+        "delta_axis_V3_85dps": "0.00007499620382348795046228983759546172664431390893106260197602061644684390462484989774682",
+        "delta_axis_V1_85dps": "0.0281736388691349833949955993414455217705269493089801179177711366593622746199205021614",
+        "kappa_pos_V3_85dps": "0.0001115651805266842636196363031291691969032084665710340224035459818795710787535606024851",
+        "kappa_neg_V3_85dps": "0.00005652239249458425562711211827711898403894297805573579900430144000639024664588085687254",
+        "twelve_delta_axis_V3_85dps": "0.0008999544458818554055474780511455407197317669071727512237122473973621268554981987729619",
+        "twelve_kappa_neg_V3_85dps": "0.0006782687099350110675253454193254278084673157366688295880516172800766829597505702824704",
+        "window_bound_gt_1p6e_5": "1"
+      },
+      {
+        "patch": "q_1150",
+        "q_85dps": "1.15",
+        "delta_axis_V3_85dps": "0.0002615979065520885093462194113041703687209902859980932505813851150426445640875940130327",
+        "delta_axis_V1_85dps": "0.0422967257905672304739342279362002391724362524591775647955622082257037893283142009207",
+        "kappa_pos_V3_85dps": "0.0004338047248745096710998752806153696259904398530483562570687184738675915993227828397545",
+        "kappa_neg_V3_85dps": "0.000187545753800070866264004520953588869678677382044125802847699873153907039100890607306",
+        "twelve_delta_axis_V3_85dps": "0.003139174878625062112154632935650044424651883431977119006976621380511734769051128156392",
+        "twelve_kappa_neg_V3_85dps": "0.002250549045600850395168054251443066436144128584529509634172398477846884469210687287672",
+        "window_bound_gt_1p6e_5": "1"
+      },
+      {
+        "patch": "q_1190",
+        "q_85dps": "1.19",
+        "delta_axis_V3_85dps": "0.0009596413655234767236870909413376661538016424419895421831500207401672218244872220666417",
+        "delta_axis_V1_85dps": "0.06419570053344274316246892502814442426004414006209165755577692268800169914774244543311",
+        "kappa_pos_V3_85dps": "0.001846905763832168248021737685181801940635426633855515265608054498535873922472391805091",
+        "kappa_neg_V3_85dps": "0.0006503736962207732240128017432067196555515370714712994198677407156360843566098991462025",
+        "twelve_delta_axis_V3_85dps": "0.0115156963862817206842450912960519938456197093038745061978002488820066618938466647997",
+        "twelve_kappa_neg_V3_85dps": "0.00780448435464927868815362091848063586661844485765559303841288858763301227931878975443",
+        "window_bound_gt_1p6e_5": "1"
+      }
+    ],
+    "six_arm_pin_and_alpha_triangulation": [
+      {
+        "arm": "bare_proton_c12",
+        "description": "Bare proton pin (c = 12, exact FKP factor 2)",
+        "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "dq_vs_q0_ppb_85dps": "0.0",
+        "mmu_over_me_85dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748544",
+        "mmu_rel_error_ppb_85dps": "211.2058644586770057185850133093863443135857218496173818651713242098419240527665363975",
+        "mmu_pull_sigma_85dps": "9.493624758758610779654326668682273522728484779583750804419912532207380233663991503248",
+        "alpha_inv_form_c_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "alpha_inv_rel_error_ppb_85dps": "-0.02411219923942256846660638745329403692434004100869935736205082977306397891163546695182",
+        "alpha_inv_pull_sigma_85dps": "-0.1573447292918652913497666220491687985668033081398224469193536380863696433763439621397"
+      },
+      {
+        "arm": "exact_muon_pin",
+        "description": "Exact muon pin (q_mu solving Vol(4_1)/hbar^2 = m_mu/m_e)",
+        "q_85dps": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159",
+        "dq_vs_q0_ppb_85dps": "11.61406034261978578800469246710268908675002436695433872904412444666828911644296950558",
+        "mmu_over_me_85dps": "206.7682827",
+        "mmu_rel_error_ppb_85dps": "6.284456221900093201849185608123437279840080864815157348029291750144288785154771373711e-107",
+        "mmu_pull_sigma_85dps": "2.824839610229592178948479505620083252116723589232523777787614966249156672433307240551e-108",
+        "alpha_inv_form_c_85dps": "137.0360100493403826849606044220646097644446220391638866399391663742482962504310580292",
+        "alpha_inv_rel_error_ppb_85dps": "79.33930097187020421109228724928775670774823883590253457720623962528945875275452840411",
+        "alpha_inv_pull_sigma_85dps": "517.7304944135695525915268861792592677161506612685685317321070617262110027632973809937"
+      },
+      {
+        "arm": "type_b_disconnected",
+        "description": "Disconnected Type-B counterterm 12 - (-1/3 tr_M(P_1) 8G)",
+        "q_85dps": "1.109978595702802917592311108081164763982804370202507986291787360452580721878049038023",
+        "dq_vs_q0_ppb_85dps": "11.66817298212822702378918040215713502865704616985596071490407744842337546479593019349",
+        "mmu_over_me_85dps": "206.7682824965280909557990936570018617372649871073829743814798504163444050101697177127",
+        "mmu_rel_error_ppb_85dps": "-0.9840576435962289217339335104065020746657147992965371259218549141136252339115579104799",
+        "mmu_pull_sigma_85dps": "-0.04423302370526106659630394310059456802013413600402611947470773804126745267114752887642",
+        "alpha_inv_form_c_85dps": "137.0360101000125734866427310777392577305237417974449994093387962314210828504294935414",
+        "alpha_inv_rel_error_ppb_85dps": "79.70907381335715052592511559420074926168788961862920657610597284644651877000836978957",
+        "alpha_inv_pull_sigma_85dps": "520.1434558803163205275113932252630353236878571147304188681629087071633092162562864174"
+      },
+      {
+        "arm": "connected_12_delta_axis",
+        "description": "Connected 12 * Delta_axis(V^3; q) per-tetrahedron counterterm",
+        "q_85dps": "1.109978598572926016468288036001068190677731482807483628412477880831707654669023393035",
+        "dq_vs_q0_ppb_85dps": "14.25391935910930712084336574074549447387924708343537199881302392000561530793469112235",
+        "mmu_over_me_85dps": "206.768272773721440316317723488194637053628359326257834339627844820596299185302350966",
+        "mmu_rel_error_ppb_85dps": "-48.00677565275190185884251851430776351209566904073519277325508154841727884135478508548",
+        "mmu_pull_sigma_85dps": "-2.157886643409496147067783774553559052320378731665298294604218195829282097616081446424",
+        "alpha_inv_form_c_85dps": "137.0360125213588102727567878624413758361748297990398432137889386324954623819002358865",
+        "alpha_inv_rel_error_ppb_85dps": "97.37849098350254580756178358576959865208718536648429971138295137664605810784206910015",
+        "alpha_inv_pull_sigma_85dps": "635.4456576320360375172591131350559442761447544387518542205950220181857255184066646883"
+      },
+      {
+        "arm": "connected_12_kappa_neg",
+        "description": "Connected 12 * kappa_M(V^3, L_axis^-1) counterterm",
+        "q_85dps": "1.109978594896198097912616891892434359827454247974568704369572365667024918649408197347",
+        "dq_vs_q0_ppb_85dps": "10.9414879521519666066306161780875817529880459554238819407510963384953065148436662547",
+        "mmu_over_me_85dps": "206.7682852289764269096676289938388912457545345937779168982020566185783806165599662966",
+        "mmu_rel_error_ppb_85dps": "12.23096885985631697174142507518032665168417494864748933090876989044393686545129417388",
+        "mmu_pull_sigma_85dps": "0.5497774841107973106508345415751640292595169384561308818736039957862086883253445775709",
+        "alpha_inv_form_c_85dps": "137.036009419529738707855277870510526409273461450128684260270894839301447667485920634",
+        "alpha_inv_rel_error_ppb_85dps": "74.74335065400064848735401085482372803475040760719706030212850693481455331435775551328",
+        "alpha_inv_pull_sigma_85dps": "487.7395113670407275176433584004415934023870802028700426113953070317850438397120003239"
+      },
+      {
+        "arm": "connected_axis_conditioned_fbor",
+        "description": "Connected axis-conditioned trace tr_M(V^3 | L_axis) in F_Bor(q)",
+        "q_85dps": "1.109981023254727251623560554891334675385151464367190903510369088830260317422178671902",
+        "dq_vs_q0_ppb_85dps": "2198.694086866601677204638129070519872498915372468644476453661244560788374948292683178",
+        "mmu_over_me_85dps": "206.7600592035063098871199241180302908606542437741271169494658647159667592957156737704",
+        "mmu_rel_error_ppb_85dps": "-39771.55677024981588279101168793108782615151967349125028127577534521306097942568821539",
+        "mmu_pull_sigma_85dps": "-1787.716629063068017407800428197638988207875189757184898725061746356674844418745561861",
+        "alpha_inv_form_c_85dps": "137.0380581053787122313139539099930434757358780811298399786374801796455560539337597262",
+        "alpha_inv_rel_error_ppb_85dps": "15024.72628417044459723128153598193496593021984588392517763689882039187996542692018373",
+        "alpha_inv_pull_sigma_85dps": "98044.20851010625304542428538302265408943243475428469702286569740743113970284410584532"
+      }
+    ],
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "note": "Pure Stage-T2 algebraic and dual-engine audit with zero measured constants in any derivation or pass/fail assertion; CODATA 2022 mass ratios and alpha^-1 enter strictly in the diagnostic comparison table.",
+      "sources": {
+        "CODATA_2022_NIST": {
+          "citation": "CODATA 2022 (E. Tiesinga et al., NIST / Rev. Mod. Phys. 97, 025002, 2025): m_p/m_e, m_mu/m_e, alpha^-1 = 137.035999177(21)",
+          "role": "Diagnostic comparison boundary for the 6-arm muon/alpha^-1 triangulation audit; zero measured values enter any derivation or pass/fail gate"
+        },
+        "FKP_2010_and_Gueritaud_2006": {
+          "citation": "D. Futer, E. Kalfagianni, J. Purcell, IMRN 2010 (arXiv:0808.2716); F. Gueritaud & D. Futer, Geom. Topol. 10 (2006) 1239",
+          "role": "Exact 4-punctured-torus common cover (degrees 2 vs 4) and canonical layered triangulation of M_{V^3} (12 regular ideal tetrahedra) and T_{R^{2g-3}L}"
+        },
+        "PDG_2024_tau": {
+          "citation": "Particle Data Group (PDG 2024, Phys. Rev. D 110, 030001): m_tau/m_mu = 16.8170(15) comparison target for F33 bound v_8/v_3 = 3.609924",
+          "role": "Comparison target only for the universal F33 Guéritaud-Futer bound"
+        }
+      }
+    }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "muon": "1.109978595642739046681795129380001752700065561029011556974045769999095081429031077159"
+  },
+  "q0AnchorReason": "evaluates both canonical proton and muon q0 pins for the F31/F33 proton-muon seam triangulation audit"
+}

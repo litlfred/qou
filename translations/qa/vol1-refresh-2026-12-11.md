@@ -1,6 +1,6 @@
 # Translation QA report: MEQOU Vol I refresh, 2026-12-11
 
-Scope: the four Vol I chapters in `folio/quantum-observable-universe/meqou-volumes.ts`
+Scope: the four Vol I chapters in `folio/meqou-foundations/meqou-volumes.ts`
 (`quantum-universes`, `quantum-observable-universes`, `models-of-qous`, `lifting-and-descent`),
 into the five non-source UN languages (ar, es, fr, ru, zh; en is the source).
 Process: cat-harness `translation-refresh` / `translation-manager` skills.

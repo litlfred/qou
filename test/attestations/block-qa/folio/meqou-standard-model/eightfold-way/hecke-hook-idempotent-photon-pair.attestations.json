@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/hecke-hook-idempotent-photon-pair",
+    "path": "folio/meqou-standard-model/eightfold-way/hecke-hook-idempotent-photon-pair"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ea375cd7d8aa",
+          "ts": "8ae5d3519fad",
+          "lean": "f9c15d9b39a3",
+          "lean_statement": "d80e9e8523c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb2a25c34a8fd37e4d49e62cd1101c25d423f8eb",
+        "evidence": "Items 1 to 3 unchanged and proved by the declarations named there. The identification of e with the (2,1) block is now a reference to prop:hook-block-of-three-strands, proved as hook_block."
+      },
+      {
+        "field_hash": {
+          "md": "2ec46fab5e86",
+          "ts": "8ae5d3519fad",
+          "lean": "f9c15d9b39a3",
+          "lean_statement": "d80e9e8523c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "8d20ae98d27c4db588ea0d93338fe463a08c65c0",
+        "evidence": "Merged main: its wording edits are kept; the block sentence links the proved theorem."
+      },
+      {
+        "field_hash": {
+          "md": "e14090e5c438",
+          "ts": "8931b6bc40e2",
+          "lean": "f9c15d9b39a3",
+          "lean_statement": "d80e9e8523c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

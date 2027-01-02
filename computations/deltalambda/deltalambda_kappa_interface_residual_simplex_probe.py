@@ -119,8 +119,13 @@ def qint(n, q):
 
 
 def C(n, k):
-    from math import comb
-    return comb(n, k)
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 
 # --- ρ_grad(A) = [A]_q!/[2]_q! : ρ_grad(2)=1, ρ_grad(3)=[3]_q, ρ_grad(4)=[3][4] --

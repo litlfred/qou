@@ -4,6 +4,8 @@ Released under Apache 2.0 license.
 -/
 import BraidKnotOctonion.QuantumGLNotRootOfUnity
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Hecke action on the highest-weight spaces is dense (G3.4c)
 
@@ -50,9 +52,9 @@ theorem exists_rhoGL_restrict_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter
   obtain ⟨x, hx⟩ := hwRes_surjective (d := d) q hq hgen m (Pi.single μ f)
   refine ⟨x, fun v hv => ?_, fun ν hν w hw => ?_⟩
   · have := congrArg (fun g => ((g μ) ⟨v, hv⟩ : Tensor L d (m + 1))) hx
-    simpa only [Pi.single_eq_same] using this
+    exact this.trans (by rw [Pi.single_eq_same])
   · have := congrArg (fun g => ((g ν) ⟨w, hw⟩ : Tensor L d (m + 1))) hx
-    simpa only [Pi.single_eq_of_ne hν, LinearMap.zero_apply, ZeroMemClass.coe_zero] using this
+    exact this.trans (by rw [Pi.single_eq_of_ne hν]; rfl)
 
 /-- **Density**, in coordinates on the Matrix highest-weight spaces. -/
 theorem exists_jimbo_restrict_eq (q : L) (hq : q ≠ 0) (hgen : GenericParameter.NotRootOfUnity q)

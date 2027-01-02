@@ -27,11 +27,11 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- The homomorphism `c ↦ exp (c H)` from the additive group of complex numbers. -/
 noncomputable def cartanExp (H : A) : Multiplicative ℂ →* A where
-  toFun c := exp ℂ (c.toAdd • H)
+  toFun c := exp (c.toAdd • H)
   map_one' := by simp
   map_mul' c d := by
     rw [toAdd_mul, add_smul]
-    exact exp_add_of_commute (((Commute.refl H).smul_left _).smul_right _)
+    exact exp_add_of_commute_of_mem_ball (𝕂 := ℝ) (((Commute.refl H).smul_left _).smul_right _) (by simp [expSeries_radius_eq_top]) (by simp [expSeries_radius_eq_top])
 
 /-- **Abelianisation along a path.** For every level `n` let `a n` be continuous on `[0, 1]`, and
 let the ordered products of the connection `a n (t) dt · H` converge to `mi n`. Then

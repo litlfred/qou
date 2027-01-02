@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-tannaka-krein-equivalence",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:tannaka-krein-equivalence",
+  "kind": "proof",
+  "title": "Proof of Tannaka--Krein reconstruction over a commutative ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-tannaka-krein-equivalence",
+    "papers/meqou-foundations/blocks/prop-two-fibre-functors"
+  ],
+  "leanRef": "qou:MathlibExt.FibreCoend.tannaka_krein_equivalence",
+  "leanVerified": true,
+  "text": "tannaka-krein-equivalence-proof.md",
+  "provenance": "authored"
+}

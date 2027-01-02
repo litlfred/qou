@@ -106,7 +106,7 @@ theorem coef_colActH (χ : ℕ → R) (l : ℕ) (a b : Fin (n + 1) → ℕ) (y :
 
 theorem finite_coef (y : Fock R n ⊗[R] Fock R n) :
     {p : (Fin (n + 1) → ℕ) × (Fin (n + 1) → ℕ) | pairCoef p.1 p.2 y ≠ 0}.Finite :=
-  ((rowBasis R n).repr y).finite_support
+  ((rowBasis R n).repr y).support.finite_toSet.subset fun _ hp => Finsupp.mem_support_iff.2 hp
 
 /-! ### One weight -/
 
@@ -268,8 +268,8 @@ theorem move_left (hI : I.IsPrime) (hq : q * qi = 1) (hu : ∀ r, IsUnit (qintOf
   have h2 : (qintOf q qi (ev (p + 1) (up p (dn (p + 1) a)) + 1) *
       (q ^ ev p b * qi ^ ev (p + 1) b)) * pairCoef a b y ∉ I :=
       fun h3 => (hI.mem_or_mem h3).elim (fun h4 => hI.ne_top
-        (I.eq_top_of_isUnit_mem h4 ((hu _).mul (((isUnit_of_mul_eq_one _ _ hq).pow
-          _).mul ((isUnit_of_mul_eq_one _ _ ((mul_comm _ _).trans hq)).pow _))))) h
+        (I.eq_top_of_isUnit_mem h4 ((hu _).mul (((IsUnit.of_mul_eq_one (a := _) _ hq).pow
+          _).mul ((IsUnit.of_mul_eq_one (a := _) _ ((mul_comm _ _).trans hq)).pow _))))) h
   constructor
   · intro h3
     rw [if_pos h3, zero_mul, add_zero] at h1
