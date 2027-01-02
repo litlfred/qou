@@ -13,8 +13,8 @@ trivially--> need to prove".
 
 ## Answer
 
-1. **The q-ILP can allow exchanges, with a condition on the separate pieces of the closed braid** (section 1). It is the
-   factoring part of the Gröbner–Shirshov (GS) test that `def:confined-particle` already uses.
+1. **The q-ILP can allow exchanges, with a condition on the separate pieces of the closed braid** (section 1). It is
+   modelled on the factoring part of the Gröbner–Shirshov (GS) test that `def:confined-particle` already uses.
 2. **An unbound state passes through trivially** (section 1a). If no piece holds strands of both nucleons, no strand has
    changed its nucleon (Lean). If the word itself factors, the braid is what each nucleon's strands do alone.
 3. **There was a problem, and the condition removes it.** Without it a state can come apart into two pieces that are not
@@ -44,9 +44,10 @@ does not move leaves a link that does not split. So for a pair only the factorin
 | | Third constraint |
 |---|---|
 | Today | When the pairs are removed, the strands of each particle still close to a confined link, as the definition of a confined particle asks. |
-| Proposed | When the pairs are removed, the closed braid falls into separate pieces that cannot be split further. Each piece holds all the strands of one or more particles. A piece with one particle closes to its confined link, as the definition of a confined particle asks. A piece with several particles is called *bound*. In a bound piece strands may be exchanged: it is enough that, after some crossings between strands of different particles are removed from the word, what is left satisfies the constraints with every particle closing on its own. |
+| Proposed | When the pairs are removed, the closed braid falls into separate pieces that cannot be split further. Each piece holds all the strands of one or more particles. A piece with one particle closes to its confined link, as the definition of a confined particle asks. A piece with several particles is called *bound*. In a bound piece strands may be exchanged: it is enough that, after some crossings (possibly none) between strands of different particles are removed from the full word, what is left, with the same active pairs, satisfies all the constraints with every particle closing on its own. |
 
-For two nucleons: either each closes as today, or the closed braid does not split.
+For two nucleons: either each closes as today, or the closed braid does not split and removing some crossings between them
+leaves two nucleons.
 
 To remove a crossing is to delete its letter from the word. Which particle a strand belongs to is fixed at the start of the
 word and carried along it. A strand of a pair belongs to no particle, so its crossings cannot be removed in this way. The
@@ -167,8 +168,9 @@ determinant, and both contain the two loops that moved. So none of these 128 wor
 
 The grid has step 0.02. The paper's value q ≈ 1.11 is inside all three ranges. At higher q other exchanges pass. One swap passes
 between about 1.24 and 1.36. Of the 2016 words with a loop of three, which do not split either, 224 pass at 1.36 and 1.40
-and 112 from 1.44 to 1.48, and none at 1.52. Pairs that are only linked pass up to about 1.46. In this set no joined pair was
-found above about 1.50; single nucleons last up to 1.515. This agrees with the pair window of the audit of 28 November.
+and 112 from 1.44 to 1.50, and none at 1.51. Pairs that are only linked pass up to about 1.46. In this set no joined pair was
+found above about 1.50; single nucleons last up to 1.515. So some exchange pairs last slightly
+longer than the bonded pairs of the audit of 28 November, which end at 1.4937.
 
 **Proton–neutron and neutron–neutron.** The rows do not tell them apart. The trace separates isospin 0, which only a proton and
 a neutron can have, from isospin 1, which all pairs can have. Put both nucleons in the

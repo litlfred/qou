@@ -71,8 +71,9 @@ variable {n p : ℕ} {N R : Type*} [Preorder R]
 
 /-- The proposed constraint. `closes` is the constraint of today that concerns only the word: the strands of each
 particle close to a confined link. `other` stands for the constraints that are kept: positivity of the word and a colour
-singlet on the active strands. `bound w` stands for: each separate piece of the closed braid of `w` holds whole
-particles, and some piece holds more than one. A state that does not close particle by particle must be bound, and must
+singlet on the active strands. `bound w` stands for: after the pairs are removed, each separate piece of the
+closed braid of `w` holds whole particles, each piece with one particle closes to its confined link, and some piece holds
+more than one particle. A state that does not close particle by particle must be bound, and must
 close after some crossings between particles are removed. The theorems below hold for every predicate `bound`. -/
 def Allowed (home : Fin (totalStrands n p) → Option N) (bound closes : BraidWord (totalStrands n p) → Prop)
     (other : State n p → Prop) (s : State n p) : Prop :=
