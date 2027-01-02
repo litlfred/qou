@@ -515,6 +515,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
   { id: "baranovsky-ginzburg1996" },
 
+  // ── Bogopolski–Sviridov 2008 ──────────────────────────────────
+  { id: "bogopolski-sviridov2008" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
@@ -3582,6 +3585,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kadison1999" },
   { id: "jones1983" },
   { id: "lin1977" },
+  { id: "lin-zheng2006" },
+  { id: "isidro-labastida-ramallo1993" },
+  { id: "birman-kofman2009" },
+  { id: "petrou-hikami2024" },
   { id: "vandaele1994" },
   { id: "abramsky-heunen2012" },
   { id: "podles1987" },
@@ -3641,6 +3648,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garside1969" },
   { id: "birman-ko-lee1998" },
   { id: "dehornoy2015" },
+  { id: "dehornoy2004" },
   { id: "gaiotto-moore-neitzke2013" },
   { id: "etnyre-ghrist2000" },
   { id: "bralic1980" },
@@ -5136,6 +5144,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bozejko-speicher1994" },
   { id: "gross-nesme-vogts-werner2012" },
   { id: "jones-lim2023" },
+  { id: "majid1998-braided-reconstruction" },
   { id: "suarez-alvarez-vivas2015" },
   { id: "przytycki1999" },
   // 2026-12-27: Lean -- Ref: keys with no entry (check-citation-keys.py), bean qou-m8gh, range t-z.

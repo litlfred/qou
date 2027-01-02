@@ -282,6 +282,8 @@ export default chapter({
         "network-prefers-swaps-proof",
         "no-spectator-free-bond",
         "no-spectator-free-bond-proof",
+        "braid-on-allowed-states",
+        "braid-on-allowed-states-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",

@@ -572,7 +572,9 @@ theorem jimboTrace_eq_wenzl (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
     (n : ℕ) (x : Hecke K q q⁻¹ n) :
     jimboTrace d q hq n x = SeminormalRep.wtraceW q hq hq2 (wenzlWeight d (q ^ 2)) n x :=
   SeminormalRep.eq_wenzlWtrace_of_markov q hq hq2 (gen_of_notRootOfUnity hq2) (NeZero.ne d)
-    (jimboMarkov q hq (levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)))
+    (jimboMarkov q hq (levelBracket_ne_zero_of_gen
+      (SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2))
+      (NeZero.ne d)))
     n x
 
 end FieldCase
@@ -626,7 +628,9 @@ theorem jimbo_eq_zero_iff_wenzl (q : L) (hq : q ≠ 0) (hq2 : GenericParameter.N
     jimbo d q hq m x = 0
       ↔ ∀ y, SeminormalRep.wtraceW q hq hq2 (wenzlWeight d (q ^ 2)) m (x * y) = 0 := by
   have hL : levelBracket d (q ^ 2) ≠ 0 :=
-    levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)
+    levelBracket_ne_zero_of_gen
+      (SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2))
+      (NeZero.ne d)
   have hc : (levelBracket d (q ^ 2) ^ (m + 1))⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ hL)
   rw [jimbo_eq_zero_iff_qtr]
   refine forall_congr' fun y => ?_
@@ -652,13 +656,15 @@ variable {L : Type*} [Field L] [LinearOrder L] [IsStrictOrderedRing L] [NeZero d
 
 theorem wenzlWeight_eq_zero_of_rows (q : L) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (μ : YoungDiagram) (h : d < μ.colLen 0) : wenzlWeight d (q ^ 2) μ = 0 :=
-  (wenzlWeight_eq_zero_iff (pow_ne_zero 2 hq) (gen_of_notRootOfUnity hq2)
-    (levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)) μ).mpr h
+  have hgu := SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2)
+  (wenzlWeight_eq_zero_iff (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 hq)) hgu
+    (isUnit_levelBracket_of_gen hgu (NeZero.ne d)) μ).mpr h
 
 theorem wenzlWeight_ne_zero_of_rows (q : L) (hq : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
     (μ : YoungDiagram) (h : μ.colLen 0 ≤ d) : wenzlWeight d (q ^ 2) μ ≠ 0 :=
-  wenzlWeight_ne_zero_of_le_rows (pow_ne_zero 2 hq) (gen_of_notRootOfUnity hq2)
-    (levelBracket_ne_zero_of_gen (gen_of_notRootOfUnity hq2) (NeZero.ne d)) μ h
+  have hgu := SeminormalRep.gen_of_genericUnits ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2)
+  wenzlWeight_ne_zero_of_le_rows (isUnit_iff_ne_zero.mpr (pow_ne_zero 2 hq)) hgu
+    (isUnit_levelBracket_of_gen hgu (NeZero.ne d)) μ h
 
 /-- **Every block with more than `d` rows acts by zero.** -/
 theorem jimbo_eq_zero_of_rowCap_blocks_vanish (q : L) (hq : q ≠ 0)

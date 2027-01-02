@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-five-one-and-ten-one-thirty-two-share-every-skein-value",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:five-one-and-ten-one-thirty-two-share-every-skein-value",
+  "kind": "proposition",
+  "title": "The knots 5_1 and 10_132 have the same value for every HOMFLY–PT skein rule",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-theorem",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-five-one-and-ten-one-thirty-two-share-every-skein-value"
+  ],
+  "cites": [
+    "references/livingston-moore-knotinfo",
+    "references/petrou-hikami2024",
+    "references/freyd-etal1985",
+    "references/jones1987"
+  ],
+  "tags": [
+    "skein-relation",
+    "homfly",
+    "jones-polynomial",
+    "torus-knot",
+    "hyperbolic-knot",
+    "markov-moves",
+    "classical"
+  ],
+  "leanRef": "qou:BraidKnotOctonion.FiveOneTenOneThirtyTwo.Skein.skein_value",
+  "text": "five-one-and-ten-one-thirty-two-share-every-skein-value.md",
+  "provenance": "authored"
+}

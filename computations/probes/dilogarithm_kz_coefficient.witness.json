@@ -67,10 +67,10 @@
  "scope": "scope-(b) for T2b (invariant: conjugation invariance of the trace and flatness) and T3b (invariant: at-most-logarithmic growth of iterated integrals of dlog forms at punctures)",
  "scriptFile": "dilogarithm_kz_coefficient_probe.py",
  "scriptHash": "bd719d8bfcc4",
- "scriptCommitSha": "unknown",
- "commitSha": "5fe7411d459dbe76208cf50d7e036bd350db2ac4",
+ "scriptCommitSha": "17d59659cb91048e3f4947d614d93f5d3a3ae3af",
+ "commitSha": "0036bcd169bffcae8c00e494c13912d4ebd0f9ec",
  "engine": "python",
- "computedAt": "2026-12-31T22:29:57.314977+00:00",
+ "computedAt": "2027-01-02T19:22:08.556761+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

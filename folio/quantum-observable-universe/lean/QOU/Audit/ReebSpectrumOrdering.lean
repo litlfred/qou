@@ -50,7 +50,8 @@ theorem cpow_shift {q : ℝ} (hq : 1 < q) (ρ : ℂ) (k : ℤ) :
   have hl := log_ofReal_ne hq
   rw [cpow_eq_exp h0, cpow_eq_exp h0, shift, mul_add, exp_add]
   have : (Real.log q : ℂ) * (2 * Real.pi * I * k / (Real.log q : ℂ)) = k * (2 * Real.pi * I) := by
-    field_simp
+    rw [mul_div_cancel₀ _ hl]
+    ring
   rw [this, exp_int_mul_two_pi_mul_I, mul_one]
 
 theorem neg_shift (q : ℝ) (ρ : ℂ) (k : ℤ) : -shift q ρ k = shift q (-ρ) (-k) := by
@@ -74,7 +75,7 @@ theorem xpow_shift {q X : ℝ} (hq : 1 < q) (hX : 0 < X) (ρ : ℂ) (k : ℤ) :
   rw [cpow_eq_exp hX, cpow_eq_exp hX, shift, mul_add, exp_add]
   congr 2
   push_cast
-  field_simp
+  rw [mul_div_assoc', mul_div_assoc', mul_comm (Real.log X : ℂ), mul_assoc]
 
 /-- Symmetric partial sums `f 0 + Σ_{1 ≤ k ≤ K} (f k + f (-k))`. -/
 noncomputable def symmSum (f : ℤ → ℂ) (K : ℕ) : ℂ :=
@@ -124,7 +125,8 @@ theorem not_tendsto_symmSum (A : ℂ) (hA : A ≠ 0) (t : ℝ) (L : ℂ) :
     have := hinc.const_mul (2 * A)⁻¹
     simp only [mul_zero] at this
     refine this.congr fun K => ?_
-    field_simp
+    have h2A : (2 : ℂ) * A ≠ 0 := mul_ne_zero (by norm_num) hA
+    rw [← mul_assoc, inv_mul_cancel₀ h2A, one_mul]
   have hr : Filter.Tendsto (fun K : ℕ => Real.cos (((K + 1 : ℕ) : ℝ) * (2 * Real.pi * t)))
       Filter.atTop (nhds 0) := by
     have := (Complex.continuous_re.tendsto 0).comp hc

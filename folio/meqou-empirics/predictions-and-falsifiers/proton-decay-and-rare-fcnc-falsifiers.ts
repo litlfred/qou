@@ -24,5 +24,10 @@ export default prose({
       date: "2026-12-30",
       body: "Integrated PR #21914 (QOU.StandardModel.RareFCNCNa62Belle2AndGIMBridge; witness computations/standard_model/rare-fcnc-na62-belle2-and-gim.witness.json): exact 3-generation GIM & Grossman-Nir bound, NA62 2024 K+ -> pi+ nu nubar 8.369e-11 (-1.54 sigma), KOTO 2024 K_L -> pi0 nu nubar 3.040e-11 (72.4x below bound), Belle II B+ -> K+ nu nubar, and B_s -> mu+ mu-.",
     },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "The rare-decay thresholds tested one version of the quark mixing matrix but were worded as a test of the model; the page now gives the range over all 32 versions and says what each result would exclude. Table: computations/standard_model/every-version-quark-seesaw-kaon.witness.json. Note: docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md.",
+    },
   ],
 });

@@ -159,7 +159,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "proves pure N_H = 1 SM cannot reverse the -19.48% Weinberg running sign, whereas H_d-coupled kappa_d "
                                   "at zero-fit SO(10) y_b = y_t unification tan(beta) = y_t(M_Z)/y_b(M_Z) collapses m_3 3.6x to 52.818 meV "
                                   "(+5.36% vs NuFIT 6.0; Sum m_nu = 61.87 meV passing Planck and DESI 2024); conditional on SeesawTwoLoopThresholdRGQuarantinePremise"),
-    "mk_over_mpi_charged_core": ("Conditional", FLAVOR_CLOSURE_LEAN, "theorem dashen_violation_sign_threshold_iff",
+    # 2027-01-02: Conditional -> Selected. The core has one ingredient, the pair (3, 4), and that is the selected one.
+    "mk_over_mpi_charged_core": ("Selected", "docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md", "The pair (3, 4) was kept because it came closest",
                                  "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): "
                                  "uniquely characterized in N^2 by pair rules 1 and 2 (lowest channel [2]_q, highest channel [6]_q) and proved by the Urech/FLAG Dashen-violation sign-threshold theorem "
                                  "(FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; "
@@ -170,7 +171,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "(mk_over_mpi_charged_core), the short-distance EM addend A_K2 and O(hbar_q^3) jet choice remain honestly Selected/quarantined"),
     "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
                     "m_K/m_pi error; inherits the selection of the short-distance EM addend A_K2"),
-    "ckm_vub_vus_framed": ("Conditional", FLAVOR_CLOSURE_LEAN, "theorem ribbon_framing_vub_strict_imag_and_leading_lift",
+    # 2027-01-02: Conditional -> Selected. The factor q0 on the 2-3 down step is one of three versions and nothing derives
+    # it; the Lean theorem only says that it raises |V_ub|. The row also uses the measured m_u, m_d, m_s.
+    "ckm_vub_vus_framed": ("Selected", "docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md", "Nothing derives the factor on the 2-3 down step",
                            "q_0-framed Bring-surface and 4-loop QCD CKM closure (zero fitted parameters, selected = none): "
                            "exact Hodge-dual skew-Cayley SU(3) lift resolves both legacy -3.41 sigma |V_ub| and -9.24% |V_us| outliers "
                            "(pure Bring 3B zero-mass: |V_us| = 0.22567 +0.97 sigma, |V_ub| = 0.003787 +0.61 sigma, J_CP -0.51 sigma; "
@@ -722,7 +725,7 @@ CONJECTURES: dict[str, list[str]] = {
     # now def:muon-lepton-relation.
     # m_tau_over_m_e left this map on 2027-01-01 (Selected); it named conj:lepton-equipartition, now def:lepton-equipartition.
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
-    "ckm_vub_vus_framed": ["conj:common-scale-skew-cayley-ckm-texture"],
+    # ckm_vub_vus_framed left this map on 2027-01-02 (Selected); it named conj:common-scale-skew-cayley-ckm-texture.
     "theta_h2s": ["rem:core-valence-koszul-hybridization-and-bond-angles-comparison"],
     "delta_m_np_strong_type_b": ["ident:type-b-higgs-pole-split"],
     "m_n_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
@@ -804,7 +807,6 @@ ROWS["beta_tm_rows"] = ("Selected", "folio/meqou-empirics/observations/beta-tran
 
 NOT_YET: dict[str, str] = {
     "neutrino_seesaw_2loop_nh2": "minimal N_H = 2 vacuum-ratio leaf SeesawTwoLoopThresholdRGQuarantinePremise (zero global instances)",
-    "mk_over_mpi_charged_core": "minimal h = 5 ladder premise A_K1 in FlavorAndKaonClosureQuarantinePremise (zero global instances)",
     "mb_twostage_sweedler": "two-stage Sweedler doublet-rung leaf in FlavorAndKaonClosureQuarantinePremise (zero global instances)",
     "vsepr": "Row-2 Coulson-Bent core-valence leaf Row3CoreValenceOrthogonalityPremise (zero global instances)",
     "mu_p_mu_n": "formal Lean leaf NucleonMagneticCurrentLeaf (Cluster2BCQEDKashaevAndStructuralDischargeBridge; one-body q-CG + Miyazawa MEC bypass proved)",

@@ -19,9 +19,12 @@ Here `t` is an automorphism of the identity functor.
   pair `X ⊗ X', Y`. Then the meeting of `X` and `X'` to the power `j - k` commutes with the meeting
   of `X'` and `Y`.
 * `force_one_clock`: so `j = k` when no other number of meetings commutes with it.
+* `force_one_number`: the same for two strands `V` and `W` that act on each other by a force.
+* `OnClock`: the weight of a face is `f` turns backwards; `OnClock.pair`: it counts `-f` meetings on every pair.
 * `bound_clocks`: three strands bound by their crossing scales stay bound under `a`, `b`, `l` turns
   only if `v ^ (2 (a - l)) = 1` and `w ^ (2 (b - l)) = 1`.
 * `bound_one_clock`: so `a = b = l` when neither scale has finite order.
+* `one_clock`: all items of `prop:one-clock` in one statement.
 -/
 
 open CategoryTheory MonoidalCategory BraidedCategory MathlibExt MathlibExt.CategoricalTime
@@ -129,6 +132,32 @@ theorem force_one_clock (t : Aut (𝟭 C)) (j k : ℤ) (X X' Y : C)
   sub_eq_zero.1 (hf _ (separate_clocks_commute t j k X X' Y h₁ h₂ _
     (sideBySide_commute_meetingLast X X' Y)))
 
+/-- **Two strands that act by a force share one number.** Let `t` count `a` meetings of `V` with
+`V`, `b` of `W` with `W`, and `k` between a pair of equal strands and the other strand. If no
+number of meetings of equal strands but zero commutes with a meeting of `V` and `W`, then
+`a = k` and `b = k`. -/
+theorem force_one_number (t : Aut (𝟭 C)) (a b k : ℤ) (V W : C)
+    (ha : evalAt (V ⊗ V) t = meetingAut V V ^ a * sideBySide V V (evalAt V t, evalAt V t))
+    (hb : evalAt (W ⊗ W) t = meetingAut W W ^ b * sideBySide W W (evalAt W t, evalAt W t))
+    (hv : evalAt ((V ⊗ V) ⊗ W) t =
+      meetingAut (V ⊗ V) W ^ k * sideBySide (V ⊗ V) W (evalAt (V ⊗ V) t, evalAt W t))
+    (hw : evalAt ((W ⊗ W) ⊗ V) t =
+      meetingAut (W ⊗ W) V ^ k * sideBySide (W ⊗ W) V (evalAt (W ⊗ W) t, evalAt V t))
+    (fv : ∀ n : ℤ, Commute (sideBySide (V ⊗ V) W (meetingAut V V ^ n, 1)) (meetingLast V V W) →
+      n = 0)
+    (fw : ∀ n : ℤ, Commute (sideBySide (W ⊗ W) V (meetingAut W W ^ n, 1)) (meetingLast W W V) →
+      n = 0) : a = k ∧ b = k :=
+  ⟨force_one_clock t a k V V W ha hv fv, force_one_clock t b k W W V hb hw fw⟩
+
+/-- A weight `w` for faces is on the clock with the number `f` if it is `f` turns backwards on
+every object. -/
+def OnClock (w : Aut (𝟭 C)) (f : ℤ) : Prop := ∀ X : C, evalAt X w = turns (-f) X
+
+/-- A weight on the clock counts `-f` meetings on every pair. -/
+theorem OnClock.pair {w : Aut (𝟭 C)} {f : ℤ} (h : OnClock w f) (X Y : C) :
+    evalAt (X ⊗ Y) w = meetingAut X Y ^ (-f) * sideBySide X Y (evalAt X w, evalAt Y w) := by
+  rw [h, h, h, turns_pair]
+
 end Category
 
 section Bound
@@ -166,5 +195,35 @@ theorem bound_one_clock {v w μ s : G} {x y : ℤ} (hv : v * μ ^ (y * y) = s)
   omega
 
 end Bound
+
+/-- Every item of `prop:one-clock`, for one category `C` with an automorphism `t` of its identity
+functor, and one commutative group `G` of units. -/
+theorem one_clock {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
+    [BalancedCategory C] (t : Aut (𝟭 C)) {G : Type*} [CommGroup G] :
+    (∀ (n : ℤ) (X Y : C),
+      evalAt (X ⊗ Y) t = meetingAut X Y ^ n * sideBySide X Y (evalAt X t, evalAt Y t) ↔
+        evalAt (X ⊗ Y) t * (turns n (X ⊗ Y))⁻¹ =
+          sideBySide X Y (evalAt X t * (turns n X)⁻¹, evalAt Y t * (turns n Y)⁻¹)) ∧
+    (∀ (a b k : ℤ) (V W : C),
+      evalAt (V ⊗ V) t = meetingAut V V ^ a * sideBySide V V (evalAt V t, evalAt V t) →
+      evalAt (W ⊗ W) t = meetingAut W W ^ b * sideBySide W W (evalAt W t, evalAt W t) →
+      evalAt ((V ⊗ V) ⊗ W) t =
+        meetingAut (V ⊗ V) W ^ k * sideBySide (V ⊗ V) W (evalAt (V ⊗ V) t, evalAt W t) →
+      evalAt ((W ⊗ W) ⊗ V) t =
+        meetingAut (W ⊗ W) V ^ k * sideBySide (W ⊗ W) V (evalAt (W ⊗ W) t, evalAt V t) →
+      (∀ n : ℤ, Commute (sideBySide (V ⊗ V) W (meetingAut V V ^ n, 1)) (meetingLast V V W) →
+        n = 0) →
+      (∀ n : ℤ, Commute (sideBySide (W ⊗ W) V (meetingAut W W ^ n, 1)) (meetingLast W W V) →
+        n = 0) → a = k ∧ b = k) ∧
+    (∀ (v w μ s : G) (x y a b l : ℤ), v * μ ^ (y * y) = s → w * μ ^ (x * x) = s →
+      μ ^ (2 * (x * y)) = s ^ (2 : ℤ) →
+      v ^ (2 * a) * μ ^ (2 * (y * y) * l) = μ ^ (2 * (x * y) * l) →
+      w ^ (2 * b) * μ ^ (2 * (x * x) * l) = μ ^ (2 * (x * y) * l) →
+      (v ^ (2 * (a - l)) = 1 ∧ w ^ (2 * (b - l)) = 1) ∧
+        ((∀ n : ℤ, v ^ n = 1 → n = 0) → (∀ n : ℤ, w ^ n = 1 → n = 0) → a = l ∧ b = l)) :=
+  ⟨product_rule_iff t, fun a b k V W ha hb hv hw fv fw =>
+      force_one_number t a b k V W ha hb hv hw fv fw,
+    fun _ _ _ _ _ _ _ _ _ hv hw hm ha hb =>
+      ⟨bound_clocks hv hw hm ha hb, bound_one_clock hv hw hm ha hb⟩⟩
 
 end QOU.Foundations.OneClock
