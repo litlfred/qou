@@ -3412,6 +3412,8 @@ import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
+import QOU.BringsSurface.TriangleSubgroups
+import QOU.BringsSurface.ThirtyStrands
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
