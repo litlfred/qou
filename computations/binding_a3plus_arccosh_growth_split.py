@@ -257,10 +257,11 @@ if "3He" in results["V1_rot_plus_growth"]:
     )
 out_path = wb.save()
 
+from decimal import Decimal as _Decimal
 print("=" * 72)
 print(" A≥3 binding — explicit arccos/arccosh growth split")
 print("=" * 72)
-print(f"  ρ = μ₀ = {float(MU_0):.4f} MeV  (substrate-derived)")
+print(f"  ρ = μ₀ = {_Decimal(mp.nstr(MU_0, 20)):.4f} MeV  (substrate-derived)")
 print()
 print(f"  {'combination':<24s}", end="")
 for atom in ["D", "T", "3He", "4He"]:
@@ -271,7 +272,7 @@ for combo_name, atom_results in results.items():
     for atom in ["D", "T", "3He", "4He"]:
         r = atom_results.get(atom)
         if r:
-            rel_err = float(mp.mpf(r["rel_err"]))
+            rel_err = _Decimal(mp.nstr(mp.mpf(r["rel_err"]), 20))
             print(f"  {rel_err*100:>+8.1f}%", end="")
         else:
             print(f"  {'n/a':>10s}", end="")
