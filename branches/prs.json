@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T20:58:50Z",
- "generatedBy": "preview-index.yml run 53357175849",
+ "generatedAt": "2027-01-02T21:03:10Z",
+ "generatedBy": "preview-index.yml run 53357262631",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,9 +59,9 @@
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "87d95eb8982f4d7e89f08fd2af183ec026c30d5d",
+   "head": "8e46f0c48464b941d7062e42217b9e833d4dff5a",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T20:58:20Z",
+   "updatedAt": "2027-01-02T21:02:45Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
@@ -70,31 +70,31 @@
    }
   },
   {
+   "number": 23047,
+   "title": "Research note: the blow-up from the sphere to the strand surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "924c2843653f817a3cb4d3ff73845871e36394c1",
+   "branch": "claude/blow-up-sphere-to-strands-2027-01-02",
+   "updatedAt": "2027-01-02T21:01:11Z",
+   "createdAt": "2027-01-02T20:42:49Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 23051,
    "title": "Research note: the blow-up inside the braided category is one turn of the clock",
    "stage": "draft",
    "labels": [],
-   "head": "d52106f55cfca1efd4b5bad8ac859d00ea237106",
+   "head": "808bc40dfe44829249eebe45607c32df54569a42",
    "branch": "claude/blow-up-braided-2027-01-02",
-   "updatedAt": "2027-01-02T20:57:58Z",
+   "updatedAt": "2027-01-02T21:00:08Z",
    "createdAt": "2027-01-02T20:55:22Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 23047,
-   "title": "Research note: the blow-up from the sphere to the strand surface",
-   "stage": "draft",
-   "labels": [],
-   "head": "3cadc73c1d53675e14148335382683a9771c5db1",
-   "branch": "claude/blow-up-sphere-to-strands-2027-01-02",
-   "updatedAt": "2027-01-02T20:48:04Z",
-   "createdAt": "2027-01-02T20:42:49Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 23046,
