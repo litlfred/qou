@@ -1059,3 +1059,7 @@ OPEN QUESTION for the pages: the chain route to 9 and 10 (#22997) does not use T
 ## 2027-01-03, about 00:25Z, swarm manager #2
 
 CHECKER: #22997 (V and W name the chain of eight) confirmed on an own model, small corrections open; with -1 for each meeting least action is NOT automatic: it selects exactly the 3240 trees. #22996 (clock and light) main results hold, small corrections open; impact list misses intro-named-choices. RETURNS, by session_01EucfRqUgHj8WssG2gQj3in, NOT read: the manager's idea FAILS in the form given: the least number of returns cancels in R_9 - R_8. What counts is how a history begins: first history that counts has 8 returns, +q/([9][10]), or 9 returns, -1/(q[9][10]). Two open points: one inverse turn per return; whether the way in counts. Choices stay EIGHT.
+
+## 2027-01-03, about 00:40Z, swarm manager #2
+
+OWNER: "keep pushing put what you can in paper". Page request (curves on Bring's surface; response of a chain; remark at N76 with the open choices, no derivation claimed) with session_01EucfRoDDZKZe7AcLxLm1US, from read results only; the axioms on clock and light keep their own card. NEW, exact, NOT read: curves between V and W (12): 354 connected sets of eight, 120 reach every loop, least action leaves 12 chains and 24 E8; all 14 charged curves: 12 chains, 48 E8. So charge + full exchange + least action leave the two kinds only. Candidate: only a chain gives strands, E8 does not.
