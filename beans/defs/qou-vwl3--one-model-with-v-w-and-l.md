@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:00:52Z
+updated_at: 2027-01-02T10:09:29Z
 parent: qou-x2v3
 ---
 
@@ -256,3 +256,7 @@ Not done: the sliding derivation u^2 = ±q in `rem:two-strand-singlet-unit-trace
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 4 (owner: 'fix where yo only had second order', 'D^4 on twisted', 'keep prior entanglement/antimatter'): draft PR #22791 (head 01c4c54d6b6) proposes the canonical action gravity + c2 tr D^2 + c4 tr D^4 + state coupling on E = M + M*, with c2, c4 free. Lean QuarticActionMasslessDirection.lean: stationary D^2 = mu = -c2/(2c4); an anticommuting variation has no theta^2 term, a commuting one has -2c2 tr r^2. c2:c4 is one new named free number; the overall unit (f0) was already free. No number changes. Triage of 21 pages, before/after table, list of partner-principle uses (beta-decay-skein-separation still creates strands, against the 2026-12-27 ruling). Owner card pending; checker read requested.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 4 revised after the checker's independent read: #22791 head 5346c84. Two new free numbers, not one (the volume-form-stationary argument is withdrawn, here and in #22776 §6); the present D^2 sign would have to flip; categorical-hamiltonian loses its closed form; the flat direction is a rotation (anticomm_is_commutator), not photon evidence; the spectral match is an analogy. Option 2 (leave the action, correct the Yang-Mills pages, point to completeness item 5) is recommended. instanton-on-shell flagged (it treats D^2 as ||F||^2). Card held by the coordinator until the checker passes.
