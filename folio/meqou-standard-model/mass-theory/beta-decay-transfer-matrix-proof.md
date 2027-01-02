@@ -12,7 +12,7 @@ $$
   T_{pp} - T_{\mathrm{mix}} = \bigl(0 + \tfrac{h}{2}\bigr)\mathbb{I} = \tfrac{h}{2}\,\mathbb{I},
 $$
 
-and the two elementary decay matrices coincide with $\Delta_\beta = \tfrac12(q - q^{-1})\,\mathbb{I}$. The coefficient $\tfrac12$ is why $\Delta_\beta$ lies in $\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$ rather than over $\mathbb{Z}[q^{\pm1}]$.
+and the two elementary decay matrices coincide with $\Delta_\beta = \tfrac12(q - q^{-1})\,\mathbb{I}$. The determinant of $T(c, d)$ is $cdh + d^2 - c^2$. At $c = 1$ it is $-1$ for $d = 0$ and for $d = -h$, and $-1 - \tfrac{h^2}{4}$ for $d = -\tfrac{h}{2}$. The coefficient $\tfrac12$ is why $\Delta_\beta$ lies in $\mathrm{M}_2(\mathbb{Z}[\tfrac12][q^{\pm 1}])$ rather than over $\mathbb{Z}[q^{\pm1}]$.
 
 The word *universal* in the statement refers to what a scalar insertion does inside a chain. If a converting crossing sits between a left product $L_i$ and a right product $R_i$, replacing $T_{\mathrm{par}}$ by $T_{\mathrm{par}} + \Delta_\beta$ changes the chain by
 
