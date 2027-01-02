@@ -6,7 +6,6 @@ export default proposition({
   title:
     "At a root of unity, the Hecke simples are labelled by restricted partitions and the truncated $U_q(\\mathfrak{sl}_2)$ category is a ribbon fusion category",
   uses: [
-    "rem:hecke-anyonic-aether",
     "meqou-geometry-and-mass:def:observable-mtc",
     "meqou-geometry-and-mass:prop:observable-mtc-modular",
     "meqou-geometry-and-mass:prop:observable-mtc-verlinde",
