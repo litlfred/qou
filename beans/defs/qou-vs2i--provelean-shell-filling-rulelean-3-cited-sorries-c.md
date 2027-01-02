@@ -14,7 +14,7 @@ tags:
     - cite-bertsimas1997
     - reorg-2026-10-04
 created_at: 2026-08-01T23:31:06Z
-updated_at: 2026-12-27T04:52:48Z
+updated_at: 2027-01-02T10:15:00Z
 parent: qou-wp6m
 targets:
     - 'conj:shell-filling-cost-separation'
@@ -96,3 +96,6 @@ The file is now QOU/Observations/shell_filling_rule.lean on main. It was restruc
 Both conjectures stay open. Missing step: a definition of the Hecke site cost and of its shell symmetry. Provable without it, in progress: cost separation is necessary for the filling rule to hold at every optimum, and likewise the pairing gap for Hund's rule. The sufficient direction is already in ShellFillingExchange.lean.
 - 2027-01-01 04:11Z (shells and words worker, branch claude/conj-shells-words-2027-01-01): Converses are in Lean (ShellFillingNecessity.lean): each hypothesis is equivalent to its filling rule asked at every electron count. The site cost is still undefined.
 - 2027-01-01 13:45Z (shells and words worker): Lean in #22464.
+
+## 2027-01-02 (thread "Settle the particle and molecule conjectures", PR 22796)
+With equivalent orbitals both conjectures reduce to signs (Lean `equivalent_orbitals`): Hund iff the valence repulsion is positive, aufbau iff each inner repulsion is smaller than the distance to the valence level. Still missing: a definition of the site cost. Stays open.

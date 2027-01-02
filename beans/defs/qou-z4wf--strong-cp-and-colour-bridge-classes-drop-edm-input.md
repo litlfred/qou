@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T12:29:44Z
-updated_at: 2026-12-22T16:47:02Z
+updated_at: 2027-01-02T10:15:00Z
 parent: qou-4iop
 targets:
     - 'conj:sm-colour-stabilizer-action'
@@ -129,3 +129,6 @@ Reset in-progress → todo: no bean update for more than 48 h, no running lane h
 
 ## 2026-12-22T16:47:02Z ("Complete the Standard Model and isotope results", round-5 lane F5)
 **Missing before this can close:** a proof or refutation of conj:sm-colour-stabilizer-action; the citation of the level-N quotient reading (Wenzl 1988) is also not proved in Lean.
+
+## 2027-01-02 (thread "Settle the particle and molecule conjectures", PR 22796)
+`conj:sm-colour-stabilizer-action` becomes a proposition for the colour strand of axiom S0 at q = 1; other strand modules are in `rem:sm-colour-strand-module`. Still open here: the level-N quotient citation (Wenzl 1988) is not proved in Lean.

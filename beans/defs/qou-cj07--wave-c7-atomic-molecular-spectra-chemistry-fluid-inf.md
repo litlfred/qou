@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-19T19:55:00Z
-updated_at: 2027-01-01T20:52:00Z
+updated_at: 2027-01-02T10:15:00Z
 parent: qou-cj90
 targets:
     - 'conj:bohr-radius-categorical'
@@ -41,3 +41,6 @@ Status spelling only (2026-12-23): `open` is not a status that the bean tools kn
 e-hartree-categorical-derivation → remark (reading). Full list: /mnt/project-files/b9cj-prs-2027-01-01/three-groups-verdicts.md. Relabel PR waits on Carl's card.
 
 **2027-01-01, landed:** #22464, #22465, #22490 and #22492 are on main (last merge commit ce56402c5e). Still open: equality in the term-count conjecture `conj:shell-closure-nf-term-count` for every Z (proved upper bound for every Z; equality proved at Z = 5 and 6, computed for Z <= 12). This bean stays open.
+
+## 2027-01-02 (thread "Settle the particle and molecule conjectures", PR 22796)
+Term count: for a fixed number of electrons the count is exact for all but finitely many crossing powers (Lean `finite_exceptional_powers`); equality computed for Z <= 14. Open: equality for every Z. `conj:dispersion-suppression-scale` becomes a remark and `conj:h2s-angle-s3-braid-holonomy` goes to the Recycle Bin.
