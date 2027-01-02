@@ -207,6 +207,22 @@
         },
         "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
         "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "28e5685c5286",
+          "ts": "fcecba3de255",
+          "lean": "b785faf5db12",
+          "lean_statement": "f7ba37bae037"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "84bf54c8b7ee3d7338a699ac2b9736b105e510b1",
+        "evidence": "Independent agent review 2027-01-02 compared the statement, the narrative proof and the Lean theorem and found agreement; wording corrections it asked for were applied afterwards and not reviewed again. Lean HyperchargeIsWritheDegeneracy.hypercharge_exists_iff."
       }
     ]
   }

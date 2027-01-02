@@ -27,7 +27,7 @@ for _p in (_HERE.parents[1], _HERE.parents[2] / "tools" / "qou-substrate" / "pyt
 from mpmath import mp  # noqa: E402
 from qou_substrate.codata import codata  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 
 sys.path.insert(0, str(_HERE.parents[1] / "substrate"))
 from knot_volumes import vol_at  # noqa: E402 — canonical volume registry
@@ -206,5 +206,5 @@ def _run() -> dict:
 
 if __name__ == "__main__":
     res = run()
-    atomic_write_json(_HERE.with_name("qbeta-c9-lambda-8g-derivation.witness.json"), res, indent=1)
+    atomic_write_json(_HERE.with_name("qbeta-c9-lambda-8g-derivation.witness.json"), _WB.stamp_staleness_metadata(res, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1)
     print(_HERE.with_name("qbeta-c9-lambda-8g-derivation.witness.json"))

@@ -2,17 +2,19 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:canonical-closure-torus-chain",
-  title: "Argument that the canonical closure is a chain of $A$ three-bridge nucleon links",
+  title: "The bridge number of the canonical closure, through its double branched cover",
   uses: [
-    "conj:canonical-closure-torus-chain",
+    "prop:canonical-closure-torus-chain",
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
     "prop:canonical-closure-nucleon-chain",
     "prop:canonical-closure-bridge-upper-bound",
+    "prop:nucleon-link-cover-nonabelian",
     "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
-  cites: ["milnor1950", "schubert1954"],
+  cites: ["milnor1950", "birman-hilden1975", "grushko1940", "wada1992", "przytycki1998-3-coloring"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Rewritten with the double branched cover in place of the count of meridians; the four missing points of the old argument are no longer needed (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     { kind: "status", date: "2027-01-01", body: "Step 2 (the upper bound) moved to prf:canonical-closure-bridge-upper-bound when prop:canonical-closure-bridge-upper-bound was split out (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\")." },
     { kind: "status", date: "2026-12-27", body: "Rewritten (`qou-72du`): the chain and the count of meridians are now prop:canonical-closure-nucleon-chain, so the lower bound on the bridge number no longer needs the identification of the nucleon links or additivity of the bridge number, except for protons on the $\\sigma^{-1}$ branch." },
     { kind: "status", date: "2026-12-26", body: "Step 3 no longer rests on a citation: the shared-strand decomposition is `QOU.MathlibExt.PL.GeomBraid.closed_braid_connected_sum`, for links in space. Steps 4 to 6 are unchanged." },

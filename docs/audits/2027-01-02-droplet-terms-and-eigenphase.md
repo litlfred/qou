@@ -29,7 +29,7 @@ in the repository takes it to 9/(4 q₀). In the droplet model κ = 9J/(4Q), so 
 
 **Four choices that were not on the list.** The ratio, the charge width, the damping and the deformation energy are built into the heavy-nucleus
 calculations that the production arm belongs to (`kappa_ss`, `a_diff_fm`, `exp(-theta^2)` and `db_def` in the probes). They were named on no
-row. The count of choices goes up by four, from 51 to 55. Four rows move from Conditional to Selected: the three rows of this definition, and the
+row. The count of choices goes up by four, from 52 to 56. Four rows move from Conditional to Selected: the three rows of this definition, and the
 row "3D Nilsson Quadrupole Shell Attenuation", whose probe uses the same terms. 23 rows that were Selected already now name the ratio, the
 width, the damping and the deformation energy; they also name the polar placement, which their probes use and the rows did not say.
 

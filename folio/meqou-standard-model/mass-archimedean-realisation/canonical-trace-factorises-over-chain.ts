@@ -12,7 +12,7 @@ import { remark } from "../../schema/builders";
  * the factorisation of the H_{3A} trace itself is checked, not formalised.
  */
 export default remark({
-  interprets: "conj:canonical-closure-torus-chain",
+  interprets: "prop:canonical-closure-torus-chain",
   label: "rem:canonical-trace-factorises-over-chain",
   title:
     "The canonical mass trace factorises over the chain: the bond constants are $-\\log(z+d)$ and the canonical closure carries no many-body binding",
@@ -22,7 +22,7 @@ export default remark({
     validation: "not_checked",
   },
   uses: [
-    "conj:canonical-closure-torus-chain",
+    "prop:canonical-closure-torus-chain",
     "prop:canonical-closure-nucleon-chain",
     "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
     "rem:ks-multiplicativity-via-markov",

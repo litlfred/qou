@@ -1,10 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { theorem } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:q-plancherel-asymptotic-skeleton",
-  renamedFrom: ["prop:q-plancherel-asymptotic-skeleton"],
-  title:
-    "Asymptotic skeleton of the q-Plancherel measure $\\mathbb{M}_{n,q}$ — convergence on a continuous Young-diagram space",
+export default theorem({
+  label: "thm:q-plancherel-asymptotic-skeleton",
+  renamedFrom: ["conj:q-plancherel-asymptotic-skeleton", "prop:q-plancherel-asymptotic-skeleton"],
+  title: "The limit shape of the $q$-Plancherel measure $\\mathbb{M}_{n,q}$ for $q \\neq 1$",
+  lean: { ref: "qou:QOU.QPlancherelProcess.limit_shape", validation: "leanok" },
+  proofs: ["prf:q-plancherel-asymptotic-skeleton"],
   tracking: ["qou-qpl2"],
   cites: [
     "vershik-kerov1977",
@@ -22,10 +23,10 @@ export default conjecture({
     "kerov-vershik",
     "wedderburn-weight",
     "thoma-simplex",
-    "partly-established",
   ],
-  uses: ["meqou-standard-model:prop:wedderburn-weight-canonical", "meqou-standard-model:prop:algebraic-gns-embedding", "meqou-standard-model:prop:molien-weight-probability", "meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities", "meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration"],
+  uses: ["meqou-standard-model:prop:molien-weight-probability", "meqou-geometry-and-mass:prop:q-plancherel-measure-conjugation-identities", "meqou-geometry-and-mass:thm:q-plancherel-row-column-concentration"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 09:58:00Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMJp6JHeuBVshZ4dqPV1qFFy), option \"Yes, all nine pages\". Kind conjecture -> theorem. Clause 3 is proved with the space and the maps fixed (product space, rescaled rows or columns); with both left free the clause was empty (QOU.Foundations.OnePointLimitSpace). Clause 1 is classical and cited; clause 2 is thm:q-plancherel-row-column-concentration and [feray-meliot2012] Theorem 2. The phrase on a measure on pi_GNS(H_infinity(q)) was not a defined statement and is removed. Bean qou-qpl2. The former text is in the Recycle Bin (fsh-guts/retired-blocks/one-rule-2027-01-02-observations-spectra/)." },
     { kind: "status", date: "2026-12-26", body: "The conjugation symmetry and the fake-degree form, checked here by computer for n ≤ 9, are proved for every n in prop:q-plancherel-identities. The law of large numbers of clause 2, cited here from Féray–Méliot, is proved with a rate in thm:q-plancherel-row-law; the Gaussian fluctuations stay cited. The two Lean modules this block pointed at (`QOU.Observations.QPlancherelAsymptoticSkeleton`, `QOU.Transcendental.QPlancherelSqrtBridge`) proved only that a sequence with an assumed bound tends to 0; the bound occurs in no source. They are in the Recycle Bin." },
     { kind: "note", date: "2026-12-23", body: "Construction history and process wording removed from the prose (bean qsb4). Former heading: \"Which weight this is, and why it changed\". Former sentences: \"So this proposition is not being restated over a new object; it is being restated over the existing fake-degree measure\"; \"each verified independently over all partitions of n ≤ 10 in the same probe. Without them the identity would be an agreement at 96 sample points; with them it is a derivation.\"; \"that family is still in production. Restating this block does not migrate …\". The two hook/content identities are Macdonald, Symmetric Functions and Hall Polynomials, I.1, Examples 2 and 3." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Molien fake-degree weight is that of `QOU.MathlibExt.MolienFakeDegreeGeneralN.molienSum`; exact-rational verification for $n = 1,\\dots,9$ ([`probes/molien_feray_meliot_bridge_probe.py`](../../../computations/probes/molien_feray_meliot_bridge_probe.py)); `molienSum_eq_qFactorial` (Lean) says $\\sum_\\lambda f^\\lambda q^{-\\kappa_\\lambda}\\dim_q(\\lambda) = [n]_q!$, and" },

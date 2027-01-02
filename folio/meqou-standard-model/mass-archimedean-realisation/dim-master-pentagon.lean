@@ -5,7 +5,7 @@ import Mathlib.Tactic.NormNum
 # QOU.BraidsAndKnots.DimMasterPentagon — the D17 conjecture carrier
 
 **Sibling-resolution carrier** for content block
-[`conj:dim-master-pentagon`](dim-master-pentagon.md): *D17 DIM master Pentagon*.
+[`prop:dim-master-pentagon`](dim-master-pentagon.md): *D17 DIM master Pentagon*.
 
 **No instance is provided** — the honest open state for a conjecture (AGENTS.md §3b).
 
@@ -223,7 +223,7 @@ is the part of D17 that stays unformalised; see the header.
 **No instance is provided.** Downstream results consume this as
 `[DimMasterPentagon master flavour]` and are genuinely conditional on it.
 
--- Ref: [leitner2026] conj:dim-master-pentagon -/
+-- Ref: [leitner2026] prop:dim-master-pentagon -/
 class DimMasterPentagon {F : Type uF} (master : PentagonDatum.{uA, uO})
     (flavour : F → PentagonDatum.{uA, uO}) : Prop where
   /-- **The master identity.** The group-like assignment satisfies the pentagon word. -/

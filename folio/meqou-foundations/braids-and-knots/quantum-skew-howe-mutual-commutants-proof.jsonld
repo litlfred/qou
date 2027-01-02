@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-quantum-skew-howe-mutual-commutants",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:quantum-skew-howe-mutual-commutants",
+  "kind": "proof",
+  "title": "Proof: Quantum skew Howe duality: two quantum groups that are each other's commutants",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-skew-howe-mutual-commutants"
+  ],
+  "cites": [
+    "references/du1995weyl"
+  ],
+  "leanRef": "qou:QOU.SkewHowe.theorem_4_2_2",
+  "text": "quantum-skew-howe-mutual-commutants-proof.md",
+  "provenance": "authored"
+}

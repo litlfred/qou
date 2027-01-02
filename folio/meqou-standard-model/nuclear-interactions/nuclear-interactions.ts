@@ -471,25 +471,6 @@ export default chapter({
       ],
     }),
 
-    section({
-      title: "Atomic Braid Mass: Discrete Symmetries and CPT Closure",
-      label: "sec:atomic-braid-mass-crossing-locality-cpt",
-      blocks: [
-        "atomic-braid-mass-crossing-locality-cpt-intro",
-        "c-from-color-flavor-swap",
-        "type-b-fold-not-parity",
-        "type-b-fold-not-parity-proof",
-        "bar-involution-plancherel",
-        "bar-involution-plancherel-proof",
-        "mirror-baseline-cancellation",
-        "mirror-baseline-cancellation-proof",
-        "isovector-chiral-residue",
-        "isovector-chiral-residue-proof",
-        "soft-confinement-at-q0",
-        "soft-confinement-at-q0-table-data",
-      ],
-    }),
-
     // ── §6. Branching Q-values and beta-stability closure ────────
     section({
       title: "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch",

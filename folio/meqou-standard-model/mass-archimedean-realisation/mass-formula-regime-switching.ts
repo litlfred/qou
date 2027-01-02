@@ -1,13 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:mass-formula-regime-switching",
-  title:
-    "Mass formula regime switch: an $A$-uniform evaluation whose dominant term changes at the pair-graph regime boundaries $A = 2 \\mid 3$ and $4 \\mid 5$",
-  lean: {
-    ref: "qou:QOU.BraidKnot.regimeSwitchedBinding",
-    validation: "not_checked",
-  },
+export default remark({
+  label: "rem:mass-formula-regime-switching",
+  renamedFrom: ["conj:mass-formula-regime-switching"],
+  title: "Three evaluations of the binding energy, one for each pair-graph regime",
+  interprets: "prop:pair-graph-regime-trichotomy",
+  lean: { ref: "qou:QOU.MassTheory.MassFormulaConjectureTriage.regime_selector", validation: "not_checked" },
   uses: [
     "rem:np-discrepancy-resolution",
     "meqou-geometry-and-mass:prop:chirality-self-pairing-values",
@@ -22,6 +20,7 @@ export default conjecture({
     "chirality",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to remark: a formula that does not branch on A and agrees with the three evaluations exists for any three evaluations (Lean: regime_selector), so the claim said nothing about them. The choice of the evaluation for each regime was made by comparison with measured values (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     { kind: "status", date: "2026-12-26", body: "The Lean definition takes the three binding prescriptions as arguments; the AME tables it used to hold are in fsh-guts (retired-lean/q0-windows-main-2026-12-26)." },
     { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-dnoz." },
     {

@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-markov-trace-framed-braids",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:markov-trace-framed-braids",
+  "kind": "proposition",
+  "title": "The Markov trace for framed braids",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level-unique",
+    "papers/meqou-foundations/blocks/prop-markov-traces-solid-torus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-markov-trace-framed-braids"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/juyumaya2004",
+    "references/chlouveraki2016-hdr"
+  ],
+  "tags": [
+    "markov-trace",
+    "yokonuma-hecke-algebra",
+    "framed-braid",
+    "framing"
+  ],
+  "leanRef": "qou:YokonumaMarkov.chlouveraki_theorem_6_20",
+  "text": "markov-trace-framed-braids.md",
+  "provenance": "authored"
+}

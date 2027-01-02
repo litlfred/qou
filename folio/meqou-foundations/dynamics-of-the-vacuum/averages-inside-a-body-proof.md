@@ -1,0 +1,9 @@
+*The idea.* The projection on the body absorbs what happens inside it. In item 1 a trace brings the two copies of $P$ together. In item 2 the body is pulled through the crossing as a copy of the empty strand. In items 3 and 4 the sum over all joinings absorbs every crossing up to a number, and this makes it a multiple of the projection.
+
+*Item 1.* A trace does not change when a factor moves from the end to the front, so $\tau(PfP) = \tau(PPf) = \tau(Pf)$. The left side is $c\,\tau(P)$. Nothing was chosen: the body itself fixes the average.
+
+*Item 2.* The formula for $PfP$ is the associativity of composition. The crossing is natural, so a state $u$ can be pulled through it. What is left is the crossing of the empty strand with $X$, which is the identity in both directions. Hence $u$ passes over and under $X$ alike, and so does $P = uv$.
+
+*Item 3.* Write $S$ for the sum and $t_i = -q^{-1} g_i$. The quadratic relation of $g_i$ becomes $(t_i - q^{-2})(t_i + 1) = 0$. So the $t_i$ generate a Hecke algebra with parameter $q^{-2}$, and $S$ is the sum of all its standard basis elements. Multiplying by $t_i$ pairs the permutations $w$ and $s_i w$, and the quadratic relation shows that the sum is only multiplied by $q^{-2}$. So $g_i S = S g_i = -q^{-1} S$: a crossing more or less makes no difference except for its number. Therefore $S p_k = S$, because $p_k$ fixes every antisymmetric map. On the other side each $g_i$ acts on $p_k$ by $-q^{-1}$, so the term of $w$ acts by $q^{-2\ell(w)}$ and $S p_k = \big(\sum_w q^{-2\ell(w)}\big)\,p_k$. This number is $\prod_{j=1}^{k} (1 + q^{-2} + \dots + q^{-2(j-1)}) = q^{-k(k-1)/2}\,[k]_q!$, by the classical count of permutations by length. The last statement is item 2 of the [proposition on the antisymmetriser](#prop:two-eigenvalue-strand).
+
+*Item 4.* Compute $S g_i e$ in two ways. It is $-q^{-1} S e$ by item 3, and $q\,S e$ by assumption. So $(q + q^{-1})\,S e = 0$, and $[2]_q$ is a unit. $\square$

@@ -1,6 +1,4 @@
-**Argument sketch**
-
-The three-parameter count follows directly from
+*This is an argument about the method, not a proof.* The three-parameter count is read off from
 [Three calibration parameters from Wedderburn-Artin decomposition of $H_3(q)$](#meqou-foundations:prop:hecke-three-strand-wedderburn):
 on-shell + gauge-invariance restricts the categorical action to a
 3-dimensional real parameter family. The choice of which three
@@ -41,5 +39,3 @@ scale.
 The forbidden-substitution clauses are not mathematically
 necessary; they are methodological conditions under
 which the paper's "three-parameter" count holds without circularity.
-
-$\square$

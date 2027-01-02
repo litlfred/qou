@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-characters",
+    "path": "folio/meqou-foundations/braids-and-knots/two-sided-hecke-algebra-characters"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "948b65212f9c",
+          "ts": "770bbbd60d5a",
+          "lean": "89ee26a662df",
+          "lean_statement": "4138856a75e5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4245702ef3c8efb578d49cbcd261f6863443dcf6",
+        "evidence": "An independent review agent compared parts 1 to 3 with trace_ext, frobenius and chi_std_eq_tableaux and found them the same, checked the written proof by hand, and compared 672 character values and the formula of part 2 with exact computation over a finite field, with no mismatch. It found that the homomorphism from the smaller algebra was used without proof and that the introduction claimed all irreducible characters. The proof is now on the page, its identities were checked by a script for d = 2, m = n = 3, and the claim and the credits are corrected. These corrections were not re-reviewed by the agent. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}
