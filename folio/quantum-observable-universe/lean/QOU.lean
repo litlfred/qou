@@ -19093,6 +19093,7 @@ import MathlibExt.QuantumKoszul.TwistedBimodules
 import MathlibExt.CosimplicialGerbe
 import MathlibExt.DualNumberMonad
 import QOU.BraidsAndKnots.NsiKernelEveryItem
+import QOU.BraidsAndKnots.ChargeStrandStokes
 import QOU.Confinement.BetaReceptivity
 import QOU.Confinement.MarkovPeelH3
 import QOU.Confinement.SeparatedSupportEveryItem
