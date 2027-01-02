@@ -125,9 +125,11 @@ quotient only if the charge of the vacuum goes around everything trivially, and 
 
 The curl fails for a reason that holds for any strands.
 
-- **General lemma.** Let `g` be an automorphism of the states of an object that commutes with every process of the object. A rule that reads a
+- **General lemma.** A state of `X` is a morphism into `X`, from any object. Let `g` be a change of the states that commutes with every process of `X`. A rule that reads a
   state through a process, with a functional that `g` does not change, gives `x` and `g x` the same number (Lean, `same_reading`).
 - **If the processes are numbers**, as for an elementary strand, one number serves all states and no symmetry is needed (Lean, `one_number`).
+  The two letters of a doublet are vectors of the fibre and not morphisms from the vacuum. For them it follows because the transcription is linear: a
+  process `r · id` acts on the fibre by `r` (by hand).
 - **A chosen state `h` separates.** On two letters the volume `vol(h, x)` is zero only on the multiples of `h` (Lean, `direction_separates`). This is
   the `det(h, x)` of the general rule. So the Higgs datum is what tells the neutrino from the electron, up from down, and, in a doublet of
   nucleons, proton from neutron.

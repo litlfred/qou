@@ -1,7 +1,6 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Fintype.Powerset
-import Mathlib.CategoryTheory.Linear.LinearFunctor
-import Mathlib.Algebra.Category.ModuleCat.Basic
+import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.Tactic
 
 /-!
@@ -154,20 +153,18 @@ open CategoryTheory
 
 variable {R C : Type*} [CommRing R] [Category C]
 
-/-- **No rule built from morphisms separates states of one object.** `F` is a fibre and `g` an automorphism of the space of states that commutes
-with every process of the object. A rule reads a state `x` through a process `f` and a functional that `g` does not change. Then it gives `x` and
-`g x` the same number. -/
-theorem same_reading (F : C ⥤ ModuleCat R) {X : C} (g : F.obj X ≃ₗ[R] F.obj X)
-    (hg : ∀ (f : X ⟶ X) (x : F.obj X), (F.map f).hom (g x) = g ((F.map f).hom x))
-    (ρ : F.obj X → R) (hρ : ∀ x, ρ (g x) = ρ x) (f : X ⟶ X) (x : F.obj X) :
-    ρ ((F.map f).hom (g x)) = ρ ((F.map f).hom x) := by
+/-- **No rule built from morphisms separates states of one object.** A state of `X` is a morphism `x : Z ⟶ X`. Let `g` be a change of the states
+that commutes with every process of `X`. A rule reads a state through a process `f` and a functional that `g` does not change. Then
+it gives `x` and `g x` the same value. -/
+theorem same_reading {X Z : C} {V : Type*} (g : (Z ⟶ X) → (Z ⟶ X)) (hg : ∀ (f : X ⟶ X) (x : Z ⟶ X), g x ≫ f = g (x ≫ f))
+    (ρ : (Z ⟶ X) → V) (hρ : ∀ x, ρ (g x) = ρ x) (f : X ⟶ X) (x : Z ⟶ X) : ρ (g x ≫ f) = ρ (x ≫ f) := by
   rw [hg, hρ]
 
 /-- **If the processes of the object are numbers, one number serves all states**, with no symmetry assumed. -/
-theorem one_number [Preadditive C] [Linear R C] (F : C ⥤ ModuleCat R) [F.Additive] [F.Linear R] {X : C}
-    (hX : ∀ f : X ⟶ X, ∃ r : R, f = r • 𝟙 X) (f : X ⟶ X) : ∃ r : R, ∀ x : F.obj X, (F.map f).hom x = r • x := by
+theorem one_number [Preadditive C] [Linear R C] {X : C} (hX : ∀ f : X ⟶ X, ∃ r : R, f = r • 𝟙 X) (f : X ⟶ X) :
+    ∃ r : R, ∀ (Z : C) (x : Z ⟶ X), x ≫ f = r • x := by
   obtain ⟨r, rfl⟩ := hX f
-  exact ⟨r, fun x => by rw [F.map_smul, F.map_id]; rfl⟩
+  exact ⟨r, fun Z x => by rw [Linear.comp_smul, Category.comp_id]⟩
 
 /-- **A chosen direction separates.** On two letters, the volume with a chosen state `h` is zero on the multiples of `h` only, if `h` has an
 entry that is a unit. -/
