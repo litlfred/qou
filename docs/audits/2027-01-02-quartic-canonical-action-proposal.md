@@ -1,11 +1,67 @@
-# Proposal: the canonical action to fourth order in the twisted Dirac operator
+# Proposal: the canonical action to fourth order in the twisted Dirac operator, or a smaller correction
 
 Owner, 2027-01-02, relayed by swarm manager #2:
 - *"fix where yo only had secomnd order..."*
 - *"i thought there was D^4 on twisted? The book's action uses only the square of the Dirac operator."*
 - *"always need to keep prior entaglemet/antimatter.."*
+- *"quarks, protons etc all need to follow generic QOU model rules that are then applied to SM"*
 
-**Status: a proposal for an owner card. No page changes until the owner has seen the before/after table.**
+**Status: for an owner card. No content page changes until the owner has seen the before/after text.** Revised after an independent read (session_01EucfRqcjydQ5w8ygtVgAs8, at head 01c4c54). Its four required changes are made below, and the claims it corrected are withdrawn here, not kept.
+
+## 0. What the owner must know first
+
+1. **Two new free numbers, not one.**
+   - The gravity summand has the fixed coefficient q and the state coupling has 1. So c₂ and c₄ are two new free numbers.
+   - No overall unit absorbs either of them: `qou-canonical-action-scale` says the action is not unique up to a scalar.
+   - I earlier counted one, citing `volume-form-stationary`. That page is about the form of a strand evaluated at a point, not about 𝔖_q, so the count was wrong.
+   - **Overlap with N73.** N73 already assumes −μ²H†H with μ² > 0 and a positive quartic on the Higgs strand, with neither derived. The proposal asserts the same sign pattern for the whole Dirac operator. If it is adopted, N73 should either be replaced by it or say how the two relate.
+2. **The sign of the present 𝒟² term would have to flip.**
+   - A stationary point with 𝒟² = μ > 0 needs c₂ and c₄ of opposite sign.
+   - The present action has c₂ = +1. So either the existing 𝒟² term changes sign (c₂ < 0, c₄ > 0), or c₄ < 0 and the action is unbounded below for self-adjoint 𝒟.
+   - It is not "the present action plus a term".
+3. **`categorical-hamiltonian` loses its closed form.**
+   - **What the page does now.** It builds the clock polynomial L_clock(ω) = a₂ω² + a₁ω + a₀ from the degrees in the Reeb contraction and defines H_can = (Π − a₁)²/(4a₂) − a₀. Over an ordered field with a₂ > 0 this equals sup_ω(Πω − L_clock(ω)), attained uniquely. The page also says every energy observable is a projection of H_can.
+   - **With c₄ ≠ 0.** L_clock becomes a quartic, a₄ω⁴ + a₃ω³ + a₂ω² + a₁ω + a₀.
+     - The supremum still exists when a₄ > 0 and is +∞ when a₄ < 0.
+     - It is attained at a real root of the cubic Π = L_clock′(ω).
+     - The maximiser is unique for every Π exactly when L_clock is convex, i.e. 3a₃² ≤ 8a₂a₄ (with a₄ > 0).
+     - There is no closed form like (Π − a₁)²/(4a₂) − a₀.
+   - **With c₂ < 0 and c₄ = 0.** a₂ can be negative and the supremum is +∞.
+   - So the Legendre transform survives only as a supremum under a sign condition, and the definition of energy, with every energy observable that projects from it, changes.
+4. **The "massless" direction is a rotation, not a photon.** If 𝒟² = μ is invertible, 2 is invertible and r anticommutes with 𝒟, then r = [K, 𝒟] with K = ½ r 𝒟⁻¹ (Lean `anticomm_is_commutator`). So r is tangent to the conjugation orbit of 𝒟, along which every cyclic trace of powers of 𝒟 is constant, **for any c₂ and c₄**. At this level the direction is flat because it is a gauge or Goldstone rotation, not because of the fourth order. The reading "evidence for a massless photon" is withdrawn. A physical statement needs position-dependent variations and the kinetic term tr [𝒟, r]².
+5. **The match with the spectral action is an analogy, not a derivation.**
+   - The pages use 𝒟_∇ = q⁻¹∇ + ħ_q ι_ξ∇ in End(A). No page defines a twisted Dirac operator on M ⊕ M*; `module-connection-twist` gives one on a general module E, but this instance is not written down.
+   - `dirac-power-expansion-action-terms` item 2 says "𝒟_∇ carries no Clifford action". In the spectral action the anticommuting direction comes from that Clifford factor.
+   - Item 5 of `thm:generic-qou-completeness` names f₂, f₄ and a₄; f₀ appears only in its Lean file.
+   - The Einstein–Hilbert term sits in a₂ next to the scalar mass, so matching c₂ with f₂Λ² would tie it to gravity, which the proposal keeps as a separate summand.
+
+## 0b. Two options, and a recommendation
+
+- **Option 1 (full).**
+  - What it means: restate the action as q·tr(R_∫) + c₂·tr(𝒟²) + c₄·tr(𝒟⁴) + state coupling (§7 table).
+  - What it costs: about 25 pages, including a new item for `dirac-action-minimum` and a rewrite of `categorical-hamiltonian`.
+  - What it risks: the energy definition loses its closed form (point 3); the sign flip (point 2).
+  - What it commits to: two named free numbers, and a decision about N73 (point 1).
+- **Option 2 (smaller).**
+  - What it means: leave the action as it is. Correct only the pages that claim a Yang–Mills term the action does not have, and point to item 5 of `thm:generic-qou-completeness` (the a₄ term of the spectral action of the finite triple) as the place where a Yang–Mills-type term appears in the book.
+  - What it costs: about 6 pages (table in §0c).
+  - What it risks: nothing computed changes.
+  - What it commits to: nothing new; the book keeps two actions, and each page says which one it means.
+- **Default (no-op).** If neither is chosen, nothing changes, and the contradiction the owner flagged, between "the action has no Yang–Mills term" and "its image contains Yang–Mills", stays.
+- **Recommendation (my judgement, not a finding): Option 2.** The motivation for Option 1, a massless direction at a non-zero minimum, turned out to be a rotation that is flat for any c₂, c₄ (point 4). Option 1 then buys two free numbers, a sign flip and the loss of the closed-form Hamiltonian for no derived gain. Option 2 removes the contradiction and keeps everything else.
+
+## 0c. Option 2: before/after
+
+| Page | Before | After (draft) |
+|---|---|---|
+| models-of-qous/categorical-action-vs-chern-simons | "The archimedean image of 𝔖_q = tr(𝓛_q) is the sum of the Einstein–Hilbert, Yang–Mills, and Dirac actions." | "The gravity summand of 𝔖_q has an Einstein–Hilbert reading (named choice N28), and the state coupling is of Dirac type. 𝔖_q contains no term quadratic in the curvature. In this book a Yang–Mills-type term appears in the coefficient a₄ of the spectral action of the finite spectral triple ([completeness theorem](#thm:generic-qou-completeness), item 5)." |
+| mass-archimedean-realisation/chern-simons-as-knot-invariant | "Its archimedean image recovers Einstein--Hilbert, Yang--Mills, and Dirac." | "Its archimedean reading has an Einstein–Hilbert term (named choice N28) and a Dirac-type coupling. A Yang–Mills-type term appears in the book only in the spectral action of item 5 of the completeness theorem." |
+| models-of-qous/physicist-translation | The display "𝔖_q → (1/16πG)∫R − (1/4g²)∫Tr(F∧⋆F) + ∫ψ̄D̸ψ", then "the Einstein–Hilbert + Yang–Mills + Dirac action, with q → 1. The coupling constants G, g emerge from … They are not free parameters of the categorical theory." | Remove the −(1/4g²) term from the display of 𝔖_q, with the sentence: "𝔖_q contains no term quadratic in the curvature; a Yang–Mills term −(1/4g²)∫Tr(F∧⋆F) appears in the spectral action of item 5 of the completeness theorem, where its coefficient carries the free moment f₀ of the cutoff function. So g is not fixed by 𝔖_q." The limit of the remaining two terms is stated as a reading, not as a proved limit. |
+| quantum-observable-universes/instanton-intro | "On each topological class the Yang--Mills term attached to the canonical action is bounded below by a topological term." | "On each topological class the Yang–Mills functional ∫_A F∧_q⋆_qF is bounded below by a topological term. It is not a summand of the canonical action; it first appears in tr(𝒟⁴) and in the spectral action of item 5 of the completeness theorem." |
+| quantum-observable-universes/instanton-on-shell | "reducing the gauge sector to the topological term 𝒟_∇² = c₂(A)"; "𝓛_q\|_instanton = c₂(A) + ψ*⊗𝒟_∇ψ" | To check with the owner: this page identifies 𝒟_∇² with ‖F‖² on instantons, which treats tr(𝒟²) as quadratic in the curvature, contrary to `prop:qou-canonical-action`. It is flagged, with no after text proposed until that is settled. |
+| appendix-standard-model/weak-mixing-angle-what-is-missing | "The canonical action is not shown to have such a quadratic part. … first appears in the traced fourth power …, which is not part of the action." | Correct as it stands under Option 2. Add: "A Yang–Mills-type term appears in the spectral action of item 5 of the completeness theorem." |
+
+Under Option 2 no new free number is introduced, no sign changes, and `categorical-hamiltonian` and `dirac-action-minimum` are untouched.
 
 ## 1. Rule (committed before any value)
 
@@ -16,71 +72,56 @@ Owner, 2027-01-02, relayed by swarm manager #2:
 
 ## 2. The algebra (Lean)
 
-[`QuarticActionMasslessDirection.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QuarticActionMasslessDirection.lean): lean-direct exit 0, no `sorryAx`. The operator lemmas hold in any ring, commutative or not; the scalar lemmas are over a commutative ring.
+[`QuarticActionMasslessDirection.lean`](../../folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/QuarticActionMasslessDirection.lean): lean-direct exit 0, no `sorryAx`. The operator lemmas hold in any ring, commutative or not; the scalar lemmas are over a commutative ring. **No statement contains a trace of the action or θ. The reading in terms of the action is prose.** The independent read built it from source with the same result.
 
-- **Stationary point** (`stationary_sq`). On an eigenvalue d that is a unit, 2c₂d + 4c₄d³ = 0 gives d² = μ := −c₂/(2c₄), provided 2c₄ is a unit.
-- **Direction that anticommutes with 𝒟** (`sq_of_anticomm`, `quartic_of_anticomm`). With 𝒟² = m commuting with s = θr: (𝒟 + s)² = m + s², and (𝒟 + s)⁴ = m² + 2ms² + s⁴. So there are no odd powers of θ. The θ² term of the action is (c₂ + 2c₄μ) tr r², which is 0 at the stationary point (`massless_of_anticomm`). What remains is c₄θ⁴ tr r⁴.
-- **Direction that commutes with 𝒟** (`six_words_of_comm`). The six θ² words of the fourth power sum to 6𝒟²r². The θ² term is (c₂ + 6c₄μ) tr r² = −2c₂ tr r² (`massive_of_comm`).
-- **Square alone (c₄ = 0).** The anticommuting direction keeps c₂ tr r², a term quadratic in the field with no curvature. So a direction with no θ² term at a non-zero minimum needs the fourth order.
-- **Not shown, to show in the book's setting:** that the photon's direction anticommutes with 𝒟, and where the kinetic term tr [𝒟, r]² enters. For the latter, the weights 6 tr(𝒟²r²) + tr([𝒟, r]²) = 4 tr(𝒟²r²) + 2 tr(𝒟r𝒟r) are in `TwistedActionContactTerm.lean` (PR #22776) and match `dirac-power-expansion` item 3.
-
-## 3. How c₂ and c₄ match the spectral action of `thm:generic-qou-completeness` item 5
-
-- **Where the terms sit.** Item 5 writes the scalar mass term as −2f₂Λ²a_Y|H|² (order Λ², from a₂) and the Yang–Mills and Higgs-quartic terms as f₀·a₄ (order Λ⁰).
-- **The correspondence.** A finite polynomial action c₂ tr 𝒟² + c₄ tr 𝒟⁴ corresponds to c₂ ↔ −f₂Λ² and c₄ ↔ f₀, each up to numerical factors fixed by the heat kernel in dimension 4. The signs agree: c₂ < 0 and c₄ > 0 ↔ f₂, f₀ > 0, which is also the sign pattern for which μ > 0.
-- **What is cited, not proved here.** The heat-kernel factors come from Chamseddine–Connes (`chamseddine-connes-1997`), which is cited in the corpus but not held in `library/`, so they are not checked against the text.
-- **Matter and antimatter.** The finite Hilbert space H_F of that item counts matter and antimatter (Lean `QOUSpectralActionHeatKernelExhaustionAndUnwantedTermsBridge.lean`, lines 61–63: "particle + antiparticle × N_g"; a₀ = 384). So E = M ⊕ M* is what the book already uses there.
-
-## 4. Free numbers
-
-- **c₂ : c₄.** It is free: no page derives it. At the minimum it fixes the scale μ of 𝒟², which is the same information as f₂Λ²/f₀. **This is one new named free number.** It could be retired only by deriving μ, for instance from the spectrum of 𝒟 that the book fixes elsewhere, in which case it becomes an identification of that spectrum, not a free choice.
-- **The overall unit (≙ f₀).** This is free already: by `volume-form-stationary` items 3 and 5, stationarity fixes the action only up to a unit multiple. It is not new. Any coupling read from the c₄ tr 𝒟⁴ term (a Yang–Mills-type coefficient) is proportional to this unit. So the axioms give ratios of couplings, and one overall number stays free.
-- **Nothing else.** No lattice or discrete action in the corpus fixes f₀; searching the corpus turned up none. This is stated as a finding of a search, not as a proof that none exists.
+- `stationary_of_nondegenerate`: with a trace pairing that detects zero, all variations allowed, no state term, and 𝒟, c₄ units, stationarity gives 𝒟² = −c₄⁻¹c₂. These hypotheses are needed: with restricted variations, diag(d, −d) is stationary for every d. `stationary_sq` is the one-eigenvalue version.
+- `comm_sq_of_anticomm`, `sq_of_anticomm`, `quartic_of_anticomm`: an anticommuting s commutes with 𝒟² = m, (𝒟 + s)² = m + s², and (𝒟 + s)⁴ = m² + 2ms² + s⁴.
+- `anticomm_is_commutator`: such an s is [K, 𝒟], hence a rotation (§0, point 4).
+- `six_words_of_comm`, `massive_of_comm`: a commuting r gives 6𝒟²r², and the coefficient −2c₂.
+- `generic_charge_sums`, `sm_charge_square`: per generation, tr Q = 0 and tr Q² = (r_V + 1)²/r_V; the Standard Model substitution gives 16 on M.
 
 ## 5. What happens to the book's numbers
 
-None changes. No producer in `computations/` evaluates tr 𝒟² or tr 𝒟⁴ of the Dirac operator. A grep for the canonical or categorical action finds only provenance labels and comments: `build_markov_trace_assembly_neutron_chain.py`, `hecke_core_legacy.py` line 2906, `binding_wn_kernel_derive_refute.py` and `interface_factor_categorical_derivation_probe.py`. The proposal changes statements about which terms the action contains, not any computed value.
+Under either option, no number changes. No producer in `computations/` evaluates tr 𝒟² or tr 𝒟⁴ of the Dirac operator; a grep finds only provenance labels and comments. This was not checked by the independent read.
 
-## 6. Pages
+## 6. Pages under Option 1
 
-One line of reason each. **Affected** means the statement changes. **Wording** means the formula is restated with c₂, c₄ and the claim is unchanged. **Correct** means no change is needed.
+One line of reason each. **Affected** means the statement changes. **Wording** means the formula is restated and the claim is unchanged. **Correct** means no change is needed. This is the table of the first draft, with the independent read's additions.
 
 | Page | Decision | Reason |
 |---|---|---|
-| dynamics-of-the-vacuum/categorical-lagrangian (def) | affected | The definition restates 𝓛_q; it becomes c₂𝒟² + c₄𝒟⁴ + ψ*⊗𝒟ψ (owner card). |
-| dynamics-of-the-vacuum/categorical-lagrangian-exists, -exists-proof | wording | 𝒟⁴ is an endomorphism by composition, just as 𝒟² is. |
-| dynamics-of-the-vacuum/categorical-lagrangian-intro | wording | Restates 𝓛_q. |
-| dynamics-of-the-vacuum/lagrangian-degree-split | affected | It expands 𝒟² by degree in v; 𝒟⁴ adds degrees 3 and 4 (`dirac-power-expansion` item 3). |
-| quantum-observable-universes/categorical-action-intro | wording | "computes 𝒟² and its traces": add 𝒟⁴. |
-| quantum-observable-universes/categorical-hamiltonian | affected | The Legendre transform by Reeb degree (2, 1, 0) becomes degrees up to 4. The statement holds as the case c₄ = 0. |
-| quantum-observable-universes/categorical-lagrangian-intro, -remark | wording | "𝒟² encodes the bosonic sector" becomes "c₂𝒟² + c₄𝒟⁴". |
-| quantum-observable-universes/categorical-lagrangian-unique, -unique-proof | wording | Uniqueness by composition is unchanged. |
-| quantum-observable-universes/dirac-action-minimum, -proof | affected (addition) | Items 1–3 are for the quadratic action and stay. Add item 5, the quartic case, with the Lean above. |
-| quantum-observable-universes/qou-canonical-action-scale | wording | V(R_∫) gains c₄ tr 𝒟⁴; the statement is unchanged in form. |
-| quantum-observable-universes/qou-canonical-action, -proof | affected | The action gains c₄ tr 𝒟⁴. The sentence "does not occur in tr(𝒟²) … first such term is q⁻⁴ tr(X⁴)" is kept, and the Yang–Mills term then enters through c₄. |
+| dynamics-of-the-vacuum/categorical-lagrangian (def) | affected | It restates 𝓛_q with c₂, c₄. |
+| dynamics-of-the-vacuum/categorical-lagrangian-exists, -exists-proof, -intro | wording | 𝒟⁴ is an endomorphism by composition. |
+| dynamics-of-the-vacuum/lagrangian-degree-split | affected | The degrees go up to 4. |
+| quantum-observable-universes/categorical-action-intro | wording | Add 𝒟⁴. |
+| quantum-observable-universes/categorical-hamiltonian | **affected, major** | See §0, point 3. |
+| quantum-observable-universes/categorical-lagrangian-intro, -remark, -unique, -unique-proof | wording | Composition. |
+| quantum-observable-universes/dirac-action-minimum, -proof | affected (addition) | Items 1–4 stay. A new item must carry the hypotheses of `stationary_of_nondegenerate`; the first draft's item 5 was false. |
+| quantum-observable-universes/qou-canonical-action-scale | wording | V gains c₄ tr 𝒟⁴. |
+| quantum-observable-universes/qou-canonical-action, -proof | affected | The action gains the term. |
 | quantum-observable-universes/dirac-power-expansion | correct | It already computes t(𝒟⁴). |
-| quantum-observable-universes/dirac-power-expansion-action-terms | affected | "a Yang–Mills-type term … lies outside tr(𝒟²)" stays true, but it lies inside c₄ tr 𝒟⁴. |
-| models-of-qous/categorical-action-vs-chern-simons | affected (correction) | "archimedean image … Einstein–Hilbert, Yang–Mills, and Dirac" is not supported with 𝒟² only. |
-| standard-model/mass-archimedean-realisation/chern-simons-as-knot-invariant | affected (correction) | Same claim as the previous row. |
-| models-of-qous/physicist-translation | affected (correction) | Same claim. |
-| quantum-observable-universes/instanton-intro | wording | "the Yang–Mills term attached to the canonical action" becomes its c₄ tr 𝒟⁴ part. |
-| annexes/appendix-standard-model/weak-mixing-angle-what-is-missing | affected | "…fourth power…, which is not part of the action" becomes "which enters with coefficient c₄". |
-| quantum-observable-universes/variational-equations-intro, prop:yang-mills-twisted | correct | The Yang–Mills equation with the q-twist is reused. It now has a source in the action when c₄ ≠ 0; the statement does not change. |
-| standard-model/nuclear-interactions/skein-binding-lagrangian-derivation | wording | It restates 𝓛_q = 𝒟² + ψ*⊗𝒟ψ and calls one summand the gauge sector; with c₄ = 0 that sector has no curvature-squared term. No number in it depends on c₄. |
-| introduction/chapter-overview | correct | It cites prop:yang-mills-twisted for the equation, not for a term. |
+| quantum-observable-universes/dirac-power-expansion-action-terms | affected | Item 2 (no Clifford action) must be addressed; see §0, point 5. |
+| quantum-observable-universes/instanton-intro, instanton-on-shell | affected | See §0c. instanton-on-shell's c₂(A) collides with the symbol c₂, so rename the coefficient if Option 1 is taken. |
+| introduction/intro-named-choices | affected | Two new named free numbers need rows (or N73 revised). |
+| models-of-qous/categorical-action-vs-chern-simons, physicist-translation; chern-simons-as-knot-invariant | affected | As in §0c. |
+| appendix-standard-model/weak-mixing-angle-what-is-missing | affected | Both sentences change. |
+| mass-archimedean-realisation/isospin-mass-split-em-localisation | wording | It writes τ(𝓛_q) = τ(𝒟²) + …. |
+| nuclear-interactions/tetrahedron-compact-vs-noncompact-duality, skein-binding-lagrangian-derivation | wording | They restate 𝓛_q. |
+| information-theory/braid-inertial-mass-routes | affected | It uses a₂w² + a₁w + a₀ and m_in = 2a₂: the same quadratic assumption as categorical-hamiltonian. |
+| predicted-spectra/reidemeister-action-table, nuclear-interactions/hadron-q-self-correction | to check | They rely on a gauge sector or ∧_q "of the canonical action". |
+| quantum-observable-universes/variational-equations-intro, prop:yang-mills-twisted; introduction/chapter-overview | correct | The equation is reused, not the term. |
 
-## 7. Before/after table (for the owner card)
+## 7. Option 1: before/after (corrected after the independent read)
 
 | Page | Before | After (draft) |
 |---|---|---|
-| def:categorical-lagrangian | 𝓛_q(∇, ψ) = 𝒟_∇² + ψ* ⊗ 𝒟_∇ψ | 𝓛_q(∇, ψ) = c₂𝒟_∇² + c₄𝒟_∇⁴ + ψ* ⊗ 𝒟_∇ψ, with c₂, c₄ ∈ R. "The ratio c₂ : c₄ is a named free number; the earlier Lagrangian is c₂ = 1, c₄ = 0." |
-| prop:qou-canonical-action | "A Yang–Mills term quadratic in the curvature … does not occur in tr(𝒟²); the first such term is q⁻⁴ tr(X⁴) in tr(𝒟⁴)." | Same sentence, then: "It enters the action through c₄ tr(𝒟⁴), whose expansion is item 3 of the [powers of the Dirac operator]. With c₄ = 0 the action has no such term." |
-| dirac-power-expansion-action-terms | "…a Yang–Mills-type term quadratic in curvature and a gravity term built from ∫_A both lie outside tr(𝒟²)." | "…a Yang–Mills-type term lies in c₄ tr(𝒟⁴), and a gravity term built from ∫_A lies outside both traces." |
-| categorical-action-vs-chern-simons | "The archimedean image of 𝔖_q = tr(𝓛_q) is the sum of the Einstein–Hilbert, Yang–Mills, and Dirac actions." | "The gravity summand has an Einstein–Hilbert reading (named choice N28), the state coupling is of Dirac type, and a term of Yang–Mills type occurs only through c₄ tr(𝒟⁴). That its archimedean image is the Yang–Mills action is not proved here." |
-| chern-simons-as-knot-invariant | "Its archimedean image recovers Einstein–Hilbert, Yang–Mills, and Dirac." | "Its archimedean reading has an Einstein–Hilbert term (named choice N28) and a Dirac-type coupling; a Yang–Mills-type term occurs only through c₄ tr(𝒟⁴)." |
-| physicist-translation | "the Einstein–Hilbert + Yang–Mills + Dirac action, with q → 1." | Same, with "(the Yang–Mills term from c₄ tr 𝒟⁴)". |
-| weak-mixing-angle-what-is-missing | "…first appears in the traced fourth power of the Dirac operator, which is not part of the action." | "…first appears in the traced fourth power of the Dirac operator, which enters the action with the coefficient c₄." |
-| dirac-action-minimum | items 1–4 | Items 1–4 unchanged; a new item 5: "(Fourth order.) For 𝔖 = c₂τ(𝒟²) + c₄τ(𝒟⁴) with 2c₄ a unit, a stationary 𝒟 with invertible eigenvalues has 𝒟² = μ = −c₂/(2c₄). A variation r anticommuting with 𝒟 changes 𝔖 only at order four, c₄θ⁴τ(r⁴); a variation commuting with 𝒟 changes it at order two by −2c₂θ²τ(r²)." |
+| def:categorical-lagrangian | 𝓛_q(∇, ψ) = 𝒟_∇² + ψ*⊗𝒟_∇ψ | 𝓛_q = κ₂𝒟_∇² + κ₄𝒟_∇⁴ + ψ*⊗𝒟_∇ψ, with κ₂, κ₄ ∈ R (renamed from c₂, c₄ to avoid the collision with c₂(A)). "κ₂ and κ₄ are two named free numbers; the earlier Lagrangian is κ₂ = 1, κ₄ = 0; a stationary point with 𝒟² = μ > 0 needs κ₂κ₄ < 0." |
+| prop:qou-canonical-action | "A Yang–Mills term quadratic in the curvature, F∧_q⋆_qF, does not occur in tr(𝒟²); the first such term is q⁻⁴tr(X⁴) in tr(𝒟⁴)." | Same sentence, then: "A term quadratic in the curvature, q⁻⁴κ₄ tr(X⁴), enters the action through κ₄ tr(𝒟⁴). It contains no Hodge star, so it is not F∧_q⋆_qF without a further identification." |
+| dirac-power-expansion-action-terms | "…both lie outside tr(𝒟²)." | "…a term quadratic in curvature lies in κ₄ tr(𝒟⁴); the gravity term built from ∫_A lies outside both traces." Item 2 is kept, and the absence of a Clifford action noted as a difference from the spectral action. |
+| categorical-action-vs-chern-simons, chern-simons-as-knot-invariant, physicist-translation | as in §0c | As in §0c, with "in the spectral action of item 5" replaced by "in κ₄ tr(𝒟⁴) (and in the spectral action of item 5)". The physicist-translation sentence "They are not free parameters" is replaced by "κ₂ and κ₄ are free, so g is not fixed by the categorical theory". |
+| weak-mixing-angle-what-is-missing | both sentences quoted in §0c | "The canonical action has a part quadratic in the curvature only through κ₄ tr(𝒟⁴)…" |
+| dirac-action-minimum | items 1–4 | Items 1–4 unchanged. New item: "(Fourth order.) Let the trace pairing detect zero, let every variation be allowed, and let J = 0. For 𝔖 = κ₂τ(𝒟²) + κ₄τ(𝒟⁴) with 2κ₂ and 4κ₄ central and 4κ₄ a unit, a stationary 𝒟 that is a unit has 𝒟² = −κ₂/(2κ₄). A variation anticommuting with 𝒟 is a commutator [K, 𝒟], tangent to the conjugation orbit, along which the action is constant." |
+| categorical-hamiltonian | (Π − a₁)²/(4a₂) − a₀ | Replaced by sup_ω(Πω − L_clock(ω)) for the quartic L_clock, defined when the ω⁴ coefficient is positive, with the convexity condition for a unique maximiser (§0, point 3). |
 
 ## 8. The principle "the antimatter partner and the earlier entanglement are always kept" — where it appears (list only)
 
