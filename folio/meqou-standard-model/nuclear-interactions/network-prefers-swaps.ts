@@ -10,6 +10,6 @@ export default proposition({
   tracking: ["qou-6ldx"],
   tags: ["nuclear-binding", "colour-neutrality", "electrical-network"],
   authorNotes: [
-    { kind: "status", date: "2027-01-02", body: "Lean, sorry-free, `QOU/Nuclear/NetworkPrefersSwaps.lean`: item 1 is `swaps_ge_loop`, item 2 is `tree_swaps_ge_loop` (linked), item 3 is `tree_swaps_energy_le`. The matrix-tree theorem, which turns the sums of item 2 into determinants, is cited and not part of the Lean. Bean qou-6ldx. Audit docs/audits/2027-01-02-strands-as-conductors.md." },
+    { kind: "status", date: "2027-01-02", body: "Lean, sorry-free, `QOU/Nuclear/NetworkPrefersSwaps.lean`: item 1 is `swaps_ge_loop`, item 2 is `tree_swaps_ge_loop` (linked), item 3 is `tree_swaps_energy_le`. The matrix-tree theorem, which turns the sums of item 2 into determinants, is cited and not part of the Lean, and neither is the count of crossings. Bean qou-6ldx. Audit docs/audits/2027-01-02-strands-as-conductors.md." },
   ],
 });
