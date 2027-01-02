@@ -202,6 +202,22 @@
         },
         "reviewed_tree": "a8224e12301673a5970917e9f23c1fd44edfcd08",
         "notes": "As the verdict before; the proof's last paragraph now names exactly what Lean checks in Step 6: genus 4 only for (2,9) and (3,5), and the formula values 9 and 10 there. An independent referee compared narrative and Lean on 2027-01-01."
+      },
+      {
+        "field_hash": {
+          "md": "6ccc58b29188",
+          "ts": "d93b80c9ca79",
+          "lean": "27881f0b9370",
+          "lean_statement": "79a646b3373c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-narrower-coupling-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "20d7b363dcf2c1b146ccf8577ee4dc631bfaaec4",
+        "evidence": "Independent review (not the author of the text) of the new last sentence only; the rest of the block is unchanged since the previous verdict and was not reviewed again. 'Singling out the two torus knots of genus 4 does not use it: part 4 does so among all torus knots, with no surface.' Lean torus_knot_generators, conjunct for part 4: for all coprime 2 <= m < n, seifertGenus m n = 4 iff (m,n) = (2,9) or (3,5), with no bound on the genus and no embedding hypothesis; same in GenusFourKnotsEMCoupling.genus_eq_four_iff. 'With no surface' is read as: no surface that the knots must lie on. The genus itself is the Seifert genus, entered by the cited formula (m-1)(n-1)/2. GenusFourKnotsEMCoupling.lean compiled with Lean 4.35.0, no sorry, axioms propext, Classical.choice, Quot.sound; torus-knot-generators.lean was read, not rebuilt."
       }
     ],
     "voice-branch-jargon": [

@@ -224,7 +224,8 @@ def main() -> int:
                "'within 3x' claim is false at 4He under the current traces.  "
                "Bean qou-ywie.",
     )
-    out = w.save()
+    from q_parameter import Q_50_DIGIT_STR  # noqa: PLC0415
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
 
     print("=" * 96)
     print(" Log-ratio binding  B = E_0·log(tr_free/tr_atom)   vs linear B = Q_β·Δtr")

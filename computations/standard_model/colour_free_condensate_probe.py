@@ -21,7 +21,9 @@ from itertools import combinations, permutations, product
 from pathlib import Path
 
 import numpy as np  # float64-ok: exact int64/object integer tensor arithmetic only; no floating-point arrays
-from qou_substrate.witness import WitnessBuilder
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 W_DIR = Path(__file__).resolve().parent
 FORMS = list(combinations(range(10), 4))
@@ -186,7 +188,7 @@ def main() -> int:
     wb.add_data("kappa_bounded_below", str(kappa_bounded))
     wb.add_data("hessian_table", [
         {"first_part": str(x), "second_part": str(y), "multiplicity": n} for (x, y), n in sorted(hess.items())])
-    path = wb.save({"q0Anchor": "independent", "arithmetic": "integers"})
+    path = wb.save({"q0Anchor": "independent", "q0AnchorReason": "exact integer-arithmetic colour-free condensate enumeration; never reads q0", "arithmetic": "integers"})
     print(checks, orbit_dim, lam, kappa_max, kappa_bounded, {f"{x},{y}": n for (x, y), n in sorted(hess.items())}, path)
     return 0 if all(checks.values()) else 1
 

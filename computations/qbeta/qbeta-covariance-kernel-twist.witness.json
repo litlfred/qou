@@ -1,6 +1,5 @@
 {
   "computation": "qbeta-covariance-kernel-twist",
-  "scriptFile": "computations/qbeta/qbeta_covariance_kernel_twist_probe.py",
   "q0Anchor": "independent",
   "q0AnchorReason": "q0_independence_checker: the fully-resolved import cone reads no q0 and the source carries no q0-shaped literal",
   "assertions": [
@@ -120,8 +119,15 @@
     }
   },
   "provenance": {
-    "headSha": "eacf7ca73101030f04c9f788e9f705839bef23c3",
+    "headSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
     "producer": "computations/qbeta/qbeta_covariance_kernel_twist_probe.py",
-    "elapsed_s": 0.022
-  }
+    "elapsed_s": 0.032
+  },
+  "scriptFile": "qbeta_covariance_kernel_twist_probe.py",
+  "scriptHash": "3d42687abcea",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "engine": "python",
+  "computedAt": "2027-01-02T10:58:44.719119+00:00",
+  "durationMs": 0
 }

@@ -4,7 +4,7 @@ import QOU.Nuclear.LayerSpacingConjectures
 /-!
 # QOU.Nuclear.LayerSpacingShellQuantum — the layer spacing read as the shell term's oscillator quantum
 
-`conj:layer-spacing-law` leaves the layer spacing `ω` open. The production shell term already carries one
+`def:layer-spacing-law` leaves the layer spacing `ω` open. The production shell term already carries one
 oscillator quantum, `ħω(A)`, with `ħω(A)³ · A` the same number `K` for every `A`
 (`ħω(A) = (5/4)(3/2)^{1/3} (ħ²/m) / (λ̄_π² A^{1/3})`). This file asks what the layer-spacing law becomes when the
 spacing of layer `n` is that quantum at the closure `A = foldClosure n`.
@@ -13,7 +13,7 @@ Stated without cube roots or division: the hypothesis is `ω n ^ 3 * foldClosure
 
 * `twelve_asymCoeff_cube`: `(12 a)³ · 2 n (n+1) = 3 K (n+2)²`.
 * `shell_ratio_strictAnti`: the factor `(n+2)² / (n(n+1))` falls strictly with `n` (division-free form), so `12 a`
-  falls strictly towards the flat value `c∞` with `c∞³ = 3K/2`: the radius law of `conj:layer-spacing-law` in the limit,
+  falls strictly towards the flat value `c∞` with `c∞³ = 3K/2`: the radius law of `def:layer-spacing-law` in the limit,
   approached from above. Neither instance holds exactly on any closed layer.
 
 No measured value appears; every statement is over an ordered field or a commutative domain of characteristic zero.

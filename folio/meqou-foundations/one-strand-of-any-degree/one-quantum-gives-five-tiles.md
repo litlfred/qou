@@ -23,4 +23,4 @@ So each of the five tiles has a reason. The tile $f(n)$ comes from the hexagon. 
 $$
   [m+1]\,[n] - p\,[m]\,[n] = [n] .
 $$
-So each of these sums has phases and five tiles again. This is checked by hand and by computer for $k = 3$, and not in Lean.
+So each of these sums has phases and five tiles again. [The theorem on crossings of degree $k$](#thm:degree-k-crossing-is-a-product-of-passes) gives the exact formula.

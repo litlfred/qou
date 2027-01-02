@@ -1,53 +1,16 @@
-In the :refterm[brane]{#meqou-annexes:brane} fluid defined by [aether deformation parameter](#meqou-foundations:def:aether-parameter) $q > 1$ and a flow spanning $N \geq 1$ grains, with [Planck--Reynolds number](#rem:planck-reynolds) $\mathrm{Re}(N) = 2N$, the energy spectrum of a turbulent vortex tangle obeys a $q$-deformed Kolmogorov law.
+Consider the :refterm[brane]{#meqou-annexes:brane} fluid at [aether deformation parameter](#meqou-foundations:def:aether-parameter) $q > 1$, and a statistically steady turbulent vortex tangle that spans $N \ge 2$ grains, with [Planck--Reynolds number](#rem:planck-reynolds) $\mathrm{Re}(N) = 2N$.
 
-1. **$q$-deformed energy spectrum.** Let $E(k)$ denote the energy per unit wavenumber. In the inertial range $1 \ll k \ll k_{\max}$, where $k_{\max}$ denotes the viscous cutoff imposed by $\mathrm{Re}(N)$, the spectrum evaluates to
+**Conjecture.** In the inertial range, that is for the modes $k \ge 1$ with $q^k \le \mathrm{Re}(N)^{3/4}$, the time-averaged energy per unit wavenumber is
+$$
+  E_q(k) = C_q\, \varepsilon^{2/3}\, [k]_q^{-5/3}\, \frac{k}{[k]_q},
+$$
+where $\varepsilon$ is the mean rate at which energy passes through the inertial range and $C_q$ is a constant that depends on $q$ only. The factor $k/[k]_q$ accounts for the unequal spacing of the $q$-integers.
 
-   $$
-     E_q(k)
-     = 
-     C_q\varepsilon^{2/3}
-     \frac{[k]_q^{-5/3}}{[k]_q / k},
-   $$
+**What follows from the formula.** [The cascade proposition](#prop:critical-exponent) proves these consequences.
 
-   where $\varepsilon$ represents the energy dissipation rate, $C_q$ acts as a $q$-dependent Kolmogorov constant, and the ratio $[k]_q / k$ corrects for the non-uniform spacing of $q$-integers. As $q \to 1$, $[k]_q \to k$ and the spectrum converges to the classical Kolmogorov law $E(k) = C_K\varepsilon^{2/3}k^{-5/3}$.
-
-2. **Discrete cascade.** Classical turbulence cascades energy continuously from large to small scales. The $q$-deformed cascade operates **discretely**: energy transfers sequentially between modes indexed by $q$-integers $[k]_q$, executing at the transfer rate
-
-   $$
-     T_{k \to k+1}
-     = 
-     \varepsilon
-     \frac{[k+1]_q^{2/3} - [k]_q^{2/3}}
-          {[k+1]_q - [k]_q}.
-   $$
-
-   For large $k$, the denominator scales as $[k+1]_q - [k]_q \sim q^k \cdot q/(q+1)$. The transfer rate thus drops exponentially at high wavenumbers, enforcing a strict structural UV cutoff.
-
-3. **Finite cascade depth.** The number of active modes participating in the cascade is bounded by
-
-   $$
-     N_{\mathrm{modes}}
-      \leq 
-     \bigl\lfloor \log_q(\mathrm{Re}(N)^{3/4}) \bigr\rfloor
-     = 
-     \biggl\lfloor
-       \frac{3}{4}
-       \frac{\ln(2N)}{\ln q}
-     \biggr\rfloor.
-   $$
-
-   The bound is the logarithmic form of the dissipation-scale cutoff $q^{N_{\mathrm{modes}}} \leq \mathrm{Re}(N)^{3/4}$ (every active mode lies below the Kolmogorov scale), which is the modeling hypothesis of the derivation; the passage from the cutoff to the stated bound is elementary. The Reynolds number depends on the flow scale $N$ and not on $q$; the aether deformation parameter enters the depth only through $\log_q$, so the depth grows like $1/\ln q$ as $q \to 1$ at a fixed scale.
-
-4. **Spectral gap.** Below the fundamental mode $k = 1$, a **spectral gap** isolates the ground state (laminar flow) from the first excited mode:
-
-   $$
-     \Delta E_{\mathrm{gap}}
-     = 
-     C_q\varepsilon^{2/3}
-     \bigl([1]_q^{-5/3} - [2]_q^{-5/3}\bigr)
-      >  0.
-   $$
-
-   This gap halts the spontaneous onset of turbulence below a rigid threshold energy injection rate. The brane fluid remains structurally stable against infinitesimal perturbations, unlike classical Navier--Stokes where $\mathrm{Re} \to \infty$ guarantees instability.
+- At $q = 1$ the formula is the Kolmogorov law $E(k) = C_1\, \varepsilon^{2/3} k^{-5/3}$.
+- The cascade has finite depth. Its number of modes is at most $\tfrac34 \ln(2N)/\ln q$, which has order $(q-1)^{-1}$ as $q \to 1$ for fixed $N$.
+- The difference quotient $\bigl([k+1]_q^{2/3} - [k]_q^{2/3}\bigr)/\bigl([k+1]_q - [k]_q\bigr)$ is at most $[k+1]_q^{-1/3}$, so it falls exponentially at high modes. It is not the energy flux, which is $\varepsilon$ at every mode of the inertial range.
+- The spectrum falls strictly from the first mode to the second, by a positive amount at every $q \ge 1$. This is a property of the spectrum and does not show that a laminar flow is stable.
 
 **Historical note.** The classical law is also called the Kolmogorov–Obukhov spectrum: Obukhov worked out the energy spectrum independently in 1941 \cite{obukhov1941}.
