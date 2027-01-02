@@ -93,7 +93,7 @@ For l = 9 this is [9][10], and the object has 19 states. It is not V_8, which ha
 | Figure | Mirrors | First degree, sign changes under every mirror | First degree, no sign change |
 |---|---|---|---|
 | one tetrahedron | 6 | 6 | 3 |
-| two tetrahedra on a common face | 4 | 4 | not computed |
+| two tetrahedra on a common face | 4 | 4 | 2 (by hand) |
 | a tetrahedron with its mirror image on the same centre | 9 | **9** | 4 |
 
 - *C1 fails.* The 9 needs the common centre. The book glues tetrahedra along faces; I found no place that puts two on one centre.
