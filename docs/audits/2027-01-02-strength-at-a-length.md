@@ -76,3 +76,44 @@ S holds the masses. It needs the mass ratios, so it is an input here. Light quar
 The second column of (i-a) and (ii) is in Lean with the logarithms as letters (`ratio_of_lengths`). In variant S the formula for (i-a) has the slope 16/(3π) below the weak scale and 11/(6π) above it.
 
 **Fixed now for the comparison (L5).** q = q₀ of the book, alpha at long distance from CODATA. S with the measured masses: charged leptons and heavy quarks (c, b, t) at their masses, and u, d, s once at 2 to 95 MeV (masses of the Lagrangian) and once all at 300 MeV (confined). The spread of the two is given. The Λ found is compared with the two ratios in section 2, 1/ln q and the measured Newton–Planck ratio. For variant S the switch is at the mass of Z.
+
+## 6. The comparison (L5), made after the commit 1bc7593f7d
+
+Measured: 1/alpha = 137.036 at long distance. S = 48.3 with the light quark masses of the Lagrangian, 56.6 with 300 MeV.
+
+| Condition | 1/alpha it gives | Λ it would need |
+|---|---|---|
+| (i-b) f = 1 at long distance | **6.4**. Refuted, a factor of 21 | none to choose |
+| (i-a) f = 1 at the short end, variant F | 7 at Λ = 1/ln q; 82 to 84 at the Newton–Planck ratio | 10^36.0 to 10^36.5 |
+| (i-a), variant S | 38 to 40 at the Newton–Planck ratio | 10^95 to 10^96 |
+| (ii) K = 0 at the short end, variant F | 0.5 to 0.7 at Λ = 1/ln q; 75 to 77 at the Newton–Planck ratio | 10^37.7 to 10^38.1 |
+| (ii), variant S | excluded | — |
+| (iii) fixed point | no value | — |
+
+- **No Λ in the last column is on a page.** In variant F it is 10^14 to 10^16 times the Newton–Planck ratio, which is 10^22.4. So the short end would lie far below the Newton–Planck length. Each such Λ is **fitted** and is not a result.
+- No condition gives the measured value at either of the two ratios of section 2.
+- As a check of the running itself: variant S gives 1/alpha = 126.6 to 128.4 at the mass of Z. This is the known range. So the running is about right, and the trouble lies at the short end.
+
+## 7. Verdict
+
+| Part of option R | Status |
+|---|---|
+| The book gives the ratio of the short end to the electron's length | **missing** |
+| Running between two lengths | textbook, with measured masses as input |
+| f = 1 at every length | **refuted** by the running itself |
+| f = 1 at long distance | **refuted** by the measured value |
+| f = 1 at the short end | open, needs an added premise **and** Λ. Every value below the bare one is out of reach, every one above it can be fitted |
+| K = 0 at the short end | excluded with the full Standard Model; open for charged fermions alone, needs Λ |
+| A fixed point | gives alpha = 0 only, to the orders treated |
+
+**Option R does not give alpha.** It exchanges one missing number, f, for another, Λ. It becomes a prediction only if the book gets a page that fixes the spacing of its lattice in units of the electron's length.
+
+**What is useful in it.** The two tests without a free number have both failed, so they need not be tried again: f = 1 at long distance, and a fixed point. And the premise "a meeting takes the light time of r" cannot stand in the book without a length.
+
+## 8. Scope and checks
+
+- Leading order only. Light quarks are not treated properly at leading order; the two values of S show how much this matters.
+- Textbook, cited from memory and not opened: the one-loop coefficients of the Standard Model, and the sign of the next order for charged fermions.
+- Only the three conditions of rule L3 were tried, and no condition, variant or charge content was changed after the comparison. c = 3/4 is used throughout and has its own premises.
+- Lean: `QOU/Electromagnetism/StrengthAtALength.lean`, four exact steps, no `sorry`, no logarithm and no measured value.
+- The numbers of section 6 come from the formulas of section 5 in a throwaway script that is not in the repository.
