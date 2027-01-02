@@ -8,7 +8,7 @@ priority: normal
 tags:
     - least-action
 created_at: 2026-12-20T15:50:00Z
-updated_at: 2026-12-31T15:44:25Z
+updated_at: 2027-01-02T11:52:00Z
 parent: b9cj
 targets:
     - 'conj:least-action-principle'
@@ -43,3 +43,5 @@ Owner card "A + B". (A) The degree lemma and max-plus composition now take a pos
 ## 2026-12-31 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 Status note; the conjecture stays OPEN. New on main since the last note: commit 12b29c1b59 (2026-12-30) adds QOU/.../LeastAction/AdelicCyclotomicObstruction.lean plus an audit and a probe. They record a scope-(a) refutation of the adelic full-twist test at Φ₄ and Φ₈: those places do not decide the least-action selection. No family A, B or F is settled by it.
+
+2027-01-02: prop:adelic-least-action is proved in Lean for both selection rules (least_action_at_every_place). conj:least-action-principle, the target of this bean, is not settled by it. PR #22816, merged 2027-01-02T11:48:28Z (audit docs/audits/2027-01-02-foundations-and-bring-conjectures.md).

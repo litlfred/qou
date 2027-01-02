@@ -9,7 +9,7 @@ tags:
     - conjecture
     - filed-2026-12-22
 created_at: 2026-12-22T11:24:43Z
-updated_at: 2026-12-27T18:02:20Z
+updated_at: 2027-01-02T11:52:00Z
 parent: b9cj
 ---
 
@@ -23,3 +23,5 @@ Main: conj:categorical-fourier-peter-weyl depends on conj:categorical-fourier-ex
 
 ## 2026-12-27 18:03Z claimed
 Claimed by session_01Qmmkt8gPmgevR6mdNNhScP.
+
+2027-01-02: Proved for O_q(SU(2)) with only the quantum integers inverted (prop:quantum-integer-peter-weyl). Open for a universe given only by axioms. PR #22816, merged 2027-01-02T11:48:28Z (audit docs/audits/2027-01-02-foundations-and-bring-conjectures.md).

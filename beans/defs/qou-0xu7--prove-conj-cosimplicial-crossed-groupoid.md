@@ -10,7 +10,7 @@ tags:
     - tracking
     - lifting-and-descent
 created_at: 2026-12-11T19:35:46Z
-updated_at: 2026-12-22T22:15:00Z
+updated_at: 2027-01-02T11:52:00Z
 parent: b9cj
 targets:
     - 'conj:cosimplicial-crossed-groupoid'
@@ -50,3 +50,5 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 2026-12-22: owner card "Merge both, with both additions": the lift is in PR #17438 (head 3f742049de), with the merge steward. The bean stays open for q != 1.
 
 2026-12-22: PR #17438 merged 21:45Z (d2e1eaf5480d), so the commutative case and the twisted cocycle lift are on main. Open: q != 1.
+
+2027-01-02: Items 1 and 2 are settled over overlaps with commutative functions. Open over overlaps with non-commutative functions. PR #22816, merged 2027-01-02T11:48:28Z (audit docs/audits/2027-01-02-foundations-and-bring-conjectures.md).

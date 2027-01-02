@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-07T23:30:03Z
-updated_at: 2027-01-01T04:07:57Z
+updated_at: 2027-01-02T11:52:00Z
 parent: b9cj
 targets:
     - 'conj:color-elliptic-monodromy'
@@ -21,3 +21,5 @@ Theme: structural carriers and constructions (card G2).
 ## 2027-01-01 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-01 (PR #22392, owner card relayed by swarm manager #2): conj:color-elliptic-monodromy restated ('Colour elliptic (Recommended)'): the monodromy is the three-sheet braid monodromy through B3 -> SL2(Z), not the SU(2) rotation; six I1 fibres (simple zeros of D, Lean sextic_no_double_root) plus I0* at infinity, Euler 6+6 = 12. Still a conjecture: the braid-monodromy-to-SL2 identification (Picard-Lefschetz) is cited, not proved. Stays open.
+
+2027-01-02: The statement is in print (Lvovski 2019, arXiv:1705.02129, sections 2 and 3); the block is now prop:color-elliptic-monodromy with provedIn. Stays open only for the Lean of the topology. PR #22816, merged 2027-01-02T11:48:28Z (audit docs/audits/2027-01-02-foundations-and-bring-conjectures.md).
