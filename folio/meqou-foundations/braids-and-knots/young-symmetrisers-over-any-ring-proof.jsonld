@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-young-symmetrisers-over-any-ring",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:young-symmetrisers-over-any-ring",
+  "kind": "proof",
+  "title": "Proof: Young symmetrisers of the Hecke algebra over any commutative ring",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring",
+    "papers/meqou-foundations/blocks/prop-murphy-basis",
+    "papers/meqou-foundations/blocks/prop-hecke-semisimple-criterion"
+  ],
+  "leanRef": "qou:QOU.BraidKnot.AistonMorton.aiston_morton_theorem_5_5",
+  "text": "young-symmetrisers-over-any-ring-proof.md",
+  "provenance": "authored"
+}
