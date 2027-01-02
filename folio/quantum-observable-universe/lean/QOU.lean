@@ -5847,6 +5847,7 @@ import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.ShellSkewnessIndependence
 import QOU.Nuclear.SmallestMissingPremises
 import QOU.Nuclear.OneNucleonOperatorCandidates
+import QOU.Nuclear.OneFactorExchange
 import QOU.Nuclear.StarHomogenisationPairChoice
 import QOU.Nuclear.SymmetrisedBondSum
 import QOU.Nuclear.StackingFourStates
