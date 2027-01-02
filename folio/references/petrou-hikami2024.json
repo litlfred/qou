@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "petrou-hikami2024",
+  "type": "article",
+  "title": "The HOMFLY-PT polynomial and HZ factorisation",
+  "author": [
+    {
+      "family": "Petrou",
+      "given": "Andreani"
+    },
+    {
+      "family": "Hikami",
+      "given": "Shinobu"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2024
+      ]
+    ]
+  },
+  "number": "arXiv:2412.04933",
+  "URL": "https://arxiv.org/abs/2412.04933",
+  "note": "ACCESS: arXiv version 4 (15 Jul 2026), the paragraph on the Morton-Franks-Williams inequality read 2027-01-02. It states that 10_132 and 5_1 have the same HOMFLY-PT polynomial and that 10_132 has braid index 4."
+}
