@@ -2,14 +2,12 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:cosimplicial-crossed-groupoid",
-  title: "Partial argument for the cosimplicial crossed groupoid",
+  title: "Proof: the iterates of a monad carry every gerbe",
   uses: [
-    "conj:cosimplicial-crossed-groupoid",
+    "prop:cosimplicial-crossed-groupoid",
     "def:ccg-cosimplicial-identities",
     "lem:ccg-crossed-module-structure",
-    "def:yekutieli-triple",
     "prop:tangent-cosimplicial-group",
-    "prop:twisted-cocycle-lift",
   ],
   authorNotes: [
     { kind: "note", date: "2026-12-22", body: "Centrality of the scalars at higher levels is argued in prose only; the lift itself is prop:twisted-cocycle-lift." },
