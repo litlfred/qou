@@ -644,3 +644,8 @@ OPTION M done (session_01EucfRpmx5vQ5s5BZrP4uTV, draft #22904 head 87cdee7966, G
 ## 2027-01-02, about 15:20Z, swarm manager #2
 
 OPTION K, owner: "or bikoszul  complex for light and V or matter?". Different from the note of 2027-01-01 (V and W, both matter; answer No). Start by the swarm manager (enumeration, 3 letters, q = 1): with light letters x (symmetric) and matter letters theta (exterior), d = lam x d/dtheta, e = mu theta d/dx: (d+e)^2 = lam mu (light letters + matter letters), equal weight, not chosen. Objection: x -> t x leaves the square alone, so the algebra does not see the size of a light letter; a star structure with e = d* would fix it. Task with session_01EucfRpmx5vQ5s5BZrP4uTV.
+
+## 2027-01-02, about 15:25Z, swarm manager #2
+
+#22803: owner answered "y" in the swarm manager's session to the line asking for the two rows; the swarm manager added exactly two rows to scripts/nonexact-compute-exclusions.json (776c6b445b). Lands when the ratchet is confirmed clean.
+OPTION K done (session_01EucfRpmx5vQ5s5BZrP4uTV, draft #22908 head 1e37089859, checker not yet): in the book's Koszul pair light and matter letters are the SAME letters of one strand, D^2 = [N] of the TOTAL degree, so equal weight is forced by construction (not by a star). But those letters are charged; for neutral light (V* x V has more crossing eigenvalues, the line has no second exterior power) the book gives no such pair. No length, no curvature: it does not give K. The "exact coupling size" of the note of 2026-12-30 is a choice of vertex and contradicts item 1 of the same note at Q = 1.
