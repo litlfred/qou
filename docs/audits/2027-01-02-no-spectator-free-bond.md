@@ -77,4 +77,4 @@ excluded. But then the rule for them has to be derived.
 
 **Literature.** Spin chains with `U_q(sl₂)` symmetry and interactions beyond neighbours are known, and there the interaction of two sites is built by moving one past those between, so it acts on them as well (for example arXiv:1801.05728; found by one search and not read in detail). I did not search for the statement of section 2, so no claim of novelty.
 
-**Next:** the fourth way. Can a symmetry argument give `s < 1` when whole nucleons exchange as at `q = 1`, while `q ≠ 1` acts on the strands inside?
+**Followed up** in [whole nucleons that exchange as at q = 1](2027-01-02-whole-nucleon-exchange-at-one.md): for bonds made by moving strands the answer is no.

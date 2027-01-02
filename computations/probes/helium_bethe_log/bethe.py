@@ -377,8 +377,13 @@ def main():
     with mp.workdps(DPS):
         if "--helium" in sys.argv[1:]:
             res = [run(False, K, OMEGA_P, True) for K in (3, 4, 5)]
-            json.dump({"probe": "helium_bethe_log", "helium": res},
-                      open(os.path.join(HERE, "helium-bethe-log.helium.json"), "w"), indent=1, default=_mpf_strict_json_default)
+            atomic_write_json(
+                os.path.join(HERE, "helium-bethe-log.helium.json"),
+                {"probe": "helium_bethe_log", "helium": res},
+                indent=1,
+                ensure_ascii=True,
+                default=_mpf_strict_json_default,
+            )
             return
         check1 = [run(True, K, OMEGA_P, True) for K in (3, 4, 5)]
         diag = []
