@@ -753,7 +753,7 @@ CONJECTURES: dict[str, list[str]] = {
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     # q_beta_nine_strand also rests on def:nine-strand-saddle-factorises (a choice since 2027-01-01, owner card
-    # "Yes, the eight, one PR each"); PR 22468 moves the row to Selected.
+    # "Yes, the eight, one PR each"); the row is Selected, see _ONE_RULE_CHOICES_2027_01_01.
     "q_beta_nine_strand": ["rem:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named def:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
@@ -1042,6 +1042,59 @@ for _rid in [r for r, c in CONJECTURES.items() if "conj:linear-spectral-measure"
                   "rests on a choice of the model, stated in def:linear-spectral-measure"
                   " (owner cards 2027-01-01); before that: " + _old[3])
     GENERATOR_MODE_UNIT_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
+# Owner card 2027-01-01 18:26:31Z ("Relabel all 24, one PR"): PR 22538 made the nuclear-interactions
+# programmes definitions under the one-rule ruling of 2027-01-01 (renamedFrom keeps the old conj: labels).
+# The rows that rested on them are Selected (rule of 2026-12-10: one selected ingredient makes the
+# estimate selected). No number changes.
+_NUCLEAR_PROGRAMME_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "lvap_h2o_zerofit": ["def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis"],
+    "beta_3d_sylvester_rows": ["def:composite-beta-fns-and-3d-benchmark-qbeta"],
+}
+NUCLEAR_PROGRAMME_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _blocks in _NUCLEAR_PROGRAMME_CHOICES_2027_01_01.items():
+    if _rid in CONJECTURES:
+        _old = ROWS[_rid]
+        assert _old[0] == "Conditional", (_rid, _old[0])
+        ROWS[_rid] = ("Selected", RULINGS, "every accuracy row that rests on one is Selected",
+                      "rests on a choice of the model, stated in " + ", ".join(_blocks)
+                      + " (owner cards 2027-01-01); before that: " + _old[3])
+        NUCLEAR_PROGRAMME_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
+
+# Owner cards 2027-01-01 ("A Yes, one rule (Recommended)"; "B Relabel both together"): a conjecture
+# block that states a choice of the model became a definition, and every row that rested on one is
+# Selected (rule of 2026-12-10: one selected ingredient makes the estimate selected). No number moved.
+# row id -> the definition block(s), formerly conjectures, that the row rests on.
+_ONE_RULE_CHOICES_2027_01_01: dict[str, list[str]] = {
+    "binding_projector_bond_share": ["def:bond-share-is-projector-trace"],
+    "binding_two_ended_projector_share": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
+    "binding_quartet_cell_law_h": ["def:bond-share-is-contact-count"],
+    "binding_quartet_loop_law_h": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
+    "binding_quartet_loop_law_l2": ["def:bond-energy-counts-both-ends", "def:bond-share-is-projector-trace"],
+    "binding_quartet_cell_law_l2": ["def:bond-share-is-contact-count"],
+    "binding_pauli_ladder_edge_share": ["def:edge-share-markov-power-uncapped"],
+    "tetrahedral_3d_simplicial": ["def:bond-share-is-contact-count"],
+    "nuclear_rest_mass_3d": ["def:bond-share-is-contact-count"],
+    "binding_contact_budget": ["def:bond-share-is-contact-count"],
+    "mirror_coulomb": ["def:coulomb-cell-fibre-steps"],
+    "q_beta_nine_strand": ["def:nine-strand-electron-anchor", "def:nine-strand-saddle-factorises"],
+}
+_ONE_RULE_EXCERPT = "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected"
+# What each relabelled row was Conditional on before, kept for the record (the map below holds
+# Conditional rows only).
+ONE_RULE_FORMER_CONJECTURES: dict[str, list[str]] = {}
+for _rid, _defs in _ONE_RULE_CHOICES_2027_01_01.items():
+    _old = ROWS[_rid]
+    if _rid not in CONJECTURES:  # already Selected through another choice: name this one too
+        assert _old[0] == "Selected", (_rid, _old[0])
+        ROWS[_rid] = _old[:3] + ("rests on a choice of the model, stated as " + ", ".join(_defs)
+                                 + "; also " + _old[3],)
+        continue
+    assert _old[0] == "Conditional", (_rid, _old[0])
+    ROWS[_rid] = ("Selected", RULINGS, _ONE_RULE_EXCERPT,
+                  "rests on a choice of the model, stated as " + ", ".join(_defs)
+                  + " (owner cards 2027-01-01); before that: " + _old[3])
+    ONE_RULE_FORMER_CONJECTURES[_rid] = CONJECTURES.pop(_rid)
 
 # Production binding: every scored binding and rest-mass row passes through these. A10 (mirror
 # placement, StrongChargeSymmetric) is wired in `strong_contact_budget_mev` (PR #12717). A17 is the

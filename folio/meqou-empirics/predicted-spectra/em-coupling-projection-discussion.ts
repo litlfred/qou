@@ -7,7 +7,7 @@ export default remark({
   uses: [
     "meqou-standard-model:prop:em-coupling-projection",
     "meqou-standard-model:thm:em-spectral-completeness",
-    "meqou-standard-model:prop:force-carrier-bring-uniqueness",
+    "meqou-geometry-and-mass:prop:torus-knot-generators",
     "rem:em-coupling-chern-simons",
     "rem:alpha-em-derivation-open-problems",
     "conj:em-coupling-bring-zero-mode",

@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-jones-polynomial-of-a-knot-near-one",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:jones-polynomial-of-a-knot-near-one",
+  "kind": "proposition",
+  "title": "The Jones polynomial of a knot is one modulo $(1-t)(1-t^3)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-theorem"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-jones-polynomial-of-a-knot-near-one"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "linking-number",
+    "closed-braid"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.existsUnique_jonesW",
+  "text": "jones-polynomial-of-a-knot-near-one.md",
+  "provenance": "authored"
+}

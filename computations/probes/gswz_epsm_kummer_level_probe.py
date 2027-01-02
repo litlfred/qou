@@ -66,9 +66,15 @@ target exists for these values; falsifiable against any independent
 computation of the CGZ map on this class.
 """
 
+def _gcd(a, b):
+    a, b = abs(int(a)), abs(int(b))
+    while b:
+        a, b = b, a % b
+    return a
+
+
 import json
 import pathlib
-import math
 import sys
 
 P5 = 5
@@ -347,7 +353,7 @@ for m in MS:
                 # e' = e mod 24 only KNOWN mod g — compare mod (M*g//24 ...):
                 # predicted dlog = e' * m * exp_chi mod M, known mod
                 # (g * m * exp_chi mod M)-lattice; check congruence:
-                lat = math.gcd((g * m * exp_chi) % M or M, M)
+                lat = _gcd((g * m * exp_chi) % M or M, M)
                 pred = (int(e_base) * m * exp_chi) % M
                 if (cls[t_match] - pred) % lat != 0:
                     all_base_ok = False

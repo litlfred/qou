@@ -2019,7 +2019,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{_fmt_fixed(_m(_prod_arm_m['rest_mass_2548_mean_pct']), 4)}%` | **`{_fmt_fixed(_m(_prod_arm_m['rest_mass_2548_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(_prod_arm_m['rest_mass_2548_median_pct']) / HUNDRED)}` | — | — | "
         f"**[Selected](folio/meqou-annexes/notation/glossary-estimate-status.md)** (uses constants the paper lists as selected or fitted); stated as conditional on "
-        f"[`conj:lipkin-nogami-shared-core-qbeta-qalpha`](folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md) "
+        f"[`def:lipkin-nogami-shared-core-qbeta-qalpha`](folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md) "
         f"(`2,542`-nuclide subset: `{_fmt_fixed(_m(_prod_arm_m['rest_mass_2542_subset_median_pct']), 4)}%` median) |"
     )
     # Colour-tube rest mass (owner card 2026-12-10, "Colour-tube rest mass row + Kenyon witnesses"): the
@@ -2437,7 +2437,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     sh_asph = _m(shbq["equatorial_polar_diffusivity_and_kinetic_scales"]["a_kin_sphere_mp_MeV"])
     sh_cond_links = (
         f"**[Selected]({gl_rel})** (built on the one-cell edge-share rule, which is Selected); stated as conditional on "
-        "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
+        "[`def:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
         "[`def:one-cell-edge-share-rule`](folio/meqou-standard-model/nuclear-interactions/one-cell-edge-share-rule.md), "
         "[`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
         "[`def:linear-spectral-measure`](folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md)"
@@ -2460,11 +2460,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tfk2_sel_note = f"**[Selected]({gl_rel})** (built on the radial-star row, which is Selected); stated as conditional on "
     tfk2_cond_links = (
         f"**[Selected]({gl_rel})** (rests on the generator-mode unit and the half-twist edge share, choices of the model; owner cards 2027-01-01); stated as conditional on "
-        "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md), "
-        "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
-        "[`conj:pauli-ladder-fermi-spacing`](folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md), "
+        "[`def:tfcg-half-twist-k2-pion-sphere-unification`](folio/meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md), "
+        "[`def:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
+        "[`def:pauli-ladder-fermi-spacing`](folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md), "
         "[`def:one-nuclear-density`](folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md), "
-        "[`conj:t1-interface-pairing`](folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md), "
+        "[`def:t1-interface-pairing`](folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md), "
         "[`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
         "[`def:linear-spectral-measure`](folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md)"
     )
@@ -2479,9 +2479,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ub_k2 = ubst["joint_zero_fit_arms"]["bstarstar_k2_pionsphere_yukawa"]
     spl_cond_links = (
         f"**[Selected]({gl_rel})** (no version is chosen); stated as conditional on "
-        "[`conj:inter-nucleon-color-tube`](folio/meqou-standard-model/nuclear-interactions/inter-nucleon-color-tube.md), "
-        "[`conj:framing-spin-orbit-and-yukawa-mirror-coulomb`](folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md), "
-        "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md)"
+        "[`def:inter-nucleon-color-tube`](folio/meqou-standard-model/nuclear-interactions/inter-nucleon-color-tube.md), "
+        "[`def:framing-spin-orbit-and-yukawa-mirror-coulomb`](folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md), "
+        "[`def:tfcg-half-twist-k2-pion-sphere-unification`](folio/meqou-standard-model/nuclear-interactions/tfcg-half-twist-k2-pion-sphere-unification.md)"
     )
     binding_3d_band_rows.append(
         f"| Unified `B★★` + simplicial/$JM_4$ topological regime splice (`0` fitted thresholds: $\\chi(K_A)\\ge 1$ for $A\\le 4$, $\\tau(JM_4)<1$ for $5\\le A\\le 16$ Ikeda $\\alpha$-clusters, bulk `B★★` for $A\\ge 17$; cuts light $A=2\\text{{--}}16$ `{_fmt_fixed(_m(sp_k1_u['A_2_to_16_mean_pct']), 2)}%` $\\to$ `{_fmt_fixed(_m(sp_k1['A_2_to_16_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(sp_k1['A_2_to_16_median_pct']), 2)}%` med; `{_fmt_fixed(_m(sp_k1['global_2542_rest_mass_t3_mean_pct']), 4)}%` rest-mass mean; pion-sphere `K2` `B★★` unspliced `{_fmt_fixed(_m(ub_k2['binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(ub_k2['binding_median_pct']), 2)}%` $\\to$ spliced `{_fmt_fixed(_m(sp_k2['global_2542_binding_mean_pct']), 2)}%` / `{_fmt_fixed(_m(sp_k2['global_2542_binding_median_pct']), 2)}%`) | `{int(sp_k1['n_total'])}` | — | — | "
@@ -2493,7 +2493,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     binding_3d_band_rows.append(
         f"| Otsuka spin–isospin $(\\vec\\sigma_1\\cdot\\vec\\sigma_2)(\\vec\\tau_1\\cdot\\vec\\tau_2)$ monopole tensor shell evolution ($A = 17\\text{{--}}56$, `0` fitted parameters; $Z,N\\ge 8$ $sd\\text{{--}}pf$: `{_fmt_fixed(_m(ot_hq['sdpf_abs_mean_pct']), 2)}%` mean / `{_fmt_fixed(_m(ot_hq['sdpf_abs_median_pct']), 2)}%` med; iron-peak ${{}}^{{56}}\\mathrm{{Fe}}$ closed from `{_fmt_fixed(_m(ot_base['fe56_rel_err_pct']), 2, signed=True)}%` to **`{_fmt_fixed(_m(ot_hq['fe56_B_pred_MeV']), 2)} MeV`, `{_fmt_fixed(_m(ot_hq['fe56_rel_err_pct']), 2, signed=True)}%`** vs `{_fmt_fixed(_m(ot_hq['fe56_B_AME_MeV']), 2)} MeV`) | `{int(ot_hq['A_17_to_56_count'])}` | — | — | "
         f"**`{_fmt_fixed(_m(ot_hq['A_17_to_56_abs_mean_pct']), 2)}%` / `{_fmt_fixed(_m(ot_hq['A_17_to_56_abs_median_pct']), 2)}%`** (`306` $sd\\text{{--}}pf$: `{_fmt_fixed(_m(ot_hq['sdpf_abs_mean_pct']), 2)}%` / `{_fmt_fixed(_m(ot_hq['sdpf_abs_median_pct']), 2)}%`) | "
-        f"`{_fmt_ppq(_m(ot_hq['A_17_to_56_abs_median_pct']) / HUNDRED)}` | **[Selected]({gl_rel})** (no version is chosen); stated as conditional on [`conj:inter-nucleon-color-tube`](folio/meqou-standard-model/nuclear-interactions/inter-nucleon-color-tube.md): [`prop:otsuka-monopole-tensor-iron-peak`](folio/meqou-standard-model/nuclear-interactions/otsuka-monopole-tensor-iron-peak.md) |"
+        f"`{_fmt_ppq(_m(ot_hq['A_17_to_56_abs_median_pct']) / HUNDRED)}` | **[Selected]({gl_rel})** (no version is chosen); stated as conditional on [`def:inter-nucleon-color-tube`](folio/meqou-standard-model/nuclear-interactions/inter-nucleon-color-tube.md): [`prop:otsuka-monopole-tensor-iron-peak`](folio/meqou-standard-model/nuclear-interactions/otsuka-monopole-tensor-iron-peak.md) |"
     )
     dn_arm1 = dndq["zero_fit_hamiltonian_arms"]["arm_1_spherical_davies_nix_droplet"]
     dn_arm3 = dndq["zero_fit_hamiltonian_arms"]["arm_3_full_w5n1_davies_nix_droplet_ms_prolate"]
@@ -2516,8 +2516,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     so_coh = so_2542["cohort_summary"]["a10_mirror_plus_85dps_thomas_dirac_spin_orbit"]
     so_pb = so_2542["benchmarks_16O_40Ca_56Fe_120Sn_208Pb"]["208Pb"]
     so_cond_link = (
-        f"**[Conditional]({gl_rel})** on "
-        "[`conj:framing-spin-orbit-and-yukawa-mirror-coulomb`](folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md)"
+        f"**[Selected]({gl_rel})** (rests on a choice of the model): "
+        "[`def:framing-spin-orbit-and-yukawa-mirror-coulomb`](folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-and-yukawa-mirror-coulomb-conjecture.md)"
     )
     binding_3d_band_rows.append(
         f"| Framing Thomas–Dirac spin–orbit magic closures ($E_{{\\mathrm{{TD}}}} = {_fmt_fixed(_m(so_td['E_TD_energy_carrier_MeV_85dps']), 4)}\\;\\mathrm{{MeV}}$, exact cumulative magic peaks `[0,0,0,48,80,120,168,224]/4` across `[2,8,20,28,50,82,126,184]`; ${{}}^{{208}}\\mathrm{{Pb}}$ `+{_fmt_fixed(_m(so_td['pb208_doubly_magic_spin_orbit_bonus_MeV_85dps']), 2)} MeV` bonus, `{_fmt_fixed(_m(so_pb['err_thomas_dirac_SO_pct']), 2, signed=True)}%`) + charge-symmetric mirror placement (`0` fit) | `{int(so_2542['n_nuclides_measured_A_ge_2'])}` | — | — | "
@@ -2545,7 +2545,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     saog_a7 = saog["ablation_arms"]["arm_7_gm_signed_lande_nordheim_spin_projected"]
     saog_cond_link = (
         f"**[Selected]({gl_rel})** (no version is chosen; keeps $k_{{\\mathrm{{skew}}}} = 4$); stated as conditional on "
-        "[`conj:shared-cluster-octupole-alpha-and-gm-qbeta`](folio/meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.md)"
+        "[`def:shared-cluster-octupole-alpha-and-gm-qbeta`](folio/meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.md)"
     )
     binding_3d_band_rows.append(
         f"| Shared-$(A-4)$ discrete $4Z-6$ single-Yukawa $F_{{\\mathrm{{Y1}}}}(\\xi)$ Coulomb peel + equilibrium virial $+Y_{{20}}$ + $2\\times 2$ parity-projected $Y_{{30}}$ octupole + polar-$\\Lambda_{{\\mathrm{{FCC}}}}$ $Y_{{40}}$ hexadecapole (`0` fit; signed Landé–Nordheim GM arm `{_fmt_fixed(_m(saog_a7['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(saog_a7['binding_2542_median_pct']), 4)}%`; ${{}}^{{208}}\\mathrm{{Pb}}$ $Q_\\alpha^{{\\mathrm{{der}}}} = {_fmt_fixed(_m(saog_a4['Q_alpha_208Pb_derived_MeV']), 3, signed=True)}\\;\\mathrm{{MeV}} < 0$) | `2542` | — | — | "
@@ -2557,7 +2557,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     utaw_cen = utaw["atlas_census_and_stage_t2_identities"]
     utaw_cond_link = (
         f"**[Selected]({gl_rel})** (no version is chosen; a different formula per mass range); stated as conditional on "
-        "[`conj:unified-2548-nuclide-topological-atlas-weld`](folio/meqou-standard-model/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.md)"
+        "[`def:unified-2548-nuclide-topological-atlas-weld`](folio/meqou-standard-model/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.md)"
     )
     binding_3d_band_rows.append(
         f"| **Unified `2,548`-nuclide ($A = 2\\dots 270$) 3-regime simplicial topological atlas weld** ($A\\in\\{{2,3\\}}$ open $K_2/K_3$ coupled ${{}}^3S_1\\text{{--}}{{}}^3D_1$ + Watson–$\\Lambda_{{\\mathrm{{FCC}}}}$, $A=4$ single-$K_4$ flux-ring $(0s)^4$ quartet, $5\\le A\\le 16$ Ikeda polyhedra $\\tau(JM_4)<1$, $A\\ge 17$ shared-$(A-4)$ bulk honeycomb; `0` fit, `0` $A$-cutoffs; restores `3He, 4He, 4H, 4Li, 5H, 6H`; cuts $A=2\\dots 11$ median `{_fmt_fixed(_m(utaw_a0['A_2_to_11_all_median_pct']), 2)}%` $\\to$ **`{_fmt_fixed(_m(utaw_a1['A_2_to_11_all_median_pct']), 2)}%`**, valley $\\lvert N-Z\\rvert\\le 2$ `{_fmt_fixed(_m(utaw_a1['A_2_to_11_valley_I_le_2_median_pct']), 2)}%`; ${{}}^8\\mathrm{{Be}}\\to 2\\alpha$ `+{_fmt_fixed(_m(utaw_a1['Q_alpha_8Be_to_2He4_MeV']), 3)} MeV` unbound, `2,542`-subset `{_fmt_fixed(_m(utaw_a1['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(utaw_a1['binding_2542_median_pct']), 4)}%`) | `{int(utaw_cen['n_ame2020_measured_A_ge_2'])}` | — | — | "
@@ -2573,7 +2573,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ln_a5 = ln_arms["arm_5_combined_ln_shared_hf_pauli_dn"]
     ln_cond_link = (
         f"**[Selected]({gl_rel})** (uses constants the paper lists as selected or fitted: the pairing window, the skewness $k_{{\\mathrm{{skew}}}} = 4$ and the empirical $1/\\sqrt{{A}}$ pairing strength); stated as conditional on "
-        "[`conj:lipkin-nogami-shared-core-qbeta-qalpha`](folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md)"
+        "[`def:lipkin-nogami-shared-core-qbeta-qalpha`](folio/meqou-standard-model/nuclear-interactions/lipkin-nogami-shared-core-qbeta-qalpha-conjecture.md)"
     )
     ssaq_arms = ssaq["ablation_arms"]
     ssaq_a2 = ssaq_arms["arm_2_fock_slater_and_neutron_skin_coulomb"]
@@ -4372,6 +4372,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     kh_da5 = _m(wkh["inputs"]["delta_alpha_had5_MZ"]["value"])
     kh_da5_sens = _m(wkh["sensitivities_shift_of_s2hat_Z"]["delta_alpha_had_plus_1sigma_external"])
     kh_mt_sens = _m(wkh["sensitivities_shift_of_s2hat_Z"]["m_t_plus_1_GeV"])
+    # Owner tap 2027-01-01 23:46:13Z (cmsg_01CLiYvjTLE97k3bqmy2GDQMASpf5Ntq1S9mCq4bkbNwUz, "Name it free,
+    # show both"): the twist bit is free; the footnote shows the f = 0 reading beside the value shown.
+    kh_f0 = _m(wkh["twist_readings"]["f0_leptons_bit"]["s2hat_Z_MSbar_decoupled"])
+    # Owner tap 2027-01-01 23:46:20Z (cmsg_01CLiYvjTLE97k3bqmy2GDQM9VPDU7MM6vvZKL11DJRwr1, "Yes, use the
+    # tree value"): the kappa-hat producer reads the tree Higgs mass, as the Higgs row does.
+    kh_mh = _m(wkh["inputs"]["mH_pole_GeV"]["value"])
     charge_rows.extend([
         (
             f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (three-stage Left–Right RG, $N_H = 2$ above $M_{{H_2}}$) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
@@ -4388,10 +4394,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_fixed(kh_exp, 5)} ± {_fmt_fixed(kh_unc, 5)}` | `{_fmt_rel_human(kh_rel)}` | "
             f"`{_fmt_ppq(kh_rel)}` | **`{_fmt_fixed(kh_pull, 2, signed=True)}σ`** | "
             f"{_st('sin2_thetaw_msbar_kappa_hat')} (also on [`ident:electroweak-higgs-torus-link-triplet`](folio/meqou-standard-model/knots-particles-confinement/electroweak-higgs-torus-link-triplet.md), $W = T(2,4)$, $Z = T(2,6)$; three rules of the choice: `CarrierMassOnFibreSurface`, the $W$ and $Z$ masses are read on the carriers' fibre surfaces with the raw Euler weight $D^{{-\\chi}}$, $D = [2]_q/2$; `StepFromHeckeTrace`, the step is $P_3/P_2$; `MassLinear`, mass is linear in the weight; together $M_Z/M_W = (P_3/P_2)D^2$, `QOU.StandardModel.CarrierFibreSurfaceMassRatio`). "
+            f"The twist bit of `StepFromHeckeTrace` is free, proved independent of the axioms and of the other two rules (`QOU.StandardModel.WZFibreSurfaceChoiceIndependence.wz_choice_independent`), so both readings are shown: the value is the reading with one extra full twist ($2P_k$); the leptons' bit ($2P_{{k-1}}$, $M_Z/M_W = (P_2/P_1)D^2$, QOU $M_Z$ held fixed) gives $\\hat s^2 = {_fmt_fixed(kh_f0, 5)}$. "
             f"$\\hat s^2 = 1 - c^2_{{\\mathrm{{OS}}}}(1 - \\Delta\\hat\\rho)$ at full SM one loop with the Degrassi–Gambino–Giardino higher orders and PDG top decoupling, from QOU's $s^2_{{\\mathrm{{OS}}}} = {_fmt_fixed(kh_s2os, 6)}$, $\\hat\\kappa_Z = {_fmt_fixed(kh_kappa, 6)}$; "
             f"so $\\hat s^2$ is a corollary of $s^2_{{\\mathrm{{OS}}}}$ and carries no information beyond it. Theory error `±{_fmt_sci(kh_th, 2)}` (preregistered, omitted orders); "
             f"external input $\\Delta\\alpha_{{\\mathrm{{had}}}}^{{(5)}}(M_Z^2) = {_fmt_fixed(kh_da5, 5)}$ (PDG, not a QOU value; `{_fmt_sci(kh_da5_sens, 1)}` per $1\\sigma$). "
-            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below publishes the 4-loop run with the corpus's own charm and bottom thresholds), $m_H$, $m_b$ |"
+            f"Other inputs are QOU rows: $M_t$ (top row, `{_fmt_sci(kh_mt_sens, 1)}` per GeV), $\\alpha_s(M_Z)$ (the dressed 2L/4L midpoint with measured charm and bottom thresholds, read by the $\\hat\\kappa$ producer; the strong-coupling row below publishes the 4-loop run with the corpus's own charm and bottom thresholds), $m_H$ (the tree reading of the Plancherel premise, `{_fmt_fixed(kh_mh, 4)} GeV`, as on the Higgs row), $m_b$ |"
         ),
         (
             f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG, 4 loops) | `{_fmt_fixed(as_pub, 6)}` | "
@@ -4828,7 +4835,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tr_lv_pl = tr_lv_res / _m(obs["L_h2o_kJmol"]["sigma_exp"])
     mol_rows.append(
         f"| $L_{{\\mathrm{{vap}}}}(\\mathrm{{H_2O}})$ (ab initio $Z=8$ Clementi–Raimondi / Slater–Coulson `0` fit) | "
-        f"**[Conditional]({gl_rel})** on [`def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
+        f"**[Selected]({gl_rel})**: rests on the choice [`def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
         f"polar-covalent $E_{{\\mathrm{{OH}}}} = {_fmt_fixed(_m(tr_pc['E_OH_pred_kJmol']), 2)}\\;\\mathrm{{kJ/mol}}$ (`{_fmt_fixed(_m(tr_pc['E_OH_rel_vs_458p9_pct']), 3, signed=True)}%`; Wedderburn–Coulson–Bent `{_fmt_fixed(_m(tr_wb['L_vap_H2O_pred_kJmol']), 2)}`, Slater $Z_{{\\mathrm{{eff}}}}=91/20$ `{_fmt_fixed(_m(tr_sl['L_vap_H2O_pred_kJmol']), 2)} kJ/mol`, no arm selected) | "
         f"`{_fmt_fixed(tr_lv_pred, 4)} kJ/mol` | `{_fmt_fixed(tr_lv_exp, 4)} kJ/mol` | "
         f"`{_fmt_fixed(tr_lv_res, 4, signed=True)} kJ/mol` | `{_fmt_rel_human(tr_lv_rf)}` | "
@@ -5586,7 +5593,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"Rank-2 Fermi-hop Sylvester + Watson–FCC Coulomb across the 6 Table 3.4a emitters | "
             f"`6 / 6 exo` | `6 / 6 exo` (`AME2020` gs) | "
             f"**`{_fmt_fixed(cb_med * HUNDRED, 2)}%` med** | `{_fmt_ppq(cb_med)}` | `—` | "
-            f"**[Conditional]({gl_rel})** on [`conj:composite-beta-fns-and-3d-benchmark-qbeta`](folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md): "
+            f"**[Selected]({gl_rel})**: rests on the choice [`def:composite-beta-fns-and-3d-benchmark-qbeta`](folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md): "
             f"cuts 6-emitter ground-to-ground median error from `88.47%` (1D TM) to **`{_fmt_fixed(cb_med * HUNDRED, 2)}%`** (FNS + Sirlin half-life median `{_fmt_fixed(_m(cbhq['composite_beta_halflives_6_emitters']['summary']['median_abs_dex_surf_fns_plus_rad']), 3)} dex`) |"
         ),
     ])
@@ -5607,7 +5614,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$K_3$ Hall–Post $P_D={_fmt_fixed(_m(tr_hp['P_S_percent']) * mpf(0) + _m(tr_hp['P_D_percent']), 2)}\\%$ + Chemtob–Rho $\\Delta(1232)$ MEC + Sirlin outer RC | "
         f"`{_fmt_sci(tr_t_pred, 4)} s` | `{_fmt_sci(tr_t_exp, 4)} ± {_fmt_sci(tr_t_unc, 1)} s` | "
         f"**`{_fmt_rel_human(tr_t_rel)}`** | `{_fmt_ppq(tr_t_rel)}` | `{_fmt_fixed(tr_t_pull, 1, signed=True)}σ` | "
-        f"**[Conditional]({gl_rel})** (arm A1, the equilateral $K_3$ coupling the conjecture names, fixed on 2026-12-25 as the arm the conjecture states, whatever its miss; the endpoint is the measured one, `F30` AME $Q_\\beta$) on [`def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
+        f"**[Selected]({gl_rel})** (arm A1, the equilateral $K_3$ coupling the definition names, fixed on 2026-12-25 as the arm the definition states, whatever its miss; the endpoint is the measured one, `F30` AME $Q_\\beta$): rests on the choice [`def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md): "
         f"[`thm:triton-axial-mec-and-zerofit-h2o-lvap`](folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap.md) (`9.2x` closer than bare $S$-wave `-3.00%`; $[9]_{{q_0}}$ arm `{_fmt_fixed(_m(tr_q9['rel_err_pct']), 2, signed=True)}%`, Reeb Sturm–Liouville + inner-box `{_fmt_fixed(_m(tr_sl_arm['rel_err_pct']), 2, signed=True)}%` at measured $Q_{{\\beta^-}}^{{\\mathrm{{AME}}}} = 18.592\\;\\mathrm{{keV}}$); agreement {_ag(None, tr_t_pull)} |"
     )
     mm_d2 = mmcs["target_d2_miyazawa_isovector_magnetic_mec"]
@@ -5892,7 +5899,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     iq_a11 = iqwt["ablation_arms"]["arm_11_single_yukawa_jm4_spliced_shared_a_hf_sym_ln_tfs_y20_bw"]
     iq_cond_link = (
         f"**[Selected]({gl_rel})** (no version is chosen; the twelve were added over four rounds); stated as conditional on "
-        "[`conj:isobaric-qbeta-wigner-tfs`](folio/meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md)"
+        "[`def:isobaric-qbeta-wigner-tfs`](folio/meqou-standard-model/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md)"
     )
     beta_band_rows.append(
         f"| **Shared-$A$ Hellmann–Feynman Nilsson + Inelastic Cottingham $Q_n(q_0)$ + Virial $I^2$ / $4T(T+2)$ (Reading) + Lipkin–Nogami + Single-Yukawa $F_{{\\mathrm{{Y1}}}}(\\xi)$ + Thomas–Fermi–Scott $\\Delta B_e(Z)$ ($A \\ge 2$, `0` fit)** | `{int(iq_a10['qbeta_total_count'])}` | "
@@ -6273,7 +6280,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"Med **`+{_fmt_fixed(_m(rs_pc_fcc['median_Q_alpha_star_MeV']), 2)}`** vs `{_fmt_fixed(_m(ab_qa['median_Q_exp_MeV']), 2)} MeV` | "
         f"**Med `{_fmt_fixed(_m(rs_pc_fcc['median_abs_rel_err_pct']), 1)}%`** (`{_fmt_fixed(_m(rs_pc_nh['median_abs_rel_err_pct']), 1)}%` no-hoop) | "
         f"`{_fmt_ppq(_m(rs_pc_fcc['median_abs_rel_err_pct']) / HUNDRED)}` | "
-        f"**[Conditional]({gl_rel})** on [`conj:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), [`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
+        f"**[Selected]({gl_rel})** (rests on the choice [`def:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md)); stated as conditional on [`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
     )
     dn_wkb = dndq["end_to_end_froman_prolate_wkb_from_derived_qalpha"]
     dn_hv_med = _m(dn_arm5["qalpha_heavy_A_ge_150_median_abs_rel_err_pct"])
@@ -6527,11 +6534,14 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     fm_fuel_rs = fm_rs["table_37a_preregistered_12_fuel_reactions"]
     collision_fusion_rows.extend([
         (
-            f"| 3D simplicial + ${{}}^6\\mathrm{{Li}}$ $K_4 \\vee K_3$ ($\\alpha+d$) halo `12`-reaction fusion $Q$-values | "
-            f"**`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` exothermic** ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_halo_K4vK3_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_halo_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `+{_fmt_fixed(_m(ac_li6['Q_p_6Li_after_halo_MeV']), 2)} MeV`) | "
+# Carl 2027-01-01 23:36Z: show both lithium-6 shapes, neither preferred; no rule of the model picks the halo.
+            f"| 3D simplicial `12`-reaction fusion $Q$-values, ${{}}^6\\mathrm{{Li}}$ as two glued tetrahedra / as $K_4 \\vee K_3$ ($\\alpha+d$) | "
+            f"`{int(ac_f12['exothermic_before'])} / {int(ac_f12['total_reactions'])}` exothermic ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_radial_bitetra_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_radial_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `{_fmt_fixed(_m(ac_li6['Q_p_6Li_before_radial_MeV']), 2, signed=True)} MeV`)<br>"
+            f"`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` exothermic ($B({{}}^6\\mathrm{{Li}}) = {_fmt_fixed(_m(ac_li6['B_6Li_halo_K4vK3_MeV']), 3)}\\;\\mathrm{{MeV}}$, `{_fmt_fixed(_m(ac_li6['B_6Li_halo_rel_err_pct']), 2, signed=True)}%`; $p+{{}}^6\\mathrm{{Li}}$: `{_fmt_fixed(_m(ac_li6['Q_p_6Li_after_halo_MeV']), 2, signed=True)} MeV`) | "
             f"`12 / 12` exothermic (`+4.02 MeV` $p+{{}}^6\\mathrm{{Li}}$ `AME2020`) | "
-            f"**`12 / 12` signs (`100%`)**, median $\\lvert\\Delta Q\\rvert/Q = {_fmt_fixed(_m(ac_f12['median_abs_rel_err_after_pct']), 1)}\\%$ (down from `25.8%`, mean `42.1%` $\\to$ `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_after_pct']), 1)}%`) | "
-            f"**[Selected]({gl_rel})** (the ${{}}^6\\mathrm{{Li}}$ geometry alone was changed, which turned the one wrong sign): [`thm:alpha-cluster-dumbbell-and-halo-geometry`](folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md) |"
+            f"`{int(ac_f12['exothermic_before'])} / {int(ac_f12['total_reactions'])}` signs, median $\\lvert\\Delta Q\\rvert/Q = {_fmt_fixed(_m(ac_f12['median_abs_rel_err_before_pct']), 1)}\\%$, mean `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_before_pct']), 1)}%`<br>"
+            f"`{int(ac_f12['exothermic_after'])} / {int(ac_f12['total_reactions'])}` signs, median `{_fmt_fixed(_m(ac_f12['median_abs_rel_err_after_pct']), 1)}%`, mean `{_fmt_fixed(_m(ac_f12['mean_abs_rel_err_after_pct']), 1)}%` | "
+            f"**[Selected]({gl_rel})** (both shapes are listed and neither is preferred: the glued tetrahedra are the shape of greatest binding and the one the radial placement gives, and $K_4 \\vee K_3$ is a choice): [`thm:alpha-cluster-dumbbell-and-halo-geometry`](folio/meqou-standard-model/nuclear-interactions/alpha-cluster-dumbbell-and-halo-geometry.md), [`prop:lithium-six-halo-binds-less`](folio/meqou-standard-model/nuclear-interactions/lithium-six-halo-binds-less.md) |"
         ),
         (
             f"| Fujita–Miyazawa $\\Delta(1232)$ 3N + charge-symmetric cluster hinges (`12` BBN & `12` fuel $Q$-values) | "
@@ -7710,7 +7720,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         (
             f"| Triton $\\beta^-$ half-life, $D$-state & $\\Delta(1232)$ axial exchange ($10^8\\;\\mathrm{{s}}$) | ${_fmt_fixed(tr_t_pred / mpf('1e8'), 4)}$ | "
             f"${_fmt_fixed(tr_t_exp / mpf('1e8'), 4)}${_src('nubase2020')} | {_pct(tr_t_rel, 2)}{_sig(tr_t_pull)} | "
-            f"{_ref('conditional', 'conditional')} on [triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#meqou-standard-model:def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | {_agree(None, tr_t_pull)} |"
+            f"{_ref('selected', 'selected')}: [triton-axial-mec-and-zerofit-h2o-lvap-hypothesis](#meqou-standard-model:def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis) | {_agree(None, tr_t_pull)} |"
         ),
         (
             f"| Hydrogen sulfide angle $\\theta(\\mathrm{{H_2S}})$ (Row-3 Schur $\\ell=1$ Koszul, deg) | ${_fmt_fixed(_m(_mh2s_h2s['pred_deg']['arb']), 2)}$ | "

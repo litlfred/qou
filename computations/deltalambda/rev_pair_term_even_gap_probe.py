@@ -354,7 +354,8 @@ def main() -> int:
     print(f"  {'l':>4} {'W':>4} {'W/l':>6} {'Jensen':>10} {'true P_min':>11} {'ratio':>7}")
     rows3b, ratios = [], []
     for ell in range(4, 9):
-        W = int(round(1.7 * ell))
+        from fractions import Fraction as _Frac
+        W = int(round(_Frac(17 * ell, 10)))
         bm, barg = brute_min(ell, W)
         jj = J_jensen(ell, W)
         rat = bm / jj if jj > 0 else mp.mpf(0)

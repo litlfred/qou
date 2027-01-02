@@ -23,7 +23,6 @@ export default proposition({
   uses: [
     "def:q-reeb-flow-on-color-coords",
     "meqou-foundations:rem:rho-s3-holonomy-exposition",
-    "meqou-foundations:conj:vertex-is-exceptional-divisor",
   ],
   proofs: ["prf:six-canonical-knot-operators"],
   computation: {

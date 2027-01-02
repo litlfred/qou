@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-empirics/blocks/conj-nine-strand-electron-anchor",
+  "@id": "papers/meqou-empirics/blocks/def-nine-strand-electron-anchor",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:nine-strand-electron-anchor",
-  "kind": "conjecture",
+  "label": "def:nine-strand-electron-anchor",
+  "kind": "definition",
   "title": "C9-Λe: the electron anchors the release temperature",
   "tags": [
     "beta-decay"

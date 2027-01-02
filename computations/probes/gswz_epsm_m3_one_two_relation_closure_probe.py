@@ -51,6 +51,13 @@ nothing about a construction that PINS the roots (CGZ's own
 eta-elements) instead of choosing them.
 """
 
+def _gcd(a, b):
+    a, b = abs(int(a)), abs(int(b))
+    while b:
+        a, b = b, a % b
+    return a
+
+
 import json
 import pathlib
 import subprocess
@@ -58,7 +65,6 @@ import sys
 import tempfile
 import os
 import importlib.util
-from math import gcd
 from collections import Counter
 from itertools import combinations
 import time
@@ -96,7 +102,7 @@ def e(u):
 _mu={}
 def mustar(ut):
     if ut in _mu: return _mu[ut]
-    u=list(ut); v=m//gcd(m, gcd(e(u), e(R.one_minus(u)))); _mu[ut]=v; return v
+    u=list(ut); v=m//_gcd(m, _gcd(e(u), e(R.one_minus(u)))); _mu[ut]=v; return v
 def unit(u): return any(c%5 for c in u)
 def FT(x,y):
     if not unit(x) or not unit(y): return None

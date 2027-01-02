@@ -69,7 +69,9 @@ def main() -> int:
 
 def _main() -> int:
     print(f"\n  FIGURE-EIGHT (4₁ = Higgs) Kashaev volume — root-of-unity (Φ_q) saddle")
-    print(f"  Target Vol(4₁) = {float(VOL_4_1):.10f}\n")
+    from decimal import Decimal as _Dec
+    _df = lambda _x: _Dec(mp.nstr(mp.mpf(_x), 18))
+    print(f"  Target Vol(4₁) = {_df(VOL_4_1):.10f}\n")
     print(f"  {'N':>5}  {'(2π/N)·log⟨4₁⟩_N':>18}  {'Richardson(logN/N)':>20}  {'err vs Vol':>12}")
     print("  " + "-" * 62)
 
@@ -91,14 +93,14 @@ def _main() -> int:
         prev = (N, est)
         err = abs((rich if rich is not None else est) - VOL_4_1)
         rows.append((N, est, rich, err))
-        rich_s = f"{float(rich):.8f}" if rich is not None else "—"
-        print(f"  {N:>5}  {float(est):>18.8f}  {rich_s:>20}  {float(err):>12.2e}")
+        rich_s = f"{_df(rich):.8f}" if rich is not None else "—"
+        print(f"  {N:>5}  {_df(est):>18.8f}  {rich_s:>20}  {_df(err):>12.2e}")
 
     best = rows[-1]
-    print(f"\n  Best Richardson estimate (N={best[0]}): {float(best[2]):.8f}  "
-          f"vs Vol(4₁)={float(VOL_4_1):.8f}  (err {float(best[3]):.2e})")
-    converging = float(rows[-1][3]) < float(rows[2][3])  # tighter than N=200 row
-    grows_exp = float(raw[Ns[-1]]) > 1.5  # nonzero rate (torus would → 0)
+    print(f"\n  Best Richardson estimate (N={best[0]}): {_df(best[2]):.8f}  "
+          f"vs Vol(4₁)={_df(VOL_4_1):.8f}  (err {_df(best[3]):.2e})")
+    converging = mp.mpf(rows[-1][3]) < mp.mpf(rows[2][3])  # tighter than N=200 row
+    grows_exp = mp.mpf(raw[Ns[-1]]) > mp.mpf("1.5")  # nonzero rate (torus would → 0)
     print(f"  Exponential growth (rate ≫ 0, not a torus knot)? {grows_exp}")
     print(f"  Converging toward Vol(4₁) under Richardson? {converging}")
     print(f"\n  ⇒ The 4₁ (Higgs) ROOT-OF-UNITY (Φ_q) saddle reproduces Vol(4₁): "

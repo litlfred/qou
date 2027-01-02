@@ -15,7 +15,8 @@
   "title": "Three generations on the even lepton ladder, conditional on null-homologous components",
   "uses": [
     "papers/meqou-foundations/blocks/def-brings-surface",
-    "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots"
+    "papers/meqou-geometry-and-mass/blocks/prop-s5-equivariant-torus-knots",
+    "papers/meqou-standard-model/blocks/def-standard-model"
   ],
   "tags": [
     "leptons",

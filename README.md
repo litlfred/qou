@@ -80,6 +80,7 @@ and shows `—` for a chapter that has not been published.
 | 8 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
 | 9 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
 | 10 | Non-Archimedean Valuations, Surreal Gradings, and Period Algebra | [`surreal-and-period-foundations/`](folio/meqou-foundations/surreal-and-period-foundations/) | — |
+| 11 | Measurement and Observation | [`measurement-observation/`](folio/meqou-foundations/measurement-observation/) | — |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass
 
@@ -119,7 +120,6 @@ and shows `—` for a chapter that has not been published.
 | 15 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/meqou-standard-model/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/gravity-spacetime.pdf) |
 | 16 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/meqou-standard-model/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/stochastic-mechanics.pdf) |
 | 17 | Information-Theoretic Perspectives | [`information-theory/`](folio/meqou-standard-model/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/information-theory.pdf) |
-| 18 | Measurement and Observation | [`measurement-observation/`](folio/meqou-standard-model/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/measurement-observation.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 3: Empirics
 
@@ -163,8 +163,10 @@ and shows `—` for a chapter that has not been published.
 | 4 | Birch and Swinnerton-Dyer Framing (Rung 2b) | [`birch-swinnerton-dyer-framing/`](folio/speculative-open-problems/birch-swinnerton-dyer-framing/) | [birch-swinnerton-dyer-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/birch-swinnerton-dyer-framing.pdf) |
 | 5 | Transcendence of the Figure-Eight Volume | [`vol41-transcendence-framing/`](folio/speculative-open-problems/vol41-transcendence-framing/) | [vol41-transcendence-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/vol41-transcendence-framing.pdf) |
 | 6 | $q$-Geometric Langlands Correspondence | [`q-geometric-langlands/`](folio/speculative-open-problems/q-geometric-langlands/) | [q-geometric-langlands.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/q-geometric-langlands.pdf) |
-| 7 | Yang--Mills Mass Gap Framing (Rung 3a) | [`yang-mills-framing/`](folio/speculative-open-problems/yang-mills-framing/) | [yang-mills-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/yang-mills-framing.pdf) |
-| 8 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
+| 7 | Interactions on the Exceptional Divisor | [`exceptional-divisor-framing/`](folio/speculative-open-problems/exceptional-divisor-framing/) | — |
+| 8 | Yang--Mills Mass Gap Framing (Rung 3a) | [`yang-mills-framing/`](folio/speculative-open-problems/yang-mills-framing/) | [yang-mills-framing.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/yang-mills-framing.pdf) |
+| 9 | Solitons on the Cone over Bring's Surface | [`solitons-framing/`](folio/speculative-open-problems/solitons-framing/) | — |
+| 10 | The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone) | [`cross-problem-unification/`](folio/speculative-open-problems/cross-problem-unification/) | [cross-problem-unification.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/speculative-open-problems/chapters/cross-problem-unification.pdf) |
 
 ### Unital Gröbner Bases over Arbitrary Commutative Ground Rings
 
@@ -390,11 +392,13 @@ To build on the simulators (embed them, drive them from Node or a shell, read th
 | Beta Decay Braid | [`simulators/beta_decay_braid.html`](simulators/beta_decay_braid.html) |
 | Beta Decay Halflife | [`simulators/beta_decay_halflife.html`](simulators/beta_decay_halflife.html) |
 | Braid Closure | [`simulators/braid_closure.html`](simulators/braid_closure.html) |
+| Braid Ribbons | [`simulators/braid_ribbons.html`](simulators/braid_ribbons.html) |
 | Bring Braids 3d | [`simulators/bring_braids_3d.html`](simulators/bring_braids_3d.html) |
 | Bring Branch Point | [`simulators/bring_branch_point.html`](simulators/bring_branch_point.html) |
 | Brings Surface | [`simulators/brings_surface.html`](simulators/brings_surface.html) |
 | Double Slit Simulator | [`simulators/double_slit_simulator.html`](simulators/double_slit_simulator.html) |
 | Facet Split Net | [`simulators/facet_split_net.html`](simulators/facet_split_net.html) |
+| Folded Ribbons | [`simulators/folded_ribbons.html`](simulators/folded_ribbons.html) |
 | Gs Graph Moves | [`simulators/gs_graph_moves.html`](simulators/gs_graph_moves.html) |
 | Hadron Fold Stepper | [`simulators/hadron_fold_stepper.html`](simulators/hadron_fold_stepper.html) |
 | Jet Tower | [`simulators/jet_tower.html`](simulators/jet_tower.html) |

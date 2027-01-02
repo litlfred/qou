@@ -5,12 +5,16 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 **Proposition** ([`prop:skein-crossing-asymmetry`](./skein-crossing-asymmetry-prop.md)).
 
-The `R`-matrix braiding weights positive crossings by `q` and negative
-crossings by `q⁻¹`, so the Skein relation
+In the Skein relation
 
-    q · L₊ − q⁻¹ · L₋ = (q^{1/2} − q^{-1/2}) · L₀
+    L₊ − L₋ = (q − q⁻¹) · L₀,    L₊ = σᵢ,  L₋ = σᵢ⁻¹,
 
-is **asymmetric** between `L₊` and `L₋`.  The physical content the
+the coefficients of `L₊` and `L₋` are `1` and `−1`; the asymmetry comes
+from the `R`-matrix braiding.  On the symmetric channel `σᵢ` acts by its
+eigenvalue `q` and `σᵢ⁻¹` by `q⁻¹`, so a positive crossing carries the
+weight `q` and a negative crossing the weight `q⁻¹`, and the relation,
+read on that channel, says that the two weights differ by the bridge
+`q − q⁻¹`.  The physical content the
 manuscript extracts is the *per-crossing Coulomb correction*
 
     δ_Coulomb = q − ½(q + q⁻¹) = ½(q − q⁻¹),
@@ -24,11 +28,10 @@ Both facts are **derived sorry-free**:
 
 The Coulomb correction is a physical real quantity, so the development
 is over `ℝ` (the positivity is archimedean — uses `1 < q` — and the
-identity is real-valued; §7c).  The Skein relation is carried as an
-explicit **hypothesis** on the crossing values (`h_skein`), encoding the
-`R`-matrix eigenvalue structure imported from the Hecke relation; the
-asymmetry/positivity is *derived* from it together with `q > 1` — no
-hypothesis field is the conclusion.
+identity is real-valued; §7c).  The development takes the two crossing
+weights `q` and `q⁻¹` (the symmetric-channel eigenvalues of `σᵢ` and
+`σᵢ⁻¹`) as its input and carries no hypothesis besides `1 < q`; the
+asymmetry and the positivity are *derived* from that single premise.
 
 LaTeX label: `prop:skein-crossing-asymmetry`.
 -/

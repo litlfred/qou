@@ -3,7 +3,7 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:q-ns-wellposedness",
   renamedFrom: ["thm:q-ns-wellposedness"],
-  tracking: ["qou-innq"],
+  tracking: ["qou-t28w"],
   lean: { ref: "qou:QOU.FluidDynamics.QNsWellposednessContext", validation: "not_checked" },
   title: "Global regularity of the $q$-deformed Navier--Stokes equation",
   uses: [

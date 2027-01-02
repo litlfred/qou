@@ -75,6 +75,7 @@ export default chapter({
         "knot-in-exceptional-divisor-figure",
         "knot-exceptional-divisor-sim",
         "thurston-relaxation",
+        "reeb-exceptional-divisor",
       ],
     }),
     section({
@@ -347,6 +348,10 @@ export default chapter({
         "klein-icosahedral-quotient",
         "klein-icosahedral-quotient-proof",
         "klein-bring-icosahedral-bridge",
+        "klein-bring-icosahedral-bridge-proof",
+        "klein-bring-icosahedral-reading",
+        "loop-value-at-a-level-is-rigid",
+        "loop-value-at-a-level-is-rigid-proof",
         "separable-algebras-level-k",
         "separable-algebras-level-k-proof",
         "type-d-algebra-level-k",

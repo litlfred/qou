@@ -142,7 +142,7 @@ def reg_limit(x):
 def trunc_rescaled_log(x, q):
     """The T_w-truncated CATEGORICAL object Φ_q^{[≤k*]}: product only to
     k* = ⌊log_q(1/x)⌋ (the positive factors, x qᵏ<1). This IS the stratified-
-    truncation corollary of `prop:quantum-dilogarithm-stratified` — the trace
+    truncation corollary of `quantum-dilogarithm-stratified` (retired; record docs/audits/2026-10-11-retired-label-records.md §F) — the trace
     tr_M(Φ_q·T_w) truncates at the NF support depth k*(T_w); "the analytic
     divergence is a side-effect, absent from the categorical mass". The k*
     denominator root x=q₀^{-k*} is the cusp-completeness address

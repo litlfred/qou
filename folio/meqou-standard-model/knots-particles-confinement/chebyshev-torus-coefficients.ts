@@ -2,6 +2,7 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   authorNotes: [
+    { kind: "status", date: "2026-12-26", body: "Corrected per owner card 2026-12-26 13:15Z (option A, broad meaning): recursion had an extra +c_n, closed form had the wrong sign from n = 3, d_n formula was spurious." },
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
   ],
   label: "def:chebyshev-torus-coefficients",

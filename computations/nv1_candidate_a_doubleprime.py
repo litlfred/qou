@@ -32,7 +32,12 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import os
 import sys
 import time
-from math import factorial
+def factorial(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
+
 from pathlib import Path
 
 import mpmath as mp

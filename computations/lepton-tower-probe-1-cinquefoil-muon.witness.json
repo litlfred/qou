@@ -94,13 +94,13 @@
     "expected_if_uniform": "16.8170376742215889187727920322859072621199460201349343605106",
     "relative_diff_percent": "22.3043581193452666194556948300884008793126869160811180112378"
   },
-  "timestamp": "2026-12-16T01:58:12+00:00",
+  "timestamp": "2027-01-02T00:33:38+00:00",
   "scriptFile": "lepton_tower_probe_1_cinquefoil_muon.py",
-  "scriptHash": "9efc23a945d7",
-  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
-  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptHash": "50c633312c4e",
+  "scriptCommitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
+  "commitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
   "engine": "python",
-  "computedAt": "2026-12-16T01:58:12.482615+00:00",
+  "computedAt": "2027-01-02T00:33:38.282772+00:00",
   "durationMs": 0,
   "q0Anchor": "muon",
   "q0Value": "1.109978595642739046681795129380001752700065561029011556974045769999095"

@@ -4,7 +4,7 @@ export default remark({
   label: "rem:three-euler-characteristics",
   title: "The three Euler characteristics, and the trace that is not one",
   interprets: "lem:brings-euler-characteristic",
-  uses: ["meqou-foundations:thm:channel-ranks", "meqou-foundations:conj:fibre-polynomial-growth", "lem:brings-euler-characteristic", "meqou-foundations:rem:hkr-theorem", "conj:wigner-axiom", "meqou-foundations:def:hochschild-homology", "meqou-foundations:def:chern-character"],
+  uses: ["meqou-foundations:thm:channel-ranks", "meqou-foundations:prop:fibre-polynomial-growth", "lem:brings-euler-characteristic", "meqou-foundations:rem:hkr-theorem", "conj:wigner-axiom", "meqou-foundations:def:hochschild-homology", "meqou-foundations:def:chern-character"],
   foreshadows: [
     "def:archimedean-condition",
     "rem:chern-character-and-riemann-roch",

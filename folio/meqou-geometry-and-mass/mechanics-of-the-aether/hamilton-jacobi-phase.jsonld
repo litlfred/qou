@@ -15,7 +15,7 @@
   "title": "Hamilton--Jacobi equation for the phase and classical trajectories",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/rem-geodesic-vortices",
-    "papers/meqou-standard-model/blocks/prop-double-slit-aharonov-bohm"
+    "papers/meqou-foundations/blocks/prop-double-slit-aharonov-bohm"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/rem-madelung-fluid",
   "tags": [

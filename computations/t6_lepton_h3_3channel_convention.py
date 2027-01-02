@@ -25,6 +25,12 @@ Then apply Li_2^q canonical mass tower to get mass ratios; compare CODATA.
 """
 
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 
@@ -75,13 +81,13 @@ def main() -> int:
     W_ALT = mp.mpf(1) * mp.mpf(1) / qfac_3
 
     print(f"=== Substrate + H_3 weights ===")
-    print(f"  q_0 = {float(q0):.10f}, h = {float(h):.6f}, z = {float(z):.6f}")
-    print(f"  [2]_q = {float(two_q):.6f}, [3]_q-numerator = {float(q3_poly):.6f}")
-    print(f"  [3]_q! = {float(qfac_3):.6f}")
-    print(f"  W_SYM = {float(W_SYM):.6f}")
-    print(f"  W_STD = {float(W_STD):.6f}")
-    print(f"  W_ALT = {float(W_ALT):.6f}")
-    print(f"  Σ W = {float(W_SYM + W_STD + W_ALT):.6f}")
+    print(f"  q_0 = {_df(q0):.10f}, h = {_df(h):.6f}, z = {_df(z):.6f}")
+    print(f"  [2]_q = {_df(two_q):.6f}, [3]_q-numerator = {_df(q3_poly):.6f}")
+    print(f"  [3]_q! = {_df(qfac_3):.6f}")
+    print(f"  W_SYM = {_df(W_SYM):.6f}")
+    print(f"  W_STD = {_df(W_STD):.6f}")
+    print(f"  W_ALT = {_df(W_ALT):.6f}")
+    print(f"  Σ W = {_df(W_SYM + W_STD + W_ALT):.6f}")
     print()
 
     # Torus knot recursion σ^k = a_k σ + b_k via Hecke σ² = h σ + 1
@@ -105,9 +111,9 @@ def main() -> int:
     # Verify with paper's V_HAT_ELECTRON (electron σ_1^3)
     V_e = V_hat_torus_H3(3)
     print(f"=== Electron σ_1^3 — calibration check vs paper ===")
-    print(f"  V̂_e (H_3 3-channel) = {float(V_e):.6f}")
+    print(f"  V̂_e (H_3 3-channel) = {_df(V_e):.6f}")
     print(f"  Paper value         ≈ 0.594")
-    print(f"  Match (within 5%): {abs(float(V_e) - 0.594) < 0.03}")
+    print(f"  Match (within 5%): {abs(V_e - mp.mpf("0.594")) < mp.mpf("0.03")}")
     print()
 
     # Apply to all torus-knot lepton candidates
@@ -123,7 +129,7 @@ def main() -> int:
     for name, k in leptons_torus.items():
         V = V_hat_torus_H3(k)
         V_hats[name] = V
-        print(f"  {name:35s}  V̂ = {float(V):+.6f}  (in conv radius: {abs(float(V)) < float(q0)})")
+        print(f"  {name:35s}  V̂ = {_df(V):+.6f}  (in conv radius: {abs(_df(V)) < _df(q0)})")
     print()
 
     # Compute m_ℓ via canonical Li_2^q tower
@@ -140,7 +146,7 @@ def main() -> int:
     for name, V in V_hats.items():
         m_dim = -li2q(-mp.fabs(V))
         m_dims[name] = m_dim
-        print(f"  {name:35s}  m_dim = {float(m_dim):+.6f}")
+        print(f"  {name:35s}  m_dim = {_df(m_dim):+.6f}")
     print()
 
     # Ratios
@@ -157,8 +163,8 @@ def main() -> int:
         else:
             continue
         rel = (ratio - codata) / codata * 100
-        verdict = "CLOSE" if abs(float(rel)) < 5 else ("PARTIAL" if abs(float(rel)) < 50 else "OFF")
-        print(f"  {name:35s}  ratio = {float(ratio):+.4f}  CODATA = {float(codata):8.4f}  {float(rel):+8.3f}%  [{verdict}]")
+        verdict = "CLOSE" if abs(_df(rel)) < 5 else ("PARTIAL" if abs(_df(rel)) < 50 else "OFF")
+        print(f"  {name:35s}  ratio = {_df(ratio):+.4f}  CODATA = {_df(codata):8.4f}  {_df(rel):+8.3f}%  [{verdict}]")
     print()
 
     # Witness

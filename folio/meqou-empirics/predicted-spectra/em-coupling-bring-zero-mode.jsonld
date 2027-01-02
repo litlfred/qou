@@ -15,7 +15,8 @@
   "title": "Additive Bring zero-mode form $1/\\alpha_{EM} = q\\cdot[9]_q\\cdot[10]_q + 2g/(4\\pi(g-1))$ (conditional)",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-exterior-square-borromean",
-    "papers/meqou-standard-model/blocks/prop-em-coupling-projection"
+    "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
   "proofs": [
     "papers/meqou-empirics/blocks/prf-em-coupling-bring-zero-mode-sketch"
