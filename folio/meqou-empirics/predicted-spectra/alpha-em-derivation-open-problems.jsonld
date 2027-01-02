@@ -18,7 +18,8 @@
     "papers/meqou-empirics/blocks/def-em-coupling-bring-zero-mode",
     "papers/meqou-foundations/blocks/def-bound-to-a-line",
     "papers/meqou-foundations/blocks/def-strand-force",
-    "papers/meqou-standard-model/blocks/def-standard-model"
+    "papers/meqou-standard-model/blocks/def-standard-model",
+    "papers/meqou-standard-model/blocks/prop-strength-of-the-line"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
   "tags": [
