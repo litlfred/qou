@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T20:35:29Z
+updated_at: 2027-01-02T21:18:23Z
 parent: qou-x2v3
 ---
 
@@ -1593,3 +1593,5 @@ LANDED: #23047, blow-up from the sphere to the strand surface (head 924c284365, 
 ## 2027-01-03, about 08:20 UTC by these headings, swarm manager #2
 
 WHY THIS SHARE IS LIGHT'S STRENGTH: draft #23061 (session_01EucfRm6QEdDzqJjxFoTDu5, 5e2f6f7bb2, note and six Lean lemmas, with the checker, NOT read). Answer: NOT YET. (1) "first resistor = Z_0/2": no page; with Z_0/2 as the whole row the formula does not come out. (2) Why the CHANGE: answered: bypassing the last resistor equals one channel q[n][n+1] laid across the whole row (Lean); but every step gives another value, so only one step can be one quantum. (3) Chance or odds: the DROP in units of one resistor gives the book's form; the share as a chance gives 1/s - 1. So "the drop is light's strength", not "the share". (4) Born rule not needed. (5) The word falls: light sees only the number of charged letters. (6) Of em-coupling-projection: 10 follows from 9, q^-1 up to one yes/no; nine and "is taken to be" stay. TO ASSUME, shortest: "Nine strands of the vacuum are a row of resistors 1, q^-2, ..., q^-16 in units of Z_0/2, and joining a tenth closes one open channel." Four choices and one sign. A real reason would prove, without the number, that the step nine to ten is one quantum and no other step is.
+
+_2027-01-02T21:18:23Z_ — #23061 (draft, head 5e2f6f7bb232, not yet read by the checker): is the share light's strength? Not yet. Bypassing the last resistor = one channel q[n][n+1] across the row (Lean), so the change counts and no Born rule is needed; but the drop differs at each step, and Z0/2 as the whole row does not give the formula. Four choices and one sign.
