@@ -139,3 +139,11 @@ are exact at q = 1.
   last edge of a face is taken directly instead (factor −1), it is −0.06, so even the sign changes, and
   0.27 after relabelling. The book fixes the face rule (`twisted-plaquette-curvature`), so the values of
   §2 stand for that rule, but the weight depends on both the face rule and the cell rule.
+
+## 7. Lean moved for the strangler ratchets (2027-01-02)
+
+The strangler ratchet diff found stage-T3 crossings in `LegsKoszulSimplex.lean`. The legs part (A), with
+the relations `CAR`, `legs_sum_sq`, `add_sq_zero`, `remove_sq_zero`, `add_remove_anticomm`,
+`charge_comm`, `CAR.twist` and the model `exteriorCAR`, now lives in `MathlibExt/ExteriorLegs.lean`
+(namespace `MathlibExt.ExteriorLegs`), with unchanged statements. `LegsKoszulSimplex.lean` keeps part C
+(Stokes). Part B was prose only and is unchanged.

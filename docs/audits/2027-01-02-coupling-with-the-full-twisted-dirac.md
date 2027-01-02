@@ -50,7 +50,7 @@ R = R_{ι(a)} and ħ = ħ_q. For any cyclic trace t (**Lean** `trace_sq_twist`):
 **2.2 The stationary value (C4) — not an exchange, see §4.** Write B(a) = t(R_{ι(a)}²), summed over every charged module present, and J_A, J_B
 for the currents of the two charged modules. For one amplitude s of a, the action's a-part is
 ħ²B s² + 2ħ(J_A + J_B)s. It is stationary at s* = −(J_A + J_B)/(ħB), with value −(J_A + J_B)²/B and cross
-term **−2 J_A J_B / B** (**Lean** `exchange_no_hbar`).
+term **−2 J_A J_B / B** (**Lean** `stationary_no_weight`).
 
 - **The overall weight of the twist drops out**, and only that. The currents J = t(𝒟R) still contain
   𝒟 = q⁻¹N + ħP, so J_AJ_B/B still depends on q and ħ unless t(NR) and t(PR) compensate (§4).
@@ -64,7 +64,7 @@ V(a) = q⁻¹δN(a) + ħR_{ι(a)}, and the exchange is −2 t(𝒟_A V)·t(V²)�
 cancels, but the ratio q⁻¹ : ħ inside V does not, unless δN(a) is proportional to R_{ι(a)}. So case (ii)
 depends on an undefined object.
 
-## 3. Answers
+## 3. Answers (superseded in part by §4)
 
 1. **N fixed or moving.** Item 4's hypothesis, the same representative, is case (i). The book fixes
    nothing about how N moves (case (ii)). In case (i) the vertex is ħ_q R_{ι(a)}.
@@ -123,3 +123,10 @@ because the book does not define how N moves. And ħ(1/q) = −q·ħ(q), h = (q 
 
 **Blindness.** I derived this note without knowing the swarm manager's guess. I did not read bean entries
 after 18:00Z before the rules were committed: my bean edits only append.
+
+## 5. Lean restated for the strangler ratchets (2027-01-02)
+
+`TwistedDiracExchange.lean` is restated over a commutative ring. The trace is a function with additivity,
+homogeneity and cyclicity hypotheses, in place of a linear map, and the stationary value uses units in
+place of a field and `field_simp`. `exchange_no_hbar` is renamed `stationary_no_weight`, because it is not
+an exchange (§4). The content is unchanged.

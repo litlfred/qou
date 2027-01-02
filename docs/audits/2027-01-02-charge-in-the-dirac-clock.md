@@ -98,7 +98,7 @@ computed (T5).
   manager computed.
 - **But this is arithmetic only.** Its premise, "strength = one constant divided by B", came from reading
   t(𝒟²) as an exchange, and that reading is withdrawn (coupling note §4: the quadratic term is a contact
-  term, with no long-range exchange). `exchange_no_hbar` is a statement about one number s and given numbers
+  term, with no long-range exchange). `stationary_no_weight` is a statement about one number s and given numbers
   B, J_A, J_B. It does not show that different twists share one constant. Premises that remain open:
   - (a) crossing strength = constant/B, with one constant;
   - (b) the plain trace rather than the quantum trace (which gives another ratio, session
@@ -152,7 +152,7 @@ Lean: `QOU/BraidsAndKnots/ExteriorChargeTrace.lean`, lean-direct, `-DautoImplici
   states, so its trace is 2(a + 1). An invertible C anticommuting with 𝒟 would exchange the two
   eigenspaces, which would then have to be equally large. They are not, so for c ≠ 0 the space must grow:
   a second copy is needed, as in 𝒟Γ + cX. Also: c² = 2kx² needs a square root of 2k in the ring. Cleaner is
-  a letter X with X² = 2k and c = x, which needs no root.
+  a letter X with X² = 2k and c = x, which needs no root. (The Lean `charge_letter_sq` proves the form with X² = 1; the X² = 2k form is by hand.)
 - **T2, scope.** x and y are charges of L, line charges. 2kxy is not the product of the electric charges,
   which contain the weak part as well (their strength is c = 2κ/(2 + κ) in #22857). "k is free" holds for
   the present axioms. The owner has since decided to bind it, and the new clause in S1 would fix k.
