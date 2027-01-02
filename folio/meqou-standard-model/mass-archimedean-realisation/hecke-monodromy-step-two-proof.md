@@ -2,7 +2,8 @@ A loop in $\mathbb{C} \setminus \Delta$ moves the three roots of the colour cubi
 a set. So it is a braid, and the parallel transport along the motion of the roots depends only on this
 braid. What has to be computed is the braid of a small loop around a point of $\Delta$.
 
-We use the connection $d - 2\kappa\sum_{i<j} P_{ij}\, d\log(X_i - X_j)$ with $q = e^{2\pi i\kappa}$, where
+We use the connection $d - 2\kappa\sum_{i<j} P_{ij}\, d\log(X_i - X_j)$ with
+$\kappa = \ln q/(2\pi i)$, so that $q = e^{2\pi i\kappa}$. Here
 $P_{ij}$ exchanges the tensor factors $i$ and $j$. Since $\Omega = P - \tfrac12$, it is the connection of
 the text with $\lambda = 2\kappa$, after the twist by a flat line bundle.
 
@@ -26,9 +27,22 @@ of $B_3$ with $\sigma_j$ acting as the half turn, and $g$ is the transport from 
 configuration to $x$, the same for all loops. Each half turn satisfies $(\theta(\sigma_j) - q)(\theta(\sigma_j)+q^{-1}) = 0$:
 near the meeting of the two points only the term $2\kappa P_{ij}\,d\log(X_i - X_j)$ is singular, and it
 gives $P e^{2\pi i \kappa P}$ up to conjugation, with $P = P_{ij}$. This is $q$ where $P = 1$ and $-q^{-1}$ where $P = -1$.
-So $\theta$ factors through $H_3(q)$, and item 1 follows.
+(The conjugation needs that $4\kappa$ is not a nonzero integer, and here $\kappa$ is imaginary. The quadratic
+relation then holds for every complex $\kappa$, since both sides are analytic in $\kappa$.) So $\theta$ factors
+through $H_3(q)$.
 
-**Step 3: the small loop is a half turn.** Let $\Delta$ vanish at $z_0$. Two roots meet there at a point
+**Step 3: the braid is unique.** The braid $b$ is the same for all $\kappa$. For $q > 1$ the representation
+$\theta$ is equivalent to the action of $B_3$ on $(\mathbb{C}^2)^{\otimes 3}$ by the $R$-matrix, by the
+[theorem of Drinfeld and Kohno](#meqou-geometry-and-mass:prop:drinfeld-kohno-theorem). Take $q$
+transcendental. Then a braid that acts trivially is trivial. Indeed $e_1 \otimes e_1 \otimes e_1$ is multiplied by
+$q$ at each crossing and by $q^{-1}$ at each inverse crossing, so the exponent sum is $0$. The braid also acts
+trivially on the two-dimensional block, and [these two facts](#meqou-foundations:prop:hecke-braid-three-faithful)
+leave only the identity. So for this $q$ the map $\theta$ is injective, while
+$\theta(b) = g^{-1}\Theta(\gamma)g$ is multiplicative in $\gamma$. Hence $b$ depends only on $\gamma$, and
+$\gamma \mapsto b$ is a homomorphism $\beta\colon \pi_1(\mathbb{C}\setminus\Delta) \to B_3$. For every $\kappa$ we get
+$\Theta = g\,(\theta\circ\beta)\,g^{-1}$, which is item 1.
+
+**Step 4: the small loop is a half turn.** Let $\Delta$ vanish at $z_0$. Two roots meet there at a point
 $x_0$, with $\partial_X P = 0$, while $\partial_X^2 P \neq 0$ and $\partial_z P \ne 0$. Put $z = z_0 + w^2$ and
 $X = x_0 + wy$. Then $P(X,z) = w^2F(w,y)$ for a polynomial $F$ with
 
@@ -46,14 +60,18 @@ To see that this motion is the standard half turn, describe a configuration by t
 points, and by numbers $v, u$ with third point $m + e^{v}$ and difference of the two points $e^{v+u}$. The
 configurations with $\operatorname{Re} u < \ln 2$ are allowed, and these $(m, v, u)$ form a convex set, so two paths with the same ends are homotopic. The motion
 adds $\pi i$ to the last coordinate, as the half turn does. So a path from the base point to $z_0$, the small circle, and the way back
-act by $h\,\theta(\sigma_1)\,h^{-1}$ for an invertible $h$. This is item 2.
+act by $h\,\theta(\sigma_1)\,h^{-1}$. Here $h$ is the transport along a motion of the points, and by Step 2 it comes from
+a braid. Since $\theta$ is injective for the $q$ of Step 3, the braid $\beta$ of this loop is a conjugate of $\sigma_1$ in
+$B_3$. This gives item 2.
 
-**Step 4: the value at $q = 1$.** Here $\kappa = 0$, the connection is $d$, and every transport is the
+**Step 5: the value at $q = 1$.** Here $\kappa = 0$, the connection is $d$, and every transport is the
 identity. Then $\Theta(\gamma) = P(\pi)$, and for the small loop $\pi$ is the exchange $(i\,j)$ of the two roots that
 meet at $z_0$: on the circle of radius $\varepsilon^2$ their distance is at most $C\varepsilon$.
 This is item 3.
 
-**What is formal.** All four steps are proved in Lean, with Artin's theorem and the flatness of the
-connection. The Lean statement is for any representation of the symmetric group $S_3$ in a complete normed algebra
+**What is formal.** All five steps are proved in Lean, with the flatness of the connection and with the part of
+Artin's theorem that is used, that the half turns generate the motions. In the Lean theorem $\beta$ has the
+permutation of the roots, and $\theta\circ\beta$ is, up to the fixed conjugation, the transport along the motion of the
+roots for every $\kappa$. The Lean statement is for any representation of the symmetric group $S_3$ in a complete normed algebra
 and for every complex $\kappa$. That the monodromy of this connection on three points factors through the Hecke
 algebra is due to Kohno \cite{kohno1987}.

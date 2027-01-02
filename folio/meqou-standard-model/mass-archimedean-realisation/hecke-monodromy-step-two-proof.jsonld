@@ -15,7 +15,9 @@
   "title": "Around a branch point two roots make a half turn",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-hecke-monodromy-step-two",
-    "papers/meqou-standard-model/blocks/prop-kz-flat-every-n"
+    "papers/meqou-standard-model/blocks/prop-kz-flat-every-n",
+    "papers/meqou-geometry-and-mass/blocks/prop-drinfeld-kohno-theorem",
+    "papers/meqou-foundations/blocks/prop-hecke-braid-three-faithful"
   ],
   "cites": [
     "references/kohno1987"

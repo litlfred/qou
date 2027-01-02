@@ -11882,6 +11882,8 @@ import QOU.Transcendental.MassTheory.RootHalfTurn.AddPiMem
 import QOU.Transcendental.MassTheory.RootHalfTurn.BpInjective
 import QOU.Transcendental.MassTheory.RootHalfTurn.BpVal
 import QOU.Transcendental.MassTheory.RootHalfTurn.BraidImage
+import QOU.Transcendental.MassTheory.RootHalfTurn.BranchLoop
+import QOU.Transcendental.MassTheory.RootHalfTurn.BraidHom
 import QOU.Transcendental.MassTheory.RootHalfTurn.CfgAddPi
 import QOU.Transcendental.MassTheory.RootHalfTurn.CfgCShift
 import QOU.Transcendental.MassTheory.RootHalfTurn.CfgMem
@@ -11892,6 +11894,8 @@ import QOU.Transcendental.MassTheory.RootHalfTurn.ContinuousShift
 import QOU.Transcendental.MassTheory.RootHalfTurn.ConvexNear
 import QOU.Transcendental.MassTheory.RootHalfTurn.Equivariance
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsArrow
+import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsGeneric
+import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsFaithful
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsPerm
 import QOU.Transcendental.MassTheory.RootHalfTurn.ExistsVal
 import QOU.Transcendental.MassTheory.RootHalfTurn.HalfTurnMem

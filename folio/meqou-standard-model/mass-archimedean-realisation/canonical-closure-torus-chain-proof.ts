@@ -12,7 +12,7 @@ export default proof({
     "prop:nucleon-link-cover-nonabelian",
     "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
-  cites: ["milnor1950", "birman-hilden1975", "grushko1940", "wada1992", "przytycki1998-3-coloring"],
+  cites: ["milnor1950", "birman-hilden1975", "grushko1940", "stallings1965", "wada1992", "przytycki1998-3-coloring"],
   authorNotes: [
     { kind: "status", date: "2027-01-02", body: "Grushko's theorem is now in Lean (QOU/MassTheory/GrushkoFolding.lean, by folding graphs), and so is the count for the whole word (QOU.MassTheory.NuclearWordColourRank.exists_coloring_of_rank). Still cited or argued in the text: the topology of the cover, Wada's theorem, the upper bound (bean qou-gk72)." },
     { kind: "status", date: "2027-01-02", body: "Rewritten with the double branched cover in place of the count of meridians; the four missing points of the old argument are no longer needed (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },

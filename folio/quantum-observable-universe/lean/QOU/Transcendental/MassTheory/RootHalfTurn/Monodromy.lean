@@ -1,3 +1,4 @@
+import QOU.MassTheory.BraidPullbackHecke
 import QOU.Transcendental.MassTheory.RootHalfTurn.TranspShift
 
 /-!
@@ -26,8 +27,9 @@ variable (ρ : Equiv.Perm (Fin 3) →* A) (κ c : ℂ)
 
 /-- **The monodromy of a half turn of two points is a conjugate of `θ(σ₀)`.** -/
 theorem monodromy_conj {p : Near} (r : Path p (shift p)) :
-    ∃ g : Aˣ, monodromy ρ κ c (Equiv.swap 0 1) (r.map continuous_cfgC) =
-      g * (kzBraidRep ρ κ c (σ (0 : Fin 2)) : A) * (g⁻¹ : Aˣ) := by
+    permU ρ (Equiv.swap 0 1) * transp ρ κ c (r.map continuous_cfgC) =
+      transp ρ κ c ((seg p).map continuous_cfgC) * kzBraidRep ρ κ c (σ (0 : Fin 2)) *
+        (transp ρ κ c ((seg p).map continuous_cfgC))⁻¹ := by
   set a := transp ρ κ c ((seg p).map continuous_cfgC)
   have hT : (transp ρ κ c ((turn base).map continuous_cfgC) : A) = genFund ρ κ c (0 : Fin 2) 1 :=
     transport_flatCocycle_eq (isOpen_confSet 3) (kzForm_isFlatOn ρ κ c)
@@ -38,8 +40,10 @@ theorem monodromy_conj {p : Near} (r : Path p (shift p)) :
   rw [transp_trans, transp_trans, Units.val_mul, Units.val_mul, transp_shift, hT] at h
   have hρ : ρ (Equiv.swap 0 1) * ρ (Equiv.swap 0 1)⁻¹ = 1 := by
     rw [← map_mul, mul_inv_cancel, map_one]
-  refine ⟨a, ?_⟩
-  rw [Units.eq_mul_inv_iff_mul_eq, monodromy, mul_assoc, h, kzBraidRep_σ, ← mul_assoc, ← mul_assoc,
+  refine Units.ext ?_
+  change ρ (Equiv.swap 0 1) * (transp ρ κ c (r.map continuous_cfgC) : A) =
+    a * (kzBraidRep ρ κ c (σ (0 : Fin 2)) : A) * (a⁻¹ : Aˣ)
+  rw [Units.eq_mul_inv_iff_mul_eq, mul_assoc, h, kzBraidRep_σ, ← mul_assoc, ← mul_assoc,
     ← mul_assoc, hρ, one_mul, mul_assoc]
   rfl
 
