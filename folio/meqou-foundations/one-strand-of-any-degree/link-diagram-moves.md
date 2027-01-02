@@ -4,7 +4,7 @@
 
 **What is not proved here.**
 
-- A solution of the equations for strands of degree $k \ge 3$. [The equations are derived](#thm:link-diagram-of-degree-k), from a formula for the crossing that is cited.
+- That every representation of the link group with transvections as meridians reaches general position for $k \ge 3$. [In general position it solves the equations](#thm:solutions-from-representations), and [the figure-eight knot has an exact solution for $k = 3$](#prop:figure-eight-in-degree-three). The equations themselves [are derived](#thm:link-diagram-of-degree-k) from a formula for the crossing that is cited. Representations with other meridians are not treated.
 - A model in which several kinds of quanta are exchanged in one factor.
 - The other solutions of the equations. For each link above one solution is given for each root of its equation, and no statement is made about the rest.
 - That the octahedra of a diagram glue to the complement of the link and two more points. [The equations of their edges are proved](#prop:regions-are-octahedron-edges), and the topology is cited.
