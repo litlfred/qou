@@ -24,7 +24,7 @@ What Lean proves about Λ♯:
 - `sharp_iff_radical`: at generic q (every q^n − 1, n ≠ 0, a unit), Λ♯ = rad κ.
 - `sharp_eq_zero`: for non-degenerate κ, Λ♯ = 0, so the proposed property 1 is empty: it says
   L_q commutes with the identity functor.
-- `sharp_iff_dvd`: for q of finite order N, Λ♯ = {λ : N | κ(λ, μ) ∀ μ}, a full-rank lattice, and
+- `sharp_iff_dvd` (no hypothesis; orderOf is 0 at infinite order): for q of finite order N, Λ♯ = {λ : N | κ(λ, μ) ∀ μ}, a full-rank lattice, and
   property 1 has content.
 
 **Verdict.** On the conjecture's own parameter locus (non-torsion q) and with a non-degenerate level,
@@ -42,18 +42,27 @@ Shv_Nilp(Bun_G) ≃ IndCoh_Nilp(LocSys^Betti_{Ǧ}), not the de Rham form the pag
 
 But the family of abelian categories is not continuous at q = 1. On P¹ with non-degenerate κ and
 generic q the category is R-mod (PR 22865), while at q = 1 every bundle contributes. In a formal family
-q = 1 + ħ, q^n − 1 is a nonzero polynomial vanishing at ħ = 0 (`formal_family`): the vanishing of item 1
+q = 1 + ħ, q^n − 1 is a nonzero polynomial vanishing at ħ = 0 (`formal_family`, over ℚ; a unit after inverting ħ needs characteristic 0): the vanishing of item 1
 holds on the generic fibre and fails on the special one. So "L_q has a limit at q = 1" cannot be read as
-a limit of the abelian categories; the smallest premise that makes it well posed is a derived statement
-over R[[ħ]] (or the formal-deformation form already on the page, prop:linear-deformation-equivalence),
-where q^n − 1 is not a unit and nothing is killed. Torus items stay as proved.
+a limit of the abelian categories; a formal statement over R[[ħ]] is needed, but prop:linear-deformation-equivalence does not
+apply directly: there the stalks away from the open points are ħ-torsion, and that criterion assumes none. Torus items stay as proved.
 
 ## 3. conj:tannaka-krein-isomorphism
 
 The new definition does not touch it: Rep_loc(A) and H_ξ live on the aether, not on Bun_G. The reduction:
-by Deligne/Saavedra, if Rep_loc(A) is a rigid abelian R-linear (R a field) tensor category and τ an exact
-faithful tensor functor to finite-dimensional vector spaces, then Rep_loc(A) ≃ Comod(H_τ) over τ with
-H_τ the coend of τ. So the conjecture is equivalent to two premises: (i) Rep_loc(A), with a tensor
-product, is neutral Tannakian with fibre τ; (ii) H_τ ≅ H_ξ, the Hopf algebra of the Reeb spectrum.
+by non-symmetric Tannaka reconstruction (Ulbrich 1990, Joyal–Street 1991; Saavedra/Deligne is the
+symmetric case and gives a commutative Hopf algebra, so it does not fit a quantum group), if Rep_loc(A) is a
+rigid abelian R-linear (R a field) monoidal category and τ an exact faithful R-linear monoidal functor to
+finite-dimensional vector spaces, then Rep_loc(A) ≃ finite-dimensional Comod(H_τ) over τ, H_τ the coend
+of τ. So the conjecture follows from two premises: (i) Rep_loc(A), with a tensor product, is such a
+category with fibre τ; (ii) H_τ ≅ H_ξ as Hopf algebras.
 Neither object has a definition yet, so the conjecture stays not well posed; (i) and (ii) are the
 smallest missing premises. No Lean: Mathlib has no Tannaka reconstruction.
+
+## Independent reading (2027-01-02)
+
+A fresh reader checked the draft and the Lean. Fixes applied: stalk vanishing needs q^{κ(λ,μ)} − 1 a unit
+(a field suffices); Hecke functors are indexed by twisted IC sheaves (Finkelberg–Lysenko), not by stalks;
+the metaplectic dual H has weight lattice Λ♯; the Whittaker uniqueness presupposes a spectral action; the
+q = 1 value is the ordinary category whose derived category is Betti; the ħ-torsion remark; non-symmetric
+Tannaka reconstruction. Lean statements confirmed; `sharp_iff_dvd` needs no finite-order hypothesis.

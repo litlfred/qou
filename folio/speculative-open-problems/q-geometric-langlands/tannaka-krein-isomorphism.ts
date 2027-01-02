@@ -18,7 +18,7 @@ export default conjecture({
     "quantum-group",
     "reconstruction",
   ],
-  cites: ["reshetikhin1991", "saavedra-rivano1972", "deligne1990"],
+  cites: ["reshetikhin1991", "saavedra-rivano1972", "deligne1990", "ulbrich1990", "joyal-street1991"],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): The Lean carrier `IsTannakaKreinDual` states the condition over arbitrary parameter categories and is satisfiable." },
   ],
