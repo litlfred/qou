@@ -65,3 +65,5 @@ For later cuts:
 - Empirics: `electron-shells-hopf.md` and `noble-gas-ionization-affinity.md` say as facts that the helium pair rejects a third electron. Nothing computes this.
 - `def:derived-atom` gives each electron one strand; the electron word has three.
 Next: cut 8, "Kirchhoff-Tellegen Port Reduction and Few-Body Primordial Binding".
+
+_2027-01-02T15:15:00Z_ — Found while reading for cut 8 (draft 22906): `prop:kirchhoff-tellegen-ckm-light-binding`, item 3, compares 1 + 4g^2 with (1 + g^2)^2 at g_tri^2 = 2g^2, but the determinant printed above it is 1 + 3 g_tri^2 = 1 + 6g^2 there. Same sign (excess g^2(4 - g^2)). The Lean has 1 + 2(2g^2), so page and Lean need the same repair. The signs remark uses the right value. Mathlib candidates from the same pages, not yet compared with Mathlib: `sturm_liouville_summation_by_parts`, and a form for n momenta of `hall_post_k3_kinetic_decomposition`.
