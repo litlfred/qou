@@ -135,6 +135,8 @@ export default chapter({
         "quartet-weight-not-port-share",
         "quartet-weight-not-port-share-proof",
         "quartet-cell-term",
+        "closed-quartet-share",
+        "closed-quartet-share-proof",
         "quartet-bonds-close-loop",
         "quartet-loop-half",
         "quartet-loop-half-proof",
