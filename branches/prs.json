@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:46:57Z",
- "generatedBy": "preview-index.yml run 53286345015",
+ "generatedAt": "2027-01-02T10:50:00Z",
+ "generatedBy": "preview-index.yml run 53286723512",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,75 @@
  },
  "prs": [
   {
+   "number": 22791,
+   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
+   "stage": "draft",
+   "labels": [],
+   "head": "efaff81f39f0c82fa76b09178e54536b36916f64",
+   "branch": "claude/quartic-canonical-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:49:49Z",
+   "createdAt": "2027-01-02T10:00:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+   }
+  },
+  {
+   "number": 22819,
+   "title": "Correct ten fluid and gravity conjectures; prove four of them in narrowed form",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ba4f310e2b09b330a429e860d043670de599d052",
+   "branch": "claude/fluid-gravity-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:49:38Z",
+   "createdAt": "2027-01-02T10:36:05Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFvrentGZuPL8b8us6CxE8m"
+   }
+  },
+  {
+   "number": 22822,
+   "title": "Dense matter: claim the speed of sound only where it was computed",
+   "stage": "ready",
+   "labels": [],
+   "head": "4c716c05b4706d27da9c5a0ff1876b86bf6bcaa2",
+   "branch": "claude/sound-speed-wording-2027-01-02",
+   "updatedAt": "2027-01-02T10:49:19Z",
+   "createdAt": "2027-01-02T10:41:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
+   "number": 22815,
+   "title": "Fourth cut: the section on the composite atomic braid",
+   "stage": "draft",
+   "labels": [],
+   "head": "2d744bfe45d53eba5df19dfbe9fc8232efc75898",
+   "branch": "claude/move-atomic-braid-2027-01-02",
+   "updatedAt": "2027-01-02T10:48:33Z",
+   "createdAt": "2027-01-02T10:33:06Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
+   }
+  },
+  {
    "number": 22809,
    "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
    "stage": "ready",
    "labels": [],
-   "head": "5b24373e8b86aa3e4908eb71cc9f4dba21a26dfa",
+   "head": "75c5f1af35297c5e2e3dcb79bb5a1de53f08b775",
    "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:46:14Z",
+   "updatedAt": "2027-01-02T10:48:33Z",
    "createdAt": "2027-01-02T10:25:30Z",
    "author": "litlfred",
    "thread": {
@@ -79,37 +141,22 @@
    "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
    "stage": "draft",
    "labels": [],
-   "head": "8fd203c7ead07faa0f077ce350740863bd2a3581",
+   "head": "8964b3369ba655b73b97a194fcb62d91f53be6a5",
    "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T10:45:49Z",
+   "updatedAt": "2027-01-02T10:48:33Z",
    "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {}
   },
   {
-   "number": 22797,
-   "title": "heavy-quark-yukawa-boundary-locks: the conjecture becomes a definition (one-rule ruling)",
-   "stage": "ready",
-   "labels": [],
-   "head": "0887a0b241b60c786cbe5cc523a3103c37f31068",
-   "branch": "claude/heavy-quark-locks-definition-2027-01-02",
-   "updatedAt": "2027-01-02T10:45:20Z",
-   "createdAt": "2027-01-02T10:07:51Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
-   }
-  },
-  {
-   "number": 22822,
-   "title": "Dense matter: claim the speed of sound only where it was computed",
+   "number": 22828,
+   "title": "Note: four leads on the number 9 in the fine-structure formula",
    "stage": "draft",
    "labels": [],
-   "head": "34ba49ee8f9be37339e0215320c98d4988246eaf",
-   "branch": "claude/sound-speed-wording-2027-01-02",
-   "updatedAt": "2027-01-02T10:45:04Z",
-   "createdAt": "2027-01-02T10:41:02Z",
+   "head": "7a7c51e48c847557a4ca2cfa066201544a42ba07",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T10:47:21Z",
+   "createdAt": "2027-01-02T10:47:21Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -171,53 +218,6 @@
    "createdAt": "2027-01-02T10:44:37Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22811,
-   "title": "One photon loop on every strand: which charge it sees and what stays free",
-   "stage": "ready",
-   "labels": [],
-   "head": "3d69a3c743825e059e5d514b66f59ce84ff99a50",
-   "branch": "claude/all-strands-fsc-2027-01-02",
-   "updatedAt": "2027-01-02T10:44:02Z",
-   "createdAt": "2027-01-02T10:28:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22791,
-   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
-   "stage": "draft",
-   "labels": [],
-   "head": "a9d2ea0b104a07d69ec7f7f23c8a2a27f39a5986",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:43:53Z",
-   "createdAt": "2027-01-02T10:00:22Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
-   }
-  },
-  {
-   "number": 22826,
-   "title": "lean: Stale Lean Cleanup Train 19 (#21501 Wave 4 \u2014 31 clean cone<=15 modules)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "47d8521a0ed6b2198b759e9a88631f83df55ec35",
-   "branch": "claude/stale-lean-train-19-2027-01-02",
-   "updatedAt": "2027-01-02T10:43:44Z",
-   "createdAt": "2027-01-02T10:43:42Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22824,
@@ -307,23 +307,6 @@
    }
   },
   {
-   "number": 22819,
-   "title": "Correct ten fluid and gravity conjectures; prove four of them in narrowed form",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "ba4f310e2b09b330a429e860d043670de599d052",
-   "branch": "claude/fluid-gravity-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:36:08Z",
-   "createdAt": "2027-01-02T10:36:05Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFvrentGZuPL8b8us6CxE8m"
-   }
-  },
-  {
    "number": 22818,
    "title": "Bring S5 conjecture: restate with a twisted family; Lean: invariant functionals have vanishing twisted averages",
    "stage": "ready",
@@ -337,18 +320,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMSmpN5twyjRDskrWVUZif8K"
    }
-  },
-  {
-   "number": 22815,
-   "title": "Fourth cut: the section on the composite atomic braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "8b76cdd15a1be9832d8dde6d2a3aafe785a73ec4",
-   "branch": "claude/move-atomic-braid-2027-01-02",
-   "updatedAt": "2027-01-02T10:33:06Z",
-   "createdAt": "2027-01-02T10:33:06Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22814,
