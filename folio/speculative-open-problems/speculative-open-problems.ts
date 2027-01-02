@@ -58,6 +58,7 @@ export default paper({
     chapterRef({ dir: "q-geometric-langlands" }),
     chapterRef({ dir: "exceptional-divisor-framing" }),
     chapterRef({ dir: "yang-mills-framing" }),
+    chapterRef({ dir: "solitons-framing" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],
 });

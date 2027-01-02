@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-instanton-on-bring-cone",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:instanton-on-bring-cone",
+  "kind": "remark",
+  "title": "A non-abelian instanton on the cone",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-bring-cone-over-pair-plane"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/prop-bring-cone-colour-roots",
+  "cites": [
+    "references/belavin-polyakov-schwartz-tyupkin1975"
+  ],
+  "tags": [
+    "instanton",
+    "brings-surface"
+  ],
+  "text": "instanton-on-bring-cone.md",
+  "provenance": "authored"
+}
