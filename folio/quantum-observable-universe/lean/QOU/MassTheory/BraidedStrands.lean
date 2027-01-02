@@ -260,7 +260,7 @@ section Assembly
 open QOU.MathlibExt.OcneanuTrace
 
 variable {R : Type*} [CommRing R] {A : Type*} [Ring A] [Algebra R A]
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 variable {C : Type*} [Category C] [MonoidalCategory C] [Preadditive C] [Linear K C]
 
 /-- **Drinfeld–Kohno, as a hypothesis on a tower.** The generators of the Markov-trace tower `T`
@@ -329,7 +329,7 @@ shadow `ε` lying over `q ↦ 1` has zero target. Reason: `q` acts on the tower 
 `q` to vary, which a single fixed-coupling category does not provide. -/
 theorem subsingleton_of_fixed_coupling (T : MarkovTrace R A) (q : Rˣ) (φ : R →+* K) {B : Type*}
     [Ring B] (ε : A →+* B) (V : C) (f : V ⊗ V ⟶ V ⊗ V) [hDK : BraidedMonodromy T φ V f]
-    [HeckeMonodromy T q ε] (hq : φ q ≠ 1) : Subsingleton B := by
+    [HeckeMonodromy T q ε] (hq : IsUnit (φ q - 1)) : Subsingleton B := by
   obtain ⟨ρ, hsmul, -⟩ := hDK.exists_rep
   have hA : algebraMap R A q = ρ 0 (φ q • (1 : End (tpow V 0))) := by
     rw [hsmul, map_one, Algebra.algebraMap_eq_smul_one]
@@ -338,7 +338,7 @@ theorem subsingleton_of_fixed_coupling (T : MarkovTrace R A) (q : Rˣ) (φ : R �
       map_one, map_one, sub_self]
   have hu : IsUnit ((φ q - 1) • (1 : End (tpow V 0))) := by
     rw [Algebra.smul_def, mul_one]
-    exact (isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hq)).map _
+    exact hq.map _
   have hu' := (hu.map (ρ 0)).map ε
   rw [h1] at hu'
   exact subsingleton_of_zero_eq_one (isUnit_zero_iff.mp hu')

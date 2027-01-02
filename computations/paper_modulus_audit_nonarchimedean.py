@@ -209,7 +209,7 @@ def main() -> int:
         source="Regex audit of paper .md files",
     )
 
-    out = builder.save()
+    out = builder.save(extra={"q0Anchor": "independent", "q0AnchorReason": "static text audit of non-archimedean manuscript sections; never reads q0"})
     print(f"✓ Witness: {out.name}")
     return 0
 

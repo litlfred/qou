@@ -95,6 +95,8 @@ export default chapter({
         "vertex-algebra-relations-table1-data",
         "vertex-algebra-relations-table2-data",
         "vertex-algebra-relations-table3-data",
+        "vertex-algebra-braid-action",
+        "vertex-algebra-braid-action-proof",
         "vertex-algebra-presentation",
         "vertex-algebra-jet-relations",
         "vertex-algebra-jet-relations-proof",
