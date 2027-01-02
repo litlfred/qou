@@ -79,3 +79,5 @@ Found in review, older than this work, not fixed: in the Lean structure of def:c
 Owner cards 21:43Z: growth proposition, vertex split, soliton corrections. Drafts #22652 (growth, vertex) and #22658 (solitons), both waiting for the owner to see the final texts. After approval: Recycle Bin copies, rulings rows, independent check.
 
 2027-01-02: owner approved the final texts of #22652 and #22658 (card tap 2027-01-01 23:07:38Z, "A Yes, both (Recommended)"). Independent check by qou-sw31 passed, changed sentences reread 2027-01-02: #22652 at 9cb3a6941c, #22658 at 7fbfc71c4c. Old versions are in fsh-guts/retired-blocks/growth-and-vertex-2027-01-01 and soliton-corrections-2027-01-01. Waiting for merge. qou-qb7u stays open: localisation and confinement are still conjectures.
+
+2027-01-02: #22652 merged (4d6f89d23f) and #22658 merged (1d2ddd3397). Nothing of this lot waits for the owner any more. Still open elsewhere: qou-qb7u (localisation, confinement); sphaleron and Z-string were left out, sources unread.
