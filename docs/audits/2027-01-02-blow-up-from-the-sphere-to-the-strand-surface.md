@@ -31,7 +31,8 @@ The rules were committed in 0b82f1ddea before the script was run.
 4. **The orders 9 and 10 sit at the five-fold point of that sphere, over the twelve points where Bring's three sheets meet.** This is exact. It was found with the targets known, and no page asks for that divisor.
 5. **Bring's surface is not a fibre of `T(3,5)` as a complex curve, not even after a deformation that respects the dilation.** It agrees with the fibre as a cover of a disc, up to stretching.
 6. **The radius of the cone is not the book's Wick time.** The book's thermal step has other weights, and it does not pass to the plane where `T(3,5)` lies.
-7. **No page action picks a divisor**, and nothing here gives the product `[9][10]`, brackets, or light. Six choices separate the construction from it.
+7. **Taking the letters of a strand as the sheets does not give `T(3,5)`.** The book's colour cubic does this for degrees 3 and 2. It has genus 1 and six branch points (section 10.1).
+8. **No page action picks a divisor**, and nothing here gives the product `[9][10]` or light. The divisor does carry nine and ten layers, but not as two independent strands. Six choices separate the construction from it.
 
 ## 3. Literature
 
@@ -122,7 +123,7 @@ So the fibre of `T(3,5)` and Bring share the cover, but not the complex structur
 
 **(d) What would make (3,2) visible?** The powers that count in the turn are 3, 5 and 15, for the reason the manager gave. Checked on all six curves. The neighbour (3,2) has Euler number 0, so it is a tube and not a piece. Something must end on it. The smallest such thing is a second curve through a general point of it, `x = c s³, y = s²`, which is itself a closed braid `T(2,3)`. Its linking number with the closed braid `T(3,5)` is the order of `x³ − y⁵` along it, **9**. The 10 is the order of `y⁵` alone: five times its linking number 2 with the axis `y = 0`. A cap and a cup on this divisor would be such a second closed braid. No page puts one there. And the 10 is hidden behind the 9 unless `x³` is taken away.
 
-**(e) Product, brackets, light: no reason.** An order is a single weight, not a bracket (rule B6). I tried the states that the divisor itself offers. The `k`-th power of its conormal line has degree `2k`, since its self-intersection is `−2`, so it has `2k + 1` states. That gives 9 states at `k = 4`, and never 10. Needed for `[9][10]`: a space with 9 states and one with 10, both attached to this divisor; a reason to take them together; and a reason why light counts them. None of the three is here.
+**(e) Product and light: no reason. States: yes, but not a pair of them.** An order is a single weight, not a bracket (rule B6). Section 10.2 finds the states: across a divisor of order `n` there are `n` layers. Along the divisor I tried another count. The `k`-th power of its conormal line has degree `2k`, since its self-intersection is `−2`, so it has `2k + 1` states. That gives 9 states at `k = 4`, and never 10. Needed for `[9][10]`, besides the states: the step `q²` between layers, the centring, two *independent* sets of layers, and a reason why light counts them. None of the four is here.
 
 **(f) Least action: none on the cone.** The book's action is for braid words, where least action means fewest crossings (`prop:least-action-principle`). Applied to the closed braids that are general fibres of each divisor, it does not choose between (1,1) and (2,1), which both have no crossing. The first is the ordinary blow-up of the page. It does not pick (3,2), which has three crossings. The standard quantity that is least on one divisor, `(a + b)` over the order, picks the last one: 8/15, against 5/9 at (3,2). It is not an action on a page.
 
@@ -147,7 +148,7 @@ So "Wick time happens inside the blow-up" holds on `V`: the thermal step acts on
 2. The chain of ordinary blow-ups. The functor itself makes only the last divisor.
 3. The neighbour at the five-fold point.
 4. A dilation step read as a tick of Wick time, against the page.
-5. Orders read as brackets.
+5. The step `q²` between layers and the centring, which turn nine layers into `[9]` (section 10.2).
 6. The product of the two.
 
 Steps 1 and 3 have some support in the pages. Steps 4, 5 and 6 have none.
@@ -159,3 +160,55 @@ Steps 1 and 3 have some support in the pages. Steps 4, 5 and 6 have none.
 - The adoption question that the page leaves open: is the sphere of an observation this `P(V)`?
 
 **Checks.** Lean: `QOU/BringsSurface/BlowUpOrders.lean`, compiled on its own with Lean 4.35, no `sorry`, only the axioms `propext`, `Classical.choice`, `Quot.sound`. Script: `computations/probes/blow_up_sphere_to_strands/orders.py`, exact integers, with the outcomes used above. By hand: sections 4, 5 and 7, and the claim in (c).
+
+## 10. Added after the first version: questions from the other threads
+
+These were answered after the script had run, with all targets known. So nothing here is a test.
+
+### 10.1 The strand `W` as the sheets over the sphere, for general degrees
+
+The manager proposes: the sphere is `P(V)`, the sheets are the letters of `W`. Two curves are in question.
+
+**The page's curve with letters as sheets.** Take `N = d + 2` letters with all symmetric sums but the last two zero. Use the ratio of two letters as the point of the sphere. Each of the other `d` letters solves `h_d(X, x_0, x_1) = 0`, a plane curve of degree `d`. It is a cover with `d` sheets, the sheets are letters, and it has `d(d−1)` simple branch points, so its genus is `(d−1)(d−2)/2`. For `d = 3` it is the colour cubic of `prop:color-elliptic`: genus 1 and six branch points. Around all of them the sheets make one full turn, `T(d, d)`. **So with letters as sheets one gets `T(3,3)` with six crossings, not `T(3,5)` with ten.** With `e > 2` letters in the base, the base is no longer a sphere.
+
+**The curve of the three-sheet kind.** `d` sheets and `(d−1)(N+1)` simple branch points give genus `(d−1)(N−1)/2`, the closed form of the fibre of `x^d = y^N`. For Bring this is the cover `π_3`. The page says of it: *"These three points are not the three colours"*. They are turned by the icosahedral group through the second spinor, not by the permutations of `W`.
+
+| | letters as sheets | cover `π_3` |
+|---|---|---|
+| sheets | letters of the strand, on a page | points of a second sphere, on a page |
+| branch points, `d = 3` | 6 | 12 |
+| general degrees | `d(d−1)`, for `e = 2` only | `(d−1)(N+1)` is put in by hand |
+| contains `T(3,5)` | no | yes, up to the limits below |
+
+So no page reason makes the sheets of the second cover the strand `W`, and none gives `N + 1` swaps per pair of sheets. Counted by choices, the power-sum curve wins. It needs the letters and the vanishing sums. The other needs `d`, `N`, simple branching, and a disc to close it, and then an identification of its sheets with `W` that the page denies.
+
+**Limits of the disc.** (a) *Permutation or braid?* In `P(V) × P(V')` the sheets lie in a sphere. To read a braid in a plane one must take away a point of each fibre that no sheet meets. Such a section exists up to stretching: on the quadric cone the tip is missed by the curve, and Bring deforms to a curve there. On the cone the twelve points give `(σ_1σ_2)^6`, the full turn twice, and ten of them give `T(3,5)`. So for the braid, the second of the manager's two ways holds. For Bring itself only the permutations are given. (b) *Which disc?* None is canonical. The icosahedral group takes any of the twelve points to any other. An opposite pair is the best choice, and there are six such pairs. The cut that joins the two points then breaks the five-fold turn as well.
+
+The manager's chart `x² + y + x³y² − xy³` has the discriminant `−4x(x^{10} + 11x⁵ − 1)` (recomputed). This agrees with section 5. The argument there needs no chart, and `f` has twelve simple zeros, so the branching is simple.
+
+### 10.2 Nine sheets, nine states
+
+Near a general point of the divisor of order `n` let `u` be the coordinate across it, so `u^n = e` is the function (times a unit).
+
+- For `e ≠ 0` there are `n` sheets in a circle. The turn permutes them, and no sheet is the first. This is the checker's remark.
+- For `e = 0`, on the divisor itself, the functions are `R[u]/(u^n)`. They have the basis `1, u, …, u^{n−1}`, and the dilation gives these the weights `0, 1, …, n−1`. **So the circle does open into a line, exactly at the divisor.** The line has a first state and stops by itself after `n`, because `u^n = 0`.
+
+These are the `n` layers of the multiplicity-`n` divisor. This is standard, and it holds for every `n`. So the order 9 of `x³` does give nine states, and the order 10 of `y⁵` ten. With a factor `t` per layer their weights add to `1 + t + … + t^{n−1}`, which is `t^{(n−1)/2}[n]` at `t = q²`. What stays open:
+
+1. **The step.** `t = q²` up to direction would be the page's thermal step, `q^{−2}` per unit of weight. But the weight here belongs to the dilation, which is the page's loop, and the loop carries no power of `q`. If one uses the thermal step itself, with `x = α`, `y = γ`, it also moves the points of the divisor. Then the weight of a layer depends on the coordinate: `x/y` and `y⁵/x³` both have order 1 across (3,2), and their thermal weights are 1 and −3. So no page gives `q²` per layer.
+2. **The centring** by `t^{−(n−1)/2}` is a choice.
+3. **The product.** `x³` and `y⁵` are two functions of the same `u`. The nine layers are a quotient of the ten. They are not two independent strands, and a product needs two.
+
+The spiral law "distance times `q` per full turn" is not needed for the count. It is a reading in the book, not a theorem.
+
+### 10.3 The last divisor and the sphere with three points removed
+
+For all coprime `p, m` the function `u = x^p/y^m` is a coordinate on the last divisor. Its marked points are 0 and ∞, where the neighbours cross, and 1, where the strand passes. So it is the kind of curve of `thrice-punctured-exceptional-divisor`. It is not the same sphere: with Klein's forms it is `P(V)/A_5`, and the page speaks of `P(V)` itself. The page's exchanges of the three points do not respect the orders. For `T(3,5)` the three cone points have orders 3, 5 and 2.
+
+One choice does go away. Because `pa − mb = ±1`, the same `u`, or its inverse, vanishes to order exactly one on each neighbour. So it is a coordinate across the neighbour, fixed by the condition that the strand sits at 1. No starting ray has to be chosen. This says nothing about the step, the centring or the side.
+
+### 10.4 For the thread on loops
+
+- The two orders belong to `x^p` and `y^m`, along the divisor with weights `(a, b)`: `pa` and `mb`. The braid's own polynomial `x^p − y^m` has the smaller of the two. They are weights of the one-parameter dilation `(r^a x, r^b y)` that belongs to the divisor.
+- Each divisor is a sphere. The curve `x = 0` meets only the end divisor (2,1), and `y = 0` only the end (1,1). They do not meet (3,2). Its two marked points are its crossings with the last divisor and with (1,1).
+- I attach nothing at those points. So the picture gives no pair of loops with `n` and `n + 1` states there.
