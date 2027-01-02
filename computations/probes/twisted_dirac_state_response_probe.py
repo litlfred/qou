@@ -191,3 +191,137 @@ if __name__ == "__main__" and "--hessian" in sys.argv:
         print("  Hessian eigenvalues:", [mp.nstr(x, 12) for x in sorted(ev)])
         evB = mp.eighe(BtB, eigvals_only=True)
         print("  B^T B eigenvalues:", [mp.nstr(x, 12) for x in sorted(evB)])
+
+
+# ---------------------------------------------------------------------------
+# General 2-dimensional simplicial complexes (no 3-cells): locality and refinement survey.
+# ---------------------------------------------------------------------------
+
+def build_general(verts, edges, faces, u):
+    """Twisted Hodge-Dirac operator on a 2-complex; edges (a,b) with a<b, faces (i,j,k) sorted."""
+    ei = {e: n for n, e in enumerate(edges)}
+    nV, nE, nF = len(verts), len(edges), len(faces)
+    vi = {v: n for n, v in enumerate(verts)}
+    def ph(a, b):
+        return u[(a, b)] if a < b else mp.conj(u[(b, a)])
+    d0 = mp.matrix(nE, nV)
+    for n, (a, b) in enumerate(edges):
+        d0[n, vi[b]] += u[(a, b)]
+        d0[n, vi[a]] += -1
+    d1 = mp.matrix(nF, nE)
+    for fn, (i, j, k) in enumerate(faces):
+        T = mp.mpc(1)
+        for (p, r) in [(i, j), (j, k), (k, i)]:
+            if p < r:
+                d1[fn, ei[(p, r)]] += T
+            else:
+                d1[fn, ei[(r, p)]] += -T * ph(p, r)
+            T = T * ph(p, r)
+    N = nV + nE + nF
+    D = mp.matrix(N, N)
+    for (M, o_in, o_out) in [(d0, 0, nV), (d1, nV, nV + nE)]:
+        for r in range(M.rows):
+            for c in range(M.cols):
+                D[o_out + r, o_in + c] += M[r, c]
+                D[o_in + c, o_out + r] += mp.conj(M[r, c])
+    return D
+
+
+def fluxes(edges, faces, alpha):
+    ei = {e: n for n, e in enumerate(edges)}
+    out = []
+    for (i, j, k) in faces:
+        s = 0
+        for (p, r) in [(i, j), (j, k), (k, i)]:
+            s += alpha[ei[(p, r)]] if p < r else -alpha[ei[(r, p)]]
+        out.append(s)
+    return out
+
+
+def complex_pillow():
+    # two triangles glued along their boundary: a sphere with 3 vertices, 3 edges, 2 faces
+    # faces must be distinct as cells; encode the second face by a fourth label glued? Use a
+    # subdivided pillow instead: the boundary of a triangular bipyramid (5 v, 9 e, 6 f).
+    V = [0, 1, 2, 3, 4]
+    F = [(0, 1, 3), (1, 2, 3), (0, 2, 3), (0, 1, 4), (1, 2, 4), (0, 2, 4)]
+    return V, F
+
+
+def complex_tetra():
+    return [0, 1, 2, 3], [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]
+
+
+def complex_octahedron():
+    # vertices 0,1 poles; 2,3,4,5 equator
+    eq = [2, 3, 4, 5]
+    F = []
+    for k in range(4):
+        a, b = eq[k], eq[(k + 1) % 4]
+        F.append(tuple(sorted((0, a, b))))
+        F.append(tuple(sorted((1, a, b))))
+    return [0, 1, 2, 3, 4, 5], F
+
+
+def complex_tetra_subdivided():
+    # midpoint subdivision of each face of the tetrahedron: 4 + 6 = 10 vertices, 16 faces
+    base = [(0, 1, 2), (0, 1, 3), (0, 2, 3), (1, 2, 3)]
+    mid = {}
+    nxt = 4
+    for a, b in itertools.combinations(range(4), 2):
+        mid[(a, b)] = nxt
+        nxt += 1
+    def m(a, b):
+        return mid[(min(a, b), max(a, b))]
+    F = []
+    for (i, j, k) in base:
+        mij, mjk, mik = m(i, j), m(j, k), m(i, k)
+        for f in [(i, mij, mik), (j, mij, mjk), (k, mik, mjk), (mij, mjk, mik)]:
+            F.append(tuple(sorted(f)))
+    return list(range(nxt)), F
+
+
+def edges_of(F):
+    E = set()
+    for (i, j, k) in F:
+        E |= {(i, j), (j, k), (i, k)}
+    return sorted(E)
+
+
+def survey(name, V, F, ndirs=4):
+    E = edges_of(F)
+    t = mp.mpf(10) ** -12
+    def W_of(alpha, drop):
+        u = {e: mp.exp(mp.mpc(0, 1) * alpha[n]) for n, e in enumerate(E)}
+        D = build_general(V, E, F, u)
+        ev = sorted(mp.re(x) for x in mp.eighe(D * D, eigvals_only=True))
+        return ev, mp.mpf(1) / 2 * mp.fsum(mp.log(x) for x in ev[drop:])
+    ev0, _ = W_of([0] * len(E), 0)
+    nz = sum(1 for x in ev0 if abs(x) < mp.mpf(10) ** -30)
+    _, w0 = W_of([0] * len(E), nz)
+    chi = len(V) - len(E) + len(F)
+    print(f"\n{name}: V={len(V)} E={len(E)} F={len(F)} chi={chi}; zero modes at flat = {nz}")
+    Ks = []
+    for dn in range(ndirs):
+        # deterministic, non-symmetric directions
+        v = [mp.mpf((7 * (n + 1) * (dn + 2)) % 11 - 5) / 5 for n in range(len(E))]
+        th = fluxes(E, F, v)
+        s2 = mp.fsum(x ** 2 for x in th)
+        if s2 == 0:
+            continue
+        evt, wt = W_of([t * x for x in v], nz)
+        lifted = [x for x in evt[:nz]]
+        K = (wt - w0) / t ** 2 / s2
+        Ks.append(K)
+        print(f"  direction {dn}: sum theta^2 = {mp.nstr(s2, 8)}, K = {mp.nstr(K, 15)}, "
+              f"largest of the {nz} lowest eigenvalues / t^2 = {mp.nstr(max(abs(x) for x in lifted) / t**2, 5)}")
+    if Ks:
+        spread = max(Ks) - min(Ks)
+        print(f"  K spread over directions = {mp.nstr(spread, 5)}  ({'local' if spread < mp.mpf(10)**-15 else 'NOT local'})")
+
+
+if __name__ == "__main__" and "--survey" in sys.argv:
+    mp.mp.dps = 40
+    for nm, fn in [("tetrahedron boundary", complex_tetra), ("bipyramid", complex_pillow),
+                   ("octahedron", complex_octahedron), ("tetrahedron, faces subdivided", complex_tetra_subdivided)]:
+        Vv, Ff = fn()
+        survey(nm, Vv, Ff)

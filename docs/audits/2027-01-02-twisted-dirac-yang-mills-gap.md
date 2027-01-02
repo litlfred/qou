@@ -128,3 +128,22 @@ Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../compu
 - The heat time of `q-heat-kernel-spectral-decomposition` is a free parameter, and that page is not about 𝒟 (§2).
 - The weighting "𝒟² = r^{N−1}[N]" was not found on a page, and the coordinator withdrew it.
 - **So the Koszul reading of lead D needs one further datum, a degree weight t with |t| < 1/q.** This is stated as the outcome of a search, not as a proof that no such weight exists.
+
+## 10. Lead D: locality and refinement without the tetrahedral symmetry (coordinator's step 1)
+
+**Method.** Probe mode `--survey` (mpmath, 40 digits; step t = 10⁻¹²). Complexes are 2-dimensional simplicial spheres, twisted as before, with the response W = log|det′ 𝒟|. For four deterministic, non-symmetric directions v of the edge phases it computes K = (W(tv) − W(0))/(t²·Σ_f θ_f²). **A local kernel (∝ BᵀB) gives the same K in every direction.**
+
+| Complex | V, E, F | Zero modes (flat, and at flux) | K over four directions | Local? |
+|---|---|---|---|---|
+| tetrahedron boundary | 4, 6, 4 | 2, 2 | −0.0625 in all four (spread 2·10⁻¹⁶) | yes, forced by symmetry |
+| triangular bipyramid | 5, 9, 6 | 2, 2 | −0.0551 … −0.0667 | **no** |
+| octahedron | 6, 12, 8 | 2, 2 | −0.0498 … −0.0768 | **no** |
+| tetrahedron with each face subdivided into 4 | 10, 24, 16 | 2, 2 | −0.0861 … −0.0916 | **no** |
+
+**Findings.**
+- **Away from the tetrahedron the response of the state is not local.** It is not a multiple of Σ_f θ_f², so it is not a Wilson-type term with one coefficient per face. This holds even on the octahedron, whose symmetry does not force a single quadratic form on its larger flux space.
+- **The size changes under refinement.** The coefficient is 1/16 on the tetrahedron boundary, and about 0.086–0.092, depending on the direction, after one subdivision of its faces. By the coordinator's criterion, a coefficient that changes with the subdivision is not a constant of the model. **This rests on one refinement step**; a sequence of subdivisions was not computed.
+- **Zero modes.** Two on every complex here, because χ = 2, and none is lifted by the flux, so W stays analytic on these spheres. The torus is the known case where modes lift (§5).
+- **What lead D gives, then.** A response of the state to the connection exists and is fixed by the complex, with no free number on these spheres. But it is non-local and depends on the complex, so it does not yield a single coupling constant without a further rule that fixes the complex.
+
+**Still open (coordinator's steps 2 and 3):** whether the book fixes the transport paths for 3-cells, and non-abelian holonomies. No comparison with a measured number.
