@@ -27,7 +27,8 @@ rules had been sketched by hand first; no value of a coupling had been computed.
    root of unity there is a Standard Model with this `q` and this `u`. Roots of unity are excluded, so "every unit" is too
    strong by exactly that. No function of `q` gives `u`.
 2. **No rule inside the universe passes the test for left-handed particles.** The left neutrino and the left electron are one
-   object, so a rule that uses only morphisms gives them one number. For right-handed particles the curl of the line does pass.
+   object, so a rule that uses only morphisms gives them one number. For right-handed particles the line's
+   factor in the curl, taken alone, passes to first order; the full curl of a right-handed quark also holds `θ_W`.
 3. **Two rules pass** (B and C). Both need more than the axioms: a choice of the neutral direction. In both the common
    factor is free, for C because `u` is. So nothing was evaluated, and by these rules the axioms do not determine the
    fine-structure constant.
@@ -42,7 +43,7 @@ substitutions into it. Take strands of any degrees, lines, and a vacuum with a c
 |---|---|
 | A vertex is additive over composites. If it vanishes on `h`, it is a vertex on `A` modulo `h`, and only one | Lean, `vertex_through_quotient` |
 | One weight and one line, `h` with coprime entries: the vertex is `det(h, x)` times one constant. Several weights and lines leave several neutral photons, one for each rank of `A/h` | Lean, `vertex_rank_two`; the last clause by hand |
-| Any symmetric exchange `(a, m; m, b)`, minus its part along `h`, is `(ab - m²) det(h, x) det(h, y)` | Lean, `screened_rank_two` |
+| Any symmetric exchange `(a, m; m, b)`, minus its part along `h`, is `(ab - m²) det(h, x) det(h, y)` divided by the exchange of `h` with itself, `a h₁² + 2m h₁h₂ + b h₂²`, which must be a unit | Lean, `screened_rank_two`, in the form multiplied by the exchange of `h` with itself |
 | A vertex equal on the `k` letters of a strand with trivial volume is zero on them, up to `k`-torsion. A rule made from morphisms sees only the lines | Lean, `blind_to_weights`; that morphisms are equal on the letters is by hand |
 | The crossing of a line with itself can be changed by any unit in any model with a charge, leaving charge 0 alone | on main, `LineCrossing` |
 | A state with its antimatter partner has total charge 0. The two loops are equal and add to `2 f(x)²`; the exchange between the two is `-2 f(x)²` | Lean, `pair_total`, `pair_loops` |
@@ -62,7 +63,7 @@ pair is neutral. Which loops are meant has to be said; the ratio `Q²` belongs t
 | For units `s`, `u` of a field, no root of unity: W0, W1, the strand axioms for `V` and `W`, and S0 to S2 in the form `Axioms`, with `q = s⁶` and `β_{L,L} = u` | Lean, `exists_standardModel_line` |
 | An elementary line has `u^m ≠ 1` for `m > 0`, so the condition is necessary | Lean, `line_infinite_order` |
 | For every proposed function `f`, some model over the same field has `u ≠ f(q)` | Lean, `no_function_of_q` |
-| The right-handed electron, `Λ²V ⊗ L^(6k)`, crosses itself by `u^(36 k²)` | Lean, in `exists_standardModel_line` |
+| The antiparticle of the right-handed electron, `Λ²V ⊗ L^(6k)` with `Q = 1`, crosses itself by `u^(36 k²)`, as the electron `L^(-6k)` does. | Lean, in `exists_standardModel_line` |
 | Any model can be rescaled: `u` becomes `u v`, nothing of charge 0 changes | on main, `MathlibExt.LineCrossing` |
 
 - **May `L` share `q`?** Yes. `u = s`, `u = s⁶` or any other power is allowed. It is a choice, not a consequence.
@@ -80,7 +81,7 @@ pair is neutral. Which loops are meant has to be said; the ratio `Q²` belongs t
 
 ## Step 2: each particle
 
-**The Koszul direction does not see the charge.** Attaching `L^m` multiplies the crossing and its two eigenvalues by the same
+**The Koszul direction does not see the charge.** Attaching `L^m` multiplies the crossing and all its eigenvalues by the same
 unit `u^(m²)` (times `r^m`, if `L` goes around the strand by a root `r`), so the kernels, and with them the symmetric and exterior powers and the row, are unchanged (by hand; the
 exterior powers are in Lean on main, `chargedExterior`). On a row of `n` copies of a
 single state a one-photon vertex is the number `n Q`. On a doublet it differs from state to state, but the Koszul maps keep the charge, so it
@@ -105,9 +106,11 @@ The row 1, 6, 15, … uses that `V` and `W` have one `q` (S0) and, for its lengt
 
 **Rule A fails.** It gives both members of a doublet one value: neutrino and electron, up and down, proton and neutron. This is not
 a fault of the curl. The left doublet has only the scalars as endomorphisms, so every closed diagram drawn from morphisms of the
-universe gives one number for both members. An additive vertex of that kind which vanishes on the neutrino vanishes on both
+universe gives one number for both members. For `W ⊗ V ⊗ L^m` the line drops out, and by duality and independence the processes are `End W ⊗ End V`,
+the numbers (by hand). An additive vertex of that kind which vanishes on the neutrino vanishes on both
 electrons (Lean, `blind_vertex`). On the right-handed particles the factor of the line is `u^(36 k² Q²)`. To first order,
-`u = 1 + ε` with `ε² = 0`, it is `1 + 36 k² Q² ε` (Lean, `first_order`), so there the test is met, with the free factor `ε`.
+`u = 1 + ε` with `ε² = 0`, it is `1 + 36 k² Q² ε` (Lean, `first_order`), so the line's factor meets the test there, with the free
+factor `ε`. The full curl does so only for the right-handed electron, since that of a quark also holds `θ_W`.
 
 **Rule B passes.** A vertex that is additive over composites and zero on the neutrino is a multiple of `Q` (Lean,
 `vertex_of_neutral_neutrino`), and the whole table follows, composites included (Lean, `table`). So the test holds three things:
@@ -121,7 +124,8 @@ That a crossing is an exchange to first order, and that the vacuum has the charg
 
 **No exact version.** One might ask for a universe after the breaking, with one line of charge `Q`. The crossings of `T` and `Y` pass to that
 quotient only if the charge of the vacuum goes around everything trivially, and this forces `p = 1`, where `p` is the crossing factor of
-`T`, and `c³ = 1` for that of `Y` (Lean, `no_charge_quotient`). Both are excluded by S0. So rule C is first order only.
+`T`, and `c³ = 1` for that of `Y` (Lean, `no_charge_quotient`). Both are excluded by S0. The lemma takes for the
+crossing of `T` only its diagonal part, `p^(t t')`. So rule C is first order only.
 
 ## A charge line and any strand
 
@@ -172,7 +176,7 @@ The curl fails for a reason that holds for any strands.
 - **If the processes are numbers**, as for an elementary strand, one number serves all states and no symmetry is needed (Lean, `one_number`).
   The two letters of a doublet are vectors of the fibre and not morphisms from the vacuum. For them it follows because the transcription is linear: a
   process `r · id` acts on the fibre by `r` (by hand).
-- **A chosen state `h` separates.** On two letters the volume `vol(h, x)` is zero only on the multiples of `h` (Lean, `direction_separates`). This is
+- **A chosen state `h` separates.** On two letters the volume `vol(h, x)` is zero only on the multiples of `h`, if an entry of `h` is a unit (Lean, `direction_separates`). This is
   the `det(h, x)` of the general rule. So the Higgs datum is what tells the neutrino from the electron, up from down, and, in a doublet of
   nucleons, proton from neutron.
 - **What the lemma does not say.** It does not exclude rules that add a choice, and it does not say that the choice must be the Higgs. Any chosen direction
@@ -185,7 +189,7 @@ In rule C let `a` and `b` be the exchanges of weight and line charge, and `(a + 
 - **They are two.** One is the scale of the action: multiplying `a` and `b` by `t` multiplies `e` by `t` (Lean, `factor_scales`). The other is the ratio
   of `a` to `b`, which the crossing `u` of the line carries: with `a` kept, `e` still takes every value with `a - e` a unit (Lean, `factor_free`).
   Fixing one leaves the other. The normalisation of the action alone therefore does not fix the factor.
-- No value is computed.
+- No value of a coupling is computed.
 
 **Named candidate: one action, one trace over the states.** This is a candidate premise, not an assumption of the book, and no axiom implies it. It says
 that the weight and the line get their exchanges from one action, with one scale `f` and one trace over the states.
@@ -196,7 +200,8 @@ that the weight and the line get their exchanges from one action, with one scale
 | What follows | `1/e = f (Σ T² + Σ Y²)` (Lean, `factor_of_one_trace`), and this is `f Σ Q²` for any strands, since the mixed sum `Σ T Y` over all exterior states is zero: the weights of a strand add to zero and the line charge is the same on its letters (from `sum_mul_exterior`; the last step by hand) |
 | What it leaves free | `f`, the scale of the action |
 | What must be said with it | Which states are traced. With antimatter `Σ Q²` doubles, so the same `e` needs half the `f`. Only the product `f Σ Q²` has a meaning by itself |
-| In the corpus | `rem:weak-mixing-angle-what-is-missing` also treats one trace action as a further premise |
+| Its ratio is a known value | Per generation over the 32 states `Σ T² = 4`, `Σ Y² = 20/3`, `Σ Q² = 32/3`. So `b/a = 3/5` and `e/a = 3/8`, the value of SU(5) |
+| In the corpus | `rem:weak-mixing-angle-what-is-missing` gets `3/8` from this premise. The quantum trace does not weigh the states equally for `q ≠ 1`, so the candidate needs the classical trace |
 
 ## One scale for the charged strands
 
@@ -204,14 +209,21 @@ The two-strands session proposed a premise that ties `u` to `q`: the charged str
 scale. Checked against the explicit model, whose scales are `r_V = s⁻³` and `r_W = s⁻²` with `q = s⁶`:
 
 - the three scales agree exactly if `s = u^(5k²)` (Lean, `one_scale_iff`), and then `q = u^(30k²)`;
+- with full turns alone, which need no choice of a scale for a crossing between two different strands, the condition is `s² = u^(10k²)`. It fixes `s`
+  up to sign, and `q = u^(30k²)` still follows (by hand);
 - such a Standard Model exists for every unit `u` of a field that is not a root of unity (Lean, `exists_standardModel_one_scale`).
 
-So the premise is consistent with the axioms and not implied by them. The charge unit `k` stays free in it, and so does the scale of the action.
+So the premise is consistent with the axioms and not implied by them. The charge unit `k` stays free in it, but drops out of rule C (found by the two-strands session, by
+hand, and checked here): `T` crosses by `q^(2TT')` and the line by `u^(36k² YY') = q^((6/5) YY')`, so `b/a = 3/5` and `e/a = 3/8` for every `k`. This is the ratio of the
+named candidate above. It is not new: `rem:weak-mixing-angle-what-is-missing` gets `r = 3/5` and `3/8` from its one-channel premise, which also asks one scale of all pairs
+and calls it a reading, not derived. What stays free in both is the step from a crossing to a coupling, the scale of the action.
 
 ## Which object is the photon
 
-`γ(φ)` in `H₃` is the wrong object for the line. A Hecke generator acts on copies of a line by `q` or `-q⁻¹` and nothing else (Lean,
-`hecke_on_line`), whatever the charge, so `γ(φ)` gives the neutrino and the right-handed electron numbers that do not carry `Q`.
+`γ(φ)` in `H₃` does not see the charge of the line, if its weights `φ` are the same for all particles. A Hecke generator acts on copies of a line by `q` or
+`-q⁻¹` and nothing else (Lean, `hecke_on_line`), whatever the charge, so `γ(φ)` is a number without `Q` on the right-handed electron. On three strands `V ⊗ L^(-3k)` it is
+an operator, and the same one for neutrino and electron. This reads the generators as crossings rescaled to the eigenvalues `q` and `-q⁻¹`. Weights that depend on the
+particle could carry `Q`, and `def:photon` does not exclude them.
 Acting by the crossing itself, not rescaled, it would need `q² = 1` already on the empty strand (Lean, `hecke_on_vacuum`).
 In the universe the coaction into the aether is a vertex for every object, and for a line it does carry the charge; but it belongs to `Y` and
 to the whole triplet, not to `Q`. No definition is proposed.

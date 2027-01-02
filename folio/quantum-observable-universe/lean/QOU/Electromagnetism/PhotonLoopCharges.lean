@@ -89,7 +89,7 @@ theorem factor_free {R : Type*} [CommRing R] (a e : R) (h : IsUnit (a - e)) : �
   · linear_combination (-b) * hv - v * hb
 
 /-- **The crossings do not pass to the quotient by the charge of the vacuum.** Let `(t, y)` and `(t', y')` go around each
-other by `p ^ (t t') c ^ (y y')`. If the charge `(-1, 3)` of the vacuum goes around every state trivially, then `p = 1`
+other by `p ^ (t t') c ^ (y y')`; for `V` this is the diagonal part of the crossing. If the charge `(-1, 3)` of the vacuum goes around every state trivially, then `p = 1`
 and `c ^ 3 = 1`. -/
 theorem no_charge_quotient {G : Type*} [CommGroup G] (p c : G)
     (h : ∀ t y : ℤ, p ^ (-1 * t) * c ^ (3 * y) = 1) : p = 1 ∧ c ^ 3 = 1 := by

@@ -10,7 +10,7 @@ quantum observable universe with the axioms of the Standard Model in which both 
 crosses itself by `u`. So nothing relates `u` to `q`, and `u = s` or any power of it is allowed too. The one condition on `u`
 is that it is not a root of unity, and `line_infinite_order` shows that it is necessary.
 
-The right-handed electron is the state at the position `(0, 2)`, two weak strands in their volume and the line to the power `6 k`.
+The antiparticle of the right-handed electron is the state at the position `(0, 2)`, two weak strands in their volume and the line to the power `6 k`.
 It crosses itself by `u ^ (36 k ^ 2)`.
 
 `no_function_of_q`: no function of `q` gives the crossing of the line in every model, even over one field.
@@ -49,7 +49,7 @@ variable {K : Type u₀} [CommRing K]
 
 /-- **The Standard Model with a free line.** For units `s` and `u` of a field, neither a root of unity, there is a quantum observable
 universe with fundamental strands and the axioms of the Standard Model in which both strands have `q = s ^ 6`, the line crosses
-itself by `u`, and the right-handed electron, the state at `(0, 2)`, crosses itself by `u ^ (6 k) ^ 2`. -/
+itself by `u`, and the antiparticle of the right-handed electron, the state at `(0, 2)`, crosses itself by `u ^ (6 k) ^ 2`. -/
 theorem exists_standardModel_line (hK : IsField K) (s u : Kˣ) (hs : ∀ m : ℕ, 0 < m → (s : K) ^ m ≠ 1)
     (hu : ∀ m : ℕ, 0 < m → (u : K) ^ m ≠ 1) {k : ℤ} (hk : k ≠ 0) :
     ∃ D : UniverseDatum K, Observability D.model ∧
