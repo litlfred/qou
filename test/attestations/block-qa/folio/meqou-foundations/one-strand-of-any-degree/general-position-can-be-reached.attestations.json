@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/general-position-can-be-reached",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/general-position-can-be-reached"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c9cf8afa9ef",
+          "ts": "13fd9fd04063",
+          "lean": "0fb73df40aa1",
+          "lean_statement": "76e91068f015"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0677441330dddf23eb830fb3eb1d7763e11979c9",
+        "evidence": "Independent reader, 2027-01-02: compared statement, index ranges, bases and proof with Colouring.general_iff, every_colouring_solves, mat_pos and Matrices.Pos; they agree. Own exact search modulo 2^61-1 at 6426 crossings, k = 2 to 5, both signs: general position reached in all 6004 with nonzero vectors, and in none of 422 with a zero vector. Five small rewordings made afterwards as suggested. By hand, and so marked: that a representation of the link group gives the matrices, and the remarks."
+      }
+    ]
+  }
+}

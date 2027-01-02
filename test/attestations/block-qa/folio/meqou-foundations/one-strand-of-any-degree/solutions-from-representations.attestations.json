@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "6350e56444134451b3c1e9e4c7f8bbfa638c0642",
         "evidence": "Independent reader, 2027-01-02, stronger version: compared statement, general position and proof with Colouring, Colouring.General, Cell.ofChain and colouring_peak (any unit determinant, two column coordinates and two differences not asked for); they agree. Findings (credit to Yoon for k = 2, symmetric square over the complex numbers) are fixed after the review as suggested."
+      },
+      {
+        "field_hash": {
+          "md": "013c0da12e64",
+          "ts": "7c851429f8b8",
+          "lean": "d2b741acb2e7",
+          "lean_statement": "f315bd6771d1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0677441330dddf23eb830fb3eb1d7763e11979c9",
+        "evidence": "Independent reader, 2027-01-02: the sentence on general position now points to the theorem that it can be reached over an infinite field; agrees with Lean. The Lean file changed only by splitting lemmas (statements of Colouring, General, colouring_peak unchanged). The rest was reviewed earlier the same day."
       }
     ]
   }

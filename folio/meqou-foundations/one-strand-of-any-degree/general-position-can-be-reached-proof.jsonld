@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-general-position-can-be-reached",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:general-position-can-be-reached",
+  "kind": "proof",
+  "title": "Proof that general position can be reached",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-general-position-can-be-reached"
+  ],
+  "text": "general-position-can-be-reached-proof.md",
+  "provenance": "authored"
+}

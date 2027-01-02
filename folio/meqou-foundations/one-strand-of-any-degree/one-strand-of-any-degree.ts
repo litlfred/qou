@@ -128,6 +128,8 @@ export default chapter({
         "solutions-from-representations-proof",
         "all-solutions-come-from-representations",
         "all-solutions-come-from-representations-proof",
+        "general-position-can-be-reached",
+        "general-position-can-be-reached-proof",
         "figure-eight-in-degree-three",
         "figure-eight-in-degree-three-proof",
         "trefoil-in-degree-three",

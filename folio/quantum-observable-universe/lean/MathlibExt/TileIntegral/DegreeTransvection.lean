@@ -62,22 +62,43 @@ noncomputable def μ (a : ℕ) : R := lead M.g a * (pair M.g M.ξ M.m a - M.c)
 /-- The second mixed sequence. -/
 noncomputable def κ (a : ℕ) : R := lead M.g a * (M.d - pair M.g M.η M.p a)
 
-variable {M} (h : M.Good)
+variable {M}
+
+theorem lead_gr {a : ℕ} (hl : IsUnit (lead M.g a)) (hb : IsUnit (lead M.gb a)) :
+    lead M.g a * lead M.gr a = lead M.gb a * lead M.gt a + M.μ a * M.κ a := by
+  rw [gr, lead_add _ _ hb, gt, lead_add _ _ hl]
+  have e : lead M.gb a = lead M.g a * (1 + pair M.g M.ξ M.p a) := lead_add _ _ hl
+  have e' := pair_add M.ξ (M.η + M.d • M.ξ) M.p (M.m + M.c • M.p) hl hb
+  rw [← gb] at e'
+  simp only [pair_add_right (g := M.g), pair_smul_right (g := M.g), pair_add_left (g := M.g), pair_smul_left (g := M.g)] at e'
+  rw [μ, κ, e]
+  linear_combination (lead M.g a) ^ 2 * e' + (lead M.g a) ^ 2 * (1 + pair M.g M.ξ M.p a) * M.cd
+
+/-- The coordinates of the covector between below and right. -/
+theorem coord_br {a : ℕ} (hl : IsUnit (lead M.g a)) (hb : IsUnit (lead M.gb a)) :
+    lead M.g a * (lead M.gb a * cov M.gb (M.η + M.d • M.ξ) a) =
+      lead M.gb a * (lead M.g a * cov M.g M.η a) + M.κ a * (lead M.g a * cov M.g M.ξ a) := by
+  have e := cov_add M.ξ (M.η + M.d • M.ξ) M.p hl hb
+  rw [cov_add_left _ _ (g := M.g), cov_smul_left, pair_add_left, pair_smul_left] at e
+  rw [κ, gb, lead_add _ _ hl]
+  linear_combination (lead M.g a) ^ 2 * e
+
+/-- The coordinates of the covector between above and right. -/
+theorem coord_tr {a : ℕ} (hl : IsUnit (lead M.g a)) (ht : IsUnit (lead M.gt a)) :
+    lead M.g a * (lead M.gt a * cov M.gt (M.ξ + M.c • M.η) a) =
+      lead M.gt a * (lead M.g a * cov M.g M.ξ a) - M.μ a * (lead M.g a * cov M.g M.η a) := by
+  have e := cov_add M.η (M.ξ + M.c • M.η) M.m hl ht
+  rw [cov_add_left _ _ (g := M.g), cov_smul_left, pair_add_left, pair_smul_left] at e
+  rw [μ, gt, lead_add _ _ hl]
+  linear_combination (lead M.g a) ^ 2 * e
+
+variable (h : M.Good)
 include h
 
 theorem step {a : ℕ} (ha : a < k) (x y : ℕ → R) : lead M.g a * (lead M.g (a + 1) * pair M.g x y (a + 1)) =
     lead M.g (a + 1) * (lead M.g a * pair M.g x y a) + (lead M.g a * cov M.g x a) * (lead M.g a * vec M.g y a) := by
   rw [lead_succ (h.l a ha.le)]
   linear_combination (lead M.g a) ^ 2 * pair_succ x y (h.l a ha.le) (h.l (a + 1) ha)
-
-theorem lead_gr {a : ℕ} (ha : a ≤ k) : lead M.g a * lead M.gr a = lead M.gb a * lead M.gt a + M.μ a * M.κ a := by
-  rw [gr, lead_add _ _ (h.b a ha), gt, lead_add _ _ (h.l a ha)]
-  have e : lead M.gb a = lead M.g a * (1 + pair M.g M.ξ M.p a) := lead_add _ _ (h.l a ha)
-  have e' := pair_add M.ξ (M.η + M.d • M.ξ) M.p (M.m + M.c • M.p) (h.l a ha) (h.b a ha)
-  rw [← gb] at e'
-  simp only [pair_add_right (g := M.g), pair_smul_right (g := M.g), pair_add_left (g := M.g), pair_smul_left (g := M.g)] at e'
-  rw [μ, κ, e]
-  linear_combination (lead M.g a) ^ 2 * e' + (lead M.g a) ^ 2 * (1 + pair M.g M.ξ M.p a) * M.cd
 
 /-- **The chain of a crossing of two maps `1 + v x`.** -/
 noncomputable def chain : Local R k where
@@ -96,7 +117,7 @@ noncomputable def chain : Local R k where
   p a := lead M.gb a * vec M.gb (M.m + M.c • M.p) a
   q a := lead M.gt a * vec M.gt (M.p + M.d • M.m) a
   lr a ha := by
-    rw [toU_val (h.l a ha), toU_val (h.b a ha), toU_val (h.r a ha), toU_val (h.t a ha)]; exact lead_gr h ha
+    rw [toU_val (h.l a ha), toU_val (h.b a ha), toU_val (h.r a ha), toU_val (h.t a ha)]; exact lead_gr (h.l a ha) (h.b a ha)
   eb a ha := by
     rw [Units.val_mul, toU_val (h.l a ha.le), toU_val (h.l _ ha), toU_val (h.b a ha.le), toU_val (h.b _ ha), toU_val (h.lb a ha), gb,
       lead_add _ _ (h.l a ha.le), lead_add _ _ (h.l _ ha)]
@@ -113,18 +134,12 @@ noncomputable def chain : Local R k where
     linear_combination -step h ha M.η M.p
   hbr a ha := by
     simp only [Units.val_mul]
-    rw [toU_val (h.l a ha.le), toU_val (h.b a ha.le), toU_val (h.lb a ha), toU_val (h.lt a ha), toU_val (h.br a ha), κ]
-    have e := cov_add M.ξ (M.η + M.d • M.ξ) M.p (h.l a ha.le) (h.b a ha.le)
-    rw [cov_add_left _ _ (g := M.g), cov_smul_left, pair_add_left, pair_smul_left] at e
-    rw [gb, lead_add _ _ (h.l a ha.le)]
-    linear_combination (lead M.g a) ^ 2 * e
+    rw [toU_val (h.l a ha.le), toU_val (h.b a ha.le), toU_val (h.lb a ha), toU_val (h.lt a ha), toU_val (h.br a ha)]
+    exact coord_br (h.l a ha.le) (h.b a ha.le)
   htr a ha := by
     simp only [Units.val_mul]
-    rw [toU_val (h.l a ha.le), toU_val (h.t a ha.le), toU_val (h.lb a ha), toU_val (h.lt a ha), toU_val (h.tr a ha), μ]
-    have e := cov_add M.η (M.ξ + M.c • M.η) M.m (h.l a ha.le) (h.t a ha.le)
-    rw [cov_add_left _ _ (g := M.g), cov_smul_left, pair_add_left, pair_smul_left] at e
-    rw [gt, lead_add _ _ (h.l a ha.le)]
-    linear_combination (lead M.g a) ^ 2 * e
+    rw [toU_val (h.l a ha.le), toU_val (h.t a ha.le), toU_val (h.lb a ha), toU_val (h.lt a ha), toU_val (h.tr a ha)]
+    exact coord_tr (h.l a ha.le) (h.t a ha.le)
   hp a ha := by
     rw [toU_val (h.l a ha.le), toU_val (h.b a ha.le), μ]
     have e := vec_add M.ξ M.p (M.m + M.c • M.p) (h.l a ha.le) (h.b a ha.le)

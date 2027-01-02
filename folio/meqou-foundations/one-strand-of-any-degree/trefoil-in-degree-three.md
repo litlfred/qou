@@ -13,4 +13,4 @@ $$
 $$
 both of determinant $1$.
 
-So a colouring by transpositions, which has a finite group as image and no hyperbolic structure behind it, can also give a solution. For other links we have not checked general position. [Transvections give other solutions](#prop:figure-eight-in-degree-three), where the product of the states is $1$. [These two are cases of one theorem](#thm:all-solutions-come-from-representations), which has all solutions.
+So a colouring by transpositions, which has a finite group as image and no hyperbolic structure behind it, can also give a solution. [Over an infinite field every such colouring of every link gives one](#thm:general-position-can-be-reached). [Transvections give other solutions](#prop:figure-eight-in-degree-three), where the product of the states is $1$. [These two are cases of one theorem](#thm:all-solutions-come-from-representations), which has all solutions.
