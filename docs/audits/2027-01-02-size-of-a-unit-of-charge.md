@@ -22,3 +22,66 @@ Rules: I compute each for general d and e, and then for the Standard Model.
 If N3 fails, the verdict is: *alpha is an input of the model and cannot be derived from this action*.
 No form is compared with 1/alpha. The numbers 9 and 10 play no role.
 Known before: the sum of squares 4/3 for the charges of the five letters.
+
+## 2. Answer in short
+
+**The size is not supplied. With the book's own action, alpha is an input of the model.**
+
+- The state space supplies the *ratios* between charges, and a natural sum of squares (Q,Q).
+- The size needs one more number: the coefficient in front of the photon's own term. The book's action has no such term, and nothing in the book fixes its coefficient if it is added.
+
+## 3. The list
+
+Charges: 1/(d−1) on d − 1 letters of V, 0 on the last one, −1/e on the letters of W. n = d + e ≥ 3.
+
+| Form | General d, e | Standard Model | Supplied without a choice? |
+|---|---|---|---|
+| The letters alone, (Q,Q) | 1/(d−1) + 1/e | 4/3 | Up to an overall factor |
+| F-a, all states | 2^(n−2) (Q,Q) | 32/3 | Up to an overall factor: which states are counted |
+| F-a, even part (one generation) | 2^(n−3) (Q,Q) | 16/3; three generations 16 | The same |
+| F-b, category trace | two values, one for each side of the trace | (q+1)²(4q⁴−3q³+7q²+3q+1)/(9q³) for one generation, and its image under q → 1/q | **No** |
+| F-c, full turn | exponent 2ab/(Q,Q) | 3ab/2 | Only with the premise that all charged strands cross with one scale (#22840) |
+| F-d, curvature squared in tr D⁴ | c₄ q⁻⁴ times a trace of Q² | the same | **No**, c₄ is free, see section 4 |
+| F-e, weights q^(2k) on g generations | F-a times q^(g−1)[g] | factor q²[3] | Only with that weight as a premise |
+
+- **Why F-b has two values.** The electric charge contains the difference between the two letters of V. This is not a process of the category, so the trace of Q² depends on the side on which one closes the strands. Only the line charge has a trace without this choice.
+- **F-a is the same for all charges up to one factor.** So it gives ratios, such as the weak share 3/8 already in the book, and not a size.
+- **On D itself.** The book's operator acts on the object A and not on one generation. Taking the trace over a generation in F-d is one more premise.
+
+Exact check: `docs/audits/scripts/unit_of_charge_check.py`. The general formulas are checked for d = 2, 3, 4 and e = 1 to 4. By hand: in the sum over all subsets each letter occurs in half of them and each pair in a quarter, so the sum of squares is 2^(n−2) [(Q,Q) + (sum of Q)²], and the sum of Q is 0.
+
+## 4. Is the coefficient fixed by the book?
+
+- **N2 fails.** The canonical action contains tr D², which is linear in the curvature. The first term quadratic in it is q⁻⁴ tr(X⁴) in tr D⁴, and tr D⁴ is not part of the action (`prop:qou-canonical-action`, `rem:dirac-power-expansion-action-terms`).
+- **N3 fails.** If tr D⁴ is added, its coefficient c₄ is a new free number. This is already the finding of `2027-01-02-quartic-canonical-action-proposal.md`, section 0. The weight q⁻⁴ comes with the operator and is fixed; c₄ is not.
+- **c₄ cannot be hidden in the field.** The line is carried a whole number of times, so the charges are fixed numbers and the field cannot be rescaled. With kinetic coefficient c and norm N, two sources exchange j²/(cN). Every positive value is reached by exactly one c.
+- **The other two places do not fix it either.**
+  - *Spectral action* (item 5 of `thm:generic-qou-completeness`): the corresponding coefficient carries the moment f₀ of the cut-off function, which is an input.
+  - *N64*: the quadratic gauge action is assumed, and its dimensionless couplings must lie in the vacuum ring. This restricts the value and does not choose it.
+- **N4 is not the obstacle.** In four dimensions the coefficient has no unit, so no length or area has to be chosen for the leading term. Only the shape of a lattice cell enters.
+
+## 5. Are the contributions of the states a finite sum?
+
+- **Over generations: yes**, because there are finitely many states. With the weight q^(2k) the sum is q^(g−1)[g].
+- **Over an unlimited clock: no** in the book's range q > 1. The sum of q^(2k) converges only for q < 1, where it is 1/(1 − q²).
+- In both cases the sum multiplies the free coefficient. It does not replace it.
+
+## 6. Verdict
+
+| Test | Result |
+|---|---|
+| N1 | Holds only up to an overall factor (F-a) |
+| N2 | Fails |
+| N3 | Fails |
+| N4 | Not an obstacle |
+
+**Alpha is an input of the model and cannot be derived from this action.** This is about the action as written. It does not exclude another rule that fixes the coefficient.
+
+**What such a rule would have to do.** In this list only F-c ties the size of a charge to q and has no free coefficient. It needs two premises that are not derived: one scale for all crossings, and that a full turn *is* the exchange of a photon. The second is the step named as open in #22840 and in `rem:weak-mixing-angle-what-is-missing`.
+
+## 7. Literature
+
+- A. H. Chamseddine and A. Connes, Comm. Math. Phys. 186 (1997) 731: the Yang–Mills term appears in the fourth-order coefficient. In A. H. Chamseddine, A. Connes and M. Marcolli, Adv. Theor. Math. Phys. 11 (2007) 991, the trace fixes the ratios of the three couplings, and f₀ sets their common size. Cited from general knowledge, not read again for this note.
+- In the corpus: `2026-12-24-alpha-from-the-postulates.md` (q is an input), and `prop:weighted-trace-action-exchange` (a charge is exchanged with one over its norm).
+
+No new Lean file: the exchange with one over the norm is already a result of the book.
