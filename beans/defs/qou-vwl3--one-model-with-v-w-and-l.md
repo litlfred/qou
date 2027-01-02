@@ -290,3 +290,15 @@ _2027-01-02T10:20:33Z_ — 2027-01-02, all strands, third part (same branch and 
 2027-01-02 part 5b: PR #22803 head 85e2c6b. Lead C factor corrected 2 -> 4; general law tr(d+d')^4 = 4 tr(d^2 d'^2) + 2 tr((dd')^2) proved (Lean trace_dirac_fourth). Lead D rule committed, then probe computations/probes/twisted_dirac_state_response_probe.py: on the tetrahedron boundary the state response is +(1/16) sum_f theta_f^2, exact and local (symmetry forces locality), zero modes not lifted, no free number; on the cup+cap double it is non-local and depends on the 3-cell transport-path choice. Charges enter as tr r^2 via factorisation. Still open: non-abelian holonomies, larger complexes, the owner ruling on admissibility. #22791 checker fixes at 95b0b64.
 
 _2027-01-02T10:28:56Z_ — 2027-01-02: draft #22811 open for the all-strands note and three Lean files (owner card: Open the draft). Landing needs the owner's second yes. One action with one trace over the states is a named candidate there, not an assumption. Stays open.
+
+## 2027-01-02: what the causal past keeps (session_01EucfRoDDZKZe7AcLxLm1US)
+
+Owner, verbatim, relayed by swarm manager #2:
+- "always need to keep prior entaglemet/antimatter.. i think it is a general primciple adopted."
+- "perhaps need to invoke causal light cone.."
+- "inicial conditions are not knots... it is an ensamble of strands i think... we dont know the the (inverese?) limit alawys exists... and that if it did it was of clsoed strands/links/knots."
+- On crossings that cancel: "but still remmeberd in q^k higher power due to backscatter/frame coaction thing"
+- To "antimatter is always kept becomes a statement about pairs we have seen being made": "exactly..."
+- To "particles that were joined and then separated can be left out only up to this factor": "yes, and for us it is plank factor which is why obsevables and braids in the tower couldnt be distriguised in copenhagen interpretation."
+
+Note: docs/audits/2027-01-02-causal-past-and-kept-partners.md, with Lean MathlibExt/ForthAndBack.lean, branch claude/causal-past-partners-2027-01-02. No page is changed; the before/after texts wait for the owner's card. The earlier report's step "a state is a closed knot" is withdrawn.
