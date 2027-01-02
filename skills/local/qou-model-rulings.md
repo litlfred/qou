@@ -72,8 +72,10 @@ buys a categorical guarantee for free.
    $\mathbb{Z}/2\mathbb{Z}$ rules. Fold the $\mathfrak{sl}_n$ Cartan
    datum into a Type B datum; the resulting Kashiwara graph is a
    *symmetric crystal*, and its GS normal forms are bar-involution
-   ($q \mapsto q^{-1}$) invariant by construction. Stable matter =
-   fixed points of the folded crystal.
+   ($q \mapsto q^{-1}$) invariant by construction. The fold itself does
+   not tell matter from antimatter: it fixes the word that the electron
+   and the positron share and moves the proton word
+   (`prop:fold-does-not-separate-antimatter`).
 
 2. **Decategorifying to KL bases for the classical limit.** The
    transition from quantum braiding to macroscopic statistics

@@ -360,7 +360,7 @@ lemma irr_dual {V : Type u} [AddCommGroup V] [Module K V] {ρ : QWt q a d (Modul
   haveI := h.finiteDimensional hht
   obtain ⟨φ, hφ⟩ := exists_ne (0 : Module.Dual K V)
   have h1 := dual_isSimple hs hl h.1
-  obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple hht hd hgen h1 hφ
+  obtain ⟨lam, v, hv0, hv⟩ := isHighest_of_isSimple hht hd (fun i m hm => (hgen i m hm).isUnit) h1 hφ
   exact ⟨h1, _, v, hv0, hv⟩
 
 include hd hht hgen in

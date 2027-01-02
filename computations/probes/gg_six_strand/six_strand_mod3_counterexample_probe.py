@@ -130,6 +130,13 @@ def main():
                    "reading 3 at all three q, with counts 5",
         "words": report,
     }
+    for _anc in Path(__file__).resolve().parents:
+        if (_anc / "tools" / "qou-substrate" / "python").is_dir():
+            if str(_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+                sys.path.insert(0, str(_anc / "tools" / "qou-substrate" / "python"))
+            break
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor="proton")
     (HERE / "six-strand-mod3-counterexample.witness.json").write_text(json.dumps(out, indent=1) + "\n")
 
 

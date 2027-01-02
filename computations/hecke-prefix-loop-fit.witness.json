@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T23:20:49.730276+00:00",
-  "commitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "computedAt": "2027-01-02T16:12:39.994862+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "cases_with_a_loop_where_lineage_B_does_not_fit_loopTwoGen",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 28,
+  "durationMs": 34,
   "computation": "hecke-prefix-loop-fit",
   "scriptFile": "hecke_prefix_loop_fit.py",
   "scriptHash": "8ed4471f24a5",
-  "scriptCommitSha": "244c16f29494c9e626255500137a3c266f6de9b6",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

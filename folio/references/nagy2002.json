@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "nagy2002",
+  "type": "article-journal",
+  "title": "Nearly Kähler geometry and Riemannian foliations",
+  "author": [
+    {
+      "family": "Nagy",
+      "given": "Paul-Andi"
+    }
+  ],
+  "container-title": "Asian Journal of Mathematics",
+  "volume": "6",
+  "page": "481-504",
+  "issued": {
+    "date-parts": [
+      [
+        2002
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0203038",
+  "note": "Journal data from reference [36] of arXiv:math/0612655; preprint arXiv:math/0203038. Reduces the classification of homogeneous strict nearly Kähler manifolds to dimension six."
+}

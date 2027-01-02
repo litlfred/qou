@@ -28,7 +28,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:confinement-topological",
     "meqou-foundations:prop:ordering-jet-compatibility",
     "meqou-foundations:def:jet-stratified-reduction",
   ],

@@ -1,5 +1,4 @@
 {
- "scriptFile": "reading3_limit_readings.py",
  "n_states": 1944,
  "counts": {
   "zero": 27,
@@ -353,5 +352,13 @@
   }
  },
  "q0Anchor": "proton",
- "q0AnchorReason": "the q0 reading evaluates at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
+ "q0AnchorReason": "the q0 reading evaluates at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)",
+ "scriptFile": "reading3_limit_readings.py",
+ "scriptHash": "d82b7af72922",
+ "scriptCommitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+ "commitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+ "engine": "python",
+ "computedAt": "2027-01-02T16:02:39.782681+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

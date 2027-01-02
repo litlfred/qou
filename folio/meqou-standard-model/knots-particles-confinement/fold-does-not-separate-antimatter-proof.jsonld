@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-fold-does-not-separate-antimatter",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fold-does-not-separate-antimatter",
+  "kind": "proof",
+  "title": "Proof that the diagram fold does not separate matter from antimatter",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-fold-does-not-separate-antimatter",
+    "papers/meqou-foundations/blocks/prop-hecke-diagram-fold-half-twist"
+  ],
+  "text": "fold-does-not-separate-antimatter-proof.md",
+  "provenance": "authored"
+}

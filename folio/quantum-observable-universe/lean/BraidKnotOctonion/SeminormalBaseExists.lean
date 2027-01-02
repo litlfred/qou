@@ -13,10 +13,11 @@
   and proves the same proposition downstream, where the eigen-equation is
   available.
 
-  Base ring `[Field k] [CharZero k]` — inherited, and genuinely required: over a
-  general `CommRing` the integer cell contents can collide modulo the
-  characteristic, so the prescribed content tuple need not be realised.  Do not
-  generalise (AGENTS.md §7c; the `[CommRing k]` form is false at `ℤ/pℤ`).
+  Base ring `[CommRing k] [CharZero k] [IsDomain k]` — characteristic zero is
+  genuinely required: over a positive-characteristic ring (`ℤ/pℤ`) the integer
+  cell contents can collide modulo the characteristic, so the prescribed content
+  tuple need not be realised, whereas over any characteristic-zero integral
+  domain (including `ℤ`) the polytabloid eigen-equation holds directly.
 
   Refs: prop:ov-seminormal-base-vector,
         [vershik-kerov1977] Vershik–Kerov, Young's seminormal form,
@@ -32,7 +33,7 @@ namespace QOU.BraidKnot.SeminormalBaseExists
 open QOU.BraidKnot
 open QOU.BraidKnot.ColSuperstandardTableau
 
-variable {k : Type} [Field k] [CharZero k]
+variable {k : Type} [CommRing k] [CharZero k] [IsDomain k]
 
 /-- **The OV base seminormal vector exists — sorry-free.**
 

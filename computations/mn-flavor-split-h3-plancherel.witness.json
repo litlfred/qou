@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:12:50.787719+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T16:03:43.376397+00:00",
+  "commitSha": "e85b2291f2b0d98c19996fa079f73b8fc23a4ab4",
   "assertions": [
     {
       "name": "h3_plancherel_scan_completed",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 6,
   "computation": "mn-flavor-split-h3-plancherel",
   "scriptFile": "mn_flavor_split_h3_plancherel.py",
   "scriptHash": "aa3ac15b0512",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptCommitSha": "931ccd51e432439727a3e08e5a7c7a52b80f02a8",
   "precisionMetadata": {
     "compute_dps": 80,
     "output_dps": 60,
@@ -26,7 +26,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

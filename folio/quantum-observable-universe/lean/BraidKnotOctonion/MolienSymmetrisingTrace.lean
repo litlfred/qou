@@ -255,7 +255,7 @@ theorem markov_molienWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRo
       = 0 * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
           molienWeight (q ^ 2) ν.1 * LinearMap.trace K (QOU.Mathlib.StandardYoungTableau ν.1 → K)
             (seminormalRepEnd q hq hq2 m ν.2 y) := by
-  simp only [trace_seminormalRepEnd_heckeIncl_mul_last]
+  simp only [seminormalRepEnd, trace_seminormalRepEnd_heckeIncl_mul_last]
   simp only [trace_seminormalRepEnd]
   exact markov_molienWeight_entries q hq hq2 y
 
