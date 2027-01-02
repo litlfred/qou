@@ -69,6 +69,8 @@ Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t
 
 *From the datum (V, W, L).* No axiom names a graph. Not named, so not tested (T5).
 
+*The bridge from the strands to the surface.* The draft note "surface of the strands" (#22926, by another author, not yet read independently) comes to the same answer on its own: the datum does not require Bring's surface, and it found no network. It adds that the conductance matrix of every closed surface has determinant 1, so `[9][10]` is not in it either. I quote this; I did not check it.
+
 **What would have to be forced**
 
 | Part | What would do it | Status |
