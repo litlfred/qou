@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "The nuclear normal form has a prefix-closed support",
   "uses": [
+    "papers/meqou-empirics/blocks/prop-neutron-normal-form-support",
     "papers/meqou-empirics/blocks/thm-optimal-normal-form-valley",
     "papers/meqou-standard-model/blocks/prop-shell-closure-normal-form"
   ],

@@ -28,6 +28,23 @@ export default chapter({
       ],
     }),
     section({
+      title: "Atoms and colour pairs",
+      label: "sec:atoms-and-colour-pairs",
+      blocks: [
+        "atomic-lp-stability-dressing",
+        "color-pairing-binding",
+      ],
+    }),
+    section({
+      title: "Antiquarks and mirror nuclei",
+      label: "sec:antiquarks-and-mirror-nuclei",
+      blocks: [
+        "c-from-color-flavor-swap",
+        "isovector-chiral-residue",
+      ],
+    }),
+
+    section({
       title: "Dipole resonances and neutron stars",
       label: "sec:dipole-resonances-and-neutron-stars",
       blocks: [

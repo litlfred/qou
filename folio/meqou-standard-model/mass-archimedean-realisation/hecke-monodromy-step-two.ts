@@ -1,13 +1,11 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:hecke-monodromy-step-two",
-  title:
-    "The Hecke quadratic is the q-deformed branch-point monodromy of the colour cubic (Step 2 of the canonical chain as a conjecture)",
-  lean: {
-    ref: "qou:QOU.Mass.HeckeMonodromy",
-    validation: "not_checked",
-  },
+export default proposition({
+  label: "prop:hecke-monodromy-step-two",
+  renamedFrom: ["conj:hecke-monodromy-step-two"],
+  title: "A flat connection on the complement of the discriminant of the colour cubic with Hecke monodromy",
+  provedIn: { cite: "kohno1987", locator: "Theorem 1.2.8 and Remark 1.3.14 for the Knizhnik-Zamolodchikov connection; the pull-back is argued in the text" },
+  tracking: ["qou-kz31"],
   computation: {
     engine: "python",
     script: "computations/probes/colour_cubic_branch_monodromy_probe.py",
@@ -17,17 +15,15 @@ export default conjecture({
   uses: ["prop:kz-flat-every-n"],
   cites: ["kohno1987", "drinfeld1990", "jones1987"],
   tags: [
-    "tier:keystone",
     "step-2",
     "non-abelian-stokes",
     "hecke-quadratic",
     "monodromy",
     "picard-lefschetz",
     "kz-connection",
-    "axiom-class",
-    "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to cited proposition and definition. The Knizhnik–Zamolodchikov connection on three points, pulled back along the roots of the colour cubic, has the monodromy the conjecture asked for, for three strands (Kohno 1987, Theorem 1.2.8 and Remark 1.3.14; Drinfeld 1990). That the aether connection is this one is a choice and moved to def:aether-connection-three-strands. The statement for all strand numbers is dropped: three roots give three strands. The remark that the periods of the family do not supply the deformation moved to that definition as well (owner card tap 2027-01-02 10:11:57Z, \"Yes, apply all the verdicts\", card cmsg_01CLiYvjTLE97k3bqmy2GDQM4mGEnYANhS3N9qbzbSZH32; verdicts in docs/audits/2027-01-02-archimedean-mass-conjectures.md). No number changed. Old text in fsh-guts/retired-blocks/one-rule-2027-01-02-mass-archimedean/." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): exactly as an instance of `QOU.Mass.KZPullbackGenerators` is on the other." },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): (probe `colour_cubic_abelian_twist_holonomy_probe`, 8/8)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): Constructing the connection itself, and hence an instance of the class, remains open." },

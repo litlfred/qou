@@ -23,7 +23,7 @@ export default remark({
     "meqou-foundations:prop:a2-from-three-strands",
     "meqou-foundations:def:writhe-character",
     "def:nuclear-isospin",
-    "meqou-foundations:conj:framed-braid-levi-grading-invariant",
+    "meqou-foundations:prop:framed-braid-levi-grading-invariant",
     "ident:electroweak-higgs-torus-link-triplet",
   ],
   cites: [

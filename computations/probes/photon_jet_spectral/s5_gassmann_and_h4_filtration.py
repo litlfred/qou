@@ -4,6 +4,13 @@
     W_4 = span{s_i, s_{i+1}, s_i s_{i+1}^{-1} : i=0,1}. Exact, q specialised to a rational
     generic value 7/5 for the rank count (rank over Q(q) >= rank at a specialisation; we also
     check a second value 11/3). Pure integer/rational arithmetic, no floats."""
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -103,4 +110,4 @@ def h4_ranks(qv):
 for qv in (Fr(7, 5), Fr(11, 3)):
     out[f'H4_photon_filtration_ranks_q={qv}'] = h4_ranks(qv)
     print(qv, out[f'H4_photon_filtration_ranks_q={qv}'])
-Path(__file__).with_name('s5-gassmann-h4-filtration.witness.json').write_text(json.dumps(out, indent=1))
+Path(__file__).with_name('s5-gassmann-h4-filtration.witness.json').write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), indent=1))

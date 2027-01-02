@@ -264,6 +264,22 @@
           "reviewed_at": "2026-12-07T19:39:18.684Z",
           "md": "f8cc358af6fc"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5d26b2b29b2a",
+          "ts": "d39a7672cc7f",
+          "lean": "4876c543305a",
+          "lean_statement": "71d64533f4fd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c0f70d6bdff8497a26929409b5a8df35d505dae",
+        "evidence": "2027-01-02: one link in the scope paragraph now points to the reading; statement and Lean unchanged since the last verdict."
       }
     ]
   }

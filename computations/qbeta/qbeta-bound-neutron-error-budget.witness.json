@@ -1,5 +1,4 @@
 {
- "scriptFile": "qbeta_bound_neutron_error_budget_probe.py",
  "probe": "qbeta-bound-neutron-error-budget",
  "adopts": "nothing",
  "frame": "Q(A,Z) = Q_n - [B(A,Z) - B(A,Z+1)], exact; weak vertex enters only via Q_n",
@@ -248,5 +247,14 @@
    "passed": true
   }
  ],
- "allPassed": true
+ "allPassed": true,
+ "scriptFile": "qbeta_bound_neutron_error_budget_probe.py",
+ "scriptHash": "0039c75c1df7",
+ "scriptCommitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "commitSha": "7fc0874935d1834e10284e76af172c42f0bf4a26",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:49:00.032229+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -14,7 +14,7 @@
   "kind": "remark",
   "title": "Two-tier scaling of $P_K(q)$: quantum dimension $[N]_q$ (topological) and base mass $m_0$ (physical)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-three-calibration-inputs",
+    "papers/meqou-standard-model/blocks/rem-three-calibration-inputs",
     "papers/meqou-standard-model/blocks/def-three-calibration-discipline",
     "papers/meqou-geometry-and-mass/blocks/prop-markov-trace-axiomatic-closed-form",
     "papers/meqou-standard-model/blocks/rem-kashaev-volume-density"

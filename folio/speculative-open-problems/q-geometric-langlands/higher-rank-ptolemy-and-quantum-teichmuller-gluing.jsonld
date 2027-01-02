@@ -23,7 +23,7 @@
     "papers/meqou-geometry-and-mass/blocks/def-quantum-bloch-group",
     "papers/speculative-open-problems/blocks/def-q-langlands-dual",
     "papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence",
-    "papers/speculative-open-problems/blocks/conj-quantum-langlands-dual"
+    "papers/speculative-open-problems/blocks/prop-quantum-langlands-dual"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-mirror-3d-3d-correspondence",
   "cites": [

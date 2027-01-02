@@ -16,7 +16,7 @@
   exceptional divisors (s-orbital pairing enhancement).  See
   conj:shell-closure-nf-term-count and prop:palindromicity-orbital-type.
 
-  Ref: [leitner2026] Ch 11 §8, conj:q-integer-mass-formula
+  Ref: [leitner2026] Ch 11 §8, rem:q-integer-mass-formula
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

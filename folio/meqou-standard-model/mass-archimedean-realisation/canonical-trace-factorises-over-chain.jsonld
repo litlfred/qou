@@ -14,13 +14,13 @@
   "kind": "remark",
   "title": "The canonical mass trace factorises over the chain: the bond constants are $-\\log(z+d)$ and the canonical closure carries no many-body binding",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+    "papers/meqou-standard-model/blocks/prop-canonical-closure-torus-chain",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
     "papers/meqou-foundations/blocks/thm-markov-trace-generator-ordered-factorisation",
     "papers/meqou-standard-model/blocks/rem-ks-multiplicativity-via-markov",
     "papers/meqou-foundations/blocks/prop-connected-sum-multiplicativity"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-canonical-closure-torus-chain",
+  "interprets": "papers/meqou-standard-model/blocks/prop-canonical-closure-torus-chain",
   "tags": [
     "mass-theory",
     "markov-trace",

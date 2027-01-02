@@ -2,7 +2,11 @@ import Mathlib.CategoryTheory.Groupoid
 import Mathlib.Data.Rat.Defs
 
 /-!
-# Conjecture: the hypercharge invariant
+# A second charge beside the writhe
+
+The existence statement of the class below is proved equivalent to two orbits sharing a writhe:
+`QOU.StandardModel.HyperchargeIsWritheDegeneracy.hypercharge_exists_iff`. What stays open is a charge
+whose partner `I₃` is fixed independently and whose values match a prescribed spectrum.
 
 The framing-phase analysis (2026-06-02 hypercharge audit) derived the
 Coulomb charge `Q = w/2` and the writhe-to-isospin map `w ↦ I₃`, and
@@ -20,9 +24,6 @@ factorization criterion showing the non-factorization clause is
 equivalent to the existence of a writhe-degenerate pair separated by
 `Y` (the proton–neutron configuration). No instance is provided; the
 open state is a content-bearing class with no instance.
-
-This is a **primary conjecture** (AGENTS.md §3b-tax): its signature
-binds no other conjecture class.
 
 ## References
 

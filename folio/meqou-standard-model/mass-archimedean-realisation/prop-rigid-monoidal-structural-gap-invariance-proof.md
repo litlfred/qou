@@ -16,9 +16,9 @@ obeying the Markov axioms; since such a functional is unique, every
 convention feeds the same number into $G$. The proof has three steps:
 uniqueness of the trace, a check that each convention leaves the trace
 functional alone, and substitution into $\Delta_{F,G}$. The convention
-families are taken from their definitions in
-[Brane tower lives in the $z$-Habiro ring](#conj:brane-tower-z-habiro);
-only those definitions are used, not the conjecture stated there.
+families are the ones probed in
+[the level-selection reading](#rem:brane-tower-level-selection-reading);
+only their definitions are used, not the reading itself.
 
 **Step 1: uniqueness of the Markov trace.**  For $H_n(q)$ at
 generic $q$, the functional satisfying M1 ($\mathrm{tr}(1) = 1$),
@@ -34,8 +34,8 @@ $\beta$, and in particular the same magnitude $|\tau(\beta)|$.
 
 **Step 2: each of the six conventions factors through the same
 categorical trace.**  Each of the six brane-tower convention
-families defined in
-[Brane tower lives in the $z$-Habiro ring](#conj:brane-tower-z-habiro)
+families of
+[the level-selection reading](#rem:brane-tower-level-selection-reading)
 (scalar uniform-$k$, $\ell n_0 + k$, per-eigenvalue operator-valued,
 multiplicity / Type-B-fold, pair-knot product-volume and pair-knot
 Markov-trace) is, by its defining prescription, a regularization of the divergent analytic $\Phi_q$

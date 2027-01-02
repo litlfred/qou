@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Argument for the six-term per-derivation weights (not a proof)",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-six-term-per-derivation-weights"
+    "papers/meqou-standard-model/blocks/def-six-term-per-derivation-weights"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-six-term-per-derivation-weights",
+  "interprets": "papers/meqou-standard-model/blocks/def-six-term-per-derivation-weights",
   "text": "six-term-per-derivation-weights-proof.md",
   "provenance": "authored"
 }

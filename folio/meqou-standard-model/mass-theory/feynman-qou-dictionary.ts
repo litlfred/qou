@@ -27,7 +27,7 @@ export default remark({
   uses: [
     "def:categorical-transfer-matrix",
     "meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse",
-    "conj:feynman-classical-limit",
+    "prop:feynman-classical-limit",
   ],
   cites: [
     "reshetikhin-turaev1990",

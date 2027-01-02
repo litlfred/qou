@@ -161,13 +161,13 @@
     ],
     "corpus_defect_flagged": "binding-knots-visual-inventory states the Borromean braid word as sigma_0 sigma_1 sigma_2 sigma_0 sigma_1 sigma_2 in B_4, whose closure has 2 components; two further rows in the same table also miss their component count"
   },
+  "scriptFile": "colour_sign_line_pure_braid_probe.py",
   "scriptHash": "2fca999582ea",
-  "scriptCommitSha": "349e166e82b9abd80c4af2c2119c9563c2ee6dd1",
-  "commitSha": "c16db4610368d294dbf1fd096348811b34e359c5",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
   "engine": "python",
-  "computedAt": "2026-09-03T05:53:11.397193+00:00",
+  "computedAt": "2027-01-02T11:30:59.850572+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "colour_sign_line_pure_braid_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

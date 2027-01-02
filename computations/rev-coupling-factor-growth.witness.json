@@ -56,7 +56,7 @@
   ],
   "checks_passed": 3,
   "checks_total": 3,
-  "computedAt": "2026-12-22T19:02:07.650795+00:00",
+  "computedAt": "2027-01-02T11:34:14.339891+00:00",
   "dps": 40,
   "method": "local search gives configurations whose energy UPPER-bounds P_min, hence upper-bounds the coupling ratio; calibrated against brute force at l = 4..8",
   "probe": "rev_coupling_factor_growth_probe",
@@ -121,8 +121,12 @@
       "ratio_upper_bound": "1.0719201"
     }
   ],
-  "engine": "python",
   "scriptFile": "rev_coupling_factor_growth_probe.py",
-  "scriptHash": "91c8c543f617",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "e3e134985420",
+  "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+  "engine": "mpmath",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

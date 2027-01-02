@@ -1,6 +1,6 @@
 Let $G(x;q)=\sum_{n\geq 0} B_n(K)\,x^n$ be the generating function of the
 body-order binding terms
-([Binding many-body series equals the jet-order filtration: $B(K)=\sum_n m_e\,a_D^{(n)}$](#conj:binding-manybody-eq-jet-filtration)).
+([the many-body binding series as a jet-order filtration](#rem:binding-manybody-eq-jet-filtration)).
 Suppose $G$ satisfies a fibre-level $q$-difference equation
 
 $$
