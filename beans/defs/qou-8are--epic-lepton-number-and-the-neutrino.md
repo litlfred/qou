@@ -9,7 +9,7 @@ tags:
     - sm-8fold-open
     - stability
 created_at: 2026-12-04T15:55:00Z
-updated_at: 2027-01-01T05:18:00Z
+updated_at: 2027-01-02T00:15:00Z
 parent: qou-sm8w
 targets:
     - 'def:neutrino-knot'
@@ -37,5 +37,6 @@ Rules: no empirical values in formal proofs; no fitting; literature first; axiom
   - [x] Volume I axioms alone do not exclude the label: the universal frame sees it, and A ⊗ R[M] passes N0 to W3 (by hand).
   - [x] M_R is not fixed by the axioms.
   - [x] Owner tap 2026-12-29 17:17Z "Yes, prepare the page and a PR" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMSxo3gFK1tsHqQ7gKW9e978). Pages written in 18f504a95: `def:sm-neutrino`, `prop:sm-neutrino-self-dual`, `prop:sm-no-hidden-label`, `rem:sm-neutrino-scope`; `def:neutrino-knot` keeps the word and is retitled. Lean imported in `QOU.lean`. KG check and paper preflight pass; strangler diff shows only the two missing agreement reviews.
-  - [ ] Next, once the axioms PR (`qou-sm3a`) has landed: merge main, regenerate, independent agreement review of the two propositions (not done yet), open ONE PR (covered by the tap). The owner reads it before any merge.
-  - [ ] Lean model with V, W and L together (`qou-sm3a`).
+  - [x] 2027-01-02: draft PR #22708 opened from the same branch: pages moved to `folio/meqou-standard-model/sm-one-generation/`, the theorem now takes the Lean structure `Axioms` as its hypothesis, `def:neutrino-knot` gains one sentence and is not retitled. Both propositions passed an independent agreement review.
+  - [ ] The owner reads PR #22708; it stays a draft until the owner's tap.
+  - [x] Lean model with V, W and L together: `axioms_hold` in `StandardModelOfDatum.lean`, on main.
