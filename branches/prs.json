@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:16:26Z",
- "generatedBy": "preview-index.yml run 53302365614",
+ "generatedAt": "2027-01-02T13:27:09Z",
+ "generatedBy": "preview-index.yml run 53303630001",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,14 +60,14 @@
  },
  "prs": [
   {
-   "number": 22876,
-   "title": "Lean: fix a theorem name declared twice (one_scale_iff)",
+   "number": 22864,
+   "title": "Draft text: a confined body seen from outside (proposition for the book)",
    "stage": "draft",
    "labels": [],
-   "head": "dc13bff2eb5ede3ee66169c70491b8879ca19101",
-   "branch": "claude/one-scale-iff-name-clash-2027-01-02",
-   "updatedAt": "2027-01-02T13:10:56Z",
-   "createdAt": "2027-01-02T13:10:56Z",
+   "head": "15ccba6ab098674241b3a57d7b8fcf6338483a4e",
+   "branch": "claude/confined-body-proposition-text-2027-01-02",
+   "updatedAt": "2027-01-02T13:25:23Z",
+   "createdAt": "2027-01-02T12:14:28Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -78,14 +78,31 @@
    "labels": [
     "preview"
    ],
-   "head": "94ae4b00d62ff583aaa8fe9326453ef11b42e571",
+   "head": "8317dc9ba48f8f351352ef311b195a5d07a936e6",
    "branch": "claude/strands-bound-to-the-line-2027-01-02",
-   "updatedAt": "2027-01-02T13:04:53Z",
+   "updatedAt": "2027-01-02T13:24:10Z",
    "createdAt": "2027-01-02T12:39:13Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22865,
+   "title": "Define D_q-modules on Bun_G",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "a5e406c50de5b3f68f9851d7df56b852686819f7",
+   "branch": "claude/dq-modules-bun-g-2027-01-02",
+   "updatedAt": "2027-01-02T13:20:17Z",
+   "createdAt": "2027-01-02T12:14:53Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
    }
   },
   {
@@ -206,35 +223,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
    }
-  },
-  {
-   "number": 22865,
-   "title": "Define D_q-modules on Bun_G",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "a5e406c50de5b3f68f9851d7df56b852686819f7",
-   "branch": "claude/dq-modules-bun-g-2027-01-02",
-   "updatedAt": "2027-01-02T12:23:29Z",
-   "createdAt": "2027-01-02T12:14:53Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLHTDMU2faaQ3feC5FQT93r"
-   }
-  },
-  {
-   "number": 22864,
-   "title": "Draft text: a confined body seen from outside (proposition for the book)",
-   "stage": "draft",
-   "labels": [],
-   "head": "fe044668773785d7dffed896074a3636ef7b78f7",
-   "branch": "claude/confined-body-proposition-text-2027-01-02",
-   "updatedAt": "2027-01-02T12:14:28Z",
-   "createdAt": "2027-01-02T12:14:28Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22853,
