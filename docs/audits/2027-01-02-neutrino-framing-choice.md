@@ -2,7 +2,7 @@
 
 Thread "Derive the selected choices". Part of row 32 of the list of choices (neutrino mixing version, F10).
 Lean: `QOU/StandardModel/NeutrinoFramingFree.lean` (compiles, no sorry).
-Table: `computations/probes/neutrino_framing_versions/versions.py` and `versions.json`.
+Table: `computations/standard_model/neutrino_framing_versions.py` and its witness `neutrino-framing-versions.witness.json`.
 
 ## The question
 
@@ -73,10 +73,12 @@ them, and a reduction by the reactor angle was not even complete.
 
 The framing could be any whole number; the table stops at |k| = 1, the range main uses for quarks.
 
-## What this changes
+## What this changes (owner card tap 2027-01-02 16:52:48Z, "PR: Lean, note, and show all 12")
 
-Nothing on a page yet. The page on the DUNE and Hyper-Kamiokande test says the data decide between two versions.
-It also says that
-a value of sin²θ₂₃ between 0.475 and 0.535 excludes the model. The three versions (k, 1, +) lie in that gap, so
-without the choice by the miss this test is too strong.
-Changing that page, or the accuracy rows that use version A alone, waits for the owner.
+- The DUNE and Hyper-Kamiokande page lists all twelve versions. It said that a value of sin²θ₂₃ between 0.475 and
+  0.535 excludes the model. The three versions (k, 1, +) lie in that gap, so that test was too strong and is replaced.
+- The same page said the solar survival values are computed on "the same frozen mixing matrix". They are computed on
+  the separate Hodge-dual two-sector matrix (witness `neutrino-msw-dune-hyperk-juno`), which is none of the twelve.
+  The page now says so.
+- The JUNO page, the chapter introduction and the accuracy page name version A as one of twelve. No computed number
+  moves.
