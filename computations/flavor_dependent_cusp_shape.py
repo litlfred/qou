@@ -35,8 +35,8 @@ mechanisms:
   (b) Per-strand color-tube root assignment — assign the 3 cubic roots
       {c_real, c_+, c_−} to the 3 strands BY FLAVOR. Does a derived
       rule break the conjugate-pair cancellation D(c_+)+D(c_−)=0?
-  (c) Shared-denominator holonomy — does conj:shared-denominator-cusp-
-      holonomy supply a flavor-dependent z?
+  (c) Shared-denominator holonomy — does `shared-denominator-cusp-holonomy`
+      (retired; record docs/audits/2026-10-11-retired-label-records.md §F) supply a flavor-dependent z?
 
 DISCIPLINE: no tuning to m_n−m_p / B_AME / known volumes. Each
 candidate rule is DERIVED from the color-tube / holonomy structure,

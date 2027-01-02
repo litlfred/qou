@@ -5,7 +5,6 @@
 A proof of `borromean_brunnian` upgrades the [topological mechanism of color confinement](#rem:borromean-topological-confinement) from an interpretive remark to a formal theorem. This strengthens several downstream results:
 
 - [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula): We invoke the formal property to justify why the volume contribution equals the full bare topological mass (with no residual sub-link binding to subtract).
-- [Borromean Bloch-group element](#conj:borromean-bloch-group-element): We pin the dilog identities to formal sub-link triviality.
 - Conditional-class hypotheses on downstream results citing this conjecture discharge automatically.
 
 ## Path to formalisation
@@ -20,6 +19,6 @@ With these components, the proof of `borromean_brunnian` reduces to finite compu
 
 ## Location of the computation
 
-The energetic cost of the unlinking move defines the bare topological mass. This distinguishes a confined Borromean baryon from three free unknots. We compute this hyperbolic-volume contribution in the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). The corresponding Bloch-group element appears in [Borromean Bloch-group element](#conj:borromean-bloch-group-element). 
+The energetic cost of the unlinking move defines the bare topological mass. This distinguishes a confined Borromean baryon from three free unknots. We compute this hyperbolic-volume contribution in the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). The Bloch-group class of the Borromean complement is recorded, as cited facts, in [the Borromean complement as a Bloch-group class](#rem:borromean-bloch-group-element-significance). 
 
 The formal statement is [Brunnian property of $\mathcal{B}_3$](#meqou-geometry-and-mass:prop:borromean-brunnian-unlinking), proving that every two-component sub-link of the Borromean rings is Reidemeister–Markov equivalent to the two-component unlink $U_2$ while $\mathcal{B}_3$ itself is nontrivial.

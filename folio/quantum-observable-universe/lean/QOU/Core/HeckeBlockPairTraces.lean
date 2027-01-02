@@ -125,13 +125,20 @@ section Orth
 variable (q : K) (hq : 1 < q)
 include hq
 
+private theorem field_hqU : IsUnit q := (by positivity : q ≠ 0).isUnit
+
+private theorem field_hpowU : ∀ n : ℕ, n ≠ 0 → IsUnit (q ^ (2 * n) - 1) :=
+  fun _ hn => (pow_sub_one_pos hq (mul_ne_zero two_ne_zero hn)).ne'.isUnit
+
 theorem orth_sigma (k : Fin 5) : hoefsmitD q * young42 k q = orth42 k q * hoefsmitD q := by
+  have hqU := field_hqU q hq
+  have hpowU := field_hpowU q hq
   fin_cases k
-  · exact orth_intertwine_1 q hq
-  · exact orth_intertwine_2 q hq
-  · exact orth_intertwine_3 q hq
-  · exact orth_intertwine_4 q hq
-  · exact orth_intertwine_5 q hq
+  · exact orth_intertwine_1 q hqU hpowU
+  · exact orth_intertwine_2 q hq hqU hpowU
+  · exact orth_intertwine_3 q hq hqU hpowU
+  · exact orth_intertwine_4 q hq hqU hpowU
+  · exact orth_intertwine_5 q hq hqU hpowU
 
 theorem orth_sigmaInv (k : Fin 5) : hoefsmitD q * youngInv k q = orthInv k q * hoefsmitD q := by
   change hoefsmitD q * (young42Field k q - (q - q⁻¹) • 1) = orthInv k q * hoefsmitD q
@@ -140,6 +147,8 @@ theorem orth_sigmaInv (k : Fin 5) : hoefsmitD q * youngInv k q = orthInv k q * h
 
 theorem orth_trace_eq (m : ℕ) :
     LinearMap.trace K _ (orthPrefix q * orthBond q ^ m) = LinearMap.trace K _ (heckePrefix q * heckeBond q ^ m) := by
+  have hqU := field_hqU q hq
+  have hpowU := field_hpowU q hq
   have s : ∀ k, hoefsmitD q * young42Field k q = orth42 k q * hoefsmitD q := fun k => by
     rw [← young42_eq]; exact orth_sigma q hq k
   have si := orth_sigmaInv q hq
@@ -148,8 +157,10 @@ theorem orth_trace_eq (m : ℕ) :
       (intertwine_pow (intertwine_mul (s 3) (si 4)) 3)
   have hBd : hoefsmitD q * heckeBond q = orthBond q * hoefsmitD q :=
     intertwine_mul (intertwine_mul (intertwine_mul (s 2) (si 3)) (s 1)) (si 2)
-  exact (trace_eq_of_intertwine isUnit_one (by rw [one_smul]; exact hoefsmitD_mul_inv q hq)
-    (by rw [one_smul]; exact hoefsmitD_inv_mul q hq) (intertwine_mul hP (intertwine_pow hBd m))).symm
+  exact (trace_eq_of_intertwine isUnit_one
+    (by rw [one_smul]; exact hoefsmitD_mul_inv q hq hqU hpowU)
+    (by rw [one_smul]; exact hoefsmitD_inv_mul q hq hqU hpowU)
+    (intertwine_mul hP (intertwine_pow hBd m))).symm
 
 theorem orth_pair_trace_eq_tl (m : ℕ) :
     LinearMap.trace K _ (orthPrefix q * orthBond q ^ m) =

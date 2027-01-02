@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-bruhat-order-by-ranks",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bruhat-order-by-ranks",
+  "kind": "proposition",
+  "title": "The Bruhat order on permutations: subwords, reflections and ranks",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-algebra-of-complete-flags"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-bruhat-order-by-ranks"
+  ],
+  "cites": [
+    "references/bjornerbrenti2005"
+  ],
+  "tags": [
+    "bruhat-order",
+    "symmetric-group",
+    "coxeter-group"
+  ],
+  "leanRef": "qou:QOU.Machinery.BruhatRank.bruhatLe_of_rk_le",
+  "text": "bruhat-order-by-ranks.md",
+  "provenance": "authored"
+}

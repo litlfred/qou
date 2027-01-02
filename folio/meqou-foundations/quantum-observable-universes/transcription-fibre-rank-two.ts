@@ -11,7 +11,7 @@ export default proposition({
   uses: [
     "def:quantum-observable-universe",
     "lem:su2-emergence-dagger-unitarity",
-    "conj:fibre-polynomial-growth",
+    "prop:fibre-polynomial-growth",
     "prop:fibre-functors-from-forms",
     "def:fundamental-object",
     "def:strand-degree",

@@ -40,9 +40,14 @@ z_m = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) at the high-precision
 me = mp.mpf(str(M_E_MEV))
 
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def Phi_q(v, max_it=3000):
     if not isinstance(v, mp.mpf):
-        v = mp.mpf(str(float(v)))
+        v = mp.mpf(str(float(v)))  # float64-ok: frozen witness input precision
     if v >= 1:
         return mp.mpf('inf')
     prod = mp.mpf(1); coef = mp.mpf(1)/Q0
@@ -68,7 +73,7 @@ def entanglement_orders(V_arr: list, max_order: int = None) -> dict:
     For adjacent orders (k=1 single-gen, k=2 adjacent pair) this reduces
     to the paper's tower.
     """
-    abs_V = [mp.fabs(mp.mpf(str(float(v)))) for v in V_arr]
+    abs_V = [mp.fabs(mp.mpf(str(float(v)))) for v in V_arr]  # float64-ok: frozen witness input precision
     n = len(abs_V)
     if max_order is None:
         max_order = n
@@ -77,7 +82,7 @@ def entanglement_orders(V_arr: list, max_order: int = None) -> dict:
     # Order 0: direct product
     prod = mp.mpf(1)
     for v in abs_V: prod *= v
-    orders[0] = {'contribution': float(prod), 'n_terms': 1,
+    orders[0] = {'contribution': float(prod), 'n_terms': 1,  # float64-ok: frozen witness JSON float field
                   'description': '|ΠV̂_i|'}
 
     # Orders 1..n: k-subsets with GB-filtration weighting
@@ -101,7 +106,7 @@ def entanglement_orders(V_arr: list, max_order: int = None) -> dict:
             level_sum += z_weight * phi
             n_terms += 1
         orders[k] = {
-            'contribution': float(level_sum),
+            'contribution': float(level_sum),  # float64-ok: frozen witness JSON float field
             'n_terms': n_terms,
             'description': f'Σ_{{k={k}-subset}} z^(2·span) · Φ_q(Π V̂_i)',
         }
@@ -111,8 +116,8 @@ def entanglement_orders(V_arr: list, max_order: int = None) -> dict:
 print("=" * 100)
 print("ENTANGLEMENT ORDERS — track contributions by GB filtration level")
 print("=" * 100)
-print(f"  q_0 = {float(Q0):.8f}, z = {float(z_m):.6f}")
-print(f"  ℏ_q² = {float(((Q0-1)/Q0)**2):.6e}, z² = {float(z_m*z_m):.6f}")
+print(f"  q_0 = {_df(Q0):.8f}, z = {_df(z_m):.6f}")
+print(f"  ℏ_q² = {_df(((Q0-1)/Q0)**2):.6e}, z² = {_df(z_m*z_m):.6f}")
 print()
 
 particle_data = []
@@ -121,7 +126,7 @@ for name, Z, N in [('proton', 1, 0), ('neutron', 0, 1),
     V_arr = [d['full'] for d in atom_per_generator_volumes(Z, N)]
     n_gens = len(V_arr)
     print(f"  ── {name} (Z={Z}, N={N}, n_gens={n_gens}) ──")
-    V_str = ", ".join(f"{float(v):.4f}" for v in V_arr)
+    V_str = ", ".join(f"{_df(v):.4f}" for v in V_arr)
     print(f"  V̂_i = [{V_str}]")
     orders = entanglement_orders(V_arr)
     total = mp.mpf(0)
@@ -129,12 +134,12 @@ for name, Z, N in [('proton', 1, 0), ('neutron', 0, 1),
     for k, info in orders.items():
         total += mp.mpf(info['contribution'])
         print(f"  {k:<6} {info['n_terms']:>8} {info['contribution']:>18.4f} "
-              f"{float(total):>18.4f}")
+              f"{_df(total):>18.4f}")
     print()
     particle_data.append({
         'particle': name, 'Z': Z, 'N': N, 'n_gens': n_gens,
         'orders': orders,
-        'total': float(total),
+        'total': float(total),  # float64-ok: frozen witness JSON float field
     })
 
 # Convert cat to MeV using calibration
@@ -142,7 +147,7 @@ for name, Z, N in [('proton', 1, 0), ('neutron', 0, 1),
 m_p_cat = next(p['total'] for p in particle_data if p['particle']=='proton')
 from experimental_constants import M_P_MEV, M_N_MEV
 calib = M_P_MEV / m_p_cat
-print(f"  Calibration: E_0 = m_p_CODATA / proton_total_cat = {float(calib):.6e} MeV/cat")
+print(f"  Calibration: E_0 = m_p_CODATA / proton_total_cat = {_df(calib):.6e} MeV/cat")
 print()
 print(f"  Predicted masses (all orders, MeV):")
 for p in particle_data:
@@ -151,9 +156,9 @@ for p in particle_data:
     ref = M_P_MEV if name == 'proton' else M_N_MEV if name == 'neutron' else None
     if ref:
         err = (m_MeV - ref) / ref * 100
-        print(f"    {name:<8}: {float(m_MeV):.4f} MeV  (CODATA {ref}, err {float(err):+.3f}%)")
+        print(f"    {name:<8}: {_df(m_MeV):.4f} MeV  (CODATA {ref}, err {_df(err):+.3f}%)")
     else:
-        print(f"    {name:<8}: {float(m_MeV):.4f} MeV  (atomic, not direct comparison)")
+        print(f"    {name:<8}: {_df(m_MeV):.4f} MeV  (atomic, not direct comparison)")
 
 # Save witness
 witness = {
@@ -167,7 +172,7 @@ witness = {
     ),
     "timestamp": datetime.now(timezone.utc).isoformat(),
     "q_0": Q0_FLOAT,
-    "z": float(z_m),
+    "z": float(z_m),  # float64-ok: frozen witness JSON float field
     "calibration_MeV_per_cat": calib,
     "particles": particle_data,
 }

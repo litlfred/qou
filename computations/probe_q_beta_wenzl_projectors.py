@@ -1,3 +1,9 @@
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -90,14 +96,14 @@ def _main():
     q_pred = Q_N2 * (1 + c_best * b**3 * hbar_q6)
     eps_best = (q_pred / Q_AME - 1) * 1e6
     
-    print(f"C_best = -2 - 1.5 * W_4 => eps = {float(eps_best):+.4f} ppm")
+    print(f"C_best = -2 - 1.5 * W_4 => eps = {_df(eps_best):+.4f} ppm")
     
     witness = {
         "description": "Q_beta N=3 brane-tower truncation Wenzl product decomposition",
         "data": {
             "c_best_expr": "-2 - 1.5 * W_4",
             "c_best_val": str(c_best),
-            "eps_ppm": float(eps_best),
+            "eps_ppm": float(eps_best),  # float64-ok: frozen witness JSON float field
             "W_4_val": str(W4)
         }
     }

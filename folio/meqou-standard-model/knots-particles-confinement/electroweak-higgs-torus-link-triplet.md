@@ -1,4 +1,4 @@
-*In any QOU built on :refterm[Bring's surface]{#meqou-foundations:brings-surface} with saturating force carriers $\{T_{2,9}, T_{3,5}\}$, the standard-model electroweak gauge bosons $W^\pm, Z$ and the Higgs scalar $H$ correspond to the three even-twist $2$-component torus links of the sub-saturating complement:*
+*In any QOU built on :refterm[Bring's surface]{#meqou-foundations:brings-surface}, the standard-model electroweak gauge bosons $W^\pm, Z$ and the Higgs scalar $H$ correspond to the three even-twist $2$-component torus links of genus $1$, $2$ and $3$:*
 
 $$
   W^{\pm} \;\longleftrightarrow\; T(2,4),
@@ -8,13 +8,13 @@ $$
   H \;\longleftrightarrow\; T(2,8).
 $$
 
-This is the top of the electroweak chain of conjectures. Its provable base — that these three links exist, have Seifert genera $1, 2, 3$, co-embed in Bring's genus-$4$ fiber alongside the saturating carriers, and fit minimally in $B_6$ at the far-commuting triple $(1,3,5)$ — is proved. What remains conjectural is the identification itself. Charge and spin are proved consequences of a single sector postulate.
+This is the top of the electroweak chain of conjectures. Its provable base — that these three links exist, have Seifert genera $1, 2, 3$, have surfaces that each embed in Bring's surface, and fit minimally in $B_6$ at the far-commuting triple $(1,3,5)$ — is proved. What remains conjectural is the identification itself. Charge and spin are proved consequences of a single sector postulate.
 
 **The chain of conjectures.**
 
 | Node | Kind | Rests on | Content |
 |------|------|----------|---------|
-| **C1** selection | primary | — | EW carriers are the nontrivial, strictly sub-saturating even-twist links ($0 < g < 4$). |
+| **C1** selection | primary | — | EW carriers are the even-twist links of genus $0 < g < 4$. |
 | **C2** enumeration | dependent (C1) | C1 | These carriers are exactly $\{T(2,4), T(2,6), T(2,8)\}$. |
 | **C$_{\text{sector}}$** sector assignment | primary | — | Which link sits in the singlet $A_+$ versus doublet $A_-$ of the :refterm[spin involution]{#spin-involution}. |
 | **C$_{\text{top}}$** identification | dependent (C1, C$_{\text{sector}}$) | C1, C$_{\text{sector}}$ | The full map above. |
@@ -24,7 +24,7 @@ independent postulates.
 
 **C1 — the selection principle.**
 
-The electroweak carriers are the nontrivial, strictly sub-saturating even-twist $2$-component torus links. Their Seifert genus $g$ lies in the window $0 < g < 4 = g(\Sigma_4)$. This forms the sub-saturating complement of the genus-$4$ saturating force-carrier knots $\{T_{2,9}, T_{3,5}\}$. These two are the only coprime solutions of $(p-1)(q-1) = 8$, exhausting Bring's genus-$4$ capacity. The Hopf link $T(2,2)$ (genus $0$) is the trivial endpoint and is excluded. The saturation mechanism that forces $\{T_{2,9}, T_{3,5}\}$ for the strong carriers selects the sub-saturating window for the weak carriers.
+The electroweak carriers are even-twist $2$-component torus links. Their Seifert genus $g$ lies in the window $0 < g < 4 = g(\Sigma_4)$. The Hopf link $T(2,2)$ (genus $0$) is the trivial endpoint and is excluded. That genus $4$ is excluded is part of the conjecture. Embedding in Bring's surface is not the reason: it allows genus $4$, so the Seifert surface of $T(2,10)$ would embed too.
 
 **C2 — enumeration.**
 

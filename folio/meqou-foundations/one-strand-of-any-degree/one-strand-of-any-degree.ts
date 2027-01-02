@@ -6,7 +6,8 @@ import { chapter, section } from "../../schema/builders";
  * The general theory, one short section per piece (definition, example,
  * theorem, meaning), for a strand of degree k over a commutative ring. It
  * names no particle and proves nothing twice: each statement links to the
- * page that has the proof. M is the double crossing throughout, T is time.
+ * page that has the proof. Only the last section, on link diagrams, has its own
+ * theorems. M is the double crossing throughout, T is time.
  */
 export default chapter({
   title: "One Strand of Any Degree",
@@ -88,6 +89,27 @@ export default chapter({
       label: "sec:strand-hyperbolic-volume",
       blocks: [
         "strand-hyperbolic-volume",
+      ],
+    }),
+    section({
+      title: "From a link diagram to Nahm's equation",
+      label: "sec:link-diagram-nahm",
+      blocks: [
+        "link-diagram-intro",
+        "crossing-is-a-phase-times-five-tiles",
+        "crossing-is-a-phase-times-five-tiles-proof",
+        "link-diagram-integral",
+        "region-equations-of-a-link-diagram",
+        "region-equations-of-a-link-diagram-proof",
+        "crossing-region-factors-figure",
+        "links-from-braid-words",
+        "links-from-braid-words-proof",
+        "figure-eight-regions-figure",
+        "figure-eight-by-hand",
+        "bloch-class-under-the-moves",
+        "bloch-class-under-the-moves-proof",
+        "link-diagram-moves",
+        "link-diagram-conventions",
       ],
     }),
   ],

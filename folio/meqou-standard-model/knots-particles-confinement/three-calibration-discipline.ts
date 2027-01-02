@@ -18,7 +18,7 @@ export default definition({
   // Pure definition since 2026-11-20 (owner choice, bean qou-tm3c). The
   // factorisation claim that used to live here is
   // conj:three-calibration-inputs; the H^1(Bring) alignment is
-  // conj:calibration-cohomology-alignment. Neither is used by the definition.
+  // rem:calibration-cohomology-alignment. Neither is used by the definition.
   uses: [
     "meqou-foundations:def:aether-parameter",
     "meqou-foundations:def:quantum-planck-constant",
@@ -64,7 +64,7 @@ export default definition({
     {
       kind: "status",
       date: "2026-11-20",
-      body: "**Split into a definition and two conjectures (owner choice, 2026-11-20; bean qou-tm3c).** This block used to be a `definition` that also asserted that every hadronic mass factors as $m_e^{a} m_\\pi^{c} Q_X(q_0)$. That assertion is a universal claim, not a definition. Its Lean was a class whose headline theorem returned the assumed field `mass_factorisation`. The claim is now [conj:three-calibration-inputs](#conj:three-calibration-inputs), and the $H^1(\\mathrm{Bring})$ alignment is [conj:calibration-cohomology-alignment](#conj:calibration-cohomology-alignment). What remains here is definitional: the three inputs, and $q_0$ as the unique root $q > 1$ of the CAL-2 equation. Existence and uniqueness of that root are proved sorry-free in `QOU.Observations.CalibrationTriple.q0_spec` and `q0_unique`. The older notes below describe the block before the split.",
+      body: "**Split into a definition and two conjectures (owner choice, 2026-11-20; bean qou-tm3c).** This block used to be a `definition` that also asserted that every hadronic mass factors as $m_e^{a} m_\\pi^{c} Q_X(q_0)$. That assertion is a universal claim, not a definition. Its Lean was a class whose headline theorem returned the assumed field `mass_factorisation`. The claim is now [conj:three-calibration-inputs](#conj:three-calibration-inputs), and the $H^1(\\mathrm{Bring})$ alignment is [rem:calibration-cohomology-alignment](#rem:calibration-cohomology-alignment). What remains here is definitional: the three inputs, and $q_0$ as the unique root $q > 1$ of the CAL-2 equation. Existence and uniqueness of that root are proved sorry-free in `QOU.Observations.CalibrationTriple.q0_spec` and `q0_unique`. The older notes below describe the block before the split.",
     },
     {
       kind: "note",
@@ -75,7 +75,7 @@ export default definition({
     {
       kind: "caveat",
       date: "2026-05-25",
-      body: "**The cohomological mapping is structural; the calibration *choice* is independent.** The proposition maps $m_e \\leftrightarrow$ the $W$-plane scale, $q_0 \\leftrightarrow$ the $W$-plane modulus (anchored by the lepton ratio $m_\\mu/m_e$), and $m_\\pi \\leftrightarrow$ the orthogonal $\\mathrm{Vol}(\\mathrm{Hopf})=0$ meson class — the three real degrees of freedom of $H^1 = 2W$ (see [`conj:calibration-cohomology-alignment`](../mass-habiro-plancherel/calibration-cohomology-alignment.md)). These are categorically forced. That they are pinned by CODATA/PDG values *rather than derived structurally* is an independent stance. Open derivation work in flight: PR #1127 (CAL-3 net-ansatz finding), PR #1246 (CAL-2 self-referential critique), and the substrate-$q_0$ workplan (re-opened 2026-05-25). See [`rem:epistemic-status-of-calibrations`](../../meqou-empirics/observations/epistemic-status-of-calibrations.md) for the unified accounting per-CAL.",
+      body: "**The cohomological mapping is structural; the calibration *choice* is independent.** The proposition maps $m_e \\leftrightarrow$ the $W$-plane scale, $q_0 \\leftrightarrow$ the $W$-plane modulus (anchored by the lepton ratio $m_\\mu/m_e$), and $m_\\pi \\leftrightarrow$ the orthogonal $\\mathrm{Vol}(\\mathrm{Hopf})=0$ meson class — the three real degrees of freedom of $H^1 = 2W$ (see [`rem:calibration-cohomology-alignment`](../mass-habiro-plancherel/calibration-cohomology-alignment.md)). These are categorically forced. That they are pinned by CODATA/PDG values *rather than derived structurally* is an independent stance. Open derivation work in flight: PR #1127 (CAL-3 net-ansatz finding), PR #1246 (CAL-2 self-referential critique), and the substrate-$q_0$ workplan (re-opened 2026-05-25). See [`rem:epistemic-status-of-calibrations`](../../meqou-empirics/observations/epistemic-status-of-calibrations.md) for the unified accounting per-CAL.",
       see: "https://github.com/litlfred/qou/pull/1246",
     },
     {

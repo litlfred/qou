@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-blowup-yekutieli",
     "papers/meqou-geometry-and-mass/blocks/conj-critical-exponent",
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-computation",
+    "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-computation",
     "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon"

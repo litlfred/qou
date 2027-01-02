@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-fibre-polynomial-growth",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fibre-polynomial-growth",
+  "kind": "proof",
+  "title": "Proof of the growth dichotomy for the fibre ranks",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth"
+  ],
+  "text": "fibre-polynomial-growth-proof.md",
+  "provenance": "authored"
+}

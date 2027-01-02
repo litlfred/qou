@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-empirics/blocks/ex-hydrogen-knot-structure",
     "papers/meqou-empirics/blocks/prop-hydrogen-shell-writhe",
-    "papers/meqou-empirics/blocks/prop-circle-modes-miss-atomic-shells"
+    "papers/meqou-standard-model/blocks/prop-circle-modes-miss-atomic-shells"
   ],
   "interprets": "papers/meqou-empirics/blocks/prop-hydrogen-shell-writhe",
   "tags": [

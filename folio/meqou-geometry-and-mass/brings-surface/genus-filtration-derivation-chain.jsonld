@@ -15,7 +15,7 @@
   "title": "The derivation chain from $H_n(q)$ to Bring's surface, and where it breaks",
   "uses": [
     "papers/meqou-foundations/blocks/thm-channel-ranks",
-    "papers/meqou-foundations/blocks/conj-fibre-polynomial-growth",
+    "papers/meqou-foundations/blocks/prop-fibre-polynomial-growth",
     "papers/meqou-geometry-and-mass/blocks/prop-genus-filtration-ideal",
     "papers/meqou-geometry-and-mass/blocks/rem-torus-evaluation-block-rank",
     "papers/meqou-geometry-and-mass/blocks/lem-hecke-genus-curvature"

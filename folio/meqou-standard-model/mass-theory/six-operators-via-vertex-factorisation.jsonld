@@ -17,7 +17,7 @@
     "papers/meqou-geometry-and-mass/blocks/prop-six-canonical-knot-operators",
     "papers/meqou-geometry-and-mass/blocks/prop-ramified-disc-fusion"
   ],
-  "interprets": "papers/meqou-foundations/blocks/conj-vertex-is-exceptional-divisor",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-six-canonical-knot-operators",
   "tags": [
     "vertex-factorisation",
     "knot-operator",

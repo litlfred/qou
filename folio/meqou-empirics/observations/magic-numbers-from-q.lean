@@ -5,7 +5,7 @@ import QOU.MassTheory.MagicNumbersFromQ
 # QOU.AtomicMass.MagicNumbersFromQ — sibling trace
 
 Sibling-trace artifact for the content block
-`conj:magic-numbers-from-q`. The authoritative Lean lives in the
+`rem:magic-numbers-from-q`. The authoritative Lean lives in the
 Lake tree at
 `folio/quantum-observable-universe/lean/QOU/AtomicMass/MagicNumbersFromQ.lean`
 (namespace `QOU.AtomicMass`).
@@ -14,7 +14,7 @@ This file is intentionally minimal: it re-exports the canonical
 declarations so the sibling `.lean` discovery convention is
 satisfied without duplicating definitions.
 
-LaTeX: `\label{conj:magic-numbers-from-q}`
+LaTeX: `\label{rem:magic-numbers-from-q}`
 -/
 
 -- Ref: [leitner2026] observations/magic-numbers-from-q

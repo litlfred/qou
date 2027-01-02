@@ -22,12 +22,12 @@
     "conj:alpha-em-two-loop-bloch-schwinger": {
       "derived": [
         "def:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:proton-borromean-assembly"
       ],
       "declared": [],
       "effective": [
         "def:em-coupling-form-b-additive",
-        "conj:proton-borromean-assembly"
+        "def:proton-borromean-assembly"
       ]
     },
     "conj:archimedean-functor-uniqueness": {
@@ -59,7 +59,7 @@
         "prop:mass-energy"
       ]
     },
-    "conj:crystal-basis-resolves-mass-tower-open-problems": {
+    "rem:crystal-basis-resolves-mass-tower-open-problems": {
       "derived": [
         "rem:crystal-basis-resolves-mass-tower-open-problems-context"
       ],
@@ -139,7 +139,7 @@
         "rem:phi-q-aj-machinery-identification-details"
       ]
     },
-    "conj:proton-borromean-assembly": {
+    "def:proton-borromean-assembly": {
       "derived": [
         "def:muon-lepton-relation"
       ],
@@ -1361,8 +1361,8 @@
         "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
         "rem:nine-strand-hopf-quantum",
-        "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
+        "def:nine-strand-saddle-factorises",
+        "def:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
@@ -1384,8 +1384,8 @@
         "rem:neutron-outer-radiative-dressing",
         "conj:nine-strand-electron-anchor",
         "rem:nine-strand-hopf-quantum",
-        "conj:nine-strand-saddle-factorises",
-        "conj:pauli-ladder-fermi-spacing",
+        "def:nine-strand-saddle-factorises",
+        "def:pauli-ladder-fermi-spacing",
         "conj:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
@@ -1487,7 +1487,7 @@
     },
     "prose:intro-model-and-measurement": {
       "derived": [
-        "conj:calibration-cohomology-alignment",
+        "rem:calibration-cohomology-alignment",
         "conj:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
@@ -1496,7 +1496,7 @@
       ],
       "declared": [],
       "effective": [
-        "conj:calibration-cohomology-alignment",
+        "rem:calibration-cohomology-alignment",
         "conj:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
@@ -2791,12 +2791,12 @@
     },
     "sec:conditional-hypotheses-preamble": {
       "derived": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ],
       "declared": [],
       "effective": [
-        "conj:pauli-ladder-fermi-spacing",
+        "def:pauli-ladder-fermi-spacing",
         "rem:fold-level-ladder-how-it-fits"
       ]
     },

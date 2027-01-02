@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-tensor-powers-split-into-jones-wenzl-summands",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:tensor-powers-split-into-jones-wenzl-summands",
+  "kind": "proposition",
+  "title": "Tensor powers of a doublet split into Jones--Wenzl summands when the quantum integers are units",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-temperley-lieb-comodule-maps",
+    "papers/meqou-foundations/blocks/prop-oq-su2-cosemisimple-averaging",
+    "papers/meqou-foundations/blocks/prop-oq-su2-haar-bi-invariance",
+    "papers/meqou-foundations/blocks/prop-fusion-rule-semisimple"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-tensor-powers-split-into-jones-wenzl-summands"
+  ],
+  "cites": [
+    "references/woronowicz1987-twisted-su2",
+    "references/jones1983",
+    "references/wenzl1987-projections",
+    "references/kauffman-lins1994",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "temperley-lieb",
+    "jones-wenzl",
+    "comodule",
+    "clebsch-gordan"
+  ],
+  "leanRef": "qou:QOU.HeckeTemperleyLieb.KaroubiTLDecomp.decompT_mult",
+  "text": "tensor-powers-split-into-jones-wenzl-summands.md",
+  "provenance": "authored"
+}

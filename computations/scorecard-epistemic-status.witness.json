@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-01T22:39:14.748578+00:00",
-  "commitSha": "0369ad29c23b3c4b657ab26019d08230b8164a10",
+  "computedAt": "2027-01-02T01:23:42.738141+00:00",
+  "commitSha": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "939a0f52c453",
-  "scriptCommitSha": "0369ad29c23b3c4b657ab26019d08230b8164a10",
+  "scriptHash": "0af0064f92ac",
+  "scriptCommitSha": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -29,14 +29,12 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.5",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
@@ -44,7 +42,7 @@
     ],
     "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
   },
-  "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
+  "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / SM axioms / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
     "statuses": [
       "Calibration",
@@ -52,6 +50,7 @@
       "Selected",
       "Conditional",
       "Identification",
+      "SM axioms",
       "Unclassified"
     ],
     "vocabulary": {
@@ -63,6 +62,7 @@
         "selected",
         "conditional",
         "identification",
+        "sm-axioms",
         "unclassified"
       ],
       "agreements": [
@@ -191,7 +191,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/FlavorVubVusKaonPionAndTwoStageMbClosureBridge.lean",
         "basis_excerpt": "theorem dashen_violation_sign_threshold_iff",
-        "gloss": "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): uniquely characterized in N^2 by S1 + S2 and proved by the Urech/FLAG Dashen-violation sign-threshold theorem (FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; conditional on minimal h = 5 ladder premise A_K1 (FlavorAndKaonClosureQuarantinePremise)",
+        "gloss": "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): uniquely characterized in N^2 by pair rules 1 and 2 (lowest channel [2]_q, highest channel [6]_q) and proved by the Urech/FLAG Dashen-violation sign-threshold theorem (FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; conditional on minimal h = 5 ladder premise A_K1 (FlavorAndKaonClosureQuarantinePremise)",
         "conjectures": [],
         "conjecture_missing": "minimal h = 5 ladder premise A_K1 in FlavorAndKaonClosureQuarantinePremise (zero global instances)"
       },
@@ -201,7 +201,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/audits/2026-11-20-mk-mpi-derivation-status.md",
         "basis_excerpt": "selected",
-        "gloss": "full +51.48 ppb formula including short-distance EM order-2 jet resummation 1 + ln(1 + hbar_q): while the strong charged core sqrt([3]_q[4]_q) is characterized by S1 + S2 and the Dashen-violation theorem (mk_over_mpi_charged_core), the short-distance EM addend A_K2 and O(hbar_q^3) jet choice remain honestly Selected/quarantined",
+        "gloss": "full +51.48 ppb formula including short-distance EM order-2 jet resummation 1 + ln(1 + hbar_q): while the strong charged core sqrt([3]_q[4]_q) is characterized by pair rules 1 and 2 and the Dashen-violation theorem (mk_over_mpi_charged_core), the short-distance EM addend A_K2 and O(hbar_q^3) jet choice remain honestly Selected/quarantined",
         "name": "kaon-to-pion mass ratio"
       },
       "m_k": {
@@ -530,7 +530,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV (PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
+        "gloss": "rests on a choice of the model, stated as def:edge-share-markov-power-uncapped; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: conditional on FermiSpacing and on EdgeShareIsMarkovPowerOfCellsUncapped (bond share the Markov parameter to the power n_t/n_e, no instance); the exponent is a cell count, not derived; DOMAIN A>=4 (owner card 2026-12-07): the ladder's 1/A odd-odd step is untested at A<=3 and gives 2H +23.3 MeV (PRs 12659, 12670); on 4<=A<=20 light nuclei go from 14.55 to 15.13 % mean error and medium nuclei from 4.6 to 5.9 % against the edge share alone, the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -574,7 +574,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-projector-trace; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: bond share tr P0 = 1/[2]^2 on every edge (P0 = e/[2], the j=0 channel projector of the ruled cup-cap bond e = q - sigma); conditional on BondShareIsProjectorTrace (a share is the trace probability of its channel projector; no instance) and on the production spectral measure; proved: tr P0 + tr P1 = 1 and 4 tr P0 <= 1 for every q (equality only at q^2 = 1), so the port count holds; preregistered (commit df6bb889c4); edges carry half the production edge term, the flat ~34 % shortfall is the missing cell binding (qou-h1e0); shell term fixed per nucleus; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -594,7 +594,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: bond share 2 tr P0 = 2/[2]^2 on every edge (the projector occupancy tr P0 at each end of the bond); conditional on BondEnergyCountsBothEnds (a bond's share is the sum of its two ends' occupancies; no instance), on BondShareIsProjectorTrace and on the production spectral measure; proved: the P1 + P2 end budget 3 at degree 12 is the bond budget 6 (W6), and 2u <= 1 for every q with equality only at q^2 = 1, so production's 1/2 is its classical limit; preregistered (commit 8b5f0581bc); shell term fixed per nucleus; corpus Coulomb at its default cell",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -615,7 +615,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-h (owner cards 2027-01-01); before that: production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-h (owner cards 2027-01-01); before that: production binding plus n_q = min(floor(Z/2), floor(N/2)) complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair (half the pair energy of the quartet's 6 bonds), with the Coulomb term read at law H, c_H(A)^2 = c_fcc^2 + (q0^4 - c_fcc^2)(3/A)^(2/3); conditional on QuartetCellTerm and CoulombRadiusLawH (no instances) and the production premises; proved: W4 is not a port share (bulk end sum 15/4 > 3; reallocation gains at most 4(1 - w) b < w4 when 5w > 2); preregistered (commit 67daac2207) but NOT blind (the level was seen first, disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -644,7 +644,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:coulomb-radius-law-h (owner cards 2027-01-01); before that: bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace; also rests on a choice of the model, stated in def:coulomb-radius-law-h (owner cards 2027-01-01); before that: bulk share 2/[2]^2 (two ends at tr P0) on every contact, plus n_q complete-quartet cells of (1/2)(4 + 2 w_like) b_pair, the braid-invariant (vacuum-trace) share of the quartet's six bonds, exactly 1/2 at every q (QuartetCellShareInvariant.share_half); Coulomb at law H; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawH (no instances); proved: the share is exactly 1/2 at every q (the earlier increment Delta(q0) is not braid invariant; scores agree to 0.0005 points); only a complete quartet reaches the vacuum ring (QuartetSingletClosure); preregistered (commits 38992a6721, 5769a62a54)",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -670,7 +670,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
+        "gloss": "rests on a choice of the model, stated as def:bond-energy-counts-both-ends, def:bond-share-is-projector-trace; also rests on a choice of the model, stated in def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: as the law-H closed-loop row with the Coulomb term at law L2; conditional on QuartetBondsCloseLoop, BondEnergyCountsBothEnds, BondShareIsProjectorTrace and CoulombRadiusLawL2 (no instances); cell share exactly 1/2; preregistered (commits 38992a6721, 5769a62a54)",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -696,7 +696,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:quartet-cell-term, def:coulomb-radius-law-l2 (owner cards 2027-01-01); before that: production binding plus n_q complete-quartet cells of 2 w4 = (4 + 2 w_like) b_pair, with the Coulomb term read at law L2, c_L2(A) = c_fcc + (q0^2 - c_fcc) A^(-1/3); conditional on QuartetCellTerm and CoulombRadiusLawL2 (no instances) and the production premises; same no-go as the law-H row; preregistered (commit 67daac2207) but NOT blind (disclosed); production's c = q0^2 is unchanged",
         "depends_on": [
           {
             "row": "tetrahedral_3d_simplicial",
@@ -845,7 +845,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: conditional on BondShareIsContactCount (bond share s = 1/2 at every contact, no instance); flat -12% underbinding above A = 16 is the open pair-weight scale (linear-spectral-measure); share-3 cap conflicts with the merged 6-port W6 row; production placement may double-count the shell term; not derived",
         "rests_on": [
           "A1",
           "A2",
@@ -878,7 +878,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: no fitted parameter, conditional on the contact-dependent bond budget (bond share 1/2 at every contact, class BondShareIsContactCount, no instance; owner tap 2026-12-05), its three-strand cell cap min(1, 3/deg(v)) and linear spectral measure q_0 * M_1(q_0^{-1}); 3D FCC q-tetrahedral electrical-Stokes + Turaev-Viro hinge simplicial network at (m_e, q_0); radial placement plus the folded-Yukawa shell term for A >= 16 (owner card 2026-12-04, 'Switch, as a Conditional row'; class ShellTerm, resting on the bond-range and radial spin-orbit classes)",
         "rests_on": [
           "A1",
           "A2",
@@ -898,7 +898,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
+        "gloss": "rests on a choice of the model, stated as def:bond-share-is-contact-count; also rests on a choice of the model, stated in def:linear-spectral-measure (owner cards 2027-01-01); before that: composite nuclear rest mass M(Z,N) = Z m_p + N m_n - B_3D(Z,N) across 2,542 measured AME2020 nuclides; no fitted parameter, conditional on its three-strand port cap and linear spectral measure (plus conditional constituent m_n) and, for A >= 16, on the folded-Yukawa shell term (class ShellTerm)",
         "depends_on": [
           {
             "row": "m_p",
@@ -932,30 +932,25 @@
         "name": "nuclear rest masses"
       },
       "charge_Q": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/StandardModel/Cluster2BCQEDKashaevAndStructuralDischargeBridge.lean",
-        "basis_excerpt": "theorem charge_Q_anomaly_and_neutral_udd_full_discharge",
-        "gloss": "FULL ALGEBRAIC DISCHARGE in Cluster2BCQEDKashaevAndStructuralDischargeBridge: chiral cubic anomaly factorization 18 y_Q (y_u + 4 y_Q)(y_u - 2 y_Q) = 0, exact N46 equivalence (Q_u + 2 Q_d = 0) <-> 6 y_Q = 1 <-> (Q_nu = 0), and exact electric charges (2/3, -1/3, +1, 0, -1, 0) are proved unconditionally; formal zero-global-instance leaf ChargeQRepresentationContentLeaf isolates the 15-state SU(3) x SU(2) representation content + N37 Z/2 orientation bit",
-        "conjectures": [],
-        "conjecture_missing": "formal Lean leaf ChargeQRepresentationContentLeaf (15-state SU(3) x SU(2) representation content + N37 orientation bit; chiral anomaly & neutral udd fully discharged)"
+        "status": "SM axioms",
+        "derivation_status": "sm-axioms",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/sm-axioms",
+        "basis": "folio/meqou-standard-model/sm-forces-and-charges/standard-model.md",
+        "basis_excerpt": "**S1** *(One generation, after Furey)*",
+        "gloss": "the strands (S0) and one generation with its hypercharges (S1) are Standard Model axioms; the overall sign is convention N37 and proton = uud, neutron = udd is the usual identification. Algebra in Cluster2BCQEDKashaevAndStructuralDischargeBridge: chiral cubic anomaly factorization 18 y_Q (y_u + 4 y_Q)(y_u - 2 y_Q) = 0, exact N46 equivalence (Q_u + 2 Q_d = 0) <-> 6 y_Q = 1 <-> (Q_nu = 0), and exact electric charges (2/3, -1/3, +1, 0, -1, 0) are proved unconditionally; the representation content that ChargeQRepresentationContentLeaf isolates is that of S0 and S1",
+        "sm_axioms": [
+          "S0",
+          "S1"
+        ],
+        "sm_axioms_note": "overall sign: convention N37; the nucleons read as $uud$ and $udd$"
       },
       "alpha_form_b": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
-        "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -966,37 +961,21 @@
         "name": "fine-structure constant, Form B"
       },
       "alpha_form_c": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/alpha-em-schwinger-ladder.witness.json",
-        "basis_excerpt": "AlphaEmTwoLoopBlochSchwingerClass",
-        "gloss": "conditional on AlphaEmTwoLoopBlochSchwingerClass",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); conditional on AlphaEmTwoLoopBlochSchwingerClass",
         "name": "fine-structure constant, Form C"
       },
       "rydberg_form_b": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
-        "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; rival zero-defect statement of Form C",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; rival zero-defect statement of Form C",
         "depends_on": [
           {
             "row": "alpha_form_b",
@@ -1007,20 +986,12 @@
         "name": "Rydberg energy, Form B"
       },
       "rydberg_form_c": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/alpha-em-schwinger-ladder.witness.json",
-        "basis_excerpt": "AlphaEmTwoLoopBlochSchwingerClass",
-        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is -2x the alpha^-1 error; inherits its hypothesis",
-        "conjectures": [
-          {
-            "label": "conj:alpha-em-two-loop-bloch-schwinger",
-            "md": "folio/meqou-empirics/observations/alpha-em-two-loop-bloch-schwinger.md",
-            "lean_ref": "qou:QOU.Archimedean.FormCTwoLoopIndependence.FormCInWindow",
-            "title": "Two-loop Bloch–Schwinger fixed point for the fine-structure constant"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is -2x the alpha^-1 error; inherits its hypothesis",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -1100,7 +1071,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "every accuracy row that rests on one is Selected",
-        "gloss": "rests on a choice of the model, stated in def:site-packed-charge (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
+        "gloss": "rests on a choice of the model, stated as def:coulomb-cell-fibre-steps; also rests on a choice of the model, stated in def:site-packed-charge, def:coulomb-cell-fibre-steps (owner cards 2027-01-01); before that: production Coulomb (owner card 2026-12-07): A >= 5 conditional on SitePackedCharge (d = (3/2) lambda_pi not derived, range lambda_pi/2; no instance); A = 3 conditional on CellFibreSteps (c = q0^2)",
         "rests_on": [
           "C3",
           "A17"
@@ -1254,20 +1225,12 @@
         ]
       },
       "lvap_h2o_zerofit": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
-        "basis_excerpt": "theorem zerofit_eoh_and_lvap_cleared_bridge",
-        "gloss": "100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
-        "conjectures": [
-          {
-            "label": "def:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis",
-            "md": "folio/meqou-standard-model/nuclear-interactions/triton-axial-mec-and-zerofit-h2o-lvap-conjecture.md",
-            "lean_ref": "qou:QOU.Nuclear.TritonAxialMecAndRow2BondEnergy.TritonAxialMecAndZeroFitLvapClass",
-            "title": "Equilateral $K_3$ $\\Delta(1232)$ axial meson-exchange coupling for ${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$ beta decay and two-center Rydberg coupling for $\\mathrm{O\\text{--}H}$ bond dissociation and water latent heat"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
+        "gloss": "selected by inheritance (uses the fine-structure constant, whose indices 9 and 10 are an assumption; owner card 2027-01-01); 100% zero-fit water enthalpy of vaporization from (m_e, alpha_QOU(q_0), q_0) via H_3(q_0) Wedderburn E_{cov,0}, Pauling-Coulson-Bent hybridization, AX2E2 lone-pair weight, and K_4 Koszul cooperativity: L_vap(H2O) = 40.4791 kJ/mol (-0.438% pure QOU; 40.5409 kJ/mol -0.286% Clementi-Raimondi cross-check; 0 empirical E_OH); conditional on conj:triton-axial-mec-and-zerofit-h2o-lvap-hypothesis and ZeroFitWaterLVapPremise",
         "depends_on": [
           {
             "row": "m_e",
@@ -1283,36 +1246,20 @@
         "name": "water enthalpy of vaporization, zero-fit Wedderburn and Koszul"
       },
       "beta_tm_rows": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/FccGamowTellerSelection.lean",
-        "basis_excerpt": "class BetaTransferMatrixPerQuarkScaleClass",
-        "gloss": "bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)",
-        "conjectures": [
-          {
-            "label": "conj:beta-transfer-matrix-per-quark-scale",
-            "md": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
-            "lean_ref": "qou:QOU.Nuclear.FccGamowTellerSelection.BetaTransferMatrixPerQuarkScaleClass",
-            "title": "Step scale $3c = \\hbar_q m_e$ of the bare monotone transfer-matrix beta shift, one step per crossing of the electron word"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "folio/meqou-empirics/observations/beta-transfer-matrix-per-quark-scale.md",
+        "basis_excerpt": "This definition records a choice of the model",
+        "gloss": "rests on the chosen crossing energy def:beta-transfer-matrix-per-quark-scale (owner card 2027-01-01); before that: bare monotone transfer-matrix skein shift |log_q(P_dau/P_par)| hbar_q m_e/3 with zero fitted parameter; LogFormUniqueness forces the c log form and leaves c free, so these six rows are conditional on the step scale 3 c = (1 - q^-1) m_e, one step per crossing of the electron word (BetaTransferMatrixPerQuarkScaleClass, no instance)"
       },
       "beta_3d_sylvester_rows": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "folio/quantum-observable-universe/lean/QOU/Nuclear/CompositeBetaShapeAndBenchmarkUpgrade.lean",
-        "basis_excerpt": "class CompositeBetaShapeAndBenchmarkClass",
-        "gloss": "3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta",
-        "conjectures": [
-          {
-            "label": "def:composite-beta-fns-and-3d-benchmark-qbeta",
-            "md": "folio/meqou-standard-model/nuclear-interactions/composite-beta-fns-and-3d-benchmark-qbeta.md",
-            "lean_ref": "qou:QOU.Nuclear.CompositeBetaShapeAndBenchmarkUpgrade.CompositeBetaShapeAndBenchmarkClass",
-            "title": "Uniform-sphere $\\Lambda_{\\mathrm{FCC}}$ finite-nuclear-size $1\\mathrm{u}$ shape-factor dressing and three-dimensional Wigner--Sylvester / radial-star composite $Q_{\\beta^-}$ coupling"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:composite-beta-fns-and-3d-benchmark-qbeta (owner cards 2027-01-01); before that: 3D binding difference Q = Q_n + dB_sym + dB_pair + dB_shell - dE_C (rank-2 Fermi-hop Sylvester symmetry step, Wigner SU(4) pairing, discrete-Poisson Wigner-Seitz Watson-FCC Coulomb), zero fitted parameter, scored against AME2020 ground-to-ground Q; conditional on def:composite-beta-fns-and-3d-benchmark-qbeta"
       },
       "q_beta_free_neutron": {
         "status": "Selected",
@@ -1361,32 +1308,12 @@
         "name": "neutron beta-decay Q-value, Borromean diquark-quadrupole split"
       },
       "q_beta_nine_strand": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/qbeta/qbeta-nine-strand-kms-amplitude.witness.json",
-        "basis_excerpt": "C9-Lambda",
-        "gloss": "9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)",
-        "conjectures": [
-          {
-            "label": "conj:nine-strand-saddle-factorises",
-            "md": "folio/meqou-empirics/observations/nine-strand-saddle-factorises.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandSaddleFactorises",
-            "title": "C9-F: the nine-strand saddle factorises (weights pinned)"
-          },
-          {
-            "label": "rem:nine-strand-hopf-quantum",
-            "md": "folio/meqou-empirics/observations/nine-strand-hopf-quantum.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandBetaAmplitude.NineStrandHopfQuantum",
-            "title": "C9-H (reading): the electron's Hopf quantum is carried through"
-          },
-          {
-            "label": "conj:nine-strand-electron-anchor",
-            "md": "folio/meqou-empirics/observations/nine-strand-electron-anchor.md",
-            "lean_ref": "qou:QOU.Nuclear.NineStrandC9LambdaAnchor.NineStrandElectronAnchor",
-            "title": "C9-Λe: the electron anchors the release temperature"
-          }
-        ]
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "a conjecture block that states a choice of the model becomes a definition, and every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated as def:nine-strand-electron-anchor, def:nine-strand-saddle-factorises (owner cards 2027-01-01); before that: 9-strand KMS release 2 Lambda ln q0; conditional on C9-F, C9-H and C9-Lambda (scale 8G m_e); QOU/Nuclear/NineStrandConditionalDischarge.lean reduces C9-F/C9-H to postulates, does not discharge them; scored beside the T^3 split (owner 2026-12-02)"
       },
       "q_beta_nine_strand_weyl_sinh": {
         "status": "Selected",
@@ -1569,7 +1496,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "folio/meqou-empirics/observations/weak-axial-cabibbo-cayley.md",
         "basis_excerpt": "This definition records a choice of the model",
-        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also conj:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
+        "gloss": "rests on the chosen axial and Cabibbo values def:weak-axial-cabibbo-cayley (owner card 2027-01-01); also ident:electroweak-vev-fixed-point; also rem:neutron-lifetime-weak-bridge; also rem:neutron-outer-radiative-dressing; also rem:inner-gamma-w-radiative-box-beta-shift; before that: free-neutron lifetime with the outer correction and the inner gamma-W box Delta_R^V(q0) from Sirlin's formula evaluated on model inputs (model alpha, Bring-Schwinger M_Z, m_A = m_p + 2 m_pi, 3Y = 6Qbar = 1, A_g = 0) and the elastic photon factor delta_RC^lambda on g_A, 5/3 axial arm; the premises 3Y = 1 (quark hypercharge is open in the corpus), A_g = 0 and m_A are assumptions; no arm is selected; the pion-induced part of delta_RC^lambda is not carried, and the literature band (1.4-2.6 %) moves this row by -1.8 to -3.7 % (docs/audits/2026-12-29-beta-decay-em-radiative-corrections-inventory.md); conditional on InnerGammaWRadiativeBoxAndAtomicShiftClass (no instance) and the tau_n^{f_C} classes",
         "depends_on": [
           {
             "row": "tau_n_outer",
@@ -1847,15 +1774,15 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 58,
-      "Conditional": 37,
+      "Selected": 66,
+      "Conditional": 28,
       "Identification": 1,
+      "SM axioms": 1,
       "Unclassified": 0
     },
     "conditional_without_paper_conjecture": [
       "mk_over_mpi_charged_core",
       "mb_twostage_sweedler",
-      "charge_Q",
       "vsepr",
       "mu_p_mu_n",
       "bbn_mass5_gap",
@@ -1919,9 +1846,9 @@
           "status": "Restated (owner card 2026-12-11, PR #13400): ⟨λ, λ+2ρ⟩ is proved to be the only instance, and the full-twist eigenvalue q^(2c(λ)) on every Hecke block is proved (`seminormalRep_gamma_pow`). Open: identifying the Hecke full twist with the U_q(gl₄) ribbon twist on V^⊗n is cited (Jimbo; Drinfeld), not proved. The old class `UqSU4CasimirOfYoungShape` (vacuous) is in fsh-guts."
         },
         "A10": {
-          "item": "`StrongChargeSymmetric`: strong part evaluated with min(Z, N) (mirror placement)",
+          "item": "`StrongChargeSymmetric`: strong part equal for mirror nuclei (the better-bound of the two placements)",
           "where": "`QOU/Nuclear/MirrorPlacementSymmetry.lean`",
-          "status": "Relabelled 2026-12-13: charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout) and one named choice (the placement is taken on the neutron-rich side, min(Z, N)). Wired in production: `strong_contact_budget_mev` places min(Z, N) protons, so every row on the production strong part rests on this identification and choice."
+          "status": "Charge symmetry is proved for weight-space readouts (`StrongChargeSymmetryFromWeightMirror.lean`); what remains is an identification (the strong part is a readout). The side of the placement is not a choice: since 2027-01-01 production takes the better-bound of the two (`StrongPlacementMirror.lean`), which gives a nucleus and its mirror the same strong part."
         },
         "A11": {
           "item": "`FermiSpacing`: Pauli-ladder spacing",

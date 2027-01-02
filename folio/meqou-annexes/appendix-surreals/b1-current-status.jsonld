@@ -15,7 +15,7 @@
   "title": "The GS-depth / period-depth correspondence: what is theorem-level and what is open",
   "uses": [
     "papers/meqou-annexes/blocks/conj-b1-hyperbolic-rows-theorem",
-    "papers/meqou-standard-model/blocks/thm-joint-galois-braid-cells",
+    "papers/meqou-geometry-and-mass/blocks/thm-joint-galois-braid-cells",
     "papers/meqou-standard-model/blocks/prop-cl3-zeta5-orbit-sum-identity",
     "papers/meqou-standard-model/blocks/rem-jones-faithfulness-crossing-8"
   ],

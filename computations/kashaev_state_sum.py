@@ -28,6 +28,12 @@ Audit-only; no wiring.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -60,13 +66,13 @@ def crosscheck(Ns=(5, 8, 10, 13, 20), dps=40):
 
 if __name__ == "__main__":
     print("Kashaev quantum-dilog state sum [Kas95]  ==  U_q(sl₂) R-matrix engine\n")
-    print(f"  figure-eight, log-scale (dps=40).  Vol(4₁)={float(VOL_4_1):.6f} via the")
+    print(f"  figure-eight, log-scale (dps=40).  Vol(4₁)={_df(VOL_4_1):.6f} via the")
     print("  merged figure_eight_kashaev_volume.py (reused, not re-derived).\n")
     rows = crosscheck()
     ok = True
     for (N, ks, eng, d) in rows:
         ok = ok and d < mp.mpf(10) ** (-30)
-        print(f"    N={N:3d}: log Kashaev={float(ks):.6f}  log engine={float(eng):.6f}  Δ={float(d):.1e}")
+        print(f"    N={N:3d}: log Kashaev={_df(ks):.6f}  log engine={_df(eng):.6f}  Δ={_df(d):.1e}")
     print(f"\n  => {'IDENTICAL (state sum = engine to 40 digits)' if ok else 'MISMATCH'}")
 
     wit = {

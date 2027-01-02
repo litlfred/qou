@@ -67,7 +67,10 @@ for k, v in checks.items():
     print(f"{k}: {v}")
 ok = checks["P1_letter_norm_eq_q_all_signs"] and checks["P2_elliptic_at_q0"] and checks["P3_strictly_between"]
 out = pathlib.Path(__file__).with_name("coulomb-cell-cstar-norm.witness.json")
-atomic_write_json(out, {"description": "C*-norm of one gamma-gamma vertex in H_3(q)",
-    "q0Anchor": "proton", "dps": 60, "seminormal_sigma2": str(s2), "checks": checks,
-    "all_preregistered_pass": bool(ok)})
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"description": "C*-norm of one gamma-gamma vertex in H_3(q)",
+            "q0Anchor": "proton", "dps": 60, "seminormal_sigma2": str(s2), "checks": checks,
+            "all_preregistered_pass": bool(ok)}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+atomic_write_json(out, _payload)
 sys.exit(0 if ok else 1)

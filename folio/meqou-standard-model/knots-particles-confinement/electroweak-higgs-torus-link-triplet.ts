@@ -3,7 +3,7 @@ import { identification } from "../../schema/builders";
 export default identification({
   label: "ident:electroweak-higgs-torus-link-triplet",
   title:
-    "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet",
+    "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — even-twist 2-component torus-link triplet",
   lean: {
     ref: "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
     validation: "not_checked",
@@ -14,8 +14,6 @@ export default identification({
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:higgs-doublet-one-strand",
     "def:spin-involution",
-    "prop:force-carrier-bring-uniqueness",
-    "prop:torus-knot-genus-four-unique",
     "meqou-foundations:def:hecke-normal-form",
     "meqou-foundations:rem:hecke-algebra-from-braiding",
     "meqou-foundations:def:writhe-character",

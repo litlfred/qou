@@ -23,6 +23,6 @@ export default proposition({
   lean: { ref: "qou:QOU.Archimedean.cohomological_embedding_statement",
     validation: "not_checked",
   },
-  uses: ["rem:fivefold-symmetry"],
+  uses: ["rem:fivefold-symmetry", "prop:torus-knot-generators"],
   examples: ["rem:fivefold-symmetry"],
 });

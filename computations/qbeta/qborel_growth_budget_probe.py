@@ -43,6 +43,12 @@ Nothing fitted, nothing wired.
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import os
 import subprocess
 from fractions import Fraction
@@ -118,10 +124,10 @@ def main() -> None:
         for d in D_VALUES:
             r = per_d[str(d)]
             print(
-                f"{d:>3} {float(mp.mpf(r['measured_deg_t_over_n2']['decimal'])):>12.4f} "
-                f"{float(mp.mpf(r['rsz_predicted_1_over_2d']['decimal'])):>9.4f} "
+                f"{d:>3} {_df(mp.mpf(r['measured_deg_t_over_n2']['decimal'])):>12.4f} "
+                f"{_df(mp.mpf(r['rsz_predicted_1_over_2d']['decimal'])):>9.4f} "
                 f"{str(r['reading_matches_rsz']):>6} "
-                f"{float(mp.mpf(r['budget_deg_c_minus_t_over_n2']['decimal'])):>+9.4f} "
+                f"{_df(mp.mpf(r['budget_deg_c_minus_t_over_n2']['decimal'])):>+9.4f} "
                 f"{str(r['kernel_absorbs_growth']):>8}"
             )
         print()

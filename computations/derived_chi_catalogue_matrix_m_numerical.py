@@ -237,6 +237,8 @@ def chi_rust_at_q(
 
 
 def main() -> int:
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     wb = WitnessBuilder(
         "derived-chi-catalogue-matrix-m-numerical",
         engine="python",
@@ -314,7 +316,7 @@ def main() -> int:
         # Speedup ratio. The fair comparison is Rust wall time vs
         # numerical-backend call wall time (precompute is one-time
         # amortizable over many calls).
-        call_speedup = rust_s / call_s if call_s > 0 else float("inf")
+        call_speedup = rust_s / call_s if call_s > 0 else float("inf")  # float64-ok: wall-clock speedup sentinel
 
         print(f"  {status} λ={list(shape)} dim={dim}  "
               f"precompute={precompute_s*1000:6.1f} ms  "

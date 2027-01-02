@@ -20,5 +20,8 @@ for name, b in (("W1_b=q0", q0), ("W2_b=t", t), ("W3_b=t^2", t**2)):
     out[name] = {"b": mp.nstr(b,10), "g_A": mp.nstr(ga,8), "g_A_rel": mp.nstr(ge,4), "V_ud": mp.nstr(vud,8), "V_ud_rel": mp.nstr(ve,4),
                  "passes": bool(abs(ge) < 0.02 and abs(ve) < 0.01)}
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with (_HERE / "weak_parameter.witness.json").open("w", encoding="utf-8") as _wf:
-    json.dump(q0_stamped({"scriptFile": Path(__file__).name, **out}, "proton"), _wf, indent=1, default=_mpf_strict_json_default)
+    json.dump(_payload, _wf, indent=1, default=_mpf_strict_json_default)

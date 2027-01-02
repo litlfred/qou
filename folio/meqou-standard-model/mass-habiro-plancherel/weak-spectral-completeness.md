@@ -93,12 +93,7 @@ Hecke quadratic relation alone.
 
 The $T(2,8)$ pair is indexed by its link rather than by $H$, to keep it distinct from the Higgs idempotent $e_H$ of [the categorical $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ action on the aether](#conj:g-action-on-aether), which is a rank-one idempotent on $A^{(H)}$ and not a Wedderburn block of $H_2(q)$.
 
-The three torus links all embed in the same Bring-surface
-genus-$4$ Seifert fiber
-([completeness of torus-embeddable generators](#meqou-geometry-and-mass:prop:torus-embeddable-complete)),
-since their Seifert genera $1, 2, 3$ are each $\leq 4$, the same
-ambient host as the saturating EM/strong carriers
-$\{T_{2,9}, T_{3,5}\}$.
+The Seifert surface of each of the three torus links embeds in Bring's surface, though not all three disjointly ([genera of the three links](#prop:electroweak-triplet-bring-embedding)).
 
 **Proof**
 
