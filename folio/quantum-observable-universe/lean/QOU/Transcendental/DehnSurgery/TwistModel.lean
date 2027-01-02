@@ -126,7 +126,7 @@ theorem uAux_ne_zero {p : I × I} (h : 1 ≤ ‖nu p‖) : uAux p ≠ 0 := by
       have : β ≠ 0 := by linarith
       rw [(mul_eq_zero.1 h1).resolve_left this, (mul_eq_zero.1 h2).resolve_left this] at h3
       norm_num at h3
-  · push_neg at hb
+  · push Not at hb
     obtain ⟨b1, b2, b3, b4⟩ := hb
     have hs0' := lt_of_le_of_ne hs0 (Ne.symm b1)
     have hs1' := lt_of_le_of_ne hs1 b2
@@ -167,8 +167,8 @@ noncomputable def normC (x : ℂ) : Circle := if h : x = 0 then 1 else ⟨x / �
   show x / ‖x‖ ∈ Metric.sphere (0 : ℂ) 1
   rw [mem_sphere_zero_iff_norm, norm_div, Complex.norm_real, norm_norm, div_self (norm_ne_zero_iff.2 h)]⟩
 
-theorem coe_normC {x : ℂ} (h : x ≠ 0) : (normC x : ℂ) = x / ‖x‖ := by
-  rw [normC, dif_neg h]
+theorem coe_normC {x : ℂ} (h : x ≠ 0) : (normC x : ℂ) = x / ‖x‖ :=
+  congrArg (fun c : Circle => (c : ℂ)) (dite_eq_right h)
 
 theorem continuousOn_normC : ContinuousOn normC {x | x ≠ 0} := by
   refine Topology.IsInducing.subtypeVal.continuousOn_iff.2 (ContinuousOn.congr (f := fun x : ℂ => x / ‖x‖) ?_
@@ -210,7 +210,7 @@ theorem u_pt (z : Circle) : u (pt (rim z)) = z := by
     have := two_le_norm_nu h
     rw [h1, Circle.norm_coe] at this
     norm_num at this
-  push_neg at h3
+  push Not at h3
   have h4 : ∀ x : I, x ≠ 0 → x ≠ 1 → 0 < (x : ℝ) * (1 - x) := fun x hx hx' =>
     mul_pos (unitInterval.pos_iff_ne_zero.2 hx) (sub_pos.2 (show (x : ℝ) < 1 from unitInterval.lt_one_iff_ne_one.2 hx'))
   have h5 : uAux (pt (rim z)) = (((pt (rim z)).1 * (1 - (pt (rim z)).1) * ((pt (rim z)).2 * (1 - (pt (rim z)).2)) : ℝ) : ℂ) *
@@ -272,7 +272,7 @@ theorem modelLink_ext (r : Circle → Disc → Disc) (hr : Continuous fun x : Ci
     (hn : ∀ z w, ‖(r z w : ℂ)‖ = ‖(w : ℂ)‖) (hs : ∀ z, Function.Bijective (r z)) :
     (modelLink r hr hn hs).ext = {q | 1 ≤ ‖nu (q.1.2, q.2)‖} := by
   ext ⟨⟨z, s⟩, t⟩
-  rw [mem_setOf_eq, ← not_lt, FramedLink.ext, mem_compl_iff, not_iff_not]
+  rw [mem_ofPred_eq, ← not_lt, FramedLink.ext, mem_compl_iff, not_iff_not]
   constructor
   · rintro ⟨⟨_, z', w⟩, hw, h⟩
     simp only [modelLink, Prod.mk.injEq] at h
@@ -356,7 +356,7 @@ theorem modelLink_interior (r : Circle → Disc → Disc) (hr : Continuous fun x
     have := two_le_norm_nu h
     rw [nu_pt] at this
     linarith [Disc.norm_le (r x.2.1 x.2.2)]
-  push_neg at h3
+  push Not at h3
   exact ⟨⟨unitInterval.pos_iff_ne_zero.2 h3.1, unitInterval.lt_one_iff_ne_one.2 h3.2.1⟩,
     ⟨unitInterval.pos_iff_ne_zero.2 h3.2.2.1, unitInterval.lt_one_iff_ne_one.2 h3.2.2.2⟩⟩
 

@@ -85,7 +85,7 @@ def IsSurgery (ι M M' : Type*) [TopologicalSpace ι] [TopologicalSpace M] [Topo
 /-- In compact Hausdorff spaces a surgery map is a homeomorphism of the exteriors. -/
 noncomputable def SurgeryMap.homeomorph [CompactSpace M] [T2Space M'] {L : FramedLink ι M} {L' : FramedLink ι M'}
     {f : M → M'} (h : SurgeryMap L L' f) : L.ext ≃ₜ L'.ext :=
-  haveI : CompactSpace L.ext := isCompact_iff_compactSpace.1 L.isClosed_ext.isCompact
+  have : CompactSpace L.ext := isCompact_iff_compactSpace.1 L.isClosed_ext.isCompact
   Continuous.homeoOfEquivCompactToT2 (f := h.bij.equiv f) (h.contOn.mapsToRestrict h.bij.mapsTo)
 
 theorem SurgeryMap.homeomorph_apply [CompactSpace M] [T2Space M'] {L : FramedLink ι M} {L' : FramedLink ι M'}
@@ -99,7 +99,7 @@ theorem SurgeryMap.exists_symm [CompactSpace M] [T2Space M'] [Nonempty M] {L : F
     obtain ⟨x, rfl⟩ := h.homeomorph.surjective y
     rw [Homeomorph.symm_apply_apply, h.homeomorph_apply, h1 _ x.2]
   refine ⟨Function.invFunOn f L.ext, ⟨?_, ?_, fun i z w => ?_⟩, h1⟩
-  · rw [continuousOn_iff_continuous_restrict]
+  · rw [continuousOn_iff_continuous_domRestrict]
     exact (continuous_subtype_val.comp h.homeomorph.symm.continuous).congr fun y => (h2 y).symm
   · exact Set.InvOn.bijOn ⟨fun y hy => h.bij.surjOn.rightInvOn_invFunOn hy, fun x hx => h1 x hx⟩
       h.bij.surjOn.mapsTo_invFunOn h.bij.mapsTo

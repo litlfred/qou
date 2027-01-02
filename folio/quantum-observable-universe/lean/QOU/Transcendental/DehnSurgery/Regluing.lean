@@ -44,7 +44,7 @@ theorem exists_surgery_of_regluing {X Y M M' : Type*} [TopologicalSpace X] [Topo
   obtain ⟨n, L₁, L₁', f₁, h₁, a1, a2, a3, a4⟩ := exists_collarSurgery hτ
   refine ⟨n, ?_⟩
   let X₀ : Set X := (c '' {x | x.2 ≠ 0})ᶜ
-  haveI : CompactSpace X₀ := isCompact_iff_compactSpace.1 hco.isClosed_compl.isCompact
+  have : CompactSpace X₀ := isCompact_iff_compactSpace.1 hco.isClosed_compl.isCompact
   let p₁ : S × I → M := a ∘ c
   let p₁' : S × I → M' := a' ∘ c
   let p₂ : X₀ ⊕ Y → M := Sum.elim (fun x => a x) b

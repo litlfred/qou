@@ -94,13 +94,13 @@ theorem IsDehnTwist.collarSurgery [CompactSpace S] [T2Space S] {τ : S ≃ₜ S}
   let p₂ : (Oᶜ : Set S) × I → S × I := Prod.map Subtype.val id
   have i₁ : Function.Injective p₁ := hinj.prodMap Function.injective_id
   have c₁ : Topology.IsClosedEmbedding p₁ := (hA.prodMap continuous_id).isClosedEmbedding i₁
-  haveI : CompactSpace (Oᶜ : Set S) := isCompact_iff_compactSpace.1 hopen.isClosed_compl.isCompact
+  have : CompactSpace (Oᶜ : Set S) := isCompact_iff_compactSpace.1 hopen.isClosed_compl.isCompact
   have c₂ : Topology.IsClosedEmbedding p₂ := (continuous_subtype_val.prodMap continuous_id).isClosedEmbedding
     (Subtype.val_injective.prodMap Function.injective_id)
   -- the ends of an interval
   have hends : ∀ s : I, s ∉ Ioo (0 : I) 1 → s = 0 ∨ s = 1 := fun s hs => by
     by_contra hne
-    push_neg at hne
+    push Not at hne
     exact hs ⟨unitInterval.pos_iff_ne_zero.2 hne.1, unitInterval.lt_one_iff_ne_one.2 hne.2⟩
   have hO : ∀ z s, A (z, s) ∉ O → s = 0 ∨ s = 1 := fun z s hs => hends s fun h => hs ⟨_, h, rfl⟩
   have hfix : ∀ z s t, A (z, s) ∉ O → twistMap ((z, s), t) = ((z, s), t) := fun z s t hs => by
