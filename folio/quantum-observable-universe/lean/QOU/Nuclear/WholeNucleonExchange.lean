@@ -24,7 +24,8 @@ Two facts.
   With `δ = q + q⁻¹` this is `(q² - 1)² = 0` (`exchange_q`).
 * `value_relabel`: a rule that moves strands, and acts in any way on a further label such as
   colour, has the same value on a state and on its relabelling. Relabelling spin as isospin takes
-  the deuteron kind to two neutrons (`deuteron_swap`), so such a rule gives both the same value.
+  the deuteron kind to two alike nucleons (`deuteron_swap`). That such a rule then gives both the
+  same value is put together by hand.
 -/
 
 namespace QOU.Nuclear.WholeNucleonExchange
@@ -50,7 +51,8 @@ theorem exchange_sq (a b δ : R) (u : A) (hu : u * u = δ • u) :
     smul_smul]
   module
 
-/-- **An exchange that squares to one needs loop value `±2`.** -/
+/-- **An exchange that squares to one, satisfies the braid relation and is not a number needs loop
+value `±2`.** -/
 theorem exchange_loop_sq [IsDomain R] (a b δ : R) (u v : A) (hu : u * u = δ • u) (hv : v * v = δ • v)
     (huv : u * v * u = u) (hvu : v * u * v = v)
     (free : ∀ c : R, c • (u - v) = 0 → c = 0)
@@ -112,15 +114,16 @@ end Relabel
 
 section Nucleon
 
-/-- Three times the product of the two states that are antisymmetric in the first pair, plus the
-product of the two states that are symmetric in it: the nucleon of spin `s` and isospin `t`. Labels
-are (spin, isospin). -/
+/-- The two states of three spins with total spin one half and third component `s`: antisymmetric in
+the first pair, and symmetric in it. -/
 def mixed (s : Bool) (x y z : Bool) : ℤ × ℤ :=
   (if x ≠ y ∧ z = s then (if x then 1 else -1) else 0,
    if x = y ∧ x = s ∧ z ≠ s then (if s then 2 else -2)
    else if x ≠ y ∧ z = s then (if s then -1 else 1) else 0)
 
-/-- The nucleon at `q = 1`. -/
+/-- The nucleon of spin `s` and isospin `t` at `q = 1`: three times the product of the two states
+antisymmetric in the first pair, plus the product of the two symmetric in it. Labels are
+(spin, isospin). -/
 def nucleon (s t : Bool) (l : Fin 3 → Bool × Bool) : ℤ :=
   3 * (mixed s (l 0).1 (l 1).1 (l 2).1).1 * (mixed t (l 0).2 (l 1).2 (l 2).2).1
     + (mixed s (l 0).1 (l 1).1 (l 2).1).2 * (mixed t (l 0).2 (l 1).2 (l 2).2).2
