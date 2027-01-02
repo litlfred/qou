@@ -73,6 +73,8 @@ export default chapter({
         "shell-filling-pairing-gap",
         "shell-filling-equivalent-orbitals",
         "shell-filling-equivalent-orbitals-proof",
+        "hund-from-positive-repulsion",
+        "hund-from-positive-repulsion-proof",
         "shell-filling-rule-table-data",
         "shell-filling-electronegativity-ilp",
         "valence-from-braid",

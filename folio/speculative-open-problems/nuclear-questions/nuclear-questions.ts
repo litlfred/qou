@@ -26,6 +26,8 @@ export default chapter({
         "q-beta-eigenphase-hecke-obstruction-proof",
         "three-strands-turn-by-every-angle",
         "three-strands-turn-by-every-angle-proof",
+        "reversal-odd-generator-angle",
+        "reversal-odd-generator-angle-proof",
         "q-beta-transfer-eigenphase",
       ],
     }),
