@@ -1,6 +1,6 @@
 At every torus knot the volume and the Chern–Simons values lie in the step of the period filtration that the [depth dictionary](#meqou-standard-model:def:depth-dictionary) assigns to them, and this needs no part of Goncharov's or Beilinson's conjectures. Here $\mathcal{P}_\bullet$ is the complex version of the filtration, so that $i\pi = \log(-1)$ belongs to it.
 
-Among the Bring-natural torus-knot generators of [Bring-embeddable knots: genus-bounded table and per-knot witness targets for the depth dictionary](#meqou-geometry-and-mass:rem:bring-embeddable-knots), seven entries naming six distinct knots since $T(2, 5) \cong T(5, 2)$:
+Among the Bring-natural torus-knot generators of [Bring-embeddable knots: genus-bounded table and per-knot witness targets for the depth correspondence](#meqou-geometry-and-mass:rem:bring-embeddable-knots), seven entries naming six distinct knots since $T(2, 5) \cong T(5, 2)$:
 
 $$
   \{T(2, 3),\; T(2, 5),\; T(2, 7),\; T(2, 9),\; T(3, 4),\; T(3, 5),\; T(5, 2)\}
