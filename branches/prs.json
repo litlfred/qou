@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:11:57Z",
- "generatedBy": "preview-index.yml run 53295418899",
+ "generatedAt": "2027-01-02T12:14:53Z",
+ "generatedBy": "preview-index.yml run 53295740856",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,62 @@
  },
  "prs": [
   {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "e248bed92459a3b4bf14da35aa79b381f3943ac7",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T12:14:39Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22864,
+   "title": "Draft text: a confined body seen from outside (proposition for the book)",
+   "stage": "draft",
+   "labels": [],
+   "head": "fe044668773785d7dffed896074a3636ef7b78f7",
+   "branch": "claude/confined-body-proposition-text-2027-01-02",
+   "updatedAt": "2027-01-02T12:14:28Z",
+   "createdAt": "2027-01-02T12:14:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "ec15a18d8b4ea91465dca3f297259caa8b2b0adb",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T12:13:25Z",
+   "createdAt": "2027-01-02T10:41:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 20480,
+   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
+   "stage": "ready",
+   "labels": [],
+   "head": "513ccfea7ef02510fea9c169d346f2d35a6cc8f7",
+   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
+   "updatedAt": "2027-01-02T12:12:58Z",
+   "createdAt": "2026-12-27T06:11:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
    "number": 22857,
    "title": "Two charged bodies, and gears that line up",
    "stage": "draft",
@@ -83,18 +139,6 @@
    "branch": "claude/induced-line-strength-2027-01-02",
    "updatedAt": "2027-01-02T12:10:52Z",
    "createdAt": "2027-01-02T12:10:52Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "26d82cfaf6028e19a31b22d4764b2ceaf73ce39f",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T12:10:32Z",
-   "createdAt": "2027-01-02T10:17:27Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -126,23 +170,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
-  },
-  {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "352be1ae241fe860a47ca90ee15c9bf4f02133b3",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T12:08:13Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
   },
   {
@@ -905,27 +932,6 @@
    },
    "checks": {
     "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20480,
-   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "6bb8b04f54d1ea74ca9b2d33c816f1c31beeec5d",
-   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
-   "updatedAt": "2026-12-29T09:56:09Z",
-   "createdAt": "2026-12-27T06:11:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
-   "checks": {
-    "preflight": "ok",
     "qa": "",
     "build": "",
     "anyFail": false
