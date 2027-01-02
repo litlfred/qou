@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:32:09Z",
- "generatedBy": "preview-index.yml run 53223036306",
+ "generatedAt": "2027-01-02T00:35:21Z",
+ "generatedBy": "preview-index.yml run 53223604706",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -69,9 +69,9 @@
    "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
    "stage": "draft",
    "labels": [],
-   "head": "d725b239149d646feda66ff42dd42e21e4305b6e",
+   "head": "f55505cd33e1ef74fe591a7d63f72c358ec0b03d",
    "branch": "claude/bring-consistency-corrections-2027-01-01",
-   "updatedAt": "2027-01-02T00:30:13Z",
+   "updatedAt": "2027-01-02T00:32:46Z",
    "createdAt": "2027-01-01T23:49:36Z",
    "author": "litlfred",
    "thread": {
@@ -192,18 +192,6 @@
     "build": "ok",
     "anyFail": false
    }
-  },
-  {
-   "number": 20580,
-   "title": "Pieri photon shift as a spin \u00b11/2 rule",
-   "stage": "ready",
-   "labels": [],
-   "head": "11405f1a8bc4f1c64a6a37ddc9868a9600d105a6",
-   "branch": "claude/pieri-spin-rule-20261227",
-   "updatedAt": "2027-01-02T00:16:27Z",
-   "createdAt": "2026-12-27T11:14:14Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 20351,
