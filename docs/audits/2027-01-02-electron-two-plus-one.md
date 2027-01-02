@@ -51,16 +51,26 @@ If all three strands had hypercharge `y`, the electron and the antineutrino toge
 whether the word is read as an oriented link (section 2 applies) or as a word on `V` with separate hypercharges (then no row of section 2 is a conflict, and the pages only need to say that writhe and winding are
 taken on `V`).
 
+**Decided 2027-01-02.** Owner card answer, relayed by swarm manager #2, verbatim option *"On V, charge kept apart (Recommended)"*. `def:electron-knot` now says so, and seven pages link to it where they count linking, writhe or winding. So no row of section 2 is a conflict. Still open, for the
+owner:
+
+- **`rem:beta-decay-skein-separation` puts the electron on one strand, strand 4,** and `def:beta-decay-skein` gives it three. Both hold if the fourth strand is the lepton strand whose partner is the antineutrino. With the antineutrino leaving read as a neutrino coming in, this strand is a neutrino before and an
+  electron after, as that page assumes. The electron's other two strands are then the second pair. Proposal, not applied. Before: "Put the nucleon on strands $1$ to $3$ and the electron on strand $4$." After: "Put the nucleon on strands $1$ to $3$ and, on strand $4$, the one of the electron's three strands whose
+  partner is the antineutrino; the electron's other two strands are the second pair and take no part in this coupling." That they take no part is a choice. They are joined to strand 4 by the electron's own word,
+  which this coupling does not contain.
+- **`prop:linking-does-not-fix-charge` uses `σ₁²σ₂⁻¹` for the muon and `σ₁⁴σ₂⁻¹` for the tau.** `def:lepton` has `σ₀⁴σ₁⁻¹` and `σ₀⁶σ₁⁻¹`. With those words the linking sums are `2, 4, 6` in place of `2, 2, 4`. The conclusion, that charge is not a function of the linking sum, rests on item 2 and not on item 1. The Lean
+  defines `muon` and `tau` as the page's words, so a change of the words changes these two definitions, `lepton_linkSums` and the first clause of the theorem together with the page.
+
 ## 5. Does an observation cost anything if it only conjugates?
 
-This belongs to the wording of `rem:observation-intent-energy`, which waits for the owner.
+Decided 2027-01-02. Owner card answer, relayed by swarm manager #2, verbatim option *"Only the shift of q costs (Recommended)"*. The page is corrected along the lines below.
 
 - **Crossing energy gives the conjugation no cost.** `def:crossing-energy` is defined for braids and does not change under conjugation by braids. The result of an observation is in general not a braid, so it has no crossing energy at all. The conjugation changes no trace.
 - **The book already has a cost elsewhere.** An observation has two data, the direction `w` and the shift `δq` of the parameter. `observation-energy` computes the cost from the shift alone: "The first-order shift is the observation cost", that is `δq · ∂S/∂q`.
 - **What uses the "injected crossing"?** No block cites `rem:observation-intent-energy`. The sorting energy `q + 1/q` is the gap between two channels. Its page says that no element of the algebra of one crossing moves a pair between them, so sorting is not a conjugation by such an element either.
   The uncertainty theorem takes this gap as a given number.
 
-So a consistent text needs no new number. Proposal, not applied:
+So a consistent text needs no new number. The proposal was:
 
 Before: "Every observation costs at least one crossing's worth of $\hbar_q$." After: "An observation that shifts $q$ by $\delta q > 0$ costs, to first order, the shift of the action ([observation energy](#meqou-foundations:prop:observation-energy))."
 
