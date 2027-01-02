@@ -3,7 +3,7 @@
 The [existence proposition](#meqou-foundations:prop:quantum-observable-universe-exists) does not fix $q$: over $\mathbb{C}$ every nonzero $q$ that is not a root of unity is allowed. The Chern--Simons reading makes a further choice, $q = e^{\pi i/(k + h^{\vee})}$ and $\mathbf{C} = \mathrm{Rep}_{k}(\widehat{\mathfrak{g}})$, the modular tensor category at level $k$. This choice ties $k$ to $q$. This category simultaneously fixes the braiding in the Skein relation and the Chern-Simons partition function on the brane. The index $k = \langle c_{2}(\mathrm{Ad}(P)), [M] \rangle$ determines the $q$-deformation of the $q$-dimensions $[m]_{q}, [n]_{q}$ and the functional $\mathrm{CS}(T_{m, n})$ through a single Reshetikhin-Turaev construction. The numerical prediction specialises this shared object. Under this choice it does not combine two independent quantities.
 
 **Conjecture (Chern-Simons :refterm[descent]{#meqou-foundations:descent} correction, $\kappa$ unproved).**
-*The fine structure constant receives corrections from the Chern–Simons invariants of the force-carrier torus knots $T_{2,9}$ and $T_{3,5}$ on Bring's surface:*
+*The fine structure constant receives corrections from the Chern–Simons invariants of the genus-four pair of torus knots $T_{2,9}$ and $T_{3,5}$ on Bring's surface:*
 
 $$
   \frac{1}{\alpha_{\mathrm{EM}}}
@@ -36,7 +36,7 @@ $$
 *Proof sketch (does not close $\kappa$).*
 The bare coupling $\alpha = q^{-1}/([9]_q \cdot [10]_q)$ is the one of the [EM coupling projection](#meqou-standard-model:prop:em-coupling-projection). Its numerator $q^{-1}$ and the integers $9$ and $10$ are assumptions; they are not derived from the braiding.
 
-The correction arises from the :refterm[descent]{#meqou-foundations:descent} decomposition of the coupling endomorphism $P_{\mathrm{anti}}$ on the force-carrier configuration. The torus knots $T_{2,9}$ and $T_{3,5}$ are non-hyperbolic. Their $\tau$-image geometric invariant is the Chern–Simons functional, not the hyperbolic volume:
+The correction arises from the :refterm[descent]{#meqou-foundations:descent} decomposition of the coupling endomorphism $P_{\mathrm{anti}}$ on the genus-four pair. The torus knots $T_{2,9}$ and $T_{3,5}$ are non-hyperbolic. Their $\tau$-image geometric invariant is the Chern–Simons functional, not the hyperbolic volume:
 
 $$
   \mathrm{CS}(T_{m,n})
