@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2027-01-01T22:46:54.570720+00:00",
-  "commitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
-  "durationMs": 39,
+  "computedAt": "2027-01-02T02:59:56.009919+00:00",
+  "commitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
+  "durationMs": 138,
   "computation": "symmetrized-binding-probe",
   "scriptFile": "symmetrized_binding_probe.py",
-  "scriptHash": "cf56356a6ad0",
-  "scriptCommitSha": "9fe97ce04082f5440457b7dc8f77e496195e7b89",
+  "scriptHash": "4b7c17a4940e",
+  "scriptCommitSha": "7defd53a1407e6e6fd385563aee7a68b38c98bd4",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -142,5 +142,6 @@
     ]
   },
   "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "evaluates symmetrized binding probe at canonical proton-anchored q_parameter.Q_MP"
 }
