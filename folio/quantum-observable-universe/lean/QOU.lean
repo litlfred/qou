@@ -3034,6 +3034,7 @@ import QOU.BraidsAndKnots.ColourVacuumRingGrowth
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 import QOU.BraidsAndKnots.ColourSwapOnGenerator
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
+import QOU.BraidsAndKnots.ConfinementLocalisationCounterexample
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.ConfinementLevelFiltration
 import QOU.BraidsAndKnots.ConnectedSum.ClosedBraid
