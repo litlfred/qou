@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/link-diagram-of-degree-k"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4756f7f5f102",
+          "ts": "b9a59dd5f21b",
+          "lean": "990324bde9f7",
+          "lean_statement": "320635079772"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "984bd7c15a63abf49f2d2cfa9e32191b9db03618",
+        "evidence": "An independent second reader (a separate Claude agent) found two mistakes in the first version (values at sign -1, shifts that change colours); both were corrected in Lean and text and read again. Statement, proof, degree_peak_iff, degree_step and three_inner agree."
+      }
+    ]
+  }
+}

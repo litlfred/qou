@@ -282,6 +282,7 @@ import BraidKnotOctonion.RationalSchur
 import BraidKnotOctonion.RationalStateIntegralCuspTorsionBringHomologyGoldenDilogCostinTransseriesBridge
 import BraidKnotOctonion.RibbonFramedTrace
 import BraidKnotOctonion.RossmannCCBridge
+import BraidKnotOctonion.ExteriorPair
 import BraidKnotOctonion.S5CharactersOnBringDeformations
 import BraidKnotOctonion.S5StrongSymmetricGenus
 import BraidKnotOctonion.SYTEnumeration
@@ -2935,9 +2936,12 @@ import QOU.Algebra.BlockDetProd
 import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
+import QOU.Audit.JetDescent
 import QOU.Audit.NineStrandChoices
 import QOU.Audit.NucleonColourCentre
+import QOU.Audit.QuantumLanglandsDual
 import QOU.Audit.SelectedChoiceCuts
+import QOU.Audit.VertexDivisor
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
 import QOU.BraidsAndKnots.AdjointTorsionSaddlePrefactors
@@ -4748,6 +4752,7 @@ import QOU.FluidDynamics.JonesTraceFormStatements
 import QOU.FluidDynamics.AetherTLCellTower
 import QOU.FluidDynamics.BackwardDSS
 import QOU.FluidDynamics.BringTessellationNonAbelianStokes
+import QOU.FluidDynamics.CascadeClosure
 import QOU.FluidDynamics.CrowInstabilityDispersion
 import QOU.FluidDynamics.DECYekutieliStokes
 import QOU.FluidDynamics.DiscreteLichnerowicz
@@ -4767,6 +4772,10 @@ import QOU.FluidDynamics.KMOThreeDRGauge
 import QOU.FluidDynamics.KestenFusionGap
 import QOU.FluidDynamics.KhesinHelicityAlgebraic
 import QOU.FluidDynamics.LambCalculus
+import QOU.FluidDynamics.ModalAdvection
+import QOU.FluidDynamics.ModalAdvectionDifference
+import QOU.FluidDynamics.ModalAdvectionQ
+import QOU.FluidDynamics.ModalEstimates
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.FluidDynamics.PlaneFieldCalculus
 import QOU.FluidDynamics.PolynomialQuantumStress
@@ -6663,6 +6672,7 @@ import QOU.QuantumGroup.QuantumPlaneFrobenius
 import QOU.QuantumGroup.QuantumPlaneSchurOrthogonality
 import QOU.QuantumGroup.QuantumPlaneSchurPairing
 import QOU.QuantumGroup.Route4BraidedJet
+import QOU.QuantumGroup.SUq2LeftLaplacian
 import QOU.QuantumGroup.SUqThreeConjugate
 import QOU.QuantumGroup.SUqThreeHaarExists
 import QOU.QuantumGroup.SUqThreeHaarState
@@ -9107,6 +9117,11 @@ import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Measurability
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBound
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.NormBoundNonneg
 import QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.SquareIntegral
+import QOU.Transcendental.FluidDynamics.EnstrophyGronwall.EnstrophyLe
+import QOU.Transcendental.FluidDynamics.EnstrophyGronwall.EnstrophyLeAllTime
+import QOU.Transcendental.FluidDynamics.EnstrophyGronwall.EqZeroOfRate
+import QOU.Transcendental.FluidDynamics.EnstrophyGronwall.ExistsSmall
+import QOU.Transcendental.FluidDynamics.EnstrophyGronwall.LeMulExp
 import QOU.Transcendental.FluidDynamics.EquatorialPolarViscosityRatioReal
 import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence
 import QOU.Transcendental.FluidDynamics.FiniteModeQNSGlobalExistence.EnergyLe
@@ -9287,6 +9302,17 @@ import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionExists
 import QOU.Transcendental.FluidDynamics.FrozenVortex.SolutionUnique
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexLines
 import QOU.Transcendental.FluidDynamics.FrozenVortex.VortexTheorem
+import QOU.Transcendental.FluidDynamics.ModalFlow.Bound
+import QOU.Transcendental.FluidDynamics.ModalFlow.Statement
+import QOU.Transcendental.FluidDynamics.ModalFlow.Unique
+import QOU.Transcendental.FluidDynamics.RoughShear.Jump
+import QOU.Transcendental.FluidDynamics.RoughShear.Statement
+import QOU.Transcendental.FluidDynamics.RoughShear.TwoLeDimH
+import QOU.Transcendental.FluidDynamics.RoughShear.ViscousModeTendsto
+import QOU.Transcendental.FluidDynamics.StraightVortexPair.NotIntegrableOfRate
+import QOU.Transcendental.FluidDynamics.StraightVortexPair.NotSqrtDecay
+import QOU.Transcendental.FluidDynamics.StraightVortexPair.SeparationConst
+import QOU.Transcendental.FluidDynamics.StraightVortexPair.Statement
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.NonemptyQTurbulenceCascadeModel
 import QOU.Transcendental.FluidDynamics.q_turbulence_spectrum.QTurbulenceSpectrum
 import QOU.Transcendental.FormalGroups.LogAdditivityDomain
@@ -18318,6 +18344,7 @@ import QOU.EightfoldWay.DiquarkAntiquarkQDimForcesThree
 import CompactQuantumMetrics.HaarInvarianceStatement
 import QCalculus.QIntegerAlexanderTorus
 import QOU.Core.DiracPowerExpansion
+import QOU.Core.FreeFibreSource
 import QOU.Core.GenericStrandPullbackFoundations
 import MathlibExt.Electrical.ElectricalBraidStatements
 import CompactQuantumMetrics.BringCanonicalRing.Statement
@@ -18763,6 +18790,8 @@ import QOU.BringsSurface.ColourWeightToH1NoGo
 import QOU.StandardModel.GaStruckStrandClosure
 import QOU.EightfoldWay.FlavourBringNoSeven
 import QOU.FluidDynamics.RibbonFlipStokes
+import QOU.FluidDynamics.ShearFlowModes
+import QOU.FluidDynamics.StraightVortexPair
 import QOU.FluidDynamics.WickStepPressure
 import QOU.LiftingDescent.YekutieliTetrahedronStokes
 import QOU.StandardModel.PhotonInField
