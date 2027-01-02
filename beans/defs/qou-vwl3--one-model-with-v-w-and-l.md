@@ -245,3 +245,10 @@ Owner, verbatim: "always need to keep prior entaglemet/antimatter.. i think it i
 ## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 2027-01-02 part 3b (owner 'work minimized action'): checked the coordinator's twist-by-theta pass. Lean TwistedActionContactTerm.lean: the trace expansion; the stationary value c-(2d+lambda J)^2/(4t), in which h and the scale of a cancel but lambda does not, plus a term linear in J unless tr(Dr)=0; the four-power words = the book's weights; SM tr Q=0, tr Q^2=16 (ordinary dims only, the categorical trace would depend on q). lambda=1, E=M and alpha-vs-e^2-vs-e^2/4pi are all choices. Owner question: the book is inconsistent on whether Yang-Mills is in tr(L_q) (categorical-action-vs-chern-simons and instanton-intro against qou-canonical-action and dirac-power-expansion-action-terms). PR #22776 head 16c9760. Stays open.
+
+**2027-01-02 09:56Z.** Three repairs are on main, each approved by the owner and passed by the independent reader:
+- #22738: `thm:su2-emergence` is proved in Lean from the axioms of the page (`QOU.su2_emergence_of_fundamental_strand`), without a Noetherian hypothesis; unitarity is claimed only in degree two; the threshold claim is gone.
+- #22773: axiom N2 says that the volume form is not zero over any residue field. Without it `cor:letters-of-degree-three` failed for a zero fibre. Lean already had the clause.
+- #22742: `thm:em-spectral-completeness` has conditions that a braiding can meet (`em_spectral_completeness_hecke`). The new `prop:em-coupling-projection` (#22766, another session) follows.
+
+Not done: the sliding derivation u^2 = ±q in `rem:two-strand-singlet-unit-trace` is on paper, not in that page's Lean. `su2-emergence-volume-determinant` still cites `thm:channel-ranks` (the Noetherian route) for rank two. No full Lean build was run on these three.
