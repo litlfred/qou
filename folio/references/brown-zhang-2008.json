@@ -32,7 +32,8 @@
       ]
     ]
   },
-  "DOI": "10.1016/j.jalgebra.2008.03.028",
+  "DOI": "10.1016/j.jalgebra.2007.03.050",
   "URL": "https://arxiv.org/abs/math/0603732",
-  "note": "Twisted Poincaré duality for Noetherian AS-Gorenstein Hopf algebras: HH^i(H, M) = HH_{d-i}(H, nu M) with nu the Nakayama automorphism. Cited by thm:qou-obstruction-reduction (proof, Step 2) as the correct form of the duality the block previously stated untwisted and cohomology-to-dual-cohomology. Ingested 2026-09-15 (owner upload 8a3c9a474)."
+  "note": "Twisted Poincaré duality for Noetherian AS-Gorenstein Hopf algebras: HH^i(H, M) = HH_{d-i}(H, nu M) with nu the Nakayama automorphism. Cited by thm:qou-obstruction-reduction (proof, Step 2). Ingested 2026-09-15 (owner upload 8a3c9a474). DOI corrected 2026-12-30 from 10.1016/j.jalgebra.2008.03.028 (L. M. Shneerson, pp. 2218-2279) to 10.1016/j.jalgebra.2007.03.050 (J. Algebra 320(5), 1814-1850, verified against Crossref).",
+  "issue": "5"
 }

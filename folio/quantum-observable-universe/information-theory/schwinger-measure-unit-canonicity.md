@@ -1,5 +1,0 @@
-The canonical unit $\varsigma = 1$ of the [Schwinger proper-time measure](#def:schwinger-measure-unit) is a convention. The density $ds/s$ has no scale, and scale invariance fixes it only up to the factor $\varsigma$.
-
-One might hope that the moments fix the factor. For a single mode with eigenvalue $1$, Euler's integral gives $\int_0^\infty s^n e^{-s}\,\varsigma\,\frac{ds}{s} = \varsigma\,(n-1)!$, so asking for the moments $(n-1)!$ gives $\varsigma = 1$. The one-loop determinant does not have a single mode. With the eigenvalues $\mu$ its $n$-th moment is $\varsigma\,(n-1)!\sum_\mu \mu^{-n}$. If this equals $(n-1)!$ for three consecutive $n$, and $\varsigma$ and all $\mu$ are positive, then every $\mu$ is $1$ and $\varsigma$ times the number of modes is $1$. The reason is one line: the sum $\sum_\mu \varsigma\,\mu^{-n}(\mu^{-1} - 1)^2$ is then $0$, and none of its terms is negative. The Laplacian of a flat torus has infinitely many eigenvalues, and the modes $k$ and $-k$ share one, so the condition fails there and nothing forces the unit.
-
-Formal statement: [the moments of a loop with many modes](../lean/QOU/MassTheory/BorelVariableLoopModes.lean).

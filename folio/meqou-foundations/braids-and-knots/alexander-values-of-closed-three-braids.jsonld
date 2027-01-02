@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-alexander-values-of-closed-three-braids",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:alexander-values-of-closed-three-braids",
+  "kind": "proposition",
+  "title": "The Alexander polynomial at $t = i$ of a knot that is a closed three-strand braid",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-jones-polynomial-of-a-knot-near-one",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-alexander-values-of-closed-three-braids"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "alexander-polynomial",
+    "jones-polynomial",
+    "braid-index",
+    "burau"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.conway_three_braid_knot_cases",
+  "text": "alexander-values-of-closed-three-braids.md",
+  "provenance": "authored"
+}

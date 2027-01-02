@@ -1,0 +1,77 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/whitehead-lemmas",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/whitehead-lemmas"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0ed2761342ce",
+          "ts": "1ecf6cf4a0ce",
+          "lean": "70a7be81bc84",
+          "lean_statement": "c9998034dfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "a2b78ab443e082576b11b6643f7607352ec507c3",
+        "evidence": "Read against casimirOp_lie, d_homotopy_add_homotopy_d, exists_d_eq, eq_zero_of_d_eq_zero, exact_of_isIrreducible, eq_zero_of_isIrreducible, whitehead_one, whitehead_two, exists_isCompl_of_isSemisimple: same hypotheses and conclusions."
+      },
+      {
+        "field_hash": {
+          "md": "0ed2761342ce",
+          "ts": "a206cec8ba3c",
+          "lean": "70a7be81bc84",
+          "lean_statement": "c9998034dfd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4ab8bb0abc5d6aef22f3d294d2f587504fef058f",
+        "evidence": "Statement, proof and Lean (LieCohomology.whitehead_two and the modules named in authorNotes) agree; the example over the integers is marked as prose only. Read again after the citation change."
+      },
+      {
+        "field_hash": {
+          "md": "0ed2761342ce",
+          "ts": "a99a724c2c2d",
+          "lean": "aefd4fc94ff1",
+          "lean_statement": "1c3c96b37ba2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "772f7280eb116f27ba8dfc4ee52b93d38d56fe84",
+        "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
+      },
+      {
+        "field_hash": {
+          "md": "0ed2761342ce",
+          "ts": "a99a724c2c2d",
+          "lean": "96c6e5c49c90",
+          "lean_statement": "80e59561503a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9b16080f96bbea9fad412d7abd86f0091857ece9",
+        "evidence": "Page, proof and Lean statement read side by side: the named theorem states every item of the page with the same hypotheses, and the narrative proof follows the same steps."
+      }
+    ]
+  }
+}

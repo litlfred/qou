@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-t1-pairing-qbeta-shifts",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:t1-pairing-qbeta-shifts",
+  "kind": "proof",
+  "title": "Proof of the beta-minus shifts from the like-pair pairing term",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-t1-pairing-qbeta-shifts",
+    "papers/meqou-standard-model/blocks/def-t1-interface-pairing"
+  ],
+  "leanRef": "qou:QOU.Nuclear.T1InterfacePairing.qbeta_shift_package",
+  "leanVerified": true,
+  "text": "t1-pairing-qbeta-shifts-proof.md",
+  "provenance": "authored"
+}

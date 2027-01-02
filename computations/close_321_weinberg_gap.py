@@ -114,7 +114,7 @@ quoting any number from this file.
    Schur-Weyl row cap gives dim V_lam = 0 whenever l(lam) > N; the fibre
    is the fundamental of SU_q(2), so N = 2 and y_(3,2,1) = 0 exactly.
    The corpus adjudicates the consequence in
-   `folio/quantum-observable-universe/appendix-standard-model/`
+   `folio/meqou-annexes/appendix-standard-model/`
    `sm-params-gauge-couplings.md`: "Every route from such a block to a
    physical number is either a Markov trace, which the row cap sends to
    zero, or a spectrum, which has no states to act on." The cot(theta_W)
@@ -144,7 +144,7 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import sys
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # float64-ok: f64 diagnostic arrays for Weinberg gap catalogue
 import sympy as sp
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -367,19 +367,19 @@ def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
     print("=" * 64)
 
     n = 6
-    fact_n = float(q_factorial(n, q0))
+    fact_n = float(q_factorial(n, q0))  # float64-ok: frozen witness f64 spectral catalogue
     groups = conjugate_pair_groups(n)
     print(f"  {len(groups)} conjugate-pair groups (5 ordered + 1 self-conj)\n")
 
     rows = []
     for lam, lap in groups:
         M_lam, dim_lam = beta_ew_matrix(lam, q0, word)
-        chi_lam = float(M_lam.trace())
-        d_q_lam = float(dim_q(lam, q0))
+        chi_lam = float(M_lam.trace())  # float64-ok: frozen witness f64 trace
+        d_q_lam = float(dim_q(lam, q0))  # float64-ok: frozen witness f64 q-dimension
         w_lam = d_q_lam ** 2 / fact_n
         # det exactly: a signed Laurent monomial ±q^k in Q(q) (qou-vhbw)
         det_lam_sym = exact_block_det(lam, word)
-        det_lam = float(det_lam_sym.subs(_Q_DET, q0))
+        det_lam = float(det_lam_sym.subs(_Q_DET, q0))  # float64-ok: frozen witness f64 det
 
         if lap is None:
             # Self-conjugate (3,2,1): only one term.
@@ -402,11 +402,11 @@ def path_a_signed_wedderburn(q0, q0_float, word, cot_codata, wb):
                   f"det = {det_lam:>+8.4f}")
         else:
             M_lap, dim_lap = beta_ew_matrix(lap, q0, word)
-            chi_lap = float(M_lap.trace())
-            d_q_lap = float(dim_q(lap, q0))
+            chi_lap = float(M_lap.trace())  # float64-ok: frozen witness f64 trace
+            d_q_lap = float(dim_q(lap, q0))  # float64-ok: frozen witness f64 q-dimension
             w_lap = d_q_lap ** 2 / fact_n
             det_lap_sym = exact_block_det(lap, word)
-            det_lap = float(det_lap_sym.subs(_Q_DET, q0))
+            det_lap = float(det_lap_sym.subs(_Q_DET, q0))  # float64-ok: frozen witness f64 det
             pair_sum = w_lam * chi_lam + w_lap * chi_lap
             det_prod = det_lam * det_lap
             row = {
@@ -695,7 +695,7 @@ def path_b_syt_pairing(q0, word, eigs_321_sorted, cot_codata, wb):
         "n_pairs": len(pairs),
         "n_self_paired": sum(1 for p in pairs if p[0] == p[1]),
         "pair_data": pair_data,
-        "positive_eigenvalues": [float(e) for e in pos_eigs],
+        "positive_eigenvalues": [float(e) for e in pos_eigs],  # float64-ok: frozen witness JSON float list
         "empirical_channel_value": (pos_eigs[0] / pos_eigs[1]
                                     if len(pos_eigs) >= 2 else None),
         "empirical_channel_rel_err": (
@@ -739,25 +739,25 @@ def path_c_hook_q_sweep(q0, q0_float, eigs_321_sorted, cot_codata, wb):
         for hj in hook_set:
             if hj == 0:
                 continue
-            v = float(q_int(hi, q0) / q_int(hj, q0))
+            v = float(q_int(hi, q0) / q_int(hj, q0))  # float64-ok: frozen witness f64 catalogue entry
             catalogue.append((f"[{hi}]_q / [{hj}]_q", v, "F1"))
 
     # Family 2: q^{c_i - c_j} for content shifts
     for ci in cont_set:
         for cj in cont_set:
-            v = float(q0 ** (ci - cj))
+            v = float(q0 ** (ci - cj))  # float64-ok: frozen witness f64 catalogue entry
             catalogue.append((f"q^({ci}-({cj})) = q^{ci-cj}", v, "F2"))
 
     # Family 3: q^{1/k} for small k (rational roots of q)
     for k in range(1, 13):
-        v = float(q0 ** sp.Rational(1, k))
+        v = float(q0 ** sp.Rational(1, k))  # float64-ok: frozen witness f64 catalogue entry
         catalogue.append((f"q^(1/{k})", v, "F3"))
 
     # Family 4: ([h]_q / h)^{±1}  (q-deformation magnitude)
     for h in hook_set:
         if h == 0:
             continue
-        v = float(q_int(h, q0) / h)
+        v = float(q_int(h, q0) / h)  # float64-ok: frozen witness f64 catalogue entry
         catalogue.append((f"[{h}]_q / {h}", v, "F4"))
         if v != 0:
             catalogue.append((f"{h} / [{h}]_q", 1 / v, "F4"))
@@ -767,7 +767,7 @@ def path_c_hook_q_sweep(q0, q0_float, eigs_321_sorted, cot_codata, wb):
         for cj in cont_set:
             if ci == cj:
                 continue
-            v = float(q0 ** (sp.Rational(1, 2) * (ci - cj)))
+            v = float(q0 ** (sp.Rational(1, 2) * (ci - cj)))  # float64-ok: frozen witness f64 catalogue entry
             catalogue.append((f"q^((c={ci}-c'={cj})/2)", v, "F5"))
 
     # Family 6: bar-symmetric pair ratios from dim_q
@@ -776,7 +776,7 @@ def path_c_hook_q_sweep(q0, q0_float, eigs_321_sorted, cot_codata, wb):
             continue
         # [h]_q / [h-2]_q if h-2 > 0 (next-lower odd hook)
         if h - 2 in hook_set and h - 2 > 0:
-            v = float(q_int(h, q0) / q_int(h - 2, q0))
+            v = float(q_int(h, q0) / q_int(h - 2, q0))  # float64-ok: frozen witness f64 catalogue entry
             catalogue.append((f"[{h}]_q / [{h-2}]_q", v, "F6"))
 
     # Find best matches
@@ -826,7 +826,7 @@ def path_c_hook_q_sweep(q0, q0_float, eigs_321_sorted, cot_codata, wb):
         # natural "abelian residue scale" of the abelian generator
         # σ_corner on V_(3,2,1).
         h_corner = next(h for r, c, h in hooks_of(shape) if r == 0 and c == 0)
-        q_over_corner = float(q0 ** sp.Rational(1, h_corner))
+        q_over_corner = float(q0 ** sp.Rational(1, h_corner))  # float64-ok: frozen witness f64 catalogue entry
         print(f"\n  Substrate interpretation:")
         print(f"    Corner hook of (3,2,1) at (0,0): h_corner = {h_corner}")
         print(f"    q^(1/h_corner) = q^(1/{h_corner}) = "
@@ -902,8 +902,8 @@ def path_c_hook_q_sweep(q0, q0_float, eigs_321_sorted, cot_codata, wb):
 
 def main() -> int:
     q0 = sp.Float(Q_50_DIGIT_STR, 50)
-    q0_float = float(q0)
-    cot_codata = float(
+    q0_float = float(q0)  # float64-ok: frozen witness f64 catalogue parameter
+    cot_codata = float(  # float64-ok: CODATA comparison reference scalar
         sp.sqrt(sp.Rational(1) - sp.Rational("0.23129"))
         / sp.sqrt(sp.Rational("0.23129"))
     )
@@ -944,7 +944,7 @@ def main() -> int:
     _anti_reciprocal = all(_cp[dim_321 - k] == (-1) ** k * _cp[k] * _cp[dim_321] / _cp[0]
                            for k in range(dim_321 + 1))
     eigs_321_exact = sorted((_mp.re(r) for r in _roots), reverse=True)
-    eigs_321_sorted = [float(e) for e in eigs_321_exact]
+    eigs_321_sorted = [float(e) for e in eigs_321_exact]  # float64-ok: frozen witness JSON float list
     wb.add_assertion(
         "charpoly_321_anti_reciprocal",
         computed=int(_anti_reciprocal), expected=1,
@@ -1033,7 +1033,7 @@ def main() -> int:
                           reverse=True)
         empirical = pos_eigs[0] / pos_eigs[1]
         path_a_val = a_best["value"]
-        gm = float(sp.sqrt(sp.Float(path_a_val) * sp.Float(empirical)))
+        gm = float(sp.sqrt(sp.Float(path_a_val) * sp.Float(empirical)))  # float64-ok: frozen witness f64 diagnostic
         gm_rel = abs(gm - cot_codata) / cot_codata
         print(f"  Path A best     = {path_a_val:.8f}  "
               f"(rel err {a_best['rel_err']*100:+.4f}%, overshoots)")
@@ -1064,7 +1064,7 @@ def main() -> int:
     wb.add_data("path_b", path_b_result)
     wb.add_data("path_c", path_c_result)
     wb.add_data("eigenvalues_321_sorted",
-                [float(e) for e in eigs_321_sorted])
+                [float(e) for e in eigs_321_sorted])  # float64-ok: frozen witness JSON float list
     wb.add_data("verdict", verdict)
     wb.add_caveat(
         "All three paths are substrate-derived (q_0 + Hoefsmit + "

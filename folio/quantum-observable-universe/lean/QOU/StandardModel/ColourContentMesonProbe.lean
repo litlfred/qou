@@ -32,7 +32,8 @@ graph is a triangle of quark slots with alternating edge signs.
 direction (`F > 1`), with the proton untouched. But `F − 1` vanishes to second order at `q = 1`, so
 near `q = 1` it is a small correction, not a binding scale. Whatever makes a meson much heavier
 than an electron is not this normalised colour factor. Everything here is an identity over a
-commutative ring or an ordered field; no measured value enters.
+commutative ring or a strictly ordered commutative ring (Stage `T2`, zero `[Field]`); no measured
+value enters.
 
 -- Ref: [turaev1994] V. G. Turaev, Quantum Invariants of Knots and 3-Manifolds, de Gruyter (1994),
 --   Ch. I–II (ribbon categories, quantum dimensions and twists).
@@ -50,19 +51,25 @@ def X {R : Type*} [CommRing R] (t : R) : R :=
 def Y {R : Type*} [CommRing R] (t : R) : R :=
   t ^ 4 + 2 * t ^ 10 + 3 * t ^ 16 + 2 * t ^ 22 + t ^ 28
 
-/-- The cleared forms agree with the bracket expressions, in a field with `t ≠ 0`. -/
-theorem X_Y_brackets {K : Type*} [Field K] (t : K) (ht : t ≠ 0) :
-    let q := t ^ 3
-    X t = 1 + (q + q⁻¹) * (q ^ 3 + q + q⁻¹ + q⁻¹ ^ 3) * q ^ 6 ∧
-      Y t = t ^ 16 * (q ^ 2 + 1 + q⁻¹ ^ 2) ^ 2 := by
-  intro q
-  have hq : q ≠ 0 := pow_ne_zero 3 ht
-  have e : t ^ 3 * (t ^ 3)⁻¹ = 1 := mul_inv_cancel₀ hq
-  refine ⟨?_, ?_⟩ <;> simp only [X, Y, q]
-  · linear_combination (-t ^ 6 * (t ^ 18 + t ^ 12 * (t ^ 3)⁻¹ ^ 2 + 2 * t ^ 12 + t ^ 9 * (t ^ 3)⁻¹ ^ 3
-      + 2 * t ^ 9 * (t ^ 3)⁻¹ + t ^ 6 * (t ^ 3)⁻¹ ^ 2 + 2 * t ^ 6 + t ^ 3 * (t ^ 3)⁻¹ + 1)) * e
-  · linear_combination (-t ^ 4 * (t ^ 3 * (t ^ 3)⁻¹ + 1) * (2 * t ^ 12 + t ^ 6 * (t ^ 3)⁻¹ ^ 2
-      + 2 * t ^ 6 + 1)) * e
+/-- The cleared forms agree with the bracket expressions, in any commutative ring with unit `t : Rˣ`. -/
+theorem X_Y_brackets {R : Type*} [CommRing R] (t : Rˣ) :
+    let q : R := (t : R) ^ 3
+    let qi : R := ((t⁻¹ : Rˣ) : R) ^ 3
+    X (t : R) = 1 + (q + qi) * (q ^ 3 + q + qi + qi ^ 3) * q ^ 6 ∧
+      Y (t : R) = (t : R) ^ 16 * (q ^ 2 + 1 + qi ^ 2) ^ 2 := by
+  intro q qi
+  have hti : (t : R) * ((t⁻¹ : Rˣ) : R) = 1 := Units.mul_inv t
+  have e : q * qi = 1 := by
+    dsimp [q, qi]
+    rw [← mul_pow, hti, one_pow]
+  refine ⟨?_, ?_⟩ <;> simp only [X, Y, q, qi]
+  · linear_combination (-((t : R) ^ 6) *
+      ((t : R) ^ 18 + (t : R) ^ 12 * ((t⁻¹ : Rˣ) : R) ^ 6 + 2 * (t : R) ^ 12
+        + (t : R) ^ 9 * ((t⁻¹ : Rˣ) : R) ^ 9 + 2 * (t : R) ^ 9 * ((t⁻¹ : Rˣ) : R) ^ 3
+        + (t : R) ^ 6 * ((t⁻¹ : Rˣ) : R) ^ 6 + 2 * (t : R) ^ 6
+        + (t : R) ^ 3 * ((t⁻¹ : Rˣ) : R) ^ 3 + 1)) * e
+  · linear_combination (-((t : R) ^ 4) * ((t : R) ^ 3 * ((t⁻¹ : Rˣ) : R) ^ 3 + 1) *
+      (2 * (t : R) ^ 12 + (t : R) ^ 6 * ((t⁻¹ : Rˣ) : R) ^ 6 + 2 * (t : R) ^ 6 + 1)) * e
 
 /-- **The meson's colour excess factors.** -/
 theorem meson_colour_excess {R : Type*} [CommRing R] (t : R) :
@@ -75,12 +82,13 @@ theorem meson_colour_factor_at_one {R : Type*} [CommRing R] : X (1 : R) = Y 1 :=
   unfold X Y; norm_num
 
 /-- `Y > 0` for `t > 0`. -/
-theorem Y_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (t : K) (ht : 0 < t) : 0 < Y t := by
+theorem Y_pos {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (t : R) (ht : 0 < t) : 0 < Y t := by
   unfold Y; positivity
 
 /-- **The meson's colour factor exceeds `1` away from `q = 1`.** -/
-theorem meson_colour_factor_gt_one {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (t : K) (ht : 0 < t)
-    (h1 : t ≠ 1) : Y t < X t := by
+theorem meson_colour_factor_gt_one {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+    (t : R) (ht : 0 < t) (h1 : t ≠ 1) : Y t < X t := by
   have hpos : 0 < (t ^ 2 - 1) * (t ^ 8 - 1) := by
     rcases lt_or_gt_of_ne h1 with hlt | hgt
     · have a : t ^ 2 < 1 := pow_lt_one₀ ht.le hlt (by norm_num)
@@ -105,14 +113,16 @@ theorem meson_colour_excess_double_zero {R : Type*} [CommRing R] (t : R) :
 
 /-- **Baryon singlet channel.** On `Λ³W` the Borromean word `(σ₀σ₁⁻¹)³` acts by
 `(−q⁻¹)³ (−q)³ = 1`: three positive and three negative letters. -/
-theorem borromean_singlet_factor {K : Type*} [Field K] (q : K) (hq : q ≠ 0) :
-    (-q⁻¹) ^ 3 * (-q) ^ 3 = 1 := by
-  linear_combination ((q * q⁻¹) ^ 2 + q * q⁻¹ + 1) * mul_inv_cancel₀ hq
+theorem borromean_singlet_factor {R : Type*} [CommRing R] (q : Rˣ) :
+    (-((q⁻¹ : Rˣ) : R)) ^ 3 * (-(q : R)) ^ 3 = 1 := by
+  have hq : ((q⁻¹ : Rˣ) : R) * (q : R) = 1 := Units.inv_mul q
+  rw [← mul_pow, neg_mul_neg, hq, one_pow]
 
 /-- On `Λ³W` a word with `n₊` positive and `n₋` negative letters acts by
 `(−q⁻¹)^{n₊} (−q)^{n₋}`, which is `1` whenever the writhe `n₊ − n₋` is `0`. -/
-theorem singlet_factor_writhe_zero {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (n : ℕ) :
-    (-q⁻¹) ^ n * (-q) ^ n = 1 := by
-  rw [← mul_pow, neg_mul_neg, inv_mul_cancel₀ hq, one_pow]
+theorem singlet_factor_writhe_zero {R : Type*} [CommRing R] (q : Rˣ) (n : ℕ) :
+    (-((q⁻¹ : Rˣ) : R)) ^ n * (-(q : R)) ^ n = 1 := by
+  have hq : ((q⁻¹ : Rˣ) : R) * (q : R) = 1 := Units.inv_mul q
+  rw [← mul_pow, neg_mul_neg, hq, one_pow]
 
 end QOU.StandardModel.ColourContentMesonProbe

@@ -1,0 +1,21 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/QOU/Core/TwoBridgeArcEquations.lean",
+  "verdicts": {
+    "ite_mul_ite": {
+      "hash": "8c7501d0619b",
+      "reuse": {
+        "result": "yes",
+        "route": "ite_mul_ite a 1 b 1 with mul_one (Mathlib/Algebra/Notation/Defs.lean:134)",
+        "checked": "read",
+        "evidence": "Local statement `theorem ite_mul_ite (P : Prop) [Decidable P] (a b : M) : (if P then a else 1) * (if P then b else 1) = if P then a * b else 1` is Mathlib `ite_mul_ite` or a one-line instance of it at the pinned rev; read, not compiled."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

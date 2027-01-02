@@ -78,7 +78,7 @@ for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
         if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
             _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
         break
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import atomic_write_json, WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -171,7 +171,7 @@ def _main() -> int:
     print(f"\n  allPassed: {ok}  ({sum(a['passed'] for a in assertions)}/{len(assertions)})")
 
     out = HERE / "demazure-length-cannot-carry-decay.witness.json"
-    atomic_write_json(out, {
+    atomic_write_json(out, _WB.stamp_staleness_metadata({
         "description": "Range test of the Demazure/reduction-length route to a categorical "
                        "decay rate. With N_ops = q_0^L and q_0 pinned, L is determined "
                        "(fit-free): 34.5 (Z) to 598.0 (neutron). The corpus assigns a "
@@ -204,7 +204,7 @@ def _main() -> int:
         },
         "assertions": assertions,
         "allPassed": ok,
-    }, indent=2, ensure_ascii=True)
+    }, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, ensure_ascii=True)
     print(f"\n  witness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 

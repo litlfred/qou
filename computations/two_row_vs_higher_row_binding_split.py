@@ -48,7 +48,11 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from decimal import Decimal, localcontext
-from math import factorial
+def factorial(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
 from pathlib import Path
 
 # The provenance stamp at the end of main() does

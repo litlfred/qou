@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-primordial-vortex",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:primordial-vortex",
+  "kind": "remark",
+  "title": "Primordial vortex and the deep-quantum limit",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-q-torsion-leaf",
+    "papers/meqou-foundations/blocks/rem-heisenberg-commutator"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-quantum-planck-constant",
+  "text": "primordial-vortex.md",
+  "provenance": "authored"
+}

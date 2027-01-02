@@ -36,7 +36,7 @@ import json
 import sys
 from fractions import Fraction as F
 from pathlib import Path
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 
 ROOT = Path(__file__).resolve().parents[2]
 WIT = ROOT / "computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"
@@ -63,13 +63,19 @@ def line(seg):
     return lambda t: p0[1] + slope * (t - p0[0]), slope
 
 
+from decimal import Decimal as _Dec
+
+def _df(x):
+    return _Dec(x.numerator) / _Dec(x.denominator)
+
+
 def main() -> int:
     lo, s_lo = line(LOWER)
     hi, s_hi = line(UPPER)
     cx, cy = bt(CROSS[0]), ba(CROSS[1])
     ok_map = abs(cx - F("8.48")) <= F("0.01") and abs(cy - F("28.3")) <= F("0.05")
-    print(f"axis check: cross -> B_t={float(cx):.4f}, B_a={float(cy):.4f}  {'PASS' if ok_map else 'FAIL'}")
-    print(f"lower slope {float(s_lo):.4f}, upper slope {float(s_hi):.4f}")
+    print(f"axis check: cross -> B_t={_df(cx):.4f}, B_a={_df(cy):.4f}  {'PASS' if ok_map else 'FAIL'}")
+    print(f"lower slope {_df(s_lo):.4f}, upper slope {_df(s_hi):.4f}")
     if not ok_map:
         return 1
 
@@ -92,20 +98,20 @@ def main() -> int:
         else:
             verdict = "BELOW" if a < l else "ABOVE"
         side = "below" if a < l else ("above" if a > u else "between")
-        rows.append({"arm": name, "B_t_MeV": f"{float(t):.6f}", "B_alpha_MeV": f"{float(a):.6f}",
-                     "lower_MeV": f"{float(l):.4f}", "upper_MeV": f"{float(u):.4f}",
+        rows.append({"arm": name, "B_t_MeV": f"{_df(t):.6f}", "B_alpha_MeV": f"{_df(a):.6f}",
+                     "lower_MeV": f"{_df(l):.4f}", "upper_MeV": f"{_df(u):.4f}",
                      "verdict": verdict, "position_vs_extended_lines": side})
-        print(f"{name:45s} B_t={float(t):7.4f} B_a={float(a):8.4f} "
-              f"band=[{float(l):.3f},{float(u):.3f}] {verdict} ({side})")
+        print(f"{name:45s} B_t={_df(t):7.4f} B_a={_df(a):8.4f} "
+              f"band=[{_df(l):.3f},{_df(u):.3f}] {verdict} ({side})")
 
-    OUT.write_text(json.dumps(q0_stamped({
+    OUT.write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped({
         "producer": "computations/deltalambda/tjon_band_position_probe.py",
         "bean": "qou-hjnx",
         "source": "platter2005tjon Fig. 2 (tjonalpha2.ps), digitised from PostScript coordinates",
-        "axis_check": {"B_t": f"{float(cx):.4f}", "B_alpha": f"{float(cy):.4f}", "pass": ok_map},
+        "axis_check": {"B_t": f"{_df(cx):.4f}", "B_alpha": f"{_df(cy):.4f}", "pass": ok_map},
         "rows": rows,
         "scope": "a: consistency with the LO-EFT correlation; nothing fitted or wired",
-    }, "proton"), indent=1) + "\n")
+    }, "proton"), script_path=__file__, engine=None, q0_anchor="proton"), indent=1) + "\n")
     return 0
 
 

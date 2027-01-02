@@ -154,6 +154,8 @@ def main() -> int:
          "computation": "a3-connected-channel", "audit_only": True, "free_parameters": 0,
          "reads_measured_values": "comparison column only", "q0Anchor": "proton", "convention": "D",
          "result": out}
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(w, script_path=__file__, engine="mpmath", q0_anchor="proton")
     Path(__file__).with_name("a3_connected_channel_probe.witness.json").write_text(
         json.dumps(w, indent=1, ensure_ascii=False, default=_mpf_json_default) + "\n")
     return 0

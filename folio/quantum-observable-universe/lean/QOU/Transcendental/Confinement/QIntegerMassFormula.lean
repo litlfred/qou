@@ -14,9 +14,9 @@
   nucleon screening ratio [3]_q/[2]_q.  The shell correction adds
   binding at magic-number closures from torus knot coherence of
   exceptional divisors (s-orbital pairing enhancement).  See
-  conj:shell-closure-nf-term-count and conj:palindromicity-orbital-type.
+  conj:shell-closure-nf-term-count and prop:palindromicity-orbital-type.
 
-  Ref: [leitner2026] Ch 11 §8, conj:q-integer-mass-formula
+  Ref: [leitner2026] Ch 11 §8, rem:q-integer-mass-formula
 -/
 
 import Mathlib.Analysis.SpecialFunctions.Pow.Real

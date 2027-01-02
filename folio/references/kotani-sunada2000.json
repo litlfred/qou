@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kotani-sunada2000",
+  "type": "article-journal",
+  "title": "Zeta functions of finite graphs",
+  "author": [
+    {
+      "family": "Kotani",
+      "given": "Motoko"
+    },
+    {
+      "family": "Sunada",
+      "given": "Toshikazu"
+    }
+  ],
+  "container-title": "Journal of Mathematical Sciences, the University of Tokyo",
+  "volume": "7",
+  "issue": "1",
+  "page": "7-25",
+  "issued": {
+    "date-parts": [
+      [
+        2000
+      ]
+    ]
+  },
+  "URL": "https://zbmath.org/?q=an:0978.05051",
+  "note": "VERIFIED 2026-12-29 against zbMATH Zbl 0978.05051 (title, authors, J. Math. Sci., Univ. Tokyo 7(1), 7-25, 2000; no DOI recorded). Cited in lean-electrical-networks/chapter-11-ihara-zeta.md as a reference of the module docstring for the Ihara-Bass determinant formula. Light ingest: metadata only."
+}

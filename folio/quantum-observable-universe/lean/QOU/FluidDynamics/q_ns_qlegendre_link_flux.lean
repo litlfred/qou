@@ -89,28 +89,39 @@ namespace QOU.FluidDynamics.QLegendreClassical
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 open QOU.FluidDynamics QOU.FluidDynamics.TriadRaising QOU.FluidDynamics.QLegendreNorm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- The viscous eigenvalue `lam` in the index-free variable `w = P^m`. -/
-noncomputable def lamz (P w : K) : K := P * (w - 1) * (P * w - 1) / ((P - 1) ^ 2 * w)
+noncomputable def lamz (P w : K) : K := P * (w - 1) * (P * w - 1) * Ring.inverse ((P - 1) ^ 2 * w)
 
 /-- **`lamz` is `lam` at `w = P^m`.** -/
-theorem lamz_pow_eq_lam (q : Kˣ) (hp1 : (q : K) * q - 1 ≠ 0) (m : ℕ) :
+theorem lamz_pow_eq_lam (q : Kˣ) (hp1 : IsUnit ((q : K) * q - 1)) (m : ℕ) :
     lamz ((q : K) * q) (((q : K) * q) ^ m) =
       lam q m := by
-  rw [lamz, ← pow_succ', eq_comm, eq_div_iff (mul_ne_zero (pow_ne_zero _ hp1)
-    (pow_ne_zero _ (mul_ne_zero q.ne_zero q.ne_zero))), ← mul_assoc]
-  exact lam_mul_eq q m
+  have hPU : IsUnit ((q : K) * q) := q.isUnit.mul q.isUnit
+  have hden : IsUnit (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m) :=
+    (hp1.pow 2).mul (hPU.pow m)
+  rw [lamz, ← pow_succ']
+  have hmul : lam q m * (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m) =
+      (q : K) * q * (((q : K) * q) ^ m - 1) * (((q : K) * q) ^ (m + 1) - 1) := by
+    rw [← mul_assoc]; exact lam_mul_eq q m
+  calc (q : K) * q * (((q : K) * q) ^ m - 1) * (((q : K) * q) ^ (m + 1) - 1) *
+        Ring.inverse (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m)
+      = (lam q m * (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m)) *
+          Ring.inverse (((q : K) * q - 1) ^ 2 * ((q : K) * q) ^ m) := by rw [hmul]
+    _ = lam q m := by rw [mul_assoc, Ring.mul_inverse_cancel _ hden, mul_one]
 
 /-- The link ratio `ρ = c²/(νλ)²` at `z = P^{s+1}`; the receiver has `w = P·z = P^{s+2}`. -/
-noncomputable def rhoz (P ν z : K) : K := Rcz P z / (ν * lamz P (P * z)) ^ 2
+noncomputable def rhoz (P ν z : K) : K := Rcz P z * Ring.inverse ((ν * lamz P (P * z)) ^ 2)
 
 /-- **`rhoz` is the link ratio of mode `s`.** -/
-theorem rhoz_pow_eq (q : Kˣ) (hp : ∀ m : ℕ, ((q : K) * q) ^ (m + 1) ≠ 1) (ν : K) (s : ℕ) :
+theorem rhoz_pow_eq (q : Kˣ) (h1 : IsUnit ((q : K) * q - 1)) (ν : K) (s : ℕ)
+    (hden : IsUnit (((q : K) * q * (((q : K) * q) ^ (s + 1)) ^ 2 - 1) *
+      (((q : K) * q) ^ 2 * (((q : K) * q) ^ (s + 1)) ^ 2 - 1) ^ 2 *
+      (((q : K) * q) ^ 3 * (((q : K) * q) ^ (s + 1)) ^ 2 - 1))) :
     rhoz ((q : K) * q) ν (((q : K) * q) ^ (s + 1)) =
-      Rc q s / (ν * lam q (s + 2)) ^ 2 := by
-  have h1 : (q : K) * q - 1 ≠ 0 := sub_ne_zero.mpr (by simpa using hp 0)
-  rw [rhoz, Rcz_pow_eq_Rc q h1 s, ← lamz_pow_eq_lam q h1 (s + 2), pow_succ _ (s + 1)]
+      Rc q s * Ring.inverse ((ν * lam q (s + 2)) ^ 2) := by
+  rw [rhoz, Rcz_pow_eq_Rc q h1 s hden, ← lamz_pow_eq_lam q h1 (s + 2), pow_succ _ (s + 1)]
   ring_nf
 
 /-- The energy rate of the receiving mode on one triad link. -/
@@ -139,34 +150,40 @@ theorem linkRate_neg {c A b a ν l : K} (hl : 0 < ν * l)
   linarith
 
 /-- **A gaining receiver is small.** If the link rate is `≥ 0` and `νλ > 0`, then
-`a² ≤ (c²/(νλ)²)·A²·b²`. -/
+`(νλ)²·a² ≤ c²·A²·b²`. -/
 theorem sq_le_of_linkRate_nonneg {c A b a ν l : K} (hl : 0 < ν * l)
-    (h : 0 ≤ linkRate c A b a ν l) : a ^ 2 ≤ c ^ 2 / (ν * l) ^ 2 * (A ^ 2 * b ^ 2) := by
+    (h : 0 ≤ linkRate c A b a ν l) : (ν * l) ^ 2 * a ^ 2 ≤ c ^ 2 * (A ^ 2 * b ^ 2) := by
   by_contra hc
   push_neg at hc
-  have hp : 0 < (ν * l) ^ 2 := by positivity
   have hc' : (c * A * b) ^ 2 < (ν * l) ^ 2 * a ^ 2 := by
-    rw [div_mul_eq_mul_div, div_lt_iff₀ hp] at hc
     nlinarith [hc]
   exact absurd h (not_le.mpr (linkRate_neg hl hc'))
 
 /-- The corpus viscosity `ν_q = (1 − q⁻¹)/2` is comparable to `δ = q² − 1` for `1 < q`,
 `q² ≤ 2`: `δ ≤ 12·ν_q` and `ν_q ≤ δ`. -/
-theorem nuq_comparable {q : K} (hq : 1 < q) (hq2 : q * q ≤ 2) :
-    q * q - 1 ≤ 12 * ((1 - q⁻¹) / 2) ∧ (1 - q⁻¹) / 2 ≤ q * q - 1 := by
+theorem nuq_comparable {q : K} (hq : 1 < q) (hq2 : q * q ≤ 2) (hqu : IsUnit q)
+    (h2u : IsUnit (2 : K)) :
+    q * q - 1 ≤ 12 * ((1 - Ring.inverse q) * Ring.inverse 2) ∧
+      (1 - Ring.inverse q) * Ring.inverse 2 ≤ q * q - 1 := by
   have hq0 : 0 < q := by linarith
   have hq2' : q ≤ 2 := by nlinarith
-  have hnu : (1 - q⁻¹) / 2 = (q - 1) / (2 * q) := by
-    rw [div_eq_div_iff two_ne_zero (by positivity)]
-    linear_combination (-2 : K) * mul_inv_cancel₀ hq0.ne'
-  rw [hnu]
+  have h2pos : (0 : K) < 2 := by norm_num
+  have hq2pos : 0 < 2 * q := by positivity
+  have hqinv : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hqu
+  have h2inv : (2 : K) * Ring.inverse 2 = 1 := Ring.mul_inverse_cancel _ h2u
+  have hnu : (2 * q) * ((1 - Ring.inverse q) * Ring.inverse 2) = q - 1 := by
+    calc (2 * q) * ((1 - Ring.inverse q) * Ring.inverse 2)
+        = (q - q * Ring.inverse q) * (2 * Ring.inverse 2) := by ring
+      _ = q - 1 := by rw [hqinv, h2inv]; ring
   constructor
-  · rw [show 12 * ((q - 1) / (2 * q)) = 6 * (q - 1) / q by
-        rw [← mul_div_assoc, div_eq_div_iff (by positivity) hq0.ne']; ring,
-      le_div_iff₀ hq0]
-    nlinarith
-  · rw [div_le_iff₀ (by positivity)]
-    nlinarith
+  · have hmul : (2 * q) * (q * q - 1) ≤ (2 * q) * (12 * ((1 - Ring.inverse q) * Ring.inverse 2)) := by
+      have hrhs : (2 * q) * (12 * ((1 - Ring.inverse q) * Ring.inverse 2)) = 12 * (q - 1) := by
+        linear_combination 12 * hnu
+      rw [hrhs]; nlinarith
+    exact le_of_mul_le_mul_left hmul hq2pos
+  · have hmul : (2 * q) * ((1 - Ring.inverse q) * Ring.inverse 2) ≤ (2 * q) * (q * q - 1) := by
+      rw [hnu]; nlinarith
+    exact le_of_mul_le_mul_left hmul hq2pos
 
 set_option maxHeartbeats 2000000 in
 /-- Factor bounds for the estimate of `rhoz`, with `P = 1 + δ`, `z = 1 + u`, `δ ≤ u`. -/
@@ -216,62 +233,95 @@ theorem link_pos {δ u : K} (hδ : 0 < δ) (hu : δ ≤ u) :
   have c9 : 0 ≤ u ^ 2 := by positivity
   refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring_nf <;> linarith
 
-/-- `rhoz` as one fraction, with `P = 1 + δ`, `z = 1 + u` (`A, …, E` positive). -/
-theorem rhoz_eq {δ u ν : K} (hδ : 0 < δ) (hu0 : 0 < u) (hν : 0 < ν)
-    (hA : 0 < (1 + δ) * (1 + u) ^ 2 - 1) (hB : 0 < (1 + δ) ^ 2 * (1 + u) ^ 2 - 1)
-    (hC : 0 < (1 + δ) ^ 3 * (1 + u) ^ 2 - 1) (hD : 0 < (1 + δ) ^ 2 * (1 + u) - 1)
-    (hE : 0 < (1 + δ) * (1 + u) - 1) :
+/-- `rhoz` as one fraction, with `P = 1 + δ`, `z = 1 + u` (`A, …, E` and factors units). -/
+theorem rhoz_eq {δ u ν : K}
+    (hδu : IsUnit δ) (hνu : IsUnit ν) (hPu : IsUnit (1 + δ)) (hzu : IsUnit (1 + u))
+    (hAu : IsUnit ((1 + δ) * (1 + u) ^ 2 - 1))
+    (hBu : IsUnit ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1))
+    (hCu : IsUnit ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1))
+    (hDu : IsUnit ((1 + δ) ^ 2 * (1 + u) - 1))
+    (hEu : IsUnit ((1 + δ) * (1 + u) - 1)) :
     rhoz (1 + δ) ν (1 + u) =
-      δ ^ 2 * ((1 + δ) ^ 2 * (1 + u) ^ 2 * u ^ 2 * ((1 + δ) * (1 + u) - 1) ^ 2) /
-        (ν ^ 2 * (((1 + δ) * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1) ^ 2 *
+      (δ ^ 2 * ((1 + δ) ^ 2 * (1 + u) ^ 2 * u ^ 2 * ((1 + δ) * (1 + u) - 1) ^ 2)) *
+        Ring.inverse (ν ^ 2 * (((1 + δ) * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1) ^ 2 *
           ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) - 1) ^ 2)) := by
   have hd : (1 + δ - 1) = δ := by ring
   have hz1 : (1 + u - 1) = u := by ring
   have hD2 : (1 + δ) * ((1 + δ) * (1 + u)) - 1 = (1 + δ) ^ 2 * (1 + u) - 1 := by ring
   unfold rhoz Rcz lamz
   rw [hd, hz1, hD2]
-  generalize (1 + δ) * (1 + u) ^ 2 - 1 = A at *
-  generalize (1 + δ) ^ 2 * (1 + u) ^ 2 - 1 = B at *
-  generalize (1 + δ) ^ 3 * (1 + u) ^ 2 - 1 = C at *
-  generalize (1 + δ) ^ 2 * (1 + u) - 1 = D at *
-  generalize (1 + δ) * (1 + u) - 1 = E at *
-  have hP : (0 : K) < 1 + δ := by linarith
-  have hz : (0 : K) < 1 + u := by linarith
-  generalize 1 + δ = P at *
-  generalize 1 + u = z at *
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (δ^2*E^2*P^2*z^2*u^2*C⁻¹*D⁻¹^2*ν⁻¹^2*A⁻¹*B⁻¹^2*(δ*δ⁻¹
-      + 1)) * (mul_inv_cancel₀ hδ.ne')
-      + (-δ^4*E^2*P^2*z^2*u^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^2*A⁻¹*B⁻¹^2*(ν*ν⁻¹
-      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hν.ne')
-      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹*B⁻¹^2*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹
-      + 1)) * (mul_inv_cancel₀ hA.ne')
-      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*A*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^2*(B*B⁻¹
-      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hB.ne')
-      + (-δ^4*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(E*P*E⁻¹*P⁻¹
-      - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hC.ne')
-      + (-δ^4*C*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(D*D⁻¹
-      + 1)*(E*P*E⁻¹*P⁻¹ - 1)*(E*P*E⁻¹*P⁻¹ + 1)) * (mul_inv_cancel₀ hD.ne')
-      + (δ^4*C*D^2*E^2*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^4*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(E*E⁻¹
-      + 1)) * (mul_inv_cancel₀ hE.ne')
-      + (δ^4*C*D^2*E^4*P^2*z^2*u^2*ν^2*A*B^2*δ⁻¹^2*C⁻¹^2*D⁻¹^4*E⁻¹^2*ν⁻¹^4*A⁻¹^2*B⁻¹^4*(P*P⁻¹
-      + 1)) * (mul_inv_cancel₀ hP.ne')
+  generalize (1 + δ) * (1 + u) ^ 2 - 1 = A at hAu ⊢
+  generalize (1 + δ) ^ 2 * (1 + u) ^ 2 - 1 = B at hBu ⊢
+  generalize (1 + δ) ^ 3 * (1 + u) ^ 2 - 1 = C at hCu ⊢
+  generalize (1 + δ) ^ 2 * (1 + u) - 1 = D at hDu ⊢
+  generalize (1 + δ) * (1 + u) - 1 = E at hEu ⊢
+  generalize 1 + δ = P at hPu ⊢
+  generalize 1 + u = z at hzu ⊢
+  have hD_Rcz : IsUnit (δ ^ 2 * A * B ^ 2 * C) :=
+    (((hδu.pow 2).mul hAu).mul (hBu.pow 2)).mul hCu
+  have hD_lam : IsUnit (δ ^ 2 * (P * z)) := (hδu.pow 2).mul (hPu.mul hzu)
+  have hN_lam : IsUnit (ν * (P * E * D)) := hνu.mul ((hPu.mul hEu).mul hDu)
+  have hlam_inv_u : IsUnit (Ring.inverse (δ ^ 2 * (P * z))) := isUnit_ringInverse.mpr hD_lam
+  have hlam_sq_u : IsUnit ((ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2) := by
+    have : ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z))) =
+        (ν * (P * E * D)) * Ring.inverse (δ ^ 2 * (P * z)) := by ring
+    rw [this]; exact (hN_lam.mul hlam_inv_u).pow 2
+  have hDen_rhs : IsUnit (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) :=
+    (hνu.pow 2).mul ((((hAu.mul (hBu.pow 2)).mul hCu).mul (hDu.pow 2)))
+  have hDen_lhs : IsUnit ((δ ^ 2 * A * B ^ 2 * C) *
+      (ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2) :=
+    hD_Rcz.mul hlam_sq_u
+  have hinv_combine : Ring.inverse (δ ^ 2 * A * B ^ 2 * C) *
+      Ring.inverse ((ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2) =
+      Ring.inverse ((δ ^ 2 * A * B ^ 2 * C) *
+        (ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2) := by
+    apply hDen_lhs.mul_left_cancel
+    rw [Ring.mul_inverse_cancel _ hDen_lhs]
+    have e1 := Ring.mul_inverse_cancel _ hD_Rcz
+    have e2 := Ring.mul_inverse_cancel _ hlam_sq_u
+    calc (δ ^ 2 * A * B ^ 2 * C) * (ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2 *
+          (Ring.inverse (δ ^ 2 * A * B ^ 2 * C) *
+            Ring.inverse ((ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2))
+        = ((δ ^ 2 * A * B ^ 2 * C) * Ring.inverse (δ ^ 2 * A * B ^ 2 * C)) *
+            ((ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2 *
+              Ring.inverse ((ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2)) := by ring
+      _ = 1 := by rw [e1, e2, mul_one]
+  rw [mul_assoc, hinv_combine]
+  refine ring_inverse_mul_eq hDen_lhs hDen_rhs ?_
+  have hcancel : δ ^ 2 * (P * z) * Ring.inverse (δ ^ 2 * (P * z)) = 1 :=
+    Ring.mul_inverse_cancel _ hD_lam
+  have hcancel2 : (δ ^ 2 * (P * z) * Ring.inverse (δ ^ 2 * (P * z))) ^ 2 = 1 := by
+    rw [hcancel, one_pow]
+  calc u ^ 2 * P ^ 2 * E ^ 4 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2))
+      = u ^ 2 * P ^ 2 * E ^ 4 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) *
+          (δ ^ 2 * (P * z) * Ring.inverse (δ ^ 2 * (P * z))) ^ 2 := by
+            rw [hcancel2, mul_one]
+    _ = δ ^ 2 * (P ^ 2 * z ^ 2 * u ^ 2 * E ^ 2) *
+          (δ ^ 2 * A * B ^ 2 * C * (ν * (P * E * D * Ring.inverse (δ ^ 2 * (P * z)))) ^ 2) := by
+            ring
+
 /-- **Two-sided estimate of the link ratio**, multiplied out. With `P = 1 + δ`, `0 < δ ≤ 1`,
 `ν > 0`, `z = 1 + u`, `u ≥ δ`, `W = u(u+2)`: `δ² ≤ 254016·(νW)²·ρ` and `(νW)²·ρ ≤ 36·δ²`. -/
-theorem rhoz_bounds {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u) (hν : 0 < ν) :
+theorem rhoz_bounds {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u) (hν : 0 < ν)
+    (hδu : IsUnit δ) (hνu : IsUnit ν) (hPu : IsUnit (1 + δ)) (hzu : IsUnit (1 + u))
+    (hAu : IsUnit ((1 + δ) * (1 + u) ^ 2 - 1))
+    (hBu : IsUnit ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1))
+    (hCu : IsUnit ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1))
+    (hDu : IsUnit ((1 + δ) ^ 2 * (1 + u) - 1))
+    (hEu : IsUnit ((1 + δ) * (1 + u) - 1)) :
     δ ^ 2 ≤ 254016 * (ν * (u * (u + 2))) ^ 2 * rhoz (1 + δ) ν (1 + u) ∧
       (ν * (u * (u + 2))) ^ 2 * rhoz (1 + δ) ν (1 + u) ≤ 36 * δ ^ 2 := by
   obtain ⟨⟨e1, e2⟩, ⟨d1, d2⟩, ⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩⟩ := link_factors hδ hδ1 hu
   obtain ⟨hA, hB, hC, hD, hE⟩ := link_pos hδ hu
   have hu0 : 0 < u := lt_of_lt_of_le hδ hu
-  rw [rhoz_eq hδ hu0 hν hA hB hC hD hE]
+  rw [rhoz_eq hδu hνu hPu hzu hAu hBu hCu hDu hEu]
   have hP2l : (1 : K) ≤ (1 + δ) ^ 2 := one_le_pow₀ (by linarith)
   have hP2u : (1 + δ) ^ 2 ≤ 4 := by
     have := pow_le_pow_left₀ (show (0 : K) ≤ 1 + δ by linarith) (show 1 + δ ≤ 2 by linarith) 2
     norm_num at this; linarith
   have hu2 : 0 ≤ u ^ 2 := sq_nonneg u
-  have hzl : (u + 2) ^ 2 / 4 ≤ (1 + u) ^ 2 := by ring_nf; linarith
-  have hzu : (1 + u) ^ 2 ≤ (u + 2) ^ 2 := by ring_nf; linarith
+  have hzl : (u + 2) ^ 2 ≤ 4 * (1 + u) ^ 2 := by nlinarith
+  have hzu' : (1 + u) ^ 2 ≤ (u + 2) ^ 2 := by ring_nf; linarith
   set A := (1 + δ) * (1 + u) ^ 2 - 1
   set B := (1 + δ) ^ 2 * (1 + u) ^ 2 - 1
   set C := (1 + δ) ^ 3 * (1 + u) ^ 2 - 1
@@ -283,67 +333,111 @@ theorem rhoz_bounds {δ u ν : K} (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ 
   have hDl : W * W ^ 2 * W * u ^ 2 ≤ A * B ^ 2 * C * D ^ 2 :=
     prod4_le hW.le (by positivity) hW.le (by positivity) a1
       (pow_le_pow_left₀ hW.le b1 2) c1 (pow_le_pow_left₀ hu0.le d1 2)
-  have hDu : A * B ^ 2 * C * D ^ 2 ≤ (3 * W) * (6 * W) ^ 2 * (12 * W) * (7 * u) ^ 2 :=
+  have hDu' : A * B ^ 2 * C * D ^ 2 ≤ (3 * W) * (6 * W) ^ 2 * (12 * W) * (7 * u) ^ 2 :=
     prod4_le hA.le (by positivity) hC.le (by positivity) a2
       (pow_le_pow_left₀ hB.le b2 2) c2 (pow_le_pow_left₀ hD.le d2 2)
-  have hNl : 1 * ((u + 2) ^ 2 / 4) * u ^ 2 * u ^ 2 ≤
-      (1 + δ) ^ 2 * (1 + u) ^ 2 * u ^ 2 * E ^ 2 :=
+  have hNl : 1 * (u + 2) ^ 2 * u ^ 2 * u ^ 2 ≤
+      (1 + δ) ^ 2 * (4 * (1 + u) ^ 2) * u ^ 2 * E ^ 2 :=
     prod4_le zero_le_one (by positivity) (by positivity) (by positivity) hP2l hzl le_rfl
       (pow_le_pow_left₀ hu0.le e1 2)
   have hNu : (1 + δ) ^ 2 * (1 + u) ^ 2 * u ^ 2 * E ^ 2 ≤ 4 * (u + 2) ^ 2 * u ^ 2 * (3 * u) ^ 2 :=
-    prod4_le (by positivity) (by positivity) (by positivity) (by positivity) hP2u hzu le_rfl
+    prod4_le (by positivity) (by positivity) (by positivity) (by positivity) hP2u hzu' le_rfl
       (pow_le_pow_left₀ hE.le e2 2)
   set N := (1 + δ) ^ 2 * (1 + u) ^ 2 * u ^ 2 * E ^ 2
   have hDen0 : 0 < A * B ^ 2 * C * D ^ 2 := by
     have := mul_pos (mul_pos (mul_pos hA (pow_pos hB 2)) hC) (pow_pos hD 2); exact this
   have hY : 0 < ν ^ 2 * (A * B ^ 2 * C * D ^ 2) := mul_pos (pow_pos hν 2) hDen0
+  have hYu : IsUnit (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) :=
+    (hνu.pow 2).mul ((((hAu.mul (hBu.pow 2)).mul hCu).mul (hDu.pow 2)))
+  have hYinv_pos : 0 < Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) :=
+    ring_inverse_pos hY hYu
+  have hYcancel : ν ^ 2 * (A * B ^ 2 * C * D ^ 2) *
+      Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) = 1 :=
+    Ring.mul_inverse_cancel _ hYu
   have hδν : 0 ≤ δ ^ 2 * ν ^ 2 := by positivity
   constructor
-  · rw [mul_div_assoc', le_div_iff₀ hY]
-    have key : A * B ^ 2 * C * D ^ 2 ≤ 254016 * (N * W ^ 2) := by
+  · have key : A * B ^ 2 * C * D ^ 2 ≤ 254016 * (N * W ^ 2) := by
       have h1 : (3 * W) * (6 * W) ^ 2 * (12 * W) * (7 * u) ^ 2 = 63504 * (W ^ 4 * u ^ 2) := by
         ring
-      have h2 : 254016 * ((1 * ((u + 2) ^ 2 / 4) * u ^ 2 * u ^ 2) * W ^ 2) =
+      have h2 : 63504 * ((1 * (u + 2) ^ 2 * u ^ 2 * u ^ 2) * W ^ 2) =
           63504 * (W ^ 4 * u ^ 2) := by rw [hWsq]; ring
       have h3 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hNl (sq_nonneg W))
-        (show (0 : K) ≤ 254016 by norm_num)
+        (show (0 : K) ≤ 63504 by norm_num)
+      have h4 : 63504 * ((1 + δ) ^ 2 * (4 * (1 + u) ^ 2) * u ^ 2 * E ^ 2 * W ^ 2) =
+          254016 * (N * W ^ 2) := by simp only [N]; ring
       linarith
-    calc δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2))
-        = (δ ^ 2 * ν ^ 2) * (A * B ^ 2 * C * D ^ 2) := by ring
-      _ ≤ (δ ^ 2 * ν ^ 2) * (254016 * (N * W ^ 2)) := mul_le_mul_of_nonneg_left key hδν
-      _ = 254016 * (ν * W) ^ 2 * (δ ^ 2 * N) := by ring
-  · rw [mul_div_assoc', div_le_iff₀ hY]
-    have key : N * W ^ 2 ≤ 36 * (A * B ^ 2 * C * D ^ 2) := by
+    have hmain : δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) ≤
+        254016 * (ν * W) ^ 2 * (δ ^ 2 * N) := by
+      calc δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2))
+          = (δ ^ 2 * ν ^ 2) * (A * B ^ 2 * C * D ^ 2) := by ring
+        _ ≤ (δ ^ 2 * ν ^ 2) * (254016 * (N * W ^ 2)) := mul_le_mul_of_nonneg_left key hδν
+        _ = 254016 * (ν * W) ^ 2 * (δ ^ 2 * N) := by ring
+    have hmul := mul_le_mul_of_nonneg_right hmain hYinv_pos.le
+    calc δ ^ 2 = δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2) *
+          Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2))) := by rw [hYcancel, mul_one]
+      _ = δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) *
+          Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := by ring
+      _ ≤ 254016 * (ν * W) ^ 2 * (δ ^ 2 * N) *
+          Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := hmul
+      _ = 254016 * (ν * W) ^ 2 * (δ ^ 2 * N *
+          Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2))) := by ring
+  · have key : N * W ^ 2 ≤ 36 * (A * B ^ 2 * C * D ^ 2) := by
       have h1 : 4 * (u + 2) ^ 2 * u ^ 2 * (3 * u) ^ 2 * W ^ 2 =
           36 * (W * W ^ 2 * W * u ^ 2) := by rw [hWsq]; ring
       have h3 := mul_le_mul_of_nonneg_right hNu (sq_nonneg W)
       have h4 := mul_le_mul_of_nonneg_left hDl (show (0 : K) ≤ 36 by norm_num)
       linarith
-    calc (ν * W) ^ 2 * (δ ^ 2 * N) = (δ ^ 2 * ν ^ 2) * (N * W ^ 2) := by ring
-      _ ≤ (δ ^ 2 * ν ^ 2) * (36 * (A * B ^ 2 * C * D ^ 2)) := mul_le_mul_of_nonneg_left key hδν
-      _ = 36 * δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := by ring
+    have hmain : (ν * W) ^ 2 * (δ ^ 2 * N) ≤ 36 * δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := by
+      calc (ν * W) ^ 2 * (δ ^ 2 * N) = (δ ^ 2 * ν ^ 2) * (N * W ^ 2) := by ring
+        _ ≤ (δ ^ 2 * ν ^ 2) * (36 * (A * B ^ 2 * C * D ^ 2)) := mul_le_mul_of_nonneg_left key hδν
+        _ = 36 * δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := by ring
+    have hmul := mul_le_mul_of_nonneg_right hmain hYinv_pos.le
+    calc (ν * W) ^ 2 * (δ ^ 2 * N * Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)))
+        = (ν * W) ^ 2 * (δ ^ 2 * N) * Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := by ring
+      _ ≤ 36 * δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) *
+          Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2)) := hmul
+      _ = 36 * δ ^ 2 * (ν ^ 2 * (A * B ^ 2 * C * D ^ 2) *
+          Ring.inverse (ν ^ 2 * (A * B ^ 2 * C * D ^ 2))) := by ring
+      _ = 36 * δ ^ 2 := by rw [hYcancel, mul_one]
 
 /-- The link ratio is positive. -/
-theorem rhoz_pos {δ u ν : K} (hδ : 0 < δ) (hu : δ ≤ u) (hν : 0 < ν) :
+theorem rhoz_pos {δ u ν : K} (hδ : 0 < δ) (hu : δ ≤ u) (hν : 0 < ν)
+    (hδu : IsUnit δ) (hνu : IsUnit ν) (hPu : IsUnit (1 + δ)) (hzu : IsUnit (1 + u))
+    (hAu : IsUnit ((1 + δ) * (1 + u) ^ 2 - 1))
+    (hBu : IsUnit ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1))
+    (hCu : IsUnit ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1))
+    (hDu : IsUnit ((1 + δ) ^ 2 * (1 + u) - 1))
+    (hEu : IsUnit ((1 + δ) * (1 + u) - 1)) :
     0 < rhoz (1 + δ) ν (1 + u) := by
   obtain ⟨hA, hB, hC, hD, hE⟩ := link_pos hδ hu
   have hu0 : 0 < u := lt_of_lt_of_le hδ hu
-  rw [rhoz_eq hδ hu0 hν hA hB hC hD hE]
+  rw [rhoz_eq hδu hνu hPu hzu hAu hBu hCu hDu hEu]
   have hP : (0 : K) < 1 + δ := by linarith
   have hz : (0 : K) < 1 + u := by linarith
-  apply div_pos
-  · exact mul_pos (pow_pos hδ 2) (mul_pos (mul_pos (mul_pos (pow_pos hP 2) (pow_pos hz 2))
-      (pow_pos hu0 2)) (pow_pos hE 2))
-  · exact mul_pos (pow_pos hν 2) (mul_pos (mul_pos (mul_pos hA (pow_pos hB 2)) hC)
-      (pow_pos hD 2))
+  have hDen0 : 0 < ν ^ 2 * (((1 + δ) * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1) ^ 2 *
+      ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) - 1) ^ 2) :=
+    mul_pos (pow_pos hν 2) (mul_pos (mul_pos (mul_pos hA (pow_pos hB 2)) hC) (pow_pos hD 2))
+  have hDenU : IsUnit (ν ^ 2 * (((1 + δ) * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1) ^ 2 *
+      ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1) * ((1 + δ) ^ 2 * (1 + u) - 1) ^ 2)) :=
+    (hνu.pow 2).mul ((((hAu.mul (hBu.pow 2)).mul hCu).mul (hDu.pow 2)))
+  exact mul_pos
+    (mul_pos (pow_pos hδ 2) (mul_pos (mul_pos (mul_pos (pow_pos hP 2) (pow_pos hz 2))
+      (pow_pos hu0 2)) (pow_pos hE 2)))
+    (ring_inverse_pos hDen0 hDenU)
 
 /-- Comparability turns the two-sided estimate into bounds free of `δ, ν`. -/
 theorem rhoz_bounds_m {δ u ν : K} (m : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u)
-    (hν : 0 < ν) (hm1 : δ ≤ m * ν) (hm2 : ν ≤ m * δ) :
+    (hν : 0 < ν) (hm1 : δ ≤ m * ν) (hm2 : ν ≤ m * δ)
+    (hδu : IsUnit δ) (hνu : IsUnit ν) (hPu : IsUnit (1 + δ)) (hzu : IsUnit (1 + u))
+    (hAu : IsUnit ((1 + δ) * (1 + u) ^ 2 - 1))
+    (hBu : IsUnit ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1))
+    (hCu : IsUnit ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1))
+    (hDu : IsUnit ((1 + δ) ^ 2 * (1 + u) - 1))
+    (hEu : IsUnit ((1 + δ) * (1 + u) - 1)) :
     1 ≤ 254016 * (m : K) ^ 2 * (u * (u + 2)) ^ 2 * rhoz (1 + δ) ν (1 + u) ∧
       (u * (u + 2)) ^ 2 * rhoz (1 + δ) ν (1 + u) ≤ 36 * (m : K) ^ 2 := by
-  obtain ⟨hlo, hup⟩ := rhoz_bounds hδ hδ1 hu hν
-  have hρ := rhoz_pos hδ hu hν
+  obtain ⟨hlo, hup⟩ := rhoz_bounds hδ hδ1 hu hν hδu hνu hPu hzu hAu hBu hCu hDu hEu
+  have hρ := rhoz_pos hδ hu hν hδu hνu hPu hzu hAu hBu hCu hDu hEu
   generalize rhoz (1 + δ) ν (1 + u) = ρ at hlo hup hρ ⊢
   generalize u * (u + 2) = W at hlo hup ⊢
   have hδ2 : δ ^ 2 ≤ (m : K) ^ 2 * ν ^ 2 := by
@@ -369,10 +463,16 @@ theorem rhoz_bounds_m {δ u ν : K} (m : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (
 /-- **Viscous range.** If `δ` and `ν` are comparable (`δ ≤ mν`, `ν ≤ mδ`), the link ratio is
 infinitesimal if and only if `u = z − 1` is not finite. -/
 theorem rhoz_infinitesimal_iff {δ u ν : K} (m : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u)
-    (hν : 0 < ν) (hm1 : δ ≤ m * ν) (hm2 : ν ≤ m * δ) :
+    (hν : 0 < ν) (hm1 : δ ≤ m * ν) (hm2 : ν ≤ m * δ)
+    (hδu : IsUnit δ) (hνu : IsUnit ν) (hPu : IsUnit (1 + δ)) (hzu : IsUnit (1 + u))
+    (hAu : IsUnit ((1 + δ) * (1 + u) ^ 2 - 1))
+    (hBu : IsUnit ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1))
+    (hCu : IsUnit ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1))
+    (hDu : IsUnit ((1 + δ) ^ 2 * (1 + u) - 1))
+    (hEu : IsUnit ((1 + δ) * (1 + u) - 1)) :
     Infinitesimal (rhoz (1 + δ) ν (1 + u)) ↔ ¬ IsFinite u := by
-  obtain ⟨hlo, hup⟩ := rhoz_bounds_m m hδ hδ1 hu hν hm1 hm2
-  have hρ := rhoz_pos hδ hu hν
+  obtain ⟨hlo, hup⟩ := rhoz_bounds_m m hδ hδ1 hu hν hm1 hm2 hδu hνu hPu hzu hAu hBu hCu hDu hEu
+  have hρ := rhoz_pos hδ hu hν hδu hνu hPu hzu hAu hBu hCu hDu hEu
   generalize rhoz (1 + δ) ν (1 + u) = ρ at hlo hup hρ ⊢
   have hu0 : 0 < u := lt_of_lt_of_le hδ hu
   have hW0 : 0 ≤ u * (u + 2) := by positivity
@@ -419,10 +519,16 @@ theorem rhoz_infinitesimal_iff {δ u ν : K} (m : ℕ) (hδ : 0 < δ) (hδ1 : δ
 /-- **Inertial range.** Under the same comparability, the link ratio is not finite if and
 only if `u = z − 1` is infinitesimal. -/
 theorem rhoz_not_finite_iff {δ u ν : K} (m : ℕ) (hδ : 0 < δ) (hδ1 : δ ≤ 1) (hu : δ ≤ u)
-    (hν : 0 < ν) (hm1 : δ ≤ m * ν) (hm2 : ν ≤ m * δ) :
+    (hν : 0 < ν) (hm1 : δ ≤ m * ν) (hm2 : ν ≤ m * δ)
+    (hδu : IsUnit δ) (hνu : IsUnit ν) (hPu : IsUnit (1 + δ)) (hzu : IsUnit (1 + u))
+    (hAu : IsUnit ((1 + δ) * (1 + u) ^ 2 - 1))
+    (hBu : IsUnit ((1 + δ) ^ 2 * (1 + u) ^ 2 - 1))
+    (hCu : IsUnit ((1 + δ) ^ 3 * (1 + u) ^ 2 - 1))
+    (hDu : IsUnit ((1 + δ) ^ 2 * (1 + u) - 1))
+    (hEu : IsUnit ((1 + δ) * (1 + u) - 1)) :
     ¬ IsFinite (rhoz (1 + δ) ν (1 + u)) ↔ Infinitesimal u := by
-  obtain ⟨hlo, hup⟩ := rhoz_bounds_m m hδ hδ1 hu hν hm1 hm2
-  have hρ := rhoz_pos hδ hu hν
+  obtain ⟨hlo, hup⟩ := rhoz_bounds_m m hδ hδ1 hu hν hm1 hm2 hδu hνu hPu hzu hAu hBu hCu hDu hEu
+  have hρ := rhoz_pos hδ hu hν hδu hνu hPu hzu hAu hBu hCu hDu hEu
   generalize rhoz (1 + δ) ν (1 + u) = ρ at hlo hup hρ ⊢
   have hu0 : 0 < u := lt_of_lt_of_le hδ hu
   constructor

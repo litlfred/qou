@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-categorical-linking-operation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-linking-operation",
+  "kind": "proof",
+  "title": "Proof: properties of the categorical linking operation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-categorical-linking-operation",
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.linking_operation_properties",
+  "text": "categorical-linking-operation-proof.md",
+  "provenance": "authored"
+}

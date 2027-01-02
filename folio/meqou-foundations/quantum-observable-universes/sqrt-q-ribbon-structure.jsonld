@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-sqrt-q-ribbon-structure",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:sqrt-q-ribbon-structure",
+  "kind": "remark",
+  "title": "The element $\\sqrt{q}$ and the ribbon structure",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
+    "papers/meqou-foundations/blocks/rem-tqft-context"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/prop-braiding-eigenvalue-extraction",
+  "tags": [
+    "ribbon",
+    "twist",
+    "sqrt-q",
+    "tqft",
+    "framed-links",
+    "braiding",
+    "eigenvalue"
+  ],
+  "text": "sqrt-q-ribbon-structure.md",
+  "provenance": "authored"
+}

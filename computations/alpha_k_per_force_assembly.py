@@ -212,7 +212,7 @@ def main() -> None:
 
 def _main() -> None:
     w = WitnessBuilder("alpha-k-per-force-assembly", engine="python")
-    q = mp.mpf(Q0) if HAVE_MP else float(Q0)
+    q = mp.mpf(Q0)
     h = q - 1 / q
     n_ref = 4  # reference molecular braid (covalent H2; correspondence worked example)
 
@@ -267,7 +267,7 @@ def _main() -> None:
     dq_3_5 = h * qbracket(q, 10)   # writhe 10
     inv_alpha_traceratio = h ** 2 / (q * dq_2_9 * dq_3_5)
     inv_alpha_bracket = q * qbracket(q, 9) * qbracket(q, 10)
-    codata = mp.mpf(CODATA_INV_ALPHA) if HAVE_MP else float(CODATA_INV_ALPHA)
+    codata = mp.mpf(CODATA_INV_ALPHA)
     # identity: h^2/(q dq9 dq10) == 1/(q[9][10])  -> inv_alpha = q[9][10]
     inv_alpha = 1 / inv_alpha_traceratio
     resid = (inv_alpha - codata) / codata

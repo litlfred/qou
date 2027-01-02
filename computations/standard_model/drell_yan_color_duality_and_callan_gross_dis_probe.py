@@ -236,7 +236,7 @@ def main() -> None:
         as_Q2_10p0 = flint.arb(as_Q2_10p0_str)
         as_MZ = flint.arb(as_MZ_str)
 
-        # 2-loop exact RG running from M_Z = 91.1876 GeV to Q = 34 GeV (PETRA R-ratio, nf = 5) and Q = 8 GeV (Drell-Yan E605, nf = 5)
+        # 2-loop exact RG running from M_Z = 91.1880 GeV to Q = 34 GeV (PETRA R-ratio, nf = 5) and Q = 8 GeV (Drell-Yan E605, nf = 5)
         pi = flint.arb.pi()
         b0_5 = (flint.arb(33) - flint.arb(10)) / (flint.arb(12) * pi)
         b1_5 = (flint.arb(153) - flint.arb(95)) / (flint.arb(24) * pi * pi)

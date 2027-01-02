@@ -1,0 +1,172 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:36:16.072127+00:00",
+  "commitSha": "4a29146e8be38a07db95fdb302d870bf4ad96e7e",
+  "assertions": [
+    {
+      "name": "all_sympy_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 9 Stage-T2 algebraic identity families in N69N28N47ActiveNTableClosureBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_108",
+      "computed": "2.72364787747e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-108",
+      "source": "Cross-engine agreement between 120-dps python-flint arb and 115-dps mpmath across all 18 certified quantities"
+    },
+    {
+      "name": "flint_arb_relative_ball_radius_below_1e_minus_110",
+      "computed": "1.86262511337e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Rigorous interval enclosure radius in 120-dps python-flint arb"
+    },
+    {
+      "name": "n69_h2_unique_and_h3_exact_3param_nonuniqueness_on_photon_vertex",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N69N28N47ActiveNTableClosureBridge.h2_separability_average_exists_iff_and_unique & n69_h3_strict_nonuniqueness_on_photon_vertex"
+    },
+    {
+      "name": "n69_universal_block_lock_pauli_zero_tracial_uniqueness_and_f8_char2_separation",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N69N28N47ActiveNTableClosureBridge.n69_all_averages_lock_blocks_and_pauli_zero & n69_tracial_average_iff_unit_two_and_unique_EZ & n69_char2_f8_separation"
+    },
+    {
+      "name": "n28_star_gram_suq11_null_vector_and_palatini_holst_deck_lock",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N69N28N47ActiveNTableClosureBridge.n28_real_form_spatial_isotropy_dichotomy & n28_contraction_torsion_and_deck_classification"
+    },
+    {
+      "name": "n47_pair_density_simplex_and_exact_27_over_8_fcc_density_ratio",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "N69N28N47ActiveNTableClosureBridge.n47_dim_D_pair_density_mode_mean_rms_hierarchy & n47_regular_D_simplex_and_fcc_density_separation"
+    },
+    {
+      "name": "n5_koide_sharp_infimum_above_13_927824_and_n18_passivity_sign",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "N69N28N47ActiveNTableClosureBridge.n5_koide_sharp_single_volume_rule_obstruction & n18_clause1_lambda_sign_iff_vacuum_passivity"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 59,
+  "computation": "n69-n28-n47-active-ntable-closure-bridge",
+  "scriptFile": "n69_n28_n47_active_ntable_closure_bridge_probe.py",
+  "scriptHash": "ab2e83fa7fe4",
+  "scriptCommitSha": "4a29146e8be38a07db95fdb302d870bf4ad96e7e",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/n69_n28_n47_active_ntable_closure_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/n69_n28_n47_active_ntable_closure_bridge_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.N69N28N47ActiveNTableClosureBridge across active counted N-table choices N69 (def:average-over-strands exact H2/H3 separability classification, IsUnit([2]_q [3]_q) iff existence without IsUnit 2, exact 3-parameter affine non-uniqueness on photon vertex V, universal algebra-level S/N block lock & Pauli vanishing across all averages, tracial/N23 uniqueness iff IsUnit 2, and F8 char-2 separation), N28 (complete diagonal star-involution classification on Gamma_1(u), universal SU_q(1,1) rational null vector w0 = v + eta12 + eta21 vs SU_q(2) definiteness, and Palatini/Holst (a,b) torsion/deck classification), N47 (k-strand range law, D-dim pair-density mode-mean-RMS hierarchy, regular D-simplex R_circ = D r_in lock, and exact 27/8 FCC density ratio), N5 (sharp Koide (2+sqrt(3))^2 single-volume-rule obstruction), and N18(1) (lambda > 0 vacuum-passivity trichotomy). fake_retirements = 0.",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 115,
+    "flint_arb_precision_dps": 120,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.N69N28N47ActiveNTableClosureBridge",
+    "sympy_stage_t2_certification": {
+      "defects": {
+        "n69_h2_seed_and_uniqueness_defect": 0,
+        "n69_h3_cleared_spec_seed_defect": 0,
+        "n69_h3_kernel_and_photon_nonuniqueness_defect": 0,
+        "n69_h3_universal_block_lock_and_pauli_zero_defect": 0,
+        "n69_h3_tracial_seed_and_commutator_det_defect": 0,
+        "n69_char2_f8_separation_defect": 0,
+        "n28_star_gram_and_suq11_null_vector_defect": 0,
+        "n28_palatini_holst_contraction_defect": 0,
+        "n47_pair_density_simplex_and_fcc_ratio_defect": 0,
+        "n5_koide_and_n18_sign_defect": 0
+      },
+      "total_symbolic_defects": 0,
+      "num_sympy_checks": 10,
+      "f8_q2_times_q3": "x**2 + 1",
+      "f8_q2_times_q3_inverse": "x"
+    },
+    "proton_pinned_q0_certified_values_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_equals_q0_minus_q0_inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q2_bracket": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q3_bracket": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "qfac3_equals_q2_times_q3": "6.120579277915063461513060767188193059253568827070515934198832291663226199659782904086",
+      "n69_unique_y0_seed_coeff": "0.1721396252608992281580613919830738103492770321116224270526916790022858502815574094246",
+      "n69_photon_vertex_Espec_minus_Etr_c0": "0.01916582050706057199488682601592843310817712112854442325458931164420030852709531199658",
+      "n28_suq2_theta_eigenvalue_alpha1": "4.174380095383185769080194942410525496481243990371920273697749376784671969463618745246",
+      "n28_suq2_v_eigenvalue_alpha1": "-2.750005703985109868816914696311909824470461932430155014603903339702325781361215411331",
+      "n28_suq2_w0_norm_vs_suq11_exact_zero": "-5.500011407970219737633829392623819648940923864860310029207806679404651562722430822661",
+      "n28_4d_gram_det_eps_invariant": "-21.46906742807826735809639970421074009224829249013117300820618412713501445651555387661",
+      "n47_fcc_n_mean_times_lpi_cubed": "0.4190262407031392737190188812473179492058287038153920216819791816268836973221057892890",
+      "n47_fcc_n_mode_times_lpi_cubed": "1.414213562373095048801688724209698078569671875376948073176679737990732478462107038850",
+      "n47_fcc_n_mode_over_n_mean_exact_27_over_8": "3.375000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "n5_koide_sharp_infimum_7_plus_4_sqrt3": "13.92820323027550917410978536602348946777122101524152251222322791780773206763520014832",
+      "n5_koide_infimum_over_single_volume_ceiling_2": "6.964101615137754587054892683011744733885610507620761256111613958903866033817600074162",
+      "n18_verma40_log_defect_at_x_half": "-1.790441643650257616979440164731654874782885656563916943950465452614056880430241959259",
+      "n18_verma40_slot_cost_diff_at_lambda_h0": "-0.3743102649976784288552616926554074102803591892610567115549522132833660668638289543201"
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 18,
+      "max_rel_diff_flint_vs_mpmath": "2.72364787747e-114",
+      "max_flint_arb_rel_radius": "1.86262511337e-119"
+    },
+    "comparison_boundary_literature": {
+      "Broue_2009_Higman": "M. Broue, 'Higman's criterion revisited', Michigan Math. J. 58 (2009), 125-179 (separability idempotents, Higman/Casimir traces, and Schur elements over commutative rings).",
+      "Dipper_James_1986": "R. Dipper & G. James, 'Representations of Hecke algebras of general linear groups', Proc. London Math. Soc. (3) 52 (1986), 20-52 (cellular/Specht block structure of H_n(R, q) and [n]! semisimplicity threshold).",
+      "Heckenberger_Schmudgen_1997": "I. Heckenberger & K. Schmudgen, 'Levi-Civita connections on the quantum groups SL_q(N), O_q(N) and Sp_q(N)', Comm. Math. Phys. 185 (1997), 177-196 (invariant metrics and *-calculi on Gamma_1(u) for SU_q(2) and SU_q(1,1)).",
+      "Holst_1996": "S. Holst, 'Barbero's Hamiltonian derived from a generalized Hilbert-Palatini action', Phys. Rev. D 53 (1996), 5966-5969 (Palatini vs Holst curvature contractions in first-order tetrad gravity).",
+      "Hales_2017_Kepler": "T. Hales et al., 'A formal proof of the Kepler conjecture', Forum Math. Pi 5 (2017), e2 (FCC close-packing density n_FCC = sqrt(2)/d^3).",
+      "Koide_1983": "Y. Koide, 'New view of quark and lepton mass hierarchy', Phys. Rev. D 28 (1983), 252-254 (charged-lepton mass relation Q = 2/3).",
+      "Honest_NTable_Status": "fake_retirements = 0: active counted rows N69, N28, N47, N5, N18 remain honestly counted in intro-named-choices.md; this probe certifies exact Stage-T2 existence, uniqueness, non-uniqueness, and obstruction theorems."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants), which is the proton pin"
+}

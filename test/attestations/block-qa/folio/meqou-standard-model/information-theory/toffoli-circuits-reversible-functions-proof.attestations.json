@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/information-theory/toffoli-circuits-reversible-functions-proof",
+    "path": "folio/meqou-standard-model/information-theory/toffoli-circuits-reversible-functions-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "25974e46bfe2",
+          "ts": "ce7e582d6926",
+          "lean": "03a8f59dae5d",
+          "lean_statement": "4894d25ffe47"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "008eaf76b74e900b6bcfd71e7d46cbe933f47677",
+        "evidence": "Step by step against the Lean: commutator splitting gate_union and induction gate_mem; edge_ones, flips conjugation, mem_of_edges; extend_mem; evenness by gate_split and sign_of_mem; edge_par, rel_edge, edge_corner (square of PQ, swap_swap_swap_swap), circuits_eq_alternating; constants gate_pad, exists_toffoli; graphPerm for item 4."
+      },
+      {
+        "field_hash": {
+          "md": "009dc80c3b60",
+          "ts": "ce7e582d6926",
+          "lean": "b6284106f6fb",
+          "lean_statement": "7f969a5d5846"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9e6a2f7b8ff9068ebd22e3972bdacfc78560eac6",
+        "evidence": "Step by step: gate_union, gate_mem_toffoli (at least two controls), gate_mem; edge_ones, flips, mem_of_edges; extend_mem; gate_split, sign_of_mem; edge_par, rel_edge, edge_corner, circuits_eq_alternating; gate_pad, Computed, reversible_toffoli; toffoli_fix, one_wire; graphPerm, function_toffoli."
+      }
+    ]
+  }
+}

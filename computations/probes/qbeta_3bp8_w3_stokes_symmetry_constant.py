@@ -265,7 +265,7 @@ def main() -> int:
                      computed=1.0 if r3_ok else 0.0, expected=1.0, tolerance=0.5,
                      source="(S12+S21)/S11 evaluates to 3 at the substrate to "
                             "<=1e-10 (exact identity; ladder-limited)")
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print("  witness -> computations/probes/qbeta-3bp8-w3-stokes-symmetry-constant.witness.json")
     return 0 if (sym_ok and det_ok and head_ok and r3_ok) else 1
 

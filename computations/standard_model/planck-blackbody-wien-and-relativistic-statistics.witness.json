@@ -1,0 +1,202 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T20:04:24.969544+00:00",
+  "commitSha": "6541aa5594ac56fbc0dd420f6d9bd562aad304c0",
+  "assertions": [
+    {
+      "name": "sympy_all_four_stage_t2_ring_defects_zero",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PlanckBlackbodyWienAndRelativisticStatisticsBridge (SymPy exact polynomial verification)"
+    },
+    {
+      "name": "flint_160dps_vs_mpmath_150dps_cross_engine_agreement_below_1e_minus_135",
+      "computed": "3.86630709e-151",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-135",
+      "source": "Independent python-flint (160 dps) vs mpmath (150 dps) across 31 quantities (worst: a_rad_J_m3_K4)"
+    },
+    {
+      "name": "stefan_boltzmann_and_radiation_constant_identities_exact_to_1e_minus_145",
+      "computed": "0e-159",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "PlanckBlackbodyWienAndRelativisticStatisticsBridge.stefan_boltzmann_radiation_eos_and_entropy_cleared"
+    },
+    {
+      "name": "wien_roots_newton_and_lambertw_certified_to_1e_minus_145",
+      "computed": "2.2894e-152",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Exact transcendental Wien roots (x_lambda - 5) e^{x_lambda} + 5 = 0 and (x_nu - 3) e^{x_nu} + 3 = 0"
+    },
+    {
+      "name": "wien_wavelength_vs_frequency_peak_strict_asymmetry_2_lt_xnu_lt_3_lt_4_lt_xlam_lt_5",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PlanckBlackbodyWienAndRelativisticStatisticsBridge.wien_wavelength_vs_frequency_peak_strict_asymmetry"
+    },
+    {
+      "name": "fermi_bose_seven_eighths_three_fourths_and_seven_sixths_entropy_exact",
+      "computed": "0e-158",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "PlanckBlackbodyWienAndRelativisticStatisticsBridge.fermi_bose_dirichlet_seven_eighths_and_three_fourths"
+    },
+    {
+      "name": "photon_and_fermion_entropy_per_particle_strict_ordering_above_7_over_2",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "PlanckBlackbodyWienAndRelativisticStatisticsBridge.photon_and_fermion_entropy_per_particle_bounds"
+    },
+    {
+      "name": "cmb_and_solar_photosphere_peak_and_density_brackets_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SI 2019 Planck blackbody evaluation at Fixsen 2009 T_CMB = 2.72548 K and IAU 2015 T_sun = 5772 K"
+    },
+    {
+      "name": "upstream_merged_blackbody_witness_cross_certified_within_1e_minus_80",
+      "computed": "1.4432088385425559951e-85",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-witness verification against merged blackbody-stefan-boltzmann-wien-and-cmb-bridge"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 88,
+  "computation": "planck-blackbody-wien-and-relativistic-statistics",
+  "scriptFile": "planck_blackbody_wien_and_relativistic_statistics_probe.py",
+  "scriptHash": "fd8f03e713d6",
+  "scriptCommitSha": "6541aa5594ac56fbc0dd420f6d9bd562aad304c0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/planck_blackbody_wien_and_relativistic_statistics_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/planck_blackbody_wien_and_relativistic_statistics_probe.py --write"
+  },
+  "description": "Mission 21 zero-fit Quantum Blackbody Thermodynamics: Stefan-Boltzmann pi^2/60, Wien Wavelength-vs-Frequency Peak Asymmetry, Relativistic Fermi/Bose 7/8 & 3/4 Ratios, and CMB/Solar Photosphere Benchmarks (160/150/105-dps)",
+  "data": {
+    "q0Anchor": "proton",
+    "q0AnchorReason": "Records proton-pinned q_0 from merged #21857 for provenance while certifying exact SI 2019 blackbody thermodynamics, Wien peak asymmetry, and relativistic Bose/Fermi ratios.",
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.PlanckBlackbodyWienAndRelativisticStatisticsBridge",
+    "upstream_witnesses": {
+      "21857": "computations/standard_model/quantum-pressure-chromatic-redshift-and-wronskian-bridge.witness.json",
+      "blackbody_prev": "computations/standard_model/blackbody-stefan-boltzmann-wien-and-cmb-bridge.witness.json",
+      "q0_proton_pinned": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "max_cross_witness_rel_err": "1.4432088385425559951e-85"
+    },
+    "precision_contract": {
+      "flint_internal_dps": 160,
+      "mpmath_internal_dps": 150,
+      "witness_output_dps": 105,
+      "dual_engine_certified_quantities": 31,
+      "flint_vs_mpmath_max_rel_err": "3.86630709e-151",
+      "flint_vs_mpmath_worst_quantity": "a_rad_J_m3_K4"
+    },
+    "sympy_stage_t2_defects": {
+      "stefan_boltzmann_eos_and_euler_defect": 0,
+      "fermi_bose_seven_eighths_three_fourths_defect": 0,
+      "wien_peak_ratio_identity_defect": 0,
+      "photon_fermion_entropy_per_particle_defect": 0
+    },
+    "pillar1_stefan_boltzmann_si2019_105dps": {
+      "h_exact_J_s": "6.62607015e-34",
+      "c_exact_m_per_s": "299792458",
+      "k_B_exact_J_per_K": "1.380649e-23",
+      "hbar_J_s": "1.05457181764615639126242800330228074472282633002041312242192347059843591273473906249853062861245700019892e-34",
+      "sigma_SB_W_m2_K4": "5.67037441918442945397099673188923087584012297029130368240546173705394816062652332608257185777044688703926e-8",
+      "a_rad_J_m3_K4": "7.56573325028000464770997905743076548755622527407451148408204683662048384236073520713129061808545815657479e-16",
+      "sb_identity_rel_err": "0e-159",
+      "arad_identity_rel_err": "0e-159"
+    },
+    "pillar2_wien_asymmetry_and_relativistic_statistics_105dps": {
+      "x_lambda_root": "4.96511423174427630369875913132289394405558498679725097281444614478046398795745297223827045066000960829777",
+      "x_nu_root": "2.82143937212207889340319133029448519534588174407311409227985769394121430450551739124568656534783964438960",
+      "wien_lambda_residual": "0e-153",
+      "wien_nu_residual": "0e-154",
+      "lambertw_cross_check_rel_err": "2.2894e-152",
+      "b_lambda_m_K": "0.00289777195518517266147860544809288472680162830307185444063077401401591065676071305854641820900978039846584",
+      "b_lambda_mm_K": "2.89777195518517266147860544809",
+      "b_nu_Hz_per_K": "58789257576.4682494660613079530972169147514425888292308283529603936089265264002386196585303396000034377369",
+      "b_nu_GHz_per_K": "58.7892575764682494660613079531",
+      "peak_asymmetry_lambda_nu_over_c": "0.568252660549743131104659338021704258715123094441194675767869765637490562234382126083894285405552625737931",
+      "peak_shift_factor_x_lam_over_x_nu": "1.75978058603821178870356910329075004884507704631948770464384101039097370592029724432458113688749561909656",
+      "zeta_3": "1.20205690315959428539973816151144999076498629234049888179227155534183820578631309018645587360933525814620",
+      "zeta_4": "1.08232323371113819151600369654116790277475095191872690768297621544412061618696884655690963594169991723299",
+      "eta_3_fermi_number_3_over_4_zeta3": "0.901542677369695714049803621133587493073739719255374161344203666506378654339734817639841905207001443609649",
+      "eta_4_fermi_energy_7_over_8_zeta4": "0.947032829497245917576503234473521914927907082928886044222604188513605539163597740737295931448987427578867",
+      "mean_E_gamma_over_kBT": "2.70117803291906389613472623055714548665947017126242209627210315041788953484258097055950173013109886774445",
+      "mean_E_fermion_over_kBT": "3.15137437173890787882384726898333640110271519980615911231745367548753779064967779898608535181961534570185",
+      "s_gamma_over_kB_n_gamma": "3.60157071055875186151296830740952731554596022834989612836280420055718604645677462741266897350813182365926",
+      "s_fermion_over_kB_n_fermion": "4.20183249565187717176512969197778186813695359974154548308993823398338372086623706531478046909282046093580",
+      "fermion_to_boson_entropy_per_particle_exact_ratio": "7/6"
+    },
+    "pillar3_cmb_and_solar_photosphere_105dps": {
+      "CMB_T_Fixsen2009_K": "2.72548",
+      "CMB_n_gamma_cm_minus_3": "410.717806123326779591360216790067296583404090674864272053471701469878969116913645098118801634900732836563",
+      "CMB_n_nu_per_flavor_cm_minus_3": "112.013947124543667161280059124563808159110206547690256014583191309966991577340085026759673173154745319063",
+      "CMB_u_gamma_J_per_m3": "4.17467838080037544332583651290489497658694254300238264300195483527515821274351394641785915891483372069908e-14",
+      "CMB_P_gamma_Pa": "1.39155946026679181444194550430163165886231418100079421433398494509171940424783798213928638630494457356636e-14",
+      "CMB_s_gamma_over_kB_cm_minus_3_photons_only": "1479.22922083872171586279997728820326687983915771605147007357989784127324672533288893190192832298392059628",
+      "CMB_s_tot_over_kB_cm_minus_3_photons_plus_3nu": "2891.22074982113789918638177379057911253786744462682787332563343668976134587224155563962649626765039025637",
+      "CMB_nu_max_GHz": "160.228945739512684554760773600007402756816761747002292038059426493573257069173322353106931269973017369483",
+      "CMB_lam_max_mm": "1.06321527040564328539508836905531676137840978582556263140099139014629006881749748981699304673297195300125",
+      "CMB_c_over_nu_max_mm": "1.87102559163921875573868238124742099400039557444453975286617425107530030769387705248033861200271074833847",
+      "CMB_Omega_gamma_h2": "2.47290274172136226103042710891783057956233920704606409717749268062328392504624859642462203964083297808229e-5",
+      "Sun_T_eff_IAU2015_K": "5772",
+      "Sun_F_W_per_m2": "62938592.4703359504675484745873026250124640955007398151643834953851803433295374258357103234650173533303512",
+      "Sun_lam_max_nm_visible_peak": "502.039493275324438925607319489411768330150433657632439471721069649326170609964147357314312025256479290686",
+      "Sun_nu_max_THz": "339.331594731374735918105869505277136031945326622722320341253287391910723910382177312669037120171219842617",
+      "Sun_c_over_nu_max_nm_near_IR": "883.479353690377327510510058288673071851732177795756099383524012096450014312804578827808953610732517391119"
+    },
+    "comparison_boundary_experimental": {
+      "note": "All external astrophysical and cosmological measurements (Fixsen 2009, Planck 2018, IAU 2015, CODATA 2022) are strictly isolated here and never enter assertions.",
+      "Fixsen_2009_COBE_FIRAS": "T_CMB = 2.72548 +/- 0.00057 K (ApJ 707, 916, 2009)",
+      "Planck_2018_VI": "n_gamma = 410.7 cm^-3, s_tot/k_B = 2891.2 cm^-3, Omega_gamma h^2 = 2.47e-5 (A&A 641, A6, 2020)",
+      "IAU_2015_Resolution_B3": "Nominal Solar T_eff = 5772 K -> lambda_max = 502.04 nm (green-yellow) vs c/nu_max = 883.48 nm (near-IR, 1.76x shift)",
+      "CODATA_2022_sigma_SB": "5.670374419...e-8 W m^-2 K^-4 (exact in SI 2019)"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Records proton-pinned q_0 from merged #21857 for provenance while certifying exact SI 2019 blackbody thermodynamics, Wien peak asymmetry, and relativistic Bose/Fermi ratios.",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

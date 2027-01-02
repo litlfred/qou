@@ -1,0 +1,380 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T17:42:15.014423+00:00",
+  "commitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+  "assertions": [
+    {
+      "name": "all_sympy_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 13 algebraic identity families in QuantumPressureChromaticRedshiftAndWronskianBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_108",
+      "computed": "7.34443916875e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-108",
+      "source": "Cross-engine agreement between 120-dps python-flint arb and 115-dps mpmath across all certified quantities"
+    },
+    {
+      "name": "flint_arb_relative_ball_radius_below_1e_minus_110",
+      "computed": "1.56848089004e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Rigorous interval enclosure radius in 120-dps python-flint arb"
+    },
+    {
+      "name": "bring_schwinger_exact_closed_form_roots_residual_below_1e_minus_112",
+      "computed": "1.60401363690e-124",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-112",
+      "source": "Exact quadratic (Form A) and closed-form Viete cubic (Forms B & C) residuals at proton-pinned q_0"
+    },
+    {
+      "name": "hecke_skein_identity_and_cleared_lever_arm_gt_19_halves",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumPressureChromaticRedshiftAndWronskianBridge.hecke_skein_identity_and_lever_arm_bound"
+    },
+    {
+      "name": "all_three_arms_negative_kappa_ryd_and_positive_hecke_lever_gt_23",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Bring-Schwinger multi-arm discipline (Forms A, B, C; selected='none'): kappa_Ryd < 0 and Hecke-Rydberg lever > +23"
+    },
+    {
+      "name": "three_by_three_vandermonde_wronskian_cramer_inversion_below_1e_minus_110",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "QuantumPressureChromaticRedshiftAndWronskianBridge.three_line_vandermonde_wronskian_exact_cramer_inversion & balmer_oiii_triad_determinant_factorization_and_decoupling"
+    },
+    {
+      "name": "four_way_sign_flip_discriminator_verified_across_all_9_arm_by_class_triads",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumPressureChromaticRedshiftAndWronskianBridge.local_nabla_q_vs_quantum_pressure_sign_flip_discriminator"
+    },
+    {
+      "name": "bulk_cosmological_nogo_ratio_exceeds_nine_fifths_exact_bohr_and_vacuum",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumPressureChromaticRedshiftAndWronskianBridge.quantum_pressure_bulk_cosmological_redshift_no_go"
+    },
+    {
+      "name": "observational_transfer_hierarchy_firas_strictly_tighter_than_qso_and_jwst_lrd_threshold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QuantumPressureChromaticRedshiftAndWronskianBridge.cobe_firas_blackbody_and_sne_quasar_chromatic_bound & localized_throat_detectability_threshold"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 102,
+  "computation": "quantum-pressure-chromatic-redshift-and-wronskian-bridge",
+  "scriptFile": "quantum_pressure_chromatic_redshift_and_wronskian_bridge_probe.py",
+  "scriptHash": "f494da9c20d6",
+  "scriptCommitSha": "8f04358927b8f4522e0dae5b1cc497e972f041ab",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/quantum_pressure_chromatic_redshift_and_wronskian_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/quantum_pressure_chromatic_redshift_and_wronskian_bridge_probe.py"
+  },
+  "description": "Zero-fit dual 128-dps python-flint + 120-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge: (1) exact conformal/metric lapse cancellation in the cleared logarithmic ratio Wronskian (W_ln = 0 for achromatic GR, exact Planck blackbody & time-dilation invariance); (2) root-free Madelung quantum-stress separation rho*Ttilde + Jtilde^2 = (D rho)^2 - rho*(D^2 rho) and chromatic lambda^2-weighted dispersion with strictly sub-luminal group velocity and amplitude-independent 3-line double-ratio invariant (+12.5358416... vacuum / +12.5368609... air on (Halpha, [O III] 5007, Hbeta) and exact rational 16121/3975 on Bohr (Halpha, Hbeta, Hgamma)); (3) exact four-way (R, G, B) sign-flip discriminator separating achromatic GR (=0), pure Madelung quantum pressure (>0), and pure local nabla q(x) differential elasticity (<0, double ratio -1) across all three Bring-Schwinger alpha_EM(q) arms (Forms A/B/C, selected='none'); (4) exact 3x3 Vandermonde-Wronskian Cramer inversion decoupling (z_GR, A_QP, u_q) to <1e-110; and (5) bulk cosmological no-go (>80% Halpha-Hbeta discrepancy, exact Bohr 729/400 = 1.8225) plus exact SI-derived COBE/FIRAS, SNe Ia, Quasar, and JWST LRD bounds & 5-sigma detectability.",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 120,
+    "flint_arb_precision_dps": 128,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.QuantumPressureChromaticRedshiftAndWronskianBridge",
+    "sympy_stage_t2_certification": {
+      "defects": {
+        "thm1_conformal_lapse_log_wronskian": 0,
+        "thm1_achromatic_gr_wronskian_zero": 0,
+        "thm2_achromatic_blackbody_invariance": 0,
+        "thm3_root_free_madelung_stress_separation": 0,
+        "thm3_bohm_amplitude_specialization": 0,
+        "thm4_static_wavenumber_and_time_frequency_dispersion": 0,
+        "thm5_6_qp_double_ratio_and_positive_product": 0,
+        "thm8_nabla_q_sign_flip_and_double_ratio_minus_one": 0,
+        "thm9_hecke_skein_and_lever_bound_identity": 0,
+        "thm10_3x3_vandermonde_wronskian_cramer_inversion": 0,
+        "thm11_balmer_oiii_determinant_factorization_and_isolation": 0,
+        "thm12_pure_balmer_degeneracy_and_double_ratio_lock": 0,
+        "thm13_bulk_nogo_and_exact_bohr_balmer_ratios": 0,
+        "thm14_15_observational_bounds_and_throat_threshold": 0,
+        "thm16_premise_nonvacuity_rational_check": 0
+      },
+      "total_symbolic_defects": 0,
+      "exact_bohr_sHa_over_sHb": "729/400",
+      "exact_bohr_balmer_double_ratio_Ha_Hb_Hg": "16121/3975",
+      "exact_bohr_nogo_margin_5sHa_minus_9sHb_over_sHb": "9/80"
+    },
+    "proton_pinned_q0_differential_constants_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_equals_q0_minus_q0_inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_equals_q0_plus_q0_inv": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "kappa_hecke_d0_over_h0": "9.618740996217626161688931365553114091605648333346071256070618607467491481741261674199",
+      "kappa_reeb_inv_q0_minus_1": "9.092679456150245391103970355657382563715146368667902264799905300849357266974862637551",
+      "cleared_hecke_margin_2d0_minus_19h0": "0.04964805629709760631890590671990169844308908697079928127563981708870197701468413484732"
+    },
+    "bring_schwinger_multi_arm_elasticities_85dps": {
+      "Form_A": {
+        "alpha_em_inv": "137.0359993131690075022036578649181983715074426855330580319759823680070821810585187441",
+        "polynomial_residual_arb": "-1.60401363690e-124",
+        "polynomial_residual_mp": "3.27689046355e-117",
+        "kappa_alpha": "-6.833390291399182995702767753425356380590121712796245923986561366024712078868574556590",
+        "kappa_rydberg_2_kappa_alpha": "-13.66678058279836599140553550685071276118024342559249184797312273204942415773714911318",
+        "kappa_fine_structure_4_kappa_alpha": "-27.33356116559673198281107101370142552236048685118498369594624546409884831547429822636",
+        "lever_hecke_minus_rydberg": "23.28552157901599215309446687240382685278589175893856310404374133951691563947841078738",
+        "lever_fs_minus_rydberg": "-13.66678058279836599140553550685071276118024342559249184797312273204942415773714911318",
+        "dz_hecke_over_dz_balmer_linear": "-0.7038044503563782044133598780503769937658430290421383888049552037414384111055827954884"
+      },
+      "Form_B": {
+        "alpha_em_inv": "137.0359991269509124201727004964200067399556755057180457937517215464555527580229474112",
+        "polynomial_residual_arb": "1.73046216438e-125",
+        "polynomial_residual_mp": "6.69861586471e-117",
+        "kappa_alpha": "-6.833390292973695059778497766946446769496995495283176147802373829103791484774844906255",
+        "kappa_rydberg_2_kappa_alpha": "-13.66678058594739011955699553389289353899399099056635229560474765820758296954968981251",
+        "kappa_fine_structure_4_kappa_alpha": "-27.33356117189478023911399106778578707798798198113270459120949531641516593909937962502",
+        "lever_hecke_minus_rydberg": "23.28552158216501628124592689944600763059963932391242355167536626567507445129095148671",
+        "lever_fs_minus_rydberg": "-13.66678058594739011955699553389289353899399099056635229560474765820758296954968981251",
+        "dz_hecke_over_dz_balmer_linear": "-0.7038044501942114686752097186494505477641937331570960044536163159058217002247099039675"
+      },
+      "Form_C": {
+        "alpha_em_inv": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+        "polynomial_residual_arb": "7.69078265803e-126",
+        "polynomial_residual_mp": "7.34224064096e-117",
+        "kappa_alpha": "-6.833390288734193360544731276352070944662032979644731821294198455543376980029429566215",
+        "kappa_rydberg_2_kappa_alpha": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+        "kappa_fine_structure_4_kappa_alpha": "-27.33356115493677344217892510540828377864813191857892728517679382217350792011771826486",
+        "lever_hecke_minus_rydberg": "23.28552157368601288277839391825725598092971429263553489865901551855424544180012080663",
+        "lever_fs_minus_rydberg": "-13.66678057746838672108946255270414188932406595928946364258839691108675396005885913243",
+        "dz_hecke_over_dz_balmer_linear": "-0.7038044506308585847408365096541404894999901674817268524058359407211329819104302673403"
+      }
+    },
+    "three_by_three_vandermonde_wronskian_decoupling_benchmarks": [
+      {
+        "arm": "Form_A",
+        "middle_line_elasticity_class": "fine_structure_OIII_4kappa_alpha",
+        "kappa_Ryd": "-13.6667805827983659914055355069",
+        "kappa_G": "-27.3335611655967319828110710137",
+        "det3_normalized": "-11.24092702935165602793105295438471124607",
+        "cramer_max_recovery_error": "0",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_A",
+        "middle_line_elasticity_class": "spin_orbit_ribbon_twist_ell1",
+        "kappa_Ryd": "-13.6667805827983659914055355069",
+        "kappa_G": "3.00000000000000000000000000000",
+        "det3_normalized": "13.70842702935165602793105295438471124607",
+        "cramer_max_recovery_error": "1.15412232722e-128",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_A",
+        "middle_line_elasticity_class": "hecke_two_strand_dq_over_hq",
+        "kappa_Ryd": "-13.6667805827983659914055355069",
+        "kappa_G": "9.61874099621762616168893136555",
+        "det3_normalized": "19.15234149874065354592019900255214758642",
+        "cramer_max_recovery_error": "2.30824465445e-128",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_B",
+        "middle_line_elasticity_class": "fine_structure_OIII_4kappa_alpha",
+        "kappa_Ryd": "-13.6667805859473901195569955339",
+        "kappa_G": "-27.3335611718947802391139910678",
+        "det3_normalized": "-11.24092703194172837333562882662690493582",
+        "cramer_max_recovery_error": "0",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_B",
+        "middle_line_elasticity_class": "spin_orbit_ribbon_twist_ell1",
+        "kappa_Ryd": "-13.6667805859473901195569955339",
+        "kappa_G": "3.00000000000000000000000000000",
+        "det3_normalized": "13.70842703194172837333562882662690493582",
+        "cramer_max_recovery_error": "1.15412232722e-128",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_B",
+        "middle_line_elasticity_class": "hecke_two_strand_dq_over_hq",
+        "kappa_Ryd": "-13.6667805859473901195569955339",
+        "kappa_G": "9.61874099621762616168893136555",
+        "det3_normalized": "19.15234150133072589132477487479434127617",
+        "cramer_max_recovery_error": "0",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_C",
+        "middle_line_elasticity_class": "fine_structure_OIII_4kappa_alpha",
+        "kappa_Ryd": "-13.6667805774683867210894625527",
+        "kappa_G": "-27.3335611549367734421789251054",
+        "det3_normalized": "-11.24092702496774807809608294959915670397",
+        "cramer_max_recovery_error": "0",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_C",
+        "middle_line_elasticity_class": "spin_orbit_ribbon_twist_ell1",
+        "kappa_Ryd": "-13.6667805774683867210894625527",
+        "kappa_G": "3.00000000000000000000000000000",
+        "det3_normalized": "13.70842702496774807809608294959915670397",
+        "cramer_max_recovery_error": "1.15412232722e-128",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      },
+      {
+        "arm": "Form_C",
+        "middle_line_elasticity_class": "hecke_two_strand_dq_over_hq",
+        "kappa_Ryd": "-13.6667805774683867210894625527",
+        "kappa_G": "9.61874099621762616168893136555",
+        "det3_normalized": "19.15234149435674559608522899776659304431",
+        "cramer_max_recovery_error": "0",
+        "pure_qp_three_line_product_positive": "1",
+        "pure_nabla_q_three_line_product_negative": "1"
+      }
+    ],
+    "observational_bounds_and_throat_thresholds_exact_si": {
+      "spectral_triad_geometry": {
+        "exact_bohr_sHa_over_sHb": "1.822500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "exact_bohr_balmer_double_ratio_Ha_Hb_Hg": "4.055597484276729559748427672955974842767295597484276729559748427672955974842767295597",
+        "vacuum_sHa_over_sHb": "1.822495558007757340914147464074205600738737719182399021270165046730903445340706316857",
+        "vacuum_qp_double_ratio_Ha_OIII5007_Hb": "12.53584160364240478420263267740622500997199969322731753878068829683563684056889595532",
+        "air_qp_double_ratio_Ha_OIII5007_Hb": "12.53686099564948608649326371806797236962576080438178029378588844579476713300318589276",
+        "nabla_q_double_ratio_Ha_OIII5007_Hb": "-1",
+        "firas_to_Halpha_lambda2_leverage_factor": "57486384.61189387461907193626531795417167"
+      },
+      "bounds_and_thresholds": [
+        {
+          "regime": "COBE/FIRAS CMB Blackbody Purity",
+          "role": "bulk_cosmological_upper_bound",
+          "band_specification": "nu_tilde in [2, 21] cm^-1 (lambda in [0.476 mm, 5.00 mm])",
+          "delta_z_threshold": "5/100000",
+          "delta_lambda_sq_m2": "2.4773242630385487528344671201814059e-5",
+          "A_QP_m_minus_2": "2.018306636155606407322654462242562929061784897025171624713958810068649885583524027460",
+          "Delta_Omega_QP_sq_rad2_s_minus_2": "14322482042270652991.00056558418080524928276290366562269664073239486820659628252647976",
+          "effective_cutoff_freq_Hz": "602322760.9054363478910626754410108156840",
+          "effective_energy_hbar_Omega_eV": "2.491006785398605905200079110327869037960e-6",
+          "implied_optical_z_QP_at_Halpha": "8.697711699485629290617848970251716247140e-13"
+        },
+        {
+          "regime": "SNe Ia Multi-Band Optical Chromaticity (B vs I)",
+          "role": "bulk_cosmological_upper_bound",
+          "band_specification": "B-band (440 nm) to I-band (800 nm)",
+          "delta_z_threshold": "1/1000",
+          "delta_lambda_sq_m2": "4.4640000000000000000000000000000000e-13",
+          "A_QP_m_minus_2": "2240143369.175627240143369175627240143369175627240143369175627240143369175627240143369",
+          "Delta_Omega_QP_sq_rad2_s_minus_2": "15896699045811377279427780927.91465483997088166379632961508139709908394462979081854040",
+          "effective_cutoff_freq_Hz": "20066591410399.21470406587630650826107768",
+          "effective_energy_hbar_Omega_eV": "0.08298875388335780468887551297801952556452",
+          "implied_optical_z_QP_at_Halpha": "0.0009653697233893369175627240143369175627240"
+        },
+        {
+          "regime": "SNe Ia Time-Dilation Consistency (z_spec - z_TD at B-band)",
+          "role": "bulk_cosmological_upper_bound",
+          "band_specification": "B-band (440 nm) vs achromatic (1 + z_TD) light-curve stretch",
+          "delta_z_threshold": "1/100",
+          "delta_lambda_sq_m2": "1.9360000000000000000000000000000000e-13",
+          "A_QP_m_minus_2": "51652892561.98347107438016528925619834710743801652892561983471074380165289256198347107",
+          "Delta_Omega_QP_sq_rad2_s_minus_2": "366543721800113575285979411478.3627025084195028263781787279099000532578968356725927910",
+          "effective_cutoff_freq_Hz": "96356945454719.65403361095845038852145734",
+          "effective_energy_hbar_Omega_eV": "0.3985003066913383010992261596676172958912",
+          "implied_optical_z_QP_at_Halpha": "0.02225935147319214876033057851239669421488"
+        },
+        {
+          "regime": "Quasar Multi-Line Differential Redshift (Halpha vs Hbeta)",
+          "role": "bulk_and_halo_upper_bound",
+          "band_specification": "Hbeta (486.268 nm) to Halpha (656.461 nm), sigma_Delta_v ~ 3 km/s",
+          "delta_z_threshold": "1/100000",
+          "delta_lambda_sq_m2": "1.9448447669700000000000000000000000e-13",
+          "A_QP_m_minus_2": "51417985.48569842724345873349454001024897027183016767124576633634090601437200832411277",
+          "Delta_Omega_QP_sq_rad2_s_minus_2": "364876753896711482048354908.6689451134566404758594120577917650988732409414144565337876",
+          "effective_cutoff_freq_Hz": "3040137521083.083673950908018361019874148",
+          "effective_energy_hbar_Omega_eV": "0.01257299854014948541679858513393948654456",
+          "implied_optical_z_QP_at_Halpha": "2.215812037237249774350302937689684046712e-5"
+        },
+        {
+          "regime": "JWST LRD Localized Throat 5-sigma Detectability Threshold",
+          "role": "localized_throat_5sigma_detectability_threshold",
+          "band_specification": "Hbeta (486.268 nm) to Halpha (656.461 nm), NIRSpec 5*sigma_Delta_z = 5e-4",
+          "delta_z_threshold": "5/10000",
+          "delta_lambda_sq_m2": "1.9448447669700000000000000000000000e-13",
+          "A_QP_m_minus_2": "2570899274.284921362172936674727000512448513591508383562288316817045300718600416205638",
+          "Delta_Omega_QP_sq_rad2_s_minus_2": "18243837694835574102417745433.44725567283202379297060288958825494366204707072282668938",
+          "effective_cutoff_freq_Hz": "21497018568975.09058637249163900280570120",
+          "effective_energy_hbar_Omega_eV": "0.08890452527588263643839207533363706927145",
+          "implied_optical_z_QP_at_Halpha": "0.001107906018618624887175151468844842023356"
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 91,
+      "max_rel_diff_flint_vs_mpmath": "7.34443916875e-117",
+      "max_flint_arb_rel_radius": "1.56848089004e-117"
+    },
+    "comparison_boundary_literature": {
+      "Madelung_1927": "Madelung, Z. Phys. 40, 322-326 (1927): hydrodynamic reformulation of the Schrodinger equation and quantum pressure potential Q_Bohm = -(hbar^2 / 2m)(nabla^2 sqrt(rho) / sqrt(rho)).",
+      "Fixsen_1996_COBE_FIRAS": "Fixsen, Cheng, Gales, Mather, Shafer, & Wright, ApJ 473, 576-587 (1996): COBE/FIRAS CMB blackbody spectrum over 2.27-21.33 cm^-1 with RMS deviation < 50 ppm (|Delta T / T| < 5e-5, |mu| < 9e-5, |y| < 1.5e-5).",
+      "Blondin_2008_SNeIa_TD": "Blondin et al., ApJ 682, 724-736 (2008); Goldhaber et al., ApJ 558, 359-368 (2001): Type Ia supernova spectral aging and light-curve time dilation confirming achromatic (1 + z) expansion vs static tired-light/dispersive redshift.",
+      "Murphy_2003_Bahcall_2004_QSO": "Murphy, Webb, & Flambaum, MNRAS 345, 609-638 (2003); Bahcall, Steinhardt, & Schlegel, ApJ 600, 520-543 (2004): quasar [O III] 4959/5007 fine-structure doublet and optical multi-line differential redshift bounds (|Delta alpha / alpha| < 1e-5, sigma_Delta_z ~ 1e-5).",
+      "Matthee_2024_Greene_2024_JWST_LRD": "Matthee et al., ApJ 963, 129 (2024); Greene et al., ApJ 964, 39 (2024): JWST Little Red Dots compact broad-Balmer / narrow-[O III] emission sources with NIRSpec differential centroid precision sigma_Delta_z ~ 1e-4.",
+      "QOU_Honest_Scope_Note": "Bulk cosmological redshift is ruled out for pure Madelung quantum pressure by Theorem 13 (>80% Halpha-Hbeta chromaticity) and COBE/FIRAS (|z_QP(Halpha)| < 8.7e-13); localized compact-throat gradients remain algebraically separable from both z_GR and local nabla q(x) via the 3x3 Vandermonde-Wronskian discriminator (fake_retirements = 0)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants), which is the proton pin"
+}

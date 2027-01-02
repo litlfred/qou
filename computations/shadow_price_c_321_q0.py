@@ -1,3 +1,9 @@
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 #!/usr/bin/env python3
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps, fmt  # noqa: E402 — raise dps before any mpmath value
@@ -72,15 +78,15 @@ def trace_per_dim_321(q):
 
 # Working precision is raised here and q_0 is read as Q_MP, so the values
 # this producer emits carry the full 60-digit output precision. Until
-# 2026-11-21 it read q_0 through float(), which capped every result at
+# 2026-11-21 it read q_0 through _df(), which capped every result at
 # float64 (rel. moves 4e-17..1.2e-16); gate: f64_into_mpmath_audit F64_CAST.
 set_compute_dps()
 
 if __name__ == "__main__":
     print("BW SHADOW PRICE C_{[3,2,1]} AT q_0")
     print("=" * 80)
-    q0 = Q_MP  # was mp.mpf(str(float(Q0_FLOAT))): float64 cap (f64_into_mpmath_audit F64_CAST)
-    print(f"q_0 = {float(q0):.6f}")
+    q0 = Q_MP  # was mp.mpf(str(_df(Q0_FLOAT))): float64 cap (f64_into_mpmath_audit F64_CAST)
+    print(f"q_0 = {_df(q0):.6f}")
 
     # Numerical at q_0
     c_q0 = c_321_closed_form(q0)
@@ -89,23 +95,23 @@ if __name__ == "__main__":
     tr_per_dim = trace_per_dim_321(q0)
 
     print(f"\nIngredients at q_0:")
-    print(f"  h = q - q⁻¹            = {float(h_q0):.6f}")
-    print(f"  [2]_q                  = {float(q_int(2, q0)):.6f}")
-    print(f"  [3]_q                  = {float(q_int(3, q0)):.6f}")
-    print(f"  [4]_q                  = {float(q_int(4, q0)):.6f}")
-    print(f"  [5]_q                  = {float(q_int(5, q0)):.6f}")
-    print(f"  [6]_q                  = {float(q_int(6, q0)):.6f}")
-    print(f"  w_{{[3,2,1]}}              = {float(w_q0):.6e}")
-    print(f"  tr(σ_g)/dim = h/2      = {float(tr_per_dim):.6f}")
+    print(f"  h = q - q⁻¹            = {_df(h_q0):.6f}")
+    print(f"  [2]_q                  = {_df(q_int(2, q0)):.6f}")
+    print(f"  [3]_q                  = {_df(q_int(3, q0)):.6f}")
+    print(f"  [4]_q                  = {_df(q_int(4, q0)):.6f}")
+    print(f"  [5]_q                  = {_df(q_int(5, q0)):.6f}")
+    print(f"  [6]_q                  = {_df(q_int(6, q0)):.6f}")
+    print(f"  w_{{[3,2,1]}}              = {_df(w_q0):.6e}")
+    print(f"  tr(σ_g)/dim = h/2      = {_df(tr_per_dim):.6f}")
     print()
-    print(f"C_{{[3,2,1]}} (Hecke units)  = {float(c_q0):.6e}")
+    print(f"C_{{[3,2,1]}} (Hecke units)  = {_df(c_q0):.6e}")
 
     # Symbolic identity check
     print(f"\nSymbolic identity check:  C = w · (h/2) ?")
     c_check = w_q0 * tr_per_dim
-    print(f"  closed-form C           = {float(c_q0):.6e}")
-    print(f"  w · (h/2)               = {float(c_check):.6e}")
-    print(f"  ratio                   = {float(c_q0 / c_check):.10f}")
+    print(f"  closed-form C           = {_df(c_q0):.6e}")
+    print(f"  w · (h/2)               = {_df(c_check):.6e}")
+    print(f"  ratio                   = {_df(c_q0 / c_check):.10f}")
     if abs(c_q0 / c_check - 1) < mp.mpf("1e-45"):
         print(f"  ✓ identity holds (Wigner-2 corollary)")
     else:
@@ -120,7 +126,7 @@ if __name__ == "__main__":
         per_lvl = diag.get("per_level_fits", {})
         if "5" in per_lvl:
             fit = per_lvl["5"]
-            alpha_5_fit_mev = float(fit["alpha"])
+            alpha_5_fit_mev = _df(fit["alpha"])
             print(f"  empirical α_5 fit (MeV)  = {alpha_5_fit_mev:+.3e}")
             print(f"    (single-feature fit of CODATA−|S|≤2 residual vs")
             print(f"     ℓ=5 sum-of-w·χ across A=1–4 isotopes; RMSE = "

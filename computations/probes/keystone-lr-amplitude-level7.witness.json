@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T02:51:26.658535+00:00",
-  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T18:48:41.439288+00:00",
+  "commitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
   "assertions": [
     {
       "name": "amplitude_character_reproduces_value_map_targets_level7",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 16,
+  "durationMs": 5,
   "computation": "keystone-lr-amplitude-level7",
   "scriptFile": "keystone_lr_amplitude_level7.py",
-  "scriptHash": "6e8e057a6d06",
-  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "scriptHash": "e1a7469f64c0",
+  "scriptCommitSha": "34a7328906cc578ac82772fb3f341ff2a863fdbb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -208,5 +211,7 @@
     "level5_anchor_first_err": "4.52783953941335618375455964544e-72",
     "level5_anchor_second_err": "0.0",
     "verdict": "PASS (scope-(a) corroboration). The level-7 LR amplitude character reproduces the value-map targets at all six level-7 roots and the #4365 amplitude identity extends to N=7, so bwS0=d_zeta/D is corroborated at the finite slice that pins the n=5 value map. Does NOT close bwsc: by the Verlinde S_{0lambda}=d/D structural identity the row equals d/D at every root once the BW-localization=Hecke-MTC identification (bwse) is granted; the per-level agreement corroborates that single owner-gated identification. The genuine wall is bwse (RT=WRT), not a number-crunch."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact level-7 cyclotomic Lawrence-Rozansky sin(m*k*pi/7)/sin(k*pi/7) character identity; never reads q0"
 }

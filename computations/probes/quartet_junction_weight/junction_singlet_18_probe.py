@@ -28,5 +28,8 @@ res = {
 }
 print(json.dumps(res, indent=1, default=_mpf_json_default))
 out = {"probe": "quartet_junction_weight/singlet_18", "prereg": "PREREGISTRATION-singlet.md @37ac723f3", "result": res}
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
 with open(os.path.join(HERE, "junction-singlet-18.witness.json"), "w") as fh:
-    json.dump(q0_stamped(out, "proton"), fh, indent=1, default=_mpf_json_default)
+    json.dump(_payload, fh, indent=1, default=_mpf_json_default)

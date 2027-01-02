@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-removable-curls-force-a-disc",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:removable-curls-force-a-disc",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-removable-curls-force-a-disc",
+    "papers/meqou-foundations/blocks/def-braid-closure"
+  ],
+  "cites": [
+    "references/przytycki1999"
+  ],
+  "leanRef": "qou:QOU.BraidClosurePlacement.removable_curls_iff_disc",
+  "leanVerified": true,
+  "text": "removable-curls-force-a-disc-proof.md",
+  "provenance": "authored"
+}

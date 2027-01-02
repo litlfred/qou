@@ -99,18 +99,18 @@ def main() -> int:
     swing = Sm - Sp
     err_vs_o2 = mp.fabs(swing - SWING_O2)
     print(f"\n[1] S(muon)={mp.nstr(Sm, 10)}  S(proton)={mp.nstr(Sp, 10)}")
-    print(f"    swing = {mp.nstr(swing, 12)}   (O2: {mp.nstr(SWING_O2, 10)}, |Δ|={float(err_vs_o2):.2e})")
+    print(f"    swing = {mp.nstr(swing, 12)}   (O2: {mp.nstr(SWING_O2, 10)}, |Δ|={mp.nstr(err_vs_o2, 3)})")
 
     # [2] common-mode cancellation, measured
     delta = QCOD * mp.mpf("1e-6")   # 1 ppm Q_beta input perturbation
     Sm_d, Sp_d = S_of(qm, QCOD + delta), S_of(qp, QCOD + delta)
     shift_mu, shift_pr = mp.fabs(Sm_d - Sm), mp.fabs(Sp_d - Sp)
     shift_swing = mp.fabs((Sm_d - Sp_d) - swing)
-    supp_mu = float(shift_swing / shift_mu) if shift_mu > 0 else 0.0
+    supp_mu = shift_swing / shift_mu if shift_mu > 0 else mp.mpf(0)
     print(f"\n[2] Q_β perturbed by 1 ppm: |δS(muon)|={mp.nstr(shift_mu, 6)}  "
           f"|δS(proton)|={mp.nstr(shift_pr, 6)}")
     print(f"    |δ(swing)| = {mp.nstr(shift_swing, 6)}   suppression vs individual: "
-          f"{supp_mu:.3e}")
+          f"{mp.nstr(supp_mu, 4)}")
 
     # [3] the gate constant
     dquad = swing / KAPPA

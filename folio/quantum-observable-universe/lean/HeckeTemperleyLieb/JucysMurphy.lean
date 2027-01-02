@@ -1,4 +1,5 @@
 import Mathlib.Combinatorics.Young.YoungDiagram
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.GroupTheory.Perm.Sign
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.RepresentationTheory.Basic
@@ -160,6 +161,7 @@ theorem jucysMurphy_succ_zero (n : ℕ) :
 /-- The **content** of a cell `c = (i, j)` of a Young diagram: `c(i,j) = j − i` (column minus row),
 as an integer.  Constant on diagonals; the eigenvalue by which the JM element `X_k` acts on a
 seminormal vector whose strand `k` sits in cell `c`. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cellContent (c : ℕ × ℕ) : ℤ := (c.2 : ℤ) - (c.1 : ℤ)
 
 @[simp] theorem cellContent_apply (i j : ℕ) : cellContent (i, j) = (j : ℤ) - (i : ℤ) := rfl

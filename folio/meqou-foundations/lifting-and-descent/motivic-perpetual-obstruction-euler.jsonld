@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-motivic-perpetual-obstruction-euler",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:motivic-perpetual-obstruction-euler",
+  "kind": "remark",
+  "title": "The Euler number does not fix the exceptional places of the Galois character",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-motivic-galois-character",
+    "papers/meqou-foundations/blocks/rem-kummer-tower",
+    "papers/meqou-foundations/blocks/thm-motivic-perpetual-obstruction",
+    "papers/meqou-foundations/blocks/thm-qu-to-qou"
+  ],
+  "cites": [
+    "references/yekutieli2010"
+  ],
+  "tags": [
+    "motivic-galois",
+    "perpetuity",
+    "yekutieli",
+    "kummer-tower",
+    "frobenius"
+  ],
+  "leanRef": "qou:MathlibExt.cyclotomic_two_endo_eq_id",
+  "text": "motivic-perpetual-obstruction-euler.md",
+  "provenance": "authored"
+}

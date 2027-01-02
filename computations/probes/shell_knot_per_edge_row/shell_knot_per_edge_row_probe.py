@@ -2,7 +2,7 @@
 """Part A of PREREGISTRATION.md: knot per edge row from cell geometry (rules R1, R2). Nothing wired."""
 from __future__ import annotations
 from qou_substrate.precision import set_compute_dps  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 import json, sys, warnings, random
 from pathlib import Path
 warnings.filterwarnings("ignore")
@@ -96,4 +96,4 @@ for rule in ("R1", "R2"):
     }
     print(rule, json.dumps(res[rule], default=str)[:1500])
 res["control_n"] = ctrl
-(HERE / "shell-knot-per-edge-row.witness.json").write_text(json.dumps(q0_stamped(res, 'independent', 'snappy hyperbolic volumes and FCC shell geometry; never reads q0'), indent=1, default=str))
+(HERE / "shell-knot-per-edge-row.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(res, 'independent', 'snappy hyperbolic volumes and FCC shell geometry; never reads q0'), script_path=__file__, engine="mpmath", q0_anchor=False), indent=1, default=str))

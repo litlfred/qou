@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-knot-particle-generation-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:knot-particle-generation-interpretation",
+  "kind": "remark",
+  "title": "Hopf linking, color-tube threading, and Skein crossing change operations",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-color-tube-interpretation"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-knot-particle-generation",
+  "tags": [
+    "knot",
+    "particle",
+    "hopf-link",
+    "color-tube",
+    "skein",
+    "exceptional-divisor",
+    "operation"
+  ],
+  "text": "knot-particle-generation-interpretation.md",
+  "provenance": "authored"
+}

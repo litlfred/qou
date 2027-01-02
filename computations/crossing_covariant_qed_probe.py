@@ -293,6 +293,8 @@ def _main() -> int:
         "diagnostic_even_term_kappa_needed_NOT_ADOPTED": fmt(kappa_needed, 30),
         "checks": checks,
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
     atomic_write_json(COMPUTE_DIR / "crossing-covariant-qed.witness.json", out, indent=2, ensure_ascii=True)
     return 0 if all(checks.values()) else 1
 

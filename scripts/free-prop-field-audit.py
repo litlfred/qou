@@ -55,6 +55,8 @@ import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "scripts" / "lib"))
+from paper_roots import paper_files  # noqa: E402
 # The type may be empty here: a field whose type starts on the NEXT line is
 # written `name :` with nothing after the colon. An earlier version required
 # >= 1 character and so DROPPED those fields entirely — which silently inflated
@@ -134,34 +136,57 @@ def classify_free(field: str, fields: list[tuple[str, str, int]]) -> str:
 # Four hand-read carriers, two of each verdict. Both bugs this script shipped
 # with — dropping fields whose type starts on the next line, and reading an `=`
 # in a CONSEQUENT as a pin — are caught here, and each flipped a case below.
-SELF_TEST = [
-    ("lean/QOU/Torsion/KnotParticleGeneration.lean",
-     "KnotParticleGenerationContext", "particle_spectrum_generated",
-     "UNPINNED-FAKE-IF"),
-    ("lean/QOU/Habiro/FlowSolution.lean",
-     "HabiroFlowSolution", "expQ_solves_base_reeb", "UNPINNED-EMPTY"),
-    ("stochastic-mechanics/classical-limit-functor.lean",
-     "ClassicalLimitFunctor", "is_exact", "UNPINNED-EMPTY"),
-    ("lean/QOU/FluidDynamics/core_levi_form.lean",
-     "CoreLeviFormContext", "levi_form_regular", "UNPINNED-FAKE-IF"),
-]
+# Four deterministic fixtures covering all three verdicts and both historical
+# parser bugs (dropping fields whose type starts on the next line, and reading
+# an `=` inside a consequent `P -> n = 2` as a pin).
+SELF_TEST_FIXTURES = (
+    """
+class FakeIfMultiline where
+  particle_spectrum_generated : Prop
+  spectrum_implies :
+    particle_spectrum_generated → n_ops = 2
+
+class EmptyTriple where
+  expQ_solves_base_reeb : Prop
+  liTwoQ_volumetric : Prop
+  all_hold : expQ_solves_base_reeb ∧ liTwoQ_volumetric
+
+class EmptySingle where
+  is_exact : Prop
+  holds : is_exact
+
+class PinnedCarrier where
+  regular : Prop
+  regular_iff : regular ↔ (0 < 1)
+""",
+    [
+        ("FakeIfMultiline", "particle_spectrum_generated", "UNPINNED-FAKE-IF"),
+        ("EmptyTriple", "expQ_solves_base_reeb", "UNPINNED-EMPTY"),
+        ("EmptySingle", "is_exact", "UNPINNED-EMPTY"),
+        ("PinnedCarrier", "regular", "PINNED"),
+    ],
+)
 
 
 def self_test() -> int:
-    base = REPO / "folio/quantum-observable-universe"
+    import tempfile
+
+    src, cases = SELF_TEST_FIXTURES
+    with tempfile.NamedTemporaryFile("w", suffix=".lean", encoding="utf-8", delete=False) as tf:
+        tf.write(src)
+        tmp_path = pathlib.Path(tf.name)
+    try:
+        parsed = {name: fields for name, _line, fields in carriers(tmp_path)}
+    finally:
+        tmp_path.unlink(missing_ok=True)
     bad = 0
-    for rel, car, fld, want in SELF_TEST:
-        p = base / rel
-        got = "(carrier not found)"
-        if p.exists():
-            for name, _line, fields in carriers(p):
-                if name == car:
-                    got = classify_free(fld, fields)
+    for car, fld, want in cases:
+        got = classify_free(fld, parsed[car]) if car in parsed else "(carrier not found)"
         ok = got == want
         bad += not ok
         print(f"  {'ok  ' if ok else 'MISS'} {car}.{fld}: {got}"
               + ("" if ok else f"  (expected {want})"))
-    print(f"self-test: {len(SELF_TEST) - bad}/{len(SELF_TEST)} passing")
+    print(f"self-test: {len(cases) - bad}/{len(cases)} passing")
     return 1 if bad else 0
 
 
@@ -178,7 +203,9 @@ def main() -> int:
         return self_test()
 
     rows = []
-    for p in sorted(REPO.glob("content/**/*.lean")):
+    for p, _key in paper_files(REPO, "*.lean"):
+        if ".lake" in p.parts:
+            continue
         for name, line, fields in carriers(p):
             free = [f for f in fields if FREE_PROP.match(f"  {f[0]} : {f[1]}")]
             for fname, _ft, fline in free:

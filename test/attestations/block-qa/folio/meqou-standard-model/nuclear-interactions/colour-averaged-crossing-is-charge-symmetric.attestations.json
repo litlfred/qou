@@ -1,0 +1,57 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/nuclear-interactions/colour-averaged-crossing-is-charge-symmetric",
+    "path": "folio/meqou-standard-model/nuclear-interactions/colour-averaged-crossing-is-charge-symmetric"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "95e8a318a925",
+          "ts": "e3e6bc4142c4",
+          "lean": "374320800be7",
+          "lean_statement": "ce8a65b04d0a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Items 1-2 = cleared_colour_avg_hecke_and_line_collapse; item 3 = colour_sector_charge_conjugation_and_zero_nucleon_charm. Independent review agent agreed."
+      },
+      {
+        "field_hash": {
+          "md": "4d71ad65b5b1",
+          "ts": "e3e6bc4142c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "52bea98fdd3c5e544b2c5eadf0e4d922db68e89d",
+        "evidence": "Statement (items 1-3) unchanged; only the interpretive paragraph after it was reworded (the averaged crossing is the model's device, not gluon exchange per def:gluon). Lean cleared_colour_avg_hecke_and_line_collapse (CommRing, q*qinv=1) still proves items 1-2: 2σ_avg = 2σ - h, (2σ_avg)^2 = (q+q⁻¹)^2, and the line collapse 2w₊σ+2w₋σ⁻¹+w₀s = 2(w₊+w₋+w₀)σ - (2w₋+w₀)h; item 3 by colour_sector_charge_conjugation_and_zero_nucleon_charm. No Lean change."
+      },
+      {
+        "field_hash": {
+          "md": "4d71ad65b5b1",
+          "ts": "e3e6bc4142c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "afb1e3e55656a4a1fb635d8ba07df5f34904720a",
+        "evidence": "Post-merge with origin/main 6e75ee6411: .md unchanged by the merge (hash 4d71ad65b5b1). Items 1-2 = cleared_colour_avg_hecke_and_line_collapse (CommRing, q*qinv=1); item 3 = colour_sector_charge_conjugation_and_zero_nucleon_charm. No Lean change."
+      }
+    ]
+  }
+}

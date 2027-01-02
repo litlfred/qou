@@ -33,85 +33,89 @@ open QOU.QuarkState.Helicity QOU.QuarkState.OneSidedWeakVertex
 
 section Abstract
 
-variable {K A : Type*} [Field K] [Ring A] [Algebra K A]
+variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 variable {q : K} {s : A}
 
+local notation "ri" => Ring.inverse
+
 /-- The symmetric crossing `½(s + s⁻¹)`, with `s⁻¹ = flip q s = s − h`. -/
-noncomputable def symCrossing (q : K) (s : A) : A := (2 : K)⁻¹ • (s + Helicity.flip q s)
+noncomputable def symCrossing (q : K) (s : A) : A := ri (2 : K) • (s + Helicity.flip q s)
 
 /-- `½(s + s⁻¹) = s − h/2`. -/
-theorem symCrossing_eq (h2 : (2 : K) ≠ 0) (q : K) (s : A) :
-    symCrossing q s = s - ((q - q⁻¹) / 2) • (1 : A) := by
+theorem symCrossing_eq (h2 : IsUnit (2 : K)) (q : K) (s : A) :
+    symCrossing q s = s - ((q - ri q) * ri 2) • (1 : A) := by
   unfold symCrossing Helicity.flip
-  simp only [Ring.inverse_eq_inv']
-  have : s + (s - (q - q⁻¹) • (1 : A)) = (2 : K) • s - (q - q⁻¹) • (1 : A) := by
+  have : s + (s - (q - ri q) • (1 : A)) = (2 : K) • s - (q - ri q) • (1 : A) := by
     rw [two_smul]; abel
-  rw [this, smul_sub, smul_smul, inv_mul_cancel₀ h2, one_smul, smul_smul, inv_mul_eq_div]
+  rw [this, smul_sub, smul_smul, Ring.inverse_mul_cancel _ h2, one_smul, smul_smul, mul_comm]
 
 /-- **The grading is a multiple of the symmetric crossing:** `J = (2/[2]) · ½(s + s⁻¹)`. -/
-theorem grading_eq_midpoint (h2 : (2 : K) ≠ 0) (q : K) (s : A) :
-    grading q s = (2 * (q + q⁻¹)⁻¹) • symCrossing q s := by
+theorem grading_eq_midpoint (h2 : IsUnit (2 : K)) (q : K) (s : A) :
+    grading q s = (2 * ri (q + ri q)) • symCrossing q s := by
   unfold grading Pp Pm symCrossing Helicity.flip
-  simp only [Ring.inverse_eq_inv']
-  rw [← smul_sub, smul_smul, mul_comm (2 : K), mul_assoc, mul_inv_cancel₀ h2, mul_one]
+  rw [← smul_sub, smul_smul, mul_comm (2 : K), mul_assoc, Ring.mul_inverse_cancel _ h2, mul_one]
   congr 1
   rw [sub_smul]
   abel
 
 /-- **The L-only flip is `(2/(q² + 1)) · ½(s + s⁻¹)`.** -/
-theorem oneSidedL_eq_midpoint (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
+theorem oneSidedL_eq_midpoint (h2 : IsUnit (2 : K)) (hq : IsUnit q) (hq2 : IsUnit (q + ri q))
     (hs : IsLetter q s) :
-    oneSidedL q s = (2 / (q ^ 2 + 1)) • symCrossing q s := by
-  rw [oneSidedL_eq hq hq2 hs, grading_eq_midpoint h2, smul_smul]
+    oneSidedL q s = (2 * ri (q ^ 2 + 1)) • symCrossing q s := by
+  rw [oneSidedL_eqR hq hq2 hs, grading_eq_midpoint h2, smul_smul]
   congr 1
-  have hq21 : q ^ 2 + 1 ≠ 0 := by
-    intro h0; apply hq2
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
-      rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
-    rw [this, h0, zero_div]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (2*(q^2*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹*(q + q⁻¹)⁻¹ + (q ^ 2
-      + 1)⁻¹)) * (mul_inv_cancel₀ hq) + (2*q*q⁻¹*(q^2*q⁻¹*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q⁻¹*(q
-      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - q⁻¹*(q + q⁻¹)⁻¹ + (q ^ 2 + 1)⁻¹)) * (mul_inv_cancel₀ hq2)
-      + (-2*q*q⁻¹^2*(q + q⁻¹)⁻¹^2*(q + q⁻¹)) * (mul_inv_cancel₀ hq21)
+  have eq1 : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  have eq2 : (q + ri q) * ri (q + ri q) = 1 := Ring.mul_inverse_cancel _ hq2
+  have hq21 : IsUnit (q ^ 2 + 1) := by
+    have : q ^ 2 + 1 = q * (q + ri q) := by linear_combination -eq1
+    rw [this]; exact hq.mul hq2
+  have eq3 : (q ^ 2 + 1) * ri (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (2 * (q ^ 2 * ri q * ri (q + ri q) * ri (q ^ 2 + 1) - ri q * ri (q + ri q)
+      + ri (q ^ 2 + 1))) * eq1
+    + (2 * q * ri q * (q ^ 2 * ri q * ri (q + ri q) * ri (q ^ 2 + 1)
+      + ri q * ri (q + ri q) * ri (q ^ 2 + 1) - ri q * ri (q + ri q) + ri (q ^ 2 + 1))) * eq2
+    + (-2 * q * ri q ^ 2 * ri (q + ri q) ^ 2 * (q + ri q)) * eq3
 
 /-- **The R-only flip is `(2q²/(q² + 1)) · ½(s + s⁻¹)`.** -/
-theorem oneSidedR_eq_midpoint (h2 : (2 : K) ≠ 0) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
+theorem oneSidedR_eq_midpoint (h2 : IsUnit (2 : K)) (hq : IsUnit q) (hq2 : IsUnit (q + ri q))
     (hs : IsLetter q s) :
-    oneSidedR q s = (2 * q ^ 2 / (q ^ 2 + 1)) • symCrossing q s := by
-  rw [oneSidedR_eq hq hq2 hs, grading_eq_midpoint h2, smul_smul]
+    oneSidedR q s = (2 * q ^ 2 * ri (q ^ 2 + 1)) • symCrossing q s := by
+  rw [oneSidedR_eqR hq hq2 hs, grading_eq_midpoint h2, smul_smul]
   congr 1
-  have hq21 : q ^ 2 + 1 ≠ 0 := by
-    intro h0; apply hq2
-    have : q + q⁻¹ = (q ^ 2 + 1) / q := by
-      rw [eq_div_iff hq]; linear_combination inv_mul_cancel₀ hq
-    rw [this, h0, zero_div]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (-2*q*(q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹) * (mul_inv_cancel₀ hq) + (2*q*(q^2*(q
-      + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ + q*(q ^ 2 + 1)⁻¹ + (q + q⁻¹)⁻¹*(q ^ 2 + 1)⁻¹ - (q
-      + q⁻¹)⁻¹)) * (mul_inv_cancel₀ hq2) + (-2*q*(q + q⁻¹)⁻¹^2*(q + q⁻¹)) * (mul_inv_cancel₀ hq21)
+  have eq1 : q * ri q = 1 := Ring.mul_inverse_cancel _ hq
+  have eq2 : (q + ri q) * ri (q + ri q) = 1 := Ring.mul_inverse_cancel _ hq2
+  have hq21 : IsUnit (q ^ 2 + 1) := by
+    have : q ^ 2 + 1 = q * (q + ri q) := by linear_combination -eq1
+    rw [this]; exact hq.mul hq2
+  have eq3 : (q ^ 2 + 1) * ri (q ^ 2 + 1) = 1 := Ring.mul_inverse_cancel _ hq21
+  linear_combination (-2 * q * ri (q + ri q) * ri (q ^ 2 + 1)) * eq1
+    + (2 * q * (q ^ 2 * ri (q + ri q) * ri (q ^ 2 + 1) + q * ri (q ^ 2 + 1)
+      + ri (q + ri q) * ri (q ^ 2 + 1) - ri (q + ri q))) * eq2
+    + (-2 * q * ri (q + ri q) ^ 2 * (q + ri q)) * eq3
 
 end Abstract
 
 section Regime
 
-variable {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
   [Ring A] [Algebra K A]
 variable {q : K} {σ : A}
 
+local notation "ri" => Ring.inverse
+
 /-- **For `1 < |q|`, the weak vertex is `(2/(q² + 1)) · ½(σ + σ⁻¹)`.** -/
-theorem weakVertex_eq_midpoint_of_one_lt (h : 1 < |q|) (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0)
-    (hs : IsLetter q σ) :
-    LeftLine.weakVertex q σ = (2 / (q ^ 2 + 1)) • symCrossing q σ := by
+theorem weakVertex_eq_midpoint_of_one_lt (h : 1 < |q|) (h2 : IsUnit (2 : K))
+    (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q σ) :
+    LeftLine.weakVertex q σ = (2 * ri (q ^ 2 + 1)) • symCrossing q σ := by
   unfold LeftLine.weakVertex
-  rw [if_pos h, oneSidedL_eq_midpoint two_ne_zero hq hq2 hs]
+  rw [if_pos h, oneSidedL_eq_midpoint h2 hq hq2 hs]
 
 /-- For `|q| ≤ 1` the weak vertex is `(2q²/(q² + 1)) · ½(σ + σ⁻¹)`. -/
-theorem weakVertex_eq_midpoint_of_not_one_lt (h : ¬ 1 < |q|) (hq : q ≠ 0)
-    (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
-    LeftLine.weakVertex q σ = (2 * q ^ 2 / (q ^ 2 + 1)) • symCrossing q σ := by
+theorem weakVertex_eq_midpoint_of_not_one_lt (h : ¬ 1 < |q|) (h2 : IsUnit (2 : K))
+    (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q σ) :
+    LeftLine.weakVertex q σ = (2 * q ^ 2 * ri (q ^ 2 + 1)) • symCrossing q σ := by
   unfold LeftLine.weakVertex
-  rw [if_neg h, oneSidedR_eq_midpoint two_ne_zero hq hq2 hs]
+  rw [if_neg h, oneSidedR_eq_midpoint h2 hq hq2 hs]
 
 end Regime
 

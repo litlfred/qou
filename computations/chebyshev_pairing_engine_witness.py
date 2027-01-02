@@ -13,6 +13,10 @@ witness checks several q including the substrate q₀ ≈ 1.1097 and a
 q < 1 value, and confirms the sign-alternation c_Z<0 (even) / >0 (odd)
 for q>1. Uses the regular representation M_σ = [[0,1],[1,h]] of σ on
 the basis {1, σ}.
+
+Note (2027-01-01): prop:palindromicity-orbital-type replaces the conjecture of
+that name. Its rule "l is half the palindromic defect" is withdrawn, so s-type
+and p-type labels of words are a choice. No number changes.
 """
 import os
 import sys
@@ -89,8 +93,8 @@ def main():
             "c_Z=(q^{-Z}-(-1)^Z q^Z)/[2]_q, d_Z=(q^{-(Z+1)}+(-1)^Z "
             "q^{Z+1})/[2]_q. Verified to 1e-40 across several q (q-independent "
             "algebraic identity) plus the sign-alternation c_Z<0 even / >0 odd "
-            "for q>1. Underlies conj:palindromicity-orbital-type and "
-            "conj:shell-closure-nf-term-count."
+            "for q>1. Underlies conj:shell-closure-nf-term-count and "
+            "prop:palindromicity-orbital-type."
         ),
         "parameters": {
             "dps": mp.mp.dps,
@@ -100,8 +104,8 @@ def main():
         "result": {"all_ok": bool(all_ok), "per_q": per_q},
         "refs": [
             "docs/audits/2026-06-07-chebyshev-pairing-engine-proved.md",
-            "folio/quantum-observable-universe/molecular-construction/palindromicity-orbital-type.md",
-            "folio/quantum-observable-universe/molecular-construction/shell-closure-nf-term-count.md",
+            "folio/meqou-standard-model/molecular-construction/palindromicity-orbital-type.md",
+            "folio/meqou-standard-model/molecular-construction/shell-closure-nf-term-count.md",
         ],
     }
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "substrate"))

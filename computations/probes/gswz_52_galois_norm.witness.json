@@ -3,7 +3,7 @@
  "probe": "gswz_52_galois_norm_probe",
  "engine": "python3-sympy-exact",
  "scriptFile": "gswz_52_galois_norm_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
  "beans": [
   "qou-xx9f",
   "qou-9p9y"
@@ -31,5 +31,11 @@
   "implied_relations": "C_1 = -12*lambda_1; C_3 = 720*mu_3 (up to sign conventions)",
   "status": "shape-identified; values OPEN (GZ print C_r for 4_1 only, their \u00a78.1)"
  },
- "scope": "scope-(a): Galois triple-product integrality of the printed 5_2 series verified exactly to h^3; E-factor shape identification recorded for xx9f; C_r value extraction open"
+ "scope": "scope-(a): Galois triple-product integrality of the printed 5_2 series verified exactly to h^3; E-factor shape identification recorded for xx9f; C_r value extraction open",
+ "scriptHash": "ad418bad773d",
+ "scriptCommitSha": "cb5ccf8d75d96c56a165658c41a24d5d95e4066e",
+ "computedAt": "2026-12-30T13:53:05.549450+00:00",
+ "durationMs": 0,
+ "q0Anchor": "independent",
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

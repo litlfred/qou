@@ -120,7 +120,7 @@ def main() -> int:
 
     log10_qt = -4 * mp.pi ** 2 / t / mp.log(10)
     print(f"\n[tilde side] x̃ = e^(−4πi) = 1 exactly; |q̃| = "
-          f"10^{float(log10_qt):.1f} → trivial on both bar sides (recorded)")
+          f"10^{mp.nstr(log10_qt, 4)} → trivial on both bar sides (recorded)")
 
     r_ring = mp.mpf("1e-3")
     C = {}
@@ -262,7 +262,13 @@ def main() -> int:
                      tolerance=0,
                      source="matched-order swap-covariant ratios with "
                             "B/C degeneracy check < 1e-40")
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates 5_2 GGM block Laurent coefficients at proton-pinned "
+            "substrate q0 = q_at(50)"
+        ),
+    })
     return 0 if ok else 1
 
 

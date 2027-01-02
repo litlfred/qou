@@ -114,32 +114,33 @@ end Demand
 
 section NetRow
 
-variable {K : Type*} [Field K] {n : ℕ}
+variable {K : Type*} [CommRing K] {n : ℕ}
 
 /-- **The net row is not the obstruction under convention D.** If `G x₀ = nf`, `G v = 0` and
-`⟨1, v⟩ ≠ 0`, then for every target `A` some point `x₀ + t v` satisfies both `G x = nf` and the
+`⟨1, v⟩` is a unit, then for every target `A` some point `x₀ + t v` satisfies both `G x = nf` and the
 net row `⟨1, x⟩ = A`. -/
 theorem net_row_satisfiable (G : Matrix (Fin n) (Fin n) K) (v x₀ nf : Fin n → K)
-    (hx₀ : G.mulVec x₀ = nf) (hv : G.mulVec v = 0) (h1v : (fun _ => (1 : K)) ⬝ᵥ v ≠ 0)
-    (A : K) :
+    (hx₀ : G.mulVec x₀ = nf) (hv : G.mulVec v = 0)
+    (h1v : IsUnit ((fun _ => (1 : K)) ⬝ᵥ v)) (A : K) :
     ∃ x, G.mulVec x = nf ∧ (fun _ => (1 : K)) ⬝ᵥ x = A := by
   set one : Fin n → K := fun _ => 1
-  refine ⟨x₀ + ((A - one ⬝ᵥ x₀) / (one ⬝ᵥ v)) • v, ?_, ?_⟩
+  refine ⟨x₀ + ((A - one ⬝ᵥ x₀) * Ring.inverse (one ⬝ᵥ v)) • v, ?_, ?_⟩
   · rw [Matrix.mulVec_add, Matrix.mulVec_smul, hv, smul_zero, add_zero, hx₀]
-  · rw [dotProduct_add, dotProduct_smul, smul_eq_mul, div_mul_cancel₀ _ h1v]
+  · rw [dotProduct_add, dotProduct_smul, smul_eq_mul, mul_assoc,
+      Ring.inverse_mul_cancel _ h1v, mul_one]
     ring
 
 end NetRow
 
 section GammaGammaDemand
 
-variable {K : Type*} [Field K] {n : ℕ}
+variable {K : Type*} [CommRing K] {n : ℕ}
 
 /-- **No γγ word is demand-admissible**, given the measured identification of the radical
 pairing with the alternating character. The γγ alternating character is exactly `1`
 (`altChar_eq_one`), so the pairing is `1 ≠ 0`. This is a statement about the `G x = nf`
 formulation of `qou-vd7j`, not about reading 3. -/
-theorem gammaGamma_demand_infeasible_of_pairing_eq_altChar {q : K} (hq : q ≠ 0)
+theorem gammaGamma_demand_infeasible_of_pairing_eq_altChar [Nontrivial K] {q : K} (hq : IsUnit q)
     (G : Matrix (Fin n) (Fin n) K) (hG : G.transpose = G) (v : Fin n → K)
     (hv : G.mulVec v = 0) (nf : Word → Fin n → K)
     (hpairing : ∀ w, v ⬝ᵥ nf w = altChar q w) {w : Word} (hw : GammaGammaWord w) :

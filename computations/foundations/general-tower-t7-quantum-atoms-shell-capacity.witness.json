@@ -1,0 +1,414 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:56:35.792950+00:00",
+  "commitSha": "cf30c4f306fdc70d0f20c716ae192c537749de9a",
+  "assertions": [
+    {
+      "name": "sympy_exact_general_tower_t7_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of centrifugal barrier, Hardy constant, scaling collapse, SO(d) harmonics, and shell capacities"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement",
+      "computed": "2.0295385237703878629e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Max relative discrepancy across all 36 derived quantities (135-dps Arb vs 130-dps mpmath)"
+    },
+    {
+      "name": "flint_arb_certified_ball_radii",
+      "computed": "2.1650929710865557833e-131",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Max certified FLINT Arb ball radius across all 36 derived quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 77,
+  "computation": "general-tower-t7-quantum-atoms-shell-capacity",
+  "scriptFile": "general_tower_t7_quantum_atoms_shell_capacity_probe.py",
+  "scriptHash": "0e612991243e",
+  "scriptCommitSha": "cf30c4f306fdc70d0f20c716ae192c537749de9a",
+  "precisionMetadata": {
+    "compute_dps": 130,
+    "output_dps": 60,
+    "guard_digits": 70,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/foundations/general_tower_t7_quantum_atoms_shell_capacity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/foundations/general_tower_t7_quantum_atoms_shell_capacity_probe.py"
+  },
+  "data": {
+    "policy_and_governance": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "measurement_based_pass_fail_gates": 0,
+      "quadrature_calls": 0,
+      "q0_anchor": "proton",
+      "lean_companion": "QOU.Foundations.GeneralTowerQuantumAtomsFallToCenterAndShellCapacityBridge",
+      "pillar": "General Tower Pillar T7"
+    },
+    "sympy_stage_t2_certifications": {
+      "total_defects": 0,
+      "pillar1_centrifugal_and_scaling_defects": 0,
+      "pillar2_so_d_and_shell_capacity_defects": 0,
+      "swave_centrifugal_4x_d1_to_d6": [
+        "0",
+        "-1",
+        "0",
+        "3",
+        "8",
+        "15"
+      ],
+      "so_d_spherical_harmonic_degeneracies_l0_to_6": {
+        "SO_2": [
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "SO_3": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "11",
+          "13"
+        ],
+        "SO_4": [
+          "1",
+          "4",
+          "9",
+          "16",
+          "25",
+          "36",
+          "49"
+        ],
+        "SO_5": [
+          "1",
+          "5",
+          "14",
+          "30",
+          "55",
+          "91",
+          "140"
+        ],
+        "SO_6": [
+          "1",
+          "6",
+          "20",
+          "50",
+          "105",
+          "196",
+          "336"
+        ]
+      },
+      "hydrogen_3d_2n2_shells": [
+        "2",
+        "8",
+        "18",
+        "32",
+        "50"
+      ],
+      "hydrogen_2d_projected_shells": [
+        "2",
+        "6",
+        "10",
+        "14",
+        "18"
+      ],
+      "harmonic_oscillator_spin_half_closed_shells": {
+        "d2_spin_half_HO_magic": [
+          "2",
+          "6",
+          "12",
+          "20",
+          "30",
+          "42"
+        ],
+        "d3_spin_half_HO_magic": [
+          "2",
+          "8",
+          "20",
+          "40",
+          "70",
+          "112"
+        ],
+        "d4_spin_half_HO_magic": [
+          "2",
+          "10",
+          "30",
+          "70",
+          "140",
+          "252"
+        ],
+        "d5_spin_half_HO_magic": [
+          "2",
+          "12",
+          "42",
+          "112",
+          "252",
+          "504"
+        ]
+      }
+    },
+    "pillar1_general_tower_d1_to_d6_quantum_atoms": {
+      "unique_stable_ionizable_dimension": "3",
+      "swave_zero_centrifugal_dimensions": [
+        "1",
+        "3"
+      ],
+      "tower_table_d1_to_d6": [
+        {
+          "spatial_dim_d": "1",
+          "spacetime_dim": "1+1",
+          "gauss_law_potential": "+kappa*|x|",
+          "swave_centrifugal_l_eff_l_eff_plus_1_15dps": "0.0",
+          "sharp_Hardy_constant_15dps": "0.25",
+          "unit_sphere_area_Omega_dminus1_85dps": "2.0",
+          "stable_finite_ionizable_atoms": "False",
+          "regime": "Confining linear |x| Gauss-law potential: all states permanently bound, no ionization continuum"
+        },
+        {
+          "spatial_dim_d": "2",
+          "spacetime_dim": "2+1",
+          "gauss_law_potential": "+kappa*ln(r)",
+          "swave_centrifugal_l_eff_l_eff_plus_1_15dps": "-0.25",
+          "sharp_Hardy_constant_15dps": "0.0",
+          "unit_sphere_area_Omega_dminus1_85dps": "6.283185307179586476925286766559005768394338798750211641949889184615632812572417997256",
+          "stable_finite_ionizable_atoms": "False",
+          "regime": "Log-confining +kappa*ln(r) Gauss-law potential & attractive s-wave -1/4: no finite ionization threshold"
+        },
+        {
+          "spatial_dim_d": "3",
+          "spacetime_dim": "3+1",
+          "gauss_law_potential": "-kappa/r^1",
+          "swave_centrifugal_l_eff_l_eff_plus_1_15dps": "0.0",
+          "sharp_Hardy_constant_15dps": "0.25",
+          "unit_sphere_area_Omega_dminus1_85dps": "12.56637061435917295385057353311801153678867759750042328389977836923126562514483599451",
+          "stable_finite_ionizable_atoms": "True",
+          "regime": "UNIQUE stable finite-size Gauss-law 1/r atom + finite Rydberg ionization + SO(4) 2n^2 periodic table"
+        },
+        {
+          "spatial_dim_d": "4",
+          "spacetime_dim": "4+1",
+          "gauss_law_potential": "-kappa/r^2",
+          "swave_centrifugal_l_eff_l_eff_plus_1_15dps": "0.75",
+          "sharp_Hardy_constant_15dps": "1.0",
+          "unit_sphere_area_Omega_dminus1_85dps": "19.739208802178717237668981999752302270627398814481581252826698752440089644838410486",
+          "stable_finite_ionizable_atoms": "False",
+          "regime": "Scale-invariant 1/r^2 critical threshold (C_Hardy = 1): ZERO bound states for Z < 1/alpha ~ 137.04, fall-to-center collapse for Z > 1/alpha"
+        },
+        {
+          "spatial_dim_d": "5",
+          "spacetime_dim": "5+1",
+          "gauss_law_potential": "-kappa/r^3",
+          "swave_centrifugal_l_eff_l_eff_plus_1_15dps": "2.0",
+          "sharp_Hardy_constant_15dps": "2.25",
+          "unit_sphere_area_Omega_dminus1_85dps": "26.31894506957162298355864266633640302750319841930877500376893166992011952645121398134",
+          "stable_finite_ionizable_atoms": "False",
+          "regime": "1/r^3 Gauss-law: unconditional quantum fall-to-center collapse for ANY nonzero charge"
+        },
+        {
+          "spatial_dim_d": "6",
+          "spacetime_dim": "6+1",
+          "gauss_law_potential": "-kappa/r^4",
+          "swave_centrifugal_l_eff_l_eff_plus_1_15dps": "3.75",
+          "sharp_Hardy_constant_15dps": "4.0",
+          "unit_sphere_area_Omega_dminus1_85dps": "31.00627668029982017547631506710139520222528856588510769414453810380639491746570603757",
+          "stable_finite_ionizable_atoms": "False",
+          "regime": "1/r^4 Gauss-law: unconditional quantum fall-to-center collapse for ANY nonzero charge"
+        }
+      ]
+    },
+    "pillar2_qou_zero_fit_hydrogen_and_shell_capacities": {
+      "Rydberg_3D_inf_QOU_eV_85dps": "13.60569312357021387721598777771354201455824044706656017084620199513945339553860626837",
+      "Bohr_radius_3D_QOU_fm_85dps": "52917.72103744841755230062315426409502467802156266547922997810335621563730027452577774",
+      "Rydberg_2D_projected_1overr_eV_85dps": "54.42277249428085550886395111085416805823296178826624068338480798055781358215442507348",
+      "d4_critical_Z_threshold_85dps": "137.0359991736957606848708288816549009369674552300971305290637286146935736001862374891",
+      "d4_alpha_over_Hardy_crit_85dps": "0.007297352564507380249201508448229833543184044895385182486701431008332181939963557472999",
+      "hydrogen_3D_vs_2D_projected_ladder": [
+        {
+          "n": "1",
+          "E_3D_eV_15dps": "-13.6056931235702",
+          "capacity_3D_2n2": "2",
+          "E_2D_proj_1overr_eV_15dps": "-54.4227724942809",
+          "capacity_2D_proj": "2"
+        },
+        {
+          "n": "2",
+          "E_3D_eV_15dps": "-3.40142328089255",
+          "capacity_3D_2n2": "8",
+          "E_2D_proj_1overr_eV_15dps": "-6.04697472158676",
+          "capacity_2D_proj": "6"
+        },
+        {
+          "n": "3",
+          "E_3D_eV_15dps": "-1.51174368039669",
+          "capacity_3D_2n2": "18",
+          "E_2D_proj_1overr_eV_15dps": "-2.17691089977123",
+          "capacity_2D_proj": "10"
+        },
+        {
+          "n": "4",
+          "E_3D_eV_15dps": "-0.850355820223138",
+          "capacity_3D_2n2": "32",
+          "E_2D_proj_1overr_eV_15dps": "-1.1106688264139",
+          "capacity_2D_proj": "14"
+        },
+        {
+          "n": "5",
+          "E_3D_eV_15dps": "-0.544227724942809",
+          "capacity_3D_2n2": "50",
+          "E_2D_proj_1overr_eV_15dps": "-0.671886080176307",
+          "capacity_2D_proj": "18"
+        }
+      ],
+      "so_d_spherical_harmonics": {
+        "SO_2": [
+          "1",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2",
+          "2"
+        ],
+        "SO_3": [
+          "1",
+          "3",
+          "5",
+          "7",
+          "9",
+          "11",
+          "13"
+        ],
+        "SO_4": [
+          "1",
+          "4",
+          "9",
+          "16",
+          "25",
+          "36",
+          "49"
+        ],
+        "SO_5": [
+          "1",
+          "5",
+          "14",
+          "30",
+          "55",
+          "91",
+          "140"
+        ],
+        "SO_6": [
+          "1",
+          "6",
+          "20",
+          "50",
+          "105",
+          "196",
+          "336"
+        ]
+      },
+      "harmonic_oscillator_closed_shells": {
+        "d2_spin_half_HO_magic": [
+          "2",
+          "6",
+          "12",
+          "20",
+          "30",
+          "42"
+        ],
+        "d3_spin_half_HO_magic": [
+          "2",
+          "8",
+          "20",
+          "40",
+          "70",
+          "112"
+        ],
+        "d4_spin_half_HO_magic": [
+          "2",
+          "10",
+          "30",
+          "70",
+          "140",
+          "252"
+        ],
+        "d5_spin_half_HO_magic": [
+          "2",
+          "12",
+          "42",
+          "112",
+          "252",
+          "504"
+        ]
+      }
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python-flint (flint.arb)",
+        "mpmath"
+      ],
+      "flint_dps": 135,
+      "flint_bits": 460,
+      "mpmath_work_dps": 130,
+      "output_dps": 85,
+      "certified_quantity_count": 36,
+      "max_rel_diff_15dps": "2.02953852377039e-131",
+      "max_rel_diff_quantity": "H_2D_proj_E_n4_eV",
+      "max_arb_rad_15dps": "2.16509297108656e-131",
+      "max_arb_rad_quantity": "Bohr_radius_3D_fm",
+      "zero_raw_json_floats": true
+    },
+    "comparison_boundary_experimental": {
+      "schema": "qou.comparison_boundary_experimental.v1",
+      "role": "experimental_comparison_target_only",
+      "policy": "Owner Ruling #23: CODATA 2022 Rydberg energy, Bohr radius, and experimental periodic-table and nuclear magic-number benchmarks enter strictly as post-derivation diagnostic targets; zero measured literals enter any algebraic proof, derivation, or pass/fail gate.",
+      "sources": {
+        "Ehrenfest_1917": "P. Ehrenfest, Proc. Amsterdam Acad. 20 (1917) 200; Ann. Phys. 61 (1920) 440",
+        "Hardy_1920": "G. H. Hardy, Math. Z. 6 (1920) 314-317",
+        "Tangherlini_1963": "F. R. Tangherlini, Nuovo Cimento 27 (1963) 636-651",
+        "Landau_Lifshitz_QM": "L. D. Landau and E. M. Lifshitz, Quantum Mechanics (3rd ed., Pergamon, 1977), Sec. 35",
+        "Barrow_Tipler_1986": "J. D. Barrow and F. J. Tipler, The Anthropic Cosmological Principle (Oxford, 1986)",
+        "Tegmark_1997": "M. Tegmark, Class. Quant. Grav. 14 (1997) L69-L75 [gr-qc/9702052]",
+        "CODATA_2022": "E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, Rev. Mod. Phys. 97 (2025) 025002"
+      },
+      "codata_2022_targets": {
+        "Rydberg_inf_eV": "13.605693122990",
+        "Rydberg_inf_eV_unc": "0.000000000015",
+        "Bohr_radius_fm": "52917.7210544",
+        "Bohr_radius_fm_unc": "0.0000082"
+      },
+      "diagnostic_Rydberg_3D_rel_vs_CODATA2022_ppb_15dps": "0.0426449334092051",
+      "diagnostic_Bohr_radius_3D_rel_vs_CODATA2022_ppb_15dps": "-0.320338482268973"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "q0AnchorReason": "Proton-anchored fundamental scale q_0 (zero fitted parameters, selected = none); QOU Form-C alpha(0) and m_e enter the d=3 Rydberg/Bohr and d=4 critical-coupling evaluations."
+}

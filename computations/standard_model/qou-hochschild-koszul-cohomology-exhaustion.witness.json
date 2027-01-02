@@ -1,0 +1,590 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:18:35.426415+00:00",
+  "commitSha": "4808eb3864c1ed62a9c7448836dfa7c4e8656080",
+  "assertions": [
+    {
+      "name": "koszul_hochschild_d1_comp_d0_exact_zero_on_49_bidegrees",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "hh0_center_exhaustion_dim_equals_1_for_q_gt_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "hh1_euler_torus_exhaustion_dim_equals_2_for_q_gt_1",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "hh2_homogeneous_and_torus_unique_q_deformation_dim_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "hh2_quantum_torus_dim_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "hh2_affine_ungraded_includes_weyl_shift_dim_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "root_of_unity_m2_center_explosion_dim_16_on_7x7_grid",
+      "computed": "16",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "root_of_unity_m3_center_explosion_dim_9_on_7x7_grid",
+      "computed": "9",
+      "expected": "9",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "kunneth_k1_dim_hh2_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "kunneth_k2_left_right_dim_hh2_equals_6",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "kunneth_k3_V_W_Wstar_dim_hh2_equals_15",
+      "computed": "15",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "kunneth_k3_euler_characteristic_vanishes",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "dual_engine_q0_parity_flint_vs_mpmath",
+      "computed": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "expected": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_ln_q0_euler_generator_parity",
+      "computed": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "expected": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_coboundary_edge_floor_parity",
+      "computed": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "expected": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_coboundary_interior_floor_parity",
+      "computed": "0.1220738714153831236781354179248673049751823010434210654104726859854850659563100271968",
+      "expected": "0.1220738714153831236781354179248673049751823010434210654104726859854850659563100271968",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_sixth_power_gap_parity",
+      "computed": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096322",
+      "expected": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096322",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "complex_d1_comp_d0_numerical_residual_at_q0",
+      "computed": "2.62417035452e-141",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "qou-hochschild-koszul-cohomology-exhaustion",
+  "scriptFile": "standard_model/qou_hochschild_koszul_cohomology_exhaustion_probe.py",
+  "scriptHash": "c9cb77bc7ac9",
+  "scriptCommitSha": "4808eb3864c1ed62a9c7448836dfa7c4e8656080",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_hochschild_koszul_cohomology_exhaustion_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_hochschild_koszul_cohomology_exhaustion_probe.py"
+  },
+  "description": "Pillar 4: Exact first-principles Hochschild and Koszul cohomology exhaustion (HH^0, HH^1, HH^2) of QOU's quantum plane A_q, multi-sector Kunneth deformation obstruction (dim HH^2 = k(2k - 1) = 1, 6, 15 for k = 1, 2, 3), Euler characteristic vanishing, and 120-dps dual-engine FLINT+mpmath rigidity audit at proton-pinned q_0.",
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "antiFitPolicy": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "physics_hints_used": 0
+  },
+  "parameters": {
+    "work_dps": 120,
+    "output_dps": 85,
+    "flint_prec_bits": 440,
+    "pbw_grid_max": 6,
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "exact_symbolic_koszul_hochschild_exhaustion": {
+    "grid_max": 6,
+    "total_bidegrees_checked": 49,
+    "d1_comp_d0_nonzero_count_symbolic": 0,
+    "hh0_dim_generic_q_gt_1": 1,
+    "hh0_basis_bidegrees": [
+      [
+        0,
+        0
+      ]
+    ],
+    "hh1_dim_generic_q_gt_1": 2,
+    "hh1_bidegrees": [
+      {
+        "p": 1,
+        "m": 1,
+        "dim": 2
+      }
+    ],
+    "hh2_hom_dim_generic_q_gt_1": 1,
+    "hh2_hom_bidegrees": [
+      [
+        1,
+        1
+      ]
+    ],
+    "hh2_torus_dim_generic_q_gt_1": 1,
+    "hh2_torus_bidegrees": [
+      [
+        1,
+        1
+      ]
+    ],
+    "hh2_affine_ungraded_dim_generic_q_gt_1": 2,
+    "hh2_affine_ungraded_bidegrees": [
+      [
+        0,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "root_of_unity_center_explosion": {
+      "m_2": {
+        "order_m": 2,
+        "grid_kernel_dim": 16,
+        "expected_formula_floor_plus_1_sq": 16,
+        "matches_formula": true,
+        "sample_central_monomials": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      "m_3": {
+        "order_m": 3,
+        "grid_kernel_dim": 9,
+        "expected_formula_floor_plus_1_sq": 9,
+        "matches_formula": true,
+        "sample_central_monomials": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            3,
+            0
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      "m_4": {
+        "order_m": 4,
+        "grid_kernel_dim": 4,
+        "expected_formula_floor_plus_1_sq": 4,
+        "matches_formula": true,
+        "sample_central_monomials": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      "m_5": {
+        "order_m": 5,
+        "grid_kernel_dim": 4,
+        "expected_formula_floor_plus_1_sq": 4,
+        "matches_formula": true,
+        "sample_central_monomials": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            0
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      "m_6": {
+        "order_m": 6,
+        "grid_kernel_dim": 4,
+        "expected_formula_floor_plus_1_sq": 4,
+        "matches_formula": true,
+        "sample_central_monomials": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            6
+          ],
+          [
+            6,
+            0
+          ],
+          [
+            6,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "kunneth_multi_sector_obstruction": {
+    "kunneth_rows": [
+      {
+        "k_planes": 1,
+        "betti_homogeneous_or_torus": [
+          1,
+          2,
+          1
+        ],
+        "dim_HH0": 1,
+        "dim_HH1": 2,
+        "dim_HH2_homogeneous_or_torus": 1,
+        "formula_k_times_2k_minus_1": 1,
+        "diagonal_couplings_k": 1,
+        "cross_plane_twists_2k_k_minus_1": 0,
+        "extra_deformations_beyond_single_q0": 0,
+        "euler_characteristic_torus": 0,
+        "betti_affine_ungraded": [
+          1,
+          2,
+          2
+        ],
+        "dim_HH2_affine_ungraded": 2,
+        "formula_2k_sq_affine": 2,
+        "weyl_central_shifts_k": 1,
+        "euler_characteristic_affine": 1
+      },
+      {
+        "k_planes": 2,
+        "betti_homogeneous_or_torus": [
+          1,
+          4,
+          6,
+          4,
+          1
+        ],
+        "dim_HH0": 1,
+        "dim_HH1": 4,
+        "dim_HH2_homogeneous_or_torus": 6,
+        "formula_k_times_2k_minus_1": 6,
+        "diagonal_couplings_k": 2,
+        "cross_plane_twists_2k_k_minus_1": 4,
+        "extra_deformations_beyond_single_q0": 5,
+        "euler_characteristic_torus": 0,
+        "betti_affine_ungraded": [
+          1,
+          4,
+          8,
+          8,
+          4
+        ],
+        "dim_HH2_affine_ungraded": 8,
+        "formula_2k_sq_affine": 8,
+        "weyl_central_shifts_k": 2,
+        "euler_characteristic_affine": 1
+      },
+      {
+        "k_planes": 3,
+        "betti_homogeneous_or_torus": [
+          1,
+          6,
+          15,
+          20,
+          15,
+          6,
+          1
+        ],
+        "dim_HH0": 1,
+        "dim_HH1": 6,
+        "dim_HH2_homogeneous_or_torus": 15,
+        "formula_k_times_2k_minus_1": 15,
+        "diagonal_couplings_k": 3,
+        "cross_plane_twists_2k_k_minus_1": 12,
+        "extra_deformations_beyond_single_q0": 14,
+        "euler_characteristic_torus": 0,
+        "betti_affine_ungraded": [
+          1,
+          6,
+          18,
+          32,
+          36,
+          24,
+          8
+        ],
+        "dim_HH2_affine_ungraded": 18,
+        "formula_2k_sq_affine": 18,
+        "weyl_central_shifts_k": 3,
+        "euler_characteristic_affine": 1
+      },
+      {
+        "k_planes": 4,
+        "betti_homogeneous_or_torus": [
+          1,
+          8,
+          28,
+          56,
+          70,
+          56,
+          28,
+          8,
+          1
+        ],
+        "dim_HH0": 1,
+        "dim_HH1": 8,
+        "dim_HH2_homogeneous_or_torus": 28,
+        "formula_k_times_2k_minus_1": 28,
+        "diagonal_couplings_k": 4,
+        "cross_plane_twists_2k_k_minus_1": 24,
+        "extra_deformations_beyond_single_q0": 27,
+        "euler_characteristic_torus": 0,
+        "betti_affine_ungraded": [
+          1,
+          8,
+          32,
+          80,
+          136,
+          160,
+          128,
+          64,
+          16
+        ],
+        "dim_HH2_affine_ungraded": 32,
+        "formula_2k_sq_affine": 32,
+        "weyl_central_shifts_k": 4,
+        "euler_characteristic_affine": 1
+      },
+      {
+        "k_planes": 5,
+        "betti_homogeneous_or_torus": [
+          1,
+          10,
+          45,
+          120,
+          210,
+          252,
+          210,
+          120,
+          45,
+          10,
+          1
+        ],
+        "dim_HH0": 1,
+        "dim_HH1": 10,
+        "dim_HH2_homogeneous_or_torus": 45,
+        "formula_k_times_2k_minus_1": 45,
+        "diagonal_couplings_k": 5,
+        "cross_plane_twists_2k_k_minus_1": 40,
+        "extra_deformations_beyond_single_q0": 44,
+        "euler_characteristic_torus": 0,
+        "betti_affine_ungraded": [
+          1,
+          10,
+          50,
+          160,
+          360,
+          592,
+          720,
+          640,
+          400,
+          160,
+          32
+        ],
+        "dim_HH2_affine_ungraded": 50,
+        "formula_2k_sq_affine": 50,
+        "weyl_central_shifts_k": 5,
+        "euler_characteristic_affine": 1
+      }
+    ],
+    "physical_obstruction_flags": {
+      "k1_single_plane": "dim HH^2_hom = 1 (unique q-deformation y*x); dim HH^2_affine = 2 (adds degree -2 Weyl shift hbar*1)",
+      "k2_left_right_or_VW": "dim HH^2_hom = 6 = 2 diagonal (q_L, q_R; directly flags F39 q_R != q!) + 4 cross-plane twists (5 extra parameters beyond single q_0)",
+      "k3_V_W_Wstar": "dim HH^2_hom = 15 = 3 diagonal (q_V, q_W, q_{W*}) + 12 cross-plane twists (14 extra parameters beyond single q_0; collapsing 15 -> 1 strictly requires Bring / S_5 diagonal lock)"
+    }
+  },
+  "dual_engine_q0_rigidity_audit": {
+    "q0_proton_mp": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "q0_proton_arb": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "ln_q0_euler_generator_mp": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+    "ln_q0_euler_generator_arb": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+    "hbar_q0_mp": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+    "hbar_q0_arb": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+    "coboundary_edge_floor_p0_mp": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+    "coboundary_edge_floor_p0_arb": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+    "coboundary_interior_floor_p2_mp": "0.1220738714153831236781354179248673049751823010434210654104726859854850659563100271968",
+    "coboundary_interior_floor_p2_arb": "0.1220738714153831236781354179248673049751823010434210654104726859854850659563100271968",
+    "gerstenhaber_deformed_gap_eps_1e_2_mp": "0.1199785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+    "gerstenhaber_deformed_gap_eps_1e_2_arb": "0.1199785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+    "non_root_of_unity_gaps": [
+      {
+        "k": "1",
+        "q0_pow_k_minus_1_mp": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+        "q0_pow_k_minus_1_arb": "0.1099785827513808075916690956107688798744991218735787360728142401817989635744830211371",
+        "rel_diff": "3.59818352051e-130"
+      },
+      {
+        "k": "2",
+        "q0_pow_k_minus_1_mp": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+        "q0_pow_k_minus_1_arb": "0.2320524541667639312698045135356361848496814229169998014832869261672840295307930483339",
+        "rel_diff": "3.46378851896e-131"
+      },
+      {
+        "k": "3",
+        "q0_pow_k_minus_1_mp": "0.3675518369513851879667240299093610007110975207727678766059074741038295442070308454874",
+        "q0_pow_k_minus_1_arb": "0.3675518369513851879667240299093610007110975207727678766059074741038295442070308454874",
+        "rel_diff": "1.07617555082e-130"
+      },
+      {
+        "k": "4",
+        "q0_pow_k_minus_1_mp": "0.5179532498183459375471101827762736396207805095131552131206164135350417518304223629966",
+        "q0_pow_k_minus_1_arb": "0.5179532498183459375471101827762736396207805095131552131206164135350417518304223629966",
+        "rel_diff": "4.42121981509e-131"
+      },
+      {
+        "k": "5",
+        "q0_pow_k_minus_1_mp": "0.6848955969162203200789093193345365487614390431034022883167286859162539490862827143884",
+        "q0_pow_k_minus_1_arb": "0.6848955969162203200789093193345365487614390431034022883167286859162539490862827143884",
+        "rel_diff": "6.64958758034e-131"
+      },
+      {
+        "k": "6",
+        "q0_pow_k_minus_1_mp": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096322",
+        "q0_pow_k_minus_1_arb": "0.8701980267491080179993308838982099140984948076439580951324782810992489267217005096322",
+        "rel_diff": "3.68686380576e-131"
+      }
+    ],
+    "max_d1_comp_d0_residual_mp": "2.62417035452e-141",
+    "max_d1_comp_d0_residual_arb_mid": "0.0",
+    "max_dual_engine_rel_diff": "4.09225585745e-130"
+  }
+}

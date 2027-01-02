@@ -1,5 +1,4 @@
 {
- "scriptFile": "q_tetra_fcc_deficit_probe.py",
  "description": "FCC edge deficit of regular hyperbolic tetrahedron and octahedron with edge 2 ln q (reading; Taylor-Woodward sec 9 context). Issue #11074.",
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
@@ -25,5 +24,13 @@
   "P4": true,
   "P5": true,
   "P6": true
- }
+ },
+ "scriptFile": "q_tetra_fcc_deficit_probe.py",
+ "scriptHash": "235be6809d24",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:58:38.044465+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

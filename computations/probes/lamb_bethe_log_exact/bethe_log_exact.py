@@ -45,4 +45,6 @@ out = {"trk_sum": mp.nstr(trk, 30), "dipole_sum_rule": mp.nstr(den, 30),
 for k, v in out.items():
     print(f"{k}: {v}")
 out.update({"q0Anchor": "independent", "q0AnchorReason": "Coulomb problem in atomic units only; no q0"})
+from qou_substrate.witness import WitnessBuilder as _WB
+_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor=False)
 atomic_write_json(Path(__file__).with_name("bethe-log-exact.witness.json"), out)

@@ -22,7 +22,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(60)
 sys.path.insert(0, "tools/qou-substrate/python")
 import qou_substrate.constants as C  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 Q0 = mp.mpf(C.q_at())
 
@@ -84,7 +84,7 @@ for c in coeffs:
         if r <= SIG_H: vals_1s.setdefault(key, f"{c}*{k}")
         allv.add(key)
 out["H3"] = {"grammar_size": len(coeffs)*len(X), "distinct_values": len(allv),
-             "distinct_in_0.45_to_0.55": sum(1 for v in allv if 0.45 < float(v) < 0.55),
+             "distinct_in_0.45_to_0.55": sum(1 for v in allv if mp.mpf("0.45") < mp.mpf(v) < mp.mpf("0.55")),
              "shipped_rank_examples": sorted(vals_shipped.values()), "shipped_abs_resid": mp.nstr(shipped_r, 6),
              "distinct_at_least_as_close_as_shipped": len(vals_shipped),
              "distinct_within_1sigma_mH": len(vals_1s),
@@ -136,5 +136,5 @@ out["V2"] = cnt
 a, b, c3 = sp.symbols("a b c")
 out["V3_symmetric"] = all(sp.simplify(a*b*c3 - sp.Mul(*p)) == 0 for p in itertools.permutations((a, b, c3)))
 
-json.dump(out, open("computations/standard_model/higgs_prefactor_ew_tree/probe.out.json", "w"), indent=1, default=_mpf_strict_json_default)
+atomic_write_json("computations/standard_model/higgs_prefactor_ew_tree/probe.out.json", out, indent=1, ensure_ascii=True)
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))

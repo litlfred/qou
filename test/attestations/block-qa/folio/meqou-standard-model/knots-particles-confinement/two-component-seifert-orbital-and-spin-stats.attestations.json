@@ -1,0 +1,192 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/two-component-seifert-orbital-and-spin-stats"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "50ebd2766a3a",
+          "lean": "23374a5f9470",
+          "lean_statement": "e36a5e72344a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:06.985Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "lean.ref seifert_orbital_readout_two_component (lean/QOU/BraidsAndKnots/TwoComponentSeifertOrbitalAndSpinStats.lean:464, sorry-free, verified) proves only arithmetic on (s,c)=(n+2, n+2+2l): (c-s)/2 = l, s-c = -2l, 1-(s-c) = 2l+1, card Icc(-l,l)=2l+1. It covers part of item 2 of a four-item theorem (md:5-39). Items 1, 3, 4 and the n^2 sum / selection rule are separate declarations (braidPerm_levelWord_val, levelWord_two_orbit_partition, sign_braidPerm_levelWord, two_component_orbital_sum_eq_sq, dipole_skein_selection_rule, photonElectronTransferMatrix_algebraic_laws, compositeMatterBoson_ribbon2PiSign_eq, ...) not named by lean.ref; the .ts caveat admits this. In item 2 the topological content (that Seifert's algorithm on w_{n,l} gives a connected surface with r=2 boundary components whose genus is (c-s)/2 and b1 = 1-chi) is built into the definitions seifertGenus2Comp := (c-s)/2 and seifertFirstBettiConnected := 1-(s-c) (:445-456), so the Lean does not prove what md:7-15 asserts. In item 4, IsCompositeMatterBosonSpin (:600) is defined as twoJ%2 = mMatter%2, i.e. the hypothesis states the parity that the conclusion (-1)^twoJ = (-1)^mMatter restates; the Clebsch-Gordan derivation in md:33 is not formalised for composites. Narrative proof argues the full four items.",
+        "notes": "Point lean.ref at a bundled theorem conjoining items 1-4 (the declarations exist); either formalise the Seifert-surface Euler characteristic for positive braid closures or restate item 2 as 'with g and b1 defined by the Seifert-algorithm counts'; derive IsCompositeMatterBosonSpin from iterated IsAdmissibleClebschGordan rather than defining it as the parity condition."
+      },
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "b5874e4cda4d",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.707Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "two-component-seifert-orbital-and-spin-stats.lean two_component_seifert_orbital_and_spin_stats_complete bundles all four items (permutation cycle partition, cellular Seifert genus/Betti + n^2 orbital sum, dipole selection & transfer matrix, iterated Clebsch-Gordan ribbon 2pi sign) matching statement and proof (0 sorry).",
+        "notes": "Created co-located complete bundle and repointed lean.ref."
+      },
+      {
+        "field_hash": {
+          "md": "d146e9548d68",
+          "ts": "50014c46d709",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-stabilize-cite-restamp-2026-12-29",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Verified narrative statement/proof and Lean declaration remain in agreement: Lean statement hash (4cc1e7884022) is unchanged since prior pass (agent:w9p5-slice-e-drain, md=7d53b112eb23), and the .md diff is purely non-mathematical citation/attribution prose."
+      },
+      {
+        "field_hash": {
+          "md": "d146e9548d68",
+          "ts": "bb805e2a97f7",
+          "lean": "641773d78c3b",
+          "lean_statement": "9e9a095cc2ef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-wave8-rlct-reviewer-a7cd21b3-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c7dc49d1663e3a4718e6b0930ec226609be20da",
+        "evidence": "Cold 4-key review (qou-rlct, Classes A-E PASS): QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats.two_component_seifert_orbital_and_spin_stats_complete (promoted to Stage-T2 QOU/BraidsAndKnots/TwoComponentSeifertOrbitalAndSpinStatsComplete.lean) proves all 4 items of thm:two-component-seifert-orbital-and-spin-stats over [CommRing R], q : R^x, n >= 1: (1) explicit orbitalPermNat (n+1)-cycle formula, unique fixed strand 1, two-orbit partition, sign (-1)^n, full-twist triviality, writhe n+2+2*ell, and decorated-word permutation invariance; (2) cellular bordered SeifertDiskBandComplex derivation of g = ell and b_1 = 2*ell+1, canonicalOrbitalSeifertComplex (including ell=0 annulus), n^2/2n^2 orbital sums, and |c'-c|=2 <-> |g'-g|=1 dipole selection with parity flip; (3) T_{gamma e}(q) det=-1, trace=q-q^-1, square discriminant, Cayley-Hamilton, factored Hecke annihilator, and Chebyshev recurrence; (4) pairwise and inductive IteratedClebschGordanSpin 2pi-ribbon sign (-1)^{m_matter}, V_{1/2} & V_{3/2} realisations on V_{1/2}^{x3}, excited-shell invariance, and integer species catalog. Verified under Lean v4.35.0 (#print axioms: [propext, Classical.choice, Quot.sound], 0 sorry).",
+        "notes": "Cold Wave-8 review after Stage-T2 library promotion under Lean v4.35.0."
+      },
+      {
+        "field_hash": {
+          "md": "d9e02d0b06b9",
+          "ts": "bb805e2a97f7",
+          "lean": "641773d78c3b",
+          "lean_statement": "9e9a095cc2ef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "14ea04811cd65adb5890ad355eaf99e8482502b6",
+        "severity": "major",
+        "evidence": "Items 1 and 3 match two_component_seifert_orbital_and_spin_stats_complete. Items 2 and 4 claim more than it proves. ITEM 2: the statement asserts genus l and b_1 = rank H_1(Sigma; Z) = 2l + 1 for the connected Seifert surface of w_{n,l}. In Lean, SeifertDiskBandComplex is two finite sets and three free naturals (boundaryComponents, genus, firstBetti) whose fields h_euler_classification and h_betti_euler ASSUME disks - bands = 2 - 2g - r and 1 - b_1 = disks - bands; no attaching data, surface, connectedness or H_1 occurs. canonicalOrbitalSeifertComplex sets genus := l, firstBetti := 2l + 1 and boundaryComponents := 2 by hand, and no declaration builds a complex from decoratedOrbitalWord or derives r = 2 from its permutation. So Lean proves the arithmetic consequence of the two Euler relations, and the topological step that the narrative proof argues is a Lean hypothesis (drift class C). ITEM 4: the statement speaks of every irreducible summand V_j of a tensor product of U_q(sl_2)-modules. Lean has only the numerical predicate IsAdmissibleClebschGordan on naturals, no module or decomposition. The clause 'invariant under all l internal full twists' has no Lean conjunct (l does not occur in item 4). The assignment of signs to quarks, nucleons, mesons and nuclei is in Lean only (-1)^3 = -1, (-1)^6 = 1 and so on; the strand counts of the species are not formalised.",
+        "notes": "Source read, not rebuilt. The mathematics of the narrative is not disputed, and the link change in the opening paragraph is not the cause: the mismatch predates it, and the earlier fail of 2026-12-07 on the same two items was only partly repaired. Fix: state item 2 as the consequence of the two Euler relations, cited as input; state item 4 for spins reached by the Clebsch-Gordan rule, cited as input; drop or formalise the full-twist clause; move the species list out of the statement. Or formalise the surface and the modules."
+      },
+      {
+        "field_hash": {
+          "md": "75d52e753f17",
+          "ts": "04dca3031a3e",
+          "lean": "641773d78c3b",
+          "lean_statement": "9e9a095cc2ef"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "b45f0ab7ca85198693ce53f40655408dcfe6d4e9",
+        "severity": "minor",
+        "evidence": "Items 1, 2 and 3 match two_component_seifert_orbital_and_spin_stats_complete in hypotheses, ranges and definitions. ITEM 4 claims more than it proves, in one clause: the order of the list. The statement says: if 2j is reached from a list of m entries equal to 1 and any number of even entries, then (-1)^{2j} = (-1)^m. It puts no condition on the order of the entries, and its definition of reached does not say from which end the list is coupled. The Lean conjunct quantifies only over IteratedClebschGordanSpin (List.replicate mMatter 1 ++ bosonSpins.map (2 * .)) twoJ: all the ones first in the list, then all the even entries; and IteratedClebschGordanSpin.cons couples the head last, so the even entries are coupled first and the ones after them. Example: 2 is reached from (1, 2, 1), and the statement gives its sign, but (1, 2, 1) is not of the form replicate m 1 ++ map (2 * .) b for any m, b (both facts checked in Lean). Coupling (1, ..., 1, even, ..., even) from the left is not covered either. No conjunct says that the set of reached spins is independent of the order. The narrative proof argues the general clause correctly (sign = (-1)^(sum of entries) by induction on the list), so narrative and cited declaration differ here. The general fact is true: it follows from the lemma ribbon2PiSign_of_iteratedClebschGordan in the same file, which covers every list, but that lemma is neither cited nor a conjunct. The rest of item 4 matches: admissible is IsAdmissibleClebschGordan inequality for inequality, and 1 and 3 are reached from (1, 1, 1). Non-vacuous: canonicalOrbitalSeifertComplex inhabits item 2 and three_spin_half_iterated_hook_and_quartet inhabits item 4.",
+        "notes": "The Lean source files of the cone outside Mathlib were compiled singly against the existing Mathlib build: no error, no sorry, axioms propext, Classical.choice, Quot.sound. Fix, either one: (a) Lean: replace the item 4 conjunct by one over an arbitrary list whose entries are each 1 or even, with m the number of ones, from ribbon2PiSign_of_iteratedClebschGordan; or (b) text: say that the list is m ones followed by even entries and that coupling starts from the last entry. Not the cause of the fail: the narrative proof does not argue the crossing count c = n + 2 + 2l of item 1 (one line: word length), and has no opening paragraph naming the mechanism; the opening paragraph of the block still says that the 2pi sign reads directly off the braid word, while the last paragraph says that the strand counts are the model's assignments; the title still advertises a Seifert genus readout and a spin-statistics theorem."
+      },
+      {
+        "field_hash": {
+          "md": "75d52e753f17",
+          "ts": "04dca3031a3e",
+          "lean": "3acfcd73d64e",
+          "lean_statement": "4eef48e12c7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "e695543a5d216bf0cff1a62e7993c995ddd0c718",
+        "evidence": "Items 1 to 4, clause by clause, against two_component_seifert_orbital_and_spin_stats_complete. ITEM 1 (n >= 1): explicit value formula orbitalPermNat (0 to 2, k to k+1, n+1 to 0), which is the cycle (0,2,...,n+1); fixed iff 1; partition with cards 1 and n+1; sign (-1)^n; full twists map to 1 for every list; exponent sum n+2+2l of a positive word; pi(w) = pi(e_n). ITEM 2: for all naturals genus, firstBetti satisfying the two relations with s = n+2, c = n+2+2l, r = 2: g = l, b_1 = 2l+1. The Lean structure fields are exactly the two hypotheses now stated in the text, so nothing is assumed silently; the text form was derived from the cited theorem in Lean. Sum = n^2; the iff and the sign flip hold for arbitrary s and c, c' >= s with even differences. ITEM 3: det, trace, discriminant, factored annihilator, recurrence for all k and v_0 over any commutative ring. ITEM 4: IsAdmissibleClebschGordan is the stated predicate; the new conjunct covers every list with entries 1 or even, in any order, with m = count of ones. Lean couples from the last entry and the text fixes no end; coupling from the first entry was derived in Lean from the cited conjunct applied to the reversed list, so the order mismatch of the previous verdict is gone. 1 and 3 reached from (1,1,1) is a conjunct. The narrative proof names the mechanism and argues each clause correctly, crossing count included. Both Lean files recompiled from source: no error, no sorry, axioms propext, Classical.choice, Quot.sound. Non-vacuous: canonicalOrbitalSeifertComplex and three_spin_half_iterated_hook_and_quartet inhabit the hypotheses.",
+        "notes": "Scope: items 1 to 4 only; the surface and the modules are cited input, not formalised. Item 3: that q and -q^{-1} are eigenvalues is read from trace, determinant and the factored annihilator; Lean has no eigenvector conjunct (the eigenvectors (q,1) and (1,-q) were checked separately). Outside the claim, to correct: (a) the opening paragraph says the 2pi sign reads directly off the braid word, while the last paragraph says the strand counts are the model's assignments; for e_n in B_{n+2} the count used is m = 3, not the n+2 strands of the word, so the opening sentence is not right as written; (b) the title and the Lean docstrings still advertise a Seifert genus readout and a spin-statistics result, more than is proved."
+      },
+      {
+        "field_hash": {
+          "md": "071a978739b2",
+          "ts": "542a648ff9ed",
+          "lean": "3acfcd73d64e",
+          "lean_statement": "4eef48e12c7b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "869943b63c60d7da3ec1dfbe5b5cb7b5889889b0",
+        "evidence": "Present text read clause by clause against two_component_seifert_orbital_and_spin_stats_complete (recompiled: no sorry, axioms propext, Classical.choice, Quot.sound). ITEM 1, n >= 1: value formula orbitalPermNat (0 to 2, k to k+1, n+1 to 0) is the cycle (0,2,...,n+1); fixed iff strand 1; disjoint partition with cards 1 and n+1; sign (-1)^n; every list of full twists maps to 1; exponent sum n+2+2l; pi(w) = pi(e_n). ITEM 2: all naturals g, b_1 with s-c = 2-2g-r and 1-b_1 = s-c at s=n+2, c=n+2+2l, r=2 give g=l, b_1=2l+1; the text form was derived in Lean from the cited conjunct, so the two structure fields are exactly the stated hypotheses; sum = n^2; iff and sign flip for all c, c' >= s with even differences. ITEM 3: det, trace, discriminant, factored annihilator, recurrence for every k and v_0 over any commutative ring; the eigenvalues are the roots of X^2 - tr X + det. ITEM 4: admissibility predicate identical; any list of ones and even entries in any order, m = count of ones; 1 and 3 reached from (1,1,1). The proof argues each item correctly. Title and opening paragraph claim only the permutation, the Euler-relation arithmetic, the transfer matrix and the parity rule; surface, modules and species are marked as cited input or reading below the theorem. Non-vacuous: canonicalOrbitalSeifertComplex and the (1,1,1) couplings are witnesses.",
+        "notes": "Wording remarks, not disagreements: v_0 is used in item 3 without being introduced (Lean: arbitrary v_0 in R^2); the proof of item 3 does not write out the trace; the opening says the two-strand rule leaves the sign undecided outside B_2, but that proposition now states only the component count and decides no sign in B_2 either."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "50ebd2766a3a",
+          "lean": "23374a5f9470",
+          "lean_statement": "e36a5e72344a"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:07.565Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "minor",
+        "evidence": "TwoComponentSeifertOrbitalAndSpinStats.lean:455 seifertGenus2Comp s c := (c - s)/2 and :450 seifertFirstBettiConnected := 1 - (s - c); the lean.ref theorem (:464) evaluates these at s=n+2, c=n+2+2l by omega/ring. The claimed topology lives in the definitions' names. Likewise :600 IsCompositeMatterBosonSpin assumes twoJ%2 = mMatter%2, which is the conclusion of compositeMatterBoson_ribbon2PiSign_eq up to (-1)^.",
+        "notes": "See proof-narrative-lean-equiv notes."
+      },
+      {
+        "field_hash": {
+          "md": "7d53b112eb23",
+          "ts": "b5874e4cda4d",
+          "lean": "3b6e8445423d",
+          "lean_statement": "4cc1e7884022"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9p5-slice-e-drain",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-10T06:01:02.672Z",
+        "reviewed_sha": "4165974bbc7e9edf25f08e577aa7ba177793e983",
+        "evidence": "two-component-seifert-orbital-and-spin-stats.lean derives g = ℓ and b_1 = 2ℓ+1 from cellular Euler characteristic chi = |disks|-|bands| = 2-2g-r on SeifertDiskBandComplex and derives (-1)^(2J) = (-1)^(m_matter) from inductive IteratedClebschGordanSpin (0 sorry).",
+        "notes": "Replaced definitional formulas with cellular Seifert Euler-characteristic derivation and inductive Clebsch-Gordan spin parity."
+      }
+    ]
+  }
+}

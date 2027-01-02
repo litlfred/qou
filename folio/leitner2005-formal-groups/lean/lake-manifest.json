@@ -33,6 +33,42 @@
    "configFile": "lakefile.lean"
   },
   {
+   "url": "https://github.com/litlfred/mathlib4",
+   "type": "git",
+   "subDir": "MathlibContrib",
+   "scope": "",
+   "rev": "bee7336fc2d1cdc09b329999206db79f5d2eac62",
+   "name": "mathlibContrib",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "bee7336fc2d1cdc09b329999206db79f5d2eac62",
+   "inherited": true,
+   "configFile": "lakefile.toml"
+  },
+  {
+   "url": "https://github.com/vihdzp/combinatorial-games",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "dc11058704f15d954193ec8d778d0bc67b6c839d",
+   "name": "CombinatorialGames",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "dc11058704f15d954193ec8d778d0bc67b6c839d",
+   "inherited": true,
+   "configFile": "lakefile.toml"
+  },
+  {
+   "url": "https://github.com/litlfred/schoenflies-lean",
+   "type": "git",
+   "subDir": null,
+   "scope": "",
+   "rev": "3e53b378cf289b84a120e9323b82af96e5d647f1",
+   "name": "\u00abschoenflies-lean\u00bb",
+   "manifestFile": "lake-manifest.json",
+   "inputRev": "3e53b378cf289b84a120e9323b82af96e5d647f1",
+   "inherited": true,
+   "configFile": "lakefile.toml"
+  },
+  {
    "url": "https://github.com/leanprover-community/plausible",
    "type": "git",
    "subDir": null,

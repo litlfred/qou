@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-fcc-gamow-teller-halflife-selection",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fcc-gamow-teller-halflife-selection",
+  "kind": "remark",
+  "title": "Reading: composite beta half-lives follow the Behrens--Bühring rate law with the $\\Lambda_{\\mathrm{FCC}}$ Gamow--Teller strength",
+  "cites": [
+    "references/behrens-buhring1982",
+    "references/hardy-towner2020"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "gamow-teller",
+    "superallowed"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FccGamowTellerSelection.FccGamowTellerSelectionClass",
+  "text": "fcc-gamow-teller-halflife-selection.md",
+  "provenance": "authored"
+}

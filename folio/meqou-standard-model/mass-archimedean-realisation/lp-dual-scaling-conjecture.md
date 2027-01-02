@@ -1,0 +1,3 @@
+Computed values of $y_0^*$ exhibit mirror-pair invariance across the sampled $q$-range ($1.001 \leq q \leq 1.110$). Because the ratio $y_0^*(T)/y_0^*(D)$ varies strongly with $q$, a separable product $y_0^*(A, |T_3|) = g_\ell(q) \cdot h_\ell(A, |T_3|)$ is ruled out.
+
+Three candidate decompositions remain under investigation. A partition-of-unity ansatz sums $q$-dependent weights over the LP-dual active set. A Wedderburn-block-resolved form splits $y_0^*$ across per-block Frobenius pairings, where the Hopf antipode accounts for mirror-pair invariance. Finally, the Demazure sub-crystal selector isolates specific crystal-graph weights; whether the scaling decomposes at the level of individual Demazure components remains open.

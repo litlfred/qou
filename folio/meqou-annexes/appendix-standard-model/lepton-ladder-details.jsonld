@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-lepton-ladder-details",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:lepton-ladder-details",
+  "kind": "remark",
+  "title": "The lepton ladder: what is proved and what is read",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-charged-lepton-braids",
+    "papers/meqou-standard-model/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+    "papers/meqou-standard-model/blocks/prop-koide-fibre-generation-weight",
+    "papers/meqou-annexes/blocks/rem-lepton-word-gauge-ledger",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-foundations/blocks/prop-transcription-fibre-rank-two"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "named-choice"
+  ],
+  "text": "lepton-ladder-details.md",
+  "provenance": "authored"
+}

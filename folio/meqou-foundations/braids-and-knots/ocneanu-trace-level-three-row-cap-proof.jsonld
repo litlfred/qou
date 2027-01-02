@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-ocneanu-trace-level-three-row-cap",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:ocneanu-trace-level-three-row-cap",
+  "kind": "proof",
+  "title": "Proof of the four-row vanishing and three-row singlet unit weight at the level-three Ocneanu point",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ocneanu-trace-level-three-row-cap"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/orellana1998"
+  ],
+  "text": "ocneanu-trace-level-three-row-cap-proof.md",
+  "provenance": "authored"
+}

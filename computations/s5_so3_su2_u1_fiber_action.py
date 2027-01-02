@@ -236,9 +236,7 @@ def ribbon_twist_phases(q0):
                      ("j=3/2", Fraction(3, 2)),
                      ("j=2 (SO3 ℓ=2)", Fraction(2, 1))]:
         casimir = j * (j + 1)
-        # float64-intentional: casimir = j*(j+1) with j a half-integer, so
-        # the exponent is an exact quarter-integer and float() is lossless.
-        theta = mp.power(q0, float(casimir))
+        theta = mp.power(q0, mp.mpf(casimir.numerator) / mp.mpf(casimir.denominator))
         out[label] = {"casimir_j(j+1)": str(casimir),
                       "half_integer_j": (j.denominator == 2),
                       # float64-intentional: exponent is an exact quarter-integer (above).
@@ -356,7 +354,7 @@ def _main():
     (_save_silent_witness(WitnessBuilder.wrap_legacy(
         "s5-so3-su2-u1-fiber-action", out,
         script_path=__file__, engine="mpmath", start_time=START)
-        .set_audit_only("docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md"), extra={"q0Anchor": "proton", "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"}))
+        .set_audit_only("docs/audits/2026-06-01-s5-so3-su2-u1-fiber-action.md"), extra={"q0Anchor": "proton", "q0Value": __import__("q_parameter").Q_50_DIGIT_STR, "q0AnchorReason": "evaluates ribbon-twist phases at proton-anchored reference q0 = 1.10998 (m_p-anchored)"}))
 
     print(f"[s5-so3-su2-u1] done in {time.monotonic()-START:.1f}s", flush=True)
 

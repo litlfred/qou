@@ -1,0 +1,19 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/Seifert/Sheets.lean",
+  "verdicts": {
+    "term_of_lt": {
+      "hash": "05f1f5bbd048",
+      "reuse": {
+        "result": "no",
+        "evidence": "Only the last name component matches Mathlib `ZetaAsymptotics.term_of_lt` (Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean:143); the statements are about different objects. Sampled to measure the mathlib-name signal's precision."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Tied to this file's own structures or already covered upstream; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

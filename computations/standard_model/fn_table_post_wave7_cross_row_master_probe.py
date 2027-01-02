@@ -21,6 +21,9 @@ Strict precision, anti-fit, and Owner Ruling #23 provenance invariants:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 import json
 import re
@@ -69,7 +72,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
             "citation": "CODATA 2022 / PDG 2024 (fine-structure constant inverse at q^2 = 0)",
         },
         "sin2_theta_W_MZ_MSbar": {
-            "value": "0.23122",
+            "value": _NI.str("SIN2_THETA_W_MSBAR_PDG2024"),
             "uncertainty": "0.00004",
             "unit": "dimensionless",
             "citation": "PDG 2024 (Electroweak Model Review, MS-bar at M_Z)",
@@ -87,7 +90,7 @@ COMPARISON_BOUNDARY_EXPERIMENTAL: dict[str, Any] = {
             "citation": "PDG 2024 (Higgs boson mass)",
         },
         "M_Z_GeV": {
-            "value": "91.1876",
+            "value": _NI.str("M_Z_GEV_PDG2024"),
             "uncertainty": "0.0021",
             "unit": "GeV",
             "citation": "PDG 2024 / LEP Z-boson mass",
@@ -114,7 +117,7 @@ def audit_live_repo_ledgers() -> dict[str, Any]:
     """Read intro-named-choices.md, named-choices-baseline.json, and external-formula-baseline.json
     (strictly read-only) to certify exact post-Wave-7 counts."""
     intro_text = (
-        _ROOT / "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+        _ROOT / "folio/meqou-foundations/introduction/intro-named-choices.md"
     ).read_text()
     n_baseline = json.loads(
         (_ROOT / "scripts/named-choices-baseline.json").read_text()

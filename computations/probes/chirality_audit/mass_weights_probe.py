@@ -39,6 +39,8 @@ for name, w in words.items():
 Q['Q1'] = all(not res[n]['None']['mirror_equal'] for n in ('electron s1 s2 s1', 'trefoil s1^3 s2'))
 Q['Q2'] = res['V^3']['None']['mirror_equal'] and not res['V^3']['2']['mirror_equal'] and not res['V^3']['1']['mirror_equal']
 print(Q)
-json.dump(q0_stamped({'markov_scalars': [str(sp.factor(a_)), str(sp.factor(b_))], 'results': res, 'predictions_held': Q,
-           'scope': '(a) exact, no measured input, nothing wired'}, 'independent', 'symbolic in formal q; never reads the q0 anchor'),
-          open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mass-weights.witness.json'), 'w'), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped({'markov_scalars': [str(sp.factor(a_)), str(sp.factor(b_))], 'results': res, 'predictions_held': Q,
+           'scope': '(a) exact, no measured input, nothing wired'}, 'independent', 'symbolic in formal q; never reads the q0 anchor')
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="independent")
+json.dump(_payload, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mass-weights.witness.json'), 'w'), indent=1)

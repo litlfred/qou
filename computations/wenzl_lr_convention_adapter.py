@@ -41,7 +41,7 @@ Public API:
 
 References:
     prop:lr-tensor-character-bridge
-        folio/quantum-observable-universe/braids-and-knots/
+        folio/meqou-foundations/braids-and-knots/
         lr-tensor-character-bridge.md
     tools/hecke-engine/src/bin/hecke_tr_m_wenzl_lr.rs (Rust producer)
     tools/hecke-engine/src/bin/v12_atomic.rs (Rust 1-strand producer)
@@ -112,7 +112,7 @@ def nucleon_factor_spec_3strand(nucleon: str, label: str | None = None) -> dict:
     triples = atom_braid_word_3A(Z, N, include_inter=False)
     word: list[list[int]] = []
     for c, d, gen in triples:
-        ctype = classify_crossing(float(c), float(d), H_VAL)
+        ctype = classify_crossing(float(c), float(d), H_VAL)  # float64-ok: classify_crossing predicate
         # 0-based gen → 1-based wire format.
         word.append([_ctype_to_sign(ctype), int(gen) + 1])
     return {
@@ -172,7 +172,7 @@ def atom_split_3strand(
     interface_word: list[tuple[int, str, int]] = []
     for run_idx, (c, d, gen) in enumerate(full):
         if int(gen) % 3 == 2:
-            ctype = classify_crossing(float(c), float(d), H_VAL)
+            ctype = classify_crossing(float(c), float(d), H_VAL)  # float64-ok: classify_crossing predicate
             interface_word.append((int(gen), ctype, run_idx))
     return factor_specs, interface_word
 
@@ -318,10 +318,14 @@ def _smoke_test() -> int:
             f"intra={intra_total}, interface={iface_total}  ✓"
         )
 
-    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
+    import mpmath as _mp
+    with _mp.workdps(70):
+        out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "wenzl-lr-convention-adapter",
         {
             "computation": "wenzl-lr-convention-adapter",
+            "q0Anchor": "independent",
+            "q0AnchorReason": "combinatorial canonical-braid LR decomposition; no q0 numerical evaluation",
             "description": (
                 "Convention adapter splitting canonical (Z, N) atomic "
                 "braids into LR-compatible tensor-product factors and "

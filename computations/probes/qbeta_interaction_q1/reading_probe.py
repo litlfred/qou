@@ -74,5 +74,7 @@ with mp.workdps(max(70, mp.mp.dps)):  # COMPUTE_DPS (qou_substrate.precision: 70
     out["description"] = ("Addendum 3: reading of E0*F for the one-sided nucleon-rule lepton factor. "
                           "Linear and log energy maps; sign consistency decides, CODATA printed only.")
     out["q0Anchor"] = "proton"
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton")
     atomic_write_json(Path(__file__).parent / "qbeta-one-sided-reading.witness.json", out, indent=2, ensure_ascii=True)
     sys.exit(0 if ok == len(checks) else 1)

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-mass-energy-not-crossing-energy",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:mass-energy-not-crossing-energy",
+  "kind": "remark",
+  "title": "Energy is not crossing energy",
+  "uses": [
+    "papers/meqou-standard-model/blocks/cor-braid-rest-energy",
+    "papers/meqou-standard-model/blocks/def-crossing-energy",
+    "papers/meqou-geometry-and-mass/blocks/def-mass-identity"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/cor-braid-rest-energy",
+  "cites": [
+    "references/reshetikhin1991"
+  ],
+  "text": "mass-energy-equivalence-proof.md",
+  "provenance": "authored"
+}

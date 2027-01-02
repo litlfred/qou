@@ -85,7 +85,7 @@ Gap #5 (the `+211.206 ppb` / `+9.49σ` muon-to-electron mass ratio tension in
 -- Ref: [melnikov2000] K. Melnikov, T. van Ritbergen, Phys. Lett. B 482 (2000) 99
 -- Ref: [lima2006] N. Li, B.-Q. Ma, Phys. Lett. B 637 (2006) 250
 -- Ref: [xing2006] Z.-z. Xing, H. Zhang, Phys. Lett. B 635 (2006) 107
--- Ref: [sumino2009] Y. Sumino, Phys. Lett. B 671 (2009) 477
+-- Ref: [sumino2009family] Y. Sumino, Phys. Lett. B 671 (2009) 477
 -/
 
 namespace QOU.StandardModel.MuonLeptonRadiativeBridge

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/pn-weight-least-action",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/pn-weight-least-action"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "65d5558f4ea1",
+          "ts": "d417d9e42156",
+          "lean": "c06528797473"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T12:27:33Z",
+        "reviewed_tree": "1a0a80c0de84ca352b962fb44d29fec03683a608",
+        "evidence": "Items 1-3 are the conjuncts of pair_weight_statement: action_eq, least_iff, and weight_eq_half_sub with averaged_letter. delta is given by (a+b)*d = 2*(b-a), a+b is positive with inverse s. The proof uses the same square and the same comparison shares b/(a+b), a/(a+b). The averaging rule is stated outside the proposition as an assumption. Non-vacuous: a = b = 1 over the rationals."
+      }
+    ]
+  }
+}

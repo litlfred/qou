@@ -34,4 +34,7 @@ out = {}
 for A in range(2, 271):
     out[A] = edge_coeff(A); Req = (3 * A / (4 * mp.pi * mp.sqrt(2))) ** (mp.mpf(1) / 3)
     out[A]["curvature coefficient R_eq/(3 pi)"] = mp.nstr(Req / (3 * mp.pi), 8)
-json.dump(q0_stamped(out, "independent", "exact algebra from the complex; never reads q0"), open(os.path.join(H, "edge-term.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "independent", "exact algebra from the complex; never reads q0")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="independent")
+json.dump(_payload, open(os.path.join(H, "edge-term.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

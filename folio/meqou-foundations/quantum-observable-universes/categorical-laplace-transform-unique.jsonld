@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-categorical-laplace-unique",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-laplace-unique",
+  "kind": "proposition",
+  "title": "Uniqueness of the categorical Laplace transform",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-laplace",
+    "papers/meqou-foundations/blocks/prop-categorical-laplace-dual",
+    "papers/meqou-foundations/blocks/prop-categorical-laplace-obstruction",
+    "papers/meqou-foundations/blocks/prop-q-exponential-exists"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-categorical-laplace-unique"
+  ],
+  "tags": [
+    "uniqueness",
+    "laplace"
+  ],
+  "leanRef": "qou:QOU.Core.MomentTransformUnique.laplace_characterisation",
+  "text": "categorical-laplace-transform-unique.md",
+  "provenance": "authored"
+}

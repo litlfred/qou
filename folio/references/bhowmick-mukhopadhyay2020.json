@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bhowmick-mukhopadhyay2020",
+  "type": "article-journal",
+  "title": "Covariant connections on bicovariant differential calculus",
+  "author": [
+    {
+      "family": "Bhowmick",
+      "given": "Jyotishman"
+    },
+    {
+      "family": "Mukhopadhyay",
+      "given": "Sugato"
+    }
+  ],
+  "container-title": "Journal of Algebra",
+  "volume": "563",
+  "page": "198-250",
+  "issued": {
+    "date-parts": [
+      [
+        2020
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.jalgebra.2020.08.001",
+  "note": "Checked against Crossref (doi:10.1016/j.jalgebra.2020.08.001) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. arXiv:1912.04689 (the Lean citation) is the preprint of this article; arXiv records the DOI."
+}

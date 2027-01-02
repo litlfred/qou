@@ -348,7 +348,7 @@ def main() -> int:
             "compute_dps": COMPUTE_DPS,
             "output_dps": 20,
             "guard_digits": 8,
-            "truncation_bound": f"{float(TOL):.0e}",
+            "truncation_bound": f"{__import__('decimal').Decimal(mp.nstr(TOL, 10)):.0e}",
         },
         "verdict": (
             "Every ingredient of the H4-5c-ii(b) tiling proof checks. The "

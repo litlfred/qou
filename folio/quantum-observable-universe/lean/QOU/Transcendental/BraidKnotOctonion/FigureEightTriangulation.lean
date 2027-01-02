@@ -34,11 +34,10 @@
   | 4₁ | `(w, w)`, `w = e^{iπ/3}` | `ℚ(√−3)` | `w² − w + 1 = 0` |
   | 5₂ | `(y, 1/(1−y), y)` | `ℚ(√−23)` | `y³ − 2y² + 3y − 1 = 0` |
 
-  ═══ ⚠ SCOPE, UNCHANGED ═══
+  ═══ THE KNOT COMPLEMENT ═══
 
-  Nothing here says this is a triangulation *of* `S³ ∖ 4₁`.  That is Thurston
-  hyperbolisation plus Mostow rigidity, needing hyperbolic 3-manifolds which
-  neither Mathlib nor QOU has.  See `QOU/MathlibExt/IdealTriangulation.lean`.
+  This file is about two shapes only. That two regular ideal tetrahedra glue to `S³ ∖ 4₁` is
+  `QOU.Core.FigureEightComplement.figureEight_complement`.
 
   -- Ref: [thurston1978] Ch. 4
   -- Ref: [milnor1982]

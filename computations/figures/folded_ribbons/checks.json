@@ -1,0 +1,74 @@
+{
+ "neutrino": {
+  "triangles": 8,
+  "tetrahedra": 4,
+  "holes": 1,
+  "half": [
+   2
+  ],
+  "linking": []
+ },
+ "electron": {
+  "triangles": 16,
+  "tetrahedra": 10,
+  "holes": 4,
+  "half": [
+   0,
+   -1
+  ],
+  "linking": [
+   1
+  ]
+ },
+ "muon": {
+  "triangles": 26,
+  "tetrahedra": 16,
+  "holes": 9,
+  "half": [
+   2,
+   0
+  ],
+  "linking": [
+   2
+  ]
+ },
+ "proton": {
+  "triangles": 36,
+  "tetrahedra": 18,
+  "holes": 7,
+  "half": [
+   0,
+   0,
+   0
+  ],
+  "linking": [
+   0,
+   0,
+   0
+  ]
+ },
+ "neutron": {
+  "triangles": 36,
+  "tetrahedra": 18,
+  "holes": 7,
+  "half": [
+   0,
+   0,
+   0
+  ],
+  "linking": [
+   0,
+   0,
+   0
+  ]
+ },
+ "figure-eight": {
+  "triangles": 28,
+  "tetrahedra": 16,
+  "holes": 9,
+  "half": [
+   1
+  ],
+  "linking": []
+ }
+}

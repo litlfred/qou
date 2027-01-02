@@ -11,7 +11,7 @@ import QOU.MassTheory.PreArchimedeanBloch
 Owner card 2026-12-15 ("Yes: Bloch class + restated premise", thread "Build the muon premise
 instance"), after the owner's "archimedian limit? Vol(4_1) pre-archimedan" and "motivic approach?".
 
-`conj:muon-lepton-relation` states `m_μ / m_e = Vol(4₁) / ħ_q²` with `Vol(4₁)` a real number. A ring
+`def:muon-lepton-relation` states `m_μ / m_e = Vol(4₁) / ħ_q²` with `Vol(4₁)` a real number. A ring
 mass lies in `ℚ(q)`, so the relation as stated mixes a ring element with a transcendental period.
 Here the period is replaced by its pre-archimedean source, the Bloch class of the figure-eight
 complement, `fig8Class ζ = 2[ζ] ∈ B(F)` with `ζ² − ζ + 1 = 0` (`fig8Class_mem_blochGroup`,
@@ -34,7 +34,7 @@ with `μ ∈ E` the pre-archimedean muon mass. Nothing here is archimedean:
 
 The archimedean step is the Bloch–Wigner regulator `D : P(ℂ) →+ ℝ` at `ζ = e^{iπ/3}`, where
 `D (2[ζ]) = 2·Cl₂(π/3) = Vol(4₁)` (`regulator_fig8Class`, under `QOU/Transcendental/`); taking
-`E = K = ℝ`, `ι = D` and `reg = id` gives back `conj:muon-lepton-relation` verbatim. This file does not import it.
+`E = K = ℝ`, `ι = D` and `reg = id` gives back `def:muon-lepton-relation` verbatim. This file does not import it.
 
 What stays a hypothesis: that the muon carries the Bloch class of its connector `g = μe⁻¹`
 (rem:vol41-from-connector), with the factor `ħ_q⁻²`. No instance is declared; no measured value
@@ -44,6 +44,8 @@ is used.
 -- Ref: [suslin1991] Suslin, K_3 of a field, and the Bloch group, Trudy Mat. Inst. Steklova 183 (1991) 217-239.
 -- Ref: [zagier-dilogarithm] Zagier, The dilogarithm function, in Frontiers in Number Theory, Physics, and Geometry II (2007) 3-65.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.MassTheory.MuonRelation
 
@@ -108,6 +110,32 @@ theorem muonBlochRelation_of_isUnit {q mE : K} {ζ : F} (ι : PreBloch F →+ E)
   phi6 := hζ
   relation := by
     rw [← mul_assoc, ← map_mul, ← mul_assoc, Ring.mul_inverse_cancel _ (hu.pow 2), one_mul]
+
+/-- **Bundled pre-archimedean muon–lepton relation**
+(`prop:muon-lepton-relation-pre-archimedean`):
+1. *Readout:* every `K`-homogeneous additive readout `reg : E →+ K` sends `MuonBlochRelation` to
+   `MuonLeptonRelation` with volume `reg (ι (2[ζ]))`;
+2. *Nothing is lost:* for `E = K` and `ζ² - ζ + 1 = 0`, `MuonLeptonRelation` with volume
+   `ι (2[ζ])` holds if and only if `MuonBlochRelation` holds;
+3. *Consistency:* whenever `ħ_q` is a unit and `ζ² - ζ + 1 = 0`,
+   `μ = ħ_q⁻² m_e · ι (2[ζ])` satisfies `MuonBlochRelation`. -/
+theorem muon_lepton_relation_pre_archimedean (q mE : K) (ζ : F) :
+    (∀ (ι : PreBloch F →+ E) (μ : E),
+      MuonBlochRelation q mE ζ ι μ →
+      ∀ (reg : E →+ K),
+        (∀ (k : K) (x : E), reg (algebraMap K E k * x) = k * reg x) →
+        MuonLeptonRelation q (reg (ι (fig8Class ζ))) (reg μ) mE) ∧
+    (ζ ^ 2 - ζ + 1 = 0 →
+      ∀ (ι : PreBloch F →+ K) (mMu : K),
+        MuonLeptonRelation q (ι (fig8Class ζ)) mMu mE ↔ MuonBlochRelation q mE ζ ι mMu) ∧
+    (IsUnit (hbarQ q) → ζ ^ 2 - ζ + 1 = 0 →
+      ∀ (ι : PreBloch F →+ E),
+        MuonBlochRelation q mE ζ ι
+          (algebraMap K E (Ring.inverse (hbarQ q ^ 2) * mE) * ι (fig8Class ζ))) := by
+  refine ⟨fun ι μ h reg hreg => h.toLeptonRelation reg hreg,
+    fun hζ ι mMu => ⟨MuonBlochRelation.of_leptonRelation hζ, fun h => ?_⟩,
+    fun hu hζ ι => muonBlochRelation_of_isUnit ι hu hζ⟩
+  simpa using h.toLeptonRelation (AddMonoidHom.id K) (fun k x => by simp)
 
 end
 

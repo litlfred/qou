@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Repository git pre-commit hook (activated via `git config core.hooksPath .githooks`,
+# auto-enabled by `scripts/session-start.d/15-enable-githooks.sh`).
+#
+# Runs fast (<1s) warn-only voice-leak checks on staged monograph `.md` blocks
+# across all 5 `folio/meqou-*` volumes (plus legacy `folio/quantum-observable-universe`
+# if present). Always exits 0 so authoring commits are never blocked.
+# bpmn-node: Task_MdProse
+set -u
+
+repo_root="$(git rev-parse --show-toplevel 2>/dev/null)" || exit 0
+hook="$repo_root/scripts/precommit-voice-ratchet-warn.sh"
+if [ -x "$hook" ]; then
+  "$hook" --git-hook || true
+fi
+exit 0

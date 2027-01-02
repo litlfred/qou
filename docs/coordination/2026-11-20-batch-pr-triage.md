@@ -262,7 +262,7 @@ A MERGE-CANDIDATE is clean against `main`, has no static vacuity/sorry/axiom/col
 | #8139 | `claude/r46-` | clean | 25/2 | fail | NEEDS-REWORK | standalone proxy: no Mathlib/QOU import, cannot reference the corpus objects it names; lean-direct FAIL: folio/quantum-observable-universe/lean/QOU/StandardModel/ThreeStrandColourTowerCP.lean:255:65: error |
 | #8140 | `qou-8lxd-` | dirty | 17/1 | pass | NEEDS-REWORK | conflicts with main (aggregator/bean files only); standalone proxy: no Mathlib/QOU import, cannot reference the corpus objects it names |
 | #8141 | `claude/qou-3l2l-` | dirty | 19/4 | pass | NEEDS-REWORK | conflicts with main (aggregator/bean files only); standalone proxy: no Mathlib/QOU import, cannot reference the corpus objects it names; re-implements ring axioms (§7c: use [CommRing R]) |
-| #8142 | `fix/qou-wxhi-` | clean | 29/1 | fail | NEEDS-REWORK | lean-direct FAIL: folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No  |
+| #8142 | `fix/qou-wxhi-` | clean | 29/1 | fail | NEEDS-REWORK | lean-direct FAIL: folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No  |
 | #8143 | `feat/qou-` | clean | 38/0 | fail | NEEDS-REWORK | lean-direct FAIL: folio/quantum-observable-universe/lean/QOU/Torsion/MultiplicativeIntegralCurvature.lean:83:2: error: |
 | #8144 | `claude/roundN-` | dirty | 30/8 | pass | NEEDS-REWORK | conflicts with main (aggregator/bean files only) |
 | #8145 | `feat/qou-` | clean | 22/6 | pass | MERGE-CANDIDATE |  |

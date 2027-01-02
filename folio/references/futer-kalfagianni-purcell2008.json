@@ -29,5 +29,6 @@
       ]
     ]
   },
-  "note": "[unreviewed] by agent (claude-opus-5-5) 2026-12-04; cited for the effective Dehn-filling volume bound (slope length > 2π)."
+  "note": "J. Differential Geom. 78(3) (2008), 429-464, DOI 10.4310/jdg/1207834551 (verified 2026-12-30 via doi.org CSL-JSON); arXiv:math/0612138. Cited for the effective Dehn-filling volume bound (slope length > 2π).",
+  "DOI": "10.4310/jdg/1207834551"
 }

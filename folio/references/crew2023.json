@@ -10,8 +10,8 @@
     "sections": 7,
     "arxiv": "2304.07001v3"
   },
-  "type": "article",
-  "title": "RESURGENCE, HABIRO ELEMENTS AND STRANGE IDENTITIES",
+  "type": "article-journal",
+  "title": "Resurgence, Habiro elements and strange identities",
   "author": [
     {
       "family": "Crew",
@@ -37,10 +37,15 @@
   "issued": {
     "date-parts": [
       [
-        2023
+        2025
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/2304.07001",
-  "note": "PDF library/arxiv-2304.07001v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year)."
+  "note": "PDF library/arxiv-2304.07001v3/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record. Verified 2026-11-15 against page 1 of the held PDF (authors, arXiv v1 year). Journal version: Commun. Number Theory Phys. 19(2) 289-317 (2025), verified 2026-12-29 against the DOI record; the key keeps the arXiv year 2023.",
+  "container-title": "Communications in Number Theory and Physics",
+  "volume": "19",
+  "issue": "2",
+  "page": "289-317",
+  "DOI": "10.4310/CNTP.250531025857"
 }

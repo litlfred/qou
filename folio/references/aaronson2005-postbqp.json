@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "aaronson2005-postbqp",
+  "type": "article-journal",
+  "title": "Quantum computing, postselection, and probabilistic polynomial-time",
+  "author": [
+    {
+      "family": "Aaronson",
+      "given": "S."
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society A",
+  "volume": 461,
+  "issue": 2063,
+  "page": "3473-3482",
+  "issued": {
+    "date-parts": [
+      [
+        2005
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.2005.1546",
+  "URL": "https://arxiv.org/abs/quant-ph/0412187"
+}

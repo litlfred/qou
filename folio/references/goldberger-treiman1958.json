@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goldberger-treiman1958",
+  "type": "article-journal",
+  "title": "Decay of the Pi Meson",
+  "author": [
+    {
+      "family": "Goldberger",
+      "given": "M. L."
+    },
+    {
+      "family": "Treiman",
+      "given": "S. B."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "110",
+  "issue": "5",
+  "page": "1178-1184",
+  "issued": {
+    "date-parts": [
+      [
+        1958
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.110.1178",
+  "note": "Primary source of the Goldberger–Treiman relation. Metadata verified against Crossref (api.crossref.org/works/<DOI>) on 2026-12-31. Not held in library/."
+}

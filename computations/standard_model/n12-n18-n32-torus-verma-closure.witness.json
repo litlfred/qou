@@ -1,8 +1,8 @@
 {
   "engine": "flint+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-26T08:47:06.433627+00:00",
-  "commitSha": "61174dc146cf08a355fc83c321f26ebd72c9e5c3",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:25:35.458489+00:00",
+  "commitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "assertions": [
     {
       "name": "sympy_and_combinatorial_all_7_stage_t2_checks",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 184,
+  "durationMs": 13,
   "computation": "n12-n18-n32-torus-verma-closure",
   "scriptFile": "n12_n18_n32_torus_verma_closure_probe.py",
-  "scriptHash": "13a762fe85fe",
-  "scriptCommitSha": "61174dc146cf08a355fc83c321f26ebd72c9e5c3",
+  "scriptHash": "27a431007d5f",
+  "scriptCommitSha": "f7daef7b8297bdd3849f53fa022a1b37ab3fea06",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -52,12 +52,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

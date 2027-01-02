@@ -143,7 +143,10 @@ def main() -> int:
     print("=" * 80)
     print(" Phase 3 — Atom binding via convention B (hecke_core._canon at H_{3A})")
     print("=" * 80)
-    print(f"\n  E_0 (convention B) = {float(E_0_CALIBRATION_MEV):.6f} MeV")
+    from decimal import Decimal as _Dec
+    import mpmath as _mp_q0
+    from q_parameter import Q_MP as _Q_MP
+    print(f"\n  E_0 (convention B) = {_Dec(_mp_q0.nstr(_mp_q0.mpf(E_0_CALIBRATION_MEV), 18)):.6f} MeV")
     print("  Operator: B_bulk = E_0 · (|tr_M(W_free)| - |tr_M(W_atom)|) at H_{3A}")
     print()
     print(f"  {'Atom':>6} {'(Z,N)':>8} {'H_{3A}':>8} {'B_pred (MeV)':>15} {'B_AME (MeV)':>14} {'residual':>12}")
@@ -168,8 +171,8 @@ def main() -> int:
                 b_pred = binding_from_frobenius_pairing(Z, N, canonical=False)
                 trace_kind = f"plancherel_fallback ({type(e).__name__})"
             dt = time.time() - t0
-            b_pred_f = float(b_pred)
-            err_pct = (b_pred_f - ame) / ame * 100 if ame else float("nan")
+            b_pred_f = float(b_pred)  # float64-ok: frozen witness JSON float field
+            err_pct = (b_pred_f - ame) / ame * 100 if ame else float("nan")  # float64-ok: frozen witness JSON float field
             err_kev = (b_pred_f - ame) * 1000
             print(f"  {label:>6} {f'({Z},{N})':>8} {h_level:>8} "
                   f"{b_pred_f:>+15.6f} {ame:>+14.6f} {err_pct:>+10.2f}%")
@@ -178,7 +181,7 @@ def main() -> int:
                 "Z": Z, "N": N, "A": A,
                 "hecke_level": h_level,
                 "trace_kind": trace_kind,
-                "E_0_MeV": float(E_0_CALIBRATION_MEV),
+                "E_0_MeV": float(E_0_CALIBRATION_MEV),  # float64-ok: frozen witness JSON float field
                 "B_pred_MeV": b_pred_f,
                 "B_ame_MeV": ame,
                 "residual_pct": err_pct,
@@ -218,7 +221,7 @@ def main() -> int:
             "all should be derived"
         ),
         "data": {
-            "E_0_MeV": float(E_0_CALIBRATION_MEV),
+            "E_0_MeV": float(E_0_CALIBRATION_MEV),  # float64-ok: frozen witness JSON float field
             "E_0_source": "hecke_core.E_0_CALIBRATION_MEV = Q_β CODATA",
             "rows": rows,
         },
@@ -226,7 +229,11 @@ def main() -> int:
     saved = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "phase3-triton-binding-convention-b", out,
         script_path=__file__, engine="mpmath",
-    ))
+    ), {
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates H_{3A} convention-B binding via proton-pinned hecke_core._canon",
+        "q0Value": _mp_q0.nstr(_Q_MP, 50),
+    })
     print(f"\n  Wrote {saved.name}")
 
     # Surface the Triton row prominently

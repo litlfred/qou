@@ -1,0 +1,1 @@
+In the binding-energy decomposition ([chirality residue mass term](#meqou-foundations:prop:partition-content-zero-stratified-split)), the chirality channel enters with positive sign for :refterm[isotopes]{#isotope-word} where the pairing factor is positive, counterbalancing the negative base contribution and supplying a gauge-invariant binding background.

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-bring-code-logical-dimension",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-code-logical-dimension",
+  "kind": "proof",
+  "title": "Proof that the $\\{5,4\\}$ map of Bring's surface gives eight logical bits",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-code-logical-dimension"
+  ],
+  "text": "bring-code-logical-dimension-proof.md",
+  "provenance": "authored"
+}

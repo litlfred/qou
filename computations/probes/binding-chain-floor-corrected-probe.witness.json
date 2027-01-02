@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:13:40.749023+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T05:18:47.151478+00:00",
+  "commitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "assertions": [
     {
       "name": "removing_the_floor_improves_pairwise_additivity_for_every_isotope",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 198,
+  "durationMs": 214,
   "computation": "binding-chain-floor-corrected-probe",
   "scriptFile": "binding_chain_floor_corrected_probe.py",
-  "scriptHash": "08ac2866f689",
-  "scriptCommitSha": "c3ad11189aaa1dec2b5f45350b1a8cbaf360fc5f",
+  "scriptHash": "bf850facd03f",
+  "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -39,7 +39,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -47,7 +47,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

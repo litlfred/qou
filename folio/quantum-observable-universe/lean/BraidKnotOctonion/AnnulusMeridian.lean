@@ -17,7 +17,7 @@ or behind the others.
 * `absorb`: an element that absorbs every crossing with the factor `c` absorbs the pass of a strand over `n` others
   with the factor `cⁿ`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.AnnulusRow

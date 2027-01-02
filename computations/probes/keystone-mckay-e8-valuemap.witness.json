@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:20:44.796178+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2026-12-31T23:15:08.532444+00:00",
+  "commitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "assertions": [
     {
       "name": "mckay_marks_sum_to_coxeter_number_h_E8",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "keystone-mckay-e8-valuemap",
   "scriptFile": "keystone_mckay_e8_valuemap.py",
-  "scriptHash": "81df4c7aac08",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptHash": "49dc0613e1b0",
+  "scriptCommitSha": "1d513755be392b6f7d2b503ab6938dbb6d23d1cc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

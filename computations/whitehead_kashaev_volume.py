@@ -35,6 +35,12 @@ Audit-only; no wiring.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import json
 import sys
 from datetime import datetime, timezone
@@ -102,17 +108,17 @@ def volume_from_kashaev(kashaev_fn, Ns):
 def main() -> int:
     set_compute_dps(85)
     print("\n  WHITEHEAD link — colored Jones / Kashaev reconstruction")
-    print(f"  Vol(Whitehead) target = 4·G = {float(VOL_WHITEHEAD):.10f}  (regular ideal octahedron)\n")
+    print(f"  Vol(Whitehead) target = 4·G = {_df(VOL_WHITEHEAD):.10f}  (regular ideal octahedron)\n")
 
     print("  Part 0 — harness self-test on figure-eight (known-good):")
     rows = volume_from_kashaev(kashaev_4_1, [50, 100, 200, 400, 800])
     for N, est, rich in rows:
-        rs = f"{float(rich):.8f}" if rich is not None else "—"
-        print(f"    N={N:>4}  raw={float(est):.8f}  richardson={rs}")
+        rs = f"{_df(rich):.8f}" if rich is not None else "—"
+        print(f"    N={N:>4}  raw={_df(est):.8f}  richardson={rs}")
     best = rows[-1][2]
     err = abs(best - VOL_4_1)
     ok = err < mp.mpf("1e-2")
-    print(f"    best richardson = {float(best):.8f}  vs Vol(4₁)={float(VOL_4_1):.8f}  err={float(err):.2e}")
+    print(f"    best richardson = {_df(best):.8f}  vs Vol(4₁)={_df(VOL_4_1):.8f}  err={_df(err):.2e}")
     print(f"    harness {'OK — asymptotic machinery validated' if ok else 'FAILED — do not trust downstream'}\n")
 
     print("  Part 1 (Whitehead Kashaev state sum) — pending next commit.")

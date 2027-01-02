@@ -73,13 +73,17 @@
     ]
   },
   "provenance": {
-    "headSha": "c4fdff7b884727459921fe6a9747b10603c9b207",
+    "headSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
     "producer": "computations/qbeta/qbeta_e0_is_derived_probe.py",
-    "elapsed_s": 0.012
+    "elapsed_s": 0.038
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T06:44:59.459216+00:00",
   "scriptFile": "qbeta_e0_is_derived_probe.py",
-  "scriptHash": "8fd0836414c6",
-  "commitSha": "c4fdff7b884727459921fe6a9747b10603c9b207"
+  "scriptHash": "d99243b8461f",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:31.435467+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

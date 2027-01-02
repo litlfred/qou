@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hecke-elements-modulo-h",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hecke-elements-modulo-h",
+  "kind": "proposition",
+  "title": "Elements of the Hecke algebra modulo $h$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-standard-basis",
+    "papers/meqou-foundations/blocks/prop-young-symmetrisers-over-any-ring"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hecke-elements-modulo-h"
+  ],
+  "cites": [
+    "references/humphreys1990",
+    "references/geckpfeiffer2000"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "classical-limit",
+    "full-twist"
+  ],
+  "leanRef": "qou:QOU.IwahoriHecke.HOrder.hasHOrder_mul_iff",
+  "text": "hecke-elements-modulo-h.md",
+  "provenance": "authored"
+}

@@ -1,3 +1,5 @@
+This section uses the chapter [*Lifting and Descent*](#meqou-foundations:chap:torsion) of the monograph \cite{leitner2026}.
+
 With the conjecture stated on the non-torsion locus, this section
 checks that the $q \to 1$ degeneration recovers familiar geometry and
 reads the resulting structure physically. For a torus the correspondence is a theorem for every
