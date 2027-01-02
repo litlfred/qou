@@ -5,27 +5,31 @@ import Mathlib.Algebra.GroupWithZero.Invertible
 import QOU.Nuclear.FiveTwoDTSpectrumSplit
 
 /-!
-# QOU.QBeta.IotaOddSaddleOffsetAmphichiral — the saddle offset vanishes iff amphichiral
+# QOU.QBeta.IotaOddSaddleOffsetAmphichiral — the offset of a pair vanishes iff the swap fixes it
 
 **Formalize-first structural GATE for the owner's saddle-vector picture.**
 A knot-particle is pictured as a *vector* (angle + magnitude) attached to a
 saddle point of Bring's surface.  At `q = 1` the bar-involution `q ↔ q⁻¹` acts
-trivially, the two chirality-conjugate saddle contributions coincide, and the
+trivially, the two saddle contributions coincide, and the
 vector is **origin-centred**.  For `q > 1` the bar-involution is nontrivial, the
 two contributions split, and the vector acquires an **offset** — and the claim
 is that the offset is precisely the **ι-odd** (bar-odd, `q ↔ q⁻¹`
 antisymmetric) component of the saddle vector.
 
-This file proves the honest gate for that picture: **the ι-odd saddle offset
-vanishes iff the knot is (ι-fixed) amphichiral.**  It is deliberately not a
+This file proves the algebraic part of that picture: **the ι-odd saddle offset
+vanishes iff the vector is fixed by `ι`.**  It is deliberately not a
 `True`-placeholder; the discriminating content is threefold.
+
+**The swap is not the mirror image.** The numbers `4` and `3` are Stokes constants of two different pairs of
+branches, and the mirror image of `5₂` exchanges neither. At `q = 0` it changes the sign of every Stokes constant
+(`QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes`). So for `5₂` the
+involution `ι` below is a formal swap, and its odd part says only that `4 ≠ 3`. The names with `amphichiral` and
+`chirality` are kept from the earlier reading.
 
 ## The involution `ι` and the offset
 
 Let `M` be a module over a commutative ring `R` in which `2` is invertible, and
-let `ι : M →ₗ[R] M` be an `R`-linear **involution** (`ι ∘ ι = id`) — the
-chirality / mirror involution, i.e. the bar-involution `q ↔ q⁻¹` acting at the
-observable (saddle-vector) level.  Decompose any `v` into its ι-even and ι-odd
+let `ι : M →ₗ[R] M` be an `R`-linear **involution** (`ι ∘ ι = id`).  Decompose any `v` into its ι-even and ι-odd
 parts
 $$\mathrm{even}(v) = \tfrac12\,(v + ι v),\qquad
    \mathrm{offset}(v) = \mathrm{odd}(v) = \tfrac12\,(v - ι v).$$
@@ -39,42 +43,38 @@ $$\mathrm{even}(v) = \tfrac12\,(v + ι v),\qquad
   `ι` linear + `ι∘ι = id`; false for a non-involution).
 * `offset_eq_zero_iff_iotaFixed` — **the headline gate**:
   `offset v = 0 ↔ ι v = v`.  The offset vanishes exactly on the ι-fixed
-  (amphichiral) locus.
+  locus.
 
 ## Grounding in the certified 5₂ / 4₁ Stokes data (the anti-vacuity anchor)
 
-Modelling the saddle vector as the ordered pair of chirality-conjugate leading
-Stokes constants `v_K = (S⁺-const, S⁻-const)` with `ι` the chirality **swap**
-`(a,b) ↦ (b,a)` (the amphichiral involution of `BarOddAntisymOffDiagonal`, here
-acting on the two chirality labels), the certified merged data of
+Take as vector the ordered pair of two leading Stokes constants, one read from
+`S⁺` and one from `S⁻`, and as `ι` the **swap** `(a,b) ↦ (b,a)`. Then the data of
 `FiveTwoDTSpectrumSplit` gives:
 
-* `offset_fourone_zero` — `4₁` is **amphichiral**: its two chirality constants
-  coincide (`Splus0_41 0 1 = 3`, one member), so `v_{4₁} = (3,3)` is ι-fixed
+* `offset_fourone_zero` — for `4₁` the same constant is taken twice
+  (`Splus0_41 0 1 = 3`), so `v_{4₁} = (3,3)` is ι-fixed
   and `offset(4₁) = 0`.
-* `offset_fivetwo_ne_zero` — `5₂` is **chiral**: its constants split
+* `offset_fivetwo_ne_zero` — for `5₂` the two constants differ
   (`Splus0 0 1 = 4`, `Sminus0 0 2 = 3`), so `v_{5₂} = (4,3)` is **not** ι-fixed
   and `offset(5₂) ≠ 0`.
 * `fivetwo_offset_numerator_eq_chiralityOdd` — the offset's antisymmetric
   numerator is exactly the certified ι-odd datum
-  `chiralityOdd 4 3 = 1` (cast to ℚ): the offset is sourced by the merged
-  5₂ chirality-split datum, not a freshly-invented number.
+  `chiralityOdd 4 3 = 1` (cast to ℚ): the offset is the difference of the
+  two constants, not a freshly-invented number.
 
-Hence the picture's **structural premise holds**: the ι-odd offset is a genuine
-eigencomponent of a real decomposition, it vanishes exactly on the ι-fixed
-locus, and on the certified knot data that locus is realised by the amphichiral
-`4₁` (offset `0`) and missed by the chiral `5₂` (offset `1/2`, numerator `1`).
+So the ι-odd offset is a genuine eigencomponent of a real decomposition and it
+vanishes exactly on the ι-fixed locus. For the two pairs above it is `0` for `4₁`
+and `1/2` (numerator `1`) for `5₂`. This does not show that `5₂` is chiral.
 
 ## Scope (honest)
 
 This is a **structural gate**, scope-(a), not a bridge or derivation.  The
-identification *amphichiral ⟺ ι-fixed saddle vector* is the modelling
-convention — backed by the certified `4₁` collapse and `5₂` split — not an
-independently re-proved knot-theory theorem.  The file derives no physical
+identification *amphichiral ⟺ ι-fixed saddle vector* was the modelling
+convention of the picture. It is not a theorem, and for the Stokes constants of
+`5₂` the swap is not the mirror image.  The file derives no physical
 number from the 13 categorical drivers, wires no `c_k`, and inverts no
-`Q_β`/CODATA value.  It formalises exactly the claim in the owner's picture:
-that the saddle offset is the bar-odd component and vanishes at the amphichiral
-(q=1-like) locus.
+`Q_β`/CODATA value.  It formalises the algebra of the picture: the offset is
+the odd component under an involution and vanishes on the fixed locus.
 
 ## Base ring (§7c)
 
@@ -127,7 +127,7 @@ theorem iota_offset_odd (ι : M →ₗ[R] M) (hι : ∀ v, ι (ι v) = v) (v : M
   rw [← smul_neg, neg_sub]
 
 /-- **The headline gate.** The saddle offset vanishes **iff** the vector is
-ι-fixed (amphichiral).  The `½` is essential in the `⇒` direction (cancelled by
+ι-fixed.  The `½` is essential in the `⇒` direction (cancelled by
 `Invertible 2`); the `⇐` direction is immediate. -/
 theorem offset_eq_zero_iff_iotaFixed (ι : M →ₗ[R] M) (v : M) :
     offset ι v = 0 ↔ ι v = v := by
@@ -142,10 +142,10 @@ theorem offset_eq_zero_iff_iotaFixed (ι : M →ₗ[R] M) (v : M) :
 
 end General
 
-/-! ## Concrete grounding: the certified 5₂ / 4₁ chirality-split saddle data
+/-! ## Concrete grounding: the certified 5₂ / 4₁ Stokes constants
 
-The saddle vector is the ordered pair of chirality-conjugate leading Stokes
-constants `(S⁺-const, S⁻-const) : ℚ × ℚ`, and `ι` is the chirality **swap**.
+The saddle vector is an ordered pair of leading Stokes constants, one from `S⁺`
+and one from `S⁻`, in `ℚ × ℚ`, and `ι` is the **swap**.
 We reuse the *integer* certified data of `FiveTwoDTSpectrumSplit` by casting
 `ℤ → ℚ`. -/
 
@@ -158,9 +158,8 @@ open FiveTwoDTSpectrumSplit
 noncomputable local instance invTwoRat : Invertible (2 : ℚ) :=
   invertibleOfNonzero (by norm_num)
 
-/-- The chirality **swap** involution `(a,b) ↦ (b,a)` on `ℚ × ℚ`, as a
-`ℚ`-linear map.  This is the amphichiral involution `ι` acting on the two
-chirality labels of the saddle vector. -/
+/-- The **swap** involution `(a,b) ↦ (b,a)` on `ℚ × ℚ`, as a `ℚ`-linear map.
+It is not the mirror image of the knot. -/
 def swapLM : (ℚ × ℚ) →ₗ[ℚ] (ℚ × ℚ) where
   toFun p := (p.2, p.1)
   map_add' _ _ := rfl
@@ -171,13 +170,13 @@ def swapLM : (ℚ × ℚ) →ₗ[ℚ] (ℚ × ℚ) where
 /-- `swapLM` is an involution. -/
 theorem swapLM_involutive (p : ℚ × ℚ) : swapLM (swapLM p) = p := rfl
 
-/-- The `5₂` saddle vector: the pair of certified chirality-conjugate leading
+/-- The `5₂` saddle vector: the pair of certified leading
 Stokes constants `(Splus0 0 1, Sminus0 0 2)`, cast `ℤ → ℚ`. -/
 def saddleFiveTwo : ℚ × ℚ :=
   (((Splus0 0 1 : ℤ) : ℚ), ((Sminus0 0 2 : ℤ) : ℚ))
 
-/-- The `4₁` saddle vector: amphichiral, so both chirality constants are the
-**same** certified single member `Splus0_41 0 1 = 3` — the vector is diagonal
+/-- The `4₁` saddle vector: both entries are the
+**same** certified constant `Splus0_41 0 1 = 3` — the vector is diagonal
 `(3,3)`, ι-fixed by construction. -/
 def saddleFourOne : ℚ × ℚ :=
   (((Splus0_41 0 1 : ℤ) : ℚ), ((Splus0_41 0 1 : ℤ) : ℚ))
@@ -192,16 +191,16 @@ theorem saddleFourOne_eq : saddleFourOne = ((3 : ℚ), (3 : ℚ)) := by
   simp only [saddleFourOne, fourone_carries_three]
   norm_num
 
-/-- **`4₁` is amphichiral: its saddle offset vanishes.** The two chirality
-constants coincide, so the saddle vector is ι-fixed and `offset = 0` (via the
+/-- **The offset of the `4₁` pair vanishes.** The two entries
+coincide, so the saddle vector is ι-fixed and `offset = 0` (via the
 headline gate). -/
 theorem offset_fourone_zero : offset swapLM saddleFourOne = 0 := by
   rw [offset_eq_zero_iff_iotaFixed]
   rw [saddleFourOne_eq]
   rfl
 
-/-- **`5₂` is chiral: its saddle offset is nonzero.** The two chirality
-constants split (`4 ≠ 3`), so the saddle vector is not ι-fixed and
+/-- **The offset of the `5₂` pair is nonzero.** The two
+constants differ (`4 ≠ 3`), so the saddle vector is not ι-fixed and
 `offset ≠ 0` (via the headline gate). -/
 theorem offset_fivetwo_ne_zero : offset swapLM saddleFiveTwo ≠ 0 := by
   rw [Ne, offset_eq_zero_iff_iotaFixed, saddleFiveTwo_eq]
@@ -209,9 +208,8 @@ theorem offset_fivetwo_ne_zero : offset swapLM saddleFiveTwo ≠ 0 := by
   norm_num
 
 /-- **The 5₂ offset is sourced by the certified ι-odd datum.** The offset's
-antisymmetric numerator `v.1 − (ι v).1` equals the merged certified chirality
-datum `chiralityOdd (Splus0 0 1) (Sminus0 0 2) = 1`, cast `ℤ → ℚ`.  The offset
-is `½` of this, i.e. `1/2` — exactly the bar-odd `{4} − {3}` split, not a fresh
+antisymmetric numerator `v.1 − (ι v).1` equals the difference `chiralityOdd (Splus0 0 1) (Sminus0 0 2) = 1`, cast `ℤ → ℚ`.  The offset
+is `½` of this, i.e. `1/2` — half of `4 − 3`, not a fresh
 number. -/
 theorem fivetwo_offset_numerator_eq_chiralityOdd :
     (saddleFiveTwo - swapLM saddleFiveTwo).1

@@ -62,7 +62,7 @@ claims no such derivation.
 
 The adjoint weight combinatorics, and — the load-bearing part — a **forcing
 theorem**: any knot-independent core, `H_Ad` included, *cannot by itself* produce
-the chirality-split `(4₁, 5₂) ↦ (3, 4)`; it necessarily requires a
+the two values `(4₁, 5₂) ↦ (3, 4)`; it necessarily requires a
 knot-**dependent** remainder, and that remainder is forced to differ by exactly
 one between the two knots. This converts the otherwise-unfalsifiable move "add
 one more state for `5₂`" into a structural requirement with a definite value,
@@ -70,11 +70,11 @@ which any completion of `H_Ad` must independently derive.
 
 Part 2 then answers the obvious adversarial objection — *"isn't `H_Ad` just Route
 A's `R1` again?"* — and the answer cuts both ways. It is **not**: `R1` is the
-`dtMax` projection of the chirality-split datum and `H_Ad`'s core is `dtMin`, so
+`dtMax` projection of the pair of counts and `H_Ad`'s core is `dtMin`, so
 they read different halves, and the *pair* reconstructs the 2-element set `{3,4}`
 that `no_scalar_matches_chirality_split_datum` forbids any *single* scalar from
-naming. But the evidence is thinner than that makes it sound: `4₁`'s
-amphichirality collapses `dtMin` onto `dtMax`, so the entire support for a
+naming. But the evidence is thinner than that makes it sound: for `4₁` the
+same constant is read twice, so `dtMin = dtMax`, and the entire support for a
 knot-independent core is **one** observation (`S⁻(5₂) = 3`); and a rival
 hypothesis with no `𝔰𝔩₂` in it at all — the core is the `{0, g, ḡ}` triple every
 hyperbolic knot carries, i.e. `R1`'s own universal floor — reproduces every
@@ -100,8 +100,8 @@ theorem adjoint_multiplicity_free : adjointExponents.Nodup := by decide
 theorem adjoint_dim_three : adjointExponents.length = 3 := by decide
 
 /-- **The weight set is closed under negation** (`x ↔ x⁻¹`), i.e. the index set is
-bar-symmetric — the same `q ↦ q⁻¹` involution that grades the DT split in
-`ChiralityGradedCount`. -/
+bar-symmetric. This is an involution on weights. The swap of the pair `(4, 3)` in
+`ChiralityGradedCount` is a different one, and it is not the mirror image. -/
 theorem adjoint_palindromic :
     ∀ e ∈ adjointExponents, (-e) ∈ adjointExponents := by decide
 
@@ -167,40 +167,44 @@ Route A's surviving reading `R1` (`DT integer = #boundary-parabolic `SL₂(ℂ)`
 connections = A-polynomial `L`-degree`), since both hand back `3` for `4₁`. This
 part settles that, and the answer is *two-sided*.
 
-The certified chirality-split data (`FiveTwoDTSpectrumSplit`, `AomegaM2BPSCohomology`):
-`4₁` is amphichiral, so its bar-odd part vanishes and `(S⁺, S⁻) = (3, 3)`; `5₂` is
-chiral with `(S⁺, S⁻) = (4, 3)`. -/
+The data (`FiveTwoDTSpectrumSplit`, `AomegaM2BPSCohomology`) are one absolute value of a Stokes constant read
+from `S⁺` and one from `S⁻`: `(3, 3)` for `4₁` and `(4, 3)` for `5₂`.
 
-/-- The `S⁺` (bar-positive chirality) DT count. -/
+**The swap is not the mirror image.** The numbers `4` and `3` are Stokes constants of two different pairs of
+branches, and the mirror image of `5₂` exchanges neither. At `q = 0` it changes the sign of every Stokes constant
+(`QCalculus.FiveTwoStokesQSeries.fiveTwo_mirror_stokes`). The names `dtPlus`,
+`dtMinus` and "chirality count" mean only these two readings.
+-/
+
+/-- The count read from `S⁺`. -/
 def dtPlus : KKnot → Int
   | fourOne => 3
   | fiveTwo => 4
 
-/-- The `S⁻` (bar-negative chirality) DT count. Amphichirality forces
-`dtMinus 4₁ = dtPlus 4₁`. -/
+/-- The count read from `S⁻`. For `4₁` it is the same number. -/
 def dtMinus : KKnot → Int
   | fourOne => 3
   | fiveTwo => 3
 
-/-- The smaller of the two chirality counts. -/
+/-- The smaller of the two counts. -/
 def dtMin (K : KKnot) : Int := if dtPlus K ≤ dtMinus K then dtPlus K else dtMinus K
 
-/-- The larger of the two chirality counts. -/
+/-- The larger of the two counts. -/
 def dtMax (K : KKnot) : Int := if dtPlus K ≤ dtMinus K then dtMinus K else dtPlus K
 
 /-- **`R1` is the `dtMax` projection.** Route A's surviving reading assigns
-`4₁ ↦ 3`, `5₂ ↦ 4` — precisely the larger chirality count, on both knots. -/
+`4₁ ↦ 3`, `5₂ ↦ 4` — precisely the larger count, on both knots. -/
 theorem r1_is_the_dtmax_projection :
     dtMax fourOne = 3 ∧ dtMax fiveTwo = 4 := by decide
 
 /-- **`H_Ad` is the `dtMin` projection.** The knot-independent adjoint core `s(1)=3`
-equals the *smaller* chirality count on both knots. So `H_Ad` and `R1` are reading
-**different halves** of the same chirality-split datum, not the same half twice. -/
+equals the *smaller* count on both knots. So `H_Ad` and `R1` are reading
+**different halves** of the same pair, not the same half twice. -/
 theorem h_ad_is_the_dtmin_projection :
     dtMin fourOne = sAtOne ∧ dtMin fiveTwo = sAtOne := by decide
 
 /-- **Complementarity: the two projections together reconstruct the datum.** Listing
-each knot's chirality counts in increasing order gives exactly `[dtMin, dtMax]`. So
+each knot's two counts in increasing order gives exactly `[dtMin, dtMax]`. So
 the pair `(H_Ad, R1)` recovers the full set-valued DT datum for both knots. -/
 theorem min_max_pair_reconstructs_datum :
     [dtMinus fourOne, dtPlus fourOne] = [dtMin fourOne, dtMax fourOne] ∧
@@ -219,8 +223,8 @@ theorem two_scalars_name_what_one_cannot
 
 /-! ### The cost side: how thin the evidence for the core actually is -/
 
-/-- **`4₁` supplies no evidence for `H_Ad` independent of `R1`.** Amphichirality
-collapses the two projections there (`dtMin = dtMax`), while they genuinely differ at
+/-- **`4₁` supplies no evidence for `H_Ad` independent of `R1`.** The two
+projections agree there (`dtMin = dtMax`), while they genuinely differ at
 `5₂`. So the whole empirical support for "the core is knot-independently `3`" is the
 **single** observation `dtMinus 5₂ = 3`: one non-degenerate data point, not two. -/
 theorem fourone_is_a_degenerate_observation :
