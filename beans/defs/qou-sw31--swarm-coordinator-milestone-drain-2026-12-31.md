@@ -468,3 +468,10 @@ Checked by manager #2 with matrices (n = 1..5, r^2 q = 1): one V once round V_n 
 | Fine-structure notes, four follow-up pages | session_01EucfRqUgHj8WssG2gQj3in | started |
 | All particles with L, V, W | session_01EucfRm6QEdDzqJjxFoTDu5 | running |
 | Third cut | session_01EucfRoTHPt78uvVaWdj8Qg | started |
+
+## 2027-01-02 11:05Z, swarm manager #2
+
+Merged today after owner cards: #22789, #22801, #22799, #22811, #22822, #22804, #22791, #22831. Auto mode blocked one combined merge command; the owner then allowed the last three by card.
+Approved, waiting: fourth cut #22815 ("Yes, when green (Recommended)", after its last text is re-read); four instanton wordings (new small request).
+#22812: four owner answers being applied. #22805: second note, four owner questions (genus filter, what makes a fermion, block labels, name of the "knot factor"), card after the checker.
+New rule for all requests: owner-rulings.md stays as on main; the row goes into the request body under "Owner-rulings row"; the manager adds the rows in one collecting request (to do: rows of #22791, #22831, #22815, #22812).
