@@ -240,6 +240,21 @@
         "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
         "evidence": "Cold 3-RT check against QOU.Information.qGameOfLife_reversible_and_well_defined: model of a quantum universe (C, A, tau) with aether parameter q, fibre state carriers tau(S_{p_i}), Hecke invertibility of Toff_q, and non-vanishing P_{7,6}(q) for q > 0, q != 1.",
         "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
+      },
+      {
+        "field_hash": {
+          "md": "da01e6b93fd2",
+          "ts": "62cff5c1cbc7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links and the name of the model in the first sentence. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ],
     "proof-statement-integrity": [

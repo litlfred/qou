@@ -38,6 +38,21 @@
         "reviewed_tree": "a4037385c53288d8ff50cccd1fecea7a9702e66e",
         "evidence": "Read the page, its proof and the CosResummationNoGo chain side by side at db014d0fea. Corrected step of item 1: for q >= 2, z >= h >= q - 1/2 gives z - 1 >= q - 2 >= 0, and h >= 1, so alpha >= (q-2)/2, which is unbounded; correct. Lean (exists_alpha_eq) proves the stronger alpha >= q - 2, which also holds; only unboundedness is used. Intermediate values, infinitely many zeros, p = 0 and then r = 0: same argument as infinite_zeros and no_rational_eq_two_cos_alpha. Item 2: no_laurent_character_eq_two_cos_alpha with q^N r. Item 3: no_hecke_element_trace_eq through trace_rho_eq_chi21, with the same six coefficients.",
         "notes": "Lean was read, not compiled."
+      },
+      {
+        "field_hash": {
+          "md": "701ba3ad16fc",
+          "ts": "bd1fdfa4a5c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ]
   }

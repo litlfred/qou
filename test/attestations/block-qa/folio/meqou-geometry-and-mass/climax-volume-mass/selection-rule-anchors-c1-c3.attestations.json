@@ -198,6 +198,21 @@
         },
         "reviewed_tree": "6c1cdef62629496cfe0d128336d9705a41419215",
         "evidence": "Verified moved Vol 0 blocks (all 4 merge-lane change-request points + 5 Copilot review fixes + renamedFrom + exact original validation marks + scope) and repointed inbound references under 5-point move-do-not-copy conversion (PR #22336)."
+      },
+      {
+        "field_hash": {
+          "md": "5c04eb46fc4b",
+          "ts": "6fd6e4a11fcd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links and one link label. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ],
     "proof-statement-integrity": [

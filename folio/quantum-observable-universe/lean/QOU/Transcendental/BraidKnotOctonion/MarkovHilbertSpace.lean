@@ -26,12 +26,6 @@ open ComplexConjugate
 /-- The factor `q^{±1} / (q + q⁻¹)` of a letter. -/
 noncomputable def letterWeight (q : ℝ) (i : Fin 2) : ℝ := (if i = 0 then q⁻¹ else q) / (q + q⁻¹)
 
-theorem letterWeight_pos {q : ℝ} (hq : q ≠ 0) (i : Fin 2) : 0 < letterWeight q i := by
-  have h : (0 : ℝ) < q ^ 2 := by positivity
-  have h1 : letterWeight q i = (if i = 0 then 1 else q ^ 2) / (q ^ 2 + 1) := by
-    unfold letterWeight; split_ifs <;> field_simp
-  rw [h1]; split_ifs <;> positivity
-
 set_option maxHeartbeats 1000000 in
 /-- **The GNS completion of the Markov trace, every item.** `Q` is the real number `q` as a unit of `ℂ`. -/
 theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ : (Q : ℂ) = q) :
@@ -122,10 +116,15 @@ theorem markov_hilbert_space_every_item (q : ℝ) (hq : q ≠ 0) (Q : ℂˣ) (hQ
     linear_combination Q.mul_inv
   have es : ∀ x, charLim Q (q : ℂ) root (s x) = conj (charLim Q (q : ℂ) root x) :=
     charLim_star (starRingEnd ℂ) Q hc (q : ℂ) root (Complex.conj_ofReal q)
+  have lpos : ∀ i : Fin 2, 0 < letterWeight q i := fun i => by
+    have h : (0 : ℝ) < q ^ 2 := by positivity
+    have h1 : letterWeight q i = (if i = 0 then 1 else q ^ 2) / (q ^ 2 + 1) := by
+      unfold letterWeight; split_ifs <;> field_simp
+    rw [h1]; split_ifs <;> positivity
   refine ⟨s, τ,
     ⟨⟨s1, sadd, ssm, smul, sg⟩, fun s' a1 a2 a3 a4 a5 => funext (starLim_unique (starRingEnd ℂ) Q hc s' a1 a2 a3 a4 a5), ss, ?_⟩,
     ⟨tr, fun τ' h => limitTrace_unique h tr⟩,
-    ⟨charLim Q q root, charLim_gLim Q _ root, es, fun x => ?_, fun h => ?_⟩, ⟨herm, pos, letterWeight_pos hq, fun n x => ⟨?_, ?_⟩⟩,
+    ⟨charLim Q q root, charLim_gLim Q _ root, es, fun x => ?_, fun h => ?_⟩, ⟨herm, pos, lpos, fun n x => ⟨?_, ?_⟩⟩,
     fun hq2 m => ?_, ⟨null, null_iff_act Q U q' u h1 h2 hc hU hu, fun n => QOU.PhotonInaudibleTL.toTL_surjective n Q.mul_inv, ?_⟩, ?_⟩
   · rintro n _ ⟨x, rfl⟩
     change (starLim _ Q hc (ofLimₐ ℂ _ _ n x)).unop ∈ _

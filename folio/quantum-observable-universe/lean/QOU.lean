@@ -18903,6 +18903,10 @@ import MathlibExt.AlgebraicDeRhamPullback
 import QOU.Observations.SurrealBirthdayOmega
 import QOU.Transcendental.Observations.SurrealBirthdayStrata
 import QOU.Transcendental.Observations.SurrealCoefficientRings
+import QOU.Observations.SurrealStandardPartFunctor
+import MathlibExt.HopfTraceEveryItem
+import BraidKnotOctonion.BondLetterEveryItem
+import BraidKnotOctonion.TwoComponentSeifertEveryItem
 import MathlibExt.CategoryTheory.StructureConstantFunctor
 import QOU.Observations.SurrealDifferenceQuotient
 import HeckeTemperleyLieb.ConwayLinking

@@ -162,6 +162,21 @@
         },
         "reviewed_tree": "0c6915bd1af08f7da52be1a7d02712ffb6c62841",
         "evidence": "Cross-volume link/uses repointed to moved Vol 0 block (PR #22363 move-not-copy); mathematical statement and Lean theorem equivalence unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "097d282d5fb3",
+          "ts": "315139d21ce2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links and one link label. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ],
     "milnor-amalgamated-flow": [

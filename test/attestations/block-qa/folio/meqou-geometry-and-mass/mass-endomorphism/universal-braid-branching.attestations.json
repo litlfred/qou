@@ -90,6 +90,21 @@
         "reviewed_tree": "90d0b1cd3d8f7d0b0307768dc46d106ce9811a44",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 4B): lean.ref QOU.SchurWeyl.ThreeStrandCharacters.universal_braid_character (BraidKnotOctonion/ThreeStrandCharacters.lean:397-421, via SeminormalRestriction.trace_restrict) proves sorry-free over [CommRing R] (q and 1 - q^m units for m != 0) with zero branching hypothesis that for every |lambda| = n + 1 >= 3 and every b in H_3(R,q), chi(b, lambda) = f^{lambda/[3]} chi_sym + f^{lambda/[2,1]} chi_std + f^{lambda/[1^3]} chi_alt, plus all 3 table rows (4_1, Borromean, unknot)."
+      },
+      {
+        "field_hash": {
+          "md": "d94aa85c72e6",
+          "ts": "6a694b4884ce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ],
     "voice-scholarly-default": [

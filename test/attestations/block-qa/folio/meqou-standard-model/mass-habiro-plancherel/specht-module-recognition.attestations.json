@@ -40,6 +40,21 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against HeckeTemperleyLieb/SpechtRecognition.lean :: iso_specht_of_signVec_ring over [CommRing R] with IsUnit (n.factorial : R): column sign vector v with linear retraction l(v) = 1, vanishing of strictly dominating column sign vectors, and quotient map from S^mu yield S_n-equivariant isomorphism V ~= S^mu sending v to e_t.",
         "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      },
+      {
+        "field_hash": {
+          "md": "907b1d31b3c6",
+          "ts": "8fcfb5a23068"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ]
   }

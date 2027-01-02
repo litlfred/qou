@@ -86,6 +86,21 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against QCalculus.PolynomialKernel.periods_monomial over [CommRing K] [IsDomain K] with q != 0 not a root of unity: finite-rank operator periods B_n = m phi(M^n v_0) satisfying G(qx) = R(x) G(x) for R in K[x] have at most one non-zero term; q-Pochhammer counterexample stated over Frac(K).",
         "notes": "Tightened monograph .md prose to match proved [CommRing R] / minimal-axiom hypotheses (vacuum-aether Wave 4, issue #22358)."
+      },
+      {
+        "field_hash": {
+          "md": "c9ce562b1614",
+          "ts": "14e743f0ffeb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links and \"the fraction field of K\" for \"a field\" in an example. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ],
     "proof-substantive": [

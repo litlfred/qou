@@ -32,27 +32,6 @@ namespace QOU.AppendixSurreals
 
 open MathlibExt.SurrealNumbers
 
-
-/-- `1 / 2` is born on day `2`. -/
-theorem birthday_inv_two : birthday (2⁻¹ : Surreal.{u}) = 2 := by
-  have h1 : birthday (2⁻¹ : Surreal.{u}) ≤ 2 := by
-    have h := birthday_inv_two_pow_le.{u} 1
-    rw [pow_one] at h
-    exact h.trans (by norm_num)
-  refine h1.antisymm (not_lt.1 fun h => ?_)
-  have h2 : birthday (2⁻¹ : Surreal.{u}) ≤ (1 : Ordinal.{u}) := Order.lt_succ_iff.1 (by rwa [Order.succ_eq_add_one, one_add_one_eq_two])
-  have h3 : birthday (2⁻¹ : Surreal.{u}) ≤ birthday ((1 : ℕ) : Surreal.{u}) := by rw [birthday_natCast]; simpa using h2
-  have h4 := (isCut_natCast_succ.{u} 0).eq_of_birthday_le (fun _ => by rw [Nat.cast_zero]; exact inv_pos.2 two_pos) (fun j => j.elim)
-    (by rw [← Nat.cast_succ]; exact h3)
-  norm_num at h4
-
-/-- `1 + 2ε` is born after day `ω`. -/
-theorem lt_birthday_one : ω < birthday (1 + 2 * omega.{u}⁻¹) := not_le.1 fun hb => by
-  have p := posInf_inv_omega.{u}
-  have b : birthday (1 : Surreal.{u}) < ω := by rw [birthday_one]; exact one_lt_omega0
-  have h := eq_dyadic_add b (by rw [add_sub_cancel_left, two_mul]; exact p.add p) hb
-  linarith [p.1]
-
 /-- The set of the numbers born by day `ω`. -/
 def ByOmega : Set Surreal.{u} := {x | birthday x ≤ ω}
 

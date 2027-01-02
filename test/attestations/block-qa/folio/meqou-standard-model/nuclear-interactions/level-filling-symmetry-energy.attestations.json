@@ -37,6 +37,21 @@
         },
         "reviewed_tree": "57abe77998c29dc73db1f58cbef614503f2e1bbd",
         "evidence": "Only change since the last pass: link labels renamed (conj:proton-borromean-assembly -> def:, conj:pauli-ladder-fermi-spacing -> def:, conj:magic-numbers-from-q -> rem:) under the owner's 2027-01-01 relabelling (PR 22527). Statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "fab2220581d0",
+          "ts": "5bec113142cd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links and one link label. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ]
   }

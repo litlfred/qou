@@ -186,6 +186,21 @@
         },
         "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
         "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "81e03466150d",
+          "ts": "eced4ca6396f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:pr-21501-merge-carry-forward",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T17:19:54.000Z",
+        "reviewed_tree": "a81558e317152b5099148d85798f352c1f022f4a",
+        "notes": "Carried forward by the editor of PR #21501 after the merge of main, not an independent review. The text is the one whose agreement with the named Lean theorem passed on the branch (dead94eb32); the only differences are the volume prefixes of links. The displayed claims and the hypotheses are unchanged, and were read against the Lean statement again."
       }
     ],
     "milnor-amalgamated-flow": [
