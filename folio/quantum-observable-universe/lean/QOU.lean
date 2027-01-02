@@ -4980,6 +4980,7 @@ import QOU.MassTheory.A3PrecisionOrderSeparation
 import QOU.MassTheory.A3UnitsConsistency
 import QOU.MassTheory.A4PrecisionOrderSeparation
 import QOU.MassTheory.ActiveSetDominance
+import QOU.MassTheory.ActiveSetTwoRows
 import QOU.MassTheory.AdditiveCorrectionConfinement
 import QOU.MassTheory.AdditiveSignChangingTerm
 import QOU.MassTheory.AffineCumulantSecondDifference
@@ -5052,6 +5053,7 @@ import QOU.MassTheory.BindingQBesselKernel
 import QOU.MassTheory.BindingRecurrenceSpectral
 import QOU.MassTheory.BindingResidualAmplification
 import QOU.MassTheory.BindingSaturationCapA4
+import QOU.MassTheory.BindingStokesNoMorphism
 import QOU.MassTheory.BindingTauAnchorClosure
 import QOU.MassTheory.BindingWeightMarkovPinning
 import QOU.MassTheory.BlochRigidity.Algebra
@@ -17271,7 +17273,10 @@ import QOU.Core.WhiteheadTable
 import QOU.Core.FiveTwoShapes
 import QOU.MassTheory.FiveTwoShapeClass
 import QOU.MassTheory.FiveTwoGluingSolutions
+import QOU.MassTheory.HabiroDilogarithmNoSpecialisation
+import QOU.MassTheory.TraceAtRootsOfUnity
 import QOU.MassTheory.WhiteheadShapeClass
+import QOU.MassTheory.ZHabiroNoDilogarithm
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
 import QOU.Transcendental.SimplexGluing.TwoThreeMoveClass
