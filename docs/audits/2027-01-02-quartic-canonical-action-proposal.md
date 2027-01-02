@@ -102,3 +102,23 @@ No page states it in these words, and `docs/coordination/owner-rulings.md` has n
   - generic-qou-completeness (.md), which does not say that the factor 2 is the antiparticles (implicit; only the Lean file says so);
   - qou-axioms-physical-reading ("coevaluation creates the pair from the vacuum"), which is consistent with W0 but worded as creation.
 - A wording for the principle is for the owner, on a card.
+
+## 9. Is E = M ⊕ M* derived? And tr Q² under the two traces (added after the coordinator's questions)
+
+**Where the dual already enters without adding M* to E.**
+- The categorical trace of an endomorphism f of E is ev_E ∘ (f ⊗ id_{E^∨}) ∘ coev_E. The closure runs through E^∨, the return arc, which `braid-closure-physical-reading` calls "the entangled partner of its strand".
+- The state coupling pairs through the antipode: ψ*(a) = ∫_A S(ψ)·a (`def:categorical-lagrangian`). So it pairs the state with its conjugate.
+
+**Consequence.** The partner is kept by the trace closure on E = M. Putting M* into E as well counts it a second time in an ordinary trace: tr over M ⊕ M* of Q² is twice tr over M, because the dual action −Qᵗ has the same square. **So E = M ⊕ M* is not derived by the antipode. There are two readings, and they differ by a factor 2 on tr Q²:**
+- **(A)** E = M, with the partner as the return arc of the categorical trace: tr Q² = 16 (ordinary multiplicities).
+- **(B)** E = M ⊕ M*, as in the finite Hilbert space H_F of `thm:generic-qou-completeness` (a₀ = 384), with the ordinary trace: tr Q² = 32.
+
+In noncommutative geometry the redundancy of (B) is discussed in the literature as fermion doubling; that is recalled, not checked against a held source. Which reading the owner's principle intends is for the owner card.
+
+**Which trace.**
+- The completeness theorem counts states, with the ordinary trace: a₀ = 384 and Tr_gen(Y²) = 10/3 (its Lean file, line 252). Ordinary values: tr Q² = 16 on M and 32 on M ⊕ M*; tr Q = 0 on both.
+- A categorical trace needs an endomorphism of the object. Q = T₃ + Y is not one on the q-deformed doublet, because T₃ does not commute with the raising and lowering operators.
+  - What is a morphism: Y, which is a scalar on each multiplet, and the Casimir of each multiplet.
+  - So the replacement for tr Q² is tr Y² plus the invariant (Casimir) form of tr T₃². The cross term tr T₃Y is 0 per generation.
+- The categorical tr Y² per generation is (1/36)[3][2] + (4/9)[3] + (1/9)[3] + (1/4)[2] + 1, which is 10/3 at q = 1. This assumes colour and isospin are deformed with the same q. It is not evaluated at q₀.
+- The q-Casimir form of tr T₃² is not computed here.
