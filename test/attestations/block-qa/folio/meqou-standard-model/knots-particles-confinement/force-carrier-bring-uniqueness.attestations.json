@@ -164,6 +164,21 @@
         "reviewed_at": "2027-01-02T18:16:41.000Z",
         "reviewed_tree": "d87b3495cd26d296338be1643ac7ffb5b89fd328",
         "notes": "Read by the editor of PR #21501 after the merge of main, not an independent review. The statement takes the name genus-four pair and the parametrisation 2 <= m <= n, gcd 1 from main, which are the hypotheses of force_carrier_bring_every_item, and keeps the branch sentence on rank 8 over rings in which 30 is a unit, which is its last clause. Smallest genus and rank 8 of a Seifert surface are its second clause. The paragraph on crossing numbers is marked as an addition to the statement."
+      },
+      {
+        "field_hash": {
+          "md": "44f3e125af7f",
+          "ts": "997dcd5fd3f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:second-reader-formal-group-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T19:14:43.000Z",
+        "reviewed_tree": "d87b3495cd26d296338be1643ac7ffb5b89fd328",
+        "notes": "Independent reading at ca88d0946419 by the thread that proves the formal-group results, which wrote neither the page nor the Lean file: statement, proof and theorem agree. Recorded here by the editor of PR #21501; the reader's own note is on bean qou-elwn."
       }
     ],
     "proof-statement-integrity": [
