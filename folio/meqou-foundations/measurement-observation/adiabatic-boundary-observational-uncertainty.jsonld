@@ -14,7 +14,7 @@
   "kind": "theorem",
   "title": "Adiabatic switching boundary cancellation, finite-tick window saturation, and the dynamical--Berry observational uncertainty split",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/rem-two-observer-parallelogram",
     "papers/meqou-foundations/blocks/prop-sorting-color-energy"
   ],

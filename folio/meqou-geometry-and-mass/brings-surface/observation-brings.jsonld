@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/rem-two-observer-parallelogram"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "archimedean-universe",
     "observation",

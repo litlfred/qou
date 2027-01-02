@@ -1099,6 +1099,7 @@ import MathlibExt.AcyclicResolution
 import MathlibExt.AdaptedMetric
 import MathlibExt.AdicDeformation
 import MathlibExt.AdicDeformationGauge
+import MathlibExt.CategoricalObservation
 import MathlibExt.AdicDeformationOneParameter
 import MathlibExt.AdjointQuantum
 import MathlibExt.AdjointUnitary

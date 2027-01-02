@@ -14,11 +14,12 @@
   "kind": "remark",
   "title": "Observations are read out through closed diagrams",
   "uses": [
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/def-observation",
     "papers/meqou-foundations/blocks/thm-categorical-trace-properties",
     "papers/meqou-foundations/blocks/prop-closed-diagram-observer-independence"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "closure",

@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-crystal-photon-collision-invariant",
     "papers/meqou-standard-model/blocks/def-photon",
-    "papers/meqou-foundations/blocks/def-observation"
+    "papers/meqou-foundations/blocks/def-probe-increment"
   ],
   "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
   "text": "crystal-photon-collision-invariant-proof.md",

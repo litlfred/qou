@@ -36,7 +36,7 @@ $$
 
 Setting $X_2 = 0$ (or multiplying $E_+(X)E_-(X)$ directly) gives $E_+(X)E_-(X) = 4$. On $2 \times 2$ matrices, bilinearity gives $[hM_1, hM_2] = h^2[M_1, M_2]$, and $[E_{00}, E_{01}] = E_{01}$, so $[hE_{00}, hE_{01}] = h^2 E_{01}$, which vanishes if and only if $h^2 = 0$.
 
-For the two-dimensional standard representation of $H_3(q)$ ([observation](#def:observation)),
+For the two-dimensional standard representation of $H_3(q)$ ([probe increment](#def:probe-increment)),
 
 $$
   \rho(\sigma_0) \;=\;

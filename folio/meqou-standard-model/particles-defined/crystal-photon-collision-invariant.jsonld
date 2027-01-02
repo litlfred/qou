@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "A photon collision on a three-site crystal preserves a hidden $q$-tower invariant",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-standard-model/blocks/def-photon"
   ],
   "tags": [

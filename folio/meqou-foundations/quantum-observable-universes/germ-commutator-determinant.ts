@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   title: "When two observations at a point disagree",
-  uses: ["prop:germ-commutator-q-curvature", "def:observation", "rem:two-observer-parallelogram", "rem:observation-photon-probe"],
+  uses: ["prop:germ-commutator-q-curvature", "def:probe-increment", "rem:two-observer-parallelogram", "rem:observation-photon-probe"],
   proofs: ["prf:germ-commutator-determinant"],
   tags: ["observation", "q-connection", "curvature", "fermion", "hecke-algebra"],
   authorNotes: [

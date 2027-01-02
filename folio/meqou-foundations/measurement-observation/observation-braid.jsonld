@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Observation as an open map: conjugation and input",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation"
+    "papers/meqou-foundations/blocks/def-probe-increment"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "braid",

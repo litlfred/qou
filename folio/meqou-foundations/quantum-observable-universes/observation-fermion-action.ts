@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "def:observation",
+  interprets: "def:probe-increment",
   label: "rem:observation-fermion-action",
   title: "The observer acts directly on fermions via the colour fibre",
   tags: [

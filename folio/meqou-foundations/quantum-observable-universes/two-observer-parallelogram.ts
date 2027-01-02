@@ -1,12 +1,12 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "def:observation",
+  interprets: "def:probe-increment",
   label: "rem:two-observer-parallelogram",
   title: "Two-observer parallelogram",
   tags: ["observation", "uncertainty"],
   uses: [
-    "def:observation",
+    "def:probe-increment",
     "rem:observation-photon-probe",
     "def:fermion-boson-decomposition",
   ],

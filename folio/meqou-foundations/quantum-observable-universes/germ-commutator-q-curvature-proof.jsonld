@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-germ-commutator-q-curvature",
     "papers/meqou-foundations/blocks/rem-two-observer-parallelogram",
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/speculative-open-problems/blocks/def-q-flat-connection"
   ],
   "leanRef": "qou:QOU.LocalQ.germ_commutator_q_curvature",

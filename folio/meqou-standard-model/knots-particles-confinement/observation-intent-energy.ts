@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "meqou-foundations:def:observation",
+  interprets: "meqou-foundations:def:probe-increment",
   label: "rem:observation-intent-energy",
   title: "Intent and the energetic cost of observation",
   tags: [
@@ -12,7 +12,7 @@ export default remark({
     "entropy",
   ],
   uses: [
-    "meqou-foundations:def:observation",
+    "meqou-foundations:def:probe-increment",
     "def:crossing-energy",
     "meqou-foundations:prop:observation-energy",
   ],

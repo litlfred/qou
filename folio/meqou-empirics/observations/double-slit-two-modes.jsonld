@@ -15,7 +15,7 @@
   "title": "Two scattering modes and band-width anomalies",
   "uses": [
     "papers/meqou-empirics/blocks/rem-double-slit-massive-pattern",
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-standard-model/blocks/rem-knot-basis-color-content"
   ],
   "interprets": "papers/meqou-empirics/blocks/rem-double-slit-massive-pattern",

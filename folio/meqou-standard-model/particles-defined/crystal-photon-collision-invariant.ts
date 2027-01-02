@@ -9,7 +9,7 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "meqou-foundations:def:observation",
+    "meqou-foundations:def:probe-increment",
     "def:photon",
   ],
   authorNotes: [

@@ -3,8 +3,13 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
+<<<<<<<< HEAD:test/attestations/block-qa/folio/meqou-foundations/quantum-observable-universes/probe-increment.attestations.json
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/probe-increment",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/probe-increment"
+========
     "id": "folio/meqou-foundations/quantum-observable-universes/observation",
     "path": "folio/meqou-foundations/quantum-observable-universes/observation"
+>>>>>>>> origin/main:test/attestations/block-qa/folio/meqou-foundations/quantum-observable-universes/observation.attestations.json
   },
   "criteria": {
     "voice-branch-jargon": [

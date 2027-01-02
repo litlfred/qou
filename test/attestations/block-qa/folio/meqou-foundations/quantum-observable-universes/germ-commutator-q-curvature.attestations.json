@@ -374,6 +374,21 @@
         },
         "reviewed_tree": "ce290125512e15e411186b81656cba29a21abac1",
         "evidence": "Re-stamp 2027-01-01 of the third-pass verdict: since then main changed only one example, 'endomorphism-valued functions' to 'matrix-valued functions'. Statement, proof and Lean are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "09eadd9bd4bc",
+          "ts": "22eac0096c7b",
+          "lean": "6fc872fd569d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b902738c0cb833cb43ec590156f2f7c19336b17b",
+        "evidence": "Re-read 2027-01-02 against the text on main f0ecdeca4d: the only change is the name and link of the pair (w, dq), observation -> probe increment. No formula, hypothesis or conclusion changed, so the last passing comparison with the Lean statement still holds."
       }
     ],
     "proof-rater-strategy-clarity": [

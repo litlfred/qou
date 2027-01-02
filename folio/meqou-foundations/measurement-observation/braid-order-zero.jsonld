@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "At order zero in the Planck factor a braid is its permutation",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/def-quantum-planck-constant"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "cites": [
     "references/humphreys1990"
   ],

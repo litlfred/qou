@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/quantum-universes/module-connection-twist",
-    "path": "folio/meqou-foundations/quantum-universes/module-connection-twist"
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/module-connection-twist",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/module-connection-twist"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

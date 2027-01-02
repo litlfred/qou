@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Physical roles of the observation components",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/rem-observation-photon-probe"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "interpretation",

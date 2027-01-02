@@ -19,7 +19,7 @@ Standard theory predicts band widths from slit geometry alone.
 
 **Observation and coherence loss**
 
-A detector at one slit shifts the aether deformation parameter $q \mapsto q + \delta q$ via Hopf coaction ([observation](#meqou-foundations:def:observation)). The Reeb phases become incommensurate. Fringes vanish, and the single-slit pattern carries an asymmetry of order $\delta q / q$.
+A detector at one slit shifts the aether deformation parameter $q \mapsto q + \delta q$ via Hopf coaction ([probe increment](#meqou-foundations:def:probe-increment)). The Reeb phases become incommensurate. Fringes vanish, and the single-slit pattern carries an asymmetry of order $\delta q / q$.
 
 **Experimental discriminant**
 

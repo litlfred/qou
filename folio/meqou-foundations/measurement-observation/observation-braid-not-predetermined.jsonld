@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The braid is not predetermined: flow versus observation",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/def-bundle-initial-conditions"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "braid",

@@ -1,0 +1,41 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-universes/observation-calculus",
+    "path": "folio/meqou-foundations/quantum-universes/observation-calculus"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4153edc49c22",
+          "ts": "36f199737f33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "4c4337041914b44cda7d02f6414099d12ff44dc2",
+        "evidence": "Compared all six items with observation_statement. Item 6 has two conjuncts, a whole with a part and two disjoint parts with any strands left, between and right. Item 3 uses that End(1) is commutative. Item 4 states both conjugations. Same statements; the closing sentence is a reading of items 5 and 6."
+      },
+      {
+        "field_hash": {
+          "md": "39586be1ef1a",
+          "ts": "36f199737f33"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b902738c0cb833cb43ec590156f2f7c19336b17b",
+        "evidence": "Re-read 2027-01-02 item by item against observation_statement on main (Lean 4.35): items 1, 2, 3, 4 (both halves), 5 and 6 (whole and part; disjoint parts) are its conjuncts in that order, and the narrative proof uses naturality of the probe action as the Lean does. Since the last reading only symbols changed: meeting T_{X,Y} -> M_{X,Y}, unit -> emptystrand. The closing sentence on overlapping parts is a reading, not a claim of the theorem."
+      }
+    ]
+  }
+}

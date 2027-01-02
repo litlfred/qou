@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Archimedean realisation of observation",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "archimedean"

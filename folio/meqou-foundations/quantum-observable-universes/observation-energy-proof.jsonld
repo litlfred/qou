@@ -15,7 +15,7 @@
   "title": "Proof of Observation increases quantum energy and deforms the action",
   "uses": [
     "papers/meqou-foundations/blocks/prop-observation-energy",
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/def-quantum-planck-constant",
     "papers/meqou-foundations/blocks/def-categorical-action"
   ],

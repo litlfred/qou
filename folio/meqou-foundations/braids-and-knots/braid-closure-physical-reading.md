@@ -1,5 +1,5 @@
 In [braid closure and unseen subwords](#prop:closure-unseen-subword), closing a braid adds a coevaluation (cup) below each strand and an evaluation (cap) above it.
-It adds no crossing. An [observation](#def:observation) acts on a closed state by conjugation, so closure is not an observation.
+It adds no crossing. A [probe increment](#def:probe-increment) acts on a closed state by conjugation, so closure is not a probe increment.
 
 **Cups and caps as entangled pairs.** The coevaluation of $V$ is the maximally entangled vector
 $\Omega$ of [the proposition](#prop:closure-unseen-subword), item 3. With the pivotal weight

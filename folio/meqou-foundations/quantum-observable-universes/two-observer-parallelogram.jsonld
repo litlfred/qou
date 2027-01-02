@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Two-observer parallelogram",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-foundations/blocks/rem-observation-photon-probe",
     "papers/meqou-foundations/blocks/def-fermion-boson-decomposition"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "uncertainty"

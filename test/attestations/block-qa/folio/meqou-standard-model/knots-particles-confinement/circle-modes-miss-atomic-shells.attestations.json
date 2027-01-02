@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/knots-particles-confinement/circle-modes-miss-atomic-shells",
-    "path": "folio/quantum-observable-universe/knots-particles-confinement/circle-modes-miss-atomic-shells"
+    "id": "folio/meqou-standard-model/knots-particles-confinement/circle-modes-miss-atomic-shells",
+    "path": "folio/meqou-standard-model/knots-particles-confinement/circle-modes-miss-atomic-shells"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -101,6 +101,20 @@
           "id": "agent:cold-reviewer-lean-verifier",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "709472b7c9de",
+          "ts": "2a1912ee9ad2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b902738c0cb833cb43ec590156f2f7c19336b17b",
+        "evidence": "Re-read 2027-01-02 against the text on main f0ecdeca4d: the only change is the name and link of the pair (w, dq), observation -> probe increment. No formula, hypothesis or conclusion changed, so the last passing comparison with the Lean statement still holds."
       }
     ]
   }

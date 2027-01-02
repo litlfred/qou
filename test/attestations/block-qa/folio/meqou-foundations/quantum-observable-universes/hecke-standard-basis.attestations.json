@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-foundations/braids-and-knots/hecke-standard-basis",
-    "path": "folio/meqou-foundations/braids-and-knots/hecke-standard-basis"
+    "id": "folio/meqou-foundations/quantum-observable-universes/hecke-standard-basis",
+    "path": "folio/meqou-foundations/quantum-observable-universes/hecke-standard-basis"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

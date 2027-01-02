@@ -303,7 +303,7 @@ theorem coevaluation_contract_eq_iff {C : Type u}
   rw [CategoryTheory.Preadditive.comp_sub, sub_eq_zero]
 
 /-- **Observation** as a categorical endomorphism `O : A → A`.
-    LaTeX: `\label{def:observation}` -/
+    LaTeX: `\label{def:probe-increment}` -/
 structure Observation (C : Type u) [CategoryTheory.Category.{v} C]
     [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
     (fh : FrobeniusHopfData C) where

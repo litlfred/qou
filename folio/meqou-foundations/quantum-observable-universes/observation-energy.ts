@@ -10,10 +10,10 @@ export default proposition({
     "energy",
     "substrate-perturbation",
     "action",
-    "intent",
+    "probe-increment",
   ],
   uses: [
-    "def:observation",
+    "def:probe-increment",
     "def:quantum-planck-constant",
     "def:categorical-action",
   ],

@@ -12,7 +12,7 @@ $$
 
 *so $K$ annihilates every section flat in both directions.*
 
-*(b) Germ commutator. At a point $p$, let two independent [observations](#def:observation) have probe directions $w_1, w_2 \in S$ fixed by both coefficient shifts, and take the germ connection $A_i = 1 + w_i$. Then its curvature is the commutator of the observations, which is also the transport defect around the parallelogram they span:*
+*(b) Germ commutator. At a point $p$, let two independent [probe increments](#def:probe-increment) have probe directions $w_1, w_2 \in S$ fixed by both coefficient shifts, and take the germ connection $A_i = 1 + w_i$. Then its curvature is the commutator of the two directions, which is also the transport defect around the parallelogram they span:*
 
 $$
   K \;=\; [w_1,\, w_2] \;=\; F_q, \qquad F_q = (1 + w_1)(1 + w_2) - (1 + w_2)(1 + w_1).

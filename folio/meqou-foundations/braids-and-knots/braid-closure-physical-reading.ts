@@ -8,7 +8,7 @@ export default remark({
   interprets: "prop:closure-unseen-subword",
   uses: [
     "prop:closure-unseen-subword",
-    "def:observation",
+    "def:probe-increment",
   ],
   cites: ["reshetikhin-turaev1990", "komendarczyk2008"],
   tags: [

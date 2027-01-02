@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "Intent and the energetic cost of observation",
   "uses": [
-    "papers/meqou-foundations/blocks/def-observation",
+    "papers/meqou-foundations/blocks/def-probe-increment",
     "papers/meqou-standard-model/blocks/def-crossing-energy",
     "papers/meqou-foundations/blocks/prop-observation-energy"
   ],
-  "interprets": "papers/meqou-foundations/blocks/def-observation",
+  "interprets": "papers/meqou-foundations/blocks/def-probe-increment",
   "tags": [
     "observation",
     "intent",
