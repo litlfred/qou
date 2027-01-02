@@ -1,5 +1,4 @@
 {
- "scriptFile": "tube_probe.py",
  "r_s_over_R_N": "0.4641016151",
  "r_s_need_over_lambda": "0.34807621",
  "rows": {
@@ -64,5 +63,13 @@
   "S4_inside_wide_window": true
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:40.173442+00:00",
+ "scriptFile": "tube_probe.py",
+ "scriptHash": "05681cf1e566",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

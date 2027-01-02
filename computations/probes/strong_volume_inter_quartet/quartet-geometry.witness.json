@@ -1530,7 +1530,10 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "geometry of the quartet cells; reads no q0 anchor",
  "engine": "python",
+ "computedAt": "2027-01-02T09:48:47.385932+00:00",
  "scriptFile": "quartet_geometry_probe.py",
- "scriptHash": "20a4afa5619f",
- "commitSha": "3dfd92ed8229c8199392675b73db2a4a9f2caa5d"
+ "scriptHash": "f79b5bcda978",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0
 }

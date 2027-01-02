@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/homfly-skein-of-the-annulus-proof",
+    "path": "folio/meqou-foundations/braids-and-knots/homfly-skein-of-the-annulus-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9347ebe9a17e",
+          "ts": "07109269e05b",
+          "lean": "67275c8b594e",
+          "lean_statement": "f4e89ea762f3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "35a51575aa4f30f71043bc1949a387d79ed580ec",
+        "evidence": "An independent review agent compared part 2 with annulus_polynomial_turns and part 1 with morton_annulus_comm and found both true, with the same hypotheses. It found that above and below were exchanged against the formulas, two false side remarks (v = 1 or -1 at s = 1; every polynomial is the value of a link), and missing credit. All were corrected with the heights of Hadji and Morton; the credit to Hoste and Kidwell was confirmed in a survey. That the Lean model of the annulus agrees with diagrams is not proved in Lean. These corrections were not re-reviewed. The Lean was read, not rebuilt."
+      }
+    ]
+  }
+}
