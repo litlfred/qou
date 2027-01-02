@@ -170,7 +170,7 @@ theorem match_all (r : ℕ) (ν : {x : Lex (Fin (m + 1) → ℕ) // ∑ i, ofLex
       · obtain ⟨ν', h1, h2, rfl⟩ := prim_lt hμ hp
         exact ih ⟨toLex ν', h1.trans hν⟩ h2
     · refine ⟨fun hv hv0 _ _ _ _ => absurd (fun i => ?_) hdom⟩
-      exact dominant_of_generic hht hT.diag (fun i _ hm => qIntZ_ne_zero_all hT (Or.inl rfl) i hm) hv.P_v hv.E_v hv0 i
+      exact dominant_of_generic hht hT.diag (fun i _ hm => (qIntZ_ne_zero_all hT (Or.inl rfl) i hm).isUnit) hv.P_v hv.E_v hv0 i
 
 /-- **From the polynomials to every finite-dimensional module.** -/
 theorem conj_all {V W : Type u} [AddCommGroup V] [Module K V] [FiniteDimensional K V] [AddCommGroup W] [Module K W] [FiniteDimensional K W]
@@ -183,7 +183,7 @@ theorem conj_all {V W : Type u} [AddCommGroup V] [Module K V] [FiniteDimensional
   refine conj_of_prim hT cartanA_nonpos (Or.inl rfl) hq (rowSystem M) 𝒮 _ rfl hwt ht hs fun μ hμ => ?_
   obtain ⟨v, hv, hv0⟩ := (Submodule.ne_bot_iff _).1 hμ
   rw [mem_prim] at hv
-  obtain ⟨lam, rfl⟩ := exists_tot (dominant_of_generic hht hT.diag (fun i _ hm => qIntZ_ne_zero_all hT (Or.inl rfl) i hm) hv.1 hv.2 hv0)
+  obtain ⟨lam, rfl⟩ := exists_tot (dominant_of_generic hht hT.diag (fun i _ hm => (qIntZ_ne_zero_all hT (Or.inl rfl) i hm).isUnit) hv.1 hv.2 hv0)
   exact match_all hq hM 𝒮 hR _ ⟨toLex (tot lam), rfl⟩
 
 end Main

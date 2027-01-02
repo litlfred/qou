@@ -16,8 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-quantum-observable-universe",
     "papers/meqou-foundations/blocks/def-categorical-lagrangian",
-    "papers/meqou-standard-model/blocks/prop-shell-closure-stability",
-    "papers/meqou-standard-model/blocks/prop-demand-stability"
+    "papers/meqou-standard-model/blocks/prop-shell-transition-knot"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-framing-spin-orbit-belt-scale"
