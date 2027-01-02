@@ -103,4 +103,17 @@ print("genus of T(2,9) # T(2,10):", genus(2, 9) + genus(2, 10))
 
 # 5. full turns: coefficient of sigma^2 in sigma^(2n) is [n] at q^2; the smallest genus that gives [9], [10] so
 print("T(2,18), T(2,20) have genus", genus(2, 18), genus(2, 20))
+
+# 6. braid minus mirror on the two eigenvalues; full turns of N strands
+for n in range(1, 25):
+    h_n = mul({1: 1, -1: -1}, num(n))
+    assert add({n: 1}, {-n: -1}) == h_n
+    assert add({-n: (-1) ** n}, {n: -((-1) ** n)}) == {e: c * (-1) ** (n + 1) for e, c in h_n.items()}
+for N in range(2, 7):
+    for k in range(1, 7):
+        assert mul(num(N), num(k, N)) == num(N * k)
+print("full turns that fit genus 4 (N, k):",
+      [(N, max(k for k in range(1, 20) if genus(N, N * k) <= 4)) for N in range(2, 12) if genus(N, N) <= 4])
+print("genus of T(3,9):", genus(3, 9))
+assert mul(num(9), num(10, 9)) == num(90)
 print("all checks pass")

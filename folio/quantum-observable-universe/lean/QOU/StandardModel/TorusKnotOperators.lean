@@ -20,6 +20,7 @@ The braid of the torus link `T(p, n)` is `(σ₁ ⋯ σ_{p-1})^n`. Rings are com
   `(q - p) [10]/(q + p)`.
 * `genus_four_torus_links`, `genus_le_four_torus_links`: the torus links whose fibre has genus four, or
   at most four, when links with several components are counted.
+* `full_turns_genus_le_four`: how many full turns of `N` strands fit there.
 * `rotation_pow_eq_one_iff`: `T(p, n)` returns every strand to its place exactly if `p ∣ n`.
   `even_crossings`: then its number of crossings is even.
 * `hook_braid`, `hook_torus_four_not_scalar`, `hook_torus_five_not_scalar`: on the two-dimensional
@@ -140,6 +141,16 @@ theorem genus_le_four_torus_links (p n : ℕ) (hp : 2 ≤ p) (hpn : p ≤ n) :
     · interval_cases n <;> decide
     · interval_cases n <;> decide
     · decide
+
+/-- **Full turns on a fibre of genus at most four.** `k` full turns of `N` strands are `T(N, N k)`. They fit
+for two strands up to five turns, for three strands up to two, for four strands once. -/
+theorem full_turns_genus_le_four (N k : ℕ) (hN : 2 ≤ N) (hk : 1 ≤ k) :
+    (N - 1) * (N * k - 1) + 1 ≤ 2 * 4 + Nat.gcd N (N * k) ↔
+      (N = 2 ∧ k ≤ 5) ∨ (N = 3 ∧ k ≤ 2) ∨ (N = 4 ∧ k = 1) := by
+  rw [genus_le_four_torus_links N (N * k) hN (Nat.le_mul_of_pos_right N hk)]
+  constructor
+  · rintro (⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, h⟩) <;> omega
+  · rintro (⟨rfl, h⟩ | ⟨rfl, h⟩ | ⟨rfl, rfl⟩) <;> omega
 
 /-- **`T(m + 2, n)` returns every strand to its place exactly if `m + 2` divides `n`.** One factor
 `σ₁ ⋯ σ_{m+1}` moves the places by one rotation. -/

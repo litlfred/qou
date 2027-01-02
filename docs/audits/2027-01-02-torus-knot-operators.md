@@ -17,19 +17,19 @@ Question: is there a network, fixed by Bring's surface or by the datum (V, W, L)
 
 **Known before this was written:** the unweighted tree counts of the two graphs, `2²⁵ 3⁴ 5³ 7⁴` and `2²⁵ 3⁴ 5⁷` (Lean, `bring_spanningTrees`, `bringDual_spanningTrees`). So a negative outcome was to be expected.
 
-The rule was committed in 84eb147856 before the work below.
+The rule was committed in 84eb147856 before the work below. Section 5a answers a later addition: *"like total/product tubal reeb rotations per strand?"* (owner, relayed the same way).
 
 ## 2. Answer
 
 1. **Between two different strands only full turns act:** `T(2,2)`, `T(2,4)`, `T(2,6)`, ... Each of them returns both strands to their places. For three different strands it is `T(3,3)`, `T(3,6)`, ... The torus *knots*, `T(2,9)` and `T(3,5)` among them, move every strand to another place. As operators on a state they need strands of one kind.
 2. **With links counted, genus 4 has four members, not two:** `T(2,9)`, `T(2,10)`, `T(3,5)`, `T(3,6)`, with 9, 10, 10 and 12 crossings. Of these only `T(2,10)` and `T(3,6)` act between different strands. Such a torus braid always has an even number of crossings, so 9 never occurs there.
-3. **Can they account for `[9][10]`?** The two-strand links of genus 4 give `[9]` and `[10]` as values of one invariant, the Alexander polynomial at `t = −q²`. That is tidier than N76, which reads two crossing numbers. It is still a choice: nothing forces that place, the two strands, the product or the factor `q`. At the place that belongs to the crossing of the model, `t = q²`, the values are different.
+3. **Can they account for `[9][10]`?** The two-strand links of genus 4 give `[9]` and `[10]` as values of one invariant, the Alexander polynomial at `t = −q²`. That is tidier than N76, which reads two crossing numbers. They are also there as operators: a braid minus its mirror image is `h[9]` for `σ⁹`, and `±h[10]` for `σ¹⁰` (section 4). But this holds for every number of crossings. Nothing forces 9 and 10, the two strands, the product or the factor `q`, and counting full turns gives 10 and 6, not 9 (section 5a).
 4. **`[3][3][2][5]` at one `q` is not `[9][10]`.** They agree only at `q = 1`.
 5. **No network from Bring's surface gives it** under the rule of section 1. For (V, W, L) I found no network that the axioms name.
 
 So nothing here derives `1/α = q[9][10]`.
 
-## 3. Check of the nine statements sent by the swarm manager
+## 3. Check of the statements sent by the swarm manager
 
 "Confirmed" means proved or recomputed here, not taken over.
 
@@ -42,7 +42,9 @@ So nothing here derives `1/α = q[9][10]`.
 | `T(2,9)` and `T(3,5)` cannot be an exchange of whole unlike bodies | **Too strong.** `σ⁹` is a map from `X⊗Y` to `Y⊗X`, so it does exchange them. What fails: it is not an operator on `X⊗Y`, and its closure is no diagram, because one closed curve carries one kind of strand. "Unlike" means different objects. Up and down are two states of one strand `F`, and proton and neutron two states of one body; between those, all torus braids act |
 | "Knots only" is a further choice beside N76 | **No, it is inside N76,** whose text says "the two torus *knots* of genus 4". What is new: the choice of knots over links matters, since with links there are four |
 | Alexander polynomial of `T(2,n)` at `t = −q²` is `[n]`, up to a power of `q`, for even `n` too | **Confirmed; already in Lean** for all `n` (`torusAlexPoly_eval_neg_sq`). For `T(3,5)` the value is not `[10]`, and at `q = 1` it is 1 |
-| `σ¹⁰` has the coefficient `(q − 1/q)[10]/[2]`, `σ⁹` has `(q⁹ + q⁻⁹)/[2]`; operator and invariant are different sources | **The formulas are right, the conclusion is not.** Both are the Alexander polynomial, at two places (section 4) |
+| `σ¹⁰` has the coefficient `(q − 1/q)[10]/[2]`, `σ⁹` has `(q⁹ + q⁻⁹)/[2]`; operator and invariant are different sources | **The formulas are right, the conclusion is not.** Both are the Alexander polynomial, at two places (section 4). The manager corrected this point too: braid minus mirror does give `[9]` |
+| `σ⁹ − σ⁻⁹ = h[9]` as a scalar; for even `n` it is `+h[n]` on the symmetric and `−h[n]` on the antisymmetric part | **Confirmed by hand.** It is in Lean with another author, so not proved twice here (section 4) |
+| Full turns of `N` strands: fitting genus 4 gives 10 and 6, not 9 | **Confirmed** (section 5a) |
 | The sum `T(2,3)#T(2,3)#T(2,2)#T(2,5)` is the only one with determinant 90 among 66 | **Confirmed, and the bound of five factors is not needed:** of all ways to write 90 as a product only 2·3·3·5 has total genus 4. Among the 66 there are 46 different determinants, so to hit one wanted number is weak evidence |
 
 ## 4. One invariant, two places
@@ -56,6 +58,7 @@ Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t
 | an element with eigenvalues `q`, `1/q` | `q`, `1/q` | `[n]` at `q`; the Alexander polynomial at `t = −q²` |
 
 - So `[9]` at `q` is not a coefficient of powers of the crossing. It would need eigenvalues of the same sign, while the crossing has opposite signs. At `q = 1` the crossing gives 1 and 0, not 9 and 10 (Lean `crossing_is_not_qnumber`).
+- **Braid minus mirror gives `h[n]` at `q`.** On the part with eigenvalue `q` it is `qⁿ − q⁻ⁿ`. On the part with `−1/q` it is the same for odd `n`, and the opposite for even `n`. So `σ⁹ − σ⁻⁹ = h[9]` is a pure number, and `σ¹⁰ − σ⁻¹⁰` is `h[10]` with a different sign on the two parts. Lean: `sub_mul_qIntSym` (the number), and `symmetric_telescope`, `antisymmetric_telescope` in the draft `QOU/BraidsAndKnots/FoldStokesCount.lean` by another author (not landed when this was written). It needs the *difference* of a braid and its mirror, divided by `h`, and it holds for every `n`.
 - **Full turns do give q-numbers, at `q²`:** 9 and 10 full turns give `[9]` and `[10]` at `q²`. Their closures `T(2,18)` and `T(2,20)` have genus 8 and 9. This is the operator that acts between unlike strands. It does not single out 9 and 10 either.
 
 ## 5. Networks
@@ -81,6 +84,23 @@ Let an element `t` have the two eigenvalues `a` and `b`. Then `t^(n+1) = [n+1] t
 | the factor `q` | nothing found | open |
 
 *The powers of `q`.* `[3][3][2][5]` becomes `[9][10]` if the factors are taken at different powers: 3 at `q` and `q³`, and then 2 at `q` with 5 at `q²`, or 2 at `q⁵` with 5 at `q`. Exact search over powers up to 9: no others. At one `q` the top powers are `q⁹` and `q¹⁷`.
+
+## 5a. Full turns per strand
+
+`k` full turns of `N` strands are the braid `T(N, Nk)`. The number of crossings is `N(N−1)k`. The product of strands and turns is `Nk`, and `[N] · [k] at q^N = [Nk]` (Lean, already there: `qInt_mul` in `QOU/Core/QGammaTower.lean`, in the form without negative powers).
+
+Rules that come from pages, and what they return:
+
+| Rule | Returns |
+|---|---|
+| As many full turns as fit in genus 4 (the bound of the pages on Bring's surface; Lean `full_turns_genus_le_four`) | two strands: 5 turns, `T(2,10)`, `Nk = 10`. Three strands: 2 turns, `T(3,6)`, `Nk = 6`. Four strands: 1 turn, `T(4,4)`, `Nk = 4` |
+| Leptons, N5: generation `g` is `T(2,2g)` | 1, 2, 3 turns; `Nk` = 2, 4, 6 |
+| Carriers: W, Z, Higgs are `T(2,4)`, `T(2,6)`, `T(2,8)` | 2, 3, 4 turns; `Nk` = 4, 6, 8. Five turns, `T(2,10)`, has no particle on the page |
+| The full turn of a cluster read as one Reeb loop (`q-heat-kernel-peter-weyl-reeb-reading`; the page says this is not proved) | one turn; no number of turns |
+
+**The pair (9, 10) does not pass.** The only rule that returns 10 returns 6 for three strands. 9 would need three full turns of three strands, `T(3,9)`, whose fibre has genus 7. In a search of the pages for `T(3,9)`, "three full turns", turns "per strand" and the Reeb rotation I found no page with three full turns of three strands, and none with a reason to leave the surface. `T(2,9)` itself is 4½ turns: the two strands end exchanged.
+
+One turn inside another gives one q-number, `[9] · [10] at q⁹ = [90]`. Side by side they give `[9][10]`. The formula for the coupling has the second form, so the turns would have to be independent of each other.
 
 ## 6. What the book says about these knots
 
