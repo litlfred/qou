@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:39:51Z",
- "generatedBy": "preview-index.yml run 53325965448",
+ "generatedAt": "2027-01-02T16:42:54Z",
+ "generatedBy": "preview-index.yml run 53326392487",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,19 +60,58 @@
  },
  "prs": [
   {
-   "number": 22950,
-   "title": "Research notes and Lean: a bond of spin and isospin between nucleons",
-   "stage": "ready",
+   "number": 22956,
+   "title": "The knot T(3,5) is the vertex of beta decay, not a carrier of the weak force",
+   "stage": "draft",
    "labels": [],
-   "head": "58175ffc60f90b02e6ea3987409f9c64f298ba37",
-   "branch": "claude/spin-isospin-at-one-q-2027-01-02",
-   "updatedAt": "2027-01-02T16:39:06Z",
-   "createdAt": "2027-01-02T16:23:14Z",
+   "head": "35589bbc222a0b64f1baba99b9e9bc4adf9bfcd7",
+   "branch": "claude/torus-3-5-weak-vertex-2027-01-02",
+   "updatedAt": "2027-01-02T16:42:43Z",
+   "createdAt": "2027-01-02T16:30:31Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
+   "number": 21410,
+   "title": "Define network resistance without a matrix, and stability by the word",
+   "stage": "draft",
+   "labels": [],
+   "head": "aee0eee8099a9660a1c045bc22298a6f35b9a70a",
+   "branch": "claude/project-thread-iep7t7",
+   "updatedAt": "2027-01-02T16:42:14Z",
+   "createdAt": "2026-12-28T20:58:40Z",
    "author": "litlfred",
    "thread": {
     "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
    }
+  },
+  {
+   "number": 22967,
+   "title": "Volume II: correct three remarks; withdraw the phase-boundary conjecture",
+   "stage": "draft",
+   "labels": [],
+   "head": "b58da01c2110cc6827fd70a38e18c1eff7c8aa1d",
+   "branch": "claude/volume-two-remarks-and-phase-boundaries-2027-01-02",
+   "updatedAt": "2027-01-02T16:40:28Z",
+   "createdAt": "2027-01-02T16:40:28Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22966,
+   "title": "Light as a network of the charge line: sign settled, number of turns free (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "d2e5554b0ee0d19a3f1eaa8f9ac03e022d225742",
+   "branch": "claude/light-as-a-network-of-the-line-2027-01-02",
+   "updatedAt": "2027-01-02T16:39:51Z",
+   "createdAt": "2027-01-02T16:39:51Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22960,
@@ -157,18 +196,6 @@
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
    }
-  },
-  {
-   "number": 22956,
-   "title": "The knot T(3,5) is the vertex of beta decay, not a carrier of the weak force",
-   "stage": "draft",
-   "labels": [],
-   "head": "fb5248a53fcab7978e4fbc4f53e86f03528e582f",
-   "branch": "claude/torus-3-5-weak-vertex-2027-01-02",
-   "updatedAt": "2027-01-02T16:30:31Z",
-   "createdAt": "2027-01-02T16:30:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 21439,
@@ -862,21 +889,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu4LimGEftzQiY4FmVZbMGDq"
-   }
-  },
-  {
-   "number": 21410,
-   "title": "Define network resistance without a matrix, prove elimination in any order, and audit coordinates in definitions",
-   "stage": "draft",
-   "labels": [],
-   "head": "f66ec2a6e9452b385f1e46043c574852090ec439",
-   "branch": "claude/project-thread-iep7t7",
-   "updatedAt": "2026-12-29T08:28:19Z",
-   "createdAt": "2026-12-28T20:58:40Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgXU1abQTCsQYuWWw5aLzpDT"
    }
   },
   {
