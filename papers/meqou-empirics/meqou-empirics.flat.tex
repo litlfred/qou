@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
 \end{center}
 
 \vspace{0.8em}
@@ -3992,8 +3992,46 @@ The quartet cell term gives a complete quartet the difference as a cell energy $
 $2\,w_4 \;=\; (4 + 2w)\,b,$
 with $b$ the unlike pair weight and $w\,b$ the like one. The term is added to the energy in which every bond has the share $\tfrac12$, so a nucleus gains $n_q\,w_4$, and ⁴He, with one quartet, regains exactly the full share of its six bonds.
 
-The model chooses this term. It has to be a cell term and not a larger bond share, because in the bulk the ports are already spent and moving them gains too little (\hyperref[prop:quartet-weight-not-port-share]{the no-go}). This agrees with the earlier finding that the bond network alone leaves ⁴He short by a cell term. The factor one half is the classical value of the closed-loop increment (\hyperref[conj:quartet-bonds-close-loop]{closed loops}, \hyperref[prop:quartet-loop-half]{the loop bound}). Why loops should close only in a complete quartet is open.
+The model chooses this term. It has to be a cell term and not a larger bond share, because in the bulk the ports are already spent and moving them gains too little (\hyperref[prop:quartet-weight-not-port-share]{the no-go}). This agrees with the earlier finding that the bond network alone leaves ⁴He short by a cell term. The factor one half is the classical value of the closed-loop increment (\hyperref[conj:quartet-bonds-close-loop]{closed loops}, \hyperref[prop:quartet-loop-half]{the loop bound}). The full share also follows without the port cap: if a bond counts both ends and a complete quartet is read closed, \hyperref[prop:closed-quartet-share]{each of its bonds has the share $1$}, for every $q$ with $[2]_q$ regular. With the bulk share $\tfrac12$ of production, the size of the term then follows, and what is chosen is that a complete quartet inside a nucleus is read closed. Why loops should close only in a complete quartet is open.
 \end{definition}
+
+\begin{proposition}[{A bond in a closed quartet has the full share, and whether a quartet is closed is free}]
+  \label{prop:closed-quartet-share}
+  \blockannot[drafted]{prop:closed-quartet-share}{QOU.Nuclear.QuartetClosedReadout.closed_quartet_readout}{meqou-empirics/observations/closed-quartet-share.md}
+  \uses{def:bond-energy-counts-both-ends, prop:two-ended-share-half, meqou-geometry-and-mass:prop:sl4-fundamental-quartet-zero-weight-closure, meqou-standard-model:prop:bond-share-closed-strands}
+Work over a commutative ring with an invertible $q$, and let $[2]_q = q + q^{-1}$. Four strands of one two-state fibre close to the vacuum in two planar ways, which span a free module $M$ of rank $2$. Neighbouring bonds act on $M$ as $e_1, e_2, e_3$, where $e_3 = e_1$, and the other three bonds are carried past the strands between by the braids $\sigma_i = q - e_i$. A full bond is $[2]_q$ times the identity. A \emph{readout} is a linear functional on the linear maps of $M$ that is $1$ on the identity and does not change under conjugation by $\sigma_1$ and $\sigma_2$.
+
+(a) Twice a readout is the trace. So there is at most one readout when $2$ is regular.
+
+(b) Let $2$ be invertible and $[2]_q$ regular. A \emph{cell} is a set of the four spin–isospin states, and all its bonds have one share. Suppose that
+
+\begin{itemize}
+  \item a cell that is not read closed has the bulk share $u$;
+  \item only a cell of weight zero may be read closed;
+  \item if the complete quartet is read closed, the share of a bond is the sum of the occupancies at \hyperref[def:bond-energy-counts-both-ends]{its two ends}, and the occupancy at an end is the value of a readout on the bond, as a part of a full bond.
+\end{itemize}
+
+Then a bond in a complete quartet has the share $u$ or the share $1$. For every $u$ there is a model with the share $u$ and a model with the share $1$.
+
+At the bulk share $u = \tfrac12$ the step from $u$ to $1$ on six bonds, four of weight $b$ and two of weight $w\,b$, is the energy $w_4$ with $2\,w_4 = (4 + 2w)\,b$. This is \hyperref[def:quartet-cell-term]{the quartet cell term}. Given the bulk share $\tfrac12$ and the premises above, its size is therefore not a further choice. The bulk share is a separate input. If an open bond also counts both ends, with \hyperref[prop:two-ended-share-half]{the projector occupancy} at each, it is $2/[2]_q^2$. Over an ordered ring this is $\tfrac12$ only at $q^2 = 1$ and smaller otherwise, and the step is then larger than $\tfrac12$. Beyond these premises, what is chosen is that a complete quartet inside a nucleus is read closed. That the vacuum module of one fibre speaks for a cell of spin–isospin states is part of the premises.
+\end{proposition}
+
+\begin{proof}[{Proof: A bond in a closed quartet has the full share, and whether a quartet is closed is free}]
+  \label{prf:closed-quartet-share}
+  \blockannot[drafted]{prf:closed-quartet-share}{QOU.Nuclear.QuartetClosedReadout.closed_quartet_readout}{meqou-empirics/observations/closed-quartet-share-proof.md}
+  \uses{prop:closed-quartet-share, meqou-geometry-and-mass:prop:sl4-fundamental-quartet-zero-weight-closure, meqou-standard-model:prop:bond-share-closed-strands}
+Conjugation does not change a trace. The point of (a) is that on this module nothing else survives braiding.
+
+(a) Write the functional by its values on the four matrix units: $a$ and $e$ on the diagonal ones and $b$, $c$ on the other two. In the basis of the two closures $\sigma_1$ is upper triangular, with diagonal entries $-q^{-1}$ and $q$ and the entry $-1$ above them. Conjugation by $\sigma_1$ sends the matrix unit of the second diagonal place to itself plus $-q^{-1}$ in the off-diagonal place that $c$ reads. The value does not change, so $q^{-1}c = 0$ and $c = 0$. In the same way $\sigma_2$, which is lower triangular, gives $b = 0$. Conjugation by $\sigma_1$ sends the matrix unit below the diagonal to one with the diagonal entries $q$ and $-q$, and its value, now $q(a - e)$, must be $b = 0$. So $a = e$: the functional is $a$ times the trace. It is $1$ on the identity, so $2a = 1$, and twice the functional is the trace.
+
+(b) Each of the six bonds has the trace $[2]_q$. The bond $e_1$ multiplies the first closure by $[2]_q$ and sends the second to the first, and $e_2$ does the same with the roles exchanged. The other bonds are conjugates of these, so they have the same trace. Over an ordered ring this is the case of four strands of the trace of a bond. A full bond has the trace $2\,[2]_q$. So by (a) a readout gives each bond half of a full bond: the one half is one over the rank of $M$.
+
+If the complete quartet is not read closed, its share is $u$. If it is, the occupancy $s$ at an end satisfies $2s\,[2]_q = [2]_q$, hence $2s = 1$, and the two ends together give the share $1$.
+
+Both cases occur. In the first model no cell is read closed. In the second exactly the complete quartet is, which is allowed because the full cell has weight zero, and its readout is half of the trace.
+
+At $u = \tfrac12$ the six bonds gain $w_4 = (1 - \tfrac12)(4b + 2wb)$, and twice this is $(4 + 2w)\,b$.
+\end{proof}
 
 \begin{conjecture}[{A complete quartet closes its bonds' cup–caps into loops}]
   \label{conj:quartet-bonds-close-loop}
@@ -4153,8 +4191,42 @@ where $e_i$ are the levels of the well and $\widetilde E_V$ is their Strutinsky 
 
 Two pieces enter as explicit model premises: the bond range $\bar\lambda_\pi/k$ for a bond of $k$ strands, with $k = 2$ for the production strand pair, and the spin–orbit coupling $C = -(q-1)$. What is assumed beyond them is the shape of the energy itself: a single shared mean-field well, the radius law, the Fermi-gas depth and the Strutinsky average. Why radial placement and not the tetrahedral layer fold: the layer fold already builds shell closures into the placement, so a shell energy on top of it counts the shell twice; radial placement has none of its own, so the shell enters once. With no fitted parameter the well gives shell minima at $28, 50, 82, 126$ at $A = 208$, not at $40$, and $\delta B({}^{208}\mathrm{Pb}) = 9.4$ MeV, just below the literature range of $10$ to $14$ MeV. The levels are computed in floating point on a $1/12$ fm grid, an error far below the model's own.
 
-The Strutinsky average has two selected parameters, its order $4$ (the correction polynomial $\tfrac{15}{8} -\allowbreak{} \tfrac52 x^2 +\allowbreak{} \tfrac12 x^4$) and its width $6/5\,\hbar\omega$; neither is derived from QOU, so every row that rests on this conjecture stays Conditional and names them. The value does not depend on the size of the box when the well binds every nucleon. When the last proton or neutron is unbound in the well, the occupied levels are states of the box, and the value has no meaning. This conjecture is a model premise, not a statement about the algebra: the pion length, $\hbar^2/m$, the Fermi depth and the Strutinsky width enter as physical inputs, so it cannot be proved inside the corpus. The level degeneracies it uses are integer ranks, as occupation numbers must be.
+The Strutinsky average has two selected parameters, its order $4$ (the correction polynomial $\tfrac{15}{8} -\allowbreak{} \tfrac52 x^2 +\allowbreak{} \tfrac12 x^4$) and its width $6/5\,\hbar\omega$; neither is derived from QOU, and \hyperref[prop:shell-average-order-width-free]{the formalised premises do not fix them}, so every row that rests on this conjecture stays Conditional and names them. The value does not depend on the size of the box when the well binds every nucleon. When the last proton or neutron is unbound in the well, the occupied levels are states of the box, and the value has no meaning. This conjecture is a model premise, not a statement about the algebra: the pion length, $\hbar^2/m$, the Fermi depth and the Strutinsky width enter as physical inputs, so it cannot be proved inside the corpus. The level degeneracies it uses are integer ranks, as occupation numbers must be.
 \end{conjecture}
+
+\begin{proposition}[{Every order and width of a finite shell average fits the premises}]
+  \label{prop:shell-average-order-width-free}
+  \blockannot[drafted]{prop:shell-average-order-width-free}{QOU.Nuclear.SmoothingOrderWidthFree.order_width_free}{meqou-empirics/observations/shell-average-order-width-free.md}
+  \uses{conj:folded-yukawa-shell-term}
+Work over an ordered commutative ring. For a function $f$, an order $d \ge 1$ and a width $w$, let
+$A_{d,w} f\,(x) \;=\allowbreak{}\; \sum_{j=1}^{d} (-1)^{j+1} \binom{d}{j}\, f(x +\allowbreak{} j w).$
+This is a signed average of $d$ values of $f$: its weights add up to $1$. Let $L$ be any function on the ring, put in the place of the level sum and read at the nucleon number, and let $s = L - A_{d,w}L$ be the shell energy. The binding is then $B(Z,N) =\allowbreak{} B_{\mathrm{place}}(Z,N) -\allowbreak{} s(Z) -\allowbreak{} s(N)$, with a fixed placement binding $B_{\mathrm{place}}$.
+
+(a) The formalised premises of \hyperref[conj:folded-yukawa-shell-term]{the shell term} are its range, its spin–orbit coupling and the rule that the shell energy enters once. If they hold for one shell energy, they hold for every $d$, every $w$ and every $L$, with the same well depth and the same placement binding.
+
+(b) For every $w$, the average of order $d$ returns each polynomial of degree below $d$ unchanged.
+
+(c) For two different widths $w, w' \ge 0$ of one order there is an $L$ for which the two bindings differ for every nucleus. The same is true for two different orders, when the lower one has width $w > 0$.
+
+Part (a) holds because the formalised premises put no condition on the shell energy. So they do not fix the order or the width of any average, the production one included.
+
+The production average is not one of the $A_{d,w}$. It smooths in energy and not in nucleon number, and its weight is a Gaussian of width $\tfrac65\,\hbar\omega$ times a correction polynomial of degree $4$. That degree is what "order $4$" means there. Both numbers are choices of the model. A further premise that says what the smooth part of the energy is could still fix them.
+\end{proposition}
+
+\begin{proof}[{Proof: Every order and width of a finite shell average fits the premises}]
+  \label{prf:shell-average-order-width-free}
+  \blockannot[drafted]{prf:shell-average-order-width-free}{QOU.Nuclear.SmoothingOrderWidthFree.order_width_free}{meqou-empirics/observations/shell-average-order-width-free-proof.md}
+  \uses{prop:shell-average-order-width-free, conj:folded-yukawa-shell-term}
+The sum is a repeated difference in disguise. Write $\Delta_w f(x) = f(x+w) - f(x)$. Expanding $\Delta_w^d$ by the binomial theorem gives $\Delta_w^d f(x) =\allowbreak{} \sum_{j=0}^{d} (-1)^{d-j}\binom dj f(x+\allowbreak{}jw)$, and the term $j = 0$ is $(-1)^d f(x)$. Hence
+$A_{d,w} f \;=\allowbreak{}\; f -\allowbreak{} (-1)^d \Delta_w^d f, \qquad L -\allowbreak{} A_{d,w}L \;=\allowbreak{}\; (-1)^d \Delta_w^d L .$
+The shell energy is the $d$-th difference of $L$, up to sign: what is left after everything that looks like a polynomial of low degree has been taken out.
+
+(a) The premises fix the range and the coupling, and they say that the binding is the placement binding minus the shell energies of protons and neutrons. They put no condition on the shell energy. So any shell energy can be put in, with the binding it gives.
+
+(b) Each difference lowers the degree of a polynomial by at least one, whatever the step is. After $d$ differences a polynomial of degree below $d$ is zero, so the average returns it unchanged.
+
+(c) Take $L(n) = n^d$. One difference turns a leading term $c\,x^k$ into $k\,w\,c\,x^{k-1}$, so after $d$ differences only a constant is left, $\Delta_w^d\, x^d = d!\, w^d$. The shell energy is then the same constant $(-1)^d d!\, w^d$ for every number of nucleons, and the shell part of the binding is minus twice it. In an ordered ring $2\,d!$ is not zero and can be cancelled. Two nonnegative widths with the same $d$-th power are equal, so different widths give different bindings. For two orders $d < d'$ use the same $L$. By (b) the order $d'$ gives shell energy zero, while the order $d$ gives $(-1)^d d!\, w^d$, which is not zero for $w > 0$.
+\end{proof}
 
 \begin{proposition}[{The folded Yukawa profile is continuously differentiable and keeps the volume of the ball}]
   \label{prop:folded-yukawa-well-volume-and-matching}
@@ -4690,7 +4762,7 @@ This section uses \emph{Braids and Knots}, \emph{Particles}, \emph{Knots, Partic
 
 The third group answers three questions: how a nucleon shares its bonds, how the β-decay functional is built, and how lepton and proton masses relate to volumes.
 
-\textbf{Bonds.} \hyperref[conj:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[def:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
+\textbf{Bonds.} \hyperref[def:per-nucleon-port-budget]{The per-nucleon port budget} caps each nucleon at three bonds' worth. Its rival, \hyperref[def:bond-share-is-contact-count]{contact-count sharing}, is stated beside it. The tree-versus-cycle proposition, proved for any Markov trace, shows that only cycles change the bond factor. \hyperref[conj:hbar-derivative-reading]{The $\hbar$-derivative reading} of Kashaev's sequence is stated with them; the mass of a fixed braid does not have it.
 
 \textbf{β decay.} The decay functional and the nucleon elements are definitions, and \hyperref[rem:np-split-galois-pairing]{the Galois pairing} computes their weight traces. Two conjectures follow: \hyperref[conj:weak-amplitude-weight-trace]{the weight-trace amplitude} says how $Q_\beta$ is read from them, and \hyperref[conj:gibbs-vertex-state]{the Gibbs vertex state} says which state the weak vertex is in. \hyperref[def:em-coupling-form-b-additive]{Form B} is a definition, the zero-defect truncation for $\alpha_{\mathrm{EM}}$, and \hyperref[prop:form-b-two-loop-exclusive]{it excludes the two-loop conjecture}.
 
@@ -4711,14 +4783,14 @@ Take weights in a totally ordered commutative ring, in which a product of positi
 In the complete bipartite graph with parts of size $d'$ and $d$, each node of the first part has degree $d$ and all its neighbours have degree $d'$. Its total is $d\,w(d, d')$, so the condition is necessary. It is sufficient because a node of degree $d$ has $d$ bonds, each of weight at most $\beta/d$, and a node with no bonds has total $0 \le \beta$. For a symmetric rule the condition, read from both ends, bounds $w(d, d')$ by $\beta/d$ and by $\beta/d'$. Together with $w \le 1$ this is the min rule, which satisfies the condition itself.
 \end{proof}
 
-\begin{conjecture}[{Per-nucleon port budget of the binding network}]
-  \label{conj:per-nucleon-port-budget}
-  \blockannot[drafted]{conj:per-nucleon-port-budget}{QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget}{meqou-empirics/observations/per-nucleon-port-budget.md}
+\begin{definition}[{Per-nucleon port budget of the binding network}]
+  \label{def:per-nucleon-port-budget}
+  \blockannot[drafted]{def:per-nucleon-port-budget}{QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget}{meqou-empirics/observations/per-nucleon-port-budget.md}
   \uses{prop:min-rule-largest-local-budget}
 Each nucleon has three conjugate strand-pair ports and hands out at most three bonds' worth: a nucleon of degree $d$ has share $\min(1, 3/d)$, and a simplex of the binding network carries the \textbf{smallest} of its vertices' shares.
 
-The three ports are proved (the $(3,3)$ density web). For bonds, the minimum is \hyperref[prop:min-rule-largest-local-budget]{the largest symmetric rule with weights at most one} that depends only on the two degrees and keeps every nucleon within its budget in every network. What is not derived is that bonds follow the largest such rule. Production instead uses the geometric mean, which keeps only the total bound $3A/2$ and lets a surface-adjacent nucleon hand out up to $3.98$ (A = 12). The binding row on this rule, a Conditional row, is more faithful to the colour-port count and has a mean error of about 44 \% against production's 31 \% on the same Coulomb term.
-\end{conjecture}
+The three ports are proved (the $(3,3)$ density web). For bonds, the minimum is \hyperref[prop:min-rule-largest-local-budget]{the largest symmetric rule with weights at most one} that depends only on the two degrees and keeps every nucleon within its budget in every network. The choice made here is that bonds follow the largest such rule; that is not derived. Production instead uses the geometric mean, which keeps only the total bound $3A/2$ and lets a surface-adjacent nucleon hand out up to $3.98$ (A = 12).
+\end{definition}
 
 \begin{definition}[{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}]
   \label{def:bond-share-is-contact-count}
@@ -5292,7 +5364,7 @@ This section uses \emph{Knots, Particles, and Confinement} and \emph{Nuclear Int
 
 The last group of conditional hypotheses concerns small effects: the neutron–proton mass split, the binding of the deuteron, and radiative corrections to decay rates.
 
-Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[def:cottingham-np-split]{The Cottingham split} is a definition on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Two rival statements give the deuteron binding: \hyperref[conj:ruled-trace-deuteron-bond]{the ruled-trace bond} and \hyperref[conj:deuteron-counit-skein-binding]{the counit skein}. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
+Three identifications read proved ring identities as statements about isospin breaking: \hyperref[ident:type-b-higgs-pole-split]{the Type-B pole split}, \hyperref[ident:borromean-diquark-quadrupole-split]{the Borromean diquark quadrupole}, and \hyperref[ident:cabibbo-flavor-breaking-and-exchange-moment]{Cabibbo flavour breaking with the exchange moment}. \hyperref[def:cottingham-np-split]{The Cottingham split} is a definition on the same pole element. \hyperref[conj:baryon-number-superselection]{Baryon-number superselection} states why the proton cannot decay. Two rival statements give the deuteron binding: \hyperref[def:ruled-trace-deuteron-bond]{the ruled-trace bond} and \hyperref[def:deuteron-counit-skein-binding]{the counit skein}. They are not ranked by their residuals. \hyperref[conj:seifert-gram-jacobian]{The Seifert Gram Jacobian} and the uniform FCC charge sphere, a choice of the model, supply the remaining geometric factors.
 
 The decay-rate assumptions close the group: \hyperref[def:alpha-preformation-unity]{unit α preformation} in ${}^8\mathrm{Be}$, \hyperref[rem:neutron-outer-radiative-dressing]{Sirlin's outer dressing} of the neutron-decay electron, \hyperref[def:beta-transfer-matrix-per-quark-scale]{the transfer-matrix scale per crossing of the electron word}, \hyperref[rem:fcc-gamow-teller-halflife-selection]{Gamow–Teller selection}, and \hyperref[rem:inner-gamma-w-radiative-box-beta-shift]{the inner $\gamma W$ box}.
 
@@ -5369,29 +5441,29 @@ Under the conjecture no allowed channel lies below the proton, so its open-chann
 Exact conservation of $B$ is not assumed. In the Standard Model it fails: the electroweak anomaly allows transitions with $\Delta B = \Delta L = N_g$ ('t Hooft 1976), so only $B$ modulo $N_g$ is exact. The other states with $B \equiv 1 \pmod 3$ have $B = -2$ or $B = 4$ so they carry at least two baryons or antibaryons.
 \end{conjecture}
 
-\begin{conjecture}[{The ruled-trace deuteron bond}]
-  \label{conj:ruled-trace-deuteron-bond}
-  \blockannot[drafted]{conj:ruled-trace-deuteron-bond}{QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond}{meqou-empirics/observations/ruled-trace-deuteron-bond.md}
+\begin{definition}[{The ruled-trace deuteron bond}]
+  \label{def:ruled-trace-deuteron-bond}
+  \blockannot[drafted]{def:ruled-trace-deuteron-bond}{QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond}{meqou-empirics/observations/ruled-trace-deuteron-bond.md}
 The γγ bond between two nucleons is the braid word $V(2)^3 = (\sigma_2\sigma_3^{-1})^3$, and the binding of the bonded pair is its two-row Markov trace ($z = q^3/(q^2+1)$) times the tower energy factor.
 
 The word was picked by the cheapest-passing rule and the tower factor was ruled; neither is derived. The $p = n$ cell does not resolve flavour.
-\textbf{Conjecture.} The deuteron binding is $B_2 =\allowbreak{} U \cdot \log\bigl(\vert \mathrm{tr}\,M_{\mathrm{free}}\vert /\vert \mathrm{tr}\,M_{\mathrm{atom}}\vert \bigr)$ on the canonical lossless trace, with the γγ bond $V(2)^{\otimes 3}$ and the ruled tower unit $U =\allowbreak{} E_0 =\allowbreak{} m_e/\bigl(q(q-\allowbreak{}1)\bigr)/(1-\allowbreak{}\hbar_q^2)$.
+The deuteron binding is taken to be $B_2 =\allowbreak{} U \cdot \log\bigl(\vert \mathrm{tr}\,M_{\mathrm{free}}\vert /\vert \mathrm{tr}\,M_{\mathrm{atom}}\vert \bigr)$ on the canonical lossless trace, with the γγ bond $V(2)^{\otimes 3}$ and the ruled tower unit $U =\allowbreak{} E_0 =\allowbreak{} m_e/\bigl(q(q-\allowbreak{}1)\bigr)/(1-\allowbreak{}\hbar_q^2)$.
 
-Two choices are hypotheses: the bond $V(2)^{\otimes3}$ was picked as the cheapest that passes, not by the binding, and the tower unit $E_0$ is ruled, not derived. The adopted energy unit is $m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$ (U-1), with $E_0$ kept as a backup. The two units differ by the proved factor $q(q+1)/(q^4+1)$, so this row is stated here on its original unit and is stale until it is re-run on U-1. In this cell $p = n$, so flavour is not resolved.
-\end{conjecture}
+Two choices enter: the bond $V(2)^{\otimes3}$ was picked as the cheapest that passes, not by the binding, and the tower unit $E_0$ is ruled, not derived. The adopted energy unit is $m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$ (U-1), with $E_0$ kept as a backup. The two units differ by the proved factor $q(q+1)/(q^4+1)$, so this row is stated here on its original unit and is stale until it is re-run on U-1. In this cell $p = n$, so flavour is not resolved.
+\end{definition}
 
-\begin{conjecture}[{Deuteron binding on the counit skein}]
-  \label{conj:deuteron-counit-skein-binding}
-  \blockannot[drafted]{conj:deuteron-counit-skein-binding}{QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding}{meqou-empirics/observations/deuteron-counit-skein-binding.md}
+\begin{definition}[{Deuteron binding on the counit skein}]
+  \label{def:deuteron-counit-skein-binding}
+  \blockannot[drafted]{def:deuteron-counit-skein-binding}{QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding}{meqou-empirics/observations/deuteron-counit-skein-binding.md}
 The deuteron binding is the bar-even part of the rotational tier with the counit skein carried through the whole channel word $\sigma^3$:
 \[
 B_d \;=\; \frac{m_e}{3}\,[3]_q[4]_q\;\nabla_{3_1}(q - q^{-1}) \;=\; \frac{m_e}{3}\,[3]_q[4]_q\,\bigl(q^2 - 1 + q^{-2}\bigr).
 \]
 
-Everything after the hypothesis is proved. In the Hecke algebra $\sigma^2 = h\sigma + 1$, $h = q - q^{-1}$, the word resolves as $\sigma^3 = h + (1 + h^2)\,\sigma$, and $1 + h^2$ is the Conway polynomial of the trefoil, so the quadratic coefficient is exactly $1$ with no higher terms. The resolution passes through the centre average $E_Z$, and it is the bar-even part of every Markov trace whose parameter is bar-invariant. The hypothesis is the step from the first-order rotational tier, which keeps only the linear counit, to the whole word. The large-colour reading $E^+/\nabla_{3_1}$ is the recorded alternative.
+Everything after the choice is proved. In the Hecke algebra $\sigma^2 = h\sigma + 1$, $h = q - q^{-1}$, the word resolves as $\sigma^3 = h + (1 + h^2)\,\sigma$, and $1 + h^2$ is the Conway polynomial of the trefoil, so the quadratic coefficient is exactly $1$ with no higher terms. The resolution passes through the centre average $E_Z$, and it is the bar-even part of every Markov trace whose parameter is bar-invariant. The choice is the step from the first-order rotational tier, which keeps only the linear counit, to the whole word. The large-colour reading $E^+/\nabla_{3_1}$ is the recorded alternative.
 
-\emph{Two-row Markov trace.} Under the two-row Markov trace ($\operatorname{tr}1 = 1$, $\operatorname{tr}\sigma =\allowbreak{} z =\allowbreak{} q^3/(q^2+\allowbreak{}1)$) the skein gives $\operatorname{tr}(\sigma^3)/\operatorname{tr}\sigma =\allowbreak{} h\,\delta_M +\allowbreak{} \nabla_{3_1}(h)$, where $h\cdot 1$ closes to the split two-component unlink (two unbound nucleons) with loop value $\delta_M = 1/z$, and $\nabla_{3_1}(h)\,\sigma$ closes to the connected one-crossing channel. The binding is the connected part: removing the split channel leaves $\nabla_{3_1}(h)$, for every Markov parameter, $z = q^3/(q^2+1)$ included. The hypothesis of this conjecture is that binding counts the connected channel only. With the Markov framing factor $\lambda_M = q^{-4}$ the full framed link invariant is the Jones polynomial $q^{-2} + q^{-6} - q^{-8}$; $\nabla_{3_1}$ is the same HOMFLY-PT polynomial at $a = 1$.
-\end{conjecture}
+\emph{Two-row Markov trace.} Under the two-row Markov trace ($\operatorname{tr}1 = 1$, $\operatorname{tr}\sigma =\allowbreak{} z =\allowbreak{} q^3/(q^2+\allowbreak{}1)$) the skein gives $\operatorname{tr}(\sigma^3)/\operatorname{tr}\sigma =\allowbreak{} h\,\delta_M +\allowbreak{} \nabla_{3_1}(h)$, where $h\cdot 1$ closes to the split two-component unlink (two unbound nucleons) with loop value $\delta_M = 1/z$, and $\nabla_{3_1}(h)\,\sigma$ closes to the connected one-crossing channel. The binding is the connected part: removing the split channel leaves $\nabla_{3_1}(h)$, for every Markov parameter, $z = q^3/(q^2+1)$ included. The choice made here is that binding counts the connected channel only. With the Markov framing factor $\lambda_M = q^{-4}$ the full framed link invariant is the Jones polynomial $q^{-2} + q^{-6} - q^{-8}$; $\nabla_{3_1}$ is the same HOMFLY-PT polynomial at $a = 1$.
+\end{definition}
 
 \begin{conjecture}[{Seifert pairing as the Chern–Simons Gram Jacobian}]
   \label{conj:seifert-gram-jacobian}
@@ -5906,11 +5978,11 @@ At the rung the coefficient of $y_t^2$ in the running of $y_b/y_\tau$ changes fr
 \begin{definition}[{Pion length maps for scattering, polarizabilities and deconfinement}]
   \label{def:pion-length-scale-maps}
   \blockannot[drafted]{def:pion-length-scale-maps}{QOU.PionLengthScaleMaps}{meqou-empirics/observations/pion-length-scale-maps.md}
-  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-standard-model:def:borromean-baryon, meqou-foundations:def:aether-parameter, conj:deuteron-counit-skein-binding, def:pion-exchange-magnetic-shift}
+  \uses{meqou-standard-model:thm:miyazawa-mec-twostage-mb-and-cat6-pion-scales, meqou-standard-model:def:borromean-baryon, meqou-foundations:def:aether-parameter, def:deuteron-counit-skein-binding, def:pion-exchange-magnetic-shift}
 The model gives its dimensionless network numbers a length or an energy through the pion, $\bar\lambda_\pi =\allowbreak{} \hbar c/m_{\pi^\pm}$. Let $D_\infty$ and $\alpha_{\mathrm{SM}}$ be the numbers $D_\infty = (2q^2+1)^2/\Delta(q)$ and $\alpha_{\mathrm{SM}} =\allowbreak{} \bigl((2q^2+\allowbreak{}1)/(q(q^2+\allowbreak{}1))\bigr)^2$ of the grounded Borromean network with $\Delta(q) = q(q^2+1)(3q^2+1)$, and $\gamma = (1 + q^{-1})/2$, all at the deformation parameter $q = q_0$. Where two values are listed, both are computed and neither is selected.
 
 \begin{enumerate}
-  \item \emph{Two nucleons, spin one.} With \hyperref[conj:deuteron-counit-skein-binding]{the deuteron binding energy} $B_d$ and $\gamma_d = \sqrt{m_p B_d}/\hbar c$, the scattering length is
+  \item \emph{Two nucleons, spin one.} With \hyperref[def:deuteron-counit-skein-binding]{the deuteron binding energy} $B_d$ and $\gamma_d = \sqrt{m_p B_d}/\hbar c$, the scattering length is
 $a_t =\allowbreak{} \frac{1}{\gamma_d\,(1 - \tfrac12\gamma_d r)}, \qquad r \in \bigl\{\tfrac65\bar\lambda_\pi,\; \tfrac65 D_\infty\bar\lambda_\pi\bigr\}.$
   \item \emph{Two nucleons, spin zero.} The scattering length is $a_s =\allowbreak{} -\bar\lambda_\pi/\bigl(2(D_\infty -\allowbreak{} 1)\bigr)$, or the same divided by $\gamma$. The energy at which the phase shift changes sign is $E_{\mathrm{lab}} =\allowbreak{} \alpha_{\mathrm{SM}}\,m_{\pi^\pm}$, or the same times $\gamma^2$.
   \item \emph{Polarizabilities of the proton.} The electric one is
@@ -8741,7 +8813,7 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (25 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (28 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:bond-energy-counts-both-ends]{A bond's energy counts both of its ends}\dotfill\ref{def:bond-energy-counts-both-ends}, p.\,\pageref{def:bond-energy-counts-both-ends}\,\folioleanhref{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{$\forall$}\par
@@ -8757,6 +8829,8 @@ Every definition in the text, alphabetically (25 entries). Each term links to it
 \hangindent=1em\hyperref[def:cs-gram-determinant-ratio]{Chern--Simons Gram-determinant ratio $\kappa$}\dotfill\ref{def:cs-gram-determinant-ratio}, p.\,\pageref{def:cs-gram-determinant-ratio}\,\folioleanhref{QOU.Archimedean.csGramDetRatio}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-h]{Coulomb radius law H: one density, read by its second moment}\dotfill\ref{def:coulomb-radius-law-h}, p.\,\pageref{def:coulomb-radius-law-h}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawH}{$\forall$}\par
 \hangindent=1em\hyperref[def:coulomb-radius-law-l2]{Coulomb radius law L2: a linear skin}\dotfill\ref{def:coulomb-radius-law-l2}, p.\,\pageref{def:coulomb-radius-law-l2}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.CoulombRadiusLawL2}{$\forall$}\par
+\par\medskip{\bfseries D}\par\nopagebreak
+\hangindent=1em\hyperref[def:deuteron-counit-skein-binding]{Deuteron binding on the counit skein}\dotfill\ref{def:deuteron-counit-skein-binding}, p.\,\pageref{def:deuteron-counit-skein-binding}\,\folioleanhref{QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding}{$\forall$}\par
 \par\medskip{\bfseries E}\par\nopagebreak
 \hangindent=1em\hyperref[def:edge-share-markov-power-uncapped]{Edge share as an uncapped Markov power of completed cells}\dotfill\ref{def:edge-share-markov-power-uncapped}, p.\,\pageref{def:edge-share-markov-power-uncapped}\,\folioleanhref{QOU.Nuclear.EdgeShareIsMarkovPowerOfCellsUncapped}{$\forall$}\par
 \par\medskip{\bfseries F}\par\nopagebreak
@@ -8766,6 +8840,7 @@ Every definition in the text, alphabetically (25 entries). Each term links to it
 \hangindent=1em\hyperref[def:lepton-equipartition]{Lepton equipartition}\dotfill\ref{def:lepton-equipartition}, p.\,\pageref{def:lepton-equipartition}\,\folioleanhref{QOU.MassTheory.LeptonReading.KoideBalance}{$\forall$}\par
 \hangindent=1em\hyperref[def:muon-lepton-relation]{Lepton relation for the muon mass}\dotfill\ref{def:muon-lepton-relation}, p.\,\pageref{def:muon-lepton-relation}\,\folioleanhref{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{$\forall$}\par
 \par\medskip{\bfseries P}\par\nopagebreak
+\hangindent=1em\hyperref[def:per-nucleon-port-budget]{Per-nucleon port budget of the binding network}\dotfill\ref{def:per-nucleon-port-budget}, p.\,\pageref{def:per-nucleon-port-budget}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.PerNucleonPortBudget}{$\forall$}\par
 \hangindent=1em\hyperref[def:pion-length-scale-maps]{Pion length maps for scattering, polarizabilities and deconfinement}\dotfill\ref{def:pion-length-scale-maps}, p.\,\pageref{def:pion-length-scale-maps}\par
 \par\medskip{\bfseries R}\par\nopagebreak
 \hangindent=1em\hyperref[def:weak-axial-cabibbo-cayley]{Reflection-depleted axial coupling and the Cayley Cabibbo weight (a choice of the model)}\dotfill\ref{def:weak-axial-cabibbo-cayley}, p.\,\pageref{def:weak-axial-cabibbo-cayley}\,\folioleanhref{QOU.StandardModel.WeakAxialAndCabibboCayleyClass}{$\forall$}\par
@@ -8776,6 +8851,7 @@ Every definition in the text, alphabetically (25 entries). Each term links to it
 \hangindent=1em\hyperref[def:coulomb-cell-fibre-steps]{The Coulomb cell of the nuclear charge radius}\dotfill\ref{def:coulomb-cell-fibre-steps}, p.\,\pageref{def:coulomb-cell-fibre-steps}\,\folioleanhref{QOU.Nuclear.CoulombCellFibreSteps.CellFibreSteps}{$\forall$}\par
 \hangindent=1em\hyperref[def:second-doublet-threshold]{The decoupling rung of the second Higgs doublet}\dotfill\ref{def:second-doublet-threshold}, p.\,\pageref{def:second-doublet-threshold}\par
 \hangindent=1em\hyperref[def:quartet-cell-term]{The quartet cell term: half the bond energy of a complete quartet}\dotfill\ref{def:quartet-cell-term}, p.\,\pageref{def:quartet-cell-term}\,\folioleanhref{QOU.Nuclear.QuartetK4Share.QuartetCellTerm}{$\forall$}\par
+\hangindent=1em\hyperref[def:ruled-trace-deuteron-bond]{The ruled-trace deuteron bond}\dotfill\ref{def:ruled-trace-deuteron-bond}, p.\,\pageref{def:ruled-trace-deuteron-bond}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond}{$\forall$}\par
 \hangindent=1em\hyperref[def:pion-exchange-magnetic-shift]{Two-body pion-exchange shift of the isovector magnetic element}\dotfill\ref{def:pion-exchange-magnetic-shift}, p.\,\pageref{def:pion-exchange-magnetic-shift}\par
 \hangindent=1em\hyperref[def:cottingham-np-split]{Two-scale Type-B $(3, 1)$ strong character split and dispersive Cottingham electromagnetic self-energy for the nucleon mass difference (a choice of the model)}\dotfill\ref{def:cottingham-np-split}, p.\,\pageref{def:cottingham-np-split}\,\folioleanhref{QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.CottinghamTypeBNucleonSplitClass}{$\forall$}\par
 \end{multicols}

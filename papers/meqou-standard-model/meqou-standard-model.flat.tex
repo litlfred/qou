@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/426d0cd4fe56bed486c43e9eef50d0c35e84d772}{\texttt{426d0cd4f}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1795,7 +1795,7 @@ Item 3 is cancellation. With $I = 1$, the hypothesis reads $2\alpha \cdot (2\pi\
   \label{def:labelled-mass-trace}
   \blockannot[drafted]{def:labelled-mass-trace}{QOU.MassTheory.LabelledMassTrace.labelledMass}{meqou-standard-model/particles-defined/labelled-mass-trace.md}
   \uses{meqou-geometry-and-mass:def:mass-identity, meqou-foundations:sec:introduction-named-choices, meqou-foundations:prop:transcription-fibre-rank-two, def:nuclear-isospin, def:up-quark, def:down-quark, def:antiparticle}
-Let each strand of a braid word carry a label $X \boxtimes Y$ in the Deligne product $\mathcal C_{\mathrm{colour}} \boxtimes \mathcal C_{\mathrm{weak}}$ of the ribbon categories of $U_q(\mathfrak{sl}_3)$ and $U_q(\mathfrak{sl}_2)$: a lepton strand is $\emptystrand \boxtimes V$, a quark strand $W \boxtimes F$, an antiquark strand $\overline W \boxtimes F$, and a $W$ or $Z$ boson strand $\emptystrand \boxtimes (V \otimes V^*)$, where $V$ and $W$ are the fundamental modules and $F$ is the second copy of $V$ that carries the \hyperref[def:nuclear-isospin]{flavour weight} of a quark. The factor $F$ of a quark strand carries one of its two weights $f = \pm\tfrac12$, and its rank is two like that of $V$ (rank two): in the first generation these are the \hyperref[def:up-quark]{up} and \hyperref[def:down-quark]{down} quarks, and an antiquark strand is the dual strand and carries the dual weight (\hyperref[def:antiparticle]{antiparticle}). This strand labelling absorbs former named choice N9; that each constituent is one strand is the constituent rule N26 (named choices). The \textbf{\defterm{labelled-mass-trace}{labelled mass}} of a labelled word $\beta$ is the Reshetikhin–Turaev invariant of its labelled closure. Because the invariant of a Deligne product factorises, it is
+Let each strand of a braid word carry a label $X \boxtimes Y$ in the Deligne product $\mathcal C_{\mathrm{colour}} \boxtimes \mathcal C_{\mathrm{weak}}$ of the ribbon categories of $U_q(\mathfrak{sl}_3)$ and $U_q(\mathfrak{sl}_2)$: a lepton strand is $\emptystrand \boxtimes V$, a quark strand $W \boxtimes F$, an antiquark strand $\overline W \boxtimes F$, and a $W$ or $Z$ boson strand $\emptystrand \boxtimes (V \otimes V^*)$, where $V$ and $W$ are the fundamental modules and $F$ is the second copy of $V$ that carries the \hyperref[def:nuclear-isospin]{flavour weight} of a quark. The factor $F$ of a quark strand carries one of its two weights $f = \pm\tfrac12$, and its rank is two like that of $V$ (rank two): in the first generation these are the \hyperref[def:up-quark]{up} and \hyperref[def:down-quark]{down} quarks, and an antiquark strand is the dual strand and carries the dual weight (\hyperref[def:antiparticle]{antiparticle}). This strand labelling absorbs former named choice N9; that each constituent is one strand is the constituent rule N26 (named choices). The \textbf{\defterm{labelled-mass-trace}{labelled mass}} of a labelled word $\beta$ is the Reshetikhin–Turaev invariant of its labelled closure, with the projector onto the chosen colour singlet inserted on the colour strands, and with the factor of the second label corrected for framing and divided by one vacuum loop $[2]$ for each component, a strand $V \otimes V^*$ counting as its $2$-cable. Because the invariant of a Deligne product factorises, it is
 \[
   \mathfrak m_{\mathrm{lab}}(\beta) = F_{\mathrm{colour}}(\beta)\cdot \mathfrak m_{\mathrm{weak}}(\beta),
 \]
@@ -2100,7 +2100,7 @@ Let $V$ be the weak doublet, the fundamental module of $U_q(\mathfrak{sl}_2)$ wh
 
 \textbf{How it meets weak isospin.} On a left-handed quark a linear isomorphism $\iota \colon V \to F$ keeps the weight, so $f = T_3$. A right-handed quark has $T_3 = 0$ and keeps its $f$. In both cases the charge above is $T_3 + Y$, with $Y$ the \hyperref[sec:sm-og-hypercharge]{weak hypercharge}. When a $W$ boson changes $T_3$ of a left-handed quark by one, $\iota$ changes $f$ by one, and a down-type quark becomes an up-type quark.
 
-\textbf{What is chosen.} That $F$ is a separate label and that its rank is two are the named choice N71 (named choices). The weight is not chosen: it is $f = Q - B/2$ with $Q = T_3 + Y$. A left-handed quark has $Y = B/2$, so there $f = T_3$ and $\iota$ keeps the weight. The map $\iota$ is not assumed to respect crossings.
+\textbf{What S1 supplies, and what is chosen.} $F$ is not a fourth strand of the model. \hyperref[def:standard-model]{Axiom S1} supplies the weight $f$ (\hyperref[cor:sm-flavour-weight]{for all sixteen states}, for the quarks). On the left-handed quarks, where $V$ has one filled state, $f = T_3$. The states with $V$ empty or full are the left-handed antiparticles, with $f = -\tfrac12$ and $+\tfrac12$. A right-handed quark is the dual of one of them and has the opposite $f$. What is chosen is to keep the two values of $f$ as a separate label $F$ of rank two next to the colour $W$. This is the named choice N71 (named choices). On the states where $V$ is empty or full, the operators that exchange empty and full satisfy the relations of $U_p(\mathfrak{sl}_2)$ for every unit $p$, so these relations do not give $F$ a value of $p$; the choice below does. They change the charge by $2y$. When $y \neq 0$ and charge is conserved, they are not processes of the model. The weight is not chosen: it is $f = Q - B/2$ with $Q = T_3 + Y$. A left-handed quark has $Y = B/2$, so there $f = T_3$ and $\iota$ keeps the weight. The map $\iota$ is not assumed to respect crossings.
 
 \textbf{How $F$ crosses.} N71 also says that $F$ is coherent with the colour $W$: both crossings have the same ratio $q^2$. By axiom \textbf{S0} of \hyperref[def:standard-model]{the Standard Model} this is also the ratio of $V$, so $F$ has no $q$ of its own. It settles the direction too. The mirror crossing has the ratio $q^{-2}$, which is different unless $q^4 = 1$. The reason for the choice is the one given for \hyperref[rem:sm-axioms-account]{one $q$ in S0}: a pair of quarks $W \otimes F$ that is antisymmetric as a whole picks up one factor in an exchange exactly when the two ratios agree.
 \end{definition}
@@ -2521,7 +2521,7 @@ The \textbf{\defterm{neutron}}, or \textbf{\defterm{categorical-neutron}{categor
 \begin{remark}[{Particles folded on tetrahedra}]
   \label{sim:folded-ribbons}
   \blockannot{sim:folded-ribbons}{}{meqou-standard-model/particles-defined/folded-ribbons-sim.md}
-  \uses{def:neutrino-knot, def:electron-knot, def:muon, def:categorical-proton, def:higgs-field}
+  \uses{def:neutrino-knot, def:electron-knot, def:muon, def:categorical-proton, def:categorical-neutron, def:higgs-field}
 An \href{https://litlfred.github.io/qou/simulators/folded_ribbons.html}{interactive page} folds the links of the neutrino, the electron, the muon and the proton as closed strips of triangles on regular tetrahedra. Each strip has the link type of its braid word. The fold angles and the distance cost that select a strip are choices, and the definitions do not use them.
 \end{remark}
 
@@ -3077,6 +3077,29 @@ The idea is that both halves of the grid are determined by one number, the charg
 \emph{2 and 4.} If $3x = -2y$, then $x$ is even and $y$ is a multiple of three, and $(x, y) = k(-2, 3)$ with $k = x + y$. The converse is a substitution.
 
 \emph{One doublet.} The four mass pairs are $(1,1)$ with $(2,0)$ or $(2,2)$, and $(3,1)$ with $(0,0)$ or $(0,2)$. Their charges are $3x + y$ and $3x + 3y$, each twice. If $y \neq 0$, these are different, so one doublet with charge $h$ and its dual with charge $-h$ cover both exactly when they are opposite, and their sum is $2D$.
+\end{proof}
+
+\begin{corollary}[{The flavour weight of the sixteen states}]
+  \label{cor:sm-flavour-weight}
+  \blockannot[compiled]{cor:sm-flavour-weight}{QOU.StandardModel.FlavourWeightFromStrands.flavour_weight_from_strands}{meqou-standard-model/sm-forces-and-charges/sm-flavour-weight.md}
+  \uses{meqou-foundations:prop:characters-and-weights, def:standard-model}
+\emph{Take degrees $3$ and $2$ and charges $x, y$, as in \hyperref[def:standard-model]{axiom S1}. Matter means the even states and antimatter the odd states. The weights of matter are, with multiplicity, the negatives of those of antimatter if and only if $3x + 2y = 0$.}
+
+\emph{Write $x = -2m$ and $y = 3m$ with $m \neq 0$, and take $6m$ as the unit of charge. Let $n_0$ and $n_1$ be $1$ or $0$ as the up and the down state of $V$ are filled or not, and let $i$ be the number of filled states of $W$. Put $T_3 = \tfrac12 (n_0 - n_1)$, and call $f = n_0 - \tfrac12$ the flavour weight. Then, for all states,}
+\[
+  Y + T_3 = f + \tfrac12 \Big(1 - \tfrac{2i}{3}\Big).
+\]
+
+The first statement is the duality of weights for these degrees, under the assumption of that proposition, and uses that $3 + 2$ is odd. In the second, the last part depends on $i$ only. For left-handed fields it is identified with $(B - L)/2$ of the Standard Model: $B - L$ is $1, \tfrac13, -\tfrac13, -1$ for $i = 0, 1, 2, 3$. For the quark states $f$ is the weight of what the three strands give of nuclear isospin.
+\end{corollary}
+
+\begin{proof}[{Proof (Lean verified) of the flavour weight of the sixteen states}]
+  \label{prf:sm-flavour-weight}
+  \blockannot[compiled]{prf:sm-flavour-weight}{QOU.StandardModel.FlavourWeightFromStrands.flavour_weight_from_strands}{meqou-standard-model/sm-forces-and-charges/sm-flavour-weight-proof.md}
+  \uses{cor:sm-flavour-weight, meqou-foundations:prop:characters-and-weights}
+\emph{The duality.} Both $V$ and $W$ have degree at least two, so the duality of weights applies to all $x$ and $y$. The total degree $3 + 2 = 5$ is odd, and the condition that remains is $3x + 2y = 0$.
+
+\emph{The formula.} The number of filled states of $V$ is $n_0 + n_1$, so the charge of the state is $-2m\,i + 3m\,(n_0 + n_1)$. In units of $6m$ this is $Y =\allowbreak{} -\tfrac{i}{3} +\allowbreak{} \tfrac12 (n_0 +\allowbreak{} n_1)$. Adding $T_3 = \tfrac12 (n_0 - n_1)$ cancels $n_1$ and leaves $n_0 - \tfrac{i}{3}$. This is $(n_0 -\allowbreak{} \tfrac12) +\allowbreak{} (\tfrac12 -\allowbreak{} \tfrac{i}{3})$, which is the claim. For a strand of degree $k$ with $j$ filled states the same cancellation holds with the weight $n_0 - \tfrac{j}{k}$ in place of $T_3$. For $k = 2$ this weight is $\tfrac12 (n_0 - n_1)$.
 \end{proof}
 
 \begin{proposition}[{The anomalies are multiples of one charge}]
@@ -6251,7 +6274,7 @@ Let $K$ be a commutative ring, $q \in K$ with $\hbar_q = 1 - q^{-1}$ a unit, and
   \item \emph{Consistency.} For every $\zeta$ with $\zeta^2 - \zeta + 1 = 0$, every $\iota$ and every $F$, the element $\pi = 2F\mu - 12\, m_e$ with $\mu =\allowbreak{} \hbar_q^{-2} m_e\, \iota(2[\zeta])$ satisfies the pre-archimedean identity.
 \end{enumerate}
 
-The class $4[\zeta]$ is the class of the mapping torus $M_V$ of the letter $V = \sigma_1\sigma_2^{-1}$: the regular shape $\zeta$ solves all eight gluing equations, in the sense of \cite[§4.2]{thurston1978}, of its four-tetrahedron triangulation. With $\mathbb{F} = \mathbb{C}$, $\zeta = e^{i\pi/3}$, $E = K = \mathbb{R}$ and $\iota$ the Bloch–Wigner regulator $D$, the volume is $D(4[\zeta]) =\allowbreak{} 4\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 2\,\mathrm{Vol}(4_1)$ \cite{neumann-zagier1985}, and item 1 gives back the \hyperref[def:proton-borromean-assembly]{proton identity} with $F = F_{\mathrm{Bor}}(q)$. So the factor $2$ and the period $\mathrm{Vol}(4_1)$ enter the identity only through one class and one archimedean readout, applied last. The constant $12$ is read by $r(1) = 1$, as itself.
+The class $4[\zeta]$ is the class of the mapping torus $M_V$ of the letter $V = \sigma_1\sigma_2^{-1}$: the regular shape $\zeta$ solves all eight gluing equations, in the sense of \cite[§4.2]{thurston1978}, of its four-tetrahedron triangulation. With $\mathbb{F} = \mathbb{C}$, $\zeta = e^{i\pi/3}$, $E = K = \mathbb{R}$ and $\iota$ the Bloch–Wigner regulator $D$, the volume is $D(4[\zeta]) =\allowbreak{} 4\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 2\,\mathrm{Vol}(4_1)$ \cite{neumann-zagier1985}. The same value is proved for the volume of $\mathbb{H}^3/\Gamma_V$, where $\Gamma_V \subset \mathrm{SL}(2,\mathbb{Z}[\omega])$ is the extension of the index-4 congruence subgroup of Riley's group by $\tau$. It follows from Poincaré's polyhedron theorem applied to four regular ideal tetrahedra (Lean \texttt{quotient\allowbreak{}Volume\_\allowbreak{}ΓVℂ\_\allowbreak{}proved}). Item 1 then gives back the \hyperref[def:proton-borromean-assembly]{proton identity} with $F = F_{\mathrm{Bor}}(q)$. So the factor $2$ and the period $\mathrm{Vol}(4_1)$ enter the identity only through one class and one archimedean readout, applied last. The constant $12$ is read by $r(1) = 1$, as itself.
 
 The proposition does not prove the identity. Three things remain hypotheses: that the proton carries this class with the factor $\hbar_q^{-2}$, which item 3 reduces to the muon's hypothesis together with the linear relation $\pi = 2F\mu - 12\, m_e$; the factor $F_{\mathrm{Bor}}$ with its normaliser $q^{-3}$ and sign; and the constant $12$, a \hyperref[rem:calibration-inputs]{fitted input}.
 \end{proposition}
@@ -35483,7 +35506,7 @@ This section uses \hyperref[chap:knots-particles-confinement]{\emph{Knots, Parti
 
 Two layers of confinement must be kept apart. Microscopically, colour confinement in $H_n(q)$ fixes the alphabet of closed colour-singlet motifs (nucleons, light clusters) that enter nuclear assembly. Macroscopically, assembling $(Z, N)$ from those motifs is governed by a commutative toric ideal whose binomials, oriented by cost, separate exothermic fusion from drip-line dissociation and $\alpha$ emission.
 
-The four subsections follow these needs. \hyperref[sec:confinement-selection-lp]{Linear-programming selection} states the program, proves that its optimum alone does not single out the Borromean braid, and supplies the \hyperref[prop:confinement-operator-selection]{topological selection} and the \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{Gram-inverse pairing} that every later observable uses. \hyperref[sec:confinement-selection-confinement-sdp-vs]{The semidefinite subsection} lifts the program and proves shell-closure stability and level sufficiency. \hyperref[sec:confinement-phase-chamber-duality]{The phase subsection} shows that these results hold on open phases in $q$, states the macroscopic cluster chamber, and proves LP-dual stability. \hyperref[sec:algebraic-primality-qbeta-parity]{The primality subsection} defines algebraic primality and records the bar-parity structure of the $\mathfrak{Q}_\beta$ ladder at the canonical Markov weight.
+The four subsections follow these needs. \hyperref[sec:confinement-selection-lp]{Linear-programming selection} states the program, proves that its optimum alone does not single out the Borromean braid, and supplies the \hyperref[prop:confinement-operator-selection]{topological selection} and the \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{Gram-inverse pairing} that every later observable uses. \hyperref[sec:confinement-selection-confinement-sdp-vs]{The semidefinite subsection} lifts the program and proves shell-closure stability and level sufficiency. \hyperref[sec:confinement-phase-chamber-duality]{The chamber subsection} states the macroscopic cluster chamber, and proves LP-dual stability. \hyperref[sec:algebraic-primality-qbeta-parity]{The primality subsection} defines algebraic primality and records the bar-parity structure of the $\mathfrak{Q}_\beta$ ladder at the canonical Markov weight.
 
 \textbf{Generic-QOU Molien operator-basis enumeration and non-minimal invariants.} Pulling invariant-operator counting back to arbitrary spacetime dimension $d \ge 2$ and gauge/matter ranks $(r_V, r_W, N_g)$ enumerates both minimal and non-minimal effective operators before specializing to the Standard Model: on the $A_d^*$ lattice with symmetry $S_{d+1}$, the universal Molien congruence $D_d(t)(1 +\allowbreak{} t^2 +\allowbreak{} t^3) \equiv\allowbreak{} 1 \pmod{t^4}$ proves zero tadpoles, a unique isotropic quadratic invariant $e_2$, an unavoidable cubic Lorentz-violating operator $e_3$ (eliminated cleanly across every $d \ge 2$ only by central inversion $S_{d+1} \times \mathbb{Z}_2$, whose four-dimensional Hironaka decomposition is $(1 +\allowbreak{} t^8)/[(1-\allowbreak{}t^2)(1-\allowbreak{}t^4)(1-\allowbreak{}t^6)(1-\allowbreak{}t^{10})]$), and exactly one lattice quartic anisotropy $e_4$ alongside $e_2^2$ for every $d \ge 3$. In the gauge--matter sector, a single doublet fixes $H_{N_H=1}(t) = 1/(1 - t^2)$ (one mass and one quartic), the dimension-$5$ Weinberg operator count obeys $2 N_5 = N_g(N_g + 1)$ ($6$ complex / $12$ real at $N_g = 3$), and the baryon-violating dimension law $2 d_{\Delta B=1}(r_V) = 3(r_V + 1)$ guarantees renormalizable baryon stability for every odd $r_V \ge 3$ (giving dimension $6$ ($\Lambda^{-2}$) for $\mathrm{SU}(3)_c$, dimension $9$ for $\mathrm{SU}(5)$, and dimension-$12$ ($\Lambda^{-8}$) baryon suppression for $\mathrm{SU}(7)_{\mathrm{dark}}$), while specializing at $d = 6, N_g = 3$ to the exact Warsaw tally of $2{,}499$ baryon-conserving plus $546$ baryon-violating real operators ($3{,}045$ total).
 
@@ -35911,53 +35934,19 @@ the second equality being Step 1. An unfolding through several levels is a compo
 
 The argument uses only the inclusion $\iota$ and the uniqueness of the Markov trace, so the equality holds for every unfolding morphism. The coverage condition $k_{\max}(P, q, n) \le n$ enters only to say which level is the coarsest admissible one; the trace equality itself does not depend on it.
 
-\phantomsection\label{rem:level-sufficiency-interprets}\subsection{Phase stratification, physical cluster chambers, and LP duality}
+\phantomsection\label{rem:level-sufficiency-interprets}\subsection{Physical cluster chambers and LP duality}
 \label{sec:confinement-phase-chamber-duality}
 \sectionannot{sec:confinement-phase-chamber-duality}
 \phantomsection\label{prose:confinement-phase-chamber-duality-intro}
 This section uses \hyperref[chap:knots-particles-confinement]{\emph{Knots, Particles, and Confinement}} and \hyperref[chap:mass-habiro-plancherel]{\emph{Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower}}.
 
-The selection results so far hold at a fixed $q$. This subsection asks how they depend on $q$, states the macroscopic cluster chamber, and proves that the selected optimum is stable and strongly dual.
-
-\hyperref[prop:confinement-phase-stratification]{The phase-stratification proposition} proves that the confinement locus $\Omega(P)$ of a confined particle is open in $q > 1$ and that the active support is constant on a strictly complementary phase. A remark discusses the expected topology of $\Omega(P)$, \hyperref[conj:confinement-phase-boundaries]{the phase-boundary conjecture} describes its walls, and a scope remark records that every confinement theorem holds on open strata only.
+The selection results so far hold at a fixed $q$. This subsection states the macroscopic cluster chamber, and proves that the selected optimum is stable and strongly dual. How the selection depends on $q$ is not treated here.
 
 Two definitions, \hyperref[def:lp-stable]{LP-stable} and \hyperref[def:lp-confined]{LP-confined} elements of $H_3(q)$, prepare the macroscopic and microscopic results. At the macroscopic layer, \hyperref[prop:nuclear-chamber-groebner-basis]{the cluster-chamber proposition} works with the motif conservation matrix of the $1s$ shell over any ordered group, reduces drip-line monomers, and places the Hoyle triple-$\alpha$ step at a chamber facet; \hyperref[prop:nuclear-chamber-graver-enumeration]{a proposition} carries out the full Graver and Gröbner-fan enumeration, and a remark locates the aether binding energies inside the chamber. At the microscopic layer, \hyperref[prop:lp-dual-stability]{LP-dual stability} proves that every optimum of the operator-selection program is LP-stable and strongly dual, for every Gram matrix and trace vector; a remark and a table specialise it to nucleons and quarks at $q_0$.
 
 \textbf{Classical Cartan gauge-group chirality exhaustion and Standard Model minimality.} Exhausting all four infinite families of compact classical Lie groups ($A_n, B_n, C_n, D_n$) with zero Standard Model assumptions up front isolates $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ as the unique global minimum of chiral gauge theory: opposite weight pairs $(w, -w)$ annihilate every odd Casimir on the defining representations of $B_n = \mathrm{SO}(2n+1)$, $C_n = \mathrm{Sp}(2n)$, and $D_n = \mathrm{SO}(2n)$ (leaving them vector-like, while Witten's $\pi_4(\mathrm{Sp}(2n)) =\allowbreak{} \mathbb{Z}_2$ parity forces $r_V$ odd); the spinor conjugacy sign $(-1)^n$ on $D_n$ singles out $\mathrm{SO}(10)$ ($\dim 45$, rank $5$, $16$-state complex spinor) as the minimal anomaly-free complex orthogonal simple group; and explicit $A_n = \mathrm{SU}(N)$ weight traces prove $\mathrm{Tr}_\square(H^3) =\allowbreak{} -N(N-\allowbreak{}1)(N-\allowbreak{}2)$ and $A(\Lambda^2 \square) = N - 4$, locking $\mathrm{SU}(5)$ ($\bar{\mathbf{5}} \oplus \mathbf{10}$, $\dim 24$, rank $4$, $15$ states) as the minimal chiral unitary simple group. Across all chiral products $\mathrm{SU}(r_V) \times \mathrm{SU}(r_W) \times \mathrm{U}(1)$ ($r_V \ge 3, r_W \ge 2$), the Standard Model uniquely achieves the strict global minimum in dimension ($12 < 24 < 45 < 78$), rank ($4 = 4 < 5 < 6$), and chiral generation size ($15 = 15 < 16 < 27$).
 
-\begin{proposition}[{The confinement locus is open, and the active support is constant on a strictly complementary phase}]
-  \label{prop:confinement-phase-stratification}
-  \blockannot[compiled]{prop:confinement-phase-stratification}{QOU.BraidKnot.ConfinementPhaseStratification}{meqou-standard-model/nuclear-interactions/confinement-phase-stratification.md}
-  \uses{def:confined-particle, prop:confinement-sdp, prop:confinement-topological, def:confinement-category}
-\emph{Let $P$ be a \refterm{confined-particle}{confined particle}, and let the aether deformation parameter $q$ range over $\mathbb{R}_{>1}$. Write strict feasibility of the confinement SDP as a finite system of strict inequalities $0 < g_i(q, X)$, $i \in I$, in $q$ and the decision variable $X$, with each $g_i$ continuous. (Positive definiteness of a Gram matrix is such a system, by Sylvester's criterion on its leading principal minors.) The \textbf{confinement locus} of $P$ is}
-\[
-  \Omega(P) \;:=\; \{\, q : \exists X,\ \forall i \in I,\ 0 < g_i(q, X) \,\}.
-\]
-
-\emph{Let $u^*_\lambda(q)$ be the dual variables of the SDP and $s_\lambda(q)$ the matching primal slacks. The \textbf{active support} is $\mathcal{S}^*(P, q) :=\allowbreak{} \{\lambda : u^*_\lambda(q) >\allowbreak{} 0\}$ and the \textbf{binding multiplicity} is $\mu(P, q) :=\allowbreak{} \vert \mathcal{S}^*(P, q)\vert $. Then:}
-
-\begin{enumerate}
-  \item \emph{\textbf{Openness.} $\Omega(P)$ is open.}
-  \item \emph{\textbf{Constancy on a phase.} Let $C \subseteq \Omega(P)$ be connected. Suppose $u^*_\lambda$ and $s_\lambda$ are continuous in $q$, complementary ($u^*_\lambda s_\lambda = 0$) and strictly complementary ($u^*_\lambda > 0$ or $s_\lambda > 0$) at every $q \in C$. Then $\mathcal{S}^*(P, q)$ and $\mu(P, q)$ are constant on $C$.}
-\end{enumerate}
-
-\emph{The remaining structure of the phases (the boundary stratification, analyticity of the Frobenius stability index, scope and phase transitions) is stated separately in the phase-boundary conjecture below.}
-
-\textbf{Archimedean specialisation.} Both parts sit on the archimedean side of the algebraic→archimedean wall: the locus is a subset of $\mathbb{R}$, and openness and connectedness are statements about the real topology.
-\end{proposition}
-
-\begin{proof}[{Proof of the confinement locus is open, and the active support is constant on a strictly complementary phase}]
-  \label{prf:confinement-phase-stratification}
-  \blockannot[drafted]{prf:confinement-phase-stratification}{}{meqou-standard-model/nuclear-interactions/confinement-phase-stratification-proof.md}
-  \uses{prop:confinement-phase-stratification}
-\emph{Claim (1)—Openness.}
-\emph{Let $S :=\allowbreak{} \{(q, X) : \forall i,\ 0 <\allowbreak{} g_i(q, X)\}$. Each set $\{0 < g_i\}$ is open because $g_i$ is continuous, and $I$ is finite, so $S$ is open. $\Omega(P)$ is the image of $S$ under the projection $(q, X) \mapsto q$, which is an open map. Hence $\Omega(P)$ is open.}
-
-\emph{Claim (2)—Constancy on a phase.}
-\emph{Fix $\lambda$. Let $U := \{q : u^*_\lambda(q) > 0\}$ and $V := \{q : s_\lambda(q) > 0\}$; both are open by continuity. Strict complementarity gives $C \subseteq U \cup V$. If $C$ met both $U$ and $V$, then, $C$ being connected, it would meet $U \cap V$ at some $q$; there $u^*_\lambda(q)\, s_\lambda(q) > 0$, contradicting complementarity. So either $u^*_\lambda > 0$ on all of $C$, or $u^*_\lambda > 0$ nowhere on $C$. This holds for every $\lambda$, so $\mathcal{S}^*(P, q)$ is the same set for every $q \in C$, and so is its size $\mu(P, q)$.}
-\end{proof}
-
-\phantomsection\label{rem:confinement-phase-stratification-interpretation}\phantomsection\label{rem:q-chromaticity}\begin{proposition}[{Crossing energy of strange quark matter is purely antisymmetric}]
+\phantomsection\label{rem:q-chromaticity}\begin{proposition}[{Crossing energy of strange quark matter is purely antisymmetric}]
   \label{prop:strangelet-crossing-energy}
   \blockannot[drafted]{prop:strangelet-crossing-energy}{QOU.Observations.strangelet_crossing_energy_unit}{meqou-standard-model/nuclear-interactions/strangelet-crossing-energy.md}
   \uses{meqou-foundations:def:writhe-character, prop:crossing-energy-decomposition}
@@ -35991,24 +35980,7 @@ Both items are counts on the word $(\sigma_0\sigma_1^{-1})^3$, so the proof read
 (2) By \hyperref[prop:crossing-energy-decomposition]{the crossing-energy decomposition}, a composite with $p$ positive and $m$ negative crossings has symmetric energy $(p - m)\cosh\lambda$ and antisymmetric energy $(p + m)\sinh\lambda$, with $q = e^{\lambda}$. For one unit, $p - m = 0$ removes the symmetric part, and $(p +\allowbreak{} m)\sinh\lambda =\allowbreak{} 6 \cdot \tfrac{1}{2}(q -\allowbreak{} q^{-1}) =\allowbreak{} 3(q -\allowbreak{} q^{-1})$. The \hyperref[def:crossing-energy]{crossing energy} is a sum over the crossings of the presenting word, and the word of $\mathcal{S}_N$ is $N$ copies of $\mathcal{B}_3$, so the $N$ units contribute $3N(q - q^{-1})$. As a check, $3q - 3q^{-1}$ is also the direct sum of the crossing weights $+q$ and $-q^{-1}$.
 \end{proof}
 
-\phantomsection\label{rem:deconfinement-golden-threshold}\begin{conjecture}[{Phase boundaries of the confinement locus}]
-  \label{conj:confinement-phase-boundaries}
-  \blockannot[drafted]{conj:confinement-phase-boundaries}{}{meqou-standard-model/nuclear-interactions/confinement-phase-boundaries.md}
-  \uses{meqou-foundations:prop:rational-wedderburn-sdp-semialgebraic-loci, prop:confinement-sdp, prop:confinement-phase-stratification, prop:level-sufficiency, prop:shell-closure-stability, thm:parity-regime-selection, rem:deconfinement-golden-threshold}
-\emph{Let $P$ be a \refterm{confined-particle}{confined particle}, with confinement locus $\Omega(P)$, active support $\mathcal{S}^*(P, q)$, binding multiplicity $\mu(P, q)$ and Frobenius stability index $\sigma_F(P, q)$ as in \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}. Let $\mathcal{G} \subset \mathbb{R}_{>1}$ be the generic locus of $q$, and call a connected component $\Omega_\alpha$ of $\Omega(P)$ a \textbf{confinement phase}. Then:}
-
-\begin{enumerate}
-  \item \emph{\textbf{Stratification} (now proved on pinned data: finitely many boundaries; the form below, with one principal minor per stratum, is not claimed). The complement $\mathcal{G} \setminus \Omega(P)$ is a real-algebraic stratification with strata of codimension $\ge 1$, the \textbf{phase boundaries} of $P$. Each stratum is the zero locus of a principal minor of the SDP Gram matrix.}
-  \item \emph{\textbf{Strict complementarity on phases.} On each phase $\Omega_\alpha$ the SDP dual pair is continuous and strictly complementary, so the active support and $\mu$ are constant on $\Omega_\alpha$ by \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}.}
-  \item \emph{\textbf{Analyticity.} $\sigma_F(P, q)$ is real-analytic on each $\Omega_\alpha$.} Under primal and dual non-degeneracy this is proved; what stays open is that non-degeneracy holds at the aether deformation parameters.
-  \item \emph{\textbf{Scope.} Level sufficiency, shell-closure stability and the Markov-trace preservation of the \refterm{confinement-category}{confinement category} functor hold pointwise in each $\Omega_\alpha$ and fail on $\partial\Omega(P)$.}
-  \item \emph{\textbf{Phase transitions.} If a continuous path $q: [0, 1] \to \mathcal{G}$ crosses a phase boundary at $q_0 \in \partial\Omega(P)$, then at $q_0$ either $P$ is not realisable as a closed-braid bound state (\textbf{deconfinement}), or $\mu$ jumps, the active support gains or loses a Wedderburn block, and $\sigma_F$ has a non-smooth point (\textbf{regime switch}), or both.}
-\end{enumerate}
-
-\textbf{Supporting argument (not a proof).} \emph{For (1): the entries of the Gram matrix are Laurent polynomials in $q$, so each principal minor that is not identically zero has finitely many real zeros in $\mathcal{G}$; what is not shown is that loss of strict feasibility happens exactly on these zero sets. For (2): strict complementarity holds for generic SDP data (Alizadeh–Haeberly–Overton), but genericity at the aether parameters is not established. For (4): the proofs of \hyperref[prop:level-sufficiency]{confinement level sufficiency} and \hyperref[prop:shell-closure-stability]{shell-closure stability} use a well-defined, locally constant active support. For (5): a boundary crossing is either a loss of strict primal feasibility or a dual variable $u^*_\lambda$ passing through zero.}
-\end{conjecture}
-
-\phantomsection\label{rem:phase-scoped-applicability}\begin{definition}[{LP-stable element of $H_3(q)$}]
+\phantomsection\label{rem:deconfinement-golden-threshold}\begin{definition}[{LP-stable element of $H_3(q)$}]
   \label{def:lp-stable}
   \blockannot[compiled]{def:lp-stable}{QOU.ParticleInteractions.LPStable}{meqou-standard-model/nuclear-interactions/lp-stable.md}
 \emph{An element $x \in H_3(q)$ with NF decomposition $x = \sum_{i=1}^{6} x_i b_i$ is \textbf{\defterm{lp-stable}{LP-stable}} if $Gx \geq 0$ (component-wise), where $G$ is the Gram matrix $G_{ij} =\allowbreak{} \mathrm{tr}_M(b_i \cdot b_j)$.}
@@ -38340,7 +38312,7 @@ No step divides by anything but $q$, and no step uses semisimplicity, so the ide
 In the three-dimensional $\Lambda_{\mathrm{FCC}}$ nuclear complex at pion Compton range $\bar\lambda_\pi = \hbar c / m_\pi$ and nucleon rest-mass scale $m_N$:
 
 \begin{enumerate}
-  \item \emph{Framing Thomas--Dirac spin--orbit carrier.} Each occupied single-particle subshell shift in $\tfrac{1}{4}\bigl(\Sigma_{\mathrm{SO},4}(Z) +\allowbreak{} \Sigma_{\mathrm{SO},4}(N_n)\bigr)$ enters nuclear binding with energy scale $E_{\mathrm{TD}} =\allowbreak{} \hbar_q^2 (\hbar c)^2 / (2 m_N \bar\lambda_\pi^2)$.
+  \item \emph{Framing Thomas--Dirac spin--orbit carrier.} Each occupied single-particle subshell shift in $\tfrac{1}{4}\bigl(\Sigma_{\mathrm{SO},4}(Z) +\allowbreak{} \Sigma_{\mathrm{SO},4}(N_n)\bigr)$ enters nuclear binding with energy scale $E_{\mathrm{TD}} =\allowbreak{} (q_0 -\allowbreak{} q_0^{-1})^2 (\hbar c)^2 / (2 m_N \bar\lambda_\pi^2)$.
   \item \emph{Charge-symmetric strong placement and single-Yukawa site Coulomb.} The strong binding functional obeys strong charge symmetry via $\min(Z, N_n)$ core placement, and the $T = \tfrac{1}{2}$ mirror-displacement Coulomb energy on packed $\Lambda_{\mathrm{FCC}}$ sites at spacing $d = \tfrac{3}{2}\bar\lambda_\pi$ reads the single-folded Yukawa potential $V_{\mathrm{Y1}}(r_{ij}) =\allowbreak{} \alpha_{\mathrm{EM}}\hbar c\,(1 -\allowbreak{} e^{-\mu r_{ij}}) / r_{ij}$ of range $a = \bar\lambda_\pi / 2$ ($\mu = 1 / a = 2 / \bar\lambda_\pi$) [@mayer1949; @haxel-jensen-suess1949; @nolen-schiffer1969].
 \end{enumerate}
 
@@ -39092,9 +39064,10 @@ which is $\mathcal{M}_1(x)$ times $(1 + x^2)/((1 + x)^2(1 + x + x^2))$: strictly
 \begin{conjecture}[{Three-strand port cap of the production binding}]
   \label{conj:three-strand-port-cap}
   \blockannot[drafted]{conj:three-strand-port-cap}{QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement}{meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}
+  \uses{prop:port-cap-network-saturation}
 In the production binding network a nucleon of degree $d$ places its quark strand pairs on its bonds, at most one pair on each bond and at most $\min(3, d)$ pairs in all, and the share it gives a bond is that bond's occupancy: the total weight of the placements that put a pair on it.
 
-What the conjecture asserts is the placement: one pair per bond and at most three pairs in all (P1); and, when every bond lowers the energy by the same amount and some placement gives every nucleon $\min(3, d)$ pairs, exactly $\min(3, d)$ pairs on each nucleon (P2). The Lean statement is the saturated case. The number three comes from the density operator, which is a $(3,3)$-web with six ports, three outgoing and three incoming, and it is colour-neutral: outgoing minus incoming is divisible by three. Read the two-body term as an isolated bond, so that each bond is neutral on its own. A single strand then cannot form a bond, because it leaves a difference of $\pm 1$ at each end. So every occupied bond uses at least two ports at each of its ends, and a nucleon has at most three occupied bonds. A nucleon with exactly three occupied bonds uses all six ports and carries one strand pair, one strand each way, on each bond. This gives P1 and the budget three without reading $^4\mathrm{He} = K_4$ as saturated. Reading W6, one port per bond, would give a budget of six; its one-strand bonds are neutral only inside an oriented cycle, which is a face, not an isolated bond. Everything below is stated for a budget $b$, so both readings are covered and they differ only in $b$. Saturation (P2) holds when every bond lowers the energy by the same amount: if some placement gives every nucleon three bonds, then every placement of lowest energy does too, and on production's clusters from $^4\mathrm{He}$ to $^{40}\mathrm{Ca}$ such a placement exists. With different proton–proton, neutron–neutron and proton–neutron bond energies this fails. At the ratio set by the isospin projectors $\mu_\pm$, the lowest-energy placements of $^8\mathrm{Be}$ and $^{12}\mathrm{C}$ leave one pair of ports empty. So P2 is derived only for equal bond energies.
+What the conjecture asserts is the placement: one pair per bond and at most three pairs in all (P1); and, when every bond lowers the energy by the same amount and some placement gives every nucleon $\min(3, d)$ pairs, exactly $\min(3, d)$ pairs on each nucleon (P2). The Lean statement is the saturated case. The number three comes from the density operator, which is a $(3,3)$-web with six ports, three outgoing and three incoming, and it is colour-neutral: outgoing minus incoming is divisible by three. Read the two-body term as an isolated bond, so that each bond is neutral on its own. A single strand then cannot form a bond, because it leaves a difference of $\pm 1$ at each end. So every occupied bond uses at least two ports at each of its ends, and a nucleon has at most three occupied bonds. A nucleon with exactly three occupied bonds uses all six ports and carries one strand pair, one strand each way, on each bond. This gives P1 and the budget three without reading $^4\mathrm{He} = K_4$ as saturated. Reading W6, one port per bond, would give a budget of six; its one-strand bonds are neutral only inside an oriented cycle, which is a face, not an isolated bond. Everything below is stated for a budget $b$, so both readings are covered and they differ only in $b$. Saturation (P2) holds when every bond lowers the energy by the same amount, on clusters that admit a saturated placement. The placements of lowest energy are then those with the most bonds, and by \hyperref[prop:port-cap-network-saturation]{the port budget on a network}, if some placement gives every nucleon $\min(3, d)$ bonds, every placement with the most bonds does too. Such a placement exists on the production clusters $^4\mathrm{He}$, $^8\mathrm{Be}$, $^{12}\mathrm{C}$, $^{16}\mathrm{O}$, $^{20}\mathrm{Ne}$ and $^{40}\mathrm{Ca}$. By the same proposition none exists on a cluster of odd size in which every nucleon has three or more bonds, nor on the six-nucleon cluster; there the premise of P2 fails. With different proton–proton, neutron–neutron and proton–neutron bond energies, P2 still holds while the energies stay within the window of that proposition, but not in general. At the ratio set by the isospin projectors $\mu_\pm$, the lowest-energy placements of $^8\mathrm{Be}$ and $^{12}\mathrm{C}$ leave one pair of ports empty. So P2 is derived for equal or nearly equal bond energies, on clusters that admit a saturated placement.
 
 \textbf{What follows from the placement, for any budget $b$.} Take any placement weights that are nonnegative and total $1$, with at most one pair per bond and at most $b$ pairs in all. Then:
 
@@ -39115,6 +39088,36 @@ Nor does the vacuum-ring trace supply the three pairs. A bond that joins a nucle
 
 Nor does the placement give a simplex weight. A bond is used when both of its ends hold a pair on it. Under any joint placement, that joint weight lies between $\max(0, c_u + c_v - 1)$ and $\min(c_u, c_v)$. These are the Fréchet–Hoeffding bounds. The geometric mean $\sqrt{c_u c_v}$ of two unequal shares lies strictly above $\min(c_u, c_v)$, so it is not the weight of any joint placement. Two rules do fit. The first is the largest value, $\min(c_u, c_v)$, and it is reached for every pair of end placements. To reach it, couple the two ends so that the end with the smaller share occupies the bond only when the other end does. Concretely, with $c_u \le c_v$, weight a pair of placements by the product of their weights times $1 - c_u$ when both ends occupy the bond, $0$ when only $u$ does, $c_v - c_u$ when only $v$ does, and $c_v$ when neither does. This joint weight has the two given placements as its marginals, up to the common factor $c_v(1 - c_u)$, and both ends occupy the bond with weight exactly $c_u$. The second rule is the product $c_u c_v$ of independent ends. Which joint placement the strand dynamics selects is open.
 \end{conjecture}
+
+\begin{proposition}[{The port budget on a network of bonds}]
+  \label{prop:port-cap-network-saturation}
+  \blockannot[compiled]{prop:port-cap-network-saturation}{QOU.Nuclear.PortCapNetworkSaturation.port_cap_network_package}{meqou-standard-model/nuclear-interactions/port-cap-network-saturation.md}
+Let $G$ be a finite simple graph, whose vertices are nucleons and whose edges are bonds, and let $b$ be a natural number. A \emph{placement} is a set $H$ of edges of $G$ in which every vertex lies on at most $b$ edges. It is \emph{saturated} when every vertex $v$ lies on exactly $\min(b, \deg_G v)$ edges of $H$.
+
+\begin{enumerate}
+  \item If a saturated placement exists, every placement with the largest number of edges is saturated.
+  \item If $\sum_v \min(b, \deg_G v)$ is odd, no placement is saturated. With $b = 3$ this holds on every graph with an odd number of vertices in which every vertex has degree at least three.
+  \item Let $G$ be the six-vertex graph in which vertices $0$ and $1$ are joined to every other vertex and the remaining edges are $2$–$3$ and $4$–$5$. It has no saturated placement with $b = 3$.
+  \item Give each edge $e$ of $G$ a weight $c(e)$ with $m \le c(e) \le M$ and $M \ge 0$, let the weight of a placement be the sum of the weights of its edges, and let $H_0$ be a saturated placement with $N$ edges. If $(N - 1)\,M < N\,m$, every placement whose weight is at least that of $H_0$ is saturated.
+\end{enumerate}
+
+The graph of item 3 is the bond graph of the production cluster with six nucleons.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the port budget on a network of bonds}]
+  \label{prf:port-cap-network-saturation}
+  \blockannot[compiled]{prf:port-cap-network-saturation}{QOU.Nuclear.PortCapNetworkSaturation.port_cap_network_package}{meqou-standard-model/nuclear-interactions/port-cap-network-saturation-proof.md}
+  \uses{prop:port-cap-network-saturation}
+Everything comes from counting the ends of edges. Write $T = \sum_v \min(b, \deg_G v)$. For any placement $H$, the number of edges of $H$ at a vertex $v$ is at most $b$, by the budget, and at most $\deg_G v$, because $H$ uses only edges of $G$. So it is at most $\min(b, \deg_G v)$. Each edge of $H$ has two ends, so summing over the vertices gives $2\vert H\vert  \le T$. Equality holds exactly when every vertex reaches its bound, that is, when $H$ is saturated.
+
+For item 1, a saturated placement $H_0$ has $2\vert H_0\vert  = T$. A placement $H$ with at least as many edges then has $2\vert H\vert  \ge T$, so $2\vert H\vert  = T$ and $H$ is saturated.
+
+For item 2, a saturated placement would make $T = 2\vert H\vert $ even. When every vertex has degree at least three and $b = 3$, $T$ is three times the number of vertices, which is odd when that number is odd.
+
+For item 3, vertices $2$, $3$, $4$ and $5$ have degree three. In a saturated placement each of them lies on three edges of $H$, and since it has only three edges in $G$, $H$ contains all of them. In particular $H$ contains the four edges from vertex $0$ to vertices $2$, $3$, $4$ and $5$, so vertex $0$ lies on at least four edges of $H$. That breaks the budget three.
+
+For item 4, suppose a placement $H$ of weight at least that of $H_0$ is not saturated. Then $2\vert H\vert  < T = 2N$, so $\vert H\vert  \le N - 1$. Every edge weighs at most $M$ and at least $m$, so the weight of $H$ is at most $\vert H\vert \,M \le (N - 1)\,M$, using $M \ge 0$, while the weight of $H_0$ is at least $N\,m$. The hypothesis $(N - 1)\,M < N\,m$ then makes $H$ lighter than $H_0$, which is a contradiction.
+\end{proof}
 
 \begin{definition}[{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}]
   \label{def:star-homogenized-one-cell-kinetic-binding}
@@ -39280,7 +39283,7 @@ The packing value $c_{\mathrm{fcc}}$ and the range $\bar\lambda_\pi/2$ are both 
 
 \textbf{Consequence.} With $Q_\beta = (m_n - m_p) - m_e$, the β-decay $Q$-value follows from the masses alone: $Q_\beta =\allowbreak{} \vert \varepsilon\vert \,\Lambda -\allowbreak{} m_e$. A weak-vertex amplitude does not enter $Q_\beta$; it governs the decay rate.
 
-\textbf{Why it is a choice.} The functional is a difference of masses, so reading it as $m_n - m_p$ (reading R2) is natural, but the scale is posited, not derived. It is not a free unit: once $\mathrm{Cal}_e$ is fixed no unit of scale is left (\hyperref[prop:no-free-scale]{no free scale}), so $\Lambda$ is $m_e c^2$ times a pure number depending on $q$. What is chosen is that number: the U-1 class unit with the tower factor. That number rests on one reading. Premise H, taken literally, compares the electron through its framing-corrected form $[4]/q^3$, before the division by the vacuum loops; with N it would fix the split itself, at a different value, and it \hyperref[prop:decay-scale-channel-wise]{contradicts this unit}. The unit compares the split, which is first order in $q - q^{-1}$, with the electron's first-order rewrite channel $m_{\mathrm{rw}}$ instead: H read channel-wise. That reading is the choice; given it, the count $[2]^2$ and the tower factor follow from rules already in the model. The accuracy rows that rest on this definition are Selected.
+\textbf{Why it is a choice.} The functional is a difference of masses, so reading it as $m_n - m_p$ (reading R2) is natural, but the scale is posited, not derived. It is not a free unit: once $\mathrm{Cal}_e$ is fixed no unit of scale is left (\hyperref[prop:no-free-scale]{no free scale}), so $\Lambda$ is $m_e c^2$ times a pure number depending on $q$. What is chosen is that number: the U-1 class unit with the tower factor. That number rests on one reading. Premise H, applied to the electron's whole framing-corrected form $[4]/q^3$, before the division by the vacuum loops, and not channel by channel, would with N fix the split itself, at a different value; this \hyperref[prop:decay-scale-channel-wise]{contradicts this unit}. The unit compares the split, which is first order in $q - q^{-1}$, with the electron's first-order rewrite channel $m_{\mathrm{rw}}$ instead: H read channel-wise. That reading is the choice; given it, the count $[2]^2$ and the tower factor follow from rules already in the model. The accuracy rows that rest on this definition are Selected.
 
 \textbf{A factor the scale must carry.} Moving the pivot $K$ past the lowering operator gives $KFK^{-1} = q^{-2}F$, and the quantum trace of $K^{\otimes 3}$ on $V^{\otimes 3}$ is $[2]^3$, not $2^3$. A decay functional evaluated with the pivotal trace and normalised classically therefore carries the factor $q^{-2}([2]/2)^3$, so "scaled by $\Lambda$ and by no other factor" holds only once that factor is either inside the decay functional or named in the scale.
 
@@ -39879,23 +39882,7 @@ With this selection the functional takes the proved closed form $-f(q)$, $f(q) =
 Formal statements: \href{../../quantum-observable-universe/lean/QOU/Nuclear/BetaDecayConjectureAudit.lean}{the closed form of the functional} and \href{../../quantum-observable-universe/lean/QOU/Nuclear/DecayConjectures.lean}{the selection property}.
 \end{definition}
 
-\begin{conjecture}[{CVC Ward reading of the nucleon mass split}]
-  \label{conj:qbeta-cvc-ward-reading}
-  \blockannot[drafted]{conj:qbeta-cvc-ward-reading}{QOU.Nuclear.CVCWard.CVCWardReading}{meqou-standard-model/nuclear-interactions/qbeta-cvc-ward-reading.md}
-  \uses{def:decay-energy-scale}
-\textbf{Conjecture.} Let $\varepsilon$ be the decay functional and $\Lambda > 0$ the mass unit of the \hyperref[def:decay-energy-scale]{nucleon mass-split scale}, so that the scored split is $\vert \varepsilon\vert \,\Lambda$. Then there are a positive isovector scalar charge $g_S$ and a positive quark-mass splitting $\delta m_q$ with
-\[
-  |\varepsilon|\,\Lambda = g_S\,\delta m_q .
-\]
-
-This is the conserved-vector-current Ward identity $(m_n -\allowbreak{} m_p)^{\mathrm{QCD}} =\allowbreak{} g_S\,(m_d -\allowbreak{} m_u)$ \cite{gonzalez-alonso-martin-camalich2014}, read in the model. Ward found the identity of this kind for the electric charge \cite{ward1950}, and Takahashi gave its general form \cite{takahashi1957}. The conjecture carries no number. It names the quark-mass splitting $\delta m_q$ as the input still to be derived, and it says nothing about the value of $g_S$; in the cited work both factors are inputs from lattice QCD and the quark-mass ratio.
-
-Combined with the mass-split scale, which sets $m_n -\allowbreak{} m_p =\allowbreak{} \vert \varepsilon\vert \,\Lambda$, the conjecture gives $m_n - m_p = g_S\,\delta m_q$ and $Q_\beta = g_S\,\delta m_q - m_e$. The whole split, electromagnetic part included, is then $g_S\,\delta m_q$. So either the model's $\delta m_q$ absorbs the electromagnetic part, or the scored split is the strong part only. Which of the two holds is open; the division of isospin breaking into strong and electromagnetic parts depends on the scheme \cite{gasser-rusetsky-scimemi2003}.
-
-The vector charge cannot supply the missing factor instead: its isospin-breaking correction is $\delta g_V \approx -4\cdot 10^{-5}$ \cite{kaiser2001}.
-\end{conjecture}
-
-\begin{proposition}[{The down-to-up operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two}]
+\phantomsection\label{rem:qbeta-cvc-ward-reading}\begin{proposition}[{The down-to-up operator has weight $q^{-2}$ on one leg, and $q^{-4}$ or $1$ on two}]
   \label{prop:lowering-operator-pivotal-weight}
   \blockannot[drafted]{prop:lowering-operator-pivotal-weight}{QOU.Nuclear.NeutronTransitionLegs.dual_both_legs}{meqou-standard-model/nuclear-interactions/lowering-operator-pivotal-weight.md}
   \uses{def:beta-decay-skein, def:down-quark}
@@ -43415,7 +43402,7 @@ Among those it takes the site with the least value of $(2x-1)^2 + (2y-1)^2 - 2(2
 \]
 For $\alpha$ decay the model puts the deformation of the daughter into Fröman's formula for the penetration of a spheroidal barrier [@rasmussen-segall1956; @froman1957; @gamow1928]. A deformation that is zero or negative counts as spherical there. The result is multiplied by a preformation factor: either that of \hyperref[prop:seniority-alpha-preformation-and-qalpha-split]{the seniority proposition}, or the pair occupation computed from a spectrum of 30 subshells.
 
-Three things are chosen here, and none is derived: that the added nucleons go to the poles, the bound $135$, and the product form of the decay rate. The bound matters. \hyperref[prop:polar-placement-needs-bound]{Without it the added sites run off to infinity}, and with it the deformation still depends on its value:
+Three things are chosen here, and none is derived: that the added nucleons go to the poles, the bound $135$, and the product form of the decay rate. The bound matters. \hyperref[prop:polar-placement-needs-bound]{Without it the added sites run off to infinity}, \hyperref[prop:polar-bound-not-fixed]{no bound is singled out}, and the deformation depends on its value:
 
 \begin{adjustbox}{max width=\linewidth}
 \begin{tabular}{l r r r}
@@ -43467,6 +43454,34 @@ Take a site $(x,y,z)$. Move $z$ by one away from $\tfrac12$, which makes $(2z-1)
 (b) By (a) the values of $k$ along the added sites are strictly decreasing integers. After $n$ further steps the value has dropped by at least $n$. But $k \ge\allowbreak{} -2\bigl((2x-\allowbreak{}1)^2 +\allowbreak{} (2y-\allowbreak{}1)^2 +\allowbreak{} (2z-\allowbreak{}1)^2\bigr)$, so the distance grows without bound.
 
 (c) Each of the three squares appears twice with coefficient $1$ and once with coefficient $-2$.
+\end{proof}
+
+\begin{proposition}[{No distance bound of the polar placement is singled out}]
+  \label{prop:polar-bound-not-fixed}
+  \blockannot[drafted]{prop:polar-bound-not-fixed}{QOU.Nuclear.PolarBoundFree.exists_bound_with_other_placement}{meqou-standard-model/nuclear-interactions/polar-bound-not-fixed.md}
+  \uses{def:prolate-fcc-quadrupole-wkb, prop:polar-placement-needs-bound}
+Start from a finite non-empty set $C$ of sites of the face-centred cubic lattice and use the rule of \hyperref[def:prolate-fcc-quadrupole-wkb]{the polar placement} with a distance bound $D$: each new site is a free lattice site that touches an occupied one, satisfies $(2x-\allowbreak{}1)^2 +\allowbreak{} (2y-\allowbreak{}1)^2 +\allowbreak{} (2z-\allowbreak{}1)^2 \le\allowbreak{} D$, and among those has the least value of $(2x-1)^2 + (2y-1)^2 - 2(2z-1)^2$.
+
+For every bound $D$ there are a larger bound $D'$ and a number $N$ of steps such that:
+
+(a) The rule with bound $D'$ can be carried out for $N$ steps.
+
+(b) However its ties are broken, the $N$-th site added under $D'$ lies outside the ball of $D$. The rule with bound $D$ never takes such a site.
+
+So the core and the rule do not fix the bound: above every bound there is a larger one that gives another nucleus. The bound $135$ of the model is a choice that nothing in the rule replaces.
+\end{proposition}
+
+\begin{proof}[{Proof: No distance bound of the polar placement is singled out}]
+  \label{prf:polar-bound-not-fixed}
+  \blockannot[drafted]{prf:polar-bound-not-fixed}{QOU.Nuclear.PolarBoundFree.exists_bound_with_other_placement}{meqou-standard-model/nuclear-interactions/polar-bound-not-fixed-proof.md}
+  \uses{prop:polar-bound-not-fixed, prop:polar-placement-needs-bound}
+The idea is to choose $D'$ so large that the first $N$ steps do not feel it. Then those steps follow the rule without a bound, which \hyperref[prop:polar-placement-needs-bound]{runs off to infinity}.
+
+\emph{How far $n$ steps can reach.} Write $d(p)$ for $(2x-1)^2 + (2y-1)^2 + (2z-1)^2$ and $k(p)$ for the quantity the rule makes least. A site bonded to $p$ has $d$ at most $2\,d(p) + 16$. Let $B$ be the largest $d$ in $C$, and put $r_0 = B$ and $r_{n+1} = 2 r_n + 16$. By induction every site occupied after $n$ steps has $d \le r_n$, and every free site that touches one of them has $d \le r_{n+1}$.
+
+\emph{The bound is not felt.} Take $D' = r_N$. In each of the first $N$ steps every free site that touches an occupied one satisfies the bound $D'$. So a sequence made by the rule without a bound also obeys the rule with bound $D'$ for $N$ steps. Such a sequence exists, and this gives (a).
+
+\emph{The sites leave the ball of $D$.} Every site has a neighbour with a smaller $k$. Take the occupied site with the least $k$. Its neighbour with a smaller $k$ is free, and it satisfies the bound $D'$, so the site chosen next has a smaller $k$ than every occupied one. Since $k$ is an integer, it drops by at least one in each step. After $N$ steps it is at most $k(c) - N$ for any $c$ in $C$. But $k \ge -2d$, so the last site has $d \ge (N - k(c))/2$. Choosing $N > k(c) + 2\lvert D\rvert + 1$ makes this larger than $D$, which is (b). Since that site also has $d \le D'$, the bound $D'$ is larger than $D$.
 \end{proof}
 
 \section{Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes}
@@ -50413,11 +50428,6 @@ J.~Gasser, H.~Leutwyler, and A.~Rusetsky.
 \newblock {On the mass difference between proton and neutron}.
 \newblock {\em Physics Letters B}, 814:136087, 2021.
 
-\bibitem{gasser-rusetsky-scimemi2003}
-J.~Gasser, A.~Rusetsky, and I.~Scimemi.
-\newblock {Electromagnetic corrections in hadronic processes}.
-\newblock {\em European Physical Journal C}, 32(1):97--114, 2003.
-
 \bibitem{geckpfeiffer2000}
 Meinolf Geck and G{\"o}tz Pfeiffer.
 \newblock {\em {Characters of Finite Coxeter Groups and Iwahori-Hecke
@@ -50501,12 +50511,6 @@ M.~Golterman and S.~Peris.
 A.~B. Goncharov.
 \newblock {Geometry of Configurations, Polylogarithms, and Motivic Cohomology}.
 \newblock {\em Advances in Mathematics}, 114(2):197--318, 1995.
-
-\bibitem{gonzalez-alonso-martin-camalich2014}
-Martín Gonz{\'{a}}lez-Alonso and Jorge Martin~Camalich.
-\newblock {Isospin breaking in the nucleon mass and the sensitivity of β
-  decays to new physics}.
-\newblock {\em Physical Review Letters}, 112(4):042501, 2014.
 
 \bibitem{goodman-delaharpe-jones1989}
 Frederick~M. Goodman, Pierre de~la Harpe, and Vaughan F.~R. Jones.
@@ -50772,12 +50776,6 @@ G.~S. Joyce.
 Algimantas~A. Jucys.
 \newblock {Symmetric polynomials and the center of the symmetric group ring}.
 \newblock {\em Reports on Mathematical Physics}, 5(1):107--112, 1974.
-
-\bibitem{kaiser2001}
-N.~Kaiser.
-\newblock {Isospin breaking in neutron β-decay and SU(3) violation in
-  semi-leptonic hyperon decays}.
-\newblock {\em Physical Review C}, 64:028201, 2001.
 
 \bibitem{kalfagianni-tran2015}
 Efstratia Kalfagianni and Anh~T. Tran.
@@ -51730,11 +51728,6 @@ Peter~Guthrie Tait.
 \newblock {\em Transactions of the Royal Society of Edinburgh}, 28(1):145--190,
   1877.
 
-\bibitem{takahashi1957}
-Y.~Takahashi.
-\newblock {On the generalized Ward identity}.
-\newblock {\em Il Nuovo Cimento}, 6(2):371--375, 1957.
-
 \bibitem{tanisaki1982}
 T.~Tanisaki.
 \newblock {Defining ideals of the closures of the conjugacy classes and
@@ -51858,11 +51851,6 @@ Meng Wang, W.~J. Huang, F.~G. Kondev, Georges Audi, and Sarah Naimi.
 \newblock {The AME 2020 atomic mass evaluation (II). Tables, graphs and
   references}.
 \newblock {\em Chinese Physics C}, 45(3):030003, 2021.
-
-\bibitem{ward1950}
-J.~C. Ward.
-\newblock {An Identity in Quantum Electrodynamics}.
-\newblock {\em Physical Review}, 78(2):182, 1950.
 
 \bibitem{watson1939-triple}
 George~Neville Watson.
