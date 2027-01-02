@@ -2,18 +2,27 @@
 
 Companion to [the audit](2027-01-01-flavour-rule-audit.md). **Nothing here is applied.** The owner sees every text and number before it lands (card, 2027-01-01). Nothing is chosen by its error.
 
-**The letters.** Like pairs cross by `σ`. Mixed pairs carry the average `½(σ + σ⁻¹)`. The average is a named choice, kept by the owner's rulings of 2026-12-07 and 2026-12-15. The reason the page gives for it, "one positive and one negative orientation", went with the ruling of 2026-12-03, so the choice needs a new reason or has to be stated as bare.
+**The letters.** Like pairs cross by `σ`. A proton-neutron pair carries the average `½(σ + σ⁻¹)`, a named choice kept by the owner's rulings of 2026-12-07 and 2026-12-15. **For an up-down quark pair the letter is open** (question 1 below). The reason the page gives for it, "one positive and one negative orientation", went with the ruling of 2026-12-03, so the choice needs a new reason or has to be stated as bare.
 
 **Only pages that stay get new text.** The owner's test for content (2027-01-01) is whether it is a core point of the narrative and has broad reuse. So the 128 pages of class (ii) have advice and no before/after text, in [the page list](2027-01-01-flavour-rule-pages.md): 4 keep and correct, 34 shorten, 90 Recycle Bin. The advice was sorted by family, not from a full reading of each page. The streamlining work decides.
 
 ## Order
 
-1. One card for the owner: the new text of `def:typed-crossing-operator`, and the retirement of `prop:beta-decay-transfer-matrix` (below).
+1. One card for the owner: question 1, the new text of `def:typed-crossing-operator`, and the retirement of `prop:beta-decay-transfer-matrix` (below).
 2. The streamlining session decides which pages stay.
-3. Corrected text for those pages. ACCURACY.md rows that stay are recomputed in one run, values in the audit, column M.
-4. Lean: names and docstrings that say proton or neutron. No statement changes.
+3. Corrected text for those pages. ACCURACY.md rows that stay are recomputed in one run, with the ruled letters: column M of the audit where only nucleon pairs occur, and after the answer to question 1 where quark pairs occur.
+4. Lean: names and docstrings that say proton or neutron. No theorem changes. One definition does: `crossingTypeOf` in `typed-crossing-operator.lean` sends (down, down) to `sameDown`, documented as the inverse. It has to send like pairs to one type, or go. Nothing else in the repository's Lean uses it.
 
 ## For the card
+
+### Question 1. How do an up and a down quark cross?
+
+The rulings settle equal quarks (`σ`) and proton-neutron pairs (the average). They do not settle an up-down quark pair.
+
+- **A (recommended). By `σ`, like every other pair.** This is what "up and down both carry positive crossings" and N71 say. Proton and neutron then have the same element `𝓑₃ σ₀² σ₁` and differ only in the flavour weights of their strands, in line with `prop:colour-factor-nucleon-blind`. Lost: every number that came from different quark letters.
+- **B. By the average, as a further named choice.** Then the element depends on the order in which the quarks are listed: `[u,u,d]` and `[d,d,u]` give the same one, `[u,d,d]` another (trace 0.5444, 0.5444, 0.6263 without the last two letters). The order becomes a second choice, and a difference between the two words is not a property of the particles.
+
+Without an answer the pages with quark letters stay as they are.
 
 ### 1.1 `def:typed-crossing-operator`
 
@@ -29,6 +38,8 @@ Kept as algebra. The three cases are named by sign, not by flavour. The label an
 > $$C(+;\sigma_k) = \sigma_k, \qquad C(-;\sigma_k) = \sigma_k - (q - q^{-1})\mathbf 1 = \sigma_k^{-1}, \qquad C(0;\sigma_k) = \sigma_k - \tfrac12(q - q^{-1})\mathbf 1 .$$
 > The type is a choice of letter. It is not the flavour of a quark: up and down quarks both carry positive crossings and differ in their [flavour weight](#def:nuclear-isospin).
 
+In its `.ts`, `uses` loses `def:up-quark` and `def:down-quark` and gains `def:nuclear-isospin`. The text holds under A and under B.
+
 ### 1.2 `typed-crossing-operator-motivation`
 
 **Before**
@@ -42,7 +53,7 @@ Kept as algebra. The three cases are named by sign, not by flavour. The label an
 **After**
 
 > - Type $+$ is a positive crossing.
-> - Type $-$ is its inverse. Reversing every crossing of a word gives the [antiparticle](#def:positron-knot).
+> - Type $-$ is its inverse, the same crossing reversed. Reversing every crossing of a word gives its mirror word, which is not the [antiparticle](#def:antiparticle) at the same $q$.
 > - Type $0$ is the mean $\tfrac12(\sigma_k + \sigma_k^{-1})$ of the two. It is [not the image of a braid](#prop:averaged-crossing-is-not-a-braid); by linearity, a trace with this letter is the mean of the traces with $\sigma_k$ and with $\sigma_k^{-1}$.
 
 The last paragraph is removed. Its claim, that the letters encode flavour, is the old rule.
@@ -58,7 +69,7 @@ The last paragraph is removed. Its claim, that the letters encode flavour, is th
 - The last part of `beta-decay-interpretation` (neutron stars, SN 1987A) does not use the letters. It needs its own block.
 - The sentence "$T_{3,5}$ mediates beta decay" is already in `def:beta-decay-skein`.
 - The Lean file stays. It is matrix algebra; its docstring is changed in step 4.
-- Blocks that cite the proposition and need a new reference or a retirement: `spectral-decomposition-qvalue` and its proof, `ground-state-ordering` and its proof, `transfer-matrix-operator-properties`, `beta-decay-energy-scale`, `q-beta-cos-resummation` and its proof, `q-beta-transfer-eigenphase`, `groebner-nf-computation`. The change lands only together with these references.
+- Blocks that cite the proposition and need a new reference or a retirement: `spectral-decomposition-qvalue` and its proof, `ground-state-ordering` and its proof, `transfer-matrix-operator-properties`, `beta-decay-energy-scale`, `q-beta-cos-resummation` and its proof, `q-beta-transfer-eigenphase`, `groebner-nf-computation`, `ground-state-ordering-derivation`, `mass-algebraic-consolidated-intro`, `knot-centric-table`, `knot-periodic-table`, and the chapter file `mass-theory.ts`. The change lands only together with these references.
 
 ### 1.4 Numbers
 
@@ -78,7 +89,7 @@ The last paragraph is removed. Its claim, that the letters encode flavour, is th
 **c. The pair mass with an inverse letter.**
 The pair mass (2026-11-27) is $\mathcal S_{ab} = \mathrm{tr}(\mu_a\sigma + \mu_b\sigma^{-1}) = (q^3\mu_a + q^{-1}\mu_b)/(q^2+1)$.
 One partner gets `σ`, the other `σ⁻¹`, and the two differ by mass.
-It is older than the ruling that `σ⁻¹` marks the antiparticle.
+It is older than the ruling that up and down both carry positive crossings.
 Algebraically it is a definition and stays true. It feeds the dressed quark masses and `κ = (q⁴+1)/(q(q²+1))`.
 Does it stay as a definition (a pair meets once positively and once negatively in the Borromean braid), or does it fall under the ruling?
 *Recommended: it stays.* The two signs there come from the Borromean braid, not from flavour.
@@ -105,7 +116,7 @@ Page text. The counts `n_pp`, `n_pn`, `n_nn` and their sum are unchanged.
 
 > **Before:** The asymmetric counts $(n_{pp}, n_{nn})$ encode the $Z \leftrightarrow N$ asymmetry directly.
 >
-> **After:** The two like pairs carry the same generator $\sigma$, so a trace sees only $n_{pp} + n_{nn}$ and $n_{pn}$, and exchanging $Z$ and $N$ changes nothing in the interfaces.
+> **After:** The two like pairs carry the same generator $\sigma$, so a trace of the interface word sees the two like pairs as one kind, and exchanging $Z$ and $N$ changes nothing in the interfaces.
 
 The paragraph "The interface asymmetry isolates the ${}^3$He anomaly […]" goes, because there is no asymmetry left.
 
@@ -125,21 +136,15 @@ In the two bullets, "with the $2+1$ crossing-orientation partition (two up, one 
 
 The pages below stay under the accepted chapter list (#22647; the acceptance reached this audit through the swarm manager). Only the changed passages are given. Shortening is done by the streamlining session.
 
-**`def:nucleon-hecke-element`.** The formula gets its letters from the pair, with the types of `def:typed-crossing-operator`.
+**`def:nucleon-hecke-element`.** Depends on question 1.
 
 > **Before:** $\mathfrak N(f_1, f_2, f_3) = \mathcal B_3 \cdot C(f_1, f_2; \sigma_0) \cdot C(f_1, f_3; \sigma_0) \cdot C(f_2, f_3; \sigma_1)$, where $C(f_i, f_j; \sigma_k)$ is the typed crossing operator for the quark pair at positions $i, j$.
 >
-> **After:** $\mathfrak N(f_1, f_2, f_3) = \mathcal B_3 \cdot C(s_{12}; \sigma_0) \cdot C(s_{13}; \sigma_0) \cdot C(s_{23}; \sigma_1)$, where $C(s; \sigma_k)$ is the typed crossing operator, with $s_{ij} = +$ if $f_i = f_j$ and $s_{ij} = 0$ if $f_i \ne f_j$. So two quarks of equal flavour cross by $\sigma_k$, and an up and a down quark carry the average of $\sigma_k$ and $\sigma_k^{-1}$. The average is a choice.
-
-Consequence, to be added as one sentence: "Exchanging up and down at every position does not change the element: $[\mathfrak u, \mathfrak u, \mathfrak d]$ and $[\mathfrak d, \mathfrak d, \mathfrak u]$ give the same one. The neutron is written in the other order, $[\mathfrak u, \mathfrak d, \mathfrak d]$, and its element differs from the proton's."
-
-**`ex:nucleon-hecke-element-examples`.** The proton is unchanged. In the neutron the last factor changes.
-
-> **Before:** $C(\mathfrak d, \mathfrak d; \sigma_1) = \sigma_1 - h\mathbf 1$.
+> **After, if A:** $\mathfrak N = \mathcal B_3 \cdot \sigma_0 \cdot \sigma_0 \cdot \sigma_1$. Each of the three quark pairs $(1,2)$, $(1,3)$, $(2,3)$ adds one positive crossing. The element is the same for the proton and the neutron. They differ in the [flavour weights](#def:nuclear-isospin) of the three strands.
 >
-> **After:** $C(+; \sigma_1) = \sigma_1$.
->
-> **Added:** The proton $[\mathfrak u, \mathfrak u, \mathfrak d]$ and the neutron $[\mathfrak u, \mathfrak d, \mathfrak d]$ have the same kinds of letters, one $\sigma$ and two averages. The elements differ only because the equal pair stands at a different place.
+> **After, if B:** $\mathfrak N(f_1, f_2, f_3) = \mathcal B_3 \cdot C(s_{12}; \sigma_0) \cdot C(s_{13}; \sigma_0) \cdot C(s_{23}; \sigma_1)$, with $s_{ij} = +$ if $f_i = f_j$ and $s_{ij} = 0$ if $f_i \ne f_j$. The average for an up-down pair is a choice, and so is the order of the quarks: $[\mathfrak u, \mathfrak u, \mathfrak d]$ and $[\mathfrak d, \mathfrak d, \mathfrak u]$ give the same element, $[\mathfrak u, \mathfrak d, \mathfrak d]$ gives another. So this difference is not a property of the two particles.
+
+**`ex:nucleon-hecke-element-examples`.** If A, the page has no content left: both examples are the one formula above. **Proposal: retire it to the Recycle Bin.** If B, the last factor of the neutron becomes $C(+; \sigma_1) = \sigma_1$, and the page says that the order $[\mathfrak u, \mathfrak d, \mathfrak d]$ is chosen.
 
 **`def:atomic-braid`, table 1.** One row changes. The text of the definition stays.
 
@@ -147,20 +152,24 @@ Consequence, to be added as one sentence: "Exchanging up and down at every posit
 |---|---|---|
 | nn | `σ⁻¹`, `c = 1`, `d = −(q − q⁻¹)`, "strong inverse" | `σ`, `c = 1`, `d = 0`, "strong repulsion" |
 
-Not decided here: the row pe has `σ⁻¹` for "EM attraction". No flavour is involved, but the ruling gives `σ⁻¹` to the antiparticle, and neither partner is one. This is a further question, not part of this correction.
+Not decided here: the row pe has `σ⁻¹` for "EM attraction". No flavour is involved, so the flavour ruling does not reach it.
 
 **`categorical-proton-properties`, step 2.**
 
 > **Before:** Quark flavor specifies the crossing eigenvalue. The u-u crossing preserves the eigenvalue $+q$. The d-type crossings impose a full $-h$ shift. Mixed u-d crossings incur a half-shift $-\tfrac12 h$.
 >
-> **After:** Two quarks of equal flavour cross by $\sigma_k$. An up and a down quark carry the average $\sigma_k - \tfrac12 h$.
+> **After, if A:** Every quark pair crosses by $\sigma_k$. Flavour enters through the weights of the strands.
+>
+> **After, if B:** Two quarks of equal flavour cross by $\sigma_k$. An up and a down quark carry the average $\sigma_k - \tfrac12 h$.
+
+If A, the proton's own traces and characters on this page change too, because they use the average.
 
 The sentence "The Skein corrections isolate the crossing asymmetry between the u and d components." goes. The pair formula after it stays, subject to question c.
 
 **`categorical-neutron-properties`.**
 
 - Step 2: "The two down quarks induce stronger $-h$ shifts than the single down quark of the proton." goes.
-- Its traces 0.4083 and 0.415 and the neutron row of the table (0.911, −0.182, −1.122, 0.415) go. The trace with the present letters is 0.6263; the three characters are not recomputed. The proton row stays.
+- Its traces 0.4083 and 0.415 and the neutron row of the table (0.911, −0.182, −1.122, 0.415) go. Under A proton and neutron share one trace, 0.6912. Under B the order $[\mathfrak u, \mathfrak d, \mathfrak d]$ has the trace 0.6263, and it may be printed only together with that order. The proton row stays under B and changes under A.
 - "This splitting arises from the Skein resolution asymmetry between the u-u and d-d crossing pairs within the rigid $\mathcal B_3$ structure." goes, and with it "≈ 1.293 MeV" as a result of this page: with equal letters the splitting can come only from the two dressed masses, which are fixed by the nucleon masses.
 - Coulomb charge: the sum $\tfrac23 - \tfrac13 - \tfrac13 = 0$ stays. Everything after it goes, and is replaced by:
 

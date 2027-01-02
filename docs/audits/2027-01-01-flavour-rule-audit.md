@@ -5,19 +5,20 @@ The proposed changes are in [the plan](2027-01-01-flavour-rule-plan.md), the pag
 
 **Old rule** (`def:typed-crossing-operator`). With `h = q − q⁻¹`: up-up `σ`, down-down `σ⁻¹ = σ − h`, mixed `σ − h/2`. The same rule is used for proton and neutron pairs.
 
-**Ruled reading.** Crossing orientation marks particle against antiparticle. Up and down both carry positive crossings and differ in the weight of the strand (owner, 2026-12-03, `docs/coordination/owner-rulings.md`, "two chirality markers", which says it supersedes up = `σ`, down = `σ⁻¹`; now `def:nuclear-isospin`). Owner, by card, 2027-01-01, on the pages and numbers that still use the old rule: *"A Follow my ruling (Recommended)"*.
+**Ruled reading.** Up and down both carry positive crossings and differ in the weight of the strand (owner, 2026-12-03, `docs/coordination/owner-rulings.md`, "two chirality markers", which says it supersedes up = `σ`, down = `σ⁻¹`; now `def:nuclear-isospin`). The other half of that ruling, that crossing orientation marks the antiparticle, was replaced on 2026-12-05 (*"Route A: weights flip"*: "the strand-weight half stands"). Today the antiparticle is the dual process, and in the same universe the mirror word is not the antiparticle (`def:antiparticle`). Nothing below uses the replaced half. Owner, by card, 2027-01-01, on the pages and numbers that still use the old rule: *"A Follow my ruling (Recommended)"*.
 
 ## Result
 
 1. The two rules are not equivalent. Under the old rule up-up and down-down differ by the number `h`. Under the ruled reading they are equal.
-2. The ruling fixes the like pairs. It leaves one thing open: the letter of a **mixed** pair. A later ruling (2026-12-07, *"Braid plus trace average"*) keeps the average `½(σ + σ⁻¹)` as the weight of a proton-neutron pair. So there are two readings, and both are computed here:
+2. The ruling fixes the like pairs. For a **mixed** pair there are two readings, and both are computed here:
    - **S, same letter:** every pair crosses by `σ`. Then every proton-neutron difference made by these letters is exactly 0.
    - **M, average kept:** like pairs `σ`, mixed pairs `σ − h/2`. Then some differences are 0 and others are not.
-3. **M applies.** The average for a proton-neutron pair stands by rulings later than 2026-12-03: 2026-12-07, and 2026-12-15 (*"that row's trace-average rule stands"*). It is a named choice. S is kept in the tables for comparison.
+3. **Proton-neutron pairs: M applies.** The ruling of 2026-12-07 (*"Braid plus trace average"*) is about "each pn pair in the atom", and 2026-12-15 says *"that row's trace-average rule stands"*.
+   **Up-down quark pairs: open.** No ruling gives them the average. The row of 2026-12-15 mentions "the averaged nucleon letters" only while it describes the atom word. Against the average: up and down "both carry positive crossings" (2026-12-03), and named choice N71 gives `F` the crossing direction of `W` (2027-01-01). Read literally, that is S. It is a question for the owner, in the plan.
 4. The theorems on given letters stay true. No Lean statement becomes false; some names and docstrings do.
 5. Not affected under either reading: `m_n`, `Δm_np` and `Q_β(n)` as scored in ACCURACY.md (the weight split 0.3254 MeV and pathway A1), the production binding with like and unlike letters, and the trace ratios 2.944 and 5.775.
 
-**Correction.** My first report (message of 2027-01-01, about 20:40Z) said that all these differences become 0. That is true only under S.
+**Corrections.** My first report (message of 2027-01-01, about 20:40Z) said that all these differences become 0. That is true only under S. The first version of this audit said that M applies to every mixed pair, and that an inverse crossing marks the antiparticle; the independent check of 2027-01-02 found both wrong.
 
 ## How to check
 
@@ -31,7 +32,7 @@ The first script uses exact rational functions of `q` and 70-digit arithmetic, a
 ## 1. Why the rules differ (`--section algebra`)
 
 - With `t = +½` for up and `−½` for down, the old letter is `(σ − h/2) + (h/2)(t₁ + t₂)`. It adds a number that depends on flavour. A Hecke crossing on the flavour strand `F` cannot do that: on `F ⊗ F` it has the same entry `p` on up-up and on down-down.
-- The mirror image does not repair it. Mirror together with up ↔ down preserves the old rule, but the mirror alone is the antiparticle map.
+- The mirror image does not repair it. Mirror together with up ↔ down preserves the old rule, but the mirror turns the time `T` of a process into `T⁻¹` (`def:antiparticle`). It is not an exchange of flavour.
 - On `F ⊗ F` the crossing has eigenvalue `p` on up-up, down-down and the symmetric mixed state, and `−p⁻¹` on the antisymmetric mixed state. So flavour still matters, through symmetric against antisymmetric, not through up against down.
 - Under S, what separates up from down is the pivot `K`, by `q²`. The scored `Q_β(n)` uses exactly this.
 
@@ -39,7 +40,16 @@ The first script uses exact rational functions of `q` and 70-digit arithmetic, a
 
 S and M are defined in the result. `p = q` is used for sizes: named choice N71 takes `F` coherent with the colour `W` (owner, 2027-01-01, 21:58Z), which gives `F` the `q` of the model. The zeros under S do not use it. No reading is preferred because of an error; the errors are printed because ACCURACY.md prints them.
 
-**What a difference under M means.** Exchanging up and down everywhere changes nothing under M. But the page words are `[u,u,d]` and `[u,d,d]`, and the exchange turns `[u,u,d]` into `[d,d,u]`. What is left is the place of the like pair in the word, not a difference between up and down. In a chain it is the number of mixed bonds.
+**What a difference under M means.** Exchanging up and down everywhere changes nothing under M. But the page words are `[u,u,d]` and `[u,d,d]`, and the exchange turns `[u,u,d]` into `[d,d,u]`. What is left is the place of the like pair in the word. For the word without its last two letters, the trace under M depends on the order in which the quarks are listed:
+
+| Order | `[u,u,d]` | `[u,d,u]` | `[d,d,u]` | `[d,u,d]` | `[u,d,d]` | `[d,u,u]` |
+|---|---|---|---|---|---|---|
+| Trace, M | 0.5444 | 0.5444 | 0.5444 | 0.5444 | 0.6263 | 0.6263 |
+| Trace, S | 0.6912 | 0.6912 | 0.6912 | 0.6912 | 0.6912 | 0.6912 |
+
+A neutron written `[d,d,u]` has the proton's element. So under M the difference between the nucleon words is a property of the chosen order, not of the two particles. In the β baselines it comes from the number and the places of the mixed pairs: in ³H and ³He two of the three pairs are mixed in both, and only their places differ.
+
+**Which rows are settled.** The β baselines, the census and the bond asymmetry use nucleon pairs only, so their column M is the ruled one. The single wrap, the fifteen crossings and the nucleon words use quark pairs, so S or M is open for them. `B_sym_1d`, the `Q_α` rows, `δB_α` and the typed nuclei use both kinds. Their column M averages both, and the case "proton-neutron averaged, quarks all `σ`" is not computed.
 
 ### In ACCURACY.md
 
@@ -77,7 +87,7 @@ The six baselines use the retired readout (fault b). With the current readout, M
 | typed ³He, over; under | 1.00232; 1.00234 | 1.00448; 1.00450 | 1.00188; 1.00190 |
 | `L_β = ħc/Q_β`, the "width length" of `prop:calibration-lengths` | a length | does not exist (`Q_β = 0`) | exists with another `Q_β` |
 
-Under M the neutron word has the **larger** trace, so "the down quark carries less weight" changes sign. The typed light nuclei stay unbound (ratio above 1) in all three columns. The ⁴He cells with typed letters were not recomputed.
+Under M the word `[u,d,d]` has the larger trace, so the sentence "the down quark carries less weight" has no support in either column. The typed light nuclei stay unbound (ratio above 1) in all three columns. The ⁴He cells with typed letters were not recomputed.
 
 ## 3. Limits named in the first report, now closed
 
@@ -91,7 +101,7 @@ The list has 324 pages, found by wording, by number, or by link (updated 2027-01
 71 in class (i), a theorem on given letters with a wrong reading sentence; 128 in class (ii), the content is the difference itself; 125 in class (iii), nothing to change.
 I read 101 of them in full, the strongest candidates. The others I sorted from their opening and the passages that matched, so a class there can be wrong; each page is read in full before its batch.
 
-**Not in the list: the partner knots.** At least nine more pages give an up quark the trefoil and a down quark its mirror as "lepton partner", for example `strangelet-witten-stability` and `lepton-meson-torus-knot-dictionary`. By the same ruling a mirror word belongs to an antiparticle. That is a second reading with its own numbers (Jones values), and it is not sorted here.
+**Not in the list: the partner knots.** At least nine more pages give an up quark the trefoil and a down quark its mirror as "lepton partner", for example `strangelet-witten-stability` and `lepton-meson-torus-knot-dictionary`. By the same ruling up and down differ in the weight and not in the crossings, so this reading needs the same look. It has its own numbers (Jones values), and it is not sorted here.
 
 Texts and numbers quoted in this audit were read at main `768ec7cac1`, 2027-01-01.
 
@@ -107,7 +117,7 @@ Ten pages already follow the ruling and contradict the old rule, for example `up
 | g | `per-block-hopf-jones-absorption-pattern` and `phi-d-syt-count-conjecture` use a `(2,1)` difference computed without the confinement core. `chi-per-irrep-cyclotomic-closed-forms` has the one with the core, which has an extra non-cyclotomic factor. So "all three match" is not true of the present words | symbolic recomputation in `H₃(q)` |
 | h | `calibration-inputs` still says "6 benchmarks at 4.4 % MAE" and `mass-formula-validation` "MAE is 4.4 % across all benchmarks"; the β baselines miss by far more | ACCURACY.md |
 
-c and d are open questions, in the plan.
+The open questions are in the plan.
 
 ## 6. Literature
 
