@@ -8,7 +8,7 @@ import CompactQuantumMetrics.HaarMomentKernel
 import QOU.Core.ThermalReflectionPositivity
 
 /-!
-# QOU.Core.ThermalPoissonField: a field on the thermal circle with space
+# CompactQuantumMetrics.OqSU2ThermalField: a field on the thermal circle with a set of sites
 
 The Haar state of `O_q(SU(2))` is reflection positive on the Reeb thermal circle
 (`QOU.Core.ThermalReflectionPositivity`).  This file adds space: a set `Z` of sites with weights
@@ -31,14 +31,15 @@ acted on `1` (`corr`).
 ring in which every `q^n − 1`, `n > 0`, is a unit.
 
 The moment formula and its positivity are known for von Neumann algebras, where the construction is
-called Poissonization (Chen and Junge, arXiv:2303.14580, Lemma 3.5 and Theorem 1.1).
+called Poissonization (Chen and Junge, arXiv:2303.14580: Lemma 3.5 for functionals, Section 3.5 for
+weights, Theorem 1.1).
 
--- Ref: [chen-junge2023] Lemma 3.5, Theorem 1.1
+-- Ref: [chen-junge2023] Lemma 3.5, Section 3.5, Theorem 1.1
 -/
 
 set_option autoImplicit false
 
-namespace QOU.Core.ThermalPoissonField
+namespace CompactQuantumMetrics.OqSU2ThermalField
 
 open MvPolynomial
 
@@ -819,4 +820,4 @@ end Ordered
 
 end Thermal
 
-end QOU.Core.ThermalPoissonField
+end CompactQuantumMetrics.OqSU2ThermalField
