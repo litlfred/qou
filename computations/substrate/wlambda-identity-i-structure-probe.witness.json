@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-09-05T06:28:09.514080+00:00",
-  "commitSha": "b821bba5e48e2e427697d02115377d4936ebfe22",
+  "computedAt": "2027-01-02T12:41:12.344280+00:00",
+  "commitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "assertions": [
     {
       "name": "identity_I_holds_n2_14",
@@ -44,23 +44,26 @@
   "durationMs": 0,
   "computation": "wlambda-identity-i-structure-probe",
   "scriptFile": "wlambda_identity_i_structure_probe.py",
-  "scriptHash": "de91a4e3cb45",
-  "scriptCommitSha": "7dbb428385ac38abd4ee41c8465cdfc3d010e58a",
+  "scriptHash": "8aedcb4c902f",
+  "scriptCommitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
-    "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -179,5 +182,7 @@
       }
     }
   },
-  "leanInfraRouteVerdict": "NON-HLF ROUTE EXISTS (Lean-feasible). Identity I = E[Σ_c h_c²] = n(3n−1)/2 DECOMPOSES as E[Σ_c content²] + n²  with  E[Σ_c content²] = C(n,2)  (Kerov content second moment, provable from the Jucys–Murphy element Σ X_i² in Z(ℂ[S_n]) — RSK + center-of-group-algebra, NO hook-length FORMULA). The residual E[Σ h² − Σ content²] = n² is the Plancherel mean of an elementary arm/leg/content combination. So the infra needed is: (1) RSK `Σ(f^λ)²=n!` (note: its q-form `Σ d_q²=[n]_q!` is FALSE for n ≥ 2, measured here symbolically, so only the CLASSICAL RSK identity is available), (2) the JM/content second-moment, (3) the single-diagram elementary hook identity `Σ_c h_c = n + Σ_i C(λ_i,2) + Σ_j C(λ'_j,2)` (verified elementary: True) extended to the squared form. The full hook-length FORMULA is NOT required for Identity I — the ledger's 'needs HLF' scope can be narrowed to the content-moment + elementary-hook infra."
+  "leanInfraRouteVerdict": "NON-HLF ROUTE EXISTS (Lean-feasible). Identity I = E[Σ_c h_c²] = n(3n−1)/2 DECOMPOSES as E[Σ_c content²] + n²  with  E[Σ_c content²] = C(n,2)  (Kerov content second moment, provable from the Jucys–Murphy element Σ X_i² in Z(ℂ[S_n]) — RSK + center-of-group-algebra, NO hook-length FORMULA). The residual E[Σ h² − Σ content²] = n² is the Plancherel mean of an elementary arm/leg/content combination. So the infra needed is: (1) RSK `Σ(f^λ)²=n!` (note: its q-form `Σ d_q²=[n]_q!` is FALSE for n ≥ 2, measured here symbolically, so only the CLASSICAL RSK identity is available), (2) the JM/content second-moment, (3) the single-diagram elementary hook identity `Σ_c h_c = n + Σ_i C(λ_i,2) + Σ_j C(λ'_j,2)` (verified elementary: True) extended to the squared form. The full hook-length FORMULA is NOT required for Identity I — the ledger's 'needs HLF' scope can be narrowed to the content-moment + elementary-hook infra.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact symbolic Q(q) and Young-diagram combinatorial equalities; no numeric q0 calibration pin enters the computation."
 }

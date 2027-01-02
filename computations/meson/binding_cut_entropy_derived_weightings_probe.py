@@ -105,7 +105,11 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
-from math import factorial
+def factorial(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
@@ -233,15 +237,15 @@ def main() -> int:
           f"required S_vN = {mp.nstr(need, 8)}\n")
     print(f"{'weighting':<36}{'S_vN':>10}{'E0*S_vN':>11}{'vs B':>9}")
     for name, r in rows.items():
-        print(f"{name:<36}{float(mp.mpf(r['S_vN'])):>10.6f}"
-              f"{float(mp.mpf(r['E0_S_vN_MeV'])):>11.5f}"
-              f"{float(mp.mpf(r['ratio_to_B_AME'])):>8.4f}x")
+        print(f"{name:<36}{mp.nstr(mp.mpf(r['S_vN']), 7):>10}"
+              f"{mp.nstr(mp.mpf(r['E0_S_vN_MeV']), 6):>11}"
+              f"{mp.nstr(mp.mpf(r['ratio_to_B_AME']), 5):>8}x")
     print(f"\nvertices (entropy is concave -> the minimum is here):")
     for s in SUPPORT:
-        print(f"  delta_{s:<10} S_vN = {float(verts[s]):.6f}   "
-              f"{float(E0 * verts[s] / B):.4f}x B")
-    print(f"\nto reach AME from W1: move {float(lo) * 100:.1f}% of the weight "
-          f"onto (6,) -- a {float(concentration):.2f}x concentration")
+        print(f"  delta_{s:<10} S_vN = {mp.nstr(verts[s], 7)}   "
+              f"{mp.nstr(E0 * verts[s] / B, 5)}x B")
+    print(f"\nto reach AME from W1: move {mp.nstr(lo * 100, 4)}% of the weight "
+          f"onto (6,) -- a {mp.nstr(concentration, 4)}x concentration")
 
     # ── assertions ────────────────────────────────────────────────────────
     # A1 — THE RESULT. Nothing derived reaches AME.
@@ -343,7 +347,7 @@ def main() -> int:
         "principle reach anything in [0, max], but no DERIVED one does -- they "
         "cluster at ~2x and the only low region is the trivial block. The "
         "earlier caveat was right in principle and too weak in fact.")
-    wb.save()
+    wb.save({"q0Anchor": "proton"})
     print("\nwitness written")
     return 0
 

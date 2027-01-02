@@ -108,10 +108,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "mpmath",
- "computedAt": "2026-12-30T02:30:40.435725+00:00",
+ "computedAt": "2027-01-02T13:57:55.501923+00:00",
  "scriptHash": "a88210e48154",
- "commitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
- "scriptCommitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+ "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
+ "scriptCommitSha": "fe9870306934873d24f7293a5e6c621a2c48aa52",
  "durationMs": 0,
  "engineVersion": "mpmath 1.4.1"
 }

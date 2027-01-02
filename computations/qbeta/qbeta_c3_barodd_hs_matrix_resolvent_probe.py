@@ -444,7 +444,12 @@ def main() -> int:
                      expected=1.0, tolerance=0.5,
                      source="max |dlambda| ~3e-8 << min eigen gap O(0.1); no level/zero crossing "
                             "=> no geometric pole enters the anchor window without a ~1e-8 fit")
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q_PROTON_STR  # noqa: E402
+    wb.save({
+        "q0Anchor": "comparison",
+        "q0Values": {"proton": _Q_PROTON_STR, "muon": mp.nstr(q_muon_at(50), 50, strip_zeros=False)},
+        "q0AnchorReason": "Evaluates the bar-odd Hilbert-Schmidt matrix resolvent at both the proton and muon q0 pins to compare sensitivity.",
+    })
     if verdict:
         print("\n  RESULT: real matrix Gram-resolvent route CLOSED by bar-parity "
               "(scope-a); only the complex fibre-level pole->cusp phase phi(q0) "
