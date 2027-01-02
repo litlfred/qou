@@ -5669,6 +5669,7 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.SymmetrisedBondSum
 import QOU.Nuclear.StackingFourStates
