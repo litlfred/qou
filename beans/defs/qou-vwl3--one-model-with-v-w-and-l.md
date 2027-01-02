@@ -1284,3 +1284,8 @@ WHO SEES TICK 15, exact, NOT read: closed strands of V and W with their lines, l
 ## 2027-01-03, about 01:55Z, swarm manager #2
 
 DECISIVE TEST of the common-tick principle with the UNBROKEN line (electric charge), exact, NOT read: no turn of the electric line gives an even ladder (a in sixths, -60..60, with and without V's weak weight); for the line L exactly n = 15 and -15. The even ladder, and with it nine outcomes of step q^2, belongs to L before the vacuum choice, not to light after it. Proof for all a and verdict with session_01EucfRqUgHj8WssG2gQj3in.
+
+## 2027-01-03, about 02:10Z, swarm manager #2
+
+#23038 open at 4c29154130 (linked loops, general model), with the checker: Lean for all m, n; for strands of every degree N the two rows of n and n+1 split into parts, each once (Pieri, on a page). CoulombChargeVacuum reads naturally as two vacuum loops with 9 and 10 states side by side; premise open, 9 and 10 by hand.
+TORUS NOTE at 484be5dd76: petal number source read (Lee, Lee 2023, Theorem B; Kim, No, Yoo 2022, Theorem 1): T(t,2t-1) has 4t-3 petals. Passes lie over one point but not at one time: a picture, no relation to the common tick. Product of 9 and 10: honest no. Carry-over of charged states and torus note to main, and rulings rows, with session_01EucfRoDDZKZe7AcLxLm1US.
