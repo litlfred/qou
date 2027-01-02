@@ -110,7 +110,7 @@ Orders in `h`, for a homomorphism `ρ` from a group to the units of an algebra o
 | If `σ - σ⁻¹ = h` then `σ² = 1 + h σ` | Lean, `square_eq` |
 | The elements with `ρ g = 1 + hᵏ x` form a normal subgroup | Lean, `level` |
 | If `σ - σ⁻¹ = h` for every `σ` in a set of crossings, two elements equal modulo the squares of these crossings have images that differ by a multiple of `h` | Lean, `sub_eq_of_same_class` |
-| For braids of equal strands with `σ - σ⁻¹ = h`: same permutation, so difference a multiple of `h` | the line above, and that `S_n` is the braid group modulo the squares of the generators (cited, E. Artin, 1925, `artin1925` in the bibliography) |
+| For braids of equal strands with `σ - σ⁻¹ = h`: same permutation, so difference a multiple of `h` | the line above, and that `S_n` is the braid group modulo the squares of the generators (cited, Coxeter presentation, J. E. Humphreys, *Reflection Groups and Coxeter Groups*, section 1.9, `humphreys1990`) |
 | Orders add under commutators; the lower central series `P = P₀, P₁ = [P₀, P], ...` of a subgroup of order one has `Pₙ` of order `n + 1` | Lean, `commutator_mem_level`, `lowerCentralSeries_le_level` |
 
 The condition `σ - σ⁻¹ = h` is needed. A line strand with `σ = u` has `σ² = u²`, which is not `1` modulo `h` in general.

@@ -1,5 +1,4 @@
 {
- "scriptFile": "hahn_exton_zero_ratio_probe.py",
  "id": "hahn-exton-zero-ratio",
  "prereg": "PREREGISTRATION.md",
  "q0Anchor": "proton",
@@ -80,5 +79,13 @@
    "Z2_beats_bessel_null": true,
    "precision_ok": true
   }
- }
+ },
+ "scriptFile": "hahn_exton_zero_ratio_probe.py",
+ "scriptHash": "03e8d99f6237",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:34:05.939239+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

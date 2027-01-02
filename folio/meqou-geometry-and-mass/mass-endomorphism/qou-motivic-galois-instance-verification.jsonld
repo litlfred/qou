@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "Construction, verification, and coherence of the QOU $\\mathrm{Frob}_p$ instance",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/conj-qou-motivic-galois-instance",
+    "papers/meqou-geometry-and-mass/blocks/rem-qou-motivic-galois-instance",
     "papers/meqou-foundations/blocks/def-motivic-galois-character"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-qou-motivic-galois-instance",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-qou-motivic-galois-instance",
   "cites": [
     "references/habiro2002",
     "references/yekutieli2010"
