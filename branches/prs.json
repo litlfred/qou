@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:35:21Z",
- "generatedBy": "preview-index.yml run 53223604706",
+ "generatedAt": "2027-01-02T00:38:28Z",
+ "generatedBy": "preview-index.yml run 53223828770",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -64,6 +64,38 @@
   }
  },
  "prs": [
+  {
+   "number": 22717,
+   "title": "chore(salvage): Merge Train 18h \u2014 non-Lean owner-approved salvage (#22453, #22456, #22472, #22516)",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge"
+   ],
+   "head": "76079ea1dcb8a8b4518630c5013d3df547cf60fa",
+   "branch": "claude/stale-cleanup-train-18h-2027-01-01",
+   "updatedAt": "2027-01-02T00:38:00Z",
+   "createdAt": "2027-01-02T00:37:55Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_92bff8c9"
+   }
+  },
+  {
+   "number": 21508,
+   "title": "Page: clock version of Huygens for the q-spiral",
+   "stage": "draft",
+   "labels": [],
+   "head": "3ca107449d6c3cb2b34208c1b6096721f7424ba8",
+   "branch": "claude/project-thread-92drbm",
+   "updatedAt": "2027-01-02T00:35:41Z",
+   "createdAt": "2026-12-29T08:57:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
+   }
+  },
   {
    "number": 22704,
    "title": "Fine-structure, electroweak and beta-decay pages: say what is assumed (wording only)",
@@ -141,21 +173,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg6cQKjU1Utd5CPYAJ2PuoiQ"
    },
    "preview": "claude-project-thread-rordpb"
-  },
-  {
-   "number": 21508,
-   "title": "Page: clock version of Huygens for the q-spiral",
-   "stage": "draft",
-   "labels": [],
-   "head": "cc36913031f18806c90e0a0437a2e33023168dbb",
-   "branch": "claude/project-thread-92drbm",
-   "updatedAt": "2027-01-02T00:28:54Z",
-   "createdAt": "2026-12-29T08:57:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuWzGFB4S8svpBtmvock1Tjw"
-   }
   },
   {
    "number": 21168,
@@ -1024,27 +1041,6 @@
    "createdAt": "2026-12-26T23:20:34Z",
    "author": "litlfred",
    "thread": {},
-   "checks": {
-    "preflight": "",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20368,
-   "title": "pre-transcription baseline: record the 15 card-admitted modules, shrink 25 drained rows",
-   "stage": "ready",
-   "labels": [],
-   "head": "d0fd518b065e0f94d836dfeaceb1698f3d78e657",
-   "branch": "claude/pretx-admitted-rows-2026-12-27",
-   "updatedAt": "2026-12-29T10:11:19Z",
-   "createdAt": "2026-12-27T02:42:58Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   },
    "checks": {
     "preflight": "",
     "qa": "",
