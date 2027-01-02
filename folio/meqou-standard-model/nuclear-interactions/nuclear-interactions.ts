@@ -355,6 +355,8 @@ export default chapter({
         "equatorial-polar-simplicial-hodge-trace-reading",
         "linear-spectral-measure",
         "three-strand-port-cap",
+        "port-cap-network-saturation",
+        "port-cap-network-saturation-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",
@@ -694,6 +696,8 @@ export default chapter({
         "prolate-fcc-quadrupole-wkb",
         "polar-placement-needs-bound",
         "polar-placement-needs-bound-proof",
+        "polar-bound-not-fixed",
+        "polar-bound-not-fixed-proof",
       ],
     }),
 
