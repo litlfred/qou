@@ -17511,6 +17511,7 @@ import QOU.MassTheory.TraceAtRootsOfUnity
 import QOU.MassTheory.WhiteheadShapeClass
 import QOU.MassTheory.ZHabiroNoDilogarithm
 import QOU.Transcendental.HyperbolicVolume.Angled.ArgShape
+import QOU.Transcendental.HyperbolicVolume.QTetrahedron
 import QOU.Transcendental.SimplexGluing.TwoThreeMove
 import QOU.Transcendental.SimplexGluing.TwoThreeMoveClass
 import QOU.Transcendental.StandardModel.LambRealStateCut.Channels
