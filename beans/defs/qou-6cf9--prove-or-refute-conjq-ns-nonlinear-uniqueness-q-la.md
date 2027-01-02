@@ -22,3 +22,7 @@ The conjecture is proved (narrative + agreeing Lean, relabelled prop:) or refute
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: q-fluid conjectures (card G2).
+
+## 2027-01-02: PR 22819
+
+prop:q-ns-nonlinear-uniqueness proves the enstrophy bound for all time and uniqueness for finitely many modes whose advection does no work. The old bounds (energy where the Sobolev norm is needed) are false: prop:modal-plain-norm-bounds-fail. Close when the PR merges; the infinite-mode case is conj:q-ns-wellposedness (qou-t28w).

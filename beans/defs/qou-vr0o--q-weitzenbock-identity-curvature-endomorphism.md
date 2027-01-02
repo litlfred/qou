@@ -71,3 +71,7 @@ Still open: a spinor curvature R_q on SU_q(2), defined from a connection, with c
 
 ## 2026-12-27 19:33Z
 litlfred/qou#20920 merged. The bean stays open for the independent spinor curvature. Claim released.
+
+## 2027-01-02: PR 22819
+
+Not settled. prop:suq2-left-laplacian: on O_q(SU(2)) a left-linear metric contraction with constant Clifford elements (c_+^2 = 0) forces the horizontal part of the Laplacian to vanish for q^2 != 1. The braided and right-linear contractions stay open.
