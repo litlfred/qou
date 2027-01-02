@@ -1,0 +1,76 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/basic-module-crystal-base",
+    "path": "folio/meqou-foundations/braids-and-knots/basic-module-crystal-base"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "55b5c7a288fa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-review-18549",
+          "version": "v1"
+        },
+        "reviewed_tree": "d16513c0c417af8bcb4b8f0f45c8fb444e7e32e5",
+        "evidence": "MathlibExt/MisraMiwa/{FockSpace,RibbonOperator,SingularVectors,HighestWeightCrystal,HighestWeightSerre,BasicCrystal,BasicSerre,Partition}.lean",
+        "notes": "Each part of the statement and each step of the proof was compared with the Lean theorems named in the author note; hypotheses (commutative ring, unit q in the Jacobson radical of A, e different from 1) agree."
+      },
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "34addad913a9",
+          "lean": "04861ccab794",
+          "lean_statement": "2a2496ff5e71"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "4e6c16fcac3e67bfe2cae5d1552fb368ba139651",
+        "evidence": "lean.ref now names one theorem that states every item of the page; compared item by item; compiled with lean-direct, standard axioms only"
+      },
+      {
+        "field_hash": {
+          "md": "df5cd4dda916",
+          "ts": "34addad913a9",
+          "lean": "626ec400e9de",
+          "lean_statement": "a375d2fe6a3e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "9605b5c9c266db2c3129873f1799c6d25e69520b",
+        "evidence": "Second reader's clause: basic_module_crystal_base item 2 now contains Integrable for the module of the empty partition (weight shifts of E i and F i, E_i F_i - F_i E_i = [<h_i, mu>] on weight mu, local nilpotence). Compiled from source; axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "27799bfce28f",
+          "ts": "9f08d162eac2",
+          "lean": "59c5055b2f84",
+          "lean_statement": "c2af7d47aa0e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:basic-module-crystal-base (.md, prf:basic-module-crystal-base, and MathlibExt/MisraMiwa/BasicStatements.lean): MisraMiwa.Rows.basic_module_crystal_base proves all 3 numbered items over [CommRing R] (0 sorry): (1) Fock-space crystal lattice L_F and Kashiwara good-node action mod q, (2) stability of M = U_q(sl_hat_2)·|0⟩, integrability, [E_i, F_j] = 0 for i ≠ j, quantum Serre relations, singular vectors, nonzero E-stable submodules containing |0⟩ and irreducibility when IsField R, and (3) Nontrivial R restricted-partition lift characterisation and induced crystal base (L(Λ_0), B(Λ_0)) of M."
+      }
+    ]
+  }
+}

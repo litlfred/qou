@@ -1,0 +1,361 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T15:10:38.419047+00:00",
+  "commitSha": "9159ed64ecdfd01c25a54b0a80919920785079bc",
+  "assertions": [
+    {
+      "name": "sympy_exact_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy Groebner/ring certification of all 11 identities in A4StarLevel5ModularThetaAndMassBridge.lean"
+    },
+    {
+      "name": "a4_and_a4star_direct_lattice_shell_counts_match_dirichlet",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Direct 5D hyperplane enumeration of A_4 and A_4* shells n=0..10 matches 5*(5*b_n - a_n) and 5*(b_n - a_n)"
+    },
+    {
+      "name": "level5_theta_eta_series_fricke_and_rogers_ramanujan_residual",
+      "computed": "1.29410149528e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact Gamma_0(5) eta-quotient expansion, Fricke/Poisson duality, and Bring Rogers-Ramanujan ratio identity"
+    },
+    {
+      "name": "epstein_a4_a4star_golden_ratio_det_ratio_and_cube_lock_residual",
+      "computed": "8.12141387941e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Exact L'(0, chi_5) = ln(phi), det'(Delta_{A_4*})/det'(Delta_{A_4}) = 5*phi^(-5/3), and rho^3*(5*phi+3) = 125"
+    },
+    {
+      "name": "jacobi_theta_koide_cone_and_rtau_reconstruction_residual",
+      "computed": "7.02505332805e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Exact Jacobi-theta parameterization of the QOU screened charged-lepton Koide Q=2/3 triad"
+    },
+    {
+      "name": "flint_120dps_vs_mpmath_115dps_max_rel_diff",
+      "computed": "2.29411226024e-97",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "Independent 120-dps python-flint (arb/acb/arb_series) vs 115-dps mpmath cross-certification across 23 quantities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 1466,
+  "computation": "a4star-level5-modular-theta-and-mass-bridge",
+  "scriptFile": "a4star_level5_modular_theta_and_mass_bridge_probe.py",
+  "scriptHash": "3bbcc9e4c9f3",
+  "scriptCommitSha": "9159ed64ecdfd01c25a54b0a80919920785079bc",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/a4star_level5_modular_theta_and_mass_bridge_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/a4star_level5_modular_theta_and_mass_bridge_probe.py"
+  },
+  "description": "Zero-fit dual 120-dps python-flint + 115-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.A4StarLevel5ModularThetaAndMassBridge: (1) exact level-5 Gamma_0(5) Dedekind eta-quotient decomposition Theta_{A_4}(tau) = eta(tau)^5/eta(5*tau) + 25*eta(5*tau)^5/eta(tau) and Theta_{A_4*}(5*tau) = eta(tau)^5/eta(5*tau) + 5*eta(5*tau)^5/eta(tau), Fricke/Poisson duality, Bring Rogers-Ramanujan ratio (R^-5 + 14 - R^5)/(R^-5 - 6 - R^5), and direct lattice shell census matching #21779's 10 shortest / 30 Voronoi vectors; (2) exact factorized Epstein zeta Z_{A_4}(s), Z_{A_4*}(s) yielding the golden-ratio spectral determinant ratio det'(Delta_{A_4*})/det'(Delta_{A_4}) = 5*phi^(-5/3) (rho^3*(5*phi+3)=125=det M_Bring); (3) exact Jacobi-theta Koide Q=2/3 cone theorem & Koide elliptic modulus; and (4) honest zero-fit modular/q-Pochhammer/discriminant audit of proton -12 rigidity (#21783) and muon screening (qou-d0g5) (fitted_parameters=0, selected='none', 0 empirical gates, fake_retirements=0).",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "tier_classification": "Tier-1_proved_StageT2_Gamma0_5_and_Koide_ring_identities_plus_Tier-2_zero_fit_modular_mass_audit"
+  },
+  "data": {
+    "stage_t2_symbolic_certification": {
+      "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/A4StarLevel5ModularThetaAndMassBridge.lean",
+      "theorems_verified_exact_zero": 11,
+      "total_symbolic_defects": 0,
+      "defects": {
+        "a4_a4star_eta_diff": 0,
+        "a4_a4star_eta_elim": 0,
+        "a4_a4star_fricke_duality": 0,
+        "a4_a4star_rogers_ramanujan_ratio": 0,
+        "epstein_a4_a4star_spectral_diff": 0,
+        "epstein_golden_ratio_phi5": 0,
+        "epstein_golden_ratio_det_cube": 0,
+        "jacobi_theta_koide_two_thirds": 0,
+        "jacobi_theta_koide_trace": 0,
+        "jacobi_theta_koide_splitting": 0,
+        "proton_twelve_offset_shift": 0
+      }
+    },
+    "pillar1_level5_a4_a4star_modular_theta_and_epstein_determinant": {
+      "tier": "Tier-1 (proved in pure [CommRing R] Lean 4.35.0) + Tier-2 (120-dps dual-engine modular evaluation)",
+      "A4_shells_n0_to_10": [
+        1,
+        20,
+        30,
+        60,
+        60,
+        120,
+        40,
+        180,
+        150,
+        140,
+        130
+      ],
+      "A4star_shells_n0_to_10": [
+        1,
+        0,
+        10,
+        20,
+        0,
+        20,
+        0,
+        60,
+        50,
+        0,
+        30
+      ],
+      "A4star_shortest_10_and_voronoi_30": {
+        "n2_shortest_vectors": 10,
+        "n3_second_shell_vectors": 20,
+        "voronoi_dual_total": 30,
+        "n5_embedded_A4_roots": 20
+      },
+      "bring_moduli_evaluations": {
+        "tauB_fund_Theta_A4_85dps": "0.9434779144686540536012145894411793901826899499447983247749258844534451437747533545331",
+        "tauB_fund_Theta_A4star5_85dps": "1.000080091932886435824702633474324257734838453288535307397729079711379599798397023080",
+        "tauB_fund_ratio_short": "0.94340235555051",
+        "tauA_fund_Theta_A4_85dps": "0.9955690391186672668555177907269486587244480089666967466534173131043088938199216916710",
+        "tauA_fund_Theta_A4star5_85dps": "1.000000490944011431485260669405552341832466224520911858341379441143472189748697341705",
+        "tauA_fund_ratio_short": "0.99556855035025",
+        "p0_Theta_A4_short": "1621.687142467536",
+        "p0_Theta_A4star5_short": "324.3374284935072",
+        "p0_cusp_ratio_short": "5.0"
+      },
+      "epstein_spectral_determinants": {
+        "L_prime_0_chi5_eq_ln_phi_85dps": "0.4812118250596034474977589134243684231351843343856605196610181688401638676082217744120",
+        "L_prime_m1_chi5_85dps": "0.1925264284205219291685759880660382213519018850553678682922867555698597554338141106007",
+        "Z_prime_A4_0_85dps": "-2.359085630898881176259550572280240607874674264607273237530707377124556727453780882246",
+        "Z_prime_A4star_scaled5_0_85dps": "-1.557065922466208763763285716572959902649367040631172371429010429057616948106744591559",
+        "Z_prime_A4star_unscaled_0_85dps": "-3.166503834900309138364045049799147542174968394899690093341658320531795935814402356190",
+        "det_prime_Delta_A4_85dps": "10.58127183971801808009328114756891314122521039015050538906792262220330966395880792715",
+        "det_prime_Delta_A4star_scaled5_85dps": "4.744878958512353167664155534940183636768871224025397479969847469629193663882328243141",
+        "det_prime_Delta_A4star_unscaled_85dps": "23.72439479256176583832077767470091818384435612012698739984923734814596831941164121570",
+        "exact_det_ratio_5_phi_neg5over3_85dps": "2.242111832295010846015359158827436038100801846645268404215981300522368138004363901662",
+        "honest_8pi_comparison": {
+          "det_prime_A4star_short": "23.7243947926",
+          "eight_pi_short": "25.1327412287",
+          "rel_gap_pct": "-5.60363",
+          "verdict": "While det'(Delta_{A_4*}) / det'(Delta_{A_4}) = 5*phi^(-5/3) is exact and links directly to det(M_Bring) = 125 via rho^3*(5*phi+3) = 125, the absolute 4D torus determinant det'(Delta_{A_4*}) = 23.7244 differs from 8*pi = 25.1327 by -5.60%, confirming honestly that QOU's 1/(8*pi) Bloch factor arises from 2D Bring Hodge equipartition (b_1 = 8) rather than the 4D A_4* Epstein determinant."
+        }
+      }
+    },
+    "pillar2_discriminant_pochhammer_koide_theta_and_mass_audit": {
+      "tier": "Tier-1 (Jacobi-theta Koide Q=2/3 cone & proton -12 deviation) + Tier-2 (zero-fit modular mass audit, selected='none')",
+      "proton_pinned_modular_constants": {
+        "p0_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+        "eta_p0_85dps": "0.000001104586278420520842342530623614693996517667251496097473390012528152015204380269416167",
+        "poch_p0_85dps": "0.000001109398954464650874097099093628966962478829828666989147945645379050629086328672359957",
+        "eta_p0_sq_85dps": "0.002070219207216028520562042505464665645449747790413175869353484470829970499493153963584",
+        "poch_p0_sq_85dps": "0.002088298373303495245529722316357146838343783763766187390212230613243579958765546556254",
+        "eta_p0_pow12_short": "3.29910188148e-72",
+        "Delta_p0_eq_eta24_short": "1.08840732244e-143",
+        "E2_p0_85dps": "-3511.194857113620145006808830184945685715321181518507621990345037152103285433740187155",
+        "E_hbar_21768_85dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314283",
+        "alpha_inv_form_c_85dps": "(136.8237907164944485811161745050093070435074101134225204524040015902965901576489238717 + 0.0j)"
+      },
+      "koide_jacobi_theta_cone_parameters": {
+        "r_mu_scr_85dps": "206.7682827853705820375194828278346429365798286203253337450221299779750562245848263736",
+        "r_tau_scr_85dps": "3477.441637593871032138468553175354914162389331083825432910983344554057639976160165222",
+        "brannen_phase_theta_K_rad_85dps": "0.2222220470804418482647173691169216869951417225018476600669103650535177640091125866223",
+        "diff_from_2_over_9_ppm": "-0.78813801",
+        "jacobi_cayley_step_a_K_85dps": "0.1115705391728283845111852863189706466664041918097031395427869060344008324284080002846",
+        "jacobi_lambda_K_85dps": "0.04857509001725539513063897889265668870932868853068260870456001650315593498765626502536",
+        "Im_tau_K_short": "1.8374285773762",
+        "q_J_K_short": "0.0031121168655277",
+        "octahedral_j_aK_short": "103995.46796777"
+      },
+      "muon_screening_qou_d0g5_modular_census": [
+        {
+          "arm_id": "M0_bare_no_screening",
+          "description": "Bare Vol(4_1)/hbar_q^2 (no modular dressing)",
+          "shift_value_short": "0.0",
+          "r_mu_pred_short": "206.768326371",
+          "residual_ppb": "211.20586",
+          "pull_CODATA2022_sigma": "9.4936248"
+        },
+        {
+          "arm_id": "M1_21768_E_hbar_eta_p0",
+          "description": "PR #21768 Dedekind S-dual E_hbar = sqrt(2*hbar_q/(pi*sqrt(3)))*eta(p_0)",
+          "shift_value_short": "2.107929839e-7",
+          "r_mu_pred_short": "206.768282785",
+          "residual_ppb": "0.41288045",
+          "pull_CODATA2022_sigma": "0.018558822"
+        },
+        {
+          "arm_id": "M2_raw_eta_p0",
+          "description": "Raw Dedekind eta(p_0)",
+          "shift_value_short": "1.104586278e-6",
+          "r_mu_pred_short": "206.768097977",
+          "residual_ppb": "-893.37943",
+          "pull_CODATA2022_sigma": "-40.157072"
+        },
+        {
+          "arm_id": "M3_raw_poch_p0",
+          "description": "Raw q-Pochhammer (p_0; p_0)_inf",
+          "shift_value_short": "1.109398954e-6",
+          "r_mu_pred_short": "206.768096982",
+          "residual_ppb": "-898.19209",
+          "pull_CODATA2022_sigma": "-40.373399"
+        },
+        {
+          "arm_id": "M4_eta_p0_sq",
+          "description": "Nome-squared eta(p_0^2)",
+          "shift_value_short": "0.002070219207",
+          "r_mu_pred_short": "206.341154948",
+          "residual_ppb": "-2065731.5",
+          "pull_CODATA2022_sigma": "-92853.859"
+        },
+        {
+          "arm_id": "M5_poch_p0_sq",
+          "description": "Nome-squared q-Pochhammer (p_0^2; p_0^2)_inf",
+          "shift_value_short": "0.002088298373",
+          "r_mu_pred_short": "206.337432247",
+          "residual_ppb": "-2083735.7",
+          "pull_CODATA2022_sigma": "-93663.142"
+        },
+        {
+          "arm_id": "M6_weber_eta_ratio",
+          "description": "Weber eta-quotient eta(p_0)/eta(p_0^2)",
+          "shift_value_short": "0.0005335600571",
+          "r_mu_pred_short": "206.658061883",
+          "residual_ppb": "-533064.43",
+          "pull_CODATA2022_sigma": "-23961.047"
+        },
+        {
+          "arm_id": "M7_level5_eA_p0",
+          "description": "Level-5 A_4* cusp factor eta(p_0)^5/eta(p_0^5)",
+          "shift_value_short": "1.109054474e-29",
+          "r_mu_pred_short": "206.768326371",
+          "residual_ppb": "211.20586",
+          "pull_CODATA2022_sigma": "9.4936248"
+        },
+        {
+          "arm_id": "M8_half_discriminant_eta12",
+          "description": "Weight-6 half-discriminant eta(p_0)^12",
+          "shift_value_short": "3.299101881e-72",
+          "r_mu_pred_short": "206.768326371",
+          "residual_ppb": "211.20586",
+          "pull_CODATA2022_sigma": "9.4936248"
+        },
+        {
+          "arm_id": "M9_discriminant_Delta_eta24",
+          "description": "Weight-12 discriminant Delta(p_0) = eta(p_0)^24",
+          "shift_value_short": "1.088407322e-143",
+          "r_mu_pred_short": "206.768326371",
+          "residual_ppb": "211.20586",
+          "pull_CODATA2022_sigma": "9.4936248"
+        }
+      ],
+      "proton_twelve_modular_rigidity_census": [
+        {
+          "arm_id": "P0_exact_integer_12",
+          "description": "Exact #21783 degree-0 Koszul rank 12 (eps = 0)",
+          "eps_short": "0.0",
+          "delta_mp_over_me_short": "0.0",
+          "shift_mp_ppb": "0.0",
+          "pull_mp_CODATA2022_sigma": "0.0"
+        },
+        {
+          "arm_id": "P1_plus_Delta_p0",
+          "description": "12 * (1 + Delta(p_0)) [invisible 1e-143]",
+          "eps_short": "1.088407322e-143",
+          "delta_mp_over_me_short": "-1.306088787e-142",
+          "shift_mp_ppb": "-7.1131818e-137",
+          "pull_mp_CODATA2022_sigma": "-4.0815275e-135"
+        },
+        {
+          "arm_id": "P2_plus_eta12_p0",
+          "description": "12 * (1 + eta(p_0)^12) [invisible 3e-72]",
+          "eps_short": "3.299101881e-72",
+          "delta_mp_over_me_short": "-3.958922258e-71",
+          "shift_mp_ppb": "-2.1560964e-65",
+          "pull_mp_CODATA2022_sigma": "-1.2371632e-63"
+        },
+        {
+          "arm_id": "P3_plus_E_hbar",
+          "description": "12 * (1 + E_hbar) [2.11e-7]",
+          "eps_short": "2.107929839e-7",
+          "delta_mp_over_me_short": "-2.529515807e-6",
+          "shift_mp_ppb": "-1.3776174",
+          "pull_mp_CODATA2022_sigma": "-79.047369"
+        },
+        {
+          "arm_id": "P4_plus_eta_p0",
+          "description": "12 * (1 + eta(p_0)) [1.10e-6]",
+          "eps_short": "1.104586278e-6",
+          "delta_mp_over_me_short": "-1.325503534e-5",
+          "shift_mp_ppb": "-7.2189179",
+          "pull_mp_CODATA2022_sigma": "-414.21985"
+        },
+        {
+          "arm_id": "P5_plus_poch_p0_sq",
+          "description": "12 * (1 + (p_0^2; p_0^2)_inf) [2.09e-3, EXCLUDED]",
+          "eps_short": "0.002088298373",
+          "delta_mp_over_me_short": "-0.02505958048",
+          "shift_mp_ppb": "-13647.874",
+          "pull_mp_CODATA2022_sigma": "-783111.89"
+        },
+        {
+          "arm_id": "P6_replace_by_E2_p0",
+          "description": "12 -> 12 * E_2(p_0) [catastrophic obstruction]",
+          "eps_short": "-3512.194857",
+          "delta_mp_over_me_short": "42146.33829",
+          "shift_mp_ppb": "2.2953613e+10",
+          "pull_mp_CODATA2022_sigma": "1.3170731e+12"
+        }
+      ],
+      "honest_modular_verdict": "1) On proton -12 (#21783), replacing 12 by E_2(p_0) = -3511.19 fails catastrophically (>10^10 sigma) and (p_0^2; p_0^2)_inf = 2.088e-3 fails by >10^4 sigma, while Delta(p_0) = 1.09e-143 is invisible — confirming 12 is strictly the topological degree-0 integer c/2 = 24/2 = 12. 2) On muon screening (qou-d0g5), among all canonical modular/Pochhammer functions at p_0, ONLY #21768's Dedekind S-dual E_hbar = sqrt(2*hbar_q/(pi*sqrt(3)))*eta(p_0) = 210.793 ppb closes CODATA 2022 (+0.413 ppb, +0.0186 sigma); raw eta(p_0) (-40.1 sigma), (p_0^2; p_0^2)_inf (-93,800 sigma), and Weber eta(p_0)/eta(p_0^2) (-24,000 sigma) are decisively excluded."
+    },
+    "dual_engine_certification": {
+      "num_certified_quantities": 23,
+      "max_rel_diff_flint_vs_mpmath": "2.29411226024e-97",
+      "max_flint_arb_rel_radius": "7.52252065229e-117"
+    },
+    "comparison_boundary_experimental": {
+      "codata2022": {
+        "m_mu_over_m_e": "206.7682827",
+        "m_mu_over_m_e_unc": "0.0000046",
+        "m_p_over_m_e": "1836.152673426",
+        "m_p_over_m_e_unc": "0.000000032",
+        "m_tau_over_m_e": "3477.23",
+        "m_tau_over_m_e_unc": "0.23",
+        "alpha_inv": "137.035999177",
+        "alpha_inv_unc": "0.000000021"
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

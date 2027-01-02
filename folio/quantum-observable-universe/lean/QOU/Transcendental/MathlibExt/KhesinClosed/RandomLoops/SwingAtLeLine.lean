@@ -50,7 +50,7 @@ theorem swingAt_le_line (κ : OpenPartialHomeomorph M R3) (r : ℝ) {a : ℝ →
         ((norm_le_nrm _).trans (h2 hs h3.1 h3.2))) ?_)
       rw [ENNReal.ofReal_add (by norm_num) (mul_nonneg (by positivity) (ker_nonneg _)),
         ENNReal.ofReal_mul (by positivity)]
-      refine add_le_add (by simp) (mul_le_mul_left' (le_of_eq ?_) _)
+      refine add_le_add (by simp) (mul_le_mul_right (le_of_eq ?_) _)
       exact (kap_of_mem h3 hy').symm
     · rw [indicator_of_notMem h3]; exact bot_le
   refine (lintegral_mono_ae h1).trans (le_of_eq ?_)

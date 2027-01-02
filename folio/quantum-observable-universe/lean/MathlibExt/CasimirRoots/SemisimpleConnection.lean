@@ -83,6 +83,8 @@ end Ring
 variable {K L : Type*} [Field K] [CharZero K] [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
   {H : LieSubalgebra K L} [H.IsCartanSubalgebra] [IsTriangularizable K H L]
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 open LieAlgebra.IsKilling in
 /-- The connection is flat over every ring of functions on which the roots are invertible and the derivations commute. -/
 theorem casimirOp_commute [IsKilling K L] [DecidableEq (Dual K H)] {S ι M : Type*} [CommRing S] [Algebra K S] [AddCommGroup M] [Module K M] [LieRingModule L M]

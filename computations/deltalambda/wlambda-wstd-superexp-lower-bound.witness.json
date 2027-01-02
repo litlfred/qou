@@ -1,8 +1,8 @@
 {
   "engine": "python-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T03:24:28.584143+00:00",
-  "commitSha": "bad7aa02886c6753d0a5a9a2e128473f0ff5be22",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-31T15:39:08.310647+00:00",
+  "commitSha": "376ed9541cfc967834824ff3267dce2b23f6427e",
   "assertions": [
     {
       "name": "wstd_rigorous_super_exponential_lower_bound",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 18,
+  "durationMs": 6,
   "computation": "wlambda-wstd-superexp-lower-bound",
   "scriptFile": "wlambda_wstd_superexp_lower_bound.py",
-  "scriptHash": "5c87ee93ea49",
-  "scriptCommitSha": "bad7aa02886c6753d0a5a9a2e128473f0ff5be22",
+  "scriptHash": "cfa0f4aaaf3c",
+  "scriptCommitSha": "4c331e76251e5066fab639c09ff536084e80eb9e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "38d039e3ce43a9e6"
   },
   "invocation": {
     "argv": [
@@ -146,5 +149,7 @@
         "w_over_cube": "0.335123140766440538527200735275368292032842763081135928545533"
       }
     ]
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact S_k level-3 SYT branching and Plancherel cube-moment lower bound; never reads q0"
 }

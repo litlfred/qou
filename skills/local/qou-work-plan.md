@@ -133,6 +133,14 @@ user's last message, not the most recently mentioned file.
    later agent's corpus-grep badly enough to nearly land a false
    correction in a PR body (bean `qou-2ryn`).
 
+   **Name the block in `targets:` (owner, 2026-12-27).** A bean about
+   one or more content blocks lists their labels in its front matter
+   (`targets:\n    - 'def:foo'`), so the block's 🐞 Bugs tab on the
+   site links it. This binds authoring and agentic review alike; the
+   rule and its format are in the platform `todo-manager` skill,
+   §"A work item about a content block names it in `targets:`". On
+   2026-12-27 the 478 open beans that named a block were backfilled.
+
 2. **Queue, do not pivot.** When a new request, review comment, or
    sibling-PR ask arrives mid-session, **append** it to the plan in
    priority order — do not abandon the in-progress task. Pivot only

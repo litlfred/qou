@@ -21,8 +21,6 @@ theorem hasDerivAt_cLiTwo_exp {w : ℂ} (hw : w.re < 0) :
     HasDerivAt (fun z => cLiTwo (exp z)) (-log (1 - exp w)) w := by
   have hn : ‖exp w‖ < 1 := by rw [norm_exp, Real.exp_lt_one_iff]; exact hw
   have h := (hasDerivAt_cLiTwo (exp_ne_zero w) hn).comp w (Complex.hasDerivAt_exp w)
-  convert h using 1
-  have := exp_ne_zero w
-  field_simp
+  rwa [neg_mul, div_mul_cancel₀ _ (exp_ne_zero w)] at h
 
 end MathlibExt.FigureEightGrowth

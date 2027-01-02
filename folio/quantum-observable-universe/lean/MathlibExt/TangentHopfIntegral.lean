@@ -62,7 +62,6 @@ lemma vectorPoint_incl₂ (t : A ⊗[R] A) :
         (fun _ _ => .all _ _) (incl₂ R A t) =
       TrivSqZeroExt.inl (incl R (TensorProduct.lid R A (counit.rTensor A t))) := by
   induction t with
-  | zero => simp
   | add x y hx hy => simp only [map_add, hx, hy, TrivSqZeroExt.inl_add]
   | tmul a b =>
     ext <;> simp [vectorPoint, Algebra.ofId_apply, algebraMap_dualNumber]
@@ -74,7 +73,6 @@ lemma vectorPoint_diff₂ (t : A ⊗[R] A) :
       TrivSqZeroExt.inl (diff R (TensorProduct.lid R A (counit.rTensor A t))) +
         TrivSqZeroExt.inr (incl R (TensorProduct.lid R A (v.rTensor A t))) := by
   induction t with
-  | zero => simp
   | add x y hx hy =>
     simp only [map_add, hx, hy, TrivSqZeroExt.inl_add, TrivSqZeroExt.inr_add]; abel
   | tmul a b =>
@@ -190,7 +188,6 @@ lemma fibreDeriv_form (t : A ⊗[R] A) :
         ((LinearMap.mul' R A ∘ₗ (HopfAlgebra.antipode R).lTensor A).lTensor A
           (TensorProduct.assoc R A A A (comul.rTensor A t))))) := by
   induction t with
-  | zero => simp only [map_zero]
   | add x y hx hy => simp only [map_add, hx, hy]
   | tmul a b =>
     have key : ∀ s : A ⊗[R] A,
@@ -200,7 +197,6 @@ lemma fibreDeriv_form (t : A ⊗[R] A) :
               (TensorProduct.assoc R A A A (s ⊗ₜ b))))) := by
       intro s
       induction s with
-      | zero => simp only [map_zero, zero_tmul, zero_mul]
       | add x y hx hy => simp only [map_add, add_tmul, add_mul, hx, hy]
       | tmul c d => simp
     have := key (comul a)
@@ -261,7 +257,6 @@ theorem integral_fibreDeriv (I : T →ₗ[R] R)
         (vectorPoint v hv (TensorProduct.rid R T (I.lTensor T t))).snd := by
     intro t
     induction t with
-    | zero => simp only [map_zero, TrivSqZeroExt.snd_zero]
     | add x y hx hy => simp only [map_add, TrivSqZeroExt.snd_add, hx, hy]
     | tmul x y =>
       obtain ⟨r, s, h⟩ := exists_vectorPoint v hv x

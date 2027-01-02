@@ -217,30 +217,29 @@ end BridgeBTensorSquareStokes
 
 Over a field `Ring.inverse` is `⁻¹` and `IsUnit q` is `q ≠ 0`; these are the original statements. -/
 
-section BridgeBFieldForms
+section BridgeBNamedForms
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-theorem heckeDiscriminant_eq_qd2_sq (q : K) (hq : q ≠ 0) :
-    heckeDiscriminant q = (q + q⁻¹) ^ 2 := by
-  simpa only [Ring.inverse_eq_inv] using heckeDiscriminant_eq_qd2_sqR q (isUnit_iff_ne_zero.mpr hq)
+local notation "ri" => Ring.inverse
 
-theorem tensorSquare_charpoly_factors (q : K) (hq : q ≠ 0) (X : K) :
-    (X - q ^ 2) * (X + 1) * (X + 1) * (X - q⁻¹ ^ 2) =
-      (X + 1) ^ 2 * (X ^ 2 - (q ^ 2 + q⁻¹ ^ 2) * X + 1) := by
-  simpa only [Ring.inverse_eq_inv] using
-    tensorSquare_charpoly_factorsR q (isUnit_iff_ne_zero.mpr hq) X
+theorem heckeDiscriminant_eq_qd2_sq (q : K) (hq : IsUnit q) :
+    heckeDiscriminant q = (q + ri q) ^ 2 :=
+  heckeDiscriminant_eq_qd2_sqR q hq
 
-theorem tensorSquare_outer_discriminant (q : K) (hq : q ≠ 0) :
-    tensorSquareOuterDiscriminant q = (q - q⁻¹) ^ 2 * (q + q⁻¹) ^ 2 := by
-  simpa only [Ring.inverse_eq_inv] using
-    tensorSquare_outer_discriminantR q (isUnit_iff_ne_zero.mpr hq)
+theorem tensorSquare_charpoly_factors (q : K) (hq : IsUnit q) (X : K) :
+    (X - q ^ 2) * (X + 1) * (X + 1) * (X - ri q ^ 2) =
+      (X + 1) ^ 2 * (X ^ 2 - (q ^ 2 + ri q ^ 2) * X + 1) :=
+  tensorSquare_charpoly_factorsR q hq X
 
-theorem tensorSquare_discriminant_eq_h_sq_mul_hecke (q : K) (hq : q ≠ 0) :
-    tensorSquareOuterDiscriminant q = (q - q⁻¹) ^ 2 * heckeDiscriminant q := by
-  simpa only [Ring.inverse_eq_inv] using
-    tensorSquare_discriminant_eq_h_sq_mul_heckeR q (isUnit_iff_ne_zero.mpr hq)
+theorem tensorSquare_outer_discriminant (q : K) (hq : IsUnit q) :
+    tensorSquareOuterDiscriminant q = (q - ri q) ^ 2 * (q + ri q) ^ 2 :=
+  tensorSquare_outer_discriminantR q hq
 
-end BridgeBFieldForms
+theorem tensorSquare_discriminant_eq_h_sq_mul_hecke (q : K) (hq : IsUnit q) :
+    tensorSquareOuterDiscriminant q = (q - ri q) ^ 2 * heckeDiscriminant q :=
+  tensorSquare_discriminant_eq_h_sq_mul_heckeR q hq
+
+end BridgeBNamedForms
 
 end QOU.Mass.AdditiveConnectionMixedResidueZero

@@ -46,7 +46,7 @@ theorem height_dilog {z : ℂ} (hz : |z.re| < 1) :
   have d : ∀ w ∈ S, HasDerivAt (fun w => height w - (-(Real.pi * I / 4 * w ^ 2) + Real.pi * I / 12 +
       I / Real.pi * cLiTwoExt (-exp (Real.pi * I * w)))) 0 w := fun w hw => by
     have e : HasDerivAt (fun w : ℂ => -exp (Real.pi * I * w)) (-(exp (Real.pi * I * w) * (Real.pi * I))) w := by
-      simpa using (((hasDerivAt_id w).const_mul (Real.pi * I : ℂ)).cexp).neg
+      simpa using (((hasDerivAt_id w).const_mul (Real.pi * I : ℂ)).cexp).fun_neg
     have l := HasDerivAt.comp (h₂ := cLiTwoExt) (h := fun w : ℂ => -exp (Real.pi * I * w)) w (hasDerivAt_cLiTwoExt' (nc w hw) (neg_ne_zero.2 (exp_ne_zero (Real.pi * I * w)))) e
     refine ((hasDerivAt_height hw).2.1.sub ((((hasDerivAt_pow 2 w).const_mul (Real.pi * I / 4 : ℂ)).neg.add_const _).add
       (l.const_mul (I / Real.pi : ℂ)))).congr_deriv ?_

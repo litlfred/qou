@@ -53,7 +53,7 @@ theorem term_log_omega3_le_upperCoeff {Q fuel f : ℕ} (hQ : 1 ≤ Q) (hf : 1 �
         = (log2UpperCoeff Q fuel f w3 : ℝ) / (Q : ℝ) * Real.log 2 := by
       unfold log2UpperCoeff
       rw [if_neg hf1]
-      have hiff : ((0 : ℝ) ≤ (w3 : ℝ)) ↔ (0 ≤ w3) := Int.cast_nonneg
+      have hiff : ((0 : ℝ) ≤ (w3 : ℝ)) ↔ (0 ≤ w3) := Int.cast_nonneg_iff
       by_cases hw : 0 ≤ w3
       · rw [if_pos (hiff.mpr hw), if_pos hw]
       · rw [if_neg (mt hiff.mp hw), if_neg hw]

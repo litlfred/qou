@@ -16,6 +16,13 @@ frame numerically.
     python3 computations/figures/q_parallel_transport/q_parallel_transport.py              # witness
     python3 computations/figures/q_parallel_transport/q_parallel_transport.py --page D.json # compare
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -69,7 +76,7 @@ def main():
                "construction": "regular geodesic triangle in H^2 with interior angle pi - theta(q); holonomy = area (Gauss-Bonnet, cited)",
                "illustrative": "every q is an illustrative rational in 1/phi < q < phi; q0 is not used",
                "panels": panels}
-    (HERE / "q-parallel-transport.witness.json").write_text(json.dumps(witness, indent=1, ensure_ascii=False) + "\n")
+    (HERE / "q-parallel-transport.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy", q0_anchor=False), indent=1, ensure_ascii=False) + "\n")
     print("witness written; exact identities verified")
 
 

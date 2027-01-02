@@ -217,7 +217,8 @@ theorem spanMurphy_eq_span_image (P : PartOf (n + 1) → Prop) :
       (sytEquiv _).symm_apply_apply _
     have e2 : toBraidKnotSYT (sytEquiv _ (tableauToSYT v hv)) = tableauToSYT v hv :=
       (sytEquiv _).symm_apply_apply _
-    simp only [murphyBasis_apply, murphyStarFamily, e1, e2, sytToTableau_tableauToSYT]
+    erw [murphyBasis_apply]
+    simp only [murphyStarFamily, e1, e2, sytToTableau_tableauToSYT]
   · refine Submodule.span_le.2 ?_
     rintro y ⟨x, hx, rfl⟩
     rw [murphyBasis_apply]
@@ -294,6 +295,7 @@ theorem murphyBasis_cellIndex (p : Nat.Partition (n + 1))
   simp only [murphyStarFamily, cellIndex, e, sytToTableau_tableauToSYT, mStar]
   rw [show D (QOU.Mathlib.partitionShape_card p) (refTab (QOU.Mathlib.partitionShape p)) = 1
     from D_refTab p, Tw_one, mul_one]
+  rfl
 
 /-- **The cell vectors are linearly independent over `K`.** A combination of the `m_{s t^λ}`
 that lies in `H^{>λ}` has Murphy coordinates supported both on shape `λ` and on shapes

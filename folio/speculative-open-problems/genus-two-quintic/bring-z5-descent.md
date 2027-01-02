@@ -1,0 +1,5 @@
+Both :refterm[Bring's surface]{#meqou-foundations:brings-surface} $\mathcal{B}_{\mathrm{Br}}$ and $\mathcal{X}_5 \colon y^2 = x^5 - 1$ have symmetries of order $5$. One could hope that $\mathcal{X}_5$ is the quotient of $\mathcal{B}_{\mathrm{Br}}$ by a $5$-cycle $\tau$ of $S_5$. It is not. A $5$-cycle has four fixed points on $\mathcal{B}_{\mathrm{Br}}$, and [the quotient has genus $0$](#meqou-geometry-and-mass:prop:bring-quotient-genus).
+
+$\mathcal{B}_{\mathrm{Br}}$ does have quotients of genus $2$, by a product of two disjoint transpositions and by a $3$-cycle. Neither is $\mathcal{X}_5$. The Jacobian of $\mathcal{B}_{\mathrm{Br}}$ is isogenous to $E^4$ for an elliptic curve $E$ \cite{riera-rodriguez-1992}, so the Jacobian of such a quotient is isogenous to $E^2$. The Jacobian of $\mathcal{X}_5$ is simple: the field $\mathbb{Q}(\zeta_5)$ acts on it, and this field contains no imaginary quadratic field. For the same reason there is no non-constant map $\mathcal{B}_{\mathrm{Br}} \to \mathcal{X}_5$ at all.
+
+What the two curves share is a representation of $\mathbb{Z}_5$, [not a map](#rem:x5-bring-prym-jacobian).

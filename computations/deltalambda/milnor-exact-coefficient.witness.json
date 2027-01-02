@@ -3,7 +3,7 @@
   "scriptFile": "computations/deltalambda/milnor_exact_coefficient_probe.py",
   "computation": "milnor-exact-coefficient",
   "description": "Route C of #4480: A=3..6 iterated-commutator Brunnian trace-deficit leading ORDER + leading COEFFICIENT mubar_A, in two trace conventions from the same Hoefsmit chi_lambda and canonical Wenzl y_lambda: SIGNED tr_M=sum y_lambda chi_lambda (genuine cyclic Markov trace / conv D) and ABS g=sum y_lambda|chi_lambda| (non-cyclic perblock, #4364/#4378). Deficit D_A=1-trace(w_A)/trace(unlink), h=q-q^-1; w_A = left-normed band commutator, Brunnian-verified by strand-forgetting d_k->identity. Leading order via log-log slope; mubar_A via even-poly fit of D_A/h^{2(A-1)} -> constant, with rational reconstruction. Also the 1.585x bridge check (honest yes/no). STRICT anti-fit: 0 free params, words fixed by the topological Brunnian constraint, mubar_A extracted not fit, nothing wired.",
-  "timestamp": "2026-12-19T10:45:19.822985+00:00",
+  "timestamp": "2027-01-02T00:40:59.695172+00:00",
   "parameters": {
     "free_parameters": 0,
     "dps": 50,
@@ -156,11 +156,11 @@
       "6": "-5.999995251775836"
     }
   },
-  "scriptHash": "988dc84685e5",
-  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "commitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
+  "scriptHash": "73b2b1754f8f",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "engine": "python",
-  "computedAt": "2026-12-19T10:45:20.227906+00:00",
+  "computedAt": "2027-01-02T00:40:59.748275+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

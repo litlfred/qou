@@ -369,7 +369,7 @@ theorem two_row_ocneanu_weight_agrees_h4 {R : Type*} [CommRing R] (q : R)
   norm_num only
   rw [hb5, hb3, hb1, hb2]
   have hs : IsUnit (q + Ring.inverse q) := by
-    refine isUnit_of_mul_eq_one _ (q * Ring.inverse (q ^ 2 + 1)) ?_
+    refine IsUnit.of_mul_eq_one (q * Ring.inverse (q ^ 2 + 1)) ?_
     linear_combination e2 + Ring.inverse (q ^ 2 + 1) * e
   have hsj : Ring.inverse (q + Ring.inverse q) = q * Ring.inverse (q ^ 2 + 1) := by
     have h := (Ring.inverse_mul_eq_iff_eq_mul (q + Ring.inverse q) 1
@@ -1247,8 +1247,8 @@ Over **every** `[CommRing A]` with `hI : DividedPowers I` and `t ∈ I`:
    with **zero factorial denominators** (`1/6 .. 1/40320` absorbed into `γ_K(t)`). -/
 theorem zGPMT_dpSeries_ode_and_screened_through_eight {A : Type*} [CommRing A] {I : Ideal A}
     (hI : DividedPowers I) {t : A} (ht : t ∈ I) (μ : ℕ → A) :
-    PowerSeries.derivative A (DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t) =
-        PowerSeries.derivative A (DividedPowers.dpSeries hI (mGPMTScreenedSeq μ) t) *
+    PowerSeries.derivative (DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t) =
+        PowerSeries.derivative (DividedPowers.dpSeries hI (mGPMTScreenedSeq μ) t) *
           DividedPowers.dpSeries hI (zGPMTScreenedSeq μ) t ∧
       zGPMTScreenedSeq μ 0 = 1 ∧
       zGPMTScreenedSeq μ 1 = 0 ∧

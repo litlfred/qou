@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-braid-exclusion-symmetric-character-ratio",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:braid-exclusion-symmetric-character-ratio",
+  "kind": "proof",
+  "title": "Proof that the exclusion-to-symmetric character ratio depends only on length and writhe",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-exclusion-symmetric-character-ratio"
+  ],
+  "leanRef": "qou:QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle",
+  "leanVerified": true,
+  "text": "braid-exclusion-symmetric-character-ratio-proof.md",
+  "provenance": "authored"
+}

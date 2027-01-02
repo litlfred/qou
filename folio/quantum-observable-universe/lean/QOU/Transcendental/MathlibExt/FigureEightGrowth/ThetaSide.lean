@@ -46,7 +46,7 @@ theorem interp_half_le (hu : 0 < u) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ N : ℕ i
         rw [Complex.ofReal_zero, zero_mul, zero_div, neg_zero] at h4
         refine h4.congr fun N => ?_
         simp only [Function.comp]; push_cast; ring
-      simpa using (Complex.continuous_exp.tendsto 0).comp h2
+      simpa [Function.comp_def] using (Complex.continuous_exp.tendsto 0).comp h2
     refine ((continuousOn_cLiTwo_closedBall 1 (by simp)).tendsto).comp
       (tendsto_nhdsWithin_iff.2 ⟨h1, ?_⟩)
     filter_upwards [eventually_gt_atTop 0] with N hN

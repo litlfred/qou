@@ -1,13 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T06:44:16.812646+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T13:40:02.363024+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "durationMs": 0,
   "computation": "crystal-yekutieli-probes-abcd",
   "scriptFile": "crystal_yekutieli_probes_abcd.py",
-  "scriptHash": "65d1a0d62c7a",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "99dcc515524e",
+  "scriptCommitSha": "9a5d4402f859702d68a8b0b403be5e781734aead",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -110,5 +110,8 @@
     "probes-abcd-followup",
     "tessellation-coordinate-free",
     "wedderburn-shortcut-confirmed"
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "evaluates Probes B and D Borromean Markov trace at canonical proton pin q_parameter.Q_MP"
 }

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-10-10T08:14:34.361619+00:00",
-  "commitSha": "56109c8579a2cf9ae1b5875e745352030b869267",
+  "computedAt": "2026-12-31T23:57:02.376184+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "producer_ladder_has_nonzero_u1_rung_both_anchors",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "qbeta-alpha-eff-hoefsmit-symbolic-probe",
   "scriptFile": "qbeta_alpha_eff_hoefsmit_symbolic_probe.py",
-  "scriptHash": "bf6cf7140f2c",
-  "scriptCommitSha": "6ff3254a0f7d56d7961ba93607680644b8d7b07b",
+  "scriptHash": "5f7b39a4ea03",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,14 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.17",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "2986fe4aa825b156"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

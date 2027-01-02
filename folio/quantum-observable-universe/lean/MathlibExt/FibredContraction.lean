@@ -1,5 +1,8 @@
 import MathlibExt.FibredChains
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # From chains on configurations to fibred chains
 
@@ -37,8 +40,8 @@ theorem mulF_single (m : V →₀ k) (v : V) (z : Chains k W) :
 theorem mulF_apply (m : V →₀ k) (z : V →₀ Chains k W) (v : V) :
     mulF k op m z v = ι k (m.mapDomain (op v)) * z v := by
   induction z using Finsupp.induction_linear with
-  | zero => rw [map_zero, zero_apply, mul_zero]
-  | add x y hx hy => rw [map_add, add_apply, add_apply, hx, hy, mul_add]
+  | zero => rw [map_zero, Finsupp.zero_apply, mul_zero]
+  | add x y hx hy => rw [map_add, Finsupp.add_apply, Finsupp.add_apply, hx, hy, mul_add]
   | single w z =>
     rw [mulF_single]
     by_cases h : v = w
@@ -51,8 +54,8 @@ def putF : (V →₀ k) →ₗ[k] Chains k V →ₗ[k] (V →₀ Chains k W) :=
 
 theorem putF_apply (m : V →₀ k) (z : Chains k V) (v : V) : putF k op m z v = m v • mapHom k (op v) z := by
   induction m using Finsupp.induction_linear with
-  | zero => rw [map_zero, LinearMap.zero_apply, zero_apply, zero_apply, zero_smul]
-  | add x y hx hy => rw [map_add, LinearMap.add_apply, add_apply, hx, hy, add_apply, add_smul]
+  | zero => rw [map_zero, LinearMap.zero_apply, Finsupp.zero_apply, Finsupp.zero_apply, zero_smul]
+  | add x y hx hy => rw [map_add, LinearMap.add_apply, Finsupp.add_apply, hx, hy, Finsupp.add_apply, add_smul]
   | single w c =>
     have e : putF k op (single w c) z = single w (c • mapHom k (op w) z) := by
       have e₁ : putF k op (single w c) = c • (lsingle w ∘ₗ (mapHom k (op w)).toLinearMap) := by
@@ -69,10 +72,12 @@ theorem putF_apply (m : V →₀ k) (z : Chains k V) (v : V) : putF k op m z v =
 def contractAux : (V →₀ k) →ₗ[k] Chains k V × (V →₀ Chains k W) →ₗ[k] (V →₀ Chains k W) :=
   LinearMap.mk₂ k (fun m x => putF k op m x.1 - mulF k op m x.2)
     (fun m m' x => Finsupp.ext fun v => by
-      simp only [sub_apply, add_apply, LinearMap.add_apply, putF_apply, mulF_apply, mapDomain_add, map_add, add_mul]
+      simp only [Finsupp.sub_apply, Finsupp.add_apply, LinearMap.add_apply, putF_apply, mulF_apply,
+        mapDomain_add, map_add, add_mul]
       abel)
     (fun c m x => Finsupp.ext fun v => by
-      simp only [sub_apply, smul_apply, LinearMap.smul_apply, putF_apply, mulF_apply, mapDomain_smul, map_smul, smul_mul_assoc, smul_sub])
+      simp only [Finsupp.sub_apply, Finsupp.smul_apply, LinearMap.smul_apply, putF_apply, mulF_apply,
+        mapDomain_smul, map_smul, smul_mul_assoc, smul_sub])
     (fun m x y => by
       beta_reduce
       rw [Prod.fst_add, Prod.snd_add, map_add, map_add]; abel)
@@ -83,7 +88,7 @@ def contractAux : (V →₀ k) →ₗ[k] Chains k V × (V →₀ Chains k W) →
 theorem contractAux_apply (m : V →₀ k) (x : Chains k V × (V →₀ Chains k W)) (v : V) :
     contractAux k op m x v = m v • mapHom k (op v) x.1 - ι k (m.mapDomain (op v)) * x.2 v := by
   change (putF k op m x.1 - mulF k op m x.2) v = _
-  rw [sub_apply, putF_apply, mulF_apply]
+  rw [Finsupp.sub_apply, putF_apply, mulF_apply]
 
 theorem contractAux_contractAux (m : V →₀ k) (x : Chains k V) (y : V →₀ Chains k W) :
     contractAux k op m (ι k m * x, contractAux k op m (x, y)) = (0 : QuadraticForm k (V →₀ k)) m • y := by
@@ -110,16 +115,17 @@ theorem contract_ι_mul (m : V →₀ k) (z : Chains k V) (v : V) :
 /-- **The contraction anticommutes with the boundary maps.** -/
 theorem bdF_contract (z : Chains k V) : Fibred.bdF k (contract k op z) = -contract k op (bd k z) := by
   refine Finsupp.ext fun v => ?_
-  rw [Fibred.bdF_apply, neg_apply]
+  rw [Fibred.bdF_apply, Finsupp.neg_apply]
   induction z using CliffordAlgebra.left_induction with
   | algebraMap r => rw [Algebra.algebraMap_eq_smul_one, map_smul, map_smul, contract_one, bd_one, smul_zero, smul_zero,
-      map_zero, zero_apply, map_zero, neg_zero]
-  | add x y hx hy => rw [map_add, add_apply, map_add, hx, hy, map_add, map_add, add_apply, neg_add]
+      map_zero, Finsupp.zero_apply, map_zero, neg_zero]
+  | add x y hx hy => rw [map_add, Finsupp.add_apply, map_add, hx, hy, map_add, map_add, Finsupp.add_apply, neg_add]
   | ι_mul x m hx =>
     change bd k (contract k op (ι k m * x) v) = -contract k op (bd k (ι k m * x)) v
     have h : aug k (m.mapDomain (op v)) = aug k m := by
       rw [aug, linearCombination_mapDomain]; rfl
-    rw [contract_ι_mul, bd_ι_mul, map_sub, map_sub, map_smul, map_smul, bd_mapHom, bd_ι_mul, sub_apply, smul_apply,
+    rw [contract_ι_mul, bd_ι_mul, map_sub, map_sub, map_smul, map_smul, bd_mapHom, bd_ι_mul,
+      Finsupp.sub_apply, Finsupp.smul_apply,
       contract_ι_mul, hx, h, mul_neg]
     abel
 
@@ -128,7 +134,7 @@ theorem contract_wedge : ∀ {n : ℕ} (x : Fin (n + 1) → V), contract k op (w
     ∑ i : Fin (n + 1), (-1 : k) ^ (i : ℕ) • single (x i) (wedge k (op (x i) ∘ x ∘ i.succAbove))
   | 0, x => by
     refine Finsupp.ext fun v => ?_
-    rw [← Fin.cons_self_tail x, wedge_cons, pt, contract_ι_mul, wedge_zero, contract_one, zero_apply, mul_zero, sub_zero,
+    rw [← Fin.cons_self_tail x, wedge_cons, pt, contract_ι_mul, wedge_zero, contract_one, Finsupp.zero_apply, mul_zero, sub_zero,
       Fin.sum_univ_one, wedge_zero, Fin.val_zero, pow_zero, one_smul, map_one, Fin.cons_zero]
     by_cases h : v = x 0
     · subst h; rw [single_eq_same, single_eq_same, one_smul]
@@ -141,13 +147,13 @@ theorem contract_wedge : ∀ {n : ℕ} (x : Fin (n + 1) → V), contract k op (w
       Fin.cases (congrArg x (Fin.succ_succAbove_zero i)) (fun j => by
         rw [Fin.cons_succ, Function.comp_apply, Fin.succ_succAbove_succ]; rfl) j
     conv_lhs => rw [← Fin.cons_self_tail x, wedge_cons, pt, contract_ι_mul, contract_wedge (Fin.tail x)]
-    conv_rhs => rw [Fin.sum_univ_succ, add_apply, h₀, Fin.val_zero, pow_zero, one_smul]
+    conv_rhs => rw [Fin.sum_univ_succ, Finsupp.add_apply, h₀, Fin.val_zero, pow_zero, one_smul]
     rw [sub_eq_add_neg, finset_sum_apply, finset_sum_apply, Finset.mul_sum, ← Finset.sum_neg_distrib, mapDomain_single, mapHom_wedge]
     refine congrArg₂ (· + ·) ?_ (Finset.sum_congr rfl fun i _ => ?_)
     · by_cases h : v = x 0
       · subst h; rw [single_eq_same, single_eq_same, one_smul]
       · rw [single_eq_of_ne h, single_eq_of_ne h, zero_smul]
-    · rw [Fin.val_succ, pow_succ, mul_neg_one, neg_smul, neg_apply, smul_apply, smul_apply, mul_smul_comm]
+    · rw [Fin.val_succ, pow_succ, mul_neg_one, neg_smul, Finsupp.neg_apply, Finsupp.smul_apply, Finsupp.smul_apply, mul_smul_comm]
       refine congrArg (fun y => -(_ • y)) ?_
       change _ * single (x i.succ) _ v = _
       by_cases h' : v = x i.succ
@@ -172,8 +178,8 @@ theorem contract_rep (hop : ∀ (g : G) (v w : V), op (g • v) (g • w) = g �
     have e : rep k G V g (algebraMap k (Chains k V) r) = algebraMap k (Chains k V) r := AlgHom.commutes (mapHom k (g • ·)) r
     refine Eq.trans ?_ (congrArg (rep k G W g) (DFunLike.congr_fun (h r) v).symm)
     refine (DFunLike.congr_fun ((congrArg (contract k op) e).trans (h r)) (g • v)).trans ?_
-    rw [zero_apply, zero_apply, map_zero]
-  | add x y hx hy => rw [map_add, map_add, map_add, add_apply, add_apply, map_add, hx, hy]
+    rw [Finsupp.zero_apply, Finsupp.zero_apply, map_zero]
+  | add x y hx hy => rw [map_add, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply, map_add, hx, hy]
   | ι_mul x m hx =>
     have e : rep k G V g (ι k m * x) = ι k (m.mapDomain (g • ·)) * rep k G V g x :=
       (map_mul (mapHom k (g • ·)) _ _).trans (congrArg (· * _) (mapHom_ι k _ m))
@@ -184,7 +190,7 @@ theorem contract_rep (hop : ∀ (g : G) (v w : V), op (g • v) (g • w) = g �
         ((congrArg (fun f => mapHom k f x) hf).trans (DFunLike.congr_fun (mapHom_comp k (g • · : W → W) (op v)) x))
     change contract k op (rep k G V g (ι k m * x)) (g • v) = rep k G W g (contract k op (ι k m * x) v)
     rw [e, contract_ι_mul, contract_ι_mul, map_sub, LinearMap.map_smul, e', hx, e₁, ← mapDomain_comp, ← mapDomain_comp, hf,
-      mapDomain_apply (MulAction.injective g)]
+      mapDomain_apply_of_injective (MulAction.injective g)]
 
 end Definition
 
@@ -217,23 +223,21 @@ theorem contract_mem_cycles (n : ℕ) : ∀ z ∈ X.cycles k (n + 1), contract k
     exact h⟩
 
 /-- The contraction, with a sign, on chains. -/
-def C (n : ℕ) : X.C k (n + 1) ⟶ Y.C k n where
-  hom := ModuleCat.ofHom (((-1 : k) ^ n • contract k c.op).restrict fun z hz =>
-    Submodule.smul_mem _ _ (c.contract_mem k n z hz))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (by
+def C (n : ℕ) : X.C k (n + 1) ⟶ Y.C k n :=
+  Rep.ofHom ⟨((-1 : k) ^ n • contract k c.op).restrict fun z hz =>
+    Submodule.smul_mem _ _ (c.contract_mem k n z hz), fun g => LinearMap.ext fun z => Subtype.ext (by
     change (-1 : k) ^ n • contract k c.op (rep k G V g z.1) = Fibred.rep k G V W g ((-1 : k) ^ n • contract k c.op z.1)
-    rw [contract_rep k c.op c.op_smul, map_smul]))
+    rw [contract_rep k c.op c.op_smul, map_smul])⟩
 
 /-- The contraction, with a sign, on cycles. -/
-def Z (n : ℕ) : X.Z k (n + 1) ⟶ Y.Z k n where
-  hom := ModuleCat.ofHom (((-1 : k) ^ n • contract k c.op).restrict fun z hz =>
-    Submodule.smul_mem _ _ (c.contract_mem_cycles k n z hz))
-  comm g := ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (by
+def Z (n : ℕ) : X.Z k (n + 1) ⟶ Y.Z k n :=
+  Rep.ofHom ⟨((-1 : k) ^ n • contract k c.op).restrict fun z hz =>
+    Submodule.smul_mem _ _ (c.contract_mem_cycles k n z hz), fun g => LinearMap.ext fun z => Subtype.ext (by
     change (-1 : k) ^ n • contract k c.op (rep k G V g z.1) = Fibred.rep k G V W g ((-1 : k) ^ n • contract k c.op z.1)
-    rw [contract_rep k c.op c.op_smul, map_smul]))
+    rw [contract_rep k c.op c.op_smul, map_smul])⟩
 
 theorem toZ_Z (n : ℕ) : X.toZ k (n + 1) ≫ c.Z k n = c.C k (n + 1) ≫ Y.toZ k n :=
-  Action.Hom.ext (ModuleCat.hom_ext (LinearMap.ext fun z => Subtype.ext (by
+  Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun z => Subtype.ext (by
     change (-1 : k) ^ n • contract k c.op (bd k z.1) = Fibred.bdF k ((-1 : k) ^ (n + 1) • contract k c.op z.1)
     rw [map_smul, bdF_contract, pow_succ, mul_neg_one, neg_smul, smul_neg, neg_neg])))
 

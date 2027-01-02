@@ -81,7 +81,7 @@ theorem saddle_zero : IntegrableOn (fun s : ℝ => (1 - s * Real.cosh (2 / 3 * s
     (by simp only [F']; fun_prop : Measurable (F' (2 / 3))).aestronglyMeasurable
   obtain ⟨i0, v0⟩ := integral_two_thirds
   obtain ⟨i1, d1⟩ := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict (Ioi (0 : ℝ))) (F := F) (F' := F')
-    (x₀ := (2 / 3 : ℝ)) (bound := g) (by norm_num : (0 : ℝ) < 1 / 6) (Eventually.of_forall me) i0 me'
+    (x₀ := (2 / 3 : ℝ)) (bound := g) (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1 / 6)) (Eventually.of_forall me) i0 me'
     ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun s hs => bd s hs)) ig
     ((ae_restrict_iff' measurableSet_Ioi).2 (Eventually.of_forall fun s hs x _ => by
       have h : HasDerivAt (fun x : ℝ => Real.sinh (x * s)) (Real.cosh (x * s) * (1 * s)) x :=

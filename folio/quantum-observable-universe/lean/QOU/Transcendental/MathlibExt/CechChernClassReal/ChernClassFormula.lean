@@ -1,5 +1,8 @@
 import QOU.Transcendental.MathlibExt.CechChernClassReal.ContinuousRealToCircle
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `CechChernClassReal`, step 6 of 13: `chernClass_formula`
 
@@ -62,7 +65,7 @@ noncomputable def expExtension :
       apply ContinuousMap.ext
       intro x
       apply Multiplicative.toAdd.injective
-      rw [postcomp_apply, toAdd_intToReal, hn x]
+      erw [postcomp_apply, toAdd_intToReal, hn x]
       rfl
     · rintro ⟨a, rfl⟩
       apply ContinuousMap.ext

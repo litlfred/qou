@@ -88,7 +88,8 @@ theorem lintegral_region_le {c₁ R₁ c₂ R₂ X : ℝ} (hR₁ : 0 < R₁) (hR
     have b1 : (x - c) / R ≠ -1 := by rw [Ne, div_eq_iff hR.ne']; intro h; linarith
     have b2 : (x - c) / R ≠ 1 := by rw [Ne, div_eq_iff hR.ne']; intro h; linarith
     have h3 := (Real.hasDerivAt_arcsin b1 b2).comp x (((hasDerivAt_id x).sub_const c).div_const R)
-    convert h3 using 1
+    refine h3.congr_deriv ?_
+    symm
     have h4 : 1 - ((x - c) / R) ^ 2 = (R ^ 2 - (x - c) ^ 2) / R ^ 2 := by field_simp
     have h5 := Real.sqrt_pos.2 (pos hx)
     rw [h4, Real.sqrt_div (pos hx).le, Real.sqrt_sq hR.le]

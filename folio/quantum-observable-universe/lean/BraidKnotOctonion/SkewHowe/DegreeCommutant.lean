@@ -87,7 +87,7 @@ theorem degPart_eq (K : ℕ) : degPart q n n' K = part q n (fun _ => 1) K := by
       obtain ⟨g, rfl⟩ := h
       rw [prodMap_pairKet]
       have := letters_mem (q := q) (fun _ => 1) g
-      simpa using this
+      simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one, nsmul_eq_mul, Nat.cast_id] at this; exact this
     | zero => rw [map_zero]; exact Submodule.zero_mem _
     | add _ _ _ _ h1 h2 => rw [map_add]; exact Submodule.add_mem _ h1 h2
     | smul r _ _ h => rw [map_smul]; exact Submodule.smul_mem _ r h

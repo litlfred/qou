@@ -81,9 +81,10 @@ lemma contMDiff_adInv (v : GroupLieAlgebra J G) :
     rw [one_mul, inv_mul_cancel])
   refine h.congr fun g => ?_
   simp only [Function.comp_apply, tangentMap]
-  rw [adInv_eq]
+  refine (adInv_eq (E := E) (J := J) g v).trans ?_
   refine Eq.trans ?_ (mfderiv_prod_eq_add_apply (hd (g, 1))).symm
   simp
+  rfl
 
 /-- The coordinates of `Ad_{h⁻¹} Λ` are smooth in `h`. -/
 lemma contMDiff_map_adInv [FiniteDimensional ℝ E] (Λ : ExteriorAlgebra ℝ E) :
@@ -189,7 +190,10 @@ lemma map_adInv_eq (ha : SmoothAction J I Side.right act)
     rw [one_mul, mul_one] at a1
     rw [a3] at a2
     rw [adInv, ← a2, ContinuousLinearMap.comp_assoc, ContinuousLinearMap.comp_assoc, a1]
-  rw [e1, e2, ← map_comp_apply, h0, map_comp_apply]
+  have key : ∀ x : ExteriorAlgebra ℝ E, map (dL J σ 1).toLinearMap x = map (dR J σ 1).toLinearMap x →
+      map (adInv J h).toLinearMap x = map (adInv J (σ * h)).toLinearMap x := fun x hx => by
+    rw [e1, e2, ← map_comp_apply, hx, map_comp_apply]
+  exact key Λ h0
 
 /-- The extension of a linear map to the exterior algebra preserves the degree. -/
 lemma map_mem_pow {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup V₂] [Module ℝ V₂]
@@ -197,9 +201,9 @@ lemma map_mem_pow {V₁ V₂ : Type*} [AddCommGroup V₁] [Module ℝ V₁] [Add
     map T x ∈ ⋀[ℝ]^n V₂ := by
   refine hom_ind (C := fun n x => map T x ∈ ⋀[ℝ]^n V₂) (fun a => ?_) (fun n x y hx hy => ?_)
     (fun n u w _ ih => ?_) hx
-  · dsimp only; rw [AlgHom.commutes]; exact alg_mem a
-  · dsimp only; rw [map_add]; exact Submodule.add_mem _ hx hy
-  · dsimp only; rw [map_mul, map_apply_ι]; exact ι_mul_mem _ ih
+  · rw [AlgHom.commutes]; exact alg_mem a
+  · rw [map_add]; exact Submodule.add_mem _ hx hy
+  · rw [map_mul, map_apply_ι]; exact ι_mul_mem _ ih
 
 section Aleph
 
@@ -275,8 +279,12 @@ theorem exists_alephVF [FiniteDimensional ℝ E] (hone : ∀ p, act p 1 = p)
       (∑ i, f i • ext γ (b i : ExteriorAlgebra ℝ E))).trans ?_
     refine (congrArg₂ (fun x y : ExteriorAlgebra ℝ V => x - y) (hv Λ) h2).trans ?_
     refine Eq.trans ?_ (hℵ h).symm
-    rw [map_comp_apply, hT2, ← hT1, ← map_comp_apply, ← map_comp_apply, ← map_sub]
-    rfl
+    have key : ∀ x : ExteriorAlgebra ℝ E,
+        map T.toLinearMap x - map T.toLinearMap (map (adInv J h).toLinearMap x) =
+          map (dOrb ha o h).toLinearMap
+            (map (dL J h 1).toLinearMap x - map (dR J h 1).toLinearMap x) := fun x => by
+      rw [map_comp_apply, hT2, ← hT1, ← map_comp_apply, ← map_comp_apply, ← map_sub]
+    exact key Λ
 
 end Aleph
 

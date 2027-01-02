@@ -10,6 +10,7 @@ Preregistration: PREREGISTRATION.md (P29-P32), committed before this script ran.
 """
 from __future__ import annotations
 import json
+import os
 from pathlib import Path
 import sys
 from mpmath import mp, mpf
@@ -23,10 +24,18 @@ from qou_substrate.precision import fmt  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
 
 BANDS = ((17, 56), (57, 150), (151, 300))
-W = json.loads((ROOT / "computations" / "mass-table-comprehensive.witness.json").read_text(), parse_float=str)
-D17 = json.loads((ROOT / "computations" / "probes" / "shell_coulomb_attribution" /
-                  "shell-coulomb-attribution-oes-level-spacing.witness.json").read_text())["data"]
-AME = json.loads((ROOT / "computations" / "data" / "ame2020.json").read_text(), parse_float=str)["entries"]
+# Inputs are read as at the commit of the registered run (owner ruling 2026-12-27). The D19/D20
+# probes that import this module registered on a later commit and set LIGHT_BAND_INPUT_SHA first.
+REGISTERED_INPUTS = "e8060d8c325b47c33fc0e39198f8dd047aba255c"
+INPUT_SHA = os.environ.get("LIGHT_BAND_INPUT_SHA", REGISTERED_INPUTS)
+sys.path.insert(0, str(HERE.parent))
+import pinned_inputs  # noqa: E402
+W = json.loads(pinned_inputs.text_at(INPUT_SHA, "computations/mass-table-comprehensive.witness.json"),
+               parse_float=str)
+D17 = json.loads(pinned_inputs.text_at(
+    INPUT_SHA, "computations/probes/shell_coulomb_attribution/"
+    "shell-coulomb-attribution-oes-level-spacing.witness.json"))["data"]
+AME = json.loads(pinned_inputs.text_at(INPUT_SHA, "computations/data/ame2020.json"), parse_float=str)["entries"]
 
 ame = {(int(e["Z"]), int(e["A"]) - int(e["Z"])): mpf(str(e["binding_energy_total_keV"])) / 1000
        for e in AME if not e.get("binding_energy_per_A_estimated")
@@ -104,8 +113,9 @@ def main():
                       "nothing wired.")
     for b, row in out.items():
         w.add_data(b, {k: (v if isinstance(v, int) else fmt(v, 12)) for k, v in row.items()})
-    for k, v in checks.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, checks, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md")
     w.save({"q0Anchor": "independent", "q0AnchorReason": "exact/symbolic computation; reads no q0 anchor"})
 
 

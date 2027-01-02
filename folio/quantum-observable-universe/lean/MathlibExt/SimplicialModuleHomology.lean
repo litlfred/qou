@@ -3,6 +3,8 @@ import MathlibExt.ResolutionComparison
 import Mathlib.AlgebraicTopology.DoldKan.Equivalence
 import Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Simplicial modules and their homology
 
@@ -34,7 +36,7 @@ theorem exists_hm_eq {A B : ChainComplex (ModuleCat.{u} k) ℕ} [IsSplit A] [IsS
     { f := fun n => ModuleCat.ofHom (φ n)
       comm' := by
         rintro _ j rfl
-        rw [hcx_d, hcx_d, Limits.comp_zero, Limits.zero_comp] }
+        rw [hcx_d, hcx_d]; simp }
   refine ⟨prjHom A ≫ g ≫ inclHom B, fun n => LinearMap.ext fun x => ?_⟩
   obtain ⟨z, rfl⟩ := cls_surjective A n x
   refine (homologyMap_cls _ _).trans ?_
@@ -86,7 +88,8 @@ theorem exists_homology (V : ℕ → Type u) [∀ n, AddCommGroup (V n)] [∀ n,
       Nonempty (((alternatingFaceMapComplex _).obj G).homology n ≃ₗ[k] V n) := by
   let C : ChainComplex (ModuleCat.{u} k) ℕ :=
     ChainComplex.of (fun n => ModuleCat.of k (V n)) (fun _ => 0) fun _ => Limits.zero_comp
-  have hC (n : ℕ) : C.d (n + 1) n = 0 := ChainComplex.of_d _ _ _ _
+  have hC (n : ℕ) : C.d (n + 1) n = 0 := by
+    first | (simp only [C, ChainComplex.of_d]) | (dsimp only [C]; rw [ChainComplex.of_d]) | simp [C]
   let D := Abelian.DoldKan.equivalence (A := ModuleCat.{u} k)
   refine ⟨D.inverse.obj C, fun n => ⟨?_⟩⟩
   let e₁ := LinearEquiv.ofBijective _ (hm_inclusion_bijective (D.inverse.obj C) n)

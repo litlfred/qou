@@ -41,10 +41,26 @@ scope-(a); no fit wired; nothing wired; no `c_k`; L2 unchanged (2/7).
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    res = 1
+    for i in range(2, n + 1):
+        res *= i
+    return res
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -81,7 +97,7 @@ def dim(l):
     for i, row in enumerate(l):
         for j in range(row):
             d *= (row - j) + (c[j] - i) - 1
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def contentsq(l):
@@ -90,7 +106,7 @@ def contentsq(l):
 
 def nu_v_exact(n, v):
     """ν_v = Cov_Planch(N_v, ω₃) = E₂[N_v·ω₃]  (E₂[ω₃]=0)."""
-    fact = math.factorial(n)
+    fact = _factorial(n)
     tot = Fr(0)
     carriers = []
     C2 = n * (n - 1) // 2
@@ -116,8 +132,8 @@ def is_carrier_family(l):
 
 
 def closed_form(n):
-    return Fr((n - 1) * (n - 4) * (n ** 3 - 11 * n ** 2 + 32 * n - 30) * math.comb(2 * n - 6, n - 3),
-              3 * math.factorial(n))
+    return Fr((n - 1) * (n - 4) * (n ** 3 - 11 * n ** 2 + 32 * n - 30) * _comb(2 * n - 6, n - 3),
+              3 * _factorial(n))
 
 
 def main() -> int:

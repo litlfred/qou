@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.16",
-  "computedAt": "2026-10-13T14:33:22.445106+00:00",
-  "commitSha": "d6019fd4c044f86ed6c0ef36b5a6ea3244375302",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:38:18.766934+00:00",
+  "commitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "assertions": [
     {
       "name": "sum of d_lambda^2 = n!, so constraints group into partition blocks",
@@ -41,8 +41,8 @@
   "durationMs": 7,
   "computation": "lp-partition-index-mismatch",
   "scriptFile": "lp_partition_index_mismatch_probe.py",
-  "scriptHash": "dd6b5282f550",
-  "scriptCommitSha": "7d0e674f048ca0bef947651d51e3c7c4a5049eaf",
+  "scriptHash": "f6ab849fc445",
+  "scriptCommitSha": "607c88f2bf930613069d0dec6429ccbc586b8423",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,14 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

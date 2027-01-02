@@ -85,9 +85,9 @@ def main():
                       "baseline and baseline + D12a shell energy at range lambda_bar_pi/k; nothing wired.")
     w.add_data("G_MeV", flat)
     w.add_data("n_nuclides_per_N", counts)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0,
-                        source="PREREGISTRATION.md addendum D19")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum D19")
     w.save()
 
 

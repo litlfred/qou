@@ -18,6 +18,6 @@ theorem cell_mass_eq (m q : ℝ) (hq : 1 < q) :
     (2 * (m * (1 / (q - 1)) ^ 2 * (1 - 1 / q)) * Real.log q) / (1 / (q - 1)) ^ 2
       = 2 * m * (1 - 1 / q) * Real.log q := by
   have := cell_mass_eq_of_cut m q (Real.log q) (isUnit_iff_ne_zero.mpr (by linarith))
-  simpa only [Ring.inverse_eq_inv', one_div] using this
+  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, one_mul] using this
 
 end QOU.MassTheory.CategoricalMassAtOne

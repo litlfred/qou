@@ -17,5 +17,9 @@
       ]
     ]
   },
-  "note": "Title is quoted verbatim at all six citing sites, which cite it for two distinct facts: Schur's lemma (MatrixSchurCommutant, SchurInvariantFormProportional, GaugeGroupThreeScale, InvariantFormTransport) and the Tits deformation theorem (CanonicalTitsIso, TauS5EquivarianceReduction). Author from the key and the title; year 1977 from the key, consistent with the English GTM edition. UNVERIFIED: publisher, series/volume, edition, ISBN — no publisher record was reachable (egress closed, 2026-08-23). No DOI/URL claimed. Registered by the dangling-citation drain, bean qou-ghy5."
+  "note": "Springer Graduate Texts in Mathematics 42 (1977), DOI 10.1007/978-1-4684-9458-7. Cited for Schur's lemma (MatrixSchurCommutant, SchurInvariantFormProportional, GaugeGroupThreeScale, InvariantFormTransport) and the Tits deformation theorem (CanonicalTitsIso, TauS5EquivarianceReduction).",
+  "collection-title": "Graduate Texts in Mathematics",
+  "collection-number": "42",
+  "DOI": "10.1007/978-1-4684-9458-7",
+  "URL": "https://doi.org/10.1007/978-1-4684-9458-7"
 }

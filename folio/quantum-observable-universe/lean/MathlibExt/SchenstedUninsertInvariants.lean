@@ -64,7 +64,7 @@ corpus. The per-brick scope is otherwise unchanged and still accurate.
 namespace Schensted
 
 /-- Dropping the last cell keeps a row weakly increasing. -/
-theorem sorted_dropLast {r : List ℕ} (h : r.Sorted (· ≤ ·)) : r.dropLast.Sorted (· ≤ ·) :=
+theorem sorted_dropLast {r : List ℕ} (h : r.Pairwise (· ≤ ·)) : r.dropLast.Pairwise (· ≤ ·) :=
   h.sublist (List.dropLast_sublist r)
 
 /-- **The reverse cascade keeps rows weakly increasing.** Each row it touches changes either by
@@ -74,7 +74,7 @@ theorem uninsert_rowsSorted : ∀ (T : List (List ℕ)), RowsSorted T → ∀ (i
     RowsSorted (uninsert T i).1
   | [], _, i => by simp only [uninsert_nil]; exact rowsSorted_nil
   | r :: T, hs, 0 => by
-      have hrs : r.Sorted (· ≤ ·) := hs r (List.mem_cons_self ..)
+      have hrs : r.Pairwise (· ≤ ·) := hs r (List.mem_cons_self ..)
       have hTs : RowsSorted T := fun row hrow => hs row (List.mem_cons_of_mem r hrow)
       rw [uninsert_zero]
       simp only
@@ -86,7 +86,7 @@ theorem uninsert_rowsSorted : ∀ (T : List (List ℕ)), RowsSorted T → ∀ (i
         · exact sorted_dropLast hrs
         · exact hTs row hrow'
   | r :: T, hs, i + 1 => by
-      have hrs : r.Sorted (· ≤ ·) := hs r (List.mem_cons_self ..)
+      have hrs : r.Pairwise (· ≤ ·) := hs r (List.mem_cons_self ..)
       have hTs : RowsSorted T := fun row hrow => hs row (List.mem_cons_of_mem r hrow)
       have hrec := uninsert_rowsSorted T hTs i
       obtain ⟨T', w, hT⟩ : ∃ T' w, uninsert T i = (T', w) := ⟨_, _, rfl⟩
@@ -101,7 +101,7 @@ theorem uninsert_rowsSorted : ∀ (T : List (List ℕ)), RowsSorted T → ∀ (i
           · exact hT's row hrow'
       | some y =>
           obtain ⟨r', v, hru⟩ : ∃ r' v, rowUninsert r y = (r', v) := ⟨_, _, rfl⟩
-          have hr's : r'.Sorted (· ≤ ·) := by
+          have hr's : r'.Pairwise (· ≤ ·) := by
             have := rowUninsert_sorted r hrs y
             rwa [hru] at this
           rw [uninsert_succ, hT]

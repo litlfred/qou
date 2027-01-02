@@ -40,7 +40,7 @@ theorem vol_cylinder {A : Set ℂ} (hA : MeasurableSet A) (hA' : MeasureTheory.v
   calc (n : ENNReal) * volume A ≤ ENNReal.ofReal ((x ^ 3)⁻¹) * (volume.prod volume) (A ×ˢ Ioc 0 x) := by
         rw [Measure.prod_prod, Real.volume_Ioc, sub_zero, mul_left_comm, mul_comm (volume A),
           ← ENNReal.ofReal_mul (by positivity)]
-        refine mul_le_mul_right' ?_ _
+        refine mul_le_mul_left ?_ _
         rw [← ENNReal.ofReal_natCast]
         refine ENNReal.ofReal_le_ofReal ?_
         have h4 : (x ^ 3)⁻¹ * x = ((n : ℝ) + 1) ^ 2 := by rw [hx]; field_simp

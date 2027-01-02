@@ -38,7 +38,11 @@ theorem mulInt_rate [NormOneClass A] {X : ℝ → A} (hX : ContinuousOn X I) {M 
     have hL : IsLinearFundSol (fun t => op (X t)) (fun t => op (U t)) := isTransport_iff.1 hU
     have := eulerOrderedProd_error_bound (continuous_op.comp_continuousOn hX) hL hM hb n.succ_pos
     rw [mulInt_eq hX hU fun _ _ => rfl, ← unop_eulerOrderedProd hX n.succ_pos]
-    simpa using this
+    have e : ‖U 1 - unop (eulerOrderedProd (fun t => op (X t)) (n + 1))‖ =
+        ‖op (U 1) - eulerOrderedProd (fun t => op (X t)) (n + 1)‖ := by
+      rw [← MulOpposite.norm_op, MulOpposite.op_sub, MulOpposite.op_unop]
+    rw [e]
+    simpa [Function.comp_def] using this
   exact ⟨h, QOU.Core.CutLimit.convergesTo_of_rate fun n => by simpa using h n⟩
 
 end SurfaceStokes

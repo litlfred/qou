@@ -112,7 +112,7 @@ theorem exists_specht_quotient {V : Type} [AddCommGroup V] [Module k V] [FiniteD
     -- one of the two components of `v` is not zero
     have step : ∀ (A B : Submodule k V) (hAs : ∀ g x, x ∈ A → ρ g x ∈ A)
         (hBs : ∀ g x, x ∈ B → ρ g x ∈ B) (hAB : IsCompl A B), A ≠ ⊤ →
-        Submodule.linearProjOfIsCompl A B hAB v ≠ 0 →
+        Submodule.projectionOnto A B hAB v ≠ 0 →
         ∃ (μ : YoungDiagram) (h : nOf μ = n) (θ : V →ₗ[k] SpechtSubmodule (k := k) μ),
           (∀ g x, θ (ρ g x) = spechtRepAt (k := k) h g (θ x)) ∧ θ v ≠ 0 := by
       intro A B hAs hBs hAB hAt hne
@@ -121,8 +121,8 @@ theorem exists_specht_quotient {V : Type} [AddCommGroup V] [Module k V] [FiniteD
           map_one' := by ext x; simp
           map_mul' := fun g h => by ext x; simp }
       have hσ : ∀ g (x : A), ((σ g x : A) : V) = ρ g x := fun _ _ => rfl
-      have hproj : ∀ g x, Submodule.linearProjOfIsCompl A B hAB (ρ g x) =
-          σ g (Submodule.linearProjOfIsCompl A B hAB x) := by
+      have hproj : ∀ g x, Submodule.projectionOnto A B hAB (ρ g x) =
+          σ g (Submodule.projectionOnto A B hAB x) := by
         intro g x
         obtain ⟨a, b, rfl⟩ : ∃ (a : A) (b : B), x = a + b := by
           obtain ⟨a, ha, b, hb, h⟩ := Submodule.mem_sup.1
@@ -134,11 +134,11 @@ theorem exists_specht_quotient {V : Type} [AddCommGroup V] [Module k V] [FiniteD
           Submodule.linearProjOfIsCompl_apply_left, Submodule.linearProjOfIsCompl_apply_right,
           Submodule.linearProjOfIsCompl_apply_right, add_zero, add_zero]
       obtain ⟨μ, h, θ, hθ, hθv⟩ := ih _ (hm ▸ Submodule.finrank_lt hAt) A σ _ hne rfl
-      exact ⟨μ, h, θ ∘ₗ Submodule.linearProjOfIsCompl A B hAB, fun g x => by
+      exact ⟨μ, h, θ ∘ₗ Submodule.projectionOnto A B hAB, fun g x => by
         rw [LinearMap.comp_apply, hproj, hθ]; rfl, hθv⟩
     have hU't : U' ≠ ⊤ := fun h => hb (by
       have := hc.disjoint; rw [h, disjoint_top] at this; exact this)
-    by_cases h1 : Submodule.linearProjOfIsCompl U U' hc v = 0
+    by_cases h1 : Submodule.projectionOnto U U' hc v = 0
     · refine step U' U hU' hU hc.symm hU't fun h2 => hv ?_
       have a1 : v ∈ U' := (Submodule.linearProjOfIsCompl_apply_eq_zero_iff hc).1 h1
       have a2 : v ∈ U := (Submodule.linearProjOfIsCompl_apply_eq_zero_iff hc.symm).1 h2
@@ -217,7 +217,7 @@ theorem polytabloid_mem_signVec {ν : YoungDiagram} (hν : nOf ν = n) (t : Tabl
     funext i
     rw [arrow_smul_apply]
     have := hπ i
-    simpa [colFn] using this
+    simpa [colFn, Equiv.Perm.inv_def, Equiv.symm_symm] using this
   have hm' : π ∈ colStab t := by simpa using (colStab t).inv_mem hm
   apply Subtype.ext
   show Mtab.rep ν π (polytabloid t) = (Perm.sign π : ℤ) • polytabloid t
@@ -235,8 +235,8 @@ theorem polytabloid_mem_signVec {ν : YoungDiagram} (hν : nOf ν = n) (t : Tabl
 over any commutative ring in which the order of the column stabiliser is not a zero divisor. -/
 theorem signVec_specht_self {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
     (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    signVec (spechtRepAt (k := k) hν) (colFn hν t) =
-      Submodule.span k {⟨polytabloid t, polytabloid_mem_specht t⟩} := by
+    signVec (V := SpechtSubmodule (k := k) ν) (spechtRepAt (k := k) hν) (colFn hν t) =
+      Submodule.span k {(⟨polytabloid t, polytabloid_mem_specht t⟩ : SpechtSubmodule (k := k) ν)} := by
   have he := polytabloid_mem_signVec (k := k) hν t
   subst hν
   refine le_antisymm (fun v hv => ?_) ((Submodule.span_singleton_le_iff_mem _ _).2 he)
@@ -279,7 +279,7 @@ lemma smul_polytabloid_eq_zero {ν : YoungDiagram} (t : Tableau ν) {a : k}
 /-- **The sign vectors of `S^ν` for the columns of `ν` form a free line.** -/
 theorem signVec_specht_self_free {ν : YoungDiagram} (hν : nOf ν = n) (t : Tableau ν)
     (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    Nonempty (signVec (spechtRepAt (k := k) hν) (colFn hν t) ≃ₗ[k] k) := by
+    Nonempty (signVec (V := SpechtSubmodule (k := k) ν) (spechtRepAt (k := k) hν) (colFn hν t) ≃ₗ[k] k) := by
   rw [signVec_specht_self hν t hc]
   let e := LinearEquiv.ofInjective (LinearMap.toSpanSingleton k (SpechtSubmodule (k := k) ν)
     ⟨polytabloid t, polytabloid_mem_specht t⟩) ((injective_iff_map_eq_zero _).2 fun a ha =>
@@ -289,7 +289,7 @@ theorem signVec_specht_self_free {ν : YoungDiagram} (hν : nOf ν = n) (t : Tab
 
 theorem finrank_signVec_specht_self [Nontrivial k] {ν : YoungDiagram} (hν : nOf ν = n)
     (t : Tableau ν) (hc : ∀ a : k, (Fintype.card (colStab t) : k) * a = 0 → a = 0) :
-    Module.finrank k (signVec (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
+    Module.finrank k (signVec (V := SpechtSubmodule (k := k) ν) (spechtRepAt (k := k) hν) (colFn hν t)) = 1 := by
   obtain ⟨e⟩ := signVec_specht_self_free hν t hc
   rw [e.finrank_eq, Module.finrank_self]
 

@@ -1,0 +1,3 @@
+Each nucleon has three conjugate strand-pair ports and hands out at most three bonds' worth: a nucleon of degree $d$ has share $\min(1, 3/d)$, and a simplex of the binding network carries the **smallest** of its vertices' shares.
+
+The three ports are proved (the $(3,3)$ density web). For bonds, the minimum is [the largest symmetric rule with weights at most one](#prop:min-rule-largest-local-budget) that depends only on the two degrees and keeps every nucleon within its budget in every network. The choice made here is that bonds follow the largest such rule; that is not derived. Production instead uses the geometric mean, which keeps only the total bound $3A/2$ and lets a surface-adjacent nucleon hand out up to $3.98$ (A = 12).

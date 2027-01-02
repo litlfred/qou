@@ -59,7 +59,7 @@ theorem norm_isFundSol_step_truncation_le {X U : ℝ → A} (hXc : ContinuousOn 
     have hsub_eq : U b - (U a + ∫ s in a..b, X s * U a) =
         (∫ s in a..b, X s * U s) - ∫ s in a..b, X s * U a := by
       rw [hftc]; abel
-    rw [hsub_eq, ← intervalIntegral.integral_sub
+    rw [hsub_eq, ← intervalIntegral.integral_sub (f := fun s => X s * U s) (g := fun s => X s * U a)
       (hXUc.intervalIntegrable_of_Icc (μ := MeasureTheory.volume) hab)
       (((hXc.mono hsub).mul continuousOn_const).intervalIntegrable_of_Icc
         (μ := MeasureTheory.volume) hab)]

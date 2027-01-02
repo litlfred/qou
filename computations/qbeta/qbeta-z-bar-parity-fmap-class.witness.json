@@ -3,8 +3,8 @@
   "description": "z->c_k f-map keystone: exact bar-parity of the z-side atoms. z = sqrt(q)/(1+q) bar-even (twist 1); hbar bar-odd (twist -q); u ~ hbar^2 bar-even (twist q^2); kappa_(2,1) bar-odd (twist 1); closure checks. Companion to QOU/QBeta/ZBarParity.lean.",
   "audit_only": true,
   "tier": "structural-exact (symbolic bar-parity identities; no fit, no anchors)",
-  "computedAt": "2026-12-22T16:56:21.692892+00:00",
-  "commitSha": "6cd7e8e392783938a4af24dcc247a78e4d4aa2cf",
+  "computedAt": "2027-01-02T13:18:19.777969+00:00",
+  "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "qbeta_z_bar_parity_fmap_class_probe.py",
@@ -57,7 +57,7 @@
     "heat_fmap_audit": "docs/audits/2026-06-13-qbeta-heat-fmap-symbolic-and-literature.md",
     "refuted_class_map": "docs/audits/2026-06-04-qbeta-ck-refuted-class-map-and-open-axis.md"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

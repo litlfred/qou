@@ -127,7 +127,7 @@ theorem isFirstOrder_holEnd {q qi : R} (hq : q * qi = 1) (w : List (Fin (n - 1) 
         (fun x s => ?_) fun s hs => ?_
       · change x (s ∘ Equiv.swap i j) + (if s i = s j then q - 1 else if s i = false then 0 else
           q - qi) * x s = _
-        dsimp only
+        try dsimp only
         by_cases h1 : s i = s j <;> by_cases h2 : s i = false <;>
           first
           | simp only [if_pos h1]
@@ -144,7 +144,7 @@ theorem isFirstOrder_holEnd {q qi : R} (hq : q * qi = 1) (w : List (Fin (n - 1) 
         (fun x s => ?_) fun s hs => ?_
       · change x (s ∘ Equiv.swap i j) + (if s i = s j then q - 1 else if s i = false then 0 else
           q - qi) * x s - (q - qi) * x s = _
-        dsimp only
+        try dsimp only
         by_cases h1 : s i = s j <;> by_cases h2 : s i = false <;>
           first
           | simp only [if_pos h1]

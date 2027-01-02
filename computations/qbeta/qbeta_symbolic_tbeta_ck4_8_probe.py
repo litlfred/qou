@@ -72,6 +72,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
 import time
+from decimal import Decimal
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 set_compute_dps(85)
@@ -195,8 +196,8 @@ def main() -> int:
         ck = ladder_ck(tail_ser, u, kmax)
         c2_expr = ck.get(2, sp.Integer(0))
         c3_expr = ck.get(3, sp.Integer(0))
-        c2 = float(c2_expr)
-        c3 = float(c3_expr)
+        c2 = mp.mpf(str(sp.N(c2_expr, _DPS)))
+        c3 = mp.mpf(str(sp.N(c3_expr, _DPS)))
         # Build Q_β(q) = Q_A · cos(α_eff) · tail(u(q)), eval at anchors
         # (tail evaluated at the numeric u of each anchor, full dps).
         tail_qp = mp.mpf(str(sp.N(tail.subs(u, sp.Float(mp.nstr(u_at_qp, _DPS), _DPS)), _DPS)))
@@ -206,10 +207,10 @@ def main() -> int:
         eps_qp_ppm_mp = (Qbeta_qp / Q_BETA_CODATA - 1) * mp.mpf("1e6")
         # cross-anchor swing: relative change of Q_β across the two anchors
         swing_mp = mp.fabs((Qbeta_qm - Qbeta_qp) / Qbeta_qp)
-        c2_ok = abs(c2 - (-1)) < 1e-6
+        c2_ok = mp.fabs(c2 + 1) < mp.mpf("1e-6")
         stable = bool(swing_mp < SWING_MAX)
-        print(f"  {name:<{w}} {c2:>6.2f} {c3:>7.2f} {float(eps_qp_ppm_mp):>14.4f} "
-              f"{float(swing_mp):>16.3e}{'  ✓c2' if c2_ok else '  ✗c2'}"
+        print(f"  {name:<{w}} {Decimal(mp.nstr(c2, 20)):>6.2f} {Decimal(mp.nstr(c3, 20)):>7.2f} {Decimal(mp.nstr(eps_qp_ppm_mp, 20)):>14.4f} "
+              f"{Decimal(mp.nstr(swing_mp, 20)):>16.3e}{'  ✓c2' if c2_ok else '  ✗c2'}"
               f"{' ✓stable' if stable else ' ✗SWING'}")
         results.append({
             "candidate": name,
@@ -222,7 +223,7 @@ def main() -> int:
         })
     print()
     print(f"  (1 ppQ = 1e-9 ppm; the proven Q_N2 baseline C0 sits at ~5.6 ppm)")
-    print(f"  (swing threshold SWING_MAX = {float(SWING_MAX):.0e}; canonical F must be q-stable)")
+    print(f"  (swing threshold SWING_MAX = {Decimal(mp.nstr(SWING_MAX, 20)):.0e}; canonical F must be q-stable)")
     print()
 
     # Filter: BOTH c_2 = -1 structural AND q-stable (per the probe's
@@ -236,8 +237,8 @@ def main() -> int:
     print(f"  Candidates respecting c_2 = -1 AND q-stable (dual filter): "
           f"{len(valid)}/{len(results)}")
     for r in valid:
-        print(f"    {r['candidate']:<{w}} ε={float(mp.mpf(r['eps_qp_ppm'])):+.4f} ppm  "
-              f"swing={float(mp.mpf(r['cross_anchor_swing'])):.2e}")
+        print(f"    {r['candidate']:<{w}} ε={Decimal(mp.nstr(mp.mpf(r['eps_qp_ppm']), 20)):+.4f} ppm  "
+              f"swing={Decimal(mp.nstr(mp.mpf(r['cross_anchor_swing']), 20)):.2e}")
     print()
     best = valid[0] if valid else None
     if best and abs(mp.mpf(best["eps_qp_ppm"])) < mp.mpf("1e-3"):
@@ -246,7 +247,7 @@ def main() -> int:
         print(f"  No single candidate reaches 1 ppQ at the proton anchor by")
         print(f"  symbolic expansion alone. Best c_2-respecting candidate:")
         if best:
-            print(f"    {best['candidate']} at {float(mp.mpf(best['eps_qp_ppm'])):+.4f} ppm.")
+            print(f"    {best['candidate']} at {Decimal(mp.nstr(mp.mpf(best['eps_qp_ppm']), 20)):+.4f} ppm.")
         print()
         print(f"  This is the EXPECTED honest outcome: the bounded operator")
         print(f"  candidates all share the proven c_2=-1 N=2 structure (→")
@@ -296,7 +297,10 @@ def main() -> int:
                 "not uniquely pin them."),
     )
 
-    builder.save()
+    builder.save(extra={
+        "q0Anchor": "comparison",
+        "q0AnchorReason": "evaluates symbolic T_beta operator candidates and cross-anchor swing at both q_at(85) and q_muon_at(85)",
+    })
     print(f"  Witness: qbeta-symbolic-tbeta-ck4-8-probe.witness.json")
     return 0
 

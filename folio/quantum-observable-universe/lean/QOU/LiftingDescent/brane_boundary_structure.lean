@@ -5,28 +5,16 @@ import Mathlib.Algebra.Module.Submodule.Ker
 import Mathlib.Order.Disjoint
 
 /-!
-# QOU.Torsion.brane_boundary_structure — four properties of `∂A_n`
+# Structure of the defining boundary `∂A_n`
 
-**Proposition** ([`prop:brane-boundary-structure`](../../../quantum-observable-universe/lifting-and-descent/brane-boundary-structure.md)).
+`BraneBoundary.brane_boundary_structure_of_splitting` is the linear algebra of a split pair of
+linear maps. **Proposition** `prop:brane-boundary` is proved in
+`MathlibExt.TangentAlgebraBoundary`, for the tangent algebra and for endomorphisms. The
+codimension bound is a remark of the paper; here only `1 ≤ c → 2 ≤ 2 * c` is checked.
 
-*The defining boundary `∂A_n` has the following properties:*
-
-*(1) **Codimension**: `∂A_n` is a closed subset of real codimension
-≥ 2 in `𝓢_n`.*
-
-*(2) **Exceptional object**: at each degeneration locus of `r_n`,
-`ker(r_n|_S) ≅` a simple object of `𝐂` (archimedean: `ℙ¹(ℂ) ≅ S²`).*
-
-*(3) **Descent projection**: the descent projection `τ̂_n` restricts
-to an endomorphism of `∂A_n`, whose fixed subobjects coincide with
-the monodromy fixed points of the quantum characteristic classes.*
-
-*(4) **Chirality interface** (archimedean, `n = 1`): `∂𝓢_1`
-separates macroscopic spacetime coordinates from internal chiral
-modes; the Reeb involution `ξ ↦ −ξ` reverses orientation across it.*
-
-The Lean encoding records the four properties as fields of an
-abstract `BraneBoundaryContext`.
+An older statement with four properties (codimension, exceptional object, descent projection,
+chirality interface) is kept below, with its properties as
+fields of the abstract `BraneBoundaryContext`, so assumed and not proved.
 
 -- Ref: [leitner2026] quantum-observable-universe/lifting-and-descent/brane-boundary-structure.md
 -/

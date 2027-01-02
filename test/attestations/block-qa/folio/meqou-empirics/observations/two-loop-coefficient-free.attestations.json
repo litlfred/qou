@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/two-loop-coefficient-free",
+    "path": "folio/meqou-empirics/observations/two-loop-coefficient-free"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "58b76d0aa305",
+          "ts": "e0ce45c12332",
+          "lean": "837fec0dfe07",
+          "lean_statement": "ecb0033bc60d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "independent-reviewer-bond-share-thread",
+          "version": "v1"
+        },
+        "reviewed_tree": "b39b30894d7899c5895a7227c48817fecb0a7b85",
+        "evidence": "Second read at 352be1ae24. Lean ref two_loop_coefficient_free states all three parts: for q > 1 each c >= 0 has exactly one alpha > 0 with T alpha <= 1, and alpha fixes c; one solution has the Form C value and one does not; over any commutative ring each unit alpha solves the cleared relation for exactly one c, for any T, H, h. Narrative checked step by step: sign of the cubic at 0 and 1/T, the factor F >= T - H alpha > 0 (same factorisation as Lean root_unique), c2 and c2 + 1, and the ring solution for c. T, H, h and Delta match the Lean definitions. Compiled from source with its 61 local imports on Lean 4.35: no sorry, axioms propext, Classical.choice, Quot.sound."
+      }
+    ]
+  }
+}

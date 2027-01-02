@@ -26,6 +26,6 @@ theorem edgeClass_map (θ : ⦋m⦌ ⟶ ⦋n⦌) (x : K _⦋n⦌) (i j : Fin (m 
       edgeClass φ x (θ.toOrderHom i) (θ.toOrderHom j) ((vert_map θ x i).symm.trans h)
         ((vert_map θ x j).symm.trans h') := by
   rw [edgeClass, mapClass_along_map, mapClass_congr (along φ x) (push_vertices θ i) (push_vertices θ j)]
-  simp [edgeClass]
+  exact eqToHom_comp_collect _ _ _ _ _ _ _
 
 end SSet

@@ -83,7 +83,7 @@ noncomputable def core : InnerProductSpace.Core ℂ G.Pre where
     exact lt_irrefl _ this
 
 noncomputable instance : NormedAddCommGroup G.Pre := G.core.toNormedAddCommGroup
-noncomputable instance : InnerProductSpace ℂ G.Pre := InnerProductSpace.ofCore G.core
+noncomputable instance : InnerProductSpace ℂ G.Pre := InnerProductSpace.ofCore G.core.toCore
 
 /-- `L²` of the Haar state exists: complete `A`, and extend the left multiplications. -/
 noncomputable def gns : G.GNS := by
@@ -110,7 +110,7 @@ noncomputable def gns : G.GNS := by
   let v : A →ₗ[ℂ] Completion G.Pre :=
     { toFun := fun x => (G.toPre x : Completion G.Pre)
       map_add' := fun x y => Completion.coe_add (α := G.Pre) _ _
-      map_smul' := fun c x => Completion.coe_smul (X := G.Pre) _ _ }
+      map_smul' := fun c x => Completion.coe_smul (M := ℂ) (X := G.Pre) c (G.toPre x) }
   have hin : ∀ x y, inner ℂ (v x) (v y) = G.haar (star x * y) := fun x y => Completion.inner_coe _ _
   have hv : ∀ x, ‖v x‖ ^ 2 = G.nsq x := fun x => by
     rw [← inner_self_eq_norm_sq (𝕜 := ℂ), hin]; rfl
@@ -126,9 +126,9 @@ noncomputable def gns : G.GNS := by
       rw [h1]
       exact (hv _).trans_le (hC x)
   let l : A → Completion G.Pre →L[ℂ] Completion G.Pre := fun a =>
-    (l0 a).extend (Completion.toComplL (𝕜 := ℂ) (E := G.Pre)) Completion.denseRange_coe
-      (Completion.isUniformInducing_coe _)
-  have hl : ∀ a x, l a (v x) = v (a * x) := fun a x => (l0 a).extend_eq _ _ _ (G.toPre x)
+    (l0 a).extend (Completion.toComplL (S := ℂ) (α := G.Pre))
+  have hl : ∀ a x, l a (v x) = v (a * x) := fun a x => (l0 a).extend_eq (e := Completion.toComplL (S := ℂ) (α := G.Pre))
+    Completion.denseRange_coe (Completion.isUniformInducing_coe _) (G.toPre x)
   have ext : ∀ {S T : Completion G.Pre →L[ℂ] Completion G.Pre}, (∀ x, S (v x) = T (v x)) → S = T :=
     fun {S T} h => ContinuousLinearMap.coeFn_injective
       (hd.equalizer S.continuous T.continuous (funext h))
@@ -140,9 +140,11 @@ noncomputable def gns : G.GNS := by
       lam :=
         { toFun := l
           map_one' := ext fun x => by rw [hl, one_mul]; rfl
-          map_mul' := fun a b => ext fun x => by rw [hl, mul_assoc, ← hl, ← hl]; rfl
+          map_mul' := fun a b => ext fun x => by
+            rw [hl, mul_assoc]; exact ((congrArg (l a) (hl b x)).trans (hl a _)).symm
           map_zero' := ext fun x => by rw [hl, zero_mul, map_zero]; rfl
-          map_add' := fun a b => ext fun x => by rw [hl, add_mul, map_add, ← hl, ← hl]; rfl
+          map_add' := fun a b => ext fun x => by
+            rw [hl, add_mul, map_add]; exact (congrArg₂ (· + ·) (hl a x) (hl b x)).symm
           commutes' := fun c => ext fun x => by rw [hl, ← Algebra.smul_def, map_smul]; rfl
           map_star' := fun a => by
             refine (ContinuousLinearMap.eq_adjoint_iff _ _).2 fun x y => ?_

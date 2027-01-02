@@ -72,7 +72,7 @@ at least as long as row `r+1` — and its entry is strictly between the other tw
 
 The strength of "two" rather than "one" is what makes this usable: it is exactly what forbids
 consecutive entries on a diagonal, and hence what makes the seminormal denominators nonzero. -/
-theorem diag_gap (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) {r c : ℕ}
+theorem diag_gap (hl : l.Pairwise (· ≥ ·)) (T : StandardTableau l n) {r c : ℕ}
     (h : (r, c) ∈ cells l) (h' : (r + 1, c + 1) ∈ cells l) :
     ((T.entryAt h : Fin n) : ℕ) + 1 < ((T.entryAt h' : Fin n) : ℕ) := by
   -- the intermediate cell (r, c+1)
@@ -95,7 +95,7 @@ theorem diag_gap (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) {r c : �
 
 /-- **Consecutive entries are never on a diagonal step.**  The `d = 1` case of "consecutive entries
 never share a content", and the one the seminormal denominators hit. -/
-theorem not_consecutive_diag (hl : l.Sorted (· ≥ ·)) (T : StandardTableau l n) {r c : ℕ}
+theorem not_consecutive_diag (hl : l.Pairwise (· ≥ ·)) (T : StandardTableau l n) {r c : ℕ}
     (h : (r, c) ∈ cells l) (h' : (r + 1, c + 1) ∈ cells l) :
     ((T.entryAt h' : Fin n) : ℕ) ≠ ((T.entryAt h : Fin n) : ℕ) + 1 := by
   have := diag_gap hl T h h'

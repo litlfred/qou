@@ -28,7 +28,7 @@ Each variant is tested against the K_3* = 4_1 baseline (variance 1.551×
 from PR #826). Reports best variance + which variant.
 
   Ref: `alpha-cosh-h-z-step-correction`
-  Ref: prop:depth-stratified-frobenius-reciprocity
+  Ref: `depth-stratified-frobenius-reciprocity` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)
   Ref: PR #826, PR #819 Phase 5b, PR #831 Phase 5f
 
 Retired-label note: a block named above with a backticked stem and no
@@ -284,7 +284,7 @@ def main() -> int:
     cosh_h = mp.cosh(h_val)
     builder.add_parameter("h", fmt(h_val))
     builder.add_parameter("cosh_h", fmt(cosh_h))
-    print(f"  q_0 = {float(Q0):.6f}, h = {float(h_val):.6f}, cosh(h) = {float(cosh_h):.6f}\n")
+    print(f"  q_0 = {mp.nstr(Q0, 7)}, h = {mp.nstr(h_val, 7)}, cosh(h) = {mp.nstr(cosh_h, 7)}\n")
 
     variants = [
         "baseline",
@@ -317,12 +317,12 @@ def main() -> int:
         return o
 
     baseline_var = results["baseline"]["variance_max_min"]
-    print(f"=== Variant comparison (vs K_3*=4_1 baseline, variance {float(baseline_var):.4f}×) ===\n")
+    print(f"=== Variant comparison (vs K_3*=4_1 baseline, variance {mp.nstr(baseline_var, 6)}×) ===\n")
     print(f"  {'variant':<32} {'variance':>10}  vs baseline")
     for variant in variants:
         v = results[variant]["variance_max_min"]
         delta = (baseline_var - v) / baseline_var * 100 if mp.isfinite(v) else mp.mpf(0)
-        print(f"  {variant:<32} {float(v):>10.4f}  ({float(delta):+.2f}%)")
+        print(f"  {variant:<32} {mp.nstr(v, 6):>10}  ({mp.nstr(delta, 4)}%)")
 
     # Find best non-baseline variant
     non_baseline_variants = [v for v in variants if v != "baseline"]
@@ -332,15 +332,15 @@ def main() -> int:
     delta_pct = (baseline_var - best_var) / baseline_var * 100
 
     print(f"\n  BEST cosh(h)-injection variant: {best_variant}")
-    print(f"  Variance: {float(best_var):.4f}× (vs baseline {float(baseline_var):.4f}×, {float(delta_pct):+.2f}%)")
+    print(f"  Variance: {mp.nstr(best_var, 6)}× (vs baseline {mp.nstr(baseline_var, 6)}×, {mp.nstr(delta_pct, 4)}%)")
     if delta_pct > 1:
-        verdict = f"cosh(h)-injection HELPS at {best_variant}; +{float(delta_pct):.1f}%"
+        verdict = f"cosh(h)-injection HELPS at {best_variant}; +{mp.nstr(delta_pct, 3)}%"
     elif delta_pct > -1:
         verdict = (f"cosh(h)-injection is NEUTRAL (best variant {best_variant} "
-                   f"changes variance by {float(delta_pct):+.1f}% — within noise)")
+                   f"changes variance by {mp.nstr(delta_pct, 3)}% — within noise)")
     else:
         verdict = (f"cosh(h)-injection REGRESSES at every tested variant; "
-                   f"best is still {best_variant} at {float(delta_pct):+.1f}%")
+                   f"best is still {best_variant} at {mp.nstr(delta_pct, 3)}%")
     builder.add_data("verdict", verdict)
     builder.add_data("results", _ser(results))
     builder.add_data("best_variant", best_variant)
@@ -356,7 +356,7 @@ def main() -> int:
         unit="variance",
         source=(
             f"cosh(h) injection probe — all 6 variants completed; "
-            f"best variant '{best_variant}' at variance {float(best_var):.4f}×."
+            f"best variant '{best_variant}' at variance {mp.nstr(best_var, 6)}×."
         ),
     )
 

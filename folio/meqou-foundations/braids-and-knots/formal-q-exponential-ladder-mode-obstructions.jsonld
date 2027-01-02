@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-formal-q-exponential-ladder-mode-obstructions",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:formal-q-exponential-ladder-mode-obstructions",
+  "kind": "proposition",
+  "title": "Mode-number and $q$-Bessel obstructions for formal ladders with $(c_0, c_1, c_2) = (1, 0, -1)$",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-q-difference-coefficient-recursions"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-formal-q-exponential-ladder-mode-obstructions"
+  ],
+  "tags": [
+    "q-exponential",
+    "precision-ladder",
+    "recursion",
+    "q-bessel"
+  ],
+  "leanRef": "qou:QOU.QBeta.LadderKernelConstraints.ladder_kernel_constraints",
+  "text": "formal-q-exponential-ladder-mode-obstructions.md",
+  "provenance": "authored"
+}

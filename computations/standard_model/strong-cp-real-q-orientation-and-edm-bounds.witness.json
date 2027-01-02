@@ -1,0 +1,425 @@
+{
+  "engine": "python-flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:02:24.772335+00:00",
+  "commitSha": "7aa3f9f35bf03e763f1171d2656ce6f92bfc1cac",
+  "assertions": [
+    {
+      "name": "all_sympy_stage_t2_identities_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 10 algebraic identity families in StrongCPRealQOrientationAndEDMBoundsBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e_minus_110",
+      "computed": "4.01222219174e-120",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-110",
+      "source": "Cross-engine agreement between 128-dps python-flint arb and 120-dps mpmath across all 120 certified quantities"
+    },
+    {
+      "name": "flint_arb_relative_ball_radius_below_1e_minus_115",
+      "computed": "2.51388077819e-128",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "Rigorous interval enclosure radius in 128-dps python-flint arb"
+    },
+    {
+      "name": "real_q_zero_imag_at_phi_0_and_theorem3_closed_form_match_below_1e_minus_115",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-115",
+      "source": "StrongCPRealQOrientationAndEDMBoundsBridge.real_q_balanced_quantum_integers_zero_imag_and_bar_even & complex_q_phase_perturbation_exact_imag_shifts"
+    },
+    {
+      "name": "hecke_vs_doublet_phase_leverage_exceeds_90_25_squared",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPRealQOrientationAndEDMBoundsBridge.complex_q_hecke_vs_doublet_phase_leverage_hierarchy"
+    },
+    {
+      "name": "reduced_quark_mass_mstar_cleared_strange_shift_and_strict_bounds",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPRealQOrientationAndEDMBoundsBridge.reduced_quark_mass_mstar_chiral_decoupling_and_bounds"
+    },
+    {
+      "name": "jarlskog_6quark_discriminant_strictly_positive_across_all_5_mu_arms",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPRealQOrientationAndEDMBoundsBridge.jarlskog_mass_discriminant_positivity_and_degeneracy"
+    },
+    {
+      "name": "all_5_ckm_arms_strictly_below_world_edm_bounds_by_5_to_9_decades",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPRealQOrientationAndEDMBoundsBridge.ckm_edm_safety_margin_and_bsm_discovery_window & radiative_ckm_theta_bar_safety_margin"
+    },
+    {
+      "name": "complex_q_hecke_phase_bound_below_1e_minus_11_rad",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "StrongCPRealQOrientationAndEDMBoundsBridge.nedm_bound_transfers_to_theta_bar_and_complex_q_phase"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 236,
+  "computation": "strong-cp-real-q-orientation-and-edm-bounds",
+  "scriptFile": "strong_cp_real_q_orientation_and_edm_bounds_probe.py",
+  "scriptHash": "4c534957014d",
+  "scriptCommitSha": "7aa3f9f35bf03e763f1171d2656ce6f92bfc1cac",
+  "precisionMetadata": {
+    "compute_dps": 120,
+    "output_dps": 85,
+    "guard_digits": 35,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/strong_cp_real_q_orientation_and_edm_bounds_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/strong_cp_real_q_orientation_and_edm_bounds_probe.py"
+  },
+  "description": "Zero-fit dual 128-dps python-flint + 120-dps mpmath + exact SymPy witness (85-dps output) certifying QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge: (1) Tier-1 [CommRing R] real-q orientation lock (Im([n]_q) = 0 for all n and Hermitian 3x3 Yukawa determinant reality Im(det M) = 0, giving theta_bar_tree = 0 without an axion while preserving J_CKM != 0); (2) exact complex-q phase perturbation Im([n]_q) linear in sin(phi_q) with >90x squared Hecke-vs-doublet leverage (361 h_0^2 < 4 d_0^2); (3) 3-flavor reduced quark mass m_* across all 5 #21770 m_u arms and CDVW / 199Hg Schiff sensitivity slopes; (4) Tier-2 zero-fit QOU CKM-only induced d_n, d_e, d_199Hg and radiative delta_theta_bar_CKM across all 5 #21750 CKM arms; and (5) PSI nEDM / JILA HfF+ / Seattle 199Hg comparison ceilings & complex-q phase bounds (selected = 'none', fitted_parameters = 0, fake_retirements = 0).",
+  "parameters": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "q0Value_50dps": "1.1099785827513808075916690956107688798744991218736",
+    "working_precision_dps": 120,
+    "flint_arb_precision_dps": 128,
+    "output_precision_dps": 85,
+    "float64_used": false
+  },
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "lean_module": "QOU.StandardModel.StrongCPRealQOrientationAndEDMBoundsBridge",
+    "epistemic_tier_ledger": {
+      "tier1_exact_ring_algebra": [
+        "Real-q orientation lock Im([n]_q) = 0 and bar-evenness [n]_q = [n]_{q^-1} (Theorem 2)",
+        "Hermitian 3x3 Yukawa determinant reality Im(det M) = 0 with J_CKM != 0 preserved (Theorem 1)",
+        "Exact complex-q perturbation Im([2]_q), Im(h_q), Im([3]_q), Im([4]_q), Im(q^3) & s_phi divisibility (Theorem 3)",
+        "Hyperbolic real-q vs unit-circle conjugation locus separation (Theorem 4)",
+        "Axial U(1)_A invariance of theta_bar, cleared 3-flavor m_* bounds, Jarlskog discriminant > 0, and >90.25x Hecke-vs-doublet phase leverage (Theorems 5-14)"
+      ],
+      "tier2_continuum_matching_conditional": [
+        "Continuum QCD instanton measure identification with balanced color-singlet Garside amphichiral sector",
+        "ChPT CDVW chiral-logarithm neutron EDM slope c_n (with Dragos et al. 2021 lattice-QCD comparison arm)",
+        "199Hg nuclear Schiff moment matrix element (kappa_S * a_0) and SM CKM chiral-loop / 4-loop EDM scalings",
+        "Radiative SM CKM renormalization delta_theta_bar_CKM (Ellis-Gaillard / Khriplovich scalings)"
+      ]
+    },
+    "sympy_stage_t2_certification": {
+      "defects": {
+        "thm1_hermitian_det3_zero_imag_and_exact_real": 0,
+        "thm2_real_q_quantum_integers_zero_imag_and_bar_even": 0,
+        "thm3_complex_q_exact_imag_shifts_and_divisibility": 0,
+        "thm4_complex_q_unit_identity_and_norm": 0,
+        "thm5_theta_bar_axial_rephasing_invariance": 0,
+        "thm6_reduced_quark_mass_mstar_and_strange_shift": 0,
+        "thm7_jarlskog_discriminant_degeneracy_vanishing": 0,
+        "thm8_10_hg199_schiff_moment_factorization": 0,
+        "thm11_hecke_skein_and_cleared_lever_identity": 0,
+        "thm13_premise_nonvacuity_rational_check": 0
+      },
+      "total_symbolic_defects": 0,
+      "exact_rational_squared_lever_bound": "361/4"
+    },
+    "proton_pinned_q0_and_chiral_inputs_85dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "h0_equals_q0_minus_q0_inv": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_equals_q0_plus_q0_inv": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "kappa_hecke_d0_over_h0": "9.618740996217626161688931365553114091605648333346071256070618607467491481741261674199",
+      "inv_kappa_hecke_h0_over_d0": "0.1039637100524101456766528585363901355661986041617910358470885666561382542669362912586",
+      "hbar_c_GeV_cm_exact_SI": "1.973269804593024658908944081867211037272727035563164005962674339804382849551786220439e-14",
+      "g_piNN_Goldberger_Treiman_QOU": "12.78219108971486579682143706327168556352847269885173531011216314331348276599041165844",
+      "theta_bar_bound_Dragos2021_lattice_arm": "1.184210526315789473684210526315789473684e-10"
+    },
+    "complex_q_perturbation_table": [
+      {
+        "point": "phi_0_exact_real_q",
+        "phi_q_rad": "0",
+        "Im_q2": "0",
+        "Im_q3": "0",
+        "Im_q4": "0",
+        "Im_h_q": "0",
+        "arg_q2_rad": "0",
+        "arg_h_q_rad": "0",
+        "theorem3_closed_form_max_abs_err": "0"
+      },
+      {
+        "point": "phi_1e_minus_12",
+        "phi_q_rad": "1/1000000000000",
+        "Im_q2": "2.090602987956393154308461782862918112532e-13",
+        "Im_q3": "8.407973996020117462751788222561683851878e-13",
+        "Im_q4": "2.118014687001493857206957061297473224313e-12",
+        "Im_h_q": "2.010896866707122299752491642942385031369e-12",
+        "arg_q2_rad": "1.039637100524101456766528928163978614948e-13",
+        "arg_h_q_rad": "9.618740996217626161688637929255947896036e-12",
+        "theorem3_closed_form_max_abs_err": "4.92031941472e-142"
+      },
+      {
+        "point": "phi_1e_minus_11",
+        "phi_q_rad": "1/100000000000",
+        "Im_q2": "2.090602987956393154308427287913616832045e-12",
+        "Im_q3": "8.407973996020117462751233296277946524125e-12",
+        "Im_q4": "2.118014687001493857206670132075894526865e-11",
+        "Im_h_q": "2.010896866707122299752458463144084363851e-11",
+        "arg_q2_rad": "1.039637100524101456766562865371627284236e-12",
+        "arg_h_q_rad": "9.618740996217626161659587735836494534602e-11",
+        "theorem3_closed_form_max_abs_err": "0"
+      },
+      {
+        "point": "phi_1e_minus_10",
+        "phi_q_rad": "1/10000000000",
+        "Im_q2": "2.090602987956393154304977792983488783340e-11",
+        "Im_q3": "8.407973996020117462695740667904213748871e-11",
+        "Im_q4": "2.118014687001493857177977209918024782049e-10",
+        "Im_h_q": "2.010896866707122299749140483314017612056e-10",
+        "arg_q2_rad": "1.039637100524101456769956586136494213039e-11",
+        "arg_h_q_rad": "9.618740996217626158754568393891158392891e-10",
+        "theorem3_closed_form_max_abs_err": "2.09933628361e-140"
+      },
+      {
+        "point": "phi_1e_minus_9",
+        "phi_q_rad": "1/1000000000",
+        "Im_q2": "2.090602987956393153960028299970683912897e-10",
+        "Im_q3": "8.407973996020117457146477830530936224576e-10",
+        "Im_q4": "2.118014687001493854308684994131050301755e-9",
+        "Im_h_q": "2.010896866707122299417342500307342432614e-9",
+        "arg_q2_rad": "1.039637100524101457109328662623187093512e-10",
+        "arg_h_q_rad": "9.618740996217625868252634199357560230351e-9",
+        "theorem3_closed_form_max_abs_err": "1.67946902689e-139"
+      },
+      {
+        "point": "phi_1e_minus_6",
+        "phi_q_rad": "1/1000000",
+        "Im_q2": "2.090602987956044720477136083192722927879e-7",
+        "Im_q3": "8.407973996014512146754448203965712805313e-7",
+        "Im_q4": "2.118014686998595582241519861493583882685e-6",
+        "Im_h_q": "2.010896866706787150274707474466044623119e-6",
+        "arg_q2_rad": "1.039637100524444256843788005998564659466e-7",
+        "arg_h_q_rad": "9.618740995924189864538907688129355074596e-6",
+        "theorem3_closed_form_max_abs_err": "3.43955256707e-136"
+      }
+    ],
+    "reduced_quark_mass_and_theta_edm_slopes_across_5_mu_arms": [
+      {
+        "mu_arm_id": "Tier1_Reeb_reciprocal_1_over_2q0",
+        "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+        "m_u_2GeV_MeV": "2.1231860932988841912488217378363732",
+        "m_star_3flavor_MeV": "1.441790041000907428042887759004292058861709243391123002765553340731644932149180076019",
+        "m_star_2flavor_MeV": "1.463802758624190914426054656569802217213",
+        "g0_piNN_over_theta_bar": "0.01550885387177340311647418731217927588828",
+        "c_n_CDVW_e_cm": "2.011615399767342326593870909122522130843776194790756007919980168489740831744026345531e-16",
+        "c_Hg_Schiff_e_cm": "5.550639745601212951456143860116675185285723939330389687293351572649872097614913914570e-20",
+        "theta_bar_upper_bound_from_PSI_nEDM": "8.948032512617386219029721350588753880534e-11",
+        "theta_bar_upper_bound_from_Seattle_199Hg": "1.333179658410433394600674026274212066617e-10",
+        "jarlskog_mass_discriminant_GeV12": "3237576139.550732202667494349650514223476"
+      },
+      {
+        "mu_arm_id": "Tier1_quantum_doublet_1_over_q2",
+        "epistemic_tier": "Tier-1 exact closed-form QOU algebra",
+        "m_u_2GeV_MeV": "2.3439203966899188230798367668674492",
+        "m_star_3flavor_MeV": "1.540291787846542922898826293724682013092587012716168427804417135329167407243715257874",
+        "m_star_2flavor_MeV": "1.565441258926108461840132265162849304936",
+        "g0_piNN_over_theta_bar": "0.01656840426018007139093260136148954113739",
+        "c_n_CDVW_e_cm": "2.149047082067705703586278000907125252756989575743021757064745833776445163946678147651e-16",
+        "c_Hg_Schiff_e_cm": "5.929854260547490884298123847578080023329761659256265099077844141332625358223116604093e-20",
+        "theta_bar_upper_bound_from_PSI_nEDM": "8.375805327950888610252136455291439024992e-11",
+        "theta_bar_upper_bound_from_Seattle_199Hg": "1.247922743942238754681185457896276065176e-10",
+        "jarlskog_mass_discriminant_GeV12": "3237574221.088187844114006499701386086988"
+      },
+      {
+        "mu_arm_id": "Tier1_skein_quartic_h0_4_times_mc_2GeV",
+        "epistemic_tier": "Tier-1 exact closed-form QOU algebra (h_0^4) x Tier-2 imported continuum model (conditional input requiring its own derivation workitem) (2L QCD m_c(m_c)->m_c(2 GeV))",
+        "m_u_2GeV_MeV": "2.1381727605879353829111385292826989",
+        "m_star_3flavor_MeV": "1.448685295267320715445069546898618809866740598343747161220666414358929775209802021958",
+        "m_star_2flavor_MeV": "1.470910687561744094937579706986527069479",
+        "g0_piNN_over_theta_bar": "0.01558302381870429503602927871784709548666",
+        "c_n_CDVW_e_cm": "2.021235801679675766040348799512438709905963141570226216572383933068946470723601773180e-16",
+        "c_Hg_Schiff_e_cm": "5.577185269775183743688964059068364558963130489962081178178742556661034517687025405992e-20",
+        "theta_bar_upper_bound_from_PSI_nEDM": "8.905442890454316805118713710987672944040e-11",
+        "theta_bar_upper_bound_from_Seattle_199Hg": "1.326834172087364401167586474091368979642e-10",
+        "jarlskog_mass_discriminant_GeV12": "3237576015.296736716091050103552729380654"
+      },
+      {
+        "mu_arm_id": "Tier2_ChPT_WeinbergDashen_eps_q2",
+        "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+        "m_u_2GeV_MeV": "2.2526318330283160299540649325076599",
+        "m_star_3flavor_MeV": "1.500336436403491519594215254788476651292668418986037465105410310937691286375699463010",
+        "m_star_2flavor_MeV": "1.524187967630003596568159289609344230440",
+        "g0_piNN_over_theta_bar": "0.01613861789094183028331859837154379584485",
+        "c_n_CDVW_e_cm": "2.093300546178082423269597132812539119719497385981463315008052869268736726374224511109e-16",
+        "c_Hg_Schiff_e_cm": "5.776033138565468318483724620937933209801495043192652313240227836074669201478482367515e-20",
+        "theta_bar_upper_bound_from_PSI_nEDM": "8.598860795629245506419701633517428019073e-11",
+        "theta_bar_upper_bound_from_Seattle_199Hg": "1.281156084543839544564226929494995750410e-10",
+        "jarlskog_mass_discriminant_GeV12": "3237575037.493387101235545585663840782227"
+      },
+      {
+        "mu_arm_id": "Tier2_ChPT_WeinbergDashen_eps_q3_half",
+        "epistemic_tier": "Tier-2 imported continuum model (conditional input requiring its own derivation workitem)",
+        "m_u_2GeV_MeV": "2.4313658901717879738680026289396035",
+        "m_star_3flavor_MeV": "1.577577105723589510273783500037252661421379296024226528514681181271058738342581456527",
+        "m_star_2flavor_MeV": "1.603969314032542944683787377462361227979",
+        "g0_piNN_over_theta_bar": "0.01696946997021667727662269085981082029422",
+        "c_n_CDVW_e_cm": "2.201068331690583561174901763325060326827554199298286955999474453745700774218409957889e-16",
+        "c_Hg_Schiff_e_cm": "6.073396219813652837977288719857632665830301002836045848545544489565352086189807085132e-20",
+        "theta_bar_upper_bound_from_PSI_nEDM": "8.177846975870424857182682835693217323379e-11",
+        "theta_bar_upper_bound_from_Seattle_199Hg": "1.218428657076328657900952350074644112193e-10",
+        "jarlskog_mass_discriminant_GeV12": "3237573408.643066728493845628945839430432"
+      }
+    ],
+    "complex_q_phase_bounds_from_PSI_nEDM": [
+      {
+        "channel": "hecke_skein_phase_kappa_Hecke",
+        "transfer_formula": "arg(h_q) ~ (d_0/h_0) phi_q",
+        "lever_k_phi": "9.618740996217626161688931365553114091606",
+        "phi_q_bound_rad_QOU_CDVW": "9.302706576812929693389057510728788110810126352711415030125912455832764796335036322092e-12",
+        "phi_q_bound_rad_Dragos2021_lattice": "1.231149197989067514591941745825672658021e-11"
+      },
+      {
+        "channel": "uncompensated_T29_writhe_9",
+        "transfer_formula": "arg(q^9) = 9 phi_q",
+        "lever_k_phi": "9.000000000000000000000000000000000000000",
+        "phi_q_bound_rad_QOU_CDVW": "9.942258347352651354477468167320837645037578274965918218824357044902891388892299803251e-12",
+        "phi_q_bound_rad_Dragos2021_lattice": "1.315789473684210526315789473684210526316e-11"
+      },
+      {
+        "channel": "borromean_3strand_core_writhe_3",
+        "transfer_formula": "arg(q^3) = 3 phi_q",
+        "lever_k_phi": "3.000000000000000000000000000000000000000",
+        "phi_q_bound_rad_QOU_CDVW": "2.982677504205795406343240450196251293511273482489775465647307113470867416667689940975e-11",
+        "phi_q_bound_rad_Dragos2021_lattice": "3.947368421052631578947368421052631578947e-11"
+      },
+      {
+        "channel": "direct_framing_phase_writhe_1",
+        "transfer_formula": "arg(q) = phi_q",
+        "lever_k_phi": "1.000000000000000000000000000000000000000",
+        "phi_q_bound_rad_QOU_CDVW": "8.948032512617386219029721350588753880533820447469326396941921340412602250003069822926e-11",
+        "phi_q_bound_rad_Dragos2021_lattice": "1.184210526315789473684210526315789473684e-10"
+      },
+      {
+        "channel": "quantum_doublet_phase_inv_kappa_Hecke",
+        "transfer_formula": "arg([2]_q) ~ (h_0/d_0) phi_q",
+        "lever_k_phi": "0.1039637100524101456766528585363901355662",
+        "phi_q_bound_rad_QOU_CDVW": "8.606880716460106605773530217999743757515561819232918551417043816936071466244149537391e-10",
+        "phi_q_bound_rad_Dragos2021_lattice": "1.139061433762613624410531345920763510848e-9"
+      }
+    ],
+    "qou_zero_fit_ckm_induced_edms_across_5_ckm_arms": [
+      {
+        "ckm_arm": "stage2_wave14_unframed",
+        "J_CKM": "2.794991653427355182381576903649795725259505225619280435348675893041729949485394427053e-5",
+        "d_n_CKM_LD_e_cm": "1.542251215789192853032518402843601754072082499236154267289855329757626087712825211998e-32",
+        "d_e_CKM_4L_SD_e_cm": "2.505799425514892927699353628285737358352506772826698904560111002129796274895195753215e-46",
+        "d_e_CKM_LD_equiv_e_cm": "1.218559042806894472516851321919137859030284892370307518553489170301253076702125265788e-39",
+        "d_199Hg_CKM_e_cm": "6.704755063672236242843710166619692565177206939345910462212673163145320775741089938355e-38",
+        "delta_theta_bar_CKM_4L_SD": "2.156258695139983981709960279788147859337e-25",
+        "delta_theta_bar_CKM_LD_chiral": "2.032967821036873956632372189041252776596e-19",
+        "safety_ratio_PSI_nEDM_over_dn_CKM": "1167125.03227232877617498",
+        "safety_ratio_JILA_HfF_over_de_CKM_equiv": "3364629743.79627873432578",
+        "safety_ratio_Seattle_199Hg_over_dHg_CKM": "110369430.795387978890782"
+      },
+      {
+        "ckm_arm": "stage4A_unimodular_cup_ribbon_ad",
+        "J_CKM": "3.119303029025059245442298204863021617463509791563869804777104460583690249748327517900e-5",
+        "d_n_CKM_LD_e_cm": "1.721203311297775953917739859768208213892114906121284788445060463761069519078138805366e-32",
+        "d_e_CKM_4L_SD_e_cm": "2.796554948045398183145979095325533116026833805247091906397654943217260186493186047424e-46",
+        "d_e_CKM_LD_equiv_e_cm": "1.359952151775617542601839936931875500443177279626819897513940984552228482541895147047e-39",
+        "d_199Hg_CKM_e_cm": "7.482728169630826377509998978003626100120731282468715267883202311471560774682101951660e-38",
+        "delta_theta_bar_CKM_4L_SD": "2.406455944461943053251471962279218767457e-25",
+        "delta_theta_bar_CKM_LD_chiral": "2.268859255552555574041078976193151368622e-19",
+        "safety_ratio_PSI_nEDM_over_dn_CKM": "1045780.00064548554817398",
+        "safety_ratio_JILA_HfF_over_de_CKM_equiv": "3014811951.02845862048028",
+        "safety_ratio_Seattle_199Hg_over_dHg_CKM": "98894411.6670363034448086"
+      },
+      {
+        "ckm_arm": "stage4B_unimodular_cup_asym_ih_ad",
+        "J_CKM": "3.113240826009104325005038471593496441698726552381736463057892190830620581638941229378e-5",
+        "d_n_CKM_LD_e_cm": "1.717858242284688688306056443985681497162986809988614186842260977002703243834382138582e-32",
+        "d_e_CKM_4L_SD_e_cm": "2.791119989119454001425102301901548183216595108481406727738212058147741051851048152660e-46",
+        "d_e_CKM_LD_equiv_e_cm": "1.357309155580847297058207681803345054512762041148416182109929671577522566726889155733e-39",
+        "d_199Hg_CKM_e_cm": "7.468185877056037736069739312544506212830077228453912340722164777844277958371765543588e-38",
+        "delta_theta_bar_CKM_4L_SD": "2.401779122637152448700395518204471637018e-25",
+        "delta_theta_bar_CKM_LD_chiral": "2.264449845728051652309000281394092777431e-19",
+        "safety_ratio_PSI_nEDM_over_dn_CKM": "1047816.37721519196808383",
+        "safety_ratio_JILA_HfF_over_de_CKM_equiv": "3020682490.16226869870202",
+        "safety_ratio_Seattle_199Hg_over_dHg_CKM": "99086982.0572420374763430"
+      },
+      {
+        "ckm_arm": "stage4C_unimodular_cup_p7_non_n40",
+        "J_CKM": "3.118655371594378378877842027743760153533139721145378778416665111074684533921177736777e-5",
+        "d_n_CKM_LD_e_cm": "1.720845939761922659985233940438273753715047579058947161287361269456769716510250258211e-32",
+        "d_e_CKM_4L_SD_e_cm": "2.795974302441057830892983084518984773837127035170394078658934584483149326884311183727e-46",
+        "d_e_CKM_LD_equiv_e_cm": "1.359669786417628196552672100209983720993942086967493459126969468638417329049852693044e-39",
+        "d_199Hg_CKM_e_cm": "7.481174539074342372738877798163333916412218824777493176947066739125799720261165220169e-38",
+        "delta_theta_bar_CKM_4L_SD": "2.405956294681355994001830452682867220605e-25",
+        "delta_theta_bar_CKM_LD_chiral": "2.268388174819983417502491642706728711379e-19",
+        "safety_ratio_PSI_nEDM_over_dn_CKM": "1045997.17988062791155432",
+        "safety_ratio_JILA_HfF_over_de_CKM_equiv": "3015438043.08722651004702",
+        "safety_ratio_Seattle_199Hg_over_dHg_CKM": "98914949.2683218933748295"
+      },
+      {
+        "ckm_arm": "stage4D_raw_cup_Es_plus_rib23",
+        "J_CKM": "3.044823288763995479153952205315815213651531943543776729371147919205234018172493134482e-5",
+        "d_n_CKM_LD_e_cm": "1.680106061569522197731145479604435153127536256295988142775766598062249327620669587690e-32",
+        "d_e_CKM_4L_SD_e_cm": "2.729781478389481454485922754019878622506969957385642671175558041755931902132584018844e-46",
+        "d_e_CKM_LD_equiv_e_cm": "1.327480512409633697097703427608896715763011641854354748489319873032110850413922940776e-39",
+        "d_199Hg_CKM_e_cm": "7.304062728879327071500777179002497716984378285928938997301441620540987268267126897731e-38",
+        "delta_theta_bar_CKM_4L_SD": "2.348996886452680776434168209927183378644e-25",
+        "delta_theta_bar_CKM_LD_chiral": "2.214685599941006688198485505151336130816e-19",
+        "safety_ratio_PSI_nEDM_over_dn_CKM": "1071360.93439153194393603",
+        "safety_ratio_JILA_HfF_over_de_CKM_equiv": "3088557580.82482700843415",
+        "safety_ratio_Seattle_199Hg_over_dHg_CKM": "101313478.192641326384472"
+      }
+    ],
+    "dual_engine_certification": {
+      "num_certified_quantities": 120,
+      "max_rel_diff_flint_vs_mpmath": "4.01222219174e-120",
+      "max_flint_arb_rel_radius": "2.51388077819e-128"
+    },
+    "comparison_boundary_literature": {
+      "Crewther_1979_CDVW": "Crewther, Di Vecchia, Veneziano, & Witten, Phys. Lett. B 88, 123 (1979): chiral-logarithm relation for theta_bar-induced neutron EDM |d_n / theta_bar| ~ (e g_A m_* / (4 pi^2 f_pi^2)) ln(M_N / m_pi).",
+      "Ellis_Gaillard_1979": "Ellis & Gaillard, Nucl. Phys. B 150, 141-162 (1979); Khriplovich, Phys. Lett. B 173, 193 (1986): SM CKM radiative strong-CP renormalization |delta theta_bar_CKM| ~ 10^-19 to 10^-16 << 10^-10.",
+      "Pospelov_Ritz_2005_2014": "Pospelov & Ritz, Ann. Phys. 318, 119 (2005) (QCD sum-rule |d_n / theta_bar| ~ 2.4e-16 e cm); Phys. Rev. D 89, 056006 (2014) (SM CKM electron EDM: 4-loop short-distance ~ 10^-44 e cm vs hadronic-loop equivalent ~ 10^-38 e cm).",
+      "Seng_2015_CKM_nEDM": "Seng, Phys. Rev. C 91, 025502 (2015); Khriplovich & Zhitnitsky, Phys. Lett. B 109, 490 (1982): long-distance chiral kaon/hyperon-loop SM CKM neutron EDM |d_n^CKM| ~ (1-6)e-32 e cm.",
+      "Dragos_2021_Lattice": "Dragos, Luu, Shindler, de Vries, & Yousif, Phys. Rev. C 103, 015202 (2021): lattice QCD theta_bar-induced neutron EDM slope |d_n / theta_bar| = (1.52 +/- 0.71)e-16 e cm.",
+      "Engel_2013_Yamanaka_2016": "Engel, Ramsey-Musolf, & van Kolck, Prog. Part. Nucl. Phys. 71, 21 (2013); Yamanaka & Hiyama, JHEP 02, 067 (2016): 199Hg nuclear Schiff moment S_Hg and SM CKM diamagnetic atomic EDM.",
+      "Abel_2020_PSI_nEDM": "Abel et al. (nEDM Collaboration at PSI), Phys. Rev. Lett. 124, 081803 (2020): world bound |d_n| < 1.8e-26 e cm (90% CL).",
+      "Roussy_2023_JILA_HfF": "Roussy et al. (JILA HfF+), Science 381, 46-50 (2023): world bound |d_e| < 4.1e-30 e cm (90% CL).",
+      "Graner_2016_Seattle_199Hg": "Graner, Chen, Lindahl, & Heckel, Phys. Rev. Lett. 116, 161601 (2016): world bound |d(199Hg)| < 7.4e-30 e cm (95% CL).",
+      "Honest_Scope_Boundary": "Tier-1 Lean theorems certify exact real-q orientation Im([n]_q)=0, Hermitian 3x3 Yukawa determinant reality Im(det M)=0, and cleared EDM/phase transfer identities; continuum instanton-measure / chiral-loop / lattice-QCD matching remains explicitly tagged Tier-2 conditional (fake_retirements = 0)."
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q_0 through q_at() (qou_substrate.constants), which is the proton pin"
+}

@@ -33,7 +33,7 @@ theorem exists_shrink {ι : Type} [Fintype ι] (b : AffineBasis ι ℝ (Fin 3 �
     ∃ F : ℝ → (Fin 3 → ℝ) ≃ (Fin 3 → ℝ), IsFlow F {x | ∃ i, b.coord i x ≤ -ε} ∧ F 1 '' convexHull ℝ (range b) ⊆ U ∧
       ∃ μ : ℝ, 0 < μ ∧ ∀ x ∈ convexHull ℝ (range b), F 1 x = p + μ • (x - p) := by
   set A := convexHull ℝ (range b) with hA
-  have hAc := (Set.finite_range b).isCompact_convexHull
+  have hAc := (Set.finite_range b).isCompact_convexHull ℝ
   obtain ⟨R, hR⟩ := hAc.isBounded.subset_closedBall p
   have hR0 : 0 ≤ R := dist_nonneg.trans (hR hp)
   have hRx : ∀ x ∈ A, ‖x - p‖ ≤ R := fun x hx => by rw [← dist_eq_norm]; exact hR hx
@@ -218,7 +218,7 @@ theorem Triangles.TriSphere.exists_split_flow (hQ : Q.TriSphere) :
     refine ⟨by simpa only [preimage_image_eq _ H.injective] using o.preimage cH, ?_⟩
     simpa only [H.symm_image_image] using c.image _ cH'.continuousOn
   refine ⟨X, Y, h1, h2, h3, back hX ?_ ?_, back hY ?_ ?_, fun J _ a a' hd c => ?_⟩
-  · exact (Set.finite_range b).isCompact_convexHull.isClosed.isOpen_compl
+  · exact ((Set.finite_range b).isCompact_convexHull ℝ).isClosed.isOpen_compl
   · exact isPreconnected_compl_hull b
   · exact isOpen_compl_outside b
   · exact isPreconnected_compl_outside b
@@ -228,7 +228,7 @@ theorem Triangles.TriSphere.exists_split_flow (hQ : Q.TriSphere) :
   have hpX : p ∈ X := hXm.2 (by rwa [hp, H.apply_symm_apply])
   -- the small ball moves up
   have hs : ∀ j, segment ℝ (a j) (a' j) = convexHull ℝ {a j, a' j} := fun j => (convexHull_pair _ _).symm
-  have hKc := isCompact_iUnion fun j => (Set.toFinite {a j, a' j}).isCompact_convexHull
+  have hKc := isCompact_iUnion fun j => (Set.toFinite {a j, a' j}).isCompact_convexHull ℝ
   obtain ⟨q, hq, hray⟩ := exists_ray a a' (fun j h => Set.disjoint_left.1 (hd j) hpX h) c
   obtain ⟨F₂, V₂, o₂, s₂, f₂, m₂⟩ := exists_push hKc.isClosed (Set.disjoint_iUnion_right.2 fun j => hs j ▸ hray j)
   have near : {y | c < F₂ 1 y 2} ∈ 𝓝 p := by

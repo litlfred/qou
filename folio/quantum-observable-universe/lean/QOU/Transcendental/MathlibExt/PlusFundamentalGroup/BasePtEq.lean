@@ -29,7 +29,7 @@ noncomputable def liftEdge (g : P) : (nerveCover π) _⦋1⦌ :=
 variable (π) in
 /-- The base vertex of the covering. -/
 noncomputable def baseVertex : (nerveCover π) _⦋0⦌ :=
-  (nerveCover.ofKer π).app _ ((nerveEquiv (SingleObj π.ker)).symm (SingleObj.star π.ker))
+  (nerveCover.ofKer π).app _ ((nerveEquiv (C := SingleObj π.ker)).symm (SingleObj.star π.ker))
 
 theorem basePt_eq : basePt a h = incl a h (vertex _ (baseVertex π)) :=
   congrArg (incl a h) (map_vertex (nerveCover.ofKer π) _)

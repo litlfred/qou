@@ -59,7 +59,7 @@ theorem exists_state_extension : ∃ G : ℂ → ℂ → ℂ,
     · rcases h2 b hb with h | h <;> rw [h]
       exacts [h1 b hb, (inv_pos' b (h1 b hb)).2]
     · have : AnalyticAt ℂ (fun p : ℂ × ℂ => β p.2) (ζ, b) :=
-        AnalyticAt.comp' (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
+        AnalyticAt.comp (g := β) (f := fun p : ℂ × ℂ => p.2) (hβ b hb) analyticAt_snd
       exact analyticAt_const.sub (((analyticAt_const.mul analyticAt_fst).mul this).neg.cexp)
   have re_inv : ∀ b : ℂ, b⁻¹.re * normSq b = b.re := fun b => by
     rcases eq_or_ne b 0 with rfl | hb
@@ -91,10 +91,10 @@ theorem exists_state_extension : ∃ G : ℂ → ℂ → ℂ,
   have agree : ∀ ζ b, 0 < b.re → normSq b < 2 → 1 / 2 < normSq b → G₁ ζ b = G₂ ζ b := by
     intro ζ b hb h1 h2
     have c1 : AnalyticOnNhd ℂ (fun ζ => G₁ ζ b) univ := fun z _ =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => G₁ p.1 p.2) (f := fun z => (z, b))
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => G₁ p.1 p.2) (f := fun z => (z, b))
         (a1 z b ⟨hb, h1⟩) (analyticAt_id.prod analyticAt_const)
     have c2 : AnalyticOnNhd ℂ (fun ζ => G₂ ζ b) univ := fun z _ =>
-      AnalyticAt.comp' (g := fun p : ℂ × ℂ => G₂ p.1 p.2) (f := fun z => (z, b))
+      AnalyticAt.comp (g := fun p : ℂ × ℂ => G₂ p.1 p.2) (f := fun z => (z, b))
         (a2 z b ⟨hb, h2⟩) (analyticAt_id.prod analyticAt_const)
     refine c1.eqOn_of_preconnected_of_eventuallyEq c2 isPreconnected_univ (mem_univ 0) ?_
       (mem_univ ζ)

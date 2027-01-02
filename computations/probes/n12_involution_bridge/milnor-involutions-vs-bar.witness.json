@@ -402,5 +402,13 @@
  },
  "pass": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:23:27.488869+00:00",
+ "scriptFile": "milnor_involutions_vs_bar.py",
+ "scriptHash": "537e22524d4b",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

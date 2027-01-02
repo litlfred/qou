@@ -1,0 +1,218 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:56:22.127606+00:00",
+  "commitSha": "ecaae055e334a3bc10bd6dc8f6eb4e41d108201f",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_gzk_and_quartic_liv_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_120dps_parity",
+      "computed": "6.30337400549e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "cosmic_ray_ankle_crossover_lever_equals_unity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105"
+    },
+    {
+      "name": "gzk_wien_tail_and_pion_lt_delta_strict_ordering",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "uhecr_planck_lever_exceeds_5e4_auger_and_2e7_amaterasu",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "naive_fixed_frame_A4star_O1over12_liv_excluded_by_gzk_threshold",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "gzk-cutoff-uhecr-and-a4star-liv",
+  "scriptFile": "standard_model/gzk_cutoff_uhecr_and_a4star_liv_probe.py",
+  "scriptHash": "b19f18d7e906",
+  "scriptCommitSha": "ecaae055e334a3bc10bd6dc8f6eb4e41d108201f",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/gzk_cutoff_uhecr_and_a4star_liv_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/gzk_cutoff_uhecr_and_a4star_liv_probe.py"
+  },
+  "description": "120-dps dual-engine (FLINT arb + mpmath + SymPy) zero-fit certification of the relativistic GZK photopion and Delta(1232) thresholds, exact universal O(E^4/M_Pl^2) LIV kinematic destruction threshold, UHECR Planck-sensitivity lever, and Pierre Auger / Telescope Array constraints enforcing Lorentz-covariant 4D A_4^* continuum protection.",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Relativistic GZK kinematics and quartic LIV threshold destruction are universal Mandelstam/dispersion identities independent of q_0, with QOU #21818 Delta(1232) and PDG 2024 hadron masses reported side-by-side (selected = none).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.GZKCutoffUHECRAndA4StarLIVThresholdBridge",
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean proves exact cleared [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R] GZK threshold and supercritical quartic LIV destruction theorems. Connecting QOU's 4D A_4^* discrete substrate to emergent Lorentz-covariant continuum proton dispersion (suppressing preferred-frame O(p^4/M_Pl^2) LIV below |eta_p^(2)| < 10^-6) is an explicit Tier-2 continuum protection requirement, not a closed first-principles lattice RG proof.",
+  "symbolic_stage_t2_verification": {
+    "all_identities_exact": true,
+    "identities_detail": {
+      "mandelstam_pion_threshold_exact": true,
+      "mandelstam_delta_threshold_exact": true,
+      "delta_minus_pion_factorization_exact": true,
+      "collinear_mass_shell_minimum_exact": true,
+      "universal_quartic_liv_noncancellation_exact": true,
+      "am_gm_quartic_polynomial_exact": true
+    }
+  },
+  "fundamental_scales": {
+    "M_Pl_eV": "12208901285838954689567755860.57500986494724732022184864649437775924656047908278710154",
+    "M_Pl_red_eV": "2435323460084288117275817584.584089359587953956787412904753049296216085798401718239044",
+    "T_CMB_K": "2.725480000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "kBT_CMB_eV": "0.0002348636945931143819190163024185010053017662470790970229565836996222228016839246951594",
+    "planck_mean_factor_pi4_over_30zeta3": "2.701178032919063896134726230557145486659470171262422096272103150417889534842580970560",
+    "eps_gamma_mean_CMB_eV": "0.0006344086525651324891162489780301013973367593910195898006171618896660913744217019229788",
+    "x_star_collinear_pi0_fraction": "0.1257646772235720701200749520653479658387909044502950887641197218717647946917953227353",
+    "B_univ_quartic_liv_factor_3x_1mx": "0.3298437695592684081010359792089829450447795780408164719218221634598944833250554701853",
+    "E_ankle_crossover_sqrt_mp_MPl_eV": "3384563679945086371.376730508509477647338765546932509795630953217500846660119367804534",
+    "E_ankle_crossover_sqrt_mp_MPl_red_eV": "1511620332040529753.010034822315391601187077232025873986484267382882359494370894832999"
+  },
+  "pillar1_gzk_threshold_and_critical_liv_census": {
+    "mean_CMB_2p701_kBT": {
+      "eps_gamma_eV": "0.0006344086525651324891162489780301013973367593910195898006171618896660913744217019229788",
+      "E_th_p_pi0_eV": "106992812684200639574.8668264545660929256853859962080496763760345092311454758462426150",
+      "E_th_n_pip_eV": "111986014447270964284.3987269003516421055994477270889029576405782566153232508129220819",
+      "E_th_Delta_PDG_eV": "251206176808262578632.9440410008730981937812680793664812015613325337345346439575702733",
+      "E_th_Delta_QOU_21818_eV": "252080380679470121669.8404237780838558806221779279117655831464748909790618017695304850",
+      "delta_QOU_vs_PDG_rel_shift": "0.003480025381202286796395198436909585551657918077942270763378862405640959648112200168484",
+      "xi_crit_universal_M_Pl": "9.874928354623116876104156754484605125238531851050985091134463643867007184598769793524e-8",
+      "xi_crit_universal_M_Pl_red": "3.929109150791464524351143326833451223942293575450700680717762210281052046095156223996e-9",
+      "naive_A4star_alpha1over12_over_xi_crit_M_Pl": "843887.9791398122473901934423551000324372975728932323900800737366700063088045555333983"
+    },
+    "wien_tail_4_kBT": {
+      "eps_gamma_eV": "0.0009394547783724575276760652096740040212070649883163880918263347984888912067356987806377",
+      "E_th_p_pi0_eV": "72251658825696738095.98362168691209023273411554815301969418195070068651810878932856041",
+      "E_th_n_pip_eV": "75623540554781313456.74575850912312700450739088596413477997944736144806005486277474231",
+      "E_th_Delta_PDG_eV": "169638151632015320270.3729367100786619080166193629139594331095401114002815495701111436",
+      "E_th_Delta_QOU_21818_eV": "170228496705314975715.3347215946908535988885543718125897017208882514655492655507867968",
+      "delta_QOU_vs_PDG_rel_shift": "0.003480025381202286796395198436909585551657918077942270763378862405640959648112200168484",
+      "xi_crit_universal_M_Pl": "4.748550728219428328084383873296151784582285025828215591167375480365494622844778569369e-7",
+      "xi_crit_universal_M_Pl_red": "1.889388302296853176585393221852550778542345110257623567987397397360277552301039973797e-8",
+      "naive_A4star_alpha1over12_over_xi_crit_M_Pl": "175492.1408717496565554003148012732906998898008793101395126205635992504374005280826313"
+    },
+    "wien_tail_6_kBT": {
+      "eps_gamma_eV": "0.001409182167558686291514097814511006031810597482474582137739502197733336810103548170957",
+      "E_th_p_pi0_eV": "48167772550464492063.98908112460806015515607703210201312945463380045767873919288570694",
+      "E_th_n_pip_eV": "50415693703187542304.49717233941541800300492725730942318665296490763204003657518316154",
+      "E_th_Delta_PDG_eV": "113092101088010213513.5819578067191079386777462419426396220730267409335210330467407624",
+      "E_th_Delta_QOU_21818_eV": "113485664470209983810.2231477297939023992590362478750598011472588343103661770338578645",
+      "delta_QOU_vs_PDG_rel_shift": "0.003480025381202286796395198436909585551657918077942270763378862405640959648112200168484",
+      "xi_crit_universal_M_Pl": "2.403953806161085591092719335856176840944781794325534143028483836935031652815169150743e-6",
+      "xi_crit_universal_M_Pl_red": "9.565028280377819206463553185628538316370622120679219312936199324136405108524014867347e-8",
+      "naive_A4star_alpha1over12_over_xi_crit_M_Pl": "34665.11424627153709736302514593052655800292363048101521236949404429638269640060891482"
+    },
+    "wien_tail_10_kBT": {
+      "eps_gamma_eV": "0.002348636945931143819190163024185010053017662470790970229565836996222228016839246951594",
+      "E_th_p_pi0_eV": "28900663530278695238.39344867476483609309364621926120787767278028027460724351573142416",
+      "E_th_n_pip_eV": "30249416221912525382.69830340364925080180295635438565391199177894457922402194510989692",
+      "E_th_Delta_PDG_eV": "67855260652806128108.14917468403146476320664774516558377324381604456011261982804445744",
+      "E_th_Delta_QOU_21818_eV": "68091398682125990286.13388863787634143955542174872503588068835530058621970622031471870",
+      "delta_QOU_vs_PDG_rel_shift": "0.003480025381202286796395198436909585551657918077942270763378862405640959648112200168484",
+      "xi_crit_universal_M_Pl": "1.854902628210714190657962450506309290852455088214146715299756047017771337048741628660e-5",
+      "xi_crit_universal_M_Pl_red": "7.380423055847082721036692272861526478681035586943842062450771083438584188675937397644e-7",
+      "naive_A4star_alpha1over12_over_xi_crit_M_Pl": "4492.598806316791207818248058912596241917178902510339571523086428140811197453518915361"
+    }
+  },
+  "pillar2_uhecr_planck_sensitivity_lever_census": {
+    "ankle_crossover_sqrt_mp_MPl": {
+      "E_p_eV": "3384563679945086371.376730508509477647338765546932509795630953217500846660119367804534",
+      "m_p_over_E_sq": "7.685147632803758012647306730235367217264478992460510593153252963720629264674005498983e-20",
+      "E_over_M_Pl_sq": "7.685147632803758012647306730235367217264478992460510593153252963720629264674005498983e-20",
+      "planck_lever_L_Pl": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "reduced_planck_lever_L_Pl_red": "25.13274122871834590770114706623602307357735519500084656779955673846253125028967198902"
+    },
+    "GZK_mean_CMB_p_pi0_onset": {
+      "E_p_eV": "106992812684200639574.8668264545660929256853859962080496763760345092311454758462426150",
+      "m_p_over_E_sq": "7.690390359268985516251654473598299140944161230901105517380982485369140272268222685123e-23",
+      "E_over_M_Pl_sq": "7.679908480432887899971200681663131785288829266696863229961357908889694671272792522376e-17",
+      "planck_lever_L_Pl": "998637.0160230599819241537348784733172540203077116464072089652327921224955707002898567",
+      "reduced_planck_lever_L_Pl_red": "25098485.70512702302016116331124036260271476893689298394624249352367605516178470062553"
+    },
+    "Pierre_Auger_E_half_suppression": {
+      "E_p_eV": "53000000000000000000.00000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_over_E_sq": "3.134049524457553621166251334994660021359914560341758632965468138127447490210039159843e-22",
+      "E_over_M_Pl_sq": "1.884510556616416732372678482379832924241315492317627597792246886992791713545271292784e-17",
+      "planck_lever_L_Pl": "60130.20987415924381157277597515343692500172841400891291126298725922346897174255129625",
+      "reduced_planck_lever_L_Pl_red": "1511237.004795769008972732368376828170649881294577633316578410194432043500134513076291"
+    },
+    "Telescope_Array_Amaterasu_2023": {
+      "E_p_eV": "244000000000000000000.0000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_over_E_sq": "1.478692742912064653630744423542058586401504971781779091642031711905401773716742811072e-23",
+      "E_over_M_Pl_sq": "3.994169473076361216751149381522454004187645395180572326883560365397039781332547941871e-16",
+      "planck_lever_L_Pl": "27011490.33307920746717332919458676552118664644455270758177629149334696925598101049792",
+      "reduced_planck_lever_L_Pl_red": "678872796.7433068432414691298633558181555237895941444764593840205344390107059585273301"
+    },
+    "Flys_Eye_OMG_1991": {
+      "E_p_eV": "320000000000000000000.0000000000000000000000000000000000000000000000000000000000000000",
+      "m_p_over_E_sq": "8.597212025587175900250000000000000000000000000000000000000000000000000000000000000000e-24",
+      "E_over_M_Pl_sq": "6.869842684141013648806061822559447897554670929630653827480458569884723085334132445035e-16",
+      "planck_lever_L_Pl": "79907796.43092278308377364464970195134754219973845423348062114100309918774345178382409",
+      "reduced_planck_lever_L_Pl_red": "2008301969.855485723053628563205590351041172177390752772314543369455898119768677199127"
+    }
+  },
+  "dual_engine_parity_summary": {
+    "quantities_checked": 69,
+    "max_rel_diff": "6.30337400549e-119",
+    "worst_quantity": "lever.GZK_mean_CMB_p_pi0_onset.reduced_planck_lever_L_Pl_red",
+    "ankle_crossover_lever_unity_err": "0.0"
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical UHECR benchmarks ONLY. Never used to fit parameters, select arms (selected = none), or gate mathematical assertions.",
+    "Pierre_Auger_2020_PRL_spectrum": {
+      "E_half_flux_suppression_eV": "(5.3 +/- 0.4) x 10^19 eV",
+      "comparison_note": "Bracketed directly by zero-fit Wien-tail photopion onset (4.82e19 eV at 6 k_B T_CMB) and Delta(1232) resonance peak (6.79e19 eV at 10 k_B T_CMB)."
+    },
+    "Pierre_Auger_2022_JCAP_and_Maccione2009_LIV": {
+      "subluminal_quartic_proton_LIV_bound": "|eta_p^(2)| < 10^-6 at M_Pl",
+      "comparison_note": "Matches our zero-fit universal critical threshold xi_crit = 9.87e-8 (mean CMB) to 1.85e-5 (10 k_B T), ruling out naive fixed-frame O(1/12) A_4^* Planck-scale proton dispersion by 4-6 orders of magnitude."
+    },
+    "Telescope_Array_2023_Science_Amaterasu": {
+      "energy_eV": "(2.44 +/- 0.29_stat +0.51/-0.76_syst) x 10^20 eV",
+      "planck_sensitivity_lever": "2.70 x 10^7 (~449x stronger than E_{1/2})"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl": "OPEN",
+    "fake_retirements": 0,
+    "reason": "M_Pl = sqrt(hbar c / G_N) enters the LIV lever L_Pl = E^4/(m_p^2 M_Pl^2) as a continuum reference scale. UHECR GZK observations sharpen the Lorentz-protection constraint on the 4D A_4^* continuum limit without determining G_N from first principles."
+  }
+}

@@ -30,6 +30,8 @@ the Lie algebra behind them, over any such ring.
 
 namespace MathlibExt.ThreeSymmetric
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section G2
 
 variable (R : Type*) {S : Type*} [CommRing R] [CommRing S] [Algebra R S] [StarRing S] [Star R]

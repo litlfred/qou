@@ -26,7 +26,7 @@ theorem heat_unique (μ : ι → ℝ) (e : ι → B) (ho : ∀ i j, e i * e j = 
     have d : ∀ s, HasDerivAt (fun s : ℝ => exp (s * μ i) • (e i * u s)) 0 s := by
       intro s
       have a := (((hasDerivAt_id s).mul_const (μ i)).exp).smul ((hu s).const_mul (e i))
-      convert a using 1
+      refine a.congr_deriv (Eq.symm ?_)
       rw [mul_neg, ← mul_assoc, idem_mul_blockOp μ e ho, smul_mul_assoc, smul_neg, smul_smul]
       simp
     have c := is_const_of_deriv_eq_zero (fun s => (d s).differentiableAt) (fun s => (d s).deriv) t 0

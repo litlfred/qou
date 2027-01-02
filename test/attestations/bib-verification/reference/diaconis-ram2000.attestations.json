@@ -32,7 +32,7 @@
             {
               "action": "new-remark",
               "rationale": "A proof step discharged purely by citation should point at a venue the corpus agrees on. Record and resolve the contradiction between the registered entry and the seven Lean Ref strings.",
-              "target": "folio/quantum-observable-universe/mass-theory/hecke-markov-transition.lean",
+              "target": "folio/meqou-standard-model/mass-theory/hecke-markov-transition.lean",
               "bean": "qou-906a"
             }
           ],

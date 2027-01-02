@@ -1,6 +1,9 @@
 import MathlibExt.TannakaMonoidal
 import Mathlib.RingTheory.Bialgebra.Hom
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The universal property of the coend of a fibre functor
 
@@ -39,14 +42,13 @@ noncomputable def ofCoaction : Coend F →ₗ[R] N :=
 
 theorem ofCoaction_coeff (X : C) (ψ : Dual R (F.obj X)) (x : F.obj X) :
     ofCoaction θ nat (coeff X ψ x) = TensorProduct.lid R N (ψ.rTensor N (θ X x)) := by
-  rw [ofCoaction, lift_coeff]; rfl
+  rw [ofCoaction]; erw [lift_coeff]; (try rfl)
 
 theorem lid_rTensor_lTensor {M A : Type*} [AddCommGroup M] [Module R M] [AddCommGroup A] [Module R A]
     (ψ : Dual R M) (f : A →ₗ[R] N) (t : M ⊗[R] A) :
     TensorProduct.lid R N (ψ.rTensor N (f.lTensor M t)) =
       f (TensorProduct.lid R A (ψ.rTensor A t)) := by
   induction t with
-  | zero => simp
   | add a b ha hb => simp only [map_add, ha, hb]
   | tmul m a => simp
 
@@ -114,11 +116,9 @@ theorem existsUnique_bialgHom {B : Type*} [Ring B] [Bialgebra R B] (c : FibreCoa
       generalize θ X x = t
       generalize θ Y y = s
       induction t with
-      | zero => simp
       | add a b ha hb => simp only [map_add, TensorProduct.add_tmul, add_mul, ha, hb]
       | tmul x a =>
         induction s with
-        | zero => simp
         | add a b ha hb => simp only [map_add, TensorProduct.tmul_add, mul_add, ha, hb]
         | tmul y b =>
           simp only [FGComodule.mulMap_tmul, LinearMap.rTensor_tmul, TensorProduct.lid_tmul,
@@ -128,13 +128,13 @@ theorem existsUnique_bialgHom {B : Type*} [Ring B] [Bialgebra R B] (c : FibreCoa
   have hcu : (Bialgebra.counitAlgHom R B).comp f = Bialgebra.counitAlgHom R (Coend F) :=
     AlgHom.toLinearMap_injective (coend_ext fun X ψ x => by
       change Coalgebra.counit (R := R) (g (coeff X ψ x)) = Coalgebra.counit (R := R) (coeff X ψ x)
-      rw [hg, (M X).counit_cf, counit_coeff])
+      rw [hg]; erw [(M X).counit_cf, counit_coeff])
   have hco : (Algebra.TensorProduct.map f f).comp (Bialgebra.comulAlgHom R (Coend F)) =
       (Bialgebra.comulAlgHom R B).comp f :=
     AlgHom.toLinearMap_injective (coend_ext fun X ψ x => by
       change TensorProduct.map g g (Coalgebra.comul (R := R) (coeff X ψ x)) =
         Coalgebra.comul (R := R) (g (coeff X ψ x))
-      rw [hg, (M X).comul_cf]
+      rw [hg]; erw [(M X).comul_cf]
       change _ = ((M X).cf ψ).rTensor B (θ X x)
       rw [← hgl X x, coact_apply, comul_coeff]
       simp only [map_sum, TensorProduct.map_tmul, LinearMap.lTensor_tmul, LinearMap.rTensor_tmul, hg])

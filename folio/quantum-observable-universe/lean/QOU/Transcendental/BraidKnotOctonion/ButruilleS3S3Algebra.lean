@@ -33,6 +33,8 @@ namespace QOU.Eightfold.ButruilleNK.SU2
 open scoped Manifold ContDiff Topology
 open Module MathlibExt.InvariantFrames
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- **Isotropy of dimension at most one or three gives a finite quotient of `S³ × S³`.** -/
 theorem isFiniteQuotientOf_modelS3S3 {t : ℝ} (ht : 3 * t ^ 2 = 1) {X : NKManifold6}
     (hX : X.IsHomogeneous) {x : X.M} (hx : X.nk.nablaJ x ≠ 0) {Γ : E6 → E6 →L[ℝ] E6 →L[ℝ] E6}

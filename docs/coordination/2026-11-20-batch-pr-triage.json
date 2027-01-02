@@ -1420,7 +1420,7 @@
     "qou-k0ff": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting 1311.6841v1.pdf at folio/quantum-observable-universe/observations/cfs-compa\u2026",
+     "title": "Remark interpreting 1311.6841v1.pdf at folio/meqou-empirics/observations/cfs-compa\u2026",
      "infra": false
     },
     "qou-k9fc": {
@@ -3972,7 +3972,7 @@
     "qou-cc4t": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting 1203.6551v1.pdf at folio/quantum-observable-universe/information-theory/qua\u2026",
+     "title": "Remark interpreting 1203.6551v1.pdf at folio/meqou-standard-model/information-theory/qua\u2026",
      "infra": false
     },
     "qou-cdr1": {
@@ -4929,7 +4929,7 @@
     "qou-cc4t": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting 1203.6551v1.pdf at folio/quantum-observable-universe/information-theory/qua\u2026",
+     "title": "Remark interpreting 1203.6551v1.pdf at folio/meqou-standard-model/information-theory/qua\u2026",
      "infra": false
     },
     "qou-cjkt": {
@@ -4941,7 +4941,7 @@
     "qou-cmjv": {
      "status": "in-progress",
      "pr": null,
-     "title": "Cross-check [zhao2010-standard-relations] at folio/quantum-observable-universe/mass-theory/cl3-\u2026",
+     "title": "Cross-check [zhao2010-standard-relations] at folio/meqou-standard-model/mass-theory/cl3-\u2026",
      "infra": false
     },
     "qou-d8up": {
@@ -7078,7 +7078,7 @@
     "qou-906a": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting [diaconis-ram2000] at folio/quantum-observable-universe/mass-theory/hecke-m\u2026",
+     "title": "Remark interpreting [diaconis-ram2000] at folio/meqou-standard-model/mass-theory/hecke-m\u2026",
      "infra": false
     },
     "qou-91qi": {
@@ -7657,7 +7657,7 @@
     "qou-8d5e": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting 1108.5286v3.pdf at folio/quantum-observable-universe/braids-and-knots/marko\u2026",
+     "title": "Remark interpreting 1108.5286v3.pdf at folio/meqou-foundations/braids-and-knots/marko\u2026",
      "infra": false
     },
     "qou-8dlq": {
@@ -7669,7 +7669,7 @@
     "qou-8j99": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting [finster2022] at folio/quantum-observable-universe/observations/cfs-compari\u2026",
+     "title": "Remark interpreting [finster2022] at folio/meqou-empirics/observations/cfs-compari\u2026",
      "infra": false
     },
     "qou-8kn5": {
@@ -10315,7 +10315,7 @@
     "qou-7neb": {
      "status": "in-progress",
      "pr": null,
-     "title": "Cite nrarith.pdf at folio/quantum-observable-universe/braids-and-knots/cusp-shape-bar-parity.md",
+     "title": "Cite nrarith.pdf at folio/meqou-foundations/braids-and-knots/cusp-shape-bar-parity.md",
      "infra": false
     },
     "qou-7srp": {
@@ -11390,7 +11390,7 @@
     "qou-4kmu": {
      "status": "in-progress",
      "pr": null,
-     "title": "Cite 1203.6551v1.pdf at folio/quantum-observable-universe/mass-theory/hyperbolic-knot-positive-\u2026",
+     "title": "Cite 1203.6551v1.pdf at folio/meqou-standard-model/mass-theory/hyperbolic-knot-positive-\u2026",
      "infra": false
     },
     "qou-5m9w": {
@@ -11402,7 +11402,7 @@
     "qou-6m79": {
      "status": "in-progress",
      "pr": null,
-     "title": "Remark interpreting [gauthier2019] at folio/quantum-observable-universe/observations/bec-vortex\u2026",
+     "title": "Remark interpreting [gauthier2019] at folio/meqou-empirics/observations/bec-vortex\u2026",
      "infra": false
     },
     "qou-6say": {
@@ -14268,7 +14268,7 @@
     "qou-1rgm": {
      "status": "in-progress",
      "pr": 8449,
-     "title": "Cite squier-burau-unitary-1984.pdf at folio/quantum-observable-universe/information-theory/q-ga\u2026",
+     "title": "Cite squier-burau-unitary-1984.pdf at folio/meqou-standard-model/information-theory/q-ga\u2026",
      "infra": false
     },
     "qou-1vau": {
@@ -16022,7 +16022,7 @@
     "qou-ylh9": {
      "status": "in-progress",
      "pr": 8440,
-     "title": "Cite [garoufalidis2004] at folio/quantum-observable-universe/stochastic-mechanics/phi-q-aj-mach\u2026",
+     "title": "Cite [garoufalidis2004] at folio/meqou-standard-model/stochastic-mechanics/phi-q-aj-mach\u2026",
      "infra": false
     },
     "qou-ystb": {
@@ -16519,7 +16519,7 @@
     "folio/quantum-observable-universe/lean/QOU/Information/CountingModuliGrade.lean",
     "folio/quantum-observable-universe/lean/QOU/Knot/FigureEightDeformedMeridianWinding.lean",
     "folio/quantum-observable-universe/lean/QOU/Knot/M004AngleStructure.lean",
-    "folio/quantum-observable-universe/lifting-and-descent/descent-lemma.lean"
+    "folio/meqou-foundations/lifting-and-descent/descent-lemma.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 50,
@@ -16607,7 +16607,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/lifting-and-descent/descent-lemma.lean": {
+     "folio/meqou-foundations/lifting-and-descent/descent-lemma.lean": {
       "status": "pass",
       "secs": 1.6,
       "rc": 0,
@@ -17814,7 +17814,7 @@
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/KeystoneQBesselRadialTarget.lean",
     "folio/quantum-observable-universe/lean/QOU/BraidsKnots/nsi_q_deformed_kernel.lean",
     "folio/quantum-observable-universe/lean/QOU/QCollatz.lean",
-    "folio/quantum-observable-universe/quantum-observable-universes/q-codifferential-formula-prop.lean"
+    "folio/meqou-foundations/quantum-observable-universes/q-codifferential-formula-prop.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 92,
@@ -17897,12 +17897,12 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/quantum-observable-universes/q-codifferential-formula-prop.lean": {
+     "folio/meqou-foundations/quantum-observable-universes/q-codifferential-formula-prop.lean": {
       "status": "pass",
       "secs": 4.2,
       "rc": 1,
       "errors": [],
-      "tail": "erse/quantum-observable-universes/q-codifferential-formula-prop.lean:371:14: error(lean.unknownIdentifier): Unknown constant `ContactFormAlgebra.unitModel_nondegenerate`\n/tmp/claude-0/triage/lean/8429/src/folio/quantum-observable-universe/quantum-observable-universes/q-codifferential-formula-prop.lean:372:14: error(lean.unknownIdentifier): Unknown constant `ContactFormAlgebra.unitModel_\u03b4q_unique`\n",
+      "tail": "erse/quantum-observable-universes/q-codifferential-formula-prop.lean:371:14: error(lean.unknownIdentifier): Unknown constant `ContactFormAlgebra.unitModel_nondegenerate`\n/tmp/claude-0/triage/lean/8429/src/folio/meqou-foundations/quantum-observable-universes/q-codifferential-formula-prop.lean:372:14: error(lean.unknownIdentifier): Unknown constant `ContactFormAlgebra.unitModel_\u03b4q_unique`\n",
       "missing_olean": [],
       "print_axioms_unresolved": 15
      }
@@ -19119,7 +19119,7 @@
     "qou-w5go": {
      "status": "in-progress",
      "pr": 8425,
-     "title": "Remark interpreting [madison2000] at folio/quantum-observable-universe/observations/bec-vortex-\u2026",
+     "title": "Remark interpreting [madison2000] at folio/meqou-empirics/observations/bec-vortex-\u2026",
      "infra": false
     },
     "qou-wkai": {
@@ -26231,7 +26231,7 @@
     "qou-njry": {
      "status": "in-progress",
      "pr": 8386,
-     "title": "Cite nrarith.pdf at folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-vol\u2026",
+     "title": "Cite nrarith.pdf at folio/meqou-foundations/braids-and-knots/self-dual-higgs-real-vol\u2026",
      "infra": false
     },
     "qou-ohl6": {
@@ -55312,7 +55312,7 @@
     "qou-nrty": {
      "status": "in-progress",
      "pr": 8216,
-     "title": "Cross-check 0806.3105v3.pdf at folio/quantum-observable-universe/appendix-standard-model/sm-hyp\u2026",
+     "title": "Cross-check 0806.3105v3.pdf at folio/meqou-annexes/appendix-standard-model/sm-hyp\u2026",
      "infra": false
     },
     "qou-vnct": {
@@ -57269,7 +57269,7 @@
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/PlancherelViaRecipe.lean",
     "folio/quantum-observable-universe/lean/QOU/QuantumBloch/PentagonUvCommutation.lean",
     "folio/quantum-observable-universe/lean/QOU/volume_from_rigidity.lean",
-    "folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.lean"
+    "folio/meqou-foundations/quantum-observable-universes/volume-from-rigidity.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 52,
@@ -57361,7 +57361,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/quantum-observable-universes/volume-from-rigidity.lean": {
+     "folio/meqou-foundations/quantum-observable-universes/volume-from-rigidity.lean": {
       "status": "pass",
       "secs": 2.3,
       "rc": 0,
@@ -58083,7 +58083,7 @@
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/ClosureComponentsSignInvariant.lean",
     "folio/quantum-observable-universe/lean/QOU/Eightfold/ConnectedSumAnnihilator.lean",
     "folio/quantum-observable-universe/lean/QOU/MassTheory/PairIsospinAssignment.lean",
-    "folio/quantum-observable-universe/mass-theory/he4-two-row-dominance.lean"
+    "folio/meqou-standard-model/mass-theory/he4-two-row-dominance.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 67,
@@ -58172,7 +58172,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/he4-two-row-dominance.lean": {
+     "folio/meqou-standard-model/mass-theory/he4-two-row-dominance.lean": {
       "status": "pass",
       "secs": 13.4,
       "rc": 0,
@@ -58912,7 +58912,7 @@
     "folio/quantum-observable-universe/lean/QOU/Hecke/BindingExtensivity.lean",
     "folio/quantum-observable-universe/lean/QOU/QBeta/InterfaceScalar.lean",
     "folio/quantum-observable-universe/lean/QOU/Resurgence/WardFiltrationCounting.lean",
-    "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean"
+    "folio/meqou-empirics/observations/n-v-leading-order-derivation.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 73,
@@ -59008,7 +59008,7 @@
       "print_axioms_unresolved": 0,
       "main_control": "pass"
      },
-     "folio/quantum-observable-universe/observations/n-v-leading-order-derivation.lean": {
+     "folio/meqou-empirics/observations/n-v-leading-order-derivation.lean": {
       "status": "pass",
       "secs": 32.5,
       "rc": 0,
@@ -60009,7 +60009,7 @@
     "folio/quantum-observable-universe/lean/QOU/Hecke/Staircase.lean",
     "folio/quantum-observable-universe/lean/QOU/QBeta/FiveTwoCyclotomicBloch.lean",
     "folio/quantum-observable-universe/lean/QOU/QBeta/GramSignature.lean",
-    "folio/quantum-observable-universe/mass-theory/curvature-rank-gb-stratification.lean"
+    "folio/meqou-standard-model/mass-theory/curvature-rank-gb-stratification.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 69,
@@ -60089,7 +60089,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/curvature-rank-gb-stratification.lean": {
+     "folio/meqou-standard-model/mass-theory/curvature-rank-gb-stratification.lean": {
       "status": "pass",
       "secs": 2.4,
       "rc": 0,
@@ -61382,8 +61382,8 @@
    "lean_files_new_or_changed": [
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/M1EdgeCalculus.lean",
     "folio/quantum-observable-universe/lean/QOU/QBeta/WenzlWeightVanishing.lean",
-    "folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean",
-    "folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean"
+    "folio/meqou-standard-model/mass-theory/crossing-graded-mass-expansion.lean",
+    "folio/meqou-standard-model/mass-theory/shared-denominator-cusp-holonomy.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 106,
@@ -61447,7 +61447,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/crossing-graded-mass-expansion.lean": {
+     "folio/meqou-standard-model/mass-theory/crossing-graded-mass-expansion.lean": {
       "status": "pass",
       "secs": 2.5,
       "rc": 0,
@@ -61456,7 +61456,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/shared-denominator-cusp-holonomy.lean": {
+     "folio/meqou-standard-model/mass-theory/shared-denominator-cusp-holonomy.lean": {
       "status": "pass",
       "secs": 4.0,
       "rc": 0,
@@ -62898,7 +62898,7 @@
    "additions": 656,
    "deletions": 295,
    "lean_files_new_or_changed": [
-    "folio/quantum-observable-universe/information-theory/p-vs-np-boundary.lean",
+    "folio/meqou-standard-model/information-theory/p-vs-np-boundary.lean",
     "folio/quantum-observable-universe/lean/QOU/Archimedean/OptimalNF.lean",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/e_infinity_identifications.lean",
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/WignerSU4FromSpinIsospin.lean",
@@ -62908,7 +62908,7 @@
     "folio/quantum-observable-universe/lean/QOU/FluidDynamics/root_of_unity_truncation.lean",
     "folio/quantum-observable-universe/lean/QOU/Information/PhysicalIntractability.lean",
     "folio/quantum-observable-universe/lean/QOU/Machinery/QPochhammer.lean",
-    "folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean"
+    "folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 77,
@@ -62955,7 +62955,7 @@
    "lean": {
     "status": "pass",
     "files": {
-     "folio/quantum-observable-universe/information-theory/p-vs-np-boundary.lean": {
+     "folio/meqou-standard-model/information-theory/p-vs-np-boundary.lean": {
       "status": "pass",
       "secs": 2.9,
       "rc": 0,
@@ -63045,7 +63045,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/predicted-spectra/optimal-normal-form-valley.lean": {
+     "folio/meqou-empirics/predicted-spectra/optimal-normal-form-valley.lean": {
       "status": "pass",
       "secs": 3.2,
       "rc": 0,
@@ -65609,13 +65609,13 @@
    "additions": 359,
    "deletions": 63,
    "lean_files_new_or_changed": [
-    "folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean",
+    "folio/meqou-geometry-and-mass/brings-surface/brings-smoothness-resolution.lean",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/ElectronShell.lean",
     "folio/quantum-observable-universe/lean/QOU/BraidKnot/ShellClosureStability.lean",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/RSZIsoformalInterface.lean",
     "folio/quantum-observable-universe/lean/QOU/MathlibExt/SDP.lean",
-    "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-typeclass.lean",
-    "folio/quantum-observable-universe/nuclear-interactions/q-zero-stokes-region-identification.lean"
+    "folio/meqou-standard-model/mass-theory/q-beta-bar-even-kernel-typeclass.lean",
+    "folio/meqou-standard-model/nuclear-interactions/q-zero-stokes-region-identification.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 42,
@@ -65658,7 +65658,7 @@
    "lean": {
     "status": "pass",
     "files": {
-     "folio/quantum-observable-universe/brings-surface/brings-smoothness-resolution.lean": {
+     "folio/meqou-geometry-and-mass/brings-surface/brings-smoothness-resolution.lean": {
       "status": "pass",
       "secs": 6.2,
       "rc": 0,
@@ -65703,7 +65703,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/q-beta-bar-even-kernel-typeclass.lean": {
+     "folio/meqou-standard-model/mass-theory/q-beta-bar-even-kernel-typeclass.lean": {
       "status": "pass",
       "secs": 2.5,
       "rc": 0,
@@ -65712,7 +65712,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/nuclear-interactions/q-zero-stokes-region-identification.lean": {
+     "folio/meqou-standard-model/nuclear-interactions/q-zero-stokes-region-identification.lean": {
       "status": "pass",
       "secs": 2.4,
       "rc": 0,
@@ -66513,7 +66513,7 @@
     "folio/quantum-observable-universe/lean/QOU/Interactions/TrefoilCanonicalMassUnit.lean",
     "folio/quantum-observable-universe/lean/QOU/Knot/FigureEightSelfDuality.lean",
     "folio/quantum-observable-universe/lean/QOU/Machinery/BilinearTraceRepBasis.lean",
-    "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean"
+    "folio/meqou-standard-model/knots-particles-confinement/antiparticle-crossing-reversal.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 39,
@@ -66589,7 +66589,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean": {
+     "folio/meqou-standard-model/knots-particles-confinement/antiparticle-crossing-reversal.lean": {
       "status": "pass",
       "secs": 1.5,
       "rc": 0,
@@ -68258,7 +68258,7 @@
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/MarkovTraceTLUniqueness.lean",
     "folio/quantum-observable-universe/lean/QOU/Observations/brane_tower_q_laplacian_decay.lean",
     "folio/quantum-observable-universe/lean/QOU/Shared/ArchimedeanEval.lean",
-    "folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean"
+    "folio/meqou-standard-model/mass-theory/conj-im-q-physical-role.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 19,
@@ -68370,7 +68370,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/conj-im-q-physical-role.lean": {
+     "folio/meqou-standard-model/mass-theory/conj-im-q-physical-role.lean": {
       "status": "pass",
       "secs": 3.5,
       "rc": 0,
@@ -68808,8 +68808,8 @@
    "additions": 153,
    "deletions": 41,
    "lean_files_new_or_changed": [
-    "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean",
-    "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean",
+    "folio/meqou-standard-model/knots-particles-confinement/categorical-neutron.lean",
+    "folio/meqou-standard-model/knots-particles-confinement/categorical-proton.lean",
     "folio/quantum-observable-universe/lean/QOU/AppendixSurreals/BirthdayFaithful.lean",
     "folio/quantum-observable-universe/lean/QOU/BringsSurface/BranchPointSixNotForced.lean"
    ],
@@ -68856,7 +68856,7 @@
    "lean": {
     "status": "pass",
     "files": {
-     "folio/quantum-observable-universe/knots-particles-confinement/categorical-neutron.lean": {
+     "folio/meqou-standard-model/knots-particles-confinement/categorical-neutron.lean": {
       "status": "pass",
       "secs": 2.0,
       "rc": 0,
@@ -68865,7 +68865,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/knots-particles-confinement/categorical-proton.lean": {
+     "folio/meqou-standard-model/knots-particles-confinement/categorical-proton.lean": {
       "status": "pass",
       "secs": 1.6,
       "rc": 0,
@@ -69234,7 +69234,7 @@
    "lean_files_new_or_changed": [
     "folio/quantum-observable-universe/lean/QOU/BraidsAndKnots/InterNucleonChannelColorTube.lean",
     "folio/quantum-observable-universe/lean/QOU/Mass/WedderburnMassFormulaCoefficients.lean",
-    "folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.lean"
+    "folio/meqou-standard-model/mass-theory/wedderburn-mass-formula.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 22,
@@ -69306,7 +69306,7 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/mass-theory/wedderburn-mass-formula.lean": {
+     "folio/meqou-standard-model/mass-theory/wedderburn-mass-formula.lean": {
       "status": "pass",
       "secs": 1.9,
       "rc": 0,
@@ -70060,7 +70060,7 @@
    "deletions": 0,
    "lean_files_new_or_changed": [
     "folio/quantum-observable-universe/lean/QOU/QBeta/DecayLadderConventionDPositivity.lean",
-    "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean"
+    "folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean"
    ],
    "lean_files_identical_on_main": [],
    "provable_decls": 29,
@@ -70109,12 +70109,12 @@
       "missing_olean": [],
       "print_axioms_unresolved": 0
      },
-     "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean": {
+     "folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean": {
       "status": "fail",
       "secs": 22.9,
       "rc": 1,
       "errors": [
-       "/tmp/claude-0/triage/lean/8142/src/folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No goals to be solved"
+       "/tmp/claude-0/triage/lean/8142/src/folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No goals to be solved"
       ],
       "tail": "d]\n'QOU.Interactions.symChar_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QOU.Interactions.cos_resummation_even' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QOU.Interactions.q_beta_cos_resummation' depends on axioms: [propext, Classical.choice, Quot.sound]\n'QOU.Interactions.cos_resummation_contracts' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
       "missing_olean": [],
@@ -70272,14 +70272,14 @@
     "sorryAx": [],
     "nonstandard_axioms": {},
     "compiled_against": "restored olean snapshot (see report caveat)",
-    "first_error": "folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No goals to be solved",
+    "first_error": "folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No goals to be solved",
     "theorems_checked": 29,
     "head_sha": "3b8d32e95bad075b688043346e9b081af5c604cf"
    },
    "verdict": "NEEDS-REWORK",
    "rework_kind": null,
    "reasons": [
-    "lean-direct FAIL: folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No "
+    "lean-direct FAIL: folio/meqou-standard-model/nuclear-interactions/q-beta-cos-resummation.lean:215:2: error: No "
    ],
    "blocked_by_older": []
   },

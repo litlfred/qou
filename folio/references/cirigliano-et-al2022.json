@@ -5,7 +5,24 @@
   "title": "Pion-induced radiative corrections to neutron beta decay",
   "author": [
     {
-      "literal": "Cirigliano et al."
+      "family": "Cirigliano",
+      "given": "Vincenzo"
+    },
+    {
+      "family": "de Vries",
+      "given": "Jordy"
+    },
+    {
+      "family": "Hayen",
+      "given": "Leendert"
+    },
+    {
+      "family": "Mereghetti",
+      "given": "Emanuele"
+    },
+    {
+      "family": "Walker-Loud",
+      "given": "André"
     }
   ],
   "container-title": "Physical Review Letters",
@@ -20,5 +37,6 @@
   "page": "121801",
   "DOI": "10.1103/PhysRevLett.129.121801",
   "URL": "https://doi.org/10.1103/PhysRevLett.129.121801",
-  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:2202.10439. Title, volume and DOI confirmed from search results. Radiative correction to g_A (delta_RC^lambda)."
+  "note": "ACCESS: not ingested (light-ingest rule, owner 2026-12-04); no full text in public qou. arXiv:2202.10439. Title, volume and DOI confirmed from search results. Radiative correction to g_A (delta_RC^lambda).",
+  "issue": "12"
 }

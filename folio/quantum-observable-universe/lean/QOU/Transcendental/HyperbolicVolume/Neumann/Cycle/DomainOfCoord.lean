@@ -39,7 +39,7 @@ theorem isFundamentalDomain_coordPt {Γ : Subgroup SL2C} {D : Set (Fin 3 → ℝ
   · have h1 : hypVolume (γ • D ∩ δ • D) = 0 := h.aedisjoint hγδ
     show H3.vol (γ • (coordPt ⁻¹' D) ∩ δ • (coordPt ⁻¹' D)) = 0
     rw [hsm, hsm, ← preimage_inter, ← hemb.map_apply]
-    exact le_antisymm ((hle _).trans h1.le) (zero_le _)
+    exact le_antisymm ((hle _).trans h1.le) zero_le
   · rw [← hemb.map_apply, hmap, Measure.restrict_apply₀' measurableSet_upperHalfSpace.nullMeasurableSet, inter_eq_left.2 hDU]
 
 end QOU.HyperbolicVolume.Neumann

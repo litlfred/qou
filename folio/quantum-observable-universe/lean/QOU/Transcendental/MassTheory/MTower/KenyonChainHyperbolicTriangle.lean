@@ -2,6 +2,7 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import QOU.MassTheory.MTower.KenyonChainGeometryCore
 import QOU.MassTheory.MTower.MassiveKenyonChain
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
 
 /-!
 # The colour-ladder angle `c_k` is a hyperbolic right-triangle angle — evaluation layer (`ℝ`)
@@ -66,8 +67,10 @@ theorem colour_ladder_hyperbolic_right_triangle (l : ℝ) (hl : 0 < l) (k : ℕ)
     have hp : 0 < Real.exp y := Real.exp_pos y
     rw [Real.tanh_eq_sinh_div_cosh, Real.sinh_eq, Real.cosh_eq, he]
     field_simp
+  have hcosBeta : cosBeta Q k = (Q - 1) * (Q ^ (k + 1) + 1) / ((Q + 1) * (Q ^ (k + 1) - 1)) := by
+    simp only [cosBeta, Ring.inverse_eq_inv', div_eq_mul_inv]
   have hc : cosBeta Q k = Real.tanh l / Real.tanh K := by
-    rw [htanh, htanh, hv, ← hu, cosBeta_eq_div]
+    rw [htanh, htanh, hv, ← hu, hcosBeta]
     have h1 : (u ^ (k + 1)) ^ 2 = Q ^ (k + 1) := by rw [hQ, ← pow_mul, ← pow_mul, mul_comm]
     rw [h1]
     have : Q ^ (k + 1) - 1 ≠ 0 := by linarith
@@ -78,9 +81,9 @@ theorem colour_ladder_hyperbolic_right_triangle (l : ℝ) (hl : 0 < l) (k : ℕ)
   have hden : 0 < (Q + 1) * (Q ^ (k + 1) - 1) := by
     apply mul_pos <;> linarith
   have hc0 : 0 < cosBeta Q k := by
-    rw [cosBeta_eq_div]; apply div_pos _ hden; apply mul_pos <;> linarith
+    rw [hcosBeta]; apply div_pos _ hden; apply mul_pos <;> linarith
   have hc1 : cosBeta Q k < 1 := by
-    rw [cosBeta_eq_div]; rw [div_lt_one hden]; nlinarith
+    rw [hcosBeta]; rw [div_lt_one hden]; nlinarith
   have hc' : cosBeta Q k = Real.sinh l * Real.cosh K / (Real.cosh l * Real.sinh K) := by
     rw [hc, Real.tanh_eq_sinh_div_cosh, Real.tanh_eq_sinh_div_cosh]
     have : Real.cosh K ≠ 0 := (Real.cosh_pos K).ne'

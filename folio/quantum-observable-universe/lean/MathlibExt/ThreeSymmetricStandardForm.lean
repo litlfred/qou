@@ -29,6 +29,8 @@ namespace MathlibExt.ThreeSymmetric
 
 open Module
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 section ring
 
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -120,7 +122,7 @@ theorem exists_so3_triple {T : LinearMap.BilinForm ℝ L} (hT : ∀ x y, T x y =
     ∃ X : Fin 3 → L, ⁅X 0, X 1⁆ = X 2 ∧ ⁅X 1, X 2⁆ = X 0 ∧ ⁅X 2, X 0⁆ = X 1 ∧ X 0 ≠ 0 ∧
       ∀ a, ∃ c : Fin 3 → ℝ, a = ∑ i, c i • X i := by
   letI := (coreOfForm T hT hpos).toNormedAddCommGroup
-  letI := InnerProductSpace.ofCore (coreOfForm T hT hpos)
+  letI := InnerProductSpace.ofCore (coreOfForm T hT hpos).toCore
   have hc : IsCompactBracket (lieBilin L) := ⟨fun x y => (lie_skew x y).symm,
     fun x y z => leibniz_lie x y z, hinv, fun x hx => by
       by_contra hx0

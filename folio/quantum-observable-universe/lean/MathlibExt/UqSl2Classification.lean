@@ -262,7 +262,7 @@ theorem QRep.isNilpotent_e (ρ : QRep q W) : IsNilpotent ρ.e := by
         (pow_ne_pow hq fun h => hab (Fin.ext (by omega)))))
       (fun i => g i • ρ.e ^ (i.val + 1))
       (fun i _ => by rw [map_smul, hT, smul_comm]) hg i hi
-    exact (smul_eq_zero.mp h0).resolve_right (hx _)
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_right (hx _)
   have := hli.fintype_card_le_finrank
   simp [D] at this
 

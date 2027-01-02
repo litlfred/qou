@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-q-zero-stokes-region-identification",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-zero-stokes-region-identification",
+  "kind": "remark",
+  "title": "A proposed route to identifying the aether $q_0$ through the Stokes region of the generating function (over $\\mathbb{Z}[q, q^{-1}]$)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/rem-phi-q-aj-machinery-identification",
+    "papers/meqou-standard-model/blocks/rem-dilog-saddle-regime"
+  ],
+  "cites": [
+    "references/mostow1968",
+    "references/prasad1973",
+    "references/reid1990",
+    "references/garoufalidis2004",
+    "references/faddeev1995",
+    "references/kashaev1997",
+    "references/murakami-murakami2001",
+    "references/champanerkar2003"
+  ],
+  "tags": [
+    "tier:S",
+    "q-zero-identification",
+    "stokes-region",
+    "generating-function",
+    "z-q-q-inverse-universal",
+    "minimal-archimedean",
+    "conditional-class-3b-cond"
+  ],
+  "text": "q-zero-stokes-region-identification.md",
+  "provenance": "authored"
+}

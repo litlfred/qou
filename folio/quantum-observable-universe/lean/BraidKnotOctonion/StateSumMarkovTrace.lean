@@ -94,6 +94,7 @@ theorem levelMat_sl2Model {m : ℕ} (x : Fin m × Bool) (a c : Fin (m + 1) → B
       (∀ p, p ≠ x.1.castSucc → p ≠ x.1.succ → lab (a p) = lab (c p)) := by
     simp only [EmbeddingLike.apply_eq_iff_eq]
   obtain ⟨i, b⟩ := x
+  dsimp only at hoff
   cases b
   · -- negative crossing
     simp only [levelMat, Matrix.of_apply, transport, negCrossing, strandBraid, braidAt,
@@ -101,7 +102,8 @@ theorem levelMat_sl2Model {m : ℕ} (x : Fin m × Bool) (a c : Fin (m + 1) → B
       embedPair_apply, labState_apply, sl2Model]
     rw [sl2Rinv_eq_rCheck]
     by_cases h : ∀ p, p ≠ i.castSucc → p ≠ i.succ → a p = c p
-    · rw [if_pos h, if_pos (hoff.mp h)]
+    · simp only [if_pos h]
+      refine Eq.trans ?_ (congrArg (· - _) (if_pos (hoff.mp h))).symm
       have hac : (labState (m + 1) a = labState (m + 1) c) ↔
           (a i.castSucc = c i.castSucc ∧ a i.succ = c i.succ) := by
         rw [(labState (m + 1)).injective.eq_iff]
@@ -117,7 +119,8 @@ theorem levelMat_sl2Model {m : ℕ} (x : Fin m × Bool) (a c : Fin (m + 1) → B
       by_cases hc : a i.castSucc = c i.castSucc ∧ a i.succ = c i.succ
       · rw [if_pos hc, if_pos (hac.mpr hc), Algebra.algebraMap_self, RingHom.id_apply]
       · rw [if_neg hc, if_neg (fun e => hc (hac.mp e))]
-    · rw [if_neg h, if_neg (fun h' => h (hoff.mpr h'))]
+    · simp only [if_neg h]
+      refine Eq.trans ?_ (congrArg (· - _) (if_neg (fun h' => h (hoff.mpr h')))).symm
       have hne : ¬ (labState (m + 1) a = labState (m + 1) c) := by
         intro e
         apply h
@@ -130,8 +133,8 @@ theorem levelMat_sl2Model {m : ℕ} (x : Fin m × Bool) (a c : Fin (m + 1) → B
       embedPair_apply, labState_apply, sl2Model]
     rw [sl2R_eq_rCheck]
     by_cases h : ∀ p, p ≠ i.castSucc → p ≠ i.succ → a p = c p
-    · rw [if_pos h, if_pos (hoff.mp h)]
-    · rw [if_neg h, if_neg (fun h' => h (hoff.mpr h'))]
+    · rw [if_pos h]; exact (if_pos (hoff.mp h)).symm
+    · rw [if_neg h]; exact (if_neg (fun h' => h (hoff.mpr h'))).symm
 
 /-- **The level-matrix product of a word is its holonomy**, read in the relabelled basis. -/
 theorem prod_levelMat_sl2Model {m : ℕ} (ℓs : List (Fin m × Bool)) :

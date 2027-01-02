@@ -40,8 +40,8 @@ theorem eq_Icc_of_sum : ∀ (T : Finset ℕ), 0 ∉ T →
     2 * ∑ n ∈ T, n ≤ T.card * (T.card + 1) → T = Finset.Icc 1 T.card := by
   intro T
   induction T using Finset.induction_on_max with
-  | h0 => simp
-  | step a s hlt ih =>
+  | empty => simp
+  | insert a s hlt ih =>
     intro h0 hs
     have ha : a ∉ s := fun h => lt_irrefl a (hlt a h)
     have h0s : 0 ∉ s := fun h => h0 (mem_insert_of_mem h)
@@ -71,8 +71,8 @@ square of the number of elements. -/
 theorem sum_gaps_le : ∀ (T : Finset ℕ), 0 ∉ T → (∀ n ∈ T, ∀ a, 1 ≤ a → a < n → a ∈ T ∨ n - a ∈ T) → ∑ n ∈ T, n ≤ T.card ^ 2 := by
   intro T
   induction T using Finset.induction_on_max with
-  | h0 => simp
-  | step a s hlt ih =>
+  | empty => simp
+  | insert a s hlt ih =>
     intro h0 hT
     have ha : a ∉ s := fun h => lt_irrefl a (hlt a h)
     have hsub : Finset.Icc 1 (a - 1) ⊆ s ∪ s.image (a - ·) := fun x hx => by

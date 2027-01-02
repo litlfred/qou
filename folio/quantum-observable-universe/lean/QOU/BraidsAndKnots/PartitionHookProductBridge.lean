@@ -34,6 +34,7 @@
 import QOU.BraidsAndKnots.DeltaLambdaSignRule
 import BraidKnotOctonion.HookProductHLF
 
+
 namespace QOU.BraidKnot
 
 open List DeltaLambdaSignRule
@@ -53,12 +54,12 @@ theorem foldl_mul_map {α : Type*} (f : α → ℕ) :
 /-- Dropping `k` rows removes exactly `k` cells from every column, because a
 weakly-decreasing `l` has each column's cells in a prefix of the rows. -/
 theorem colLen_drop (j : ℕ) :
-    ∀ (l : List ℕ), l.Sorted (· ≥ ·) → ∀ (k : ℕ),
+    ∀ (l : List ℕ), l.Pairwise (· ≥ ·) → ∀ (k : ℕ),
       IdentityI.colLen (l.drop k) j = IdentityI.colLen l j - k
   | l, _, 0 => by simp
   | [], _, _ + 1 => by simp [IdentityI.colLen]
   | a :: t, hl, k + 1 => by
-    obtain ⟨hat, ht⟩ := List.sorted_cons.mp hl
+    obtain ⟨hat, ht⟩ := List.pairwise_cons.mp hl
     rw [List.drop_succ_cons, colLen_drop j t ht k, IdentityI.colLen_cons]
     by_cases h : j < a
     · simp [h]
@@ -121,7 +122,7 @@ theorem hookProduct_eq_prodHooks {n : ℕ} (Λ : Partition n) :
 
 /-- The `YoungDiagram` of a custom `Partition n` (its parts are its row lengths). -/
 def toYoungDiagram {n : ℕ} (Λ : Partition n) : YoungDiagram :=
-  YoungDiagram.ofRowLens Λ.parts Λ.sorted
+  YoungDiagram.ofRowLens Λ.parts (List.sortedGE_iff_pairwise.2 Λ.sorted)
 
 @[simp] theorem rowLens_toYoungDiagram {n : ℕ} (Λ : Partition n) :
     (toYoungDiagram Λ).rowLens = Λ.parts :=

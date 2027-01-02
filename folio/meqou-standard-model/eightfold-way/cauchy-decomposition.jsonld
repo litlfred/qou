@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-cauchy-decomposition",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cauchy-decomposition",
+  "kind": "proposition",
+  "title": "Cauchy decomposition of symmetric tensors, and three quarks",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-weyl-module-dimension"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-cauchy-decomposition"
+  ],
+  "cites": [
+    "references/fulton-harris1991"
+  ],
+  "tags": [
+    "schur-weyl",
+    "symmetric-group",
+    "representation-theory",
+    "baryon",
+    "classical"
+  ],
+  "leanRef": "qou:QOU.SchurWeyl.CauchyPairing.cauchy_decomposition",
+  "text": "cauchy-decomposition.md",
+  "provenance": "authored"
+}

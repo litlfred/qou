@@ -68,10 +68,12 @@ theorem realizes_insertCornerConfig {k : ℕ} {N : Fin k → ℕ}
     rw [Function.update_self, hm_eq]
     refine Polygon.ext' (by simp [Polygon.subdivideLast, polyOf, bumpCount]) (fun j => ?_)
     simp [Polygon.subdivideLast, polyOf, insertCornerConfig]
+    rfl
   · have hi' : Fin.cast hk i ≠ m' := fun he => hi (Fin.cast_injective hk he)
     rw [Function.update_of_ne hi', hcomp i]
     refine Polygon.ext' (by simp [polyOf, bumpCount, hi]) (fun j => ?_)
     simp [polyOf, insertCornerConfig, hi]
+    rfl
 
 
 end PolygonalLink

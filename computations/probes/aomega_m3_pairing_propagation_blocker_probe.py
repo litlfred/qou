@@ -53,6 +53,9 @@ while ROOT != os.path.dirname(ROOT):
     if os.path.exists(os.path.join(ROOT, "AGENTS.md")):
         break
     ROOT = os.path.dirname(ROOT)
+_SUBSTRATE_PY = os.path.join(ROOT, "tools", "qou-substrate", "python")
+if os.path.isdir(_SUBSTRATE_PY) and _SUBSTRATE_PY not in sys.path:
+    sys.path.insert(0, _SUBSTRATE_PY)
 sys.path.insert(0, os.path.join(ROOT, "computations"))
 
 q, x, M = sp.symbols("q x M")
@@ -126,21 +129,33 @@ def main():
     for v, r in variants.items():
         print(f"  variant {v:6s}: {len(r)} nonzero entries {r}")
     closed = [v for v, r in variants.items() if not r]
-    check("T1-the propagation law closes under some index variant. It does NOT: entries (1,0) and "
-          "(2,0) survive every variant tried — column 0, rows 1-2. Recorded as a blocker rather "
-          "than pursued by trying conventions until one closes, which would be fitting a convention "
-          "to a target", bool(closed),
-          variants={k: [list(t) for t in v] for k, v in variants.items()},
-          eliminated_by_source_read=[
-              "cause 1 (the J matrix) — (92) prints [[0,0,1],[0,2,0],[1,0,0]], as read",
-              "cause 2 (the operator) — (86) is exactly the one used, at x = 1",
-              "cause 3 (the q^{2+m} attachment) — confirmed on the y_{m+2} coefficient"],
-          remaining_cause="GGM's OWN relation H^+_{k,m}(q^-1) = (-1)^k H^-_{k,-m}(q): the index "
-                          "NEGATES and a sign (-1)^k appears per column, so W at q^-1 runs its "
-                          "index the OPPOSITE way to what this law assumes — which is the shape "
-                          "that produces a structured column-0 residue",
-          next_honest_step="rebuild the second factor through that printed relation instead of "
-                           "assuming a bare q -> 1/q substitution on the companion matrix")
+    expected_negative_outcomes = {
+        "T1_propagation_law_closes_under_bare_bar_companion": {
+            "held": bool(closed),
+            "summary": (
+                "T1-the propagation law closes under some index variant. It does NOT: entries "
+                "(1,0) and (2,0) survive every variant tried — column 0, rows 1-2. Recorded as "
+                "a blocker rather than pursued by trying conventions until one closes, which "
+                "would be fitting a convention to a target"
+            ),
+            "variants": {k: [list(t) for t in v] for k, v in variants.items()},
+            "eliminated_by_source_read": [
+                "cause 1 (the J matrix) — (92) prints [[0,0,1],[0,2,0],[1,0,0]], as read",
+                "cause 2 (the operator) — (86) is exactly the one used, at x = 1",
+                "cause 3 (the q^{2+m} attachment) — confirmed on the y_{m+2} coefficient",
+            ],
+            "remaining_cause": (
+                "GGM's OWN relation H^+_{k,m}(q^-1) = (-1)^k H^-_{k,-m}(q): the index "
+                "NEGATES and a sign (-1)^k appears per column, so W at q^-1 runs its "
+                "index the OPPOSITE way to what this law assumes — which is the shape "
+                "that produces a structured column-0 residue"
+            ),
+            "next_honest_step": (
+                "rebuild the second factor through that printed relation instead of "
+                "assuming a bare q -> 1/q substitution on the companion matrix"
+            ),
+        }
+    }
 
     verdict = (
         "BLOCKER, characterised. Part 3 retracted the invariance premise; the correct law is "
@@ -156,24 +171,26 @@ def main():
         "importing (254) and an OCR'd J across sections.")
     print(f"\n verdict: {verdict}")
 
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
+    nfail = sum(1 for a in assertions if not a["passed"])
     w = {"name": "aomega-m3-pairing-propagation-blocker",
          "description": "The corrected pairing propagation law, the u=0 re-attribution of GGM (92)/(93), and "
                         "the residue that survives every index variant — recorded as a characterised blocker.",
          "computation": "aomega-m3-pairing-propagation-blocker", "engine": "python+sympy",
          "scriptFile": os.path.basename(__file__), "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
          "durationMs": int((time.time() - t0) * 1000), "auditOnly": True,
+         "q0Anchor": "independent",
+         "q0AnchorReason": "exact symbolic SymPy algebra; never evaluates at q0",
+         "allPassed": (nfail == 0),
          "parameters": {"law": "G_{M+1} = A_M G_M (Abar^T)^{-1}"},
          "data": {"rhs92_contains_x": has_x, "s_at_x_1": int(s_at_1),
                   "residue_x_dependent": [list(t) for t in rx], "residue_at_x_1": [list(t) for t in r1],
-                  "variants": {k: [list(t) for t in v] for k, v in variants.items()}},
+                  "variants": {k: [list(t) for t in v] for k, v in variants.items()},
+                  "expected_negative_outcomes": expected_negative_outcomes},
          "verdict": verdict, "assertions": assertions}
     _WB.stamp_staleness_metadata(w, script_path=__file__, engine=None, q0_anchor=False)
     out = os.path.join(HERE, "aomega-m3-pairing-propagation-blocker.witness.json")
-    with open(out, "w") as fh:
-        json.dump(w, fh, indent=2, ensure_ascii=False)
-        fh.write("\n")
-    nfail = sum(1 for a in assertions if not a["passed"])
+    atomic_write_json(out, w, indent=2, ensure_ascii=False)
     print(f"\n witness: {out}\n assertions: {len(assertions) - nfail}/{len(assertions)} passed  [{time.time()-t0:.0f}s]")
     return 1 if nfail else 0
 

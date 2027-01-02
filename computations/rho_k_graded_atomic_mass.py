@@ -41,6 +41,7 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
+from decimal import Decimal
 import json
 import os
 import sys
@@ -63,6 +64,10 @@ from codata_constants import (  # noqa: E402  (AME/CODATA registry)
 )
 
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 M_E = mp.mpf(str(M_E_MEV))
 M_P = mp.mpf(str(proton_mass_mev()))   # canonical muon-anchored facade
@@ -132,8 +137,8 @@ OBS_TABLE = [
 def main() -> int:
     print("=" * 92)
     print("  prop:rho-k-graded-expansion — production route: LO (facade) + single-gen")
-    print(f"  m_p = {float(M_P):.5f}  m_n = {float(M_N):.5f}  (canonical_mass facade)")
-    print(f"  alpha = m_e·8G = {float(ALPHA):.6f} MeV (derived)")
+    print(f"  m_p = {_d(M_P):.5f}  m_n = {_d(M_N):.5f}  (canonical_mass facade)")
+    print(f"  alpha = m_e·8G = {_d(ALPHA):.6f} MeV (derived)")
     print("=" * 92)
     print(f"\n  {'Z':>3} {'el':<3} {'A':>3}  {'LO (MeV)':>11}  {'single-gen':>11}  "
           f"{'M_pred':>11}  {'M_obs':>11}  {'err%':>7}  {'pair-gen+ resid':>15}")
@@ -159,13 +164,13 @@ def main() -> int:
             "pair_gen_open_residual_MeV": mp.nstr(resid, 12),
         })
         errs.append(abs(err_pct))
-        print(f"  {Z:>3} {name:<3} {A:>3}  {float(r['lo']):>11.3f}  "
-              f"{float(r['single_gen']):>11.3f}  {float(r['M_pred']):>11.3f}  "
-              f"{float(M_obs):>11.3f}  {float(err_pct):>6.3f}%  {float(resid):>15.3f}")
+        print(f"  {Z:>3} {name:<3} {A:>3}  {_d(r['lo']):>11.3f}  "
+              f"{_d(r['single_gen']):>11.3f}  {_d(r['M_pred']):>11.3f}  "
+              f"{_d(M_obs):>11.3f}  {_d(err_pct):>6.3f}%  {_d(resid):>15.3f}")
 
     mean_err, max_err = sum(errs) / len(errs), max(errs)
     print("  " + "-" * 86)
-    print(f"  mean |err| = {float(mean_err):.4f}%   max |err| = {float(max_err):.4f}%")
+    print(f"  mean |err| = {_d(mean_err):.4f}%   max |err| = {_d(max_err):.4f}%")
     print("\n  Tier status: LO = PROVED (Wenzl multiplicativity; facade constituents)")
     print("               single-gen = PROVED binding correction (this table)")
     print("               pair-gen+  = OPEN, reported as residual only (never wired;")
@@ -215,10 +220,10 @@ def main() -> int:
     # a parameter. The statement is unchanged; only the false badge is removed.
     # Bean qou-ploj (LITERAL class).
     w.add_parameter("alpha_derived_not_fit", "pass (STRUCTURAL declaration, not measured: alpha = m_e*8*Catalan (prop:binding-scale-catalan))")
-    w.add_assertion("single_gen_mean_abs_err_pct", mp.nstr(mean_err, 50), 0.0,
-                    tolerance=0.5, unit="%")
-    w.add_assertion("single_gen_max_abs_err_pct", mp.nstr(max_err, 50), 0.0,
-                    tolerance=1.0, unit="%")
+    w.add_assertion("single_gen_mean_abs_err_pct", mp.nstr(mean_err, 50), 0,
+                    tolerance="0.5", unit="%")
+    w.add_assertion("single_gen_max_abs_err_pct", mp.nstr(max_err, 50), 0,
+                    tolerance=1, unit="%")
     # Was add_assertion(name, X, X) -- both slots the same literal, so `x == x`:
     # a DECLARATION about wiring that the code cannot verify about itself, wearing a
     # "passed": true badge beside real checks. Bean qou-ploj (LITERAL class).

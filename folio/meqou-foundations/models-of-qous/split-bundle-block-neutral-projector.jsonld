@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-split-bundle-block-neutral-projector",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:split-bundle-block-neutral-projector",
+  "kind": "proposition",
+  "title": "The block-neutral projector on a split $(3, 2)$ bundle and its stabilizer",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-split-bundle-ladder-pair-operators"
+  ],
+  "tags": [
+    "algebra",
+    "split-strand-bundle",
+    "projector",
+    "combinatorics"
+  ],
+  "leanRef": "qou:QOU.StandardModel.ColourFreeProjector.colour_free_projector",
+  "text": "split-bundle-block-neutral-projector.md",
+  "provenance": "authored"
+}

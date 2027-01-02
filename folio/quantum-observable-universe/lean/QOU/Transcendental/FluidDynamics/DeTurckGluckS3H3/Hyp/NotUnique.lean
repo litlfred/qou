@@ -9,5 +9,5 @@ because the volume is invariant from the left. Hence `λ(V) = ∫ V₂(x⁻¹) d
 be a field of compact support that turns around the vertical axis. It has no divergence. So `V ↦ BS(V) + λ(V) W` has all four properties
 of the source, and it is not `BS`.
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, Theorem 2.
 -/

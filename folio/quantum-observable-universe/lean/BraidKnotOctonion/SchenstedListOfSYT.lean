@@ -83,7 +83,7 @@ theorem tableauShape_toListTableau (S : QOU.Mathlib.StandardYoungTableau μ) :
 
 /-- **Rows strictly increase** — the standard-tableau strengthening of the SSYT's weak rows. -/
 theorem rows_strict_toListTableau (S : QOU.Mathlib.StandardYoungTableau μ) :
-    ∀ row ∈ toListTableau S, row.Sorted (· < ·) := by
+    ∀ row ∈ toListTableau S, row.Pairwise (· < ·) := by
   intro row hrow
   simp only [toListTableau, List.mem_map] at hrow
   obtain ⟨i, _, rfl⟩ := hrow

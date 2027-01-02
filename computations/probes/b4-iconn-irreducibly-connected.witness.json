@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-23T02:51:41.113648+00:00",
-  "commitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:17:31.877559+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "he4_target_above_all_pairwise_models",
@@ -27,8 +27,8 @@
   "durationMs": 0,
   "computation": "b4-iconn-irreducibly-connected",
   "scriptFile": "b4_iconn_irreducibly_connected_probe.py",
-  "scriptHash": "507f544327fe",
-  "scriptCommitSha": "cd9eb65cc2dba554b63d4884d2f7de0abc1abcdf",
+  "scriptHash": "7619f1445298",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -38,12 +38,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -97,5 +100,8 @@
     "ceiling_witness": "probes/interface-operator-pairwise-ceiling.witness.json",
     "lean": "qou:QOU.Mass.BindingTauAnchorClosure.binding_extensive_at_substrate"
   },
-  "auditOnly": true
+  "auditOnly": true,
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads pairwise ceiling table from proton-anchored interface-operator-pairwise-ceiling.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

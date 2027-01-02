@@ -141,7 +141,8 @@ theorem qTrRight_unit (c : 𝟙_ C ⟶ 𝟙_ C) : qTrRight c = c := by
 multiplies the right trace, in the commutative monoid (a commutative ring when `C` is
 preadditive) `End (𝟙_ C)`. -/
 theorem qTrRight_leftScalar_mul {X : C} (c : End (𝟙_ C)) (f : X ⟶ X) :
-    qTrRight ((λ_ X).inv ≫ (c ▷ X) ≫ (λ_ X).hom ≫ f) = c * (show End (𝟙_ C) from qTrRight f) := by
+    End.of (qTrRight ((λ_ X).inv ≫ (c.asHom ▷ X) ≫ (λ_ X).hom ≫ f)) =
+      c * End.of (qTrRight f) := by
   rw [qTrRight_leftScalar_comp, mul_comm]; rfl
 
 /-! ### The tensor product -/

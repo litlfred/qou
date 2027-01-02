@@ -79,7 +79,7 @@ from qou_substrate.precision import set_compute_dps  # noqa: E402
 
 set_compute_dps(85)
 
-BLOCK = ROOT / ("folio/quantum-observable-universe/mass-endomorphism/"
+BLOCK = ROOT / ("folio/meqou-geometry-and-mass/mass-endomorphism/"
                 "frobenius-gram-matrix-spectra.md")
 DECLARED_WITNESS = COMP / "probes/frobenius-gram-matrix-probe.witness.json"
 

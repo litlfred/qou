@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-sm-term-lists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sm-term-lists",
+  "kind": "proposition",
+  "title": "Lists of terms for masses, binding, alpha decay and charge loops",
+  "uses": [
+    "papers/meqou-annexes/blocks/prop-sm-many-body-terms",
+    "papers/meqou-annexes/blocks/prop-sm-grid-terms",
+    "papers/meqou-standard-model/blocks/prop-sm-constituents-complete"
+  ],
+  "proofs": [
+    "papers/meqou-annexes/blocks/prf-sm-term-lists"
+  ],
+  "cites": [
+    "references/weinberg1979"
+  ],
+  "tags": [
+    "completeness",
+    "mass",
+    "binding",
+    "alpha-decay",
+    "fine-structure"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TermLists.term_lists",
+  "text": "sm-term-lists.md",
+  "provenance": "authored"
+}

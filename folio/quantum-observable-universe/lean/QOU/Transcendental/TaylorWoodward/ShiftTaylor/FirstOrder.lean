@@ -42,6 +42,6 @@ theorem first_order {f : ℝ × P → ℝ} {K U : Set (ℝ × P)} (hK : IsCompac
     have d := hasDerivAt_shift (f := f) (y := z) (s := 0)
       (by simpa using (hf z hz).differentiableAt (by norm_num))
     have := (d.sub_const (f z)).sub ((hasDerivAt_id (0 : ℝ)).mul_const (dx f z))
-    simpa using this
+    simpa [Function.comp_def, Pi.mul_def, Pi.add_def, Pi.sub_def, Pi.neg_def, Pi.smul_def] using this
 
 end MathlibExt

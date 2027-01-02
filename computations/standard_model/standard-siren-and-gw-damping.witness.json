@@ -1,0 +1,237 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:05:28.551525+00:00",
+  "commitSha": "fad2f491e1e1ef2ac0a5d07a08f3540500405ca9",
+  "assertions": [
+    {
+      "name": "sympy_all_9_stage_t2_standard_siren_identities_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SymPy exact verification of QOU/Gravity/StandardSirenAndGravitationalWaveDampingBridge.lean"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_120dps_parity",
+      "computed": "1.15161343393e-119",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-105",
+      "source": "Cross-engine relative parity across 16 standard-siren/friction/graviton-mass observables (FLINT 400-bit vs mpmath 120-dps)"
+    },
+    {
+      "name": "extra_dimension_gw_damping_strict_ordering_D4_lt_D5_lt_D6",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict excess GW damping ordering d_GW(D=4) < d_GW(D=5) < d_GW(D=6) at d_EM=40.7 Mpc, R_c=20 Mpc"
+    },
+    {
+      "name": "polarization_amplitude_dominance_and_mass_ratio_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact |h_cross / h_plus| <= 1 across inclinations and 4*eta < 1 for asymmetric BNS"
+    },
+    {
+      "name": "running_planck_mass_alpha_M_monotonic_hierarchy",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict alpha_M ladder: l_Pl*H0/c < 1e-60 << optical_clock < LLR < 3G/LISA forecasts"
+    },
+    {
+      "name": "gwtc3_graviton_mass_dephasing_positive_and_distance_monotonic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Will (1998) massive-graviton inspiral dephasing 0 < dPsi(40.7 Mpc) < dPsi(1 Gpc)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 205,
+  "computation": "standard-siren-and-gw-damping",
+  "scriptFile": "standard_model/standard_siren_and_gw_damping_probe.py",
+  "scriptHash": "7033fd17601a",
+  "scriptCommitSha": "fad2f491e1e1ef2ac0a5d07a08f3540500405ca9",
+  "precisionMetadata": {
+    "flint_bits": 400,
+    "mpmath_work_dps": 120,
+    "output_dps": 85,
+    "max_flint_vs_mpmath_rel_diff": "1.15161343393e-119",
+    "parity_diffs_by_observable": {
+      "gw170817_dist_ratio_rel": "2.69887826942e-120",
+      "d5_leakage_d_GW_rel": "4.26879296701e-121",
+      "d6_leakage_d_GW_rel": "0.0",
+      "d5_Rc_min_rel": "0.0",
+      "equal_mass_m_rel": "2.70044074135e-120",
+      "asym_chirp_mass_rel": "2.77071219605e-120",
+      "vlbi_16deg_hx_over_hp_rel": "4.84451841005e-121",
+      "kappa_alpha_q0_rel": "2.09356691953e-120",
+      "kappa_MPl_alpha_rel": "1.64299050555e-121",
+      "qou_planck_hubble_ceiling_rel": "4.60454353366e-120",
+      "alpha_M_clock_filzinger_rel": "0.0",
+      "alpha_M_llr_rel": "2.75370878979e-120",
+      "alpha_M_gw170817_rel": "1.15161343393e-119",
+      "gwtc3_lambda_g_rel": "7.14593205613e-121",
+      "gwtc3_dPsi_gw170817_rel": "4.61691070525e-120",
+      "gwtc3_dPsi_1Gpc_rel": "5.95315416906e-121"
+    }
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/standard_siren_and_gw_damping_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/standard_siren_and_gw_damping_probe.py"
+  },
+  "description": "Zero-fit Bright Standard Sirens (GW170817 / NGC 4993), 4D A_4* Luminosity-Distance Damping, Running Planck-Mass Friction (alpha_M), & GWTC-3 Graviton-Mass Bound (120/85-dps)",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Reads landed q0Value and Stage-1 M_GUT / m_p from f26-dimensional-transmutation-and-induced-gravity.witness.json (#21859) computed at the proton pin (does not call q_at directly).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "QOU.Gravity.StandardSirenAndGravitationalWaveDampingBridge",
+  "tier2_continuum_bridge_caveat": "Stage-T2 Lean theorems certify cleared polynomial and order identities over [CommRing R] / [LinearOrder R] [IsStrictOrderedRing R]. Empirical standard-siren, optical-clock, LLR, and GWTC-3 benchmarks are strictly isolated to `comparison_boundary_experimental` with zero parameter fitting (`selected = none`).",
+  "symbolic_stage_t2_verification": {
+    "all_stage_t2_identities_exact": true,
+    "identities_detail": {
+      "flux_4d_k0_identity_zero": true,
+      "flux_d5_cleared_zero": true,
+      "flux_d6_cleared_zero": true,
+      "friction_diff_identity_zero": true,
+      "chirp_equal_mass_cleared_zero": true,
+      "symmetric_mass_ratio_ceiling_zero": true,
+      "pol_diff_factor_zero": true,
+      "pol_sum_factor_zero": true,
+      "pol_sq_dominance_zero": true
+    }
+  },
+  "upstream_qou_anchors": {
+    "source_witness": "f26-dimensional-transmutation-and-induced-gravity.witness.json",
+    "chain": "Bidoublet_100__p45vR__k22__kH1__WHfin",
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "M_GUT_GeV": "8249269726871747.266738190078897515770732999680369371276108841975089700159228705681600",
+    "M_GUT_over_m_p": "8791980300600411.164399470139418954420995090774080867115353432532391703884842164383212",
+    "H0_planck_s_inv": "2.184285241085502025662201520821893194196260213209042830999604875086226268583745967719e-18",
+    "H0_planck_yr_inv": "6.893079992407983872503749071348897666516790130436569004355313080602109409345842175090e-11"
+  },
+  "pillar1_gw170817_standard_siren_and_4d_flux": {
+    "NGC4993_d_L_EM_Mpc": "40.7",
+    "GW170817_d_L_GW_Mpc": "43.8",
+    "d_L_GW_over_d_L_EM": "1.076167076167076167076167076167076167076167076167076167076167076167076167076167076167",
+    "NGC4993_z_Hubble": "0.01006362875212824733569514947570829150078218445375300268561125710507367066585777818333",
+    "extra_dim_leakage_at_Rc_20Mpc": {
+      "R_c_Mpc": "20.0",
+      "D4_A4star_d_L_GW_Mpc": "40.70000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "D4_ratio": "1",
+      "D5_d_L_GW_Mpc": "58.05994445398651946595263804586348250931045981427447802044634055383275430259926436739",
+      "D5_ratio": "1.426534261768710551989008305795171560425318422955146880109246696654367427582291507798",
+      "D6_d_L_GW_Mpc": "82.82450000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "D6_ratio": "2.035000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "D5_R_c_lower_bound_Mpc_at_ratio_1p25": "26.04800000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "chirp_mass_and_mass_ratio": {
+      "GW170817_M_c_source_Msun": "1.186",
+      "equal_mass_m1_eq_m2_Msun": "1.362356249026483518063171558878622121080407154469987841539261386533413402616666485378",
+      "equal_mass_eta": "0.25",
+      "asymmetric_m1_1p48_m2_1p26_eta": "0.2483882998561457722840854600671319729340934519686717459640897224146198518834247962065",
+      "asymmetric_m1_1p48_m2_1p26_M_c_Msun": "1.188035023021399026547043942903982151530619462287038134776896378199199449348489416555"
+    },
+    "polarization_inclination_census": {
+      "iota_0deg": {
+        "cos_iota": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_plus_factor_half_1plusc2": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_cross_factor_c": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_cross_over_h_plus": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "iota_16deg": {
+        "cos_iota": "0.9612616959383188619164970485570648735256924893407086658566853001543715157476765303524",
+        "h_plus_factor_half_1plusc2": "0.9620120240391064925965440446725966121821780139890613397629654902820783078991062307120",
+        "h_cross_factor_c": "0.9612616959383188619164970485570648735256924893407086658566853001543715157476765303524",
+        "h_cross_over_h_plus": "0.9992200429079490078246661478650376960918385936045394455475655353445512198241988570523"
+      },
+      "iota_30deg": {
+        "cos_iota": "0.8660254037844386467637231707529361834714026269051903140279034897259665084544000185406",
+        "h_plus_factor_half_1plusc2": "0.8750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_cross_factor_c": "0.8660254037844386467637231707529361834714026269051903140279034897259665084544000185406",
+        "h_cross_over_h_plus": "0.9897433186107870248728264808604984953958887164630746446033182739725331525193143069035"
+      },
+      "iota_60deg": {
+        "cos_iota": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_plus_factor_half_1plusc2": "0.6250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_cross_factor_c": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_cross_over_h_plus": "0.8000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "iota_90deg": {
+        "cos_iota": "0",
+        "h_plus_factor_half_1plusc2": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "h_cross_factor_c": "0",
+        "h_cross_over_h_plus": "0"
+      }
+    }
+  },
+  "pillar2_running_planck_mass_friction_alpha_M": {
+    "qou_kappa_alpha_q0": "19.23748199243525232337786273110622818321129666669214251214123721493498296348252334842",
+    "qou_kappa_MPl_over_alpha_from_21859": "37.71261637140444656409582373766989564045027048358861547341347387930302699642928431669",
+    "qou_kappa_MPl_over_q0": "725.4957783325119284218314912746431623056324620355910237679822381040584281824228624486",
+    "alpha_M_ladder_selected_none": {
+      "exact_qou_constant_q0": "0",
+      "qou_discrete_planck_hubble_ceiling_lPl_H0_over_c": "1.177602004810603696511494137089358071993383597177813299851600778414647487397740693594e-61",
+      "optical_clock_filzinger2023_5e19_transfer_upper": "5.471083523322085469490577146426713982212028494027980544835630178212296218361553023770e-7",
+      "optical_clock_lange2021_1e18_transfer_upper": "1.094216704664417093898115429285342796442405698805596108967126035642459243672310604754e-6",
+      "qdot_over_q0_yr_inv_from_filzinger2023": "2.599092751310253641916321463409753389154965104044775896177214166403456356673407281462e-20",
+      "llr_hofmann_muller2018_upper": "0.001030018512453056856755369969631478842822713942308478165288702011761345851800318782990",
+      "gw170817_central_implied_alpha_M": "14.66160453786462009276606564297468416778395605916980375792488667815034114823890760263",
+      "future_3G_LISA_ET_CE_forecast_scale": "1e-2"
+    }
+  },
+  "pillar3_gwtc3_graviton_mass_and_dephasing": {
+    "m_g_upper_eV": "1.27e-23",
+    "lambda_g_lower_m": "97625353097008080.50216751539990256474936847457511506870776264844952140748736891023105",
+    "lambda_g_lower_pc": "3.163822224414770874546086676759032583505314612870527857822132542420650926794425626435",
+    "reference_frequency_Hz": "100",
+    "will1998_dephasing_GW170817_40p7Mpc_rad": "0.001228687844517444630094868846626588926816426299002882762002035965366656138839304952311",
+    "will1998_dephasing_GWTC3_1Gpc_z0p20_rad": "0.02541058359616955092920393021263133754084998770974737589964212969028200468714675182114",
+    "qou_4d_a4star_massless_spin2_ward_prediction": "m_g = 0, delta_Psi_MG = 0"
+  },
+  "comparison_boundary_experimental": {
+    "note": "Descriptive empirical comparisons ONLY. Never used to fit parameters, select arms (`selected = none`), or gate mathematical pass/fail assertions.",
+    "GW170817_NGC4993_Abbott2017_Cantiello2018": {
+      "d_L_EM_Mpc": "40.7 +/- 2.4",
+      "d_L_GW_Mpc": "43.8 (+2.9 / -6.9)",
+      "Pardo2018_D_constraint": "D = 4.02 (+0.07 / -0.10) for unscreened leakage"
+    },
+    "GW170817_VLBI_Hotokezaka2019": {
+      "H0_km_s_Mpc": "68.9 (+4.7 / -4.6)",
+      "vs_Planck2018_67p4_sigma": "0.32258065",
+      "vs_SH0ES2022_73p04_sigma": "-0.87711864"
+    },
+    "optical_clock_and_llr_stability": {
+      "Filzinger2023_Yb_plus_adot_over_a_yr_inv": "(1.8 +/- 2.5)e-19",
+      "Lange2021_Yb_plus_adot_over_a_yr_inv": "< 1.0e-18",
+      "Hofmann_Muller2018_LLR_Gdot_over_G_yr_inv": "(7.1 +/- 7.6)e-14"
+    },
+    "LVK_GWTC3_2021": {
+      "m_g_90pct_CL_eV": "< 1.27e-23"
+    }
+  },
+  "honest_f26_status": {
+    "F26_G_N_over_M_Pl_status": "OPEN",
+    "fake_retirements": 0,
+    "explanation": "GW170817 / NGC 4993 4D flux conservation, QOU zero-friction alpha_M = 0 (bounded empirically to < 5.47e-7 via optical clocks + #21859 elasticity), and GWTC-3 graviton-mass limits test gravitational-wave propagation in 4D, but do not derive the dimensionless UV ratio Mbar_Pl / M_GUT (F26 remains OPEN)."
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

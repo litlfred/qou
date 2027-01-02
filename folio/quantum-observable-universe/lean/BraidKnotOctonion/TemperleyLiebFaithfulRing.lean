@@ -140,21 +140,22 @@ theorem eEnd_eq_rho (a : Fin m) :
 theorem tlAct_eq_rhoM (δ : R) (hδ : δ = -(((q⁻¹ : Rˣ) : R) + Ring.inverse ((q⁻¹ : Rˣ) : R)))
     (h : δ = -((q : R) + ((q⁻¹ : Rˣ) : R)))
     (t : TLFin R ((q : R) + ((q⁻¹ : Rˣ) : R)) m) :
-    tlAct q m t = TLRectFibre.rhoM ((q⁻¹ : Rˣ) : R) (TLRect.toEnd δ m (negTL m _ δ h t)) := by
+    tlAct q m t = TLRectFibre.rhoM ((q⁻¹ : Rˣ) : R) (TLRect.toEnd δ m (negTL m _ δ h t)).asHom := by
   induction QOU.MathlibExt.TemperleyLiebMarkov.mem_adjoin_e t using Algebra.adjoin_induction with
   | mem y hy =>
     obtain ⟨a, rfl⟩ := hy
-    rw [tlAct_e, negTL_e, map_neg, TLRect.toEnd_e, eEnd_eq_rho, ← neg_one_smul R (TLRect.gen δ m a),
-      TLRectFibre.rhoM_smul]
+    rw [tlAct_e, negTL_e, map_neg, TLRect.toEnd_e, eEnd_eq_rho, ← neg_one_smul R (TLRect.gen δ m a)]
+    refine Eq.trans ?_ (TLRectFibre.rhoM_smul _ _ _).symm
     refine LinearMap.ext fun v => ?_
     rw [LinearMap.smul_apply, neg_one_smul]
     exact congrArg Neg.neg (LinearMap.congr_fun (TLRectFibre.rhoM_dg _ _).symm v)
   | algebraMap r =>
     rw [AlgHom.commutes, AlgHom.commutes, AlgHom.commutes, Algebra.algebraMap_eq_smul_one,
-      Algebra.algebraMap_eq_smul_one, TLRectFibre.rhoM_smul]
+      Algebra.algebraMap_eq_smul_one]
+    refine Eq.trans ?_ (TLRectFibre.rhoM_smul _ _ _).symm
     congr 1
     exact (TLRectFibre.rhoM_id _ _).symm
-  | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy, TLRectFibre.rhoM_add]
+  | add x y _ _ hx hy => rw [map_add, map_add, map_add, hx, hy]; exact (TLRectFibre.rhoM_add _ _ _).symm
   | mul x y _ _ hx hy =>
     rw [map_mul, map_mul, TLRect.toEnd_mul, TLRectFibre.rhoM_comp (Units.isUnit _) hδ, hx, hy]
     rfl
@@ -168,7 +169,7 @@ theorem tlAct_injective : Function.Injective (tlAct q m) := by
       = -(((q⁻¹ : Rˣ) : R) + Ring.inverse ((q⁻¹ : Rˣ) : R)) := by rw [hinv, add_comm]
   rw [tlAct_eq_rhoM q _ hδ rfl, tlAct_eq_rhoM q _ hδ rfl] at hst
   have h1 := TLRect.toEnd_injective _ _
-    (TLRectFibre.rhoM_injective (Units.isUnit _) hδ (m + 1) (m + 1) hst)
+    (End.ext (TLRectFibre.rhoM_injective (Units.isUnit _) hδ (m + 1) (m + 1) hst))
   rw [← negTL_negTL _ _ rfl (neg_neg _).symm s, h1, negTL_negTL]
 
 end

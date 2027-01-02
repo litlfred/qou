@@ -1,4 +1,5 @@
 {
+ "scriptFile": "sw_probe.py",
  "y11": "0.247297886748",
  "y2": "0.752702113252",
  "S1": {
@@ -16,5 +17,12 @@
  "identity_N2": "[3]/[2]^2 = 1 - q^2/(q^2+1)^2 exactly (since [2]^2 = [3]+1)",
  "dimq27_over_dimq_S2_isospin": "9.6690482",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T02:48:35.228377+00:00",
+ "scriptHash": "36cc4b7a14ff",
+ "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

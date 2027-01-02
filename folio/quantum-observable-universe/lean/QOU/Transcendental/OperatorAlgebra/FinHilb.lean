@@ -86,7 +86,7 @@ theorem matrix_operator_bridge :
   have ent_toCLM : ∀ {X Y : FinHilb} (a : X ⟶ Y), ent (toCLM a) = a := by
     intro X Y a
     refine MatCat.hom_ext fun j i => ?_
-    simp [ent, toCLM_apply, EuclideanSpace.single_apply]
+    simp [ent, toCLM_apply, PiLp.single_apply]
   have ext : ∀ {X Y : FinHilb} {T S : H X →L[ℂ] H Y}, ent T = ent S → T = S := by
     intro X Y T S h
     exact ContinuousLinearMap.ext fun v => PiLp.ext fun j => by rw [apply_eq, apply_eq, h]
@@ -101,7 +101,7 @@ theorem matrix_operator_bridge :
     rw [MatCat.comp_apply, ent, ContinuousLinearMap.comp_apply, toCLM_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     congr 1
-    rw [toCLM_apply]; simp [EuclideanSpace.single_apply]
+    rw [toCLM_apply]; simp [PiLp.single_apply]
   · intro X Y a
     refine ext ?_
     rw [ent_toCLM]
@@ -109,7 +109,7 @@ theorem matrix_operator_bridge :
     calc dag a i j = starRingEnd ℂ (a j i) := rfl
       _ = starRingEnd ℂ (inner ℂ (EuclideanSpace.single j (1 : ℂ))
             (toCLM a (EuclideanSpace.single i 1))) := by
-          rw [EuclideanSpace.inner_single_left]; simp [toCLM_apply, EuclideanSpace.single_apply]
+          rw [EuclideanSpace.inner_single_left]; simp [toCLM_apply, PiLp.single_apply]
       _ = starRingEnd ℂ (inner ℂ (ContinuousLinearMap.adjoint (toCLM a)
             (EuclideanSpace.single j 1)) (EuclideanSpace.single i (1 : ℂ))) := by
           rw [ContinuousLinearMap.adjoint_inner_left]
@@ -148,7 +148,7 @@ noncomputable instance : CStarCategory FinHilb where
   exists_comp_dag {Y Z} f := by
     obtain ⟨hent, htoCLM, hcomp, hdag, -, -⟩ := matrix_operator_bridge
     set a : H Y →L[ℂ] H Y := (ContinuousLinearMap.adjoint (toCLM f)).comp (toCLM f)
-    have ha : 0 ≤ a := (ContinuousLinearMap.nonneg_iff_isPositive a).2
+    have ha : 0 ≤ a := (ContinuousLinearMap.nonneg_iff_isPositive (f := a)).2
       (ContinuousLinearMap.isPositive_adjoint_comp_self _)
     have hs := (CFC.sqrt_nonneg a).isSelfAdjoint
     refine ⟨ent (CFC.sqrt a), ?_⟩

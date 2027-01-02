@@ -77,7 +77,7 @@ theorem commute_comm_mod_gamma3 (g : Q) :
       simpa [commutatorElement_def] using this
     have hmem : c₀ * w * c₀⁻¹ * w⁻¹ ∈ gamma3 := by
       have := Subgroup.commutator_mem_commutator hc₀ (Subgroup.mem_top w)
-      simpa [commutatorElement_def] using this
+      simpa [commutatorElement_def, gamma3] using this
     have h1 : ((c₀ * w * c₀⁻¹ * w⁻¹ : F₂) : Q) = 1 := (QuotientGroup.eq_one_iff _).2 hmem
     simp only [QuotientGroup.mk_mul, QuotientGroup.mk_inv] at h1
     show (c₀ : Q) * w = w * c₀
@@ -127,7 +127,7 @@ theorem of_mul_nf (i : Fin 2) (h : Heis) :
 /-- Left multiplication on normal forms follows `F₂ → Heis`. -/
 theorem mk_mul_nf (w : F₂) : ∀ h : Heis, (w : Q) * nf h = nf (f2ToHeis w * h) := by
   induction w using FreeGroup.induction_on with
-  | C1 => intro h; simp
+  | one => intro h; simp
   | of i => intro h; simpa [f2ToHeis] using of_mul_nf i h
   | inv_of i ih =>
     intro h

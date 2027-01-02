@@ -17,11 +17,14 @@
   "issued": {
     "date-parts": [
       [
-        2024
+        2026
       ]
     ]
   },
   "DOI": "10.1007/s12532-026-00320-7",
   "URL": "https://arxiv.org/abs/2405.12762",
-  "note": "arXiv:2405.12762 (DOI 10.48550/arXiv.2405.12762); published in Math. Program. Comput. (DOI 10.1007/s12532-026-00320-7)"
+  "note": "arXiv:2405.12762 (DOI 10.48550/arXiv.2405.12762); published in Math. Program. Comput. (DOI 10.1007/s12532-026-00320-7) Journal version: Math. Program. Comput. 18(4) 1279-1361 (2026), verified 2026-12-29 against Crossref; the key keeps the arXiv year 2024.",
+  "volume": "18",
+  "issue": "4",
+  "page": "1279-1361"
 }

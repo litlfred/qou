@@ -3,6 +3,7 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
+import Mathlib.Analysis.Calculus.Deriv.Add
 
 /-!
 # `ElectronMassChartWeight`, step 1 of 5: `hbar_pole_raise`
@@ -29,8 +30,7 @@ theorem hbar_pole_raise (n : ℕ) (q : ℝ) (hq : q ≠ 0) (hq1 : q ≠ 1) :
     have : q⁻¹ = 1 := by linarith
     simpa using congrArg (·⁻¹) this
   have hinv : HasDerivAt (fun x : ℝ => 1 - x⁻¹) ((q ^ 2)⁻¹) q := by
-    have := (hasDerivAt_inv hq).const_sub 1
-    simpa using this
+    exact ((hasDerivAt_inv hq).const_sub 1).congr_deriv (neg_neg _)
   have hpow := hinv.pow n
   refine ⟨?_, ?_⟩
   · have := hpow.inv (pow_ne_zero n hh)

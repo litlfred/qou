@@ -3,6 +3,9 @@ import HeckeTemperleyLieb.TLRectBraided
 import HeckeTemperleyLieb.TLRectFibreMonoidal
 import Mathlib.Algebra.Category.ModuleCat.Monoidal.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Temperley–Lieb category has a fibre functor of rank two that sees its loop value and its crossing
 

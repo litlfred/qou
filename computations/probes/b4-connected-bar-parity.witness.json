@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:58:17.429107+00:00",
-  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "computedAt": "2027-01-02T11:34:16.144194+00:00",
+  "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
   "assertions": [
     {
       "name": "z_is_bar_even",
@@ -27,8 +27,8 @@
   "durationMs": 0,
   "computation": "b4-connected-bar-parity",
   "scriptFile": "b4_connected_bar_parity_probe.py",
-  "scriptHash": "ba49dabe6b32",
-  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "scriptHash": "461ef4775b12",
+  "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

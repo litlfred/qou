@@ -38,7 +38,7 @@ No fit, no free parameter, nothing wired. Exact modular arithmetic only.
 import os
 from itertools import permutations
 
-import numpy as np
+import numpy as np  # float64-ok: exact int64 modular linear algebra over F_p
 
 from hh1_hecke_h5_bring_root import (
     find_prime_and_root, hecke_matrices, length, rank_mod,

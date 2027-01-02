@@ -224,7 +224,7 @@ theorem isDiag_list_prod (L : List (Tab n sh × Fin (n + 1))) (l : Tab n sh) :
     IsDiag D n sh ((L.map fun p => lagr D n sh l p.1 p.2).prod)
       (fun m => (L.map fun p => lagrVal D n sh l p.1 p.2 m).prod) := by
   induction L with
-  | nil => simpa using isDiag_one D n sh
+  | nil => exact isDiag_one D n sh
   | cons a L ih =>
     simp only [List.map_cons, List.prod_cons]
     exact (isDiag_lagr D n sh l a.1 a.2).mul D n sh ih

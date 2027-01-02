@@ -50,7 +50,7 @@ theorem IsEvenPart.exists_char {f : ℍ → ℝ} (hf : f ≠ 0)
       | zero => intro z; simp
       | succ k ih =>
         intro z
-        rw [pow_succ, MulAction.mul_smul, ih, MulAction.mul_smul]
+        rw [pow_succ, mul_smul, ih, mul_smul]
         change c ^ k * f (h.r i (h.r b z)) = _
         rw [h4]; ring
     have h6 := h5 (M i b) z₀
@@ -87,18 +87,18 @@ theorem IsEvenPart.exists_char {f : ℍ → ℝ} (hf : f ≠ 0)
     · intro z
       rw [hij, hc3, hc2]; ring
     · intro z
-      rw [MulAction.mul_smul, h.simple_smul, h.simple_smul, hij]
+      rw [mul_smul, h.simple_smul, h.simple_smul, hij]
   | one => exact ⟨1, one_pow _, by simp, by simp [h.r_r], 1, by simp⟩
   | mul x y _ _ hx hy =>
     obtain ⟨c₁, k1, k2, k3, w₁, k4⟩ := hx
     obtain ⟨c₂, l1, l2, l3, w₂, l4⟩ := hy
     refine ⟨c₁ * c₂, by rw [mul_pow, k1, l1, one_mul], ?_, ?_, w₁ * w₂, ?_⟩
-    · intro z; rw [MulAction.mul_smul, k2, l2]; ring
+    · intro z; rw [mul_smul, k2, l2]; ring
     · intro z
       have := k3 (h.r b (y • h.r b z))
       rw [h.r_r, l3] at this
-      rw [MulAction.mul_smul, this]; ring
-    · intro z; rw [MulAction.mul_smul, MulAction.mul_smul, l4, k4]
+      rw [mul_smul, this]; ring
+    · intro z; rw [mul_smul, mul_smul, l4, k4]
   | inv x _ hx =>
     obtain ⟨c₁, k1, k2, k3, w₁, k4⟩ := hx
     refine ⟨c₁, k1, ?_, ?_, w₁⁻¹, ?_⟩

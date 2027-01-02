@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "reisz1988",
+  "type": "article-journal",
+  "title": "A power counting theorem for Feynman integrals on the lattice",
+  "author": [
+    {
+      "family": "Reisz",
+      "given": "Thomas"
+    }
+  ],
+  "container-title": "Communications in Mathematical Physics",
+  "volume": "116",
+  "issue": "1",
+  "page": "81-126",
+  "issued": {
+    "date-parts": [
+      [
+        1988
+      ]
+    ]
+  },
+  "DOI": "10.1007/bf01239027",
+  "note": "Bibliographic fields verified 2026-12-29 against the DOI record (doi.org CSL-JSON)."
+}

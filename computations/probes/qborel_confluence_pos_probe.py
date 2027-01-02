@@ -112,6 +112,12 @@ Audit doc: docs/audits/2026-07-25-qborel-confluence-pos-attack.md.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+
 # Path bridge (subdirectory refactor — Phase 1, 2026-06-02). Idempotent.
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
@@ -120,7 +126,7 @@ import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _bridge
 
 import json  # noqa: E402
-import math  # noqa: E402
+import math  # noqa: E402  # float64-ok: f64 CDF convergence check in block_c5
 
 import sympy as sp  # noqa: E402
 from mpmath import mp, mpf, sqrt as mpsqrt, exp as mpexp  # noqa: E402
@@ -221,7 +227,7 @@ def theta_factor(q0: mpf, k_max: int, tail_dps: int = 42):
     qt = mpsqrt(q0)
     # |j| ≤ J with q̃^{−J(J+1)/2}·q̃^{J·k_max} < 10^{−tail_dps}
     J = 10
-    while float((J * (J + 1) / 2 - J * k_max) * mp.log10(qt)) < tail_dps + 10:
+    while (J * (J + 1) / 2 - J * k_max) * mp.log10(qt) < tail_dps + 10:
         J += 10
     js = list(range(-J, J + 1))
     w = [qt ** (-mpf(j * (j + 1)) / 2) for j in js]
@@ -237,7 +243,7 @@ def theta_factor(q0: mpf, k_max: int, tail_dps: int = 42):
 def rsz_theta_triple_product(z: mpf, qt: mpf, tail_dps: int = 42) -> mpf:
     """RSZ eq. (1.2): θ(z;q̃) = Π_{n≥0}(1−q̃^{−n−1})(1+q̃^{−n}z)(1+q̃^{−n−1}/z)
     for |q̃| > 1 — every factor manifestly positive for real q̃ > 1, z > 0."""
-    N = int(tail_dps / float(mp.log10(qt))) + 40
+    N = int(mp.floor(mpf(tail_dps) / mp.log10(qt))) + 40
     r = mpf(1)
     for n in range(N):
         r *= (1 - qt ** (-n - 1)) * (1 + qt ** (-n) * z) \
@@ -378,9 +384,9 @@ def block_c3_ladder(wb: WitnessBuilder) -> None:
     wb.add_assertion(
         "confluence_rate_h2",
         computed=mp.nstr(max(abs(s - 2) for s in slopes.values()), 30),
-        expected="0", tolerance=0.1,
+        expected="0", tolerance=0.1,  # float64-ok: WitnessBuilder assertion tolerance
         source=f"max |slope − 2| over n = 3..{N_MOMENTS} (slopes "
-               f"{float(min(slopes.values())):.4f}..{float(max(slopes.values())):.4f}): "
+               f"{_df(min(slopes.values())):.4f}..{_df(max(slopes.values())):.4f}): "
                f"log-log fit of |N^bal_q(n)/(n−1)! − 1| vs h = ln q over "
                f"q = 1+10^(−k), k = 1..{LADDER_K} (60 dps, exact product "
                f"formula): slope in [{RATE_LO}, {RATE_HI}] for every "

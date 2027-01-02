@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-depth-n-polylog-regulator-limit",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:depth-n-polylog-regulator-limit",
+  "kind": "proposition",
+  "title": "Archimedean $q \\to 1$ limit of weight-$n$ $q$-polylogarithms and radial-smoothness uniqueness of $D_n$",
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-depth-n-polylog-regulator-limit"
+  ],
+  "cites": [
+    "references/zagier1990",
+    "references/hain1994"
+  ],
+  "tags": [
+    "polylogarithm",
+    "bloch-wigner",
+    "regulator",
+    "archimedean-limit"
+  ],
+  "leanRef": "qou:QOU.Transcendental.MassTheory.DepthNPolylogLimit.depth_n_polylog_limit",
+  "text": "depth-n-polylog-regulator-limit.md",
+  "provenance": "authored"
+}

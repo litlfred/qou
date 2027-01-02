@@ -34,7 +34,7 @@ def pEntry (w : List ℕ) (i j : ℕ) : ℕ := ((insertWord w).getD i []).getD j
 theorem cells_map_pEntry (w : List ℕ) :
     (pShape w).cells.val.map (fun c => pEntry w c.1 c.2) = (w : Multiset ℕ) := by
   rw [← insertWord_content w]
-  exact content_eq_cells_map (insertWord w) _
+  exact content_eq_cells_map (insertWord w) (tableauShape_sorted (insertWord_colStrict w)).pairwise
 
 theorem pEntry_mem {w : List ℕ} {c : ℕ × ℕ} (hc : c ∈ pShape w) : pEntry w c.1 c.2 ∈ w := by
   rw [← Multiset.mem_coe, ← cells_map_pEntry w]

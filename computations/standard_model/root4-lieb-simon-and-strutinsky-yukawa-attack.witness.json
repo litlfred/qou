@@ -1,0 +1,252 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-31T09:37:30.319909+00:00",
+  "commitSha": "aaffed156d51af24e84da43daa9c3a8f4ea59810",
+  "assertions": [
+    {
+      "name": "Dual-engine FLINT 150-dps vs mpmath 140-dps max discrepancy across all 57 certified quantities",
+      "computed": "4.56815575314562035121785660048615444810788709556685948618509e-137",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "source": "python-flint 150-dps arb vs mpmath 140-dps"
+    },
+    {
+      "name": "All 9 Stage-T2 SymPy symbolic identities have zero defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge"
+    },
+    {
+      "name": "One-Density geometric invariant |k_F r_0 - (9 pi / 8)^(1/3)| < 1e-130",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-130",
+      "source": "QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge.one_density_kF_r0_invariant"
+    },
+    {
+      "name": "Exact O(A^-2/3) Lieb-Simon gap ratio |gap(16O)/gap(208Pb) - 13^(2/3)| < 1e-130",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-130",
+      "source": "QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge.lieb_simon_A_neg_two_thirds_convergence"
+    },
+    {
+      "name": "Strict monotone O(A^-2/3) decay of ETF gap and E_2/B across 16O -> 40Ca -> 90Zr -> 208Pb",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Closed-shell benchmarks 16O, 40Ca, 90Zr, 208Pb"
+    },
+    {
+      "name": "Strutinsky second-order Yukawa remainder E_2(2k_F) < 20% of |delta E_1| on all 4 closed-shell nuclei (< 9% on 208Pb)",
+      "computed": "0.088796868506259715934",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0.10",
+      "source": "Brack et al. (1972) Rev. Mod. Phys. 44, 320; QOU zero-fit Friedel-Yukawa bound"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 60,
+  "computation": "root4-lieb-simon-and-strutinsky-yukawa-attack",
+  "scriptFile": "root4_lieb_simon_and_strutinsky_yukawa_attack_probe.py",
+  "scriptHash": "8a1bf20a51c4",
+  "scriptCommitSha": "aaffed156d51af24e84da43daa9c3a8f4ea59810",
+  "precisionMetadata": {
+    "compute_dps": 140,
+    "output_dps": 60,
+    "guard_digits": 80,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/root4_lieb_simon_and_strutinsky_yukawa_attack_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/root4_lieb_simon_and_strutinsky_yukawa_attack_probe.py --write"
+  },
+  "description": "Certified 100-dps proton-pinned dual-engine (FLINT 150-dps arb + mpmath 140-dps, 0 quadrature, 0 float64) witness for Root 4 Direct Attack (Attacks 4A + 4B): Hohenberg-Kohn / Lieb Legendre-Fenchel duality, Lieb-Simon variational sandwich O(A^-2/3) convergence (0.943% in 16O -> 0.171% in 208Pb), One-Density lock (k_F r_0 = (9pi/8)^(1/3), U_0 = 51.65 MeV), and Strutinsky second-order Friedel-Yukawa bound (S_Y = 0.06894 [14.50x], E_2(208Pb) = 1.137 MeV = 0.0695% of B = 8.88% of |dE_1|; selected='none', fitted_parameters=0, fake_retirements=0).",
+  "parameters": {
+    "flint_dps": 150,
+    "work_dps": 140,
+    "output_dps": 100,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0
+  },
+  "data": {
+    "protocol": {
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0,
+      "q0Anchor": "proton",
+      "flint_dps": 150,
+      "work_dps": 140,
+      "output_dps": 100,
+      "quadrature_calls": 0,
+      "lean_bridge": "QOU.Nuclear.Root4LiebSimonAndStrutinskyYukawaAttackBridge",
+      "audit_doc": "docs/audits/2026-12-31-root4-lieb-simon-strutinsky-yukawa-attack.md"
+    },
+    "upstream_witness_sha256": {
+      "n47_two_yukawa_fcc_equilibrium": "60596dcc1bda6cac1be9609e210d5b57290b2ac90bef808c9e3c55e59606be54",
+      "qou_fcc_delta_c_nuclear_weak": "85378f40427f57394c535aed954865cabac5fa8dc41c4f54c30229ee5da8e539"
+    },
+    "stage_t2_symbolic_verification": {
+      "total_symbolic_defects": 0,
+      "all_zero_defect": true,
+      "defects": {
+        "one_density_kF_r0_invariant_8_9pi": "0",
+        "one_density_yukawa_depth_lock": "0",
+        "one_density_fermi_surface_binding": "0",
+        "lieb_simon_A_neg_two_thirds_gap": "0",
+        "strutinsky_first_order_cancellation": "0",
+        "strutinsky_e2_l1_A_one_third_scaling": "0",
+        "strutinsky_e2_yuk_A_one_third_scaling": "0",
+        "strutinsky_e2_over_B_A_neg_two_thirds": "0",
+        "yukawa_fourier_suppression_complement": "0"
+      }
+    },
+    "attack_4A_one_density_and_lieb_simon": {
+      "rho0_FCC_fm_inv3_100dps": "0.1482728674229926027456308902170802595719944046598119086693132448221671037203819026828071172840058008",
+      "r0_FCC_fm_100dps": "1.172060153339951380504892021415126256369953911022076115744508666997439270060830196845061653996484690",
+      "kF_FCC_fm_inv_100dps": "1.299623523591523454750115115966873708587997996586488829828197501094521473147519559608597802853075052",
+      "kF_r0_universal_100dps": "1.523236946344888900859079002237189234227690378761801793303263038225282017560294901740553011769140980",
+      "kF_r0_vs_9pi_over_8_cuberoot_resid": "0.0",
+      "eps_F_MeV_100dps": "35.02273493834597275396934088103463522081512271704223341262721260600157421013424058561207507981767621",
+      "T_F_MeV_100dps": "21.01364096300758365238160452862078113248907363022534004757632756360094452608054435136724504789060573",
+      "U0_folded_Yukawa_depth_MeV_100dps": "51.64761628834597275396934088103463522081512271704223341262721260600157421013424058561207507981767621",
+      "mu_pi_fm_inv_100dps": "0.7073051526814931183125731345757723863695225328649482541820723062156582820744364869427657851090291148",
+      "S_Y_2kF_mu_pi_100dps": "0.06894368247113856495201656077031240099564866162070443956355196602504359024265880124800015946309664490",
+      "inverse_S_Y_suppression_factor": "14.50459221",
+      "gap_curv_ratio_16O_over_208Pb": "5.52877481368",
+      "gap_curv_ratio_vs_13_pow_2_3_resid": "0.0",
+      "strict_monotone_A_neg_2_3_decay": true
+    },
+    "attack_4B_strutinsky_closed_shell_benchmarks": {
+      "all_E2_Yukawa_lt_25pct_of_abs_dE1": true,
+      "strict_monotone_E2_over_B_decay": true,
+      "benchmarks": [
+        {
+          "nucleus": "16O",
+          "A": 16,
+          "Z": 8,
+          "T_TF_MeV": "336.218255408",
+          "T_W_surf_over_T_TF_pct": "1.969318539",
+          "T_W_curv_over_T_TF_pct": "0.9427269409",
+          "T_W_curv_over_T_TF_100dps": "0.009427269409118166532418816564849842050930929693994988160185999710955647124662292535087403047170088551",
+          "friedel_eta_sh_pct": "13.02654403",
+          "E2_L1_upper_MeV": "7.011302300",
+          "E2_Yukawa_2kF_MeV_100dps": "0.4833849995135639341031681579796786148075780635905329377623932887777679837415522433796896681502594918",
+          "E2_Yukawa_2kF_MeV_short": "0.4833849995",
+          "E2_Yukawa_over_B_pct": "0.3787710789",
+          "E2_Yukawa_over_abs_dE1_pct": "19.33539998"
+        },
+        {
+          "nucleus": "40Ca",
+          "A": 40,
+          "Z": 20,
+          "T_TF_MeV": "840.545638520",
+          "T_W_surf_over_T_TF_pct": "1.451006305",
+          "T_W_curv_over_T_TF_pct": "0.5117909232",
+          "T_W_curv_over_T_TF_100dps": "0.005117909232099321356835024873560991721531392110028099342555061509524701392371586340890124881392101878",
+          "friedel_eta_sh_pct": "9.598039705",
+          "E2_L1_upper_MeV": "9.515801240",
+          "E2_Yukawa_2kF_MeV_100dps": "0.6560543791386691432278952377529494085017477921288202881398304555336199847085054291956202770965677549",
+          "E2_Yukawa_2kF_MeV_short": "0.6560543791",
+          "E2_Yukawa_over_B_pct": "0.1917994912",
+          "E2_Yukawa_over_abs_dE1_pct": "18.74441083"
+        },
+        {
+          "nucleus": "90Zr",
+          "A": 90,
+          "Z": 40,
+          "T_TF_MeV": "1891.22768667",
+          "T_W_surf_over_T_TF_pct": "1.107325056",
+          "T_W_curv_over_T_TF_pct": "0.2980603684",
+          "T_W_curv_over_T_TF_100dps": "0.002980603683637013082980072846358107530157456709226739501304679006084072040253966939700583027788612022",
+          "friedel_eta_sh_pct": "7.324675167",
+          "E2_L1_upper_MeV": "12.46922710",
+          "E2_Yukawa_2kF_MeV_100dps": "0.8596744341303639118151784474894465801730487482397209062081235606499333107299524582128479160954318126",
+          "E2_Yukawa_2kF_MeV_short": "0.8596744341",
+          "E2_Yukawa_over_B_pct": "0.1096667590",
+          "E2_Yukawa_over_abs_dE1_pct": "17.19348868"
+        },
+        {
+          "nucleus": "208Pb",
+          "A": 208,
+          "Z": 82,
+          "T_TF_MeV": "4370.83732031",
+          "T_W_surf_over_T_TF_pct": "0.8375322105",
+          "T_W_curv_over_T_TF_pct": "0.1705128121",
+          "T_W_curv_over_T_TF_100dps": "0.001705128120934485698590398889257437829163444187879289000409587459682842646109717994531054088741422791",
+          "friedel_eta_sh_pct": "5.540063734",
+          "E2_L1_upper_MeV": "16.48591831",
+          "E2_Yukawa_2kF_MeV_100dps": "1.136599916880124363960324487283522263899798532774185916757207543509228017011166005945446344549658126",
+          "E2_Yukawa_2kF_MeV_short": "1.136599917",
+          "E2_Yukawa_over_B_pct": "0.06945605849",
+          "E2_Yukawa_over_abs_dE1_pct": "8.879686851"
+        }
+      ]
+    },
+    "dual_engine_certification": {
+      "engines": [
+        "python_flint_150dps_arb",
+        "mpmath_140dps"
+      ],
+      "num_certified_quantities": 57,
+      "max_abs_discrepancy": "4.56815575315e-137",
+      "max_arb_ball_radius": "1.14760660769e-146",
+      "tolerance": "1e-120",
+      "all_passed": true
+    },
+    "comparison_boundary_experimental": [
+      {
+        "name": "16O",
+        "A": 16,
+        "Z": 8,
+        "B_AME2020_MeV": "127.6193",
+        "dE1_ref_MeV": "-2.5"
+      },
+      {
+        "name": "40Ca",
+        "A": 40,
+        "Z": 20,
+        "B_AME2020_MeV": "342.0522",
+        "dE1_ref_MeV": "-3.5"
+      },
+      {
+        "name": "90Zr",
+        "A": 90,
+        "Z": 40,
+        "B_AME2020_MeV": "783.8970",
+        "dE1_ref_MeV": "-5.0"
+      },
+      {
+        "name": "208Pb",
+        "A": 208,
+        "Z": 82,
+        "B_AME2020_MeV": "1636.4302",
+        "dE1_ref_MeV": "-12.8"
+      }
+    ],
+    "elapsed_ms": 1472
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

@@ -51,7 +51,7 @@ def RankOneSplits (R : Type*) [CommMonoid R] : Prop :=
 
 /-- **Rank-one split over a decomposition monoid.** If every element of a cancellative
 commutative monoid with zero is primal, a `2 × 2` matrix with `c₁ c₄ = c₂ c₃` is `xᵢ yⱼ`. -/
-theorem rank_one_factor_of_decomposition {R : Type*} [CancelCommMonoidWithZero R]
+theorem rank_one_factor_of_decomposition {R : Type*} [CommMonoidWithZero R] [IsCancelMulZero R]
     [DecompositionMonoid R] {c₁ c₂ c₃ c₄ : R} (h : c₁ * c₄ = c₂ * c₃) :
     ∃ x₁ x₂ y₁ y₂ : R, c₁ = x₁ * y₁ ∧ c₂ = x₁ * y₂ ∧ c₃ = x₂ * y₁ ∧ c₄ = x₂ * y₂ := by
   by_cases h1 : c₁ = 0
@@ -70,7 +70,7 @@ theorem rank_one_factor_of_decomposition {R : Type*} [CancelCommMonoidWithZero R
     exact mul_left_cancel₀ h1 key
 
 /-- The class form of `rank_one_factor_of_decomposition`. -/
-theorem rankOneSplits_of_decomposition (R : Type*) [CancelCommMonoidWithZero R]
+theorem rankOneSplits_of_decomposition (R : Type*) [CommMonoidWithZero R] [IsCancelMulZero R]
     [DecompositionMonoid R] : RankOneSplits R :=
   fun _ _ _ _ h => rank_one_factor_of_decomposition h
 
@@ -85,12 +85,12 @@ theorem decompositionMonoid_of_rankOneSplits {R : Type*} [CommMonoid R] (H : Ran
 
 /-- **Rank-one split iff decomposition monoid**, over a cancellative commutative monoid with zero
 (for instance an integral domain). -/
-theorem rankOneSplits_iff_decompositionMonoid (R : Type*) [CancelCommMonoidWithZero R] :
+theorem rankOneSplits_iff_decompositionMonoid (R : Type*) [CommMonoidWithZero R] [IsCancelMulZero R] :
     RankOneSplits R ↔ DecompositionMonoid R :=
   ⟨decompositionMonoid_of_rankOneSplits, fun _ => rankOneSplits_of_decomposition R⟩
 
 /-- GCD domains (and UFDs) split rank-one matrices: they are decomposition monoids. -/
-theorem rankOneSplits_of_gcdMonoid (R : Type*) [CancelCommMonoidWithZero R] [GCDMonoid R] :
+theorem rankOneSplits_of_gcdMonoid (R : Type*) [CommMonoidWithZero R] [IsCancelMulZero R] [GCDMonoid R] :
     RankOneSplits R :=
   rankOneSplits_of_decomposition R
 

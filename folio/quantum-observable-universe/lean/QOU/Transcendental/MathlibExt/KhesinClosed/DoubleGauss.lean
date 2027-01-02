@@ -87,7 +87,7 @@ theorem dG_geodesics {G : Metric2 I M} (hG : IsMetric G) {k : OpenPartialHomeomo
     rw [hFe s (hJ i hs) t (hJ j ht)]
     by_cases hy : c' t ∈ chartBall k R
     · rw [gD_of_mem hx hy]
-    · rw [gD_right hy]; exact zero_le _
+    · rw [gD_right hy]; exact zero_le
   · rw [setLIntegral_congr_fun (g := fun _ => 0) measurableSet_Icc fun t ht => by
       beta_reduce; rw [hFe s (hJ i hs) t (hJ j ht), gD_left hx]]
     simp

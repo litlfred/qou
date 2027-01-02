@@ -172,7 +172,7 @@ theorem exists_quasitriangular (χ : QuasiBicharacter φ) (E : Set (Free R (ι �
     toGroup deg _ (toGroup₀_rel φ deg E) (Presented.word _ w)) = _
   rw [h, h, TensorProduct.smul_tmul_smul]
   refine (map_smul (units₂ χ.toFun).1.lin _ _).trans ?_
-  exact congrArg (_ * ·) (units₂_δ _ _ _)
+  exact congrArg (fun z => kronecker R v * kronecker R w * z) (units₂_δ _ _ _)
 
 /-- **Albuquerque–Majid, Proposition 6.2.** Let `𝓡` be a quasi-bicharacter on `G`. The comeasuring dual
 quasi-bialgebra `M₁(A)`, for structure constants `c`, has the quotient `M₁(𝓡, A)` by the relations of
@@ -310,13 +310,13 @@ theorem cocycle_inv (φ : UnitCocycle₃ G R) (g : G) : φ g g⁻¹ g * φ g⁻�
 
 /-- `g ↦ g⁻¹` on `R[G]`. -/
 noncomputable def groupInv (R G : Type*) [CommRing R] [Group G] :
-    MonoidAlgebra R G →ₗ[R] MonoidAlgebra R G := Finsupp.linearCombination R fun g => δ R g⁻¹
+    MonoidAlgebra R G →ₗ[R] MonoidAlgebra R G := linExt fun g => δ R g⁻¹
 
 theorem groupInv_δ (g : G) : groupInv R G (δ R g) = δ R g⁻¹ := linearCombination_δ _ g
 
 /-- `g ↦ φ(g, g⁻¹, g)⁻¹`. -/
 noncomputable def groupBeta (φ : UnitCocycle₃ G R) : MonoidAlgebra R G →ₗ[R] R :=
-  Finsupp.linearCombination R fun g => (((φ g g⁻¹ g)⁻¹ : Rˣ) : R)
+  linExt fun g => (((φ g g⁻¹ g)⁻¹ : Rˣ) : R)
 
 theorem groupBeta_δ (φ : UnitCocycle₃ G R) (g : G) :
     groupBeta φ (δ R g) = (((φ g g⁻¹ g)⁻¹ : Rˣ) : R) := linearCombination_δ _ g

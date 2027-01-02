@@ -58,7 +58,7 @@ theorem mass_flow {I : Set ℝ} (hI : IsOpen I) (hc : IsPreconnected I)
       have h1 : HasDerivAt (fun s : ℝ => (s, x)) ((1, 0) : ℝ × (Fin 3 → ℝ)) r :=
         (hasDerivAt_id r).prodMk (hasDerivAt_const r x)
       have h2 : HasDerivAt (fun s : ℝ => φ (s, x)) (fderiv ℝ φ (r, x) (1, 0)) r :=
-        ((hφ r hr x).differentiableAt one_le_two).hasFDerivAt.comp_hasDerivAt r h1
+        ((hφ r hr x).differentiableAt two_ne_zero).hasFDerivAt.comp_hasDerivAt r h1
       rw [flow r hr x] at h2
       exact (hasDerivAt_id r).prodMk h2
     have dρ : HasDerivAt (fun s => ρ (s, φ (s, x)))

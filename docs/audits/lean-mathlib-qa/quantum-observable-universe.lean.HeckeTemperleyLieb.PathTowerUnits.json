@@ -1,0 +1,32 @@
+{
+  "$schema": "lean-mathlib-qa-audit/v1",
+  "file": "folio/quantum-observable-universe/lean/HeckeTemperleyLieb/PathTowerUnits.lean",
+  "verdicts": {
+    "Joined.symm": {
+      "hash": "600b5bcce8af",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `Joined.symm` (Mathlib/Topology/Connected/PathConnected.lean:69); the statements differ: local `theorem Joined.symm {n : ℕ} {c : V} {x y : P D n c} (h : Joined 𝓛 x y) : Joined 𝓛 y x`. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    },
+    "Joined.trans": {
+      "hash": "006b4f45d30a",
+      "reuse": {
+        "result": "no",
+        "evidence": "Shares only the name with Mathlib `Joined.trans` (Mathlib/Topology/Connected/PathConnected.lean:73); the statements differ: local `theorem Joined.trans (H : Closed 𝓛) {n : ℕ} {c : V} {x y z : P D n c} (h : Joined 𝓛 x y) (h' : Joined 𝓛 y z) : Joined 𝓛 `. Borrowed name, no reuse."
+      },
+      "contribute": {
+        "result": "no",
+        "evidence": "Either already in Mathlib under this name or a local variant tied to this file's own structures; not an upstream candidate as stated."
+      },
+      "reviewer": "agent:thread-mathlib-qa",
+      "reviewed_at": "2026-12-29"
+    }
+  }
+}

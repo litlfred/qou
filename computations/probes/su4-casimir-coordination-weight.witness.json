@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:49:29.138643+00:00",
-  "commitSha": "56e72932e96614dcd6c693a8e8293e401bfc3abd",
+  "computedAt": "2027-01-01T17:24:09.221673+00:00",
+  "commitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "assertions": [
     {
       "name": "su4_casimir_predicts_A3_within_1pct_coulomb_corrected",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 31,
   "computation": "su4-casimir-coordination-weight",
   "scriptFile": "su4_casimir_coordination_weight_probe.py",
-  "scriptHash": "220e386d1467",
-  "scriptCommitSha": "0fac84ad7f10bd14fd2b56b126c80a37a23d1f47",
+  "scriptHash": "6851ac0ff9ff",
+  "scriptCommitSha": "8268b5ca0cda6ee6393251e2c7ae7933bfb283e1",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -27,14 +27,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

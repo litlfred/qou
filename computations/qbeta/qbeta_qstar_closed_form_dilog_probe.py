@@ -205,7 +205,10 @@ def main() -> int:
     wb.add_data("scope", "(b) structural exclusion for 'q* is an experiment-independent closed-form constant' "
                          "(invariant: Φ'(q*)≠0); (a)-positive partial: the SHAPE Φ(q) is closed form. "
                          "No c_k wired; no fit; q₀ stays CAL-2.")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Solves for empirical Q_beta root q* via findroot from CODATA Q_beta/m_e; q0 is only a numerical initial guess and does not pin the root.",
+    })
     print("\n[witness] saved qbeta-qstar-closed-form-dilog.witness.json")
     return 0
 

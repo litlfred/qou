@@ -29,7 +29,7 @@ theorem isFiniteQuotientOf_of_uniform_germ {X Y : NKManifold6} [SimplyConnectedS
     (ext : ∀ y₁ ∈ V, ∀ f, IsNKHomothetyNear Y.nk X.nk c s f y₁ → f y₁ = x →
       ∃ f', (∀ y ∈ V, IsNKHomothetyNear Y.nk X.nk c s f' y) ∧ f' =ᶠ[𝓝 y₁] f) :
     IsFiniteQuotientOf X Y := by
-  haveI : LocPathConnectedSpace Y.M := ChartedSpace.locPathConnectedSpace E6 Y.M
+  haveI : LocallyPathConnectedSpace Y.M := ChartedSpace.locPathConnectedSpace E6 Y.M
   have aut {Z : NKManifold6} {φ : Z.M ≃ₜ Z.M} (h : IsNKAut Z.nk φ) (y : Z.M) :
       IsNKHomothetyNear Z.nk Z.nk 1 1 φ y ∧ IsNKHomothetyNear Z.nk Z.nk 1 1 φ.symm y :=
     ⟨isNKHomothetyNear_iff.mpr h.1 y, isNKHomothetyNear_iff.mpr h.2 y⟩

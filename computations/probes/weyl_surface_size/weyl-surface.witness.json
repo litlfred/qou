@@ -1,4 +1,5 @@
 {
+ "scriptFile": "weyl_surface_probe.py",
  "S1": {
   "20": {
    "S_exp": "40.305087",

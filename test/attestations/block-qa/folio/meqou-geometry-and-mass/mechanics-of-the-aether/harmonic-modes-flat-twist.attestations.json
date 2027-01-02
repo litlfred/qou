@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/harmonic-modes-flat-twist",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/harmonic-modes-flat-twist"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "892f0c1f2e19",
+          "ts": "490d19e9e4fe",
+          "lean": "eea1dde19711",
+          "lean_statement": "f60677e4a8c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "00af17ed2748377a3e69b6c823cc0778cece55ed",
+        "evidence": "Independent review agent compared the statement and the proof with the Lean theorem statements; its findings were applied. Lean, sorry-free: `TwistedHarmonicBound` (`finrank_H1_lower`, `bring_twisted_H1_pos`). The inequality does not use d1 d0 = 0. The harmonic representative is the finite-dimensional Hodge decomposition over an ordered field and is stated only in the discussion."
+      },
+      {
+        "field_hash": {
+          "md": "63cb231a8b3f",
+          "ts": "490d19e9e4fe",
+          "lean": "9e0869ebebc8",
+          "lean_statement": "f60677e4a8c8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a3a0d8215d8588240b124f719cc9bf0a9029b396",
+        "evidence": "Statement and written proof read clause by clause against the Lean statements named in the block (main reference qou:QOU.FluidDynamics.TwistedHarmonic.bring_twisted_H1_pos) on 2026-12-27: same hypotheses (commutative ring, the listed units; ordered or field hypotheses only where the text says so) and same conclusions.",
+        "notes": "Second cold reading by the session that wrote the restatement; not an independent reviewer."
+      }
+    ]
+  }
+}

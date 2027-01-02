@@ -112,11 +112,11 @@ variable {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] {q qi
 theorem forced_framing_eq_inv (h : q * qi = 1) (m : ℕ) (hc : 0 < c) (hx : 0 < x)
     (hq : x ^ (m + 1) = q) :
     (∀ v : P R (m + 1) (m + 2), ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).hom
+        (around (fun i => c • sg q qi (m + 1) i) (m + 1))).asHom.hom
       (((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v)
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v)
       = ((crossing (n := m + 1) q qi h).heckeAction (m + 1)
-        (heckeIncl R q qi m (antisymm q qi m))).hom v) ↔ c * x = 1 :=
+        (heckeIncl R q qi m (antisymm q qi m))).asHom.hom v) ↔ c * x = 1 :=
   monodromy_trivial_iff h m hc hx hq
 
 end Ordered

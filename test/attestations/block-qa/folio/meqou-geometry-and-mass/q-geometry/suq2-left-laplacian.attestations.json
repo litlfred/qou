@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/suq2-left-laplacian",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/suq2-left-laplacian"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "9d857c687a19",
+          "ts": "a341582edb38",
+          "lean": "7ef09962cf36",
+          "lean_statement": "55943cd5422e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d18918c73d7e4825b9710096d858b59f53a38c0e",
+        "evidence": "Independent reviewer (fresh agent, 2027-01-02) compared statement, narrative proof and SUq2LeftLaplacian.no_left_laplacian: hypotheses, constants and quantifiers match; text defects it found were fixed and the page was read again."
+      }
+    ]
+  }
+}

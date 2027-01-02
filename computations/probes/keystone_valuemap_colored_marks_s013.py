@@ -39,6 +39,7 @@ Run: python3 -u computations/probes/keystone_valuemap_colored_marks_s013.py \\
 from __future__ import annotations
 
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -121,15 +122,21 @@ def main() -> int:
     anchor = mpf(0)
     for N in Ns:
         anchor = max(anchor, abs(tau_N_colored(N, 1) - s013.tau_N(N)))
-    print(f"\n[anchor] max_N |τ_N^(α=1) − bare τ_N| = {float(anchor):.2e}  "
+    print(f"\n[anchor] max_N |τ_N^(α=1) − bare τ_N| = {mp.nstr(anchor, 3)}  "
           f"(must be ~0)")
     wb.add_assertion("alpha1_reproduces_bare_tauN", computed=anchor,
-                     expected=0, tolerance=1e-25,
+                     expected=0, tolerance="1e-25",
                      source="colour α=1 on p=5 fibre == uncoloured s013.tau_N")
     if anchor > mpf("1e-25"):
         print("  ABORT: anchor failed; colouring convention wrong — no conclusion.")
         wb.add_data("verdict", "ANCHOR FAILED — colouring convention invalid; no conclusion.")
-        wb.save()
+        wb.save({
+            "q0Anchor": "proton",
+            "q0AnchorReason": (
+                "evaluates d_q(lambda)/D target ratios at Q0 = s013.Q0 = "
+                "q_parameter.q_at(85) (proton pin)"
+            ),
+        })
         return 1
 
     # ---- PRIMARY observable: |S_{0λ}| the spec-§2 target, on the marks ----
@@ -137,7 +144,7 @@ def main() -> int:
     base = target_norm["(5)"]
     tgt_ratios = {k: v / base for k, v in target_norm.items()}
     print(f"\n[target] d_ζ(λ)/D ratios (normalized to (5)): "
-          f"{ {k: round(float(v), 4) for k, v in tgt_ratios.items()} }")
+          f"{ {k: mp.nstr(v, 5) for k, v in tgt_ratios.items()} }")
 
     print(f"\n[|S_0λ|] McKay-mark colour α on p₃=5 → |S_{{0,(1,1,α)}}| = √(32/P)·"
           f"|sin(π/4)·sin(π/3)·sin(6απ/5)|:")
@@ -148,8 +155,8 @@ def main() -> int:
     for cls, a in BWS0_CLASSES:
         r = (s0[a] / s0_base) if s0_base != 0 else None
         smat_ratios[cls] = r
-        r_disp = float(r) if r is not None else float("nan")
-        print(f" {cls:>9} {a:>3}  {float(s0[a]):>12.6f}  {r_disp:>12.4f}  {float(tgt_ratios[cls]):>8.4f}")
+        r_disp = f"{Decimal(mp.nstr(r, 18)):.4f}" if r is not None else "nan"
+        print(f" {cls:>9} {a:>3}  {Decimal(mp.nstr(s0[a], 18)):>12.6f}  {r_disp:>12}  {Decimal(mp.nstr(tgt_ratios[cls], 18)):>8.4f}")
 
     # K2 — the modulus collapse: the nonzero marks give ONE value; α=5 vanishes.
     nz = [s0[a] for _, a in BWS0_CLASSES if s0[a] > mpf("1e-30")]
@@ -167,7 +174,7 @@ def main() -> int:
                             "(all nonzero marks give the icosahedral weight; escape "
                             "would need 4) — the pre-registered D-collapse (K2)")
     wb.add_assertion("alpha5_split_node_vanishes",
-                     computed=s0[5], expected=0, tolerance=1e-30,
+                     computed=s0[5], expected=0, tolerance="1e-30",
                      source="mark α=5 on p₃=5 fibre: sin(6·5π/5)=sin(6π)=0 (split node)")
 
     # K1 — ratio vector vs the d_ζ(λ)/D target (the spec-§2 identity)
@@ -176,8 +183,8 @@ def main() -> int:
     maxdev = max(abs(got_vec[i] - tgt_vec[i]) for i in range(4)
                  if got_vec[i] is not None)
     ratio_match = maxdev < mpf("0.05")
-    print(f"[K1] |S_0λ| ratio vs target: got {[round(float(x),3) for x in got_vec if x is not None]} vs "
-          f"target {[round(float(x),3) for x in tgt_vec]}  maxdev={float(maxdev):.3f}")
+    print(f"[K1] |S_0λ| ratio vs target: got {[mp.nstr(x, 4) for x in got_vec if x is not None]} vs "
+          f"target {[mp.nstr(x, 4) for x in tgt_vec]}  maxdev={Decimal(mp.nstr(maxdev, 18)):.3f}")
     wb.add_assertion("s0_ratio_mismatch_confirms_refutation",
                      computed=1 if maxdev > mpf("0.5") else 0, expected=1, tolerance=0,
                      source="|S_{0λ}|/|S_{0,(5)}| does NOT reproduce the d_ζ(λ)/D ratio "
@@ -185,7 +192,7 @@ def main() -> int:
 
     # K3 — split node: α=6 mark returns [6]_ζ, not the keystone [5]_ζ+1
     six, five_plus_1 = qint(6), qint(5) + 1
-    print(f"[K3] α=6 mark: [6]_ζ = {float(six):.5f} ≠ [5]_ζ+1 = {float(five_plus_1):.5f}  "
+    print(f"[K3] α=6 mark: [6]_ζ = {Decimal(mp.nstr(six, 18)):.5f} ≠ [5]_ζ+1 = {Decimal(mp.nstr(five_plus_1, 18)):.5f}  "
           f"⟹ p=5 fibre wrap, not the keystone leg")
     split_node_wrong = abs(six - five_plus_1) > mpf("1e-6")
     wb.add_assertion("alpha6_wraps_six_not_five_plus_one",
@@ -213,7 +220,7 @@ def main() -> int:
             f"= {{α=1,4,6 ↦ sin(π/5); α=5 ↦ 0}} — {n_distinct} distinct nonzero value(s) "
             "(need 4), so the mark family collapses to ONE nonzero modulus plus the "
             "α=5 split-node zero, versus the 4-class target ratio (1,4.11,5.22,6.22) "
-            f"(maxdev {float(maxdev):.2f}). Structurally: the p₃=5 Seifert fibre carries only "
+            f"(maxdev {Decimal(mp.nstr(maxdev, 18)):.2f}). Structurally: the p₃=5 Seifert fibre carries only "
             "colours 1..4 (SU(2)₅ Weyl reflection α↔5−α ⟹ |S₀^{α=4}|=|S₀^{α=1}|), so "
             "the marks ≥5 wrap (α=5 vanishes, α=6→[6]_ζ≠[5]_ζ+1). The keystone W_λ = "
             "d_ζ(λ)/D index is NOT carried by the McKay-colored Σ(2,3,5) false-theta "
@@ -244,7 +251,13 @@ def main() -> int:
     wb.add_data("ratio_match", bool(ratio_match))
     wb.add_data("tau_colored_ratios_crosscheck", tau_ratios)
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates d_q(lambda)/D target ratios at Q0 = s013.Q0 = "
+            "q_parameter.q_at(85) (proton pin)"
+        ),
+    })
     print(f"\n witness → {out.name}")
     return 0
 

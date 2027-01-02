@@ -38,10 +38,10 @@ theorem IsWallSystem.isReflectionAction :
     · subst hij; simp
     · have := h.two_le i j hij; omega
   · intro i x
-    dsimp only
+    try dsimp only
     rw [h.simple_smul, wall_refl, h.self]; ring
   · intro i j x hij
-    dsimp only
+    try dsimp only
     rw [h.simple_smul, wall_refl, h.angle i j hij]; ring
   · intro i j; rw [M.symmetric]
   · intro i j k hij hk
@@ -65,7 +65,7 @@ theorem IsWallSystem.isReflectionAction :
       intro x y
       rw [h.simple_smul, h.simple_smul, dist_smul _ (refl_abs _ _)]
     | one => intro x y; rw [one_smul, one_smul]
-    | mul u v _ _ hu hv => intro x y; rw [MulAction.mul_smul, MulAction.mul_smul, hu, hv]
+    | mul u v _ _ hu hv => intro x y; rw [mul_smul, mul_smul, hu, hv]
     | inv u _ hu => intro x y; rw [← hu, smul_inv_smul, smul_inv_smul]
   · intro i x y hx hy
     have := hd i x y

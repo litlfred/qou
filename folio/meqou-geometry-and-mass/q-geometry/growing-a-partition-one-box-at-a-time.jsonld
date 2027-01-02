@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-growing-a-partition-one-box-at-a-time",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:growing-a-partition-one-box-at-a-time",
+  "kind": "proposition",
+  "title": "Growing a partition one box at a time",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-q-plancherel-measure-conjugation-identities"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-growing-a-partition-one-box-at-a-time"
+  ],
+  "cites": [
+    "references/kerov1992-q-hook-walk",
+    "references/feray-meliot2012"
+  ],
+  "tags": [
+    "q-plancherel-measure",
+    "partitions",
+    "hook-lengths",
+    "markov-chain",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.QPlancherelProcess.feray_meliot_proposition_2_1",
+  "text": "growing-a-partition-one-box-at-a-time.md",
+  "provenance": "authored"
+}

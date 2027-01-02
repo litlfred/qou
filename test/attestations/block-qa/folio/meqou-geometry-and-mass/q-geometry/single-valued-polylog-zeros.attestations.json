@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/single-valued-polylog-zeros",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/single-valued-polylog-zeros"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7e11beab28b1",
+          "ts": "f050a682ba75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of prop:single-valued-polylog-zeros against Polylog.polylog_sign: items 1-2 match all conjuncts for even m >= 2 (positivity on upper half-plane, negativity on lower, nonvanishing iff non-real) and odd m >= 3 on the unit circle (unique zero in [arccos(1/4), pi/2) and signs at zeta_6, zeta_5, i, zeta_5^2)."
+      },
+      {
+        "field_hash": {
+          "md": "8e9bf42882f6",
+          "ts": "c16aa484a154",
+          "lean": "58a6cbbff43b",
+          "lean_statement": "f1625ae6fbdc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a9-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9df41f65081d9b8417f7a6ce282e8f4c1d542a3",
+        "evidence": "Moved from Annex D/J to Vol 1 (q-geometry) with renamedFrom, full scope and 'What this does not give' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (6 leanok, 4 not_checked), surreal-squeeze.lean moved via git mv, and 71 superseded Annex D/J files retired to cat/cat-harness/fsh-guts (af1a65508ca)."
+      }
+    ]
+  }
+}

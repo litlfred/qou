@@ -3,7 +3,7 @@
   "scriptFile": "computations/deltalambda/borromean_h9_magnitude_lift_probe.py",
   "computation": "borromean-h9-magnitude-lift",
   "description": "DERIVE-OR-WALL for the A=3 Borromean 3-body MAGNITUDE. #4360 proved the Borromean cluster c3=E0*(1-tau_Borr)>0 supplies the mu3=+0.4708>0 SIGN but at bare H3 its magnitude is about +0.006 MeV. This probe LIFTS the Borromean cluster to the SAME H9 joint-trace level rho_F used (three_body_joint_trace_a3): the perblock trace g=sum_{lambda|-9} y_lambda|chi_lambda(word)| scaled by the SAME E0, with the cabled Borromean inter-block linking (Delta_A*Delta_B^-1)^3 (each nucleon a width-3 cable). Level FIXED (H9, 3 cables), 0 free params; no mu3 inversion, no tuned enhancement. Result: the derived <T,3He> cluster mean is c3 = +0.1915 MeV, 0.407 of mu3 (about 2.46x short), a 31.9x lift over bare H3; the MEASURED h-order of the cabled trace is 4.046 => O(h^4) (cabling preserves the Brunnian order-suppression), so the lift is a derived coefficient enhancement, not an order change or fit. VERDICT: scope-(a) WALL under the preregistered window 0.20 < c3 < 0.80 MeV: the derived magnitude falls below it; the magnitude source stays open. Nothing wired.",
-  "timestamp": "2026-12-19T11:33:22.983373+00:00",
+  "timestamp": "2027-01-02T01:05:11.439459+00:00",
   "parameters": {
     "free_parameters": 0,
     "q0": "1.10997858275138080759166909561",
@@ -83,11 +83,11 @@
       "anti_fit": "level fixed at H\u2089, 3 cables; 0 free params; \u03bc\u2083 never inverted; no enhancement/multiplicity tuned to hit +0.4708; nothing wired."
     }
   },
-  "scriptCommitSha": "9d62b6b13dac1e30bf49e88c653e00243cc9decd",
-  "scriptHash": "9d617e7545f0",
-  "commitSha": "ef5adc0ba41f84b6891b24107d370c0203c11fd1",
+  "scriptCommitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
+  "scriptHash": "12fda8e0f113",
+  "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009",
   "engine": "python",
-  "computedAt": "2026-12-19T11:33:23.201321+00:00",
+  "computedAt": "2027-01-02T01:05:11.469683+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

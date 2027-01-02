@@ -2,6 +2,9 @@ import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection
 import QOU.Transcendental.Nuclear.ArgUPhaseBranchSelection.PhaseSensitivityTimesFrozenDisplacement
 import QOU.Core.ImQAnchorCarrier
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Im(q) reframe of the c₃ anchor-swing, tested against #4293's proved `∂S/∂φ`
 — a single global `Im(q₀)` cannot carry the swing; per-anchor `Im(q)` fits anything
@@ -81,6 +84,8 @@ proportionality at both anchors (this is the "good news" of the reframe, and exa
 why a single `Im(q₀)` cannot explain a *swing*: the proportionality does not change
 between the anchors). -/
 theorem phaseResponse_hasDerivAt (k ε : ℝ) : HasDerivAt (phaseResponse k) k ε := by
-  simpa [phaseResponse] using (hasDerivAt_id ε).const_mul k
+  have h := (hasDerivAt_id ε).const_mul k
+  rw [mul_one] at h
+  exact h
 
 end QOU.QBeta.ImQAnchorCarrier

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T04:02:24.607553+00:00",
-  "commitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-30T22:17:29.004080+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "bare_knot_ratio_does_not_match",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 20,
+  "durationMs": 4,
   "computation": "derive-ms-md-torus-knot",
   "scriptFile": "derive_ms_md_torus_knot.py",
-  "scriptHash": "85de4dd6da94",
-  "scriptCommitSha": "736026361cb388fd6eaac4d6451e0b6f9cb30667",
+  "scriptHash": "49f9f884a258",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,12 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -56,5 +59,8 @@
     "best_torus_knot_candidate": "[5]_q·[3]_q",
     "best_torus_knot_miss_pct": "33.8415703589221861539867878301",
     "conclusion": "m_s/m_d is confinement-dressed (meson sector), not a bare-knot ratio"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates 2[3]_q[4]_q - 1 and torus-knot ratios at canonical proton pin q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -105,6 +105,7 @@ from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import sys
+from decimal import Decimal
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent          # computations/deltalambda/
@@ -169,7 +170,7 @@ def main() -> int:
     print(f"    {'k':>2} {'iso':5s} {'miss_MeV':>9s}")
     for k, (name, Z, A) in LADDER.items():
         miss[k] = modelg_miss(name, Z, A, k)
-        print(f"    {k:>2} {name:5s} {float(miss[k]):9.4f}")
+        print(f"    {k:>2} {name:5s} {Decimal(mp.nstr(miss[k], 20)):9.4f}")
 
     # cross-check against the committed R8 characterization values
     R8 = json.load(open(_HERE / "mixed-multibond-interface.witness.json"))
@@ -178,14 +179,14 @@ def main() -> int:
            3: mp.mpf(str(ch["n15_diagnostic_3a_t"]["miss_MeV"])),
            4: mp.mpf(str(ch["per_isotope"]["19F"]["miss_MeV"]))}
     max_dev = max(abs(miss[k] - ref[k]) for k in (2, 3, 4))
-    print(f"    (reproduces committed R8 misses to {float(max_dev):.2e} MeV; "
+    print(f"    (reproduces committed R8 misses to {Decimal(mp.nstr(max_dev, 20)):.2e} MeV; "
           f"7Li miss ~ 0 = Model-G closed)")
 
     # ── [1] formalize-first INTERIOR-MAXIMUM invariant (verified) ────────────
     interior_max = (miss[1] < miss[2] < miss[3]) and (miss[3] > miss[4])
     print("\n[1] INTERIOR-MAXIMUM INVARIANT (formalize-first, stated in docstring):")
-    print(f"    0 = M(1) < M(2)={float(miss[2]):.3f} < M(3)={float(miss[3]):.3f} "
-          f"> M(4)={float(miss[4]):.3f}  -> strict interior max at k=3 = A_light.")
+    print(f"    0 = M(1) < M(2)={Decimal(mp.nstr(miss[2], 20)):.3f} < M(3)={Decimal(mp.nstr(miss[3], 20)):.3f} "
+          f"> M(4)={Decimal(mp.nstr(miss[4], 20)):.3f}  -> strict interior max at k=3 = A_light.")
     print("    (P1) additive non-negative counting: V non-decreasing => V(4)>=V(3);")
     print("         target has M(4)<M(3) -> EXCLUDED (R8 cone, re-derived here).")
     print("    (P2) NEW: monotone-saturating 1 - (1-f)^P(k) is non-decreasing in k")
@@ -205,15 +206,16 @@ def main() -> int:
         V = miss[2] / S(2)
         pred = {k: V * S(k) for k in LADDER}
         a_preds.append(pred)
-        a_rows[f"f={float(f):.3f}"] = {
+        f_key = f"f={Decimal(mp.nstr(f, 20)):.3f}"
+        a_rows[f_key] = {
             "V_fit_MeV": fmt(V),
             "pred": {LADDER[k][0]: fmt(pred[k]) for k in LADDER},
             "monotone_nondecreasing": bool(all(
                 pred[k + 1] >= pred[k] - mp.mpf("1e-12") for k in (1, 2, 3))),
         }
-        print(f"    f={float(f):.3f}: V={float(V):.3f}  pred "
-              f"15N={float(pred[3]):.3f}(t8.049) 19F={float(pred[4]):.3f}(t2.679)"
-              f"  monotone-nondecr={a_rows[f'f={float(f):.3f}']['monotone_nondecreasing']}")
+        print(f"    {f_key}: V={Decimal(mp.nstr(V, 20)):.3f}  pred "
+              f"15N={Decimal(mp.nstr(pred[3], 20)):.3f}(t8.049) 19F={Decimal(mp.nstr(pred[4], 20)):.3f}(t2.679)"
+              f"  monotone-nondecr={a_rows[f_key]['monotone_nondecreasing']}")
     a_all_monotone = all(r["monotone_nondecreasing"] for r in a_rows.values())
     a_all_fail_k4 = all(p[4] > p[3] for p in a_preds)
     print("    -> every 1-prod form is monotone non-decreasing (19F pred > 15N pred),")
@@ -243,21 +245,21 @@ def main() -> int:
     peak_at_Alight = max(range(1, 6), key=lambda k: Sc(k)) == A_LIGHT
     print("\n[3] (c) RESONANCE at k=A_light  V*(k-1)(2*A_light-1-k)  "
           f"[peak k={A_LIGHT}, zeros k=1,5]:")
-    print(f"    V (fit on 11B) = {float(Vc):.4f} MeV;  shape peaks at k=A_light: "
+    print(f"    V (fit on 11B) = {Decimal(mp.nstr(Vc, 20)):.4f} MeV;  shape peaks at k=A_light: "
           f"{peak_at_Alight}")
     for k in LADDER:
         name = LADDER[k][0]
-        e = f"{float(c_err[k]) * 100:+.1f}%" if k in c_err else " (fit-anchor 0)" if k == 1 else ""
+        e = f"{Decimal(mp.nstr(c_err[k] * 100, 20)):+.1f}%" if k in c_err else " (fit-anchor 0)" if k == 1 else ""
         tag = ("  [7Li: vanishes -> closed]" if k == 1 else
                "  [11B: FIT anchor]" if k == 2 else
                f"  [{name}: OUT-OF-SAMPLE {e}]")
-        print(f"    k={k} {name:5s} pred {float(c_pred[k]):8.4f}  "
-              f"target {float(miss[k]):8.4f}{tag}")
+        print(f"    k={k} {name:5s} pred {Decimal(mp.nstr(c_pred[k], 20)):8.4f}  "
+              f"target {Decimal(mp.nstr(miss[k], 20)):8.4f}{tag}")
     c_k3_good = abs(c_err[3]) < mp.mpf("0.10")          # 15N within 10% out-of-sample
     c_k4_fail = abs(c_err[4]) > mp.mpf("0.50")          # 19F badly over-predicted
     print(f"    -> peak LOCATION (k=A_light=3) and the k=2->k=3 RISE reproduced")
-    print(f"       parameter-free; 15N magnitude out-of-sample to {float(c_err[3]) * 100:+.1f}%.")
-    print(f"       19F over-predicted {float(c_err[4]) * 100:+.0f}% — the symmetric parabola")
+    print(f"       parameter-free; 15N magnitude out-of-sample to {Decimal(mp.nstr(c_err[3] * 100, 20)):+.1f}%.")
+    print(f"       19F over-predicted {Decimal(mp.nstr(c_err[4] * 100, 20)):+.0f}% — the symmetric parabola")
     print(f"       is too SHALLOW on the descending (k>A_light) side.")
 
     # ── [4] candidate (b): parity / bar-graded decomposition ─────────────────
@@ -275,11 +277,11 @@ def main() -> int:
     even_interp_at_3 = (even[2] + even[4]) / 2
     odd_enh = odd[3] - even_interp_at_3
     print("\n[4] (b) PARITY / bar-graded decomposition:")
-    print(f"    even k: 11B(k=2)={float(even[2]):.3f} -> 19F(k=4)={float(even[4]):.3f} "
-          f"(ratio {float(even_ratio):.3f}) -> DECAYS: {even_decays}")
-    print(f"    odd  k: 7Li(k=1)={float(odd[1]):.3f}, 15N(k=3)={float(odd[3]):.3f} "
-          f"-> k=3 sits {float(odd_enh):+.3f} MeV ABOVE the even-neighbour mean "
-          f"{float(even_interp_at_3):.3f}")
+    print(f"    even k: 11B(k=2)={Decimal(mp.nstr(even[2], 20)):.3f} -> 19F(k=4)={Decimal(mp.nstr(even[4], 20)):.3f} "
+          f"(ratio {Decimal(mp.nstr(even_ratio, 20)):.3f}) -> DECAYS: {even_decays}")
+    print(f"    odd  k: 7Li(k=1)={Decimal(mp.nstr(odd[1], 20)):.3f}, 15N(k=3)={Decimal(mp.nstr(odd[3], 20)):.3f} "
+          f"-> k=3 sits {Decimal(mp.nstr(odd_enh, 20)):+.3f} MeV ABOVE the even-neighbour mean "
+          f"{Decimal(mp.nstr(even_interp_at_3, 20)):.3f}")
     print(f"    -> the even sublattice is itself a DECAYING (sub-additive) channel;")
     print(f"       the odd-k=3 peak is an ENHANCEMENT on top of it.  A bar-parity")
     print(f"       (even->Vol/mass, odd->decay) grading is INDICATED — it supplies")
@@ -312,8 +314,8 @@ def main() -> int:
             "resid_over_B_AME_after_rule": fmt(resid_b),  # unchanged
         }
         print(f"    {iso:4s} A_light={A_l} m={m} gate={'ON ' if gated else 'off'}"
-              f" -> channel {0.0:.1f} MeV; resid unchanged "
-              f"{float(resid_b) * 100:+.2f}% of B")
+              f" -> channel 0.0 MeV; resid unchanged "
+              f"{Decimal(mp.nstr(resid_b * 100, 20)):+.2f}% of B")
     six_disjoint = all(not r["shared_channel_applies"] for r in six_rows.values())
     six_survive = all(abs(v) < mp.mpf("0.005")
                       for v in six_resids.values())

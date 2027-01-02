@@ -1,5 +1,8 @@
 import QOU.Core.KashaevHermitianCertificate
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The reflection identity for `⟨4₁⟩_N` and the bound `N² + (N-1)²` (bean `qou-pc7n`, stage 2)
 
@@ -129,13 +132,13 @@ theorem kashaev_ge_sq_add_sq {n : ℕ} (hn : 1 ≤ n) {q : F} (hμ : IsPrimitive
     rw [h2S, hhalf]; ring
   have hle := single_le_sum (f := fun k => if 2 * k < n then h k else 0)
     (s := range (n + 1)) (fun k _ => by
-      dsimp only
+      (try dsimp only)
       split_ifs
       · exact star_mul_self_nonneg _
       · exact le_rfl) (mem_range.2 (Nat.succ_pos n))
   simp only [Nat.mul_zero, if_pos (show 0 < n from hn), hh0] at hle
   rw [hS, pow_two N]
-  exact add_le_add_left hle _
+  exact add_le_add_right hle _
 
 end Bound
 

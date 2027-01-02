@@ -18,10 +18,10 @@ variable {Γ Γ' A F : Type} [Group Γ] [Group Γ'] [NormedRing A] [NormedAddCom
   [NormedSpace ℝ F] (f : Γ →* Aˣ) (f' : Γ' →* Aˣ) {α : Γ' →* Γ} {g : Aˣ}
 
 theorem res_coeffRepOneIso (h : ∀ γ, g * f (α γ) = f' γ * g) :
-    (Action.res _ α).map (coeffRepOneIso (F := F) f).hom ≫ groupCohomology.trivialRes ℝ α F =
+    (Rep.resFunctor α).map (coeffRepOneIso (F := F) f).hom ≫ groupCohomology.trivialRes ℝ α F =
       SmoothAction.coeffMap (1 : Aˣ →* (F →L[ℝ] F)) h ≫ (coeffRepOneIso f').hom := by
-  refine Action.hom_ext _ _ (ModuleCat.hom_ext (LinearMap.ext fun (v : F) => ?_))
-  exact (coeffRepOneIso_hom_apply f v).trans ((congrArg (coeffRepOneIso f').hom.hom.hom
+  refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun (v : F) => ?_))
+  exact (coeffRepOneIso_hom_apply f v).trans ((congrArg (coeffRepOneIso f').hom.hom
     (coeffMap_one_apply f f' h v)).trans (coeffRepOneIso_hom_apply f' v)).symm
 
 end Coefficients

@@ -6,6 +6,9 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Algebra.Ring.Subring.Basic
 import Mathlib.Algebra.BigOperators.Fin
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 
 /-!
 # Furey superalgebra (2505.07923), part 1: operator products and the five cleared idempotents
@@ -178,7 +181,10 @@ theorem QP_rel {A : Type*} [Ring A] (u v w : A) (hu : u * u = 1) (hv : v * v = 1
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hy
     rcases hx with rfl | rfl | rfl <;> rcases hy with rfl | rfl | rfl <;>
       first | rfl | exact huv | exact huv.symm | exact huw | exact huw.symm | exact hvw | exact hvw.symm
-  letI : CommRing (Subring.closure ({u, v, w} : Set A)) := Subring.closureCommRingOfComm hc
+  letI : CommRing (Subring.closure ({u, v, w} : Set A)) :=
+    { (inferInstance : Ring (Subring.closure ({u, v, w} : Set A))) with
+      mul_comm := (Subring.isMulCommutative_closure (s := ({u, v, w} : Set A))
+        fun x hx y hy _ => hc x hx y hy).is_comm.comm }
   let U : Subring.closure ({u, v, w} : Set A) := ⟨u, Subring.subset_closure (by simp)⟩
   let V : Subring.closure ({u, v, w} : Set A) := ⟨v, Subring.subset_closure (by simp)⟩
   let W : Subring.closure ({u, v, w} : Set A) := ⟨w, Subring.subset_closure (by simp)⟩

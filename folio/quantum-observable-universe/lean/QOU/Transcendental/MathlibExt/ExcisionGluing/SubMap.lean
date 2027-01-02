@@ -27,10 +27,11 @@ abbrev restrict (f : X ⟶ Y) (V : Set Y) : of (f ⁻¹' V) ⟶ of V :=
 
 /-- The singular set of a member of a family, in the small simplices. -/
 noncomputable def toSmall {𝒰 : Set (Set X)} {U : Set X} (hU : U ∈ 𝒰) : toSSet.obj (of U) ⟶ (small 𝒰).toSSet where
-  app m s := ⟨(toSSet.map (subι U)).app m s, U, hU, by
+  app m := TypeCat.ofHom fun s => ⟨(toSSet.map (subι U)).app m s, U, hU, by
     rintro _ ⟨p, rfl⟩; exact (toSSetObjEquiv (of U) m s p).2⟩
   naturality m m' θ := by
-    funext s
-    exact Subtype.ext (congrFun ((toSSet.map (subι U)).naturality θ) s)
+    refine ConcreteCategory.hom_ext _ _ fun s => ?_
+    apply Subtype.ext
+    exact ConcreteCategory.congr_hom ((toSSet.map (subι U)).naturality θ) s
 
 end TopCat

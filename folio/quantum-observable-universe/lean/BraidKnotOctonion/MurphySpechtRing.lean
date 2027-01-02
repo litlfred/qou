@@ -8,6 +8,9 @@ import BraidKnotOctonion.SeminormalIrreducibles
 import BraidKnotOctonion.HeckeSemisimpleCriterion
 import BraidKnotOctonion.Sl3FaithfulAnyRing
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Murphy cell module `S^λ` is the seminormal module `S(λ')`, over a ring
 
@@ -55,13 +58,13 @@ include hqi hgu in
 /-- **`a(d) + qi` is a unit for `d ≠ −1`.** At `d = 0` it is `qi`; otherwise it is
 `q (1 − q^{−2d−2}) / (1 − q^{−2d})`. -/
 theorem isUnit_param_add {d : ℤ} (hd : d ≠ -1) : IsUnit (seminormalParam q d + qi) := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := GenericParameter.inverse_eq_of_mul_eq_one hqi
   by_cases h0 : d = 0
   · subst h0
     simp only [seminormalParam, mul_zero, GenericParameter.rzpow_zero, sub_self,
       Ring.inverse_zero, zero_add]
-    exact isUnit_of_mul_eq_one qi q (by rw [mul_comm]; exact hqi)
+    exact IsUnit.of_mul_eq_one (a := qi) q (by rw [mul_comm]; exact hqi)
   set A := GenericParameter.rzpow q (-2 * d)
   set B := GenericParameter.rzpow q (-2 * d - 2)
   have hu : IsUnit (1 - A) := hgu (-2 * d) (by omega)
@@ -77,7 +80,7 @@ theorem isUnit_param_add {d : ℤ} (hd : d ≠ -1) : IsUnit (seminormalParam q d
     simp only [seminormalParam, hinv]
     linear_combination (-(w * q * B)) * hqi - qi * huw - (w * qi) * hA
   rw [he]
-  exact ((isUnit_of_mul_eq_one w (1 - A) (by rw [mul_comm]; exact huw)).mul hq).mul hv
+  exact ((IsUnit.of_mul_eq_one (a := w) (1 - A) (by rw [mul_comm]; exact huw)).mul hq).mul hv
 
 include hqi hgu in
 theorem hnzd : ∀ d : ℤ, d ≠ -1 → ∀ x : R, (seminormalParam q d - (-qi)) * x = 0 → x = 0 :=
@@ -129,7 +132,7 @@ theorem idealAbove_smul [DecidableEq R] {y : QOU.Hecke.IwahoriHecke R (qi ^ 2) n
   rw [smul_def]
   change seminormalRepEndOf q qi hqi hgu n (card_transpose_shape p)
     ((Sl3AltIwahori.toIwahoriSq R n hqi).symm y) v = 0
-  simp [seminormalRepEndOf, h0]
+  simp [seminormalRepEndOf, h0, LinearMap.zero_apply]
 
 /-! ### The vector of the column-reading tableau -/
 
@@ -144,13 +147,13 @@ theorem σ_smul_f₀ [DecidableEq R] (i : Fin n)
       = (rowComp (MurphyCellular.shape p).1 (MurphyCellular.shape p).2).index i.succ) :
     QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) n i • f₀ q qi hqi hgu p
       = (qi ^ 2) • f₀ q qi hqi hgu p := by
-  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
   have hinv : Ring.inverse q = qi := GenericParameter.inverse_eq_of_mul_eq_one hqi
   have hb' : compBlk (rowComp (MurphyCellular.shape p).1 (MurphyCellular.shape p).2) ((i : ℕ) + 1)
       = compBlk (rowComp (MurphyCellular.shape p).1 (MurphyCellular.shape p).2) ((i : ℕ) + 1 + 1) := by
     unfold compBlk
     rw [dif_pos (by omega), dif_pos (by omega)]
-    exact congrArg Fin.val (by simpa [Fin.castSucc, Fin.succ] using hb)
+    exact congrArg Fin.val (by simpa [Fin.castSucc, Fin.succ, Fin.castAdd, Fin.castLE] using hb)
   have hN := card_transpose_shape p
   have hg := QOU.BraidKnot.SeminormalColumnReading.genMat_mulVec_single_colReading
     (MurphyCellular.shape p).1 (MurphyCellular.shape p).2 q (k := (i : ℕ) + 1) (by omega) (by have := i.isLt; omega) hb'

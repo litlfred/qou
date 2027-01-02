@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prose-knot-periodic-table",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:knot-periodic-table",
+  "kind": "prose",
+  "title": "Knot-periodic table of the elements",
+  "uses": [
+    "papers/meqou-standard-model/blocks/lem-pair-skein-mass-formula",
+    "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link",
+    "papers/meqou-standard-model/blocks/rem-fermion-boson-weight",
+    "papers/meqou-empirics/blocks/prop-shell-structure-eigenvalues",
+    "papers/meqou-geometry-and-mass/blocks/thm-generation-completeness",
+    "papers/meqou-foundations/blocks/rem-knot-exhaustiveness"
+  ],
+  "tags": [
+    "knot",
+    "periodic-table",
+    "mass",
+    "generation",
+    "torus-knot",
+    "proton",
+    "neutron",
+    "transfer-matrix",
+    "skein-polynomial",
+    "appendix",
+    "fermion",
+    "boson"
+  ],
+  "text": "knot-periodic-table.md",
+  "provenance": "authored"
+}

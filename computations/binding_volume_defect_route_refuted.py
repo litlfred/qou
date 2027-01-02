@@ -83,8 +83,8 @@ def main() -> int:
         B_pred = prefactor * dVol
         over = B_pred / mp.mpf(B)
         overs.append(over)
-        print(f"  {name:<5}{float(dVol):>9.2f}{float(dVol/vi):>10.2f}{float(B_pred):>14.0f}"
-              f"{float(mp.mpf(B)):>10.2f}{float(over):>9.0f}×")
+        print(f"  {name:<5}{mp.nstr(dVol, 5):>9}{mp.nstr(dVol / vi, 5):>10}{mp.nstr(B_pred, 6):>14}"
+              f"{mp.nstr(mp.mpf(B), 6):>10}{mp.nstr(over, 4):>9}×")
     print(f"\n  ⇒ ΔVol/Vol = O(1) (1.65–3.0), NOT O(ℏ_q²) ⇒ B_pred ~ GeV, overpredicts by ~1/ℏ_q².")
     print("    Binding is NOT a mass-scale hyperbolic-volume defect. REFUTED (scope-a).")
     print("\n### Consequence for qou-brng:")

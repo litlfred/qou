@@ -164,7 +164,7 @@ theorem xComp_eq_add (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfCom
     simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢
     refine ⟨mul_mem hw.1 hsw, ?_⟩
     rw [mul_sw_castSucc, mul_sw_succ]
-    exact lt_of_le_of_ne (not_lt.1 hw.2) fun h => (Fin.castSucc_lt_succ i).ne (w.injective h).symm
+    exact lt_of_le_of_ne (not_lt.1 hw.2) fun h => (Fin.castSucc_lt_succ (i := i)).ne (w.injective h).symm
   · intro w hw
     simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and] at hw ⊢
     refine ⟨mul_mem hw.1 hsw, ?_⟩
@@ -176,7 +176,7 @@ theorem xComp_eq_add (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfCom
     simp only [hS, Finset.mem_filter, Finset.mem_univ, true_and] at hw
     rw [σ_mul_Tw_of_lt K q n i (w * sw i), mul_sw_sw]
     rw [mul_sw_castSucc, mul_sw_succ]
-    exact lt_of_le_of_ne (not_lt.1 hw.2) fun h => (Fin.castSucc_lt_succ i).ne (w.injective h).symm
+    exact lt_of_le_of_ne (not_lt.1 hw.2) fun h => (Fin.castSucc_lt_succ (i := i)).ne (w.injective h).symm
 
 theorem rows_of_half : ∀ (l : List ℕ) (p : ℕ) (u : List ℕ → K),
     (∀ k i, i + 1 < l.getD k 0 → Half q (p + (l.take k).sum + i) u) → Rows q p l u
@@ -353,7 +353,7 @@ theorem rowLens_getD (μ : YoungDiagram) (i : ℕ) : μ.rowLens.getD i 0 = μ.ro
     exact h (YoungDiagram.mem_iff_lt_colLen.1 this)
 
 theorem rowLens_pairwise (μ : YoungDiagram) : μ.rowLens.Pairwise (· ≥ ·) :=
-  μ.rowLens_sorted
+  μ.rowLens_sorted.pairwise
 
 variable {K q}
 

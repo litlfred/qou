@@ -43,7 +43,7 @@ theorem abs_trapezoid_sub_integral_log_two_sin_le {a b M : ℝ}
   · intro x hx
     have hs : 0 < Real.sin x := hmem x hx
     exact (continuousWithinAt_const.div
-      ((Real.continuous_sin.continuousWithinAt).pow 2) (by positivity)).neg
+      ((Real.continuous_sin.continuousWithinAt).pow 2) (pow_ne_zero 2 hs.ne')).neg
   · intro x hx
     have hs : 0 < Real.sin x := hmem x hx
     have : (0 : ℝ) < 1 / Real.sin x ^ 2 := by positivity

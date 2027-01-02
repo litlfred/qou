@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-lithium-six-halo-binds-less",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lithium-six-halo-binds-less",
+  "kind": "proposition",
+  "title": "The alpha-plus-deuteron shape of lithium-6 is not the shape of greatest binding",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-alpha-cluster-dumbbell-and-halo-geometry"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-lithium-six-halo-binds-less"
+  ],
+  "tags": [
+    "lithium-6",
+    "fcc-lattice",
+    "binding-energy",
+    "model-choice"
+  ],
+  "leanRef": "qou:QOU.Nuclear.LithiumSixGeometryEnergy.halo_shape_and_binding",
+  "text": "lithium-six-halo-binds-less.md",
+  "provenance": "authored"
+}

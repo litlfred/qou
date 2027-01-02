@@ -41,6 +41,6 @@ theorem isGluing_small (U V : Set X) :
       ConcreteCategory.congr_hom (congrArg ULift.down (congrArg Subtype.val h)) t
     refine ⟨toSing (ofHom ⟨fun t => ⟨a t, (a t).2, h' t ▸ (b t).2⟩,
       (continuous_subtype_val.comp a.hom.continuous).subtype_mk _⟩), rfl, ?_⟩
-    exact ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext fun t => Subtype.ext (h' t)))
+    exact ULift.ext (TopCat.hom_ext (ContinuousMap.ext fun t => Subtype.ext (h' t)))
 
 end TopCat

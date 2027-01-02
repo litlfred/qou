@@ -31,7 +31,7 @@ theorem mean_twist_chi (hst : s.Coprime t) (hn : 0 < n) (hn' : n < s) (hm : 0 < 
   have h5 : ((2 * s * t * r.den : ℕ) : ℤ) ∣ e ^ 2 - 1 :=
     (Dvd.intro (2 : ℤ) (by push_cast; ring)).trans h3
   have hr : (r : ℂ) * r.den = r.num := by exact_mod_cast Rat.mul_den_eq_num r
-  refine sum_eq_zero_of_flip (fun _ => (self_eq_neg ℂ ℂ).1) hP (F := twist (chi ℂ s t n m) r)
+  refine sum_eq_zero_of_flip (fun (x : ℂ) => (self_eq_neg (a := x)).1) hP (F := twist (chi ℂ s t n m) r)
       (fun k j => ?_) h5 fun k => ?_
   · rw [twist, twist, show k + ((2 * s * t * r.den : ℕ) : ℤ) * j =
       k + (2 * s * t : ℕ) * (r.den * j) by push_cast; ring, chi_add_mul]

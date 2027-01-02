@@ -78,7 +78,7 @@ theorem exists_angle_le {K c : ℝ} (hc : 0 < c) (hK : 0 ≤ K) (L₀ : ℝ) :
     by_cases hs : s ∈ Icc 0 L
     · rw [indicator_of_mem hs, indicator_of_mem]
       exact ⟨by linarith [hs.1, hs₀.2], by linarith [hs.2, hs₀.1]⟩
-    · rw [indicator_of_notMem hs]; exact zero_le _
+    · rw [indicator_of_notMem hs]; exact zero_le
   calc _ ≤ ∫⁻ s in Icc 0 L, (ENNReal.ofReal (16 * K / c) * ψ (s - s₀) +
         ENNReal.ofReal (64 * K ^ 2 / c ^ 2) + ENNReal.ofReal (√(c / 4))⁻¹ * φ (s - s₀)) :=
         lintegral_mono_ae ((ae_restrict_iff' measurableSet_Icc).2
@@ -91,7 +91,7 @@ theorem exists_angle_le {K c : ℝ} (hc : 0 < c) (hK : 0 ≤ K) (L₀ : ℝ) :
         rw [lintegral_add_left ((m1.const_mul _).add_const _), lintegral_add_left (m1.const_mul _),
           lintegral_const_mul _ m1, lintegral_const_mul _ m2, setLIntegral_const]
     _ ≤ _ := by
-        have := measure_mono (μ := volume) (Icc_subset_Icc_right (a := (0 : ℝ)) hL)
-        gcongr
+        have := measure_mono (μ := volume) (Icc_subset_Icc_right hL : Icc (0 : ℝ) L ⊆ Icc 0 L₀)
+        exact add_le_add (add_le_add (by gcongr) (by gcongr)) (by gcongr)
 
 end MathlibExt.KhesinClosed

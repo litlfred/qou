@@ -1692,14 +1692,14 @@ noncomputable def seminormalRepOf (qi : K) (hqi : q * qi = 1) (hq2 : GenericPara
     Hecke K q qi n →ₐ[K] Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K :=
   Hecke.lift K q qi n (seminormalGen q n hN)
     (fun i => by
-      have hq0 : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+      have hq0 : IsUnit q := IsUnit.of_mul_eq_one (a := q) qi hqi
       rw [hqi, one_smul, ← GenericParameter.inverse_eq_of_mul_eq_one hqi]
       exact genMat_quadratic_of_isUnit q hq0 hq2 _ _ _)
     (fun i hi => by
       have h : (seminormalGen q n hN ⟨(i : ℕ) + 1, hi⟩)
           = genMat q ((i : ℕ) + 1 + 1) (by omega) (by omega) := rfl
       rw [h]
-      exact genMat_braid_of_isUnit q (isUnit_of_mul_eq_one q qi hqi) hq2 _ _ _ _ _)
+      exact genMat_braid_of_isUnit q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 _ _ _ _ _)
     (fun i j hij => by
       refine genMat_far_comm q _ _ _ _ ?_
       have := i.isLt; have := j.isLt

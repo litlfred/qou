@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-knot-eigenbasis-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:knot-eigenbasis-intro",
+  "kind": "prose",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-markov-theorem",
+    "papers/meqou-foundations/blocks/thm-jones-markov-trace"
+  ],
+  "text": "knot-eigenbasis-intro.md",
+  "provenance": "authored"
+}

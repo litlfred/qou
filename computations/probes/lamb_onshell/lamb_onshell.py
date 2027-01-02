@@ -14,8 +14,14 @@ Objects (all on shell):
 """
 import json
 import sys
-from math import prod
 from pathlib import Path
+
+
+def prod(xs):
+    r = 1
+    for x in xs:
+        r *= x
+    return r
 
 import sympy as sp
 from sympy import QQ, Rational as Q
@@ -520,6 +526,14 @@ def main():
             "note": "only if F2 = alpha/2pi is put in by hand: 11/24 + (3/4)(1/2) = 5/6"},
     }
     W.update({"q0Anchor": "independent", "q0AnchorReason": 'QED bound-state constant in exact sympy rationals (units m = 1, per alpha/pi); no q_0 is read'})
+    W.setdefault("scriptFile", Path(__file__).name)
+    for _anc in Path(__file__).resolve().parents:
+        if (_anc / "tools" / "qou-substrate" / "python").is_dir():
+            if str(_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+                sys.path.insert(0, str(_anc / "tools" / "qou-substrate" / "python"))
+            break
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(W, script_path=__file__, engine="sympy", q0_anchor=False)
     (OUT / "lamb-onshell.witness.json").write_text(json.dumps(W, indent=1, default=str) + "\n")
     print("written", flush=True)
 

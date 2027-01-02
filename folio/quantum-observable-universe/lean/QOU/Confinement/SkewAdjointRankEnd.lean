@@ -28,6 +28,8 @@ Tier: proved.
 
 namespace QOU.Atomicity.SkewAdjointRank
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 universe u
 
 open Module LieAlgebra LieSubalgebra LinearMap.BilinForm
@@ -267,7 +269,7 @@ theorem finrank_le_two_mul_rank_of_card {c : K} (hc : c * c = 1)
   have hux : IsUnit (x : Module.End K V) := by
     rw [LinearMap.polyCharpoly_coeff_eval] at hx
     rw [LinearMap.isUnit_iff_isUnit_det, LinearMap.det_eq_sign_charpoly_coeff, isUnit_iff_ne_zero]
-    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (by simpa [incl] using hx)
+    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (by simp only [incl] at hx; exact hx)
   rw [← (LieAlgebra.isRegular_iff_finrank_engel_eq_rank K x).mp hreg]
   exact finrank_le_two_mul_finrank_engel (hB := hB) hc hsym x hux h2
 
@@ -297,7 +299,7 @@ theorem finrank_le_two_mul_rank [Infinite K] {c : K} (hc : c * c = 1)
   have hux : IsUnit (x : Module.End K V) := by
     rw [LinearMap.polyCharpoly_coeff_eval] at hx
     rw [LinearMap.isUnit_iff_isUnit_det, LinearMap.det_eq_sign_charpoly_coeff, isUnit_iff_ne_zero]
-    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (by simpa [incl] using hx)
+    exact mul_ne_zero (pow_ne_zero _ (neg_ne_zero.mpr one_ne_zero)) (by simp only [incl] at hx; exact hx)
   rw [← (LieAlgebra.isRegular_iff_finrank_engel_eq_rank K x).mp hreg]
   exact finrank_le_two_mul_finrank_engel (hB := hB) hc hsym x hux h2
 

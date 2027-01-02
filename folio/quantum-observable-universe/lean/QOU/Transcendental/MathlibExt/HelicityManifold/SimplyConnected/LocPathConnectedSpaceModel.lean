@@ -21,8 +21,8 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E3 H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 /-- A model with corners has small path connected sets. -/
-lemma locPathConnectedSpace_model (I : ModelWithCorners ℝ E3 H) : LocPathConnectedSpace H := by
-  haveI : LocPathConnectedSpace (range I) := I.convex_range.locPathConnectedSpace
+lemma locPathConnectedSpace_model (I : ModelWithCorners ℝ E3 H) : LocallyPathConnectedSpace H := by
+  haveI : LocallyPathConnectedSpace (range I) := I.convex_range.locPathConnectedSpace
   exact I.isClosedEmbedding.toIsEmbedding.toHomeomorph.isOpenEmbedding.locPathConnectedSpace
 
 end

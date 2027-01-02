@@ -1,8 +1,8 @@
 {
   "engine": "python-flint",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-27T14:11:14.577323+00:00",
-  "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+  "computedAt": "2026-12-29T18:11:52.412836+00:00",
+  "commitSha": "5441b379a514fc2ec2a4da7bbdbe5c1481c34a38",
   "assertions": [
     {
       "name": "sympy_stage_t2_polynomial_identities_exact",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 103,
+  "durationMs": 166,
   "computation": "qou-substrate-electroweak-continuum-bridge",
   "scriptFile": "qou_substrate_electroweak_continuum_bridge_probe.py",
-  "scriptHash": "d2db32e2e86c",
-  "scriptCommitSha": "dcdbee963aa06ae746ee8c335b6e2aa2a08830a0",
+  "scriptHash": "e709f57919a0",
+  "scriptCommitSha": "1d48b54ccefd1c9e62d968afee6370a10c35c307",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -270,8 +270,8 @@
         "ref": "PDG 2024 (ex-CDF II)"
       },
       "MZ_exp_LEP_GeV": {
-        "value": "91.1876",
-        "unc": "0.0021",
+        "value": "91.1880",
+        "unc": "0.0020",
         "ref": "LEP / PDG 2024"
       },
       "m_H_PDG2024_GeV": {

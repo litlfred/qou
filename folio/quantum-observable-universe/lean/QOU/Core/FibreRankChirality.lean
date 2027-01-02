@@ -4,16 +4,16 @@ import MathlibExt.FibreBraidingRankOne
 /-!
 # Two-strand chirality excludes fibre rank one: N46 from the axioms
 
-Condition 5 of the quantum observable universe asks for local two-strand chirality,
+Axiom W3 of the quantum observable universe asks for local two-strand chirality,
 `τ(β_{V,V}) ≠ τ(β_{V,V}⁻¹)`. A rank-one fibre cannot satisfy it: in rank one the snake identity
 makes `τ(ev)` a unit scalar, and the hexagon with naturality of `β` against `ev` forces
 `τ(β_{V,V})² = id` (`MathlibExt.FibreLoopScalar.map_braiding_hom_eq_inv_of_rank_one`).
 
-With condition 3(b) (`n ≤ 2`, `QuantumObservableUniverse.fibreRank_le_two`) and the volume form
+With axiom N0 (`n ≤ 2`, `QuantumObservableUniverse.fibreRank_le_two`) and the volume form
 (`n ≠ 0`, `QuantumObservableUniverse.fibreRank_ne_zero`), chirality gives `n = 2`
 (`QuantumObservableUniverse.fibreRank_eq_two_of_chiral`) and co-amenability
 (`QuantumObservableUniverse.coamenable_of_chiral`). Chirality is stated as a hypothesis because the
-Lean structure does not yet carry condition 5's chirality clause; it is an axiom of the paper, so
+Lean structure does not yet carry axiom W3's chirality clause; it is an axiom of the paper, so
 nothing beyond the stated axioms is used. This replaces the loop-scalar hypothesis of
 `FibreRankLoopScalar`.
 
@@ -31,7 +31,7 @@ universe u v w
 
 variable {R : Type w} [CommRing R]
 
-/-- **Two-strand chirality** (condition 5): the transcribed braiding on `V ⊗ V` differs from its
+/-- **Two-strand chirality** (axiom W3): the transcribed braiding on `V ⊗ V` differs from its
 inverse. -/
 def QuantumObservableUniverse.TwoStrandChiral (Q : QuantumObservableUniverse.{u, v, w} R) : Prop :=
   letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst
@@ -53,7 +53,7 @@ theorem QuantumObservableUniverse.fibreRank_ne_one_of_chiral
   letI := Q.catInst; letI := Q.monInst; letI := Q.braidedInst; letI := Q.fibreMonoidal
   exact hχ (map_braiding_hom_eq_inv_of_rank_one Q.fibreFunctor Q.coform _ Q.coform_snake_left b)
 
-/-- **N46 from the axioms: the fibre rank is two.** Condition 3(b) gives `n ≤ 2`, the volume form
+/-- **N46 from the axioms: the fibre rank is two.** Axiom N0 gives `n ≤ 2`, the volume form
 `n ≠ 0`, two-strand chirality `n ≠ 1`. -/
 theorem QuantumObservableUniverse.fibreRank_eq_two_of_chiral
     (Q : QuantumObservableUniverse.{u, v, w} R) (hχ : Q.TwoStrandChiral) {n : ℕ}

@@ -53,6 +53,7 @@ y_λ from chi-*-at-q0-50dps, θ_λ/r_λ from the Reeb decomposition, ρ from
 Emits: binding-a3plus-joint-ji-combiner.witness.json
 """
 from __future__ import annotations
+from decimal import Decimal
 import json
 import sys
 import warnings
@@ -66,6 +67,10 @@ import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps(85)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from experimental_constants import M_E_MEV as M_E_MEV_F  # noqa: E402
 from codata_constants import (  # noqa: E402
@@ -300,7 +305,7 @@ if "3He" in per_atom_combined:
         "he3_baseline_sum_reproduces_full_theta_assembly",
         computed=fmt(he3_base),
         expected=fmt(he3_asm),
-        tolerance=0.01,
+        tolerance="0.01",
         source="baseline Σ y·dim·|Δθ| for ³He must match "
                "binding-a3plus-full-theta-assembly.witness.json "
                "data.per_atom_sums.3He — read check.",
@@ -312,10 +317,10 @@ if "3He" in comparison["rho_v2_mu_0"]["per_atom"]:
         "he3_joint_vs_baseline_recorded",
         computed=fmt(mp.mpf(he3["joint_rel_err"]) * 100),
         expected=fmt(mp.mpf(he3["baseline_rel_err"]) * 100),
-        tolerance=1e9,  # informational: record both, never gate
+        tolerance=10**9,  # informational: record both, never gate
         source=(f"³He μ₀·Vol joint rel_err = "
-                f"{float(mp.mpf(he3['joint_rel_err']))*100:.1f}% vs baseline "
-                f"{float(mp.mpf(he3['baseline_rel_err']))*100:.1f}%; "
+                f"{_d(mp.mpf(he3['joint_rel_err']) * 100):.1f}% vs baseline "
+                f"{_d(mp.mpf(he3['baseline_rel_err']) * 100):.1f}%; "
                 f"joint_closer={he3['joint_closer']}."),
     )
 out_path = wb.save()
@@ -324,23 +329,23 @@ out_path = wb.save()
 print("=" * 74)
 print(" A≥3 binding — joint J⊕I (rotation⊕growth) combiner probe")
 print("=" * 74)
-print(f"  q_0={float(q_0):.6f}  ℏ_q={float(hbar_q):.6f}  "
-      f"m_e={float(M_E_MEV):.6f}  μ₀={float(mu_0):.6f} MeV\n")
+print(f"  q_0={_d(q_0):.6f}  ℏ_q={_d(hbar_q):.6f}  "
+      f"m_e={_d(M_E_MEV):.6f}  μ₀={_d(mu_0):.6f} MeV\n")
 print("  Per-atom S (baseline Σ|Δθ| vs joint |Σ(z_a−z_f)|, "
       "rot/growth partial mods):")
 for atom in ATOMS_FOR_ASSEMBLY:
     c = per_atom_combined[atom]
-    print(f"    {atom:>4s}  baseline={float(mp.mpf(c['baseline_sum_y_dim_abs_dtheta'])):>10.4f}"
-          f"  joint={float(mp.mpf(c['joint_S_mod'])):>12.4f}"
-          f"  (rot={float(mp.mpf(c['joint_rot_mod'])):>9.4f}"
-          f"  grow={float(mp.mpf(c['joint_grow_mod'])):>12.4f})")
+    print(f"    {atom:>4s}  baseline={_d(mp.mpf(c['baseline_sum_y_dim_abs_dtheta'])):>10.4f}"
+          f"  joint={_d(mp.mpf(c['joint_S_mod'])):>12.4f}"
+          f"  (rot={_d(mp.mpf(c['joint_rot_mod'])):>9.4f}"
+          f"  grow={_d(mp.mpf(c['joint_grow_mod'])):>12.4f})")
 print()
 print("  Volume-scaled rel_err — baseline vs joint (ρ = μ₀):")
 print(f"    {'atom':>4s}  {'baseline':>12s}  {'joint':>12s}  closer?")
 for atom in ATOMS_FOR_ASSEMBLY:
     pa = comparison["rho_v2_mu_0"]["per_atom"].get(atom)
     if pa:
-        print(f"    {atom:>4s}  {float(mp.mpf(pa['baseline_rel_err']))*100:>+11.1f}%"
-              f"  {float(mp.mpf(pa['joint_rel_err']))*100:>+11.1f}%"
+        print(f"    {atom:>4s}  {_d(mp.mpf(pa['baseline_rel_err']) * 100):>+11.1f}%"
+              f"  {_d(mp.mpf(pa['joint_rel_err']) * 100):>+11.1f}%"
               f"  {'YES' if pa['joint_closer'] else 'no'}")
 print(f"\n  Witness: {out_path}")

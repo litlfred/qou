@@ -30,11 +30,11 @@ theorem kashaevSurreal_volume_transcendental_of_gpc
     [GrothendieckPeriodConjecture ℝ
       (qouFourKnotMotiveWitness Real.pi (vol k41) catalanG (vol k52))] :
     Transcendental ℚ
-      (standardPart (2 * SurrealField.ofReal Real.pi * kashaevLogModulus k41 / omegaSurreal K)) ∧
+      (standardPart (2 * SurrealField.ofReal (K := K) Real.pi * kashaevLogModulus k41 / omegaSurreal K)) ∧
     Irrational
-      (standardPart (2 * SurrealField.ofReal Real.pi * kashaevLogModulus k41 / omegaSurreal K)) ∧
+      (standardPart (2 * SurrealField.ofReal (K := K) Real.pi * kashaevLogModulus k41 / omegaSurreal K)) ∧
     Transcendental ℚ
-      (standardPart (2 * SurrealField.ofReal Real.pi * kashaevLogModulus k52 / omegaSurreal K)) := by
+      (standardPart (2 * SurrealField.ofReal (K := K) Real.pi * kashaevLogModulus k52 / omegaSurreal K)) := by
   obtain ⟨_, _, h41, _, h52⟩ :=
     gpc_four_knot_periods_independent_and_transcendental Real.pi (vol k41) catalanG (vol k52)
   rw [hk.st_volume_eq_asymptotic k41, hk.st_volume_eq_asymptotic k52]

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/braids-and-knots/bruhat-order-by-ranks",
+    "path": "folio/meqou-foundations/braids-and-knots/bruhat-order-by-ranks"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "835dc6772195",
+          "ts": "154b3d0a9a96",
+          "lean": "f2ae3736d1e6",
+          "lean_statement": "e0c43a95a981"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0cf45922194284d2723299ad43cc5d6fc64118d9",
+        "evidence": "Independent reader, 2027-01-02, compared statement and proof with the Lean source and recomputed the examples. Agrees with rk_le_of_bruhatLe, bruhatLe_of_rk_le, bruhatLe_iff_reflLe. Corrected after review: independence of the reduced word, the sentence on flags. The corrected sentences were not read again by the reviewer."
+      }
+    ]
+  }
+}

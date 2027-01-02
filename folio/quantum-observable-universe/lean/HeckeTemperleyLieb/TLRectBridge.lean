@@ -47,12 +47,13 @@ theorem dg_comp0 {a b c : ℕ} {d1 : TLDiagram a b} {d2 : TLDiagram b c} {e : TL
   rw [dg_comp h, pow_zero, one_smul]
 
 /-- Each generator diagram is in the image of the bridge: it is `toEnd eᵢ`. -/
-theorem Uh_mem (n i : ℕ) (h : i + 1 < n + 1) : Uh (δ := δ) (n + 1) i h ∈ (toEnd δ n).range :=
+theorem Uh_mem (n i : ℕ) (h : i + 1 < n + 1) :
+    End.of (Uh (δ := δ) (n + 1) i h) ∈ (toEnd δ n).range :=
   ⟨e K δ adjFin ⟨i, by omega⟩, toEnd_e δ n ⟨i, by omega⟩⟩
 
 /-- The image of the bridge is closed under composition (`f ≫ g = g * f` in `End`). -/
-theorem comp_mem {n : ℕ} {f g : End (obj δ (n + 1))} (hf : f ∈ (toEnd δ n).range)
-    (hg : g ∈ (toEnd δ n).range) : f ≫ g ∈ (toEnd δ n).range :=
+theorem comp_mem {n : ℕ} {f g : obj δ (n + 1) ⟶ obj δ (n + 1)} (hf : End.of f ∈ (toEnd δ n).range)
+    (hg : End.of g ∈ (toEnd δ n).range) : End.of (f ≫ g) ∈ (toEnd δ n).range :=
   (toEnd δ n).range.mul_mem hg hf
 
 /-- Two diagrams whose bottom points lie on caps at the same places have equal `capCount`. -/
@@ -69,7 +70,7 @@ theorem step_top (n : ℕ) : ∀ (k : ℕ) (d : TLDiagram (n + 1) (n + 1)) (i : 
     partner d.w (n + 1 + (n + 1) - 1 - i) = n + 1 + (n + 1) - 2 - i →
     ∃ e : TLDiagram (n + 1) (n + 1), partner e.w (n + 2) = n + 1 ∧
       (∀ p < n + 1, (partner e.w p < n + 1 ↔ partner d.w p < n + 1)) ∧
-      (dg (δ := δ) e ∈ (toEnd δ n).range → dg (δ := δ) d ∈ (toEnd δ n).range) := by
+      (End.of (dg (δ := δ) e) ∈ (toEnd δ n).range → End.of (dg (δ := δ) d) ∈ (toEnd δ n).range) := by
   intro k
   induction k with
   | zero =>
@@ -90,7 +91,7 @@ theorem step_bot (n : ℕ) : ∀ (k : ℕ) (d : TLDiagram (n + 1) (n + 1)) (a : 
     partner d.w a = a + 1 → partner d.w (n + 2) = n + 1 →
     ∃ (f : TLDiagram (n + 1) (n + 1)) (c : ℕ), c + 2 = n + 1 ∧ partner f.w c = c + 1 ∧
       partner f.w (c + 3) = c + 2 ∧ capCount f = capCount d ∧
-      (dg (δ := δ) f ∈ (toEnd δ n).range → dg (δ := δ) d ∈ (toEnd δ n).range) := by
+      (End.of (dg (δ := δ) f) ∈ (toEnd δ n).range → End.of (dg (δ := δ) d) ∈ (toEnd δ n).range) := by
   intro k
   induction k with
   | zero =>
@@ -114,7 +115,7 @@ last two bottom points (`step_bot`), and open the pair (`open_step`): the diagra
 `(products of generators) · X · U_{n−1} · (products of generators)` with `X` having two fewer
 bottom points on caps. -/
 theorem dg_mem_range (n : ℕ) (d : TLDiagram (n + 1) (n + 1)) :
-    dg (δ := δ) d ∈ (toEnd δ n).range := by
+    End.of (dg (δ := δ) d) ∈ (toEnd δ n).range := by
   induction hc : capCount d using Nat.strong_induction_on generalizing d with
   | _ c ih =>
     by_cases hid : d = TLDiagram.id (n + 1)
@@ -156,16 +157,15 @@ combination of diagrams, and every diagram is a product of generators (`dg_mem_r
 theorem toEnd_surjective (n : ℕ) : Function.Surjective (toEnd δ n) := by
   intro f
   have key : ∀ d : TLDiagram (n + 1) (n + 1),
-      (f d • (show End (obj δ (n + 1)) from dg (δ := δ) d) : End (obj δ (n + 1))) ∈
-        (toEnd δ n).range := by
+      (f.asHom d • End.of (dg (δ := δ) d) : End (obj δ (n + 1))) ∈ (toEnd δ n).range := by
     intro d
-    have h1 : (show End (obj δ (n + 1)) from dg (δ := δ) d) ∈ (toEnd δ n).range :=
-      dg_mem_range δ n d
-    exact (toEnd δ n).range.smul_mem h1 (f d)
+    exact (toEnd δ n).range.smul_mem (dg_mem_range δ n d) (f.asHom d)
   have hs := Subalgebra.sum_mem (toEnd δ n).range (t := Finset.univ) fun d _ => key d
   have : f ∈ (toEnd δ n).range := by
     convert hs using 1
-    exact eq_sum_dg δ f
+    ext1
+    rw [End.sum_asHom]
+    exact eq_sum_dg δ f.asHom
   exact this
 
 
@@ -174,7 +174,7 @@ section Bijective
 variable (n : ℕ)
 
 /-- A diagram as an element of the endomorphism algebra. -/
-abbrev dgE (d : TLDiagram (n + 1) (n + 1)) : End (obj δ (n + 1)) := dg (δ := δ) d
+abbrev dgE (d : TLDiagram (n + 1) (n + 1)) : End (obj δ (n + 1)) := End.of (dg (δ := δ) d)
 
 /-- The two index sets have the same size, `catalan (n + 1)`: Jones normal forms
 (`card_normalIdx`) and planar matchings (`RTL.card_general`). -/
@@ -190,10 +190,10 @@ noncomputable def diagLin (σ : NormalIdx n ≃ TLDiagram (n + 1) (n + 1)) :
 
 /-- `diagLin` reads off coefficients: the coefficient of the diagram `σ j` is `v j`. -/
 theorem diagLin_apply_apply (σ : NormalIdx n ≃ TLDiagram (n + 1) (n + 1)) (v : NormalIdx n → K)
-    (j : NormalIdx n) : (show obj δ (n + 1) ⟶ obj δ (n + 1) from diagLin δ n σ v) (σ j) = v j := by
-  show (∑ i, v i • dg (δ := δ) (σ i) : obj δ (n + 1) ⟶ obj δ (n + 1)) (σ j) = v j
-  rw [hom_sum_apply]
-  simp only [hom_smul_apply, dg_apply, σ.apply_eq_iff_eq, mul_ite, mul_one, mul_zero,
+    (j : NormalIdx n) : (diagLin δ n σ v).asHom (σ j) = v j := by
+  show (∑ i, v i • dgE δ n (σ i) : End (obj δ (n + 1))).asHom (σ j) = v j
+  rw [End.sum_asHom, hom_sum_apply]
+  simp only [End.smul_asHom, dgE, hom_smul_apply, dg_apply, σ.apply_eq_iff_eq, mul_ite, mul_one, mul_zero,
     Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
 /-- `diagLin` is injective: the diagrams are a basis of `End(n + 1)`. -/

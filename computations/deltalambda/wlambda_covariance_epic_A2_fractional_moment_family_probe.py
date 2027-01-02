@@ -35,7 +35,7 @@ Vanilla python (no mpmath — sandbox constraint); exact Fractions + math.log.
 Expected runtime ~1-2 min to n=30 (progress lines per n, tee-friendly).
 """
 
-import math
+import math  # float64-ok: vanilla-python math.log / frozen witness float64 moment scan
 import sys
 import time
 from fractions import Fraction
@@ -125,11 +125,11 @@ def main():
         m2_expected = Fraction(n * (n - 1) * (n - 2), 3)
         assert m0 == 0, f"zeroth moment != 0 at n={n}"
         assert m2 == m2_expected, f"M2 mismatch at n={n}: {m2} vs {m2_expected}"
-        log_moment = sum(math.log(v) * float(x) for v, x in nu.items())
+        log_moment = sum(math.log(v) * float(x) for v, x in nu.items())  # float64-ok: vanilla-python math.log / frozen witness float64 moment scan
         scan = []
         min_ma, min_alpha = None, None
         for a in ALPHA_GRID:
-            ma = sum((v ** a) * float(x) for v, x in nu.items())
+            ma = sum((v ** a) * float(x) for v, x in nu.items())  # float64-ok: vanilla-python math.log / frozen witness float64 moment scan
             scan.append((a, ma))
             if min_ma is None or ma < min_ma:
                 min_ma, min_alpha = ma, a

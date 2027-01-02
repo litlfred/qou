@@ -26,7 +26,7 @@ namespace SSet
 /-- A group as a constant simplicial group. -/
 def constGroup (Q : Type u) : SSet.{u} where
   obj _ := Q
-  map _ q := q
+  map _ := TypeCat.ofHom fun q => q
 
 variable {G G' Q : Type u} [Group G] [Group G'] [Group Q]
 
@@ -36,8 +36,8 @@ instance : IsSimplicialGroup (constGroup Q) where
   map_mul _ _ _ := rfl
 
 /-- The map from the simplicial set of all tuples of elements of `G` to the nerve. -/
-def toBG (G : Type u) [Group G] : indiscrete G ⟶ N G where
-  app Δ v :=
+def toBG (G : Type u) [Group G] : indiscrete G ⟶ groupHomology.N G where
+  app Δ := TypeCat.ofHom fun v =>
     { obj := fun _ => SingleObj.star G
       map := fun {i j} _ => ((v j)⁻¹ * v i : G)
       map_id := fun i => inv_mul_cancel (v i)
@@ -51,10 +51,10 @@ theorem edge_toBG {n : ℕ} (v : (indiscrete G) _⦋n⦌) (i j : Fin (n + 1)) (h
   change ((v j)⁻¹ * v i : G)⁻¹ = _
   rw [mul_inv_rev, inv_inv]
 
-theorem ext_BG {n : ℕ} {x y : (N G) _⦋n⦌} (h : ∀ i j hij, edge x i j hij = edge y i j hij) : x = y :=
+theorem ext_BG {n : ℕ} {x y : (groupHomology.N G) _⦋n⦌} (h : ∀ i j hij, edge x i j hij = edge y i j hij) : x = y :=
   bar_injective (funext fun _ => h _ _ _)
 
-theorem edge_nmap (f : G →* G') {n : ℕ} (x : (N G) _⦋n⦌) (i j : Fin (n + 1)) (h : i ≤ j) :
+theorem edge_nmap (f : G →* G') {n : ℕ} (x : (groupHomology.N G) _⦋n⦌) (i j : Fin (n + 1)) (h : i ≤ j) :
     edge ((nmap f).app _ x) i j h = f (edge x i j h) := (map_inv f _).symm
 
 theorem toBG_surjective (n : ℕ) : Function.Surjective ((toBG G).app (op ⦋n⦌)) := fun x =>
@@ -76,12 +76,13 @@ theorem toBG_eq_iff {n : ℕ} (v v' : (indiscrete G) _⦋n⦌) :
     group
 
 theorem toBG_naturality (f : G →* G') : indiscrete.map f ≫ toBG G' = toBG G ≫ nmap f := by
-  refine NatTrans.ext (funext fun ⟨Δ⟩ => funext fun v => ?_)
+  refine NatTrans.ext (funext fun ⟨Δ⟩ => ConcreteCategory.hom_ext _ _ fun v => ?_)
   induction Δ using SimplexCategory.rec with
   | _ n =>
     refine ext_BG fun i j h => ?_
     refine (edge_toBG _ i j h).trans (Eq.trans ?_ (edge_nmap f _ i j h).symm)
-    rw [edge_toBG, map_mul, map_inv]
+    refine Eq.trans ?_ (congrArg f (edge_toBG v i j h)).symm
+    rw [map_mul, map_inv]
     rfl
 
 instance (Δ : SimplexCategoryᵒᵖ) : MulAction ((constGroup G).obj Δ) ((indiscrete G).obj Δ) where
@@ -100,7 +101,7 @@ theorem isPrincipal_toBG (G : Type u) [Group G] : IsPrincipal (constGroup G) (to
     obtain ⟨Δ⟩ := Δ
     induction Δ using SimplexCategory.rec with
     | _ n => exact toBG_eq_iff
-  free g g' v h := mul_right_cancel (congrFun h 0)
+  free g g' v h := mul_right_cancel (G := G) (congrFun h 0)
 
 section Extension
 
@@ -111,8 +112,8 @@ abbrev cover : SSet.{u} := pull (nmap π) (toBG Q)
 
 /-- The map from the tuples of elements of `G` to the covering. -/
 def toCover : indiscrete G ⟶ cover π where
-  app Δ v := ⟨((toBG G).app Δ v, (indiscrete.map π).app Δ v),
-    (congrFun (NatTrans.congr_app (toBG_naturality π) Δ) v).symm⟩
+  app Δ := TypeCat.ofHom fun v => ⟨((toBG G).app Δ v, (indiscrete.map π).app Δ v),
+    (ConcreteCategory.congr_hom (NatTrans.congr_app (toBG_naturality π) Δ) v).symm⟩
   naturality _ _ _ := rfl
 
 instance (K : Subgroup G) (Δ : SimplexCategoryᵒᵖ) :
@@ -129,7 +130,7 @@ theorem isPrincipal_toCover : IsPrincipal (constGroup π.ker) (toCover π) where
   surjective Δ := fun ⟨(x, w), h⟩ => by
     obtain ⟨v, rfl⟩ := (isPrincipal_toBG G).surjective Δ x
     have h : (toBG Q).app Δ ((indiscrete.map π).app Δ v) = (toBG Q).app Δ w :=
-      (congrFun (NatTrans.congr_app (toBG_naturality π) Δ) v).trans h
+      (ConcreteCategory.congr_hom (NatTrans.congr_app (toBG_naturality π) Δ) v).trans h
     obtain ⟨q, rfl⟩ := ((isPrincipal_toBG Q).app_eq_iff _ _).mp h
     obtain ⟨g, rfl⟩ := hπ q
     refine ⟨(show (constGroup G).obj Δ from g) • v, Subtype.ext (Prod.ext ?_ ?_)⟩
@@ -153,14 +154,16 @@ theorem isPrincipal_toCover : IsPrincipal (constGroup π.ker) (toCover π) where
   free g g' v h := Subtype.ext (mul_right_cancel (congrFun h 0))
 
 /-- The map from the nerve of the kernel. -/
-def kerToCover : N π.ker ⟶ cover π where
-  app Δ x := ⟨((nmap π.ker.subtype).app Δ x, fun _ => 1), by
+def kerToCover : groupHomology.N π.ker ⟶ cover π where
+  app Δ := TypeCat.ofHom fun x => ⟨((nmap π.ker.subtype).app Δ x, fun _ => 1), by
     obtain ⟨v, rfl⟩ := (isPrincipal_toBG π.ker).surjective Δ x
     refine Eq.trans ?_ (congrArg ((toBG Q).app Δ)
       (show (indiscrete.map π).app Δ ((indiscrete.map π.ker.subtype).app Δ v) = fun _ => 1 from
         funext fun i => (v i).2))
-    exact (congrArg _ (congrFun (NatTrans.congr_app (toBG_naturality π.ker.subtype) Δ) v).symm).trans
-      (congrFun (NatTrans.congr_app (toBG_naturality π) Δ) _).symm⟩
+    exact (congrArg ((nmap π).app Δ)
+        (ConcreteCategory.congr_hom (NatTrans.congr_app (toBG_naturality π.ker.subtype) Δ) v).symm).trans
+      (ConcreteCategory.congr_hom (NatTrans.congr_app (toBG_naturality π) Δ)
+        ((indiscrete.map π.ker.subtype).app Δ v)).symm⟩
   naturality _ _ _ := rfl
 
 variable {k : Type u} [CommRing k] [SSet.SplitChains k]
@@ -171,8 +174,8 @@ theorem kerToCover_bijective (n : ℕ) :
     Function.Bijective (hm ((chains k).map (kerToCover π)) n) := by
   refine (isPrincipal_toBG π.ker).bijective_quotient (θ := 𝟙 (constGroup π.ker)) (indiscrete.map π.ker.subtype)
     (kerToCover π) ?_ (isPrincipal_toCover π hπ) (fun g z => rfl) (hm_id_bijective _) (fun n => ?_) n
-  · refine NatTrans.ext (funext fun Δ => funext fun v => Subtype.ext (Prod.ext ?_ ?_))
-    · exact (congrFun (NatTrans.congr_app (toBG_naturality π.ker.subtype) Δ) v).symm
+  · refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun v => Subtype.ext (Prod.ext ?_ ?_))
+    · exact (ConcreteCategory.congr_hom (NatTrans.congr_app (toBG_naturality π.ker.subtype) Δ) v).symm
     · exact funext fun i => (v i).2.symm
   · have h₁ := (indiscrete.cone (1 : π.ker)).bijective_toPt (k := k) n
     have h₂ := (indiscrete.cone (1 : G)).bijective_toPt (k := k) n
@@ -193,9 +196,9 @@ variable {π} (π' : G' →* Q) (hπ' : Function.Surjective π') (f : G →* G')
 
 /-- The map of the coverings. -/
 def coverMap : cover π ⟶ cover π' where
-  app Δ z := ⟨((nmap f).app Δ z.1.1, z.1.2), (congrArg (fun p => (nmap p).app Δ z.1.1) hf).trans z.2⟩
-  naturality _ _ g := funext fun z => Subtype.ext
-    (Prod.ext (congrFun ((nmap f).naturality g) z.1.1) rfl)
+  app Δ := TypeCat.ofHom fun z => ⟨((nmap f).app Δ z.1.1, z.1.2), (congrArg (fun p => (nmap p).app Δ z.1.1) hf).trans z.2⟩
+  naturality _ _ g := ConcreteCategory.hom_ext _ _ fun z => Subtype.ext
+    (Prod.ext (ConcreteCategory.congr_hom ((nmap f).naturality g) z.1.1) rfl)
 
 /-- The map of the kernels. -/
 def kerMap : π.ker →* π'.ker := (f.comp π.ker.subtype).codRestrict _ fun g =>

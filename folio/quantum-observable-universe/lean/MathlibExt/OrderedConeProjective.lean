@@ -37,7 +37,7 @@ theorem cone_smul_iff {ι : Type*} [Fintype ι] [DecidableEq ι] (X : ι → V)
   constructor
   · rintro ⟨t, ht, c, hc, h⟩
     refine ⟨t * s, mul_pos ht hs, fun i => c i * r i, fun i => mul_nonneg (hc i) (hr i).le, ?_⟩
-    simp only [MulAction.mul_smul]
+    simp only [mul_smul]
     exact h
   · rintro ⟨t, ht, c, hc, h⟩
     refine ⟨t * ∏ j, r j, mul_pos ht (Finset.prod_pos fun j _ => hr j),

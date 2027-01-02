@@ -50,6 +50,6 @@ theorem IsEvenPart.exists_compact [Finite B] {o : ℍ} (ho : ∀ i, 0 < wall (n 
     rw [← QuotientGroup.eq]; exact Quotient.out_eq _
   rw [Subgroup.mem_subgroupOf] at h3
   refine ⟨_, h3, Set.mem_iUnion.2 ⟨QuotientGroup.mk g', k, hk, ?_⟩⟩
-  simp only [Subgroup.coe_mul, Subgroup.coe_inv, g', MulAction.mul_smul, inv_smul_smul]
+  simp only [Subgroup.coe_mul, Subgroup.coe_inv, g', mul_smul, inv_smul_smul]
 
 end MathlibExt.UpperHalfPlaneWall

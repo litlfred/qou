@@ -75,7 +75,8 @@ theorem fredholmDet_add_add_comp (b : HilbertBasis ι 𝕜 E) (A B : E →L[𝕜
     exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).mp h2
   have hPlim : ∀ x, Tendsto (fun F => P F x) atTop (𝓝 x) := fun x => by
     have := b.hasSum_repr x
-    simpa [P, HilbertBasis.repr_apply_apply] using this
+    simp only [HilbertBasis.repr_apply_apply] at this
+    exact this
   -- the defect of the sections
   have hbound : ∀ F : Finset ι, ‖d C F - d A F * d B F‖ ≤
       (‖A‖ * ∑ k ∈ F, ‖B (b k) - P F (B (b k))‖) * Real.exp (2 * ∑' k, g k) := by

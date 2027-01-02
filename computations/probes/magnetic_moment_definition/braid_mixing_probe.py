@@ -5,6 +5,13 @@ Exact over Q(sqrt) with q^(1/2) = 21/20, and at q = 1. Proton p, R-check and cop
 exactly as in computations/probes/ga_qcg_state_derivation/qcg_state_derivation_probe.py
 (#10937). No measured value enters.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import json
 import sympy as sp
 from functools import reduce
@@ -106,6 +113,9 @@ check("q=1: spin-only/iso-only do not", not out["q=1"]["spin-only"]["comm_MV_zer
 k = "q^(1/2)=21/20"
 check("q!=1: all four fail to commute with M_V", all(not out[k][a]["comm_MV_zero"] for a in ("spin-only", "iso-only", "mirror", "chiral")))
 check("M_V connects p to Delta", out[k]["MV_to_Delta"] != "0")
-json.dump({"q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_F_braid_mixing.md", "results": out, "checks": checks},
-          open("braid-mixing.witness.json", "w"), indent=1, default=str)
+from pathlib import Path
+_HERE = Path(__file__).resolve().parent
+with (_HERE / "braid-mixing.witness.json").open("w", encoding="utf-8") as _wf:
+    json.dump(_WB.stamp_staleness_metadata({"scriptFile": Path(__file__).name, "q0Anchor": "independent", "q0AnchorReason": "exact sympy at q = 1 and q^(1/2) = 21/20 only; reads no numeric q0", "preregistration": "PREREGISTRATION_F_braid_mixing.md", "results": out, "checks": checks}, script_path=__file__, engine="sympy", q0_anchor=False),
+              _wf, indent=1, default=str)
 print(f"{sum(c['pass'] for c in checks)}/{len(checks)}")

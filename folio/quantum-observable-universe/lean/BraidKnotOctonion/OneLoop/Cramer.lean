@@ -51,7 +51,7 @@ theorem vol_mul (B H : Fin n → Fin n → R) :
   let φ : (Fin n → R) →ₗ[R] Fin n → R := (Pi.basisFun R (Fin n)).constr R H
   have h1 : ∀ w : Fin n → R, φ w = fun i => ∑ k, w k * H k i := fun w => by
     funext i
-    rw [Module.Basis.constr_apply_fintype, sum_apply]
+    rw [Module.Basis.constr_apply_fintype, Finset.sum_apply]
     rfl
   have h := DFunLike.congr_fun
     (((Pi.basisFun R (Fin n)).det.compLinearMap φ).eq_smul_basis_det (Pi.basisFun R (Fin n))) B
@@ -76,12 +76,12 @@ theorem exists_inverse {H : Fin n → Fin n → R} (h : IsUnit (vol H)) : ∃ G,
     exact b.sum_repr _
   have h2 : ∀ k i, ∑ j, G k j * H j i = if k = i then 1 else 0 := fun k i => by
     have := congrFun (h1 k) i
-    rw [sum_apply, Pi.basisFun_apply, Pi.single_apply] at this
+    rw [Finset.sum_apply, Pi.basisFun_apply, Pi.single_apply] at this
     simpa [eq_comm] using this
   refine ⟨G, ⟨h2, fun i j => ?_⟩, fun P hP k j => ?_⟩
   · have h3 : H i = ∑ j, (∑ k, H i k * G k j) • H j := by
       funext l
-      simp_rw [sum_apply, Pi.smul_apply, smul_eq_mul, sum_mul, mul_assoc]
+      simp_rw [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, sum_mul, mul_assoc]
       rw [sum_comm]
       simp_rw [← mul_sum, h2]
       simp

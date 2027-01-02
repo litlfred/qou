@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-05T09:53:01.127243+00:00",
-  "commitSha": "4e09c05d9d0e567148704af0acbcfb2fe89f1d15",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:17:27.941184+00:00",
+  "commitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "assertions": [
     {
       "name": "dominant_partition_predicts_alpha_star",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 3,
+  "durationMs": 5,
   "computation": "alpha-star-dominant-partitions",
   "scriptFile": "alpha_star_dominant_partitions.py",
-  "scriptHash": "50542be84eeb",
-  "scriptCommitSha": "970d06ba89cc8ef6b62881f2e71f1684b241c3b4",
+  "scriptHash": "238ee8cf3e31",
+  "scriptCommitSha": "38d172ca76afdfebcecab8254186441e870918a7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ec613d8db16cfd3d"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -351,5 +351,8 @@
   },
   "caveats": [
     "α-bisection algebra: for α·ε + (1−α) ≥ 0, the tightest constraint is from the most-negative ε across all evaluated blocks. ⁴He has 26/77 blocks evaluated under default --max-dim-psd 500 — the 51 skipped blocks may force a smaller α* if they have more-negative min_eig (would need higher --max-dim-psd to check)."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "reads Wedderburn PSD minimum eigenvalues from proton-anchored joint-tower-sdp-rust.witness.json",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

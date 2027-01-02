@@ -39,7 +39,7 @@ theorem part_d (q : Q) (z : ((chains k).obj (copies Q K)).X (n + 1)) :
   rintro ⟨q', x⟩
   change part q n (((chains k).obj (copies Q K)).d (n + 1) n (single _)) =
     ((chains k).obj K).d (n + 1) n (part q (n + 1) (single _))
-  rw [chains_d_single, map_sum]
+  rw [chains_d_single (K := copies Q K) (q', x), map_sum]
   simp only [map_zsmul]
   by_cases h : q' = q
   · subst h
@@ -56,7 +56,7 @@ theorem part_map (f : K ⟶ L) (q : Q) (z : ((chains k).obj (copies Q K)).X n) :
   rintro ⟨q', x⟩
   change part q n (((chains k).map (copies.map Q f)).f n (single _)) =
     ((chains k).map f).f n (part q n (single _))
-  rw [chains_map_single]
+  rw [chains_map_single (copies.map Q f) (q', x)]
   by_cases h : q' = q
   · subst h
     rw [part_single_self, chains_map_single]
@@ -65,7 +65,7 @@ theorem part_map (f : K ⟶ L) (q : Q) (z : ((chains k).obj (copies Q K)).X n) :
     exact part_single_ne h _
 
 theorem finite_part (z : ((chains k).obj (copies Q K)).X n) : {q | part q n z ≠ 0}.Finite := by
-  refine ((Finsupp.finite_support (show (Q × K _⦋n⦌) →₀ k from z)).image Prod.fst).subset
+  refine (((Finsupp.fun_support_eq (show (Q × K _⦋n⦌) →₀ k from z)) ▸ (Finsupp.support (show (Q × K _⦋n⦌) →₀ k from z)).finite_toSet).image Prod.fst).subset
     fun q hq => ?_
   obtain ⟨x, hx⟩ := Finsupp.ne_iff.mp hq
   exact ⟨(q, x), hx, rfl⟩
@@ -84,7 +84,7 @@ theorem sum_part (z : ((chains k).obj (copies Q K)).X n) (S : Finset Q)
   · have : part q n z = 0 := by
       by_contra h'; exact h (hS q h')
     rw [this, map_zero]; rfl
-  · exact Finsupp.mapDomain_apply (f := fun x : K _⦋n⦌ => ((q, x) : Q × K _⦋n⦌))
+  · exact Finsupp.mapDomain_apply_of_injective (f := fun x : K _⦋n⦌ => ((q, x) : Q × K _⦋n⦌))
       (Prod.mk_right_injective q) (part q n z) x
 
 theorem quasiIso_map (Q : Type u) (f : K ⟶ L) (hf : QuasiIso ((chains k).map f)) :

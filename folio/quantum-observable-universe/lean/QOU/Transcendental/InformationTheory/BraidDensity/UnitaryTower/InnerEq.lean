@@ -36,8 +36,11 @@ instance finR (n : ℕ) : FiniteDimensional ℝ (Lev D n) := Module.Finite.trans
 
 /-- Level `n` with and without its norm. -/
 noncomputable def toAlg (n : ℕ) : Lev D n ≃ₐ[ℂ] Alg D n where
-  toFun f c := (f c).toLinearMap
-  invFun g c := LinearMap.toContinuousLinearMap (E := EuclideanSpace ℂ (P D n c)) (g c)
+  toFun f c := (WithLp.linearEquiv 2 ℂ (P D n c → ℂ)).toLinearMap ∘ₗ (f c).toLinearMap ∘ₗ
+    (WithLp.linearEquiv 2 ℂ (P D n c → ℂ)).symm.toLinearMap
+  invFun g c := LinearMap.toContinuousLinearMap (E := EuclideanSpace ℂ (P D n c))
+    ((WithLp.linearEquiv 2 ℂ (P D n c → ℂ)).symm.toLinearMap ∘ₗ g c ∘ₗ
+      (WithLp.linearEquiv 2 ℂ (P D n c → ℂ)).toLinearMap)
   left_inv _ := rfl
   right_inv _ := rfl
   map_mul' _ _ := rfl

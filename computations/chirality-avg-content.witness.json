@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:35.836363+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-01T23:13:58.468123+00:00",
+  "commitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "durationMs": 0,
   "computation": "chirality-avg-content",
   "scriptFile": "chirality_avg_content.py",
-  "scriptHash": "17a99e83aade",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "d8f1d6395671",
+  "scriptCommitSha": "dda4736925560453e084f23211d4dc4c2a8195dc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

@@ -1,0 +1,34 @@
+{
+  "$schema": "folio-referenced-source/v1",
+  "identity": {
+    "title": "Claspers and finite type invariants of links",
+    "version": "v1",
+    "document_number": "arXiv:math/0001185v1",
+    "date": "2000-01-28",
+    "publisher": "arXiv"
+  },
+  "source": {
+    "file": "arxiv-math-0001185v1.pdf",
+    "sha256": "876778c2460e809a9c4b6d2d359aa4aeab6ed0b51cde286c6112f8554f695a7d",
+    "bytes": 659980,
+    "mtime": "2026-12-31T22:00:08Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes"
+  },
+  "outline": [],
+  "outline_source": "none",
+  "materialization": {
+    "$schema": "folio-materialization/v1",
+    "state": "referenced",
+    "provenance": {
+      "upstream": {
+        "url": "https://arxiv.org/abs/math/0001185"
+      }
+    },
+    "note": "Text withheld by licence; the bytes identified by `source.sha256` were read once to take this record."
+  },
+  "withheld": {
+    "what": "all text, figures and tables",
+    "why": "Owner fair-use rule (2026-12-04): referenced sources keep identity, a link, and short statements of the results QOU formalises or cites, with attribution; no full text in the KG."
+  }
+}

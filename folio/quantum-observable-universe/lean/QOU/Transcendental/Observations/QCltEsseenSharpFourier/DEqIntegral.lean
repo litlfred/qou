@@ -1,5 +1,5 @@
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.MeasureTheory.Measure.CharacteristicFunction
+import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 
 /-!
@@ -25,7 +25,8 @@ variable {μ : Measure ℝ}
 
 theorem D_eq_integral [IsProbabilityMeasure μ] (z : ℝ) : D μ z = ∫ y, ee y z ∂μ := by
   simp only [ee]
-  rw [integral_sub (integrable_const _ |>.indicator measurableSet_Iic) (integrable_const _),
+  rw [integral_sub (f := (Iic z).indicator (1 : ℝ → ℝ))
+      ((integrable_const (1 : ℝ)).indicator measurableSet_Iic) (integrable_const _),
     integral_indicator_one measurableSet_Iic, integral_const, D]
   simp
 end QOU.Observations.QCltEsseenSharpFourier

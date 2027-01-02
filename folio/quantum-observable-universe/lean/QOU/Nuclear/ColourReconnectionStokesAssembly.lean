@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
-import Mathlib.Algebra.Polynomial.Degree.Definitions
+import Mathlib.Algebra.Polynomial.Degree.Defs
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Matrix.Basic
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
@@ -361,7 +361,7 @@ theorem ggm_discharges_symmetryConstant_and_imV41
       (fun j => (2 : K)⁻¹ * ggmSandwich2 (W j) 0 1)
       (fun j => (2 : K)⁻¹ * ggmSandwich2 (W j) 1 0) i = 3) ∧
     (∀ κ reU imU : K, harmonicBindingQuad (3 : K) κ reU imU = 3 * κ * (reU ^ 2 - imU ^ 2)) := by
-  refine ⟨symmetryConstant_const (fun i => ?_) hne, fun _ _ _ => rfl⟩
+  refine ⟨symmetryConstant_const (fun i => ?_) (fun i => (hne i).isUnit), fun _ _ _ => rfl⟩
   have hsym := (ggm_stokes_symmetry_three (W i)).1
   calc (2 : K)⁻¹ * ggmSandwich2 (W i) 0 1 + (2 : K)⁻¹ * ggmSandwich2 (W i) 1 0
       = (2 : K)⁻¹ * (ggmSandwich2 (W i) 0 1 + ggmSandwich2 (W i) 1 0) := by ring

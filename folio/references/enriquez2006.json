@@ -1,7 +1,7 @@
 {
   "$schema": "folio-reference/v1",
   "id": "enriquez2006",
-  "type": "article",
+  "type": "article-journal",
   "title": "On the Drinfeld generators of grt1(k) and Γ-functions for associators",
   "author": [
     {
@@ -16,6 +16,11 @@
       ]
     ]
   },
-  "note": "arXiv:math/0502084, submitted 4 Feb 2005. Published in Mathematical Research Letters (2006); journal volume and pages not verified here.",
-  "URL": "https://arxiv.org/abs/math/0502084"
+  "note": "arXiv:math/0502084; Math. Res. Lett. 13(2) (2006), 231-243, DOI 10.4310/MRL.2006.v13.n2.a5.",
+  "URL": "https://arxiv.org/abs/math/0502084",
+  "container-title": "Mathematical Research Letters",
+  "volume": "13",
+  "issue": "2",
+  "page": "231-243",
+  "DOI": "10.4310/MRL.2006.v13.n2.a5"
 }

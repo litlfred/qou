@@ -1,0 +1,389 @@
+{
+  "engine": "flint+mpmath",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T15:04:30.335551+00:00",
+  "commitSha": "cf67462fed23f45aef270480042ed924c9a3cd72",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GenericGravityPlanckAndCosmologyPullback.lean (49 exact SymPy identities)"
+    },
+    {
+      "name": "max_flint_384bit_vs_mpmath_115dps_rel_diff",
+      "computed": "6.245905468640434902568332423316998346207853992233555560280691445374692934278993720547e-114",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent python-flint arb (384-bit) vs mpmath (115-dps) cross-certification"
+    },
+    {
+      "name": "spacetime_dim4_double_lock_unique",
+      "computed": "4",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GenericGravityPlanckAndCosmologyPullback.spacetime_dimension_four_double_lock"
+    },
+    {
+      "name": "planck_hierarchy_38_decades_and_cc_122_decades_certified",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "CODATA 2022 + Planck 2018 hierarchy honesty audit (zero fake retirements)"
+    },
+    {
+      "name": "sm_sphaleron_ratio_28_79_inside_universal_window_and_klrs_crossover",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GenericGravityPlanckAndCosmologyPullback.generic_reheating_and_universal_sphaleron_window"
+    },
+    {
+      "name": "qou_rho_lambda_quarter_bracketed_by_qou_nu1_nu2_diagnostic",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Diagnostic scale check: rho_Lambda^(1/4) ~ 2.25 meV inside QOU [m_nu1, m_nu2] (NOT a derivation)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 222,
+  "computation": "generic-gravity-planck-cc-pullback",
+  "scriptFile": "generic_gravity_planck_cc_pullback_probe.py",
+  "scriptHash": "73394853df39",
+  "scriptCommitSha": "cf67462fed23f45aef270480042ed924c9a3cd72",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/generic_gravity_planck_cc_pullback_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/generic_gravity_planck_cc_pullback_probe.py"
+  },
+  "description": "Layer-1 Generic Gravity, Planck-Hierarchy, Cosmological-Constant, Dark-Energy, & Sphaleron/ADM Pullback across arbitrary spacetime dimension d and fundamental-strand ranks (r_V, r_W), with 85-dps dual FLINT+mpmath certification and honest Tier-1/Tier-2 audit.",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Standard QOU proton-mass-ratio anchor m_p/m_e (CODATA 2022).",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "policy": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "uses_float64": false,
+    "flint_prec_bits": 384,
+    "mpmath_work_dps": 115,
+    "output_dps": 85
+  },
+  "sympy_exact_verification": {
+    "identities_checked": 49,
+    "defect_count": 0,
+    "defects": {}
+  },
+  "aether_units_at_q0": {
+    "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "hbar_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+    "Q_bulk0_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+    "S_cell_d4_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+    "G_q0_85dps": "8421.640973956808727855428087525933589884126586149608598384121542860427805166759280986",
+    "m_Pq_sq_85dps": "0.0001069765722312020690998830254304230528085396803608140739278375168649471506220964232427",
+    "n_Reeb_per_Planck_85dps": "10.09267945615024539110397035565738256371514636866790226479990530084935726697486263755",
+    "n_Reeb_per_Planck_short": "10.0926794562",
+    "n73_ewsb_Q_bulk_sq_85dps": "0.0001187417040327903920514233099370462112509667769744419802210932368021674460733427337404"
+  },
+  "generic_dimension_table_d3_to_d6": [
+    {
+      "d": 3,
+      "aether_cell_entropy_S_d_85dps": "0.009817186454275073810569057179564252889049284575397946170427499242360121525678616489173",
+      "aether_cell_entropy_S_d_short": "0.00981718645428",
+      "einstein_vacuum_R_over_Lambda_num": 6,
+      "einstein_vacuum_R_over_Lambda_den": 1,
+      "fefferman_ym_conformal_weight": -1,
+      "dust_deceleration_coeff_num": 0,
+      "dust_deceleration_coeff_den": 2,
+      "a_d_star_axis_count_m": 4,
+      "passes_double_lock_d4": false,
+      "flat_dust_acceleration_Omega_m_crit_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "flat_dust_acceleration_Omega_m_crit_short": "1.00000000000",
+      "barotropic_acceleration_w_crit_85dps": "0.0",
+      "barotropic_acceleration_w_crit_short": "0.0",
+      "desitter_2Lambda_R_dS_sq": 2
+    },
+    {
+      "d": 4,
+      "aether_cell_entropy_S_d_85dps": "0.008844482773659049937746019292696112941666360347023789650850410096963161971263189494038",
+      "aether_cell_entropy_S_d_short": "0.00884448277366",
+      "einstein_vacuum_R_over_Lambda_num": 8,
+      "einstein_vacuum_R_over_Lambda_den": 2,
+      "fefferman_ym_conformal_weight": 0,
+      "dust_deceleration_coeff_num": 1,
+      "dust_deceleration_coeff_den": 2,
+      "a_d_star_axis_count_m": 5,
+      "passes_double_lock_d4": true,
+      "flat_dust_acceleration_Omega_m_crit_85dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "flat_dust_acceleration_Omega_m_crit_short": "0.666666666667",
+      "barotropic_acceleration_w_crit_85dps": "-0.3333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+      "barotropic_acceleration_w_crit_short": "-0.333333333333",
+      "desitter_2Lambda_R_dS_sq": 6
+    },
+    {
+      "d": 5,
+      "aether_cell_entropy_S_d_85dps": "0.007968156242921028060812994491778773234006751134031211059208551237174826116351250516611",
+      "aether_cell_entropy_S_d_short": "0.00796815624292",
+      "einstein_vacuum_R_over_Lambda_num": 10,
+      "einstein_vacuum_R_over_Lambda_den": 3,
+      "fefferman_ym_conformal_weight": 1,
+      "dust_deceleration_coeff_num": 2,
+      "dust_deceleration_coeff_den": 2,
+      "a_d_star_axis_count_m": 6,
+      "passes_double_lock_d4": false,
+      "flat_dust_acceleration_Omega_m_crit_85dps": "0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "flat_dust_acceleration_Omega_m_crit_short": "0.500000000000",
+      "barotropic_acceleration_w_crit_85dps": "-0.5000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "barotropic_acceleration_w_crit_short": "-0.500000000000",
+      "desitter_2Lambda_R_dS_sq": 12
+    },
+    {
+      "d": 6,
+      "aether_cell_entropy_S_d_85dps": "0.007178657648663641042522382233683351567218276054947635550421533932367473670196435594589",
+      "aether_cell_entropy_S_d_short": "0.00717865764866",
+      "einstein_vacuum_R_over_Lambda_num": 12,
+      "einstein_vacuum_R_over_Lambda_den": 4,
+      "fefferman_ym_conformal_weight": 2,
+      "dust_deceleration_coeff_num": 3,
+      "dust_deceleration_coeff_den": 2,
+      "a_d_star_axis_count_m": 7,
+      "passes_double_lock_d4": false,
+      "flat_dust_acceleration_Omega_m_crit_85dps": "0.4000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "flat_dust_acceleration_Omega_m_crit_short": "0.400000000000",
+      "barotropic_acceleration_w_crit_85dps": "-0.6000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "barotropic_acceleration_w_crit_short": "-0.600000000000",
+      "desitter_2Lambda_R_dS_sq": 20
+    }
+  ],
+  "planck_hierarchy_and_bsm_rg_scaling": {
+    "M_Pl_GeV_85dps": "12208901285838954689.56775586057500986494724732022184864649437775924656047908278710154",
+    "M_Pl_GeV_short": "1.22089012858e+19",
+    "M_Pl_reduced_GeV_short": "2.43532346008e+18",
+    "l_Pl_m_short": "1.61625502442e-35",
+    "M_Pl_over_m_p_85dps": "13012111756682284337.02707487833347205883245061009578308382696763049610910675768826545",
+    "M_Pl_over_m_p_short": "1.30121117567e+19",
+    "alpha_G_mp_85dps": "5.906149429787480479586419324102995315359629799799994179033661233704132581255629298564e-39",
+    "alpha_G_mp_short": "5.90614942979e-39",
+    "log10_inv_alpha_G_short": "38.2286955693",
+    "q0_tower_exponents_needed": {
+      "N_q0_for_alpha_G_short": "843.628683728",
+      "N_Qbulk_for_alpha_G_short": "19.4776213809",
+      "N_Scell4_for_alpha_G_short": "18.6179235702",
+      "N_hbarq_for_MPl_over_mp_short": "19.0380721244",
+      "N_Vol41_for_MPl_over_mp_short": "21.6822386595"
+    },
+    "bsm_dimensional_transmutation_table": [
+      {
+        "model": "SM_SU3C_Ngen3",
+        "r_W": 3,
+        "N_gen": 3,
+        "n_s": 0,
+        "six_b0": 42,
+        "L_model_over_L_SM_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "L_model_over_L_SM_short": "1.00000000000",
+        "delta_log10_MPl_over_Lambda_short": "0.0",
+        "induced_Lambda_conf_at_fixed_UV_GeV_short": "0.327340000000"
+      },
+      {
+        "model": "BSM_4thGen_SU3C_Ngen4",
+        "r_W": 3,
+        "N_gen": 4,
+        "n_s": 0,
+        "six_b0": 34,
+        "L_model_over_L_SM_85dps": "1.235294117647058823529411764705882352941176470588235294117647058823529411764705882353",
+        "L_model_over_L_SM_short": "1.23529411765",
+        "delta_log10_MPl_over_Lambda_short": "4.60510058923",
+        "induced_Lambda_conf_at_fixed_UV_GeV_short": "8.12640548941e-6"
+      },
+      {
+        "model": "BSM_PatiSalam_SU4_Ngen3",
+        "r_W": 4,
+        "N_gen": 3,
+        "n_s": 0,
+        "six_b0": 64,
+        "L_model_over_L_SM_85dps": "0.6562500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "L_model_over_L_SM_short": "0.656250000000",
+        "delta_log10_MPl_over_Lambda_short": "-6.72776414207",
+        "induced_Lambda_conf_at_fixed_UV_GeV_short": "1748892.92218"
+      },
+      {
+        "model": "BSM_PureDark_SU3_Ngen0",
+        "r_W": 3,
+        "N_gen": 0,
+        "n_s": 0,
+        "six_b0": 66,
+        "L_model_over_L_SM_85dps": "0.6363636363636363636363636363636363636363636363636363636363636363636363636363636363636",
+        "L_model_over_L_SM_short": "0.636363636364",
+        "delta_log10_MPl_over_Lambda_short": "-7.11697363790",
+        "induced_Lambda_conf_at_fixed_UV_GeV_short": "4285215.98201"
+      },
+      {
+        "model": "BSM_PureDark_SU5_Ngen0",
+        "r_W": 5,
+        "N_gen": 0,
+        "n_s": 0,
+        "six_b0": 110,
+        "L_model_over_L_SM_85dps": "0.3818181818181818181818181818181818181818181818181818181818181818181818181818181818182",
+        "L_model_over_L_SM_short": "0.381818181818",
+        "delta_log10_MPl_over_Lambda_short": "-12.0988551844",
+        "induced_Lambda_conf_at_fixed_UV_GeV_short": "411011773510."
+      },
+      {
+        "model": "BSM_PureDark_SU7_Ngen0",
+        "r_W": 7,
+        "N_gen": 0,
+        "n_s": 0,
+        "six_b0": 154,
+        "L_model_over_L_SM_85dps": "0.2727272727272727272727272727272727272727272727272727272727272727272727272727272727273",
+        "L_model_over_L_SM_short": "0.272727272727",
+        "delta_log10_MPl_over_Lambda_short": "-14.2339472758",
+        "induced_Lambda_conf_at_fixed_UV_GeV_short": "5.60978676987e+13"
+      }
+    ]
+  },
+  "cosmological_constant_and_vacuum_scales": {
+    "Lambda_CC_lPl2_85dps": "2.845135923570458631393426965184825119552726211366397529312444568519101494498885207686e-122",
+    "Lambda_CC_lPl2_short": "2.84513592357e-122",
+    "gibbons_hawking_S_dS_85dps": "3.312593216615782163695994747607454958008190284650032002522479700797991894474467895989e+122",
+    "gibbons_hawking_S_dS_short": "3.31259321662e+122",
+    "rho_Lambda_over_MPl4_85dps": "1.132043615011408552419748468688457339357139401324790251735762612343097727159762326291e-123",
+    "rho_Lambda_over_MPl4_short": "1.13204361501e-123",
+    "log10_rho_Lambda_over_MPl4_short": "-122.946136840",
+    "rho_Lambda_quarter_eV_85dps": "0.002239455165509667260863548964805318092955186189515794884197679886298683631430874134613",
+    "rho_Lambda_quarter_eV_short": "0.00223945516551",
+    "v_EW4_over_MPl4_short": "1.65419604722e-67",
+    "Lambda_QCD4_over_MPl4_short": "5.16761301235e-79",
+    "decades_EW_above_rho_Lambda_short": "56.1647238192",
+    "decades_QCD_above_rho_Lambda_short": "44.6594268236",
+    "diagnostic_rho_Lambda_quarter_in_qou_nu1_nu2_window": true
+  },
+  "relic_radiation_sphaleron_and_adm": {
+    "T_nu_over_T_gamma_85dps": "0.7137658555036081706718999917626612475907965475890380669156267520845831470677187564632",
+    "T_nu_over_T_gamma_short": "0.713765855504",
+    "eight_gstar_SM": 854,
+    "eight_gstar_SM_plus_nuR": 896,
+    "eight_gstar_4thGen": 1064,
+    "eight_gstar_2HDM": 886,
+    "eight_gstar_PatiSalam_rank": 1008,
+    "sphaleron_B_over_BL_SM_85dps": "0.3544303797468354430379746835443037974683544303797468354430379746835443037974683544304",
+    "sphaleron_B_over_BL_SM_short": "0.354430379747",
+    "sphaleron_B_over_BL_2HDM_short": "0.347826086957",
+    "sphaleron_B_over_BL_4thGen_short": "0.356435643564",
+    "qou_x_KLRS_85dps": "0.3042904105053048730180346299088775547733668386664532822270973718922991742618604803734",
+    "qou_x_KLRS_short": "0.304290410505",
+    "su7_dark_adm_eta_DM_over_eta_B_bracket_short": [
+      "0.894054537327",
+      "1.14949869085"
+    ]
+  },
+  "accuracy_gravity_cosmo_tier_honesty_ledger": [
+    {
+      "observable": "G_N / M_Pl (alpha_G = (m_p/M_Pl)^2)",
+      "tier_status": "OPEN_F26 (Tier-1 scaling proved; 38-decade absolute scale open)",
+      "qou_derived_part": "Order-one aether G_q, N28 Palatini G_theta in (1,2), polynomial-in-H no-go, exact d-dim scaling & RG hierarchy ratios",
+      "missing_bridge": "conj:gravitational-coupling-fefferman / nonperturbative exponential scale lock",
+      "can_tighten_now": "Relative BSM hierarchy shifts (L_model/L_SM) and G_N-free ratios are exact now; absolute G_N needs new derivation"
+    },
+    {
+      "observable": "Lambda_CC / rho_Lambda",
+      "tier_status": "OPEN_CC (Tier-1 Koszul supertrace + N73/ker(eps_0) obstruction proved; 122-decade residual open)",
+      "qou_derived_part": "Str(N, m) = 0 for m < N = r_V + r_W cancels bare polynomial UV modes; N73 gives 4*lam*Delta_rho_EW = -|Q|^2 < 0 outside color-cusp ker(eps_0); d-dim de Sitter S_dS*Lambda*l_Pl^2 = 3*pi",
+      "missing_bridge": "Vacuum-energy cancellation mechanism after EWSB/QCD breaking (56-decade EW / 44-decade QCD / 122-decade Planck residual)",
+      "can_tighten_now": "Diagnostic observation rho_Lambda^(1/4) = 2.25 meV sits in QOU's [m_nu1=1.6, m_nu2=8.6] meV window; derivation still open"
+    },
+    {
+      "observable": "H_0 and T_CMB0",
+      "tier_status": "IRREDUCIBLE_F27_EPOCH_BOUNDARY (certified non-derivable from static microphysics)",
+      "qou_derived_part": "Epoch-free invariants T_nu/T_gamma = (4/11)^(1/3), SZ null x_0 = 3.8300, d-dim acceleration threshold Omega_m < 2/(d-1), JWST/quasar 1D drift ray, varying-q clock no-go",
+      "missing_bridge": "Observer cosmic-clock boundary a(t_0) (F27CosmicEpochSeparationBridge)",
+      "can_tighten_now": "Epoch-free dimensionless ratios already tightened; H_0 itself requires cosmological initial-condition / epoch datum"
+    },
+    {
+      "observable": "Omega_Lambda and w(a) (Dark Energy)",
+      "tier_status": "F27_EPOCH_BOUNDARY + TIER1_VARYING_Q_NOGO",
+      "qou_derived_part": "d-dim Friedmann acceleration (d-1)Omega_m < 2, w < -(d-3)/(d-1), DESI phantom turnaround u_a = 0, d-dim atomic-clock no-go E_Lambda*(alpha_dot/alpha/H_0) = (d-1)*E_alpha*(1+w_0)",
+      "missing_bridge": "Absolute rho_Lambda scale + cosmic epoch a(t_0)",
+      "can_tighten_now": "Varying-q(a) dark-energy models are already tightly constrained by atomic clocks via the exact no-go law"
+    },
+    {
+      "observable": "Omega_DM / Omega_b (Dark Matter)",
+      "tier_status": "OPEN_BSM_WINDOW (Tier-1 W_dark coupled-Koszul + AF confinement proved; relic abundance open)",
+      "qou_derived_part": "Active neutrinos strictly subdominant (Cowsik-McClelland); pure W_dark unconditionally confining with Lambda_dark > Lambda_QCD; SU(7)_dark ADM baryon bracket [14/3, 6]*m_p straddles Planck 5.36(8) at eta_DM/eta_B ~ 0.89-1.15",
+      "missing_bridge": "Dark-sector portal / primordial asymmetry generation eta_DM",
+      "can_tighten_now": "Cleanest open empirical BSM window in QOU; testable via sterile/dark-baryon phenomenology"
+    },
+    {
+      "observable": "eta_B (Baryon-to-Photon Ratio)",
+      "tier_status": "OPEN_LEPTOGENESIS_BRIDGE (SM EWBG ruled out by KLRS 2.76x; leptogenesis route open)",
+      "qou_derived_part": "QOU KLRS x_KLRS = 0.3043 > 0.11 rules out SM EWPT; universal Harvey-Turner sphaleron factor B/(B-L) = (8*N_gen+4*n_H)/(22*N_gen+13*n_H) = 28/79 in (1/4, 4/11); QOU seesaw + PMNS J_CP supplies CP & L violation",
+      "missing_bridge": "Heavy right-handed Majorana decay CP asymmetry epsilon_1 & washout efficiency kappa_f",
+      "can_tighten_now": "HIGH-VALUE NEXT DERIVATION: QOU already has seesaw ladder (#21770) + PMNS J_CP (#21764) + 28/79 sphaleron factor"
+    }
+  ],
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022, Planck 2018 (TT,TE,EE+lowE+lensing), and PDG 2024 measurements isolated strictly for post-derivation comparison and Tier-1/Tier-2 honesty audit.",
+    "datasets": {
+      "codata_2022": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "newton_G_m3_kg_s2": "6.67430e-11",
+        "newton_G_unc_m3_kg_s2": "0.00015e-11",
+        "si2019_h_J_s": "6.62607015e-34",
+        "si2019_c_m_s": "299792458",
+        "si2019_e_C": "1.602176634e-19",
+        "m_p_GeV": "0.93827208943",
+        "m_e_GeV": "0.00051099895069"
+      },
+      "planck_2018": {
+        "citation": "Planck Collaboration (N. Aghanim et al.), Planck 2018 results. VI. Cosmological parameters, Astron. Astrophys. 641 (2020) A6",
+        "H0_km_s_Mpc": "67.36",
+        "H0_unc_km_s_Mpc": "0.54",
+        "Omega_Lambda": "0.6847",
+        "Omega_Lambda_unc": "0.0073",
+        "Omega_m": "0.3153",
+        "Omega_b_h2": "0.02237",
+        "Omega_c_h2": "0.1200",
+        "Omega_DM_over_Omega_b": "5.3643272239606616",
+        "T_CMB0_K": "2.72548",
+        "eta_B": "6.12e-10",
+        "Mpc_m": "3.0856775814913673e22"
+      },
+      "qou_internal_derived_references": {
+        "note": "Published QOU proton-anchored zero-fit scales from main witnesses used solely for cross-sector scale diagnostics.",
+        "Lambda_QCD_TypeB_GeV": "0.32734",
+        "m_H_qou_GeV": "125.193",
+        "M_W_qou_GeV": "80.240",
+        "M_Z_qou_GeV": "91.057",
+        "v_EW_qou_GeV": "246.22",
+        "m_nu1_qou_eV": "0.0016",
+        "m_nu2_qou_eV": "0.0086",
+        "m_nu3_qou_eV": "0.0495"
+      }
+    }
+  },
+  "cross_engine_max_rel_diff_85dps": "6.245905468640434902568332423316998346207853992233555560280691445374692934278993720547e-114"
+}

@@ -22,7 +22,7 @@ variable {η : ℝ → R3}
 /-- The line integral of a curl-free field along a closed curve vanishes. -/
 lemma line_integral_eq_zero (hη : ClosedCurve 1 η) {B : R3 → R3} (hB : ContDiff ℝ 1 B)
     (hc : ∀ y, curl B y = 0) : ∫ t in Ioc (0 : ℝ) 1, B (η t) ⬝ᵥ deriv η t = 0 := by
-  have hBd : Differentiable ℝ B := hB.differentiable le_rfl
+  have hBd : Differentiable ℝ B := hB.differentiable one_ne_zero
   have hD : ∀ x u v, fderiv ℝ (fun y => dotL (B y)) x u v = fderiv ℝ B x u ⬝ᵥ v := fun x u v => by
     rw [show (fun y => dotL (B y)) = dotL ∘ B from rfl,
       (dotL.hasFDerivAt.comp x (hBd x).hasFDerivAt).fderiv]; rfl

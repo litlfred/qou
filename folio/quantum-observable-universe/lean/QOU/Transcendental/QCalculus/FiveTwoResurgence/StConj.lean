@@ -29,7 +29,7 @@ theorem st_conj {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D ≠ 0) {G G
   have ana : ∀ {A D : ℕ} {G : ℂ → ℂ → ℂ}, IsPower A D G → ∀ (m : ℤ), ∀ b ∈ S, AnalyticAt ℂ (st G m) b := by
     intro A D G hG m b h
     obtain ⟨h1, h2⟩ := mem.1 h
-    exact (half_rules (ne h1)).1.mul (AnalyticAt.comp' (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => ((m : ℂ) * b⁻¹, b))
+    exact (half_rules (ne h1)).1.mul (AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => G p.1 p.2) (f := fun b : ℂ => ((m : ℂ) * b⁻¹, b))
       (hG.ana _ _ h1 h2) ((analyticAt_const.mul (analyticAt_inv (ne h1))).prod analyticAt_id))
   refine ⟨ana hG m b (mem.2 ⟨hb, hb1⟩), ?_⟩
   have oS : IsOpen S := hS ▸ (isOpen_lt continuous_const continuous_re).inter Metric.isOpen_ball

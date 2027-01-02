@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T07:30:48.074686+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-02T00:33:23.716850+00:00",
+  "commitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
   "durationMs": 0,
   "computation": "meson-gen3-eta-phi",
   "scriptFile": "meson_gen3_eta_phi.py",
-  "scriptHash": "968d283b2f4d",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "1ef72b8942b3",
+  "scriptCommitSha": "8e4938a99be6dd866969ec3cc4d94573c3c5645c",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -84,7 +84,7 @@
     "meson": "φ",
     "residual": 0.0021667959589038517
   },
-  "timestamp": "2026-12-16T07:30:48+00:00",
+  "timestamp": "2027-01-02T00:33:23+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

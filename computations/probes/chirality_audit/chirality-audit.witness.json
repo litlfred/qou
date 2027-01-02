@@ -1,4 +1,5 @@
 {
+ "scriptFile": "chirality_audit_probe.py",
  "results": {
   "trefoil s0^3 s1": {
    "zD_equal": false,

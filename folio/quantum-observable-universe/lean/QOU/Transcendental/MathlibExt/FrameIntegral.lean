@@ -88,7 +88,7 @@ theorem exists_lintegral_frame_le (𝕜 : Type*) [RCLike 𝕜] {n : ℕ}
         by_cases hx : (Fin.snoc w x : Fin (k + 1) → _) ∈ boundedFrames 𝕜 (k + m) (k + 1) c
         swap
         · rw [indicator_of_notMem hx]
-          exact zero_le _
+          exact zero_le
         rw [indicator_of_mem hx,
           indicator_of_mem (show x ∈ {x | ∀ i, ‖⟪unitVec w i, x⟫_𝕜‖ ≤ c * radius w i} from
             (snoc_mem_boundedFrames x hx).2)]
@@ -108,7 +108,7 @@ theorem exists_lintegral_frame_le (𝕜 : Type*) [RCLike 𝕜] {n : ℕ}
     rw [lintegral_indicator hS]
     refine (lintegral_const_mul _ (hH.comp
       (measurable_pi_iff.2 fun j => measurable_radius j))).trans_le ?_
-    refine (mul_le_mul_left' (ih H hH) _).trans (le_of_eq ?_)
+    refine (mul_le_mul_right (ih H hH) _).trans (le_of_eq ?_)
     have h₅ : ∫⁻ r in I', density e (k + m) (k + 1) r * F r =
         ∫⁻ r in I, density e (k + m) k r * H r := by
       have hD : Measurable fun r => density e (k + m) (k + 1) r * F r :=

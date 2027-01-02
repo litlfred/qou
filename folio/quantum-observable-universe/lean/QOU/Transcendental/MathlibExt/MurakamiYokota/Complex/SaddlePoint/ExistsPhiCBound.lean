@@ -23,8 +23,9 @@ theorem exists_phiC_bound {η : ℝ} (hη : 0 < η) : ∃ ε : ℝ, 0 < ε ∧ �
     simp only [ContinuousAt, deriv_phiC_zero, norm_zero] at this
     exact this.eventually (gt_mem_nhds (by norm_num))
   have h2 : ∀ᶠ u in 𝓝 (0 : ℂ), ‖phiC u + (Real.pi / 3 : ℝ) * I‖ < η := by
-    have := (analyticAt_phiC.continuousAt.add_const ((Real.pi / 3 : ℝ) * I)).norm
-    simp only [phiC_zero, neg_add_cancel, norm_zero] at this
+    have : ContinuousAt (fun u => ‖phiC u + (Real.pi / 3 : ℝ) * I‖) 0 :=
+      (analyticAt_phiC.continuousAt.add_const ((Real.pi / 3 : ℝ) * I)).norm
+    simp only [ContinuousAt, phiC_zero, neg_add_cancel, norm_zero] at this
     exact this.eventually (gt_mem_nhds hη)
   have h3 : ∀ᶠ u in 𝓝 (0 : ℂ), DifferentiableAt ℂ phiC u :=
     analyticAt_phiC.eventually_analyticAt.mono fun u h => h.differentiableAt

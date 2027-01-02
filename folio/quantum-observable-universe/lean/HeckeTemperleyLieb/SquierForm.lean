@@ -1,5 +1,8 @@
 import HeckeTemperleyLieb.SeifertDeterminant
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Squier 1984: the Burau representation is unitary
 

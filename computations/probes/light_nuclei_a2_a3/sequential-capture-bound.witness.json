@@ -1,4 +1,5 @@
 {
+ "scriptFile": "sequential_capture_bound_probe.py",
  "qMax": "111/100",
  "q0Anchor": "proton",
  "q0Source": "qou_substrate.constants.Q_50_DIGIT_STR",

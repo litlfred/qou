@@ -32,7 +32,7 @@ variable {A' : Type} [NormedRing A'] [NormedAlgebra ℝ A'] [StarRing A'] [StarM
   [CStarRing A'] [FiniteDimensional ℝ A'] [CompleteSpace A']
 
 /-- The composition with a homomorphism. -/
-def traces.comp (θ : A' →⋆ₐ[ℝ] A) : traces A →ₗ[ℝ] traces A' where
+noncomputable def traces.comp (θ : A' →⋆ₐ[ℝ] A) : traces A →ₗ[ℝ] traces A' where
   toFun τ := ⟨τ.1 ∘ₗ (θ : A' →ₐ[ℝ] A).toLinearMap, fun a b => by
     change τ.1 (θ (a * b)) = τ.1 (θ (b * a))
     rw [map_mul θ, map_mul θ, τ.2]⟩

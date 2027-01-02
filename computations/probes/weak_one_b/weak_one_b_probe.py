@@ -2,7 +2,7 @@ import sys, json, os
 _ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../..")
 sys.path.insert(0, os.path.join(_ROOT, "tools/qou-substrate/python"))
 from qou_substrate.precision import set_compute_dps; set_compute_dps()
-from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.witness import atomic_write_json, q0_stamped, WitnessBuilder as _WB
 import mpmath as mp
 from qou_substrate.constants import q_at  # proton-pinned q0 at full precision (reference-literal ratchet)
 from qou_substrate.constants import M_E_MEV_STR  # CODATA 2022 m_e (reference-literal ratchet)
@@ -116,4 +116,4 @@ for arm in tau0:
             "g_A_at_bV": mp.nstr(g(arm, bv), 6), "g_A_vs_lattice": mp.nstr((g(arm, bv)-gl)/gl, 4),
             "tau_q0": mp.nstr(tau(arm, q0, read), 7)}
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-atomic_write_json(os.path.join(_HERE, "weak_one_b.witness.json"), q0_stamped(out, "proton"), indent=1)
+atomic_write_json(os.path.join(_HERE, "weak_one_b.witness.json"), _WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=1)

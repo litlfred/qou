@@ -1,0 +1,7 @@
+*Item 1.* Set $A_0 = c G J$. Since $K G = I$ and $b c = 1$, $b K A_0 = J$. Expanding $S_J(A_0 + B)$ with symmetry of $K$ cancels the linear term $2 b \langle B, K A_0 \rangle - 2 \langle B, J \rangle = 0$ and leaves $b \langle A_0, K A_0 \rangle - 2 \langle A_0, J \rangle + b \langle B, K B \rangle = -c \langle J, G J \rangle + b \langle B, K B \rangle$. For $J = t j + t' j'$ with symmetric $G$, the two cross terms $c t t' \langle j, G j' \rangle$ and $c t' t \langle j', G j \rangle$ are equal and sum to $2 c t t' \langle j, G j' \rangle$.
+
+*Item 2.* Direct evaluation on $T_2 = (1, -1, 0, 0, 0)$, $C_2 = (0, 0, 1, -1, 0)$, and $Y_6 = (3, 3, -2, -2, -2)$ yields $2\mu$, $2\nu$, $6(2\nu + 3\mu)$, and zero on all three mixed pairs because $T_2$ and $C_2$ have disjoint support and vanish against the block-constant entries of $Y_6$.
+
+*Item 3.* From the norm equations, $r(2\nu + 3\mu) = 3\mu$ and $s\nu = \mu$. Multiplying $(9(r - 3)) - (4r - 24s)$ by $\nu(2\nu + 3\mu)$ gives $18(3\nu + 4\mu)(\mu - \nu)$, and multiplying $(9(1 + r)) - (12s + 4r)$ by $\nu(2\nu + 3\mu)$ gives $18(\nu + 2\mu)(\nu - \mu)$. Because $\mu, \nu > 0$ in a strictly ordered ring, $\nu(2\nu + 3\mu)$, $3\nu + 4\mu$, and $\nu + 2\mu$ are strictly positive, so each difference vanishes if and only if $\mu = \nu$. Likewise $5r = 3$ is equivalent to $15\mu = 3(2\nu + 3\mu)$, i.e. $6\mu = 6\nu$, hence $\mu = \nu$.
+
+*Item 4.* Factoring gives $2(d^2 - 1) - 3d = (2d + 1)(d - 2) > 0$ for $d > 2$. $\square$

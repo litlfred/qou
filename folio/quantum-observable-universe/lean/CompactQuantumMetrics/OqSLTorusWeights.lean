@@ -64,7 +64,9 @@ noncomputable def weightedLift {B : Type*} [Ring B] [Algebra R B] (y : Fin n →
       rw [prod_ofFn_single, Finset.sum_add_distrib, Equiv.sum_comp σ κ, hρ, hκ, add_zero,
         smul_single]
     rw [Finset.sum_congr rfl fun σ _ => h σ]
-    exact (Finsupp.single_finset_sum _ _ _).symm.trans (by rw [← det_eq_sum_perm, hd, one_def]))
+    exact (map_sum (AddMonoidAlgebra.singleAddHom (R := B) (0 : ℤ)) _ _).symm.trans (by
+      change single 0 _ = _
+      rw [← det_eq_sum_perm, hd, one_def]))
 
 theorem weightedLift_slx {B : Type*} [Ring B] [Algebra R B] {y : Fin n → Fin n → B}
     {hy : IsFRT (R := R) (q := q) y} {hd : minor q y Finset.univ Finset.univ = 1}

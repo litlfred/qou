@@ -22,7 +22,7 @@ theorem hasDerivAt_rayInt (hb : (I * b ^ 3).re < 0) {k : ℕ} (hk : k ≤ 1) (a 
     HasDerivAt (rayInt b k a) (I * rayInt b (k + 1) a z) z := by
   obtain ⟨K, hK⟩ := exists_rayFn_le hb (max (|z| + 1) ‖a‖)
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume.restrict (Ioi (0 : ℝ))) (𝕜 := ℝ) (x₀ := z)
-    (F := fun x (v : ℝ) => rayFn b k a x v) (F' := fun x (v : ℝ) => I * rayFn b (k + 1) a x v) (bound := fun v => K * Real.exp (-1 * v)) one_pos
+    (F := fun x (v : ℝ) => rayFn b k a x v) (F' := fun x (v : ℝ) => I * rayFn b (k + 1) a x v) (bound := fun v => K * Real.exp (-1 * v)) (s := Metric.ball z 1) (Metric.ball_mem_nhds z one_pos)
     (Eventually.of_forall fun x => (continuous_rayFn b k a x).aestronglyMeasurable) (integrableOn_ray hb (by omega) a z)
     (continuous_const.mul (continuous_rayFn b (k + 1) a z)).aestronglyMeasurable ?_ (integrable_expDecay K)
     (Eventually.of_forall fun v x _ => hasDerivAt_rayFn b k a x v)

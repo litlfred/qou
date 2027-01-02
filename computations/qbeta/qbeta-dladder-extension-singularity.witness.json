@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-23T15:36:02.729508+00:00",
-  "commitSha": "b52a5dfe5754ea6b24a62a39251732cca3f4b471",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-31T22:38:52.419077+00:00",
+  "commitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "assertions": [
     {
       "name": "extended_past_21",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 54,
+  "durationMs": 20,
   "computation": "qbeta-dladder-extension-singularity",
   "scriptFile": "qbeta_dladder_extension_singularity_probe.py",
-  "scriptHash": "3544c5355586",
-  "scriptCommitSha": "b52a5dfe5754ea6b24a62a39251732cca3f4b471",
+  "scriptHash": "ac2929530812",
+  "scriptCommitSha": "52a45cf19f3b7a8257109d515b8cb06874f4989a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -42,13 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -71,5 +73,7 @@
     "estimator_gap": "0.171901",
     "estimators_consistent": false,
     "verdict": "D-ladder extended exactly to k=31. Divergence-class C: 0.07737→0.06134; Borel–Leroy s*: 0.1865→0.1594 (drift 0.0271). The estimator inconsistency PERSISTS at k=31 (gap 0.172) — consistent with structural q-Gevrey drift (no single Gevrey index), reinforcing that the honest resummation is the genuine Écalle acceleration / Φ_b state integral, not any fixed-order Borel–Leroy. Scope-(a) measurement. No c_k wired; no fit; no tier change."
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "analyzes formal D-ladder coefficient growth d_k (k<=31) and dlog-Pade vs root-test singularity estimators; never evaluates q0"
 }

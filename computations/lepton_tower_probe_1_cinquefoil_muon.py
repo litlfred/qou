@@ -31,6 +31,12 @@ Audit-only; no production wiring.
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import json
 import sys
 from datetime import datetime, timezone
@@ -65,11 +71,11 @@ def main() -> int:
     z = q0 ** 3 / (q0 ** 2 + 1)  # Markov parameter
 
     print("=== Substrate at q_0 ===")
-    print(f"  q_0    = {float(q0):.15f}")
-    print(f"  h      = q - q⁻¹ = {float(h):.10f}")
-    print(f"  z      = 1/(q^½ + q^{{-½}}) = {float(z):.10f}")
-    print(f"  ℏ_q²   = {float(hbar_q_sq):.10f}")
-    print(f"  1/ℏ_q² = {float(1/hbar_q_sq):.6f}")
+    print(f"  q_0    = {_df(q0):.15f}")
+    print(f"  h      = q - q⁻¹ = {_df(h):.10f}")
+    print(f"  z      = 1/(q^½ + q^{{-½}}) = {_df(z):.10f}")
+    print(f"  ℏ_q²   = {_df(hbar_q_sq):.10f}")
+    print(f"  1/ℏ_q² = {_df(1/hbar_q_sq):.6f}")
     print()
 
     # Recurrence: P_0 = 1, Q_0 = 0; P_{m+1} = h² P_m + P_m + h Q_m; Q_{m+1} = h P_m + Q_m
@@ -95,7 +101,7 @@ def main() -> int:
             "abs_tr_M_A": fmt(mp.fabs(tr_M_A)),
             "abs_tr_M_B": fmt(mp.fabs(tr_M_B)),
         })
-        print(f"  m={m}  T(2,{2*m+1:2d})  P_m = {float(P_m):.8f}  Q_m = {float(Q_m):.8f}  |tr_M(A)| = {float(mp.fabs(tr_M_A)):.6f}")
+        print(f"  m={m}  T(2,{2*m+1:2d})  P_m = {_df(P_m):.8f}  Q_m = {_df(Q_m):.8f}  |tr_M(A)| = {_df(mp.fabs(tr_M_A)):.6f}")
         # Step
         P_next = h*h*P_m + P_m + h*Q_m
         Q_next = h*P_m + Q_m
@@ -112,8 +118,8 @@ def main() -> int:
     ratio_tau           = mp.fabs(tr_M_tau)           / mp.fabs(tr_M_e)
 
     print(f"  Direct ratios (Markov conv A):")
-    print(f"    |tr_M(T(2,5))| / |tr_M(trefoil)| = {float(ratio_mu_cinquefoil):.6f}  (vs CODATA m_μ/m_e = {float(cal2_target):.4f})")
-    print(f"    |tr_M(T(2,7))| / |tr_M(trefoil)| = {float(ratio_tau):.6f}  (vs CODATA m_τ/m_e = {float(cal_tau_e):.4f})")
+    print(f"    |tr_M(T(2,5))| / |tr_M(trefoil)| = {_df(ratio_mu_cinquefoil):.6f}  (vs CODATA m_μ/m_e = {_df(cal2_target):.4f})")
+    print(f"    |tr_M(T(2,7))| / |tr_M(trefoil)| = {_df(ratio_tau):.6f}  (vs CODATA m_τ/m_e = {_df(cal_tau_e):.4f})")
     print()
 
     # Required ξ_m prefactor to close
@@ -123,9 +129,9 @@ def main() -> int:
     codata_tau_mu = cal_tau_e / cal2_target
 
     print(f"  Required ξ_m prefactor (ratio = CODATA / direct):")
-    print(f"    ξ_2 (cinquefoil-as-muon) = {float(xi_2):.6f}  (compare to 1/ℏ_q² = {float(1/hbar_q_sq):.6f}; ratio = {float(xi_2 * hbar_q_sq):.4f})")
-    print(f"    ξ_3 (septafoil-as-tau)   = {float(xi_3):.6f}  (compare to 1/ℏ_q² = {float(1/hbar_q_sq):.6f}; ratio = {float(xi_3 * hbar_q_sq):.4f})")
-    print(f"    ξ_3 / ξ_2                = {float(xi_ratio_3_2):.4f}  (compare to CODATA m_τ/m_μ = {float(codata_tau_mu):.4f})")
+    print(f"    ξ_2 (cinquefoil-as-muon) = {_df(xi_2):.6f}  (compare to 1/ℏ_q² = {_df(1/hbar_q_sq):.6f}; ratio = {_df(xi_2 * hbar_q_sq):.4f})")
+    print(f"    ξ_3 (septafoil-as-tau)   = {_df(xi_3):.6f}  (compare to 1/ℏ_q² = {_df(1/hbar_q_sq):.6f}; ratio = {_df(xi_3 * hbar_q_sq):.4f})")
+    print(f"    ξ_3 / ξ_2                = {_df(xi_ratio_3_2):.4f}  (compare to CODATA m_τ/m_μ = {_df(codata_tau_mu):.4f})")
     print()
 
     if mp.fabs(xi_ratio_3_2 - codata_tau_mu) / codata_tau_mu < mp.mpf("0.05"):
@@ -144,10 +150,10 @@ def main() -> int:
     ratio_4_1 = mp.fabs(tr_M_4_1) / mp.fabs(tr_M_e)
     xi_4_1 = cal2_target / ratio_4_1
     print(f"=== Cross-check: muon = 4_1 (canonical paper) ===")
-    print(f"  |tr_M(4_1)| = z²(1 - h + h³) = {float(mp.fabs(tr_M_4_1)):.6f}")
-    print(f"  |tr_M(4_1)| / |tr_M(trefoil)| = {float(ratio_4_1):.6f}")
-    print(f"  Required ξ_(4_1) = {float(xi_4_1):.6f}")
-    print(f"  Compare ξ_2 (T(2,5)) = {float(xi_2):.6f}; ratio = {float(xi_4_1/xi_2):.4f}")
+    print(f"  |tr_M(4_1)| = z²(1 - h + h³) = {_df(mp.fabs(tr_M_4_1)):.6f}")
+    print(f"  |tr_M(4_1)| / |tr_M(trefoil)| = {_df(ratio_4_1):.6f}")
+    print(f"  Required ξ_(4_1) = {_df(xi_4_1):.6f}")
+    print(f"  Compare ξ_2 (T(2,5)) = {_df(xi_2):.6f}; ratio = {_df(xi_4_1/xi_2):.4f}")
     print()
 
     # Witness

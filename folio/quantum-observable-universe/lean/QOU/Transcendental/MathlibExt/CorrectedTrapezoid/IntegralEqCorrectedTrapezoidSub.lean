@@ -98,8 +98,9 @@ theorem integral_eq_corrected_trapezoid_sub
     · exact (hwcont.mul hcont).intervalIntegrable
     · exact (continuousOn_const.mul hfcont).intervalIntegrable
   have hftc := integral_eq_sub_of_hasDerivAt hF hint
-  rw [integral_sub ((hwcont.mul hcont).intervalIntegrable)
+  erw [integral_sub ((hwcont.mul hcont).intervalIntegrable)
     ((continuousOn_const.mul hfcont).intervalIntegrable)] at hftc
+  simp only [Pi.mul_apply] at hftc
   rw [intervalIntegral.integral_const_mul] at hftc
   linear_combination -hftc / 24
 end MathlibExt

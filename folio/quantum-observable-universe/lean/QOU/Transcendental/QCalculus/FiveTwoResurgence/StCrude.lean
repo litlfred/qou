@@ -77,7 +77,7 @@ theorem st_crude : ∃ C : ℝ, 0 < C ∧ ∀ {A D : ℕ} {G : ℂ → ℂ → �
       rw [norm_mul, norm_mul]; gcongr
     have k := (norm_add_le (τ * serTwo D 0 q 1 * jetZero A p (p ^ m) - 2 * serOne D 0 q 1 * serOne A m p (p ^ m))
       (T * jetZero D q 1 * serTwo A m p (p ^ m))).trans (add_le_add (norm_sub_le _ _) le_rfl)
-    have y45 : Y ^ 4 * W ^ 2 ≤ Y ^ 5 * W ^ 2 := by gcongr; exact Y1; norm_num
+    have y45 : Y ^ 4 * W ^ 2 ≤ Y ^ 5 * W ^ 2 := by gcongr; norm_num
     have y5 : 0 ≤ Y ^ 5 * W ^ 2 := by positivity
     calc _ ≤ (1 * (300 * Y ^ 4 * W) * W + 2 * (15 * Y ^ 2 * W) * (15 * Y ^ 2 * W) + Y * W * (300 * Y ^ 4 * W)) / 2 :=
           div_le_div_of_nonneg_right (k.trans (add_le_add (add_le_add h1 h2) h3)) zero_le_two

@@ -72,7 +72,14 @@ from __future__ import annotations
 import json
 import sys
 from itertools import combinations
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(k):
+        r = r * (n - i) // (i + 1)
+    return r
 from pathlib import Path
 
 COMP = Path(__file__).resolve().parent.parent

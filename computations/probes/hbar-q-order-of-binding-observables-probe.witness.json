@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-22T22:13:53.514602+00:00",
-  "commitSha": "bd5452e5df7ad3fe3610a51491f69be95d8c91d4",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:03:00.728976+00:00",
+  "commitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "assertions": [
     {
       "name": "D_trace_difference_classical_floor_is_1_over_8",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 433,
+  "durationMs": 1400,
   "computation": "hbar-q-order-of-binding-observables-probe",
   "scriptFile": "hbar_q_order_of_binding_observables_probe.py",
-  "scriptHash": "f0e6b1d547ce",
-  "scriptCommitSha": "9a5f460939667ad6740f51fc28c19cdbdfb6a017",
+  "scriptHash": "a7530c996942",
+  "scriptCommitSha": "979a538e1371b4293e58469ce92bd750dbd478c5",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -66,7 +66,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -74,7 +74,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

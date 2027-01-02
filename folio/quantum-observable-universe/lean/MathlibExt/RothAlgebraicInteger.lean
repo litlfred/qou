@@ -52,7 +52,7 @@ theorem prod_norm_embeddings_eq_abs_norm (x : K) :
     rw [eq_ratCast]; simp
   have hR : ‖∏ σ : K →ₐ[ℚ] ℂ, σ x‖ = ∏ φ : K →+* ℂ, ‖φ x‖ := by
     rw [norm_prod]
-    exact (Fintype.prod_equiv RingHom.equivRatAlgHom (fun f : K →+* ℂ => ‖f x‖)
+    exact (Fintype.prod_equiv (RingHom.equivRatAlgHom K ℂ) (fun f : K →+* ℂ => ‖f x‖)
       (fun φ : K →ₐ[ℚ] ℂ => ‖φ x‖) (fun _ => by simp [RingHom.equivRatAlgHom_apply])).symm
   rw [← hR, ← key, hL]
 
@@ -86,7 +86,7 @@ theorem eq_zero_of_norm_mul_pow_lt_one {x : 𝓞 K} {φ₀ : K →+* ℂ} {M : �
       ≤ M ^ (Fintype.card (K →+* ℂ) - 1) := by
     calc (∏ φ ∈ Finset.univ.erase φ₀, ‖φ (x : K)‖)
         ≤ ∏ _φ ∈ Finset.univ.erase φ₀, M :=
-          Finset.prod_le_prod (fun φ _ => norm_nonneg _)
+          Finset.prod_le_prod₀ (fun φ _ => norm_nonneg _)
             (fun φ hφ => hother φ (Finset.ne_of_mem_erase hφ))
       _ = M ^ (Fintype.card (K →+* ℂ) - 1) := by rw [Finset.prod_const, hcard]
   have hφ0 : (0 : ℝ) ≤ ‖φ₀ (x : K)‖ := norm_nonneg _
@@ -149,15 +149,15 @@ theorem exists_ringOfIntegers_mul_coeff_translate (pn : Fin m → ℤ) (qd : Fin
     (hdeg : ∀ h, degreeOf h P ≤ r h) (i : Fin m →₀ ℕ) :
     ∃ y : 𝓞 K, (algebraMap (𝓞 K) K) y
       = ((∏ h, (qd h) ^ (r h) : ℕ) : K)
-        * coeff i (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
-            (map (algebraMap (𝓞 K) K) P)) := by
+        * (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
+            (map (algebraMap (𝓞 K) K) P)).coeff i := by
   classical
   rw [coeff_translate_eq_sum, Finset.mul_sum]
   refine exists_preimage_sum _ _ _ (fun n hn => ?_)
   have hnP : n ∈ P.support := support_map_subset (algebraMap (𝓞 K) K) P hn
   have hnr : ∀ h, n h ≤ r h := fun h => le_trans (monomial_le_degreeOf h hnP) (hdeg h)
   obtain ⟨z, hz⟩ := exists_int_mul_translateMatrix_deg pn qd hq r hnr i
-  refine ⟨coeff n P * (z : 𝓞 K), ?_⟩
+  refine ⟨P.coeff n * (z : 𝓞 K), ?_⟩
   have htm : translateMatrix (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ))) i n
       = algebraMap ℚ K (translateMatrix (fun h => (pn h : ℚ) / (qd h : ℚ)) i n) :=
     (translateMatrix_map (algebraMap ℚ K) _ i n).symm
@@ -171,7 +171,7 @@ theorem exists_ringOfIntegers_mul_coeff_translate (pn : Fin m → ℤ) (qd : Fin
     rw [hDcast, ← map_mul, hz]
     exact map_intCast _ z
   rw [map_mul, coeff_map, htm, map_intCast]
-  linear_combination (-((algebraMap (𝓞 K) K) (coeff n P))) * hz'
+  linear_combination (-((algebraMap (𝓞 K) K) (P.coeff n))) * hz'
 
 /-- **Step 2's index lower bound over `𝓞 K`.**  Every low-weight translated coefficient that is
 small at `φ₀` and bounded at the other conjugates vanishes, and enough vanishing is a lower bound
@@ -186,11 +186,11 @@ theorem le_index_of_norm_lt (pn : Fin m → ℤ) (qd : Fin m → ℕ) (hq : ∀ 
     (hsmall : ∀ i : Fin m →₀ ℕ, idxWeight r i < ν →
       (∀ φ : K →+* ℂ, φ ≠ φ₀ →
           ((∏ h, (qd h) ^ (r h) : ℕ) : ℝ)
-            * ‖φ (coeff i (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
-                (map (algebraMap (𝓞 K) K) P)))‖ ≤ M)
+            * ‖φ ((translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
+                (map (algebraMap (𝓞 K) K) P)).coeff i)‖ ≤ M)
         ∧ ((∏ h, (qd h) ^ (r h) : ℕ) : ℝ)
-            * ‖φ₀ (coeff i (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
-                (map (algebraMap (𝓞 K) K) P)))‖
+            * ‖φ₀ ((translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
+                (map (algebraMap (𝓞 K) K) P)).coeff i)‖
             * M ^ (Fintype.card (K →+* ℂ) - 1) < 1) :
     ((ν : ℚ) : WithTop ℚ)
       ≤ index r (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
@@ -204,8 +204,8 @@ theorem le_index_of_norm_lt (pn : Fin m → ℤ) (qd : Fin m → ℕ) (hq : ∀ 
   obtain ⟨hother, hlt⟩ := hsmall i hi
   have hnorm : ∀ φ : K →+* ℂ, ‖φ ((algebraMap (𝓞 K) K) y)‖
       = ((∏ h, (qd h) ^ (r h) : ℕ) : ℝ)
-        * ‖φ (coeff i (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
-            (map (algebraMap (𝓞 K) K) P)))‖ := by
+        * ‖φ ((translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
+            (map (algebraMap (𝓞 K) K) P)).coeff i)‖ := by
     intro φ
     rw [hy, map_mul, map_natCast, norm_mul, Complex.norm_natCast]
   have hy0 : y = 0 := by
@@ -237,9 +237,9 @@ at every conjugate, and why the `d−1` "other" bounds are about the same polyno
 same way. -/
 theorem embedding_coeff_translate (φ : K →+* ℂ) (β : Fin m → ℚ)
     (P : MvPolynomial (Fin m) (𝓞 K)) (i : Fin m →₀ ℕ) :
-    φ (coeff i (translate (fun h => algebraMap ℚ K (β h)) (map (algebraMap (𝓞 K) K) P)))
-      = coeff i (translate (fun h => ((β h : ℚ) : ℂ))
-          (map φ (map (algebraMap (𝓞 K) K) P))) := by
+    φ ((translate (fun h => algebraMap ℚ K (β h)) (map (algebraMap (𝓞 K) K) P)).coeff i)
+      = (translate (fun h => ((β h : ℚ) : ℂ))
+          (map φ (map (algebraMap (𝓞 K) K) P))).coeff i := by
   have hfix : ∀ h, φ (algebraMap ℚ K (β h)) = ((β h : ℚ) : ℂ) := by
     intro h
     have hcomp : (φ.comp (algebraMap ℚ K)) = (algebraMap ℚ ℂ) := RingHom.ext_rat _ _
@@ -255,10 +255,10 @@ the translation point's own size.  This is what each of the `d−1` other conjug
 theorem norm_embedding_coeff_translate_le (φ : K →+* ℂ) (pn : Fin m → ℤ) (qd : Fin m → ℕ)
     (r : Fin m → ℕ) {P : MvPolynomial (Fin m) (𝓞 K)} (hdeg : ∀ h, degreeOf h P ≤ r h)
     {H B' : ℝ} (hB1' : 1 ≤ B')
-    (hH : ∀ k, house ((algebraMap (𝓞 K) K) (coeff k P)) ≤ H)
+    (hH : ∀ k, house ((algebraMap (𝓞 K) K) (P.coeff k)) ≤ H)
     (hβ : ∀ h, ‖((((pn h : ℚ) / (qd h : ℚ)) : ℚ) : ℂ)‖ ≤ B') (i : Fin m →₀ ℕ) :
-    ‖φ (coeff i (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
-        (map (algebraMap (𝓞 K) K) P)))‖
+    ‖φ ((translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
+        (map (algebraMap (𝓞 K) K) P)).coeff i)‖
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B') ^ (∑ h, r h)) := by
   rw [embedding_coeff_translate]
   refine seminorm_coeff_translate_le submultSeminorm_norm_complex _ hB1' hβ
@@ -276,7 +276,7 @@ step 1 at all — the polynomial's defining property would be inert. -/
 theorem norm_embedding_coeff_translate_le_index (φ₀ : K →+* ℂ) (pn : Fin m → ℤ) (qd : Fin m → ℕ)
     (r : Fin m → ℕ) {P : MvPolynomial (Fin m) (𝓞 K)} (hdeg : ∀ h, degreeOf h P ≤ r h)
     (α : Fin m → 𝓞 K) {H B : ℝ} (hB1 : 1 ≤ B)
-    (hH : ∀ k, house ((algebraMap (𝓞 K) K) (coeff k P)) ≤ H)
+    (hH : ∀ k, house ((algebraMap (𝓞 K) K) (P.coeff k)) ≤ H)
     (hα : ∀ h, house ((algebraMap (𝓞 K) K) (α h)) ≤ B)
     {G : Fin m → ℝ} (hG0 : ∀ h, 0 ≤ G h) (hG1 : ∀ h, G h ≤ 1)
     (hγ : ∀ h, ‖((((pn h : ℚ) / (qd h : ℚ)) : ℚ) : ℂ)
@@ -286,8 +286,8 @@ theorem norm_embedding_coeff_translate_le_index (φ₀ : K →+* ℂ) (pn : Fin 
     (i : Fin m →₀ ℕ) {S : ℝ} (hS0 : 0 ≤ S)
     (hS : ∀ n : Fin m →₀ ℕ, (∀ h, n h ≤ r h) → μ ≤ idxWeight r n →
       (∏ h, (G h) ^ (n h - i h)) ≤ S) :
-    ‖φ₀ (coeff i (translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
-        (map (algebraMap (𝓞 K) K) P)))‖
+    ‖φ₀ ((translate (fun h => algebraMap ℚ K ((pn h : ℚ) / (qd h : ℚ)))
+        (map (algebraMap (𝓞 K) K) P)).coeff i)‖
       ≤ ((∏ h, (r h + 1) : ℕ) : ℝ)
         * ((((∏ h, (r h + 1) : ℕ) : ℝ) * (H * (2 * B) ^ (∑ h, r h)))
             * ((2 : ℝ) ^ (∑ h, r h) * S)) := by

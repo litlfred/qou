@@ -135,9 +135,9 @@ def main() -> int:
     )
 
     print("=== I-par: bar-parity of the connected 4-body building blocks ===")
-    print(f"  z  = {float(z_q):.6f}   bar-EVEN  (z(q)=z(q⁻¹))")
-    print(f"  h  = {float(h_q):.6f}   bar-ODD   (h(q)=−h(q⁻¹))")
-    print(f"  pn = z − h/2 : even={float(pn_even):.6f}  odd={float(pn_odd):.6f}  → bar-MIXED")
+    print(f"  z  = {mp.nstr(z_q, 7)}   bar-EVEN  (z(q)=z(q⁻¹))")
+    print(f"  h  = {mp.nstr(h_q, 7)}   bar-ODD   (h(q)=−h(q⁻¹))")
+    print(f"  pn = z − h/2 : even={mp.nstr(pn_even, 7)}  odd={mp.nstr(pn_odd, 7)}  → bar-MIXED")
     print("  ⇒ connected b₄ is bar-MIXED; binding magnitude = bar-EVEN projection b₄^even.")
     print("  (I-par refined from 'b₄ bar-even' to 'use b₄^even'; bar-odd is radiated.)")
     print("witness ->", out)

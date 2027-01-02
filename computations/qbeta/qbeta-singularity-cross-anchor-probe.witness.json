@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:05:29.825673+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
-  "durationMs": 5,
+  "computedAt": "2027-01-01T23:24:03.403439+00:00",
+  "commitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
+  "durationMs": 4,
   "computation": "qbeta-singularity-cross-anchor-probe",
   "scriptFile": "qbeta_singularity_cross_anchor_probe.py",
-  "scriptHash": "f5c08cd61b36",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptHash": "e3d5a1cd7f1e",
+  "scriptCommitSha": "7ab22c7bd37c73711128a2a398ab50473f9ca83a",
   "precisionMetadata": {
     "compute_dps": 100,
     "output_dps": 60,

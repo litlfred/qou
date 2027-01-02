@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.LocalCocycleTransport.LiftOfSubset
 import Mathlib.Topology.FiberBundle.Basic
-import Mathlib.Topology.Covering
+import Mathlib.Topology.Covering.Basic
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Tactic.Group
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
@@ -41,7 +41,9 @@ theorem lift_eq_of_local {x y : X} (γ : Path x y) (g : G) (v : I → G) (hv0 : 
     simp
   have := (C.isCoveringMap.eq_liftPath_iff (Γ := fun s => C.pt (γ s) (v s))
     (γ := γ.toContinuousMap) (e := C.pt x g) γ.source).mpr
-    ⟨hcont, funext fun s => rfl, by simp [hv0, pt]⟩
+    ⟨hcont, funext fun s => rfl, by
+      show C.pt (γ 0) (v 0) = C.pt x g
+      rw [γ.source, hv0]⟩
   exact (congrFun this t).symm
 
 

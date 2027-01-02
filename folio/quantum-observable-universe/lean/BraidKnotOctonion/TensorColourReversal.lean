@@ -60,7 +60,7 @@ variable (q : Aˣ) (h : (q : A) * ((q⁻¹ : Aˣ) : A) = 1) (t : Hecke A (q : A)
 
 /-- The Hecke algebra acting by the opposite braidings. -/
 noncomputable def rhoRev : Hecke A (q : A) ((q⁻¹ : Aˣ) : A) n →ₐ[A] Module.End A (Tensor A (r + 1) (n + 1)) :=
-  ((revL A r (n + 1)).algConj A).toAlgHom.comp (rhoGL (q : A) ((q⁻¹ : Aˣ) : A) h n)
+  ((revL A r (n + 1)).conjAlgEquiv A).toAlgHom.comp (rhoGL (q : A) ((q⁻¹ : Aˣ) : A) h n)
 
 theorem rhoRev_apply (v : Tensor A (r + 1) (n + 1)) : rhoRev (r := r) q h t (revL A r (n + 1) v) = revL A r (n + 1) (rhoGL (q : A) ((q⁻¹ : Aˣ) : A) h n t v) :=
   congrArg (fun x => revL A r (n + 1) (rhoGL (q : A) ((q⁻¹ : Aˣ) : A) h n t x)) ((revL A r (n + 1)).symm_apply_apply v)

@@ -110,7 +110,7 @@ theorem sum_stdR_F (i j : Fin 4) : ∑ k ∈ range 5, stdR (R := R) (F ^ k) i j 
   have h : ∀ i j : Fin 4, ∑ k ∈ range 5, (((if (F ^ k) j.castSucc = i.castSucc then 1 else 0)
       - if (F ^ k) (Fin.last 4) = i.castSucc then 1 else 0 : ℤ)) = 0 := by decide
   have h' := congrArg (Int.cast : ℤ → R) (h i j)
-  push_cast at h'
+  simp only [Int.cast_sum, Int.cast_sub, Int.cast_ite, Int.cast_one, Int.cast_zero] at h'
   simpa only [stdR_apply] using h'
 
 /-- **The order-5 symmetry fixes no class except zero**: `1 + F + F² + F³ + F⁴ = 0` on

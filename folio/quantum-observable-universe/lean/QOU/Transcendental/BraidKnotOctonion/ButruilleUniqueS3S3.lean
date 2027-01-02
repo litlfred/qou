@@ -84,27 +84,27 @@ theorem uniqueInvariant_modelS3S3 {t : ℝ} (ht : 3 * t ^ 2 = 1) :
   have hs : p = t ∨ p = -t := sq_eq_sq_iff_eq_or_eq_neg.1 (by linarith)
   refine ⟨κ / 2, half_pos hκ, conjHomeo u, contMDiff_of_linear (continuous_conjSnd u) hA,
     fun x v w => ?_, ?_⟩
-  · rw [hg]
-    refine Eq.trans ?_ (hgA v w)
+  · refine (DFunLike.congr_fun (DFunLike.congr_fun (hg (conjHomeo u x)) _) _).trans
+      (Eq.trans ?_ (hgA v w))
     exact congrArg₂ (fun a b => D.g₀ a b) (DFunLike.congr_fun (hd x) v)
       (DFunLike.congr_fun (hd x) w)
   · rcases hs with rfl | rfl
     · refine Or.inl fun x v => ?_
-      rw [hJ]
       have h3 : mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (onSpace (conjSnd u)) x (J₀ p v) =
           D.J₀ (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (onSpace (conjSnd u)) x v) := by
         rw [hd x]; exact hJA v
-      exact h3
+      exact h3.trans (DFunLike.congr_fun (hJ (conjHomeo u x)) _).symm
     · refine Or.inr fun x v => ?_
-      rw [hJ]
       have hneg : J₀ (-t) v = -J₀ t v := by
         rw [J₀_apply, J₀_apply, ← map_neg]
         congr 1
         refine Prod.ext ?_ ?_ <;> simp [MathlibExt.SquareNK.cpx]
       have h3 : mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (onSpace (conjSnd u)) x (J₀ t v) =
           -D.J₀ (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) (onSpace (conjSnd u)) x v) := by
-        rw [hd x, ← neg_eq_iff_eq_neg]
-        exact (map_neg (sndMap ρ) (J₀ t v)).symm.trans ((congrArg _ hneg.symm).trans (hJA v))
-      exact h3
+        have h4 : -(sndMap ρ (J₀ t v)) = D.J₀ (sndMap ρ v) :=
+          (map_neg (sndMap ρ) (J₀ t v)).symm.trans ((congrArg _ hneg.symm).trans (hJA v))
+        rw [hd x]
+        exact neg_eq_iff_eq_neg.1 h4
+      exact h3.trans (congrArg Neg.neg (DFunLike.congr_fun (hJ (conjHomeo u x)) _).symm)
 
 end QOU.Eightfold.ButruilleNK.SU2

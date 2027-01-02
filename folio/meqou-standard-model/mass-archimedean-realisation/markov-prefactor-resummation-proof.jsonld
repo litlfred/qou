@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-markov-prefactor-resummation",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:markov-prefactor-resummation",
+  "kind": "proof",
+  "title": "Proof of the values of the Markov trace on distinct generators and of their resummation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-markov-prefactor-resummation",
+    "papers/meqou-foundations/blocks/thm-markov-trace-ring-level"
+  ],
+  "leanRef": "qou:HeckeTemperleyLieb.MarkovPrefactorResummation.markov_prefactor_resummation",
+  "text": "markov-prefactor-resummation-proof.md",
+  "provenance": "authored"
+}

@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T21:35:26.728508+00:00",
-  "commitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
-  "durationMs": 1631,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T00:41:12.317815+00:00",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
+  "durationMs": 478,
   "computation": "flavor-split-3strand-derivation-probe",
   "scriptFile": "flavor_split_3strand_derivation_probe.py",
-  "scriptHash": "1ea20cfda249",
-  "scriptCommitSha": "8f3e5d2dca074fe11a01858cfc3b3912811036d1",
+  "scriptHash": "9ff656a41ad1",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "precisionMetadata": {
     "compute_dps": 60,
     "output_dps": 60,
@@ -15,12 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -29,7 +32,7 @@
     "reproduce": "python3 -u computations/probes/flavor_split_3strand_derivation_probe.py"
   },
   "description": "3-strand categorical correction to the p-n flavor split. Tests whether genuine H_3 / 3-strand Markov-trace objects (spectator strand braiding with the u↔d swap pair) reproduce the CODATA correction C_true = (Δm_pn/M_N)_CODATA/leading ≈ 1.0012784 that the 2-strand leading object (ℏ_q²·h_q·[2]_q/3) misses. Evaluated at BOTH proton- and muon-anchored q₀ (anti-flip-flop guard). NOT production-wired; honest negative/positive report, no fit to C_true−1. See docs/audits/2026-06-29-color-weighting-coverage-and-flavor-split-closed-form.md.",
-  "timestamp": "2026-12-22T21:35:26.666083+00:00",
+  "timestamp": "2027-01-02T00:41:12.260400+00:00",
   "C_DATA_Dm_over_MN": "0.00137747009757",
   "anchors": [
     {

@@ -23,16 +23,17 @@ open QOU.BraidKnot.JucysMurphy (cellContent)
 open QOU.Nuclear.BondCountExtensivity
 
 /-- The two-row diagram `(a, b)`, `b ≤ a`. -/
-def twoRow (a b : ℕ) (h : b ≤ a) : YoungDiagram := ofRowLens [a, b] (by simpa using h)
+def twoRow (a b : ℕ) (h : b ≤ a) : YoungDiagram := ofRowLens [a, b] (by simpa [List.sortedGE_iff_pairwise] using h)
 
 theorem sum_twoRow (a b : ℕ) (h : b ≤ a) (g : ℕ × ℕ → ℤ) :
     ∑ x ∈ (twoRow a b h).cells, g x = ∑ j ∈ range a, g (0, j) + ∑ j ∈ range b, g (1, j) := by
-  rw [twoRow, Schensted.cells_biUnion, sum_biUnion (Schensted.rows_pairwiseDisjoint _ _)]
-  have e : ∀ i, ∑ x ∈ (ofRowLens [a, b] (by simpa using h)).row i, g x =
+  rw [twoRow, Schensted.cells_biUnion _ (by simpa using h), sum_biUnion (Schensted.rows_pairwiseDisjoint _ _)]
+  have e : ∀ i, ∑ x ∈ (ofRowLens [a, b] (by simpa [List.sortedGE_iff_pairwise] using h)).row i, g x =
       ∑ j ∈ range ([a, b].getD i 0), g (i, j) := fun i => by
     rw [row_eq_prod, sum_product, sum_singleton, Schensted.rowLen_getD]
+    simpa using h
   rw [sum_congr rfl fun i _ => e i]
-  simp [sum_range_succ]
+  rw [show [a, b].length = 2 from rfl, sum_range_succ, sum_range_succ, sum_range_zero, zero_add]; rfl
 
 theorem card_twoRow (a b : ℕ) (h : b ≤ a) : (twoRow a b h).cells.card = a + b := by
   have := sum_twoRow a b h fun _ => 1

@@ -85,7 +85,7 @@ theorem cell_mean [SimplyConnectedSpace M] (h : IsFieldOn I μ ξ) (hν : IsVolu
       simp only [ℓ]
       rw [abs_mul, abs_of_pos (by positivity), ENNReal.ofReal_mul (by positivity), mul_assoc,
         mul_assoc]
-      exact mul_le_mul_left' (h3.trans (mul_le_mul_left' h4 _)) _
+      exact mul_le_mul_right (h3.trans (mul_le_mul_right h4 _)) _
   have hsplit : ∀ᵐ y ∂ν, ((σ : ℤ) : ℝ) * L y - ∫ s in (0 : ℝ)..1, fluxDens ξ k η (g s y) =
       ℓ (g 1 y) - ℓ y := by
     have e1 : (⟨1, right_mem_Icc.2 zero_le_one⟩ : Icc (0 : ℝ) 1).1 = 1 := rfl

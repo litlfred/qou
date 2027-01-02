@@ -74,6 +74,7 @@ long-compute discipline.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from decimal import Decimal
 import sys
 import time
 from pathlib import Path
@@ -86,6 +87,10 @@ sys.path.insert(0, str(HERE))
 
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 from witness_base import WitnessBuilder  # noqa: E402
 
@@ -372,11 +377,11 @@ def main() -> int:
     c3_muon_emp = c3_extracted_at_q(q0_muon)
 
     print("  REFERENCE empirical c_3 values:")
-    print(f"    muon-pin q₀ = {float(q0_muon):.16f}: c_3_emp = {float(c3_muon_emp):+.6f}")
-    print(f"    m_p-pin  q₀ = {float(q0_mp):.16f}:")
-    print(f"      multiplicative: c_3_emp = {float(c3_mp_emp_mult):+.8f}")
-    print(f"      additive:       c_3_emp = {float(c3_mp_emp_add):+.8f}")
-    print(f"    cross-anchor swing: {float(abs((c3_mp_emp_mult - c3_muon_emp) / c3_muon_emp) * 100):.2f}%")
+    print(f"    muon-pin q₀ = {_d(q0_muon):.16f}: c_3_emp = {_d(c3_muon_emp):+.6f}")
+    print(f"    m_p-pin  q₀ = {_d(q0_mp):.16f}:")
+    print(f"      multiplicative: c_3_emp = {_d(c3_mp_emp_mult):+.8f}")
+    print(f"      additive:       c_3_emp = {_d(c3_mp_emp_add):+.8f}")
+    print(f"    cross-anchor swing: {_d(abs((c3_mp_emp_mult - c3_muon_emp) / c3_muon_emp) * 100):.2f}%")
     print()
 
     # Verify our b(q) closed form vs the framework's stored b
@@ -386,7 +391,7 @@ def main() -> int:
     print(f"  Hoefsmit b(q) cross-check at m_p-pin q₀:")
     print(f"    recomputed: {mp.nstr(b_recomputed_mp, 25)}")
     print(f"    stored:     {mp.nstr(b_stored_mp, 25)}")
-    print(f"    match:      {float(b_match_ppm):.2e} ppm")
+    print(f"    match:      {_d(b_match_ppm):.2e} ppm")
     print()
 
     if b_match_ppm > mpf(1000):
@@ -438,8 +443,8 @@ def main() -> int:
         flag = "  ✓ PASS" if passes else ""
         print(f"  [{name}]")
         print(f"    formula: {formula}")
-        print(f"    pred @ m_p-pin = {float(pred_mp):+.8f}  miss: mult {float(miss_mp_ppm):.1f} ppm / add {float(miss_mp_add_ppm):.1f} ppm")
-        print(f"    pred @ muon    = {float(pred_muon):+.8f}  miss: {float(miss_muon_ppm):.1f} ppm{flag}")
+        print(f"    pred @ m_p-pin = {_d(pred_mp):+.8f}  miss: mult {_d(miss_mp_ppm):.1f} ppm / add {_d(miss_mp_add_ppm):.1f} ppm")
+        print(f"    pred @ muon    = {_d(pred_muon):+.8f}  miss: {_d(miss_muon_ppm):.1f} ppm{flag}")
         print()
 
     # ── (a) Bar-symmetrization: average over q ↔ q⁻¹ ─────────────
@@ -648,10 +653,10 @@ def main() -> int:
         print("  No candidate passed 10 ppm at BOTH anchors.")
         print(f"  Best candidate: {best['name']}")
         print(f"    formula:  {best['formula']}")
-        print(f"    m_p-pin miss: {float(mpf(best['best_mp_ppm'])):.1f} ppm")
-        print(f"    muon-pin miss: {float(mpf(best['miss_muon_ppm'])):.1f} ppm")
+        print(f"    m_p-pin miss: {_d(mpf(best['best_mp_ppm'])):.1f} ppm")
+        print(f"    muon-pin miss: {_d(mpf(best['miss_muon_ppm'])):.1f} ppm")
         print(f"    worst-anchor miss: "
-              f"{float(max(mpf(best['best_mp_ppm']), mpf(best['miss_muon_ppm']))):.1f} ppm")
+              f"{_d(max(mpf(best['best_mp_ppm']), mpf(best['miss_muon_ppm']))):.1f} ppm")
     print()
 
     # ── Verdict ───────────────────────────────────────────────

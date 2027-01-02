@@ -34,7 +34,7 @@ theorem random_inv {r : ℝ} (hr : 1 ≤ r) : ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ 
   have h1 : ∀ t, 0 < t → ∫⁻ w in Metric.closedBall (0 : E3) r, ENNReal.ofReal ‖E - t • w‖⁻¹ ≤
       C * ENNReal.ofReal (√‖E‖)⁻¹ * ENNReal.ofReal (t ^ (-(1 / 2) : ℝ)) := fun t ht => by
     rw [mul_assoc, ← ENNReal.ofReal_mul (by positivity)]
-    refine (h E t hE ht).trans (mul_le_mul_left' (ENNReal.ofReal_le_ofReal ?_) _)
+    refine (h E t hE ht).trans (mul_le_mul_right (ENNReal.ofReal_le_ofReal ?_) _)
     rw [Real.rpow_neg ht.le, ← Real.sqrt_eq_rpow, ← mul_inv]
     refine inv_anti₀ (mul_pos (Real.sqrt_pos.2 he) (Real.sqrt_pos.2 ht)) ?_
     nlinarith [sq_nonneg (√‖E‖ - √t), Real.sq_sqrt he.le, Real.sq_sqrt ht.le]

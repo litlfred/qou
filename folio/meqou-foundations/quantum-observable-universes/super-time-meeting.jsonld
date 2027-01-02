@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-super-time-meeting",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:super-time-meeting",
+  "kind": "proposition",
+  "title": "The generator of a meeting is an anticommutator of Dirac symbols",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-super-time",
+    "papers/meqou-foundations/blocks/prop-super-time-square"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-super-time-meeting"
+  ],
+  "tags": [
+    "time",
+    "dirac",
+    "twist",
+    "casimir",
+    "braiding"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.SuperTime.super_time_meeting",
+  "text": "super-time-meeting.md",
+  "provenance": "authored"
+}

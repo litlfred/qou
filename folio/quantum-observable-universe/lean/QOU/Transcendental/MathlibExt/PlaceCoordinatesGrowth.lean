@@ -35,7 +35,10 @@ theorem exists_norm_iteratedFDeriv_ratio_le {𝕜 𝕜' : Type*} [RCLike 𝕜] [
   have hc₁ : Ring.inverse ((1 : Herm A) : A) = 1 := by rw [coe_one, Ring.inverse_one]
   have hc : ContDiffAt ℝ ∞ (fun x : Herm A => Ring.inverse (x : A)) 1 := by
     have h₁ : ContDiffAt ℝ ∞ (fun y : A => Ring.inverse y) ((1 : Herm A) : A) := by
-      simpa using contDiffAt_ringInverse ℝ (1 : Aˣ)
+      have h := contDiffAt_ringInverse ℝ (n := ∞) (1 : Aˣ)
+      rw [Units.val_one] at h
+      rw [coe_one]
+      exact h
     exact h₁.comp (1 : Herm A) (selfAdjoint.submodule ℝ A).subtypeL.contDiff.contDiffAt
   have h₁ := exists_norm_iteratedFDeriv_gram_le π hπ hc
     hc₁ (fun y => RCLike.re (gramRow y k k))

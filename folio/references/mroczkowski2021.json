@@ -1,0 +1,22 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mroczkowski2021",
+  "type": "article",
+  "title": "Infinitely many roots of unity are zeros of some Jones polynomials",
+  "author": [
+    {
+      "family": "Mroczkowski",
+      "given": "Maciej"
+    }
+  ],
+  "container-title": "arXiv",
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "number": "arXiv:2102.10364",
+  "URL": "https://arxiv.org/abs/2102.10364"
+}

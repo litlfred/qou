@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-surreal-infinitesimal-power-series",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:surreal-infinitesimal-power-series",
+  "kind": "proof",
+  "title": "Proof of existence and non-uniqueness of surreal formal power-series values",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-infinitesimal-power-series"
+  ],
+  "text": "surreal-infinitesimal-power-series-proof.md",
+  "provenance": "authored"
+}

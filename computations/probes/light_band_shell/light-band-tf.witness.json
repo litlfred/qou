@@ -1,4 +1,5 @@
 {
+ "scriptFile": "light_band_tf_probe.py",
  "eps_F_MeV": "35.01963902",
  "n_a": 101,
  "n_b": 98,

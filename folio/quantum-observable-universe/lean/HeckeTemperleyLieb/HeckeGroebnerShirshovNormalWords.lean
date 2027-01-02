@@ -322,7 +322,7 @@ theorem exists_cosetWord_of_isNormalWord :
         exact IsNormal.infix hw ⟨[], c.map Fin.val, by simp⟩
       obtain ⟨p', hp'⟩ := exists_cosetWord_of_isNormalWord m a' hNa
       refine ⟨(p', ⟨c.length, by omega⟩), ?_⟩
-      rw [cosetWord, hp', hmap]
+      change (cosetWord m p').map Fin.castSucc ++ descWord m c.length = _; rw [hp', hmap]
       congr 1
       apply List.map_injective_iff.mpr Fin.val_injective
       rw [descWord_val m _ hcl, hc]

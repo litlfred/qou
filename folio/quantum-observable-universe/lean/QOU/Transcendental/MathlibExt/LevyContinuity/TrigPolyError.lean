@@ -51,7 +51,7 @@ theorem norm_integral_sub_le (ρ : Measure (ι → ℝ)) [IsProbabilityMeasure �
     (Eventually.of_forall hb)).trans ?_
   simp only [Pi.add_apply]
   rw [integral_add (integrable_const δ) hi3, integral_indicator_const _ hKm.compl, integral_const]
-  simp only [measureReal_univ_eq_one, smul_eq_mul]
+  simp only [probReal_univ, smul_eq_mul]
   have h4 : ρ.real Kᶜ ≤ δ := ENNReal.toReal_le_of_le_ofReal hδ hρ
   nlinarith
 

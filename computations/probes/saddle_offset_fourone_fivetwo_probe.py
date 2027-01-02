@@ -166,8 +166,8 @@ def main() -> int:
     print(f"     ι-odd OFFSET o(q) = c⁺−c⁻ = "
           f"{[str(_coeff(offset, k)) for k in range(6)]} …")
     print(f"     q→0 offset o(0) = {o0}   (the {{3,4}} ι-odd difference)")
-    print(f"     saddle angle θ(0) = {float(angle2):.4f}°   |v(0)| = {float(mag2):.4f}   "
-          f"perp offset = {float(perp2):.4f}")
+    print(f"     saddle angle θ(0) = {mp.nstr(angle2, 6)}°   |v(0)| = {mp.nstr(mag2, 6)}   "
+          f"perp offset = {mp.nstr(perp2, 6)}")
     print(f"     offset q-independent? {off_is_const}  "
           f"(picture predicts NO — the saddle is q-deformed)")
 
@@ -195,8 +195,8 @@ def main() -> int:
             "trunc_stable": stable,
         }
         flag = "stable" if stable else "UNSTABLE (series radius exceeded)"
-        print(f"     q={q_label:<5}: offset={float(o):+.5f}  angle={float(ang):+.4f}°  "
-              f"|v|={float(mag):.5f}  [{flag}]")
+        print(f"     q={q_label:<5}: offset={mp.nstr(o, 6)}  angle={mp.nstr(ang, 6)}°  "
+              f"|v|={mp.nstr(mag, 6)}  [{flag}]")
 
     # ================= 4₁ (amphichiral control) ============================
     # Decidable from the certified S⁺(0)=[[1,3],[0,1]] + amphichiral collapse:
@@ -208,7 +208,7 @@ def main() -> int:
           "DT const 3):")
     print(f"     saddle vector v = (3, 3)  ON the classical diagonal")
     print(f"     ι-odd OFFSET o = 3 − 3 = {o0_41}   (vanishes — amphichiral)")
-    print(f"     saddle angle θ = {float(angle41):.4f}°   |v| = {float(mag41):.4f}")
+    print(f"     saddle angle θ = {mp.nstr(angle41, 6)}°   |v| = {mp.nstr(mag41, 6)}")
     print(f"     [cited, not recomputed] off-diagonal q-drift: 3 (q→0) → "
           f"{FOURONE_SUBSTRATE_R1} (substrate) — the MAGNITUDE moves while the "
           f"OFFSET stays 0 (StokesSymmetryConstant R1).")
@@ -224,7 +224,7 @@ def main() -> int:
         "SADDLE-OFFSET PICTURE CONFIRMED AT THE DT LIMIT [scope-(a)], q=1 leg "
         "OPEN. Lifting the certified {3,4} Stokes data into a 2-D saddle "
         f"vector v(q)=(c⁺,c⁻): chiral 5₂ has v(0)=({cp0},{cm0}) sitting OFF "
-        f"the classical (amphichiral) diagonal at angle {float(angle2):.3f}° with "
+        f"the classical (amphichiral) diagonal at angle {__import__('decimal').Decimal(mp.nstr(angle2, 15)):.3f}° with "
         f"ι-odd offset o(0) = c⁺−c⁻ = {o0} — reproducing EXACTLY the ι-odd "
         "{3,4} difference (the merged distinguisher's chiralityOdd 4 3 = 1) as "
         "the SEMICLASSICAL (q→0) displacement of the saddle. Amphichiral 4₁ "

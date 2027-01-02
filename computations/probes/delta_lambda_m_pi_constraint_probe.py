@@ -43,6 +43,7 @@ from codata_constants import M_PI_PM_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa:
 del _sys, _Path, _bridge
 
 import json, time
+from decimal import Decimal
 from q_parameter import Q_50_DIGIT_STR
 from pathlib import Path
 from mpmath import mp, mpf, fabs
@@ -100,7 +101,7 @@ print()
 # ══════════════════════════════════════════════════════════════════
 
 print("── H_3 meson constraint ──")
-print(f"m_π/m_e = {float(m_pi_target):.4f}")
+print(f"m_π/m_e = {Decimal(mp.nstr(m_pi_target, 20)):.4f}")
 print()
 
 coeffs_h3 = {}
@@ -112,16 +113,16 @@ for lam, y in y_lam_h3.items():
     else:
         chi = chi_meson_alt
     coeffs_h3[lam] = y * chi
-    print(f"  λ={str(lam):12s}  y_λ={float(y):.6f}  χ^λ(π+)={float(chi):.6f}  y·χ={float(y*chi):.6f}")
+    print(f"  λ={str(lam):12s}  y_λ={Decimal(mp.nstr(y, 20)):.6f}  χ^λ(π+)={Decimal(mp.nstr(chi, 20)):.6f}  y·χ={Decimal(mp.nstr(y * chi, 20)):.6f}")
 
 coeff_sum = sum(coeffs_h3.values())
-print(f"  Σ y·χ = {float(coeff_sum):.6f}")
+print(f"  Σ y·χ = {Decimal(mp.nstr(coeff_sum, 20)):.6f}")
 print()
 
 # If all Δ_λ = D (single-support ansatz):
 D_uniform = m_pi_target / coeff_sum
-print(f"  Uniform Δ (if all equal): {float(D_uniform):.4f}")
-print(f"  → m_π prediction: {float(D_uniform * coeff_sum * m_e):.3f} MeV (exact by construction)")
+print(f"  Uniform Δ (if all equal): {Decimal(mp.nstr(D_uniform, 20)):.4f}")
+print(f"  → m_π prediction: {Decimal(mp.nstr(D_uniform * coeff_sum * m_e, 20)):.3f} MeV (exact by construction)")
 print()
 
 # ══════════════════════════════════════════════════════════════════
@@ -146,10 +147,10 @@ for lam, y in y_lam_h3.items():
 proton_sum = sum(coeffs_proton.values())
 
 print("── H_3 proton constraint (cross-check) ──")
-print(f"m_p/m_e = {float(m_p_target):.4f}")
+print(f"m_p/m_e = {Decimal(mp.nstr(m_p_target, 20)):.4f}")
 for lam in y_lam_h3:
-    print(f"  λ={str(lam):12s}  y·χ_p = {float(coeffs_proton[lam]):.8f}")
-print(f"  Σ y·χ_p = {float(proton_sum):.8f}")
+    print(f"  λ={str(lam):12s}  y·χ_p = {Decimal(mp.nstr(coeffs_proton[lam], 20)):.8f}")
+print(f"  Σ y·χ_p = {Decimal(mp.nstr(proton_sum, 20)):.8f}")
 print()
 
 # ══════════════════════════════════════════════════════════════════
@@ -197,8 +198,8 @@ if fabs(det_01) > mpf("1e-20"):
         Dt = (A[0][0]*rhs1 - A[1][0]*rhs0) / det_01
         m_pi_check = A[0][0]*Ds + A[0][1]*Dt + A[0][2]*Da
         m_p_check = A[1][0]*Ds + A[1][1]*Dt + A[1][2]*Da
-        print(f"  Δ_alt = {Da_label:>5s}: Δ_sym = {float(Ds):>10.2f}, Δ_std = {float(Dt):>10.2f}")
-        print(f"    → m_π/m_e = {float(m_pi_check):.2f} (target {float(b[0]):.2f}), m_p/m_e = {float(m_p_check):.2f} (target {float(b[1]):.2f})")
+        print(f"  Δ_alt = {Da_label:>5s}: Δ_sym = {Decimal(mp.nstr(Ds, 20)):>10.2f}, Δ_std = {Decimal(mp.nstr(Dt, 20)):>10.2f}")
+        print(f"    → m_π/m_e = {Decimal(mp.nstr(m_pi_check, 20)):.2f} (target {Decimal(mp.nstr(b[0], 20)):.2f}), m_p/m_e = {Decimal(mp.nstr(m_p_check, 20)):.2f} (target {Decimal(mp.nstr(b[1], 20)):.2f})")
         all_positive = Ds > 0 and Dt > 0 and Da >= 0
         print(f"    all Δ ≥ 0: {'YES' if all_positive else 'no'}")
         print()
@@ -214,9 +215,9 @@ ratio_proton_meson_coeff = proton_sum / coeff_sum
 uniform_delta_miss_pct = fabs(ratio_p_pi - ratio_proton_meson_coeff) / ratio_p_pi * 100
 
 print("── KEY RATIO ──")
-print(f"m_p / m_π (PDG)              = {float(ratio_p_pi):.6f}")
-print(f"Σ(y·χ_p) / Σ(y·χ_meson)     = {float(ratio_proton_meson_coeff):.6f}")
-print(f"miss = {float(uniform_delta_miss_pct):.2f}%")
+print(f"m_p / m_π (PDG)              = {Decimal(mp.nstr(ratio_p_pi, 20)):.6f}")
+print(f"Σ(y·χ_p) / Σ(y·χ_meson)     = {Decimal(mp.nstr(ratio_proton_meson_coeff, 20)):.6f}")
+print(f"miss = {Decimal(mp.nstr(uniform_delta_miss_pct, 20)):.2f}%")
 print()
 
 # If the SAME Δ_λ applied to both proton and meson (uniform Δ hypothesis):
@@ -225,7 +226,7 @@ print("Uniform-Δ hypothesis: same Δ_λ for proton and meson → m_p/m_π = coe
 if fabs(ratio_p_pi - ratio_proton_meson_coeff) / ratio_p_pi < mpf("0.01"):
     print("  → PASS (< 1%): proton and meson share the same Δ_λ structure!")
 else:
-    print(f"  → FAIL ({float(uniform_delta_miss_pct):.1f}%): Δ_λ differs between sectors")
+    print(f"  → FAIL ({Decimal(mp.nstr(uniform_delta_miss_pct, 20)):.1f}%): Δ_λ differs between sectors")
 print()
 
 # ══════════════════════════════════════════════════════════════════
@@ -269,6 +270,7 @@ witness = {
 }
 
 import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
+_sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
 _sys.path.insert(0, str(HERE.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")

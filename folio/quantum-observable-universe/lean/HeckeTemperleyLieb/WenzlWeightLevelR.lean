@@ -133,7 +133,7 @@ theorem wenzlWeight_eq_wenzlWeightR (r : ℕ) (Q : R) (mu : YoungDiagram) :
   rw [wenzlWeight, wenzlWeightR, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 theorem wenzlWeight_bot (r : ℕ) (Q : R) : wenzlWeight r Q (⊥ : YoungDiagram) = 1 := by
-  simp [wenzlWeight, schurPrincipal_def, nPart]
+  simp [wenzlWeight, schurPrincipal, nPart]
 
 /-- **The vanishing criterion at a general level.**
 
@@ -151,7 +151,11 @@ theorem wenzlWeight_eq_zero_iff {Q : R} (hQ0 : Q ≠ 0)
   have hden : (levelBracket r Q) ^ mu.cells.card ≠ 0 := pow_ne_zero _ hbr
   rw [wenzlWeight, div_eq_zero_iff]
   simp only [hden, or_false]
-  exact schurPrincipal_eq_zero_iff hQ0 hQ r mu
+  exact schurPrincipal_eq_zero_iff hQ0.isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hQ k hk)
+    (fun i hi => (sub_ne_zero.mpr (Ne.symm (by
+      have h := hQ (i : ℤ) (Int.natCast_ne_zero.mpr (Nat.ne_of_gt hi))
+      rwa [zpow_natCast] at h))).isUnit) r mu
 
 /-- The surviving side, stated positively: at most `r` rows ⇒ nonzero weight. -/
 theorem wenzlWeight_ne_zero_of_le_rows {Q : R} (hQ0 : Q ≠ 0)
@@ -202,9 +206,10 @@ theorem level_unique_of_wenzlMarkovParam_eq {q : R} (hq0 : q ≠ 0)
   rw [e r, e s] at h
   have key : (q ^ 2) ^ r / levelBracket r (q ^ 2) = (q ^ 2) ^ s / levelBracket s (q ^ 2) := by
     have h2 := congrArg (fun x : R => x * q) h
-    simp only at h2
+    beta_reduce at h2
     rwa [div_mul_cancel₀ _ hq0, div_mul_cancel₀ _ hq0] at h2
-  refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (pow_ne_zero 2 hq0) hgen
+  refine QOU.QBeta.WenzlWeight.level_unique_of_markovParameter (pow_ne_zero 2 hq0).isUnit
+    (fun k hk => by rw [QOU.QInteger.ringZpow_eq_zpow]; exact hgen k hk)
     (wenzlMarkovParam_spec hbr) ?_
   rw [key]
   exact wenzlMarkovParam_spec hbs
@@ -218,8 +223,9 @@ specialises back to a statement about the weight the merged convention-D chain w
 theorem wenzlWeight_two_eq_ocneanuWeight (q : R) (hq : q ≠ 0) (hq21 : q ^ 2 + 1 ≠ 0)
     (mu : YoungDiagram) :
     wenzlWeight 2 (q ^ 2) mu = ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) mu := by
-  rw [ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21 mu, wenzlWeight, levelBracket_two,
-    add_comm (1 : R) (q ^ 2)]
+  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq.isUnit hq21.isUnit mu
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
+  rw [hbr, wenzlWeight, levelBracket_two, add_comm (1 : R) (q ^ 2)]
 
 /-- **The level-2 Markov parameter is `q · z_D`.**
 
