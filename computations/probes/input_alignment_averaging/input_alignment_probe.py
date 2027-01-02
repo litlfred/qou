@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Input-alignment averaging probe. Preregistration: PREREGISTRATION.md (committed first, incl. Addendum A).
 Exact in Q(q) with sympy; numerals mpmath at proton pin q0 = 1.1099785827513808. No fitted parameter."""
+
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
 from qou_substrate.constants import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from qou_substrate.witness import _mpf_strict_json_default
 from qou_substrate.witness import q0_stamped
-import itertools, json, math
+import itertools, json
 from qou_substrate.precision import set_compute_dps  # noqa: E402
 from fractions import Fraction
 from pathlib import Path
@@ -103,8 +109,11 @@ for tn, tv in targets.items():
     nulls[tn] = mm.nstr(len(vals) * mm.log(mm.mpf("1.05") / mm.mpf("0.95")) / mm.log(hi / lo), 30)
 out = {"q0": "1.1099785827513808", "n_pool": len(pool), "rows": rows, "addendum_A": tab,
        "hits": hits, "null_expected_hits": nulls, "pool": {k: str(mm.nstr(v, 12)) for k, v in pool.items()}}
-Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1, default=_mpf_strict_json_default))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy+mpmath", q0_anchor="proton")
+Path(__file__).with_name("input-alignment.witness.json").write_text(json.dumps(_payload, indent=1, default=_mpf_strict_json_default))
 print("pool", len(pool))
 for r in rows: print(r["set"], r["rule"], r["class"], r["exact"], r["value"][:10])
 print(json.dumps(tab, indent=1, default=_mpf_strict_json_default))
-for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % float(nulls[t]), hits[t][:6])
+for t in targets: print(t, "hits:", len(hits[t]), "null %.2f" % _df(nulls[t]), hits[t][:6])

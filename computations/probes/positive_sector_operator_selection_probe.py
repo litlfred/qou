@@ -166,8 +166,8 @@ sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
 
-import numpy as np  # noqa: E402
-from scipy.optimize import linprog  # noqa: E402
+import numpy as np  # noqa: E402  # float64-ok: scipy linprog LP matrices
+from scipy.optimize import linprog  # noqa: E402  # float64-ok: LP feasibility/objective probe
 
 from hecke_core import h  # noqa: E402
 from pyhecke.gram import G as G3  # noqa: E402
@@ -239,14 +239,14 @@ def solve_positive(seq: str, with_net: bool):
     d = GA.shape[0]
     xf = free_vector(seq)
     u = GA @ xf
-    kw = ({"A_eq": np.ones((1, d)), "b_eq": [float(xf.sum())]} if with_net else {})
+    kw = ({"A_eq": np.ones((1, d)), "b_eq": [float(xf.sum())]} if with_net else {})  # float64-ok: scipy linprog RHS
     r = linprog(tA, A_ub=-GA, b_ub=-u, bounds=[(0, None)] * d,
                 method="highs", **kw)
     if not r.success:
         return {"A": A, "dim": d, "feasible": False, "message": r.message[:60]}
     supp = [i for i in range(d) if r.x[i] > 1e-9]
-    return {"A": A, "dim": d, "feasible": True, "obj": float(r.fun),
-            "u1": float(tA @ xf), "support": supp,
+    return {"A": A, "dim": d, "feasible": True, "obj": float(r.fun),  # float64-ok: scipy linprog objective
+            "u1": float(tA @ xf), "support": supp,  # float64-ok: numpy LP dot product
             "support_size": len(supp),
             "x_free_negatives": int((xf < 0).sum())}
 
