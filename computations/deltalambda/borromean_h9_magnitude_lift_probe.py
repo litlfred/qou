@@ -52,6 +52,12 @@ hit it. "No seventh fit-based ansatz" + PROBE-4 KL-prune stand. Nothing wired.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -84,7 +90,7 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(30)
 HERE = _Path(__file__).resolve().parent
 q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
+q0f = float(Q0)  # float64-ok: pyhecke_native FFI float64 argument
 H = q0 - 1 / q0                       # Hecke h = q − q⁻¹
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))   # SAME E₀ ρ_F uses
 _Y9 = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
@@ -96,7 +102,7 @@ def _perblock(word):
 
     Byte-identical machinery to three_body_joint_trace_a3._perblock:
     kernel gen index is 1-based (`int(g)+1`)."""
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
+    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]  # float64-ok: pyhecke_native FFI float64 argument
     cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, q0f)
     return sum(_Y9[tuple(s)] * abs(mp.mpf(repr(chi)))
                for s, chi in cp if tuple(s) in _Y9)
@@ -119,7 +125,7 @@ def _pos(g):
 
 
 def _neg(g):
-    return (1.0, float(-H), g)    # σ_g⁻¹ = σ_g − h·I  (Hecke inverse)
+    return (1.0, float(-H), g)    # σ_g⁻¹ = σ_g − h·I  (Hecke inverse)  # float64-ok: pyhecke_native FFI float64 argument
 
 
 def borromean_inter_word(h=None):
@@ -132,7 +138,7 @@ def borromean_inter_word(h=None):
     word = []
     for _ in range(3):
         word += [(1.0, 0.0, g) for g in dA]
-        word += [(1.0, float(-hh), g) for g in dB_inv]
+        word += [(1.0, float(-hh), g) for g in dB_inv]  # float64-ok: pyhecke_native FFI float64 argument
     return word
 
 
@@ -140,8 +146,8 @@ def _perblock_at(word, qv):
     """perblock at an arbitrary q value (for the h-order diagnostic)."""
     yv = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
           for k, v in y_lambda_at(9, qv).items()}
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, float(qv))
+    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]  # float64-ok: pyhecke_native FFI float64 argument
+    cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, float(qv))  # float64-ok: pyhecke_native FFI float64 argument
     return sum(yv[tuple(s)] * abs(mp.mpf(repr(chi)))
                for s, chi in cp if tuple(s) in yv)
 
@@ -149,7 +155,7 @@ def _perblock_at(word, qv):
 def main() -> int:
     print("=" * 84)
     print("Borromean 3-body MAGNITUDE — H₉ joint-trace lift (apples-to-apples vs ρ_F)")
-    print(f"  q₀={float(q0):.8f}  h={float(H):.6f}  E₀={float(E0):.6f} MeV  (SAME E₀ as ρ_F)")
+    print(f"  q₀={_df(q0):.8f}  h={_df(H):.6f}  E₀={_df(E0):.6f} MeV  (SAME E₀ as ρ_F)")
     print("=" * 84)
 
     inter = borromean_inter_word()

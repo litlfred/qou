@@ -52,7 +52,7 @@ import time
 from pathlib import Path
 
 import mpmath as mp
-import numpy as np
+import numpy as np  # float64-ok: frozen float64 Hecke character falsification probe
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -131,7 +131,7 @@ def trace_via_transfer(shape, q_val, braid_pattern):
     """
     n_val, k_val = shape[0], shape[1] if len(shape) > 1 else 0
     n = n_val + k_val
-    q_f = float(q_val)
+    q_f = float(q_val)  # float64-ok: frozen float64 Hecke character falsification probe
     h_val = q_f - 1.0 / q_f
 
     syts = syt_two_row(n, k_val)
@@ -158,7 +158,7 @@ def trace_via_transfer(shape, q_val, braid_pattern):
 
 def trace_via_full_matrix(shape, q_val, braid_pattern):
     """Compute χ^λ(T_w) via full matrix product (reference)."""
-    q_f = float(q_val)
+    q_f = float(q_val)  # float64-ok: frozen float64 Hecke character falsification probe
     h_val = q_f - 1.0 / q_f
 
     sigmas, dim, _ = build_seminormal_matrices(shape, q=q_f)
@@ -176,7 +176,7 @@ def trace_via_full_matrix(shape, q_val, braid_pattern):
             M = M.toarray()
         product = product @ M
 
-    return float(np.trace(product))
+    return float(np.trace(product))  # float64-ok: frozen float64 Hecke character falsification probe
 
 
 def main():
@@ -190,7 +190,7 @@ def main():
     # Import braid pattern from phase1a
     from phase1a_symbolic_trace_dominant_h_expansion import _HE4_PATTERN
 
-    q0 = float(Q_MP)
+    q0 = float(Q_MP)  # float64-ok: frozen float64 Hecke character falsification probe
     h0 = q0 - 1.0 / q0
 
     print(f"  q₀ = {q0:.15f}")
@@ -206,9 +206,18 @@ def main():
         n, k = shape[0], shape[1]
         N = n + k
         from partition_utils import hook_lengths_with_cells
-        from math import factorial, prod
+        def _fact(m):
+            r = 1
+            for j in range(2, m + 1):
+                r *= j
+            return r
+        def _iprod(it):
+            r = 1
+            for v in it:
+                r *= v
+            return r
         cells = hook_lengths_with_cells(list(shape))
-        d = factorial(N) // prod(hk for (_, _, hk) in cells)
+        d = _fact(N) // _iprod(hk for (_, _, hk) in cells)
 
         print(f"  λ = [{n},{k}], d_λ = {d}")
 
@@ -221,7 +230,7 @@ def main():
         chi_diag = trace_via_transfer(shape, q0, _HE4_PATTERN)
 
         # Compare
-        rel_err = abs(chi_diag - chi_full) / max(abs(chi_full), 1e-15)
+        rel_err = abs(chi_diag - chi_full) / max(abs(chi_full), 1e-15)  # float64-ok: frozen float64 Hecke character falsification probe
         wall = time.time() - t1
 
         print(f"    χ_full   = {chi_full:+.12e}")
@@ -273,7 +282,10 @@ def main():
         tolerance=0,
         source="Falsification probe: diagonal-only should NOT match (off-diagonal mixing expected)"
     )
-    out = w.save()
+    out = w.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates 2-row Hecke transfer-matrix characters for 4He at proton-pinned Q_MP",
+    })
     print(f"\n  Witness: {out}")
 
 

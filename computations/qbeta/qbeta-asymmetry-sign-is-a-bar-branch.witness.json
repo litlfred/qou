@@ -84,13 +84,17 @@
     "delta_net": "-0.1883"
   },
   "provenance": {
-    "headSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b",
+    "headSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
     "producer": "computations/qbeta/qbeta_asymmetry_sign_is_a_bar_branch_probe.py",
-    "elapsed_s": 2.098
+    "elapsed_s": 0.614
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T06:47:43.103462+00:00",
   "scriptFile": "qbeta_asymmetry_sign_is_a_bar_branch_probe.py",
-  "scriptHash": "72933016ba63",
-  "commitSha": "4ecb1d5a90ee99c5b077db88ec13dbf357f29e1b"
+  "scriptHash": "63386aa7ddd0",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:38.865185+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -101,7 +101,11 @@ def boundary_slopes(monomials):
     # nothing downstream changes except that the values stay correct.
     finite = []
     from fractions import Fraction
-    from math import gcd
+    def gcd(a: int, b: int) -> int:
+        a, b = abs(a), abs(b)
+        while b:
+            a, b = b, a % b
+        return a
     for (dM, dL) in slopes:
         g = gcd(abs(dM), abs(dL)) or 1
         dM2, dL2 = dM // g, dL // g

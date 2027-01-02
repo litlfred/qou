@@ -1,12 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:organic-gb-confinement-toolbox-hypothesis",
+export default definition({
+  label: "def:organic-gb-confinement-toolbox-hypothesis",
+  renamedFrom: ["conj:organic-gb-confinement-toolbox-hypothesis"],
   lean: {
     ref: "qou:QOU.Molecular.OrganicConfinementAndToolbox.OrganicConfinementToolboxClass",
   },
   title:
-    "Parameter-free Hartree--Wedderburn valence bond-scale and jet-weight identification for second-row organic thermochemistry and electronic excitation spectra",
+    "The model's choice of Hartree--Wedderburn valence bond scales and jet weights for second-row organic thermochemistry and electronic excitation spectra",
   uses: ["thm:organic-gb-confinement-toolbox"],
   cites: [
     "slater1930",
@@ -21,9 +22,10 @@ export default conjecture({
     "alkane",
     "aromatic",
     "covalent-bonding",
-    "open-problem",
+    "model-choice",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled from conjecture to definition under the one-rule relabelling (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRBYdvXgKc4DVv3vNXYFeHu): the closed forms at $q_0$ are a choice of the model, not a derived statement. No value changed. The accuracy rows that rest on it read Selected. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-mass-organic/." },
     {
       kind: "status",
       date: "2026-12-09",

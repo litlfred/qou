@@ -17,7 +17,7 @@
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-annexes/blocks/ident-two-stage-weinberg-chiral-threshold-rg",
     "papers/meqou-standard-model/blocks/prop-magnetic-axial-joint-closure",
-    "papers/meqou-standard-model/blocks/conj-weinberg-angle-categorical"
+    "papers/meqou-standard-model/blocks/rem-weinberg-angle-categorical"
   ],
   "interprets": "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
   "cites": [

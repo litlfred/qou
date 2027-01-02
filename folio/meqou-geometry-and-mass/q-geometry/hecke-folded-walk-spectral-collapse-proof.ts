@@ -13,7 +13,5 @@ export default proof({
   uses: [
     "thm:hecke-folded-walk-spectral-collapse",
     "meqou-foundations:thm:folded-walk-jet-cutoff-and-interval-pruner",
-    "prop:h3-markov-wenzl-weights",
-    "lem:feynman-markov-identification",
   ],
 });

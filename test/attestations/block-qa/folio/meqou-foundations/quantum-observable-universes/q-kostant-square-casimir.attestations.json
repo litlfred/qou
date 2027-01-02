@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/q-kostant-square-casimir",
+    "path": "folio/meqou-foundations/quantum-observable-universes/q-kostant-square-casimir"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "687c05c9c3ce",
+          "ts": "5ad8ef556f45",
+          "lean": "6e47d3d64065",
+          "lean_statement": "d37758b5a712"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "e64726161915079b57892dbc8b59c8953a6d855c",
+        "evidence": "Item 1 is blocks_agree_iff, item 2 qKostant_sq through coupled and blocks_eq, item 3 casimir_central through common_mul_e, f_mul_common, common_comm_d, item 4 highest_weight. The prose uses the same steps: difference of the corrected blocks, block-diagonal square, W written through U and through V, and the value on ev = 0 from W = q(V-1). Same hypotheses on both sides."
+      },
+      {
+        "field_hash": {
+          "md": "687c05c9c3ce",
+          "ts": "b8eaadfc07be",
+          "lean": "a3d717ab21fc",
+          "lean_statement": "d37758b5a712"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f9b8da3d05f9ed390122f882c44f0447af136bef",
+        "evidence": "Train 7 salvage of #21384 verified cold on Lean v4.35.0: relocated from QOU/QuantumGroup to canonical QOU/Core/QKostantSquare.lean (BP009=0), compiles EXIT 0 (0 warnings; 23 decls, Lean.collectAxioms bad=0, only propext/Classical.choice/Quot.sound). Items 1-4 (one relation, D^2 = 1 + W(q2 EF + q2^-1 FE), Casimir commutation, eigenvalue on highest-weight vector) match the Lean statements over [CommRing R] with unit q2."
+      }
+    ]
+  }
+}

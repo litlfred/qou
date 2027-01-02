@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-standard-model/blocks/prop-mtower-radial-trace-log",
     "papers/meqou-standard-model/blocks/prop-mtower-verma-origin",
-    "papers/meqou-standard-model/blocks/def-mtower-slot-ratio"
+    "papers/meqou-standard-model/blocks/def-mtower-slot-ratio",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
   ],
   "tags": [
     "mass-tower",

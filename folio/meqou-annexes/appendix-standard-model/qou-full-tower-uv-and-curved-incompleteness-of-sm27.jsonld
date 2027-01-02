@@ -12,14 +12,14 @@
   ],
   "label": "prop:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
   "kind": "proposition",
-  "title": "Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
+  "title": "Full-tower incompleteness of the $27$-term Physics Standard Model across $(2,1)$-hook two-doublet, higher-fold threshold, and local-$q(x)$ skein sectors, the winding-$9$ inequality of the odd ladder, and algebraic exclusion of tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$",
   "uses": [
     "papers/meqou-annexes/blocks/prop-qou-flat-d4-operator-exhaustion",
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-geometry-and-mass/blocks/prop-discrete-quantum-pressure",
     "papers/meqou-foundations/blocks/prop-kron-reduction",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/meqou-annexes/blocks/thm-nearest-neighbor-complex-cayley-su3",
+    "papers/meqou-geometry-and-mass/blocks/thm-nearest-neighbor-skew-cayley-su3",
     "papers/meqou-foundations/blocks/prop-tetrahedral-drift-sweedler-euler"
   ],
   "proofs": [

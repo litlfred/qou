@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-composite-crossing-parity",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:composite-crossing-parity",
+  "kind": "proof",
+  "title": "A square has the parity of its root",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-composite-crossing-parity"
+  ],
+  "leanRef": "qou:QOU.Information.crossing_parity_eq_Z",
+  "leanVerified": true,
+  "text": "composite-crossing-parity-proof.md",
+  "provenance": "authored"
+}

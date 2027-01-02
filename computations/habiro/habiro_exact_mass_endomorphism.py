@@ -54,6 +54,12 @@ is f64 noise vs structural.
 Output: habiro-exact-mass-endomorphism.witness.json
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -248,7 +254,7 @@ def mass_from_tower_mpfr(vols):
 
 
 # Convert HA to mpf for use in crossing definitions
-HA_FLOAT = float(HA)
+HA_FLOAT = float(HA)  # float64-ok: explicit float64 diagnostic reference
 
 
 
@@ -367,7 +373,7 @@ def main():
             "total_mpf50":     mp.nstr(total, 50),
             # A deliberate f64 column, but serialized as a STRING so it is a
             # recorded comparison rather than a raw float64 field in the witness.
-            "total_float64":   repr(float(total)),
+            "total_float64":   repr(float(total)),  # float64-ok: explicit float64 diagnostic field
         }
 
     # Mass ratios
@@ -394,15 +400,15 @@ def main():
     print("=" * 78)
     print(f"  m_p/m_e (Habiro 50dps)  = {mp.nstr(m_p_over_m_e, 30)}")
     print(f"  m_p/m_e (CODATA)        = {M_P_AME / M_E}")
-    print(f"  diff %                  = {float((m_p_over_m_e - M_P_AME/M_E) / (M_P_AME/M_E) * 100):.6f}%")
+    print(f"  diff %                  = {_df((m_p_over_m_e - M_P_AME/M_E) / (M_P_AME/M_E) * 100):.6f}%")
     print()
     print(f"  m_n/m_e (Habiro 50dps)  = {mp.nstr(m_n_over_m_e, 30)}")
     print(f"  m_n/m_e (CODATA)        = {M_N_AME / M_E}")
-    print(f"  diff %                  = {float((m_n_over_m_e - M_N_AME/M_E) / (M_N_AME/M_E) * 100):.6f}%")
+    print(f"  diff %                  = {_df((m_n_over_m_e - M_N_AME/M_E) / (M_N_AME/M_E) * 100):.6f}%")
     print()
     print(f"  Δm_np/m_e (Habiro 50dps) = {mp.nstr(delta_np_in_me, 30)}")
     print(f"  Δm_np/m_e (CODATA)       = {(M_N_AME - M_P_AME) / M_E}")
-    print(f"  diff %                   = {float((delta_np_in_me - (M_N_AME-M_P_AME)/M_E) / ((M_N_AME-M_P_AME)/M_E) * 100):.6f}%")
+    print(f"  diff %                   = {_df((delta_np_in_me - (M_N_AME-M_P_AME)/M_E) / ((M_N_AME-M_P_AME)/M_E) * 100):.6f}%")
     print()
     print("=" * 78)
     print("Comparison to f64 mass_endomorphism, MEASURED at call time "

@@ -1,11 +1,13 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:categorical-higgs-mechanism",
+export default remark({
+  label: "rem:categorical-higgs-mechanism",
+  renamedFrom: ["conj:categorical-higgs-mechanism"],
+  interprets: "prop:electroweak-boson-linking-count",
   lean: { ref: "qou:QOU.BraidsAndKnots.CategoricalHiggsMechanism" },
   title:
-    "Categorical Higgs mechanism: Goldstone-eating as topological linking",
-  uses: ["conj:weinberg-angle-categorical", "ident:electroweak-higgs-torus-link-triplet"],
+    "Reading: the Higgs mechanism as topological linking",
+  uses: ["prop:electroweak-boson-linking-count", "rem:weinberg-angle-categorical", "ident:electroweak-higgs-torus-link-triplet"],
   tags: [
     "tier:S",
     "higgs-mechanism",
@@ -14,10 +16,11 @@ export default conjecture({
     "categorical-physics",
     "broken-symmetry",
     "ew-symmetry-breaking",
-    "open-problem",
+    "reading",
     "skeleton",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Relabelled from conjecture to remark under the one-rule relabelling (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRBYdvXgKc4DVv3vNXYFeHu). The proved linking count moved to prop:electroweak-boson-linking-count; what stays here is a reading (eating a Goldstone boson is linking; the mass is a weighted Markov trace), with the algebraic boundaries that bear on it. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-mass-organic/." },
     {
       kind: "note",
       date: "2026-12-30",

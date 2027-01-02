@@ -31,6 +31,12 @@ within ~5% would strongly validate it.
 
 Status: EXPLORATORY (per `local/production-vs-exploratory-discipline`).
 """
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -104,7 +110,7 @@ def compute_mass_candidates(n: int, N: int, q) -> dict:
 
     # `_mp` carries the mpf each field was computed as. It exists because the
     # ratio and deviation stages downstream consume these values, and reading
-    # them back out of a `float(...)` field truncated the comparison against
+    # them back out of a `_df(...)` field truncated the comparison against
     # the experimental ratios to binary64 -- three times over, in a chain
     # ending at a PDG comparison. It is working state, stripped before the
     # witness is written; the string fields carry the same numbers via `fmt`.
@@ -176,9 +182,9 @@ def main():
     print("=" * 80)
 
     print(f"\nExperimental mass ratios:")
-    print(f"  m_W / m_Z = {float(RATIO_W_Z_EXP):.6f}  (cos θ_W)")
-    print(f"  m_Z / m_H = {float(RATIO_Z_H_EXP):.6f}")
-    print(f"  m_W / m_H = {float(RATIO_W_H_EXP):.6f}")
+    print(f"  m_W / m_Z = {_df(RATIO_W_Z_EXP):.6f}  (cos θ_W)")
+    print(f"  m_Z / m_H = {_df(RATIO_Z_H_EXP):.6f}")
+    print(f"  m_W / m_H = {_df(RATIO_W_H_EXP):.6f}")
 
     # Test multiple N values; pick the most informative ones
     N_test_values = [2, 4, 6, 8, 10, 12]
@@ -194,11 +200,11 @@ def main():
             cands = compute_mass_candidates(info["n"], N, Q_0)
             candidates[particle] = cands
             e = cands["_mp"]
-            print(f"\n  {particle} = {info['label']}:  |J_{N}| = {float(e['|J_N|']):.4f}")
-            print(f"    |J|·N·m_e        = {float(e['|J_N|·N·m_e (MeV)']):>14.2f} MeV  (act: {float(info['mass_MeV']):>10.2f})")
-            print(f"    |J|·[N]_q·m_e    = {float(e['|J_N|·[N]_q·m_e (MeV)']):>14.2f} MeV")
-            print(f"    |J|·[n]_q·m_e    = {float(e['|J_N|·[n]_q·m_e (MeV)']):>14.2f} MeV")
-            print(f"    |J|·n·m_e        = {float(e['|J_N|·n·m_e (MeV)']):>14.2f} MeV")
+            print(f"\n  {particle} = {info['label']}:  |J_{N}| = {_df(e['|J_N|']):.4f}")
+            print(f"    |J|·N·m_e        = {_df(e['|J_N|·N·m_e (MeV)']):>14.2f} MeV  (act: {_df(info['mass_MeV']):>10.2f})")
+            print(f"    |J|·[N]_q·m_e    = {_df(e['|J_N|·[N]_q·m_e (MeV)']):>14.2f} MeV")
+            print(f"    |J|·[n]_q·m_e    = {_df(e['|J_N|·[n]_q·m_e (MeV)']):>14.2f} MeV")
+            print(f"    |J|·n·m_e        = {_df(e['|J_N|·n·m_e (MeV)']):>14.2f} MeV")
 
         # Compute cross-particle ratios
         ratios = cross_particle_ratios(candidates)
@@ -209,11 +215,11 @@ def main():
             if r is None:
                 continue
             e = r["_mp"]
-            print(f"  {formula:<32} {float(e['predicted_W_over_Z']):>10.4f} "
-                  f"{float(RATIO_W_Z_EXP):>10.4f} "
-                  f"{float(e['deviation_W_over_Z_pct']):>+8.2f}  "
-                  f"{float(e['predicted_Z_over_H']):>11.4f} "
-                  f"{float(e['deviation_Z_over_H_pct']):>+8.2f}")
+            print(f"  {formula:<32} {_df(e['predicted_W_over_Z']):>10.4f} "
+                  f"{_df(RATIO_W_Z_EXP):>10.4f} "
+                  f"{_df(e['deviation_W_over_Z_pct']):>+8.2f}  "
+                  f"{_df(e['predicted_Z_over_H']):>11.4f} "
+                  f"{_df(e['deviation_Z_over_H_pct']):>+8.2f}")
 
         all_results[f"N={N}"] = {
             "candidates": candidates,
@@ -254,9 +260,9 @@ def main():
     for i, b in enumerate(best_results[:10]):
         marker = "  ← BEST" if i == 0 else ""
         e = b["_mp"]
-        print(f"  {i+1:<5} {b['N_key']:<6} {b['formula']:<32} {float(e['total_deviation_pct']):>16.2f}  "
-              f"{float(e['W_over_Z_dev_pct']):>+10.2f} {float(e['Z_over_H_dev_pct']):>+10.2f} "
-              f"{float(e['W_over_H_dev_pct']):>+10.2f}{marker}")
+        print(f"  {i+1:<5} {b['N_key']:<6} {b['formula']:<32} {_df(e['total_deviation_pct']):>16.2f}  "
+              f"{_df(e['W_over_Z_dev_pct']):>+10.2f} {_df(e['Z_over_H_dev_pct']):>+10.2f} "
+              f"{_df(e['W_over_H_dev_pct']):>+10.2f}{marker}")
 
     # Verdict
     print(f"\n{'=' * 80}")
@@ -266,7 +272,7 @@ def main():
         best = best_results[0]
         best_total = best["_mp"]["total_deviation_pct"]
         print(f"Best match: {best['N_key']}, {best['formula']}")
-        print(f"  total |dev| across 3 ratios: {float(best_total):.2f}%")
+        print(f"  total |dev| across 3 ratios: {_df(best_total):.2f}%")
         if best_total < 5:
             print(f"  → STRONG validation of RT-chain SM mapping (within 5% on all ratios)")
         elif best_total < 20:

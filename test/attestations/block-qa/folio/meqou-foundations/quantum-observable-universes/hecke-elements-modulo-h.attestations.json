@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/hecke-elements-modulo-h",
+    "path": "folio/meqou-foundations/quantum-observable-universes/hecke-elements-modulo-h"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4e94fc5dee1f",
+          "ts": "2266203f4e67",
+          "lean": "927229716fd7",
+          "lean_statement": "4962e4e782e9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7601f2a089a17570146f0ef03d99d692c1c0379f",
+        "evidence": "Independent review 2027-01-02 read the first draft against the Lean and checked every proof step. Statement true; the uniqueness argument in part 1 and credit were added by the author afterwards and not reviewed again. Lean proves the first sentence of part 1, part 2 and part 3; existence of k and the orders in the example are on the page only."
+      }
+    ]
+  }
+}

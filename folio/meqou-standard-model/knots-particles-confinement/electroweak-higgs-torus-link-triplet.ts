@@ -3,7 +3,7 @@ import { identification } from "../../schema/builders";
 export default identification({
   label: "ident:electroweak-higgs-torus-link-triplet",
   title:
-    "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — non-Bring even-twist 2-component torus-link triplet",
+    "$(W^\\pm, Z, H) \\leftrightarrow (T(2,4), T(2,6), T(2,8))$ — even-twist 2-component torus-link triplet",
   lean: {
     ref: "qou:QOU.ParticleInteractions.EWHiggsTorusLinkTriplet",
     validation: "not_checked",
@@ -14,11 +14,9 @@ export default identification({
     "thm:ew-triplet-charge-spin-from-involution",
     "prop:higgs-doublet-one-strand",
     "def:spin-involution",
-    "prop:force-carrier-bring-uniqueness",
-    "prop:torus-knot-genus-four-unique",
     "meqou-foundations:def:hecke-normal-form",
     "meqou-foundations:rem:hecke-algebra-from-braiding",
-    "def:coulomb-charge",
+    "meqou-foundations:def:writhe-character",
   ],
   authorNotes: [
     { kind: "status", date: "2026-12-26", body: "Owner card tap by Carl 2026-12-26 13:12:03Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQM4ZtW16ujmMHUm2HxYRrynC), verbatim option \"The doublet; h is its A+ part\" on \"What does the Higgs carrier knot stand for: the doublet or the boson h?\"; supersedes the 2026-12-04 \"Leave both open\" ruling. Basis: docs/audits/2026-12-26-higgs-carrier-criterion.md; Lean QOU.StandardModel.HiggsCarrierCriterion (t28_unique_K2_K3_K4x, survivors, no_candidate_h_two_comp_budget, doublet_never_cp_fixed). Former wording of the last sentence of the bar-grading paragraph: \"The boson is the electroweak-slot link $T(2,8) = A_+$ of $\\sigma_5^8$.\"" },

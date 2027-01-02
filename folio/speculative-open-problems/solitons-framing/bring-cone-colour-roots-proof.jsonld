@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/prf-bring-cone-colour-roots",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-cone-colour-roots",
+  "kind": "proof",
+  "title": "Proof that the colours are the roots of a cubic",
+  "uses": [
+    "papers/speculative-open-problems/blocks/prop-bring-cone-colour-roots"
+  ],
+  "text": "bring-cone-colour-roots-proof.md",
+  "provenance": "authored"
+}

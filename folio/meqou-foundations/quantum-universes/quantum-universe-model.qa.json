@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f6b6cca72bce",
+          "ts": "0a9b3a668d71"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-01T20:56:08.000Z",
+        "reviewed_sha": "04f575d7b5b898cf4f21a5fcef2a7a0c2659c233",
+        "evidence": "For condition (3) and the paragraph \"On causal chirality descent\" only; the rest was not reviewed. Condition (3) against UniverseModel.closedPresheaf, componentPresheaf, componentDescent, componentDescent_loop and component_ring_connected, compiled, standard axioms: one closed diagram and one copy of R for each component, restriction, transcription component by component and compatible with restriction, loop value of any closed diagram, unique gluing of roots. It is a theorem for every UniverseModel, which is the model with universal frame. The structure UniverseModel does not contain it as a field. For a model with a chosen frame Lean has the gluing (component_vacuum, which needs only R) but not the transcription part."
+      }
+    ]
+  },
+  "updated_at": "2027-01-01T20:56:08.000Z"
+}

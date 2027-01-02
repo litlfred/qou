@@ -68,13 +68,13 @@ export default chapter({
       blocks: [
         "nucleon-derivation-intro",
         "crossing-energy",
+        "observation-intent-energy",
         "crossing-energy-crossing-sum",
         "unit-circle-photonic-sector",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
         "crossing-energy-decomposition",
         "crossing-energy-decomposition-proof",
-        "coulomb-charge",
         "skein-crossing-asymmetry-prop",
         "skein-crossing-asymmetry",
         "skein-crossing-asymmetry-prop-proof",
@@ -132,7 +132,8 @@ export default chapter({
         "linking-operations",
         "knot-particle-generation-table-data",
         "knot-operator-energy-consumers",
-        "orbital-fourier-decomposition",
+        "circle-modes-miss-atomic-shells",
+        "circle-modes-miss-atomic-shells-proof",
       ],
       subsections: [
         section({
@@ -286,8 +287,6 @@ export default chapter({
         "even-twist-action-convexity",
         "even-twist-action-convexity-proof",
         "even-twist-action-convexity-reading",
-        "torus-knot-genus-four-unique",
-        "torus-knot-genus-four-unique-proof",
         "force-carrier-bring-uniqueness",
         "force-carrier-bring-uniqueness-proof",
         "trace-fixing-symmetric-group-action",
@@ -455,6 +454,8 @@ export default chapter({
       blocks: [
         "categorical-hadrons-intro",
         "lepton-number-categorical",
+        "lepton-number-additive",
+        "lepton-number-additive-proof",
         "gluon-stabiliser-ledger",
         "gluon-candidate-trace-order",
         "gluon-candidate-trace-order-proof",

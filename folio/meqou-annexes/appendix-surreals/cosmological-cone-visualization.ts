@@ -1,7 +1,7 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "conj:bigbang-heatdeath",
+  interprets: "def:surreal-endpoint-evaluations",
   label: "rem:cosmological-cone-visualization",
   title: "Cosmological-cone visualization of the $q$-parameter axis",
   tags: [
@@ -15,7 +15,8 @@ export default remark({
     "schematic",
   ],
   uses: [
-    "conj:bigbang-heatdeath",
+    "rem:bigbang-heatdeath",
+    "def:surreal-endpoint-evaluations",
     "meqou-foundations:def:exceptional-divisor",
     "meqou-geometry-and-mass:def:color-sector-coords",
     "meqou-foundations:def:aether-parameter",

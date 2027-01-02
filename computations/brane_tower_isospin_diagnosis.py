@@ -173,7 +173,7 @@ multiplicative pathology, not as evidence about (c, d) values.
 The QOU `ρ_F · V_hyp` law in
 `rem:frobenius-packing-density` is the natural additive
 reformulation: `ρ_F` is structural (Type-B fold orbit closure,
-`prop:cpt-orbit-closure-density`), `V_hyp` is geometric
+`cpt-orbit-closure-density` (retired; record docs/audits/2026-10-11-retired-label-records.md §F)), `V_hyp` is geometric
 (Thurston volume of the atomic-link complement), and their
 product gives a per-isotope additive binding contribution
 that any Σ-form tower must reproduce.

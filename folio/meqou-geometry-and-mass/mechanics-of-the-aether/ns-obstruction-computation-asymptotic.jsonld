@@ -19,7 +19,7 @@
     "papers/meqou-annexes/blocks/rem-conway-normal-form",
     "papers/meqou-annexes/blocks/rem-body-asymptotics-catalog"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/conj-ns-obstruction-computation",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/rem-ns-obstruction-computation",
   "tags": [
     "navier-stokes",
     "asymptotics",

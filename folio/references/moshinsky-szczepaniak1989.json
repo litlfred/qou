@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "moshinsky-szczepaniak1989",
+  "type": "article-journal",
+  "title": "The Dirac oscillator",
+  "author": [
+    {
+      "family": "Moshinsky",
+      "given": "M"
+    },
+    {
+      "family": "Szczepaniak",
+      "given": "A"
+    }
+  ],
+  "container-title": "Journal of Physics A: Mathematical and General",
+  "volume": "22",
+  "issue": "17",
+  "page": "L817-L819",
+  "issued": {
+    "date-parts": [
+      [
+        1989
+      ]
+    ]
+  },
+  "DOI": "10.1088/0305-4470/22/17/002",
+  "note": "Checked against Crossref (doi:10.1088/0305-4470/22/17/002) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

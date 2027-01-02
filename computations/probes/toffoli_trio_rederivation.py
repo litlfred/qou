@@ -200,8 +200,8 @@ def main() -> int:
     # R2 / R3
     p76_doc = _jet(S6, S7, Z_C, _h, one, zero)
     p76_ovr = _jet(S7, S6, Z_C, _h, one, zero)
-    v_doc = float(sp.N(p76_doc.subs(_q, sp.Rational(111, 100)), 25))
-    v_ovr = float(sp.N(-p76_ovr.subs(_q, sp.Rational(111, 100)), 25))
+    v_doc = float(sp.N(p76_doc.subs(_q, sp.Rational(111, 100)), 25))  # float64-ok: frozen witness 20-digit float64 display
+    v_ovr = float(sp.N(-p76_ovr.subs(_q, sp.Rational(111, 100)), 25))  # float64-ok: frozen witness 20-digit float64 display
     print(f"\nR2  the producer's overwrite, at q = 111/100")
     print(f"      parent |110> (documented)   : {v_doc:.14f}")
     print(f"      parent |111> (k=7 overwrite): {v_ovr:.14f}   <- the witness")
@@ -246,6 +246,8 @@ def main() -> int:
     print("  * P_77 and the q->1 vanishing are the two claims that survive.")
     print("=" * 86)
 
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     w = WitnessBuilder("toffoli-trio-rederivation",
                        output_dir=Path(__file__).resolve().parent)
     w.add_assertion("phi_is_no_single_construction_object", n_singles, 0)

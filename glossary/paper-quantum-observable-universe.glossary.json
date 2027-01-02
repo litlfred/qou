@@ -542,7 +542,7 @@
       "definition": "Let $\\mathbb{P}(V)$ be the projective line, with a reference point in an affine chart. A **bundle initial condition** is a formal sum of localized hadrons and photons at base points,",
       "notation": "bundle-initial-conditions",
       "scopeNote": "Defined at def:bundle-initial-conditions (definition) in \"Measurement and Observation\", section \"State-bundle initial conditions and projective observation\"; Lean: qou:QOU.BundleInitialConditions.",
-      "source": "folio/meqou-standard-model/measurement-observation/bundle-initial-conditions.md#def:bundle-initial-conditions",
+      "source": "folio/meqou-foundations/measurement-observation/bundle-initial-conditions.md#def:bundle-initial-conditions",
       "status": "authored"
     },
     {
@@ -551,7 +551,7 @@
       "definition": "Two bundle initial conditions are **isotopy equivalent** if they are related by a permutation of indices and an ambient isotopy within each fibre:",
       "notation": "bundle-isotopy-equivalence",
       "scopeNote": "Defined at def:bundle-isotopy-equivalence (definition) in \"Measurement and Observation\", section \"Intention and the Energetic Cost of Observation\"; Lean: qou:QOU.BundleIsotopyEquiv.",
-      "source": "folio/meqou-standard-model/measurement-observation/bundle-isotopy-equivalence.md#def:bundle-isotopy-equivalence",
+      "source": "folio/meqou-foundations/measurement-observation/bundle-isotopy-equivalence.md#def:bundle-isotopy-equivalence",
       "status": "authored"
     },
     {
@@ -839,7 +839,7 @@
       "definition": "Let $O$ assign a value in an abelian group to every finite cluster $S$ of sites, with $O(\\varnothing)$ allowed to be anything. The **cell term** of $O$ on $S$ is the Möbius cumulant",
       "notation": "cell-term",
       "scopeNote": "Defined at def:cell-term (definition) in \"Measurement and Observation\", section \"The cell expansion of an observable\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
-      "source": "folio/meqou-standard-model/measurement-observation/cell-term.md#def:cell-term",
+      "source": "folio/meqou-foundations/measurement-observation/cell-term.md#def:cell-term",
       "status": "authored"
     },
     {
@@ -1226,7 +1226,7 @@
       "definition": "Fix a relation *apart* between disjoint clusters that is **hereditary**: if $A$ and $B$ are apart, so are any $A' \\subseteq A$ and $B' \\subseteq B$. For nucleons on a lattice, $A$ and $B$ are apart when no site of $A$ is adjacent to a site of $B$. For the components of a link, they are apart when a sphere separates the sublinks they span. A cluster is **connected** when it is nonempty and does not split as the union of two nonempty apart parts. An observable is **separable** when $O(\\varnothing) = 0$ and $O(A \\cup B) = O(A) + O(B)$ for disjoint apart clusters $A$ and $B$.",
       "notation": "connected-cluster",
       "scopeNote": "Defined at def:cell-term (definition) in \"Measurement and Observation\", section \"The cell expansion of an observable\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
-      "source": "folio/meqou-standard-model/measurement-observation/cell-term.md#def:cell-term",
+      "source": "folio/meqou-foundations/measurement-observation/cell-term.md#def:cell-term",
       "status": "authored"
     },
     {
@@ -1541,7 +1541,7 @@
       "definition": "Along each slit trajectory $\\gamma_i$, the [$q$-exterior derivative](#def:categorical-q-ext-deriv) $d_q = q^{-1}d + (1 - q^{-1})\\pi_V \\circ d$ splits the accumulated **$q$-deformed path phase** into horizontal and vertical parts:",
       "notation": "double-slit-q-phase",
       "scopeNote": "Defined at def:double-slit-q-phase (definition) in \"Measurement and Observation\", section \"State-bundle initial conditions and projective observation\"; Lean: qou:QOU.Experimental.double_slit_q_phase.",
-      "source": "folio/meqou-standard-model/measurement-observation/double-slit-q-phase.md#def:double-slit-q-phase",
+      "source": "folio/meqou-foundations/measurement-observation/double-slit-q-phase.md#def:double-slit-q-phase",
       "status": "authored"
     },
     {
@@ -1946,7 +1946,7 @@
       "definition": "For the doublet $V=\\mathbb{C}^2$ with $K=\\mathrm{diag}(q,q^{-1})$, the **Gibbs weight** of the up state is $p_+=q/(q+q^{-1})$ and of the down state $p_-=q^{-1}/(q+q^{-1})$. They sum to $1$, and $p_+/p_-=q^2$. On $V^{\\otimes n}$ the Gibbs weight of a basis vector is the product of its leg weights.",
       "notation": "gibbs-weight",
       "scopeNote": "Defined at def:gibbs-weight (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.gibbsUp.",
-      "source": "folio/meqou-standard-model/stochastic-mechanics/gibbs-weight.md#def:gibbs-weight",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/gibbs-weight.md#def:gibbs-weight",
       "status": "authored"
     },
     {
@@ -2342,7 +2342,7 @@
       "definition": "*The double-indexed family $\\{\\mathcal{H}_q^{(n, K)}\\}_{n \\geq 0,\\;K}$ is the **bi-filtration**: a horizontal axis of iterated-integral depth $n$ (Goncharov side) and a vertical axis of knot/braid class $K$ (Hecke cell side).*",
       "notation": "hq-bi-filtration",
       "scopeNote": "Defined at def:hq-bi-filtration (definition) in \"Mass Analysis\", section \"Knot-Indexed Bi-Filtration and the Adelic Base Ring\"; Lean: qou:QOU.BringsSurface.HqBiFiltration.BiFiltration.",
-      "source": "folio/meqou-standard-model/mass-theory/hq-bi-filtration.md#def:hq-bi-filtration",
+      "source": "folio/meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md#def:hq-bi-filtration",
       "status": "authored"
     },
     {
@@ -2522,7 +2522,7 @@
       "definition": "The **Jackson depth filtration** is",
       "notation": "jackson-depth-filtration",
       "scopeNote": "Defined at def:jackson-depth-filtration (definition) in \"Stochastic Mechanics\", section \"Lusztig canonical basis, the AJ correspondence, and the reverse limit\"; Lean: qou:QOU.JacksonDepthFiltration.",
-      "source": "folio/meqou-standard-model/stochastic-mechanics/jackson-depth-filtration.md#def:jackson-depth-filtration",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/jackson-depth-filtration.md#def:jackson-depth-filtration",
       "status": "authored"
     },
     {
@@ -4758,15 +4758,6 @@
       "status": "candidate"
     },
     {
-      "id": "row-binding-edge-share-unknown-mechanism",
-      "prefLabel": "binding with unknown-mechanism bulk share",
-      "definition": "| binding with unknown-mechanism bulk share | `binding_edge_share_unknown_mechanism` | Selected | binding with one-cell edge share (same one-cell edge share with the bulk 1/2 replaced by the Markov parameter to the power sqrt 2) |",
-      "notation": "row-binding-edge-share-unknown-mechanism",
-      "scopeNote": "Defined at prose:accuracy-dashboard (prose) in \"Introduction\", section \"For physicists\".",
-      "source": "folio/meqou-foundations/introduction/accuracy-dashboard.md#prose:accuracy-dashboard",
-      "status": "candidate"
-    },
-    {
       "id": "row-binding-light-full-bond-share",
       "prefLabel": "binding with full bond share on A<=4",
       "definition": "| binding with full bond share on A<=4 | `binding_light_full_bond_share` | Conditional | 3D tetrahedral production binding (production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge) |",
@@ -5258,7 +5249,7 @@
       "definition": "Fix a relation *apart* between disjoint clusters that is **hereditary**: if $A$ and $B$ are apart, so are any $A' \\subseteq A$ and $B' \\subseteq B$. For nucleons on a lattice, $A$ and $B$ are apart when no site of $A$ is adjacent to a site of $B$. For the components of a link, they are apart when a sphere separates the sublinks they span. A cluster is **connected** when it is nonempty and does not split as the union of two nonempty apart parts. An observable is **separable** when $O(\\varnothing) = 0$ and $O(A \\cup B) = O(A) + O(B)$ for disjoint apart clusters $A$ and $B$.",
       "notation": "separable-observable",
       "scopeNote": "Defined at def:cell-term (definition) in \"Measurement and Observation\", section \"The cell expansion of an observable\"; Lean: qou:QOU.Core.CellExpansion.cellTerm.",
-      "source": "folio/meqou-standard-model/measurement-observation/cell-term.md#def:cell-term",
+      "source": "folio/meqou-foundations/measurement-observation/cell-term.md#def:cell-term",
       "status": "authored"
     },
     {
@@ -5312,7 +5303,7 @@
       "definition": "Let $\\sigma_i$ be the Hecke generator acting on $V \\otimes V$, where $V$ is the fundamental representation, with eigenvalue $q$ on the symmetric (ordered) channel $\\mathrm{Sym}^2(V)$ and $-q^{-1}$ on the antisymmetric (disordered) channel $\\bigwedge^2(V)$. The **sorting energy** of one sorting operation at $\\sigma_i$ is the eigenvalue gap between the two channels:",
       "notation": "sorting-energy",
       "scopeNote": "Defined at def:sorting-color-energy-gap (definition) in \"Measurement and Observation\", section \"Intention and the Energetic Cost of Observation\"; Lean: qou:QOU.SortingColorEnergyGap.",
-      "source": "folio/meqou-standard-model/measurement-observation/sorting-color-energy-gap.md#def:sorting-color-energy-gap",
+      "source": "folio/meqou-foundations/measurement-observation/sorting-color-energy-gap.md#def:sorting-color-energy-gap",
       "status": "authored"
     },
     {
@@ -5591,7 +5582,7 @@
       "definition": "Given a bundle initial condition $\\mathcal{S}_0 = \\{(p_i, K_i)\\}_{i=1}^{N}$, the **torsion-driven knot flow** is the one-parameter family of bundle states",
       "notation": "torsion-knot-flow",
       "scopeNote": "Defined at def:torsion-knot-flow (definition) in \"Measurement and Observation\", section \"Intention and the Energetic Cost of Observation\"; Lean: qou:QOU.ParticleState.",
-      "source": "folio/meqou-standard-model/measurement-observation/torsion-knot-flow.md#def:torsion-knot-flow",
+      "source": "folio/meqou-foundations/measurement-observation/torsion-knot-flow.md#def:torsion-knot-flow",
       "status": "authored"
     },
     {
@@ -5789,7 +5780,7 @@
       "definition": "For a vertex vector $v$ on $n$ doublet legs, the **vertex factor** is the uniform weight $2^{-n}$ divided by the Gibbs weight of the leg states of $v$ (see [Gibbs weight](#def:gibbs-weight)). It is multiplicative over legs and depends only on the total weight $m$ of $v$: $[2]^2/(4q^{m})$ for two legs. Both legs up give $(1+o)^{-2}$, both down $(1-o)^{-2}$, and any weight-zero vector (including the singlet) gives $1/(1-o^2)$.",
       "notation": "vertex-factor",
       "scopeNote": "Defined at def:vertex-factor (definition) in \"Stochastic Mechanics\", section \"The stochastic reading\"; Lean: qou:QOU.Nuclear.GibbsVertexState.legWeight.",
-      "source": "folio/meqou-standard-model/stochastic-mechanics/vertex-factor.md#def:vertex-factor",
+      "source": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/vertex-factor.md#def:vertex-factor",
       "status": "authored"
     },
     {

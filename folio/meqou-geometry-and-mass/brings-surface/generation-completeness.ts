@@ -9,7 +9,7 @@ export default theorem({
     { kind: "status", date: "2026-12-11", body: "Result-completeness drain (owner standing rule 2026-12-11, citation as proof): the statement now says what the proof shows, reachability of every knot from the unknot, with the genus-4 case as a special case; finite unknotting number is cited (provedIn lickorish1997). The Lean declaration takes the descent property as a structure field (caveat above); a Lean model of knot diagrams and crossing changes is tracked by bean qou-76q6." },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration generation_completeness proves reachability of every genus-$\\le 4$ knot for an abstract generation scheme whose fields assume that each nontrivial such knot admits a complexity-decreasing crossing change; that Skein crossing changes on actual knots have this descent property is not formalised." },
   ],
-  uses: ["prop:torus-embeddable-complete", "prop:torus-knot-generators"],
+  uses: ["prop:torus-knot-generators"],
   cites: ["lickorish1997"],
   proofs: ["prf:generation-completeness"],
   title:

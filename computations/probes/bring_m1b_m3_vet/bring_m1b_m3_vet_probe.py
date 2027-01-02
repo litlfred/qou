@@ -18,6 +18,13 @@ Checks
      S5 irreducibles; restriction to the two conjugacy classes of S3 in S5.
   E. The proposal's restriction claim (2,1^3)|S3 = (1^3)+(2,1).
 """
+
+def _gcd(a, b):
+    a, b = abs(int(a)), abs(int(b))
+    while b:
+        a, b = b, a % b
+    return a
+
 import itertools, json, os
 from fractions import Fraction
 
@@ -216,8 +223,7 @@ assert all(sum(d1[r][k] * z[k] for k in range(Ec)) == 0 for z in Z1 for r in ran
 # Transport q along every dart. Flatness on a face (5 darts head to tail) needs q^5 = 1.
 # Left invariance makes the weight constant on darts, and dart gA is the reverse of dart g,
 # so q * q = 1. Exponents: gcd(5, 2) = 1 so q = 1.
-from math import gcd
-out["C_uniform_weight_forces_q_eq_1"] = gcd(5, 2) == 1
+out["C_uniform_weight_forces_q_eq_1"] = _gcd(5, 2) == 1
 
 # ---------- D. Hopf trace character of H1 ----------
 def cycle_type(p):
@@ -318,9 +324,12 @@ assert all("NONE" not in v for v in cert.values())
 
 print(json.dumps(out, indent=1))
 here = os.path.dirname(os.path.abspath(__file__))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = {"scriptFile": "computations/probes/bring_m1b_m3_vet/bring_m1b_m3_vet_probe.py",
+            "arithmetic": "exact (int, Fraction)",
+            "q0Anchor": "independent",
+            "q0AnchorReason": "pure combinatorics over S5 and the Bring cell complex; reads no q0",
+            "results": out}
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="independent")
 with open(os.path.join(here, "bring_m1b_m3_vet_probe.witness.json"), "w") as fh:
-    json.dump({"scriptFile": "computations/probes/bring_m1b_m3_vet/bring_m1b_m3_vet_probe.py",
-               "arithmetic": "exact (int, Fraction)",
-               "q0Anchor": "independent",
-               "q0AnchorReason": "pure combinatorics over S5 and the Bring cell complex; reads no q0",
-               "results": out}, fh, indent=1)
+    json.dump(_payload, fh, indent=1)

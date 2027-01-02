@@ -17,7 +17,7 @@
     "papers/meqou-standard-model/blocks/rem-torus-knot-prime-powers",
     "papers/meqou-foundations/blocks/def-reeb-time-loop"
   ],
-  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-embeddable-complete",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
   "tags": [
     "force",
     "electromagnetic",

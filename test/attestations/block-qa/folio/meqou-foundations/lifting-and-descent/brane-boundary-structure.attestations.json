@@ -158,6 +158,54 @@
         "reviewed_sha": "1279d7a2d7c80a1f3f47e3dd998ee01aaed7bccb",
         "evidence": "Only change: the closing sentence keeps 'stated separately as a conjecture ... and a remark' and drops the two forward links. Statement unchanged.",
         "notes": "Re-review after PR #14453 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "0a5e5bfe13a4",
+          "ts": "7797e76a6487",
+          "lean": "330caadef0a2",
+          "lean_statement": "d37d1d38ab46"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "2b81fff5561dc209dfc952faec7b9a46c5f32f72",
+        "evidence": "Two-pass independent review 2027-01-01. Statement and narrative agree; Lean is partial. Covered for split linear maps: the decomposition, kernel nonzero iff the section is not onto, idempotence and fixed part of the descent projection. Not covered: Omega^1 nonzero gives a nonzero kernel, non-emptiness of the boundary, the geometry of item 2 (only 1 <= c implies 2 <= 2c), and the form l beta r of the image."
+      },
+      {
+        "field_hash": {
+          "md": "2ece5d27c2b4",
+          "ts": "87ff5d260c22",
+          "lean": "330caadef0a2",
+          "lean_statement": "d37d1d38ab46"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review",
+          "version": "v1"
+        },
+        "reviewed_tree": "576bdf757af59be8e31035c8e734617bcb793cda",
+        "evidence": "Third pass 2027-01-01, same verdict as the merge checker: statement and narrative agree, Lean is partial. Not covered: Omega^1 nonzero gives a nonzero kernel and a non-empty boundary, the geometry of item 2, the form of the image in item 3."
+      },
+      {
+        "field_hash": {
+          "md": "e0efe5248ef8",
+          "ts": "a28999838112",
+          "lean": "330caadef0a2",
+          "lean_statement": "d37d1d38ab46"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e11553b07f2ce236f85e6f649739c1712fc0602",
+        "evidence": "Compared with MathlibExt.TangentAlgebraBoundary.brane_boundary_properties, compiled, standard axioms. Item 1: for the tangent algebra Sym_A(Ω[A/R]) of any commutative algebra A, the kernel of the restriction is a complement of the image of the ascent; the kernel is non-zero, and the defining boundary non-empty, exactly when Ω[A/R] is non-zero. The page states one direction. Item 2: for any split pair in any category the descent projection is idempotent, its fixed part is its image, the image is the set of ℓ∘β∘r, and this set is closed under composition. No hypothesis assumes a conclusion; the only one is r∘ℓ = id. Two differences, neither a fault: Lean takes submodules over R where the page takes subobjects in C, and Lean proves closure under composition but not under sums, which is immediate because β ↦ ℓ∘β∘r is linear. The narrative proof was checked by hand."
       }
     ],
     "proof-statement-integrity": [

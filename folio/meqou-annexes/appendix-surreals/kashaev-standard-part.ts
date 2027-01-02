@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:kashaev-standard-part",
   title: "The volume conjecture at infinite indices",
   tags: ["surreal-numbers", "kashaev", "volume-conjecture", "hyperbolic-volume", "standard-part", "asymptotics"],
-  uses: ["meqou-standard-model:conj:kashaev-volume-conjecture", "meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture", "conj:surreal-limit-transfer"],
+  uses: ["meqou-standard-model:conj:kashaev-volume-conjecture", "meqou-geometry-and-mass:thm:figure-eight-borromean-volume-conjecture", "prop:surreal-limit-transfer"],
   cites: ["kashaev1997", "murakami-murakami2001"],
   lean: { ref: "qou:QOU.Knot.FigureEightVolume.kashaev_infinite_index" },
   authorNotes: [

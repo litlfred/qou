@@ -10,14 +10,14 @@ Its open content reduces to:
      \mathrm{Cl}_3\!\left(\tfrac{2\pi}{5}\right) - \mathrm{Cl}_3\!\left(\tfrac{4\pi}{5}\right) \approx 0.95572314353826862\ldots
    $$
    This has no known closed form modulo $\zeta(3) + (2\pi i)^3 \mathbb{Q}$. It generates the antisymmetric component of the 2-dim regulator image.
-3. **Goncharov motivic conjecture at $\mathbb{Q}(\zeta_5)$**. What a discharge would require is set out in [Goncharov's depth-3 conjecture at $\mathbb{Q}(\zeta_5)$](#conj:qou-infra-discharges-goncharov-zeta5).
+3. **Goncharov motivic conjecture at $\mathbb{Q}(\zeta_5)$**. What a discharge would require is set out in the [research programme for Goncharov's depth-3 relations at $\mathbb{Q}(\zeta_5)$](#def:qou-infra-discharges-goncharov-zeta5).
 4. **Beilinson's conjecture at depth $\ge$ 4** (external).
 5. **Geometric realisation of $\mathrm{Cl}_3(2\pi/5)$**. Three candidates are listed; SnapPy CS computation on Bring torus knots is the smallest concrete test.
 
 See [Table 2](#tbl:b1-current-status-table2-data) for numerical witnesses (50-dps verified).
 
 The graded-Mikusiński / Goncharov-period-correspondence framework is substantially established:
-- **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#meqou-standard-model:hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
+- **Structural conjectures** (joint action, bridge map at small $n$, :refterm[bi-filtration]{#meqou-geometry-and-mass:hq-bi-filtration} well-definedness, Hecke-Baer-* at generic $q$) are all theorem-level.
 - **Numerical witnesses** at depths 2 and 3 are verified to 50 dps.
 - **The depth correspondence** on its principal rows (figure-8, torus knots, Borromean, Whitehead) reduces to cited theorems plus the depth-2 identification and per-row inputs, and on other rows additionally to VC discharges.
 - **The depth-3 unproved surface** is a single specific real number plus standard external conjectures.

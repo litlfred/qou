@@ -5,14 +5,14 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-prolate-fcc-quadrupole-wkb",
+  "@id": "papers/meqou-standard-model/blocks/def-prolate-fcc-quadrupole-wkb",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Definition",
     "doco:Section"
   ],
-  "label": "conj:prolate-fcc-quadrupole-wkb",
-  "kind": "conjecture",
-  "title": "Polar-valence $\\Lambda_{\\mathrm{FCC}}$ cluster inertia quadrupole above the $(82, 126)$ core and Fr\\\"oman prolate spheroidal WKB $\\alpha$-tunneling",
+  "label": "def:prolate-fcc-quadrupole-wkb",
+  "kind": "definition",
+  "title": "Polar placement of the nucleons above the lead core, and the prolate barrier",
   "uses": [
     "papers/meqou-standard-model/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
     "papers/meqou-standard-model/blocks/prop-seniority-alpha-preformation-and-qalpha-split"
@@ -29,8 +29,10 @@
     "prolate-deformation",
     "wkb",
     "actinides",
-    "fcc-lattice"
+    "fcc-lattice",
+    "model-choice"
   ],
+  "leanRef": "qou:QOU.Nuclear.RadialStarSelfConsistentQAlphaAndProlateWkb.ProlateFccQuadrupoleWkbClass",
   "text": "prolate-fcc-quadrupole-wkb.md",
   "leanSource": "prolate-fcc-quadrupole-wkb.lean",
   "provenance": "authored"

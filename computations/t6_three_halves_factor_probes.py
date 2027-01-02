@@ -25,6 +25,12 @@ Probes:
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -107,16 +113,16 @@ def main() -> int:
     bare_dim = mp.mpf(1) / hbar_q_sq
 
     print(f"=== Substrate ===")
-    print(f"  q_0 = {float(q0):.16f}")
-    print(f"  V̂_e = {float(V_e):.10f}")
-    print(f"  V̂_μ_T(2,5) = {float(V_mu):.10f}")
-    print(f"  m_e_dim (Li_2^q) = {float(m_e):.10f}")
-    print(f"  m_μ_dim (Li_2^q) = {float(m_mu):.10f}")
-    print(f"  ratio computed = {float(ratio_computed):.10f}")
-    print(f"  CODATA m_μ/m_e = {float(cal2_target):.10f}")
-    print(f"  required_factor = CODATA / ratio = {float(required_factor):.10f}")
-    print(f"  1/ℏ_q² = {float(bare_dim):.10f}")
-    print(f"  RATIO factor/bare_dim = {float(required_factor / bare_dim):.10f}")
+    print(f"  q_0 = {_df(q0):.16f}")
+    print(f"  V̂_e = {_df(V_e):.10f}")
+    print(f"  V̂_μ_T(2,5) = {_df(V_mu):.10f}")
+    print(f"  m_e_dim (Li_2^q) = {_df(m_e):.10f}")
+    print(f"  m_μ_dim (Li_2^q) = {_df(m_mu):.10f}")
+    print(f"  ratio computed = {_df(ratio_computed):.10f}")
+    print(f"  CODATA m_μ/m_e = {_df(cal2_target):.10f}")
+    print(f"  required_factor = CODATA / ratio = {_df(required_factor):.10f}")
+    print(f"  1/ℏ_q² = {_df(bare_dim):.10f}")
+    print(f"  RATIO factor/bare_dim = {_df(required_factor / bare_dim):.10f}")
     print()
     print("=== Candidate matches for ratio (factor/bare_dim ≈ 1.493) ===")
 
@@ -171,9 +177,9 @@ def main() -> int:
             matches_1pct.append((name, val))
         else:
             tag = "—"
-        print(f"  {name:48s}  {float(val):14.8f}  {float(diff):+9.4f}%  {tag:>7s}")
+        print(f"  {name:48s}  {_df(val):14.8f}  {_df(diff):+9.4f}%  {tag:>7s}")
     print()
-    print(f"  Target value: {float(target):.10f}")
+    print(f"  Target value: {_df(target):.10f}")
     print()
 
     # Probe (3) — Hecke branching coefficient A^λ_{μν}(I)
@@ -216,7 +222,7 @@ def main() -> int:
             tag = "✓ <0.5%"
         else:
             tag = "—"
-        print(f"  {name:48s}  {float(val):14.8f}  {float(diff):+9.4f}%  {tag:>7s}")
+        print(f"  {name:48s}  {_df(val):14.8f}  {_df(diff):+9.4f}%  {tag:>7s}")
     print()
 
     # Witness

@@ -33,7 +33,7 @@ zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 2. `SitePackedCharge` (`conj:site-packed-charge`): `spacing` and `range` discharged algebraically
    from `IsUnit (2 : R)`; discharged unconditionally from any exchangeable `Z(Z−1)` site-energy
    table (`sitePackedCharge_of_siteEnergy`); non-exchangeable countermodel over `ℤ`.
-3. `CellFibreSteps` (`conj:coulomb-cell-fibre-steps`): unconditionally constructed for any unit
+3. `CellFibreSteps` (`def:coulomb-cell-fibre-steps`): unconditionally constructed for any unit
    `q` at `steps = 2`, `c = q^2`; **Cross-Class No-Go** proves `CellFibreSteps` (`c = q^2 > 1`)
    is mutually exclusive with `OneSiteDensity` (`c_fcc < 1`) for the same Coulomb radius.
 4. `StrongChargeSymmetric` (`conj:strong-charge-symmetric`): **discharged** for every microscopic
@@ -49,7 +49,7 @@ zero global instances of unproved physical assumptions, `fake_retirements = 0`):
 7. `ShellTerm` (`conj:folded-yukawa-shell-term`): `range_eq` and `spinOrbit_eq_class` discharged
    from upstream ruled classes, leaving only the single additive-shell leaf (`ShellTermMinimalLeaf`);
    **Cross-Class** `ShellTerm` preserves `StrongChargeSymmetric` (`#7 → #4`).
-8. `FermiSpacing` (`conj:pauli-ladder-fermi-spacing`): `spacing_eq` discharged from 3D Weyl count
+8. `FermiSpacing` (`def:pauli-ladder-fermi-spacing`): `spacing_eq` discharged from 3D Weyl count
    (`FermiSpacingFromWeylCount.spacing_of_weyl`), leaving only `correction_eq`; **Cross-Class**
    `FermiSpacing → StrongChargeSymmetric correction` (`#8 → #4`).
 9. `PairBonus` (`conj:t1-interface-pairing`): **discharged** from Pillar 3B BCS odd–even blocking
@@ -226,7 +226,7 @@ theorem sitePackedCharge_nonexchangeable_obstruction :
 
 end Class2SitePackedCharge
 
-/-! ## §3. Class #3: `CellFibreSteps` (`conj:coulomb-cell-fibre-steps`) & Cross-Class No-Go -/
+/-! ## §3. Class #3: `CellFibreSteps` (`def:coulomb-cell-fibre-steps`) & Cross-Class No-Go -/
 
 section Class3CellFibreSteps
 
@@ -500,7 +500,7 @@ theorem strongChargeSymmetric_of_shellTerm {F : Type*} [CommRing F] [LinearOrder
 
 end Class7ShellTerm
 
-/-! ## §8. Class #8: `FermiSpacing` (`conj:pauli-ladder-fermi-spacing`) -/
+/-! ## §8. Class #8: `FermiSpacing` (`def:pauli-ladder-fermi-spacing`) -/
 
 section Class8FermiSpacing
 

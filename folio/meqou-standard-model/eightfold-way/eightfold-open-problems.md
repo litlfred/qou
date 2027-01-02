@@ -36,7 +36,7 @@ the list cannot silently break the pointers.
 | :refterm[Meson]{#categorical-meson} mass splitting; the GMO **deviation** | **partially resolved** (sign), **open** (magnitude): rational quantum Casimir gives $(4M_K - 3M_\eta - M_\pi)/(M_\pi - M_\eta) = -((q-1)/(q+1))^2$ (**proved**, matching both meson $+$ and baryon $-$ signs at $q_0$), but accounts for only $1.21\%$ of the $6.43\%$ meson deviation; $\eta$--$\eta'$ mixing remains open | [meson mass splitting](#rem:meson-mass-splitting), item *The Gell-Mann--Okubo deviation* |
 | Spin–flavour–colour selection of the Young symmetriser | **reduced to two labelled inputs**: given Fermi statistics and a colour singlet, the spin $\otimes$ flavour factor is forced symmetric, at $N_c = 3$ the colour singlet is unique up to scale, and symmetry of the spin $\otimes$ flavour factor pairs spin $3/2$ with the decuplet and spin $1/2$ with the octet (**proved**). **Open**: deriving either input from the braid structure | item *Spin--flavour--colour selection rule* |
 | Truncation ("freeze-out") mechanism | **open**: heuristic, no derivation; the Müger-centre reading is excluded at generic $q$ and gives only $\mathrm{SU}(2)$ at $q \to 1$ | item *Truncation mechanism* |
-| Three generations | **superseded as the generation assignment** ([named choice](#meqou-foundations:sec:introduction-named-choices) N5): the charged leptons are the even ladder $T(2,2g)$, $g = 1,2,3$, and the count of three is proved on that ladder (*Conditional* on null-homologous components). The odd-winding filter $n \in \{3,5,7\}$ from an essential Seifert boundary (former N39, retired) is kept below as a record of the earlier route; it feeds nothing current | item *Three generations* |
+| Three generations | **axiom** (S2 of [the Standard Model](#def:standard-model)), with a reason: on the ladder $T(2,2g)$ the count of three is proved ([three generations](#prop:three-generations-even-ladder)), *conditional* on null-homologous components; why a generation should be such a link is open | item *Three generations* |
 
 The chapter cannot do without **$N = 3$**: the meson octet, the baryon
 multiplets, and every quark row of the dictionary are conditional on a
@@ -313,37 +313,14 @@ Gell-Mann--Nishijima relation.
    larger Lie group from $V$ alone.
 
 6. **Three generations.**
-   *Superseded as the generation assignment by the even lepton ladder
-   $T(2,2g)$ (named choice N5); the odd-winding
-   reduction below is kept as the record of the earlier route, and former
-   N39 (essential boundary) is retired.*
    The $A_2$ root system and eightfold-way classification are
-   generation-independent.  Why there are exactly three generations
-   of fermions is a separate open problem, not addressed here.
-
-   **Reduction to one premise.**  The Seifert-genus filter
-   $g(T(2,n)) = (n-1)/2 \le g(\Sigma_4) = 4$ admits $n \in \{3,5,7,9\}$.
-   Refine its own premise rather than adding a filter: the minimal Seifert
-   surface $F$ of the lepton sits in the aether surface $\Sigma_4$, so
-   $\partial F$ is a separating curve with sides of genus $k = g(K)$ and
-   $4 - k$.  *Premise (labelled, not derived):* a lepton is stable on the
-   aether only if $\partial F$ is essential (not null-homotopic).  By the
-   cited classification (a separating curve is null-homotopic iff it bounds a
-   disk; Epstein 1966, Farb--Margalit §1.3), this means $0 < k < 4$, so
-   $n \in \{3, 5, 7\}$, and for a genus-$g$ aether there are exactly $g - 1$
-   generations.  The single criterion removes both ends: $n = 1$ (the
-   Seifert side is a disk) and $n = 9$ (the complement is a disk).  Among all
-   torus knots the essential ones are $T(2,3), T(2,5), T(2,7), T(3,4)$.
-   All of this is proved, with no empirical input.
-
-   *What stays open.*  (i) The essentiality premise itself.  (ii) The count
-   is of curves with a chosen side; the complement involution $k \mapsto 4-k$
-   pairs $n = 3 \leftrightarrow 7$ and fixes $n = 5$, so up to that
-   involution there are only $2$ curve types.  Whether the electron and the
-   tau are distinct or complementary views of one curve type is not settled,
-   and this is the same three-versus-two tension that the $S_5$-equivariant
-   filter exhibits.  (iii) Why leptons are the two-strand
-   ladder is the dictionary's premise; $T(3,4)$ also passes.
+   generation-independent.  That there are three generations is the third
+   axiom of [the Standard Model](#def:standard-model).  Bring's surface
+   offers a reason for the number.  Suppose a generation is a link
+   $T(2,2k)$, and its Seifert surface is drawn on Bring's surface so that
+   each boundary curve bounds but cannot be shrunk.  Then $k$ is $1$, $2$
+   or $3$ ([three generations](#prop:three-generations-even-ladder)).
+   *Open:* why a generation should be such a link, drawn in this way.
 
 7. **Spin--flavour--colour selection rule.**
    The identification $\lambda = (3) \leftrightarrow$ decuplet,

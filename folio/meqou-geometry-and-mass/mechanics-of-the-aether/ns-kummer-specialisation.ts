@@ -11,7 +11,7 @@ export default conjecture({
     "lem:bring-cone-reeb-quaternionic-twist",
     "meqou-foundations:def:reeb-bundle",
     "rem:aether-gm-torsion",
-    "conj:ns-obstruction-computation",
+    "rem:ns-obstruction-computation",
     "thm:ns-singularity-descartes",
   ],
   tags: [

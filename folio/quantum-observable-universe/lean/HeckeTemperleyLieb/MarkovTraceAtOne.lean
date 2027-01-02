@@ -268,4 +268,12 @@ theorem jones_value_at_one (hz : (-2 : K) * z = 1) (U : MarkovTraceFamily K 1 1 
     rw [← pow_add]; congr 1; omega
   rw [hpow, mul_assoc, ← mul_pow, hz, one_pow, mul_one]
 
+/-- **The classical limit of the Markov trace, in the normalisation `z = 1/2`.**  If `2 z = 1`,
+every Markov trace at `q = 1` of a braid word on `n + 1` strands whose permutation has `c` cycles
+is `2 ^ (-(n + 1 - c))`: cleared of the fraction, `2 ^ (n + 1 - c) · tr = 1`. -/
+theorem two_pow_mul_tr_word (hz : (2 : K) * z = 1) (U : MarkovTraceFamily K 1 1 z) (n : ℕ)
+    (ω : List (Fin n)) :
+    (2 : K) ^ ((n + 1) - cycleCount (ω.map genPerm).prod) * U.tr n (ω.map (σ K 1 1 n)).prod = 1 := by
+  rw [tr_word, ← mul_pow, hz, one_pow]
+
 end QOU.SchurWeyl.MarkovTraceAtOne
