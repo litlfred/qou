@@ -304,13 +304,11 @@ so the two knots are told apart
 ```
 
 
-**Uses on 25 other pages.** The last column says what the pair is used for.
+**Uses on 24 other pages.** The last column says what the pair is used for.
 
 | Page | Before | After | Used for |
 |---|---|---|---|
 | `master-atlas-particles` | `` genus-$4$ force-carrier pair `` | `` genus-four pair `` | crossing numbers, Chern–Simons invariants |
-| `fine-structure-data` | `` The Chern-Simons invariants of the force-carrier torus knots `` | `` The Chern-Simons invariants of the genus-four pair `` | Chern–Simons invariants |
-| `fine-structure-data` | `` of the force-carrier pair $(T_{2,9} `` | `` of the genus-four pair $(T_{2,9} `` | Chern–Simons invariants |
 | `em-coupling-chern-simons` | `` of the force-carrier torus knots $T_{2,9}$ `` | `` of the genus-four pair of torus knots $T_{2,9}$ `` | Chern–Simons invariants |
 | `em-coupling-chern-simons` | `` on the force-carrier configuration `` | `` on the genus-four pair `` | Chern–Simons invariants |
 | `em-coupling-projection-discussion` | `` of the force-carrier torus knots $T_{2,9}$ `` | `` of the genus-four pair of torus knots $T_{2,9}$ `` | Chern–Simons invariants |
@@ -359,6 +357,8 @@ so the two knots are told apart
 | `electroweak-higgs-torus-link-triplet-table1-data.ts` | `` between electromagnetic and electroweak–Higgs force-carrier sectors `` | `` between the electromagnetic and the electroweak–Higgs formulas `` |
 | `force-carrier-intertwining-correspondence.ts` | `` The force carriers $T_{2,9}$ and $T_{3,5}$ on four strands meet `` | `` The genus-four pair $T_{2,9}$, $T_{3,5}$ on four strands meets `` |
 
+`fine-structure-data` is not in the table: #22956 already changes it to "the two torus knots of genus 4".
+
 Comments and author notes in `.ts` files and the tags keep the old words; they are not printed.
 
 **Left as they are,** because "carrier" there is about something else:
@@ -405,7 +405,9 @@ The page says "Three independent results force the denominator" `[9][10]` and ca
 | 2. The classification of torus knots of genus 4 | T(2,9) and T(3,5) are the only ones. Their crossing numbers are 9 and 10 | It gives the two numbers **once genus 4 and crossing numbers are chosen**. It says nothing about a coupling |
 | 3. The q-dimensions are a fixed datum | `[n]` is, up to sign, the q-dimension of the n-dimensional simple object, for **every** n | **It does not single out 9 or 10**, nor their product |
 
-So only the second says something about 9 and 10, and that under a choice. Together they do not force the denominator, because nothing in them mentions the coupling. That is N76.
+**What remains true: once genus 4 and crossing numbers are chosen, the classification gives exactly the two numbers 9 and 10, and this is proved.**
+
+The other two say nothing about 9 and 10. Together they do not force the denominator, because nothing in them mentions the coupling. That is N76.
 
 The sentence "The lower crossing number dominates gauge boson exchange" has no reason on the page or in its references, and the rest does not use it. It goes.
 
