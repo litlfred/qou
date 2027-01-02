@@ -28,7 +28,7 @@
     "skew-primitive",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.StandardModel.BraidedColour.sig_comm_skewPow",
+  "leanRef": "qou:QOU.StandardModel.BraidedColour.skew_every_item",
   "text": "skew-primitive-coproduct-braid-commutation.md",
   "provenance": "authored"
 }

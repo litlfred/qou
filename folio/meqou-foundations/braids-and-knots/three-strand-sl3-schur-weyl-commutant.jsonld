@@ -31,7 +31,7 @@
     "commutant",
     "three-strand"
   ],
-  "leanRef": "qou:QOU.StandardModel.JimboColour.schurWeyl_commutant",
+  "leanRef": "qou:QOU.StandardModel.JimboColour.schur_weyl_commutant_every_item",
   "text": "three-strand-sl3-schur-weyl-commutant.md",
   "provenance": "authored"
 }

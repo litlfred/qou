@@ -26,7 +26,7 @@
     "orientation-twist",
     "braided-fusion"
   ],
-  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_orientations_iff",
+  "leanRef": "qou:QOU.StandardModel.HyperchargeWitt.glue_every_item",
   "text": "pointed-witt-glue-aligns-orientations.md",
   "provenance": "authored"
 }

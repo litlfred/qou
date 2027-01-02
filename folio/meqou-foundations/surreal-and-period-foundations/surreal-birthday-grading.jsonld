@@ -30,7 +30,7 @@
   "defines": [
     "birthday-grading"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.BirthdayGrading",
+  "leanRef": "qou:QOU.AppendixSurreals.birthdayStage",
   "text": "surreal-birthday-grading.md",
   "provenance": "authored"
 }

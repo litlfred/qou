@@ -28,7 +28,7 @@
     "generating-functions",
     "cumulants"
   ],
-  "leanRef": "qou:DividedPowers.divided_power_generating_functions",
+  "leanRef": "qou:MathlibExt.DividedPowerSeries.generating_functions_every_item",
   "text": "dp-generating-functions-and-cumulants.md",
   "provenance": "authored"
 }

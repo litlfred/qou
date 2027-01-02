@@ -24,7 +24,7 @@
     "neutral-singlet",
     "witt-group"
   ],
-  "leanRef": "qou:QOU.StandardModel.HyperchargeZ16.nu_with_singlet",
+  "leanRef": "qou:QOU.StandardModel.HyperchargeZ16.weyl_count_every_item",
   "text": "even-exterior-z16-neutral-singlet.md",
   "provenance": "authored"
 }

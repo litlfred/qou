@@ -25,7 +25,7 @@
     "garside",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.HalfTwist.halfTwist_folding_complete",
+  "leanRef": "qou:QOU.BraidsAndKnots.HalfTwist.half_twist_every_item",
   "text": "hecke-diagram-fold-half-twist.md",
   "provenance": "authored"
 }

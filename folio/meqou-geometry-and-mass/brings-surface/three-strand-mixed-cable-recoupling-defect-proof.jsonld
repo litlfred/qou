@@ -22,7 +22,7 @@
     "three-strand",
     "multiplicativity-defect"
   ],
-  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_defect",
+  "leanRef": "qou:QOU.StandardModel.N18Recoupling.mixed_cable_every_item",
   "leanVerified": true,
   "text": "three-strand-mixed-cable-recoupling-defect-proof.md",
   "provenance": "authored"

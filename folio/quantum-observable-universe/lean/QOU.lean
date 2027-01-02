@@ -3167,7 +3167,6 @@ import QOU.BraidsAndKnots.GenBraid.Tile
 import QOU.BraidsAndKnots.GenBraid.TorusLinkGenus
 import QOU.BraidsAndKnots.GenBraid.TripStates
 import QOU.BraidsAndKnots.GenBraid.TwistKnotGenus
-import QOU.BraidsAndKnots.GenBraid.TwoStrandTorusTable
 import QOU.BraidsAndKnots.GenBraid.WordCross
 import QOU.BraidsAndKnots.GenBraid.WordList
 import QOU.BraidsAndKnots.GenBraid.WordPic
@@ -18592,7 +18591,6 @@ import QCalculus.MultiplicativeFormalGroupLogarithm
 import QCalculus.QExponentialUnique
 import QCalculus.QIntegerAlexanderSymmetric
 import QCalculus.QuantumIntegerZeros
-import QCalculus.ReebStepCount
 import QCalculus.SteinbergFactorisation
 import MathlibExt.RibbonScaledTwist
 import MathlibExt.SquareZeroCommuting

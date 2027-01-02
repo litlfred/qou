@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-s5-unit-characters-factor-through-sign"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_swap_eq_swap01",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.units_see_sign_every_item",
   "text": "s5-unit-characters-factor-through-sign-proof.md",
   "provenance": "authored"
 }

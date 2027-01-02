@@ -17,6 +17,7 @@
     "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
+  "leanRef": "qou:QOU.AppendixSurreals.birthday_strata_every_item",
   "text": "birthday-grading-remark.md",
   "provenance": "authored"
 }

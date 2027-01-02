@@ -28,7 +28,7 @@
     "holonomy",
     "period-pairing"
   ],
-  "leanRef": "qou:QOU.StandardModel.BringStokesArea.stokes_area_on_bring",
+  "leanRef": "qou:QOU.StandardModel.BringStokesArea.stokes_area_every_item",
   "text": "flat-nonabelian-stokes-on-bring.md",
   "provenance": "authored"
 }

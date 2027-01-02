@@ -28,7 +28,7 @@
     "covariance",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.covariant_q_laplacian_central",
+  "leanRef": "qou:QOU.QuantumGroup.CovariantQLaplacian.laplacian_central_every_item",
   "text": "covariant-q-laplacian-central.md",
   "provenance": "authored"
 }

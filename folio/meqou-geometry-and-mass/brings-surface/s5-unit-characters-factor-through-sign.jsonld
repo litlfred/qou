@@ -25,7 +25,7 @@
     "alternating-group",
     "no-go"
   ],
-  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.s5_hom_to_units_even_odd_dichotomy",
+  "leanRef": "qou:QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.units_see_sign_every_item",
   "text": "s5-unit-characters-factor-through-sign.md",
   "provenance": "authored"
 }

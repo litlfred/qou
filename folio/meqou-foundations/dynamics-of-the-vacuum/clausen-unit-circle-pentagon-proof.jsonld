@@ -12,6 +12,7 @@
   ],
   "label": "prf:clausen-unit-circle-pentagon",
   "kind": "proof",
+  "leanRef": "qou:QOU.Archimedean.Cl2PentagonUnitCircle.cl2_pentagon_every_item",
   "text": "clausen-unit-circle-pentagon-proof.md",
   "provenance": "authored"
 }

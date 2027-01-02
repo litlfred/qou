@@ -23,7 +23,7 @@
     "hecke-algebra",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.Observations.CPWritheRatio.cp_character_ratio_writhe_bundle",
+  "leanRef": "qou:QOU.Observations.CPWritheRatio.writhe_ratio_every_item",
   "text": "braid-exclusion-symmetric-character-ratio.md",
   "provenance": "authored"
 }

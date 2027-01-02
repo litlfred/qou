@@ -27,7 +27,7 @@
     "braid-group",
     "commutative-ring"
   ],
-  "leanRef": "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_lawvere_cuts",
+  "leanRef": "qou:QOU.AppendixSurreals.SternBrocotLawvereCuts.stern_brocot_every_item",
   "text": "stern-brocot-located-cuts.md",
   "provenance": "authored"
 }

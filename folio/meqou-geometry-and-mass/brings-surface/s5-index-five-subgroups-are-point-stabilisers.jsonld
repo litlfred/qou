@@ -25,7 +25,7 @@
     "stabilisers",
     "elliptic-quotients"
   ],
-  "leanRef": "qou:QOU.StandardModel.IndexFive.eq_stab_of_index_five",
+  "leanRef": "qou:QOU.StandardModel.IndexFive.index_five_every_item",
   "text": "s5-index-five-subgroups-are-point-stabilisers.md",
   "provenance": "authored"
 }

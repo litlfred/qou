@@ -27,7 +27,7 @@
     "levi-grading",
     "combinatorial-map"
   ],
-  "leanRef": "qou:QOU.StandardModel.StrandCount.strandCount_eq_five",
+  "leanRef": "qou:QOU.StandardModel.StrandCount.strand_count_every_item",
   "text": "bring-five-strand-count.md",
   "provenance": "authored"
 }

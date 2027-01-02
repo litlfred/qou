@@ -31,7 +31,7 @@
     "ocneanu-trace",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.ocneanuWeight_colourPoint_eq_zero_of_four_rows",
+  "leanRef": "qou:QOU.SchurWeyl.colour_point_every_item",
   "text": "ocneanu-trace-level-three-row-cap.md",
   "provenance": "authored"
 }

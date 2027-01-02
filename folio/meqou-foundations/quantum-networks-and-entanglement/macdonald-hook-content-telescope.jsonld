@@ -28,7 +28,7 @@
     "principal-specialization",
     "ring-first"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.HookContentTelescope.sum_dim_hookContent",
+  "leanRef": "qou:QOU.SchurWeyl.HookContentTelescope.macdonald_hook_telescope_every_item",
   "text": "macdonald-hook-content-telescope.md",
   "provenance": "authored"
 }

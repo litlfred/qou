@@ -26,7 +26,7 @@
     "braid-inversion",
     "hecke-algebra"
   ],
-  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.normalised_qcpt_law",
+  "leanRef": "qou:QOU.IwahoriHecke.MarkovTraceSymmetries.cpt_every_item",
   "text": "hecke-braid-inversion-markov-trace-law-proof.md",
   "provenance": "authored"
 }
