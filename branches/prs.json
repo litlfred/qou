@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T17:08:38Z",
- "generatedBy": "preview-index.yml run 53329120803",
+ "generatedAt": "2027-01-02T17:11:41Z",
+ "generatedBy": "preview-index.yml run 53329865444",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,75 +60,31 @@
  },
  "prs": [
   {
-   "number": 22972,
-   "title": "Least action and pairs of strands: 9 and 10 for any datum, equal weight needs one scale (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "e78f3e7eef826e4e7b54b9cd760a47be4c67d22f",
-   "branch": "claude/least-action-and-pairs-of-strands-2027-01-02",
-   "updatedAt": "2027-01-02T17:07:16Z",
-   "createdAt": "2027-01-02T16:52:41Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
    "number": 22982,
    "title": "Confinement locus: replace the remark by two correct sentences",
-   "stage": "draft",
+   "stage": "ready",
    "labels": [],
    "head": "4c672973f0cde7a22176170fd23b2986b0140e1a",
    "branch": "claude/confinement-locus-remark-2027-01-02",
-   "updatedAt": "2027-01-02T17:06:56Z",
+   "updatedAt": "2027-01-02T17:10:49Z",
    "createdAt": "2027-01-02T17:06:56Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22969,
-   "title": "T(2,9), T(3,5) and the folding of tetrahedra: equal numbers, no map (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "ab5853e759b1480769fe3b078356d4e8cf97889c",
-   "branch": "claude/torus-knots-and-tetrahedral-folding-2027-01-02",
-   "updatedAt": "2027-01-02T17:06:34Z",
-   "createdAt": "2027-01-02T16:48:38Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
-   }
-  },
-  {
-   "number": 22981,
-   "title": "lean: Stale Lean Cleanup Train 23 (#21501 Wave 6 \u2014 20 clean non-Transcendental modules)",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge"
-   ],
-   "head": "e94bfb5115b16fa5c66d1db7a616fd82cf8811d8",
-   "branch": "claude/stale-lean-train-23-2027-01-02",
-   "updatedAt": "2027-01-02T17:06:17Z",
-   "createdAt": "2027-01-02T17:06:15Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
   },
   {
    "number": 22980,
    "title": "Which natural condition on the field of light is missing? (qou-vwl3)",
    "stage": "draft",
    "labels": [],
-   "head": "ed47f2e7a2e53defa6a976493d2a94d628fa654d",
+   "head": "54610894235575f26e06ecd7d76b7fab79c71cfe",
    "branch": "claude/conditions-on-the-field-of-light-2027-01-02",
-   "updatedAt": "2027-01-02T17:05:32Z",
+   "updatedAt": "2027-01-02T17:10:19Z",
    "createdAt": "2027-01-02T17:05:32Z",
    "author": "litlfred",
-   "thread": {}
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
   },
   {
    "number": 22979,
