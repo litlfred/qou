@@ -256,6 +256,8 @@ export default chapter({
         "lepton-meson-torus-knot-dictionary-comparison",
         "c-equals-bar-iff-all-1dim",
         "c-equals-bar-iff-all-1dim-proof",
+        "type-b-fold-not-parity",
+        "type-b-fold-not-parity-proof",
         "frobenius-lepton-meson-bridge-interpretation",
         "hoefsmit-binding-amplitude-pion-reading",
         "meson-qcg-fusion-identity-mass-reading",
