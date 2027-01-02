@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T12:25:36Z",
- "generatedBy": "preview-index.yml run 53296866604",
+ "generatedAt": "2027-01-02T12:29:26Z",
+ "generatedBy": "preview-index.yml run 53297049473",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,48 @@
   }
  },
  "prs": [
+  {
+   "number": 22869,
+   "title": "Note: from the meeting of two charges to a coupling",
+   "stage": "draft",
+   "labels": [],
+   "head": "8629c1c6471a479685fa827fa8595293ac885dd4",
+   "branch": "claude/meeting-to-coupling-2027-01-02",
+   "updatedAt": "2027-01-02T12:27:50Z",
+   "createdAt": "2027-01-02T12:26:11Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 21540,
+   "title": "Transcendental batch 3: split algebraic lemmas out of four mixed modules",
+   "stage": "ready",
+   "labels": [],
+   "head": "c101c019e6e7bea88975b7403517aea9577c2aba",
+   "branch": "claude/transcendental-algebraic-batch3-2026-12-29",
+   "updatedAt": "2027-01-02T12:26:00Z",
+   "createdAt": "2026-12-29T13:36:52Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
+  {
+   "number": 20480,
+   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
+   "stage": "ready",
+   "labels": [],
+   "head": "513ccfea7ef02510fea9c169d346f2d35a6cc8f7",
+   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
+   "updatedAt": "2027-01-02T12:26:00Z",
+   "createdAt": "2026-12-27T06:11:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
+   }
+  },
   {
    "number": 22860,
    "title": "Sixth cut: the typed Garside element and the weighted decay energy",
@@ -193,21 +235,6 @@
    "thread": {}
   },
   {
-   "number": 20480,
-   "title": "Lean: move 15 algebraic theorems out of Transcendental, ring-first (batch 2)",
-   "stage": "ready",
-   "labels": [],
-   "head": "513ccfea7ef02510fea9c169d346f2d35a6cc8f7",
-   "branch": "claude/transcendental-algebraic-batch2-2026-12-27",
-   "updatedAt": "2027-01-02T12:12:58Z",
-   "createdAt": "2026-12-27T06:11:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
-  },
-  {
    "number": 22862,
    "title": "The strength of the line from matter: duality and loops (research note and Lean)",
    "stage": "draft",
@@ -230,21 +257,6 @@
    "createdAt": "2027-01-02T11:44:53Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 21540,
-   "title": "Transcendental batch 3: split algebraic lemmas out of five mixed modules (debt \u221226)",
-   "stage": "ready",
-   "labels": [],
-   "head": "c101c019e6e7bea88975b7403517aea9577c2aba",
-   "branch": "claude/transcendental-algebraic-batch3-2026-12-29",
-   "updatedAt": "2027-01-02T11:46:56Z",
-   "createdAt": "2026-12-29T13:36:52Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM5tREiD5BVtrhceWSvKrNLj"
-   }
   },
   {
    "number": 22783,
