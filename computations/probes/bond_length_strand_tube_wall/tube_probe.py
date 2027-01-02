@@ -46,4 +46,7 @@ S4 = inside and (2 * r_hi / k / lam) / (2 * r_lo / k / lam) > 2
 out = {"r_s_over_R_N": n(k, 10), "r_s_need_over_lambda": n(rs_need, 8), "rows": rows, "S3_hits": S3v, "S4_window": win,
        "checks": {"S1_homogeneous_exact": bool(S1), "S2_le_one_hit": bool(S2), "S3_no_corpus_combo": len(S3v) == 0, "S4_inside_wide_window": bool(S4)}}
 print(json.dumps(out, indent=1))
-(_HERE / "tube.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=1) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+(_HERE / "tube.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")

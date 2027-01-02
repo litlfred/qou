@@ -30,4 +30,7 @@ out["P1_holds_to_1e-8"] = bool(dP1 < mp.mpf(10) ** -8)
 prod = coulomb_energy_mev(2, 3) - coulomb_energy_mev(1, 3)
 out["production_qhankel_A3_split"] = mp.nstr(prod, 8); out["production_err_pct"] = mp.nstr((prod - AME) / AME * 100, 5)
 print({k: v for k, v in out.items() if k != "arms"})
-json.dump(q0_stamped(out, "proton"), open(os.path.join(HERE, "swave-spread.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+json.dump(_payload, open(os.path.join(HERE, "swave-spread.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

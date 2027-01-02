@@ -28,7 +28,7 @@ export default chapter({
     section({
       title: "Charges",
       label: "sec:sm-fc-groups",
-      blocks: ["sm-fc-groups", "sm-fc-example", "sm-charge", "sm-charge-proof", "sm-anomalies", "sm-anomalies-proof"],
+      blocks: ["sm-fc-groups", "sm-fc-example", "sm-charge", "sm-charge-proof", "sm-flavour-weight", "sm-flavour-weight-proof", "sm-anomalies", "sm-anomalies-proof"],
     }),
     section({
       title: "Left and right",

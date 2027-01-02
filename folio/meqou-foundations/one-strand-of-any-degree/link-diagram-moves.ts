@@ -9,6 +9,6 @@ import { prose } from "../../schema/builders";
 export default prose({
   label: "prose:link-diagram-moves",
   title: "Other diagrams, independent strands, and what is not proved",
-  uses: ["thm:region-equations-of-a-link-diagram", "thm:links-from-braid-words", "prop:strands-split", "prop:bloch-class-under-the-moves"],
+  uses: ["thm:region-equations-of-a-link-diagram", "prop:one-quantum-gives-five-tiles", "thm:links-from-braid-words", "prop:strands-split", "prop:bloch-class-under-the-moves"],
   cites: ["cho-murakami2015", "polyak2010", "garoufalidis-le2011-nahm"],
 });
