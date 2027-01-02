@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/f042826508d3085426201bfb90e5a7b5d1fae534}{\texttt{f04282650}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/31a5b41aaf26f825c9c9a0f33a5f5e334ecd4610}{\texttt{31a5b41aa}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/f042826508d3085426201bfb90e5a7b5d1fae534}{\texttt{f04282650}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2108,6 +2108,45 @@ The hook lengths in row $i$ are the numbers $\beta_i - g$ with $0 \le g < \beta_
 We show that $d\,w(B) +\allowbreak{} \binom L2 \le\allowbreak{} \sum_{\beta\in B}\beta$ for every set $B$ of $L$ natural numbers, by induction on the sum. If there is a $\beta \in B$ with $\beta \ge d$ and $\beta - d \notin B$, replace $\beta$ by $\beta - d$. The sum becomes smaller by $d$, and $w$ becomes smaller by $1$: the moved bead loses the gap at $\beta - d$, and a bead above $\beta$ in the same class modulo $d$ loses this gap and gains the gap at $\beta$. So the inequality for the new set gives it for $B$. If there is no such $\beta$, every class modulo $d$ is filled from below without gaps, so $w(B) = 0$. The sum of $L$ different natural numbers is at least $0 + 1 + \dots + (L - 1) = \binom L2$.
 
 With the sum for $\lambda$ we get $d\,w(B) \le n$.
+\end{proof}
+
+\begin{proposition}[{The $q$-dimension of a shape with a long first row}]
+  \label{prop:q-dimension-with-a-long-first-row}
+  \blockannot[drafted]{prop:q-dimension-with-a-long-first-row}{QOU.Mass.PaddedShapeLevelRational.qDim_cons_level_rational}{meqou-geometry-and-mass/q-geometry/q-dimension-with-a-long-first-row.md}
+  \uses{prop:q-hook-product-divides-q-factorial}
+Let $\mu$ be a partition of $m$ with columns of lengths $\mu'_1 \ge \dots \ge \mu'_b$, so $b = \mu_1$ is the length of its first row. For $n \ge m + b$ let $\mu[n] =\allowbreak{} (n -\allowbreak{} m, \mu_1, \mu_2, \dots)$ be the partition of $n$ that has $\mu$ below a long first row. Let $q$ be a unit of a commutative ring. Write $[k] =\allowbreak{} q^{k-1} +\allowbreak{} q^{k-3} +\allowbreak{} \dots +\allowbreak{} q^{1-k}$ and $H_q(\mu) =\allowbreak{} \prod_{\square\in\mu}[h(\square)]$, where $h$ is the hook length. For a partition $\lambda$ of $n$ let $\dim_q(\lambda) = [n]!/H_q(\lambda)$ be its \hyperref[prop:q-hook-product-divides-q-factorial]{$q$-dimension}.
+
+\emph{If the quantum integers $[1], \dots, [n]$ are units, then}
+\[
+  \dim_q(\mu[n]) = \frac{1}{H_q(\mu)}\cdot\frac{\prod_{i=0}^{m+b-1}[n - i]}{\prod_{j=1}^b[n - c_j]}, \qquad c_j = m + j - 1 - \mu'_j .
+\]
+
+So the dependence on $n$ is explicit: both products have a fixed number of factors, and $H_q(\mu)$ does not depend on $n$.
+
+\emph{The short form.} The numbers $c_1 < \dots < c_b$ lie between $0$ and $m + b - 1$, so the denominator cancels. The $m$ numbers that remain are $m + \mu_i - i$ for $i = 1, \dots, m$, with $\mu_i = 0$ below the last row. Hence
+\[
+  \dim_q(\mu[n]) = \frac{1}{H_q(\mu)}\prod_{i=1}^m[n - m - \mu_i + i] .
+\]
+If $q - q^{-1}$ is a unit, then $[n -\allowbreak{} c] =\allowbreak{} (q^{n-c} -\allowbreak{} q^{c-n})/(q -\allowbreak{} q^{-1})$, so this is a fixed Laurent polynomial in $q^n$, with coefficients that do not depend on $n$. At $q = 1$ it is a polynomial in $n$ of degree $m$. It is the classical polynomial behind the representations of the symmetric groups $S_n$ with $n$ not an integer \cite{deligne2007-st}.
+
+\emph{Examples}, for $n \ge 2$, $n \ge 4$ and $n \ge 3$.
+\[
+  \dim_q(n-1, 1) = [n-1], \qquad \dim_q(n-2, 2) = \frac{[n]\,[n-3]}{[2]}, \qquad \dim_q(n-2, 1, 1) = \frac{[n-1]\,[n-2]}{[2]} .
+\]
+\end{proposition}
+
+\begin{proof}[{Proof: The $q$-dimension of a shape with a long first row}]
+  \label{prf:q-dimension-with-a-long-first-row}
+  \blockannot[drafted]{prf:q-dimension-with-a-long-first-row}{QOU.Mass.PaddedShapeLevelRational.qDim_cons_level_rational}{meqou-geometry-and-mass/q-geometry/q-dimension-with-a-long-first-row-proof.md}
+  \uses{prop:q-dimension-with-a-long-first-row}
+\emph{The hooks of $\mu[n]$.} The boxes below the first row have the same hooks as in $\mu$. In the first row, the box in column $j$ has $n - m - j$ boxes to its right and $\mu'_j$ boxes below it, where $\mu'_j = 0$ for $j > b$. So its hook length is $n - m - j + 1 + \mu'_j$. For $j \le b$ this is $n - c_j$. For $j > b$ these are the numbers $n - m - b, \dots, 2, 1$. Therefore
+\[
+  \prod_{\square\in\mu[n]}[h(\square)] = [n - m - b]!\;\prod_{j=1}^b[n - c_j]\;H_q(\mu) .
+\]
+
+\emph{The quotient.} By definition $\dim_q(\mu[n])$ is $[n]!$ divided by this product, and $[n]! =\allowbreak{} [n -\allowbreak{} m -\allowbreak{} b]!\,\prod_{i=0}^{m+b-1}[n -\allowbreak{} i]$. The factor $[n - m - b]!$ cancels. This is the first formula.
+
+\emph{The short form.} For $m = 0$ both sides are $1$. Let $m \ge 1$. The sequence $\mu'_j$ does not increase, so $c_j$ increases. Since $\mu'_1 \le m$ and $\mu'_b \ge 1$, we have $0 \le c_1$ and $c_b \le m + b - 2$. Put $d_i = m + \mu_i - i$ for $1 \le i \le m$. These numbers decrease with $i$, and $0 \le d_m$ and $d_1 = m + b - 1$. No $d_i$ is equal to a $c_j$. Indeed $d_i = c_j$ means $(\mu_i - j) + (\mu'_j - i) + 1 = 0$. If the box $(i, j)$ is in $\mu$, then $\mu_i \ge j$ and $\mu'_j \ge i$, and the left side is positive. If it is not, then $\mu_i \le j - 1$ and $\mu'_j \le i - 1$, and the left side is negative. So the $m$ numbers $d_i$ and the $b$ numbers $c_j$ are all the numbers from $0$ to $m + b - 1$. What is left of the numerator is $\prod_i[n - d_i]$.
 \end{proof}
 
 \begin{proposition}[{Sums of contents over all partitions of a number}]
@@ -4049,7 +4088,7 @@ $(1,2,3)$ of $T_2$ & $(1,3,2)$ of $T_3$ \\
 \]
 A curve around an edge with four corners says $z_0 z_1 z_2 z_3 = s^2 = 1$. From the first equation, $(s-1)\,a = (a-1)^2$ is a unit, so $s - 1$ is a unit. Since $(s-1)(s+1) = 0$, we get $s = -1$. The first equation is now $a^2 = -1$, and $b = s/a = -a^{-1} = a$.
 
-Conversely, let all shapes be $z$ with $z^2 = -1$, and put $w = 1 + z$. Then $z' = z/w$ and $z'' = w$, so every parameter is a product of powers of $z$ and $w$. A curve crosses the sides of the triangles that the tetrahedra cut out around the cusps. One can give each side a product of powers of $z$ and $w$ so that the parameter of a corner is always the quotient of the values at the two sides of the corner, and glued sides have the same value. This is a finite table. It uses only $z^4 = 1$. Along a closed curve the quotients cancel, so the product is $1$.
+Conversely, let all shapes be $z$ with $z^2 = -1$, and put $w = 1 + z$. Then $z' = z/w$ and $z'' = w$, so every parameter is a product of powers of $z$ and $w$. One can give each side of each triangle around the cusps a value, a product of powers of $z$ and $w$, with this property: when a curve enters a triangle through the side $a$ and leaves it through the side $b$, the value at the side glued to $b$ is the value at $a$ times the parameter of the corner, with the exponent $\pm 1$ of the curve. This is a finite table, and it uses only $z^4 = 1$. The values at two glued sides need not be equal. They cannot all be equal, because the three parameters of a triangle have the product $z z' z'' = -1$. Along a closed curve the values return to the first one, so the product is $1$.
 
 The sum of the classes is then $4[z]$. Its boundary is $4\,(z \wedge (1-\allowbreak{}z)) =\allowbreak{} z^4 \wedge (1-\allowbreak{}z) =\allowbreak{} 1 \wedge (1 -\allowbreak{} z) =\allowbreak{} 0$, so it is in the Bloch group.
 
@@ -4338,6 +4377,44 @@ The Lean proof finds the three tetrahedra in another way. It puts an ideal octah
 
 \textbf{Step 3: Riley's group.} The three tetrahedra can be placed in $\mathbb{H}^3$ with their ideal vertices at $\infty$ and at points of $\mathbb{Z}[u]$, where $u = 1 - y$, such that the face pairings of the table are words in Riley's two matrices and generate $\Gamma$. This is item 4 of \hyperref[prop:five-two-four-ideal-tetrahedra]{the triangulations of $\mathbb{H}^3/\Gamma$}: $T_0$, $T_1$, $T_2$ are its three tetrahedra, in the same order. By Poincaré's theorem the images of the three tetrahedra under $\Gamma$ tile $\mathbb{H}^3$. Mapping a point of $\mathbb{H}^3$ to the point of $T_0$, $T_1$ or $T_2$ in its orbit is a quotient map onto the glued space, which is $X$ and by step 1 the complement of $K$. The three tetrahedra form a fundamental domain of $\Gamma$, so the volume of the quotient is $3\,D(y)$.
 \end{proof}
+
+\begin{corollary}[{The tetrahedra of the $5_2$ complement have the Bloch class $3[y]$}]
+  \label{cor:five-two-bloch-class}
+  \blockannot[drafted]{cor:five-two-bloch-class}{QOU.Core.FiveTwoComplement.fiveTwo_blochClass}{meqou-geometry-and-mass/q-geometry/five-two-bloch-class.md}
+  \uses{thm:five-two-complement, cor:figure-eight-bloch-class, prop:gluing-criterion, thm:ideal-tetrahedron-volume, meqou-foundations:prop:pre-archimedean-five-two-bloch-class}
+\emph{Let $T_0$, $T_1$ and $T_2$ be the three tetrahedra of \hyperref[thm:five-two-complement]{the complement of the knot $5_2$}, with the face pairings given there, and let $X$ be the glued space without the vertices. A tetrahedron of the shape $z$ has the parameters $z$ at the edges $01$ and $23$, $z' = 1/(1-z)$ at $02$ and $13$, and $z'' = 1 - 1/z$ at $03$ and $12$. Classes $[z]$ are taken in the pre-Bloch group. Over a ring it is generated by the symbols $[z]$ for which $z$ and $1-z$ are units, with one five-term relation for each pair $x, y$ such that $x$, $y$, $1-x$, $1-y$ and $x-y$ are units.}
+
+\begin{enumerate}
+  \item \emph{(over a ring) Let $R$ be a nontrivial commutative ring, and let the shapes $z_0, z_1, z_2$ and all $1 - z_t$ be units of $R$. The tetrahedra cut a surface around the cusp into triangles. A closed normal curve on this surface cuts off corners of the triangles, and each corner lies at an edge of a tetrahedron. The small curves around the end of an edge are included. Take the product of the parameters of the corners that the curve cuts off, with the exponent $1$ for a corner on one side of the curve and $-1$ for a corner on the other side. This product is $1$ for every closed curve if and only if $z_0 = z_1 = z_2 = y$ with}
+\end{enumerate}
+\[
+  y^3 - 2y^2 + 3y - 1 = 0 .
+\]
+\emph{In this case the sum of the classes is $3[y]$, and it is in the Bloch group $\mathcal{B}(R)$.}
+
+\begin{enumerate}
+  \item \emph{(the geometric tetrahedra) Now let $y \in \mathbb{C}$ be the root of this cubic with $\operatorname{Im} y > 0$. The complement of the knot $5_2$ is homeomorphic to $X$, and $X$ has a complete hyperbolic structure of finite volume in which the three tetrahedra are ideal. In every complete hyperbolic structure in which they are ideal, all three have the shape $y$, and the sum of their classes is $3[y] \in \mathcal{B}(\mathbb{C})$.}
+  \item \emph{(the volume) In the structure of item 2, the volumes of the three tetrahedra add up to the value of the Bloch--Wigner function on $3[y]$, which is $3\,D(y)$.}
+\end{enumerate}
+
+\emph{Here "complete" means that the space is a quotient of $\mathbb{H}^3$ by isometries, as in \hyperref[prop:gluing-criterion]{the gluing criterion}. The shape of an ideal tetrahedron with the dihedral angles $\alpha, \beta, \gamma$ at the edges $01$, $02$, $03$ is $\frac{\sin\beta}{\sin\gamma}\,e^{i\alpha}$.}
+
+\emph{Proof.} The idea is that two short curves make the three shapes equal, and a third curve gives the cubic.
+
+\emph{Item 1.} Suppose that the product is $1$ for every closed curve. Two curves pass through two corners each. They say $z_0 = z_1$ and $z_1 = z_2$. Call the common shape $y$. A curve through three corners says $z_0''\,z_1'' = z_2'$, that is,
+\[
+  \Big(1 - \frac1y\Big)^2 = \frac{1}{1-y} .
+\]
+After clearing the denominators this is $(1-y)^3 = y^2$, which is the cubic.
+
+Conversely, let all shapes be a root $y$ of the cubic, and put $\varepsilon = y^2 - y + 1$. Then $\varepsilon^3 = y$ and $\varepsilon^2 = 1 - y$, by the algebra of the $5_2$ class. So $\varepsilon$ is a unit, and the three parameters are $\varepsilon^3$, $\varepsilon^{-2}$ and $-\varepsilon^{-1}$. One can give each side of each triangle a value, a sign times a power of $\varepsilon$, with this property: when a curve enters a triangle through the side $a$ and leaves it through the side $b$, the value at the side glued to $b$ is the value at $a$ times the parameter of the corner, with the exponent $\pm 1$ of the curve. This is a finite table. The values at two glued sides differ by the factor $-1$, in agreement with $z z' z'' = -1$ for the three corners of a triangle. Along a closed curve the values return to the first one, so the product is $1$. The class $[y]$ is in the Bloch group because $y$ and $1 - y$ are powers of one unit.
+
+\emph{Item 2.} The homeomorphism and the structure come from \hyperref[thm:five-two-complement]{the theorem on the three tetrahedra}. Now take any complete structure in which the three tetrahedra are ideal. As in \hyperref[cor:figure-eight-bloch-class]{the proof for the figure-eight knot}, the isometry of $\mathbb{H}^3$ along a closed curve around the cusp, with the ideal vertex at $\infty$, is a translation of the boundary plane, so the product along the curve is $1$. By item 1 the three shapes are one root of the cubic. The cubic has real coefficients, and one of its roots is $y$. So its other roots are $\bar y$ and the real number $2 - y - \bar y$. A shape has a positive imaginary part, so it is $y$.
+
+\emph{Item 3.} \hyperref[thm:ideal-tetrahedron-volume]{The volume of an ideal tetrahedron} of the shape $z$ is $D(z)$, and $D$ is additive on classes. $\square$
+
+\textbf{Remark (not part of the proved statement).} The argument is similar to the one for the \hyperref[cor:figure-eight-bloch-class]{figure-eight knot}. One difference is the unit. Over $\mathbb{C}$, the shape $\zeta$ of the figure-eight knot and $1 - \zeta$ are powers of a root of unity. Here $y$ and $1 - y$ are powers of $\varepsilon$, a root of $w^3 + w^2 - 1$. This polynomial is irreducible over $\mathbb{Q}$ and has a real root between $0$ and $1$, so $\varepsilon$ is not a root of unity. Bloch classes of hyperbolic manifolds are studied in general in \cite{neumann-yang1999}, and the gluing equations go back to \cite{thurston1978}.
+\end{corollary}
 
 \begin{proposition}[{Four ideal tetrahedra of shapes $\theta, \varepsilon, \varepsilon, \theta$ triangulate $\mathbb{H}^3$ modulo Riley's group of $5_2$}]
   \label{prop:five-two-four-ideal-tetrahedra}
@@ -5026,6 +5103,57 @@ The actual $f$ has zeros, from the conditions and from $1/[m]! = 0$ for $m < 0$.
 \emph{Integral coefficients.} In each entry above the $q$-factorials combine to a $q$-binomial coefficient $[n-b]!/([n-x]!\,[m]!)$ and a product $[a]!/[y]!$ of $q$-integers. So each entry is $s^{-n}$ times an element of $\mathbb{Z}[q^{\pm 1}]$. The turn weights are powers of $q$. The writhe has the parity of the number of crossings, so the framing factor makes the total power of $s$ even, and $J_K(n) \in \mathbb{Z}[q^{\pm 1}]$. Now apply to the equation a $\mathbb{Q}(q)$-linear map $\mathbb{Q}(s) \to \mathbb{Q}(q)$ that does not kill one chosen non-zero coefficient. The values $J_K(n + j)$ and the powers of $q^n$ come out of the map, so the equation keeps its form, now with coefficients in $\mathbb{Q}(q)$. Multiplication by a common denominator puts them in $\mathbb{Z}[q^{\pm 1}]$. $\square$
 \end{proposition}
 
+\begin{proposition}[{Sums and products of $q$-holonomic sequences}]
+  \label{prop:sums-and-products-of-q-holonomic-sequences}
+  \blockannot[drafted]{prop:sums-and-products-of-q-holonomic-sequences}{QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order}{meqou-geometry-and-mass/q-geometry/sums-and-products-of-q-holonomic-sequences.md}
+  \uses{prop:coloured-jones-q-holonomic, meqou-standard-model:thm:coloured-jones-connected-sum-volume}
+Let $R$ be an integral domain and $q \in R$ with $q \ne 0$. A sequence $J(0), J(1), \dots$ in $R$ is \emph{$q$-holonomic of order at most $d$}, where $d \ge 1$, if there are polynomials $a_0, \dots, a_d \in R[Q]$, not all zero, such that
+\[
+  \sum_{j=0}^{d} a_j(q^n)\, J(n + j) = 0 \qquad \text{for all } n \ge 0 .
+\]
+
+\emph{(a) If $J_1$ and $J_2$ are $q$-holonomic, then the sequence $J_1(n) + J_2(n)$ is $q$-holonomic.}
+
+\emph{(b) If $J_1$ and $J_2$ are $q$-holonomic of order at most $d_1$ and $d_2$, then the sequence $J_1(n)\,J_2(n)$ is $q$-holonomic of order at most $d_1d_2$.}
+
+This is part of Zeilberger's theory of holonomic sequences, which Garoufalidis and Lê use for \hyperref[prop:coloured-jones-q-holonomic]{the coloured Jones function} \cite{garoufalidis-le-2005}. The proof of (a) gives the order $d_1 + d_2$.
+
+\emph{Roots of unity.} If $q^N = 1$ for some $N \ge 1$, then the one polynomial $Q^N - 1$ is zero at every $q^n$, so every sequence is $q$-holonomic. The statement says something only if $q$ is not a root of unity.
+
+\emph{Connected sums.} Let $J'_K(n) = J_K(n)/[n+1]$ be the coloured Jones polynomial of a knot $K$ with the value $1$ on the unknot. It is a sequence in $\mathbb{Z}[q^{\pm1}]$. If $\sum_j a_j(q^n)\,J_K(n + j) = 0$, then $\sum_j a_j(q^n)\,[n +\allowbreak{} j +\allowbreak{} 1]\,J'_K(n +\allowbreak{} j) =\allowbreak{} 0$. Multiplication by $(q - q^{-1})\,q^n$ turns each $[n + j + 1]$ into the non-zero polynomial $q^{j+1}Q^2 - q^{-j-1}$ at $Q = q^n$. So $J'_K$ is $q$-holonomic with the same bound on the order as $J_K$. Now $J'_{K_1 \# K_2} =\allowbreak{} J'_{K_1}\,J'_{K_2}$ by the product formula for connected sums, in dimension $n + 1$. So if $J_{K_1}$ and $J_{K_2}$ have order at most $d_1$ and $d_2$, then $J'_{K_1 \# K_2}$ has order at most $d_1d_2$.
+\end{proposition}
+
+\begin{proof}[{Proof: Sums and products of $q$-holonomic sequences}]
+  \label{prf:sums-and-products-of-q-holonomic-sequences}
+  \blockannot[drafted]{prf:sums-and-products-of-q-holonomic-sequences}{QOU.BraidsAndKnots.ConnectedSumRecurrence.isQHolonomic_mul_order}{meqou-geometry-and-mass/q-geometry/sums-and-products-of-q-holonomic-sequences-proof.md}
+  \uses{prop:sums-and-products-of-q-holonomic-sequences}
+The idea is that all shifts of a $q$-holonomic sequence are combinations of finitely many of them, and that the same is then true for sums and products.
+
+\emph{Notation.} For $a \in R[Q]$ and a sequence $J$ write $a \cdot J$ for the sequence $a(q^n)\,J(n)$, and $J^{[k]}$ for the shifted sequence $J(n + k)$. So sequences form a module over $R[Q]$. If $a \ne 0$, then $a(q^sQ) \ne 0$ for every $s \ge 0$, because $q^s \ne 0$ and $R$ is a domain.
+
+\emph{Step 1: all shifts from finitely many.} Let $J$ be $q$-holonomic of order at most $d$, and let $a_m$ be the last of the polynomials $a_0, \dots, a_d$ that is not zero. Then $m \le d$ and $\sum_{j \le m} a_j \cdot J^{[j]} =\allowbreak{} 0$. We claim that for every $k \ge 0$ there is $E_k \in R[Q]$, $E_k \ne 0$, such that
+\[
+  E_k \cdot J^{[k]} \in \langle J^{[0]}, \dots, J^{[m-1]}\rangle ,
+\]
+where the brackets are the set of all combinations with coefficients in $R[Q]$. For $k < m$ take $E_k = 1$. For $k = s + m$ with $s \ge 0$, shift the relation by $s$:
+\[
+  a_m(q^sQ) \cdot J^{[k]} = -\sum_{j < m} a_j(q^sQ) \cdot J^{[s + j]} .
+\]
+By induction $E_{s+j} \cdot J^{[s+j]}$ is a combination of the first $m$ shifts for each $j < m$. So $E_k = a_m(q^sQ)\prod_{j<m}E_{s+j}$ has the property, and it is not zero.
+
+\emph{Step 2: products.} Let $m_1$ and $m_2$ be the numbers of step 1 for $J_1$ and $J_2$, and $E_k$, $E'_k$ the polynomials. Put $P^{[k]} = J_1^{[k]}J_2^{[k]}$. The product of the two combinations shows that $E_kE'_k \cdot P^{[k]}$ is a combination of the $m_1m_2$ sequences $J_1^{[i]}J_2^{[i']}$ with $i < m_1$ and $i' < m_2$. Let $G$ be the product of all $E_kE'_k$ for $0 \le k \le m_1m_2$. Then $G \ne 0$, and for each of these $k$
+\[
+  G \cdot P^{[k]} = \sum_{i, i'} c_{k,i,i'} \cdot J_1^{[i]}J_2^{[i']}, \qquad c_{k,i,i'} \in R[Q] .
+\]
+These are $m_1m_2 + 1$ vectors $c_k$ in $R[Q]^{m_1m_2}$. Since $R[Q]$ is a domain, they are linearly dependent: there are $g_k \in R[Q]$, not all zero, with $\sum_k g_kc_k = 0$. So
+\[
+  \sum_{k=0}^{m_1m_2} (g_kG) \cdot P^{[k]} = 0 ,
+\]
+and the coefficients $g_kG$ are not all zero. This is a relation of order at most $d_1d_2$, since $m_1m_2 \le d_1d_2$; the coefficients that are missing are put equal to zero. This proves (b).
+
+\emph{Step 3: sums.} Put $T^{[k]} = J_1^{[k]} + J_2^{[k]}$. Now $E_kE'_k \cdot T^{[k]}$ is a combination of the $m_1 + m_2$ sequences $J_1^{[i]}$ and $J_2^{[i']}$. The argument of step 2 with $m_1 + m_2 + 1$ shifts gives a relation of order at most $m_1 + m_2 \le d_1 + d_2$. This proves (a).
+\end{proof}
+
 \begin{proposition}[{At $q = 1$ the coloured Jones polynomial does not see the knot}]
   \label{prop:coloured-jones-of-knots-at-one}
   \blockannot[drafted]{prop:coloured-jones-of-knots-at-one}{QOU.Mass.QuantumSl2.ColouredJones.hasRes_colouredJones_of_isKnotClosure}{meqou-geometry-and-mass/q-geometry/coloured-jones-of-knots-at-one.md}
@@ -5280,12 +5408,145 @@ For the two equations, put $t = x - 1$. The first gives $y = t^2$, and the secon
 \label{sec:gluing-equations-bloch-group}
 \sectionannot{sec:gluing-equations-bloch-group}
 \phantomsection\label{prose:intro-gluing-equations-bloch-group}
-The \hyperref[cor:figure-eight-bloch-class]{figure-eight complement} gives an element of the Bloch group because its two shapes satisfy $1 - z = z^{-1}$. This section shows that no such special relation is needed. \hyperref[prop:gluing-equations-give-a-bloch-class]{A symmetry of the matrices of the gluing equations} is enough, up to an integer factor, over every nontrivial commutative ring. \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{The second result} checks this symmetry for one infinite family of matrices, the gluing equations of punctured-torus bundles, and finds the factor.
+The \hyperref[cor:figure-eight-bloch-class]{figure-eight complement} gives an element of the Bloch group because its two shapes satisfy $1 - z = z^{-1}$. The shapes of $5_2$ and of the pretzel knot satisfy other relations of this kind. This section gives the common reason. Each shape $z$ is a product of integer powers of a few units. The equations say that certain products of powers of the elements $1 - z$ are also such products. \hyperref[prop:charge-form-gives-a-bloch-class]{If the exponents in the equations form a symmetric matrix}, the sum of the classes $[z]$, taken with multiplicities, is in the Bloch group, over every nontrivial commutative ring. Over the complex numbers the same data and a choice of branches give \hyperref[prop:rogers-value-of-a-charge-form]{a function}. Its critical points are logarithms of solutions of these equations, and its critical values are the Rogers values of their classes.
+
+The gluing equations of ideal tetrahedra are \hyperref[prop:gluing-equations-give-a-bloch-class]{a case of this, up to an integer factor}. For \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{the punctured-torus bundles of $R^aL$} this factor is $2(a - 2)$, and a closer look at the equations replaces it by $2$.
+
+\begin{proposition}[{A symmetric form on charged lines gives an element of the Bloch group}]
+  \label{prop:charge-form-gives-a-bloch-class}
+  \blockannot[drafted]{prop:charge-form-gives-a-bloch-class}{QOU.Archimedean.ChargeFormBloch.charge_form_bloch_statement}{meqou-geometry-and-mass/q-geometry/charge-form-gives-a-bloch-class.md}
+  \uses{cor:figure-eight-bloch-class, thm:five-two-complement, meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class, meqou-foundations:prop:pre-archimedean-five-two-bloch-class, prop:pre-archimedean-pretzel-237-bloch-class, prop:bloch-class-of-twist-knots}
+\emph{A \textbf{charge form} consists of finitely many lines $k$ and tiles $a$, an integer charge $\ell_{ak}$ of each tile on each line, an integer multiplicity $s_a$ of each tile, and a symmetric integer form $B_{kj} = B_{jk}$ on the lines. Let $F$ be a nontrivial commutative ring, with $\mathcal P(F)$ and $\mathcal B(F)$ as in \hyperref[cor:figure-eight-bloch-class]{the corollary on the figure-eight complement}. Give each line a unit $u_k \in F^\times$, and each tile the shape}
+\[
+  z_a = \prod_k u_k^{\ell_{ak}} .
+\]
+\emph{Suppose that all $1 - z_a$ are units.}
+
+\emph{(a) Let $m$ be an integer such that the $m$-th powers of the two sides of the equations}
+\[
+  \prod_a\,(1 - z_a)^{s_a\ell_{ak}} = \prod_j u_j^{B_{kj}} \qquad (\text{one for each line } k)
+\]
+\emph{are equal. Then $m\sum_a s_a[z_a] \in \mathcal B(F)$. In particular, if the equations hold, then $\sum_a s_a[z_a] \in \mathcal B(F)$.}
+
+\emph{(b) For free lines the symmetry is also necessary. Let $\ell_a$ and $q_a$ be vectors in $\mathbb Z^n$, and $s_a$ integers. Then $\sum_a s_a\,\ell_a\wedge q_a = 0$ in $\bigwedge^2\mathbb Z^n$ if and only if the matrix $\sum_a s_a\,\ell_{ak}\,q_{aj}$ is symmetric in $k$ and $j$.}
+
+\emph{(c) The shapes of three knots are cases of (a), each with $m = 1$:}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l l l l l l}
+\toprule
+Knot & Unit & Tiles and multiplicities & Charges & Form & Class in $\mathcal B(F)$ \\
+\midrule
+$4_1$ & $\zeta^2 - \zeta + 1 = 0$ & $\zeta$, once & $1$ & $-1$ & $[\zeta]$ \\
+$5_2$ & $\varepsilon^3 + \varepsilon^2 = 1$ & $\varepsilon^3$, once & $3$ & $6$ & $[\varepsilon^3]$ \\
+$(-2,3,7)$ pretzel & $\varepsilon^3 + \varepsilon^2 = 1$ & $-\varepsilon$, twice; $\varepsilon^2$, once & $(1,1)$; $(0,2)$ & $\begin{pmatrix}0&-4\\-4&2\end{pmatrix}$ & $2[-\varepsilon] + [\varepsilon^2]$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\emph{In the last row the two lines carry the units $-1$ and $\varepsilon$.}
+
+With one line for each tile, $\ell_{ak} = \delta_{ak}$ and $s_a = 1$, the equations are Nahm's equations $1 - z_k = \prod_jz_j^{B_{kj}}$ \cite{nahm2007}. Charges are needed when several shapes are built from the same unit, as in the last row of the table. The number $m$ is there for equations that hold only up to a root of unity. If they hold up to sign, then $m = 2$. An example is \hyperref[prop:bloch-class-of-twist-knots]{the class of the twist knot $K_p$}. It has the lines $X$ and $Y$, the tiles $X$, $XY$ and $X/Y$ with the multiplicities $3, -1, -1$, and the form with the diagonal entries $0$ and $-(2p + 1)$ and zeros elsewhere. The equation of the line $Y$ is $(1 - X/Y)/(1 - XY) = -Y^{-(2p+1)}$, so it holds up to sign.
+
+The table gives the class of one shape for $4_1$ and $5_2$. Over $\mathbb C$, take the roots $\zeta$ and $\varepsilon$ with positive imaginary part. \hyperref[cor:figure-eight-bloch-class]{The complement of $4_1$} consists of two tetrahedra of the shape $\zeta$, so its class is $2[\zeta]$. The complement of $5_2$ \hyperref[thm:five-two-complement]{consists of three} of the shape $\varepsilon^3$, so its class is $3[\varepsilon^3]$. For the pretzel knot the class is read off the terms of a potential, and it is the definition on the page cited below.
+
+Three earlier calculations are this one: for $4_1$ and for $5_2$ from $\delta[z] = 0$, and \hyperref[prop:pre-archimedean-pretzel-237-bloch-class]{for the pretzel knot}, where the sign of $-\varepsilon$ cancels because that tile counts twice. Here the sign is a line like the others. The comparisons between different classes in those results use five-term relations, and they do not follow from the statement above.
+\end{proposition}
+
+\begin{proof}[{Proof: A symmetric form on charged lines gives an element of the Bloch group}]
+  \label{prf:charge-form-gives-a-bloch-class}
+  \blockannot[drafted]{prf:charge-form-gives-a-bloch-class}{QOU.Archimedean.ChargeFormBloch.charge_form_bloch_statement}{meqou-geometry-and-mass/q-geometry/charge-form-gives-a-bloch-class-proof.md}
+  \uses{prop:charge-form-gives-a-bloch-class}
+Each equation belongs to a line, and each term of $\sum_as_a\,z_a\wedge(1 - z_a)$ belongs to a tile. The proof collects the terms by lines. Then the equations turn the sum into the value of $B$ on pairs of lines, and a symmetric form has no value in an exterior square.
+
+\emph{(a)} Write $F^\times$ additively, and let $v_a$ be the element $1 - z_a$ in it. The element $z_a$ is $\sum_k\ell_{ak}u_k$. Let
+\[
+  t_k = \sum_as_a\ell_{ak}\,v_a - \sum_jB_{kj}u_j
+\]
+be the error in the equation of the line $k$. The assumption is $m\,t_k = 0$ for all $k$. With $\delta[z] = z\wedge(1 - z)$ we get
+\[
+  \delta\Bigl(\sum_as_a[z_a]\Bigr) = \sum_as_a\sum_k\ell_{ak}\,u_k\wedge v_a = \sum_ku_k\wedge\Bigl(\sum_as_a\ell_{ak}v_a\Bigr) = \sum_{k,j}B_{kj}\,u_k\wedge u_j + \sum_ku_k\wedge t_k .
+\]
+The first sum is $0$: the terms with $k = j$ are zero, and the terms $(k,j)$ and $(j,k)$ cancel, because $B_{kj} = B_{jk}$ and $u_j\wedge u_k = -u_k\wedge u_j$. So only the errors are left, and $m\sum_ku_k\wedge t_k =\allowbreak{} \sum_ku_k\wedge m\,t_k =\allowbreak{} 0$. Hence $m\sum_as_a[z_a]$ is in the kernel of $\delta$, which is $\mathcal B(F)$.
+
+\emph{(b)} Let $M_{kj} = \sum_as_a\ell_{ak}q_{aj}$, and let $e_1, \dots, e_n$ be the standard basis of $\mathbb Z^n$. Then
+\[
+  \sum_as_a\,\ell_a\wedge q_a = \sum_{k,j}M_{kj}\,e_k\wedge e_j = \sum_{k<j}(M_{kj} - M_{jk})\,e_k\wedge e_j .
+\]
+The elements $e_k\wedge e_j$ with $k < j$ are a basis of $\bigwedge^2\mathbb Z^n$. So the sum is zero exactly when $M$ is symmetric.
+
+\emph{(c)} For $4_1$ the equation of $\zeta$ says $1 - \zeta = \zeta^{-1}$. This is the equation in (a) for one line with charge $1$ and form $-1$.
+
+For $5_2$ the equation of $\varepsilon$ says $1 - \varepsilon^3 = \varepsilon^2$. The tile has charge $3$, so the left side of the equation in (a) is $(\varepsilon^2)^3 = \varepsilon^6$, and the form is $6$.
+
+For the pretzel knot we have $1 + \varepsilon = \varepsilon^{-2}$ and $1 - \varepsilon^2 = \varepsilon^3$, both from $\varepsilon^2(1 + \varepsilon) = 1$. The line of $-1$ meets only the tile $-\varepsilon$, with charge $1$ and multiplicity $2$. Its equation is
+\[
+  (\varepsilon^{-2})^2 = (-1)^0\,\varepsilon^{-4} .
+\]
+The line of $\varepsilon$ meets both tiles, with charges $1$ and $2$. Its equation is
+\[
+  (\varepsilon^{-2})^2\,(\varepsilon^3)^2 = \varepsilon^2 = (-1)^{-4}\,\varepsilon^2 .
+\]
+The exponents on the right are the rows of the form in the table. The entry $-4$ in the second row can be chosen because $(-1)^{-4} = 1$, and with it the form is symmetric.
+\end{proof}
+
+\begin{proposition}[{The Rogers value of a charge form is the critical value of its potential}]
+  \label{prop:rogers-value-of-a-charge-form}
+  \blockannot[drafted]{prop:rogers-value-of-a-charge-form}{ExtendedBloch.critical_value_eq_rogers}{meqou-geometry-and-mass/q-geometry/rogers-value-of-a-charge-form.md}
+  \uses{prop:charge-form-gives-a-bloch-class, thm:hyperbolic-complex-volume-rogers}
+\emph{Take a \hyperref[prop:charge-form-gives-a-bloch-class]{charge form} with charges $\ell_{ak}$, multiplicities $s_a$ and form $B$. Give each line a complex number $u_k$, and put $z_a = e^{w_a}$ with $w_a = \sum_k\ell_{ak}u_k$. Suppose that no $z_a$ lies on the half-line $[1, \infty)$. Let $\log$ and $\mathrm{Li}_2$ be the principal branches, and let $c_a \in \pi i\,\mathbb Z$ be constants. The \textbf{potential} is}
+\[
+  V(u) = \sum_as_a\Bigl(\mathrm{Li}_2(z_a) - c_a w_a - \frac{\pi^2}6\Bigr) + \frac12\sum_{k,j}B_{kj}\,u_ku_j .
+\]
+
+\emph{(a) The derivative of $V$ at $u$ is zero if and only if}
+\[
+  \sum_as_a\ell_{ak}\bigl(\log(1 - z_a) + c_a\bigr) = \sum_jB_{kj}u_j \qquad \text{for every line } k .
+\]
+
+\emph{(b) At such a point, the shapes $z_a$ with the logarithms $w_a$ and $f_a = \log(1 - z_a) + c_a$ give an element $\sum_as_a[z_a; w_a, f_a]$ of the extended Bloch group. Its value under the Rogers dilogarithm is $V(u)$ in $\mathbb C/\pi^2\mathbb Z$.}
+
+Here the extended Bloch group is defined with logarithms. A symbol $[z; w, f]$ has a shape $z$ and two complex numbers with $e^w = \pm z$ and $e^f = \pm(1 - z)$. The relations are the five-term relations with compatible logarithms, and the group is the kernel of $[z; w, f] \mapsto w\wedge f$. If $e^w = z$ exactly and $z \notin [1, \infty)$, the Rogers dilogarithm of the symbol is
+\[
+  R[z; w, f] = \mathrm{Li}_2(z) + w\log(1 - z) - \frac{wf}2 - \frac{\pi^2}6 \pmod{\pi^2} .
+\]
+It extends to all symbols and respects the relations.
+
+Neumann's group in \hyperref[thm:hyperbolic-complex-volume-rogers]{the result on the complex volume} uses two integers in place of the two logarithms, and it has one more relation \cite{neumann2004}. Each Rogers value on Neumann's group is also a value on the group here. Whether the two groups agree after that relation is added is not proved here.
+
+The equations in (a) are the logarithms of the equations in \hyperref[prop:charge-form-gives-a-bloch-class]{the previous result}, up to signs if some $c_a$ are odd multiples of $\pi i$. So for each choice of the constants one function gives both things. Its critical points are logarithms of solutions, and its critical values are the Rogers values of their classes. A solution of the equations between units need not come from a critical point for any choice of the $c_a$, because the logarithms may fail to match by a multiple of $2\pi i$.
+
+In the state sum of a knot, the quantum dilogarithms give the terms $\mathrm{Li}_2(z_a)$, and the powers of $q$ give the quadratic form. Whether the value is the complex volume of the knot complement is a question about the knot. It needs a charge form whose shapes are those of the hyperbolic structure, and this is not part of the statement. The statement also says nothing about the growth of the state sum.
+\end{proposition}
+
+\begin{proof}[{Proof: The Rogers value of a charge form is the critical value of its potential}]
+  \label{prf:rogers-value-of-a-charge-form}
+  \blockannot[drafted]{prf:rogers-value-of-a-charge-form}{ExtendedBloch.critical_value_eq_rogers}{meqou-geometry-and-mass/q-geometry/rogers-value-of-a-charge-form-proof.md}
+  \uses{prop:rogers-value-of-a-charge-form, prop:charge-form-gives-a-bloch-class}
+\emph{(a)} On the plane without $[1, \infty)$ the derivative of $\mathrm{Li}_2(e^w)$ in $w$ is $-\log(1 - e^w)$. The number $w_a$ has the derivative $\ell_{ak}$ in $u_k$. The derivative of the quadratic term in $u_k$ is $\frac12\sum_j(B_{kj} + B_{jk})u_j$, which is $\sum_jB_{kj}u_j$ because $B$ is symmetric. Together
+\[
+  \frac{\partial V}{\partial u_k} = \sum_jB_{kj}u_j - \sum_as_a\ell_{ak}\bigl(\log(1 - z_a) + c_a\bigr) .
+\]
+So all partial derivatives are zero exactly when the equations hold. This is the second use of the symmetry. Without it the quadratic term would give the symmetric part of $B$ only.
+
+\emph{(b)} We have $e^{w_a} = z_a$ and $e^{f_a} = \pm(1 - z_a)$, so $w_a$ and $f_a$ are logarithms of $z_a$ and $1 - z_a$ up to sign. By (a) they satisfy the equations of the charge form, in the additive group $\mathbb C$. The calculation in \hyperref[prf:charge-form-gives-a-bloch-class]{the previous proof} uses only an additive group, so it applies with the logarithms in place of the units: $\sum_as_a\,w_a\wedge f_a = 0$ in $\bigwedge^2_{\mathbb Z}\mathbb C$. This is the condition for the extended Bloch group.
+
+Since $e^{w_a} = z_a$ exactly, and not only up to sign, the Rogers dilogarithm of one term is
+\[
+  \mathrm{Li}_2(z_a) + w_a\log(1 - z_a) - \frac{w_af_a}2 - \frac{\pi^2}6
+  = \mathrm{Li}_2(z_a) - c_aw_a + \frac{w_af_a}2 - \frac{\pi^2}6 \pmod{\pi^2},
+\]
+since $\log(1 - z_a) = f_a - c_a$. For the sum of the products $w_af_a$ we collect by lines and use the equations again:
+\[
+  \sum_as_a\,w_af_a = \sum_ku_k\sum_as_a\ell_{ak}f_a = \sum_{k,j}B_{kj}\,u_ku_j .
+\]
+Half of this is the quadratic term of $V$. So the sum over all tiles is $V(u)$.
+\end{proof}
 
 \begin{proposition}[{Gluing equations with symmetric $AB^{\mathsf T}$ give an element of the Bloch group}]
   \label{prop:gluing-equations-give-a-bloch-class}
   \blockannot[drafted]{prop:gluing-equations-give-a-bloch-class}{QOU.Archimedean.NeumannZagierBloch.det_smul_nzClass_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/gluing-equations-give-a-bloch-class.md}
-  \uses{meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class, cor:figure-eight-bloch-class}
+  \uses{prop:charge-form-gives-a-bloch-class, meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class, cor:figure-eight-bloch-class}
 \emph{Let $F$ be a nontrivial commutative ring, with the pre-Bloch group $\mathcal P(F)$ and the Bloch group $\mathcal B(F)$ as in \hyperref[cor:figure-eight-bloch-class]{the corollary on the figure-eight complement}. Let $A$ and $B$ be $n\times n$ matrices of integers. Let $z_1, \dots, z_n \in F$ be such that all $z_j$ and $1 - z_j$ are units and}
 \[
   \prod_{j=1}^n z_j^{A_{kj}}\,(1 - z_j)^{B_{kj}} = 1 \qquad (k = 1, \dots, n).
@@ -5303,8 +5564,8 @@ The class does not need the shapes as complex numbers, and it does not need $B$ 
 \begin{proof}[{Proof: Gluing equations with symmetric $AB^{\mathsf T}$ give an element of the Bloch group}]
   \label{prf:gluing-equations-give-a-bloch-class}
   \blockannot[drafted]{prf:gluing-equations-give-a-bloch-class}{QOU.Archimedean.NeumannZagierBloch.det_smul_nzClass_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/gluing-equations-give-a-bloch-class-proof.md}
-  \uses{prop:gluing-equations-give-a-bloch-class}
-The equations say how the units $1 - z_j$ depend on the units $z_j$. If this dependence is symmetric, all terms in $\sum_j z_j\wedge(1 - z_j)$ cancel in pairs.
+  \uses{prop:charge-form-gives-a-bloch-class, prop:gluing-equations-give-a-bloch-class}
+The equations say how the units $1 - z_j$ depend on the units $z_j$. If this dependence is symmetric, it is \hyperref[prop:charge-form-gives-a-bloch-class]{a charge form} with one line for each shape.
 
 Write the group $F^\times$ additively, and let $u_j$ and $v_j$ be the elements $z_j$ and $1 - z_j$ in it. The equations are
 \[
@@ -5318,16 +5579,60 @@ for the columns $u = (u_j)$ and $v = (v_j)$. Let $d = \det B$, and let $C$ be th
 \]
 and the right side is symmetric because $AB^{\mathsf T}$ is. The entries are integers, so $d$ can be cancelled.
 
-\emph{The class.} If $d = 0$ there is nothing to prove. Otherwise the map $\delta[z] = z\wedge(1 - z)$ gives
+\emph{The class.} If $d = 0$ there is nothing to prove. Otherwise take one line for each $z_j$, with $\ell_{jk} = \delta_{jk}$, the multiplicity $s_j = d$ for all tiles, and the form $-CA$, which is symmetric. The equation of the line $k$ is $d\,v_k = -\sum_j(CA)_{kj}u_j$, and it holds. So $\sum_jd\,[z_j]$ is in $\mathcal B(F)$ by \hyperref[prop:charge-form-gives-a-bloch-class]{part (a) for charge forms}.
+\end{proof}
+
+\begin{proposition}[{No five-term relation over a ring that maps to the field with three elements}]
+  \label{prop:no-five-term-relation-over-eisenstein-integers}
+  \blockannot[drafted]{prop:no-five-term-relation-over-eisenstein-integers}{QOU.Archimedean.FigureEightUniversalClass.addOrderOf_gen_eq_zero}{meqou-geometry-and-mass/q-geometry/no-five-term-relation-over-eisenstein-integers.md}
+  \uses{cor:figure-eight-bloch-class, prop:figure-eight-quadratic, meqou-foundations:prop:pre-archimedean-figure-eight-bloch-class}
+Let $R$ be a nonzero commutative ring, and let $\mathcal P(R)$ be its \hyperref[cor:figure-eight-bloch-class]{pre-Bloch group}. It has a generator $[z]$ for each $z \in R$ such that $z$ and $1 - z$ are units, and a five-term relation for each pair $u, v$ of such elements for which $u - v$ is also a unit:
 \[
-  \delta\Bigl(d\sum_j[z_j]\Bigr) = \sum_j u_j\wedge d\,v_j = -\sum_{j,l}(CA)_{jl}\;u_j\wedge u_l .
+  [u] - [v] + \Bigl[\frac vu\Bigr] - \Bigl[\frac{1 - u^{-1}}{1 - v^{-1}}\Bigr] + \Bigl[\frac{1 - u}{1 - v}\Bigr] = 0 .
 \]
-The terms with $j = l$ are zero. The terms $(j, l)$ and $(l, j)$ cancel, because $CA$ is symmetric and $u_l\wedge u_j = -u_j\wedge u_l$. So the sum is $0$, and $d\sum_j[z_j]$ is in the kernel of $\delta$, which is $\mathcal B(F)$.
+
+(a) \emph{Suppose that there is a ring homomorphism $R \to \mathbb F_3$. Then there is no such pair $u, v$. So $\mathcal P(R)$ is the free abelian group on its generators $[z]$, and each of them has infinite order.}
+
+(b) \emph{Let $A = \mathbb Z[x]/(x^2 - x + 1)$. For units $z_0, z_1, 1 - z_0, 1 - z_1$ of $R$, the equations}
+\[
+  z_0z_1(1 - z_0)(1 - z_1) = 1, \qquad z_1(1 - z_0) = 1
+\]
+\emph{hold if and only if $z_0 = z_1 = \zeta$ with $\zeta^2 - \zeta + 1 = 0$. So the solutions in $R$ correspond to the ring homomorphisms $A \to R$, $x \mapsto \zeta$. The class $[z_0] + [z_1] = 2[\zeta]$ of each solution is the image of the class $2[x] \in \mathcal P(A)$.}
+
+The equations in (b) have the same solutions as the two equations in \hyperref[cor:figure-eight-bloch-class]{the corollary on the figure-eight knot}, because by item 1 there, those also hold exactly when $z_0 = z_1 = \zeta$ with $\zeta^2 - \zeta + 1 = 0$. That page says what the equations mean for the two tetrahedra of the knot complement. So for every root $\zeta$ of $x^2 - x + 1$ in a nonzero ring, the class $2[\zeta]$ is the image of the one class $2[x]$. That $A$ is the ring generated by the two shapes is item 4 of \hyperref[prop:figure-eight-quadratic]{the quadratic of the figure-eight knot}; what is added here is the class over $A$ and part (a).
+
+\emph{The two parts together.} The ring $A$ is the ring $\mathbb Z[\zeta_6]$ of Eisenstein integers, and $x \mapsto 2$ is a homomorphism $A \to \mathbb F_3$, because $2^2 - 2 + 1 = 3$. So (a) applies to $A$. The only elements $z$ of $A$ such that $z$ and $1 - z$ are units are $x$ and $x^{-1} = 1 - x$. Hence $\mathcal P(A)$ is free with the basis $[x], [x^{-1}]$, and $2[x]$ has infinite order in it. This needs no volume.
+
+\emph{What is needed for a relation.} Two triangulations cannot be compared by a five-term relation over $A$ itself, because there is none. Over $A[\tfrac13]$ there are such relations: $x - x^{-1}$ is a unit, because its square is $-3$, and the pair $u = x$, $v = x^{-1}$ gives
+\[
+  [x] - [x^{-1}] + 2\,[x^{-2}] - [x^2] = 0 \quad\text{in } \mathcal P\bigl(A[\tfrac13]\bigr) .
+\]
+\end{proposition}
+
+\begin{proof}[{Proof: No five-term relation over a ring that maps to the field with three elements}]
+  \label{prf:no-five-term-relation-over-eisenstein-integers}
+  \blockannot[drafted]{prf:no-five-term-relation-over-eisenstein-integers}{QOU.Archimedean.FigureEightUniversalClass.addOrderOf_gen_eq_zero}{meqou-geometry-and-mass/q-geometry/no-five-term-relation-over-eisenstein-integers-proof.md}
+  \uses{prop:no-five-term-relation-over-eisenstein-integers, cor:figure-eight-bloch-class}
+The idea is that a ring homomorphism takes units to units, and that $\mathbb F_3$ is too small to hold four different elements $0$, $1$, $u$, $v$.
+
+\emph{Part (a).} Let $\varphi\colon R \to \mathbb F_3$ be a homomorphism, and let $u, v$ be a pair as above. Then $\varphi(u)$, $1 - \varphi(u)$, $\varphi(v)$, $1 - \varphi(v)$ and $\varphi(u) - \varphi(v)$ are units of $\mathbb F_3$, so none of them is $0$. So $\varphi(u)$ and $\varphi(v)$ are different from $0$ and $1$, which leaves only the value $2$ for both. But they are also different from each other. This is a contradiction, so there is no such pair and no relation. The group $\mathcal P(R)$ is then the free abelian group on the generators, and a generator of a free abelian group has infinite order.
+
+\emph{Part (b).} Suppose that the two equations hold. Dividing the first by the second gives $z_0(1 - z_1) = 1$. Subtract this from the second equation:
+\[
+  0 = z_1(1 - z_0) - z_0(1 - z_1) = z_1 - z_0 .
+\]
+So $z_0 = z_1 = \zeta$, and $\zeta(1 - \zeta) = 1$ is $\zeta^2 - \zeta + 1 = 0$. Conversely, if $\zeta^2 - \zeta + 1 = 0$, then $\zeta(1 - \zeta) = 1$. So $\zeta$ and $1 - \zeta$ are units, and both equations hold for $z_0 = z_1 = \zeta$.
+
+A ring homomorphism from $A$ to $R$ is the choice of an element $\zeta \in R$ with $\zeta^2 - \zeta + 1 = 0$. It takes units to units, so it takes the generators and the relations of $\mathcal P(A)$ to those of $\mathcal P(R)$, and $[x]$ to $[\zeta]$.
+
+\emph{The example.} The units of $\mathbb Z[\zeta_6]$ are the six powers of $x$. Of the elements $1 - x^k$, the one with $k = 0$ is $0$, those with $k = \pm1$ are $x^{\mp1}$, those with $k = \pm2$ have the norm $3$, and the one with $k = 3$ is $2$. So only $k = \pm 1$ gives a generator.
+
+\emph{The relation over $A[\tfrac13]$.} The elements $1 - x^{\pm2}$ have the norm $3$, so they are units now. In the five-term relation put $u = x$ and $v = x^{-1}$ and use $1 - x = x^{-1}$ and $1 - x^{-1} = x$. The last three arguments are $x^{-2}$, $x^2$ and $x^{-2}$.
 \end{proof}
 
 \begin{proposition}[{The gluing matrices of the punctured-torus bundles of $R^aL$}]
   \label{prop:gluing-matrices-of-punctured-torus-bundles}
-  \blockannot[drafted]{prop:gluing-matrices-of-punctured-torus-bundles}{QOU.Archimedean.RaLSymplectic.raClass_mem_blochGroup_all}{meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles.md}
+  \blockannot[drafted]{prop:gluing-matrices-of-punctured-torus-bundles}{QOU.Archimedean.PuncturedTorusBundleClass.two_smul_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles.md}
   \uses{prop:gluing-equations-give-a-bloch-class}
 \emph{Let $a \ge 3$. Let $e_0, \dots, e_a$ be the standard basis of $\mathbb Z^{a+1}$, and let $A$ and $B$ be the matrices with the following rows, $0 \le k \le a$.}
 
@@ -5353,18 +5658,22 @@ $3, \dots, a$ & $-e_{k-3} - e_{k-1}$ & $e_{k-3} - 2e_{k-2} + e_{k-1}$ \\
 
 \emph{(c) There are real numbers $\alpha_j, \beta_j > 0$ with $\alpha_j + \beta_j < \pi$ and $\sum_j(A_{kj}\alpha_j -\allowbreak{} B_{kj}\beta_j) =\allowbreak{} 0$ for all $k$.}
 
+\emph{(d) The factor $a - 2$ in (a) is not needed: $2\sum_{j=0}^a[z_j] \in \mathcal B(F)$ for every solution as in (a). This also holds for $a = 2$, with the rows $0, 1, 2$ of the table.}
+
 The matrices come from the layered triangulation, by $a + 1$ tetrahedra, of the bundle over the circle whose fibre is a torus with one puncture and whose monodromy is $R^aL$, with $R =\allowbreak{} \begin{pmatrix}1&1\\0&1\end{pmatrix}$ and $L =\allowbreak{} \begin{pmatrix}1&0\\1&1\end{pmatrix}$ \cite{gueritaud2006}. A program compared the table with the gluing equations of this triangulation for $a \le 12$. For larger $a$ this was not checked, and it is not proved here. The statements are about the matrices in the table.
 
-If $N$ exists and the units $z_j$ solve $1 - z_i = \prod_jz_j^{N_{ij}}$, they also solve the equations above. By (b) this simpler form, with integer exponents, these parameters and the row $0$ above, stops at $a = 4$. With another curve around the cusp in place of the row $0$ it also exists for \hyperref[prop:shapes-of-two-punctured-torus-bundles]{$a = 6$}. Part (a) does not use it and has no upper limit on $a$.
+If $N$ exists and the units $z_j$ solve $1 - z_i = \prod_jz_j^{N_{ij}}$, they also solve the equations above. By (b) this simpler form, with integer exponents, these parameters and the row $0$ above, stops at $a = 4$. With another curve around the cusp in place of the row $0$ it also exists for \hyperref[prop:shapes-of-two-punctured-torus-bundles]{$a = 6$}. Parts (a) and (d) do not use it and have no upper limit on $a$.
+
+The determinant enters in (a) because the equations are solved there for $1 - z_j$. The proof of (d) writes the squares $z_j^2$ in terms of the quotients $(1 - z_j)/z_j$ instead. The factor $2$ cannot be removed in general. For $a = 4$ and $F = \mathbb Q$ the numbers $\bigl(\tfrac12, 2, \tfrac12, 2, 2\bigr)$ solve the equations. Here $\delta[\tfrac12] = 0$ and $\delta[2] = 2\wedge(-1)$, so the sum of the classes goes to $3\,\bigl(2\wedge(-1)\bigr) =\allowbreak{} 2\wedge(-1)$. This is not zero: the sign and the power of two of a rational number, both modulo $2$, give an alternating form with the value $1$ on it. For \hyperref[prop:shapes-of-two-punctured-torus-bundles]{two families of solutions with $a = 4$ and $a = 6$}, which contain the shapes of the hyperbolic structures, the factor can be removed.
 
 If all $z_j$ have a positive imaginary part, then $\alpha_j = \arg z_j$ and $\beta_j = -\arg(1 - z_j)$ are two angles of a Euclidean triangle, and the sum in (c) is the argument of the left side of the equation. So (c) says that the arguments of the equations, with the sum $0$, can be satisfied with positive angles. Such an angle structure is the starting point for finding the hyperbolic structure by maximising the volume, if the maximum is at positive angles \cite{futer-gueritaud-angled}. This last step is not done here.
 \end{proposition}
 
 \begin{proof}[{Proof: The gluing matrices of the punctured-torus bundles of $R^aL$}]
   \label{prf:gluing-matrices-of-punctured-torus-bundles}
-  \blockannot[drafted]{prf:gluing-matrices-of-punctured-torus-bundles}{QOU.Archimedean.RaLSymplectic.raClass_mem_blochGroup_all}{meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles-proof.md}
+  \blockannot[drafted]{prf:gluing-matrices-of-punctured-torus-bundles}{QOU.Archimedean.PuncturedTorusBundleClass.two_smul_mem_blochGroup}{meqou-geometry-and-mass/q-geometry/gluing-matrices-of-punctured-torus-bundles-proof.md}
   \uses{prop:gluing-matrices-of-punctured-torus-bundles, prop:gluing-equations-give-a-bloch-class}
-All three parts become short after one change: add $B$ to $A$. Put $A' = A + B$. Its rows are
+The first three parts become short after one change: add $B$ to $A$. Put $A' = A + B$. Its rows are
 \[
   A'_0 = -4e_a, \qquad A'_1 = -2e_{a-1} - 2e_a, \qquad A'_2 = -2e_0, \qquad A'_{m+2} = -2e_m \quad (1 \le m \le a - 2),
 \]
@@ -5412,6 +5721,27 @@ and $\gamma_j < M$. Since $A = A' - B$, the equations in (c) are $A'\alpha = B\g
   -2\gamma_0 + \gamma_1 + \gamma_a = 4(a - 2)^2 - 2(a - 4)^2 - 2a^2 = -16 = -2\alpha_0 .
 \]
 In rows $1$ and $0$ the right sides are $\gamma_0 + \gamma_{a-2} - 4\gamma_a$ and $2\gamma_0 - 4\gamma_a$. These are equal, because $\gamma_{a-2} = \gamma_0$. Their value is $64a^2 +\allowbreak{} 80 -\allowbreak{} 4(a -\allowbreak{} 2)^2 -\allowbreak{} 120a^2 -\allowbreak{} 160 =\allowbreak{} -4(15a^2 -\allowbreak{} 4a +\allowbreak{} 24)$, which is $-4\alpha_a$, the left side in both rows.
+
+\emph{(d)} Let $a \ge 2$. Write $F^\times$ additively, with $e_j$ for $z_j$ and $g_j$ for $(1 - z_j)/z_j$. Then $z_j\wedge(1 - z_j) = e_j\wedge g_j$, because $e_j\wedge e_j = 0$. Since $A = A' - B$, the equations are $\sum_jB_{kj}\,g_j =\allowbreak{} -\sum_jA'_{kj}\,e_j$. The rows of $A'$ are simple, and this gives
+\[
+\begin{aligned}
+  4e_a &= 2g_0 - 2g_{a-1} - 2g_a, & 2e_{a-1} + 2e_a &= g_0 + g_{a-2} - 2g_{a-1} - 2g_a, \\
+  2e_0 &= g_1 + g_a - 2g_0, & 2e_m &= g_{m-1} + g_{m+1} - 2g_m \quad (1 \le m \le a - 2).
+\end{aligned}
+\]
+The first equation determines $2e_a$ up to an element of order two. Put $t = 2e_a - g_0 + g_{a-1} + g_a$. Then $2t = 0$, and
+\[
+  2e_a = g_0 - g_{a-1} - g_a + t, \qquad 2e_{a-1} = g_{a-2} - g_{a-1} - g_a - t .
+\]
+So every $2e_j$ is a combination of the $g_i$, up to $\pm t$. The matrix of these combinations is symmetric: $g_i$ occurs in $2e_j$ as often as $g_j$ in $2e_i$, namely once for $\vert i - j\vert  = 1$ with $i, j \le a - 1$ and for $\{i,j\} = \{0, a\}$, and $-1$ times for $\{i,j\} = \{a - 1, a\}$. Hence the terms $g_i\wedge g_j$ cancel in pairs, and
+\[
+  2\sum_je_j\wedge g_j = t\wedge g_a - t\wedge g_{a-1} = t\wedge(g_a - g_{a-1}) .
+\]
+It remains to see that $g_a - g_{a-1}$ is twice some element $h$. Then the right side is $2t\wedge h = 0$. The left sides of the four kinds of equations are divisible by two. So, modulo doubles,
+\[
+  g_0 \equiv g_{a-2}, \qquad g_1 \equiv g_a, \qquad g_{m-1} \equiv g_{m+1} \quad (1 \le m \le a - 2).
+\]
+By the last of these, $g_0, \dots, g_{a-1}$ depend only on the parity of the index. If $a$ is even, $g_{a-1} \equiv g_1 \equiv g_a$. If $a$ is odd, $g_{a-1} \equiv\allowbreak{} g_0 \equiv\allowbreak{} g_{a-2} \equiv\allowbreak{} g_1 \equiv\allowbreak{} g_a$. So $2\sum_j[z_j]$ is in the kernel of $\delta$.
 \end{proof}
 
 \begin{proposition}[{Exact shapes of the punctured-torus bundles $R^4L$ and $R^6L$}]
@@ -5444,7 +5774,7 @@ In rows $1$ and $0$ the right sides are $\gamma_0 + \gamma_{a-2} - 4\gamma_a$ an
 
 Let $R$ and $L$ be \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{as before}. The braid words $\sigma_0^4\sigma_1^{-1}$ and $\sigma_0^6\sigma_1^{-1}$, which represent the muon and the tau, act on a torus with one puncture as $R^4L$ and $R^6L$. The bundles over the circle with these monodromies are triangulated by five and seven ideal tetrahedra. They are the bundles of the words themselves. They are not the bundles of the connectors from the electron, which are $RL$ (the figure-eight complement) and $R^3L$. For the tau the word matters: another word of the same link class can give another bundle.
 
-The equations above come from the gluing equations of \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{these triangulations}. For $R^6L$ the curve around the cusp differs from the one used there, since with that one no such $N$ exists. A program found the equations from the triangulation, and this step is not proved here. The result improves the factor $2(a - 2)$ of that proposition, which is $4$ for $a = 4$ and $8$ for $a = 6$, to $1$.
+The equations above come from the gluing equations of \hyperref[prop:gluing-matrices-of-punctured-torus-bundles]{these triangulations}. For $R^6L$ the curve around the cusp differs from the one used there, since with that one no such $N$ exists. A program found the equations from the triangulation, and this step is not proved here. For these shapes the result improves the factor $2$ of that proposition to $1$.
 
 Over $\mathbb C$ one root of each polynomial, $u \approx 0.191 - 0.509i$ in (a) and $u \approx 0.188 - 0.459i$ in (b), gives shapes that all have a positive imaginary part. These are the shapes of the hyperbolic structure.
 
@@ -8108,6 +8438,38 @@ A step $\gamma \mapsto \alpha\gamma$ with $\alpha = S^{\varepsilon}$ preserves t
 It remains to see that every $\gamma =\allowbreak{} \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ whose lower row is not $(0, -1)$ is reached from $1$ by such moves, with the sign conditions of the second hypothesis. The proof is induction on $\vert c\vert $. If $c = 0$, then $d = 1$, so $\gamma = T^{b}$. If $c \ne 0$, choose $k$ with $T^{k}\gamma = \delta$ having upper left entry $-r$, $0 \le r < \vert c\vert $. This is division with remainder, since $T^{k}$ adds $k$ times the lower row to the upper row. Let $\varepsilon$ be the sign of $c$. Left multiplication by $S^{\varepsilon}$ replaces the lower row by $\varepsilon$ times the upper row, so $\beta = S^{-\varepsilon}\delta$ has lower left entry $\varepsilon r$. Its absolute value is $r < \vert c\vert $, and $\delta = S^{\varepsilon}\beta$ with $\varepsilon \cdot \varepsilon r \ge\allowbreak{} 0$ and $\varepsilon c > 0$, as the step requires. If $r = 0$, the determinant gives $-\delta_{01} c = 1$, so $c = \varepsilon$ and $\delta_{01} = -\varepsilon$, and the lower right entry of $\beta$ is $-\varepsilon\, \delta_{01} = 1$. So $\beta$ again avoids the lower row $(0, -1)$, and induction applies to it. Then $\delta = S^{\varepsilon}\beta$ follows by one step, and $\gamma = T^{-k}\delta$ by a power of $T$. This is the negative continued fraction expansion of $a/c$, written as a recursion.
 \end{proof}
 
+\begin{lemma}[{The finite form of the triple product}]
+  \label{lem:finite-bilateral-rothe}
+  \blockannot[drafted]{lem:finite-bilateral-rothe}{MathlibExt.JacobiTripleProduct.bilateral_rothe_gw_laurent}{meqou-geometry-and-mass/knot-stokes-data/finite-bilateral-rothe.md}
+\emph{Let $R$ be a commutative ring, $p \in R$ and $N \ge 0$. In the ring of Laurent polynomials $R[t, t^{-1}]$,}
+\[
+  \prod_{m=0}^{N-1} (1 - p^{m+1} t)(1 - p^m t^{-1}) = \sum_{r=0}^{2N} (-1)^{r + N}\, p^{\binom{r - N + 1}{2}} \begin{bmatrix} 2N \\ r \end{bmatrix}_p t^{\,r - N} .
+\]
+
+The exponent $\binom{k+1}{2} = k(k+1)/2$ is a whole number $\ge 0$ for every integer $k$.
+\end{lemma}
+
+\begin{proof}[{Proof of the finite form of the triple product}]
+  \label{prf:finite-bilateral-rothe}
+  \blockannot[drafted]{prf:finite-bilateral-rothe}{}{meqou-geometry-and-mass/knot-stokes-data/finite-bilateral-rothe-proof.md}
+  \uses{lem:finite-bilateral-rothe}
+The idea is that both halves of the product are one product of $2N$ factors, read from its middle.
+
+\emph{One-sided identity.} For $a, b$ in a commutative ring and $M \ge 0$,
+\[
+  \prod_{j=0}^{M-1} (a + p^j b) = \sum_{r=0}^{M} p^{\binom r2} \begin{bmatrix} M \\ r \end{bmatrix}_p a^{M-r}\, b^r .
+\]
+This is by induction on $M$. Split off the factor $a + b$ with $j = 0$. The other $M - 1$ factors are the same product with $p\,b$ in place of $b$. The coefficients combine by the Pascal rule $\begin{bmatrix} M \\ r \end{bmatrix}_p =\allowbreak{} \begin{bmatrix} M-1 \\ r-1 \end{bmatrix}_p +\allowbreak{} p^r \begin{bmatrix} M-1 \\ r \end{bmatrix}_p$ and $\binom{r-1}{2} + (r-1) = \binom r2$.
+
+\emph{Reading from the middle.} It is enough to prove the identity over $\mathbb{Z}[p]$ with $p$ a variable, because both sides are then carried to $R$ by a ring homomorphism. Take $M = 2N$, $a = p^N$ and $b = -p\,t$. The factors with $j = N + i$ are $p^N (1 - p^{i+1} t)$. The factors with $j = N - 1 - m$ are $p^{N-m}(p^m -\allowbreak{} t) =\allowbreak{} -p^{N-m}\,t\,(1 -\allowbreak{} p^m t^{-1})$. So the product is $(-1)^N p^{N^2 + N(N+1)/2}\, t^N$ times the left side of the lemma.
+
+The sum is $\sum_r (-1)^r p^{\binom r2 + N(2N-r) + r} \begin{bmatrix} 2N \\ r \end{bmatrix}_p t^r$. A power of $p$ is not a zero divisor here, so it can be cancelled, and
+\[
+  \tbinom r2 + N(2N - r) + r - N^2 - \tfrac{N(N+1)}{2} = \tbinom{r - N + 1}{2}
+\]
+gives the stated exponents.
+\end{proof}
+
 \begin{proposition}[{Garoufalidis–Wheeler Theorem 1.5, monodromy part: the monodromy of the $q$-Pochhammer difference equation is $1$}]
   \label{prop:garoufalidis-wheeler-pochhammer-monodromy}
   \blockannot[drafted]{prop:garoufalidis-wheeler-pochhammer-monodromy}{QOU.QCalculus.GaroufalidisWheelerPochhammerModule.gwTheorem15Monodromy}{meqou-geometry-and-mass/knot-stokes-data/garoufalidis-wheeler-pochhammer-monodromy.md}
@@ -8133,7 +8495,7 @@ In the work of Garoufalidis and Wheeler \cite{garoufalidis-wheeler-modular}, $f$
 \begin{proof}[{Proof: the monodromy of the $q$-Pochhammer difference equation is $1$}]
   \label{prf:garoufalidis-wheeler-pochhammer-monodromy}
   \blockannot[drafted]{prf:garoufalidis-wheeler-pochhammer-monodromy}{}{meqou-geometry-and-mass/knot-stokes-data/garoufalidis-wheeler-pochhammer-monodromy-proof.md}
-  \uses{prop:garoufalidis-wheeler-pochhammer-monodromy, meqou-standard-model:thm:mtower-jacobi-triple-product-rothe}
+  \uses{prop:garoufalidis-wheeler-pochhammer-monodromy, lem:finite-bilateral-rothe}
 The proof has two ingredients. The first is bookkeeping with the one-step shift laws: it shows that $f$ and $g$ solve the same equation, and that $\mathsf{M}(t) = 1$ is the Jacobi triple product rewritten. The second is the triple product itself. Throughout, $a^{-1} = 0$ for $a = 0$; this convention still satisfies $(ab)^{-1} = a^{-1} b^{-1}$ and $(a^{-1})^{-1} = a$, so a factor can always be pulled out of an inverse.
 
 \emph{Step 1 (solution at $t = 0$).} For $\vert q\vert  < 1$ the product $(x; q)_\infty$ converges and satisfies $(x; q)_\infty =\allowbreak{} (1 -\allowbreak{} x)\,(qx; q)_\infty$: the factor with $i = 0$ splits off. With $x = qt$ this reads $f(t) = (1 - qt)\, f(qt)$, so $(1 - qt)\, f(qt) - f(t) = 0$.
@@ -8157,7 +8519,7 @@ When $\Theta(t, q) \neq 0$, multiplying by $\Theta(t, q)$ shows that $\mathsf{M}
   \Theta(t, q) = (qt; q)_\infty\, (t^{-1}; q)_\infty\, (q; q)_\infty .
 \]
 
-\emph{Step 4 (the triple product holds).} For $t \neq 0$ and $0 < \vert q\vert  < 1$ this identity is the Jacobi triple product. It comes from the finite bilateral Rothe identity of the finite bilateral Rothe and Jacobi triple product theorem, part 1 (second display, with $p = q$ and $k = r - N$):
+\emph{Step 4 (the triple product holds).} For $t \neq 0$ and $0 < \vert q\vert  < 1$ this identity is the Jacobi triple product. It comes from \hyperref[lem:finite-bilateral-rothe]{the finite form of the triple product} (with $p = q$ and $k = r - N$):
 \[
   \prod_{m=0}^{N-1} (1 - q^{m+1} t)(1 - q^m t^{-1}) = \sum_{k=-N}^{N} (-1)^k q^{k(k+1)/2} \begin{bmatrix} 2N \\ N + k \end{bmatrix}_q t^{k}.
 \]
@@ -10269,14 +10631,7 @@ Once the \hyperref[def:archimedean-condition]{Descartes condition} fixes the bas
 
 \hyperref[cor:descartes-knot-eigenbasis]{The knot-eigenbasis corollary} treats the infinite-image side: for $q$ not a root of unity, $q$-Schur–Weyl duality makes $H_n(q)$ act semisimply on $V^{\otimes n}$, every summand is detected by the Markov trace of a braid closure, and the summands, labelled by two-row partitions rather than by knot types, span the direct limit. \hyperref[rem:brings-curve]{The closing remark} recalls that Bring's curve realises the three-$S_3$ structure inside $S_5$.
 
-\begin{remark}[{Chirality and trefoil subgroups}]
-  \label{rem:chirality-trefoil}
-  \blockannot[drafted]{rem:chirality-trefoil}{}{meqou-geometry-and-mass/brings-surface/chirality-trefoil.md}
-  \uses{prop:genus-maximal-descent}
-The chirality of the observable universe, manifest in the three colour charges of quantum chromodynamics, is encoded in the symmetry group of the descended surface $M_0$. \hyperref[prop:genus-maximal-descent]{genus-maximal descent} identifies $M_0$ as a genus-$4$ Riemann surface. The construction requires a genus-$4$ surface whose automorphism group contains a subgroup isomorphic to $S_3$, which is a quotient of the trefoil knot group $\pi_1(S^3 \setminus K) \cong\allowbreak{} \langle x, y \mid x^2 =\allowbreak{} y^3 \rangle$. The group $S_5$ contains twenty such subgroups, and ten of them permute three of the five coordinates and fix the other two. \textbf{Reading.} The one that permutes $x_2, x_3, x_4$ is read as the permutations of the three colour charges (red, green, blue). One may also attach three of these ten subgroups, which are conjugate to one another, to the three charges; that is a choice, not forced by the surface.
-\end{remark}
-
-\begin{proposition}[{Faithfulness of the braiding representation $\rho_3$ of $B_3$ on $V^{\otimes 3}$}]
+\phantomsection\label{rem:chirality-trefoil}\begin{proposition}[{Faithfulness of the braiding representation $\rho_3$ of $B_3$ on $V^{\otimes 3}$}]
   \label{prop:descartes-rho3-faithful}
   \blockannot[drafted]{prop:descartes-rho3-faithful}{QOU.Archimedean.descartes_rho3_faithful_statement}{meqou-geometry-and-mass/brings-surface/descartes-rho3-faithful.md}
   \uses{meqou-foundations:prop:braid-action-tensor, meqou-foundations:rem:r-matrix-braiding}
@@ -10414,23 +10769,32 @@ So $\operatorname{qTr}_n / [2]^n$ is $1$ at the identity, cyclic, compatible wit
 \label{sec:archimedean-condition-genus-completeness}
 \sectionannot{sec:archimedean-condition-genus-completeness}
 \phantomsection\label{sec:archimedean-condition-genus-preamble}
-The Descartes condition bounds every genus that can appear on the base by four. This section turns that bound into a finite list of knots, the generator set that the later sections and Volume II work with.
+The Descartes condition bounds every genus that can appear on the base by four. This section turns that bound into a finite list of torus knots, which the later sections and Volume II use.
 
-The single result is \hyperref[prop:torus-knot-generators]{the finiteness of the torus-knot generator set}. A torus knot $T_{m,n}$ with $\gcd(m,n) = 1$ has Seifert genus $(m-1)(n-1)/2$, so requiring it to be at most four gives the constraint $(m-1)(n-1) \le 8$. That inequality admits exactly six coprime pairs with $2 \le m < n$, and together with the unknot they give seven generators, listed in the accompanying table. The proof is an enumeration once the constraint is in place; the point that needs care is the constraint itself. That the genus of the base bounds the Seifert genus of an admissible knot is the modelling input of the proposition, not something it derives, and the count seven depends only on the genus, equivalently on $\chi = 2 - 2g = -6$.
+The single result is \hyperref[prop:torus-knot-generators]{a criterion for Seifert surfaces}: a surface with one boundary circle embeds in a closed surface exactly when its genus is not larger. A torus knot $T_{m,n}$ with $\gcd(m,n) = 1$ has Seifert genus $(m-1)(n-1)/2$, so requiring it to be at most four gives the constraint $(m-1)(n-1) \le 8$. That inequality admits exactly six coprime pairs with $2 \le m < n$, and together with the unknot they give a set of seven, listed in the accompanying table. The criterion is proved by comparing intersection forms and by gluing surfaces; the list is then an enumeration. That a knot of the model lies on the base in this sense is an assumption, and the count seven depends only on the genus, equivalently on $\chi = 2 - 2g = -6$.
 
 The Hecke vertex $V = \sigma_0\sigma_1^{-1}$, the simplest generator built from crossings, is studied in Volume II, where its trace responses and the depth at which its products span $H_n(q)$ are proved.
 
-\begin{proposition}[{Finiteness of the $T_{m,n}$ generator set}]
+\begin{proposition}[{Seifert surfaces that embed in Bring's surface}]
   \label{prop:torus-knot-generators}
   \blockannot[compiled]{prop:torus-knot-generators}{QOU.Torsion.torus_knot_generators}{meqou-geometry-and-mass/brings-surface/torus-knot-generators.md}
-  \uses{meqou-foundations:prop:euler-char-stability, prop:s5-equivariant-torus-knots}
-The genus $g(M_0) = 4$ of the base curve forces torus knots to serve as the generators of the particle spectrum. Because Bring's surface has genus $g = 4$, the generators are the torus knots $T_{m,n}$ whose Seifert genus is at most $4$. This constraint selects a finite, enumerable generator set $\mathcal{G}$ whose cardinality is entirely determined by $g$ (equivalently by $\chi_{\mathrm{eu}}(M_0) = 2 - 2g$).
+  \uses{meqou-foundations:def:brings-surface, meqou-foundations:prop:positive-braid-genus, meqou-foundations:prop:euler-char-stability, prop:s5-equivariant-torus-knots}
+Surfaces are compact, connected and oriented, and $\Sigma_G$ is the closed surface of genus $G$.
 
-Let $(\mathbf{C}, A, \tau)$ be a Descartes universe, so that $g(M_0) = 4$ (\hyperref[def:archimedean-condition]{Descartes condition}). The torus knot $T_{m,n}$ with $\gcd(m,n) = 1$ and $m < n$ is a generator only if:
+\begin{enumerate}
+  \item Let $F$ be a surface of genus $k$ with one boundary circle. Then $F$ embeds in $\Sigma_G$ if and only if $k \leq G$.
+  \item Let $K$ be a knot of Seifert genus $g(K)$. A Seifert surface of $K$ of smallest genus embeds in $\Sigma_G$ if and only if $g(K) \leq G$.
+  \item For every $G$ only finitely many torus knots $T_{m,n}$ with $\gcd(m,n) = 1$ and $2 \leq m < n$ satisfy
+\end{enumerate}
 \[
-  g(T_{m,n}) =  \frac{(m-1)(n-1)}{2}  \leq  g(A) =  4.
+  g(T_{m,n}) = \frac{(m-1)(n-1)}{2} \leq G .
 \]
-The constraint $(m-1)(n-1) \leq 8$ admits exactly six coprime pairs with $m \geq 2$. Together with the unknot $\unknot$, the generator set has $\vert \mathcal{G}\vert  = 7$.
+For $G = 4$ there are exactly six: $T_{2,3}$, $T_{2,5}$, $T_{2,7}$, $T_{2,9}$, $T_{3,4}$ and $T_{3,5}$. Together with the unknot $\unknot$, which bounds a disc, they form a set $\mathcal{G}$ with $\vert \mathcal{G}\vert  = 7$.
+4. Exactly two torus knots have genus $4$, up to mirror image: $T_{2,9}$, with crossing number $9$, and $T_{3,5}$, with crossing number $10$.
+
+\textbf{Knots on Bring's surface.} A knot lies on Bring's surface $M_0$, in the sense used here, if a Seifert surface of smallest genus embeds in it. Since $g(M_0) = 4$, this holds exactly if that genus is at most $4$. Among the torus knots these are, up to mirror image, the six of part 3. Only the surface itself is embedded in $M_0$; its position in space plays no part.
+
+That a knot of the model lies on Bring's surface is an assumption.
 \end{proposition}
 
 \begin{table}[htbp]
@@ -10453,23 +10817,35 @@ $(3,5)$ & $4$ & $10_{124}$ & $10$ \\
 \end{adjustbox}
 \end{table}
 
-\begin{proof}[{Proof (Lean verified) of the finiteness of the torus-knot generator set}]
+\begin{proof}[{Proof (Lean verified) of the embedding criterion and the list of torus knots}]
   \label{prf:torus-knot-generators}
   \blockannot[drafted]{prf:torus-knot-generators}{}{meqou-geometry-and-mass/brings-surface/torus-knot-generators-proof.md}
-  \uses{prop:torus-knot-generators, meqou-foundations:prop:positive-braid-genus}
-The idea is that the genus bound is a bound on a product, and a product of two positive integers can only stay small if both factors do. So the bound confines $(m, n)$ to a finite box, and at $g = 4$ that box is small enough to list.
+  \uses{prop:torus-knot-generators, meqou-foundations:prop:positive-braid-genus, meqou-foundations:prop:one-variable-alexander-torus}
+A surface inside another surface brings its closed curves with it, and with them the numbers that count how the curves cross. A surface of genus $k$ with one boundary circle has $2k$ independent curves such that no nonzero combination of them has crossing number zero with all of them, and so many curves do not fit into a surface with fewer curves. This gives one direction. The other direction is a construction: the missing genus is glued on.
 
-\textbf{Step 1: the genus formula is exact.} The Seifert genus of $T_{m,n}$ is $(m-1)(n-1)/2$, and for coprime $m, n$ this involves no rounding. Coprime integers cannot both be even, so one of $m-1$ and $n-1$ is even and $(m-1)(n-1)$ is even. Hence $2\,g(T_{m,n}) = (m-1)(n-1)$, and the embedding condition $g(T_{m,n}) \le g$ in the statement is the same as $(m-1)(n-1) \le 2g$.
+\textbf{Step 1: an embedding forces $k \le G$.} Let $F$ have genus $k$ and one boundary circle. Such a surface shrinks to a bouquet of $2k$ circles, so $H_1(F; \mathbb{Z})$ is free of rank $2k$. Let $B$ be its intersection form. It is unimodular: every linear map $H_1(F; \mathbb{Z}) \to \mathbb{Z}$ is the crossing number with exactly one class. The reason is as follows. Glue a disc to the boundary circle; the result is the closed surface $\Sigma_k$. The circle already bounds $F$, so it is zero in $H_1(F; \mathbb{Z})$, and gluing in a disc only divides the homology group by the class of its boundary. So the disc changes neither the homology group nor the crossings of curves in $F$. So $B$ is also the intersection form of $\Sigma_k$, which is unimodular by Poincaré duality \cite{hatcher2002}.
 
-\textbf{Step 2: the product bound boxes both parameters.} Since $m \ge 2$, the factor $m - 1$ is at least $1$, so $n - 1 \le (m-1)(n-1) \le 2g$. With $m < n$ this gives $2 \le m < n \le 2g + 1$. Every admissible pair therefore lies in the square $[2, 2g+1]^2$, which is finite, and so the set of admissible pairs is finite for every genus $g$, not only for $g = 4$.
-
-\textbf{Step 3: the list at genus four.} For $g = 4$ the square is $[2, 9]^2$. Checking its pairs with $m < n$, $\gcd(m, n) = 1$ and $(m-1)(n-1) \le 8$ leaves exactly
+Now let $F$ be embedded in $\Sigma_G$, and orient $\Sigma_G$ so that the orientations agree on $F$. Let $J$ be the intersection form of $\Sigma_G$, whose first homology is free of rank $2G$, and let $f \colon H_1(F; \mathbb{Z}) \to\allowbreak{} H_1(\Sigma_G; \mathbb{Z})$ be the map of the inclusion. Two curves in $F$ cross at the same points and with the same signs whether they are seen in $F$ or in $\Sigma_G$, so
 \[
-(2,3),\ (2,5),\ (2,7),\ (2,9),\ (3,4),\ (3,5).
+  J\bigl(f(x), f(y)\bigr) = B(x, y) \qquad \text{for all } x, y .
 \]
-With $m = 2$ the bound reads $n \le 9$ and coprimality keeps the odd $n$. With $m = 3$ it reads $n \le 5$. With $m \ge 4$ the smallest admissible product is already $3 \cdot 4 > 8$. The unknot $\unknot$ is not of the form $2 \le m < n$, so adjoining it gives a seventh generator and $\vert \mathcal{G}\vert  = 7$.
+If $f(x) = 0$, then $B(x, y) = 0$ for every $y$, and $x = 0$ because $B$ is unimodular. So $f$ is injective, and an injective map from a free module of rank $2k$ to one of rank $2G$ needs $2k \le 2G$. This last part holds over every nontrivial commutative ring. That $B$ is unimodular is what matters: in the sphere lies an annulus, although its homology has rank $1$, because its one curve has crossing number zero with itself.
 
-The "only if" direction of the embedding condition is the criterion the statement imposes. The proof shows which pairs it admits and does not derive the criterion from the geometry of $M_0$.
+\textbf{Step 2: $k \le G$ gives an embedding.} Take a second surface $F'$ of genus $G - k$ with one boundary circle and glue it to $F$ along the two circles, with matching orientations. The result is closed, connected and oriented. A surface of genus $k$ with one boundary circle has Euler characteristic $1 - 2k$, and the common circle has Euler characteristic $0$, so the result has Euler characteristic
+\[
+  (1 - 2k) + \bigl(1 - 2(G - k)\bigr) = 2 - 2G .
+\]
+By the classification of closed surfaces \cite{martelli2016} it is $\Sigma_G$, and $F$ lies in it. For the forms of Step 1 this is the remark that the standard alternating form of rank $2k$ is the restriction of the one of rank $2G$ to the first $k$ pairs of basis vectors. Steps 1 and 2 prove part 1.
+
+\textbf{Step 3: knots.} A knot is one circle, so a connected Seifert surface of a knot is a surface with one boundary circle. One of smallest genus has genus $g(K)$, and part 1 with $k = g(K)$ is part 2. For the unknot this surface is a disc, with $k = 0$.
+
+\textbf{Step 4: the genus of a torus knot bounds both indices.} The Seifert genus of $T_{m,n}$ is $(m-1)(n-1)/2$. Coprime integers are not both even, so $(m-1)(n-1)$ is even and the condition $g(T_{m,n}) \le G$ is the same as $(m-1)(n-1) \le 2G$. A product of two positive integers can only stay small if both factors do: since $m - 1 \ge 1$, the bound gives $n - 1 \le 2G$, and with $m < n$ this gives $2 \le m < n \le 2G + 1$. This leaves finitely many pairs for every $G$.
+
+\textbf{Step 5: the list for $G = 4$.} Now $(m-1)(n-1) \le 8$. With $m = 2$ this reads $n \le 9$, and coprimality keeps the odd values $3, 5, 7, 9$. With $m = 3$ it reads $n \le 5$, which leaves $4$ and $5$. With $m \ge 4$ the smallest product is already $3 \cdot 4 > 8$. These are the six pairs of part 3. They belong to six different knots. Their genera are $1, 2, 3, 4, 3, 4$, so only $T_{2,7}$ and $T_{3,4}$, and $T_{2,9}$ and $T_{3,5}$, could coincide, and the absolute value of the Alexander polynomial at $t = -1$ separates them: it is $7$ and $3$ for the first two, $9$ and $1$ for the others. The unknot has genus $0$, so it is a seventh element of $\mathcal{G}$.
+
+\textbf{Step 6: genus exactly $4$.} In the list of Step 5 the genus is $4$ only for $T_{2,9}$ and $T_{3,5}$: the product $(m-1)(n-1) = 8$ splits as $1 \cdot 8$ or $2 \cdot 4$ with the smaller factor first. The crossing number of $T_{m,n}$ is $\min\bigl(m(n-1),\, n(m-1)\bigr)$ \cite{murasugi1996}, which for $m < n$ is $n(m-1)$. This gives $9 \cdot 1 = 9$ and $5 \cdot 2 = 10$.
+
+\textbf{What is checked by computer and what is cited.} The argument with the two forms at the end of Step 1, the restriction of the standard form in Step 2, the bounds and the list of pairs in Steps 4 and 5, and in Step 6 that only these two pairs have genus $4$ and that the crossing-number formula gives $9$ and $10$ for them, are checked by computer. The topological steps are not: that the intersection form of $F$ is unimodular and is preserved by an embedding, the gluing in Step 2, and the classification of closed surfaces. They are classical and are argued here from the cited facts. The Seifert genus and the Alexander polynomial of a torus knot are taken from the two linked propositions, and the crossing number from the cited book.
 \end{proof}
 
 \section{Harmonic types, spectral sunsets, and orbifold quotients on Bring}
@@ -10485,6 +10861,8 @@ A remark sets the question: whether Bring's surface is \hyperref[rem:bring-isosp
 The typed decomposition now pays off three times. \hyperref[prop:bring-spectral-sunset-selection]{The selection rule} kills every partial sunset over a typed triple whose tensor product has no invariant, or which has an odd number of reflection-odd factors. On the vertex graph of the Bring map \hyperref[prop:bring-discrete-sunset]{the discrete sunset} is computed exactly over $\mathbb{Z}$. Finally the stabiliser counts give \hyperref[prop:bring-orbifold-signatures]{the orbifold signatures} of all quotients by subgroups of $S_5$, and the same triangles give \hyperref[prop:bring-orbifold-reflection-quotients]{the reflecting quotients}.
 
 The same finite group also acts on the classical point sets of the curve. In \hyperref[prop:bring-h1-theta-model]{the theta model} of the mod-2 cohomology, \hyperref[prop:bring-theta-characteristic-orbits]{the theta characteristics} split into four odd and ten even orbits. There are $120$ odd characteristics, and they correspond to \hyperref[prop:bring-tritangent-planes]{the $120$ tritangent planes}. \hyperref[prop:bring-weierstrass-point-orbits]{The sixty points fixed by a transposition}, which are the Weierstrass points, form a single orbit.
+
+The graph-theoretic Lean used for \hyperref[prop:ihara-bass-formula]{the Ihara–Bass formula}, the Hashimoto edge operator and the Euler product is described in Chapter 11 of the companion volume on electrical networks.
 
 \phantomsection\label{rem:bring-isospectrality-question}\begin{proposition}[{Symmetric braid labellings of Bring's surface from ten strands on}]
   \label{prop:bring-braid-labellings-tubes}
@@ -11827,10 +12205,10 @@ The algebraic side has two parts. Counting gives \hyperref[lem:genus-from-hecke-
 \begin{proposition}[{Cohomological embedding: the Seifert-genus criterion forces genus $4$}]
   \label{prop:cohomological-embedding}
   \blockannot[compiled]{prop:cohomological-embedding}{QOU.Archimedean.cohomological_embedding_statement}{meqou-geometry-and-mass/brings-surface/cohomological-embedding.md}
-  \uses{rem:fivefold-symmetry}
+  \uses{rem:fivefold-symmetry, prop:torus-knot-generators}
 Which torus knots embed on the moduli surface $\Sigma_g$ is decided by their Seifert genus. Under the admissibility hypotheses in (iv) this forces $g = 4$, with six embeddable knots whose evaluations span at most $4$ of the $5$ irreducible characters of $H_2(q) \oplus H_3(q)$.
 
-\textbf{(i)} \emph{Embeddability criterion.} A torus knot $T_{r,s}$ with $\gcd(r, s) = 1$ is called embeddable on $\Sigma_g$, and admits a representation in $\mathbf{C}$, when the genus of its minimal Seifert surface does not exceed the genus of $\Sigma_g$:
+\textbf{(i)} \emph{Embeddability criterion.} A torus knot $T_{r,s}$ with $\gcd(r, s) = 1$ is called embeddable on $\Sigma_g$, and admits a representation in $\mathbf{C}$, when a Seifert surface of smallest genus embeds in $\Sigma_g$. \hyperref[prop:torus-knot-generators]{This holds exactly when}
 \[
   g\bigl(\mathrm{Seifert}(T_{r,s})\bigr)
   =  \frac{(r-1)(s-1)}{2}  \leq  g .
@@ -11876,15 +12254,15 @@ $T_{3,5}$ & $3$ & $5 = 5^1$ & $4$ & $1$ & $4$ \\
   \label{prf:cohomological-embedding}
   \blockannot[drafted]{prf:cohomological-embedding}{}{meqou-geometry-and-mass/brings-surface/cohomological-embedding-proof.md}
   \uses{prop:cohomological-embedding, meqou-foundations:prop:positive-braid-genus, rem:torus-evaluation-block-rank}
-The four parts rest on one number, the genus $(r-1)(s-1)/2$ of the minimal Seifert surface of the torus knot $T_{r,s}$, computed for every torus link, compared with the genus $g$ of $\Sigma_g$. Part (i) is the criterion that defines embeddability: $T_{r,s}$ with $\gcd(r,s)=1$ is admitted on $\Sigma_g$ exactly when its Seifert genus does not exceed $g$. Everything else is read off from this inequality, together with the strand count $r$ of each admitted knot.
+The four parts rest on one number, the genus $(r-1)(s-1)/2$ of the minimal Seifert surface of the torus knot $T_{r,s}$, computed for every torus link, compared with the genus $g$ of $\Sigma_g$. Part (i) is \hyperref[prop:torus-knot-generators]{the embedding criterion for Seifert surfaces}: a Seifert surface of $T_{r,s}$ of smallest genus embeds in $\Sigma_g$ exactly when its genus does not exceed $g$. Everything else is read off from this inequality, together with the strand count $r$ of each admitted knot.
 
 \textbf{(ii) Fiber degree.} For fixed $r$ and prime $p$ the quantity $(r-1)(p^k-1)/2$ is strictly increasing in $k$, because $p^k$ is. The set of $k$ for which $T_{r,p^k}$ passes the criterion of (i) is therefore an initial segment $\{1,\dots,k_{\max}\}$, and its largest element is the displayed $k_{\max}(r,p,g)$.
 
 \textbf{(iv) Genus four.} The hypothesis that $T_{2,3}$ and $T_{2,9}$ are admitted gives $g\ge1$ and $g\ge(2-1)(9-1)/2=4$; the hypothesis that $T_{2,11}$ is excluded gives $g<(2-1)(11-1)/2=5$. Together these leave $g=4$, and then $\chi(\Sigma_4)=2-2g=-6$. At $g=4$ the admitted knots can be listed: with $2\le r<s$ coprime and $(r-1)(s-1)\le8$, the case $r=2$ allows $s\in\{3,5,7,9\}$, the case $r=3$ allows $s\in\{4,5\}$ ($T_{3,7}$ has genus $6$), and $r\ge4$ gives genus at least $(4-1)(5-1)/2=6$. So there are exactly six, $T_{2,3},T_{2,5},T_{2,7},T_{2,9},T_{3,4},T_{3,5}$, as in \hyperref[tbl:cohomological-embedding-table1-data]{Table 1}.
 
-\textbf{(iii) Rank bound.} A torus knot $T_{r,s}$ is the closure of a braid on $r$ strands, so its evaluation lives in $H_r(q)$ and vanishes on the irreducibles of the other algebra. Among the six admitted knots, four have $r=2$ and two have $r=3$, so the $6\times5$ evaluation matrix is block-diagonal, with a $4\times2$ block for $H_2(q)$ and a $2\times3$ block for $H_3(q)$. The rank of each block is at most its smaller side, giving at most $2+2=4$. This uses only where the entries are allowed to be nonzero, not their values, so it holds for every $q$, and the six evaluations never span the five irreducible characters.
+\textbf{(iii) Rank bound.} A torus knot $T_{r,s}$ is the closure of a braid on $r$ strands, so its evaluation lives in $H_r(q)$ and vanishes on the irreducibles of the other algebra. The evaluation matrix is therefore block-diagonal: the two-strand knots fill a block with the $2$ columns of $H_2(q)$, and the three-strand knots fill a block with the $3$ columns of $H_3(q)$. For $g \le 5$ the second block has at most two rows, because $T_{3,s}$ has genus $s - 1 \le 5$ only for $s = 4, 5$ among the $s > 3$ not divisible by $3$. The rank of each block is at most its smaller side, giving at most $2+2=4$; at $g = 4$ the blocks are $4\times2$ and $2\times3$. This uses only where the entries are allowed to be nonzero, not their values, so it holds for every $q$, and the evaluations never span the five irreducible characters.
 
-\textbf{What is proved and what is assumed.} The inequality argument for (iv) and the listing of the admitted knots at $g = 4$ are both proved, the listing over all coprime $2 \le r < s$ by bounding $s \le 10$ and checking the finitely many cases that remain; so is the monotonicity behind (ii). The rank bound of (iii) is proved for every matrix with the block support over any field; that a knot's evaluation is supported in $H_r(q)$ is the input that places the matrix in that class, and it is the hypothesis of the rank lemma. The admissibility of $T_{2,3}$ and $T_{2,9}$ and the exclusion of $T_{2,11}$ enter (iv) as hypotheses.
+\textbf{What is proved and what is assumed.} The inequality argument for (iv) and the listing of the admitted knots at $g = 4$ are both proved, the listing over all coprime $2 \le r < s$ by bounding $s \le 10$ and checking the finitely many cases that remain; so is the monotonicity behind (ii). The rank bound of (iii) is proved for every matrix with the block support over any nontrivial commutative ring; that a knot's evaluation is supported in $H_r(q)$ is the input that places the matrix in that class, and it is the hypothesis of the rank lemma. The admissibility of $T_{2,3}$ and $T_{2,9}$ and the exclusion of $T_{2,11}$ enter (iv) as hypotheses.
 \end{proof}
 
 \begin{table}[htbp]
@@ -12043,7 +12421,7 @@ This section uses \emph{Braids and Knots} and \hyperref[chap:q-geometry]{\emph{$
 
 The \hyperref[lem:chebyshev-degree-genus]{Chebyshev degree lemma} of the previous section makes the Seifert genus of $T_{2,p}$ visible as a polynomial degree. This section turns that observation into an ideal-theoretic test and then asks which knots and links the genus-four arena actually reaches.
 
-The test is \hyperref[prop:genus-filtration-ideal]{the genus-filtration ideal}: with $\mathfrak{I}_4 = (u^5)$, \hyperref[lem:genus-ideal-characterisation]{the kernel of truncation}, the Hecke coefficient of $T_{2,p}$ has a nonzero component in $\mathfrak{I}_4$ exactly when its Seifert genus exceeds four, that is, for $p \ge 11$. Genus four is an input here, not a consequence of the algebra. \hyperref[lem:hecke-genus-curvature]{The level-by-level curvature} computes all coefficients of the Hecke polynomial as binomial coefficients, and with them what each level contributes to the horizontal component of $d_q^2$. At level five the coefficient is the leading one only for $T_{2,11}$. On the topological side, \hyperref[prop:torus-embeddable-complete]{completeness of embeddable torus knots} shows that the generator set is the whole list, and \hyperref[prop:bring-trefoil-cinquefoil-channel]{the trefoil and cinquefoil channel} proves three elementary facts about its two smallest nontrivial members; its physical reading is a separate remark. \hyperref[thm:generation-completeness]{Generation completeness} notes that crossing changes from the unknot reach every knot, and \hyperref[prop:crossing-changes-on-two-strand-ladder]{the two-strand ladder} makes the route explicit for $T(2, 2g+1)$.
+The test is \hyperref[prop:genus-filtration-ideal]{the genus-filtration ideal}: with $\mathfrak{I}_4 = (u^5)$, \hyperref[lem:genus-ideal-characterisation]{the kernel of truncation}, the Hecke coefficient of $T_{2,p}$ has a nonzero component in $\mathfrak{I}_4$ exactly when its Seifert genus exceeds four, that is, for $p \ge 11$. Genus four is an input here, not a consequence of the algebra. \hyperref[lem:hecke-genus-curvature]{The level-by-level curvature} computes all coefficients of the Hecke polynomial as binomial coefficients, and with them what each level contributes to the horizontal component of $d_q^2$. At level five the coefficient is the leading one only for $T_{2,11}$. On the topological side, \hyperref[prop:torus-knot-generators]{completeness of embeddable torus knots} shows that the generator set is the whole list, and \hyperref[prop:bring-trefoil-cinquefoil-channel]{the trefoil and cinquefoil channel} proves three elementary facts about its two smallest nontrivial members; its physical reading is a separate remark. \hyperref[thm:generation-completeness]{Generation completeness} notes that crossing changes from the unknot reach every knot, and \hyperref[prop:crossing-changes-on-two-strand-ladder]{the two-strand ladder} makes the route explicit for $T(2, 2g+1)$.
 
 The last part moves from knots to two-component links. \hyperref[def:orientation-annulus-index]{The orientation-annulus index} counts the orientations of a link that bound no annulus. It \hyperref[prop:annulus-index-classification]{classifies the non-split two-component links with an unknotted component}, among them all such closures of three-strand braids, into three classes: the Hopf link, the other torus links $T(2,2k)$, and all remaining links. Volume II evaluates the index on three specific three-braid words, computes their chirality and Alexander polynomials, and states the candidate identification of the three classes with generations.
 
@@ -12186,52 +12564,22 @@ The idea is that two tests for whether $T_{2,p}$ fits on $\Sigma_4$ are the same
 \emph{The two tests agree.} $T_{2,p}$ fits on $\Sigma_4$ exactly when $(p-1)/2\le4$, that is $p\le9$; and $a_p$ has no part in $\mathfrak{I}_4$ exactly when its degree $(p-1)/2$ is at most $4$, the same condition. For every prime $p\ge11$ both fail: the Seifert genus is at least $5$, and $(a_p)_{\ge5}$ contains $u^{(p-1)/2}$ with coefficient $1$. This is the obstruction of the statement. \hyperref[lem:hecke-genus-curvature]{The level-by-level curvature} computes every coefficient of $a_p$; the present argument uses only the top one.
 \end{proof}
 
-\begin{proposition}[{Completeness of torus knots embeddable in the Bring's surface}]
-  \label{prop:torus-embeddable-complete}
-  \blockannot[compiled]{prop:torus-embeddable-complete}{QOU.Archimedean.torus_embeddable_iff}{meqou-geometry-and-mass/brings-surface/torus-embeddable-complete.md}
-  \uses{thm:embeddability-closure}
-The generator set $\mathcal{G}$ is exactly the complete list of torus knots embeddable in the genus-$4$ fiber of Bring's surface. Let $T_{m,n}$ be a torus knot with $\gcd(m,n) = 1$ and $1 < m < n$. It embeds in $\Sigma_4$ if and only if $(m,n)$ belongs to:
-\[
-  \{(2,3),(2,5),(2,7),(2,9),(3,4),(3,5)\}.
-\]
-Together with the unknot $\unknot$, these are the only localized torus knots in the Descartes universe.
-\end{proposition}
-
-\begin{proof}[{Proof (Lean verified) of Completeness of torus knots embeddable in the Bring's surface}]
-  \label{prf:torus-embeddable-complete}
-  \blockannot[drafted]{prf:torus-embeddable-complete}{}{meqou-geometry-and-mass/brings-surface/torus-embeddable-complete-proof.md}
-  \uses{prop:torus-embeddable-complete}
-Embedding $T_{m,n}$ in $\Sigma_4$ is governed by genus: the knot embeds exactly when its Seifert genus $g(T_{m,n}) = (m-1)(n-1)/2$ is at most $g(\Sigma_4) = 4$. This is the embedding criterion used for the generator set in \hyperref[prop:torus-knot-generators]{Finiteness of the $T_{m,n}$ generator set}. So the proposition is a statement about a product of two integers being small, and both directions come down to listing the pairs that keep it small.
-
-\emph{From embedding to the list.} For coprime $m, n$ the product $(m-1)(n-1)$ is even, because $m$ and $n$ are not both even, so the genus bound is the same as $(m-1)(n-1) \le 8$. A product of positive integers bounds each factor, so $m - 1 \le 8$ and $n - 1 \le 8$, and only finitely many pairs remain. Going through them by the smaller index:
-
-\begin{itemize}
-  \item \textbf{$m = 2$:} the bound is $n - 1 \le 8$, so $n \le 9$, and coprimality with $2$ keeps the odd values $n \in \{3, 5, 7, 9\}$.
-  \item \textbf{$m = 3$:} the bound is $2(n-1) \le 8$, so $n \le 5$, and coprimality with $3$ keeps $n \in \{4, 5\}$.
-  \item \textbf{$m \ge 4$:} then $n \ge m + 1 \ge 5$, so $(m-1)(n-1) \ge 3 \cdot 4 = 12 > 8$, and nothing survives.
-\end{itemize}
-
-\emph{From the list to embedding.} Each of the six pairs has genus $1, 2, 3, 4, 3, 4$ respectively, all at most $4$, so each of them embeds.
-
-The two directions together give the equivalence. Adding the unknot $\unknot$, which is not of the form $1 < m < n$, completes the list of localized torus knots.
-\end{proof}
-
 \begin{proposition}[{Trefoil and cinquefoil on $\Sigma_4$}]
   \label{prop:bring-trefoil-cinquefoil-channel}
   \blockannot[compiled]{prop:bring-trefoil-cinquefoil-channel}{QOU.BringChiralCinquefoil.bring_trefoil_cinquefoil_channel}{meqou-geometry-and-mass/brings-surface/bring-trefoil-cinquefoil-channel.md}
-  \uses{prop:torus-embeddable-complete, prop:genus-maximal-descent}
+  \uses{prop:torus-knot-generators, prop:genus-maximal-descent}
 In Bring's genus-$4$ surface $\Sigma_4$, the trefoil $T_{2,3}$ and the cinquefoil $T_{2,5}$ are distinct, with Seifert genera
 \[
   g(T_{2,3}) = 1 \;<\; g(T_{2,5}) = 2 \;<\; g(\Sigma_4) = 4 .
 \]
-That both knots embed in $\Sigma_4$ is cited from \hyperref[prop:torus-embeddable-complete]{the complete list of embeddable torus knots}, on which both pairs $(2,3)$ and $(2,5)$ appear; it is not reproved here.
+That both knots embed in $\Sigma_4$ is cited from \hyperref[prop:torus-knot-generators]{the complete list of embeddable torus knots}, on which both pairs $(2,3)$ and $(2,5)$ appear; it is not reproved here.
 \end{proposition}
 
 \begin{proof}[{Proof: Seifert genera of the trefoil and the cinquefoil}]
   \label{prf:bring-trefoil-cinquefoil-channel}
   \blockannot[drafted]{prf:bring-trefoil-cinquefoil-channel}{}{meqou-geometry-and-mass/brings-surface/bring-trefoil-cinquefoil-channel-proof.md}
-  \uses{prop:bring-trefoil-cinquefoil-channel, prop:torus-embeddable-complete}
-A torus knot $T_{2,s}$ with $s$ odd has Seifert genus $(2-1)(s-1)/2=(s-1)/2$, so $g(T_{2,3})=1$ and $g(T_{2,5})=2$. Both are at most $g(\Sigma_4)=4$, and both pairs $(2,3)$ and $(2,5)$ appear in \hyperref[prop:torus-embeddable-complete]{the complete list of embeddable torus knots}, so by that proposition both knots embed in $\Sigma_4$; their genera differ, so they are distinct knots. This gives the chain $1<2<4$.
+  \uses{prop:bring-trefoil-cinquefoil-channel, prop:torus-knot-generators}
+A torus knot $T_{2,s}$ with $s$ odd has Seifert genus $(2-1)(s-1)/2=(s-1)/2$, so $g(T_{2,3})=1$ and $g(T_{2,5})=2$. Both are at most $g(\Sigma_4)=4$, and both pairs $(2,3)$ and $(2,5)$ appear in \hyperref[prop:torus-knot-generators]{the complete list of embeddable torus knots}, so by that proposition both knots embed in $\Sigma_4$; their genera differ, so they are distinct knots. This gives the chain $1<2<4$.
 \end{proof}
 
 \begin{lemma}[{The quadratic Gauss sum of $\mathbb{Z}_5$ is $+\sqrt5$}]
@@ -12258,7 +12606,7 @@ The double-angle formula and $\cos(\pi/5) = (1+\sqrt5)/4$ give $\cos(2\pi/5) =\a
 \phantomsection\label{rem:bring-trefoil-cinquefoil-channel-interpretation}\begin{theorem}[{Generation completeness: all embeddable knots are reachable}]
   \label{thm:generation-completeness}
   \blockannot[compiled]{thm:generation-completeness}{QOU.BraidsAndKnots.UnknottingByCrossingChanges.isKnot_iff_reachable}{meqou-geometry-and-mass/brings-surface/generation-completeness.md}
-  \uses{prop:torus-embeddable-complete, prop:torus-knot-generators}
+  \uses{prop:torus-knot-generators}
 Every knot is reachable from the generator set $\mathcal{G}$ by a finite sequence of Skein crossing changes, starting from the unknot $\unknot \in \mathcal{G}$. In particular every knot $K$ with Seifert genus $g(K) \leq 4$ is reachable, and the generation scheme produces every knot type that admits a localized knot structure in the Descartes universe. The genus bound plays no role in reachability.
 \end{theorem}
 
@@ -13934,6 +14282,45 @@ Multiply the second equation by $\operatorname{tr}(e_{00})$ and insert the first
 \emph{The matrix units.} Let $q^{2m} - 1$ be a unit for every $m \ge 1$. The Jucys–Murphy elements of the cable commute, and their joint eigenvalues $q^{2c}$ are given by the contents $c$ of the boxes, in the order in which a standard tableau is filled. Different tableaux give different lists of contents, and the differences of the eigenvalues are units. So there is an idempotent $p_t$ for each standard tableau $t$. Two tableaux of the same shape are connected by exchanges of consecutive entries $i$, $i + 1$ that lead from one standard tableau to another, and each such exchange gives elements between the two idempotents that are inverse to each other after scaling. Products of these elements are the $e_{ij}$. Each $p_t$ is primitive, in the sense that $p_t\,y\,p_t \in R\,p_t$. This is the second condition. The sum of the $p_t$ over all tableaux of shape $\lambda$ is central, and this gives the first. These facts are classical \cite{jones1987, ram2003}.
 \end{proof}
 
+\begin{proposition}[{The defect of gluing along a sum of channels}]
+  \label{prop:gluing-defect-of-a-sum-cable}
+  \blockannot[drafted]{prop:gluing-defect-of-a-sum-cable}{QOU.MTower.MixedCableTrace.cable_two_mul_defect}{meqou-geometry-and-mass/brings-surface/gluing-defect-of-a-sum-cable.md}
+  \uses{prop:cut-of-markov-trace-through-cable}
+Let $\mathcal{C}$ be a pivotal monoidal category with sums of morphisms and finite direct sums, such that $\otimes$ is additive in each variable. Closed diagrams are the elements of the commutative ring $K = \operatorname{End}(\mathbf{1})$, and $\operatorname{tr}$ is the right trace with values in $K$. Let the \emph{cable} be a direct sum $F = F_1 \oplus \dots \oplus F_r$ of objects, the \emph{channels}, and let $d_i =\allowbreak{} \operatorname{tr}(\mathrm{id}_{F_i})$. Consider pieces that act on each channel by a closed diagram to the left of the strand: $A$ acts on $F_i$ by $a_i \in K$, and $B$ acts on $F_i$ by $b_i \in K$. In a braided category the side does not matter.
+
+\emph{(a) $\operatorname{tr}(\mathrm{id}_F) =\allowbreak{} \sum_id_i$, $\operatorname{tr}(A) = \sum_id_ia_i$, $\operatorname{tr}(B) = \sum_id_ib_i$ and $\operatorname{tr}(AB) =\allowbreak{} \sum_id_ia_ib_i$.}
+
+\emph{(b) Twice the defect of the gluing formula is a covariance over the channels:}
+\[
+  2\,\bigl(\operatorname{tr}(\mathrm{id}_F)\operatorname{tr}(AB) - \operatorname{tr}(A)\operatorname{tr}(B)\bigr) = \sum_{i,j}d_id_j\,(a_i - a_j)(b_i - b_j) .
+\]
+
+\emph{(c) If one of the pieces acts by the same closed diagram on all channels, then $\operatorname{tr}(\mathrm{id}_F)\operatorname{tr}(AB) =\allowbreak{} \operatorname{tr}(A)\operatorname{tr}(B)$.}
+
+With one channel this is the usual formula for gluing along a simple object: if $\operatorname{tr}(\mathrm{id}_F)$ is a unit, then $\operatorname{tr}(-)/\operatorname{tr}(\mathrm{id}_F)$ of the glued diagram is the product of the values of the two pieces. With two channels it can fail. For $d_1 = d_2 = 1$ and $a = b = (1, 0)$ the left side of (c) is $2$ and the right side is $1$.
+
+\emph{The sign of the defect.} Suppose that the numbers $d_i, a_i, b_i$ lie in a totally ordered ring, that $d_i \ge 0$, and that $a$ and $b$ have the same order: $(a_i - a_j)(b_i - b_j) \ge 0$ for all $i, j$. Then the defect is not negative. This is Chebyshev's sum inequality.
+
+\hyperref[prop:cut-of-markov-trace-through-cable]{The cut of a Markov trace through a cable} is about one block at a time, for pieces that may act inside the block by a matrix. Here the pieces act on every block by a number, and the sum runs over the blocks.
+\end{proposition}
+
+\begin{proof}[{Proof: The defect of gluing along a sum of channels}]
+  \label{prf:gluing-defect-of-a-sum-cable}
+  \blockannot[drafted]{prf:gluing-defect-of-a-sum-cable}{QOU.MTower.MixedCableTrace.cable_two_mul_defect}{meqou-geometry-and-mass/brings-surface/gluing-defect-of-a-sum-cable-proof.md}
+  \uses{prop:gluing-defect-of-a-sum-cable}
+\emph{(a)} Let $\iota_i\colon F_i \to F$ and $\pi_i\colon F \to F_i$ be the maps of the direct sum. A piece that acts by $p_i$ on $F_i$ is $\sum_i\iota_i\,p_i\,\pi_i$. The trace is additive, and $\operatorname{tr}(xy) =\allowbreak{} \operatorname{tr}(yx)$. So the trace of this piece is $\sum_i\operatorname{tr}(p_i\,\pi_i\,\iota_i) =\allowbreak{} \sum_i\operatorname{tr}(p_i)$. If $p_i$ is the action of a closed diagram $s$, this diagram stands to the left of the strand $F_i$. The right trace closes the strand on the right, so the diagram is outside the loop and can be taken out: $\operatorname{tr}(p_i) = s\,d_i$. This gives the first three formulas. The product $AB$ acts on $F_i$ by $a_ib_i$, and this gives the fourth.
+
+\emph{(b)} Expand the right side:
+\[
+  \sum_{i,j}d_id_j\,(a_ib_i - a_ib_j - a_jb_i + a_jb_j) .
+\]
+The first and the fourth term each give $\bigl(\sum_jd_j\bigr)\bigl(\sum_id_ia_ib_i\bigr)$. The second and the third each give $-\bigl(\sum_id_ia_i\bigr)\bigl(\sum_jd_jb_j\bigr)$. By (a) the sum is the left side.
+
+\emph{(c)} If $a_i = c$ for all $i$, then both sides are $c\,\bigl(\sum_id_i\bigr)\bigl(\sum_id_ib_i\bigr)$ by (a). The case of $B$ is the same.
+
+\emph{The sign.} Under the assumptions every term on the right side of (b) is not negative, so twice the defect is not negative. In a totally ordered ring the defect is then not negative either.
+\end{proof}
+
 \begin{corollary}[{Uniqueness of linear functionals vanishing on the symmetric channel of a two-idempotent split algebra}]
   \label{cor:two-channel-symmetric-vanishing-functional-uniqueness}
   \blockannot[compiled]{cor:two-channel-symmetric-vanishing-functional-uniqueness}{QOU.Archimedean.gauge_coupling_uniqueness}{meqou-geometry-and-mass/brings-surface/two-channel-symmetric-vanishing-functional-uniqueness.md}
@@ -13963,16 +14350,7 @@ This section uses \emph{Lifting and Descent} and \hyperref[chap:q-geometry]{\emp
 
 These exercises make the chapter's main objects concrete and give hand checks of its key numbers. Two of them build Bring's surface itself: its unit circle bundle with the contact form, and the explicit genus-four curve in $\mathbb{P}^4$. A third traces the chain of results that fixes $\chi = -6$, marking which steps run forward from the QOU data and which read a number back. Two more work through the consequences of the \hyperref[thm:descartes]{Descartes theorem} and of the lifting obstructions: a sketch of the terminal morphism to Bring's QOU, conditional exactly as item 2 of the theorem is, and the $q$-flatness obstructions, which vanish for the levels dividing six.
 
-\phantomsection\label{ex:brings-surface}\phantomsection\label{ex:brings-surface-concrete}\phantomsection\label{ex:chi-minus-six-derivation}\phantomsection\label{ex:terminal-morphism-brings}\begin{example}[{Bring's surface and $q$-flatness obstructions}]
-  \label{ex:archimedean-yekutieli}
-  \blockannot[drafted]{ex:archimedean-yekutieli}{}{meqou-geometry-and-mass/brings-surface/archimedean-yekutieli.md}
-  \uses{rem:mass-geometric-drag, rem:chirality-trefoil, meqou-foundations:rem:kummer-tower, conj:ns-kummer-specialisation}
-Bring's surface has $\chi_{\mathrm{eu}}(M_0) = -6$, the topological Euler characteristic of the base curve. The obstruction classes $\kappa_n$, which by item 3 of the structural properties vanish exactly for $n \mid 6$ and persist for $n \nmid 6$, obstruct smooth lifting at the levels $n \nmid 6$. \textbf{Reading.} The twisted sectors at these levels are pictured as controlling inertial mass and the three generations. The generations are pictured as the three pairs $\{z, 1/z\}$ of branch points, each exchanged by $x_0 \leftrightarrow x_1$. This is open.
-
-In the realization tower of the motivic base ring, the non-vanishing $\kappa_n \neq 0$ for $n \nmid 6$ is conjectured to make the Frobenius character of Bring's surface non-trivial at every finite place $p \nmid 6$. Whether the three generations have a Galois-theoretic origin in the six branch points is open.
-\end{example}
-
-\phantomsection\label{ex:electron-crystal-pressure}\phantomsection\label{ex:electron-photon-crystal-pressure}\phantomsection\label{ex:two-photon-crystal-pressure}\phantomsection\label{ex:electron-pair-pressure}\section{Compléments sur la surface de Bring: Complements on Bring's Surface}
+\phantomsection\label{ex:brings-surface}\phantomsection\label{ex:brings-surface-concrete}\phantomsection\label{ex:chi-minus-six-derivation}\phantomsection\label{ex:terminal-morphism-brings}\phantomsection\label{ex:archimedean-yekutieli}\phantomsection\label{ex:electron-crystal-pressure}\phantomsection\label{ex:electron-photon-crystal-pressure}\phantomsection\label{ex:two-photon-crystal-pressure}\phantomsection\label{ex:electron-pair-pressure}\section{Compléments sur la surface de Bring: Complements on Bring's Surface}
 \label{sec:brings-complements-geometry}
 \sectionannot{sec:brings-complements-geometry}
 \phantomsection\label{prose:brings-complements-geometry-intro}
@@ -14000,13 +14378,7 @@ The last notes concern the spectrum of the surface itself: $q$-hyperbolic geomet
 
 \textbf{Discrete Osterwalder--Schrader reflection positivity and resolution of truncation ghosts.} Truncating a continuum heat-kernel expansion at finite order introduces unphysical negative-norm poles: degree-$1$ truncation $1 + x$ creates a real Stelle spin-$2$ ghost whose partial fraction $1/p^2 - 1/(p^2 + m_2^2)$ violates Källén--Lehmann positivity and flips the static potential repulsive below $r_c = \ln(4/3)/m_2$, while degree-$2$ truncation $(x + 1)^2 + 1 = 0$ generates a complex-conjugate Lee--Wick ghost pair. By contrast, any discrete positive self-adjoint QOU transfer operator $T = \sum_i w_i P_i$ ($w_i \ge 0$) satisfies exact Osterwalder--Schrader reflection positivity $C(2t) =\allowbreak{} \sum_i w_i (\psi_i \lambda_i^t)^2 \ge\allowbreak{} 0$ with strictly non-negative spectral weights, bounded $A_d^*$ Brillouin dispersion $0 \le a_0^2 \omega^2 \le 4$, and an invertible entire form factor ($u \cdot u^{-1} = 1$, modeling $e^{p^2/\Lambda^2}$) that carries zero spurious poles and yields an everywhere-attractive finite potential $-(GM/r)\,\mathrm{erf}(m_2 r/2)$. Equally transparently, this lattice UV finiteness cures only the truncation ghosts: it does not solve the $a_0$ vacuum-energy gap ($120.5$ decades at the Planck scale) or the $a_2$ quadratic scalar-mass hierarchy ($32.6$ decades), both of which remain explicitly open.
 
-\phantomsection\label{rem:bring-tree-cotree}\phantomsection\label{rem:cyclotomic-reduction}\phantomsection\label{rem:quaternionic-spectral-resolvents-remark}\phantomsection\label{rem:omega-constraints}\phantomsection\label{rem:spectral-dynamics}\phantomsection\label{rem:color-tube-interpretation}\phantomsection\label{rem:bring-cone-tetraplectic-structure-remark}\phantomsection\label{rem:tetraplectic-su2-gauge-reading}\phantomsection\label{rem:jet-sw-tau-decomposition-interpretation}\phantomsection\label{rem:color-sector-coords-remark}\phantomsection\label{rem:descartes-elliptic-invariants}\phantomsection\label{rem:golden-ratio-degeneration-brings}\phantomsection\label{rem:descartes-elliptic-curve-interpretation}\phantomsection\label{rem:archimedean-calabi-yau}\phantomsection\label{rem:descent-one-dim}\begin{remark}[{Light cone of an affine chart}]
-  \label{rem:light-cone-affine}
-  \blockannot[drafted]{rem:light-cone-affine}{}{meqou-geometry-and-mass/brings-surface/light-cone-affine.md}
-Consider an open subset $U \subset M_0$ representing a portion of the descended universe between two regime boundaries. An \emph{affine chart} on $U$ is a local coordinate patch in which the metric on the base manifold $M_0$ defines a causal structure. The \emph{light cone} of the affine chart forms the boundary of the causal future in $U$. The metric on $M_0$ determines this light cone, which ensures no singularity of the ambient space is visible from within the chart. In this way, the affine chart provides a non-singular window onto a portion of the Descartes universe.
-\end{remark}
-
-\phantomsection\label{rem:descartes-braid-structure-generality}\phantomsection\label{rem:descartes-knot-eigenbasis-derivation}\phantomsection\label{rem:brings-q-hyperbolic-geometry}\phantomsection\label{rem:bring-symmetry-character-table}\begin{proposition}[{Courant's nodal domain theorem for the first eigenvalue}]
+\phantomsection\label{rem:bring-tree-cotree}\phantomsection\label{rem:cyclotomic-reduction}\phantomsection\label{rem:quaternionic-spectral-resolvents-remark}\phantomsection\label{rem:omega-constraints}\phantomsection\label{rem:spectral-dynamics}\phantomsection\label{rem:color-tube-interpretation}\phantomsection\label{rem:bring-cone-tetraplectic-structure-remark}\phantomsection\label{rem:tetraplectic-su2-gauge-reading}\phantomsection\label{rem:jet-sw-tau-decomposition-interpretation}\phantomsection\label{rem:color-sector-coords-remark}\phantomsection\label{rem:descartes-elliptic-invariants}\phantomsection\label{rem:golden-ratio-degeneration-brings}\phantomsection\label{rem:descartes-elliptic-curve-interpretation}\phantomsection\label{rem:archimedean-calabi-yau}\phantomsection\label{rem:descent-one-dim}\phantomsection\label{rem:light-cone-affine}\phantomsection\label{rem:descartes-braid-structure-generality}\phantomsection\label{rem:descartes-knot-eigenbasis-derivation}\phantomsection\label{rem:brings-q-hyperbolic-geometry}\phantomsection\label{rem:bring-symmetry-character-table}\begin{proposition}[{Courant's nodal domain theorem for the first eigenvalue}]
   \label{prop:courant-two-nodal-domains}
   \blockannot[compiled]{prop:courant-two-nodal-domains}{QOU.Foundations.CitedRatioCourantAndVol12ConjecturesFormalizationBridge.courant_two_nodal_domains_of_strict_third_domain_gap}{meqou-geometry-and-mass/brings-surface/courant-two-nodal-domains.md}
 Let $M$ be a closed connected Riemannian surface, and let $\lambda_1 > 0$ be the first positive eigenvalue of its Laplacian. Let $f \neq 0$ be an eigenfunction for $\lambda_1$. The \emph{nodal domains} of $f$ are the connected components of the open set where $f$ is not zero.
@@ -15797,6 +16169,49 @@ and \hyperref[lem:rogers-dilogarithm-reflection]{reflection}, $L(1-u) = \tfrac{\
 \frac{\pi^2}{2} - L\!\Bigl(\frac{w(1-a)}{1-aw}\Bigr) - L(aw) - L\!\Bigl(\frac{a(1-w)}{1-aw}\Bigr).
 \]
 By \hyperref[thm:rogers-abel-five-term]{Abel's relation} the three subtracted terms add up to $L(a) + L(w)$. The left side is therefore $\pi^2/2$.
+\end{proof}
+
+\begin{proposition}[{No non-zero higher term of the quantum dilogarithm satisfies the five-term relation}]
+  \label{prop:higher-dilogarithm-terms-fail-five-term}
+  \blockannot[drafted]{prop:higher-dilogarithm-terms-fail-five-term}{QOU.MassTheory.FiveTermPoleExclusion.polynomial_eq_zero_of_fiveTerm}{meqou-geometry-and-mass/mass-endomorphism/higher-dilogarithm-terms-fail-five-term.md}
+  \uses{thm:rogers-abel-five-term, lem:rogers-dilogarithm-reflection, prop:q-pochhammer-todd-series}
+Let $k$ be a field and $K = k(x)$ the field of rational functions. Suslin's \emph{five-term relation} \cite{suslin1991} for a function $f$ with values in an abelian group is
+\[
+  f(x) - f(y) + f\!\left(\frac{y}{x}\right) - f\!\left(\frac{1 - x^{-1}}{1 - y^{-1}}\right) + f\!\left(\frac{1 - x}{1 - y}\right) = 0 . \tag{1}
+\]
+
+\emph{(a) Let $P \in k[w]$ be a polynomial, and let $f(z) = P\bigl(1/(1 - z)\bigr)$ for $z \in K$, $z \ne 1$. If (1) holds in $K$ for one $y \in k$ with $y \ne 0, 1$, then $P = 0$.}
+
+\emph{(b) Let $a \in k$, and let $f(z) =\allowbreak{} a \cdot \operatorname{ord}(1 -\allowbreak{} z)$, where $\operatorname{ord}$ is the order of vanishing at $x = 1$. If (1) holds for one $y \in k$ with $y \ne 0, 1$, then $a = 0$.}
+
+\emph{The quantum dilogarithm.} Let $k$ have characteristic $0$. With the Bernoulli numbers $B_0 = 1$, $B_1 = -\tfrac12$, $B_2 = \tfrac16$, and so on,
+\[
+  \log\prod_{i \ge 0}(1 - q^ix) = -\sum_{j \ge 1}\frac{x^j}{j\,(1 - q^j)} = \sum_{n \ge 0}\frac{B_n}{n!}\,t^{n-1}\,\mathrm{Li}_{2-n}(x), \qquad \mathrm{Li}_s(x) = \sum_{j \ge 1}\frac{x^j}{j^s} .
+\]
+The first equality is one of power series in $x$ and $q$. In the second, each $1/(1 - q^j)$ is a rational function of $q$, expanded at $q = e^t$; this is \hyperref[prop:q-pochhammer-todd-series]{the expansion of the quantum dilogarithm} with $\hbar = -t$. The first term is $\mathrm{Li}_2(x)/t$ and the second is $\tfrac12\log(1 - x)$. All later terms are multiples of polynomials in $w = 1/(1 - x)$: $\mathrm{Li}_0 = w - 1$, and $\mathrm{Li}_{-m-1} =\allowbreak{} (w^2 -\allowbreak{} w)\,\tfrac{d}{dw}\mathrm{Li}_{-m}$, so $\mathrm{Li}_{-m}$ has degree $m + 1$ and leading coefficient $m!$. Any combination of $\mathrm{Li}_0, \mathrm{Li}_{-1}, \mathrm{Li}_{-2}, \dots$ with coefficients that are not all zero is then a non-zero polynomial in $w$. \emph{By (a) it does not satisfy the five-term relation.} By (b) the same is true for the logarithm, in the sense of the order at $x = 1$.
+
+The five-term relation is what a sum over the tetrahedra of an ideal triangulation needs in order not to change when two tetrahedra are replaced by three. So no combination of the later terms with coefficients that are not all zero, added up with the shapes and signs of (1), is unchanged by this move for all shapes. The first term is different: the dilogarithm satisfies the relation after a correction by products of logarithms and a constant. For $0 < y < x < 1$ the function $L(z) - \pi^2/6$, where $L$ is the Rogers dilogarithm, satisfies (1). This is \hyperref[thm:rogers-abel-five-term]{Abel's relation} for the pair $x$, $y/x$, together with the \hyperref[lem:rogers-dilogarithm-reflection]{reflection formula}.
+\end{proposition}
+
+\begin{proof}[{Proof: No non-zero higher term of the quantum dilogarithm satisfies the five-term relation}]
+  \label{prf:higher-dilogarithm-terms-fail-five-term}
+  \blockannot[drafted]{prf:higher-dilogarithm-terms-fail-five-term}{QOU.MassTheory.FiveTermPoleExclusion.polynomial_eq_zero_of_fiveTerm}{meqou-geometry-and-mass/mass-endomorphism/higher-dilogarithm-terms-fail-five-term-proof.md}
+  \uses{prop:higher-dilogarithm-terms-fail-five-term}
+The idea is to let $x$ approach $1$. Then only the first of the five arguments approaches $1$, so the other four values stay finite, and the relation does not allow a pole in the first.
+
+\emph{The five arguments.} Let $e = 1 - x$, and let $S \subset K$ be the ring of rational functions that have no pole at $e = 0$. For the five arguments $z$ in (1) the elements $1 - z$ are
+\[
+  e, \qquad 1 - y, \qquad \frac{x - y}{x}, \qquad \frac{x - y}{x\,(1 - y)}, \qquad \frac{x - y}{1 - y} .
+\]
+At $e = 0$ we have $x = 1$ and $x - y = 1 - y \ne 0$. So the last four are units of $S$, and the first has a simple zero.
+
+\emph{(a)} Suppose that (1) holds and $P$ has degree $d \ge 1$ with leading coefficient $c \ne 0$. At the last four arguments $1/(1 - z)$ is in $S$, so these four values of $f$ are in $S$. By (1) the first value $P(1/e)$ is in $S$ too. Therefore $e^d\,P(1/e)$ is zero at $e = 0$. But
+\[
+  e^d\,P(1/e) = c + e\,(\text{a polynomial in } e) ,
+\]
+and this has the value $c$ at $e = 0$. So $c = 0$, which is a contradiction. Hence $P$ is a constant $c$, and (1) says $c - c + c - c + c = c = 0$.
+
+\emph{(b)} The orders of $1 - z$ at the five arguments are $1, 0, 0, 0, 0$. So (1) says $a = 0$.
 \end{proof}
 
 \section{Spectral Sequence and Homological Shell Condensation}
@@ -18189,6 +18604,53 @@ most two rows, so it survives in the trace quotient, and the skein relator does 
 vanish on it.
 \end{proof}
 
+\begin{proposition}[{When the radical of the Markov trace is the Temperley--Lieb ideal}]
+  \label{prop:trace-radical-and-zero-divisors}
+  \blockannot[drafted]{prop:trace-radical-and-zero-divisors}{QOU.MassTheory.MarkovRadicalSharp.radical_iff_ideal}{meqou-geometry-and-mass/mass-endomorphism/trace-radical-and-zero-divisors.md}
+  \uses{thm:hecke-radical-is-tl-kernel, prop:markov-trace-gram-determinant, meqou-standard-model:prop:photons-cannot-hear-tl-kernel, meqou-foundations:thm:jones-markov-trace}
+Let $R$ be a commutative ring and $q \in R$ a unit such that $q + q^{-1}$ is a unit. Let $H$ be the Hecke algebra over $R$ on $n + 1$ strands, with generators $\sigma_1, \dots, \sigma_n$ and $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$, and let $\operatorname{tr}$ be the Markov trace with $z = q^3/(q^2 + 1)$. Its \emph{radical} is the set of all $x \in H$ with $\operatorname{tr}(xy) = 0$ for every $y \in H$. The \emph{Temperley–Lieb ideal} is the two-sided ideal generated by the $q$-antisymmetrisers of three neighbouring strands. For $k \ge 1$ write $\{k\} =\allowbreak{} 1 +\allowbreak{} q^2 +\allowbreak{} \dots +\allowbreak{} q^{2(k-1)}$.
+
+\emph{The radical is equal to the Temperley–Lieb ideal if and only if none of $\{3\}, \{4\}, \dots, \{n+2\}$ is a zero divisor in $R$.}
+
+\hyperref[thm:hecke-radical-is-tl-kernel]{The theorem on the trace radical} has this condition as a hypothesis. So the hypothesis cannot be weakened. That theorem also has a map $\pi$ with another kernel; the ideal here is the kernel of $\sigma_i \mapsto q - e_i$. The ideal is always contained in the radical, by the theorem on the Jones–Markov trace. On three strands this is the statement about photons.
+
+\emph{Roots of unity.} Let $R$ be a field and let $q^2 \ne 1$ have finite order $N$. Then $N \ge 3$, because $q^2 \ne -1$, and $\{k\} = 0$ exactly when $N$ divides $k$. So the radical is the Temperley–Lieb ideal on at most $N - 2$ strands, and it is larger on $N - 1$ or more strands. For $N = 3$ it is already larger on two strands: there the ideal is zero, $z = -q^{-1}$, and $1 + q\,\sigma_1$ is in the radical.
+
+\emph{The value $q = 1$.} Here $\{k\} = k$. Over $\mathbb{Z}[\tfrac12]$ or a field of characteristic $0$ the two ideals are equal for every $n$. Over a field of characteristic $p \ge 3$ they are equal on at most $p - 2$ strands and different on $p - 1$ or more.
+\end{proposition}
+
+\begin{proof}[{Proof: When the radical of the Markov trace is the Temperley--Lieb ideal}]
+  \label{prf:trace-radical-and-zero-divisors}
+  \blockannot[drafted]{prf:trace-radical-and-zero-divisors}{QOU.MassTheory.MarkovRadicalSharp.radical_iff_ideal}{meqou-geometry-and-mass/mass-endomorphism/trace-radical-and-zero-divisors-proof.md}
+  \uses{prop:trace-radical-and-zero-divisors, thm:hecke-radical-is-tl-kernel, prop:markov-trace-gram-determinant, meqou-standard-model:prop:photons-cannot-hear-tl-kernel}
+If the condition holds, then by \hyperref[thm:hecke-radical-is-tl-kernel]{the theorem on the trace radical} the radical is the kernel of $\sigma_i \mapsto q - e_i$. By item 4 of the statement about photons this kernel is the Temperley–Lieb ideal. So the condition is enough. We prove that it is needed.
+
+\emph{Notation.} Let $H_m$ be the Hecke algebra on $m + 1$ strands and $T_w$ its standard basis. Let $\tau$ be the linear map with $\tau(T_1) = 1$ and $\tau(T_w) = 0$ for $w \ne 1$. It satisfies $\tau(xy) = \tau(yx)$, and $x = 0$ if $\tau(xy) = 0$ for all $y$, because $\tau(T_wT_{v^{-1}}) = \delta_{w,v}$. Let $J_{k+1} = \sum_{i\le k}T_{(i\;k+1)}$ be the Jucys–Murphy elements, with $J_1 = 0$. By item 1 of \hyperref[prop:markov-trace-gram-determinant]{the Gram determinant of the Markov trace}
+\[
+  \operatorname{tr}(x) = \tau(x\,P_m), \qquad P_m = \prod_{k=0}^m(1 + z\,J_{k+1}) ,
+\]
+and $P_m$ is central: $\tau(x\,yP_m) =\allowbreak{} \operatorname{tr}(xy) =\allowbreak{} \operatorname{tr}(yx) =\allowbreak{} \tau(yx\,P_m) =\allowbreak{} \tau(x\,P_my)$ for all $x$ and $y$, so $yP_m = P_my$. So $x$ is in the radical of $H_m$ if and only if $x\,P_m = 0$.
+
+\emph{The radical grows with the strands.} If $x \in H_m$ and $x\,P_m = 0$, then $x\,P_{m+1} =\allowbreak{} x\,P_m(1 +\allowbreak{} zJ_{m+2}) =\allowbreak{} 0$. So an element of the radical of $H_m$ is also in the radical of $H_{m+1}$.
+
+\emph{The symmetriser.} Let $\chi\colon H_m \to R$ be the algebra map with $\chi(\sigma_i) = q$, and let $X_m = \sum_wq^{\ell(w)}T_w$ over the permutations of $m + 1$ letters. Then $X_m\,y = \chi(y)\,X_m$ for all $y$. Indeed $X_m$ is a multiple $y'(1 + q\,\sigma_i)$ for each $i$, and $(1 +\allowbreak{} q\,\sigma_i)\,\sigma_i =\allowbreak{} q\,(1 +\allowbreak{} q\,\sigma_i)$ since $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\sigma_i +\allowbreak{} 1$. Also
+\[
+  \chi(X_m) = \sum_wq^{2\ell(w)} = \{1\}\{2\}\cdots\{m+1\} .
+\]
+
+\emph{The product $P_m$.} A transposition $(i\;k+1)$ has length $2(k + 1 - i) - 1$. So $\chi(J_{k+1}) =\allowbreak{} q +\allowbreak{} q^3 +\allowbreak{} \dots +\allowbreak{} q^{2k-1} =\allowbreak{} q\{k\}$. With $zq = q^4/(1 + q^2)$ we get
+\[
+  1 + z\,\chi(J_{k+1}) = \frac{1 + q^2 + q^4\{k\}}{1 + q^2} = \frac{\{k+2\}}{\{2\}} .
+\]
+The factor for $k = m$ shows that $\chi(P_m)$ is a multiple of $\{m+2\}$. Therefore, if $c \in R$ and $c\,\{m+2\} = 0$, then $c\,X_mP_m = c\,\chi(P_m)X_m = 0$, and $c\,X_m$ is in the radical of $H_m$.
+
+\emph{The end.} Let the radical of $H_n$ be the Temperley–Lieb ideal. The antisymmetriser of two neighbouring generators is $q^{-3}(uwu - u)$ with $u = q - \sigma_i$ and $w = q - \sigma_{i+1}$, and $\chi(u) = 0$. So $\chi$ is $0$ on the ideal, that is on the radical of $H_n$, and then also on the radical of $H_m$ for every $m \le n$. We show by induction on $m$ that $\{m + 2\}$ is not a zero divisor for $0 \le m \le n$. The elements $\{1\} = 1$ and $\{2\} = q(q + q^{-1})$ are units; this is the case $m = 0$. Let $m \ge 1$ and $c\,\{m+2\} = 0$. Then $c\,X_m$ is in the radical of $H_m$, so
+\[
+  0 = \chi(c\,X_m) = c\,\{1\}\{2\}\cdots\{m+1\} .
+\]
+By induction none of these factors is a zero divisor. So $c = 0$.
+\end{proof}
+
 \phantomsection\label{rem:hecke-radical-is-temperley-lieb}\begin{proposition}[{Branching coherence of the Markov trace reduces to $[m+2]_q + [m]_q = [2]_q\,[m+1]_q$}]
   \label{prop:markov-branching-three-term}
   \blockannot[drafted]{prop:markov-branching-three-term}{QOU.MassTheory.Backing.MarkovBranchingThreeTerm.markov_branching_three_term}{meqou-geometry-and-mass/mass-endomorphism/markov-branching-three-term.md}
@@ -19555,276 +20017,12 @@ This section uses \emph{Lifting and Descent} and \hyperref[chap:q-geometry]{\emp
 
 The Markov-trace sections compute a real mass from the mass endomorphism $\mathcal{M}$. Over $\mathbb{C}$ the same endomorphism yields a complex number, and this section asks whether two nuclear quantities, binding energy and the $\beta$-decay $Q$-value, are its real and imaginary parts. The complex volume is $\mathfrak{V}(K) =\allowbreak{} \mathfrak{E}_0\,\mathrm{tr}_M\bigl((\Pi_{\text{free}} -\allowbreak{} \mathbf{1}) \circ \mathcal{M}\bigr)$, where $\Pi_{\text{free}}$ projects onto unlinked constituents; it is the analogue of the Neumann–Zagier complex volume $\mathrm{Vol}(K) + i\,\mathrm{CS}(K)$. The real part is bar-even and carries the factor $\cosh\lambda = (q + q^{-1})/2$; the imaginary part carries $q - q^{-1}$ and vanishes at $q = 1$. The complex structure lives at the fibre level: at the observable value $q_0$ both quantities are real, read through different archimedean evaluations.
 
-The section's central statement, \hyperref[conj:binding-qbeta-complex-volume]{complex-volume unification}, is a conjecture, and the computational check recorded with it does not pass; its comparison with measured binding energies and $Q$-values belongs to Volume III. The proved results are about the model case and the symmetry. For the figure-eight knot, \hyperref[prop:figure-eight-leading-complex-volume]{the leading Neumann–Zagier form} is even with imaginary part a harmonic quadratic form, and \hyperref[lem:figure-eight-quartic-complex-volume]{the quartic coefficient} follows from the longitude expansion. \hyperref[prop:q-tetrahedron-algebra-leonard-hinge-bridge]{The $q$-tetrahedron algebra} proves a hinge restriction and a Leonard-overlap self-duality for the algebra behind the channels, and \hyperref[conj:whipple-rotation-intertwining]{Whipple–rotation intertwining} conjectures how the channel rotation acts on the toroidal family. \hyperref[prop:color-pair-s5-factorization]{The factorisation into colour and pair coordinates} proves that $S_2 \times S_3$ sits orthogonally in $S_5$. The last result shows that the brane tower does not split a volume: on the lift by zero sections, \hyperref[prop:tangent-tower-evaluation]{every natural evaluation is concentrated at level 0}, and \hyperref[rem:tangent-tower-evaluation]{the volume} is too.
+The section's central statement, \hyperref[rem:binding-qbeta-complex-volume]{complex-volume unification}, is a reading, and the computational check recorded with it does not pass; its comparison with measured binding energies and $Q$-values belongs to Volume III. The proved results are about the model case and the symmetry. For the figure-eight knot, \hyperref[prop:figure-eight-leading-complex-volume]{the leading Neumann–Zagier form} is even with imaginary part a harmonic quadratic form, and \hyperref[lem:figure-eight-quartic-complex-volume]{the quartic coefficient} follows from the longitude expansion. \hyperref[prop:q-tetrahedron-algebra-leonard-hinge-bridge]{The $q$-tetrahedron algebra} proves a hinge restriction and a Leonard-overlap self-duality for the algebra behind the channels, and \hyperref[rem:whipple-rotation-intertwining]{Whipple–rotation intertwining} reads how the channel rotation acts on the toroidal family. \hyperref[prop:color-pair-s5-factorization]{The factorisation into colour and pair coordinates} proves that $S_2 \times S_3$ sits orthogonally in $S_5$. The last result shows that the brane tower does not split a volume: on the lift by zero sections, \hyperref[prop:tangent-tower-evaluation]{every natural evaluation is concentrated at level 0}, and \hyperref[rem:tangent-tower-evaluation]{the volume} is too.
 
-\begin{conjecture}[{Complex-volume unification: binding $\mathfrak{E}_{\mathrm{bind}}$ and $\beta$-decay $\mathfrak{Q}_\beta$ are $\operatorname{Re}$/$\operatorname{Im}$ of one $\mathfrak{V}=E_0\,\mathrm{tr}_M((\Pi_{\text{free}}-\mathbf{1})\circ\mathcal{M})$}]
-  \label{conj:binding-qbeta-complex-volume}
-  \blockannot[spec]{conj:binding-qbeta-complex-volume}{QOU.MassEndomorphism.ComplexVolumeMatch}{meqou-geometry-and-mass/mass-endomorphism/binding-qbeta-complex-volume.md}
-  \uses{prop:categorical-mass-markov}
-\emph{Binding and the $\beta$-decay $Q$-value form
-the real and imaginary parts of a single complex fibre observable — the
-complexified mass-endomorphism convolution-defect}
-\[
-  \mathfrak{V}(K)\;=\;E_0\,\mathrm{tr}_M\big((\Pi_{\text{free}} - \mathbf{1})\circ\mathcal{M}\big)
-  \;\in\;\mathbb{C},
-  \qquad
-  \mathfrak{E}_{\mathrm{bind}}(K) = \mathrm{Re}\mathfrak{V}(K),
-  \quad
-  \mathfrak{Q}_\beta(K) = \mathrm{Im}\mathfrak{V}(K),
-\]
-
-\emph{the QOU analogue of the Neumann–Zagier complex volume
-$\mathbb{V}(K) =\allowbreak{} \mathrm{Vol}(K) +\allowbreak{} i\,\mathrm{CS}(K)$ \cite{neumann-zagier1985},
-computed simplicially as a sum of Rogers dilogarithms of the tetrahedron
-parameters \cite[Thm. 1]{neumann-cspaper}.}
-
-\textbf{The one object}
-
-Categorically — \textbf{no braid words}. For a confined knot $K$:
-
-\begin{itemize}
-  \item $\mathcal{M} =\allowbreak{} \mathcal{M}(K) \in \mathrm{End}_{\mathbf{C}}(X_K)$
-forms the mass endomorphism of the object $X_K$ representing $K$ in
-the rigid monoidal category $\mathbf{C}$.
-  \item $\mathrm{tr}_M : \mathrm{End}_{\mathbf{C}}(X_K) \to\allowbreak{} k$ provides the
-categorical Markov trace (the closed/categorical trace; the fibre functor $\tau$ is a \emph{different} object, never
-$\mathrm{tr}_M$).
-  \item $\Pi_{\text{free}} \in \mathrm{End}_{\mathbf{C}}(X_K)$ provides the
-idempotent projector ($\Pi_{\text{free}}^2 =\allowbreak{} \Pi_{\text{free}}$)
-onto the factorized sub-object
-$X_K \twoheadrightarrow X_1 \otimes \cdots \otimes X_c$ — the
-constituents un-linked (the categorical projection onto the split
-tensor: the same R-matrix braiding with the inter-constituent
-confining crossings dropped).
-\end{itemize}
-
-The convolution-defect measures the categorical trace of the part of
-$\mathcal{M}$ that does \emph{not} survive $\Pi_{\text{free}}$ — a
-projection defect (no words, no overloaded $\Delta$, no new
-trace-like symbol):
-\[
-  \mathrm{tr}_M\big((\Pi_{\text{free}}-\mathbf{1})\circ\mathcal{M}\big)
-  \;=\;
-  \mathrm{tr}_M(\Pi_{\text{free}}\circ\mathcal{M}) - \mathrm{tr}_M(\mathcal{M})
-  \;=\;
-  \sum_\lambda y_\lambda\,\big(\chi^\lambda(\Pi_{\text{free}}\mathcal{M}) - \chi^\lambda(\mathcal{M})\big),
-\]
-the per-partition object of the canonical binding
-(\hyperref[prop:categorical-mass-markov]{Categorical mass as Markov trace}). This describes \textbf{any confined knot $K$}.
-When $K$ is the closure of an atom word $W_{\text{atom}}$, whose factorized
-sub-object is a tensor product $\mathfrak{p}^{Z}\otimes\mathfrak{n}^{N}$ of the two
-three-strand blocks, this is the instance
-$\mathrm{tr}_M(\mathcal{M}) =\allowbreak{} \mathrm{tr}_M(W_{\text{atom}})$ of the canonical binding;
-its particle reading is in Particles. Read over $\mathbb{C}$ the defect carries \textbf{one
-bit more information than either observable alone}: its two
-bar-parities.
-
-\textbf{Forcing of Re/Im — the bar-parity = the complexification}
-
-Write $q = e^{\lambda}$, $\lambda = \log q$. The two crossing
-eigenvalues $q, -q^{-1}$ split as
-\[
-  \underbrace{\tfrac{q+q^{-1}}{2}=\cosh\lambda}_{\textbf{bar-even}},
-  \qquad
-  \underbrace{\tfrac{q-q^{-1}}{2}=\sinh\lambda}_{\textbf{bar-odd}},
-\]
-so $\cosh\lambda \pm\allowbreak{} \sinh\lambda =\allowbreak{} e^{\pm\lambda}$. The bar-even and
-bar-odd parts constitute \textbf{one element $e^{\lambda}$ read on its two
-parities}. Continue $\lambda \mapsto i\theta$ (the aether $q$ rotated
-onto the unit circle / a root of unity) and $\cosh\to\cos$,
-$\sinh\to i\sin$: the \textbf{bar-even/bar-odd split becomes a Re/Im split}.
-That exactly constructs the complex volume:
-
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.364\linewidth}>{\raggedright\arraybackslash}p{0.387\linewidth}}
-\toprule
- & real part (bar-even, $\cosh$, real $q$) & imaginary part (bar-odd, $\sinh$, root-of-unity $q$) \\
-\midrule
-\textbf{Neumann–Zagier} & $\mathrm{Vol}(K)$ (hyperbolic) & $\mathrm{CS}(K)$ (Chern–Simons) \\
-\textbf{QOU} & $\mathfrak{E}_{\mathrm{bind}}(K)$ — \textbf{binding / mass} & $\mathfrak{Q}_\beta(K)$ — \textbf{$\beta$-decay} \\
-\bottomrule
-\end{tabular}
-\end{adjustbox}
-
-The mass/binding channel provides the \textbf{volume} (real, $\cosh$) part; the
-decay channel provides the \textbf{Chern–Simons} (imaginary, $\sinh$) part of the
-same $\mathfrak{V}$.
-
-\textbf{Established results, and the fibre-level caveat}
-
-\begin{itemize}
-  \item \textbf{Proved (algebra).} The bar-parity decomposition
-$\tfrac{q+q^{-1}}{2}\pm\allowbreak{}\tfrac{q-q^{-1}}{2} =\allowbreak{} q^{\pm1}$ holds over any
-field. The complex reconstruction $\mathfrak{E}_{\mathrm{bind}}+\allowbreak{}i\,\mathfrak{Q}_\beta
-=\allowbreak{} \mathfrak{V}$ follows from the two projection
-hypotheses.
-  \item \textbf{Proved (classical limit).} The free/factorized projection
-$\chi^\lambda_{\text{free}}$ forms the disjoint-product factorization,
-proven at $q=1$ via Plancherel duality
-(\href{../../meqou-standard-model/mass-theory/block-multiplicativity-v-free.md}{Block-multiplicativity of per-generator $\hat{V}$ on the disjoint Hecke product}).
-The $q$-deformed case remains class-axiomatized (conjectural).
-  \item \textbf{Conjectural (the unification itself).} It is conjectured that the physical binding
-and $\mathfrak{Q}_\beta$ construct the Re/Im of the \textbf{same} $\mathfrak{V}$
-at a single normalization.
-  \item \textbf{Literature.} Geometric complex volumes carry a quantum tower: the quantum
-hyperbolic field theory partition functions $H_N$, whose $N = 1$ member
-coincides with the Cheeger–Chern–Simons invariant and which obey surgery
-formulas for cusped manifolds \cite[§6, Thm. 6.4]{baseilhac-benedetti2007}.
-$\mathfrak{V}$ is only conjecturally such a volume.
-  \item \textbf{Fibre-level caveat (STRICT).} At the \textbf{archimedean / observable}
-level $\mathrm{Im}(q_0)=0$
-: binding and $\mathfrak{Q}_\beta$ both measure
-real numbers. The complex structure is therefore
-\textbf{fibre-level} (pre-$\tau$). $\mathfrak{V}(q)$ provides a complex object in
-the fibre, and $\mathfrak{E}_{\mathrm{bind}}$, $\mathfrak{Q}_\beta$ provide its Re/Im
-\textbf{shadows under different archimedean evaluations} (real-$q$ vs
-root-of-unity). There is no "complex mass" — there is one complex
-fibre object with two real observable shadows, exactly as
-$\mathrm{Vol}$ and $\mathrm{CS}$ are separately real.
-\end{itemize}
-
-\textbf{The open single-$\mathfrak{V}$ assembly and the $\zeta_4$-faithfulness constraint}
-
-The complex-volume model $V_0(z) = \cosh z + i\sinh z$ satisfies the \textbf{$\zeta_4$-partner relation}: $V_0(z +\allowbreak{} i\pi/2) =\allowbreak{} -\cosh z +\allowbreak{} i\sinh z$, exactly negating the bar-even (binding) channel while keeping the bar-odd ($Q_\beta$) channel. The full $\zeta_4$-orbit decomposes the model into exactly the two \textbf{faithful} eigencomponents (trivial and sign isotypes vanish).
-
-\textbf{Constraint on the open assembly:} Any candidate physical assembly $\mathfrak{V}$ must be \textbf{$\zeta_4$-faithful} (supported entirely on the $\pm i$ characters of $\mathbb{Z}_4$). A candidate with a nonzero orbit sum or sign isotype is falsified. This structural consequence forces $\zeta_4^2 = -1$ on the assembly, providing non-degenerate conditional content for the conjecture class.
-
-\textbf{The open Stage-C $\sigma_3$-lift obligation}
-
-The holomorphic tie hypothesis demands that a \textbf{single} Askey-Wilson three-term recurrence carries both the binding (bar-even) and $Q_\beta$ (bar-odd) ladders. This implies the Casoratian $W_k$ of the two ladders maintains a constant sign pattern forced by the recurrence parameters.
-
-\textbf{Constraint on the lift:} The categorical $\sigma_3$-lift $\Lambda \in H_4(q)$ of the decay operator must supply genuine $c_4$ rungs that satisfy this sign constraint. Any valid lift that leads to a sign-incompatible Casoratian $W_3 \le 0$ (given $W_2 > 0$) refutes the one-recurrence identification, serving as a parameter-free kill-test on candidate objects.
-
-\textbf{The S channel through $\Phi_b$ (conditional wiring)}
-
-For a bar-odd decay observable $S(q_0)$, the
-conjecture's decay side takes the concrete form
-$S(q_0) =\allowbreak{} \mathrm{Im}\,\mathfrak{V}\bigl(u(q_0)\bigr)$: the Chern–Simons
-part of the \textbf{deformed} complex volume at the aether deformation
-$u(q_0)$ (log meridian holonomy). The deformed volume itself is a
-theorem for $4_1$ and explicitly computable via Neumann–Zagier; the two
-open inputs — the map $u(q_0)$ and the channel identity — are taken as a
-hypothesis, the deformed-volume channel hypothesis.
-Composed with the argument identification of
-(\href{../../meqou-standard-model/mass-archimedean-realisation/faddeev-function-decay-phase.md}{Faddeev's function and the phase of a decay}),
-three statements are derived from these two hypotheses: the fibre-branch $\Phi_b$ phase at the
-identified argument \textbf{is} the deformed Chern–Simons part; the $\Phi_b$
-readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and \emph{if} $S$ flips
-sign between the anchors, that forces an aether point $q^{*}$
-where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) =\allowbreak{} 0$ — the deformed complex
-volume purely real. This last is \textbf{conditional on a sign change that is
-not established}. This makes precise that $\Phi_b$ touches binding \textbf{only}
-through this channel: remove the deformed-volume channel hypothesis and
-no binding statement about $\Phi_b$ survives. On the open map $u(q_0)$
-itself, the Neumann–Zagier leading-form family laws are proved
-over the corrected harmonic form
-$\mathrm{Im}\,\mathfrak{V}(u) =\allowbreak{} (\sqrt{3}/4)(\mathrm{Re}^2 u -\allowbreak{} \mathrm{Im}^2 u)$
-(cusp modulus $\tau = -i\sqrt{3}$, so the leading coefficient
-$a_2 = i\sqrt{3}/4$ is purely imaginary): all three candidate families —
-fixed-phase ($\mathrm{Re},\mathrm{Im} \propto d$), phase-crossing
-($\mathrm{Re} \propto d$, $\mathrm{Im} \propto d^{2}$), and
-transverse-constant ($\mathrm{Re} \propto d$, $\mathrm{Im}$ anchor-constant),
-with $d = q - q^{*}$ — are \textbf{refuted}: each is even in $d$, hence the same
-sign on both sides of $q^{*}$, so none can produce a sign flip
-of $S$ between the two anchors \emph{were one present}. The surviving
-necessary condition is that $u(q_0)$ must cross the diagonal
-$\vert \mathrm{Re}\,u\vert  =\allowbreak{} \vert \mathrm{Im}\,u\vert $ between the anchors; $u(q_0)$ itself
-stays open. The measured values enter none of these derivations, and the onward
-identification of this channel with the resurgent monodromy datum
-$A_\omega$ is unsupported (no literature; integrality) and not carried.
-
-\textbf{Computational corroboration}
-
-The two channels construct distinct real components of one object: the
-bar-even, binding-like route $E_0\cdot\Delta(\mathrm{tr})$ provides a
-precision-ladder $c_2^{\mathrm{even}} \approx -7.459$,
-whereas the canonical $c_2 = -1$ lives in the bar-odd $\mathrm{tr}_M$
-\textbf{brane-tower} ladder. Two different real $c_2$'s for
-the two parities align with Re/Im components of one complex
-$c_2$.
-
-\textbf{Corollary — one story, and one proof}
-
-Conditional on the unification, the framework's mass/binding chapter and
-its $\beta$-decay chapter form \textbf{one derivation}: compute the complex
-defect $\mathfrak{V}(K)$ once. Its real part yields every binding energy. Its
-imaginary part yields every $Q$-value. The $\mathfrak{Q}_\beta$ residual
-($-43.16\%$ at the $z = q^3/(q^2+1)$ Markov-trace base; $+0.17\%$ under the $z = 1$ coordinate-sum Form A) and the binding $\Delta_\lambda$ gap become the \emph{same} unclosed
-object — the imaginary and real parts of one defect — rather than two
-independent open problems.
-
-\textbf{Proof economy.} A relation proved for $\mathfrak{V}$ over a commutative
-ring $R$ with the \textbf{bar-involution} $\sigma$ (the structural setting —
-\emph{not} $\mathbb{C}$) descends to \textbf{both} the bar-even
-(binding) and bar-odd ($\mathfrak{Q}_\beta$) parts from a single proof,
-because the projections $x \mapsto x\pm\sigma x$ act additively. Two descent
-statements are proved: one ring identity implies both parity identities,
-and a three-term $\mathfrak{V}$-recurrence with a bar-even multiplier $c$,
-$\sigma c = c$, yields the binding and $\mathfrak{Q}_\beta$ recurrences at
-once (the $c_k$-ladder mechanism). The
-$\mathbb{C}$/Re–Im picture forms the archimedean instance ($\sigma=$ complex
-conjugation).
-
-\textbf{Channel recurrences over categorical $R$, and the rotation between them}
-
-The two channels carry explicit three-term recurrences, stated in the same
-generic setting (commutative ring $R$ with bar involution $\sigma$, never
-$\mathbb{R}$ or $\mathbb{C}$; division-free via $\sigma q \cdot q = 1$):
-
-\begin{itemize}
-  \item \textbf{even channel} (compact / binding / continuous $q$-Hermite):
-$H_{n+2} =\allowbreak{} 2x\,H_{n+1} -\allowbreak{} (1 -\allowbreak{} q^{n+1})\,H_n$;
-  \item \textbf{odd channel} (non-compact / $\mathfrak{Q}_\beta$ / $q^{-1}$-Hermite),
-multiplied through by $q^{n+1}$:
-$q^{n+1}\,h_{n+2} =\allowbreak{} 2x\,q^{n+1}\,h_{n+1} +\allowbreak{} (q^{n+1} -\allowbreak{} 1)\,h_n$.
-\end{itemize}
-
-The \textbf{channel rotation} is proved. With a
-formal rotation element $\iota \in R$, $\iota^2 = -1$ (the fibre-level
-stand-in for $i$; the complex unit $i$ is only the archimedean instance downstream
-of $\tau$), a sequence satisfies the odd step at $(q, x)$ \textbf{iff} its
-$\iota$-rotation $n \mapsto \iota^n h_n$ satisfies the even step at the
-bar-conjugated data $(\sigma q, \iota x)$ — the categorical form of the
-Askey/Ismail–Masson identity $h_n(x \mid q) =\allowbreak{} i^{-n} H_n(ix \mid q^{-1})$
-\cite{askey1989qhermite,ismail-masson1994}. Same eigenfunctions, rotated;
-one recurrence, two channels.
-
-The operator ("rotation matrix") statement is split by provability.
-It is proved generically that any eigencolumn of the
-channel tridiagonal operator has orthogonal-polynomial entries. The
-Leonard self-duality that would force those entries into the Askey–Wilson
-family \cite{zhedanov1991,terwilliger2001} remains a conjectural
-hypothesis. The bound $\leftrightarrow$ free
-deformation-path reading (endpoints of one Askey–Wilson family, with the
-$\mathfrak{V}$-ladder riding one bar-even three-term multiplier) is likewise a
-conjectural hypothesis, whose two-channel descent is derived from the
-recurrence descent statement above.
-
-\textbf{Archimedean specialisation.} The measured binding and $Q_\beta$ form the real and imaginary parts $\mathrm{Re}, \mathrm{Im}$ of the complex Bring-surface volume, valued in $\mathbb{R}$ (with $E_0 : \mathbb{R}$). This provides the archimedean readout of the generic complex-volume construction, acknowledged here.
-
-Two further pieces of the operator picture are proved at the free
-endpoint. First, the concrete $AW(3)$ realization: splitting the channel
-tridiagonal operator into lowering, raising, and grading parts $L$, $R$, $Q$
-(the shift-split of multiplication by $2x$ at the $q$-Hermite bottom), the
-Zhedanov algebra degenerates to the $q$-oscillator relations
-\[
-Q R = q\,(R Q), \qquad L Q = q\,(Q L), \qquad L R - R L = (1 - q)\,Q,
-\]
-proved coordinatewise over generic $R$,
-with the eigencolumns of $L + R$ identified with the
-$q$-Hermite three-term rows; the odd channel satisfies the same relations at
-$\sigma q$ by instantiation. Second, the \textbf{Casoratian mechanism} of the
-$W$-sign test: two solutions of one three-term step transport their Casoratian
-by $W' = -B\,W$, and along a bar-even constant-multiplier
-ladder the channel Casoratian is \emph{invariant} — so
-a measured drift of the physical channel Casoratian reads directly as the
-$k$-dependence of the Askey–Wilson coefficient $B_k$.
-\end{conjecture}
-
-\begin{proposition}[{Ito–Terwilliger $q$-tetrahedron algebra $\boxtimes_q$: five-edge $U_q(L(\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality}]
+\phantomsection\label{rem:binding-qbeta-complex-volume}\begin{proposition}[{Ito–Terwilliger $q$-tetrahedron algebra $\boxtimes_q$: five-edge $U_q(L(\mathfrak{sl}_2))$ hinge restriction and Leonard overlap self-duality}]
   \label{prop:q-tetrahedron-algebra-leonard-hinge-bridge}
   \blockannot[compiled]{prop:q-tetrahedron-algebra-leonard-hinge-bridge}{QOU.MassEndomorphism.q_tetrahedron_algebra_leonard_hinge_bridge_full}{meqou-geometry-and-mass/mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md}
-  \uses{conj:binding-qbeta-complex-volume}
+  \uses{rem:binding-qbeta-complex-volume}
 \emph{Let $R$ be a commutative ring and $q \in R^\times$ a unit with Hecke amplitude $h_{\mathrm{A}} := q - q^{-1}$ and symmetric quantum integer $[3]_q := q^2 + 1 + q^{-2}$. An equitable representation of the Ito–Terwilliger $q$-tetrahedron algebra $\boxtimes_q$ in an $R$-algebra $A$ \cite[Def.~6.1]{ito-terwilliger2007}, \cite[Def.~4.1]{ito-rosengren-terwilliger2014} consists of eight standard generators $\{x_{ij} \in A \mid i, j \in \mathbb{Z}_4,\; j -\allowbreak{} i \in \{1, 2\}\}$ satisfying:}
 
 \begin{enumerate}
@@ -19842,7 +20040,7 @@ $k$-dependence of the Askey–Wilson coefficient $B_k$.
 \Upsilon \;=\; q\,x + q^{-1} y + q\,z - q\,xyz
 \]
 \emph{commutes with $x$, $y$, and $z$ \cite[Def.~3.5]{ito-rosengren-terwilliger2014}. Dropping the collapsed sixth spine edge $\{i+1, i+3\}$ across any antipodal hinge $\{i, i+2\}$ restricts every $\boxtimes_q$-representation to a closed five-edge equitable representation of the quantum loop algebra $U_q(L(\mathfrak{sl}_2))$ on the two adjacent faces $[i, i+1, i+2]$ and $[i, i+2, i+3]$ \cite[Prop.~8.3]{ito-terwilliger2007}.}
-  \item \textbf{Evaluation module $\mathbf{V}_1(t)$ and Leonard overlap self-duality:} \emph{For units $t, u \in R^\times$ satisfying $(1 - t)u = 1$, the explicit $2 \times 2$ ($d = 1$) Ito–Rosengren–Terwilliger matrices on $R^2$ satisfy all defining relations of $\boxtimes_q$ together with the evaluation-parameter commutator law $t\,h_{\mathrm{A}}(x_{01} -\allowbreak{} x_{23}) =\allowbreak{} [x_{30}, x_{12}]$ \cite[Prop.~9.2, Lem.~9.4]{ito-rosengren-terwilliger2014}. For the three-term overlap polynomial sequence $p_n(\theta)$ of \hyperref[conj:binding-qbeta-complex-volume]{Complex-volume unification}: (i) if $2 \in R^\times$, the symmetric Chebyshev tridiagonal data $a =\allowbreak{} (1, \tfrac{1}{2}, \tfrac{1}{2}, \dots)$, $b = 0$, $c =\allowbreak{} (0, \tfrac{1}{2}, \tfrac{1}{2}, \dots)$ on the bar-even Laurent locus $\theta_m =\allowbreak{} \tfrac{1}{2}(q^m +\allowbreak{} q^{-m})$ satisfy $p_n(\theta_m) =\allowbreak{} \tfrac{1}{2}(q^{nm} +\allowbreak{} q^{-nm}) =\allowbreak{} p_m(\theta_n)$ unconditionally for all $n, m \in \mathbb{N}$; and (ii) for any rank-$2$ ($d = 1$) $q$-Racah Leonard pair $(A, B) =\allowbreak{} (a\,x_{01} +\allowbreak{} a^{-1} x_{12},\; b\,x_{23} +\allowbreak{} b^{-1} x_{30})$ on $\mathbf{V}_1(t)$ ($t = a b c^{-1}$) \cite[Thm.~16.33, Cor.~16.34]{ito-rosengren-terwilliger2014}, standard row-sum normalization $b_0 + a_0 = \theta_0$, $b^*_0 + a^*_0 = \theta^*_0$ and the cross-ratio identity $a^*_0(\theta_1 -\allowbreak{} b_0) =\allowbreak{} a_0(\theta^*_1 -\allowbreak{} b^*_0)$ give $p_n(\theta_m) = p^*_m(\theta^*_n)$ for all $n, m \in \{0, 1\}$.}
+  \item \textbf{Evaluation module $\mathbf{V}_1(t)$ and Leonard overlap self-duality:} \emph{For units $t, u \in R^\times$ satisfying $(1 - t)u = 1$, the explicit $2 \times 2$ ($d = 1$) Ito–Rosengren–Terwilliger matrices on $R^2$ satisfy all defining relations of $\boxtimes_q$ together with the evaluation-parameter commutator law $t\,h_{\mathrm{A}}(x_{01} -\allowbreak{} x_{23}) =\allowbreak{} [x_{30}, x_{12}]$ \cite[Prop.~9.2, Lem.~9.4]{ito-rosengren-terwilliger2014}. For the three-term overlap polynomial sequence $p_n(\theta)$ of \hyperref[rem:binding-qbeta-complex-volume]{Complex-volume unification}: (i) if $2 \in R^\times$, the symmetric Chebyshev tridiagonal data $a =\allowbreak{} (1, \tfrac{1}{2}, \tfrac{1}{2}, \dots)$, $b = 0$, $c =\allowbreak{} (0, \tfrac{1}{2}, \tfrac{1}{2}, \dots)$ on the bar-even Laurent locus $\theta_m =\allowbreak{} \tfrac{1}{2}(q^m +\allowbreak{} q^{-m})$ satisfy $p_n(\theta_m) =\allowbreak{} \tfrac{1}{2}(q^{nm} +\allowbreak{} q^{-nm}) =\allowbreak{} p_m(\theta_n)$ unconditionally for all $n, m \in \mathbb{N}$; and (ii) for any rank-$2$ ($d = 1$) $q$-Racah Leonard pair $(A, B) =\allowbreak{} (a\,x_{01} +\allowbreak{} a^{-1} x_{12},\; b\,x_{23} +\allowbreak{} b^{-1} x_{30})$ on $\mathbf{V}_1(t)$ ($t = a b c^{-1}$) \cite[Thm.~16.33, Cor.~16.34]{ito-rosengren-terwilliger2014}, standard row-sum normalization $b_0 + a_0 = \theta_0$, $b^*_0 + a^*_0 = \theta^*_0$ and the cross-ratio identity $a^*_0(\theta_1 -\allowbreak{} b_0) =\allowbreak{} a_0(\theta^*_1 -\allowbreak{} b^*_0)$ give $p_n(\theta_m) = p^*_m(\theta^*_n)$ for all $n, m \in \{0, 1\}$.}
 \end{itemize}
 
 \textbf{Scope and zero-fit archimedean evaluation on $K_4$ hinges}
@@ -19883,101 +20081,7 @@ which is manifestly symmetric under $n \leftrightarrow m$. Finally, for $n, m \i
 \end{enumerate}
 \end{proof}
 
-\begin{conjecture}[{Whipple–rotation intertwining: the channel rotation acts on the toroidal family as the degree–order (winding) exchange}]
-  \label{conj:whipple-rotation-intertwining}
-  \blockannot[spec]{conj:whipple-rotation-intertwining}{QOU.MassEndomorphism.WhippleRotationIntertwining}{meqou-geometry-and-mass/mass-endomorphism/whipple-rotation-intertwining.md}
-  \uses{meqou-foundations:prop:hoefsmit-toroidal-ladder-locus}
-\emph{The archimedean shadow of the fibre-level channel rotation
-$(x, q) \mapsto (ix, q^{-1})$ acts on the toroidal channel family
-$P^{\mu}_{\nu - 1/2}(\cosh\eta)\, e^{i\mu\theta} e^{i\nu\varphi}$ as the
-Whipple degree–order exchange: it swaps the two winding gradings
-$(\mu, \nu) \mapsto (\nu, \mu)$ and is involutive on the ladder data.}
-
-\textbf{Established results and open questions}
-
-The following supporting facts are verified:
-
-\begin{itemize}
-  \item the interpolating ladder is bar-even, $[d]_{q^{-1}} = [d]_q$ (exact);
-  \item the Whipple argument exchange $\cosh\eta \leftrightarrow \coth\eta$ is an
-exact involution, and the $\zeta_4$ quarter-period shift
-$\cosh(t + i\pi/2) = i\sinh t$ maps the bar-even to the bar-odd channel;
-  \item numerically at 50 digits, the toroidal pair obeys
-\end{itemize}
-\[
-P^{-\mu}_{\nu-1/2}(\coth a)
-= C(\nu, \mu)\, \sqrt{\sinh a}\;\, Q^{\nu}_{\mu-1/2}(\cosh a),
-\]
-with $a$-independent $C$ whose shift laws
-$C(\nu, \mu+\allowbreak{}1)/C(\nu,\mu) =\allowbreak{} 1/(\nu+\allowbreak{}\mu+\allowbreak{}\tfrac{1}{2})$ and
-$C(\nu+\allowbreak{}1, \mu)/C(\nu,\mu) =\allowbreak{} -1/(\nu+\allowbreak{}\mu+\allowbreak{}\tfrac{1}{2})$ carry a single
-$\Gamma(\nu+\mu+\tfrac{1}{2})$ with an alternating $\nu$-sign
-\cite{whipple1917};
-
-\begin{itemize}
-  \item the constant's full Gamma structure is a symbolic-exact structural
-identity, verified on a grid of points: solving the two shift
-recurrences forces
-$C(\nu,\mu) =\allowbreak{} \sqrt{2/\pi}\;e^{-i\pi\nu}/\Gamma(\nu+\allowbreak{}\mu+\allowbreak{}\tfrac{1}{2})$,
-which matches the direct $60$-digit compute to $\sim 10^{-40}$ across a
-grid of generic non-integer, non-half-integer $(\nu,\mu)$ points;
-  \item the order $\mu = \tfrac{1}{2}$ and the half-integer degree are forced by the
-Hoefsmit mixing structure
-(\href{../../meqou-foundations/braids-and-knots/hoefsmit-toroidal-ladder-locus.md}{the toroidal locus of the Hoefsmit mixing ladder});
-  \item the exchange holds \emph{at the physical forced windings themselves}: at
-$(\mu, \nu) =\allowbreak{} (\tfrac{1}{2}, d -\allowbreak{} \tfrac{1}{2})$ for axial distances $d \in \{2, 3, 4\}$
-(the Hopf case is $d = 2$) the same $\Gamma$-constant identity is exact to
-$\sim 10^{-50}$. The generic grid points avoided the order $\mu = \tfrac{1}{2}$,
-so this is a separate check. The order-ladder factor reproduces
-the mixing numerator $d^2 - 1$ at each $d$. This
-is numerical evidence for the modeling layer, not a proof.
-\end{itemize}
-
-\textbf{Open} is the identification itself: that the channel rotation of the
-Ismail–Masson pair \cite{ismail-masson1994}, the map carrying the bar-even
-recurrence to the bar-odd one, descends to the toroidal family \emph{as} the
-Whipple exchange, i.e. that the two winding oscillations of a bound vortex
-pair are swapped by the aether bar involution. This is stated as
-a primary conjecture: the rotation swaps the two winding
-gradings and is involutive on ladder data.
-
-Two consequences are \emph{derived from} the conjecture (conditional on it):
-
-\begin{itemize}
-  \item the along-loop winding is restored after a double
-rotation, so the winding pair $(\mu, \nu)$ is fixed by $\mathrm{rot}^2$
-(the categorical shadow of the exact $\cosh\eta \leftrightarrow \coth\eta$
-involution);
-  \item the winding-grading map
-$x \mapsto (\mu(x), \nu(x))$ intertwines the channel rotation with the
-coordinate swap: $(\mu(\mathrm{rot}\,x), \nu(\mathrm{rot}\,x)) =\allowbreak{}
-\mathrm{swap}(\mu(x), \nu(x))$. This is the exact discrete shadow of the
-Whipple degree–order exchange $(\mu, \nu) \mapsto (\nu, \mu)$, and a
-consequence of the two swap components of the conjecture.
-\end{itemize}
-
-The archimedean \emph{amplitude} of that exchange is fixed independently of the
-open identification: the grid-verified constant
-$C(\nu,\mu) =\allowbreak{} \sqrt{2/\pi}\,e^{-i\pi\nu}/\Gamma(\nu+\allowbreak{}\mu+\allowbreak{}\tfrac{1}{2})$ above is
-the symbolic-exact shadow the intertwining must carry.
-
-The grading-swap component is moreover \emph{not primitive}: it is
-\textbf{derived} from the even\allowbreak{}$\leftrightarrow$odd channel flip that
-\href{binding-qbeta-complex-volume.md}{prop on the channel rotation}
-proves. A channel-indexed ladder carries the two
-recurrence-channel indices, the rotation that flips them, and a single shared
-winding function $\mathrm{windOf}$; the swap
-$\mathrm{windOf}(\mathrm{evenIdx}(\mathrm{rot}\,x)) =\allowbreak{}
-\mathrm{windOf}(\mathrm{oddIdx}\,x)$ then follows from the flip, not from an
-assumption. This does not close the conjecture: it
-moves the open content off the swap and onto (i) identifying the abstract
-channel flip with the channel-rotation step's $\mathrm{oddStep} \leftrightarrow
-\mathrm{evenStep}$ carry, and (ii) the residual involutivity: the order-2
-Whipple $\cosh\eta \leftrightarrow \coth\eta$ exchange, which is a different map from
-the order-4 $\zeta_4$ recurrence rotation and remains open.
-\end{conjecture}
-
-\begin{proposition}[{Color and the pair coordinates are orthogonal $S_2\times S_3$ factors of the Bring Galois group $S_5$}]
+\phantomsection\label{rem:whipple-rotation-intertwining}\begin{proposition}[{Color and the pair coordinates are orthogonal $S_2\times S_3$ factors of the Bring Galois group $S_5$}]
   \label{prop:color-pair-s5-factorization}
   \blockannot[compiled]{prop:color-pair-s5-factorization}{QOU.MassEndomorphism.colorPairEmbed_injective}{meqou-geometry-and-mass/mass-endomorphism/color-pair-s5-factorization.md}
   \uses{prop:cohomological-embedding, rem:chirality-trefoil}
@@ -22619,7 +22723,7 @@ This section uses \emph{Braids and Knots}.
 
 These notes support the chapter's last four sections: the complex volume, the per-block character closed forms, and the Baer-$*$ chirality pairing. Most give derivations, prior art or physical readings beside the statements they serve, and they say where a reading goes beyond what is proved.
 
-The first group surrounds \hyperref[conj:binding-qbeta-complex-volume]{complex-volume unification}: the polarisation choice in the deformed volume function, the channel rotation in the Askey scheme, the reading of bound against free as a path in the character variety, the proposal that mass, electromagnetic phase and colour grading are modulus, phase and $S_3$ grading of one trace, and the derivation of \hyperref[prop:color-pair-s5-factorization]{the factorisation into colour and pair coordinates}.
+The first group surrounds \hyperref[rem:binding-qbeta-complex-volume]{complex-volume unification}: the polarisation choice in the deformed volume function, the channel rotation in the Askey scheme, the reading of bound against free as a path in the character variety, the proposal that mass, electromagnetic phase and colour grading are modulus, phase and $S_3$ grading of one trace, and the derivation of \hyperref[prop:color-pair-s5-factorization]{the factorisation into colour and pair coordinates}.
 
 The second group supplies the computations behind \hyperref[rem:chi-per-irrep-cyclotomic-closed-forms]{the closed forms}: rational identities in the Macdonald coordinate $u = q^2$, the Hecke-algebra and Markov-trace scaffolding, the derivations of the alternating and two-dimensional characters, a conjectured cyclotomic factor pattern for larger $n$, convergence and truncation of the $\mathfrak{Q}_\beta$ product, and the scope of \hyperref[prop:qbeta-per-block-chi-closed-forms]{the per-block statements} and their comparison at the aether deformation parameter.
 
@@ -26122,7 +26226,7 @@ This section uses \emph{Models of QOUs}, \emph{Lifting and Descent}, \hyperref[c
 
 With a pressure in hand the aether can flow. Polar decomposition of a state separates amplitude from phase, which is the \hyperref[rem:madelung-fluid]{Madelung picture} of a quantum fluid; its quantum potential is the pressure of the previous section. Adding the $q$-Laplacian closes the picture into one evolution law, the \hyperref[def:q-navier-stokes]{$q$-Navier--Stokes system}. Viscosity is not put in by hand: the deformed derivative $d_q$ produces a dissipative term proportional to $q - 1$, and the $q$-integers damp high modes exponentially. The coefficient $\tfrac12(1 - q^{-1})$ comes from one chart. \hyperref[prop:euclidean-cole-hopf-viscosity]{In one dimension, a quantum pressure with the Euclidean sign becomes a viscous term with this coefficient after a shift of the velocity}, but \hyperref[prop:viscosity-half-not-forced]{several conditions one might impose do not single it out}. A microscopic model starts from \hyperref[prop:hecke-crossing-stochastic-tick]{the Hecke crossing as a step of an exclusion process}, and \hyperref[prop:stochastic-carrier-obstructions]{two ways to take that step off the line fail}. In the discrete form of the equation \hyperref[prop:vorticity-as-face-holonomy]{vorticity is a face holonomy}, and \hyperref[prop:harmonic-modes-flat-twist]{on Bring's surface no orthogonal flat twist removes the undamped harmonic modes}.
 
-Vortices are braids in this flow. The \hyperref[prop:two-vortex-channel-algebra]{two-vortex channel algebra} shows that the symmetric and alternating channels of a vortex pair satisfy the Hecke relation, and the $k$-th mode of a filament is an eigenvector of the $q$-Laplacian with eigenvalue $-[k]_q^2$. The \hyperref[prop:kelvin-dispersion-derivation]{$q$-deformed Kelvin-wave model} takes its frequencies and decay rates as hypotheses built on that eigenvalue. In a classical ideal fluid whose pressure depends on the density alone, \hyperref[prop:vortex-lines-move-with-the-fluid]{vortex lines move with the fluid}, so the knot type of a closed vortex line does not change. \hyperref[conj:helicity-conservation]{Conservation of categorical helicity} is conjectural, and the remarks on the acoustic metric, geodesic vortices and the phase equation are readings, not theorems.
+Vortices are braids in this flow. The \hyperref[prop:two-vortex-channel-algebra]{two-vortex channel algebra} shows that the symmetric and alternating channels of a vortex pair satisfy the Hecke relation, and the $k$-th mode of a filament is an eigenvector of the $q$-Laplacian with eigenvalue $-[k]_q^2$. The \hyperref[prop:kelvin-dispersion-derivation]{$q$-deformed Kelvin-wave model} takes its frequencies and decay rates as hypotheses built on that eigenvalue. In a classical ideal fluid whose pressure depends on the density alone, \hyperref[prop:vortex-lines-move-with-the-fluid]{vortex lines move with the fluid}, so the knot type of a closed vortex line does not change. \hyperref[prop:helicity-conservation]{Conservation of categorical helicity} is conjectural, and the remarks on the acoustic metric, geodesic vortices and the phase equation are readings, not theorems.
 
 The section then prepares the regularity question of the next section. The \hyperref[def:qns-unit-layers]{unit layers} fix the two unit systems in which the limit $q \to 1^+$ is taken, and in the physical layer the \hyperref[prop:qns-shell-tail-collapse]{shell-tail collapse} bounds the tail of a discrete shell hierarchy with constants that survive the limit. The two closing remarks collect the cited classical exclusions for discretely self-similar Leray profiles and the truncations of the Leray system, without deriving a profile.
 
@@ -26680,9 +26784,9 @@ For such a field the theorem of Picard and Lindelöf gives, through every point 
 \textbf{Item 4.} Suppose that $\varphi_t(x) = \varphi_t(y)$. Apply item 3 to the set $L = \{x, y\}$ and an interval $J$ that contains $0$ and $t$. Then $\psi_t(x) = \psi_t(y)$, and $\psi_t$ is injective, so $x = y$. The derivative is invertible by the step on volumes.
 \end{proof}
 
-\begin{conjecture}[{Categorical helicity conservation}]
-  \label{conj:helicity-conservation}
-  \blockannot[spec]{conj:helicity-conservation}{QOU.FluidDynamics.helicity_conservation}{meqou-geometry-and-mass/mechanics-of-the-aether/helicity-conservation.md}
+\begin{proposition}[{Categorical helicity conservation}]
+  \label{prop:helicity-conservation}
+  \blockannot[compiled]{prop:helicity-conservation}{QOU.FluidDynamics.HelicityFramedIsotopy.helicity_conserved}{meqou-geometry-and-mass/mechanics-of-the-aether/helicity-conservation.md}
   \uses{rem:braid-fluid, meqou-foundations:prop:closure-unseen-subword, meqou-foundations:prop:alexander-theorem, meqou-foundations:prop:markov-theorem, prop:vortex-lines-move-with-the-fluid}
 Consider a QOU governed by brane fluid velocity $v = \nabla_A S$ and vorticity $\omega =\allowbreak{} \mathrm{curl}_Av =\allowbreak{} \nabla_A \times v$. Define the \textbf{categorical helicity} of a vortex configuration $\{\varrho_1, \ldots, \varrho_n\}$ as
 \[
@@ -26700,7 +26804,7 @@ where $\mathrm{lk}(\varrho_i, \varrho_j) \in \mathbb{Z}$ is the Gauss linking nu
 Then:
 
 \begin{enumerate}
-  \item \textbf{Conservation.} The \hyperref[rem:madelung-fluid]{quantum Euler equation} strictly conserves $\mathcal{H}_q$: $d\mathcal{H}_q/dt = 0$.
+  \item \textbf{Conservation.} As long as the filaments evolve by framed isotopy (no reconnection), the \hyperref[rem:madelung-fluid]{quantum Euler equation} conserves $\mathcal{H}_q$: $d\mathcal{H}_q/dt = 0$ \cite{moreau1961,moffatt1969}.
   \item \textbf{Decomposition.} The categorical helicity resolves into three distinct topological invariants:
 \[
   \mathcal{H}_q
@@ -26715,7 +26819,7 @@ Then:
     \mathrm{lk}(\varrho_i,\varrho_j)
     \Gamma_i^{(q)}\Gamma_j^{(q)}}_{\text{linking}},
 \]
-where $\mathrm{Wr}(\varrho_i)$ and $\mathrm{Tw}(\varrho_i)$ are the classical writhe and twist of the framed filament, obeying the Călugăreanu--White--Fuller relation $\mathrm{Wr} +\allowbreak{} \mathrm{Tw} =\allowbreak{} \mathrm{Lk}$, with $\mathrm{Lk}$ the integer self-linking of the framing. The parameter $q$ enters only through the circulations $\Gamma_i^{(q)}$.
+where $\mathrm{Wr}(\varrho_i)$ and $\mathrm{Tw}(\varrho_i)$ are the classical writhe and twist of the framed filament, obeying the Călugăreanu--White--Fuller relation $\mathrm{Wr} +\allowbreak{} \mathrm{Tw} =\allowbreak{} \mathrm{Lk}$ \cite{calugareanu1961,white1969}, with $\mathrm{Lk}$ the integer self-linking of the framing. The parameter $q$ enters only through the circulations $\Gamma_i^{(q)}$. Reading the circulation of a filament at intensity level $j_i$ as $\Gamma_i^{(q)} = [j_i]_q[j_i + 1]_q$ is an identification, not a consequence of the fluid equations.
   \item \textbf{Jones polynomial refinement.} Classical helicity does not separate knot types. For a single thin tube of flux $\Gamma$ it equals $\Gamma^2(\mathrm{Wr} +\allowbreak{} \mathrm{Tw}) =\allowbreak{} \Gamma^2\,\mathrm{Lk}$, the flux squared times the framing number \cite{moffatt-ricca-helicity}. The value therefore depends on the framing of the tube, not on its knot type: it vanishes exactly for a zero-framed tube, and the unknot and the trefoil both admit zero-framed and non-zero-framed tubes. The Jones polynomial $J_L(q) =\allowbreak{} \mathrm{tr}_M(\rho(\beta_L))$, computed via the Markov trace on the Iwahori--Hecke algebra, acts as an \textbf{invariant of knot type}: it separates knot types that $\mathcal{H}_q$ does not, for instance the unknot and the trefoil.
 \emph{Where the closure enters, and what is conserved.} $J_L$ is a value of the tangle's braid word
 $\beta$ only after the strands are closed: a cup below and a cap above each strand, the return
@@ -26744,7 +26848,7 @@ number, where long orbit segments are closed by short paths whose contribution v
 limit \cite{komendarczyk2008}.
   \item \textbf{Classical limit.} As $q \to 1$, the circulations collapse ($[j]_q[j+1]_q \to j(j+1)$), the linking, writhe and twist are unchanged, and $\mathcal{H}_q$ simplifies to classical Moffatt helicity $H = \int v \cdot \omega\,dV$.
 \end{enumerate}
-\end{conjecture}
+\end{proposition}
 
 \phantomsection\label{rem:madelung-acoustic-metric}\phantomsection\label{rem:geodesic-vortices}\phantomsection\label{rem:hamilton-jacobi-phase}\phantomsection\label{rem:madelung-divisor-topology}\begin{definition}[{Unit layers of the $q$-NS classical limit: aether (vanishing $\nu_q$) and physical ($c_q$-rescaled, $\nu_{\mathrm{phys}} = 1/(2q)$)}]
   \label{def:qns-unit-layers}
@@ -26821,7 +26925,7 @@ This section uses \emph{Lifting and Descent}, \hyperref[chap:q-geometry]{\emph{$
 
 The $q$-Navier--Stokes system of the previous section dissipates for every $q > 1$, and the dissipation vanishes at $q = 1$. This section asks what topology could stand in the way of regularity as $q \to 1^+$, and what can be proved about it. Its answer is an internal invariant, not a proof about the classical three-dimensional equations: the \hyperref[def:ns-obstruction]{NS obstruction class} $\mathrm{NS}(A) =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$, the Euler class of the Reeb bundle on the spectral surface, whose vanishing defines an \hyperref[def:ns-regular-qou]{NS-regular} universe.
 
-The definition needs the observability axiom, so the section first translates that axiom into fluid terms and motivates it independently of Navier--Stokes; the remark on the aether deformation parameter as a $\mathbb{G}_m$-section explains why the class can be followed to $q = 1$. Regularity then becomes a lifting problem through an obstruction tower. The two collision-locus statements are \hyperref[conj:ns-obstruction-tower]{conditional} on named hypotheses, and they show that every surface class restricts to zero on a one-dimensional locus, so the global Euler class is the invariant that remains. For the Descartes universe the \hyperref[thm:ns-singularity-descartes]{Reeb-bundle theorem} proves that the Kummer root levels are exactly $n \in \{1, 2, 3, 6\}$, with $e(\xi) = -6$ a cited topological input; the \hyperref[conj:ns-kummer-specialisation]{Kummer specialisation} is conjectural. The \hyperref[ex:torus-ns-regular]{two-torus} gives the contrast $\chi(A) = 0$, and the \hyperref[prop:reeb-beltrami-regular-flow]{fibre-rotation flow} on $\mathrm{UT}(\Sigma_4)$ proves that the Euler number $-6$ does not force every solution to blow up.
+The definition needs the observability axiom, so the section first translates that axiom into fluid terms and motivates it independently of Navier--Stokes; the remark on the aether deformation parameter as a $\mathbb{G}_m$-section explains why the class can be followed to $q = 1$. Regularity then becomes a lifting problem through an obstruction tower. The two collision-locus statements are \hyperref[rem:ns-obstruction-tower]{conditional} on named hypotheses, and they show that every surface class restricts to zero on a one-dimensional locus, so the global Euler class is the invariant that remains. For the Descartes universe the \hyperref[thm:ns-singularity-descartes]{Reeb-bundle theorem} proves that the Kummer root levels are exactly $n \in \{1, 2, 3, 6\}$, with $e(\xi) = -6$ a cited topological input; the \hyperref[conj:ns-kummer-specialisation]{Kummer specialisation} is conjectural. The \hyperref[ex:torus-ns-regular]{two-torus} gives the contrast $\chi(A) = 0$, and the \hyperref[prop:reeb-beltrami-regular-flow]{fibre-rotation flow} on $\mathrm{UT}(\Sigma_4)$ proves that the Euler number $-6$ does not force every solution to blow up.
 
 The closing part states \hyperref[conj:q-ns-wellposedness]{global regularity of the $q$-deformed system} as a conjecture and sets out its supports: the \hyperref[prop:quantum-peter-weyl]{quantum Peter--Weyl theorem}, a cited result, and the conjectural spectral, nonlinear and Beale--Kato--Majda estimates.
 
@@ -26909,110 +27013,7 @@ Let $(A, \varTheta)$ be a valid quantum universe over a spectral surface $\mathc
 \]
 \end{definition}
 
-\phantomsection\label{rem:ns-classical-formulation}\phantomsection\label{rem:blowup-regularity-as-lifting}\phantomsection\label{rem:blowup-local-cohomology-origin}\begin{conjecture}[{Conditional collision-locus criterion for the NS obstruction tower}]
-  \label{conj:ns-obstruction-tower}
-  \blockannot[spec]{conj:ns-obstruction-tower}{QOU.FluidDynamics.ns_obstruction_tower}{meqou-geometry-and-mass/mechanics-of-the-aether/ns-obstruction-tower.md}
-  \uses{def:ns-regular-qou, prop:core-levi-form}
-\textbf{Proposition (conditional collision-locus criterion;
-"\refterm{ns-obstruction}{NS obstruction} tower").}
-
-Let $(\mathbf{C}, A, \tau)$ be a QOU carrying Euler characteristic $\chi(A)$ and obstruction classes $\kappa_n \in H^2(\mathcal{S}, \mathcal{B})$, and let $\Sigma \subset \mathcal{S}$ be a posited collision locus with restriction map
-\[
-  \mathrm{Obs}_\partial(A)
-  = 
-  \ker\!\left(
-    \bigoplus_{n \geq 0}
-    H^2(\mathcal{S}, \mathcal{B})
-    \xrightarrow{ \mathrm{res}_\Sigma}
-    \bigoplus_{n \geq 0}
-    H^2(\Sigma, \mathcal{B}|_\Sigma)
-  \right).
-\]
-
-Assuming the sufficiency and necessity hypotheses linking singular behaviour to a non-vanishing restricted class, singular behaviour holds if and only if $\mathrm{res}_\Sigma(\kappa_n) \neq\allowbreak{} 0$ for at least one $n$. However, when $\Sigma \subset \mathcal{S}$ is a one-dimensional curve, $H^2(\Sigma, \mathcal{F}) = 0$ for every sheaf $\mathcal{F}$, so $\mathrm{res}_\Sigma(\kappa_n) = 0$ identically for all $n$; the non-degenerate topological invariant of the surface is therefore the global Euler class $\mathrm{NS}(A) =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$ of \hyperref[def:ns-regular-qou]{NS-regular QOU} rather than its curve restriction.
-
-\textbf{Proof and cohomological scope.}
-
-\textbf{(a) Global surface class vs.\textbackslash\{\} tower bands.}
-
-By the theorem on structural properties, the base discrete-band obstruction of the Reeb $\mathrm{U}(1)$-bundle $\xi$ is $\kappa_0 =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$. When $\xi$ is the unit tangent bundle of $\mathcal{S}$, its degree is $\chi(\mathcal{S}) = \chi(A)$. In that case, in the Kummer filtration $1 \to\allowbreak{} \mu_n \to\allowbreak{} \mathrm{U}(1) \xrightarrow{(\cdot)^n} \mathrm{U}(1) \to\allowbreak{} 1$, the $n$-th-root obstruction $\chi(\mathcal{S}) \bmod n \in H^2(\mathcal{S}, \mu_n)$ vanishes if and only if $n \mid \chi(\mathcal{S})$. On a closed complex curve $\mathcal{S}$ (such as Bring's surface $\Sigma_4$), $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) =\allowbreak{} 0$ and $H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}^{\times}) =\allowbreak{} 0$, so sheaf-cohomological jet corrections $\delta_n \in \mathrm{im}\bigl(H^2(\mathcal{S}, \mathcal{O}_{\mathcal{S}}) \to\allowbreak{} H^2(\mathcal{S}, \mathcal{B})\bigr)$ vanish identically.
-
-\textbf{(b) Vanishing on a one-dimensional collision curve.}
-
-Consider the long exact sequence of the pair $(\mathcal{S}, \mathcal{S} \setminus \Sigma)$:
-\[
-  \cdots \to
-  H^1(\mathcal{S} \setminus \Sigma, \mathcal{B})
-  \xrightarrow{\partial}
-  H^2_\Sigma(\mathcal{S}, \mathcal{B})
-   \to 
-  H^2(\mathcal{S}, \mathcal{B})
-  \xrightarrow{ \mathrm{res}_{\mathcal{S}\setminus\Sigma}}
-  H^2(\mathcal{S} \setminus \Sigma, \mathcal{B})
-  \to \cdots
-\]
-
-The sequence restricts to the complement $\mathcal{S} \setminus \Sigma$ (detecting local-cohomology support in $H^2_\Sigma(\mathcal{S}, \mathcal{B})$), whereas the direct restriction $\mathrm{res}_\Sigma \colon H^2(\mathcal{S}, \mathcal{B}) \to\allowbreak{} H^2(\Sigma, \mathcal{B}\vert _\Sigma)$ lands in $H^2(\Sigma, \mathcal{B}\vert _\Sigma) =\allowbreak{} 0$ whenever $\Sigma$ is one-dimensional. Moreover, on a closed oriented surface $H^2_{\{p\}}(\mathcal{S}, \mathbb{Z}) \to\allowbreak{} H^2(\mathcal{S}, \mathbb{Z})$ is an isomorphism for every point $p$, so $e(\xi)$ alone does not single out a preferred curve $\Sigma$.
-
-\textbf{(c) Local cohomology at an intersection point.}
-
-Evaluating the \hyperref[def:local-cohomology-group]{local cohomology} at $p \in \Sigma$ gives $H^1_{\mathfrak{m}_p}(A) =\allowbreak{} R^1\Gamma_{\mathfrak{m}_p}(A)$; in the two-filament model where each filament carries $V_{1/2}$ of $\mathrm{SU}_q(2)$, the local fibre at $p$ is $V_{1/2}^{(1)} \oplus V_{1/2}^{(2)}$.
-
-\textbf{(d) Levi scalar on a three-dimensional flow domain.}
-
-By the \hyperref[prop:core-levi-form]{core Levi form}, the Levi datum of the vorticity plane field in three dimensions is the single scalar $\xi\cdot\mathrm{curl}\,\xi$ rather than a pair of core-aspect-ratio eigenvalues, and no bridge from $\xi\cdot\mathrm{curl}\,\xi$ to $H^1_{\mathfrak{m}_p}(A)$ is established.
-
-\textbf{(e) Consequence for the Descartes surface.}
-
-On Bring's surface $\Sigma_4$ ($\chi(\Sigma_4) = -6$), the global surface invariant is $e(\xi) =\allowbreak{} -6 \in H^2(\Sigma_4, \mathbb{Z})$, while for every one-dimensional locus $\Sigma \subset \Sigma_4$ both $e(\xi)\vert _\Sigma = 0$ and $\delta_n\vert _\Sigma = 0$ in $H^2(\Sigma, \cdot) = 0$. The conditional equivalence therefore reduces to two false predicates unless the target group is replaced by a global or relative cohomology group. $\square$
-\end{conjecture}
-
-\phantomsection\label{rem:ns-obstruction-tower-summary}\begin{conjecture}[{Conditional decomposition of local Euler-index and jet-divergence terms at a collision locus}]
-  \label{conj:ns-obstruction-computation}
-  \blockannot[spec]{conj:ns-obstruction-computation}{QOU.FluidDynamics.ns_obstruction_computation}{meqou-geometry-and-mass/mechanics-of-the-aether/ns-obstruction-computation.md}
-  \uses{conj:ns-obstruction-tower}
-Let $(\mathbf{C}, A, \tau)$ be the Descartes universe over Bring's surface $\Sigma_4$ of genus $4$ with $\chi_{\mathrm{eu}}(M_0) = -6$, and consider an anti-parallel vortex pair of linking number $\mathrm{lk}$ meeting along a one-dimensional locus $\Sigma \subset \Sigma_4$ at a point $p \in \Sigma$. Under the four directional hypotheses linking a local Euler-index datum $e(\xi)\vert _p$ to a zero of the Reeb section at $p$ and linking a per-jet datum $\delta_n\vert _\Sigma$ ($n \geq 1$) to divergence of the $n$-th velocity jet on $\Sigma$, one has the formal equivalences:
-
-\begin{enumerate}
-  \item $\mathrm{lk} \cdot e(\xi)\vert _p \neq\allowbreak{} 0$ if and only if the chosen Reeb section vanishes at $p$;
-  \item for every $n \geq 1$, $\delta_n\vert _\Sigma \neq 0$ if and only if the $n$-th velocity jet diverges on $\Sigma$.
-\end{enumerate}
-
-On Bring's surface $\Sigma_4$ itself, however, these local data do not assemble into a non-zero sheaf-cohomological restriction $\kappa_n\vert _\Sigma \in H^2(\Sigma, \mathcal{B}\vert _\Sigma)$: every restriction to the one-dimensional locus $\Sigma$ vanishes identically because $H^2(\Sigma, \cdot) = 0$, while the global Reeb Euler class is $e(\xi) =\allowbreak{} -6 \in H^2(\Sigma_4, \mathbb{Z})$ (\hyperref[def:ns-regular-qou]{NS-regular QOU}).
-
-\textbf{Proof and geometric scope.}
-
-\textbf{(a) Global Euler class vs.\textbackslash\{\} point excision.}
-
-The global Euler class $e(\xi) \in H^2(\Sigma_4, \mathbb{Z}) \cong\allowbreak{} \mathbb{Z}$ of the Reeb $\mathrm{U}(1)$-bundle satisfies $\deg e(\xi) =\allowbreak{} \chi_{\mathrm{eu}}(M_0) =\allowbreak{} -6$. Restricting directly to the one-dimensional curve $\Sigma$ gives $e(\xi)\vert _\Sigma =\allowbreak{} 0 \in H^2(\Sigma, \mathbb{Z}) =\allowbreak{} 0$. Excision around an isolated point $p \in \Sigma_4$ gives
-\[
-  H^2_{\{p\}}(\Sigma_4, \mathbb{Z})
-   \cong 
-  H^2(D^2, S^1; \mathbb{Z})
-   \cong 
-  \mathbb{Z},
-\]
-and by Poincaré--Hopf the local indices $\mathrm{ind}_p(s) \in \mathbb{Z}$ of any section $s$ with isolated zeros sum to $\sum_p \mathrm{ind}_p(s) = -6$. Topology forces $s$ to vanish somewhere on $\Sigma_4$, though a finite zero set can be isotoped off any given one-dimensional curve $\Sigma$, so whether a flow-adapted section vanishes on $\Sigma$ is an open analytical question rather than a topological consequence of $\chi(\Sigma_4) = -6$.
-
-\textbf{(b) Pointwise Biot--Savart jet growth vs.\textbackslash\{\} sheaf cohomology.}
-
-By Euler characteristic stability, the surface Euler characteristic $\chi = -6$ is independent of jet level $n$. Under a self-similar filament-approach ansatz $d \sim (T^* - t)^{1/2}$ with Biot--Savart profile $v \sim \Gamma/(2\pi d)$, the pointwise $(n+1)$-jet magnitude scales as
-\[
-  |j^n v|_\Sigma
-   \sim 
-  \frac{\Gamma}{d^{n+1}}
-   \sim 
-  \frac{1}{(T^* - t)^{(n+1)/2}}.
-\]
-
-This scaling describes a pointwise analytic norm conditional on $d \to 0$, whereas the sheaf-cohomological jet group $H^2(\Sigma_4, \mathcal{O}_{\Sigma_4}) =\allowbreak{} 0$ vanishes identically on the complex curve $\Sigma_4$, so no non-zero cohomology class $\delta_n \in H^2(\Sigma_4, \mathcal{O}_{\Sigma_4})$ arises.
-
-\textbf{(c) Consequence.}
-
-The formal conjunction of (1) and (2) follows immediately from the paired directional hypotheses, while in sheaf cohomology on $\Sigma_4$ the global invariant is $\mathrm{NS}(A) =\allowbreak{} e(\xi) =\allowbreak{} -6 \in H^2(\Sigma_4, \mathbb{Z})$ and the curve restriction $\kappa_n\vert _\Sigma \in H^2(\Sigma, \cdot) =\allowbreak{} 0$ vanishes for every $n$. $\square$
-\end{conjecture}
-
-\phantomsection\label{rem:ns-obstruction-computation-asymptotic}\phantomsection\label{rem:ns-obstruction-computation-interpretation}\phantomsection\label{rem:ns-singularity-descartes-interpretation}\begin{proof}[{Proof of Topology of the Reeb bundle of the Descartes universe}]
+\phantomsection\label{rem:ns-classical-formulation}\phantomsection\label{rem:blowup-regularity-as-lifting}\phantomsection\label{rem:blowup-local-cohomology-origin}\phantomsection\label{rem:ns-obstruction-tower}\phantomsection\label{rem:ns-obstruction-tower-summary}\phantomsection\label{rem:ns-obstruction-computation}\phantomsection\label{rem:ns-obstruction-computation-asymptotic}\phantomsection\label{rem:ns-obstruction-computation-interpretation}\phantomsection\label{rem:ns-singularity-descartes-interpretation}\begin{proof}[{Proof of Topology of the Reeb bundle of the Descartes universe}]
   \label{prf:ns-singularity-descartes}
   \blockannot[drafted]{prf:ns-singularity-descartes}{}{meqou-geometry-and-mass/mechanics-of-the-aether/ns-singularity-descartes-proof.md}
   \uses{thm:ns-singularity-descartes}
@@ -27047,7 +27048,7 @@ Item 3: $\Sigma$ has dimension $1$, so $H^2(\Sigma, M) = 0$ for every coefficien
 \begin{conjecture}[{Kummer specialisation: the NS obstruction survives $q = 1$ for $\gcd(\chi(A), n) \neq n$}]
   \label{conj:ns-kummer-specialisation}
   \blockannot[drafted]{conj:ns-kummer-specialisation}{QOU.FluidDynamics.ns_kummer_specialisation}{meqou-geometry-and-mass/mechanics-of-the-aether/ns-kummer-specialisation.md}
-  \uses{meqou-foundations:thm:qu-to-qou, lem:bring-cone-reeb-quaternionic-twist, meqou-foundations:def:reeb-bundle, rem:aether-gm-torsion, conj:ns-obstruction-computation, thm:ns-singularity-descartes}
+  \uses{meqou-foundations:thm:qu-to-qou, lem:bring-cone-reeb-quaternionic-twist, meqou-foundations:def:reeb-bundle, rem:aether-gm-torsion, rem:ns-obstruction-computation, thm:ns-singularity-descartes}
 Let $(\mathbf{C}, A, \tau)$ be a QOU whose Reeb bundle $\xi$ over the closed surface $\mathcal{S}$ has class $[\xi] \in H^1(\mathcal{S}, \mathbb{G}_m)$ and first obstruction $\kappa_0 =\allowbreak{} c_1(\xi) =\allowbreak{} e(\xi) \in H^2(\mathcal{S}, \mathbb{Z})$, and suppose $\xi$ is the unit tangent bundle of $\mathcal{S}$. Then $\kappa_0[\mathcal{S}] =\allowbreak{} \chi_{\mathrm{eu}}(\mathcal{S})$ by Poincaré--Hopf (structural properties of a QOU, item 2). The hypothesis is not supplied by the Reeb bundle $\mathcal{R}_p$, which is the Hopf fibration over the fibre $\mathcal{S}_p \cong S^2$ with Euler number $-1$. For the Descartes universe it holds for the link of the canonical cone over Bring's curve, $UT(\Sigma_4)$, with Euler number $-6$ (\hyperref[lem:bring-cone-reeb-quaternionic-twist]{the cone link}). The integer that controls the Kummer tower is therefore $\chi_{\mathrm{eu}}(\mathcal{S})$, a topological Euler characteristic, and not the categorical trace $\mathrm{tr}(\mathrm{id}_A)$ (\hyperref[rem:three-euler-characteristics]{the three Euler characteristics}).
 
 For any integer $n \geq 1$, the Kummer exact sequence
@@ -29054,7 +29055,7 @@ Classical limit & may fail in independent ways & controlled by Kummer divisibili
 \begin{definition}[{Skein resolution obstruction $\kappa_c^{\mathrm{comp}}(L, q)$}]
   \label{def:skein-resolution-obstruction}
   \blockannot[compiled]{def:skein-resolution-obstruction}{QOU.SkeinResolutionObstruction}{meqou-geometry-and-mass/mechanics-of-the-aether/skein-resolution-obstruction.md}
-  \uses{conj:wigner-axiom, conj:qou-obstruction-reduction, meqou-foundations:rem:kummer-filtration-obstruction, conj:ns-obstruction-tower}
+  \uses{conj:wigner-axiom, conj:qou-obstruction-reduction, meqou-foundations:rem:kummer-filtration-obstruction, rem:ns-obstruction-tower}
 The Skein resolution obstruction provides a fourth evaluation of the universal obstruction class. Its existence as a single class rests on the \hyperref[conj:wigner-axiom]{Wigner–Euler conjecture}: the classical-limit obstruction space is one-dimensional, $HH^2 \cong k$, spanned by a class $w(A)$ whose archimedean image is the Euler class of the base, so that its integral over the base curve is $\chi_{\mathrm{eu}}(M_0)$. Everything in this block is conditional on that axiom. It measures whether the degree-$0$ link polynomial $P_L(q)$ can be extracted from the resolution tree in polynomial depth.
 
 Let $L = \hat{\beta}$ be a link with $c$ crossings, and let $\mathcal{R}(L)$ be its Skein resolution tree. The \textbf{\defterm{skein-resolution-obstruction}{Skein resolution obstruction}} is the restriction of the universal class to the resolution tree:
@@ -30264,7 +30265,7 @@ This section uses \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the
 
 Classical fluids show discrete vortex modes but continuous vortex intensity. This section collects what the $q$-deformation says about intensity, on the filaments whose scattering \hyperref[sec:q-navier-stokes-vortex-channels]{the previous section} describes. Two statements are proved, the spectrum of the filament $q$-Laplacian and the intensity levels; the rest are conjectures or physical readings.
 
-A comparison remark and table set four classical mechanisms for discrete modes against the $q$-deformed one, which names the gap the section addresses. \hyperref[prop:vortex-filament-q-laplacian]{A proposition} takes the $q$-Laplacian on a filament to be the square of the $q$-Euler operator and proves that its modes $z^{\pm k}$ have the discrete eigenvalues $[k]_q^2\,\hbar_q / L_q^2$. The central statement concerns intensity. \hyperref[def:vortex-q-rotor]{A definition} takes the energy of a vortex to be the $q$-rotor, a multiple of the $q$-Casimir element, and \hyperref[prop:discrete-vortex-spectrum]{the discrete vortex spectrum} proves that its levels, indexed by the spin $j$ of the holonomy, are proportional to $[j]_q[j+1]_q$, with neighbouring levels a multiple of $[2j+2]_q$ apart. A remark reads these levels as fluid-dynamical orbitals. Helicity is treated by reading: \hyperref[conj:helicity-conservation]{categorical helicity conservation}, stated in \emph{Mechanics of the Aether}, appears here as conservation of a topological charge under smooth inviscid flow. The closing remark describes reconnection as surgery on the divisor where the amplitude vanishes, which smooth Euler flow forbids and viscous flow allows.
+A comparison remark and table set four classical mechanisms for discrete modes against the $q$-deformed one, which names the gap the section addresses. \hyperref[prop:vortex-filament-q-laplacian]{A proposition} takes the $q$-Laplacian on a filament to be the square of the $q$-Euler operator and proves that its modes $z^{\pm k}$ have the discrete eigenvalues $[k]_q^2\,\hbar_q / L_q^2$. The central statement concerns intensity. \hyperref[def:vortex-q-rotor]{A definition} takes the energy of a vortex to be the $q$-rotor, a multiple of the $q$-Casimir element, and \hyperref[prop:discrete-vortex-spectrum]{the discrete vortex spectrum} proves that its levels, indexed by the spin $j$ of the holonomy, are proportional to $[j]_q[j+1]_q$, with neighbouring levels a multiple of $[2j+2]_q$ apart. A remark reads these levels as fluid-dynamical orbitals. Helicity is treated by reading: \hyperref[prop:helicity-conservation]{categorical helicity conservation}, stated in \emph{Mechanics of the Aether}, appears here as conservation of a topological charge under smooth inviscid flow. The closing remark describes reconnection as surgery on the divisor where the amplitude vanishes, which smooth Euler flow forbids and viscous flow allows.
 
 Throughout, $q > 1$ and $\varrho$ denotes a stable vortex filament in the brane fluid.
 
@@ -31729,12 +31730,6 @@ S.~Arora and B.~Barak.
 \newblock {\em {Computational Complexity: A Modern Approach}}.
 \newblock Cambridge University Press, 2009.
 
-\bibitem{askey1989qhermite}
-Richard Askey.
-\newblock {Continuous q-Hermite polynomials when q > 1}.
-\newblock In {\em q-Series and Partitions (IMA Volumes in Mathematics and Its
-  Applications 18)}, pages 151--158. Springer, 1989.
-
 \bibitem{baez-schreiber2007}
 John~C. Baez and Urs Schreiber.
 \newblock {Higher gauge theory}.
@@ -31765,11 +31760,6 @@ Adh{\'{e}}mar Barr{\'{e}}~de Saint-Venant.
 John~W. Barrett and Bruce~W. Westbury.
 \newblock {Spherical categories}.
 \newblock {\em Advances in Mathematics}, 143(2):357--375, 1999.
-
-\bibitem{baseilhac-benedetti2007}
-St{\'{e}}phane Baseilhac and Riccardo Benedetti.
-\newblock {Quantum hyperbolic geometry}.
-\newblock {\em Algebraic \& Geometric Topology}, 7(2):845--917, 2007.
 
 \bibitem{beem-dimofte-pasquetti2014}
 Christopher Beem, Tudor Dimofte, and Sara Pasquetti.
@@ -32079,11 +32069,25 @@ E.~B. Curtis, D.~Ingerman, and J.~A. Morrow.
 \newblock {Circular planar graphs and resistor networks}.
 \newblock {\em Linear Algebra and its Applications}, 283:115--150, 1998.
 
+\bibitem{calugareanu1961}
+G.~Călugăreanu.
+\newblock {Sur les classes d'isotopie des nœuds tridimensionnels et leurs
+  invariants}.
+\newblock {\em Czechoslovak Mathematical Journal}, 11(4):588--625, 1961.
+
 \bibitem{dandrea-martinetti2010}
 Francesco D'Andrea and Pierre Martinetti.
 \newblock {A view on optimal transport from noncommutative geometry}.
 \newblock {\em Symmetry, Integrability and Geometry: Methods and Applications},
   6:057, 2010.
+
+\bibitem{deligne2007-st}
+Pierre Deligne.
+\newblock {La cat{\'{e}}gorie des repr{\'{e}}sentations du groupe
+  sym{\'{e}}trique $S_t$, lorsque $t$ n'est pas un entier naturel}.
+\newblock In {\em Algebraic Groups and Homogeneous Spaces (TIFR Studies in
+  Mathematics)}, pages 209--273. Tata Institute of Fundamental Research /
+  Narosa, 2007.
 
 \bibitem{deligne-mumford1969}
 Pierre Deligne and David Mumford.
@@ -32562,6 +32566,11 @@ Brian Hartwig and Paul Terwilliger.
   $\mathfrak{sl}_2$ loop algebra}.
 \newblock {\em Journal of Algebra}, 308(2):840--863, 2007.
 
+\bibitem{hatcher2002}
+Allen Hatcher.
+\newblock {\em {Algebraic Topology}}.
+\newblock Cambridge University Press, 2002.
+
 \bibitem{haxel-jensen-suess1949}
 Otto Haxel, J.~Hans~D. Jensen, and Hans~E. Suess.
 \newblock {On the ``magic numbers'' in nuclear structure}.
@@ -32622,13 +32631,6 @@ Ayumu Inoue and Yuichi Kabaya.
 Bruno Iochum, Thomas Krajewski, and Pierre Martinetti.
 \newblock {Distances in finite spaces from noncommutative geometry}.
 \newblock {\em Journal of Geometry and Physics}, 37(1-2):100--125, 2001.
-
-\bibitem{ismail-masson1994}
-Mourad E.~H. Ismail and David~R. Masson.
-\newblock {q-Hermite polynomials, biorthogonal rational functions, and q-beta
-  integrals}.
-\newblock {\em Transactions of the American Mathematical Society},
-  346(1):63--116, 1994.
 
 \bibitem{ito-rosengren-terwilliger2014}
 Tatsuro Ito, Hjalmar Rosengren, and Paul Terwilliger.
@@ -33075,6 +33077,17 @@ H.~K. Moffatt and Renzo~L. Ricca.
 \newblock {\em Proceedings of the Royal Society of London. Series A:
   Mathematical and Physical Sciences}, 439(1906):411--429, 1992.
 
+\bibitem{moffatt1969}
+H.~Keith Moffatt.
+\newblock {The degree of knottedness of tangled vortex lines}.
+\newblock {\em Journal of Fluid Mechanics}, 35(1):117--129, 1969.
+
+\bibitem{moreau1961}
+Jean-Jacques Moreau.
+\newblock {Constantes d'un îlot tourbillonnaire en fluide parfait barotrope}.
+\newblock {\em Comptes Rendus hebdomadaires des s{\'{e}}ances de
+  l'Acad{\'{e}}mie des Sciences}, 252:2810--2812, 1961.
+
 \bibitem{morton1995}
 Hugh~R. Morton.
 \newblock {The coloured Jones function and Alexander polynomial for torus
@@ -33135,6 +33148,12 @@ G.~E. Murphy.
 \newblock {On the representation theory of the symmetric groups and associated
   Hecke algebras}.
 \newblock {\em Journal of Algebra}, 152(2):492--513, 1992.
+
+\bibitem{nahm2007}
+Werner Nahm.
+\newblock {Conformal Field Theory and Torsion Elements of the Bloch Group}.
+\newblock In {\em Frontiers in Number Theory, Physics, and Geometry II}, pages
+  67--132. Springer, 2007.
 
 \bibitem{neshveyev-tuset2010-autoequivalences}
 Sergey Neshveyev and Lars Tuset.
@@ -33622,12 +33641,10 @@ Hermann Weyl.
 \newblock {Repartición de corriente en una red conductora}.
 \newblock {\em Revista Matem{\'{a}}tica Hispano-Americana}, 5:153--164, 1923.
 
-\bibitem{whipple1917}
-Francis J.~W. Whipple.
-\newblock {A symmetrical relation between Legendre's functions with parameters
-  cosh α and coth α}.
-\newblock {\em Proceedings of the London Mathematical Society},
-  s2-16(1):301--314, 1917.
+\bibitem{white1969}
+James~H. White.
+\newblock {Self-Linking and the Gauss Integral in Higher Dimensions}.
+\newblock {\em American Journal of Mathematics}, 91(3):693--728, 1969.
 
 \bibitem{widom1963}
 B.~Widom.
