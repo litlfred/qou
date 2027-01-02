@@ -9,7 +9,7 @@ tags:
     - result-completeness
     - lean
 created_at: 2026-12-08T00:29:57Z
-updated_at: 2026-12-27T00:51:11Z
+updated_at: 2027-01-02T16:29:07Z
 parent: qou-u3jb
 ---
 
@@ -29,3 +29,5 @@ Proved; waits on the owner's card in that thread, and no PR is open yet. An inst
 
 ## 2026-12-27 00:51Z
 PR litlfred/qou#20306.
+
+2027-01-02: Proposal only, no page changed (same branch, audit docs/audits/2027-01-02-thirty-strands-and-instanton.md, section 2): the cylinder over a Hopf algebra, the trivial bundle, and the star that sends 2T theta to d theta on invariant forms. The field s w omega is then self-dual (Lean CompactQuantumMetrics.MaurerCartanInstanton). Caveat: the star is only left-linear for q^2 != 1, so self-duality need not survive gauge transformations. Prior art not yet on the page: Fiore, hep-th/0603138. Thread 'Settle the foundations and Bring conjectures'.
