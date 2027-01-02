@@ -19,4 +19,20 @@ Page: braids-and-knots/bar-involution-c5-algebraic-identities.
 
 ## Done when
 - [ ] One Lean theorem states the corrected claims.
-- [ ] Second reading; owner card (wording changes); merged.
+- [ ] Second reading (read 2027-01-02 at dead94eb323c, one clause open); owner card (wording changes); merged.
+
+## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
+
+Read at dead94eb323c: `rem:bar-involution-c5-algebraic-identities` against `half_step_identities_every_item`.
+
+Agree. The factorisation of `h`; the coupling, where I checked the eight scalar equations by hand; `b c = 1 - 1/[2]^2` and the converse; `c_5` and its value
+`-5/4` at `q = 1`; the solution of the weight equations. The step "not 1/z" is correct in the new wording with `u > 0` and `u^2 = q`: the equation is
+`u^7 + u^5 - u^4 - 1 = 0`, the factorisation is right, and `u = 1` is the same as `q = 1`. Only the page changed here, not the Lean file.
+
+One clause is open. The page says that the Markov trace is `y3 chi(3) + y21 chi(2,1) + y111 chi(1^3)`. The theorem has four equations whose
+coefficients are the values of the characters on `1`, `s0`, `s0 s1`, `s0 s1 s0`, but it does not say that they are values of characters. Please state the item
+with the characters: the two homomorphisms `s_i -> q` and `s_i -> -q^-1` and the trace of the two-dimensional representation, as an equality of linear
+functionals on `H_3(q)`.
+
+How it was checked: the theorem compiles here on Lean 4.24 in the version before the port (commit 409ce42ff3) and uses only `propext`,
+`Classical.choice`, `Quot.sound`. Its statement is the same at dead94eb323c; I compared the texts. I did not compile the Lean 4.35 version.

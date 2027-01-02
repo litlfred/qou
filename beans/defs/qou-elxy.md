@@ -19,7 +19,7 @@ Page: rigid-dualizing-brings.
 
 ## Done when
 - [ ] Each page has one Lean theorem that states all of its claims.
-- [ ] Second reading (read 2026-12-29 at 8960d86265e6, two clauses open); owner card (wording changes); merged.
+- [ ] Second reading (signed 2027-01-02 at dead94eb323c); owner card (wording changes); merged.
 
 ## Second reading, 2026-12-28 (thread "Prove cited formal-group results in Lean")
 
@@ -39,3 +39,9 @@ Clause 2, statements on the page that are not in the named theorem. (a) For all 
 isomorphisms `A_s -> A_t` are the right multiplications by units `w` with `s^-1(z) w = w t^-1(z)`; `canon_iso_iff` has only when one exists. (c) `nu^2` is the
 identity for `q^4 = 1`; it is the third item of `canon_iso_inverse_iff`. (d) For `q = 1` the three one-forms and their product are left invariant.
 Please add these to `small_cases_every_item`.
+
+Settled at dead94eb323c. Clause 1: the page states the condition of finite injective dimension, for its first sentence only. Clause 2:
+`small_cases_every_item` has the map `x @ y -> x s^-1(y)` for all `s`, `t` and every algebra, the isomorphisms as right multiplications by units,
+`nu^2 = id` exactly for `q^4 = 1`, and the left invariance of the three one-forms and of their product.
+How it was checked: the theorem compiles here on Lean 4.24 in the version before the port (commit 887061bd1bf9) and uses only `propext`,
+`Classical.choice`, `Quot.sound`. Its statement is the same at dead94eb323c; I compared the texts. I did not compile the Lean 4.35 version.
