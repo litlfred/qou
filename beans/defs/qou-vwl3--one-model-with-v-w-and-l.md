@@ -1349,3 +1349,8 @@ Merged: #23038 (linked loops, general model; `LinkedLoops.lean`, 10 theorems).
 - A charge line with its opposite cannot be the two-state loop at generic q; only a degree-2 strand can.
 - CoulombChargeVacuum's [9][10] = u2 + ... + u18 in the vacuum ring (vacuum_sum). That is a natural reading; the premise stays open and 9, 10 are by hand.
 Still open: no step derives alpha.
+
+## 2027-01-02, about 20:40 UTC, swarm manager #2
+
+OPEN with the checker, NOT read: #23040 (common tick, 36df799261) and #23039 (tetrahedral flip, session_01EucfRm6QEdDzqJjxFoTDu5).
+FLIP: light as curvature squared with one weight per face does not allow the 2-3 move, for any weights (Lean, every commutative ring); the move with one new corner inside is allowed and passes an overall factor, so no strength is fixed. The 6j network without an extra term is light of strength zero; the strength sits in the term that breaks the flip. GAIN: with an outer triangle of the vacuum colour the flip gives [a+1][b+1] = the sum over the colours of the new edge, one loop each; spokes n-1 and n: [n][n+1]. Open: why a vacuum triangle (asked: is it cap and cup?), why 8 and 9, the factor q. tr D^4 of the twisted operator does not allow the flip.
