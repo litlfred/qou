@@ -19,18 +19,18 @@ Follows `2027-01-02-ten-edges-of-two-joined-tetrahedra.md` (answer there: select
 
 ## 2. Answer
 
-**Equal numbers only.** The counts agree exactly at degrees 2 and 3, and that is a true fact of counting. But no map from the walk to the knot was found, and the natural ones are excluded.
+**Equal numbers only.** The counts agree exactly at degrees 2 and 3, and that is a true fact of counting. But no map from the walk to the knot was found, and the ones listed in section 4 are excluded.
 
 | rule | outcome |
 |---|---|
 | K1 one crossing per edge | **fails**: on no page that I found |
-| K2 a map | **fails**: the natural maps are excluded (section 4) |
+| K2 a map | **fails**: the maps listed in section 4 are excluded |
 | K3 general degrees | the counts agree **only** for degrees 2 and 3 |
 | K4 the product | **fails**: one move gives a ratio or a difference |
 | K5 the base `q` | **fails** under the premise of one scale; free without it |
 | K6 which knot to which strand | the figure and the pages say the opposite |
-| K7 weights on edges | **refuted**, if the other edges keep their weights |
-| K7 weights on corners | cancel, if each corner has its own factor; the rest is open |
+| K7 weights on edges | **refuted**, also if the other edges change theirs |
+| K7 weights on corners | no help, if each corner has its own factor; the rest is open |
 | K7 weights on tetrahedra | **not refuted**: there is a counterexample, but it gives no strength |
 
 ## 3. What is right in the picture (K3)
@@ -46,7 +46,7 @@ For every knot drawn as a positive braid, crossings = strands + 2·genus − 1. 
 
 **For general degrees it is an accident of (2, 3).** Take `d = 2` and any `e`, with the knots T(2, e²) and T(e, e + 2).
 - First row: `e(e+3)/2 = e²` holds only for `e = 3`.
-- Second row: `(e+2)(e+1)/2 = (e−1)(e+2)` holds only for `e = 3`.
+- Second row: `(e+2)(e+1)/2 = (e−1)(e+2)` holds only for `e = 3`. (The left side is right for `e ≥ 3`. For `e = 2` the edge `WW` is missing, and it is 5 against 4.)
 
 For `d ≥ 3` both rows have all edges. For all degrees from 2 to 29 the script finds only (2, 3). Other ways to continue the knots to general degrees are possible. None is on a page.
 
@@ -65,9 +65,16 @@ For `d ≥ 3` both rows have all edges. For all degrees from 2 to 29 the script 
 
 So no such map keeps "which strands meet at this crossing". **Excluded.**
 
+**Strand = corner, crossing = edge.** An edge is a pair of corners, and a crossing is a pair of strands. So this is the most natural map of all (named by the second reader). Five strands, and each pair crosses once: that gives exactly 10 crossings, and 9 without `VV`. It *does* keep which strands meet. But the braid is not one of the two knots:
+- *10 crossings:* the only such braid reverses all strands. Its closure has 3 components. T(3,5) has one.
+- *9 crossings:* there are four such braids. All their closures have 2 components. T(2,9) has one.
+- Also by the formula of section 3: a positive braid on five strands that closes to a knot of genus 4 has 5 + 8 − 1 = 12 crossings.
+
+So the figure gives a braid with 10 and with 9 crossings, but not these knots. **Excluded for the knots.** The count itself is followed up in a separate note on pairs of strands (#22972).
+
 **The standard link of a planar graph.** It has one crossing for each edge, so it is the natural candidate. The figure with 9 edges is planar. Its alternating link has determinant 75, the number of spanning trees. T(2,9) has determinant 9. A drawing of T(2,9) with 9 crossings is always alternating (Kauffman, Murasugi, Thistlethwaite). So its graph has 9 spanning trees and not 75, and no choice of signs helps. **Excluded.** The figure with 10 edges is the complete graph on 5 corners, which is not planar. So it has no such link in the plane.
 
-**Symmetry.** T(2,9) as a braid has a turn of order 9 that moves all crossings in one cycle. The figure with 9 edges has no symmetry of order 9. Its edges fall into 6 and 3. For 10 edges there is a partial match: a turn of the five corners splits the edges into pentagon and pentagram, 5 and 5, as T(3,5) has five crossings of each kind. But this turn mixes letters of `V` and `W`, and it does not keep the three tetrahedra. So it gives "crossing = edge" only by giving up "strand = tetrahedron".
+**Symmetry.** T(2,9) as a braid has a turn of order 9 that moves all crossings in one cycle. The figure with 9 edges has no symmetry of order 9. Its edges fall into 6 and 3. Order 3 does match: turning the three letters of `W` moves the 9 edges in three cycles of three, as the cube of the turn of T(2,9) does with its crossings. The reflections do not match. Exchanging two letters of `W` fixes 3 edges, and a flip of T(2,9) fixes 1 crossing. For 10 edges there is a partial match: a turn of the five corners splits the edges into pentagon and pentagram, 5 and 5, as T(3,5) has five crossings of each kind. But this turn mixes letters of `V` and `W`, and it does not keep the three tetrahedra. So it gives "crossing = edge" only by giving up "strand = tetrahedron".
 
 **The walk on the line `L`.** The manager's point is right: on `L` a braid acts only by its number of crossings, so no bundle of equal strands is needed. But for the same reason the *knot* plays no role there. Every braid with 9 positive crossings gives the same number. So:
 - on `L` the picture has the count and no knot;
@@ -91,23 +98,29 @@ So under the premise of one scale no power of `L` has the base `q`. Without that
 
 #22966 shows that weights on *faces* that see the charge do not survive the move 2 → 3. This is the rest.
 
-**Edges: refuted.** Let edges carry whole charges that balance at every corner, as for `L^n` on a network. Let the nine old edges keep weights that are never zero. Written with a phase `θ` at each corner, each edge has a factor that depends on the difference of its two phases. The move adds only the tenth edge. So its factor must not depend on `θ₁ − θ₂` of the two tips. Then it carries charge 0 only. ∎
+**Edges: refuted.** Let edges carry whole charges that balance at every corner, as for `L^n` on a network. Written with a phase at each corner, an edge has a factor that depends on the difference of its two phases. *Premise:* the two sides of the move agree inside every larger network, so for all five phases, and no factor is zero anywhere.
 
-If the nine old edges may change their weights too, take real conductances, with all five corners as contacts. They fix the currents, and the currents fix them. A network with a tenth conductance is never equal to one without. That agrees with the page `bipyramid-pachner-stiffening`, where the conductance from tip to tip changes.
+The nine old edges may change their weights, and each corner may have a factor of its own. Only the tenth edge contains both tips. Call its factor `f` and the phases of the tips `a` and `b`. Keep the other phases fixed and take the ratio `F(a,b)F(a′,b′)/(F(a,b′)F(a′,b))`. Everything else cancels, and what is left is
 
-**Corners.** The move has no new and no lost corner. If each corner has a factor of its own, the factors cancel, so they change nothing above. A weight that sees all charges meeting at a corner is a general state sum. That case stays **open**.
+`f(a−b) f(a′−b′) = f(a−b′) f(a′−b)`.
+
+So `f` is a constant times `e^(ikθ)`. The tenth edge carries one fixed charge `k`, and `k = 0` if the weight is the same for `n` and `−n`. So its weight never sees the charge. ∎ (This form is the second reader's. My first version kept the old weights fixed.)
+
+**Corners.** A factor for each corner is covered by this. A weight that depends on all charges meeting at a corner is a general state sum. That case stays **open**.
 
 **Tetrahedra: not refuted.** There is a known weight that sees whole charges and survives the move: the tetrahedron index of Dimofte, Gaiotto and Gukov, a series in `q` with two whole charges on each tetrahedron. The book has pages on this index, and I found the move on none of them. The identity is
 
 `I(m₁−e₂, e₁) · I(m₂−e₁, e₂) = ∑_{e₃} q^{e₃} I(m₁, e₁+e₃) I(m₂, e₂+e₃) I(m₁+m₂, e₃)`.
 
-I checked it through order `q⁶` for 81 choices of the charges. That is a check and not a proof. So "no weight on tetrahedra" would be **false**.
+I checked it through order `q⁶` for 81 choices of the charges, and the second reader with a separate program through `q⁸`. That is a check and not a proof. So "no weight on tetrahedra" would be **false**.
 
 What it does *not* give:
 - *A strength.* The total does not change under the move, so it holds nothing that depends on the number of cells. The weight has no free strength that the move could fix. `q` stays free.
 - *The numbers 9 and 10.* They do not occur in it.
 - *A cost.* Its terms have both signs. So it is not a weight of the kind used for the line in #22966.
-- *The charge of `L`.* Its charges belong to the corners of the cut tetrahedron. To read them as the charge of `L` would be a new identification.
+- *The charge that flows along an edge.* In the identity `e₃` runs over all whole numbers on *one* edge, while the charges outside stay fixed. A charge that balances at every corner cannot run on a single edge. So `e₃` is not the charge of #22966. Another reading, for example a charge around a loop, is not excluded.
+
+Also, the invariance is for ideal triangulations for which the sum exists. Not every triangulation has one.
 
 ## 7. What could still decide
 
@@ -116,7 +129,7 @@ A page or an axiom that says "light goes once along every edge and crosses once 
 ## 8. What was checked
 
 - Script `computations/probes/torus_knots_and_folding/checks.py`, whole numbers only: counts, incidences, walks, spanning trees, planarity, degrees up to 29, the identity of the index through `q⁶`.
-- By hand, one reader: sections 4 to 6. No Lean.
+- By hand: sections 4 to 6, with a second reader, whose points are marked. No Lean.
 - Pages were searched by words, not read one by one.
 
 ## Literature

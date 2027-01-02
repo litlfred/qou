@@ -62,6 +62,18 @@ print("degrees with edges = crossings on both sides:", [(d, e) for d in range(2,
       and len([1 for p in combinations(range(d + e), 2) if any(not(k in p) for k in range(d, d + e))]) == (e - 1) * (d + e)])
 print("self-crossing of L^n equal to q: n*n = 30 ->", [n for n in range(40) if n * n == 30], "; electric k/3: k*k = 12 ->", [k for k in range(40) if k * k == 12])
 
+# strand = corner: permutations of five strands in which every pair (or all but one) crosses once
+from itertools import permutations
+def cyc(p):
+    left, n = set(range(len(p))), 0
+    while left:
+        x = s = left.pop(); n += 1
+        while p[x] != s: x = p[x]; left.discard(x)
+    return n
+for c in (10, 9):
+    P = [p for p in permutations(range(5)) if sum(p[i] > p[j] for i, j in combinations(range(5), 2)) == c]
+    print("strand = corner,", c, "crossings:", len(P), "permutation(s), components of the closure", sorted({cyc(p) for p in P}))
+
 # pentagon of the tetrahedron index, exact series in h = q^(1/2)
 O = 24
 def mul(a, b):
