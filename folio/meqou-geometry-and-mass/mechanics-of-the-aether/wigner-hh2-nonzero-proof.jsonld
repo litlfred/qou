@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-wigner-hh2-nonzero",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wigner-hh2-nonzero",
+  "kind": "proof",
+  "title": "Proof that the classical-limit obstruction of $\\mathcal{U}_q(\\mathfrak{sl}_2)$ is not zero",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-wigner-hh2-nonzero"
+  ],
+  "cites": [
+    "references/bergman1978",
+    "references/gerstenhaber1964",
+    "references/jantzen2003"
+  ],
+  "leanVerified": true,
+  "text": "wigner-hh2-nonzero-proof.md",
+  "provenance": "authored"
+}

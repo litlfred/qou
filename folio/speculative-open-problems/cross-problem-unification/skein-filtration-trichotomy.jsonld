@@ -15,11 +15,11 @@
   "title": "Length-filtration trichotomy on abstract observation systems, and why sharing a type does not couple problems",
   "uses": [
     "papers/speculative-open-problems/blocks/conj-q-collatz",
-    "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
+    "papers/speculative-open-problems/blocks/rem-qou-p-neq-np",
     "papers/speculative-open-problems/blocks/conj-p-vs-np-boundary",
     "papers/meqou-standard-model/blocks/def-computational-horizon"
   ],
-  "interprets": "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
+  "interprets": "papers/speculative-open-problems/blocks/rem-qou-p-neq-np",
   "tags": [
     "skein",
     "filtration",

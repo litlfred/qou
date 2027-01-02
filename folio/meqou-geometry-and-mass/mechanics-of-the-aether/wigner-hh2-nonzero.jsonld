@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-wigner-hh2-nonzero",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wigner-hh2-nonzero",
+  "kind": "proposition",
+  "title": "The classical-limit obstruction of $\\mathcal{U}_q(\\mathfrak{sl}_2)$ is not zero",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/conj-wigner-axiom",
+    "papers/meqou-foundations/blocks/def-classical-limit-obstruction",
+    "papers/meqou-geometry-and-mass/blocks/thm-whitehead-lemmas"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-wigner-hh2-nonzero"
+  ],
+  "cites": [
+    "references/bergman1978",
+    "references/gerstenhaber1964",
+    "references/jantzen2003"
+  ],
+  "tags": [
+    "hochschild-cohomology",
+    "deformation",
+    "quantum-group",
+    "classical-limit",
+    "obstruction",
+    "wigner"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.WignerHH2.exp_sum_ne_affine",
+  "text": "wigner-hh2-nonzero.md",
+  "provenance": "authored"
+}

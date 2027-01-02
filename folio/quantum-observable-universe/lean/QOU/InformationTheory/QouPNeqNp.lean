@@ -11,7 +11,7 @@ set_option autoImplicit false
 # QOU.Information.QouPNeqNp — `[CommRing R]` §3b Conjectural Carrier (`cj2b6`)
 
 **§3b-cond class axiomatisation** for content block
-[`conj:qou-p-neq-np`](../../../../speculative-open-problems/p-vs-np-framing/qou-p-neq-np.md):
+[`rem:qou-p-neq-np`](../../../../speculative-open-problems/p-vs-np-framing/qou-p-neq-np.md):
 *Speculative QOU-internal counterpart of `P ≠ NP` at non-torsion `q ∈ 𝔾_m`.*
 
 Upgrades the earlier `ℝ`-hardcoded carrier (`def chiResidual : ℝ := -6`,

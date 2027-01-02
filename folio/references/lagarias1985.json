@@ -1,0 +1,24 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lagarias1985",
+  "type": "article-journal",
+  "title": "The $3x+1$ problem and its generalizations",
+  "author": [
+    {
+      "family": "Lagarias",
+      "given": "Jeffrey C."
+    }
+  ],
+  "container-title": "The American Mathematical Monthly",
+  "volume": "92",
+  "issue": "1",
+  "page": "3-23",
+  "issued": {
+    "date-parts": [
+      [
+        1985
+      ]
+    ]
+  },
+  "DOI": "10.1080/00029890.1985.11971528"
+}

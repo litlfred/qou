@@ -15,4 +15,4 @@ A language $L$ is in $\mathcal{C}(A_0, a, b)$ if there is a polynomial-time map 
 - Even a proof of the conjecture would not separate $\mathrm{P}$ from $\mathrm{NP}$. If it holds, then $\mathcal{C}(A_0, a, b) \not\subseteq \mathrm{P}$ is equivalent to $\mathrm{P} \ne \mathrm{PP}$, which follows from $\mathrm{P} \ne \mathrm{NP}$ but is not known to imply it.
 - Fact 1 shows that the Reeb–surreal reading, with $q = 1 + \varepsilon$ and the standard part, carries no complexity content at all.
 
-$\mathbf{P}$ versus $\mathbf{NP}$ itself stays open; the [obstruction-residue counterpart](#conj:qou-p-neq-np) is a separate statement.
+$\mathbf{P}$ versus $\mathbf{NP}$ itself stays open; the [obstruction-residue counterpart](#rem:qou-p-neq-np) is a separate reading.

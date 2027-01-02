@@ -20,6 +20,14 @@ export default conjecture({
   cites: [
     "collatz1937",
     "lagarias2010",
+    "lagarias1985",
   ],
   tags: ["collatz", "laurent-polynomial", "syracuse", "conjecture"],
+  authorNotes: [
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "Added the equivalent form (parity sequences, x = 1 + q) by owner card tap 2027-01-02 22:05:10Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMHZ83tibsKM3FtoTq5bQKMu, option 'Yes, all ten, four PRs'. The statement is unchanged and stays open. Search script: project files ten-stalled-conjectures-2027-01-02/qc.py.",
+    },
+  ],
 });

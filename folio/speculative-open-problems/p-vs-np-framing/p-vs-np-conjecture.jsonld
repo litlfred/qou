@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Skein-threshold classes at a real point and $\\mathrm{PP}$",
   "uses": [
-    "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
+    "papers/speculative-open-problems/blocks/rem-qou-p-neq-np",
     "papers/meqou-foundations/blocks/def-reeb-epsilon",
     "papers/meqou-foundations/blocks/def-q-from-epsilon",
     "papers/meqou-annexes/blocks/rem-conway-normal-form"

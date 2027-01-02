@@ -4,7 +4,7 @@ export default conjecture({
   label: "conj:p-vs-np-qou",
   title: "Skein-threshold classes at a real point and $\\mathrm{PP}$",
   uses: [
-    "conj:qou-p-neq-np",
+    "rem:qou-p-neq-np",
     "meqou-foundations:def:reeb-epsilon",
     "meqou-foundations:def:q-from-epsilon",
     "meqou-annexes:rem:conway-normal-form",

@@ -9,13 +9,13 @@ export default remark({
     status: "verified",
   },
   title: "Why a one-dimensional source $HH^2 \\cong k$ does not link verdicts across open problems",
-  interprets: "conj:qou-p-neq-np",
+  interprets: "rem:qou-p-neq-np",
   lean: {
     ref: "qou:QOU.InformationTheory.ObstructionVerdictCap.single_verdict_refuted_by_counter_model",
     validation: "leanok",
   },
   uses: [
-    "conj:qou-p-neq-np",
+    "rem:qou-p-neq-np",
     "rem:collatz-substrate-and-kummer-clearance",
     "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
   ],

@@ -15,7 +15,7 @@
   "title": "Open problems separating Hecke-algebra algebraics from P versus NP",
   "uses": [
     "papers/speculative-open-problems/blocks/sec-p-vs-np-boundary-intro",
-    "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
+    "papers/speculative-open-problems/blocks/rem-qou-p-neq-np",
     "papers/meqou-geometry-and-mass/blocks/prop-block-rigidity",
     "papers/meqou-standard-model/blocks/prop-bounded-width-trace-cost",
     "papers/meqou-geometry-and-mass/blocks/prop-jvw-tractable-orders",
@@ -23,7 +23,7 @@
     "papers/meqou-standard-model/blocks/prop-q-game-of-life",
     "papers/meqou-geometry-and-mass/blocks/prop-reeb-turing-completeness-classical"
   ],
-  "interprets": "papers/speculative-open-problems/blocks/conj-qou-p-neq-np",
+  "interprets": "papers/speculative-open-problems/blocks/rem-qou-p-neq-np",
   "cites": [
     "references/jaeger1990",
     "references/bakergillsolovay1975",

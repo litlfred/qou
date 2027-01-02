@@ -24,7 +24,8 @@
   ],
   "cites": [
     "references/collatz1937",
-    "references/lagarias2010"
+    "references/lagarias2010",
+    "references/lagarias1985"
   ],
   "tags": [
     "collatz",

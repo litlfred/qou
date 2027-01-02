@@ -3638,6 +3638,7 @@ import QOU.BringsSurface.TwistedColourFixedClasses
 import QOU.BringsSurface.W12SeifertData
 import QOU.BringsSurface.WeierstrassFreeData
 import QOU.BringsSurface.WignerAxiom
+import QOU.BringsSurface.WignerHH2ExpSum
 import QOU.BringsSurface.zeta5_residue_monodromy
 import QOU.BringsSurface.CurveTriangulation.ChamberCoordinates
 import QOU.BringsSurface.CurveTriangulation.ChamberCrossing

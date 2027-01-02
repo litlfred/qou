@@ -284,6 +284,8 @@ export default chapter({
         "classical-shadow-of-the-substrate",
         "wigner-euler-obstruction-intro",
         "wigner-axiom",
+        "wigner-hh2-nonzero",
+        "wigner-hh2-nonzero-proof",
         "qou-obstruction-reduction",
         "qou-obstruction-reduction-proof",
         "qou-obstruction-reduction-interpretation",

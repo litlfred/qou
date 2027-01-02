@@ -5,7 +5,7 @@ import Mathlib.Tactic
 /-!
 # QOU.Information.JetHorizonTransfer — the counting→decision bridge, named
 
-The faithfulness leg of `conj:qou-p-neq-np` (`res≠0 ⟹ P≠NP-in-QOU`) has a
+The faithfulness leg of `rem:qou-p-neq-np` (`res≠0 ⟹ P≠NP-in-QOU`) has a
 proposed **mechanism** in the corpus: the **jet-horizon / black-hole
 boundary** argument (`information-theory/incompleteness-implies-horizon-proof.md`,
 `information-paradox-incompleteness.md`, `p-vs-np-boundary-interpretation.md`).

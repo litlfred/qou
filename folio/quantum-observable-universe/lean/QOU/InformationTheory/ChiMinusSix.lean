@@ -3,7 +3,7 @@ import Mathlib.Tactic
 /-!
 # QOU.Information.ChiMinusSix — "Given a QOU, χ(A) = -6"
 
-The non-vanishing leg of `conj:qou-p-neq-np` is an **axiom consequence**,
+The non-vanishing leg of `rem:qou-p-neq-np` is an **axiom consequence**,
 not a conjecture: the corpus derives the scalar value of the universal
 obstruction class as `χ(A) = -6` (`ex:chi-minus-six-derivation`,
 `prf:qou-obstruction-reduction`).  This file formalises that derivation
@@ -92,7 +92,7 @@ theorem chi_eq_neg_six [Q : QOUObstruction] : Q.chi = -6 := by
 
 /-- **The non-vanishing leg, conditionally (sorry-free).**  In particular
     the derived obstruction residue is nonzero — the leg that
-    `conj:qou-p-neq-np` needs, obtained here as an axiom consequence with
+    `rem:qou-p-neq-np` needs, obtained here as an axiom consequence with
     no computational-complexity input. -/
 theorem chi_ne_zero [QOUObstruction] : QOUObstruction.chi ≠ 0 := by
   rw [chi_eq_neg_six]; norm_num
