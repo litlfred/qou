@@ -101,7 +101,7 @@ So the count has a place in physics, but it is the *energy*, not the response to
 **Only electrically charged states.** 14 in one generation, 42 in three, 84 with antimatter. `W⁺` and `W⁻` with three spin states each add 6. That is **90 again**, and it is a correct count of charged elementary states. But:
 
 - It is a different set of 90 states. Two different sets with the same number weaken both readings.
-- *It has no graded form.* If matter keeps the weights of `[9][10]`, the six `W` states would have to replace the six neutrino states. These have the weights `±9, ±3, ±3`, or with the other place of `V` `±7, ±5, ±1`. A spin triplet and its opposite do not give this, for any shift up to 12, with or without weights for spin (script). Without the steps of section 4 the `W` states would need negative numbers.
+- *It has no graded form.* If matter keeps the weights of `[9][10]`, the six `W` states would have to replace the six neutrino states. These have the weights `±9, ±3, ±3`, or with the other place of `V` `±7, ±5, ±1`; if the step 5 has the other sign, `±15, ±9, ±3` or `±13, ±7, ±1`. A spin triplet and its opposite do not give this, for any shift up to 12, with or without weights for spin (script). Without the steps of section 4 the `W` states would need negative numbers.
 - The `W` has the opposite sign in the response: its spin strengthens the charge.
 
 **Confined states.** 72 of the 90 states are quarks. By the owner's principle the coupling at long distance does not see the inside of confined bodies (`2027-01-02-what-the-photon-sees.md`). This count needs them one by one.
@@ -132,7 +132,7 @@ Only 4 and 5 have the right form in `q` without the steps of section 4. So numbe
 
 Leaving out the neutral state is *not* on the list. That state is the unit object, no force acts on it (`sm-grid-terms`), and a count of charged states leaves it out. The numbers 2, 3 and 3 are axioms.
 
-Nine choices. The reading of the chain has nine as well, but none of those contradicts an axiom, as 4 and 5 do here. **So this reading should not replace the chain.**
+Nine choices. The reading of the chain has nine as well, by the count in the work item, which I did not repeat. Here two of the nine, 4 and 5, contradict axioms. **So this reading should not replace the chain.**
 
 *What would reopen it:* a page on which the three copies of S2 are told apart by a weight `q^6`, and a quantity of light in which every charged state counts the same.
 
