@@ -1121,3 +1121,9 @@ _2027-01-02T19:10:20Z_ — #22996 merged. Owner card: clock condition as a furth
 ## 2027-01-03, about 04:45Z, swarm manager #2
 
 PAGES on the clock and light: #23012 at b881ec4a2e, draft, with the second reader: face weight, one-clock proposition with Lean, field of light, clock condition as a further assumption. OWNER CARD: last sentence of pieces-phase-force "Yes, replace it (Recommended)": the axioms make the strength a root of q, because V and W are bound to L; they do not give q. Author told to add it.
+
+## 2027-01-03, about 05:00Z, swarm manager #2
+
+#23010 at 494cd97b28 (coherently bound strands and the chain), draft, with the checker: on LIKE strands with one different letter the crossing acts by exactly V + tV^T with t = q^2, so the owner's premise FORCES the form of the action; chain yes, E8 no; N letters give genus N - 1, so 2g+1 = 2N-1 and 2g+2 = 2N: 9 and 10 for five letters, 3 and 4 for the two letters of V (manager's remark). Nine is not explained by strands alone.
+QUARK READING, NOT read: table holds, mirror = antiparticle on the surface itself; the 30 next curves carry the single letters (5*), the ninth curve is one of them, charge +-1/3. Each link has only q^2 and -1, but it is not stable: no single H_9(q^2) on the chain. Curves as states would give 1/(q[8][9]); do not mix the two readings. Borromean word does not reconfigure the chain. Same strength for matter and antimatter; the ends are quarks of charge 2/3 and -1/3; the source end stays a choice; W3 names no end. Choices: none falls by this reading.
+JOINED then bound: #23017 at b3b53eded6, with the checker; only x = 0 and 1; coherent, bound and S1 charges follow; second vacuum choice has no object in the book; lengths conflict stands.
