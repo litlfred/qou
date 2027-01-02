@@ -132,6 +132,8 @@ if __name__ == "__main__":
                 key = tuple(pair(x, y) for y in probe)
                 key = max(key, tuple(-a for a in key))
                 cl.setdefault(key, x)
+            if nmax == 6:
+                print(name, "words with at most 6 edges (turns at the corners):", words)
             print(name, "walks up to", nmax, "edges: words", len(words), "walks", len(fl), "classes up to sign", len(cl))
             if nmax == 7:
                 break
@@ -171,6 +173,22 @@ if __name__ == "__main__":
                     y[mv[i]] = a
                 im.append(idx[tuple(pair(y, z) for z in C)])
             perm.append(im)
+        fix = [S5[k] for k, p in enumerate(perm) if p[0] == 0]
+        print("   stabiliser of one curve: orders", sorted(order(x, ONE, comp) if x != ONE else 1 for x in fix),
+              "moved letters", sorted(sum(x[i] != i for i in range(5)) for x in fix))
+        by3 = {}
+        for i in range(n):
+            z = min(S5[k] for k, p in enumerate(perm) if p[i] == i and S5[k] != ONE
+                    and comp(S5[k], comp(S5[k], S5[k])) == ONE)
+            by3.setdefault(tuple(j for j in range(5) if z[j] == j), []).append(i)
+        print("   curves for each pair of letters fixed by the element of order 3:",
+              sorted({len(v) for v in by3.values()}), "pairs:", len(by3))
+        rel = {}
+        for u, l in by3.items():
+            for w, m in by3.items():
+                rel.setdefault(len(set(u) & set(w)), set()).add(
+                    tuple(tuple(abs(I[i][j]) for j in m) for i in l))
+        print("   meetings by common letters of the pairs:", {k: sorted(v) for k, v in rel.items()})
         print("   orbits of S5 on the curves:", len({min(p[i] for p in perm) for i in range(n)}))
         for k in range(2, 11):
             cs = chains(k)

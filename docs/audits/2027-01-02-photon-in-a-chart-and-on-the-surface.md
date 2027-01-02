@@ -37,7 +37,7 @@ It is not a derivation of the coupling. The twists of the surface do not carry t
 
 | Rule | Result |
 |---|---|
-| E1, a page ties them | fails; one page cites it as a reading, for three strands |
+| E1, a page ties them | holds for the chart, as a reading of the book that it calls a choice; fails for nine strands |
 | E2, one rule gives 3 and 9 | holds, for one hole and for shortest curves |
 | E3, the photon's relation with q free | **fails** in homology: q² = −1 |
 | E4, true in genus 1 and in genus 4 | **fails** |
@@ -50,22 +50,27 @@ It is not a derivation of the coupling. The twists of the surface do not carry t
 
 Exact, script `computations/probes/ribbon_genus_four/systole_chain.py`. The number 20 and the length are known in the corpus (`computations/probes/bring_length_spectrum`). That shortest curves are simple and that two of them meet at most once is cited (Farb and Margalit, *A Primer on Mapping Class Groups*, from memory). With it the intersection numbers follow from homology.
 
+- **No metric is needed to name them.** They are the zigzag walks of the tiling {5,4}: turn left and right in turn, six edges (Petrie polygons). There are two for each pair of the five letters of S_5. Two curves meet only if their pairs share exactly one letter, and then each curve of one pair meets exactly one of the other. "Shortest" is a statement over the real numbers, "zigzag" is not. That the two agree is exact (same group elements).
 - Each shortest curve meets six others, once each. S_5 moves any one to any other.
 - 60 pairs meet. They form one family under S_5. This is the chart.
 - Chains of eight: 1320, in 11 families under S_5. Chains of nine: none.
 - The straight curves of the tiling {5,4} contain no such chain (`2027-01-02-light-counts-crossings.md`). That note says that the tiling names no A8 *as far as tested*. The shortest curves do contain A8, and E8 as well (1920 trees).
 
-*The hole.* The owner's remark is right: on a closed surface of genus g ≥ 2 a chain can have 2g + 1 curves, which gives 2g + 2 = 10 strands. The ninth curve is then not a shortest one. A neighbourhood of a chain of eight has one hole by itself, and the rest of the surface is a disc. So with the rule above the hole follows from the chain.
+*The hole.* The owner's remark is right: on a closed surface of genus g ≥ 2 a chain can have 2g + 1 curves, which gives 2g + 2 = 10 strands. The ninth curve is then not a shortest one. A neighbourhood of a chain of eight has one hole by itself, and the rest of the surface is a disc. So with the rule above the hole follows from the chain. For the chart the reason is another one. A neighbourhood of two curves also has one hole, but the rest is not a disc. It is the other part of the surface, of genus 3. There the hole means "this is only a part".
 
 *The chart.* On a torus without a hole the third curve of a chain is parallel to the first. So a closed torus too has only two different curves, and three strands. This answers the question about the colour cubic, which has no hole.
 
-*Which of the 1320 chains?* For the number this does not matter: the entry depends only on the algebra, and a chain has its order along the line. (An order was the objection in section 7 of the earlier note.) For the operator it matters, see section 5.
+*Which of the 1320 chains?* For the number this does not matter: the entry depends only on the algebra, and a chain has its order along the line. (An order was the objection in section 7 of the earlier note.) For the operator it matters, see section 5. In all 11 families the rest of the surface is one disc.
+
+*Can the observer's point name the chain?* Then a broken S_5 would be expected and would not count against it. But a point that is fixed by some symmetry cannot name a chain in a symmetric way, since no chain of eight is fixed by any symmetry except the identity. This excludes the corners, the middles of edges and pentagons, and all fixed points. A general point has 120 images, and each of the 11 families has 120 chains, so a rule is possible there, but the point does not choose the family. No page gives such a rule.
 
 ## 4. What the book says (E1, E5, E7)
 
+- **`lepton-layers-on-bring-handle` already has the chart:** σ₀ is the twist along one shortest curve of Bring's surface and σ₁ the twist along another that meets it. The page is about leptons. It says: "The two tori are put together by choice." The photon's vertex is made of the same two letters.
 - `rem:vol41-from-connector` sends the photon's vertex σ₀σ₁⁻¹ to the torus with one hole. It says that this step "is cited, not proved", and it uses it for the muon. `computations/probes/bring_surface_braids` lets the same vertex act on the torus of two shortest curves.
 - `torus-genus-index-reading` already has the rule N = 2g + 1 with [3][4] for genus 1 and [9][10] for genus 4. It calls it "a reading, not a derivation", found with both targets known. There N is the label of a knot, here it is the number of strands of the photon.
 - No page lets the photon act on nine strands of a surface. So this is a new identification.
+- I found no page that ties light or a phase to shortest closed curves. "Least length" would fit a principle of least action, but the book does not say it.
 - The family 2g_N − 2 = N!(1/2 − 1/(N−1) − 1/N) never gives a torus (**Lean** `torus_not_in_family`). The chart is a part of the surface and not a smaller member of the family.
 - The point p in `def:observation` is a map from the empty strand to the algebra A (`def:categorical-point`). It is not a point of Bring's surface. So "an observer's point makes the hole" would be one more identification.
 - *The cone.* `bring-and-exceptional-divisor` says that blowing up the tip of the cone gives Bring's surface, with Euler number −6. A bundle with that number has no section over the closed surface and has one after a point is removed. That is correct. But no page asks for a section. And for a closed torus the number is 0, so this reason gives no hole there. The chart inside Bring's surface does have a hole, because it is a part.
@@ -92,15 +97,16 @@ Every exponent is a multiple of 4, and a winding of −6 multiplies it by a whol
 ## 6. Choices that remain
 
 1. The surface has genus 4. (The other session.)
-2. The photon's strands are those of a longest chain of shortest curves.
-3. The coupling is read on the whole and not in the chart. In the chart it would be 1/([3][4]).
-4. The photon's q is put on the twists. Homology has q² = −1.
-5. The loop trace and the basis of diagrams.
-6. The entry between "nothing" and "each neighbour once".
-7. The factor q.
-8. The result is the coupling.
+2. The photon's strands come from the shortest curves (the zigzags).
+3. One takes a longest chain of them.
+4. The coupling is read on the whole and not in the chart. In the chart it would be 1/([3][4]).
+5. The photon's q is put on the twists. Homology has q² = −1.
+6. The loop trace and the basis of diagrams.
+7. The entry between "nothing" and "each neighbour once".
+8. The factor q.
+9. The result is the coupling.
 
-Before there were ten. What is no longer needed: a knot with the genus of the surface, positive braids, strand number equal to degree, and a separate reason for the *product*. [9][10] is now one entry. Two are new, 2 and 3. The chain itself is a ninth choice for the operator, but not for the number.
+Before there were ten. What is no longer needed: a knot with the genus of the surface, positive braids, strand number equal to degree, and a separate reason for the *product*. [9][10] is now one entry. Three are new: 2, 3 and 4. So the count is nine against ten. Which chain one takes is a further choice for the operator, but not for the number.
 
 *For general strands:* g_N and n = 2g_N + 1 give [2g+1][2g+2]. That is the product of the two crossing numbers of section 3 in the note before, for every datum with degrees 2 and 3. Whether the shortest curves give a chain of 2g curves for other N is not checked.
 
