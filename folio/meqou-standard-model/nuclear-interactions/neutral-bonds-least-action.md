@@ -11,5 +11,5 @@ What is not claimed:
 
 - Exchanges that move different numbers of strands are not compared. The one that moves none costs nothing, so least action does not by itself bind two nucleons.
 - A swap inside one nucleon costs the same as a swap between two, so least action does not prefer a bond even when $m$ is fixed.
-- This is not a statement about [the $q$-ILP with a fixed number of strands](#meqou-foundations:def:fixed-strand-q-ilp). That problem asks the strands of each particle to close on themselves, which excludes every exchange between nucleons, swaps included.
+- This is not a statement about [the $q$-ILP with a fixed number of strands](#meqou-foundations:def:fixed-strand-q-ilp). That problem allows strands to be exchanged between nucleons only when the joined state does not split into separate pieces and its block characters are not negative. It also does not fix the number of moved strands.
 - The three bonds of item 2 are a limit. Nothing here divides the strands of a nucleon evenly among more than three neighbours.
