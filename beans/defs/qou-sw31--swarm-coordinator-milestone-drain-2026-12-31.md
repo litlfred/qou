@@ -449,3 +449,22 @@ Owner: work the gap; Li_2; all strands, particle by particle; tetrahedra; non-ab
 | All particles with L, V, W; is the crossing of L free? | session_01EucfRm6QEdDzqJjxFoTDu5 | running |
 
 Checked by manager #2 with matrices (n = 1..5, r^2 q = 1): one V once round V_n is q^n on V_(n+1), q^-(n+2) on V_(n-1); determinant on the fibre is 1, so a fibre determinant gives no power of q.
+
+### Update, 2027-01-02 10:10Z
+
+**Owner's words today (apply to all children).**
+- "quarks, protons etc all need to follow generic QOU model rules that are then applied to SM"
+- "always need to keep prior entaglemet/antimatter.. i think it is a general primciple adopted. (infomrally?) throughout corpus"
+- "fix where yo only had secomnd order..." (action with D^2 only)
+- On how an up and a down quark cross (card for litlfred/qou#22783): "prbably first, keep open. may be average according to characters (which may be trivial in this case but not general QOU models... investigate)". Working answer, not ruled. The two other questions on that card (names of the crossing types; retiring prop:beta-decay-transfer-matrix) were not answered: nothing applied, do not re-ask before the investigation is back.
+
+**Merged on the owner's approval:** #22773, #22772, #22742, #22766. By others: #22784, #22781, #22780, #22779, #22778, #22775.
+
+| Work | Session | State |
+|---|---|---|
+| Action with D^4, general QOU, pages with second order only | session_01EucfRpmx5vQ5s5BZrP4uTV | own draft to come, owner card before landing |
+| Keep antimatter and earlier entanglement: uses, gaps, wording | session_01EucfRoDDZKZe7AcLxLm1US | started |
+| General crossing rule, character average, then SM | session_01EucfRnEmnZw1188mv9C5Em | started |
+| Fine-structure notes, four follow-up pages | session_01EucfRqUgHj8WssG2gQj3in | started |
+| All particles with L, V, W | session_01EucfRm6QEdDzqJjxFoTDu5 | running |
+| Third cut | session_01EucfRoTHPt78uvVaWdj8Qg | started |
