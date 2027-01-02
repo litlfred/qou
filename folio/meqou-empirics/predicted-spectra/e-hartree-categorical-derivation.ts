@@ -41,7 +41,6 @@ export default remark({
     "meqou-geometry-and-mass:prop:spectral-sequence-collapse",
     "meqou-standard-model:cor:commutative-chirality-vanishes",
     "conj:bohr-radius-categorical",
-    "meqou-standard-model:prop:force-carrier-bring-uniqueness",
   ],
   computation: {
     engine: "sympy",

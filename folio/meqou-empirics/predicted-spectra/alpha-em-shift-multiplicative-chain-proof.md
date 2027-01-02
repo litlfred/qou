@@ -6,7 +6,7 @@ The identity composes two named identities:
      \alpha_{EM}^{-1} \;=\; q \cdot [9]_q \cdot [10]_q.
    $$
 
-   This is derived from the antisymmetric eigenvalue $-q^{-1}$ of the $R$-matrix and the $q$-deformed crossing numbers of the force-carrier generators $T_{2,9}$ and $T_{3,5}$. By [$(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots](#meqou-standard-model:prop:force-carrier-bring-uniqueness), this basis consists exactly of the genus-$4$ saturating torus-knot set on $\Sigma_4$.
+   It uses the antisymmetric eigenvalue $-q^{-1}$ of the $R$-matrix and the $q$-integers of the crossing numbers of $T_{2,9}$ and $T_{3,5}$, the [only two torus knots of genus $4$](#meqou-geometry-and-mass:prop:torus-knot-generators). That these two knots set the coupling is an assumption (:refterm[N76]{#meqou-foundations:named-choice-n76}).
 
 2. [Pole order at $q=0$ of the torus-knot character: $\alpha_{\mathrm{shift}}(T_{p,k}) = k(p-1)$ on $V_{(1^p)}$](#meqou-standard-model:prop:alpha-shift-torus-knot) establishes the closed-form identity:
 
