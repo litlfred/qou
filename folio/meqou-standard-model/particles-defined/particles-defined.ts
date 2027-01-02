@@ -40,7 +40,7 @@ export default chapter({
     section({
       title: "The photon",
       label: "sec:particles-defined-photon",
-      blocks: ["pd-photon-guide", "photon", "ribbon-photon-figure", "photon-representative", "particle-conjugacy-class", "pd-photon-mode-norm-intro", "photon-mode-norm"],
+      blocks: ["pd-photon-guide", "photon", "ribbon-photon-figure", "photon-representative", "particle-conjugacy-class", "pd-photon-mode-norm-intro", "photon-mode-norm", "crystal-photon-collision-invariant", "crystal-photon-collision-invariant-proof"],
     }),
     section({
       title: "The photon in the Hecke algebra",
@@ -205,6 +205,7 @@ export default chapter({
         "ribbon-proton-figure",
         "categorical-neutron",
         "ribbon-neutron-figure",
+        "folded-ribbons-sim",
         "categorical-proton-exists",
         "categorical-proton-exists-proof",
         "categorical-neutron-exists",
