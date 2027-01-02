@@ -16,9 +16,12 @@
   }
  },
  "pass": true,
- "engine": "python",
- "computedAt": "2026-12-26T15:38:21.825821+00:00",
  "scriptFile": "chain_factorization_probe.py",
- "scriptHash": "7c6a0f983f0f",
- "commitSha": "aa868e52f9451c3741a7c513cae98a60d4115d19"
+ "scriptHash": "2c0fd923c54a",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "engine": "flint",
+ "computedAt": "2027-01-02T10:23:41.996545+00:00",
+ "durationMs": 0,
+ "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

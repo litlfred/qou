@@ -1,29 +1,26 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:sm-colour-stabilizer-action",
+export default proposition({
+  label: "prop:sm-colour-stabilizer-action",
+  proofs: ["prf:sm-colour-stabilizer-action"],
+  renamedFrom: ["conj:sm-colour-stabilizer-action"],
   tracking: ["qou-z4wf"],
-  title: "Colour stabilizer action on the state space",
-  lean: {
-    ref: "qou:QOU.StandardModel.JimboColour.ColourCrossingGaugeAction",
-    validation: "not_checked",
-  },
+  title: "The colour algebra acts on three colour strands and commutes with the crossings at $q = 1$",
+  lean: { ref: "qou:QOU.Eightfold.FureyIdeal.colourCrossingGauge_rank_three", validation: "not_checked" },
   uses: ["meqou-foundations:def:gauge-action-groupoid", "rem:sm-gauge-truncation", "meqou-foundations:prop:three-strand-sl3-schur-weyl-commutant", "meqou-standard-model:def:nuclear-isospin", "meqou-standard-model:def:labelled-mass-trace", "meqou-standard-model:def:standard-model"],
   cites: [
     "baez2002",
     "dubois-violette2016",
     "furey2016",
-    "dubois-violette-todorov2018",
-    "kuperberg1996spiders",
   ],
   tags: [
     "appendix",
     "standard-model",
     "color",
     "octonion",
-    "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Conjecture to proposition (card cmsg_01CLiYvjTLE97k3bqmy2GDQMBjvCYijFwVBJ5Dw7VYHYcJ): axiom S0 supplies a separate colour strand of degree three, and for it the statement is proved. The excluded rank-2 fibre and both tensor-product readings moved unchanged to rem:sm-colour-strand-module. Bean qou-z4wf.", see: "docs/audits/2027-01-02-particle-and-molecule-conjectures.md" },
     { kind: "status", date: "2026-12-22", body: "Moved out of the prose (owner card 2026-12-22, issue #17303). Former wording: (computed, not yet in Lean) | (neither the statement above nor its Lean class asks for one)" },
     { kind: "status", date: "2026-12-18", body: "Owner card 2026-12-18 ('Must the colour-strand crossing satisfy the Hecke quadratic relation?', option 'Keep both, record each'): the tensor-product reading is recorded in two forms and neither is adopted. Hecke: equivalent to N34 (p^2 = q^2 = 1 on the whole 4-dim equivariant commutant). Non-Hecke: S^- = -(R_f (x) P_W) is an instance at every q. Gröbner classification and checks in project files alpha-s-conditional-2026-12-18/a2-groebner.md (thread 'Attack the alpha_s conditional'); not yet in Lean. Bean qou-z4wf." },
     { kind: "status", date: "2026-12-15", body: "Restated as a crossing- and gauge-compatible Lie action. Owner card tap 17:31:10Z 2026-12-15, verbatim option \"Restate as crossing-compatible Lie map\"; the correction card \"Should the colour action also commute with the fibre gauge algebra?\" (2026-12-15, default A when unanswered) adds the gauge condition, without which the statement also holds on the rank-2 fibre (su(3) inside End of the 4-dimensional block). Thread \"Fix false or vacuous braid conjectures\"; docs/coordination/owner-rulings.md. Lean: class `QOU.StandardModel.JimboColour.ColourCrossingGaugeAction` (no instance) over `CrossingGaugeCompatible`; the rank-3 case `QOU.Eightfold.FureyIdeal.colourCrossingGauge_rank_three` (standard axioms only); the rank-2 exclusion `QOU.StandardModel.ColourOnSingleFibre.no_colour_action_commuting_with_braiding_and_su2`. Still a conjecture; bean qou-z4wf." },

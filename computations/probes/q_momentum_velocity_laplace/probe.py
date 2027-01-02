@@ -85,9 +85,9 @@ _HERE = Path(__file__).resolve().parent
 _ROOT = _HERE.parents[2]
 if str(_ROOT / "tools" / "qou-substrate" / "python") not in sys.path:
     sys.path.insert(0, str(_ROOT / "tools" / "qou-substrate" / "python"))
-from qou_substrate.witness import atomic_write_json, q0_stamped
+from qou_substrate.witness import atomic_write_json, q0_stamped, WitnessBuilder as _WB
 
-stamped = q0_stamped(res, "proton")
+stamped = _WB.stamp_staleness_metadata(q0_stamped(res, "proton"), script_path=__file__, engine="sympy", q0_anchor="proton")
 print(json.dumps(res, indent=1, default=str))
 out_path = Path(sys.argv[1]) if len(sys.argv) > 1 else (_HERE / "q-momentum-laplace.witness.json")
 atomic_write_json(out_path, stamped, indent=1)
