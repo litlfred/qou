@@ -12,10 +12,10 @@
   ],
   "label": "prop:form-b-two-loop-exclusive",
   "kind": "proposition",
-  "title": "Form B and the two-loop fine-structure conjecture have no common solution",
+  "title": "Form B and Form C, the two-loop fine-structure fixed point, have no common solution",
   "uses": [
     "papers/meqou-empirics/blocks/def-em-coupling-form-b-additive",
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger"
+    "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger"
   ],
   "proofs": [
     "papers/meqou-empirics/blocks/prf-form-b-two-loop-exclusive"

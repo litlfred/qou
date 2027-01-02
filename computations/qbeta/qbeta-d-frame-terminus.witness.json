@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:59:58.937933+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-02T14:19:20.543466+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "normalisation y_3 + 2 y_21 = 1 at z_D (two-row representative t = 0)",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 6,
+  "durationMs": 4,
   "computation": "qbeta-d-frame-terminus",
   "scriptFile": "qbeta_d_frame_terminus_probe.py",
   "scriptHash": "c61b276622f1",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptCommitSha": "0001cba43b0d778767d6354f9e326d24660afc0d",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

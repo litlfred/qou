@@ -10,7 +10,7 @@ export default identification({
   uses: [
     "meqou-foundations:prop:two-stage-split-norm-ratio-scale-free",
     "thm:two-stage-weinberg-chiral-threshold-rg",
-    "meqou-empirics:conj:alpha-em-two-loop-bloch-schwinger",
+    "meqou-empirics:def:alpha-em-two-loop-bloch-schwinger",
     "meqou-empirics:ident:electroweak-vev-fixed-point",
   ],
   cites: [

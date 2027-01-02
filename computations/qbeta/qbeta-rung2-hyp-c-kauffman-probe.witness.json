@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T19:32:30.988970+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T14:18:38.203835+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "jones_polynomials_take_the_classical_value_at_q_1",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 117,
+  "durationMs": 119,
   "computation": "qbeta-rung2-hyp-c-kauffman-probe",
   "scriptFile": "qbeta_rung2_hypC_kauffman_probe.py",
   "scriptHash": "b092119e1133",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 65,
     "output_dps": 50,

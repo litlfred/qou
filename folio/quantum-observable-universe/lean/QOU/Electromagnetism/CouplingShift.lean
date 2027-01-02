@@ -9,7 +9,7 @@ import Mathlib.Algebra.Polynomial.Eval.Coeff
 /-!
 # What can shift the inverse coupling of a quadratic field
 
-Ref: [leitner2026] `conj:photon-ir-zero-mode-bring`, `conj:alpha-em-two-loop-bloch-schwinger`.
+Ref: [leitner2026] `rem:photon-ir-zero-mode-bring`, `def:alpha-em-two-loop-bloch-schwinger`.
 Continues `QOU.Electromagnetism.PairEnergy`.
 
 Let `B` be the symmetric biadditive form of the field energy on the potentials, `T` the inverse coupling and `J` a prescribed

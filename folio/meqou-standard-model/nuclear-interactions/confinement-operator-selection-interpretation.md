@@ -8,7 +8,7 @@ $$
   -0.100\,\mathbf{1} + 0.036\sigma_0 + 0.998\sigma_1 + 0.099 L_+ + 0.009 L_- - 0.043\,e^- .
 $$
 
-These coefficients are coordinates in the basis $T_w$ of $H_3(q)$ and change under conjugation, so their signs are not properties of the nucleon. The invariants are the characters $\chi_\lambda$ of $H_3(q)$, $\lambda \vdash 3$, with the convention-D Markov weights $y_\lambda$ ([hydrogen](#ex:hydrogen-derived-nf) gives the weights). At $q_0$:
+These coefficients are coordinates in the basis $T_w$ of $H_3(q)$ and change under conjugation, so their signs are not properties of the nucleon. The invariants are the characters $\chi_\lambda$ of $H_3(q)$, $\lambda \vdash 3$, with the [Markov weights](#meqou-geometry-and-mass:prop:h3-markov-wenzl-weights) $y_\lambda$. At $q_0$:
 
 | | $\chi_{(3)}$ | $\chi_{(2,1)}$ | $\chi_{(1,1,1)}$ | $\mathrm{tr}_M$ |
 |---|---|---|---|---|

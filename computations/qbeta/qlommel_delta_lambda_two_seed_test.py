@@ -102,20 +102,20 @@ def main() -> int:
                      "q0_pow_10A_5": mp.nstr(law, 8),
                      "exp_actual": mp.nstr(exp_actual, 6), "exp_law": 10 * A - 5,
                      "exp_dev": mp.nstr(exp_actual - (10 * A - 5), 4)})
-        print(f"    {a:4s} A={A} Δ={float(v):8.4f}  law={float(law):8.4f}  "
-              f"exp={float(exp_actual):.3f} (want {10*A-5}, dev {float(exp_actual-(10*A-5)):+.3f})")
+        print(f"    {a:4s} A={A} Δ={v:8.4f}  law={law:8.4f}  "
+              f"exp={exp_actual:.3f} (want {10*A-5}, dev {exp_actual-(10*A-5):+.3f})")
 
     # (2) derived b vs empirical interior b (per isospin chain)
     chains = {"T": ["D", "T", "4He"], "3He": ["D", "3He", "4He"]}
     chain_out = {}
-    print(f"\n(2) DERIVED b = {float(b):.5f}  vs empirical interior b:")
+    print(f"\n(2) DERIVED b = {b:.5f}  vs empirical interior b:")
     for name, ch in chains.items():
         d = [D[a][1] for a in ch]
         b_emp = (d[2] + d[0]) / d[1]
         chain_out[name] = {"interior_b_emp": mp.nstr(b_emp, 8),
                            "b_derived_rel_err_pct": mp.nstr((b - b_emp) / b_emp * 100, 5)}
-        print(f"    {name+'-chain':12s} interior b_emp = {float(b_emp):.5f}  "
-              f"(derived b off {float((b-b_emp)/b_emp*100):+.2f}%)")
+        print(f"    {name+'-chain':12s} interior b_emp = {b_emp:.5f}  "
+              f"(derived b off {(b-b_emp)/b_emp*100:+.2f}%)")
 
     # (3) derive-or-refute: derived-b recurrence + two seeds (D, X) -> predict 4He
     print("\n(3) two-seed prediction Δ(4He) = b·Δ(X) − Δ(D)  [derived b, NO fit]:")
@@ -125,7 +125,7 @@ def main() -> int:
         err = (p4 - D["4He"][1]) / D["4He"][1] * 100
         pred_out[X] = {"pred_4He": mp.nstr(p4, 8), "actual_4He": mp.nstr(D["4He"][1], 8),
                        "err_pct": mp.nstr(err, 5)}
-        print(f"    seeds D,{X:3s}: predict {float(p4):8.4f}  vs 39.6597  ({float(err):+.2f}%)")
+        print(f"    seeds D,{X:3s}: predict {p4:8.4f}  vs 39.6597  ({err:+.2f}%)")
 
     # (4) second-kind admixture β/α from the two-seed solve (D, T), r·s=1
     s = 1 / r
@@ -134,8 +134,8 @@ def main() -> int:
     det = r ** 2 * s ** 3 - r ** 3 * s ** 2
     alpha = (A2 * s ** 3 - A3 * s ** 2) / det
     beta = (r ** 2 * A3 - r ** 3 * A2) / det
-    print(f"\n(4) two-seed (D,T) solve: α={float(alpha):.5f}  β={float(beta):.5f}  "
-          f"second-kind content β/α = {float(beta/alpha):.4f}")
+    print(f"\n(4) two-seed (D,T) solve: α={alpha:.5f}  β={beta:.5f}  "
+          f"second-kind content β/α = {beta/alpha:.4f}")
 
     # (5) Extended α-cluster tower: b = 2 (r = s = 1)
     alpha_data = _alpha_cluster_data()
@@ -148,7 +148,7 @@ def main() -> int:
             b_emp = (alpha_data[nxt_a] + alpha_data[prev_a]) / alpha_data[curr_a]
             err_pct = (b_emp - 2) / 2 * 100
             alpha_b_out[curr_a] = {"b_emp": mp.nstr(b_emp, 8), "err_pct": mp.nstr(err_pct, 5)}
-            print(f"    {curr_a:4s}: interior b_emp = {float(b_emp):.5f}  (off {float(err_pct):+.2f}%)")
+            print(f"    {curr_a:4s}: interior b_emp = {b_emp:.5f}  (off {err_pct:+.2f}%)")
 
     builder = WitnessBuilder("qlommel-delta-lambda-two-seed", engine="python+mpmath", start_time=t0)
     (builder

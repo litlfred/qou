@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-two-stage-split-norm-ratio-scale-free",
     "papers/meqou-annexes/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
-    "papers/meqou-empirics/blocks/conj-alpha-em-two-loop-bloch-schwinger",
+    "papers/meqou-empirics/blocks/def-alpha-em-two-loop-bloch-schwinger",
     "papers/meqou-empirics/blocks/ident-electroweak-vev-fixed-point"
   ],
   "cites": [
