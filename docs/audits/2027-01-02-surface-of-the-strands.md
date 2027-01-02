@@ -145,7 +145,7 @@ So `τ = 1/2 + 1.3392 i`, and `1.3392` is the `Im τ_1` on the page `generic-aet
 | unit of charge | `1/α` at the start | at most, at the electron |
 |---|---|---|
 | first generator, `6/Im τ` | 4.48 | about 19 |
-| second generator, `6 |τ|²/Im τ` | 9.16 | about 29 |
+| second generator, `6 τ τ̄ / Im τ` | 9.16 | about 29 |
 
 The last column is the inequality `1/α < (41/19) x₀ + R` of the note `2027-01-02-start-value-at-the-short-end.md` in #22925. `R` is about 9. It is not derived: it uses measured masses and the measured strength at the Z, and I take it from the second reader. The inequality assumes the full Standard Model at leading order.
 
