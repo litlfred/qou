@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T20:18:26Z",
- "generatedBy": "preview-index.yml run 53352378958",
+ "generatedAt": "2027-01-02T20:28:57Z",
+ "generatedBy": "preview-index.yml run 53353660806",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,14 +55,14 @@
  },
  "prs": [
   {
-   "number": 23040,
-   "title": "Research note and Lean: the first common tick of strands bound to a line, tested",
-   "stage": "draft",
+   "number": 23042,
+   "title": "Cap and cup carry no energy of their own in the one-nucleon mass (Lean and audit)",
+   "stage": "ready",
    "labels": [],
-   "head": "36df799261c92517cd05ca792260992c8be81c82",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T20:17:57Z",
-   "createdAt": "2027-01-02T20:17:57Z",
+   "head": "39962dfd458f937a62f9aea29e641b3d59640291",
+   "branch": "claude/cap-cup-energy-2027-01-02",
+   "updatedAt": "2027-01-02T20:28:13Z",
+   "createdAt": "2027-01-02T20:28:13Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -71,9 +71,9 @@
    "title": "Note: the tetrahedral flip and light",
    "stage": "draft",
    "labels": [],
-   "head": "a6f6ee28aca5a6491b5b5c3c9282fb18dbc395ca",
+   "head": "cd29c3b5e07db66b7227549d46f9b8edf57b65d4",
    "branch": "claude/flip-and-light-2027-01-02",
-   "updatedAt": "2027-01-02T20:17:42Z",
+   "updatedAt": "2027-01-02T20:28:10Z",
    "createdAt": "2027-01-02T20:14:35Z",
    "author": "litlfred",
    "thread": {
@@ -82,13 +82,28 @@
    }
   },
   {
+   "number": 23041,
+   "title": "Notes on charged states of matter and on pairs of strands, and three owner rulings",
+   "stage": "draft",
+   "labels": [],
+   "head": "7d0c28f02f3f07e8f1b6bd37d180584808c4649e",
+   "branch": "claude/charged-states-and-pairs-notes-2027-01-02",
+   "updatedAt": "2027-01-02T20:26:36Z",
+   "createdAt": "2027-01-02T20:21:10Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22783,
    "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
    "stage": "draft",
    "labels": [],
-   "head": "fcddb19cdc9844ddffd9138c38c2423afd88e0e3",
+   "head": "0a46f53a688cadd2665b64b47187ca1e4524ccef",
    "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T20:17:01Z",
+   "updatedAt": "2027-01-02T20:25:46Z",
    "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
