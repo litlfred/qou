@@ -10,7 +10,7 @@ import { remark } from "../../schema/builders";
  * `the_torsion_half_is_not_an_invariant_probe.py`.
  */
 export default remark({
-  interprets: "conj:canonical-closure-torus-chain",
+  interprets: "prop:canonical-closure-torus-chain",
   label: "rem:frenet-framing-is-not-an-invariant",
   title:
     "The torsion half is not an invariant: the Frenet self-linking of $T(2,q)$ jumps by $q$ at $r = 4/(q^2+4)$",
@@ -20,7 +20,7 @@ export default remark({
     validation: "not_checked",
   },
   uses: [
-    "conj:canonical-closure-torus-chain",
+    "prop:canonical-closure-torus-chain",
     "prop:torus-knot-inflections",
   ],
   cites: ["milnor1950", "lickorish1997"],

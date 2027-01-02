@@ -31,8 +31,8 @@ Slice traversal tracks the jet order, and convergence verifies that the finite-s
 **Step 9: Mass evaluation**
 The Archimedean realisation evaluates the rational trace at $q_0$ and multiplies by $m_e$ to convert the symbolic invariant into a physical mass. The real part of the categorical volume yields the binding energy, while the imaginary part determines the decay Q-value.
 
-**Step 10: Canonical knot identification**
-A semidefinite program selects the canonical Hecke element by minimizing the Frobenius residual over Gröbner--Shirshov normal forms to identify the ground state, while its dual shadow prices determine which Wedderburn blocks saturate the binding-energy constraints.
+**Step 10: Selection of the Hecke element**
+A semidefinite program selects a Hecke element by minimizing the Frobenius residual over Gröbner--Shirshov normal forms as the ground state of the model, while its dual shadow prices determine which Wedderburn blocks saturate the binding-energy constraints.
 
 **Step 11: Decay widths and binding**
 A flavor-crossing change $\mathfrak{d} \to \mathfrak{u}$ produces the beta-decay Q-value as a difference of traces, and binding energy arises analogously from the difference between free and bound configurations.

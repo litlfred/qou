@@ -8,7 +8,7 @@ forced $g = 4$, the pages of $T(2,3)$, $T(2,5)$ and $T(2,7)$ all embed on
 Bring's surface, and $T(2,9)$ is the last of the family that does
 (proved).
 
-The [canonical closure](#conj:canonical-closure-torus-chain) is not built from such knots.
+The [canonical closure](#prop:canonical-closure-torus-chain) is not built from such knots.
 It is a connected sum of its nucleon links, and these are hyperbolic links of bridge
 number $3$: a nucleon block interleaves $\sigma_0$ and $\sigma_1$, so it is not a
 $2$-strand torus link. The embedding of pages is therefore a statement about the torus
