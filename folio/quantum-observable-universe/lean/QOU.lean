@@ -19172,3 +19172,9 @@ import QOU.Nuclear.NucleonSplitSignEveryItem
 import QOU.Nuclear.TwoWeightPairSumEveryItem
 import QOU.Nuclear.TwoWeightSu4Casimir
 import QOU.Observations.BohrKineticEveryItem
+
+-- FSC Lean 4 No-Go Theorems (#22924 Leads A2, A3, B1, D1)
+import QOU.StandardModel.SpinOneEmBetaNoGo
+import QOU.BraidsAndKnots.TwoStrandKoszulTorsionZero
+import QOU.StandardModel.PhotonCurvatureGram
+import QOU.StandardModel.ElectronVertexCollapse
