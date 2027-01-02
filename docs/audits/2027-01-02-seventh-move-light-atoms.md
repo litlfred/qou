@@ -24,7 +24,7 @@ The old texts are in the Recycle Bin, `retired-blocks/2027-01-02-derived-light-a
 
 ## What stays open
 
-The oxygen page repeated one open claim: doubly magic nuclei have the smallest sum of negative coefficients among nuclei of the same mass number. It stays in the nuclear chapter as `rem:periodic-table-demand`.
+The oxygen page applied one conjecture to oxygen-16: among nuclei of the same mass number, the stable one has the smallest sum of negative coefficients. The conjecture stays in the nuclear chapter as `rem:periodic-table-demand`.
 
 ## What changes elsewhere
 
