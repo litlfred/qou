@@ -56,17 +56,17 @@ theorem bd_point (f : C.F) {z : ℂ} (hz : ‖z‖ = 1) :
   | true =>
     simp only [orient, if_true] at hι0 hι1 hΦ
     refine ⟨σ, s, ⟨hs0, hs1.le⟩, hΦ, hι0 ▸ hmem0, hι1 ▸ hmem1, fun v => ?_⟩
-    rw [hψ, push_comb, hval, hval, hι0, hι1, sk]
+    rw [hψ, push_comb, hval, hval, hι0, hι1, sk, segWeight]
     split_ifs with h1 h2 h3 <;> first
       | ring
-      | (exfalso; exact C.π_zero_ne_one σ (by simp_all))
+      | (exfalso; exact apply_zero_ne_apply_one_of_injOn (C.injOn σ) (by simp_all))
   | false =>
     simp only [orient, Bool.false_eq_true, if_false, sub_zero, sub_self] at hι0 hι1 hΦ
     refine ⟨σ, 1 - s, ⟨by linarith, by linarith⟩, hΦ, hι1 ▸ hmem1, hι0 ▸ hmem0, fun v => ?_⟩
-    rw [hψ, push_comb, hval, hval, hι0, hι1, sk]
+    rw [hψ, push_comb, hval, hval, hι0, hι1, sk, segWeight]
     split_ifs with h1 h2 h3 <;> first
       | ring
-      | (exfalso; exact C.π_zero_ne_one σ (by simp_all))
+      | (exfalso; exact apply_zero_ne_apply_one_of_injOn (C.injOn σ) (by simp_all))
 
 end CellStructure
 

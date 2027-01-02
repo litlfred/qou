@@ -2,7 +2,7 @@ The three-calibration discipline ([Three-calibration discipline ($m_e$, $m_p/m_e
 
 The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies $\mathrm{Cal}_q$ (the :refterm[neutron]{#meqou-standard-model:categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. In the ideal-layer formulation the $\mathrm{Cal}_q$ modulus is pinned by $m_\mu/m_e$, whereas active evaluations pin it on $m_p/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ is a calibration cross-check ([calibration inputs](#meqou-standard-model:rem:calibration-inputs)). $\mathrm{Cal}_\pi$ is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
 
-No fourth calibration or numerological substitution is introduced. The clauses of [Exactly three calibration inputs](#meqou-standard-model:conj:three-calibration-inputs) remain in force.
+No fourth calibration or numerological substitution is introduced. The clauses of [three calibration inputs](#meqou-standard-model:rem:three-calibration-inputs) remain in force.
 
 **$\mathrm{Cal}_e$ ($m_e$) — unit choice + cohomological period**
 

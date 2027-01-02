@@ -67,8 +67,24 @@
         "reviewed_at": "2026-12-22T23:10:30.605Z",
         "reviewed_sha": "2e7a35721695d1840855af7e0c261a86962e2bea",
         "notes": "RT-3 pass 27-29 fix (owner card 2026-12-22 23:07Z): wording or scope corrected; the Lean statement is unchanged and still matches the corrected statement."
+      },
+      {
+        "field_hash": {
+          "md": "824c6a03a65c",
+          "ts": "9b3ac8bd3777",
+          "lean": "823b437b852d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_at": "2027-01-02T10:15:00.000Z",
+        "reviewed_sha": "1a285f89747ff1c89087fdb68a091b5559a7eaf2",
+        "evidence": "Independent reader of the lemma, its proof and the Lean theorem su2_emergence_volume_determinant_of_preserves: same hypotheses, conclusion and argument c(det g - 1) = 0; the remark is marked as outside the formal statement. The change is the source cited for rank two (prop:fundamental-strand-degree, item 3, degree two). Read only, no Lean build."
       }
     ]
   },
-  "updated_at": "2026-12-22T23:10:30.605Z"
+  "updated_at": "2027-01-02T10:15:00.000Z"
 }

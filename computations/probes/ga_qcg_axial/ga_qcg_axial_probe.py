@@ -2,6 +2,13 @@
 
 Exact arithmetic in sympy over Q(s), s = q^{1/2}; evaluated at the proton q0 with mpmath.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import sympy as sp
 from mpmath import mp, mpf
 from functools import reduce
@@ -92,5 +99,5 @@ with mp.workdps(max(40, mp.dps)):
     }
     p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ga-qcg-axial.witness.json")
     with open(p, "w") as fh:
-        json.dump(out, fh, indent=2, default=str); fh.write("\n")
+        json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), fh, indent=2, default=str); fh.write("\n")
     print("wrote", p)

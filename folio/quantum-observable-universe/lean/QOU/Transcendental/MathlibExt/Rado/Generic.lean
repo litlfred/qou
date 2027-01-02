@@ -2,6 +2,7 @@
 Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
 -/
 import QOU.Transcendental.MathlibExt.Rado.Generic.ExistsMemIooNotMemOfCountable
+import MathlibExt.Rado.SqCountable
 
 /-!
 # Generic radii: circles that meet a fixed analytic curve finitely often
@@ -34,7 +35,8 @@ theorem exists_generic_radius {ι : Type*} [Countable ι] {O Z : ι → Set ℝ}
     (hZ : ∀ i, IsCompact (Z i)) (hZO : ∀ i, Z i ⊆ O i) {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) :
     ∃ ρ ∈ Ioo a b, ∀ i, {θ ∈ Z i | h i θ = ρ ^ 2}.Finite := by
   obtain ⟨ρ, hρ, hρS⟩ := exists_mem_Ioo_notMem_of_countable hab
-    (Set.countable_iUnion fun i => countable_badRadii (O i) (h i))
+    (Set.countable_iUnion fun i => countable_setOf_nonneg_sq_eq (fun t : ℚ => (t : ℝ) ∈ O i)
+      (fun t : ℚ => h i t))
   refine ⟨ρ, hρ, fun i => finite_level_of_not_rat (hO i) (hh i) (hZ i) (hZO i) ?_⟩
   intro t ht hteq
   exact hρS (Set.mem_iUnion.2 ⟨i, ha.trans hρ.1.le, t, ht, hteq⟩)

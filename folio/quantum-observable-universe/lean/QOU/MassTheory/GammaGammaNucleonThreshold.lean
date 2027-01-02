@@ -88,11 +88,13 @@ section Hoefsmit
 theorem hoefsmitVtx_sq {q b : ℝ} (hq1 : 1 < q) (hbr : HoefsmitRoot q b) :
     hoefsmitVtx q b * hoefsmitVtx q b = (-1 - hOf q ^ 2) • hoefsmitVtx q b - 1 := by
   obtain ⟨hqinv, hh, ha, ha', hb, hq21⟩ := hoefsmit_relations hq1 hbr
+  rw [← Ring.inverse_eq_inv'] at hqinv hh
   exact vtx_sq hqinv hh ha ha' hb hq21
 
 theorem hoefsmitVtx_trace {q b : ℝ} (hq1 : 1 < q) (hbr : HoefsmitRoot q b) :
     (hoefsmitVtx q b).trace = -1 - hOf q ^ 2 := by
   obtain ⟨hqinv, hh, ha, ha', _, hq21⟩ := hoefsmit_relations hq1 hbr
+  rw [← Ring.inverse_eq_inv'] at hqinv hh
   exact vtx_trace hqinv hh ha ha' hq21
 
 /-- **The nucleon threshold**: for every `q > 1`, `β_Bor = V³` passes reading 3 iff

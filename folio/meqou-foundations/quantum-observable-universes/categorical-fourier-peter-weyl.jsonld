@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Peter–Weyl description of the categorical Fourier transform",
   "uses": [
+    "papers/meqou-foundations/blocks/prop-quantum-integer-peter-weyl",
     "papers/meqou-foundations/blocks/def-categorical-fourier",
     "papers/meqou-foundations/blocks/prop-categorical-fourier-exists",
     "papers/meqou-foundations/blocks/def-quantum-observable-universe"

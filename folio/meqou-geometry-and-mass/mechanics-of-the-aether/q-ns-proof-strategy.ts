@@ -5,7 +5,7 @@ export default remark({
   label: "rem:q-ns-proof-strategy",
   title: "Proof strategy: three mechanisms for $q$-deformed regularity",
   uses: [
-    "conj:q-ns-nonlinear-uniqueness",
+    "prop:q-ns-nonlinear-uniqueness",
     "prop:quantum-peter-weyl",
     "prop:quantum-peter-weyl-casimir",
   ],

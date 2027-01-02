@@ -204,6 +204,7 @@ def _emit_witness(thetas, gf, baro, abs_contents, assertions):
         # builder stamps the default `proton` pin plus a q0Value, which claims
         # a numeric anchor the computation never used.
         "q0Anchor": "independent",
+        "q0AnchorReason": "exact symbolic SymPy content/twist eigenbasis over indeterminate q; never evaluates at q0",
         "eigenbasis": "content / twist (Jucys–Murphy content c(λ); full-twist "
                       "ribbon eigenvalue θ_λ=q^{2c}, Lean-proved for generic q as "
                       "seminormalRep_gamma_pow in BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean)",

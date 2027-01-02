@@ -1,16 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { remark } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:three-calibration-inputs",
-  proofs: ["prf:three-calibration-inputs-sketch"],
-  title:
-    "Exactly three calibration inputs: every observable factors through $m_e$, $m_\\pi$ and $q_0$",
-  lean: {
-    ref: "qou:QOU.BraidKnot.ThreeCalibrationFactorisation",
-    validation: "not_checked",
-  },
+export default remark({
+  label: "rem:three-calibration-inputs",
+  renamedFrom: ["conj:three-calibration-inputs"],
+  title: "Three calibration inputs: $m_e$, $m_\\pi$ and $q_0$ (the programme)",
   cites: ["codata2022", "pdg2024", "cao-meyerhoff2001", "kegel2024"],
   tags: [
+    "reading",
     "calibration",
     "three-parameters",
     "mass-scale",
@@ -22,6 +18,7 @@ export default conjecture({
     "predictive-content",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card tap 2027-01-02 10:12Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMDY8Cz6KtHks2s75LNNrS7y, option \"Apply all, two PRs\"; old text in fsh-guts retired-text/habiro-mass-readings-2027-01-02): conjecture to remark, marked as a reading. The set of canonical observables is not defined, so the claim has no truth value; it is the programme of the paper. The three inputs do not change. The Lean ref, a class with the claim as a field, is dropped." },
     {
       kind: "note",
       date: "2026-11-28",

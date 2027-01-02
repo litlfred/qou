@@ -110,6 +110,8 @@ export default chapter({
         "podles-spinor-curvature-trace-proof",
         "suq2-weitzenbock",
         "suq2-weitzenbock-proof",
+        "suq2-left-laplacian",
+        "suq2-left-laplacian-proof",
         "podles-surviving-axis-figure",
         "reeb-clifford-weitzenbock",
         "reeb-clifford-weitzenbock-proof",

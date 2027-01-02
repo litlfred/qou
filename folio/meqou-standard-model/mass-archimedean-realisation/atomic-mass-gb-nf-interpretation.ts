@@ -24,7 +24,6 @@ export default remark({
     "rem:rho-k-graded-expansion",
     "prop:alpha-shift-torus-knot",
     "def:binding-scale-catalan",
-    "sec:atomic-braid-mass-foundations",
     "prop:per-nucleon-shift-additive-linearity",
     "rem:wedderburn-functional-atomic-reading",
     "rem:proton-residual-constant-fitted",

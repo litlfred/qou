@@ -18,7 +18,7 @@
     "papers/meqou-geometry-and-mass/blocks/def-habiro-ring",
     "papers/meqou-standard-model/blocks/def-z-habiro-ring",
     "papers/meqou-standard-model/blocks/def-hecke-mass-element",
-    "papers/meqou-standard-model/blocks/conj-brane-tower-z-habiro",
+    "papers/meqou-standard-model/blocks/prop-quantum-dilogarithm-not-z-habiro",
     "papers/meqou-foundations/blocks/def-motivic-base-ring"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-qz-bicompletion",

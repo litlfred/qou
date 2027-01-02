@@ -2,10 +2,10 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:brane-tower-level-selection-reading",
-  interprets: "conj:brane-tower-z-habiro",
+  interprets: "prop:quantum-dilogarithm-not-z-habiro",
   title: "A level-selection rule $n_\\star$ for the brane tower (a reading)",
   uses: [
-    "conj:brane-tower-z-habiro",
+    "prop:quantum-dilogarithm-not-z-habiro",
     "meqou-geometry-and-mass:def:quantum-dilogarithm-disambiguation",
   ],
   cites: ["ame2020", "ame2020tables"],

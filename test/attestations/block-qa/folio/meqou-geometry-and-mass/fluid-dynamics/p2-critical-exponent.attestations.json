@@ -584,6 +584,22 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "1bf7da10957f",
+          "ts": "d790a6c3421a",
+          "lean": "ff5687f4745d",
+          "lean_statement": "81f5dc11e718"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d18918c73d7e4825b9710096d858b59f53a38c0e",
+        "evidence": "Independent reviewer (fresh agent, 2027-01-02) compared statement, narrative proof and CascadeClosure.cascade_enstrophy: hypotheses, constants and quantifiers match; text defects it found were fixed and the page was read again."
       }
     ],
     "proof-statement-integrity": [

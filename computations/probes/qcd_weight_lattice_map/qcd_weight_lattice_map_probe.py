@@ -10,6 +10,13 @@ Map Phi: twist vector t = (t1,t2,t3), position c = colour c  ->  gl3 weight sum_
 
 Checks P1-P12 as registered. A FAIL is kept as a FAIL.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import hashlib
 import itertools
 import json
@@ -301,5 +308,5 @@ out = {
     "summary": f"{npass}/{len(checks)}",
 }
 with open(os.path.join(here, "qcd_weight_lattice_map.witness.json"), "w") as fh:
-    json.dump(out, fh, indent=1, ensure_ascii=False)
+    json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="sympy", q0_anchor=False), fh, indent=1, ensure_ascii=False)
 sys.exit(0 if npass == len(checks) else 1)

@@ -6,7 +6,7 @@ import _path_bridge  # noqa: F401,E402  (puts computations/substrate on the path
 import mpmath as mp
 from qou_substrate.precision import set_compute_dps
 set_compute_dps(30)
-from qou_substrate.witness import atomic_write_json, q0_stamped, _mpf_strict_json_default
+from qou_substrate.witness import atomic_write_json, q0_stamped, _mpf_strict_json_default, WitnessBuilder as _WB
 import tetrahedral_3d_simplicial_binding as TB
 from q_parameter import q_at
 from codata_constants import M_E_MEV
@@ -37,4 +37,4 @@ out["P58"] = all(mpf(v["R2"]) > mpf("0.95") for v in out["fits"].values())
 out["P59"] = mpf("9.15") <= abs(x1) <= mpf("36.6"); out["P60"] = r < mpf("0.3")
 out["P61"] = all(mpf(out["fits"][n]["surface_MeV_x_A13"]) < 0 for n in ("edges", "faces", "tets", "hinges")) and x1 < 0
 print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
-atomic_write_json(os.path.join(HERE, "beta-cell-surface.witness.json"), q0_stamped(dict(description="Diagnostic: surface content of the pieces of the committed strong budget; nothing wired.", allPassed=True, checks=dict(n=len(sel) > 0), data=out), "proton"))
+atomic_write_json(os.path.join(HERE, "beta-cell-surface.witness.json"), _WB.stamp_staleness_metadata(q0_stamped(dict(description="Diagnostic: surface content of the pieces of the committed strong budget; nothing wired.", allPassed=True, checks=dict(n=len(sel) > 0), data=out), "proton"), script_path=__file__, engine="mpmath", q0_anchor="proton"))

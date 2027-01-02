@@ -2,6 +2,13 @@
 Pre-registered in preregistration.md (same directory). mpmath 50 dps, proton pin.
 No measured value enters; lambda_bar_pi cancels in c. Conditional reading, scope (a)."""
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import sys
@@ -114,4 +121,4 @@ with mp.workdps(max(70, mp.mp.dps)):  # COMPUTE_DPS (qou_substrate.precision: 70
                     "rows": rows, "kappa_needed_for_ruled_c": mp.nstr(k_need, 20),
                     "m2_needed_over_h2": mp.nstr(m2_need / h ** 2, 20)},
            "checks": [{"name": n, "pass": bool(v)} for n, v in checks]}
-    (HERE / "massive-laplacian-coulomb-cell.witness.json").write_text(json.dumps(out, indent=2, default=_refuse_raw) + "\n")
+    (HERE / "massive-laplacian-coulomb-cell.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath", q0_anchor="proton"), indent=2, default=_refuse_raw) + "\n")
