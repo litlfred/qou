@@ -1623,3 +1623,7 @@ LANDED: #23061 (is the share light's strength: not yet; head 74639bcc01, checker
 ## 2027-01-03, about 09:50 UTC by these headings, swarm manager #2
 
 CARRY: #23065 open (cbc1c3c98c, two notes); asked to add the third from 409f4368a4. NEXT: session_01EucfRnEmnZw1188mv9C5Em, why the closings vanish (lead: observed = joints closed, unobserved = open; one number or two for the determinants through L). session_01EucfRm6QEdDzqJjxFoTDu5, why the step nine to ten is one quantum (lead: the tenth strand is the first that does not fit a surface of genus 4; parity of the discs speaks against it).
+
+## 2027-01-03, about 10:05 UTC by these headings, swarm manager #2
+
+#23059 (strand of n states in the aether) checker PASS at b419e03efc, paper test running. #23065 (nine, five) PASS at cbc1c3c98c, third note being added. #23060 (D^4) at c01d5815ff, back with the checker; its author corrects: "the connection is 0 at rest" is on the page for the algebra without light, for a module no page names a rest state; N = 1 still without support. MISSING ROW in owner-rulings.md: Option 2 on #22791 ("The action stays. Seven or eight pages point to the spectral action instead."), to be added with the other rows being collected.
