@@ -20,3 +20,41 @@ the 2-3 move for the twisted operator.
   for every turn z? Report the ratio if it exists, and an exact "none" if it does not.
 - **W4. Scope.** Only the 2-3 move and only this complex; say what a second move (1-4) or another complex
   would need. No measured number.
+
+## 2. Results (exact)
+
+Script `scripts/d4_weight_two_three_check.py` (sympy, no float). With the cells included:
+
+| | tr D² | tr D⁴ |
+|---|---|---|
+| two tetrahedra | 94 | 422 |
+| three tetrahedra, turn z on edge 34 | 118 | 638 − 36(z + 1/z) |
+| difference | **24** | **144 + 36(2 − z − 1/z) = 144 + 36(2 − 2cos φ)** |
+
+Without cells: tr D² goes 78 → 94 (difference 16), and tr D⁴ goes 354 → 482 − 12(z + 1/z) (difference
+104 + 12(2 − 2cos φ) at the flat value plus the turn).
+
+- tr D² does not see the turn: its diagonal counts incidences only.
+- tr D⁴ sees the turn through a Wilson term: 36(2 − 2cos φ) with cells, that is 12 for each of the three faces
+  around the new edge.
+
+## 3. Answer to W3
+
+- **(ii) For every turn: no such weight exists, exactly.** ΔS = 24a + b(144 + 36(2 − 2cos φ)) vanishes for
+  every φ only if b = 0, and then only if a = 0. Adding an a₀-type term Λ·tr 1 does not help: tr 1 does not
+  depend on the turn either, so the turn-dependent part still forces b = 0. **So invariance under the 2-3 move
+  with a turn on the new edge forbids a D⁴ term. It does not fix its weight; it sets it to zero.** Without b,
+  the remaining condition 24a + Λ·Δ(tr 1) = 0, with Δ(tr 1) = 27 − 23 = 4, gives Λ = −6a with cells, and
+  Λ = −16a/3 without cells (Δ(tr 1) = 3). So even the a₀ ratio depends on whether cells are counted.
+- **(i) At the flat connection only: a ratio exists, but it is not a principle.** ΔS = 24a + 144b = 0 gives
+  b/a = −1/6 with cells, and −16/104 = −2/13 without cells. The value depends on whether the cells are
+  counted. Its sign is negative, which makes the quartic action unbounded below. And it fails as soon as any
+  face carries a turn.
+- **Scope (W4).** Only the 2-3 move on this complex was computed. A second move (1-4), or another complex,
+  would give another flat ratio, and a principle would need them all to agree. This was not tested: the turn
+  argument already excludes b ≠ 0 for the 2-3 move alone.
+
+So candidate 1 fails, with an exact "no": the book's topological invariance, applied to the twisted
+operator's polynomial action, removes the photon's curvature term instead of fixing its coefficient. This
+agrees with §2 of the 2-3 note, where only the torsion combination is invariant, and only at a flat
+connection. No measured number is used, and nothing about q is derived.
