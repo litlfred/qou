@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:04:39Z",
- "generatedBy": "preview-index.yml run 53281963215",
+ "generatedAt": "2027-01-02T10:07:53Z",
+ "generatedBy": "preview-index.yml run 53282082453",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,6 +60,45 @@
  },
  "prs": [
   {
+   "number": 22796,
+   "title": "Particle and molecule conjectures: four results, nine verdicts",
+   "stage": "ready",
+   "labels": [],
+   "head": "b56cd0184afb53d6be7fa28ec98df668d4354287",
+   "branch": "claude/particle-molecule-conjectures-2027-01-02",
+   "updatedAt": "2027-01-02T10:07:34Z",
+   "createdAt": "2027-01-02T10:07:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMG4tfs4KcGC3Voa3T2Ysu1d"
+   }
+  },
+  {
+   "number": 22789,
+   "title": "Third move: dissolve the last section of the nuclear chapter; correct three pages on Bring's surface",
+   "stage": "draft",
+   "labels": [],
+   "head": "637b34b8553e6167e65f8ed54366736fadf66eb3",
+   "branch": "claude/move-genus-two-quintic-2027-01-02",
+   "updatedAt": "2027-01-02T10:06:33Z",
+   "createdAt": "2027-01-02T09:59:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22791,
+   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
+   "stage": "draft",
+   "labels": [],
+   "head": "8412b944cef6cc96507fbe7a9a51ebc6d46f856f",
+   "branch": "claude/quartic-canonical-action-2027-01-02",
+   "updatedAt": "2027-01-02T10:04:34Z",
+   "createdAt": "2027-01-02T10:00:22Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22795,
    "title": "chiral-light-quark-mass-laws: the conjecture becomes a definition (one-rule ruling)",
    "stage": "ready",
@@ -98,18 +137,6 @@
    "branch": "claude/alpha-bring-canonical-ring-2027-01-02",
    "updatedAt": "2027-01-02T10:03:06Z",
    "createdAt": "2027-01-02T09:34:51Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22791,
-   "title": "Proposal: canonical action to fourth order in the twisted Dirac operator (owner card pending)",
-   "stage": "draft",
-   "labels": [],
-   "head": "018bacf8232a24895cb50668fb425eaa2fd1e51c",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:02:50Z",
-   "createdAt": "2027-01-02T10:00:22Z",
    "author": "litlfred",
    "thread": {}
   },
@@ -154,18 +181,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
-  },
-  {
-   "number": 22789,
-   "title": "Third move: dissolve the last section of the nuclear chapter; correct three pages on Bring's surface",
-   "stage": "draft",
-   "labels": [],
-   "head": "ca19148ab4a304f8b2acbe4fbc5b1d782d602801",
-   "branch": "claude/move-genus-two-quintic-2027-01-02",
-   "updatedAt": "2027-01-02T09:59:31Z",
-   "createdAt": "2027-01-02T09:59:31Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22788,
