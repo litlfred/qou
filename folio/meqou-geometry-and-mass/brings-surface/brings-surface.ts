@@ -186,6 +186,7 @@ export default chapter({
         "bring-braid-labellings-tubes",
         "bring-braid-labellings-tubes-proof",
         "bring-equivariant-braid-labellings",
+        "bring-equivariant-braid-labellings-proof",
         "bring-harmonic-types",
         "bring-harmonic-types-proof",
         "hopf-trace-formula",
