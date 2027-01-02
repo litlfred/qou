@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
 \end{center}
 
 \vspace{0.8em}
@@ -720,9 +720,9 @@ The central result is the crossing-count criterion: a torus-knot composite is st
 \phantomsection\label{prose:intro-em-completeness-gauge-coupling}
 This section uses \emph{The Mass Endomorphism}, \emph{Knots, Particles, and Confinement} and \emph{Mass Analysis}.
 
-The electromagnetic coupling is the first constant the model must produce, and it is not a free parameter. The photon spectrum fills the two-strand colour-neutral subspace, so $\alpha_{\mathrm{EM}}$ is fixed by the spectral data of the two-strand Hecke algebra.
+The electromagnetic coupling is the first constant the model must produce. The photon spectrum fills the two-strand colour-neutral subspace. This fixes the channel of the coupling, not its value.
 
-The section works toward the projection formula: the antisymmetric two-strand singlet gives $1/\alpha_{\mathrm{EM}}$ as the product $q[9]_q[10]_q$ of quantum integers. The \hyperref[rem:force-carrier-spectral-interpretation]{force-carrier remark} explains first why the carrier sector adds no free parameters. After the proof, the \hyperref[rem:em-completeness-interpretation]{completeness remark} argues that nothing is missing from the projection, and the \hyperref[rem:em-coupling-projection-interpretation]{classical-limit remark} checks $q \to 1$. The section ends with the conjectured Chern–Simons correction (\hyperref[rem:em-coupling-chern-simons]{correction form}) and the \hyperref[def:cs-gram-determinant-ratio]{Gram-determinant ratio} that it uses. The correction is a conjecture, and the bare formula does not depend on it.
+The section works toward the projection formula: it takes $1/\alpha_{\mathrm{EM}}$ to be the product $q[9]_q[10]_q$ of quantum integers. The factor $q$ and the integers $9$ and $10$ are assumptions. The \hyperref[rem:force-carrier-spectral-interpretation]{force-carrier remark} explains first why the carrier sector adds no free parameters. After the proof, the \hyperref[rem:em-completeness-interpretation]{completeness remark} argues that no further channel exists, and the \hyperref[rem:em-coupling-projection-interpretation]{classical-limit remark} checks $q \to 1$. The section ends with the conjectured Chern–Simons correction (\hyperref[rem:em-coupling-chern-simons]{correction form}) and the \hyperref[def:cs-gram-determinant-ratio]{Gram-determinant ratio} that it uses. The correction is a conjecture, and the bare formula does not depend on it.
 
 \phantomsection\label{rem:force-carrier-spectral-interpretation}\phantomsection\label{rem:em-completeness-interpretation}\begin{table}[htbp]
   \centering
@@ -1251,7 +1251,7 @@ at which a postulated kinetic Markov-trace contribution $\Phi_{1}^{\mathrm{kin}}
   \Phi_{1}^{\mathrm{Coul}}(a_{0}^{\mathrm{cat}}).
 \]
 
-Evaluating this candidate uses $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ as the operator-selection LP weight of the EM force-carrier (electromagnetic coupling from antisymmetric braiding). The dressed transfer matrix eigenvalues derive from the $B_3$ dressing of the bare $pe$ crossing. Evaluating $a_{0}^{\mathrm{cat}}$ at $q_0 \approx 1.11$ yields $5.29 \times 10^{-11}$ m.
+Evaluating this candidate uses $\alpha_{EM} = 1/(q\,[9]_q\,[10]_q)$ as the operator-selection LP weight of the EM force-carrier (The bare electromagnetic coupling and the torus knots of genus $4$). The dressed transfer matrix eigenvalues derive from the $B_3$ dressing of the bare $pe$ crossing. Evaluating $a_{0}^{\mathrm{cat}}$ at $q_0 \approx 1.11$ yields $5.29 \times 10^{-11}$ m.
 
 This formulation identifies the structural layer of Bohr-virial physics. It establishes the relationship between the dressed transfer matrix eigenvalue structure and the archimedean energy scale. The absence of a per-generator additive decomposition into kinetic and Coulomb components constitutes a Hecke-algebraic gap. This obstructs immediate categorical closure.
 
@@ -1294,7 +1294,7 @@ The main identity is the \hyperref[prop:alpha-em-categorical-trace-ratio]{trace-
   \label{prop:alpha-em-categorical-trace-ratio}
   \blockannot[compiled]{prop:alpha-em-categorical-trace-ratio}{QOU.ArchimedeanUniverse.alpha_em_categorical_trace_ratio}{meqou-empirics/predicted-spectra/alpha-em-categorical-trace-ratio.md}
   \uses{meqou-standard-model:def:torus-knot-top-channel-decoration, meqou-standard-model:prop:em-coupling-projection, meqou-standard-model:prop:force-carrier-bring-uniqueness}
-\emph{Let $R =\allowbreak{} \mathbb{Z}[q^{\pm 1/2}, (q-\allowbreak{}q^{-1})^{-1}]$ be the base ring. Let $h = q - q^{-1}$ denote the skein parameter. Let $T_{2,9}$ and $T_{3,5}$ be the two genus-$4$-saturating torus knots ($(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots). Let $\delta^{\mathrm{top}}_q$ denote the top-channel decoration of a torus knot (Top-channel decoration $\delta^{\mathrm{top}}_q(T_{m,p}) =\allowbreak{} q^{w} -\allowbreak{} q^{-w}$ of a torus knot). The bare electromagnetic fine-structure constant $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ (Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$) admits the categorical-trace-ratio decomposition:}
+\emph{Let $R =\allowbreak{} \mathbb{Z}[q^{\pm 1/2}, (q-\allowbreak{}q^{-1})^{-1}]$ be the base ring. Let $h = q - q^{-1}$ denote the skein parameter. Let $T_{2,9}$ and $T_{3,5}$ be the two genus-$4$-saturating torus knots ($(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots). Let $\delta^{\mathrm{top}}_q$ denote the top-channel decoration of a torus knot (Top-channel decoration $\delta^{\mathrm{top}}_q(T_{m,p}) =\allowbreak{} q^{w} -\allowbreak{} q^{-w}$ of a torus knot). The bare electromagnetic fine-structure constant $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ (The bare electromagnetic coupling and the torus knots of genus $4$) admits the categorical-trace-ratio decomposition:}
 \[
   \boxed{\;\;
     \alpha_{EM}
@@ -1326,7 +1326,7 @@ $\square$
 
 \textbf{Numerical verification}
 
-The algebraic identity holds over $R$ at every invertible $q$ with $h = q - q^{-1}$ invertible. Evaluating both sides at the proton-pinned aether deformation parameter $q_0 = 1.1099785828\ldots$ reproduces $\alpha_{\mathrm{EM}} =\allowbreak{} 1/(q_0\,[9]_{q_0}\,[10]_{q_0}) =\allowbreak{} 7.30870156 \times 10^{-3}$ ($q_0\,[9]_{q_0}\,[10]_{q_0} =\allowbreak{} 136.823209$), in exact agreement with Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$. \hyperref[tbl:alpha-em-categorical-trace-ratio-table-data]{Table: Numerical verification of $\alpha_{EM}$ trace-ratio} lists the intermediate quantities at the primary proton anchor alongside the legacy muon anchor ($q_0^{(\mu)} = 1.1099785956\ldots$, where $\alpha_{\mathrm{EM}} =\allowbreak{} 7.30870098 \times 10^{-3}$, a relative shift of $7.94 \times 10^{-8}$ between anchors while the two sides of the identity agree identically at each fixed anchor).
+The algebraic identity holds over $R$ at every invertible $q$ with $h = q - q^{-1}$ invertible. Evaluating both sides at the proton-pinned aether deformation parameter $q_0 = 1.1099785828\ldots$ reproduces $\alpha_{\mathrm{EM}} =\allowbreak{} 1/(q_0\,[9]_{q_0}\,[10]_{q_0}) =\allowbreak{} 7.30870156 \times 10^{-3}$ ($q_0\,[9]_{q_0}\,[10]_{q_0} =\allowbreak{} 136.823209$), in exact agreement with The bare electromagnetic coupling and the torus knots of genus $4$. \hyperref[tbl:alpha-em-categorical-trace-ratio-table-data]{Table: Numerical verification of $\alpha_{EM}$ trace-ratio} lists the intermediate quantities at the primary proton anchor alongside the legacy muon anchor ($q_0^{(\mu)} = 1.1099785956\ldots$, where $\alpha_{\mathrm{EM}} =\allowbreak{} 7.30870098 \times 10^{-3}$, a relative shift of $7.94 \times 10^{-8}$ between anchors while the two sides of the identity agree identically at each fixed anchor).
 
 No additional parameter enters beyond the deformation anchor $q_0$.
 \end{proposition}
@@ -1351,7 +1351,7 @@ Identity match at fixed $q$ & exact & exact \\
 \end{tabular}
 \end{adjustbox}
 
-\emph{Note.} The primary proton-anchored column ($q_0 = 1.109978582751381\ldots$) matches the base term $q\,[9]_q\,[10]_q = 136.823209$ of Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$; the muon-anchored column ($q_0^{(\mu)} =\allowbreak{} 1.109978595642739\ldots$) is shown for anchor comparison ($7.94 \times 10^{-8}$ relative shift between pins).
+\emph{Note.} The primary proton-anchored column ($q_0 = 1.109978582751381\ldots$) matches the base term $q\,[9]_q\,[10]_q = 136.823209$ of The bare electromagnetic coupling and the torus knots of genus $4$; the muon-anchored column ($q_0^{(\mu)} =\allowbreak{} 1.109978595642739\ldots$) is shown for anchor comparison ($7.94 \times 10^{-8}$ relative shift between pins).
 \end{table}
 
 \phantomsection\label{rem:alpha-em-categorical-trace-ratio-interpretation}\begin{proposition}[{Multiplicative-chain index identity: $[\alpha_{\mathrm{shift}}(T_{2,9})]_q [\alpha_{\mathrm{shift}}(T_{3,5})]_q = [9]_q [10]_q$}]
@@ -1382,7 +1382,7 @@ Identity match at fixed $q$ & exact & exact \\
 The identity composes two named identities:
 
 \begin{enumerate}
-  \item Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$ establishes the bare combinatorial form:
+  \item The bare electromagnetic coupling and the torus knots of genus $4$ takes the bare combinatorial form:
 \[
   \alpha_{EM}^{-1} \;=\; q \cdot [9]_q \cdot [10]_q.
 \]
@@ -4478,7 +4478,7 @@ Item 3, with $\pi_0 = \pi$, compares charge shapes. For a unit charge of root-me
 \phantomsection\label{prose:conditional-hypotheses-ew-nine-strand-intro}
 The second group of conditional hypotheses moves from nuclear geometry to the electroweak couplings and to the energy released in neutron decay.
 
-Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[def:weak-axial-cabibbo-cayley]{The axial Cabibbo definition} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime reading} gives the free-neutron rate. \hyperref[conj:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
+Two fixed-point equations carry the couplings. \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{The two-loop Bloch–Schwinger equation} gives $\alpha_{\mathrm{EM}}$. \hyperref[ident:electroweak-vev-fixed-point]{The electroweak fixed point} gives $\alpha_v$, and its tree factor $[2]_q/2$ is a named choice (\hyperref[rem:electroweak-vev-tree-factor-pointer]{pointer}). \hyperref[ident:electroweak-unitarity-triangle-and-weinberg-rg]{The unitarity-triangle identification} reads a proved ring identity as electroweak data. \hyperref[def:weak-axial-cabibbo-cayley]{The axial Cabibbo definition} fixes $g_A$ and the Cabibbo block. With $G_F$ taken from the fixed point, \hyperref[rem:neutron-lifetime-weak-bridge]{the neutron-lifetime reading} gives the free-neutron rate. \hyperref[def:chiral-light-quark-mass-laws]{The chiral mass laws} relate the pion and kaon masses to the light quark masses, and \hyperref[prop:chiral-mass-laws-content]{their content proposition} shows that the four laws alone are a change of variables, so all their content sits in the strange ratio and the electromagnetic share.
 
 The remaining statements concern the nine-strand core of neutron decay. \hyperref[def:nine-strand-saddle-factorises]{Saddle factorisation} writes the release $\Delta F$ as a KMS free-energy drop. \hyperref[rem:nine-strand-hopf-quantum]{The Hopf quantum} reads that release as the $Q$-value. \hyperref[def:weyl-balanced-finite-qdilog-scale]{The Weyl-balanced scale} fixes its temperature, and \hyperref[def:nine-strand-electron-anchor]{the electron anchor} ties $m_e$ to that temperature. \hyperref[prop:tritium-mirror-coulomb-closure]{The tritium mirror closure} is proved: a strong bond that commutes with the lowering of both protons gives the tritium endpoint from the neutron release and the Coulomb energies. That the bond of the model does so is \hyperref[rem:tritium-charge-symmetry-reading]{a reading}. Every row that uses one of the conjectures is conditional on exactly that statement.
 
@@ -4573,23 +4573,27 @@ The top boundary is imposed at the Left–Right scale $M_R = M_Z(q^2-1)^{-k_R}$,
 At $q = 1$ the Clebsch is $-3$, and the locks become the classical ones, $y_\mu = 3y_s$, $y_d = 3y_e$, $y_b^2 y_c = 9\,y_s^2 y_t$, whose consequences are proved over any commutative ring (Pendleton–Ross and Georgi–Jarlskog identities). Under the conjecture $y_\mu y_e = y_s y_d$, and since one Clebsch enters both the boundary and the charm lock, the lock is the lepton-square lock $y_\tau^2 y_c = y_\mu^2 y_t$ wherever $g^2$ is not a zero divisor. The locks, the $q$-Clebsch, and the sign of its exponent are the hypothesis. The integers $k_R$ and $k$ are free named integers, not fixed by the conjecture; a single value shown for either is a choice made in the comparison. A proof of the locks would make $m_t$, $m_c$, $m_b$, $m_s$ and $m_d$ Derived up to the running; a counterexample would remove them.
 \end{conjecture}
 
-\phantomsection\label{rem:heavy-quark-q-clebsch-quantum-trace}\begin{conjecture}[{Leading-order chiral mass laws for the model's pions and kaons}]
-  \label{conj:chiral-light-quark-mass-laws}
-  \blockannot[drafted]{conj:chiral-light-quark-mass-laws}{QOU.StandardModel.QuarkMassConditionalConjectures.ChiralLightQuarkMassLaws}{meqou-empirics/observations/chiral-light-quark-mass-laws.md}
+\phantomsection\label{rem:heavy-quark-q-clebsch-quantum-trace}\begin{definition}[{Leading-order chiral mass laws for the model's pions and kaons (a choice of the model)}]
+  \label{def:chiral-light-quark-mass-laws}
+  \blockannot[drafted]{def:chiral-light-quark-mass-laws}{QOU.StandardModel.QuarkMassConditionalConjectures.ChiralLightQuarkMassLaws}{meqou-empirics/observations/chiral-light-quark-mass-laws.md}
   \uses{meqou-annexes:lem:dashen-chiral-mass-extraction, meqou-foundations:def:aether-parameter, meqou-annexes:prop:strange-ratio-from-kaon-pion-core}
-The model's squared pion and kaon masses obey the leading-order chiral laws, with one condensate scale $B$ and one electromagnetic shift $\Delta_{\mathrm{EM}}$ of which the charged kaon carries the share $\varepsilon_{\mathrm{EM}}$:
+\emph{This definition records a choice of the model, not a derived statement.}
+
+\textbf{Definition.} The model's squared pion and kaon masses are read through the leading-order chiral laws, with one condensate scale $B$ and one electromagnetic shift $\Delta_{\mathrm{EM}}$ of which the charged kaon carries the share $\varepsilon_{\mathrm{EM}}$:
 $M_{\pi^0}^2 =\allowbreak{} B(m_u +\allowbreak{} m_d),\quad M_{\pi^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_d) +\allowbreak{} \Delta_{\mathrm{EM}},\quad M_{K^+}^2 =\allowbreak{} B(m_u +\allowbreak{} m_s) +\allowbreak{} \varepsilon_{\mathrm{EM}}\Delta_{\mathrm{EM}},\quad M_{K^0}^2 =\allowbreak{} B(m_d +\allowbreak{} m_s).$
 
-Under the conjecture $2Bm_u$ and $2Bm_d$ are read off the four meson masses (Weinberg–Dashen extraction), which gives $m_u/m_d$. The hypothesis is that the $m_u, m_d, m_s$ of these laws are the model's quark masses \cite{dashen1969,weinberg1977-quark-masses,gasser-leutwyler1982}. The laws alone do not restrict the meson masses: where $2$ is invertible, for every $\varepsilon_{\mathrm{EM}}$ any four squared masses satisfy them with $B = 1$ and suitable $m_u, m_d, m_s$. The strange ratio $m_s/\hat m$, with $\hat m = (m_u + m_d)/2$, is a separate statement (strange ratio from the kaon--pion core). The four laws do not fix $\varepsilon_{\mathrm{EM}}$. One premise does: \emph{the electromagnetic shift of a meson reads its word, strand weights and orientations (its charges), not its generation.} In the model $K^+$ and $\pi^+$ carry the same data apart from the generation label (both words are $\sigma_0^2$; Lean \texttt{reading\_\allowbreak{}eq} in \texttt{QOU/\allowbreak{}Eightfold\allowbreak{}Way/\allowbreak{}Pion\allowbreak{}Kaon\allowbreak{}Mass\allowbreak{}Laws.\allowbreak{}lean}), so under this premise the charged kaon carries the same shift as the charged pion, $\varepsilon_{\mathrm{EM}} = 1$. This is Dashen's rule \cite{dashen1969}: the photon couples to charge, and $\bar s$ and $\bar d$ have the same charge. The premise is a named choice of the model until the photon coupling is written on strands. The value shown in the parameter register is the $\varepsilon_{\mathrm{EM}} = 1$ value; the ratio is also computed at the other structural values $[3]_q/2$ and $[2]_q$.
-\end{conjecture}
+With this reading $2Bm_u$ and $2Bm_d$ are read off the four meson masses (Weinberg–Dashen extraction), which gives $m_u/m_d$. The definition reads the $m_u, m_d, m_s$ of these laws as the model's quark masses \cite{dashen1969,weinberg1977-quark-masses,gasser-leutwyler1982}. The laws alone do not restrict the meson masses: where $2$ is invertible, for every $\varepsilon_{\mathrm{EM}}$ any four squared masses satisfy them with $B = 1$ and suitable $m_u, m_d, m_s$. The strange ratio $m_s/\hat m$, with $\hat m = (m_u + m_d)/2$, is a separate statement (strange ratio from the kaon--pion core). The four laws do not fix $\varepsilon_{\mathrm{EM}}$. One premise does: \emph{the electromagnetic shift of a meson reads its word, strand weights and orientations (its charges), not its generation.} In the model $K^+$ and $\pi^+$ carry the same data apart from the generation label (both words are $\sigma_0^2$; Lean \texttt{reading\_\allowbreak{}eq} in \texttt{QOU/\allowbreak{}Eightfold\allowbreak{}Way/\allowbreak{}Pion\allowbreak{}Kaon\allowbreak{}Mass\allowbreak{}Laws.\allowbreak{}lean}), so under this premise the charged kaon carries the same shift as the charged pion, $\varepsilon_{\mathrm{EM}} = 1$. This is Dashen's rule \cite{dashen1969}: the photon couples to charge, and $\bar s$ and $\bar d$ have the same charge. The premise is a named choice of the model until the photon coupling is written on strands. The value shown in the parameter register is the $\varepsilon_{\mathrm{EM}} = 1$ value; the ratio is also computed at the other structural values $[3]_q/2$ and $[2]_q$.
+
+\textbf{Why it is a choice.} The laws restrict nothing on their own (\hyperref[prop:chiral-mass-laws-content]{their content}). What the definition adds is which model quantities are read as the quark masses of the laws, and the named premise that fixes $\varepsilon_{\mathrm{EM}}$. Nothing in the axioms selects either. The accuracy rows that rest on this definition are Selected.
+\end{definition}
 
 \begin{proposition}[{What the leading pion and kaon mass laws say, and where their form comes from}]
   \label{prop:chiral-mass-laws-content}
   \blockannot[drafted]{prop:chiral-mass-laws-content}{QOU.EightfoldWay.PionKaonMassLaws.laws_iff}{meqou-empirics/observations/chiral-mass-laws-content.md}
-  \uses{conj:chiral-light-quark-mass-laws}
+  \uses{def:chiral-light-quark-mass-laws}
 \emph{Let $R$ be a commutative ring in which $2$ is a unit. Write $p_0, p_+, k_+, k_0$ for the squared masses of $\pi^0,
 \pi^+, K^+, K^0$, write $\Delta$ for the electromagnetic shift and $\varepsilon$ for the kaon's share of it, and add the strange
-ratio $2m_s = \rho\,(m_u + m_d)$ to the four laws of \hyperref[conj:chiral-light-quark-mass-laws]{the conjecture}.}
+ratio $2m_s = \rho\,(m_u + m_d)$ to the four laws of \hyperref[def:chiral-light-quark-mass-laws]{the definition}.}
 
 \begin{enumerate}
   \item \emph{(Content.) The five laws hold for some $B, m_u, m_d, m_s, \Delta$ exactly when}
@@ -4795,7 +4799,7 @@ The three ports are proved (the $(3,3)$ density web). For bonds, the minimum is 
 \begin{definition}[{A nuclear bond keeps the bulk share at every contact (contact-dependent bond budget)}]
   \label{def:bond-share-is-contact-count}
   \blockannot[drafted]{def:bond-share-is-contact-count}{QOU.Nuclear.ContactDependentBudgetConjecture.BondShareIsContactCount}{meqou-empirics/observations/bond-share-is-contact-count.md}
-  \uses{meqou-standard-model:conj:three-strand-port-cap, meqou-standard-model:prop:bond-share-closed-strands}
+  \uses{meqou-standard-model:conj:three-strand-port-cap, meqou-standard-model:prop:bond-share-closed-strands, meqou-standard-model:prop:bond-share-largest-group}
 \emph{This definition records a choice of the model, not a derived statement.}
 
 Every nuclear bond carries one share $s$, the same as in the bulk, whatever the degrees of the two nucleons it joins. A nucleon with $d$ contacts then hands out total share $d\,s$.
@@ -4804,9 +4808,9 @@ Under the \href{../../meqou-standard-model/nuclear-interactions/three-strand-por
 
 \textbf{What the trace decides.} Read as the factor a bond puts on the Markov trace of all the bonds together, degree independence is a theorem on every forest of bonds and false on a bond that closes a cycle (\href{../../meqou-standard-model/nuclear-interactions/bond-factor-tree-vs-cycle.md}{tree and cycle bonds}). Read one bond at a time, on a group of strands closed to the vacuum, it holds for every bond in groups of one size: the share depends only on the number of strands in the group, and not on $q$ or on the other bonds of the two nucleons. It is $\tfrac12$ exactly when the group has four strands.
 
-\textbf{Named choice: a bond is read on a closed tetrahedron.} The scored row gives every bond the share $s = \tfrac12$. For a bond that lies in a tetrahedron this follows from one combined choice: the bond is read on four strands, one from each corner, closed to the vacuum, by the plain trace. In the FCC bulk every bond lies in exactly two tetrahedra, and both give $\tfrac12$, so it does not matter which of the two is used. That the group is a tetrahedron, with one strand from each corner, is not derived. The same bond also lies in two octahedra, and six strands would give $\tfrac25$. The strands here carry no orientation: a bond made of one oriented strand is not colour-neutral, and this reading is not reconciled with that fact.
+\textbf{Named choice: a bond is read on its largest group.} The scored row gives every bond the share $s = \tfrac12$. This follows from one choice, with one exception. Read a bond on a largest set of nucleons around it that are all bonded to each other, one two-state strand for each nucleon, with the lowest total spin. Then the share is $\tfrac12$ for every bond whose two nucleons have a common neighbour, whether or not the bond lies in a tetrahedron, and $1$ for a bond whose nucleons have none. In the placement of the scored row, for every mass number up to $300$, the only bond without a common neighbour is the single bond of the deuteron. That the row gives it $\tfrac12$ as well is an exception to the rule.
 
-A bond that lies in no tetrahedron is not covered: two strands alone give the share $1$. That the row gives it $\tfrac12$ as well is a second choice.
+The rule is not derived. In the whole lattice the largest group of a bond is a tetrahedron. Other groups give other shares by the same trace: an octahedron, which also contains the bond, would give $\tfrac25$, and the two nucleons alone give $1$. The strands here carry no orientation: a bond made of one oriented strand is not colour-neutral, and this reading is not reconciled with that fact.
 
 \textbf{Port budgets.} In the FCC bulk a nucleon has twelve contacts, so the share $\tfrac12$ hands out six bonds' worth. Premises (P1) and (P2) of the \href{../../meqou-standard-model/nuclear-interactions/three-strand-port-cap.md}{three-strand port cap} force three instead: a saturated placement with equal shares has $12\,s = 3$, so $s = \tfrac14$, and no such placement realises $s = \tfrac12$. The row's edges (six) and its capped cells (three) therefore hand out different totals.
 \end{definition}
@@ -8813,7 +8817,7 @@ Chuankun Zhang, Tian Ooi, Jacob~S. Higgins, Jack~F. Doyle, Lars von~der Wense,
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (28 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (29 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:bond-energy-counts-both-ends]{A bond's energy counts both of its ends}\dotfill\ref{def:bond-energy-counts-both-ends}, p.\,\pageref{def:bond-energy-counts-both-ends}\,\folioleanhref{QOU.Nuclear.TwoEndedProjectorShare.BondEnergyCountsBothEnds}{$\forall$}\par
@@ -8837,6 +8841,7 @@ Every definition in the text, alphabetically (28 entries). Each term links to it
 \hangindent=1em\hyperref[def:em-coupling-form-b-additive]{Form B: the two-loop fine-structure fixed point with the $\alpha^2$ term set to zero}\dotfill\ref{def:em-coupling-form-b-additive}, p.\,\pageref{def:em-coupling-form-b-additive}\,\folioleanhref{QOU.StandardModel.AlphaEmConditionalReduction.FormBMinimalKernelClass}{$\forall$}\par
 \hangindent=1em\hyperref[def:alpha-preformation-unity]{Formation probability of an α cluster, taken to be one}\dotfill\ref{def:alpha-preformation-unity}, p.\,\pageref{def:alpha-preformation-unity}\,\folioleanhref{QOU.Nuclear.NuclearBindingConjectures.AlphaPreformationUnity}{$\forall$}\par
 \par\medskip{\bfseries L}\par\nopagebreak
+\hangindent=1em\hyperref[def:chiral-light-quark-mass-laws]{Leading-order chiral mass laws for the model's pions and kaons (a choice of the model)}\dotfill\ref{def:chiral-light-quark-mass-laws}, p.\,\pageref{def:chiral-light-quark-mass-laws}\,\folioleanhref{QOU.StandardModel.QuarkMassConditionalConjectures.ChiralLightQuarkMassLaws}{$\forall$}\par
 \hangindent=1em\hyperref[def:lepton-equipartition]{Lepton equipartition}\dotfill\ref{def:lepton-equipartition}, p.\,\pageref{def:lepton-equipartition}\,\folioleanhref{QOU.MassTheory.LeptonReading.KoideBalance}{$\forall$}\par
 \hangindent=1em\hyperref[def:muon-lepton-relation]{Lepton relation for the muon mass}\dotfill\ref{def:muon-lepton-relation}, p.\,\pageref{def:muon-lepton-relation}\,\folioleanhref{QOU.MassTheory.MuonRelation.MuonLeptonRelation}{$\forall$}\par
 \par\medskip{\bfseries P}\par\nopagebreak

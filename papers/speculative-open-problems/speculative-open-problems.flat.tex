@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/91d7243adbd6754b3ec847912c856f8355efcbcd}{\texttt{91d7243ad}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/c09f8d5962b400cd111318452fe0f43cf54d3579}{\texttt{c09f8d596}})}
 \end{center}
 
 \vspace{0.8em}
@@ -538,7 +538,7 @@ This section uses \hyperref[chap:collatz-framing]{\emph{Collatz Problem Framing 
 \begin{conjecture}[{Speculative dictionary: $\mathrm{P} \neq \mathrm{NP}$ as skein computational-boundary non-emptiness}]
   \label{conj:p-vs-np-boundary}
   \blockannot[drafted]{conj:p-vs-np-boundary}{QOU.InformationTheory.PvsNPBoundary.boundary_dichotomy}{speculative-open-problems/p-vs-np-framing/p-vs-np-boundary.md}
-  \uses{sec:p-vs-np-boundary-intro, meqou-standard-model:conj:p-bandwidth-bound, meqou-standard-model:def:polynomial-observable-subcategory, meqou-standard-model:def:computational-boundary, meqou-geometry-and-mass:rem:aether-gm-torsion}
+  \uses{sec:p-vs-np-boundary-intro, meqou-standard-model:rem:p-bandwidth-bound, meqou-standard-model:def:polynomial-observable-subcategory, meqou-standard-model:def:computational-boundary, meqou-geometry-and-mass:rem:aether-gm-torsion}
 \emph{Let $L = \hat{\beta}$ be the closure of a braid $\beta$ encoding a decision instance \cite{cook1971} (cf. the topological model of quantum computation \cite{freedman2003}), and let $\mathcal{H}_c(L, q) =\allowbreak{} \overline{\mathcal{R}^\circ(L, q)} \setminus \mathcal{R}^\circ(L, q)$ denote the frontier of its polynomial observable skein-tree subcategory. The speculative boundary conjecture posits the dictionary correspondence}
 \[
   \mathrm{P} = \mathrm{NP} \Longleftrightarrow \mathcal{H}_c(L, q) = \varnothing \text{ for every NP link family } L,
@@ -2360,7 +2360,7 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 
 \begin{enumerate}
   \item \emph{\textbf{Stratification} (now proved on pinned data: finitely many boundaries; the form below, with one principal minor per stratum, is not claimed). The complement $\mathcal{G} \setminus \Omega(P)$ is a real-algebraic stratification with strata of codimension $\ge 1$, the \textbf{phase boundaries} of $P$. Each stratum is the zero locus of a principal minor of the SDP Gram matrix.}
-  \item \emph{\textbf{Strict complementarity on phases.} On each phase $\Omega_\alpha$ the SDP dual pair is continuous and strictly complementary, so the active support and $\mu$ are constant on $\Omega_\alpha$ by \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}.}
+  \item \emph{\textbf{Strict complementarity on phases.} For generic $q$ in each phase $\Omega_\alpha$ the SDP dual pair is continuous and strictly complementary, so the active support and $\mu$ are constant on $\Omega_\alpha$ away from the exceptional values, by \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}.} Strict complementarity and non-degeneracy are generic properties of semidefinite programs, not universal ones \cite{alizadeh-haeberly-overton-1997}: they hold off a lower-dimensional set of data, but a one-parameter family in $q$ can meet that set, so the item cannot be claimed at every $q$. That the exceptional values of $q$ are isolated in each phase is part of the conjecture.
   \item \emph{\textbf{Analyticity.} $\sigma_F(P, q)$ is real-analytic on each $\Omega_\alpha$.} Under primal and dual non-degeneracy this is proved; what stays open is that non-degeneracy holds at the aether deformation parameters.
   \item \emph{\textbf{Scope.} Level sufficiency, shell-closure stability and the Markov-trace preservation of the confinement category functor hold pointwise in each $\Omega_\alpha$ and fail on $\partial\Omega(P)$.}
   \item \emph{\textbf{Phase transitions.} If a continuous path $q: [0, 1] \to \mathcal{G}$ crosses a phase boundary at $q_0 \in \partial\Omega(P)$, then at $q_0$ either $P$ is not realisable as a closed-braid bound state (\textbf{deconfinement}), or $\mu$ jumps, the active support gains or loses a Wedderburn block, and $\sigma_F$ has a non-smooth point (\textbf{regime switch}), or both.}
@@ -2370,6 +2370,172 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \end{conjecture}
 
 \phantomsection\label{rem:phase-scoped-applicability}%
+ \clearpage
+\chapter{Open Questions on Nuclei}
+\label{chap:nuclear-questions}
+
+\chapterannot{speculative-open-problems/nuclear-questions}{chap:nuclear-questions}
+\section{Strand counts that do not split}
+\label{sec:algebraic-primality}
+\sectionannot{sec:algebraic-primality}
+\phantomsection\label{sec:nuclear-questions-intro}
+This chapter uses the chapter \emph{Nuclear Interactions and Binding} of the monograph \cite{leitner2026}.
+
+It collects ideas on nuclei that no result of the monograph uses. The first concerns magic numbers, the counts at which a nucleus is unusually stable. The confinement program selects one state for each number of strands. A count is called \hyperref[def:algebraic-primality]{algebraically prime} when its state does not come from smaller counts. Whether the magic numbers are the prime ones is not known. Only the count $1$ is settled, and it is prime for a trivial reason: $1$ is not a sum of smaller positive numbers. The second concerns \hyperref[sec:beta-decay-phase]{a phase for beta decay}. The chapter ends with two comparisons that take values of the lattice of nucleons into other models: \hyperref[rem:giant-dipole-resonances]{giant dipole resonances} and \hyperref[rem:neutron-stars-five-equations]{neutron stars}.
+
+\begin{definition}[{Algebraic primality of a strand count}]
+  \label{def:algebraic-primality}
+  \blockannot[compiled]{def:algebraic-primality}{QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime}{speculative-open-problems/nuclear-questions/algebraic-primality.md}
+\emph{Fix an aether deformation parameter $q > 1$. For each strand count $n \geq 1$, the confinement SDP selects a canonical state $\psi_n(q)$. Say that $n$ is \textbf{\defterm{algebraic-primality}{algebraically prime at $q$}} if $\psi_n(q)$ is not contained in the closed span of any non-trivial tensor product}
+\[
+  \overline{\mathrm{span}}\bigl\{\,
+    \psi_{n_1}(q) \otimes \cdots \otimes \psi_{n_k}(q)
+  \,\bigr\}.
+\]
+
+\emph{This product is indexed by a decomposition $n = n_1 + \cdots + n_k$ with $k \geq 2$ and every $n_i \geq 1$.}
+\end{definition}
+
+\phantomsection\label{rem:algebraic-primality-remark}\begin{proposition}[{Vacuous primality at $n = 1$}]
+  \label{prop:n-equals-1-vacuous-magic}
+  \blockannot[compiled]{prop:n-equals-1-vacuous-magic}{QOU.Interactions.AlgebraicPrimality.one_isAlgebraicallyPrime}{speculative-open-problems/nuclear-questions/n-equals-1-vacuous-magic.md}
+  \uses{def:algebraic-primality}
+\emph{For every aether $q > 1$, the integer $n = 1$ is algebraically prime. Equivalently, the canonical state $\psi_1(q)$ is not in the closed span of any non-trivial tensor product of canonical states indexed by a decomposition $1 = n_1 + \cdots + n_k$ with $k \geq 2$ and $n_i \geq 1$. No such decomposition exists.}
+\end{proposition}
+
+\begin{proof}[{Proof of Vacuous primality at $n = 1$}]
+  \label{prf:n-equals-1-vacuous-magic}
+  \blockannot[drafted]{prf:n-equals-1-vacuous-magic}{}{speculative-open-problems/nuclear-questions/n-equals-1-vacuous-magic-proof.md}
+  \uses{prop:n-equals-1-vacuous-magic}
+The claim reduces to a vacuous-truth statement about positive-integer decompositions.
+
+\begin{enumerate}
+  \item Suppose, for contradiction, that a decomposition $1 = n_1 + n_2 + \cdots + n_k$ exists with $k \geq 2$ and $n_i \geq 1$ for all $i = 1, \ldots, k$.
+  \item Lower-bound the sum:
+\[
+  \sum_{i=1}^{k} n_i \;\geq\; \sum_{i=1}^{k} 1 \;=\; k \;\geq\; 2.
+\]
+  \item By hypothesis $\sum_{i=1}^{k} n_i = 1$, so $1 \geq 2$. Contradiction.
+  \item Therefore no decomposition with $k \geq 2$ and all $n_i \geq 1$ summing to $1$ exists.
+  \item The universal-quantifier statement "$\psi_1(q) \notin \overline{\mathrm{span}}\{\cdots\}$ for every such decomposition" ranges over the empty set of decompositions and is vacuously true.
+\end{enumerate}
+
+Therefore $1$ is algebraically prime at every $q > 1$.
+\end{proof}
+
+\section{A phase for beta decay}
+\label{sec:beta-decay-phase}
+\sectionannot{sec:beta-decay-phase}
+\phantomsection\label{sec:beta-decay-phase-intro}
+The energy of beta decay could carry a correction by a cosine. This would follow if an operator for the decay had two opposite phases on the two-dimensional representation of three strands. \hyperref[prop:q-beta-cos-resummation]{Half its trace} would then be the cosine. \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{No combination of braids on three strands} whose coefficients are rational functions of $q$ has these phases. That the model supplies some other operator that does is \hyperref[conj:q-beta-transfer-eigenphase]{a conjecture}, and open.
+
+\begin{proposition}[{$\mathfrak{Q}_\beta$ cos-resummation at $z = q^3/(q^2+1)$: $\mathfrak{Q}_\beta^{\cos} = \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos((z-1)h/2)$, and half the trace of any operator with eigenphases $\pm(z-1)h/2$ on $V_{(2,1)}$}]
+  \label{prop:q-beta-cos-resummation}
+  \blockannot[compiled]{prop:q-beta-cos-resummation}{QOU.Interactions.q_beta_cos_resummation_full}{speculative-open-problems/nuclear-questions/q-beta-cos-resummation.md}
+\textbf{$\mathfrak{Q}_\beta$ cos-resummation (the trace identity holds for any operator with the eigenphases $\pm\alpha$ on $V_{(2,1)}$; whether the $\beta$-decay transfer matrix is one is open).}
+\emph{Let $z = q^3/(q^2+1)$ be the Markov parameter and $h = q - q^{-1}$. The cos-resummation dresses a $\mathfrak{Q}_\beta$ base by the classical cosine of the half eigenphase:}
+\[
+  \mathfrak{Q}_\beta^{\mathrm{cos}}
+  \;:=\;
+  \mathfrak{Q}_\beta^{\mathrm{base}} \cdot \cos\alpha,
+  \qquad
+  \alpha = \tfrac{(z-1)\,h}{2},
+  \quad
+  z = \tfrac{q^3}{q^2+1},
+  \quad
+  h = q - q^{-1}.
+\]
+\emph{Since $\vert \cos\alpha\vert  \le 1$, the factor is a contraction: it can only lower $\vert \mathfrak{Q}_\beta^{\mathrm{base}}\vert $.}
+
+If an operator $M$ has eigenvalues $e^{+i\alpha}$ and $e^{-i\alpha}$ on the $2$-dimensional irreducible representation $V_{(2,1)}$ of $H_3(q)$, the Markov trace symmetrizes the two eigenphases:
+\[
+  \tfrac12\,\mathrm{tr}\bigl(M|_{V_{(2,1)}}\bigr)
+  \;=\;
+  \cos\alpha
+  \;=\;
+  \cos\!\bigl(\tfrac{(z-1)\,h}{2}\bigr).
+\]
+That the $\beta$-decay transfer operator is such an $M$ is \hyperref[conj:q-beta-transfer-eigenphase]{a conjecture}, and \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{no element of $H_3(q)$ with coefficients rational in $q$} can be.
+
+\textbf{Non-invariance under the bar involution.} Deriving an even resummation factor from $q \mapsto q^{-1}$ would require $z(q^{-1}) = z(q)$ so that $\alpha \mapsto -\alpha$. For $z(q) = q^3/(q^2+1)$, however, $z(q^{-1}) = 1/(q^3+q) \neq z(q)$ for every $q > 0$ with $q \neq 1$ (equality holds exactly when $q^4 = 1$) (unlike bar-symmetric expressions such as $1/(q+q^{-1})$). Consequently, the bar involution does not negate $\alpha$ at $z = q^3/(q^2+1)$, and the cosine factor is stated as a tested definition rather than a consequence of bar symmetry.
+\end{proposition}
+
+\begin{proof}[{Proof of the cos-resummation contraction and its bar non-invariance}]
+  \label{prf:q-beta-cos-resummation}
+  \blockannot[drafted]{prf:q-beta-cos-resummation}{}{speculative-open-problems/nuclear-questions/q-beta-cos-resummation-proof.md}
+  \uses{prop:q-beta-cos-resummation, meqou-standard-model:prop:beta-decay-transfer-matrix}
+The proposition contains one definition and three claims: the factor is a contraction; for any operator with eigenvalues $e^{\pm i\alpha}$ on $V_{(2,1)}$, half the trace equals the factor; and the bar involution does not negate $\alpha$. None of them needs more than the definitions. Whether the $\beta$-decay transfer matrix has these eigenvalues is \hyperref[conj:q-beta-transfer-eigenphase]{a separate conjecture}, and \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{no element of $H_3(q)$ with coefficients rational in $q$} has them.
+
+\textbf{The contraction.} For every real $\alpha$, $-1 \leq \cos\alpha \leq 1$, so $\vert \mathfrak{Q}_\beta^{\mathrm{cos}}\vert  =\allowbreak{} \vert \mathfrak{Q}_\beta^{\mathrm{base}}\vert \,\vert \cos\alpha\vert  \leq\allowbreak{} \vert \mathfrak{Q}_\beta^{\mathrm{base}}\vert $. Dressing a base by the factor can lower its magnitude or leave it unchanged, never raise it. In particular a base that falls short of a target cannot be brought up to it by this factor, whatever the value of $q$.
+
+\textbf{The trace identity.} Suppose an operator $M$ restricted to the two-dimensional block $V_{(2,1)}$ has eigenvalues $e^{+i\alpha}$ and $e^{-i\alpha}$. The trace of a matrix is the sum of its eigenvalues, so
+\[
+  \tfrac12\,\mathrm{tr}\bigl(M|_{V_{(2,1)}}\bigr) = \tfrac12\bigl(e^{i\alpha} + e^{-i\alpha}\bigr) = \cos\alpha .
+\]
+
+Equivalently, the characteristic polynomial is $t^2 - 2\cos\alpha\,t + 1$, so trace $2\cos\alpha$ and determinant $1$ characterise the posited spectrum. So multiplying any base by half this trace therefore multiplies it by $\cos\alpha$. The cosine is even in $\alpha$, so the two eigenphases enter symmetrically and the sign convention for $\alpha$ is invisible.
+
+\textbf{The bar involution does not negate $\alpha$.} An even factor would follow from bar symmetry if $q \mapsto q^{-1}$ sent $\alpha$ to $-\alpha$. Since $h(q^{-1}) = -h(q)$, that would need $z(q^{-1}) = z(q)$. Directly,
+\[
+  z(q^{-1}) = \frac{q^{-3}}{q^{-2} + 1} = \frac{1}{q^3 + q}.
+\]
+
+Equality with $z(q) = q^3/(q^2+1)$ means $q^3(q^3 + q) = q^2 + 1$, that is $q^4(q^2+1) = q^2 + 1$, so $q^4 = 1$. For $q > 0$ this forces $q = 1$. Hence for every $q > 0$ with $q \neq 1$ the bar involution moves $z$, and $\alpha(q^{-1}) \neq -\alpha(q)$. A direct computation gives the size of the failure, $\alpha(q^{-1}) +\allowbreak{} \alpha(q) =\allowbreak{} (q^2-\allowbreak{}1)^2/(2q^2)$, which is zero only at $q = 1$. So at $z = q^3/(q^2+1)$ the evenness of the cosine is a property of the definition, and bar symmetry does not supply it.
+\end{proof}
+
+\begin{proposition}[{No element of $H_3(q)$ with coefficients rational in $q$ has eigenvalues $e^{\pm i(z-1)h/2}$ on $V_{(2,1)}$}]
+  \label{prop:q-beta-eigenphase-hecke-obstruction}
+  \blockannot[drafted]{prop:q-beta-eigenphase-hecke-obstruction}{QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq}{speculative-open-problems/nuclear-questions/q-beta-eigenphase-hecke-obstruction.md}
+  \uses{meqou-foundations:def:hecke-normal-form}
+Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$ for real $q > 0$.
+
+\begin{enumerate}
+  \item \emph{No rational function is $2\cos\alpha$.} If $p$ and $r \ne 0$ are real polynomials with $p(q) = 2\cos\alpha(q)\, r(q)$ for every $q > 0$ with $r(q) \ne 0$, then this is impossible: no such pair exists.
+  \item \emph{No Laurent character takes the value $2\cos\alpha$.} Let a linear form on finitely many coordinates have coefficients that are Laurent polynomials in $q$, and let an element have coordinates that are rational functions of $q$. Then the value of the form on the element is not $2\cos\alpha(q)$ for all $q > 0$ at which the coordinates are defined.
+  \item \emph{No element of $H_3(q)$.} For an element of $H_3(q)$ whose coordinates in the Hecke normal form basis $1, \sigma_0, \sigma_1, \sigma_1\sigma_0, \sigma_0\sigma_1, \sigma_0\sigma_1\sigma_0$ are rational functions of $q$, the trace on the two-dimensional representation $V_{(2,1)}$ is not $2\cos\alpha(q)$ for all such $q > 0$. Since an operator with eigenvalues $e^{\pm i\alpha}$ has trace $2\cos\alpha$, no such element has these eigenvalues on $V_{(2,1)}$, so none can serve as the operator of \hyperref[prop:q-beta-cos-resummation]{the cosine resummation}. In particular no braid word and no combination of braid words with coefficients in $\mathbb{Z}[q, q^{-1}]$ can.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof that no Hecke element with rational coefficients has the cosine-resummation eigenphases}]
+  \label{prf:q-beta-eigenphase-hecke-obstruction}
+  \blockannot[drafted]{prf:q-beta-eigenphase-hecke-obstruction}{QOU.Transcendental.CosResummationNoGo.no_hecke_element_trace_eq}{speculative-open-problems/nuclear-questions/q-beta-eigenphase-hecke-obstruction-proof.md}
+  \uses{prop:q-beta-eigenphase-hecke-obstruction}
+The point is that a rational function has only finitely many zeros, while $\cos\alpha$ has infinitely many on $q > 0$ and is not identically zero.
+
+\emph{Item 1.} First, $\alpha$ is unbounded. For $q > 0$ one has $(q -\allowbreak{} q^{-1})(q^2 +\allowbreak{} 1) =\allowbreak{} q^3 -\allowbreak{} q^{-1} \le\allowbreak{} q^3$, so $z \ge h$. For $q \ge 2$ this gives $z - 1 \ge q - 2$ and $h \ge 1$, hence $\alpha(q) \ge (q - 2)/2$. Since $\alpha$ is continuous on $q > 0$ with $\alpha(1) = 0$, the intermediate value theorem gives, for every $n \in \mathbb{N}$, a point $q_n \ge 1$ with $\alpha(q_n) = \pi/2 + n\pi$, where $\cos\alpha(q_n) = 0$. Distinct $n$ give distinct values of $\alpha$, so the $q_n$ are distinct and $\cos\alpha$ has infinitely many zeros on $q > 0$. Now suppose $p(q) = 2\cos\alpha(q)\, r(q)$ wherever $q > 0$ and $r(q) \ne 0$. Because $r \ne 0$ has finitely many roots, infinitely many of the $q_n$ avoid them, and $p$ vanishes at each, so $p = 0$. Then $\cos\alpha(q)\, r(q) = 0$ wherever $r(q) \ne 0$, so $r$ vanishes wherever $\cos\alpha$ does not. But $\cos\alpha(1) = 1$ and $\cos\alpha$ is continuous, so $\cos\alpha \ne 0$ on an open interval around $1$. Then $r$ has infinitely many roots and is zero, a contradiction.
+
+\emph{Item 2.} Write the coefficients as $q^{-N} c_i(q)$ and the coordinates as $a_i(q)/r(q)$, with polynomials $c_i$, $a_i$ and $r \ne 0$. Multiplying the value of the form by $q^N r(q)$ gives the polynomial $p = \sum_i c_i a_i$. Equality with $2\cos\alpha$ would therefore give $p(q) =\allowbreak{} 2\cos\alpha(q) \cdot q^N r(q)$ wherever $q > 0$ and $r(q) \ne 0$, which item 1 rules out for the nonzero polynomial $q^N r$.
+
+\emph{Item 3.} On normal-form coordinates $v$, the trace of the two-dimensional representation is $2v_0 + h(v_1 + v_2) - (v_3 + v_4)$. Its coefficients $2$, $h$, $h$, $-1$, $-1$, $0$ are Laurent polynomials in $q$; with $N = 1$ they are $q^{-1}$ times $2q$, $q^2 - 1$, $q^2 - 1$, $-q$, $-q$ and $0$. Item 2 then applies. A $2 \times 2$ operator with eigenvalues $e^{\pm i\alpha}$ has trace $e^{i\alpha} +\allowbreak{} e^{-i\alpha} =\allowbreak{} 2\cos\alpha$, so no such element has those eigenvalues. Braid words and their $\mathbb{Z}[q, q^{-1}]$-combinations have Laurent-polynomial coordinates, which are rational functions.
+\end{proof}
+
+\begin{conjecture}[{The $\beta$-decay transfer operator has eigenvalues $e^{\pm i(z-1)h/2}$ on $V_{(2,1)}$}]
+  \label{conj:q-beta-transfer-eigenphase}
+  \blockannot[drafted]{conj:q-beta-transfer-eigenphase}{}{speculative-open-problems/nuclear-questions/q-beta-transfer-eigenphase.md}
+  \uses{prop:q-beta-cos-resummation, prop:q-beta-eigenphase-hecke-obstruction, meqou-standard-model:prop:beta-decay-transfer-matrix}
+Let $z = q^3/(q^2+1)$, $h = q - q^{-1}$ and $\alpha(q) = (z-1)h/2$. The conjecture is that the model supplies an operator $M_\beta$ for $\beta$ decay, defined without reference to $\alpha$, whose restriction to the two-dimensional representation $V_{(2,1)}$ of $H_3(q)$ has eigenvalues $e^{+i\alpha(q)}$ and $e^{-i\alpha(q)}$ for every $q > 0$. By \hyperref[prop:q-beta-cos-resummation]{the cosine resummation} half its trace there would then be $\cos\alpha$. By \hyperref[prop:q-beta-eigenphase-hecke-obstruction]{the Hecke obstruction}, $M_\beta$ cannot be an element of $H_3(q)$ whose coefficients are rational functions of $q$, and in particular it cannot be a braid word or a $\mathbb{Z}[q, q^{-1}]$-combination of braid words. Indeed, by the same result its matrix entries on $V_{(2,1)}$ cannot all be rational functions of $q$.
+\end{conjecture}
+
+\phantomsection\label{sec:dipole-resonances-and-neutron-stars}\phantomsection\label{rem:giant-dipole-resonances}\phantomsection\label{rem:neutron-stars-five-equations} \clearpage
+\chapter{Bring's Surface and the Curve $y^2 = x^5 - 1$}
+\label{chap:genus-two-quintic}
+
+\chapterannot{speculative-open-problems/genus-two-quintic}{chap:genus-two-quintic}
+\section{What the two curves share}
+\label{sec:genus-two-quintic}
+\sectionannot{sec:genus-two-quintic}
+\phantomsection\label{sec:genus-two-quintic-intro}
+This chapter uses the chapters \emph{$q$-Geometry} and \emph{Nuclear Interactions and Binding} of the monograph \cite{leitner2026}.
+
+The model lives on Bring's surface, of genus $4$. The curve $\mathcal{X}_5 \colon y^2 = x^5 - 1$, of genus $2$, is simpler and also has a symmetry of order $5$. How much of the model could be read on it? \hyperref[rem:bring-z5-descent]{No map leads from Bring's surface to it}. \hyperref[rem:x5-bring-prym-jacobian]{The characters of the symmetry agree}, each occurring twice on Bring's surface. The remaining remarks collect what \hyperref[rem:weight-identification-consequences]{this agreement suggests}, and a \hyperref[rem:branch-phase-mass-tower-witness]{numerical comparison} with three light nuclei. None of this is used in the monograph.
+
+\phantomsection\label{rem:hyperelliptic-z5-classification-interpretation}\phantomsection\label{rem:bring-z5-descent}\phantomsection\label{rem:x5-bring-prym-jacobian}\phantomsection\label{rem:weight-identification-consequences}\phantomsection\label{rem:branch-phase-mass-tower-witness}\section{Two further ideas}
+\label{sec:mirror-bundle-and-stokes}
+\sectionannot{sec:mirror-bundle-and-stokes}
+\phantomsection\label{sec:mirror-bundle-and-stokes-intro}
+Two ideas are recorded here without a proof. The first is \hyperref[rem:e-minus-one]{a mirror image} of the bundle that describes matter. The second is \hyperref[rem:q-zero-stokes-region-identification]{a route} to the value $q_0$ that does not start from the mass of the proton. Its central notion is not yet defined.
+
+\phantomsection\label{rem:e-minus-one}\phantomsection\label{rem:q-zero-stokes-region-identification}%
  \clearpage
 \chapter{The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b \& Capstone)}
 \label{chap:cross-problem-unification}
@@ -2494,6 +2660,11 @@ D.~Aharonov, V.~Jones, and Z.~Landau.
 \newblock {A Polynomial Quantum Algorithm for Approximating the Jones
   Polynomial}.
 \newblock {\em Algorithmica}, 55(3):395--421, 2009.
+
+\bibitem{alizadeh-haeberly-overton-1997}
+Farid Alizadeh, Jean-Pierre~A. Haeberly, and Michael~L. Overton.
+\newblock {Complementarity and nondegeneracy in semidefinite programming}.
+\newblock {\em Mathematical Programming}, 77(1):111--128, 1997.
 
 \bibitem{andersen-hansen2006}
 Jørgen~Ellegaard Andersen and Søren~Kold Hansen.
@@ -2811,8 +2982,10 @@ Don Zagier.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (9 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (10 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
+\par\medskip{\bfseries A}\par\nopagebreak
+\hangindent=1em\hyperref[def:algebraic-primality]{Algebraic primality of a strand count}\dotfill\ref{def:algebraic-primality}, p.\,\pageref{def:algebraic-primality}\,\folioleanhref{QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime}{$\forall$}\par
 \par\medskip{\bfseries O}\par\nopagebreak
 \hangindent=1em\hyperref[def:collatz-contact-boundary]{Orbit $[2]_q$-contact average and heuristic contact locus}\dotfill\ref{def:collatz-contact-boundary}, p.\,\pageref{def:collatz-contact-boundary}\,\folioleanhref{QOU.Core.collatz_contact_boundary}{$\forall$}\par
 \par\medskip{\bfseries Q}\par\nopagebreak
