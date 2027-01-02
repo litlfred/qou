@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/nuclear-interactions/three-strands-turn-by-every-angle",
-    "path": "folio/meqou-standard-model/nuclear-interactions/three-strands-turn-by-every-angle"
+    "id": "folio/speculative-open-problems/nuclear-questions/three-strands-turn-by-every-angle",
+    "path": "folio/speculative-open-problems/nuclear-questions/three-strands-turn-by-every-angle"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "6a415922fe4d565ba3d81d7dbe5c3ce9dd6678c0",
         "evidence": "Independent review 2027-01-02, two rounds: items 1 to 3 match commutator_sq, commutator_cube, turn_mul, conic_mul, turn_mul_inv, turn_quadratic, turn_quadratic_eq, conic_point, trace_turn; item 4 matches exists_turn_trace_eq (trace 2 cos theta and determinant 1). The step from trace and determinant to the eigenvalues is in the narrative proof, not a separate Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "b5491041b834",
+          "ts": "a100a297796e",
+          "lean": "ba85e654d48f",
+          "lean_statement": "bcf7560e1dff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "784df999e5384226ff37a738b6f17e60048785e7",
+        "evidence": "Independent review, third round (2027-01-02, commit aff431b1c0f): the theorem restated over a commutative ring without a determinant matches the text, including the Cayley-Hamilton step; eigenvalues are a step of the page proof, not a formal statement."
       }
     ]
   }

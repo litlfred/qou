@@ -36,7 +36,8 @@ width, the damping and the deformation energy; they also name the polar placemen
 **The deformation energy.** With C₂ = max(0, (2/5) a_s A^(2/3) − (1/5) E_C) the liquid drop makes deformation cost (5/4π) C₂ β₂². The
 calculations treat this term in three ways. The droplet probe adds ½ C₂ β₂² to the binding energy. The production and atlas probes add
 (5/8π) C₂ β₂² in their binding energies and Q_α, but subtract (5/4π) C₂ β₂² in the composite Q_β step of bulk nuclei. The Nilsson and
-isobaric probes subtract (5/4π) C₂ β₂² in some versions and leave it out in others. If β₂ were the stationary point of an energy with a
+isobaric probes subtract (5/4π) C₂ β₂² in some versions and leave it out in others. The shared-(A−4) probe
+subtracts (5/4π) C₂ β₂² in its version 0 and adds (5/8π) C₂ β₂² in its versions 1 to 7. If β₂ were the stationary point of an energy with a
 linear driving term, the gain would be (5/4π) C₂ β₂²; here β₂ comes from the placement. The rows name this choice as "sign and size of the
 liquid-drop deformation energy".
 
