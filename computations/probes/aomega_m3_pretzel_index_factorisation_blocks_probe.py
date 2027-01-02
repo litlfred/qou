@@ -318,7 +318,7 @@ def main():
                          "resid_q0.005": mp.nstr(res[1], 4), "ratio": mp.nstr(ratio, 6),
                          "resid_over_q8_at_0.02": mp.nstr(res[0] / mp.mpf("0.02")**8, 4)})
             print(f"    theta={th} m={m:+d}: resid {mp.nstr(res[0],3)} -> {mp.nstr(res[1],3)}, ratio {mp.nstr(ratio,5)} (4^8 = 65536)")
-    ok = all(32768 <= float(r["ratio"]) <= 131072 and float(r["resid_over_q8_at_0.02"]) < 1e3 for r in rows)
+    ok = all(32768 <= mp.mpf(r["ratio"]) <= 131072 and mp.mpf(r["resid_over_q8_at_0.02"]) < 1000 for r in rows)
     check("G5-six-block-fusion==index-for-m-in--2..2-(residual-scales-as-q^8)", ok, rows=rows)
 
     nfail = sum(1 for a in assertions if not a["passed"])
