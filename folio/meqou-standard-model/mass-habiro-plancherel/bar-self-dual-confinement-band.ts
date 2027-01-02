@@ -23,7 +23,6 @@ export default proposition({
     validation: "not_checked",
   },
   uses: [
-    "prop:golden-skew-dual-node",
-    "rem:deconfinement-golden-threshold",
+    "meqou-foundations:prop:bar-dual-golden-node",
   ],
 });

@@ -13,7 +13,11 @@ import pathlib
 import sys
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
 from functools import lru_cache
-from math import factorial
+def factorial(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
 
 KMAX = 16
 # Lean-checked kernelValue (YoungDiagramKernel.lean, kernelValue_base_values*), k = 3..14.

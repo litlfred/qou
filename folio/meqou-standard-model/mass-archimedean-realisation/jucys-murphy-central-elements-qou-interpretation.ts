@@ -1,10 +1,10 @@
 import { remark } from "../../schema/builders";
 
 export default remark({
-  interprets: "prop:jucys-murphy-central-elements-qou",
+  interprets: "meqou-foundations:prop:hecke-jucys-murphy-central-spectrum",
   label: "rem:jucys-murphy-central-elements-qou-interpretation",
   title: "Jucys–Murphy elements as the Hecke shadow of commuting Casimirs",
-  uses: ["prop:jucys-murphy-central-elements-qou"],
+  uses: ["meqou-foundations:prop:hecke-jucys-murphy-central-spectrum"],
   authorNotes: [
     {
       kind: "note",

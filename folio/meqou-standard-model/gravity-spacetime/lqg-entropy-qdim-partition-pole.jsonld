@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/prop-reeb-u1-chart-swap",
     "papers/meqou-foundations/blocks/def-projective-line-object",
-    "papers/meqou-standard-model/blocks/prop-three-parameters-wedderburn"
+    "papers/meqou-foundations/blocks/prop-hecke-three-strand-wedderburn"
   ],
   "cites": [
     "references/domagala-lewandowski-2004",

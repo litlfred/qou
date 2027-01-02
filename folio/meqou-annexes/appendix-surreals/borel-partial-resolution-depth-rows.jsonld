@@ -14,15 +14,15 @@
   "kind": "remark",
   "title": "Borel's dimensions at the depth-2 and depth-3 rows",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-borel-partial-resolution",
-    "papers/meqou-annexes/blocks/prop-depth-2-identification-bloch-suslin",
-    "papers/meqou-annexes/blocks/thm-borel-regulator-bloch-wigner",
-    "papers/meqou-annexes/blocks/thm-suslin-bloch-group",
+    "papers/meqou-geometry-and-mass/blocks/prop-bring-natural-field-k-ranks",
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models",
+    "papers/meqou-geometry-and-mass/blocks/thm-borel-regulator-equals-bloch-wigner",
+    "papers/meqou-geometry-and-mass/blocks/thm-suslin-k3-bloch-group",
     "papers/meqou-annexes/blocks/def-weight-two-dilogarithm-model",
     "papers/meqou-geometry-and-mass/blocks/thm-ideal-tetrahedron-volume",
     "papers/meqou-geometry-and-mass/blocks/thm-figure-eight-complement"
   ],
-  "interprets": "papers/meqou-annexes/blocks/prop-borel-partial-resolution",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-bring-natural-field-k-ranks",
   "tags": [
     "borel-theorem",
     "k-theory",

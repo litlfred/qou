@@ -22,11 +22,12 @@
     "papers/meqou-foundations/blocks/def-strand-force",
     "papers/meqou-foundations/blocks/def-strand-degree",
     "papers/meqou-foundations/blocks/def-hecke-strand",
+    "papers/meqou-foundations/blocks/def-coherent-strands",
+    "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-foundations/blocks/def-strand-sector",
     "papers/meqou-foundations/blocks/def-independent-strands",
     "papers/meqou-foundations/blocks/def-elementary-strand",
-    "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum",
-    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum"
+    "papers/meqou-foundations/blocks/def-exterior-states-of-a-sum"
   ],
   "tags": [
     "sector",

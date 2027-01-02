@@ -10,7 +10,6 @@ export default definition({
   },
   uses: [
     "def:categorical-reeb-derivation",
-    "meqou-annexes:rem:calculus-up-to-epsilon",
   ],
   tags: [
     "reeb",

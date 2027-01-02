@@ -312,6 +312,23 @@
         },
         "reviewed_tree": "c51413679f9afa0388b32acc0a5c4ff71c7d689a",
         "evidence": "Carried over, not a fresh review. The pass of agent:independent-review-2026-12-23 at 2026-12-23T08:03:07Z (md c5cd0f82afb5) stands: since then only notation changed, the empty strand from a bold 1 to \\emptystrand and the unknot from 0_1, T_{1,0} or K_{0_1} to \\unknot. A script checked that the statement and proof text are otherwise identical, and that the Lean file is unchanged. Approved by the owner on decision card cmsg_01CLiYvjTLE97k3bqmy2GDQMJJKhZGWFAjpXBKMDjuXwkX, 2026-12-29."
+      },
+      {
+        "field_hash": {
+          "md": "716f8e8faf04",
+          "ts": "d393cba7889b",
+          "lean": "60361912d09b",
+          "lean_statement": "bb8a28a93d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.FiberAdjointInvolution.fiber_adjoint_involution: surjective pairing self-duality A ~= A^vee on finite projective K-algebras, bijection rho |-> 2 rho - 1 between trace-1 projectors and traceless involutions when 2 is invertible, and sl_2 adjoint invariant vanishing iff 2 is regular.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1103,6 +1120,23 @@
           "id": "agent:independent-review-a1e78482",
           "agent_skill": "proof-narrative-lean-equivalence"
         }
+      },
+      {
+        "field_hash": {
+          "md": "716f8e8faf04",
+          "ts": "d393cba7889b",
+          "lean": "60361912d09b",
+          "lean_statement": "bb8a28a93d7e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold substantive proof check: three-part commutative-ring proof combining projective-module self-duality, projector-involution affine bijection, and regular-2 sl_2 trivial-intertwiner obstruction.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

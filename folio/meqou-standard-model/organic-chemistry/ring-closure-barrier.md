@@ -1,7 +1,6 @@
-Closing a :refterm[molecular Hopf chain]{#molecular-hopf-chain} into a ring is a **topological phase transition**: pairwise Hopf links are replaced by a single :refterm[threading link]{#threading-link} $T(2,N)$. The energy barrier arises from reorganising the binding topology.
+*This remark records a reading, not a derived statement.* The model reads the closing of a :refterm[molecular Hopf chain]{#molecular-hopf-chain} into a ring as a **topological phase transition**: pairwise Hopf links are replaced by a single :refterm[threading link]{#threading-link} $T(2,N)$. The energy barrier arises from reorganising the binding topology.
 
-**Statement.**
-Let $\mathcal{C}_N$ be a molecular Hopf chain, and $\mathcal{R}_N$ the threaded ring. The crossing energies are:
+What is proved are the [weights](#prop:chain-ring-linking-weights): $N - 1$ for the chain and $N/2$ for the threaded ring, for even $N \ge 4$. The model reads the crossing energies as proportional to these weights. Let $\mathcal{C}_N$ be a molecular Hopf chain, and $\mathcal{R}_N$ the threaded ring. The reading is:
 
 $$
   \mathfrak{E}_{\mathrm{cross}}(\mathcal{C}_N)
@@ -23,7 +22,7 @@ The transition $\mathcal{C}_N \to \mathcal{R}_N$ requires a discontinuous change
 
 The transition state is the configuration where the chain's pairwise links are partially dissolved but the threading link has not yet formed. The crossing energy is at a maximum.
 
-The energy cost of ring-opening is:
+The model reads the energy cost of ring-opening as the following, where $E_{\mathrm{activation}}$ is not defined here:
 
 $$
   \Delta E_{\mathrm{open}}

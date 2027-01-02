@@ -55,6 +55,22 @@
         },
         "reviewed_tree": "da0aaa013f86d701cf99c852e8a0730aaa89babc",
         "evidence": "Re-review after a voice-only edit: the diff against the md that earned the previous agent pass changes only 'we' to impersonal wording (one to three phrases, none inside math); statement, proof steps and the Lean are unchanged, so the earlier agreement verdict still holds."
+      },
+      {
+        "field_hash": {
+          "md": "f143e2a9564f",
+          "ts": "47aa1b3cd897",
+          "lean": "c52d2ae3c00e",
+          "lean_statement": "284c3ff851de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w9",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement (qou-x2v3 Wave 9) preserves the mathematical content and Lean theorem equivalence verbatim."
       }
     ]
   }

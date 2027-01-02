@@ -444,31 +444,29 @@ theorem twoQ_ne_zero_of_ordered_ring {R : Type u} [CommRing R] [LinearOrder R]
 
 section OrderedField
 
-variable {R : Type u} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type u} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- **The gap never vanishes over an ordered field.** `q² + 1 ≥ 1 > 0`.
+/-- **The gap never vanishes over a strict ordered commutative ring.** `q² + 1 ≥ 1 > 0`.
 
     So the collision locus of the corpus's normalisation is not reached by any
     real substrate value — root of unity or not. Relocating a non-split
     extension to a degenerate `q` is therefore unavailable on the archimedean
     side of the §7c wall, where `phase-transition-boundary` lives. -/
-theorem twoQ_ne_zero_of_ordered {q : R} (hq : q ≠ 0) : q + q⁻¹ ≠ 0 := by
-  have h := twoQ_ne_zero_of_ordered_ring hq
-  rwa [Ring.inverse_eq_inv'] at h
+theorem twoQ_ne_zero_of_ordered {q : R} (hq : q ≠ 0) : q + Ring.inverse q ≠ 0 :=
+  twoQ_ne_zero_of_ordered_ring hq
 
-/-- **The sym/asym sequence splits at every real substrate value.**
+/-- **The sym/asym sequence splits whenever `q + Ring.inverse q` is a unit.**
 
-    Not only at `q₀ ≈ 1.1099`, and not only away from roots of unity: at
-    *every* nonzero `q` in an ordered field. This is the archimedean form of
-    the refutation, and it is the reason the withdrawn claim cannot be rescued
-    by moving it to a degenerate `q` — in this normalisation there is no real
-    degenerate `q` to move it to. -/
+    Over any ordered field every nonzero `q` satisfies `q + q⁻¹ ≠ 0`
+    (`twoQ_ne_zero_of_ordered`), hence `IsUnit (q + Ring.inverse q)`. Over a general
+    strict ordered commutative ring, splitting holds as soon as `q + Ring.inverse q`
+    is a unit. -/
 theorem heckeSES_isSplit_of_ordered {M : Type v} [AddCommGroup M] [Module R M]
-    (f : M →ₗ[R] M) {q : R} (hq : q ≠ 0)
-    (hquad : (f - q • LinearMap.id) ∘ₗ (f + q⁻¹ • LinearMap.id)
+    (f : M →ₗ[R] M) {q : R} (hsplit : IsUnit (q + Ring.inverse q))
+    (hquad : (f - q • LinearMap.id) ∘ₗ (f + Ring.inverse q • LinearMap.id)
       = (0 : M →ₗ[R] M)) :
     IsSplit (heckeSES f q) :=
-  heckeSES_isSplit f q q⁻¹ hquad (isUnit_iff_ne_zero.mpr (twoQ_ne_zero_of_ordered hq))
+  heckeSES_isSplit f q (Ring.inverse q) hquad hsplit
 
 end OrderedField
 

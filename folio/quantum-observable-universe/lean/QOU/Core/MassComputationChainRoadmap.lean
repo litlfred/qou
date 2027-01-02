@@ -460,7 +460,7 @@ Per the audit `docs/audits/2026-05-11-q-beta-residual-decomposition.md`:
 gaps 4 + 5 are on the critical path for closing the +1.31 keV
 Q_β residual; gap 6 is no longer critical (Frobenius counit doesn't
 use Wedderburn weights). Closing gaps 4 + 5 would tighten the
-residual into the per-braid-mass-tower bound at level N=4 (≤ 1 ppb)
+residual into the per-braid-mass-tower bound (that block is in the Recycle Bin since 2027-01-01) at level N=4 (≤ 1 ppb)
 — the framework's stated 1 ppb target — but only IF the lift
 formula is identified.
 

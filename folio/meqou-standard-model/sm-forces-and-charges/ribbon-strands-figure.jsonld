@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-strands",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-strands",
+  "kind": "diagram",
+  "title": "The strands V, W and L",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-standard-model"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-strands-figure.md",
+  "meta": {
+    "file": "figures/ribbon-strands.pdf",
+    "altFile": "figures/ribbon-strands.svg",
+    "generator": "simulators/braid_ribbons.html",
+    "provenance": "figures/ribbon-strands.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

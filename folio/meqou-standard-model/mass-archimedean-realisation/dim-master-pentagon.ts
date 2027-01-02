@@ -9,9 +9,9 @@ export default conjecture({
     validation: "not_checked",
   },
   uses: [
-    "prop:macdonald-hook-telescope",
-    "conj:pachner-pentagon-borromean",
-    "conj:borromean-bloch-group-element",
+    "meqou-foundations:prop:macdonald-hook-content-telescope",
+    "prop:pachner-pentagon-borromean",
+    "prop:borromean-bloch-group-element",
   ],
   cites: [
     "ding-iohara1997",

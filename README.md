@@ -18,8 +18,8 @@ platform for browsing, reviewing, and exploring the work.
 | | |
 |---|---|
 | **Web view** | [litlfred.github.io/qou](https://litlfred.github.io/qou/) |
-| **Build & verify** | [How to Build & Independently Verify](docs/HOW-TO-BUILD.md) (Lean 4, PDFs, site, 80-dps witnesses; web view: [litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)) |
-| **PDF** | [Full paper](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/quantum-observable-universe.pdf) (per-chapter PDFs in [Contents](#contents)) · [build status](https://litlfred.github.io/qou/papers/status.html): which commit each PDF is from, and whether the latest build failed |
+| **Build & verify** | [How to Build & Independently Verify](docs/HOW-TO-BUILD.md) (Lean 4, PDFs, site, 80-dps witnesses — no AI agent required; web view: [litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/), companion `MathlibContrib`: [litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)) |
+| **PDF** | [Complete 5-volume monograph (`meqou-complete.pdf`)](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-complete/meqou-complete.pdf) (per-volume & per-chapter PDFs in [Contents](#contents)) · [build status](https://litlfred.github.io/qou/papers/status.html): which commit each PDF is from, and whether the latest build failed |
 | **Lean library** | [Rendered declarations and source](https://litlfred.github.io/qou/en/lean/) |
 | **QA reports** | [`qa-reports` branch](https://github.com/litlfred/qou/tree/cat/cat-harness/qa-reports), one report per commit |
 | **Workplan** | [Plans and work](https://litlfred.github.io/qou/en/beans/): the open work items, rendered (source: the [`cat/cat-harness/beans`](../../tree/cat/cat-harness/beans) branch) |
@@ -74,10 +74,12 @@ and shows `—` for a chapter that has not been published.
 | 2 | Quantum Universes | [`quantum-universes/`](folio/meqou-foundations/quantum-universes/) | [quantum-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-universes.pdf) |
 | 3 | Dynamics of the Vacuum | [`dynamics-of-the-vacuum/`](folio/meqou-foundations/dynamics-of-the-vacuum/) | [dynamics-of-the-vacuum.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/dynamics-of-the-vacuum.pdf) |
 | 4 | Quantum Observable Universes | [`quantum-observable-universes/`](folio/meqou-foundations/quantum-observable-universes/) | [quantum-observable-universes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-observable-universes.pdf) |
-| 5 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/models-of-qous.pdf) |
-| 6 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
-| 7 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
-| 8 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
+| 5 | One Strand of Any Degree | [`one-strand-of-any-degree/`](folio/meqou-foundations/one-strand-of-any-degree/) | — |
+| 6 | Models of QOUs | [`models-of-qous/`](folio/meqou-foundations/models-of-qous/) | [models-of-qous.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/models-of-qous.pdf) |
+| 7 | Lifting and Descent | [`lifting-and-descent/`](folio/meqou-foundations/lifting-and-descent/) | [lifting-and-descent.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/lifting-and-descent.pdf) |
+| 8 | Braids and Knots | [`braids-and-knots/`](folio/meqou-foundations/braids-and-knots/) | [braids-and-knots.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/braids-and-knots.pdf) |
+| 9 | Quantum Networks and Entanglement | [`quantum-networks-and-entanglement/`](folio/meqou-foundations/quantum-networks-and-entanglement/) | [quantum-networks-and-entanglement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-foundations/chapters/quantum-networks-and-entanglement.pdf) |
+| 10 | Non-Archimedean Valuations, Surreal Gradings, and Period Algebra | [`surreal-and-period-foundations/`](folio/meqou-foundations/surreal-and-period-foundations/) | — |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass
 
@@ -86,11 +88,12 @@ and shows `—` for a chapter that has not been published.
 | # | Chapter | Source | PDF |
 |---|---------|--------|-----|
 | 0 | $q$-Geometry | [`q-geometry/`](folio/meqou-geometry-and-mass/q-geometry/) | [q-geometry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/q-geometry.pdf) |
-| 1 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/brings-surface.pdf) |
-| 2 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mass-endomorphism.pdf) |
-| 3 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
-| 4 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
-| 5 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
+| 1 | The $q$-Series Stokes Data of $4_1$ and $5_2$ | [`knot-stokes-data/`](folio/meqou-geometry-and-mass/knot-stokes-data/) | — |
+| 2 | Bring's Surface | [`brings-surface/`](folio/meqou-geometry-and-mass/brings-surface/) | [brings-surface.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/brings-surface.pdf) |
+| 3 | The Mass Endomorphism | [`mass-endomorphism/`](folio/meqou-geometry-and-mass/mass-endomorphism/) | [mass-endomorphism.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mass-endomorphism.pdf) |
+| 4 | q-Hyperbolic Geometry | [`climax-volume-mass/`](folio/meqou-geometry-and-mass/climax-volume-mass/) | [climax-volume-mass.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/climax-volume-mass.pdf) |
+| 5 | Mechanics of the Aether | [`mechanics-of-the-aether/`](folio/meqou-geometry-and-mass/mechanics-of-the-aether/) | [mechanics-of-the-aether.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/mechanics-of-the-aether.pdf) |
+| 6 | Fluid Dynamics of the Brane | [`fluid-dynamics/`](folio/meqou-geometry-and-mass/fluid-dynamics/) | [fluid-dynamics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-geometry-and-mass/chapters/fluid-dynamics.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter
 
@@ -104,18 +107,19 @@ and shows `—` for a chapter that has not been published.
 | 3 | QCD | [`sm-qcd/`](folio/meqou-standard-model/sm-qcd/) | [sm-qcd.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-qcd.pdf) |
 | 4 | The Weak Force | [`sm-weak-force/`](folio/meqou-standard-model/sm-weak-force/) | [sm-weak-force.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-weak-force.pdf) |
 | 5 | One Generation | [`sm-one-generation/`](folio/meqou-standard-model/sm-one-generation/) | [sm-one-generation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/sm-one-generation.pdf) |
-| 6 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/meqou-standard-model/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/knots-particles-confinement.pdf) |
-| 7 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/meqou-standard-model/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/eightfold-way.pdf) |
-| 8 | Mass Analysis | [`mass-theory/`](folio/meqou-standard-model/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-theory.pdf) |
-| 9 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/meqou-standard-model/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-habiro-plancherel.pdf) |
-| 10 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/meqou-standard-model/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-archimedean-realisation.pdf) |
-| 11 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/meqou-standard-model/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/nuclear-interactions.pdf) |
-| 12 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/meqou-standard-model/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/molecular-construction.pdf) |
-| 13 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/meqou-standard-model/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/organic-chemistry.pdf) |
-| 14 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/meqou-standard-model/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/gravity-spacetime.pdf) |
-| 15 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/meqou-standard-model/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/stochastic-mechanics.pdf) |
-| 16 | Information-Theoretic Perspectives | [`information-theory/`](folio/meqou-standard-model/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/information-theory.pdf) |
-| 17 | Measurement and Observation | [`measurement-observation/`](folio/meqou-standard-model/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/measurement-observation.pdf) |
+| 6 | The Pieces, for V, W and L | [`sm-pieces/`](folio/meqou-standard-model/sm-pieces/) | — |
+| 7 | Knots, Particles, and Confinement | [`knots-particles-confinement/`](folio/meqou-standard-model/knots-particles-confinement/) | [knots-particles-confinement.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/knots-particles-confinement.pdf) |
+| 8 | The Eightfold Way and Flavor Structure | [`eightfold-way/`](folio/meqou-standard-model/eightfold-way/) | [eightfold-way.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/eightfold-way.pdf) |
+| 9 | Mass Analysis | [`mass-theory/`](folio/meqou-standard-model/mass-theory/) | [mass-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-theory.pdf) |
+| 10 | Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower | [`mass-habiro-plancherel/`](folio/meqou-standard-model/mass-habiro-plancherel/) | [mass-habiro-plancherel.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-habiro-plancherel.pdf) |
+| 11 | Post-Wall Archimedean Period and Three-Calibration Realisation | [`mass-archimedean-realisation/`](folio/meqou-standard-model/mass-archimedean-realisation/) | [mass-archimedean-realisation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/mass-archimedean-realisation.pdf) |
+| 12 | Nuclear Interactions and Binding | [`nuclear-interactions/`](folio/meqou-standard-model/nuclear-interactions/) | [nuclear-interactions.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/nuclear-interactions.pdf) |
+| 13 | Molecular Construction from Nucleon Braids | [`molecular-construction/`](folio/meqou-standard-model/molecular-construction/) | [molecular-construction.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/molecular-construction.pdf) |
+| 14 | Organic Chemistry from Hopf Chains | [`organic-chemistry/`](folio/meqou-standard-model/organic-chemistry/) | [organic-chemistry.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/organic-chemistry.pdf) |
+| 15 | Gravity and Spacetime Emergence | [`gravity-spacetime/`](folio/meqou-standard-model/gravity-spacetime/) | [gravity-spacetime.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/gravity-spacetime.pdf) |
+| 16 | Stochastic Mechanics | [`stochastic-mechanics/`](folio/meqou-standard-model/stochastic-mechanics/) | [stochastic-mechanics.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/stochastic-mechanics.pdf) |
+| 17 | Information-Theoretic Perspectives | [`information-theory/`](folio/meqou-standard-model/information-theory/) | [information-theory.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/information-theory.pdf) |
+| 18 | Measurement and Observation | [`measurement-observation/`](folio/meqou-standard-model/measurement-observation/) | [measurement-observation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-standard-model/chapters/measurement-observation.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Volume 3: Empirics
 
@@ -125,7 +129,8 @@ and shows `—` for a chapter that has not been published.
 |---|---------|--------|-----|
 | 0 | Predicted Particle Spectra | [`predicted-spectra/`](folio/meqou-empirics/predicted-spectra/) | [predicted-spectra.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/predicted-spectra.pdf) |
 | 1 | Physical Observations | [`observations/`](folio/meqou-empirics/observations/) | [observations.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/observations.pdf) |
-| 2 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/meqou-empirics/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/predictions-and-falsifiers.pdf) |
+| 2 | Standard Model Comparisons | [`standard-model-comparisons/`](folio/meqou-empirics/standard-model-comparisons/) | — |
+| 3 | Pre-Registered Predictions and Falsifiers | [`predictions-and-falsifiers/`](folio/meqou-empirics/predictions-and-falsifiers/) | [predictions-and-falsifiers.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-empirics/chapters/predictions-and-falsifiers.pdf) |
 
 ### Models and Empirics of Quantum Observable Universes, Annexes
 
@@ -385,6 +390,7 @@ To build on the simulators (embed them, drive them from Node or a shell, read th
 | Beta Decay Braid | [`simulators/beta_decay_braid.html`](simulators/beta_decay_braid.html) |
 | Beta Decay Halflife | [`simulators/beta_decay_halflife.html`](simulators/beta_decay_halflife.html) |
 | Braid Closure | [`simulators/braid_closure.html`](simulators/braid_closure.html) |
+| Braid Ribbons | [`simulators/braid_ribbons.html`](simulators/braid_ribbons.html) |
 | Bring Braids 3d | [`simulators/bring_braids_3d.html`](simulators/bring_braids_3d.html) |
 | Bring Branch Point | [`simulators/bring_branch_point.html`](simulators/bring_branch_point.html) |
 | Brings Surface | [`simulators/brings_surface.html`](simulators/brings_surface.html) |
@@ -425,9 +431,11 @@ changed.
 | Artefact | On `gh-pages` (any collaborator) |
 |----------|----------------------------------|
 | Folio landing page | [index.html](https://github.com/litlfred/qou/blob/gh-pages/index.html) |
-| Papers: PDF, per-chapter PDFs, flattened LaTeX | [papers/](https://github.com/litlfred/qou/tree/gh-pages/papers) |
+| How to build & verify (HTML) | [how-to-build/index.html](https://github.com/litlfred/qou/blob/gh-pages/how-to-build/index.html) ([web view](https://litlfred.github.io/qou/how-to-build/)) |
+| Complete 5-volume monograph (PDF) | [meqou-complete.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-complete/meqou-complete.pdf) |
+| Papers: per-volume PDFs, per-chapter PDFs, flattened LaTeX | [papers/](https://github.com/litlfred/qou/tree/gh-pages/papers) |
 | PDF build status | [papers/status.json](https://github.com/litlfred/qou/blob/gh-pages/papers/status.json) |
-| Glossary (PDF) | [glossary.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/quantum-observable-universe/glossary.pdf) |
+| Annexes & Glossary (PDF) | [meqou-annexes.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/meqou-annexes.pdf) · [notation.pdf](https://github.com/litlfred/qou/blob/gh-pages/papers/meqou-annexes/chapters/notation.pdf) |
 | Lean library | [en/lean/](https://github.com/litlfred/qou/tree/gh-pages/en/lean) |
 | Python API docs | [en/python-api/](https://github.com/litlfred/qou/tree/gh-pages/en/python-api) |
 | Rust API docs | [en/rust-api/](https://github.com/litlfred/qou/tree/gh-pages/en/rust-api) |
@@ -472,8 +480,8 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `folio/<paper>/` | **Authoritative content objects** (`.ts` + `.md` + `.lean` triples) |
 | `folio/schema/` | Type system, Zod schemas, builder functions |
 | `folio/pipeline/` | Folio-specific audits; validation, rendering and build pipelines come from the platform |
-| `folio/quantum-observable-universe/` | Main paper — chapters, appendices, Lean |
-| `folio/quantum-observable-universe/lean/` | Lean 4 formalization (`lakefile.toml`, `QOU/`) |
+| `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/` | Five MEQOU monograph volumes (Volumes 0–3 and Annexes A–K), assembled as one book by `folio/compilations/meqou-complete.ts` |
+| `folio/quantum-observable-universe/lean/` | Shared Lean 4 formalization (`lakefile.toml`, `QOU/` + 8 reservoir libraries, requiring `MathlibContrib` from [`litlfred/mathlib4`](https://github.com/litlfred/mathlib4/tree/main/MathlibContrib)) |
 | `folio-assistant/` | Platform: MCP server, auth, viewer, chat UI |
 | `fsh-guts/deprecated/` | PARKED pre-Skills/Tools client-side rendering: the 11 interactive HTML/WebGL simulators and `ruby-3d-viewer.html`. Moved 2026-09-26 on owner ruling (static just-the-docs render instead); kept, not deleted — "we can pull out later if we need". |
 | `computations/` | Python compute scripts + `*.witness.json` (in-repo Layer 3) |
@@ -514,6 +522,7 @@ The compute pipeline is layered into reusable packages so external researchers c
 | `lean-orphan-gate.yml` | lean-orphan-gate |
 | `lint-report.yml` | lint-report |
 | `lp-dual-gate.yml` | lp-dual-gate |
+| `notation-index-sync.yml` | Notation index sync |
 | `paper-builder-image.yml` | Build paper-builder Docker image |
 | `paper-pdf.yml` | Paper PDF |
 | `paper-preflight.yml` | Paper preflight |
@@ -536,14 +545,15 @@ The compute pipeline is layered into reusable packages so external researchers c
 
 ## Building & Independent Verification
 
-Complete, copy-pasteable instructions to reproduce and verify every Lean 4 proof (fast cached or cold zero-trust from source), 80-decimal-place numerical witness, typeset PDF, and interactive HTML/WebGL page on a clean machine **with no AI tooling required** live in **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)**, alongside the companion `MathlibContrib` guide in **[`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md)**).
+Complete, copy-pasteable instructions to reproduce and verify every Lean 4 proof (fast cached or cold zero-trust from source), 80-decimal-place numerical witness, typeset PDF (`meqou-complete.pdf` and standalone volumes), and interactive HTML/WebGL page on a clean machine **with no AI tooling required** live in **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)**, alongside the companion `MathlibContrib` guide at **[litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)** / **[`litlfred/mathlib4/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md)**).
 
 ### Quickstart: platform bootstrap, content validation, and PDF build
 
 ```bash
 bash scripts/setup-folio-assistant.sh                                      # Mount pinned platform layers (index.lock.json) + bun install
-bash scripts/kg-update-check.sh --check                                    # Verify JSON-LD Knowledge Graph nodes
+bash scripts/kg-update-check.sh --check                                    # Verify JSON-LD Knowledge Graph nodes + CompositePublication
 bun run scripts/run-validate.ts folio/meqou-foundations                    # Validate content objects (meqou-foundations .. meqou-annexes)
+bash scripts/build-paper-pdf.sh --composite meqou-complete --out-dir build/pdf/meqou-complete
 bash scripts/build-paper-pdf.sh --paper meqou-foundations --out-dir build/pdf/meqou-foundations
 ```
 

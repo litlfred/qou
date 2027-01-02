@@ -669,6 +669,20 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/frobenius-antipode-unifies-chirality-and-tower-interpretation.md:7 still asserts 'averaged over the complete symmetric group of four nucleons'.",
         "notes": "Cold re-review (qou-vstf Batch 13): decorative 'complete symmetric group' intensifier and unmotivated |S_4| identification remain in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "7ac100398777",
+          "ts": "79ef54beb17a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r6",
+          "version": "v1"
+        },
+        "reviewed_tree": "91cd5af4fecfee34070482d5ac7783b5b18b369d",
+        "evidence": "Removed decorative 'complete symmetric group' intensifier and framed Vol(B_3)/24 = Vol(B_3)/|S_4| as a numerical match rather than a proved geometric averaging."
       }
     ],
     "trap-nonspeakable": [

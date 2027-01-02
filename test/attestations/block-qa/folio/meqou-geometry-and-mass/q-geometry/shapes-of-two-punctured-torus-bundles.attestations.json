@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/shapes-of-two-punctured-torus-bundles",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/shapes-of-two-punctured-torus-bundles"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ed809800bc73",
+          "ts": "98ee4fc9a8de",
+          "lean": "7b56bee719d6",
+          "lean_statement": "65cf0c9736bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d40227d933ad498896a3b84737d07c74fd2900e3",
+        "evidence": "Independent review by a separate agent on 2027-01-01 compared statement and proof with the Lean file and recomputed the algebra; it found no false formula. Lean uses s = 1 - u. Afterwards the title and the commentary (which bundles, shape fields, tau word) were corrected; not re-reviewed."
+      },
+      {
+        "field_hash": {
+          "md": "a35079d86718",
+          "ts": "98ee4fc9a8de",
+          "lean": "7b56bee719d6",
+          "lean_statement": "65cf0c9736bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7b160e1202e7457fe7391ade1597f4d3f4ddd7f2",
+        "evidence": "On 2027-01-01 one sentence of the commentary changed: the factor of prop:gluing-matrices-of-punctured-torus-bundles is now 2. The statement, the proof and the Lean are unchanged since the previous verdict, which this entry carries forward; they were not compared again."
+      },
+      {
+        "field_hash": {
+          "md": "5463b8b1b8f8",
+          "ts": "98ee4fc9a8de",
+          "lean": "7b56bee719d6",
+          "lean_statement": "65cf0c9736bb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "43c581c792c996e9692b6957a82fd7859fb69270",
+        "evidence": "The independent review on 2027-01-01 covered only the one changed sentence of the commentary (the factor 2 improves to 1 for these shapes) and passed it. Statement, proof and Lean are unchanged since the earlier verdict, which this entry carries forward."
+      }
+    ]
+  }
+}

@@ -587,6 +587,40 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "5b73f397424a",
+          "ts": "5ac0bbfae4cf",
+          "lean": "5e986778196b",
+          "lean_statement": "7b2325a37fc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "3-RT cold check against substrate-line-bundle.lean :: SubstrateLineBundle: G_m-torsor Q = End(1) tensor_Z G_m over Spec R in a quantum universe with weight decomposition and Reeb derivation, aether unit sections q in R^x, and universal aether differential q^{-1} d + (1 - q^{-1}) pi_V o d.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "846d2fa518f7",
+          "ts": "5ac0bbfae4cf",
+          "lean": "5e986778196b",
+          "lean_statement": "7b2325a37fc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold 3-RT check against SubstrateLineBundle: model of a quantum universe (C, A, tau) over CommRing R equipped with weight decomposition (pi_H, pi_V) and Reeb derivation xi.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "proof-statement-integrity": [
@@ -945,6 +979,40 @@
         "reviewed_tree": "359291008dcf3777373adcb81df10484300895c8",
         "evidence": "Cold re-review of substrate-line-bundle.md: rewritten cleanly as def:aether-line-bundle; all six copula-avoidance and intensifier sites ('operates as a strict map', 'dominate the physics', 'executing q -> q0', 'exactly recovers') removed.",
         "notes": "qou-vstf Batch 10 cold re-review."
+      },
+      {
+        "field_hash": {
+          "md": "5b73f397424a",
+          "ts": "5ac0bbfae4cf",
+          "lean": "5e986778196b",
+          "lean_statement": "7b2325a37fc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-hypothesis-w1-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold full-text check of substrate-line-bundle.md: zero rhetorical superlatives.",
+        "notes": "Aligned monograph .md hypotheses to proved QuantumUniverse / BraidedCategory / [CommRing R] Lean statement (qou-qdwi Wave 1, issue #22364)."
+      },
+      {
+        "field_hash": {
+          "md": "846d2fa518f7",
+          "ts": "5ac0bbfae4cf",
+          "lean": "5e986778196b",
+          "lean_statement": "7b2325a37fc3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-qdwi-w1-remediation-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "6ce6b393dfdfb50d1fcae39805cedcc368c5b7d7",
+        "evidence": "Cold prose check: standard mathematical term 'universal aether differential' over G_m = Spec Z[q, q^{-1}], zero promotional language.",
+        "notes": "Merge-lane review remediation on #22367: model of a quantum universe (C, A, tau) + explicit invariant integral / dualisability hypotheses."
       }
     ],
     "trap-nonspeakable": [

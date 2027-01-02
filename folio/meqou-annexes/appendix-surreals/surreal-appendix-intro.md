@@ -5,7 +5,7 @@ real-closed field containing every ordered-field extension of
 $\mathbb{R}$, including the hyperreals $^{*}\mathbb{R}$, the ordinals
 $\mathrm{Ord}$, and all Hahn series $\mathbb{R}((t^{G}))$ \cite{conway1976,ehrlich2012}.
 
-**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#meqou-foundations:prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending $\mathbb{R}$ (such as the hyperreals $^{*}\mathbb{R}$); birthday bounds adjoin an ordinal-valued :refterm[birthday grading]{#birthday-grading}; and statements invoking Conway simplicity use the full surreal field structure modelled by $\mathbf{No}$. Each block states its status. The proved results are mostly algebraic statements over a commutative ring or an ordered field (limit transfer at the hyperreals, rational cuts, divided-power identities, sign rules for transseries); beside them stand conjectures, which say so in their titles or statements, and remarks that interpret blocks of the main text.
+**How this appendix relates to the rest of the paper.** The paper is developed over a general commutative ring $R$, and its categorical results hold for every $R$ at once ([why not the real numbers](#meqou-foundations:prose:intro-why-not-the-reals)). Neither $\mathbb{R}$ nor $\mathbf{No}$ is the native ground field: both are realisations applied at the end. The surreal realisation is the one that keeps the algebraic structure of an error term, naming infinitesimal and infinite errors as genuine elements instead of collapsing them to a real bound, and the classical statements are recovered from it by taking standard parts. The axiomatic hypotheses are stratified into three levels: infinitesimals, standard parts, and limit transfer require only a non-archimedean ordered field extending $\mathbb{R}$ (such as the hyperreals $^{*}\mathbb{R}$); birthday bounds adjoin an ordinal-valued :refterm[birthday grading]{#meqou-foundations:birthday-grading}; and statements invoking Conway simplicity use the full surreal field structure modelled by $\mathbf{No}$. Each block states its status. The proved results are mostly algebraic statements over a commutative ring or an ordered field (limit transfer at the hyperreals, rational cuts, divided-power identities, sign rules for transseries); beside them stand conjectures, which say so in their titles or statements, and remarks that interpret blocks of the main text.
 
 **Motivation for the surreal lift**
 
@@ -19,8 +19,11 @@ Four distinct uses motivate the lift:
    composed with Robinson's standard-part map \cite{robinson1966}.
    The classical regime becomes a quotient, not a limit. For
    sequences this is proved at the hyperreals
-   ([limit transfer](#thm:hyperreal-limit-transfer)); for the functor
-   it is a [conjecture](#conj:classical-limit-stpart).
+   ([limit transfer](#meqou-geometry-and-mass:thm:hyperreal-standard-part-transfer)), and for
+   structure constants rational in $q$ and regular at $q = 1$
+   ([standard part at $q = 1 + \varepsilon$](#prop:classical-limit-stpart));
+   for the functor it is a
+   [reading](#rem:classical-limit-functor-question).
 
 2. **A grading source aligned with braid combinatorics.** Gonshor's
    sign-sequence presentation of $\mathbf{No}$ \cite{gonshor1986} assigns
@@ -31,7 +34,7 @@ Four distinct uses motivate the lift:
    The Hoefsmit seminormal form ([Hoefsmit seminormal
    form](#meqou-foundations:prop:hoefsmit-seminormal-form)) turns out to *be* the
    surreal $\{L \mid R\}$ construction in disguise
-   ([Hoefsmit is surreal construction](#prop:hoefsmit-is-surreal-construction)).
+   ([Hoefsmit is surreal construction](#meqou-geometry-and-mass:prop:hoefsmit-conway-sign-embedding)).
 
 3. **Named values for blow-ups and singularities.** The Möbius
    energy integral, renormalisation scales, and hyperbolic-volume
@@ -45,8 +48,9 @@ Four distinct uses motivate the lift:
    $= 0$; vacuum $= 0$) can be relaxed to hold *up to an
    infinitesimal*. The archimedean theory is recovered by taking
    standard parts, and the surreal theory would carry, in addition,
-   the size of the infinitesimal deviation. These relaxations are
-   stated as conjectures.
+   the size of the infinitesimal deviation. For the first two the
+   relaxed axiom is proved to be the strict one; the relaxed vacuum
+   loop is recorded as a reading.
 
 **Lossiness of the lift**
 

@@ -1,0 +1,5 @@
+*Item 1.* Both $R[[z]]$ and $R\langle\langle\zeta\rangle\rangle_{\mathrm{DP}}$ share the underlying $R$-module $R^{\mathbb{N}}$, so the identity on coefficient sequences gives mutually inverse $R$-linear maps $\mathcal{B}_R$ and $\mathcal{L}_R$, and comparing degree-$n$ coefficients immediately verifies $\mathcal{B}_R(f \circledast_{\mathrm{B}} g) = \mathcal{B}_R(f) \star \mathcal{B}_R(g)$.
+
+*Item 2.* Evaluating $\mathcal{B}_R$ on $(a^n)$ gives $\exp_{\mathrm{DP}}(a\zeta)$, and at degree $n$, $\iota_R(\sum_k \zeta^k)_n = n! = \mathcal{B}_R(F_!)_n$. By definition $(\partial_{\mathrm{DP}} b)_n = b_{n+1}$, and $(\gamma_1(\zeta) \star \mathcal{B}_R(f))_{n+1} = \binom{n+1}{1} f_n = (n + 1) f_n$.
+
+*Items 3 and 4.* Over a $\mathbb{Q}$-algebra, $n!(f_n/n!) = f_n$, proving $\iota_A(\mathcal{B}_A^{\mathrm{div}}(f)) = \mathcal{B}_A(f)$. The remaining identities follow degree by degree: $(m!)^2 c_m = m!(m! c_m)$, $\{n\}_1 = n$ gives $\{n\}_1! = n!$, and $(C \cdot \iota_R(\sum_k A^k \zeta^k))_n = C A^n n!$ matches the cleared Gevrey-1 bound identically. $\square$

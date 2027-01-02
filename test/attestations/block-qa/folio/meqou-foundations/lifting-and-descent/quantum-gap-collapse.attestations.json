@@ -261,6 +261,23 @@
         },
         "reviewed_tree": "9f2947abc18849c86769a4d9bebc49c21a29f85d",
         "evidence": "The narrative proof matches quantum_gap_collapse_every_item item by item. Item 3: the clause on the braiding, its double braiding, and the limit of the R-matrix entry by entry (rMat_tendsto_one: s tends to 1, q = s^2, coefficient q^(n(n-1)/2)(q-q^-1)^n/[n]!) are each a clause of the Lean theorem."
+      },
+      {
+        "field_hash": {
+          "md": "441ff35107ab",
+          "ts": "6e6f505f632e",
+          "lean": "7e73b65929e2",
+          "lean_statement": "a262f0b22719"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-rater-strategy-clarity": [

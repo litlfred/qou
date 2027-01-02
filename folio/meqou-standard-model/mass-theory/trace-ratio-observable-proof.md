@@ -1,6 +1,6 @@
 The trace factorises into one volume per generator, so the question is which volumes the decay changes. The answer follows from locality: a volume sees only its own nucleon and the later ones.
 
-**Why a ratio.** By the [factorisation theorem](#thm:markov-trace-factorization), the Markov trace of a nuclear braid is a product of $A - 1$ generator volumes $\hat{V}_i = z\,a_i + b_i$, so it grows exponentially with $A$. Parent and daughter have the same $A$ and share most of their crossings, so most of that growth is common to both. The ratio of the two traces removes the part of the nucleus that the transition leaves alone. For parent $\mathcal{N}(Z, N)$ and daughter $\mathcal{N}(Z+1, N-1)$ the factorisation gives
+**Why a ratio.** By the [factorisation theorem](#meqou-foundations:thm:markov-trace-generator-ordered-factorisation), the Markov trace of a nuclear braid is a product of $A - 1$ generator volumes $\hat{V}_i = z\,a_i + b_i$, so it grows exponentially with $A$. Parent and daughter have the same $A$ and share most of their crossings, so most of that growth is common to both. The ratio of the two traces removes the part of the nucleus that the transition leaves alone. For parent $\mathcal{N}(Z, N)$ and daughter $\mathcal{N}(Z+1, N-1)$ the factorisation gives
 
 $$
   \frac{\mathrm{tr}(\mathcal{N}(Z, N))}{\mathrm{tr}(\mathcal{N}(Z+1, N-1))}

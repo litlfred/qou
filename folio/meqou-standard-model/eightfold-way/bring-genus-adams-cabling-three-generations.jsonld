@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-aether-parameter",
     "papers/meqou-standard-model/blocks/rem-dictionary-flavor-layer",
-    "papers/meqou-standard-model/blocks/prop-torus-link-t2n-genus"
+    "papers/meqou-foundations/blocks/prop-two-strand-torus-conway-genus"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-bring-genus-adams-cabling-three-generations"

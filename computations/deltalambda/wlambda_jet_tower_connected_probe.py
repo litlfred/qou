@@ -171,8 +171,8 @@ def main() -> int:
         frac = (wstd / tot if tot else mp.mpf(0))
         rows[k] = dict(w_sym=fmt(ws), w_std=fmt(wstd), w_alt=fmt(wa),
                        std_frac=fmt(frac), c_k=fmt(normalization_c(k)))
-        print(f"{k:<4}{float(ws):<14.8f}{float(wstd):<15.8f}{float(wa):<14.8f}"
-              f"{float(frac):<10.6f}{float(normalization_c(k)):<10.6f}")
+        print(f"{k:<4}{mp.nstr(ws, 10):<14}{mp.nstr(wstd, 10):<15}{mp.nstr(wa, 10):<14}"
+              f"{mp.nstr(frac, 8):<10}{mp.nstr(normalization_c(k), 8):<10}")
 
     # 1. The RAW connected standard-channel weight GROWS with the jet level (it is
     #    the multiplicity-weighted Plancherel expectation of (2,1) in the restriction,
@@ -183,9 +183,11 @@ def main() -> int:
     d = [_ws[k] - _ws[k - 1] for k in range(4, K + 1)]
     grows = all(_ws[k] > _ws[k - 1] for k in range(4, K + 1)) \
         and all(d[i] > d[i - 1] for i in range(1, len(d)))
+    from decimal import Decimal
+    _wstd_disp = "[" + ", ".join(str(Decimal(mp.nstr(v, 30)).quantize(Decimal("0.001")).normalize()) for v in wstd_vals) + "]"
     all_ok &= rec("jet_tower_w_std_grows_unbounded",
                   grows,
-                  f"w_std(k) k=3..{K}: {[round(float(v),3) for v in wstd_vals]} — monotone "
+                  f"w_std(k) k=3..{K}: {_wstd_disp} — monotone "
                   f"growth with GROWING increments (~2.5x/level) -> UNBOUNDED, "
                   f"extensive-capable connected content in the tower")
 
@@ -193,9 +195,10 @@ def main() -> int:
     #    -> the connected channel does not wash out as you climb the tower.
     fracs = [mp.mpf(rows[k]['std_frac']) for k in rows if k >= 4]
     stable_share = (max(fracs) - min(fracs)) < 0.03
+    _frac_disp = "[" + ", ".join(str(Decimal(mp.nstr(f, 30)).quantize(Decimal("0.0001")).normalize()) for f in fracs) + "]"
     all_ok &= rec("std_connected_share_stable",
                   stable_share,
-                  f"std fraction k>=4: {[round(float(f),4) for f in fracs]} (stable ~0.51 -> "
+                  f"std fraction k>=4: {_frac_disp} (stable ~0.51 -> "
                   f"the connected channel holds a constant ~half share up the tower)")
 
     verdict = ("POSITIVE REDIRECT (no closure): contrary to the naive expectation, the "

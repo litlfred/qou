@@ -7,4 +7,4 @@ Under this flow:
 2. The classical sum $\sum_{p \le x} 1$ becomes the spectral trace over Reeb eigenvalues. On the [time loop](#def:reeb-time-loop) the period $\Omega_q$, the order of $\zeta$, discretizes the spectrum, transforming the continuous real line into the iterated composition $\varphi_\zeta, \varphi_\zeta^2, \ldots, \varphi_\zeta^{\Omega_q} = \mathrm{id}$.
 3. The classical logarithm $\ln t$ becomes the $q$-deformed logarithm $\ln_q(t)$, encoding the non-commutative correction to the clock rate.
 
-This transition from a static number line to a dynamic flow with periodic prime orbits powers the :refterm[quantum observable universe]{#quantum-observable-universe}. Defect counting, the spectral trace, and stability analysis all map to studying the closed orbits and eigenvalues under $\xi_q$.
+This transition from a static number line to a dynamic flow with periodic prime orbits governs the Reeb dynamics of a [quantum universe](#def:quantum-universe). Defect counting, the spectral trace, and stability analysis all map to studying the closed orbits and eigenvalues under $\xi_q$.

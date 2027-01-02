@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-19T15:19:42.131233+00:00",
-  "commitSha": "91360c7ccc6451cf0725a1ecc13ecd76ce56f3e1",
+  "computedAt": "2027-01-01T18:06:05.296759+00:00",
+  "commitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "assertions": [
     {
       "name": "kite_power_equals_3A_minus_1[proton]",
@@ -48,11 +48,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 22367,
+  "durationMs": 20040,
   "computation": "kite-tail-reconciliation",
   "scriptFile": "kite_tail_reconciliation.py",
-  "scriptHash": "efdd3faed6ee",
-  "scriptCommitSha": "f5e4a36ca64d372431df6a1cdcb7daa255c93230",
+  "scriptHash": "2c78bdb0fefa",
+  "scriptCommitSha": "c87021b47ca082c948b1b1531336a21b869ab0d6",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -60,11 +60,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -133,5 +137,7 @@
       }
     },
     "convention": "D: z = q^3/(q^2+1); p-n letter bring_color_weighted"
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy factorisation of convention-D Markov trace denominator in formal u=q^(1/2); no substrate q0 read"
 }

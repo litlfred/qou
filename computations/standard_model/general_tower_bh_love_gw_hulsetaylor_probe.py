@@ -18,9 +18,15 @@ No fitted parameters (`fitted_parameters = 0`), `selected = "none"`, `fake_retir
 from __future__ import annotations
 
 import json
-import math
 import sys
 from pathlib import Path
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "tools" / "qou-substrate" / "python"))
@@ -147,7 +153,7 @@ def main() -> None:
             for ell in range(2, 6):
                 lhat_a = flint.arb(ell) / flint.arb(dm2)
                 lhat_m = mp.mpf(ell) / mp.mpf(dm2)
-                g = math.gcd(ell, dm2)
+                g = _gcd(ell, dm2)
                 num_r, den_r = ell // g, dm2 // g
                 if den_r == 1:
                     regime = "EXACT_ZERO_POLYNOMIAL_TERMINATION"

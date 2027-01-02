@@ -156,6 +156,20 @@
         "reviewed_tree": "bbbece046dc05888f210b4aa652fb7522276ad9b",
         "severity": "minor",
         "evidence": "Cold re-review: archimedean-realization-functor-interpretation.md:20-21 still retains the redundant '**Synthesis.**' closing paragraph restating 'adelic stitching, motivic integration, and archimedean projection' and ending on 'exemplifies this mechanism.'"
+      },
+      {
+        "field_hash": {
+          "md": "973f70a8f92c",
+          "ts": "14d409fe29fe"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r5",
+          "version": "v1"
+        },
+        "reviewed_tree": "a778f2790219c0907cd4ca2b496514392de63ea2",
+        "evidence": "Removed the redundant '**Synthesis.**' restatement paragraph and prose em-dash while retaining the Kashaev-limit example for algebraic quantum volume."
       }
     ],
     "trap-performed-warmth": [

@@ -40,6 +40,23 @@
         "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
         "evidence": "3-RT cold check against CompactQuantumMetrics/OqSU2StructureStatements.lean :: hopf_statement over [CommRing R] (q : Rˣ): coassociativity, two-sided counit, antipode S, and two-sided inverse T (co-antipode for the opposite coproduct) match all conjuncts of hopf_statement.",
         "notes": "Tightened monograph .md prose to match the proved [CommRing R] / minimal-axiom Lean statement (vacuum-aether Wave 2, issue #22345)."
+      },
+      {
+        "field_hash": {
+          "md": "6ad0e47a1d58",
+          "ts": "56d7c40471a1",
+          "lean": "5440eb871b38",
+          "lean_statement": "6ec8ad41db31"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ],
     "proof-substantive": [

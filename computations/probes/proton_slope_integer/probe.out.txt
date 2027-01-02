@@ -1,0 +1,6 @@
+muon V^2: components 1, R1 (c+1)/2 = 1.0, R2 b1(fibre)/2 = 1.0, R3 vol/v41 = 1.00000, R4 canonical tets/2 = 1.0
+proton V^3: components 3, R1 (c+1)/2 = 2.0, R2 b1(fibre)/2 = 2.0, R3 vol/v41 = 3.60992, R4 canonical tets/2 = 4.0
+tau s0^6 s1^-1: components 2, R1 (c+1)/2 = 1.5, R2 b1(fibre)/2 = 2.5, R3 vol/v41 = 0.00000, R4 canonical tets/2 = n/a
+H1 aBaBBaaBaB: components 3, R1 (c+1)/2 = 2.0, R2 b1(fibre)/2 = 4.0, R3 vol/v41 = 7.81510, R4 canonical tets/2 = 11.0
+H2 aBaBaBBBaa: components 3, R1 (c+1)/2 = 2.0, R2 b1(fibre)/2 = 4.0, R3 vol/v41 = 6.39295, R4 canonical tets/2 = 8.0
+R5: three-strand bundle of V vol/v41 = 2.00000; punctured-torus bundle of V vol/v41 = 1.00000

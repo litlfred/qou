@@ -1,14 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { definition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:majorana-condensate-scale",
+export default definition({
+  label: "def:majorana-condensate-scale",
+  renamedFrom: ["conj:majorana-condensate-scale"],
   title:
-    "Majorana mass scale of the full-twist $B - L$ condensate in the seesaw clause",
+    "Majorana scale of the full-twist $B - L$ condensate, with exponent $k$",
   lean: {
     ref: "qou:QOU.StandardModel.MajoranaCondensateScale.MajoranaCondensateScalePremise",
     validation: "not_checked",
   },
   uses: [
+    "meqou-standard-model:def:standard-model",
     "meqou-foundations:def:aether-parameter",
     "meqou-foundations:prop:hecke-relations-from-braiding",
     "meqou-foundations:prop:full-twist-twists",
@@ -29,6 +31,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Restated under the owner's card tap of 2027-01-01 19:55:52Z (card cmsg_01CLiYvjTLE97k3bqmy2GDQM7i4tTQWFrcaxQJYDjdHaW8, option \"Yes, all twelve\"). Kind conjecture -> definition: the statement is a choice of the model. The Lean class is kept as the formal statement of the choice and has no instance. No number changed. That the exponent is free is now `prop:majorana-exponent-free`. The previous text is in the Recycle Bin at `fsh-guts/retired-blocks/one-rule-2027-01-01-sm-annex-eightfold/`." },
     {
       kind: "status",
       date: "2026-12-18",

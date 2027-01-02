@@ -72,6 +72,23 @@
         },
         "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
         "evidence": "Cold 3-round-trip verification (qou-ksa9): prop:max-plus-composition hypotheses (CommRing R, Nontrivial R, PositiveCone R C, finite intermediate index type J, PosOrZero C on all matrix entries A i j and B j k) and all 4 conclusions (entrywise PosOrZero C closure of polyMatrixMul A B, pathSupport non-emptiness iff product entry nonzero, top-degree cancellation freedom and max-plus degree formula over pathSupport, and leading-coefficient sum over argmax intermediates in C) match QOU.LeastAction.MaxPlusComposition.max_plus_composition (0 sorry) and max-plus-composition-proof.md."
+      },
+      {
+        "field_hash": {
+          "md": "da4d6375fef3",
+          "ts": "a10f5e92daff",
+          "lean": "a206dc81a2b5",
+          "lean_statement": "01c6654ba546"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.LeastAction.MaxPlusComposition.max_plus_composition: over a commutative ring R with positive cone C, polynomial arrays over R[q] with leading coefficients in C compose without leading-term cancellation so deg(AB)_{ij} = max_{k in S_{ij}}(deg A_{ik} + deg B_{kj}) and deg tr(A) = max_{A_{ii}!=0} deg A_{ii}.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
       }
     ]
   }

@@ -116,7 +116,7 @@ def main() -> int:
     print(f"     leading cap κ·(ln q₀)² = {mp.nstr(cap, 12)}  (= G1 real-boost value)")
     assertions.append({
         "name": "leading_cap_equals_real_boost_value",
-        "computed": mp.nstr(cap, 30), "expected": "0.004714", "tolerance": _tol(1e-5),
+        "computed": mp.nstr(cap, 30), "expected": "0.004714", "tolerance": "1e-05",
         "passed": bool(abs(cap - mp.mpf("0.004714")) < mp.mpf("1e-5")),
         "source": "κ·(ln q₀)² = the pure-boost Im 𝔙₄₁ (G1), the leading upper bound"})
 
@@ -131,13 +131,13 @@ def main() -> int:
           f"{mu_unreachable}")
     assertions.append({
         "name": "muon_exceeds_leading_cap",
-        "computed": mp.nstr(ratio_mu, 30), "expected": "2.054", "tolerance": _tol(1e-2),
+        "computed": mp.nstr(ratio_mu, 30), "expected": "2.054", "tolerance": "0.01",
         "passed": bool(mu_unreachable and ratio_mu > 2),
         "source": "S_μ = 2.054 × κ(ln q₀)² > cap ⇒ required Im²u < 0 ⇒ "
                   "unreachable by leading form for any real spin"})
     assertions.append({
         "name": "muon_required_im2_negative",
-        "computed": mp.nstr(need_im2_mu, 30), "expected": "-0.01147", "tolerance": _tol(1e-4),
+        "computed": mp.nstr(need_im2_mu, 30), "expected": "-0.01147", "tolerance": "0.0001",
         "passed": bool(need_im2_mu < 0),
         "source": "Im²u = Re²u − S_μ/κ < 0 (impossible): muon magnitude is NOT a "
                   "spin datum; needs O(u⁴) NZ tail or enlarged Re u"})
@@ -151,7 +151,7 @@ def main() -> int:
     print(f"     ⇒ the sign flip IS realizable by the spin part (diagonal crossed)")
     assertions.append({
         "name": "proton_signflip_spin_exists",
-        "computed": mp.nstr(need_im2_pr, 30), "expected": "0.10201", "tolerance": _tol(1e-4),
+        "computed": mp.nstr(need_im2_pr, 30), "expected": "0.10201", "tolerance": "0.0001",
         "passed": bool(pr_spin_exists),
         "source": "Im²u = Re²u − S_p/κ > 0 ⇒ a real spin part reproduces S_p<0 "
                   "(the sign flip is a spin datum, open bean qou-fook)"})

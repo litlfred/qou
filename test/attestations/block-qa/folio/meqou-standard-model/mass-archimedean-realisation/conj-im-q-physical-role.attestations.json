@@ -848,6 +848,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-im-q-physical-role.md:220-221 still asserts 'Empirically sufficient: all known mass observables fit with real q_0 to the documented per-observable precision.'",
         "notes": "Cold re-review (qou-vstf Batch 13): 'Empirically sufficient: all known mass observables fit...' overclaim remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "44d7ac425ada",
+          "ts": "5b62874ce5de",
+          "lean": "e345c994856b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Replaced overstated 'Empirically sufficient: all known mass observables fit' with bounded statement covering evaluated corpus observables."
       }
     ],
     "trap-nonspeakable": [
@@ -885,6 +900,21 @@
         "severity": "minor",
         "evidence": "folio/meqou-standard-model/mass-archimedean-realisation/conj-im-q-physical-role.md:173-175 still reads 'Most decay widths in the Standard Model have categorical interpretations open in the QOU framework.'",
         "notes": "Cold re-review (qou-vstf Batch 13): broken 'have ... open' phrasing remains in live .md."
+      },
+      {
+        "field_hash": {
+          "md": "44d7ac425ada",
+          "ts": "5b62874ce5de",
+          "lean": "e345c994856b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r11",
+          "version": "v1"
+        },
+        "reviewed_tree": "22b173613e29d9530db4178c5ab389fdc6447496",
+        "notes": "R11: Rewrote awkward 'have categorical interpretations open' to clear monograph prose 'Categorical interpretations of most Standard Model decay widths remain open'."
       }
     ]
   }

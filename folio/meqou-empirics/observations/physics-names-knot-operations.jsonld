@@ -15,9 +15,9 @@
   "title": "Physics names $\\leftrightarrow$ categorical knot operations (table; depends on $q_0$)",
   "uses": [
     "papers/meqou-standard-model/blocks/rem-borromean-baryon-interpretation",
-    "papers/meqou-standard-model/blocks/prop-chirality-residue-mass-term",
-    "papers/meqou-standard-model/blocks/cor-gauge-coupling-uniqueness",
-    "papers/meqou-standard-model/blocks/prop-cp-character-ratio-writhe",
+    "papers/meqou-foundations/blocks/prop-partition-content-zero-stratified-split",
+    "papers/meqou-geometry-and-mass/blocks/cor-two-channel-symmetric-vanishing-functional-uniqueness",
+    "papers/meqou-geometry-and-mass/blocks/prop-braid-exclusion-symmetric-character-ratio",
     "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness"
   ],
   "interprets": "papers/meqou-standard-model/blocks/prop-confinement-categorical",

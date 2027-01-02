@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-neutron",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-neutron",
+  "kind": "diagram",
+  "title": "The neutron",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-categorical-neutron"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-neutron-figure.md",
+  "meta": {
+    "file": "figures/ribbon-neutron.pdf",
+    "altFile": "figures/ribbon-neutron.svg",
+    "generator": "simulators/braid_ribbons.html",
+    "provenance": "figures/ribbon-neutron.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

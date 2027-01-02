@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Birthday grading as a depth gauge and its archimedean sub-category",
   "uses": [
-    "papers/meqou-annexes/blocks/def-birthday-grading"
+    "papers/meqou-foundations/blocks/def-surreal-birthday-grading"
   ],
-  "interprets": "papers/meqou-annexes/blocks/def-birthday-grading",
+  "interprets": "papers/meqou-foundations/blocks/def-surreal-birthday-grading",
   "tags": [
     "surreal-numbers",
     "birthday",

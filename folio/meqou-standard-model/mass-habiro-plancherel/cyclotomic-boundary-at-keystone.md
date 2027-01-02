@@ -5,10 +5,10 @@ $$
 S(n) \;=\; S(n-1) \;+\; [n-1]_q\,S(n-2) \;+\; D(n),
 $$
 
-whose deviation term $D(n)$ — the **Habiro tail** — carries a universal
+whose deviation term $D(n)$ (the **Habiro tail**) carries a universal
 $(q-1)^2$ double root at $q=1$ and is bar-even ($D(1/q)=D(q)$). The
-conjecture asserts that $D(n)$ is **cyclotomic** — a product of cyclotomic
-polynomials (times the $(q-1)^2$ factor and a $q$-monomial) — **if and
+conjecture asserts that $D(n)$ is **cyclotomic** (a product of cyclotomic
+polynomials times the $(q-1)^2$ factor and a $q$-monomial) **if and
 only if $n \leq 5$**, where $5$ is the quintic order $S_5 \supset A_5$.
 
 **The alignment.** The cyclotomic-pure regime $n \leq 5$ coincides exactly
@@ -29,12 +29,12 @@ body order $n=6$ that is *neither* a calibration *nor* the quintic order.
 \vdash n} f^\lambda = I(n)$, the involution / telephone numbers (OEIS
 A000085; the Frobenius–Schur identity, proved for all $n$ by RSK:
 involutions $\leftrightarrow$ SYT). So $S(n)$ is the $q$-deformed involution
-number — a Rogers–Szegő / $q$-Hermite moment — and the recurrence above is
+number (a Rogers–Szegő / $q$-Hermite moment), and the recurrence above is
 the $q$-lift of $I(n)=I(n-1)+(n-1)I(n-2)$, with $D(n)$ its deviation. Analysis
 of this $q$-involution kernel gives the tail's structure: a
 $(q-1)^2$ double root times a bar-even cofactor that is cyclotomic through
 $n=5$ and acquires a genuine non-cyclotomic, **non-$q$-holonomic** factor
-from $n=6$ — the same non-holonomicity that obstructs any fixed-order closed
+from $n=6$, the same non-holonomicity that obstructs any fixed-order closed
 form for $S(n)$. This is the mechanism that governs $D(n)$: it is a property
 of *cancellation in the alternating sum*, not of any individual quantum
 dimension.
@@ -44,9 +44,9 @@ $\dim_q(\lambda) = [n]_q!/\prod_c [h(c)]_q$ is a **product of cyclotomic
 polynomials for every $n$** (a ratio of cyclotomic products that is a
 polynomial). So cyclotomic-purity of the individual dimensions does not
 distinguish $n=5$ from $n=6$: at both orders all $\dim_q(\lambda)$ are
-cyclotomic. In particular the McKay observation below — that at $n=5$ the
+cyclotomic. In particular, the McKay observation below (that at $n=5$ the
 four classes carry *single* quantum integers while at $n=6$ most are
-*compound* products of several $[m]_q$ — is a single-$[m]_q$-vs-product
+*compound* products of several $[m]_q$) is a single-$[m]_q$-vs-product
 distinction, **not** a cyclotomic-vs-non-cyclotomic one (a product of
 several cyclotomics is still cyclotomic). It does not, by itself, supply the
 arithmetic mechanism above.
@@ -74,22 +74,22 @@ leaves the cyclotomic ring is a **coincidence of orders**; by the caveat
 above it does not act *through* cyclotomic-purity of the dimensions, and its
 bearing on the arithmetic mechanism is unproven.
 
-**Status — three tiers of correlation, not to be conflated.**
+**Status: three tiers of correlation, not to be conflated.**
 
 1. *Arithmetic* (the substance): $D(n)$ is non-cyclotomic from $n=6$. This is
    **proved for $6 \le n \le 20$** (by finite modular-order certificates) and, computer-assisted, for all
    $n \ge 9$ by the cumulant argument below; see
    the proposition that $D(n)$ is a cyclotomic product exactly for $n \le 5$. Generic high-degree bar-even integer polynomials are
-   non-cyclotomic, so non-cyclotomicity is the *expected* outcome — the
-   content is entirely that $n \leq 5$ *are* cyclotomic, and that "for all
+   non-cyclotomic, so non-cyclotomicity is the *expected* outcome; the
+   content is specifically that $n \leq 5$ *are* cyclotomic, and that "for all
    $n \geq 6$, with no exceptions" is what a proof must supply.
 2. *Alignment*: that boundary coincides with {calibration $\cup$ quintic}
    orders $\{2,3,4\}\cup\{5\}$.
 3. *Rep-theory*: the McKay-mark / $S_6$-outer-automorphism coincidence at
    $n=6$.
 
-The **causation** — whether the $A_5 \to A_6$ McKay exit or the $S_6$ outer
-automorphism *forces* the boundary — is unproved, and the route through the
+The **causation** (whether the $A_5 \to A_6$ McKay exit or the $S_6$ outer
+automorphism *forces* the boundary) is unproved, and the route through the
 single-vs-compound quantum dimensions does **not** establish it. What can be
 said is the dovetail with $S(n)=\sum_{\lambda\vdash n}\dim_q(\lambda)=
 \sum_\lambda W_\lambda$: the same $S_5$ whose quantum dimensions are the

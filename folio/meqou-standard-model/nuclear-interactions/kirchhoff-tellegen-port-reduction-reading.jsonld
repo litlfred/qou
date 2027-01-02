@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-kirchhoff-tellegen-port-reduction-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:kirchhoff-tellegen-port-reduction-reading",
+  "kind": "remark",
+  "title": "Reading the port matrix $\\mathcal{L}_A$ as what remains of the $3A$ quark strands",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/meqou-foundations/blocks/prop-sl3-web-port-budget-and-polylog-moment"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+  "tags": [
+    "kirchhoff-networks",
+    "tellegen-gyrator",
+    "sl3-webs",
+    "light-nuclei",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.Nuclear.ReciprocalReductionSymmetric.gyrator_eq_zero",
+  "text": "kirchhoff-tellegen-port-reduction-reading.md",
+  "leanSource": "kirchhoff-tellegen-port-reduction-reading.lean",
+  "provenance": "authored"
+}

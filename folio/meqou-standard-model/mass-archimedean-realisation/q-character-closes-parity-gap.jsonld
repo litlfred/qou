@@ -16,7 +16,7 @@
   "uses": [
     "papers/meqou-standard-model/blocks/rem-mn-classical-parity-blind"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/prop-schur-weyl-mass-decomposition",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-two-row-schur-weyl-markov-decomposition",
   "tags": [
     "hecke-character",
     "hoefsmit",

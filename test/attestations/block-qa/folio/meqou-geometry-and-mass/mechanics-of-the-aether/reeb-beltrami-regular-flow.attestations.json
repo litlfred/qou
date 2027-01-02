@@ -91,6 +91,23 @@
         },
         "reviewed_tree": "1e93826a249a07985f40d2c9e2c1ea9948c6fdd7",
         "evidence": "Compared items 1-4 and the proof with Lean. Items 1-2 on the manifold: Sl2Frame.fibre_rotation (Killing for all fields u,v via the connection, div V=0, nabla_V V=0, curl V=-sV, curl(V/s), curl curl V, Ric V, rough V). Item 3: RightFields.quotient_flow, all three operators, any constant pressure and nu, on the functions on an open set invariant under left multiplications; reeb_beltrami_regular_flow stays as the Lie-algebra form and the lean.ref. Item 4: conn_isLeviCivita, conn_unique, operators_of_const, codiff_dFlat, weitzenbock (hodgeF is curl curl - grad div), divDef_eq, divDef_eq_of_divF_eq_zero, for every field. Descent paragraph: rightDeriv_mem, rightField_comm, isActionDomain_pos. The identification of C^inf(M) with invariant smooth functions on det>0 is the quotient manifold structure, said in the proof and in the author note, not a Lean statement."
+      },
+      {
+        "field_hash": {
+          "md": "a6fe10229145",
+          "ts": "73f8edeeed7d",
+          "lean": "2d4d866e1c36",
+          "lean_statement": "9d3d4f060308"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:x2v3-chart-in-definition-statements-w5",
+          "version": "v1"
+        },
+        "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
+        "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
+        "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
       }
     ]
   }

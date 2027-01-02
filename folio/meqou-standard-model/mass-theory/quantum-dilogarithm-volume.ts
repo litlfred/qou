@@ -19,5 +19,5 @@ export default definition({
   lean: { ref: "qou:QOU.Archimedean.quantumDilogarithmVolume",
     validation: "not_checked",
   },
-  uses: ["thm:markov-trace-factorization"],
+  uses: ["meqou-foundations:thm:markov-trace-generator-ordered-factorisation"],
 });

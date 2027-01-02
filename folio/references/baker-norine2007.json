@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "baker-norine2007",
+  "type": "article-journal",
+  "title": "Riemann–Roch and Abel–Jacobi theory on a finite graph",
+  "author": [
+    {
+      "family": "Baker",
+      "given": "Matthew"
+    },
+    {
+      "family": "Norine",
+      "given": "Serguei"
+    }
+  ],
+  "container-title": "Advances in Mathematics",
+  "volume": "215",
+  "issue": "2",
+  "page": "766-788",
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "DOI": "10.1016/j.aim.2007.04.012",
+  "note": "Checked against Crossref (doi:10.1016/j.aim.2007.04.012) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

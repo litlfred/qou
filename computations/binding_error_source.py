@@ -40,6 +40,7 @@ the scale is future work and is deliberately NOT done here.
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+import re
 import sys
 from pathlib import Path
 
@@ -62,8 +63,13 @@ from binding_canonical import binding_canonical  # noqa: E402
 
 
 def _real(s):
-    s = str(s)
-    return mpf(complex(s.strip("()")).real) if ("j" in s or "(" in s) else mpf(s)
+    if isinstance(s, (mp.mpf, mp.mpc)):
+        return mp.re(s)
+    s = str(s).strip().strip("()")
+    if "j" in s:
+        m = re.match(r"^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)(?!j)", s)
+        return mpf(m.group(1)) if m else mpf(0)
+    return mpf(s)
 
 
 def main():
@@ -152,7 +158,10 @@ def main():
         "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
     })
 
-    wb.save()
+    wb.save(extra={
+        "q0Anchor": "proton",
+        "q0AnchorReason": "diagnoses intensive delta-tr binding ceiling via binding_canonical at canonical proton anchor",
+    })
 
 
 if __name__ == "__main__":

@@ -35,10 +35,16 @@ from __future__ import annotations
 
 import argparse
 from fractions import Fraction
-import math
 import sys
 from pathlib import Path
 from typing import Any
+
+
+def _gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 _HERE = Path(__file__).resolve()
 _ROOT = _HERE.parents[2]
@@ -146,7 +152,7 @@ def _verify_genus_torus_knot_census() -> dict[str, Any]:
             if (2 * g) % (m - 1) != 0:
                 continue
             n = (2 * g) // (m - 1) + 1
-            if m < n and math.gcd(m, n) == 1:
+            if m < n and _gcd(m, n) == 1:
                 knots.append({"m": m, "n": n, "writhe": (m - 1) * n})
         writhes = [k["writhe"] for k in knots]
         is_two_consec = len(knots) == 2 and writhes[1] == writhes[0] + 1
@@ -280,9 +286,9 @@ def _verify_half_crossing_obstructions() -> dict[str, Any]:
         return {
             "nCarriers": nc,
             "nPairs": nc * (nc - 1) // 2,
-            "nComponents": sum(math.gcd(p, r) for p, r in carriers),
+            "nComponents": sum(_gcd(p, r) for p, r in carriers),
             "nCrossings": sum((p - 1) * r for p, r in carriers),
-            "genus": sum(((p - 1) * (r - 1) + 1 - math.gcd(p, r)) // 2 for p, r in carriers),
+            "genus": sum(((p - 1) * (r - 1) + 1 - _gcd(p, r)) // 2 for p, r in carriers),
         }
 
     ew_counts = counts(ew)

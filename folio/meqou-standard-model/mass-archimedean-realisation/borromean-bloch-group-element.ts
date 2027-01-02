@@ -1,53 +1,28 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:borromean-bloch-group-element",
+export default proposition({
+  label: "prop:borromean-bloch-group-element",
+  renamedFrom: ["conj:borromean-bloch-group-element"],
   title:
-    "Next-order regulator shadow $r_2^{(2)}[\\mathcal{B}_3] = -6G$ ($h^4 = -3/4$) of the Borromean Bloch class",
+    "Borromean Jones polynomial in $h = q - q^{-1}$: $V(q^2)/4 = 1 + h^2/4 - \\tfrac{3}{4}h^4 - h^6/4$",
   lean: {
-    ref: "qou:QOU.BraidsAndKnots.BorromeanBlochGroupElement",
-    validation: "not_checked",
+    ref: "qou:QOU.MassTheory.BorromeanJonesExpansion.borromean_jones_h_expansion",
   },
   uses: [
-    "prop:vol-through-tau",
-    "rem:vol-as-motivic-period",
-    "def:binding-scale-catalan",
-    "thm:dilogarithm-archimedean-limit",
-    "meqou-annexes:thm:complex-volume-finite-volume",
+    "meqou-geometry-and-mass:prop:borromean-markov-trace-closed-form",
   ],
-  cites: [
-    "neumann2004",
-    "goncharov1999",
-    "thurston1978",
-    "arxiv-2304.12545v1",
-    "kirillov1995",
-    "bloch2000",
-    "neumann-zagier1985",
-    "suslin1991",
-    "zagier1986",
-    "kashaev1997",
-    "kegel2024",
-  ],
+  cites: ["jones1985"],
   tags: [
-    "bloch-group",
-    "k-theory",
-    "duality-d16",
     "borromean",
-    "regulator",
-    "k3-c",
-    "motivic-period",
-    "h4-closure-route",
-    "axiom-class",
-    "open-problem",
-    "conditional-on-class",
-    "quantum-dilogarithm",
+    "jones-polynomial",
+    "h-expansion",
+    "exact",
   ],
   authorNotes: [
     {
-      kind: "note",
-      date: "2026-11-24",
-      body: "Bean qou-bagd: cited Walter D. Neumann (`neumann2004`, Geom. Topol. 8, 413-474, 2004, §1 & §14) to discharge clause 1 (extended Bloch class and Cheeger-Chern-Simons / Beilinson regulator 8G for the complete finite-volume hyperbolic Borromean complement) and re-scoped the conjecture so only clause 2 (the h^4 = -3/4 next-order regulator shadow r_2^{(2)}[B_3] = -6G) remains conjectural.",
+      kind: "status",
+      date: "2027-01-01",
+      body: "Owner card tap 2027-01-01 (relayed by swarm manager #2), verbatim option: \"A Retire two, restate one (Recommended)\" (\"The per-braid tower and the remainder bound go to the Recycle Bin. The Borromean one becomes a proposition with the exact expansion. I show you the changed sentences before landing.\"). Was conj:borromean-bloch-group-element, which asserted that the h^4 coefficient -3/4 is a next-order regulator value r_2^{(2)}[B_3] = -6G. That r_2^{(2)} was never defined, so the reading is dropped. The Neumann class and Vol = 8G are kept as cited facts in rem:borromean-bloch-group-element-significance. The previous sibling Lean (8G from an assumed D(i) = G, plus the -6G shadow) is in the Recycle Bin at fsh-guts/retired-lean/borromean-bloch-regulator-2027-01-01/. Audit: docs/audits/2027-01-01-backlog-r-card-restatements.md.",
     },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): ## Lean axiomatisation (sketch)\n\n```lean\nclass BorromeanBlochGroupElement\n    (M : Type*) [BrCategory M] [QuantumDilogarithm M] where\n  /-- The Bloch-group element of the Borromean complement. -/\n  borromean_bloch_class : BlochGroup (Complex)\n  /-- It equals 8 · [i], the ζ₄ (octahedral) class. -/\n  borromean_bloch_eq_eight_xi :\n    borromean_bloch_class = 8 • bloch_symbol Complex.I\n  /-- The Beilinson regulator of the class equals 8G. -/\n  regulator_eq_eight_G : r_2 borromean_bloch_class = 8 * catalan_G\n  /-- The order-h² regulator correction equals -6G. -/\n  regulator_h2_correction : r_2_h2_correction borromean_bloch_class = -6 * catalan_G\n  /-- Equivalently, the h^4 Markov-trace coefficient = -3/4. -/\n  borromean_h4_coefficient_from_regulator :\n    markov_trace_h4_coefficient borromean_complement = -3/4\n```\n\n2. Closing the conjecture needs an instance of the class above, and the\n   `borromean_h4_coefficient_from_regulator` proof (which would\n   import a Bloch-Suslin lemma from Mathlib once available; per\n   `lean_loogle` search, $K_3$ formalisation is currently partial in\n   Mathlib)." },
   ],
 });

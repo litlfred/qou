@@ -32,7 +32,7 @@ Run:  python3 -u computations/qns_enstrophy_grade_probe.py 2>&1 | tee /tmp/qns_g
 """
 from __future__ import annotations
 
-import math
+import math  # float64-ok: exploratory 6-digit q-NS enstrophy scaling diagnostic (no substrate q0)
 import sys
 import time
 from pathlib import Path
@@ -193,7 +193,13 @@ def main() -> None:
                f"alpha_A={aA:.4f} ({vA}); alpha_B={aB:.4f} ({vB}). "
                "See per-eps omega + eps*omega traces for the surreal criterion.")
 
-    w.save()
+    w.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "exploratory q-NS enstrophy scaling over q = 1 + eps ladder; "
+            "no substrate q0 read"
+        ),
+    })
     print(f"\nSaved witness: qns-enstrophy-grade-probe.witness.json  [{time.time()-t0:.1f}s total]")
 
 

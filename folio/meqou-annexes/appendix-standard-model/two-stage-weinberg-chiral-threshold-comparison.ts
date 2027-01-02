@@ -9,7 +9,7 @@ export default remark({
     "thm:two-stage-weinberg-chiral-threshold-rg",
     "ident:two-stage-weinberg-chiral-threshold-rg",
     "meqou-standard-model:prop:magnetic-axial-joint-closure",
-    "meqou-standard-model:conj:weinberg-angle-categorical",
+    "meqou-standard-model:rem:weinberg-angle-categorical",
   ],
   cites: [
     "amaldi-deboer-furstenau1991",

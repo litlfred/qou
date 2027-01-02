@@ -40,7 +40,7 @@ export default remark({
   label: "rem:mass-tower-deeper-fillers",
   title:
     "Deeper conditional-class fillers: Term-7 enumeration, Demazure sub-crystals, KL classical limit, BlochGroup carrier, $\\mathrm{Cl}_2$ pentagon",
-  interprets: "meqou-standard-model:conj:crystal-basis-resolves-mass-tower-open-problems",
+  interprets: "meqou-standard-model:rem:crystal-basis-resolves-mass-tower-open-problems",
   uses: [
     "meqou-geometry-and-mass:prop:type-b-folded-crystal-combinatorics",
     "rem:bloch-wigner-mathlib-filler",

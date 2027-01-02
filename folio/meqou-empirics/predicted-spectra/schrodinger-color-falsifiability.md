@@ -12,7 +12,7 @@ This diminishing-returns principle contradicts the assumptions of Riemann, Helmh
 
 **The categorical prediction.**
 
-The Skein relation $q[L_+] - q^{-1}[L_-] = (q^{1/2} - q^{-1/2})[L_0]$ deforms the distance on the $q$-chromaticity simplex. The distance inherits a non-Riemannian correction matching the quantum-integer arc-length:
+The Skein relation $[L_+] - [L_-] = (q - q^{-1})[L_0]$ deforms the distance on the $q$-chromaticity simplex. The distance inherits a non-Riemannian correction matching the quantum-integer arc-length:
 
 $$
   \Delta E_{\mathrm{perc}}(d)
@@ -22,7 +22,7 @@ $$
   \eta := \frac{q - q^{-1}}{2}.
 $$
 
-Here $d$ denotes the Riemannian chord length, and $\Delta E_{\mathrm{perc}}$ denotes the perceived geodesic difference. This function constitutes the unique analytic one-parameter extension of $[n]_q = (q^n - q^{-n})/(q - q^{-1})$ to a projective chromaticity 2-simplex metric. The limit $\eta \to 0$ recovers the purely Riemannian metric $\Delta E_{\mathrm{perc}} = d$.
+Here $d$ denotes the Riemannian chord length, and $\Delta E_{\mathrm{perc}}$ denotes the perceived geodesic difference. This one-parameter ansatz $\mathrm{arsinh}(\eta d)/\eta$ models the inverse hyperbolic scaling associated with $\eta = \sinh(\ln q)$ on the projective chromaticity $2$-simplex, recovering the purely Riemannian metric $\Delta E_{\mathrm{perc}} = d$ as $\eta \to 0$.
 
 See [Table 1](#tbl:schrodinger-color-falsifiability-table1-data).
 

@@ -48,4 +48,4 @@ column lengths of $\lambda$, the exponent of $x_i$ in the product is the number 
 $w \leq w_0$ this gives $0 < D_w(\lambda)(x) \leq D_{w_0}(\lambda)(x)$, and the bounds on $t$ follow.
 
 *Item 4.* At $x = 1$ every $x^T$ is $1$. For $w_0$, compare with
-[the tableau expansion of $D_{w_0}(\lambda)$](#prop:demazure-fiber-markov-trace) at $x = 1$. $\square$
+[the tableau expansion of $D_{w_0}(\lambda)$](#meqou-foundations:prop:demazure-fiber-principal-specialisation) at $x = 1$. $\square$

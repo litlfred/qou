@@ -249,15 +249,16 @@ theorem colGarnir_fullgroup_sum (t : Specht.Tableau μ)
     starSum_rep_polytabloid t C s hs]
 
 section Cancellation
-variable {k : Type} [Field k] [CharZero k] {μ : YoungDiagram}
+variable {k : Type} [CommRing k] [CharZero k] [IsDomain k] {μ : YoungDiagram}
 
 /-- **Single-column Garnir relation from the full-group annihilation (sorry-free,
-    conditional).** Over a characteristic-zero field, once the full-group
+    conditional).** Over a characteristic-zero integral domain, once the full-group
     annihilation `∑_{σ∈S_{C∪{s}}} sgn(σ)·σ·e_t = 0` is known, the coset factorisation
     `colGarnir_fullgroup_sum` gives `|S_C|·(e_t − ∑_{j∈C} e_{(j\,s)·t}) = 0`, and
-    dividing by `|S_C| = |C|! ≠ 0` yields the single-column relation
-    `∑_{j∈C} e_{(j\,s)·t} = e_t`. This isolates the **only** remaining debt of brick 3b
-    as the annihilation itself (the collision-dependent piece). -/
+    cancellation of the nonzero integer `|S_C| = |C|!` in the free module `Mtab.Mod`
+    yields the single-column relation `∑_{j∈C} e_{(j\,s)·t} = e_t`. This isolates the
+    **only** remaining debt of brick 3b as the annihilation itself (the collision-dependent
+    piece). -/
 theorem colGarnir_single_column_of_annihilation (t : Specht.Tableau μ)
     (C : Finset (Fin (Specht.nOf μ))) (s : Fin (Specht.nOf μ)) (hs : s ∉ C)
     (hCcol : ∀ π ∈ permFixingOutside (μ := μ) C, π ∈ Specht.colStab t)
@@ -269,14 +270,17 @@ theorem colGarnir_single_column_of_annihilation (t : Specht.Tableau μ)
   rw [hann] at hkey
   set n := (permFixingOutside (μ := μ) C).card with hn
   have hne : (n : k) ≠ 0 := by
-    have hpos : 0 < n := by
-      rw [hn]
-      exact Finset.card_pos.mpr ⟨1, (mem_permFixingOutside (μ := μ)).mpr (fun l _ => rfl)⟩
-    exact Nat.cast_ne_zero.mpr hpos.ne'
+    have hpos : 0 < n := Finset.card_pos.mpr ⟨1, by simp [permFixingOutside]⟩
+    exact Nat.cast_ne_zero.mpr (Nat.ne_of_gt hpos)
   have h0 : (n : k) • (Specht.polytabloid (k := k) t
       - ∑ j ∈ C, Specht.polytabloid (k := k) ((Equiv.swap j s) • t)) = 0 := by
     rw [Nat.cast_smul_eq_nsmul]; exact hkey.symm
-  have hv := (eq_zero_or_eq_zero_of_smul_eq_zero h0).resolve_left hne
+  have hv : Specht.polytabloid (k := k) t
+      - ∑ j ∈ C, Specht.polytabloid (k := k) ((Equiv.swap j s) • t) = 0 := by
+    ext x
+    have hx := congrArg (fun v => v x) h0
+    simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply] at hx
+    exact (mul_eq_zero.mp hx).resolve_left hne
   exact (sub_eq_zero.mp hv).symm
 
 end Cancellation

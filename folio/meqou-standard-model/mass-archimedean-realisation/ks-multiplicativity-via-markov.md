@@ -9,6 +9,6 @@ $$
   \mathrm{tr}_M(\beta)\,\mathrm{tr}_M(\beta'),
 $$
 
-making $\mathrm{tr}_M$ a monoid homomorphism from the disjoint-union monoid of links to $\mathbb{Z}[q^{\pm 1/2}]$.
+making $\mathrm{tr}_M$ a monoid homomorphism from the disjoint-union monoid of links to $\mathbb{Z}[q^{\pm 1}]$.
 
 This applies to the disjoint-union monoidal structure, not the internal product. No wall-crossing or archimedean input is used.

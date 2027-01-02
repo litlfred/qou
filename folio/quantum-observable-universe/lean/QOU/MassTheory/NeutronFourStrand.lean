@@ -47,7 +47,9 @@ open Matrix
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-- Block index: `inl` = `N = n⊗ν`, `inr` = `P = p⊗e`. -/
 abbrev Ix := Fin 3 ⊕ Fin 3
@@ -67,12 +69,12 @@ def Et : Matrix (Fin 3) (Fin 3) R := !![0, 0, 0; 1, 0, 0; 0, 1, 0]
 
 /-- `σ₃` (third quark crossing the lepton) on the block. -/
 def s3 (q : R) : Matrix Ix Ix R :=
-  fromBlocks !![q - q⁻¹, 0, 0; 0, q - q⁻¹, 0; 0, 0, q] E Et !![q, 0, 0; 0, 0, 0; 0, 0, 0]
+  fromBlocks !![q - ri q, 0, 0; 0, q - ri q, 0; 0, 0, q] E Et !![q, 0, 0; 0, 0, 0; 0, 0, 0]
 
 /-- `σ₃⁻¹ = σ₃ − h` on the block. -/
 def s3Inv (q : R) : Matrix Ix Ix R :=
-  fromBlocks !![0, 0, 0; 0, 0, 0; 0, 0, q⁻¹] E Et
-    !![q⁻¹, 0, 0; 0, -(q - q⁻¹), 0; 0, 0, -(q - q⁻¹)]
+  fromBlocks !![0, 0, 0; 0, 0, 0; 0, 0, ri q] E Et
+    !![ri q, 0, 0; 0, -(q - ri q), 0; 0, 0, -(q - ri q)]
 
 /-- Entrywise check of an identity between matrices on the block. -/
 macro "block_ext" : tactic => `(tactic| (
@@ -82,20 +84,22 @@ macro "block_ext" : tactic => `(tactic| (
       Fin.sum_univ_three, fromBlocks] <;>
     first | done | ring1))
 
-theorem s3_mul_s3Inv (q : R) (hq : q ≠ 0) : s3 q * s3Inv q = 1 := by
+theorem s3_mul_s3Inv (q : R) (hq : IsUnit q) : s3 q * s3Inv q = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [s3, s3Inv, E, Et, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_three,
-      fromBlocks, hq]
+      fromBlocks] <;>
+    first | done | ring1 | linear_combination e
 
 /-- `σ₃⁻¹ = σ₃ − h`. -/
-theorem s3Inv_eq (q : R) : s3Inv q = s3 q - (q - q⁻¹) • (1 : Matrix Ix Ix R) := by
+theorem s3Inv_eq (q : R) : s3Inv q = s3 q - (q - ri q) • (1 : Matrix Ix Ix R) := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [s3, s3Inv, E, Et, fromBlocks]
 
 /-- Hecke relation for `σ₃`: `σ₃² = h σ₃ + 1`. -/
-theorem s3_hecke (q : R) (hq : q ≠ 0) : s3 q * s3 q = (q - q⁻¹) • s3 q + 1 := by
+theorem s3_hecke (q : R) (hq : IsUnit q) : s3 q * s3 q = (q - ri q) • s3 q + 1 := by
   have h := s3_mul_s3Inv q hq
   rw [s3Inv_eq, Matrix.mul_sub, Matrix.mul_smul, Matrix.mul_one] at h
   rw [← h]; abel
@@ -105,7 +109,8 @@ theorem s1_s3_comm (q : R) : s1 q * s3 q = s3 q * s1 q := by
   block_ext
 
 /-- Braid relation `σ₂σ₃σ₂ = σ₃σ₂σ₃`. -/
-theorem s2_s3_braid (q : R) (hq : q ≠ 0) : s2 q * s3 q * s2 q = s3 q * s2 q * s3 q := by
+theorem s2_s3_braid (q : R) (hq : IsUnit q) : s2 q * s3 q * s2 q = s3 q * s2 q * s3 q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j
   rcases i with i | i <;> rcases j with j | j <;> fin_cases i <;> fin_cases j <;>
     simp [s2, s3, E, Et, B₂, A₂, Matrix.mul_apply, Fintype.sum_sum_type, Fin.sum_univ_three,
@@ -113,8 +118,8 @@ theorem s2_s3_braid (q : R) (hq : q ≠ 0) : s2 q * s3 q * s2 q = s3 q * s2 q * 
     first
     | done
     | ring1
-    | linear_combination (norm := ring1) (q - q⁻¹) * mul_inv_cancel₀ hq
-    | linear_combination (norm := ring1) (q⁻¹ - q) * mul_inv_cancel₀ hq
+    | linear_combination (norm := ring1) (q - ri q) * e
+    | linear_combination (norm := ring1) (ri q - q) * e
 
 /-- Sector traces. -/
 def trN (M : Matrix Ix Ix R) : R := trace (toBlocks₁₁ M)
@@ -130,46 +135,49 @@ theorem V3_4_eq (q : R) :
     borromeanVA]
 
 /-- **Arm L-A.** The spectator reading has equal sector traces. -/
-theorem trN_V3_eq_trP_V3 (q : R) (hq : q ≠ 0) : trN (V3_4 q) = trP (V3_4 q) := by
-  rw [trN, trP, V3_4_eq, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₂₂, trace_borromeanV3A q hq.isUnit,
-    trace_borromeanV3B q hq.isUnit]
+theorem trN_V3_eq_trP_V3 (q : R) (hq : IsUnit q) : trN (V3_4 q) = trP (V3_4 q) := by
+  rw [trN, trP, V3_4_eq, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₂₂, trace_borromeanV3A q hq,
+    trace_borromeanV3B q hq]
 
 /-- The #8636 selected four-strand word `w = σ₁σ₃⁻¹`. -/
 def w (q : R) : Matrix Ix Ix R := s1 q * s3Inv q
 
 /-- **Arm L-B, neutron sector.** `tr_N(σ₁σ₃⁻¹) = 1`. -/
-theorem trN_w (q : R) (hq : q ≠ 0) : trN (w q) = 1 := by
-  simp [trN, w, s1, s3Inv, fromBlocks_multiply, B₁, Matrix.trace_fin_three, hq]
+theorem trN_w (q : R) (hq : IsUnit q) : trN (w q) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp [trN, w, s1, s3Inv, fromBlocks_multiply, B₁, Matrix.trace_fin_three]
+  linear_combination e
 
 /-- **Arm L-B, proton sector.** `tr_P(σ₁σ₃⁻¹) = 1 − h²`. -/
-theorem trP_w (q : R) (hq : q ≠ 0) : trP (w q) = 1 - (q - q⁻¹) ^ 2 := by
-  simp [trP, w, s1, s3Inv, fromBlocks_multiply, A₁, E, Et, Matrix.trace_fin_three, hq]
-  ring
+theorem trP_w (q : R) (hq : IsUnit q) : trP (w q) = 1 - (q - ri q) ^ 2 := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp [trP, w, s1, s3Inv, fromBlocks_multiply, A₁, E, Et, Matrix.trace_fin_three]
+  linear_combination e
 
 /-- The two sector traces of `w` differ by `h²`: a first-order separation in `q − 1`. -/
-theorem trN_w_sub_trP_w (q : R) (hq : q ≠ 0) : trN (w q) - trP (w q) = (q - q⁻¹) ^ 2 := by
+theorem trN_w_sub_trP_w (q : R) (hq : IsUnit q) : trN (w q) - trP (w q) = (q - ri q) ^ 2 := by
   rw [trN_w q hq, trP_w q hq]; ring
 
 /-- **Two-term, both arms.** On each sector the covariant all-pairs pair charge of every basis
 state is the same scalar (`N`: `uddu, dudu, dduu` with charges `2/3, −1/3, −1/3, 0` in some order,
 pair sum `−1/3`; `P`: `uudd, udud, duud` with `2/3, 2/3, −1/3, −1`, pair sum `−1`), so the
 connected two-term insertion vanishes on any element `M`. -/
-theorem twoTerm_connected_zero (h3 : (3 : R) ≠ 0) (M : Matrix Ix Ix R) :
+theorem twoTerm_connected_zero (h3 : IsUnit (3 : R)) (M : Matrix Ix Ix R) :
     QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace
-        ((-1 / 3 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₁₁ M) = 0 ∧
+        ((-Ring.inverse (3 : R)) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₁₁ M) = 0 ∧
       QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace
         ((-1 : R) • (1 : Matrix (Fin 3) (Fin 3) R)) (toBlocks₂₂ M) = 0 :=
-  ⟨QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3.isUnit _ _,
-    QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3.isUnit _ _⟩
+  ⟨QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3 _ _,
+    QOU.QuarkState.PairwiseChargeEnergyBeta.connTrace_smul_one h3 _ _⟩
 
 /-- **Reading L-B** (pre-registered conjecture, not claimed): the neutron's factor is the
 sector-trace ratio of the selected word. -/
 def NeutronIdentityLB (q mμ me mn FBor : R) : Prop :=
-  mn = 2 * mμ * (FBor * (trN (w q) / trP (w q))) - 12 * me
+  mn = 2 * mμ * (FBor * (trN (w q) * ri (trP (w q)))) - 12 * me
 
 /-- Under L-B the neutron factor is `1/(1 − h²)` exactly. -/
-theorem LB_factor (q mμ me mn FBor : R) (hq : q ≠ 0) (h : NeutronIdentityLB q mμ me mn FBor) :
-    mn = 2 * mμ * (FBor / (1 - (q - q⁻¹) ^ 2)) - 12 * me := by
-  rw [h, trN_w q hq, trP_w q hq]; ring
+theorem LB_factor (q mμ me mn FBor : R) (hq : IsUnit q) (h : NeutronIdentityLB q mμ me mn FBor) :
+    mn = 2 * mμ * (FBor * ri (1 - (q - ri q) ^ 2)) - 12 * me := by
+  rw [h, trN_w q hq, trP_w q hq, one_mul]
 
 end QOU.MassTheory.NeutronFourStrand

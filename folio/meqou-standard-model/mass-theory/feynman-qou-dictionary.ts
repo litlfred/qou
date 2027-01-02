@@ -26,7 +26,7 @@ export default remark({
   tags: ["path-integral", "feynman", "dictionary", "categorical-trace"],
   uses: [
     "def:categorical-transfer-matrix",
-    "thm:feynman-history-vs-spectral-collapse",
+    "meqou-geometry-and-mass:thm:hecke-folded-walk-spectral-collapse",
     "conj:feynman-classical-limit",
   ],
   cites: [

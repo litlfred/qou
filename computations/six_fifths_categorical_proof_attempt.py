@@ -60,7 +60,14 @@ import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules mo
 import json
 import subprocess
 import sys
-from math import comb
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    r = 1
+    for i in range(1, k + 1):
+        r = r * (n - k + i) // i
+    return r
 from pathlib import Path
 from fractions import Fraction
 from itertools import combinations

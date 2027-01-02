@@ -364,7 +364,7 @@ def block_f2_deformation_qd(wb: WitnessBuilder):
         assert _ok[-1], xworst
         wb.add_assertion(
             "f2_deformation_qd_certified", computed=all(_ok), expected=True,
-            tolerance=1e-300,
+            tolerance="1e-300",
             source=f"mpf qd at r = 6/5 (q = 2.0736), dps {QD_DPS}, "
                    f"K = {K_DEF}: beta_k > 0 all k, moment reproduction "
                    f"rel < 1e-300 (measured {mp.nstr(worst, 3)}), and "
@@ -397,7 +397,7 @@ def block_f3_friedrichs(wb: WitnessBuilder, al, be):
         conv = [abs(res[48][0][j] / res[42][0][j] - 1) for j in range(20)]
         wb.add_assertion(
             "f3_friedrichs_limit_positive", computed=all(_ok), expected=True,
-            tolerance=1e-4,
+            tolerance="0.0001",
             source="r = 6/5: truncation eigenvalues lambda_j(N) strictly "
                    "decrease in N for every j (polynomials are a form core "
                    "of the Friedrichs extension => min-max; the truncation "
@@ -461,7 +461,7 @@ def block_f4_krein(wb: WitnessBuilder, al, be, lamF):
             assert _ok[-1], (j, 'interlace')
         wb.add_assertion(
             "f4_krein_radau_pinned_at_zero", computed=all(_ok), expected=True,
-            tolerance=1e-25,
+            tolerance="1e-25",
             source="r = 6/5, N = 48 Gauss-Radau truncation with node pinned "
                    "at 0 (boundary shift t_N = P_N(0)/P_{N-1}(0)) — the "
                    "canonical solution with 0 in supp = the KREIN extension "
@@ -532,7 +532,7 @@ def block_f5_grid(wb: WitnessBuilder, lamF, wF, lamK):
         assert _ok[-1], d0
         wb.add_assertion(
             "f5_extremal_grids_q_lattice_u1_class", computed=all(_ok),
-            expected=True, tolerance=0.01,
+            expected=True, tolerance="0.01",
             source="r = 6/5: Friedrichs atom spacing in qtilde-steps "
                    "decreases monotonically to 2 (last window value "
                    f"{mp.nstr(steps[-1], 8)}) — the extremal supports are "
@@ -660,7 +660,7 @@ def block_f7_pins(wb: WitnessBuilder):
             }
     wb.add_assertion(
         "f7_pins_machinery", computed=all(_ok), expected=True,
-        tolerance=1e-20,
+        tolerance="1e-20",
         source="both q0 pins (muon + proton), K = 24: qd beta_k > 0, "
                "moment reproduction < 1e-150, lambda_min(N) strictly "
                "decreasing and positive (N = 16/20/24), Radau pin at 0 "

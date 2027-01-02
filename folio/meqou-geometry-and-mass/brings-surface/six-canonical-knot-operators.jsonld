@@ -15,8 +15,7 @@
   "title": "Six canonical knot operators as Reeb-flow trajectories ($S_3$ realisation)",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/def-q-reeb-flow-on-color-coords",
-    "papers/meqou-foundations/blocks/rem-rho-s3-holonomy-exposition",
-    "papers/meqou-foundations/blocks/conj-vertex-is-exceptional-divisor"
+    "papers/meqou-foundations/blocks/rem-rho-s3-holonomy-exposition"
   ],
   "proofs": [
     "papers/meqou-geometry-and-mass/blocks/prf-six-canonical-knot-operators"

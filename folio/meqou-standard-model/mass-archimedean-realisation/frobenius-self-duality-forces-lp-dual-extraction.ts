@@ -26,7 +26,7 @@ export default proposition({
     },
     { kind: "status", date: "2026-11-29", body: "(Superseded 2026-12-25 by the proof above.) The Lean declaration FrobeniusSelfDualityForcesLPDualExtraction is a structure carrying a cyclic, additive, non-degenerate trace; the radical I_n of the Markov trace at z = q³/(q²+1), the quotient H_n/I_n ≅ TL_n(q) and the extraction of the LP dual by Obs_τ are not formalised." },
   ],
-  uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity", "prop:markov-quotient-frobenius-self-duality"],
+  uses: ["prop:operator-selection-lp", "meqou-foundations:prop:hecke-wedderburn-trace-normalisation", "prop:markov-quotient-frobenius-self-duality"],
   title:
     "Frobenius self-duality of the Markov quotient puts the operator-selection LP dual on $TL_{n+1}$ and makes its optimal prices shadow prices",
   lean: {

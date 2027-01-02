@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-valuation-degree-blindness",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:valuation-degree-blindness",
+  "kind": "remark",
+  "title": "The a-function gives the degree of $V_\\lambda$ but does not force its concentration",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-fake-degree-euler-parity"
+  ],
+  "cites": [
+    "references/macdonald1995"
+  ],
+  "tags": [
+    "a-function",
+    "fake-degree",
+    "springer-correspondence",
+    "limitative"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.jetorder_valuation_cannot_force_single_degree",
+  "text": "valuation-degree-blindness.md",
+  "provenance": "authored"
+}

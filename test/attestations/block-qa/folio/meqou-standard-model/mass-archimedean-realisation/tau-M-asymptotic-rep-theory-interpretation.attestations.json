@@ -640,6 +640,20 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "major",
         "evidence": "Cold re-review: tau-M-asymptotic-rep-theory-interpretation.md:13-15 Section '2. Jucys-Murphy elements (diagonal eigenphase envelope)' still consists solely of the 1-sentence destroyed-content stub ('One rigorously evaluates the canonical values using formal trace definitions.') while the Synthesis and diagram still reference the missing JM envelope."
+      },
+      {
+        "field_hash": {
+          "md": "75ea4d21dbc2",
+          "ts": "c81fc636d2eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-restore3",
+          "version": "v1"
+        },
+        "reviewed_tree": "76fb96421662af041d1e90bd5447e825aed39bc7",
+        "notes": "Restored Section 2 (Jucys-Murphy elements) from pre-destruction history with exact H_n(q) multiplicative JM convention L_k v_T = q^{2 c_T(k)} v_T matching thm:explicit-central-idempotent-cross-checks (symmetric polynomials generate Z(H_n(q)); diagonal eigenvalues q^{\\pm 2} on S^{(2,1)})."
       }
     ],
     "trap-performed-warmth": [
@@ -692,6 +706,20 @@
         "reviewed_tree": "ae8d6599aa79242112be5b9a758bdbddd2059673",
         "severity": "minor",
         "evidence": "Cold re-review: tau-M-asymptotic-rep-theory-interpretation.md:5,15,23 still retains 'rigorously evaluates', 'This forms the canonical home of the rungs', unscoped 'One refutes the real-x archimedean closure of c_3', and conflates U_q(sl_n) Kashiwara crystal vertices (SSYT) with H_n(q) SYT dimension in Anchor 1."
+      },
+      {
+        "field_hash": {
+          "md": "75ea4d21dbc2",
+          "ts": "c81fc636d2eb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-restore3",
+          "version": "v1"
+        },
+        "reviewed_tree": "76fb96421662af041d1e90bd5447e825aed39bc7",
+        "notes": "Distinguished U_q(sl_n) SSYT crystal B(lambda) from H_n(q) SYT Specht module S^lambda in Anchor 1, removed 'rigorously evaluates'/'canonical home', grounded c_3 Hahn-Exton q-Bessel exclusion in (c_1,c_2)=(0,-1), and updated diagram to 'conjectured recursion'."
       }
     ],
     "trap-nonspeakable": [

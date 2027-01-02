@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/thm-closed-labelled-braid-alexander",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:closed-labelled-braid-alexander",
+  "kind": "theorem",
+  "title": "Multivariable Alexander ideal and Morton's Burau formula for a component-labelled closed braid",
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-closed-labelled-braid-alexander"
+  ],
+  "cites": [
+    "references/morton1999"
+  ],
+  "tags": [
+    "alexander-polynomial",
+    "burau",
+    "closed-braid",
+    "fox-calculus",
+    "ring-first"
+  ],
+  "leanRef": "qou:ClosedBraid.alexander",
+  "text": "closed-labelled-braid-alexander.md",
+  "provenance": "authored"
+}

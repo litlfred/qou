@@ -20,4 +20,4 @@ $$
    At orthogonal Borromean cheek quadrature $k^2 = 2$ ($g_{\mathrm{tri}}^2 = 2 g_{np}^2$), $(1 + 4 g_{np}^2) - (1 + g_{np}^2)^2 = g_{np}^2(2 - g_{np}^2) > 0$ for $0 < g_{np}^2 < 2$ over $K$.
    - On the tetrahedral graph $K_4$, $\det(I_4 + G_{K_4}) = 1 + \sum_{0 \le i < j \le 3} g_{ij}^2 + (g_{01} g_{23} - g_{02} g_{13} + g_{03} g_{12})^2$ [weyl1923, cautis-kamnitzer-morrison2014].
 
-The evaluation at the input $q_0$, the light-binding signs conditional on [the port-reduction conjecture](#conj:kirchhoff-tellegen-port-reduction-hypothesis) and the comparison with experiment are in [Conditional light-binding signs](#rem:kirchhoff-tellegen-light-binding-signs).
+The evaluation at the input $q_0$, the light-binding signs conditional on [the port-reduction reading](#rem:kirchhoff-tellegen-port-reduction-reading) and the comparison with experiment are in [Conditional light-binding signs](#rem:kirchhoff-tellegen-light-binding-signs).

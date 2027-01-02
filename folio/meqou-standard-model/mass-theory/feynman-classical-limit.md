@@ -1,4 +1,4 @@
-**Conditional on [Classical-limit functor as standard-part of evaluation at $q = 1 + \varepsilon$](#meqou-annexes:conj:classical-limit-stpart).**
+**Conditional on reading the classical limit as a standard part at $q = 1 + \varepsilon$ ([the reading and what it lacks](#meqou-annexes:rem:classical-limit-functor-question)); the case of rational structure constants is [proved](#meqou-annexes:prop:classical-limit-stpart).**
 *In the $q \to 1$ limit of the categorical trace, the following degenerations occur:*
 
 $$
@@ -20,5 +20,3 @@ $$
 
 5. **(Braiding $\to$ symmetric.)**
    *The braiding $c_{V,V}$ satisfies $c_{V,V}^2 = \mathrm{id}$, making the :refterm[monoidal category]{#meqou-annexes:monoidal-category} symmetric. The non-trivial knot structure collapses: the trace of a braid closure depends only on its number of components $c = c(\pi(\beta))$. With the normalisation $J = z^{-(n-1)}\,\mathrm{tr}_M$, every knot gives $1$ and a $c$-component link gives $2^{c-1}$.*
-
-*The finite categorical trace degenerates to the standard discrete trace over the finite-dimensional angular momentum eigenbasis of the symmetric group.*

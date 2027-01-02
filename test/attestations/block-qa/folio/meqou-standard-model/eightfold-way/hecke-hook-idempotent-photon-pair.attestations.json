@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "8d20ae98d27c4db588ea0d93338fe463a08c65c0",
         "evidence": "Merged main: its wording edits are kept; the block sentence links the proved theorem."
+      },
+      {
+        "field_hash": {
+          "md": "e14090e5c438",
+          "ts": "8931b6bc40e2",
+          "lean": "f9c15d9b39a3",
+          "lean_statement": "d80e9e8523c3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t2-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
+        "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

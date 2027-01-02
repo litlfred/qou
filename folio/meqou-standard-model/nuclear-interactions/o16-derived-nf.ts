@@ -16,5 +16,6 @@ export default example({
   uses: [
     "rem:nuclear-operator-regimes",
     "prop:inductive-gb-reduction",
+    "rem:periodic-table-demand",
   ],
 });

@@ -313,7 +313,7 @@ theorem surface_k4_quartet_closure_bounds_and_peel_dichotomy
 
 /-- Zero-instance (`0` global `instance` declarations) Stage-`T2` premise class formalizing the
 conditional physical nuclear-droplet and Strutinsky-quartet realization hypotheses
-(`conj:surface-symmetry-skin-and-alpha-quartet-hypothesis`): positive FCC surface-to-volume
+(`def:surface-skin-exchange-quartet-terms`): positive FCC surface-to-volume
 symmetry-skin ratio `0 < κ_{S/V}`, positive self-interaction-free Fock–Slater exchange constant
 `0 < c_FS`, positive Strutinsky `k = 2` periodic-orbit winding excess `1 < 4` (`k² = 4 > 1`),
 and positive 4-body `K_4` quantum star–mesh quartet scale `0 < 3 w_tet`. -/

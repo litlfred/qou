@@ -112,15 +112,13 @@ carries weight exactly zero — so the self-conjugate stratum of `∑_λ y_λ ·
 contributes nothing at all. This is the probe's `selfconj_share = 0.0000` at
 `n = 6, 9, 12`, and it holds for every `n ≥ 5`, not just those three. -/
 theorem massWeight_eq_zero_of_selfConjugate_of_five_le_card
-    {R : Type*} [Field R] {Q Z : R} (hQ0 : Q ≠ 0)
-    (hQ : ∀ k : ℤ, k ≠ 0 → Q ^ k ≠ 1) (hZ : Z ≠ 0) (μ : YoungDiagram)
+    {R : Type*} [CommRing R] (Q Z : R) (μ : YoungDiagram)
     (hsc : μ.transpose = μ) (h5 : 5 ≤ μ.card) :
-    QOU.QBeta.WenzlWeight.schurPrincipal 2 Q μ / Z = 0 := by
-  by_contra hne
-  have hcol : μ.colLen 0 ≤ 2 :=
-    QOU.MassTheory.TwoRowCap.colLen_le_two_of_massWeight_ne_zero_of_wenzl
-      hQ0 hQ hZ μ hne
-  exact not_selfConjugate_of_colLen_le_two_of_five_le_card μ hcol h5 hsc
+    QOU.QBeta.WenzlWeight.schurPrincipal 2 Q μ * Ring.inverse Z = 0 := by
+  have hcol : 2 < μ.colLen 0 := by
+    by_contra hle
+    exact not_selfConjugate_of_colLen_le_two_of_five_le_card μ (not_lt.mp hle) h5 hsc
+  rw [QOU.MassTheory.TwoRowCap.schurPrincipal_eq_zero_of_lt 2 Q hcol, zero_mul]
 
 /-! ## Sharpness — the bound is attained, so nothing above is vacuous -/
 

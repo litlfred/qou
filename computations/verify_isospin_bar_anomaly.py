@@ -222,7 +222,7 @@ def main() -> int:
     out = w.save()
     print(f"Witness emitted: {out.name}")
     print()
-    print(f"  Per-factor bar parity at q_0 ≈ {float(q):.6f}:")
+    print(f"  Per-factor bar parity at q_0 ≈ {mp.nstr(q, 7)}:")
     for name, data in factor_data.items():
         print(f"    {name:<28} {data['parity']}")
     print()
@@ -230,9 +230,9 @@ def main() -> int:
     print(f"  Expected: {expected_parity}")
     print(f"  ✓ MATCH" if matches_expected else f"  ✗ MISMATCH")
     print()
-    print(f"  Pred Δm/M_N at q_0:  {float(pred_ppm):.4f} ppm")
-    print(f"  CODATA Δm/M_N:       {float(delta_m_over_M_N_codata_ppm):.4f} ppm")
-    print(f"  Rel diff:            {float(rel_diff_pct):+.4f}%")
+    print(f"  Pred Δm/M_N at q_0:  {mp.nstr(pred_ppm, 8)} ppm")
+    print(f"  CODATA Δm/M_N:       {mp.nstr(delta_m_over_M_N_codata_ppm, 8)} ppm")
+    print(f"  Rel diff:            {mp.nstr(rel_diff_pct, 6)}%")
     return 0 if matches_expected else 1
 
 

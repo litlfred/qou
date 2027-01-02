@@ -73,6 +73,23 @@
         },
         "reviewed_tree": "3fcec9baa898b0d472d47efcbd55b3d03276cc3b",
         "evidence": "Re-reviewed after merging main (b4dca8b5b3); md, ts and Lean unchanged by the merge. Item 3 renamed only (Hopf meson -> mass words of the charged mesons, owner card 2026-12-27 16:47Z). QOU.Confinement.gamma_gamma_endpoint_selection_full clause (3) (gamma-gamma-endpoint-selection.lean:250-263) states for sigma_0^{+-2} (hopfMesonPos/Neg) sigma_0^2 = 1 + h sigma_0, sigma_0^-2 = (1+h^2) - h sigma_0, the two-photon factorisations, the neutral sum (2+h^2)*1, strict interiority at y^(2) for q>0, chi_(1,1)(sigma_0) = -q^-1, the stabilisations and chi_(2,1)(sigma_0^-2 sigma_1) = h(2+h^2); matches the statement, content unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "62531f8367b4",
+          "ts": "135888f73420",
+          "lean": "972502517b8b",
+          "lean_statement": "8c93ced8f313"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "f864754aef19e770c4ca9d5bf6d949643e289eca",
+        "evidence": "Last item: still type_of% of the library capstone at 1 < q ≤ 23/20 over a linearly ordered field; the unit arguments (q, q²+1, 1+h²) and 20q ≤ 23 are proved in place from those two hypotheses, so the visible hypotheses are exactly the block's range.",
+        "notes": "independent review, thread Prove the n = 2 Koszul dual ranks, head 6ecd7942c8"
       }
     ]
   }

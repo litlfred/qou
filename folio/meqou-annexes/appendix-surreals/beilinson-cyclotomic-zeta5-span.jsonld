@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/prop-beilinson-cyclotomic-zeta5-span",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:beilinson-cyclotomic-zeta5-span",
+  "kind": "proposition",
+  "title": "The cyclotomic trilogarithm elements span $K_5(\\mathbb{Q}(\\zeta_5)) \\otimes \\mathbb{Q}$ (Beilinson)",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-bloch-suslin-depth-two-models"
+  ],
+  "cites": [
+    "references/beilinson1985",
+    "references/huber-wildeshaus1998",
+    "references/neukirch1988",
+    "references/kerr-yang2018",
+    "references/borel1974",
+    "references/borel1986"
+  ],
+  "tags": [
+    "cited-theorem",
+    "k-theory",
+    "borel-regulator",
+    "cyclotomic-elements",
+    "trilogarithm",
+    "bring-S5"
+  ],
+  "text": "beilinson-cyclotomic-zeta5-span.md",
+  "provenance": "authored"
+}

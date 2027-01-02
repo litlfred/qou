@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "The strand slot separates the first-generation quark states",
   "uses": [
-    "papers/meqou-annexes/blocks/prop-fermi-pair-wedge"
+    "papers/meqou-foundations/blocks/prop-exclusion-channel-exterior-square"
   ],
   "cites": [
     "references/baez-huerta2010"

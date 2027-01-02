@@ -14,12 +14,13 @@ export default conjecture({
   label: "conj:canonical-closure-torus-chain",
   tracking: ["qou-72du"],
   title:
-    "The canonical closure has bridge number $2A+1$ and total curvature $2\\pi(2A+1)$",
+    "The canonical closure has bridge number at least $2A+1$, hence $2A+1$, and total curvature $2\\pi(2A+1)$",
   uses: [
     "def:atomic-braid",
     "def:canonical-braid-interface-composition",
     "prop:canonical-closure-nucleon-chain",
-    "prop:milnor-total-curvature-bridge",
+    "prop:canonical-closure-bridge-upper-bound",
+    "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
   cites: ["milnor1950"],
   tags: [
@@ -32,6 +33,7 @@ export default conjecture({
     "draft",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-01", body: "Split under the one-rule relabelling (owner card tap 2027-01-01 19:56:04Z, \"Apply the sort\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMRBYdvXgKc4DVv3vNXYFeHu): the upper bound $b(L) \\le 2A+1$ is now prop:canonical-closure-bridge-upper-bound. What stays conjectural is the lower bound $b(L) \\ge 2A+1$, and with it the equality and the curvature. Schubert 1954 and Schultens (arXiv math/0111032) prove additivity of the bridge number for knots only; Doll (Math. Ann. 294, 1992) is the candidate source for links, not yet checked. No number changed. Old text in fsh-guts under retired-blocks/one-rule-2027-01-01-mass-organic/." },
     { kind: "status", date: "2026-12-27", body: "The chain form is no longer conjectured (`qou-72du`): it is part 1 of prop:canonical-closure-nucleon-chain, for every $A$, both branches and every flavour sequence. The component count $\\mu = A+1$ is prop:canonical-nuclear-word-components and left the statement. Of the open points in the notes below, the shared-strand decomposition and Milnor's theorem for links are proved in Lean. Open: bridge number at least the number of meridians for smooth links; $b(L_1 \\# L_2) \\le b(L_1) + b(L_2) - 1$; smoothing the polygonal closure; protons on the $\\sigma^{-1}$ branch; the SnapPy identifications." },
     { kind: "status", date: "2026-12-14", body: "Restated on the live canonical word (owner card 2026-12-14, verbatim \"Live Borromean word (Rec.)\", issue #14291). The earlier statement, a chain form with (2,odd)-torus-knot components, holds only for the grouped intra ordering superseded by the 2026-09-05 Borromean ruling (bean qou-hu1f); on the live word generator 3k recurs after 3k+1 in every block, checked for 12 isotopes with A <= 12 on both branches by the preregistered `torus_chain_live_word_probe.py`. The conclusions mu = A+1, b = 2A+1 and 2pi(2A+1) survive by a different route. mu = A+1 is now proved (prop:canonical-nuclear-word-components). Open: the locator of the shared-strand decomposition in birman1974; a checked source for bridge additivity of links (Schubert 1954 is for knots; Doll, Math. Ann. 294, 1992, is the candidate); Milnor's theorem for links; the nucleon-link identifications are SnapPy computations. The Seifert-form block prop:torus-knot-seifert-alexander is no longer used here, since no component is a (2,odd) torus knot." },
     { kind: "status", date: "2026-12-14", body: "Kept as a conjecture (case (b), tracked by qou-72du). The manifest no longer carries `lean: { ref: \"qou:QOU.Mass.TorusKnotPages.curvature_floor\", sorryFree: true, validation: \"not_checked\" }` or the tag `lean-formalised`: `curvature_floor` (in `BraidKnotOctonion/TorusKnotPages.lean`, unchanged) takes $\\mu = A+1$, $A$ knotted components and $\\mu + \\#\\text{knotted} \\le b$ as hypotheses and concludes $2A+1 \\le b$ by `omega`, so it formalises none of the chain form, the component count, the connected-sum decomposition, the bridge number or the curvature infimum. A Lean reference returns when the chain form and the component count are proved on a formal canonical word (qou-72du, item i)." },

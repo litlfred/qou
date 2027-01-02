@@ -3,7 +3,7 @@ import { lemma } from "../../schema/builders";
 export default lemma({
   label: "lem:vhat-pair-commutation-trace",
   uses: [
-    "thm:markov-trace-factorization",
+    "meqou-foundations:thm:markov-trace-generator-ordered-factorisation",
     "meqou-geometry-and-mass:def:algebraic-quantum-volume",
     "meqou-foundations:thm:markov-trace-ring-level",
   ],

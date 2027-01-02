@@ -166,7 +166,7 @@ import _path_bridge as _bridge  # noqa: F401,E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import json
-import math
+import math  # float64-ok: archimedean-by-design float64 eigenvalue producer
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -192,11 +192,11 @@ from experimental_constants import ALPHA_EM_INV  # noqa: E402
 # an mpf that PRINTS 60 digits while carrying 53 bits, which the float64-padding
 # ratchet correctly calls fake precision. Convert once, here, so every derived
 # quantity is an honest float64.
-M_E_MEV = float(M_E_MEV)  # float64-intentional: archimedean-by-design producer
-ALPHA_EM_INV = float(ALPHA_EM_INV)  # float64-intentional: archimedean-by-design producer
+M_E_MEV = float(M_E_MEV)  # float64-ok: archimedean-by-design float64 producer: archimedean-by-design producer
+ALPHA_EM_INV = float(ALPHA_EM_INV)  # float64-ok: archimedean-by-design float64 producer: archimedean-by-design producer
 
 ALPHA_EM = 1.0 / ALPHA_EM_INV
-HBARC_MEV_FM = float(_NI.HBAR_C_MEV_FM_CODATA2022)  # float64-intentional  # ℏc in MeV·fm (CODATA 2022)
+HBARC_MEV_FM = float(_NI.HBAR_C_MEV_FM_CODATA2022)  # float64-ok: archimedean-by-design float64 producer  # ℏc in MeV·fm (CODATA 2022)
 R_0_FM = 1.2  # nuclear radius constant: R = r_0 · A^{1/3}
 
 # Hadronic energy unit, E_0 = m_e / (q_0 (q_0 - 1))

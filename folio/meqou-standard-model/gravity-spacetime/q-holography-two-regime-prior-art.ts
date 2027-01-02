@@ -4,7 +4,7 @@ export default remark({
   label: "rem:q-holography-two-regime-prior-art",
   title: "Prior art: $q$-Ward identities with separate unit-circle and real-$q$ solutions",
   interprets: "rem:lqg-adm-ashtekar-comparison",
-  cites: ["belaey2025"],
+  cites: ["belaey2025", "pdg2024", "codata2022"],
   tags: ["holography", "q-deformation", "hyperbolic-disk", "prior-art", "comparison"],
   authorNotes: [
     {

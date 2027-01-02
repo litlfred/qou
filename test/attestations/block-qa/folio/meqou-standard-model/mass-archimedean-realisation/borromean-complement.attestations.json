@@ -71,6 +71,22 @@
         },
         "reviewed_tree": "b60c2e78f13069680d25930cceff86ad1000a22e",
         "evidence": "The Lean theorem borromean_quotient is unchanged; the lemma on the pairing group moved into its proof, and the page and its links are unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "014d3cc6ba50",
+          "ts": "90047d834a08",
+          "lean": "8adb8406dcd4",
+          "lean_statement": "883b49ba75f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t4-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "1d080833f59747ade83d6dc88e540f65f903b2d5",
+        "evidence": "PR #22372 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
       }
     ]
   }

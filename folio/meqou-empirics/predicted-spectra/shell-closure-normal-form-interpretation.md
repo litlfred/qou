@@ -4,7 +4,7 @@ At the computed $(p, p)$ nuclei, $A = 4$ and $A = 6$, the word-length histogram 
 
 The dominant word encodes the Borromean closure (the 3-body linking creating the shell). At each shell closure, the dominant word jumps to a significantly **longer** reduced word. Length 1 at $A = 3$ jumps to length 4 at $A = 4$, and length 9 at $A = 7$ jumps to length 16 at $A = 8$. This reflects the intertwining of all nucleons within the closed shell.
 
-The dominant words at shell closures are specific reduced words in $S_{2p}$. These **shell closure permutations** maximally intertwine the $p$ protons and $p$ neutrons within the shell.
+The dominant words at shell closures are specific reduced words in $S_{2p}$. These **shell closure permutations** exhibit an abrupt jump in Coxeter word length (to $4$ at $A = 4$ and $16$ at $A = 8$, still below the longest-word length $\binom{2p}{2}$ in $S_{2p}$), reflecting the intertwining of the $p$ protons and $p$ neutrons within the closed shell.
 
 See [Table 5](#tbl:shell-closure-normal-form-table5-data).
 

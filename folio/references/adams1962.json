@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "adams1962",
+  "type": "article-journal",
+  "title": "Vector Fields on Spheres",
+  "author": [
+    {
+      "family": "Adams",
+      "given": "J. F."
+    }
+  ],
+  "container-title": "The Annals of Mathematics",
+  "volume": "75",
+  "issue": "3",
+  "page": "603",
+  "issued": {
+    "date-parts": [
+      [
+        1962
+      ]
+    ]
+  },
+  "DOI": "10.2307/1970213",
+  "note": "Checked against Crossref (doi:10.2307/1970213) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. This is the paper that introduces the Adams operations psi^k, as the Lean comment says."
+}

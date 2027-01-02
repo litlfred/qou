@@ -372,7 +372,11 @@ def _main() -> int:
                 if not rest or rest[0] <= first:
                     yield (first,) + rest
 
-    from math import factorial as _fact
+    def _fact(n):
+        r = 1
+        for i in range(2, n + 1):
+            r *= i
+        return r
 
     def f_lam(shp):
         prod = 1

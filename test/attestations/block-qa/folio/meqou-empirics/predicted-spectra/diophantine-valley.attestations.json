@@ -526,6 +526,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "major",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/diophantine-valley.md:42 still asserts 'The nuclear chart is not a phenomenological fit; it is the set of integer solutions to an algebraic equation determined by the single parameter q.'"
+      },
+      {
+        "field_hash": {
+          "md": "ed9007a43a68",
+          "ts": "175748e87271"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Replaced 'The nuclear chart is not a phenomenological fit; it is the set of integer solutions...' with a direct declarative statement."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -645,6 +659,20 @@
         "reviewed_tree": "61f7e1d00f31b0f83784a4703f6efac202f8e6b3",
         "severity": "minor",
         "evidence": "Cold re-review (qou-vstf Batch 7): folio/meqou-empirics/predicted-spectra/diophantine-valley.md:48 still closes by restating 'The structure of the nuclear chart—neutron excess, stability pairs, and even-odd staggering—emerges from a single deformation parameter.'"
+      },
+      {
+        "field_hash": {
+          "md": "ed9007a43a68",
+          "ts": "175748e87271"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vstf-phase2-r8",
+          "version": "v1"
+        },
+        "reviewed_tree": "0ea76d3ed8fe3c9a4e41732f794229cd442c99f5",
+        "evidence": "Deleted the redundant closing restatement sentence (and its unspaced em-dashes) at line 48."
       }
     ],
     "trap-performed-warmth": [

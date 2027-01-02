@@ -515,17 +515,4 @@ theorem w4Norm_mem_Ioo (hZ : IsUnit (z4 q n)) (hn : 2 ≤ n) : 0 < w4Norm q p �
 
 end Order
 
-section OrderedField
-
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F] {q : Fˣ} (hq : 0 < (q : F))
-include hq
-
-/-- In an ordered field with `q > 0` all hypotheses hold. -/
-theorem w4Norm_mem_Ioo_field {n : ℕ} (hn : 2 ≤ n) (p : FourRowPartition n) :
-    0 < w4Norm q p ∧ w4Norm q p < 1 :=
-  have hu : ∀ m, 1 ≤ m → m ≤ n + 3 → IsUnit (qInt q m) := fun _ hm _ => (qInt_pos hq hm).ne'.isUnit
-  w4Norm_mem_Ioo hq hu p (z4_pos hq hu).ne'.isUnit hn
-
-end OrderedField
-
 end QOU.Nuclear.SU4FourRowHankelNormalization

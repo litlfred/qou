@@ -14,7 +14,8 @@
   "kind": "proposition",
   "title": "Cohomological embedding: the Seifert-genus criterion forces genus $4$",
   "uses": [
-    "papers/meqou-geometry-and-mass/blocks/rem-fivefold-symmetry"
+    "papers/meqou-geometry-and-mass/blocks/rem-fivefold-symmetry",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
   ],
   "examples": [
     "papers/meqou-geometry-and-mass/blocks/rem-fivefold-symmetry"

@@ -47,7 +47,7 @@ import platform
 import subprocess
 
 import sympy as sp
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -177,8 +177,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
     witness["scriptFile"] = os.path.basename(__file__)
     out = os.path.join(_HERE, "nuclear-quotient-jones-torus-link.witness.json")
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=2, default=_mpf_strict_json_default)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print("witness ->", out)
     return 0 if all_ok else 1
 

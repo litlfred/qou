@@ -248,7 +248,8 @@ theorem sector (q : F) (hq : q ≠ 0) (flip : Bool) (w : List Letter) :
     split_ifs with h1 h2 <;> simp_all [kv_sector q hq flip]
   eigKi := by
     ext i j
-    simp only [K3i, P, Matrix.diagonal_mul_diagonal, Matrix.smul_apply, Matrix.diagonal_apply]
+    simp only [K3i, P, Matrix.diagonal_mul_diagonal, Matrix.smul_apply, Matrix.diagonal_apply,
+      Ring.inverse_eq_inv]
     split_ifs with h1 h2 <;> simp_all [kv_sector q hq flip]
   shiftE := shift_zero flip (e3_zero q)
   shiftF := shift_zero flip (f3_zero q)
