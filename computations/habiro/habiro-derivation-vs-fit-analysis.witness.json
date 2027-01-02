@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-30T22:44:38.821153+00:00",
-  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "computedAt": "2027-01-02T16:13:15.987907+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "R_alg_numer_and_denom_are_rational_polynomials_in_u",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 456,
+  "durationMs": 659,
   "computation": "habiro-derivation-vs-fit-analysis",
   "scriptFile": "habiro_derivation_vs_fit.py",
   "scriptHash": "91392b77a4ec",
-  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
+  "scriptCommitSha": "a2bcee1f55793bd4b11ee3820465fc8d9d83880e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

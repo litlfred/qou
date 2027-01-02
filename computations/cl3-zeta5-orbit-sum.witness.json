@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T20:04:33.861794+00:00",
-  "commitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "computedAt": "2027-01-02T16:27:42.881775+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
   "assertions": [
     {
       "name": "orbit_sum_identity_residual",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 18,
   "computation": "cl3-zeta5-orbit-sum",
   "scriptFile": "cl3_zeta5_orbit_sum.py",
   "scriptHash": "821b3605fc25",
-  "scriptCommitSha": "254e84f457a2dd3075cdfd720fac6d3222dcac29",
+  "scriptCommitSha": "3bc366bb56a79e10d32e91e687a0812c4cbcf57b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -43,7 +43,7 @@
     "reproduce": "python3 -u computations/cl3_zeta5_orbit_sum.py"
   },
   "description": "Verification at 50 decimal digits of the orbit-sum identity Cl_3(2π/5) + Cl_3(4π/5) = -(12/25) ζ(3), derived from the multiplication formula Σ Li_3(ζ_5^k) = -(24/25) ζ(3) restricted to real parts. Together with prop:bring-trilog-imaginary-tate-rational (round 10), reduces the 2-dim Bring trilog content to: ζ(3)-line (classical) ⊕ Cl_3(2π/5)-Cl_3(4π/5) (genuinely new, 1 real number).",
-  "timestamp": "2026-12-30T20:04:33.806824+00:00",
+  "timestamp": "2027-01-02T16:27:42.092315+00:00",
   "precision_decimal_digits": 70,
   "cl_3_values": {
     "cl_3_2pi_5": "0.1893679150108316838794448047664136136312742297442338898539828423610234",

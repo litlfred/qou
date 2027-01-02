@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "goncharov-rudenko2018",
+  "type": "article",
+  "title": "Motivic correlators, cluster varieties and Zagier's conjecture on ζ_F(4)",
+  "author": [
+    {
+      "family": "Goncharov",
+      "given": "Alexander B."
+    },
+    {
+      "family": "Rudenko",
+      "given": "Daniil"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2018
+      ]
+    ]
+  },
+  "publisher": "arXiv",
+  "number": "arXiv:1803.08585",
+  "URL": "https://arxiv.org/abs/1803.08585",
+  "note": "Abstract read 2027-01-02: proves Zagier's conjecture on the value at s=4 of the Dedekind zeta function of a number field."
+}
