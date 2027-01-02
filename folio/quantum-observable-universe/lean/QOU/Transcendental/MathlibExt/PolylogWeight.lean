@@ -12,7 +12,8 @@ total weight at most `n`. `weight_of_values`:
 
 * `Li_k(α)` lies in step `k`, for `k ≥ 1`;
 * every logarithm `λ ≠ 0` of an algebraic number lies in step `1` and not in step `0`;
-* `e^α` does not lie in step `0` for algebraic `α ≠ 0`.
+* `e^α` does not lie in step `0` for algebraic `α ≠ 0`;
+* step `0` is the algebraic numbers, the steps increase, and they multiply.
 
 So the filtration grows at `n = 1`. It grows at `n = 2` by a theorem of Roy
 (`exists_weight_two`, in the file `PolylogWeightTwo`). Whether it grows at each `n ≥ 3` is open (`GrowsAtEveryStep`).
@@ -46,12 +47,17 @@ theorem weight_of_values :
     (∀ k α, 1 ≤ k → IsAlgebraic ℚ α → (‖α‖ < 1 ∨ 2 ≤ k ∧ ‖α‖ ≤ 1) →
       Polylog.polylog k α ∈ periods k) ∧
     (∀ l : ℂ, l ≠ 0 → IsAlgebraic ℚ (exp l) → l ∈ periods 1 ∧ l ∉ periods 0) ∧
-    ∀ α : ℂ, α ≠ 0 → IsAlgebraic ℚ α → exp α ∉ periods 0 := by
+    (∀ α : ℂ, α ≠ 0 → IsAlgebraic ℚ α → exp α ∉ periods 0) ∧
+    (∀ x : ℂ, x ∈ periods 0 ↔ IsAlgebraic ℚ x) ∧
+    (∀ m n, m ≤ n → periods m ≤ periods n) ∧
+    ∀ m n x y, x ∈ periods m → y ∈ periods n → x * y ∈ periods (m + n) := by
   have zero : ∀ x : ℂ, x ∈ periods 0 → IsAlgebraic ℚ x := fun x hx => by
     obtain ⟨a, rfl⟩ := mem_weight_zero.1 hx
     exact mem_algebraicClosure_iff.1 a.2
   refine ⟨fun k α hk hα h => mem_weight hk ?_, fun l hl h => ⟨mem_weight le_rfl ?_, fun h0 =>
-    transcendental_exp (zero l h0) hl h⟩, fun α h0 hα h => transcendental_exp hα h0 (zero _ h)⟩
+    transcendental_exp (zero l h0) hl h⟩, fun α h0 hα h => transcendental_exp hα h0 (zero _ h),
+    fun x => ⟨zero x, fun hx => mem_weight_zero.2 ⟨⟨x, mem_algebraicClosure_iff.2 hx⟩, rfl⟩⟩,
+    fun _ _ => weight_mono, fun _ _ _ _ => mul_mem_weight⟩
   · rcases eq_or_ne k 1 with rfl | h1
     · have h2 : ‖α‖ < 1 := h.resolve_right fun h => by omega
       have h3 : (1 : ℂ) - α ≠ 0 := fun h3 => by

@@ -11,6 +11,7 @@ their span in `W / L` by `m`.
 * `finrank_eq_iff`: the bound `m` is reached exactly when the `re j` are independent modulo `L`.
 * `finrank_eq_iff_of_sum`: if the sum of the `m + 1` values lies in `L`, the bound is `m`, and it is reached exactly
   when the first `m` values are independent modulo `L`. This is the case of odd `n`.
+* `criterion` puts these together, with the case of one pair.
 * `finrank_one_iff`: for `m = 1`, which is the prime `K = 3`, this says that `re 0` is not in `L`.
 
 For `W = ℝ`, `K = 3` and even `n` the space `L` is the line of `π ^ n`, and the one value is
@@ -70,5 +71,20 @@ theorem finrank_one_iff (re im : Fin 1 → W) (him : ∀ j, im j ∈ L) :
   rw [finrank_eq_iff L re im him, linearIndependent_unique_iff, Ne, mkQ_apply,
     Submodule.Quotient.mk_eq_zero]
   rfl
+
+/-- The three criteria together. -/
+theorem criterion :
+    (∀ {m : ℕ} (re im : Fin m → W), (∀ j, im j ∈ L) →
+      (Module.finrank ℚ (newSpan L re im) = m ↔ LinearIndependent ℚ fun j => L.mkQ (re j))) ∧
+    (∀ {m : ℕ} (re im : Fin (m + 1) → W), (∀ j, im j ∈ L) → ∑ j, re j ∈ L →
+      (Module.finrank ℚ (newSpan L re im) = m ↔
+        LinearIndependent ℚ fun j : Fin m => L.mkQ (re j.castSucc))) ∧
+    (∀ re im : Fin 1 → W, (∀ j, im j ∈ L) → ∑ j, re j ∈ L →
+      Module.finrank ℚ (newSpan L re im) = 0) ∧
+    ∀ re im : Fin 1 → W, (∀ j, im j ∈ L) →
+      (Module.finrank ℚ (newSpan L re im) = 1 ↔ re 0 ∉ L) :=
+  ⟨finrank_eq_iff L, finrank_eq_iff_of_sum L,
+    fun re im him h => (finrank_eq_iff_of_sum L re im him h).2 linearIndependent_empty_type,
+    finrank_one_iff L⟩
 
 end MathlibExt.CyclotomicDimensionOnePair

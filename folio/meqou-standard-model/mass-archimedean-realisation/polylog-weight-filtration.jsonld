@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-polylog-weight-filtration",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:polylog-weight-filtration",
+  "kind": "proposition",
+  "title": "The filtration by weight of the values of logarithms and polylogarithms",
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-polylog-weight-filtration"
+  ],
+  "cites": [
+    "references/lindemann1882"
+  ],
+  "tags": [
+    "goncharov-periods",
+    "polylogarithm",
+    "transcendence"
+  ],
+  "leanRef": "qou:PolylogWeight.weight_of_values",
+  "text": "polylog-weight-filtration.md",
+  "provenance": "authored"
+}

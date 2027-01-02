@@ -2,10 +2,12 @@
 
 Chapter `folio/meqou-standard-model/mass-archimedean-realisation`. This note follows
 [the verdicts on the 20 conjectures](2027-01-02-archimedean-mass-conjectures.md). For each of the six it says
-what is proved, what is false, and the smallest statement that is missing. **No page, number or axiom is
-changed by this note.** The page changes in the last column wait for the owner.
+what is proved, what is false, and the smallest statement that is missing. The owner approved the page
+changes in the last column (card tap 2027-01-02 15:48:21Z, "Yes, all four and the pull request"), and the pages now
+follow them. No number, row label or axiom changed. Old text is in the Recycle Bin under
+`retired-blocks/open-mass-conjectures-2027-01-02/`.
 
-| Conjecture | Verdict | Smallest missing premise | Proposed page change |
+| Conjecture | Verdict | Smallest missing premise | Page change |
 |---|---|---|---|
 | `gb-depth-period-correspondence` | the map is not defined on its source, and the statement is false in the two readings tried; a corrected form is proved, with growth at `n = 1`, and at `n = 2` by a theorem of Roy | for each `n >= 3`, one number of weight `n` outside step `n - 1` | proposition for the corrected form; the conjecture keeps only `n >= 3` |
 | `cyclotomic-dimension-synthesis-all-depths` | true for `K = 3`, `n` odd; otherwise equivalent to an independence, for even and odd `n` | first case `K = 3`, `n = 2`: `sqrt(3) L(2, chi_-3) / pi^2` is irrational | the equivalence becomes a proposition; the conjecture is stated as the independence |
@@ -148,5 +150,4 @@ The review of this note found that `EllipticHallFromSpherical.pentagon` (merged 
 
 ## What was checked
 
-The Lean files compile with no `sorry`. What was not done: no page was edited, and the full build of the library
-was not run.
+The Lean files compile with no `sorry`. The full build of the library was not run.

@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-cyclotomic-dimension-equality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cyclotomic-dimension-equality",
+  "kind": "proof",
+  "title": "Counting a spanning set",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-cyclotomic-dimension-equality",
+    "papers/meqou-standard-model/blocks/prop-cyclotomic-dimension-upper-bound"
+  ],
+  "text": "cyclotomic-dimension-equality-proof.md",
+  "provenance": "authored"
+}

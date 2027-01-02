@@ -4942,6 +4942,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "borcea-branden-liggett2009" },
   { id: "boros-moll2002" },
   { id: "creignou-diet2008" },
+  { id: "roy1992" },
   { id: "roy2008" },
   { id: "futer-kalfagianni-purcell2010" },
   { id: "zhu-etal2010" },
