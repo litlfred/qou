@@ -23,7 +23,7 @@ strands is `e = 1 - (exchange)`; its value is `2` on the pair of lowest spin. A 
 * `star_le`: so `n` bonds on one strand have total value at most `n + 1`, and not `2 n`.
 * `energy_ge`: for `g ≤ k ≤ 2 g` the energy of every bond graph in every state is at least that of full pairs.
 * `one_bond_each`: for `g < k < 2 g` a state that reaches the bound has exactly one bond on each strand.
-* `pairs_reach`: a pairing of the strands reaches it.
+* `pairs_reach`: a pairing of all strands into pairs of lowest spin reaches it, so the total spin is zero.
 * `ring_lt`: for `k < g` a ring of four strands with two bonds on each does better, so the lower end is sharp.
 
 The bound of `star_le` is known (Lieb and Mattis; "star bound" in Parekh and Thompson, arXiv:2105.05698, Theorem 8).

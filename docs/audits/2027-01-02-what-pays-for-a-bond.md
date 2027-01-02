@@ -8,13 +8,18 @@ paper changes.
 
 | The gain is counted on | Cheapest exchange | Status |
 |---|---|---|
-| each bond, whatever it carries | never neutral bonds on three nucleons: one loop of three strands does better | Lean |
+| each bond, whatever it carries | on three nucleons, once anything gains, one loop of three strands does better than neutral bonds | Lean against swaps; other neutral exchanges by hand |
 | each crossing | the longest loops; a nucleon can have six bonds | Lean |
-| each strand that changes its nucleon | below half a crossing nothing; above it every strand swaps with a strand of another nucleon, so all bonds are neutral and a nucleon has at most three | Lean |
+| each strand that changes its nucleon | up to half a crossing nothing gains; above it, if every strand can swap with a strand of another nucleon, exactly these exchanges are cheapest, so all bonds are neutral and a nucleon with three strands has at most three | Lean |
 
 The gain the paper already has, the logarithm of the trace, is of the second kind: it is counted on crossings. So it
-does not give neutral bonds. The paper's own bond operator `e` does better: with a cost for each bond it pairs every
-strand exactly once (section 3). The smallest missing premises are in section 4.
+does not give neutral bonds. The paper's own bond operator `e` does better. Suppose each bond lowers the energy by `g` times
+the value of `e` and costs between `g` and `2g`. Then, at `q = 1`, the lowest possible energy is reached only with exactly
+one bond on each strand, and it is reached when the strands can all be paired with total isospin 0, so for as many protons
+as neutrons (section 3). That energy is itself a premise. The missing premises are in section 4.
+
+A *bond* in sections 1 and 2 is a pair of nucleons that exchange strands, however many. In section 3 it is a pair of
+strands.
 
 ## Literature
 
@@ -30,7 +35,8 @@ strand exactly once (section 3). The smallest missing premises are in section 4.
 
 ## 1. Three ways to count a gain
 
-An exchange is a permutation of the strands. It costs moved strands minus loops, in crossings. Lean:
+An exchange is a permutation of the strands. It costs moved strands minus loops, in crossings. This is not the cost of the
+audit of 27 December, where a joined neutral word needs at least 4 more crossings than two separate nucleons. Lean:
 `QOU/Nuclear/ExchangeGain.lean`, over any ordered commutative ring.
 
 - **Each strand that changes its nucleon gains `b/2` crossings.** For `b ≤ 1` no exchange is cheaper than none
@@ -40,20 +46,23 @@ An exchange is a permutation of the strands. It costs moved strands minus loops,
   bound is not reached and nothing is said about the minimum. A swap inside a nucleon gains nothing, as it should.
 - **Each bond gains `c`.** On three nucleons one loop of three strands makes three bonds for two crossings. Three neutral
   bonds need three. So as soon as the loop gains at all, `c > 2/3`, it does better than every exchange by swaps
-  (`bond_gain_loop_wins`), and its bonds are not neutral. This is the worry of the earlier note, already with three
-  nucleons.
+  (`bond_gain_loop_wins`), and its bonds are not neutral. Other neutral exchanges do no better (by hand: three bonds need at
+  least two crossings, and with two crossings only a loop of three gives three bonds). For `c ≤ 2/3` the loop does not
+  gain. This is the worry of the earlier note, already with three nucleons.
 - **Each crossing gains `a > 1`.** Then more crossings are better, and one loop through all strands has the most
-  (`cost_lt_card`). On seven nucleons such a loop gives every nucleon one strand to and from all six others
-  (`circuit_cost`, `circuit_six_bonds`).
+  (`cost_lt_card`). On seven nucleons such a loop can give every nucleon a bond with each of
+  the six others, with one strand in one direction only: three go out and three come in (`circuit_cost`,
+  `circuit_six_bonds`).
 
 ## 2. The gains in the paper
 
 | Gain | Counted on | Why |
 |---|---|---|
-| Logarithm of the trace, `B = −α log t` | crossings | each crossing that joins a new strand multiplies the trace by the same factor, whichever strand it joins. So the trace sees neither which nucleon a strand belongs to nor whether it already has a bond |
-| The same, with the bond `e` in place of a crossing | bonds | the same theorem; the factor is the same for each bond of a tree |
-| Energy per contact (`min(3, d)` bonds, production) | bonds | the limit of three is put in, not derived |
-| Face and tetrahedron weights | groups of contacts | added to the bonds of a triangle; they do not tell a loop from swaps |
+| Logarithm of the trace, `B = −α log t` | crossings | each crossing that joins a new strand multiplies the trace by the same factor, whichever strand it joins, for crossings of one sign and one letter. So the trace sees neither which nucleon a strand belongs to nor whether it already has a bond. The ruled letters do differ for pp, pn and nn |
+| The same, with the bond `e` in place of a crossing | pairs of strands, shared strands included | the same theorem; the factor is the same for each pair in a tree |
+| Bonds in production | contacts | each carries a share that does not depend on the number of contacts |
+| Cap `min(1, 3/d)` in production | cells (triangles, tetrahedra, octahedra, hinges) | put in, not derived |
+| Face and tetrahedron weights | groups of contacts | they depend on which nucleons touch, so they do not tell a loop from swaps |
 | Value of the bond `e` between two nucleons with fixed inner state | contacts | `a + bE` with `a`, `b` the same for every contact |
 | Value of the bond `e` on two free strands | pairs of strands | section 3 |
 | Action placed before crossings | not a gain of this kind | it prefers linked loops, and binds two neutrons as well (audit of 27 December) |
@@ -61,49 +70,59 @@ An exchange is a permutation of the strands. It costs moved strands minus loops,
 The rows of this table are read from the paper and the audits; only section 1 and section 3 have Lean proofs here. The
 trace statement is for bonds that form a tree. A bond that closes a cycle has an extra term.
 
-There is also a clash of sign. As a weight, each crossing counts `z < 1`, and short loops win. As a binding energy the
-same factor counts `−log z > 0`, and long loops win. The argument for pairs from the weight `z` can therefore not be used
-together with the logarithm as the binding energy.
+There is also a clash of sign. For `q³ < q² + 1` (`q` below about 1.4656) each crossing has weight `z < 1`, and short loops
+win. As a binding energy the same factor counts `−log z > 0`, and long loops win once this gain is more than the cost of a
+crossing. Above 1.4656 both signs turn round and the clash remains. The argument for pairs from the weight `z` can
+therefore not be used together with the logarithm as the binding energy.
 
 ## 3. The bond operator with a cost for each bond
 
-Lean: `QOU/Nuclear/BondPairsStrands.lean`, at `q = 1`, over any ordered commutative ring. Strands have two states
-(isospin). The bond is `e = 1 −` exchange, with value 2 on a pair of lowest spin. Let each bond gain `g` times the value of
+Lean: `QOU/Nuclear/BondPairsStrands.lean`, at `q = 1`, over any ordered commutative ring (item 4 over the integers). States
+have coefficients in this ring; complex states follow by taking real and imaginary parts. Strands have two states
+(isospin). Two strands have at most one bond with each other. The bond is `e = 1 −` exchange, with value 2 on a pair of lowest spin. Let each bond gain `g` times the value of
 `e` and cost `k`.
 
-1. `n` bonds on one strand have total value at most `n + 1`, not `2n` (`star_le`). So the first bond of a strand is worth
-   2, and each further one at most 1.
+1. `n` bonds on one strand have total value at most `n + 1`, not `2n` (`star_le`). So the best total is
+   2 for one bond and rises by 1 for each further bond.
 2. **For `g ≤ k ≤ 2g` no set of bonds, in any state, has lower energy than `(k − 2g)/2` for each strand**
-   (`energy_ge`). Strands paired into pairs of lowest spin reach this (`pairs_reach`).
-3. **For `g < k < 2g` every state that reaches it has exactly one bond on each strand** (`one_bond_each`).
+   (`energy_ge`). If all strands are paired into pairs of lowest spin, they reach this
+   (`pairs_reach`).
+3. **For `g < k < 2g` every state that reaches it has exactly one bond on each strand** (`one_bond_each`). Each bond then has
+   its full value 2, so the total isospin is 0. With unequal numbers of protons and neutrons the bound is not reached, and
+   the minimum is not determined here.
 4. The lower end is sharp: for `k < g` a ring of four strands with two bonds each does better (`ring_lt`). For `k > 2g`
-   no bond pays.
+   no bond pays (by hand, for `g ≥ 0`).
 
 *Why.* Count each bond from both ends. A strand with `n` bonds then gains at most `g(n + 1)` and pays `kn`. For `k > g`
 that is best at `n = 1`.
 
-So one bond for each strand need not be assumed. A nucleon with three free strands then has at most three bonds, and the
-gain grows with the number of strand pairs, as section 1 requires. This is the third row of the first table, with an
-energy from an operator the paper has.
+So in this range one bond for each strand need not be assumed. A nucleon with three free strands then has at most three
+bonds. Once bonds inside a nucleon are excluded, this has the same consequence as the third row of the first table.
+
+**Two nucleons with six free strands** (numeric: all 512 sets of bonds between them, `g = 1`, `k` = 1.05, 1.2, 1.5, 1.9). A
+proton and a neutron form three bonds, energy `3(k − 2g)`. Two neutrons form two, energy `2(k − 2g)`. So the deuteron is bound
+more strongly, in the ratio 3 : 2, but two neutrons are bound as well.
 
 **With the inner state of the nucleon fixed it fails.** There the bond acts on two nucleons as `a + bE`, with values 2/3
 and 4/9 at `q = 1`, so `a = 4/9`, `b = 1/9`. The same theorem, with nucleons in the place of strands, `k − ag` for `k` and
 `bg` for `g`, gives exactly one bond for each *nucleon* when `5g/9 < k < 6g/9`. This window does not meet `g < k < 2g`. So
-the limit of three needs strands that are free to pair outside the nucleon.
+this argument for the limit of three needs strands that are free to pair outside the nucleon.
 
 ## 4. What is still missing
 
-1. **A cost for each bond between `g` and `2g`.** The crossings give a cost, but the paper does not fix `g` against it.
-   This is one inequality, not a number to fit.
-2. **That a strand is free to pair.** What it costs to open the nucleon is not counted. It adds to the energy side and can
-   only make bonds harder.
-3. **Which pairs.** The theorem does not stop two strands of one nucleon from pairing with each other. If that is allowed,
-   the nucleon does this first. The bonds must be restricted to different nucleons, or the inner energy of the nucleon
-   must be part of the count.
-4. **General `q`.** Section 3 is at `q = 1`. There a bond joins any two strands. For `q ≠ 1` a bond between strands that
-   are not neighbours depends on a choice of over or under.
-5. **Two neutrons.** The pairing is by isospin of strands, so it does not by itself separate the deuteron from two
-   neutrons.
+1. **The energy.** Each bond lowers the energy by `g` times the value of `e`, with `g > 0`, added over all bonds. The paper
+   has the operator `e`. It does not derive this energy, its sign or its strength (audits of 26 and 27 December).
+2. **A cost for each bond between `g` and `2g`.** The crossings suggest a cost, but the paper does not fix `g` against it.
+   This is an inequality, not a number to fit.
+3. **That a strand is free to pair.** What it costs to open the nucleon is not counted. It can only make bonds harder.
+4. **Which pairs.** The theorem holds for any set of allowed bonds, so bonds inside a nucleon may be excluded. That they are
+   excluded is a premise. If they are allowed, a strand gains as much inside its nucleon as outside.
 
-Premises 1 to 3 together replace two assumptions of the bond limit: that each strand has one bond, and that all strands
-are used when a full pairing exists. They do not give the even split `min(1, 3/d)`.
+Two things would still be open with all four:
+
+- **Two neutrons** are bound, though less than the deuteron.
+- **General `q`.** For `q ≠ 1` a bond between strands that are not neighbours depends on a choice of over or under.
+
+Together the premises replace the assumption that each strand has one bond and, for as many protons as neutrons and when a
+full pairing exists, that all strands are used. They do not give at most one strand pair for each contact: the
+deuteron above has three. They do not give the even split `min(1, 3/d)` either.
