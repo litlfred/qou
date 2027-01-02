@@ -14,7 +14,8 @@
   "kind": "remark",
   "title": "Braid closure adds cups and caps, not crossings: two steps, and what an unseen intermediate is",
   "uses": [
-    "papers/meqou-foundations/blocks/prop-closure-unseen-subword"
+    "papers/meqou-foundations/blocks/prop-closure-unseen-subword",
+    "papers/meqou-foundations/blocks/def-observation"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-closure-unseen-subword",
   "cites": [

@@ -1,11 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:quantum-langlands-dual",
+export default proposition({
+  label: "prop:quantum-langlands-dual",
+  renamedFrom: ["conj:quantum-langlands-dual"],
+  proofs: ["prf:quantum-langlands-dual"],
+  authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Was conj:quantum-langlands-dual. All three items are proved, so it is a proposition (owner card 2027-01-02 10:33Z, \"PR: dual proved, divisor a reading\"; audit docs/audits/2027-01-02-six-speculative-conjectures.md). Lean: item 1 `QOU.Conjectures.quantumLanglandsDualItem1Statement_holds` with the isomorphisms `QOU.Hecke.IwahoriHecke.rescaleEquiv`, `inverseEquiv`, `theta`; item 2 `QOU.Audit.QuantumLanglandsDual.inv_small_iff_large`, `inv_unit_circle`; item 3 `coxeter_dual`, `parameters_dual`. Item 3 agrees with the 2026-11-28 audit (docs/audits/2026-11-28-conjecture-audit-S.md): on finite Hecke algebras the duality only exchanges the parameters. Old wording: Recycle Bin, retired-blocks/six-conjectures-2027-01-02." },
+  ],
   title:
-    "Quantum Langlands duality — $H_n(q)$ ↔ $H_n(q^{-1})$ via Cartan folding (Type $A_{n-1}$ ↔ ${}^L\\!A_{n-1}$)",
+    "Quantum Langlands duality on Hecke algebras: $H_n(q)$ ↔ $H_n(q^{-1})$ and the exchange of root lengths",
   lean: {
-    ref: "qou:QOU.Core.QuantumLanglandsDual",
+    ref: "qou:QOU.Conjectures.quantumLanglandsDualItem1Statement_holds",
     validation: "not_checked",
   },
   uses: [
@@ -23,7 +28,5 @@ export default conjecture({
     "quantum-langlands",
     "cartan-folding",
     "research-grade",
-    "axiom-class",
-    "open-problem",
   ],
 });

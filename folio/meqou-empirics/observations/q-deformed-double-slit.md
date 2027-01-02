@@ -18,9 +18,7 @@ $$
 \Delta\phi =  \Delta\phi_{\mathrm{classical}} +  \hbar_q \int_{\gamma} \pi_V \circ d,
 $$
 
-The integral depends on the slit material's torsion intensity. The Lagrangian simplifies on an instanton background ([instanton on-shell](#meqou-foundations:rem:instanton-on-shell)):
-
-$$\mathcal{L}_q\big|_{\text{instanton}} = c_2(A) + \psi^* \otimes \mathcal{D}_\nabla\psi.$$
+The integral depends on the slit material's torsion intensity.
 
 An interactive simulation provides real-time parameter sweeps against the classical baseline.
 

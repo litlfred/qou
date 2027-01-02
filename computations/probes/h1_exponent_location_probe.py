@@ -107,7 +107,7 @@ def main() -> int:
             name=f"{atom}_decomposition_matches_witness_exponent",
             computed=diff,
             expected=mp.mpf(str(r["log_q0_Delta"])),
-            tolerance=2e-3,
+            tolerance="0.002",
             source="ord(Δ_λ) = ord(B_AME) − ord(B_pred); algebraic "
                    "consistency with the source witness",
         )
@@ -159,7 +159,8 @@ def main() -> int:
         "now characterised as: B_AME ≈ E₀·q₀^(10A−5)·(trace factor "
         "drifting q₀^{+1..+3}/nucleon toward 1).",
     )
-    out = w.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: PLC0415
+    out = w.save(extra={"q0Anchor": "proton", "q0Value": Q_50_DIGIT_STR})
     print(f"\nWitness: {out}")
     return 0
 

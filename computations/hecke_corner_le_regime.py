@@ -204,7 +204,7 @@ def main():
     w.add_caveat(
         "The formulas are fitted and checked, not derived. An earlier fit for "
         "the prefix, linear in a, matched a = 2 and 3 and failed at a = 4.")
-    path = w.save()
+    path = w.save(extra={"q0Anchor": "independent", "q0AnchorReason": "symbolic SymPy Bokut-Shiao corner rewriting in H_n(q) over indeterminate q; never reads q0"})
 
     print("  a   b    len  pred  prefix  block   split")
     for r in rows:
