@@ -1,0 +1,14 @@
+{
+  "$schema": "qou-retired-preview/v1",
+  "slug": "claude-jones-prime-power-levels",
+  "branch": "claude/jones-prime-power-levels",
+  "pr": 21448,
+  "prClosedAt": "2027-01-02T00:57:36Z",
+  "prMerged": false,
+  "buildRecord": {
+    "builtAt": "2026-12-29T00:03:41Z",
+    "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
+    "base": "223b7a7fc05414729a764bc91f67bef9c1328b9f",
+    "builder": "agent"
+  }
+}

@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T00:57:37Z",
- "generatedBy": "preview-index.yml run 53226077684",
+ "generatedAt": "2027-01-02T01:00:45Z",
+ "generatedBy": "preview-index.yml run 53226282838",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -21,11 +21,6 @@
    "commit": "3423bc82035033f61a900baf5c5cc47589f17159",
    "builtAt": "2026-12-29T01:15:23Z",
    "newPages": 151
-  },
-  "claude-jones-prime-power-levels": {
-   "commit": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
-   "builtAt": "2026-12-29T00:03:41Z",
-   "newPages": 15
   },
   "claude-project-thread-dhqf0z": {
    "commit": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
@@ -65,38 +60,91 @@
  },
  "prs": [
   {
-   "number": 22721,
-   "title": "Stale Lean Cleanup Train 13: salvage 20 library Lean v4.35 modules (#21350, #21360, #21364, #21365, #21378)",
-   "stage": "merge",
+   "number": 21378,
+   "title": "Define the photon as a natural operator, with chart forms in one section",
+   "stage": "draft",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "44592d3cb7428b2dbb133c0e415a902f9e7acbff",
-   "branch": "claude/stale-lean-rescue-train-13-2027-01-02",
-   "updatedAt": "2027-01-02T00:57:17Z",
-   "createdAt": "2027-01-02T00:57:14Z",
+   "head": "eda683c56fef9e55c52c4172e6c9c485f4b43a41",
+   "branch": "claude/project-thread-ll301m",
+   "updatedAt": "2027-01-02T00:58:22Z",
+   "createdAt": "2026-12-28T18:56:46Z",
    "author": "litlfred",
    "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
+   },
+   "preview": "claude-project-thread-ll301m"
   },
   {
-   "number": 22720,
-   "title": "Stale Lean Cleanup Train 12: salvage #20351, #21498, #21448 onto 5-vol Lean v4.35 main",
-   "stage": "merge",
+   "number": 21365,
+   "title": "New chapter: two photons make a particle pair",
+   "stage": "draft",
    "labels": [
-    "ready-to-merge"
+    "preview"
    ],
-   "head": "a264a41884ea7a72ca676ec691001a5d86627ae9",
-   "branch": "claude/stale-lean-rescue-train-12-2027-01-02",
-   "updatedAt": "2027-01-02T00:56:47Z",
-   "createdAt": "2027-01-02T00:56:44Z",
+   "head": "3423bc82035033f61a900baf5c5cc47589f17159",
+   "branch": "claude/project-thread-0h1f1l",
+   "updatedAt": "2027-01-02T00:58:21Z",
+   "createdAt": "2026-12-28T18:04:44Z",
+   "author": "litlfred",
+   "thread": {},
+   "preview": "claude-project-thread-0h1f1l"
+  },
+  {
+   "number": 21364,
+   "title": "Two particles: interaction, the nucleon bond and the cost of joining",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
+   "branch": "claude/project-thread-dhqf0z",
+   "updatedAt": "2027-01-02T00:58:20Z",
+   "createdAt": "2026-12-28T18:04:21Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
+   },
+   "preview": "claude-project-thread-dhqf0z"
+  },
+  {
+   "number": 21360,
+   "title": "The pairing of two particles, and the observation chapter",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "e2441b845437c5390907ba267d62237b7bab3aac",
+   "branch": "claude/project-thread-4gtp9r",
+   "updatedAt": "2027-01-02T00:58:19Z",
+   "createdAt": "2026-12-28T17:51:59Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_92bff8c9"
-   }
+    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
+   },
+   "preview": "claude-project-thread-4gtp9r"
+  },
+  {
+   "number": 21350,
+   "title": "Define intention and observation in the category",
+   "stage": "draft",
+   "labels": [
+    "preview"
+   ],
+   "head": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
+   "branch": "claude/project-thread-kgqssd",
+   "updatedAt": "2027-01-02T00:58:18Z",
+   "createdAt": "2026-12-28T17:24:20Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
+   },
+   "preview": "claude-project-thread-kgqssd"
   },
   {
    "number": 22403,
@@ -221,27 +269,6 @@
     "preflight": "ok",
     "qa": "skip",
     "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
-   "number": 20351,
-   "title": "Nucleon colour tower: colour-k Jones in Lean, degree laws for k = 1, 2",
-   "stage": "ready",
-   "labels": [],
-   "head": "4d1a1b75d420f8baf29549f38b8a1483f62a3860",
-   "branch": "claude/fill-lean-W17-2026-12-27",
-   "updatedAt": "2027-01-02T00:11:49Z",
-   "createdAt": "2026-12-27T02:27:13Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2DhK3JvrJkFw3bxDzK13qh"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
     "anyFail": false
    }
   },
@@ -810,32 +837,6 @@
    }
   },
   {
-   "number": 21448,
-   "title": "Prove that the Jones polynomial is not zero at odd prime power levels",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview",
-    "needs-repin"
-   ],
-   "head": "ce4fc32d62ddb9194f3c4192e7cf9835f928ebbe",
-   "branch": "claude/jones-prime-power-levels",
-   "updatedAt": "2026-12-30T12:08:27Z",
-   "createdAt": "2026-12-28T22:42:24Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   },
-   "preview": "claude-jones-prime-power-levels",
-   "checks": {
-    "preflight": "ok",
-    "qa": "skip",
-    "build": "ok",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21540,
    "title": "Transcendental batch 3: split algebraic lemmas out of five mixed modules (debt \u221226)",
    "stage": "ready",
@@ -1140,27 +1141,6 @@
    }
   },
   {
-   "number": 21498,
-   "title": "Define lepton number as a sum over the particles present",
-   "stage": "ready",
-   "labels": [],
-   "head": "392520c97130e9a39c373ac8ee1e11384e3803a2",
-   "branch": "claude/project-thread-ajv3yr",
-   "updatedAt": "2026-12-29T08:28:17Z",
-   "createdAt": "2026-12-29T08:28:16Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuVBYXQHLDX9KnMgpT6eTcWu"
-   },
-   "checks": {
-    "preflight": "ok",
-    "qa": "",
-    "build": "",
-    "anyFail": false
-   }
-  },
-  {
    "number": 21077,
    "title": "Bring braids simulator: covering plane, thermal-tick layout, FCC loops, sphere views",
    "stage": "ready",
@@ -1180,39 +1160,6 @@
     "build": "",
     "anyFail": false
    }
-  },
-  {
-   "number": 21360,
-   "title": "The pairing of two particles, and the observation chapter",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "e2441b845437c5390907ba267d62237b7bab3aac",
-   "branch": "claude/project-thread-4gtp9r",
-   "updatedAt": "2026-12-28T23:49:06Z",
-   "createdAt": "2026-12-28T17:51:59Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt8AnYE5jqawhVV3z5Y"
-   },
-   "preview": "claude-project-thread-4gtp9r"
-  },
-  {
-   "number": 21365,
-   "title": "New chapter: two photons make a particle pair",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "3423bc82035033f61a900baf5c5cc47589f17159",
-   "branch": "claude/project-thread-0h1f1l",
-   "updatedAt": "2026-12-28T23:45:35Z",
-   "createdAt": "2026-12-28T18:04:44Z",
-   "author": "litlfred",
-   "thread": {},
-   "preview": "claude-project-thread-0h1f1l"
   },
   {
    "number": 21444,
@@ -1242,24 +1189,6 @@
    }
   },
   {
-   "number": 21364,
-   "title": "Two particles: interaction, the nucleon bond and the cost of joining",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "90e63eeadfcf85bf4216c06f5b66e0160c004b62",
-   "branch": "claude/project-thread-dhqf0z",
-   "updatedAt": "2026-12-28T21:26:01Z",
-   "createdAt": "2026-12-28T18:04:21Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqg5CAiiFetNVDG3hE1ZM3EWA"
-   },
-   "preview": "claude-project-thread-dhqf0z"
-  },
-  {
    "number": 20052,
    "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
    "stage": "draft",
@@ -1276,42 +1205,6 @@
     "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgFwYju7JGVNMEnaA2u4B77T"
    },
    "preview": "claude-project-thread-l02lr3"
-  },
-  {
-   "number": 21350,
-   "title": "Define intention and observation in the category",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "65891b629f9a1c4cb6d60457497d09a20f508ef6",
-   "branch": "claude/project-thread-kgqssd",
-   "updatedAt": "2026-12-28T20:39:02Z",
-   "createdAt": "2026-12-28T17:24:20Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01Qmmkt71W9tqMJj1tFctVkP"
-   },
-   "preview": "claude-project-thread-kgqssd"
-  },
-  {
-   "number": 21378,
-   "title": "Define the photon as a natural operator, with chart forms in one section",
-   "stage": "draft",
-   "labels": [
-    "preview"
-   ],
-   "head": "eda683c56fef9e55c52c4172e6c9c485f4b43a41",
-   "branch": "claude/project-thread-ll301m",
-   "updatedAt": "2026-12-28T20:11:21Z",
-   "createdAt": "2026-12-28T18:56:46Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgSAXnWcZENCHquFrqbiCZ6f"
-   },
-   "preview": "claude-project-thread-ll301m"
   },
   {
    "number": 21390,
