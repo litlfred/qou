@@ -244,14 +244,14 @@ theorem exponentSum_eval (w : Word) :
 
 section Rep
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `Tᵢ` as a unit, with inverse `Tᵢ⁻¹`. -/
-def heckeUnit (q : R) (hq : q ≠ 0) (i : Fin 2) : (Matrix (Fin 2) (Fin 2) R)ˣ :=
+noncomputable def heckeUnit (q : R) (hq : IsUnit q) (i : Fin 2) : (Matrix (Fin 2) (Fin 2) R)ˣ :=
   ⟨heckeMat q ⟨i, true⟩, heckeMat q ⟨i, false⟩, heckeMat_inv q hq i i.isLt true,
     by simpa using heckeMat_inv q hq i i.isLt false⟩
 
-theorem heckeUnit_relators (q : R) (hq : q ≠ 0) :
+theorem heckeUnit_relators (q : R) (hq : IsUnit q) :
     ∀ r ∈ braidRelators 2, (FreeGroup.lift (heckeUnit q hq)) r = 1 := by
   rintro r (⟨i, j, hij, rfl⟩ | ⟨i, h, rfl⟩)
   · exfalso; have := i.isLt; have := j.isLt; omega
@@ -262,13 +262,13 @@ theorem heckeUnit_relators (q : R) (hq : q ≠ 0) :
     simpa [heckeUnit] using heckeMat_braid q hq
 
 /-- The `(2,1)` representation of `B₃`. -/
-def rep21Hom (q : R) (hq : q ≠ 0) : BraidGroup 2 →* (Matrix (Fin 2) (Fin 2) R)ˣ :=
+noncomputable def rep21Hom (q : R) (hq : IsUnit q) : BraidGroup 2 →* (Matrix (Fin 2) (Fin 2) R)ˣ :=
   PresentedGroup.toGroup (heckeUnit_relators q hq)
 
-theorem rep21Hom_σ (q : R) (hq : q ≠ 0) (i : Fin 2) : rep21Hom q hq (σ i) = heckeUnit q hq i :=
+theorem rep21Hom_σ (q : R) (hq : IsUnit q) (i : Fin 2) : rep21Hom q hq (σ i) = heckeUnit q hq i :=
   PresentedGroup.toGroup.of _
 
-theorem rep21Hom_eval (q : R) (hq : q ≠ 0) (w : Word) (hw : InB3Letters w) :
+theorem rep21Hom_eval (q : R) (hq : IsUnit q) (w : Word) (hw : InB3Letters w) :
     ((rep21Hom q hq (eval w) : (Matrix (Fin 2) (Fin 2) R)ˣ) : Matrix (Fin 2) (Fin 2) R) =
       rep21 q w := by
   induction w with
@@ -283,7 +283,7 @@ theorem rep21Hom_eval (q : R) (hq : q ≠ 0) (w : Word) (hw : InB3Letters w) :
       simp [evalLetter, map_inv, rep21Hom_σ, heckeUnit]
 
 /-- **`χ₍₂,₁₎` is a class function:** conjugate braids have the same character. -/
-theorem chi21_conj (q : R) (hq : q ≠ 0) {w v : Word} (hw : InB3Letters w)
+theorem chi21_conj (q : R) (hq : IsUnit q) {w v : Word} (hw : InB3Letters w)
     (hv : InB3Letters v) (h : IsConj (eval w) (eval v)) : chi21 q w = chi21 q v := by
   obtain ⟨c, hc⟩ := isConj_iff.mp h
   have := congrArg (fun g => ((rep21Hom q hq g : (Matrix (Fin 2) (Fin 2) R)ˣ) :
@@ -310,7 +310,7 @@ theorem heckeMat_I (c : Crossing) (hc : c ∈ letters) :
   simp only [letters, List.mem_cons, List.not_mem_nil, or_false] at hc
   rcases hc with rfl | rfl | rfl | rfl <;>
     (ext i j; fin_cases i <;> fin_cases j <;>
-      simp [heckeMat, burauC, evalLetter, sign, burauNeg_σ, burauGen,
+      simp [heckeMat, burauC, evalLetter, sign, burauNeg_σ, burauGen, Ring.inverse_eq_inv',
         Matrix.SpecialLinearGroup.coe_inv, coe_inv_mk', Matrix.adjugate_fin_two])
 
 theorem rep21_I (w : Word) (hw : InB3Letters w) :
@@ -340,7 +340,9 @@ theorem chi21_borromean_I : chi21 I [a, b', a, b', a, b'] = 18 := by
   have h4' : I⁻¹ ^ 4 = 1 := by rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, h2']; norm_num
   have h6 : I ^ 6 = -1 := by rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, h2]; norm_num
   have h6' : I⁻¹ ^ 6 = -1 := by rw [show (6 : ℕ) = 2 * 3 from rfl, pow_mul, h2']; norm_num
-  rw [chi21_borromean I I_ne_zero, h2, h2', h4, h4', h6, h6']
+  rw [chi21_borromean I I_ne_zero.isUnit]
+  simp only [Ring.inverse_eq_inv']
+  rw [h2, h2', h4, h4', h6, h6']
   norm_num
 
 end AtI
@@ -489,10 +491,11 @@ theorem fibre_two_point_of (hK : KernelIsDeltaFour) (hP : PositiveRepresentative
   · exact h
   · exfalso
     have h2 := h2q
-    rw [chi21_conj 2 two_ne_zero hw (toWord_letters u) hk] at h2
+    rw [chi21_conj 2 (two_ne_zero : (2 : ℂ) ≠ 0).isUnit hw (toWord_letters u) hk] at h2
     simp only [r4l4, List.mem_cons, List.not_mem_nil, or_false] at hr44
     rcases hr44 with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-      (simp [chi21, rep21, toWord, heckeMat, Matrix.trace_fin_two] at h2; norm_num at h2)
+      (simp [chi21, rep21, toWord, heckeMat, Matrix.trace_fin_two] at h2;
+        norm_num at h2)
 
 
 /-- The fibre statement with `χ` matched at every `q ≠ 0`, conditional on the two
