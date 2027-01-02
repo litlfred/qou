@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/time-decides-the-loop-value",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/time-decides-the-loop-value"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e03a839d4d38",
+          "ts": "b3790e66b877",
+          "lean": "497ac4d3ee16",
+          "lean_statement": "d39a77dbb394"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "2b05647f0bc2d80a466912a9a66730a7d1fe650d",
+        "evidence": "Independent review agent, 2027-01-02, compared statement and proof with two_eigenvalue_loop and two_twists, items 1 to 3 by hand and with sympy for 2 and 3 letters. It found no wrong formula. Its corrections (bilinear tensor product, the sum must cancel, the closing of the first strand in item 3, links and credit) were applied and not reviewed again. Item 4 and the sentence on axiom W2 were added after the review, from its hint, and checked by the author only. Items 3 and 4 are not in Lean; the note says so."
+      }
+    ]
+  }
+}
