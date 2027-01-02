@@ -1,6 +1,4 @@
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Module.LinearMap.Basic
-import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Data.Fintype.Prod
@@ -17,11 +15,12 @@ Formalizes Test 4A-i of `docs/audits/2027-01-02-fsc-phase4-bridge-synthesis.md`
 On the alternating Bring chain, adjacent quark (`Q = V ⊗ W*`) and antiquark (`Q̄ = W ⊗ V*`)
 curves share either a weak doublet `V` (`N = 2`, `U_q(sl_2)`) or a colour triplet `W` (`N = 3`,
 `U_q(sl_3)`). Constructing the exact Jimbo `R`-check operator `jimboRCheck N q qi` on
-`U ⊗ U` (`Fin N × Fin N → R`, zero `Matrix`) and bending it via pivotal weights
-`d_k = q^{N - 1 - 2k}` yields the dual braidings `betaUUStar` and `betaUStarU` and the exact
-double-braiding monodromy `monodromyUUStar N q qi = betaUStarU ∘ₗ betaUUStar ∈ End_R(U ⊗ U*)`.
+`Fin N × Fin N → R` (pure `[CommRing R]`, Stage `T2`, zero `Matrix`, zero `LinearMap`) and bending
+it via pivotal weights `d_k = q^{N - 1 - 2k}` yields the dual braidings `betaUUStar` and
+`betaUStarU` and the exact double-braiding monodromy
+`monodromyUUStar N q qi v = betaUStarU N q qi (betaUUStar N q qi v)`.
 
-## Main results (pure `[CommRing R]` with `q * qi = 1`, zero `Matrix`)
+## Main results (pure `[CommRing R]` with `q * qi = 1`, Stage `T2`, zero `Matrix`)
 
 * `jimboRCheck_hecke`: `(Ř - q·1) ∘ (Ř + qi·1) = 0` for every `N : ℕ`.
 * `jimboRCheck_mul_inv` and `jimboRCheckInv_mul`: `Ř⁻¹ = Ř - (q - qi)·1`.
@@ -29,7 +28,7 @@ double-braiding monodromy `monodromyUUStar N q qi = betaUStarU ∘ₗ betaUUStar
   `M_{U,U*}(v)(e, f) = v(e, f) - (if e = f then (1 - qi²) · ∑_k qi^{2k} v(k, k) else 0)`.
 * `monodromyUUStar_singlet`: on `vSinglet N = ∑_i e_i ⊗ e_i*`, `M_{U,U*}` acts by `qi^{2N}`
   (`qi⁴` for `N = 2` on `V ⊗ V*`; `qi⁶` for `N = 3` on `W ⊗ W*`).
-* `monodromyUUStar_adjoint`: on every vector in `ker(ev_R^{norm})` (in particular every
+* `monodromyUUStar_adjoint`: on every vector with `evRightNorm N qi v = 0` (in particular every
   off-diagonal basis vector `e_a ⊗ e_b*`, `a ≠ b`), `M_{U,U*}` acts by `1`.
 * `monodromyUUStar_minpoly`: `(M_{U,U*} - qi^{2N}·1) ∘ (M_{U,U*} - 1) = 0` on all of `U ⊗ U*`.
 * `monodromy_ratio_V_W_incoherence`: `q⁶ - q⁴ = q⁴ (q² - 1) ≠ 0` whenever `q² ≠ 1` (and
@@ -37,7 +36,7 @@ double-braiding monodromy `monodromyUUStar N q qi = betaUStarU ∘ₗ betaUUStar
 
 ## Base ring (§7c)
 
-Generic `[CommRing R]` with `q * qi = 1`; zero `Matrix`, zero `Field`, zero `ℝ`, zero `sorry`.
+Generic `[CommRing R]` with `q * qi = 1`, Stage `T2`; zero `Matrix`, zero `Field`, zero `ℝ`, zero `sorry`.
 
 -- Ref: [jimbo1986] Lett. Math. Phys. 11 (1986) 247–252; `docs/audits/2027-01-02-fsc-phase4-bridge-synthesis.md` §2.1
 -/
@@ -55,47 +54,26 @@ when `b ≤ c` and `qi^{2(b-c)}` when `c < b`. -/
 def pivRatio (q qi : R) (b c : ℕ) : R :=
   if b ≤ c then q ^ (2 * (c - b)) else qi ^ (2 * (b - c))
 
-/-- Matrix-free entry function of `Ř_{U,U}` on `Fin N × Fin N`:
+/-- Coordinate-free entry action of `Ř_{U,U}` on `Fin N × Fin N → R`:
 `(Ř v)(i, j) = q·v(i, i)` if `i = j`, `v(j, i)` if `i < j`, and `v(j, i) + (q - qi)·v(i, j)`
 if `j < i`. -/
-def jimboRCheck (N : ℕ) (q qi : R) : Module.End R (Fin N × Fin N → R) where
-  toFun v p :=
-    if p.1 = p.2 then q * v p
-    else if p.1 < p.2 then v (p.2, p.1)
-    else v (p.2, p.1) + (q - qi) * v p
-  map_add' u v := by
-    funext ⟨i, j⟩
-    simp only [Pi.add_apply]
-    split_ifs <;> ring
-  map_smul' c v := by
-    funext ⟨i, j⟩
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
-    split_ifs <;> ring
+def jimboRCheck (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (p : Fin N × Fin N) : R :=
+  if p.1 = p.2 then q * v p
+  else if p.1 < p.2 then v (p.2, p.1)
+  else v (p.2, p.1) + (q - qi) * v p
 
-/-- Inverse Jimbo `R`-check `Ř⁻¹ = Ř - (q - qi)·1`:
-`(Ř⁻¹ v)(i, j) = qi·v(i, i)` if `i = j`, `v(j, i) - (q - qi)·v(i, j)` if `i < j`, and
-`v(j, i)` if `j < i`. -/
-def jimboRCheckInv (N : ℕ) (q qi : R) : Module.End R (Fin N × Fin N → R) where
-  toFun v p :=
-    if p.1 = p.2 then qi * v p
-    else if p.1 < p.2 then v (p.2, p.1) - (q - qi) * v p
-    else v (p.2, p.1)
-  map_add' u v := by
-    funext ⟨i, j⟩
-    simp only [Pi.add_apply]
-    split_ifs <;> ring
-  map_smul' c v := by
-    funext ⟨i, j⟩
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
-    split_ifs <;> ring
+/-- Inverse Jimbo `R`-check `Ř⁻¹ = Ř - (q - qi)·1`. -/
+def jimboRCheckInv (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (p : Fin N × Fin N) : R :=
+  if p.1 = p.2 then qi * v p
+  else if p.1 < p.2 then v (p.2, p.1) - (q - qi) * v p
+  else v (p.2, p.1)
 
-/-- **Hecke quadratic relation** `(Ř - q·1)(Ř + qi·1) = 0` on `U ⊗ U` for every `N : ℕ`. -/
-theorem jimboRCheck_hecke (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
-    (jimboRCheck N q qi - q • LinearMap.id) ∘ₗ (jimboRCheck N q qi + qi • LinearMap.id) = 0 := by
-  refine LinearMap.ext fun v => funext fun ⟨i, j⟩ => ?_
-  simp only [LinearMap.comp_apply, LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply,
-    LinearMap.id_apply, LinearMap.zero_apply, Pi.zero_apply, Pi.sub_apply, Pi.add_apply,
-    Pi.smul_apply, smul_eq_mul, jimboRCheck, LinearMap.coe_mk, AddHom.coe_mk]
+/-- **Hecke quadratic relation** `(Ř - q·1)(Ř + qi·1) v = 0` on `U ⊗ U` for every `N : ℕ`. -/
+theorem jimboRCheck_hecke (N : ℕ) (q qi : R) (hqi : q * qi = 1) (v : Fin N × Fin N → R) :
+    (fun p => jimboRCheck N q qi (fun r => jimboRCheck N q qi v r + qi * v r) p
+      - q * (jimboRCheck N q qi v p + qi * v p)) = 0 := by
+  funext ⟨i, j⟩
+  simp only [Pi.zero_apply, jimboRCheck]
   by_cases h1 : i = j
   · subst h1
     simp only [↓reduceIte]
@@ -110,20 +88,17 @@ theorem jimboRCheck_hecke (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
       simp only [h1, h2, hji, hlt, ↓reduceIte]
       linear_combination (-v (i, j)) * hqi
 
-/-- `Ř⁻¹ = Ř - (q - qi)·1` as endomorphisms of `U ⊗ U`. -/
-theorem jimboRCheckInv_eq_sub (N : ℕ) (q qi : R) :
-    jimboRCheckInv N q qi = jimboRCheck N q qi - (q - qi) • LinearMap.id := by
-  refine LinearMap.ext fun v => funext fun ⟨i, j⟩ => ?_
-  simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply, Pi.sub_apply,
-    Pi.smul_apply, smul_eq_mul, jimboRCheck, jimboRCheckInv, LinearMap.coe_mk, AddHom.coe_mk]
+/-- `Ř⁻¹ v = Ř v - (q - qi) · v`. -/
+theorem jimboRCheckInv_eq_sub (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (p : Fin N × Fin N) :
+    jimboRCheckInv N q qi v p = jimboRCheck N q qi v p - (q - qi) * v p := by
+  simp only [jimboRCheck, jimboRCheckInv]
   split_ifs <;> ring
 
-/-- Right inverse: `Ř ∘ Ř⁻¹ = 1` on `U ⊗ U` for every `N : ℕ`. -/
-theorem jimboRCheck_mul_inv (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
-    jimboRCheck N q qi ∘ₗ jimboRCheckInv N q qi = LinearMap.id := by
-  refine LinearMap.ext fun v => funext fun ⟨i, j⟩ => ?_
-  simp only [LinearMap.comp_apply, LinearMap.id_apply, jimboRCheck, jimboRCheckInv,
-    LinearMap.coe_mk, AddHom.coe_mk]
+/-- Right inverse: `Ř (Ř⁻¹ v) = v` on `U ⊗ U` for every `N : ℕ`. -/
+theorem jimboRCheck_mul_inv (N : ℕ) (q qi : R) (hqi : q * qi = 1) (v : Fin N × Fin N → R) :
+    jimboRCheck N q qi (jimboRCheckInv N q qi v) = v := by
+  funext ⟨i, j⟩
+  simp only [jimboRCheck, jimboRCheckInv]
   by_cases h1 : i = j
   · subst h1
     simp only [↓reduceIte]
@@ -137,12 +112,11 @@ theorem jimboRCheck_mul_inv (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
       simp only [h1, h2, hji, hlt, ↓reduceIte]
       ring
 
-/-- Left inverse: `Ř⁻¹ ∘ Ř = 1` on `U ⊗ U` for every `N : ℕ`. -/
-theorem jimboRCheckInv_mul (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
-    jimboRCheckInv N q qi ∘ₗ jimboRCheck N q qi = LinearMap.id := by
-  refine LinearMap.ext fun v => funext fun ⟨i, j⟩ => ?_
-  simp only [LinearMap.comp_apply, LinearMap.id_apply, jimboRCheck, jimboRCheckInv,
-    LinearMap.coe_mk, AddHom.coe_mk]
+/-- Left inverse: `Ř⁻¹ (Ř v) = v` on `U ⊗ U` for every `N : ℕ`. -/
+theorem jimboRCheckInv_mul (N : ℕ) (q qi : R) (hqi : q * qi = 1) (v : Fin N × Fin N → R) :
+    jimboRCheckInv N q qi (jimboRCheck N q qi v) = v := by
+  funext ⟨i, j⟩
+  simp only [jimboRCheck, jimboRCheckInv]
   by_cases h1 : i = j
   · subst h1
     simp only [↓reduceIte]
@@ -165,32 +139,16 @@ def rInvEntry {N : ℕ} (q qi : R) (d b c a : Fin N) : R :=
 
 /-- Dual braiding `β_{U, U*} : U ⊗ U* → U* ⊗ U` bent from `Ř⁻¹` with pivotal weights
 `d_k = q^{N - 1 - 2k}` (`d_b / d_c = q^{2(c - b)}`). -/
-def betaUUStar (N : ℕ) (q qi : R) : Module.End R (Fin N × Fin N → R) where
-  toFun v cd :=
-    ∑ ab : Fin N × Fin N, pivRatio q qi ab.2.val cd.1.val * rInvEntry q qi cd.2 ab.2 cd.1 ab.1 * v ab
-  map_add' u v := by
-    funext cd
-    simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
-  map_smul' r v := by
-    funext cd
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun ab _ => by ring
+def betaUUStar (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (cd : Fin N × Fin N) : R :=
+  ∑ ab : Fin N × Fin N, pivRatio q qi ab.2.val cd.1.val * rInvEntry q qi cd.2 ab.2 cd.1 ab.1 * v ab
 
 /-- Dual braiding `β_{U*, U} : U* ⊗ U → U ⊗ U*` bent from `Ř⁻¹` via left evaluation/coevaluation. -/
-def betaUStarU (N : ℕ) (q qi : R) : Module.End R (Fin N × Fin N → R) where
-  toFun v ef :=
-    ∑ cd : Fin N × Fin N, rInvEntry q qi cd.1 ef.1 cd.2 ef.2 * v cd
-  map_add' u v := by
-    funext ef
-    simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
-  map_smul' r v := by
-    funext ef
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun cd _ => by ring
+def betaUStarU (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (ef : Fin N × Fin N) : R :=
+  ∑ cd : Fin N × Fin N, rInvEntry q qi cd.1 ef.1 cd.2 ef.2 * v cd
 
-/-- Double-braiding monodromy `M_{U, U*} = β_{U*, U} ∘ β_{U, U*} ∈ End_R(U ⊗ U*)`. -/
-def monodromyUUStar (N : ℕ) (q qi : R) : Module.End R (Fin N × Fin N → R) :=
-  betaUStarU N q qi ∘ₗ betaUUStar N q qi
+/-- Double-braiding monodromy `M_{U, U*} = β_{U*, U} ∘ β_{U, U*}` on `U ⊗ U*`. -/
+def monodromyUUStar (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) : Fin N × Fin N → R :=
+  betaUStarU N q qi (betaUUStar N q qi v)
 
 /-- Explicit action of `β_{U, U*}` obtained by contracting the Kronecker deltas in `rInvEntry`. -/
 theorem betaUUStar_apply (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (c d : Fin N) :
@@ -201,7 +159,7 @@ theorem betaUUStar_apply (N : ℕ) (q qi : R) (v : Fin N × Fin N → R) (c d : 
       else v (d, c) := by
   have hsplit : betaUUStar N q qi v (c, d) =
       ∑ a : Fin N, ∑ b : Fin N, pivRatio q qi b.val c.val * rInvEntry q qi d b c a * v (a, b) := by
-    simp only [betaUUStar, LinearMap.coe_mk, AddHom.coe_mk, Fintype.sum_prod_type]
+    simp only [betaUUStar, Fintype.sum_prod_type]
   rw [hsplit]
   by_cases hcd : c = d
   · subst hcd
@@ -285,7 +243,7 @@ theorem betaUStarU_apply (N : ℕ) (q qi : R) (w : Fin N × Fin N → R) (e f : 
       else w (f, e) := by
   have hsplit : betaUStarU N q qi w (e, f) =
       ∑ c : Fin N, ∑ d : Fin N, rInvEntry q qi c e d f * w (c, d) := by
-    simp only [betaUStarU, LinearMap.coe_mk, AddHom.coe_mk, Fintype.sum_prod_type]
+    simp only [betaUStarU, Fintype.sum_prod_type]
   rw [hsplit]
   by_cases hef : e = f
   · subst hef
@@ -350,7 +308,6 @@ theorem betaUStarU_apply (N : ℕ) (q qi : R) (w : Fin N × Fin N → R) (e f : 
             split_ifs <;> ring
           · have hne_ed : e ≠ d := Ne.symm hde
             have hne_ec : e ≠ c := hef
-            have hne_ce : c ≠ e := Ne.symm hef
             simp only [hde, ↓reduceIte, rInvEntry]
             by_cases hdc : d = c
             · subst hdc; simp [hef]
@@ -366,13 +323,9 @@ theorem betaUStarU_apply (N : ℕ) (q qi : R) (w : Fin N × Fin N → R) (e f : 
     simp_rw [hterm]
     simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]
 
-/-- Pivotal right-evaluation linear form `ev_R^{norm}(v) = ∑_{k=0}^{N-1} qi^{2k} · v(k, k)`. -/
-def evRightNorm (N : ℕ) (qi : R) : (Fin N × Fin N → R) →ₗ[R] R where
-  toFun v := ∑ k : Fin N, qi ^ (2 * k.val) * v (k, k)
-  map_add' u v := by simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
-  map_smul' c v := by
-    simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
-    refine Finset.sum_congr rfl fun k _ => by ring
+/-- Pivotal right-evaluation functional `ev_R^{norm}(v) = ∑_{k=0}^{N-1} qi^{2k} · v(k, k)`. -/
+def evRightNorm (N : ℕ) (qi : R) (v : Fin N × Fin N → R) : R :=
+  ∑ k : Fin N, qi ^ (2 * k.val) * v (k, k)
 
 /-- Singlet vector `coev(1) = ∑_i e_i ⊗ e_i*` in `U ⊗ U*`. -/
 def vSinglet (N : ℕ) : Fin N × Fin N → R :=
@@ -431,10 +384,10 @@ theorem monodromyUUStar_apply (N : ℕ) (q qi : R) (hqi : q * qi = 1)
     (v : Fin N × Fin N → R) (e f : Fin N) :
     monodromyUUStar N q qi v (e, f) =
       v (e, f) - if e = f then (1 - qi ^ 2) * evRightNorm N qi v else 0 := by
-  simp only [monodromyUUStar, LinearMap.comp_apply, betaUStarU_apply]
+  simp only [monodromyUUStar, betaUStarU_apply]
   by_cases hef : e = f
   · subst hef
-    simp only [↓reduceIte, betaUUStar_apply, evRightNorm, LinearMap.coe_mk, AddHom.coe_mk]
+    simp only [↓reduceIte, betaUUStar_apply, evRightNorm]
     have hqqi : (q - qi) * qi = 1 - qi ^ 2 := by linear_combination hqi
     have hdouble :
         (q - qi) * ∑ d : Fin N, (if d < e then
@@ -537,7 +490,7 @@ theorem monodromyUUStar_apply (N : ℕ) (q qi : R) (hqi : q * qi = 1)
 `∑_{k < N} qi^{2k}` and `(1 - qi²) · evRightNorm N qi (vSinglet N) = 1 - qi^{2N}`. -/
 theorem mul_evRightNorm_vSinglet (N : ℕ) (qi : R) :
     (1 - qi ^ 2) * evRightNorm N qi (vSinglet N) = 1 - qi ^ (2 * N) := by
-  simp only [evRightNorm, LinearMap.coe_mk, AddHom.coe_mk, vSinglet, ↓reduceIte, mul_one]
+  simp only [evRightNorm, vSinglet, ↓reduceIte, mul_one]
   rw [Fin.sum_univ_eq_sum_range (fun k => qi ^ (2 * k)) N]
   have hpow : ∀ k : ℕ, qi ^ (2 * k) = (qi ^ 2) ^ k := fun k => pow_mul qi 2 k
   simp_rw [hpow]
@@ -553,50 +506,60 @@ theorem monodromyUUStar_singlet (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
   split_ifs <;> ring
 
 /-- **Adjoint eigenvalue theorem (all `N : ℕ`):**
-on every vector `v ∈ ker(evRightNorm N qi)` (the adjoint summand `Ad_U`), `M_{U, U*} v = v`. -/
+on every vector `v` with `evRightNorm N qi v = 0` (the adjoint summand `Ad_U`), `M_{U, U*} v = v`. -/
 theorem monodromyUUStar_adjoint (N : ℕ) (q qi : R) (hqi : q * qi = 1)
     {v : Fin N × Fin N → R} (hv : evRightNorm N qi v = 0) :
     monodromyUUStar N q qi v = v := by
   funext ⟨e, f⟩
   rw [monodromyUUStar_apply N q qi hqi, hv, mul_zero, ite_self, sub_zero]
 
-/-- Every off-diagonal basis vector `e_a ⊗ e_b*` (`a ≠ b`) lies in `ker(evRightNorm N qi)`
+/-- Every off-diagonal basis vector `e_a ⊗ e_b*` (`a ≠ b`) satisfies `evRightNorm N qi = 0`
 and hence is fixed by `M_{U, U*}` with eigenvalue `1`. -/
 theorem monodromyUUStar_offDiag_fixed (N : ℕ) (q qi : R) (hqi : q * qi = 1)
     {a b : Fin N} (hab : a ≠ b) :
     monodromyUUStar N q qi (Pi.single (a, b) (1 : R)) = Pi.single (a, b) (1 : R) := by
   refine monodromyUUStar_adjoint N q qi hqi ?_
-  simp only [evRightNorm, LinearMap.coe_mk, AddHom.coe_mk]
+  simp only [evRightNorm]
   refine Finset.sum_eq_zero fun k _ => ?_
   have hne : (k, k) ≠ (a, b) := fun h => hab ((Prod.mk.inj h).1.symm.trans (Prod.mk.inj h).2)
   rw [Pi.single_eq_of_ne hne, mul_zero]
 
 /-- **Minimal polynomial of `M_{U, U*}` on ALL of `U ⊗ U*` (all `N : ℕ`):**
-`(M_{U, U*} - qi^{2N} · 1) ∘ₗ (M_{U, U*} - 1) = 0`. -/
-theorem monodromyUUStar_minpoly (N : ℕ) (q qi : R) (hqi : q * qi = 1) :
-    (monodromyUUStar N q qi - qi ^ (2 * N) • LinearMap.id) ∘ₗ
-      (monodromyUUStar N q qi - LinearMap.id) = 0 := by
-  refine LinearMap.ext fun v => funext fun ⟨e, f⟩ => ?_
-  have hdiff : ((monodromyUUStar N q qi - LinearMap.id : Module.End R _) v) =
+`(M_{U, U*} - qi^{2N} · 1) ((M_{U, U*} - 1) v) = 0`. -/
+theorem monodromyUUStar_minpoly (N : ℕ) (q qi : R) (hqi : q * qi = 1) (v : Fin N × Fin N → R) :
+    monodromyUUStar N q qi (monodromyUUStar N q qi v - v)
+      - qi ^ (2 * N) • (monodromyUUStar N q qi v - v) = 0 := by
+  have hdiff : monodromyUUStar N q qi v - v =
       (-((1 - qi ^ 2) * evRightNorm N qi v)) • vSinglet N := by
     funext ⟨a, b⟩
-    simp only [LinearMap.sub_apply, LinearMap.id_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul,
-      monodromyUUStar_apply N q qi hqi, vSinglet]
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, monodromyUUStar_apply N q qi hqi, vSinglet]
     split_ifs <;> ring
-  simp only [LinearMap.comp_apply, LinearMap.zero_apply, Pi.zero_apply]
-  rw [hdiff, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.id_apply,
-    monodromyUUStar_singlet N q qi hqi, sub_self, smul_zero, Pi.zero_apply]
+  have hsmul : ∀ (c : R) (w : Fin N × Fin N → R),
+      monodromyUUStar N q qi (c • w) = c • monodromyUUStar N q qi w := by
+    intro c w
+    funext ⟨e, f⟩
+    rw [Pi.smul_apply, monodromyUUStar_apply N q qi hqi, monodromyUUStar_apply N q qi hqi]
+    have hev : evRightNorm N qi (c • w) = c * evRightNorm N qi w := by
+      simp only [evRightNorm, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
+      refine Finset.sum_congr rfl fun k _ => by ring
+    rw [hev]
+    simp only [Pi.smul_apply, smul_eq_mul]
+    split_ifs <;> ring
+  rw [hdiff, hsmul, monodromyUUStar_singlet N q qi hqi]
+  funext ⟨e, f⟩
+  simp only [Pi.sub_apply, Pi.smul_apply, Pi.zero_apply, smul_eq_mul]
+  ring
 
 /-! ### Specializations to `U_q(sl_2)` (`V ⊗ V*`, `N = 2`) and `U_q(sl_3)` (`W ⊗ W*`, `N = 3`) -/
 
 /-- For `V ⊗ V*` (`N = 2`, weak doublet): singlet eigenvalue is `qi⁴`, adjoint eigenvalue is `1`,
-and `(M_{V,V*} - qi⁴·1)(M_{V,V*} - 1) = 0`. -/
+and `(M_{V,V*} - qi⁴·1)(M_{V,V*} - 1) v = 0` for all `v`. -/
 theorem monodromy_V_eigenvalues (q qi : R) (hqi : q * qi = 1) :
     monodromyUUStar 2 q qi (vSinglet 2) = qi ^ 4 • vSinglet 2 ∧
     monodromyUUStar 2 q qi (Pi.single ((0 : Fin 2), (1 : Fin 2)) 1) =
       Pi.single ((0 : Fin 2), (1 : Fin 2)) 1 ∧
-    (monodromyUUStar 2 q qi - qi ^ 4 • LinearMap.id) ∘ₗ
-      (monodromyUUStar 2 q qi - LinearMap.id) = 0 ∧
+    (∀ v, monodromyUUStar 2 q qi (monodromyUUStar 2 q qi v - v)
+      - qi ^ 4 • (monodromyUUStar 2 q qi v - v) = 0) ∧
     q ^ 4 * qi ^ 4 = 1 :=
   ⟨monodromyUUStar_singlet 2 q qi hqi,
    monodromyUUStar_offDiag_fixed 2 q qi hqi (by decide),
@@ -604,13 +567,13 @@ theorem monodromy_V_eigenvalues (q qi : R) (hqi : q * qi = 1) :
    by rw [← mul_pow, hqi, one_pow]⟩
 
 /-- For `W ⊗ W*` (`N = 3`, colour triplet): singlet eigenvalue is `qi⁶`, adjoint eigenvalue is `1`,
-and `(M_{W,W*} - qi⁶·1)(M_{W,W*} - 1) = 0`. -/
+and `(M_{W,W*} - qi⁶·1)(M_{W,W*} - 1) v = 0` for all `v`. -/
 theorem monodromy_W_eigenvalues (q qi : R) (hqi : q * qi = 1) :
     monodromyUUStar 3 q qi (vSinglet 3) = qi ^ 6 • vSinglet 3 ∧
     monodromyUUStar 3 q qi (Pi.single ((0 : Fin 3), (1 : Fin 3)) 1) =
       Pi.single ((0 : Fin 3), (1 : Fin 3)) 1 ∧
-    (monodromyUUStar 3 q qi - qi ^ 6 • LinearMap.id) ∘ₗ
-      (monodromyUUStar 3 q qi - LinearMap.id) = 0 ∧
+    (∀ v, monodromyUUStar 3 q qi (monodromyUUStar 3 q qi v - v)
+      - qi ^ 6 • (monodromyUUStar 3 q qi v - v) = 0) ∧
     q ^ 6 * qi ^ 6 = 1 :=
   ⟨monodromyUUStar_singlet 3 q qi hqi,
    monodromyUUStar_offDiag_fixed 3 q qi hqi (by decide),

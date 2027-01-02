@@ -100,13 +100,12 @@ theorem dimQGen_eq_delta_poly (q qi : R) (hqi : q * qi = 1) :
   rw [dimQGen_eq_delta_factored q qi hqi]
   ring
 
-/-- **`√q` descent identity:** whenever `u² = q, ui² = qi, u * ui = 1`,
-`dim_q(𝒢 \ {ν_R}) = [3]_u [5]_u`. -/
-theorem dimQGen_eq_sqrt_q_product (q qi u ui : R) (hqi : q * qi = 1) (hui : u * ui = 1)
-    (hu : u ^ 2 = q) (hui2 : ui ^ 2 = qi) :
-    dimQGen q qi = qIntBal u ui 3 * qIntBal u ui 5 := by
-  rw [dimQGen_eq_laurent_product q qi hqi, qIntBal_three u ui hui, qIntBal_five u ui hui,
-    ← hu, ← hui2]
+/-- **Parameter-doubling descent identity:** for any `u, ui : R` with `u * ui = 1`,
+evaluating `dim_q(𝒢 \ {ν_R})` at `q = u², qi = ui²` equals `[3]_u [5]_u`. -/
+theorem dimQGen_sq_eq_qInt3_mul_qInt5 (u ui : R) (hui : u * ui = 1) :
+    dimQGen (u ^ 2) (ui ^ 2) = qIntBal u ui 3 * qIntBal u ui 5 := by
+  have hu2 : u ^ 2 * ui ^ 2 = 1 := by rw [← mul_pow, hui, one_pow]
+  rw [dimQGen_eq_laurent_product (u ^ 2) (ui ^ 2) hu2, qIntBal_three u ui hui, qIntBal_five u ui hui]
   ring
 
 /-- **Exact difference in `δ = q + qi`:**

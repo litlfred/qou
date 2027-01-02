@@ -1,7 +1,5 @@
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.Module.LinearMap.Basic
-import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Data.Fintype.BigOperators
 import Mathlib.Tactic.Ring
 
@@ -19,21 +17,21 @@ odd-Dirac pair `(x_+, x_-)` between the `n`-curve sector `R^n` and the `(n+1)`-s
     (x_+ u)_k = (if k < n then u_k else 0) - (if 0 < k then t · u_{k-1} else 0)
     (x_- v)_i = v_i - v_{i+1}.
 
-## Main results (pure `[CommRing R]`, zero `Matrix`, all `n : ℕ`)
+## Main results (pure `[CommRing R]`, Stage `T2`, zero `Matrix`, all `n : ℕ`)
 
-* `odd_dirac_curve_factorization`: `x_- ∘ₗ x_+ = A_n = V_n + t • V_nᵀ` identically.
+* `odd_dirac_curve_factorization`: `x_- (x_+ u) = A_n(t) u = V_n u + t • V_nᵀ u` identically.
 * `diracMinus_psiR` & `strandLaplacian_psiR`: `ψ_R = (1, …, 1) ∈ ker(x_-) ⊆ ker(Δ₁)`.
 * `diracPlusT_psiL`: `ψ_L = (tⁿ, t^{n-1}, …, 1) ∈ ker(x_+ᵀ)`.
 * `pairing_psiL_psiR`: `⟨ψ_L | ψ_R⟩ = ∑_{k=0}^n t^k = D_n(t)`.
 * `chainDet_eq_qPow_mul_qIntBal`: at `t = q²` (`q * qi = 1`), `D_n(q²) = qⁿ · [n + 1]_q`.
-* `cleared_boundary_shift` & `cleared_boundary_shift_eight`:
+* `cleared_boundary_shift` & `bring_eight_nine_cleared_denominator`:
   `tⁿ · D_{n+1}(t) - t^{n+1} · D_n(t) = tⁿ`, and at `n = 8, t = q²`:
   `D_8(q²) · D_9(q²) = (q · [9]_q · [10]_q) · (q²)⁸`, the exact cleared form of
   `w_0(8) - w_0(9) = 1 / (q [9]_q [10]_q)`.
 
 ## Base ring (§7c)
 
-Generic `[CommRing R]` throughout; zero `Matrix`, zero `Field`, zero `ℝ`, zero `sorry`.
+Generic `[CommRing R]` throughout, Stage `T2`; zero `Matrix`, zero `Field`, zero `ℝ`, zero `sorry`.
 
 -- Ref: `docs/audits/2027-01-02-fsc-phase4-bridge-synthesis.md` §3.1; `docs/audits/2027-01-02-fsc-phase5-synthesis.md` §5
 -/
@@ -46,60 +44,42 @@ variable {R : Type*} [CommRing R]
 
 /-- Upper-triangular Seifert chain operator `V_n : R^n → R^n`:
 `(V_n u)_i = u_i - u_{i+1}` (with `u_n = 0`). -/
-def seifertV (n : ℕ) : Module.End R (Fin n → R) where
-  toFun u i := u i - if h : i.val + 1 < n then u ⟨i.val + 1, h⟩ else 0
-  map_add' u v := by
-    funext i; simp only [Pi.add_apply]; split_ifs <;> ring
-  map_smul' c u := by
-    funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> ring
+def seifertV (n : ℕ) (u : Fin n → R) (i : Fin n) : R :=
+  u i - if h : i.val + 1 < n then u ⟨i.val + 1, h⟩ else 0
 
 /-- Lower-triangular transpose Seifert operator `V_nᵀ : R^n → R^n`:
 `(V_nᵀ u)_i = u_i - u_{i-1}` (with `u_{-1} = 0`). -/
-def seifertVT (n : ℕ) : Module.End R (Fin n → R) where
-  toFun u i := u i - if h : 0 < i.val then u ⟨i.val - 1, by omega⟩ else 0
-  map_add' u v := by
-    funext i; simp only [Pi.add_apply]; split_ifs <;> ring
-  map_smul' c u := by
-    funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> ring
+def seifertVT (n : ℕ) (u : Fin n → R) (i : Fin n) : R :=
+  u i - if h : 0 < i.val then u ⟨i.val - 1, by omega⟩ else 0
 
-/-- Bring-chain curve operator `A_n(t) = V_n + t • V_nᵀ ∈ End_R(R^n)`. -/
-def chainOp (n : ℕ) (t : R) : Module.End R (Fin n → R) :=
-  seifertV n + t • seifertVT n
+/-- Bring-chain curve operator `A_n(t) u = V_n u + t • V_nᵀ u`. -/
+def chainOp (n : ℕ) (t : R) (u : Fin n → R) : Fin n → R :=
+  seifertV n u + t • seifertVT n u
 
 /-- Odd-Dirac creation map `x_+ : R^n → R^{n+1}` (from `n` curves to `n + 1` strands). -/
-def diracPlus (n : ℕ) (t : R) : (Fin n → R) →ₗ[R] (Fin (n + 1) → R) where
-  toFun u k :=
-    (if hk : k.val < n then u ⟨k.val, hk⟩ else 0) -
-      (if h0 : 0 < k.val then t * u ⟨k.val - 1, by omega⟩ else 0)
-  map_add' u v := by
-    funext k; simp only [Pi.add_apply]; split_ifs <;> ring
-  map_smul' c u := by
-    funext k; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; split_ifs <;> ring
+def diracPlus (n : ℕ) (t : R) (u : Fin n → R) (k : Fin (n + 1)) : R :=
+  (if hk : k.val < n then u ⟨k.val, hk⟩ else 0) -
+    (if h0 : 0 < k.val then t * u ⟨k.val - 1, by omega⟩ else 0)
 
 /-- Odd-Dirac annihilation map `x_- : R^{n+1} → R^n` (from `n + 1` strands to `n` curves). -/
-def diracMinus (n : ℕ) : (Fin (n + 1) → R) →ₗ[R] (Fin n → R) where
-  toFun v i := v ⟨i.val, by omega⟩ - v ⟨i.val + 1, by omega⟩
-  map_add' u v := by funext i; simp only [Pi.add_apply]; ring
-  map_smul' c u := by funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
+def diracMinus (n : ℕ) (v : Fin (n + 1) → R) (i : Fin n) : R :=
+  v ⟨i.val, by omega⟩ - v ⟨i.val + 1, by omega⟩
 
 /-- Transpose of `x_+`: `x_+ᵀ : R^{n+1} → R^n`, `(x_+ᵀ w)_i = w_i - t · w_{i+1}`. -/
-def diracPlusT (n : ℕ) (t : R) : (Fin (n + 1) → R) →ₗ[R] (Fin n → R) where
-  toFun w i := w ⟨i.val, by omega⟩ - t * w ⟨i.val + 1, by omega⟩
-  map_add' u v := by funext i; simp only [Pi.add_apply]; ring
-  map_smul' c u := by funext i; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
+def diracPlusT (n : ℕ) (t : R) (w : Fin (n + 1) → R) (i : Fin n) : R :=
+  w ⟨i.val, by omega⟩ - t * w ⟨i.val + 1, by omega⟩
 
-/-- Strand-sector Laplacian `Δ₁ = x_+ ∘ₗ x_- ∈ End_R(R^{n+1})`. -/
-def strandLaplacian (n : ℕ) (t : R) : Module.End R (Fin (n + 1) → R) :=
-  diracPlus n t ∘ₗ diracMinus n
+/-- Strand-sector Laplacian `Δ₁ = x_+ ∘ x_-` on `R^{n+1}`. -/
+def strandLaplacian (n : ℕ) (t : R) (v : Fin (n + 1) → R) : Fin (n + 1) → R :=
+  diracPlus n t (diracMinus n v)
 
 /-- **Exact Odd-Dirac Curve Factorization (all `n : ℕ`, any `[CommRing R]`):**
-`Δ₀ = x_- ∘ₗ x_+ = A_n(t) = V_n + t • V_nᵀ`. -/
-theorem odd_dirac_curve_factorization (n : ℕ) (t : R) :
-    diracMinus n ∘ₗ diracPlus n t = chainOp n t := by
-  ext u i
-  simp only [LinearMap.comp_apply, chainOp, LinearMap.add_apply, LinearMap.smul_apply,
-    Pi.add_apply, Pi.smul_apply, smul_eq_mul, diracMinus, diracPlus, seifertV, seifertVT,
-    LinearMap.coe_mk, AddHom.coe_mk]
+`Δ₀ u = x_- (x_+ u) = A_n(t) u = V_n u + t • V_nᵀ u`. -/
+theorem odd_dirac_curve_factorization (n : ℕ) (t : R) (u : Fin n → R) :
+    diracMinus n (diracPlus n t u) = chainOp n t u := by
+  funext i
+  simp only [chainOp, Pi.add_apply, Pi.smul_apply, smul_eq_mul, diracMinus, diracPlus,
+    seifertV, seifertVT]
   have hi : i.val < n := i.isLt
   have hi1 : 0 < i.val + 1 := Nat.succ_pos i.val
   simp only [hi, hi1, ↓reduceDIte, Nat.add_sub_cancel]
@@ -124,13 +104,14 @@ theorem diracMinus_psiR (n : ℕ) :
 /-- `ψ_R ∈ ker(Δ₁)` for every `n : ℕ`. -/
 theorem strandLaplacian_psiR (n : ℕ) (t : R) :
     strandLaplacian n t (psiR n) = 0 := by
-  simp [strandLaplacian, diracMinus_psiR]
+  funext k
+  simp [strandLaplacian, diracMinus_psiR, diracPlus]
 
 /-- `ψ_L ∈ ker(x_+ᵀ)` for every `n : ℕ`. -/
 theorem diracPlusT_psiL (n : ℕ) (t : R) :
     diracPlusT n t (psiL n t) = 0 := by
   funext i
-  simp only [diracPlusT, LinearMap.coe_mk, AddHom.coe_mk, psiL, Pi.zero_apply]
+  simp only [diracPlusT, psiL, Pi.zero_apply]
   have hexp : n - i.val = (n - (i.val + 1)) + 1 := by omega
   rw [hexp, pow_succ']
   ring
@@ -139,8 +120,7 @@ theorem diracPlusT_psiL (n : ℕ) (t : R) :
 theorem diracPlusT_adjoint (n : ℕ) (t : R) (w : Fin (n + 1) → R) (u : Fin n → R) :
     (∑ k : Fin (n + 1), w k * diracPlus n t u k) =
       ∑ i : Fin n, diracPlusT n t w i * u i := by
-  simp only [diracPlus, diracPlusT, LinearMap.coe_mk, AddHom.coe_mk, mul_sub, sub_mul,
-    Finset.sum_sub_distrib]
+  simp only [diracPlus, diracPlusT, mul_sub, sub_mul, Finset.sum_sub_distrib]
   congr 1
   · rw [Fin.sum_univ_castSucc]
     have hlast : w (Fin.last n) * (if hk : (Fin.last n).val < n then u ⟨(Fin.last n).val, hk⟩ else 0) = 0 := by
