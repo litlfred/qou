@@ -14,12 +14,12 @@
   "kind": "remark",
   "title": "P-class as a sub-horizon information funnel",
   "uses": [
-    "papers/meqou-standard-model/blocks/conj-p-bandwidth-bound",
+    "papers/meqou-standard-model/blocks/rem-p-bandwidth-bound",
     "papers/meqou-geometry-and-mass/blocks/def-information-bandwidth",
     "papers/meqou-geometry-and-mass/blocks/prop-reeb-operations-per-planck",
     "papers/meqou-geometry-and-mass/blocks/def-operational-entropy"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/conj-p-bandwidth-bound",
+  "interprets": "papers/meqou-standard-model/blocks/rem-p-bandwidth-bound",
   "tags": [
     "P-class",
     "bandwidth",

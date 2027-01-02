@@ -19,7 +19,7 @@
     "papers/meqou-standard-model/blocks/def-up-quark",
     "papers/meqou-standard-model/blocks/def-down-quark",
     "papers/meqou-standard-model/blocks/def-categorical-meson",
-    "papers/meqou-standard-model/blocks/conj-four-term-pair-nucleon",
+    "papers/meqou-standard-model/blocks/def-four-term-pair-nucleon",
     "papers/meqou-standard-model/blocks/prop-confinement-operator-selection"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-quark-antiquark-production",

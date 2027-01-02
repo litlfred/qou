@@ -11,7 +11,7 @@ import Mathlib.Tactic.Module
 /-!
 # What the leading mass laws of the pion and the kaon say, and where their form comes from
 
-Beans qou-hu7x (`conj:chiral-light-quark-mass-laws`) and qou-mkem (the electromagnetic addend).
+Beans qou-hu7x (`def:chiral-light-quark-mass-laws`) and qou-mkem (the electromagnetic addend).
 No measured value appears here. `R` is a commutative ring; an order is used only where a statement
 is an inequality.
 

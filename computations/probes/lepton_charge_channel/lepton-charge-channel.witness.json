@@ -145,9 +145,12 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "q0AnchorReason": "q0 is read only for the labelled orientation values at the proton pin; the checks are exact in Q(q)",
- "engine": "python",
- "computedAt": "2026-12-22T18:58:16.671617+00:00",
  "scriptFile": "lepton_charge_channel_probe.py",
- "scriptHash": "73ec2db91ce6",
- "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+ "scriptHash": "8f82a3e429da",
+ "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:33:01.481074+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

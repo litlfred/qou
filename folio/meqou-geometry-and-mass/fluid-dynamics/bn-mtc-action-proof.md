@@ -18,6 +18,6 @@ of $S_n$, so $\rho_n$ factors through $S_n$. This direction needs no hypothesis 
 *fractional statistics*: particle exchange acts by a $B_n$-representation
 that distinguishes the braid $\sigma_i$ from its inverse
 $\sigma_i^{-1}$, in contrast with the symmetric-group action seen by
-$q = 1$ observables ([the $\mathrm{U}(1)$ phase-tube remark](#meqou-standard-model:rem:u1-phase-tube)). $\square$
+$q = 1$ observables ([the $\mathrm{U}(1)$ phase-tube remark](#rem:u1-phase-tube)). $\square$
 
 **What the argument uses.** The category enters only through its braiding and through the splitting of the unit from $\mathbf{V} \otimes \mathbf{V}^*$. So in any braided monoidal category, and for any object $\mathbf{V}$ such that $\emptystrand$ is a retract of $\mathbf{V} \otimes \mathbf{W}$ for some $\mathbf{W}$, the representation $\rho_n$ with $n \geq 2$ factors through $S_n$ if and only if $c_{\mathbf{V},\mathbf{V}}^{\,2} = \mathrm{id}$.

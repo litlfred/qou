@@ -3,7 +3,7 @@ D1 degree of S^bal, D2 S^bal vs the q-holonomic carrier f_n, D3 no short q-holon
 Exact only: integers, fmpz_poly, Fraction. Usage: python3 probe.py
 """
 import importlib.util
-from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped, WitnessBuilder as _WB  # noqa: E402,F401
 import json
 import os
 import sys
@@ -90,10 +90,10 @@ def main():
     print("D3 no recurrence gamma S(n+2) = alpha(q^n) S(n+1) + beta(q^n) S(n), deg<=2:", ok3, d3)
 
     _awj(os.path.join(HERE, "qborel-derived-period.witness.json"),
-         q0_stamped({"probe": "computations/probes/qborel_derived_period/probe.py",
+         _WB.stamp_staleness_metadata(q0_stamped({"probe": "computations/probes/qborel_derived_period/probe.py",
                      "D1": d1, "D2": mono, "D3": d3,
                      "checks": {"D1": ok1, "D2": ok2, "D3": ok3}}, "independent",
-                    "exact integer, fmpz_poly and Fraction arithmetic in the symbol q; no pin is read"), indent=1)
+                    "exact integer, fmpz_poly and Fraction arithmetic in the symbol q; no pin is read"), script_path=__file__, engine=None, q0_anchor=False), indent=1)
     return 0 if ok1 else 1
 
 

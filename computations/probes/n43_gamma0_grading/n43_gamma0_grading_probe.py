@@ -9,7 +9,7 @@ Claims G1-G5 are tested exactly; each result records holds / fails.
 import json
 from pathlib import Path
 import sympy as sp
-from qou_substrate.witness import q0_stamped
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB
 
 q = sp.symbols('q', positive=True)
 H = Path(__file__).resolve().parent
@@ -164,6 +164,6 @@ res["G5"]["holds"] = res["G5"]["balanced_iff_vanishes_on_plus"] and fixed_trace 
 
 res["all_hold"] = all(res[k]["holds"] for k in ("G1", "G2", "G3", "G4", "G5"))
 print(json.dumps(res, indent=1))
-(H / "n43-gamma0-grading.witness.json").write_text(json.dumps(q0_stamped(
-    {"description": "N43 gamma0 grading: exact sympy, symbolic q; preregistered claims G1-G5", **res}, 'proton'),
+(H / "n43-gamma0-grading.witness.json").write_text(json.dumps(_WB.stamp_staleness_metadata(q0_stamped(
+    {"description": "N43 gamma0 grading: exact sympy, symbolic q; preregistered claims G1-G5", **res}, 'proton'), script_path=__file__, engine="sympy", q0_anchor="proton"),
     indent=1) + "\n")
