@@ -34,7 +34,8 @@ Third message, before the check of it: the owner answers "no page asks for no ga
 4. **Nine steps do not give the colours 1 to 9.** Pairs of letters have the colours 1 to 5. If V and W are joined they have 1, 3, 5, 7, 9. Neither sum is [9][10].
 5. The spacing q² is found in two operations, but no page applies them to these arrows.
 6. The vacuum ring moves the factor q^-1 to a forward derivative. It does not explain the direction. It also shows that the energy and the force then have two different strengths.
-7. **No derivation. The count does not fall.**
+7. **The line that both strands share does not repair this.** It gives one ladder only with a strength that is chosen for it (section 7). Two bound strands give the half-step character [5] + [4]. The steps reading is closed.
+8. **No derivation. The count does not fall.**
 
 | Rule | Result |
 |---|---|
@@ -106,7 +107,27 @@ In both cases "each step once" is a choice. There are 25 arrows, 5 − |d| for t
 
 **Why would the last colour be the number of steps?** In the joined case it is: the top colour of pairs is 2N − 1, the number of steps. Here the two theorems do touch. But the same case gives only the odd colours. So the gap is now exact: *the even colours 2, 4, 6, 8 are missing*.
 
-## 7. The vacuum ring (N6)
+## 7. Does the line give one ladder for the bound strands?
+
+*Two objections, from another group of sessions, passed on by the swarm manager. Both are right.* (1) The nine steps, each once, have the character [5] + [4], and this is [9] at half steps. These are the spins 2 and 3/2, and not one state space of nine. (2) The weight of a letter of V and that of a letter of W are charges of two different things. Neither strand carries that of the other. So "one ladder" uses a sum of two charges that the strands do not share. This also holds against the ladder of section 4.
+
+The line L is what both do share. With the line charge n in units with V at 3 and W at −2, the sum (weight + n) gives 4, 2 for V and 0, −2, −4 for W. That is the full ladder of five letters. So the question is: *does a page add the line with just this strength?* **No page found does, and one condition on the pages speaks against it.**
+
+Exact, from the conditions of `def:bound-to-a-line` with the scales r_V² q = 1 and r_W³ q = 1: the unit charge crosses itself by q^(1/30), a turn of the charges n and n' is q^(n n'/15), and both charged strands have the scale q^(-1/5).
+
+| operation | factor of V against W | what it needs |
+|---|---|---|
+| turn round a line of charge n' | q^(n'/3) | n' = 15 (or −15) |
+| m ticks of the clock, as a number on each charged strand | q^(-m) | m = 5 (or −5) |
+| quantum trace with an extra factor λ^n | λ^5 | λ = q or q^-1 |
+
+- *The line of charge 15* and *the five ticks* are possible. No page gives a reason for 15 or for 5. Each is chosen so that the ladder comes out.
+- *The quantum trace.* Traces differ by a factor of this kind (`prop:pivotal-structures-torsor`), so λ is a choice. But the ribbon condition of `thm:curl-is-twist` leaves only λ² = 1 on a line: the extra factor is λ^n on a charge and λ^-n on its dual, and both twists must agree. So λ = q is excluded if that condition is kept.
+- The loop of V or W gives the letters their scale q² in each case. It fits the line only with the numbers above.
+
+**So two bound strands give the half-step character [5] + [4], and not [9].** The steps reading is closed with this, under the owner's decision to keep two strands. The general count stays, as a theorem about letters.
+
+## 8. The vacuum ring (N6)
 
 The Lean file `CoulombVacuumRing` proves: the forward q-step derivative of 1/r is −q^-1/r², and the backward one is −q/r². With the **open premise** [9][10] e₀² = ħc it follows that the coefficient is q^-1 ħc/([9][10]). No page text uses the derivative: I found `jackson_coulomb` only in its own file.
 
@@ -117,15 +138,16 @@ The Lean file `CoulombVacuumRing` proves: the forward q-step derivative of 1/r i
 
 So C has the form of the premise in B, as said. But it is a form: a sum of loop values is set equal to ħc/e₀², and that is the gap of the earlier notes ("why does the vacuum have this admittance").
 
-## 8. Choices
+## 9. Choices
 
 *If this way is used in place of the chain:* (1) all colours and not only those that occur; (2) the last colour is nine, as the number of steps; (3) each colour once; (4) the other loop is V; (5) the sum of linked loops is ħc/e₀²; (6) the factor 1; (7) the forward derivative; (8) the strength of the force and not that of the potential is α; (9) one path through letters of both strands, if least action is to give V. W itself, t = 3, comes from the model.
 
 So nine here too, or eight if V is taken from the model. This is **not** better than the chain in a clear way: the choices are of another kind, and number 5 carries the whole weight.
 
-## 9. Literature and limits
+## 10. Literature and limits
 
 - The colours in a product of two strands, the value [mk]/([m][k]) of two linked loops, the fourth power of the antipode, and roots of unity as a cut of the colours: textbook facts, from memory. No paper was opened.
+- Section 7 was added after the first version of this note, as an answer to the two objections.
 - The count was also checked for all 329 families of up to four strands with degrees up to 7.
 - "No page" means: not found by search.
 - No measured value was used.

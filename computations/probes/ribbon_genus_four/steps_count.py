@@ -51,3 +51,11 @@ if __name__ == "__main__":
     print("colours in four letters of V and W:", dict(sorted(mult(list(four.elements())).items())))
     e = lambda n: sp.expand(br(n)); k = sp.rem(sp.Poly(sp.expand(e(10)*s**18), s), sp.Poly(sp.cyclotomic_poly(40, s), s))
     print("with a top colour of nine set by a root of unity (q^20 = 1), [10] =", k.as_expr())
+    R = sp.Rational; y, x, m = 3, -2, R(1, 30)          # exponents of q: charges of V and W, and the line's own crossing
+    v, w = -R(1, 2), -R(1, 3); sc = v+m*y*y
+    assert sc == w+m*x*x == m*x*y == -R(1, 5)
+    print("bound to the line: unit q^(1/30), scale q^(-1/5); turn round charge n', V against W: q^(n'/", 1/(2*m*(y-x)), ")")
+    tw = lambda d, r: r+d                              # curl of a strand of degree d and scale r is r q^d
+    assert tw(2, v) == R(3, 2) and tw(3, w) == R(8, 3)
+    print("one tick, V against W: q^", tw(2, sc)-tw(3, sc), "; weight + charge:", sorted([a+y for a in lad(2)]+[a+x for a in lad(3)]))
+    print("nine steps = [5] + [4]:", z(sum(q**d for d in range(-4, 5))-br(5)-br(4)))
