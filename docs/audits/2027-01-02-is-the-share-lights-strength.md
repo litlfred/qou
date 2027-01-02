@@ -20,14 +20,16 @@ Owner, verbatim, relayed by the swarm manager: *"keep pushing on why this share 
 
 The rules were committed in ca32c7cf74a.
 
+**Two objects, one number** (the checker). In section 3c the word belongs to *one* row of `n` strands. No strand is added, and `[n+1]` is the trace of the same `n` strands. In the circuit `n` strands are `n` resistors, and `[n+1]` needs one more. So nine strands give both numbers in the word, and only `[9]` in the circuit, where a tenth is joined. Sections 3 and 4 are about the circuit, section 6 is about the word.
+
 ## 2. Answer
 
 **Not yet. The proposed sentence is the formula itself in the words of a circuit.** But the attack makes it sharper, and it removes one assumption.
 
 1. **Why the change, and not the last resistor: this has an answer.** Adding the last resistor does the opposite of one open channel laid beside the whole row. Conductances side by side add, so a channel shows up as a change.
 2. **"One closed strand is one channel" fails as a rule.** The drop is different at every step. At most one step of the row can be one quantum, and the row does not say which.
-3. **The first resistor is the weak half.** Light would meet the whole row. With `Z₀/2` for the whole row, the formula does not come out.
-4. **No chance is needed.** As a drop in conductance the strength is `s` itself, and the Born rule is not used. As a share or a chance, it would be the odds `s/(1-s)`, and the book's form would not come out.
+3. **The first resistor is the weak half.** Light would meet the whole row. The rule of the sheet then decides: the strength is `q^(-(n+1))/[n]`, and not the formula.
+4. **No chance is needed.** As a drop in conductance the strength is `s` itself, and the Born rule is not used. If the word is read as the sheet and the other words as the vacuum beside it, the strength would be the odds `s/(1-s)`, and the book's form would not come out.
 5. **Light does not single out the word.** It sees only how many letters are charged.
 
 ## 3. The change as a channel (question 2)
@@ -55,6 +57,7 @@ For this row `X = q[n][n+1]`, in units of the first resistor (`row_product`). So
 | the whole row after | `q^(-(n+1))/[n]` |
 
 - **What light meets.** In the definition `α = (Z₀/2)/(h/e²)`, `Z₀/2` is the vacuum as a wave meets it, both sides together (`sheet_reflection`). If the row is the vacuum, light meets the whole row. That gives the second or the third line, and not the formula.
+- **Which of the two** (the checker). Lay the channel `X` beside the longer row. Its share of the current is `q^(-n)/[n+1]`, the second line. Its odds are `q^(-(n+1))/[n]`, the third line. In the sheet the strength is the odds, with the vacuum beside it (section 5). So if the longer row is the vacuum and `X` the sheet, the strength is the *third* line (`drop_over_long`). Rule S3 is decided: this is not the formula.
 - **The first line needs the vacuum twice:** as one resistor for the unit, and as `n` resistors for the row.
 - **A row with one strand is not the vacuum.** It is one strand V. The row without strands has resistance zero.
 - **Two sides are not a row.** The two sides of the vacuum lie side by side for a sheet, `Z₀` and `Z₀`. The resistors of the row lie one after the other.
@@ -67,14 +70,14 @@ For this row `X = q[n][n+1]`, in units of the first resistor (`row_product`). So
 | Reading of `s` | Denominator | `1/α` |
 |---|---|---|
 | drop of the conductance, in units of the first resistor | one resistor, without the channel | `1/s` |
-| share of the word among all words | the whole, with the word itself | `1/s - 1` |
+| share of the word, *if* the word is read as the sheet and the other words as the vacuum beside it | the whole, with the word itself | `1/s - 1` |
 
-So the two readings are not the same, and the choice follows from the reading. The book's form needs the first one. **"The share is light's strength" is, taken literally, the second one, and then it is not the book's form.** The better sentence is "the *drop* is light's strength".
+So the two readings are not the same. The book's form needs the first one. Without the premise in the second line, "the share is light's strength" says only `s = α`. With it, the sentence is *not* the book's form. The better sentence is "the *drop* is light's strength", in units of the first resistor.
 
 **Chance.**
 - `measurement-observation-intro` says that the book does not derive the Born rule. I found no other page that names it.
 - `stationary-measure-is-pivotal-trace` does give chances to words, as the steady state of a hopping process. It is for strands that are not sorted, and the page calls it a way to estimate the trace.
-- In the sheet no chance equals the strength. The amplitude sent back is `a/(1+a)`, its chance is the square, and the chance to be absorbed is `2a/(1+a)²`.
+- In the sheet no chance equals the strength as a function of `a`. The amplitude sent back is `a/(1+a)`, its chance is the square, and the chance to be absorbed is `2a/(1+a)²`.
 - **Gain:** the drop in conductance needs no chance at all. So this assumption falls away. The price is section 4.
 
 ## 6. Does light read the word? (question 5)
@@ -92,7 +95,7 @@ So the two readings are not the same, and the choice follows from the reading. T
 
 | Chosen there | With the row |
 |---|---|
-| 10 | follows from 9, one more strand |
+| 10 | follows from 9: in the circuit by one more strand, in the word as the trace of the same nine |
 | `q⁻¹` | follows, up to one yes or no: which letter is the equal one |
 | 9 | still chosen |
 | "is taken to be" | still there, now as the sentence below |
