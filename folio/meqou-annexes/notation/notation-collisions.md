@@ -381,9 +381,7 @@ $$
 
 the sum of the negative normal-form coefficients. **That quantity has one
 symbol: $|\mathrm{dem}|$.** In prose, *deficit-free*, *deficit closure*, and
-*the periodic table deficit conjecture* describe the condition $|\mathrm{dem}| = 0$
-(as in [Li-6: post-magic operator transition](#meqou-standard-model:ex:li6-derived-nf) and
-[O-16: doubly magic at $Z = N = 8$](#meqou-standard-model:ex:o16-derived-nf)), whereas the mathematical
+*the periodic table deficit conjecture* describe the condition $|\mathrm{dem}| = 0$, whereas the mathematical
 symbol is always $|\mathrm{dem}|$ and never $|\mathrm{def}|$.
 
 **Translation generators $P_\mu$ and the mass-shell quadric $P^2$**

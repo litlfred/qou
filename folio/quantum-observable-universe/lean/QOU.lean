@@ -204,6 +204,10 @@ import BraidKnotOctonion.HabiroReducedJones
 import MathlibExt.TorusOrbifoldCommute
 import MathlibExt.EquivariantNormaliser
 import MathlibExt.TriangleSmallRank
+import MathlibExt.NormalKernels
+import MathlibExt.PeriodicElements
+import MathlibExt.PeterWeylCounterexample
+import MathlibExt.PeterWeylSchurFamily
 import MathlibExt.CyclotomicTwoRigid
 import MathlibExt.CategoryTheory.MultiplicityTrace
 import MathlibExt.CoxeterChamber.Tits
@@ -5970,6 +5974,8 @@ import QOU.Nuclear.EdgeShareCappedByDegree
 import QOU.Nuclear.EdgeShareGluing
 import QOU.Nuclear.EdgeShareRulesClosedQuartet
 import QOU.Nuclear.EigenphaseAnyAngle
+import QOU.Nuclear.EigenphaseReversalOdd
+import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -6051,6 +6057,7 @@ import QOU.Nuclear.HeckeCommutesCoproductEveryN
 import QOU.Nuclear.HeckeSeriesCollapse
 import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
 import QOU.Nuclear.HexadecapoleConvexityOctupoleAndTetrahedralAlphaBridge
+import QOU.Nuclear.HexadecapoleShapeCost
 import QOU.Nuclear.HigherCellStateKeyedProjectors
 import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HoyleStateTripleAlphaAndQSensitivityBridge
@@ -6562,6 +6569,7 @@ import QOU.Observations.NeutronSupport
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.ShellFillingEquivalentOrbitals
+import QOU.Observations.HundFromPositiveRepulsion
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
