@@ -10,13 +10,14 @@ homomorphism `β : π₁(ℂ ∖ {Δ = 0}, z) → B₃`, the braid of the roots,
 1. The permutation of the braid `β γ` is the permutation of the roots along `γ`.
 2. Let `Δ(z₀) = 0`. Take a loop that goes to `z₀` along any path, runs once counterclockwise around
    `z₀` on a circle of small radius `ε²`, and returns. Its braid is a conjugate of `σ₀`, and it
-   exchanges two roots, whose distance on the circle is at most `C ε`.
+   exchanges two roots, whose distance at the start of the circle is at most `C ε`.
 3. Let `ρ : S₃ → A` be a representation in a complete normed algebra over the complex numbers, let
    `κ` be a complex number and `q = e^{2πiκ}`. Take the Knizhnik-Zamolodchikov connection with
    residue `ρ` of the exchange of two points and coupling `κ`, and let `Θ` be the monodromy
    representation of its pull-back along `z ↦ {roots of P(·, z)}`. Then `Θ(γ) = g f(g_{β γ}) g⁻¹` for
    a unit `g` and an algebra map `f : H₃(q) → A`, which do not depend on `γ`. So `Θ` factors through
-   `β` and through the Hecke algebra.
+   `β` and through the Hecke algebra. In the proof `f` is `heckeOfKZ` and `g` is the transport from
+   the base configuration to the roots at `z` (`IsBraidOfRoots`).
 4. For a loop as in 2, `T = Θ(γ)` is a conjugate of `f(g_1)`, and `(T - q)(T + q⁻¹) = 0`.
 5. For `κ = 0`, `Θ(γ)` is `ρ` of the permutation of the roots.
 

@@ -27,7 +27,7 @@ of $B_3$ with $\sigma_j$ acting as the half turn, and $g$ is the transport from 
 configuration to $x$, the same for all loops. Each half turn satisfies $(\theta(\sigma_j) - q)(\theta(\sigma_j)+q^{-1}) = 0$:
 near the meeting of the two points only the term $2\kappa P_{ij}\,d\log(X_i - X_j)$ is singular, and it
 gives $P e^{2\pi i \kappa P}$ up to conjugation, with $P = P_{ij}$. This is $q$ where $P = 1$ and $-q^{-1}$ where $P = -1$.
-(The conjugation needs that $4\kappa$ is not a nonzero integer, and here $\kappa$ is imaginary. The quadratic
+(The conjugation is clear when $4\kappa$ is not a nonzero integer, and here $\kappa$ is imaginary. The quadratic
 relation then holds for every complex $\kappa$, since both sides are analytic in $\kappa$.) So $\theta$ factors
 through $H_3(q)$.
 
@@ -60,9 +60,10 @@ To see that this motion is the standard half turn, describe a configuration by t
 points, and by numbers $v, u$ with third point $m + e^{v}$ and difference of the two points $e^{v+u}$. The
 configurations with $\operatorname{Re} u < \ln 2$ are allowed, and these $(m, v, u)$ form a convex set, so two paths with the same ends are homotopic. The motion
 adds $\pi i$ to the last coordinate, as the half turn does. So a path from the base point to $z_0$, the small circle, and the way back
-act by $h\,\theta(\sigma_1)\,h^{-1}$. Here $h$ is the transport along a motion of the points, and by Step 2 it comes from
-a braid. Since $\theta$ is injective for the $q$ of Step 3, the braid $\beta$ of this loop is a conjugate of $\sigma_1$ in
-$B_3$. This gives item 2.
+act by $h\,\theta(\sigma_1)\,h^{-1}$. Here $h$ is the transport along a motion from the base configuration to $x$, with a
+relabelling. So $g^{-1}h$ belongs to a motion that brings the base configuration back as a set, and by Step 2 it is
+$\theta(b')$ for a braid $b'$. Hence the braid $\beta$ of this loop has $\theta(\beta) = \theta(b'\sigma_1 b'^{-1})$. Since
+$\theta$ is injective for the $q$ of Step 3, $\beta = b'\sigma_1b'^{-1}$ in $B_3$. This gives item 2.
 
 **Step 5: the value at $q = 1$.** Here $\kappa = 0$, the connection is $d$, and every transport is the
 identity. Then $\Theta(\gamma) = P(\pi)$, and for the small loop $\pi$ is the exchange $(i\,j)$ of the two roots that
