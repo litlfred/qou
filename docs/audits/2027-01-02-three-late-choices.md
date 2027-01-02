@@ -16,11 +16,11 @@ only what the model's own premises fix.
 
 "Free" means free of the premises written in those theorems. It does not say that no future rule can fix the number.
 
-## A symbol to correct
-`def:framing-spin-orbit-and-yukawa-mirror-coulomb` writes the scale with ħ_q². In this model ħ_q = 1 − 1/q. The Lean
-(`hSkeinUnit`), the proposition on the next page and the computation all use q − 1/q. The page should say so. This is
-the same factor (q + 1)² as above, so the wrong symbol would give a scale about 4.5 times smaller. The page is not
-changed here.
+## A symbol corrected
+`def:framing-spin-orbit-and-yukawa-mirror-coulomb` wrote the scale with ħ_q². In this model ħ_q = 1 − 1/q. The Lean
+(`hSkeinUnit`), the proposition on the next page and the computation all use q − 1/q. The page now says so. This is
+the same factor (q + 1)² as above, so the wrong symbol would give a scale about 4.5 times smaller. The page is
+corrected here, on Carl's tap of 2027-01-02 09:05Z. No computed value changes.
 
 ## The nine-strand neutron row
 The row "Free neutron, 9-strand amplitude" now lists both weightings of the leptons: graded by charge, and with the same
