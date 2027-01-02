@@ -31,3 +31,56 @@ I(q) = (2/(3π)) · (half the sum of Q² over g generations) · s(q), with s(q) 
 The value is reported whatever it is. It is not compared with a measured number.
 
 **What was known before this commit.** From the growth for q → 1 in the note before this one I had a rough value of the sum near the book's q. So the value is not blind. C8 and C9 were chosen for the reasons given in the table.
+
+## 2. Result
+
+| q | s(q) | I(q), three generations of the Standard Model |
+|---|---|---|
+| 1.001 | 7.79 | 13.2 |
+| 1.01 | 5.49 | 9.33 |
+| 1.1099785828 (the book's value) | 3.1559 | **5.358** |
+| 1.5 | 1.89 | 3.21 |
+| 2 | 1.48 | 2.51 |
+| large | → 1 | → 16/(3π) = 1.70 |
+
+- **T1 passes.** The sum is finite for q > 1.
+- **T2: no.** For q → 1 the sum s(q) grows without bound, because its first N terms tend to 1 + 1/2 + ... + 1/N. But q[a][b] tends to ab. So no constant factor makes the two equal, for any a and b.
+- **T3: the value depends strongly on one choice.**
+
+| Changed choice | Value at the book's q |
+|---|---|
+| As committed | 5.358 |
+| C4, half the step | 6.520 |
+| C6, clock weight q^(2k) on the generations | 6.697 |
+| C8, without dividing by the volume of the plane | 122.6 |
+
+All three variants also grow without bound for q → 1, so T2 fails for them too.
+
+**On the last row.** Dropping C8 changes the result by the factor 1/(q − 1/q)², about 23. It gives a large number. That is no reason to prefer it: the coefficient of an action is per unit of volume, and C8 was fixed for this reason before the evaluation.
+
+## 3. The book's repository has a second version of the same idea
+
+`2026-12-29-charged-strand-response.md` computes the same kind of term for a strand that hops on the lattice of N64, with the rest term 2(q + 1/q − 2). This is the earlier response series.
+
+- There too the response falls strictly as q grows. This is proved in Lean for a strand without spin (`response_strictAnti`, `response_not_constant`).
+- Its value for a strand of spin 1/2 and charge 1 at the book's q is 0.4102, numerical. The squared charges of the Dirac fermions of three generations add up to 8, so the lattice version gives 3.28.
+- So two rules with different state spaces, both normalised per volume, give 5.4 and 3.3. They agree in kind and not in value. The value is a property of the chosen state space.
+- That note also says why no choice of matter should be made to reach a wanted number: it would be a fit.
+
+## 4. Verdict
+
+| Question | Verdict |
+|---|---|
+| Can matter alone give the photon's term? | Yes, as a rule with nine premises (C1 to C9). None is derived |
+| Is the result the formula q[9][10]? | **Refuted as a function of q,** for every constant factor and for the three variants tested |
+| Does it fix alpha? | No. The value depends on the state space and on the normalisation |
+
+**So the induced route does not explain q[9][10].** If matter does give such a term, it is an addition to the book's formula and not its source. The earlier note says the same: the formula contains no such term, and this is a tension in the formula.
+
+**What remains open.** Two other sessions look at the state space (one plane or two) and at a self-consistent strength. T2 applies to any rule whose sum contains the logarithm of a massless charged particle for q → 1, whatever its state space. A self-consistent rule is not covered.
+
+## 5. Checks
+
+- `docs/audits/scripts/induced_coupling_check.py`, 30 digits, tail below 1e-20. T2 is by hand as above; the script also checks that s falls and q[a][b] rises for 99 values of q and a, b up to 12.
+- The matching in C9 is textbook material (one fermion loop), not read again for this note. It is a matching in kind: the number n of turns plays the part of the length scale.
+- The 0.4102 is taken from the earlier note and was not computed again.
