@@ -2,17 +2,17 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:force-carrier-spectral-interpretation",
-  uses: ["meqou-standard-model:rem:force-knot-identification"],
+  uses: ["meqou-standard-model:rem:force-knot-identification", "meqou-standard-model:prop:em-coupling-projection", "meqou-geometry-and-mass:prop:torus-knot-generators", "meqou-geometry-and-mass:ex:chi-minus-six-derivation"],
   title:
-    "Force-carrier sector has no degrees of freedom",
+    "What is fixed once the genus-four pair is chosen",
   interprets: "meqou-standard-model:prop:force-carrier-bring-uniqueness",
   tags: [
     "interpretation",
     "force-carrier",
-    "topological-invariant",
     "no-fitting",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02, relayed by the swarm manager: \"Say that 9 and 10 in the formula for alpha rest on choices (genus 4, knots with the genus of the surface, N76), instead of 'three results force' them?\" \"Yes, correct it (Recommended)\". The page said that three independent results force the denominator. Texts and reasons: docs/audits/2027-01-02-weak-vertex-repairs-and-genus-four-pair.md." },
     {
       kind: "note",
       date: "2026-12-30",

@@ -22,7 +22,7 @@ The coupling-parity routes are refuted, the $\alpha_{EM}^{2}$ scaling holds in $
 
 1. **The $(2,2) = \mathrm{EM}$ identification.** The channel $(2,2)$ is the unique self-transpose summand of $\mathrm{Ind}_{S_2\times S_2}^{S_4}(\mathrm{sgn}\boxtimes\mathrm{sgn})$. This rests on the physical input that a covalent bond equals two EM singlets.
 2. **The $m_e c^{2}$ $\mathrm{Cal}_e$ unit.** This is not provable by design.
-3. **The $\alpha^{2}$ magnitude algebra.** The squared force-carrier complexity normaliser sets the physical energy. The $\alpha^{2}$ scaling is exact. The magnitude remains conditional. It rests on the covalent Pauli-2 reuse of the bare EM complexity.
+3. **The $\alpha^{2}$ magnitude algebra.** The squared complexity normaliser of the genus-four pair sets the physical energy. The $\alpha^{2}$ scaling is exact. The magnitude remains conditional. It rests on the covalent Pauli-2 reuse of the bare EM complexity.
 4. **The bare formula.** The leading expression is $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ ([EM coupling projection](#meqou-standard-model:prop:em-coupling-projection)). It lies in $R$. It rests on assumptions, among them that the two torus knots of genus $4$ set the coupling (:refterm[N76]{#meqou-foundations:named-choice-n76}).
 
 **Rigorous results**
@@ -31,13 +31,13 @@ The coupling-parity routes are refuted, the $\alpha_{EM}^{2}$ scaling holds in $
 
 2. **The Frobenius / curvature-rank decomposition.** The Gröbner–Shirshov spectral sequence collapses at $E_1$ ([spectral sequence collapse](#meqou-geometry-and-mass:prop:spectral-sequence-collapse)). The curvature rank does not decompose the molecular operator further, since [every standard basis word has rank $\infty$](#meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank). The covalent bond shares two electrons through two crossings.
 
-3. **Closed-form dressed characters.** All five irrep characters of the bare $H_2$ braid $\sigma_1\sigma_2\sigma_3 \in B_4$ are single $q$-monomials (See [Table 12](#tbl:e-hartree-categorical-derivation-table12-data)). The force-carrier sum is $\chi_{(3,1)} + \chi_{(2,1,1)} = -q + q^{-1} = -h$. Replacing the middle crossing with the K-shell-dressed $T^{\mathrm{dr}}$ with eigenvalues $q^{5}, -q^{-5}$ activates the $(2,2)$ channel. This breaks the bare $(2,2) = 0$ selection rule. It amplifies the force-carrier channel by $\approx [5]_q$ (See [Table 13](#tbl:e-hartree-categorical-derivation-table13-data)). This is the algebraic signature of the dressing power.
+3. **Closed-form dressed characters.** All five irrep characters of the bare $H_2$ braid $\sigma_1\sigma_2\sigma_3 \in B_4$ are single $q$-monomials (See [Table 12](#tbl:e-hartree-categorical-derivation-table12-data)). The sum of the characters of $(3,1)$ and $(2,1,1)$ is $\chi_{(3,1)} + \chi_{(2,1,1)} = -q + q^{-1} = -h$. Replacing the middle crossing with the K-shell-dressed $T^{\mathrm{dr}}$ with eigenvalues $q^{5}, -q^{-5}$ activates the $(2,2)$ channel. This breaks the bare $(2,2) = 0$ selection rule. It amplifies this sum by $\approx [5]_q$ (See [Table 13](#tbl:e-hartree-categorical-derivation-table13-data)). This is the algebraic signature of the dressing power.
 
 **Mechanism A: Pauli / two-electron combinatorial counting**
 
 A covalent bond shares exactly two electrons via Pauli exclusion and singlet pairing. In the Hecke braid representation, each shared electron contributes one crossing operator. The covalent operator $L_{\mathrm{cov}}$ is bilinear in Hecke generators: $L_{\mathrm{cov}} = \sigma_{i}\,\sigma_{j} + (\text{symmetrisation})$. If each Hecke crossing entering the operator-selection LP carries weight $\alpha_{EM}$, then $L_{\mathrm{cov}} \sim \alpha_{EM}^{2}$. The Markov trace inherits the $\alpha_{EM}^{2}$ leading order.
 
-**Gap.** Each EM-mediating crossing must carry exactly one factor of $\alpha_{EM}$ in the LP-dual expansion. The bare formula $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ is the operator-selection weight of a single force-carrier knot. It is not a per-crossing factor. Translating between per-knot weight and per-crossing factor requires an unestablished multiplicative-decomposition lemma.
+**Gap.** Each EM-mediating crossing must carry exactly one factor of $\alpha_{EM}$ in the LP-dual expansion. The bare formula $1/\alpha_{EM} = q\,[9]_q\,[10]_q$ is the operator-selection weight of the genus-four pair. It is not a per-crossing factor. Translating between the weight of the pair and per-crossing factor requires an unestablished multiplicative-decomposition lemma.
 
 **Mechanism B: quadratic-form structure of the Frobenius LP**
 
