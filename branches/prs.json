@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T10:56:04Z",
- "generatedBy": "preview-index.yml run 53287284773",
+ "generatedAt": "2027-01-02T11:06:42Z",
+ "generatedBy": "preview-index.yml run 53287782286",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,43 +60,55 @@
  },
  "prs": [
   {
-   "number": 22831,
-   "title": "Instanton pages: the Yang-Mills functional is its own quantity, outside the canonical action (owner card 2027-01-02)",
-   "stage": "ready",
+   "number": 22828,
+   "title": "Notes: where the number 9 in the fine-structure formula could come from",
+   "stage": "draft",
    "labels": [],
-   "head": "7246df35105cb8ffdec5a1357b03a17b868bd942",
-   "branch": "claude/instanton-functional-outside-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:55:39Z",
-   "createdAt": "2027-01-02T10:51:08Z",
+   "head": "9d161f3112ff3203db7ee27bd472b0dd5a150fb1",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T11:06:29Z",
+   "createdAt": "2027-01-02T10:47:21Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
    }
   },
   {
-   "number": 22791,
-   "title": "Pages stop giving the canonical action a Yang-Mills term; point to the spectral action (owner card 2027-01-02)",
-   "stage": "ready",
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
    "labels": [],
-   "head": "7decedfa5052799adb125815bbd426976c5c88fa",
-   "branch": "claude/quartic-canonical-action-2027-01-02",
-   "updatedAt": "2027-01-02T10:55:10Z",
-   "createdAt": "2027-01-02T10:00:22Z",
+   "head": "8bfd340075cb3aad9969e46a0d6f96716a7ca0c8",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T11:05:05Z",
+   "createdAt": "2027-01-02T09:42:37Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV"
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
+  },
+  {
+   "number": 22835,
+   "title": "Instanton pages, four follow-ups: double slit, title, two introductions (owner card 2027-01-02)",
+   "stage": "ready",
+   "labels": [],
+   "head": "36324557160472cd2021700da28fc66e903dd5e5",
+   "branch": "claude/instanton-four-places-2027-01-02",
+   "updatedAt": "2027-01-02T11:04:37Z",
+   "createdAt": "2027-01-02T11:04:37Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22809,
    "title": "Settle nine observation and spectra pages: five results proved, four relabelled",
    "stage": "ready",
    "labels": [],
-   "head": "8dbaf69a64932874e52775cbd44a6525f722c664",
+   "head": "a006bb41c9fb7035cb7b88719452cc44af2e24c2",
    "branch": "claude/observation-spectra-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T10:53:45Z",
+   "updatedAt": "2027-01-02T11:03:21Z",
    "createdAt": "2027-01-02T10:25:30Z",
    "author": "litlfred",
    "thread": {
@@ -105,14 +117,26 @@
    }
   },
   {
-   "number": 22804,
-   "title": "Rank two from the degree bound, and the scale over any commutative ring",
+   "number": 22805,
+   "title": "Audit: where \"knot\" should say \"braid\"",
+   "stage": "draft",
+   "labels": [],
+   "head": "6bbc37397248ee06ea7249c4bab768ee71306d05",
+   "branch": "claude/knot-wording-audit-2027-01-02",
+   "updatedAt": "2027-01-02T11:02:39Z",
+   "createdAt": "2027-01-02T10:19:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22812,
+   "title": "Open strands as initial conditions, pairs keep their partner, an observation conjugates",
    "stage": "ready",
    "labels": [],
-   "head": "bc666bf74a816ff63b6b081c40ab18cee722e16d",
-   "branch": "claude/strand-rank-citations-2027-01-02",
-   "updatedAt": "2027-01-02T10:53:45Z",
-   "createdAt": "2027-01-02T10:19:38Z",
+   "head": "2565b99539d0791fcbfe4890f670ee127ad14378",
+   "branch": "claude/causal-past-partners-2027-01-02",
+   "updatedAt": "2027-01-02T11:00:52Z",
+   "createdAt": "2027-01-02T10:32:00Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
@@ -120,19 +144,63 @@
    }
   },
   {
-   "number": 22828,
-   "title": "Notes: where the number 9 in the fine-structure formula could come from",
+   "number": 22823,
+   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
+   "stage": "ready",
+   "labels": [
+    "preview"
+   ],
+   "head": "93354b0ce208f3d58c013c076408e6da31e39b8a",
+   "branch": "claude/em-conjectures-relabel-2027-01-02",
+   "updatedAt": "2027-01-02T10:59:29Z",
+   "createdAt": "2027-01-02T10:41:32Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
+   }
+  },
+  {
+   "number": 22815,
+   "title": "Fourth cut: the section on the composite atomic braid",
    "stage": "draft",
    "labels": [],
-   "head": "ee42ed2fe7bad9b4d6f6a53c9babd13892c21849",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T10:52:45Z",
-   "createdAt": "2027-01-02T10:47:21Z",
+   "head": "8a9f829b63d1c2d89f7fae2b027a9860c62e6ac8",
+   "branch": "claude/move-atomic-braid-2027-01-02",
+   "updatedAt": "2027-01-02T10:59:06Z",
+   "createdAt": "2027-01-02T10:33:06Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
+  },
+  {
+   "number": 22794,
+   "title": "Settle three observation conjectures: two definitions and a remark",
+   "stage": "ready",
+   "labels": [],
+   "head": "07d75e499ac6e811148f4fb9f5609611744d82c1",
+   "branch": "claude/three-observation-conjectures-pages-2027-01-02",
+   "updatedAt": "2027-01-02T10:57:09Z",
+   "createdAt": "2027-01-02T10:03:19Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
+   }
+  },
+  {
+   "number": 22803,
+   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
+   "stage": "draft",
+   "labels": [],
+   "head": "f19580ba947cd6d7097156590cc5841b036e830d",
+   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
+   "updatedAt": "2027-01-02T10:56:35Z",
+   "createdAt": "2027-01-02T10:17:27Z",
+   "author": "litlfred",
+   "thread": {}
   },
   {
    "number": 22819,
@@ -149,77 +217,6 @@
    "thread": {
     "kind": "thread",
     "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFvrentGZuPL8b8us6CxE8m"
-   }
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "55166b11859ae382024b40cad2a3491b9e9af73b",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T10:50:27Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22805,
-   "title": "Audit: where \"knot\" should say \"braid\"",
-   "stage": "draft",
-   "labels": [],
-   "head": "f799a447563d6d80ca4370db2a07ea4028c1a2be",
-   "branch": "claude/knot-wording-audit-2027-01-02",
-   "updatedAt": "2027-01-02T10:50:02Z",
-   "createdAt": "2027-01-02T10:19:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22815,
-   "title": "Fourth cut: the section on the composite atomic braid",
-   "stage": "draft",
-   "labels": [],
-   "head": "2d744bfe45d53eba5df19dfbe9fc8232efc75898",
-   "branch": "claude/move-atomic-braid-2027-01-02",
-   "updatedAt": "2027-01-02T10:48:33Z",
-   "createdAt": "2027-01-02T10:33:06Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
-   }
-  },
-  {
-   "number": 22803,
-   "title": "Research note: Yang-Mills term for the twisted Dirac operator (Wilson plaquette in tr D^4; leads A-D)",
-   "stage": "draft",
-   "labels": [],
-   "head": "8964b3369ba655b73b97a194fcb62d91f53be6a5",
-   "branch": "claude/twisted-dirac-yang-mills-2027-01-02",
-   "updatedAt": "2027-01-02T10:48:33Z",
-   "createdAt": "2027-01-02T10:17:27Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22823,
-   "title": "Three \u03b1 conjectures relabelled: one reading, two choices as clauses (owner tap)",
-   "stage": "ready",
-   "labels": [
-    "preview"
-   ],
-   "head": "8b50ac488adb30c06609bf86846cb99641f21031",
-   "branch": "claude/em-conjectures-relabel-2027-01-02",
-   "updatedAt": "2027-01-02T10:44:56Z",
-   "createdAt": "2027-01-02T10:41:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM2Ao55dNgJ4x7smDfKxoNAD"
    }
   },
   {
@@ -349,18 +346,6 @@
    "thread": {}
   },
   {
-   "number": 22812,
-   "title": "What the causal past keeps: partners, joined strands, and the Planck factor",
-   "stage": "draft",
-   "labels": [],
-   "head": "00eba42aa2a98c81eb252c2b4d4aafeab5159239",
-   "branch": "claude/causal-past-partners-2027-01-02",
-   "updatedAt": "2027-01-02T10:32:00Z",
-   "createdAt": "2027-01-02T10:32:00Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22806,
    "title": "Restate the vertex-algebra presentations: braid part proved, conjectures narrowed",
    "stage": "ready",
@@ -383,21 +368,6 @@
    "createdAt": "2027-01-02T09:34:51Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22794,
-   "title": "Settle three observation conjectures: two definitions and a remark",
-   "stage": "ready",
-   "labels": [],
-   "head": "19e1cd592cb4ec2a61eb55e4eaa5c3a64ff33921",
-   "branch": "claude/three-observation-conjectures-pages-2027-01-02",
-   "updatedAt": "2027-01-02T10:17:22Z",
-   "createdAt": "2027-01-02T10:03:19Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMDxRDMVfdqUJYgRDaMVGBbN"
-   }
   },
   {
    "number": 22800,
