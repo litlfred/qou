@@ -69,3 +69,31 @@ Swarm manager #2: research on lead D needs no owner card, because no page and no
 **Test complexes.** The boundary of a tetrahedron, and two tetrahedra glued along their faces (cup and cap). Nothing else is chosen by its result.
 
 **Forbidden.** No comparison with a measured coupling. The result is reported together with what it depends on: the complex, the zero-mode treatment, and the exterior or symmetric reading.
+
+## 8. Lead D: first results (after the §7 rule)
+
+Probe: [`computations/probes/twisted_dirac_state_response_probe.py`](../../computations/probes/twisted_dirac_state_response_probe.py) (mpmath, 60 digits, no float). Set-up:
+- U(1) phases on the six edges. Twisted coboundaries as in `twisted-plaquette-curvature`; the script checks that d₁d₀ = (H − 1) at the base vertex on every face.
+- 𝒟 = d + d†, and W = ½ log det′(𝒟²) = log|det′ 𝒟|, the exterior reading.
+- The second-order kernel is computed by polarization at step t = 10⁻¹².
+
+**Zero modes.** At the flat connection 𝒟 has two zero modes on both complexes. At small flux they stay exactly zero (below 10⁻³⁶ in units of t²); they are not lifted. So W is analytic. With a mass, the m² → 0 limit (m² = 10⁻², 10⁻⁴, 10⁻⁶) converges to the value with the zero modes dropped. **The zero-mode treatment needs no free number on these complexes.**
+
+**Tetrahedron boundary (S²: 4 vertices, 6 edges, 4 faces).**
+- The second-order kernel in the edge phases is exactly −(1/16)·BᵀB, with B the face–edge incidence (flux θ_f = (Bα)_f); the residual is 4·10⁻²⁶.
+- So W − W₀ = −(1/16)·Σ_f θ_f² + O(θ³). **It is local, one term per face, with the fixed coefficient 1/16.**
+- The response of the state, S_resp = −log det′ 𝒟 = −W, is then **+(1/16)·Σ_f θ_f²**, which is positive and, at this order, (1/16)·Σ_f(2 − 2 Re H_f): a Wilson-type term.
+- Caveat: tetrahedral symmetry forces a local kernel on the fluxes of this complex, so locality here is not evidence for locality in general.
+
+**Cup and cap (S³: two tetrahedra glued along their boundary, two 3-cells added).**
+- The kernel is gauge-invariant, with three zero eigenvalues for the gauge directions. Its non-zero eigenvalues are −3/4, −9/16 and −1/4.
+- It is **not** proportional to BᵀB (whose eigenvalues are 4, 4, 4) and not tetrahedrally symmetric. For a single-edge flux it gives −5/32 per Σθ_f², and for two opposite edges −7/64.
+- Reason: with curvature, transport is path-dependent, so the choice of base vertex and of transport paths for the 3-cells (here: vertex 0, along one edge) enters 𝒟. **On the double the response is non-local and depends on that choice.** Which choice, if any, the book fixes is open.
+
+**What the result depends on.**
+- **The complex.** 1/16 on the tetrahedron boundary; non-local on the double.
+- **The transport paths to base points,** once 3-cells are present.
+- **The exterior or symmetric reading.** The determinant gives the sign above; an inverse determinant reverses it.
+- **Charges.** For a module E = ⊕_s E_s of charges r_s, abelian phases u ↦ u^{r_s} and log det factorises, so the coefficient becomes (1/16)·Σ_s r_s² on the tetrahedron boundary. So the charges enter as tr r², with the factor 2 of reading A against reading B (§9 of PR #22791). This is stated from the factorisation, not computed.
+
+**Not done.** No comparison with a measured coupling. Non-abelian holonomies were not computed. Larger complexes were not computed: those would decide locality away from the forced symmetry of the tetrahedron.

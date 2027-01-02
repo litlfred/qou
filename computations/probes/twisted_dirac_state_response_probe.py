@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Lead D of docs/audits/2027-01-02-twisted-dirac-yang-mills-gap.md (qou-vwl3).
+
+Response of the state to a U(1) connection on a finite closed cell complex:
+W = (1/2) log det'(D^2 + m^2), D = d + d^dagger the twisted Hodge-Dirac operator
+(curved-hodge-dirac-square), twisted coboundaries as in twisted-plaquette-curvature.
+Exterior reading: the trace over all states of an exterior object is det D, so W = log|det D|.
+All arithmetic in mpmath (no float).  No comparison with any measured number.
+
+Complexes: 'S2' = boundary of a tetrahedron (4 v, 6 e, 4 f);
+           'S3' = two tetrahedra glued along their boundary (cup and cap; + two 3-cells).
+"""
+import sys, itertools
+import mpmath as mp
+
+mp.mp.dps = 60
+
+V = [0, 1, 2, 3]
+E = [(a, b) for a, b in itertools.combinations(V, 2)]
+Fc = [c for c in itertools.combinations(V, 3)]
+eidx = {e: i for i, e in enumerate(E)}
+
+def phase(u, a, b):
+    """transport from b back to a along edge a-b: u[(a,b)] if a<b else conj."""
+    return u[(a, b)] if a < b else mp.conj(u[(b, a)])
+
+def edge_val(omega, u, a, b):
+    """value of the edge cochain on the oriented edge a->b, based at a."""
+    if a < b:
+        return omega[eidx[(a, b)]]
+    # stored as (b,a) based at b: reversed edge value based at a is -transport
+    return -phase(u, a, b) * omega[eidx[(b, a)]]
+
+def build(u, with_cells):
+    nV, nE, nF = len(V), len(E), len(Fc)
+    d0 = mp.matrix(nE, nV)
+    for i, (a, b) in enumerate(E):
+        d0[i, b] += u[(a, b)]
+        d0[i, a] += -1
+    d1 = mp.matrix(nF, nE)
+    for fi, (i, j, k) in enumerate(Fc):
+        cyc = [(i, j), (j, k), (k, i)]
+        T = mp.mpc(1)
+        for (p, r) in cyc:
+            # contribution T * edge_val(p->r)
+            if p < r:
+                d1[fi, eidx[(p, r)]] += T
+            else:
+                d1[fi, eidx[(r, p)]] += -T * phase(u, p, r)
+            T = T * phase(u, p, r)
+    mats = [d0, d1]
+    dims = [nV, nE, nF]
+    if with_cells:
+        # 3-cells: +[0123] and -[0123]; boundary of [0123] = [123]-[023]+[013]-[012]
+        bd = [((1, 2, 3), 1), ((0, 2, 3), -1), ((0, 1, 3), 1), ((0, 1, 2), -1)]
+        d2 = mp.matrix(2, nF)
+        for ci, s in enumerate([1, -1]):
+            for (f, o) in bd:
+                base = f[0]
+                t = phase(u, 0, base) if base != 0 else mp.mpc(1)
+                d2[ci, Fc.index(f)] += s * o * t
+        mats.append(d2)
+        dims.append(2)
+    N = sum(dims)
+    off = [sum(dims[:k]) for k in range(len(dims))]
+    D = mp.matrix(N, N)
+    for k, M in enumerate(mats):
+        for r in range(M.rows):
+            for c in range(M.cols):
+                D[off[k + 1] + r, off[k] + c] += M[r, c]
+                D[off[k] + c, off[k + 1] + r] += mp.conj(M[r, c])
+    return D, mats
+
+def eig_D2(D):
+    D2 = D * D
+    ev = mp.eighe(D2, eigvals_only=True)
+    return sorted([mp.re(x) for x in ev])
+
+def W(u, with_cells, m2=None, drop=0):
+    D, _ = build(u, with_cells)
+    ev = eig_D2(D)
+    if m2 is not None:
+        return mp.mpf(1) / 2 * mp.fsum(mp.log(x + m2) for x in ev)
+    # drop the `drop` smallest eigenvalues (the zero modes and their continuations)
+    return mp.mpf(1) / 2 * mp.fsum(mp.log(x) for x in ev[drop:])
+
+def flux(u):
+    out = []
+    for (i, j, k) in Fc:
+        H = phase(u, i, j) * phase(u, j, k) * phase(u, k, i)
+        out.append(mp.arg(H))
+    return out
+
+def config(alpha):
+    return {e: mp.exp(mp.mpc(0, 1) * alpha[n]) for n, e in enumerate(E)}
+
+def main():
+    # check curvature: d1 d0 at a non-flat connection equals (H-1) at the base vertex
+    al = [mp.mpf(k) / 7 for k in range(1, 7)]
+    u = config(al)
+    D, mats = build(u, False)
+    F = mats[1] * mats[0]
+    fl = flux(u)
+    for fi, (i, j, k) in enumerate(Fc):
+        H = mp.exp(mp.mpc(0, 1) * fl[fi])
+        err = abs(F[fi, i] - (H - 1)) + sum(abs(F[fi, c]) for c in V if c != i)
+        assert err < mp.mpf(10) ** -40, ("curvature check", fi, err)
+    print("check: d1 d0 = (H - 1) at the base vertex, all faces: OK")
+
+    flat = config([0] * 6)
+    for cells in (False, True):
+        name = "S3 (cup+cap)" if cells else "S2 (tetrahedron boundary)"
+        ev0 = eig_D2(build(flat, cells)[0])
+        nz = sum(1 for x in ev0 if abs(x) < mp.mpf(10) ** -40)
+        print(f"\n{name}: dim = {len(ev0)}, zero modes at flat connection = {nz}")
+        # direction: phase on edge (0,1) only (fluxes on faces 012 and 013), and a second direction
+        dirs = {"edge01": [1, 0, 0, 0, 0, 0], "edges01+23": [1, 0, 0, 0, 0, 1]}
+        for dn, v in dirs.items():
+            t = mp.mpf(10) ** -12
+            ut = config([t * x for x in v])
+            sumth2 = mp.fsum(x ** 2 for x in flux(ut)) / t ** 2
+            # eigenvalues that vanish at flat: track count at t
+            evt = eig_D2(build(ut, cells)[0])
+            small = [x for x in evt if x < mp.mpf(10) ** -10]
+            print(f"  direction {dn}: sum_f theta_f^2 / t^2 = {mp.nstr(sumth2, 12)}; "
+                  f"eigenvalues below 1e-10 at t: {len(small)} "
+                  f"({', '.join(mp.nstr(x / t**2, 8) for x in small)} in units of t^2)")
+            # (i) drop the nz smallest modes
+            w0 = W(flat, cells, drop=nz)
+            wt = W(ut, cells, drop=nz)
+            K_drop = (wt - w0) / (t ** 2) / sumth2
+            # (ii) mass m^2 for several m
+            Km = []
+            for m2 in [mp.mpf(10) ** -2, mp.mpf(10) ** -4, mp.mpf(10) ** -6]:
+                Km.append((m2, (W(ut, cells, m2=m2) - W(flat, cells, m2=m2)) / t ** 2 / sumth2))
+            print(f"    K (zero modes dropped)     = {mp.nstr(K_drop, 15)}")
+            for m2, k in Km:
+                print(f"    K (mass m^2 = {mp.nstr(m2, 2)}) = {mp.nstr(k, 15)}")
+
+if __name__ == "__main__":
+    main()
+
+
+def hessian(cells, drop=2):
+    """Second-order kernel of W in the six edge phases, by polarization at step t."""
+    t = mp.mpf(10) ** -12
+    flat = config([0] * 6)
+    w0 = W(flat, cells, drop=drop)
+    def q(v):
+        return (W(config([t * x for x in v]), cells, drop=drop) - w0) / t ** 2
+    n = len(E)
+    Hm = mp.matrix(n, n)
+    diag = []
+    for i in range(n):
+        ei = [1 if k == i else 0 for k in range(n)]
+        diag.append(q(ei))
+    for i in range(n):
+        Hm[i, i] = diag[i]
+        for j in range(i + 1, n):
+            eij = [1 if k in (i, j) else 0 for k in range(n)]
+            Hm[i, j] = Hm[j, i] = (q(eij) - diag[i] - diag[j]) / 2
+    return Hm
+
+
+def incidence():
+    """flux_f = sum_e B[f,e] alpha_e for small edge phases."""
+    B = mp.matrix(len(Fc), len(E))
+    for fi, (i, j, k) in enumerate(Fc):
+        for (p, r) in [(i, j), (j, k), (k, i)]:
+            if p < r:
+                B[fi, eidx[(p, r)]] += 1
+            else:
+                B[fi, eidx[(r, p)]] -= 1
+    return B
+
+
+if __name__ == "__main__" and "--hessian" in sys.argv:
+    B = incidence()
+    BtB = B.T * B
+    for cells in (False, True):
+        Hm = hessian(cells)
+        name = "S3 (cup+cap)" if cells else "S2"
+        # best fit Hm = c * BtB (least squares over entries) and residual
+        num = mp.fsum(Hm[i, j] * BtB[i, j] for i in range(6) for j in range(6))
+        den = mp.fsum(BtB[i, j] ** 2 for i in range(6) for j in range(6))
+        c = num / den
+        res = mp.sqrt(mp.fsum((Hm[i, j] - c * BtB[i, j]) ** 2 for i in range(6) for j in range(6)))
+        print(f"{name}: Hessian = c * B^T B with c = {mp.nstr(c, 15)}, residual = {mp.nstr(res, 5)}")
+        print("  Hessian rows:", [[mp.nstr(Hm[i, j], 10) for j in range(6)] for i in range(6)])
+        ev = mp.eighe(Hm, eigvals_only=True)
+        print("  Hessian eigenvalues:", [mp.nstr(x, 12) for x in sorted(ev)])
+        evB = mp.eighe(BtB, eigvals_only=True)
+        print("  B^T B eigenvalues:", [mp.nstr(x, 12) for x in sorted(evB)])
