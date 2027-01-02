@@ -15,6 +15,9 @@
   "title": "Breit--Wheeler pair production (categorical)",
   "uses": [
     "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-categorical-pair-production",
+    "papers/meqou-foundations/blocks/def-q-step",
+    "papers/meqou-standard-model/blocks/def-antiparticle",
     "papers/meqou-standard-model/blocks/def-positron-knot",
     "papers/meqou-standard-model/blocks/sec-particle-knot-notation"
   ],
@@ -31,7 +34,7 @@
   "defines": [
     "breit-wheeler-pair-production"
   ],
-  "leanRef": "qou:QOU.Archimedean.breitWheeler_channels",
+  "leanRef": "qou:QOU.Archimedean.breitWheeler_reading",
   "text": "breit-wheeler-pair-production.md",
   "leanSource": "breit-wheeler-pair-production.lean",
   "provenance": "authored"

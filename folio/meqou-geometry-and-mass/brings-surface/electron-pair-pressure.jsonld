@@ -15,6 +15,9 @@
   "title": "Задача: the interacting pressure of an electron–positron pair",
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/ex-two-photon-crystal-pressure",
+    "papers/meqou-standard-model/blocks/def-electron-knot",
+    "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production",
+    "papers/meqou-standard-model/blocks/prop-pair-inactive",
     "papers/meqou-geometry-and-mass/blocks/def-quantum-pressure",
     "papers/meqou-geometry-and-mass/blocks/prop-interacting-quantum-pressure"
   ],

@@ -1,7 +1,7 @@
 import { proof } from "../../schema/builders";
 
 export default proof({
-  label: "prf:bent-process-bijection",
+  label: "prf:pilot-wave-bijection",
   title: "Proof that bending loses nothing",
-  uses: ["prop:bent-process-bijection"],
+  uses: ["prop:pilot-wave-bijection"],
 });

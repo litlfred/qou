@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/meqou-standard-model/pair-production/bent-process-bijection",
-    "path": "folio/meqou-standard-model/pair-production/bent-process-bijection"
+    "id": "folio/meqou-standard-model/pair-production/pilot-wave-bijection",
+    "path": "folio/meqou-standard-model/pair-production/pilot-wave-bijection"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -18,7 +18,8 @@
     "papers/meqou-geometry-and-mass/blocks/def-quantum-pressure",
     "papers/meqou-standard-model/blocks/prop-crystal-photon-collision-invariant",
     "papers/meqou-geometry-and-mass/blocks/prop-relational-quantum-pressure-gradient",
-    "papers/meqou-standard-model/blocks/rem-trivial-knot-photon-interpretation"
+    "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production",
+    "papers/meqou-standard-model/blocks/prop-pair-inactive"
   ],
   "interprets": "papers/meqou-geometry-and-mass/blocks/prop-relational-quantum-pressure-gradient",
   "tags": [

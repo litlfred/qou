@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-photon-pair-hopf-link",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:photon-pair-hopf-link",
+  "kind": "remark",
+  "title": "Two photon pairs close to the electron's link",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-photon-pair-words",
+    "papers/meqou-standard-model/blocks/def-photon",
+    "papers/meqou-standard-model/blocks/def-electron-knot"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-photon-pair-words",
+  "tags": [
+    "pair-production",
+    "photon",
+    "electron",
+    "hopf-link"
+  ],
+  "text": "photon-pair-hopf-link.md",
+  "provenance": "authored"
+}

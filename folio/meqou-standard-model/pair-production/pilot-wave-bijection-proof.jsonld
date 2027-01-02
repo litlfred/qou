@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-pilot-wave-bijection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:pilot-wave-bijection",
+  "kind": "proof",
+  "title": "Proof that bending loses nothing",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-pilot-wave-bijection"
+  ],
+  "text": "pilot-wave-bijection-proof.md",
+  "provenance": "authored"
+}

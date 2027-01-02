@@ -15,9 +15,8 @@ export default chapter({
       blocks: [
         "pair-production-chapter-thread",
         "pair-production-bending-intro",
-        "bent-process",
-        "bent-process-bijection",
-        "bent-process-bijection-proof",
+        "pilot-wave-bijection",
+        "pilot-wave-bijection-proof",
       ],
     }),
     section({

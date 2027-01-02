@@ -16,12 +16,10 @@
   "uses": [
     "papers/meqou-foundations/blocks/def-vertex-operator",
     "papers/meqou-standard-model/blocks/def-photon",
-    "papers/meqou-standard-model/blocks/prop-photon-polarization"
+    "papers/meqou-standard-model/blocks/prop-photon-polarization",
+    "papers/meqou-standard-model/blocks/rem-breit-wheeler-positron-amplitude"
   ],
   "interprets": "papers/meqou-foundations/blocks/def-exceptional-divisor",
-  "cites": [
-    "references/kazhdan-lusztig1979"
-  ],
   "tags": [
     "breit-wheeler",
     "photon",

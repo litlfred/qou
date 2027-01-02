@@ -9,6 +9,6 @@ export default definition({
   },
   tags: ["category-theory", "ribbon", "pair-production", "pre-transcription"],
   defines: ["categorical-pair-production"],
-  uses: ["def:bent-process"],
+  uses: ["meqou-foundations:def:pilot-wave"],
   cites: ["abramsky-coecke2004"],
 });

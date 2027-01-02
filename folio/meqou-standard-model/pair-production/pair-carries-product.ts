@@ -8,7 +8,7 @@ export default proposition({
     validation: "leanok",
   },
   tags: ["category-theory", "ribbon", "pair-production", "pre-transcription", "key-result"],
-  uses: ["def:categorical-pair-production", "prop:bent-process-bijection"],
+  uses: ["def:categorical-pair-production", "prop:pilot-wave-bijection", "meqou-foundations:prop:pilot-waves-joined"],
   proofs: ["prf:pair-carries-product"],
   cites: ["abramsky-coecke2004"],
 });

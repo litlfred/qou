@@ -12,9 +12,11 @@
   ],
   "label": "rem:breit-wheeler-positron-amplitude",
   "kind": "remark",
-  "title": "Breit--Wheeler: the positron word has the electron amplitude",
+  "title": "Breit--Wheeler: the positron word reads what the electron word reads",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production"
+    "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production",
+    "papers/meqou-standard-model/blocks/prop-electron-reads-photon-pair",
+    "papers/meqou-standard-model/blocks/prop-pair-total-charge"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-breit-wheeler-pair-production",
   "cites": [
