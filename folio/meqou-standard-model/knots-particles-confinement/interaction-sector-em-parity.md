@@ -1,6 +1,6 @@
 This remark proves that the electromagnetic sector of the [interaction-sector taxonomy](#def:interaction-sector-taxonomy) admits no pure bar parity.
 
-At the *coupling* level the electromagnetic cell rests on the assumption that the two torus knots of genus $4$ set the coupling (:refterm[N76]{#meqou-foundations:named-choice-n76}). The quantum integer $[n]_q$ is bar-even, that is, invariant under $q \mapsto q^{-1}$, so in the bare coupling $C(q) = q\,[9]_q[10]_q$ only the exponential prefactor moves under the :refterm[bar involution]{#meqou-foundations:bar-involution}, giving the exact decomposition
+At the *coupling* level the electromagnetic cell rests on assumptions, among them that the two torus knots of genus $4$ set the coupling (:refterm[N76]{#meqou-foundations:named-choice-n76}). The quantum integer $[n]_q$ is bar-even, that is, invariant under $q \mapsto q^{-1}$, so in the bare coupling $C(q) = q\,[9]_q[10]_q$ only the exponential prefactor moves under the :refterm[bar involution]{#meqou-foundations:bar-involution}, giving the exact decomposition
 
 $$
   C(q) \pm C(q^{-1}) \;=\; (q \pm q^{-1})\,[9]_q[10]_q .

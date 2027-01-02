@@ -1,5 +1,5 @@
 **Conditional on the additive self-consistency postulate and the $[10]_q$ tree coefficient.**
-*Let $g = 4$ denote the genus of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. This is the unique Riemann surface supporting the genus-$4$ torus knots $T_{2,9}$ and $T_{3,5}$ ([list](#meqou-geometry-and-mass:prop:torus-knot-generators)). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then*
+*Let $g = 4$ denote the genus of :refterm[Bring's surface]{#meqou-foundations:brings-surface}. This is a surface of genus $4$, the smallest genus in which Seifert surfaces of $T_{2,9}$ and $T_{3,5}$ embed ([list](#meqou-geometry-and-mass:prop:torus-knot-generators)). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then*
 
 $$
   \frac{1}{\alpha_{EM}}
@@ -43,6 +43,6 @@ In the additive decomposition above, the $g = 4$ structure of Bring's surface ap
 
 | Form | Type | Residual at $q_0$ | Structural status |
 |------|------|-------------------|-------------------|
-| Bare $q[9]_q[10]_q$ | multiplicative tree | $-1.55\times 10^{-3}$ | Assumed (:refterm[N76]{#meqou-foundations:named-choice-n76}) |
+| Bare $q[9]_q[10]_q$ | multiplicative tree | $-1.55\times 10^{-3}$ | Rests on assumptions, among them :refterm[N76]{#meqou-foundations:named-choice-n76} |
 | [Conjectured Chern-Simons correction form](#rem:em-coupling-chern-simons) | multiplicative + Gram-det $\kappa$ | $-4\times 10^{-7}$ | $\kappa$ unproved |
-| **This conjecture (additive Bring zero-mode)** | $q[9]_q[10]_q + 2g/(4\pi(g-1))$ | $-4.2\times 10^{-6}$ | One Bring genus-4 quantity in each term; conditional on (i)--(iv) |
+| **This conjecture (additive Bring zero-mode)** | $q[9]_q[10]_q + 2g/(4\pi(g-1))$ | $-4.2\times 10^{-6}$ | One Bring genus-4 quantity in each term; conditional on (i)--(iv) and on :refterm[N76]{#meqou-foundations:named-choice-n76} |

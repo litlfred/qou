@@ -16,7 +16,6 @@
   "uses": [
     "papers/meqou-empirics/blocks/conj-em-coupling-bring-zero-mode",
     "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
-    "papers/meqou-standard-model/blocks/prop-force-carrier-bring-uniqueness",
     "papers/meqou-foundations/blocks/def-brings-surface"
   ],
   "cites": [

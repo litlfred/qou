@@ -169,6 +169,22 @@
         },
         "reviewed_tree": "6a703803b37023d9cfc6a1fb1f9a7af4632ac849",
         "notes": "Statement and proof unchanged: genera 1, 2, 3, strict increase, bound 4 and the enumeration are what the Lean theorem proves. Changed: one sentence under 'Consequences proved elsewhere', on embedding each surface after closing one boundary circle; it is outside the statement and not in this Lean file, which says so."
+      },
+      {
+        "field_hash": {
+          "md": "7686c147cce3",
+          "ts": "0c6f30f6a80d",
+          "lean": "5b2463de986d",
+          "lean_statement": "baf41667d2ad"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-page-editor",
+          "version": "v1"
+        },
+        "reviewed_tree": "2c040a8cc22b2d2a591c30e1b85f931ed7fa4a4a",
+        "notes": "Not independent: recorded by the author of the changed wording in #22704. An independent verdict is still to come."
       }
     ],
     "milnor-amalgamated-flow": [

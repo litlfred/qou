@@ -16,7 +16,7 @@ factor $\kappa$ set to $1$ (no Gram correction at all) at the **muon** pin
 ($-2.128\;\mathrm{ppm}$). The row above uses the derived Witten
 $\kappa \approx 1.7216$ with the tower resummed in closed form.
 
-**The correction remains conjectural.** The bare row rests on the assumption that the two torus knots of genus $4$ set the coupling (:refterm[N76]{#meqou-foundations:named-choice-n76}). The
+**The correction remains conjectural.** The bare row rests on assumptions, among them that the two torus knots of genus $4$ set the coupling (:refterm[N76]{#meqou-foundations:named-choice-n76}). The
 Chern-Simons correction is a conjecture whose Gram constant $\kappa$ rests on
 an unproved step; exact closure at this pin would need
 $\kappa \approx 1.9153$, which differs from the Witten value by $11.2\%$

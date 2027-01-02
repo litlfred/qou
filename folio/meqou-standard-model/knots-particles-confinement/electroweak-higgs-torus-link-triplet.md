@@ -24,7 +24,7 @@ independent postulates.
 
 **C1 — the selection principle.**
 
-The electroweak carriers are even-twist $2$-component torus links. Their Seifert genus $g$ lies in the window $0 < g < 4 = g(\Sigma_4)$. The Hopf link $T(2,2)$ (genus $0$) is the trivial endpoint and is excluded. That genus $4$ is excluded is part of the conjecture.
+The electroweak carriers are even-twist $2$-component torus links. Their Seifert genus $g$ lies in the window $0 < g < 4 = g(\Sigma_4)$. The Hopf link $T(2,2)$ (genus $0$) is the trivial endpoint and is excluded. That genus $4$ is excluded is part of the conjecture. Embedding in Bring's surface is not the reason: it allows genus $4$, so the Seifert surface of $T(2,10)$ would embed too.
 
 **C2 — enumeration.**
 
