@@ -49,4 +49,7 @@ rep=dict(q0=mp.nstr(q0,25),zD=mp.nstr(zD,25),W=mp.nstr(W0,25),
          W_times_zD=mp.nstr(W0*zD,25),q0_again=mp.nstr(-W0*zD,25),
          delta=mp.nstr(d0,25),zD_times_delta_over_q=mp.nstr(zD*d0/q0,25))
 print(rep); out['q0']=rep
-_awj(Path(__file__).parent/"yd-exact.witness.json", q0_stamped(out, "proton"), indent=1)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy+mpmath", q0_anchor="proton")
+_awj(Path(__file__).parent/"yd-exact.witness.json", _payload, indent=1)

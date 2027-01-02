@@ -198,6 +198,8 @@ export default chapter({
         "core-valence-koszul-hybridization-and-bond-angles-proof",
         "ice-pauling-residual",
         "ice-pauling-residual-proof",
+        "two-hydrogen-bond-factor",
+        "two-hydrogen-bond-factor-proof",
       ],
     }),
 
