@@ -428,56 +428,57 @@ theorem map_bondSum_ne_semf_neutronMatter_ring (τ : R →+* K)
 
 end OrderedRing
 
-/-! ## Field forms (corollaries of the ring forms) -/
+/-! ## Unit-ring forms (corollaries of the ring forms) -/
 
 section FieldForm
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The p–n slope commutes with a ring homomorphism out of a field.** `δ` is a second
-difference divided by two, and a ring map out of a field carries both (if `2 = 0` in `K`, both
-halves are `0`). -/
-theorem energySlope_map {L : Type*} [CommRing L] (τ : K →+* L) (epp epn enn : K) :
+/-- **The p–n slope commutes with a ring homomorphism when `2` is a unit or `0`.** `δ` is a second
+difference multiplied by `Ring.inverse 2`, and a ring map carries both. -/
+theorem energySlope_map {L : Type*} [CommRing L] (τ : K →+* L) (h2 : IsUnit (2 : K) ∨ (2 : K) = 0)
+    (epp epn enn : K) :
     τ (energySlope epp epn enn) = energySlope (τ epp) (τ epn) (τ enn) := by
   refine energySlope_map_of_half τ ?_ epp epn enn
-  by_cases h2 : (2 : K) = 0
-  · have hL : (2 : L) = 0 := by rw [← map_ofNat τ 2, h2, map_zero]
-    rw [h2, hL, Ring.inverse_zero, Ring.inverse_zero, map_zero]
-  · exact map_inverse_two_of_isUnit τ (Ne.isUnit h2)
+  rcases h2 with h2u | h20
+  · exact map_inverse_two_of_isUnit τ h2u
+  · have hL : (2 : L) = 0 := by rw [← map_ofNat τ 2, h20, map_zero]
+    rw [h20, hL, Ring.inverse_zero, Ring.inverse_zero, map_zero]
 
-/-- Over a field the offset ratio is `1/2 - δ_f/4`. -/
-theorem offsetRatio_eq_div (df : K) : offsetRatio df = 1 / 2 - df / 4 := by
-  rw [offsetRatio, Ring.inverse_eq_inv', one_div, div_eq_mul_inv]
+/-- Ring form of the offset ratio: `2⁻¹ − δ_f · 4⁻¹`. -/
+theorem offsetRatio_eq_div (df : K) : offsetRatio df = Ring.inverse 2 - df * Ring.inverse 4 := rfl
 
 /-- **The whole of class D's remaining freedom, reduced to one scalar bound.**
 The offset ratio lies in `[0, 1]` — the hypothesis of the `δ ≤ 2 ln q` cap —
 exactly when the rendered flavour split lies in `[-2, 2]`. Everything else about
 the tower has already been absorbed by `interface_affine`, which does not see
 `z`, `h`, or any order of either. -/
-theorem offsetRatio_mem_iff [LinearOrder K] [IsStrictOrderedRing K] {df : K} :
+theorem offsetRatio_mem_iff [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K] {df : K} :
     (0 ≤ offsetRatio df ∧ offsetRatio df ≤ 1) ↔ (-2 ≤ df ∧ df ≤ 2) :=
-  offsetRatio_mem_iff_ring (two_ne_zero : (2 : K) ≠ 0).isUnit
+  offsetRatio_mem_iff_ring <| by
+    have h2q : IsUnit (2 : ℚ) := (by norm_num : (2 : ℚ) ≠ 0).isUnit
+    simpa only [map_ofNat] using h2q.map (algebraMap ℚ K)
 
 /-- The convenient direction: a small positive flavour split keeps the interface
 inside the hull. The corpus's `δ_f ≈ 1.4e-3` satisfies this with three orders of
 magnitude to spare. -/
-theorem offsetRatio_mem_of_small [LinearOrder K] [IsStrictOrderedRing K] {df : K} (h0 : 0 < df)
-    (h2 : df ≤ 2) :
+theorem offsetRatio_mem_of_small [LinearOrder K] [IsStrictOrderedRing K] [Algebra ℚ K]
+    {df : K} (h0 : 0 < df) (h2df : df ≤ 2) :
     0 ≤ offsetRatio df ∧ offsetRatio df ≤ 1 :=
-  offsetRatio_mem_of_small_ring (two_ne_zero : (2 : K) ≠ 0).isUnit h0 h2
+  offsetRatio_mem_of_small_ring (by
+    have h2q : IsUnit (2 : ℚ) := (by norm_num : (2 : ℚ) ≠ 0).isUnit
+    simpa only [map_ofNat] using h2q.map (algebraMap ℚ K)) h0 h2df
 
 /-- **The price of leaving the hull, as a factor on the flavour split.** If the
-fibre-level tower renders the flavour split as `c · df₀` for a positive leading
-value `df₀`, then leaving the convex hull requires `c > 2/df₀`. With the
+fibre-level tower renders the flavour split as `c · df₀` for a positive unit leading
+value `df₀`, then leaving the convex hull requires `c > 2·df₀⁻¹`. With the
 measured `df₀ ≈ 1.4e-3` that is a correction factor above `1.4e3`: not a
 higher-order term but a replacement of the leading one. -/
-theorem flavour_factor_to_leave_hull [LinearOrder K] [IsStrictOrderedRing K] {c df₀ : K}
-    (hdf : 0 < df₀)
+theorem flavour_factor_to_leave_hull [LinearOrder K] [IsStrictOrderedRing K] (h2 : IsUnit (2 : K))
+    {c df₀ : K} (hdf : 0 < df₀) (hdfu : IsUnit df₀)
     (hout : ¬(0 ≤ offsetRatio (c * df₀) ∧ offsetRatio (c * df₀) ≤ 1)) :
-    c < -2 / df₀ ∨ 2 / df₀ < c := by
-  have := flavour_factor_to_leave_hull_ring (two_ne_zero : (2 : K) ≠ 0).isUnit hdf
-    (ne_of_gt hdf).isUnit hout
-  simpa only [Ring.inverse_eq_inv', div_eq_mul_inv, neg_mul] using this
+    c < -(2 * Ring.inverse df₀) ∨ 2 * Ring.inverse df₀ < c := by
+  simpa [neg_mul] using flavour_factor_to_leave_hull_ring h2 hdf hdfu hout
 
 /-- **Class D does not escape invariant (2).** A fibre-level pair-additive bond
 count whose rendered energies and counts are non-negative cannot reproduce the
@@ -496,11 +497,9 @@ theorem map_bondSum_ne_semf_neutronMatter [LinearOrder K] [IsStrictOrderedRing K
     {epp epn enn npp npn nnn : R} {E0 aV aA A : K}
     (hepp : 0 ≤ τ epp) (hepn : 0 ≤ τ epn) (henn : 0 ≤ τ enn)
     (hpp : 0 ≤ τ npp) (hpn : 0 ≤ τ npn) (hnn : 0 ≤ τ nnn)
-    (hE0 : 0 ≤ E0) (hA : 0 < A) (h : aV < aA) :
-    E0 * τ (bondSum epp epn enn npp npn nnn) ≠ aV * A - aA * (A * A / A) := by
-  have := map_bondSum_ne_semf_neutronMatter_ring τ hepp hepn henn hpp hpn hnn hE0 hA
-    (ne_of_gt hA).isUnit h
-  rwa [Ring.inverse_eq_inv', ← div_eq_mul_inv] at this
+    (hE0 : 0 ≤ E0) (hA : 0 < A) (hAu : IsUnit A) (h : aV < aA) :
+    E0 * τ (bondSum epp epn enn npp npn nnn) ≠ aV * A - aA * (A * A * Ring.inverse A) :=
+  map_bondSum_ne_semf_neutronMatter_ring τ hepp hepn henn hpp hpn hnn hE0 hA hAu h
 
 end FieldForm
 
@@ -511,10 +510,10 @@ checked here against a rendering that exists. Guards against the failure mode of
 AGENTS.md §"No trivial trues": the hypotheses are satisfiable and the conclusion
 is a genuine disequality. -/
 
-example : (1 : ℚ) * (RingHom.id ℚ) (bondSum 1 1 1 1 1 1) ≠ 1 * 1 - 2 * (1 * 1 / 1) :=
+example : (1 : ℚ) * (RingHom.id ℚ) (bondSum 1 1 1 1 1 1) ≠ 1 * 1 - 2 * (1 * 1 * Ring.inverse 1) :=
   map_bondSum_ne_semf_neutronMatter (RingHom.id ℚ) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num)
+    (by norm_num) isUnit_one (by norm_num)
 
 /-- The affine identity is not vacuous either: at `u = 1/2` it says the
 interface is the arithmetic mean of the like-species bonds, which is where the
