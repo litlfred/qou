@@ -98,7 +98,11 @@ if __name__ == "__main__":
                                  "ame_mean_MeV": mp.nstr(mp.fsum(a) / len(a), 4)}
         res[tag]["S2n_drop_at_magic_N"] = gaps
         print(tag, res[tag], flush=True)
-    atomic_write_json(os.path.join(HERE, "layer-vs-radial.witness.json"), {
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {
         "schema": "witness/v1", "q0Anchor": "proton",
         "description": "Production binding with layer (taxicab, oscillator closures 4,16,40,80,140) vs radial FCC placement; AME2020 comparison only.",
-        "data": res})
+        "data": res,
+    }
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine=None, q0_anchor="proton")
+    atomic_write_json(os.path.join(HERE, "layer-vs-radial.witness.json"), _payload)
