@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/rem-coupling-as-chain-response",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:coupling-as-chain-response",
+  "kind": "remark",
+  "title": "The product of nine and ten as the response of one chain",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+    "papers/meqou-geometry-and-mass/blocks/prop-chain-free-end-response",
+    "papers/meqou-geometry-and-mass/blocks/rem-shortest-curves-as-arrows"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+  "tags": [
+    "electromagnetism",
+    "named-choice",
+    "chain",
+    "genus-four"
+  ],
+  "text": "coupling-as-chain-response.md",
+  "provenance": "authored"
+}

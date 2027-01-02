@@ -1,0 +1,60 @@
+{
+  "probe": "proton_twelve_per_unit_probe",
+  "bean": "qou-b3sp",
+  "preregistration": "docs/audits/2026-12-27-proton-twelve-volume-free-premise.md",
+  "prereg_commit": "f86dc726ae",
+  "scope": "a",
+  "arithmetic": "exact (int, Fraction)",
+  "permutations": {
+    "electron": [
+      2,
+      1,
+      0
+    ],
+    "beta_Bor": [
+      0,
+      1,
+      2
+    ]
+  },
+  "rows": [
+    {
+      "unit": "crossing",
+      "n_beta_Bor": 6,
+      "n_electron": 3,
+      "c_normalised": "4",
+      "c_unnormalised": 12,
+      "hit": false,
+      "matches_prediction": true
+    },
+    {
+      "unit": "abs_writhe",
+      "n_beta_Bor": 0,
+      "n_electron": 3,
+      "c_normalised": "0",
+      "c_unnormalised": 0,
+      "hit": false,
+      "matches_prediction": true
+    },
+    {
+      "unit": "strand",
+      "n_beta_Bor": 3,
+      "n_electron": 3,
+      "c_normalised": "2",
+      "c_unnormalised": 6,
+      "hit": false,
+      "matches_prediction": true
+    },
+    {
+      "unit": "component",
+      "n_beta_Bor": 3,
+      "n_electron": 2,
+      "c_normalised": "3",
+      "c_unnormalised": 6,
+      "hit": false,
+      "matches_prediction": true
+    }
+  ],
+  "all_predictions_held": true,
+  "verdict": "null"
+}

@@ -1,5 +1,4 @@
 {
- "scriptFile": "hecke_h3_exact_fingerprint.py",
  "module": "computations/hecke_h3_exact_fingerprint.py",
  "compares": "computations/r5_full_canonical_knot_solver.chi_fingerprint (q0, 8 decimals)",
  "arithmetic": "exact integers (Laurent coefficients)",
@@ -33,5 +32,12 @@
    "same_cemetery_kills": true,
    "n_cemetery_killed": 2828
   }
- ]
+ ],
+ "scriptFile": "hecke_h3_exact_fingerprint.py",
+ "scriptHash": "0f0bcf72a177",
+ "scriptCommitSha": "40fc1c9da3b5ee7febd5711b3f66137edc6677fe",
+ "commitSha": "40fc1c9da3b5ee7febd5711b3f66137edc6677fe",
+ "engine": "python",
+ "computedAt": "2027-01-02T17:12:29.719022+00:00",
+ "durationMs": 0
 }

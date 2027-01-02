@@ -93,31 +93,49 @@ theorem delta_beta_scalar (q : ℝ) :
   fin_cases i <;> fin_cases j <;>
     simp [T_pp, T_mix, betaTransfer]
 
+/-- `4 det T_mix = −4 − (q − q⁻¹)²`, stated without a fraction. -/
+theorem four_det_T_mix (q : ℝ) : 4 * (T_mix q).det = -4 - (q - q⁻¹) ^ 2 := by
+  simp only [T_mix, betaTransfer, transferMatrixOf, det_fin_two_of]; ring
+
+/-- The step from `T_nn` to `T_mix` is the same scalar: `2 • (T_mix − T_nn) = (q − q⁻¹) • 1`. -/
+theorem delta_beta_scalar_nn (q : ℝ) :
+    (2 : ℝ) • (T_mix q - T_nn q) = (q - q⁻¹) • 1 := by
+  rw [universal_delta_beta]; exact delta_beta_scalar q
+
+/-- In any algebra, if `n • (a − b) = h • 1`, then replacing `b` by `a` inside a product
+`L * b * M` changes `n` times that product by `h • (L * M)`.  With `delta_beta_scalar` and
+`delta_beta_scalar_nn` this is the chain formula for the two decay steps. -/
+theorem chain_of_scalar {R A : Type*} [CommRing R] [Ring A] [Algebra R A] {n h : R} {a b : A}
+    (H : n • (a - b) = h • (1 : A)) (L M : A) :
+    n • (L * a * M - L * b * M) = h • (L * M) := by
+  rw [← sub_mul, ← mul_sub, ← smul_mul_assoc, ← mul_smul_comm, H, mul_smul_comm, mul_one,
+    smul_mul_assoc]
+
 /-- **Beta-decay transfer matrices** (manuscript claims (i)–(iii)).
 
-Beta decay is mediated by the `T_{3,5}` torus knot, whose insertion at the
-converting quark produces the universal `2×2` matrix-valued polynomial
-`Δ_β(q)`.  The three crossing transfer matrices `T_pp`, `T_nn`, `T_mix`
+Beta decay is modelled by inserting the torus knot `T_{3,5}`.  No relation
+between that insertion and the `2×2` matrix `Δ_β(q)` is proved.  The three crossing transfer matrices `T_pp`, `T_nn`, `T_mix`
 satisfy:
 
 * (i) `tr T_pp = q − q⁻¹`, `tr T_nn = −(q − q⁻¹)`, `tr T_mix = 0`;
 * (ii) `det T_pp = det T_nn = −1` (Hecke unimodularity, forced by the
-  eigenvalues `q · (−q⁻¹) = −1`);
+  eigenvalues `q · (−q⁻¹) = −1`), and `4 det T_mix = −4 − (q − q⁻¹)²`;
 * (iii) the two elementary decay matrices coincide,
   `T_mix − T_nn = T_pp − T_mix` (the single universal `Δ_β`);
 * (iv) `Δ_β` is the scalar matrix `½(q − q⁻¹)·𝕀`, written `2 • Δ_β = (q − q⁻¹) • 1`.
 
-All three are **derived** from the explicit entries — the lone input is
+All four are **derived** from the explicit entries — the lone input is
 the substrate parameter `q : ℝ`. -/
 -- Ref: [leitner2026] quantum-observable-universe/archimedean-universe/beta-decay-transfer-matrix.ts
 theorem beta_decay_transfer_matrix (q : ℝ) :
     ((T_pp q).trace = q - q⁻¹ ∧ (T_nn q).trace = -(q - q⁻¹) ∧
       (T_mix q).trace = 0) ∧
-    ((T_pp q).det = -1 ∧ (T_nn q).det = -1) ∧
+    ((T_pp q).det = -1 ∧ (T_nn q).det = -1 ∧
+      4 * (T_mix q).det = -4 - (q - q⁻¹) ^ 2) ∧
     (T_mix q - T_nn q = T_pp q - T_mix q) ∧
     ((2 : ℝ) • (T_pp q - T_mix q) = (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) ℝ)) :=
   ⟨⟨trace_T_pp q, trace_T_nn q, trace_T_mix q⟩,
-   ⟨det_T_pp q, det_T_nn q⟩,
+   ⟨det_T_pp q, det_T_nn q, four_det_T_mix q⟩,
    universal_delta_beta q, delta_beta_scalar q⟩
 
 end QOU.Archimedean.BetaDecayTransfer

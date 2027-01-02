@@ -1,8 +1,8 @@
 {
   "engine": "exact-integer-laurent",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T23:52:16.396161+00:00",
-  "commitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "computedAt": "2027-01-02T15:27:16.734160+00:00",
+  "commitSha": "bfec53de26bb3b976ed05d5ed9062e0f60b1c896",
   "assertions": [
     {
       "name": "bar_inversion_reshapes_ggmw_sum",
@@ -42,7 +42,7 @@
   "computation": "qbeta-5two-habiro-polynomial-match",
   "scriptFile": "qbeta_5two_habiro_polynomial_match_probe.py",
   "scriptHash": "20e87b2eae1d",
-  "scriptCommitSha": "fb61762f20282dcee25f52f6221b523ec8b79e9c",
+  "scriptCommitSha": "c618459c28b86a13a723738199f65413eaca3910",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

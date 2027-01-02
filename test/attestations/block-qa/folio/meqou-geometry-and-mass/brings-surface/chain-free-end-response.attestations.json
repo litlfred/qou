@@ -1,0 +1,31 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/chain-free-end-response",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/chain-free-end-response"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d027d7b75322",
+          "ts": "3f6d852052f1",
+          "lean": "1d53c0ace4a3",
+          "lean_statement": "16b5540dd495"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-vwl3-reader",
+          "version": "v1"
+        },
+        "reviewed_tree": "2408539d9b48cd74162394c153da679a3d22d888",
+        "severity": "minor",
+        "evidence": "Statement matches chain_response_statement (n+1 in Lean is n on the page). Every step checked by hand; the formulas checked with sympy for n = 1 to 4 with arbitrary off-diagonal entries.",
+        "notes": "First reading: warn on wording (equations missing in the statement, one unclear sentence, u_0 and v_0 undefined). Repaired and read again: pass."
+      }
+    ]
+  }
+}

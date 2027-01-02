@@ -11,4 +11,4 @@ This co-location is the Hecke-algebra face of the phenomenon that forces hyperbo
 
 **Significance for the depth correspondence**
 
-Combined with [GS-depth $\leftrightarrow$ Goncharov period-depth correspondence](#conj:gb-depth-period-correspondence), the projections $\{e_\lambda\}$ become explicit witnesses for Goncharov period classes. Under $\tau_{\mathrm{arch}}$, $e_{\lambda_K} \cdot \mathrm{Li}_2^q(z_K)$ generates the period class $[\mathrm{Vol}(K)] \in \mathcal{P}_2 / \mathcal{P}_1$ for any hyperbolic knot $K$ with dominant cell $\lambda_K$ and shape parameter $z_K$. The figure-$8$ instance evaluates as $e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)$.
+Combined with the [depth dictionary](#def:depth-dictionary), the projections $\{e_\lambda\}$ label values of step 2. The reading is that $e_{\lambda_K} \cdot \mathrm{Li}_2^q(z_K)$ has as its classical value the class $[\mathrm{Vol}(K)] \in \mathcal{P}_2 / \mathcal{P}_1$ for any hyperbolic knot $K$ with dominant cell $\lambda_K$ and shape parameter $z_K$. The figure-$8$ instance evaluates as $e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6)$.

@@ -27,7 +27,7 @@ export default remark({
     "meqou-foundations:def:frobenius-hopf-aether",
     "meqou-foundations:def:adelic-base-ring",
     "meqou-foundations:prop:crossing-energy-gap",
-    "meqou-annexes:conj:os-reflection-positivity-from-reeb",
+    "meqou-annexes:rem:thermal-field-on-space",
   ],
   cites: [
     "ashtekar1986",

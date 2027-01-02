@@ -515,6 +515,9 @@ const ORDER: Array<FileSlot | Reference> = [
   // ── Baranovsky–Ginzburg 1996 ──────────────────────────────────
   { id: "baranovsky-ginzburg1996" },
 
+  // ── Bogopolski–Sviridov 2008 ──────────────────────────────────
+  { id: "bogopolski-sviridov2008" },
+
   // ── Yekutieli 2010 ────────────────────────────────────────────
   { id: "yekutieli2010" },
 
@@ -1254,6 +1257,7 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Osterwalder–Schrader (1973): Axioms for Euclidean Green's functions I ──
   { id: "osterwalder1973" },
+  { id: "chen-junge2023" },
 
   // ── Osterwalder–Schrader (1975): Axioms for Euclidean Green's functions II ──
   { id: "osterwalder1975" },
@@ -2379,6 +2383,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "mcphail-snyder2022" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
+  { id: "waldhausen1968" },
+  { id: "aschenbrenner-friedl-wilton2015" },
   { id: "gruen2022-symmetric-r-matrix" },
   { id: "garoufalidis-le2011-nahm" },
 
@@ -2842,6 +2848,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "blanchet1998-hecke-modular" },
   { id: "cairns1951-schoenflies" },
   { id: "brown1960-schoenflies" },
+  { id: "brown1962-collar" },
   { id: "duval-kook-lee-martin-simplicial-resistance" },
   { id: "conway-torquato2006-tetrahedra" },
   { id: "gromada2020-thesis" },
@@ -3578,6 +3585,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "kadison1999" },
   { id: "jones1983" },
   { id: "lin1977" },
+  { id: "lin-zheng2006" },
+  { id: "isidro-labastida-ramallo1993" },
   { id: "vandaele1994" },
   { id: "abramsky-heunen2012" },
   { id: "podles1987" },
@@ -3637,6 +3646,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "garside1969" },
   { id: "birman-ko-lee1998" },
   { id: "dehornoy2015" },
+  { id: "dehornoy2004" },
   { id: "gaiotto-moore-neitzke2013" },
   { id: "etnyre-ghrist2000" },
   { id: "bralic1980" },
@@ -4247,6 +4257,10 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "waldschmidt2004-open-diophantine" },
   { id: "waldschmidt2006-periods" },
   { id: "wolfart-wustholz1985" },
+  { id: "wolf-gray1968" },
+  { id: "singer1960" },
+  { id: "nagy2002" },
+  { id: "fukami-ishihara1955" },
   { id: "andersen1992" },
   { id: "boe-kujawa-nakano2019" },
   { id: "gruber2023" },
@@ -4942,6 +4956,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "borcea-branden-liggett2009" },
   { id: "boros-moll2002" },
   { id: "creignou-diet2008" },
+  { id: "roy1992" },
+  { id: "goncharov-rudenko2018" },
   { id: "roy2008" },
   { id: "futer-kalfagianni-purcell2010" },
   { id: "zhu-etal2010" },
@@ -5126,6 +5142,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "bozejko-speicher1994" },
   { id: "gross-nesme-vogts-werner2012" },
   { id: "jones-lim2023" },
+  { id: "majid1998-braided-reconstruction" },
   { id: "suarez-alvarez-vivas2015" },
   { id: "przytycki1999" },
   // 2026-12-27: Lean -- Ref: keys with no entry (check-citation-keys.py), bean qou-m8gh, range t-z.

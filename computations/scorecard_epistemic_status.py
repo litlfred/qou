@@ -159,7 +159,8 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                   "proves pure N_H = 1 SM cannot reverse the -19.48% Weinberg running sign, whereas H_d-coupled kappa_d "
                                   "at zero-fit SO(10) y_b = y_t unification tan(beta) = y_t(M_Z)/y_b(M_Z) collapses m_3 3.6x to 52.818 meV "
                                   "(+5.36% vs NuFIT 6.0; Sum m_nu = 61.87 meV passing Planck and DESI 2024); conditional on SeesawTwoLoopThresholdRGQuarantinePremise"),
-    "mk_over_mpi_charged_core": ("Conditional", FLAVOR_CLOSURE_LEAN, "theorem dashen_violation_sign_threshold_iff",
+    # 2027-01-02: Conditional -> Selected. The core has one ingredient, the pair (3, 4), and that is the selected one.
+    "mk_over_mpi_charged_core": ("Selected", "docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md", "The pair (3, 4) was kept because it came closest",
                                  "strong charged-meson core sqrt([3]_q [4]_q) = 3.53675923 (-101.55 ppm vs PDG charged m_{K+-}/m_{pi+-}): "
                                  "uniquely characterized in N^2 by pair rules 1 and 2 (lowest channel [2]_q, highest channel [6]_q) and proved by the Urech/FLAG Dashen-violation sign-threshold theorem "
                                  "(FLAG 2024 eps_D = 0.73 +- 0.17 sits 63.40 sigma below eps_D^crit = 11.5087) to be the charged-meson core; "
@@ -170,7 +171,9 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "(mk_over_mpi_charged_core), the short-distance EM addend A_K2 and O(hbar_q^3) jet choice remain honestly Selected/quarantined"),
     "m_k": ("Selected", MK_AUDIT, "selected", "dependent row, not an independent test: m_K = (m_K/m_pi) x m_pi pin, so its error is the "
                     "m_K/m_pi error; inherits the selection of the short-distance EM addend A_K2"),
-    "ckm_vub_vus_framed": ("Conditional", FLAVOR_CLOSURE_LEAN, "theorem ribbon_framing_vub_strict_imag_and_leading_lift",
+    # 2027-01-02: Conditional -> Selected. The factor q0 on the 2-3 down step is one of three versions and nothing derives
+    # it; the Lean theorem only says that it raises |V_ub|. The row also uses the measured m_u, m_d, m_s.
+    "ckm_vub_vus_framed": ("Selected", "docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md", "Nothing derives the factor on the 2-3 down step",
                            "q_0-framed Bring-surface and 4-loop QCD CKM closure (zero fitted parameters, selected = none): "
                            "exact Hodge-dual skew-Cayley SU(3) lift resolves both legacy -3.41 sigma |V_ub| and -9.24% |V_us| outliers "
                            "(pure Bring 3B zero-mass: |V_us| = 0.22567 +0.97 sigma, |V_ub| = 0.003787 +0.61 sigma, J_CP -0.51 sigma; "
@@ -679,7 +682,7 @@ for _rid in ("q_beta_free_neutron", "m_n", "delta_m_np"):
     assert _old[0] == "Conditional", (_rid, _old[0])
     ROWS[_rid] = ("Selected", RULINGS, "Fifth of the five one-rule PRs",
                   "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; "
-                  "also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: "
+                  "also on def:weak-amplitude-weight-trace and def:bridge-a-factorizable-action); before that: "
                   + _old[3])
 
 # Conditional row -> the paper conjectures it rests on (owner, 2026-12-04: "condtional needs
@@ -687,33 +690,33 @@ for _rid in ("q_beta_free_neutron", "m_n", "delta_m_np"):
 # clear"). Each label must be a conj: block in the folio whose lean.ref names its class. A
 # Conditional row with no entry, or with fewer conjectures than hypotheses (NOT_YET), is shown on
 # the scorecard and dashboard as "no paper conjecture yet" for the missing part.
-# Owner card 2026-12-14 "Add both, list them on the rows": conj:bridge-a-factorizable-action on
+# Owner card 2026-12-14 "Add both, list them on the rows": def:bridge-a-factorizable-action on
 # every row computed through the Hecke/Markov tower (audit 2026-12-07-bridge-a-one-postulate.md §6,
 # Tier 1); def:weak-amplitude-weight-trace on the neutron rows.
 CONJECTURES: dict[str, list[str]] = {
-    "binding_pauli_ladder": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_pauli_ladder": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
     # binding_one_cell_edge_share left this map on 2026-12-17 (Selected; it named conj:one-cell-edge-share-rule and the production conjectures)
     # binding_turnback_bulk_share left this map on 2026-12-17 (Selected); it named: ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_light_full_bond_share": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
-    "binding_projector_bond_share": ["conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "binding_two_ended_projector_share": ["conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "binding_quartet_cell_law_h": ["conj:quartet-cell-term", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "binding_quartet_loop_law_h": ["conj:quartet-bonds-close-loop", "def:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "binding_quartet_loop_law_l2": ["conj:quartet-bonds-close-loop", "def:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "binding_quartet_cell_law_l2": ["conj:quartet-cell-term", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "binding_pauli_ladder_edge_share": ["conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "q_beta_pauli_ladder": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "binding_projector_bond_share": ["conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
+    "binding_two_ended_projector_share": ["conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
+    "binding_quartet_cell_law_h": ["conj:quartet-cell-term", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "def:bridge-a-factorizable-action"],
+    "binding_quartet_loop_law_h": ["conj:quartet-bonds-close-loop", "def:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-h", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "def:bridge-a-factorizable-action"],
+    "binding_quartet_loop_law_l2": ["conj:quartet-bonds-close-loop", "def:closes-only-on-zero-weight", "conj:bond-energy-counts-both-ends", "conj:bond-share-is-projector-trace", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "def:bridge-a-factorizable-action"],
+    "binding_quartet_cell_law_l2": ["conj:quartet-cell-term", "conj:coulomb-radius-law-l2", "conj:one-nuclear-density", "conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "def:bridge-a-factorizable-action"],
+    "binding_pauli_ladder_edge_share": ["conj:edge-share-markov-power-uncapped", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
+    "q_beta_pauli_ladder": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
+    "q_beta_pauli_pairing": ["conj:t1-interface-pairing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
     "rank_two_fermi_hop_qbeta": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:fcc-discrete-poisson-coulomb"],
     "sylvester_blob_qbeta_qalpha": ["conj:annular-blob-coulomb-and-sylvester-decay", "conj:watson-fcc-thomson-blob-coulomb"],
-    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "conj:bridge-a-factorizable-action"],
-    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    "tetrahedral_3d_simplicial": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "def:bridge-a-factorizable-action"],
+    "nuclear_rest_mass_3d": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:folded-yukawa-shell-term", "def:bridge-a-factorizable-action"],
+    "binding_min_port_budget": ["conj:per-nucleon-port-budget", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
     "kashaev_hbar_readout": ["conj:hbar-derivative-reading"],
-    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    # q_beta_free_neutron left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
-    # m_n left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
-    # delta_m_np left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "conj:bridge-a-factorizable-action"]
+    "binding_contact_budget": ["conj:bond-share-is-contact-count", "conj:strong-charge-symmetric", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "def:bridge-a-factorizable-action"],
+    # q_beta_free_neutron left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "def:bridge-a-factorizable-action"]
+    # m_n left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "def:bridge-a-factorizable-action"]
+    # delta_m_np left this map on 2027-01-01 (Selected; def:decay-energy-scale); it named: ["conj:decay-energy-scale", "conj:weak-amplitude-weight-trace", "def:bridge-a-factorizable-action"]
     # Owner tap 2026-12-04 ("Form C; Form B as its truncation"): Form B is Form C with c2 = 0
     # (formB_formC_exclusive), scored as Form C's one-loop truncation, not a separate conjecture.
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
@@ -722,7 +725,7 @@ CONJECTURES: dict[str, list[str]] = {
     # now def:muon-lepton-relation.
     # m_tau_over_m_e left this map on 2027-01-01 (Selected); it named conj:lepton-equipartition, now def:lepton-equipartition.
     "neutrino_seesaw_2loop_nh2": ["ident:bring-a4-seesaw-pmns-weinberg-lock"],
-    "ckm_vub_vus_framed": ["conj:common-scale-skew-cayley-ckm-texture"],
+    # ckm_vub_vus_framed left this map on 2027-01-02 (Selected); it named conj:common-scale-skew-cayley-ckm-texture.
     "theta_h2s": ["rem:core-valence-koszul-hybridization-and-bond-angles-comparison"],
     "delta_m_np_strong_type_b": ["ident:type-b-higgs-pole-split"],
     "m_n_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
@@ -737,8 +740,8 @@ CONJECTURES: dict[str, list[str]] = {
                     "rem:inner-gamma-w-radiative-box-beta-shift"],
     "tau_n_outer": ["ident:electroweak-vev-fixed-point", "def:weak-axial-cabibbo-cayley",
                     "rem:neutron-lifetime-weak-bridge", "rem:neutron-outer-radiative-dressing"],
-    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "conj:bridge-a-factorizable-action"],
-    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
+    "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "def:bridge-a-factorizable-action"],
+    "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "def:bridge-a-factorizable-action"],
     "dd_mirror_split_fcc": ["conj:uniform-sphere-fcc-charge"],
     "be8_wkb_width": ["conj:uniform-sphere-fcc-charge", "conj:alpha-preformation-unity"],
     # mirror_coulomb_cell_q0sq left this map on 2026-12-17 (Selected); it named: ["conj:coulomb-cell-fibre-steps"],
@@ -748,10 +751,10 @@ CONJECTURES: dict[str, list[str]] = {
     "h_lamb_derived_chain": ["conj:lamb-self-energy-real-state"],
     "h_lamb_all_orders": ["conj:lamb-self-energy-real-state"],
     "mirror_coulomb_site_sum": ["conj:site-packed-charge"],
-    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
-    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
-    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
-    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "conj:bridge-a-factorizable-action"],
+    "binding_one_density": ["conj:one-nuclear-density", "conj:site-packed-charge", "def:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral": ["conj:one-nuclear-density", "conj:site-packed-charge", "def:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral_tf": ["conj:one-nuclear-density", "conj:site-packed-charge", "def:bridge-a-factorizable-action"],
+    "binding_one_density_octahedral_tf_ladder": ["conj:one-nuclear-density", "conj:site-packed-charge", "def:bridge-a-factorizable-action"],
     "mirror_coulomb_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     # q_beta_nine_strand also rests on def:nine-strand-saddle-factorises (a choice since 2027-01-01, owner card
@@ -804,7 +807,6 @@ ROWS["beta_tm_rows"] = ("Selected", "folio/meqou-empirics/observations/beta-tran
 
 NOT_YET: dict[str, str] = {
     "neutrino_seesaw_2loop_nh2": "minimal N_H = 2 vacuum-ratio leaf SeesawTwoLoopThresholdRGQuarantinePremise (zero global instances)",
-    "mk_over_mpi_charged_core": "minimal h = 5 ladder premise A_K1 in FlavorAndKaonClosureQuarantinePremise (zero global instances)",
     "mb_twostage_sweedler": "two-stage Sweedler doublet-rung leaf in FlavorAndKaonClosureQuarantinePremise (zero global instances)",
     "vsepr": "Row-2 Coulson-Bent core-valence leaf Row3CoreValenceOrthogonalityPremise (zero global instances)",
     "mu_p_mu_n": "formal Lean leaf NucleonMagneticCurrentLeaf (Cluster2BCQEDKashaevAndStructuralDischargeBridge; one-body q-CG + Miyazawa MEC bypass proved)",

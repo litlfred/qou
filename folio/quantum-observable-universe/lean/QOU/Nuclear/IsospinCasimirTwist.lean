@@ -66,8 +66,9 @@ representation theory alone: the **Murphy product** `Φ_n = L_0 L_1 ⋯ L_n ∈ 
 
 ## Base ring (§7c)
 
-Items 1 and 3 hold over any field with `q ≠ 0` not a root of unity (the genericity Ram 4.1
-presupposes); the Wedderburn form adds `CharZero`.  Items 2 and 4 are over `ℤ`.
+Items 1 and 3 hold over any commutative ring with `q` a unit satisfying `GenericUnits q` (the
+genericity Ram 4.1 presupposes); the monotone comparison uses an ordered commutative ring.
+Items 2 and 4 are over `ℤ`.
 
 Refs: [ram1997] (3.20), Theorem 3.22; [murphy1992]; [hoefsmit1974]; [kassel2008].
 -/
@@ -104,31 +105,32 @@ variable {μ : YoungDiagram}
 
 /-- **Partial products on a seminormal block.**  `ρ_μ(L_0 ⋯ L_k)` is diagonal, with entry
 `q^{2 Σ_{j ≤ k} content(cell of j+1)}` at the tableau `T`. -/
-theorem seminormalRep_murphyProd {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+theorem seminormalRep_murphyProd {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
     ∀ k : ℕ, k ≤ n →
-      seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n k)
+      seminormalRepOf q qi hqi hq2 n hN (murphyProd K q qi n k)
         = Matrix.diagonal (fun T : StandardYoungTableau μ =>
-            q ^ (2 * ∑ j ∈ Finset.range (k + 1), cellContent (cellOf T (j + 1))))
+            GenericParameter.rzpow q (2 * ∑ j ∈ Finset.range (k + 1), cellContent (cellOf T (j + 1))))
   | 0, _ => by
-      rw [murphyProd_zero, seminormalRep_qJM q hq0 hq2 n hN 0 (Nat.zero_le _), jmDiagVal]
+      rw [murphyProd_zero, seminormalRepOf_qJM q qi hqi hq2 n hN 0 (Nat.zero_le _), jmDiagValR]
       simp
   | k + 1, hk => by
-      rw [murphyProd_succ, map_mul, seminormalRep_murphyProd q hq0 hq2 n hN k (by omega),
-        seminormalRep_qJM q hq0 hq2 n hN (k + 1) hk, jmDiagVal, Matrix.diagonal_mul_diagonal]
+      have hqu : IsUnit q := IsUnit.of_mul_eq_one qi hqi
+      rw [murphyProd_succ, map_mul, seminormalRep_murphyProd q qi hqi hq2 n hN k (by omega),
+        seminormalRepOf_qJM q qi hqi hq2 n hN (k + 1) hk, jmDiagValR, Matrix.diagonal_mul_diagonal]
       congr 1
       funext T
-      rw [← zpow_add₀ hq0, Finset.sum_range_succ (n := k + 1), mul_add]
+      rw [← GenericParameter.rzpow_add hqu, Finset.sum_range_succ (n := k + 1), mul_add]
 
 /-- **The Murphy product acts on every seminormal block by `q^{2c(μ)}`**, `c(μ)` the content
 sum of `μ`.  The diagonal of the partial product is constant at `k = n` because the values
 `1, …, n+1` sweep every cell of `μ` once (`sum_cellOf_range`). -/
-theorem seminormalRep_murphyProd_scalar {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n n)
-      = q ^ (2 * ∑ c ∈ μ.cells, cellContent c)
+theorem seminormalRep_murphyProd_scalar {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    seminormalRepOf q qi hqi hq2 n hN (murphyProd K q qi n n)
+      = GenericParameter.rzpow q (2 * ∑ c ∈ μ.cells, cellContent c)
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  rw [seminormalRep_murphyProd q hq0 hq2 n hN n le_rfl]
+  rw [seminormalRep_murphyProd q qi hqi hq2 n hN n le_rfl]
   ext T U
   by_cases h : T = U
   · subst h
@@ -142,15 +144,18 @@ end Block
 section Wedderburn
 
 /-- **The Murphy product on the Wedderburn decomposition of `H_{n+1}(q)`.**  Under
-`heckeWedderburn : H_{n+1}(q) ≃ ∏_{λ ⊢ n+1} M_{d_λ}(K)`, `Φ_n` goes to the tuple of scalars
+`heckeWedderburnOf : H_{n+1}(q) ≃ ∏_{λ ⊢ n+1} M_{d_λ}(K)`, `Φ_n` goes to the tuple of scalars
 `q^{2c(λ)}`.  Every block is covered and no weight vector is assumed. -/
-theorem heckeWedderburn_murphyProd {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (lam : Partition (n + 1)) :
-    heckeWedderburn q hq0 hq2 n (murphyProd K q q⁻¹ n n) lam
-      = q ^ (2 * ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, cellContent c) • 1 := by
-  show heckeProduct q hq0 hq2 n (murphyProd K q q⁻¹ n n) lam = _
-  rw [heckeProduct_apply]
-  exact seminormalRep_murphyProd_scalar q hq0 hq2 n (partitionShape_card_succ lam)
+theorem heckeWedderburn_murphyProd {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m))
+    (lam : Partition (n + 1)) :
+    heckeWedderburnOf q qi hqi hq2 n hsep (murphyProd K q qi n n) lam
+      = GenericParameter.rzpow q (2 * ∑ c ∈ (QOU.Mathlib.partitionShape lam).cells, cellContent c) • 1 := by
+  show heckeProductOf q qi hqi hq2 n (murphyProd K q qi n n) lam = _
+  rw [heckeProductOf_apply]
+  exact seminormalRep_murphyProd_scalar q qi hqi hq2 n (partitionShape_card_succ lam)
 
 end Wedderburn
 
@@ -201,24 +206,24 @@ theorem four_contentSum_twoRow (h : k ≤ m) :
 
 /-- **Block scalar, squared, in isospin form.**  `(q^{2c(λ)})² = q^{t(t+2)} · q^{n(n−4)}`:
 the factor `q^{t(t+2)} = q^{4T(T+1)}` carries all the dependence on the block. -/
-theorem twoRow_murphyScalar_sq {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (h : k ≤ m) :
-    (q ^ (2 * ∑ c ∈ (twoRow m k h).cells, cellContent c)) ^ 2
-      = q ^ (((m : ℤ) - k) * ((m : ℤ) - k + 2)) * q ^ (((m : ℤ) + k) * ((m : ℤ) + k - 4)) := by
-  rw [← zpow_natCast, ← zpow_mul, ← zpow_add₀ hq0]
+theorem twoRow_murphyScalar_sq {K : Type*} [CommRing K] (q : K) (hq0 : IsUnit q) (h : k ≤ m) :
+    GenericParameter.rzpow q (2 * ∑ c ∈ (twoRow m k h).cells, cellContent c) ^ 2
+      = GenericParameter.rzpow q (((m : ℤ) - k) * ((m : ℤ) - k + 2))
+          * GenericParameter.rzpow q (((m : ℤ) + k) * ((m : ℤ) + k - 4)) := by
+  rw [sq, ← GenericParameter.rzpow_add hq0, ← GenericParameter.rzpow_add hq0]
   congr 1
   have := four_contentSum_twoRow h
-  push_cast
   linear_combination this
 
 /-- **Only `T(T+1)` distinguishes blocks at the same level.**  For two two-row blocks with the
 same number of strands `m + k = m' + k'`, the squared Murphy scalars differ exactly by
 `q^{t(t+2)} / q^{t'(t'+2)}` (cleared of division). -/
-theorem twoRow_murphyScalar_ratio {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
+theorem twoRow_murphyScalar_ratio {K : Type*} [CommRing K] (q : K) (hq0 : IsUnit q)
     {m' k' : ℕ} (h : k ≤ m) (h' : k' ≤ m') (hn : m + k = m' + k') :
-    (q ^ (2 * ∑ c ∈ (twoRow m k h).cells, cellContent c)) ^ 2
-        * q ^ (((m' : ℤ) - k') * ((m' : ℤ) - k' + 2))
-      = (q ^ (2 * ∑ c ∈ (twoRow m' k' h').cells, cellContent c)) ^ 2
-        * q ^ (((m : ℤ) - k) * ((m : ℤ) - k + 2)) := by
+    GenericParameter.rzpow q (2 * ∑ c ∈ (twoRow m k h).cells, cellContent c) ^ 2
+        * GenericParameter.rzpow q (((m' : ℤ) - k') * ((m' : ℤ) - k' + 2))
+      = GenericParameter.rzpow q (2 * ∑ c ∈ (twoRow m' k' h').cells, cellContent c) ^ 2
+        * GenericParameter.rzpow q (((m : ℤ) - k) * ((m : ℤ) - k + 2)) := by
   rw [twoRow_murphyScalar_sq q hq0 h, twoRow_murphyScalar_sq q hq0 h']
   have hn' : ((m : ℤ) + k) = ((m' : ℤ) + k') := by exact_mod_cast hn
   rw [hn']
@@ -226,15 +231,16 @@ theorem twoRow_murphyScalar_ratio {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
 
 /-- **The seminormal block of `(m, k)`, assembled.**  `Φ_n` acts on it by a scalar whose square
 is `q^{t(t+2)} · q^{n(n−4)}`. -/
-theorem seminormalRep_murphyProd_twoRow {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (h : k ≤ m)
+theorem seminormalRep_murphyProd_twoRow {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (h : k ≤ m)
     (hN : (twoRow m k h).cells.card = n + 1) :
-    ∃ s : K, seminormalRep q hq0 hq2 n hN (murphyProd K q q⁻¹ n n)
+    ∃ s : K, seminormalRepOf q qi hqi hq2 n hN (murphyProd K q qi n n)
         = s • (1 : Matrix (StandardYoungTableau (twoRow m k h))
             (StandardYoungTableau (twoRow m k h)) K)
-      ∧ s ^ 2 = q ^ (((m : ℤ) - k) * ((m : ℤ) - k + 2))
-          * q ^ (((m : ℤ) + k) * ((m : ℤ) + k - 4)) :=
-  ⟨_, seminormalRep_murphyProd_scalar q hq0 hq2 n hN, twoRow_murphyScalar_sq q hq0 h⟩
+      ∧ s ^ 2 = GenericParameter.rzpow q (((m : ℤ) - k) * ((m : ℤ) - k + 2))
+          * GenericParameter.rzpow q (((m : ℤ) + k) * ((m : ℤ) + k - 4)) :=
+  ⟨_, seminormalRep_murphyProd_scalar q qi hqi hq2 n hN,
+    twoRow_murphyScalar_sq q (IsUnit.of_mul_eq_one qi hqi) h⟩
 
 /-! ### Non-vacuity at the levels in use -/
 
@@ -335,32 +341,34 @@ section BarSymBlock
 
 variable {μ : YoungDiagram}
 
-theorem seminormalRep_murphyProdInv {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+theorem seminormalRep_murphyProdInv {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
     ∀ k : ℕ, k ≤ n →
-      seminormalRep q hq0 hq2 n hN (murphyProdInv K q q⁻¹ n k)
+      seminormalRepOf q qi hqi hq2 n hN (murphyProdInv K q qi n k)
         = Matrix.diagonal (fun T : StandardYoungTableau μ =>
-            q ^ (-(2 * ∑ j ∈ Finset.range (k + 1), cellContent (cellOf T (j + 1)))))
+            GenericParameter.rzpow q (-(2 * ∑ j ∈ Finset.range (k + 1), cellContent (cellOf T (j + 1)))))
   | 0, _ => by
-      rw [murphyProdInv_zero, seminormalRep_qJMInv q hq0 hq2 n hN 0 (Nat.zero_le _), jmDiagValInv]
+      rw [murphyProdInv_zero, seminormalRepOf_qJMInv q qi hqi hq2 n hN 0 (Nat.zero_le _), jmDiagValInvR]
       simp
   | k + 1, hk => by
-      rw [murphyProdInv_succ, map_mul, seminormalRep_murphyProdInv q hq0 hq2 n hN k (by omega),
-        seminormalRep_qJMInv q hq0 hq2 n hN (k + 1) hk, jmDiagValInv, Matrix.diagonal_mul_diagonal]
+      have hqu : IsUnit q := IsUnit.of_mul_eq_one qi hqi
+      rw [murphyProdInv_succ, map_mul, seminormalRep_murphyProdInv q qi hqi hq2 n hN k (by omega),
+        seminormalRepOf_qJMInv q qi hqi hq2 n hN (k + 1) hk, jmDiagValInvR, Matrix.diagonal_mul_diagonal]
       congr 1
       funext T
-      rw [← zpow_add₀ hq0, Finset.sum_range_succ (n := k + 1)]
+      rw [← GenericParameter.rzpow_add hqu, Finset.sum_range_succ (n := k + 1)]
       congr 1
       ring
 
 /-- **`Φ + Φ⁻¹` acts on every seminormal block by `q^{2c(μ)} + q^{−2c(μ)}`.** -/
-theorem seminormalRep_barSymTwist {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) (hN : μ.cells.card = n + 1) :
-    seminormalRep q hq0 hq2 n hN (barSymTwist K q q⁻¹ n)
-      = (q ^ (2 * ∑ c ∈ μ.cells, cellContent c) + q ^ (-(2 * ∑ c ∈ μ.cells, cellContent c)))
+theorem seminormalRep_barSymTwist {K : Type*} [CommRing K] (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    seminormalRepOf q qi hqi hq2 n hN (barSymTwist K q qi n)
+      = (GenericParameter.rzpow q (2 * ∑ c ∈ μ.cells, cellContent c) +
+          GenericParameter.rzpow q (-(2 * ∑ c ∈ μ.cells, cellContent c)))
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
-  rw [barSymTwist, map_add, seminormalRep_murphyProd_scalar q hq0 hq2 n hN,
-    seminormalRep_murphyProdInv q hq0 hq2 n hN n le_rfl, add_smul]
+  rw [barSymTwist, map_add, seminormalRep_murphyProd_scalar q qi hqi hq2 n hN,
+    seminormalRep_murphyProdInv q qi hqi hq2 n hN n le_rfl, add_smul]
   congr 1
   ext T U
   by_cases h : T = U
@@ -374,28 +382,41 @@ end BarSymBlock
 
 section Monotone
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- For `q > 1`, `c ↦ q^{2c} + q^{−2c}` is strictly increasing on `c ≥ 0`. -/
-theorem barEven_strictMono (q : R) (hq : 1 < q) {c c' : ℤ} (h0 : 0 ≤ c) (hc : c < c') :
-    q ^ (2 * c) + q ^ (-(2 * c)) < q ^ (2 * c') + q ^ (-(2 * c')) := by
-  have hq0 : (0 : R) < q := lt_trans zero_lt_one hq
-  set a := q ^ (2 * c) with ha_def
-  set b := q ^ (2 * c') with hb_def
-  have ha : 1 ≤ a := one_le_zpow₀ hq.le (by omega)
-  have hab : a < b := zpow_lt_zpow_right₀ hq (by omega)
-  have hapos : 0 < a := lt_of_lt_of_le zero_lt_one ha
-  have hbpos : 0 < b := lt_trans hapos hab
-  rw [zpow_neg, zpow_neg, ← ha_def, ← hb_def]
-  have hprod : 1 < a * b := by nlinarith
-  have key : a⁻¹ - b⁻¹ = (b - a) * (a * b)⁻¹ := by
-    all_goals try simp only [QStep.stepTwo]
-    all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-    · linear_combination (b*a⁻¹*b⁻¹ - a⁻¹ + b⁻¹) * (mul_inv_cancel₀ hapos.ne')
-        + (-a*a⁻¹^2) * (mul_inv_cancel₀ hbpos.ne')
-  have hinv : (a * b)⁻¹ < 1 := inv_lt_one_of_one_lt₀ hprod
-  have hba : 0 < b - a := sub_pos.mpr hab
-  have : (b - a) * (a * b)⁻¹ < (b - a) * 1 := mul_lt_mul_of_pos_left hinv hba
+/-- For a unit `q > 1`, `c ↦ q^{2c} + q^{−2c}` is strictly increasing on `c ≥ 0`. -/
+theorem barEven_strictMono (q : R) (hu : IsUnit q) (hq : 1 < q) {c c' : ℤ} (h0 : 0 ≤ c)
+    (hc : c < c') :
+    GenericParameter.rzpow q (2 * c) + GenericParameter.rzpow q (-(2 * c)) <
+      GenericParameter.rzpow q (2 * c') + GenericParameter.rzpow q (-(2 * c')) := by
+  have h0' : 0 ≤ c' := h0.trans hc.le
+  obtain ⟨a, ha⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ 2 * c by omega)
+  obtain ⟨b, hb⟩ := Int.eq_ofNat_of_zero_le (show 0 ≤ 2 * c' by omega)
+  have hab : a < b := by omega
+  set x := GenericParameter.rzpow q (2 * c)
+  set y := GenericParameter.rzpow q (2 * c')
+  set xi := GenericParameter.rzpow q (-(2 * c))
+  set yi := GenericParameter.rzpow q (-(2 * c'))
+  have hx_eq : x = q ^ a := by
+    simp [x, ha, GenericParameter.rzpow]
+  have hy_eq : y = q ^ b := by
+    simp [y, hb, GenericParameter.rzpow]
+  have h1 : x * xi = 1 := by
+    simp only [x, xi, ← GenericParameter.rzpow_add hu, add_neg_cancel, GenericParameter.rzpow_zero]
+  have h2 : y * yi = 1 := by
+    simp only [y, yi, ← GenericParameter.rzpow_add hu, add_neg_cancel, GenericParameter.rzpow_zero]
+  have hx1 : 1 ≤ x := hx_eq ▸ one_le_pow₀ hq.le
+  have hxy : x < y := by rw [hx_eq, hy_eq]; exact pow_lt_pow_right₀ hq hab
+  have hxpos : 0 < x := lt_of_lt_of_le zero_lt_one hx1
+  have hypos : 0 < y := lt_trans hxpos hxy
+  have hxi_pos : 0 < xi := (mul_pos_iff_of_pos_left hxpos).mp (h1 ▸ one_pos)
+  have hyi_pos : 0 < yi := (mul_pos_iff_of_pos_left hypos).mp (h2 ▸ one_pos)
+  have hxi1 : xi ≤ 1 := by nlinarith
+  have hyi1 : yi < 1 := by nlinarith
+  have hlt : xi * yi < 1 := by nlinarith
+  have key : (y + yi) - (x + xi) = (y - x) * (1 - xi * yi) := by
+    linear_combination xi * h2 - yi * h1
+  have hpos : 0 < (y - x) * (1 - xi * yi) := mul_pos (sub_pos.mpr hxy) (sub_pos.mpr hlt)
   linarith
 
 variable {m k m' k' : ℕ}
@@ -419,17 +440,17 @@ theorem contentSum_twoRow_lt (h : k ≤ m) (h' : k' ≤ m') (hn : m + k = m' + k
   rw [hn'] at h4
   nlinarith
 
-/-- **The direction of the isospin dependence, without an orientation.**  For `q > 1` and
+/-- **The direction of the isospin dependence, without an orientation.**  For a unit `q > 1` and
 `n = m + k ≥ 4` strands, the scalar of `Φ + Φ⁻¹` on the two-row block of larger `T` is strictly
 larger.  Under any binding functional that falls as the trace grows (the ruled log law), the
 block of larger `T` therefore binds less. -/
-theorem twoRow_barSymTwist_strictMono (q : R) (hq : 1 < q) (h : k ≤ m) (h' : k' ≤ m')
-    (hn : m + k = m' + k') (h4 : 4 ≤ m + k) (ht : (m : ℤ) - k < (m' : ℤ) - k') :
-    q ^ (2 * ∑ c ∈ (twoRow m k h).cells, cellContent c)
-        + q ^ (-(2 * ∑ c ∈ (twoRow m k h).cells, cellContent c))
-      < q ^ (2 * ∑ c ∈ (twoRow m' k' h').cells, cellContent c)
-        + q ^ (-(2 * ∑ c ∈ (twoRow m' k' h').cells, cellContent c)) :=
-  barEven_strictMono q hq (contentSum_twoRow_nonneg h h4) (contentSum_twoRow_lt h h' hn ht)
+theorem twoRow_barSymTwist_strictMono (q : R) (hu : IsUnit q) (hq : 1 < q) (h : k ≤ m)
+    (h' : k' ≤ m') (hn : m + k = m' + k') (h4 : 4 ≤ m + k) (ht : (m : ℤ) - k < (m' : ℤ) - k') :
+    GenericParameter.rzpow q (2 * ∑ c ∈ (twoRow m k h).cells, cellContent c)
+        + GenericParameter.rzpow q (-(2 * ∑ c ∈ (twoRow m k h).cells, cellContent c))
+      < GenericParameter.rzpow q (2 * ∑ c ∈ (twoRow m' k' h').cells, cellContent c)
+        + GenericParameter.rzpow q (-(2 * ∑ c ∈ (twoRow m' k' h').cells, cellContent c)) :=
+  barEven_strictMono q hu hq (contentSum_twoRow_nonneg h h4) (contentSum_twoRow_lt h h' hn ht)
 
 /-- The threshold `n ≥ 4` is needed: at `n = 3` the `(2,1)` block (`T = 1/2`) has content sum
 `0` and `(3)` (`T = 3/2`) has `3`, both `≥ 0`, but at `n = 2` the `(1,1)` block has `−1`. -/

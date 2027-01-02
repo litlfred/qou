@@ -60,7 +60,8 @@ theorem jonesMarkovCoeff_rowLens_eq_wenzlWeight (r : ℕ) (Q : ℝ) (hQ0 : Q ≠
     (hQ1 : Q ≠ 1) (ν : YoungDiagram) :
     jonesMarkovCoeff Q (Q ^ r) ν.rowLens = QOU.SchurWeyl.wenzlWeight r Q ν := by
   unfold jonesMarkovCoeff QOU.SchurWeyl.wenzlWeight
-  rw [QOU.MathlibExt.WenzlSchurElementBridge.schurElement_eq_schurPrincipal r Q hQ0
+  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv,
+      QOU.MathlibExt.WenzlSchurElementBridge.schurElement_eq_schurPrincipal r Q hQ0
         ν.rowLens ν.rowLens_sorted.pairwise ν.pos_of_mem_rowLens,
       YoungDiagram.ofRowLens_to_rowLens_eq_self]
   congr 1
@@ -91,7 +92,9 @@ theorem sum_dim_jonesMarkovCoeff_eq_one (r : ℕ) (Q : ℝ) (hQ0 : Q ≠ 0)
           * QOU.SchurWeyl.wenzlWeight r Q ν.1 := by
     intro ν
     rw [jonesMarkovCoeff_rowLens_eq_wenzlWeight r Q hQ0 hQ1 ν.1]
+  have hgenU : ∀ m : ℕ, 0 < m → IsUnit (1 - Q ^ m) := fun m hm =>
+    (sub_ne_zero.mpr (Ne.symm (by simpa [zpow_natCast] using hgen (m : ℤ) (by exact_mod_cast hm.ne')))).isUnit
   rw [Finset.sum_congr rfl (fun ν _ => hcongr ν)]
-  exact QOU.SchurWeyl.sum_dim_wenzlWeight_eq_one Q hQ0 hgen hbr hQ1 n
+  exact QOU.SchurWeyl.sum_dim_wenzlWeight_eq_one Q hQ0.isUnit hgenU hbr.isUnit n
 
 end QOU.MathlibExt.WenzlJonesMarkovNormalisation

@@ -23,6 +23,38 @@
         },
         "reviewed_tree": "9f5b951e49d02b77e2e4403493eca4246ae35309",
         "evidence": "Second reader (separate agent, two rounds) compared page, proof page and Lean, and re-derived the argument; all findings fixed, final verdict: agree. Edge classes of the glued octahedra compared by script with the relations for seven diagrams. The step from the space to generators and relations is by hand, as the page says. After the review one link label was corrected by the writer."
+      },
+      {
+        "field_hash": {
+          "md": "2b26e1ebbb61",
+          "ts": "2ea0d2e0568a",
+          "lean": "e3d616a0226d",
+          "lean_statement": "ac2e832b4e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a7a1a18fced56784e59a5c4c333c8c6f08233b82",
+        "evidence": "Independent reader, 2027-01-02, second version of the text: the changed sentences (the sphere condition follows from the number of regions; the identification of the spaces follows from general theorems for links that are not split) agree with Gluing.link_group and Gluing.link_group_of_count. The unchanged text was compared with Gluing.link_group in the review of the first version."
+      },
+      {
+        "field_hash": {
+          "md": "2912f14cc488",
+          "ts": "2ea0d2e0568a",
+          "lean": "e3d616a0226d",
+          "lean_statement": "ac2e832b4e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6350e56444134451b3c1e9e4c7f8bbfa638c0642",
+        "evidence": "Independent reader, 2027-01-02, stronger version: one changed sentence on the identification of the spaces, no finding. The rest was compared with Gluing.link_group in earlier reviews."
       }
     ]
   }

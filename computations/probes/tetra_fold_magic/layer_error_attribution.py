@@ -193,8 +193,12 @@ if __name__ == "__main__":
     out["S2n_drop_at_magic_N"] = gaps
     print("gaps", gaps, flush=True)
     print("errors", out["mean_abs_err_pct"], flush=True)
-    atomic_write_json(os.path.join(HERE, "layer-error-attribution.witness.json"), {
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {
         "schema": "witness/v1", "q0Anchor": "proton",
         "description": "Attribution of the radial->layers binding-error change and two no-fit within-layer orderings (F1 compact, F2 Cook cylinder); AME comparison only.",
         "preregistration": "docs/audits/2026-12-04-layer-fold-error-attribution-PREREGISTRATION.md",
-        "data": out})
+        "data": out,
+    }
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine=None, q0_anchor="proton")
+    atomic_write_json(os.path.join(HERE, "layer-error-attribution.witness.json"), _payload)

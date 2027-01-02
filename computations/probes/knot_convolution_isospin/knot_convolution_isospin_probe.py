@@ -89,7 +89,8 @@ def main() -> int:
     print("\nchecks:")
     for k, v in checks.items():
         print(f"  {'PASS' if v else 'FAIL'}  {k}")
-    atomic_write_json(os.path.join(HERE, "knot-convolution-isospin.witness.json"), {
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = {
         "probe": "knot_convolution_isospin_probe", "q0Anchor": "proton", "q0": mp.nstr(q0, 50),
         "habiro_variable": "Q = q0^2",
         "ell": {k: {str(T): mp.nstr(v, 40) for T, v in d.items()} for k, d in ell.items()},
@@ -97,7 +98,10 @@ def main() -> int:
         "J3_polynomials": {k: str(p) for k, p in j3.items()},
         "l1_over_twist": {k: mp.nstr(v, 20) for k, v in k4.items()},
         "checks": checks, "comparison_only": {"twist_fraction_of_14C_need": "0.65 (#10932)"},
-        "fitted_parameters": 0})
+        "fitted_parameters": 0,
+    }
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine=None, q0_anchor="proton")
+    atomic_write_json(os.path.join(HERE, "knot-convolution-isospin.witness.json"), _payload)
     return 0 if all(checks.values()) else 1
 
 

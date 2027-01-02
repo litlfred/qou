@@ -11,7 +11,6 @@ export default proposition({
   uses: [
     "meqou-standard-model:def:confined-particle",
     "meqou-standard-model:prop:confinement-sdp",
-    "meqou-standard-model:prop:confinement-topological",
     "meqou-standard-model:def:confinement-category",
   ],
   tags: [
@@ -25,6 +24,7 @@ export default proposition({
     "local-constancy",
   ],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "The phase-boundary conjecture named in the older note is withdrawn (owner card 2027-01-02, \"Withdraw with reason (Recommended)\"); the statement no longer points to it. The program of prop:confinement-sdp is strictly feasible at every q > 1 at which its blocks are defined, so its locus has no edge. Bean qou-cpb4 stays open and asks which program was meant. Audit docs/audits/2027-01-02-volume-two-remarks-and-phase-boundaries.md." },
     {
       kind: "status",
       date: "2026-11-21",

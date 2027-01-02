@@ -115,11 +115,12 @@ noncomputable def hookProd (q : R) (lam : Partition) : R :=
 theorem qDim_eq_qFactorial_mul_inverse (q : R) (lam : Partition) :
     qDim q lam = qFactorial q lam.size * Ring.inverse (hookProd q lam) := rfl
 
-/-- **`qDim q λ = [|λ|]_q! / ∏_x [h_x]_q` over a field.** `qDim` is *defined* as the q-factorial of
-    the size over this very hook product, so the split is the definition. This is the structural fact the
-    reduction below turns on. -/
-theorem qDim_eq_qFactorial_div {F : Type*} [Field F] (q : F) (lam : Partition) :
-    qDim q lam = qFactorial q lam.size / hookProd q lam := qDim_eq_div q lam
+/-- **`qDim q λ = [|λ|]_q! / ∏_x [h_x]_q` over `ℝ`.** `qDim` is *defined* as the q-factorial of
+    the size times the inverse of this hook product, so over `ℝ` the split is `div_eq_mul_inv`.
+    Over any commutative ring `R`, use `qDim_eq_qFactorial_mul_inverse`. -/
+theorem qDim_eq_qFactorial_div (q : ℝ) (lam : Partition) :
+    qDim q lam = qFactorial q lam.size / hookProd q lam := by
+  rw [qDim_eq_qFactorial_mul_inverse, Ring.inverse_eq_inv', div_eq_mul_inv]
 
 /-! ### The general-`n` Molien sum and its normalised form -/
 

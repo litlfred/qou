@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count",
+    "path": "folio/meqou-foundations/one-strand-of-any-degree/sphere-condition-from-a-count"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6e4f166c4878",
+          "ts": "d8970c5a1cfa",
+          "lean": "9e92d1d0e30b",
+          "lean_statement": "dab99585b984"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "a7a1a18fced56784e59a5c4c333c8c6f08233b82",
+        "evidence": "Independent reader, two rounds, 2027-01-02: compared statement and proof with Gluing.link_group_of_count, meridian_down, meridian_up, path_left. First round found one wrong proof step (the arc from below to above), a missing hypothesis in the use of the Kneser conjecture, and unclear marks of what is by hand; all fixed and confirmed in the second round. By hand, and so marked: Euler's formula, the vertex surfaces, and the identification of the spaces through cited theorems. Waldhausen, Heil, Stallings and Perelman were not opened; Aschenbrenner, Friedl and Wilton was read."
+      },
+      {
+        "field_hash": {
+          "md": "25dbf195e10f",
+          "ts": "d8970c5a1cfa",
+          "lean": "9e92d1d0e30b",
+          "lean_statement": "dab99585b984"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6350e56444134451b3c1e9e4c7f8bbfa638c0642",
+        "evidence": "Independent reader, 2027-01-02, stronger version: the statement and its Lean are unchanged. The argument by hand for split links was checked step by step against the survey of Aschenbrenner, Friedl and Wilton; correct after three rewordings (longitude with linking number zero, Hopf link, form of Waldhausen's theorem), made as suggested. Originals of Waldhausen, Heil and Stallings were not read."
+      }
+    ]
+  }
+}

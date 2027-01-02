@@ -468,6 +468,8 @@ def main() -> int:
         "checks_total": len(results),
         "status": "identity exact and new; sharpness of the 3/4 exponent remains OPEN",
     }
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(payload, script_path=__file__, engine=None, q0_anchor="proton")
     out = os.path.join(_COMPUTATIONS, "rev-beta-coordinate-identity.witness.json")
     atomic_write_json(out, json.loads(json.dumps(payload, sort_keys=True, default=_mpf_strict_json_default)), indent=2, ensure_ascii=True)
     print(f"witness -> {out}")

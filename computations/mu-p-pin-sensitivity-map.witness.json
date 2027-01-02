@@ -2,8 +2,8 @@
   "schema": "witness/v1",
   "witness": {
     "id": "mu-p-pin-sensitivity-map",
-    "scriptHash": "a1c3fa5d05be",
-    "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+    "scriptHash": "4936fe578731",
+    "scriptCommitSha": "d9e10082051a4f1a49553d59dc70162871da25e4",
     "producer": "computations/mu_p_pin_sensitivity_map.py",
     "description": "Relative pin-sensitivity S(O)=dlogO/dlogq of the canonical mass chain. Localizes the 11.5 ppb μ–p tension in the absolute muon anchor ℏ_q²; F_Bor/W_λ/mass-ratios are pin-robust."
   },
@@ -202,12 +202,17 @@
       ]
     }
   },
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
+  },
   "scriptFile": "mu_p_pin_sensitivity_map.py",
-  "scriptHash": "a1c3fa5d05be",
-  "scriptCommitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
-  "commitSha": "4593a8036b51f3f95ec02bac9bd3c996f9d0ec44",
+  "scriptHash": "4936fe578731",
+  "scriptCommitSha": "d9e10082051a4f1a49553d59dc70162871da25e4",
+  "commitSha": "d9e10082051a4f1a49553d59dc70162871da25e4",
   "engine": "python",
-  "computedAt": "2026-12-22T23:47:07.234723+00:00",
+  "computedAt": "2027-01-02T19:08:03.121332+00:00",
   "durationMs": 0,
-  "q0Anchor": "ambiguous"
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "deliberately evaluates the canonical mass chain at BOTH proton and muon q0 pins to map the 11.5 ppb mu-p pin sensitivity S(O) = d(log O)/d(log q0)"
 }

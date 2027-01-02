@@ -24,5 +24,20 @@ export default prose({
       date: "2027-01-01",
       body: "Bean qou-nurv: added the sentence on the two versions of the seesaw scale (43.56 meV and 40.61 meV with running), both excluded. Values from the f3-f6-neutrino-mass-scale-triad and neutrino-juno-comparison witnesses.",
     },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "Owner card tap by Carl 2027-01-02 16:20:40Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMBdByyRgJugfkiWMmNmpxPr), verbatim option \"Name it free, show both\" on \"The neutrino octant sign is proved free; how should the pages read?\" (consequence: \"Both octant branches stay; pages say the sign is proved free and not a convention. No number moves.\"). The page now says the octant sign epsilon_23 is free (Lean QOU.StandardModel.NeutrinoOctantSign.octant_free) and not a sign convention (stepInv23_trimaximal); the framing k_e was still chosen by the reactor angle. Audit docs/audits/2027-01-02-neutrino-octant-sign.md. No number changed.",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "Owner card tap by Carl 2027-01-02 16:52:48Z (decision cmsg_01CLiYvjTLE97k3bqmy2GDQMSF6em6eRMW7FkMma5dnnDX), verbatim option \"PR: Lean, note, and show all 12\": the charged-lepton framing and the multiple of the second step are free (Lean QOU.StandardModel.NeutrinoFramingFree), so the page shows all twelve versions with |k| <= 1 and no longer two picked by the reactor angle. Table from computations/standard_model/neutrino-framing-versions.witness.json. Audit docs/audits/2027-01-02-neutrino-framing-choice.md.",
+    },
+    {
+      kind: "status",
+      date: "2027-01-02",
+      body: "The seesaw exponent 14 is named as one of eight versions. Table: computations/standard_model/every-version-quark-seesaw-kaon.witness.json. Note: docs/audits/2027-01-02-every-version-quark-seesaw-kaon.md.",
+    },
   ],
 });

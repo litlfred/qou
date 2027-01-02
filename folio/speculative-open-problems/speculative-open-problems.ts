@@ -61,6 +61,7 @@ export default paper({
     chapterRef({ dir: "solitons-framing" }),
     chapterRef({ dir: "confinement-phases" }),
     chapterRef({ dir: "nuclear-questions" }),
+    chapterRef({ dir: "dark-sector-questions" }),
     chapterRef({ dir: "genus-two-quintic" }),
     chapterRef({ dir: "cross-problem-unification" }),
   ],

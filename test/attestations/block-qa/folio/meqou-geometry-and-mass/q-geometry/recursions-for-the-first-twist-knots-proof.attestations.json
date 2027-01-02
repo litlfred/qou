@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof",
+    "path": "folio/meqou-geometry-and-mass/q-geometry/recursions-for-the-first-twist-knots-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c8e63b76e177",
+          "ts": "65dfdea8ee42",
+          "lean": "43c7e81eedb3",
+          "lean_statement": "b99c443cfeb9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "1ba52da761b007ee45bd91af15602cc293f7f1db",
+        "evidence": "An independent review agent compared the recursions with coloredJones61_recursion, fiveTwoOperator_annihilates, figureEightOperator_annihilates and trefoilOperator_annihilates, and item 2 with the four theorems *_specializes, and found them the same after the sign and unit changes that the note lists. For the trefoil the Lean is over a field and for the mirror image; the page and the note say so. It recomputed the four recursions for N up to 8 with exact numbers, item 2, and the written certificates for 3_1 and 4_1. It read the certificates for 5_2 and 6_1 in the Lean and did not recompute them. A second script reads the formulas back from the page and compares them with the Lean definitions. The agent asked for a fuller credit to Garoufalidis and Sun, for the limits of the trefoil proof, and for the exact product in the certificates. These corrections were applied and were not re-reviewed. No Lean build was run; the Lean files are unchanged."
+      }
+    ]
+  }
+}

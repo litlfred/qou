@@ -1,12 +1,18 @@
 """PREREGISTRATION-closable-cells.md: n_cl(Z,N) by exact integer 4-set packing; rows CL (spin x mod 2) and CL' (y mod 2)."""
 from decimal import Decimal
 import json, os, sys
-from statistics import median
 import mpmath as mp
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, "..", ".."))
 import tetrahedral_3d_simplicial_binding as T
 from qou_substrate.constants import q_at
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
+
+
+def _median(xs):
+    s = sorted(xs)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
 pts = T.build_fcc_shell_ordering(310)
 tets_cache = {}
 def tets(a):
@@ -113,7 +119,7 @@ def main():
             todo = sorted({(r["Z"], r["N"]) for r in c["rows"]}, key=lambda t: -(t[0] + t[1]))
             with Pool(int(os.environ.get("NPROC", "4"))) as pool:
                 res = pool.map(_both, todo, chunksize=4)
-            json.dump(res, open(CK, "w"), default=_mpf_strict_json_default)
+            atomic_write_json(CK, res, indent=None, ensure_ascii=True, default=_mpf_strict_json_default)
             cnt = {(a, b): (x, y) for a, b, x, y in res}
         for r in c["rows"]:
             Z, N = r["Z"], r["N"]; A = Z + N; d = abs(N - Z); nq = min(Z // 2, N // 2)
@@ -125,13 +131,13 @@ def main():
             vals = {"QL-L2": base + nq * cell, "CL": base + ncx * cell, "CL'": base + ncy * cell}
             for g, fn in groups.items():
                 if fn(A, d):
-                    for a, Bv in vals.items(): E[g][a].append(float(100 * (Bv - Ba) / Ba))
-        out = {g: {a: {"n": len(v), "mean_abs_pct": sum(abs(x) for x in v) / len(v), "median_signed_pct": median(v)} for a, v in E[g].items()} for g in groups}
+                    for a, Bv in vals.items(): E[g][a].append(100 * (Bv - Ba) / Ba)
+        out = {g: {a: {"n": len(v), "mean_abs_pct": sum(abs(x) for x in v) / len(v), "median_signed_pct": _median(v)} for a, v in E[g].items()} for g in groups}
         out["pred1_violations"] = viol
         out["pred1"] = not viol
-        out["pred2"] = out["light A<=20"]["CL"]["mean_abs_pct"] < float(Decimal("13.99"))
+        out["pred2"] = out["light A<=20"]["CL"]["mean_abs_pct"] < mp.mpf("13.99")
         out["pred3"] = out["light |N-Z|>=5"]["CL"]["median_signed_pct"] > 10
-        out["pred4"] = abs(out["all"]["CL"]["mean_abs_pct"] - float(Decimal("2.008"))) <= 1
+        out["pred4"] = abs(out["all"]["CL"]["mean_abs_pct"] - mp.mpf("2.008")) <= 1
         out["counts"] = counts
         from qou_substrate.constants import q_at as _q_at_stamp
         out["q0Anchor"] = "proton"
@@ -142,8 +148,8 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "closable-cells.witness.json"), "w"), indent=0, default=_mpf_strict_json_default)
-        for g in groups: print(g, {a: (round(v["mean_abs_pct"], 2), round(v["median_signed_pct"], 2)) for a, v in out[g].items()})
+        atomic_write_json(os.path.join(H, "closable-cells.witness.json"), _str_f64(out), indent=0, ensure_ascii=True, default=_mpf_strict_json_default)
+        for g in groups: print(g, {a: (mp.nstr(v["mean_abs_pct"], 4), mp.nstr(v["median_signed_pct"], 4)) for a, v in out[g].items()})
         print({k: out[k] for k in ("pred1", "pred2", "pred3", "pred4")}, "viol", viol[:5])
         short = [x for x in counts if x[3] < x[2]]
         print("nuclides with n_cl < n_q (x):", len(short), short[:15])

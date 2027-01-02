@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "waldhausen1968",
+  "type": "article-journal",
+  "title": "On irreducible 3-manifolds which are sufficiently large",
+  "author": [
+    {
+      "family": "Waldhausen",
+      "given": "Friedhelm"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1968
+      ]
+    ]
+  },
+  "container-title": "Annals of Mathematics",
+  "volume": "87",
+  "page": "56-88",
+  "note": "Homeomorphism theorem for irreducible manifolds with incompressible boundary. Statement used in the form of Aschenbrenner, Friedl and Wilton, Theorem 2.4(3), who refer to Corollary 7.5; the original was not read."
+}

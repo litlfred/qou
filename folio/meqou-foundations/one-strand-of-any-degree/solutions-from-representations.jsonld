@@ -12,7 +12,7 @@
   ],
   "label": "thm:solutions-from-representations",
   "kind": "theorem",
-  "title": "Representations with transvections as meridians solve the equations of any degree",
+  "title": "Representations with pseudo-reflections as meridians solve the equations of any degree",
   "uses": [
     "papers/meqou-foundations/blocks/thm-link-diagram-of-degree-k"
   ],
@@ -22,7 +22,8 @@
   "cites": [
     "references/cho2014-existence",
     "references/inoue-kabaya2010",
-    "references/garoufalidis-thurston-zickert2011"
+    "references/garoufalidis-thurston-zickert2011",
+    "references/yoon2018-potential"
   ],
   "tags": [
     "nahm-equation",

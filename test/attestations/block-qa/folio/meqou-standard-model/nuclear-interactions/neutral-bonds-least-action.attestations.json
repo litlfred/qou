@@ -23,6 +23,22 @@
         },
         "reviewed_tree": "e75a7ed74b990c9878bdae4bbc58b5cb1410537c",
         "evidence": "Independent review in two passes (2027-01-02); findings applied, the last wording fixes not reviewed again. Items 1 and 2: neutral_bonds_of_least_crossings, moved_lt_two_mul_cost_of_not_neutral. Item 3: circle_flux, circle_cost (the ten swaps by hand). Item 4: swaps_weigh_most, swaps_weigh_least, weight_lt_one_iff. In the text only: m - c is the least number of crossings, and the odd case."
+      },
+      {
+        "field_hash": {
+          "md": "9fcfab87e47f",
+          "ts": "eb807d4dc126",
+          "lean": "9ed59ef73083",
+          "lean_statement": "618c001d2ced"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8e02d34607975c74e9ff238aceea3ac4e027dc21",
+        "evidence": "Statement items 1 to 4 and proof unchanged since the last pass. Only the third entry of 'What is not claimed' was reworded to follow the changed definition of the q-ILP; it has no Lean counterpart and claims none."
       }
     ]
   }
