@@ -419,6 +419,22 @@
         },
         "reviewed_tree": "dba586be0535a65ef01cf9ef7b8b94d01d59b9ce",
         "evidence": "PR #22366 Move-don-t-copy: verified narrative-Lean match on moved Vol 0 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "73c8380888fb",
+          "ts": "d7a8c0f8fcb3",
+          "lean": "1cdeeb0569bb",
+          "lean_statement": "d22355898d11"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "003e817a9acbe8caf1ac48b6692494f4ac888ac4",
+        "evidence": "Renewed 2027-01-02: one sentence of a remark after the statement changed (the Habiro evaluation does not exist for all braids, prop:no-nonzero-habiro-dilogarithm). Statement, proof and Lean are unchanged since the previous pass and were not reviewed again in full; the changed sentence was read by an independent review agent."
       }
     ],
     "proof-rater-strategy-clarity": [

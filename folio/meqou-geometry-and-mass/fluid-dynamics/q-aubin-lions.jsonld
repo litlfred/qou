@@ -16,7 +16,8 @@
   "uses": [
     "papers/meqou-geometry-and-mass/blocks/prop-quantum-peter-weyl",
     "papers/meqou-geometry-and-mass/blocks/prop-quantum-peter-weyl-casimir",
-    "papers/meqou-geometry-and-mass/blocks/conj-ns-counterexample"
+    "papers/meqou-geometry-and-mass/blocks/conj-ns-counterexample",
+    "papers/meqou-geometry-and-mass/blocks/prop-rough-shear-flow"
   ],
   "tags": [
     "aubin-lions",

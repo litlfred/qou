@@ -366,6 +366,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "vaksman-korogodsky-1989" },
 
   // ── Koelink 1994 — E_q(2) and the Hahn–Exton q-Bessel function ──
+  { id: "koike1989" },
   { id: "koelink1994" },
 
   // ── Koelink–Swarttouw 1994 — q-Bessel zeros, q-Hankel transform ──
@@ -2348,6 +2349,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "cho2013-optimistic" },
   { id: "cho-murakami2015" },
   { id: "yoon2018-potential" },
+  { id: "gruen2022-symmetric-r-matrix" },
   { id: "garoufalidis-le2011-nahm" },
 
   { id: "murakami-y2022" },
@@ -2425,6 +2427,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   { id: "futer-gueritaud-angled" },
 
+  { id: "marche2024-two-bridge-volume" },
+
   { id: "finkelstein2008" },
 
   { id: "bieliavsky" },
@@ -2479,6 +2483,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "reshetikhin-turaev1990" },
 
   { id: "turaev1988" },
+  { id: "turaev1988-solid-torus" },
+  { id: "hoste-kidwell1990" },
+  { id: "turaev1990-operator-invariants" },
+  { id: "ariki1994-semisimplicity" },
+  { id: "ariki-koike1994" },
+  { id: "morton-hadji2002" },
 
   { id: "faddeev-kashaev-volkov2000" },
 
@@ -2492,9 +2502,13 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "polyak1997" },
   { id: "rayleigh1879" },
   { id: "riley2021-nicer" },
+  { id: "miller2021-nicer" },
   { id: "ring1996" },
   { id: "riska1989" },
   { id: "rocamaza2013" },
+  { id: "rocamaza2015" },
+  { id: "danos1958" },
+  { id: "okamoto1958" },
   { id: "sachs1947" },
   { id: "sagawa2007" },
   { id: "scheerbaum1976" },
@@ -3984,6 +3998,11 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "birman-menasco1993-iii" },
   { id: "ohtsuki2002problems" },
   { id: "halverson1995" },
+  { id: "dipper-doty-stoll2013" },
+  { id: "dipper-doty-stoll2014" },
+  { id: "halverson1996" },
+  { id: "benkart-et-al1994" },
+  { id: "kosuda-murakami1993" },
   { id: "kim-kusner1993" },
   { id: "pemantle-wilson-melczer2024" },
   { id: "boden-shimoda2023" },
@@ -4114,6 +4133,8 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "litlfred-mathlib4" },
   { id: "lawrence1990" },
   { id: "krammer2002" },
+  { id: "lvovski2019" },
+  { id: "landi-pagani-reina2006" },
   { id: "habegger-lin1990" },
   { id: "shum1994" },
   { id: "muger2003" },
@@ -5052,6 +5073,7 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "adhikari2021-prex2" },
   { id: "adhikari2022-crex" },
   { id: "abbott2018-gw170817" },
+  { id: "abbott2019-gw170817-properties" },
   { id: "sneden2008-rprocess" },
   { id: "kimura2003" },
   { id: "schur1911" },

@@ -4,7 +4,7 @@
 | $6_1$ | 1 | yes | ✓ | **proven** [ohtsuki-yokota-6crossings] (§3) |
 | $6_2$ | 2 | yes | ✓ | **proven** [ohtsuki-yokota-6crossings] (§4) |
 | $6_3$ | 2 | yes | ✓ | **proven** [ohtsuki-yokota-6crossings] (§5) |
-| $7_*$ knots | 2 | most | ✓ | open |
+| $7_2, \dots, 7_7$ | 1, 2 | yes | ✓ | **proven** [ohtsuki2017-seven-crossings] |
 | $8_*$ knots up through $g \leq 4$ | 2-3 | most | ✓ | open |
 
 Each proven entry is an asymptotic-expansion theorem for the Kashaev invariant,

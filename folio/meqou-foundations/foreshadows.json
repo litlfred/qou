@@ -203,7 +203,7 @@
         "tbl:shell-transition-knot-table3-data"
       ]
     },
-    "conj:three-calibration-inputs": {
+    "rem:three-calibration-inputs": {
       "derived": [
         "rem:three-calibration-inputs-context"
       ],
@@ -1029,11 +1029,11 @@
     },
     "prop:habiro-tail-cyclotomic-iff-n-le-5": {
       "derived": [
-        "conj:cyclotomic-boundary-at-keystone"
+        "rem:cyclotomic-boundary-at-keystone"
       ],
       "declared": [],
       "effective": [
-        "conj:cyclotomic-boundary-at-keystone"
+        "rem:cyclotomic-boundary-at-keystone"
       ]
     },
     "prop:hoefsmit-is-surreal-construction": {
@@ -1352,7 +1352,7 @@
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
         "def:decay-energy-scale",
-        "conj:deuteron-counit-skein-binding",
+        "def:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
@@ -1363,7 +1363,7 @@
         "rem:nine-strand-hopf-quantum",
         "def:nine-strand-saddle-factorises",
         "def:pauli-ladder-fermi-spacing",
-        "conj:ruled-trace-deuteron-bond",
+        "def:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
@@ -1375,7 +1375,7 @@
         "conj:alpha-em-two-loop-bloch-schwinger",
         "conj:bond-share-is-contact-count",
         "def:decay-energy-scale",
-        "conj:deuteron-counit-skein-binding",
+        "def:deuteron-counit-skein-binding",
         "ident:electroweak-vev-fixed-point",
         "conj:folded-yukawa-shell-term",
         "def:linear-spectral-measure",
@@ -1386,7 +1386,7 @@
         "rem:nine-strand-hopf-quantum",
         "def:nine-strand-saddle-factorises",
         "def:pauli-ladder-fermi-spacing",
-        "conj:ruled-trace-deuteron-bond",
+        "def:ruled-trace-deuteron-bond",
         "conj:strong-charge-symmetric",
         "conj:t1-interface-pairing",
         "conj:three-strand-port-cap",
@@ -1488,7 +1488,7 @@
     "prose:intro-model-and-measurement": {
       "derived": [
         "rem:calibration-cohomology-alignment",
-        "conj:three-calibration-inputs",
+        "rem:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
         "rem:spacetime-length-distance-layers",
@@ -1497,7 +1497,7 @@
       "declared": [],
       "effective": [
         "rem:calibration-cohomology-alignment",
-        "conj:three-calibration-inputs",
+        "rem:three-calibration-inputs",
         "def:three-calibration-discipline",
         "rem:epistemic-status-of-calibrations",
         "rem:spacetime-length-distance-layers",

@@ -13,12 +13,12 @@ From $q$ and $\mu_0$, the following are determined:
 3. **Trace ratio**: $\prod_i |\hat{V}_i^{\mathrm{par}} / \hat{V}_i^{\mathrm{dau}}|^2$, which is not the matrix element.
 4. **Sensitivity**: $\partial \ln \Gamma / \partial \ln q \approx 48$.
 5. **Self-deformation**: $\Delta q_{\mathrm{eff}} = (A-1)/A^2 \cdot \hbar_q^2$.
-6. **Deuteron binding**: not computed in this block; see [deuteron counit skein binding](#conj:deuteron-counit-skein-binding).
+6. **Deuteron binding**: not computed in this block; see [deuteron counit skein binding](#def:deuteron-counit-skein-binding).
 7. **Parity violation**: Automatic for $q \neq 1$.
 
 **Open computations**
 
-1. **Weak scale crossing count $N_v$.** $N_v := 3v/m_e$, with target $v \approx 246$ GeV; open ([leading-order derivation](#conj:n-v-leading-order-derivation)).
+1. **Weak scale crossing count $N_v$.** $N_v := 3v/m_e$, with target $v \approx 246$ GeV; open ([a selected closed form](#rem:n-v-leading-order-derivation)).
 2. **$Q$-values for $A > 4$.** Open. The degeneracy factors used in Table 5 are fixed constants evaluated at an auxiliary parameter, not at the Markov parameter ([$Q$-value observation](#rem:qvalue-observation)).
 3. **Axial coupling $g_A$.** Not derived. The value $g_A(q_0) \approx 1.277$
    carries the imported naive-quark-model factor $5/3$ and a colour average

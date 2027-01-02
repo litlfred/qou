@@ -283,6 +283,22 @@
         },
         "reviewed_tree": "a8f957ed08c7dbaf49451bac480cb462ed7f9d20",
         "notes": "Standard words restored after a qou-x2v3 wave. Compared word by word with the version before the wave, whose agreement review passed: only punctuation differs (dashes to parentheses, colon or comma). Statement, hypotheses and proof steps are those of that version, and the Lean is untouched, so the earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "43628e228cb9",
+          "ts": "5cc9de2becc7",
+          "lean": "3270bb60c50f",
+          "lean_statement": "e2da6098620f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "6429b5517a9ca2449b93c8aae9127e8eba7f828f",
+        "evidence": "Renewed 2027-01-02: only the text and label of one link changed (the many-body binding series is now rem:binding-manybody-eq-jet-filtration, a reading). Statement, hypotheses, proof and Lean are unchanged since the previous pass and were not reviewed again."
       }
     ],
     "proof-rater-strategy-clarity": [

@@ -450,8 +450,11 @@
  },
  "q0Anchor": "independent",
  "q0AnchorReason": "ball-radius geometry; reads no q0 anchor",
- "engine": "python",
- "computedAt": "2027-01-02T01:05:33.310287+00:00",
- "scriptHash": "1bbf0a1ac4b0",
- "commitSha": "0abeb4a7ea6ab4d88ed8e2dce6fe263d1ccfe009"
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:23:33.435181+00:00",
+ "scriptHash": "5ef38032b628",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

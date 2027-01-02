@@ -15,6 +15,7 @@ export default conjecture({
   ],
   tags: ["turbulence", "kolmogorov", "energy-cascade", "fluid-dynamics", "prediction"],
   authorNotes: [
+    { kind: "status", date: "2027-01-02", body: "Owner card 2027-01-02 10:12Z, option \"Correct all ten, open the PR\". The conjecture is now the spectrum alone; its consequences are items of prop:critical-exponent. The claim that the gap prevents the onset of turbulence had no support and is removed. Old wording: fsh-guts/retired-blocks/fluid-gravity-2027-01-02." },
     {
       kind: "status",
       date: "2026-08-14",

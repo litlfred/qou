@@ -253,7 +253,7 @@ def main() -> int:
         )
         .add_assertion(
             name="zero_nontrivial_substrate_combinations_within_one_percent",
-            computed=float(n_sub_one_pct),
+            computed=n_sub_one_pct,
             expected=0.0,
             tolerance=0.5,
             unit=(
@@ -274,8 +274,8 @@ def main() -> int:
     out = builder.save()
     print(f"\nWitness: {out}")
     print()
-    print(f"Substrate q = {float(q):.10f}")
-    print(f"Target π²/720 = {float(pi_sq_720):.8e}")
+    print(f"Substrate q = {mp.nstr(q, 11)}")
+    print(f"Target π²/720 = {mp.nstr(pi_sq_720, 9)}")
     print(f"Primitives in search: {len(primitives)}")
     print(f"All within-2% matches found: {len(matches)}")
     print(f"Non-trivial matches: {len(nontrivial_matches)}")

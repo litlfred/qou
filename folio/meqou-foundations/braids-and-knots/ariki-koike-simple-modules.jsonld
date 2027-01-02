@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-ariki-koike-simple-modules",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:ariki-koike-simple-modules",
+  "kind": "proposition",
+  "title": "The simple modules of the Ariki–Koike algebra",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-ariki-koike-algebra-basis",
+    "papers/meqou-foundations/blocks/prop-hecke-separable-quantum-integers"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-ariki-koike-simple-modules"
+  ],
+  "cites": [
+    "references/hoefsmit1974",
+    "references/ariki-koike1994",
+    "references/halverson_ram_1998",
+    "references/ariki1994-semisimplicity"
+  ],
+  "tags": [
+    "ariki-koike-algebra",
+    "seminormal-form",
+    "young-tableaux",
+    "simple-module"
+  ],
+  "leanRef": "qou:ArikiKoike.halverson_ram_theorem_2_4",
+  "text": "ariki-koike-simple-modules.md",
+  "provenance": "authored"
+}

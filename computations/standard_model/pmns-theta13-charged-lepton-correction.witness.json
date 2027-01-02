@@ -1,5 +1,4 @@
 {
- "scriptFile": "pmns_theta13_charged_lepton_correction_probe.py",
  "arms": {
   "a_gj": {
    "sin2_theta13": "0.00233123425458254",
@@ -11,6 +10,11 @@
    "theta12e": "0.0695999105544394"
   }
  },
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "computedAt": "2027-01-02T09:39:37.994302+00:00",
+ "durationMs": 0,
+ "engine": "mpmath",
+ "engineVersion": "mpmath 1.4.1",
  "inputs": {
   "Vol41": "2.02988321281930725",
   "hbar_q": "0.099081716044258507839",
@@ -20,5 +24,8 @@
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P7",
  "q0": "1.10997858275138080759166909561",
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptFile": "pmns_theta13_charged_lepton_correction_probe.py",
+ "scriptHash": "e651f11a30c7"
 }

@@ -9,7 +9,7 @@ Exact sympy arithmetic; no measured input. Writes the witness next to this file.
 """
 import itertools, json, os
 import sympy as sp
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-rlqb)
 
 W = [0, 1, 2]
 V = [3, 4]
@@ -107,7 +107,7 @@ def run():
     }
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pmns-subgroup-colour-weak-split.witness.json")
     with open(path, "w") as f:
-        json.dump(q0_stamped(out, "independent", 'exact sympy over the S5 / Bring split; reads no q0'), f, indent=1, sort_keys=True)
+        json.dump(_WB.stamp_staleness_metadata(q0_stamped(out, "independent", 'exact sympy over the S5 / Bring split; reads no q0'), script_path=__file__, engine="sympy", q0_anchor=False), f, indent=1, sort_keys=True)
         f.write("\n")
     print(json.dumps(out["verdict"], indent=1))
 

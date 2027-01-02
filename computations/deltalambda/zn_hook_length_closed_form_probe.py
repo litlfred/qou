@@ -94,6 +94,13 @@ there is no float anywhere in this file, and no tolerance on any comparison in R
 """
 
 from __future__ import annotations
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 
 import json
 import os
@@ -522,7 +529,7 @@ def main() -> int:
     }
     out = os.path.join(_COMPUTATIONS, "zn-hook-length-closed-form.witness.json")
     with open(out, "w") as fh:
-        json.dump(payload, fh, indent=2, sort_keys=True)
+        json.dump(_WB.stamp_staleness_metadata(payload, script_path=__file__, engine=None, q0_anchor=False), fh, indent=2, sort_keys=True)
         fh.write("\n")
     print(f"witness -> {out}")
 

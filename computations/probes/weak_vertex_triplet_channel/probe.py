@@ -64,4 +64,7 @@ else:
     out['verdict'] = ('REALISED' if any(r['exact_target_hit'] and len(r['positions']) == 2 for r in res)
                       else 'NOT REALISED')
 print('verdict:', out['verdict'])
-pathlib.Path(__file__).with_name('weak-vertex-triplet-channel.witness.json').write_text(json.dumps(q0_stamped(out, "proton"), indent=1))
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="sympy", q0_anchor="proton")
+pathlib.Path(__file__).with_name("weak-vertex-triplet-channel.witness.json").write_text(json.dumps(_payload, indent=1))

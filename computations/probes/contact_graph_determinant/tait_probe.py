@@ -58,4 +58,7 @@ if __name__ == "__main__":
         w = word_of(E); t, ne, V = tait_sum(w, A); r = run(E, A)
         out[A] = {"crossings": len(w), "V": V, "tait_potts": mp.nstr(t, 15), "tl_run": mp.nstr(r, 15), "diff": mp.nstr(abs(t - r), 5), "contact_n_e": len(E)}
         print(A, out[A], flush=True)
-    json.dump(q0_stamped({"result": out}, "proton"), open(os.path.join(H, "tait.witness.json"), "w"), indent=1)
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped({"result": out}, "proton")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+    json.dump(_payload, open(os.path.join(H, "tait.witness.json"), "w"), indent=1)

@@ -7,7 +7,6 @@ export default remark({
   uses: [
     "prop:neutron-qvalue-symbolic",
     "def:sector-labelled-mass",
-    "prop:q-beta-cos-resummation",
     "rem:energy-scale-planck",
   ],
   tags: [

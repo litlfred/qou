@@ -1,5 +1,4 @@
 {
- "scriptFile": "fcct_range_inversion_probe.py",
  "id": "fcct-range-inversion",
  "prereg": "PREREGISTRATION.md",
  "q0": "1.10997858275138080759166909561",
@@ -40,5 +39,13 @@
   "R2_median_le_3p09pct": false
  },
  "q0Anchor": "proton",
- "q0Value": "1.1099785827513808075916690956107688798744991218736"
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:39:49.982778+00:00",
+ "scriptFile": "fcct_range_inversion_probe.py",
+ "scriptHash": "ff24b5ccdd5a",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

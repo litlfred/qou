@@ -17,7 +17,8 @@
     "papers/meqou-geometry-and-mass/blocks/prop-stern-brocot-located-cuts"
   ],
   "cites": [
-    "references/gueritaud2006"
+    "references/gueritaud2006",
+    "references/marche2024-two-bridge-volume"
   ],
   "tags": [
     "tier:speculative",

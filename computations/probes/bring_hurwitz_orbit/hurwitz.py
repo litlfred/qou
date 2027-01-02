@@ -9,7 +9,7 @@ These preserve the product and the multiset of cycle types, and satisfy the brai
 Exposition only (bean): no physics identification.
 """
 import itertools, json, os
-from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped  # noqa: E402,F401
+from qou_substrate.witness import atomic_write_json as _awj, _mpf_strict_json_default as _mpfj, q0_stamped, WitnessBuilder as _WB  # noqa: E402,F401
 from collections import Counter
 
 N = 5
@@ -154,6 +154,6 @@ out = {
     "orbit modulo simultaneous conjugation": nielsen,
     "words": res,
 }
-W = q0_stamped(out, "independent", "finite permutation-group computation on Bring's dessin (S5 monodromy); no q is involved")
+W = _WB.stamp_staleness_metadata(q0_stamped(out, "independent", "finite permutation-group computation on Bring's dessin (S5 monodromy); no q is involved"), script_path=__file__, engine=None, q0_anchor=False)
 print(json.dumps(W, indent=1, default=_mpfj))
 _awj(os.path.join(os.path.dirname(os.path.abspath(__file__)), "hurwitz.witness.json"), W, indent=1)
