@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 3: Empirics}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
 \end{center}
 
 \vspace{0.8em}
@@ -767,9 +767,9 @@ There are two conjectural sources and one proved structure. The \hyperref[conj:e
 \begin{conjecture}[{Additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional)}]
   \label{conj:em-coupling-bring-zero-mode}
   \blockannot[drafted]{conj:em-coupling-bring-zero-mode}{QOU.Archimedean.bring_zero_mode_additive_form}{meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode.md}
-  \uses{meqou-standard-model:prop:exterior-square-borromean, meqou-standard-model:prop:em-coupling-projection}
+  \uses{meqou-standard-model:prop:exterior-square-borromean, meqou-standard-model:prop:em-coupling-projection, meqou-geometry-and-mass:prop:torus-knot-generators}
 \textbf{Conditional on the additive self-consistency postulate and the $[10]_q$ tree coefficient.}
-\emph{Let $g = 4$ denote the genus of Bring's surface. This is the unique Riemann surface supporting the genus-$4$ torus knots $T_{2,9}$ and $T_{3,5}$ (force-carrier uniqueness). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then}
+\emph{Let $g = 4$ denote the genus of Bring's surface. This is a surface of genus $4$, the smallest genus in which Seifert surfaces of $T_{2,9}$ and $T_{3,5}$ embed (list). Assume that the zero-mode density of Bring's surface enters $1/\alpha_{EM}$ additively alongside the tree term, and that the tree coefficient of $T_{3,5}$ is $[10]_q$. Then}
 \[
   \frac{1}{\alpha_{EM}}
   \;=\;
@@ -814,7 +814,7 @@ The second additive term $\alpha/(4\pi) \approx\allowbreak{} 5.81 \times 10^{-4}
 
 \textbf{Conjectural physical interpretation}
 
-In the additive decomposition above, the $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ derives from the unique pair of genus-$4$ torus knots $\{T_{2,9}, T_{3,5}\}$ (force-carrier uniqueness). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
+In the additive decomposition above, the $g = 4$ structure of Bring's surface appears in both main terms. The tree-level coefficient $[9]_q[10]_q$ is taken from the only two torus knots of genus $4$, $T_{2,9}$ and $T_{3,5}$ (list); that they set the coupling is an assumption (N76). The infrared shift $2g/(4\pi(g-1))$ emerges from the Hodge data of the same Bring's surface. This double appearance of $g = 4$ is structurally consistent. It matches the expectations for a categorical-Lagrangian quantum field theory with a UV completion on Bring's curve.
 
 \begin{quote}
 \textbf{Conditional theorem.} The constant $2/(3\pi) = b_1/\mathrm{Area}$ is proved at $g = 4$ without further hypotheses. What is assumed is the following. (i) The additive postulate itself: that the zero-mode density is added to $1/\alpha_{EM}$. (ii) The $[10]_q$ tree coefficient of $T_{3,5}$, which holds only for one choice of character weights. (iii) The normalisation $[2]_q/(8\pi)$ of the one-loop term. (iv) The coefficient $c$ of the next-order term $\alpha\,[2]_q/(8\pi)\,(1 -\allowbreak{} c\,h^2\alpha)$, $h = q - q^{-1}$. The archimedean dilogarithm limit holds on $[0,1)$, which covers every argument used here. Bloch-Suslin pentagon uniqueness holds only for the zero functor on the reals and carries no content. A Bloch-group class realising $2/(3\pi)$ is not needed. At $q = 1$ the additive form keeps $2/(3\pi) + \alpha/(4\pi)$, while the \hyperref[rem:em-coupling-chern-simons]{Chern-Simons correction form} reduces to the tree term. Neither is a truncation of the other.
@@ -825,9 +825,9 @@ In the additive decomposition above, the $g = 4$ structure of Bring's surface ap
 \toprule
 Form & Type & Residual at $q_0$ & Structural status \\
 \midrule
-Bare $q[9]_q[10]_q$ & multiplicative tree & $-1.55\times 10^{-3}$ & Derived \\
+Bare $q[9]_q[10]_q$ & multiplicative tree & $-1.55\times 10^{-3}$ & Rests on assumptions, among them N76 \\
 \hyperref[rem:em-coupling-chern-simons]{Conjectured Chern-Simons correction form} & multiplicative + Gram-det $\kappa$ & $-4\times 10^{-7}$ & $\kappa$ unproved \\
-\textbf{This conjecture (additive Bring zero-mode)} & $q[9]_q[10]_q + 2g/(4\pi(g-1))$ & $-4.2\times 10^{-6}$ & One Bring genus-4 quantity in each term; conditional on (i)--(iv) \\
+\textbf{This conjecture (additive Bring zero-mode)} & $q[9]_q[10]_q + 2g/(4\pi(g-1))$ & $-4.2\times 10^{-6}$ & One Bring genus-4 quantity in each term; conditional on (i)--(iv) and on N76 \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -836,12 +836,12 @@ Bare $q[9]_q[10]_q$ & multiplicative tree & $-1.55\times 10^{-3}$ & Derived \\
 \begin{proof}[{Proof (sketch) of the additive Bring zero-mode form $1/\alpha_{EM} = q\cdot[9]_q\cdot[10]_q + 2g/(4\pi(g-1))$ (conditional)}]
   \label{prf:em-coupling-bring-zero-mode-sketch}
   \blockannot[drafted]{prf:em-coupling-bring-zero-mode-sketch}{QOU.Archimedean.bring_zero_mode_additive_form}{meqou-empirics/predicted-spectra/em-coupling-bring-zero-mode-proof.md}
-  \uses{conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:em-coupling-projection, meqou-standard-model:prop:force-carrier-bring-uniqueness, meqou-foundations:def:brings-surface}
+  \uses{conj:em-coupling-bring-zero-mode, meqou-standard-model:prop:em-coupling-projection, meqou-foundations:def:brings-surface}
 The conjecture is conditional, and the argument has a clear division of labour. The two assumptions supply the shape of the formula: an additive split of $1/\alpha_{EM}$ into a tree term and a zero-mode term, with $[10]_q$ as the coefficient of $T_{3,5}$. What the proof supplies is the value of each term. The tree term comes from the electromagnetic coupling projection, and the zero-mode term is a ratio of two invariants of Bring's surface, one topological and one metric, evaluated in closed form. Neither assumption is derived here.
 
 \emph{The tree term.} By the electromagnetic coupling projection, the bare coupling satisfies $[9]_q[10]_q\,\alpha = q^{-1}$, where $9$ and $10$ are the crossing numbers of $T_{2,9}$ and $T_{3,5}$ and the $[10]_q$ coefficient is the second assumption. Multiplying by $q/\alpha$ gives the bare inverse coupling $q\,[9]_q[10]_q$.
 
-\emph{The numerator of the zero-mode term is the first Betti number.} The surface $M_{\text{Bring}}$ is closed, orientable and of genus $g = 4$ (Bring's surface; the genus is the one shared with the force carriers by force-carrier uniqueness). A closed orientable genus-$g$ surface has a cell structure with one vertex, $2g$ edges and one face whose boundary word $\prod_i a_i b_i a_i^{-1} b_i^{-1}$ has zero total exponent in each edge. All cellular boundary maps vanish, so $H^1(M;\mathbb{R}) \cong\allowbreak{} \mathbb{R}^{2g}$ and $b_1 = 2g = 8$. By Hodge's theorem $H^1$ is the space of harmonic $1$-forms, which is why $b_1$ counts the zero modes.
+\emph{The numerator of the zero-mode term is the first Betti number.} The surface $M_{\text{Bring}}$ is closed, orientable and of genus $g = 4$ (Bring's surface). A closed orientable genus-$g$ surface has a cell structure with one vertex, $2g$ edges and one face whose boundary word $\prod_i a_i b_i a_i^{-1} b_i^{-1}$ has zero total exponent in each edge. All cellular boundary maps vanish, so $H^1(M;\mathbb{R}) \cong\allowbreak{} \mathbb{R}^{2g}$ and $b_1 = 2g = 8$. By Hodge's theorem $H^1$ is the space of harmonic $1$-forms, which is why $b_1$ counts the zero modes.
 
 \emph{The denominator is the area, fixed by Gauss–Bonnet.} Bring's surface carries a hyperbolic metric of constant curvature $-1$, inherited from the $(2,4,5)$ triangle tiling of the hyperbolic plane \cite{riera-rodriguez-1992}. Gauss–Bonnet, $\int_M K\,dA = 2\pi\chi(M)$ with $K = -1$ and $\chi = 2 - 2g$, gives
 \[
@@ -1386,7 +1386,7 @@ The identity composes two named identities:
 \[
   \alpha_{EM}^{-1} \;=\; q \cdot [9]_q \cdot [10]_q.
 \]
-This is derived from the antisymmetric eigenvalue $-q^{-1}$ of the $R$-matrix and the $q$-deformed crossing numbers of the force-carrier generators $T_{2,9}$ and $T_{3,5}$. By $(T_{2,9}, T_{3,5})$ is the unique pair of genus-$4$ torus knots, this basis consists exactly of the genus-$4$ saturating torus-knot set on $\Sigma_4$.
+It uses the antisymmetric eigenvalue $-q^{-1}$ of the $R$-matrix and the $q$-integers of the crossing numbers of $T_{2,9}$ and $T_{3,5}$, the only two torus knots of genus $4$. That these two knots set the coupling is an assumption (N76).
   \item Pole order at $q=0$ of the torus-knot character: $\alpha_{\mathrm{shift}}(T_{p,k}) =\allowbreak{} k(p-\allowbreak{}1)$ on $V_{(1^p)}$ establishes the closed-form identity:
 \[
   \alpha_{\mathrm{shift}}(T_{p,k}) \;=\; k(p-1)
@@ -2243,7 +2243,7 @@ This subsection derives the splitting pattern for any $g_\ell, g_s$, and then sh
 \begin{proposition}[{One Dirac square couples the field to spin with factor two and to orbital motion with factor one}]
   \label{prop:dirac-square-spin-factor}
   \blockannot[drafted]{prop:dirac-square-spin-factor}{QOU.Observations.PauliSpinFactor.g_factor_statement}{meqou-empirics/predicted-spectra/dirac-square-spin-factor.md}
-  \uses{meqou-standard-model:prop:curved-hodge-dirac-square, prop:zeeman-lande-spin-half}
+  \uses{meqou-foundations:prop:curved-hodge-dirac-square, prop:zeeman-lande-spin-half}
 \emph{Let $R$ be a commutative ring with an element $h$ such that $2h = 1$, let $A$ be an $R$-algebra, and let $c \in R$. Let $x_0, x_1, x_2, p_0, p_1, p_2 \in A$ satisfy}
 \[
   [x_a, x_b] = 0, \qquad [p_a, p_b] = 0, \qquad [p_a, x_b] = c\,\delta_{ab},
@@ -3009,13 +3009,13 @@ Higgs boson $h$ (mass word) & $H$ & $T(2,8)$ & $2$ & $8$ \\
 \toprule
 Particle & Symbol & Knot formula \\
 \midrule
-Proton & $\mathfrak{p}$ & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
-Neutron & $\mathfrak{n}$ & $[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
+Proton & $\mathfrak{p}$ & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{d}]_p$ \\
+Neutron & $\mathfrak{n}$ & $[\mathfrak{u}, \mathfrak{d}, \mathfrak{d}]_p$ \\
 $\pi^+$ &  & $\mathfrak{u} \oplus\allowbreak{} \mathfrak{d}^{\sigma}$ \\
 $\pi^0$ &  & $(\mathfrak{u} \oplus\allowbreak{} \mathfrak{u}^{\sigma} +\allowbreak{} \mathfrak{d} \oplus\allowbreak{} \mathfrak{d}^{\sigma})/\!\sqrt{2}$ \\
 $K^+$ &  & $\mathfrak{u} \oplus\allowbreak{} \mathfrak{s}^{\sigma}$ \\
-$\Lambda$ &  & $[\mathfrak{u}, \mathfrak{d}, \mathfrak{s}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
-$\Sigma^+$ &  & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{s}]_p \oplus\allowbreak{} \mathcal{L}_H$ \\
+$\Lambda$ &  & $[\mathfrak{u}, \mathfrak{d}, \mathfrak{s}]_p$ \\
+$\Sigma^+$ &  & $[\mathfrak{u}, \mathfrak{u}, \mathfrak{s}]_p$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -3409,7 +3409,7 @@ This section uses \emph{Particles} and \emph{Measurement and Observation}.
 
 The double slit is the simplest experiment in which a deformed propagation law would be visible: fine fringes sit inside a diffraction envelope, and the envelope depends on how the particle propagates. This section asks what the model predicts for that envelope. The answer depends on whether the incident particle carries hyperbolic volume.
 
-The $q$-phase defines the phase a path acquires in a quantum observable universe with aether deformation parameter $q$. For a massive particle, \hyperref[rem:double-slit-massive-pattern]{the massive pattern} gives a $q$-deformed $\mathrm{sinc}^2$ envelope, drawn in \hyperref[fig:q-double-slit-pattern]{the figure}. \hyperref[rem:double-slit-two-modes]{The two-mode remark} sets this beside the photon. The photon is a volumeless mode on the exceptional divisor, and its envelope comes instead from its two-strand colour content. \hyperref[rem:q-deformed-double-slit]{The last remark} reads the slit material as a brane boundary.
+The $q$-phase defines the phase a path acquires in a quantum observable universe with aether deformation parameter $q$. For a massive particle, \hyperref[rem:double-slit-massive-pattern]{the massive pattern} gives a $q$-deformed $\mathrm{sinc}^2$ envelope, drawn in \hyperref[fig:q-double-slit-pattern]{the figure}. \hyperref[rem:double-slit-two-modes]{The two-mode remark} sets this beside the photon. The photon is a volumeless mode on the exceptional divisor, and its envelope comes instead from its two-strand colour content. \hyperref[rem:q-deformed-double-slit]{The next remark} reads the slit material as a brane boundary.
 
 Both envelopes reduce to Fraunhofer diffraction at $q = 1$. The deviations at $q_0$ are predictions with no fitted input. They are stated as remarks, not theorems.
 
@@ -3427,7 +3427,7 @@ Both envelopes reduce to Fraunhofer diffraction at $q = 1$. The deviations at $q
 The \hyperref[rem:double-slit-massive-pattern]{massive-particle pattern} with the spin-core terms $\Delta\phi_\xi$ and $\beta_\xi$ set to zero, in the variable $x = d\sin\theta/\lambda$: $I_q(x) =\allowbreak{} \cos^2(\pi x/q)\,\bigl(\sin(\pi x a/(q d))/(\pi x a/(q d))\bigr)^2$, normalised to $I_q(0) = 1$. Then $I_q(x) = I_1(x/q)$: the classical Fraunhofer pattern stretched by $q$, with fringe centres at $x = mq$ and envelope zeros at $x = \pm q\,d/a$. The height at a fringe centre, $\operatorname{sinc}^2(\pi m a/d)$, does not depend on $q$. The page draws several $q$ against the grey $q = 1$ curve; $q$ and $d/a$ are illustrative and no measured value enters.
 \end{remark}
 
-\phantomsection\label{rem:double-slit-two-modes}\phantomsection\label{rem:q-deformed-double-slit}\section{Aether Deformation Parameter from Lepton Masses}
+\phantomsection\label{rem:double-slit-two-modes}\phantomsection\label{rem:q-deformed-double-slit}\phantomsection\label{rem:ghz-peres-mermin-and-su2-braid-comparison}\section{Aether Deformation Parameter from Lepton Masses}
 \label{sec:aether-from-leptons}
 \sectionannot{sec:aether-from-leptons}
 \phantomsection\label{sec:substrate-from-leptons-intro}
@@ -3616,8 +3616,8 @@ $\tau^-$ & $6^2_1 = T(2,6)$ (alt. $T_{2,7}$) & $6$ (alt. $7$) & $0$ & $7\mathfra
 $u,d$ (quarks) & $T_{2,3}$ & $3$ & $0$ & $3q$ & $3\mathfrak{E}_{\times}$ & (bound; see below) \\
 $c$ & $T_{2,5}$ & $5$ & $0$ & $5q = 5.550$ & $5\mathfrak{E}_{\times}$ & $5\mathfrak{E}_{\times}\mu_0$ \\
 $\mathfrak{K}_H$ (Higgs mass mechanism) & $4_1$ & $4$ & $2.0299$ & $4\mathfrak{E}_{\times}$ & $\mathrm{Vol}/\hbar_q^2 +\allowbreak{} 4\mathfrak{E}_{\times}$ & mass mechanism \\
-Proton $\mathfrak{p}$ & $\mathcal{B}_3(u,u,d) \oplus\allowbreak{} \mathcal{L}_H$ & — & $7.328$ & (internal) & $\mathfrak{v}_q(\mathcal{B}_3) =\allowbreak{} \mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ (vacuum volume scale, not a mass) & proton relation \\
-Neutron $\mathfrak{n}$ & $\mathcal{B}_3(u,d,d) \oplus\allowbreak{} \mathcal{L}_H$ & — & $7.328$ & (internal) & $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2 +\allowbreak{} \delta_{\mathrm{Skein}}$ & proton mass $+\ \delta_{\mathrm{Skein}}$ \\
+Proton $\mathfrak{p}$ & $\mathcal{B}_3(u,u,d)$ & — & $7.328$ & (internal) & $\mathfrak{v}_q(\mathcal{B}_3) =\allowbreak{} \mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2$ (vacuum volume scale, not a mass) & proton relation \\
+Neutron $\mathfrak{n}$ & $\mathcal{B}_3(u,d,d)$ & — & $7.328$ & (internal) & $\mathrm{Vol}(\mathcal{B}_3)/\hbar_q^2 +\allowbreak{} \delta_{\mathrm{Skein}}$ & proton mass $+\ \delta_{\mathrm{Skein}}$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -3778,8 +3778,8 @@ ${}^4\mathrm{He}$ & $2\mathfrak{p} \oplus 2\mathfrak{n}$ & $3755.675$ † & $372
 \toprule
 Particle & Knot formula & LO output (MeV) & Observed (MeV) & Source \\
 \midrule
-Proton & $[u,u,d]_p \oplus \mathcal{L}_H$ & $938.272$ † & $938.272$ & CODATA \cite{codata2022} \\
-Neutron & $[u,d,d]_p \oplus \mathcal{L}_H$ & $939.565$ † & $939.565$ & CODATA \\
+Proton & $[u,u,d]_p$ & $938.272$ † & $938.272$ & CODATA \cite{codata2022} \\
+Neutron & $[u,d,d]_p$ & $939.565$ † & $939.565$ & CODATA \\
 $n$-$p$ split &  & $1.293$ † & $1.293$ & CODATA \\
 $\pi^{\pm}$ & $u \oplus d^{\sigma}$ & $139.570$ & $139.570$ & PDG \cite{pdg2024} \\
 $K^{\pm}$ & $u \oplus s^{\sigma}$ & $493.677$ & $493.677$ & PDG \\
@@ -4578,7 +4578,7 @@ three shares.
 
 \textbf{Consequence.} With these weights \hyperref[prop:nine-strand-saddle-release]{the release is} $\Delta F = 2\Lambda\,L(q)$.
 
-\textbf{Why it is a choice.} Quantified over all saddle weights, the statement would say no more than $\Delta F = 2\Lambda L(q)$; pinning the weights makes the choice visible. The choice is the grading of the lepton sector by charge: under uniform $K$-weighting of every sector the same saddle releases the lepton trace ratio instead, as the same proposition shows.
+\textbf{Why it is a choice.} Quantified over all saddle weights, the statement would say no more than $\Delta F = 2\Lambda L(q)$; pinning the weights makes the choice visible. The choice is the grading of the lepton sector by charge: under uniform $K$-weighting of every sector the same saddle releases the lepton trace ratio instead, as the same proposition shows. The grading is also not compatible with one group-like $K$ for the whole saddle: such a $K$ conserves total weight, so the lepton weight after the decay is $q^{-2}$ times the weight before, and both lepton weights can equal $1$ only if $q^2 = 1$. Keeping the grading therefore assumes that the lepton sector is weighted by its charge, not by $K$.
 \end{definition}
 
 \begin{proposition}[{The KMS release of the nine-strand saddle under pinned and under uniform weights}]
@@ -6391,15 +6391,14 @@ Uranium & 238 & 92 & 146 & 91.58 & 0.42 & 1.59 &  \\
   \caption{Constituent quark and electron unknot/braid components of the ground-state hydrogen atom}
   \label{tbl:hydrogen-knot-structure-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.441\linewidth}r>{\raggedright\arraybackslash}p{0.282\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.362\linewidth}r>{\raggedright\arraybackslash}p{0.362\linewidth}}
 \toprule
 Component & Knot type & Count & Role \\
 \midrule
 $\nu_r$ & Unknot $\unknot$ & 1 & Up quark (color $r$) \\
 $\nu_g$ & Unknot $\unknot$ & 1 & Up quark (color $g$) \\
 $\nu_b$ & Unknot $\unknot$ & 1 & Down quark (color $b$) \\
-$\mathcal{B}_3$ & Borromean link & 1 & Color confinement \\
-$\mathcal{L}_H$ & Hopf link $T(2,2)$ & 1 & Baryon binding \\
+$\mathcal{B}_3$ & Borromean link & 1 & Baryon binding, color confinement \\
 $e^-$ & Positive Hopf link $T(2,2)$ ($\sigma_0\sigma_1\sigma_0 \in B_3$; alt. $T_{2,3}$) & 1 & Electron \\
 $\oplus$ & Hopf link & 1 & Electron--proton binding \\
 \bottomrule
@@ -6639,7 +6638,7 @@ factor $\kappa$ set to $1$ (no Gram correction at all) at the \textbf{muon} pin
 ($-2.128\;\mathrm{ppm}$). The row above uses the derived Witten
 $\kappa \approx 1.7216$ with the tower resummed in closed form.
 
-\textbf{The correction remains conjectural.} Only the bare row is derived. The
+\textbf{The correction remains conjectural.} The bare row rests on assumptions, among them that the two torus knots of genus $4$ set the coupling (N76). The
 Chern-Simons correction is a conjecture whose Gram constant $\kappa$ rests on
 an unproved step; exact closure at this pin would need
 $\kappa \approx 1.9153$, which differs from the Witten value by $11.2\%$

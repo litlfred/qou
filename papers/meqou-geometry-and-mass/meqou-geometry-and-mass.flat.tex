@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}
 \author{Frederick Leitner}
-\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
+\date{2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 1: Geometry and Mass}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/6c7d8e7d8f095c54b0a81a53e25f92d950cc845c}{\texttt{6c7d8e7d8}})}
+{\large 2027-01-01 (commit \href{https://github.com/litlfred/qou/commit/c15ba1977d7e415f86a861aeb3d54e00b233a26c}{\texttt{c15ba1977}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2241,6 +2241,110 @@ Type $2^2$ contributes $n^{\underline4}\cdot2I(n-4)$, type $5$ contributes $n^{\
   \dim_q(\lambda) = f^\lambda\Bigl(1 + \tfrac{\hbar^2}6\Bigl(\sum_{m=1}^nm^2 - \sum_\square h(\square)^2\Bigr) + O(\hbar^4)\Bigr) .
 \]
 We use \hyperref[lem:piece-a-hook-content-identity]{the identity} $\sum_\square h(\square)^2 =\allowbreak{} n^2 +\allowbreak{} \sum_\square c(\square)^2$. Since $\sum_{m\le n}m^2 -\allowbreak{} n^2 -\allowbreak{} \frac12n^{\underline2} =\allowbreak{} \frac13n^{\underline3}$, the second sum gives the formula.
+\end{proof}
+
+\begin{proposition}[{Hook lengths and squared contents are positively correlated}]
+  \label{prop:hook-sum-and-squared-contents}
+  \blockannot[drafted]{prop:hook-sum-and-squared-contents}{QOU.PlancherelFirstMoment.sum_hook_content}{meqou-geometry-and-mass/q-geometry/hook-sum-and-squared-contents.md}
+  \uses{prop:content-sums-over-partitions}
+For a partition $\lambda$ of $n$ let $f^\lambda$ be the number of standard tableaux, $H(\lambda)$ the sum of its hook lengths, and $p_2(\lambda) =\allowbreak{} \sum_\square c(\square)^2$ the \hyperref[prop:content-sums-over-partitions]{sum of its squared contents}. Let $c_k = \binom{2k}{k}$. For $m \ge 0$ let
+\[
+  S_m = 2\sum_{i=0}^m (-1)^i \binom mi \frac{(m+3)!}{(i+3)!}
+  \Bigl[\tbinom{2i+3}{i}\,(3c_i - c_{i+1}) - \tbinom{2i+1}{i-1}\,(3c_{i+1} - c_{i+2})\Bigr] .
+\]
+
+\emph{For $n = m + 3$, with sums over all partitions of $n$,}
+\[
+  \sum_\lambda (f^\lambda)^2\,H(\lambda)\,\Bigl(p_2(\lambda) - \tfrac{n(n-1)}2\Bigr) = \tfrac13\,n(n-1)(n-2)\,S_{n-3} .
+\]
+\emph{The number $S_m$ is positive for every $m \ge 0$.}
+
+\emph{What it says.} Choose $\lambda$ with probability $(f^\lambda)^2/n!$, the Plancherel measure. Then the mean of $p_2$ is $n(n-1)/2$. So the left side divided by $n!$ is the covariance of $H$ and $p_2$:
+\[
+  \operatorname{Cov}(H, p_2) = \frac{S_{n-3}}{3\,(n-3)!} > 0 \qquad (n \ge 3) .
+\]
+So diagrams with a large hook sum tend to have large squared contents.
+
+The mean of $H$ itself is a known alternating sum of the same kind \cite{schachinger2023}.
+
+\emph{Example.} The first values are $S_0, \dots, S_4 = 2, 4, 16, 84, 504$. For $n = 3$ the three partitions have $f = 1, 2, 1$, $H = 6, 5, 6$ and $p_2 = 5, 2, 5$. The left side is $12 - 20 + 12 = 4$, and the right side is $\tfrac13 \cdot 6 \cdot 2 = 4$.
+\end{proposition}
+
+\begin{proof}[{Proof: Hook lengths and squared contents are positively correlated}]
+  \label{prf:hook-sum-and-squared-contents}
+  \blockannot[drafted]{prf:hook-sum-and-squared-contents}{QOU.PlancherelFirstMoment.sum_hook_content}{meqou-geometry-and-mass/q-geometry/hook-sum-and-squared-contents-proof.md}
+  \uses{prop:hook-sum-and-squared-contents, prop:content-sums-over-partitions}
+The idea is that $p_2$ is a character value, and $H$ is the constant term of a product of two functions that act on symmetric functions by a simple operator.
+
+\emph{Step 1: a character of a $3$-cycle.} Let $\chi^\lambda_3$ be the value of the character of $\lambda$ at a $3$-cycle. The sum of the squares of the Jucys–Murphy elements is $n(n-1)/2$ plus the sum of all $3$-cycles \cite{jucys1974}, and there are $n(n-1)(n-2)/3$ of these. So
+\[
+  f^\lambda\Bigl(p_2(\lambda) - \tfrac{n(n-1)}2\Bigr) = \tfrac13\,n(n-1)(n-2)\,\chi^\lambda_3 .
+\]
+Since $\sum_\lambda f^\lambda\chi^\lambda_3 =\allowbreak{} 0$, the mean of $p_2$ is $n(n-1)/2$. It remains to show $\sum_\lambda f^\lambda\,\chi^\lambda_3\,H(\lambda) =\allowbreak{} S_m$.
+
+\emph{Step 2: the hook sum.} Let $C_\lambda(q) =\allowbreak{} \sum_\square q^{\,c(\square)}$. Let $d$ be the number of cells with content $c$. The cells in row $i$ and column $j$ with this content have $i + j - 1 = \vert c\vert  + 2k + 1$ for $k = 0, \dots, d - 1$, with sum $\vert c\vert \,d + d^2$. Also $H(\lambda) = \sum (i + j - 1)$. So
+\[
+  H(\lambda) = \mathrm{CT}\bigl(C_\lambda(q)\,C_\lambda(q^{-1})\bigr) + \Lambda\bigl(C_\lambda(q)\bigr) ,
+\]
+where $\mathrm{CT}$ is the constant term of a Laurent polynomial in $q$, and $\Lambda$ is linear with $\Lambda(q^c) = \vert c\vert $. Put $\sigma =\allowbreak{} (1 -\allowbreak{} q)(1 -\allowbreak{} q^{-1}) =\allowbreak{} 2 -\allowbreak{} q -\allowbreak{} q^{-1}$. Then $\mathrm{CT}(\sigma^k) = c_k$, and $\Lambda(\sigma\,g) =\allowbreak{} -2\,\mathrm{CT}(g)$, because $2\vert c\vert  -\allowbreak{} \vert c +\allowbreak{} 1\vert  -\allowbreak{} \vert c -\allowbreak{} 1\vert $ is $-2$ for $c = 0$ and $0$ otherwise.
+
+\emph{Step 3: an operator.} This operator is in \cite[\S 3]{lascoux-thibon2001}; we include the proof. Let $p_1, p_2, \dots$ now be the power sums in the ring of symmetric functions, $\partial_r = \partial/\partial p_r$ and $s_\lambda$ the Schur functions. Let $V$ be the coefficient of $w^0$ in
+\[
+  V(w) = \exp\Bigl(\sum_{r \ge 1}(q^r - 1)\,w^r\,\frac{p_r}r\Bigr)\,\exp\Bigl(\sum_{r \ge 1}(1 - q^{-r})\,w^{-r}\,\partial_r\Bigr) .
+\]
+\emph{Then $V s_\lambda =\allowbreak{} (1 -\allowbreak{} \sigma\,C_\lambda(q))\,s_\lambda$.} To see this, take $N$ variables $x_1, \dots, x_N$ with $N \ge n$. Let $\tau_i$ replace $x_i$ by $q\,x_i$. Write $s_\lambda$ as the quotient of two alternating sums, with denominator $\prod_{i<j}(x_i - x_j)$ \cite{macdonald1995}. The operator
+\[
+  f \mapsto \sum_i \prod_{j \ne i}\frac{q\,x_i - x_j}{x_i - x_j}\;\tau_i f
+\]
+multiplies $s_\lambda$ by $\sum_i q^{\lambda_i + N - i}$. On a polynomial in the $p_r$, $\tau_i$ is $\exp(\sum_r(q^r -\allowbreak{} 1)\,x_i^r\,\partial_r)$. The sum over $i$ is the sum of the residues at $z = x_i$ of
+\[
+  \prod_j \frac{q\,z - x_j}{z - x_j}\;\exp\Bigl(\sum_r(q^r - 1)\,z^r\,\partial_r\Bigr)f\;\frac{dz}{(q - 1)\,z} .
+\]
+The residue at $z = 0$ is $f/(q - 1)$. At infinity the product is $q^N\exp\bigl(\sum_r(1 -\allowbreak{} q^{-r})\,z^{-r}\,p_r/r\bigr)$. With $z = q^{-1}w^{-1}$ the residue there gives $q^N\,Vf/(q - 1)$. So the operator is $(q^N V - 1)/(q - 1)$. Comparing with
+\[
+  \sum_i q^{\lambda_i + N - i} = \frac{q^N - 1}{q - 1} + q^{N-1}(q - 1)\,C_\lambda(q)
+\]
+and $q^{-1}(q - 1)^2 = -\sigma$ gives the claim.
+
+\emph{Step 4: a pairing.} For $f$ of degree $n$ let $\langle f\rangle$ be $n!$ times the coefficient of $p_1^n$. Then $\langle s_\lambda\rangle =\allowbreak{} f^\lambda$, and $p_3\,p_1^m =\allowbreak{} \sum_\lambda \chi^\lambda_3\,s_\lambda$.
+
+\emph{One operator.} In $V(w)$ the second exponential replaces $p_r$ by $p_r + (1 - q^{-r})\,w^{-r}$. After that only the terms without $p_2, p_3, \dots$ count. So $\langle V\,p_3\,p_1^m\rangle$ is the coefficient of $w^0$ in
+\[
+  (1 - q^{-3})\,w^{-3}\,\bigl\langle e^{(q - 1)\,w\,p_1}\,\bigl(p_1 + (1 - q^{-1})\,w^{-1}\bigr)^m\bigr\rangle .
+\]
+Since $(1 -\allowbreak{} q^{-3})(q -\allowbreak{} 1)^3 =\allowbreak{} \sigma^2(3 -\allowbreak{} \sigma)$ and $(1 - q^{-1})(q - 1) = -\sigma$, this is $\sigma^2(3 - \sigma)\,O$ with
+\[
+  O = \sum_{i=0}^m \binom mi(-\sigma)^i\frac{(m+3)!}{(i+3)!} .
+\]
+By step 3, and since $\langle p_3\,p_1^m\rangle = 0$,
+\[
+  \sum_\lambda f^\lambda\,\chi^\lambda_3\,C_\lambda(q) = -\sigma\,(3 - \sigma)\,O . \qquad (1)
+\]
+
+\emph{Two operators.} Let $V'$ be $V$ with $q^{-1}$ in place of $q$, and write its variable as $q\,v$. Moving the second exponential of $V(w)$ past the first one of $V'(qv)$ gives the factor
+\[
+  k(y) = \frac{(1 - q\,y)(1 - q^{-1}y)}{(1 - y)^2} = 1 + \frac{\sigma\,y}{(1 - y)^2} , \qquad y = v/w ,
+\]
+as a power series in $y$. The rest is as before, with $w - v$ in place of $w$ in the first exponential and $w^{-r} - v^{-r}$ in place of $w^{-r}$ in the second. So
+\[
+  \langle V V'\,p_3\,p_1^m\rangle = \sigma^2(3 - \sigma)\sum_{i=0}^m\binom mi(-\sigma)^i\frac{(m+3)!}{(i+3)!}\,t_i ,
+\]
+where $t_i$ is the coefficient of $y^0$ in $k(y)\,(1 -\allowbreak{} y^{-3})\,(1 -\allowbreak{} y^{-1})^i\,(1 -\allowbreak{} y)^{i+3} =\allowbreak{} (-1)^i\,k(y)\,(1 -\allowbreak{} y^{-3})\,y^{-i}\,(1 -\allowbreak{} y)^{2i+3}$. Expanding,
+\[
+  t_i = 2\tbinom{2i+3}{i} - 2\,\sigma\tbinom{2i+1}{i-1} .
+\]
+Let $T$ be the sum $O$ with the $i$-th term multiplied by $\tfrac12t_i$. By step 3 the left side is $\sum_\lambda f^\lambda\chi^\lambda_3\,(1 -\allowbreak{} \sigma C_\lambda(q))(1 -\allowbreak{} \sigma C_\lambda(q^{-1}))$. With (1), which does not change under $q \to q^{-1}$,
+\[
+  \sum_\lambda f^\lambda\,\chi^\lambda_3\,C_\lambda(q)\,C_\lambda(q^{-1}) = 2\,(3 - \sigma)(T - O) . \qquad (2)
+\]
+
+\emph{Step 5: the constant term.} By (1) and step 2, $\Lambda$ of (1) is $2\,\mathrm{CT}((3 - \sigma)\,O)$. Adding the constant term of (2) gives
+\[
+  \sum_\lambda f^\lambda\,\chi^\lambda_3\,H(\lambda) = 2\,\mathrm{CT}\bigl((3 - \sigma)\,T\bigr) .
+\]
+With $\mathrm{CT}(\sigma^k) = c_k$ this is $S_m$.
+
+\emph{Step 6: the sign.} The terms of $S_m$ alternate and are large, so the sign is not visible in the formula. The sequence $S_{n-3}/(n-3)!$, for $n \ge 3$, satisfies a linear recurrence of order four with polynomial coefficients. From $n = 300$ on, this recurrence keeps the differences of the sequence in a region where the sequence is positive and stays positive. For $3 \le n \le 300$ the recurrence is run in exact integers. Both parts are long calculations with polynomials and integers, and they are checked in Lean (\texttt{moment\allowbreak{}Sum\_\allowbreak{}pos}), not on this page.
 \end{proof}
 
 \begin{theorem}[{Mean-square concentration and law of large numbers for $q$-Plancherel rows and columns}]
@@ -9759,7 +9863,7 @@ In short: \textbf{two knots settle into the lowest-energy operator because that 
 
 The next remark details why this functions as the "hyperbolic relaxation" picture, mapping SDP dual variables to thimble depths.
 
-\section{Quaternionic spectral resolvents and tetraplectic abelianisation}
+\phantomsection\label{rem:reeb-exceptional-divisor}\section{Quaternionic spectral resolvents and tetraplectic abelianisation}
 \label{sec:spectral-gauge}
 \sectionannot{sec:spectral-gauge}
 \phantomsection\label{sec:spectral-gauge-intro}
@@ -13293,7 +13397,60 @@ The pentad and the trefoil are a $5$-cycle and a $3$-cycle, products of an even 
 Finally, the finite subgroups of $\mathrm{PGL}_2(\mathbb{C})$ are the cyclic and dihedral groups, $A_4$, $S_4$ and $A_5$ \cite{klein1888}, so $S_5$ has no faithful action on $\mathbb{P}(V)$ by Möbius maps, and the odd coset of $S_5$ acts on the coordinates of Bring's curve without an icosahedral counterpart.
 \end{proof}
 
-\phantomsection\label{rem:klein-bring-icosahedral-reading}\begin{proposition}[{Separable algebras at level $k$ are of type $A$, $D$, $E_6$ or $E_8$}]
+\phantomsection\label{rem:klein-bring-icosahedral-reading}\begin{proposition}[{The loop value at level $k$ is a simple root, and its slope is the sum of the squared dimensions}]
+  \label{prop:loop-value-at-a-level-is-rigid}
+  \blockannot[drafted]{prop:loop-value-at-a-level-is-rigid}{QOU.HeckeTemperleyLieb.TLLoopValueRigidity.boundary_derivative_eq_globalDim}{meqou-geometry-and-mass/brings-surface/loop-value-at-a-level-is-rigid.md}
+Let $S_n$ be the polynomials with $S_0 = 0$, $S_1 = 1$ and $S_{n+2}(x) = x\,S_{n+1}(x) - S_n(x)$. They give the quantum integers: $S_n(q +\allowbreak{} q^{-1}) =\allowbreak{} [n] =\allowbreak{} q^{n-1} +\allowbreak{} q^{n-3} +\allowbreak{} \cdots +\allowbreak{} q^{1-n}$.
+
+Let $k \ge 0$, let $K$ be a field, and let $\zeta \in K$ be a primitive root of unity of order $2(k+2)$. At this value of $q$ we have $[k+2] = 0$. So the loop value $\delta = \zeta + \zeta^{-1}$ of the Temperley–Lieb algebras at level $k$ is a root of $S_{k+2}$.
+
+\emph{The derivative of $S_{k+2}$ at this root is}
+\[
+  S_{k+2}'(\zeta + \zeta^{-1}) = \sum_{j=0}^{k} [j+1]^2 = -\frac{2(k+2)}{(\zeta - \zeta^{-1})^2} \;\neq\; 0 .
+\]
+
+\emph{So the loop value cannot be deformed. If $\delta(h) \in K[[h]]$ is a power series with $S_{k+2}(\delta(h)) = 0$ and $\delta(0) = \zeta + \zeta^{-1}$, then $\delta(h)$ is constant.}
+
+The numbers $[1], \dots, [k+1]$ are the quantum dimensions of the strands $L_0, \dots, L_k$ at level $k$. The sum of their squares is the global dimension. So the slope at which $[k+2]$, as a function of the loop value $\delta$, passes through zero is the global dimension of the level. That it is not zero is what fixes the loop value. Fusion categories over an algebraically closed field of characteristic $0$ have no nontrivial deformations at all, which is known as Ocneanu rigidity \cite{etingof-nikshych-ostrik2002}. Here one sees this for one number, by a direct computation.
+
+\emph{Examples.} For $k = 1$, $S_3 = x^2 - 1$. With $\zeta = e^{\pi i/3}$, $\delta = 1$ and the slope is $2 = 1 + 1$. For $k = 3$, $S_5 = x^4 - 3x^2 + 1$. With $\zeta = e^{\pi i/5}$, $\delta = \varphi = (1 + \sqrt5)/2$ and the slope is $4\varphi^3 -\allowbreak{} 6\varphi =\allowbreak{} 2\varphi +\allowbreak{} 4 =\allowbreak{} 2(1 +\allowbreak{} \varphi^2)$.
+\end{proposition}
+
+\begin{proof}[{Proof: The loop value at level $k$ is a simple root, and its slope is the sum of the squared dimensions}]
+  \label{prf:loop-value-at-a-level-is-rigid}
+  \blockannot[drafted]{prf:loop-value-at-a-level-is-rigid}{QOU.HeckeTemperleyLieb.TLLoopValueRigidity.boundary_derivative_eq_globalDim}{meqou-geometry-and-mass/brings-surface/loop-value-at-a-level-is-rigid-proof.md}
+  \uses{prop:loop-value-at-a-level-is-rigid}
+The idea is to differentiate $[n] = (q^n - q^{-n})/(q - q^{-1})$ in $q$, at a point where the numerator is zero.
+
+\emph{Step 1: the derivative.} Write $N = k + 2$. In the field of rational functions in $q$ over $K$, with $x = q + q^{-1}$,
+\[
+  (q - q^{-1})\,S_N(q + q^{-1}) = q^N - q^{-N} .
+\]
+Take the derivative in $q$ and put $q = \zeta$. There $S_N(\zeta + \zeta^{-1}) = [N] = 0$, because $\zeta^{2N} = 1$. The order of $\zeta$ is $2N$, so $\zeta^N = -1$. This gives
+\[
+  (\zeta - \zeta^{-1})\,(1 - \zeta^{-2})\,S_N'(\zeta + \zeta^{-1}) = N\zeta^{-1}(\zeta^N + \zeta^{-N}) = -2N\zeta^{-1} .
+\]
+Since $1 -\allowbreak{} \zeta^{-2} =\allowbreak{} \zeta^{-1}(\zeta -\allowbreak{} \zeta^{-1})$, and $\zeta \ne \pm1$ because $2N \ge 4$,
+\[
+  S_N'(\zeta + \zeta^{-1}) = -\frac{2N}{(\zeta - \zeta^{-1})^2} .
+\]
+
+\emph{Step 2: the sum of squares.} We have
+\[
+  (\zeta - \zeta^{-1})^2 \sum_{j=0}^{k} [j+1]^2 = \sum_{j=1}^{N-1} (\zeta^j - \zeta^{-j})^2 = \sum_{j=0}^{N-1} \bigl(\zeta^{2j} + \zeta^{-2j} - 2\bigr) = -2N ,
+\]
+because $\zeta^2$ is a primitive root of unity of order $N \ge 2$, and the sum of all its powers is $0$. This is the same value as in step 1.
+
+\emph{Step 3: it is not zero.} A field that contains a primitive root of unity of order $2N$ has a characteristic that does not divide $2N$. So $2N \ne 0$ in $K$.
+
+\emph{Step 4: no deformation.} Let $\delta(h) = \delta_0 + D$, where $D$ has no constant term. Expanding the polynomial,
+\[
+  0 = S_N(\delta_0 + D) = S_N(\delta_0) + S_N'(\delta_0)\,D + D^2 R = D\,\bigl(S_N'(\delta_0) + D R\bigr)
+\]
+for some power series $R$. The second factor has the constant term $S_N'(\delta_0) \ne 0$, so it is invertible. Hence $D = 0$.
+\end{proof}
+
+\begin{proposition}[{Separable algebras at level $k$ are of type $A$, $D$, $E_6$ or $E_8$}]
   \label{prop:separable-algebras-level-k}
   \blockannot[drafted]{prop:separable-algebras-level-k}{HeckeTemperleyLieb.KirillovOstrik.kirillovOstrik_list_of_twist}{meqou-geometry-and-mass/brings-surface/separable-algebras-level-k.md}
 Let $K$ be an algebraically closed field and let $\mathcal{C}$ be a $K$-linear monoidal category with finite-dimensional morphism spaces in which idempotents split and every morphism $f$ has a generalised inverse, a morphism $g$ with $f = f g f$. Every semisimple category has this property. Let $k \geq 1$, and suppose that $\mathcal{C}$ contains self-dual objects $L_0 = \emptystrand, L_1, \dots, L_k$ with the fusion rules of quantum $SU(2)$ at level $k$,
@@ -17858,6 +18015,64 @@ $\vert c\vert  \le n - 1$. All these values occur: the
 partition $(n)$ has the contents $0, \dots, n - 1$, and $(1^n)$ has $0, -1, \dots, -(n-1)$.
 \end{proof}
 
+\begin{proposition}[{When the Markov trace of the Hecke algebra is positive}]
+  \label{prop:markov-trace-positive-window}
+  \blockannot[drafted]{prop:markov-trace-positive-window}{QOU.SchurWeyl.PositiveWindow.forall_pos_iff}{meqou-geometry-and-mass/mass-endomorphism/markov-trace-positive-window.md}
+  \uses{meqou-foundations:prop:wenzl-markov-trace-weights, prop:markov-trace-gram-determinant, meqou-foundations:prop:hoefsmit-seminormal-form, prop:markov-gram-star-positive}
+Let $q > 1$ be a real number and $z$ a real number. Let $H_n$ be the Hecke algebra over $\mathbb{R}$ with $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\,\sigma_i +\allowbreak{} 1$, and let $\mathrm{tr}_z$ be the \hyperref[prop:markov-trace-gram-determinant]{Markov trace} with $\mathrm{tr}_z(1) = 1$ and $\mathrm{tr}_z(x\,\sigma_n) =\allowbreak{} z\,\mathrm{tr}_z(x)$ for $x \in H_n$. Write $\mathrm{tr}_z =\allowbreak{} \sum_\lambda y_\lambda\,\chi^\lambda$ on $H_n$, a sum over the partitions of $n$. Let $x \mapsto x^*$ be the anti-automorphism that fixes every $\sigma_i$, and $[k]_q = (q^k - q^{-k})/(q - q^{-1})$.
+
+\begin{enumerate}
+  \item \emph{All the weights $y_\lambda$, for all $n$, are positive if and only if}
+\end{enumerate}
+\[
+  0 \le z \le q - q^{-1} .
+\]
+\emph{This is also the condition for $\mathrm{tr}_z(x\,x^*) > 0$ for all $x \ne 0$ in all $H_n$.}
+2. \emph{All the weights are $\ge 0$ if and only if $z$ is in this interval or}
+\[
+  z = \frac{q^k}{[k]_q} \quad\text{or}\quad z = -\frac{q^{-k}}{[k]_q} \qquad\text{for some } k \ge 1 .
+\]
+\emph{This is also the condition for $\mathrm{tr}_z(x\,x^*) \ge 0$ for all $x$. In the first case exactly the weights of the partitions with more than $k$ rows are zero, in the second case those of the partitions with more than $k$ columns.}
+
+The values $q^k/[k]_q$ decrease to the end $q - q^{-1}$ of the interval, and the values $-q^{-k}/[k]_q$ increase to the end $0$. So the picture is an interval with one sequence of points on each side.
+
+The theorem is Ocneanu's. A proof is in \cite[Theorem 3.6]{wenzl1988}; see also \cite{jones1987}. Wenzl writes $q$ for $q^2$ and uses the number $\eta = (q^2 - q z)/(1 + q^2)$, the trace of the projection onto the eigenvalue $-q^{-1}$ of $\sigma_i$. The \hyperref[prop:markov-trace-gram-determinant]{values where the trace form degenerates} are the same two sequences.
+
+\emph{Where the traces of this paper are.} The value $z = q^3/(q^2 + 1)$ is $q^k/[k]_q$ for $k = 2$, and $z = q^5/(q^4 + q^2 + 1)$ is the one for $k = 3$. They belong to strands with two and with three states. Both lie outside the interval, so these traces are non-negative, but some of their weights are zero. Non-negativity alone allows a whole interval and two sequences of values of $z$, so it does not select the number of states.
+\end{proposition}
+
+\begin{proof}[{Proof: When the Markov trace of the Hecke algebra is positive}]
+  \label{prf:markov-trace-positive-window}
+  \blockannot[drafted]{prf:markov-trace-positive-window}{QOU.SchurWeyl.PositiveWindow.forall_pos_iff}{meqou-geometry-and-mass/mass-endomorphism/markov-trace-positive-window-proof.md}
+  \uses{prop:markov-trace-positive-window, meqou-foundations:prop:wenzl-markov-trace-weights, prop:markov-trace-gram-determinant, meqou-foundations:prop:hoefsmit-seminormal-form, prop:markov-gram-star-positive}
+The idea is that each weight is a product with one factor for each cell, and the sign of a factor depends only on the content of the cell.
+
+\emph{Step 1: the weights.} By \hyperref[prop:markov-trace-gram-determinant]{part 1 of the theorem on the Gram determinant}, $\mathrm{tr}_z(x) =\allowbreak{} \tau\bigl(x\,\prod_k(1 +\allowbreak{} z\tilde L_k)\bigr)$, where $\tau$ is the coefficient of $T_1$. The elements $\tilde L_k$ act on the basis vector of a standard tableau by $q^c[c]_q$, where $c$ is the content of the cell of $k$. So the product acts on the whole representation of $\lambda$ as the number $\prod_{x \in \lambda}(1 +\allowbreak{} z\,q^{c(x)}[c(x)]_q)$. For $z = 0$ the trace is $\tau$, and its weights are given by the weight formula with $X = 0$. The denominator there is fixed by $\mathrm{tr}_0(1) = 1$; it is $(1 - q^2)^{-n}$. Hence
+\[
+  y_\lambda = q^{2n(\lambda)}\prod_{x \in \lambda}\frac{q^2 - 1}{q^{2h(x)} - 1}\;\prod_{x \in \lambda}\bigl(1 + z\,q^{c(x)}[c(x)]_q\bigr) ,
+\]
+with the hook lengths $h(x)$ and $n(\lambda) = \sum_i(i - 1)\lambda_i$. Since $q > 1$, the first product is positive. Put $\phi_c = 1 + z\,q^c[c]_q$. So $y_\lambda$ has the sign of $\prod_x\phi_{c(x)}$. Here $\phi_0 = 1$, and for $k \ge 1$
+\[
+  \phi_k = 1 + z\,\frac{q^{2k} - 1}{q - q^{-1}} , \qquad \phi_{-k} = 1 - z\,\frac{1 - q^{-2k}}{q - q^{-1}} .
+\]
+
+\emph{Step 2: inside the interval.} If $0 \le z \le q - q^{-1}$, then $\phi_k \ge 1$ and $\phi_{-k} \ge q^{-2k} > 0$. So all weights are positive.
+
+\emph{Step 3: $z > q - q^{-1}$.} Then $\phi_k > 0$ for $k \ge 0$. The numbers $\phi_{-k}$ decrease in $k$ with limit $1 - z/(q - q^{-1}) < 0$. Let $k \ge 1$ be the least number with $\phi_{-k} \le 0$. If $\phi_{-k} < 0$, the partition with one column of $k + 1$ cells has contents $0, -1, \dots, -k$, and its weight is negative. If $\phi_{-k} = 0$, then $z = q^k/[k]_q$. A partition with more than $k$ rows has a cell with content $-k$ and weight $0$. A partition with at most $k$ rows has only contents greater than $-k$, and its weight is positive.
+
+\emph{Step 4: $z < 0$.} Then $\phi_{-k} > 0$, and the numbers $\phi_k$ decrease to $-\infty$. We have $\phi_k = 0$ exactly for $z =\allowbreak{} -(q -\allowbreak{} q^{-1})/(q^{2k} -\allowbreak{} 1) =\allowbreak{} -q^{-k}/[k]_q$. The same argument with one row in place of one column finishes part 2.
+
+\emph{Step 5: the form.} In the seminormal form, $\sigma_i$ sends the basis vector $v_s$ of a standard tableau $s$ to a multiple of $v_s$ plus $\frac{[\rho + 1]_q}{[\rho]_q}\,v_{s'}$. Here $s'$ is $s$ with $i$ and $i + 1$ exchanged, and $\rho$ is the content of $i + 1$ minus the content of $i$ in $s$. Put $u_s = t_s v_s$ with $t_s > 0$ and
+\[
+  t_s^2 = \prod \frac{[d + 1]_q}{[d - 1]_q} ,
+\]
+a product over the pairs $a < b$ of entries of $s$ for which $d$, the content of $a$ minus the content of $b$, is at least $2$. Let $s$ and $s'$ both be standard, with $\rho = -d$ in $s$ and $d \ge 2$. Only the factor of the pair $(i, i + 1)$ changes between them, so $t_s^2/t_{s'}^2 =\allowbreak{} [d +\allowbreak{} 1]_q/[d -\allowbreak{} 1]_q$. The two coefficients are $[d - 1]_q/[d]_q$ from $s$ to $s'$ and $[d + 1]_q/[d]_q$ back. In the basis $u_s$ they become equal. So every $\sigma_i$ is a symmetric real matrix in this basis. Therefore $x^*$ acts by the transpose $\rho_\lambda(x)^{\mathsf T}$, and
+\[
+  \mathrm{tr}_z(x\,x^*) = \sum_\lambda y_\lambda\,\mathrm{Tr}\bigl(\rho_\lambda(x)\,\rho_\lambda(x)^{\mathsf T}\bigr) .
+\]
+This is the \hyperref[prop:markov-gram-star-positive]{sum of squares for a star form}: the trace on the right is the sum of the squares of the entries of $\rho_\lambda(x)$. The algebra $H_n$ is the product of the matrix algebras of the $\rho_\lambda$. So each $y_\lambda$ is tested by an $x$ with $\rho_\lambda(x) \ne 0$ and $\rho_\mu(x) = 0$ for $\mu \ne \lambda$. The form is positive for $x \ne 0$ exactly when all $y_\lambda > 0$, and it is $\ge 0$ exactly when all $y_\lambda \ge 0$.
+\end{proof}
+
 \begin{proposition}[{Markov-trace selection on $H_3(R, q)$ — the row cap, not non-degeneracy}]
   \label{prop:markov-trace-frobenius-selection}
   \blockannot[compiled]{prop:markov-trace-frobenius-selection}{QOU.BraidsAndKnots.markovWeights_eq_jones_of_fibre_categorical}{meqou-geometry-and-mass/mass-endomorphism/markov-trace-frobenius-selection.md}
@@ -20883,6 +21098,93 @@ The Jucys–Murphy elements $J_1 = 1$, $J_{k+1} = \sigma_k J_k \sigma_k$ commute
 The set $\mathrm{C}(n)$ of $q$-contents of boxes of partitions of $n$ is $\{q^{2d} : \vert d\vert  \le n-1\}$: the box $(1, n)$ of the one-row shape has content $n - 1$, the box $(n, 1)$ of the one-column shape has content $-(n-1)$, and every content in between occurs. So the boxed formula is the Murphy–Lagrange element of the theorem, with the inner product running over the same index set. Each inner factor is the Lagrange polynomial that is $1$ at the eigenvalue $q^{2c_T(k)}$ of $J_k$ and $0$ at every other possible eigenvalue; the product over $k$ therefore picks out the unique standard tableau with the content vector of $T$, and the sum over $\mathrm{SYT}(\lambda)$ gives the identity of the $\lambda$-block. The theorem proves exactly this, together with the four cross-checks listed: sum to identity, orthogonality, bar-invariance, and the conjugate pairing under the sign twist.
 
 Finally, at generic $q$ the algebra $H_n(q)$ is a product of matrix algebras, one per $\lambda \vdash n$, and the centre of such a product is spanned by the block identities. Since the $e_\lambda$ are these identities, they form a basis of $Z(H_n(q))$, which is the sense in which the construction specifies the centre.
+\end{proof}
+
+\begin{definition}[{Knot-indexed bi-filtration $\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra}]
+  \label{def:hq-bi-filtration}
+  \blockannot[compiled]{def:hq-bi-filtration}{QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration}{meqou-geometry-and-mass/mass-endomorphism/hq-bi-filtration.md}
+  \uses{rem:bring-embeddable-knots}
+\emph{Let $\mathcal{H}_q$ be the aether convolution Hopf algebra
+(Frobenius–Hopf aether),
+filtered by iterated-integral depth
+$G^{(0)} \subseteq G^{(1)} \subseteq \cdots$.
+For each Bring-embeddable knot/link $K$ (\hyperref[rem:bring-embeddable-knots]{Bring-embeddable
+knots}) with dominant cell
+$\lambda_K \vdash n_K$ and central primitive idempotent
+$e_{\lambda_K} \in Z(H_{n_K}(q))$
+(\hyperref[prop:explicit-central-idempotent]{explicit central idempotent}),
+the \textbf{knot-$K$-localised depth-$n$ stratum} is}
+\[
+  \mathcal{H}_q^{(n, K)}
+  \;:=\;
+  \bigl\{\, \alpha \;\in\; G^{(n)}(\mathcal{H}_q)
+        \;:\; e_{\lambda_K} \cdot \alpha \cdot e_{\lambda_K} = \alpha \,\bigr\}.
+\]
+
+\emph{The double-indexed family $\{\mathcal{H}_q^{(n, K)}\}_{n \geq 0,\;K}$
+is the \textbf{\defterm{hq-bi-filtration}{bi-filtration}}: a horizontal axis of iterated-integral
+depth $n$ (Goncharov side) and a vertical axis of knot/braid class
+$K$ (Hecke cell side).}
+
+Its axes, their refinements, its compatibility with the Hopf and braid structures and the low-$(n, K)$ grid are in the follow-on remark.
+\end{definition}
+
+\begin{theorem}[{The bar involution and the braid action on the cells of the Hecke algebra}]
+  \label{thm:joint-galois-braid-cells}
+  \blockannot[drafted]{thm:joint-galois-braid-cells}{QOU.BringsSurface.JointGaloisBraidCells.joint_galois_braid_cells}{meqou-geometry-and-mass/mass-endomorphism/joint-galois-braid-cells.md}
+  \uses{def:hq-bi-filtration, prop:explicit-central-idempotent, meqou-foundations:prop:hecke-semisimple-criterion}
+Let $R$ be a nonzero commutative ring with an involution $\tau$, and let $q$ be a unit of $R$ with $\tau(q) = q^{-1}$. Assume that $q - q^{-1}$ is not a zero divisor and that $1 + q^2 + \cdots + q^{2(k-1)}$ is a unit for $1 \leq k \leq n + 1$. If $R$ is a field, this says that $q^{2k} \neq 1$ for $1 \leq k \leq n + 1$.
+
+Let $H = H_{n+1}(q)$ be the Hecke algebra over $R$, with generators $T_1, \dots, T_n$ and $T_i^2 = (q - q^{-1})T_i + 1$. A braid word $\beta$ acts on $H$ through its image, by multiplication $x \mapsto \beta x$ or by conjugation $x \mapsto \beta x \beta^{-1}$. The bar involution $x \mapsto \bar x$ is the ring automorphism of $H$ that is $\tau$ on scalars and sends $T_i$ to $T_i^{-1}$ \cite{kazhdan-lusztig1979}. Write $\bar\beta$ for the mirror word, in which every crossing is reversed. For a partition $\lambda$ of $n + 1$ let $e_\lambda$ be the central idempotent that acts as $1$ on the representation $V_\lambda$ of $\lambda$ and as $0$ on the others; the cell is the block $e_\lambda H$. When $R$ is a field and $q$ is not a root of unity, a formula for $e_\lambda$ is in \hyperref[prop:explicit-central-idempotent]{the proposition on central idempotents}.
+
+\begin{enumerate}
+  \item For every braid word $\beta$ and every $x \in H$,
+\end{enumerate}
+\[
+  \overline{\beta x} \;=\; \bar\beta\,\bar x .
+\]
+
+\begin{enumerate}
+  \item For every braid word $\beta$ and every $x \in H$,
+\end{enumerate}
+\[
+  \overline{\beta x \beta^{-1}} \;=\; \bar\beta\,\bar x\,\bar\beta^{-1} .
+\]
+
+\begin{enumerate}
+  \item \emph{(Multiplication.)} For each $i$, the equality $\overline{T_i x} = T_i \bar x$ holds only for $x = 0$.
+  \item \emph{(Conjugation.)} For $x \in e_\lambda H$, the equalities $\overline{T_i x T_i^{-1}} =\allowbreak{} T_i \bar x T_i^{-1}$ for all $i$ hold exactly when $x = c\,e_\lambda$ with $c \in R$.
+  \item These equalities hold for all $x \in e_\lambda H$ exactly when $\lambda$ is a single row or a single column.
+  \item \emph{(Coefficients.)} Let $\varphi \colon R \to S$ be a homomorphism of commutative rings. The map $H_{n+1}(q) \to H_{n+1}(\varphi(q))$ that applies $\varphi$ to the coefficients and sends $T_i$ to $T_i$ commutes with both actions of every braid word.
+  \item \emph{(Central elements.)} Let $x$ be a central element of $H$, and let $g \colon H \to H$ be any map with $g(x)$ central. Then $g(\beta x \beta^{-1}) =\allowbreak{} \beta\,g(x)\,\beta^{-1}$ for every braid word $\beta$.
+\end{enumerate}
+
+Parts 1, 2, 6 and 7 use neither the condition on $q - q^{-1}$ nor the condition on the sums.
+
+By 1 and 2, the bar involution and the braid group act together on the additive group of $H$ through the semidirect product in which the involution acts on braids by the mirror. By 4, bar commutes with conjugation by the generators on a subset of $e_\lambda H$ exactly when the subset consists of multiples of $e_\lambda$. This applies to the strata of a \hyperref[def:hq-bi-filtration]{bi-filtration} of $H$ itself, with idempotent $e_\lambda$.
+\end{theorem}
+
+\begin{proof}[{Proof: the bar involution and the braid action on the cells of the Hecke algebra}]
+  \label{prf:joint-galois-braid-cells}
+  \blockannot[drafted]{prf:joint-galois-braid-cells}{}{meqou-geometry-and-mass/mass-endomorphism/joint-galois-braid-cells-proof.md}
+  \uses{thm:joint-galois-braid-cells, meqou-foundations:prop:hecke-semisimple-criterion}
+The bar involution inverts each generator, so it exchanges the action of a braid with the action of its mirror. The two agree at $x$ only if $T_i^2$ acts on $\bar x$ trivially, and the quadratic relation turns a condition on $T_i^2$ into the same condition on $T_i$.
+
+\textbf{Parts 1 and 2.} Bar is a ring homomorphism with $\overline{T_i} = T_i^{-1}$. So it sends the image of a braid word to the image of the mirror word, and the image of $\beta^{-1}$ to the inverse of the image of $\bar\beta$. Apply it to the products $\beta x$ and $\beta x \beta^{-1}$.
+
+\textbf{Part 6.} The map of coefficients is a ring homomorphism that sends $T_i$ to $T_i$, so it sends the image of $\beta$ to the image of the same word. Apply it to the same two products.
+
+\textbf{Part 7.} Conjugation by an invertible element fixes every central element. So both sides are $g(x)$.
+
+\textbf{Part 3.} Put $y = \bar x$. The equality says $T_i^{-1} y = T_i y$, that is $y = T_i^2 y = (q - q^{-1})T_i y + y$. So $(q - q^{-1})T_i y = 0$. The algebra $H$ is a free $R$-module, and $q - q^{-1}$ is not a zero divisor in $R$, so $T_i y = 0$. Since $T_i$ is invertible, $y = 0$. Bar is injective, so $x = 0$.
+
+\textbf{Part 4.} Put $y = \bar x$ again. By part 2 the equality for $i$ says $T_i^{-1} y T_i = T_i y T_i^{-1}$, that is $y T_i^2 = T_i^2 y$. By the quadratic relation this is $(q - q^{-1})(y T_i - T_i y) = 0$. As in part 3 the scalar can be cancelled, so $y$ commutes with $T_i$. Apply bar: $x$ commutes with $T_i^{-1}$, hence with $T_i$. Every step can be reversed. So the equalities hold for all $i$ exactly when $x$ commutes with all the generators, that is when $x$ is in the center of $H$.
+
+It remains to find the central elements of $e_\lambda H$. Since the sums $1 + q^2 + \cdots + q^{2(k-1)}$ are units, $H$ is the product of the algebras $\mathrm{End}_R(V_\lambda)$, where $V_\lambda$ is the free module on the standard Young tableaux of shape $\lambda$. So $e_\lambda H$ is the algebra of matrices over $R$ whose rows and columns are indexed by these tableaux. An element of $e_\lambda H$ is central in $H$ exactly when its matrix commutes with all matrices, that is when the matrix is scalar. The identity matrix is $e_\lambda$, so these are the elements $c\,e_\lambda$.
+
+\textbf{Part 5.} By part 4 the equalities hold on the whole cell exactly when every matrix of the cell is central. If $\lambda$ has only one standard tableau, the matrices have size one and commute. If it has two different tableaux $S$ and $T$, the matrix with the single entry $1$ in position $(S, T)$ is not scalar, because $1 \neq 0$ in $R$. So the condition is that $\lambda$ has exactly one standard tableau.
+
+A single row has one standard tableau, because the entries increase along it, and so has a single column. If $\lambda$ is neither, it contains both the second cell of the first row and the second cell of the first column. The tableau filled row by row has $2$ in the first of these cells, and the tableau filled column by column has $2$ in the second, so the two are different.
 \end{proof}
 
 \begin{proposition}[{Orientation reversal as Markov-trace word reversal (trace cyclicity dual)}]
@@ -29321,6 +29623,505 @@ Let $U \subset M_0$ be an affine chart carrying a bundle initial condition $\mat
 \]
 \end{definition}
 
+\section{Kinematics and positioning against canonical quantum-gravity programmes}
+\label{sec:aether-lqg-comparison}
+\sectionannot{sec:aether-lqg-comparison}
+\phantomsection\label{prose:intro-gravity-spacetime-lqg-comparison}
+Loop quantum gravity, the ADM canonical decomposition and Ashtekar's connection variables are the established programmes nearest to the QOU construction on the spacetime side, so the framework's claims about gravity are best stated against them. The central item is the \hyperref[rem:lqg-adm-ashtekar-comparison]{dictionary with ADM, Ashtekar and loop quantum gravity}, which matches the contact affine chart to the spatial slice and the Reeb flow to lapse and shift. It is a structural comparison, not a theorem.
+
+Two prior-art remarks support single steps of that dictionary from outside the paper: $U_q(\mathfrak{su}(2))$ spin networks carry hyperbolic angle observables, and the $q$-Ward identities have separate unit-circle and real-$q$ solutions. Both are parallels only, and each remark states what it does not support. The dictionary's entry for horizon entropy is then made precise as a conjecture: the loop-quantum-gravity state count becomes the pole of a $q$-dimension partition function. A scope remark follows, because the spin-two summand of $\mathrm{Sym}^2$ of the gauge adjoint looks like a graviton: it is a representation of the gauge group, and no result of the paper maps that group to the Lorentz group.
+
+The section ends with the one proved kinematic statement, \hyperref[prose:cr-structure-lorentzian-lift]{the Lorentzian lift}: Fefferman's circle-bundle metric over a strictly pseudoconvex CR three-manifold has Lorentzian signature. The next section builds its open dynamical problem on this metric.
+
+On the observational side of strong-field geometry and lensing, dimensionless horizon, ringdown, and deflection invariants provide sharp tests independent of the open value of $G_N$. For black holes, exact Kerr shadow relations ($b_c^2 = 27 M^2$ in the Schwarzschild limit, tested by EHT M87* and Sgr A*), the eikonal Lyapunov--frequency lock ($\lambda_c = \Omega_c$, $(2n +\allowbreak{} 1)\omega_R =\allowbreak{} (2\ell +\allowbreak{} 1)\omega_I$) matching LIGO GW150914 quasinormal ringdown, and discrete four-dimensional $A_4^*$ Bekenstein--Mukhanov area spectroscopy ($8\pi G M \omega_{\mathrm{BM}} =\allowbreak{} \alpha_S c^3$) govern horizon echo delays while keeping Newton's constant explicitly open. In gravitational lensing, exact Viète and signed-magnification sum rules ($\mu_+ + \mu_- = 1$ for point-mass lenses) pair with the exact TDCOSMO mass-sheet transformation invariance ($\lambda_{\mathrm{MST}} = 0.9195$ preserving image positions and flux ratios while rescaling time-delay distances) and an achromatic-versus-chromatic delay test whose VLA radio-versus-optical null bounds quantum-pressure dispersion along lensing paths to $\vert A_{\mathrm{QP}}\vert  <\allowbreak{} 6.7 \times 10^{-10}\;\mathrm{m}^{-2}$.
+
+\phantomsection\label{rem:lqg-adm-ashtekar-comparison}\phantomsection\label{rem:lqg-quantum-group-hyperbolic-observables-prior-art}\phantomsection\label{rem:q-holography-two-regime-prior-art}\phantomsection\label{prose:cr-structure-lorentzian-lift}
+A three-dimensional CR manifold also arises on the Lorentzian side. In a
+four-dimensional spacetime with a shear-free congruence of null geodesics,
+the space of rays inherits a CR structure, and the congruence twists exactly
+when the contact form of that structure is non-degenerate
+\cite{nurowski-trautman2002}. The principal congruence of the
+Schwarzschild metric has no twist; that of the Kerr metric twists. Conversely,
+Lewandowski, Nurowski and Tafel construct the Lorentzian metrics carrying a
+given CR structure on their space of rays, and show that the vacuum Einstein
+equations force the CR structure to be realizable, that is, locally embeddable
+as a hypersurface in $\mathbb{C}^2$ \cite{lewandowski-nurowski-tafel1990}.
+
+On any strictly pseudoconvex contact CR three-manifold $(M^3, H, J, \theta)$
+with contact distribution $H = \ker\theta$, complex structure $J$ on $H$,
+positive-definite Levi form $L_\theta$ of principal eigenvalues
+$\ell_1, \ell_2 > 0$, and Reeb vector field $R_\theta$, Charles L. Fefferman's
+canonical conformal circle-bundle construction \cite{fefferman1976} — in John
+M. Lee's intrinsic pseudohermitian contact-form formulation \cite{lee1986} on
+the canonical circle bundle $\pi \colon C(M^3) \to M^3$ with vertical
+$S^1$-fibre generator $\partial_\sigma$ and connection $1$-form $\omega_0$
+($\omega_0(\partial_\sigma) = 1$) — defines the symmetric bilinear metric
+\[
+  g_\theta(u, v)
+  \;=\;
+  \theta(u)\,\omega_0(v) + \theta(v)\,\omega_0(u) + L_\theta(\pi_* u, \pi_* v).
+\]
+
+Its Gram determinant $\det G_{\mathrm{Feff}} =\allowbreak{} -\ell_1 \ell_2 <\allowbreak{} 0$ is
+independent of the Reeb connection shift $\omega_0(R_\theta)$, and an explicit
+unimodular congruence diagonalises $g_\theta$ to
+$\mathrm{diag}(-1, 1, \ell_1, \ell_2)$, establishing kinematic Lorentzian
+signature $(3, 1)$ with null $S^1$-fibre $g_\theta(\partial_\sigma, \partial_\sigma) =\allowbreak{} 0$,
+horizon-screen restriction $g_\theta\vert _H = L_\theta$, and zero tunable
+parameters once $\theta$ is fixed. The $q$-exterior derivative does not select
+a deformed CR structure: on functions it rescales the horizontal differential
+by $q^{-1}$ and leaves both $H$ and $J$ unchanged.
+
+This completes the relational progression initiated in the introduction
+\cite{leibniz-clarke1717,earman1989} without positing a substantival
+four-manifold or a classical Euclidean configuration quotient
+$\mathbb{R}^{3N}/\mathrm{E}(3)$ \cite{barbour-bertotti1982}: operational
+indiscernibility quotients the $n$-strand braid algebra modulo the null radical
+of the Jones--Markov trace ($z = q^3/(q^2 + 1)$, nontrivial for $n \ge 3$) onto
+the planar Temperley--Lieb algebra
+(Temperley--Lieb trace-radical quotient);
+Marc A. Rieffel's Lipschitz seminorm built from the categorical Dirac operator
+induces a faithful Kantorovich--Rubinstein transport metric on the quotient
+state space
+(Rieffel quotient faithfulness,
+\hyperref[prop:gram-degeneracy-blocks-connes]{Gram degeneracy}) \cite{rieffel1999}; and
+the strictly pseudoconvex three-dimensional contact CR boundary lifts
+canonically via $(C(M^3), g_\theta)$ to kinematic $(3, 1)$ Lorentzian signature
+with Reeb chronological flow $\phi_t = \exp(t\xi)$. Along the null Killing
+fibre $K = \partial_\sigma$, contact twist forces $\mathrm{Ric}(K, K) = 1/2 \neq 0$,
+ruling out a vacuum Einstein metric $\mathrm{Ric} = \Lambda g_\theta$; deriving
+dynamical Einstein field equations
+$\delta G_{ab} k^a k^b =\allowbreak{} (8\pi G/c^4)\,\delta T_{ab} k^a k^b$ for metric
+perturbations of $(C(M^3), g_\theta)$ from the categorical action is not
+established in this paper and remains conjectural.
+
+For the twisting Kerr congruence of spin parameter $a_* = Jc/(GM^2)$, the
+Bardeen--Press--Teukolsky innermost stable circular orbit obeys an exact
+algebraic polynomial, and the Novikov--Thorne radiative efficiency $\eta$
+satisfies the universal identity $3 r_{\mathrm{ISCO}}(1 -\allowbreak{} \eta)^2 =\allowbreak{} 3 r_{\mathrm{ISCO}} -\allowbreak{} 2$,
+spanning retrograde accretion ($3.77\%$), the Schwarzschild limit ($5.72\%$),
+and extremal prograde accretion ($42.26\%$). From the Christodoulou--Ruffini
+irreducible-mass law, reversible rotational energy extraction in the ergosphere
+is bounded universally by the Penrose ceiling $1 - 1/\sqrt{2} \approx 29.29\%$.
+In the weak-field gravitomagnetic regime around a spinning body, the Schiff
+polar-orbit precession ratio cancels $G$, $c$, and the central mass identically,
+matching Gravity Probe B ($-0.11\sigma$ for geodetic drift and $-0.26\sigma$
+for Lense--Thirring frame-dragging) as well as LAGEOS and LARES nodal-precession
+measurements; Newton's constant $G_N$ itself remains an unclosed open boundary
+rather than a derived output.
+
+\section{Routes to a gravitational coupling}
+\label{sec:aether-gravitational-coupling-routes}
+\sectionannot{sec:aether-gravitational-coupling-routes}
+\phantomsection\label{prose:gravitational-coupling-routes-intro}
+This section uses \emph{Models of QOUs} and \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the Aether}}.
+
+\hyperref[prose:cr-structure-lorentzian-lift]{The Lorentzian lift} gives Lorentzian kinematics with no free parameter, but no field equation of the paper carries a gravitational coupling. This section turns that gap into a precise open problem and assesses the ways it might be closed.
+
+The goal is the gravitational-coupling conjecture: a CR-natural functional on the contact form and a coupling in $\mathbb{Q}(q)^\times$ whose joint variation with the categorical action gives the Einstein equation on the Fefferman metric. The conjecture carries a fibre-coupled source term, and the block explains why it is forced: on the null generator of the circle fibre the Ricci side is positive while the pulled-back matter stress vanishes.
+
+The routes remark then tests three candidates against the conjecture. The total Webster scalar curvature is the natural functional, but varying the contact form inside a fixed CR structure is a conformal variation, so it yields only the trace of the Einstein equation. The spectral action needs a cutoff scale the model does not supply. The horizon-entropy pole gives a candidate value of the coupling only under the Clausius relation and a chosen area normalisation, neither of which is derived. All three remain open.
+
+Two propositions narrow the problem. \hyperref[prop:gravitational-coupling-scale]{The coupling is a scale}: rescaling the contact form carries solutions of the trace equation for one coupling to solutions for any other real coupling of the same sign, so that equation does not determine $\kappa$. The paper derives neither $\kappa$ in the unit set by the weight, nor that unit in terms of a mass. And \hyperref[prop:scalar-curvature-coupling-no-source]{a function pulled back from $M^3$ and coupled to the scalar curvature}, held fixed while the metric varies, supplies no fibre-coupled source: the field equation is then solvable only if the coupling cancels the Einstein tensor.
+
+\begin{proposition}[{The gravitational coupling is a scale in contact dimension $3$}]
+  \label{prop:gravitational-coupling-scale}
+  \blockannot[compiled]{prop:gravitational-coupling-scale}{QOU.GravitySpacetime.CouplingScale.coupling_is_scale}{meqou-geometry-and-mass/mechanics-of-the-aether/gravitational-coupling-scale.md}
+  \uses{prop:gravity-trace-equation-dim3, meqou-foundations:def:q-yang-mills-levi}
+Keep the notation of \hyperref[prop:gravity-trace-equation-dim3]{the trace field equation}, and give the weight a coefficient $c > 0$. For a real constant $\kappa \neq 0$, a contact form $\theta$ on $M^3$ and a connection $A$ let
+\[
+  \mathcal{A}_{\kappa, c}[A, \theta]
+  \;=\; \kappa^{-1} \int_M R_\theta \; \theta \wedge d\theta
+  \;+\; \int_M \bigl(1 + c\,\lvert f_\theta \rvert\bigr)\, f_\theta^2 \; \theta \wedge d\theta ,
+\]
+so that for $c = 1$ the second integral is the reading of the $q$-weighted curvature–Levi functional in contact dimension $3$, and $\mathcal{A}_{\kappa, 1}$ is the functional of the trace field equation. Fix $A$ and a constant $\mu > 0$.
+
+\begin{enumerate}
+  \item The contact form $\theta$ satisfies $R_\theta =\allowbreak{} \kappa\,\lvert f_\theta\rvert^3$ if and only if $\mu\theta$ satisfies the same equation with $\mu^2\kappa$ in place of $\kappa$.
+  \item $\mathcal{A}_{\mu\kappa,\, \mu c}[A, \mu\theta] =\allowbreak{} \mathcal{A}_{\kappa, c}[A, \theta]$, and $\kappa / c$ is unchanged by $(\kappa, c) \mapsto\allowbreak{} (\mu\kappa, \mu c)$.
+\end{enumerate}
+
+\textbf{Reading.} By (1), any two couplings of the same sign have the same solutions of the trace equation up to rescaling the contact form, so the trace equation cannot single out a value of $\kappa$ unless something else fixes the scale of $\theta$. By (2), a value of $\kappa$ has a meaning only relative to $c$: writing the weight with $c = 1$ chooses a unit for $\theta$, and $\kappa$ is measured in that unit. The \hyperref[def:mass-identity]{mass identity} contains neither a contact form nor a metric, so it does not relate this unit to the electron mass. Neither item determines $\kappa / c$. To obtain Newton's constant one needs a value of $\kappa / c$ and the unit of $\theta$ in terms of a mass; the paper derives neither.
+\end{proposition}
+
+\begin{proof}[{Proof (cited) that the gravitational coupling is a scale in contact dimension $3$}]
+  \label{prf:gravitational-coupling-scale}
+  \blockannot[drafted]{prf:gravitational-coupling-scale}{}{meqou-geometry-and-mass/mechanics-of-the-aether/gravitational-coupling-scale-proof.md}
+  \uses{prop:gravitational-coupling-scale}
+The idea is that the curvature term and the cubic term respond differently to a constant rescaling of $\theta$, and a change of $\kappa$ makes up the difference. The next paragraph records how each term scales; the two items then follow by algebra, and the last paragraph supplies the square root.
+
+\emph{How the terms scale.} Put $\hat\theta = \mu\theta$ with $\mu > 0$ constant. This is the case $u^2 = \mu$ of the pseudo-conformal change in \hyperref[prop:gravity-trace-equation-dim3]{the trace field equation}. The Webster curvature has the weight of an inverse length squared, and $\theta$ has the weight of a length squared, so $R_{\hat\theta} = \mu^{-1} R_\theta$ \cite{jerison-lee1987}. The curvature $F_A$ is fixed while $d\hat\theta = \mu\, d\theta$, so $f_{\hat\theta} = \mu^{-1} f_\theta$. The volume form gains the factor $\mu^2$.
+
+\emph{Item (1).} The left side of the trace equation has gained $\mu^{-1}$ and the cube on the right has gained $\mu^{-3}$. The equation for $\hat\theta$ with coupling $\hat\kappa$ therefore reads $\mu^{-1} R_\theta =\allowbreak{} \hat\kappa\, \mu^{-3} \lvert f_\theta\rvert^3$. For $\hat\kappa = \mu^2\kappa$ the powers of $\mu$ on the right combine to $\mu^{-1}$, and since $\mu$ is invertible the common factor cancels. What remains is the equation for $\theta$ with coupling $\kappa$, and each step can be reversed.
+
+\emph{Item (2).} Integrated against the volume form, the three terms of the action scale differently: the curvature term by $\mu^{-1}\mu^{2} = \mu$, the term $f_\theta^2$ by $\mu^{-2}\mu^2 = 1$, and the term $\lvert f_\theta\rvert^3$ by $\mu^{-3}\mu^2 = \mu^{-1}$. The first is compensated by $\kappa^{-1} \mapsto\allowbreak{} \mu^{-1}\kappa^{-1}$ and the last by $c \mapsto \mu c$; the middle one needs no compensation. So the action keeps its value under $(\kappa, c) \mapsto\allowbreak{} (\mu\kappa, \mu c)$, and in the quotient $\kappa / c$ the two factors $\mu$ cancel.
+\end{proof}
+
+\emph{The reading of item (1).} If $\kappa$ and $\hat\kappa$ are real, nonzero and of the same sign, then $\mu = \sqrt{\hat\kappa/\kappa}$ is a positive constant with $\hat\kappa = \mu^2\kappa$, so $\theta \mapsto \mu\theta$ is a bijection between the solutions for the two couplings.
+
+\begin{proposition}[{A function coupled to the scalar curvature supplies no fibre source}]
+  \label{prop:scalar-curvature-coupling-no-source}
+  \blockannot[compiled]{prop:scalar-curvature-coupling-no-source}{QOU.GravitySpacetime.ScalarCurvatureCoupling.fieldEquation_iff}{meqou-geometry-and-mass/mechanics-of-the-aether/scalar-curvature-coupling-no-source.md}
+  \uses{prose:cr-structure-lorentzian-lift, meqou-foundations:def:q-yang-mills-levi}
+Let $g_\theta$ be the Fefferman metric on the circle bundle $C(M^3)$ of a strictly pseudoconvex CR three-manifold (\hyperref[prose:cr-structure-lorentzian-lift]{the Lorentzian lift}), let $G$ be its Einstein tensor and $K$ the null generator of the circle fibres. Let $F$ be a smooth function on $M^3$, pulled back to $C(M^3)$, and let $T^{0}$ be a symmetric tensor on $C(M^3)$ with $T^{0}(K, K) = 0$, for instance the stress of fields pulled back from $M^3$ whose Lagrangian contains the metric only algebraically, with no curvature and no Christoffel symbols. Subtract the term $F\,R(g)$ from the gravitational Lagrangian $\kappa^{-1} R(g)$, where $F$ may have either sign. Under free variation of the metric $g$ with $F$ held fixed, this term contributes $F\,G -\allowbreak{} \nabla^2 F +\allowbreak{} (\Box F)\, g_\theta$ to the source, so that for constants $\kappa \neq 0$ and $\Lambda$ the field equation is
+\[
+  \kappa^{-1} G + \Lambda\, g_\theta \;=\; F\,G \;-\; \nabla^2 F \;+\; (\Box F)\, g_\theta \;+\; T^{0} .
+\]
+
+\textbf{Proposition.} The field equation holds if and only if $F$ is the constant $\kappa^{-1}$ and $\Lambda\, g_\theta = T^{0}$.
+
+\textbf{Reading.} The Einstein tensor has disappeared: a solution exists only when the coupling to $F$ cancels the gravitational term completely. A function pulled back from $M^3$ and coupled to the scalar curvature is therefore no substitute for the fibre-coupled source $T^{\mathrm{fib}}$ of the gravitational-coupling conjecture. The statement does not cover functions that vary along the fibre, functions $F$ that themselves depend on the metric, terms nonlinear in $R(g)$, or terms that couple a field strength or the derivatives of a scalar to the Ricci, Riemann or Weyl tensor. The $q$-weighted curvature–Levi functional contains no term built from the curvature of $\theta$ at all.
+\end{proposition}
+
+\begin{proof}[{Proof (cited) that a function coupled to the scalar curvature supplies no fibre source}]
+  \label{prf:scalar-curvature-coupling-no-source}
+  \blockannot[drafted]{prf:scalar-curvature-coupling-no-source}{}{meqou-geometry-and-mass/mechanics-of-the-aether/scalar-curvature-coupling-no-source-proof.md}
+  \uses{prop:scalar-curvature-coupling-no-source}
+The idea is to evaluate the field equation on the one direction that a field on $M^3$ cannot see, the null fibre generator $K$. The two derivative terms and $T^{0}$ form one tensor that vanishes on $(K, K)$, the Einstein tensor does not, and what remains is linear algebra at one point.
+
+\emph{The field equation.} For fixed $F$, the Palatini identity and two integrations by parts give, up to a divergence,
+\[
+  \delta\bigl(F\,R(g)\sqrt{\lvert g\rvert}\bigr) \;=\; \bigl(F\,G - \nabla^2 F + (\Box F)\, g\bigr)_{ab}\, \delta g^{ab}\, \sqrt{\lvert g\rvert} .
+\]
+
+For constant $F$ this is the usual variation $F\,G$ of the scalar curvature. Because $F\,R(g)$ is subtracted from $\kappa^{-1}R(g)$, its variation stands on the source side with a plus sign.
+
+\emph{Every term except the Einstein tensor vanishes on $(K, K)$.} The metric terms vanish because $g_\theta(K, K) = 0$, and $T^{0}(K, K) = 0$ by assumption. For the Hessian, $K$ is a Killing field of constant length, so $\nabla_K K =\allowbreak{} -\tfrac12 \operatorname{grad} g_\theta(K, K) =\allowbreak{} 0$. Since $F$ is constant along the fibres, $K F = 0$, and hence $\nabla^2 F(K, K) =\allowbreak{} K(K F) -\allowbreak{} (\nabla_K K) F =\allowbreak{} 0$.
+
+\emph{The Einstein tensor does not.} Because $K$ is null, $G(K, K) = \mathrm{Ric}(K, K)$, and this is positive for every Fefferman metric \cite{graham1987,cap-gover2006}.
+
+\emph{Conclusion.} On $(K, K)$ the field equation is $\kappa^{-1} G(K, K) = F\, G(K, K)$. Dividing by the nonzero number $G(K, K)$ gives $F = \kappa^{-1}$ at each point, so $F$ is constant. Its derivatives then vanish and $F\,G$ cancels $\kappa^{-1} G$, which leaves $\Lambda\, g_\theta = T^{0}$. Conversely, if $F = \kappa^{-1}$ is constant and $\Lambda\, g_\theta = T^{0}$, both sides of the field equation agree term by term.
+\end{proof}
+
+\section{The stochastic reading}
+\label{sec:aether-stochastic-reading}
+\sectionannot{sec:aether-stochastic-reading}
+\begin{definition}[{The Gibbs weight of a doublet state}]
+  \label{def:gibbs-weight}
+  \blockannot[drafted]{def:gibbs-weight}{QOU.Nuclear.GibbsVertexState.gibbsUp}{meqou-geometry-and-mass/mechanics-of-the-aether/gibbs-weight.md}
+For the doublet $V=\mathbb{C}^2$ with $K=\mathrm{diag}(q,q^{-1})$, the \textbf{\defterm{gibbs-weight}{Gibbs weight}} of the up state is $p_+=q/(q+q^{-1})$ and of the down state $p_-=q^{-1}/(q+q^{-1})$. They sum to $1$, and $p_+/p_-=q^2$. On $V^{\otimes n}$ the Gibbs weight of a basis vector is the product of its leg weights.
+
+This is the Boltzmann weight of a two-level system with energy ratio fixed by $q$: at $q=1$ both weights are $1/2$ and the classical counting of two equally likely states is recovered. With $o=\tanh\ln q$, $2p_\pm=1\pm o$. The two-row Markov parameter $z=q^3/(q^2+1)$ is $q\,p_+$: the Gibbs mean of the braiding on one leg.
+
+Formal statement: \href{../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean}{Gibbs weights of the doublet}.
+\end{definition}
+
+\begin{definition}[{The vertex factor: uniform weight over Gibbs weight on the legs of a vertex}]
+  \label{def:vertex-factor}
+  \blockannot[drafted]{def:vertex-factor}{QOU.Nuclear.GibbsVertexState.legWeight}{meqou-geometry-and-mass/mechanics-of-the-aether/vertex-factor.md}
+  \uses{def:gibbs-weight}
+For a vertex vector $v$ on $n$ doublet legs, the \textbf{\defterm{vertex-factor}{vertex factor}} is the uniform weight $2^{-n}$ divided by the Gibbs weight of the leg states of $v$ (see \hyperref[def:gibbs-weight]{Gibbs weight}). It is multiplicative over legs and depends only on the total weight $m$ of $v$: $[2]^2/(4q^{m})$ for two legs. Both legs up give $(1+o)^{-2}$, both down $(1-o)^{-2}$, and any weight-zero vector (including the singlet) gives $1/(1-o^2)$.
+
+Classical recovery: at $q=1$ every factor is $1$. A neutral vertex has weight $0$, so its factor is unchanged under $q\mapsto q^{-1}$ and carries no handedness; a charged vertex has weight $\pm2$ and is automatically a highest- or lowest-weight vector of $V\otimes V$.
+
+Whether the scored value is the uniform-state value is a separate conjecture, that the vertex state is the Gibbs state; this definition fixes only the ratio.
+
+Formal statement: \href{../../quantum-observable-universe/lean/QOU/Nuclear/GibbsVertexState.lean}{leg and pair weights}.
+\end{definition}
+
+\section{A bar-invariant combination of the Hoefsmit coupling}
+\label{sec:aether-bar-leibniz-c5}
+\sectionannot{sec:aether-bar-leibniz-c5}
+\phantomsection\label{prose:c5-leibniz-decomposition-intro}
+This section uses \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the Aether}}.
+
+The off-diagonal Hoefsmit coupling on $V_{(2,1)}$ satisfies $b(q)^2 = 1 - 1/[2]_q^2$, so it is unchanged by the bar involution $q \mapsto q^{-1}$. \hyperref[prop:c5-involution-leibniz-decomposition]{The decomposition proposition} proves this and evaluates the combination $c_5^{\mathrm{dec}} =\allowbreak{} -b^2 -\allowbreak{} \tfrac12 =\allowbreak{} -\tfrac32 +\allowbreak{} 1/[2]_q^2$, at $q = 1$ and at the silver ratio among others. The polynomial bar involution itself is developed in \hyperref[sec:aether-classical-limit]{The classical limit}. A table lists the bar-skew skein parameters.
+
+\begin{proposition}[{Decomposition quantity $c_5^{\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$}]
+  \label{prop:c5-involution-leibniz-decomposition}
+  \blockannot[compiled]{prop:c5-involution-leibniz-decomposition}{QOU.BraidKnot.c5_decomposition_via_quantum_two}{meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition.md}
+\emph{For $q \neq 0$ define the Hoefsmit off-diagonal coupling squared on $V_{(2,1)}$,}
+\[
+b(q)^2 \;=\; \frac{q^4+q^2+1}{(q^2+1)^2},
+\]
+
+\emph{and the decomposition quantity}
+\[
+c_5^{\mathrm{dec}}(q) \;:=\; \underbrace{-b(q)^2}_{\text{pure-}\sigma\text{ Kashiwara}} \;-\; \underbrace{\tfrac{1}{2}}_{\text{averaged-crossing fingerprint}} .
+\]
+
+\emph{Then $b(q)^2 = 1 - 1/[2]_q^2$ with $[2]_q = q + q^{-1}$, and hence}
+\[
+c_5^{\mathrm{dec}}(q) \;=\; -\tfrac{3}{2} + \frac{1}{[2]_q^{2}} .
+\]
+
+\emph{At the silver ratio $q = 1+\sqrt2$ the pure-$\sigma$ part evaluates to $-b^2 = -7/8$ (there $h = 2$ and $[2]_q = 2\sqrt2$, so $b^2 = 1 - 1/[2]_q^2 = 7/8$).}
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of Decomposition quantity $c_5^{\mathrm{dec}} = -b^2 - 1/2 = -3/2 + 1/[2]_q^2$}]
+  \label{prf:c5-involution-leibniz-decomposition}
+  \blockannot[drafted]{prf:c5-involution-leibniz-decomposition}{QOU.BraidKnot.c5_decomposition_via_quantum_two}{meqou-geometry-and-mass/mechanics-of-the-aether/c5-involution-leibniz-decomposition-proof.md}
+  \uses{prop:c5-involution-leibniz-decomposition}
+The idea is that $b(q)^2$ is "one minus something small": its numerator $q^4 + q^2 + 1$ is the square $(q^2+1)^2$ minus $q^2$. Dividing by $(q^2+1)^2$ turns that $q^2/(q^2+1)^2$ into $1/[2]_q^2$, because $[2]_q = (q^2+1)/q$. The closed form for $c_5^{\mathrm{dec}}$ is then one substitution.
+
+\textbf{Step 1. $b(q)^2 = 1 - 1/[2]_q^2$.} For $q \ne 0$ and $q^2 + 1 \ne 0$, $[2]_q = q + q^{-1} = (q^2 + 1)/q$, so $1/[2]_q^2 = q^2/(q^2+1)^2$. Hence
+\[
+  1 - \frac{1}{[2]_q^2} = \frac{(q^2+1)^2 - q^2}{(q^2+1)^2} = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = b(q)^2 .
+\]
+
+\textbf{Step 2. The closed form.} By definition $c_5^{\mathrm{dec}} =\allowbreak{} -b(q)^2 -\allowbreak{} \tfrac12$. Substituting Step 1,
+\[
+  c_5^{\mathrm{dec}}(q) = -\Bigl(1 - \frac{1}{[2]_q^2}\Bigr) - \frac12 = -\frac32 + \frac{1}{[2]_q^2}. \qquad \square
+\]
+
+\textbf{The silver ratio.} At $q = 1 + \sqrt2$, $q^{-1} = \sqrt2 - 1$, so $[2]_q = 2\sqrt2$ and $[2]_q^2 = 8$. Step 1 gives $b^2 = 7/8$, so the pure-$\sigma$ part is $-7/8$, and Step 2 gives $c_5^{\mathrm{dec}} = -11/8$. At $q = 1$, $[2]_q = 2$ and $c_5^{\mathrm{dec}} = -5/4$.
+
+Since $[2]_q^2 = h^2 + 4$ with $h = q - q^{-1}$, the closed form is also $-\tfrac32 + 1/(h^2 + 4)$: an even function of $h$, so unchanged by the bar involution $h \mapsto -h$, lying in $(-\tfrac32, -\tfrac54]$ for real $h$ with its maximum at $h = 0$.
+\end{proof}
+
+\section{The Markov closure of $\sigma_1^2$}
+\label{sec:aether-markov-closure-sigma1-squared}
+\sectionannot{sec:aether-markov-closure-sigma1-squared}
+\phantomsection\label{prose:markov-closure-ck-extraction-intro}
+This section uses \hyperref[chap:mechanics-of-the-aether]{\emph{Mechanics of the Aether}}.
+
+The \hyperref[prop:tl-bratteli-walk]{Temperley–Lieb Bratteli walk} of \emph{Mechanics of the Aether} weighs open braid prefixes. This section records what is known for the simplest closed braid, $\sigma_1^2$ on two strands, and lists the strand numbers to which the setting extends.
+
+\hyperref[rem:F3-eps6-leading-eq-neg-2b-cubed]{The first remark} evaluates $b(1)^3 = 3\sqrt3/8$ for the Hoefsmit coupling and with it the leading coefficient of $1 - 2b^3\hbar_q^6$ at $q = 1$. \hyperref[rem:markov-closure-map-axiomatic]{The second} gives the two facts behind the value $-2$ of $\sigma_1^2$: its closure is the Hopf link, and the Jones polynomial of the Hopf link is $-2$ at $q = 1$. The table lists the specialisations of the $n$-strand braid interface.
+
+\phantomsection\label{rem:F3-eps6-leading-eq-neg-2b-cubed}\phantomsection\label{rem:markov-closure-map-axiomatic}\section{The Reeb infinitesimal and motivic-Galois braid commutation}
+\label{sec:aether-reeb-infinitesimal-galois-braid-commutation}
+\sectionannot{sec:aether-reeb-infinitesimal-galois-braid-commutation}
+\phantomsection\label{prose:reeb-infinitesimal-galois-braid-commutation-intro}
+This section uses \emph{Mass Analysis}.
+
+The two preceding sections apply the bar involution and the braid action to the same Hecke elements, which presumes the two are compatible. This section proves the compatibility on a cell of dimension two. \hyperref[prop:joint-galois-braid-figure-8-verified]{The figure-eight proposition} shows that, on Hoefsmit's seminormal representation of the $(2,2)$ cell of $H_4(q)$, the coefficient bar intertwines the braid action with its barred action. The interpretation remark explains why this, and not commutation, is the right statement: bar is semilinear and sends each generator to its inverse, as the Kazhdan–Lusztig bar involution does on the whole Hecke algebra. The same law on every cell of $H_n(q)$, for every $n$ and generic $q$, and the elements of a cell at which bar commutes with conjugation by the generators, are in \hyperref[thm:joint-galois-braid-cells]{the theorem on cells}.
+
+\begin{proposition}[{Bar intertwines the braid action on the figure-8 cell with its barred braid action}]
+  \label{prop:joint-galois-braid-figure-8-verified}
+  \blockannot[drafted]{prop:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{meqou-geometry-and-mass/mechanics-of-the-aether/joint-galois-braid-figure-8-verified.md}
+  \uses{thm:joint-galois-braid-cells, def:hq-bi-filtration}
+Let $\rho$ be Hoefsmit's seminormal representation of the figure-8 cell $\lambda_K = (2,2)$ of $H_4(q)$, the dominant cell of the \refterm{hq-bi-filtration}{bi-filtration} row $\mathcal{H}_q^{(2, 4_1)}$. It is written in the basis of standard tableaux of shape $(2,2)$, with generators normalised by $(\sigma_i -\allowbreak{} q)(\sigma_i +\allowbreak{} q^{-1}) =\allowbreak{} 0$, over a commutative ring in which $q$ and $q^2 + 1$ are units.
+
+Two involutions act. The coefficient bar $*$ is a ring endomorphism with $*(q) = q^{-1}$, applied to vectors entry by entry. The braid bar $w \mapsto \bar w$ sends each generator $\sigma_i$ to $\sigma_i^{-1}$.
+
+For every word $w$ in $\sigma_1^{\pm 1}, \sigma_2^{\pm 1}, \sigma_3^{\pm 1}$ and every vector $x$ of the cell,
+\[
+  *\bigl(\rho(w)\,x\bigr) \;=\; \rho(\bar w)\;*(x).
+\]
+
+So, if $q^2 \neq 1$, the coefficient bar does not commute with the braid action on the cell: on the first basis vector $e$, $*(\sigma_1 e) = q^{-1} e$, while $\sigma_1 {*(e)} = q e$. It intertwines the action of $w$ with the action of $\bar w$. The same identity holds on the other two cells of $H_4(q)$ of dimension greater than one, $(3,1)$ and $(2,1,1)$, where $q^4 + q^2 + 1$ is also assumed to be a unit.
+
+This is the matrix form, on one cell, of \hyperref[thm:joint-galois-braid-cells]{the general law for the bar involution and the braid action}. On this cell the two actions combine through the twist $w \mapsto \bar w$, and for $q^2 \neq 1$ not by plain commutation.
+\end{proposition}
+
+\begin{proof}[{Proof that bar intertwines the braid action on the figure-8 cell}]
+  \label{prf:joint-galois-braid-figure-8-verified}
+  \blockannot[drafted]{prf:joint-galois-braid-figure-8-verified}{QOU.BringsSurface.HoefsmitBarSelfDual.figure_8_bar_equivariant}{meqou-geometry-and-mass/mechanics-of-the-aether/joint-galois-braid-figure-8-verified-proof.md}
+  \uses{prop:joint-galois-braid-figure-8-verified}
+The proof has three steps. First, bar sends each generator to its inverse. Second, this passes from generators to words. Third, it passes from matrices to vectors. Write $h = q - q^{-1}$.
+
+\textbf{Bar sends each generator to its inverse.} In the seminormal form every generator $S$ acts on a tableau either by a scalar or by a $2 \times 2$ block whose two eigenvalues are $q$ and $-q^{-1}$. The quadratic relation $S^2 = hS + 1$ says $(S - h)S = 1$, so $S^{-1} = S - h$. Applying $*$ to the entries of $S$ gives exactly $S - h$. On the diagonal generators $S = \mathrm{diag}(q, -q^{-1})$ this is $*(S) =\allowbreak{} \mathrm{diag}(q^{-1}, -q) =\allowbreak{} S -\allowbreak{} h$. On the generator with off-diagonal entries,
+\[
+  S = \begin{pmatrix} -\dfrac{q^{-1}}{q^2+1} & 1 \\[6pt] \dfrac{q^4+q^2+1}{(q^2+1)^2} & \dfrac{q^3}{q^2+1} \end{pmatrix},
+\]
+the only input beyond $*(q) = q^{-1}$ is $*\bigl((q^2+\allowbreak{}1)^{-1}\bigr) =\allowbreak{} (q^{-2}+\allowbreak{}1)^{-1} =\allowbreak{} q^2 (q^2+\allowbreak{}1)^{-1}$. With it each entry of $*(S)$ equals the corresponding entry of $S - h$. For example, the top-left entry becomes $-q \cdot q^2 (q^2+\allowbreak{}1)^{-1} =\allowbreak{} -q^3/(q^2+\allowbreak{}1)$, and $-q^{-1}/(q^2+1) - h = -q^3/(q^2+1)$ as well. So $*(S) = S^{-1}$.
+
+The reason it works is that $*$ exchanges the two eigenvalues of $S$ with those of $S^{-1}$. It sends $q$ to $q^{-1}$ and $-q^{-1}$ to $-q$, and the seminormal entries are built from $q$ in a way that $*$ carries into the same formulas for $S^{-1}$.
+
+\textbf{From generators to words.} Write $*$ on matrices entry by entry. It is multiplicative, $*(AB) = *(A)\,*(B)$, because $*$ is a ring map. Then $*(\rho(\sigma_i)) =\allowbreak{} \rho(\sigma_i)^{-1} =\allowbreak{} \rho(\bar\sigma_i)$, and $*(\rho(\sigma_i^{-1})) =\allowbreak{} \rho(\sigma_i) =\allowbreak{} \rho(\bar{\sigma_i^{-1}})$. Both sides of $*(\rho(w)) = \rho(\bar w)$ are multiplicative in $w$, so they agree on every word.
+
+\textbf{From matrices to vectors.} For a vector $x$, $*(Ax) = *(A)\,*(x)$, again because $*$ is a ring map. Therefore $*(\rho(w)x) = \rho(\bar w)\,*(x)$.
+
+The same three steps apply on the cells $(3,1)$ and $(2,1,1)$. There the inverse $(q^4+q^2+1)^{-1}$ also appears, and $*$ sends it to $q^4 (q^4+q^2+1)^{-1}$.
+\end{proof}
+
+\phantomsection\label{rem:joint-galois-braid-figure-8-verified-interpretation}\section{Lusztig canonical basis, the AJ correspondence, and the reverse limit}
+\label{sec:aether-canonical-basis-reverse-limits}
+\sectionannot{sec:aether-canonical-basis-reverse-limits}
+\phantomsection\label{prose:canonical-basis-reverse-limits-intro}
+This section uses \emph{Braids and Knots} and \emph{Post-Wall Archimedean Period and Three-Calibration Realisation}.
+
+The bar involution $q \mapsto q^{-1}$ of the previous section fixes $q = 1$ and exchanges $q \to 0$ with $q \to \infty$. This section studies the boundary values of $q$, complementing the proved adelic Reeb restricted-product assembly at $q \to 1$. One statement here is conjectural, the identification of the dilogarithm asymptotics; the others are proved.
+
+\hyperref[prop:lusztig-canonical-basis-q-eq-1]{The Kazhdan–Lusztig basis} of the Hecke algebra consists of bar-invariant elements $C_w$, one for each permutation $w$. Each is determined by its value $T_w$ at $q = \infty$, and at $q = 1$ they give a basis of the group algebra $\mathbb{Z}[S_n]$. The AJ identification, conditional on bar-involution folding and the Ding–Iohara–Miki pentagon, identifies the Faddeev and Rogers dilogarithm asymptotics with the saddle equations of the quantum $A$-polynomial; a remark spells out its saddle regimes. Applying bar to the crystal limit at $q \to 0$ gives \hyperref[prop:reverse-crystal-bar-image]{the reverse limit}, a reverse crystal at $q \to \infty$ with the same crystal graph. Last, the \hyperref[def:jackson-depth-filtration]{Jackson depth filtration} is defined, and \hyperref[prop:jackson-depth-baer-star]{a proposition} shows that each depth piece generates a Baer-$*$-ring under bar whose only projections are $0$ and $1$.
+
+\begin{proposition}[{The Kazhdan–Lusztig basis of the Hecke algebra and its value at $q = 1$}]
+  \label{prop:lusztig-canonical-basis-q-eq-1}
+  \blockannot[compiled]{prop:lusztig-canonical-basis-q-eq-1}{QOU.SchurWeyl.KazhdanLusztigSn.kazhdanLusztig_basis}{meqou-geometry-and-mass/mechanics-of-the-aether/lusztig-canonical-basis-q-eq-1.md}
+  \uses{meqou-foundations:prop:hecke-standard-basis, meqou-foundations:def:bar-involution}
+Let $R$ be a commutative ring and $n \ge 1$. The Hecke algebra $H_n$ over $R[q, q^{-1}]$ has generators $\sigma_1, \dots, \sigma_{n-1}$ with $\sigma_i^2 =\allowbreak{} (q -\allowbreak{} q^{-1})\,\sigma_i +\allowbreak{} 1$ and the braid relations, and the standard basis $T_w$, $w \in S_n$. Write $\ell(w)$ for the number of inversions of $w$, and $x \mapsto \bar x$ for the bar involution, with $\bar q = q^{-1}$ and $\bar\sigma_i = \sigma_i^{-1}$.
+
+\begin{enumerate}
+  \item \emph{For every $w \in S_n$ there is exactly one element $C_w \in H_n$ with $\overline{C_w} = C_w$ and}
+\end{enumerate}
+\[
+  C_w = T_w + \sum_{\ell(y) < \ell(w)} p_{y,w}\,T_y , \qquad p_{y,w} \in q^{-1} R[q^{-1}] .
+\]
+
+\emph{The $p_{y,w}$ are images of polynomials in $q^{-1}\mathbb{Z}[q^{-1}]$ that do not depend on $R$.}
+
+\begin{enumerate}
+  \item \emph{Let $u$ be a unit of $R$, and let $H_n(u)$ be the Hecke algebra over $R$ with $q = u$. The elements $C_w(u) =\allowbreak{} T_w +\allowbreak{} \sum_y p_{y,w}(u)\,T_y$ form a basis of $H_n(u)$.}
+  \item \emph{For $u = 1$ the map $\sigma_i \mapsto s_i$ is an isomorphism $H_n(1) \cong R[S_n]$. It sends $C_w(1)$ to}
+\end{enumerate}
+\[
+  c_w = w + \sum_{\ell(y) < \ell(w)} p_{y,w}(1)\,y , \qquad p_{y,w}(1) \in \mathbb{Z} ,
+\]
+
+\emph{and the $c_w$ form a basis of $R[S_n]$.}
+
+The $C_w$ are the \textbf{Kazhdan–Lusztig basis} of $H_n$, in the normalisation of George Lusztig's canonical bases \cite{lusztig1990}. In terms of the polynomials $P_{y,w}$ of David Kazhdan and George Lusztig \cite{kazhdan-lusztig1979}, $p_{y,w} =\allowbreak{} q^{\ell(y) - \ell(w)} P_{y,w}(q^2)$. So $P_{y,w}(1) = p_{y,w}(1)$ is the coefficient of $y$ in $c_w$.
+
+\textbf{What the theorem says about the limits.} By item 1, $C_w$ is $T_w$ up to terms with coefficients in $q^{-1}R[q^{-1}]$, so $C_w$ becomes $T_w$ at $q = \infty$, and bar-invariance determines $C_w$ from this value. By item 3 the same element has a value at $q = 1$ in the group algebra. So the $C_w$ join a basis at $q = \infty$, a basis of $H_n(u)$ at every unit $u$, and a basis of $R[S_n]$ at $q = 1$, all indexed by $S_n$. \hyperref[prop:reverse-crystal-bar-image]{The reverse limit} treats the two ends $q \to 0$ and $q \to \infty$ for crystals.
+
+\textbf{Example, $n = 2$.} Here $C_1 = 1$ and $C_{s} = \sigma_1 + q^{-1}$. Indeed $\sigma_1^{-1} =\allowbreak{} \sigma_1 -\allowbreak{} (q -\allowbreak{} q^{-1})$, so $\overline{\sigma_1 + q^{-1}} =\allowbreak{} \sigma_1 -\allowbreak{} q +\allowbreak{} q^{-1} +\allowbreak{} q =\allowbreak{} \sigma_1 +\allowbreak{} q^{-1}$. At $q = 1$ this gives the basis $1,\ 1 + s$ of $R[S_2]$. The sign character sends $1 + s$ to $0$, so it does not take the values $\pm 1$ on this basis, although it does on the basis of permutations.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the Kazhdan–Lusztig basis theorem and its value at $q = 1$}]
+  \label{prf:lusztig-canonical-basis-q-eq-1}
+  \blockannot[drafted]{prf:lusztig-canonical-basis-q-eq-1}{QOU.SchurWeyl.KazhdanLusztigSn.kazhdanLusztig_basis}{meqou-geometry-and-mass/mechanics-of-the-aether/lusztig-canonical-basis-q-eq-1-proof.md}
+  \uses{prop:lusztig-canonical-basis-q-eq-1, meqou-foundations:prop:hecke-standard-basis, meqou-foundations:def:bar-involution}
+The idea is that the bar involution changes $T_w$ only by shorter terms, so $C_w$ can be found one length at a time. At each length the equation to solve is an equation between Laurent polynomials, and asking for negative powers of $q$ only makes its solution unique.
+
+\textbf{Step 1: the bar involution is triangular.} For every $w$, $\overline{T_w} =\allowbreak{} T_w +\allowbreak{} (\text{a combination of the } T_y \text{ with } \ell(y) <\allowbreak{} \ell(w))$. Take a reduced word $w = s_{i_1} \cdots s_{i_k}$, $k = \ell(w)$. Then $T_w =\allowbreak{} \sigma_{i_1} \cdots \sigma_{i_k}$ and $\overline{T_w} =\allowbreak{} \sigma_{i_1}^{-1} \cdots \sigma_{i_k}^{-1}$, with $\sigma_i^{-1} =\allowbreak{} \sigma_i -\allowbreak{} (q -\allowbreak{} q^{-1})$. By item 3 of the standard basis, multiplying $T_y$ by $\sigma_i$ gives terms of length at most $\ell(y) + 1$. So a product of $j$ generators has terms of length at most $j$ only. Expanding $\overline{T_w}$, the term without a factor $q - q^{-1}$ is $T_w$, and every other term is a multiple of a product of fewer than $k$ generators.
+
+It follows that for $x = \sum_{\ell(y) \le m} a_y T_y$ the coefficient of $\bar x$ at a $T_y$ with $\ell(y) = m$ is $\overline{a_y}$. Shorter terms of $x$ do not contribute to it, and neither do the other terms of length $m$.
+
+\textbf{Step 2: uniqueness.} Let $C$ and $C'$ both have the properties in item 1 for the same $w$, and $x = C - C'$. Then $\bar x = x$ and all coefficients of $x$ lie in $q^{-1}R[q^{-1}]$. If $x \ne 0$, let $m$ be the greatest length that occurs in it, and $a_y \neq 0$ a coefficient with $\ell(y) = m$. By Step 1, $\overline{a_y} = a_y$. But $a_y$ has only negative powers of $q$ and $\overline{a_y}$ only positive ones, so $a_y = 0$, a contradiction. Hence $C = C'$.
+
+\textbf{Step 3: existence over $\mathbb{Z}$.} Let $x = \overline{T_w} - T_w$. By Step 1 its terms have length less than $\ell(w)$, and $\bar x = -x$. We show that every $x$ with $\bar x = -x$ is $y - \bar y$, where the coefficients of $y$ lie in $q^{-1}\mathbb{Z}[q^{-1}]$ and the terms of $y$ are no longer than those of $x$. We use induction on the greatest length $m$ in $x$. A coefficient $a$ of $x$ at length $m$ satisfies $\bar a = -a$ by Step 1. So the coefficients of $a$ at $q^j$ and $q^{-j}$ are opposite, and the constant term $a_0$ satisfies $2a_0 = 0$, hence $a_0 = 0$ in $\mathbb{Z}$. With $b$ the part of $a$ in negative powers, $a = b - \bar b$. Let $y_0$ be the sum of these $b\,T_z$ over the $z$ of length $m$. Then $x - (y_0 - \overline{y_0})$ has only terms of length less than $m$ and changes sign under the bar involution, and the induction hypothesis applies to it.
+
+Now put $C_w = T_w + y$ for this $x$. Since $\overline{T_w} = T_w + y - \bar y$,
+\[
+  \overline{C_w} = \overline{T_w} + \bar y = T_w + y = C_w ,
+\]
+and $C_w$ has the form asked for in item 1.
+
+\textbf{Step 4: existence over $R$.} The argument of Step 3 for $a_0$ fails if $2$ is a zero divisor in $R$, so we use the result over $\mathbb{Z}$. The ring map $\mathbb{Z}[q, q^{-1}] \to\allowbreak{} R[q, q^{-1}]$ and $\sigma_i \mapsto \sigma_i$ give a ring map between the two Hecke algebras. It sends $T_w$ to $T_w$ and commutes with the bar involutions, because both composites agree on scalars and on generators. So the image of $C_w$ over $\mathbb{Z}$ has the properties in item 1 over $R$. By Step 2 it is the only element that has them. This proves item 1, and shows that the $p_{y,w}$ come from $\mathbb{Z}$.
+
+\textbf{Step 5: bases.} For a unit $u$ of $R$, the matrix that expresses the $C_w(u)$ through the $T_y$ has the entry $1$ at $y = w$ and the entry $0$ at $y \ne w$ with $\ell(y) \ge \ell(w)$. Ordered by length, it is triangular with $1$ on the diagonal, so it is invertible over $R$. This proves item 2.
+
+\textbf{Step 6: the value at $q = 1$.} For $u = 1$ the quadratic relation reads $\sigma_i^2 = 1$, so $\sigma_i \mapsto s_i$ defines a map $H_n(1) \to R[S_n]$. It sends $T_w$ to $w$, by a reduced word. So it maps a basis to a basis and is an isomorphism. It sends $C_w(1)$ to $\sum_y p_{y,w}(1)\,y$, and by item 2 these elements form a basis of $R[S_n]$. The numbers $p_{y,w}(1)$ are integers because $p_{y,w}$ has integer coefficients.
+\end{proof}
+
+\begin{proposition}[{The reverse crystal at $q \to \infty$ is the bar image of the Kashiwara crystal}]
+  \label{prop:reverse-crystal-bar-image}
+  \blockannot[compiled]{prop:reverse-crystal-bar-image}{QuantumStrings.reverse_crystal}{meqou-geometry-and-mass/mechanics-of-the-aether/reverse-limit-q-to-infinity.md}
+  \uses{meqou-foundations:def:bar-involution, meqou-foundations:prop:hecke-simple-modules-restricted}
+The Kashiwara crystal limit $q \to 0$ (the crystal of simple modules) has a counterpart at $q \to \infty$, obtained from it by the bar involution $q \mapsto q^{-1}$ (Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections, D1). Below, that counterpart is defined and shown to be a crystal with the same graph.
+
+\textbf{Setting.} Let $R$ be a commutative ring and $q \in R$ a unit. Let $M$ be an $R$-module that is the direct sum of weight spaces $M_\mu$, where $\mu$ runs over an abelian group with elements $\alpha_i$ (the simple roots) and additive integer-valued functions $h_i$ with $\langle h_i, \alpha_i \rangle = 2$. For each $i$ let $E_i, F_i$ be operators on $M$ that send $M_\mu$ to $M_{\mu + \alpha_i}$ and $M_{\mu - \alpha_i}$, that satisfy
+\[
+  E_iF_i - F_iE_i = [\langle h_i, \mu \rangle]_i \quad \text{on } M_\mu,
+\]
+and a power of which kills any given vector. Here $[n]_i$ is the quantum integer for $q_i = q^{d_i}$, with a positive integer $d_i$. Suppose that every $[n]_i$ with $n \ge 1$ is a unit, and write $F_i^{(n)} = F_i^n / [n]_i!$. No relation between different $i$ is used. A \emph{bar involution} of $M$ is an additive bijection $\psi$ that commutes with every $E_i$ and $F_i$, maps each $M_\mu$ into itself and satisfies $\psi(rv) = \bar r\,\psi(v)$, where $r \mapsto \bar r$ is an automorphism of $R$ with $\bar q = q^{-1}$.
+
+The main example has $R = \mathbb{Q}(q)$. Let $U_q(\mathfrak{g})$ be the quantised enveloping algebra of a symmetrisable Kac--Moody algebra, with its bar involution $\bar q = q^{-1}$, $\bar E_i = E_i$, $\bar F_i = F_i$, $\bar K_i = K_i^{-1}$. For a dominant integral weight $\lambda$, let $M$ be the irreducible module $V(\lambda)$ with highest-weight vector $v_\lambda$. It carries the bar involution $\psi(u\,v_\lambda) =\allowbreak{} \bar u\,v_\lambda$ \cite{kashiwara1991} (for finite simply-laced type also \cite{lusztig1990}).
+
+\textbf{Lemma (string decomposition).} \emph{Every $v \in M_\mu$ has exactly one expression $v = \sum_{n \ge 0} F_i^{(n)} u_n$, a finite sum with $u_n \in M_{\mu + n\alpha_i}$, $E_i u_n = 0$, and $u_n = 0$ whenever $F_i^{(n)} u_n = 0$.}
+
+\emph{Proof.} Write $m = \langle h_i, \mu \rangle$ and drop the index $i$. A vector $x$ of weight $m'$ with $Ex = 0$ satisfies $EF^{n+1}x = [n+1][m'-n]F^nx$, by induction on $n$. Three consequences follow.
+
+(a) If $b + a \le m'$, then $E^aF^{b+a}x$ is a unit times $F^bx$, because the factors are $[b+k+1][m'-b-k]$ with $0 \le k < a$. For $a > n$, $E^aF^nx = 0$.
+
+(b) $F^nx = 0$ for every $n > m'$. Some power of $F$ kills $x$. If $F^{n+1}x = 0$ with $n > m'$, then $0 = EF^{n+1}x = [n+1][m'-n]F^nx$, and the coefficient is a unit, so $F^nx = 0$.
+
+(c) Let $u$ have weight $m + 2n$ and $Eu = 0$. If $n + m < 0$, then $F^nu = 0$ by (b). If $n + m \ge 0$, then $E^nF^nu$ is a unit times $u$ by (a), so $F^nu = 0$ only for $u = 0$. So the last condition of the lemma says that $u_n = 0$ for $n + m < 0$. In this form the conditions on $(u_n)$ are linear.
+
+\emph{Uniqueness.} By linearity it suffices to treat $v = 0$. If some $u_n$ is not zero, let $N$ be the largest such $n$. By (c), $N + m \ge 0$. Applying $E^N$ to $\sum_n F^{(n)}u_n = 0$ kills the terms with $n < N$ by (a) and leaves a unit times $u_N$. So $u_N = 0$, a contradiction.
+
+\emph{Existence for $m \ge 0$.} This is an induction on $N$ with $E^Nv = 0$. Let $E^{N+1}v = 0$. The vector $E^Nv$ has weight $m + 2N$ and is killed by $E$, and by (a) there is a multiple $u$ of it by a unit with $E^NF^{(N)}u = E^Nv$. Then $E^N$ kills $v - F^{(N)}u$, which has a decomposition by induction.
+
+\emph{Existence for $m \le 0$.} Exchanging $E$ and $F$ changes the sign of the weights, so by the previous case $v = \sum_n E^{(n)}w_n$ with $w_n$ of weight $-\nu$, $\nu = 2n - m$, and $Fw_n = 0$. By (b) with $E$ and $F$ exchanged, $E^{\nu+1}w_n = 0$, so $x = E^\nu w_n$ has weight $\nu$ and is killed by $E$. By (a) with $E$ and $F$ exchanged, $F^{n-m}x = F^{n-m}E^{n+(n-m)}w_n$ is a unit times $E^nw_n$. So each term $E^{(n)}w_n$ is $F^{(n-m)}$ of a multiple of $x$, which is an expression of the required kind, and by (c) sums of such expressions are again of this kind. $\square$
+
+The \emph{Kashiwara operators} are the linear maps $\tilde f_i, \tilde e_i$ on $M$ with
+\[
+  \tilde f_i v = \sum_{n \ge 0} F_i^{(n+1)} u_n, \qquad \tilde e_i v = \sum_{n \ge 1} F_i^{(n-1)} u_n
+\]
+for $v \in M_\mu$ with the string decomposition of the lemma \cite{kashiwara1991}.
+
+\textbf{Definition.} Let $A \subseteq R$ be a subring and $t \in A$. A \emph{crystal base of $M$ for $(A, t)$} is a pair $(L, B)$ with the following properties.
+
+\begin{itemize}
+  \item $L$ is the $A$-span of an $R$-basis of $M$, it is the sum of its parts $L \cap M_\mu$, and it is stable under every $\tilde e_i$ and $\tilde f_i$.
+  \item $B$ is a basis of $L/tL$ over $A/tA$ that consists of classes of weight vectors, and $\tilde e_i B$ and $\tilde f_i B$ are contained in $B \cup \{0\}$.
+  \item For $b, b' \in B$, $b' = \tilde f_i b$ if and only if $b = \tilde e_i b'$.
+\end{itemize}
+
+For $R = \mathbb{Q}(q)$ write $A_0$ and $A_\infty$ for the rational functions in $q$ regular at $0$ and at $\infty$. The pair $(A_0, q)$ gives the crystal bases at $q = 0$, and $(A_\infty, q^{-1})$ gives the crystal bases at $q = \infty$. The map $f \mapsto \bar f$ sends $A_0$ onto $A_\infty$, because $f(q)$ is regular at $0$ exactly when $f(q^{-1})$ is regular at $\infty$. For $V(\lambda)$ Kashiwara's theorem supplies a crystal base $(L(\lambda), B(\lambda))$ at $q = 0$ \cite{kashiwara1991}.
+
+\textbf{Definition.} The \textbf{reverse crystal} of a crystal base $(L, B)$ is the pair $(L^\infty, B^\infty) =\allowbreak{} (\psi L, \psi B)$, where $\psi B$ is read in $\psi L / \bar t\,\psi L$.
+
+\textbf{Proposition (the reverse crystal is the bar image).} \emph{Let $M$ have a bar involution $\psi$, and let $(L, B)$ be a crystal base of $M$ for $(A, t)$. Then $(\psi L, \psi B)$ is a crystal base of $M$ for $(\bar A, \bar t)$. The map $b \mapsto \psi(b)$ is a bijection $B \to \psi B$ that commutes with every $\tilde e_i$ and $\tilde f_i$ and preserves weights. So the reverse crystal graph is isomorphic to the crystal graph of $(L, B)$, with the same arrow colours and the same weights. In particular the reverse crystal of a crystal base at $q = 0$ is a crystal base at $q = \infty$.}
+
+\emph{Proof.} Two facts about $\psi$ do the work.
+
+First, $\psi$ is additive and bar-semilinear, so $\bar a\,\psi(x) = \psi(ax)$. For $a \in A$ and $x \in L$ this shows that $\psi L$ is an $\bar A$-module. The image under $\psi$ of an $R$-basis of $M$ is again an $R$-basis, and if $L$ is the $A$-span of the first, $\psi L$ is the $\bar A$-span of the second. Also $\psi(tL) = \bar t\,\psi L$. Hence $\psi$ induces an additive isomorphism $M/tL \to M/\bar t\,\psi L$ that carries $L/tL$ to $\psi L/\bar t\,\psi L$. It is semilinear for the ring isomorphism $A/tA \to \bar A/\bar t\bar A$, so it carries the basis $B$ to a basis. Since $\psi$ preserves weight spaces, $\psi L$ is the sum of its weight parts and $\psi B$ consists of classes of weight vectors, with the same weights.
+
+Second, $\psi$ commutes with the Kashiwara operators. The quantum integers $[n]_i$ are symmetric in $q_i$ and $q_i^{-1}$, so $\overline{[n]_i!} = [n]_i!$ and $\psi$ commutes with $F_i^{(n)}$. Let $v \in M_\mu$ have the string decomposition $v = \sum_n F_i^{(n)}u_n$. Then $\psi(v) = \sum_n F_i^{(n)}\psi(u_n)$, where $\psi(u_n) \in M_{\mu + n\alpha_i}$ and $E_i\psi(u_n) = \psi(E_iu_n) = 0$. If $F_i^{(n)}\psi(u_n) = 0$, then $\psi(F_i^{(n)}u_n) = 0$, so $F_i^{(n)}u_n = 0$, $u_n = 0$ and $\psi(u_n) = 0$. By the uniqueness in the lemma this is the string decomposition of $\psi(v)$. Therefore $\tilde f_i\,\psi(v) =\allowbreak{} \psi(\tilde f_i v)$ and $\tilde e_i\,\psi(v) =\allowbreak{} \psi(\tilde e_i v)$. Both sides are additive in $v$, so this holds on all of $M$.
+
+The remaining conditions on $(\psi L, \psi B)$ are the images under $\psi$ of the conditions on $(L, B)$, and the bijection $B \to \psi B$ commutes with $\tilde e_i$ and $\tilde f_i$. $\square$
+
+\textbf{Arrow colours.} The bar involution keeps weights, so an arrow of colour $i$ in the crystal graph goes to an arrow of colour $i$ in the reverse crystal, not of colour $-i$. What the bar involution reverses is the parameter, $q \to 0$ against $q \to \infty$, not the root data. For $V(\lambda)$ the lattice $\psi L(\lambda)$ is the $L_\infty$ member of Kashiwara's balanced triple $(V_{\mathbb{Q}}(\lambda), L(\lambda), \psi L(\lambda))$ \cite{kashiwara1991}, which is how the two conventions meet in the global basis.
+
+\textbf{Cited background.} That $V(\lambda)$ has a bar involution and a crystal base at $q = 0$ is Lusztig's and Kashiwara's theorem. It supplies the main example, and the proposition does not use it.
+
+\textbf{The Hecke-algebra fragment.} The Hecke algebra has a similar duality. Let its generators $T_i$ satisfy the braid relations and $(T_i - q)(T_i + 1) = 0$. The elements $X_i = -q^{-1}T_i$ satisfy the braid relations too, because both sides of each relation are multiplied by the same power of $-q^{-1}$, and $(T_i -\allowbreak{} q)(T_i +\allowbreak{} 1) =\allowbreak{} q^2 (X_i +\allowbreak{} 1)(X_i -\allowbreak{} q^{-1})$, so $(X_i - q^{-1})(X_i + 1) = 0$. So the $X_i$ present the Hecke algebra at the parameter $q^{-1}$. At $q = 0$ the $T_i$, and at $q^{-1} = 0$ the $X_i$, satisfy the relations of the $0$-Hecke algebra.
+
+\textbf{The four canonical limits of $H_n(q)$}
+
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.346\linewidth}>{\raggedright\arraybackslash}p{0.346\linewidth}}
+\toprule
+Limit & Categorical content & Pairing via bar \\
+\midrule
+\textbf{$q = 1$} (classical) & group algebra of $S_n$, with the Kazhdan--Lusztig basis at $q = 1$ & self-paired (bar fixes $q = 1$) \\
+\textbf{$q = q_0$} (aether) & full Hecke at the framework's calibration point & bar-paired with $q = q_0^{-1}$ \\
+\textbf{$q \to 0$} (Kashiwara) & crystal basis, 0-Hecke quotient & bar-paired with $q \to \infty$ (this proposition) \\
+\textbf{$q \to \infty$} (reverse limit) & reverse crystal & bar-paired with $q \to 0$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\textbf{Interpretation.} This paragraph is a reading within the framework, not a consequence of the proposition.
+
+If matter is identified with Kashiwara crystal fixed points (at $q \to 0$), antimatter corresponds to reverse-crystal fixed points (at $q \to \infty$), and the bar involution swaps them. This gives a structural source for matter-antimatter conjugation orthogonal to the colour-tube charge-conjugation action of \href{../../meqou-standard-model/nuclear-interactions/c-from-color-flavor-swap.md}{Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$}.
+
+\textbf{Diagnostics}
+
+\begin{itemize}
+  \item \textbf{Jet order}: $h^0$.
+  \item \textbf{Bar-symmetry status}: bar-paired by construction.
+\end{itemize}
+\end{proposition}
+
+\begin{definition}[{The Jackson-integral depth filtration of $q$-polylogarithms}]
+  \label{def:jackson-depth-filtration}
+  \blockannot[drafted]{def:jackson-depth-filtration}{QOU.JacksonDepthFiltration}{meqou-geometry-and-mass/mechanics-of-the-aether/jackson-depth-filtration.md}
+Let $K = \mathbb{Q}(q)$ and let $K[[z]]$ be the ring of formal power series. The \textbf{Jackson integral} is the $K$-linear map $J \colon K[[z]] \to K[[z]]$ with
+
+\[
+  J(z^m) \;=\; \frac{z^{m+1}}{[m+1]_q}, \qquad [m]_q = \frac{1 - q^m}{1 - q} = 1 + q + \dots + q^{m-1},
+\]
+which is $\int_0^z t^m\, d_q t$ written without analysis. Put $J_1 f = J\bigl(f/(1-z)\bigr)$, and $J_0 f = J(f/z)$ for $f$ with zero constant term. For a word $w = a_1 a_2 \cdots a_k$ in the letters $\{0, 1\}$ with $a_k = 1$, put $J_w =\allowbreak{} J_{a_1} \circ \cdots \circ J_{a_k}(1)$; its \textbf{weight} is $k$ and its \textbf{depth} is the number of letters $1$. The empty word gives $J_\varnothing = 1$.
+
+The \textbf{\defterm{jackson-depth-filtration}{Jackson depth filtration}} is
+
+\[
+  G^{(n)} \;=\; \mathrm{span}_K \{ J_w : \text{depth}(w) \le n \} \;\subseteq\; K[[z]], \qquad G^{(0)} \subseteq G^{(1)} \subseteq \cdots .
+\]
+
+The depth-one words $0^{n-1}1$ give the $q$-polylogarithms $J_{0^{n-1}1} =\allowbreak{} \mathrm{Li}^q_n(z) =\allowbreak{} \sum_{m \ge 1} z^m/[m]_q^n$. The \textbf{bar involution} on $K[[z]]$ applies $q \mapsto q^{-1}$ to every coefficient; it is a ring automorphism of order two.
+\end{definition}
+
+\begin{proposition}[{Baer-* at every Jackson depth, with only the trivial projections}]
+  \label{prop:jackson-depth-baer-star}
+  \blockannot[compiled]{prop:jackson-depth-baer-star}{QOU.StochasticMechanics.JacksonDepthBaerStar.jackson_depth_baer_star}{meqou-geometry-and-mass/mechanics-of-the-aether/graded-baer-star-Hq.md}
+  \uses{def:jackson-depth-filtration, meqou-foundations:def:frobenius-hopf-aether}
+\textbf{Proposition.} \emph{Let $G^{(n)} \subseteq K[[z]]$ be the \hyperref[def:jackson-depth-filtration]{Jackson depth filtration}, with the bar involution as $*$.}
+
+\emph{(a) $G^{(0)} = K$, a field, and it is a Baer $*$-ring.}
+
+\emph{(b) For every depth $n$, the $*$-subalgebra $A^{(n)}$ of $K[[z]]$ generated by $G^{(n)}$ is a Baer $*$-ring, and its only projections are $0$ and $1$.}
+
+\emph{(c) Consequently $K[[z]]$ has no system of two or more non-zero orthogonal projections, indexed by depth or otherwise.}
+
+\emph{Proof.} (a) Every word other than the empty word ends in the letter $1$, so depth $0$ allows only the empty word, and $G^{(0)} = K \cdot 1$. (b) $K[[z]]$ is commutative and has no zero divisors, since the product of two series with lowest terms $a z^i$ and $b z^j$ has lowest term $ab\, z^{i+j}$. A $*$-subalgebra inherits both properties. In such a ring the right annihilator of a set is $\{0\}$ when the set has a non-zero element and the whole ring otherwise, so it is generated by the projection $0$ or $1$, which is the Baer $*$-condition. An idempotent $p$ satisfies $p(p-1) = 0$, so $p = 0$ or $p = 1$. Part (a) is the case $n = 0$. (c) If $p$ and $r$ are non-zero projections in $K[[z]]$, then $p = 1$ by the idempotent argument of (b), which needs only that $K[[z]]$ has no zero divisors, so $pr = r \neq 0$. $\square$
+
+In this model the Baer $*$-property holds at every depth, depth $3$ and up included, for a reason that has nothing to do with depth: the ring has no zero divisors. A projection system that separates the depths cannot live in it. Whether the aether convolution algebra of the Frobenius–Hopf aether admits a depth filtration with non-trivial projections needs a model of the aether in which iterated $q$-integrals are not a domain; none is constructed.
+\end{proposition}
+
 \section{Bernoulli recursions, saddle-torsion cumulants, polylogarithm limits, and non-archimedean scaling}
 \label{sec:surreal-calculus-saddle-torsion-and-limits}
 \sectionannot{sec:surreal-calculus-saddle-torsion-and-limits}
@@ -31762,6 +32563,12 @@ Teodor Banica.
 \newblock {\em Journal f{\"u}r die reine und angewandte Mathematik},
   509:167--198, 1999.
 
+\bibitem{barbour-bertotti1982}
+Julian~B. Barbour and Bruno Bertotti.
+\newblock {Mach's principle and the structure of dynamical theories}.
+\newblock {\em Proceedings of the Royal Society of London. Series A,
+  Mathematical and Physical Sciences}, 382(1783):295--306, 1982.
+
 \bibitem{saint-venant1843}
 Adh{\'{e}}mar Barr{\'{e}}~de Saint-Venant.
 \newblock {Note {\`{a}} joindre au M{\'{e}}moire sur la dynamique des fluides,
@@ -32164,6 +32971,12 @@ Johan~L. Dupont and Chih-Han Sah.
 \newblock {Scissors congruences, II}.
 \newblock {\em Journal of Pure and Applied Algebra}, 25(2):159--195, 1982.
 
+\bibitem{earman1989}
+John Earman.
+\newblock {\em {World Enough and Space-Time: Absolute versus Relational
+  Theories of Space and Time}}.
+\newblock MIT Press, 1989.
+
 \bibitem{ebin-marsden1970}
 David~G. Ebin and Jerrold~E. Marsden.
 \newblock {Groups of Diffeomorphisms and the Motion of an Incompressible
@@ -32211,6 +33024,11 @@ Pavel Etingof, Shlomo Gelaki, Dmitri Nikshych, and Victor Ostrik.
 \newblock Number 205 in Mathematical Surveys and Monographs. American
   Mathematical Society, 2015.
 
+\bibitem{etingof-nikshych-ostrik2002}
+Pavel Etingof, Dmitri Nikshych, and Viktor Ostrik.
+\newblock {On fusion categories}.
+\newblock {\em Annals of Mathematics}, 162(2):581--642, 2005.
+
 \bibitem{faddeev1995}
 L.~D. Faddeev.
 \newblock {Discrete Heisenberg–Weyl group and modular group}.
@@ -32244,6 +33062,12 @@ Hershel~M. Farkas and Irwin Kra.
 \newblock {\em {Riemann Surfaces}}.
 \newblock Number~71 in Graduate Texts in Mathematics. Springer, 2nd edition,
   1992.
+
+\bibitem{fefferman1976}
+Charles~L. Fefferman.
+\newblock {Monge-Amp{\`{e}}re equations, the Bergman kernel, and geometry of
+  pseudoconvex domains}.
+\newblock {\em Annals of Mathematics}, 103(2):395--416, 1976.
 
 \bibitem{feng-tsygan-1991}
 Peng Feng and Boris Tsygan.
@@ -32489,6 +33313,11 @@ Frederick~M. Goodman, Pierre de~la Harpe, and Vaughan F.~R. Jones.
 \newblock {\em {Coxeter Graphs and Towers of Algebras}}.
 \newblock Number~14 in Mathematical Sciences Research Institute Publications.
   Springer-Verlag, 1989.
+
+\bibitem{graham1987}
+C.~Robin Graham.
+\newblock {On Sparling's characterization of Fefferman metrics}.
+\newblock {\em American Journal of Mathematics}, 109(5):853--874, 1987.
 
 \bibitem{grcar2011}
 Joseph~F. Grcar.
@@ -32916,6 +33745,11 @@ Atsuo Kuniba, Shouya Maruyama, and Masato Okado.
   and tetrahedron equation}.
 \newblock {\em Journal of Integrable Systems}, 1(1):xyw008, 2016.
 
+\bibitem{lascoux-thibon2001}
+Alain Lascoux and Jean-Yves Thibon.
+\newblock {Vertex operators and the class algebras of symmetric groups}.
+\newblock 2001.
+
 \bibitem{latremoliere2016}
 Fr{\'{e}}d{\'{e}}ric Latr{\'{e}}moli{\`{e}}re.
 \newblock {The quantum Gromov–Hausdorff propinquity}.
@@ -32940,10 +33774,22 @@ John~M. Lee.
 \newblock {\em Transactions of the American Mathematical Society},
   296(1):411--429, 1986.
 
+\bibitem{leibniz-clarke1717}
+Gottfried~Wilhelm Leibniz and Samuel Clarke.
+\newblock {\em {A Collection of Papers, Which passed between the Late Learned
+  Mr. Leibnitz, and Dr. Clarke, In the Years 1715 and 1716. Relating to the
+  Principles of Natural Philosophy and Religion}}.
+\newblock James Knapton, 1717.
+
 \bibitem{leray1934}
 Jean Leray.
 \newblock {Sur le mouvement d'un liquide visqueux emplissant l'espace}.
 \newblock {\em Acta Mathematica}, 63:193--248, 1934.
+
+\bibitem{lewandowski-nurowski-tafel1990}
+Jerzy Lewandowski, Pawe{\l} Nurowski, and Jacek Tafel.
+\newblock {Einstein's equations and realizability of CR manifolds}.
+\newblock {\em Classical and Quantum Gravity}, 7(11):L241--L246, 1990.
 
 \bibitem{lewin1981}
 Leonard Lewin.
@@ -32980,6 +33826,12 @@ Ada Lovelace.
 \newblock {Sketch of the Analytical Engine invented by Charles Babbage, Esq.,
   by L. F. Menabrea, with notes by the translator}.
 \newblock {\em Scientific Memoirs}, 3:666--731, 1843.
+
+\bibitem{lusztig1990}
+George Lusztig.
+\newblock {Canonical bases arising from quantized enveloping algebras}.
+\newblock {\em Journal of the American Mathematical Society}, 3(2):447--498,
+  1990.
 
 \bibitem{lusztig1993}
 George Lusztig.
@@ -33220,6 +34072,12 @@ Jindřich Nečas, Michael Růžička, and Vladimír Šver{\'{a}}k.
 \newblock {On Leray's self-similar solutions of the Navier-Stokes equations}.
 \newblock {\em Acta Mathematica}, 176(2):283--294, 1996.
 
+\bibitem{nurowski-trautman2002}
+Pawe{\l} Nurowski and Andrzej Trautman.
+\newblock {Robinson manifolds as the Lorentzian analogs of Hermite manifolds}.
+\newblock {\em Differential Geometry and its Applications}, 17(2-3):175--195,
+  2002.
+
 \bibitem{obukhov1941}
 A.~M. Obukhov.
 \newblock {On the distribution of energy in the spectrum of turbulent flow}.
@@ -33431,6 +34289,11 @@ Bruce~E. Sagan.
 David Sauzin.
 \newblock {Introduction to 1-summability and resurgence}.
 \newblock 2014.
+
+\bibitem{schachinger2023}
+Werner Schachinger.
+\newblock {Asymptotics of some Plancherel averages via polynomiality results}.
+\newblock {\em La Matematica}, 2:668--691, 2023.
 
 \bibitem{schlessinger1968}
 Michael Schlessinger.
@@ -33732,6 +34595,11 @@ Alexei~S. Zhedanov.
 \newblock {'Hidden symmetry' of Askey-Wilson polynomials}.
 \newblock {\em Theoretical and Mathematical Physics}, 89(2):1146--1157, 1991.
 
+\bibitem{cap-gover2006}
+Andreas Čap and A.~Rod Gover.
+\newblock {A holonomy characterisation of Fefferman spaces}.
+\newblock {\em Annals of Global Analysis and Geometry}, 38(4):399--412, 2010.
+
 \end{thebibliography}
  
 
@@ -33739,7 +34607,7 @@ Alexei~S. Zhedanov.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (55 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (59 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:algebraic-quantum-volume]{Algebraic quantum volume $\mathrm{Vol}_q(K)$}\dotfill\ref{def:algebraic-quantum-volume}, p.\,\pageref{def:algebraic-quantum-volume}\,\folioleanhref{AlgebraicQuantumVolume}{$\forall$}\par
@@ -33767,6 +34635,7 @@ Every definition in the text, alphabetically (55 entries). Each term links to it
 \hangindent=1em\hyperref[def:information-bandwidth]{Information bandwidth per Planck time}\dotfill\ref{def:information-bandwidth}, p.\,\pageref{def:information-bandwidth}\,\folioleanhref{QOU.Information.informationBandwidth}{$\forall$}\par
 \par\medskip{\bfseries K}\par\nopagebreak
 \hangindent=1em\hyperref[def:knot-operator-energy]{Knot operator energy (LP-dual shadow price)}\dotfill\ref{def:knot-operator-energy}, p.\,\pageref{def:knot-operator-energy}\,\folioleanhref{QOU.BraidKnot.KnotOperatorEnergy}{$\forall$}\par
+\hangindent=1em\hyperref[def:hq-bi-filtration]{Knot-indexed bi-filtration $\mathcal{H}_q^{(n, K)}$ on the aether convolution algebra}\dotfill\ref{def:hq-bi-filtration}, p.\,\pageref{def:hq-bi-filtration}\,\folioleanhref{QOU.AlgebraicSubstrate.HqBiFiltration.BiFiltration}{$\forall$}\par
 \par\medskip{\bfseries L}\par\nopagebreak
 \hangindent=1em\hyperref[def:facet-lids]{Lids over a face of Bring's surface}\dotfill\ref{def:facet-lids}, p.\,\pageref{def:facet-lids}\par
 \hangindent=1em\hyperref[def:local-cohomology-group]{Local cohomology at the unit defect}\dotfill\ref{def:local-cohomology-group}, p.\,\pageref{def:local-cohomology-group}\,\folioleanhref{LocalCohomologyPrincipal.H1}{$\forall$}\par
@@ -33807,12 +34676,15 @@ Every definition in the text, alphabetically (55 entries). Each term links to it
 \hangindent=1em\hyperref[def:information-theoretic-time]{Step Count (Information-Theoretic Time)}\dotfill\ref{def:information-theoretic-time}, p.\,\pageref{def:information-theoretic-time}\,\folioleanhref{QOU.informationTheoreticTime}{$\forall$}\par
 \par\medskip{\bfseries T}\par\nopagebreak
 \hangindent=1em\hyperref[def:bring-cone-tetraplectic-structure]{Tetraplectic structure on the affine cone $C(\mathcal{B})$ over Bring's curve}\dotfill\ref{def:bring-cone-tetraplectic-structure}, p.\,\pageref{def:bring-cone-tetraplectic-structure}\,\folioleanhref{QOU.Tetraplectic.BringCone}{$\forall$}\par
+\hangindent=1em\hyperref[def:gibbs-weight]{The Gibbs weight of a doublet state}\dotfill\ref{def:gibbs-weight}, p.\,\pageref{def:gibbs-weight}\,\folioleanhref{QOU.Nuclear.GibbsVertexState.gibbsUp}{$\forall$}\par
 \hangindent=1em\hyperref[def:hyperelliptic-quintic]{The hyperelliptic quintic $\mathcal{X}_5 \colon y^2 = x^5 - 1$}\dotfill\ref{def:hyperelliptic-quintic}, p.\,\pageref{def:hyperelliptic-quintic}\,\folioleanhref{QOU.HyperellipticQuintic}{$\forall$}\par
+\hangindent=1em\hyperref[def:jackson-depth-filtration]{The Jackson-integral depth filtration of $q$-polylogarithms}\dotfill\ref{def:jackson-depth-filtration}, p.\,\pageref{def:jackson-depth-filtration}\par
 \hangindent=1em\hyperref[def:q-fourier-model]{The $q$-Fourier model of the $q$-Laplacian on the circle}\dotfill\ref{def:q-fourier-model}, p.\,\pageref{def:q-fourier-model}\par
 \hangindent=1em\hyperref[def:q-reeb-flow-on-color-coords]{The $q$-Reeb flow in color-sector coordinates}\dotfill\ref{def:q-reeb-flow-on-color-coords}, p.\,\pageref{def:q-reeb-flow-on-color-coords}\,\folioleanhref{QOU.CategoricalReeb.QReebFlowOnColorCoords}{$\forall$}\par
 \hangindent=1em\hyperref[def:vortex-q-rotor]{The $q$-rotor and the energy of a vortex}\dotfill\ref{def:vortex-q-rotor}, p.\,\pageref{def:vortex-q-rotor}\,\folioleanhref{QOU.FluidDynamics.VortexRotorSpectrum.IsQRotor}{$\forall$}\par
 \hangindent=1em\hyperref[def:kz-connection-sl2]{The $\mathfrak{sl}_2$ Knizhnik--Zamolodchikov connection and its flatness}\dotfill\ref{def:kz-connection-sl2}, p.\,\pageref{def:kz-connection-sl2}\,\folioleanhref{QOU.Mass.KZConnectionSl2.kzResidue}{$\forall$}\par
 \hangindent=1em\hyperref[def:unit-particle-state]{The unit particle state $\mathrm{Li}_q(z)$}\dotfill\ref{def:unit-particle-state}, p.\,\pageref{def:unit-particle-state}\,\folioleanhref{UnitParticlePrincipalPart.unitForm}{$\forall$}\par
+\hangindent=1em\hyperref[def:vertex-factor]{The vertex factor: uniform weight over Gibbs weight on the legs of a vertex}\dotfill\ref{def:vertex-factor}, p.\,\pageref{def:vertex-factor}\,\folioleanhref{QOU.Nuclear.GibbsVertexState.legWeight}{$\forall$}\par
 \par\medskip{\bfseries U}\par\nopagebreak
 \hangindent=1em\hyperref[def:qns-unit-layers]{Unit layers of the $q$-NS classical limit: aether (vanishing $\nu_q$) and physical ($c_q$-rescaled, $\nu_{\mathrm{phys}} = 1/(2q)$)}\dotfill\ref{def:qns-unit-layers}, p.\,\pageref{def:qns-unit-layers}\,\folioleanhref{QOU.FluidDynamics.qns_unit_layers}{$\forall$}\par
 \end{multicols}
