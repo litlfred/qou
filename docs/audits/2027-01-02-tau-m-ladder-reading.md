@@ -38,3 +38,18 @@ For H_3, with g² = (q − 1)g + q, solving tr(1) = 1, tr(g₁) = z and tr(g₁g
 
 - Restate with the Ocneanu reading. F_λ = w_λ is then proved, the two rows are corrected, and the ladder becomes an identity in (q, z) to test.
 - Make it a remark, because as written its left side is undefined.
+
+## Testing the restated ladder (after the owner's card of 22:04Z, "Restate with the Ocneanu trace")
+
+In the Ocneanu reading the identity to test is
+
+  w_λ(q, z) = cos(α_λ − u_λ/2) · ∏_{k≥2}(1 + c_k u_λ^k),  u_λ = b_λ ħ_q²,
+
+with z held fixed and α_λ fixed by q = 1. Near q = 1, u_λ = O((q − 1)²). So the right side is a power series in u_λ.
+
+- **The one-dimensional λ.** Here b_λ = 0, so the right side is constant in q. But w_(3) = 1 for all q only at z = q: then w_(3) ≡ 1, and w_(2,1) ≡ w_(1,1,1) ≡ 0 (the trivial character). Asking both 1-dimensional weights to be constant has no other solution among the roots checked at w_(3) ∈ {1/2, 1/3, 1}.
+- **λ = (2,1), first order.** At first order dw_(2,1)/dq at q = 1 equals z(z + 1)/3. The right side has no linear term in q − 1. So the identity fails unless z ∈ {0, −1}.
+- **λ = (2,1), z = −1.** Here w_(2,1) ≡ 0, the degenerate case.
+- **λ = (2,1), z = 0.** With t = q − 1, w = 1/3 − t²/9 + t³/9 − …, while u = (√3/2)t² − √3 t³ + …. A series in u needs w₃/w₂ = u₃/u₂. The left ratio is −1 and the right is −2, so w is not a function of u even to third order.
+
+**Verdict.** For n = 3 the precise ladder fails for every z except z = −1, where the (2,1) weight vanishes identically. This is exact symbolic arithmetic (sympy), not yet in Lean.
