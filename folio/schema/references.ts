@@ -1198,6 +1198,8 @@ const ORDER: Array<FileSlot | Reference> = [
 
   // ── Wenzl (1990): Quantum groups and subfactors of type B, C, and D ──
   { id: "wenzl1990" },
+  { id: "lehrer-zhang2015" },
+  { id: "hu-xiao2010" },
 
   // Orellana (1998/1999) is NOT registered here. It was already registered
   // 2026-06-28 further down this file, under the same id `orellana1998` and

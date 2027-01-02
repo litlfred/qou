@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "hu-xiao2010",
+  "type": "article-journal",
+  "title": "On tensor spaces for Birman–Murakami–Wenzl algebras",
+  "author": [
+    {
+      "family": "Hu",
+      "given": "Jun"
+    },
+    {
+      "family": "Xiao",
+      "given": "Zhankui"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "container-title": "Journal of Algebra",
+  "volume": "324",
+  "issue": "10",
+  "page": "2893-2922",
+  "note": "Abstract read; the article itself was not read."
+}

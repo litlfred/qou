@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lehrer-zhang2015",
+  "type": "article-journal",
+  "title": "The Brauer category and invariant theory",
+  "author": [
+    {
+      "family": "Lehrer",
+      "given": "G. I."
+    },
+    {
+      "family": "Zhang",
+      "given": "R. B."
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2015
+      ]
+    ]
+  },
+  "container-title": "Journal of the European Mathematical Society",
+  "volume": "17",
+  "page": "2311-2351",
+  "DOI": "10.4171/JEMS/558",
+  "URL": "https://doi.org/10.4171/JEMS/558",
+  "note": "Theorem 8.2 read through a summary of the PDF."
+}
