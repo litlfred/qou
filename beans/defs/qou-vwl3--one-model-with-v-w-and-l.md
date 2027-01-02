@@ -565,3 +565,9 @@ TRACE FORM ON V, W, L (swarm manager, by hand and by enumeration for (d,e) = (2,
 ## 2027-01-02 19:40Z, swarm manager #2
 
 Checker: #22857 PASS at aedbd7d035; #22862 Lean PASS, one number in the note to correct (1.50, not 1.63). Checker's identity, to be read by a second reader: the pair (letter of V, dual letter of W) is exterior with nothing left over EXACTLY when all charged strands have one scale, all degrees, positive q. So the owner's "by duality needs to match matter" and the clause "V and W bound to L" are one condition. Owner's decision on the clause is later than the gears card.
+
+## 2027-01-02 19:50Z, swarm manager #2
+
+CORRECTION of the 19:20Z and 19:30Z entries (checker, #22803 at e248bed924, Lean PASS, note NOT YET): the quadratic term of tr D^2 is NOT the exchange between two charges. It has no derivative, so separated charges do not act on each other; gauge invariance needs it to vanish, and then the formula fails; otherwise the photon has a mass. "hbar_q cancels" holds only for the weight in front of the twist; the current still contains q and hbar_q. So with the book's action the full twisted Dirac operator gives no long-range force and no fine-structure constant (same finding as #22858). The trace ratio de/(d+e) remains arithmetic under the unsupported premise "strength = constant/B".
+WITHDRAWAL of 1/((3/4) hbar_q^2) = 135.8 stays: two factors from two different operators multiplied without a reason.
+Left: (a) tr D^4 with a free coefficient, (b) the meeting time on the Reeb clock; no page found yet that turns a meeting time into a force at a distance.
