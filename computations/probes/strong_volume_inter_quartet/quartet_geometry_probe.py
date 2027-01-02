@@ -51,5 +51,8 @@ res["first_quartet_is_tile_000"] = sorted(order[:4]) == sorted([(0, 0, 0), (1, 1
 res["bulk_note"] = "bulk: 12 contacts = 3 intra + 9 inter per nucleon; capped edges 3/deg give 3/2 bonds = intra bonds per nucleon"
 out = {"probe": "strong_volume_inter_quartet/geometry", "beans": ["qou-h1e0", "qou-brng"], "issue": 11836,
        "result": res, "rows": [{"A": r["A"], "E": r["E"], "intra_000": r["intra"]["000"]} for r in rows]}
-json.dump(q0_stamped(out, "independent", 'geometry of the quartet cells; reads no q0 anchor'), open(os.path.join(HERE, "quartet-geometry.witness.json"), "w"), indent=1, default=_mpf_json_default)
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "independent", "geometry of the quartet cells; reads no q0 anchor")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="independent")
+json.dump(_payload, open(os.path.join(HERE, "quartet-geometry.witness.json"), "w"), indent=1, default=_mpf_json_default)
 for k, v in res.items(): print(k, v)
