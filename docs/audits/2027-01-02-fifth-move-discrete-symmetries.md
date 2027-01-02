@@ -32,7 +32,7 @@ Three pages differ from the accepted plan. The plan kept the fold page in the nu
 
    The three weights for 3 strands were right. So the weight spreads out as strands are added, and there is no sharp cut. The remark also linked its level $\ell_* \approx 9.6$ to the defined confinement level, which is another quantity. No page used it.
 
-2. **Mirror nuclei.** The old proposition assumed that a part of the binding is $2\kappa(Z - N)$. The model takes the strong part to be the same for mirror partners (`def:strong-charge-symmetric`), and this forces $\kappa = 0$ for that part. The remark now says so.
+2. **Mirror nuclei.** The old proposition assumed that the odd part of the binding is $2\kappa(Z - N)$ with one $\kappa$. The model takes the strong binding to be the same for mirror partners (`def:strong-charge-symmetric`), and this forces $\kappa = 0$ there. The Coulomb energy differs between mirror partners, but its difference $a_C (Z-N)(A-1)/A^{1/3}$ grows with the mass number $A$, so it does not have that form either. The remark now says so.
 
 3. **Charge conjugation.** The old page listed what would follow, but its one open claim is an equation for the colour weights. The check it cited, over sixteen pairs of nucleons, used equal weights, for which the equation is trivially true. The page now says that it holds for equal weights and fails for some others; both are proved in Lean.
 
