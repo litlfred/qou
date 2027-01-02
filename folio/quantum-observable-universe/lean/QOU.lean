@@ -3427,6 +3427,10 @@ import QOU.BringsSurface.BringPentagonsFiveCycles
 import QOU.BringsSurface.BringSymmetricDoubleCovers
 import QOU.BringsSurface.BringsSurfaceRoot
 import QOU.BringsSurface.MISWAbelianisationDiscrete
+import QOU.BringsSurface.CanonicalKoszulQIntegerNoGo
+import QOU.BraidsAndKnots.DoubleCrossingChannels
+import QOU.BraidsAndKnots.MinimisedActionSchur
+import QOU.BraidsAndKnots.TwistedActionContactTerm
 import QOU.BringsSurface.ChartAlgebraCommRing
 import QOU.BringsSurface.ChartCartanOneSidedIdeals
 import QOU.BringsSurface.ChartNeutralityOtherReps
