@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T21:59:08Z",
- "generatedBy": "preview-index.yml run 53364295971",
+ "generatedAt": "2027-01-02T22:18:07Z",
+ "generatedBy": "preview-index.yml run 53366540721",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -55,6 +55,126 @@
  },
  "prs": [
   {
+   "number": 22783,
+   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
+   "stage": "draft",
+   "labels": [],
+   "head": "766aff0d832e72f9293698dcea77bbcdffa60084",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T22:16:58Z",
+   "createdAt": "2027-01-02T09:42:37Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 23084,
+   "title": "The matrices of a 2-bridge knot are the holonomy of its ideal tetrahedra (qou-5dio, group 22)",
+   "stage": "ready",
+   "labels": [],
+   "head": "c4df10cc2a98e1ce5863197732dc40b7e8cda59e",
+   "branch": "claude/two-bridge-holonomy-2027-01-02",
+   "updatedAt": "2027-01-02T22:16:01Z",
+   "createdAt": "2027-01-02T22:16:00Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22305,
+   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
+   "stage": "draft",
+   "labels": [],
+   "head": "479832818e60e2ea923d271f35b8e9cfbe8e890e",
+   "branch": "claude/confinement-drop-part2-2026-12-31",
+   "updatedAt": "2027-01-02T22:15:55Z",
+   "createdAt": "2026-12-31T23:17:34Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23083,
+   "title": "Spin crosses by the mirror word because a braid word acts on both labels; how far the q-ILP is least action",
+   "stage": "ready",
+   "labels": [],
+   "head": "03970320f4288aa592a69873323cc38e0521484e",
+   "branch": "claude/spin-exchange-from-the-aether-2027-01-02",
+   "updatedAt": "2027-01-02T22:14:29Z",
+   "createdAt": "2027-01-02T22:14:27Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
+   }
+  },
+  {
+   "number": 23082,
+   "title": "Quotient-atom term count: equality proved for every Z up to 20",
+   "stage": "ready",
+   "labels": [],
+   "head": "f647e5db4b9de0baadf907c1d21febc15a1f08f6",
+   "branch": "claude/shell-term-count-z20-2027-01-02",
+   "updatedAt": "2027-01-02T22:13:42Z",
+   "createdAt": "2027-01-02T22:13:40Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPgC7vfZYWKm3GpA2b3"
+   }
+  },
+  {
+   "number": 23080,
+   "title": "The 1-loop invariant does not change under 2\u20133 and 0\u20132 moves (qou-5dio, group 21)",
+   "stage": "ready",
+   "labels": [],
+   "head": "94e4f086cd1cf706ee9023025a7e29d797436f7c",
+   "branch": "claude/one-loop-moves-2027-01-02",
+   "updatedAt": "2027-01-02T22:11:47Z",
+   "createdAt": "2027-01-02T22:11:47Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23079,
+   "title": "Note: from the circle to the real line, and the row in the Higgs direction",
+   "stage": "draft",
+   "labels": [],
+   "head": "f19a1e36e529ad7565bcc55fe345c0c46174f5e7",
+   "branch": "claude/circle-and-real-line-2027-01-02",
+   "updatedAt": "2027-01-02T22:10:36Z",
+   "createdAt": "2027-01-02T22:10:36Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 23078,
+   "title": "Lean comments: swapping 4 and 3 is not the mirror image of 5\u2082",
+   "stage": "ready",
+   "labels": [],
+   "head": "8eb5f0be8857765ead2275e429c44834fd839dcd",
+   "branch": "claude/mirror-comments-2027-01-02",
+   "updatedAt": "2027-01-02T22:08:22Z",
+   "createdAt": "2027-01-02T22:08:22Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
+   }
+  },
+  {
+   "number": 23076,
+   "title": "Cap and cup energy away from q = 1: which readings keep the no-go (Lean and audit)",
+   "stage": "ready",
+   "labels": [],
+   "head": "ba8fd21fec767755728e881839cbe172e8205320",
+   "branch": "claude/cap-cup-energy-generic-q-2027-01-02",
+   "updatedAt": "2027-01-02T22:07:55Z",
+   "createdAt": "2027-01-02T22:07:55Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
    "number": 22461,
    "title": "Gauge-algebra readings: the anyonic block becomes a remark, and the proved baryon part is split off",
    "stage": "draft",
@@ -67,33 +187,6 @@
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRnCCGWZUbCXotSxFup"
-   }
-  },
-  {
-   "number": 22305,
-   "title": "confinement: drop part 2 (|\u0394| \u2264 duality gap), refuted by its own witness; fix the producer's always-true test",
-   "stage": "draft",
-   "labels": [],
-   "head": "9e82647071d2c4cbe1dcee6c58e8f0f68f4cd0e3",
-   "branch": "claude/confinement-drop-part2-2026-12-31",
-   "updatedAt": "2027-01-02T21:38:09Z",
-   "createdAt": "2026-12-31T23:17:34Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22783,
-   "title": "Audit: what depends on the old flavour rule, and a plan (no page changes)",
-   "stage": "draft",
-   "labels": [],
-   "head": "bd53b83b201f924000d9cd03a91c3b4ed53ba27a",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T21:36:35Z",
-   "createdAt": "2027-01-02T09:42:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
    }
   },
   {
