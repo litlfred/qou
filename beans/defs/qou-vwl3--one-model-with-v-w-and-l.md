@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T11:23:39Z
+updated_at: 2027-01-02T11:26:04Z
 parent: qou-x2v3
 ---
 
@@ -364,3 +364,7 @@ Photon pairs on Bring's surface: natural q-count is [3][3] and [3][3]+1, not [9]
 Solid cells need a transport rule the book lacks; on surfaces it has one.
 Charge symmetry (#22840, draft): not the photon; the line part is the plain e_V/2 - e_W/3.
 Idea asked: top level of the operators on a body with n+1 states.
+
+## 2027-01-02 — b9cj closure sweep (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
+
+2027-01-02 part 7: #22803 §18 (82a24f89d72). Swarm manager's 9-of-10 argument: steps 1 (S5 settles second order) and 2 (pointwise |A|^4 is the Petersson pairing pulled back along multiplication, rank 3g-3) both checked and correct. Step 3 fails for the book's operator: the photon is edge transport, tr D^4 = (no-holonomy terms) + 4 Sum(2-2Re H_f), and flat twists leave tr D^2 = 216 and tr D^4 = 1188 unchanged (3x3 torus, finite twists). Exterior Koszul leg is scalar. Open, not computed: fourth-order non-local (2,2) part of log det on Bring's curve; S5 leaves 3 parameters, so killing the quadric is not forced.
