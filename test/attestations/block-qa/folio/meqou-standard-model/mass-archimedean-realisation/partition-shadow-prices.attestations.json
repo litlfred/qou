@@ -76,6 +76,20 @@
         "reviewed_tree": "acd42577979673790445e527d3f5b2fd5360735a",
         "evidence": "Coordinate-free statement restatement per qou-x2v3 (chart-in-definition Wave 5); mathematical statement, formulas, quantifiers, and Lean backing are unchanged from the prior attested pass.",
         "notes": "Refreshed field_hash.md after coordinate-free statement cleanup."
+      },
+      {
+        "field_hash": {
+          "md": "df825afc4c3a",
+          "ts": "5d84e120179e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "0c0f70d6bdff8497a26929409b5a8df35d505dae",
+        "evidence": "Independent review 2027-01-02: only the name of the linked table changed after the last verdict; statement and partition_shadow_prices agree."
       }
     ]
   }

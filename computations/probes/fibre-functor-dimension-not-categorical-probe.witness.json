@@ -168,13 +168,13 @@
     "relocates_missing_object_to": "the category: an object W with Lambda^3 W != 0, forbidden for the fundamental by axiom 5",
     "lean": "QOU/Eightfold/FibreFunctorDimensionNotCategorical.lean"
   },
+  "scriptFile": "fibre_functor_dimension_not_categorical_probe.py",
   "scriptHash": "869a141eff35",
-  "scriptCommitSha": "unknown",
-  "commitSha": "6db61d831160af511c6ca9edfa7f3ef80b3518d8",
+  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "commitSha": "9729d00eb87b70ec31c53618c1a29ebe9a34da39",
   "engine": "python",
-  "computedAt": "2026-09-03T08:35:58.010691+00:00",
+  "computedAt": "2027-01-02T11:31:06.690159+00:00",
   "durationMs": 0,
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptFile": "fibre_functor_dimension_not_categorical_probe.py"
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

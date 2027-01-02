@@ -26,6 +26,7 @@ theorem wt_succ (hm : 2 ≤ m) (k : Fin m) {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 
     wt (succ (by omega) k) ((((k : ℕ) + s) * α m : ℝ) : Real.Angle) = s := by
   have hm0 : 0 < m := by omega
   have hm2 : (2 : ℝ) ≤ m := by exact_mod_cast hm
+  have hm' : (0 : ℝ) < m := by exact_mod_cast hm0
   rw [wt_coe hm0]
   have hk := k.isLt
   by_cases hk1 : (k : ℕ) + 1 < m
@@ -33,7 +34,8 @@ theorem wt_succ (hm : 2 ≤ m) (k : Fin m) {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 
       simp only [succ, Nat.mod_eq_of_lt hk1]; push_cast; ring
     rw [hv]
     have ht : ((k : ℕ) : ℝ) + s - ((k : ℕ) + 1) = s - 1 := by ring
-    rw [ht, round_div_eq hm0 0 (by push_cast; linarith) (by push_cast; linarith)]
+    rw [ht, round_eq_of_mul_eq hm' (div_mul_cancel₀ _ hm'.ne') 0 (by push_cast; linarith)
+      (by push_cast; linarith)]
     simp only [Int.cast_zero, zero_mul, sub_zero, abs_of_nonpos (by linarith : s - 1 ≤ 0)]
     rw [max_eq_right (by linarith)]; ring
   · have hkm : (k : ℕ) + 1 = m := by omega
@@ -44,7 +46,8 @@ theorem wt_succ (hm : 2 ≤ m) (k : Fin m) {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 
       linarith
     rw [hv, hkr]
     have ht : (m : ℝ) - 1 + s - 0 = s - 1 + 1 * m := by ring
-    rw [ht, round_div_eq hm0 1 (by push_cast; linarith) (by push_cast; linarith)]
+    rw [ht, round_eq_of_mul_eq hm' (div_mul_cancel₀ _ hm'.ne') 1 (by push_cast; linarith)
+      (by push_cast; linarith)]
     have : s - 1 + 1 * (m : ℝ) - ((1 : ℤ) : ℝ) * m = s - 1 := by push_cast; ring
     rw [this, abs_of_nonpos (by linarith : s - 1 ≤ 0), max_eq_right (by linarith)]; ring
 

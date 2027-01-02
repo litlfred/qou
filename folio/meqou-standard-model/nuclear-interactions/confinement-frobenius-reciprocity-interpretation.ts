@@ -14,7 +14,7 @@ export default remark({
   ],
   uses: [
     "ident:confinement-frobenius-reciprocity",
-    "conj:knot-factor-frobenius-pairing",
+    "def:knot-factor-frobenius-pairing",
     "meqou-foundations:rem:yekutieli-stokes",
     "prop:confinement-operator-selection",
   ],

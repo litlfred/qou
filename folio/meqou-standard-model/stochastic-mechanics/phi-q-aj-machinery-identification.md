@@ -1,4 +1,4 @@
-*This remark records a reading, not a claim. It rests on [bar-involution cosymmetry folding ($H_n(q) \leftrightarrow H_n(q^{-1})$)](#meqou-foundations:thm:bar-involution-cosymmetry-folding) and [the Ding--Iohara--Miki master pentagon](#conj:dim-master-pentagon), and the phrase "saddle-point regime of the AJ machinery" is not given a definition.*
+*This remark records a reading, not a claim. It rests on [bar-involution cosymmetry folding ($H_n(q) \leftrightarrow H_n(q^{-1})$)](#meqou-foundations:thm:bar-involution-cosymmetry-folding) and [the Ding--Iohara--Miki master pentagon](#prop:dim-master-pentagon), and the phrase "saddle-point regime of the AJ machinery" is not given a definition.*
 
 Let $K$ be a hyperbolic knot or link with quantum A-polynomial $\hat{A}_K \in \mathcal{A}_q$ (the $q$-Weyl algebra over $\mathbb{Z}[q^{\pm 1}]$), defined from the recursion of the colored Jones function \cite[§2.2]{garoufalidis2004}. The model reads the $\Phi_q$ (Faddeev) and $\mathrm{Li}_2^q$ (Rogers) asymptotic regulators appearing in the framework as saddle-point regimes of the AJ machinery
 

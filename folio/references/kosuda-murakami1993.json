@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "kosuda-murakami1993",
+  "type": "article-journal",
+  "title": "Centralizer algebras of the mixed tensor representations of quantum group $U_q(\\mathfrak{gl}(n, \\mathbb{C}))$",
+  "author": [
+    {
+      "family": "Kosuda",
+      "given": "Masashi"
+    },
+    {
+      "family": "Murakami",
+      "given": "Jun"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1993
+      ]
+    ]
+  },
+  "container-title": "Osaka Journal of Mathematics",
+  "volume": "30",
+  "issue": "3",
+  "page": "475-507",
+  "URL": "https://ir.library.osaka-u.ac.jp/repo/ouka/all/4084/ojm30_03_06.pdf",
+  "note": "Theorems 6.6 and 6.7 read through a summary of the PDF."
+}

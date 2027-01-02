@@ -10,7 +10,7 @@ export default remark({
     "meqou-standard-model:rem:hoefsmit-scattering-pipeline",
     "meqou-standard-model:prop:jet-tower-convergence",
     "meqou-standard-model:rem:unified-iterative-correction",
-    "meqou-standard-model:conj:feynman-classical-limit",
+    "meqou-standard-model:prop:feynman-classical-limit",
     "meqou-geometry-and-mass:prf:mobius-energy",
     "meqou-foundations:def:surreal-named-blowup-calculus",
     "rem:calculus-up-to-epsilon",

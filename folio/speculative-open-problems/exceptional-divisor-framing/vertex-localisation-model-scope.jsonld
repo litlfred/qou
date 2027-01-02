@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "A model for vertices on the exceptional divisor",
   "uses": [
-    "papers/speculative-open-problems/blocks/conj-vertex-is-exceptional-divisor"
+    "papers/speculative-open-problems/blocks/rem-vertex-is-exceptional-divisor"
   ],
-  "interprets": "papers/speculative-open-problems/blocks/conj-vertex-is-exceptional-divisor",
+  "interprets": "papers/speculative-open-problems/blocks/rem-vertex-is-exceptional-divisor",
   "cites": [
     "references/hartshorne-1977"
   ],

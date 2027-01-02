@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/dynamics-of-the-vacuum/averages-inside-a-body",
+    "path": "folio/meqou-foundations/dynamics-of-the-vacuum/averages-inside-a-body"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bc8f551dcd23",
+          "ts": "1f3700df279b",
+          "lean": "4e86b188af75",
+          "lean_statement": "2174c37c467a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-qou-sw31",
+          "version": "v1"
+        },
+        "reviewed_tree": "6534711a6a82ea55c9c76bb6d8b6886731e6ab78",
+        "evidence": "Items 1 to 4 of the page are the clauses of averages_inside_a_body: same hypotheses (r, q units, [1]..[k] units, k = n + 1), same factor q^(-k(k-1)/2) [k]!, same conclusions, and the proof follows the Lean lemmas. VolumePair is degree k with trivial determinant by volumePair; the last sentence of item 1 is immediate and has no Lean clause. The reviewer did not write the page or the Lean, but had read earlier drafts and proposed wording that is now in the text."
+      }
+    ]
+  }
+}

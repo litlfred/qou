@@ -24,7 +24,7 @@ Physically, it acts as a vacuum-loop subtraction: $P_K(q)$ measures the
 unbraided aether, not the absolute count of strands. Without
 this normalisation the polynomial would grow with every additional
 trivial component, and Reidemeister-I invariance would fail
-([Reidemeister mass invariance](#conj:reidemeister-mass-invariance)).
+([Reidemeister mass invariance](#rem:reidemeister-mass-invariance)).
 
 **Tier 2: physical scaling (base mass $m_0$)**
 
@@ -49,7 +49,7 @@ QOU selects $m_0 = m_e$ because the electron mass is measured to high
 relative precision in CODATA \cite{codata2022} and the leptonic brane tower is computable
 from $q_0$ alone via
 $m_e(\text{natural}) = \mathrm{Li}_2(q^{-2})/\hbar_q^2$
-([three calibration inputs](#conj:three-calibration-inputs)). The
+([three calibration inputs](#rem:three-calibration-inputs)). The
 electroweak ($v$) and Planck ($M_{\mathrm{Pl}}$) choices correspond to
 different fibre-functor normalisations and produce algebraically
 equivalent predictions for dimensionless ratios such as
@@ -68,7 +68,7 @@ The two tiers commute with disjoint operations:
 
 Mixing the two (for instance, by absorbing a power of $[N]_q$ into
 $m_0$) would make $m_0$ depend on the local Wedderburn channel and
-break the parameter count of [three calibration inputs](#conj:three-calibration-inputs).
+break the parameter count of [three calibration inputs](#rem:three-calibration-inputs).
 The volume-density factorisation
 $\mathfrak{v}_q(K) = \mathrm{Vol}(K) \cdot \rho_q$
 ([Kashaev volume density](#rem:kashaev-volume-density)) inherits the
