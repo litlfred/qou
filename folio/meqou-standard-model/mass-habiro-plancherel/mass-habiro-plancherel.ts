@@ -90,6 +90,7 @@ export default chapter({
         "pn-weight-least-action",
         "pn-weight-least-action-proof",
         "averaging-resonance-rule",
+        "averaging-resonance-rule-heuristics",
         "meson-color-tube-uniqueness",
         "bring-residue-resolvent",
         "bring-resolvent-not-average-weight",
