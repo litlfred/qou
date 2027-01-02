@@ -5,7 +5,7 @@ export default remark({
   title: "Giant dipole resonances from the symmetry energy",
   interprets: "meqou-standard-model:chap:nuclear-interactions",
   uses: [],
-  cites: ["myers1977", "rocamaza2013", "berman1975", "birkhan2017", "tamii2011"],
+  cites: ["myers1977", "rocamaza2013", "danos1958", "okamoto1958", "berman1975", "birkhan2017", "tamii2011", "rocamaza2015"],
   tags: ["giant-dipole-resonance", "polarizability", "symmetry-energy", "comparison"],
   computation: {
     engine: "python",

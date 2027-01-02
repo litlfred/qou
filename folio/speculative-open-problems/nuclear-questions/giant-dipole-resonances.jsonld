@@ -17,9 +17,12 @@
   "cites": [
     "references/myers1977",
     "references/rocamaza2013",
+    "references/danos1958",
+    "references/okamoto1958",
     "references/berman1975",
     "references/birkhan2017",
-    "references/tamii2011"
+    "references/tamii2011",
+    "references/rocamaza2015"
   ],
   "tags": [
     "giant-dipole-resonance",

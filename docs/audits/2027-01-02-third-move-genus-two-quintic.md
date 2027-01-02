@@ -70,11 +70,17 @@ The chapter closing had one paragraph on giant dipole resonances and neutron sta
 |---|---|---|
 | two equations of state clear "all four astrophysical benchmarks" | the second, touching bags, has $\Lambda_{1.4} = 603$; the bound is $580$ | five equations were tried; one meets all four; the model does not say which to take, so this is not a prediction |
 | the stars are "unconditionally causal" | the speed of sound was computed up to eight times the normal density, and one equation is capped by hand | that |
-| the invariants of the lattice "extend directly" to both subjects, "without fitted parameters" | the lattice supplies the density and the symmetry energy; the rest are known models of nuclear physics; for the resonances, twelve combinations of choices are possible and none is selected | both said openly |
+| the invariants of the lattice "extend directly" to both subjects, "without fitted parameters" | the lattice supplies the density and the symmetry energy; the rest are known models of nuclear physics; for the resonances, several versions were computed and none is selected | both said openly |
+
+A fresh reading found that three measured values carried the wrong source. Corrected, with five new entries in the bibliography:
+
+- the radius $12.45 \pm 0.65$ km is from Miller et al. (2021), not Riley et al.;
+- the bound on $\tilde\Lambda$ is from the later paper on GW170817 (2019);
+- the polarizabilities of tin and lead are the corrected values of Roca-Maza et al. (2015). For nickel the computation uses the uncorrected value; the page says so. With the corrected one the largest deviations are still $1.2$ and $2.8$.
 
 The mass $2.02$, the radius $12.60$ km and the relation between polarizability and neutron skin are as in the files. Lean proves the relations between the formulas, not the formulas and not the stars.
 
-A correction to what I wrote before: I had said that no other page covers this work. That is true of the resonances. For neutron stars, *Predictions and Falsifiers* has a passage (`prose:dense-matter-and-palatini-gravity-falsifiers`) with two of the five equations and the other value of the symmetry energy. The new page links to it. That passage is unchanged here.
+A correction to what I wrote before: I had said that no other page covers this work. That is true of the resonances. For neutron stars, *Predictions and Falsifiers* has a passage (`prose:dense-matter-and-palatini-gravity-falsifiers`) with two of the five equations and other values of the binding and symmetry energies. The new page links to it. That passage is unchanged here.
 
 ## What the reader should know about the Recycle Bin
 

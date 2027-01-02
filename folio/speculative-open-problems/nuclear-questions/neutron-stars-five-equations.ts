@@ -5,7 +5,7 @@ export default remark({
   title: "Neutron stars with five equations of state",
   interprets: "meqou-standard-model:chap:nuclear-interactions",
   uses: [],
-  cites: ["fonseca2021-j0740", "riley2021-nicer", "abbott2018-gw170817", "hinderer2008"],
+  cites: ["fonseca2021-j0740", "miller2021-nicer", "abbott2018-gw170817", "abbott2019-gw170817-properties", "hinderer2008", "zimanyi-moszkowski1990", "walecka1974", "guichon1988"],
   tags: ["neutron-star", "equation-of-state", "tidal-deformability", "comparison"],
   computation: {
     engine: "python",

@@ -16,9 +16,13 @@
   "interprets": "papers/meqou-standard-model/blocks/chap-nuclear-interactions",
   "cites": [
     "references/fonseca2021-j0740",
-    "references/riley2021-nicer",
+    "references/miller2021-nicer",
     "references/abbott2018-gw170817",
-    "references/hinderer2008"
+    "references/abbott2019-gw170817-properties",
+    "references/hinderer2008",
+    "references/zimanyi-moszkowski1990",
+    "references/walecka1974",
+    "references/guichon1988"
   ],
   "tags": [
     "neutron-star",
