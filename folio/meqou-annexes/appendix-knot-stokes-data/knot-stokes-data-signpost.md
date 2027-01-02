@@ -10,7 +10,7 @@ The $q$-series Stokes data, exact trace-field arithmetic, Borel resurgence theor
 - [The $5_2$ Stokes constants 4 and 3 from the tetrahedron index](#meqou-geometry-and-mass:prop:fivetwo-constants-from-index)
 - [The field of the $5_2$ saddle cubic: discriminant $-23$, one quadratic resolvent](#meqou-geometry-and-mass:prop:fivetwo-cubic-field)
 - [The GGM curve's discriminant vanishes on the unit circle — two root branches do collide on the arc](#meqou-geometry-and-mass:prop:fivetwo-discriminant-vanishes)
-- [The $5_2$ DT spectrum $\{3,4\}$ splits across chirality, and no $\tau$-symmetric scalar can recover the ordered datum](#meqou-geometry-and-mass:prop:fivetwo-dt-spectrum-split)
+- [The mirror image of $5_2$ changes the signs of its Stokes constants and does not exchange them](#meqou-geometry-and-mass:prop:fivetwo-mirror-stokes)
 - [The $5_2$ envelope transports to $S(\pi) - S(0) = \pi^2$, tolerating the one point where the root labelling fails](#meqou-geometry-and-mass:prop:fivetwo-envelope-transport)
 - [The level-seven ladder: three five-term instances give the three $\mathbb{Q}(\zeta_7)^{+}$ numerators, with the $7$ the determinant of the reflected system](#meqou-geometry-and-mass:prop:fivetwo-level-seven-ladder)
 - [The three saddle values of $5_2$ as one real integral](#meqou-geometry-and-mass:prop:fivetwo-saddle-integral)

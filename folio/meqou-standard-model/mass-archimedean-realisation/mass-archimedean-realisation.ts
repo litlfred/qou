@@ -285,8 +285,6 @@ export default chapter({
         "figure-eight-one-loop-asymptotics",
         "figure-eight-one-loop-asymptotics-proof",
         "stokes-dt-bps-bridge",
-        "dt-spectrum-bar-eigenspace",
-        "dt-spectrum-bar-eigenspace-proof",
       ],
     }),
     section({

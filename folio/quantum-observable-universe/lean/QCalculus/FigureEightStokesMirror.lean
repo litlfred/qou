@@ -23,15 +23,21 @@ variable (R : Type*) [CommRing R]
 /-- The part of `S⁺` of `4₁` that belongs to the open upper half plane. -/
 noncomputable def upper : Mat2 (PowerSeries R) := Mat2.mul (stokesPlus R) ⟨1, -3, 0, 1⟩
 
-/-- **`4₁`: the mirror image is a change of sign of one series.** -/
-theorem mirror_is_sign_change :
+/-- `S⁺ = U · shear 3`, `P S⁻ P = Uᵀ · shear (-3)`, and `D = diag(1,-1)` turns `U` into `Uᵀ`, `shear 3` into
+`shear (-3)` and so `S⁺` into `P S⁻ P`. -/
+def SignChange : Prop :=
     stokesPlus R = Mat2.mul (upper R) ⟨1, 3, 0, 1⟩ ∧
     Mat2.mul ⟨0, 1, 1, 0⟩ (Mat2.mul (stokesMinus R) ⟨0, 1, 1, 0⟩) = Mat2.mul (upper R).trp ⟨1, -3, 0, 1⟩ ∧
     Mat2.mul ⟨1, 0, 0, -1⟩ (Mat2.mul (upper R) ⟨1, 0, 0, -1⟩) = (upper R).trp ∧
-    Mat2.mul ⟨1, 0, 0, -1⟩ (Mat2.mul ⟨1, 3, 0, 1⟩ ⟨1, 0, 0, -1⟩) = (⟨1, -3, 0, 1⟩ : Mat2 (PowerSeries R)) := by
+    Mat2.mul ⟨1, 0, 0, -1⟩ (Mat2.mul ⟨1, 3, 0, 1⟩ ⟨1, 0, 0, -1⟩) = (⟨1, -3, 0, 1⟩ : Mat2 (PowerSeries R)) ∧
+    Mat2.mul ⟨1, 0, 0, -1⟩ (Mat2.mul (stokesPlus R) ⟨1, 0, 0, -1⟩) =
+      Mat2.mul ⟨0, 1, 1, 0⟩ (Mat2.mul (stokesMinus R) ⟨0, 1, 1, 0⟩)
+
+/-- **`4₁`: the mirror image is a change of sign of one series.** -/
+theorem mirror_is_sign_change : SignChange R := by
   have hs : (halfGram R).m10 = (halfGram R).m01 := rfl
   have e : ∀ m : Mat2 (PowerSeries R), m = ⟨m.m00, m.m01, m.m10, m.m11⟩ := fun _ => rfl
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · rw [e (stokesPlus R)]
     simp only [upper, Mat2.mul]
     congr 1 <;> ring1

@@ -24,8 +24,6 @@ export default chapter({
         "fivetwo-saddle-integral",
         "fivetwo-saddle-integral-proof",
         "fivetwo-bar-odd-arithmetic-home",
-        "fivetwo-dt-spectrum-split",
-        "fivetwo-dt-spectrum-split-proof",
       ],
     }),
     section({
@@ -38,6 +36,8 @@ export default chapter({
         "fivetwo-stokes-unimodular-proof",
         "figure-eight-stokes-leading",
         "figure-eight-stokes-leading-proof",
+        "fivetwo-mirror-stokes",
+        "fivetwo-mirror-stokes-proof",
         "figure-eight-borel-singularity",
         "figure-eight-borel-singularity-proof",
         "figure-eight-borel-all-singularities",

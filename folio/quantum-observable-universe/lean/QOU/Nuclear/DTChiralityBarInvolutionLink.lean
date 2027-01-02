@@ -4,7 +4,7 @@ import Mathlib.Algebra.GroupWithZero.Basic
 set_option autoImplicit false
 
 /-!
-# QOU.QBeta.DTChiralityBarInvolutionLink — the chirality split IS `q ↦ q⁻¹` (D4, conditional)
+# QOU.QBeta.DTChiralityBarInvolutionLink — if mirroring swaps a pair, the swap is `q ↦ q⁻¹` (conditional)
 
 The `qou-rtec` attack ledger's D4 lever, formalized conditionally: the `{S⁺, S⁻}`
 DT chirality split and the corpus bar involution `q ↦ q⁻¹` are **the same ℤ/2
@@ -28,9 +28,11 @@ invariant σ-fixed, and the two involutions compose coherently.
 ## Honesty (§3b-cond; anti-laundering)
 
 The class axiomatises **hypotheses, not conclusions** (§3b-tax non-degeneracy):
-neither transformation law is proved here — `dt_mirror_swap` is the GGM-style
-chirality-split reading and `jones_mirror_bar` is the Jones mirror rule, both
-literature facts about objects the corpus does not construct internally. Every
+neither transformation law is proved here. `jones_mirror_bar` is the Jones
+mirror rule, a fact of the literature. `dt_mirror_swap` is a hypothesis only, and
+for the `(4, 3)` of `5₂` it does not describe the mirror image: at `q = 0` the
+mirror image changes the sign of every Stokes constant and exchanges none
+(`QCalculus.FiveTwoStokesMirror`). Every
 theorem is conditional on the instance; no instance for a real knot is
 declared (a structural consistency instance on `Split` itself shows the class
 is satisfiable — it carries no knot data). Nothing here derives `A_ω`, the DT
@@ -55,8 +57,8 @@ of knot data with a mirror involution, `dt` the chirality-split DT reading, and
 `jones` the carrying `q`-invariant. The two transformation fields assert that
 mirroring acts on the DT pair by the swap and on the invariant by the bar
 involution `q ↦ q⁻¹` — making the chirality split and bar parity the same ℤ/2
-action. Both are hypotheses (literature transformation laws), not corpus
-theorems; see the module docstring. -/
+action. Both are hypotheses, not theorems. The first one fails for the
+Stokes constants of `5₂`; see the module docstring. -/
 class DTBarInvolutionLink (K : Type u) (R : Type v) [GroupWithZero R] where
   /-- Knot mirroring. -/
   mirrorK : K → K

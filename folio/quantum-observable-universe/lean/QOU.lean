@@ -5072,7 +5072,6 @@ import QOU.MassTheory.Backing.BorromeanHeckeTrace
 import QOU.MassTheory.Backing.ChiLambdaW0SignWeighting
 import QOU.MassTheory.Backing.ChiralityDualSpaceDerivation
 import QOU.MassTheory.Backing.DeuteronFusionFrame
-import QOU.MassTheory.Backing.DtSpectrumBarEigenspace
 import QOU.MassTheory.Backing.ExplicitAlphaKH3
 import QOU.MassTheory.Backing.FiniteConnesForcesTrivialKernel
 import QOU.MassTheory.Backing.Gen3MesonPhiHeckeSeifert

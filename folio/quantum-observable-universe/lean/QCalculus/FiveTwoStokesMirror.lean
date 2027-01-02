@@ -3,6 +3,7 @@ Copyright (c) 2027 litlfred. All rights reserved.
 Released under Apache 2.0 license.
 -/
 import QCalculus.FiveTwoStokesSource
+import QCalculus.FigureEightStokesMirror
 
 /-!
 # The Stokes matrices of `5₂` and of its mirror image
@@ -18,6 +19,7 @@ between the matrices of `q`-series.
 * `mirror`: `P S⁻ P = Uᵀ · shear (-4)`. So the mirror image transposes `U` and changes the sign of the constant `4`.
 * `reflection`: `(P U)² = 1`.
 * `stokesMinus_eq_lower`, `constants`: the same factors for `S⁻`, and all Stokes constants at `q = 0`.
+* `fiveTwo_mirror_stokes`: the statements together.
 * `not_diagonal`: no change of normalisation of the three series turns `S⁺` into `P S⁻ P`.
 
 -- Ref: [garoufalidis-gu-marino2023peacock] 2012.00062, eqs. (33), (95)-(101)
@@ -230,5 +232,42 @@ theorem not_diagonal [IsDomain R] (h12 : (12 : R) ≠ 0) (d₁ d₂ d₃ : R⟦X
   have p : d₁ * d₂ * (t * u - (u - 4 * s) * (t - 4 * s)) = 0 := by
     linear_combination d₂ * u * b + (u - 4 * s) * d₂ * c
   exact mul_eq_zero.1 ((mul_eq_zero.1 p).resolve_right k)
+
+/-- The coefficient of `q` in the product of the entries `(1,2)` and `(2,1)`. -/
+theorem product_coeff : c₁ ((stokesPlus R).a01 * (stokesPlus R).a10) = -48 ∧
+    c₁ ((mul (perm _) (mul (stokesMinus R) (perm _))).a01 * (mul (perm _) (mul (stokesMinus R) (perm _))).a10) =
+      -60 := by
+  have hz := stokesPlus_zero (R := R)
+  simp only [Mat3.map, Mat3.mk.injEq] at hz
+  obtain ⟨z0, z1, -, z3, -⟩ := hz
+  obtain ⟨e0, e1, e3⟩ := c1_stokesPlus R
+  have m4 : c₁ 4 = 0 := c1_nat R 4
+  rw [mirror]
+  constructor <;>
+  · simp only [mul, tr, shear, upper, map_add, map_neg, c1_mul, map_mul, map_ofNat, map_zero, map_one, z0, z1, z3, e0,
+      e1, e3, m4, PowerSeries.coeff_one]
+    norm_num
+
+/-- **The mirror image of `5₂` and its Stokes matrices.** The factors, the reflection, the constants at `q = 0`, the
+product that separates `S⁺` from `P S⁻ P`, and the contrast with `4₁`. -/
+theorem fiveTwo_mirror_stokes :
+    (stokesPlus R = mul (upper R) (shear 4) ∧ stokesMinus R = mul (lower R) (tr (shear (-4))) ∧
+      mul (perm _) (mul (stokesMinus R) (perm _)) = mul (tr (upper R)) (shear (-4)) ∧
+      mul (perm _) (mul (stokesPlus R) (perm _)) =
+        mul (mul (perm _) (mul (upper R) (perm _))) (tr (shear 4)) ∧
+      mul (mul (perm _) (upper R)) (mul (perm _) (upper R)) = one) ∧
+    (Mat3.map constantCoeff (upper R) = ⟨1, 0, 0, 0, 1, 0, -3, 3, 1⟩ ∧
+      Mat3.map constantCoeff (lower R) = ⟨1, 0, 3, 0, 1, -3, 0, 0, 1⟩ ∧
+      Mat3.map constantCoeff (tr (upper R)) = ⟨1, 0, -3, 0, 1, 3, 0, 0, 1⟩ ∧
+      Mat3.map constantCoeff (mul (perm _) (mul (upper R) (perm _))) = ⟨1, 0, 0, 0, 1, 0, 3, -3, 1⟩) ∧
+    (c₁ ((stokesPlus R).a01 * (stokesPlus R).a10) = -48 ∧
+      c₁ ((mul (perm _) (mul (stokesMinus R) (perm _))).a01 *
+        (mul (perm _) (mul (stokesMinus R) (perm _))).a10) = -60 ∧
+      ∀ d₁ d₂ d₃ : ℤ⟦X⟧, mul ⟨d₁, 0, 0, 0, d₂, 0, 0, 0, d₃⟩ (stokesPlus ℤ) =
+        mul (mul (perm _) (mul (stokesMinus ℤ) (perm _))) ⟨d₁, 0, 0, 0, d₂, 0, 0, 0, d₃⟩ → d₁ = 0 ∨ d₂ = 0) ∧
+    FigureEightStokesQSeries.SignChange R :=
+  ⟨⟨stokesPlus_eq_upper R, stokesMinus_eq_lower R, mirror R, mirror_lower R, reflection R⟩, constants R,
+    ⟨(product_coeff R).1, (product_coeff R).2, not_diagonal ℤ (by norm_num)⟩,
+    FigureEightStokesQSeries.mirror_is_sign_change R⟩
 
 end QCalculus.FiveTwoStokesQSeries

@@ -1,6 +1,7 @@
 # What the mirror image does to the Stokes constants of 5₂
 
-Research note, 2027-01-02. No page is changed by this branch. Lean: `QCalculus/FiveTwoStokesMirror.lean` and
+Research note, 2027-01-02. The owner approved the page change on a card (2027-01-02 19:01:01Z, "Yes, and open the pull request").
+The proposition is `prop:fivetwo-mirror-stokes`. Lean: `QCalculus/FiveTwoStokesMirror.lean` and
 `QCalculus/FigureEightStokesMirror.lean`.
 
 ## Question
@@ -89,26 +90,14 @@ The involution `(4,3) ↦ (3,4)` in the two propositions is not the mirror image
 and that a symmetric function takes equal values on `(4,3)` and `(3,4)`. The reading of 7 as the even part and of 1 as
 the odd part under the mirror image has no basis.
 
-Proposed text (not applied, needs the owner's tap):
-
-> **Proposition (the mirror image of 5₂).** *Let `P` exchange the first two indices, let `F(c)` be the unit matrix with
-> `c` in the place (1,2), and put `U = S⁺ F(-4)`. (1) `P S⁻ P = Uᵀ F(-4)` and `(P U)² = 1`. (2) At `q = 0` the constants in
-> `S⁺` and `S⁻` form the antisymmetric matrix `C`, and those in `P S⁻ P` and `P S⁺ P` form `-C`. (3) The product of the
-> entries (1,2) and (2,1) is `-48 q + …` for `S⁺` and `-60 q + …` for `P S⁻ P`. So no invertible diagonal matrix `D` over the
-> Laurent series in `q` gives `D S⁺ D⁻¹ = P S⁻ P`. For 4₁ a change of sign of one series does.*
->
-> Remark. If the `q`-series are the Stokes matrices of the perturbative series, then `P S⁻ P` is the upper Stokes matrix
-> of the mirror image. At `q = 0` each constant between different branches then changes its sign and keeps its absolute
-> value.
-
-With it, both old propositions and their proof pages go to the Recycle Bin. Their labels are also used in
-`fivetwo-stokes-unimodular` (the sentence on the ordered pair), `fivetwo-three-sevens` (title and text: the 7 as a sum over
-"chirality blocks"), `intro-fivetwo-stokes-and-collision-sdp`, `intro-fivetwo-habiro-identities`,
-`knot-stokes-data-signpost`, `phi-q-lepton-mass-tower-intro`, the two chapter manifests and `definition-index.md`.
+The new proposition has the rule, the constants at `q = 0`, the product `S₁₂ S₂₁` and the contrast with 4₁. Both old propositions
+and the Lean file behind the second one are in the Recycle Bin (`retired-blocks/fivetwo-mirror-2027-01-02`).
 
 Lean: `QOU/Nuclear/DTChiralityBarInvolutionLink.lean` takes the exchange (`dt_mirror_swap`) as a hypothesis and calls it
-a fact of the literature. For 5₂ it is not. No instance for a knot is declared, so nothing false is proved, but the
-docstring needs the correction. `ChiralityGradedCount` and the files that import it should be read for the same words.
+a fact of the literature. For 5₂ it is not. No instance for a knot is declared, so nothing false is proved. The
+docstring is corrected. `ChiralityGradedCount` and the files that import it (for example
+`BarOddQOneCentringNonselective`, `SaddleOffsetBarGrade`, `IotaOddSaddleOffsetAmphichiral`, `RouteANewtonPolygonDT`, `AdjointIndexSetM3`)
+use the same words in comments. They are not changed here.
 
 ## Checks
 
