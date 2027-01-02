@@ -1627,3 +1627,7 @@ CARRY: #23065 open (cbc1c3c98c, two notes); asked to add the third from 409f4368
 ## 2027-01-03, about 10:05 UTC by these headings, swarm manager #2
 
 #23059 (strand of n states in the aether) checker PASS at b419e03efc, paper test running. #23065 (nine, five) PASS at cbc1c3c98c, third note being added. #23060 (D^4) at c01d5815ff, back with the checker; its author corrects: "the connection is 0 at rest" is on the page for the algebra without light, for a module no page names a rest state; N = 1 still without support. MISSING ROW in owner-rulings.md: Option 2 on #22791 ("The action stays. Seven or eight pages point to the spectral action instead."), to be added with the other rows being collected.
+
+## 2027-01-03, about 10:20 UTC by these headings, swarm manager #2
+
+LANDED: #23059 (strand of n states in the aether, head b419e03efc, checker PASS, preflight green). PASS and waiting for the paper test: #23060 (c01d5815ff), #23065 (c7f9905320, three notes). Rows for owner-rulings.md asked of session_01EucfRoDDZKZe7AcLxLm1US.
