@@ -37,7 +37,7 @@ theorem mellin_theta_convergesTo {a : ℝ} (ha : 1 / 2 < a) :
   have hint : ∀ n : ℕ, IntegrableOn (F n) (Ioi 0) := by
     intro n
     have := integrableOn_rpow_mul_exp_neg_mul_rpow (p := 1) (s := a - 1)
-      (b := Real.pi * (((n : ℝ) + 1) ^ 2)) (by linarith) le_rfl (hrn n)
+      (b := Real.pi * (((n : ℝ) + 1) ^ 2)) (by linarith) one_pos (hrn n)
     refine this.congr_fun (fun t _ => ?_) measurableSet_Ioi
     simp [hF, Real.rpow_one]
   have hnn : ∀ n t, t ∈ Ioi (0 : ℝ) → 0 ≤ F n t := fun n t ht =>

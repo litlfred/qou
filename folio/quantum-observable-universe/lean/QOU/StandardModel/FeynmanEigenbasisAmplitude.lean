@@ -72,10 +72,10 @@ theorem card_twoRow_diag (n : ℕ) :
   · intro ν₁ h₁ ν₂ h₂ e
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at h₁ h₂
     have c₁ := hcard ν₁ h₁; have c₂ := hcard ν₂ h₂
-    have e0 : ν₁.1.rowLen 0 = ν₂.1.rowLen 0 := by simp only at e; omega
+    have e0 : ν₁.1.rowLen 0 = ν₂.1.rowLen 0 := by (try simp only at e); omega
     apply Subtype.ext
     rw [eq_twoRow_of_rowLen_two_eq_zero ν₁.1 h₁, eq_twoRow_of_rowLen_two_eq_zero ν₂.1 h₂]
-    simp only at e
+    (try simp only at e)
     simp only [e0, e]
   · intro k hk
     simp only [Finset.mem_range] at hk

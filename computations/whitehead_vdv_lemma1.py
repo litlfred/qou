@@ -244,7 +244,6 @@ def run_anchors():
 
     def rate_fit(pts):
         # least squares for r = V + al*logN/N + be/N
-        import statistics  # noqa: F401 (stdlib presence)
         A_rows, y = [], []
         for (Nv, r) in pts:
             A_rows.append((mp.mpf(1), mp.log(Nv) / Nv, mp.mpf(1) / Nv))

@@ -226,7 +226,7 @@ theorem apply_D (x : Fin (n + 1)) :
 theorem refTab_D_inv (y : Fin (n + 1)) :
     refTab μ.1 ((finCongr μ.2).symm ((D μ.2 u)⁻¹ y)) = u ((finCongr μ.2).symm y) := by
   obtain ⟨x, rfl⟩ := (D μ.2 u).surjective y
-  rw [Perm.inv_apply_self, apply_D]
+  rw [Perm.inv_def, Equiv.symm_apply_apply, apply_D]
 
 theorem index_D_inv (y : Fin (n + 1)) : ((rowComp μ.1 μ.2).index ((D μ.2 u)⁻¹ y) : ℕ)
     = Specht.rowPattern u ((finCongr μ.2).symm y) := by

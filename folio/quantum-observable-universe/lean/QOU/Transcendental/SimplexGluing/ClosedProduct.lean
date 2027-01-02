@@ -67,7 +67,7 @@ theorem exists_mappingTorus (ψ : Z ≃ₜ Z) {h : Z → ℝ} (hc : Continuous h
     | succ k ih => rw [pow_succ, mul_inv_rev]; exact ψ.symm.continuous.comp ih
   -- a height with a sum of at least one
   let m : Z → ℝ := fun z => ∑ k ∈ Finset.range N, h ((ψ.toEquiv ^ k) z)
-  have hm : Continuous m := continuous_finset_sum _ fun k _ => hc.comp (hψ k)
+  have hm : Continuous m := continuous_finsetSum _ fun k _ => hc.comp (hψ k)
   have m0 : ∀ z, 0 < m z := fun z => by
     obtain ⟨k, hk, h1⟩ := hN z
     exact Finset.sum_pos' (fun _ _ => h0 _) ⟨k, Finset.mem_range.2 hk, h1⟩
@@ -80,7 +80,7 @@ theorem exists_mappingTorus (ψ : Z ≃ₜ Z) {h : Z → ℝ} (hc : Continuous h
   have N0 : 0 < N := let ⟨k, hk, _⟩ := hN hZ.some; pos_of_gt hk
   have N0' : (0 : ℝ) < N := Nat.cast_pos.2 N0
   let C : Z → ℝ := fun z => ∑ j ∈ Finset.range N, N / m ((ψ.toEquiv ^ j)⁻¹ z)
-  have hC : Continuous C := continuous_finset_sum _ fun j _ => continuous_const.div (hm.comp (hψ' j)) fun z => (m0 _).ne'
+  have hC : Continuous C := continuous_finsetSum _ fun j _ => continuous_const.div (hm.comp (hψ' j)) fun z => (m0 _).ne'
   have C0 : ∀ z, 0 < C z := fun z => Finset.sum_pos (fun j _ => div_pos N0' (m0 _)) ⟨0, Finset.mem_range.2 N0⟩
   let c : Z → ℝ := fun z => (max (h z) (C z)⁻¹)⁻¹
   have c0 : ∀ z, 0 < c z := fun z => inv_pos.2 (lt_max_of_lt_right (inv_pos.2 (C0 z)))
@@ -89,7 +89,7 @@ theorem exists_mappingTorus (ψ : Z ≃ₜ Z) {h : Z → ℝ} (hc : Continuous h
   have hf : Continuous f := hcc.mul hc
   have f0 : ∀ z, 0 ≤ f z := fun z => mul_nonneg (c0 z).le (h0 z)
   let H : Z → ℝ := fun z => ∑ k ∈ Finset.range N, f ((ψ.toEquiv ^ k) z)
-  have hH : Continuous H := continuous_finset_sum _ fun k _ => hf.comp (hψ k)
+  have hH : Continuous H := continuous_finsetSum _ fun k _ => hf.comp (hψ k)
   have H1 : ∀ z, 1 ≤ H z := fun z => by
     obtain ⟨k, hk, h1⟩ : ∃ k ∈ Finset.range N, m z / N ≤ h ((ψ.toEquiv ^ k) z) := by
       by_contra hall
@@ -99,7 +99,7 @@ theorem exists_mappingTorus (ψ : Z ≃ₜ Z) {h : Z → ℝ} (hc : Continuous h
       exact lt_irrefl _ this
     have h2 : N / m z ≤ C ((ψ.toEquiv ^ k) z) := by
       have := Finset.single_le_sum (f := fun j => N / m ((ψ.toEquiv ^ j)⁻¹ ((ψ.toEquiv ^ k) z))) (fun j _ => (div_pos N0' (m0 _)).le) hk
-      simpa using this
+      simpa [C] using this
     have h3 : (C ((ψ.toEquiv ^ k) z))⁻¹ ≤ h ((ψ.toEquiv ^ k) z) := by
       refine le_trans ?_ h1
       rw [← inv_div]
@@ -113,7 +113,7 @@ theorem exists_mappingTorus (ψ : Z ≃ₜ Z) {h : Z → ℝ} (hc : Continuous h
   obtain ⟨e₁⟩ := scale (f := h) (g := f) hcc c0 fun _ => rfl
   obtain ⟨e₂⟩ := exists_slab_quotient ψ hf f0 H1
   -- the shear
-  have hs : Continuous (shear ψ.toEquiv f N) := continuous_finset_sum _ fun k _ => continuous_finset_sum _ fun j _ => hf.comp (hψ j)
+  have hs : Continuous (shear ψ.toEquiv f N) := continuous_finsetSum _ fun k _ => continuous_finsetSum _ fun j _ => hf.comp (hψ j)
   let S : (Z × ℝ) ≃ₜ (Z × ℝ) :=
     { toFun := fun p => (p.1, N * p.2 - shear ψ.toEquiv f N p.1)
       invFun := fun p => (p.1, (N : ℝ)⁻¹ * (p.2 + shear ψ.toEquiv f N p.1))

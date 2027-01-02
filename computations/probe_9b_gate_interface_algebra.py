@@ -223,9 +223,9 @@ def main() -> int:
         }
         table.append(row)
         by_A[A] = row
-        print(f"  {row['pair']:>9} {A:>2} {float(asym):>8.4f} "
-              f"{float(swap):>9.4f} {float(mirror):>8.4f} "
-              f"{float(swap + mirror):>12.4f} {float(gap):>9.4f}")
+        print(f"  {row['pair']:>9} {A:>2} {asym:>8.4f} "
+              f"{swap:>9.4f} {mirror:>8.4f} "
+              f"{swap + mirror:>12.4f} {gap:>9.4f}")
     w.add_data("mirror_decomposition_table", table)
 
     _id_tol_s = mp.nstr(IDENTITY_TOL, 10)
@@ -256,9 +256,9 @@ def main() -> int:
                "0.066 discrepancy is precisely T's own law residual — "
                "no missing δ/tr_free term",
     )
-    print(f"  reconciliation: res_M0(³He) {float(res_M0['3He']):+.4f} = "
-          f"res_M0(T) {float(res_M0['T']):+.4f} + gap "
-          f"{float(lT - l3):+.4f}  (identity, residual {float(recon):.1e})")
+    print(f"  reconciliation: res_M0(³He) {res_M0['3He']:+.4f} = "
+          f"res_M0(T) {res_M0['T']:+.4f} + gap "
+          f"{lT - l3:+.4f}  (identity, residual {recon:.1e})")
 
     # 2. What the gate IS: res_M3(³He) − res_M3(T) = swap + mirror.
     res_M3_T = H * 5 / 3 - lT
@@ -296,7 +296,7 @@ def main() -> int:
                "the committed probe-9b-h-power-asymmetry witness",
     )
     print(f"  gate: res_M3(³He) − res_M3(T) = swap+mirror = "
-          f"{float(sm3_exact):+.6f}")
+          f"{sm3_exact:+.6f}")
 
     # 3(i). The naive A-independent factorization swap = log g_pp − log g_nn
     # is FALSE (1−∏f is not multiplicative over interfaces).

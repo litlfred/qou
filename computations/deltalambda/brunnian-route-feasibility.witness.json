@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T16:18:39.375681+00:00",
-  "commitSha": "7912c7a866458db83e76f06c010975302e434923",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T04:56:08.044885+00:00",
+  "commitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "assertions": [
     {
       "name": "brunnian_route_structurally_closed",
@@ -18,11 +18,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 8,
   "computation": "brunnian-route-feasibility",
   "scriptFile": "brunnian_route_feasibility_probe.py",
-  "scriptHash": "b86f342544f8",
-  "scriptCommitSha": "f5e4a36ca64d372431df6a1cdcb7daa255c93230",
+  "scriptHash": "4e693b19a97c",
+  "scriptCommitSha": "86efc673b0e46bd189c2c40cea601ee93f24225d",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -30,15 +30,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "38d039e3ce43a9e6"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -81,5 +81,8 @@
   },
   "caveats": [
     "scope-(b) STRUCTURAL exclusion, with the invariant named: Brunnian-ness is a property of braid group elements and delete-strand is a braid group homomorphism, so the property is UNDEFINED (not merely false) for an identity-admixed Hecke algebra element. This closes one proposed ROUTE; it does not resolve the underlying trace-convention question (bean qou-8jq2), which remains open and is an owner call."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Evaluates atom_braid_word_3A at the default proton-pinned substrate q0.",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

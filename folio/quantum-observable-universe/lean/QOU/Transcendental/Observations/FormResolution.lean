@@ -79,7 +79,7 @@ theorem exists_resolution (hj : ∀ v, j v = 0 → v = 0) (c : ℝ) (x : V) :
       ∀ᵐ E ∂(ρ.map φ), P E := fun P hP h =>
     (ae_map_iff hφ.aemeasurable hP).2 (hac.ae_le h)
   have hfin : IsFiniteMeasure (ρ.map φ) := by
-    have h1 := hble (fun _ => 1) measurable_const (by simpa using hν.integrable continuous_id)
+    have h1 := hble (fun _ => 1) measurable_const (by simpa using hν.integrable continuous_id')
     exact (integrable_const_iff_isFiniteMeasure one_ne_zero).1 h1
   have hone : ∀ s : ℝ, 0 < s → φ s + c = s⁻¹ := fun s _ => by simp [φ]
   have hE : ∀ᵐ s ∂ν, s * (φ s + c) = 1 := by

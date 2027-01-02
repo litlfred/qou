@@ -135,13 +135,17 @@
     }
   },
   "provenance": {
-    "headSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04",
+    "headSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
     "producer": "computations/qbeta/qbeta_strand_multiplicity_probe.py",
-    "elapsed_sec": 0.94
+    "elapsed_sec": 0.459
   },
-  "engine": "python",
-  "computedAt": "2026-12-22T23:23:08.373348+00:00",
   "scriptFile": "qbeta_strand_multiplicity_probe.py",
-  "scriptHash": "2debf8d2abe1",
-  "commitSha": "fdbcb13c20affd5004df1ccf1478dbe63ab29d04"
+  "scriptHash": "b24cfc209abf",
+  "scriptCommitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "commitSha": "eda0f886590bf13975a8bfe284f054ef793584b2",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:15:37.876274+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

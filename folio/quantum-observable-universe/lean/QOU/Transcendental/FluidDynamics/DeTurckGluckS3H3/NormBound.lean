@@ -38,6 +38,6 @@ theorem deTurckGluckS3H3 : DeTurckGluckS3H3 X := by
       (Eventually.of_forall fun x => by positivity)]
     refine le_of_eq (lintegral_congr fun x => ?_)
     rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
-  · rw [l2sq, integral_undef hi, ENNReal.ofReal_zero]; exact zero_le _
+  · rw [l2sq, integral_undef hi, ENNReal.ofReal_zero]; exact zero_le
 
 end QOU.FluidDynamics.DeTurckGluck

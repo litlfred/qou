@@ -403,7 +403,7 @@ theorem IsCyclicModel.card_roots : {c | P.IsRoot c}.ncard + 1 = fixCount σ := b
     rw [h] at h4
     exact Near.value_unique (f d).2.1 (f d).2.2.2 h4 h5
   have h4 : (fixedBy (curvePoints k E) σ \ {ν₀}).ncard = {c | P.IsRoot c}.ncard := by
-    rw [h2, Set.ncard_image_of_injOn h3]
+    rw [h2, Set.InjOn.ncard_image h3]
   have h5 : (fixedBy (curvePoints k E) σ \ {ν₀}).Finite := by
     rw [h2]; exact (finite_setOf_isRoot hP).image _
   rw [← h4, fixCount, Set.ncard_diff_singleton_add_one

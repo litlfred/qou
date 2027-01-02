@@ -79,7 +79,11 @@ from _precision import set_compute_dps  # noqa: E402
 set_compute_dps(30)
 HERE = _Path(__file__).resolve().parent
 q0 = mp.mpf(str(Q0))
-q0f = float(Q0)
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+q0f = float(Q0)  # float64-ok: pyhecke_native FFI float64 argument
 H = q0 - 1 / q0
 E0 = mp.mpf(str(M_E_MEV)) / (q0 * (q0 - 1))     # SAME E₀ ρ_F uses
 _Y9 = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
@@ -89,7 +93,7 @@ _Y9 = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
 def _perblock(word):
     """ρ_F perblock trace g(word)=Σ_{λ⊢9} y_λ·|χ_λ(word)| (byte-identical to
     three_body_joint_trace_a3._perblock; gen index 1-based)."""
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
+    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]  # float64-ok: pyhecke_native FFI word tuple
     cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, q0f)
     return sum(_Y9[tuple(s)] * abs(mp.mpf(repr(chi)))
                for s, chi in cp if tuple(s) in _Y9)
@@ -98,8 +102,8 @@ def _perblock(word):
 def _perblock_at(word, qv):
     yv = {tuple(k) if isinstance(k, (list, tuple)) else k: mp.mpf(str(v))
           for k, v in y_lambda_at(9, qv).items()}
-    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]
-    cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, float(qv))
+    factors = [(float(c), float(d), int(g) + 1) for (c, d, g) in word]  # float64-ok: pyhecke_native FFI word tuple
+    cp = pyhecke_native.chi_q_atomic_all_partitions(9, factors, float(qv))  # float64-ok: pyhecke_native FFI float64 argument
     return sum(yv[tuple(s)] * abs(mp.mpf(repr(chi)))
                for s, chi in cp if tuple(s) in yv)
 
@@ -121,7 +125,7 @@ def _pos(gens, h=None):
 
 def _neg(gens, h=None):
     hh = H if h is None else h
-    return [(1.0, float(-hh), g) for g in reversed(gens)]
+    return [(1.0, float(-hh), g) for g in reversed(gens)]  # float64-ok: pyhecke_native FFI word tuple
 
 
 # adjacent cable-block swaps
@@ -144,7 +148,7 @@ def _word_pos(gens, h=None):
 
 def _word_neg(gens, h=None):
     hh = H if h is None else h
-    return [(1.0, float(-hh), g) for g in reversed(gens)]
+    return [(1.0, float(-hh), g) for g in reversed(gens)]  # float64-ok: pyhecke_native FFI word tuple
 
 
 # ── candidate inter words (all 0-fit; h override for the h-order diagnostic) ──
@@ -203,7 +207,7 @@ def main() -> int:
     print("=" * 88)
     print("GAP-A-4: A=3 Δ_λ magnitude from the COORDINATION-EDGE structure "
           "(not the tower level)")
-    print(f"  q₀={float(q0):.8f}  h={float(H):.6f}  E₀={float(E0):.6f} MeV")
+    print(f"  q₀={_df(q0):.8f}  h={_df(H):.6f}  E₀={_df(E0):.6f} MeV")
     print(f"  edge ratio |E(K₃)|/|E(P₃)| = C(3,2)/(3-1) = 3/2 = 1.500  (forward, 0-fit)")
     print(f"  needed r* = μ₃/c₃(producer) = 0.4708/{mp.nstr(mp.mpf(c3_cluster_mev_str()), 6)} = {mp.nstr(mp.mpf('0.4708') / mp.mpf(c3_cluster_mev_str()), 5)}")
     print("=" * 88)

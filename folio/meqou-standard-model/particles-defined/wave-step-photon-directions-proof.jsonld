@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-wave-step-photon-directions",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:wave-step-photon-directions",
+  "kind": "proof",
+  "title": "Proof that the ordered wave steps span the photon directions",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-wave-step-photon-directions"
+  ],
+  "text": "wave-step-photon-directions-proof.md",
+  "provenance": "authored"
+}

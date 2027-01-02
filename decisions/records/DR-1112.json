@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L53",
-      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L53"
+      "ref": "folio/meqou-foundations/introduction/intro-named-choices.md#L53",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/meqou-foundations/introduction/intro-named-choices.md#L53"
     },
     {
       "kind": "decision",
@@ -53,7 +53,7 @@
     }
   ],
   "extensions": {
-    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "register": "folio/meqou-foundations/introduction/intro-named-choices.md",
     "order": 48,
     "groupCell": "",
     "group": "Retired",
@@ -75,7 +75,7 @@
   "createdAt": "2026-12-17",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L53",
+  "targetLabel": "folio/meqou-foundations/introduction/intro-named-choices.md#L53",
   "tags": {
     "roles": [
       "adjudicator",

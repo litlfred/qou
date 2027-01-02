@@ -46,9 +46,23 @@ P5  Gauss-Bonnet balance for the flat metric |omega| of a differential with zero
 
 Run log: first run 2026-12-18, all of P1-P5 PASS, no deviation from the expectations above.
 """
+
+def _gcd(a, b):
+    a, b = abs(int(a)), abs(int(b))
+    while b:
+        a, b = b, a % b
+    return a
+def _lcm(*xs):
+    r = 1
+    for x in xs:
+        x = abs(int(x))
+        if x == 0:
+            return 0
+        r = (r // _gcd(r, x)) * x
+    return r
+
 import itertools
 import json
-import math
 import sys
 from pathlib import Path
 from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
@@ -111,12 +125,12 @@ def harvey_ok(n, h, es):
     if len(es) == 1:
         return False
     if es:
-        L = math.lcm(*es)
+        L = _lcm(*es)
         if h == 0 and L != n:
             return False
         for i in range(len(es)):
             others = es[:i] + es[i + 1:]
-            if (math.lcm(*others) if others else 1) != L:
+            if (_lcm(*others) if others else 1) != L:
                 return False
     elif h == 0:
         return n == 1
@@ -211,7 +225,10 @@ def main():
     wit = {"P1": {str(k): v for k, v in d.items()}, "P2": m, "P3_alone": alone, "P3_survivors": surv,
            "P4": t, "P5_balanced": bal, "checks": checks, "PASS": all(checks.values())}
     out = Path(__file__).with_name("quotient-fibre-tiling-of-bring.witness.json")
-    out.write_text(json.dumps(q0_stamped(wit, "independent", 'exact algebra on the Bring curve (sympy/flint); reads no q0'), indent=1, default=list) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(wit, "independent", "exact algebra on the Bring curve (sympy/flint); reads no q0")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="independent")
+    out.write_text(json.dumps(_payload, indent=1, default=list) + "\n")
     print(json.dumps(wit, indent=1, default=list))
     return 0 if wit["PASS"] else 1
 

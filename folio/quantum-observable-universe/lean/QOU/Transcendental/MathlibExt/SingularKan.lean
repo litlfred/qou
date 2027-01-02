@@ -23,7 +23,8 @@ variable {n : ℕ}
 /-- The position of a point of the simplex between its last two vertices. -/
 noncomputable def lastRatio (z : simplex.{u} (n + 1)) : I :=
   ⟨z.down.1 (Fin.last n).succ / (z.down.1 (Fin.last n).castSucc + z.down.1 (Fin.last n).succ),
-    by positivity, div_le_one_of_le₀ (by simp) (by positivity)⟩
+    div_nonneg (z.down.2 _) (add_nonneg (z.down.2 _) (z.down.2 _)),
+    div_le_one_of_le₀ (le_add_of_nonneg_left (z.down.2 _)) (add_nonneg (z.down.2 _) (z.down.2 _))⟩
 
 /-- **Maps of the simplex that are homotopic relative to the boundary have the same class.** -/
 theorem mk_eq_of_homotopy {Y : TopCat.{u}} {y : Y} {a b : Sphere (singVertex y) n}
@@ -39,7 +40,7 @@ theorem mk_eq_of_homotopy {Y : TopCat.{u}} {y : Y} {a b : Sphere (singVertex y) 
       have : (q z).down.1 (Fin.last (n + 1)) = 0 := by
         by_contra H
         obtain ⟨j, hj, hj'⟩ := (push_ne_zero_iff _ z _).mp H
-        have hz' := add_eq_zero.mp hz
+        have hz' := (add_eq_zero_iff_of_nonneg (z.down.2 _) (z.down.2 _)).mp hz
         rcases Fin.eq_castSucc_or_eq_last j with ⟨j, rfl⟩ | rfl
         · have : (SimplexCategory.σ (Fin.last (n + 1))).toOrderHom j.castSucc = j :=
             Fin.predAbove_last_castSucc
@@ -48,10 +49,8 @@ theorem mk_eq_of_homotopy {Y : TopCat.{u}} {y : Y} {a b : Sphere (singVertex y) 
       exact fun t => (hF _ _ _ this).trans (hF _ _ _ this).symm
     · left
       refine Topology.IsInducing.subtypeVal.continuousAt_iff.mpr ?_
-      refine ContinuousAt.div (NNReal.continuous_coe.comp (continuous_coord _)).continuousAt
-        ((NNReal.continuous_coe.comp (continuous_coord _)).add
-          (NNReal.continuous_coe.comp (continuous_coord _))).continuousAt ?_
-      exact_mod_cast hz
+      refine ContinuousAt.div (continuous_coord _).continuousAt
+        ((continuous_coord _).add (continuous_coord _)).continuousAt hz
   refine Sphere.bounds_last_two.mp ⟨mkSing ⟨_, c⟩, fun j => sing_ext fun t => ?_⟩
   change F (lastRatio (push (SimplexCategory.δ j) t), q (push (SimplexCategory.δ j) t)) = _
   let l : Fin (n + 2) := Fin.last (n + 1)
@@ -68,7 +67,7 @@ theorem mk_eq_of_homotopy {Y : TopCat.{u}} {y : Y} {a b : Sphere (singVertex y) 
     have e : lastRatio (push (SimplexCategory.δ l.succ) t) = 0 := by
       refine Subtype.ext ?_
       change ((push (SimplexCategory.δ l.succ) t).down.1 l.succ : ℝ) / _ = 0
-      rw [push_δ_self, NNReal.coe_zero, zero_div]
+      rw [push_δ_self, zero_div]
     rw [h₃, e, h₀]
     dsimp only
     rw [if_neg (show ¬(l.succ : ℕ) = n + 1 by change ¬n + 1 + 1 = n + 1; omega),
@@ -85,8 +84,8 @@ theorem mk_eq_of_homotopy {Y : TopCat.{u}} {y : Y} {a b : Sphere (singVertex y) 
       change ((push (SimplexCategory.δ l.castSucc) t).down.1 l.succ : ℝ) /
         ((push (SimplexCategory.δ l.castSucc) t).down.1 l.castSucc +
           (push (SimplexCategory.δ l.castSucc) t).down.1 l.succ) = 1
-      rw [push_δ_self, e, NNReal.coe_zero, zero_add]
-      exact div_self (NNReal.coe_ne_zero.mpr ht)
+      rw [push_δ_self, e, zero_add]
+      exact div_self ht
   · have hj₁ : (j : ℕ) ≠ n + 2 := fun h => hj (Fin.ext h)
     have hj₂ : (j : ℕ) ≠ n + 1 := fun h => hj' (Fin.ext h)
     dsimp only

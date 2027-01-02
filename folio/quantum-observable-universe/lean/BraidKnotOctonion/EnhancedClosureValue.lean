@@ -46,7 +46,7 @@ theorem stE_last {n : ℕ} (w : Strand ι n) (x : ι) :
 theorem mapDomain_left {J K : Type*} [DecidableEq K] (x y : K) (u : J →₀ R) (b : J) :
     mapDomain (fun a => (a, x)) u (b, y) = if x = y then u b else 0 := by
   split_ifs with h
-  · subst h; exact Finsupp.mapDomain_apply (f := fun a : J => (a, x)) (fun _ _ h => (Prod.mk.inj h).1) _ b
+  · subst h; exact Finsupp.mapDomain_apply_of_injective (f := fun a : J => (a, x)) (fun _ _ h => (Prod.mk.inj h).1) _ b
   · refine Finsupp.mapDomain_notin_range _ _ ?_
     rintro ⟨c, hc⟩; exact h (Prod.mk.inj hc).2
 
@@ -60,7 +60,7 @@ theorem lst2_entry {n : ℕ} (g : Op R (ι × ι)) (v u : Strand ι n) (x x' y y
   refine (congrArg (fun z : (Strand ι n × ι) × ι →₀ R => z ((u, y), y')) (last2_single g v x x')).trans ?_
   split_ifs with h
   · subst h
-    exact Finsupp.mapDomain_apply (f := fun p : ι × ι => ((v, p.1), p.2)) (fun p q h => by
+    exact Finsupp.mapDomain_apply_of_injective (f := fun p : ι × ι => ((v, p.1), p.2)) (fun p q h => by
       have h1 := Prod.mk.inj h; exact Prod.ext (Prod.mk.inj h1.1).2 h1.2) _ (y, y')
   · refine Finsupp.mapDomain_notin_range _ _ ?_
     rintro ⟨c, hc⟩; exact h (Prod.mk.inj (Prod.mk.inj hc).1).1
@@ -101,10 +101,14 @@ theorem gen_entry (B : (Op R (ι × ι))ˣ) : ∀ (m : ℕ) (i : Fin m) (v u : S
           stE (m + 1 + 1) (((w, z), z') : (Strand ι m × ι) × ι) (Fin.last m).succ = z' := fun w z z' =>
         ⟨(stE_castSucc (n := m + 1) (w, z) z' _).trans (stE_last w z), by
           rw [Fin.succ_last]; exact stE_last (n := m + 1) (w, z) z'⟩
-      rw [(e v x x').1, (e v x x').2, (e u y y').1, (e u y y').2, Fin.val_last, gen_last]
+      have key : ∀ a b c d, a = x → b = x' → c = y → d = y' →
+          B.1 (single (a, b) 1) (c, d) = B.1 (single (x, x') 1) (y, y') := by
+        rintro _ _ _ _ rfl rfl rfl rfl; rfl
+      rw [Fin.val_last, gen_last]
       letI : Decidable (v = u) := decidable_of_iff _ (stE m).apply_eq_iff_eq
       refine (lst2_entry B.1 v u x x' y y').trans ?_
-      exact if_congr ((stE m).apply_eq_iff_eq.symm.trans hiff.symm) rfl rfl
+      exact if_congr ((stE m).apply_eq_iff_eq.symm.trans hiff.symm)
+        (key _ _ _ _ (e v x x').1 (e v x x').2 (e u y y').1 (e u y y').2).symm rfl
     | cast i =>
       have ih := gen_entry B m i (v, x) (u, y)
       rw [Fin.coe_castSucc, gen_lt B m i (by omega)]
@@ -113,9 +117,11 @@ theorem gen_entry (B : (Op R (ι × ι))ˣ) : ∀ (m : ℕ) (i : Fin m) (v u : S
           stE (m + 1 + 1) ((w, z) : Strand ι (m + 1) × ι) i.castSucc.castSucc = stE (m + 1) w i.castSucc ∧
           stE (m + 1 + 1) ((w, z) : Strand ι (m + 1) × ι) i.castSucc.succ = stE (m + 1) w i.succ := fun w z =>
         ⟨stE_castSucc w z _, by rw [Fin.succ_castSucc]; exact stE_castSucc w z _⟩
-      rw [(e (v, x) x').1, (e (v, x) x').2, (e (u, y) y').1, (e (u, y) y').2]
+      have key : ∀ a b c d, a = stE (m + 1) (v, x) i.castSucc → b = stE (m + 1) (v, x) i.succ → c = stE (m + 1) (u, y) i.castSucc → d = stE (m + 1) (u, y) i.succ →
+          B.1 (single (a, b) 1) (c, d) = B.1 (single (stE (m + 1) (v, x) i.castSucc, stE (m + 1) (v, x) i.succ) 1) (stE (m + 1) (u, y) i.castSucc, stE (m + 1) (u, y) i.succ) := by
+        rintro _ _ _ _ rfl rfl rfl rfl; rfl
       rw [ih, ← ite_and]
-      refine if_congr ?_ rfl rfl
+      refine if_congr ?_ (key _ _ _ _ (e (v, x) x').1 (e (v, x) x').2 (e (u, y) y').1 (e (u, y) y').2).symm rfl
       constructor
       · rintro ⟨h, h'⟩ p h1 h2
         induction p using Fin.lastCases with
@@ -210,17 +216,18 @@ theorem tens_entry : ∀ (n : ℕ) (v : Strand ι n), tens S.mu n (single v 1) =
   | n + 1, (v, x) => by
     have h1 : lst (n := n) S.mu (single ((v, x) : Strand ι n × ι) 1) = (M.K x : R) • single ((v, x) : Strand ι n × ι) 1 := by
       refine (ampR_single (J := Strand ι n) S.mu v x).trans ?_
-      rw [h.turn, Finsupp.mapDomain_smul, Finsupp.mapDomain_single]
+      rw [h.turn, Finsupp.mapDomain_smul, Finsupp.mapDomain_single]; rfl
     have h2 : up (tens S.mu n) (single ((v, x) : Strand ι n × ι) 1) =
         (∏ p, (M.K (stE n v p) : R)) • single ((v, x) : Strand ι n × ι) 1 := by
       refine (ampL_single (J := Strand ι n) _ v x).trans ?_
-      rw [tens_entry n v, Finsupp.mapDomain_smul, Finsupp.mapDomain_single]
+      rw [tens_entry n v, Finsupp.mapDomain_smul, Finsupp.mapDomain_single]; rfl
     rw [tens, Module.End.mul_apply]
     refine (congrArg _ h1).trans ?_
-    rw [map_smul]
+    refine (LinearMap.map_smul _ _ _).trans ?_
     refine (congrArg _ h2).trans ?_
-    rw [smul_smul, Fin.prod_univ_castSucc, mul_comm]
-    congr 2
+    refine (smul_smul _ _ _).trans (congrArg (· • (single ((v, x) : Strand ι n × ι) 1 : Strand ι n × ι →₀ R)) ?_)
+    rw [Fin.prod_univ_castSucc, mul_comm]
+    congr 1
     · exact prod_congr rfl fun p _ => by rw [stE_castSucc]
     · rw [stE_last]
 

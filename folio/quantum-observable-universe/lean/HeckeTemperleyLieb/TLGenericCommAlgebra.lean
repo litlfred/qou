@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import HeckeTemperleyLieb.TLGluedFusion
 import MathlibExt.CategoryTheory.Monoidal.TwistedCommAlgebra
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -70,7 +73,7 @@ theorem isUnit_pow_sub_one_of_one_lt {R : Type*} [CommRing R] [LinearOrder R] [I
       rw [map_pow, ← hA, map_one, ← sub_eq_zero, ← h]; ring
     exact (one_lt_pow₀ hq (by omega)).ne' (hφ h1)
   obtain ⟨b, hb⟩ := hK.mul_inv_cancel h
-  exact isUnit_of_mul_eq_one _ b hb
+  exact IsUnit.of_mul_eq_one b hb
 
 end Arithmetic
 

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-annexes/blocks/rem-surreal-rate-calculus-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:surreal-rate-calculus-interpretation",
+  "kind": "remark",
+  "title": "Interpretation: the order separation behind the surreal squeeze",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-surreal-asymptotic-rate-calculus",
+  "tags": [
+    "surreal",
+    "rate-calculus",
+    "squeeze",
+    "millennium-problem",
+    "classical-limit"
+  ],
+  "text": "surreal-rate-calculus-interpretation.md",
+  "provenance": "authored"
+}

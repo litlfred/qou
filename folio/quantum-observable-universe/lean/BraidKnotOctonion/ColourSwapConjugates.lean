@@ -1,6 +1,6 @@
 import BraidKnotOctonion.ColourRelabel
 import BraidKnotOctonion.QuantumWeylColourSwap
-import Mathlib.LinearAlgebra.GeneralLinearGroup
+import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
 
 /-!
 # Conjugates of the colour swap

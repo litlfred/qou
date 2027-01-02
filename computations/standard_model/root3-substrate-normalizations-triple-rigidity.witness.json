@@ -1,0 +1,223 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-31T09:35:42.579600+00:00",
+  "commitSha": "41213c50af3534b4c947c62263b26bc46be2c625",
+  "assertions": [
+    {
+      "name": "stage_t2_symbolic_commring_identities_zero_defects",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU.MassTheory.Root3SubstrateNormalizationsTripleRigidityBridge"
+    },
+    {
+      "name": "attack3b_vol41_dual_engine_mpmath_polylog_vs_flint_hurwitz_lt_1e-100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Cao-Meyerhoff + Thurston-Milnor 2 v_3 = 2 Im Li_2(e^{i pi/3}) vs 400-bit flint.arb Hurwitz zeta"
+    },
+    {
+      "name": "attack3c_dedekind_sduality_E_hbar_eq_E_eta_and_flint_parity_lt_1e-100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Dedekind eta S-duality collapse E_hbar == E_eta certified in 115-dps mpmath & 400-bit flint.arb"
+    },
+    {
+      "name": "attack3c_amphicheiral_S_inst_eq_1_strict_screening_bracket",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "attack3c_amphicheiral_involution_forces_unit_stokes"
+    },
+    {
+      "name": "attack3d_tannakian_d2_vs_pivotal_q_gt_1_strict_inequality_and_flint_parity_lt_1e-100",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "attack3d_pivotal_q_gt_1_exclusion"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 83,
+  "computation": "root3-substrate-normalizations-triple-rigidity",
+  "scriptFile": "root3_substrate_normalizations_triple_rigidity_probe.py",
+  "scriptHash": "b4aa0325b323",
+  "scriptCommitSha": "41213c50af3534b4c947c62263b26bc46be2c625",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/root3_substrate_normalizations_triple_rigidity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/root3_substrate_normalizations_triple_rigidity_probe.py"
+  },
+  "description": "115/100-dps dual-engine (mpmath + 400-bit python-flint arb + SymPy) zero-fit witness for Root 3 Direct Attack (Attacks 3A+3B+3C+3D): Rule-M w_tet=m_e rank pinch, Vol(4_1)=2 v_3 Cao-Meyerhoff/Thurston-Milnor sandwich, amphicheiral SL_2(Z) S-duality locking S_inst=+1 (+0.413 ppb / +0.0186s vs S=-1 +422.0 ppb / +18.97s), and Tannakian d=2 vs pivotal [2]_q Koide selection (+0.434s vs -1352.2s).",
+  "contentBlock": "thm:root3-substrate-normalizations-quadruple-rigidity",
+  "parameters": {
+    "work_dps": 115,
+    "out_dps": 100,
+    "flint_prec_bits": 400,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0
+  },
+  "data": {
+    "fitted_parameters": 0,
+    "selected": "none",
+    "fake_retirements": 0,
+    "q0Anchor": "proton",
+    "lean_module": "QOU.MassTheory.Root3SubstrateNormalizationsTripleRigidityBridge",
+    "precision_config": {
+      "work_dps": 115,
+      "out_dps": 100,
+      "flint_prec_bits": 400
+    },
+    "sympy_stage_t2_verification": {
+      "total_symbolic_defects": 0,
+      "attack3a_rule_m_k0_defect": 0,
+      "attack3b_gluing_amphicheiral_defect": 0,
+      "attack3c_stokes_sduality_defect": 0,
+      "attack3d_tannakian_pivotal_koide_defect": 0
+    },
+    "dual_engine_cross_certification": {
+      "vol41_sub_vs_polylog_diff": "0.0",
+      "vol41_mpmath_vs_flint_hurwitz_diff": "2.53794183732e-115",
+      "sduality_E_hbar_vs_E_eta_mp_diff": "4.06225815480e-118",
+      "E_hbar_mpmath_vs_flint_diff": "5.50029070406e-120",
+      "E_eta_mpmath_vs_flint_diff": "4.00825365037e-118",
+      "rtau_d2_scr_mpmath_vs_flint_diff": "1.00835474727e-110",
+      "qpiv_mpmath_vs_flint_diff": "5.07588367463e-116"
+    },
+    "q0_substrate_100dps": {
+      "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137138257183674609",
+      "hbar_q0": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122958721551286860730",
+      "tau0_ln_q0": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061220816087496488",
+      "q2_pivotal_dim": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139907551041670806001"
+    },
+    "attack_3a_rule_m_unit_weight": {
+      "strangulation_mechanism": "K_0-additivity on 12-tetrahedron subRuleM = <-I> covering + minimal faithful rank-1 R_e-carrier pinch (1 <= k_tet <= 1 -> k_tet = 1, vacM = 12 m_e).",
+      "k_tet_locked": 1,
+      "N_tet_rule_m": 12,
+      "excluded_non_unit_integers_diagnostic": {
+        "k_tet_0_shift_ppm_on_mp_over_me": "-6535.40425787",
+        "k_tet_0_pull_sigma_vs_codata2022": "-375000000.000",
+        "k_tet_2_shift_ppm_on_mp_over_me": "6535.40425787",
+        "k_tet_2_pull_sigma_vs_codata2022": "375000000.000"
+      }
+    },
+    "attack_3b_vol41_cao_meyerhoff_thurston_sandwich": {
+      "strangulation_mechanism": "Cao-Meyerhoff (2001) lower bound (2 v_3 <= Vol(M)) pinched against Thurston-Milnor (1979) upper bound (Vol(M) <= N_tet v_3) at N_tet = 2 uniquely forces Vol(M) = 2 v_3 = Vol(4_1).",
+      "v3_regular_ideal_tet_100dps": "1.014941606409653625021202554274520285941689307530299792017489106776597476258244022136470354228256695",
+      "vol41_2v3_mpmath_100dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044272940708456513390",
+      "vol41_2v3_flint_hurwitz_100dps": "2.029883212819307250042405108549040571883378615060599584034978213553194952516488044272940708456513390",
+      "torus_T24_volume": "0"
+    },
+    "attack_3c_amphicheiral_sduality_and_stokes_lock": {
+      "strangulation_mechanism": "Amphicheiral orientation-reversal self-duality P(1-z)=P(z) forces real Stokes involution S^2 = 1 (S in {-1, +1}); positive-energy screening direction uniquely locks S_inst = +1 while S = -1 mirror-doubles the bare +211.2 ppb gap to +422.0 ppb (+18.97 sigma).",
+      "E_hbar_100dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314282628134707922357",
+      "E_eta_qside_100dps": "0.0000002107929839195621001157716082369830242919586548038715874782260063943686334137786314282628134707922357",
+      "E_hbar_ppb": "210.792983920",
+      "koszul_vs_linear_O_E2_gap_ppb": "4.44336820236e-5",
+      "branches": {
+        "S_0_bare_no_screening": {
+          "m_mu_over_m_e_100dps": "206.7683263706738902896095864099026759384582045510299860852537003315976481539490748543609149429298616",
+          "rel_residual_ppb_vs_codata2022": "209.754964645",
+          "pull_sigma_vs_codata2022": "9.42840736745"
+        },
+        "S_plus1_koszul_denominator": {
+          "m_mu_over_m_e_100dps": "206.7682827853705820375194828278346429365798286203253337450221299779750562245848263736448910260284526",
+          "rel_residual_ppb_vs_codata2022": "-1.03801905616",
+          "pull_sigma_vs_codata2022": "-0.0466585691223"
+        },
+        "S_plus1_linear_screening": {
+          "m_mu_over_m_e_100dps": "206.7682827853613945613800972082014049135093110268017735662375463838851552891794361117229353295622332",
+          "rel_residual_ppb_vs_codata2022": "-1.03806348984",
+          "pull_sigma_vs_codata2022": "-0.0466605663997"
+        },
+        "S_minus1_linear_antiphase": {
+          "m_mu_over_m_e_100dps": "206.7683699559863860178390756116039469634070980752581986042698542793101410187187135969988945562974900",
+          "rel_residual_ppb_vs_codata2022": "420.547992779",
+          "pull_sigma_vs_codata2022": "18.9034753013"
+        },
+        "S_minus1_koszul_antiphase": {
+          "m_mu_over_m_e_100dps": "206.7683699559955734978517730679258914996308525768136315595007864936643560349175544661477767051718974",
+          "rel_residual_ppb_vs_codata2022": "420.548037213",
+          "pull_sigma_vs_codata2022": "18.9034772986"
+        }
+      }
+    },
+    "attack_3d_tannakian_d2_vs_pivotal_koide": {
+      "strangulation_mechanism": "On V_{1/2}^{otimes 3} = V_{3/2} + 2 V_{1/2}, (d^2 - 2)(2 - 3 Q_d) = d^2 - 4 proves Q_d = 2/3 <-> d = 2 uniquely for d > 0; every q > 1 pivotal dimension d_piv = [2]_q > 2 forces Q_piv < 2/3 strictly (-1352.2 sigma excluded vs PDG 2024).",
+      "Q_classical_d2_100dps": "0.6666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666666667",
+      "Q_pivotal_q0_100dps": "0.6595380803186473133795616298346944521828301236123486715512662032771228872765943953456180518328038826",
+      "Q_bichon_d3_100dps": "0.4285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714285714286",
+      "pivotal_defect_q2p1_q2m1sq_100dps": "0.1201923227639981491824161875863000896280328752138030805285749413969231453604850983017434037972547183",
+      "arms": {
+        "d2_classical_bare_mmu": {
+          "m_tau_over_m_e_100dps": "3477.442306415873022549891358914533052682315760341911815690329108284322521503212675734958659657085517",
+          "m_tau_mev_100dps": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764471099635299535",
+          "pull_sigma_vs_pdg2024_mtau": "0.437440705829",
+          "pull_sigma_vs_codata2022_ratio": "0.923071373361",
+          "ppb_vs_koide_codata_mmu": "191.384516288"
+        },
+        "d2_classical_screened_mmu_S_plus1": {
+          "m_tau_over_m_e_100dps": "3477.441637593871032138468553175354914162389331083825432910983344554057639976160165222360901779625248",
+          "m_tau_mev_100dps": "1776.969027896183353797944697456168828705315968447085796648647481243190180009595641044003451333870656",
+          "pull_sigma_vs_pdg2024_mtau": "0.433643290926",
+          "pull_sigma_vs_codata2022_ratio": "0.920163451613",
+          "ppb_vs_koide_codata_mmu": "-0.947108814619"
+        },
+        "d2_classical_codata_mmu_ref": {
+          "m_tau_over_m_e_100dps": "3477.441640887386662545385847235210098103755063155820342566297300473382452014528746382971168556677818",
+          "m_tau_mev_100dps": "1776.969029579166385016993292438368997752710796021398875017534262300478073254483466036539400016985487",
+          "pull_sigma_vs_pdg2024_mtau": "0.433661990738",
+          "pull_sigma_vs_codata2022_ratio": "0.920177771246",
+          "ppb_vs_koide_codata_mmu": "0.0"
+        },
+        "dpiv_q0_screened_mmu_excluded": {
+          "m_tau_over_m_e_100dps": "3239.200313646609784639892718851789032496040513855703741085749862561967826958529791735329327980586206",
+          "m_tau_mev_100dps": "1655.227961348136487426872058847435377234727014159993017766325621080977274677348217721857520799662408",
+          "pull_sigma_vs_pdg2024_mtau": "-1352.24487391",
+          "pull_sigma_vs_codata2022_ratio": "-1034.91167980",
+          "ppb_vs_koide_codata_mmu": "-68510517.7437"
+        }
+      }
+    },
+    "comparison_boundary_experimental": {
+      "codata2022_mmu_over_me": "206.7682830",
+      "codata2022_mmu_over_me_unc": "0.0000046",
+      "codata2022_mp_over_me": "1836.152673426",
+      "codata2022_mp_over_me_unc": "0.000000032",
+      "codata2022_mtau_over_me": "3477.23",
+      "codata2022_mtau_over_me_unc": "0.23",
+      "pdg2024_m_tau_mev": "1776.93",
+      "pdg2024_m_tau_unc_mev": "0.09"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

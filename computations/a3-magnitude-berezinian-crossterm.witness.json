@@ -1,7 +1,7 @@
 {
   "computation": "a3-magnitude-berezinian-crossterm",
   "scriptFile": "a3_magnitude_berezinian_crossterm_probe.py",
-  "computedAt": "2026-12-25T15:40:58.030590+00:00",
+  "computedAt": "2027-01-02T13:28:44.791017+00:00",
   "engine": "exact rational arithmetic (fractions.Fraction; q0 is the exact rational of its 50-digit string; inputs mu3, c3 are 4-digit ledger values)",
   "free_parameters": 0,
   "inputs": {
@@ -122,8 +122,8 @@
   "wired": false,
   "notes": "\u03bc3/c3 never inverted to derive a substrate constant; DEMONSTRATES the free-parameter structure, does not fit-to-close. Closure needs the DM-cubic-derived off-block (qou-jqof).",
   "scriptHash": "3835bfa99647",
-  "scriptCommitSha": "2c0d679db7548a08d167d04e7bdd226e98b7ab64",
-  "commitSha": "a4026ef21f30815ef18af306773dc3c175aff817",
+  "scriptCommitSha": "4799533b809dde601dc70e22d620077e78637862",
+  "commitSha": "4f45c589fa6066f6a1424de5f837c0de0f49c805",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

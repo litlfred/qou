@@ -31,9 +31,15 @@ multi-session research.  scope-(a); no fit; nothing wired; no `c_k`; L2 2/7.  In
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for k in range(2, n + 1):
+        out *= k
+    return out
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -67,7 +73,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _factorial(sum(l)) // d
 
 
 def C2(l):
@@ -109,7 +115,7 @@ def main() -> int:
     for n in range(3, NMAX + 1):
         P = list(partitions_of(n))
         dm = {p: dim(p) for p in P}
-        fact = math.factorial(n)
+        fact = _factorial(n)
         dirich = Fr(0)
         edges = bad = 0
         for a in P:

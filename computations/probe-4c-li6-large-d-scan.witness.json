@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.12",
-  "computedAt": "2026-07-07T13:52:37.000951+00:00",
-  "commitSha": "85da4f43133d9d70ca3582f4fa4f31771b5ec3f1",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-27T22:03:19.762858+00:00",
+  "commitSha": "03b3159390b0d0f70d29aaf0356962eacfbc0ae5",
   "assertions": [
     {
       "name": "no_large_d_non_rectangular_beats_rectangular",
@@ -10,15 +10,15 @@
       "expected": "1",
       "passed": false,
       "tolerance": 0,
-      "source": "Scanned 4 large-d non-rect; 3 falsify."
+      "source": "Scanned 4 large-d non-rect; 2 falsify."
     }
   ],
   "allPassed": false,
-  "durationMs": 16,
+  "durationMs": 9,
   "computation": "probe-4c-li6-large-d-scan",
   "scriptFile": "probe_4c_li6_large_d_scan.py",
-  "scriptHash": "8ff0edcf5a98",
-  "scriptCommitSha": "d27b00274555af33d374d2929cab883aa273ee9d",
+  "scriptHash": "8daf2c751b70",
+  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,14 +26,23 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "pyhecke_native": "0.9.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "d7b5be883335d9eb"
   },
-  "description": "Extends Probe (4b) to ⁶Li non-rectangular shapes with d_λ in [150k, 1M]. Tests whether any near-rectangular shape with a small defect (extra row or partial-rectangle tail) beats the (A,A,A) rectangle's −96.52 min_eig.",
+  "invocation": {
+    "argv": [
+      "computations/probe_4c_li6_large_d_scan.py"
+    ],
+    "reproduce": "python3 -u computations/probe_4c_li6_large_d_scan.py"
+  },
+  "description": "Extends Probe (4b) to ⁶Li non-rectangular shapes with d_λ in [150k, 1M]. Tests whether any near-rectangular shape with a small defect (extra row or partial-rectangle tail) beats the (A,A,A) rectangle's min_eig, read from the live Probe (4) witness on the same braid word.",
   "contentBlock": "conj:atom-braid-exterior-algebra",
   "auditOnly": "docs/audits/2026-05-25-dominant-partition-nucleon-structure.md",
   "data": {
@@ -46,10 +55,10 @@
           3
         ],
         "dim": 875160,
-        "min_eig": -110.31374606144291,
-        "max_eig": 108.82098384276587,
-        "build_s": 51.29365825653076,
-        "eig_s": 38.44461703300476,
+        "min_eig": -5.0577752786438275,
+        "max_eig": 4.313245970557628,
+        "build_s": 55.15916061401367,
+        "eig_s": 67.88370513916016,
         "beats_rectangular": true
       },
       {
@@ -61,11 +70,11 @@
           3
         ],
         "dim": 875160,
-        "min_eig": -109.819957725161,
-        "max_eig": 113.55445028327499,
-        "build_s": 49.94113516807556,
-        "eig_s": 38.82807183265686,
-        "beats_rectangular": true
+        "min_eig": -4.731585962646408,
+        "max_eig": 4.010297777035702,
+        "build_s": 54.9018189907074,
+        "eig_s": 54.78621554374695,
+        "beats_rectangular": false
       },
       {
         "shape": [
@@ -78,11 +87,11 @@
           2
         ],
         "dim": 364650,
-        "min_eig": -116.72027089204867,
-        "max_eig": 113.7958677414137,
-        "build_s": 21.482094764709473,
-        "eig_s": 10.10447907447815,
-        "beats_rectangular": true
+        "min_eig": -3.5983933557314036,
+        "max_eig": 3.1287781278547397,
+        "build_s": 22.38637614250183,
+        "eig_s": 38.85698127746582,
+        "beats_rectangular": false
       },
       {
         "shape": [
@@ -91,18 +100,19 @@
           4
         ],
         "dim": 259896,
-        "min_eig": -80.6795866560517,
-        "max_eig": 84.02366972595472,
-        "build_s": 14.412892818450928,
-        "eig_s": 10.343623876571655,
-        "beats_rectangular": false
+        "min_eig": -6.677256511965253,
+        "max_eig": 5.61186176464646,
+        "build_s": 15.632389307022095,
+        "eig_s": 13.096068382263184,
+        "beats_rectangular": true
       }
     ],
-    "benchmark_rectangular_min_eig": -96.52,
+    "benchmark_rectangular_min_eig": -4.8031926172602315,
+    "benchmark_source": "probe-4-li6-rectangular-python-targeted.witness.json data.rectangular_pair_eigvals['[6, 6, 6]'].min_eig_lanczos",
     "lean_uniqueness_ref": {
       "nucleus": "⁶Li",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   }

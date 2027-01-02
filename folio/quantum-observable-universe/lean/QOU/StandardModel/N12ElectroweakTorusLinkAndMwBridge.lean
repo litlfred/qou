@@ -493,7 +493,7 @@ in cleared integer-compatible scale `S > 0` (representing unity `1` in scaled co
 1. The microscopic derivation of the `{T(2,4), T(2,6), T(2,8)} ↔ {W, Z, H}` boson-dictionary
    assignment and its linear Plancherel mass-ratio identification `M_W^{N12} / M_Z = N_W / N_Z`.
 2. The exact two-loop finite-`m_H` matching relating the direct `N12` carrier ratio
-   (`80.3552 GeV`) to the full on-shell Sirlin radiative prediction (`80.3586 GeV`) and
+   (`80.3555 GeV`) to the full on-shell Sirlin radiative prediction (`80.3586 GeV`) and
    retired `F5`'s `sin^2 θ_W^{F5}(M_Z)`. -/
 structure N12ElectroweakTorusLinkPremise (R : Type*) [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] where

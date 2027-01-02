@@ -30,7 +30,7 @@ theorem euler_lagrange {a b : ℝ} {S : Set ℝ} {w w' : ℝ → R3} (h : Minima
   obtain ⟨ζ, hae, hd⟩ := h.velocity hab hg hs hJ hJ'
   set v : ℝ → R3 := fun t => J (w t) (ζ t) with hv
   have hvd : ∀ t ∈ Icc a b, DifferentiableWithinAt ℝ v (Icc a b) t := fun t ht =>
-    (((hJ (w t)).differentiableAt le_rfl).comp_differentiableWithinAt t
+    (((hJ (w t)).differentiableAt one_ne_zero).comp_differentiableWithinAt t
       (hd t ht).1.differentiableWithinAt).clm_apply (hd t ht).2.differentiableWithinAt
   refine ⟨v, fun t => derivWithin v (Icc a b) t, hae, fun t ht =>
     ⟨(hd t ht).1, (hvd t ht).hasDerivWithinAt, fun z => ?_⟩⟩

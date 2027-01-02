@@ -61,7 +61,8 @@ theorem powerSurface_hasBulk (c θ : ℝ) (hc : 0 < c) (hθ0 : 0 < θ) (hθ1 : �
     have hval_pos : 0 < c * A ^ θ / A := by
       have : 0 < A ^ θ := Real.rpow_pos_of_pos hA_pos _
       positivity
-    rw [abs_of_pos hval_pos, hrew]
+    dsimp only
+    rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, abs_of_pos hval_pos, hrew]
     calc c * (A ^ (1 - θ))⁻¹
         ≤ c * δ := mul_le_mul_of_nonneg_left hinv_le hc.le
       _ = ε / 2 := by

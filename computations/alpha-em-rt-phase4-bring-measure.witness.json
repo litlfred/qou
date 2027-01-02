@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T15:09:31.021661+00:00",
-  "commitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-31T23:57:04.917153+00:00",
+  "commitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "assertions": [
     {
       "name": "next_order_norm_equals_one_over_pi_dim_H1",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 734,
+  "durationMs": 18,
   "computation": "alpha-em-rt-phase4-bring-measure",
   "scriptFile": "alpha_em_rt_phase4_bring_measure.py",
-  "scriptHash": "902825566f4d",
-  "scriptCommitSha": "40ed669ea614f6e01bbfad3b2f49afd2fefd2e62",
+  "scriptHash": "c131ce4463d0",
+  "scriptCommitSha": "14f7fa729af6f87f3ae7f68f3e0b225da8010e83",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

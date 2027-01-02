@@ -1,8 +1,8 @@
 {
   "engine": "python-flint+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-26T17:12:05.117199+00:00",
-  "commitSha": "57aafc20fe9578b396037fa693bde6d967182662",
+  "computedAt": "2026-12-29T08:23:04.694409+00:00",
+  "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
   "assertions": [
     {
       "name": "sympy_all_three_stage_t2_polynomial_defects_zero",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 31,
+  "durationMs": 12,
   "computation": "n64-bulk-gap-universality-and-thermal-hub",
   "scriptFile": "n64_bulk_gap_universality_and_thermal_hub_probe.py",
   "scriptHash": "f85d91ecf7d5",
-  "scriptCommitSha": "57aafc20fe9578b396037fa693bde6d967182662",
+  "scriptCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
   "precisionMetadata": {
     "compute_dps": 115,
     "output_dps": 60,
@@ -363,35 +363,35 @@
     "upstream_witness_hashes": [
       {
         "path": "higgs-quartic-plancherel-rg.witness.json",
-        "sha256": "8bc4505852d0a2b7a462c8c7e30890d6468a62d45f2a92eb6e63e4d80a2dd864",
-        "size_bytes": 23771,
-        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
-        "scriptCommitSha": "adb1bedd8a7c95b7969154bd712c0b4b5ae93887",
-        "computedAt": "2026-12-26T16:37:34.475177+00:00"
+        "sha256": "2869ba57e352357c100d41f24cdc31662881cbce4264e06e979f10d65f0fe506",
+        "size_bytes": 23666,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "computedAt": "2026-12-27T13:14:02.726436+00:00"
       },
       {
         "path": "bring-curve-cp-and-heavy-quark-bridge.witness.json",
-        "sha256": "e549a2ddb210b6f0fdbfe6a361601609b9a3d454acdbe1625da10f9021286594",
-        "size_bytes": 49888,
-        "commitSha": "2dd50ad6690c3ef9e5f109713bf86b78c963288d",
+        "sha256": "e4fed6374e6a5780142bd79cdbbde7a785f0821bdb7e4040bd5e23baadda933c",
+        "size_bytes": 49889,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
         "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
-        "computedAt": "2026-12-26T14:07:39.971483+00:00"
+        "computedAt": "2026-12-27T13:42:01.204698+00:00"
       },
       {
         "path": "strong-coupling-upward-rg-audit.witness.json",
-        "sha256": "3c48ca268836cb3606f0dbdf11cf174a261dd2514e215962a1e912b148c4c2e7",
-        "size_bytes": 24245,
-        "commitSha": "8b288c41ec744297e0cac8b2744261251fbfdfe3",
-        "scriptCommitSha": "a5c1ff01484df35d18934d2e2acd4d5d7ea22c56",
-        "computedAt": "2026-12-25T18:01:49.826606+00:00"
+        "sha256": "5cd9437e7c4f962e41809e69f3292c968efc3defc3c2257510838c79198b0ab3",
+        "size_bytes": 31184,
+        "commitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
+        "scriptCommitSha": "6e75ee64114577f6f7e3d32bece9749633f10f89",
+        "computedAt": "2026-12-29T08:22:54.517963+00:00"
       },
       {
         "path": "sin2-thetaw-kappa-hat-dgg.witness.json",
-        "sha256": "67f556ccbcf4641c81a9adb71d92a23d73c486784541d409f45c57eee843245a",
-        "size_bytes": 10559,
-        "commitSha": "fb13533a81c42dd19b87242624511ac51c6dc060",
-        "scriptCommitSha": "ba01481496793649dfa1df36ceb37ab05c386d8a",
-        "computedAt": "2026-12-26T16:37:36.529690+00:00"
+        "sha256": "b3535a348ba7cbdaf8a91afdefe1d92b6635d673c3599e133dbf67b1bf06f36a",
+        "size_bytes": 10455,
+        "commitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "scriptCommitSha": "424ced9b49340e03d1c9b4874c7f7143d1743671",
+        "computedAt": "2026-12-27T13:42:59.974310+00:00"
       }
     ]
   },

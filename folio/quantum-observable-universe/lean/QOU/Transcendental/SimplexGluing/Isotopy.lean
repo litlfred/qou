@@ -49,7 +49,7 @@ theorem exists_extend_isotopy {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpa
       hc.isClosed_range ho.isClosed_compl
     · rw [continuousOn_iff_continuous_restrict]
       let e := hc.isEmbedding.toHomeomorph
-      have : (range c).restrict H =
+      have : (range c).domRestrict H =
           (fun x => c ⟨(Ψ x.1.2 x.1.1, x.1.2), x.2⟩) ∘ e.symm := by
         funext y
         obtain ⟨x, rfl⟩ := e.surjective y

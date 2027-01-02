@@ -49,7 +49,7 @@ theorem poly_eq_zero (t : ℕ → R) (ht : ∀ i j, i < j → IsUnit (t i - t j)
         rw [not_lt] at hc
         rw [mul_comm, (Polynomial.monic_X_sub_C (t N)).degree_mul, Polynomial.degree_X_sub_C] at hd
         have h1 : ((N + 1 : ℕ) : WithBot ℕ) ≤ r.degree + 1 := by
-          push_cast; exact add_le_add_right hc 1
+          push_cast; exact add_le_add hc le_rfl
         exact absurd hd (not_lt.2 h1)
       · have h := hp k (by omega)
         rw [Polynomial.eval_mul, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_C] at h
@@ -63,7 +63,7 @@ theorem isUnit_pow_sub (hqi : q * qi = 1) (hq : GenericUnits q) (i j : ℕ) (h :
   rw [rzpow_natCast] at h1
   have e : q ^ i - q ^ (i + d + 1) = q ^ i * (1 - q ^ (d + 1)) := by ring
   rw [e]
-  exact ((isUnit_of_mul_eq_one q qi hqi).pow i).mul h1
+  exact ((IsUnit.of_mul_eq_one (a := q) qi hqi).pow i).mul h1
 
 /-- Coefficients that vanish against all powers of `q` are `0`. -/
 theorem coeff_eq_zero_of_pow (hqi : q * qi = 1) (hq : GenericUnits q) (N : ℕ) (c : ℕ → R)

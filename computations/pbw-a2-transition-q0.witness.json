@@ -1,4 +1,5 @@
 {
+ "scriptFile": "pbw_a2_transition_q0.py",
  "module": "computations/pbw_a2_transition_q0.py",
  "claim_nodes": [
   "arxiv-1606.01978v2#theorem:2.12",

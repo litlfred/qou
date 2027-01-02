@@ -1,0 +1,23 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "jackson1910",
+  "type": "article-journal",
+  "title": "On q-definite integrals",
+  "author": [
+    {
+      "family": "Jackson",
+      "given": "F. H."
+    }
+  ],
+  "container-title": "The Quarterly Journal of Pure and Applied Mathematics",
+  "volume": "41",
+  "page": "193-203",
+  "issued": {
+    "date-parts": [
+      [
+        1910
+      ]
+    ]
+  },
+  "note": "Bibliographic fields verified 2026-12-29 against zbMATH (JFM 41.0317.04)."
+}

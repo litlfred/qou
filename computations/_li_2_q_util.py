@@ -683,36 +683,87 @@ def load_q_50dps(
     return q, qi, z
 
 
+class Li2qOutsideProvedDomain(ValueError):
+    """An argument of the brane tower lies outside the proved domain of ``-Li_2^q(-x)``.
+
+    The tower evaluates ``-Li_2^q(-x)`` at ``x = |V̂_i|`` (singles) and
+    ``x = |V̂_i V̂_j|`` (pairs). Its domain is the one proved in Lean,
+    ``QOU.Transcendental.MassTheory.neg_Li2q_neg_pos``
+    (``folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/NegLi2qPositive.lean``):
+    for real ``q > 0`` and ``0 < x < max(q, q⁻¹)`` the series of ``Li_2^q`` at
+    ``-x`` converges absolutely and ``-Li_2^q(-x) > 0``. Outside that open
+    interval this module refuses rather than return a value no theorem covers
+    (owner card 2026-12-31: "B Fix, and refuse out-of-range inputs").
+    """
+
+
+def _tower_neg_li2q_neg(x: mpf, q: mpf, q_inv: mpf, bound: mpf, what: str) -> mpf:
+    """``-Li_2^q(-x)`` for ``0 < x < bound = max(q, q⁻¹)``; raise outside it."""
+    if not (x > 0 and x < bound):
+        raise Li2qOutsideProvedDomain(
+            f"compute_t2_t3_from_vols: {what} has argument x = {mp.nstr(x, 20)}, "
+            f"outside the proved domain 0 < x < max(q, q^-1) = {mp.nstr(bound, 20)} "
+            f"of -Li_2^q(-x) (Lean neg_Li2q_neg_pos); refusing to evaluate.")
+    return -li_2_q(-x, q, q_inv)
+
+
 def compute_t2_t3_from_vols(
     vols: list[mpf], q: mpf, q_inv: mpf, z: mpf,
 ) -> tuple[mpf, mpf]:
-    """Compute T2 = Σ_i Li_2^q(|V̂_i|) and T3 = z²·Σ_{i<j} Li_2^q(|V̂_i·V̂_j|).
+    """Brane-tower contributions T2 and T3, in the paper's sign convention.
 
-    Canonical Li_2^q brane-tower contributions per
-    ``ident:mass-endomorphism-tower``, applied locally to a list of
-    per-generator Wedderburn full-volume scalars.
+    Returns
 
-    Acceleration (`qou-ca2a`): groups identical Wedderburn volume entries by exact
+        T2 = -Σ_i Li_2^q(-|V̂_i|),
+        T3 = -z² · Σ_{i<j} Li_2^q(-|V̂_i V̂_j|),
+
+    so that ``T2 + T3`` is exactly minus the brane tower of
+    ``def:knot-mass-formula-unified`` (``knot-mass-formula-unified.md`` and the
+    Lean field ``tower_is_li2q_sum``: tower = Σ li2q(-|V̂_i|) + z² Σ_{i<j}
+    li2q(-|V̂_i V̂_j|), and the mass is ``|tr_M| - tower + …``). A caller
+    therefore ADDS T2 and T3 to the descended term. Both are positive on the
+    proved domain (``neg_Li2q_neg_pos``).
+
+    Corrected 2026-12-31 (owner card, "B Fix, and refuse out-of-range
+    inputs"). Until then this function returned ``Σ Li_2^q(+V̂_i)`` and
+    ``z² Σ Li_2^q(+V̂_i V̂_j)`` on the raw (signed) volumes, which is not the
+    paper's tower: wrong sign of the argument, and for a pair with
+    ``V̂_i V̂_j ≥ q`` it returned ``inf``.
+
+    Domain: every argument ``x`` (``|V̂_i|`` and ``|V̂_i V̂_j|``) must satisfy
+    ``0 < x < max(q, q⁻¹)``; otherwise :class:`Li2qOutsideProvedDomain` is
+    raised, naming the argument, its value and the bound. mpmath end to end.
+
+    Acceleration (`qou-ca2a`): groups identical volume magnitudes by exact
     multiplicity (`O(U^2)` unique `li_2_q` evaluations rather than `O(L^2)` pairs
     on long braid words), while hitting the `(mp.prec, q, z)` evaluation cache.
     """
+    q = mpf(q)
+    q_inv = mpf(q_inv)
+    bound = q if q >= q_inv else q_inv
     counts: dict[mpf, int] = {}
     for v in vols:
-        counts[v] = counts.get(v, 0) + 1
+        a = mp.fabs(mpf(v))
+        counts[a] = counts.get(a, 0) + 1
     uniq = list(counts.items())
     t2 = mpf(0)
     for v_a, m_a in uniq:
-        t2 = t2 + mpf(m_a) * li_2_q(v_a, q, q_inv)
+        t2 = t2 + mpf(m_a) * _tower_neg_li2q_neg(
+            v_a, q, q_inv, bound, f"single |V̂| = {mp.nstr(v_a, 12)}")
     t3 = mpf(0)
     n_u = len(uniq)
     for i in range(n_u):
         v_a, m_a = uniq[i]
         if m_a > 1:
             pair_aa = (m_a * (m_a - 1)) // 2
-            t3 = t3 + mpf(pair_aa) * li_2_q(v_a * v_a, q, q_inv)
+            t3 = t3 + mpf(pair_aa) * _tower_neg_li2q_neg(
+                v_a * v_a, q, q_inv, bound,
+                f"pair |V̂_i V̂_j| = {mp.nstr(v_a, 12)}·{mp.nstr(v_a, 12)}")
         for j in range(i + 1, n_u):
             v_b, m_b = uniq[j]
-            t3 = t3 + mpf(m_a * m_b) * li_2_q(v_a * v_b, q, q_inv)
+            t3 = t3 + mpf(m_a * m_b) * _tower_neg_li2q_neg(
+                v_a * v_b, q, q_inv, bound,
+                f"pair |V̂_i V̂_j| = {mp.nstr(v_a, 12)}·{mp.nstr(v_b, 12)}")
     t3 = t3 * z ** 2
     return t2, t3
 

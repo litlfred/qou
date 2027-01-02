@@ -190,7 +190,7 @@ theorem tFrac_units (M : ℕ) : ∀ j, 1 ≤ j → j ≤ M + 1 →
     IsUnit (∑ i ∈ range j, tFrac M ^ (2 * i)) := fun j h1 h2 => by
   have h := (HeckeSplit.isUnit_tUnit M j h1 h2).map (algebraMap (HeckeSplit.Univ M)
     (FractionRing (HeckeSplit.Univ M)))
-  simpa only [map_sum, map_pow] using h
+  simpa only [tFrac, map_sum, map_pow] using h
 
 include hqi in
 /-- **`cor:lr-tensor-character-bridge`, over a commutative ring.** Let `q` be a unit of `R` such that

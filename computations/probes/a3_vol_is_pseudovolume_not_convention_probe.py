@@ -107,10 +107,11 @@ check("VOL(D) is neither the retired 4.40 nor the ruled 0",
       abs(VOL_FILE["D"] - VOL_RETIRED_BLOCH) > 1 and VOL_FILE["D"] != 0,
       f"VOL(D)/Vol(6_2) = {nstr(_ratio,8)} -- not 1 and not an integer multiple, so "
       "the 2026-08-29 ruling does NOT retire this input")
+_nearest = int(mp.nint(_ratio))
 check("and it is not an integer multiple either",
-      abs(_ratio - round(float(_ratio))) > mpf("0.01"),
-      f"nearest integer {round(float(_ratio))}, distance "
-      f"{nstr(abs(_ratio - round(float(_ratio))),4)}")
+      abs(_ratio - _nearest) > mpf("0.01"),
+      f"nearest integer {_nearest}, distance "
+      f"{nstr(abs(_ratio - _nearest),4)}")
 
 print("\nCLAIM 3 - VOL clusters by Z, which is what the corpus flagged")
 check("VOL depends only on Z, not on A", VOL_FILE["3He"] == VOL_FILE["4He"],

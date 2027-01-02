@@ -224,7 +224,7 @@ def main() -> int:
     residual_after_N2 = Q_BETA_CODATA_MEV / Q_N2_q0 - 1
     print("  RESIDUAL after the structural N=2 ladder:")
     print(f"    Q_β_CODATA / Q_N2 - 1 = {mp.nstr(residual_after_N2, 10)} "
-          f"({float(residual_after_N2 * 1e6):.2f} ppm)")
+          f"({mp.nstr(residual_after_N2 * 10**6, 6)} ppm)")
     print(f"    This residual is what c_3, c_4 must close categorically.")
     print(f"    1 ppQ target requires N=4 (per qbeta-1ppq-achieved).")
     print()
@@ -238,8 +238,8 @@ def main() -> int:
     print("  ✓ c_2 = -1 falls out STRUCTURALLY from (1 - b²·ℏ_q⁴) = 1 - u²")
     print("  ✓ Symbolic chain matches the operator-valued N=3 witness numerics")
     print()
-    print(f"  Q_N2 (categorical, N=2) hits {float(eps_N2):.1f} ppm vs CODATA Q_β")
-    print(f"  c_3, c_4 close the remaining ~{abs(float(residual_after_N2 * 1e6)):.0f} ppm to 1 ppQ")
+    print(f"  Q_N2 (categorical, N=2) hits {mp.nstr(eps_N2, 5)} ppm vs CODATA Q_β")
+    print(f"  c_3, c_4 close the remaining ~{mp.nstr(abs(residual_after_N2 * 10**6), 4)} ppm to 1 ppQ")
     print()
 
     builder.add_data("symbolic_closed_forms", {
@@ -313,7 +313,7 @@ def main() -> int:
         "alpha_q0_matches_probe_n3_witness",
         computed=abs(alpha_q0 - alpha_witness),
         expected=0.0,
-        tolerance=1e-30,
+        tolerance="1e-30",
         source=("α(q_0) computed from symbolic α = (z-1)·h/2 should "
                 "match the value stored in q-beta-operator-valued-N3."
                 "witness.json (alpha field) to 50+ digits."),

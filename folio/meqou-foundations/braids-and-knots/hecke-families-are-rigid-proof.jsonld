@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-hecke-families-are-rigid",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-families-are-rigid",
+  "kind": "proof",
+  "title": "Proof: Two families of Hecke generators that agree modulo an ideal are conjugate",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-hecke-families-are-rigid"
+  ],
+  "leanRef": "qou:QOU.Hecke.CoxeterCasimir.exists_conj_of_congr",
+  "text": "hecke-families-are-rigid-proof.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,53 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "adhikari2022",
+  "type": "article-journal",
+  "title": "Precision Determination of the Neutral Weak Form Factor of 48Ca",
+  "author": [
+    {
+      "family": "Adhikari",
+      "given": "D."
+    },
+    {
+      "family": "Albataineh",
+      "given": "H."
+    },
+    {
+      "family": "Androic",
+      "given": "D."
+    },
+    {
+      "family": "Aniol",
+      "given": "K. A."
+    },
+    {
+      "family": "Armstrong",
+      "given": "D. S."
+    },
+    {
+      "family": "Averett",
+      "given": "T."
+    },
+    {
+      "family": "Ayerbe Gayoso",
+      "given": "C."
+    },
+    {
+      "family": "Barcus",
+      "given": "S. K."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "129",
+  "issue": "4",
+  "page": "042501",
+  "issued": {
+    "date-parts": [
+      [
+        2022
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.129.042501",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.129.042501) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/. Only the first 8 of 102 authors are listed."
+}

@@ -35,12 +35,21 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 
 import json
-from math import comb
 from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — Phase-6 bridge: flat imports from substrate/
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
-from mpmath import mpf, fabs  # noqa: E402
+from mpmath import mp, mpf, fabs  # noqa: E402
+
+
+def _comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    res = 1
+    for i in range(1, k + 1):
+        res = res * (n - k + i) // i
+    return res
 
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
@@ -87,21 +96,21 @@ def delta_trM_perblock(fname):
 def main() -> int:
     # DERIVED single-bond binding = the deuteron (one p-n bond).
     B_bond = E0 * delta_trM_perblock(CHI["D"])
-    print(f"E_0 = {float(E0):.4f} MeV (calibration)   "
-          f"derived single-bond B_pn = {float(B_bond):.4f} MeV  (deuteron, +3.6%)\n")
+    print(f"E_0 = {mp.nstr(E0, 6)} MeV (calibration)   "
+          f"derived single-bond B_pn = {mp.nstr(B_bond, 6)} MeV  (deuteron, +3.6%)\n")
     print(f"{'iso':<5}{'bonds (pp,pn,nn)':<18}{'N':<4}{'B=N·B_bond':<12}"
           f"{'AME':<9}{'err%':<9}")
     results = {}
     for name, (Z, N) in ZN.items():
-        n_pp, n_pn, n_nn = comb(Z, 2), Z * N, comb(N, 2)
+        n_pp, n_pn, n_nn = _comb(Z, 2), Z * N, _comb(N, 2)
         Nb = n_pp + n_pn + n_nn  # = C(A,2)
         B = Nb * B_bond
         err = (B - AME_B[name]) / AME_B[name]
         results[name] = {"Z": Z, "N": N, "n_pp": n_pp, "n_pn": n_pn,
-                         "n_nn": n_nn, "N_bonds": Nb, "B_pred_MeV": float(B),
-                         "AME_MeV": float(AME_B[name]), "err": float(err)}
+                         "n_nn": n_nn, "N_bonds": Nb, "B_pred_MeV": float(B),  # float64-ok: frozen witness JSON float field (zero-drift)
+                         "AME_MeV": float(AME_B[name]), "err": float(err)}  # float64-ok: frozen witness JSON float fields (zero-drift)
         print(f"{name:<5}({n_pp},{n_pn},{n_nn}){'':<{18-len(f'({n_pp},{n_pn},{n_nn})')}}"
-              f"{Nb:<4}{float(B):<12.4f}{float(AME_B[name]):<9.4f}{float(err)*100:<+9.1f}")
+              f"{Nb:<4}{mp.nstr(B, 6):<12}{mp.nstr(AME_B[name], 6):<9}{mp.nstr(err * 100, 4):<9}")
 
     g = results["4He"]["B_pred_MeV"] / results["D"]["B_pred_MeV"]
     print(f"\nbond-count A-growth B(⁴He)/B(D) = {g:.2f}  (intensive gave 1.65; AME 12.72)")
@@ -119,11 +128,11 @@ def main() -> int:
         "Bond-type + per-bond-growth refinements isolated for the next step. "
         "E_0=m_e/(q₀(q₀−1)) calibration; AME comparison only."
     )
-    wb.add_parameter("E0_MeV", float(E0))
-    wb.add_parameter("B_bond_deuteron_MeV", float(B_bond))
+    wb.add_parameter("E0_MeV", float(E0))  # float64-ok: frozen witness JSON float parameter (zero-drift)
+    wb.add_parameter("B_bond_deuteron_MeV", float(B_bond))  # float64-ok: frozen witness JSON float parameter (zero-drift)
     wb.add_data("per_atom", results)
-    wb.add_data("bond_count_A_growth", float(g))
-    wb.add_data("intensive_A_growth_for_comparison", 1.65)
+    wb.add_data("bond_count_A_growth", float(g))  # float64-ok: frozen witness JSON float field (zero-drift)
+    wb.add_data("intensive_A_growth_for_comparison", 1.65)  # float64-ok: frozen witness comparison float (zero-drift)
     wb.add_data("ame_A_growth", _NI.AME_B_RATIO_He4_OVER_H2)
     wb.add_assertion(
         name="bond_sum_improves_A_growth_over_intensive",
@@ -134,7 +143,10 @@ def main() -> int:
                 "the extensive bond-sum structurally improves the A-scaling. "
                 "Residuals = bond-type + per-bond-growth (sub-braid step)."),
     )
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": "evaluates extensive per-bond nuclear binding sum at proton-pinned substrate q0 = Q_MP",
+    })
     print(f"\nWitness: {out}")
     return 0
 

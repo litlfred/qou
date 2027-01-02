@@ -5,7 +5,7 @@ export default table({
   title: "Speculative dictionary between Wightman Yang--Mills and QOU objects",
   uses: [
     "conj:yang-mills-mass-gap",
-    "quantum-observable-universe:def:q-yang-mills-levi",
+    "meqou-foundations:def:q-yang-mills-levi",
   ],
   tags: ["extracted-table", "yang-mills", "dictionary"],
 });

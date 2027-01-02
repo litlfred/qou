@@ -72,5 +72,14 @@
     "what_survives": "the transport CONCLUSION S(-1) = S(1) + pi^2. Route 16 never endangered the sum rule; this is the specific reason.",
     "what_is_still_open": "the transport is unproved. It needs a derivation that never names an individual branch. The natural route is the elementary symmetric functions, rational in x by Vieta (G5) and analytic on the whole arc -- and their identities are ALREADY Lean-proved (prod_one_sub_x_mul, prod_x_sub in FiveTwoCyclotomicBloch.lean).",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route17_symmetric_transport_probe.py",
+  "scriptHash": "30edd92ed9af",
+  "scriptCommitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "commitSha": "2dc66395449470c4becbc9dcfb081411d7b1ea4d",
+  "engine": "python",
+  "computedAt": "2027-01-02T12:03:49.654776+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "Exact 5_2 knot Borel/symmetric-transport geometry; no q0 calibration pin enters the computation."
 }

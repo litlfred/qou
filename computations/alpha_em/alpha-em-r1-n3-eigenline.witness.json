@@ -3,8 +3,8 @@
   "description": "R1/N3: via the canonical embedding H^{1,0}(Bring) = std S_5 rep. Deck 4-cycle eigenvalues {1,i,-1,-i} reproduce T1 CW dims independently; the corpus's spectral twist (x_j -> x_{2j}, w_k -> w_{3k}) is S_5-conjugate to the deck generator (explicit conjugator); its +-i eigenlines are conjugation-paired as F's channel pair. R1 closes at the semisimplified level; the unipotent residual merges into R2 (phase-4). Nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-alpha-em-r1-n3-eigenline.md",
   "tier": "symbolic-exact (permutation linear algebra on the canonical model)",
-  "computedAt": "2026-12-20T21:33:24.447326+00:00",
-  "commitSha": "c488cb9679e82f9f955cdfa7b6bcab196682ab92",
+  "computedAt": "2027-01-02T12:58:02.586471+00:00",
+  "commitSha": "a85069166b4881c52955fd229ed9859149fe1fc7",
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
   "scriptFile": "alpha_em_r1_n3_eigenline_probe.py",
@@ -43,7 +43,7 @@
     "follows": "#4070 (R1 walk); T1-T5 milestone qou-a46k complete",
     "scope_guard": "linear/semisimplified level; unipotent naturality = R2 (phase-4, owner-gated); no fit; nothing wired; 1/(8pi) stays phase-4"
   },
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

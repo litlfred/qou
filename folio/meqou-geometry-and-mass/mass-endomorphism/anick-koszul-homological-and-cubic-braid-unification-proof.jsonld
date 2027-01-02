@@ -1,0 +1,20 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-anick-koszul-homological-and-cubic-braid-unification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:anick-koszul-homological-and-cubic-braid-unification",
+  "kind": "proof",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/thm-anick-koszul-homological-and-cubic-braid-unification"
+  ],
+  "text": "anick-koszul-homological-and-cubic-braid-unification-proof.md",
+  "provenance": "authored"
+}

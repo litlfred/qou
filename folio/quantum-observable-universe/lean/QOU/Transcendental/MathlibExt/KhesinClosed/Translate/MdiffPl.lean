@@ -25,7 +25,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ KhesinCorrec
 lemma mdiff_pl {F : KhesinCorrected.E2 → M} (h : ContMDiffOn 𝓘(ℝ, KhesinCorrected.E2) I 1 F
     (Metric.ball 0 1)) {w : ℂ} (hw : w ∈ Metric.ball (0 : ℂ) 1) :
     MDifferentiableAt 𝓘(ℝ, KhesinCorrected.E2) I F (pl w) :=
-  (h.contMDiffAt (Metric.isOpen_ball.mem_nhds (pl_mem_ball.2 hw))).mdifferentiableAt le_rfl
+  (h.contMDiffAt (Metric.isOpen_ball.mem_nhds (pl_mem_ball.2 hw))).mdifferentiableAt one_ne_zero
 
 end
 

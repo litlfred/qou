@@ -39,7 +39,8 @@ theorem UVM_up {z τ : ℂ} {p : Param n} (h : 0 < τ.im) (hr : RegularPoint z p
     wronskCont z p τ = ofEntries (QOU.QCalculus.GaroufalidisWheelerHypergeometric.V z p τ) * ofEntries (Mexp z p τ) := by
   refine ext_entry fun i j => ?_
   rw [entry_mul, wronskCont_row h]
-  simp only [entry_ofEntries]
+  refine Eq.trans ?_ (Finset.sum_congr rfl fun l _ =>
+    congrArg₂ (· * ·) (entry_ofEntries _ i l).symm (entry_ofEntries _ l j).symm)
   refine (row_cont h j hr.nr (lat_translate hr.zl 0 (i : ℕ) (by push_cast; ring)) (fun l => lat_translate (integrand l) 0 (i : ℕ) (by push_cast; ring)) (hV i)).trans
     (Finset.sum_congr rfl fun l _ => ?_)
   rw [Mexp_nat (norm_e_lt h)]; rfl

@@ -17,6 +17,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hard-Root Attack #1: `N32` (Ribbon Duality & Crossing Inversion) and `N34` (`Λ_q(5)` Unimodularity, Anomaly Cancellation & Quantum Hodge Chirality)
 
@@ -186,7 +189,7 @@ theorem n32_hecke_crossing_inversion_forces_q_swap
     have hdiff : ((α - β) - (qi - q)) • σInv = 0 := by
       have heq : (α - β) • σInv + 1 = (qi - q) • σInv + 1 := hab.symm.trans hdual
       have hsub := congrArg (fun x : A => x - ((qi - q) • σInv + 1)) heq
-      dsimp only at hsub
+      try dsimp only at hsub
       rw [sub_self] at hsub
       have hre : (α - β) • σInv + 1 - ((qi - q) • σInv + 1) = ((α - β) - (qi - q)) • σInv := by
         calc
@@ -571,7 +574,7 @@ Over ANY commutative ring `R` and ANY parameter `qi : R`, for ANY arbitrary endo
 additive operators `fW : (Fin 3 → R) → (Fin 3 → R)` and `fV : (Fin 2 → R) → (Fin 2 → R)` (in
 particular for every pair of `R`-linear endomorphisms):
 `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW * qDetEnd 2 qi fV`.
-Consequently, whenever `qDetEnd 2 qi fV = 1` (`Λ_q^2 V ≅ 1` from Axiom 3(b)),
+Consequently, whenever `qDetEnd 2 qi fV = 1` (`Λ_q^2 V ≅ 1` from axiom W2),
 `qDetEnd 5 qi (blockSumEnd fW fV) = qDetEnd 3 qi fW` identically, so
 `qDetEnd 5 qi (blockSumEnd fW fV) = 1 ↔ qDetEnd 3 qi fW = 1`. -/
 theorem n34_qdet_block_sum_factorization (qi : R)

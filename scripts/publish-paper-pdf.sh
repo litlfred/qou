@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # publish-paper-pdf.sh — build the paper PDF and publish it to gh-pages.
 #
-#   scripts/publish-paper-pdf.sh [--pdf FILE] [--no-push] [--paper SLUG] [--stage DIR]
+#   scripts/publish-paper-pdf.sh [--pdf FILE] [--no-push] [--paper SLUG | --composite ID] [--stage DIR]
 #
 # --stage DIR copies the files into DIR/<dest> instead of committing them, so a
 # caller that builds several papers publishes them all in ONE gh-pages commit
@@ -35,20 +35,31 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 . "$ROOT/scripts/lib/paper-env.sh"
 PAPER="$DEFAULT_PAPER"
+COMPOSITE=""
 PDF=""
 PUSH=true
 STAGE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --pdf)     PDF="$2"; shift 2 ;;
-    --paper)   PAPER="$2"; shift 2 ;;
-    --no-push) PUSH=false; shift ;;
-    --stage)   STAGE="$2"; shift 2 ;;
-    -h|--help) sed -n 2,28p "$0"; exit 0 ;;
+    --pdf)       PDF="$2"; shift 2 ;;
+    --paper)     PAPER="$2"; shift 2 ;;
+    --composite) COMPOSITE="$2"; shift 2 ;;
+    --no-push)   PUSH=false; shift ;;
+    --stage)     STAGE="$2"; shift 2 ;;
+    -h|--help)   sed -n 2,28p "$0"; exit 0 ;;
     *) echo "unknown option: $1" >&2; exit 2 ;;
   esac
 done
 cd "$ROOT"
+if [ -z "$COMPOSITE" ] && [ ! -f "folio/$PAPER/$PAPER.ts" ] && [ -f "folio/compilations/$PAPER.ts" ]; then
+  COMPOSITE="$PAPER"
+fi
+if [ -n "$COMPOSITE" ]; then
+  PAPER="$COMPOSITE"
+  BUILD_ARGS=(--composite "$COMPOSITE")
+else
+  BUILD_ARGS=(--paper "$PAPER")
+fi
 
 if [ -n "$(git status --porcelain -- folio references.bib)" ]; then
   echo "refusing: uncommitted changes under folio/ or references.bib" >&2; exit 2
@@ -58,7 +69,7 @@ SHORT=$(git rev-parse --short HEAD)
 
 OUT="$ROOT/build/paper"
 if [ -z "$PDF" ]; then
-  bash scripts/build-paper-pdf.sh --paper "$PAPER" --out-dir "$OUT"
+  bash scripts/build-paper-pdf.sh "${BUILD_ARGS[@]}" --out-dir "$OUT"
   PDF="$OUT/main.pdf"
 fi
 LOG="$(dirname "$PDF")/main.log"
@@ -123,7 +134,9 @@ SPLIT_DIR="$(dirname "$PDF")/chapters-pdf"
 . "$ROOT/scripts/lib/platform-root.sh"
 PLAT=$(qou_platform_root "$ROOT") || PLAT="$ROOT/folio-assistant"
 SPLIT="$PLAT/cat-harness-tools/scripts/split-pdf-by-chapter.py"
-if [ ! -f "$SPLIT" ] || ! grep -q -- '--include-appendices' "$SPLIT"; then
+if [ -n "$COMPOSITE" ]; then
+  echo "    per-chapter PDFs: skipped for composite publication $COMPOSITE (published per standalone member paper)"
+elif [ ! -f "$SPLIT" ] || ! grep -q -- '--include-appendices' "$SPLIT"; then
   echo "::warning::per-chapter PDFs skipped: the mounted platform's split-pdf-by-chapter.py cannot read folio/ (re-pin cat-harness-tools past #2528)"
 elif ! python3 -I -c 'import pypdf' 2>/dev/null; then
   echo "::warning::per-chapter PDFs skipped: pypdf is not installed"

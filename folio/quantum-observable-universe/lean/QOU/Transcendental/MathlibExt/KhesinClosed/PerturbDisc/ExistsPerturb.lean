@@ -45,10 +45,10 @@ theorem exists_perturb [T2Space M] {G : ℂ → M} (hG : IsDisc I G) {ι : Type*
     rw [← h]; exact hk.symm_mem _
   obtain ⟨V, hV, hAV, hVO⟩ := normal_exists_closure_subset hAc hO hAO
   obtain ⟨U, hU, hAU, hUV⟩ := normal_exists_closure_subset hAc hV hAV
-  obtain ⟨θ, θ0, θ1, -⟩ := exists_smooth_zero_one_of_isClosed 𝓘(ℝ, ℂ)
+  obtain ⟨θ, θ0, θ1, -⟩ := exists_contMDiffMap_zero_one_of_isClosed 𝓘(ℝ, ℂ)
     (s := Vᶜ) (t := closure U) hV.isClosed_compl isClosed_closure
     (disjoint_left.2 fun z hz hz' => hz (hUV hz'))
-  have hθ : ContDiff ℝ 1 θ := (contMDiff_iff_contDiff.1 θ.contMDiff).of_le (by simp)
+  have hθ : ContDiff ℝ 1 θ := contMDiff_iff_contDiff.1 θ.contMDiff
   have hVK : IsCompact (closure V) := (isCompact_closedBall (0 : ℂ) 1).of_isClosed_subset
     isClosed_closure fun z hz => Metric.ball_subset_closedBall (hVO hz).1
   have hex : ∀ (p : R3) (w : ℂ), ∃ x : M, (w ∈ O → x = k.symm (k (G w) + θ w • p)) ∧
@@ -108,17 +108,19 @@ theorem exists_perturb [T2Space M] {G : ℂ → M} (hG : IsDisc I G) {ι : Type*
       (derivWithin (γ j) (Icc 0 1) x.2) - (fderiv ℝ (fun z => k (G z)) x.1).comp
         (ContinuousLinearMap.fst ℝ ℂ ℝ)) (fun x hx => ?_) fun x hx => ?_
     · have h1 : HasDerivAt (γ j) (derivWithin (γ j) (Icc 0 1) x.2) x.2 :=
-        (((hγ j).differentiableOn le_rfl) x.2
+        (((hγ j).differentiableOn one_ne_zero) x.2
           (Ioo_subset_Icc_self hx.1.2)).hasDerivWithinAt.hasDerivAt (Icc_mem_nhds hx.1.2.1 hx.1.2.2)
       have h2 : HasFDerivAt (fun x : ℂ × ℝ => γ j x.2) _ x :=
         HasFDerivAt.comp (g := γ j) (f := Prod.snd) x h1.hasFDerivAt hasFDerivAt_snd
       have h3 : HasFDerivAt (fun x : ℂ × ℝ => k (G x.1)) _ x :=
         HasFDerivAt.comp (g := fun z => k (G z)) (f := Prod.fst) x
-          ((hgO.contDiffAt (hO.mem_nhds hx.1.1)).differentiableAt le_rfl).hasFDerivAt
+          ((hgO.contDiffAt (hO.mem_nhds hx.1.1)).differentiableAt one_ne_zero).hasFDerivAt
           hasFDerivAt_fst
       have h4 := h2.sub h3
       refine HasFDerivAt.hasFDerivWithinAt ?_
-      convert h4 using 1
+      refine h4.congr_fderiv ?_
+      refine congrArg (· - _) (ContinuousLinearMap.ext fun z => ?_)
+      rfl
     · have h5 := hx.2
       rw [det3_expand] at h5 ⊢
       simp only [ContinuousLinearMap.sub_apply, ContinuousLinearMap.comp_apply,
@@ -128,7 +130,7 @@ theorem exists_perturb [T2Space M] {G : ℂ → M} (hG : IsDisc I G) {ι : Type*
       linear_combination h5
   have g4 : ∀ t, volume ((fun w : ℂ => γ j t - k (G w)) '' O) = 0 := fun t =>
     volume_plane fun w hw => ((differentiableAt_const _).sub
-      ((hgO.contDiffAt (hO.mem_nhds hw)).differentiableAt le_rfl)).differentiableWithinAt
+      ((hgO.contDiffAt (hO.mem_nhds hw)).differentiableAt one_ne_zero)).differentiableWithinAt
   have hae : ∀ᵐ p : R3, p ∉ (fun x : ℂ × ℝ => γ j x.2 - k (G x.1)) '' S ∧
       p ∉ (fun w : ℂ => γ j 0 - k (G w)) '' O ∧ p ∉ (fun w : ℂ => γ j 1 - k (G w)) '' O := by
     filter_upwards [measure_eq_zero_iff_ae_notMem.1 g3, measure_eq_zero_iff_ae_notMem.1 (g4 0),

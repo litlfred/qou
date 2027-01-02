@@ -1,5 +1,8 @@
 import BraidKnotOctonion.HeckeStableScalarCascade
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The bounded Hecke presentation, and the Jucys–Murphy spectral half at `n = 3`
 
@@ -140,12 +143,13 @@ noncomputable def stdTwoBelow3 (q : K) (hq : IsUnit q) :
 theorem stdTwoBelow3_jmRaw_one (q : K) (hq : IsUnit q) :
     jmRawB (stdTwoBelow3 q hq) 1 = stdTwo0 q * stdTwo0 q := by
   rw [jmRawB_succ, jmRawB_zero]
-  simp [stdTwoBelow3]
+  simp only [mul_one, one_mul]
+  rfl
 
 theorem stdTwoBelow3_jmRaw_two (q : K) (hq : IsUnit q) :
     jmRawB (stdTwoBelow3 q hq) 2 = stdTwo1 q * (stdTwo0 q * stdTwo0 q) * stdTwo1 q := by
   rw [jmRawB_succ, stdTwoBelow3_jmRaw_one]
-  simp [stdTwoBelow3]
+  rfl
 
 /-! ## §4  The seminormal vector and its content spectrum -/
 

@@ -46,7 +46,7 @@ theorem resSer_comp_analyticAt {a : ℕ} (ha : a ≠ 0) {q X z : ℂ × ℂ → 
   refine key.congr ?_
   filter_upwards [B] with p hp
   have s : Summable fun m => X p ^ m * resCoef a (q p) (z p) m := hu.of_norm_bounded hp
-  rw [integral_countable' (integrable_count_iff.2 s.norm)]
+  rw [integral_countable (integrable_count_iff.2 s.norm)]
   simp [resSer, Measure.real]
 
 end Complex.Faddeev

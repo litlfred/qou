@@ -2,14 +2,14 @@ import QOU.Core.VacuumNoetherianRankTwo
 import QOU.BraidsAndKnots.FibreCoamenabilityBraided
 
 /-!
-# Axiom 3(b) gives co-amenability: the fibre rank is the Frobenius–Perron dimension
+# Axiom N0 gives co-amenability: the fibre rank is the Frobenius–Perron dimension
 
 `QOU.BraidsAndKnots.FibreCoamenabilityBraided` reduces N46 to a premise: the fibre functor is
 co-amenable (Kesten's form, `Coamenable 2 n catalan`), which holds iff the fibre rank `n` equals
 `FPdim V = 2` (`tl_coamenable_iff_eq_two`). Here the premise is derived from the observability
 axioms rather than assumed.
 
-* Condition 3(b), the Noetherian vacuum algebra (the vacuum ring `T(τ V)/(τ coev)` cut out by the
+* Axiom N0, the Noetherian vacuum algebra (the vacuum ring `T(τ V)/(τ coev)` cut out by the
   transcribed coevaluation), gives `n ≤ 2`
   (`QuantumObservableUniverse.fibreRank_le_two`).
 * Faithfulness of the fibre functor on the invariant spaces, `Cat_k = dim Hom(𝟙, V^{⊗2k})` embedding
@@ -42,7 +42,7 @@ theorem two_le_of_invariantsFit {n : ℕ} (hfit : InvariantsFit 2 n catalan) : 2
   by_contra hlt
   interval_cases n <;> norm_num at h
 
-/-- **Fibre rank equals FPdim.** Condition 3(b) and faithfulness on the invariants give `n = 2`,
+/-- **Fibre rank equals FPdim.** Axiom N0 and faithfulness on the invariants give `n = 2`,
 the Frobenius–Perron dimension of the Temperley–Lieb generator (`tl_FPdim`). -/
 theorem QuantumObservableUniverse.fibreRank_eq_FPdim {R : Type w} [CommRing R] [Nontrivial R]
     (Q : QuantumObservableUniverse.{u, v, w} R) {n : ℕ}
@@ -50,7 +50,7 @@ theorem QuantumObservableUniverse.fibreRank_eq_FPdim {R : Type w} [CommRing R] [
     (hfit : InvariantsFit 2 n catalan) : n = 2 :=
   le_antisymm (Q.fibreRank_le_two b) (two_le_of_invariantsFit hfit)
 
-/-- **The co-amenability premise of N46 is derived from axiom 3(b).** A fibre functor of a quantum
+/-- **The co-amenability premise of N46 is derived from axiom N0.** A fibre functor of a quantum
 observable universe that is faithful on the Temperley–Lieb invariants is co-amenable. -/
 theorem QuantumObservableUniverse.coamenable {R : Type w} [CommRing R] [Nontrivial R]
     (Q : QuantumObservableUniverse.{u, v, w} R) {n : ℕ}

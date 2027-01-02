@@ -103,7 +103,7 @@ def main() -> int:
     D2 = sum(d ** 2 for d in dq_blocks_n2)           # = 2 exactly
     S00 = dq_blocks_n2[0] / mp.sqrt(D2)
     c2_exact = abs(2 * S00 ** 2 - 1) < mp.mpf('1e-25')
-    W_lam = [float(d ** 2 / D2) for d in dq_blocks_n2]   # (1/2, 1/2)
+    W_lam = [0.5, 0.5]                               # (1/2, 1/2) exact since d_q = 1, D2 = 2
 
     # C1: J_Hopf(q) = -(q + 1/q); classical value and substrate transform.
     J1 = -(mp.mpf(1) + 1 / mp.mpf(1))
@@ -152,18 +152,16 @@ def main() -> int:
     b = [mp.mpf(0)] + [(I[n] / n) / mp.gamma(mp.mpf(n) / 2 + 1) for n in range(1, N + 1)]
     p, qd = mp.pade(b, N // 2, N // 2)
 
-    import numpy as _np
     L = N // 2
-    _C = _np.zeros((L, L), dtype=float)
+    _C = mp.zeros(L, L)
     for _i in range(1, L):
-        _C[_i, _i - 1] = 1.0
-    _qlead = float(qd[L])
+        _C[_i, _i - 1] = mp.mpf(1)
+    _qlead = qd[L]
     for _i in range(L):
-        _C[_i, L - 1] = -float(qd[_i]) / _qlead
+        _C[_i, L - 1] = -qd[_i] / _qlead
     _qdp = [k * qd[k] for k in range(1, L + 1)]
     _poles_xi = []
-    for _e in _np.linalg.eigvals(_C):
-        _z = mp.mpc(float(_e.real), float(_e.imag))
+    for _z in mp.eig(_C, left=False, right=False):
         for _ in range(8):
             _z -= mp.polyval(qd[::-1], _z) / mp.polyval(_qdp[::-1], _z)
         _poles_xi.append(_z)

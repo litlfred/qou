@@ -54,7 +54,7 @@ theorem TurnSection.TubeFrame.Form.integral_div {Γ : Subgroup SL2C} [Countable 
       (deriv_comp_add_const (fun x => S.E j x a b) 1 x).symm
     have h2 : ∀ a b, ContDiff ℝ 2 fun x => (S.deck j * S.E j x) a b := fun a b => contDiff_mul_left (S.deck j) (S.smooth j) a b
     have h3 := eventually_eq_or_neg (u := fun x => S.E j (x + 1)) (v := fun x => S.deck j * S.E j x) (p := x)
-      (fun a b => ((S.smooth j a b).continuous.comp (continuous_add_right 1)).continuousAt) (fun a b => (h2 a b).continuous.continuousAt)
+      (fun a b => ((S.smooth j a b).continuous.comp (continuous_add_const 1)).continuousAt) (fun a b => (h2 a b).continuous.continuousAt)
       (Eventually.of_forall (S.closed j))
     have h4 : formH (S.E j (x + 1)) (pathDeriv (S.E j) (x + 1)) = formH (S.deck j * S.E j x) (pathDeriv (fun x => S.deck j * S.E j x) x) := by
       rw [h1]
@@ -82,6 +82,6 @@ theorem TurnSection.TubeFrame.Form.integral_div {Γ : Subgroup SL2C} [Countable 
     (fun j => continuous_const.mul (continuous_formH_path (S.smooth j))) hper hP
   refine ⟨h1, h2.trans ?_⟩
   simp only [intervalIntegral.integral_const_mul, TurnSection.torsion, Finset.mul_sum]
-  exact congrArg Neg.neg (Finset.sum_congr rfl fun j _ => by ring)
+  exact congrArg Neg.neg (Finset.sum_congr rfl fun j _ => (intervalIntegral.integral_const_mul _ _).trans (by ring))
 
 end QOU.HyperbolicVolume.Neumann

@@ -28,7 +28,7 @@ theorem kolmogorov_sharp {μ : Measure ℝ} [IsProbabilityMeasure μ]
     rw [hCdef, C0]; have := Real.exp_pos 1; positivity
   have hmeas : Measurable fun x : ℝ => σ⁻¹ * x := measurable_const.mul measurable_id
   set ν := μ.map (fun x : ℝ => σ⁻¹ * x) with hν
-  haveI : IsProbabilityMeasure ν := Measure.isProbabilityMeasure_map hmeas.aemeasurable
+  haveI : IsProbabilityMeasure ν := (Measure.isProbabilityMeasure_map_iff hmeas.aemeasurable).2 inferInstance
   have hνi : Integrable id ν := by
     rw [hν, integrable_map_measure measurable_id.aestronglyMeasurable hmeas.aemeasurable]
     exact (integrable_id_of_exp hexp).const_mul σ⁻¹

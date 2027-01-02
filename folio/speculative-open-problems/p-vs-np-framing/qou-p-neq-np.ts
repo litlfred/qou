@@ -18,9 +18,9 @@ export default conjecture({
     "rem:pnp-hochschild-two-axis-split",
     "rem:pnp-toda-valiant-counting-barriers",
     "ident:pnp-cost-model-identification",
-    "quantum-observable-universe:conj:wigner-axiom",
-    "quantum-observable-universe:prop:jvw-tractable-orders",
-    "quantum-observable-universe:conj:qou-obstruction-reduction",
+    "meqou-geometry-and-mass:conj:wigner-axiom",
+    "meqou-geometry-and-mass:prop:jvw-tractable-orders",
+    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
   ],
   cites: ["jaeger1990", "vertigan2005", "aharonov2009", "freedman2003", "cook1971"],
 });

@@ -255,7 +255,7 @@ def main() -> int:
     for nm, (Z, N) in [("pp", (2, 0)), ("pn", (1, 1)), ("nn", (0, 2)),
                        ("T", (1, 2)), ("3He", (2, 1)), ("4He", (2, 2))]:
         v = c1_of(Z, N)
-        fr = Fraction(float(v)).limit_denominator(4096)
+        fr = Fraction(mp.nstr(v, 30)).limit_denominator(4096)
         exact = mp.mpf(fr.numerator) / fr.denominator
         # Under Borromean c1(nn) = 0, so relative error against 0 is undefined;
         # use absolute error |v - 0| when exact == 0 and |v - exact|/|exact| otherwise.

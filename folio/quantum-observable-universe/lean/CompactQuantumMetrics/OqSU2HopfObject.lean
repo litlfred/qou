@@ -1,6 +1,8 @@
 import CompactQuantumMetrics.OqSU2Comodules
 import Mathlib.CategoryTheory.Monoidal.Hopf_
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The braided Hopf algebra as an object of the category of comodules
 

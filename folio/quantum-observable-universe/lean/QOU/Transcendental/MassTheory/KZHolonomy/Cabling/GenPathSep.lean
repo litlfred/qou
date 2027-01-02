@@ -23,7 +23,7 @@ theorem genPath_sep (j : Fin m) {t : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) {a b : Fi
   have hv : (a : ℕ) < b := hab
   have hcs : ((j.castSucc : Fin (m+1)) : ℕ) = j := rfl
   have hsu : ((j.succ : Fin (m+1)) : ℕ) = j + 1 := rfl
-  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ j).ne
+  have hne : j.castSucc ≠ j.succ := (Fin.castSucc_lt_succ (i := j)).ne
   by_cases ha : a = j.castSucc ∨ a = j.succ <;> by_cases hb : b = j.castSucc ∨ b = j.succ
   · have ha' : a = j.castSucc := by
       rcases ha with h | h

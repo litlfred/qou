@@ -3,6 +3,9 @@ import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 import QOU.Core.QIntegralTransforms
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.Core.CategoricalWickRotation — the categorical Wick rotation
 
@@ -138,12 +141,12 @@ theorem crossing_neg (h : IsRealFamily L σ τ) (s : S) (g : G) (n m : ℕ) :
 
 /-- Conjugation commutes with the transform: `σ (L[f](s)) = L[f̄](τ s)`. -/
 theorem conj_transform (h : IsRealFamily L σ τ) (s : S) (f : MonoidAlgebra R G) :
-    σ (L.transform s f) = L.transform (τ s) (MonoidAlgebra.mapRangeRingHom G σ f) := by
+    σ (L.transform s f) = L.transform (τ s) (MonoidAlgebra.mapRingHom G σ f) := by
   induction f using MonoidAlgebra.induction_linear with
   | zero => simp only [map_zero]
   | add a b ha hb => simp only [map_add, ha, hb]
   | single g r =>
-    rw [MonoidAlgebra.mapRangeRingHom_single, L.transform_single, L.transform_single, map_mul,
+    rw [MonoidAlgebra.mapRingHom_single, L.transform_single, L.transform_single, map_mul,
       h.exp_conj]
 
 /-- **The categorical Wick rotation.** Let `i² = -1` and `τ i = -i`, let `ξ` be a real
@@ -156,9 +159,9 @@ parameter, and let `F` be the Fourier transform `F[f](ξ) = L[f](i ξ)`. Then co
 -- Ref: [kauffman1987]
 theorem categorical_wick_rotation (h : IsRealFamily L σ τ) (i : S) (hi : i * i = -1)
     (hτ : τ i = -i) {ξ : S} (hξ : τ ξ = ξ) :
-    (∀ f, σ (L.transform ξ f) = L.transform ξ (MonoidAlgebra.mapRangeRingHom G σ f)) ∧
+    (∀ f, σ (L.transform ξ f) = L.transform ξ (MonoidAlgebra.mapRingHom G σ f)) ∧
     (∀ f, σ ((L.toFourier i hi).transform ξ f) =
-      (L.toFourier i hi).transform (-ξ) (MonoidAlgebra.mapRangeRingHom G σ f)) ∧
+      (L.toFourier i hi).transform (-ξ) (MonoidAlgebra.mapRingHom G σ f)) ∧
     (∀ g n m, (coeff σ (loop_real h hξ g)).map (crossing h ξ g n m).hom =
       (crossing h ξ g n m).hom) ∧
     (∀ g n m, (coeff σ (loop_imag h (s := i * ξ) (by rw [map_mul, hτ, hξ, neg_mul]) g)).map
@@ -225,7 +228,7 @@ theorem gaussian_crossing_ne_inv :
       (crossing gaussian_isRealFamily ⟨0, 1⟩ (Multiplicative.ofAdd 1) 1 1).inv := fun hc => by
   have h := exp_eq_of_crossing_eq_inv _ _ _ hc
   rw [gaussian_exp, gaussian_exp] at h
-  have h' := (Finsupp.single_left_inj (one_ne_zero (α := ℤ))).mp h
+  have h' := (AddMonoidAlgebra.single_left_inj (one_ne_zero (α := ℤ))).mp h
   exact absurd h' (by decide)
 
 end QOU.WickRotation

@@ -23,11 +23,11 @@ variable {u : L2}
 theorem hasDerivAt_F (u : L2) (k : ℕ) {z : ℂ} (hz : 0 < z.re) :
     HasDerivAt (lapl u k) (-lapl u (k + 1) z) z := by
   have h := hasDerivAt_integral_of_dominated_loc_of_deriv_le
-    (μ := volume.restrict (Ioi (0 : ℝ))) (x₀ := z) (ε := z.re / 2)
+    (μ := volume.restrict (Ioi (0 : ℝ))) (x₀ := z) (s := Metric.ball z (z.re / 2))
     (F := fun z r => (r : ℂ) ^ k * Complex.exp (-(z * r)) * u r)
     (F' := fun z r => -((r : ℂ) ^ (k + 1) * Complex.exp (-(z * r)) * u r))
     (bound := fun r => expPoly (z.re / 2) (X ^ (k + 1)) r * ‖u r‖)
-    (half_pos hz) (Eventually.of_forall fun w => kernel_measurable k w) ?_
+    (Metric.ball_mem_nhds z (half_pos hz)) (Eventually.of_forall fun w => kernel_measurable k w) ?_
     (kernel_measurable (k + 1) z).neg ?_ (bound_integrable u (k + 1) (half_pos hz)) ?_
   · have h2 := h.2
     rw [integral_neg] at h2

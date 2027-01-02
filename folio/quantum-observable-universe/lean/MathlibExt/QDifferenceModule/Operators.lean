@@ -111,7 +111,7 @@ theorem scale_mem (q : kˣ) {f : HahnSeries ℤ k} (hf : f ∈ ConvLaurent v) : 
 variable (v)
 
 /-- The substitution `f(x) ↦ f(q x)` on convergent Laurent series. -/
-def sigma (q : kˣ) : ConvLaurent v →+* ConvLaurent v :=
+noncomputable def sigma (q : kˣ) : ConvLaurent v →+* ConvLaurent v :=
   ((scale q).comp (ConvLaurent v).subtype).codRestrict _ fun f => scale_mem q f.2
 
 variable {v}
@@ -272,7 +272,7 @@ theorem iota_mono (n : ℕ) [NeZero n] (t : ℤ) (a : k) : iota v n (mono v t a)
 noncomputable def ord (f : ConvLaurent v) : ℤ := f.1.order
 
 theorem cf_ord_ne {f : ConvLaurent v} (hf : f ≠ 0) : cf f (ord f) ≠ 0 :=
-  HahnSeries.coeff_order_ne_zero fun h => hf (Subtype.ext h)
+  HahnSeries.coeff_order_eq_zero.not.2 fun h => hf (Subtype.ext h)
 
 theorem cf_of_lt_ord {f : ConvLaurent v} {i : ℤ} (hi : i < ord f) : cf f i = 0 :=
   HahnSeries.coeff_eq_zero_of_lt_order hi

@@ -43,6 +43,6 @@ theorem differentiableOn_borel {X : Type*} [MeasurableSpace X] {μ : Measure X} 
       rw [norm_mul]; gcongr)
     (integrable_moment hw hv h h2 2)
   have i : AnalyticAt ℂ (fun ζ : ℂ => (ζ, (0 : ℂ))) ζ := analyticAt_id.prod analyticAt_const
-  exact (AnalyticAt.comp' (f := fun ζ : ℂ => (ζ, (0 : ℂ))) (x := ζ) key i).differentiableAt.differentiableWithinAt
+  exact (AnalyticAt.comp (f := fun ζ : ℂ => (ζ, (0 : ℂ))) (x := ζ) key i).differentiableAt.differentiableWithinAt
 
 end Complex.CauchyHeine

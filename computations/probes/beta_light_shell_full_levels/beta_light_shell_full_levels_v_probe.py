@@ -25,6 +25,7 @@ for rel in ("tools/qou-substrate/python", "computations"):
 
 import mpmath as mp  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate._witness_io import _mpf_strict_json_default  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 PRODUCER = ROOT / "computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
@@ -360,7 +361,7 @@ def main() -> int:
         "scope": "a: separates two causes for this one light-band reading and selects beta by minimising stiffness cost minus full-level shell gain (DeformedShellSelectionHypothesis); nothing wired",
     }
     atomic_write_json(str(OUT), witness)
-    print(json.dumps({k: witness[k] for k in ("validity", "separation", "verdicts", "predictions_held")}, indent=1))
+    print(json.dumps({k: witness[k] for k in ("validity", "separation", "verdicts", "predictions_held")}, indent=1, default=_mpf_strict_json_default))
     return 0
 
 

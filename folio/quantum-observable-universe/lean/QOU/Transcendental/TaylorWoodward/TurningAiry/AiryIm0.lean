@@ -20,7 +20,7 @@ variable {C c e K M R δ w t : ℝ} {a : ℝ → ℝ}
 variable {S S' : ℝ → ℂ} {ω : ℂ}
 
 theorem Airy.im0 (A : Airy S S' ω) (x : ℝ) : HasDerivAt (fun x => (S x).im) (S' x).im x := by
-  simpa using (imCLM.hasFDerivAt.comp_hasDerivAt x (A.d0 x))
+  exact (imCLM.hasFDerivAt.comp_hasDerivAt x (A.d0 x))
 
 end
 

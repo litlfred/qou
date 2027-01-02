@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:17.065936+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
-  "durationMs": 136,
+  "computedAt": "2027-01-02T00:40:57.198274+00:00",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
+  "durationMs": 128,
   "computation": "f-ell-derivation-via-per-braid-mass-tower",
   "scriptFile": "f_ell_derivation_via_per_braid_mass_tower.py",
-  "scriptHash": "72c308218150",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "5ba829d3227c",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -69,7 +69,7 @@
     "paper_reports": "1870 (1.8% error) per mass-endomorphism-tower.md line 384"
   },
   "verdict": "FAR — >50% from CODATA; per-braid mass tower with PROTON V̂_i values DOES NOT give muon mass. Either V̂_i are muon-specific (unpublished) or the per-braid mass tower needs different inputs for leptons.",
-  "timestamp": "2026-12-16T06:44:17+00:00",
+  "timestamp": "2027-01-02T00:40:57+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

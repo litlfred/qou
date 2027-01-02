@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/sim-beta-decay-halflife",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:beta-decay-halflife",
+  "kind": "simulator",
+  "title": "Beta-Decay Half-Life Simulator",
+  "uses": [
+    "papers/meqou-standard-model/blocks/cor-spectral-decomposition-qvalue",
+    "papers/meqou-standard-model/blocks/def-transfer-matrix-operator"
+  ],
+  "tags": [
+    "beta-decay",
+    "half-life",
+    "transfer-matrix",
+    "skein-polynomial",
+    "simulation"
+  ],
+  "text": "beta-decay-simulator.md",
+  "provenance": "authored"
+}

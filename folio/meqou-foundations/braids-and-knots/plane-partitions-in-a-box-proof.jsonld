@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-plane-partitions-in-a-box",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:plane-partitions-in-a-box",
+  "kind": "proof",
+  "title": "Proof: Plane partitions in a box",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-plane-partitions-in-a-box"
+  ],
+  "cites": [
+    "references/stanley1999"
+  ],
+  "leanRef": "qou:QOU.Mathlib.MacMahonBox.qEhrhart_grid",
+  "text": "plane-partitions-in-a-box-proof.md",
+  "provenance": "authored"
+}

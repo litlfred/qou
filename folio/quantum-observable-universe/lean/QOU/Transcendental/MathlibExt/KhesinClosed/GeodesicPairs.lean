@@ -85,7 +85,7 @@ theorem absGauss_geodesics (hG : IsMetric G) {k : OpenPartialHomeomorph M R3}
     by_cases hs : s ∈ inBall k R c
     · rw [indicator_of_mem hs, indicator_of_mem hs.1,
         indicator_of_mem (show c s ∈ chartBall k R from hs.2)]
-    · rw [indicator_of_notMem hs]; exact zero_le _
+    · rw [indicator_of_notMem hs]; exact zero_le
   refine e2.trans ?_
   have e3 : ∀ j i : Fin N, ∫⁻ s in Icc ((i : ℝ) / N) (((i : ℝ) + 1) / N),
       (chartBall k R).indicator (fun x => ∫⁻ t in Icc a' b' ∩
@@ -104,7 +104,7 @@ theorem absGauss_geodesics (hG : IsMetric G) {k : OpenPartialHomeomorph M R3}
         rw [Real.volume_Icc, ENNReal.ofReal_eq_zero]; linarith
       simp only [Measure.restrict_eq_zero.2 h5, lintegral_zero_measure, indicator_zero,
         lintegral_zero]
-      exact zero_le _
+      exact zero_le
   calc _ ≤ ∑ _j : Fin N, ∑ _i : Fin N, C :=
         Finset.sum_le_sum fun j _ => Finset.sum_le_sum fun i _ => e3 j i
     _ = _ := by simp

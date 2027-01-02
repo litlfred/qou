@@ -70,7 +70,7 @@ theorem exists_pair_of_effective_action [FiniteDimensional ℝ E] [FiniteDimensi
       IsNearlyKahlerPair (formMap (g o)) (endoMap (J o)) Λ ι (fieldMap A o ∘ₗ e) ∧
         ∀ x y, covDerivJ (endoMap (J o)) Λ x y = nJ x y :=
   exists_pair_of_action hm hm0 hm1 e he (hA.of_le (by norm_num)) h0 hact
-    (hg.differentiableAt one_le_two) hsymm hpos hJ hsq hskew
+    (hg.differentiableAt two_ne_zero) hsymm hpos hJ hsq hskew
     (Tendsto.eventually (tendsto_id.prodMk_nhds tendsto_const_nhds) hinvg) hinvJ hnJ nearly strict
     htrans fun a h1 h2 => heff a (field_eq_zero hA h0 hg hsymm hpos hinvg h1 h2)
 

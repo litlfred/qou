@@ -218,21 +218,21 @@ noncomputable def coxRelator (q : K) : HeckeAlgebra K (q ^ 2) (AMat 2) :=
 
 /-- The relator pulled back to the skein carrier. -/
 noncomputable def skeinRelator (q : K) (hq : q ≠ 0) : QOU.SchurWeyl.Hecke K q q⁻¹ 2 :=
-  (skeinCoxeterEquiv q hq 2).symm (coxRelator q)
+  (skeinCoxeterEquiv (mul_inv_cancel₀ hq) 2).symm (coxRelator q)
 
 /-- The inverse of `skeinCoxeterEquiv` sends `T_i` to `q • σ_i`. -/
 theorem skeinCoxeterEquiv_symm_T (q : K) (hq : q ≠ 0) (n : ℕ) (i : Fin n) :
-    (skeinCoxeterEquiv q hq n).symm (T K (q ^ 2) (AMat n) i)
+    (skeinCoxeterEquiv (mul_inv_cancel₀ hq) n).symm (T K (q ^ 2) (AMat n) i)
       = q • QOU.SchurWeyl.Hecke.σ K q q⁻¹ n i := by
   rw [AlgEquiv.symm_apply_eq, map_smul, skeinCoxeterEquiv_σ, smul_smul,
     mul_inv_cancel₀ hq, one_smul]
 
 /-- **The pulled-back relator lies in `tlKernelPulled`.** -/
 theorem skeinRelator_mem (q δ : K) (hq : q ≠ 0) (hδ : q * δ = q ^ 2 + 1) :
-    skeinRelator q hq ∈ tlKernelPulled hq 2 hδ := by
+    skeinRelator q hq ∈ tlKernelPulled (mul_inv_cancel₀ hq) 2 hδ := by
   rw [tlKernelPulled, TwoSidedIdeal.mem_ker]
   show heckeToTL hδ (isTypeADiagram_AMat 2)
-      (skeinCoxeterEquiv q hq 2 ((skeinCoxeterEquiv q hq 2).symm (coxRelator q))) = 0
+      (skeinCoxeterEquiv (mul_inv_cancel₀ hq) 2 ((skeinCoxeterEquiv (mul_inv_cancel₀ hq) 2).symm (coxRelator q))) = 0
   rw [AlgEquiv.apply_symm_apply]
   exact tlRelator_mem_ker hδ (isTypeADiagram_AMat 2) (i := 0) (j := 1) (Or.inl rfl)
 
@@ -245,10 +245,10 @@ theorem seminormalRep_skeinRelator_oneRow (q : K) (hq0 : q ≠ 0)
       = algebraMap K (Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K)
           ((q ^ 2 + 1) * ((q ^ 2 + 1) ^ 2 - q ^ 2)) := by
   have hT : ∀ i : Fin 2, seminormalRep q hq0 hq2 2 hN
-      ((skeinCoxeterEquiv q hq0 2).symm (T K (q ^ 2) (AMat 2) i))
+      ((skeinCoxeterEquiv (mul_inv_cancel₀ hq0) 2).symm (T K (q ^ 2) (AMat 2) i))
         = algebraMap K _ (q ^ 2) := by
     intro i
-    rw [skeinCoxeterEquiv_symm_T, map_smul, seminormalRep_σ]
+    rw [skeinCoxeterEquiv_symm_T q hq0, map_smul, seminormalRep_σ]
     show q • genMat q ((i : ℕ) + 1) _ _ = _
     rw [genMat_eq_smul_one_of_oneRow q hq0 (GenericParameter.sq_ne_one hq2) h, smul_smul,
       Algebra.algebraMap_eq_smul_one, sq]
@@ -266,7 +266,7 @@ section Counterexample
 open QOU.SchurWeyl.WtraceRadicalTwoRow
 
 /-- The one-row shape with three cells. -/
-def threeRow : YoungDiagram := YoungDiagram.ofRowLens [3] (by simp)
+def threeRow : YoungDiagram := YoungDiagram.ofRowLens [3] (List.sortedGE_iff_pairwise.2 (by simp))
 
 theorem mem_threeRow_iff (c : ℕ × ℕ) : c ∈ threeRow ↔ c.1 = 0 ∧ c.2 < 3 := by
   rcases c with ⟨i, j⟩
@@ -308,7 +308,7 @@ theorem threeRow_rowLen_two : threeRow.rowLen 2 = 0 := by
 some `b` has `wtrace (x * b) ≠ 0`.  The witness block is the one-row shape `(3)`. -/
 theorem tlKernelPulled_not_le_rad {q : ℝ} (hq0 : q ≠ 0)
     (hq2 : GenericParameter.NotRootOfUnity q) {δ : ℝ} (hδ : q * δ = q ^ 2 + 1) :
-    ∃ x ∈ tlKernelPulled hq0 2 hδ, ∃ b : QOU.SchurWeyl.Hecke ℝ q q⁻¹ 2,
+    ∃ x ∈ tlKernelPulled (mul_inv_cancel₀ hq0) 2 hδ, ∃ b : QOU.SchurWeyl.Hecke ℝ q q⁻¹ 2,
       wtrace q hq0 hq2 2 (x * b) ≠ 0 := by
   refine ⟨skeinRelator q hq0, skeinRelator_mem q δ hq0 hδ, ?_⟩
   have hq21 : q ^ 2 + 1 ≠ 0 := by positivity

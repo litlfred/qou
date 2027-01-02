@@ -1,6 +1,6 @@
 import QOU.Transcendental.MathlibExt.MahlerJensen.OneLeSumNormCoeffMapInt
 import Mathlib.Analysis.Polynomial.MahlerMeasure
-import Mathlib.Analysis.SpecialFunctions.Integrals.PosLogEqCircleAverage
+import Mathlib.Analysis.SpecialFunctions.Integrals.PosLog
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.Data.Nat.Choose.Bounds
@@ -32,7 +32,7 @@ theorem mahlerMeasure_le_sum_int {q : ℤ[X]} (hq : q ≠ 0) :
     (q.map (Int.castRingHom ℂ)).mahlerMeasure
       ≤ ∑ i ∈ range ((q.map (Int.castRingHom ℂ)).natDegree + 1),
         ‖(q.map (Int.castRingHom ℂ)).coeff i‖ :=
-  mahlerMeasure_le_sum_norm_coeff (one_le_sum_norm_coeff_map_int hq)
+  mahlerMeasure_le_sum_range_norm_coeff (one_le_sum_norm_coeff_map_int hq)
 
 /-! ### Next
 

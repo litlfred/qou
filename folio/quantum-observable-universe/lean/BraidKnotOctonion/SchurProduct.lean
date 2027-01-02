@@ -69,8 +69,8 @@ theorem bsum_eq_ssytSum (lam : YoungDiagram) (M : ℕ) (x : Fin M → R) :
     exact card_equiv (cellEquiv lam) (by simp)
 
 theorem coeff_bsum (lam : YoungDiagram) (M : ℕ) (ρ : Fin M → ℕ) :
-    MvPolynomial.coeff (Finsupp.equivFunOnFinite.symm ρ)
-        (bsum lam M (MvPolynomial.X : Fin M → MvPolynomial (Fin M) R)) =
+    (bsum lam M (MvPolynomial.X : Fin M → MvPolynomial (Fin M) R)).coeff
+        (Finsupp.equivFunOnFinite.symm ρ) =
       ssytSum M lam ⊥ fun v => if v = ρ then 1 else 0 := by
   rw [bsum_eq_ssytSum]
   unfold ssytSum
@@ -135,7 +135,7 @@ theorem bsum_eq_sum (x : Fin N → R) (mu : YoungDiagram) (h : mu.rowLen N = 0) 
   refine Fintype.prod_equiv (w.trans Fin.revPerm) _ _ fun b => ?_
   have h1 := (w b).2
   simp only [Equiv.trans_apply, Fin.revPerm_apply, Equiv.Perm.mul_apply, Fin.rev_rev,
-    Equiv.Perm.inv_apply_self, expo_apply, shiftWt, rowVec, Fin.val_rev]
+    Equiv.Perm.inv_def, Equiv.symm_apply_apply, expo_apply, shiftWt, rowVec, Fin.val_rev]
   rw [show N - 1 - (N - (((w b : Fin N) : ℕ) + 1)) = (w b : ℕ) by omega,
     show N - ((b : ℕ) + 1) = N - 1 - (b : ℕ) by omega,
     show N - (((w b : Fin N) : ℕ) + 1) = N - 1 - (w b : ℕ) by omega]

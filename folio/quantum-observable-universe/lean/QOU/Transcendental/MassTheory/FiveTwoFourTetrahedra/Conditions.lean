@@ -106,6 +106,7 @@ theorem D54_conditions : D54.Conditions := by
     consistent := fun i k => by
       have hr := ffReach_to_zero _ _ _ _ (Reach.step k (ffReach_from_zero rX (rY u₀) i))
       have := Subgroup.inv_mem _ (Subgroup.subset_closure hr)
-      simpa using this }
+      simp only [one_mul, inv_inv] at this
+      exact this }
 
 end QOU.Archimedean.FiveTwoFourTetrahedra

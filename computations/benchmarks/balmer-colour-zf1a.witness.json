@@ -1,4 +1,5 @@
 {
+  "scriptFile": "balmer_colour_zf1a.py",
   "bean": "qou-zf1a",
   "preregistration": "computations/benchmarks/PREREGISTRATION_balmer_zf1a.md",
   "witness_commit": "3d09a3abe7f84cc850f6d414666f507fcc25402c",

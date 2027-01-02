@@ -145,5 +145,13 @@
  },
  "b_braid_defect_nonzero_entries": 14,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0"
+ "q0AnchorReason": "exact symbolic computation in sympy over Q(q); reads no numerical q0",
+ "scriptFile": "two_flavour_models.py",
+ "scriptHash": "dd73c104bcd9",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:32.017687+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

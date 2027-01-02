@@ -72,7 +72,8 @@ theorem Geometry.exists_pair [FiniteDimensional ℝ E] (G : Geometry T g J Γ) {
       (hasFDerivAt_const w u₀.1)
     have h2 := DFunLike.congr_fun ((h1 v w).unique ((h1 w v).congr_of_eventuallyEq
       (eventually_of_mem hn fun u hu => G.symm u hu v w))) u
-    simpa using h2
+    have h3 : fderiv ℝ g u₀.1 u v w = fderiv ℝ g u₀.1 u w v := by simpa using h2
+    exact h3
   · intro v
     obtain ⟨a, ha⟩ := sur (e₀.symm v)
     exact ⟨a, (congrArg u₀.2 ha).trans (he v)⟩

@@ -223,7 +223,7 @@ theorem qBracket_one (q : ℝ) (h2 : q - q⁻¹ ≠ 0) : qBracket 1 q = 1 := by
   unfold qBracket
   rw [dif_neg h2]
   norm_num
-  exact div_self h2
+  first | exact div_self h2 | exact h2
 
 /-- **`[2]_q = q + q⁻¹`**. -/
 theorem qBracket_two (q : ℝ) (hq : q ≠ 0) (h2 : q - q⁻¹ ≠ 0) :

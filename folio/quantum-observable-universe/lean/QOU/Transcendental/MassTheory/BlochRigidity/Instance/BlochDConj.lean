@@ -27,6 +27,7 @@ theorem blochD_conj (z : ℂ) : blochD ((starRingEnd ℂ) z) = -blochD z := by
     have hc := (hasFDerivAt_blochD c0 c1).comp w conjCLE.toContinuousLinearMap.hasFDerivAt
     have h := hc.add (hasFDerivAt_blochD h0 h1)
     convert h using 1
+    all_goals try (funext w; rfl)
     ext v
     simp only [ContinuousLinearMap.zero_apply, ContinuousLinearMap.add_apply,
       ContinuousLinearMap.coe_comp', Function.comp_apply, DLin_apply]

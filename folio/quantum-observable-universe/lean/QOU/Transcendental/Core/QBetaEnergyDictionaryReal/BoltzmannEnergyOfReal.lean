@@ -23,7 +23,7 @@ open scoped BigOperators
 /-- Real-analytic specialization of `boltzmann_energyOf`. -/
 theorem boltzmann_energyOf_real {β y : ℝ} (hβ : β ≠ 0) (hy : 0 < y) :
     boltzmann β (energyOf β y) = y := by
-  simpa only [energyOf, energyOfWith_eq_div] using
+  simpa only [energyOf, energyOfWith_eq_div, boltzmann, boltzmannWith] using
     boltzmann_energyOf (expMap := Real.exp) hβ.isUnit (Real.exp_log hy)
 
 

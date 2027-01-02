@@ -408,18 +408,18 @@ def main() -> int:
     )
     wb.add_assertion(
         "numeric_z_series_depth_le2",
-        computed=devs["z_series"], expected=0, tolerance=1e-40,
+        computed=devs["z_series"], expected=0, tolerance="1e-40",
         source="tr_M(T_w) = z^{ℓ(w)} at 50 dps for all depth ≤ 2 basis words",
     )
     wb.add_assertion(
         "numeric_tr_T121_closed_form",
-        computed=devs["t121"], expected=0, tolerance=1e-40,
+        computed=devs["t121"], expected=0, tolerance="1e-40",
         source="tr_M(T_Δ) = z + h·z² at 50 dps (Wenzl-bridge y × seminormal χ)",
     )
     wb.add_assertion(
         "alpha3_value_not_derived_near_match_10pc",
         computed=devs["rel_dev_alpha3"], expected=mp.mpf("0.104"),
-        tolerance=0.01,
+        tolerance="0.01",
         source="collapsed depth-3/depth-1 weight 1+q^{1/2}−q^{-1/2} deviates "
                "from the assigned α_3 = 1 by ≈10.4% at q₀ (exact only at q→1) "
                "— the BREAK is derived, the VALUE 1 is a near-match",
@@ -445,7 +445,8 @@ def main() -> int:
                "α_{k≥4} plateau is A-independent, so the shape mismatch "
                "is structural (still scope-(a): other weightings untested)",
     )
-    wb.save()
+    from qou_substrate.constants import q_muon_at  # noqa: PLC0415
+    wb.save(extra={"q0Anchor": "muon", "q0Value": mp.nstr(q_muon_at(50), 50, strip_zeros=False)})
     return 0
 
 

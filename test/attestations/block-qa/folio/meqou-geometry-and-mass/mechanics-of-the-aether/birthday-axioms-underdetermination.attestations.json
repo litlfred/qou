@@ -1,0 +1,59 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/birthday-axioms-underdetermination",
+    "path": "folio/meqou-geometry-and-mass/mechanics-of-the-aether/birthday-axioms-underdetermination"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "916da2f8f391",
+          "ts": "13c062600af3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-cold-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "48dd7e95fccaf58987633b559aca6bd394fe09d1",
+        "evidence": "Cold verification of thm:birthday-axioms-underdetermination against QOU.AppendixSurreals.birthday_axioms_do_not_pin_the_birthday: matches both conjuncts (flat two-valued model on R* with birthday <= 1 refuting birthday(n)=n, and universal upper bound birthday(n) <= n)."
+      },
+      {
+        "field_hash": {
+          "md": "5028d7697597",
+          "ts": "a7bcfe1b0861",
+          "lean": "dcbba6d1fa29",
+          "lean_statement": "3574fd44fc93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-move-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9d7fc143461f6fe56f49672bdaa4faaf30b03744",
+        "evidence": "Moved from Annex D (appendix-surreals) to Vol 1 (mechanics-of-the-aether) with renamedFrom, full scope/caveat and 'What is not claimed' paragraphs preserved verbatim (0 U+2014), exact source kind and lean.validation preserved (8 leanok, 3 not_checked), 1 live sibling .lean file moved via git mv, and 83 superseded Annex D files retired to cat/cat-harness/fsh-guts (3e6836b535f)."
+      },
+      {
+        "field_hash": {
+          "md": "5028d7697597",
+          "ts": "a7bcfe1b0861",
+          "lean": "dcbba6d1fa29",
+          "lean_statement": "3574fd44fc93"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:axp1-tranche-a11-merge-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "9c270f03e6cc18ddce35459ae1020e1521cffadc",
+        "evidence": "Re-attested after clean merge reconciliation with #22350 on origin/main."
+      }
+    ]
+  }
+}

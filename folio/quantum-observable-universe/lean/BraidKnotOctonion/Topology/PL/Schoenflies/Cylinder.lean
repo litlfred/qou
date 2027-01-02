@@ -532,8 +532,9 @@ theorem isBallPair_cup [FiniteDimensional ℝ E] (he : φ e = 1) (hP : ∀ x ∈
         exact Or.inl this
       · exact Or.inr ⟨hlm ⟨hx.1, hx'.1⟩, hx.2⟩)
   convert g2 using 1
-  rw [cyl_union]
-  ext x; simp only [mem_union]; tauto
+  · rw [cyl_union]
+    ext x; simp only [mem_union]; tauto
+  · exact top_union
 
 /-- The reflection of the slab that exchanges the two levels. -/
 lemma exists_flip (he : φ e = 1) : ∃ R : E ≃ E, IsPLHomeo ℝ R ∧ (∀ x, φ (R x) = 1 - φ x) ∧ (∀ x, R (R x) = x) ∧

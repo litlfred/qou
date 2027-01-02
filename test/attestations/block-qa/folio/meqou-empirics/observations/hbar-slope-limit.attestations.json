@@ -1,0 +1,61 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-empirics/observations/hbar-slope-limit",
+    "path": "folio/meqou-empirics/observations/hbar-slope-limit"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "866ee32d3a03",
+          "ts": "0abf81c43ecf",
+          "lean": "076908043a9e",
+          "lean_statement": "d39f1a11847c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "d2a73b4e7754a34e9623a011b15fe62262bb0404",
+        "evidence": "The three items are the clauses of hbar_slope_statement: the limit for any sequence with a log asymptotic, the instance at the figure-eight knot, and the values 1, 5, 13 with the failure of the exact law on [2 pi/3, 2 pi]. The proof uses the same step length, the same substitution and the same contradiction 16875 = 10816."
+      },
+      {
+        "field_hash": {
+          "md": "866ee32d3a03",
+          "ts": "0abf81c43ecf",
+          "lean": "458b563b162d",
+          "lean_statement": "08c10212f111"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ec814d29816fcddb6202d21e240e83b96215edd",
+        "evidence": "The three items are the clauses of hbar_slope_statement: the limit for any sequence with a log asymptotic, the instance at the figure-eight knot, and the values 1, 5, 13 with the failure of the exact law on [2 pi/3, 2 pi]. The proof uses the same step length, the same substitution and the same contradiction 16875 = 10816."
+      },
+      {
+        "field_hash": {
+          "md": "866ee32d3a03",
+          "ts": "0abf81c43ecf",
+          "lean": "458b563b162d",
+          "lean_statement": "08c10212f111"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bond-share-thread-review-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "acf2267fcb7198cef265b6667c679de2b4b68183",
+        "evidence": "Independent review at f97a94f8325 by a thread that did not write the page. The three parts are the conjuncts of hbar_slope_statement. Algebra of the chord slope and of 5^4*3^3 = 16875 against 13^2*2^6 = 10816 checked by hand; the proof follows the Lean. Lean asks for a two-sided derivative at the ends of the interval; the written argument also covers one-sided ones. The reviewer compiled ChordLimit, ExactSlope and NoExactSlope, not the top-level file or FirstValues (the author reports that they compile)."
+      }
+    ]
+  }
+}

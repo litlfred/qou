@@ -200,9 +200,9 @@ def _main() -> int:
         else mp.mpf(str(sp.N(h2_coeff, 60)))
     )
     print(f"\nAt q_0 (numerical):")
-    print(f"  τ_M(β_Bor)|_{{q_0}} = {float(tau_num):.10f}")
-    print(f"  λ_p_target          = {float(LAM_P_TARGET):.10f}")
-    print(f"  difference          = {float(tau_num - LAM_P_TARGET):.6f}")
+    print(f"  τ_M(β_Bor)|_{{q_0}} = {mp.nstr(tau_num, 11)}")
+    print(f"  λ_p_target          = {mp.nstr(LAM_P_TARGET, 11)}")
+    print(f"  difference          = {mp.nstr(tau_num - LAM_P_TARGET, 7)}")
     w.add_data("tau_M_at_q0_numeric", fmt(tau_num))
     w.add_data("lambda_p_target_numeric", fmt(LAM_P_TARGET))
 
@@ -253,7 +253,7 @@ def _main() -> int:
             "shape: (3)->1, (2,1)->2, (1,1,1)->1"
         ),
     )
-    out = w.save()
+    out = w.save({"q0Anchor": "proton"})
     print(f"\nWitness emitted: {out.name}")
     return 0
 

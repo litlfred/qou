@@ -37,11 +37,12 @@ theorem hasDerivAt_cLiTwoExt_exp {θ : ℝ} (h0 : 0 < θ) (h2 : θ < 2 * π) :
       (Complex.I * Complex.exp ((θ : ℂ) * Complex.I)) θ := by
     have hlin : HasDerivAt (fun s : ℝ => ((s : ℂ) * Complex.I)) Complex.I θ := by
       simpa using (Complex.ofRealCLM.hasDerivAt (x := θ)).mul_const Complex.I
-    simpa [mul_comm] using (Complex.hasDerivAt_exp _).scomp θ hlin
+    simpa [mul_comm, Function.comp_def] using (Complex.hasDerivAt_exp _).scomp θ hlin
   have hout := QOU.MathlibExt.hasDerivAt_cLiTwoExt' hmem hz
   have := hout.scomp θ hinner
   -- `-(log(1-z)/z) * (I*z) = -(I * log(1-z))`
   convert this using 1
+  all_goals try (funext s; rfl)
   rw [smul_eq_mul]
   field_simp
 

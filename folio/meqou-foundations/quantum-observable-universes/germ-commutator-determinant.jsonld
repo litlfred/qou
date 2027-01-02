@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-germ-commutator-determinant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:germ-commutator-determinant",
+  "kind": "proposition",
+  "title": "When two observations at a point disagree",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-germ-commutator-q-curvature",
+    "papers/meqou-foundations/blocks/def-probe-increment",
+    "papers/meqou-foundations/blocks/rem-two-observer-parallelogram",
+    "papers/meqou-foundations/blocks/rem-observation-photon-probe"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-germ-commutator-determinant"
+  ],
+  "tags": [
+    "observation",
+    "q-connection",
+    "curvature",
+    "fermion",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.HeckeH3Model.germ_commutator_determinant",
+  "text": "germ-commutator-determinant.md",
+  "provenance": "authored"
+}

@@ -64,5 +64,13 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "q0AnchorReason": "reads Q_MP (proton pin) for display"
+ "q0AnchorReason": "reads Q_MP (proton pin) for display",
+ "scriptFile": "all_bonds_test.py",
+ "scriptHash": "1508612b75f2",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T10:50:42.053324+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

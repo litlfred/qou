@@ -1,33 +1,9 @@
-/-
-Copyright (c) 2026 Frederick Leitner. All rights reserved.
-Released under CC BY 4.0 as described in the repository LICENSE.
--/
-import Mathlib.Algebra.Polynomial.Eval.Degree
-import Mathlib.Analysis.Analytic.IsolatedZeros
-import Mathlib.Analysis.Calculus.DSlope
-import Mathlib.Analysis.Complex.CauchyIntegral
-import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
-import Mathlib.Analysis.SpecialFunctions.ExpDeriv
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import MathlibContrib.ComplexGeometry.LineResidue.SinhAddInt
 
 /-!
-# Residues along horizontal lines
+# `QOU.Transcendental.MathlibExt.LineResidue.SinhAddInt` (import shim)
 
-Archimedean step: T3 `sinh_add_int`
+This module moved to `MathlibContrib.ComplexGeometry.LineResidue.SinhAddInt` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.LineResidue.SinhAddInt` lines keep working.
 -/
-
-set_option autoImplicit false
-
-open MeasureTheory Set Filter Topology Polynomial Asymptotics
-open scoped Real
-
-namespace Complex.LineResidue
-
-/-- `sinh (iπm + u) = (-1)ᵐ sinh u`. -/
-theorem sinh_add_int (m : ℤ) (u : ℂ) : sinh (m * π * I + u) = (-1) ^ m * sinh u := by
-  have h1 : sinh (m * π * I) = 0 := by rw [sinh_mul_I]; simp [sin_int_mul_pi]
-  have h2 : cosh (m * π * I) = (-1) ^ m := by rw [cosh_mul_I]; have := congrArg ofReal (Real.cos_add_int_mul_pi 0 m); push_cast at this; simpa using this
-  rw [sinh_add, h1, h2]; ring
-
-end Complex.LineResidue

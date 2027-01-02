@@ -5,6 +5,9 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -96,7 +99,7 @@ def aug (f : ProfSeries k ι) : k := f 0
 def seriesScale (r : k) (f : ProfSeries k ι) : ProfSeries k ι := fun I => r * f I
 
 /-- Cauchy multiplication `(f · g)_I = ∑_{A+B=I} f_A g_B` on `ProfSeries k ι`. -/
-def seriesMul (f g : ProfSeries k ι) : ProfSeries k ι :=
+noncomputable def seriesMul (f g : ProfSeries k ι) : ProfSeries k ι :=
   fun I => ∑ p ∈ Finset.antidiagonal I, f p.1 * g p.2
 
 /-- Unit formal power series `1` in `R ⊗̂_k R`. -/
@@ -104,12 +107,12 @@ noncomputable def series2One : ProfSeries2 k ι :=
   by classical exact fun p => if p.1 = 0 ∧ p.2 = 0 then 1 else 0
 
 /-- Cauchy multiplication on `R ⊗̂_k R`. -/
-def series2Mul (F G : ProfSeries2 k ι) : ProfSeries2 k ι :=
+noncomputable def series2Mul (F G : ProfSeries2 k ι) : ProfSeries2 k ι :=
   fun p => ∑ a ∈ Finset.antidiagonal p.1, ∑ b ∈ Finset.antidiagonal p.2,
     F (a.1, b.1) * G (a.2, b.2)
 
 /-- Completed multiplication map `m_R : R ⊗̂_k R → R`, `(m_R F)_I = ∑_{A+B=I} F_{(A,B)}`. -/
-def seriesFoldMul (F : ProfSeries2 k ι) : ProfSeries k ι :=
+noncomputable def seriesFoldMul (F : ProfSeries2 k ι) : ProfSeries k ι :=
   fun I => ∑ p ∈ Finset.antidiagonal I, F p
 
 /-- Exterior tensor product `f ⊗̂ g` in `ProfSeries2 k ι`. -/

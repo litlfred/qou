@@ -46,10 +46,10 @@
  "scope": "scope-(a): cyclic-quantum-dilog unit machinery (the eps_m realization, R = c^2) implemented and verified vs CGZ printed Theorem 7.4 over 6 finite-field cases; 5-adic eps_m on the GSWZ 5_2 symbols is the next increment",
  "scriptFile": "cgz_cyclic_qdilog_unit_probe.py",
  "scriptHash": "6ec352501415",
- "scriptCommitSha": "unknown",
- "commitSha": "931a506b1e2c33d3013496e209fd75674b387432",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "commitSha": "c90c8785451c3b2e3633412c1566098e413cdb22",
  "engine": "python",
- "computedAt": "2026-12-22T18:55:41.164548+00:00",
+ "computedAt": "2027-01-02T13:35:06.360877+00:00",
  "durationMs": 0,
  "q0Anchor": "independent",
  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

@@ -38,7 +38,7 @@ variable {C} [MonoidalCategory C] [BraidedCategory C]
 
 /-- **Preparation**: a cup opens the probe strand, which meets `X` and runs its process. -/
 noncomputable def prepare (I : Intention C) (X : C) : X ⟶ (X ⊗ I.obj) ⊗ I.objᘁ :=
-  𝟙 X ⊗≫ X ◁ η_ I.obj I.objᘁ ⊗≫ ((meetingAut X I.obj ^ I.meetings).hom ≫ X ◁ I.proc) ▷ I.objᘁ
+  𝟙 X ⊗≫ X ◁ η_ I.obj I.objᘁ ⊗≫ ((meetingAut X I.obj ^ I.meetings).asIso.hom ≫ X ◁ I.proc) ▷ I.objᘁ
 
 /-- **Closing**: the twisted cap on the probe strand. -/
 noncomputable def close (X Y : C) : (X ⊗ Y) ⊗ Yᘁ ⟶ X :=
@@ -52,7 +52,7 @@ noncomputable def observe (I : Intention C) {X : C} (P : X ⟶ X) : X ⟶ X :=
 theorem observe_eq_interaction (I : Intention C) {X : C} (P : X ⟶ X) :
     observe I P = interaction I.meetings P I.proc := by
   rw [observe, interaction, ptrR, prepare, close, tensorHom_def']
-  generalize (meetingAut X I.obj ^ I.meetings).hom = m
+  generalize (meetingAut X I.obj ^ I.meetings).asIso.hom = m
   monoidal
 
 theorem observe_eq (I : Intention C) {X : C} (P : X ⟶ X) :
@@ -61,14 +61,14 @@ theorem observe_eq (I : Intention C) {X : C} (P : X ⟶ X) :
 
 /-- **Wrapping**: the flow of the pair for the chosen number of meetings, then the probe process. -/
 noncomputable def wrap (I : Intention C) (X : C) : X ⊗ I.obj ⟶ X ⊗ I.obj :=
-  (meetingAut X I.obj ^ I.meetings).hom ≫ X ◁ I.proc
+  (meetingAut X I.obj ^ I.meetings).asIso.hom ≫ X ◁ I.proc
 
 /-- The three-row form: the process, then the cup, then the wrapping, then the cap. -/
 theorem observe_eq_three_rows (I : Intention C) {X : C} (P : X ⟶ X) :
     observe I P = P ≫ (𝟙 X ⊗≫ X ◁ η_ I.obj I.objᘁ ⊗≫ 𝟙 ((X ⊗ I.obj) ⊗ I.objᘁ)) ≫
       wrap I X ▷ I.objᘁ ≫ close X I.obj := by
   rw [observe_eq, probe, ← observe_eq_interaction, observe, prepare, wrap]
-  generalize (meetingAut X I.obj ^ I.meetings).hom = m
+  generalize (meetingAut X I.obj ^ I.meetings).asIso.hom = m
   monoidal
 
 /-- Two observations of the same whole can be made in either order. -/
@@ -80,7 +80,7 @@ theorem observe_comm (I J : Intention C) {X : C} (P : X ⟶ X) :
 /-- The empty intention leaves the process as it is. -/
 theorem observe_empty (n : ℤ) {X : C} (P : X ⟶ X) :
     observe ⟨𝟙_ C, 𝟙 _, n⟩ P = P := by
-  have h1 : meetingAut X (𝟙_ C) = 1 := Iso.ext (meeting_vacuum X)
+  have h1 : meetingAut X (𝟙_ C) = 1 := Aut.ext (Iso.ext (meeting_vacuum X))
   have h2 : ptrR (𝟙 (X ⊗ 𝟙_ C)) = 𝟙 X := by
     rw [ptrR_id, dimR_tensorUnit]; monoidal
   rw [observe_eq, probe, interaction, h1, one_zpow, id_tensorHom_id]

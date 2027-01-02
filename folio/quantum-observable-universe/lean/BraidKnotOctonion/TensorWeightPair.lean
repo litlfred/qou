@@ -4,6 +4,8 @@ import BraidKnotOctonion.GlSubmodule
 import BraidKnotOctonion.GlCasimir
 import MathlibExt.QuantumCasimir.QuasiR
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The two actions on `(A^{r+1})^{⊗(n+1)}`
 

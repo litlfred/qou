@@ -1,4 +1,5 @@
 {
+ "scriptFile": "ladder_scale_probe.py",
  "results": {
   "all": {
    "K1_fcc": {

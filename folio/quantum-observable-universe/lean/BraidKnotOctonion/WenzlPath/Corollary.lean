@@ -206,7 +206,7 @@ theorem isUnit_coeff_sub {T U : Tab (n + 1)} {S : Tab n} (h : Restricts T S) (h'
     linear_combination Ring.inverse (1 + q ^ 2) * q * Ring.inverse (num q qi (dist U n)) * e1
       - Ring.inverse (1 + q ^ 2) * q * Ring.inverse (num q qi (dist T n)) * e2
   rw [h2]
-  exact ((((isUnit_two hN).ringInverse).mul (isUnit_of_mul_eq_one q qi hqi)).mul
+  exact ((((isUnit_two hN).ringInverse).mul (IsUnit.of_mul_eq_one (a := q) qi hqi)).mul
     (hT.ringInverse.mul hU.ringInverse)).mul h1
 
 /-- **(d)** The idempotent of `T` from that of `T'`, as a spectral projection of the compressed
@@ -304,7 +304,7 @@ theorem regular_of_field {K : Type*} [CommRing K] (hK : IsField K) [CharZero K] 
         exact h3 (by simpa using h4)
       · exact h3 (hq m hm h2 h4)
   obtain ⟨b, hb⟩ := hK.mul_inv_cancel hne
-  exact isUnit_of_mul_eq_one _ b hb
+  exact IsUnit.of_mul_eq_one (a := _) b hb
 
 /-- **Wenzl 1988, Corollary 2.3, over a commutative ring.** Let `q` and `[1]_q, …, [n+2]_q` be units.
 There is an algebra isomorphism `e` from `H_{n+2}(q)` to the product of the algebras `End(R^{SYT(λ)})`,

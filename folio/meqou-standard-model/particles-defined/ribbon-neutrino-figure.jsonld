@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-neutrino",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-neutrino",
+  "kind": "diagram",
+  "title": "The neutrino",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-neutrino-knot"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-neutrino-figure.md",
+  "meta": {
+    "file": "figures/ribbon-neutrino.pdf",
+    "altFile": "figures/ribbon-neutrino.svg",
+    "generator": "simulators/braid_ribbons.html",
+    "provenance": "figures/ribbon-neutrino.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

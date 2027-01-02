@@ -61,8 +61,10 @@
   "q0Anchor": "independent",
   "q0AnchorReason": "exact integer counts over the SU(5) states; reads no q0",
   "engine": "python",
-  "computedAt": "2026-12-27T11:20:40.669539+00:00",
+  "computedAt": "2027-01-02T10:23:16.011631+00:00",
   "scriptFile": "f18_higgs_doublet_count_probe.py",
-  "scriptHash": "8ec6a741a646",
-  "commitSha": "464bb4c16c505c1246d1d39fb170de4925d6afac"
+  "scriptHash": "b51f0f8be259",
+  "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
+  "durationMs": 0
 }

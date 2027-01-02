@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/quantum-schur-weyl-duality",
+    "path": "folio/meqou-foundations/quantum-observable-universes/quantum-schur-weyl-duality"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6e65836d8b85",
+          "ts": "c65f33b19c1e",
+          "lean": "2af775a85929",
+          "lean_statement": "99625149385d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T11:26:38.954Z",
+        "reviewed_sha": "c6d3c193ccc39eddccdfc47215048886a5d32805",
+        "evidence": "Read statement against quantum_schur_weyl_duality clause by clause: commutants (1), decomposition equivariant for both actions (2), M_lambda = 0 iff more than N rows (3), simple and pairwise non-isomorphic (4). Lean is for n = m+1 >= 1 over any field, the text over C; n = 0 is the scalars. The label lambda of V_lambda is the separate theorem mult_highestWeight (characteristic 0), cited in the block. Reviewed by the agent that wrote the proof."
+      },
+      {
+        "field_hash": {
+          "md": "6e65836d8b85",
+          "ts": "67d2d37eff41",
+          "lean": "1f35dc40493a",
+          "lean_statement": "94a5eede3ba6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s6-cold-independent-review-wave3-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "c942ae527a57a0b6578eb971eec39a9335621004",
+        "evidence": "Cold 3-round-trip review of prop:quantum-schur-weyl-duality (.md, prf:quantum-schur-weyl-duality, and BraidKnotOctonion/QuantumGLNotRootOfUnity.lean): QOU.SchurWeyl.QuantumGL.quantum_schur_weyl_duality proves over [Field K] for any nonzero NotRootOfUnity q (0 sorry) mutual centraliser / double-commutant duality between U_q(gl_d) and H_{m+1}(q) on V^{⊗(m+1)}, equivariant isotypic decomposition ⊕_λ M_λ ⊗ S_λ, vanishing iff ℓ(λ) > d, simplicity and pairwise non-isomorphism of nonzero M_λ, and principal-specialisation character s_λ(1, q^2, ..., q^{2(d-1)})."
+      },
+      {
+        "field_hash": {
+          "md": "eabd8f11396b",
+          "ts": "7a20f716b713",
+          "lean": "54efe58e1f68",
+          "lean_statement": "1962d6bb13b0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "ceaf059e027cf03724e1d3da00d267866dd8a509",
+        "notes": "Items 1 and 3 agree clause by clause with QuantumSchurWeyl.schur_weyl_and_loop_value (every commutative ring, unit q, N letters, n >= 1 strands): crossing matrix, coaction, rank by standard tableaux, change of ring, kernel ideal, faithfulness, loop-value form, traces, membership of a crossing. Item 2 is not in that theorem; it is the proof block's quantum_schur_weyl_duality, for the image of U_q(gl_N) and not the abstract algebra, as the author note says. Short proof of items 1 and 3 read, no gap found. SchurWeylTableaux, OqSLCrossingKernel and QuantumSchurWeyl built from source at 77108541888f, standard axioms; Mathlib contribution library one pin behind main. Du 1995, Du-Parshall-Scott 1998 and Haerterich 1999 not read by the reviewer."
+      }
+    ]
+  }
+}

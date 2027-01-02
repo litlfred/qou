@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prop-bond-layer-and-point-response",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bond-layer-and-point-response",
+  "kind": "proposition",
+  "title": "The response summed over a layer of the lattice",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-bond-fall-off-along-a-line",
+    "papers/meqou-empirics/blocks/conj-folded-yukawa-shell-term"
+  ],
+  "proofs": [
+    "papers/meqou-empirics/blocks/prf-bond-layer-and-point-response"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "shell-structure",
+    "fcc",
+    "provable"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2BondWallResponse.bond_layer_response",
+  "text": "bond-layer-and-point-response.md",
+  "provenance": "authored"
+}

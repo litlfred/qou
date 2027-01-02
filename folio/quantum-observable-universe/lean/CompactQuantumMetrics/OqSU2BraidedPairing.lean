@@ -1,6 +1,8 @@
 import CompactQuantumMetrics.OqSU2FrameCoaction
 import CompactQuantumMetrics.OqSU2PeterWeylPerfect
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Haar pairing of the braided product is nondegenerate
 

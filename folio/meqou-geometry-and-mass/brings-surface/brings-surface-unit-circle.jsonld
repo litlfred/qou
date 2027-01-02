@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/ex-brings-surface",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:brings-surface",
+  "kind": "example",
+  "title": "Bring's surface unit circle bundle",
+  "uses": [
+    "papers/meqou-foundations/blocks/ex-c-quantum-observable-universe"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-brings-surface",
+  "tags": [
+    "brings-surface",
+    "cr-geometry"
+  ],
+  "text": "brings-surface-unit-circle.md",
+  "provenance": "authored"
+}

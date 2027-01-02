@@ -68,5 +68,13 @@
    ],
    "sympy_solve_complete": false
   }
- ]
+ ],
+ "scriptFile": "borromean_general_factorisation_probe.py",
+ "scriptHash": "89d86e9b96e5",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:38.966026+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

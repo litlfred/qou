@@ -72,7 +72,6 @@ omit [Module R[X] M] [IsScalarTower R R[X] M] in
 theorem line_induction {P : R[X] ⊗[R] M → Prop} (h : ∀ n m, P ((X ^ n : R[X]) ⊗ₜ m)) (h0 : P 0)
     (hadd : ∀ z z', P z → P z' → P (z + z')) (z : R[X] ⊗[R] M) : P z := by
   induction z with
-  | zero => exact h0
   | add z z' hz hz' => exact hadd z z' hz hz'
   | tmul p m =>
     induction p using Polynomial.induction_on' with
@@ -151,8 +150,9 @@ theorem ext_omega_eq_zero_line [Module.Projective R[X] L] (M : Type u) [AddCommG
     (x : Ext (ModuleCat.of L M) (ModuleCat.of L (Omega R[X] L)) (i + 2)) : x = 0 := by
   let π : (M →₀ L) →ₗ[L] M := Finsupp.linearCombination L id
   have hπ : Function.Surjective π := Finsupp.linearCombination_id_surjective L M
-  let S : ShortComplex (ModuleCat.{u} L) := ShortComplex.mk (ModuleCat.ofHom (LinearMap.ker π).subtype)
-    (ModuleCat.ofHom π) (ModuleCat.hom_ext (LinearMap.ext fun y => y.2))
+  let S : ShortComplex (ModuleCat.{u} L) := ShortComplex.mk (X₁ := ModuleCat.of L (LinearMap.ker π))
+    (X₂ := ModuleCat.of L (M →₀ L)) (X₃ := ModuleCat.of L M) (ModuleCat.ofHom (LinearMap.ker π).subtype)
+    (ModuleCat.ofHom π) (ModuleCat.hom_ext (LinearMap.ext fun y : LinearMap.ker π => y.2))
   have hS : S.ShortExact :=
     { exact := (ShortComplex.moduleCat_exact_iff S).2 fun y hy => ⟨⟨y, hy⟩, rfl⟩
       mono_f := (ModuleCat.mono_iff_injective _).2 Subtype.val_injective

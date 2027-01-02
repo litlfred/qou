@@ -24,11 +24,11 @@ variable (K : Type u) [SurrealField K]
 
 /-- Surreal exponential via standard-part projection (`ofReal (Real.exp (st x))`). -/
 noncomputable def surrealExp {K : Type u} [SurrealField K] (x : K) : K :=
-  SurrealField.ofReal (Real.exp (standardPart x))
+  SurrealField.ofReal (K := K) (Real.exp (standardPart x))
 
 /-- Surreal logarithm via standard-part projection (`ofReal (Real.log (st x))`). -/
 noncomputable def surrealLog {K : Type u} [SurrealField K] (x : K) : K :=
-  SurrealField.ofReal (Real.log (standardPart x))
+  SurrealField.ofReal (K := K) (Real.log (standardPart x))
 
 /-- Punctured-neighbourhood real-analytic limit at `x : ℝ`. -/
 noncomputable def classicalLimit (f : ℝ → ℝ) (x : ℝ) : ℝ :=

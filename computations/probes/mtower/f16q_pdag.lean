@@ -75,7 +75,7 @@ theorem pdag_of_adjoint (X : Matrix (Fin n) (Fin n) ℂ) (β : ℂ) (hβ : β �
     (β⁻¹ • cbar X) * X = 1 ∧ X * (β⁻¹ • cbar X) = 1 := by
   have h1 : (β⁻¹ • cbar X) * X = 1 := by
     rw [Matrix.smul_mul, h, smul_smul, inv_mul_cancel₀ hβ, one_smul]
-  exact ⟨h1, Matrix.mul_eq_one_comm.mp h1⟩
+  exact ⟨h1, mul_eq_one_comm.mp h1⟩
 
 /-- L1: a cap in a ≤ 1-dimensional space S that also contains cbar X is λ·cbar X, λ ≠ 0
 (for n ≥ 1; for n = 0 every statement about 0×0 matrices is trivial). -/
@@ -135,10 +135,10 @@ theorem lam_real (E X : Matrix (Fin n) (Fin n) ℂ) (hn : 0 < n)
 /-- L3: two solutions with E' = μ·E (μ ≠ 0) have X' = μ⁻¹·X (cups are forced by caps). -/
 theorem unique_up_to_scalar (E X E' X' : Matrix (Fin n) (Fin n) ℂ) (hXE : X * E = 1)
     (hE'X' : E' * X' = 1) (μ : ℂ) (hμ : μ ≠ 0) (h : E' = μ • E) : X' = μ⁻¹ • X := by
-  have hEX : E * X = 1 := Matrix.mul_eq_one_comm.mp hXE
+  have hEX : E * X = 1 := mul_eq_one_comm.mp hXE
   have key : E' * (μ⁻¹ • X) = 1 := by
     rw [h, Matrix.smul_mul, Matrix.mul_smul, hEX, smul_smul, mul_inv_cancel₀ hμ, one_smul]
-  have hX'E' : X' * E' = 1 := Matrix.mul_eq_one_comm.mp hE'X'
+  have hX'E' : X' * E' = 1 := mul_eq_one_comm.mp hE'X'
   calc X' = X' * (E' * (μ⁻¹ • X)) := by rw [key, Matrix.mul_one]
     _ = (X' * E') * (μ⁻¹ • X) := by rw [Matrix.mul_assoc]
     _ = μ⁻¹ • X := by rw [hX'E', Matrix.one_mul]

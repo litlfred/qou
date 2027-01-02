@@ -180,7 +180,7 @@ theorem F_Phi (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q) (n m : ℕ)
     {u : A} (hu : ρ.K * u = qp q (-(m : ℤ)) • u) :
     ρ.F ^ m * ((hq q ^ (2 * m) • (Gel q ρ.cas n m * ρ.E ^ m)) * u) = u := by
   have hKi : ρ.swap.K * u = qp q (m : ℤ) • u := by
-    have := ρ.Ki_of_K hu; simpa using this
+    have := ρ.Ki_of_K hu; rw [neg_neg] at this; exact this
   have hGF : Commute (Gel q ρ.cas n m) ρ.F := Gel_comm ρ n m ρ.F (ρ.cas_F hEF)
   have hS := EkFk_weight ρ.swap (ρ.swap_EFrel hEF) hKi m
   have hI := Gel_inv_weight ρ.swap (ρ.swap_EFrel hEF) hg n m hnil

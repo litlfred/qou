@@ -1,0 +1,117 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-annexes/appendix-standard-model/strange-ratio-from-kaon-pion-core",
+    "path": "folio/meqou-annexes/appendix-standard-model/strange-ratio-from-kaon-pion-core"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6ca54f41c251",
+          "ts": "7a93a1b62b3b",
+          "lean": "2e1a9d8fde16"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-r2-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T08:13:48.681394Z",
+        "reviewed_sha": "1c18ea7db9c3114a406d00f79b09286716c51be9",
+        "evidence": "Mathematics of items 1-3 is correct and formalised in QOU/StandardModel/StrangeRatioFromKaonPionCore.lean (gmor_n40_strange_law :64, gmor_n40_strange_law_of_regular :71, gmor_n40charged_strange_law :83, n40_p7_incompatible(_q) :89/:96, obstruction_at_one :103), and the proof block explains each linear combination. But lean.ref names only gmor_n40_strange_law_of_regular, the regular-B half of item 1; items 1 (B(...)=0 form), 2 and 3 are not stated by the referenced declaration (same defect as the 2026-12-25 maximal-torus fail). Needs a bundle theorem. Compiled exit 0 (validation field still not_checked); axioms propext, Classical.choice, Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "6ca54f41c251",
+          "ts": "3cc97d8c892d",
+          "lean": "2e1a9d8fde16"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix22-review-v4-2026-12-26",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-26T11:56:49.579701Z",
+        "reviewed_sha": "103fdbcbfbb20fa864e34ef7da36d8e6fb2716c5",
+        "evidence": "lean.ref now folio/quantum-observable-universe/lean/QOU/StandardModel/StrangeRatioFromKaonPionCore.lean:126 strange_ratio_from_kaon_pion_core, recompiled (exit 0), axioms [propext, Classical.choice, Quot.sound]; block witness strange-ratio-from-kaon-pion-core.lean compiles too. Bundle states all three items of the md: item 1 B(2m_s-(2r-1)(m_u+m_d))=0 and, for IsLeftRegular B, 2m_s=(2r-1)(m_u+m_d); item 2 charged-pair law with the (m_d-m_u) term; item 3 B(m_u+m_d)(3[3]^2-2r+1)=0 and the value 4 at q=1. GMOR hypotheses hP,hPp,hKp,hK0 match the md; r=[3]_q[4]_q by core. The r2 fail (ref named only half of item 1) is resolved. Proof explains each linear combination. The 'm_s/m-hat' form in md item 1 is the stated restatement where 2 is invertible; not separately in the bundle (it is gmor_isospin_quark_ratio_iff over a field)."
+      },
+      {
+        "field_hash": {
+          "md": "64b6057cfdd7",
+          "ts": "cf9fa3a21d0f",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:24:26.503Z",
+        "reviewed_sha": "276af9ab3056ce19f7c6b32187aa386040dff89b",
+        "notes": "Independent agent review 2026-12-18 (not an author). Items 1-3 match gmor_n40_strange_law(+_of_regular, IsLeftRegular B = B non-zero-divisor), gmor_n40charged_strange_law, n40_p7_incompatible(_q)/obstruction_at_one in QOU/StandardModel/StrangeRatioFromKaonPionCore.lean. Hypotheses stated: LO GMOR flagged external, N40 Selected row named, core=QCD-ratio identification named, isospin-averaged vs charged reading, B regular only for the cancelled form; q*qinv=1 not needed (polynomial identities). All three linear_combination certificates re-derived with an independent sympy script; q=1 obstruction 27-23=4; witness (B=1,mu=md=1,ms=23, core 12) checked; field form (1+x)/2=r <=> x=2r-1. No empirical values in the proof (toy integers in the non-vacuity witness only). Minor fix applied by reviewer: closing remark claimed the retired postulate 'cannot hold ... unless B(m_u+m_d)=0' without the needed condition; added 'whenever 3[3]_q^2-2[3]_q[4]_q+1 is not a zero divisor (at q=1 it is 4)'. Scheme caveat (LO meson scheme, not MSbar) is honest. Lean NOT compiled: no Lean toolchain in the review container; validation stays not_checked."
+      },
+      {
+        "field_hash": {
+          "md": "075b1951bbb6",
+          "ts": "e8157497cc1b",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rt3-splits",
+          "version": "v1"
+        },
+        "reviewed_tree": "976c8e43525881fa4bf5c16d6186a5b906b989ce",
+        "evidence": "Link repointed to prop:kaplan-manohar-ellipse-chain only; statement, proof and Lean unchanged."
+      },
+      {
+        "field_hash": {
+          "md": "5b0983a47e61",
+          "ts": "f6732fad7371",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:01:00.000Z",
+        "reviewed_tree": "c60582c3ae135b3a5072c393ef40ee3f5f1ff5b5",
+        "evidence": "Verified narrative statement and Lean declaration remain in exact agreement after retired named-choice cross-volume anchor prefix migration (#meqou-foundations:named-choice-nXX -> #meqou-annexes:named-choice-nXX / local #named-choice-nXX); mathematical statement, .ts, and .lean are unchanged from origin/main."
+      },
+      {
+        "field_hash": {
+          "md": "90b0ca988001",
+          "ts": "f6732fad7371",
+          "lean": "2e1a9d8fde16",
+          "lean_statement": "8315443f46a1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:w9-fn-phase2-vol35-attestation-refresh-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-31T12:24:40.104289Z",
+        "reviewed_sha": "9bbca4d972b3124e5d5654a6da19ea6a2e26497c",
+        "evidence": "Verified 0 mathematical drift against Lean declaration: Phase 2B F/N retirement replaced only retired anchor 'whose (3,4) pair is the Selected row :refterm[N40]{#named-choice-n40}' with 'evaluated at the selected $(3, 4)$ fusion pair $\\sqrt{[3]_q[4]_q}$'; all GMOR equations and theorem conclusions are byte-identical.",
+        "carried_from": {
+          "reviewer": "agent:w6-fn-table-anchor-restamp-2026-12-31",
+          "reviewed_at": "2026-12-31T12:01:00.000Z",
+          "md": "5b0983a47e61"
+        }
+      }
+    ]
+  }
+}

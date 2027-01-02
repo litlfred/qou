@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/rem-feynman-weight-and-mass-readings",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:feynman-weight-and-mass-readings",
+  "kind": "remark",
+  "title": "Quantum-dimension weights and the mass reading of the Feynman–Markov identity",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/lem-feynman-markov-identification",
+    "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace",
+    "papers/meqou-geometry-and-mass/blocks/prop-categorical-mass-markov",
+    "papers/meqou-foundations/blocks/def-quantum-observable-universe"
+  ],
+  "interprets": "papers/meqou-geometry-and-mass/blocks/prop-feynman-categorical-trace",
+  "tags": [
+    "feynman",
+    "markov-trace",
+    "quantum-dimension",
+    "mass"
+  ],
+  "text": "feynman-weight-and-mass-readings.md",
+  "provenance": "authored"
+}

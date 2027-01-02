@@ -207,5 +207,12 @@
    "L4d": true,
    "K3_minus_1_q0": "5.424219e-05"
   }
- ]
+ ],
+ "scriptFile": "sequential_capture_locality_probe.py",
+ "scriptHash": "7cc236b1706d",
+ "scriptCommitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "commitSha": "3b101524864654bfeb8b67219855c7e9e80a4849",
+ "computedAt": "2027-01-02T13:53:58.681785+00:00",
+ "durationMs": 0,
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 
+
 /-!
 # A second strand grading (hypercharge) cannot separate `n ⊗ ν` from `p ⊗ e⁻`
 
@@ -279,7 +280,7 @@ theorem weight_transport {M : Type*} [AddCommGroup M] [Module R M] [NoZeroSMulDi
     simp only [LinearMap.comp_apply] at this
     rw [this, hv, map_smul]
   have h2 : (a - b) • X v = 0 := by rw [sub_smul, ← h1, ← hXv, sub_self]
-  rcases smul_eq_zero.mp h2 with h | h
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h2 with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h hne
 

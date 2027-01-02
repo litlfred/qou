@@ -1,0 +1,18 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prose-smc-lepton-universality",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:smc-lepton-universality",
+  "kind": "prose",
+  "title": "Lepton universality and lepton flavour violation",
+  "text": "smc-lepton-universality.md",
+  "provenance": "authored"
+}

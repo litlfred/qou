@@ -19,9 +19,13 @@
     "P3_strictly_between": true
   },
   "all_preregistered_pass": true,
-  "engine": "python",
-  "computedAt": "2026-12-22T23:35:55.974258+00:00",
   "scriptFile": "coulomb_cell_cstar_norm_probe.py",
-  "scriptHash": "904f3ca1bd19",
-  "commitSha": "d718e8408d9116c01b98a280f481d57e53843976"
+  "scriptHash": "acbf9c26ef13",
+  "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T02:46:56.231977+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

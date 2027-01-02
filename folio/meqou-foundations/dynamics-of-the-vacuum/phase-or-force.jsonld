@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-phase-or-force",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:phase-or-force",
+  "kind": "proposition",
+  "title": "A strand acts by a phase and a force",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-strand-force"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-phase-or-force"
+  ],
+  "tags": [
+    "braided-monoidal",
+    "force",
+    "phase",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:MathlibExt.ForceOfAStrand.phase_or_force",
+  "text": "phase-or-force.md",
+  "provenance": "authored"
+}

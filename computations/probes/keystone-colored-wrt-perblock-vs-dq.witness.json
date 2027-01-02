@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:20:45.118274+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2027-01-02T15:01:14.678554+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "dq_conjugation_symmetric",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "keystone-colored-wrt-perblock-vs-dq",
   "scriptFile": "keystone_colored_wrt_perblock_vs_dq.py",
   "scriptHash": "33b688e734fc",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptCommitSha": "4dec9bb4c856fe0682586350cfe75b80a02ee37e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

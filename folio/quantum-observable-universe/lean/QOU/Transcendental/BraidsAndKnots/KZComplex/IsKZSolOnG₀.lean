@@ -33,6 +33,7 @@ theorem isKZSolOn_G₀ (A B : R) (H : ℕ → R) (h0 : H 0 = 1) (hH : IsFormalGa
   have h2 : (z - 1) ≠ 0 := by rw [← neg_sub]; exact neg_ne_zero.2 h1
   unfold G₀
   convert h using 1
+  on_goal 1 => (funext u; try (congr 2; try first | rfl | simp [kzM0]))
   rw [cseries_kzM0 A B hz1, ← smul_mul_assoc]
   congr 1
   unfold kzΩ

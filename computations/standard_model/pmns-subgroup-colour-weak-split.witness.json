@@ -235,7 +235,7 @@
    "strand_block": "V"
   }
  ],
- "commitSha": "79e407c3643542b0ece520650a5932ed7c56a543",
+ "commitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
  "comparison_boundary_experimental": {
   "benchmarks": {
    "NuFIT60_sin2_theta12": {
@@ -257,13 +257,16 @@
   "owner_ruling": "#23 (comparison against external experimental datasets requires explicit citation and provenance; zero experimental values enter QOU predictions)",
   "role": "experimental_comparison_target_only"
  },
- "computedAt": "2026-12-25T10:51:14.883953+00:00",
- "engine": "python",
+ "computedAt": "2027-01-02T10:23:21.826287+00:00",
+ "durationMs": 0,
+ "engine": "sympy",
+ "engineVersion": "sympy 1.14.0",
  "preregistration": "docs/audits/2026-12-13-quark-ratio-and-pmns-resolution-preregistration.md#P1",
  "q0Anchor": "independent",
  "q0AnchorReason": "exact sympy over the S5 / Bring split; reads no q0",
+ "scriptCommitSha": "c2739a98e6bb50554efac09ba6f2a9d2eef44d16",
  "scriptFile": "pmns_subgroup_from_colour_weak_split_probe.py",
- "scriptHash": "1caf2e2d5fb7",
+ "scriptHash": "26e09bae749a",
  "verdict": {
   "V_strand_forces_klein": false,
   "W_strand_forces_klein": true,

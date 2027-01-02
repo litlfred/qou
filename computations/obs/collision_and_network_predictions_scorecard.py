@@ -17,6 +17,9 @@ Precision & anti-fit discipline:
 """
 
 from __future__ import annotations
+import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
+_ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
+from named_inputs import NI as _NI  # noqa: E402
 
 from fractions import Fraction
 import json
@@ -593,8 +596,8 @@ def main() -> int:
         # C12: Electroweak Cartan-weight network projection sin^2(theta_W)
         # Unification post-tau module trace boundary value: Tr(T_3^2) / Tr(Q^2) = 3/8 = 0.375
         sin2_tw_tree = three / mp.mpf(8)
-        # PDG 2024 MS-bar effective weak mixing angle at M_Z: 0.23122 +/- 0.00004
-        sin2_tw_mz_pdg = mp.mpf("0.23122")
+        # PDG 2024 MS-bar effective weak mixing angle at M_Z: 0.23129 +/- 0.00004
+        sin2_tw_mz_pdg = mp.mpf(_NI.str("SIN2_THETA_W_MSBAR_PDG2024"))
         sin2_tw_mz_unc = mp.mpf("0.00004")
         sin2_tw_rg_shift = sin2_tw_tree - sin2_tw_mz_pdg
 

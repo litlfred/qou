@@ -21,9 +21,12 @@
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "engine": "python",
-  "computedAt": "2026-12-22T10:13:09.753530+00:00",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T09:39:38.664912+00:00",
   "scriptFile": "honeycomb_zf1g.py",
-  "scriptHash": "90433c2958fa",
-  "commitSha": "11ee557d6c2fcde75cba1e5be1e4826b2fdbf22d"
+  "scriptHash": "5ce75ab1c95a",
+  "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+  "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

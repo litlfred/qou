@@ -58,6 +58,7 @@ theorem letter_rel (L : Bool) : (∀ {x y : R × R}, PillowRel x y → PillowRel
   · refine ⟨fun {x y} h => ?_, fun {x y} h => ?_, fun m n => ⟨m, n - m, ?_⟩, fun m n => ⟨m, n + m, ?_⟩⟩
     · have := PillowRel.linear 1 0 (-1) 1 h
       push_cast at this
+      change PillowRel (x.1, x.2 - x.1) (y.1, y.2 - y.1)
       simpa only [one_mul, zero_mul, add_zero, neg_mul, neg_add_eq_sub] using this
     · have := PillowRel.linear 1 0 1 1 h
       push_cast at this
@@ -68,9 +69,11 @@ theorem letter_rel (L : Bool) : (∀ {x y : R × R}, PillowRel x y → PillowRel
   · refine ⟨fun {x y} h => ?_, fun {x y} h => ?_, fun m n => ⟨m - n, n, ?_⟩, fun m n => ⟨m + n, n, ?_⟩⟩
     · have := PillowRel.linear 1 (-1) 0 1 h
       push_cast at this
+      change PillowRel (x.1 - x.2, x.2) (y.1 - y.2, y.2)
       simpa only [one_mul, zero_mul, zero_add, neg_mul, ← sub_eq_add_neg] using this
     · have := PillowRel.linear 1 1 0 1 h
       push_cast at this
+      change PillowRel (x.1 + x.2, x.2) (y.1 + y.2, y.2)
       simpa only [one_mul, zero_mul, zero_add] using this
     · exact Prod.ext (Int.cast_sub _ _).symm rfl
     · exact Prod.ext (Int.cast_add _ _).symm rfl

@@ -25,7 +25,7 @@ variable (hk : SmoothChart I k)
 include hk
 
 lemma mdiff_symm (z : R3) : MDifferentiableAt 𝓘(ℝ, R3) I k.symm z :=
-  hk.smooth_symm.contMDiffAt.mdifferentiableAt le_rfl
+  hk.smooth_symm.contMDiffAt.mdifferentiableAt one_ne_zero
 
 end SmoothChart
 

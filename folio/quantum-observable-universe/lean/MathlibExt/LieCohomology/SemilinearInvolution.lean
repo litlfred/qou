@@ -2,6 +2,7 @@ import Mathlib.Algebra.Star.SelfAdjoint
 import Mathlib.LinearAlgebra.Complex.Module
 import MathlibExt.LieCohomology.AlternatingInvariants
 import MathlibExt.LieCohomology.FormDescent
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Relative cohomology with respect to the fixed points of a semilinear involution
@@ -24,6 +25,8 @@ For `S = ℂ` and `θ X = -X^*` the subalgebra `K` is `𝔲(N)`; an indefinite H
 set_option autoImplicit false
 
 namespace LieCohomology
+
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
 
 open Function
 
@@ -256,7 +259,7 @@ theorem isSymmetricPair
     rw [mem_fixed, θ.lie, (θ.mem_antifixed hq).1 hx, (θ.mem_antifixed hq).1 hy, lie_neg, neg_lie,
       neg_neg]
   symm_K g x hx := by rw [mem_fixed, ← hT, (θ.mem_fixed hq).1 hx]
-  symm_P g x hx := by rw [mem_antifixed, ← hT, (θ.mem_antifixed hq).1 hx, LieHom.map_neg]
+  symm_P g x hx := by rw [mem_antifixed, ← hT, (θ.mem_antifixed hq).1 hx, map_neg]
 
 variable [LieModule.IsTrivial L M]
 

@@ -148,13 +148,16 @@
     ]
   },
   "provenance": {
-    "headSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd",
+    "headSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
     "producer": "computations/qbeta/qbeta_covariance_kernel_tilt_path_probe.py",
-    "elapsed_s": 13.715
+    "elapsed_s": 11.409
   },
-  "engine": "python",
-  "computedAt": "2026-12-22T19:01:16.554072+00:00",
   "scriptFile": "qbeta_covariance_kernel_tilt_path_probe.py",
-  "scriptHash": "f569e992eb76",
-  "commitSha": "ddb8fc9bc622871e6bb1e793ef7006e9be1aa0dd"
+  "scriptHash": "691009880beb",
+  "scriptCommitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "commitSha": "5a8c55e499e714e1b001e5e4e2db509210b9e523",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T12:20:13.442397+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

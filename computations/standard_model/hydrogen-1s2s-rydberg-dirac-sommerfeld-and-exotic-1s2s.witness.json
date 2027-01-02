@@ -1,0 +1,331 @@
+{
+  "engine": "python-flint",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:48:35.218276+00:00",
+  "commitSha": "de76d3277532aee16f8dd9f842d00df8f13301c3",
+  "assertions": [
+    {
+      "name": "sympy_all_eight_stage_t2_identities_zero_defect",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Exact SymPy verification of all 8 Stage-T2 ring identities in Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge.lean"
+    },
+    {
+      "name": "dirac_sommerfeld_cleared_equations_and_ordering_exact",
+      "computed": "0e-153",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-145",
+      "source": "Exact cleared 1S-2S and 2P3/2-2S squared equations + strict E_1S < E_2S < E_2P3/2 ordering"
+    },
+    {
+      "name": "li3_series_tail_bound_sub_1e175",
+      "computed": "7.36338309432e-237",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-175",
+      "source": "Deterministic 2500-term Li_3(q0^{-2}) upper tail bound (0 quadrature)"
+    },
+    {
+      "name": "fns_proton_radius_and_positronium_o4_monotonicity",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "Strict monotonicity dnu_FNS(0.8751 fm) < dnu_FNS(0.8453) < dnu_FNS(0.8414) < dnu_FNS(0.84075) < dnu_FNS(0.8376) and nu_Ps_O4 < nu_Ps_Bohr"
+    },
+    {
+      "name": "cross_certification_alpha_formc_vs_merged_witness_sub_1e80",
+      "computed": "3.22320493401e-84",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "Cross-certification of Form-C 1/alpha(0) against merged muonium-positronium-hfs-and-hydrogen-1s2s-bridge"
+    },
+    {
+      "name": "dual_engine_flint160_vs_mpmath150_parity_sub_1e140",
+      "computed": "5.40715e-146",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-140",
+      "source": "Independent FLINT arb (160 dps) vs mpmath (150 dps) across 23 quantities (worst=DH_isotope_total_1S2S_Hz)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 55,
+  "computation": "hydrogen-1s2s-rydberg-dirac-sommerfeld-and-exotic-1s2s",
+  "scriptFile": "hydrogen_1s2s_rydberg_exotic_qed_probe.py",
+  "scriptHash": "af5bef4fa75d",
+  "scriptCommitSha": "de76d3277532aee16f8dd9f842d00df8f13301c3",
+  "precisionMetadata": {
+    "compute_dps": 160,
+    "output_dps": 120,
+    "guard_digits": 40,
+    "truncation_bound": "1e-120"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/hydrogen_1s2s_rydberg_exotic_qed_probe.py",
+      "--write"
+    ],
+    "reproduce": "python3 -u computations/standard_model/hydrogen_1s2s_rydberg_exotic_qed_probe.py --write"
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281424018179896357448302113713825718367460865475264918359381182",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "leanModule": "folio/quantum-observable-universe/lean/QOU/StandardModel/Hydrogen1S2SRydbergDiracSommerfeldAndExotic1S2SBridge.lean",
+  "tier1_vs_tier2_boundary": {
+    "tier1_exact_analytic_derived": [
+      "Exact Dirac-Sommerfeld cleared equations for 1S_{1/2}, 2S_{1/2}=2P_{1/2} degeneracy, 2P_{3/2}, and O((Z alpha)^4) 3/4 + (11/64)(Z alpha)^2 expansion",
+      "Exact reduced-mass Bohr 1S-2S, Barker-Glover relativistic recoil, and 1/n^3 finite-nuclear-size -(7/6) c R_inf (alpha r_N / lamC)^2 f_r^3 scaling",
+      "Exact Positronium O(alpha^4) Breit-annihilation 1^3S_1 - 2^3S_1 shift -(719/1536) alpha^2 c R_inf",
+      "Native QOU Form-C 1/alpha(0) solved at 160/150 dps from proton-pinned q0 + merged QOU cloudy-bag r_p = 0.841433 fm and m_mu/m_e"
+    ],
+    "tier2_quarantined_multiloop_qed_and_experimental": [
+      "Point-nucleus multi-loop QED Lamb/recoil shifts: H (-7 126 812.30 kHz), D-H (-4 504.92 kHz), Muonium (-7 049.0 MHz), Positronium O(a^5,a^6) (-1 513.1 MHz)",
+      "SI-calibrated electron mass m_e (CODATA 2022) and CREMA deuteron radius r_d = 2.12778 fm",
+      "Experimental optical 1S-2S benchmarks (Parthey 2011/Matveev 2013, Parthey 2010, Meyer 2000, Fee 1993) strictly isolated in comparison_boundary_experimental"
+    ]
+  },
+  "symbolic_stage_t2_verification": {
+    "dirac_sommerfeld_1S_2S_sq_gap": "0",
+    "dirac_sommerfeld_2P32_2S_fs_gap": "0",
+    "dirac_sommerfeld_o4_1S2S_cleared": "0",
+    "dirac_sommerfeld_o4_fs_cleared": "0",
+    "fns_r2_minus_r1_difference": "0",
+    "positronium_o4_coeff_minus_719_over_1536": "0",
+    "rydberg_alpha_minus2_elasticity": "0",
+    "dh_isotope_fns_difference": "0"
+  },
+  "pillar1_dirac_sommerfeld_and_rydberg_at_qou_formc": {
+    "alpha0_inv_FormC_120dps": "137.035999173695760684870828881654900936967455230097130529063728614693573600186237489096776795065991839555929370980805792",
+    "R_inf_FormC_m_inv_120dps": "10973731.5686622084703417879494049711571940860689237689890319092978369572795718581378127683024116751171390066391478813076",
+    "cR_inf_FormC_Hz_120dps": "3289841960401439.24903218470946689594063431944566621411984605112883159550608384053876219255316448341126454072802846236270",
+    "lambda_bar_C_fm_120dps": "386.159267435237547668745955938093598464414292616176641916854472855194172175534627629522018869567576593749934386876126696",
+    "DS_f1S_120dps": "0.999973373968301856785125812314257344635226483468471689695840802505523269893905668027173007982233351085040255893315435297",
+    "DS_f2S_120dps": "0.999993343469920767848420255984583983243862564295863888615991129798276709207906343137034101227586213702816190080546883474",
+    "DS_f2P32_120dps": "0.999993343558539553236920041335669553657418047469640290695312431755699543937266800598103041448617666459672600911570055916",
+    "DS_cleared_1S2S_residual": "0e-153",
+    "DS_cleared_FS_residual": "0e-153",
+    "cross_cert_alpha_formc_vs_merged": "3.22320493401e-84"
+  },
+  "pillar2_four_system_optical_1s2s_ladder": {
+    "hydrogen_1S2S": {
+      "Bohr_Hz": "2466038423799832.59",
+      "Dirac_Sommerfeld_Hz": "2466068518723510.74",
+      "Barker_Glover_recoil_Hz": "22325962.0079545552",
+      "FNS_QOU_mid_rp_0p84143fm_Hz": "-968834.500120313816",
+      "FNS_QOU_GT_rp_0p83758fm_Hz": "-959986.844450405041",
+      "FNS_QOU_hbarq_rp_0p84528fm_Hz": "-977722.740898253132",
+      "FNS_CREMA_rp_0p84075fm_Hz": "-967261.568189124504",
+      "FNS_CODATA2014_rp_0p8751fm_Hz": "-1047913.77237409143",
+      "FNS_QOU_mid_minus_CREMA_Hz": "-1572.93193119",
+      "FNS_CODATA2014_minus_CREMA_Hz": "-80652.2041850",
+      "total_QOU_FormC_mid_rp_120dps": "2466061413268338.24753179182040988377642961399190783815018260086265664003656916196735731854445342720437408702882057188631",
+      "total_CODATA_Rinf_QOU_mid_rp_120dps": "2466061413154805.42534243700697147838264610645055746597080065768865125815704346952926128493006797082282106742398081954082"
+    },
+    "deuterium_hydrogen_isotope_shift_1S2S": {
+      "DS_plus_BG_diff_Hz": "671004071022.258546",
+      "FNS_D_CREMA_Hz": "-6200376.91520590077",
+      "FNS_D_minus_H_QOU_Hz": "-5231542.41508558696",
+      "total_DH_isotope_shift_120dps": "670994334559.843460177801459133324324725418684748333936245138836665428172105817828196746680831839935863750548504292523531"
+    },
+    "muonium_1S2S_zero_hadronic_radius": {
+      "Bohr_Hz": "2455505829624995.28",
+      "Dirac_Sommerfeld_Hz": "2455535796011496.25",
+      "Barker_Glover_recoil_Hz": "195730470.884207994",
+      "total_Muonium_1S2S_120dps": "2455528942741967.13073367702574970599577269517846452997673893199347663414692975677017520364087246745605499823114094377976"
+    },
+    "positronium_1_3S1_to_2_3S1": {
+      "Bohr_3_over_8_cR_Hz": "1233690735150539.72",
+      "O4_Breit_annihilation_minus_719_over_1536_Hz": "-82005573235.8212027",
+      "O4_total_Hz": "1233608729577303.90",
+      "total_Positronium_1S2S_120dps": "1233607216477303.89718437514608747050811790076406306553583453056972604644893822637802491694144033436039688866775629035491"
+    }
+  },
+  "dual_engine_cross_check_160_150_dps": {
+    "engine_1": "python-flint arb (160 dps)",
+    "engine_2": "mpmath (150 dps, scoped with mp.workdps)",
+    "quantities_checked": 23,
+    "max_relative_difference": "5.40715e-146",
+    "worst_quantity": "DH_isotope_total_1S2S_Hz",
+    "per_quantity_relative_differences": {
+      "alpha_inv_FormC": "1.56942e-150",
+      "cR_inf_FormC_Hz": "1.5369e-149",
+      "R_inf_FormC_m_inv": "3.50291e-151",
+      "lambda_bar_C_fm": "1.0835e-149",
+      "DS_f1S": "4.58253e-151",
+      "DS_f2S": "5.34617e-151",
+      "DS_f2P32": "0.0",
+      "H_Bohr_1S2S_Hz": "0.0",
+      "H_DS_1S2S_Hz": "3.24308e-147",
+      "H_BG_recoil_Hz": "2.42252e-147",
+      "H_FNS_QOU_mid_Hz": "4.538e-149",
+      "H_total_1S2S_QOU_FormC_Hz": "3.22202e-147",
+      "D_FNS_CREMA_Hz": "1.30192e-149",
+      "DH_FNS_diff_Hz": "2.62069e-149",
+      "DH_isotope_total_1S2S_Hz": "5.40715e-146",
+      "Mu_Bohr_1S2S_Hz": "1.79296e-149",
+      "Mu_DS_1S2S_Hz": "3.23794e-147",
+      "Mu_BG_recoil_Hz": "2.39871e-147",
+      "Mu_total_1S2S_Hz": "3.22562e-147",
+      "Ps_Bohr_1S2S_Hz": "3.20622e-150",
+      "Ps_O4_shift_Hz": "3.96799e-150",
+      "Ps_O4_total_Hz": "1.81233e-150",
+      "Ps_full_1S2S_Hz": "1.81233e-150"
+    }
+  },
+  "comparison_boundary_experimental": {
+    "experimental_inputs": {
+      "H_1S2S_Parthey2011_Matveev2013_Hz": {
+        "val": "2466061413187018",
+        "unc": "11",
+        "source": "Parthey et al. PRL 107, 203001 (2011); Matveev et al. PRL 110, 230801 (2013) [4.2e-15]"
+      },
+      "DH_isotope_1S2S_Parthey2010_Hz": {
+        "val": "670994334606",
+        "unc": "15",
+        "source": "Parthey et al. PRL 104, 233001 (2010)"
+      },
+      "Muonium_1S2S_Meyer2000_Hz": {
+        "val": "2455528941000000",
+        "unc": "9800000",
+        "source": "Meyer et al. PRL 84, 1136 (2000) [2 455 528 941.0 (9.8) MHz]"
+      },
+      "Positronium_1S2S_Fee1993_Hz": {
+        "val": "1233607216400000",
+        "unc": "3200000",
+        "source": "Fee et al. PRL 70, 1397 (1993) [1 233 607 216.4 (3.2) MHz]"
+      },
+      "R_inf_CODATA2022_m_inv": {
+        "val": "10973731.568157",
+        "unc": "0.000012",
+        "source": "CODATA 2022 (Mohr et al., RMP 97, 025002, 2025)"
+      },
+      "alpha_inv_CODATA2022": {
+        "val": "137.035999177",
+        "unc": "0.000000021",
+        "source": "CODATA 2022"
+      },
+      "r_p_CODATA2022_CREMA_fm": {
+        "val": "0.84075",
+        "unc": "0.00064",
+        "source": "CODATA 2022 / CREMA muonic hydrogen (Pohl et al.)"
+      },
+      "r_p_CODATA2014_preCREMA_fm": {
+        "val": "0.8751",
+        "unc": "0.0061",
+        "source": "CODATA 2014 (pre-CREMA proton-radius puzzle benchmark)"
+      }
+    },
+    "R_inf_FormC_vs_CODATA2022": {
+      "R_inf_FormC_m_inv": "10973731.5686622085",
+      "diff_m_inv": "0.000505208470342",
+      "rel_ppb": "0.0460379832698",
+      "cR_diff_kHz": "151.457689126"
+    },
+    "H_1S2S_QOU_FormC_and_QOU_rp_mid": {
+      "predicted_120dps": "2466061413268338.24753179182040988377642961399190783815018260086265664003656916196735731854445342720437408702882057188631",
+      "predicted_18sig": "2466061413268338.25",
+      "experimental_val": "2466061413187018",
+      "experimental_unc": "11",
+      "diff_Hz": "81320.2475318",
+      "rel_ppb": "0.0329757592803",
+      "rel_ppt": "32.9757592803",
+      "pull_sigma_vs_exp_unc": "7392.74977562"
+    },
+    "H_1S2S_QOU_FormC_and_QOU_rp_GT": {
+      "predicted_120dps": "2466061413277185.90320170059514539841472940167454139236854198587663642604850122473766608414536109105475099538255236436763",
+      "predicted_18sig": "2466061413277185.90",
+      "experimental_val": "2466061413187018",
+      "experimental_unc": "11",
+      "diff_Hz": "90167.9032017",
+      "rel_ppb": "0.0365635270555",
+      "rel_ppt": "36.5635270555",
+      "pull_sigma_vs_exp_unc": "8197.08210925"
+    },
+    "H_1S2S_QOU_FormC_and_QOU_rp_hbarq": {
+      "predicted_120dps": "2466061413259450.00675385250395838290557541165177467552254082662796338407161613460214527906526984892994059676883231437994",
+      "predicted_18sig": "2466061413259450.01",
+      "experimental_val": "2466061413187018",
+      "experimental_unc": "11",
+      "diff_Hz": "72432.0067539",
+      "rel_ppb": "0.0293715340447",
+      "rel_ppt": "29.3715340447",
+      "pull_sigma_vs_exp_unc": "6584.72788671"
+    },
+    "H_1S2S_CODATA_Rinf_QOU_rp_mid_isolation": {
+      "predicted_120dps": "2466061413154805.42534243700697147838264610645055746597080065768865125815704346952926128493006797082282106742398081954082",
+      "predicted_18sig": "2466061413154805.43",
+      "experimental_val": "2466061413187018",
+      "experimental_unc": "11",
+      "diff_Hz": "-32212.5746576",
+      "rel_ppb": "-0.0130623570384",
+      "rel_ppt": "-13.0623570384",
+      "pull_sigma_vs_exp_unc": "-2928.41587796"
+    },
+    "H_1S2S_CODATA_Rinf_CREMA_rp_isolation": {
+      "predicted_120dps": "2466061413156378.35727356078219744864495575215467921090552453705256039876856527038623058388909172894715541439684965253934",
+      "predicted_18sig": "2466061413156378.36",
+      "experimental_val": "2466061413187018",
+      "experimental_unc": "11",
+      "diff_Hz": "-30639.6427264",
+      "rel_ppb": "-0.0124245254245",
+      "rel_ppt": "-12.4245254245",
+      "pull_sigma_vs_exp_unc": "-2785.42206604"
+    },
+    "H_1S2S_CODATA_Rinf_CODATA2014_rp_puzzle": {
+      "predicted_120dps": "2466061413075726.15309195424484908699157439613900595938728219350002096110647698148146356976003043695309765651346807591267",
+      "predicted_18sig": "2466061413075726.15",
+      "experimental_val": "2466061413187018",
+      "experimental_unc": "11",
+      "diff_Hz": "-111291.846908",
+      "rel_ppb": "-0.0451293898493",
+      "rel_ppt": "-45.1293898493",
+      "pull_sigma_vs_exp_unc": "-10117.4406280"
+    },
+    "DH_isotope_1S2S_QOU": {
+      "predicted_120dps": "670994334559.843460177801459133324324725418684748333936245138836665428172105817828196746680831839935863750548504292523531",
+      "predicted_18sig": "670994334559.843460",
+      "experimental_val": "670994334606",
+      "experimental_unc": "15",
+      "diff_Hz": "-46.1565398222",
+      "rel_ppb": "-0.0687882705437",
+      "rel_ppt": "-68.7882705437",
+      "pull_sigma_vs_exp_unc": "-3.07710265481"
+    },
+    "Muonium_1S2S_QOU": {
+      "predicted_120dps": "2455528942741967.13073367702574970599577269517846452997673893199347663414692975677017520364087246745605499823114094377976",
+      "predicted_18sig": "2455528942741967.13",
+      "experimental_val": "2455528941000000",
+      "experimental_unc": "9800000",
+      "diff_Hz": "1741967.13073",
+      "rel_ppb": "0.709406067934",
+      "rel_ppt": "709.406067934",
+      "pull_sigma_vs_exp_unc": "0.177751748034"
+    },
+    "Positronium_1S2S_QOU": {
+      "predicted_120dps": "1233607216477303.89718437514608747050811790076406306553583453056972604644893822637802491694144033436039688866775629035491",
+      "predicted_18sig": "1233607216477303.90",
+      "experimental_val": "1233607216400000",
+      "experimental_unc": "3200000",
+      "diff_Hz": "77303.8971844",
+      "rel_ppb": "0.0626649197222",
+      "rel_ppt": "62.6649197222",
+      "pull_sigma_vs_exp_unc": "0.0241574678701"
+    }
+  }
+}

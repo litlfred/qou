@@ -1,4 +1,5 @@
 {
+ "scriptFile": "wlambda_covariance_epic_M1_telescoping_route.py",
  "probe": "m1_telescoping_route",
  "bean": [
   "qou-t6hc",

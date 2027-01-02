@@ -1,4 +1,4 @@
-import MathlibExt.Rado.Punctured
+import QOU.Transcendental.MathlibExt.Rado.Punctured
 import Mathlib.Topology.Algebra.Module.Basic
 import Mathlib.Topology.Order.LeftRightNhds
 

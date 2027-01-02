@@ -79,11 +79,11 @@ open QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
 
 section AlgebraicBridges
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- **Tree-level unknot vanishing (`vol = 0 ⟹ m_tree = 0`).** Any carrier with vanishing hyperbolic
 volume (instantiated by `ParticleKnots.Neutrino` and `Antineutrino` on `0₁`) has identically zero
-tree-level volume-channel mass over any field `K`. -/
+tree-level volume-channel mass over any commutative ring `K`. -/
 theorem unknot_vol_zero_implies_tree_mass_zero {me vol ρ ħ : K} (hvol : vol = 0) :
     ({} : Neutrino).volume = (0 : R_q) ∧
     ({} : Antineutrino).volume = (0 : R_q) ∧
@@ -94,61 +94,74 @@ theorem unknot_vol_zero_implies_tree_mass_zero {me vol ρ ħ : K} (hvol : vol = 
   ring
 
 /-- Habiro `k`-rung mass scale `ℏ_q^k m_e = (1 - q⁻¹)^k m_e`. -/
-def habiroMassLift (k : ℕ) (me q : K) : K :=
-  me * (1 - q⁻¹) ^ k
+noncomputable def habiroMassLift (k : ℕ) (me q : K) : K :=
+  me * (1 - Ring.inverse q) ^ k
 
-/-- Electroweak inverse-crossing `k`-power mass scale `α_v^k m_e` (`= m_e / N_v^k` for `α_v = 1 / N_v`). -/
+/-- Electroweak inverse-crossing `k`-power mass scale `α_v^k m_e` (`= m_e · N_v^{-k}` for `α_v = N_v⁻¹`). -/
 def ewCrossingMassLift (k : ℕ) (me αv : K) : K :=
   αv ^ k * me
 
-/-- Electron-anchored dimension-5 quadratic electroweak ratio `m_e³ / v_weak²`. -/
-def electronSeeSawRatio (me vew : K) : K :=
-  me ^ 3 / vew ^ 2
+/-- Electron-anchored dimension-5 quadratic electroweak ratio `m_e³ · (v_weak²)⁻¹`. -/
+noncomputable def electronSeeSawRatio (me vew : K) : K :=
+  me ^ 3 * Ring.inverse (vew ^ 2)
 
-/-- Equivalence `ewCrossingMassLift k me (1 / nv) = me / nv^k` (`α_v = 1 / N_v`). -/
+/-- Equivalence `ewCrossingMassLift k me (Ring.inverse nv) = me * Ring.inverse (nv ^ k)`. -/
 theorem ewCrossingMassLift_eq_div_nv_pow (k : ℕ) (me nv : K) :
-    ewCrossingMassLift k me (1 / nv) = me / nv ^ k := by
+    ewCrossingMassLift k me (Ring.inverse nv) = me * Ring.inverse (nv ^ k) := by
   unfold ewCrossingMassLift
-  rw [one_div, inv_pow, inv_mul_eq_div]
+  rw [Ring.inverse_pow, mul_comm]
 
-/-- **Weinberg dimension-5 bridge for `α_v³ m_e`.** At `α_v = m_p / v_weak`, the cubic
+/-- **Weinberg dimension-5 bridge for `α_v³ m_e`.** At `α_v = m_p · v_weak⁻¹`, the cubic
 Bring–Schwinger electroweak crossing scale `α_v³ m_e` equals `weinbergSeesawScale v_weak Λ_EWB`
-with composite UV scale `Λ_EWB = v_weak⁵ / (m_e m_p³)`. -/
+with composite UV scale `Λ_EWB = v_weak⁵ · (m_e m_p³)⁻¹`. -/
 theorem ewCrossingMassLift_three_eq_weinbergSeesaw {me mp vew : K}
-    (hmp : mp ≠ 0) (hvew : vew ≠ 0) (hme : me ≠ 0) :
-    ewCrossingMassLift 3 me (mp / vew) =
-      weinbergSeesawScale vew (vew ^ 5 / (me * mp ^ 3)) := by
-  have e1 := mul_inv_cancel₀ hmp
-  have e2 := mul_inv_cancel₀ hvew
-  have e3 := mul_inv_cancel₀ hme
+    (hmp : IsUnit mp) (hvew : IsUnit vew) (hme : IsUnit me) :
+    ewCrossingMassLift 3 me (mp * Ring.inverse vew) =
+      weinbergSeesawScale vew (vew ^ 5 * Ring.inverse (me * mp ^ 3)) := by
+  have e2 := Ring.mul_inverse_cancel vew hvew
+  have hmemp : IsUnit (me * mp ^ 3) := hme.mul (hmp.pow 3)
+  have hinv_inv : Ring.inverse (vew ^ 5 * Ring.inverse (me * mp ^ 3)) =
+      me * mp ^ 3 * Ring.inverse vew ^ 5 := by
+    have hu : IsUnit (vew ^ 5 * Ring.inverse (me * mp ^ 3)) :=
+      (hvew.pow 5).mul hmemp.ringInverse
+    have hc := Ring.mul_inverse_cancel _ hu
+    have hmul : (vew ^ 5 * Ring.inverse (me * mp ^ 3)) * (me * mp ^ 3 * Ring.inverse vew ^ 5) = 1 := by
+      have hm := Ring.mul_inverse_cancel _ hmemp
+      have hv5 := Ring.mul_inverse_cancel _ (hvew.pow 5)
+      rw [← Ring.inverse_pow] at hv5
+      linear_combination (vew ^ 5 * Ring.inverse vew ^ 5) * hm + hv5
+    linear_combination (-Ring.inverse (vew ^ 5 * Ring.inverse (me * mp ^ 3))) * hmul
+      + (me * mp ^ 3 * Ring.inverse vew ^ 5) * hc
   unfold ewCrossingMassLift weinbergSeesawScale
-  simp only [Ring.inverse_eq_inv', div_eq_mul_inv, mul_inv, inv_inv, mul_pow, ← inv_pow]
-  linear_combination (-mp^3*me*vew⁻¹^3*(vew*vew⁻¹ + 1)) * e2
+  rw [hinv_inv, mul_pow]
+  linear_combination (-mp ^ 3 * me * Ring.inverse vew ^ 3 * (vew * Ring.inverse vew + 1)) * e2
 
-/-- **Exact Sweedler-over-Habiro amplification law.** Over any field `K` (`q ≠ 0`),
+/-- **Exact Sweedler-over-Habiro amplification law.** Over any commutative ring `K` (`IsUnit q`),
 `sweedlerMassLift k me q = habiroMassLift k me q * (q * (q + 1))^k`, isolating the exact factor
 `[q(q + 1)]^k` (`≈ 27,234` at `k = 12, q = q₀`) separating `(q² - 1)^k m_e` from `ℏ_q^k m_e`. -/
-theorem sweedlerMassLift_eq_habiro_mul_factor (k : ℕ) (me q : K) (hq : q ≠ 0) :
+theorem sweedlerMassLift_eq_habiro_mul_factor (k : ℕ) (me q : K) (hq : IsUnit q) :
     sweedlerMassLift k me q = habiroMassLift k me q * (q * (q + 1)) ^ k := by
-  rw [(sweedlerMassLift_eq k me q hq.isUnit).1]
+  rw [(sweedlerMassLift_eq k me q hq).1]
   unfold habiroMassLift
-  have hstep : q ^ 2 - 1 = (1 - q⁻¹) * (q * (q + 1)) := by
-    linear_combination (q + 1) * mul_inv_cancel₀ hq
+  have hstep : q ^ 2 - 1 = (1 - Ring.inverse q) * (q * (q + 1)) := by
+    linear_combination (q + 1) * Ring.mul_inverse_cancel q hq
   rw [hstep, mul_pow]
   ring
 
-/-- **Exact suppression factor of `m_e³ / v_weak²` relative to `α_v³ m_e`.** For `m_p ≠ 0` and
-`v_weak ≠ 0`, `m_e³ / v_weak² = (α_v³ m_e) · (v_weak m_e² / m_p³)` at `α_v = m_p / v_weak`. -/
+/-- **Exact suppression factor of `m_e³ · (v_weak²)⁻¹` relative to `α_v³ m_e`.** For units `m_p` and
+`v_weak`, `m_e³ / v_weak² = (α_v³ m_e) · (v_weak m_e² / m_p³)` at `α_v = m_p / v_weak`. -/
 theorem meCubedDivVewSq_eq_ewCrossing_three_mul {me mp vew : K}
-    (hmp : mp ≠ 0) (hvew : vew ≠ 0) :
+    (hmp : IsUnit mp) (hvew : IsUnit vew) :
     electronSeeSawRatio me vew =
-      ewCrossingMassLift 3 me (mp / vew) * (vew * me ^ 2 / mp ^ 3) := by
-  have e1 := mul_inv_cancel₀ hmp
-  have e2 := mul_inv_cancel₀ hvew
+      ewCrossingMassLift 3 me (mp * Ring.inverse vew) * (vew * me ^ 2 * Ring.inverse (mp ^ 3)) := by
+  have e1 := Ring.mul_inverse_cancel mp hmp
+  have e2 := Ring.mul_inverse_cancel vew hvew
   unfold electronSeeSawRatio ewCrossingMassLift
-  simp only [div_eq_mul_inv, mul_pow, ← inv_pow]
-  linear_combination (-me^3*vew⁻¹^2*(mp^2*mp⁻¹^2 + mp*mp⁻¹ + 1)) * e1
-      + (-mp^3*me^3*mp⁻¹^3*vew⁻¹^2) * e2
+  rw [← Ring.inverse_pow, ← Ring.inverse_pow, mul_pow]
+  linear_combination
+    (-me ^ 3 * Ring.inverse vew ^ 2 *
+      (mp ^ 2 * Ring.inverse mp ^ 2 + mp * Ring.inverse mp + 1)) * e1
+    + (-mp ^ 3 * me ^ 3 * Ring.inverse mp ^ 3 * Ring.inverse vew ^ 2) * e2
 
 end AlgebraicBridges
 
@@ -156,7 +169,7 @@ end AlgebraicBridges
 
 section OrderedHierarchies
 
-variable {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+variable {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
 
 /-- Strict positivity of `ewCrossingMassLift k me α_v` for `0 < me` and `0 < α_v`. -/
 theorem ewCrossingMassLift_pos (k : ℕ) {me αv : F} (hme : 0 < me) (hα : 0 < αv) :
@@ -172,23 +185,25 @@ theorem ewCrossingMassLift_strictAnti {k₁ k₂ : ℕ} {me αv : F}
   unfold ewCrossingMassLift
   exact mul_lt_mul_of_pos_right (pow_lt_pow_right_of_lt_one₀ hα0 hα1 hk) hme
 
-/-- Strict positivity of `habiroMassLift k me q` for `0 < me` and `1 < q`. -/
-theorem habiroMassLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) :
+/-- Strict positivity of `habiroMassLift k me q` for `0 < me`, `1 < q`, and `IsUnit q`. -/
+theorem habiroMassLift_pos (k : ℕ) {me q : F} (hme : 0 < me) (hq1 : 1 < q) (hqu : IsUnit q) :
     0 < habiroMassLift k me q := by
   have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  have hhb : 0 < 1 - q⁻¹ := by
-    have hinv : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
+  have hmul : q * (1 - Ring.inverse q) = q - 1 := by
+    linear_combination -Ring.mul_inverse_cancel q hqu
+  have hhb : 0 < 1 - Ring.inverse q := by
+    by_contra hle
+    have : q * (1 - Ring.inverse q) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le (not_lt.mp hle)
     linarith
   unfold habiroMassLift
   exact mul_pos hme (pow_pos hhb k)
 
-/-- For every `k ≥ 1`, `0 < me`, and `1 < q`, `habiroMassLift k me q < sweedlerMassLift k me q`. -/
+/-- For every `k ≥ 1`, `0 < me`, `1 < q`, and `IsUnit q`, `habiroMassLift k me q < sweedlerMassLift k me q`. -/
 theorem habiroMassLift_lt_sweedlerMassLift {k : ℕ} (hk : 1 ≤ k) {me q : F}
-    (hme : 0 < me) (hq1 : 1 < q) :
+    (hme : 0 < me) (hq1 : 1 < q) (hqu : IsUnit q) :
     habiroMassLift k me q < sweedlerMassLift k me q := by
-  have hq0 : 0 < q := lt_trans zero_lt_one hq1
-  rw [sweedlerMassLift_eq_habiro_mul_factor k me q (ne_of_gt hq0)]
-  have hhb : 0 < habiroMassLift k me q := habiroMassLift_pos k hme hq1
+  rw [sweedlerMassLift_eq_habiro_mul_factor k me q hqu]
+  have hhb : 0 < habiroMassLift k me q := habiroMassLift_pos k hme hq1 hqu
   have hfac1 : 1 < q * (q + 1) := by nlinarith
   have hkpos : k ≠ 0 := Nat.one_le_iff_ne_zero.mp hk
   have hpow : 1 < (q * (q + 1)) ^ k := one_lt_pow₀ hfac1 hkpos
@@ -199,30 +214,48 @@ theorem habiroMassLift_lt_sweedlerMassLift {k : ℕ} (hk : 1 ≤ k) {me q : F}
 /-- Whenever `v_weak * m_e² < m_p³` (`m_e² < α_v m_p²`), the electron quadratic ratio `m_e³ / v_weak²`
 is strictly smaller than the cubic Bring–Schwinger crossing scale `α_v³ m_e`. -/
 theorem meCubedDivVewSq_lt_ewCrossing_three {me mp vew : F}
-    (hme : 0 < me) (hmp : 0 < mp) (hvew : 0 < vew) (hlight : vew * me ^ 2 < mp ^ 3) :
-    electronSeeSawRatio me vew < ewCrossingMassLift 3 me (mp / vew) := by
-  rw [meCubedDivVewSq_eq_ewCrossing_three_mul (ne_of_gt hmp) (ne_of_gt hvew)]
-  have hew : 0 < ewCrossingMassLift 3 me (mp / vew) :=
-    ewCrossingMassLift_pos 3 hme (div_pos hmp hvew)
+    (hme : 0 < me) (hmp : 0 < mp) (hvew : 0 < vew) (hmpu : IsUnit mp) (hvewu : IsUnit vew)
+    (hlight : vew * me ^ 2 < mp ^ 3) :
+    electronSeeSawRatio me vew < ewCrossingMassLift 3 me (mp * Ring.inverse vew) := by
+  rw [meCubedDivVewSq_eq_ewCrossing_three_mul hmpu hvewu]
+  have hvewi_pos : 0 < Ring.inverse vew := by
+    by_contra hle
+    have : vew * Ring.inverse vew ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hvew.le (not_lt.mp hle)
+    rw [Ring.mul_inverse_cancel vew hvewu] at this
+    linarith
+  have hew : 0 < ewCrossingMassLift 3 me (mp * Ring.inverse vew) :=
+    ewCrossingMassLift_pos 3 hme (mul_pos hmp hvewi_pos)
   have hmp3 : 0 < mp ^ 3 := pow_pos hmp 3
-  have hfrac : vew * me ^ 2 / mp ^ 3 < 1 := (div_lt_one hmp3).mpr hlight
+  have hfrac : vew * me ^ 2 * Ring.inverse (mp ^ 3) < 1 := by
+    by_contra hge
+    have h1 : mp ^ 3 ≤ mp ^ 3 * (vew * me ^ 2 * Ring.inverse (mp ^ 3)) := by
+      have := mul_le_mul_of_nonneg_left (not_lt.mp hge) hmp3.le
+      simpa using this
+    have h2 : mp ^ 3 * (vew * me ^ 2 * Ring.inverse (mp ^ 3)) = vew * me ^ 2 := by
+      linear_combination (vew * me ^ 2) * Ring.mul_inverse_cancel _ (hmpu.pow 3)
+    linarith
   calc
-    ewCrossingMassLift 3 me (mp / vew) * (vew * me ^ 2 / mp ^ 3)
-        < ewCrossingMassLift 3 me (mp / vew) * 1 := mul_lt_mul_of_pos_left hfrac hew
-    _ = ewCrossingMassLift 3 me (mp / vew) := mul_one _
+    ewCrossingMassLift 3 me (mp * Ring.inverse vew) * (vew * me ^ 2 * Ring.inverse (mp ^ 3))
+        < ewCrossingMassLift 3 me (mp * Ring.inverse vew) * 1 := mul_lt_mul_of_pos_left hfrac hew
+    _ = ewCrossingMassLift 3 me (mp * Ring.inverse vew) := mul_one _
 
 /-- **Unified Sweedler/Habiro ordering chain (`1 < q`, `q² < 2`).** Above the `0₁` tree mass `0`,
 `0 = volumeMass me 0 ρ ħ < habiroMassLift 12 me q < sweedlerMassLift 12 me q < sweedlerMassLift 8 me q`. -/
 theorem unknot_lift_hierarchy_chain {me q ρ ħ : F}
-    (hme : 0 < me) (hq1 : 1 < q) (hq2 : q ^ 2 < 2) :
+    (hme : 0 < me) (hq1 : 1 < q) (hqu : IsUnit q) (hq2 : q ^ 2 < 2) :
     volumeMass me 0 ρ ħ = 0 ∧
     0 < habiroMassLift 12 me q ∧
     habiroMassLift 12 me q < sweedlerMassLift 12 me q ∧
     sweedlerMassLift 12 me q < sweedlerMassLift 8 me q := by
+  have h12 : sweedlerMassLift 12 me q < sweedlerMassLift 8 me q := by
+    rw [(sweedlerMassLift_eq 12 me q hqu).1, (sweedlerMassLift_eq 8 me q hqu).1]
+    have hqsq : 1 < q ^ 2 := one_lt_pow₀ hq1 (by decide)
+    exact mul_lt_mul_of_pos_left
+      (pow_lt_pow_right_of_lt_one₀ (by linarith) (by linarith) (by decide : 8 < 12)) hme
   refine ⟨(unknot_vol_zero_implies_tree_mass_zero rfl).2.2,
-    habiroMassLift_pos 12 hme hq1,
-    habiroMassLift_lt_sweedlerMassLift (by decide) hme hq1,
-    sweedlerMassLift_strictAnti (by decide) hme hq1 hq2⟩
+    habiroMassLift_pos 12 hme hq1 hqu,
+    habiroMassLift_lt_sweedlerMassLift (by decide) hme hq1 hqu,
+    h12⟩
 
 end OrderedHierarchies
 
@@ -340,7 +373,7 @@ PMNS electron-row weights `u₁, u₂, u₃ ≥ 0`, masses `m₁, m₂, m₃ ≥
 `s₂ = 1, s₃ = -1` at `m₁ = 0`, `|u₂ m₂ - u₃ m₃| ≤ u₂ m₂ + u₃ m₃`, with strict cancellation
 `|u₂ m₂ - u₃ m₃| < u₂ m₂ + u₃ m₃` whenever `0 < u₂ m₂` and `0 < u₃ m₃`. -/
 theorem m_betabeta_abs_le_and_cancellation
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
     {u2 u3 m2 m3 : F} (hu2 : 0 < u2) (hu3 : 0 < u3) (hm2 : 0 < m2) (hm3 : 0 < m3) :
     |u2 * m2 - u3 * m3| < u2 * m2 + u3 * m3 := by
   have h2 : 0 < u2 * m2 := mul_pos hu2 hm2
@@ -384,7 +417,7 @@ theorem neutrino_radiative_lift_consequences (p q me αv mNu : ℝ)
   have hcub : ewFixedPointCubicP p q αv = 0 :=
     (ewFixedPoint_iff_cubicP p q αv (isUnit_iff_ne_zero.mpr hα_ne)).mp inst.ew_fixed_point
   have hsw_pos : 0 < sweedlerMassLift 12 me q :=
-    sweedlerMassLift_pos 12 inst.me_pos inst.q_gt_one
+    sweedlerMassLift_pos 12 inst.me_pos inst.q_gt_one (lt_trans zero_lt_one inst.q_gt_one).ne'.isUnit
   have hm_pos : 0 < mNu := lt_of_lt_of_le hsw_pos inst.mass_in_radiative_band.1
   have hew_lt_me : ewCrossingMassLift 3 me αv < me := by
     have hstep := ewCrossingMassLift_strictAnti (k₁ := 0) (k₂ := 3) (by decide)

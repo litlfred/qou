@@ -33,8 +33,8 @@ theorem analyticOnNhd_ser (hD : 0 < D) (hA : 0 < A) (hcum : UniformCumulantBound
   have hpos : 0 < (ser μ).radius :=
     lt_of_lt_of_le (ENNReal.ofReal_pos.2 (rad_pos hD hA)) (le_radius_ser hD hA hcum)
   refine ((ser μ).hasFPowerSeriesOnBall hpos).analyticOnNhd.mono ?_
-  rw [← Metric.emetric_ball]
-  exact EMetric.ball_subset_ball (le_radius_ser hD hA hcum)
+  rw [← Metric.eball_ofReal]
+  exact Metric.eball_subset_eball (le_radius_ser hD hA hcum)
 
 
 end Identity

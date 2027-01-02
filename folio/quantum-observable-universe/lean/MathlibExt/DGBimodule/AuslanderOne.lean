@@ -1,6 +1,9 @@
 import MathlibExt.DGBimodule.DualizingOne
 import MathlibExt.DGBimodule.ExtOne
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Auslander condition at `s = 1`, `t = 1`
 
@@ -47,7 +50,7 @@ theorem exists_linear_of_generators {T V X J : Type u} [Ring T] [AddCommGroup V]
     refine key _ _ (fun j => a * c w j) (hc _) ?_
     have := Z.smul_mem a (hc w)
     rw [smul_sub, Finset.smul_sum] at this
-    simpa only [smul_smul] using this
+    simpa only [smul_smul, Submodule.coe_smul] using this
 
 section Graded
 

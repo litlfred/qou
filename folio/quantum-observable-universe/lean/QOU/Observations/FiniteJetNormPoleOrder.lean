@@ -168,65 +168,77 @@ end TaftNakayama
 
 section LaurentPoleOrder
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 
-/-- Evaluation of a Laurent polynomial `P(q) / q^k` (`P : F[X]`, `k : ℕ`) at `q : F`. -/
-def evalLaurent (P : F[X]) (k : ℕ) (q : F) : F :=
-  P.eval q / q ^ k
+/-- Evaluation of a Laurent polynomial `P(q) · (q^k)⁻¹` (`P : F[X]`, `k : ℕ`) at `q : F`. -/
+noncomputable def evalLaurent (P : F[X]) (k : ℕ) (q : F) : F :=
+  P.eval q * Ring.inverse (q ^ k)
 
-/-- Ratio of two Laurent polynomials `(P_num(q)/q^{k₁}) / (P_den(q)/q^{k₂})`. -/
-def laurentRatio (Pnum : F[X]) (k₁ : ℕ) (Pden : F[X]) (k₂ : ℕ) (q : F) : F :=
-  evalLaurent Pnum k₁ q / evalLaurent Pden k₂ q
+/-- Ratio of two Laurent polynomials `(P_num(q)/q^{k₁}) · (P_den(q)/q^{k₂})⁻¹`. -/
+noncomputable def laurentRatio (Pnum : F[X]) (k₁ : ℕ) (Pden : F[X]) (k₂ : ℕ) (q : F) : F :=
+  evalLaurent Pnum k₁ q * Ring.inverse (evalLaurent Pden k₂ q)
 
-/-- Cleared rational form `(q^{k₂} P_num(q)) / (q^{k₁} P_den(q))` for `q ≠ 0`. -/
+private theorem inverse_inverse_of_isUnit {x : F} (hx : IsUnit x) :
+    Ring.inverse (Ring.inverse x) = x := by
+  calc Ring.inverse (Ring.inverse x)
+      = Ring.inverse (Ring.inverse x) * (Ring.inverse x * x) := by
+          rw [Ring.inverse_mul_cancel _ hx, mul_one]
+    _ = x := by rw [← mul_assoc, Ring.inverse_mul_cancel _ hx.ringInverse, one_mul]
+
+/-- Cleared rational form `(q^{k₂} P_num(q)) · (q^{k₁} P_den(q))⁻¹` when `q` and `P_den(q)` are units. -/
 theorem laurentRatio_eq_cleared (Pnum : F[X]) (k₁ : ℕ) (Pden : F[X]) (k₂ : ℕ)
-    (q : F) (hq : q ≠ 0) :
-    laurentRatio Pnum k₁ Pden k₂ q = (q ^ k₂ * Pnum.eval q) / (q ^ k₁ * Pden.eval q) := by
+    (q : F) (hq : IsUnit q) (_hP : IsUnit (Pden.eval q)) :
+    laurentRatio Pnum k₁ Pden k₂ q =
+      (q ^ k₂ * Pnum.eval q) * Ring.inverse (q ^ k₁ * Pden.eval q) := by
   unfold laurentRatio evalLaurent
-  have hk1 : q ^ k₁ ≠ 0 := pow_ne_zero k₁ hq
-  have hk2 : q ^ k₂ ≠ 0 := pow_ne_zero k₂ hq
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · ring
+  have hk1 : IsUnit (q ^ k₁) := hq.pow k₁
+  have hk2 : IsUnit (q ^ k₂) := hq.pow k₂
+  rw [Ring.mul_inverse_rev, Ring.mul_inverse_rev, inverse_inverse_of_isUnit hk2]
+  ring
 
 /-- **Finite-Jet / Finite-Laurent Pole Obstruction (`no_laurent_trace_ratio_pole_at_one`):**
 for **any** Laurent trace ratio whose reference denominator satisfies `P_den(1) ≠ 0` (such as a
 finite-rank Taft/Frobenius norm whose unit or Hopf-electron trace stays nonzero at `q = 1`),
 the denominator `(1 : F)^{k₁} · P_den(1)` is nonzero and the ratio evaluates finitely at `q = 1`
-to `P_num(1) / P_den(1)` — **no `(q - 1)⁻²` pole can arise**. -/
+to `P_num(1) · (P_den(1))⁻¹` — **no `(q - 1)⁻²` pole can arise**. -/
 theorem no_laurent_trace_ratio_pole_at_one (Pnum : F[X]) (k₁ : ℕ) (Pden : F[X]) (k₂ : ℕ)
     (hden1 : Pden.eval 1 ≠ 0) :
     (1 : F) ^ k₁ * Pden.eval 1 ≠ 0 ∧
-      laurentRatio Pnum k₁ Pden k₂ 1 = Pnum.eval 1 / Pden.eval 1 := by
+      laurentRatio Pnum k₁ Pden k₂ 1 = Pnum.eval 1 * Ring.inverse (Pden.eval 1) := by
   refine ⟨by simpa using hden1, ?_⟩
   unfold laurentRatio evalLaurent
-  simp
+  simp [Ring.inverse_one]
 
-/-- Substrate inverse-Planck square `(1 - q⁻¹)⁻² = q² / (q - 1)²`. -/
-def hbarInvSq (q : F) : F := ((1 - q⁻¹) ^ 2)⁻¹
+/-- Substrate inverse-Planck square `((1 - q⁻¹)²)⁻¹ = q² · ((q - 1)²)⁻¹`. -/
+noncomputable def hbarInvSq (q : F) : F := Ring.inverse ((1 - Ring.inverse q) ^ 2)
 
-theorem hbarInvSq_eq (q : F) (hq : q ≠ 0) :
-    hbarInvSq q = q ^ 2 / (q - 1) ^ 2 := by
+theorem hbarInvSq_eq (q : F) (hq : IsUnit q) (_hq1 : IsUnit (q - 1)) :
+    hbarInvSq q = q ^ 2 * Ring.inverse ((q - 1) ^ 2) := by
   unfold hbarInvSq
-  have e : 1 - q⁻¹ = (q - 1) / q := by
-    rw [div_eq_mul_inv]; linear_combination -mul_inv_cancel₀ hq
-  rw [e, div_pow, inv_div]
+  have e : 1 - Ring.inverse q = (q - 1) * Ring.inverse q := by
+    linear_combination -Ring.mul_inverse_cancel q hq
+  rw [e, mul_pow, Ring.mul_inverse_rev, Ring.inverse_pow, inverse_inverse_of_isUnit (hq.pow 2)]
 
 /-- **Exact Order-2 Denominator Criterion for a Finite-Laurent `ℏ_q⁻²` Double Pole:**
 when `P_den = (X - 1)² * Q_den` (for instance a commutator-squared `(q - q⁻¹)²` reference channel
-with `Q_den(1) ≠ 0`), the Laurent ratio factors explicitly into `hbarInvSq q` times the `q = 1`-regular
-factor `(q^{k₂} P_num(q)) / (q^{k₁ + 2} Q_den(q))`. -/
+with `Q_den(1)` a unit), the Laurent ratio factors explicitly into `hbarInvSq q` times the
+`q = 1`-regular factor `(q^{k₂} P_num(q)) · (q^{k₁ + 2} Q_den(q))⁻¹`. -/
 theorem laurentRatio_order_two_denom (Pnum : F[X]) (k₁ : ℕ) (Qden : F[X]) (k₂ : ℕ)
-    (q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) (hQ : Qden.eval q ≠ 0) :
+    (q : F) (hq : IsUnit q) (hq1 : IsUnit (q - 1)) (hQ : IsUnit (Qden.eval q)) :
     laurentRatio Pnum k₁ ((X - 1) ^ 2 * Qden) k₂ q =
-      hbarInvSq q * ((q ^ k₂ * Pnum.eval q) / (q ^ (k₁ + 2) * Qden.eval q)) := by
-  rw [laurentRatio_eq_cleared _ _ _ _ q hq, hbarInvSq_eq q hq]
+      hbarInvSq q *
+        ((q ^ k₂ * Pnum.eval q) * Ring.inverse (q ^ (k₁ + 2) * Qden.eval q)) := by
+  have hP : IsUnit (((X - 1) ^ 2 * Qden).eval q) := by
+    simp only [eval_mul, eval_pow, eval_sub, eval_X, eval_one]
+    exact (hq1.pow 2).mul hQ
+  rw [laurentRatio_eq_cleared _ _ _ _ q hq hP, hbarInvSq_eq q hq hq1]
   simp only [eval_mul, eval_pow, eval_sub, eval_X, eval_one]
-  have hk1 : q ^ k₁ ≠ 0 := pow_ne_zero k₁ hq
-  have hk12 : q ^ (k₁ + 2) ≠ 0 := pow_ne_zero (k₁ + 2) hq
-  have hsq : (q - 1) ^ 2 ≠ 0 := pow_ne_zero 2 hq1
-  rw [pow_add, div_mul_div_comm, div_eq_div_iff (mul_ne_zero hk1 (mul_ne_zero hsq hQ))
-    (mul_ne_zero hsq (mul_ne_zero (mul_ne_zero hk1 (pow_ne_zero 2 hq)) hQ))]
-  ring
+  rw [pow_add, Ring.mul_inverse_rev, Ring.mul_inverse_rev, Ring.mul_inverse_rev,
+    Ring.mul_inverse_rev]
+  have e2 : q ^ 2 * Ring.inverse (q ^ 2) = 1 := Ring.mul_inverse_cancel _ (hq.pow 2)
+  linear_combination
+    -(q ^ k₂ * Pnum.eval q * Ring.inverse (Qden.eval q) * Ring.inverse (q ^ k₁) *
+      Ring.inverse ((q - 1) ^ 2)) * e2
 
 end LaurentPoleOrder
 

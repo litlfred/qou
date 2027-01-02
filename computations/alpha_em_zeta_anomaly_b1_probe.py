@@ -157,8 +157,8 @@ def main() -> int:
         z = Z0(av)
         worst = max(worst, abs(z + 1))
         z0_table[label] = mp.nstr(mp.re(z), 30)
-        print(f"    {label:>22}: Z_Λ(0) = {mp.nstr(z, 12)}   |Z(0)+1| = {float(abs(z+1)):.1e}")
-    print(f"    ⇒ max |Z_Λ(0) + 1| = {float(worst):.1e}  (metric-independent −1)")
+        print(f"    {label:>22}: Z_Λ(0) = {mp.nstr(z, 12)}   |Z(0)+1| = {mp.nstr(abs(z+1), 2)}")
+    print(f"    ⇒ max |Z_Λ(0) + 1| = {mp.nstr(worst, 2)}  (metric-independent −1)")
     wb.add_assertion("scalar_epstein_Z0_is_minus_one", computed=worst,
                      expected="0", tolerance="1e-4",
                      source="Z_Λ(0) = −1 for every flat n-torus (Seeley: a_{n/2}=0, "
@@ -230,7 +230,13 @@ def main() -> int:
     wb.add_data("open_next_piece", "the 1/π per-mode weight (analog of the proved "
                 "1/(12π) template's geometric identity) — NOT derived here")
     wb.add_data("verdict", verdict)
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies metric-independent scalar Epstein zeta identity Z_Lambda(0) = -1 "
+            "across generic torus moduli; never evaluates physical q0"
+        ),
+    })
     print(f"\n witness → {out.name}")
     return 0
 

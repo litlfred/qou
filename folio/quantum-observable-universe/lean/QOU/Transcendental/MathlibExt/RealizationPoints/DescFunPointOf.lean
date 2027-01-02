@@ -25,11 +25,11 @@ noncomputable def descFun {S : Type u} (g : ∀ n, K _⦋n⦌ → simplex.{u} n 
     (hg : ∀ m n (θ : ⦋m⦌ ⟶ ⦋n⦌) x t, g m (K.map θ.op x) t = g n x (SimplexCategory.toTop.map θ t)) :
     toTop.obj K → S :=
   descTop (Y := TopCat.trivial.obj S)
-    { app := fun m x => (⟨toTrivial (g m.unop.len x)⟩ :
+    { app := fun m => TypeCat.ofHom fun x => (⟨toTrivial (g m.unop.len x)⟩ :
         ULift (simplex.{u} m.unop.len ⟶ TopCat.trivial.obj S))
       naturality := fun m m' θ => by
-        funext x
-        exact ULift.ext _ _ (TopCat.hom_ext (ContinuousMap.ext fun t =>
+        refine ConcreteCategory.hom_ext _ _ fun x => ?_
+        exact ULift.ext (TopCat.hom_ext (ContinuousMap.ext fun t =>
           hg m'.unop.len m.unop.len θ.unop x t)) }
 
 theorem descFun_pointOf {S : Type u} (g : ∀ n, K _⦋n⦌ → simplex.{u} n → S) (hg) (x : K _⦋n⦌)

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-em-coupling-projection",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:em-coupling-projection",
+  "kind": "proof",
+  "title": "Proof of the bare electromagnetic coupling and the torus knots of genus $4$",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-em-coupling-projection",
+    "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
+    "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators"
+  ],
+  "cites": [
+    "references/murasugi1996"
+  ],
+  "leanRef": "qou:QOU.Archimedean.isEmCoupling_iff",
+  "text": "em-coupling-projection-proof.md",
+  "provenance": "authored"
+}

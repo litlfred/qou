@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-short-smoothings-volume-zero",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:short-smoothings-volume-zero",
+  "kind": "proof",
+  "title": "Proof that the first terms of the mass tower are not volumes",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-short-smoothings-volume-zero",
+    "papers/meqou-geometry-and-mass/blocks/thm-closed-braid-simplicial-volume",
+    "papers/meqou-geometry-and-mass/blocks/prf-closed-braid-simplicial-volume"
+  ],
+  "text": "short-smoothings-volume-zero-proof.md",
+  "provenance": "authored"
+}

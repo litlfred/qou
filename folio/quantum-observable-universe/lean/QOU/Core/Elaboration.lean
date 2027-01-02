@@ -35,7 +35,7 @@ open QOU
 
 namespace QOU.Elaboration
 
-universe u v
+universe u v w₁ w₂ w₃
 
 /-! ## §1  TQFT Context -/
 
@@ -100,7 +100,7 @@ structure GeneralisedLeviConditions (M : Type*) where
     sp.field p > 1
   /-- QOU vanishing: adjoint and state sections vanish.  Modelled as
       the existence of a CQuantumObservableUniverse structure on `M`. -/
-  qou_vanishing : Nonempty (CQuantumObservableUniverse)
+  qou_vanishing : Nonempty (CQuantumObservableUniverse.{w₁, w₂, w₃})
 
 /-! ## §4  Examples -/
 
@@ -147,9 +147,9 @@ structure BringsSurfaceCircleBundle where
   M : Type*
   /-- The genus of the base. -/
   genus : ℕ := 4
-  /-- The degree of the branched covering `S → CP¹`. -/
-  covering_degree : ℕ := 4
-  /-- Number of branch points (= 6, matching χ = −6). -/
+  /-- The degree of the branched covering `x₀/x₁ : S → CP¹`. -/
+  covering_degree : ℕ := 6
+  /-- Number of branch points of that covering. -/
   branch_points : ℕ := 6
 
 /-! ## §5  Quantum Gauge Group: Categorical Perspective -/

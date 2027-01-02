@@ -80,7 +80,7 @@ theorem fDimSkew_self (μ : YoungDiagram) : fDimSkew μ μ = 1 := by
 theorem eraseCorner_le (outer : YoungDiagram) (c : ℕ × ℕ) (hc : IsCornerCell outer c) :
     eraseCorner outer c hc ≤ outer := by
   intro x hx
-  rw [YoungDiagram.mem_cells] at hx ⊢
+  try simp only [← YoungDiagram.mem_cells] at hx ⊢
   exact ((mem_eraseCorner outer c hc x).mp hx).1
 
 /-- A corner inside `inner` contributes nothing: deleting it breaks the containment. -/

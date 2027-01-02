@@ -296,7 +296,10 @@ def main() -> None:
                 f"Euclidean 1/3. Diagnostic with one extra DOF; recorded "
                 f"as a boolean so a future run that moves it fails "
                 f"loudly."))
-    out = wb.save()
+    out = wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": "Pure hyperbolic EM-linking alpha-scaling provenance audit; reads no value of q0.",
+    })
 
     print("alpha(A) law scores (same series, same statistic):\n")
     for name, s in sorted(scored.items(),

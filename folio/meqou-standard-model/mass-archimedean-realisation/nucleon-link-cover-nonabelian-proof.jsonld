@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-nucleon-link-cover-nonabelian",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:nucleon-link-cover-nonabelian",
+  "kind": "proof",
+  "title": "Colourings by permutations, and one amalgam of two linear groups",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian"
+  ],
+  "text": "nucleon-link-cover-nonabelian-proof.md",
+  "provenance": "authored"
+}

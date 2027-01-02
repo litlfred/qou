@@ -65,7 +65,15 @@ against, and the residuals are reported as exact-vs-float differences.
 from __future__ import annotations
 
 import json
-import math
+def _isqrt(n: int) -> int:
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
 import sys
 from pathlib import Path
 
@@ -280,7 +288,7 @@ def spectral_data(qv):
         for (v2, _, _) in evs:
             if v2 != val:
                 P = P * (Rc - v2 * Matrix.eye(N)) * (Rational(1, 1) / (val - v2))
-        d = int(math.isqrt(int(mult)))
+        d = int(_isqrt(int(mult)))
         chi = [cancel(simplify(((Rj[i] * P).trace()) / d)) for i in range(N)]
         zc = P * e0
         w_emp = cancel(simplify(sum((zc[i] * TR[i] for i in range(N)), 0) / d))
@@ -356,9 +364,9 @@ def main():
         mine = NUM(cf0[name], 60)
         diff = abs(NUM(mine - sympify(published), 60))
         if name in XCHECK_ABS_ZERO:
-            rel = 0.0 if float(diff) <= XCHECK_MAX_ABS else float("inf")
+            rel = 0.0 if float(diff) <= XCHECK_MAX_ABS else float("inf")  # float64-ok: frozen witness cross-check residual float
         else:
-            rel = float(diff / abs(NUM(sympify(published), 60)))
+            rel = float(diff / abs(NUM(sympify(published), 60)))  # float64-ok: frozen witness cross-check residual float
         worst = max(worst, rel)
         xres[name] = {"closed_form": str(mine), "published_float": published,
                       "relative_difference": f"{rel:.3e}"}

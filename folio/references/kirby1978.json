@@ -9,7 +9,7 @@
     "pages": 22,
     "sections": 22
   },
-  "type": "article",
+  "type": "article-journal",
   "title": "A Calculus for Framed Links in $S^3$",
   "author": [
     {
@@ -17,5 +17,17 @@
       "given": "Robion"
     }
   ],
-  "note": "PDF library/kirbycal/ — registered from library intake; metadata extracted from the PDF, not verified against the publisher record."
+  "note": "PDF library/kirbycal/ — registered from library intake; Bibliographic fields verified 2026-12-29 against the DOI record (Invent. Math. 45(1) 35-56, 1978).",
+  "container-title": "Inventiones Mathematicae",
+  "volume": "45",
+  "issue": "1",
+  "page": "35-56",
+  "issued": {
+    "date-parts": [
+      [
+        1978
+      ]
+    ]
+  },
+  "DOI": "10.1007/BF01406222"
 }

@@ -97,7 +97,9 @@ robust in `qou-m896` and is not re-litigated here.
 """
 from __future__ import annotations
 
+from decimal import Decimal
 import random
+import re
 import sys
 import warnings
 from pathlib import Path
@@ -132,6 +134,14 @@ with mp.workdps(max(40, mp.mp.dps)):
     R_EXP = B_DEUT / B_VIRT
 
 
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
+
+
+def _fmt_sci(x, spec: str) -> str:
+    return re.sub(r"e([+-])(\d)$", r"e\g<1>0\2", format(_d(x), spec))
+
+
 def det_factor(d):
     """mu_sym . mu_anti for a single crossing (1, d)."""
     return (_Q + d) * (-1 / _Q + d)
@@ -162,7 +172,7 @@ def _main() -> int:
                                              + mp.mpf("-0.07") * _H - 1))
     print(f"     T^2 = hT + 1 fixes the eigenvalue product at q.(-1/q) = -1, so")
     print(f"     mu_sym . mu_anti = (q+d)(-1/q+d) = d^2 + d h - 1 = det(T + dI)")
-    print(f"     symbolic residual {resid}   numeric check {float(num):.2e}")
+    print(f"     symbolic residual {resid}   numeric check {_fmt_sci(num, '.2e')}")
     ok = resid == 0 and num < mp.mpf("1e-35")
     assertions.append(("A1_block_product_is_det_of_T_plus_d", ok,
                        f"(q+d)(-1/q+d) - (d^2+dh-1) simplifies to {resid}"))
@@ -177,18 +187,18 @@ def _main() -> int:
         d = -bb * _H
         f = det_factor(d)
         vals.append(abs(f))
-        print(f"     {float(bb):8.4f} {float(d):12.7f} {float(f):16.10f} "
-              f"{float(abs(f)):13.10f}")
+        print(f"     {_d(bb):8.4f} {_d(d):12.7f} {_d(f):16.10f} "
+              f"{_d(abs(f)):13.10f}")
     vertex = abs(det_factor(-_H / 2))
     ends = max(abs(det_factor(mp.mpf(0)) + 1), abs(det_factor(-_H) + 1))
     ok = min(vals) >= 1 - mp.mpf("1e-30") and ends < mp.mpf("1e-30")
-    print(f"     endpoints are exactly -1 (residual {float(ends):.1e}); the")
-    print(f"     vertex d = -h/2 gives -(1 + h^2/4) = {float(-vertex):.10f}")
-    print(f"     so |det| in [1, {float(vertex):.9f}] — always >= 1, equality")
+    print(f"     endpoints are exactly -1 (residual {_fmt_sci(ends, '.1e')}); the")
+    print(f"     vertex d = -h/2 gives -(1 + h^2/4) = {_d(-vertex):.10f}")
+    print(f"     so |det| in [1, {_d(vertex):.9f}] — always >= 1, equality")
     print(f"     ONLY at d = 0 and d = -h.")
     assertions.append(("A2_det_magnitude_is_at_least_one_on_the_hull", ok,
-                       f"|det| in [1, {float(vertex):.9f}], endpoints exactly -1 "
-                       f"to {float(ends):.1e}"))
+                       f"|det| in [1, {_d(vertex):.9f}], endpoints exactly -1 "
+                       f"to {_fmt_sci(ends, '.1e')}"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A3. therefore the cap survives ANY crossing count ──────────────
@@ -197,23 +207,23 @@ def _main() -> int:
     print(f"     factor, so |mu_sym . mu_anti| = prod_i |det| >= 1, hence")
     print(f"     L(T=0) + L(T=1) <= 0 and |L(T=0)| <= |L(T=1)|.")
     rng = random.Random(7)
-    best, prods, n_ok = 0.0, [], 0
+    best, prods, n_ok = mp.mpf(0), [], 0
     for _ in range(200):
         k = rng.randint(2, 6)
         dd = [-mp.mpf(rng.random()) * _H for _ in range(k)]
         ms = mp.fprod([_Q + x for x in dd])
         ma = mp.fprod([-1 / _Q + x for x in dd])
-        prods.append(float(abs(ms * ma)))
+        prods.append(abs(ms * ma))
         if abs(ms) > 1 and 0 < abs(ma) < 1:
             n_ok += 1
-            best = max(best, float(-mp.log(abs(ma)) / mp.log(abs(ms))))
+            best = max(best, -mp.log(abs(ma)) / mp.log(abs(ms)))
     print(f"     200 random multi-crossing bonds (k = 2..6):")
-    print(f"       |mu_s . mu_a| in [{min(prods):.9f}, {max(prods):.9f}] — all >= 1")
-    print(f"       {n_ok} had both signs right; best ratio {best:.6f}")
-    ok = min(prods) >= 1 - 1e-12 and best <= 1 + 1e-12
+    print(f"       |mu_s . mu_a| in [{_d(min(prods)):.9f}, {_d(max(prods)):.9f}] — all >= 1")
+    print(f"       {n_ok} had both signs right; best ratio {_d(best):.6f}")
+    ok = min(prods) >= 1 - mp.mpf("1e-12") and best <= 1 + mp.mpf("1e-12")
     assertions.append(("A3_cap_survives_any_number_of_crossings", ok,
-                       f"200 random bonds: |det product| >= {min(prods):.9f}, "
-                       f"best ratio {best:.6f} <= 1"))
+                       f"200 random bonds: |det product| >= {_d(min(prods)):.9f}, "
+                       f"best ratio {_d(best):.6f} <= 1"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
     # ── A4. where the escape actually is ───────────────────────────────
@@ -221,13 +231,13 @@ def _main() -> int:
     print(f"     |d^2 + d h - 1| < 1  <=>  0 < d(d+h) < 2")
     print(f"     on d in (-h, 0) the product d(d+h) is NEGATIVE:")
     for d in (mp.mpf("-0.05"), -_H / 2, mp.mpf("-0.18")):
-        print(f"       d = {float(d):9.6f}   d(d+h) = {float(d * (d + _H)):+.9f}")
+        print(f"       d = {_d(d):9.6f}   d(d+h) = {_d(d * (d + _H)):+.9f}")
     print(f"     so the condition fails everywhere inside, and holds only for")
     print(f"       d > 0   (beta < 0)     or     d < -h  (beta > 1)")
     print(f"     beta=0 is sigma and beta=1 is sigma^-1, so the bond operator")
     print(f"     must leave the CONVEX HULL of the two crossings. No crossing")
     print(f"     count, no block grading and no convention does that.")
-    inside = all(float(d * (d + _H)) < 0
+    inside = all(d * (d + _H) < 0
                  for d in (mp.mpf("-0.05"), -_H / 2, mp.mpf("-0.18")))
     out_pos = abs(det_factor(mp.mpf("0.5"))) < 1
     ok = inside and out_pos
@@ -249,25 +259,25 @@ def _main() -> int:
     d_star = (lo + hi) / 2
     b_star = -d_star / _H
     ma_star = abs(-1 / _Q + d_star)
-    print(f"     target ratio {float(R_EXP):.4f} (deuteron / 1S0 virtual state)")
-    print(f"       d*        = {float(d_star):.12f}")
-    print(f"       beta*     = {float(b_star):.8f}    ({float(abs(b_star)):.2f} "
+    print(f"     target ratio {_d(R_EXP):.4f} (deuteron / 1S0 virtual state)")
+    print(f"       d*        = {_d(d_star):.12f}")
+    print(f"       beta*     = {_d(b_star):.8f}    ({_d(abs(b_star)):.2f} "
           f"outside the hull)")
-    print(f"       |mu_sym|  = {float(abs(_Q + d_star)):.10f}")
-    print(f"       |mu_anti| = {float(ma_star):.4e}   <- T=0 within this of unbinding")
-    print(f"       ratio     = {float(ratio_at(d_star)):.6f}")
+    print(f"       |mu_sym|  = {_d(abs(_Q + d_star)):.10f}")
+    print(f"       |mu_anti| = {_fmt_sci(ma_star, '.4e')}   <- T=0 within this of unbinding")
+    print(f"       ratio     = {_d(ratio_at(d_star)):.6f}")
     print(f"     sensitivity — the point is not robust:")
     sens = []
     for e in ("1e-4", "1e-5", "1e-6"):
         rr = ratio_at(d_star - mp.mpf(e))
-        sens.append((e, float(rr)))
-        print(f"       d* - {e}:  ratio {float(rr):.4f}")
+        sens.append((e, rr))
+        print(f"       d* - {e}:  ratio {_d(rr):.4f}")
     ok = b_star < 0 and ma_star < mp.mpf("1e-9") and sens[0][1] < 20
     print(f"     so 33.7 is reachable only by tuning |mu_anti| to within")
-    print(f"     {float(ma_star):.1e} of zero — ten digits, not a mechanism.")
+    print(f"     {_fmt_sci(ma_star, '.1e')} of zero — ten digits, not a mechanism.")
     assertions.append(("A5_matching_nature_needs_hull_exit_and_finetuning", ok,
-                       f"beta* = {float(b_star):.6f}, |mu_anti| = "
-                       f"{float(ma_star):.3e}, ratio falls to {sens[0][1]:.2f} "
+                       f"beta* = {_d(b_star):.6f}, |mu_anti| = "
+                       f"{_fmt_sci(ma_star, '.3e')}, ratio falls to {_d(sens[0][1]):.2f} "
                        f"at d*-1e-4"))
     print(f"     -> {'PASS' if ok else 'FAIL'}")
 
@@ -352,10 +362,10 @@ def _main() -> int:
                      "max_abs_on_hull": mp.nstr(vertex, 12)})
         wb.add_data("multicrossing",
                     {"n_random_bonds": 200, "k_range": "2..6",
-                     "min_det_product": f"{min(prods):.12f}",
-                     "max_det_product": f"{max(prods):.12f}",
+                     "min_det_product": f"{_d(min(prods)):.12f}",
+                     "max_det_product": f"{_d(max(prods)):.12f}",
                      "n_with_correct_signs": n_ok,
-                     "best_ratio": f"{best:.12f}"})
+                     "best_ratio": f"{_d(best):.12f}"})
         wb.add_data("escape_condition",
                     {"inequality": "0 < d(d+h) < 2",
                      "fails_inside_hull": True,
@@ -365,7 +375,7 @@ def _main() -> int:
                      "d_star": mp.nstr(d_star, 14),
                      "beta_star": mp.nstr(b_star, 10),
                      "abs_mu_anti": mp.nstr(ma_star, 6),
-                     "sensitivity": {e: f"{v:.6f}" for e, v in sens}})
+                     "sensitivity": {e: f"{_d(v):.6f}" for e, v in sens}})
         for name, passed, detail in assertions:
             wb.add_assertion(name=name, computed=str(int(bool(passed))),
                              expected="1", tolerance=0, source=str(detail))

@@ -46,8 +46,10 @@ def cmapOf (h : Hom A Y) : CMap k A Y where
 
 /-- A `CMap` as a map of chain complexes. -/
 def CMap.toHom (φ : CMap k A Y) : fullCpx k A ⟶ fullCpx k Y :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (φ.g n))
-    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => φ.comm n y))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (φ.g n))
+    (fun n => by
+      rw [fullCpx_d, fullCpx_d]
+      exact ModuleCat.hom_ext (LinearMap.ext fun y => φ.comm n y))
 
 section rel
 
@@ -61,22 +63,25 @@ def subG (h : Carries φ Q Q') (n : ℕ) : Q.N n →ₗ[k] Q'.N n := (φ.g n).re
 
 /-- The map of subcomplexes. -/
 def subHom (h : Carries φ Q Q') : Q.cpx ⟶ Q'.cpx :=
-  ChainComplex.ofHom _ _ _ _ _ _ (fun n => ModuleCat.ofHom (subG φ h n))
-    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (φ.comm n y.1)))
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (subG φ h n))
+    (fun n => by
+      rw [SubCpx.cpx_d, SubCpx.cpx_d]
+      exact ModuleCat.hom_ext (LinearMap.ext fun y => Subtype.ext (φ.comm n y.1)))
 
 theorem relN_comap_subG (hP : Carries φ P P') (hQ : Carries φ Q Q') (n : ℕ) :
     relN P Q n ≤ (relN P' Q' n).comap (subG φ hQ n) := fun _ hx => hP n hx
 
 /-- The map of relative complexes. -/
 def relHom (hP : Carries φ P P') (hQ : Carries φ Q Q') : relCpx P Q ⟶ relCpx P' Q' :=
-  ChainComplex.ofHom _ _ _ _ _ _
-    (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (subG φ hQ n) (relN_comap_subG φ hP hQ n)))
-    (fun n => ModuleCat.hom_ext (LinearMap.ext fun y => by
+  ChainComplex.ofHom (fun n => ModuleCat.ofHom (Submodule.mapQ _ _ (subG φ hQ n) (relN_comap_subG φ hP hQ n)))
+    (fun n => by
+      rw [relCpx_d, relCpx_d]
+      refine ModuleCat.hom_ext (LinearMap.ext fun y => ?_)
       induction y using Submodule.Quotient.induction_on with
       | H x =>
         have hx : subG φ hQ n (restr Q n x) = restr Q' n (subG φ hQ (n + 1) x) :=
           Subtype.ext (φ.comm n x.1).symm
-        exact (congrArg (Submodule.Quotient.mk (p := relN P' Q' n)) hx).symm))
+        exact (congrArg (Submodule.Quotient.mk (p := relN P' Q' n)) hx).symm)
 
 /-- The map of pair sequences. -/
 def relSCHom (hPQ : Le P Q) (hPQ' : Le P' Q') (hP : Carries φ P P') (hQ : Carries φ Q Q') :
@@ -105,13 +110,13 @@ section sset
 
 /-- The map of simplicial sets of a map of affine simplicial sets. -/
 def sMap (h : Hom A Y) : toSSet A ⟶ toSSet Y where
-  app _ σ := h.f σ
-  naturality _ _ _ := funext fun σ => h.f_act _ σ
+  app _ := TypeCat.ofHom fun σ => h.f σ
+  naturality _ _ _ := ConcreteCategory.hom_ext _ _ fun σ => h.f_act _ σ
 
 variable (k) in
 /-- Mathlib's singular chain functor on simplicial sets, with coefficients in `k`. -/
 abbrev sChains : SSet.{u} ⥤ ChainComplex (ModuleCat.{u} k) ℕ :=
-  (AlgebraicTopology.SSet.singularChainComplexFunctor (ModuleCat.{u} k)).obj (ModuleCat.of k k)
+  (SSet.chainComplexFunctor (ModuleCat.{u} k)).obj (ModuleCat.of k k)
 
 theorem fullCpxIso_natural (h : Hom A Y) :
     (cmapOf (k := k) h).toHom ≫ (fullCpxIso Y k).hom = (fullCpxIso A k).hom ≫
@@ -119,8 +124,8 @@ theorem fullCpxIso_natural (h : Hom A Y) :
         (((SimplicialObject.whiskering _ _).obj (ModuleCat.free k)).map (sMap h)) := by
   ext n : 1
   refine ModuleCat.hom_ext (Finsupp.lhom_ext' fun σ => LinearMap.ext_ring ?_)
-  simp [fullCpxIso, CMap.toHom, cmapOf]
-  exact mapDomain_single.trans (ModuleCat.free_map_apply (R := k) _ σ).symm
+  exact (mapDomain_single (f := h.f (n := n)) (a := σ) (b := (1 : k))).trans
+    (ModuleCat.free_map_apply (R := k) ((sMap h).app (Opposite.op (SimplexCategory.mk n))) σ).symm
 
 /-- **The bridge to Mathlib's singular chains is natural.** -/
 theorem fullCpxIsoSigma_natural (h : Hom A Y) :

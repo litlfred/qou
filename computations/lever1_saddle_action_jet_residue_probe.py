@@ -156,15 +156,15 @@ def main() -> int:
         conv_ok &= conv < 1e-3
         same_pair_ok &= (pa2 == pb2)
         actions.append(A2)
-        print(f"  pair |z|={float(abs(za)):.4f}↔{float(abs(zb)):.4f}: "
-              f"A = {mp.nstr(A2, 8):>24}  |A| = {float(abs(A2)):.6f}  "
-              f"(conv {float(conv):.1e}; colliding sheets {pa2}"
+        print(f"  pair |z|={mp.nstr(abs(za), 6)}↔{mp.nstr(abs(zb), 6)}: "
+              f"A = {mp.nstr(A2, 8):>24}  |A| = {mp.nstr(abs(A2), 8)}  "
+              f"(conv {mp.nstr(conv, 3)}; colliding sheets {pa2}"
               f"{' = both ends' if pa2 == pb2 else f' vs {pb2} — DIFFER'})")
     inv_sqrt2 = 1 / mp.sqrt(2)
     print(f"\n  report-only comparison (numerology guard — no identification asserted):")
-    print(f"    measured Borel(1/2) datum ξ = 1/√2 ≈ {float(inv_sqrt2):.6f}; "
-          f"|A| values: {[f'{float(abs(A)):.5f}' for A in actions]}")
-    print(f"    |A|/(1/√2): {[f'{float(abs(A)/inv_sqrt2):.4f}' for A in actions]}")
+    print(f"    measured Borel(1/2) datum ξ = 1/√2 ≈ {mp.nstr(inv_sqrt2, 8)}; "
+          f"|A| values: {[mp.nstr(abs(A), 6) for A in actions]}")
+    print(f"    |A|/(1/√2): {[mp.nstr(abs(A) / inv_sqrt2, 5) for A in actions]}")
 
     # ---------- (B) ----------
     print("\n(B) z=∞ sheet expansions, n=0 residues, and jet exactness (exact sympy):")
@@ -245,7 +245,10 @@ def main() -> int:
                     "{0, ±5i/16}; jets n=1..4 have identically zero residues on every sheet — "
                     "the exactness (b)-invariant: d(X^(n−1)) has no periods/residues, so the "
                     "classical-jet rule cannot yield the nonzero lw tower."))
-        out = wb.save()
+        out = wb.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "Pure complex-cubic saddle-action and z=infty jet-residue period analysis; reads no value of q0.",
+        })
         print(f"\nWitness: {out}")
     except Exception as e:
         print(f"\n(witness skipped: {e})")

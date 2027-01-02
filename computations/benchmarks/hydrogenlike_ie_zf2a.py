@@ -50,6 +50,9 @@ out = dict(bean="qou-zf2a", preregistration="computations/benchmarks/PREREGISTRA
            inputs=dict(R_inf_QOU_formC_eV=str(R_QOU)[:40], alpha_inv_formC=str(1 / alpha)[:40]),
            rows=rows, O1_all_pass=all(r["O1_pass"] for r in rows), O2_all_pass=all(r["O2_pass"] for r in rows),
            O3_signs_positive=o3_pos, O3_increasing=o3_inc, O3_pass=o3_pos and o3_inc)
-(HERE / "hydrogenlike-ie-zf2a.witness.json").write_text(json.dumps(q0_stamped(out, "proton"), indent=2) + "\n")
+from qou_substrate.witness import WitnessBuilder as _WB
+_payload = q0_stamped(out, "proton")
+_WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="mpmath", q0_anchor="proton")
+(HERE / "hydrogenlike-ie-zf2a.witness.json").write_text(json.dumps(_payload, indent=2) + "\n")
 for r in rows: print(r)
 print({k: out[k] for k in ("O1_all_pass", "O2_all_pass", "O3_signs_positive", "O3_increasing")})

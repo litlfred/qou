@@ -105,7 +105,7 @@ theorem energy_act {n : ℕ} (ψ : TLFin ℂ (loop root) n →ₐ[ℂ] PlaneOp �
       have h' : (jonesRep root n a : TLFin ℂ (loop root) n) * (jonesRep root n a⁻¹ : TLFin ℂ (loop root) n) = 1 := by
         rw [← Units.val_mul, ← map_mul, mul_inv_cancel, map_one, Units.val_one]
       have h2 := congrArg (fun f => ψ f v) h'
-      dsimp only at h2
+      try dsimp only at h2
       rw [map_mul, map_one] at h2; exact h2
     rw [h]
 

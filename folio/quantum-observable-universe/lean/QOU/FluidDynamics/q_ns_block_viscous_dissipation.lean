@@ -50,9 +50,9 @@ namespace QOU.FluidDynamics.BlockViscous
 
 open QOU.AlgebraicSubstrate QOU.AlgebraicSubstrate.OqSU2
 
-section Field
+section RingLevel
 
-variable {K : Type*} [Field K] (q : Kˣ)
+variable {K : Type*} [CommRing K] (q : Kˣ)
 
 /-- `L` maps the block `K[ζ]` into itself. -/
 theorem lap_ev_mem (P : Polynomial K) : ∃ Q : Polynomial K, lap q (ev q P) = ev q Q := by
@@ -74,7 +74,7 @@ theorem lap_ev_mem (P : Polynomial K) : ∃ Q : Polynomial K, lap q (ev q P) = e
 
 /-- **The pair budget term is the energy rate of the linear block flow.**
 For `u = ev P` and `u̇ = −ν L u`, `h(u̇ u) + h(u u̇) = 2νq² h(X₊u · X₋u)`. -/
-theorem block_viscous_energy_rate (hq : ∀ n, qSqNum q n ≠ 0) (ν : K) (P : Polynomial K) :
+theorem block_viscous_energy_rate (hq : ∀ n, IsUnit (qSqNum q n)) (ν : K) (P : Polynomial K) :
     haarState q ((-ν) • lap q (ev q P) * ev q P) +
         haarState q (ev q P * ((-ν) • lap q (ev q P))) =
       (2 * ν * ((q : K) * q)) *
@@ -82,12 +82,10 @@ theorem block_viscous_energy_rate (hq : ∀ n, qSqNum q n ≠ 0) (ν : K) (P : P
   obtain ⟨Q, hQ⟩ := lap_ev_mem q P
   have hcomm : lap q (ev q P) * ev q P = ev q P * lap q (ev q P) := by
     rw [hQ, ev_comm]
-  have hb := haarState_budget_poly q (fun n => (hq n).isUnit) P P
-  simp only [qi_eq_inv] at hb
-  have h0 : (q : K) ≠ 0 := q.ne_zero
+  have hb := haarState_budget_poly q hq P P
+  have hqi : (q : K) * ((q⁻¹ : Kˣ) : K) = 1 := Units.mul_inv q
   rw [smul_mul_assoc, mul_smul_comm, hcomm, map_smul, smul_eq_mul, hb]
-  linear_combination (2 * ν * haarState q (ev q P * lap q (ev q P)) * ((q : K) * (q : K)⁻¹ + 1)) *
-    mul_inv_cancel₀ h0
+  linear_combination (2 * ν * haarState q (ev q P * lap q (ev q P)) * ((q : K) * ((q⁻¹ : Kˣ) : K) + 1)) * hqi
 
 /-- On an eigenpolynomial `L u = λ u` the energy rate of `u̇ = −νLu` is `−2νλ h(u·u)`. -/
 theorem block_eigenmode_energy_rate (ν l : K) (P : Polynomial K)
@@ -118,11 +116,11 @@ theorem compactStar_ev (P : Polynomial K) : compactStar q (ev q P) = ev q P := b
   | add P₁ P₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂]
   | monomial n c => rw [ev_monomial, map_smul, compactStar_pow, compactStar_zeta]
 
-end Field
+end RingLevel
 
 section Ordered
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
 theorem jk_pos {x : K} (hx : 0 ≤ x) (n : ℕ) : 0 < jk x (n + 1) := by
   induction n with
@@ -134,13 +132,13 @@ theorem qSqNum_ne_zero (n : ℕ) : qSqNum q n ≠ 0 := by
   exact (jk_pos (mul_self_nonneg (q : K)) n).ne'
 
 /-- **`L` is nonnegative for the Haar form on the block**, at the parameter `q = s⁻²`
-(bean `qou-ewqp`). -/
-theorem haarState_block_lap_nonneg (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1)
+(bean `qou-ewqp`), over any strictly ordered commutative ring where every `q^n - 1` (`n > 0`) is a unit. -/
+theorem haarState_block_lap_nonneg (s : Kˣ)
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((((s ^ 2)⁻¹ : Kˣ) : K) ^ n - 1))
     (P : Polynomial K) :
     0 ≤ haarState (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P * lap (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P)) := by
-  have hb := haarState_budget_poly (s ^ 2)⁻¹ (fun n => (qSqNum_ne_zero (s ^ 2)⁻¹ n).isUnit) P P
-  simp only [qi_eq_inv] at hb
-  have hn := haarState_plusMinus_nonpos s hq1 (ev (s ^ 2)⁻¹ P) (compactStar_ev (s ^ 2)⁻¹ P)
+  have hb := haarState_budget_poly (s ^ 2)⁻¹ (qSqNum_isUnit_of_pow_sub_one (s ^ 2)⁻¹ hq) P P
+  have hn := haarState_plusMinus_nonpos s hq (ev (s ^ 2)⁻¹ P) (compactStar_ev (s ^ 2)⁻¹ P)
   rw [hb] at hn
   simp only [inv_inv] at hn
   have hpos : 0 < ((s ^ 2 : Kˣ) : K) * ((s ^ 2 : Kˣ) : K) := mul_self_pos.2 (Units.ne_zero _)
@@ -148,13 +146,14 @@ theorem haarState_block_lap_nonneg (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) �
 
 /-- **The linear block flow dissipates.** For `ν ≥ 0`, the Haar energy rate of
 `u̇ = −νLu` on `K[ζ]` is `≤ 0`, at the parameter `q = s⁻²`. -/
-theorem block_viscous_dissipates (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1)
+theorem block_viscous_dissipates (s : Kˣ)
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((((s ^ 2)⁻¹ : Kˣ) : K) ^ n - 1))
     (ν : K) (hν : 0 ≤ ν) (P : Polynomial K) :
     haarState (s ^ 2)⁻¹ ((-ν) • lap (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P) * ev (s ^ 2)⁻¹ P) +
         haarState (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P * ((-ν) • lap (s ^ 2)⁻¹ (ev (s ^ 2)⁻¹ P))) ≤ 0 := by
-  rw [block_viscous_energy_rate (s ^ 2)⁻¹ (qSqNum_ne_zero (s ^ 2)⁻¹) ν P]
+  rw [block_viscous_energy_rate (s ^ 2)⁻¹ (qSqNum_isUnit_of_pow_sub_one (s ^ 2)⁻¹ hq) ν P]
   exact mul_nonpos_of_nonneg_of_nonpos (mul_nonneg (by positivity) (mul_self_nonneg _))
-    (haarState_plusMinus_nonpos s hq1 (ev (s ^ 2)⁻¹ P) (compactStar_ev (s ^ 2)⁻¹ P))
+    (haarState_plusMinus_nonpos s hq (ev (s ^ 2)⁻¹ P) (compactStar_ev (s ^ 2)⁻¹ P))
 
 end Ordered
 

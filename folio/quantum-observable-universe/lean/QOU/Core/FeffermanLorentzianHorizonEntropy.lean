@@ -547,7 +547,7 @@ section DynamicalHorizonConjectureBridge
 With the canonical `(3, 1)` Lorentzian Fefferman–Lee metric `g_θ` constructed unconditionally in
 `§1` and its background Sparling–Graham–Lee curvature `G_{ab} + (R_W/4) g_{ab} = (1/2) ξ_a ξ_b`
 proved in `§2`, this zero-instance class isolates the remaining **dynamical** bridge needed to
-discharge `LCQHorizonPunctureAreaConjecture` from QOU's action:
+derive the light-cone area law from QOU's action (its old class `LCQHorizonPunctureAreaConjecture` is retired to fsh-guts):
 1. `microscopic_puncture_extensivity`: `N_Σ` minimal boundary punctures carry `S_hor(N) = N * s_punct`,
 2. `fefferman_rindler_modular_boost`: hypersurface-orthogonal Rindler cuts of `(C(M³), g_θ)` obey
    the Bisognano–Wichmann modular period `S_hor(N) = (twoPi / hbar_eff) * K_boost(N)`,

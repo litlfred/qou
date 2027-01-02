@@ -1,3 +1,4 @@
+/- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
 import QOU.MassTheory.AtomTraceFactorisation
 
 /-!
@@ -26,6 +27,8 @@ Base ring: generic `[CommRing R]`, generic `R`-algebra `A`; the colimit corollar
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -- Ref: [leitner2026] bean qou-qkev; QOU/MassTheory/AtomTraceFactorisation.lean.
 -/
+
+set_option autoImplicit false
 
 namespace QOU.Mass.CombinerRecursion
 
@@ -100,6 +103,38 @@ theorem tr_atomWord_succ_colimit (isP : ℕ → Prop) [DecidablePred isP]
       = ((z + d (n + 1)) * nucleonTrace (ocneanuMarkovTraceAt U hqi) isP wp wn (n + 2))
         * trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d n) :=
   tr_atomWord_succ (ocneanuMarkovTraceAt U hqi) isP wp wn hp hn d n
+
+/-- **Telescoped combiner product on the Iwahori–Hecke tower**, for every Markov trace family at
+any parameter `z`: `cv(A) = cv(2) · ∏_{k=2}^{A-1} w(k)` (`n = A - 2`). -/
+theorem tr_atomWord_telescope_colimit (isP : ℕ → Prop) [DecidablePred isP]
+    (wp wn : List (ℕ × K × K)) (hp : ∀ l ∈ wp, l.1 ≤ 1) (hn : ∀ l ∈ wn, l.1 ≤ 1)
+    (d : ℕ → K) (n : ℕ) :
+    trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d n)
+      = trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d 0)
+        * ∏ j ∈ Finset.range n,
+            ((z + d (j + 1)) * nucleonTrace (ocneanuMarkovTraceAt U hqi) isP wp wn (j + 2)) :=
+  tr_atomWord_telescope (ocneanuMarkovTraceAt U hqi) isP wp wn hp hn d n
+
+/-- **Bundled colimit combiner recursion and telescoped product**
+(`prop:operator-valued-combiner-convergence`): for every Markov trace family on the Iwahori–Hecke
+tower at any parameter `z`, adding one nucleon multiplies the colimit trace by
+`w(A) = (z + d_{A-1}) · P_ν(z)`, and telescoping yields `cv(A) = cv(2) · ∏_{k=2}^{A-1} w(k)`
+(`n = A - 2`). -/
+theorem operator_valued_combiner_convergence (isP : ℕ → Prop) [DecidablePred isP]
+    (wp wn : List (ℕ × K × K)) (hp : ∀ l ∈ wp, l.1 ≤ 1) (hn : ∀ l ∈ wn, l.1 ≤ 1)
+    (d : ℕ → K) :
+    (∀ n : ℕ,
+      trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d (n + 1))
+        = ((z + d (n + 1)) * nucleonTrace (ocneanuMarkovTraceAt U hqi) isP wp wn (n + 2))
+          * trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d n)) ∧
+    (∀ n : ℕ,
+      trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d n)
+        = trFam U (atomWord (ocneanuMarkovTraceAt U hqi) isP wp wn d 0)
+          * ∏ j ∈ Finset.range n,
+              ((z + d (j + 1)) *
+                nucleonTrace (ocneanuMarkovTraceAt U hqi) isP wp wn (j + 2))) :=
+  ⟨tr_atomWord_succ_colimit U hqi isP wp wn hp hn d,
+    tr_atomWord_telescope_colimit U hqi isP wp wn hp hn d⟩
 
 end Colimit
 

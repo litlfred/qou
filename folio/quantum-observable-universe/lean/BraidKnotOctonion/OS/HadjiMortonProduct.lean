@@ -17,7 +17,7 @@ are invertible.
 Over the ring of the paper the skein is the polynomial algebra in `h_n`, `h*_n`, `n ≥ 1`
 (`annulus_polynomial`, Turaev's theorem in the form that the paper uses).
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus,
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus,
 Theorem 3.5
 -/
 
@@ -40,9 +40,7 @@ theorem hadji_morton_product : ∃ d : YoungDiagram × YoungDiagram → YoungDia
   obtain ⟨d, hd⟩ := mixed_product.{r}
   refine ⟨d, fun {R} _ {s v δ} hδ H p q => ?_⟩
   letI := Letters.braided (good hδ)
-  exact hd (h hδ H) (h' hδ H) ((ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_E (good hδ)))))
-    ((ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_F (good hδ))))) (fun n hn => ext0_neg _ hn)
-    (fun n hn => ext0_neg _ hn) p q
+  exact hd (h hδ H) (h' hδ H) (h_zero hδ) (h'_zero hδ) (h_neg hδ) (h'_neg hδ) p q
 
 /-- If the elements `Q_{λ,μ}` are linearly independent, the skein is the polynomial algebra in `h_n`, `h*_n`, `n ≥ 1`. -/
 theorem polynomial_of_independent {R : Type r} [CommRing R] {s v : Rˣ} {δ : R}
@@ -55,15 +53,13 @@ theorem polynomial_of_independent {R : Type r} [CommRing R] {s v : Rˣ} {δ : R}
   let φ : MvPolynomial (ℕ ⊕ ℕ) R →ₐ[R] Annulus hδ :=
     MvPolynomial.aeval (Sum.elim (fun n : ℕ => h hδ H (n + 1)) fun n : ℕ => h' hδ H (n + 1))
   have e1 : (fun n => φ (uh R n)) = h hδ H := by
-    refine (funext fun n => ?_).trans (ser_eq (h := h hδ H)
-      ((ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_E (good hδ))))) (fun n hn => ext0_neg _ hn))
+    refine (_root_.funext fun n => ?_).trans (ser_eq (h := h hδ H) (h_zero hδ) (h_neg hδ))
     refine (map_ser φ.toRingHom _ n).trans ?_
-    exact congrArg (fun f => ser f n) (funext fun n => MvPolynomial.aeval_X _ _)
+    exact congrArg (fun f => ser f n) (_root_.funext fun n => MvPolynomial.aeval_X _ _)
   have e2 : (fun n => φ (us R n)) = h' hδ H := by
-    refine (funext fun n => ?_).trans (ser_eq (h := h' hδ H)
-      ((ext0_nat _ 0).trans (hh_zero (rowM_zero (skein_F (good hδ))))) (fun n hn => ext0_neg _ hn))
+    refine (_root_.funext fun n => ?_).trans (ser_eq (h := h' hδ H) (h'_zero hδ) (h'_neg hδ))
     refine (map_ser φ.toRingHom _ n).trans ?_
-    exact congrArg (fun f => ser f n) (funext fun n => MvPolynomial.aeval_X _ _)
+    exact congrArg (fun f => ser f n) (_root_.funext fun n => MvPolynomial.aeval_X _ _)
   have key : ∀ p, φ (pairDet (uh R) (us R) p) = Q hδ H p.1 p.2 := fun p => by
     refine (map_pairDet φ.toRingHom _ _ p).trans ?_
     exact congrArg₂ (fun f g => pairDet f g p) e1 e2

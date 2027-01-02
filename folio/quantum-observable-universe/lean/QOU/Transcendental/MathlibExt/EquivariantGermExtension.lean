@@ -24,7 +24,7 @@ open Topology Filter
 /-- **A local map between homogeneous spaces extends over a simply connected space.** -/
 theorem exists_equivariant_extension {G X Y : Type*} [Group G] [TopologicalSpace G]
     [CompactSpace G] [TopologicalSpace Y] [T1Space Y] [SimplyConnectedSpace Y]
-    [LocPathConnectedSpace Y] (a : G → Y → Y) (ha : Continuous fun q : G × Y => a q.1 q.2)
+    [LocallyPathConnectedSpace Y] (a : G → Y → Y) (ha : Continuous fun q : G × Y => a q.1 q.2)
     (one : ∀ y, a 1 y = y) (mul : ∀ g h y, a (g * h) y = a g (a h y))
     {Γ : Set (X → X)} (hid : id ∈ Γ) (hcomp : ∀ ψ ∈ Γ, ∀ ψ' ∈ Γ, ψ ∘ ψ' ∈ Γ)
     {U : Set Y} (hU : IsOpen U) {o : Y} (ho : o ∈ U) (f₀ : Y → X)

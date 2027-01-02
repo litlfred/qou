@@ -23,7 +23,7 @@ theorem hasStrictDerivAt_Lob {t : ℝ} (h0 : 0 < t) (hπ : t < π) :
     exact QOU.Archimedean.BlochWignerPositive.hasDerivAt_Lob hs.1 hs.2
   have hs := sin_pos_of_pos_of_lt_pi h0 hπ
   have h2 : ContinuousAt (fun s => -log (2 * sin s)) t :=
-    ((continuousAt_const.mul continuous_sin.continuousAt).log (by positivity)).neg
+    ((continuousAt_const.mul continuous_sin.continuousAt).log (mul_pos two_pos hs).ne').neg
   exact (hasStrictDerivAt_of_hasDerivAt_of_continuousAt h1 h2).congr_deriv (by
     rw [log_mul two_ne_zero hs.ne', ls])
 

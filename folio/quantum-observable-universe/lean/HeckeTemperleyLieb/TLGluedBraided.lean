@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.TLGluedMonoidal
 import HeckeTemperleyLieb.TLGluedTwist
 import MathlibExt.Ribbon
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 /-!
 # The braiding on the glued Temperley–Lieb category

@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:41:23.336549+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T12:32:11.041974+00:00",
+  "commitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "assertions": [
     {
       "name": "all_candidates_transpose_invariant",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 43,
+  "durationMs": 35,
   "computation": "gap-a3-transpose-invariant-plambda-probe",
   "scriptFile": "gap_a3_transpose_invariant_plambda_probe.py",
-  "scriptHash": "620f92240219",
-  "scriptCommitSha": "9dce34a7b326c83f6f51a65aa1eb7de7270b46d0",
+  "scriptHash": "249520585220",
+  "scriptCommitSha": "76bb7e16a54577c6352b08d3d1695b8e2ab41fcc",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

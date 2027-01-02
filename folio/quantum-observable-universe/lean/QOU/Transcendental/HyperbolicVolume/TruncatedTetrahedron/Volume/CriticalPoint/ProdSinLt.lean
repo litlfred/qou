@@ -24,7 +24,7 @@ theorem prod_sin_lt {a b : Fin 4 → ℝ} (h : Split a b) {δ : ℝ} (hδ : 0 < 
     (∏ i, sin (a i)) * ∏ i, sin (b i - δ) < (∏ i, sin (a i + δ)) * ∏ i, sin (b i) := by
   rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
   have hl : ∀ i, b i < π := fun i => by linarith [h.1 0, h.2.2.1 0 i]
-  refine Finset.prod_lt_prod_of_nonempty (fun i _ => mul_pos (h.sin_a i)
+  refine Finset.prod_lt_prod_of_nonempty₀ (fun i _ => mul_pos (h.sin_a i)
     (sin_pos_of_pos_of_lt_pi (by linarith [hb i]) (by linarith [hl i]))) (fun i _ => ?_)
     Finset.univ_nonempty
   have h1 := mul_pos (sin_pos_of_pos_of_lt_pi hδ ((hb i).trans (hl i))) (h.sin_ab i i)

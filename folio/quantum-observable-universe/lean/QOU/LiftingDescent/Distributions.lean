@@ -187,9 +187,9 @@ lemma mapDomain_add_inj (he₁ : Function.Injective e₁) (he₂ : Function.Inje
     Finsupp.mapDomain_notin_range _ _ (by rintro ⟨x, hx⟩; exact hd x y hx)
   constructor
   · ext x; have := congrArg (fun f => f (e₁ x)) h
-    simpa [Finsupp.mapDomain_apply he₁, n₂] using this
+    simpa [Finsupp.mapDomain_apply_of_injective he₁, n₂] using this
   · ext y; have := congrArg (fun f => f (e₂ y)) h
-    simpa [Finsupp.mapDomain_apply he₂, n₁] using this
+    simpa [Finsupp.mapDomain_apply_of_injective he₂, n₁] using this
 
 lemma exists_of_coeff_embed_ne_zero (e : τ₁ → T) {P : MvPowerSeries τ₁ R} {u : T →₀ ℕ}
     (h : coeff u (embed e P) ≠ 0) : ∃ d, Finsupp.mapDomain e d = u := by

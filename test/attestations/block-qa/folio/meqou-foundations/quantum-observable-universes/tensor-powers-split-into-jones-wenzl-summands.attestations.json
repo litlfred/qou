@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/quantum-observable-universes/tensor-powers-split-into-jones-wenzl-summands",
+    "path": "folio/meqou-foundations/quantum-observable-universes/tensor-powers-split-into-jones-wenzl-summands"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "f62af2cb3e3b",
+          "ts": "f4f7a355c388",
+          "lean": "108685719307",
+          "lean_statement": "e5e0729ebe1e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "7601f2a089a17570146f0ef03d99d692c1c0379f",
+        "evidence": "Independent review 2027-01-02 read the first draft against the Lean and checked every proof step. Parts 1 to 4 true; one example over a ring was wrong, one citation pointed to the wrong page, and small steps were missing. All replaced by the author as the review proposed and not reviewed again. Lean proves parts 2 and 3 in the idempotent completion of the Temperley-Lieb category, the ingredients of part 1, and part 4 for tensor powers; the rest is on the page only."
+      }
+    ]
+  }
+}

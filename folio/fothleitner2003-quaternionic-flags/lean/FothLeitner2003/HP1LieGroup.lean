@@ -1,7 +1,7 @@
 import FothLeitner2003.BruhatQuatrisson
 import FothLeitner2003.HomogeneousRepresentative
 import Mathlib.Analysis.Quaternion
-import Mathlib.Analysis.Matrix
+import Mathlib.Analysis.Matrix.Normed
 
 /-!
 # Propositions 4.1 and 5.4 of [fothleitner2003] on the Lie group `Sp(2)` and on `ℍP¹`
@@ -45,9 +45,9 @@ lemma evalAt_mem (p : P) {n : ℕ} {Z : ExteriorAlgebra (Fn I P) (VF I P)}
     (hZ : Z ∈ ⋀[Fn I P]^n (VF I P)) : evalAt p Z ∈ ⋀[ℝ]^n (TangentSpace I p) := by
   refine hom_ind (C := fun n Z => evalAt p Z ∈ ⋀[ℝ]^n (TangentSpace I p)) (fun a => ?_)
     (fun n x y hx hy => ?_) (fun n u w _ ih => ?_) hZ
-  · dsimp only; rw [evalAt_algebraMap]; exact alg_mem _
-  · dsimp only; rw [RingHom.map_add]; exact Submodule.add_mem _ hx hy
-  · dsimp only; rw [RingHom.map_mul, evalAt_ι]; exact ι_mul_mem _ ih
+  · rw [evalAt_algebraMap]; exact alg_mem _
+  · rw [RingHom.map_add]; exact Submodule.add_mem _ hx hy
+  · rw [RingHom.map_mul, evalAt_ι]; exact ι_mul_mem _ ih
 
 /-- There are no `n`-vectors on a space of dimension less than `n`. -/
 lemma pow_eq_bot {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W] {n : ℕ}
@@ -58,6 +58,15 @@ lemma pow_eq_bot {W : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDimensional 
   have := hv.fintype_card_le_finrank
   rw [Fintype.card_fin] at this
   omega
+
+omit [IsManifold I ∞ P] in
+/-- An `n`-vector at a point is zero when the dimension is less than `n`. -/
+lemma eq_zero_of_mem_pow [FiniteDimensional ℝ V] {n : ℕ} (hV : Module.finrank ℝ V < n) (p : P)
+    {x : ExteriorAlgebra ℝ (TangentSpace I p)} (h : x ∈ ⋀[ℝ]^n (TangentSpace I p)) : x = 0 := by
+  have key : ∀ x : ExteriorAlgebra ℝ V, x ∈ ⋀[ℝ]^n V → x = 0 := fun x hx => by
+    rw [pow_eq_bot hV] at hx
+    exact (Submodule.mem_bot ℝ).1 hx
+  exact key x h
 
 section Quatrisson
 
@@ -72,12 +81,10 @@ def IsQuatrisson (ξ : ∀ p : P, ExteriorAlgebra ℝ (TangentSpace I p)) : Prop
 /-- On a manifold of dimension at most `6` every smooth 4-vector field is a quatrisson structure. -/
 lemma evalAt_br_eq_zero [FiniteDimensional ℝ V] (hV : Module.finrank ℝ V < 7)
     {Z : ExteriorAlgebra (Fn I P) (VF I P)} (hZ : Z ∈ ⋀[Fn I P]^4 (VF I P)) (p : P) :
-    evalAt p (br ℝ Z Z) = 0 := by
-  haveI : FiniteDimensional ℝ (TangentSpace I p) := inferInstanceAs (FiniteDimensional ℝ V)
-  have h1 : br ℝ Z Z ∈ ⋀[Fn I P]^7 (VF I P) := br_mem ℝ hZ hZ
+    evalAt p (br ℝ (A := Fn I P) (L := VF I P) Z Z) = 0 := by
+  have h1 : br ℝ (A := Fn I P) (L := VF I P) Z Z ∈ ⋀[Fn I P]^7 (VF I P) := br_mem ℝ hZ hZ
   have h2 := evalAt_mem p h1
-  rw [pow_eq_bot (W := TangentSpace I p) hV] at h2
-  exact (Submodule.mem_bot ℝ).1 h2
+  exact eq_zero_of_mem_pow hV p h2
 
 end Quatrisson
 
@@ -127,6 +134,7 @@ open BruhatQuatrisson Quaternion
 open Matrix (diagonal)
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
+attribute [-instance] instTopologicalSpaceMatrix
 
 /-- **The Lie group `Sp(n)`**: a Lie group with a faithful smooth representation by quaternionic
 matrices, whose image is the group of matrices with `g g* = 1` and whose derivative at `1` is an
@@ -197,8 +205,12 @@ lemma kappaField_spheroid (hρ : IsSp J n ρ) {Λ : ExteriorAlgebra ℝ (GroupLi
       (LinearMap.ker_eq_bot.2 hρ.injective_deriv) ?_
     have h5 : (dρ J ρ 1).toLinearMap ∘ₗ A.toLinearMap =
         Ad (diagonal d) ∘ₗ (dρ J ρ 1).toLinearMap := LinearMap.ext h3
-    rw [← AlgHom.comp_apply, map_comp_map, h5, ← map_comp_map, AlgHom.comp_apply, hΛ,
-      map_Ad_Lam hd]
+    have key : ∀ x : ExteriorAlgebra ℝ E, map (dρ J ρ 1).toLinearMap x = Lam ℝ n →
+        map (dρ J ρ 1).toLinearMap (map A.toLinearMap x) = map (dρ J ρ 1).toLinearMap x :=
+      fun x hx => by
+        rw [← AlgHom.comp_apply, map_comp_map, h5, ← map_comp_map, AlgHom.comp_apply, hx,
+          map_Ad_Lam hd]
+    exact key Λ hΛ
   have h6 : (dR J σ 1).comp A = dL J σ 1 := by
     have h7 := dR_comp J σ⁻¹ σ σ
     rw [mul_inv_cancel, inv_mul_cancel] at h7

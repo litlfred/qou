@@ -1,0 +1,1077 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:49:50.599872+00:00",
+  "commitSha": "9ecc16aa56c02474a1ac5851e2f7b59d4d605d83",
+  "assertions": [
+    {
+      "name": "d1_D2_clifford_dim",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d1_D2_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_dirac_complex_dim",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d1_D2_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_minimal_irrep_real_dim",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d1_D2_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_weyl_complex_dim",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d1_D2_weyl_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d1_D2_anomaly_polygon_vertices",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d1_D2_anomaly_polygon_vertices_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_clifford_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d2_D3_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_dirac_complex_dim",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d2_D3_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d2_D3_minimal_irrep_real_dim",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d2_D3_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_clifford_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d3_D4_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_dirac_complex_dim",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d3_D4_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_minimal_irrep_real_dim",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d3_D4_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_weyl_complex_dim",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d3_D4_weyl_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d3_D4_anomaly_polygon_vertices",
+      "computed": "3.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d3_D4_anomaly_polygon_vertices_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_clifford_dim",
+      "computed": "32.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "32",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d4_D5_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_dirac_complex_dim",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d4_D5_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d4_D5_minimal_irrep_real_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d4_D5_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_clifford_dim",
+      "computed": "64.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "64",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d5_D6_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_dirac_complex_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d5_D6_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_minimal_irrep_real_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d5_D6_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_weyl_complex_dim",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d5_D6_weyl_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d5_D6_anomaly_polygon_vertices",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d5_D6_anomaly_polygon_vertices_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_clifford_dim",
+      "computed": "128.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "128",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d6_D7_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_dirac_complex_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d6_D7_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d6_D7_minimal_irrep_real_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d6_D7_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_clifford_dim",
+      "computed": "256.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "256",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d7_D8_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_dirac_complex_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d7_D8_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_minimal_irrep_real_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d7_D8_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_weyl_complex_dim",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d7_D8_weyl_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_D8_anomaly_polygon_vertices",
+      "computed": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "5",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d7_D8_anomaly_polygon_vertices_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_clifford_dim",
+      "computed": "512.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "512",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d8_D9_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_dirac_complex_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d8_D9_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d8_D9_minimal_irrep_real_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d8_D9_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_clifford_dim",
+      "computed": "1024.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1024",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d9_D10_clifford_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_dirac_complex_dim",
+      "computed": "32.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "32",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d9_D10_dirac_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_minimal_irrep_real_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d9_D10_minimal_irrep_real_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_weyl_complex_dim",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d9_D10_weyl_complex_dim_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d9_D10_anomaly_polygon_vertices",
+      "computed": "6.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d9_D10_anomaly_polygon_vertices_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "polygon_D4_3gon_opposite_weight_trace",
+      "computed": "0e-134",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "polygon_D4_3gon_opposite_weight_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "polygon_D8_5gon_opposite_weight_trace",
+      "computed": "0e-134",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "polygon_D8_5gon_opposite_weight_trace_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "polygon_D2_2gon_opposite_weight_trace_sqrt2",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "polygon_D2_2gon_opposite_weight_trace_sqrt2_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "polygon_D6_4gon_opposite_weight_trace_sqrt2",
+      "computed": "8.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "polygon_D6_4gon_opposite_weight_trace_sqrt2_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "polygon_D10_6gon_opposite_weight_trace_sqrt2",
+      "computed": "16.00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "16",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "polygon_D10_6gon_opposite_weight_trace_sqrt2_dual_engine_parity",
+      "computed": "3.6066322725725530394e-130",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "tower_d1_to_d9_chiral_zero_pure_grav_count",
+      "computed": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "tower_d1_to_d9_chiral_zero_pure_grav_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "tower_d1_to_d9_chiral_zero_grav_massive_majorana_count",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "tower_d1_to_d9_chiral_zero_grav_massive_majorana_count_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    },
+    {
+      "name": "d7_over_d3_weyl_dim_ratio",
+      "computed": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "4",
+      "passed": true,
+      "tolerance": "1e-120",
+      "unit": "dimensionless",
+      "source": "exact_clifford_bott_tower"
+    },
+    {
+      "name": "d7_over_d3_weyl_dim_ratio_dual_engine_parity",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-95",
+      "unit": "abs_diff",
+      "source": "flint_arb_vs_mpmath_130dps"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 120,
+  "computation": "general-tower-clifford-bott-spinor-and-anomaly-parity",
+  "scriptFile": "general_tower_clifford_bott_spinor_and_anomaly_parity_probe.py",
+  "scriptHash": "41100751a757",
+  "scriptCommitSha": "9ecc16aa56c02474a1ac5851e2f7b59d4d605d83",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 130,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/general_tower_clifford_bott_spinor_and_anomaly_parity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/general_tower_clifford_bott_spinor_and_anomaly_parity_probe.py"
+  },
+  "description": "135-dps flint.arb + 130-dps mpmath + exact SymPy (95-dps parity, 0 raw floats, 0 fitted parameters, selected=none, q0Anchor=independent, fake_retirements=0) exhausting Cl(1, d), Bott mod-8 spinor reality/chirality, anomaly-polygon vertex ladders, and Alvarez-Gaume-Witten pure gravitational anomaly parity across d = 1..9.",
+  "data": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "precision": {
+      "flint_arb_dps": "135",
+      "mpmath_dps": "130",
+      "parity_tolerance": "1e-95",
+      "certified_quantities": "45",
+      "max_dual_engine_gap": "3.6066322725726e-130"
+    },
+    "sympy_exact_verification": {
+      "sympy_odd_polygon_opposite_weight_m0_m1_m2_residual": "0",
+      "sympy_even_polygon_opposite_weight_2w2m2_residual": "0"
+    },
+    "general_tower_d1_to_d9_atlas": {
+      "d=1_D=2": {
+        "spatial_dim_d": "1",
+        "spacetime_dim_D": "2",
+        "D_mod_8": "2",
+        "clifford_dim": "4",
+        "dirac_complex_dim": "2",
+        "weyl_exists": "true",
+        "weyl_complex_dim": "1",
+        "minimal_irrep_real_dim": "1",
+        "real_majorana_structure": "true",
+        "massive_majorana": "true",
+        "symplectic_only": "false",
+        "majorana_weyl": "true",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Majorana-Weyl (real chiral)",
+        "anomaly_form_degree": "4",
+        "anomaly_polygon_vertices": "2",
+        "pure_gravitational_anomaly": "true"
+      },
+      "d=2_D=3": {
+        "spatial_dim_d": "2",
+        "spacetime_dim_D": "3",
+        "D_mod_8": "3",
+        "clifford_dim": "8",
+        "dirac_complex_dim": "2",
+        "weyl_exists": "false",
+        "weyl_complex_dim": "none",
+        "minimal_irrep_real_dim": "2",
+        "real_majorana_structure": "true",
+        "massive_majorana": "true",
+        "symplectic_only": "false",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Massive-Majorana (non-chiral real)",
+        "anomaly_form_degree": "none",
+        "anomaly_polygon_vertices": "none",
+        "pure_gravitational_anomaly": "false"
+      },
+      "d=3_D=4": {
+        "spatial_dim_d": "3",
+        "spacetime_dim_D": "4",
+        "D_mod_8": "4",
+        "clifford_dim": "16",
+        "dirac_complex_dim": "4",
+        "weyl_exists": "true",
+        "weyl_complex_dim": "2",
+        "minimal_irrep_real_dim": "4",
+        "real_majorana_structure": "true",
+        "massive_majorana": "true",
+        "symplectic_only": "false",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "true",
+        "spinor_class": "Complex-Weyl + Massive-Majorana (no doubling)",
+        "anomaly_form_degree": "6",
+        "anomaly_polygon_vertices": "3",
+        "pure_gravitational_anomaly": "false"
+      },
+      "d=4_D=5": {
+        "spatial_dim_d": "4",
+        "spacetime_dim_D": "5",
+        "D_mod_8": "5",
+        "clifford_dim": "32",
+        "dirac_complex_dim": "4",
+        "weyl_exists": "false",
+        "weyl_complex_dim": "none",
+        "minimal_irrep_real_dim": "8",
+        "real_majorana_structure": "false",
+        "massive_majorana": "false",
+        "symplectic_only": "true",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Symplectic-Majorana (non-chiral pseudoreal)",
+        "anomaly_form_degree": "none",
+        "anomaly_polygon_vertices": "none",
+        "pure_gravitational_anomaly": "false"
+      },
+      "d=5_D=6": {
+        "spatial_dim_d": "5",
+        "spacetime_dim_D": "6",
+        "D_mod_8": "6",
+        "clifford_dim": "64",
+        "dirac_complex_dim": "8",
+        "weyl_exists": "true",
+        "weyl_complex_dim": "4",
+        "minimal_irrep_real_dim": "8",
+        "real_majorana_structure": "false",
+        "massive_majorana": "false",
+        "symplectic_only": "true",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Symplectic-Majorana-Weyl (pseudoreal chiral)",
+        "anomaly_form_degree": "8",
+        "anomaly_polygon_vertices": "4",
+        "pure_gravitational_anomaly": "true"
+      },
+      "d=6_D=7": {
+        "spatial_dim_d": "6",
+        "spacetime_dim_D": "7",
+        "D_mod_8": "7",
+        "clifford_dim": "128",
+        "dirac_complex_dim": "8",
+        "weyl_exists": "false",
+        "weyl_complex_dim": "none",
+        "minimal_irrep_real_dim": "16",
+        "real_majorana_structure": "false",
+        "massive_majorana": "false",
+        "symplectic_only": "true",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Symplectic-Majorana (non-chiral pseudoreal)",
+        "anomaly_form_degree": "none",
+        "anomaly_polygon_vertices": "none",
+        "pure_gravitational_anomaly": "false"
+      },
+      "d=7_D=8": {
+        "spatial_dim_d": "7",
+        "spacetime_dim_D": "8",
+        "D_mod_8": "0",
+        "clifford_dim": "256",
+        "dirac_complex_dim": "16",
+        "weyl_exists": "true",
+        "weyl_complex_dim": "8",
+        "minimal_irrep_real_dim": "16",
+        "real_majorana_structure": "true",
+        "massive_majorana": "false",
+        "symplectic_only": "false",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "true",
+        "spinor_class": "Complex-Weyl + Pseudo-Majorana",
+        "anomaly_form_degree": "10",
+        "anomaly_polygon_vertices": "5",
+        "pure_gravitational_anomaly": "false"
+      },
+      "d=8_D=9": {
+        "spatial_dim_d": "8",
+        "spacetime_dim_D": "9",
+        "D_mod_8": "1",
+        "clifford_dim": "512",
+        "dirac_complex_dim": "16",
+        "weyl_exists": "false",
+        "weyl_complex_dim": "none",
+        "minimal_irrep_real_dim": "16",
+        "real_majorana_structure": "true",
+        "massive_majorana": "false",
+        "symplectic_only": "false",
+        "majorana_weyl": "false",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Pseudo-Majorana (non-chiral real)",
+        "anomaly_form_degree": "none",
+        "anomaly_polygon_vertices": "none",
+        "pure_gravitational_anomaly": "false"
+      },
+      "d=9_D=10": {
+        "spatial_dim_d": "9",
+        "spacetime_dim_D": "10",
+        "D_mod_8": "2",
+        "clifford_dim": "1024",
+        "dirac_complex_dim": "32",
+        "weyl_exists": "true",
+        "weyl_complex_dim": "16",
+        "minimal_irrep_real_dim": "16",
+        "real_majorana_structure": "true",
+        "massive_majorana": "true",
+        "symplectic_only": "false",
+        "majorana_weyl": "true",
+        "complex_chiral_weyl": "false",
+        "spinor_class": "Majorana-Weyl (real chiral)",
+        "anomaly_form_degree": "12",
+        "anomaly_polygon_vertices": "6",
+        "pure_gravitational_anomaly": "true"
+      }
+    },
+    "uniqueness_verdict": {
+      "chiral_dimensions_in_d1_to_d9": [
+        "1",
+        "3",
+        "5",
+        "7",
+        "9"
+      ],
+      "pure_gravitational_anomaly_dims_in_d1_to_d9": [
+        "1",
+        "5",
+        "9"
+      ],
+      "majorana_weyl_dims_in_d1_to_d9": [
+        "1",
+        "9"
+      ],
+      "symplectic_only_dims_in_d1_to_d9": [
+        "4",
+        "5",
+        "6"
+      ],
+      "chiral_and_zero_pure_grav_dims_in_d1_to_d9": [
+        "3",
+        "7"
+      ],
+      "unique_chiral_zero_grav_massive_majorana_dim_in_d1_to_d9": "3",
+      "d3_minimal_weyl_complex_dim": "2",
+      "d3_minimal_majorana_real_dim": "4"
+    },
+    "comparison_boundary_tier2_continuum": {
+      "status": "quarantined_atiyah_singer_and_agw_continuum_theorems",
+      "bott_periodicity": "R. Bott, Ann. of Math. 70, 313 (1959); Atiyah-Bott-Shapiro, Topology 3, 3 (1964)",
+      "gravitational_anomalies": "L. Alvarez-Gaume and E. Witten, Nucl. Phys. B 234, 269 (1984)"
+    }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "General-Tower Pillar T5 Clifford/Bott mod-8 spinor and anomaly-parity exhaustion across d = 1..9 (independent of q_0 anchor choice).",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0
+}

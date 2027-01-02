@@ -35,7 +35,8 @@ theorem nuA_eig {k : ℕ} (hk : 2 ≤ k) (a : Fin (k - 1)) :
       (if x.val = a.val + 1 then sk k (x.val + 1) else 0) +
         (if x.val + 1 = a.val then sk k (x.val + 1) else 0) := by
     intro x
-    simp only [adjFin]
+    have h : adjFin a x ↔ x.val = a.val + 1 ∨ x.val + 1 = a.val := by unfold adjFin; omega
+    rw [if_congr h rfl rfl]
     split_ifs <;> first | (exfalso; omega) | simp
   rw [sum_congr rfl fun x _ => hsplit x, sum_add_distrib,
     Fin.sum_univ_eq_sum_range (fun j => if j = a.val + 1 then sk k (j + 1) else 0),

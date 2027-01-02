@@ -6,6 +6,7 @@ import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FinCases
 import Mathlib.Data.Fin.VecNotation
+import Mathlib.Data.Fintype.Basic
 
 /-!
 # A Higgs in a one-dimensional `A₄` character gives a degenerate Yukawa

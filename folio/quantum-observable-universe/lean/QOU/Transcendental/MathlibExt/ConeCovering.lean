@@ -37,7 +37,7 @@ theorem isCoveringMap_proj : IsCoveringMap (proj a h) := by
         change act (deck a h (s * t)) x = _
         rw [map_mul]; rfl }
   haveI : ContinuousConstSMul Q (coneCover a h) :=
-    ⟨fun s => (show coneCover a h ⟶ coneCover a h from deck a h s).hom.continuous⟩
+    ⟨fun s => (show coneCover a h ⟶ coneCover a h from (deck a h s).asHom).hom.continuous⟩
   exact IsCoveringMap.of_mulAction (G := Q) (isQuotientMap_proj a h) (proj_eq_iff a h)
     (exists_isOpen a h)
 

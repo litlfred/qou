@@ -103,5 +103,12 @@
  "checks": {
   "Q3a_dim2_scalar_on_W_minus": true,
   "Q3b_same_magnitude_all_four": true
- }
+ },
+ "scriptHash": "7980ac336910",
+ "scriptCommitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "commitSha": "64f8fcf19c04bc12e4b9da71bc5a9133821d5ee2",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:50:22.459997+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

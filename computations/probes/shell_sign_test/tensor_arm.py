@@ -35,8 +35,9 @@ def main():
     w.set_description("Addendum T: single-frequency Dirac tensor reading C_T = -2 (q0 - 1) against the corpus C and zero, "
                       "extended detrend basis; AME2020 comparison only; nothing wired.")
     w.add_data("scores", fmt)
-    for k, v in preds.items():
-        w.add_assertion(f"prediction_{k}", 1 if v else 0, 1, tolerance=0, source="PREREGISTRATION.md addendum T")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from preregistered_outcome import record_predictions  # noqa: E402
+    record_predictions(w, preds, Path(__file__).resolve().parent / "PREREGISTRATION.md", source="PREREGISTRATION.md addendum T")
     w.save()
 
 

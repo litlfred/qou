@@ -1,0 +1,82 @@
+import { chapter, section } from "../../schema/builders";
+
+/**
+ * Chapter 10: Organic Chemistry from Hopf Chains.
+ *
+ * Carbon's half-filled second shell (4 open linking sites) gives it
+ * unique chain-forming ability.  This chapter develops the theory of
+ * molecular Hopf chains and threaded rings, introduces the threading
+ * link T(2,N) whose Alexander polynomial halves the crossing energy,
+ * and compares the predicted C₆ chain → benzene barrier to experiment
+ * with no free parameters.
+ */
+export default chapter({
+  title: "Organic Chemistry from Hopf Chains",
+  label: "chap:organic-chemistry",
+  sections: [
+    // ── §1. Covalent bonding as shared sub-Hopf links ────────────────
+    section({
+      title: "Covalent bonding as shared sub-Hopf links",
+      label: "sec:covalent-bonding",
+      blocks: [
+        "organic-chemistry-chapter-thread",
+        "covalent-bonding-intro",
+        "metallic-character-knot",
+        "covalent-bond-types",
+        "covalent-bond-types-remark",
+        "carbon-valence",
+      ],
+    }),
+
+    // ── §2. Molecular Hopf chains and rings ──────────────────────────
+    section({
+      title: "Molecular Hopf chains and rings",
+      label: "sec:molecular-chains-rings",
+      blocks: [
+        "molecular-chains-rings-intro",
+        "molecular-hopf-chain",
+        "molecular-hopf-chain-crossing-energy",
+        "threading-link",
+        "threading-link-remark",
+        "threading-link-alexander",
+        "threading-link-weight",
+        "molecular-hopf-ring",
+        "chain-ring-linking-weights",
+        "chain-ring-linking-weights-proof",
+        "ring-closure-barrier",
+        "hopf-ring-rigidity",
+        "chain-spring-modes",
+        "ring-closure-superstability",
+      ],
+    }),
+
+    // ── §3. Linear C₆, benzene, and the cyclisation barrier ──────────
+    section({
+      title: "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier",
+      label: "sec:carbon-chains-benzene",
+      blocks: [
+        "carbon-chains-benzene-intro",
+        "carbon-chain-c6",
+        "benzene-ring",
+        "chain-ring-energy",
+        "chain-ring-comparison",
+        "chain-ring-comparison-table3-data",
+        "chain-ring-open-problems",
+      ],
+    }),
+
+    // ── §4. Organic chain taxonomy and four-strand confinement ───────
+    section({
+      title: "Organic chain taxonomy and the four-strand confinement toolbox",
+      label: "sec:organic-taxonomy",
+      blocks: [
+        "organic-taxonomy-intro",
+        "organic-chain-taxonomy",
+        "organic-gb-confinement-toolbox",
+        "organic-gb-confinement-toolbox-proof",
+        "organic-gb-confinement-toolbox-conjecture",
+        "outro-organic-chemistry",
+      ],
+    }),
+  ],
+});

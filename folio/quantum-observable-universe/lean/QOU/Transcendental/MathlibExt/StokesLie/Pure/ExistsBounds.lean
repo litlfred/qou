@@ -42,7 +42,7 @@ theorem exists_bounds {U K : Set ℂˣ} (hK : K ⊆ U) (hc : IsCompact K) {X : �
   obtain ⟨a, ha⟩ := hc.exists_bound_of_continuousOn (f := fun z : ℂˣ => (z : ℂ))
     Units.continuous_val.continuousOn
   obtain ⟨b, hb⟩ := hc.exists_bound_of_continuousOn (f := fun z : ℂˣ => ((z⁻¹ : ℂˣ) : ℂ))
-    (Units.continuous_val.comp continuous_inv).continuousOn
+    Units.continuous_coe_inv.continuousOn
   obtain ⟨e, he⟩ := hc.exists_bound_of_continuousOn (hX.mono hK)
   refine ⟨max 1 (max a (max b e)), le_max_left _ _, fun z hz => ⟨?_, ?_, ?_⟩⟩
   · exact (ha z hz).trans (by simp)

@@ -739,4 +739,92 @@ theorem weinberg_dim5_rg_and_chiral_quark_ratio_statement {R : Type u} [CommRing
     fun K _ _ _ Q S' mu md ms => kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain
       Q S' mu md ms⟩
 
+/-! ## §5. Statement theorems of the split blocks -/
+
+/-- **Items 1–2 of `thm:weinberg-dim5-rg-and-chiral-ckm-alpha`.** Over a commutative ring, the
+cleared coefficient identities `15 α_κ`, `15 γ_{κ,3}` and the two Higgs-leg cancellations; over
+every strict ordered commutative ring, positivity of `α_κ` and `γ_{κ,3}`. -/
+theorem weinberg_dim5_coefficient_identities_statement {R : Type u} [CommRing R]
+    (g1_sq g2_sq g3_sq lam_H yt_sq yb_sq yc_sq ytau_sq : R) :
+    (15 * weinbergDim5Alpha g2_sq lam_H yt_sq yb_sq ytau_sq =
+        cleared20TopGamma g1_sq g2_sq g3_sq yt_sq
+          + 160 * g3_sq + 17 * g1_sq + 60 * lam_H + 90 * yb_sq + 30 * ytau_sq ∧
+      15 * weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq =
+        cleared20TopGamma g1_sq g2_sq g3_sq yt_sq
+          + 160 * g3_sq + 17 * g1_sq + 60 * lam_H + 90 * yb_sq - 15 * ytau_sq) ∧
+    (2 * cleared4TauGamma g1_sq g2_sq yt_sq yb_sq ytau_sq
+        - 4 * weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq =
+        24 * ytau_sq - 16 * lam_H - 6 * g2_sq - 18 * g1_sq ∧
+      2 * cleared20CharmGamma g1_sq g2_sq g3_sq yt_sq yb_sq yc_sq ytau_sq
+        - 20 * weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq =
+        180 * yc_sq + 60 * ytau_sq - 320 * g3_sq - 80 * lam_H - 30 * g2_sq - 34 * g1_sq) ∧
+    (∀ (K : Type u) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+        (g2_sq lam_H yt_sq yb_sq ytau_sq : K),
+      (3 * g2_sq < 4 * lam_H + 6 * yt_sq → 0 ≤ yb_sq → 0 ≤ ytau_sq →
+        0 < weinbergDim5Alpha g2_sq lam_H yt_sq yb_sq ytau_sq) ∧
+      (3 * g2_sq + ytau_sq < 4 * lam_H + 6 * yt_sq → 0 ≤ yb_sq →
+        0 < weinbergDim5Gamma3 g2_sq lam_H yt_sq yb_sq ytau_sq)) :=
+  ⟨weinberg_dim5_top_yukawa_su2_cancellation g1_sq g2_sq g3_sq lam_H yt_sq yb_sq ytau_sq,
+    weinberg_dim5_two_way_higgs_leg_cancellation g1_sq g2_sq g3_sq lam_H yt_sq yb_sq yc_sq ytau_sq,
+    fun _ _ _ _ g2 lam yt yb yta => weinberg_dim5_alpha_and_gamma3_pos g2 lam yt yb yta⟩
+
+/-- **`prop:kaplan-manohar-ellipse-chain`.** Over a commutative ring, the cleared quadratic and
+linearised factorisations of the Kaplan–Manohar ellipse; over every strict ordered commutative
+ring, exclusion of `m_u = 0` and the strict chain `0 < m_u < m_d < m_s`. -/
+theorem kaplan_manohar_ellipse_statement {R : Type u} [CommRing R] (Q_sq S m_u m_d m_s : R) :
+    ((4 * Q_sq * (m_d ^ 2 - m_u ^ 2) - (4 * m_s ^ 2 - (m_u + m_d) ^ 2) =
+        -((4 * Q_sq - 1) * m_u ^ 2 - 2 * m_u * m_d
+          + (4 * m_s ^ 2 - (4 * Q_sq + 1) * m_d ^ 2))) ∧
+      (2 * m_s = S * (m_u + m_d) →
+        4 * Q_sq * (m_d ^ 2 - m_u ^ 2) - (4 * m_s ^ 2 - (m_u + m_d) ^ 2) =
+          (m_u + m_d) * ((4 * Q_sq - S ^ 2 + 1) * m_d - (4 * Q_sq + S ^ 2 - 1) * m_u))) ∧
+    (∀ (K : Type u) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+        (Q_sq S m_u m_d m_s : K),
+      ((4 * Q_sq * (m_d ^ 2 - m_u ^ 2) = 4 * m_s ^ 2 - (m_u + m_d) ^ 2 →
+        0 ≤ m_u → 0 < m_d → 0 < Q_sq → m_u + m_d < 2 * m_s →
+        4 * m_s ^ 2 < (4 * Q_sq + 1) * m_d ^ 2 →
+        m_u ≠ 0 ∧ 0 < m_u ∧ m_u < m_d)) ∧
+      (((4 * Q_sq + S ^ 2 - 1) * m_u = (4 * Q_sq - S ^ 2 + 1) * m_d →
+        2 * m_s = S * (m_u + m_d) →
+        0 < m_d → 1 < S ^ 2 → S ^ 2 < 4 * Q_sq + 1 → 2 ≤ S →
+        0 < m_u ∧ m_u < m_d ∧ m_d < m_s ∧ m_u ≠ 0))) :=
+  ⟨kaplan_manohar_ellipse_quadratic_and_linear_factorizations Q_sq S m_u m_d m_s,
+    fun _ _ _ _ Q S' mu md ms =>
+      kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain Q S' mu md ms⟩
+
+/-- **`prop:skew-cayley-ckm-cleared-unitarity`.** Cleared two-sector unitarity and real cubic
+determinant of `V_c = N_u† N_d` for arbitrary nearest-neighbour steps over `R × R`, and the real
+and imaginary parts of its `(0, 2)` entry at the given specialisation, with the `(0, 1)` and
+`4 c² + 2 c − 1 = 0` reductions. -/
+theorem skewCayley_ckm_cleared_statement {R : Type*} [CommRing R]
+    (w12 w23 z12 z23 : Cpx R) (a_u c_u a_d c_d c_phi s_phi : R) :
+    (let Nu := skewCayleyNumer w12 w23
+     let Nd := skewCayleyNumer z12 z23
+     let Du := skewCayleyDenom w12 w23
+     let Dd := skewCayleyDenom z12 z23
+     let Vc := Mat3C.mul (Mat3C.dagger Nu) Nd
+     Mat3C.mul (Mat3C.dagger Vc) Vc = Mat3C.scaleR (Du ^ 2 * Dd ^ 2) Mat3C.id3 ∧
+     Mat3C.mul Vc (Mat3C.dagger Vc) = Mat3C.scaleR (Du ^ 2 * Dd ^ 2) Mat3C.id3 ∧
+     (Mat3C.det Vc).re = Du ^ 3 * Dd ^ 3 ∧
+     (Mat3C.det Vc).im = 0) ∧
+    (let w12' : Cpx R := ⟨0, a_u⟩
+     let w23' : Cpx R := ⟨c_u * c_phi, -(c_u * s_phi)⟩
+     let z12' : Cpx R := ⟨a_d, 0⟩
+     let z23' : Cpx R := ⟨c_d, 0⟩
+     let vub_c := (Mat3C.mul (Mat3C.dagger (skewCayleyNumer w12' w23'))
+       (skewCayleyNumer z12' z23')).a02
+     vub_c.re = 2 * a_d * c_d * (1 - a_u ^ 2 + c_u ^ 2 * (c_phi ^ 2 + s_phi ^ 2))
+       + 2 * a_u * c_u * s_phi * (1 + a_d ^ 2 - c_d ^ 2) ∧
+     vub_c.im = -4 * a_u * c_d + 2 * a_u * c_u * c_phi * (1 + a_d ^ 2 - c_d ^ 2) ∧
+     (c_phi = 0 ∧ s_phi = 1 →
+       vub_c.re = 2 * a_d * c_d * (1 - a_u ^ 2 + c_u ^ 2)
+         + 2 * a_u * c_u * (1 + a_d ^ 2 - c_d ^ 2) ∧
+       vub_c.im = -4 * a_u * c_d) ∧
+     (4 * c_phi ^ 2 + 2 * c_phi - 1 = 0 ∧ c_phi ^ 2 + s_phi ^ 2 = 1 →
+       4 * s_phi ^ 2 = 3 + 2 * c_phi ∧
+       vub_c.re = 2 * a_d * c_d * (1 - a_u ^ 2 + c_u ^ 2)
+         + 2 * a_u * c_u * s_phi * (1 + a_d ^ 2 - c_d ^ 2))) :=
+  ⟨skewCayley_ckm_unitarity_and_unit_det w12 w23 z12 z23,
+    skewCayley_vub_cleared_interference_and_bring_z5 a_u c_u a_d c_d c_phi s_phi⟩
+
 end QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio

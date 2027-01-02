@@ -2,7 +2,7 @@
   "$schema": "folio-reference/v1",
   "id": "martinetti2003",
   "type": "article-journal",
-  "title": "Diamonds's Temperature: Unruh effect for bounded trajectories and thermal time hypothesis",
+  "title": "Diamond's temperature: Unruh effect for bounded trajectories and thermal time hypothesis",
   "author": [
     {
       "family": "Martinetti",
@@ -21,6 +21,10 @@
     ]
   },
   "URL": "https://arxiv.org/abs/gr-qc/0212074",
-  "note": "arXiv:gr-qc/0212074. UNVERIFIED: authors, title and year taken from a cached arXiv abstract page; journal/volume/DOI inferred from DOI (Class. Quantum Grav. 20 (inferred from DOI ISSN)). Cited in qou audits but absent from the bibliography (inventory docs/audits/2026-12-05-literature-inventory.md). ACCESS (checked 2026-12-05, issue qou#12166): arXiv abstract page reached via cached copy, licence not stated there. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
-  "DOI": "10.1088/0264-9381/20/22/015"
+  "note": "Class. Quantum Grav. 20(22) (2003), 4919-4931, DOI 10.1088/0264-9381/20/22/015 (verified 2026-12-30 via doi.org CSL-JSON); arXiv:gr-qc/0212074. Light ingest (owner 2026-12-04): citation only, no full text in public qou.",
+  "DOI": "10.1088/0264-9381/20/22/015",
+  "container-title": "Classical and Quantum Gravity",
+  "volume": "20",
+  "issue": "22",
+  "page": "4919-4931"
 }

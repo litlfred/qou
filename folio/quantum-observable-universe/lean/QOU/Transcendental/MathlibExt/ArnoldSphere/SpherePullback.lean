@@ -53,12 +53,12 @@ lemma pull_dot (x u : E3) : pull a x ⬝ᵥ u = ⟪a (sph x), fderiv ℝ sph x u
 lemma dForm_pull (ha : ContDiff ℝ 2 a) (x u v : E3) :
     dForm (pull a) x u v = dal a (sph x) (Dsph x u) (Dsph x v) := by
   have hD : Differentiable ℝ (fderiv ℝ sph) :=
-    ((contDiff_sph (k := 2)).fderiv_right (m := 1) (by norm_num)).differentiable le_rfl
+    ((contDiff_sph (k := 2)).fderiv_right (m := 1) (by norm_num)).differentiable one_ne_zero
   have hs : ∀ u v : E3, fderiv ℝ (fderiv ℝ sph) x u v = fderiv ℝ (fderiv ℝ sph) x v u :=
     ((contDiff_sph (k := 2)).contDiffAt.isSymmSndFDerivAt (by simp)).eq
   have h1 : HasFDerivAt (fun z => a (sph z)) ((fderiv ℝ a (sph x)).comp (fderiv ℝ sph x)) x :=
     ((ha.differentiable (by norm_num)) (sph x)).hasFDerivAt.comp x
-      ((contDiff_sph (k := 1)).differentiable le_rfl x).hasFDerivAt
+      ((contDiff_sph (k := 1)).differentiable one_ne_zero x).hasFDerivAt
   have h2 : ∀ w : E3, HasFDerivAt (fun z => fderiv ℝ sph z w)
       ((fderiv ℝ (fderiv ℝ sph) x).flip w) x := fun w => by
     have := (hD x).hasFDerivAt.clm_apply (hasFDerivAt_const w x)

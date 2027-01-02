@@ -32,7 +32,7 @@
             {
               "action": "new-remark",
               "rationale": "The block leans on a specific empirical claim (cluster circulation quantised in multiples of the single-vortex quantum) that is stronger than the paper's title-level result and cannot be checked with the document missing. Either re-obtain it and add a figure/section locator, or weaken the sentence to what is uncontroversially reported.",
-              "target": "folio/quantum-observable-universe/observations/bec-vortex-data.md",
+              "target": "folio/meqou-empirics/observations/bec-vortex-data.md",
               "bean": "qou-6m79"
             }
           ],

@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-unit-simplicity",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:unit-simplicity",
+  "kind": "remark",
+  "title": "Simplicity of the unit object and uniqueness of $\\epsilon$",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+    "papers/meqou-foundations/blocks/def-quantum-universe",
+    "papers/meqou-foundations/blocks/prop-vacuum-monoid"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/def-rigid-monoidal-category",
+  "tags": [
+    "category-theory",
+    "volume",
+    "pedagogy"
+  ],
+  "text": "unit-simplicity.md",
+  "provenance": "authored"
+}

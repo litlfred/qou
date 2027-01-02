@@ -33,7 +33,8 @@ theorem stokesJacobian_hasDerivAt (V q : ℝ) (hq : 1 < q) :
     HasDerivAt (fun h : ℝ => -V / (-Real.log (1 - h)))
       (V * stokesJacobian q) (hbarQ q) := by
   have hq0 : 0 < q := lt_trans one_pos hq
-  have h1 : 1 - hbarQ q = 1 / q := by rw [hbarQ, hbarQAlg_eq_one_sub_div]; ring
+  have h1 : 1 - hbarQ q = 1 / q := by
+    simp only [hbarQ, hbarQAlg, QStep.stepBwd, Ring.inverse_eq_inv', ← one_div]; ring
   have hne1 : 1 - hbarQ q ≠ 0 := by rw [h1]; positivity
   have hlog : Real.log (1 - hbarQ q) = -Real.log q := by
     rw [h1, one_div, Real.log_inv]

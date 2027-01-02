@@ -1,7 +1,7 @@
 {
-  "commitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "compute": "pyhecke_h3_vs_h3a_impact_comparison",
-  "computedAt": "2026-12-23T12:15:26.617700+00:00",
+  "computedAt": "2027-01-02T13:57:57.802761+00:00",
   "description": "Diagnostic comparison of legacy atom_per_generator_volumes (H_3 weights) vs proper per_generator_V_hat_3A (H_{3A} weights) for atoms A = 1..6. Companion to PR #1238 audit. Quantifies the legacy bug's per-generator V\u0302_full impact.",
   "durationMs": 0,
   "engine": "python",
@@ -83,7 +83,7 @@
       "sym": "\u2076Li"
     }
   ],
-  "scriptCommitSha": "7518081f7d1ea605354397906d1e31ba47ba4c54",
+  "scriptCommitSha": "7a6b1159a58d70c6e2f0d5feea5328af919f3252",
   "scriptFile": "pyhecke_h3_vs_h3a_impact_comparison.py",
   "scriptHash": "dc15c9bd003b",
   "status": "exploratory",

@@ -56,5 +56,13 @@
   "ame": "12.7196315398"
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "exact rational model against AME ratios; no q0"
+ "q0AnchorReason": "exact rational model against AME ratios; no q0",
+ "scriptFile": "forest_count_binding_test.py",
+ "scriptHash": "75558641bf72",
+ "scriptCommitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "commitSha": "a10977874f485348b1062991ec8c2a77b81b8ca5",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T11:34:04.331814+00:00",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

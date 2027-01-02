@@ -152,7 +152,7 @@ theorem sum_deg (E : Finset (Fin A × Fin A)) (hord : ∀ p ∈ E, p.1 < p.2) :
   ring
 
 theorem inDeg_le_deg (E : Finset (Fin A × Fin A)) (v : Fin A) : inDeg E v ≤ deg E v :=
-  Finset.card_le_card (Finset.monotone_filter_right _ fun _ h => Or.inr h)
+  Finset.card_le_card (Finset.monotone_filter_right _ fun _ _ h => Or.inr h)
 
 /-- The oldest nucleon has no entering bonds. -/
 theorem inDeg_zero (E : Finset (Fin A × Fin A)) (hord : ∀ p ∈ E, p.1 < p.2) (h0 : 0 < A) :

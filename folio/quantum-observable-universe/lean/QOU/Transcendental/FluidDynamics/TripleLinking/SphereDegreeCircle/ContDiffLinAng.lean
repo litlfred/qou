@@ -20,6 +20,10 @@ open scoped Quaternion
 namespace QOU.TripleLinking
 
 lemma contDiff_linAng (a : Fin 3 → ℤ) : ContDiff ℝ 1 (linAng a) :=
-  contDiff_const.mul (ContDiff.sum fun i _ => contDiff_const.mul (contDiff_apply ℝ ℝ i))
+  contDiff_const.mul (ContDiff.sum fun i _ => contDiff_const.mul (by
+    first
+    | exact (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
+    | simpa using (EuclideanSpace.proj (𝕜 := ℝ) i).contDiff
+    | exact (ContinuousLinearMap.proj (R := ℝ) (φ := fun _ : Fin 3 => ℝ) i).contDiff))
 
 end QOU.TripleLinking

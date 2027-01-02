@@ -443,7 +443,8 @@ def main() -> int:
     print("=== EXACT cross-check vs hecke_core_symbolic.build_atom_nf_sym ===",
           flush=True)
     t0 = time.time()
-    if not verify():
+    verified = verify()
+    if not verified:
         print("VERIFY FAILED — refusing to report a measurement.", flush=True)
         return 1
     print(f"  all coefficients agree exactly  [{time.time() - t0:.1f}s]\n", flush=True)
@@ -534,7 +535,7 @@ def main() -> int:
             start_time=t0,
         )
         wb.add_assertion("exact_agreement_with_build_atom_nf_sym",
-                         computed="True", expected="True")
+                         computed=str(verified), expected="True")
         for A, v in verdicts.items():
             wb.add_assertion(f"both_groups_non_empty_at_A{A}",
                              computed=str(v["n_magic"] > 0 and v["n_non_magic"] > 0),

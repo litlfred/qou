@@ -4,6 +4,9 @@ Copyright (c) 2026 litlfred. All rights reserved.
 import BraidKnotOctonion.OS.Diagram.Presentation
 import BraidKnotOctonion.OS.Diagram.Moves
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The elementary diagrams satisfy the moves, and the relations (1)–(5)
 

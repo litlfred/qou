@@ -107,7 +107,7 @@ theorem mapDomain_oface (hf : Free2 Γ S) {n : ℕ} (i : Fin (n + 1)) (c : Tup �
     mapDomain (oface i) c (otup Γ η) = ∑ᶠ a : S, c (otup Γ (ins i a η)) := by
   have hfin : ∀ c : Tup Γ S (n + 1) →₀ R, (Function.support fun a : S =>
       c (otup Γ (ins i a η))).Finite := fun c =>
-    c.finite_support.preimage (hf.ins_injective i h).injOn
+    (c.hasFiniteSupport : (Function.support c).Finite).preimage (hf.ins_injective i h).injOn
   induction c using Finsupp.induction_linear with
   | zero => simp
   | add c d hc hd =>

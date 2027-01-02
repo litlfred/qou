@@ -1,0 +1,5 @@
+*Item 1.* Under the cobracket $[z] \mapsto z \wedge (1 - z)$, the classes of $\mathrm{Li}_2(p)$ for distinct odd primes $p$ map to linearly independent elements $p \wedge (1 - p) \in \Lambda^2_{\mathbb{Z}} F^\times \otimes \mathbb{Q}$ (detected by the $p$-adic valuation at the largest prime in any finite relation). Hence their span is infinite-dimensional and cannot be isomorphic to the finite-dimensional space $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$.
+
+*Items 2–4.* [Borel's rank theorem](#thm:number-order-borel-rank) gives $\dim_{\mathbb{Q}}(K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}) = r_2$. When a model has only the five-term relations, its quotient modulo products is $\mathcal{P}(F) \otimes \mathbb{Q}$, whose cobracket kernel is the rational Bloch group $B(F) \otimes \mathbb{Q}$, isomorphic to $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$ by Suslin's theorem \cite{suslin1991}. The universal pre-Bloch group $\mathcal{P}(F) \otimes \mathbb{Q}$ itself provides an explicit witness model.
+
+*Item 5.* Dominated convergence for $[n]_q \ge n$ gives $\mathrm{Li}_2^q(\sigma(z)) \to \mathrm{Li}_2(\sigma(z))$ on $|w| \le 1$, yielding $D(\sigma(z))$. $\square$

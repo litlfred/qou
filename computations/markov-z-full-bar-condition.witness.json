@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-20T21:52:59.038208+00:00",
-  "commitSha": "a7ed3c7158010a90fbc57cbe48d0e82165dd043c",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-30T22:44:40.236927+00:00",
+  "commitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "assertions": [
     {
       "name": "checks_failed",
@@ -20,11 +20,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1117,
+  "durationMs": 1015,
   "computation": "markov-z-full-bar-condition",
   "scriptFile": "markov_z_full_bar_condition_probe.py",
-  "scriptHash": "cd17813bd2c6",
-  "scriptCommitSha": "17a2dd12cc33481c1c698eeb3f543c398049dfad",
+  "scriptHash": "95b8e7bcb85c",
+  "scriptCommitSha": "f694422367e6348caa3e3e2c6716d8a639680468",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -34,15 +34,15 @@
     "output_capped_by_compute": true
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -146,5 +146,7 @@
   "caveats": [
     "Rests on tau(x sigma_n^{-1}) = (z - h) tau(x), which follows from M3 plus sigma^{-1} = sigma - h (verified) and LINEARITY of tau. It further assumes the Markov trace is bar-compatible, tau(bar y) = bar(tau y); that compatibility is the standard Ocneanu-trace property but is asserted here, not proved.",
     "Scope (a). Removes the bar-invariance argument for convention C; does not by itself decide the convention, and does not touch the >= 8 corpus sites that hard-code C."
-  ]
+  ],
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symbolic q <-> 1/q bar-symmetry identity on Markov stabilization factor z(q); never reads q0"
 }

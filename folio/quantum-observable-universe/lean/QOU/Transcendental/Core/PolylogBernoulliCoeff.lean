@@ -1,6 +1,9 @@
 import QOU.Core.PolylogZetaNeg
 import QOU.Transcendental.Realisation.FactorialDividedPowerRealisation
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The Bernoulli coefficients `ζ(−m)` and the terms of the Bernoulli tail
 

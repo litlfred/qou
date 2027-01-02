@@ -29,6 +29,8 @@ def _save_silent_witness(_wb, extra=None):
                     _payload[_k] = _v
         except Exception:
             pass
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = "NIST experimental molecular reference constants only; reads no value of q0"
     if not _payload.get("assertions"):
         _payload.pop("allPassed", None)
         _payload.pop("assertions", None)
@@ -50,6 +52,8 @@ from experimental_constants import (
 
 
 def main() -> None:
+    from _precision import set_compute_dps
+    set_compute_dps(70)
     w = WitnessBuilder("molecular-experimental-refs", engine="python")
     w.set_description(
         "Experimental molecular comparison references (bond dissociation "
@@ -70,7 +74,7 @@ def main() -> None:
         "benzene_resonance_kcal": BENZENE_RESONANCE_KCAL,  # 36 kcal/mol
     }
     for k, v in refs.items():
-        w.add_data(k, float(v))
+        w.add_data(k, float(v))  # float64-ok: frozen witness JSON float field (NIST reference constants)
     w.add_data(
         "provenance",
         "All experimental (NIST Chemistry WebBook / standard organic-chemistry "

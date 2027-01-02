@@ -1,0 +1,7 @@
+*This definition records a choice of the model, not a derived statement.*
+
+**Definition.** The release $\Delta F$ of the neutron decay $n \to p\,e^-\bar\nu_e$ is defined as the KMS free-energy drop of the nine-strand saddle with these weights: the quark weights are the fixed core sectors, $K$-weight $q^{2u}q^{-n}$ with $u = 1$ of $n = 3$ up strands before (neutron) and $u = 2$ of $3$ after (proton); the common core trace and coupling are normalised to $1$; and the lepton sector is graded by charge, so the neutral six-strand vacuum before and the neutral $e^-\bar\nu_e$ pair after both have weight $1$.
+
+**Consequence.** With these weights [the release is](#prop:nine-strand-saddle-release) $\Delta F = 2\Lambda\,L(q)$.
+
+**Why it is a choice.** Quantified over all saddle weights, the statement would say no more than $\Delta F = 2\Lambda L(q)$; pinning the weights makes the choice visible. The choice is the grading of the lepton sector by charge: under uniform $K$-weighting of every sector the same saddle releases the lepton trace ratio instead, as the same proposition shows. The grading is also not compatible with one group-like $K$ for the whole saddle: such a $K$ conserves total weight, so the lepton weight after the decay is $q^{-2}$ times the weight before, and both lepton weights can equal $1$ only if $q^2 = 1$. Keeping the grading therefore assumes that the lepton sector is weighted by its charge, not by $K$.

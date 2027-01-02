@@ -246,7 +246,7 @@ theorem exists_diag (S : Sep q u (n + 1)) (s : Shp ι n) (L : Tab s.1 n) :
 theorem eq_id_of_no_descent {p : Fin (n + 1) → Fin (n + 1)} (hp : Function.Bijective p)
     (h : ∀ i : Fin n, p i.castSucc ≤ p i.succ) : p = id := by
   have hs : StrictMono p := Fin.strictMono_iff_lt_succ.2 fun i =>
-    lt_of_le_of_ne (h i) fun e => (Fin.castSucc_lt_succ i).ne (hp.1 e)
+    lt_of_le_of_ne (h i) fun e => (Fin.castSucc_lt_succ (i := i)).ne (hp.1 e)
   exact (hs.range_inj strictMono_id).1 (by rw [hp.2.range_eq, Set.range_id])
 
 /-- All matrix units are in the image. -/
@@ -291,7 +291,7 @@ theorem exists_unit (S : Sep q u (n + 1)) (s : Shp ι n) (M L : Tab s.1 n) :
         rw [← hp L i.castSucc, ← hp L i.succ]; exact M.std.not_le hi
       have hst := (L.std.swp_iff hij).2 hle
       let L' := L.sw _ _ hst
-      have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+      have hne : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
       have w1 : L'.wd = swp L.wd i.castSucc i.succ := rfl
       have p1 : p L' i.castSucc = p L i.succ := M.std.inj (by
         rw [hp, hp, w1, swp_left])
@@ -335,7 +335,7 @@ theorem exists_unit (S : Sep q u (n + 1)) (s : Shp ι n) (M L : Tab s.1 n) :
           refine Finsupp.lhom_ext' fun K => LinearMap.ext_ring ?_
           have hLL : L ≠ L' := fun e => hne (L.std.inj (by
             have := congrArg (fun T => Tab.wd T i.castSucc) e
-            dsimp only at this
+            try dsimp only at this
             rwa [w1, swp_left] at this))
           by_cases hK : K = L
           · subst hK

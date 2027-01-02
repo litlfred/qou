@@ -62,8 +62,8 @@ measured target properties — never from the binding terms.
 This does **not** construct `D_q` (W1 stays a wall) and does not identify its
 symbol with C1 (W3 stays). It narrows the class exactly.
 
-Ground ring: generic `[CommRing R]` throughout (§7c); `[Field R]` only where a
-q-integer is instantiated.
+Ground ring: generic `[CommRing R]` throughout (§7c), including the q-deformed
+instantiations.
 
 ## References
 
@@ -160,7 +160,7 @@ theorem annihilatesConstants_iff (k : ℤ) (c : ℤ → R) :
   constructor
   · intro h; funext e
     by_cases he : e = -k
-    · subst he; simpa [shiftOp_monomial_zero_apply] using h
+    · subst he; simpa [shiftOp_monomial_zero_apply] using (show c (-k) = 0 from h)
     · exact shiftOp_monomial_zero_off k c e he
   · intro h
     simpa [AnnihilatesConstants, shiftOp_monomial_zero_apply] using congrFun h (-k)
@@ -194,7 +194,7 @@ theorem residue_slot_zero_shift_one (c : ℤ → R) (hc : AnnihilatesConstants 1
 /-! ## Instantiations: the naive q-deformations all annihilate constants -/
 
 section QDeformed
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 open QOU.QInteger
 
 /-- The naive q-deformation of `d/dz`: keep shift 2, replace the multiplier

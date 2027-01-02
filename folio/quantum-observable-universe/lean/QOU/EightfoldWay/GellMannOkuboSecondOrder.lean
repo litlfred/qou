@@ -440,71 +440,64 @@ end BaryonOctet
 
 /-! ## The same statements over a field of characteristic zero -/
 
-section FieldForms
-variable {R : Type*} [Field R] [CharZero R]
+section RingForms
+variable {R : Type*} [CommRing R] [Invertible (2 : R)]
 variable (a b c e f g : R)
 
-/-- **On the octet, `g` is a disguised `b`** (field form of
+/-- **On the octet, `g` is a disguised `b`** (ring form of
 `meson_octet_g_absorbedR`). -/
 theorem meson_octet_g_absorbed :
-    pion a b c e f g = pion a (b + g / 2) c e f 0
-      ∧ eta a b c e f g = eta a (b + g / 2) c e f 0
-      ∧ kaonPlus a b c e f g = kaonPlus a (b + g / 2) c e f 0
-      ∧ kaonMinus a b c e f g = kaonMinus a (b + g / 2) c e f 0 := by
-  letI := invertibleOfNonzero (two_ne_zero' R)
-  simpa only [invOf_eq_inv, ← div_eq_mul_inv] using meson_octet_g_absorbedR a b c e f g
+    pion a b c e f g = pion a (b + g * ⅟2) c e f 0
+      ∧ eta a b c e f g = eta a (b + g * ⅟2) c e f 0
+      ∧ kaonPlus a b c e f g = kaonPlus a (b + g * ⅟2) c e f 0
+      ∧ kaonMinus a b c e f g = kaonMinus a (b + g * ⅟2) c e f 0 :=
+  meson_octet_g_absorbedR a b c e f g
 
-/-- **On the decuplet, `g` is a disguised `b` and `e`** (field form of
+/-- **On the decuplet, `g` is a disguised `b` and `e`** (ring form of
 `decuplet_g_absorbedR`). -/
 theorem decuplet_g_absorbed :
-    delta a b c e f g = delta a (b + 2 * g) c (e + 3 * g / 2) f 0
-      ∧ sigmaStar a b c e f g = sigmaStar a (b + 2 * g) c (e + 3 * g / 2) f 0
-      ∧ xiStar a b c e f g = xiStar a (b + 2 * g) c (e + 3 * g / 2) f 0
-      ∧ omega a b c e f g = omega a (b + 2 * g) c (e + 3 * g / 2) f 0 := by
-  letI := invertibleOfNonzero (two_ne_zero' R)
-  simpa only [invOf_eq_inv, ← div_eq_mul_inv] using decuplet_g_absorbedR a b c e f g
+    delta a b c e f g = delta a (b + 2 * g) c (e + 3 * g * ⅟2) f 0
+      ∧ sigmaStar a b c e f g = sigmaStar a (b + 2 * g) c (e + 3 * g * ⅟2) f 0
+      ∧ xiStar a b c e f g = xiStar a (b + 2 * g) c (e + 3 * g * ⅟2) f 0
+      ∧ omega a b c e f g = omega a (b + 2 * g) c (e + 3 * g * ⅟2) f 0 :=
+  decuplet_g_absorbedR a b c e f g
 
-/-- **Any three meson-octet masses are attainable at second order** (field form). -/
+/-- **Any three meson-octet masses are attainable at second order** (ring form). -/
 theorem meson_octet_second_order_surjective (p h k : R) :
     ∃ a e f : R,
       pion a 0 0 e f 0 = p
         ∧ eta a 0 0 e f 0 = h
         ∧ kaonPlus a 0 0 e f 0 = k
         ∧ kaonMinus a 0 0 e f 0 = k :=
-  letI := invertibleOfNonzero (two_ne_zero' R)
   meson_octet_second_order_surjectiveR p h k
 
-/-- **The GMO combination takes every value** (field form). -/
+/-- **The GMO combination takes every value** (ring form). -/
 theorem gmo_combination_surjective (t : R) :
     ∃ a b c e f g : R, gmoCombination a b c e f g = t :=
-  letI := invertibleOfNonzero (two_ne_zero' R)
   gmo_combination_surjectiveR t
 
-/-- **On the baryon octet too, `g` is a disguised `b`** (field form). -/
+/-- **On the baryon octet too, `g` is a disguised `b`** (ring form). -/
 theorem baryon_octet_g_absorbed :
-    nucleon a b c e f g = nucleon a (b + g / 2) c e f 0
-      ∧ lambdaB a b c e f g = lambdaB a (b + g / 2) c e f 0
-      ∧ sigmaB a b c e f g = sigmaB a (b + g / 2) c e f 0
-      ∧ xiB a b c e f g = xiB a (b + g / 2) c e f 0 := by
-  letI := invertibleOfNonzero (two_ne_zero' R)
-  simpa only [invOf_eq_inv, ← div_eq_mul_inv] using baryon_octet_g_absorbedR a b c e f g
+    nucleon a b c e f g = nucleon a (b + g * ⅟2) c e f 0
+      ∧ lambdaB a b c e f g = lambdaB a (b + g * ⅟2) c e f 0
+      ∧ sigmaB a b c e f g = sigmaB a (b + g * ⅟2) c e f 0
+      ∧ xiB a b c e f g = xiB a (b + g * ⅟2) c e f 0 :=
+  baryon_octet_g_absorbedR a b c e f g
 
-/-- **Any four baryon-octet masses are attainable at second order** (field form). -/
+/-- **Any four baryon-octet masses are attainable at second order** (ring form). -/
 theorem baryon_octet_second_order_surjective (n l s x : R) :
     ∃ a b e f : R,
       nucleon a b 0 e f 0 = n
         ∧ lambdaB a b 0 e f 0 = l
         ∧ sigmaB a b 0 e f 0 = s
         ∧ xiB a b 0 e f 0 = x :=
-  letI := invertibleOfNonzero (two_ne_zero' R)
   baryon_octet_second_order_surjectiveR n l s x
 
-/-- **So the baryon GMO combination also takes every value** (field form). -/
+/-- **So the baryon GMO combination also takes every value** (ring form). -/
 theorem gmo_baryon_surjective (t : R) :
     ∃ a b c e f g : R, gmoBaryon a b c e f g = t :=
-  letI := invertibleOfNonzero (two_ne_zero' R)
   gmo_baryon_surjectiveR t
 
-end FieldForms
+end RingForms
 
 end QOU.Eightfold.GellMannOkuboSecondOrder

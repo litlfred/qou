@@ -2,7 +2,7 @@ import HeckeTemperleyLieb.TLSpinChainMarkovTrace
 import QOU.Observations.QCltMarkovShift
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure
 import QOU.Transcendental.Observations.QCltMarkovSpectralMeasure.LevelOneLawIffJones
-import Mathlib.LinearAlgebra.Matrix.Spectrum
+import Mathlib.Analysis.Matrix.Spectrum
 import QOU.Core.MatrixPolynomialConj
 import QOU.Core.QCltMarkovJonesSymmetric
 import QOU.Core.SpinChainSymmetric
@@ -68,7 +68,7 @@ theorem exists_nodal_eq_zero {M : Matrix ι ι ℝ} (hM : Mᵀ = M) :
   set U : Matrix ι ι ℝ := (hH.eigenvectorUnitary : Matrix ι ι ℝ)
   have h1 : U * star U = 1 := Matrix.mem_unitaryGroup_iff.mp hH.eigenvectorUnitary.2
   have h2 : star U * U = 1 := Matrix.mem_unitaryGroup_iff'.mp hH.eigenvectorUnitary.2
-  rw [hs, aeval_conj h1 h2, aeval_diagonal]
+  rw [hs, Unitary.conjStarAlgAut_apply, aeval_conj h1 h2, aeval_diagonal]
   have : (fun i => p.eval ((RCLike.ofReal ∘ hH.eigenvalues) i)) = 0 := by
     funext i
     simp only [Function.comp_apply, RCLike.ofReal_real_eq_id, id, Pi.zero_apply]
@@ -115,9 +115,6 @@ theorem exists_ann : ∃ Λ : Finset ℝ, aeval (sMat hq hδ n) (Lagrange.nodal 
     rw [transpose_apply, LinearMap.toMatrix'_apply, LinearMap.toMatrix'_apply]
     have h := isSymm_spinRepQ_S (n := n) (mul_inv_cancel₀ hq.ne') hδ δ⁻¹ b a
     simp only [entry] at h
-    have e : ∀ c : Spin n, (fun j' => if j' = c then (1 : ℝ) else 0) = Pi.single c 1 :=
-      fun c => funext fun j' => by simp [Pi.single_apply]
-    rw [e, e]
     exact h.symm
   obtain ⟨Λ, h⟩ := exists_nodal_eq_zero hT
   refine ⟨Λ, LinearMap.toMatrixAlgEquiv'.injective ?_⟩

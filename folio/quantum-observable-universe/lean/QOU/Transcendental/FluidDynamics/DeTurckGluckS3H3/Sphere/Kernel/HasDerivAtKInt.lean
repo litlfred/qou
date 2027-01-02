@@ -7,7 +7,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Sphere.Kernel`.
 
 Archimedean step: T2 `hasDerivAt_kInt`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§4–6.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §§4–6.
 -/
 
 set_option autoImplicit false
@@ -32,7 +32,7 @@ lemma hasDerivAt_kInt (k : ℕ) {c : ℝ} (hc : c < 1) : HasDerivAt (kInt k) (2 
   have key := intervalIntegral.hasDerivAt_integral_of_dominated_loc_of_deriv_le (μ := volume) (a := 0) (b := 1)
     (F := fun x ρ => (ρ * (1 - ρ)) ^ k / den x ρ ^ (k + 1))
     (F' := fun x ρ => 2 * (k + 1) * ((ρ * (1 - ρ)) ^ (k + 1) / den x ρ ^ (k + 1 + 1))) (x₀ := c)
-    (bound := fun _ => 2 * (k + 1) * (1 / δ ^ (k + 1 + 1))) (sub_pos.2 hcm)
+    (bound := fun _ => 2 * (k + 1) * (1 / δ ^ (k + 1 + 1))) (Metric.ball_mem_nhds c (sub_pos.2 hcm))
     (eventually_of_mem (Iio_mem_nhds hc) fun x hx =>
       ((hcont k (k + 1) x hx).mono uIoc_subset_uIcc).aestronglyMeasurable measurableSet_uIoc)
     ((hcont k (k + 1) c hc).intervalIntegrable)

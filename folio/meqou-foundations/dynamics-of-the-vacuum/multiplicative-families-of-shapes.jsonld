@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-multiplicative-families-of-shapes",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:multiplicative-families-of-shapes",
+  "kind": "proposition",
+  "title": "The families of shapes that multiply and count the strand once are the symmetric and the exterior one",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-exterior-states-of-a-sum"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-multiplicative-families-of-shapes"
+  ],
+  "tags": [
+    "young-diagram",
+    "schur-functor",
+    "symmetric-power",
+    "exterior-power",
+    "branching"
+  ],
+  "leanRef": "qou:QOU.MTower.StrandColourFamily.colour_family_cases",
+  "text": "multiplicative-families-of-shapes.md",
+  "provenance": "authored"
+}

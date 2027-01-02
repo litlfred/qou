@@ -100,7 +100,7 @@ lemma strip_fan {K : Type} {n : K → K} (hn : Function.Bijective n) (h1 : ∀ k
   have h' := fun k => (h1 k).symm
   set Q := Relation.ReflTransGen (StripAdj n (r, n k₀))
   have sy : ∀ {a b}, Q a b → Q b a := fun h =>
-    Relation.ReflTransGen.symmetric (fun _ _ => StripAdj.symm) h
+    (@Relation.ReflTransGen.stdSymm _ _ ⟨fun _ _ => StripAdj.symm⟩).symm _ _ h
   have one : ∀ {a b}, StripAdj n (r, n k₀) a b → Q a b := fun h => Relation.ReflTransGen.single h
   have hub : ∀ i : K × Fin 4, (∃ k, oriOf n i.1 i.2 k = (r, n k₀)) →
       Q (![(n k₀, 1), (n k₀, 1), (n k₀, 3)] r) i := by
@@ -242,7 +242,7 @@ theorem stripSurface_euler : (stripSurface hn h1 h2 hm hL).euler = 0 := by
         intro h6
         obtain ⟨⟨j, m⟩, -, h7⟩ := Finset.mem_image.1 h6
         exact h5 j m h7
-    rw [e, Finset.card_image_of_injective _ hg]
+    refine (congrArg Finset.card e).trans ((Finset.card_image_of_injective univ hg).trans ?_)
     simp
   have h := S.two_mul_euler
   have hV : Fintype.card S.V = 3 * Fintype.card K := by
@@ -263,7 +263,9 @@ theorem stripSurface_hasGenus (k₀ : K)
   refine ⟨⟨⟨(k₀, 0)⟩, ?_⟩, by rw [stripSurface_euler, hk]; norm_num⟩
   let R : K × Fin 4 → K × Fin 4 → Prop := fun i j => ∃ k l, oriOf n i.1 i.2 k = oriOf n j.1 j.2 l
   have sy : ∀ {i j}, Relation.ReflTransGen R i j → Relation.ReflTransGen R j i := fun h =>
-    Relation.ReflTransGen.symmetric (fun _ _ ⟨k, l, h⟩ => ⟨l, k, h.symm⟩) h
+    by
+    haveI : Std.Symm R := ⟨fun _ _ ⟨k, l, h⟩ => ⟨l, k, h.symm⟩⟩
+    exact Std.Symm.symm _ _ h
   have a1 : ∀ k p, Relation.ReflTransGen R (k, 0) (k, p) := by
     intro k p
     have b1 : R (k, 0) (k, 1) := ⟨0, 0, rfl⟩
@@ -273,7 +275,8 @@ theorem stripSurface_hasGenus (k₀ : K)
     exacts [.refl, .single b1, (Relation.ReflTransGen.single b1).tail b2,
       ((Relation.ReflTransGen.single b1).tail b2).tail b3]
   have a2 : ∀ k k', Relation.ReflTransGen R (k, 0) (k', 0) := fun k k' =>
-    Relation.ReflTransGen.lift (fun k => (k, (0 : Fin 4))) (fun a b h => ⟨1, 0, by subst h; rfl⟩) (hc k k')
+    Relation.ReflTransGen.lift (p := R) (fun k => (k, (0 : Fin 4)))
+      (fun a b h => ⟨1, 0, by subst h; rfl⟩) _ _ (hc k k')
   rintro ⟨k, p⟩ ⟨k', p'⟩
   exact ((sy (a1 k p)).trans (a2 k k')).trans (a1 k' p')
 
@@ -370,6 +373,8 @@ variable (w : BraidWord 2)
 
 /-- **The closure of a two-strand braid with the component of the second strand reversed.** -/
 noncomputable def antiparallelClosure : PolygonalLink ℝ (Fin 3 → ℝ) :=
+  haveI : DecidablePred fun a : Fin (closureLink w).k => repOf w a = 1 := fun a =>
+    inferInstanceAs (Decidable ((repOf w a : Fin 2) = 1))
   (closureLink w).revComps fun a => repOf w a = 1
 
 lemma reps_of_pure (hw : endPerm w = 1) : reps w = univ := by
@@ -391,7 +396,9 @@ theorem antiparallelClosure_boundsAnnulus (hw : endPerm w = 1) (hm : 0 < w.lengt
     exact h
   obtain ⟨S, hS⟩ := (closure_cobound w hw hm).exists_genus_zero hk (fun a b => by
     rw [antiparallelClosure, PolygonalLink.mem_dedges_revComps]
-    simp only [closureLink_comp]
+    change (∃ i : Fin (reps w).card,
+      (repOf w i = 1 ∧ (b, a) ∈ (closureComp w (repOf w i)).dedges) ∨
+        (¬repOf w i = 1 ∧ (a, b) ∈ (closureComp w (repOf w i)).dedges)) ↔ _
     constructor
     · rintro ⟨i, ⟨h1, h2⟩ | ⟨h1, h2⟩⟩
       · exact Or.inr (h1 ▸ h2)

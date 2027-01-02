@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-commutative-chirality-vanishes-interpretation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:commutative-chirality-vanishes-interpretation",
+  "kind": "remark",
+  "title": "Significance: chirality is the unique S-odd channel, trivial in the commutative limit",
+  "uses": [
+    "papers/meqou-standard-model/blocks/cor-commutative-chirality-vanishes",
+    "papers/meqou-standard-model/blocks/prop-frobenius-s-classification"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/cor-commutative-chirality-vanishes",
+  "text": "commutative-chirality-vanishes-interpretation.md",
+  "provenance": "authored"
+}
