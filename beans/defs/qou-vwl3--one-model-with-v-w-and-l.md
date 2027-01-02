@@ -8,7 +8,7 @@ priority: high
 tags:
     - axioms
 created_at: 2026-12-29T18:20:00Z
-updated_at: 2027-01-02T10:28:56Z
+updated_at: 2027-01-02T10:38:57Z
 parent: qou-x2v3
 ---
 
@@ -302,3 +302,5 @@ Owner, verbatim, relayed by swarm manager #2:
 - To "particles that were joined and then separated can be left out only up to this factor": "yes, and for us it is plank factor which is why obsevables and braids in the tower couldnt be distriguised in copenhagen interpretation."
 
 Note: docs/audits/2027-01-02-causal-past-and-kept-partners.md, with Lean MathlibExt/ForthAndBack.lean, branch claude/causal-past-partners-2027-01-02. No page is changed; the before/after texts wait for the owner's card. The earlier report's step "a state is a closed knot" is withdrawn.
+
+_2027-01-02T10:38:57Z_ — 2027-01-02, #22811: a charge line and any strand. Its turn around X is one process of X, commutes with every process, multiplies over composites, sees no channel (Lean ChargeLine). S0 leaves a sign for V and a cube root of 1 for W; Axioms sees only the self-crossings of V, W, L (Lean LineAroundStrands). In the smallest charges these roots act on matter like another value of u. Correction of the earlier claim that L goes around V and W trivially. One scale and one trace both give 3/8, already on the page rem:weak-mixing-angle-what-is-missing. Two readers on the first version; corrections in. New part unread.
