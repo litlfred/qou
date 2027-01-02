@@ -27,11 +27,11 @@ $$
   \cdot \mathrm{Li}_2^q(z_K) \bigr) \;\in\; \mathcal{P}_2 / \mathcal{P}_1.
 $$
 
-Under the conjectural correspondence equating Gröbner--Shirshov filtration depth with Goncharov period depth, every entry in the principled atlas must satisfy:
+The reading of the volume as a value of step two asks that every entry in the principled atlas satisfy:
 
 $$
   \mathrm{Vol}(K) \;\stackrel{!}{=}\; \tau_{\mathrm{arch}}\bigl(
   e_{\lambda_K} \cdot \mathrm{Li}_2^q(z_K) \bigr).
 $$
 
-A single counter-example falsifies the depth correspondence. The nodes $5_2$, $6_2$ and $6_3$ have not yet been checked. Checking a node means identifying $\lambda_K$ and $z_K$, and computing the projection $e_{\lambda_K}$ as the explicit Goncharov-period witness ([Explicit central primitive idempotents $e_\lambda$ via Jucys–Murphy elements](#prop:explicit-central-idempotent)).
+A single counter-example falsifies this reading. The nodes $5_2$, $6_2$ and $6_3$ have not yet been checked. Checking a node means identifying $\lambda_K$ and $z_K$, and computing the projection $e_{\lambda_K}$ as the explicit Goncharov-period witness ([Explicit central primitive idempotents $e_\lambda$ via Jucys–Murphy elements](#prop:explicit-central-idempotent)).

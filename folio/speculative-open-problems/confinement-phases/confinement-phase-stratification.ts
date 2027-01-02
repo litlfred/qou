@@ -11,7 +11,6 @@ export default proposition({
   uses: [
     "meqou-standard-model:def:confined-particle",
     "meqou-standard-model:prop:confinement-sdp",
-    "meqou-standard-model:prop:confinement-topological",
     "meqou-standard-model:def:confinement-category",
   ],
   tags: [

@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T12:17:05.112287+00:00",
-  "commitSha": "5f62c41e2fb73fa41b72029c2b5d9aa9c60cd617",
+  "computedAt": "2027-01-02T15:55:41.080634+00:00",
+  "commitSha": "f2af6c223e979f90fa6b6edfe50a85f60c7844c4",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -17,8 +17,8 @@
   "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "d57240dbfa4e",
-  "scriptCommitSha": "5f62c41e2fb73fa41b72029c2b5d9aa9c60cd617",
+  "scriptHash": "1da38e1d6c2d",
+  "scriptCommitSha": "5c01e498dbcb868744c9c3c3d8e5fc88bef1b771",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -38,9 +38,10 @@
   },
   "invocation": {
     "argv": [
-      "computations/scorecard_epistemic_status.py"
+      "computations/scorecard_epistemic_status.py",
+      "--write"
     ],
-    "reproduce": "python3 -u computations/scorecard_epistemic_status.py"
+    "reproduce": "python3 -u computations/scorecard_epistemic_status.py --write"
   },
   "description": "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / SM axioms / Unclassified), the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off each row's pull by the rule in data.vocabulary.agreement_rule. for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. Owner dispatch 2026-11-27. Consumed by scripts/generate-accuracy-scorecard.py.",
   "data": {
@@ -257,7 +258,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and def:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); m_p + m_e + Q_beta; Q_beta conditional on C1-C3, per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05, card 'Per-state, divide by 3')",
         "depends_on": [
           {
             "row": "m_p",
@@ -289,7 +290,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and def:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); inherits the conditional Q_beta (C1-C3), per-state normalisation ([2]^3/3)|tr V^3| (owner 2026-12-05)",
         "depends_on": [
           {
             "row": "q_beta_free_neutron",
@@ -1233,7 +1234,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "Fifth of the five one-rule PRs",
-        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and conj:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
+        "gloss": "rests on the chosen nucleon mass-split scale def:decay-energy-scale (owner card 2027-01-01; also on def:weak-amplitude-weight-trace and def:bridge-a-factorizable-action); before that: calibration cross-check (rem:calibration-inputs); T^3 weight-trace split on V^3, per-state normalisation ([2]^3/3, owner 2026-12-05); conditional on C1-C3",
         "rests_on": [
           "D1",
           "D2",

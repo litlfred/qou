@@ -61,7 +61,8 @@ theorem markov_wenzlWeight (q : K) (hq : q ≠ 0) (hq2 : GenericParameter.NotRoo
       = (q ^ 2) ^ r / (q * levelBracket r (q ^ 2))
         * ∑ ν : {ν : YoungDiagram // ν.cells.card = m + 1},
             wenzlWeight r (q ^ 2) ν.1 * (seminormalRep q hq hq2 m ν.2 y).trace :=
-  markov_of_corner_identity hq hq2 (wenzlWeight r (q ^ 2))
+  markov_of_corner_identity (mul_inv_cancel₀ hq)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) (wenzlWeight r (q ^ 2))
     (fun ν _ _c hc => wenzlWeight_markov_corner q hq hgen hr ν hc) y
 
 /-- **Conservativity: at `r = 2` this *is* the merged convention-D statement.**

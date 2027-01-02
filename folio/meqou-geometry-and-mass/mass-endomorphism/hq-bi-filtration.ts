@@ -11,6 +11,7 @@ export default definition({
   },
   uses: [
     "rem:bring-embeddable-knots",
+    "meqou-standard-model:def:depth-dictionary",
   ],
   cites: ["kontsevich1995", "bloch2000"],
   tags: [

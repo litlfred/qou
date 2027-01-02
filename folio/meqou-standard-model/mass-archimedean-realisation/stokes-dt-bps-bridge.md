@@ -12,6 +12,15 @@ Donaldson--Thomas / Kontsevich--Soibelman invariant of the $q$-difference
 structure, and $\mathcal{H}_{\mathrm{BPS}}(T[K])$ the space of BPS states whose
 graded dimension categorifies the $3$d index.
 
+**The sign.** Here $\dim$ is the graded dimension $\sum_k (-1)^k \dim \mathcal{H}^k$, an Euler characteristic that can be negative. As an ordinary
+dimension the second equality would be false for some Stokes constants. For the knot $5_2$ the Stokes matrix $S^+$ of Garoufalidis, Gu and Mariño at
+$q \to 0$ and $x = 1$ is a product of three elementary factors, and the Stokes constants in them are $-3$, $3$ and $4$
+\cite{garoufalidis-gu-marino2023peacock}. No space has the dimension $-3$.
+
+**What is missing.** Every integer is an Euler characteristic of some graded space. So the two equalities have content only once
+$\Omega_{\mathrm{DT}}(K)$ and $\mathcal{H}_{\mathrm{BPS}}(T[K])$ are defined without the Stokes constant, and for a general hyperbolic knot no such
+definition is given here.
+
 For the general setting of the middle term: a BPS structure $(Z, \Gamma, \Omega)$ carries Donaldson--Thomas invariants $\Omega(\gamma)$, and to it is attached a Riemann--Hilbert problem \cite[§2, §4]{bridgeland2016}. For finite, uncoupled, integral BPS structures that problem has an explicit solution in products of gamma functions \cite[§3.2]{bridgeland2016}. The knot BPS structures in this conjecture are not shown to be uncoupled, so that result is context, not a case of the conjecture. On the state-integral side, one-dimensional state integrals of products of Faddeev quantum dilogarithms, including those of $4_1$ and $5_2$, are finite sums of products of a $q$-series and a $\tilde q$-series, and the generating $q$-series is admissible in the sense of Kontsevich--Soibelman \cite[§1.1, §1.3--1.4]{garoufalidis-kashaev2017}. The theorem there is proved for a family of one-dimensional state integrals; the multi-dimensional statement is described as well known to experts but is not proved in that source, so any use of the factorisation beyond one-dimensional integrals rests on the unproved case \cite[§1.1]{garoufalidis-kashaev2017}. The same one-dimensional state integrals have been evaluated at rational points, that is at $q$ a root of unity, in terms of the Rogers dilogarithm, the cyclic quantum dilogarithm and truncated state sums \cite[§1.3]{garoufalidis-kashaev2015}. The :refterm[aether]{#meqou-annexes:aether} value $q_0$ is real and greater than $1$, not a root of unity, so those evaluations bear on the fibre-level state integral and not directly on its archimedean evaluation at $q_0$; a numerical agreement there would be a cross-check, not an input.
 
 The first equality is

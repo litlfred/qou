@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-15T23:05:29.462342+00:00",
-  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
-  "durationMs": 4,
+  "computedAt": "2027-01-02T16:11:27.151229+00:00",
+  "commitSha": "fee88ecf6655a5ad10c2271996f7435757a23697",
+  "durationMs": 3,
   "computation": "landauer-crossing-energy-probe",
   "scriptFile": "landauer_crossing_energy_probe.py",
   "scriptHash": "eec4e1f2c51a",
-  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "scriptCommitSha": "78665acf8583adeeb3b14408fd0a4c23fb3ac8fc",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -84,7 +84,7 @@
     "proton": [],
     "neutron": []
   },
-  "timestamp": "2026-12-15T23:05:29+00:00",
+  "timestamp": "2027-01-02T16:11:25+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }
