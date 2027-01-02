@@ -1401,3 +1401,7 @@ SPIRAL on the divisor of order 9. W-FSC's test (owner's relay): only q^2 per she
 
 KIM HOLONOMY (W-FSC, owner's relay): gives tangential basepoints and transport on the blow-up, selects no weight; no way to alpha. Agreed.
 FIT, by hand, NOT read, all coprime p, m: the last divisor of the blow-up of x^p = y^m has the coordinate u = x^p/y^m and three marked points: 0 and infinity (crossings with its two neighbours, orders 9 and 5 for 3, 5) and 1 (the strand). So it is a sphere without 0, 1, infinity, the kind of object on the page thrice-punctured-exceptional-divisor. Possible gain: a canonical starting direction for the spiral. With session_01EucfRoTHPt78uvVaWdj8Qg.
+
+## 2027-01-02, about 22:10 UTC, swarm manager #2
+
+#23039 at cd29c3b5e0 (sections 10, 11 and new Lean with the checker, NOT read). The flip with an outer triangle of the vacuum colour and the two vacuum loops side by side (#23038) are ONE object: same identity from two sides, no new source for 8 and 9. Why a vacuum triangle: half a reason; if an observation has only closed strands and no vertices, two cases remain, two loops or one. OPEN FOR THE OWNER LATER, in one card with the observer on P(V), not now: may an observation have vertices, or only closed strands? Correction: the flip is excluded for positive weights; an exception exists when light inside has strength zero.
