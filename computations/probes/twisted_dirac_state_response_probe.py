@@ -31,7 +31,7 @@ def edge_val(omega, u, a, b):
     # stored as (b,a) based at b: reversed edge value based at a is -transport
     return -phase(u, a, b) * omega[eidx[(b, a)]]
 
-def build(u, with_cells):
+def build(u, with_cells, base3=0, via=None):
     nV, nE, nF = len(V), len(E), len(Fc)
     d0 = mp.matrix(nE, nV)
     for i, (a, b) in enumerate(E):
@@ -57,7 +57,13 @@ def build(u, with_cells):
         for ci, s in enumerate([1, -1]):
             for (f, o) in bd:
                 base = f[0]
-                t = phase(u, 0, base) if base != 0 else mp.mpc(1)
+                if base == base3:
+                    t = mp.mpc(1)
+                elif via is not None and via not in (base3, base):
+                    # two-edge path base3 -> via -> base
+                    t = phase(u, base3, via) * phase(u, via, base)
+                else:
+                    t = phase(u, base3, base)
                 d2[ci, Fc.index(f)] += s * o * t
         mats.append(d2)
         dims.append(2)
@@ -451,3 +457,31 @@ if __name__ == "__main__" and "--smooth" in sys.argv:
         print(f"level {lev} (V={nV}, E={nE}, F={nF}):")
         for name, r_loc, r_nonloc, err in res:
             print(f"  {name}: dW/sum(theta^2) = {mp.nstr(r_loc, 12)}; dW/theta^T L_F^+ theta = {mp.nstr(r_nonloc, 12)}; |B alpha - theta| = {mp.nstr(err, 3)}")
+
+
+if __name__ == "__main__" and "--paths" in sys.argv:
+    # 3-cell transport choices on cup + cap: base vertex of the 3-cells, and a two-edge path
+    mp.mp.dps = 40
+    tt = mp.mpf(10) ** -12
+    flat = config([0] * 6)
+    def hess(base3, via):
+        def Wc(u):
+            D, _ = build(u, True, base3=base3, via=via)
+            ev = eig_D2(D)
+            return mp.mpf(1) / 2 * mp.fsum(mp.log(x) for x in ev[2:])
+        w0 = Wc(flat)
+        def q(v):
+            return (Wc(config([tt * x for x in v])) - w0) / tt ** 2
+        n = 6
+        diag = [q([1 if k == i else 0 for k in range(n)]) for i in range(n)]
+        Hm = mp.matrix(n, n)
+        for i in range(n):
+            Hm[i, i] = diag[i]
+            for j in range(i + 1, n):
+                Hm[i, j] = Hm[j, i] = (q([1 if k in (i, j) else 0 for k in range(n)]) - diag[i] - diag[j]) / 2
+        return sorted(mp.eighe(Hm, eigvals_only=True))
+    for base3 in range(4):
+        ev = hess(base3, None)
+        print(f"base vertex {base3}, direct edges: nonzero Hessian eigenvalues", [mp.nstr(x, 10) for x in ev if abs(x) > mp.mpf(10) ** -15])
+    ev = hess(0, 1)
+    print("base vertex 0, two-edge paths via vertex 1:", [mp.nstr(x, 10) for x in ev if abs(x) > mp.mpf(10) ** -15])
