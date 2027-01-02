@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T15:55:55Z",
- "generatedBy": "preview-index.yml run 53320678025",
+ "generatedAt": "2027-01-02T15:59:00Z",
+ "generatedBy": "preview-index.yml run 53320830609",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,78 @@
   }
  },
  "prs": [
+  {
+   "number": 22926,
+   "title": "Surface of the strands: the datum gives one linear equation, not Bring's curve (qou-vwl3)",
+   "stage": "draft",
+   "labels": [],
+   "head": "12ecc3967434aabd524ec994aef3887713338dad",
+   "branch": "claude/surface-of-the-strands-2027-01-02",
+   "updatedAt": "2027-01-02T15:58:44Z",
+   "createdAt": "2027-01-02T15:39:15Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
+   }
+  },
+  {
+   "number": 22915,
+   "title": "Cell weights and pairing-level spin\u2013orbit strength: listed as choices, with Lean",
+   "stage": "ready",
+   "labels": [],
+   "head": "9af38c65ff011dfd8a9de4322e8fbf0e1f91bbf5",
+   "branch": "claude/two-unsettled-choices-2027-01-02",
+   "updatedAt": "2027-01-02T15:58:08Z",
+   "createdAt": "2027-01-02T15:17:35Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22930,
+   "title": "Shell energy between closures from the levels, without smoothing (Lean and results)",
+   "stage": "ready",
+   "labels": [],
+   "head": "a3721d2ac924ae62980650808ceb5dfd15209ffd",
+   "branch": "claude/shell-profile-from-levels-2027-01-02",
+   "updatedAt": "2027-01-02T15:57:49Z",
+   "createdAt": "2027-01-02T15:51:25Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
+   }
+  },
+  {
+   "number": 22936,
+   "title": "The nuclear section on shell closure closes (eleventh cut)",
+   "stage": "draft",
+   "labels": [],
+   "head": "7db5035657e9a2fb89a1bd2e64a6119a3ec82896",
+   "branch": "claude/close-shell-closure-section-2027-01-02",
+   "updatedAt": "2027-01-02T15:56:43Z",
+   "createdAt": "2027-01-02T15:56:43Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22925,
+   "title": "Two page texts on alpha: what is left open, and the term of the electromagnetic field",
+   "stage": "draft",
+   "labels": [],
+   "head": "2400461d557e26a712d7758c687b1c76058ae8b9",
+   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
+   "updatedAt": "2027-01-02T15:55:50Z",
+   "createdAt": "2027-01-02T15:39:12Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
+   }
+  },
   {
    "number": 22935,
    "title": "Tannaka-Krein: name both premises exactly; intertwiners closed under composition and combination (Lean)",
@@ -126,21 +198,6 @@
    }
   },
   {
-   "number": 22922,
-   "title": "A reflection-positive field on the Reeb thermal circle, proved on any set of sites",
-   "stage": "ready",
-   "labels": [],
-   "head": "36cd9cf572c6d2090c9fba02d790b7da5afb314d",
-   "branch": "claude/thermal-field-2027-01-02",
-   "updatedAt": "2027-01-02T15:53:12Z",
-   "createdAt": "2027-01-02T15:33:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
-   }
-  },
-  {
    "number": 22931,
    "title": "Explicit formula: the finite form admits no defect of norm > 1 (Lean); Weil form cited; infinite form open",
    "stage": "ready",
@@ -151,36 +208,6 @@
    "createdAt": "2027-01-02T15:52:44Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22930,
-   "title": "Shell energy between closures from the levels, without smoothing (Lean and results)",
-   "stage": "ready",
-   "labels": [],
-   "head": "a8df3ff03591a32b72bceba6126cfbd23c56f486",
-   "branch": "claude/shell-profile-from-levels-2027-01-02",
-   "updatedAt": "2027-01-02T15:51:25Z",
-   "createdAt": "2027-01-02T15:51:25Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22925,
-   "title": "Two page texts on alpha: what is left open, and the term of the electromagnetic field",
-   "stage": "draft",
-   "labels": [],
-   "head": "8a8b593959c4b2437a0c98f74e653212c0ecb9a7",
-   "branch": "claude/two-strands-mixing-koszul-2027-01-01",
-   "updatedAt": "2027-01-02T15:51:17Z",
-   "createdAt": "2027-01-02T15:39:12Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRqUgHj8WssG2gQj3in"
-   }
   },
   {
    "number": 22928,
@@ -210,18 +237,6 @@
    "thread": {}
   },
   {
-   "number": 22926,
-   "title": "Surface of the strands: the datum gives one linear equation, not Bring's curve (qou-vwl3)",
-   "stage": "draft",
-   "labels": [],
-   "head": "6a86f2ca011a6ab1eb272b3bf1fbd78075731218",
-   "branch": "claude/surface-of-the-strands-2027-01-02",
-   "updatedAt": "2027-01-02T15:39:15Z",
-   "createdAt": "2027-01-02T15:39:15Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22924,
    "title": "Research audit (qou-vwl3): Fine-structure constant derivation leads A\u2013E (pre-registered exact symbolic & 70-dps synthesis)",
    "stage": "draft",
@@ -232,21 +247,6 @@
    "createdAt": "2027-01-02T15:38:06Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22915,
-   "title": "Cell weights and pairing-level spin\u2013orbit strength: listed as choices, with Lean",
-   "stage": "ready",
-   "labels": [],
-   "head": "3f09f2938c09d826652fead17f142e2fe51dee57",
-   "branch": "claude/two-unsettled-choices-2027-01-02",
-   "updatedAt": "2027-01-02T15:18:16Z",
-   "createdAt": "2027-01-02T15:17:35Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
   },
   {
    "number": 22776,
