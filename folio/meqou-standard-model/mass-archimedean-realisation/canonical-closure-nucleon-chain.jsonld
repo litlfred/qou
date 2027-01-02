@@ -16,14 +16,16 @@
   "uses": [
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
     "papers/meqou-foundations/blocks/def-connected-sum-links",
-    "papers/meqou-foundations/blocks/prop-closed-braid-connected-sum"
+    "papers/meqou-foundations/blocks/prop-closed-braid-connected-sum",
+    "papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-canonical-closure-nucleon-chain"
   ],
   "cites": [
     "references/birman1974",
-    "references/baader-blair-kjuchukova2021"
+    "references/baader-blair-kjuchukova2021",
+    "references/grushko1940"
   ],
   "tags": [
     "mass-theory",
@@ -33,7 +35,7 @@
     "meridians",
     "lean-formalised"
   ],
-  "leanRef": "qou:QOU.MassTheory.NucleonChain.canonical_closure_chain",
+  "leanRef": "qou:QOU.MassTheory.NuclearWordMeridians.canonical_closure_chain",
   "sorryFree": true,
   "text": "canonical-closure-nucleon-chain.md",
   "provenance": "authored"

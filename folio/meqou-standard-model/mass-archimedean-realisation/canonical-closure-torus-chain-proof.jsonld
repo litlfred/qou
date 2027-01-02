@@ -12,23 +12,18 @@
   ],
   "label": "prf:canonical-closure-torus-chain",
   "kind": "proof",
-  "title": "The bridge number of the canonical closure, through its double branched cover",
+  "title": "The bridge number of the canonical closure, by counting meridians",
   "uses": [
     "papers/meqou-standard-model/blocks/prop-canonical-closure-torus-chain",
     "papers/meqou-standard-model/blocks/def-atomic-braid",
     "papers/meqou-standard-model/blocks/def-canonical-braid-interface-composition",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-nucleon-chain",
     "papers/meqou-standard-model/blocks/prop-canonical-closure-bridge-upper-bound",
-    "papers/meqou-standard-model/blocks/prop-nucleon-link-cover-nonabelian",
     "papers/meqou-geometry-and-mass/blocks/prop-milnor-total-curvature-bridge-number"
   ],
   "cites": [
     "references/milnor1950",
-    "references/birman-hilden1975",
-    "references/grushko1940",
-    "references/stallings1965",
-    "references/wada1992",
-    "references/przytycki1998-3-coloring"
+    "references/blair-kjuchukova-velazquez-villanueva2020"
   ],
   "text": "canonical-closure-torus-chain-proof.md",
   "provenance": "authored"

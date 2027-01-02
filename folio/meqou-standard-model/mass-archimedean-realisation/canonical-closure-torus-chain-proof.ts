@@ -11,8 +11,8 @@ export default proof({
     "prop:canonical-closure-bridge-upper-bound",
     "meqou-geometry-and-mass:prop:milnor-total-curvature-bridge-number",
   ],
-  cites: ["milnor1950", "blair-kjuchukova-velazquez-villanueva2020"],
-  citedSteps: [{ cite: "blair-kjuchukova-velazquez-villanueva2020" }],
+  cites: ["milnor1950", "birman1974", "blair-kjuchukova-velazquez-villanueva2020"],
+  citedSteps: [{ cite: "birman1974" }, { cite: "blair-kjuchukova-velazquez-villanueva2020" }],
   authorNotes: [
     { kind: "status", date: "2027-01-02", body: "Rewritten again: the count of meridians now holds on both branches (prop:canonical-closure-nucleon-chain, part 3), so the double branched cover, Wada's theorem and the references for them are no longer needed. Cited: the Wirtinger number is the bridge number, and the classical inequality of Step 1 (bean qou-gk72). No number changed." },
     { kind: "status", date: "2027-01-02", body: "Grushko's theorem is now in Lean (QOU/MassTheory/GrushkoFolding.lean, by folding graphs), and so is the count for the whole word (QOU.MassTheory.NuclearWordColourRank.exists_coloring_of_rank). Still cited or argued in the text: the topology of the cover, Wada's theorem, the upper bound (bean qou-gk72)." },

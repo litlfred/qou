@@ -27,5 +27,6 @@ the infimum of the total curvature over the isotopy class is $2\pi\, b(L)$, whic
 $2\pi(2A+1)$.
 
 **What is formal.** The number of meridians, the colouring of the diagram and Milnor's
-theorem are proved in Lean. Step 1 and the theorem that the
+theorem are proved in Lean. The Lean knows the group of $L$ by its presentation. That its generators are
+loops around the strands is Artin's description \cite{birman1974}. This, Step 1 and the theorem that the
 Wirtinger number is the bridge number are cited.

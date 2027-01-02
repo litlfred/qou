@@ -23,6 +23,7 @@
     "references/ding-iohara1997",
     "references/miki2007",
     "references/feigin-hashizume2009",
+    "references/schiffmann-vasserot2011",
     "references/schiffmann-vasserot2013",
     "references/burban-schiffmann2012",
     "references/morton-samuelson2021",
@@ -37,7 +38,7 @@
     "macdonald",
     "q-dilogarithm"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.EllipticHallPentagon.pentagon",
+  "leanRef": "qou:QOU.BraidsAndKnots.EllipticHallFromSpherical.pentagon",
   "text": "dim-master-pentagon.md",
   "leanSource": "dim-master-pentagon.lean",
   "provenance": "authored"
