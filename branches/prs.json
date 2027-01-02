@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:58:11Z",
- "generatedBy": "preview-index.yml run 53232547567",
+ "generatedAt": "2027-01-02T02:06:44Z",
+ "generatedBy": "preview-index.yml run 53233457289",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -60,13 +60,85 @@
  },
  "prs": [
   {
+   "number": 22746,
+   "title": "Paper blocks: Hecke basis for every Coxeter group, where the Markov trace is positive, dominance is the Bruhat order",
+   "stage": "ready",
+   "labels": [],
+   "head": "ad8d31b4c366c7dda72d013f74860c0a7eee0527",
+   "branch": "claude/hecke-kg-backfill-4-2027-01-02",
+   "updatedAt": "2027-01-02T02:06:14Z",
+   "createdAt": "2027-01-02T02:06:02Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01VQDpPc7TnPtXDfXE9toebM"
+   }
+  },
+  {
+   "number": 22546,
+   "title": "Characters and weights of strands, the flavour weight, and N71: F coherent with W",
+   "stage": "ready",
+   "labels": [],
+   "head": "c1002e6fd19435d9c00fef9d7d020707cfbbf26b",
+   "branch": "claude/strand-characters-and-flavour-2027-01-01",
+   "updatedAt": "2027-01-02T02:06:00Z",
+   "createdAt": "2027-01-01T18:34:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
+   }
+  },
+  {
+   "number": 22560,
+   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
+   "stage": "draft",
+   "labels": [],
+   "head": "39df26d39f66ae897419aafeb2f01924f5ba7ce4",
+   "branch": "claude/exposition-order-2027-01-01",
+   "updatedAt": "2027-01-02T02:05:36Z",
+   "createdAt": "2027-01-01T18:59:44Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
+   }
+  },
+  {
+   "number": 22744,
+   "title": "First move: the values of q at which a particle stays bound go to the speculations",
+   "stage": "draft",
+   "labels": [],
+   "head": "637adb3d9d16e0aac3380738fcf0c0f82834ea00",
+   "branch": "claude/move-confinement-phases-2027-01-02",
+   "updatedAt": "2027-01-02T02:04:55Z",
+   "createdAt": "2027-01-02T01:54:40Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22742,
+   "title": "Two-strand completeness: conditions that a braiding can meet",
+   "stage": "draft",
+   "labels": [],
+   "head": "a25057d85f32c9060bf3975287ef7053f57bb0af",
+   "branch": "claude/two-strand-completeness-conditions-2027-01-02",
+   "updatedAt": "2027-01-02T02:01:21Z",
+   "createdAt": "2027-01-02T01:49:43Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRoDDZKZe7AcLxLm1US"
+   }
+  },
+  {
    "number": 22738,
    "title": "The SU(2) theorem is proved from the strand axioms; unitarity only in degree two",
    "stage": "draft",
    "labels": [],
    "head": "8873cd84dff718394dea3fac7459200e1642c042",
    "branch": "claude/su2-from-strand-axioms-2027-01-02",
-   "updatedAt": "2027-01-02T01:57:43Z",
+   "updatedAt": "2027-01-02T02:01:20Z",
    "createdAt": "2027-01-02T01:39:27Z",
    "author": "litlfred",
    "thread": {
@@ -79,108 +151,15 @@
    "title": "One wording for four points the paper told two ways (text for the owner)",
    "stage": "draft",
    "labels": [],
-   "head": "ebfac1f896cd284d659efa7f0e1783fca7e53af2",
+   "head": "638b20cd8c943b7840e287c09b84bf44b0be0c4a",
    "branch": "claude/two-ways-one-wording-2027-01-01",
-   "updatedAt": "2027-01-02T01:56:56Z",
+   "updatedAt": "2027-01-02T02:01:07Z",
    "createdAt": "2027-01-01T22:22:36Z",
    "author": "litlfred",
    "thread": {
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRoTHPt78uvVaWdj8Qg"
    }
-  },
-  {
-   "number": 22546,
-   "title": "Characters and weights of strands, the flavour weight, and N71 with an open parameter",
-   "stage": "ready",
-   "labels": [],
-   "head": "32b7c68d18e66ef351cd4f652dfaf6ee5ac6715d",
-   "branch": "claude/strand-characters-and-flavour-2027-01-01",
-   "updatedAt": "2027-01-02T01:54:57Z",
-   "createdAt": "2027-01-01T18:34:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnEmnZw1188mv9C5Em"
-   }
-  },
-  {
-   "number": 22744,
-   "title": "First move: the values of q at which a particle stays bound go to the speculations",
-   "stage": "draft",
-   "labels": [],
-   "head": "ceffe600a0f28991e583f4d544300d6d5dd6600b",
-   "branch": "claude/move-confinement-phases-2027-01-02",
-   "updatedAt": "2027-01-02T01:54:40Z",
-   "createdAt": "2027-01-02T01:54:40Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22560,
-   "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
-   "stage": "draft",
-   "labels": [],
-   "head": "0259e592a8c782902f1b85ad9ed8be1519b35f33",
-   "branch": "claude/exposition-order-2027-01-01",
-   "updatedAt": "2027-01-02T01:54:39Z",
-   "createdAt": "2027-01-01T18:59:44Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22734,
-   "title": "Decay-scale pages: name the electron's form correctly; one proof title (wording only)",
-   "stage": "ready",
-   "labels": [],
-   "head": "d8c9daaefbb2f7f66cfeb740908ba4d62c0a2d36",
-   "branch": "claude/decay-form-name-2027-01-02",
-   "updatedAt": "2027-01-02T01:54:11Z",
-   "createdAt": "2027-01-02T01:28:37Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
-   }
-  },
-  {
-   "number": 22743,
-   "title": "Paper blocks: Young symmetrisers, Bruhat order by ranks, rigid Hecke families, hook sum and contents",
-   "stage": "ready",
-   "labels": [],
-   "head": "160ec8be5351cb045497358f15bf834d1fa6f4cd",
-   "branch": "claude/hecke-kg-backfill-3-2027-01-02",
-   "updatedAt": "2027-01-02T01:53:36Z",
-   "createdAt": "2027-01-02T01:53:36Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22742,
-   "title": "Two-strand completeness: conditions that a braiding can meet",
-   "stage": "draft",
-   "labels": [],
-   "head": "b4fed3494530f9b0be915a7313a44943a94eca81",
-   "branch": "claude/two-strand-completeness-conditions-2027-01-02",
-   "updatedAt": "2027-01-02T01:49:43Z",
-   "createdAt": "2027-01-02T01:49:43Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
-   "number": 22737,
-   "title": "Paper blocks: Jones values of links, a mirror test, closed 4-braids, rigidity of the loop value",
-   "stage": "ready",
-   "labels": [],
-   "head": "2e38aa3309595a26fa602cdce896a28f66397764",
-   "branch": "claude/hecke-kg-backfill-2-2027-01-02",
-   "updatedAt": "2027-01-02T01:38:05Z",
-   "createdAt": "2027-01-02T01:38:05Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22390,
