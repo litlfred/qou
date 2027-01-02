@@ -5979,6 +5979,7 @@ import QOU.Nuclear.EigenphaseAnyAngle
 import QOU.Nuclear.EigenphaseReversalOdd
 import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ExchangeGain
+import QOU.Nuclear.NetworkPrefersSwaps
 import QOU.Nuclear.NeutralBondsLeastAction
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
