@@ -17,6 +17,9 @@ CHOICES: dict[str, tuple[str, str]] = {  # code: (group, name)
     "CONTACT": ("Bonds", "bond share 1/2 at every contact"),
     "EDGE": ("Bonds", "one-cell edge share"),
     "TURN": ("Bonds", "turnback bulk share"),
+    "CAP": ("Bonds", "port cap $\\min(1, 3/d)$ of a nucleon with $d$ bonds"),
+    "CMEAN": ("Bonds", "a cell weighted by the geometric mean of the caps of its corners"),
+    "CMIN": ("Bonds", "a bond or cell weighted by the smallest cap of its corners"),
     "PROJ": ("Bonds", "bond share read as the trace of the spin-zero projector"),
     "ENDS": ("Bonds", "bond energy counted at both ends"),
     "QCELL": ("Bonds", "quartet cell term, half the pair energy of the six bonds"),
@@ -130,7 +133,10 @@ RULES: list[tuple[str, str]] = [
     (r"Production binding \+ Pauli ladder|^Pauli-ladder variant", "LADDER LEN CONTACT EUNIT"),
     (r"TF edges, plus the Pauli", "LADDER LEN"),
     (r"^One density", "LEN"),
-    (r"min of its vertex caps|^Contact budget", "EUNIT CONTACT"),
+    (r"min of its vertex caps", "EUNIT CAP CMIN"),
+    (r"^Contact budget", "EUNIT CONTACT"),
+    (r"SU\(4\) Casimir column", "EUNIT CAP CMEAN"),
+    (r"[Ss]tate-keyed", "HALF LEN CAP CMEAN"),
     (r"^Coupled \$\{\}\^3S_1|^Fujita|dumbbell", "-"),
     (r"Plaquette Exact|Hoefsmit|^Self-Bound", "CELL"),
     (r"Pion-Compton|1D Ruled", "LEN"),
@@ -142,6 +148,9 @@ RULES: list[tuple[str, str]] = [
 ]
 
 _MARK = "[Selected]("
+# Bond choices of the nuclear lattice. A row with one of them also weights the lattice's cells by the port
+# caps (`def:three-strand-port-cap`; `_strong_pieces_at` in computations/tetrahedral_3d_simplicial_binding.py).
+_LATTICE_BONDS = {"CONTACT", "EDGE", "TURN", "PROJ", "ENDS", "QCELL", "MARKOV", "HALF", "HOM", "TUBE"}
 _SMOOTHING = "imported Strutinsky smoothing"
 
 
@@ -151,10 +160,14 @@ def codes_of(line: str) -> list[str] | None:
     head = " | ".join(cells[:2]).replace("*", "")
     if _SMOOTHING in line:
         found = {"STRORD", "STRWID"}
+        if re.search(r"canted isovector", head, re.I):  # the same discrete lattice as the state-keyed rows
+            found |= {"HALF", "LEN", "CAP", "CMEAN"}
     else:
         found = next((set(c.split()) - {"-"} for rx, c in RULES if re.search(rx, head)), None)
         if found is None:
             return None
+    if found & _LATTICE_BONDS or re.search(r"^(One density|Full bond share on)", head):
+        found |= {"CAP", "CMEAN"}  # every cell of the lattice carries the geometric mean of its corners' caps
     if "Selected input" in line and "Pathway A1" in line:
         found.add("A1")
     return [c for c in CHOICES if c in found]

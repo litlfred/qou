@@ -2048,13 +2048,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     _sk_b = sk2548["arms"]["arm_B_tl46_tet_oct_pair"]
     _sk_c = sk2548["arms"]["arm_C_tl46_tet_oct_hinge_pair"]
     mass_band_rows.append(
-        f"| State-keyed $H_2(q) + \\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ discrete FCC simplicial arm (`0` fit, `0` shell/pairing/kinetic/deformation/colour-tube terms, `selected = none`; "
+        f"| State-keyed $H_2(q) + \\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ discrete FCC simplicial arm (`0` fit, `0` shell/pairing/kinetic/deformation/colour-tube terms; "
         f"Arm A `Arm2B+mirror` `{_fmt_fixed(_m(_sk_a['rest_mass_2542_median_pct']), 4)}%`, "
         f"Arm B `+TL_4/TL_6 tet/oct` `{_fmt_fixed(_m(_sk_b['rest_mass_2542_median_pct']), 4)}%`, "
         f"Arm C `+TL_4 hinge` shown; [witness](computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json)) | `{int(_sk_c['n_2542'])}` | "
         f"`{_fmt_fixed(_m(_sk_c['rest_mass_2542_mean_pct']), 4)}%` | **`{_fmt_fixed(_m(_sk_c['rest_mass_2542_median_pct']), 4)}%`** | "
         f"`{_fmt_ppq(_m(_sk_c['rest_mass_2542_median_pct']) / HUNDRED)}` | — | — | "
-        f"**[Conditional](folio/meqou-annexes/notation/glossary-estimate-status.md)** (`0` selected parameters; "
+        f"**[Selected](folio/meqou-annexes/notation/glossary-estimate-status.md)** (`0` fitted parameters; "
         f"`2,548`-nuclide median `{_fmt_fixed(_m(_sk_c['rest_mass_2548_median_pct']), 4)}%`; "
         f"binding `{_fmt_fixed(_m(_sk_c['binding_2542_median_pct']), 3)}%` med / `{_fmt_fixed(_m(_sk_c['binding_2542_mean_pct']), 3)}%` mean; "
         f"exact mirror strong symmetry `0.0` across `37` $T=\\tfrac{{1}}{{2}}$ doublets) |"
@@ -2441,7 +2441,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"**[Selected]({gl_rel})** (built on the one-cell edge-share rule, which is Selected); stated as conditional on "
         "[`def:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md), "
         "[`def:one-cell-edge-share-rule`](folio/meqou-standard-model/nuclear-interactions/one-cell-edge-share-rule.md), "
-        "[`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
+        "[`def:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
         "[`def:linear-spectral-measure`](folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md)"
     )
     binding_3d_band_rows.append(
@@ -2467,7 +2467,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "[`def:pauli-ladder-fermi-spacing`](folio/meqou-standard-model/nuclear-interactions/pauli-ladder-fermi-spacing.md), "
         "[`def:one-nuclear-density`](folio/meqou-standard-model/nuclear-interactions/one-nuclear-density.md), "
         "[`def:t1-interface-pairing`](folio/meqou-standard-model/nuclear-interactions/t1-interface-pairing.md), "
-        "[`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
+        "[`def:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md), "
         "[`def:linear-spectral-measure`](folio/meqou-standard-model/nuclear-interactions/linear-spectral-measure.md)"
     )
     binding_3d_band_rows.append(
@@ -2603,12 +2603,12 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"${{}}^{{16}}\\mathrm{{O}}$ `{_fmt_fixed(_m(bbm_pa['16O']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['16O']['rel_err_pct_T3']), 2, signed=True)}%`), "
         f"${{}}^{{56}}\\mathrm{{Fe}}$ `{_fmt_fixed(_m(bbm_pa['56Fe']['B_MeV_with_T3']), 2)}` (`{_fmt_fixed(_m(bbm_pa['56Fe']['rel_err_pct_T3']), 2, signed=True)}%`)) | `{bbm_n}` | — | — | "
         f"**`{_fmt_fixed(bbm_mean, 2)}%` / `{_fmt_fixed(bbm_med, 2)}%`** | "
-        f"`{_fmt_ppq(bbm_med / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, [`docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md`](docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md)) |"
+        f"`{_fmt_ppq(bbm_med / HUNDRED)}` | **[Selected]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, [`docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md`](docs/audits/2026-12-24-m45w-one-trace-in-every-binding-term.md)) |"
     )
     _sk_lm = _sk_c["landmarks"]
     _sk_base_med = _m(sk2548["table_3_2b_baseline_2542"]["binding_2542_median_pct"])
     binding_3d_band_rows.append(
-        f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) state-keyed $H_2(q)$ + per-pair minimal $\\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ discrete FCC simplicial binding** (`0` fit, `0` shell/pairing/kinetic/deformation/colour-tube terms, `0` mass cutoffs, `selected = none`, cutting `Table 3.2b` `{_fmt_fixed(_sk_base_med, 2)}%` med by `11.0x`: "
+        f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) state-keyed $H_2(q)$ + per-pair minimal $\\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ discrete FCC simplicial binding** (`0` fit, `0` shell/pairing/kinetic/deformation/colour-tube terms, `0` mass cutoffs, cutting `Table 3.2b` `{_fmt_fixed(_sk_base_med, 2)}%` med by `11.0x`: "
         f"Arm A `Arm2B+mirror` `{_fmt_fixed(_m(_sk_a['binding_2542_median_pct']), 3)}%` med / `{_fmt_fixed(_m(_sk_a['binding_2542_mean_pct']), 3)}%` mean, "
         f"Arm B `+TL_4/TL_6 tet/oct` `{_fmt_fixed(_m(_sk_b['binding_2542_median_pct']), 3)}%` / `{_fmt_fixed(_m(_sk_b['binding_2542_mean_pct']), 3)}%`, "
         f"Arm C `+TL_4 hinge` shown; `2,548` med `{_fmt_fixed(_m(_sk_c['binding_2548_median_pct']), 3)}%`, "
@@ -2622,10 +2622,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"${{}}^{{238}}\\mathrm{{U}}$ `{_fmt_fixed(_m(_sk_lm['238U']['B_pred_MeV']), 2)}` (`{_fmt_fixed(_m(_sk_lm['238U']['rel_err_pct']), 2, signed=True)}%`); "
         f"bare discrete two-mass `1,009` $Q_{{\\beta^-}}$ `{_fmt_fixed(_m(_sk_c['qbeta_1009_bare_two_mass_median_pct']), 1)}%` (`{int(_sk_c['qbeta_1009_bare_two_mass_exothermic_count'])}/1009` exo) & `1,051` $Q_\\alpha$ `{_fmt_fixed(_m(_sk_c['qalpha_1051_bare_two_mass_median_pct']), 1)}%` (`{int(_sk_c['qalpha_1051_bare_two_mass_exothermic_count'])}/1051` exo) — discrete lattice-step permutation noise open) | `{int(_sk_c['n_2542'])}` | — | — | "
         f"**`{_fmt_fixed(_m(_sk_c['binding_2542_mean_pct']), 3)}%` / `{_fmt_fixed(_m(_sk_c['binding_2542_median_pct']), 3)}%`** | "
-        f"`{_fmt_ppq(_m(_sk_c['binding_2542_median_pct']) / HUNDRED)}` | **[Conditional]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, `QOU.Nuclear.MirrorPlacementSymmetry`, [witness](computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json)) |"
+        f"`{_fmt_ppq(_m(_sk_c['binding_2542_median_pct']) / HUNDRED)}` | **[Selected]({gl_rel})** (`QOU.QBeta.InterfaceScalar.mu_singlet_lt_mu_triplet`, `QOU.Nuclear.MirrorPlacementSymmetry`, [witness](computations/nuclear/state-keyed-tl46-fcc-2548-binding.witness.json)) |"
     )
     _strut_rows["binding_3d_band_rows"].append(
-        f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) canted isovector $H_2(q) + \\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ + Walecka QHD-I RMF + Weyl–Strutinsky–Nilsson binding** (`0` fit, `0` mass cutoffs, `selected = none`, cutting `Table 3.2b` `{_fmt_fixed(_sk_base_med, 2)}%` by `37.6x` and discrete `state-keyed` `1.483%` by `3.41x`: "
+        f"| **Full `2,548`-nuclide ($A = 2\\dots 270$) canted isovector $H_2(q) + \\mathrm{{TL}}_4/\\mathrm{{TL}}_6$ + Walecka QHD-I RMF + Weyl–Strutinsky–Nilsson binding** (`0` fit, `0` mass cutoffs, cutting `Table 3.2b` `{_fmt_fixed(_sk_base_med, 2)}%` by `37.6x` and discrete `state-keyed` `1.483%` by `3.41x`: "
         f"Arm 3 zero-pairing `{_fmt_fixed(_m(_ci_a3['binding_2542_median_pct']), 3)}%` med, "
         f"Arm 6 Kenyon–Reeb $C_K(q_0) = {_fmt_fixed(_m(_ci_dc['C_K_kenyon_reeb']), 5)}$ `{_fmt_fixed(_m(_ci_a6['binding_2542_median_pct']), 3)}%` (`{_fmt_fixed(_m(_ci_dc['C_SO_vs_C_K_rel_diff']) * HUNDRED, 3)}%` coincidence with Walecka QHD-I $C_{{\\mathrm{{SO}}}}^{{\\mathrm{{RMF}}}} = {_fmt_fixed(_m(_ci_dc['C_SO_RMF_qhd1']), 5)}$, $W_{{\\mathrm{{SO}}}} = {_fmt_fixed(_m(_ci_dc['walecka_qhd1_W_SO_MeV']), 2)}\\;\\mathrm{{MeV}}$, $M^*/M_N = {_fmt_fixed(_m(_ci_dc['walecka_qhd1_M_star_over_M_N']), 4)}$), "
         f"Arm 5 RMF + Kramers shown; `2,548` med `{_fmt_fixed(_m(_ci_a5['binding_2548_median_pct']), 3)}%`, "
@@ -5820,7 +5820,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"`{int(ccs['exothermic'])}/{ccs_n}` | `{_fmt_fixed(_m(ccs['mean_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"`{_fmt_fixed(_m(ccs['median_abs_rel_err']) * HUNDRED, 1)}%` | "
         f"`{_fmt_ppq(_m(ccs['median_abs_rel_err']))}` | "
-        "**[Conditional](folio/meqou-annexes/notation/glossary-estimate-status.md)** on the Lean class "
+        "**[Selected](folio/meqou-annexes/notation/glossary-estimate-status.md)** (its strong part is the port-capped lattice); it also uses the Lean class "
         "`QOU.Nuclear.BetaDifferenceIsospinSlope.ContrastReading` "
         "([`BetaDifferenceIsospinSlope.lean`](folio/quantum-observable-universe/lean/QOU/Nuclear/BetaDifferenceIsospinSlope.lean), no instance), "
         "never Derived: the `B_3d_cas_MeV` column (lattice Casimir Coulomb). Its better median comes from the constant and Coulomb parts; "
@@ -6297,7 +6297,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"Med **`+{_fmt_fixed(_m(rs_pc_fcc['median_Q_alpha_star_MeV']), 2)}`** vs `{_fmt_fixed(_m(ab_qa['median_Q_exp_MeV']), 2)} MeV` | "
         f"**Med `{_fmt_fixed(_m(rs_pc_fcc['median_abs_rel_err_pct']), 1)}%`** (`{_fmt_fixed(_m(rs_pc_nh['median_abs_rel_err_pct']), 1)}%` no-hoop) | "
         f"`{_fmt_ppq(_m(rs_pc_fcc['median_abs_rel_err_pct']) / HUNDRED)}` | "
-        f"**[Selected]({gl_rel})** (rests on the choice [`def:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md)); stated as conditional on [`conj:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
+        f"**[Selected]({gl_rel})** (rests on the choice [`def:star-homogenized-one-cell-kinetic-binding`](folio/meqou-standard-model/nuclear-interactions/star-homogenized-one-cell-kinetic-binding.md)); stated as conditional on [`def:three-strand-port-cap`](folio/meqou-standard-model/nuclear-interactions/three-strand-port-cap.md): unattenuated $K_4$ $B^\\star(2,2)={_fmt_fixed(_m(rs_pc_fcc['B_alpha_star_MeV']), 2)}\\;\\mathrm{{MeV}}$ lifts `274` $\\to$ **`{int(rs_pc_fcc['exothermic_count'])}/{rs_n}`** exo while keeping `208Pb` stable (`{_fmt_fixed(_m(rs_pc_fcc['Q_alpha_208Pb_MeV']), 2, signed=True)} MeV`) |"
     )
     dn_wkb = dndq["end_to_end_froman_prolate_wkb_from_derived_qalpha"]
     dn_hv_med = _m(dn_arm5["qalpha_heavy_A_ge_150_median_abs_rel_err_pct"])
