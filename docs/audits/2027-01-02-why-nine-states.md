@@ -32,12 +32,12 @@ This is the known reading by the chain (`coupling-as-chain-response`) with a bet
 
 ## 3. Points (S1 to S3)
 
-**The ladder.** Write `x² = y^n + a₁y^(n-1) + ... + a_n`, and let the cone be stretched by `y → q²y`, `x → q^n x`. Then `a_k` has the weight `2k`. The sum over the `a_k` is `q² + q⁴ + ... + q^(2n) = q^(n+1)[n]`. These `n` numbers are the places of the `n` swap points, where the two sheets meet.
+**The ladder.** Write `x² = y^n + a₁y^(n-1) + ... + a_n`, and let the cone be stretched by `y → q²y`, `x → q^n x`. Then `a_k` has the weight `2k`. The sum over the `a_k` is `q² + q⁴ + ... + q^(2n) = q^(n+1)[n]`. The `n` numbers `a_k` fix the `n` swap points, where the two sheets meet, as a *set*. No single `a_k` belongs to one point.
 - Without `a₁`, the common shift, `2g` are left, the true shapes near the tip. For genus 4: eight.
 - *The step is no choice here,* if `y` is the ratio of the two letters of `V`: their cap weights are `q` and `q⁻¹`, so `y` has `q²`.
 - *Why only two sheets.* For `x^p = y^m` without common factor, `3 ≤ p < m`, the highest weight is `pm` and the next is `pm - p`. A constant step would be `p`. But `pm - m` is a weight too, and `p` does not divide `m`. ∎ The script confirms it for `m < 30`.
 
-**The same polynomial on the chain.** Neighbouring swap points are joined by a curve. So `n` points give a chain of `n-1` curves, and the form of the chain note has the determinant `1 + t + ... + t^(n-1)`, at `t = q²` the same ladder (`chainDet_geom`, Lean). Both hold for every `n`. Section 3a gives the reason.
+**The same polynomial on the chain.** Neighbouring swap points are joined by a curve. So `n` points give a chain of `n-1` curves, and the form of the chain note has the determinant `1 + t + ... + t^(n-1)`, at `t = q²` the same ladder (`chainDet_geom`, Lean). Both hold for every `n`. That the ladder of the `a_k` equals the sum over places in section 3a is an equality of numbers; I have no map between them.
 
 **Three sheets in the same form.** The eight curves of `T(3,5)` form `E8`. Its determinant is `1 + t - t³ - t⁴ - t⁵ + t⁷ + t⁸`, which is 1 at `t = 1`, and not nine.
 
@@ -63,7 +63,9 @@ So "the surface is a row of loops closed by discs" leaves `2g` and `2g+1`, for e
 
 > determinant = sum over the place `k` that is left out = `Σ_k a^(2k) b^(2(n-1-k))` = `[n]`.
 
-So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (script, exact for `n < 11`). It also explains section 3: on two sheets the places are the swap points.
+So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (script, exact for `n < 11`).
+
+**The nine terms belong to one state** (found by the checker). Put `v = Σ_k a^k b^(n-1-k)·(place k)`. It is orthogonal to every `p_i`, and its norm is `Σ_k a^(2k) b^(2(n-1-k)) = [n]`. The cap with the cup of neighbours is the product of `p_i` with itself. So `v` is *the* state of least cost of `n` strands with one letter different. For nine strands: `[9]` is the norm of one of the ten states of `Sym⁹ V`, spread over nine places. This joins the places to section 5a, and it shows again that the places are not nine states.
 
 **Why the tree of `T(3,5)` has no nine.** Its eight loops are not the crossings of a row of strands, so there are no places to sum over. Its determinant is 1 at `q = 1`. Row and tree lie on the same surface of genus 4, and the owner's rule picks the row.
 
@@ -81,7 +83,7 @@ So each of the `n` terms of `[n]` *is* one place. This holds for every `n` (scri
 
 *What survives:* the number of strands. *What does not:*
 - **"The row is automatic."** The count does not fix the order in which the strands arrive at the second disc. For nine strands 8064 of the 40320 orders leave one disc (script; `2(n-1)!/(n+1)` for odd `n`). Only for a suitable order does each loop through neighbours meet just the next. So the row is still the owner's rule.
-- **The cup as a map.** A disc with nine strands `V` is not a cup of the pages, which makes *two* strands. Nor is it another map from the empty strand: for generic `q` there is none to an odd number of `V`. So this is a picture of the surface and not a diagram of the category. That "an observation has two closings" therefore gives no reason for two sheets.
+- **The cup as a map.** A disc with nine strands `V` is not a cup of the pages, which makes *two* strands. Nor is it another map from the empty strand: before the choice of the vacuum there is none to an odd number of `V`, for any `q`. After it the page `sm-neutrino` (item 3) has one to a single `V`, the Higgs value. Its ninth power is a product of nine single maps and not one disc with nine strands. So this is a picture of the surface and not a diagram of the category. That "an observation has two closings" therefore gives no reason for two sheets.
 - **The half turns** are put in. With flat strands the same two discs give a sphere with `n` holes. I found no page that gives a strand one half turn here.
 - **The product.** Nine strands give `[9]` as places of one letter and `[10]` as the sorted strand. These are two readings of the *same* strands and not two factors.
 
@@ -131,7 +133,7 @@ This is the known chain, now with a meaning for 9 and 10 as numbers of points. I
 W-FSC, relayed by the manager: put one `V` on each of the `2g` handle loops; among whole strands only the one with `2g+1` states has the loop value `[2g+1]`. Why this part? The manager: because it costs least, if a cap with a cup between neighbours costs. The manager also found that the determinant of section 3 is not `[9]` for the tree of `T(3,5)`, and asked what least cost gives there.
 
 **Result: the same nine states, for a row or a tree.** Let the strands stand at the corners of a tree drawn in the plane, and let each edge carry a cap with a cup. The states on which all of them vanish are `n+1`, those of the one strand `Symⁿ V`.
-- *Proof.* Where the cap-cup of an edge is zero, its crossing acts by the one number `q`. The crossings along the edges of a plane tree generate the braid group, and all are conjugate to each other. So every crossing acts by `q` on such a state (Lean `least_cost_eq`, over every commutative ring), also those of a row. For a row the count `n+1` is standard: the states are fixed by their value on ordered words. ∎
+- *Proof.* Where the cap-cup of an edge is zero, its crossing acts by the one number `q`. The crossings along the edges of a plane tree generate the braid group, and all are conjugate to each other. (The checker's argument: let `x-y` and `y-z` be neighbours in the order round `y`. Conjugating the crossing of `x-y` by that of `y-z` gives the crossing of an arc `x-z` beside both. This slide keeps a plane tree, the group and the conjugacy class. Slides turn every plane tree into a path, and the disc can be moved so that the path is the row.) So every crossing acts by `q` on such a state (Lean `least_cost_eq`, over every commutative ring), also those of a row. For a row the count `n+1` is standard: the states are fixed by their value on ordered words. ∎
 - *Check:* eight strands at `q = 3/2` (mod a prime): 9 for the row and 9 for `E8`. Two separate pieces give more: two pairs have 9 instead of 5.
 - Here the tree joins *strands*. That is not the tree of *loops* in section 3a, whose crossings form another group without strands. For strands only *connected* is used, and a row is not needed. For every genus: `2g` loops give `[2g+1]`, one loop more gives `[2g+2]`.
 
@@ -181,4 +183,4 @@ Seven. The page `coupling-as-chain-response` also lists seven. The flip note has
 - By hand: the argument on the constant step, sections 4 and 5, the cutting loops.
 - The map in section 6 uses Klein's form `xy(x¹⁰ + 11x⁵y⁵ - y¹⁰)`. It splits the forms of degree 6 into 3 + 4. That the 3 is the second one and not `Sym² V` is standard (spin 3 under the icosahedral group is `3' + 4`).
 - The note was first written before the manager's third message. Sections 2, 3a, 5a and 7 are from after it.
-- **Literature**, from memory: crossings along a plane tree generate the braid group (Sergiescu 1993); deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.
+- **Literature**, from memory: crossings along a plane tree generate the braid group (Sergiescu 1993; argument in 5a); deformations of `x^p = y^m` and their weights (Milnor; Brieskorn); forms and points on the sphere (Majorana); Klein's book on the icosahedron. `H⁰(2K)` of Bring's curve as `4 + 5` is from the manager's message and agrees with forms of bidegree (2,2) on the quadric. Not searched: whether the last map is in print.

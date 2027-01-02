@@ -243,6 +243,9 @@ for n in range(2, 11):
     left_out = [small_det([r[:k] + r[k + 1:] for r in pairs]) ** 2 for k in range(n)]
     assert left_out == [a ** (2 * k) * b ** (2 * (n - 1 - k)) for k in range(n)]
     assert small_det(gram) == sum(left_out)
+    v = [a ** k * b ** (n - 1 - k) for k in range(n)]      # the state of least cost
+    assert all(sum(x * y for x, y in zip(r, v)) == 0 for r in pairs)
+    assert sum(x * x for x in v) == small_det(gram)
 print("determinant of n-1 curves in a row = sum over the n places, for n < 11")
 
 # 9. Chains of eight arrows between V = {1,2} and W = {3,4,5} (page arrow-chains-five-letters)
