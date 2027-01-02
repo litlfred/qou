@@ -7,7 +7,18 @@ by the q0 charge-spin factors of stages 2 and 3. Exact Fractions; square roots b
 """
 import sys, pathlib
 from fractions import Fraction as Fr
-from math import isqrt
+
+def isqrt(n: int) -> int:
+    if n < 0:
+        raise ValueError("isqrt() argument must be nonnegative")
+    if n < 2:
+        return n
+    x = 1 << ((n.bit_length() + 1) >> 1)
+    while True:
+        y = (x + n // x) >> 1
+        if y >= x:
+            return x
+        x = y
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "tools/qou-substrate/python"))
 from qou_substrate.constants import Q_50_DIGIT_STR
 

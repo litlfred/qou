@@ -15,7 +15,18 @@ usage: python3 tl_word_cumulant_probe.py <delta> <rmax>
 import sys, itertools
 from fractions import Fraction as F
 from functools import lru_cache
-from math import factorial
+import mpmath as mp
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+def _fstr(x, sig: int = 8) -> str:
+    if hasattr(x, "numerator") and hasattr(x, "denominator"):
+        return mp.nstr(mp.mpf(x.numerator) / x.denominator, sig)
+    return mp.nstr(mp.mpf(str(x)), sig)
 sys.path.insert(0, __file__.rsplit('/', 1)[0])
 from tl_cumulant_growth_probe import compose, identity, gen, closure_loops
 
@@ -101,6 +112,6 @@ if __name__ == '__main__':
                 if x > worst[0]:
                     worst = (x, w)
         fmn = F(r) ** max(r - 2, 0) * 6 ** (r - 1) * A ** r
-        print(r, 'max |cum|/(A^r P) =', float(worst[0]), worst[1],
-              '| sum_window |cum| / (r! A^r) =', float(tot / (factorial(r) * A ** r)),
-              '| / FMN(D=3) =', float(tot / fmn), flush=True)
+        print(r, 'max |cum|/(A^r P) =', _fstr(worst[0]), worst[1],
+              '| sum_window |cum| / (r! A^r) =', _fstr(tot / (factorial(r) * A ** r)),
+              '| / FMN(D=3) =', _fstr(tot / fmn), flush=True)

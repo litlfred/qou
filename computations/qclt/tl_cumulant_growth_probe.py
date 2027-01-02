@@ -12,7 +12,29 @@ usage: python3 tl_cumulant_growth_probe.py <delta> <rmax>
 """
 import sys
 from fractions import Fraction as F
-from math import comb, factorial
+import mpmath as mp
+
+def comb(n: int, k: int) -> int:
+    if k < 0 or k > n:
+        return 0
+    k = min(k, n - k)
+    num = 1
+    den = 1
+    for i in range(1, k + 1):
+        num *= n - k + i
+        den *= i
+    return num // den
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+def _fstr(x, sig: int = 8) -> str:
+    if hasattr(x, "numerator") and hasattr(x, "denominator"):
+        return mp.nstr(mp.mpf(x.numerator) / x.denominator, sig)
+    return mp.nstr(mp.mpf(str(x)), sig)
 
 
 def compose(d1, d2, m):
@@ -155,4 +177,4 @@ if __name__ == '__main__':
         c = ks[r][r] - ks[r - 1][r]
         fmn = F(r) ** (r - 2) * F(6) ** (r - 1) * A ** r if r >= 2 else F(1, 6) * A
         worst = max(abs(ks[n][r]) / (n * fmn) for n in range(1, rmax + 1))
-        print(r, c, float(abs(c) / factorial(r)), float(abs(c) / fmn), float(worst))
+        print(r, c, _fstr(abs(c) / factorial(r)), _fstr(abs(c) / fmn), _fstr(worst))
