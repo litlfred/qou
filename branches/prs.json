@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T16:30:28Z",
- "generatedBy": "preview-index.yml run 53324700013",
+ "generatedAt": "2027-01-02T16:33:38Z",
+ "generatedBy": "preview-index.yml run 53325125375",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,51 @@
   }
  },
  "prs": [
+  {
+   "number": 22957,
+   "title": "Ten and thirty strands for Bring's surface, from three named braid facts",
+   "stage": "ready",
+   "labels": [],
+   "head": "49888304174dd33dac7ad145419db53e7acde35f",
+   "branch": "claude/thirty-strands-instanton-2027-01-02",
+   "updatedAt": "2027-01-02T16:30:48Z",
+   "createdAt": "2027-01-02T16:30:46Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMFJmv1iUVUmJmkSiedU6XRY"
+   }
+  },
+  {
+   "number": 22953,
+   "title": "The diagram fold does not separate matter from antimatter",
+   "stage": "merge",
+   "labels": [
+    "ready-to-merge",
+    "preview"
+   ],
+   "head": "60bb19ab4fd908fc22126e9b10dbc21fcde52bfe",
+   "branch": "claude/fold-positron-and-proton",
+   "updatedAt": "2027-01-02T16:30:35Z",
+   "createdAt": "2027-01-02T16:25:28Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "thread",
+    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
+   }
+  },
+  {
+   "number": 22956,
+   "title": "The knot T(3,5) is the vertex of beta decay, not a carrier of the weak force",
+   "stage": "draft",
+   "labels": [],
+   "head": "fb5248a53fcab7978e4fbc4f53e86f03528e582f",
+   "branch": "claude/torus-3-5-weak-vertex-2027-01-02",
+   "updatedAt": "2027-01-02T16:30:31Z",
+   "createdAt": "2027-01-02T16:30:31Z",
+   "author": "litlfred",
+   "thread": {}
+  },
   {
    "number": 21439,
    "title": "A cup and a cap give the Markov trace and the Jones polynomial",
@@ -152,24 +197,6 @@
    "thread": {}
   },
   {
-   "number": 22953,
-   "title": "The diagram fold does not separate matter from antimatter",
-   "stage": "merge",
-   "labels": [
-    "ready-to-merge",
-    "preview"
-   ],
-   "head": "60bb19ab4fd908fc22126e9b10dbc21fcde52bfe",
-   "branch": "claude/fold-positron-and-proton",
-   "updatedAt": "2027-01-02T16:25:32Z",
-   "createdAt": "2027-01-02T16:25:28Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01H9cBvdoT3vcjHkS7QAyTqg?thread=cmsg_01H9cBvdoT3vcjHkS7QAyTqgJRZSFPa16VJ47dqLz7nSy4"
-   }
-  },
-  {
    "number": 21350,
    "title": "Define intention and observation in the category",
    "stage": "draft",
@@ -215,36 +242,6 @@
    "thread": {}
   },
   {
-   "number": 22948,
-   "title": "The energy of a closed shell is free, and the closures do not fix the levels (Lean and results)",
-   "stage": "ready",
-   "labels": [],
-   "head": "770c498296e3aade814d04d628f3e89c7be5e908",
-   "branch": "claude/closed-shell-premise-2027-01-02",
-   "updatedAt": "2027-01-02T16:22:11Z",
-   "createdAt": "2027-01-02T16:22:11Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMKRB9gKKDGCygQsZtXMKte1"
-   }
-  },
-  {
-   "number": 22947,
-   "title": "The q-ILP order of comparison is a choice: what a crossing must cost",
-   "stage": "ready",
-   "labels": [],
-   "head": "853560bb291dc47ce60ee9970ec46de7318deb20",
-   "branch": "claude/q-ilp-order-of-comparison-2027-01-02",
-   "updatedAt": "2027-01-02T16:20:56Z",
-   "createdAt": "2027-01-02T16:20:54Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQM23RSfztpDPtXFThXG3YA3J"
-   }
-  },
-  {
    "number": 22946,
    "title": "Huygens' principle for the clock, and the q-spiral",
    "stage": "draft",
@@ -255,21 +252,6 @@
    "createdAt": "2027-01-02T16:19:39Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22945,
-   "title": "Keep only the open part of four Archimedean mass conjectures",
-   "stage": "ready",
-   "labels": [],
-   "head": "6596883a28ca351effe3b93a04352e51b07db255",
-   "branch": "claude/open-mass-conjectures-2027-01-02",
-   "updatedAt": "2027-01-02T16:18:32Z",
-   "createdAt": "2027-01-02T16:18:32Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMVMVyDpZh2vBGmxg5vJgxqu"
-   }
   },
   {
    "number": 20474,
@@ -333,21 +315,6 @@
    "createdAt": "2027-01-02T16:15:34Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22943,
-   "title": "Proper solutions of degree k come from representations, and the sphere condition from a count",
-   "stage": "ready",
-   "labels": [],
-   "head": "cb2774a3f8c85fc2ac1607b258a25a35af2292c6",
-   "branch": "claude/all-solutions-degree-k-2027-01-02",
-   "updatedAt": "2027-01-02T16:15:08Z",
-   "createdAt": "2027-01-02T16:15:03Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMLTMDty1fHRfgNDrZ43CFeF"
-   }
   },
   {
    "number": 21352,
