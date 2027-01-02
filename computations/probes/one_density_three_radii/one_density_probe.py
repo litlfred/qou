@@ -327,7 +327,8 @@ def main() -> int:
     print(json.dumps(out["predictions"], indent=1, default=_mpfj))
     from qou_substrate.witness import q0_stamped
     out = q0_stamped(out, "proton")
-    _awj(HERE / "one-density-three-radii.witness.json", out, indent=1, ensure_ascii=False)
+    from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402 -- provenance stamp: the staleness gate needs scriptHash (bean qou-agvb)
+    _awj(HERE / "one-density-three-radii.witness.json", _WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor="proton"), indent=1, ensure_ascii=False)
     return 0
 
 

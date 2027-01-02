@@ -29,6 +29,12 @@ mass tower to test F_ℓ derivation.
 
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -44,7 +50,7 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-import numpy as np
+import numpy as np  # float64-ok: numpy matrix trace / frozen witness JSON float field
 import mpmath as mp
 from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 
@@ -85,7 +91,7 @@ def per_generator_V_hat_general(
     word_by_gen: list[list[tuple[float, float]]] = [[] for _ in range(n_gens)]
     for (c, d, g) in word:
         if 0 <= g < n_gens:
-            word_by_gen[g].append((float(c), float(d)))
+            word_by_gen[g].append((float(c), float(d)))  # float64-ok: numpy matrix trace / frozen witness JSON float field
 
     # Pin the anchor EXPLICITLY. `qfac`/`dim_q` default to the module-level q of
     # `hecke_characters`, which imports the SHIM's Q — rebound to muon whenever
@@ -123,7 +129,7 @@ def per_generator_V_hat_general(
             M = I_lam
             for (c, d) in w_i_steps:
                 M = M @ (c * sigmas[i] + d * I_lam)
-            tr = float(np.trace(M))
+            tr = float(np.trace(M))  # float64-ok: numpy matrix trace / frozen witness JSON float field
             V_hat[i] += w_lam * tr / dim
 
     out = []
@@ -159,11 +165,11 @@ def per_braid_mass_li2q(V_hats: list[float], q: mp.mpf, z: mp.mpf) -> dict:
             pair += -z * z * li2q_mpmath(-VV, q)
 
     return {
-        "abs_V": [float(v) for v in abs_V],
+        "abs_V": [float(v) for v in abs_V],  # float64-ok: numpy matrix trace / frozen witness JSON float field
         "single_sum": single,
         "pair_sum": pair,
         "total": single + pair,
-        "max_abs_V": float(max(abs_V) if abs_V else 0),
+        "max_abs_V": float(max(abs_V) if abs_V else 0),  # float64-ok: numpy matrix trace / frozen witness JSON float field
     }
 
 
@@ -184,11 +190,11 @@ def main() -> int:
     # convention D (owner ruling 2026-08-15, reaffirmed 2026-08-23):
     #   z_D = q^3/(q^2+1).  Was z_C = 1/(sqrt q + 1/sqrt q), excised.
     z = q0 ** 3 / (q0 ** 2 + 1)
-    q0_f = float(q0)
-    h_f = float(h)
+    q0_f = float(q0)  # float64-ok: numpy matrix trace / frozen witness JSON float field
+    h_f = float(h)  # float64-ok: numpy matrix trace / frozen witness JSON float field
 
     print(f"=== Substrate ===")
-    print(f"  q_0 = {q0_f:.10f},  h = {h_f:.6f},  z = {float(z):.6f}")
+    print(f"  q_0 = {q0_f:.10f},  h = {h_f:.6f},  z = {_df(z):.6f}")
     print()
 
     # Canonical lepton braid words in (c, d, gen_idx) format
@@ -237,7 +243,7 @@ def main() -> int:
     print()
     print("=== Mass ratios via Li_2^q canonical formula (descended-dropped) ===")
     m_e_dim = results["electron σ_1³ T(2,3) in H_2"]["mass_tower"]["total"]
-    print(f"  Electron m_dim (calibration) = {float(m_e_dim):.6f}")
+    print(f"  Electron m_dim (calibration) = {_df(m_e_dim):.6f}")
     print()
     for name in ["muon T(2,5) σ_1⁵ in H_2", "muon 4_1 (σ_1σ_2⁻¹)² in H_3", "tau T(2,7) σ_1⁷ in H_2"]:
         m_dim = results[name]["mass_tower"]["total"]
@@ -245,7 +251,7 @@ def main() -> int:
         codata = cal2_target if "muon" in name else cal_tau_e
         rel = (ratio - codata) / codata * 100 if codata != 0 else 0
         verdict = "CLOSE" if mp.fabs(rel) < 5 else ("PARTIAL" if mp.fabs(rel) < 50 else "OFF")
-        print(f"  {name:40s}  m_dim = {float(m_dim):+.6f}  ratio = {float(ratio):+.4f}  CODATA = {float(codata):.4f}  {float(rel):+8.3f}%  [{verdict}]")
+        print(f"  {name:40s}  m_dim = {_df(m_dim):+.6f}  ratio = {_df(ratio):+.4f}  CODATA = {_df(codata):.4f}  {_df(rel):+8.3f}%  [{verdict}]")
     print()
 
     # Verdict

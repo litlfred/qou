@@ -196,7 +196,13 @@ def main() -> int:
     wb.add_data("paper", "library/arxiv-2506.10206v2/2506.10206v2.pdf (Hakimoglu-Brown, arXiv 2506.10206v2)")
     wb.add_data("route", "Theorem 3 L(u)=E(u) elementary at real-u substrate face = bar-odd action")
     wb.add_data("verdict", verdict)
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies exact dilogarithm closed form over Q(sqrt(-7)) on the real-u "
+            "5_2 saddle face; never evaluates q0"
+        ),
+    })
     return 0 if all_passed else 1
 
 

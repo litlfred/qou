@@ -43,6 +43,6 @@ theorem isClosedEmbedding_toTop_map (f : K ⟶ L) [Mono f] : IsClosedEmbedding (
     have e' : f.app _ b = z.1 := congrArg Prod.fst (eq_of_heq (Sigma.mk.inj e).2)
     refine ⟨K.map σ.op b, ?_⟩
     rw [hz, ← e']
-    exact FunctorToTypes.naturality _ _ f σ.op b
+    exact NatTrans.naturality_apply f σ.op b
 
 end SSet

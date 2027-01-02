@@ -25,10 +25,15 @@
   "issued": {
     "date-parts": [
       [
-        2009
+        2006
       ]
     ]
   },
   "URL": "https://arxiv.org/abs/math/0408078",
-  "note": "arXiv:math/0408078v2 [math.GT] (3 Apr 2009). Journal reference not on page 1 and not added. Ingested 2026-11-18 and held at library/arxiv-math-0408078v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed."
+  "note": "arXiv:math/0408078v2 [math.GT] (3 Apr 2009). Journal version Math. Proc. Camb. Phil. Soc. 141(1) 81-100 (2006), verified 2026-12-29 against the DOI record; the key keeps the arXiv v2 year 2009. Ingested 2026-11-18 and held at library/arxiv-math-0408078v2/ from the owner upload (commit 521b87dca7, epic qou-s4ws). Metadata read from page 1 of the PDF; nothing added from memory. HUMAN-REVIEW: unreviewed.",
+  "container-title": "Mathematical Proceedings of the Cambridge Philosophical Society",
+  "volume": "141",
+  "issue": "1",
+  "page": "81-100",
+  "DOI": "10.1017/S0305004105009047"
 }

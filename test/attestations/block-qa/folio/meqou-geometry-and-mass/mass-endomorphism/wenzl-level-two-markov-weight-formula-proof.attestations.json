@@ -1,0 +1,56 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/mass-endomorphism/wenzl-level-two-markov-weight-formula-proof",
+    "path": "folio/meqou-geometry-and-mass/mass-endomorphism/wenzl-level-two-markov-weight-formula-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "02847f014a66",
+          "ts": "42a3c0041403"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lane2-2026-12-22",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-22T17:38:35.527Z",
+        "reviewed_sha": "eb8b172ac84336ab35ba13d15a89c64f32d38943",
+        "evidence": "Weights match markov_trace_eq_sum_schur."
+      },
+      {
+        "field_hash": {
+          "md": "dc82237c5027",
+          "ts": "425d80ebc3c0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-6-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "cf76fcf5e90b2c23993d10b011440ed1b365bf3e",
+        "evidence": "Repointed inbound cross-volume link to canonical Vol 0 location (PR #22385 Move-don-t-copy); statement, proof, and Lean theorem unchanged and verified."
+      },
+      {
+        "field_hash": {
+          "md": "41d90f4e8836",
+          "ts": "f835eeb3afc1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-tranche-v2-7-move-qa",
+          "version": "v1"
+        },
+        "reviewed_tree": "8b4543302184e32245c8ebb57ed6b2ee2a75c67b",
+        "evidence": "Cold-read Move-don-t-copy verification (PR #22396): canonical Vol 1 statement, full proof, scope sentences, renamedFrom, and Lean theorem match verbatim with zero sorry and zero unproved claims."
+      }
+    ]
+  }
+}

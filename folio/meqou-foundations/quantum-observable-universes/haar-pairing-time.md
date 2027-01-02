@@ -1,0 +1,6 @@
+Let $R$, $s$, $q = s^2$, $\mathbf{C}$, and $A$ be as in the [comodule universe theorem](#thm:comodule-universe), with no hypothesis on $R$ or $q$ beyond $s \in R^{\times}$, and let $h$ be a two-sided invariant functional on $\mathcal{O}_q(\mathrm{SU}(2))$ with $h(1) = 1$. Let $T$ be the [time operator](#def:categorical-time) of $\mathbf{C}$ and write $\int ab := h(a \mathbin{\underline{\cdot}} b)$ for the [Frobenius pairing](#def:frobenius-pairing) defined by the braided product of $A$. Then on all of $A$:
+
+1. $\int (Ta)\, b = \int a\, (Tb)$;
+2. exchanging $a$ and $b$ by the braiding after one turn of $a$ leaves $\int ab$ invariant.
+
+Because the frame of $A$ is [universal](#def:universal-frame) (established in the next proposition), $(\mathbf{C}, A)$ is a [quantum universe](#def:quantum-universe) and $h$ is an invariant integral on its aether. Combined with item 1, item 2 then becomes a special case of the general braided-exchange identity for [every morphism $A \to \emptystrand$](#prop:strands-determine-aether). Here item 1 holds on all of $A$, whereas [axiom W0](#def:quantum-observable-universe) requires it only on strands with duals. By [the trace-equality theorem](#prop:left-trace-equals-right-trace), the left and right traces of every endomorphism in $\mathbf{C}$ of a finite truncation of $A$ agree.

@@ -90,14 +90,14 @@ theorem eq_zero_of_restrict {i : ℕ} (hz : ∀ z : (relCpx R T).homology (i + 1
   have h₂ := tripleSC_shortExact hR' hT
   obtain ⟨y, rfl⟩ := (ShortComplex.moduleCat_exact_iff _).1 (h₁.homology_exact₂ i) x hx
   have hy : relH (le_refl' P') hT i (relH h₀' hR i y) = 0 := by
-    rw [relH_relH]
+    refine (relH_relH _ _ _ _ i y).trans ?_
     exact (relH_relH (le_refl' P₀) (leT hR hT) h₀' (le_refl' T) i y).symm.trans hx'
   obtain ⟨z, hzy⟩ := (ShortComplex.moduleCat_exact_iff _).1
     (h₂.homology_exact₁ (i + 1) i rfl) _ hy
-  rw [hz z, map_zero] at hzy
+  replace hzy := ((congrArg _ (hz z)).trans (map_zero _)).symm.trans hzy
   have : y = 0 := (ConcreteCategory.bijective_of_isIso
     (HomologicalComplex.homologyMap (relMap h₀' hR) i)).1 (hzy.symm.trans (map_zero _).symm)
-  rw [this, map_zero]
+  exact (congrArg _ this).trans (map_zero _)
 
 include hR' hT hq in
 /-- **Relative Mayer–Vietoris, gluing.** Classes `α ∈ H_{i+1}(T/P)` and `β ∈ H_{i+1}(T/P')` with the
@@ -113,7 +113,7 @@ theorem exists_glue {i : ℕ} (α : (relCpx P T).homology (i + 1)) (β : (relCpx
   have hδα : h₁.δ (i + 1) i rfl α = 0 := by
     refine (ConcreteCategory.bijective_of_isIso
       (HomologicalComplex.homologyMap (relMap h₀' hR) i)).1 ?_
-    rw [map_zero]
+    refine Eq.trans ?_ (map_zero _).symm
     have hn := ConcreteCategory.congr_hom (HomologicalComplex.HomologySequence.δ_naturality
       (ladder h₀ h₀' hR hR' hT) h₁ h₂ (i + 1) i rfl) α
     exact (ConcreteCategory.comp_apply _ _ α).symm.trans <| hn.trans <|

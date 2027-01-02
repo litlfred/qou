@@ -1,4 +1,5 @@
 {
+ "scriptFile": "gresnigt_hecke_probe.py",
  "source": "library/arxiv-1901.01312v1 sec 4.2 (pp.4-5), sec 4.3 (pp.5-6)",
  "task_named_source_held": false,
  "hecke_convention": "T^2 = (q - q^-1) T + 1",

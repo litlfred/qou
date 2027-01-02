@@ -128,7 +128,7 @@ theorem isometry_images_not_orientation_odd {F : Type*} [CommRing F] [LinearOrde
 
 /-! ## The vacuum relation and the axioms (bridge 1, `qou-cfkj`)
 
-`E_s = (0, 1; -s, 0)` is the coefficient matrix of the rank-two vacuum algebra (axiom 3(b) fixes
+`E_s = (0, 1; -s, 0)` is the coefficient matrix of the rank-two vacuum algebra (axiom N0 fixes
 the rank). A map `X` pulls the relation back to `Xᵀ E_s X`. -/
 
 /-- The coefficient matrix `E_s` of the vacuum relation. -/
@@ -141,7 +141,7 @@ def transpose (X : PlaneEndo R) : PlaneEndo R := ⟨X.e11, X.e21, X.e12, X.e22�
 def smul (μ : R) (X : PlaneEndo R) : PlaneEndo R := ⟨μ * X.e11, μ * X.e12, μ * X.e21, μ * X.e22⟩
 
 /-- **Gauge automorphisms are diagonal.** A monoidal gauge automorphism fixes the unit and is
-natural, so it fixes the coform: `gᵀ E_s g = E_s`. When `s² ≠ 1` (two-strand chirality, axiom 5)
+natural, so it fixes the coform: `gᵀ E_s g = E_s`. When `s² ≠ 1` (two-strand chirality, axiom W3)
 over a domain, `g` is diagonal with `g₁₁ g₂₂ = 1`: a torus element. In particular no gauge
 automorphism carries the vacuum algebra onto its orientation reversal. -/
 theorem gauge_fixing_vacForm_diagonal {F : Type*} [CommRing F] [IsDomain F] (s : F)

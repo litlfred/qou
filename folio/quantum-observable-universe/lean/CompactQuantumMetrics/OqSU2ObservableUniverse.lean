@@ -82,11 +82,11 @@ noncomputable def qouModel [Nontrivial R] [IsNoetherianRing R]
     rw [Units.val_pow_eq_pow_val, h] at h'
     simp at h'
   { quModel (isHaar_haarState hq) with
-    rigid := fun W hf hp => by
+    rigid := fun (W : Cat s) hf hp => by
       have : Module.Finite R W.carrier := hf
       have : Module.Projective R W.carrier := hp
       obtain ⟨h⟩ := Comod.nonempty_hasRightDual (isAntipode s) W
-      exact ⟨⟨BraidedCategory.hasLeftDualOfHasRightDual⟩, ⟨h⟩⟩
+      exact ⟨⟨@BraidedCategory.hasLeftDualOfHasRightDual (Cat s) _ _ _ W h⟩, ⟨h⟩⟩
     haarPairing_nondeg := by
       refine (injective_iff_map_eq_zero _).2 fun a ha => haar_bmul_nondegenerate s hq fun b => ?_
       exact LinearMap.congr_fun ha b

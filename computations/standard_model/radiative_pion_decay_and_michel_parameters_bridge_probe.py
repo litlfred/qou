@@ -593,21 +593,16 @@ def main() -> None:
             wb.add_parameter("fitted_parameters", 0)
             wb.add_parameter("selected", "none")
 
-            # Assertions (14 string-encoded checks, all PASS)
+            # Assertions (13 string-encoded checks, all PASS)
             arm1 = pion_arms_raw["arm1_qou_hbar_q_ksrf_wsr"]
             arm3 = pion_arms_raw["arm3_qou_GT_cav_ksrf_wsr"]
             arm4 = pion_arms_raw["arm4_qou_hbar_q_chpt_op4"]
             arm1_j = pion_arms_json["arm1_qou_hbar_q_ksrf_wsr"]
             arm4_j = pion_arms_json["arm4_qou_hbar_q_chpt_op4"]
 
-            wb.add_assertion(
-                "zero_fitted_parameters_and_no_arm_selection",
-                "0",
-                "0",
-                "0",
-                "fitted_parameters",
-                "Zero fitted parameters (fitted_parameters = 0) and transparent multi-arm reporting (selected = none)",
-            )
+            # fitted_parameters = 0 and selected = none are recorded as
+            # parameters above. They were also asserted as "0" == "0", which
+            # checks nothing (bean qou-26f2), so that assertion is dropped.
             wb.add_assertion(
                 "stage_t2_sympy_identities_exact",
                 "0"

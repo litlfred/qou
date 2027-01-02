@@ -19,8 +19,14 @@ No measured value enters.
 from itertools import permutations
 from fractions import Fraction
 from collections import Counter
+from pathlib import Path
 import json, sys
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-rlqb)
+
+HERE = Path(__file__).resolve().parent
+_SUBSTRATE_PY = HERE.parents[2] / "tools" / "qou-substrate" / "python"
+if _SUBSTRATE_PY.is_dir() and str(_SUBSTRATE_PY) not in sys.path:
+    sys.path.insert(0, str(_SUBSTRATE_PY))
+from qou_substrate.witness import WitnessBuilder, atomic_write_json, q0_stamped  # noqa: E402
 
 N = 5
 ELTS = list(permutations(range(N)))
@@ -102,7 +108,36 @@ for r in rows:
     uniq.setdefault(key, r)
 table = sorted(uniq.values(), key=lambda r: (r['genus'], r['order']))
 hit = [r for r in table if all(r['profile'].get(c, 0) == 1 for c in (1, 2, 3))]
-out = dict(n_subgroups=len(subgroups), special_points_by_stabiliser_order=dict(special),
-           quotients=table, genus1=[r for r in table if r['genus'] == 1],
-           profile_123_found=bool(hit), prediction_confirmed=not hit)
-print(json.dumps(q0_stamped(out, "independent", 'exact character theory of S5 on the Bring curve; reads no q0'), indent=1))
+out = dict(
+    n_subgroups=len(subgroups),
+    special_points_by_stabiliser_order={str(k): v for k, v in special.items()},
+    quotients=[
+        {
+            **r,
+            "profile": {str(ck): cv for ck, cv in r["profile"].items()},
+        }
+        for r in table
+    ],
+    genus1=[
+        {
+            **r,
+            "profile": {str(ck): cv for ck, cv in r["profile"].items()},
+        }
+        for r in table
+        if r["genus"] == 1
+    ],
+    profile_123_found=bool(hit),
+    prediction_confirmed=not hit,
+    scriptFile="computations/probes/n12_genus_budget/bring_quotient_ramification.py",
+)
+stamped = q0_stamped(out, "independent", "exact character theory of S5 on the Bring curve; reads no q0")
+WitnessBuilder.stamp_staleness_metadata(
+    stamped, script_path=__file__, engine="python", q0_anchor=False
+)
+atomic_write_json(
+    HERE / "bring-quotient-ramification.witness.json",
+    stamped,
+    indent=1,
+    ensure_ascii=False,
+)
+print(json.dumps(stamped, indent=1))

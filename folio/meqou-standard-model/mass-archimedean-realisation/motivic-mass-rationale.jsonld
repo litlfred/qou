@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-motivic-mass-rationale",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:motivic-mass-rationale",
+  "kind": "remark",
+  "title": "Motivic mass measure across singular intermediate states and archimedean realization",
+  "uses": [
+    "papers/meqou-standard-model/blocks/thm-wedderburn-mass-formula",
+    "papers/meqou-standard-model/blocks/def-motivic-mass-measure",
+    "papers/meqou-standard-model/blocks/ident-mass-endomorphism-tower",
+    "papers/meqou-standard-model/blocks/def-vacuum-volume-scale",
+    "papers/meqou-standard-model/blocks/def-archimedean-realization-functor"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-motivic-mass-measure",
+  "tags": [
+    "motivic",
+    "mass",
+    "lefschetz",
+    "arc-space"
+  ],
+  "text": "motivic-mass-rationale.md",
+  "provenance": "authored"
+}

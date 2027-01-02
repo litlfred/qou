@@ -51,7 +51,7 @@ theorem Reach.refl (H : Subgroup (Perm α)) (x : α) : Reach H x x := ⟨1, H.on
 
 theorem Reach.symm (h : Reach H x y) : Reach H y x := by
   obtain ⟨γ, hγ, rfl⟩ := h
-  exact ⟨γ⁻¹, H.inv_mem hγ, Perm.inv_apply_self γ x⟩
+  exact ⟨γ⁻¹, H.inv_mem hγ, Equiv.symm_apply_apply γ x⟩
 
 theorem Reach.trans (h₁ : Reach H x y) (h₂ : Reach H y z) : Reach H x z := by
   obtain ⟨γ, hγ, rfl⟩ := h₁
@@ -77,7 +77,7 @@ theorem reach_map_of_closure {S : Set (Perm α)} {K : Subgroup (Perm β)} (f : �
   | inv γ _ hγ =>
     intro x
     have := hγ (γ⁻¹ x)
-    rw [Perm.apply_inv_self] at this
+    rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply] at this
     exact this.symm
 
 /-- A set closed under every element of `S` and every inverse is closed under `closure S`. -/
@@ -234,7 +234,7 @@ theorem hol_le_of_pendant (hH : H ≤ eqv G E) (hH' : H' ≤ eqv G E)
         · exfalso
           obtain ⟨γ, hγ, hγx⟩ := hx
           have hfx := hfix γ⁻¹ (H'.inv_mem hγ) x h2
-          rw [← hγx, Perm.inv_apply_self] at hfx
+          rw [← hγx, Equiv.Perm.coe_inv, Equiv.symm_apply_apply] at hfx
           have h3 : sheet (1 : G) e₀ = x := hfx.trans hγx
           exact he₀ (by rw [← h2, ← h3]; rfl)
         · rw [htx x h2 h1]; exact Or.inl hx

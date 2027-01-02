@@ -272,7 +272,13 @@ def main() -> int:
                 "coefficients solved from the first six samples; ρ the roots "
                 "the recorded exponents were built from. Floor = 10^-(dps-10)."),
     )
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates 5_2 sector Prony decomposition Z52_avg(2 * log(q_at(50)), tau) "
+            "at canonical proton pin q_at(50)"
+        ),
+    })
     return 0 if ok else 1
 
 

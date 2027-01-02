@@ -1,8 +1,8 @@
 {
   "engine": "fractions-exact",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T16:06:42.060797+00:00",
-  "commitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T00:19:03.467934+00:00",
+  "commitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
   "assertions": [
     {
       "name": "fivetwo_offset_q0_reproduces_34_difference",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 126,
+  "durationMs": 5,
   "computation": "saddle-offset-fourone-fivetwo",
   "scriptFile": "saddle_offset_fourone_fivetwo_probe.py",
-  "scriptHash": "c60b4ddec8f8",
-  "scriptCommitSha": "531581d63d226aa203e1fe87c3256335298da943",
+  "scriptHash": "76e1186a5131",
+  "scriptCommitSha": "778be5960906092583a46163f59cb15bc5bcb8bb",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,13 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

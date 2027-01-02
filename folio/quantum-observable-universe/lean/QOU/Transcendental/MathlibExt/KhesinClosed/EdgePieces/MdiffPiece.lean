@@ -1,3 +1,4 @@
+import QOU.Transcendental.MathlibExt.MfderivEqFderiv
 import QOU.Transcendental.MathlibExt.KhesinClosed.EdgePieces.DenseOffDiscs
 import MathlibExt.CurvePieces.Joined
 import MathlibExt.CurvePieces.Times
@@ -35,7 +36,7 @@ lemma mdiff_piece {b : ℝ → M} {u v s : ℝ}
   have h3 := mfderiv_comp s h h2
   have h4 := congrArg (fun T => T (1 : ℝ)) h3
   have h5 : mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s => u + s * (v - u)) s (1 : ℝ) = v - u := by
-    rw [mfderiv_eq_fderiv]; exact h1.deriv
+    rw [mfderiv_eq_fderiv_model]; exact h1.deriv
   refine h4.trans ?_
   change mfderiv 𝓘(ℝ, ℝ) I b (u + s * (v - u))
     (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s => u + s * (v - u)) s (1 : ℝ)) = _

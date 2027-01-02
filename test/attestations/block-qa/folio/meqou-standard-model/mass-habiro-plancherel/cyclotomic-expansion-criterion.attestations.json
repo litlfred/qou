@@ -1,0 +1,73 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/mass-habiro-plancherel/cyclotomic-expansion-criterion",
+    "path": "folio/meqou-standard-model/mass-habiro-plancherel/cyclotomic-expansion-criterion"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "878f07c46c30",
+          "ts": "dfa063b918c3",
+          "lean": "89183ecfd89c",
+          "lean_statement": "a7367a457537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "ca68fee1453573da6d861812c4d69e29a05a51a1",
+        "evidence": "Independent reviewer (2026-12-26, bean qou-3cqv) checked statement against the lean.ref theorem (hypotheses, base ring, quantifiers) and every identity of the narrative proof by hand; proof follows the Lean route. Review fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "e96923861a8d",
+          "ts": "dfa063b918c3",
+          "lean": "89183ecfd89c",
+          "lean_statement": "a7367a457537"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-6",
+          "version": "v1"
+        },
+        "reviewed_tree": "3aadcaf8dfd7359787e7b0fdd327c45e24edf586",
+        "evidence": "Reread. The statement is unchanged; one sentence after it now points to thm:knot-cyclotomic-expansion for the knots instead of only citing Habiro."
+      },
+      {
+        "field_hash": {
+          "md": "92d0e5a0ce8c",
+          "ts": "3bbb30dc78f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-wave32-cold-review-2026-12-30",
+          "version": "v1"
+        },
+        "reviewed_tree": "781e097dcb65260680cd9137de5176c80040a785",
+        "evidence": "Cold independent verification after replacing cross-paper raw \\ref{thm:coloured-jones-twist-knots} in closing commentary with #meqou-geometry-and-mass:thm:coloured-jones-twist-knots: prop:cyclotomic-expansion-criterion / prf:cyclotomic-expansion-criterion match QCalculus.CyclotomicInterpolation.exists_cyclotomic_expansion_iff (MathlibContrib.ArithmeticGeometry.CyclotomicInterpolation; exists_cyclotomic_expansion, interpolates_symmetric_of_expansion, pp_dvd, cyclotomic_pow_dvd over LaurentPolynomial Z; 0 sorry, 0 custom axioms)."
+      },
+      {
+        "field_hash": {
+          "md": "ec359a140f49",
+          "ts": "3bbb30dc78f4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vol2-pullup-t3-move",
+          "version": "v1"
+        },
+        "reviewed_tree": "2bd1f4c1350fd4f6ffecaa27534fd973bb2f70f9",
+        "evidence": "PR #22369 Move-don-t-copy: verified narrative-Lean match on moved Vol 1 block or repointed cross-volume link; underlying Lean declaration unchanged."
+      }
+    ]
+  }
+}

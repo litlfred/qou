@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-q-product-zeros-not-cusps",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-product-zeros-not-cusps",
+  "kind": "proof",
+  "title": "Proof that the zeros of $(x; q)_n$ are not cusp conditions",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-q-product-zeros-not-cusps"
+  ],
+  "text": "q-product-zeros-not-cusps-proof.md",
+  "provenance": "authored"
+}

@@ -1,6 +1,9 @@
 import QOU.BraidsAndKnots.AssociatorLaws.StrandCongruence
 import HeckeTemperleyLieb.CoxeterCasimir
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Hecke objects of a deformed category, and the comparison of their braids
 
@@ -159,9 +162,9 @@ theorem deformedCross_hecke (F : AdmFamily Ψ I) {X : C} {s z : K}
 omit [MonoidalLinear K C] in
 /-- The scaled crossings satisfy the braid relations. -/
 theorem isBraidFamily_deformedCross (F : AdmFamily Ψ I) (X : C) (s : K) (n : ℕ) :
-    IsBraidFamily (A := End (strandPow X (n + 1))) (CoxeterMatrix.Aₙ n)
-      fun i => s • (deformedCross F X n i).hom := by
-  refine isBraidFamily_typeA (fun i j h => ?_) (fun i j h => ?_)
+    IsBraidFamily (A := End (strandPow X (n + 1))) (CoxeterMatrix.A n)
+      fun i => End.of (s • (deformedCross F X n i).hom) := by
+  refine isBraidFamily_typeA (fun i j h => End.ext ?_) (fun i j h => End.ext ?_)
   · have := deformedCross_comm F X n i j h
     change (s • _) ≫ (s • _) = (s • _) ≫ (s • _)
     simp only [Linear.smul_comp, Linear.comp_smul]
@@ -216,21 +219,21 @@ theorem exists_conj_cross (F : AdmFamily Ψ I) {h : K} (hh : IsNilpotent h)
     (hecke : (s • (AdmFamily.braid F X X).hom) ≫ (s • (AdmFamily.braid F X X).hom) =
       z • (s • (AdmFamily.braid F X X).hom) + 𝟙 _)
     {n : ℕ} (ρ : End (strandPow X (n + 1)) →ₐ[K] A) {J : Fin n → A}
-    (hJ : IsBraidFamily (CoxeterMatrix.Aₙ n) J) (hJz : ∀ i, J i * J i = z • J i + 1)
-    (hJ1 : ∀ i, J i - ρ (cross X n i).hom ∈ multiples A h) :
+    (hJ : IsBraidFamily (CoxeterMatrix.A n) J) (hJz : ∀ i, J i * J i = z • J i + 1)
+    (hJ1 : ∀ i, J i - ρ (End.of (cross X n i).hom) ∈ multiples A h) :
     ∃ U : Aˣ, (U : A) - 1 ∈ multiples A h ∧
-      ∀ i, (s • ρ (deformedCross F X n i).hom) * U = U * J i := by
-  have hρ : ∀ x : End (strandPow X (n + 1)), x ∈ (NilIdeal.ofNilpotent C h hh).J _ _ →
+      ∀ i, (s • ρ (End.of (deformedCross F X n i).hom)) * U = U * J i := by
+  have hρ : ∀ x : End (strandPow X (n + 1)), x.asHom ∈ (NilIdeal.ofNilpotent C h hh).J _ _ →
       ρ x ∈ multiples A h := by
-    rintro _ ⟨y, rfl⟩; exact ⟨ρ y, map_smul ρ h y⟩
-  have ec : ∀ i, s • ρ (deformedCross F X n i).hom =
-      ρ (s • (deformedCross F X n i).hom : End _) := fun i => (map_smul ρ s _).symm
-  have h0 : ∀ i, s • ρ (deformedCross F X n i).hom - ρ (cross X n i).hom ∈ multiples A h :=
+    rintro ⟨_⟩ ⟨y, rfl⟩; exact ⟨ρ (End.of y), map_smul ρ h (End.of y)⟩
+  have ec : ∀ i, s • ρ (End.of (deformedCross F X n i).hom) =
+      ρ (End.of (s • (deformedCross F X n i).hom)) := fun i => (map_smul ρ s _).symm
+  have h0 : ∀ i, s • ρ (End.of (deformedCross F X n i).hom) - ρ (End.of (cross X n i).hom) ∈ multiples A h :=
     fun i => smul_sub_mem_multiples hs (by
       rw [← map_sub]; exact hρ _ (cross_sub_mem F _ hα hβ X n i))
-  have hsym : ∀ i, ρ (cross X n i).hom * ρ (cross X n i).hom = 1 := fun i => by
+  have hsym : ∀ i, ρ (End.of (cross X n i).hom) * ρ (End.of (cross X n i).hom) = 1 := fun i => by
     rw [← map_mul, ← map_one ρ]
-    exact congrArg ρ (cross_sq_of_symmetric (SymmetricCategory.symmetry X X) n i)
+    exact congrArg ρ (End.ext (cross_sq_of_symmetric (SymmetricCategory.symmetry X X) n i))
   refine exists_conj_of_congr_typeA (z := z) ?_ hJ ?_ hJz (multiples A h)
     (fun x hx => isUnit_one_add_of_mem_multiples hh hx) (fun i => ?_) (fun i => ?_)
     (isUnit_factorial (n + 1))
@@ -238,7 +241,7 @@ theorem exists_conj_cross (F : AdmFamily Ψ I) {h : K} (hh : IsNilpotent h)
     exact (isBraidFamily_deformedCross F X s n).map (ρ : _ →* A)
   · intro i
     rw [ec, ← map_mul, ← map_smul, ← map_one ρ, ← map_add]
-    exact congrArg ρ (deformedCross_hecke F hecke n i)
+    exact congrArg ρ (End.ext (deformedCross_hecke F hecke n i))
   · have := sub_mem (h0 i) (hJ1 i)
     rwa [sub_sub_sub_cancel_right] at this
   · rw [← hsym i]
@@ -302,41 +305,41 @@ theorem drinfeld_assoc_sub_mem (X Y Z : C) :
 omit [Algebra ℚ K] in
 /-- The braiding of the Drinfeld deformation is `E(h t)` followed by the symmetry. -/
 theorem drinfeld_braid (X Y : C) : ((drinfeld hE hΦ I hN).braid X Y).hom =
-    (show X ⊗ Y ⟶ X ⊗ Y from eval (h • (I.t X Y : End (X ⊗ Y))) 0 E) ≫ (β_ X Y).hom := by
-  change (show X ⊗ Y ⟶ X ⊗ Y from eval (- -(h • (I.t X Y : End (X ⊗ Y)))) 0 E) ≫ _ = _
+    (eval (h • I.t X Y) 0 E).asHom ≫ (β_ X Y).hom := by
+  change (eval (- -(h • I.t X Y)) 0 E).asHom ≫ _ = _
   rw [neg_neg]
 
 omit [Algebra ℚ K] in
 theorem drinfeld_braid_sub_mem (X Y : C) :
     ((drinfeld hE hΦ I hN).braid X Y).hom - (β_ X Y).hom ∈
       (NilIdeal.ofNilpotent C h ⟨N, hN⟩).J _ _ := by
-  have ht : h • (I.t X Y : End (X ⊗ Y)) ∈ (NilIdeal.ofNilpotent C h ⟨N, hN⟩).J (X ⊗ Y) (X ⊗ Y) :=
-    ⟨I.t X Y, rfl⟩
+  have ht : (h • I.t X Y).asHom ∈ (NilIdeal.ofNilpotent C h ⟨N, hN⟩).J (X ⊗ Y) (X ⊗ Y) :=
+    ⟨(I.t X Y).asHom, rfl⟩
   have h' := eval_sub_mem (NilIdeal.ofNilpotent C h ⟨N, hN⟩) ht (zero_mem _) E
   rw [eval_zero_zero, hE, map_one] at h'
   have := NilIdeal.comp_congr _ h' (NilIdeal.self_congr _ (β_ X Y).hom)
-  rw [show (1 : End (X ⊗ Y)) = 𝟙 _ from rfl, Category.id_comp] at this
+  rw [show End.homEquiv.toFun (1 : End (X ⊗ Y)) = 𝟙 _ from rfl, Category.id_comp] at this
   rw [drinfeld_braid]
   exact this
 
 /-- **The braiding of a Hecke object satisfies the Hecke relation**, with `q = E(hλ)`, after
 rescaling by `E(−hμ)`. -/
 theorem drinfeld_hecke {X : C} {l m : K}
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • (β_ X X).hom + m • 𝟙 _) :
+    (ht : (I.t X X).asHom = l • (β_ X X).hom + m • 𝟙 _) :
     (eval (-(h * m)) 0 E • ((drinfeld hE hΦ I hN).braid X X).hom) ≫
         (eval (-(h * m)) 0 E • ((drinfeld hE hΦ I hN).braid X X).hom) =
       (eval (h * l) 0 E - eval (-(h * l)) 0 E) •
         (eval (-(h * m)) 0 E • ((drinfeld hE hΦ I hN).braid X X).hom) + 𝟙 _ := by
-  have hP : (show End (X ⊗ X) from (β_ X X).hom) * (show End (X ⊗ X) from (β_ X X).hom) = 1 :=
-    SymmetricCategory.symmetry X X
+  have hP : End.of (β_ X X).hom * End.of (β_ X X).hom = 1 :=
+    End.ext (SymmetricCategory.symmetry X X)
   have := flip_exp_hecke hP hE hΦ (multiples_wordsVanish hN) (T := h * l) (m := h * m)
     ⟨l, rfl⟩ ⟨m, rfl⟩
-  have e : h • (I.t X X : End (X ⊗ X)) =
-      (h * l) • (show End (X ⊗ X) from (β_ X X).hom) + (h * m) • (1 : End (X ⊗ X)) := by
+  have e : h • I.t X X =
+      (h * l) • End.of (β_ X X).hom + (h * m) • (1 : End (X ⊗ X)) := by
     rw [mul_smul, mul_smul, ← smul_add]
-    exact congrArg (h • ·) ht
+    exact congrArg (h • ·) (End.ext ht)
   rw [drinfeld_braid, e]
-  exact this
+  exact congrArg End.asHom this
 
 variable {A : Type*} [Ring A] [Algebra K A]
 
@@ -345,13 +348,13 @@ variable {A : Type*} [Ring A] [Algebra K A]
 `q = E(hλ)` and agree with the permutations modulo `h`. Then the braids of `X^{⊗(n+1)}`, rescaled by
 `E(−hμ)` for every crossing, are conjugate to the `J_i` by a unit congruent to `1` modulo `h`. -/
 theorem exists_conj_drinfeld {X : C} {l m : K}
-    (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • (β_ X X).hom + m • 𝟙 _) {n : ℕ}
+    (ht : (I.t X X).asHom = l • (β_ X X).hom + m • 𝟙 _) {n : ℕ}
     (ρ : End (strandPow X (n + 1)) →ₐ[K] A) {J : Fin n → A}
-    (hJ : IsBraidFamily (CoxeterMatrix.Aₙ n) J)
+    (hJ : IsBraidFamily (CoxeterMatrix.A n) J)
     (hJz : ∀ i, J i * J i = (eval (h * l) 0 E - eval (-(h * l)) 0 E) • J i + 1)
-    (hJ1 : ∀ i, J i - ρ (cross X n i).hom ∈ multiples A h) :
+    (hJ1 : ∀ i, J i - ρ (End.of (cross X n i).hom) ∈ multiples A h) :
     ∃ U : Aˣ, (U : A) - 1 ∈ multiples A h ∧ ∀ i,
-      (eval (-(h * m)) 0 E • ρ (deformedCross (drinfeld hE hΦ I hN) X n i).hom) * U = U * J i :=
+      (eval (-(h * m)) 0 E • ρ (End.of (deformedCross (drinfeld hE hΦ I hN) X n i).hom)) * U = U * J i :=
   exists_conj_cross _ ⟨N, hN⟩ (drinfeld_assoc_sub_mem hE hΦ I hN)
     (drinfeld_braid_sub_mem hE hΦ I hN) (eval_sub_one_mem hE ⟨-m, by rw [smul_eq_mul, mul_neg]⟩)
     (drinfeld_hecke hE hΦ I hN ht) ρ hJ hJz hJ1
@@ -360,11 +363,11 @@ theorem exists_conj_drinfeld {X : C} {l m : K}
 exponential give conjugate braids on every strand power, by an automorphism of `C` congruent to the
 identity modulo `h`. -/
 theorem exists_conj_drinfeld_drinfeld {Φ' : FreeAlgebra ℚ (Fin 2)} (hΦ' : AssocU4 N E Φ') {X : C}
-    {l m : K} (ht : (I.t X X : X ⊗ X ⟶ X ⊗ X) = l • (β_ X X).hom + m • 𝟙 _) (n : ℕ) :
+    {l m : K} (ht : (I.t X X).asHom = l • (β_ X X).hom + m • 𝟙 _) (n : ℕ) :
     ∃ U : Aut (strandPow X (n + 1)),
-      U.hom - 𝟙 _ ∈ (NilIdeal.ofNilpotent C h ⟨N, hN⟩).J _ _ ∧ ∀ i,
-        U.hom ≫ (deformedCross (drinfeld hE hΦ I hN) X n i).hom =
-          (deformedCross (drinfeld hE hΦ' I hN) X n i).hom ≫ U.hom := by
+      U.asIso.hom - 𝟙 _ ∈ (NilIdeal.ofNilpotent C h ⟨N, hN⟩).J _ _ ∧ ∀ i,
+        U.asIso.hom ≫ (deformedCross (drinfeld hE hΦ I hN) X n i).hom =
+          (deformedCross (drinfeld hE hΦ' I hN) X n i).hom ≫ U.asIso.hom := by
   set s := eval (-(h * m)) 0 E
   have hs1 : s - 1 ∈ multiples K h := eval_sub_one_mem hE ⟨-m, by rw [smul_eq_mul, mul_neg]⟩
   have hsu : IsUnit s := by
@@ -372,16 +375,21 @@ theorem exists_conj_drinfeld_drinfeld {Φ' : FreeAlgebra ℚ (Fin 2)} (hΦ' : As
     rwa [add_sub_cancel] at this
   obtain ⟨U, hU, hU'⟩ := exists_conj_drinfeld hE hΦ I hN ht (n := n)
     (AlgHom.id K (End (strandPow X (n + 1))))
-    (J := fun i => (s • (deformedCross (drinfeld hE hΦ' I hN) X n i).hom : End _))
+    (J := fun i => End.of (s • (deformedCross (drinfeld hE hΦ' I hN) X n i).hom))
     (isBraidFamily_deformedCross _ X s n)
-    (deformedCross_hecke _ (drinfeld_hecke hE hΦ' I hN ht) n)
+    (fun i => End.ext (deformedCross_hecke _ (drinfeld_hecke hE hΦ' I hN ht) n i))
     (fun i => smul_sub_mem_multiples hs1
-      (cross_sub_mem _ _ (drinfeld_assoc_sub_mem hE hΦ' I hN) (drinfeld_braid_sub_mem hE hΦ' I hN)
-        X n i))
-  refine ⟨⟨U.1, U.2, U.inv_mul, U.mul_inv⟩, hU, fun i => ?_⟩
+      (x := End.of (deformedCross (drinfeld hE hΦ' I hN) X n i).hom) (y := End.of (cross X n i).hom)
+      (let ⟨y, hy⟩ := cross_sub_mem _ _ (drinfeld_assoc_sub_mem hE hΦ' I hN)
+        (drinfeld_braid_sub_mem hE hΦ' I hN) X n i
+      ⟨End.of y, End.ext hy⟩))
+  refine ⟨Aut.of ⟨U.1.asHom, U.2.asHom, congrArg End.asHom U.inv_mul, congrArg End.asHom U.mul_inv⟩,
+    ⟨hU.choose.asHom, congrArg End.asHom hU.choose_spec⟩, fun i => ?_⟩
   have e := hU' i
-  rw [AlgHom.id_apply, smul_mul_assoc, mul_smul_comm] at e
-  exact hsu.smul_left_cancel.1 e
+  rw [AlgHom.id_apply, smul_mul_assoc] at e
+  replace e := e.trans (mul_smul_comm s (U : End (strandPow X (n + 1)))
+    (End.of (deformedCross (drinfeld hE hΦ' I hN) X n i).hom))
+  exact congrArg End.asHom (hsu.smul_left_cancel.1 e)
 
 end Formal
 

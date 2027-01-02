@@ -99,7 +99,7 @@ lemma halves {v : V} {z : ℝ × ℝ} (h1 : z ∈ segment ℝ (D.r v) (m v)) (h2
   have h3 : ((1 - b) * t + b' * (1 - t)) • (D.r (D.σ v) - D.r v) = 0 := by
     have := sub_eq_zero.2 e'
     rw [← this]; module
-  have h4 := (smul_eq_zero.1 h3).resolve_right (sub_ne_zero.2 hne.symm)
+  have h4 := (eq_zero_or_eq_zero_of_smul_eq_zero h3).resolve_right (sub_ne_zero.2 hne.symm)
   have h5 : (1 - b) * t = 0 := le_antisymm (by linarith [mul_nonneg hb' hs.le]) (mul_nonneg ha ht.le)
   obtain rfl : b = 1 := by have := (mul_eq_zero.1 h5).resolve_right ht.ne'; linarith
   module

@@ -226,14 +226,14 @@ theorem bruhatLe_iff_leftReflLe {u w : W} :
 /-! ## Type `A`: hypothesis-free -/
 
 theorem reflLe_of_bruhatLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} (h : BruhatLe cs u w) :
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} (h : BruhatLe cs u w) :
     ReflLe cs u w :=
   reflLe_of_bruhatLe cs h
 
 /-- **The two orders coincide on type `A`**, with no hypothesis — the symmetric group, hence the
 form a consumer of Mathas / Dipper–James works in. -/
 theorem bruhatLe_iff_reflLe_An {n : ℕ} {W : Type*} [Group W]
-    (cs : CoxeterSystem (CoxeterMatrix.Aₙ n) W) {u w : W} :
+    (cs : CoxeterSystem (CoxeterMatrix.A n) W) {u w : W} :
     BruhatLe cs u w ↔ ReflLe cs u w :=
   bruhatLe_iff_reflLe cs
 

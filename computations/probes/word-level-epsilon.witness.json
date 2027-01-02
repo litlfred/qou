@@ -54,5 +54,6 @@
    "Q_MeV_at_q0": "0.860664700906",
    "Q_vs_codata_pct": "10.0130"
   }
- ]
+ ],
+ "scriptFile": "word_level_epsilon_probe.py"
 }

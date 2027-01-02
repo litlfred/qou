@@ -29,10 +29,10 @@ export default conjecture({
   uses: [
     "rem:ym-quantum-pressure-and-bogomolny",
     "ident:ym-categorical-dictionary",
-    "quantum-observable-universe:prop:vacuum-state",
-    "quantum-observable-universe:prop:crossing-energy-gap",
-    "quantum-observable-universe:rem:aether-gm-torsion",
-    "quantum-observable-universe:rem:kummer-filtration-obstruction",
-    "quantum-observable-universe:conj:qou-obstruction-reduction",
+    "meqou-foundations:prop:vacuum-state",
+    "meqou-foundations:prop:crossing-energy-gap",
+    "meqou-geometry-and-mass:rem:aether-gm-torsion",
+    "meqou-foundations:rem:kummer-filtration-obstruction",
+    "meqou-geometry-and-mass:conj:qou-obstruction-reduction",
   ],
 });

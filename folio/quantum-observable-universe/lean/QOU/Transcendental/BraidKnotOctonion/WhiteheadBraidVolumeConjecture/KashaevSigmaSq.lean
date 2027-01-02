@@ -44,7 +44,7 @@ noncomputable def braidJonesRT (m : ℕ) (p : Tot BraidGroupN) (σ : ℂ) (h : B
 abbrev GenericPt (m : ℕ) := {σ : ℂ // BraidGeneric m σ}
 
 /-- The punctured neighbourhood of `σ₀` seen through the generic points. -/
-def genericNhds (m : ℕ) (σ₀ : ℂ) : Filter (GenericPt m) := (𝓝[≠] σ₀).comap Subtype.val
+noncomputable def genericNhds (m : ℕ) (σ₀ : ℂ) : Filter (GenericPt m) := (𝓝[≠] σ₀).comap Subtype.val
 
 /-- The Kashaev point in the braid variable: `σ₀ = e^{πi/(2N)}`, so `q = σ₀² = e^{πi/N}`. -/
 noncomputable def kashaevSigma (N : ℕ) : ℂ := Complex.exp (((Real.pi / (2 * N) : ℝ) : ℂ) * I)

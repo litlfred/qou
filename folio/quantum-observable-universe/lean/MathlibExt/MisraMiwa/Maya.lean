@@ -111,9 +111,9 @@ theorem exists_moves {M : Maya} {p : ℤ} (h1 : M.bead p = true) (h2 : M.bead (p
   refine ⟨⟨fun x => if x = p then false else if x = p + 1 then true else M.bead x,
     ⟨min m p, fun x hx => ?_⟩, ⟨max n (p + 2), fun x hx => ?_⟩⟩, h1, h2, by simp, by simp,
     fun x h3 h4 => by simp [h3, h4]⟩
-  · dsimp only
+  · (try dsimp only)
     rw [if_neg (by omega), if_neg (by omega), hm x (by omega)]
-  · dsimp only
+  · (try dsimp only)
     rw [if_neg (by omega), if_neg (by omega), hn x (by omega)]
 
 theorem exists_moves' {M : Maya} {p : ℤ} (h1 : M.bead p = false) (h2 : M.bead (p + 1) = true) :
@@ -123,9 +123,9 @@ theorem exists_moves' {M : Maya} {p : ℤ} (h1 : M.bead p = false) (h2 : M.bead 
   refine ⟨⟨fun x => if x = p then true else if x = p + 1 then false else M.bead x,
     ⟨min m p, fun x hx => ?_⟩, ⟨max n (p + 2), fun x hx => ?_⟩⟩, by simp, by simp, h1, h2,
     fun x h3 h4 => by simp [h3, h4]⟩
-  · dsimp only
+  · (try dsimp only)
     rw [if_neg (by omega), if_neg (by omega), hm x (by omega)]
-  · dsimp only
+  · (try dsimp only)
     rw [if_neg (by omega), if_neg (by omega), hn x (by omega)]
 
 /-- `M'` arises from `M` by adding the good node of residue `i`, `M' = f̃_i M`. -/

@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-lie-series-and-shuffles",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:lie-series-and-shuffles",
+  "kind": "proof",
+  "title": "Proof: Lie series are the series that vanish on shuffles",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-lie-series-and-shuffles"
+  ],
+  "text": "lie-series-and-shuffles-proof.md",
+  "provenance": "authored"
+}

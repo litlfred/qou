@@ -1,0 +1,29 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "mottelson-valatin1960",
+  "type": "article-journal",
+  "title": "Effect of Nuclear Rotation on the Pairing Correlation",
+  "author": [
+    {
+      "family": "Mottelson",
+      "given": "Ben R."
+    },
+    {
+      "family": "Valatin",
+      "given": "J. G."
+    }
+  ],
+  "container-title": "Physical Review Letters",
+  "volume": "5",
+  "issue": "11",
+  "page": "511-512",
+  "issued": {
+    "date-parts": [
+      [
+        1960
+      ]
+    ]
+  },
+  "DOI": "10.1103/physrevlett.5.511",
+  "note": "Checked against Crossref (doi:10.1103/physrevlett.5.511) on 2026-12-27: title, authors, journal, volume, pages and year. Not ingested into library/."
+}

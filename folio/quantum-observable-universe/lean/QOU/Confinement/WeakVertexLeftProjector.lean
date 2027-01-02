@@ -60,43 +60,75 @@ namespace QOU.QuarkState.WeakVertexLeftProjector
 open QOU.QuarkState.Helicity QOU.QuarkState.OneSidedWeakVertex
   QOU.QuarkState.WeakChiralityRootLabel QOU.QuarkState.LeftLine
 
+section RingForms
+
+variable {K A : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+  [Ring A] [Algebra K A]
+variable {q : K} {σ : A}
+
+local notation "ri" => Ring.inverse
+
+/-- Every element splits along the two lines (commutative ring form). -/
+theorem split_linesR (hq2 : IsUnit (q + ri q)) (x : A) :
+    x = x * leftLine q σ + x * rightLine q σ := by
+  rw [← mul_add, leftLine_add_rightLine hq2, mul_one]
+
+omit [LinearOrder K] [IsStrictOrderedRing K] in
+/-- `σ⁻¹ − σ = −h` (commutative ring form). -/
+theorem flip_sub_selfR (q : K) (σ : A) : Helicity.flip q σ - σ = -((q - ri q) • (1 : A)) := by
+  unfold Helicity.flip
+  abel
+
+/-- **The weak vertex as a split** (commutative ring form). -/
+theorem weakVertex_eq_splitR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q σ) :
+    weakVertex q σ = Helicity.flip q σ * leftLine q σ + σ * rightLine q σ := by
+  rw [split_linesR (σ := σ) hq2 (weakVertex q σ), weakVertex_mul_leftLine hq hq2 hs,
+    weakVertex_mul_rightLine hq hq2 hs]
+
+/-- **D-H3, letter level (derived, commutative ring form).** -/
+theorem weakVertex_sub_letterR (hq : IsUnit q) (hq2 : IsUnit (q + ri q)) (hs : IsLetter q σ) :
+    weakVertex q σ - σ = -((q - ri q) • leftLine q σ) := by
+  have hσ : σ = σ * leftLine q σ + σ * rightLine q σ := split_linesR hq2 σ
+  conv_lhs => rw [weakVertex_eq_splitR hq hq2 hs]
+  conv_lhs => rhs; rw [hσ]
+  rw [add_sub_add_right_eq_sub, ← sub_mul, flip_sub_selfR, neg_mul, smul_mul_assoc, one_mul]
+
+end RingForms
+
 variable {K A : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
   [Ring A] [Algebra K A]
 variable {q : K} {σ : A}
 
+private theorem isUnit_add_inv' (hq2 : q + q⁻¹ ≠ 0) : IsUnit (q + Ring.inverse q) := by
+  rw [Ring.inverse_eq_inv']; exact hq2.isUnit
+
 /-- Every element splits along the two lines. -/
 theorem split_lines (hq2 : q + q⁻¹ ≠ 0) (x : A) :
-    x = x * leftLine q σ + x * rightLine q σ := by
-  rw [← mul_add, leftLine_add_rightLine hq2, mul_one]
+    x = x * leftLine q σ + x * rightLine q σ :=
+  split_linesR (isUnit_add_inv' hq2) x
 
 /-- The two lines are orthogonal. -/
 theorem leftLine_mul_rightLine (hq : q ≠ 0) (hs : IsLetter q σ) :
     leftLine q σ * rightLine q σ = 0 := by
   by_cases h : 1 < |q|
   · rw [leftLine_of_one_lt h, rightLine_of_one_lt h, Pp_mul_Pm hq hs]
-  · rw [leftLine_of_not_one_lt h, rightLine_of_not_one_lt h, Pm_mul_Pp hq hs]
+  · rw [leftLine_of_not_one_lt h, rightLine_of_not_one_lt h, Pm_mul_PpR hq.isUnit hs]
 
 omit [LinearOrder K] [IsStrictOrderedRing K] in
 /-- `σ⁻¹ − σ = −h`. -/
 theorem flip_sub_self (q : K) (σ : A) : Helicity.flip q σ - σ = -((q - q⁻¹) • (1 : A)) := by
-  unfold Helicity.flip
-  simp only [Ring.inverse_eq_inv']
-  abel
+  simpa only [Ring.inverse_eq_inv'] using flip_sub_selfR q σ
 
 /-- **The weak vertex as a split**: `σ⁻¹` on the left line, `σ` on the right line. -/
 theorem weakVertex_eq_split (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
-    weakVertex q σ = Helicity.flip q σ * leftLine q σ + σ * rightLine q σ := by
-  rw [split_lines (σ := σ) hq2 (weakVertex q σ), weakVertex_mul_leftLine hq hq2 hs,
-    weakVertex_mul_rightLine hq hq2 hs]
+    weakVertex q σ = Helicity.flip q σ * leftLine q σ + σ * rightLine q σ :=
+  weakVertex_eq_splitR hq.isUnit (isUnit_add_inv' hq2) hs
 
 /-- **D-H3, letter level (derived).** The vertex insertion `weakVertex − σ` equals
 `−(q − q⁻¹)` times the left projector, in both regimes. -/
 theorem weakVertex_sub_letter (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
     weakVertex q σ - σ = -((q - q⁻¹) • leftLine q σ) := by
-  have hσ : σ = σ * leftLine q σ + σ * rightLine q σ := split_lines hq2 σ
-  conv_lhs => rw [weakVertex_eq_split hq hq2 hs]
-  conv_lhs => rhs; rw [hσ]
-  rw [add_sub_add_right_eq_sub, ← sub_mul, flip_sub_self, neg_mul, smul_mul_assoc, one_mul]
+  simpa only [Ring.inverse_eq_inv'] using weakVertex_sub_letterR hq.isUnit (isUnit_add_inv' hq2) hs
 
 /-- The insertion annihilates the right line: the right line does not couple. -/
 theorem insertion_mul_rightLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ) :
@@ -115,7 +147,7 @@ theorem leftLine_idem (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q �
     leftLine q σ * leftLine q σ = leftLine q σ := by
   by_cases h : 1 < |q|
   · rw [leftLine_of_one_lt h, Pp_idem hq hq2 hs]
-  · rw [leftLine_of_not_one_lt h, Pm_idem hq hq2 hs]
+  · rw [leftLine_of_not_one_lt h, Pm_idemR hq.isUnit (isUnit_add_inv' hq2) hs]
 
 /-- **One-sided ⇔ proportional to the left projector**, inside the letter algebra. -/
 theorem one_sided_iff_smul_leftLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs : IsLetter q σ)
@@ -124,7 +156,7 @@ theorem one_sided_iff_smul_leftLine (hq : q ≠ 0) (hq2 : q + q⁻¹ ≠ 0) (hs 
       ∃ c : K, a • (1 : A) + b • σ = c • leftLine q σ := by
   constructor
   · intro h0
-    obtain ⟨μ, hμ⟩ := leftLine_eigen_sigma hq hs
+    obtain ⟨μ, hμ⟩ := leftLine_eigen_sigma hq.isUnit hs
     refine ⟨a + b * μ, ?_⟩
     rw [split_lines (σ := σ) hq2 (a • (1 : A) + b • σ), h0, add_zero, add_mul,
       smul_mul_assoc, smul_mul_assoc, one_mul, hμ, smul_smul, add_smul]

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-22T18:27:11.157062+00:00",
-  "commitSha": "599fcbdcc00e6b7cba513d7e2fbd4070c085b8c3",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T05:18:50.366484+00:00",
+  "commitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "assertions": [
     {
       "name": "cusp_barEven_eq_one",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 22,
   "computation": "qbeta-c3-barodd-pole-cusp-phase",
   "scriptFile": "qbeta_c3_barodd_pole_cusp_phase_probe.py",
-  "scriptHash": "b3de4630fbd8",
-  "scriptCommitSha": "38fcbd84759dcf4764112b9cb1a6996fb334e783",
+  "scriptHash": "f695d0d3b7a0",
+  "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -42,12 +42,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

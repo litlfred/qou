@@ -1,0 +1,64 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-standard-model/eightfold-way/complexified-octonion-ladder-operators",
+    "path": "folio/meqou-standard-model/eightfold-way/complexified-octonion-ladder-operators"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1de2aeacc6c6",
+          "ts": "aba579425a6c",
+          "lean": "17b952c621b9",
+          "lean_statement": "c2efc77cd0ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "8ab1ecd0ea8c95acabab7767c79eb654b601c7fa",
+        "evidence": "Item 1 = gaussOctonion_witt_clifford_car; items 2-3 = gaussOctonion_vacuum_projectors_and_fock_ladder; items 4-5 = gaussOctonion_su3_singlets_and_gparity_flavour_obstruction; products recomputed by an independent review agent, fixes applied."
+      },
+      {
+        "field_hash": {
+          "md": "d39aef8fed28",
+          "ts": "aba579425a6c",
+          "lean": "17b952c621b9",
+          "lean_statement": "c2efc77cd0ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:claude-opus-5-5",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-27T14:08:23.000Z",
+        "reviewed_sha": "801f7d798f36cf1c93a8c46d1d0e15833b9c37bf",
+        "evidence": "Re-reviewed the expo-milnor wording edit against the Lean declaration QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.gaussOctonion_su3_singlets_and_gparity_flavour_obstruction (read from folio/quantum-observable-universe/lean/QOU/EightfoldWay/QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.lean). Lean: the su(3) Cartan derivations act as derivations, kill e_1, have joint kernel c2..c7 = 0, and every map commuting with the grading G sends vacU away from vacD. The edit touches only the Scope note: the Lean class name is replaced by a plain description of the same bridge conditions, and 'no instance is given' becomes 'no such bridge is constructed here'. The conditions (nonzero e_5 component, Omega_u to Omega_d, anticommuting with G) and the absence of a construction are kept.",
+        "notes": "expo-milnor result-block wording, re-review against Lean (issue #20567)"
+      },
+      {
+        "field_hash": {
+          "md": "5a9daf24e744",
+          "ts": "aba579425a6c",
+          "lean": "2c9a1fc485b1",
+          "lean_statement": "c2efc77cd0ca"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-x2v3-statements-w12-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "86ba6e0a3d0b45dd797061243c4e3aa0ff08de0a",
+        "evidence": "Cold 3-RT check against QOU.EightfoldWay.QDiffBranchInvarianceChiralFermionWordsAndFureyIdeals.gaussOctonion_su3_singlets_and_gparity_flavour_obstruction over [CommRing R]: cleared CAR ladder relations {beta_a, beta_b^dagger} = 4 delta_{ab}, 8-state level numbers, G^2=1 grading, su(3) Cartan kernel span{1,e_1}, and 2!=0 G-equivariant obstruction.",
+        "notes": "Coordinate-free statement restatement (qou-x2v3 Wave 12, issue #22449)."
+      }
+    ]
+  }
+}

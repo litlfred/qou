@@ -108,10 +108,10 @@
   },
   "scriptFile": "qbeta_5two_route47_rogers_closed_form_probe.py",
   "scriptHash": "cd2f778c4e09",
-  "scriptCommitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
-  "commitSha": "c2d7d525b2dbf38f1ede7c2d719273ced6c02273",
+  "scriptCommitSha": "9c27f66ad5401025b10be1f4fba368a6219a5469",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "python",
-  "computedAt": "2026-12-23T13:09:58.397866+00:00",
+  "computedAt": "2027-01-02T14:00:26.444478+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

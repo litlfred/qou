@@ -320,22 +320,26 @@ noncomputable def delta_tau_M_surrogate_deriv2 (q : ℝ) : ℝ :=
 
 
 /-- Root-parameterised convention-C Markov parameter `z(s, q) = s / (1 + q)`
-over any field `K` (owner ruling 2026-11-27, Row 263, bean `qou-dk7p`; the
-`Real.sqrt q` specialisation `markov_parameter` lives in
+over any commutative ring `K` (`Ring.inverse`; owner ruling 2026-11-27, Row 263,
+bean `qou-dk7p`; the `Real.sqrt q` specialisation `markov_parameter` lives in
 `QOU.Transcendental.BraidsAndKnots.QBetaPerBlockChiClosedFormsReal`). -/
-def markov_parameter_root {K : Type*} [Field K] (sq q : K) : K :=
-  sq / (1 + q)
+noncomputable def markov_parameter_root {K : Type*} [CommRing K] (sq q : K) : K :=
+  sq * Ring.inverse (1 + q)
 
 /-- Symmetric form `s / (1 + q) = 1 / (s + 1 / s)` for any square root `s² = q`. -/
-theorem markov_parameter_root_symmetric_form {K : Type*} [Field K] {sq q : K}
-    (hsq : sq * sq = q) (hsq0 : sq ≠ 0) (h1q : 1 + q ≠ 0) (hsum : sq + 1 / sq ≠ 0) :
-    markov_parameter_root sq q = 1 / (sq + 1 / sq) := by
+theorem markov_parameter_root_symmetric_form {K : Type*} [CommRing K] {sq q : K}
+    (hsq : sq * sq = q) (hsq0 : IsUnit sq) (h1q : IsUnit (1 + q))
+    (hsum : IsUnit (sq + Ring.inverse sq)) :
+    markov_parameter_root sq q = Ring.inverse (sq + Ring.inverse sq) := by
   unfold markov_parameter_root
-  rw [div_eq_div_iff h1q hsum]
-  calc sq * (sq + 1 / sq)
-      = sq * sq + sq * (1 / sq) := mul_add _ _ _
-    _ = q + 1 := by rw [hsq, mul_one_div_cancel hsq0]
-    _ = 1 * (1 + q) := by ring
+  have e_sq := Ring.mul_inverse_cancel sq hsq0
+  have e_1q := Ring.mul_inverse_cancel (1 + q) h1q
+  have e_sum := Ring.mul_inverse_cancel (sq + Ring.inverse sq) hsum
+  have hcross : sq * (sq + Ring.inverse sq) = 1 + q := by
+    linear_combination hsq + e_sq
+  linear_combination Ring.inverse (1 + q) * Ring.inverse (sq + Ring.inverse sq) * hcross
+    + Ring.inverse (sq + Ring.inverse sq) * e_1q
+    - (sq * Ring.inverse (1 + q)) * e_sum
 
 /-- **Class (canonical Wenzl–Markov weights for H_3(q)).**
 

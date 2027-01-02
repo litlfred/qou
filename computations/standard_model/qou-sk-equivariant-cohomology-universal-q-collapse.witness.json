@@ -1,0 +1,437 @@
+{
+  "engine": "python",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T23:29:27.560917+00:00",
+  "commitSha": "4d6a3843497669cd15f27e4bc5e0c74f0dbcc0b0",
+  "assertions": [
+    {
+      "name": "k1_raw_hh2_dim_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k1_Sk_invariant_hh2_nullspace_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k1_Sk_burnside_character_equals_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k1_Bk_hyperoctahedral_collapses_to_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k2_raw_hh2_dim_equals_6",
+      "computed": "6",
+      "expected": "6",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k2_Sk_invariant_hh2_nullspace_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k2_Sk_burnside_character_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k2_Bk_hyperoctahedral_collapses_to_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k3_raw_hh2_dim_equals_15",
+      "computed": "15",
+      "expected": "15",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k3_Sk_invariant_hh2_nullspace_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k3_Sk_burnside_character_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k3_Bk_hyperoctahedral_collapses_to_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k4_raw_hh2_dim_equals_28",
+      "computed": "28",
+      "expected": "28",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k4_Sk_invariant_hh2_nullspace_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k4_Sk_burnside_character_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k4_Bk_hyperoctahedral_collapses_to_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k5_raw_hh2_dim_equals_45",
+      "computed": "45",
+      "expected": "45",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k5_Sk_invariant_hh2_nullspace_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k5_Sk_burnside_character_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "k5_Bk_hyperoctahedral_collapses_to_1",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "broken_S1xS1_F39_B_subgroup_dim_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "broken_S2xS1_B_subgroup_dim_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "broken_S3xS2_in_S5_S_subgroup_dim_equals_8",
+      "computed": "8",
+      "expected": "8",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "broken_S3xS2_in_S5_B_subgroup_dim_equals_2",
+      "computed": "2",
+      "expected": "2",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "broken_S2xS2xS1_three_block_S_subgroup_dim_equals_17",
+      "computed": "17",
+      "expected": "17",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "broken_S2xS2xS1_three_block_B_subgroup_dim_equals_3",
+      "computed": "3",
+      "expected": "3",
+      "passed": true,
+      "tolerance": "0"
+    },
+    {
+      "name": "dual_engine_q_diag_universal_parity",
+      "computed": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "expected": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_lam_diag_ln_q0_parity",
+      "computed": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "expected": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_k5_universal_2form_frobenius_norm_parity",
+      "computed": "0.3299543289122934365183693654863786243845619346039174300809772207701219852764524862157",
+      "expected": "0.3299543289122934365183693654863786243845619346039174300809772207701219852764524862157",
+      "passed": true,
+      "tolerance": "1e-100"
+    },
+    {
+      "name": "dual_engine_q_cross_forced_unity_parity",
+      "computed": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "1e-100"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 0,
+  "computation": "qou-sk-equivariant-cohomology-universal-q-collapse",
+  "scriptFile": "standard_model/qou_sk_equivariant_cohomology_universal_q_collapse_probe.py",
+  "scriptHash": "7087b95e12ff",
+  "scriptCommitSha": "4d6a3843497669cd15f27e4bc5e0c74f0dbcc0b0",
+  "precisionMetadata": {
+    "compute_dps": 15,
+    "output_dps": 15,
+    "guard_digits": 0,
+    "truncation_bound": "1e-15",
+    "output_dps_declared": 85,
+    "output_capped_by_compute": true
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/qou_sk_equivariant_cohomology_universal_q_collapse_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/qou_sk_equivariant_cohomology_universal_q_collapse_probe.py"
+  },
+  "description": "Pillar 4B: Exact S_k-equivariant cohomology (HH^2(T_q^{2k}))^{S_k} collapse (k(2k-1) -> 2 for all k >= 2: 6->2, 15->2, 28->2, 45->2), hyperoctahedral B_k = Z_2^k rtimes S_k / braid / locality collapse (2 -> 1 unique universal q), exact broken S_{r1} x S_{r2} seam (F39 & SU(3)xSU(2)), and 120-dps FLINT+mpmath audit.",
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "antiFitPolicy": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "sm_assumptions_used": 0
+  },
+  "parameters": {
+    "work_dps": 120,
+    "output_dps": 85,
+    "flint_prec_bits": 440,
+    "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "exact_equivariant_cohomology_collapse": {
+    "collapse_table_k1_to_k5": [
+      {
+        "k_planes": 1,
+        "dim_HH2_raw_k_2k_minus_1": 1,
+        "dim_HH2_Sk_nullspace": 1,
+        "dim_HH2_Sk_burnside_character": 1,
+        "sk_methods_agree": true,
+        "dim_HH2_Bk_hyperoctahedral": 1,
+        "bk_collapses_to_unique_q": true,
+        "killed_by_Sk": 0,
+        "killed_by_Z2k_plane_inversion": 0,
+        "total_extra_parameters_killed": 0
+      },
+      {
+        "k_planes": 2,
+        "dim_HH2_raw_k_2k_minus_1": 6,
+        "dim_HH2_Sk_nullspace": 2,
+        "dim_HH2_Sk_burnside_character": 2,
+        "sk_methods_agree": true,
+        "dim_HH2_Bk_hyperoctahedral": 1,
+        "bk_collapses_to_unique_q": true,
+        "killed_by_Sk": 4,
+        "killed_by_Z2k_plane_inversion": 1,
+        "total_extra_parameters_killed": 5
+      },
+      {
+        "k_planes": 3,
+        "dim_HH2_raw_k_2k_minus_1": 15,
+        "dim_HH2_Sk_nullspace": 2,
+        "dim_HH2_Sk_burnside_character": 2,
+        "sk_methods_agree": true,
+        "dim_HH2_Bk_hyperoctahedral": 1,
+        "bk_collapses_to_unique_q": true,
+        "killed_by_Sk": 13,
+        "killed_by_Z2k_plane_inversion": 1,
+        "total_extra_parameters_killed": 14
+      },
+      {
+        "k_planes": 4,
+        "dim_HH2_raw_k_2k_minus_1": 28,
+        "dim_HH2_Sk_nullspace": 2,
+        "dim_HH2_Sk_burnside_character": 2,
+        "sk_methods_agree": true,
+        "dim_HH2_Bk_hyperoctahedral": 1,
+        "bk_collapses_to_unique_q": true,
+        "killed_by_Sk": 26,
+        "killed_by_Z2k_plane_inversion": 1,
+        "total_extra_parameters_killed": 27
+      },
+      {
+        "k_planes": 5,
+        "dim_HH2_raw_k_2k_minus_1": 45,
+        "dim_HH2_Sk_nullspace": 2,
+        "dim_HH2_Sk_burnside_character": 2,
+        "sk_methods_agree": true,
+        "dim_HH2_Bk_hyperoctahedral": 1,
+        "bk_collapses_to_unique_q": true,
+        "killed_by_Sk": 43,
+        "killed_by_Z2k_plane_inversion": 1,
+        "total_extra_parameters_killed": 44
+      }
+    ],
+    "symmetry_breaking_table": [
+      {
+        "case": "S1xS1_in_S2_F39_left_right",
+        "block_sizes": [
+          1,
+          1
+        ],
+        "k_planes": 2,
+        "dim_raw": 6,
+        "dim_product_S_subgroups": 6,
+        "expected_product_S": 6,
+        "dim_product_B_subgroups": 2,
+        "expected_product_B": 2,
+        "dim_after_restoring_full_Bk": 1,
+        "all_exact_match": true
+      },
+      {
+        "case": "S2xS1_in_S3_VW_vs_Wstar",
+        "block_sizes": [
+          2,
+          1
+        ],
+        "k_planes": 3,
+        "dim_raw": 15,
+        "dim_product_S_subgroups": 7,
+        "expected_product_S": 7,
+        "dim_product_B_subgroups": 2,
+        "expected_product_B": 2,
+        "dim_after_restoring_full_Bk": 1,
+        "all_exact_match": true
+      },
+      {
+        "case": "S3xS2_in_S5_SU3xSU2_split",
+        "block_sizes": [
+          3,
+          2
+        ],
+        "k_planes": 5,
+        "dim_raw": 45,
+        "dim_product_S_subgroups": 8,
+        "expected_product_S": 8,
+        "dim_product_B_subgroups": 2,
+        "expected_product_B": 2,
+        "dim_after_restoring_full_Bk": 1,
+        "all_exact_match": true
+      },
+      {
+        "case": "S2xS2xS1_in_S5_three_block",
+        "block_sizes": [
+          2,
+          2,
+          1
+        ],
+        "k_planes": 5,
+        "dim_raw": 45,
+        "dim_product_S_subgroups": 17,
+        "expected_product_S": 17,
+        "dim_product_B_subgroups": 3,
+        "expected_product_B": 3,
+        "dim_after_restoring_full_Bk": 1,
+        "all_exact_match": true
+      }
+    ],
+    "k5_Sk_invariant_B_matrix_spectrum": {
+      "center_of_mass_eigenvalue_mult_1": "4*lam_cross + lam_diag",
+      "cartan_eigenvalue_mult_4": "-lam_cross + lam_diag",
+      "splitting_difference": "5 * lam_cross",
+      "isotropic_collapse_at_lam_cross_0": true
+    }
+  },
+  "dual_engine_universal_q_audit": {
+    "q_diag_universal_mp": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "q_diag_universal_arb": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "lam_diag_ln_q0_mp": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+    "lam_diag_ln_q0_arb": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+    "q_cross_forced_mp": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "q_cross_forced_arb": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "lam_cross_forced_mp": "0.0",
+    "lam_cross_forced_arb": "0",
+    "universal_2form_frobenius_norms": [
+      {
+        "k_planes": "1",
+        "frobenius_norm_mp": "0.1475600617836424737803951761994041421005288414484723386286238969713450245747932882863",
+        "frobenius_norm_arb": "0.1475600617836424737803951761994041421005288414484723386286238969713450245747932882863",
+        "rel_diff": "3.12021131897e-130"
+      },
+      {
+        "k_planes": "2",
+        "frobenius_norm_mp": "0.2086814406390390246318125599461447941074885616579686065017245179040025951516706908122",
+        "frobenius_norm_arb": "0.2086814406390390246318125599461447941074885616579686065017245179040025951516706908122",
+        "rel_diff": "6.99737129253e-131"
+      },
+      {
+        "k_planes": "3",
+        "frobenius_norm_mp": "0.2555815241772713746910311026192625357193143845607477068589190996768691900324152685026",
+        "frobenius_norm_arb": "0.2555815241772713746910311026192625357193143845607477068589190996768691900324152685026",
+        "rel_diff": "9.60865829386e-131"
+      },
+      {
+        "k_planes": "4",
+        "frobenius_norm_mp": "0.2951201235672849475607903523988082842010576828969446772572477939426900491495865765726",
+        "frobenius_norm_arb": "0.2951201235672849475607903523988082842010576828969446772572477939426900491495865765726",
+        "rel_diff": "2.6823941733e-131"
+      },
+      {
+        "k_planes": "5",
+        "frobenius_norm_mp": "0.3299543289122934365183693654863786243845619346039174300809772207701219852764524862157",
+        "frobenius_norm_arb": "0.3299543289122934365183693654863786243845619346039174300809772207701219852764524862157",
+        "rel_diff": "3.25911197277e-131"
+      }
+    ],
+    "max_dual_engine_rel_diff": "4.09225585745e-130"
+  }
+}

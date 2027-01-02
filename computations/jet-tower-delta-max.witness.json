@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.12.16",
-  "computedAt": "2026-12-24T15:49:19.698914+00:00",
-  "commitSha": "42f84fd6eb5fedcbb282546e9ed90e415bf1a93a",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T15:40:29.516005+00:00",
+  "commitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "assertions": [
     {
       "name": "aggregate_uniform_bound_pass",
@@ -17,8 +17,8 @@
   "durationMs": 0,
   "computation": "jet-tower-delta-max",
   "scriptFile": "jet_tower_delta_max.py",
-  "scriptHash": "b049ef37304a",
-  "scriptCommitSha": "42f84fd6eb5fedcbb282546e9ed90e415bf1a93a",
+  "scriptHash": "b24e610a2952",
+  "scriptCommitSha": "9ca468db7c60b7203b63e0da4899ec9a585dbee0",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,13 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.12.16",
-    "numpy": "2.5.5",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "642ebac0cc9ac2e5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -254,5 +256,8 @@
       "uniform_bound_pass": true
     }
   ],
-  "aggregate_uniform_bound_pass": true
+  "aggregate_uniform_bound_pass": true,
+  "q0Anchor": "proton",
+  "q0AnchorReason": "evaluates unified Markov-stab + Kähler jet-tower lift at canonical proton anchor q_parameter.Q_MP",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

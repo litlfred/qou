@@ -64,10 +64,15 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 import sys
 from pathlib import Path
 
 from mpmath import mp, mpf, pi
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 25))
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
@@ -154,7 +159,7 @@ def main():
     print("=" * 76)
     print(" α/(4π) DERIVED FORM probe — candidates vs CODATA target")
     print("=" * 76)
-    print(f"  q₀ = {float(q):.14f}   CODATA α⁻¹ = {float(CODATA_alpha_inv):.9f}")
+    print(f"  q₀ = {_d(q):.14f}   CODATA α⁻¹ = {_d(CODATA_alpha_inv):.9f}")
     print(f"  Target  α/(4π) = {mp.nstr(TARGET, 12)}")
     print(f"  Bring shift 2/(3π) = {mp.nstr(bring, 12)} (already in tree)")
     print()
@@ -171,7 +176,7 @@ def main():
             "ratio_to_target": mp.nstr(ratio, 30),
             "log10_abs_dev": mp.nstr(log_dev, 30),
         }
-        print(f"  {name:45s} {float(val):>14.6e} {float(ratio):>10.4f} {float(log_dev):>16.3f}")
+        print(f"  {name:45s} {_d(val):>14.6e} {_d(ratio):>10.4f} {_d(log_dev):>16.3f}")
 
     # ─── Honest read ────────────────────────────────────────────────────
     best = min(ratios, key=lambda k: abs(ratios[k] - 1))
@@ -179,8 +184,8 @@ def main():
     best_dev_pct = (best_ratio - 1) * 100
     print()
     print(f"Best candidate: {best}")
-    print(f"  ratio = {float(best_ratio):.6f}  (1 ⇒ exact match)")
-    print(f"  deviation = {float(best_dev_pct):+.2f}%")
+    print(f"  ratio = {_d(best_ratio):.6f}  (1 ⇒ exact match)")
+    print(f"  deviation = {_d(best_dev_pct):+.2f}%")
     print()
     if abs(best_ratio - 1) < mpf("0.001"):
         print("✓ DERIVED: best candidate matches within 0.1%. Pin this form.")

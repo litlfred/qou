@@ -2,6 +2,7 @@ import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import QOU.Core.TwistedYangMills
+import Mathlib.Data.Fintype.Fin
 
 /-!
 # The `q`-wedge product of the plane, and the twist in the Yang–Mills equation

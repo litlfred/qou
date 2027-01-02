@@ -50,6 +50,7 @@ theorem eq_zero_punit {m : ℕ} (y : groupHomology (Rep.trivial k PUnit.{u + 1} 
   obtain ⟨w, hw⟩ := punitCone.exact (k := k) m z ((ChainTensor.mem_Z_succ _).1 z.2)
   have : z = ⟨_, ChainTensor.d_mem_Z w⟩ := Subtype.ext hw.symm
   rw [this, ChainTensor.cls_d, map_zero]
+  rfl
 
 instance : Subsingleton ((N G) _⦋0⦌) :=
   ⟨fun _ _ => bar_injective (funext fun i => i.elim0)⟩
@@ -61,10 +62,11 @@ theorem exists_eq_smul_one (y : groupHomology (Rep.trivial k G k) 0) :
   obtain ⟨v⟩ : Nonempty ((N G) _⦋0⦌) := ⟨(bar_surjective (G := G) (n := 0) fun i => i.elim0).choose⟩
   have hz : (z : ((SSet.chains k).obj (N G)).X 0) =
       (show (N G) _⦋0⦌ →₀ k from z.1) v • SSet.single v := by
-    change (show (N G) _⦋0⦌ →₀ k from z.1) = (show (N G) _⦋0⦌ →₀ k from z.1) v • Finsupp.single v 1
-    rw [Finsupp.smul_single, smul_eq_mul, mul_one]
-    ext x
-    rw [Subsingleton.elim x v, Finsupp.single_eq_same]
+    have key (f : (N G) _⦋0⦌ →₀ k) : f = f v • Finsupp.single v 1 := by
+      rw [Finsupp.smul_single, smul_eq_mul, mul_one]
+      ext x
+      rw [Subsingleton.elim x v, Finsupp.single_eq_same]
+    exact key z.1
   obtain ⟨c, e1⟩ : ∃ c : k, z = c • (⟨SSet.single v, ChainTensor.mem_Z_zero _⟩ :
       ChainTensor.Z ((SSet.chains k).obj (N G)) 0) := ⟨_, Subtype.ext hz⟩
   refine ⟨c, ?_⟩
@@ -111,7 +113,8 @@ theorem eq_zero_of_bijective_int [DecidableEq G] (q : G →* Multiplicative ℤ)
     (mapShortComplex₃_exact (Wang.shortExact (k := k) q) (i := m + 2) (j := m + 1) rfl) y
     (hv m _)
   obtain ⟨x, hx⟩ := hx
-  rw [← hx, hv (m + 1) x, map_zero]
+  rw [← hx]
+  exact (congrArg _ (hv (m + 1) x)).trans (map_zero _)
 
 end groupHomology
 

@@ -39,7 +39,7 @@ theorem quotMap_injective {F : Mero X.X} (hF : F ∉ Set.range (algebraMap ℂ (
   rw [(chartAt ℂ x).left_inv (mem_chart_source ℂ x)] at h9
   refine ContinuousLinearMap.ext fun v => ?_
   have h10 := (η.1 x : ℂ →L[ℂ] ℂ).map_smul (v : ℂ) (1 : ℂ)
-  rw [h9, smul_zero, smul_eq_mul, mul_one] at h10
-  exact h10
+  exact (congrArg (η.1 x : ℂ →L[ℂ] ℂ) (mul_one (M := ℂ) v).symm).trans
+    (h10.trans ((congrArg (fun z : ℂ => @HMul.hMul ℂ ℂ ℂ _ v z) h9).trans (mul_zero (M₀ := ℂ) v)))
 
 end CompactSurface

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-26T11:31:31.425894+00:00",
-  "commitSha": "733a90979c6c52c8b17adaa9a895694d53b8aaaf",
+  "computedAt": "2027-01-02T12:41:13.521243+00:00",
+  "commitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "assertions": [
     {
       "name": "imq_small_and_sign_flipped",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 3,
+  "durationMs": 6,
   "computation": "qbeta-c3-imq-decay-projection",
   "scriptFile": "qbeta_c3_imq_decay_projection_probe.py",
-  "scriptHash": "a4fe1bf9a1fd",
-  "scriptCommitSha": "c33c7e478fd0d3e00cd1dd6578dd56a16cb1a63c",
+  "scriptHash": "5be07c996db5",
+  "scriptCommitSha": "01707954340affbb13a04e52c9e28a4ea2f6bc2a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -68,5 +68,11 @@
       "no_im_q0_conflict": "masses = value at Im q=0 (lusztig_q_0_imaginary_part_zero); S = d/d(Im q) response",
       "magnitude_caveat": "|eps| depends on the u-map; sign-flip is robust (=sign S)"
     }
-  }
+  },
+  "q0Anchor": "comparison",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.1099785956427390466817951293800017527000655610290"
+  },
+  "q0AnchorReason": "Evaluates the Im(q) decay projection at both the muon and proton q0 pins for side-by-side comparison."
 }

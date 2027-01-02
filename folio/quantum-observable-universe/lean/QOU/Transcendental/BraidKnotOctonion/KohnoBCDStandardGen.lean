@@ -25,13 +25,13 @@ variable {A : Type*} [NormedRing A] [NormedAlgebra ℂ A] [CompleteSpace A]
 
 /-- **The local monodromy of the residue `½(P - K)`.** -/
 theorem mul_exp_eq_braidGen {P K : A} {ε nN i2 iN : ℂ} (h : BrauerPair P K ε nN i2 iN) (κ : ℂ) :
-    P * NormedSpace.exp ℂ (θk κ • (i2 • (P - K))) =
+    P * NormedSpace.exp (θk κ • (i2 • (P - K))) =
       braidGen P K ε i2 iN (Complex.exp (κ * (Real.pi * I))) (Complex.exp (κ * (Real.pi * I)))⁻¹
         (ε * Complex.exp (κ * (Real.pi * I) * (ε - nN))) := by
   have h2 := h.two
   have e := U2_eq_specSol (m := 0) (fun _ _ => i2 • (P - K)) κ (lamF ε nN i2) fam_sum (fam_mul h)
     (half_sub_eq h)
-  rw [show U2 (m := 0) (fun _ _ => i2 • (P - K)) κ 1 = NormedSpace.exp ℂ (θk κ • (i2 • (P - K))) by
+  rw [show U2 (m := 0) (fun _ _ => i2 • (P - K)) κ 1 = NormedSpace.exp (θk κ • (i2 • (P - K))) by
     simp [U2]] at e
   rw [e, specSol, Finset.mul_sum]
   simp only [mul_smul_comm, P_mul_fam h, smul_smul]

@@ -1,5 +1,6 @@
 import QOU.Transcendental.BraidKnotOctonion.PLAlexander
 import QOU.Transcendental.BraidKnotOctonion.PLLipschitzPiecewise
+import QOU.Core.PLScalingPieces
 import Mathlib.Data.Fintype.Pigeonhole
 
 /-!
@@ -7,7 +8,8 @@ import Mathlib.Data.Fintype.Pigeonhole
 
 Split from `QOU.Transcendental.BraidKnotOctonion.PLScaling`: definitions the later steps use, with no archimedean step
 (strangler ratchet `transcendental-per-theorem`). The overview is in the root file.
-Names and namespaces are unchanged.
+Names and namespaces are unchanged. The scaling family `scalFun` is algebraic and lives in
+`QOU.Core.PLScalingPieces` (name and namespace unchanged), imported here.
 -/
 
 set_option autoImplicit false
@@ -38,7 +40,4 @@ variable (A : ι → E →ᵃ[ℝ] E)
 
 end pres
 
-/-- The scaling family: `G x` at `s = 0`, else `s • f (s⁻¹ • x)`. -/
-noncomputable def scalFun (f G : E → E) (s : ℝ) (x : E) : E :=
-  if s = 0 then G x else s • f (s⁻¹ • x)
 end QOU.MathlibExt.PL

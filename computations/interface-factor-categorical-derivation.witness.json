@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:58:21.823393+00:00",
-  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "computedAt": "2027-01-02T16:04:11.990961+00:00",
+  "commitSha": "e85b2291f2b0d98c19996fa079f73b8fc23a4ab4",
   "assertions": [
     {
       "name": "verdict == DERIVED",
@@ -16,7 +16,7 @@
   "computation": "interface-factor-categorical-derivation",
   "scriptFile": "computations/probes/interface_factor_categorical_derivation_probe.py",
   "scriptHash": "6dd184714719",
-  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "scriptCommitSha": "4cc250ff6fb931871af8b30a5653e99268d0254e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

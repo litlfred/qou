@@ -47,7 +47,7 @@ theorem rung_misses (q : Q) : ∀ᵐ y ∂ν, ∀ t ∈ Icc (0 : ℝ) 1, cseg k 
   have hZm := ((measurableSet_chart_preimage k ρ hT').inter
     (Metric.isOpen_ball (x := m) (ε := 3 * ε)).measurableSet).diff (measurableSet_singleton p)
   have h3 := (hc q _ hZm (diff_subset.trans inter_subset_right) fun h => h.2 rfl).trans
-    (mul_le_mul_left' ((measure_mono (diff_subset.trans inter_subset_left)).trans (h2 T hT')) _)
+    (mul_le_mul_right ((measure_mono (diff_subset.trans inter_subset_left)).trans (h2 T hT')) _)
   rw [hT, mul_zero, mul_zero, nonpos_iff_eq_zero] at h3
   filter_upwards [measure_eq_zero_iff_ae_notMem.1 h3] with y hy s hs h
   have h5 : m ∈ k.source := h ▸ hk.symm_mem _

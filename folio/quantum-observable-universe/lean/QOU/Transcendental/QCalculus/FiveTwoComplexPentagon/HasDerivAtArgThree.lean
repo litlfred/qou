@@ -16,7 +16,7 @@ open QOU.MathlibExt _root_.FiveTwo
 theorem hasDerivAt_argThree (y : ℂ) {x : ℂ} (hxy : (1 : ℂ) - x * y ≠ 0) :
     HasDerivAt (fun w : ℂ => (1 - w) / (1 - w * y)) ((y - 1) / (1 - x * y) ^ 2) x := by
   have hnum : HasDerivAt (fun w : ℂ => 1 - w) (-1) x := by
-    simpa using (hasDerivAt_const x (1 : ℂ)).sub (hasDerivAt_id x)
+    simpa using (hasDerivAt_id x).const_sub (1 : ℂ)
   have h := hnum.div (hasDerivAt_argFour y x) hxy
   convert h using 1
   field_simp

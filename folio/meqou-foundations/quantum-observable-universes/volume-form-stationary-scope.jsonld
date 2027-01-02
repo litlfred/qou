@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/rem-volume-form-stationary-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:volume-form-stationary-scope",
+  "kind": "remark",
+  "title": "What the stationary principle says in each degree",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-volume-form-stationary",
+    "papers/meqou-foundations/blocks/def-fundamental-object"
+  ],
+  "interprets": "papers/meqou-foundations/blocks/thm-volume-form-stationary",
+  "cites": [
+    "references/dubois-violette2007-multilinear"
+  ],
+  "tags": [
+    "fundamental-strand",
+    "volume-form",
+    "action",
+    "scope"
+  ],
+  "text": "volume-form-stationary-scope.md",
+  "provenance": "authored"
+}

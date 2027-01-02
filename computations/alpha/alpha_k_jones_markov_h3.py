@@ -18,6 +18,12 @@ Then re-compute α_k pairings with these correct weights.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+
 # Path bridge (subdirectory refactor — Phase 5, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
 # working from the cluster subdirectory. The bridge module
@@ -122,13 +128,13 @@ for elem in ["1", "s1", "s1s2"]:
 print("=" * 100)
 print("Explicit Jones-Markov weights y_λ at H_3 via linear system")
 print("=" * 100)
-print(f"  q_0 = {float(Q0):.10f}, h = {float(h_amp):.6f}, z = {float(z_mark):.6f}")
+print(f"  q_0 = {_df(Q0):.10f}, h = {_df(h_amp):.6f}, z = {_df(z_mark):.6f}")
 print()
 print(f"  {'element':<8} {'χ_(3)':>10} {'χ_(2,1)':>10} {'χ_(1,1,1)':>12}")
 for elem in ["1", "s1", "s1s2"]:
-    print(f"  {elem:<8} {float(chi_table[elem][(3,)]):>+10.6f} "
-          f"{float(chi_table[elem][(2, 1)]):>+10.6f} "
-          f"{float(chi_table[elem][(1, 1, 1)]):>+12.6f}")
+    print(f"  {elem:<8} {_df(chi_table[elem][(3,)]):>+10.6f} "
+          f"{_df(chi_table[elem][(2, 1)]):>+10.6f} "
+          f"{_df(chi_table[elem][(1, 1, 1)]):>+12.6f}")
 print()
 
 # Linear system:  y_sym · χ_sym(elem) + y_std · χ_std(elem) + y_alt · χ_alt(elem) = tr_M(elem)
@@ -143,10 +149,10 @@ y_vec = mp.lu_solve(A, b)
 y = [y_vec[i] for i in range(3)]
 y_sum = mp.fsum(y)
 print(f"Linear system A y = b:")
-print(f"  y_sym  (λ=(3))     = {float(y[0]):.10f}")
-print(f"  y_std  (λ=(2,1))   = {float(y[1]):.10f}")
-print(f"  y_alt  (λ=(1,1,1)) = {float(y[2]):.10f}")
-print(f"  Σ y_λ              = {float(y_sum):.6f}")
+print(f"  y_sym  (λ=(3))     = {_df(y[0]):.10f}")
+print(f"  y_std  (λ=(2,1))   = {_df(y[1]):.10f}")
+print(f"  y_alt  (λ=(1,1,1)) = {_df(y[2]):.10f}")
+print(f"  Σ y_λ              = {_df(y_sum):.6f}")
 print()
 
 
@@ -162,11 +168,11 @@ trM_s2, _ = Markov_trace_with_y({"s2": 1})
 trM_s1s2, _ = Markov_trace_with_y({"s1s2": 1})
 trM_s2s1, _ = Markov_trace_with_y({"s2s1": 1})
 print(f"Sanity (Jones-Markov):")
-print(f"  tr_M(1)        = {float(trM_1):.6f}  (expected 1)")
-print(f"  tr_M(σ_1)      = {float(trM_s1):.6f}  (expected z = {float(z_mark):.6f})")
-print(f"  tr_M(σ_2)      = {float(trM_s2):.6f}  (expected z by symmetry)")
-print(f"  tr_M(σ_1σ_2)   = {float(trM_s1s2):.6f}  (expected z² = {float(z_mark**2):.6f})")
-print(f"  tr_M(σ_2σ_1)   = {float(trM_s2s1):.6f}  (expected z² by Markov-cyclicity)")
+print(f"  tr_M(1)        = {_df(trM_1):.6f}  (expected 1)")
+print(f"  tr_M(σ_1)      = {_df(trM_s1):.6f}  (expected z = {_df(z_mark):.6f})")
+print(f"  tr_M(σ_2)      = {_df(trM_s2):.6f}  (expected z by symmetry)")
+print(f"  tr_M(σ_1σ_2)   = {_df(trM_s1s2):.6f}  (expected z² = {_df(z_mark**2):.6f})")
+print(f"  tr_M(σ_2σ_1)   = {_df(trM_s2s1):.6f}  (expected z² by Markov-cyclicity)")
 print()
 
 
@@ -180,15 +186,15 @@ trM_pair_sym, _ = Markov_trace_with_y({"s1s2": 1, "s2s1": 1})
 trM_pair_anti, _ = Markov_trace_with_y({"s1s2": 1, "s2s1": -1})
 trM_max,   _ = Markov_trace_with_y({"s1s2s1": 1})
 
-print(f"\n  E_∞^{{0,*}} = [1]:                tr_M = {float(trM_1):.10f}    α_0 = 1 (after normalization)")
-print(f"\n  E_∞^{{1,*}} = [σ_1 - σ_2]:        tr_M = {float(trM_minus):.10f}    α_1 = {float(trM_minus):.6f}")
-print(f"     (compare: σ_1 + σ_2:           tr_M = {float(trM_plus):.10f}, killed by d_1)")
-print(f"\n  E_∞^{{2,*}} = [σ_1σ_2 + σ_2σ_1]:   tr_M = {float(trM_pair_sym):.10f}")
-print(f"     α_2 = (pair-sym pairing)/2     = {float(trM_pair_sym/2):.10f}")
-print(f"     compare to z² = {float(z_mark**2):.10f} → ratio = {float((trM_pair_sym/2)/(z_mark**2)):.6f}")
-print(f"     (anti pair killed: tr_M(σ_1σ_2 - σ_2σ_1) = {float(trM_pair_anti):.10f})")
-print(f"\n  E_∞^{{3,*}} = [σ_1σ_2σ_1]:        tr_M = {float(trM_max):.10f}")
-print(f"     α_3 = {float(trM_max):.6f}; compare to z³ = {float(z_mark**3):.10f}, ratio = {float(trM_max/(z_mark**3)):.6f}")
+print(f"\n  E_∞^{{0,*}} = [1]:                tr_M = {_df(trM_1):.10f}    α_0 = 1 (after normalization)")
+print(f"\n  E_∞^{{1,*}} = [σ_1 - σ_2]:        tr_M = {_df(trM_minus):.10f}    α_1 = {_df(trM_minus):.6f}")
+print(f"     (compare: σ_1 + σ_2:           tr_M = {_df(trM_plus):.10f}, killed by d_1)")
+print(f"\n  E_∞^{{2,*}} = [σ_1σ_2 + σ_2σ_1]:   tr_M = {_df(trM_pair_sym):.10f}")
+print(f"     α_2 = (pair-sym pairing)/2     = {_df(trM_pair_sym/2):.10f}")
+print(f"     compare to z² = {_df(z_mark**2):.10f} → ratio = {_df((trM_pair_sym/2)/(z_mark**2)):.6f}")
+print(f"     (anti pair killed: tr_M(σ_1σ_2 - σ_2σ_1) = {_df(trM_pair_anti):.10f})")
+print(f"\n  E_∞^{{3,*}} = [σ_1σ_2σ_1]:        tr_M = {_df(trM_max):.10f}")
+print(f"     α_3 = {_df(trM_max):.6f}; compare to z³ = {_df(z_mark**3):.10f}, ratio = {_df(trM_max/(z_mark**3)):.6f}")
 
 print()
 print("=" * 100)
@@ -198,10 +204,10 @@ alpha_2_jones = trM_pair_sym / 2
 alpha_3_jones = trM_max
 alpha_2_check = abs(alpha_2_jones - z_mark ** 2)
 print(f"  α_0 = 1                                                 (canonical)")
-print(f"  α_1 = {float(trM_minus):.10e}                       (~0; needs higher op)")
-print(f"  α_2 = z² = {float(alpha_2_jones):.10f} (verified ≡ z² to {float(alpha_2_check):.2e})")
-print(f"  α_3 = {float(alpha_3_jones):.10f}  vs  z³ = {float(z_mark**3):.10f}  (ratio {float(alpha_3_jones/(z_mark**3)):.4f})")
-print(f"      → α_3 has same magnitude as z³ but with NUMERICAL FACTOR ~ {float(alpha_3_jones/(z_mark**3)):.4f}")
+print(f"  α_1 = {_df(trM_minus):.10e}                       (~0; needs higher op)")
+print(f"  α_2 = z² = {_df(alpha_2_jones):.10f} (verified ≡ z² to {_df(alpha_2_check):.2e})")
+print(f"  α_3 = {_df(alpha_3_jones):.10f}  vs  z³ = {_df(z_mark**3):.10f}  (ratio {_df(alpha_3_jones/(z_mark**3)):.4f})")
+print(f"      → α_3 has same magnitude as z³ but with NUMERICAL FACTOR ~ {_df(alpha_3_jones/(z_mark**3)):.4f}")
 print(f"      → Likely structural multiplier from d_2 quotient (Yang-Baxter image)")
 
 out = {

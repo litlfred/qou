@@ -257,7 +257,7 @@ theorem IsBring.tritangent_theta (hz : IsBring k z) {K : curvePoints k E →₀ 
   have h120 : (tritangents k).ncard = 120 :=
     le_antisymm (hT1 ▸ Set.ncard_le_ncard_of_injOn t hmaps hinj hTf) (h1 ▸ Set.ncard_le_ncard h2 hf)
   refine ⟨h120, t, ⟨hmaps, hinj, ?_⟩, fun l D hl hD => ht _ l D hl rfl hD⟩
-  have h3 : t '' tritangents k = T := Set.eq_of_subset_of_ncard_le hmaps.image_subset (by rw [Set.ncard_image_of_injOn hinj, h120, hT1]) hTf
+  have h3 : t '' tritangents k = T := Set.eq_of_subset_of_ncard_le hmaps.image_subset (by rw [Set.InjOn.ncard_image hinj, h120, hT1]) hTf
   exact h3.symm.subset
 
 /-- **A plane whose section is even is a tritangent plane.** If the section of a plane is `2 D`, then the plane touches the curve at three
@@ -423,7 +423,7 @@ theorem tritangents_eq {α β γ : A} (hR : IsRoots 1 α β γ) {u v : A} (huv :
       linear_combination h5
   have h4 : tritangents A = knownPlanes α β γ :=
     Set.Subset.antisymm (by rintro _ ⟨l, w, hw, rfl⟩; exact tritangent_complete hR hw) h3
-  exact ⟨h4, by rw [h4, knownPlanes_map f hf, Set.ncard_image_of_injOn hinj, h1]⟩
+  exact ⟨h4, by rw [h4, knownPlanes_map f hf, Set.InjOn.ncard_image hinj, h1]⟩
 
 end Domain
 

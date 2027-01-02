@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-bring-holomorphic-differentials",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:bring-holomorphic-differentials",
+  "kind": "proposition",
+  "title": "The holomorphic differentials of Bring's surface as a representation of S5",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/rem-brings-curve"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-bring-holomorphic-differentials"
+  ],
+  "tags": [
+    "brings-surface",
+    "riemann-surface",
+    "holomorphic-differentials",
+    "symmetric-group",
+    "representation"
+  ],
+  "leanRef": "qou:RiemannSurfaceField.bring_forms_representation",
+  "text": "bring-holomorphic-differentials.md",
+  "provenance": "authored"
+}

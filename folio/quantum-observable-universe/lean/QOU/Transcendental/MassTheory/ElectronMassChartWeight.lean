@@ -34,7 +34,9 @@ No measured value enters.
 -/
 import QOU.Transcendental.MassTheory.ElectronMassChartWeight.HasDerivAtInvSqMul
 import QOU.Observations.ElectronMassChartWeight
+import QOU.MassTheory.ElectronMassChartReading
 import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.Deriv.Add
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.Tactic
@@ -52,15 +54,8 @@ namespace QOU.Transcendental.MassTheory.ElectronMassChartWeight
 
 open QOU.Observations.ElectronWeightAdditivity QOU.Observations.ElectronMassChartWeight
 
-/-- **Leibniz: the energy reading is additive on products.** -/
-theorem energyReading_mul (q f g f' g' : ℝ) (hf : f ≠ 0) (hg : g ≠ 0) :
-    q * (f' * g + f * g') / (f * g) = q * f' / f + q * g' / g := by
-  field_simp
+/-! The ring identities `energyReading_mul` (Leibniz) and `np_cell_energy_reading` (the `−2`
+of the n–p cell) are in `QOU.MassTheory.ElectronMassChartReading`, over a commutative ring
+with inverse witnesses (strangler ratchet `transcendental-per-theorem`). -/
 
-/-- **n–p cell in the mass chart.** If `ε_n = q⁻²·ε_p` near `q`, the energy readings differ by
-exactly `−2`, whatever `ε_p` is. -/
-theorem np_cell_energy_reading (q e e' : ℝ) (hq : q ≠ 0) (he : e ≠ 0) :
-    q * (-(2 * q⁻¹ ^ 3) * e + q⁻¹ ^ 2 * e') / (q⁻¹ ^ 2 * e) - q * e' / e = -2 := by
-  field_simp
-  ring
 end QOU.Transcendental.MassTheory.ElectronMassChartWeight

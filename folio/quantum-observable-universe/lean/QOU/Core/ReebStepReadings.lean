@@ -1,6 +1,7 @@
 import QOU.Core.ReebWeightGrading
 import Mathlib.Tactic.Linarith
 import QOU.MathlibExt.Antipode
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Core.ReebStepReadings
@@ -65,7 +66,7 @@ theorem zpow_eq_one_of_step_periodic [NoZeroSMulDivisors R A] (u : Rˣ) {n : ℤ
   rw [step_iterate, step_apply, stepMap_of_mem 𝒜 _ ha] at hper
   have h : (((((u ^ Ω) ^ n : Rˣ)) : R) - 1) • a = 0 := by
     rw [sub_smul, one_smul, hper, sub_self]
-  rcases smul_eq_zero.mp h with h | h
+  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
   · exact sub_eq_zero.mp h
   · exact absurd h ha0
 
@@ -281,7 +282,7 @@ theorem weight_eq_of_cartan_eigen [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 < 
   rw [step_apply, stepMap_of_mem 𝒜 _ hx] at hK
   have h : ((((qU ^ m : Rˣ)) : R) - (((qU ^ m' : Rˣ)) : R)) • x = 0 := by
     rw [sub_smul, hK, sub_self]
-  rcases smul_eq_zero.mp h with h | h
+  rcases eq_zero_or_eq_zero_of_smul_eq_zero h with h | h
   · have hu : qU ^ m = qU ^ m' := Units.ext (sub_eq_zero.mp h)
     by_contra hne
     have hk : m - m' ≠ 0 := sub_ne_zero.mpr hne
@@ -342,7 +343,7 @@ theorem commutant_preserves_weight [NoZeroSMulDivisors R A] (qU : Rˣ) (hq : 1 <
     have h3 : ((((qU ^ k : Rˣ)) : R) - (((qU ^ m : Rˣ)) : R)) • (DirectSum.decompose 𝒜 y k : A) = 0 := by
       rw [sub_smul, ← h2]
       exact sub_eq_zero.mpr h1.symm
-    rcases smul_eq_zero.mp h3 with h4 | h4
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h3 with h4 | h4
     · exfalso
       have hu : qU ^ k = qU ^ m := Units.ext (sub_eq_zero.mp h4)
       apply zpow_ne_one_of_one_lt hq (sub_ne_zero.mpr hk)
@@ -383,7 +384,7 @@ theorem antipode_reverses_weight₂ [NoZeroSMulDivisors R A] (ℬ : ℤ → Subm
         (DirectSum.decompose ℬ y k : A) = 0 := by
       rw [sub_smul, ← h2]
       exact sub_eq_zero.mpr h1.symm
-    rcases smul_eq_zero.mp h3 with h4 | h4
+    rcases eq_zero_or_eq_zero_of_smul_eq_zero h3 with h4 | h4
     · exfalso
       have hu : qU⁻¹ ^ k = qU ^ m := Units.ext (sub_eq_zero.mp h4)
       have hne : -k - m ≠ 0 := by omega

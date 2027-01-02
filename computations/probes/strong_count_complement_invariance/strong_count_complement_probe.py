@@ -58,8 +58,10 @@ def main():
                                    "pairs": h2_pairs},
         "N_negative_control_face_eq1": {"fails_as_expected": n_fail > 0, "n_noninvariant": n_fail},
     }
-    (HERE / "strong-count-complement.witness.json").write_text(json.dumps(q0_stamped(out, "independent",
-        reason="reads no value of q0: integer simplicial cell counts on FCC lattice placements only"), indent=1) + "\n")
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _payload = q0_stamped(out, "independent", reason="reads no value of q0: integer simplicial cell counts on FCC lattice placements only")
+    _WB.stamp_staleness_metadata(_payload, script_path=__file__, engine="python", q0_anchor="independent")
+    (HERE / "strong-count-complement.witness.json").write_text(json.dumps(_payload, indent=1) + "\n")
     print(json.dumps({k: (v if k == "A_range" else {kk: vv for kk, vv in v.items() if kk != "pairs"})
                       for k, v in out.items()}, indent=1))
     print("differing types:", Counter(t for p in h2_pairs for t in p["differ"]))

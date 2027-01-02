@@ -297,7 +297,13 @@ def main() -> int:
                      expected=1.0, tolerance=0.5,
                      source="all entries integer q-series to O(q^18); "
                             "det S+- = 1 identically")
-    wb.save()
+    wb.save({
+        "q0Anchor": "independent",
+        "q0AnchorReason": (
+            "verifies formal integer q-series Stokes matrices S+- to O(q^18) "
+            "and q=0 limit for 5_2; never evaluates physical q0"
+        ),
+    })
     return 0 if ok else 1
 
 

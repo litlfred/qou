@@ -18,7 +18,7 @@ with Wedderburn weights at n=3:
     w_sym = q² / D,   w_std = (q²+1)² / D,   w_alt = q² / D
     D     = q⁴ + 4q² + 1
 
-The three channels (cf. folio/quantum-observable-universe/braids-and-knots/
+The three channels (cf. folio/meqou-foundations/braids-and-knots/
 chirality-dual-space-derivation.md, wedderburn-trace-identity.md):
 
     trv (symmetric, partition [n]):     1-dim, trace τ(σ) = q
@@ -64,6 +64,12 @@ REFERENCES
   parameter is structurally non-closed-form in the 2-term frame)
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 
 # Path bridge (subdirectory refactor — Phase 5, 2026-06-02).
 # Keeps flat-namespace imports (`from witness_base import …`)
@@ -137,7 +143,7 @@ def Phi_q(v, max_it=3000):
     six-term mass formula). Unchanged from the previous implementation.
     """
     if not isinstance(v, mp.mpf):
-        v = mp.mpf(str(float(v)))
+        v = mp.mpf(str(v))
     if v >= 1:
         return mp.mpf('inf')
     p = mp.mpf(1)
@@ -384,10 +390,10 @@ def main() -> int:
     print("=" * 100)
     print(f"  q_0 = {Q_50_DIGIT_STR}")
     print(f"  Wedderburn weights at n=3:")
-    print(f"    w_sym = {float(W_SYM):.12f}  (trv channel)")
-    print(f"    w_std = {float(W_STD):.12f}  (std channel)")
-    print(f"    w_alt = {float(W_ALT):.12f}  (alt = chirality channel)")
-    print(f"    sum   = {float(W_SYM + W_STD + W_ALT):.12f}  (= 1 by construction; w_λ = dim_q(λ)²/D)")
+    print(f"    w_sym = {_df(W_SYM):.12f}  (trv channel)")
+    print(f"    w_std = {_df(W_STD):.12f}  (std channel)")
+    print(f"    w_alt = {_df(W_ALT):.12f}  (alt = chirality channel)")
+    print(f"    sum   = {_df(W_SYM + W_STD + W_ALT):.12f}  (= 1 by construction; w_λ = dim_q(λ)²/D)")
     print()
 
     # Per-particle: proton, neutron
@@ -405,10 +411,10 @@ def main() -> int:
 
     print("  Per-channel decomposition (proton, gen 0):")
     for k in ('trv', 'alt', 'std', 'total'):
-        print(f"    {k:>5} = {float(p_g0[k]):+.10e}")
+        print(f"    {k:>5} = {_df(p_g0[k]):+.10e}")
     print("  Per-channel decomposition (neutron, gen 0):")
     for k in ('trv', 'alt', 'std', 'total'):
-        print(f"    {k:>5} = {float(n_g0[k]):+.10e}")
+        print(f"    {k:>5} = {_df(n_g0[k]):+.10e}")
     print()
 
     mp_v = tower([Vp0, Vp1])
@@ -433,8 +439,8 @@ def main() -> int:
 
     print("  Per-particle predictions vs CODATA:")
     print(f"    {'particle':<10} {'V_3term':>22} {'pred [MeV]':>14} {'CODATA [MeV]':>14} {'err [%]':>10} {'err [ppb]':>14}")
-    print(f"    {'proton':<10} {float(mp_v):>+22.10e} {float(mp_pred_MeV):>14.6f} {float(M_P_MEV):>14.6f} {float(err_p_pct):>+10.4f} {float(err_p_ppb):>+14.4e}")
-    print(f"    {'neutron':<10} {float(mn_v):>+22.10e} {float(mn_pred_MeV):>14.6f} {float(M_N_MEV):>14.6f} {float(err_neutron_pct):>+10.4f} {float(err_neutron_ppb):>+14.4e}")
+    print(f"    {'proton':<10} {_df(mp_v):>+22.10e} {_df(mp_pred_MeV):>14.6f} {_df(M_P_MEV):>14.6f} {_df(err_p_pct):>+10.4f} {_df(err_p_ppb):>+14.4e}")
+    print(f"    {'neutron':<10} {_df(mn_v):>+22.10e} {_df(mn_pred_MeV):>14.6f} {_df(M_N_MEV):>14.6f} {_df(err_neutron_pct):>+10.4f} {_df(err_neutron_ppb):>+14.4e}")
     print()
 
     print("  Sanity checks (canonical-only enforcement):")

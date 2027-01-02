@@ -129,9 +129,12 @@
       "ratio_at_q0": "0.0144804240632323448947682509933"
     }
   ],
-  "engine": "python",
-  "computedAt": "2026-12-22T23:13:45.873708+00:00",
   "scriptFile": "braid_boost_inertial_clock_probe.py",
-  "scriptHash": "f59f926663a9",
-  "commitSha": "1cebe64309089ae0be581f23b0e3571f1db62683"
+  "scriptHash": "7b3c442df0a3",
+  "scriptCommitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "commitSha": "b00d610ca52049300170f43fd4baca403721b28c",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T10:33:06.938456+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1"
 }

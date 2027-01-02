@@ -46,9 +46,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-24T01:46:29.786664+00:00",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T13:07:26.733900+00:00",
  "scriptFile": "alpha_formation_budget_probe.py",
- "scriptHash": "fb3b0191f1e9",
- "commitSha": "2dfed9c0dab5c842f4ff22f08183f29b92c9b64a"
+ "scriptHash": "9efc239d0937",
+ "commitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+ "scriptCommitSha": "bbfaca8e951fbba95a5013e2ad58a38239b3d80b",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

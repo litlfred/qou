@@ -43,7 +43,7 @@ theorem kernel_eq_exp {b : ℝ} (hb : 0 < b) {w : ℂ} (h0 : 0 < w.re) (h1 : w.r
       linarith
     have i : AnalyticAt ℂ (fun w : ℂ => ((0 : ℂ), (b : ℂ), w)) w :=
       analyticAt_const.prod (analyticAt_const.prod analyticAt_id)
-    exact analyticAt_const.mul (AnalyticAt.comp' (f := fun w : ℂ => ((0 : ℂ), (b : ℂ), w)) (x := w) h i)
+    exact analyticAt_const.mul (AnalyticAt.fun_comp (f := fun w : ℂ => ((0 : ℂ), (b : ℂ), w)) (x := w) h i)
   have ag : AnalyticOnNhd ℂ g S := fun w hw => by
     obtain ⟨η, hη, hη1, hη2⟩ : ∃ η > 0, η < b * w.re ∧ η < b * (b + b⁻¹ - w.re) := by
       obtain ⟨η, h1, h2⟩ := exists_between (lt_min (mul_pos hb hw.1) (mul_pos hb (sub_pos.2 hw.2)))
@@ -75,7 +75,7 @@ theorem kernel_eq_exp {b : ℝ} (hb : 0 < b) {w : ℂ} (h0 : 0 < w.re) (h1 : w.r
           have aθ : AnalyticAt ℂ (fun p : ℂ × ℂ => θ p.1) p :=
             ((analyticAt_const.mul analyticAt_fst).sub analyticAt_const).sub analyticAt_const
           have a1 : AnalyticAt ℂ (fun p : ℂ × ℂ => sinh (θ p.1 * s)) p :=
-            AnalyticAt.comp' (g := sinh) (f := fun p : ℂ × ℂ => θ p.1 * s)
+            AnalyticAt.fun_comp (g := sinh) (f := fun p : ℂ × ℂ => θ p.1 * s)
               (differentiable_sinh.analyticAt _) (aθ.mul analyticAt_const)
           simp only [expo, div_eq_mul_inv]
           exact (a1.mul analyticAt_const).sub (aθ.mul analyticAt_const)
@@ -91,7 +91,7 @@ theorem kernel_eq_exp {b : ℝ} (hb : 0 < b) {w : ℂ} (h0 : 0 < w.re) (h1 : w.r
       (integrable_inv_one_add_sq.const_mul C)
     simp only [integral_indicator measurableSet_Ioi] at key
     have i : AnalyticAt ℂ (fun w : ℂ => (w, (0 : ℂ))) w := analyticAt_id.prod analyticAt_const
-    exact (AnalyticAt.comp' (f := fun w : ℂ => (w, (0 : ℂ))) (x := w) key i).neg.cexp
+    exact (AnalyticAt.fun_comp (f := fun w : ℂ => (w, (0 : ℂ))) (x := w) key i).neg.cexp
   -- the axis
   have ax : ∀ x : ℝ, f (Complex.Faddeev.axisPoint b x) = g (Complex.Faddeev.axisPoint b x) := by
     intro x

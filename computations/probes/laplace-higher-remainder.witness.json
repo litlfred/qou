@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T18:10:09.685367+00:00",
-  "commitSha": "44cb18e907a8734c5ec5a3290c89a1f19e4e03f5",
+  "computedAt": "2026-12-31T22:53:18.760417+00:00",
+  "commitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "assertions": [
     {
       "name": "discrete_moments_match_continuum_to_exponential_order",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 8,
   "computation": "laplace-higher-remainder",
   "scriptFile": "laplace_higher_remainder_probe.py",
-  "scriptHash": "916ceb4ea811",
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptHash": "902f572c7ed4",
+  "scriptCommitSha": "997fd664e82fff2b2ab9673ae6a457328dd066ef",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -50,15 +50,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.10.0",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -387,5 +387,7 @@
         "(A): s_k's Euler-Maclaurin constant, where the integrand is singular at the endpoint and corrections really are polynomial"
       ]
     }
-  }
+  },
+  "q0Anchor": "independent",
+  "q0AnchorReason": "asymptotic Laplace-integral vs discrete-sum remainder scaling for N=24..192; never evaluates physical q0"
 }

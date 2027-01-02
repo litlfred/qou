@@ -2,7 +2,7 @@ import BraidKnotOctonion.SixSphereProjection
 import QOU.Transcendental.BraidKnotOctonion.InvariantTensorNearlyKahler
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.InnerProductSpace.Calculus
-import Mathlib.Analysis.NormedSpace.Connected
+import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 
 /-!

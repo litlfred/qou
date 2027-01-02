@@ -132,12 +132,28 @@ violation. Common breakages:
     sorry-free" grades it and moves to `authorNotes`.
 
     Detector: `folio/pipeline/paper-commentary-audit.ts` (Category L
-    below). The platform voice checkers do NOT catch this class — they
+    below) and `folio/pipeline/voice-leak-audit.ts` / `voice-leak-ratchet.ts`
+    (sub-kind `L5:audit-meta`, scanning all 5 split `folio/meqou-*` volumes
+    plus legacy `folio/quantum-observable-universe` when present). `L5:audit-meta`
+    flags internal audit, workflow, and meta-drafting prose (`audit`,
+    `unwanted terms`, `ledger`, `transparent accounting`, `honest obstruction` /
+    `honest gap`, `Wave N`, `Mission N`, `Pillar N`, `Target N`, `Arm A/N`,
+    `no arm selected`, `Cluster N`, `PR #N`, `bean qou-...`, `fake retirement`,
+    `quarantine`, `ratchet`, `strangler`, `scorecard`, `worktree`) while
+    preserving legitimate math/physics phrases (`spectral gap`, bare
+    `obstruction`, `conjecture`, `register`, `Brownian/thermal/molecular ratchet`,
+    `cluster expansion`) and honoring `FENCED_CHAPTERS` (`authors-note`) and
+    `CODE_BY_DESIGN`. Automated warn-only enforcement runs at authoring commit
+    time via **both** `.githooks/pre-commit` (`scripts/precommit-voice-ratchet-warn.sh --git-hook`,
+    auto-enabled by `scripts/session-start.d/15-enable-githooks.sh`) and
+    `scripts/pretooluse-bash-dispatch.sh` (`PreToolUse` JSON stdin mode).
+    The platform voice checkers do NOT catch this class — they
     key on banners, PR#/SHA, ISO dates and model names, and
     `voice-author-notes-pollution` P4 explicitly exempts "measured …
     <date>". Measured 2026-10-11 on Chapters 1–2: the 13 `voice-*`
     checkers flagged 0 of 9 offending blocks; this detector flagged 9 of 9.
-    See [`docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md`](../../docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md).
+    See [`docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md`](../../docs/audits/2026-10-11-paper-voice-commentary-ch1-ch2.md)
+    and [`docs/audits/2026-12-31-voice-leak-ratchet-5vol-audit-warn.md`](../../docs/audits/2026-12-31-voice-leak-ratchet-5vol-audit-warn.md).
 
 13. **Negative-voice, agent-audit-update warning, subject-matter audience,
     and empirical-reference consistency** (Bean `qou-nvqa`, 2026-11-28,
@@ -310,7 +326,7 @@ criterion is stale.
   ```bash
   cd content
   bun run pipeline/qa-sweep.ts \
-    quantum-observable-universe/organic-chemistry
+    meqou-standard-model/organic-chemistry
   ```
 
 - **Staleness map** — reports which blocks have fresh / stale /
@@ -319,7 +335,7 @@ criterion is stale.
   ```bash
   cd content
   bun run pipeline/qa-staleness.ts \
-    quantum-observable-universe/organic-chemistry
+    meqou-standard-model/organic-chemistry
   ```
 
 - **CI gate** — fail the build if any block has critical findings

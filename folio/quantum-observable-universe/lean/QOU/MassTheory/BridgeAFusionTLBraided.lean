@@ -42,7 +42,10 @@ theorem tl_crossN_quad (A : Kˣ) (hδ : δ = -((A : K) ^ 2 + ((A⁻¹ : Kˣ) : K
         algebraMap K (End (tpow (obj δ 1) (n + 1))) (-((A⁻¹ : Kˣ) : K) ^ 3)) *
       (crossE (obj δ 1) n i - algebraMap K _ (A : K)) = 0 := by
   letI := kaufBraided A hδ
-  have hβ : braidEnd (obj δ 1) = kaufEl δ A := kaufBraided_one_one A hδ
+  have hβ : braidEnd (obj δ 1) = kaufEl δ A := by
+    show End.of _ = _
+    rw [kaufBraided_one_one A hδ]
+    rfl
   have h := crossN_quad (K := K) (obj δ 1) (endTwoSplit δ c hc) n i hi
   rw [hβ] at h
   have he : endTwoSplit δ c hc (kaufEl δ A) = (-((A⁻¹ : Kˣ) : K) ^ 3, (A : K)) :=

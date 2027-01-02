@@ -91,7 +91,7 @@ theorem exists_cyclicVector (hk : IsField k) {q : kˣ} {Φ : M → M} (h : IsDif
     rcases Nat.eq_zero_or_pos m with rfl | hm0
     · refine absurd ?_ hm
       show LinearIndependent (ConvLaurent v) fun i : Fin 1 => Φ^[i] e
-      exact linearIndependent_unique (R := ConvLaurent v) (fun i : Fin 1 => Φ^[i] e) he
+      exact LinearIndependent.of_subsingleton (R := ConvLaurent v) (v := fun i : Fin 1 => Φ^[i] e) 0 he
     · exact hm0
   -- the relation
   obtain ⟨a, ha⟩ : ∃ a : ℕ → ConvLaurent v, Φ^[m] e + ∑ i ∈ Finset.range m, a i • Φ^[i] e = 0 := by

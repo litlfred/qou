@@ -37,5 +37,13 @@
     "Q_end_node": "-1.0108968667071222998",
     "Q_bulk": "-0.010896866707122299752"
   },
-  "nine_words_equal_on_1up_and_2up": true
+  "nine_words_equal_on_1up_and_2up": true,
+  "scriptFile": "c9fh_principles_probe.py",
+  "scriptHash": "7ba30b74c220",
+  "scriptCommitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+  "commitSha": "424ee052373bb5aedd05d63edaf76d0d3a2be6e2",
+  "engine": "python",
+  "computedAt": "2027-01-02T15:58:52.147019+00:00",
+  "durationMs": 0,
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

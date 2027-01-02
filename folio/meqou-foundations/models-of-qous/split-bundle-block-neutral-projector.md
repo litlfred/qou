@@ -1,0 +1,8 @@
+*Call a subset $S \subseteq \{0, 1, 2, 3, 4\}$ of the split $(3, 2)$ bundle $A = \{0, 1, 2\}$, $B = \{3, 4\}$ $A$-neutral if it contains either none or all three of the $A$-strands $0, 1, 2$. Let $P$ be the indicator projector onto $A$-neutral subsets, and let $s_i = 2n_i - 1 \in \{1, -1\}$ record the occupancy sign of strand $i$. A two-strand root move on $i \neq j$ with prescribed occupancies $(a, b)$ flips strands $i$ and $j$ on subsets satisfying $(n_i, n_j) = (a, b)$ and annihilates all other subsets.*
+
+1. **Quadratic sign formula.** *$4P = 1 + s_0 s_1 + s_0 s_2 + s_1 s_2$.*
+2. **Vanishing linear trace on each parity half.** *On the $16$ even subsets and on the $16$ odd subsets alike, $\operatorname{tr}(P) = 4$ and $\operatorname{tr}(P s_i) = 0$ for every $i \in \{0, 1, 2, 3, 4\}$.*
+3. **The odd $A$-neutral quartet.** *The $A$-neutral subsets of odd cardinality are precisely $\{3\}$, $\{4\}$, $\{0, 1, 2\} = \{3, 4\}^c$, and $\{0, 1, 2, 3, 4\} = \varnothing^c$.*
+4. **Root stabilizer.** *On either parity half, a two-strand root move on $i \neq j$ with prescribed occupancies $(a, b)$ preserves $P$ (sending $A$-neutral subsets to $A$-neutral subsets and non-neutral subsets to non-neutral subsets) if and only if either $i, j \in B = \{3, 4\}$, or $i, j \in A = \{0, 1, 2\}$ with $a \neq b$ (adding one $A$-strand and removing another).*
+5. **Invariance under the conjugate exchange.** *The four-strand conjugate exchange toggling $\{0, 1, 2, 4\}$ from [the split-bundle ladder proposition](#prop:split-bundle-ladder-pair-operators) preserves both $P$ and subset parity.*
+6. **Non-invariance of the linear $A$-sum.** *The conjugate exchange sends $s_0 + s_1 + s_2$ to $-(s_0 + s_1 + s_2)$, and $s_0 + s_1 + s_2 \neq 0$ on every subset.*

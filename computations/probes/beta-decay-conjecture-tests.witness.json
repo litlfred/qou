@@ -1,6 +1,5 @@
 {
   "computation": "beta-decay-conjecture-tests",
-  "scriptFile": "computations/probes/beta_decay_conjecture_tests_probe.py",
   "engine": "mpmath",
   "dps": 50,
   "q0Anchor": "proton",
@@ -33,5 +32,13 @@
   },
   "caveats": [
     "no measured values used; evaluation only, not a proof input"
-  ]
+  ],
+  "scriptFile": "beta_decay_conjecture_tests_probe.py",
+  "scriptHash": "9e0143afde02",
+  "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+  "computedAt": "2027-01-02T10:58:38.668739+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

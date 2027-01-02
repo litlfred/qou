@@ -139,7 +139,7 @@ theorem trace_eq_sum (X : Module.End R (n → R)) : LinearMap.trace R _ X = ∑ 
   refine Finset.sum_congr rfl fun i _ => ?_
   have hs : (fun j' => if j' = i then (1 : R) else 0) = Pi.single i 1 := by
     funext j; simp [Pi.single_apply]
-  rw [LinearMap.toMatrix'_apply, ent, hs]
+  rw [LinearMap.toMatrix'_apply, ent]
 
 end Kernel
 
@@ -156,9 +156,6 @@ theorem det_fin_two (X : Module.End R (Fin 2 → R)) :
     det X = ent X 0 0 * ent X 1 1 - ent X 0 1 * ent X 1 0 := by
   rw [det, ← LinearMap.det_toMatrix', (LinearMap.toMatrix' X).det_fin_two]
   simp only [LinearMap.toMatrix'_apply, ent]
-  have hs : ∀ k : Fin 2, (fun j => if j = k then (1 : R) else 0) = Pi.single k 1 := fun k => by
-    funext j; simp [Pi.single_apply]
-  rw [hs, hs]
 
 theorem trace_sub (X Y : Module.End R (Fin 2 → R)) : trace (X - Y) = trace X - trace Y :=
   map_sub _ X Y

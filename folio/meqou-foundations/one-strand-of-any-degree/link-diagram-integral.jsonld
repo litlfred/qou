@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prose-link-diagram-integral",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:link-diagram-integral",
+  "kind": "prose",
+  "title": "The diagram and the integral",
+  "uses": [
+    "papers/meqou-foundations/blocks/thm-crossing-is-a-phase-times-five-tiles"
+  ],
+  "text": "link-diagram-integral.md",
+  "provenance": "authored"
+}

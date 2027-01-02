@@ -59,7 +59,7 @@ namespace QOU.BraidKnot.Keystone
 
 open Finset QOU.MathlibExt.QPartitionCombinatorics QOU.BraidKnot.IdentityI
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-! ## Infra: the Young diagram as a `Finset` of cells -/
 
@@ -78,7 +78,7 @@ theorem mem_cells {l : Partition} {c : ℕ × ℕ} :
 
 /-- The row-blocks of the cell set are pairwise disjoint (they differ in the row coordinate). -/
 theorem cells_rows_disjoint (l : Partition) :
-    (Finset.range l.length : Finset ℕ).toSet.PairwiseDisjoint
+    (↑(Finset.range l.length) : Set ℕ).PairwiseDisjoint
       fun i => (Finset.range (l.getD i 0)).image fun j => ((i, j) : ℕ × ℕ) := by
   intro a _ b _ hab
   simp only [Function.onFun, Finset.disjoint_left, Finset.mem_image, Finset.mem_range]
@@ -114,13 +114,13 @@ theorem card_eq_of_tableau {l : Partition} {n : ℕ} (e : Fin n ≃ {c // c ∈ 
     n = (cells l).card := by
   simpa using Fintype.card_congr e
 
-/-- `∏ q^{f i} = q^{∑ f i}` over a finite index set, for `q ≠ 0`. -/
-theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) (q : R) (hq : q ≠ 0) (f : ι → ℤ) :
-    ∏ i ∈ s, q ^ (f i) = q ^ (∑ i ∈ s, f i) := by
+/-- `∏ q^{f i} = q^{∑ f i}` over a finite index set, for a unit `q : Rˣ`. -/
+theorem prod_zpow_eq_zpow_sum {ι : Type*} (s : Finset ι) (q : Rˣ) (f : ι → ℤ) :
+    ∏ i ∈ s, ((q ^ (f i) : Rˣ) : R) = ((q ^ (∑ i ∈ s, f i) : Rˣ) : R) := by
   induction s using Finset.cons_induction with
   | empty => simp
   | cons a s ha ih =>
-      rw [Finset.prod_cons, Finset.sum_cons, ih, zpow_add₀ hq]
+      rw [Finset.prod_cons, Finset.sum_cons, ih, ← Units.val_mul, zpow_add]
 
 /-! ## The Jucys–Murphy hypothesis (§3b-cond) and the conditional general theorem -/
 
@@ -144,13 +144,13 @@ instance exists only when the supplied scalar really is the JM product.
 `fullTwist_eq_theta_sq` **derives** `θ_λ²` from that hypothesis via the unconditional
 tableau-independence result — the content-sum identification is not assumed anywhere. -/
 -- Ref: [wenzl1988] Hecke algebra representations (seminormal form; JM spectrum)
-class JucysMurphySpectrum (R : Type*) [Field R] (q : R) (l : Partition) (n : ℕ)
+class JucysMurphySpectrum (R : Type*) [CommRing R] (q : Rˣ) (l : Partition) (n : ℕ)
     (fullTwistScalar : R) : Prop where
   /-- A standard tableau of shape `λ`, as a bijection entries ≃ cells. -/
   tableau : Nonempty (Fin n ≃ {c // c ∈ cells l})
   /-- **Assumed**: the given scalar is the product of the JM eigenvalues `q^{2·content}`. -/
   fullTwistScalar_eq : ∀ e : Fin n ≃ {c // c ∈ cells l},
-    fullTwistScalar = ∏ i : Fin n, q ^ (2 * cellContent (e i).1.1 (e i).1.2)
+    fullTwistScalar = ∏ i : Fin n, ((q ^ (2 * cellContent (e i).1.1 (e i).1.2) : Rˣ) : R)
 
 /-- **The general-`λ` twist, conditional on the Jucys–Murphy spectrum.**
 
@@ -162,16 +162,16 @@ The derivation is the unconditional part: the product of `q^{2·content}` over e
 tableau (`sum_content_of_equiv`).  Neither step assumes anything about Hecke algebras.
 
 **This does not prove the general case** — it reduces it to the one named, cited hypothesis. -/
-theorem fullTwist_eq_theta_sq (q : R) (hq : q ≠ 0) (l : Partition) (n : ℕ) (s : R)
-    [J : JucysMurphySpectrum R q l n s] : s = (theta q l) ^ 2 := by
+theorem fullTwist_eq_theta_sq (q : Rˣ) (l : Partition) (n : ℕ) (s : R)
+    [J : JucysMurphySpectrum R q l n s] : s = (thetaU q l) ^ 2 := by
   obtain ⟨e⟩ := J.tableau
-  rw [J.fullTwistScalar_eq e, prod_zpow_eq_zpow_sum _ q hq]
+  rw [J.fullTwistScalar_eq e, prod_zpow_eq_zpow_sum _ q]
   have hsum : ∑ i : Fin n, 2 * cellContent (e i).1.1 (e i).1.2 = 2 * contentSum l := by
     rw [← Finset.mul_sum, sum_content_of_equiv e]
   rw [hsum]
-  unfold theta
-  rw [← zpow_natCast (q ^ contentSum l) 2, ← zpow_mul]
-  congr 1
+  unfold thetaU
+  rw [← Units.val_pow_eq_pow_val, ← zpow_natCast (q ^ contentSum l) 2, ← zpow_mul]
+  congr 2
   push_cast
   ring
 
@@ -182,23 +182,23 @@ theorem fullTwist_eq_theta_sq (q : R) (hq : q ≠ 0) (l : Partition) (n : ℕ) (
 On `λ = [n]` the Hecke-root argument already gives `θ² = q^{n(n−1)}` with no JM input
 (`theta_single_row_sq`).  The JM route must land on the same value — and does.  So the assumed
 spectrum is constrained by an independently-proved case rather than free. -/
-theorem fullTwist_single_row (q : R) (hq : q ≠ 0) (n : ℕ) (s : R)
-    [JucysMurphySpectrum R q [n] n s] : s = q ^ fullTwistLength n := by
-  rw [fullTwist_eq_theta_sq q hq [n] n s, theta_single_row_sq]
+theorem fullTwist_single_row (q : Rˣ) (n : ℕ) (s : R)
+    [JucysMurphySpectrum R q [n] n s] : s = (q : R) ^ fullTwistLength n := by
+  rw [fullTwist_eq_theta_sq q [n] n s, theta_single_row_sq]
 
 /-- The same check on the one-column block, whose unconditional value comes from the **sign** root. -/
-theorem fullTwist_single_col (q : R) (hq : q ≠ 0) (n : ℕ) (s : R)
-    [JucysMurphySpectrum R q (conj [n]) n s] : s = (q ^ fullTwistLength n)⁻¹ := by
-  rw [fullTwist_eq_theta_sq q hq (conj [n]) n s, theta_single_col_sq]
+theorem fullTwist_single_col (q : Rˣ) (n : ℕ) (s : R)
+    [JucysMurphySpectrum R q (conj [n]) n s] : s = Ring.inverse ((q : R) ^ fullTwistLength n) := by
+  rw [fullTwist_eq_theta_sq q (conj [n]) n s, theta_single_col_sq]
 
 /-! ## Non-degeneracy: the hypothesis PINS the scalar, and is satisfiable -/
 
 /-- **The hypothesis determines the scalar uniquely.**  Two instances for the same block must agree,
 because each forces the scalar to `θ_λ²`.  So `JucysMurphySpectrum` is not satisfiable by an
 arbitrary `s` — which is what makes the conditional results above non-vacuous. -/
-theorem jm_scalar_unique (q : R) (hq : q ≠ 0) (l : Partition) (n : ℕ) (s s' : R)
+theorem jm_scalar_unique (q : Rˣ) (l : Partition) (n : ℕ) (s s' : R)
     [JucysMurphySpectrum R q l n s] [JucysMurphySpectrum R q l n s'] : s = s' := by
-  rw [fullTwist_eq_theta_sq q hq l n s, fullTwist_eq_theta_sq q hq l n s']
+  rw [fullTwist_eq_theta_sq q l n s, fullTwist_eq_theta_sq q l n s']
 
 /-- The single-cell diagram has exactly one cell, `(0,0)`. -/
 theorem cells_one : cells [1] = {(0, 0)} := by decide
@@ -208,7 +208,7 @@ and the class instance exists with scalar `1`.  Together with `jm_scalar_unique`
 class is a genuine constraint: inhabited, but only at the right value.
 
 This is a consistency witness, not evidence for the general spectrum -- see the module docstring. -/
-instance jmSingleCell (q : R) : JucysMurphySpectrum R q [1] 1 1 where
+instance jmSingleCell (q : Rˣ) : JucysMurphySpectrum R q [1] 1 1 where
   tableau := ⟨Fintype.equivOfCardEq (by simp [cells_one])⟩
   fullTwistScalar_eq := by
     intro e

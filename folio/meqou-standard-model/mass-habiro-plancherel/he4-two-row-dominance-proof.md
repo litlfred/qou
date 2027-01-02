@@ -1,0 +1,5 @@
+**Idea.** Nothing about $^4\mathrm{He}$ or its braid word is used. The weight of the Markov trace on the block of $\lambda$ depends on $\lambda$ and $q$ only, and it is known. So the statement is the case $n = 12$ of a general one.
+
+Since $q$ and every $1 - q^m$ with $m \neq 0$ are units, so are $[2]_q$ and the sums $1 + q^2 + \cdots + q^{2(k-1)}$ for $k \ge 2$. By [the Jones–Markov trace theorem](#meqou-foundations:thm:jones-markov-trace) (the part on the blocks), $y_\lambda = 0$ when $\lambda$ has three or more rows, and $y_\lambda = [\lambda_1 - \lambda_2 + 1]_q/[2]_q^{12}$ when it has at most two. In the second case $1 \le \lambda_1 - \lambda_2 + 1 \le 13$, so $y_\lambda$ is a unit.
+
+So every term of $\sum_\lambda y_\lambda\,\chi^\lambda_q(\beta)$ outside $\Lambda^2(12)$ is $0$, whatever the characters are, and the rest of the sum is $\mathrm{tr}_M(\beta)$. The partitions of $12$ with at most two rows are $(12 - k, k)$ for $0 \le k \le 6$, seven of the $77$, so the other $70$ drop out. ∎

@@ -271,7 +271,7 @@ theorem permCycles_eq_min_filter_card {n : ℕ} (σ : Equiv.Perm (Fin n)) :
   · intro x _
     exact Finset.mem_image_of_mem _ (Finset.mem_univ x)
   · intro x1 hx1 x2 hx2 hEq
-    dsimp only at hEq
+    try dsimp only at hEq
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hx1 hx2
     have h12 : x1 ≤ x2 := hx1 x2 (by rw [hEq]; exact self_mem_orbitFinset σ x2)
     have h21 : x2 ≤ x1 := hx2 x1 (by rw [← hEq]; exact self_mem_orbitFinset σ x1)
@@ -654,7 +654,7 @@ theorem cycles_listOfPerm120_eq_permCycles (σ : Equiv.Perm (Fin 120)) :
       subst hz
       exact h ((σ ^ j) d) ⟨j, hj, rfl⟩
   have hRange : List.range 120 = (List.finRange 120).map Fin.val := by
-    simp [List.map_coe_finRange]
+    exact (List.map_coe_finRange_eq_range).symm
   rw [hRange, List.filter_map, List.length_map]
   have hFinUniv : (Finset.univ : Finset (Fin 120)).filter (fun d => ∀ y ∈ orbitFinset σ d, d ≤ y) =
       ((List.finRange 120).filter (fun d => decide (∀ y ∈ orbitFinset σ d, d ≤ y))).toFinset := by

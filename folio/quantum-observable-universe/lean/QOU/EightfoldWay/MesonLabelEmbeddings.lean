@@ -47,7 +47,7 @@ namespace MesonLabelEmbeddings
 open Polynomial
 open MesonRatioSelectionStatus (p34 p34_eval_one)
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- **A reading with classical ratio `r ≠ 12` is not `[3]_q [4]_q`.**
 If `N(1) = r · D(1)`, `D(1) ≠ 0` and `r ≠ 12`, then `q⁵ N ≠ q⁵ [3]_q [4]_q · D`. -/

@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/levi-grading-sign-is-bring-orientation",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/levi-grading-sign-is-bring-orientation"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7ea90a817a05",
+          "ts": "10881fd32f6f",
+          "lean": "55de33afb6ad",
+          "lean_statement": "e5c79bba7921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-axp1-tranche-a3-2026-12-31",
+          "version": "v1"
+        },
+        "reviewed_tree": "bcb2c02e9c273513a479fa51b089785285c1d6ec",
+        "evidence": "HyperchargeSignIsBringOrientation.lean:125 (hypercharge_sign_is_bring_orientation_every_item) over [CommRing R], Y = ![-2,-2,-2,3,3]: (1) act 1 (swap 0 1) rev Y = -Y and act 1 (swap 3 4) rev Y = -Y for all rev; (2) act (-1) fixes Y on ((0 1), true), ((3 4), true), ((0 1)(3 4), false); (3) act (-1) 1 true Y = -Y; (4) colourIsospin.card = 12, exact ℤ-stabiliser of YZ, and all 12 elements fix Y in (-) with odd paired with c while odd elements negate Y in (+).",
+        "notes": "3-RT pass (qou-axp1 Tranche A3 Vol 1 pull-up). RT1/RT2: All 4 items and every conjunct (including ℤ-stabiliser characterisation of G_{3,2} among all 120 permutations and CommRing pushforward) match hypercharge_sign_is_bring_orientation_every_item. RT3: Proof companion matches twistZ_colourIsospin, Int.cast pushforward to R, and ε = ±1 sign case split."
+      },
+      {
+        "field_hash": {
+          "md": "4788beb56a84",
+          "ts": "ebabebbf5e6b",
+          "lean": "55de33afb6ad",
+          "lean_statement": "e5c79bba7921"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:s2-cold-review-2027-01-01",
+          "version": "v1"
+        },
+        "reviewed_tree": "41dfd1b256a99260ac6d0eecb3367dbf46b40899",
+        "evidence": "Cold 3-round-trip verification (Lean -> prose, prose -> Lean, gap/scope audit): every statement item, ring/group hypothesis, proof step, and scope caveat matches the linked Lean theorem."
+      }
+    ]
+  }
+}

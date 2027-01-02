@@ -30,12 +30,12 @@ theorem vec_eq (a b c : Fin 3) : (![a, b, c] : Fin 3 → Fin 3) = Fin.snoc (Fin.
   funext fun x => by fin_cases x <;> rfl
 
 theorem raise_zero (q qi : K) (i j : Fin 3) (v : Tensor K 3 0) (a) : raiseEnd q qi 0 i j v a = 0 := by
-  rw [raiseEnd, endOf_apply]
+  refine (endOf_apply _ _ _).trans ?_
   simp only [raiseOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
   exact Finset.sum_eq_zero fun b _ => zero_mul _
 
 theorem lower_zero (q qi : K) (i j : Fin 3) (v : Tensor K 3 0) (a) : lowerEnd q qi 0 i j v a = 0 := by
-  rw [lowerEnd, endOf_apply]
+  refine (endOf_apply _ _ _).trans ?_
   simp only [lowerOp, siteOp, Finset.univ_eq_empty, Finset.sum_empty]
   exact Finset.sum_eq_zero fun b _ => zero_mul _
 

@@ -568,7 +568,7 @@ def main() -> int:
     )
 
     builder.add_upstream_records(_UPSTREAM_RECORDS)  # after the loaders have filled the list
-    builder.save()
+    builder.save(extra={"q0Anchor": "independent", "q0AnchorReason": "exact cyclotomic q = zeta_8 SymPy categorical Habiro check; never reads substrate q0 pin"})
     log("\n  ✓ Witness saved: qbeta-habiro-zeta8-categorical-witness.witness.json")
     return 0
 

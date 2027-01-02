@@ -82,7 +82,7 @@ def main():
 
     print("=" * 70)
     print("BINDING ENERGY SCALE PROBE")
-    print(f"E₀ = {float(E_0):.6f} MeV, Q_β = {float(Q_beta):.6f} MeV, ratio = {float(scale_ratio):.4f}")
+    print(f"E₀ = {mp.nstr(E_0, 8)} MeV, Q_β = {mp.nstr(Q_beta, 7)} MeV, ratio = {mp.nstr(scale_ratio, 6)}")
     print("=" * 70)
     print()
 
@@ -111,9 +111,9 @@ def main():
         print(f"  {cname:25s}: B = {b_corr:.4f} MeV, err = {err:+.2f}%{marker}")
 
     wb.add_data("energy_scales", {
-        "E_0_MeV": str(float(E_0)),
-        "Q_beta_MeV": str(float(Q_beta)),
-        "ratio": str(float(scale_ratio)),
+        "E_0_MeV": mp.nstr(E_0, 16),
+        "Q_beta_MeV": mp.nstr(Q_beta, 16),
+        "ratio": mp.nstr(scale_ratio, 16),
     })
     wb.add_data("isotope_results", {
         k: {"B_E0": v["B_E0"], "err_E0_pct": v["err_e0"], "err_Qbeta_pct": v["err_qb"]}
@@ -139,7 +139,13 @@ def main():
         "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
     })
 
-    wb.save()
+    wb.save({
+        "q0Anchor": "proton",
+        "q0AnchorReason": (
+            "evaluates E_0 and Q_beta nuclear binding scales at proton-pinned "
+            "substrate q0 = Q_50_DIGIT_STR"
+        ),
+    })
     print(f"\n✓ Best deuteron correction: {best_name} ({best_err:+.2f}%)")
 
 

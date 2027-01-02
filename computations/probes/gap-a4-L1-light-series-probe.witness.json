@@ -1,13 +1,13 @@
 {
   "engine": "sympy+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-24T01:42:29.918942+00:00",
-  "commitSha": "1a3c0d46732053902e1350c77b1d497be6208c36",
-  "durationMs": 170,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-01T22:40:18.686305+00:00",
+  "commitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
+  "durationMs": 200,
   "computation": "gap-a4-L1-light-series-probe",
   "scriptFile": "gap_a4_L1_light_series_probe.py",
-  "scriptHash": "419c7be5a938",
-  "scriptCommitSha": "ae77e13bf6838faeac8a3348dbd75218c8e0fa9c",
+  "scriptHash": "bb8cfa7969d6",
+  "scriptCommitSha": "6a4ac6a70baf55dd77ffd7a42e6b41e9fe28a190",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -15,13 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

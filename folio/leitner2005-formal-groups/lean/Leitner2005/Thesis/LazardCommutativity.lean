@@ -65,7 +65,7 @@ lemma dbasis_apply (n : ℕ) : dbasis G n = (Finsupp.single (idx n) 1 : Dist R U
 lemma dbasis_repr (x : DistConvAlg G) (n : ℕ) :
     (dbasis G).repr x n = (show Dist R Unit from x) (idx n) := by
   change (Finsupp.basisSingleOne.reindex idx.symm : Module.Basis ℕ R (Dist R Unit)).repr x n = _
-  rw [Module.Basis.repr_reindex_apply]; rfl
+  exact (Module.Basis.repr_reindex_apply _ _ _ _).trans rfl
 
 lemma dbasis_zero : dbasis G 0 = 1 := by
   rw [dbasis_apply]
@@ -76,8 +76,10 @@ lemma comul_dbasis (n : ℕ) : comul G (dbasis G n) =
     ∑ q ∈ Finset.antidiagonal n, dbasis G q.1 ⊗ₜ[R] dbasis G q.2 := by
   simp only [dbasis_apply]
   refine (comulLin_single (R := R) (idx n)).trans ?_
-  convert sum_idx (M := Dist R Unit ⊗[R] Dist R Unit) n
-    (fun a c => Finsupp.single a (1 : R) ⊗ₜ[R] Finsupp.single c (1 : R))
+  exact (Finset.sum_congr (Finset.ext fun y =>
+    (@Finset.mem_antidiagonal _ _ (_) _ _).trans (@Finset.mem_antidiagonal _ _ (_) _ _).symm)
+    fun _ _ => rfl).trans (sum_idx (M := Dist R Unit ⊗[R] Dist R Unit) n
+      (fun a c => (Finsupp.single a (1 : R) : Dist R Unit) ⊗ₜ[R] (Finsupp.single c (1 : R) : Dist R Unit)))
 
 /-- The structure constants of `Dist(G)` are the coefficients of the powers of `F`. -/
 lemma con_dbasis (k i j : ℕ) :

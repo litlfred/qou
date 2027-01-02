@@ -5,7 +5,7 @@ import QOU.Observations.BohrModel
 /-!
 # QOU.Observations.BohrKineticScale — the kinetic scale `2 m τ = ħ²` from the Dirac operator
 
-Ring-first, no measured value, no fraction.  Item (3) of `conj:bohr-model-closure` asks for the
+Ring-first, no measured value, no fraction.  Item (3) of `rem:bohr-model-closure` asks for the
 kinetic coefficient `τ` of the Bohr scale balance with `2 m τ = ħ²`.  The Pauli elimination of
 `DiracCoulombReduction.resolvent_two_terms` gives the leading kinetic term `u T²`, where `u` is an
 inverse of twice the rest energy, `u (2M) = 1`.  Write the rest energy as `M = m c²` and the
@@ -73,7 +73,7 @@ theorem bohr_radius_of_dirac (m c ħ α u : K) (hħ : IsUnit ħ) (hc : IsUnit c)
     m * α * c * bohrRadius (u * c ^ 2 * ħ ^ 2) (α * ħ * c) 1 = ħ
       ∧ 2 * bohrLevel (u * c ^ 2 * ħ ^ 2) (α * ħ * c) 1 = -α ^ 2 * m * c ^ 2 := by
   have hτ : IsUnit (u * c ^ 2 * ħ ^ 2) :=
-    ((isUnit_of_mul_eq_one u _ hu).mul (hc.pow 2)).mul (hħ.pow 2)
+    ((IsUnit.of_mul_eq_one (a := u) _ hu).mul (hc.pow 2)).mul (hħ.pow 2)
   have hκ : IsUnit (α * ħ * c) := (hα.mul hħ).mul hc
   have h := bohr_physical_reading (bohrScaleHypotheses_of_dirac m c ħ α u hħ hu) h2 hτ hκ
   exact ⟨h.2, h.1⟩

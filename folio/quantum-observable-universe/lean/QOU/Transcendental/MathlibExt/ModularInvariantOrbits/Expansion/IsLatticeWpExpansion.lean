@@ -49,7 +49,7 @@ theorem IsLattice.wp_expansion (h : IsLattice ω) :
     rw [h2] at h1
     linear_combination -h1
   rw [e]
-  refine (Asymptotics.IsBigO.sum fun g hg => ?_).add ?_
+  refine .add (.fun_sum fun g hg => ?_) ?_
   · have hw : ω g ≠ 0 := fun e => h0 (h.inj (e.trans (map_zero ω).symm) ▸ hg)
     have hc : ContinuousAt (fun z => (6 * ω g - 5 * z) / ((z - ω g) ^ 2 * (ω g) ^ 6)) 0 := by
       have : ((0 : ℂ) - ω g) ^ 2 * (ω g) ^ 6 ≠ 0 := by simp [hw]

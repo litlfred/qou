@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-closure-winding-weight",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closure-winding-weight",
+  "kind": "proposition",
+  "title": "The torus weight of a closed braid",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-fermion-boson-knot-link",
+    "papers/meqou-foundations/blocks/def-weight-decomposition"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-closure-winding-weight"
+  ],
+  "tags": [
+    "torus-weight",
+    "winding",
+    "torus-knot",
+    "closed-braid"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.ClosureReebWeight.closure_winding_weight",
+  "text": "closure-winding-weight.md",
+  "provenance": "authored"
+}

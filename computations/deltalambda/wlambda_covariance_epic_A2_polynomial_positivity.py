@@ -48,7 +48,6 @@ nothing wired; no c_k; L2 unchanged (2/7).
 """
 from __future__ import annotations
 
-import math
 import sys
 from fractions import Fraction as Fr
 from pathlib import Path
@@ -57,8 +56,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent / "substrate"))
+import _path_bridge  # noqa: E402,F401
+import mpmath as mp  # noqa: E402
 
 NMAX = 15
+
+
+def _fact(n: int) -> int:
+    r = 1
+    for i in range(2, n + 1):
+        r *= i
+    return r
 
 
 def partitions_of(n, m=None):
@@ -84,7 +92,7 @@ def dim(l):
     d = 1
     for h in hooks(l):
         d *= h
-    return math.factorial(sum(l)) // d
+    return _fact(sum(l)) // d
 
 
 def C2(l):
@@ -94,7 +102,7 @@ def C2(l):
 def nu_measure(n):
     """ν_v = Cov_Planch(N_v, ω₃), v = 1..n, exact Fraction (E[ω₃]=0 ⟹ Cov = E[N_v ω₃])."""
     Ck2 = n * (n - 1) // 2
-    fact = math.factorial(n)
+    fact = _fact(n)
     data = [(dim(l), hooks(l), C2(l) - Ck2) for l in partitions_of(n)]
     nu = []
     for v in range(1, n + 1):
@@ -136,8 +144,11 @@ def poly_R_coeffs(nu):
     return R, rem
 
 
-def R_eval(R, x):
-    return sum(float(c) * x ** j for j, c in enumerate(R))
+def R_eval(R_mp, x):
+    acc = mp.mpf(0)
+    for c in reversed(R_mp):
+        acc = acc * x + c
+    return acc
 
 
 def main() -> int:
@@ -163,20 +174,25 @@ def main() -> int:
     print("Reduction: A2 ⟸ R(x) ≥ 0 on (0,1), where P(x)=Σ ν_v x^v = x(x−1)R(x):")
     print(" n | P(0)=P(1)=0? | deg R | min R on (0,1) grid | R>0 there? | #real roots in [0,∞)")
     poly_ok = True
-    grid = [0.001 * i for i in range(1, 1000)]
-    for n in range(3, NMAX + 1):
-        nu = nu_measure(n)
-        R, rem = poly_R_coeffs(nu)
-        p0p1 = (sum(nu) == 0)  # P(1)=0 (P(0)=0 by construction, no x^0 term)
-        Rvals = [R_eval(R, x) for x in grid]
-        minR = min(Rvals)
-        rpos = (minR >= -1e-9)
-        # count real roots in [0,∞): sign changes of R on a fine nonneg grid (0,∞) → use (0,50]
-        wide = [0.01 * i for i in range(1, 5001)]
-        wv = [R_eval(R, x) for x in wide]
-        nroots = sum(1 for a, b in zip(wv, wv[1:]) if a * b < 0)
-        poly_ok &= (p0p1 and rpos and nroots == 0)
-        print(f"{n:2d} | {p0p1!s:12} | {len(R) - 1:5} | {minR:+.4e} | {rpos!s:10} | {nroots}")
+    with mp.workdps(25):
+        step_unit = mp.mpf("0.001")
+        step_wide = mp.mpf("0.01")
+        neg_tol = -mp.mpf("1e-9")
+        grid = [step_unit * i for i in range(1, 1000)]
+        wide = [step_wide * i for i in range(1, 5001)]
+        for n in range(3, NMAX + 1):
+            nu = nu_measure(n)
+            R, rem = poly_R_coeffs(nu)
+            R_mp = [mp.mpf(c.numerator) / mp.mpf(c.denominator) for c in R]
+            p0p1 = (sum(nu) == 0)  # P(1)=0 (P(0)=0 by construction, no x^0 term)
+            Rvals = [R_eval(R_mp, x) for x in grid]
+            minR = min(Rvals)
+            rpos = (minR >= neg_tol)
+            # count real roots in [0,∞): sign changes of R on a fine nonneg grid (0,∞) → use (0,50]
+            wv = [R_eval(R_mp, x) for x in wide]
+            nroots = sum(1 for a, b in zip(wv, wv[1:]) if a * b < 0)
+            poly_ok &= (p0p1 and rpos and nroots == 0)
+            print(f"{n:2d} | {p0p1!s:12} | {len(R) - 1:5} | {mp.nstr(minR, 5):>11} | {rpos!s:10} | {nroots}")
     print(f"   R ≥ 0 on (0,1) AND no positive real root (R>0 on [0,∞)) all n≤{NMAX}: {poly_ok}\n")
 
     # ---- three FALSE certificates (why the easy proofs fail) ----
@@ -252,7 +268,10 @@ def main() -> int:
                     "negative) verified n<=15; moment tower M_1..M_8>0, M_2=|C3|; three easy-proof "
                     "certificates (single-crossing nu / cumulative S_v<=0 / R nonneg coeffs) all FALSE. "
                     "Sharpening, not a proof. No fit; no c_k."))
-        out = w.save()
+        out = w.save({
+            "q0Anchor": "independent",
+            "q0AnchorReason": "exact S_n Plancherel hook-covariance quotient polynomial positivity test; never reads q0",
+        })
         print(f"\nWitness: {out}")
     except ImportError as e:
         print(f"\n(witness skipped — witness_base unavailable: {e})")

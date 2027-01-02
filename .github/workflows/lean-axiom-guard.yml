@@ -42,9 +42,15 @@ jobs:
   axiom-guard:
     runs-on: ubuntu-latest
     steps:
+      # Shallow checkout, then main's own history only. `fetch-depth: 0` fetched
+      # every branch (thousands): 24 min of checkout on 2026-12-31 15:46Z, and the
+      # job died in the next step. The freshness gate still needs each file's
+      # commit time (scripts/lean_freshness.py), which main's history gives.
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 1
+      - name: Fetch main's history (commit times for the freshness gate)
+        run: git fetch --unshallow --no-tags origin "+refs/heads/${{ github.ref_name }}:refs/remotes/origin/${{ github.ref_name }}"
 
       - name: Install elan
         run: |
@@ -73,7 +79,13 @@ jobs:
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           ./scripts/lean-cache-restore.sh \
-            || echo "cache restore unavailable — the guard step will neutral-skip"
+            || echo "cache restore unavailable — trying Mathlib cloud cache fallback"
+          mathlib_oleans=$(find .lake/packages/mathlib folio/quantum-observable-universe/lean/.lake/packages/mathlib -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
+          if [ "${mathlib_oleans:-0}" -lt 2000 ]; then
+            echo "mathlib oleans (${mathlib_oleans:-0}) < 2000 — fetching Mathlib cache via lake exe cache get"
+            (cd folio/quantum-observable-universe/lean && lake exe cache get) \
+              || echo "::warning::lake exe cache get failed — the guard step will neutral-skip"
+          fi
 
       - name: Decide whether the environment is warm enough to gate on
         id: warm
@@ -83,7 +95,7 @@ jobs:
             echo "warm=no" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          mathlib_oleans=$(find .lake/packages/mathlib -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
+          mathlib_oleans=$(find .lake/packages/mathlib folio/quantum-observable-universe/lean/.lake/packages/mathlib -name '*.olean' 2>/dev/null | wc -l | tr -d ' ')
           if [ "${mathlib_oleans:-0}" -lt 2000 ]; then
             echo "::warning::olean cache unavailable (${mathlib_oleans:-0} mathlib oleans) — axiom guard neutral-skipped"
             echo "warm=no" >> "$GITHUB_OUTPUT"
@@ -93,7 +105,12 @@ jobs:
 
       - name: Build the registry's modules (NOT the QOU root)
         if: steps.warm.outputs.warm == 'yes'
-        working-directory: folio/quantum-observable-universe/lean
+        # From the REPO ROOT, not folio/quantum-observable-universe/lean. The cache
+        # restore puts Mathlib and MathlibContrib under the root .lake/packages, and
+        # lean-direct-env.sh (the guard step) reads them there. Building inside the
+        # paper folder used that folder's own, empty workspace: run 53280391949
+        # (2027-01-02) compiled 3,709 Mathlib modules from source in 66 min, then the
+        # guard could not find MathlibContrib oleans under the root packages.
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           # --print-modules keeps the prerequisite list in ONE place (the

@@ -1,0 +1,338 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T18:18:48.654859+00:00",
+  "commitSha": "1b07e8f45d92c5c070d1d987c7072234a3dcee38",
+  "assertions": [
+    {
+      "name": "sympy_stage_t2_zero_defects",
+      "computed": "0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "0",
+      "source": "A4StarHorizonEntropyAndHawkingBoundsBridge.lean (18 exact SymPy identities)"
+    },
+    {
+      "name": "max_flint_384bit_vs_mpmath_115dps_rel_diff",
+      "computed": "8.121413879410077514476878578657739349835580319043505861139393027966325433245758316584e-115",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Independent python-flint arb (384-bit) vs mpmath (115-dps) cross-certification"
+    },
+    {
+      "name": "lqg_immirzi_dl_and_meissner_sum_residual",
+      "computed": "3.856258542349214452364420927091363255792039746720792025258909289521823675378158874087e-117",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-100",
+      "source": "Exact 240-term tail-certified Domagala-Lewandowski & Meissner Immirzi solutions"
+    },
+    {
+      "name": "gw150914_satisfies_hawking_area_law_and_efficiency_ceiling",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "GW150914 Kerr area ratio 1.557 > 1 and eta = 4.68% < Hawking ceiling 29.29%"
+    },
+    {
+      "name": "suq2_area_eigenvalue_lift_strictly_positive",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "SU_q(2) spectroscopic area-squared ratio ([3]_q^2 - 1)/([2]_q^2 - 1) > 8/3 at q_0"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 54,
+  "computation": "a4star-horizon-entropy-and-hawking-bounds",
+  "scriptFile": "standard_model/a4star_horizon_entropy_and_hawking_bounds_probe.py",
+  "scriptHash": "3959a70b12ec",
+  "scriptCommitSha": "1b07e8f45d92c5c070d1d987c7072234a3dcee38",
+  "precisionMetadata": {
+    "compute_dps": 115,
+    "output_dps": 85,
+    "guard_digits": 30,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/a4star_horizon_entropy_and_hawking_bounds_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/a4star_horizon_entropy_and_hawking_bounds_probe.py"
+  },
+  "description": "Discrete A_4* Voronoi 2-face horizon entropy (Bekenstein-Hawking A/(4 l_Pl^2) punctured-face microstate census across QOU [2]_q, [3]_q, S_{cell,4}, hbar_{q_0}^2, and Barbero-Immirzi matching), logarithmic area corrections (-3/2 vs -1/2), Kerr-Newman Smarr/Christodoulou/First-Law algebra, Hawking binary merger ceiling vs GW150914, and Hawking temperature / photon-sphere graybody spectrum.",
+  "q0Anchor": "proton",
+  "q0AnchorReason": "Standard QOU proton-mass-ratio anchor m_p/m_e (CODATA 2022).",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "selected": "none",
+  "fitted_parameters": 0,
+  "fake_retirements": 0,
+  "f26_verdict": "OPEN",
+  "policy": {
+    "selected": "none",
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "uses_float64": false,
+    "flint_prec_bits": 384,
+    "mpmath_work_dps": 115,
+    "output_dps": 85
+  },
+  "leanModule": "QOU.Gravity.A4StarHorizonEntropyAndHawkingBoundsBridge",
+  "sympy_exact_verification": {
+    "identities_checked": 18,
+    "defect_count": 0,
+    "defects": {}
+  },
+  "a4star_voronoi_horizon_geometry_85dps": {
+    "A_I_star_hex_85dps": "0.2078460969082652752232935609807046840331366304572456753666968375342319620290560044497",
+    "A_II_star_sq_85dps": "0.08000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "A_patch_2hex_3sq_85dps": "0.6556921938165305504465871219614093680662732609144913507333936750684639240581120088995",
+    "A_mean_voronoi_face_85dps": "0.1311384387633061100893174243922818736132546521828982701466787350136927848116224017799",
+    "l_cell_over_a_5_pow_minus1_8_85dps": "0.8177654339579425045748902614641540411461507214940135918036228746425935281458049702941",
+    "A_I_star_over_A_II_star_short": "2.59807621135",
+    "suq2_area_sq_ratio_85dps": "2.715159387161698806104855538915546946027176327780076864828717434660047035723009207914",
+    "suq2_area_sq_lift_above_8_3_pct_short": "1.81847701856"
+  },
+  "barbero_immirzi_census_85dps": [
+    {
+      "arm_id": "BI1_LQG_classical_SU2_j_half",
+      "formula": "ln(2) / (pi * sqrt(3))",
+      "gamma_85dps": "0.1273840231409480328676041665067666694840927061858415102173209611301435695221540752856",
+      "gamma_short": "0.127384023141",
+      "shift_vs_classical_j_half_pct": "0"
+    },
+    {
+      "arm_id": "BI2_LQG_classical_SU2_j_one",
+      "formula": "ln(3) / (2 * pi * sqrt(2))",
+      "gamma_85dps": "0.1236373210773249653348190880996429849246735821862734305871493372600830437551356131966",
+      "gamma_short": "0.123637321077",
+      "shift_vs_classical_j_half_pct": "-2.94126529469"
+    },
+    {
+      "arm_id": "BI3_Meissner_DomagalaLewandowski_2004",
+      "formula": "2 * sum_{k>=1} exp(-pi * gamma * sqrt(k(k+2))) = 1",
+      "gamma_85dps": "0.2375329579659206643583771469602444938725469604717132699426851705982821207388383481280",
+      "gamma_short": "0.237532957966",
+      "shift_vs_classical_j_half_pct": "86.4699764609"
+    },
+    {
+      "arm_id": "BI4_GhoshMitra_2005_full_2j_plus_1",
+      "formula": "sum_{k>=1} (k+1) exp(-pi * gamma * sqrt(k(k+2))) = 1",
+      "gamma_85dps": "0.2740668582328299962167636786174782411741536732875587155193835114746219773062265929044",
+      "gamma_short": "0.274066858233",
+      "shift_vs_classical_j_half_pct": "115.150103973"
+    },
+    {
+      "arm_id": "BI5_QOU_SUq2_j_half_q2",
+      "formula": "ln([2]_{q_0}) / (pi * sqrt([2]_{q_0}^2 - 1))",
+      "gamma_85dps": "0.1274575079460636109442154994033987607854119816846902781982415686365454097104736858175",
+      "gamma_short": "0.127457507946",
+      "shift_vs_classical_j_half_pct": "0.0576876152155"
+    },
+    {
+      "arm_id": "BI6_QOU_SUq2_j_one_q3",
+      "formula": "ln([3]_{q_0}) / (pi * sqrt([3]_{q_0}^2 - 1))",
+      "gamma_85dps": "0.1232468662210034783170742145909510482657524940397837331108941726469594100193051039012",
+      "gamma_short": "0.123246866221",
+      "shift_vs_classical_j_one_pct": "-0.315806629357"
+    }
+  ],
+  "a4star_voronoi_microstate_census_85dps": [
+    {
+      "arm_id": "V1_A4star_2to3_uniform_q2",
+      "description": "2:3 bulk Voronoi faces (20 hex + 30 sq), uniform spin-1/2 [2]_{q_0} puncture",
+      "entropy_per_unit_a2_short": "5.32704851058",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "21.3081940423",
+      "required_a_over_lPl_85dps": "4.616079943234268249935599745454448209348879770462106360373288366341425181628949203377",
+      "required_a_over_lPl_short": "4.61607994323",
+      "required_l_cell_over_lPl_85dps": "3.774870617963525977986490139412638698852027852078048630534265807933947192937302511344",
+      "required_l_cell_over_lPl_short": "3.77487061796"
+    },
+    {
+      "arm_id": "V2_A4star_2to3_orbit_q3_hex_q2_sq",
+      "description": "2:3 bulk Voronoi faces, orbit-matched [3]_{q_0} on hexagons & [2]_{q_0} on squares",
+      "entropy_per_unit_a2_short": "6.59134629976",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "26.3653851990",
+      "required_a_over_lPl_85dps": "5.134723478341179083185000564937131769763583988816794125002022301564959300510828738272",
+      "required_a_over_lPl_short": "5.13472347834",
+      "required_l_cell_over_lPl_85dps": "4.198999373519710303832966386359412858716107653610574629530558637352042885015236484579",
+      "required_l_cell_over_lPl_short": "4.19899937352"
+    },
+    {
+      "arm_id": "V3_A4star_2to3_classical_3_hex_2_sq",
+      "description": "Classical q=1 2:3 Voronoi faces with d_I = 3 (hexagons) & d_II = 2 (squares)",
+      "entropy_per_unit_a2_short": "6.52236851277",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "26.0894740511",
+      "required_a_over_lPl_85dps": "5.107785630884287270732632590193932182333445775103847409636352968013270876258974765993",
+      "required_a_over_lPl_short": "5.10778563088",
+      "required_l_cell_over_lPl_85dps": "4.176970533004232312927989616572713394774570181310106143747962914962506937424146493995",
+      "required_l_cell_over_lPl_short": "4.17697053300"
+    },
+    {
+      "arm_id": "V4_A4star_pure_hex_q3",
+      "description": "Pure Orbit-I hexagon slice with spin-1 [3]_{q_0} punctures",
+      "entropy_per_unit_a2_short": "5.35528901895",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "21.4211560758",
+      "required_a_over_lPl_85dps": "4.628299479917770121080466717913569488134712066375046084529718268948595187230855939905",
+      "required_a_over_lPl_short": "4.62829947992",
+      "required_l_cell_over_lPl_85dps": "3.784863332682274883174921015445219512971269357483331893578901745380157064537197732564",
+      "required_l_cell_over_lPl_short": "3.78486333268"
+    },
+    {
+      "arm_id": "V5_A4star_pure_sq_q2",
+      "description": "Pure Orbit-II square slice with spin-1/2 [2]_{q_0} punctures",
+      "entropy_per_unit_a2_short": "8.73226031118",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "34.9290412447",
+      "required_a_over_lPl_85dps": "5.910079630995566696021571483108005856138045532929460214813068052593578098448526057358",
+      "required_a_over_lPl_short": "5.91007963100",
+      "required_l_cell_over_lPl_85dps": "4.833058834167086304205396179247193991195633774039944190163707284486094464154997148924",
+      "required_l_cell_over_lPl_short": "4.83305883417"
+    },
+    {
+      "arm_id": "V6_A4star_2to3_aether_S_cell4_per_face",
+      "description": "2:3 Voronoi faces carrying QOU S_{cell,4}(q_0) = 0.0088445 nats per face",
+      "entropy_per_unit_a2_short": "0.0674438620519",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "0.269775448208",
+      "required_a_over_lPl_85dps": "0.5193991222631739004238930624709652804118829191013270817176315569699617391170545247728",
+      "required_a_over_lPl_short": "0.519399122263",
+      "required_l_cell_over_lPl_85dps": "0.4247466486149188406892282441389039100249504428486463428741033652739680969912882727014",
+      "required_l_cell_over_lPl_short": "0.424746648615"
+    },
+    {
+      "arm_id": "V7_A4star_2to3_aether_hbar_q0_sq_per_face",
+      "description": "2:3 Voronoi faces carrying QOU hbar_{q_0}^2 = 0.0098172 nats per face",
+      "entropy_per_unit_a2_short": "0.0748612424157",
+      "ratio_to_BH_quarter_at_a_eq_lPl_short": "0.299444969663",
+      "required_a_over_lPl_85dps": "0.5472156518802828905418284676063137939767060204944738725394874864848093648698156894646",
+      "required_a_over_lPl_short": "0.547215651880",
+      "required_l_cell_over_lPl_85dps": "0.4474940450284579342512094110045340801585936261378506482774610895019244517473622991174",
+      "required_l_cell_over_lPl_short": "0.447494045028"
+    }
+  ],
+  "gw150914_hawking_merger_audit": {
+    "M1_Msun": "35.6",
+    "M2_Msun": "30.6",
+    "Mf_Msun": "63.1",
+    "chi_f": "0.69",
+    "E_rad_Msun": "3.10000000000",
+    "eta_GW150914_pct_85dps": "4.682779456193353474320241691842900302114803625377643504531722054380664652567975830816",
+    "eta_GW150914_pct_short": "4.68277945619",
+    "hawking_ceiling_equal_mass_pct_85dps": "29.28932188134524755991556378951509607151640623115259634116601310046337607689464805748",
+    "hawking_ceiling_equal_mass_pct_short": "29.2893218813",
+    "hawking_ceiling_gw150914_unequal_schw_pct_short": "29.0879211749",
+    "area_ratio_Af_over_A1_plus_A2_schw_short": "1.80676764743",
+    "area_ratio_Af_over_A1_plus_A2_kerr_85dps": "1.557261497470049204547972077987067588965277268139522681780599988367729161187332730478",
+    "area_ratio_Af_over_A1_plus_A2_kerr_short": "1.55726149747",
+    "M_irr_final_Msun_short": "58.5812965647",
+    "E_rot_final_Msun_short": "4.51870343527",
+    "T_K_over_T_H_remnant_short": "0.839778900096"
+  },
+  "hawking_graybody_and_log_correction_benchmarks": [
+    {
+      "benchmark": "Planck_10_MPl",
+      "description": "Planck-scale 10 M_Pl Schwarzschild",
+      "mass_kg_short": "2.17643434272e-7",
+      "chi": "0.0",
+      "A_H_over_lPl2_short": "5026.54824574",
+      "S_BH_85dps": "1256.637061435917295385057353311801153678867759750042328389977836923126562514483599451",
+      "S_BH_short": "1256.63706144",
+      "log_corr_SU2_minus_3_2_short": "-12.7837331911",
+      "log_corr_U1_minus_1_2_short": "-4.26124439704",
+      "rel_log_corr_SU2_over_SBH_short": "-0.0101729716427",
+      "T_Hawking_K_85dps": "563720506754126165661402301575.2802936562222671813080557820787042652978464504040458712",
+      "T_Hawking_K_short": "5.63720506754e+29",
+      "P_graybody_geo_1boson_W_short": "5.07528547413e+46"
+    },
+    {
+      "benchmark": "PBH_5e11kg",
+      "description": "Primordial BH evaporation benchmark (5e11 kg)",
+      "mass_kg_short": "500000000000.",
+      "chi": "0.0",
+      "A_H_over_lPl2_short": "2.65288682970e+40",
+      "S_BH_85dps": "6632217074240857992311699934953267461939.271021818001991154746522346821322526419738193",
+      "S_BH_short": "6.63221707424e+39",
+      "log_corr_SU2_minus_3_2_short": "-139.618578205",
+      "log_corr_U1_minus_1_2_short": "-46.5395260683",
+      "rel_log_corr_SU2_over_SBH_short": "-2.10515694287e-38",
+      "T_Hawking_K_85dps": "245380134118.8034164199166772216299041890033953917910647416029501309540083810735349192",
+      "T_Hawking_K_short": "245380134119.",
+      "P_graybody_geo_1boson_W_short": "9616379790.90"
+    },
+    {
+      "benchmark": "GW150914_remnant",
+      "description": "LIGO/Virgo GW150914 Kerr remnant (63.1 M_sun, chi=0.69)",
+      "mass_kg_short": "1.25468662841e+32",
+      "chi": "0.690000000000",
+      "A_H_over_lPl2_short": "1.43982097137e+81",
+      "S_BH_85dps": "359955242841786351030807831494758462320485573062318244585297020044110681134116938.5474",
+      "S_BH_short": "3.59955242842e+80",
+      "log_corr_SU2_minus_3_2_short": "-280.310866969",
+      "log_corr_U1_minus_1_2_short": "-93.4369556565",
+      "rel_log_corr_SU2_over_SBH_short": "-7.78738114096e-79",
+      "T_Hawking_K_85dps": "8.211813789583769286676171909640759993812175673698046936663101300882948548645515136146e-10",
+      "T_Hawking_K_short": "8.21181378958e-10",
+      "P_graybody_geo_1boson_W_short": "7.59522966763e-32"
+    },
+    {
+      "benchmark": "EHT_M87_star",
+      "description": "EHT M87* supermassive BH (6.5e9 M_sun)",
+      "mass_kg_short": "1.29246641595e+40",
+      "chi": "0.0",
+      "A_H_over_lPl2_short": "1.77262654686e+97",
+      "S_BH_85dps": "4.431566367151704606688788421062927344483698912647557975034342962827011846202861511591e+96",
+      "S_BH_short": "4.43156636715e+96",
+      "log_corr_SU2_minus_3_2_short": "-335.884824588",
+      "log_corr_U1_minus_1_2_short": "-111.961608196",
+      "rel_log_corr_SU2_over_SBH_short": "-7.57937028942e-95",
+      "T_Hawking_K_85dps": "9.492708324561502716303529175737606173332735637717801467274661203629014258415233916573e-18",
+      "T_Hawking_K_short": "9.49270832456e-18",
+      "P_graybody_geo_1boson_W_short": "1.43917326195e-47"
+    }
+  ],
+  "cross_engine_max_rel_diff_85dps": "8.121413879410077514476878578657739349835580319043505861139393027966325433245758316584e-115",
+  "max_immirzi_sum_res_85dps": "3.856258542349214452364420927091363255792039746720792025258909289521823675378158874087e-117",
+  "comparison_boundary_experimental": {
+    "role": "experimental_comparison_target_only",
+    "note": "Published CODATA 2022 constants, IAU 2015 nominal solar mass parameter GM_sun, LIGO/Virgo GW150914 (GWTC-1) black-hole merger parameters, and EHT M87* mass isolated strictly for post-derivation comparison.",
+    "datasets": {
+      "codata_2022": {
+        "citation": "E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor (CODATA 2022), Rev. Mod. Phys. 97 (2025) 025002",
+        "newton_G_m3_kg_s2": "6.67430e-11",
+        "si2019_h_J_s": "6.62607015e-34",
+        "si2019_c_m_s": "299792458",
+        "si2019_kB_J_K": "1.380649e-23",
+        "si2019_e_C": "1.602176634e-19",
+        "iau2015_GM_sun_m3_s2": "1.3271244e20"
+      },
+      "ligo_virgo_gw150914": {
+        "citation": "B. P. Abbott et al. (LIGO Scientific & Virgo Collaborations), Phys. Rev. Lett. 116, 061102 (2016) & GWTC-1 Phys. Rev. X 9, 031040 (2019)",
+        "M1_Msun": "35.6",
+        "M2_Msun": "30.6",
+        "Mf_Msun": "63.1",
+        "chi_f": "0.69"
+      },
+      "eht_m87_star": {
+        "citation": "Event Horizon Telescope Collaboration, Astrophys. J. Lett. 875, L1 (2019)",
+        "M_Msun": "6.5e9"
+      },
+      "pbh_evaporation_reference": {
+        "citation": "S. W. Hawking (1975); D. N. Page, Phys. Rev. D 13, 198 (1976)",
+        "M_kg": "5.0e11",
+        "page1976_alpha_photon_spin1": "3.3638e-5",
+        "page1976_alpha_neutrino_2comp_spin1_2": "8.188e-5",
+        "page1976_alpha_graviton_spin2": "3.85e-6"
+      }
+    }
+  }
+}

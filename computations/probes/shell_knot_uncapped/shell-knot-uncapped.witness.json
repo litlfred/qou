@@ -1,4 +1,5 @@
 {
+ "scriptFile": "shell_knot_uncapped_probe.py",
  "R1": {
   "closure_hits": 1,
   "control_hits": 2,

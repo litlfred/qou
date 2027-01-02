@@ -33,7 +33,7 @@ theorem polyKZ_split (mon : Num n (k + 1) D) (hg : IsGl (polyX (R := ℂ) mon)) 
   have h4 := glR_fourT (n := m + 1) hg
   refine ⟨?_, fun a g => Commute.symm (genFundOf_mem_fin (LinearMap.intertwined (degS mon a g)) h4 h4 (fun b c _ => (commute_glR_degS mon b c a g).symm.eq) κ j)⟩
   rw [polyKZ, kzBraidRepOf_σ, map_mul, endOf_perm]
-  exact congrArg _ (halfTurnEnd_map (endOf ℂ D (m + 1) : MatN D m →ₐ[ℂ] Module.End ℂ (Tensor ℂ D (m + 1)))
+  exact congrArg _ (halfTurnEnd_map ((endOf ℂ D (m + 1)).toAlgHom : MatN D m →ₐ[ℂ] Module.End ℂ (Tensor ℂ D (m + 1)))
     (fun a b => ((endOf ℂ D (m + 1)).apply_symm_apply _).symm) (glRes_fourT hg) h4 κ j).symm
 
 end KZHolonomy

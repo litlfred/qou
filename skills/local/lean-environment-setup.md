@@ -752,6 +752,26 @@ scripts/lean-overlay-env.sh selftest                                  # invarian
 `LEAN_EXTRA_ROOTS` (colon-separated) prepends further read-only olean roots,
 e.g. a session-local overlay left by an earlier build.
 
+> **🟥 Lean `v4.35.0` 5-artifact overlay rule (`2026-12-30`).** Under Lean `v4.35.0`'s
+> module system, every compiled module produces **five** sibling artifacts in
+> `.lake/build/lib/lean/`: `<Mod>.olean`, `<Mod>.olean.server`,
+> `<Mod>.olean.private`, `<Mod>.ir`, and `<Mod>.ir.sig`. Because
+> [`scripts/lean-overlay-env.sh`](../../scripts/lean-overlay-env.sh) (`farm_init` and
+> `build`, written for `v4.24.0`) currently links and unlinks only `*.olean`, any
+> `v4.35.0` symlink-farm overlay (`/tmp/lean-ovl-*`, reaped with
+> `trap 'rm -rf "$OVL"' EXIT INT TERM`) **must**:
+> 1. Symlink all **five** extensions (`*.olean`, `*.olean.server`, `*.olean.private`,
+>    `*.ir`, `*.ir.sig`) from every `LEAN_PATH` root during farm initialization so
+>    downstream `import`s resolve server, private, and IR module data; and
+> 2. Unlink all **five** sibling paths (`rm -f "$out" "${out}.server" "${out}.private" "${out%.olean}.ir" "${out%.olean}.ir.sig"`)
+>    before invoking `lean -o "$out"`, so `lean` never writes auxiliary `.olean.*` or
+>    `.ir*` artifacts through unbroken symlinks into the shared `.lake` cache.
+>
+> Note also that post-`#21664` (`2026-12-30`), the shared `7 + 1` `[[lean_lib]]` Lake
+> workspace remains at `folio/quantum-observable-universe/lean/`, while MEQOU
+> content-block sibling `.lean` files live under
+> `folio/meqou-{foundations,geometry-and-mass,standard-model,empirics,annexes}/<chapter>/`.
+
 ### ProofWidgets `widgetJsAll` release-fetch block — build the JS from source (2026-07-18)
 
 When the **full** `lake build` path is genuinely needed (e.g. verifying a

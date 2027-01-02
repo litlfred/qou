@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T06:44:15.845760+00:00",
-  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "computedAt": "2027-01-02T00:41:08.713650+00:00",
+  "commitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "durationMs": 0,
   "computation": "canonical-lepton-braid-words",
   "scriptFile": "canonical_lepton_braid_words.py",
-  "scriptHash": "9321e8226a11",
-  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "scriptHash": "db54560e273c",
+  "scriptCommitSha": "8953f4eb6bdccf9e43f8bf404ca2dc81932369c8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -110,7 +110,7 @@
     "Apply Li_2^q canonical mass tower; check m_μ/m_e against CODATA 206.77",
     "Same for tau; check m_τ/m_e against CODATA 3477.23"
   ],
-  "timestamp": "2026-12-16T06:44:15+00:00",
+  "timestamp": "2027-01-02T00:41:08+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

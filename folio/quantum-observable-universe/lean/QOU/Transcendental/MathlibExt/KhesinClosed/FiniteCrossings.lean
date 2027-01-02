@@ -55,7 +55,7 @@ theorem exists_mcross (hI : ∀ x : M, extChartAt I x x ∈ interior (range I)) 
     exact hq (congrArg k hqK.2)
   have hfin : K.Finite := by
     refine hK.finite ?_
-    refine discreteTopology_subtype_iff.2 fun p hp => ?_
+    refine isDiscrete_iff_discreteTopology.2 <| discreteTopology_subtype_iff.2 fun p hp => ?_
     rw [← disjoint_iff, disjoint_principal_right, mem_nhdsWithin_iff_eventually]
     filter_upwards [hiso p hp] with q hq hne hqK using hne (hq hqK)
   refine ⟨hfin.toFinset, ⟨fun w hw t ht => ?_, fun p hp => ?_, fun p hp => ?_, fun p hp => ?_⟩⟩

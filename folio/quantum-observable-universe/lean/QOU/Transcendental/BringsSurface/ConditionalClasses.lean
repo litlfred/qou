@@ -57,7 +57,7 @@
   Ref: [leitner2026]
     - conj:q-aubin-lions
     - conj:ns-counterexample
-    - conj:critical-exponent
+    - conj:regularity-breakdown, Part A
     - def:blowup-yekutieli   (NOT `conj:` — no such label is declared by any
                                content block; the live one is a proposition in
                                `lifting-and-descent/`. Bean `qou-88nf`.)
@@ -144,7 +144,7 @@ class NSCounterexample (vorticitySup : ℝ → ℝ) : Prop where
     ∃ T : ℝ, 0 ≤ T ∧ ∀ M : ℝ, ∀ t₀ : ℝ, t₀ < T →
       ∃ t : ℝ, t₀ < t ∧ t < T ∧ M < vorticitySup t
 
-/-- **§3b-cond hypothesis class** for `conj:critical-exponent`.
+/-- **§3b-cond hypothesis class** for Part A of `conj:regularity-breakdown`.
 
     Enstrophy diverges as `q → 1⁺` with a positive exponent `α`. Both the
     enstrophy function and the exponent are class **parameters** (`Prop`
@@ -202,7 +202,7 @@ class NSCounterexample (vorticitySup : ℝ → ℝ) : Prop where
     nothing and every `[CriticalExponent]`-conditional theorem was vacuous in
     its critical-exponent leg. Beans `qou-93hu` (the vacuity) and `qou-4670`
     (the boxed value). -/
--- Ref: [leitner2026] conj:critical-exponent
+-- Ref: [leitner2026] conj:regularity-breakdown, Part A
 class CriticalExponent (enstrophy : ℝ → ℝ) (α : ℝ) : Prop where
   /-- The exponent is positive: a genuine divergence, not a bounded
       oscillation. Mirrors upstream `criticalExponent_pos`. -/

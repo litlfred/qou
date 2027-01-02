@@ -20,6 +20,12 @@ needs additional categorical structure.
 Status: EXPLORATORY.
 """
 
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
 for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
     if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
@@ -86,7 +92,7 @@ def scan_level(k: int) -> dict:
     for N in range(2, N_max + 1):
         # Magnitudes stay mpf: the ratios and the deviations from the PDG
         # values are computed from them, and truncating here put a binary64
-        # round-trip (`float(mag)` then `mpf(str(...))`) inside a comparison
+        # round-trip (`_df(mag)` then `mpf(str(...))`) inside a comparison
         # against experiment. `_mp` is working state, dropped before the
         # witness is written -- the string fields carry the same numbers.
         exact = {}
@@ -137,8 +143,8 @@ def scan_level(k: int) -> dict:
 def main():
     print("RT level scan: cross-particle W:Z:H ratios at root-of-unity q")
     print(f"Testing levels k ∈ {{4, 6, 9, 12, 16, 20}}")
-    print(f"50-dps mpmath; SM ratios: W/Z = {float(RATIO_W_Z_EXP):.4f}, "
-          f"Z/H = {float(RATIO_Z_H_EXP):.4f}, W/H = {float(RATIO_W_H_EXP):.4f}")
+    print(f"50-dps mpmath; SM ratios: W/Z = {_df(RATIO_W_Z_EXP):.4f}, "
+          f"Z/H = {_df(RATIO_Z_H_EXP):.4f}, W/H = {_df(RATIO_W_H_EXP):.4f}")
     print("=" * 80)
 
     k_values = [4, 6, 9, 12, 16, 20]
@@ -148,12 +154,12 @@ def main():
             r = scan_level(k)
             results.append(r)
             print(f"\nLevel k = {k}  (q = {r['q_root_of_unity']}, N_max = {r['N_max_at_this_level']})")
-            print(f"  Best N: {r['best_N']}, total |dev| = {float(r['_best_dev_mp']):.2f}%")
+            print(f"  Best N: {r['best_N']}, total |dev| = {_df(r['_best_dev_mp']):.2f}%")
             if r["best_N_data"]:
                 ratios = r["best_N_data"]["_mp"]["ratios"]
-                print(f"    W/Z = {float(ratios['W_over_Z']):.4f}  (exp {float(RATIO_W_Z_EXP):.4f})")
-                print(f"    Z/H = {float(ratios['Z_over_H']):.4f}  (exp {float(RATIO_Z_H_EXP):.4f})")
-                print(f"    W/H = {float(ratios['W_over_H']):.4f}  (exp {float(RATIO_W_H_EXP):.4f})")
+                print(f"    W/Z = {_df(ratios['W_over_Z']):.4f}  (exp {_df(RATIO_W_Z_EXP):.4f})")
+                print(f"    Z/H = {_df(ratios['Z_over_H']):.4f}  (exp {_df(RATIO_Z_H_EXP):.4f})")
+                print(f"    W/H = {_df(ratios['W_over_H']):.4f}  (exp {_df(RATIO_W_H_EXP):.4f})")
         except Exception as e:
             print(f"\nLevel k = {k}: FAILED ({e})")
             results.append({"k": k, "error": str(e)})
@@ -167,7 +173,7 @@ def main():
         print("VERDICT")
         print("=" * 80)
         print(f"Best level: k = {best['k']}, N = {best['best_N']}")
-        print(f"  total |dev| across 3 ratios: {float(best_dev):.2f}%")
+        print(f"  total |dev| across 3 ratios: {_df(best_dev):.2f}%")
         if best_dev < 5:
             print("  → STRONG validation of RT-chain SM mapping at this level")
         elif best_dev < 20:

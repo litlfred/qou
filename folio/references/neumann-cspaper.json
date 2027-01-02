@@ -9,7 +9,7 @@
     "pages": 29,
     "sections": 7
   },
-  "type": "article",
+  "type": "chapter",
   "title": "Combinatorics of triangulations and the Chern-Simons invariant for hyperbolic 3-manifolds",
   "author": [
     {
@@ -17,5 +17,19 @@
       "given": "Walter D."
     }
   ],
-  "note": "PDF library/cspaper/ - No year printed on the held copy."
+  "note": "PDF library/cspaper/ - No year printed on the held copy; published 1992, Bibliographic fields verified 2026-12-29 against zbMATH Zbl 0768.57006 and the DOI record.",
+  "container-title": "Topology '90 (Columbus, OH, 1990)",
+  "collection-title": "Ohio State University Mathematical Research Institute Publications",
+  "collection-number": 1,
+  "publisher": "de Gruyter",
+  "publisher-place": "Berlin",
+  "page": "243-272",
+  "issued": {
+    "date-parts": [
+      [
+        1992
+      ]
+    ]
+  },
+  "DOI": "10.1515/9783110857726.243"
 }

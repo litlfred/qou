@@ -1,6 +1,9 @@
 import MathlibExt.MugerCentre
 import QOU.Core.FlavouredObservableUniverseWitness
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -192,7 +195,7 @@ lemma piS_apply (u : Rˣ) (a b : ℤ) (x y z : Fin 3 → R) :
   have h : (piS (R := R) u a b).hom = fh (X := ((objS (R := R) u a b ⊗ objS u a b) ⊗ objS u a b).V)
       (Y := (objL (R := R) u a b).V) (evL1 ∘ₗ crossL.rTensor (Fin 3 → R)) := by
     simp only [piS, CartanCat.comp_hom, CartanCat.whiskerRight_hom, crossS, evS, mkHomTensorTo]
-    rw [fh_whiskerRight, fh_comp]
+    rfl
   rw [h]; rfl
 
 /-- **The volume tensor does not see the shift**: `π₃` on `W_λ` and on `W` have the same coefficient
@@ -203,7 +206,7 @@ lemma piS_eb (u : Rˣ) (a b : ℤ) (i j k : Fin 3) :
 
 lemma piS_epi (u : Rˣ) (a b : ℤ) : Epi (piS (R := R) u a b) where
   left_cancellation {Z} g h hgh := by
-    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
+    apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext; intro r
     have hr : (piS (R := R) u a b).hom.hom
         ((((show Fin 1 → R from r) 0 • eb 0 : Fin 3 → R) ⊗ₜ[R] eb 1) ⊗ₜ[R] eb 2) = r := by
       rw [piS_apply]
@@ -217,11 +220,11 @@ lemma piS_epi (u : Rˣ) (a b : ℤ) : Epi (piS (R := R) u a b) where
 lemma twist_objS (u : Rˣ) (a b : ℤ) :
     MathlibExt.BalancedCategory.twist (objS (R := R) u a b) =
       (((u ^ (2 + (a * a - b * b)) : Rˣ) : R)) • 𝟙 (objS u a b) := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   apply LinearMap.ext; intro x
   rw [pi_eq_sum_eb x]
   simp only [map_sum, map_smul, CartanCat.smul_hom, CartanCat.id_hom, ff_hom_smul,
-    ff_hom_id, LinearMap.smul_apply, LinearMap.id_apply]
+    ff_hom_id, ff_smul_apply, ff_id_apply, LinearMap.smul_apply, LinearMap.id_apply]
   apply Finset.sum_congr rfl; intro i _
   congr 1
   rw [twist_eb, quadForm, form_wtS, if_pos rfl]
@@ -231,7 +234,7 @@ lemma braidS_whiskerRight_apply (u : Rˣ) (a b : ℤ) (i j k : Fin 3) :
         ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) =
       (((u ^ lorentzForm (wtS a b i) (wtS a b j) : Rˣ) : R)) • ((eb j ⊗ₜ[R] eb i) ⊗ₜ[R] eb k) := by
   rw [CartanCat.whiskerRight_hom, CartanCat.braiding_hom_hom]
-  change ((braidRaw u (objS u a b) (objS u a b)).hom.rTensor (Fin 3 → R))
+  change ((braidRaw u (objS u a b) (objS u a b)).hom.hom.rTensor (Fin 3 → R))
     ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) = _
   rw [LinearMap.rTensor_tmul, braidRaw_eb_tmul]
   exact (TensorProduct.smul_tmul' _ _ _).symm
@@ -242,9 +245,9 @@ def cS (u : Rˣ) (a b : ℤ) : R := -((u ^ (-1 + (a * a - b * b)) : Rˣ) : R)
 /-- First crossing: `π₃` is antisymmetric with scalar `cS`. -/
 lemma piS_antisym₁ (u : Rˣ) (a b : ℤ) :
     (β_ (objS (R := R) u a b) (objS u a b)).hom ▷ objS u a b ≫ piS u a b = cS u a b • piS u a b := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul3; intro i j k
-  simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul,
+  simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul, ff_comp_apply, ff_smul_apply,
     LinearMap.comp_apply, LinearMap.smul_apply]
   erw [braidS_whiskerRight_apply, map_smul, piS_eb, piS_eb]
   funext l
@@ -261,10 +264,10 @@ lemma braidS2_apply (u : Rˣ) (a b : ℤ) (i j k : Fin 3) :
         (α_ (objS u a b) (objS u a b) (objS u a b)).inv).hom.hom ((eb i ⊗ₜ[R] eb j) ⊗ₜ[R] eb k) =
       (((u ^ lorentzForm (wtS a b j) (wtS a b k) : Rˣ) : R)) • ((eb i ⊗ₜ[R] eb k) ⊗ₜ[R] eb j) := by
   simp only [CartanCat.comp_hom, CartanCat.associator_hom_hom, CartanCat.associator_inv_hom,
-    CartanCat.whiskerLeft_hom, CartanCat.braiding_hom_hom, ff_hom_comp, LinearMap.comp_apply]
+    CartanCat.whiskerLeft_hom, CartanCat.braiding_hom_hom, ff_hom_comp, ff_comp_apply, LinearMap.comp_apply]
   rw [assoc_hom_eq, assoc_inv_eq]
   change (TensorProduct.assoc R (Fin 3 → R) (Fin 3 → R) (Fin 3 → R)).symm
-      (((braidRaw u (objS u a b) (objS u a b)).hom.lTensor (Fin 3 → R))
+      (((braidRaw u (objS u a b) (objS u a b)).hom.hom.lTensor (Fin 3 → R))
         (eb i ⊗ₜ[R] (eb j ⊗ₜ[R] eb k))) = _
   rw [LinearMap.lTensor_tmul, braidRaw_eb_tmul, TensorProduct.tmul_smul, LinearEquiv.map_smul]
   rfl
@@ -274,11 +277,11 @@ lemma piS_antisym₂ (u : Rˣ) (a b : ℤ) :
     (α_ (objS (R := R) u a b) (objS u a b) (objS u a b)).hom ≫
       objS u a b ◁ (β_ (objS u a b) (objS u a b)).hom ≫
       (α_ (objS u a b) (objS u a b) (objS u a b)).inv ≫ piS u a b = cS u a b • piS u a b := by
-  apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+  apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
   apply eq_of_eb_tmul3; intro i j k
   have h := braidS2_apply (R := R) u a b i j k
   simp only [← Category.assoc]
-  simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul,
+  simp only [CartanCat.comp_hom, CartanCat.smul_hom, ff_hom_comp, ff_hom_smul, ff_comp_apply, ff_smul_apply,
     LinearMap.comp_apply, LinearMap.smul_apply] at h ⊢
   erw [h, map_smul, piS_eb, piS_eb]
   funext l
@@ -298,7 +301,7 @@ lemma wtS_add_ne_zero (a b : ℤ) (i j : Fin 3) : wtS a b i + wtS a b j ≠ 0 :=
 /-- `Hom(𝟙, W_λ ⊗ W_λ) = 0`: `W_λ` is not self-dual. -/
 lemma unit_to_SS_subsingleton (u : Rˣ) (a b : ℤ) :
     Subsingleton (𝟙_ (CartanCat R u) ⟶ (objS (R := R) u a b ⊗ objS u a b)) := by
-  have h0 : ((objS (R := R) u a b ⊗ objS u a b).wtProj 0).hom = 0 := by
+  have h0 : ((objS (R := R) u a b ⊗ objS u a b).wtProj 0).hom.hom = 0 := by
     apply eq_of_eb_tmul; intro i j
     erw [tensorProj_eb_tmul, if_neg (wtS_add_ne_zero a b i j)]
     rfl
@@ -306,7 +309,7 @@ lemma unit_to_SS_subsingleton (u : Rˣ) (a b : ℤ) :
     intro f
     have h := f.comm 0
     rw [CartanCat.tensorUnit_wtProj, if_pos rfl, Category.id_comp] at h
-    apply ModuleCat.hom_ext
+    apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
     rw [h, ff_hom_comp, h0, LinearMap.zero_comp]
     rfl
   exact ⟨fun f g => CartanCat.Hom.ext (by rw [hz f, hz g])⟩
@@ -319,7 +322,7 @@ lemma mono_eb (u : Rˣ) (a b : ℤ) {κ : Type} [Fintype κ] [DecidableEq κ] (w
     (doubleBraiding (objL (R := R) u a b) (mkBasisObj u wt)).hom.hom (eb 0 ⊗ₜ[R] eb j) =
       ((u ^ (2 * lorentzForm (wtL a b 0) (wt j)) : Rˣ) : R) • (eb 0 ⊗ₜ[R] eb j) := by
   simp only [doubleBraiding, CartanCat.comp_hom, CartanCat.braiding_hom_hom, ff_hom_comp,
-    LinearMap.comp_apply]
+    ff_comp_apply, LinearMap.comp_apply]
   erw [braidRaw_eb_tmul, map_smul, braidRaw_eb_tmul, smul_smul]
   rw [form_comm (wt j), ← Units.val_mul, ← zpow_add, two_mul]
 
@@ -338,7 +341,7 @@ theorem transparent_objL_iff (u : Rˣ) (a b : ℤ) {κ : Type} [Fintype κ] [Dec
     apply Units.ext
     simpa [eb] using h1
   · intro h
-    apply CartanCat.Hom.ext; apply ModuleCat.hom_ext
+    apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext
     apply eq_of_eb_tmul; intro i j
     rw [Subsingleton.elim i 0]
     erw [mono_eb, h j]
@@ -375,11 +378,11 @@ theorem objL_iso_unit_iff [Nontrivial R] (u : Rˣ) (a b : ℤ) :
     · change basisProjL (wtL 0 0) 0 (fun _ => (1 : R)) = fun _ => 1
       ext k
       rw [QFaithfulWitness.basisProjL_apply, if_pos (by simp [wtL, sh])]
-    · apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext
+    · apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext
       intro (x : Fin 1 → R)
       change (fun _ => x 0) = x
       ext k; rw [Subsingleton.elim k 0]
-    · apply CartanCat.Hom.ext; apply ModuleCat.hom_ext; apply LinearMap.ext
+    · apply CartanCat.Hom.ext; apply ObjectProperty.hom_ext; apply ModuleCat.hom_ext; apply LinearMap.ext
       intro x; rfl
 
 lemma zpow_eq_one_imp (u : Rˣ) (hu : ∀ k : ℕ, 1 ≤ k → (u : R) ^ k ≠ 1) {n : ℤ}
@@ -448,7 +451,7 @@ theorem not_forced [Nontrivial R] (u : Rˣ) (hu : ∀ k : ℕ, 1 ≤ k → (u : 
   · intro hV
     have e : (Transparent (objL (R := R) u n n) (objVf u) ∧
         Transparent (objL (R := R) u n n) (objS u n n)) ↔ (n = 0 ∧ n = 0) :=
-      (condensed_iff (R := R) u hu n n).out 2 3
+      (condensed_iff (R := R) u hu n n).out 3 4
     have h := e.1 (And.intro hV hW)
     exact hn h.1
 

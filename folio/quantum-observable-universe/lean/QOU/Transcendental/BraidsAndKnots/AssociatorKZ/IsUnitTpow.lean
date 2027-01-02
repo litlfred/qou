@@ -16,6 +16,8 @@ namespace QOU.KZ.AssociatorKZ
 open Set QOU.KZ.FuchsianFormal QOU.KZ.FuchsianAnalytic
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℝ R] [CompleteSpace R]
 
-theorem isUnit_tpow (A : R) (t : ℝ) : IsUnit (tpow A t) := NormedSpace.isUnit_exp ℝ _
+theorem isUnit_tpow (A : R) (t : ℝ) : IsUnit (tpow A t) := by
+  letI : NormedAlgebra ℚ R := NormedAlgebra.restrictScalars ℚ ℝ R
+  exact NormedSpace.isUnit_exp _
 
 end QOU.KZ.AssociatorKZ

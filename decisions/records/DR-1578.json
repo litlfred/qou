@@ -38,7 +38,7 @@
     },
     {
       "kind": "file",
-      "ref": "issue #15407; `folio/quantum-observable-universe/introduction/intro.md`; `folio/pipeline/voice-leak-audit.ts`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
+      "ref": "issue #15407; `folio/meqou-foundations/introduction/intro.md`; `folio/pipeline/voice-leak-audit.ts`; `translations/{ar,es,fr,ru,zh}/introduction.po`"
     }
   ],
   "decidedAt": "2026-12-17",

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-down-quark-properties",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:down-quark-properties",
+  "kind": "remark",
+  "title": "Down quark: mass splitting and isolation",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-nuclear-isospin",
+    "papers/meqou-standard-model/blocks/def-up-quark"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-down-quark",
+  "tags": [
+    "quark",
+    "down",
+    "crossing",
+    "borromean",
+    "confinement",
+    "mass-splitting"
+  ],
+  "text": "down-quark-properties.md",
+  "provenance": "authored"
+}

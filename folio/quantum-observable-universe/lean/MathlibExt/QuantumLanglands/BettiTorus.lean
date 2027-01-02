@@ -282,7 +282,7 @@ instance : (toLoc.{u, v} q c).EssSurj where
     · exact hr r m
     · change act N (algebraMap R _ ((q ^ a.fib : Rˣ) : R)) (act N (QTorus.basis q c a.base) m) =
         N.mon a m
-      rw [hr, act_basis, N.mon_eq a]
+      erw [hr, act_basis, N.mon_eq a]
 
 instance toLoc_isEquivalence : (toLoc.{u, v} q c).IsEquivalence where
 
@@ -310,8 +310,15 @@ instance : (Functor.pi fun _ : Λ => toLoc.{u, v} q c).IsEquivalence :=
     (Equivalence.pi fun _ : Λ => (toLoc.{u, v} q c).asEquivalence).functor.IsEquivalence
 
 instance spectral_isEquivalence : (spectral.{u, v} q c κ).IsEquivalence where
-  faithful := inferInstanceAs (ObjectProperty.lift _ _ _).Faithful
-  full := inferInstanceAs (ObjectProperty.lift _ _ _).Full
+  faithful :=
+    have : ((IsSpectral q c κ).ι ⋙ Functor.pi fun _ : Λ => toLoc.{u, v} q c).Faithful :=
+      Functor.Faithful.comp _ _
+    Functor.Faithful.of_comp_iso (ObjectProperty.liftCompιIso _ _ _)
+  full :=
+    have : ((IsSpectral q c κ).ι ⋙ Functor.pi fun _ : Λ => toLoc.{u, v} q c).Full :=
+      Functor.Full.comp _ _
+    have : (IsAutomorphic.{u, v} q c κ).ι.Faithful := inferInstance
+    Functor.Full.of_comp_faithful_iso (ObjectProperty.liftCompιIso _ _ _)
   essSurj := ⟨fun N => by
     let P := Functor.pi fun _ : Λ => toLoc.{u, v} q c
     obtain ⟨M, ⟨e⟩⟩ := Functor.EssSurj.mem_essImage (F := P) N.obj
@@ -323,8 +330,7 @@ instance spectral_isEquivalence : (spectral.{u, v} q c κ).IsEquivalence where
       have h2 := congrArg i.inv.hom.hom h
       have h3 : ∀ y, i.inv.hom.hom (i.hom.hom.hom y) = y := fun y =>
         congrArg (fun k : (toLoc q c).obj (M l) ⟶ (toLoc q c).obj (M l) => k.hom.hom y) i.hom_inv_id
-      rw [h3, h3] at h2
-      exact h2
+      exact (h3 _).symm.trans (h2.trans (h3 _))
     exact ⟨⟨M, hM⟩, ⟨(IsAutomorphic q c κ).isoMk e⟩⟩⟩
 
 /-- Hecke operators at a point: tensoring with the character `l₀` moves the degree by `l₀`. It keeps
@@ -361,7 +367,7 @@ noncomputable def classicalEquiv : QTorus (1 : Rˣ) c ≃ₐ[R] AddMonoidAlgebra
     { toFun := fun v => QTorus.basis 1 c v.toAdd
       map_one' := (QTorus.isTorus 1 c).zero
       map_mul' := fun v w => by simp [(QTorus.isTorus 1 c).mul] }
-  AlgEquiv.ofAlgHom (torusHom (isTorus_single c)) (AddMonoidAlgebra.lift R L (QTorus (1 : Rˣ) c) g)
+  AlgEquiv.ofAlgHom (torusHom (isTorus_single c)) (AddMonoidAlgebra.lift R (QTorus (1 : Rˣ) c) L g)
     (by ext v; simp [g, torusHom_basis])
     (AlgHom.toLinearMap_injective <| (QTorus.basis 1 c).ext fun v => by simp [g, torusHom_basis])
 

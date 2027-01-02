@@ -1,5 +1,6 @@
 import HeckeTemperleyLieb.PlancherelFirstMoment.Correlation
 import HeckeTemperleyLieb.PlancherelFirstMoment.YoungBridge
+import MathlibContrib.QuantumAlgebra.YoungDiagramCells
 import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Data.Nat.Choose.Vandermonde
 import Mathlib.Data.Nat.Choose.Central
@@ -25,10 +26,13 @@ open Finset Function LaurentPolynomial YoungDiagram QOU.Mathlib
 /-! ## Two functionals on Laurent polynomials -/
 
 /-- The constant term. -/
-noncomputable def constTerm : ℤ[T;T⁻¹] →+ ℤ := Finsupp.applyAddHom 0
+noncomputable def constTerm : ℤ[T;T⁻¹] →+ ℤ :=
+  (Finsupp.applyAddHom 0).comp AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom
 
 /-- The functional `T^c ↦ |c|`. -/
-noncomputable def absMoment : ℤ[T;T⁻¹] →+ ℤ := Finsupp.liftAddHom fun c => AddMonoidHom.mulLeft |c|
+noncomputable def absMoment : ℤ[T;T⁻¹] →+ ℤ :=
+  (Finsupp.liftAddHom fun c => AddMonoidHom.mulLeft |c|).comp
+    AddMonoidAlgebra.coeffAddEquiv.toAddMonoidHom
 
 theorem constTerm_C_mul_T (a c : ℤ) : constTerm (C a * T c) = if c = 0 then a else 0 := by
   rw [← single_eq_C_mul_T]
@@ -96,6 +100,7 @@ theorem constTerm_sVar_pow (k : ℕ) : constTerm (sVar ^ k) = k.centralBinom := 
 /-! ## The hook sum -/
 
 /-- The content of a box. -/
+@[deprecated QOU.MathlibExt.YoungDiagramCells.content (since := "2026-12-30")]
 def cont (x : ℕ × ℕ) : ℤ := (x.2 : ℤ) - x.1
 
 /-- The content generating function of a diagram. -/
@@ -119,7 +124,8 @@ theorem card_diag_le (μ : YoungDiagram) {x : ℕ × ℕ} (hx : x ∈ μ.cells) 
   have : (μ.cells.filter fun y => cont x = cont y ∧ y.1 ≤ x.1) =
       (range (min x.1 x.2 + 1)).image fun t => (x.1 - t, x.2 - t) := by
     ext ⟨a, b⟩
-    simp only [mem_filter, mem_image, mem_range, cont, Prod.mk.injEq]
+    simp only [mem_filter, mem_image, mem_range, Prod.mk.injEq]
+    simp only [cont]
     constructor
     · rintro ⟨-, h, h'⟩
       exact ⟨x.1 - a, by omega, by omega, by omega⟩
@@ -137,7 +143,8 @@ theorem card_diag_lt (μ : YoungDiagram) {x : ℕ × ℕ} (hx : x ∈ μ.cells) 
       insert x (μ.cells.filter fun y => cont x = cont y ∧ y.1 < x.1) := by
     ext ⟨a, b⟩
     obtain ⟨c, d⟩ := x
-    simp only [mem_filter, mem_insert, cont, Prod.mk.injEq]
+    simp only [mem_filter, mem_insert, Prod.mk.injEq]
+    simp only [cont]
     constructor
     · rintro ⟨h1, h2, h3⟩
       by_cases h4 : a = c

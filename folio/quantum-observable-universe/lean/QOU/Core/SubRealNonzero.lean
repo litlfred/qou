@@ -1,15 +1,9 @@
-import Mathlib.Data.Complex.Basic
+import MathlibContrib.Data.Complex.SubRealNonzero
 
 /-!
-# `z - x` is not zero for `z` off the real axis and `x` real
+# `QOU.Core.SubRealNonzero` (import shim)
+
+This module moved to `MathlibContrib.Data.Complex.SubRealNonzero` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Core.SubRealNonzero` lines keep working.
 -/
-
-set_option autoImplicit false
-
-namespace Complex
-
-theorem sub_ofReal_ne_zero {z : ℂ} (hz : z.im ≠ 0) (x : ℝ) : z - x ≠ 0 := fun h => hz (by
-  have := congrArg Complex.im h
-  simpa using this)
-
-end Complex

@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-q-ns-nonlinear-uniqueness",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-ns-nonlinear-uniqueness",
+  "kind": "proposition",
+  "title": "Enstrophy bound for all time, and uniqueness, for flows of finitely many modes",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-q-fourier-model",
+    "papers/meqou-geometry-and-mass/blocks/prop-q-fourier-model-spectral-sobolev"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-q-ns-nonlinear-uniqueness"
+  ],
+  "tags": [
+    "nonlinear-estimate",
+    "enstrophy",
+    "uniqueness",
+    "gronwall"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ModalFlow.modal_flow",
+  "text": "p1-nonlinear-uniqueness.md",
+  "provenance": "authored"
+}

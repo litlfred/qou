@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.FlagHeckeIso
 import Mathlib.RingTheory.SimpleModule.Isotypic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Complete flags of a sum of copies of a simple module
 

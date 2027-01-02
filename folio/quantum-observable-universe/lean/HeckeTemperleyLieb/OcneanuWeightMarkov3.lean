@@ -210,9 +210,12 @@ theorem markovWeight2_conventionD (q : ℝ) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
     markovWeight2 q (q ^ 3 / (q ^ 2 + 1)) = q ^ 2 / (q ^ 2 + 1) ^ 2 := by
   have hq21 : (q ^ 2 + 1 : ℝ) ≠ 0 := by positivity
   have hdiag : twoRow 2 1 (by omega) = ofRowLens [2, 1] (by decide) := rfl
+  have hbr := ocneanuWeight_conventionD_eq_schurPrincipal q hq.isUnit hq21.isUnit (twoRow 2 1 (by omega))
+  simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv] at hbr
   rw [← ocneanuWeight_rowLens_twoOne q (q ^ 3 / (q ^ 2 + 1)) (hook_units_real hq2).1, ← hdiag,
-    ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
-    schurPrincipal_twoRow (q ^ 2) hgen (by omega), card_twoRow]
+    hbr,
+    schurPrincipal_twoRow (q ^ 2) (fun i hi => (sub_ne_zero.mpr (hgen i hi).symm).isUnit) (by omega),
+    card_twoRow]
   norm_num [Finset.sum_range_succ]
   simp only [div_eq_mul_inv, ← inv_pow]
   · linear_combination (q^2*(q ^ 2 + 1)⁻¹^2) * (mul_inv_cancel₀ hq21)

@@ -34,13 +34,13 @@ lemma div_curl_zero {A : R3 → R3} (hA : ContDiff ℝ 1 A) (hJ : ContDiff ℝ 1
     exact congrArg (fun T => T v) h.fderiv
   have h1 : curlE a = fun x => L.symm (curl A (L x)) := by
     funext x
-    rw [curl_eq_classical (hA.differentiable le_rfl _)]
-    have h2 := key A (hA.differentiable le_rfl) x
+    rw [curl_eq_classical (hA.differentiable one_ne_zero _)]
+    have h2 := key A (hA.differentiable one_ne_zero) x
     ext i
     fin_cases i <;> · simp only [curlE, pd, a, h2]; rfl
   have h3 := divE_curlE ha (by rw [h1]; exact L.symm.contDiff.comp (hJ.comp L.contDiff)) (L.symm y)
   rw [h1] at h3
-  simp only [ArnoldSphere.divE, key _ (hJ.differentiable le_rfl), L.apply_symm_apply] at h3
+  simp only [ArnoldSphere.divE, key _ (hJ.differentiable one_ne_zero), L.apply_symm_apply] at h3
   exact h3
 
 end

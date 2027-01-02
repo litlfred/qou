@@ -61,7 +61,7 @@ theorem theta_mul [DecidableEq ι] (A : ι → R⟦X⟧) (f g : Trans ι R) :
   ext1 n
   have hd : ∀ s : Finset ((ι →₀ ℕ) × (ι →₀ ℕ)), ∀ F : (ι →₀ ℕ) × (ι →₀ ℕ) → R⟦X⟧,
       derivativeFun (∑ p ∈ s, F p) = ∑ p ∈ s, derivativeFun (F p) := by
-    exact fun s F => map_sum (derivative R) F s
+    exact fun s F => map_sum (derivative (R := R)) F s
   rw [coeff_theta, map_add, MvPowerSeries.coeff_mul, MvPowerSeries.coeff_mul,
     MvPowerSeries.coeff_mul, hd, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib,
     ← Finset.sum_add_distrib]
@@ -77,9 +77,9 @@ theorem theta_symbol [DecidableEq ι] (A : ι → R⟦X⟧) (i : ι) :
   rw [coeff_theta, MvPowerSeries.coeff_C_mul, MvPowerSeries.coeff_X]
   split_ifs with h
   · subst h
-    have h1 : derivativeFun (1 : R⟦X⟧) = 0 := by simpa using derivativeFun_C (1 : R)
+    have h1 : derivativeFun (1 : R⟦X⟧) = 0 := (derivative_one (R := R) : d⁄dX (1 : R⟦X⟧) = 0)
     simp [weight, h1]
-  · have h0 : derivativeFun (0 : R⟦X⟧) = 0 := by simpa using derivativeFun_C (0 : R)
+  · have h0 : derivativeFun (0 : R⟦X⟧) = 0 := (map_zero (derivative (R := R)) : d⁄dX (0 : R⟦X⟧) = 0)
     simp [h0]
 
 /-- On the power-series part `θ` is `t²·d/dt`: no sector feeds back into it. -/
@@ -118,7 +118,7 @@ theorem transCollapses_of_collapses [DecidableEq ι] (A : ι → R⟦X⟧) {V κ
     rw [coeff_theta, MvPowerSeries.coeff_C, MvPowerSeries.coeff_C]
     split_ifs with hn
     · subst hn; simp [weight]
-    · have h0 : derivativeFun (0 : R⟦X⟧) = 0 := by simpa using derivativeFun_C (0 : R)
+    · have h0 : derivativeFun (0 : R⟦X⟧) = 0 := (map_zero (derivative (R := R)) : d⁄dX (0 : R⟦X⟧) = 0)
       simp [h0]
   unfold TransCollapses Collapses at *
   rw [hC, hC]

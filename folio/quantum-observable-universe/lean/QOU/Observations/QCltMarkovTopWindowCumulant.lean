@@ -244,7 +244,7 @@ end Kappa
 
 section Tower
 
-variable {K : Type*} [Field K] {δ ε : K} (T : MarkovTower δ ε)
+variable {K : Type*} [CommRing K] {δ ε : K} (T : MarkovTower δ ε)
 
 /-- The top weight through the crossing data of an ambient word `l`. -/
 theorem kw_top_eq {m : ℕ} (β : K) (l u : List (Fin (m + 2))) (hul : u.Sublist l)

@@ -27,6 +27,8 @@ namespace QOU.Eightfold.ButruilleNK.Flag
 open scoped Manifold ContDiff Topology
 open Module MathlibExt.InvariantFrames
 
+attribute [local instance 100] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
+
 /-- **Isotropy of dimension two gives a finite quotient of the flag manifold.** -/
 theorem isFiniteQuotientOf_modelFlag {X : NKManifold6} (hX : X.IsHomogeneous) {x : X.M}
     (hx : X.nk.nablaJ x ≠ 0) {Γ : E6 → E6 →L[ℝ] E6 →L[ℝ] E6}

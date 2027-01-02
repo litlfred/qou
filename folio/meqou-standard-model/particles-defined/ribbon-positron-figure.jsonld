@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/fig-ribbon-positron",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:ribbon-positron",
+  "kind": "diagram",
+  "title": "The positron, mirror picture",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-positron-knot"
+  ],
+  "tags": [
+    "particle",
+    "braid",
+    "ribbon",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "ribbon-positron-figure.md",
+  "meta": {
+    "file": "figures/ribbon-positron.pdf",
+    "altFile": "figures/ribbon-positron.svg",
+    "generator": "simulators/braid_ribbons.html",
+    "provenance": "figures/ribbon-positron.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}

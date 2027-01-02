@@ -30,31 +30,49 @@ non-commutative differential calculus, Publ. RIMS 23 (1987), 117–181, §4.
 
 namespace QOU.AlgebraicSubstrate.OqSU2
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] (q : Kˣ)
 
-theorem haarState_cartan_nonpos (hq0 : 0 < (q : K)) (hq1 : (q : K) ≠ 1) (s : Kˣ) (cinv : K)
+private theorem inv_sq_unit_pos (s : Kˣ) : 0 < (((s ^ 2)⁻¹ : Kˣ) : K) := by
+  have hs2 : 0 < ((s ^ 2 : Kˣ) : K) := by
+    rw [Units.val_pow_eq_pow_val, sq]
+    exact mul_self_pos.2 s.ne_zero
+  rcases lt_trichotomy 0 (((s ^ 2)⁻¹ : Kˣ) : K) with h | h | h
+  · exact h
+  · exfalso
+    have h1 : (1 : K) = 0 := by
+      calc (1 : K) = ((s ^ 2 : Kˣ) : K) * (((s ^ 2)⁻¹ : Kˣ) : K) := (Units.mul_inv (s ^ 2)).symm
+        _ = ((s ^ 2 : Kˣ) : K) * 0 := by rw [← h]
+        _ = 0 := mul_zero _
+    exact one_ne_zero h1
+  · exfalso
+    have h1 : ((s ^ 2 : Kˣ) : K) * (((s ^ 2)⁻¹ : Kˣ) : K) < ((s ^ 2 : Kˣ) : K) * 0 :=
+      mul_lt_mul_of_pos_left h hs2
+    rw [Units.mul_inv, mul_zero] at h1
+    exact not_lt.2 zero_le_one h1
+
+theorem haarState_cartan_nonpos (hq0 : 0 < (q : K))
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((q : K) ^ n - 1)) (s : Kˣ) (cinv : K)
     (a : OqSU2 K q) (ha : compactStar q a = a) :
     haarState q
         (leftInvOp q (cinv • ((counit q).toLinearMap - (diagCharAlgHom q (s ^ 2)).toLinearMap)) a *
           leftInvOp q (cinv • ((counit q).toLinearMap -
             (diagCharAlgHom q (s ^ 2)).toLinearMap)) a) ≤ 0 := by
   rw [haarState, zeroWeight_cartan_eq_neg_square q _ s cinv a ha, ← haarState]
-  exact neg_nonpos.2 (haarState_star_mul_self_nonneg q hq0 hq1 _)
+  exact neg_nonpos.2 (haarState_star_mul_self_nonneg q hq0 hq _)
 
 /-- At the parameter `q = s⁻²` (bean `qou-ewqp`), which is positive automatically. -/
-theorem haarState_field_pair_nonpos (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1) (s0 sp sm : K)
+theorem haarState_field_pair_nonpos (s : Kˣ)
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((((s ^ 2)⁻¹ : Kˣ) : K) ^ n - 1)) (s0 sp sm : K)
     (a : OqSU2 K (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) :
     haarState (s ^ 2)⁻¹ (field (s ^ 2)⁻¹ s0 sp sm a * field (s ^ 2)⁻¹ s0 sm sp a) ≤ 0 := by
-  have hq0 : 0 < (((s ^ 2)⁻¹ : Kˣ) : K) := by
-    rw [Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val]
-    exact inv_pos.2 (pow_two_pos_of_ne_zero s.ne_zero)
   rw [haarState, zeroWeight_field_pair_eq_neg_square _ s0 sp sm s a ha, ← haarState]
-  exact neg_nonpos.2 (haarState_star_mul_self_nonneg (s ^ 2)⁻¹ hq0 hq1 _)
+  exact neg_nonpos.2 (haarState_star_mul_self_nonneg (s ^ 2)⁻¹ (inv_sq_unit_pos s) hq _)
 
 /-- `h(X₊ a · X₋ a) ≤ 0` at the parameter `q = s⁻²`. -/
-theorem haarState_plusMinus_nonpos (s : Kˣ) (hq1 : (((s ^ 2)⁻¹ : Kˣ) : K) ≠ 1)
+theorem haarState_plusMinus_nonpos (s : Kˣ)
+    (hq : ∀ n : ℕ, 0 < n → IsUnit ((((s ^ 2)⁻¹ : Kˣ) : K) ^ n - 1))
     (a : OqSU2 K (s ^ 2)⁻¹) (ha : compactStar (s ^ 2)⁻¹ a = a) :
     haarState (s ^ 2)⁻¹ (fieldPlus (s ^ 2)⁻¹ a * fieldMinus (s ^ 2)⁻¹ a) ≤ 0 :=
-  haarState_field_pair_nonpos s hq1 0 1 0 a ha
+  haarState_field_pair_nonpos s hq 0 1 0 a ha
 
 end QOU.AlgebraicSubstrate.OqSU2

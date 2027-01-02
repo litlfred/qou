@@ -410,10 +410,10 @@ def main() -> int:
     q_pr = q_at(85)
     B_mu = mp.re((J3_def(BRAID_5_2, 3, 4, q_mu) - J3_def(BRAID_5_2, 3, 4, 1 / q_mu)) / 2)
     B_pr = mp.re((J3_def(BRAID_5_2, 3, 4, q_pr) - J3_def(BRAID_5_2, 3, 4, 1 / q_pr)) / 2)
-    rel_slope = float(abs(B_mu - B_pr) / abs(B_mu) / (q_mu - q_pr))
+    rel_slope = abs(B_mu - B_pr) / abs(B_mu) / (q_mu - q_pr)
     c_no_zero = sc == 0 and abs(B_star) > 0
     print(f"    B₃(5₂;q*) = {mp.nstr(B_star,8)}  sign changes on ±2e-8 grid = {sc}  "
-          f"|d ln B/dq| ≈ {rel_slope:.3e}")
+          f"|d ln B/dq| ≈ {mp.nstr(rel_slope, 4)}")
     print(f"    ⇒ N=3 categorical face: {'NO zero at q*, anchor-smooth — capstone constraint (2) FAILS (certified)' if c_no_zero and rel_slope < 1e5 else 'inspect!'}")
 
     verdict_gz = agree_gz and not agree_masb and not match_masbaum

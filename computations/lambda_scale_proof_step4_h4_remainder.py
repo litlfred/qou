@@ -51,6 +51,12 @@ This probe surfaces multiple unresolved questions:
 The probe emits all numerical candidates + a clear next-step list.
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec
+import mpmath as _mp_fmt
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(x), 18))
+
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
     import json as _json
@@ -165,8 +171,8 @@ def _main() -> int:
     }
     cand_results = {}
     for name, val in candidates_rational.items():
-        diff = float(val - c4)
-        ratio = float(val / c4) if c4 != 0 else float('nan')
+        diff = float(val - c4)  # float64-ok: frozen witness JSON float field
+        ratio = float(val / c4) if c4 != 0 else float('nan')  # float64-ok: frozen witness JSON float field
         cand_results[name] = {
             "value": mp.nstr(val, 12),
             "abs_diff_from_c4": diff,
@@ -206,7 +212,7 @@ def _main() -> int:
         "FSC_bare_form": "1/α_EM = q · [9]_q · [10]_q (CODATA to 6.7e-9)",
         "baryon_bare_form": "λ_p = 5/2 - h²·G + O(h^4)",
         "FSC_correction_scale": "8e-9 relative",
-        "baryon_correction_scale": f"{float(abs(H**4 * c4 / LAM_P_TARGET)):.3e} relative (c_4·h^4/λ_p)",
+        "baryon_correction_scale": f"{float(abs(H**4 * c4 / LAM_P_TARGET)):.3e} relative (c_4·h^4/λ_p)",  # float64-ok: frozen witness e-06 format string
         "interpretation": (
             "The baryon-sector h^4 correction is ~5 ppm of λ_scale "
             "(consistent with the 5.4 ppm proton residual). "

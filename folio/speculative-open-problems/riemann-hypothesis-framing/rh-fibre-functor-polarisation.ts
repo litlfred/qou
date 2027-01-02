@@ -6,7 +6,7 @@ export default remark({
   interprets: "conj:classical-riemann-hypothesis",
   uses: [
     "conj:classical-riemann-hypothesis",
-    "quantum-observable-universe:thm:hasse-weil-bound",
+    "meqou-foundations:thm:hasse-weil-bound",
     "rem:rh-mertens-convolution-form",
     "rem:rh-cech-patching",
   ],
@@ -22,7 +22,7 @@ export default remark({
   cites: [
     "weil1952", "bombieri2000", "connes1999-trace-formula", "connes-consani2020-weil-archimedean",
     "haberland1983", "kohnen-zagier1984", "pasol-popa2013",
-    "jones1983", "wenzl1987", "goodman-delaharpe-jones1989",
+    "jones1983", "wenzl1987-projections", "goodman-delaharpe-jones1989",
     "kleiman1968", "grothendieck1969-standard",
   ],
   tags: ["riemann-hypothesis", "weil-positivity", "period-polynomials", "temperley-lieb", "speculative"],

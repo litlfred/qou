@@ -37,7 +37,7 @@ lemma Fam.off [ChartedSpace H M] {m' : M} {b : Q → M → ℝ → M} (h : Fam I
       rw [Metric.mem_ball] at h4 h5
       rw [dist_comm] at h4
       linarith [dist_triangle m (b q y t) m']
-    rw [h3, measure_empty]; exact zero_le _
+    rw [h3, measure_empty]; exact zero_le
   · exact h2 A hA
 
 end

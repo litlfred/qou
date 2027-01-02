@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prop-modal-plain-norm-bounds-fail",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:modal-plain-norm-bounds-fail",
+  "kind": "proposition",
+  "title": "The advection is not bounded by the energy and the enstrophy alone",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/def-q-fourier-model"
+  ],
+  "proofs": [
+    "papers/meqou-geometry-and-mass/blocks/prf-modal-plain-norm-bounds-fail"
+  ],
+  "tags": [
+    "nonlinear-estimate",
+    "enstrophy",
+    "counterexample"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ModalAdvection.stated_bounds_fail",
+  "text": "modal-plain-norm-bounds-fail.md",
+  "provenance": "authored"
+}

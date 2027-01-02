@@ -37,6 +37,13 @@ namespace QOU.EightfoldWay.MurphyOctetMiddleOrders
 
 open QOU.EightfoldWay.MurphyOctetQDeformedGmo
 
+/-- Evaluates table entries: unfolds the given definitions and reduces every `match` on the value
+of a `Fin` literal. -/
+local macro "tab_eval" "[" ls:Lean.Parser.Tactic.simpLemma,* "]" : tactic =>
+  `(tactic| simp only [$ls,*, Fin.coe_ofNat_eq_mod, Nat.reduceMod, Fin.zero_eta, Fin.mk_one,
+    Fin.reduceFinMk, Fin.isValue, Fin.val_zero, Fin.val_one, Nat.reduceEqDiff,
+    Fin.reduceEq, zero_ne_one, one_ne_zero, if_true, if_false])
+
 section Generic
 
 variable {R : Type*} [CommRing R]
@@ -176,7 +183,7 @@ private lemma blk6S12USD_eq (q : R) :
       (0, 0, q ^ 3 - q, q ^ 4 - 2*q ^ 2 + 1, q ^ 2, q ^ 3 - q)
       (q ^ 2, 0, 0, 0, 0, q ^ 3 - q)
       (0, 0, q ^ 2, q ^ 3 - q, 0, 0) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 private lemma blk6S21USD_eq (q : R) :
     mul6 (blk6S2USD q) (blk6S1USD q) =
@@ -186,14 +193,14 @@ private lemma blk6S21USD_eq (q : R) :
       (q ^ 2, 0, q ^ 3 - q, q ^ 4 - 2*q ^ 2 + 1, 0, q ^ 3 - q)
       (0, 0, 0, q ^ 2, 0, 0)
       (0, q ^ 2, 0, q ^ 3 - q, q ^ 3 - q, 0) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 /-- The braid relation on the block, in left-bracketed form. -/
 theorem braid6USD (q : R) :
     mul6 (mul6 (blk6S1USD q) (blk6S2USD q)) (blk6S1USD q) =
       mul6 (mul6 (blk6S2USD q) (blk6S1USD q)) (blk6S2USD q) := by
   rw [blk6S12USD_eq, blk6S21USD_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 private lemma blk6S121USD_eq (q : R) :
     mul6 (mul6 (blk6S1USD q) (blk6S2USD q)) (blk6S1USD q) =
@@ -203,43 +210,44 @@ private lemma blk6S121USD_eq (q : R) :
       (q ^ 4 - q ^ 2, q ^ 3, q ^ 5 - 2*q ^ 3 + q, q ^ 6 - 2*q ^ 4 + 2*q ^ 2 - 1, q ^ 4 - q ^ 2, q ^ 5 - 2*q ^ 3 + q)
       (0, 0, q ^ 3, q ^ 4 - q ^ 2, 0, 0)
       (q ^ 3, 0, q ^ 4 - q ^ 2, q ^ 5 - 2*q ^ 3 + q, 0, q ^ 4 - q ^ 2) := by
-  rw [blk6S12USD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  rw [blk6S12USD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 theorem octetProj6USD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj6USD q) = heckeFull6 q (blk6S1USD q) (blk6S2USD q) := by
   unfold heckeFull6
   rw [blk6S121USD_eq, blk6S12USD_eq, blk6S21USD_eq]
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj6USD, heckeNorm, blk6S1USD, blk6S2USD, mk6, id6, addTab, subTab] <;> ring
+    tab_eval [smulTab, octetProj6USD, heckeNorm, blk6S1USD, blk6S2USD, mk6, id6, addTab, subTab] <;> ring
 
 theorem octetProj6USD_idem (q : R) :
     mul6 (octetProj6USD q) (octetProj6USD q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6USD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, octetProj6USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, octetProj6USD, mk6] <;> ring
 
 theorem octetProj6USD_comm_s1 (q : R) :
     mul6 (octetProj6USD q) (blk6S1USD q) = mul6 (blk6S1USD q) (octetProj6USD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6USD, blk6S1USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6USD, blk6S1USD, mk6] <;> ring
 
 theorem isoEUSD_intertwines_s1 (q : R) :
     mul366 (isoEUSD q) (blk6S1USD q) = mul336 (uusS1USD q) (isoEUSD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoEUSD, blk6S1USD, uusS1USD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul366, mul336, isoEUSD, blk6S1USD, uusS1USD, mk6, mk3] <;> ring
 
 theorem isoFUSD_intertwines_s1 (q : R) :
     mul663 (blk6S1USD q) (isoFUSD q) = mul633 (isoFUSD q) (uusS1USD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFUSD, blk6S1USD, uusS1USD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFUSD, blk6S1USD, uusS1USD, mk6, mk3] <;> ring
 
 theorem octetProj6USD_comm_s2 (q : R) :
     mul6 (octetProj6USD q) (blk6S2USD q) = mul6 (blk6S2USD q) (octetProj6USD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6USD, blk6S2USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6USD, blk6S2USD, mk6] <;> ring
 
 theorem isoEUSD_intertwines_s2 (q : R) :
     mul366 (isoEUSD q) (blk6S2USD q) = mul336 (uusS2USD q) (isoEUSD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoEUSD, blk6S2USD, uusS2USD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul366, mul336, isoEUSD, blk6S2USD, uusS2USD, mk6, mk3] <;> ring
 
 theorem isoFUSD_intertwines_s2 (q : R) :
     mul663 (blk6S2USD q) (isoFUSD q) = mul633 (isoFUSD q) (uusS2USD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFUSD, blk6S2USD, uusS2USD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFUSD, blk6S2USD, uusS2USD, mk6, mk3] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetSing6USD_eq (q : R) :
     mul6 (octetProj6USD q) (singlet6USD q) =
       mk6 (q ^ 8 + q ^ 4, q ^ 7, -q ^ 7 - q ^ 3, -q ^ 4, -q ^ 6, q ^ 5)
@@ -248,14 +256,15 @@ private lemma octetSing6USD_eq (q : R) :
       (-q ^ 8 - q ^ 4 + q ^ 2, -q ^ 7 - q ^ 3, q ^ 3, q ^ 6 + q ^ 4, -q ^ 4, q ^ 3)
       (q ^ 8 - q ^ 6 - q ^ 2, q ^ 7, q ^ 9 - q ^ 7 + q ^ 5 - q ^ 3 + q, -q ^ 8 - q ^ 4 + q ^ 2, q ^ 8 + q ^ 4, -q ^ 7 - q ^ 3)
       (q ^ 9 - q ^ 7 + q ^ 5 - q ^ 3 + q, q ^ 8 - q ^ 6 - q ^ 2, -q ^ 8 - q ^ 4 + q ^ 2, q ^ 3, -q ^ 7 - q ^ 3, q ^ 6 + q ^ 2) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6USD, singlet6USD, subTab, smulTab, id6, mul636, isoFUSD, isoEUSD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6USD, singlet6USD, subTab, smulTab, id6, mul636, isoFUSD, isoEUSD, mk6] <;> ring
 
 theorem octetSing6USD_idem (q : R) :
     mul6 (mul6 (octetProj6USD q) (singlet6USD q)) (mul6 (octetProj6USD q) (singlet6USD q)) =
       smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6USD q) (singlet6USD q)) := by
   rw [octetSing6USD_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetTrip6USD_eq (q : R) :
     mul6 (octetProj6USD q) (triplet6USD q) =
       mk6 (q ^ 6 + q ^ 2, -q ^ 3, q ^ 7 + q ^ 3, -q ^ 6, -q ^ 4, -q ^ 5)
@@ -264,13 +273,13 @@ private lemma octetTrip6USD_eq (q : R) :
       (q ^ 8 - q ^ 6 - q ^ 2, q ^ 7 + q ^ 3, -q ^ 7, q ^ 6 + q ^ 4, -q ^ 6, -q ^ 7)
       (-q ^ 8 - q ^ 4 + q ^ 2, -q ^ 3, -q ^ 9 + q ^ 7 - q ^ 5 + q ^ 3 - q, q ^ 8 - q ^ 6 - q ^ 2, q ^ 6 + q ^ 2, q ^ 7 + q ^ 3)
       (-q ^ 9 + q ^ 7 - q ^ 5 + q ^ 3 - q, -q ^ 8 - q ^ 4 + q ^ 2, q ^ 8 - q ^ 6 - q ^ 2, -q ^ 7, q ^ 7 + q ^ 3, q ^ 8 + q ^ 4) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6USD, triplet6USD, subTab, smulTab, id6, mul636, isoFUSD, isoEUSD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6USD, triplet6USD, subTab, smulTab, id6, mul636, isoFUSD, isoEUSD, mk6] <;> ring
 
 theorem octetTrip6USD_idem (q : R) :
     mul6 (mul6 (octetProj6USD q) (triplet6USD q)) (mul6 (octetProj6USD q) (triplet6USD q)) =
       smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6USD q) (triplet6USD q)) := by
   rw [octetTrip6USD_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
 private lemma m11USD_eq (q : R) :
     mul6 (blk6S1USD q) (blk6S1USD q) =
@@ -280,7 +289,7 @@ private lemma m11USD_eq (q : R) :
       (0, 0, 0, q ^ 4 - q ^ 2 + 1, 0, q ^ 3 - q)
       (0, q ^ 3 - q, 0, 0, q ^ 4 - q ^ 2 + 1, 0)
       (0, 0, 0, q ^ 3 - q, 0, q ^ 2) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 private lemma m211USD_eq (q : R) :
     mul6 (blk6S2USD q) (mul6 (blk6S1USD q) (blk6S1USD q)) =
@@ -290,7 +299,7 @@ private lemma m211USD_eq (q : R) :
       (q ^ 4 - q ^ 2, 0, q ^ 5 - q ^ 3 + q, q ^ 6 - 2*q ^ 4 + 2*q ^ 2 - 1, 0, q ^ 5 - 2*q ^ 3 + q)
       (0, 0, 0, q ^ 4 - q ^ 2, 0, q ^ 3)
       (0, q ^ 4 - q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q, q ^ 5 - q ^ 3 + q, q ^ 4 - q ^ 2) := by
-  rw [m11USD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  rw [m11USD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 private lemma mL3USD_eq (q : R) :
     mul6 (mul6 (blk6S2USD q) (mul6 (blk6S1USD q) (blk6S1USD q))) (blk6S2USD q) =
@@ -300,7 +309,7 @@ private lemma mL3USD_eq (q : R) :
       (q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 5 - q ^ 3, q ^ 7 - 2*q ^ 5 + 2*q ^ 3 - q, q ^ 8 - 2*q ^ 6 + 3*q ^ 4 - 2*q ^ 2 + 1, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 7 - 3*q ^ 5 + 3*q ^ 3 - q)
       (0, 0, q ^ 5 - q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 4, q ^ 5 - q ^ 3)
       (q ^ 5 - q ^ 3, 0, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 7 - 3*q ^ 5 + 3*q ^ 3 - q, q ^ 5 - q ^ 3, 2*q ^ 6 - 3*q ^ 4 + 2*q ^ 2) := by
-  rw [m211USD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  rw [m211USD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 /-- Cleared `Lambda` mass (order USD). -/
 def massLambdaUSD (q wu wd ws : R) : R :=
@@ -310,7 +319,7 @@ theorem massLambdaUSD_eq (q wu wd ws : R) :
     massLambdaUSD q wu wd ws = q ^ 14*ws + q ^ 14*wu + 4*q ^ 12*ws + 2*q ^ 12*wu + 6*q ^ 10*wd + 2*q ^ 10*ws + 2*q ^ 10*wu + 3*q ^ 8*wd + 4*q ^ 8*ws + 3*q ^ 8*wu + 3*q ^ 6*wd + q ^ 6*ws + 2*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massLambdaUSD murphy6Of
   rw [octetSing6USD_eq, mL3USD_eq, m11USD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 /-- Cleared `Sigma0` mass (order USD). -/
@@ -321,7 +330,7 @@ theorem massSigma0USD_eq (q wu wd ws : R) :
     massSigma0USD q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*wd + q ^ 12*ws + 2*q ^ 12*wu + 3*q ^ 10*wd + 4*q ^ 10*ws + 3*q ^ 10*wu + 6*q ^ 8*wd + 2*q ^ 8*ws + 2*q ^ 8*wu + 4*q ^ 6*ws + 2*q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
   unfold massSigma0USD murphy6Of
   rw [octetTrip6USD_eq, mL3USD_eq, m11USD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 def s1NUSD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
@@ -334,7 +343,7 @@ theorem octetProj3NUSD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3NUSD q) = heckeFull3 q (s1NUSD q) (s2NUSD q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3NUSD, heckeNorm, s1NUSD, s2NUSD, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3NUSD, heckeNorm, s1NUSD, s2NUSD, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massNUSD (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3NUSD q) (murphy3Of q (s1NUSD q) (s2NUSD q) wu wd))
@@ -342,7 +351,7 @@ def massNUSD (q wu wd ws : R) : R :=
 theorem massNUSD_eq (q wu wd ws : R) :
     massNUSD q wu wd ws = 2*q ^ 14*wu + 6*q ^ 12*wu + 3*q ^ 10*wd + 7*q ^ 10*wu + 6*q ^ 8*wd + 4*q ^ 8*wu + 3*q ^ 6*wd + 3*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massNUSD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NUSD, s1NUSD, s2NUSD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NUSD, s1NUSD, s2NUSD]
   ring
 
 def s1SigUSD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
@@ -355,7 +364,7 @@ theorem octetProj3SigUSD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3SigUSD q) = heckeFull3 q (s1SigUSD q) (s2SigUSD q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3SigUSD, heckeNorm, s1SigUSD, s2SigUSD, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3SigUSD, heckeNorm, s1SigUSD, s2SigUSD, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massSigUSD (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3SigUSD q) (murphy3Of q (s1SigUSD q) (s2SigUSD q) wu ws))
@@ -363,7 +372,7 @@ def massSigUSD (q wu wd ws : R) : R :=
 theorem massSigUSD_eq (q wu wd ws : R) :
     massSigUSD q wu wd ws = 2*q ^ 14*wu + 6*q ^ 12*wu + 3*q ^ 10*ws + 7*q ^ 10*wu + 6*q ^ 8*ws + 4*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massSigUSD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigUSD, s1SigUSD, s2SigUSD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigUSD, s1SigUSD, s2SigUSD]
   ring
 
 def s1XiUSD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, q ^ 2 - 1, q) (0, q, 0)
@@ -376,7 +385,7 @@ theorem octetProj3XiUSD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3XiUSD q) = heckeFull3 q (s1XiUSD q) (s2XiUSD q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3XiUSD, heckeNorm, s1XiUSD, s2XiUSD, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3XiUSD, heckeNorm, s1XiUSD, s2XiUSD, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massXiUSD (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3XiUSD q) (murphy3Of q (s1XiUSD q) (s2XiUSD q) ws wu))
@@ -384,7 +393,7 @@ def massXiUSD (q wu wd ws : R) : R :=
 theorem massXiUSD_eq (q wu wd ws : R) :
     massXiUSD q wu wd ws = q ^ 14*ws + q ^ 14*wu + 5*q ^ 12*ws + q ^ 12*wu + 8*q ^ 10*ws + 2*q ^ 10*wu + 7*q ^ 8*ws + 3*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massXiUSD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiUSD, s1XiUSD, s2XiUSD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiUSD, s1XiUSD, s2XiUSD]
   ring
 
 theorem xi_minus_nUSD (q a δ : R) :
@@ -413,7 +422,7 @@ private lemma m11RevUSD_eq (q : R) :
       (0, 0, 0, q ^ 2, 0, -q ^ 3 + q)
       (0, -q ^ 3 + q, 0, 0, q ^ 2, 0)
       (0, 0, 0, -q ^ 3 + q, 0, q ^ 4 - q ^ 2 + 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 private lemma m211RevUSD_eq (q : R) :
     mul6 (inv6 q (blk6S2USD q)) (mul6 (inv6 q (blk6S1USD q)) (inv6 q (blk6S1USD q))) =
@@ -423,7 +432,7 @@ private lemma m211RevUSD_eq (q : R) :
       (-q ^ 4 + q ^ 2, 0, q ^ 3, 0, 0, 0)
       (0, q ^ 5 - 2*q ^ 3 + q, 0, -q ^ 4 + q ^ 2, -q ^ 4 + q ^ 2, q ^ 5 - q ^ 3 + q)
       (0, -q ^ 4 + q ^ 2, 0, 0, q ^ 3, 0) := by
-  rw [m11RevUSD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  rw [m11RevUSD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 private lemma mL3RevUSD_eq (q : R) :
     mul6 (mul6 (inv6 q (blk6S2USD q)) (mul6 (inv6 q (blk6S1USD q)) (inv6 q (blk6S1USD q)))) (inv6 q (blk6S2USD q)) =
@@ -433,7 +442,7 @@ private lemma mL3RevUSD_eq (q : R) :
       (0, -q ^ 5 + q ^ 3, -q ^ 5 + q ^ 3, q ^ 4, 0, 0)
       (q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 7 + 3*q ^ 5 - 3*q ^ 3 + q, -q ^ 5 + q ^ 3, 0, 2*q ^ 6 - 3*q ^ 4 + 2*q ^ 2, -q ^ 5 + q ^ 3)
       (-q ^ 5 + q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, 0, -q ^ 5 + q ^ 3, q ^ 4) := by
-  rw [m211RevUSD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
+  rw [m211RevUSD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1USD, blk6S2USD, mk6] <;> ring
 
 /-- Cleared `Lambda` mass (order USD, reversed). -/
 def massLambdaRevUSD (q wu wd ws : R) : R :=
@@ -443,7 +452,7 @@ theorem massLambdaRevUSD_eq (q wu wd ws : R) :
     massLambdaRevUSD q wu wd ws = 2*q ^ 14*wd + 2*q ^ 12*wd + q ^ 12*ws + 3*q ^ 12*wu + 3*q ^ 10*wd + 4*q ^ 10*ws + 3*q ^ 10*wu + 2*q ^ 8*wd + 2*q ^ 8*ws + 6*q ^ 8*wu + 2*q ^ 6*wd + 4*q ^ 6*ws + q ^ 4*wd + q ^ 4*ws := by
   unfold massLambdaRevUSD murphy6Of
   rw [octetSing6USD_eq, mL3RevUSD_eq, m11RevUSD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 /-- Cleared `Sigma0` mass (order USD, reversed). -/
@@ -454,7 +463,7 @@ theorem massSigma0RevUSD_eq (q wu wd ws : R) :
     massSigma0RevUSD q wu wd ws = q ^ 14*wd + q ^ 14*ws + 2*q ^ 12*wd + 4*q ^ 12*ws + 2*q ^ 10*wd + 2*q ^ 10*ws + 6*q ^ 10*wu + 3*q ^ 8*wd + 4*q ^ 8*ws + 3*q ^ 8*wu + 2*q ^ 6*wd + q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*wd := by
   unfold massSigma0RevUSD murphy6Of
   rw [octetTrip6USD_eq, mL3RevUSD_eq, m11RevUSD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 def massNRevUSD (q wu wd ws : R) : R :=
@@ -463,7 +472,7 @@ def massNRevUSD (q wu wd ws : R) : R :=
 theorem massNRevUSD_eq (q wu wd ws : R) :
     massNRevUSD q wu wd ws = 2*q ^ 14*wd + 3*q ^ 12*wd + 3*q ^ 12*wu + 3*q ^ 10*wd + 7*q ^ 10*wu + 2*q ^ 8*wd + 8*q ^ 8*wu + q ^ 6*wd + 5*q ^ 6*wu + q ^ 4*wd + q ^ 4*wu := by
   unfold massNRevUSD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NUSD, s1NUSD, s2NUSD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NUSD, s1NUSD, s2NUSD]
   ring
 
 def massSigRevUSD (q wu wd ws : R) : R :=
@@ -472,7 +481,7 @@ def massSigRevUSD (q wu wd ws : R) : R :=
 theorem massSigRevUSD_eq (q wu wd ws : R) :
     massSigRevUSD q wu wd ws = 2*q ^ 14*ws + 3*q ^ 12*ws + 3*q ^ 12*wu + 3*q ^ 10*ws + 7*q ^ 10*wu + 2*q ^ 8*ws + 8*q ^ 8*wu + q ^ 6*ws + 5*q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
   unfold massSigRevUSD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigUSD, s1SigUSD, s2SigUSD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigUSD, s1SigUSD, s2SigUSD]
   ring
 
 def massXiRevUSD (q wu wd ws : R) : R :=
@@ -481,7 +490,7 @@ def massXiRevUSD (q wu wd ws : R) : R :=
 theorem massXiRevUSD_eq (q wu wd ws : R) :
     massXiRevUSD q wu wd ws = 2*q ^ 14*ws + 3*q ^ 12*ws + 3*q ^ 12*wu + 4*q ^ 10*ws + 6*q ^ 10*wu + 7*q ^ 8*ws + 3*q ^ 8*wu + 6*q ^ 6*ws + 2*q ^ 4*ws := by
   unfold massXiRevUSD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiUSD, s1XiUSD, s2XiUSD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiUSD, s1XiUSD, s2XiUSD]
   ring
 
 theorem xi_minus_nRevUSD (q a δ : R) :
@@ -583,7 +592,7 @@ private lemma blk6S12DSU_eq (q : R) :
       (0, 0, 0, 0, q ^ 2, 0)
       (q ^ 2, q ^ 3 - q, 0, 0, 0, 0)
       (0, 0, q ^ 2, 0, q ^ 3 - q, 0) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 private lemma blk6S21DSU_eq (q : R) :
     mul6 (blk6S2DSU q) (blk6S1DSU q) =
@@ -593,14 +602,14 @@ private lemma blk6S21DSU_eq (q : R) :
       (q ^ 2, 0, 0, 0, 0, 0)
       (0, q ^ 3 - q, 0, q ^ 2, 0, q ^ 3 - q)
       (0, q ^ 2, 0, 0, 0, 0) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 /-- The braid relation on the block, in left-bracketed form. -/
 theorem braid6DSU (q : R) :
     mul6 (mul6 (blk6S1DSU q) (blk6S2DSU q)) (blk6S1DSU q) =
       mul6 (mul6 (blk6S2DSU q) (blk6S1DSU q)) (blk6S2DSU q) := by
   rw [blk6S12DSU_eq, blk6S21DSU_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 private lemma blk6S121DSU_eq (q : R) :
     mul6 (mul6 (blk6S1DSU q) (blk6S2DSU q)) (blk6S1DSU q) =
@@ -610,43 +619,44 @@ private lemma blk6S121DSU_eq (q : R) :
       (0, q ^ 3, 0, 0, 0, 0)
       (q ^ 4 - q ^ 2, q ^ 5 - 2*q ^ 3 + q, q ^ 3, 0, q ^ 4 - q ^ 2, 0)
       (q ^ 3, q ^ 4 - q ^ 2, 0, 0, 0, 0) := by
-  rw [blk6S12DSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  rw [blk6S12DSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 theorem octetProj6DSU_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj6DSU q) = heckeFull6 q (blk6S1DSU q) (blk6S2DSU q) := by
   unfold heckeFull6
   rw [blk6S121DSU_eq, blk6S12DSU_eq, blk6S21DSU_eq]
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj6DSU, heckeNorm, blk6S1DSU, blk6S2DSU, mk6, id6, addTab, subTab] <;> ring
+    tab_eval [smulTab, octetProj6DSU, heckeNorm, blk6S1DSU, blk6S2DSU, mk6, id6, addTab, subTab] <;> ring
 
 theorem octetProj6DSU_idem (q : R) :
     mul6 (octetProj6DSU q) (octetProj6DSU q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6DSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, octetProj6DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, octetProj6DSU, mk6] <;> ring
 
 theorem octetProj6DSU_comm_s1 (q : R) :
     mul6 (octetProj6DSU q) (blk6S1DSU q) = mul6 (blk6S1DSU q) (octetProj6DSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6DSU, blk6S1DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6DSU, blk6S1DSU, mk6] <;> ring
 
 theorem isoEDSU_intertwines_s1 (q : R) :
     mul366 (isoEDSU q) (blk6S1DSU q) = mul336 (uusS1DSU q) (isoEDSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoEDSU, blk6S1DSU, uusS1DSU, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul366, mul336, isoEDSU, blk6S1DSU, uusS1DSU, mk6, mk3] <;> ring
 
 theorem isoFDSU_intertwines_s1 (q : R) :
     mul663 (blk6S1DSU q) (isoFDSU q) = mul633 (isoFDSU q) (uusS1DSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFDSU, blk6S1DSU, uusS1DSU, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFDSU, blk6S1DSU, uusS1DSU, mk6, mk3] <;> ring
 
 theorem octetProj6DSU_comm_s2 (q : R) :
     mul6 (octetProj6DSU q) (blk6S2DSU q) = mul6 (blk6S2DSU q) (octetProj6DSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6DSU, blk6S2DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6DSU, blk6S2DSU, mk6] <;> ring
 
 theorem isoEDSU_intertwines_s2 (q : R) :
     mul366 (isoEDSU q) (blk6S2DSU q) = mul336 (uusS2DSU q) (isoEDSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoEDSU, blk6S2DSU, uusS2DSU, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul366, mul336, isoEDSU, blk6S2DSU, uusS2DSU, mk6, mk3] <;> ring
 
 theorem isoFDSU_intertwines_s2 (q : R) :
     mul663 (blk6S2DSU q) (isoFDSU q) = mul633 (isoFDSU q) (uusS2DSU q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFDSU, blk6S2DSU, uusS2DSU, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFDSU, blk6S2DSU, uusS2DSU, mk6, mk3] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetSing6DSU_eq (q : R) :
     mul6 (octetProj6DSU q) (singlet6DSU q) =
       mk6 (q ^ 6 + q ^ 2, q ^ 3, -q ^ 7 - q ^ 3, -q ^ 6, -q ^ 4, q ^ 5)
@@ -655,14 +665,15 @@ private lemma octetSing6DSU_eq (q : R) :
       (q ^ 8 - q ^ 6 - q ^ 2, -q ^ 7 - q ^ 3, q ^ 7, q ^ 6 + q ^ 4, -q ^ 6, q ^ 7)
       (-q ^ 8 - q ^ 4 + q ^ 2, q ^ 3, q ^ 9 - q ^ 7 + q ^ 5 - q ^ 3 + q, q ^ 8 - q ^ 6 - q ^ 2, q ^ 6 + q ^ 2, -q ^ 7 - q ^ 3)
       (q ^ 9 - q ^ 7 + q ^ 5 - q ^ 3 + q, -q ^ 8 - q ^ 4 + q ^ 2, q ^ 8 - q ^ 6 - q ^ 2, q ^ 7, -q ^ 7 - q ^ 3, q ^ 8 + q ^ 4) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6DSU, singlet6DSU, subTab, smulTab, id6, mul636, isoFDSU, isoEDSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6DSU, singlet6DSU, subTab, smulTab, id6, mul636, isoFDSU, isoEDSU, mk6] <;> ring
 
 theorem octetSing6DSU_idem (q : R) :
     mul6 (mul6 (octetProj6DSU q) (singlet6DSU q)) (mul6 (octetProj6DSU q) (singlet6DSU q)) =
       smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6DSU q) (singlet6DSU q)) := by
   rw [octetSing6DSU_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
+set_option maxHeartbeats 800000 in
 private lemma octetTrip6DSU_eq (q : R) :
     mul6 (octetProj6DSU q) (triplet6DSU q) =
       mk6 (q ^ 8 + q ^ 4, -q ^ 7, q ^ 7 + q ^ 3, -q ^ 4, -q ^ 6, -q ^ 5)
@@ -671,13 +682,13 @@ private lemma octetTrip6DSU_eq (q : R) :
       (-q ^ 8 - q ^ 4 + q ^ 2, q ^ 7 + q ^ 3, -q ^ 3, q ^ 6 + q ^ 4, -q ^ 4, -q ^ 3)
       (q ^ 8 - q ^ 6 - q ^ 2, -q ^ 7, -q ^ 9 + q ^ 7 - q ^ 5 + q ^ 3 - q, -q ^ 8 - q ^ 4 + q ^ 2, q ^ 8 + q ^ 4, q ^ 7 + q ^ 3)
       (-q ^ 9 + q ^ 7 - q ^ 5 + q ^ 3 - q, q ^ 8 - q ^ 6 - q ^ 2, -q ^ 8 - q ^ 4 + q ^ 2, -q ^ 3, q ^ 7 + q ^ 3, q ^ 6 + q ^ 2) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6DSU, triplet6DSU, subTab, smulTab, id6, mul636, isoFDSU, isoEDSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6DSU, triplet6DSU, subTab, smulTab, id6, mul636, isoFDSU, isoEDSU, mk6] <;> ring
 
 theorem octetTrip6DSU_idem (q : R) :
     mul6 (mul6 (octetProj6DSU q) (triplet6DSU q)) (mul6 (octetProj6DSU q) (triplet6DSU q)) =
       smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6DSU q) (triplet6DSU q)) := by
   rw [octetTrip6DSU_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
 private lemma m11DSU_eq (q : R) :
     mul6 (blk6S1DSU q) (blk6S1DSU q) =
@@ -687,7 +698,7 @@ private lemma m11DSU_eq (q : R) :
       (0, 0, 0, q ^ 2, 0, q ^ 3 - q)
       (0, q ^ 3 - q, 0, 0, q ^ 2, 0)
       (0, 0, 0, q ^ 3 - q, 0, q ^ 4 - q ^ 2 + 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 private lemma m211DSU_eq (q : R) :
     mul6 (blk6S2DSU q) (mul6 (blk6S1DSU q) (blk6S1DSU q)) =
@@ -697,7 +708,7 @@ private lemma m211DSU_eq (q : R) :
       (q ^ 4 - q ^ 2, 0, q ^ 3, 0, 0, 0)
       (0, q ^ 5 - 2*q ^ 3 + q, 0, q ^ 4 - q ^ 2, q ^ 4 - q ^ 2, q ^ 5 - q ^ 3 + q)
       (0, q ^ 4 - q ^ 2, 0, 0, q ^ 3, 0) := by
-  rw [m11DSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  rw [m11DSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 private lemma mL3DSU_eq (q : R) :
     mul6 (mul6 (blk6S2DSU q) (mul6 (blk6S1DSU q) (blk6S1DSU q))) (blk6S2DSU q) =
@@ -707,7 +718,7 @@ private lemma mL3DSU_eq (q : R) :
       (0, q ^ 5 - q ^ 3, q ^ 5 - q ^ 3, q ^ 4, 0, 0)
       (q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 7 - 3*q ^ 5 + 3*q ^ 3 - q, q ^ 5 - q ^ 3, 0, 2*q ^ 6 - 3*q ^ 4 + 2*q ^ 2, q ^ 5 - q ^ 3)
       (q ^ 5 - q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, 0, q ^ 5 - q ^ 3, q ^ 4) := by
-  rw [m211DSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  rw [m211DSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 /-- Cleared `Lambda` mass (order DSU). -/
 def massLambdaDSU (q wu wd ws : R) : R :=
@@ -717,7 +728,7 @@ theorem massLambdaDSU_eq (q wu wd ws : R) :
     massLambdaDSU q wu wd ws = q ^ 14*wd + q ^ 14*ws + 2*q ^ 12*wd + 4*q ^ 12*ws + 2*q ^ 10*wd + 2*q ^ 10*ws + 6*q ^ 10*wu + 3*q ^ 8*wd + 4*q ^ 8*ws + 3*q ^ 8*wu + 2*q ^ 6*wd + q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*wd := by
   unfold massLambdaDSU murphy6Of
   rw [octetSing6DSU_eq, mL3DSU_eq, m11DSU_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 /-- Cleared `Sigma0` mass (order DSU). -/
@@ -728,7 +739,7 @@ theorem massSigma0DSU_eq (q wu wd ws : R) :
     massSigma0DSU q wu wd ws = 2*q ^ 14*wd + 2*q ^ 12*wd + q ^ 12*ws + 3*q ^ 12*wu + 3*q ^ 10*wd + 4*q ^ 10*ws + 3*q ^ 10*wu + 2*q ^ 8*wd + 2*q ^ 8*ws + 6*q ^ 8*wu + 2*q ^ 6*wd + 4*q ^ 6*ws + q ^ 4*wd + q ^ 4*ws := by
   unfold massSigma0DSU murphy6Of
   rw [octetTrip6DSU_eq, mL3DSU_eq, m11DSU_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 def s1NDSU (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, q ^ 2 - 1, q) (0, q, 0)
@@ -741,7 +752,7 @@ theorem octetProj3NDSU_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3NDSU q) = heckeFull3 q (s1NDSU q) (s2NDSU q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3NDSU, heckeNorm, s1NDSU, s2NDSU, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3NDSU, heckeNorm, s1NDSU, s2NDSU, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massNDSU (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3NDSU q) (murphy3Of q (s1NDSU q) (s2NDSU q) wu wd))
@@ -749,7 +760,7 @@ def massNDSU (q wu wd ws : R) : R :=
 theorem massNDSU_eq (q wu wd ws : R) :
     massNDSU q wu wd ws = q ^ 14*wd + q ^ 14*wu + q ^ 12*wd + 5*q ^ 12*wu + 2*q ^ 10*wd + 8*q ^ 10*wu + 3*q ^ 8*wd + 7*q ^ 8*wu + 3*q ^ 6*wd + 3*q ^ 6*wu + 2*q ^ 4*wd := by
   unfold massNDSU murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NDSU, s1NDSU, s2NDSU]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NDSU, s1NDSU, s2NDSU]
   ring
 
 def s1SigDSU (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, q ^ 2 - 1, q) (0, q, 0)
@@ -762,7 +773,7 @@ theorem octetProj3SigDSU_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3SigDSU q) = heckeFull3 q (s1SigDSU q) (s2SigDSU q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3SigDSU, heckeNorm, s1SigDSU, s2SigDSU, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3SigDSU, heckeNorm, s1SigDSU, s2SigDSU, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massSigDSU (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3SigDSU q) (murphy3Of q (s1SigDSU q) (s2SigDSU q) wu ws))
@@ -770,7 +781,7 @@ def massSigDSU (q wu wd ws : R) : R :=
 theorem massSigDSU_eq (q wu wd ws : R) :
     massSigDSU q wu wd ws = q ^ 14*ws + q ^ 14*wu + q ^ 12*ws + 5*q ^ 12*wu + 2*q ^ 10*ws + 8*q ^ 10*wu + 3*q ^ 8*ws + 7*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
   unfold massSigDSU murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigDSU, s1SigDSU, s2SigDSU]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigDSU, s1SigDSU, s2SigDSU]
   ring
 
 def s1XiDSU (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
@@ -783,7 +794,7 @@ theorem octetProj3XiDSU_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3XiDSU q) = heckeFull3 q (s1XiDSU q) (s2XiDSU q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3XiDSU, heckeNorm, s1XiDSU, s2XiDSU, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3XiDSU, heckeNorm, s1XiDSU, s2XiDSU, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massXiDSU (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3XiDSU q) (murphy3Of q (s1XiDSU q) (s2XiDSU q) ws wu))
@@ -791,7 +802,7 @@ def massXiDSU (q wu wd ws : R) : R :=
 theorem massXiDSU_eq (q wu wd ws : R) :
     massXiDSU q wu wd ws = 2*q ^ 14*ws + 6*q ^ 12*ws + 7*q ^ 10*ws + 3*q ^ 10*wu + 4*q ^ 8*ws + 6*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
   unfold massXiDSU murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiDSU, s1XiDSU, s2XiDSU]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiDSU, s1XiDSU, s2XiDSU]
   ring
 
 theorem xi_minus_nDSU (q a δ : R) :
@@ -820,7 +831,7 @@ private lemma m11RevDSU_eq (q : R) :
       (0, 0, 0, q ^ 4 - q ^ 2 + 1, 0, -q ^ 3 + q)
       (0, -q ^ 3 + q, 0, 0, q ^ 4 - q ^ 2 + 1, 0)
       (0, 0, 0, -q ^ 3 + q, 0, q ^ 2) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 private lemma m211RevDSU_eq (q : R) :
     mul6 (inv6 q (blk6S2DSU q)) (mul6 (inv6 q (blk6S1DSU q)) (inv6 q (blk6S1DSU q))) =
@@ -830,7 +841,7 @@ private lemma m211RevDSU_eq (q : R) :
       (-q ^ 4 + q ^ 2, 0, q ^ 5 - q ^ 3 + q, -q ^ 6 + 2*q ^ 4 - 2*q ^ 2 + 1, 0, q ^ 5 - 2*q ^ 3 + q)
       (0, 0, 0, -q ^ 4 + q ^ 2, 0, q ^ 3)
       (0, -q ^ 4 + q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q, q ^ 5 - q ^ 3 + q, -q ^ 4 + q ^ 2) := by
-  rw [m11RevDSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  rw [m11RevDSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 private lemma mL3RevDSU_eq (q : R) :
     mul6 (mul6 (inv6 q (blk6S2DSU q)) (mul6 (inv6 q (blk6S1DSU q)) (inv6 q (blk6S1DSU q)))) (inv6 q (blk6S2DSU q)) =
@@ -840,7 +851,7 @@ private lemma mL3RevDSU_eq (q : R) :
       (q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 5 + q ^ 3, -q ^ 7 + 2*q ^ 5 - 2*q ^ 3 + q, q ^ 8 - 2*q ^ 6 + 3*q ^ 4 - 2*q ^ 2 + 1, q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 7 + 3*q ^ 5 - 3*q ^ 3 + q)
       (0, 0, -q ^ 5 + q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 4, -q ^ 5 + q ^ 3)
       (-q ^ 5 + q ^ 3, 0, q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 7 + 3*q ^ 5 - 3*q ^ 3 + q, -q ^ 5 + q ^ 3, 2*q ^ 6 - 3*q ^ 4 + 2*q ^ 2) := by
-  rw [m211RevDSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
+  rw [m211RevDSU_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1DSU, blk6S2DSU, mk6] <;> ring
 
 /-- Cleared `Lambda` mass (order DSU, reversed). -/
 def massLambdaRevDSU (q wu wd ws : R) : R :=
@@ -850,7 +861,7 @@ theorem massLambdaRevDSU_eq (q wu wd ws : R) :
     massLambdaRevDSU q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*wd + q ^ 12*ws + 2*q ^ 12*wu + 3*q ^ 10*wd + 4*q ^ 10*ws + 3*q ^ 10*wu + 6*q ^ 8*wd + 2*q ^ 8*ws + 2*q ^ 8*wu + 4*q ^ 6*ws + 2*q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
   unfold massLambdaRevDSU murphy6Of
   rw [octetSing6DSU_eq, mL3RevDSU_eq, m11RevDSU_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 /-- Cleared `Sigma0` mass (order DSU, reversed). -/
@@ -861,7 +872,7 @@ theorem massSigma0RevDSU_eq (q wu wd ws : R) :
     massSigma0RevDSU q wu wd ws = q ^ 14*ws + q ^ 14*wu + 4*q ^ 12*ws + 2*q ^ 12*wu + 6*q ^ 10*wd + 2*q ^ 10*ws + 2*q ^ 10*wu + 3*q ^ 8*wd + 4*q ^ 8*ws + 3*q ^ 8*wu + 3*q ^ 6*wd + q ^ 6*ws + 2*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massSigma0RevDSU murphy6Of
   rw [octetTrip6DSU_eq, mL3RevDSU_eq, m11RevDSU_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 def massNRevDSU (q wu wd ws : R) : R :=
@@ -870,7 +881,7 @@ def massNRevDSU (q wu wd ws : R) : R :=
 theorem massNRevDSU_eq (q wu wd ws : R) :
     massNRevDSU q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*wd + 3*q ^ 12*wu + 6*q ^ 10*wd + 4*q ^ 10*wu + 3*q ^ 8*wd + 7*q ^ 8*wu + 6*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massNRevDSU murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NDSU, s1NDSU, s2NDSU]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NDSU, s1NDSU, s2NDSU]
   ring
 
 def massSigRevDSU (q wu wd ws : R) : R :=
@@ -879,7 +890,7 @@ def massSigRevDSU (q wu wd ws : R) : R :=
 theorem massSigRevDSU_eq (q wu wd ws : R) :
     massSigRevDSU q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*ws + 3*q ^ 12*wu + 6*q ^ 10*ws + 4*q ^ 10*wu + 3*q ^ 8*ws + 7*q ^ 8*wu + 6*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massSigRevDSU murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigDSU, s1SigDSU, s2SigDSU]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigDSU, s1SigDSU, s2SigDSU]
   ring
 
 def massXiRevDSU (q wu wd ws : R) : R :=
@@ -888,7 +899,7 @@ def massXiRevDSU (q wu wd ws : R) : R :=
 theorem massXiRevDSU_eq (q wu wd ws : R) :
     massXiRevDSU q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*ws + 3*q ^ 12*wu + 7*q ^ 10*ws + 3*q ^ 10*wu + 8*q ^ 8*ws + 2*q ^ 8*wu + 5*q ^ 6*ws + q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
   unfold massXiRevDSU murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiDSU, s1XiDSU, s2XiDSU]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiDSU, s1XiDSU, s2XiDSU]
   ring
 
 theorem xi_minus_nRevDSU (q a δ : R) :
@@ -983,7 +994,7 @@ private lemma blk6S12SUD_eq (q : R) :
       (0, 0, q ^ 3 - q, 0, q ^ 2, q ^ 3 - q)
       (q ^ 2, 0, 0, 0, 0, 0)
       (0, 0, q ^ 2, 0, 0, 0) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 private lemma blk6S21SUD_eq (q : R) :
     mul6 (blk6S2SUD q) (blk6S1SUD q) =
@@ -993,14 +1004,14 @@ private lemma blk6S21SUD_eq (q : R) :
       (q ^ 2, 0, q ^ 3 - q, 0, 0, 0)
       (0, 0, 0, q ^ 2, 0, 0)
       (0, q ^ 2, 0, q ^ 3 - q, 0, 0) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 /-- The braid relation on the block, in left-bracketed form. -/
 theorem braid6SUD (q : R) :
     mul6 (mul6 (blk6S1SUD q) (blk6S2SUD q)) (blk6S1SUD q) =
       mul6 (mul6 (blk6S2SUD q) (blk6S1SUD q)) (blk6S2SUD q) := by
   rw [blk6S12SUD_eq, blk6S21SUD_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 private lemma blk6S121SUD_eq (q : R) :
     mul6 (mul6 (blk6S1SUD q) (blk6S2SUD q)) (blk6S1SUD q) =
@@ -1010,42 +1021,42 @@ private lemma blk6S121SUD_eq (q : R) :
       (q ^ 4 - q ^ 2, q ^ 3, q ^ 5 - 2*q ^ 3 + q, q ^ 4 - q ^ 2, 0, 0)
       (0, 0, q ^ 3, 0, 0, 0)
       (q ^ 3, 0, q ^ 4 - q ^ 2, 0, 0, 0) := by
-  rw [blk6S12SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  rw [blk6S12SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 theorem octetProj6SUD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj6SUD q) = heckeFull6 q (blk6S1SUD q) (blk6S2SUD q) := by
   unfold heckeFull6
   rw [blk6S121SUD_eq, blk6S12SUD_eq, blk6S21SUD_eq]
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj6SUD, heckeNorm, blk6S1SUD, blk6S2SUD, mk6, id6, addTab, subTab] <;> ring
+    tab_eval [smulTab, octetProj6SUD, heckeNorm, blk6S1SUD, blk6S2SUD, mk6, id6, addTab, subTab] <;> ring
 
 theorem octetProj6SUD_idem (q : R) :
     mul6 (octetProj6SUD q) (octetProj6SUD q) = smulTab (q ^ 4 + q ^ 2 + 1) (octetProj6SUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, octetProj6SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, octetProj6SUD, mk6] <;> ring
 
 theorem octetProj6SUD_comm_s1 (q : R) :
     mul6 (octetProj6SUD q) (blk6S1SUD q) = mul6 (blk6S1SUD q) (octetProj6SUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, blk6S1SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6SUD, blk6S1SUD, mk6] <;> ring
 
 theorem isoESUD_intertwines_s1 (q : R) :
     mul366 (isoESUD q) (blk6S1SUD q) = mul336 (uusS1SUD q) (isoESUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoESUD, blk6S1SUD, uusS1SUD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul366, mul336, isoESUD, blk6S1SUD, uusS1SUD, mk6, mk3] <;> ring
 
 theorem isoFSUD_intertwines_s1 (q : R) :
     mul663 (blk6S1SUD q) (isoFSUD q) = mul633 (isoFSUD q) (uusS1SUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFSUD, blk6S1SUD, uusS1SUD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFSUD, blk6S1SUD, uusS1SUD, mk6, mk3] <;> ring
 
 theorem octetProj6SUD_comm_s2 (q : R) :
     mul6 (octetProj6SUD q) (blk6S2SUD q) = mul6 (blk6S2SUD q) (octetProj6SUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, blk6S2SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6SUD, blk6S2SUD, mk6] <;> ring
 
 theorem isoESUD_intertwines_s2 (q : R) :
     mul366 (isoESUD q) (blk6S2SUD q) = mul336 (uusS2SUD q) (isoESUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul366, mul336, isoESUD, blk6S2SUD, uusS2SUD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul366, mul336, isoESUD, blk6S2SUD, uusS2SUD, mk6, mk3] <;> ring
 
 theorem isoFSUD_intertwines_s2 (q : R) :
     mul663 (blk6S2SUD q) (isoFSUD q) = mul633 (isoFSUD q) (uusS2SUD q) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul663, mul633, isoFSUD, blk6S2SUD, uusS2SUD, mk6, mk3] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul663, mul633, isoFSUD, blk6S2SUD, uusS2SUD, mk6, mk3] <;> ring
 
 private lemma octetSing6SUD_eq (q : R) :
     mul6 (octetProj6SUD q) (singlet6SUD q) =
@@ -1055,13 +1066,13 @@ private lemma octetSing6SUD_eq (q : R) :
       (-q ^ 4, -q ^ 7 - q ^ 3, q ^ 3, q ^ 6 + q ^ 2, -q ^ 6, q ^ 5)
       (-q ^ 6, q ^ 7, q ^ 5, -q ^ 6, q ^ 6 + q ^ 4, -q ^ 5 - q ^ 3)
       (q ^ 5, -q ^ 6, -q ^ 4, q ^ 5, -q ^ 5 - q ^ 3, q ^ 4 + q ^ 2) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, singlet6SUD, subTab, smulTab, id6, mul636, isoFSUD, isoESUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6SUD, singlet6SUD, subTab, smulTab, id6, mul636, isoFSUD, isoESUD, mk6] <;> ring
 
 theorem octetSing6SUD_idem (q : R) :
     mul6 (mul6 (octetProj6SUD q) (singlet6SUD q)) (mul6 (octetProj6SUD q) (singlet6SUD q)) =
       smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6SUD q) (singlet6SUD q)) := by
   rw [octetSing6SUD_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
 private lemma octetTrip6SUD_eq (q : R) :
     mul6 (octetProj6SUD q) (triplet6SUD q) =
@@ -1071,13 +1082,13 @@ private lemma octetTrip6SUD_eq (q : R) :
       (-q ^ 6, q ^ 7 + q ^ 3, -q ^ 7, q ^ 8 + q ^ 4, -q ^ 4, -q ^ 5)
       (-q ^ 4, -q ^ 3, -q ^ 5, -q ^ 4, q ^ 6 + q ^ 4, q ^ 7 + q ^ 5)
       (-q ^ 5, -q ^ 4, -q ^ 6, -q ^ 5, q ^ 7 + q ^ 5, q ^ 8 + q ^ 6) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, octetProj6SUD, triplet6SUD, subTab, smulTab, id6, mul636, isoFSUD, isoESUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, octetProj6SUD, triplet6SUD, subTab, smulTab, id6, mul636, isoFSUD, isoESUD, mk6] <;> ring
 
 theorem octetTrip6SUD_idem (q : R) :
     mul6 (mul6 (octetProj6SUD q) (triplet6SUD q)) (mul6 (octetProj6SUD q) (triplet6SUD q)) =
       smulTab (q ^ 2*(q ^ 2 + 1)*(q ^ 2 - q + 1)*(q ^ 2 + q + 1)) (mul6 (octetProj6SUD q) (triplet6SUD q)) := by
   rw [octetTrip6SUD_eq]
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, smulTab, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, smulTab, mk6] <;> ring
 
 private lemma m11SUD_eq (q : R) :
     mul6 (blk6S1SUD q) (blk6S1SUD q) =
@@ -1087,7 +1098,7 @@ private lemma m11SUD_eq (q : R) :
       (0, 0, 0, q ^ 4 - q ^ 2 + 1, 0, q ^ 3 - q)
       (0, q ^ 3 - q, 0, 0, q ^ 2, 0)
       (0, 0, 0, q ^ 3 - q, 0, q ^ 2) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 private lemma m211SUD_eq (q : R) :
     mul6 (blk6S2SUD q) (mul6 (blk6S1SUD q) (blk6S1SUD q)) =
@@ -1097,7 +1108,7 @@ private lemma m211SUD_eq (q : R) :
       (q ^ 4 - q ^ 2, 0, q ^ 5 - q ^ 3 + q, 0, 0, 0)
       (0, 0, 0, q ^ 4 - q ^ 2, 0, q ^ 3)
       (0, q ^ 4 - q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q, q ^ 3, q ^ 4 - q ^ 2) := by
-  rw [m11SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  rw [m11SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 private lemma mL3SUD_eq (q : R) :
     mul6 (mul6 (blk6S2SUD q) (mul6 (blk6S1SUD q) (blk6S1SUD q))) (blk6S2SUD q) =
@@ -1107,7 +1118,7 @@ private lemma mL3SUD_eq (q : R) :
       (q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 5 - q ^ 3, q ^ 7 - 2*q ^ 5 + 2*q ^ 3 - q, q ^ 6 - q ^ 4 + q ^ 2, 0, 0)
       (0, 0, q ^ 5 - q ^ 3, 0, q ^ 4, q ^ 5 - q ^ 3)
       (q ^ 5 - q ^ 3, 0, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, q ^ 5 - q ^ 3, q ^ 6 - q ^ 4 + q ^ 2) := by
-  rw [m211SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  rw [m211SUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 /-- Cleared `Lambda` mass (order SUD). -/
 def massLambdaSUD (q wu wd ws : R) : R :=
@@ -1117,7 +1128,7 @@ theorem massLambdaSUD_eq (q wu wd ws : R) :
     massLambdaSUD q wu wd ws = 2*q ^ 14*ws + 3*q ^ 12*ws + 3*q ^ 12*wu + 6*q ^ 10*wd + 3*q ^ 10*ws + q ^ 10*wu + 3*q ^ 8*wd + 2*q ^ 8*ws + 5*q ^ 8*wu + 3*q ^ 6*wd + q ^ 6*ws + 2*q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
   unfold massLambdaSUD murphy6Of
   rw [octetSing6SUD_eq, mL3SUD_eq, m11SUD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 /-- Cleared `Sigma0` mass (order SUD). -/
@@ -1128,7 +1139,7 @@ theorem massSigma0SUD_eq (q wu wd ws : R) :
     massSigma0SUD q wu wd ws = q ^ 14*ws + q ^ 14*wu + 3*q ^ 12*wd + q ^ 12*ws + 2*q ^ 12*wu + 3*q ^ 10*wd + 2*q ^ 10*ws + 5*q ^ 10*wu + 6*q ^ 8*wd + 3*q ^ 8*ws + q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
   unfold massSigma0SUD murphy6Of
   rw [octetTrip6SUD_eq, mL3SUD_eq, m11SUD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 def s1NSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
@@ -1141,7 +1152,7 @@ theorem octetProj3NSUD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3NSUD q) = heckeFull3 q (s1NSUD q) (s2NSUD q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3NSUD, heckeNorm, s1NSUD, s2NSUD, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3NSUD, heckeNorm, s1NSUD, s2NSUD, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massNSUD (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3NSUD q) (murphy3Of q (s1NSUD q) (s2NSUD q) wu wd))
@@ -1149,7 +1160,7 @@ def massNSUD (q wu wd ws : R) : R :=
 theorem massNSUD_eq (q wu wd ws : R) :
     massNSUD q wu wd ws = 2*q ^ 14*wu + 6*q ^ 12*wu + 3*q ^ 10*wd + 7*q ^ 10*wu + 6*q ^ 8*wd + 4*q ^ 8*wu + 3*q ^ 6*wd + 3*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massNSUD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NSUD, s1NSUD, s2NSUD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NSUD, s1NSUD, s2NSUD]
   ring
 
 def s1SigSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, q ^ 2 - 1, q) (0, q, 0)
@@ -1162,7 +1173,7 @@ theorem octetProj3SigSUD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3SigSUD q) = heckeFull3 q (s1SigSUD q) (s2SigSUD q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3SigSUD, heckeNorm, s1SigSUD, s2SigSUD, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3SigSUD, heckeNorm, s1SigSUD, s2SigSUD, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massSigSUD (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3SigSUD q) (murphy3Of q (s1SigSUD q) (s2SigSUD q) wu ws))
@@ -1170,7 +1181,7 @@ def massSigSUD (q wu wd ws : R) : R :=
 theorem massSigSUD_eq (q wu wd ws : R) :
     massSigSUD q wu wd ws = q ^ 14*ws + q ^ 14*wu + q ^ 12*ws + 5*q ^ 12*wu + 2*q ^ 10*ws + 8*q ^ 10*wu + 3*q ^ 8*ws + 7*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
   unfold massSigSUD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigSUD, s1SigSUD, s2SigSUD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigSUD, s1SigSUD, s2SigSUD]
   ring
 
 def s1XiSUD (q : R) : Tab 3 3 R := mk3 (q ^ 2, 0, 0) (0, 0, q) (0, q, q ^ 2 - 1)
@@ -1183,7 +1194,7 @@ theorem octetProj3XiSUD_hecke (q : R) :
     smulTab (q ^ 2 + 1) (octetProj3XiSUD q) = heckeFull3 q (s1XiSUD q) (s2XiSUD q) := by
   unfold heckeFull3
   funext i j; fin_cases i <;> fin_cases j <;>
-    dsimp [smulTab, octetProj3XiSUD, heckeNorm, s1XiSUD, s2XiSUD, mk3, id3, addTab, subTab, mul3] <;> ring
+    tab_eval [smulTab, octetProj3XiSUD, heckeNorm, s1XiSUD, s2XiSUD, mk3, id3, addTab, subTab, mul3] <;> ring
 
 def massXiSUD (q wu wd ws : R) : R :=
   q ^ 2 * (q ^ 2 + 1) * trace3 (mul3 (octetProj3XiSUD q) (murphy3Of q (s1XiSUD q) (s2XiSUD q) ws wu))
@@ -1191,7 +1202,7 @@ def massXiSUD (q wu wd ws : R) : R :=
 theorem massXiSUD_eq (q wu wd ws : R) :
     massXiSUD q wu wd ws = 2*q ^ 14*ws + 6*q ^ 12*ws + 7*q ^ 10*ws + 3*q ^ 10*wu + 4*q ^ 8*ws + 6*q ^ 8*wu + 3*q ^ 6*ws + 3*q ^ 6*wu + 2*q ^ 4*ws := by
   unfold massXiSUD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiSUD, s1XiSUD, s2XiSUD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiSUD, s1XiSUD, s2XiSUD]
   ring
 
 theorem xi_minus_nSUD (q a δ : R) :
@@ -1220,7 +1231,7 @@ private lemma m11RevSUD_eq (q : R) :
       (0, 0, 0, q ^ 2, 0, -q ^ 3 + q)
       (0, -q ^ 3 + q, 0, 0, q ^ 4 - q ^ 2 + 1, 0)
       (0, 0, 0, -q ^ 3 + q, 0, q ^ 4 - q ^ 2 + 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 private lemma m211RevSUD_eq (q : R) :
     mul6 (inv6 q (blk6S2SUD q)) (mul6 (inv6 q (blk6S1SUD q)) (inv6 q (blk6S1SUD q))) =
@@ -1230,7 +1241,7 @@ private lemma m211RevSUD_eq (q : R) :
       (-q ^ 4 + q ^ 2, 0, q ^ 3, -q ^ 4 + q ^ 2, 0, q ^ 5 - 2*q ^ 3 + q)
       (0, q ^ 5 - 2*q ^ 3 + q, 0, -q ^ 4 + q ^ 2, -q ^ 6 + 2*q ^ 4 - 2*q ^ 2 + 1, q ^ 5 - q ^ 3 + q)
       (0, -q ^ 4 + q ^ 2, 0, 0, q ^ 5 - q ^ 3 + q, 0) := by
-  rw [m11RevSUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  rw [m11RevSUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 private lemma mL3RevSUD_eq (q : R) :
     mul6 (mul6 (inv6 q (blk6S2SUD q)) (mul6 (inv6 q (blk6S1SUD q)) (inv6 q (blk6S1SUD q)))) (inv6 q (blk6S2SUD q)) =
@@ -1240,7 +1251,7 @@ private lemma mL3RevSUD_eq (q : R) :
       (0, -q ^ 5 + q ^ 3, -q ^ 5 + q ^ 3, q ^ 6 - q ^ 4 + q ^ 2, q ^ 6 - 2*q ^ 4 + q ^ 2, 0)
       (q ^ 6 - 2*q ^ 4 + q ^ 2, -q ^ 7 + 3*q ^ 5 - 3*q ^ 3 + q, -q ^ 5 + q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, q ^ 8 - 2*q ^ 6 + 3*q ^ 4 - 2*q ^ 2 + 1, -q ^ 7 + 2*q ^ 5 - 2*q ^ 3 + q)
       (-q ^ 5 + q ^ 3, q ^ 6 - 2*q ^ 4 + q ^ 2, 0, 0, -q ^ 7 + 2*q ^ 5 - 2*q ^ 3 + q, q ^ 6 - q ^ 4 + q ^ 2) := by
-  rw [m211RevSUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> dsimp [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
+  rw [m211RevSUD_eq]; funext i j; fin_cases i <;> fin_cases j <;> tab_eval [mul6, inv6, subTab, smulTab, id6, blk6S1SUD, blk6S2SUD, mk6] <;> ring
 
 /-- Cleared `Lambda` mass (order SUD, reversed). -/
 def massLambdaRevSUD (q wu wd ws : R) : R :=
@@ -1250,7 +1261,7 @@ theorem massLambdaRevSUD_eq (q wu wd ws : R) :
     massLambdaRevSUD q wu wd ws = 2*q ^ 14*wd + 2*q ^ 12*wd + 4*q ^ 12*wu + 3*q ^ 10*wd + 3*q ^ 10*ws + 4*q ^ 10*wu + 2*q ^ 8*wd + 6*q ^ 8*ws + 2*q ^ 8*wu + 2*q ^ 6*wd + 3*q ^ 6*ws + q ^ 6*wu + q ^ 4*wd + q ^ 4*wu := by
   unfold massLambdaRevSUD murphy6Of
   rw [octetSing6SUD_eq, mL3RevSUD_eq, m11RevSUD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 /-- Cleared `Sigma0` mass (order SUD, reversed). -/
@@ -1261,7 +1272,7 @@ theorem massSigma0RevSUD_eq (q wu wd ws : R) :
     massSigma0RevSUD q wu wd ws = q ^ 14*wd + q ^ 14*wu + 2*q ^ 12*wd + 3*q ^ 12*ws + q ^ 12*wu + 2*q ^ 10*wd + 6*q ^ 10*ws + 2*q ^ 10*wu + 3*q ^ 8*wd + 3*q ^ 8*ws + 4*q ^ 8*wu + 2*q ^ 6*wd + 4*q ^ 6*wu + 2*q ^ 4*wd := by
   unfold massSigma0RevSUD murphy6Of
   rw [octetTrip6SUD_eq, mL3RevSUD_eq, m11RevSUD_eq]
-  dsimp [trace6, mul6, mk6, addTab, smulTab, diag6]
+  tab_eval [trace6, mul6, mk6, addTab, smulTab, diag6]
   ring
 
 def massNRevSUD (q wu wd ws : R) : R :=
@@ -1270,7 +1281,7 @@ def massNRevSUD (q wu wd ws : R) : R :=
 theorem massNRevSUD_eq (q wu wd ws : R) :
     massNRevSUD q wu wd ws = 2*q ^ 14*wd + 3*q ^ 12*wd + 3*q ^ 12*wu + 3*q ^ 10*wd + 7*q ^ 10*wu + 2*q ^ 8*wd + 8*q ^ 8*wu + q ^ 6*wd + 5*q ^ 6*wu + q ^ 4*wd + q ^ 4*wu := by
   unfold massNRevSUD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NSUD, s1NSUD, s2NSUD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3NSUD, s1NSUD, s2NSUD]
   ring
 
 def massSigRevSUD (q wu wd ws : R) : R :=
@@ -1279,7 +1290,7 @@ def massSigRevSUD (q wu wd ws : R) : R :=
 theorem massSigRevSUD_eq (q wu wd ws : R) :
     massSigRevSUD q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*ws + 3*q ^ 12*wu + 6*q ^ 10*ws + 4*q ^ 10*wu + 3*q ^ 8*ws + 7*q ^ 8*wu + 6*q ^ 6*wu + 2*q ^ 4*wu := by
   unfold massSigRevSUD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigSUD, s1SigSUD, s2SigSUD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3SigSUD, s1SigSUD, s2SigSUD]
   ring
 
 def massXiRevSUD (q wu wd ws : R) : R :=
@@ -1288,7 +1299,7 @@ def massXiRevSUD (q wu wd ws : R) : R :=
 theorem massXiRevSUD_eq (q wu wd ws : R) :
     massXiRevSUD q wu wd ws = 2*q ^ 14*wu + 3*q ^ 12*ws + 3*q ^ 12*wu + 7*q ^ 10*ws + 3*q ^ 10*wu + 8*q ^ 8*ws + 2*q ^ 8*wu + 5*q ^ 6*ws + q ^ 6*wu + q ^ 4*ws + q ^ 4*wu := by
   unfold massXiRevSUD murphy3Of
-  dsimp [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiSUD, s1XiSUD, s2XiSUD]
+  tab_eval [trace3, mul3, mk3, addTab, smulTab, subTab, diag3, id3, inv3, octetProj3XiSUD, s1XiSUD, s2XiSUD]
   ring
 
 theorem xi_minus_nRevSUD (q a δ : R) :

@@ -18,7 +18,7 @@ for _p in (_ROOT / "tools" / "qou-substrate" / "python", _HERE.parent / "alpha_f
 
 import sympy as sp  # noqa: E402
 from alpha_formation_amplitude_probe import project_rel0s  # noqa: E402
-from qou_substrate.witness import q0_stamped  # noqa: E402
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
 
 DIGITS = 12
 
@@ -111,7 +111,7 @@ def main() -> int:
            "exact": exact, "budget_dex": {k: str(sp.N(v, DIGITS)) for k, v in budget.items()},
            "data": {k: str(v) for k, v in data.items()}, "checks": {k: bool(v) for k, v in checks.items()}}
     (_HERE / "alpha-formation-budget.witness.json").write_text(
-        json.dumps(q0_stamped(out, "proton"), indent=1) + "\n", encoding="utf-8")
+        json.dumps(_WB.stamp_staleness_metadata(q0_stamped(out, "proton"), script_path=__file__, engine="sympy", q0_anchor="proton"), indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
     return 0
 

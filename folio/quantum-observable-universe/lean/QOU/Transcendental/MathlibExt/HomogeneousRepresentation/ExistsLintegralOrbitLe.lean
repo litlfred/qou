@@ -46,7 +46,7 @@ theorem exists_lintegral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompact
     · rw [indicator_of_mem hh, indicator_of_mem (mul_mem_mul hx hh), mul_inv_rev, smul_smul,
         inv_mul_cancel_right]
     · rw [indicator_of_notMem hh]
-      exact zero_le _
+      exact zero_le
   have h₂ : ∫⁻ y, ∫⁻ h in B * K, F (h⁻¹ • y) ∂l ∂ν = l (B * K) * ∫⁻ y, F y ∂ν := by
     rw [lintegral_lintegral_swap hm.aemeasurable]
     have (h : G) : ∫⁻ y, F (h⁻¹ • y) ∂ν = ∫⁻ y, F y ∂ν :=
@@ -58,7 +58,7 @@ theorem exists_lintegral_orbit_le [IsFiniteMeasure ν] [IsFiniteMeasureOnCompact
   rw [h₂] at h₃
   have h₄ : ν ((· • y₀) '' B) * ∫⁻ h in K, F (h⁻¹ • y₀) ∂l ≤ l (B * K) * ∫⁻ y, F y ∂ν := by
     rw [mul_comm]
-    refine (mul_le_mul_left' (measure_mono ?_) _).trans h₃
+    refine (mul_le_mul_right (measure_mono ?_) _).trans h₃
     rintro _ ⟨x, hx, rfl⟩
     exact h₁ x hx
   rw [mul_assoc, ← ENNReal.mul_le_iff_le_inv hV hV']

@@ -3,8 +3,8 @@
   "description": "The odd-channel Habiro datum is located in the bar-asymmetry of the cyclotomic coefficient C_{K,n}: C_n(q)f\u2212C_n(q\u207b\u00b9)f = (C_n(q)\u2212C_n(q\u207b\u00b9))f (f bar-even). 4\u2081 C_n=1 \u21d2 zero odd datum; chiral C_n supplies it. 5\u2082 needs Masbaum's C_{5_2,n}. Lean: HabiroCyclotomicOddLocus. scope-(b).",
   "audit_only": true,
   "tier": "symbolic-exact (bar-parity locator)",
-  "computedAt": "2026-12-22T16:26:32.212713+00:00",
-  "commitSha": "8e2a805994a6fc1c58643fe9ee1e1d62b9404625",
+  "computedAt": "2027-01-02T13:56:26.344973+00:00",
+  "commitSha": "9a6f2a6e16f936dcf2b5ebafc477293fedcf1ead",
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
   "scriptFile": "qbeta_habiro_odd_locus_probe.py",
@@ -38,7 +38,7 @@
     "next_input": "5\u2082 cyclotomic coefficient C_{5_2,n} (Masbaum twist-knot formula) \u2014 to be derived, not invented",
     "supports": "#3966 b3ix"
   },
-  "scriptCommitSha": "96517562c07e40a935cacbc53148e79c1c11f683",
+  "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"

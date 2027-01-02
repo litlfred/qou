@@ -155,8 +155,8 @@ theorem rowPattern_card {μ : YoungDiagram} (t : Tableau μ) (r : ℕ) :
     (Finset.univ.filter (fun l => rowPattern t l < r)).card
       = ∑ j ∈ Finset.range r, μ.rowLen j := by
   have h := filterCard_reindex t (fun cell => cell.1 < r)
-  simp only [rowPattern] at *
-  rw [h, card_cells_row_lt]
+  rw [← card_cells_row_lt]
+  exact h
 
 /-- Every label of a tableau sits in a column of `μ`. -/
 theorem colPattern_mem {μ : YoungDiagram} (t : Tableau μ) (l : Fin (nOf μ)) :

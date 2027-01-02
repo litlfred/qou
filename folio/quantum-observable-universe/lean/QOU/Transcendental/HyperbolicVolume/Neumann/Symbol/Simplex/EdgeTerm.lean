@@ -33,7 +33,7 @@ theorem integral_edge {x : A → Fin 2 → ℂ} {c : A → A → ℂ} {e : ℝ �
   have mb : b ∈ ({a, b, d} : Set A) := by simp
   have md : d ∈ ({a, b, d} : Set A) := by simp
   have hd : ∀ i ∈ ({a, b, d} : Set A), ∀ t ∈ U, HasDerivAt (L i) (deriv (L i) t) t := fun i hi t ht =>
-    (((hL i hi).contDiffAt (hU.mem_nhds ht)).differentiableAt le_rfl).hasDerivAt
+    (((hL i hi).contDiffAt (hU.mem_nhds ht)).differentiableAt (by simp)).hasDerivAt
   have hdc : ∀ i ∈ ({a, b, d} : Set A), ContinuousOn (deriv (L i)) U := fun i hi => (hL i hi).continuousOn_deriv_of_isOpen hU le_rfl
   have hc : ∀ i ∈ ({a, b, d} : Set A), ContinuousOn (L i) U := fun i hi => (hL i hi).continuousOn
   have hlift : ∀ t ∈ U, IsLift (coneZ x (e t) a b d, coneA c (fun i => L i t) a b d, coneB c (fun i => L i t) a b d) := fun t ht =>

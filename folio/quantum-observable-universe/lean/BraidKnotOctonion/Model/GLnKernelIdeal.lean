@@ -113,7 +113,7 @@ theorem wordOf_injective {k : ℕ} : Function.Injective (wordOf (n := n) (k := k
 theorem exists_wordOf {k : ℕ} (w : List ℕ) (hw : w.length = k) (hd : ∀ x ∈ w, x < n) :
     ∃ a : Fin k → Fin n, wordOf a = w := by
   subst hw
-  exact ⟨fun i => ⟨w[i], hd _ (List.getElem_mem _)⟩, List.ofFn_getElem (l := w)⟩
+  exact ⟨fun i => ⟨w[i], hd _ (List.getElem_mem _)⟩, List.ofFn_getElem (xs := w)⟩
 
 /-- `e_a ↦ (−qi)^{ℓ(a)} · a`, from `(R^n)^{⊗k}` to the functions of words. -/
 noncomputable def words (k : ℕ) : P R n k →ₗ[R] (List ℕ → R) :=
@@ -170,13 +170,13 @@ theorem ofLength_single_wordOf {m : ℕ} (a : Fin (m + 1) → Fin n) :
   fun w hw => if_neg fun h => hw (by rw [h, wordOf, List.length_ofFn])
 
 theorem action_add (h : q * qi = 1) {m : ℕ} (x y : Hecke R q qi m) (v : P R n (m + 1)) :
-    ((crossing (n := n) q qi h).heckeAction m (x + y)).hom v
-      = ((crossing (n := n) q qi h).heckeAction m x).hom v
-        + ((crossing (n := n) q qi h).heckeAction m y).hom v := by
+    ((crossing (n := n) q qi h).heckeAction m (x + y)).asHom.hom v
+      = ((crossing (n := n) q qi h).heckeAction m x).asHom.hom v
+        + ((crossing (n := n) q qi h).heckeAction m y).asHom.hom v := by
   rw [map_add]; rfl
 
 theorem action_one (h : q * qi = 1) {m : ℕ} (v : P R n (m + 1)) :
-    ((crossing (n := n) q qi h).heckeAction m 1).hom v = v := by
+    ((crossing (n := n) q qi h).heckeAction m 1).asHom.hom v = v := by
   rw [map_one]; rfl
 
 /-- The crossing of the strands `i`, `i + 1` acts on words as `−q T_i`. -/
@@ -225,7 +225,7 @@ theorem words_gen (h : q * qi = 1) (m : ℕ) (i : Fin m) (v : P R n (m + 1)) :
       rw [hG, gen_tvec' q qi h m i b hb', hba]
     have hGG : G.hom (G.hom (tvec (m + 1) b))
         = (q - qi) • G.hom (tvec (m + 1) b) + tvec (m + 1) b := by
-      have h1 := congrArg (fun x => ((crossing (n := n) q qi h).heckeAction m x).hom
+      have h1 := congrArg (fun x => ((crossing (n := n) q qi h).heckeAction m x).asHom.hom
         (tvec (m + 1) b)) (Hecke.σ_quadratic_qou R q qi m h i)
       simp only [action_mul, action_add, action_smul, HeckeCrossing.heckeAction_σ, action_one] at h1
       exact h1
@@ -243,7 +243,7 @@ theorem words_gen (h : q * qi = 1) (m : ℕ) (i : Fin m) (v : P R n (m + 1)) :
 
 /-- **The action on tensors is the action on words**, under `σ_i ↦ −q T_i`. -/
 theorem words_action (h : q * qi = 1) (m : ℕ) (x : Hecke R q qi m) (v : P R n (m + 1)) :
-    words qi (m + 1) (((crossing (n := n) q qi h).heckeAction m x).hom v)
+    words qi (m + 1) (((crossing (n := n) q qi h).heckeAction m x).asHom.hom v)
       = rep R (qi ^ 2) m (toIwahoriSq R m h x) (words qi (m + 1) v) := by
   obtain ⟨y, rfl⟩ := (toIwahoriSq R m h).symm.surjective x
   rw [AlgEquiv.apply_symm_apply]
@@ -297,7 +297,7 @@ theorem action_eq_zero_iff_kills (h : q * qi = 1) (m : ℕ) (x : Hecke R q qi m)
     rw [map_sub, h2, sub_zero] at h1
     exact h1
   · intro hx
-    refine ModuleCat.hom_ext (LinearMap.ext fun v => ?_)
+    refine CategoryTheory.End.ext (ModuleCat.hom_ext (LinearMap.ext fun v => ?_))
     refine eq_zero_of_words h fun a => ?_
     rw [words_action]
     exact hx _ _ (by rw [wordOf, List.length_ofFn]) fun x hx => by

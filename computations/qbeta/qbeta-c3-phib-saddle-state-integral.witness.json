@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-06T12:40:34.166610+00:00",
-  "commitSha": "2ba9ae737585c6f25ff0c94c6fc9a097b7d3759a",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-01T13:50:29.566659+00:00",
+  "commitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "assertions": [
     {
       "name": "saddle_Im_zero_at_real_meridian",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 4,
   "computation": "qbeta-c3-phib-saddle-state-integral",
   "scriptFile": "qbeta_c3_phib_saddle_state_integral_probe.py",
-  "scriptHash": "e80deb2adcce",
-  "scriptCommitSha": "997594c1a63f1d18d3c7457a257358a906f09d81",
+  "scriptHash": "6a423a75647a",
+  "scriptCommitSha": "a841e5558b26a3fca245d8232e742cfdab1248bf",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,12 +34,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -74,5 +77,11 @@
       "S_vs_handles": "deficit 0.009403, finite-b 0.05783, S(proton) 0.2694, S(muon) 0.3189 (live pins, no fit)",
       "verdict": "state integral is smooth + anchor-blind; it supplies no anchor-dependence of S"
     }
+  },
+  "q0Anchor": "comparison",
+  "q0AnchorReason": "Evaluates Φ_b state-integral saddle at both proton and muon q_0 anchors.",
+  "q0Values": {
+    "proton": "1.1099785827513808075916690956107688798744991218736",
+    "muon": "1.109978595642739046681795129380001752700065561029"
   }
 }

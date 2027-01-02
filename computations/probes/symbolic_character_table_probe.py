@@ -211,13 +211,13 @@ def main() -> int:
     print(f"{'shape':<15} {'dim':<5} {'χ/h':<20} {'expected':<10} {'residue':<10}")
     for r in self_conj_results:
         print(f"  {r['shape']:<13} {r['dim']:<5} "
-              f"{float(r['chi_over_h']):<20.15f} {r['expected_integer']:<10} "
-              f"{float(r['residue']):.2e}")
+              f"{mp.nstr(mp.mpf(r['chi_over_h']), 16):<20} {r['expected_integer']:<10} "
+              f"{mp.nstr(mp.mpf(r['residue']), 3)}")
     print()
     print(f"Pair characters for λ = (3,1,1):")
-    print(f"  adjacent σ_1 σ_2:      χ = {float(chi_adj):.12f},  expected h² = {float(chi_adj_expected):.12f},  res = {float(res_adj):.2e}")
-    print(f"  non-adj σ_1 σ_3:       χ = {float(chi_nonadj):.12f},  expected h²−2 = {float(chi_nonadj_expected):.12f},  res = {float(res_nonadj):.2e}")
-    print(f"  Coxeter σ_1 σ_2 σ_3:   χ = {float(chi_triple):.12f},  expected −h = {float(chi_triple_expected):.12f},  res = {float(res_triple):.2e}")
+    print(f"  adjacent σ_1 σ_2:      χ = {mp.nstr(chi_adj, 13)},  expected h² = {mp.nstr(chi_adj_expected, 13)},  res = {mp.nstr(res_adj, 3)}")
+    print(f"  non-adj σ_1 σ_3:       χ = {mp.nstr(chi_nonadj, 13)},  expected h²−2 = {mp.nstr(chi_nonadj_expected, 13)},  res = {mp.nstr(res_nonadj, 3)}")
+    print(f"  Coxeter σ_1 σ_2 σ_3:   χ = {mp.nstr(chi_triple, 13)},  expected −h = {mp.nstr(chi_triple_expected, 13)},  res = {mp.nstr(res_triple, 3)}")
     return 0
 
 

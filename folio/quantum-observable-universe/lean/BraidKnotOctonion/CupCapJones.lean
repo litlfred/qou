@@ -50,12 +50,12 @@ theorem cup_cap_jones (h2 : IsUnit ((q : K) + ((q⁻¹ : Kˣ) : K)))
       ∀ (n : ℕ) (w : List (Fin n × Bool)),
         closure K X (n + 1) (w.map (letter X q)).prod
           = (((q : K) + ((q⁻¹ : Kˣ) : K)) ^ (n + 1)
-              * T.tr n (heckeWord (q : K) ((q⁻¹ : Kˣ) : K) w)) • 𝟙 (𝟙_ C)) ∧
+              * T.tr n (heckeWord (q : K) ((q⁻¹ : Kˣ) : K) w)) • (1 : End (𝟙_ C))) ∧
     ((q : K) - ((q⁻¹ : Kˣ) : K) ∈ K⁰ → ∀ V : Bundled.{0} → K, IsJones q V →
       ∀ (n : ℕ) (w : List (Fin n × Bool)),
         closure K X (n + 1) (w.map (letter X q)).prod
           = (((q : K) + ((q⁻¹ : Kˣ) : K)) * ((q ^ (2 * signedLength w) : Kˣ) : K) * V (bc w))
-              • 𝟙 (𝟙_ C)) := by
+              • (1 : End (𝟙_ C))) := by
   have hq := q.mul_inv
   have hz : (q : K) ^ 3 * Ring.inverse ((q : K) ^ 2 + 1) * ((q : K) + ((q⁻¹ : Kˣ) : K))
       = (q : K) ^ 2 := by
@@ -71,7 +71,7 @@ theorem cup_cap_jones (h2 : IsUnit ((q : K) + ((q⁻¹ : Kˣ) : K)))
     congr 1
     refine List.map_congr_left fun x _ => ?_
     rcases x with ⟨i, _ | _⟩
-    · simp only [Function.comp, heckeLetter, letter, crossing, Bool.false_eq_true, if_false,
+    · simp only [Function.comp, heckeLetter, letter, crossing, Bool.false_eq_true, ite_false,
         map_sub, map_smul, map_one, heckeAct_σ]
       module
     · simp [Function.comp, heckeLetter, letter, heckeAct_σ]
@@ -79,12 +79,12 @@ theorem cup_cap_jones (h2 : IsUnit ((q : K) + ((q⁻¹ : Kˣ) : K)))
   have hcl : ∀ (n : ℕ) (w : List (Fin n × Bool)),
       closure K X (n + 1) (w.map (letter X q)).prod
         = (((q : K) + ((q⁻¹ : Kˣ) : K)) ^ (n + 1)
-            * T.tr n (heckeWord (q : K) ((q⁻¹ : Kˣ) : K) w)) • 𝟙 (𝟙_ C) := fun n w => by
+            * T.tr n (heckeWord (q : K) ((q⁻¹ : Kˣ) : K) w)) • (1 : End (𝟙_ C)) := fun n w => by
     rw [← hword, closure_heckeAct X hq hd hz T]
   refine ⟨fun n i => ?_, ⟨T, hT, hcl⟩, fun hu V hJ n w => ?_⟩
   · have e := cc_sq X hd n i.rev
     constructor <;>
-    · simp only [letter, crossing, if_true, Bool.false_eq_true, if_false, sub_mul, mul_sub,
+    · simp only [letter, crossing, ite_true, Bool.false_eq_true, ite_false, sub_mul, mul_sub,
         smul_mul_assoc, mul_smul_comm, one_mul, mul_one, e, smul_sub, smul_smul, hq, q.inv_mul]
       module
   · rw [hcl, hV hu V hJ n w]

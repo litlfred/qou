@@ -5,7 +5,7 @@
  "q0Anchor": "independent",
  "q0AnchorReason": "Reads no q0. Teichmueller discrete logs of exceptional units at a degree-1 place; the substrate modulus never enters.",
  "scriptFile": "gswz_epsm_field_variation_probe.py",
- "commitSha": "b26da77f06685e153fd744629c5c4246c0d5aa4f",
+ "commitSha": "b6bb07f7e9096ee77467b537b1e258f763884ea3",
  "beans": [
   "qou-w4gn"
  ],
@@ -40,5 +40,9 @@
    18
   ]
  },
- "scope": "scope-(a) GATE, not an answer to whether eps varies. Computing eps in a second field needs a Bloch element there, and there is no canonical one -- K's came from GSWZ Example 4.3, which does not generalise for free. So this asks the cheaper question that gates it: does the local data determining the class vary at all? Everything the class depended on in this arc entered through the mu_24 discrete logs of the arguments at the degree-1 place. Measured across the catalogued exceptional-unit cubics, K's signature (6, 12) is one of several -- the signature VARIES, so the class is not forced by local structure and the expensive question is live. A constant signature would have been the stronger result; it is not what the data shows. Controls: dlog24 is non-constant on arbitrary units, and every catalogued beta is genuinely an exceptional unit. Nothing wired."
+ "scope": "scope-(a) GATE, not an answer to whether eps varies. Computing eps in a second field needs a Bloch element there, and there is no canonical one -- K's came from GSWZ Example 4.3, which does not generalise for free. So this asks the cheaper question that gates it: does the local data determining the class vary at all? Everything the class depended on in this arc entered through the mu_24 discrete logs of the arguments at the degree-1 place. Measured across the catalogued exceptional-unit cubics, K's signature (6, 12) is one of several -- the signature VARIES, so the class is not forced by local structure and the expensive question is live. A constant signature would have been the stronger result; it is not what the data shows. Controls: dlog24 is non-constant on arbitrary units, and every catalogued beta is genuinely an exceptional unit. Nothing wired.",
+ "scriptHash": "a94a5f9a2e5a",
+ "scriptCommitSha": "0c4b747ab570b501e105c8293da10ee17c15b60e",
+ "computedAt": "2027-01-02T12:38:26.192474+00:00",
+ "durationMs": 0
 }

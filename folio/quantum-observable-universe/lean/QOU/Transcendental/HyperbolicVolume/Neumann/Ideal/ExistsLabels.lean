@@ -61,15 +61,19 @@ theorem exists_labels [Countable Γ] (hfree : ∀ γ : Γ, ∀ p ∈ upperHalfSp
     (fun a => by
       refine IsOpen.inter ?_ ?_
       · by_cases ha : (a : Fin 3 → ℝ) ∈ F.T
-        · convert hgo (F.b a) using 1
-          ext v; exact ⟨fun k => k ha, fun k _ => k⟩
-        · convert isOpen_univ using 1
-          ext v; exact ⟨fun _ => trivial, fun _ k => absurd k ha⟩
+        · have e : {v | (a : Fin 3 → ℝ) ∈ F.T → GoodForm v (F.b a)} = {v | GoodForm v (F.b a)} :=
+            Set.ext fun v => ⟨fun k => k ha, fun k _ => k⟩
+          exact (congrArg IsOpen e).mpr (hgo (F.b a))
+        · have e : {v | (a : Fin 3 → ℝ) ∈ F.T → GoodForm v (F.b a)} = Set.univ :=
+            Set.ext fun v => ⟨fun _ => trivial, fun _ k => absurd k ha⟩
+          exact (congrArg IsOpen e).mpr isOpen_univ
       · by_cases ha : (a : Fin 3 → ℝ) ∈ S.link
-        · convert isOpen_univ using 1
-          ext v; exact ⟨fun _ => trivial, fun _ k => absurd ha k⟩
-        · convert hgo (S.s a) using 1
-          ext v; exact ⟨fun k => k ha, fun k _ => k⟩)
+        · have e : {v | (a : Fin 3 → ℝ) ∉ S.link → GoodForm v (S.s a)} = Set.univ :=
+            Set.ext fun v => ⟨fun _ => trivial, fun _ k => absurd ha k⟩
+          exact (congrArg IsOpen e).mpr isOpen_univ
+        · have e : {v | (a : Fin 3 → ℝ) ∉ S.link → GoodForm v (S.s a)} = {v | GoodForm v (S.s a)} :=
+            Set.ext fun v => ⟨fun k => k ha, fun k _ => k⟩
+          exact (congrArg IsOpen e).mpr (hgo (S.s a)))
     (fun a => by
       by_cases ha : (a : Fin 3 → ℝ) ∈ F.T
       · obtain ⟨v, hv⟩ := hgn (F.b a)

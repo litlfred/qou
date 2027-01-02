@@ -12,6 +12,13 @@ Exact integer checks, no floats, no substrate parameter:
      sigma and alpha, is free on darts, and chi = c(sigma) - c(alpha) + c(sigma alpha) = -6.
 Writes a witness JSON next to this file.
 """
+import sys as _sys; from pathlib import Path as _Path
+for _p in _Path(__file__).resolve().parents:
+    if (_p / 'tools' / 'qou-substrate' / 'python').is_dir():
+        if str(_p / 'tools' / 'qou-substrate' / 'python') not in _sys.path:
+            _sys.path.insert(0, str(_p / 'tools' / 'qou-substrate' / 'python'))
+        break
+from qou_substrate.witness import WitnessBuilder as _WB  # noqa: E402
 import itertools, json, os
 from fractions import Fraction
 
@@ -149,7 +156,7 @@ out = {
 }
 path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "a5-least-hyperbolic-chi.witness.json")
 with open(path, "w") as f:
-    json.dump(out, f, indent=2); f.write("\n")
+    json.dump(_WB.stamp_staleness_metadata(out, script_path=__file__, engine=None, q0_anchor=False), f, indent=2); f.write("\n")
 for k, v in checks.items():
     print(("PASS " if v else "FAIL ") + k)
 print(f"{out['passed']}/{out['total']}  allowed genera: {allowed}")

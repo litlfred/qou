@@ -1,0 +1,1 @@
+The [proton](#def:categorical-proton) and [neutron](#def:categorical-neutron) select stabiliser channels by minimising the [knot operator energy](#meqou-geometry-and-mass:def:knot-operator-energy) $E(\lambda, q)$ across partitions of $H_3(q)$.

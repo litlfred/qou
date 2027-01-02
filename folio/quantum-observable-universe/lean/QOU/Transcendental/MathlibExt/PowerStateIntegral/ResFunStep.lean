@@ -39,16 +39,16 @@ theorem coef2_resFun_step {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D �
     unfold e; exact exp_eq_one_iff.2 ⟨k, by push_cast; ring⟩
   have natn : ∀ k : ℕ, e (-k) = 1 := fun k => by have := inv k; rwa [nat, mul_one] at this
   have h1 : AnalyticAt ℂ (regExtension b) 0 :=
-    AnalyticAt.comp' (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
+    AnalyticAt.fun_comp (g := fun p : ℂ × ℂ => regExtension p.1 p.2) (f := fun w => (b, w))
       (regExtension_analyticAt hb (by simpa using hb) (by simpa using hbi))
       (analyticAt_const.prod analyticAt_id)
   have aN : ∀ ξ, AnalyticAt ℂ (powNumer A D b ξ) 0 := fun ξ =>
     ((h1.pow _).mul (Differentiable.analyticAt (by fun_prop) 0)).mul (Differentiable.analyticAt (by fun_prop) 0)
   have a1 : ∀ X, AnalyticAt ℂ (fun s => resSer D (e (b ^ 2)) X (e (-(s * b)))) 0 := fun X =>
-    AnalyticAt.comp' (by simpa [e0] using resSer_analyticAt hD hq X)
+    AnalyticAt.fun_comp (by simpa [e0] using resSer_analyticAt hD hq X)
       ((ed.comp (by fun_prop : Differentiable ℂ fun s : ℂ => -(s * b))).analyticAt 0)
   have a2 : ∀ X, AnalyticAt ℂ (fun s => resSer A (e (-1 / b ^ 2)) X (e (s * b⁻¹))) 0 := fun X =>
-    AnalyticAt.comp' (by simpa [e0] using resSer_analyticAt hA hq' X)
+    AnalyticAt.fun_comp (by simpa [e0] using resSer_analyticAt hA hq' X)
       ((ed.comp (by fun_prop : Differentiable ℂ fun s : ℂ => s * b⁻¹)).analyticAt 0)
   have an : ∀ ξ, AnalyticAt ℂ (resFun A D b ξ) 0 := fun ξ => ((aN ξ).fun_mul (a1 _)).fun_mul (a2 _)
   refine ⟨an, ?_⟩
@@ -75,7 +75,7 @@ theorem coef2_resFun_step {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D �
         (aN _).fun_mul (a2 _), ?_⟩
       have near : ∀ᶠ s in 𝓝 (0 : ℂ), e (-(s * β)) ∈ Metric.ball (1 : ℂ) r := by
         have : ContinuousAt (fun s : ℂ => e (-(s * β))) 0 := (ed.continuous.comp (by fun_prop)).continuousAt
-        exact this.eventually (by simpa [e0] using Metric.ball_mem_nhds (1 : ℂ) r0)
+        exact this.eventually (by simp only [zero_mul, neg_zero, e0]; exact Metric.ball_mem_nhds (1 : ℂ) r0)
       filter_upwards [near] with s hs
       have S := st (e (-((ζ + D * β) * β))) _ hs
       have x : ∀ k : ℕ, e (β ^ 2) ^ k * e (-((ζ + D * β) * β)) = e (-((ζ + (D - k) * β) * β)) := fun k => by
@@ -124,7 +124,7 @@ theorem coef2_resFun_step {A D : ℕ} (hAD : A + D = 3) (hA : A ≠ 0) (hD : D �
         (aN _).fun_mul (a1 _), ?_⟩
       have near : ∀ᶠ s in 𝓝 (0 : ℂ), e (s * b⁻¹) ∈ Metric.ball (1 : ℂ) r := by
         have : ContinuousAt (fun s : ℂ => e (s * b⁻¹)) 0 := (ed.continuous.comp (by fun_prop)).continuousAt
-        exact this.eventually (by simpa [e0] using Metric.ball_mem_nhds (1 : ℂ) r0)
+        exact this.eventually (by simp only [zero_mul, neg_zero, e0]; exact Metric.ball_mem_nhds (1 : ℂ) r0)
       filter_upwards [near] with s hs
       have S := st (e (-((ζ - A * b⁻¹) * b⁻¹))) _ hs
       have x : ∀ k : ℕ, e (-1 / b ^ 2) ^ k * e (-((ζ - A * b⁻¹) * b⁻¹)) = e (-((ζ + (k - A) * b⁻¹) * b⁻¹)) := fun k => by

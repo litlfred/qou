@@ -83,7 +83,7 @@ theorem offDiag_three {m : ℕ} (hm : 3 ≤ m) (B : Braiding (Fin m))
   have t1 : L * T * L = 0 := by
     have h1 := congrArg (toAlg B.toData 3) hd1
     rw [map_mul, map_mul, hL, map_zero, smul_mul_assoc, smul_mul_smul_comm] at h1
-    exact (smul_eq_zero.1 h1).resolve_left (mul_ne_zero (inv_ne_zero hδ) (inv_ne_zero hδ))
+    exact (eq_zero_or_eq_zero_of_smul_eq_zero h1).resolve_left (mul_ne_zero (inv_ne_zero hδ) (inv_ne_zero hδ))
   have t2 : (B.δ • 1 - L) * T * (B.δ • 1 - L) = 0 := by
     have h1 := congrArg (toAlg B.toData 3) hd2
     rw [map_mul, map_mul, map_sub, map_one, hL, map_zero] at h1

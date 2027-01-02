@@ -360,7 +360,7 @@ noncomputable def actOp (n : ℕ) : TLFin K δ n →ₐ[K] (Module.End K (IPath 
       rw [← op_mul, ← op_mul, ← mul_assoc]
       rcases h with h | h
       · rw [← h, cc_up hA hw]
-      · dsimp only; rw [← h, cc_down hA hw])
+      · (try dsimp only); rw [← h, cc_down hA hw])
     (fun i j h => by
       by_cases hij : i = j
       · subst hij; rfl

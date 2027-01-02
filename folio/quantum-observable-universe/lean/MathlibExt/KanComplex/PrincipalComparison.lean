@@ -2,6 +2,8 @@ import MathlibExt.KanComplex.FibrationLow
 import MathlibExt.KanComplex.PrincipalHomology
 import MathlibExt.ProductHomology
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Comparison of free quotients by simplicial groups
 
@@ -98,11 +100,12 @@ variable {X X' Y Y' : SSet.{u}} {p : X ⟶ Y} {p' : X' ⟶ Y'} (φ : X ⟶ X') (
 
 /-- The map of fibre powers. -/
 def powerMap (q : ℕ) : fibrePower p q ⟶ fibrePower p' q where
-  app Δ z := ⟨fun i => φ.app Δ (z.1 i), fun i j => by
+  app Δ := TypeCat.ofHom fun z => ⟨fun i => φ.app Δ (z.1 i), fun i j => by
     have h (x : X.obj Δ) : p'.app Δ (φ.app Δ x) = ψ.app Δ (p.app Δ x) :=
-      (congrFun (NatTrans.congr_app hφ Δ) x).symm
+      (ConcreteCategory.congr_hom (NatTrans.congr_app hφ Δ) x).symm
     rw [h, h, z.2 i j]⟩
-  naturality _ _ f := funext fun z => Subtype.ext (funext fun i => congrFun (φ.naturality f) (z.1 i))
+  naturality _ _ f := ConcreteCategory.hom_ext _ _ fun z =>
+    Subtype.ext (funext fun i => NatTrans.naturality_apply φ f (z.1 i))
 
 theorem powerBoundary_naturality (q : ℕ) :
     (chains k).map (powerMap φ ψ hφ (q + 1)) ≫ powerBoundary p' k q =
@@ -115,8 +118,8 @@ theorem powerBoundary_naturality (q : ℕ) :
 theorem fromFibrePower_naturality : (chains k).map (powerMap φ ψ hφ 0) ≫
     (chains k).map (fromFibrePower p') = (chains k).map (fromFibrePower p) ≫ (chains k).map ψ := by
   rw [← Functor.map_comp, ← Functor.map_comp]
-  exact congrArg _ (NatTrans.ext (funext fun Δ => funext fun z =>
-    (congrFun (NatTrans.congr_app hφ Δ) (z.1 0)).symm))
+  exact congrArg _ (NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z =>
+    (ConcreteCategory.congr_hom (NatTrans.congr_app hφ Δ) (z.1 0)).symm))
 
 /-- The map of the resolutions by fibre powers. -/
 noncomputable def powerHom (hp : ∀ Δ, Function.Surjective (p.app Δ))
@@ -128,7 +131,7 @@ noncomputable def powerHom (hp : ∀ Δ, Function.Surjective (p.app Δ))
 variable (p) in
 /-- The map `(z) ↦ (z, z)`. -/
 def double : fibrePower p 0 ⟶ fibrePower p 1 where
-  app _ z := ⟨fun _ => z.1 0, fun _ _ => rfl⟩
+  app _ := TypeCat.ofHom fun z => ⟨fun _ => z.1 0, fun _ _ => rfl⟩
 
 variable (p k) in
 theorem double_boundary : (chains k).map (double p) ≫ powerBoundary p k 0 = 0 := by
@@ -168,13 +171,13 @@ omit [IsSimplicialGroup G] [IsSimplicialGroup G'] in
 include hG in
 theorem shearMap_naturality (q : ℕ) : shearMap hp q ≫ powerMap φ ψ hφ (q + 1) =
     (fibrePower p q ◁ θ) ≫ (powerMap φ ψ hφ q ▷ G') ≫ shearMap hp' q := by
-  refine NatTrans.ext (funext fun Δ => funext fun z => Subtype.ext (funext fun i => ?_))
+  refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z => Subtype.ext (funext fun i => ?_))
   refine Fin.cases ?_ (fun i => ?_) i
   · exact hG z.2 (z.1.1 0)
   · rfl
 
 theorem atVertex_shearMap : atVertex (fibrePower p 0) (1 : G _⦋0⦌) ≫ shearMap hp 0 = double p := by
-  refine NatTrans.ext (funext fun Δ => funext fun z => Subtype.ext (funext fun i => ?_))
+  refine NatTrans.ext (funext fun Δ => ConcreteCategory.hom_ext _ _ fun z => Subtype.ext (funext fun i => ?_))
   refine Fin.cases ?_ (fun i => ?_) i
   · change G.map _ (1 : G _⦋0⦌) • z.1 0 = z.1 0
     rw [show G.map _ (1 : G _⦋0⦌) = 1 from
@@ -273,8 +276,10 @@ theorem IsPrincipal.bijective_of_quotient (h₀ : IsGeneratedBy k (1 : G' _⦋0�
       obtain ⟨u, hu, hb⟩ := exists_of_whiskerRight_eq_zero h₀ hj.1 _ hb
       have e : atVertex (fibrePower p 0) (1 : G _⦋0⦌) ≫ (fibrePower p 0 ◁ θ) =
           atVertex (fibrePower p 0) (1 : G' _⦋0⦌) := by
-        refine NatTrans.ext (funext fun Δ => funext fun z => Prod.ext rfl ?_)
-        exact (congrFun (θ.naturality _) (1 : G _⦋0⦌)).trans (congrArg (G'.map _) hθ₁)
+        refine NatTrans.ext (funext fun Δ => ?_)
+        refine ConcreteCategory.hom_ext _ _ fun z => ?_
+        refine Prod.ext rfl ?_
+        exact (NatTrans.naturality_apply θ _ (1 : G _⦋0⦌)).trans (congrArg (G'.map _) hθ₁)
       rw [← e, Functor.map_comp, hm_comp] at hb
       obtain rfl := (hm_whiskerLeft_bijective hθ (fibrePower p 0) j).1 hb
       exact ⟨u, hu, (hm_double hp j u).symm⟩)

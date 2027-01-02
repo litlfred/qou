@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-atomic-braid-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:atomic-braid-scope",
+  "kind": "remark",
+  "title": "Atomic braid: cost of the ground-state ordering, and the nuclear core",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-atomic-braid",
+    "papers/meqou-annexes/blocks/prose-notation-collisions"
+  ],
+  "interprets": "papers/meqou-standard-model/blocks/def-atomic-braid",
+  "text": "atomic-braid-scope.md",
+  "provenance": "authored"
+}

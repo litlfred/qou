@@ -17,7 +17,7 @@ The Homfly skein needs units `s`, `v` and an element `δ` with `(s - s⁻¹) δ 
 * `UR.lift`: `UR D` maps to every commutative ring with `s`, `v`, `δ` in which the elements of `D` are invertible;
 * `UR.separate`: an element that is not zero stays non-zero for `s ↦ s`, `v ↦ s ^ (2 m)` with arbitrarily large `m`.
 
--- Ref: [arxiv-math-0408078v2] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
+-- Ref: [hadji-morton-2009] Hadji, Morton, A basis for the full Homfly skein of the annulus, §1
 -/
 
 namespace QOU.OrientedSkein.OS
@@ -84,9 +84,10 @@ namespace UR
 theorem root_eq : AdjoinRoot.root (vpoly hD) ^ 2 +
     AdjoinRoot.of (vpoly hD) (((UB.s hD : (UB D)ˣ) - ((UB.s hD)⁻¹ : (UB D)ˣ) : UB D) * UB.d D) *
       AdjoinRoot.root (vpoly hD) - 1 = 0 := by
-  have := AdjoinRoot.eval₂_root (vpoly hD)
-  rw [vpoly] at this
-  simpa [vpoly] using this
+  have h {S : Type} [CommRing S] (φ : UB D →+* S) (x : S) : (vpoly hD).eval₂ φ x =
+      x ^ 2 + φ (((UB.s hD : (UB D)ˣ) - ((UB.s hD)⁻¹ : (UB D)ˣ) : UB D) * UB.d D) * x - 1 := by
+    simp [vpoly]
+  exact (h _ _).symm.trans (AdjoinRoot.eval₂_root (vpoly hD))
 
 /-- the unit `s` -/
 def s : (UR hD)ˣ := Units.map (AdjoinRoot.of (vpoly hD)).toMonoidHom (UB.s hD)
@@ -207,7 +208,7 @@ theorem frac (x : UR hD) : Frac hD x := by
       | zero => rw [pow_zero, ← map_one (UR.io hD)]; exact Frac.io hD 1
       | succ n ih => rw [pow_succ]; exact ih.mul (frac_d hD)
   have h2 : ∀ b : UB D, Frac hD (AdjoinRoot.of (vpoly hD) b) := fun b => by
-    obtain ⟨p, ⟨_, a, ha, rfl⟩, rfl⟩ := IsLocalization.mk'_surjective (D.map (C : ℤ[X] →+* ℤ[X][X])) b
+    obtain ⟨⟨p, ⟨_, a, ha, rfl⟩⟩, rfl⟩ := IsLocalization.mk'_surjective (D.map (C : ℤ[X] →+* ℤ[X][X])) b
     obtain ⟨e, he⟩ := hD.dvd a ha
     refine Frac.of_mul he ?_
     have h3 := (Frac.io hD (C e)).mul (h1 p)

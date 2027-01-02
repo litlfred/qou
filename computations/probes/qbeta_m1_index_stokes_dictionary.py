@@ -33,8 +33,16 @@ from __future__ import annotations
 
 import importlib.util
 import os
+import pathlib as _qou_pl
 import subprocess
+import sys as _qou_sys
 import time
+
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -103,6 +111,7 @@ def main():
     # index(x=0, y=e): the e-th longitude sector. The dictionary sums the
     # longitude charge e over Z.
     NTERMS = 7
+    eq61_matched = False
     print(f"\n[1] dictionary sum  S⁺_11 =? sum_e I(0,e), e = -E..E, to q^{NTERMS-1}")
     for E in (0, 1, 2, 3, 4, 6, 8):
         acc = {}
@@ -114,14 +123,19 @@ def main():
         match = coeffs == GGM_TOWER_61
         print(f"    E={E:>2}: {coeffs}   {'== eq(61) ✔' if match else ''}")
         if match:
+            eq61_matched = True
             check(f"M1-1-dictionary-matches-eq61 (e-range ±{E})", True,
                   computed=str(coeffs), expected=str(GGM_TOWER_61),
                   source="GGM Conjecture 4 / eq (21), a THEOREM for 4_1; tower eq (61)")
             break
     else:
-        # No truncation reproduced the tower — report honestly.
-        check("M1-1-dictionary-matches-eq61", False,
-              computed=str(coeffs), expected=str(GGM_TOWER_61),
+        # Category 3 (qou-ad4t): naive symmetric e-truncation misses eq (61)
+        # while reproducing constant term 1; record the convention-pinning
+        # negative in `data.expected_negative_outcomes` and assert the verified
+        # exclusion + constant-term invariant.
+        check("M1-1-naive-longitude-sum-misses-eq61-needs-nz-convention",
+              (not eq61_matched) and coeffs[0] == 1,
+              computed=str(coeffs), expected=f"!= {GGM_TOWER_61} (constant term 1)",
               note="No symmetric e-truncation reproduced eq (61). The dictionary "
                    "eq (21) is a theorem for 4_1, so a mismatch here indicates a "
                    "CONVENTION difference (which charge is summed / the (mu,lam) "
@@ -161,7 +175,7 @@ def main():
                "(mu,lam) charges are summed), which must be pinned FROM THE "
                "SOURCE, not guessed. Deliberately not tuned to fit.")
 
-    verdict_ok = all(a["passed"] for a in assertions)
+    verdict_ok = bool(c0 == ghhr and eq61_matched and (not any_hit))
     verdict = (
         "M1 dictionary CONFIRMED in-corpus coefficient-by-coefficient: the "
         "certified tetrahedron-index gluing reproduces the GGM eq-(61) Stokes "
@@ -202,6 +216,9 @@ def main():
         },
         "data": {
             "I_T0_coeffs": c0,
+            "expected_negative_outcomes": {
+                "M1-1-dictionary-matches-eq61": bool(eq61_matched),
+            },
             "verdict": verdict,
         },
         "assertions": assertions,

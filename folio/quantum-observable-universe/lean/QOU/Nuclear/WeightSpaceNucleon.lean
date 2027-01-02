@@ -33,7 +33,7 @@ open Matrix
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- `σ₀` on `M_{+1}`, basis `(uud, udu, duu)`. -/
 def sPlus0 (q h : R) : Matrix (Fin 3) (Fin 3) R := !![q, 0, 0; 0, 0, 1; 0, 1, h]
@@ -110,37 +110,30 @@ theorem trace_plus_eq_minus (q h : R) (hH : q ^ 2 = h * q + 1) :
   linear_combination (-3 * h ^ 4) * hH
 
 /-- Closed form of that trace when `h = q − q⁻¹`. -/
-theorem trace_plus_closed (q : R) (hq : q ≠ 0) :
-    trace ((sPlus0 q (q - q⁻¹) * (sPlus1 q (q - q⁻¹)
-        - (q - q⁻¹) • (1 : Matrix (Fin 3) (Fin 3) R))) ^ 3)
-      = -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6 := by
-  rw [stepPlus_eq, pow_three]
+theorem trace_plus_closed (q : R) (hq : IsUnit q) :
+    trace ((sPlus0 q (q - Ring.inverse q) * (sPlus1 q (q - Ring.inverse q)
+        - (q - Ring.inverse q) • (1 : Matrix (Fin 3) (Fin 3) R))) ^ 3)
+      = -(q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) *
+          Ring.inverse (q ^ 6) := by
+  rw [stepPlus_eq, pow_three, ← Ring.inverse_pow]
   simp only [stepPlus, Matrix.mul_fin_three, Matrix.trace_fin_three,
     Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons,
     Matrix.head_fin_const, Matrix.tail_cons]
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  · linear_combination (q*(q^10*q⁻¹^5 + q^9*q⁻¹^4 - 3*q^8*q⁻¹^5 + q^8*q⁻¹^3 - 3*q^7*q⁻¹^4
-      + q^7*q⁻¹^2 + 3*q^6*q⁻¹^5 - 3*q^6*q⁻¹^3 + q^6*q⁻¹ + 3*q^5*q⁻¹^4 - 3*q^5*q⁻¹^2
-      + q^5 - 5*q^4*q⁻¹^5 + 3*q^4*q⁻¹^3 - 3*q^4*q⁻¹ - 5*q^3*q⁻¹^4 + 3*q^3*q⁻¹^2
-      + 3*q^2*q⁻¹^5 - 5*q^2*q⁻¹^3 + 3*q*q⁻¹^4 - 3*q*q⁻¹^2 - 3*q⁻¹^5 - 3*q⁻¹)) * eq0
+  have eq0 := Ring.mul_inverse_cancel q hq
+  generalize Ring.inverse q = iq at eq0 ⊢
+  linear_combination (q * (q ^ 10 * iq ^ 5 + q ^ 9 * iq ^ 4 - 3 * q ^ 8 * iq ^ 5 + q ^ 8 * iq ^ 3 -
+      3 * q ^ 7 * iq ^ 4 + q ^ 7 * iq ^ 2 + 3 * q ^ 6 * iq ^ 5 - 3 * q ^ 6 * iq ^ 3 + q ^ 6 * iq +
+      3 * q ^ 5 * iq ^ 4 - 3 * q ^ 5 * iq ^ 2 + q ^ 5 - 5 * q ^ 4 * iq ^ 5 + 3 * q ^ 4 * iq ^ 3 -
+      3 * q ^ 4 * iq - 5 * q ^ 3 * iq ^ 4 + 3 * q ^ 3 * iq ^ 2 + 3 * q ^ 2 * iq ^ 5 -
+      5 * q ^ 2 * iq ^ 3 + 3 * q * iq ^ 4 - 3 * q * iq ^ 2 - 3 * iq ^ 5 - 3 * iq)) * eq0
 
 /-- Ring-valued nucleon weight ratio `(q⁻¹ · T) / (q · T) = q⁻²`: `T` cancels algebraically. -/
-theorem np_ratio_eq_inv_sq (q T : R) (hq : q ≠ 0) (hT : T ≠ 0) :
-    (q⁻¹ * T) / (q * T) = (q ^ 2)⁻¹ := by
-  all_goals try simp only [QStep.stepTwo]
-  all_goals try have eq0 := mul_inv_cancel₀ hq
-  all_goals try have eq2 := mul_inv_cancel₀ hq2
-  all_goals try have eqs := mul_inv_cancel₀ hs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv] at eqs
-  all_goals try simp only [div_eq_mul_inv, mul_inv, ← inv_pow, inv_inv]
-  all_goals try generalize (q + q⁻¹)⁻¹ = S at eqs ⊢
-  all_goals try generalize (q ^ 2 + 1)⁻¹ = T at eq2 ⊢
-  all_goals try have hST : S = q * T := by linear_combination (-S) * eq2 + T * (q * eqs - S * eq0)
-  all_goals try subst hST
-  · linear_combination (q^2*q⁻¹^4) * (mul_inv_cancel₀ hT) + (-q⁻¹^2*(q*q⁻¹ + 1)*(T*T⁻¹ - 1)) * eq0
+theorem np_ratio_eq_inv_sq (q T : R) (hq : IsUnit q) (hT : IsUnit T) :
+    (Ring.inverse q * T) * Ring.inverse (q * T) = Ring.inverse (q ^ 2) := by
+  rw [Ring.mul_inverse_rev, ← Ring.inverse_pow]
+  have eT := Ring.mul_inverse_cancel T hT
+  linear_combination Ring.inverse q ^ 2 * eT
 
 end Generic
 

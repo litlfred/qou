@@ -41,11 +41,13 @@ witnesses changed.
 from __future__ import annotations
 
 import sys as _sys
+from decimal import Decimal
 from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: F401
 del _sys, _Path, _bridge
 
+from decimal import Decimal
 from pathlib import Path
 
 import mpmath as mp  # noqa: E402
@@ -79,6 +81,10 @@ from codata_constants import (  # noqa: E402
 )
 
 VOL_BORROMEAN_8G = 8 * mp.catalan  # Vol(Borromean) = 8G, computed, not pasted (bean qou-q5pf)
+
+
+def _d(x) -> Decimal:
+    return Decimal(mp.nstr(x, 20))
 
 
 def q_number_sym(n: int, q: sp.Expr) -> sp.Expr:
@@ -183,7 +189,7 @@ def main() -> int:
     print("GAP-A-4 cross-isotope residual probe — sqrt([3]_q/[2]_q) extrapolation")
     print("=" * 78)
     print(f"  q₀                       = {Q_0_50DPS}")
-    print(f"  sqrt([3]_q/[2]_q) at q₀  = {float(sqrt_3q_over_2q_val):.10f}")
+    print(f"  sqrt([3]_q/[2]_q) at q₀  = {_d(sqrt_3q_over_2q_val):.10f}")
     print("-" * 78)
 
     # Compute residual_ratio per atom
@@ -195,8 +201,8 @@ def main() -> int:
         L1b = lambda_L1b(Z, N, vol_K, q_0)
         lam_emp = lambda_empirical(m_K, vol_K, q_0)
         residual = lam_emp / L1b
-        print(f"  {label:<4} {Z:>2} {N:>2} {float(lam_emp):>10.4f} "
-              f"{float(L1b):>10.4f} {float(residual):>10.4f}")
+        print(f"  {label:<4} {Z:>2} {N:>2} {_d(lam_emp):>10.4f} "
+              f"{_d(L1b):>10.4f} {_d(residual):>10.4f}")
         rows.append({
             "label": label, "Z": Z, "N": N,
             "lambda_emp": str(lam_emp),
@@ -226,7 +232,7 @@ def main() -> int:
             predicted = sqrt_3q_over_2q_val ** exp
             actual = mp.mpf(r["residual_ratio"])
             rel = (predicted - actual) / actual
-            print(f"{float(rel):>+9.2%} ", end="")
+            print(f"{_d(rel):>+9.2%} ", end="")
             per_atom.append({
                 "atom": r["label"],
                 "exponent": exp,
@@ -237,7 +243,7 @@ def main() -> int:
             if abs(rel) > abs(worst_rel):
                 worst_rel = rel
                 worst_label = r["label"]
-        worst_str = f"{float(worst_rel):>+9.2%}"
+        worst_str = f"{_d(worst_rel):>+9.2%}"
         print(f"  {worst_str:>10s}")
         rule_results.append({
             "rule": rule_label,
@@ -261,7 +267,7 @@ def main() -> int:
     })
 
     print("-" * 78)
-    print(f"  best rule: {best_rule_label}  worst rel_err {float(best_rule_worst):+.2%}")
+    print(f"  best rule: {best_rule_label}  worst rel_err {_d(best_rule_worst):+.2%}")
 
     # Per the discipline: closure requires <5 % worst-row AND
     # categorical identification.  Probe only tests the numerical
@@ -270,7 +276,7 @@ def main() -> int:
         synthesis = (
             f"At least one per-(Z, N) exponent rule ({best_rule_label}) "
             f"closes ALL six light-atom rows to <5 % with worst rel_err "
-            f"{float(best_rule_worst):+.2%}.  This satisfies discipline "
+            f"{_d(best_rule_worst):+.2%}.  This satisfies discipline "
             f"requirement (a) — cross-isotope closure — but is NOT yet "
             f"a structural lead: requirement (b), categorical "
             f"identification of why sqrt([3]_q/[2]_q)^exp(Z, N) is the "
@@ -285,7 +291,7 @@ def main() -> int:
         synthesis = (
             f"No tested per-(Z, N) exponent rule closes the residuals "
             f"across the light series; best rule ({best_rule_label}) "
-            f"misses by {float(best_rule_worst):+.2%} at the worst atom. "
+            f"misses by {_d(best_rule_worst):+.2%} at the worst atom. "
             f"§4 direction 3 closes NEGATIVE under the 'fix as "
             f"numerology unless derivable' discipline: PR #1882's "
             f"³He +0.70 % match is confirmed as a single-atom "
@@ -323,7 +329,7 @@ def main() -> int:
         # ³He has Z·N = 2 so R5 gives sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q
         # ≈ 1.514, not 0.0643 on the closure volume (bean qou-a3lh)
         expected="22.526",
-        tolerance=5e-2,
+        tolerance="0.05",
         source=(
             "³He has Z·N = 2 under R5, so the predicted residual is "
             "sqrt([3]_q/[2]_q)^2 = [3]_q/[2]_q ≈ 1.514 vs actual 0.0643 "

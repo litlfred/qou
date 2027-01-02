@@ -48,16 +48,21 @@ theorem IsNKHomothetyNear.lift [IsManifold 𝓘(ℝ, E6) ∞ N] [IsManifold 𝓘
   constructor
   · intro v w
     have e1 := k2 v w
-    rw [h5, h5, ← hpf z, l2] at e1
+    have e2 := congrArg₂ (fun a b : E6 => (SM.g (p (f z)) : E6 →L[ℝ] E6 →L[ℝ] ℝ) a b) (h5 v) (h5 w)
+    have e3 := congrArg (fun q => (SM.g q : E6 →L[ℝ] E6 →L[ℝ] ℝ)
+      (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p z v) (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p z w)) (hpf z)
     rw [one_mul]
-    exact mul_left_cancel₀ hc.ne' e1
+    exact mul_left_cancel₀ hc.ne' ((l2 _ _).symm.trans (e2.symm.trans (e3.trans e1)))
   · intro v
     rw [one_smul]
     refine sub_eq_zero.mp (inj _ ?_)
     refine (map_sub (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p (f z)) _ _).trans ?_
     have e1 := k3 v
     have e2 := l3 (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) f z v)
-    rw [h5, h5, ← hpf z] at e1
-    exact sub_eq_zero.mpr (e1.trans e2.symm)
+    have e3 := congrArg (fun q => (s • (SM.J q : E6 →L[ℝ] E6)
+      (mfderiv 𝓘(ℝ, E6) 𝓘(ℝ, E6) p z v) : E6)) (hpf z)
+    have e4 := congrArg (fun a : E6 => s • (SM.J (p (f z)) : E6 →L[ℝ] E6) a) (h5 v)
+    exact sub_eq_zero.mpr
+      ((h5 (SN.J z v)).symm.trans (e1.trans (e3.symm.trans (e4.trans e2.symm))))
 
 end QOU.Eightfold.ButruilleNK

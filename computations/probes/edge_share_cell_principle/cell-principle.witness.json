@@ -1,4 +1,5 @@
 {
+ "scriptFile": "cell_principle_probe.py",
  "zD": "0.612688037146465",
  "bulk_analytic": {
   "A": "0.520378",

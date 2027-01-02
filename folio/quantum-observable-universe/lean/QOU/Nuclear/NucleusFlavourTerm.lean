@@ -108,7 +108,7 @@ def protons (c : Fin A → Fin 2) : ℕ := (univ.filter fun i => c i = 0).card
 def neutrons (c : Fin A → Fin 2) : ℕ := (univ.filter fun i => c i ≠ 0).card
 
 theorem protons_add_neutrons (c : Fin A → Fin 2) : protons c + neutrons c = A := by
-  rw [protons, neutrons, Finset.filter_card_add_filter_neg_card_eq_card, card_univ,
+  rw [protons, neutrons, Finset.card_filter_add_card_filter_not, card_univ,
     Fintype.card_fin]
 
 /-- **The nucleus trace is `q^{2Z}` times the all-neutron trace**, given the nucleon cell

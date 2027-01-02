@@ -33,7 +33,7 @@ noncomputable def chartM : OpenPartialHomeomorph TwistM E6 where
     rw [toC_ofC]; exact mk_sect_coordC hg _ _
   right_inv' u _ := by
     change ofC (coordC (sectM (toC u))) = u
-    rw [sectM, coordC_sect, ofC_toC]
+    exact (congrArg ofC (coordC_sect _ _ _)).trans (ofC_toC _)
   open_source := isOpen_cellM
   open_target := isOpen_univ
   continuousOn_toFun := continuousOn_coordM

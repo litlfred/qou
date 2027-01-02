@@ -73,7 +73,7 @@ lemma Shortest.energy_le (hG : IsMetric G) (h : Shortest G c x y)
     rw [patch_mem (Ioo_subset_Icc_self hr), hk.right_inv]
   have e2 : deriv (fun r => k (patch k c a b φ r)) t = deriv (fun t => k (c t)) t + φ' t := by
     rw [Filter.EventuallyEq.deriv_eq e1]
-    exact (((hS t ⟨ht', h4⟩).differentiableAt le_rfl).hasDerivAt.add (hφ t)).deriv
+    exact (((hS t ⟨ht', h4⟩).differentiableAt one_ne_zero).hasDerivAt.add (hφ t)).deriv
   have hsrc : patch k c a b φ t ∈ k.source := by
     rw [patch_mem (Ioo_subset_Icc_self ht')]; exact hk.symm_mem _
   refine congrArg ENNReal.ofReal ?_

@@ -31,7 +31,7 @@ lemma rand_ball [MeasurableSpace M] [BorelSpace M] {ν : Measure M} {K : ℕ} (x
   refine ⟨fun A hA => ?_, ?_⟩
   · rw [cond_apply hm]
     exact mul_le_mul' (Finset.single_le_sum (f := fun j => (ν (Metric.ball (x j) δ))⁻¹)
-      (fun _ _ => zero_le _) (Finset.mem_univ j)) (measure_mono inter_subset_right)
+      (fun _ _ => zero_le) (Finset.mem_univ j)) (measure_mono inter_subset_right)
   · filter_upwards [ae_cond_mem hm] with y hy using h hy
 
 end

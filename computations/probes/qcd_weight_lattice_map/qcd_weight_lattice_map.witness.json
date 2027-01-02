@@ -2,7 +2,7 @@
  "schema": "probe-witness/v1",
  "probe": "qcd_weight_lattice_map",
  "issue": 9096,
- "scriptHash": "703db6ba2cbe",
+ "scriptHash": "675f1b476208",
  "arithmetic": "exact sympy over Q(sqrt2, sqrt3); no float; q0 not used",
  "q0Anchor": "independent",
  "q0AnchorReason": "exact sympy over Q(sqrt2, sqrt3); q0 never read",
@@ -638,5 +638,12 @@
    "detail": "strand twists (u,u,d) = (2,2,-1) at positions r,g,b: Q = 1 but mu = ['1', '1', '-2'] != 0, not a colour singlet (singlet needs t1=t2=t3, i.e. equal quark charges); CAK's three-braid sum u+u+d = (1,1,1) is a singlet: True"
   }
  ],
- "summary": "15/15"
+ "summary": "15/15",
+ "scriptFile": "qcd_weight_lattice_map_probe.py",
+ "scriptCommitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "commitSha": "4fd2d650ead0caa9c014b190ad337dccfb8b995d",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:58:55.342871+00:00",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

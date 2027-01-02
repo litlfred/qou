@@ -1,0 +1,505 @@
+{
+  "engine": "flint+mpmath+sympy",
+  "engineVersion": "python 3.12.16",
+  "computedAt": "2026-12-30T19:28:28.252847+00:00",
+  "commitSha": "f8ef69d79212231c905f1cf964d20534e4216d5f",
+  "assertions": [
+    {
+      "name": "sympy_all_6_urca_cooling_and_sn1987a_identities_zero_defect",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SymPy exact polynomial verification"
+    },
+    {
+      "name": "dual_engine_flint_vs_mpmath_agreement_below_1e95",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "115-dps flint.arb vs 110-dps mpmath cross-check"
+    },
+    {
+      "name": "lpph_ultrarel_muon_threshold_in_exact_0p1476_to_0p1477_bracket",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "LPPH (1991) exact Direct-URCA threshold certification"
+    },
+    {
+      "name": "qou_21820_cooling_bifurcation_1p2_blocked_1p4_below_0p1477_2p0_wide_open",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "QOU #21820/#21908 neutron-star Direct-URCA cooling bifurcation"
+    },
+    {
+      "name": "yakovlev_pethick_t6_dominates_t8_by_over_1e7_at_T9_0p2",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Direct-URCA vs Modified-URCA emissivity crossover"
+    },
+    {
+      "name": "sn1987a_binding_energy_at_qou_R1p4_matches_2_to_4e53_erg",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SN 1987A gravitational binding energy from #21908 R_1.4"
+    },
+    {
+      "name": "sn1987a_qou_21770_neutrino_dispersion_sub_ms_and_clears_5p8eV_by_100x",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "SN 1987A neutrino time-of-flight dispersion with #21770 QOU masses"
+    },
+    {
+      "name": "sn1987a_shapiro_equivalence_principle_clears_4e_minus_3",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Longo (1988) Shapiro equivalence-principle test"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 631,
+  "computation": "direct-urca-ns-cooling-and-sn1987a",
+  "scriptFile": "direct_urca_ns_cooling_and_sn1987a_probe.py",
+  "scriptHash": "1d0ecb68e23d",
+  "scriptCommitSha": "f8ef69d79212231c905f1cf964d20534e4216d5f",
+  "precisionMetadata": {
+    "compute_dps": 110,
+    "output_dps": 85,
+    "guard_digits": 25,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "642ebac0cc9ac2e5"
+  },
+  "invocation": {
+    "argv": [
+      "computations/nuclear/direct_urca_ns_cooling_and_sn1987a_probe.py"
+    ],
+    "reproduce": "python3 -u computations/nuclear/direct_urca_ns_cooling_and_sn1987a_probe.py"
+  },
+  "description": "115-dps flint.arb + 110-dps mpmath + exact SymPy (85-dps output, 0 raw floats, 0 fitted parameters, selected=none, fake_retirements=0, q0Anchor=proton) certifying LPPH Direct-URCA thresholds (1/9 and 0.147689), QOU #21820/#21908 neutron-star core cooling bifurcation (1.4 M_sun Cas A minimal cooling blocked vs 2.0 M_sun PSR J0740 fast Direct-URCA open), T^6 vs T^8 emissivity crossover, and SN 1987A gravitational binding energy (~2.7e53 erg), #21770 neutrino time-of-flight dispersion (~4 us - 0.14 ms), and Shapiro equivalence-principle bound |gamma_nu - gamma_gamma| < 4e-3.",
+  "parameters": {
+    "flint_work_dps": 115,
+    "mpmath_work_dps": 110,
+    "tov_arb_dps": 30,
+    "output_dps": 85,
+    "fitted_parameters": 0,
+    "fake_retirements": 0,
+    "selected": "none",
+    "q0_proton_pin": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+  },
+  "data": {
+    "protocol": {
+      "lean_module": "QOU.Nuclear.DirectUrcaNeutronStarCoolingAndSN1987ABridge",
+      "premise_structure": "QOU.Nuclear.DirectUrcaNeutronStarCoolingAndSN1987ABridge.DirectUrcaCoolingAndSN1987AContinuumPremise",
+      "global_instances": 0,
+      "q0_anchor": "proton",
+      "selected": "none",
+      "fitted_parameters": 0,
+      "fake_retirements": 0
+    },
+    "tier_classification": {
+      "policy": "Explicit separation of Tier-1 exact [CommRing R] theorems, LPPH Direct-URCA thresholds, QOU #21820 saturation & #21770 neutrino mass scale vs Tier-2 supra-nuclear RMF EOS arms, Yakovlev-Pethick emissivities, Cas A Chandra cooling observations, and SN 1987A burst data (fitted_parameters = 0, fake_retirements = 0, selected = 'none').",
+      "tier1_exact_qou_algebra_and_thresholds": [
+        "Stage-T2 Lean 4 theorems (DirectUrcaNeutronStarCoolingAndSN1987ABridge.lean): exact pure-npe 1/9 threshold, integer-cube ultrarelativistic muon threshold 0.1476 < x_p < 0.1477 & x_p > 1/9, T^6 vs T^8 dominance below T_cross, cooling-exponent hierarchy s_DU = -1/4 < s_PBF = -1/5 < s_MU = -1/6 < 0, SN 1987A binding-energy radius scaling, relativistic TOF quadratic mass suppression, and Shapiro PPN equivalence-principle bound",
+        "Zero-fit #21820 Sh_n44 nuclear saturation (rho_0^FCC = 0.148273 fm^-3, a_vol = 15.818 MeV, J_sym = 28.026 MeV) and #21770 QOU F3+F6 neutrino mass triad (m_2 = 9.65 meV, m_3 = 55.81 meV, m_beta = 9.88 meV, Sigma m_nu = 65.46 meV)"
+      ],
+      "tier2_continuum_quarantined_premises": [
+        "Zero-global-instance Lean structure DirectUrcaCoolingAndSN1987AContinuumPremise quarantining Yakovlev-Pethick (2004) neutrino emissivities, Cas A Chandra X-ray cooling slope (Heinke & Ho 2010; Page et al. 2011; Posselt & Pavlov 2022), and SN 1987A Kamiokande-II / IMB / Baksan burst observations at L = 51.4 kpc",
+        "Supra-nuclear 2-6 rho_0 RMF/QMC neutron-star EOS arms (selected = 'none', zero free parameters)"
+      ]
+    },
+    "sympy_exact_certification": {
+      "identities_checked": 6,
+      "defects": {
+        "lpph_pure_npe_one_ninth_cube_defect": 0,
+        "lpph_muon_ultrarel_cube_mod_defect": 0,
+        "direct_vs_modified_urca_t6_t8_factor_defect": 0,
+        "cooling_exponent_hierarchy_defect": 0,
+        "sn1987a_tof_dispersion_cleared_defect": 0,
+        "sn1987a_shapiro_ppn_cleared_defect": 0
+      },
+      "all_zero": true
+    },
+    "dual_engine_precision_certification": {
+      "max_flint_vs_mpmath_diff": "1.4626334136176439362e-111",
+      "lpph_2t3_minus_1_resid": "1.2689709186578246116e-116",
+      "lpph_xp_denom_resid": "1.2689709186578246116e-116",
+      "sn1987a_tof_cleared_rel_resid": "6.6861898744952376247e-116",
+      "per_observable_diffs": {
+        "xp_du_npe_1over9": "1.15095662322265e-113",
+        "t_cbrt_half": "2.53908391114244e-112",
+        "xp_du_mu_ultrarel": "7.24867913010316e-113",
+        "dt_qou_m3_kii_s": "3.87769713728030e-112",
+        "dt_qou_mbeta_kii_s": "1.46263341361764e-111",
+        "dt_lim_5p8_kii_s": "1.13962224375443e-111",
+        "t9_cross_yp": "3.02348945632799e-112"
+      }
+    },
+    "exact_direct_urca_thresholds_85dps": {
+      "x_p_pure_npe_1over9": "0.1111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+      "t_2_pow_minus_1over3": "0.7937005259840997373758528196361541301957466639499265049041428809126082528121095866368",
+      "x_p_ultrarel_npeu": "0.1476890397500497230342821160236277046307993443182830448701424430017176465643015778290",
+      "yakovlev_pethick_T9_crossover": "702.72836892630651822",
+      "yakovlev_pethick_DU_over_MU_at_T9_1": "493827.160493827",
+      "yakovlev_pethick_DU_over_MU_at_T9_0p2": "12345679.0123457",
+      "cooling_exponent_DU_n6": "-0.25",
+      "cooling_exponent_PBF_n7": "-0.20",
+      "cooling_exponent_MU_n8": "-0.16666666666666666667"
+    },
+    "qou_21820_ns_cooling_bifurcation_arms": {
+      "arm1_n44_qmc_bag_npeu": {
+        "scalar_model": "qmc",
+        "M_max_scan_Msun": "2.04759805777",
+        "rho_dURCA_finite_mmu_over_rho0": "2.53996836650360",
+        "Y_p_at_dURCA_onset": "0.135083644919560",
+        "M_dURCA_threshold_Msun": "1.37129169433520",
+        "R_at_M_dURCA_km": "12.5893073642567",
+        "Y_p_density_profile": {
+          "1_rho0": "0.0391295721853425",
+          "2_rho0": "0.106809160097767",
+          "3_rho0": "0.155030377733135",
+          "4_rho0": "0.188943874748730",
+          "5_rho0": "0.214140943421890",
+          "6_rho0": "0.233766984549493"
+        },
+        "star_mass_profiles": {
+          "M_1.2_Msun": {
+            "supported": true,
+            "R_km": "12.4912593107509",
+            "P_central_MeV_fm3": "31.8537525570311",
+            "rho_central_over_rho0": "2.23480119431735",
+            "Y_p_central": "0.119757366803525",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "1.82526137116034",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "1.96460616831174"
+          },
+          "M_1.4_Msun": {
+            "supported": true,
+            "R_km": "12.5966088981486",
+            "P_central_MeV_fm3": "46.9019289728148",
+            "rho_central_over_rho0": "2.59910609718490",
+            "Y_p_central": "0.137760404246298",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "2.46360581554826",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "2.68383254966096"
+          },
+          "M_1.6_Msun": {
+            "supported": true,
+            "R_km": "12.5754589909248",
+            "P_central_MeV_fm3": "70.6748277525001",
+            "rho_central_over_rho0": "3.06432795081438",
+            "Y_p_central": "0.157472373809331",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "3.22318263617191",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "3.55734909456771"
+          },
+          "M_1.8_Msun": {
+            "supported": true,
+            "R_km": "12.3808500237870",
+            "P_central_MeV_fm3": "114.346470665726",
+            "rho_central_over_rho0": "3.73840836675348",
+            "Y_p_central": "0.181051585903967",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "4.14346182772795",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "4.64170301380009"
+          },
+          "M_2.0_Msun": {
+            "supported": true,
+            "R_km": "11.7612074953559",
+            "P_central_MeV_fm3": "243.435313516985",
+            "rho_central_over_rho0": "5.18803860593088",
+            "Y_p_central": "0.218095941471156",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "5.38489047009071",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "6.15803455525918"
+          }
+        }
+      },
+      "arm2_n44_exp_rmf_npeu": {
+        "scalar_model": "exp",
+        "M_max_scan_Msun": "2.01904885482",
+        "rho_dURCA_finite_mmu_over_rho0": "2.51084707584510",
+        "Y_p_at_dURCA_onset": "0.134994315978938",
+        "M_dURCA_threshold_Msun": "1.31562853976760",
+        "R_at_M_dURCA_km": "12.5080844830184",
+        "Y_p_density_profile": {
+          "1_rho0": "0.0391462052311633",
+          "2_rho0": "0.107556401193000",
+          "3_rho0": "0.156837973660817",
+          "4_rho0": "0.191643830798646",
+          "5_rho0": "0.217450562970089",
+          "6_rho0": "0.237438213539441"
+        },
+        "star_mass_profiles": {
+          "M_1.2_Msun": {
+            "supported": true,
+            "R_km": "12.4438863783782",
+            "P_central_MeV_fm3": "32.9508702613038",
+            "rho_central_over_rho0": "2.29556287200033",
+            "Y_p_central": "0.124013171758900",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "1.83221000287146",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "1.97265858818997"
+          },
+          "M_1.4_Msun": {
+            "supported": true,
+            "R_km": "12.5249688464738",
+            "P_central_MeV_fm3": "49.1323629754297",
+            "rho_central_over_rho0": "2.68803401450049",
+            "Y_p_central": "0.143300501738813",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "2.47769709594150",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "2.70056428397379"
+          },
+          "M_1.6_Msun": {
+            "supported": true,
+            "R_km": "12.4665108052554",
+            "P_central_MeV_fm3": "75.2950137445566",
+            "rho_central_over_rho0": "3.19448254055682",
+            "Y_p_central": "0.164508915035981",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "3.25135089477915",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "3.59169198256330"
+          },
+          "M_1.8_Msun": {
+            "supported": true,
+            "R_km": "12.2234015643043",
+            "P_central_MeV_fm3": "125.450535511179",
+            "rho_central_over_rho0": "3.95307897077220",
+            "Y_p_central": "0.190184436427378",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "4.19683336087029",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "4.70878576922080"
+          },
+          "M_2.0_Msun": {
+            "supported": true,
+            "R_km": "11.4001340695047",
+            "P_central_MeV_fm3": "311.558804665618",
+            "rho_central_over_rho0": "5.86903209990923",
+            "Y_p_central": "0.235063848242869",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "5.55544467919168",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "6.38209870699523"
+          }
+        }
+      },
+      "arm3_n44_zm1_rmf_npeu": {
+        "scalar_model": "zm1",
+        "M_max_scan_Msun": "1.77963712202",
+        "rho_dURCA_finite_mmu_over_rho0": "2.60608908915486",
+        "Y_p_at_dURCA_onset": "0.135280733321498",
+        "M_dURCA_threshold_Msun": "1.15562674255894",
+        "R_at_M_dURCA_km": "12.0926995690370",
+        "Y_p_density_profile": {
+          "1_rho0": "0.0388760915860078",
+          "2_rho0": "0.104466169138898",
+          "3_rho0": "0.152067360915652",
+          "4_rho0": "0.186346848035238",
+          "5_rho0": "0.212288087198666",
+          "6_rho0": "0.232736558293799"
+        },
+        "star_mass_profiles": {
+          "M_1.2_Msun": {
+            "supported": true,
+            "R_km": "12.0923892774450",
+            "P_central_MeV_fm3": "41.1412068519473",
+            "rho_central_over_rho0": "2.72601314844387",
+            "Y_p_central": "0.140627956231536",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "1.88546800586276",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "2.03453241858084"
+          },
+          "M_1.4_Msun": {
+            "supported": true,
+            "R_km": "11.9957076116904",
+            "P_central_MeV_fm3": "67.6545064339860",
+            "rho_central_over_rho0": "3.38589661649631",
+            "Y_p_central": "0.166483846042214",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "2.58701528431908",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "2.83095060484730"
+          },
+          "M_1.6_Msun": {
+            "supported": true,
+            "R_km": "11.6565950784113",
+            "P_central_MeV_fm3": "123.498331814712",
+            "rho_central_over_rho0": "4.43163104582323",
+            "Y_p_central": "0.198279850968774",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": true,
+            "exceeds_ultrarel_muon_0p1477": true,
+            "E_bind_Newtonian_1e53_erg": "3.47725907855464",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "3.86938991940769"
+          },
+          "M_1.8_Msun": {
+            "supported": false
+          },
+          "M_2.0_Msun": {
+            "supported": false
+          }
+        }
+      },
+      "arm5_n44_walecka_qhd1_npeu": {
+        "scalar_model": "linear",
+        "M_max_scan_Msun": "2.98692222718",
+        "rho_dURCA_finite_mmu_over_rho0": "1.96859436417866",
+        "Y_p_at_dURCA_onset": "0.132973294273534",
+        "M_dURCA_threshold_Msun": "2.12467718237910",
+        "R_at_M_dURCA_km": "14.7372931642716",
+        "Y_p_density_profile": {
+          "1_rho0": "0.0408733553398975",
+          "2_rho0": "0.135064581883507",
+          "3_rho0": "0.178004060192563",
+          "4_rho0": "0.199381729395866",
+          "5_rho0": "0.213633812026822",
+          "6_rho0": "0.224671911335733"
+        },
+        "star_mass_profiles": {
+          "M_1.2_Msun": {
+            "supported": true,
+            "R_km": "13.4062314677020",
+            "P_central_MeV_fm3": "18.7280308947580",
+            "rho_central_over_rho0": "1.45644945688435",
+            "Y_p_central": "0.0890892336671182",
+            "exceeds_pure_npe_1over9": false,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "1.70068771018831",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "1.82103403372372"
+          },
+          "M_1.4_Msun": {
+            "supported": true,
+            "R_km": "13.8045506734587",
+            "P_central_MeV_fm3": "23.9817670887585",
+            "rho_central_over_rho0": "1.55548151930433",
+            "Y_p_central": "0.0989328520518487",
+            "exceeds_pure_npe_1over9": false,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "2.24803252722534",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "2.42998120658148"
+          },
+          "M_1.6_Msun": {
+            "supported": true,
+            "R_km": "14.1325231237579",
+            "P_central_MeV_fm3": "30.3136454507139",
+            "rho_central_over_rho0": "1.65779285149215",
+            "Y_p_central": "0.108434493107499",
+            "exceeds_pure_npe_1over9": false,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "2.86806543364516",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "3.12966588324418"
+          },
+          "M_1.8_Msun": {
+            "supported": true,
+            "R_km": "14.4135890603606",
+            "P_central_MeV_fm3": "38.0924989090849",
+            "rho_central_over_rho0": "1.76661624634996",
+            "Y_p_central": "0.117759072936342",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "3.55911211659747",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "3.92059944286509"
+          },
+          "M_2.0_Msun": {
+            "supported": true,
+            "R_km": "14.6280897122051",
+            "P_central_MeV_fm3": "47.9003069609456",
+            "rho_central_over_rho0": "1.88643015570911",
+            "Y_p_central": "0.127073798510120",
+            "exceeds_pure_npe_1over9": true,
+            "exceeds_finite_mmu_dURCA": false,
+            "exceeds_ultrarel_muon_0p1477": false,
+            "E_bind_Newtonian_1e53_erg": "4.32953416368914",
+            "E_bind_GR_LattimerPrakash_1e53_erg": "4.81564720946726"
+          }
+        }
+      }
+    },
+    "sn1987a_neutrino_burst_and_equivalence_principle": {
+      "L_LMC_kpc": "51.4",
+      "L_LMC_m_85dps": "1586038276886562792200.000000000000000000000000000000000000000000000000000000000000000",
+      "light_travel_time_s_85dps": "5290454227793.024707112545172834201185941775760082663587220729882404179760919802725658",
+      "qou_21770_neutrino_masses_eV": {
+        "m2_eV": "0.0096513442615404246440",
+        "m3_eV": "0.055809005776083599073",
+        "m_beta_eV": "0.0098765414887106817162",
+        "Sigma_m_nu_eV": "0.065460350037624023717",
+        "sn1987a_limit_eV": "5.800000000",
+        "margin_over_m3": "103.925879333",
+        "margin_over_m_beta": "587.250102339"
+      },
+      "kamiokande_II_7p5_to_35p4_MeV_tof_delay_s": {
+        "QOU_m_beta_9p88meV": "4.381322230070170116912373532277279476028245618286095080420895401350835762805355475408e-6",
+        "QOU_m2_9p65meV": "4.1838010486380408599e-6",
+        "QOU_m3_55p81meV": "0.0001398955763088040851832275982554543853177518311024627082091968572094432499587841632029",
+        "NuFIT_m_beta_8p82meV": "3.4940778776352509818e-6",
+        "NuFIT_m3_50p14meV": "0.00011291823196483747280",
+        "SN1987A_limit_5p8eV": "1.5109545380223497800",
+        "suppression_factor_5p8eV_over_QOU_m3": "10800.5883952119",
+        "suppression_factor_5p8eV_over_QOU_m_beta": "344862.682697079"
+      },
+      "imb_19_to_39_MeV_tof_delay_s": {
+        "QOU_m_beta_9p88meV": "5.4512277086504223214e-7",
+        "QOU_m3_55p81meV": "1.7405764786215205027e-5",
+        "SN1987A_limit_5p8eV": "0.18799250115978382728"
+      },
+      "shapiro_equivalence_principle_test": {
+        "Delta_t_GR_Galactic_s": "12000000.0000000",
+        "Delta_t_obs_3hr_s": "10800.00000",
+        "abs_gamma_nu_minus_gamma_gamma_3hr": "0.00180000000000000",
+        "abs_gamma_nu_minus_gamma_gamma_6hr": "0.00360000000000000",
+        "clears_4e_minus_3_benchmark": true
+      }
+    },
+    "runtime_ms": 138091
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

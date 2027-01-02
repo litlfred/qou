@@ -152,12 +152,12 @@ theorem len_incl {q : ℕ} (σ : Perm (Fin q)) : len (incl q σ) = len σ := by
 
 /-- The coefficient of `σ` in `J^l`. -/
 noncomputable def starCoeff (k : Type) [CommRing k] (q l : ℕ) (σ : Perm (Fin q)) : k :=
-  (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l) (incl q σ)
+  (jucysMurphy (k := k) (q + 1) (Fin.last q) ^ l).coeff (incl q σ)
 
 /-- `J^l(σ)` counts the words whose product is `σ`. -/
 theorem starCoeff_eq (k : Type) [CommRing k] (q l : ℕ) (σ : Perm (Fin q)) :
     starCoeff k q l σ = ((univ.filter fun w : Fin l → Fin q => starProd l w = incl q σ).card : k) := by
-  rw [starCoeff, jucysMurphy_last_pow, Finsupp.finset_sum_apply, card_filter]
+  rw [starCoeff, jucysMurphy_last_pow, MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply, card_filter]
   push_cast
   refine sum_congr rfl fun w _ => ?_
   exact Finsupp.single_apply

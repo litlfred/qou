@@ -489,9 +489,9 @@ def cycL (S : SignSystem X I Λ) (q : Rˣ) (d : I → ℕ) (v₀ : X) : Submodul
 variable (A t) in
 /-- The classes of the vectors of `cyc` that lift an element of `X`. -/
 def cycB (S : SignSystem X I Λ) (q : Rˣ) (d : I → ℕ) (v₀ : X) :
-    Set (S.cyc q d v₀ ⧸ tL t (cycL A S q d v₀)) :=
+    Set (S.cyc q d v₀ ⧸ tL (M := S.cyc q d v₀) t (cycL A S q d v₀)) :=
   {b | ∃ x : S.cyc q d v₀, ∃ s, S.Con v₀ s ∧ (x : X →₀ R) - Finsupp.single s 1 ∈ tL t (L X A) ∧
-    (tL t (cycL A S q d v₀)).mkQ x = b}
+    (tL (M := S.cyc q d v₀) t (cycL A S q d v₀)).mkQ x = b}
 
 theorem mem_tL_cyc (ht : (t : R) = q) {v₀ : X} {x : S.cyc q d v₀} :
     x ∈ tL t (cycL A S q d v₀) ↔ (x : X →₀ R) ∈ tL t (L X A) := by
@@ -516,7 +516,7 @@ variable {v₀ : X} [DecidableEq Λ] (ht : (t : R) = q) (hd : ∀ i, 1 ≤ d i)
 omit [DecidableEq Λ] in
 include hu hE₀ hEF in
 /-- `cyc` is an integrable module. -/
-theorem cyc_integrable : Integrable q d S.α S.h
+theorem cyc_integrable : Integrable (M := S.cyc q d v₀) q d S.α S.h
     (fun μ => (S.V R μ).comap (S.cyc q d v₀).subtype)
     (fun i => (S.E q d i).restrict fun _ => cyc_E (S.integrable q d hu) hE₀ hEF i)
     fun i => (S.F q d i).restrict fun _ => cyc_F i :=
@@ -691,8 +691,8 @@ theorem cyc_isCrystalBase (hv₀ : ∀ i s, ¬ (S.sys i).Low s v₀)
       rw [← hy b, ← hy b', mk_eq_cyc ht, mk_eq.2 (hσ b), mk_eq.2 (hσ b'), h])
     have h1 : (tL t (cycL A S q d v₀)).mkQ (c.sum fun b r => r • y b) = 0 := by
       rw [← hc, map_finsuppSum]
-      exact Finsupp.sum_congr fun b _ =>
-        ((tL t (cycL A S q d v₀)).mkQ.map_smul (c b) _).trans (congrArg _ (hy b))
+      refine Finsupp.sum_congr fun b _ => ?_
+      rw [LinearMap.map_smul, hy b]
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero, mem_tL_cyc ht] at h1
     have h1 : (c.sum fun b r => r • Finsupp.single (σ b) (1 : R)) ∈ tL t (L X A) := by
       have h3 : (c.sum fun b r => r • ((y b : X →₀ R) - Finsupp.single (σ b) 1)) ∈ tL t (L X A) :=

@@ -40,6 +40,6 @@ theorem eventually_chart (x : M) : ∀ᶠ p in 𝓝 ((0, chartAt E6 x x) : V × 
   have h3 : ContDiffAt ℝ 1 (chartAct (V := V) G x) (0, chartAt E6 x x) :=
     (contDiffAt_chartAct hact x).of_le (by simp)
   filter_upwards [h1, h2, h3.eventually (by simp)] with p a b c
-  exact ⟨a, b, c.differentiableAt le_rfl⟩
+  exact ⟨a, b, c.differentiableAt one_ne_zero⟩
 
 end QOU.Eightfold.ButruilleNK

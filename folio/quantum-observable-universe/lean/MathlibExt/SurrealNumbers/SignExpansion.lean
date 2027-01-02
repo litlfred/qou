@@ -25,17 +25,17 @@ universe u
 
 namespace MathlibExt.SurrealNumbers
 
-/-- The ordinal of an element of `α.toType`. -/
-noncomputable def ix {α : Ordinal.{u}} (i : α.toType) : Ordinal.{u} :=
-  typein (α := α.toType) (· < ·) i
+/-- The ordinal of an element of `α.ToType`. -/
+noncomputable def ix {α : Ordinal.{u}} (i : α.ToType) : Ordinal.{u} :=
+  typein (α := α.ToType) (· < ·) i
 
-theorem ix_lt {α : Ordinal.{u}} (i : α.toType) : ix i < α := typein_lt_self i
+theorem ix_lt {α : Ordinal.{u}} (i : α.ToType) : ix i < α := typein_lt_self i
 
-theorem exists_ix {α : Ordinal.{u}} (β : Ordinal.{u}) (h : β < α) : ∃ i : α.toType, ix i = β :=
-  typein_surj (α := α.toType) (· < ·) (by rwa [type_toType])
+theorem exists_ix {α : Ordinal.{u}} (β : Ordinal.{u}) (h : β < α) : ∃ i : α.ToType, ix i = β :=
+  typein_surj (α := α.ToType) (· < ·) (by rwa [type_toType])
 
-/-- The element of `α.toType` with a given ordinal. -/
-noncomputable def mkIx {α : Ordinal.{u}} (β : Ordinal.{u}) (h : β < α) : α.toType :=
+/-- The element of `α.ToType` with a given ordinal. -/
+noncomputable def mkIx {α : Ordinal.{u}} (β : Ordinal.{u}) (h : β < α) : α.ToType :=
   (exists_ix β h).choose
 
 @[simp] theorem ix_mkIx {α : Ordinal.{u}} (β : Ordinal.{u}) (h : β < α) : ix (mkIx β h) = β :=
@@ -45,8 +45,8 @@ noncomputable def mkIx {α : Ordinal.{u}} (β : Ordinal.{u}) (h : β < α) : α.
 theorem exists_isCut_Iio (α : Ordinal.{u}) (v : Ordinal.{u} → Surreal.{u})
     (P Q : Ordinal.{u} → Prop) (h : ∀ β < α, ∀ γ < α, P β → Q γ → v β < v γ) :
     ∃ x : Surreal.{u}, IsCut x
-      (fun i : {i : α.toType // P (ix i)} => v (ix i.1))
-      (fun i : {i : α.toType // Q (ix i)} => v (ix i.1)) :=
+      (fun i : {i : α.ToType // P (ix i)} => v (ix i.1))
+      (fun i : {i : α.ToType // Q (ix i)} => v (ix i.1)) :=
   exists_isCut _ _ fun i j => h _ (ix_lt i.1) _ (ix_lt j.1) i.2 j.2
 
 /-- A number which is the cut of `L` and `R`, if there is one. -/
@@ -58,16 +58,16 @@ theorem exists_cut_or {ι κ : Type u} (L : ι → Surreal.{u}) (R : κ → Surr
 
 /-- `value s α` is the value of the first `α` signs of `s`. -/
 noncomputable def value (s : Ordinal.{u} → Bool) (α : Ordinal.{u}) : Surreal.{u} :=
-  (exists_cut_or (fun i : {i : α.toType // s (ix i) = true} => value s (ix i.1))
-    (fun i : {i : α.toType // s (ix i) = false} => value s (ix i.1))).choose
+  (exists_cut_or (fun i : {i : α.ToType // s (ix i) = true} => value s (ix i.1))
+    (fun i : {i : α.ToType // s (ix i) = false} => value s (ix i.1))).choose
 termination_by α
 decreasing_by all_goals exact ix_lt _
 
 variable {s t : Ordinal.{u} → Bool} {α β o : Ordinal.{u}}
 
 theorem isCut_value (s : Ordinal.{u} → Bool) (α : Ordinal.{u}) : IsCut (value s α)
-    (fun i : {i : α.toType // s (ix i) = true} => value s (ix i.1))
-    (fun i : {i : α.toType // s (ix i) = false} => value s (ix i.1)) := by
+    (fun i : {i : α.ToType // s (ix i) = true} => value s (ix i.1))
+    (fun i : {i : α.ToType // s (ix i) = false} => value s (ix i.1)) := by
   induction α using WellFoundedLT.induction with
   | ind α ih =>
     have left : ∀ γ < α, ∀ β < γ, s β = true → value s β < value s γ := fun γ hγ β hβ hs => by
@@ -150,14 +150,14 @@ theorem value_inj (h : value s o = value t o) : ∀ β < o, s β = t β := by
 /-- The numbers which approach `x`: each is the cut of the earlier ones, on the sides on which they
 lie of `x`. -/
 noncomputable def approx (x : Surreal.{u}) (α : Ordinal.{u}) : Surreal.{u} :=
-  (exists_cut_or (fun i : {i : α.toType // approx x (ix i) < x} => approx x (ix i.1))
-    (fun i : {i : α.toType // x < approx x (ix i)} => approx x (ix i.1))).choose
+  (exists_cut_or (fun i : {i : α.ToType // approx x (ix i) < x} => approx x (ix i.1))
+    (fun i : {i : α.ToType // x < approx x (ix i)} => approx x (ix i.1))).choose
 termination_by α
 decreasing_by all_goals exact ix_lt _
 
 theorem isCut_approx (x : Surreal.{u}) (α : Ordinal.{u}) : IsCut (approx x α)
-    (fun i : {i : α.toType // approx x (ix i) < x} => approx x (ix i.1))
-    (fun i : {i : α.toType // x < approx x (ix i)} =>
+    (fun i : {i : α.ToType // approx x (ix i) < x} => approx x (ix i.1))
+    (fun i : {i : α.ToType // x < approx x (ix i)} =>
       approx x (ix i.1)) := by
   have h := exists_isCut_Iio α (approx x) (approx x · < x) (x < approx x ·)
     fun β _ γ _ h h' => h.trans h'

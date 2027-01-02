@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-geometry-and-mass/brings-surface/loop-value-at-a-level-is-rigid-proof",
+    "path": "folio/meqou-geometry-and-mass/brings-surface/loop-value-at-a-level-is-rigid-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "d2b598099165",
+          "ts": "6f096c976882",
+          "lean": "d4662da39de8",
+          "lean_statement": "29508f7b4792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "d4c104c68e2ec87f46234943fbe2b09b153fe5ac",
+        "evidence": "Independent reader, 2027-01-02, compared statement and proof with the Lean source and recomputed the examples. Agrees with boundary_derivative_eq_globalDim, loopValue_rigid and globalDim_mul_eq. Corrected after review: the k = 1 example, the scope of Ocneanu rigidity, the variable of the slope. The corrected sentences were not read again by the reviewer."
+      }
+    ]
+  }
+}

@@ -34,11 +34,15 @@ theorem crude_sum {a : ℕ} {y : ℝ} (hy : 0 < y) (hy1 : y ≤ 1) {q X : ℂ} {
   rw [e2] at gp
   rw [← hY] at hW hw
   -- the sum of `(m + 1)² ρᵐ`
-  have sq2 : HasSum (fun m : ℕ => 2 * (((m + 2).choose 2 : ℕ) * ρ ^ m)) (2 * (1 / (1 - ρ) ^ 3)) :=
-    (hasSum_choose_mul_geometric_of_norm_lt_one 2 (by rwa [Real.norm_of_nonneg r0.le])).mul_left 2
+  have nρ : ‖ρ‖ < 1 := by rwa [Real.norm_of_nonneg r0.le]
+  have sq1 : HasSum (fun m : ℕ => ((m + 2).choose 2 : ℝ) * ρ ^ m) (1 / (1 - ρ) ^ (2 + 1)) :=
+    hasSum_choose_mul_geometric_of_norm_lt_one 2 nρ
+  have sq2 : HasSum (fun m : ℕ => 2 * (((m + 2).choose 2 : ℝ) * ρ ^ m)) (2 * (1 / (1 - ρ) ^ 3)) := sq1.mul_left 2
   have ch : ∀ m : ℕ, ((m : ℝ) + 1) ^ 2 ≤ 2 * ((m + 2).choose 2 : ℕ) := fun m => by
     rw [Nat.cast_choose_two]; push_cast; nlinarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
-  refine (tsum_of_norm_bounded (sq2.mul_left (T * (38 * Y ^ 2))) fun m => ?_).trans ?_
+  have bd : HasSum (fun m : ℕ => T * (38 * Y ^ 2) * (2 * (((m + 2).choose 2 : ℝ) * ρ ^ m)))
+      (T * (38 * Y ^ 2) * (2 * (1 / (1 - ρ) ^ 3))) := sq2.mul_left _
+  refine (tsum_of_norm_bounded bd fun m => ?_).trans ?_
   · rw [← mul_assoc, norm_mul]
     calc _ ≤ T * ρ ^ m * (38 * Y ^ 2 * ((m : ℝ) + 1) ^ 2) := mul_le_mul (tm m) (hw m) (norm_nonneg _) (by positivity)
       _ ≤ T * ρ ^ m * (38 * Y ^ 2 * (2 * ((m + 2).choose 2 : ℕ))) := by gcongr; exact ch m

@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prf-full-turn-reversal",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:full-turn-reversal",
+  "kind": "proof",
+  "title": "Proof that word reversal fixes a full turn and the mirror inverts it",
+  "uses": [
+    "papers/meqou-foundations/blocks/lem-full-turn-reversal",
+    "papers/meqou-foundations/blocks/def-braid-group"
+  ],
+  "cites": [
+    "references/garside1969",
+    "references/kassel2008"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.FullTurnReversal.reversal_and_mirror_of_turns",
+  "text": "full-turn-reversal-proof.md",
+  "provenance": "authored"
+}

@@ -2,6 +2,9 @@ import CompactQuantumMetrics.OqSU2Coassoc
 import MathlibExt.TannakaCoendOneObject
 import QOU.FluidDynamics.q_ns_haar_coproduct_invariance
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The antipode, averaging, and cosemisimplicity of `O_p(SU(2))` (Karoubi–TL milestone M9b)
 

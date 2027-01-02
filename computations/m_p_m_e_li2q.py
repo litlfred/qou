@@ -198,7 +198,18 @@ def main() -> int:
         ),
     })
 
-    _save_silent_witness(builder)
+    from qou_substrate.witness import _q0_value_for_anchor
+    _save_silent_witness(
+        builder,
+        extra={
+            "q0Anchor": "proton",
+            "q0Value": _q0_value_for_anchor("proton"),
+            "q0AnchorReason": (
+                "evaluates Li_2^q vs Phi_q mass-tower ratios at canonical "
+                "proton pin q_parameter.Q_MP"
+            ),
+        },
+    )
     return 0
 
 

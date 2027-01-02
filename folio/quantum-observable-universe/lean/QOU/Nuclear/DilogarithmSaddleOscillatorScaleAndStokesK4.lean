@@ -241,7 +241,8 @@ theorem scale_bridge_nonvacuous_at_two :
       eOsc = eTower * (q * uinv - hbarQ qinv) ∧
       ePlanck = q ^ 2 * eOsc := by
   refine ⟨2, 1 / 2, 1, 6, 3, 4, 6, 24, by linarith, by linarith, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  all_goals dsimp only [hbarQ]; ring
+  all_goals (try simp only [hbarQ])
+  all_goals ring
 
 end DilogarithmOscillatorScaleBridge
 

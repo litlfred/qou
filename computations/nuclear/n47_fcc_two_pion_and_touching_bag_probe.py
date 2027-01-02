@@ -4,8 +4,10 @@
 Zero-Fit Three-Mechanism Attack on Active N-Table Choice N47 (d / bar_lambda_pi = 3/2, a / d = 1/3
 on Close-Packed FCC D_3 ~= Q(A_3), Retired N48).
 
-Formal Lean 4 certificate:
+Formal Lean 4 certificate & F29 discrete-substrate continuum bridges:
     `folio/quantum-observable-universe/lean/QOU/Nuclear/N47FccTwoPionAndTouchingBagDerivation.lean`
+    `QOU.StandardModel.QOUSubstrateMetrologicalAndChiralContinuumBridge` (`qou-substrate-metrology-and-chiral-continuum-bridge.witness.json`)
+    `QOU.Nuclear.QOUSubstrateNuclearContinuumBridge` (`qou-substrate-nuclear-continuum-bridge.witness.json`)
 
 Evaluates three mechanisms at 115-dps internal (`flint.arb` +
 independent `mpmath` `with mp.workdps(115):`, 85-dps output, `fitted_parameters = 0`,

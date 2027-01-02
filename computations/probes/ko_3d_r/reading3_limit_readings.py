@@ -80,6 +80,13 @@ def main() -> int:
     res["q0Anchor"] = "proton"
     res["q0AnchorReason"] = "the q0 reading evaluates at photon_pair_chain_hadic_probe.Q0, built from q_parameter.Q_50_DIGIT_STR (proton pin)"
     res = json.loads(json.dumps(res, default=list))
+    for _anc in Path(__file__).resolve().parents:
+        if (_anc / "tools" / "qou-substrate" / "python").is_dir():
+            if str(_anc / "tools" / "qou-substrate" / "python") not in sys.path:
+                sys.path.insert(0, str(_anc / "tools" / "qou-substrate" / "python"))
+            break
+    from qou_substrate.witness import WitnessBuilder as _WB
+    _WB.stamp_staleness_metadata(res, script_path=__file__, engine=None, q0_anchor="proton")
     print(json.dumps({k: v for k, v in res.items() if k != "k_parts"}, indent=1))
     Path(__file__).with_suffix(".witness.json").write_text(json.dumps(res, indent=1) + "\n")
     return 0 if (L1 and L2 and L3) else 1

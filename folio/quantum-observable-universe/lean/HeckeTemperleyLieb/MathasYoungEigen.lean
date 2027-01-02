@@ -82,7 +82,7 @@ theorem xComp_mul_Tw (c : Composition (n + 1)) [DecidablePred (· ∈ youngOfCom
     obtain ⟨i, hi⟩ : ∃ i : Fin n, ¬ w i.castSucc < w i.succ := by
       by_contra hcon; push_neg at hcon; exact hw1 (eq_one_of_no_descent w hcon)
     have hdesc : w i.succ < w i.castSucc :=
-      lt_of_le_of_ne (not_lt.mp hi) (fun h => Fin.castSucc_lt_succ i |>.ne (w.injective h.symm))
+      lt_of_le_of_ne (not_lt.mp hi) (fun h => Fin.castSucc_lt_succ (i := i) |>.ne (w.injective h.symm))
     have hblock := descent_same_block c hw hdesc
     set v := w * sw i with hv
     have hvw : v * sw i = w := by rw [hv, mul_assoc, Equiv.swap_mul_self, mul_one]

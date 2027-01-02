@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/rem-e-infinity-page-identifications",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:e-infinity-page-identifications",
+  "kind": "remark",
+  "title": "The six mass-formula terms and the $E_\\infty$ pages (a reading)",
+  "uses": [
+    "papers/meqou-standard-model/blocks/def-jet-prefix-block-idempotent",
+    "papers/meqou-geometry-and-mass/blocks/prop-chirality-self-pairing-values",
+    "papers/meqou-geometry-and-mass/blocks/prop-gb-spectral-sequence"
+  ],
+  "tags": [
+    "reading",
+    "spectral-sequence",
+    "hochschild",
+    "page-identification",
+    "mass-formula",
+    "derivation"
+  ],
+  "text": "e-infinity-page-identifications.md",
+  "provenance": "authored"
+}

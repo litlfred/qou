@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.SubdivisionMesh.IterateSdMemSpan
+import QOU.Transcendental.MathlibExt.TopologicalSimplex
 
 /-!
 # The mesh of the barycentric subdivision
@@ -19,16 +20,16 @@ namespace TopCat
 variable {k : Type u} [Ring k] {m n l : ℕ}
 
 /-- The simplex in the universe of `X` is the usual one. -/
-def simplexHomeo (n : ℕ) : simplex.{u} n ≃ₜ (⦋n⦌ : SimplexCategory).toTopObj :=
-  Homeomorph.ulift (X := (⦋n⦌ : SimplexCategory).toTopObj)
+noncomputable def simplexHomeo (n : ℕ) : simplex.{u} n ≃ₜ (⦋n⦌ : SimplexCategory).toTopObj :=
+  SimplexCategory.toTopHomeo ⦋n⦌
 
 instance : CompactSpace (simplex.{u} n) := by
   have : CompactSpace (⦋n⦌ : SimplexCategory).toTopObj := by
     refine isCompact_iff_compactSpace.mp ((isCompact_univ_pi fun _ : Fin (n + 1) =>
       isCompact_Icc (a := (0 : NNReal)) (b := 1)).of_isClosed_subset ?_ ?_)
-    · exact isClosed_eq (continuous_finset_sum _ fun i _ => continuous_apply i) continuous_const
+    · exact isClosed_eq (continuous_finsetSum _ fun i _ => continuous_apply i) continuous_const
     · intro f hf i _
-      exact ⟨zero_le _, (Finset.single_le_sum (fun _ _ => zero_le _) (Finset.mem_univ i)).trans_eq hf⟩
+      exact ⟨zero_le, (Finset.single_le_sum (fun _ _ => zero_le) (Finset.mem_univ i)).trans_eq hf⟩
   exact (simplexHomeo n).symm.compactSpace
 
 /-- For every open cover of the simplex, an iterated subdivision is a combination of affine simplices
@@ -36,8 +37,8 @@ each of which lies in a set of the cover. -/
 theorem exists_iterate_sd_mem_span (n : ℕ) (𝒱 : Set (Set (simplex.{u} n)))
     (ho : ∀ V ∈ 𝒱, IsOpen V) (hc : ∀ x, ∃ V ∈ 𝒱, x ∈ V) :
     ∃ N₀, ∀ N ≥ N₀, (SSet.indiscrete.sd k (centre n) n)^[N] (SSet.single (vertices n)) ∈
-      Submodule.span k (SSet.single '' {w : Fin (n + 1) → simplex.{u} n |
-        ∃ V ∈ 𝒱, Set.range (fun t => comb t w) ⊆ V}) := by
+      Submodule.span k (SSet.single '' setOf fun w : Fin (n + 1) → simplex.{u} n =>
+        ∃ V ∈ 𝒱, Set.range (fun t => comb t w) ⊆ V) := by
   let e := simplexHomeo.{u} n
   have : CompactSpace (⦋n⦌ : SimplexCategory).toTopObj := e.compactSpace
   obtain ⟨ε, hε, H⟩ := lebesgue_number_lemma_of_metric_sUnion

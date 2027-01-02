@@ -1,24 +1,9 @@
-import QOU.Transcendental.MathlibExt.Dolbeault.FderivEqDzAddDzbar
-import QOU.Transcendental.MathlibExt.Dolbeault
+import MathlibContrib.ComplexGeometry.Dolbeault.DzDzbarOfHasFDerivAt
 
 /-!
-# `Dolbeault`, step 3 of 23: `dz_dzbar_of_hasFDerivAt`
+# `QOU.Transcendental.MathlibExt.Dolbeault.DzDzbarOfHasFDerivAt` (import shim)
 
-Split from `QOU.Transcendental.MathlibExt.Dolbeault` so that each module carries one archimedean step (owner card
-2026-12-11, "Core moves, then split per precedent"). The overview is in the root file, which
-holds step 1. Names and namespaces are unchanged.
-
-Archimedean step: T3 dz_dzbar_of_hasFDerivAt
+This module moved to `MathlibContrib.ComplexGeometry.Dolbeault.DzDzbarOfHasFDerivAt` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.MathlibExt.Dolbeault.DzDzbarOfHasFDerivAt` lines keep working.
 -/
-
-open Complex
-
-namespace Dolbeault
-
-/-- The coefficients are determined by any real derivative. -/
-theorem dz_dzbar_of_hasFDerivAt {f : ℂ → ℂ} {z : ℂ} {L : ℂ →L[ℝ] ℂ}
-    (h : HasFDerivAt f L z) :
-    dz f z = (L 1 - I * L I) / 2 ∧ dzbar f z = (L 1 + I * L I) / 2 := by
-  simp [dz, dzbar, h.fderiv]
-
-end Dolbeault

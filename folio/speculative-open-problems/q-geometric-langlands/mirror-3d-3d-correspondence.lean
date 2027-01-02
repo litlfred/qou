@@ -36,9 +36,13 @@ found in this queue (D11 and the Kashaev carrier carried the same rot). Dropped.
 
 ## What is encoded
 
-The block's one quantitative claim: applied to the Borromean rings complement, the 3d–3d
-partition function's **four-loop perturbative coefficient matches the framework's
-Markov-trace `h⁴` coefficient, `−3/4`**.
+The comparison of the block's Open Question 2: a coefficient family `pertCoeff` of the
+gauge-theory invariant of the Borromean rings complement **in the sector of the trivial flat
+connection**, matched at order four against the framework's Markov-trace `h⁴` coefficient,
+`−3/4`. The `h⁴` coefficient is a Taylor coefficient at `q = 1`, so it belongs to the
+trivial flat connection. The loop expansion around the geometric flat connection, and the
+triangulation theory `T^{DGG}`, which has only irreducible flat connections as vacua, are
+the wrong side for it (remark on the block page).
 
 Both coefficient families are **caller parameters**, per the rule recorded in
 `QOU/AlgebraicSubstrate/ConditionalClasses.lean` after its own retraction — an `∃` over a
@@ -107,9 +111,13 @@ this file*, and a stale sidecar is indistinguishable from a clean one.
 
 namespace QOU.BraidsAndKnots
 
-/-- **CONJECTURE (3d–3d mirror).** The 3d–3d correspondence applied to the Borromean rings
-complement: the four-loop perturbative coefficient of `Z_{T[B₃]}` matches the framework's
-Markov-trace `h⁴` coefficient.
+/-- **The `h⁴` comparison (Open Question 2 of the 3d–3d block).** A trivial-connection
+coefficient of the gauge-theory invariant of the Borromean rings complement matches the
+framework's Markov-trace `h⁴` coefficient at order four.
+
+`pertCoeff` must be the expansion around the **trivial** flat connection: the framework's
+`h⁴` coefficient is a Taylor coefficient at `q = 1`, and the geometric loop expansion has no
+such coefficient.
 
 `pertCoeff` indexes the gauge-theory side by loop order and `markovCoeff` the framework
 side by power of `h`; both are supplied by the **caller**, so the class is false for
@@ -121,16 +129,15 @@ families that do not agree at the stated place and value.
 -- Ref: [leitner2026] conj:mirror-3d-3d-correspondence -/
 class Mirror3d3dCorrespondence {R : Type*} [DivisionRing R] (pertCoeff markovCoeff : ℕ → R) :
     Prop where
-  /-- The gauge-theory four-loop contribution equals the framework's `h⁴` coefficient.
-  This is the correspondence's content at the one order the block pins. -/
+  /-- The trivial-connection coefficient of order four equals the framework's `h⁴`
+  coefficient. -/
   four_loop_matches : pertCoeff 4 = markovCoeff 4
   /-- The Borromean Markov-trace `h⁴` coefficient is `−3/4` — the same value D10's carrier
   constrains as `levelCoeff 2`. -/
   borromean_h4 : markovCoeff 4 = -3 / 4
 
-/-- **The gauge-theory four-loop coefficient is `−3/4`** — derived from the two fields
-rather than stated as a third. This is the block's actual prediction on the gauge side,
-and it follows rather than being assumed. -/
+/-- **The trivial-connection coefficient of order four is `−3/4`**, derived from the two
+fields rather than stated as a third. -/
 theorem mirror3d3d_four_loop_value {R : Type*} [DivisionRing R] (pertCoeff markovCoeff : ℕ → R)
     [h : Mirror3d3dCorrespondence pertCoeff markovCoeff] :
     pertCoeff 4 = -3 / 4 := by

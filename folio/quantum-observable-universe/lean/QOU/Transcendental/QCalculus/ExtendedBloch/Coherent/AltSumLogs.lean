@@ -32,11 +32,11 @@ theorem altSum_logs {x y α β γ δ ε : ℂ} (h : Good x y) (hα : exp (2 * α
   have c1 : Continuous fun t => (P t).1 := continuous_fst.comp P.continuous
   have c2 : Continuous fun t => (P t).2 := continuous_snd.comp P.continuous
   have hs : (P 0) = (x, y) := P.source
-  obtain ⟨a, ha, ha0, ha'⟩ := exists_log_path c1 (fun t => (hP' t).ne.1) (u₀ := α) (by rw [hs]; exact hα)
-  obtain ⟨b, hb', hb0, hb''⟩ := exists_log_path (continuous_const.sub c1) (fun t => (hP' t).ne.2.1) (u₀ := β) (by rw [hs]; exact hβ)
-  obtain ⟨c, hc, hc0, hc'⟩ := exists_log_path c2 (fun t => (hP' t).ne.2.2.1) (u₀ := γ) (by rw [hs]; exact hγ)
-  obtain ⟨d, hd, hd0, hd'⟩ := exists_log_path (continuous_const.sub c2) (fun t => (hP' t).ne.2.2.2.1) (u₀ := δ) (by rw [hs]; exact hδ)
-  obtain ⟨e, he, he0, he'⟩ := exists_log_path (c1.sub c2) (fun t => (hP' t).ne.2.2.2.2) (u₀ := ε) (by rw [hs]; exact hε)
+  obtain ⟨a, ha, ha0, ha'⟩ := exists_log_path c1 (fun t => (hP' t).ne.1) (u₀ := α) (by (try simp only [Pi.sub_apply]); rw [hs]; exact hα)
+  obtain ⟨b, hb', hb0, hb''⟩ := exists_log_path (continuous_const.sub c1) (fun t => (hP' t).ne.2.1) (u₀ := β) (by (try simp only [Pi.sub_apply]); rw [hs]; exact hβ)
+  obtain ⟨c, hc, hc0, hc'⟩ := exists_log_path c2 (fun t => (hP' t).ne.2.2.1) (u₀ := γ) (by (try simp only [Pi.sub_apply]); rw [hs]; exact hγ)
+  obtain ⟨d, hd, hd0, hd'⟩ := exists_log_path (continuous_const.sub c2) (fun t => (hP' t).ne.2.2.2.1) (u₀ := δ) (by (try simp only [Pi.sub_apply]); rw [hs]; exact hδ)
+  obtain ⟨e, he, he0, he'⟩ := exists_log_path (c1.sub c2) (fun t => (hP' t).ne.2.2.2.2) (u₀ := ε) (by (try simp only [Pi.sub_apply]); rw [hs]; exact hε)
   let W : unitInterval → Fin 5 → ℂ × ℂ × ℂ := fun t => liftOfLogs (P t).1 (P t).2 (a t) (b t) (c t) (d t) (e t)
   have hO : ∀ t, OverFT (W t) := fun t => overFT_liftOfLogs (hP' t) (ha' t) (hb'' t) (hc' t) (hd' t) (he' t)
   have hf : ∀ i, Continuous fun t => five (P t).1 (P t).2 i := fun i => continuous_iff_continuousAt.2 fun t =>

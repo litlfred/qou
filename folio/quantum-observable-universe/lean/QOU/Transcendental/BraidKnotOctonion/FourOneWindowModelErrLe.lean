@@ -108,7 +108,7 @@ theorem fourOneWindowModelErr_le {N W : ℕ} (hN : 400 ≤ N) (hW : 12 * (W + 1)
     hex1
   unfold fourOneWindowModelErr
   refine (add_le_add (add_le_add T1 T2) T3).trans ?_
-  rw [div_add_div_same, div_add_div_same]
+  rw [← add_div, ← add_div]
   exact div_le_div_of_nonneg_right (by norm_num) hn0.le
 
 end QOU.Knot.FigureEightVolume

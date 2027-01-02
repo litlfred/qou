@@ -6,7 +6,7 @@ Exact sympy throughout; V(r) is an arbitrary symbolic function. No measured valu
 """
 import json
 import os
-from qou_substrate.witness import q0_stamped  # q0Anchor stamp (qou-3f7a)
+from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # q0Anchor stamp (qou-3f7a)
 
 import sympy as sp
 
@@ -86,7 +86,7 @@ out = {
 }
 here = os.path.dirname(os.path.abspath(__file__))
 with open(os.path.join(here, "zeta-sign-dirac.witness.json"), "w") as fh:
-    json.dump(q0_stamped(out, "independent",
-        reason="reads no value of q0: exact symbolic Dirac radial spin-orbit sign derivation"), fh, indent=2)
+    json.dump(_WB.stamp_staleness_metadata(q0_stamped(out, "independent",
+        reason="reads no value of q0: exact symbolic Dirac radial spin-orbit sign derivation"), script_path=__file__, engine="sympy", q0_anchor=False), fh, indent=2)
     fh.write("\n")
 print(json.dumps(out["checks"], indent=2), out["outcome"])

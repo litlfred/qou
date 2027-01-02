@@ -236,8 +236,8 @@ theorem colour_cable_chain [BraidedTower T] (OE : OcneanuExpectation T) (q h : R
         ∏ i ∈ range m, T.tr (Sym T q (n i) (c i + 1) * a (i + 1) *
           Sym T q (n (i + 1)) (c (i + 1) + 1)) :=
   (cable_chain OE a (fun i => Sym T q (n i) (c i + 1)) n (fun i => n i + c i)
-    (fun i => by dsimp only; omega) hn hL
-    (fun i => sym_mem q (c i + 1) (n i) _ (by dsimp only; omega))
+    (fun i => by omega) hn hL
+    (fun i => sym_mem q (c i + 1) (n i) _ (by omega))
     (fun i => sym_absorbs q h hq hqh (n i) (c i)) ha0 ha m).2
 
 end QOU.MassTheory.MTower.CableSymmetriser

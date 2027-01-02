@@ -55,7 +55,7 @@ theorem growth_of_cusps {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f upperHalf
     rw [slashNorm, hm, a1, ← mul_assoc,
       ← Real.mul_rpow (autNorm_pos _ _).le (autNorm_pos _ _).le, mul_comm (autNorm τ _), ← b1, b3,
       Real.inv_rpow (autNorm_pos _ _).le, Real.rpow_neg (autNorm_pos _ _).le, inv_inv]
-    rfl
+    try rfl
   have a3 : slashNorm f k τ (g • z' : ℍ) ≤ max M 0 :=
     (hC τ _ hg).trans ((hM ⟨_, rfl⟩).trans (le_max_left _ _))
   have hJ := autNorm_pos g z'

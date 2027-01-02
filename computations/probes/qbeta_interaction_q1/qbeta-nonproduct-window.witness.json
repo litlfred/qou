@@ -27,9 +27,13 @@
       "cross_term_needed": "0.361731828250706"
     }
   },
-  "engine": "python",
-  "computedAt": "2026-12-23T00:45:36.263810+00:00",
   "scriptFile": "nonproduct_window_probe.py",
-  "scriptHash": "c0b49988445c",
-  "commitSha": "682fb420169f2cefd87a7d1216767731278df208"
+  "scriptHash": "8c9faf198500",
+  "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
+  "engine": "mpmath",
+  "computedAt": "2027-01-02T02:46:35.653148+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

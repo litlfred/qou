@@ -1,24 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Tactic.Linarith
-
-set_option autoImplicit false
+import MathlibContrib.Analysis.SpecialFunctions.DEigenphaseLeCoshLogTwoMul
 
 /-!
-# Upper Bracket for Hyperbolic Cosine Inversion (`t ≤ cosh(log(2t))` for `t ≥ 1`)
+# `QOU.Transcendental.Nuclear.DEigenphaseLeCoshLogTwoMul` (import shim)
 
-Split from `QOU.Transcendental.Nuclear.DEigenphaseRealOrImaginary` (`qou-dk7p` / `qou-tnz0`).
-
-Archimedean step: T2 le_cosh_log_two_mul
+This module moved to `MathlibContrib.Analysis.SpecialFunctions.DEigenphaseLeCoshLogTwoMul` in the `MathlibContrib` package of
+litlfred/mathlib4 (epic qou-tcvs). This module re-exports it, so existing
+`import QOU.Transcendental.Nuclear.DEigenphaseLeCoshLogTwoMul` lines keep working.
 -/
-
-namespace QOU.QBeta.DEigenphase
-
-/-- `cosh (log (2 t)) ≥ t` for `t ≥ 1`. -/
-theorem le_cosh_log_two_mul {t : ℝ} (ht : 1 ≤ t) : t ≤ Real.cosh (Real.log (2 * t)) := by
-  have h2t : 0 < 2 * t := by linarith
-  rw [Real.cosh_eq, Real.exp_neg, Real.exp_log h2t]
-  have : 0 < (2 * t)⁻¹ := inv_pos.mpr h2t
-  linarith
-
-end QOU.QBeta.DEigenphase

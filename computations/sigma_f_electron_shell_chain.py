@@ -46,7 +46,11 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: F401,E402
 
 from functools import lru_cache
-import math
+def _fact(n: int) -> int:
+    r = 1
+    for _i in range(2, n + 1):
+        r *= _i
+    return r
 from pathlib import Path
 
 import mpmath
@@ -101,7 +105,7 @@ def classical_dim(partition, n: int) -> int:
     den = 1
     for hh in _hooks(partition):
         den *= hh
-    return math.factorial(n) // den if den else 0
+    return _fact(n) // den if den else 0
 
 
 def q_dim(partition, n: int) -> mpmath.mpf:
@@ -161,7 +165,7 @@ def level_record(k: int, tol_rel: str = "1e-45"):
         parts = partitions_of(k)
         qf = q_fact(k)
         inv_qf = ONE / qf
-        fact_k = math.factorial(k)
+        fact_k = _fact(k)
         weights = []
         yvals = []
         for p in parts:
@@ -367,7 +371,7 @@ def _emit_witness(records, qclt, obs, findings):
         )
         if hasattr(wb, "set_audit_only"):
             wb.set_audit_only(
-                "folio/quantum-observable-universe/predicted-spectra/"
+                "folio/meqou-empirics/predicted-spectra/"
                 "noble-gas-characterization.md"
             )
         if hasattr(wb, "add_parameter"):

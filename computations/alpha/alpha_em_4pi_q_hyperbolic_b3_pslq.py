@@ -246,6 +246,8 @@ def _save_silent_witness(_wb):
     from qou_substrate.witness import _check_raw_float64, atomic_write_json
     _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
     _payload = _wb.build()
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = "PSLQ search on CODATA alpha/(4*pi) over depth-3 polylog values at rational multiples of pi; no q_0 dependence"
     if _out_path.exists():
         try:
             _existing = _json.loads(_out_path.read_text(encoding="utf-8"))

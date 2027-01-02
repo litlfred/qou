@@ -181,14 +181,15 @@ theorem IsPrincipal.hornLifting [IsSimplicialGroup G] {p : X ⟶ Y} (hp : IsPrin
 variable (G) in
 /-- The orbit of a vertex, as a map to the fibre. -/
 def orbitMap {p : X ⟶ Y} (hp : IsPrincipal G p) (x : X _⦋0⦌) : G ⟶ (fibre p (p.app _ x) : SSet.{u}) where
-  app Δ := fun g => ⟨g • X.map (SimplexCategory.const Δ.unop ⦋0⦌ 0).op x,
-    ((hp.app_eq_iff _ _).mpr ⟨g⁻¹, inv_smul_smul _ _⟩).trans (congrFun (p.naturality _) x)⟩
-  naturality Δ Δ' f := funext fun g => Subtype.ext (by
+  app Δ := TypeCat.ofHom fun g => ⟨g • X.map (SimplexCategory.const Δ.unop ⦋0⦌ 0).op x,
+    ((hp.app_eq_iff _ _).mpr ⟨g⁻¹, inv_smul_smul _ _⟩).trans (NatTrans.naturality_apply p _ x)⟩
+  naturality Δ Δ' f := by
+    refine ConcreteCategory.hom_ext _ _ fun g => Subtype.ext ?_
     refine Eq.trans ?_ (IsSimplicialAction.map_smul f g _).symm
     refine congrArg (G.map f g • ·) ?_
     change _ = (X.map _ ≫ X.map _) x
     rw [← X.map_comp]
-    rfl)
+    rfl
 
 /-- **The simplicial group is isomorphic to the fibre.** -/
 theorem orbitMap_bijective {p : X ⟶ Y} (hp : IsPrincipal G p) (x : X _⦋0⦌) (Δ : SimplexCategoryᵒᵖ) :
@@ -196,7 +197,7 @@ theorem orbitMap_bijective {p : X ⟶ Y} (hp : IsPrincipal G p) (x : X _⦋0⦌)
   constructor
   · exact fun g g' h => hp.free _ _ _ (congrArg Subtype.val h)
   · rintro ⟨z, hz⟩
-    obtain ⟨g, hg⟩ := (hp.app_eq_iff _ _).mp ((congrFun (p.naturality _) x).trans hz.symm)
+    obtain ⟨g, hg⟩ := (hp.app_eq_iff _ _).mp ((NatTrans.naturality_apply p _ x).trans hz.symm)
     exact ⟨g, Subtype.ext hg⟩
 
 end Principal
@@ -209,16 +210,20 @@ variable (G X : SSet.{u}) [∀ Δ, Group (G.obj Δ)] [∀ Δ, MulAction (G.obj �
 /-- The quotient of a simplicial set by the action of a simplicial group. -/
 def orbitQuotient : SSet.{u} where
   obj Δ := MulAction.orbitRel.Quotient (G.obj Δ) (X.obj Δ)
-  map f := Quotient.map' (X.map f) fun _ z' ⟨g, hg⟩ =>
-    ⟨G.map f g, (IsSimplicialAction.map_smul f g z').symm.trans (congrArg _ hg)⟩
-  map_id Δ := funext fun z => Quotient.inductionOn' z fun a =>
-    congrArg Quotient.mk'' (congrFun (X.map_id Δ) a)
-  map_comp f f' := funext fun z => Quotient.inductionOn' z fun z =>
-    congrArg Quotient.mk'' (congrFun (X.map_comp f f') z)
+  map f := TypeCat.ofHom <| Quotient.map' (X.map f) fun _ z' ⟨g, hg⟩ =>
+    ⟨G.map f g, (IsSimplicialAction.map_smul f g z').symm.trans (congrArg (X.map f) hg)⟩
+  map_id Δ := by
+    refine ConcreteCategory.hom_ext _ _ ?_
+    rintro ⟨a⟩
+    exact congrArg (Quotient.mk (MulAction.orbitRel (G.obj Δ) (X.obj Δ))) (ConcreteCategory.congr_hom (X.map_id Δ) a)
+  map_comp f f' := by
+    refine ConcreteCategory.hom_ext _ _ ?_
+    rintro ⟨z⟩
+    exact congrArg (Quotient.mk (MulAction.orbitRel (G.obj _) (X.obj _))) (ConcreteCategory.congr_hom (X.map_comp f f') z)
 
 /-- The quotient map. -/
 def toOrbitQuotient : X ⟶ orbitQuotient G X where
-  app _ := Quotient.mk''
+  app _ := TypeCat.ofHom Quotient.mk''
 
 theorem isPrincipal_toOrbitQuotient
     (h : ∀ {Δ} (g : G.obj Δ) (z : X.obj Δ), g • z = z → g = 1) :

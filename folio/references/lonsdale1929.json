@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "lonsdale1929",
+  "type": "article-journal",
+  "title": "The structure of the benzene ring in C6(CH3)6",
+  "author": [
+    {
+      "family": "Lonsdale",
+      "given": "Kathleen"
+    }
+  ],
+  "container-title": "Proceedings of the Royal Society of London. Series A",
+  "volume": "123",
+  "issue": "792",
+  "page": "494-515",
+  "issued": {
+    "date-parts": [
+      [
+        1929
+      ]
+    ]
+  },
+  "DOI": "10.1098/rspa.1929.0081",
+  "URL": "https://doi.org/10.1098/rspa.1929.0081",
+  "note": "Bibliographic data checked 2026-12-29 against Crossref; full text not read."
+}

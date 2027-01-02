@@ -34,7 +34,7 @@ theorem ae_nonneg (h : IsSpectral K x ν) {a b : ℝ}
   have h1 := hab (cfc g K x)
   have h2 : a * ‖cfc g K x‖ ^ 2 + b * (⟪cfc g K x, K (cfc g K x)⟫).re
       = ∫ s, g s * ((a + b * s) * g s) ∂ν := by
-    rw [h.integral_eq _ (hg.mul (hl.mul hg)), ← cfc_mul_apply hg (hl.mul hg),
+    rw [h.integral_eq _ (hg.fun_mul (hl.fun_mul hg)), ← cfc_mul_apply hg (hl.fun_mul hg),
       ← cfc_mul_apply hl hg, ← cfc_adj, cfc_linear hK, inner_add_right, Complex.add_re,
       ← Complex.coe_smul, ← Complex.coe_smul, inner_smul_right, inner_smul_right,
       Complex.re_ofReal_mul, Complex.re_ofReal_mul]
@@ -48,7 +48,7 @@ theorem ae_nonneg (h : IsSpectral K x ν) {a b : ℝ}
     · simp only [g, max_eq_right (neg_nonneg.2 h')]; ring
   simp only [h3, integral_neg] at h1
   have h4 := ae_zero_of_integral h (hg.pow 3) (fun s => pow_nonneg (le_max_left _ _) 3)
-    (by linarith)
+    (by simp only [Pi.pow_apply]; linarith)
   filter_upwards [h4] with s hs
   have : g s = 0 := pow_eq_zero_iff three_ne_zero |>.1 hs
   have := le_max_right 0 (-(a + b * s))

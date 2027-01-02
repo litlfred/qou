@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-empirics/blocks/prf-hbar-slope-limit",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hbar-slope-limit",
+  "kind": "proof",
+  "title": "Proof of the slope in $\\hbar$",
+  "uses": [
+    "papers/meqou-empirics/blocks/prop-hbar-slope-limit"
+  ],
+  "leanRef": "qou:QOU.Observations.HbarSlope.hbar_slope_statement",
+  "leanVerified": true,
+  "text": "hbar-slope-limit-proof.md",
+  "provenance": "authored"
+}

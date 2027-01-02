@@ -20,7 +20,7 @@ Part of `QOU.Transcendental.FluidDynamics.DeTurckGluckS3H3.Hyp.Maxwell`.
 
 Archimedean step: T3 `conv_pot`
 
--- Ref: [0406276v1] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
+-- Ref: [deturck-gluck2008] D. DeTurck, H. Gluck, *The Gauss linking integral on the 3-sphere and in hyperbolic 3-space*, §7.
 -/
 
 set_option autoImplicit false
@@ -78,7 +78,7 @@ theorem conv_pot (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) : pot V y =
   have i2 := integrable_apply locallyIntegrable_dotL hU sU
   have hr' := fun a => continuous_rot' hU (hW a) a
   have key := integral_sum (F := fun a x => kf (ch x) * rot x (tr V y x) a) (F' := F') (v₀ := 0) (fun a => ?_) (fun a => ?_)
-    (fun a x hx => ?_) (fun a => supp_of sU fun x hx => ?_) (by simpa only [e] using i1.sub i2) ?_
+    (fun a x hx => ?_) (fun a => supp_of sU fun x hx => ?_) (by simpa only [e, Pi.sub_def] using i1.sub i2) ?_
   · simp only [e] at key
     rw [integral_sub i1 i2, neg_zero, sub_eq_zero] at key
     rw [pot_eq, key]; rfl
@@ -90,7 +90,7 @@ theorem conv_pot (h : CDiff 1 V) (hs : HasCompactSupport V) (y : H3) : pot V y =
     simp only [flow_zero, F']
   · beta_reduce
     rw [hx]; fin_cases a <;> simp [rot]
-  · have t2 := tendsto_of_continuous (continuous_ch.mul (continuous_gch.inner hU) : Continuous fun x => ch x * (inner ℝ (gch x) (tr V y x) : ℝ))
+  · have t2 := tendsto_of_continuous (continuous_ch.fun_mul (continuous_gch.inner hU) : Continuous fun x => ch x * (inner ℝ (gch x) (tr V y x) : ℝ))
     rw [gch_one, inner_zero_left, mul_zero] at t2
     have T := t2.const_mul (4 * π)
     rw [mul_zero] at T

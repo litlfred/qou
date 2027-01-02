@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-27T19:15:46.623011+00:00",
-  "commitSha": "bc5eac3444604b642592aa868dab4923f020dcab",
+  "computedAt": "2027-01-02T14:34:36.483781+00:00",
+  "commitSha": "ee98b2eb8a0bdab3cb729eb0de46e58bc6bbb39a",
   "assertions": [
     {
       "name": "B_pred_matches_residual_audit_table",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 68,
+  "durationMs": 76,
   "computation": "binding-observe-last",
   "scriptFile": "binding_observe_last.py",
-  "scriptHash": "5f13c327bb11",
-  "scriptCommitSha": "358afef3e01017d64a69439f65cc6c1e3f720b39",
+  "scriptHash": "8b23221b20a9",
+  "scriptCommitSha": "ee98b2eb8a0bdab3cb729eb0de46e58bc6bbb39a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "d7b5be883335d9eb"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

@@ -147,16 +147,18 @@ variable [MonoidalPreadditive C] [MonoidalLinear R C] [MonoidalCategory D] [Mono
 /-- The endomorphisms of the unit object. -/
 noncomputable def endUnit (hU : ScalarUnit R C) : End (𝟙_ D) ≃+* End (𝟙_ (LinTensor R C D)) :=
   RingEquiv.ofBijective
-    ({ toFun := fun g => second (𝟙_ C) g
+    ({ toFun := fun g => End.of (second (𝟙_ C) g.asHom)
        map_one' := rfl
        map_mul' := fun f g => by
-        change second _ (g ≫ f) = second _ g ≫ second _ f
+        refine End.ext ?_
+        change second _ (g.asHom ≫ f.asHom) = second _ g.asHom ≫ second _ f.asHom
         rw [second, second, second, pure_comp, Category.comp_id]
-       map_zero' := pure_zero_right _
-       map_add' := fun f g => pure_add_right (X := inr R C (𝟙_ D)) (Y := inr R C (𝟙_ D)) (𝟙 (𝟙_ C)) f g } : End (𝟙_ D) →+* End (𝟙_ (LinTensor R C D)))
-    ⟨pure_injective hU, fun f => by
-      obtain ⟨g, hg⟩ := exists_pure hU (A := 𝟙_ D) (B := 𝟙_ D) f
-      exact ⟨g, hg.symm⟩⟩
+       map_zero' := End.ext (pure_zero_right _)
+       map_add' := fun f g => End.ext
+        (pure_add_right (X := inr R C (𝟙_ D)) (Y := inr R C (𝟙_ D)) (𝟙 (𝟙_ C)) f.asHom g.asHom) } : End (𝟙_ D) →+* End (𝟙_ (LinTensor R C D)))
+    ⟨fun f g h => End.ext (pure_injective hU (congrArg End.asHom h)), fun f => by
+      obtain ⟨g, hg⟩ := exists_pure hU (A := 𝟙_ D) (B := 𝟙_ D) f.asHom
+      exact ⟨End.of g, End.ext hg.symm⟩⟩
 
 end Unit
 

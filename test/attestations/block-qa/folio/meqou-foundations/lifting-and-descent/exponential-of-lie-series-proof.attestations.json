@@ -1,0 +1,27 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/lifting-and-descent/exponential-of-lie-series-proof",
+    "path": "folio/meqou-foundations/lifting-and-descent/exponential-of-lie-series-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6d3bc5c4510f",
+          "ts": "7e0c107fe755"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "b30bbc63801af8dcae7f9634721dddbf705458dc",
+        "notes": "Statement, narrative proof and Lean compared clause by clause: same hypotheses (commutative ring, no additive torsion), same conclusions, same argument."
+      }
+    ]
+  }
+}

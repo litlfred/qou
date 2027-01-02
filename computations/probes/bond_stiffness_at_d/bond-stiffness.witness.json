@@ -30,5 +30,13 @@
   "S4_sigma0_below_half_lam": false
  },
  "q0Anchor": "independent",
- "q0AnchorReason": "constants (m_pi, m_N) and exp(-2d) only; never reads q0"
+ "q0AnchorReason": "constants (m_pi, m_N) and exp(-2d) only; never reads q0",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:48:32.507526+00:00",
+ "scriptFile": "bond_stiffness_probe.py",
+ "scriptHash": "fb5ff3bd2bd1",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

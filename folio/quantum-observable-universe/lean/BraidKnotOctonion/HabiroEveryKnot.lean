@@ -125,6 +125,7 @@ theorem symmetric (hb : KnotBraid b) {J : ℕ → 𝔸} (hJ : IsColoured b J) : 
   let F := CyclotomicField (4 * r) ℚ
   haveI : NeZero (4 * r) := ⟨by omega⟩
   haveI : NeZero ((4 * r : ℕ) : ℚ) := ⟨by exact_mod_cast (by omega : 4 * r ≠ 0)⟩
+  haveI : IsCyclotomicExtension {4 * r} ℚ F := CyclotomicField.isCyclotomicExtension (4 * r) ℚ
   have hζ := IsCyclotomicExtension.zeta_spec (4 * r) ℚ F
   obtain ⟨ρ, hρ⟩ : ∃ ρ : Fˣ, (ρ : F) = IsCyclotomicExtension.zeta (4 * r) ℚ F := hζ.isUnit (by omega)
   have hρ' : IsPrimitiveRoot ρ (4 * r) := by rw [← hρ] at hζ; exact IsPrimitiveRoot.coe_units_iff.1 hζ
@@ -139,7 +140,7 @@ theorem symmetric (hb : KnotBraid b) {J : ℕ → 𝔸} (hJ : IsColoured b J) : 
   symm
   refine colouredJones_symm ρ (d + 1) (d' + 1) ?_ (fun a h1 h2 => ?_) hb
   · rw [hsum, zp, show (4 : ℤ) * r = (4 * r : ℕ) by push_cast; ring, zpow_natCast, hρ'.pow_eq_one]; rfl
-  · refine (isRegular_of_ne_zero fun h => ?_).left
+  · refine (IsRegular.of_ne_zero fun h => ?_).left
     rw [num, sub_eq_zero, zp, zp] at h
     have h3 := Units.ext h
     rw [← mul_inv_eq_one, ← zpow_neg, ← zpow_add, show (2 : ℤ) * a + -(-2 * a) = (4 * a : ℕ) by push_cast; ring,

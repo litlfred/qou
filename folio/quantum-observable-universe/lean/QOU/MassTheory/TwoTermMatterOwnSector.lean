@@ -80,63 +80,75 @@ theorem nucleon_diff_of_own_sector_horizontalR
 
 end RingForms
 
-/-! ### Field forms
+/-! ### Unbundled ring aliases and sign theorem
 
-Over a field `Ring.inverse` is `⁻¹` and `IsUnit q` is `q ≠ 0`: the original statements. -/
+All statements hold over any commutative ring using `Ring.inverse` and `IsUnit q`. -/
 
-section FieldForms
+section Corollaries
 
-variable {F : Type*} [Field F]
+variable {F : Type*} [CommRing F]
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C] [BraidedCategory C]
   [Preadditive C] [Linear F C] {fh : FrobeniusHopfData C}
 
 /-- Horizontal matter piece of the proton: `q⁻¹ · (q · c) = c`. It does not depend on `q`. -/
 theorem horizontal_matter_proton_of_own_sector
     (τ : (fh.obj ⟶ fh.obj) →ₗ[F] F) (L_p : CategoricalLagrangian F C fh)
-    (q c : F) (hq : q ≠ 0) (hQinv : L_p.dirac.qinv = q⁻¹)
+    (q c : F) (hq : IsUnit q) (hQinv : L_p.dirac.qinv = Ring.inverse q)
     (hHorizP : τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.nablaEndo) = q * c) :
     L_p.dirac.qinv * τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.nablaEndo) = c :=
-  horizontal_matter_proton_of_own_sectorR τ L_p q c (isUnit_iff_ne_zero.mpr hq)
-    (by rw [hQinv, Ring.inverse_eq_inv]) hHorizP
+  horizontal_matter_proton_of_own_sectorR τ L_p q c hq hQinv hHorizP
 
 /-- Horizontal matter piece of the neutron: `q⁻¹ · (q⁻¹ · c) = q⁻² · c`. -/
 theorem horizontal_matter_neutron_of_own_sector
     (τ : (fh.obj ⟶ fh.obj) →ₗ[F] F) (L_n : CategoricalLagrangian F C fh)
-    (q c : F) (hQinv : L_n.dirac.qinv = q⁻¹)
-    (hHorizN : τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = q⁻¹ * c) :
-    L_n.dirac.qinv * τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = q⁻¹ ^ 2 * c := by
-  simpa only [Ring.inverse_eq_inv] using
-    horizontal_matter_neutron_of_own_sectorR τ L_n q c
-      (by rw [hQinv, Ring.inverse_eq_inv]) (by rw [hHorizN, Ring.inverse_eq_inv])
+    (q c : F) (hQinv : L_n.dirac.qinv = Ring.inverse q)
+    (hHorizN : τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = Ring.inverse q * c) :
+    L_n.dirac.qinv * τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = Ring.inverse q ^ 2 * c :=
+  horizontal_matter_neutron_of_own_sectorR τ L_n q c hQinv hHorizN
 
-/-- **The full nucleon difference under the own-sector hypothesis**, field form. -/
+/-- **The full nucleon difference under the own-sector hypothesis.** -/
 theorem nucleon_diff_of_own_sector_horizontal
     (τ : (fh.obj ⟶ fh.obj) →ₗ[F] F) (L_n L_p : CategoricalLagrangian F C fh)
-    (q c : F) (hq : q ≠ 0) (hDirac : L_n.dirac = L_p.dirac) (hQinv : L_p.dirac.qinv = q⁻¹)
+    (q c : F) (hq : IsUnit q) (hDirac : L_n.dirac = L_p.dirac)
+    (hQinv : L_p.dirac.qinv = Ring.inverse q)
     (hHorizP : τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.nablaEndo) = q * c)
-    (hHorizN : τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = q⁻¹ * c) :
+    (hHorizN : τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.nablaEndo) = Ring.inverse q * c) :
     τ L_n.lagrangian - τ L_p.lagrangian =
-      (q⁻¹ ^ 2 - 1) * c +
-      (1 - q⁻¹) * (τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.reeb) -
-        τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.reeb)) := by
-  simpa only [Ring.inverse_eq_inv] using
-    nucleon_diff_of_own_sector_horizontalR τ L_n L_p q c (isUnit_iff_ne_zero.mpr hq) hDirac
-      (by rw [hQinv, Ring.inverse_eq_inv]) hHorizP (by rw [hHorizN, Ring.inverse_eq_inv])
+      (Ring.inverse q ^ 2 - 1) * c +
+      (1 - Ring.inverse q) * (τ (L_n.costate ≫ L_n.state ≫ L_n.dirac.reeb) -
+        τ (L_p.costate ≫ L_p.state ≫ L_p.dirac.reeb)) :=
+  nucleon_diff_of_own_sector_horizontalR τ L_n L_p q c hq hDirac hQinv hHorizP hHorizN
 
-/-- Sign of the constant-term difference: for `1 < q` and `0 < c` the horizontal own-sector
+/-- Sign of the constant-term difference: for `1 < q` (unit) and `0 < c` the horizontal own-sector
 piece makes the neutron *lighter* by `(1 − q⁻²)·c`. In the production identity the constant
 enters with a minus sign (`m = … − 12·(…)`), so a smaller subtracted constant makes the
 neutron heavier. -/
 theorem own_sector_constant_neutron_smaller
     [LinearOrder F] [IsStrictOrderedRing F]
-    (q c : F) (hq : 1 < q) (hc : 0 < c) : q⁻¹ ^ 2 * c < c := by
-  have hq0 : 0 < q := by linarith
-  have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  have h2 : q⁻¹ ^ 2 < 1 := by
-    have : 0 < q⁻¹ := inv_pos.mpr hq0
-    nlinarith
-  nlinarith
+    (q c : F) (hq : 1 < q) (hqu : IsUnit q) (hc : 0 < c) : Ring.inverse q ^ 2 * c < c := by
+  have hq0 : 0 < q := lt_trans zero_lt_one hq
+  have hinv_pos : 0 < Ring.inverse q := by
+    by_contra hle
+    have h1 : q * Ring.inverse q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hq0.le (not_lt.mp hle)
+    rw [Ring.mul_inverse_cancel q hqu] at h1
+    exact not_lt.mpr h1 zero_lt_one
+  have h1 : Ring.inverse q < 1 := by
+    by_contra hge
+    have h1' : 1 < q * Ring.inverse q := by
+      calc (1 : F) = 1 * 1 := (one_mul 1).symm
+        _ < q * 1 := mul_lt_mul_of_pos_right hq zero_lt_one
+        _ ≤ q * Ring.inverse q := mul_le_mul_of_nonneg_left (not_lt.mp hge) hq0.le
+    rw [Ring.mul_inverse_cancel q hqu] at h1'
+    exact lt_irrefl 1 h1'
+  have h2 : Ring.inverse q ^ 2 < 1 := by
+    rw [sq]
+    calc Ring.inverse q * Ring.inverse q < Ring.inverse q * 1 :=
+          mul_lt_mul_of_pos_left h1 hinv_pos
+      _ = Ring.inverse q := mul_one _
+      _ < 1 := h1
+  calc Ring.inverse q ^ 2 * c < 1 * c := mul_lt_mul_of_pos_right h2 hc
+    _ = c := one_mul c
 
-end FieldForms
+end Corollaries
 
 end QOU.MassTheory.TwoTermMatterOwnSector

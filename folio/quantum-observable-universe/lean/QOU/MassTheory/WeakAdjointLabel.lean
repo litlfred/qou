@@ -45,6 +45,7 @@ open QOU.MassTheory.LabelledMassTrace
 /-- The `sl₂` summands (doubled spins) of a weak label: `V ↦ V₁`, `V ⊗ V* ↦ V₂ ⊕ V₀`. -/
 def weakColours : WeakLabel → List ℕ
   | .fund => [1]
+  | .flavour => [1]
   | .adjointCable => [2, 0]
 
 theorem boson_weak_colours : weakColours boson.weak = [2, 0] := rfl

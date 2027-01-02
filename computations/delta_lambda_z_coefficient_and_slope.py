@@ -84,7 +84,6 @@ from __future__ import annotations
 import _path_bridge  # noqa: F401, E402
 import mpmath as mp
 import json
-import math
 import time
 from pathlib import Path
 

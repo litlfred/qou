@@ -226,12 +226,13 @@ theorem ptr_cross (Y : ModuleCat.{u} R) :
     ptr (wt n q qi) (X R n ⊗ Y) (leftCross (S q qi) Y) = q ^ n • 𝟙 (X R n ⊗ Y) := by
   apply hom_ext_left
   intro j y
-  rw [ptr_apply, ModuleCat.hom_sum, LinearMap.coeFn_sum, Finset.sum_apply]
+  rw [ptr_apply, ModuleCat.hom_sum, LinearMap.sum_apply]
   simp only [ModuleCat.hom_smul, LinearMap.smul_apply, ins_leftCross_rem, smul_smul,
     ← Finset.sum_smul, curl_sum, ModuleCat.hom_id, LinearMap.id_apply]
 
 /-! ## The double closure is invariant under the crossing -/
 
+set_option backward.isDefEq.respectTransparency false in
 /-- Morphisms out of `X ⊗ (X ⊗ Y)` agree if they agree on `e_a ⊗ (e_b ⊗ y)`. -/
 theorem hom_ext_left2 {Y W : ModuleCat.{u} R} {f g : X R n ⊗ (X R n ⊗ Y) ⟶ W}
     (h : ∀ a b (y : Y),
@@ -247,7 +248,7 @@ theorem hom_ext_left2 {Y W : ModuleCat.{u} R} {f g : X R n ⊗ (X R n ⊗ Y) ⟶
   apply (basX R n).ext
   intro b
   ext y
-  simpa [basX_apply] using h a b y
+  first | exact h a b y | (simp only [LinearMap.compr₂ₛₗ_apply, TensorProduct.mk_apply, basX_apply]; exact h a b y) | simpa [basX_apply] using h a b y
 
 /-- Insert `e_a ⊗ e_b` on the left: `y ↦ e_a ⊗ (e_b ⊗ y)`. -/
 noncomputable def ins2 (p : Fin n × Fin n) (Y : ModuleCat.{u} R) : Y ⟶ X R n ⊗ (X R n ⊗ Y) :=
@@ -300,7 +301,7 @@ theorem ins2_cross (p : Fin n × Fin n) (Y : ModuleCat.{u} R) :
     ins2 p Y ≫ leftCross (S q qi) Y = ∑ c : Fin n × Fin n, coef q qi c p • ins2 c Y := by
   ext y
   rw [ModuleCat.hom_comp, LinearMap.comp_apply, ins2_apply, leftCross_apply, ModuleCat.hom_sum,
-    LinearMap.coeFn_sum, Finset.sum_apply]
+    LinearMap.sum_apply]
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [ModuleCat.hom_smul, LinearMap.smul_apply, ins2_apply]
 
@@ -323,7 +324,7 @@ theorem cross_rem2 (p : Fin n × Fin n) (Y : ModuleCat.{u} R) :
   apply hom_ext_left2
   intro a b y
   rw [ModuleCat.hom_comp, LinearMap.comp_apply, leftCross_apply, map_sum, ModuleCat.hom_sum,
-    LinearMap.coeFn_sum, Finset.sum_apply]
+    LinearMap.sum_apply]
   simp only [map_smul, rem2_apply, ModuleCat.hom_smul, LinearMap.smul_apply, smul_ite, smul_zero,
     Finset.sum_ite_eq', Finset.mem_univ, if_true]
   rw [Finset.sum_ite_eq]
@@ -418,7 +419,7 @@ theorem markovFamily_tr (h : q * qi = 1) (dinv : R) (hd : (∑ i, wt n q qi i) *
     (m : ℕ) (x : Hecke R q qi m) :
     (markovFamily q qi h dinv hd).tr m x =
       dinv ^ (m + 1) * unitScalar R ((leftTrace (n := n) q qi h).fullTr (m + 1)
-        ((crossing (n := n) q qi h).revAction m x)) := rfl
+        ((crossing (n := n) q qi h).revAction m x).asHom) := rfl
 
 /-- **The closure is THE Markov trace with parameter `q^n/[n]_q`.**  It agrees with every Markov
 trace family on the Hecke tower with that parameter. -/
