@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T07:30:37.771644+00:00",
-  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "computedAt": "2027-01-02T22:15:41.332746+00:00",
+  "commitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "assertions": [
     {
       "name": "all_isotopes_l1_ceiling_strictly_below_target",
@@ -14,16 +14,18 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 133,
+  "durationMs": 157,
   "computation": "delta-lambda-l1-ceiling-sign-prune",
   "scriptFile": "delta_lambda_l1_ceiling_sign_prune.py",
-  "scriptHash": "db38fab96530",
-  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "scriptHash": "430966429c19",
+  "scriptCommitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "precisionMetadata": {
-    "compute_dps": 15,
-    "output_dps": 60,
-    "guard_digits": -45,
-    "truncation_bound": "1e-60"
+    "compute_dps": 50,
+    "output_dps": 50,
+    "guard_digits": 0,
+    "truncation_bound": "1e-50",
+    "output_dps_declared": 60,
+    "output_capped_by_compute": true
   },
   "environment": {
     "python": "3.13.12",
@@ -47,15 +49,15 @@
   "scope": "(b) structural-exclusion of the {sign/chirality-only on fixed y_λ,χ^λ,|Δ_λ|=dim} sub-class",
   "delta_lambda_form": "sgn(w_0^{S_{lambda'}}) * dim_lambda (proven, Lean PR #2416, S5SO3FiberAction.lean)",
   "parameters": {
-    "q_0": "1.10997858275138080759166909561076887987449912187357763605672",
+    "q_0": "1.109978582751380807591669095610768879874499121873578736072814240181799",
     "m_e_MeV": 0.51099895069
   },
   "source_witnesses": {
     "y_lambda": {
       "file": "y-lambda-at-q0.witness.json",
-      "scriptHash": "3f1bf04589e5",
-      "scriptCommitSha": "268feaabe20efb85124ba6cc162a937676269fec",
-      "computedAt": "2026-09-06T06:52:46.418345+00:00"
+      "scriptHash": "04006f16a60e",
+      "scriptCommitSha": "25194531dde61c7d6f79433b64a96565da60348c",
+      "computedAt": "2027-01-01T05:18:54.874953+00:00"
     },
     "chi_D": {
       "file": "atom-chi-rust-d.witness.json",
@@ -89,66 +91,66 @@
         "Z": 1,
         "N": 1,
         "A": 2,
-        "B_AME_MeV": 2.2245662,
-        "target_units_m_e": -4.353367452117419,
-        "net_sum_units_m_e": 0.531580408745869,
-        "l1_ceiling_units_m_e": 0.639556117700793,
-        "pos_sum": 0.585568263223331,
-        "neg_sum": -0.05398785447746199,
-        "net_over_target": -0.12210786582862779,
-        "l1_ceiling_over_target": 0.1469106673707779,
-        "net_over_l1_survival": 0.8311708605914097
+        "B_AME_MeV": "2.2245662",
+        "target_units_m_e": "-4.3533674521174191",
+        "net_sum_units_m_e": "0.53158040874586911",
+        "l1_ceiling_units_m_e": "0.6395561177007931",
+        "pos_sum": "0.5855682632233311",
+        "neg_sum": "-0.053987854477461994",
+        "net_over_target": "-0.12210786582862781",
+        "l1_ceiling_over_target": "0.14691066737077791",
+        "net_over_l1_survival": "0.83117086059140969"
       },
       {
         "atom": "T",
         "Z": 1,
         "N": 2,
         "A": 3,
-        "B_AME_MeV": 8.4817962,
-        "target_units_m_e": -16.598461089884943,
-        "net_sum_units_m_e": -0.6279118260667864,
-        "l1_ceiling_units_m_e": 1.1478779522635763,
-        "pos_sum": 0.2599830630983949,
-        "neg_sum": -0.8878948891651814,
-        "net_over_target": 0.037829520620404636,
-        "l1_ceiling_over_target": 0.06915568534019638,
-        "net_over_l1_survival": -0.5470196764634826
+        "B_AME_MeV": "8.4817962",
+        "target_units_m_e": "-16.598461089884944",
+        "net_sum_units_m_e": "-0.62791182606678646",
+        "l1_ceiling_units_m_e": "1.1478779522635764",
+        "pos_sum": "0.25998306309839496",
+        "neg_sum": "-0.88789488916518141",
+        "net_over_target": "0.037829520620404634",
+        "l1_ceiling_over_target": "0.069155685340196388",
+        "net_over_l1_survival": "-0.54701967646348259"
       },
       {
         "atom": "3He",
         "Z": 2,
         "N": 1,
         "A": 3,
-        "B_AME_MeV": 7.71804132,
-        "target_units_m_e": -15.103830075538037,
-        "net_sum_units_m_e": -0.7870795852559763,
-        "l1_ceiling_units_m_e": 1.5668132890901019,
-        "pos_sum": 0.38986685191706266,
-        "neg_sum": -1.1769464371730392,
-        "net_over_target": 0.052111257960371256,
-        "l1_ceiling_over_target": 0.10373615707102611,
-        "net_over_l1_survival": -0.5023442108491806
+        "B_AME_MeV": "7.71804132",
+        "target_units_m_e": "-15.103830075538036",
+        "net_sum_units_m_e": "-0.78707958525597638",
+        "l1_ceiling_units_m_e": "1.5668132890901017",
+        "pos_sum": "0.38986685191706267",
+        "neg_sum": "-1.176946437173039",
+        "net_over_target": "0.052111257960371262",
+        "l1_ceiling_over_target": "0.1037361570710261",
+        "net_over_l1_survival": "-0.50234421084918071"
       },
       {
         "atom": "4He",
         "Z": 2,
         "N": 2,
         "A": 4,
-        "B_AME_MeV": 28.2956624,
-        "target_units_m_e": -55.37322994850082,
-        "net_sum_units_m_e": -1.9227951428139098,
-        "l1_ceiling_units_m_e": 2.4388498810226378,
-        "pos_sum": 0.25802736910436386,
-        "neg_sum": -2.1808225119182736,
-        "net_over_target": 0.034724272804786384,
-        "l1_ceiling_over_target": 0.04404384362788408,
-        "net_over_l1_survival": -0.7884024177854111
+        "B_AME_MeV": "28.2956624",
+        "target_units_m_e": "-55.373229948500817",
+        "net_sum_units_m_e": "-1.9227951428139099",
+        "l1_ceiling_units_m_e": "2.4388498810226376",
+        "pos_sum": "0.25802736910436387",
+        "neg_sum": "-2.1808225119182737",
+        "net_over_target": "0.034724272804786384",
+        "l1_ceiling_over_target": "0.04404384362788408",
+        "net_over_l1_survival": "-0.78840241778541117"
       }
     ],
     "all_isotopes_l1_ceiling_below_target": true,
     "l1_ceiling_over_target_range": [
-      0.04404384362788408,
-      0.1469106673707779
+      "0.04404384362788408",
+      "0.14691066737077791"
     ]
   },
   "q0Anchor": "proton",

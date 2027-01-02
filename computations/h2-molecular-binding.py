@@ -26,11 +26,15 @@ from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import itertools
-import math
 import sys
+from decimal import Decimal as _Decimal
 from pathlib import Path
 from mpmath import mp
 from _precision import set_compute_dps
+
+
+def _dec(x):
+    return _Decimal(mp.nstr(x, 20))
 
 set_compute_dps()  # pin working precision; do not inherit mpmath's 15-digit default
 
@@ -130,7 +134,7 @@ def compute_Phi1(ordering, strand_labels):
         V = z * a + b
         volumes.append(V)
         if abs(V) < 1e-300:
-            return float('inf'), volumes
+            return mp.inf, volumes
         Phi += mp.log(abs(V))
 
     return Phi, volumes
@@ -170,8 +174,8 @@ print()
 print(f"--- Isolated H atom ---")
 print(f"  Dressed HA: q⁵ - q⁻⁵ = {q0**5 - qi**5:.10f}")
 print(f"  V_H = {V_H:.10f}")
-print(f"  Φ₁(H) = ln|V_H| = {float(Phi1_H):.10f}")
-print(f"  Φ₁(2 separate H) = {float(Phi1_sep):.10f}")
+print(f"  Φ₁(H) = ln|V_H| = {_dec(Phi1_H):.10f}")
+print(f"  Φ₁(2 separate H) = {_dec(Phi1_sep):.10f}")
 print()
 
 # ── Enumerate all orderings and compute Φ₁ ──────────────────────
@@ -202,7 +206,7 @@ print("-" * 60)
 for i, r in enumerate(results):
     label_str = "[" + ", ".join(r['labels']) + "]"
     bound = "YES" if r['binding'] > 0 else "no"
-    print(f"{i+1:>4} {label_str:>20} {float(r['Phi1']):>12.6f} {float(r['binding']):>12.6f} {bound:>6}")
+    print(f"{i+1:>4} {label_str:>20} {_dec(r['Phi1']):>12.6f} {_dec(r['binding']):>12.6f} {bound:>6}")
 
 # ── Ground state (optimal binding) ──────────────────────────────
 
@@ -212,13 +216,13 @@ worst = results[-1]
 print()
 print(f"--- Optimal binding ---")
 print(f"  Ground state: [{', '.join(best['labels'])}]")
-print(f"  Φ₁(H₂) = {float(best['Phi1']):.10f}")
-print(f"  Φ₁(2H)  = {float(Phi1_sep):.10f}")
-print(f"  Binding: Φ₁(2H) - Φ₁(H₂) = {float(best['binding']):.10f}")
+print(f"  Φ₁(H₂) = {_dec(best['Phi1']):.10f}")
+print(f"  Φ₁(2H)  = {_dec(Phi1_sep):.10f}")
+print(f"  Binding: Φ₁(2H) - Φ₁(H₂) = {_dec(best['binding']):.10f}")
 print()
 print(f"  Per-generator volumes:")
 for j, V in enumerate(best['volumes']):
-    print(f"    σ_{j}: V̂ = {V:.10f}, ln|V̂| = {float(mp.log(abs(V))):.10f}")
+    print(f"    σ_{j}: V̂ = {V:.10f}, ln|V̂| = {_dec(mp.log(abs(V))):.10f}")
 print()
 
 # ── Convert to physical units ───────────────────────────────────
@@ -282,9 +286,9 @@ print(f"  E_hartree = m_e × α² = {E_hartree_eV:.4f} eV")
 print(f"  [2]_q = q + q⁻¹ = {TWO_Q:.10f}")
 print(f"  [2]_q² = {TWO_Q**2:.10f}")
 print(f"  E_mol = E_hartree / [2]_q² = {E_mol_scale:.4f} eV")
-print(f"  E_bind(H₂) = ΔΦ₁ × E_mol = {float(best['binding']):.6f} × {E_mol_scale:.4f} = {float(E_bind_eV):.4f} eV")
+print(f"  E_bind(H₂) = ΔΦ₁ × E_mol = {_dec(best['binding']):.6f} × {E_mol_scale:.4f} = {_dec(E_bind_eV):.4f} eV")
 print(f"  Observed D₀(H₂) = 4.478 eV")
-print(f"  Ratio pred/obs = {float(E_bind_eV / _NI.D0_H2_EV):.4f}")
+print(f"  Ratio pred/obs = {_dec(E_bind_eV / _NI.D0_H2_EV):.4f}")
 print()
 
 def compute_Phi1_without(ordering, strand_labels, skip):
@@ -314,7 +318,7 @@ def compute_Phi1_without(ordering, strand_labels, skip):
 
         V = z * a + b
         if abs(V) < 1e-300:
-            return float('inf')
+            return mp.inf
         Phi += mp.log(abs(V))
 
     return Phi
@@ -330,7 +334,7 @@ best_ordering = list(best['perm'])
 Phi_full = best['Phi1']
 
 print(f"  Ground state ordering: [{', '.join(best['labels'])}]")
-print(f"  Φ₁(full) = {float(Phi_full):.10f}")
+print(f"  Φ₁(full) = {_dec(Phi_full):.10f}")
 print()
 print(f"  {'Pair':>15} {'Type':>12} {'Φ₁(without)':>12} {'δΦ₁':>12} {'% of Φ₁':>10}")
 print("  " + "-" * 65)
@@ -354,10 +358,10 @@ for i in range(4):
         pair_label = f"{ti}↔{tk}"
         crossing_sensitivities.append({
             'pair': pair_label, 'type': label,
-            'delta': float(delta), 'pct': float(pct),
+            'delta': mp.nstr(delta, 17), 'pct': mp.nstr(pct, 17),
         })
 
-        print(f"  {pair_label:>15} {label:>12} {float(Phi_without):>12.6f} {float(delta):>12.6f} {float(pct):>9.2f}%")
+        print(f"  {pair_label:>15} {label:>12} {_dec(Phi_without):>12.6f} {_dec(delta):>12.6f} {_dec(pct):>9.2f}%")
 
 
 # ── Summary comparison ──────────────────────────────────────────
@@ -365,13 +369,13 @@ for i in range(4):
 print()
 print(f"--- Summary ---")
 print(f"  Ground state: [{', '.join(best['labels'])}]")
-print(f"  Φ₁(2 isolated H) = {float(Phi1_sep):.10f}")
-print(f"  Φ₁(H₂ molecule)  = {float(best['Phi1']):.10f}")
-print(f"  Φ₁ difference     = {float(best['binding']):.10f}")
-print(f"  Predicted D₀(H₂) = {float(E_bind_eV):.4f} eV")
+print(f"  Φ₁(2 isolated H) = {_dec(Phi1_sep):.10f}")
+print(f"  Φ₁(H₂ molecule)  = {_dec(best['Phi1']):.10f}")
+print(f"  Φ₁ difference     = {_dec(best['binding']):.10f}")
+print(f"  Predicted D₀(H₂) = {_dec(E_bind_eV):.4f} eV")
 print(f"  Observed  D₀(H₂) = 4.478 eV")
-print(f"  Ratio pred/obs = {float(E_bind_eV / _NI.D0_H2_EV):.4f}")
-print(f"  Error = {float((E_bind_eV / _NI.D0_H2_EV - 1) * 100):.1f}%")
+print(f"  Ratio pred/obs = {_dec(E_bind_eV / _NI.D0_H2_EV):.4f}")
+print(f"  Error = {_dec((E_bind_eV / _NI.D0_H2_EV - 1) * 100):.1f}%")
 print()
 
 # ── Build witness ───────────────────────────────────────────────
@@ -393,16 +397,16 @@ w.add_parameter("TWO_Q", TWO_Q)
 w.add_parameter("E_mol_scale_eV", E_mol_scale)
 w.add_parameter("strand_labels", ["p1", "e1", "p2", "e2"])
 
-w.add_data("Phi1_H_isolated", float(Phi1_H))
-w.add_data("Phi1_2H_separated", float(Phi1_sep))
+w.add_data("Phi1_H_isolated", mp.nstr(Phi1_H, 17))
+w.add_data("Phi1_2H_separated", mp.nstr(Phi1_sep, 17))
 w.add_data("V_H_isolated", V_H)
-w.add_data("Phi1_H2_optimal", float(best['Phi1']))
+w.add_data("Phi1_H2_optimal", mp.nstr(best['Phi1'], 17))
 w.add_data("optimal_ordering", list(best['labels']))
-w.add_data("binding_Phi_diff", float(best['binding']))
-w.add_data("E_bind_eV_predicted", float(E_bind_eV))
+w.add_data("binding_Phi_diff", mp.nstr(best['binding'], 17))
+w.add_data("E_bind_eV_predicted", mp.nstr(E_bind_eV, 17))
 w.add_data("generator_volumes", best['volumes'])
 w.add_data("all_orderings_ranked", [
-    {"ordering": list(r['labels']), "Phi1": float(r['Phi1']), "binding": float(r['binding'])}
+    {"ordering": list(r['labels']), "Phi1": mp.nstr(r['Phi1'], 17), "binding": mp.nstr(r['binding'], 17)}
     for r in results[:6]  # top 6
 ])
 

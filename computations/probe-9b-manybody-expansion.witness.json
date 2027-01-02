@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-22T23:28:54.672492+00:00",
-  "commitSha": "65d2cd37e51a3f66d03fd4c526fc99d9ac05b131",
+  "computedAt": "2027-01-02T22:15:39.079644+00:00",
+  "commitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "assertions": [
     {
       "name": "closed_form_B_matches_transfer_D",
       "computed": "8.53464523682429250375893624818300251907784013751036511128301e-51",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
@@ -15,7 +15,7 @@
     {
       "name": "expansion_sums_exactly_to_B_pred_D",
       "computed": "0.0",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
@@ -23,7 +23,7 @@
     {
       "name": "closed_form_B_matches_transfer_T",
       "computed": "1.92522846482241458900201735329217047144171288731430746019120e-50",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
@@ -31,7 +31,7 @@
     {
       "name": "expansion_sums_exactly_to_B_pred_T",
       "computed": "0.0",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
@@ -39,7 +39,7 @@
     {
       "name": "closed_form_B_matches_transfer_3He",
       "computed": "2.13766512673771633285352444246468766604416086091402802988540e-50",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
@@ -47,7 +47,7 @@
     {
       "name": "expansion_sums_exactly_to_B_pred_3He",
       "computed": "1.00538234169297439807401409638118925168132413695988727093485e-87",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
@@ -55,7 +55,7 @@
     {
       "name": "closed_form_B_matches_transfer_4He",
       "computed": "2.43973996923298710900487251563607590695480788973831823255859e-50",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-18",
       "source": "B from the closed form vs B from the independent transfer-path traces (residual ≈9e-20 = f64-q₀-baked δ in the canonical word vs 50-digit δ(q₀) here)"
@@ -63,7 +63,7 @@
     {
       "name": "expansion_sums_exactly_to_B_pred_4He",
       "computed": "5.02691170846487199037007048190594625840662068479943635467423e-88",
-      "expected": 0,
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
       "source": "finite inclusion–exclusion identity 1 − ∏(1−g_i) = Σ_k (−1)^{k+1} e_k(g); exact at 50+ dps"
@@ -78,19 +78,19 @@
     },
     {
       "name": "he4_2body_fraction_matches_ceiling_audit_26pct",
-      "computed": 0.01951592891732397,
-      "expected": 0.26,
+      "computed": "0.0195159289173239700000000000000000000000000000000000000000000",
+      "expected": "0.26",
       "passed": false,
       "tolerance": "0.03",
       "source": "order-1 (pairwise) fraction of B_AME(⁴He) at the E_0 scale vs the 26% pairwise ceiling in docs/audits/2026-06-02-binding-many-body-ceiling.md"
     }
   ],
   "allPassed": false,
-  "durationMs": 72,
+  "durationMs": 68,
   "computation": "probe-9b-manybody-expansion",
   "scriptFile": "probe_9b_manybody_expansion.py",
-  "scriptHash": "574e26d81796",
-  "scriptCommitSha": "78583e51e3762ad09b1dba25bf48bdaac27d1e77",
+  "scriptHash": "8d1685c0755a",
+  "scriptCommitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -98,7 +98,7 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
+    "python": "3.13.12",
     "numpy": "2.5.0",
     "scipy": "1.18.0",
     "sympy": "1.14.0",
@@ -106,7 +106,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "10f20326e63317fc"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -119,7 +119,7 @@
   "parameters": {
     "compute_dps": 85,
     "q0": "1.1099785827513808075916690956107688798744991218736",
-    "Q_beta_n_MeV": 0.78233355931,
+    "Q_beta_n_MeV": "0.78233355931",
     "E0_full_MeV": "4.18598136329447589694506215876",
     "pn_convention": "bring_color_weighted (proven leading δ)"
   },
@@ -145,8 +145,8 @@
         "B_pred_MeV_Qbeta_scale": "0.11503955096912436008609919747",
         "B_pred_MeV_E0_scale": "0.615534653560354033210778647342",
         "B_AME_MeV": "2.2245662",
-        "B_pred_over_B_AME_Qbeta_scale": 0.05171325131575062,
-        "B_pred_over_B_AME_E0_scale": 0.27669873504342285,
+        "B_pred_over_B_AME_Qbeta_scale": "0.051713251315750621",
+        "B_pred_over_B_AME_E0_scale": "0.27669873504342286",
         "orders": [
           {
             "interface_order_k": 1,
@@ -155,12 +155,12 @@
             ],
             "T_k_MeV": "0.11503955096912436008609919747",
             "cumulative_MeV": "0.11503955096912436008609919747",
-            "frac_of_B_pred": 1.0,
-            "cumulative_frac_of_B_pred": 1.0,
-            "frac_of_B_AME_Qbeta_scale": 0.05171325131575062,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.05171325131575062,
-            "frac_of_B_AME_E0_scale": 0.27669873504342285,
-            "cumulative_frac_of_B_AME_E0_scale": 0.27669873504342285,
+            "frac_of_B_pred": "1.0",
+            "cumulative_frac_of_B_pred": "1.0",
+            "frac_of_B_AME_Qbeta_scale": "0.051713251315750621",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.051713251315750621",
+            "frac_of_B_AME_E0_scale": "0.27669873504342286",
+            "cumulative_frac_of_B_AME_E0_scale": "0.27669873504342286",
             "subsets": [
               {
                 "interfaces": [
@@ -191,8 +191,8 @@
         "B_pred_MeV_Qbeta_scale": "0.0883473754797872496976112180713",
         "B_pred_MeV_E0_scale": "0.472714563824338345034276612364",
         "B_AME_MeV": "8.4817962",
-        "B_pred_over_B_AME_Qbeta_scale": 0.010416116279684633,
-        "B_pred_over_B_AME_E0_scale": 0.055732836851743545,
+        "B_pred_over_B_AME_Qbeta_scale": "0.010416116279684632",
+        "B_pred_over_B_AME_E0_scale": "0.055732836851743543",
         "orders": [
           {
             "interface_order_k": 1,
@@ -201,12 +201,12 @@
             ],
             "T_k_MeV": "0.120944574276318748782112247092",
             "cumulative_MeV": "0.120944574276318748782112247092",
-            "frac_of_B_pred": 1.3689662383235066,
-            "cumulative_frac_of_B_pred": 1.3689662383235066,
-            "frac_of_B_AME_Qbeta_scale": 0.014259311521340108,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.014259311521340108,
-            "frac_of_B_AME_E0_scale": 0.07629637201602905,
-            "cumulative_frac_of_B_AME_E0_scale": 0.07629637201602905,
+            "frac_of_B_pred": "1.3689662383235065",
+            "cumulative_frac_of_B_pred": "1.3689662383235065",
+            "frac_of_B_AME_Qbeta_scale": "0.014259311521340108",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.014259311521340108",
+            "frac_of_B_AME_E0_scale": "0.076296372016029058",
+            "cumulative_frac_of_B_AME_E0_scale": "0.076296372016029058",
             "subsets": [
               {
                 "interfaces": [
@@ -233,12 +233,12 @@
             ],
             "T_k_MeV": "-0.0325971987965314990845010290204",
             "cumulative_MeV": "0.0883473754797872496976112180713",
-            "frac_of_B_pred": -0.3689662383235065,
-            "cumulative_frac_of_B_pred": 1.0,
-            "frac_of_B_AME_Qbeta_scale": -0.003843195241655476,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.010416116279684633,
-            "frac_of_B_AME_E0_scale": -0.020563535164285517,
-            "cumulative_frac_of_B_AME_E0_scale": 0.055732836851743545,
+            "frac_of_B_pred": "-0.36896623832350653",
+            "cumulative_frac_of_B_pred": "1.0",
+            "frac_of_B_AME_Qbeta_scale": "-0.0038431952416554761",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.010416116279684632",
+            "frac_of_B_AME_E0_scale": "-0.020563535164285515",
+            "cumulative_frac_of_B_AME_E0_scale": "0.055732836851743543",
             "subsets": [
               {
                 "interfaces": [
@@ -270,8 +270,8 @@
         "B_pred_MeV_Qbeta_scale": "0.101376651880209063082955591089",
         "B_pred_MeV_E0_scale": "0.542429466809558008989478016835",
         "B_AME_MeV": "7.71804132",
-        "B_pred_over_B_AME_Qbeta_scale": 0.013135023210812386,
-        "B_pred_over_B_AME_E0_scale": 0.07028071557532915,
+        "B_pred_over_B_AME_Qbeta_scale": "0.013135023210812386",
+        "B_pred_over_B_AME_E0_scale": "0.070280715575329157",
         "orders": [
           {
             "interface_order_k": 1,
@@ -280,12 +280,12 @@
             ],
             "T_k_MeV": "0.129417130442010325366566187131",
             "cumulative_MeV": "0.129417130442010325366566187131",
-            "frac_of_B_pred": 1.2765970077107605,
-            "cumulative_frac_of_B_pred": 1.2765970077107605,
-            "frac_of_B_AME_Qbeta_scale": 0.016768131327134478,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.016768131327134478,
-            "frac_of_B_AME_E0_scale": 0.08972015120323623,
-            "cumulative_frac_of_B_AME_E0_scale": 0.08972015120323623,
+            "frac_of_B_pred": "1.2765970077107604",
+            "cumulative_frac_of_B_pred": "1.2765970077107604",
+            "frac_of_B_AME_Qbeta_scale": "0.016768131327134476",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.016768131327134476",
+            "frac_of_B_AME_E0_scale": "0.089720151203236237",
+            "cumulative_frac_of_B_AME_E0_scale": "0.089720151203236237",
             "subsets": [
               {
                 "interfaces": [
@@ -312,12 +312,12 @@
             ],
             "T_k_MeV": "-0.0280404785618012622836105960411",
             "cumulative_MeV": "0.101376651880209063082955591089",
-            "frac_of_B_pred": -0.27659700771076046,
-            "cumulative_frac_of_B_pred": 1.0,
-            "frac_of_B_AME_Qbeta_scale": -0.0036331081163220908,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.013135023210812386,
-            "frac_of_B_AME_E0_scale": -0.01943943562790708,
-            "cumulative_frac_of_B_AME_E0_scale": 0.07028071557532915,
+            "frac_of_B_pred": "-0.27659700771076043",
+            "cumulative_frac_of_B_pred": "1.0",
+            "frac_of_B_AME_Qbeta_scale": "-0.0036331081163220907",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.013135023210812386",
+            "frac_of_B_AME_E0_scale": "-0.01943943562790708",
+            "cumulative_frac_of_B_AME_E0_scale": "0.070280715575329157",
             "subsets": [
               {
                 "interfaces": [
@@ -351,8 +351,8 @@
         "B_pred_MeV_Qbeta_scale": "0.0611570193286941694243910368604",
         "B_pred_MeV_E0_scale": "0.327228891178261312695788408263",
         "B_AME_MeV": "28.2956624",
-        "B_pred_over_B_AME_Qbeta_scale": 0.002161356693621499,
-        "B_pred_over_B_AME_E0_scale": 0.011564630880606679,
+        "B_pred_over_B_AME_Qbeta_scale": "0.002161356693621499",
+        "B_pred_over_B_AME_E0_scale": "0.01156463088060668",
         "orders": [
           {
             "interface_order_k": 1,
@@ -361,12 +361,12 @@
             ],
             "T_k_MeV": "0.103205718741590366741679948925",
             "cumulative_MeV": "0.103205718741590366741679948925",
-            "frac_of_B_pred": 1.6875531194040294,
-            "cumulative_frac_of_B_pred": 1.6875531194040294,
-            "frac_of_B_AME_Qbeta_scale": 0.0036474042304657397,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.0036474042304657397,
-            "frac_of_B_AME_E0_scale": 0.01951592891732397,
-            "cumulative_frac_of_B_AME_E0_scale": 0.01951592891732397,
+            "frac_of_B_pred": "1.6875531194040294",
+            "cumulative_frac_of_B_pred": "1.6875531194040294",
+            "frac_of_B_AME_Qbeta_scale": "0.0036474042304657398",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.0036474042304657398",
+            "frac_of_B_AME_E0_scale": "0.01951592891732397",
+            "cumulative_frac_of_B_AME_E0_scale": "0.01951592891732397",
             "subsets": [
               {
                 "interfaces": [
@@ -402,12 +402,12 @@
             ],
             "T_k_MeV": "-0.0499941498803987719298715352148",
             "cumulative_MeV": "0.05321156886119159481180841371",
-            "frac_of_B_pred": -0.8174719832518406,
-            "cumulative_frac_of_B_pred": 0.8700811361521888,
-            "frac_of_B_AME_Qbeta_scale": -0.0017668485428494077,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.001880555687616332,
-            "frac_of_B_AME_E0_scale": -0.009453761741545021,
-            "cumulative_frac_of_B_AME_E0_scale": 0.010062167175778947,
+            "frac_of_B_pred": "-0.8174719832518406",
+            "cumulative_frac_of_B_pred": "0.87008113615218882",
+            "frac_of_B_AME_Qbeta_scale": "-0.0017668485428494076",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.0018805556876163321",
+            "frac_of_B_AME_E0_scale": "-0.0094537617415450222",
+            "cumulative_frac_of_B_AME_E0_scale": "0.010062167175778948",
             "subsets": [
               {
                 "interfaces": [
@@ -445,12 +445,12 @@
             ],
             "T_k_MeV": "0.00794545046750257461258262315043",
             "cumulative_MeV": "0.0611570193286941694243910368604",
-            "frac_of_B_pred": 0.12991886384781118,
-            "cumulative_frac_of_B_pred": 1.0,
-            "frac_of_B_AME_Qbeta_scale": 0.00028080100600516686,
-            "cumulative_frac_of_B_AME_Qbeta_scale": 0.002161356693621499,
-            "frac_of_B_AME_E0_scale": 0.0015024637048277319,
-            "cumulative_frac_of_B_AME_E0_scale": 0.011564630880606679,
+            "frac_of_B_pred": "0.12991886384781118",
+            "cumulative_frac_of_B_pred": "1.0",
+            "frac_of_B_AME_Qbeta_scale": "0.00028080100600516688",
+            "cumulative_frac_of_B_AME_Qbeta_scale": "0.002161356693621499",
+            "frac_of_B_AME_E0_scale": "0.0015024637048277319",
+            "cumulative_frac_of_B_AME_E0_scale": "0.01156463088060668",
             "subsets": [
               {
                 "interfaces": [
@@ -471,8 +471,8 @@
       "connected_4body_cross_term_MeV_Qbeta_scale": "0.00794545046750257461258262315043",
       "connected_4body_cross_term_MeV_E0_scale": "0.0425132057600587530851657821589",
       "magic_A_value_MeV": "29.9556772795328825980939333878",
-      "magic_over_4body_Qbeta_scale": 3770.167267677725,
-      "magic_over_4body_E0_scale": 704.620523058186,
+      "magic_over_4body_Qbeta_scale": "3770.1672676777248",
+      "magic_over_4body_E0_scale": "704.62052305818596",
       "order2_disconnected_2plus2_subset": [
         {
           "interfaces": [

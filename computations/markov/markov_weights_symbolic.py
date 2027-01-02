@@ -78,8 +78,15 @@ del _sys, _Path, _bridge
 import sys
 import time
 from datetime import datetime, timezone
-from math import factorial
+from decimal import Decimal as _Decimal
 from pathlib import Path
+
+
+def _factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
 
 import sympy as sp
 from qou_substrate.witness import atomic_write_json
@@ -130,7 +137,7 @@ def atom_braid_word_3A_to_crossings(Z: int, N: int, *, include_inter: bool = Fal
     # Z>=1,N>=1 word reached with include_inter=True (qou-8zjd).
     from canonical_braid_crossings import classify_crossing
     for c, d, gen_idx in word:
-        out.append((gen_idx, classify_crossing(float(c), float(d), HA_VAL)))
+        out.append((gen_idx, classify_crossing(c, d, HA_VAL)))
     return out
 
 
@@ -244,7 +251,7 @@ def y_lambda_symbolic(n: int) -> dict[tuple, sp.Expr]:
         prod = 1
         for h in hs:
             prod *= h
-        f_lam = factorial(n) // prod
+        f_lam = _factorial(n) // prod
         Z = Z + s_vals[sh] * f_lam
     Z = sp.cancel(Z)
 
@@ -308,7 +315,7 @@ def main() -> int:
         # Cross-check: at q_0 the value should match the alpha_k_jones_markov_h3
         # numerical solution.
         val_q0 = sp.N(y.subs(Q, sp.Float(Q_50_DIGIT_STR, 50)), 30)
-        print(f"           ≈ {float(val_q0):+.10f}  at q_0")  # display only
+        print(f"           ≈ {_Decimal(str(val_q0)):+.10f}  at q_0")  # display only
 
     # Sanity: Σ y_λ · dim_C(λ) = 1  (since tr_M(1) = 1 and χ^λ(1) = f^λ = dim)
     print()

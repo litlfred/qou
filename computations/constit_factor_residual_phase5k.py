@@ -96,46 +96,51 @@ def residual_against_powers_of_h(rho_meas: mp.mpf, q: mp.mpf) -> dict:
         # If residual ~ c * h^k, then c = residual / h^k
         c_estimate = residual / (h ** k) if h_k > 0 else mp.mpf("nan")
         powers[f"h^{k}"] = {
-            "h_k_value": float(h_k),
-            "c_estimate": float(c_estimate),
-            "rel_to_residual": float(h_k / abs(residual)) if residual != 0 else float("inf"),
+            "h_k_value": h_k,
+            "c_estimate": c_estimate,
+            "rel_to_residual": (h_k / abs(residual)) if residual != 0 else mp.inf,
         }
     return {
-        "rho_measured": float(rho_meas),
-        "predicted_2q_minus_1": float(predicted),
-        "residual": float(residual),
-        "rel_err": float(rel_err),
-        "h_at_q0": float(h),
+        "rho_measured": rho_meas,
+        "predicted_2q_minus_1": predicted,
+        "residual": residual,
+        "rel_err": rel_err,
+        "h_at_q0": h,
         "powers_of_h": powers,
         # The best k is the one where |c_estimate| is closest to ±1.
         "best_k_unit_coeff": min(
-            ((k, abs(abs(float(powers[f"h^{k}"]["c_estimate"])) - 1.0))
+            ((k, abs(abs(powers[f"h^{k}"]["c_estimate"]) - 1))
              for k in range(1, 8)),
             key=lambda x: x[1],
         )[0],
     }
 
 
+def _dec(x):
+    from decimal import Decimal
+    return Decimal(mp.nstr(x, 20))
+
+
 def print_residual_table(result: dict) -> None:
     print(f"\n=== Phase 5k.1: residual vs powers of h at q_0 ===\n")
     print(f"  measured ρ_constit (q_0)        = "
-          f"{result['rho_measured']:.10f}")
+          f"{_dec(result['rho_measured']):.10f}")
     print(f"  predicted (2q - 1) at q_0       = "
-          f"{result['predicted_2q_minus_1']:.10f}")
+          f"{_dec(result['predicted_2q_minus_1']):.10f}")
     print(f"  residual = ρ - (2q - 1)         = "
-          f"{result['residual']:+.4e}")
+          f"{_dec(result['residual']):+.4e}")
     print(f"  rel err                          = "
-          f"{result['rel_err']*100:.4f}%")
+          f"{_dec(result['rel_err'] * 100):.4f}%")
     print(f"  h(q_0) = q_0 - q_0⁻¹            = "
-          f"{result['h_at_q0']:.6f}")
+          f"{_dec(result['h_at_q0']):.6f}")
     print()
     print(f"  Power-of-h fit (residual ≈ c · h^k):")
     print(f"  {'k':>4} {'h^k':>14} {'c_est':>14} {'|c|':>10}")
     for k in range(1, 8):
         row = result["powers_of_h"][f"h^{k}"]
         c = row["c_estimate"]
-        print(f"  {k:>4} {row['h_k_value']:>14.6e} "
-              f"{c:>+14.6e} {abs(c):>10.4f}")
+        print(f"  {k:>4} {_dec(row['h_k_value']):>14.6e} "
+              f"{_dec(c):>+14.6e} {_dec(abs(c)):>10.4f}")
     print(f"\n  Best k for which |c| ≈ 1.0 (unit-coefficient fit): "
           f"k = {result['best_k_unit_coeff']}")
 
@@ -172,13 +177,13 @@ def analytic_residual_structure(q: mp.mpf) -> dict:
     cosh_h = mp.cosh(h)
     cosh_log_q = mp.cosh(mp.log(q))
     return {
-        "h": float(h),
-        "h_squared": float(h ** 2),
-        "h_cubed": float(h ** 3),
-        "h_to_4": float(h ** 4),
-        "h_to_5": float(h ** 5),
-        "cosh_h": float(cosh_h),
-        "cosh_log_q": float(cosh_log_q),
+        "h": h,
+        "h_squared": h ** 2,
+        "h_cubed": h ** 3,
+        "h_to_4": h ** 4,
+        "h_to_5": h ** 5,
+        "cosh_h": cosh_h,
+        "cosh_log_q": cosh_log_q,
         # Keep substrate precision via mp.mpf (numeric, NOT mp.nstr
         # strings — callers use :.10f / :+.4e formatters that work on
         # mp.mpf but NOT on str, per Copilot #2050). WitnessBuilder
@@ -207,13 +212,13 @@ def main() -> int:
     tau_constit = load_existing_tau_M_constit()
     print(f"Loaded τ_M_constit from {PHASE5C_WITNESS.name}:")
     for atom, val in tau_constit.items():
-        print(f"  {atom}: {float(val):.16f}")
+        print(f"  {atom}: {_dec(val):.16f}")
 
     # Compute the constit-side per-Z step factor:
     #   ρ_Z^constit = τ_M_constit(³He, N=1) / τ_M_constit(D, N=1)
     # at fixed N=1, going Z: 1 → 2.
     rho_measured = tau_constit["3He"] / tau_constit["D"]
-    print(f"\nρ_Z^constit (³He / D) = {float(rho_measured):.16f}")
+    print(f"\nρ_Z^constit (³He / D) = {_dec(rho_measured):.16f}")
 
     # Phase 5k.1: residual vs powers of h
     result_5k1 = residual_against_powers_of_h(rho_measured, q)
@@ -225,36 +230,36 @@ def main() -> int:
     residual_refined = rho_measured - refined
     print(f"\n=== Phase 5k.1b: refined candidate (2q - 1) + h^5 ===\n")
     print(f"  (2q - 1) + h^5 at q_0           = "
-          f"{float(refined):.16f}")
+          f"{_dec(refined):.16f}")
     print(f"  measured ρ_constit              = "
-          f"{float(rho_measured):.16f}")
+          f"{_dec(rho_measured):.16f}")
     print(f"  refined residual                = "
-          f"{float(residual_refined):+.4e}")
+          f"{_dec(residual_refined):+.4e}")
     print(f"  improvement factor              = "
-          f"{float(abs(result_5k1['residual']) / abs(residual_refined)):.1f}x")
+          f"{_dec(abs(result_5k1['residual']) / abs(residual_refined)):.1f}x")
     refined_dict = {
         "candidate": "(2q - 1) + h^5",
-        "value_at_q0": float(refined),
-        "rho_measured": float(rho_measured),
-        "residual": float(residual_refined),
-        "improvement_over_2q_minus_1": float(
+        "value_at_q0": refined,
+        "rho_measured": rho_measured,
+        "residual": residual_refined,
+        "improvement_over_2q_minus_1": (
             abs(result_5k1["residual"]) / abs(residual_refined)
-        ) if residual_refined != 0 else float("inf"),
+        ) if residual_refined != 0 else mp.inf,
     }
 
     # Phase 5k.2 (preliminary): analytic structural decomposition
     result_5k2 = analytic_residual_structure(q)
     print(f"\n=== Phase 5k.2: analytic structural reference at q_0 ===\n")
-    print(f"  h(q_0)              = {result_5k2['h']:.6f}")
-    print(f"  h²(q_0)             = {result_5k2['h_squared']:.4e}")
-    print(f"  h³(q_0)             = {result_5k2['h_cubed']:.4e}")
-    print(f"  h⁴(q_0)             = {result_5k2['h_to_4']:.4e}")
-    print(f"  h⁵(q_0)             = {result_5k2['h_to_5']:.4e}")
-    print(f"  exp(h) at q_0       = {result_5k2['exp_h']:.10f}")
-    print(f"  2q - 1 at q_0       = {result_5k2['two_q_minus_1']:.10f}")
-    print(f"  exp(h) - (2q-1)     = {result_5k2['exp_h_minus_2q_plus_1']:+.4e}")
-    print(f"  cosh(h) at q_0      = {result_5k2['cosh_h']:.10f}")
-    print(f"  cosh(log q) at q_0  = {result_5k2['cosh_log_q']:.10f}")
+    print(f"  h(q_0)              = {_dec(result_5k2['h']):.6f}")
+    print(f"  h²(q_0)             = {_dec(result_5k2['h_squared']):.4e}")
+    print(f"  h³(q_0)             = {_dec(result_5k2['h_cubed']):.4e}")
+    print(f"  h⁴(q_0)             = {_dec(result_5k2['h_to_4']):.4e}")
+    print(f"  h⁵(q_0)             = {_dec(result_5k2['h_to_5']):.4e}")
+    print(f"  exp(h) at q_0       = {_dec(result_5k2['exp_h']):.10f}")
+    print(f"  2q - 1 at q_0       = {_dec(result_5k2['two_q_minus_1']):.10f}")
+    print(f"  exp(h) - (2q-1)     = {_dec(result_5k2['exp_h_minus_2q_plus_1']):+.4e}")
+    print(f"  cosh(h) at q_0      = {_dec(result_5k2['cosh_h']):.10f}")
+    print(f"  cosh(log q) at q_0  = {_dec(result_5k2['cosh_log_q']):.10f}")
 
     # Witness
     builder = WitnessBuilder(
@@ -273,17 +278,15 @@ def main() -> int:
         "fit at q_0. Phase 5k.2 (queued): varying-q measurement "
         "to confirm the power empirically across the substrate window."
     )
-    builder.add_data("rho_Z_constit_measured", float(rho_measured))
+    builder.add_data("rho_Z_constit_measured", rho_measured)
     builder.add_data("phase_5k_1_residual_vs_h_powers", result_5k1)
     builder.add_data("phase_5k_1b_refined_candidate", refined_dict)
     builder.add_data("phase_5k_2_analytic_structure", result_5k2)
     builder.add_assertion(
         name="phase_5k_1_residual_matches_h_to_5_unit_coeff",
-        computed=float(
-            result_5k1["powers_of_h"]["h^5"]["c_estimate"]
-        ),
-        expected=1.0,
-        tolerance=0.05,
+        computed=result_5k1["powers_of_h"]["h^5"]["c_estimate"],
+        expected="1.0",
+        tolerance="0.05",
         unit="dimensionless",
         source=(
             "Phase 5k.1 residual / h^5 at q_0; if coefficient is "

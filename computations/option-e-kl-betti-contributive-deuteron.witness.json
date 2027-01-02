@@ -1,7 +1,7 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-12-19T13:15:57.443760+00:00",
+  "computedAt": "2027-01-02T22:15:38.356983+00:00",
   "computation": "option-e-kl-betti-contributive-deuteron",
   "scriptFile": "option_e_kl_betti_contributive_deuteron.py",
   "description": "Scope-limited measurement (AGENTS.md \u00a7before-declaring-refuted): size of the KL left-cell Betti-sum contribution to deuteron binding vs the canonical f^\u03bb ansatz. NOT a refutation. B_\u03bb = f^\u03bb on hooks; bulk partitions carry B_\u03bb > f^\u03bb.",
@@ -29,10 +29,10 @@
         "f_lambda": 1,
         "betti": 1,
         "sgn": -1,
-        "chi": -0.6768766834329379,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "-0.67687668343293798",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -45,10 +45,10 @@
         "f_lambda": 5,
         "betti": 5,
         "sgn": 1,
-        "chi": -0.33826264068270095,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "-0.33826264068270097",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -60,10 +60,10 @@
         "f_lambda": 9,
         "betti": 21,
         "sgn": -1,
-        "chi": -0.03669817184552345,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "-0.03669817184552345",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -75,10 +75,10 @@
         "f_lambda": 10,
         "betti": 10,
         "sgn": 1,
-        "chi": 1.0043722855323385,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "1.0043722855323384",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -89,10 +89,10 @@
         "f_lambda": 5,
         "betti": 21,
         "sgn": 1,
-        "chi": -1.1804319536021515,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "-1.1804319536021515",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -103,10 +103,10 @@
         "f_lambda": 16,
         "betti": 41,
         "sgn": 1,
-        "chi": 0.3850286115269139,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "0.38502861152691394",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -117,10 +117,10 @@
         "f_lambda": 10,
         "betti": 10,
         "sgn": -1,
-        "chi": -1.2048051340890402,
-        "y": 0.0,
-        "term_f": 0.0,
-        "term_betti": 0.0
+        "chi": "-1.2048051340890402",
+        "y": "0.0",
+        "term_f": "0.0",
+        "term_betti": "0.0"
       },
       {
         "partition": [
@@ -130,10 +130,10 @@
         "f_lambda": 5,
         "betti": 23,
         "sgn": -1,
-        "chi": 0.7139451517513857,
-        "y": 0.01512381009802332,
-        "term_f": -0.053987854477461995,
-        "term_betti": -0.24834413059632518
+        "chi": "0.71394515175138575",
+        "y": "0.015123810098023319",
+        "term_f": "-0.053987854477461994",
+        "term_betti": "-0.24834413059632517"
       },
       {
         "partition": [
@@ -143,10 +143,10 @@
         "f_lambda": 9,
         "betti": 20,
         "sgn": 1,
-        "chi": 0.32908034753961324,
-        "y": 0.046032434692020424,
-        "term_f": 0.13633532645890167,
-        "term_betti": 0.30296739213089263
+        "chi": "0.32908034753961324",
+        "y": "0.046032434692020427",
+        "term_f": "0.13633532645890168",
+        "term_betti": "0.30296739213089263"
       },
       {
         "partition": [
@@ -156,10 +156,10 @@
         "f_lambda": 5,
         "betti": 5,
         "sgn": -1,
-        "chi": -0.6822850127605704,
-        "y": 0.07895296247592667,
-        "term_f": 0.2693421150518624,
-        "term_betti": 0.2693421150518624
+        "chi": "-0.68228501276057045",
+        "y": "0.078952962475926679",
+        "term_f": "0.26934211505186237",
+        "term_betti": "0.26934211505186237"
       },
       {
         "partition": [
@@ -168,10 +168,10 @@
         "f_lambda": 1,
         "betti": 1,
         "sgn": 1,
-        "chi": 1.5598701995641515,
-        "y": 0.11532422490206616,
-        "term_f": 0.17989082171256704,
-        "term_betti": 0.17989082171256704
+        "chi": "1.5598701995641516",
+        "y": "0.11532422490206617",
+        "term_f": "0.17989082171256705",
+        "term_betti": "0.17989082171256705"
       }
     ]
   },
@@ -182,10 +182,10 @@
     }
   ],
   "allPassed": false,
-  "wallSeconds": 5.31,
-  "scriptHash": "3745c6ea3973",
-  "scriptCommitSha": "72c3b6022b5c0023982f2aa4eb95ca487b791649",
-  "commitSha": "07510cc4c61e6a1f41e487552cb925ecaced5fff",
+  "wallSeconds": 6.67,
+  "scriptHash": "0e5d2ae739b5",
+  "scriptCommitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
+  "commitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "durationMs": 0,
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"

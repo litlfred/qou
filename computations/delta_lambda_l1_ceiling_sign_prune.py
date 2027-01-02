@@ -67,7 +67,12 @@ _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().paren
 from named_inputs import NI as _NI  # noqa: E402
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
-import json, math, os, hashlib, datetime
+import json, os, hashlib, datetime
+from decimal import Decimal as _Decimal
+from mpmath import mp, mpf
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(50)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -85,7 +90,10 @@ def dim_irrep(part: list[int]) -> int:
     for i, r in enumerate(part):
         for j in range(r):
             hooks *= (r - j - 1) + (col[j] - i - 1) + 1
-    return math.factorial(n) // hooks
+    fact = 1
+    for k in range(2, n + 1):
+        fact *= k
+    return fact // hooks
 
 
 def conj(part: list[int]) -> list[int]:
@@ -133,44 +141,51 @@ def main() -> None:
     ydat = json.load(open(ywit))["data"]["by_n"]
     q0 = json.load(open(ywit))["parameters"]["q_0"]
 
+    def _dec(x):
+        return _Decimal(mp.nstr(x, 20))
+
     rows = []
+    mp_rows = []
     sources = {"y_lambda": witness_provenance(ywit)}
     all_below = True
+    m_e_mp = mpf(str(M_E_MEV))
     for name, (chif, nkey, B, Z, N, A) in ISOTOPES.items():
         chipath = os.path.join(HERE, chif)
         chi = json.load(open(chipath))["data"]["atom"]["by_partition"]
         sources[f"chi_{name}"] = witness_provenance(chipath)
-        yl = {tuple(e["partition"]): float(e["y_at_q0_50dps"]) for e in ydat[nkey]}
+        yl = {tuple(e["partition"]): mpf(str(e["y_at_q0_50dps"])) for e in ydat[nkey]}
 
-        net = 0.0
-        l1 = 0.0
-        pos = 0.0
-        neg = 0.0
+        net = mpf(0)
+        l1 = mpf(0)
+        pos = mpf(0)
+        neg = mpf(0)
         for e in chi:
             p = tuple(e["partition"])
-            c = yl[p] * float(e["chi_lambda"]) * delta_sgndim(list(p))
+            c = yl[p] * mpf(str(e["chi_lambda"])) * delta_sgndim(list(p))
             net += c
             l1 += abs(c)
             if c > 0:
                 pos += c
             else:
                 neg += c
-        target = -B / M_E_MEV  # binding is a negative energy contribution
+        B_mp = mpf(str(B))
+        target = -B_mp / m_e_mp  # binding is a negative energy contribution
         ceiling_ratio = l1 / abs(target)          # < 1  ⟹  sign-only fix impossible
         net_ratio = net / target                  # published undershoot fraction
-        survive = net / l1 if l1 else 0.0          # magnitude surviving cancellation
-        if ceiling_ratio >= 1.0:
+        survive = net / l1 if l1 else mpf(0)       # magnitude surviving cancellation
+        if ceiling_ratio >= 1:
             all_below = False
+        mp_rows.append((name, net_ratio, ceiling_ratio, survive))
         rows.append({
             "atom": name, "Z": Z, "N": N, "A": A,
-            "B_AME_MeV": B,
-            "target_units_m_e": target,
-            "net_sum_units_m_e": net,
-            "l1_ceiling_units_m_e": l1,
-            "pos_sum": pos, "neg_sum": neg,
-            "net_over_target": net_ratio,
-            "l1_ceiling_over_target": ceiling_ratio,
-            "net_over_l1_survival": survive,
+            "B_AME_MeV": mp.nstr(B_mp, 17),
+            "target_units_m_e": mp.nstr(target, 17),
+            "net_sum_units_m_e": mp.nstr(net, 17),
+            "l1_ceiling_units_m_e": mp.nstr(l1, 17),
+            "pos_sum": mp.nstr(pos, 17), "neg_sum": mp.nstr(neg, 17),
+            "net_over_target": mp.nstr(net_ratio, 17),
+            "l1_ceiling_over_target": mp.nstr(ceiling_ratio, 17),
+            "net_over_l1_survival": mp.nstr(survive, 17),
         })
 
     witness = {
@@ -200,8 +215,8 @@ def main() -> None:
             "rows": rows,
             "all_isotopes_l1_ceiling_below_target": all_below,
             "l1_ceiling_over_target_range": [
-                min(r["l1_ceiling_over_target"] for r in rows),
-                max(r["l1_ceiling_over_target"] for r in rows),
+                mp.nstr(min(r[2] for r in mp_rows), 17),
+                mp.nstr(max(r[2] for r in mp_rows), 17),
             ],
         },
     }
@@ -214,7 +229,7 @@ def main() -> None:
     )
     wb.add_assertion(
         "all_isotopes_l1_ceiling_strictly_below_target",
-        computed=sum(int(r["l1_ceiling_over_target"] < 1.0) for r in rows),
+        computed=sum(int(r[2] < 1) for r in mp_rows),
         expected=len(rows),
         tolerance=0,
         source="Triangle/ell1 ceiling ||c||_1 / |target| < 1 across D, T, 3He, 4He rules out sign-only re-derivation",
@@ -222,12 +237,13 @@ def main() -> None:
     out = wb.save()
     # human-readable summary
     print(f"{'iso':>4}{'net/tgt':>9}{'‖c‖₁/tgt':>10}{'net/‖c‖₁':>10}")
-    for r in rows:
-        print(f"{r['atom']:>4}{r['net_over_target']:>9.3f}"
-              f"{r['l1_ceiling_over_target']:>10.3f}{r['net_over_l1_survival']:>10.3f}")
+    for nm, nr, cr, sv in mp_rows:
+        print(f"{nm:>4}{_dec(nr):>9.3f}"
+              f"{_dec(cr):>10.3f}{_dec(sv):>10.3f}")
+    lo_c = min(r[2] for r in mp_rows)
+    hi_c = max(r[2] for r in mp_rows)
     print(f"\nall ‖c‖₁ below target: {all_below}  "
-          f"(ceiling range {witness['data']['l1_ceiling_over_target_range'][0]:.3f}"
-          f"–{witness['data']['l1_ceiling_over_target_range'][1]:.3f})")
+          f"(ceiling range {_dec(lo_c):.3f}–{_dec(hi_c):.3f})")
     print(f"wrote {out}")
 
 

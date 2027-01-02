@@ -215,8 +215,9 @@ def strategy_C_partial_shell(symbol: str, Z: int, N: int) -> tuple[mp.mpf | None
     B_above = _alpha_chain_binding(n_above)
     frac = mp.mpf(A - A_below) / mp.mpf(A_above - A_below)
     B_pred = B_below + frac * (B_above - B_below)
+    from decimal import Decimal as _Decimal
     return B_pred, (
-        f"partial-shell:f={float(frac):.3f} from A={A_below}→{A_above}"
+        f"partial-shell:f={_Decimal(mp.nstr(frac, 20)):.3f} from A={A_below}→{A_above}"
     )
 
 
@@ -230,12 +231,17 @@ def predict(symbol: str, Z: int, N: int) -> tuple[mp.mpf, str]:
 
 
 def main() -> int:
+    from decimal import Decimal as _Decimal
+
+    def _dec(x):
+        return _Decimal(mp.nstr(x, 20))
+
     rows = []
-    print(f"\n  Substrate q_0 = {float(Q0):.6f}")
-    print(f"  m_e = {float(M_E_MEV):.6f} MeV, 2m_e = {float(2*M_E_MEV):.6f} MeV")
-    print(f"  Vol(Borromean) = 8G ≈ {float(VOL_BORROMEAN):.4f}")
-    print(f"  Vol(6_2) ≈ {float(VOL_6_2):.4f}, Vol(8_11) ≈ {float(VOL_8_11):.4f}")
-    print(f"  c_αα = m_e · Vol(7²_1) ≈ {float(c_alpha_alpha_MEV):.4f} MeV\n")
+    print(f"\n  Substrate q_0 = {_dec(Q0):.6f}")
+    print(f"  m_e = {_dec(M_E_MEV):.6f} MeV, 2m_e = {_dec(2*M_E_MEV):.6f} MeV")
+    print(f"  Vol(Borromean) = 8G ≈ {_dec(VOL_BORROMEAN):.4f}")
+    print(f"  Vol(6_2) ≈ {_dec(VOL_6_2):.4f}, Vol(8_11) ≈ {_dec(VOL_8_11):.4f}")
+    print(f"  c_αα = m_e · Vol(7²_1) ≈ {_dec(c_alpha_alpha_MEV):.4f} MeV\n")
 
     header = f"  {'atom':>6} {'A':>3} {'B_AME':>10} {'B_pred':>10} {'err_%':>8}  strategy"
     print(header)
@@ -250,7 +256,7 @@ def main() -> int:
             err_pct = mp.inf
         else:
             err_pct = mp.mpf(100) * (B_pred - B_ame) / B_ame
-        print(f"  {symbol:>6} {A:>3} {float(B_ame):>10.4f} {float(B_pred):>10.4f} {float(err_pct):>+8.2f}  {tag}")
+        print(f"  {symbol:>6} {A:>3} {_dec(B_ame):>10.4f} {_dec(B_pred):>10.4f} {_dec(err_pct):>+8.2f}  {tag}")
         rows.append({
             "symbol": symbol,
             "Z": Z,
@@ -278,7 +284,7 @@ def main() -> int:
         abs_errs = [abs(r["error_pct"]) for r in ok if abs(r["error_pct"]) != mp.inf]
         mean_err = sum(abs_errs) / mp.mpf(len(abs_errs)) if abs_errs else mp.mpf(0)
         max_err = max(abs_errs) if abs_errs else mp.mpf(0)
-        print(f"    {key:>18}: n={len(ok):>2}  mean|err|={float(mean_err):>6.2f}%  max|err|={float(max_err):>6.2f}%")
+        print(f"    {key:>18}: n={len(ok):>2}  mean|err|={_dec(mean_err):>6.2f}%  max|err|={_dec(max_err):>6.2f}%")
         stats[key] = {"n": len(ok), "mean_abs_err_pct": mean_err, "max_abs_err_pct": max_err}
 
     witness = {

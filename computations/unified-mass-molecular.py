@@ -34,10 +34,15 @@ Usage:
     python3 unified-mass-molecular.py
 """
 
-import math, sys
+import sys
+from decimal import Decimal as _Decimal
 from pathlib import Path
 from mpmath import mp
 from _precision import set_compute_dps
+
+
+def _dec(x):
+    return _Decimal(mp.nstr(x, 20))
 
 set_compute_dps()  # pin working precision; do not inherit mpmath's 15-digit default
 sys.path.insert(0, str(Path(__file__).parent))
@@ -222,7 +227,7 @@ print()
 
 isotopes = [
     (1, 0, "H",   _NI.AME2020_ATOMIC_MASS_H1_MEV),
-    (2, 2, "He",  float(M_HE4_ATOMIC_MEV_VALIDATION)),
+    (2, 2, "He",  mp.mpf(str(M_HE4_ATOMIC_MEV_VALIDATION))),
     (3, 4, "Li",  _NI.AME2020_ATOMIC_MASS_Li7_MEV),
     (4, 5, "Be",  _NI.AME2020_ATOMIC_MASS_Be9_MEV),
     (5, 6, "B",  _NI.AME2020_ATOMIC_MASS_B11_MEV),
@@ -262,11 +267,11 @@ for Z, N, sym, m_obs in isotopes:
     atom_phi[sym] = phi
 
     print("{:>4s} {:>3d} {:>3d} {:>5d} {:>10.4f} {:>10.3f} {:>10.3f} {:>+7.3f}%".format(
-        sym, Z, N, len(o), float(phi), float(m_pred), m_obs, float(err)))
+        sym, Z, N, len(o), _dec(phi), _dec(m_pred), _dec(m_obs), _dec(err)))
 
 mae_mass = sum(mass_errors) / len(mass_errors)
 print()
-print("  Mass MAE: {:.4f}%".format(float(mae_mass)))
+print("  Mass MAE: {:.4f}%".format(_dec(mae_mass)))
 
 # ══════════════════════════════════════════════════════════════
 # §2. MOLECULAR BINDING (same framework)
@@ -314,12 +319,11 @@ print("-" * 44)
 bond_results = {}
 for bname, ZA, NA, ZB, NB, obs in bond_types:
     k, E = scan_bond(ZA, NA, ZB, NB, bname, obs)
-    err = (E/obs - 1)*100 if E > 0 else float('nan')
-    err = float(err) if not isinstance(err, float) else err
-    E = float(E) if not isinstance(E, float) else E
+    E_mp = mp.mpf(str(E)) if not isinstance(E, mp.mpf) else E
+    err_mp = (E_mp / obs - 1) * 100 if E_mp > 0 else mp.nan
     print("{:>8s} {:>4d} {:>8.2f} eV {:>8.2f} eV {:>+7.1f}%".format(
-        bname, k, E, obs, err))
-    bond_results[bname] = {'k': k, 'E': E, 'obs': obs}
+        bname, k, _dec(E_mp), _dec(obs), _dec(err_mp)))
+    bond_results[bname] = {'k': k, 'E': E_mp, 'obs': obs}
 
 # ── Molecules ─────────────────────────────────────────────────
 
@@ -341,7 +345,7 @@ molecules = [
     ("C₂H₆",  [("C-C",1),("C-H",6)],              29.7),
     ("C₂H₄",  [("C-C",1),("C-H",4)],              23.1),
     ("CO",     [("C-O",3)],                        _NI.D0_CO_EV),
-    ("CO₂",   [("C-O",4)],                        2 * float(D0_CO2_DOUBLE_EV)),
+    ("CO₂",   [("C-O",4)],                        2 * mp.mpf(str(D0_CO2_DOUBLE_EV))),
     ("C₆H₆",  [("C-C",3),("C-C",3),("C-H",6)],   57.4),
     ("C₃H₈",  [("C-C",2),("C-H",8)],              42.0),
 ]
@@ -349,16 +353,16 @@ molecules = [
 mol_results = []
 for name, bonds, obs in molecules:
     E = sum(bond_results[b]['E'] * n for b, n in bonds)
-    err = (E/obs - 1)*100 if E > 0 else float('nan')
+    err = (E / obs - 1) * 100 if E > 0 else mp.nan
     desc = " + ".join("{}×{}".format(n, b) for b, n in bonds)
     print("{:>10s} {:>30s} {:>8.2f} eV {:>8.2f} eV {:>+7.1f}%".format(
-        name, desc, float(E), obs, float(err)))
+        name, desc, _dec(E), _dec(obs), _dec(err)))
     mol_results.append((name, E, obs, err))
 
 pos_mol = [r for r in mol_results if r[1] > 0]
 mae_mol = sum(abs(r[3]) for r in pos_mol) / len(pos_mol) if pos_mol else 0
 print()
-print("  Molecular MAE: {:.1f}%".format(float(mae_mol)))
+print("  Molecular MAE: {:.1f}%".format(_dec(mae_mol)))
 
 # ══════════════════════════════════════════════════════════════
 # WITNESS
@@ -378,27 +382,29 @@ w.add_parameter("w_a", w_a)
 w.add_parameter("E_mol_eV", E_mol)
 w.add_parameter("kappa_MeV", M_E_MEV)
 
-w.add_data("mass_mae_pct", float(mae_mass))
-w.add_data("molecular_mae_pct", float(mae_mol))
+w.add_data("mass_mae_pct", mp.nstr(mae_mass, 17))
+w.add_data("molecular_mae_pct", mp.nstr(mae_mol, 17))
 
 for Z, N, sym, obs in isotopes:
     phi = atom_phi[sym]
     mc = Z*M_P_MEV + N*m_n_derived_3input + Z*M_E_MEV
-    mp = mc + M_E_MEV * phi
+    m_pred = mc + M_E_MEV * phi
     w.add_data("mass_"+sym, {
-        "Z": Z, "N": N, "Phi1": float(phi),
-        "M_pred": float(mp), "M_obs": obs,
-        "error_pct": float((mp-obs)/obs*100),
+        "Z": Z, "N": N, "Phi1": mp.nstr(phi, 17),
+        "M_pred": mp.nstr(m_pred, 17), "M_obs": mp.nstr(obs, 17),
+        "error_pct": mp.nstr((m_pred - obs) / obs * 100, 17),
     })
 
 for bname, data in bond_results.items():
-    w.add_data("bond_"+bname.replace("-",""), data)
+    w.add_data("bond_"+bname.replace("-",""), {
+        "k": data["k"], "E": mp.nstr(data["E"], 17), "obs": mp.nstr(data["obs"], 17),
+    })
 
 for name, E, obs, err in mol_results:
     safe = name.replace("₂","2").replace("₃","3").replace("₄","4").replace("₆","6").replace("₈","8")
     w.add_assertion(
-        safe, computed=round(E, 2), expected=obs,
-        tolerance=obs*0.5, unit="eV",
+        safe, computed=f"{_dec(E):.2f}", expected=mp.nstr(obs, 12),
+        tolerance=mp.nstr(mp.mpf(str(obs)) * mp.mpf("0.5"), 12), unit="eV",
     )
 
 w.save()

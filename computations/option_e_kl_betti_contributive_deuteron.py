@@ -32,8 +32,8 @@ P_{e,w}(1) over the canonical left cell of each shape.
 from __future__ import annotations
 
 import json
-import math
 import time
+from decimal import Decimal as _Decimal
 from pathlib import Path
 
 from mpmath import mp, mpf, fabs
@@ -111,18 +111,24 @@ def conjugate(lam):
 
 def sgn_conjugate_parabolic(lam):
     """(-1)^{n(λ)} = sgn(w_0^{S_{λ'}}) via Macdonald I.1.5."""
-    return math.prod((-1) ** (p * (p - 1) // 2) for p in conjugate(lam))
+    out = 1
+    for p in conjugate(lam):
+        if (p * (p - 1) // 2) % 2:
+            out = -out
+    return out
 
 def dim_sn(lam):
     """f^λ = dim(V_λ) via hook-length formula."""
     n = sum(lam)
-    den = 1
+    num, den = 1, 1
+    for k in range(2, n + 1):
+        num *= k
     for i in range(len(lam)):
         for j in range(lam[i]):
             arm = lam[i] - j - 1
             leg = sum(1 for r in range(i + 1, len(lam)) if lam[r] > j)
             den *= arm + leg + 1
-    return math.factorial(n) // den
+    return num // den
 
 def load_chi(fname):
     d = json.loads((HERE / fname).read_text(encoding="utf-8"))
@@ -162,11 +168,13 @@ def main():
         term_b = yl * c * sgn * b
         sum_f += term_f
         sum_b += term_b
-        rows.append((lam, f, b, sgn, float(c), float(yl),
-                     float(term_f), float(term_b)))
+        rows.append((lam, f, b, sgn, c, yl, term_f, term_b))
 
     B_f = m_e * fabs(sum_f)
     B_b = m_e * fabs(sum_b)
+
+    def _dec(x):
+        return _Decimal(mp.nstr(x, 20))
 
     print()
     hdr = f"{'λ':>14} {'f^λ':>4} {'B_λ':>4} {'sgn':>4} {'χ^λ':>9} " \
@@ -174,35 +182,35 @@ def main():
     print(hdr); print("-" * len(hdr))
     for lam, f, b, sgn, c, yl, tf, tb in rows:
         mark = "" if b == f else "  <-bulk"
-        print(f"{str(lam):>14} {f:>4} {b:>4} {sgn:>+4} {c:>9.4f} "
-              f"{tf:>+11.5f} {tb:>+11.5f}{mark}")
+        print(f"{str(lam):>14} {f:>4} {b:>4} {sgn:>+4} {_dec(c):>9.4f} "
+              f"{_dec(tf):>+11.5f} {_dec(tb):>+11.5f}{mark}")
 
     print()
-    print(f"  Σ_f  (f^λ)   = {float(sum_f):>+12.6f}   "
+    print(f"  Σ_f  (f^λ)   = {_dec(sum_f):>+12.6f}   "
           f"[canonical witness: -0.743901]")
-    print(f"  Σ_b  (Betti) = {float(sum_b):>+12.6f}")
+    print(f"  Σ_b  (Betti) = {_dec(sum_b):>+12.6f}")
     print()
-    print(f"  B(D) f^λ     = m_e·|Σ_f| = {float(B_f):>9.5f} MeV  "
-          f"({float((B_f-B_AME_D)/B_AME_D*100):+.2f}%)")
-    print(f"  B(D) Betti   = m_e·|Σ_b| = {float(B_b):>9.5f} MeV  "
-          f"({float((B_b-B_AME_D)/B_AME_D*100):+.2f}%)")
-    print(f"  B(D) AME2020 = {float(B_AME_D):>9.5f} MeV")
+    print(f"  B(D) f^λ     = m_e·|Σ_f| = {_dec(B_f):>9.5f} MeV  "
+          f"({_dec((B_f-B_AME_D)/B_AME_D*100):+.2f}%)")
+    print(f"  B(D) Betti   = m_e·|Σ_b| = {_dec(B_b):>9.5f} MeV  "
+          f"({_dec((B_b-B_AME_D)/B_AME_D*100):+.2f}%)")
+    print(f"  B(D) AME2020 = {_dec(B_AME_D):>9.5f} MeV")
     print()
     need = B_AME_D / B_f if B_f > 0 else mpf("nan")
     got = B_b / B_f if B_f > 0 else mpf("nan")
-    print(f"  factor needed to CLOSE (×):     {float(need):>7.3f}")
-    print(f"  factor KL-Betti DELIVERS (×):   {float(got):>7.3f}")
+    print(f"  factor needed to CLOSE (×):     {_dec(need):>7.3f}")
+    print(f"  factor KL-Betti DELIVERS (×):   {_dec(got):>7.3f}")
     verdict = ("CONTRIBUTIVE (moves toward AME) but does NOT close"
-               if 1.0 < float(got) < float(need) * 0.98
+               if mpf(1) < got < need * mpf("0.98")
                else "moves AWAY from AME (anti-contributive)"
-               if float(got) < 1.0
+               if got < mpf(1)
                else "CLOSES (within ~2%)"
-               if abs(float(B_b) - float(B_AME_D)) / float(B_AME_D) < 0.02
+               if fabs(B_b - B_AME_D) / B_AME_D < mpf("0.02")
                else "overshoots / non-monotone")
     print(f"  VERDICT: KL-Betti is {verdict}.")
 
     # Sanity: does the f^λ path reproduce the canonical producer's -0.7439?
-    repro = abs(float(sum_f) - (-0.7439005054492055)) < 5e-4
+    repro = fabs(sum_f - mpf("-0.7439005054492055")) < mpf("5e-4")
     print(f"  [reconstruction check] Σ_f matches canonical -0.743901: {repro}")
 
     witness = {
@@ -229,8 +237,8 @@ def main():
             "reconstruction_matches_canonical": repro,
             "per_partition": [
                 {"partition": list(lam), "f_lambda": f, "betti": b,
-                 "sgn": sgn, "chi": c, "y": yl,
-                 "term_f": tf, "term_betti": tb}
+                 "sgn": sgn, "chi": mp.nstr(c, 17), "y": mp.nstr(yl, 17),
+                 "term_f": mp.nstr(tf, 17), "term_betti": mp.nstr(tb, 17)}
                 for lam, f, b, sgn, c, yl, tf, tb in rows
             ],
         },

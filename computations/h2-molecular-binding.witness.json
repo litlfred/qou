@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-19T04:38:13.693847+00:00",
-  "commitSha": "2f7d6356623cb46bdcc499c5a348e95f9d16dea5",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T22:15:30.825041+00:00",
+  "commitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "assertions": [
     {
       "name": "H2 binding is positive",
@@ -29,11 +29,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 4,
+  "durationMs": 8,
   "computation": "h2-molecular-binding",
   "scriptFile": "h2-molecular-binding.py",
-  "scriptHash": "51130e916ce1",
-  "scriptCommitSha": "8bebfd5ad0194414dd9acb951a4b065454891757",
+  "scriptHash": "3c8fc9d9900e",
+  "scriptCommitSha": "7e4d231cd905ae4eb49534feedee4731710ee601",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -41,15 +41,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -75,18 +75,18 @@
     ]
   },
   "data": {
-    "Phi1_H_isolated": -1.3106724498372075,
-    "Phi1_2H_separated": -2.621344899674415,
+    "Phi1_H_isolated": "-1.3106724498372074",
+    "Phi1_2H_separated": "-2.6213448996744149",
     "V_H_isolated": -0.2696386769228253,
-    "Phi1_H2_optimal": -2.7498176265556364,
+    "Phi1_H2_optimal": "-2.7498176265556365",
     "optimal_ordering": [
       "p1",
       "e2",
       "e1",
       "p2"
     ],
-    "binding_Phi_diff": 0.12847272688122166,
-    "E_bind_eV_predicted": 0.8645346824369484,
+    "binding_Phi_diff": "0.12847272688122166",
+    "E_bind_eV_predicted": "0.86453468243694843",
     "generator_volumes": [
       -0.2696386769228253,
       0.5874977215493498,
@@ -100,8 +100,8 @@
           "e1",
           "p2"
         ],
-        "Phi1": -2.7498176265556364,
-        "binding": 0.12847272688122166
+        "Phi1": "-2.7498176265556365",
+        "binding": "0.12847272688122166"
       },
       {
         "ordering": [
@@ -110,8 +110,8 @@
           "p2",
           "e1"
         ],
-        "Phi1": -2.7498176265556364,
-        "binding": 0.12847272688122166
+        "Phi1": "-2.7498176265556365",
+        "binding": "0.12847272688122166"
       },
       {
         "ordering": [
@@ -120,8 +120,8 @@
           "p1",
           "e2"
         ],
-        "Phi1": -2.7498176265556364,
-        "binding": 0.12847272688122166
+        "Phi1": "-2.7498176265556365",
+        "binding": "0.12847272688122166"
       },
       {
         "ordering": [
@@ -130,8 +130,8 @@
           "e2",
           "p1"
         ],
-        "Phi1": -2.7498176265556364,
-        "binding": 0.12847272688122166
+        "Phi1": "-2.7498176265556365",
+        "binding": "0.12847272688122166"
       },
       {
         "ordering": [
@@ -140,8 +140,8 @@
           "p1",
           "e2"
         ],
-        "Phi1": -2.7498176265556364,
-        "binding": 0.12847272688122166
+        "Phi1": "-2.7498176265556365",
+        "binding": "0.12847272688122166"
       },
       {
         "ordering": [
@@ -150,8 +150,8 @@
           "e2",
           "p1"
         ],
-        "Phi1": -2.7498176265556364,
-        "binding": 0.12847272688122166
+        "Phi1": "-2.7498176265556365",
+        "binding": "0.12847272688122166"
       }
     ]
   },
