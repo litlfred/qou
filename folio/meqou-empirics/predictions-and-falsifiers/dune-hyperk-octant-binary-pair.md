@@ -6,7 +6,7 @@ In the lepton mixing structure of the Bring surface, $A_4 \subset S_5$, the mixi
 $$z_{12} = v^{k}\,\frac{h}{[2]_q}\,e^{-2\pi i/5}, \qquad z_{23} = \varepsilon_{23}\, n\,\frac{h}{2\,[2]_q[3]_q}, \qquad v^2 = q.$$
 The sizes $h/[2]_q$ and $h/(2[2]_q[3]_q)$ and the two phases are named assignments (an open neutrino-sector assignment). Three discrete choices are left: the framing $k$ of the charged lepton, the multiple $n \in \{1, 2\}$ and the octant sign $\varepsilon_{23}$. None of them is derived.
 
-- **The sign is free.** Two readouts that agree on every premise give opposite octants (Lean `octant_free`), and it is not a sign convention (`stepInv23_trimaximal`).
+- **The sign is free.** Two readouts that agree on every other premise give opposite octants (Lean `octant_free`), and it is not a sign convention (`stepInv23_trimaximal`).
 - **The framing and the multiple are free.** Every $(k, n, \varepsilon_{23})$ gives a unitary matrix of the same shape (Lean `version_is_mixing_matrix`), and $|U_{e3}|^2$ is strictly increasing in $|z_{12}|$ and in $z_{23}$ (`reactor_lt_of_framing`, `reactor_lt_of_step`), so different choices are different matrices.
 - **One rule would fix the framing, and the quark mixing breaks it.** If each step has to change sign under $q \mapsto q^{-1}$, then $k = 0$ (`mirror_rule_iff_unframed`), because $h/[2]_q$ changes sign already. The quark mixing matrix has a step with $k = 1$, so the rule does not hold there (`mirror_rule_excludes_common_framing`).
 

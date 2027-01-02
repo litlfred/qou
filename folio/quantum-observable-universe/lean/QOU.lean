@@ -795,6 +795,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
+import CompactQuantumMetrics.MaurerCartanInstanton
 import CompactQuantumMetrics.OqSU2ThermalField
 import CompactQuantumMetrics.OqSU2Comodules
 import CompactQuantumMetrics.OqSU2ConjugateStar
@@ -3416,6 +3417,8 @@ import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
+import QOU.BringsSurface.TriangleSubgroups
+import QOU.BringsSurface.ThirtyStrands
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
