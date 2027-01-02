@@ -1073,3 +1073,9 @@ CARD on the clock condition was closed by a restart, no answer: to be asked agai
 ## 2027-01-02 — part 21 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 Merged: #22973 and #23001 (dual networks: t(n) = t(1)^(n^2), so charge n costs n^2 times the time of L; Thomson; exact resistances with duality; far field r/(4 pi |x|); even states carry half; time on bound strands T^5 = q^0,16,21,9,6,14; weights that see the charge are constant under the 2-3 move on faces); #22989 (genus note, brought from #22783); #23002 (chain response: step 1/(q[n+1][n+2]); the factor q is a choice of scale, the free end is a choice, not a prediction). No step derives alpha. Stays open.
+
+## 2027-01-03, about 01:35Z, swarm manager #2
+
+LANDED: #23002 merge 5914d4a3ce; #23004 (pages, owner: "keep pushing put what you can in paper") at bb130b4027, second reader PASS, preflight green: two propositions with proofs and Lean (chains of arrows between five letters; response at the free end of a chain), a remark on Bring's surface, a remark at N76 with seven open choices and no derivation claimed.
+NEW, #23008 at db558579b9 with the checker, NOT read: the SHARE (A^-1 aV)_11 for A = aV + bV^T, b/a = q^2, is [n]/(q[n+1]) in every scale and changes by 1/(q[9][10]) from eight to nine curves: the scale is no longer a choice. Left for q: the direction only (q^-2 gives q/([9][10])). The charge field does not give the strength. SEVEN choices. Manager, NOT read: the two shares add to 1, so closing the hole moves 1/(q[9][10]) from "without a turn" to "with a turn" or back; the minus sign is that.
+CARD on the clock condition: closed twice by a restart, no answer.
