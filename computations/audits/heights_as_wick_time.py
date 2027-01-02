@@ -116,6 +116,9 @@ def main():
     for c in range(9):                      # the top pass goes to the bottom: nothing changes
         assert fits([(x + c) % 9 for x in start], T35)
 
+    tops = lambda h: sum(h[i - 1] < h[i] > h[(i + 1) % len(h)] for i in range(len(h)))
+    print("turns from rising to falling, for the nine shifts:",
+          [tops([(x + c) % 9 for x in start]) for c in range(9)])
     classes = Counter(lowest((0,) + r) for r in permutations(range(1, P)))
     reps = sorted(classes)
     with Pool() as pool:
