@@ -39,8 +39,16 @@ The calculation that the page cited as verified reports `claim1_supported: false
 - "Uses" entries without a use in the text are dropped: `rem:confinement-nucleon-unit`, `prop:nucleon-ordering-factorization`, `tm-inductive-construction`, `prop:confinement-phase-stratification`.
 - Two introductions of the nuclear chapter.
 - `rem:dressed-particle-properties` (chapter on knots, particles and confinement): its paragraph on stability repeated the closed claim, that the index rises towards the noble gases and that these are end points of the chain. It goes; the title follows.
-- `conj:confinement-phase-boundaries` (open, bean qou-cpb4) took the index from the removed page. It now defines it. Its item 4 is unchanged and gets a note that two of its three parts need a new wording: the trace is unchanged also on the boundary, and the rise was argued for only under assumptions that exclude it. One sentence of the supporting argument goes, because the proofs it refers to use no active support.
-- `rem:phase-scoped-applicability`: the same two parts leave its list.
+- `conj:confinement-phase-boundaries` (open, bean qou-cpb4) took the index from the removed page. It now defines it. Its item 4 is removed, see the next section; items 1, 2, 3 and 5 keep their words, and item 5 becomes item 4.
+- `rem:phase-scoped-applicability`: it listed the three parts of the removed item. They leave the list, and the opening sentence follows. What stays is the constancy of the active support, which is item 2 of the conjecture.
+
+## Item 4 of the conjecture on phase boundaries
+
+The owner approved the removal on a second card. The item said that three statements hold inside each phase and fail at its edge. None of the three behaves that way.
+
+1. Idle strands do not change the Markov trace. This holds for every $q$ at which the trace is defined, also at the edge.
+2. The stability index rises along a chain of added electrons. It cannot, if an electron only adds blocks. Without that assumption the question is open; bean qou-cpb4 keeps it.
+3. The functor of the confinement category preserves the trace. By the definition of that category, unfolding replaces a strand by the braid of its constituents. One nucleon strand has trace $1$. Its braid $(\sigma_0\sigma_1^{-1})^3$ has trace $1 - \frac{(q^2-1)^4(q^4+q^2+1)}{q^4(q^2+1)^2}$, which is below $1$ for every $q > 1$.
 
 ## Numbers in the paragraph on colours
 
