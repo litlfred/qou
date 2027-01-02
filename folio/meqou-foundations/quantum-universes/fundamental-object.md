@@ -18,7 +18,7 @@ called the :defterm[chain of the volume form]{#volume-form-chain}. It is formed 
 
 - **N0** *(Continuum)* The vacuum states of $n$ copies of $Y$ grow polynomially in $n$: over every residue field of $R$, the dimension of the degree-$n$ component of each vacuum ring of $Y$ is bounded by a polynomial in $n$.
 - **N1** *(No hidden symmetry)* The symmetry seen by $Y$ has no hidden charge: $Y$ has a :refterm[dual]{#meqou-annexes:right-dual} $Y^*$, and $\mathrm{Ad}(Y) = \ker(\mathrm{ev}_Y \colon Y \otimes Y^* \to \emptystrand)$ satisfies $\mathrm{Ad}(Y) \neq 0$ and $\mathrm{Hom}(\emptystrand, \mathrm{Ad}(Y)) = 0$. Both clauses of N1 depend only on the morphism $\mathrm{ev}_Y$, so the kernel need not exist as an object: $\mathrm{ev}_Y$ is not a monomorphism, and any morphism $x \colon \emptystrand \to Y \otimes Y^*$ with $\mathrm{ev}_Y \circ x = 0$ vanishes.
-- **N2** *(One volume)* Every relation of $Y$, and every syzygy among its relations, is a partial derivative of the volume form: over every residue field of $R$, the chain of the volume form is exact.
+- **N2** *(One volume)* Every relation of $Y$, and every syzygy among its relations, is a partial derivative of the volume form: over every residue field of $R$, the image of $\tau(\eta)$ is not zero and the chain of the volume form is exact.
 - **W2** *(Antisymmetry)* One turn of $Y$ in time is a unit, $T_Y = s \cdot \mathrm{id}_Y$ with $s \in R^{\times}$, and every crossing of two neighbouring strands of $Y^{\otimes k}$ acts on $\pi$ by one scalar $c \in R$ with $(-c)^{k-1} s = 1$. For $k \ge 3$, $1 - c$ is also not a zero divisor.
 - **W3** *(Chirality)* Carrying one strand once around another is not the identity: $\tau(\beta_{Y_{\mathrm f},Y_{\mathrm f}})^2 \neq \mathrm{id}$.
 

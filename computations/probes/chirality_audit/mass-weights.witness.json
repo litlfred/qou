@@ -1,5 +1,4 @@
 {
- "scriptFile": "mass_weights_probe.py",
  "markov_scalars": [
   "q**2",
   "q**(-2)"
@@ -64,5 +63,13 @@
  },
  "scope": "(a) exact, no measured input, nothing wired",
  "q0Anchor": "independent",
- "q0AnchorReason": "symbolic in formal q; never reads the q0 anchor"
+ "q0AnchorReason": "symbolic in formal q; never reads the q0 anchor",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:39:47.004278+00:00",
+ "scriptFile": "mass_weights_probe.py",
+ "scriptHash": "b98158007a93",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

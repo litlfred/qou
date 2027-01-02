@@ -284,6 +284,22 @@
         },
         "reviewed_tree": "175d85d2159ef708ee6ae3e50329f5d475509c77",
         "notes": "Lean em_coupling_projection_statement unchanged: singlet scalar and trace, crossing numbers 9 and 10, cleared relation with a unique solution, ring maps. That the two torus knots of genus 4 set the coupling is stated as an assumption in the block and the proof and is not claimed by Lean."
+      },
+      {
+        "field_hash": {
+          "md": "b2fb30b4e4ec",
+          "ts": "b7d2d40a3abc",
+          "lean": "359c2a0eb3a4",
+          "lean_statement": "36353f752d23"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qou-sw31-verifier",
+          "version": "v1"
+        },
+        "reviewed_tree": "66a987d622a58bef60873a43beec407620e21f50",
+        "evidence": "Read at 8c965b5266b8fc3c433f2618b30eb95255f34575. The page, its proof and em_coupling_projection_statement make the same claims: crossing numbers 9 and 10 (in Lean by the formula for torus knots, which the page cites); [9]_q[10]_q is not zero and is not a unit of R; the cleared relation has exactly one solution in the fraction field, is carried along ring maps, and has exactly one solution wherever [9]_q[10]_q is a unit. Lean takes the fraction field of Z[q, q^-1], the page that of R; the last clause covers the difference. The theorem has no hypotheses and is not vacuous. The numerator q^-1 and the choice of the two knots are assumptions on the page, and Lean claims nothing about either. The paragraph 'What is assumed' is commentary outside the Lean theorem; its algebra is in MathlibExt.CrossingOfAPair. Axioms: propext, Classical.choice, Quot.sound."
       }
     ],
     "voice-branch-jargon": [

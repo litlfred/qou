@@ -151,9 +151,12 @@
  },
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
- "engine": "python",
- "computedAt": "2026-12-22T17:46:31.739304+00:00",
+ "engine": "mpmath",
+ "computedAt": "2027-01-02T09:48:31.890181+00:00",
  "scriptFile": "repulsive_partner_probe.py",
- "scriptHash": "6747fc5f9e5c",
- "commitSha": "cc3b747a5d397ddf3ceb0dd8bc15dbdc48388066"
+ "scriptHash": "eae656e63579",
+ "commitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "scriptCommitSha": "813baff1cb68343bec047a5f48f44c03655458b7",
+ "durationMs": 0,
+ "engineVersion": "mpmath 1.4.1"
 }

@@ -1,4 +1,8 @@
-import Mathlib
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+import Mathlib.Analysis.SpecialFunctions.Log.Deriv
+import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 
 /-!
 # Dilogarithm as the iterated integral over the 2-simplex (analytic core)
@@ -46,8 +50,11 @@ theorem hasSum_log_one_add_div {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
   convert h using 1
   · funext n
     have htne : t ≠ 0 := ht0.ne'
-    rw [pow_succ, neg_pow]
-    field_simp
+    have hn1 : (n : ℝ) + 1 ≠ 0 := by positivity
+    have hpow : (-t) ^ (n + 1) = -((-1) ^ n * t ^ n * t) := by
+      rw [pow_succ, neg_eq_neg_one_mul, mul_pow]; ring
+    rw [hpow, neg_div, neg_mul_neg, div_mul_div_comm,
+      div_eq_div_iff hn1 (mul_ne_zero htne hn1)]
     ring
   · ring
 
@@ -55,9 +62,11 @@ theorem hasSum_log_one_add_div {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
 theorem integral_term (z : ℝ) (n : ℕ) :
     ∫ t in (0:ℝ)..z, (-1) ^ n * t ^ n / (n + 1) = (-1) ^ n * z ^ (n + 1) / (n + 1) ^ 2 := by
   rw [intervalIntegral.integral_div, intervalIntegral.integral_const_mul, integral_pow]
-  have : (n : ℝ) + 1 ≠ 0 := by positivity
-  field_simp
-  simp
+  have hn1 : (n : ℝ) + 1 ≠ 0 := by positivity
+  simp only [zero_pow (Nat.succ_ne_zero n), sub_zero]
+  rw [div_eq_div_iff hn1 (pow_ne_zero 2 hn1)]
+  rw [mul_div_assoc', div_mul_eq_mul_div, div_eq_iff hn1]
+  ring
 
 /-- **Analytic core of `prop:dilogarithm-heisenberg-simplex-integral`**, `HasSum` form:
 for `0 < z < 1` the iterated integral `∫₀ᶻ (1/t) ∫₀ᵗ ds/(1+s) dt` is the sum of the

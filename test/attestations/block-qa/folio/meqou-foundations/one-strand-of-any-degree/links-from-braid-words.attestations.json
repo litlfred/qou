@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "6edb6ba6a3ea405b128eff1a4b8bd9631c03f623",
         "evidence": "Compared 2027-01-01 by a second reader (a fresh agent that did not write the page); its findings on the surrounding prose were then repaired by the author. Regions, values, classes, signs, factors 2, 6, 4 and units 6, 35, 10 agree with links_from_braid_words; region lists rederived from the braids, pairs and coefficients compared with the certificates."
+      },
+      {
+        "field_hash": {
+          "md": "f2af5bf748a7",
+          "ts": "1d6376655bfd",
+          "lean": "5e6c2b7c1d7c",
+          "lean_statement": "36b26e3bb276"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_tree": "bb68abb8f10be5146b44ffb730815053a34df7fe",
+        "evidence": "Exact version: a second reader (a fresh agent that did not write it) compared tables, statement, proof and docstrings with links_from_braid_words, recomputed the listed pairs and coefficients, and tested the equalities in the pre-Bloch groups of Z/n for 19 values of n. Four wordings were repaired after that; the repairs were not read again."
       }
     ]
   }
