@@ -26,7 +26,7 @@ The rules were committed in 87c9b2d796. They are not a blind test, since the out
 | Equal weights | P1: **derived**, if the weight must not change when the copies are exchanged. S2 permits that exchange but does not demand it of every weight. But the same axiom gives every copy the same T, so it speaks against the ticks. |
 | Why W with W* | P2: **not supported** by physics. The model has no gap here: it says that generations are equal copies. |
 | Leptons | P3: one rule is possible, a tick of V. It gives [3][3]_(q^2) for a colour strand, **not [9]**. |
-| Another symmetry | P4: **selected**. A body of nine weak strands gives 9, 10 and the division together. Why this body is open. |
+| Another symmetry | P4: **selected**, and later excluded for quarks by the owner's principle that the coupling does not see inside confined bodies (`2027-01-02-what-the-photon-sees.md`). A body of nine weak strands gives 9, 10 and the division together. Why this body is open. |
 
 ## 3. Equal weights and S2
 
