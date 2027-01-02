@@ -12,9 +12,8 @@
   ],
   "label": "prop:em-coupling-projection",
   "kind": "proposition",
-  "title": "Electromagnetic coupling from the antisymmetric braiding and the torus knots of genus $4$",
+  "title": "The bare electromagnetic coupling and the torus knots of genus $4$",
   "uses": [
-    "papers/meqou-standard-model/blocks/thm-em-spectral-completeness",
     "papers/meqou-geometry-and-mass/blocks/rem-two-strand-singlet-unit-trace",
     "papers/meqou-geometry-and-mass/blocks/prop-torus-knot-generators",
     "papers/meqou-foundations/blocks/cor-vacuum-ring",
