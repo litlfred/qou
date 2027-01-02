@@ -3,6 +3,10 @@ import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.LinearAlgebra.FreeModule.Finite.Basic
 import Mathlib.Data.Fintype.Perm
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.TensorProduct.Basic
+import Mathlib.RingTheory.Flat.Basic
 
 /-!
 # The triangle group `Δ(2,5,5)` on small sets and small spaces
@@ -15,6 +19,8 @@ group of the quotient by `A₅`, and `K` is the surface group, normal of index `
   first homology of Bring's surface under `A₅`.
 * `triangle_index`: `D` has no subgroup of index `2`, `3` or `4`. So an orbit of blocks of tubes that `D`
   permutes has one member or at least five.
+* `triangle_rank_two`: an equivariant map from `K` to any group, with an image that embeds in `ℤ²`, is
+  trivial.
 * `eq_one_of_invariant`: the transfer argument behind the first.
 -/
 
@@ -138,6 +144,77 @@ theorem triangle_small_rank [K.FiniteIndex] {V : Type*} [AddCommGroup V] [Module
     · exact hA _ 5 (by norm_num) (by rw [← map_pow, hb, map_one])
     · exact hA _ 5 (by norm_num) (by rw [← map_pow, hc, map_one])))
   exact MonoidHom.ker_eq_top_iff.1 hker
+
+/-- **Commutative images of rank two.** Let `f : K → B` be equivariant with an image that embeds in `ℤ²`.
+Then `f = 1`. This is `triangle_small_rank` for the rational span of the image. -/
+theorem triangle_rank_two [K.FiniteIndex] {B : Type*} [Group B] (f : K →* B)
+    (i : f.range →* Multiplicative (ℤ × ℤ)) (hi : Function.Injective i)
+    (heq : ∀ d : D, ∃ b : B, ∀ k : K,
+      f ⟨d * k * d⁻¹, Subgroup.Normal.conj_mem inferInstance _ k.2 d⟩ = b * f k * b⁻¹)
+    {a b c : D} (hgen : Subgroup.closure {a, b, c} = ⊤)
+    (ha : a ^ 2 = 1) (hb : b ^ 5 = 1) (hc : c ^ 5 = 1) (habc : a * b * c = 1) : f = 1 := by
+  let A : Submodule ℤ (ℤ × ℤ) := AddSubgroup.toIntSubmodule (MonoidHom.toAdditiveLeft i).range
+  let u : K → A := fun k => ⟨(i ⟨f k, k, rfl⟩).toAdd, Additive.ofMul ⟨f k, k, rfl⟩, rfl⟩
+  have hu : ∀ k l : K, u (k * l) = u k + u l := fun k l => Subtype.ext (by
+    show (i ⟨f (k * l), _⟩).toAdd = (i ⟨f k, _⟩).toAdd + (i ⟨f l, _⟩).toAdd
+    rw [← toAdd_mul, ← map_mul]
+    exact congrArg (fun x => (i x).toAdd) (Subtype.ext (map_mul f k l)))
+  have hu1 : ∀ k : K, u k = 0 → f k = 1 := fun k h => by
+    have h1 : i ⟨f k, k, rfl⟩ = 1 := Multiplicative.toAdd.injective (congrArg Subtype.val h)
+    exact congrArg Subtype.val (hi (h1.trans (map_one i).symm))
+  have hus : ∀ v : A, ∃ k : K, u k = v := by
+    rintro ⟨_, ⟨_, k, rfl⟩, rfl⟩; exact ⟨k, rfl⟩
+  have hu2 : ∀ k l : K, u k = u l → f k = f l := fun k l h => by
+    have h1 : i ⟨f k, k, rfl⟩ = i ⟨f l, l, rfl⟩ :=
+      Multiplicative.toAdd.injective (congrArg Subtype.val h)
+    exact congrArg Subtype.val (hi h1)
+  let V := TensorProduct ℤ ℚ A
+  let F : K →* Multiplicative V :=
+    { toFun := fun k => Multiplicative.ofAdd (TensorProduct.tmul ℤ (1 : ℚ) (u k))
+      map_one' := by
+        have : u 1 = 0 := by simpa using hu 1 1
+        rw [this, TensorProduct.tmul_zero]; rfl
+      map_mul' := fun k l => by rw [hu, TensorProduct.tmul_add]; rfl }
+  have hrank : Module.finrank ℚ V ≤ 3 := by
+    have h1 : Module.finrank ℚ V = Module.finrank ℤ A := Module.finrank_baseChange
+    have h2 : Module.finrank ℤ A ≤ Module.finrank ℤ (ℤ × ℤ) := Submodule.finrank_le A
+    have h3 : Module.finrank ℤ (ℤ × ℤ) = 2 := by simp
+    omega
+  have hspan : Submodule.span ℚ (Set.range fun k => (F k).toAdd) = ⊤ := by
+    refine top_le_iff.1 fun v _ => ?_
+    induction v using TensorProduct.induction_on with
+    | zero => exact Submodule.zero_mem _
+    | add v w hv hw => exact Submodule.add_mem _ (hv trivial) (hw trivial)
+    | tmul r v =>
+      obtain ⟨k, rfl⟩ := hus v
+      have : TensorProduct.tmul ℤ r (u k) = r • (F k).toAdd := by
+        show _ = r • TensorProduct.tmul ℤ (1 : ℚ) (u k)
+        rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
+      rw [this]
+      exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, rfl⟩)
+  have hF : F = 1 := by
+    refine triangle_small_rank hrank F hspan (fun d => ?_) hgen ha hb hc habc
+    obtain ⟨b, hb⟩ := heq d
+    choose r hr using hus
+    let cj : K → K := fun k => ⟨d * k * d⁻¹, Subgroup.Normal.conj_mem inferInstance _ k.2 d⟩
+    have hcj : ∀ k l, u k = u l → u (cj k) = u (cj l) := fun k l h => by
+      have h1 : f (cj k) = f (cj l) := by rw [hb, hb, hu2 k l h]
+      exact Subtype.ext (congrArg (fun x => (i x).toAdd) (Subtype.ext h1))
+    have hcm : ∀ k l, cj (k * l) = cj k * cj l := fun k l => Subtype.ext (by
+      show d * (k * l : D) * d⁻¹ = d * k * d⁻¹ * (d * l * d⁻¹); group)
+    let T : A →+ A := AddMonoidHom.mk' (fun v => u (cj (r v))) fun v w => by
+      rw [← hu, ← hcm]
+      exact hcj _ _ (by rw [hu, hr, hr, hr])
+    refine ⟨T.toIntLinearMap.baseChange ℚ, fun k => ?_⟩
+    show TensorProduct.tmul ℤ (1 : ℚ) (u (cj k)) = TensorProduct.tmul ℤ (1 : ℚ) (u (cj (r (u k))))
+    rw [hcj k (r (u k)) (hr _).symm]
+  ext k
+  refine hu1 k ?_
+  have h1 : TensorProduct.tmul ℤ (1 : ℚ) (u k) = 0 :=
+    congrArg Multiplicative.toAdd (DFunLike.congr_fun hF k)
+  have h2 : Function.Injective fun v : A => TensorProduct.tmul ℤ (1 : ℚ) v :=
+    Module.Flat.tensorProduct_mk_injective ℤ A ℚ
+  exact h2 (h1.trans (TensorProduct.tmul_zero _ _).symm)
 
 omit [K.Normal] in
 /-- **No small orbits.** A subgroup of index two, three or four does not exist: elements of order five

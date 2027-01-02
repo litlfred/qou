@@ -5,8 +5,7 @@ import QOU.Core.Basic
 # QOU.BraidKnot.ConfinementCategory
 
 The category `Conf` has confined particles as objects and
-{unfolding, folding, dressing} as morphisms. The Markov trace
-extends to a functor `tr_M : Conf → ℂ(q)`.
+{unfolding, folding, dressing} as morphisms.
 
 **Implementation.**  The previous version declared
 `ConfinedParticleTy`, `ConfId`, and `ConfComp` as `opaque`, which

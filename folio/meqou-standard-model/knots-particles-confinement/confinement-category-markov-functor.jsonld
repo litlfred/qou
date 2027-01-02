@@ -12,14 +12,15 @@
   ],
   "label": "rem:confinement-category-markov-functor",
   "kind": "remark",
-  "title": "Functoriality of the Markov trace on $\\mathbf{Conf}$",
+  "title": "The Markov trace under folding, unfolding and dressing",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-confinement-category"
+    "papers/meqou-standard-model/blocks/def-confinement-category",
+    "papers/meqou-standard-model/blocks/def-confined-particle",
+    "papers/meqou-foundations/blocks/rem-markov-trace-inductive-limit"
   ],
   "interprets": "papers/meqou-standard-model/blocks/def-confinement-category",
   "tags": [
     "markov-trace",
-    "functor",
     "confinement",
     "category"
   ],

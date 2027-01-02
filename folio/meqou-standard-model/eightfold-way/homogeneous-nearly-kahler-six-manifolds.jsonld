@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-homogeneous-nearly-kahler-six-manifolds",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:homogeneous-nearly-kahler-six-manifolds",
+  "kind": "proposition",
+  "title": "The homogeneous nearly Kähler six-manifolds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-pairs-of-dimension-six",
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models",
+    "papers/meqou-standard-model/blocks/prop-nearly-kahler-local-to-global"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-homogeneous-nearly-kahler-six-manifolds"
+  ],
+  "cites": [
+    "references/butruille2010",
+    "references/butruille2005",
+    "references/nagy2002"
+  ],
+  "tags": [
+    "nearly-kahler",
+    "homogeneous-space",
+    "six-sphere",
+    "lie-algebra",
+    "g2",
+    "classification"
+  ],
+  "leanRef": "qou:QOU.Eightfold.ButruilleNK.butruilleThm1_fourModels",
+  "text": "homogeneous-nearly-kahler-six-manifolds.md",
+  "provenance": "authored"
+}

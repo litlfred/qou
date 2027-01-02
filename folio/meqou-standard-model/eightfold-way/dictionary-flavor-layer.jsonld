@@ -19,7 +19,8 @@
     "papers/meqou-standard-model/blocks/rem-flavor-charge-assignments",
     "papers/meqou-standard-model/blocks/prop-meson-octet-decomposition",
     "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
-    "papers/meqou-standard-model/blocks/prop-color-su3-from-g2"
+    "papers/meqou-standard-model/blocks/prop-color-su3-from-g2",
+    "papers/meqou-standard-model/blocks/prop-four-homogeneous-nearly-kahler-models"
   ],
   "interprets": "papers/meqou-foundations/blocks/prop-three-fold-quantum-schur-weyl-channels",
   "leanRef": "qou:QOU.Eightfold.HyperbolicMesonClaspAndDiquarkSplit.framedMesonClaspDatum_injective",

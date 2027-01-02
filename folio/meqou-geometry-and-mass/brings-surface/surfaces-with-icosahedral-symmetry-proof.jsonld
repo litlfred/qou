@@ -1,0 +1,22 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-geometry-and-mass/blocks/prf-surfaces-with-icosahedral-symmetry",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:surfaces-with-icosahedral-symmetry",
+  "kind": "proof",
+  "title": "Proof: Surfaces with icosahedral symmetry",
+  "uses": [
+    "papers/meqou-geometry-and-mass/blocks/prop-surfaces-with-icosahedral-symmetry"
+  ],
+  "leanRef": "qou:QOU.BringsSurface.A5LeastHyperbolicChi.chi_le_neg_six_of_A5_map",
+  "text": "surfaces-with-icosahedral-symmetry-proof.md",
+  "provenance": "authored"
+}

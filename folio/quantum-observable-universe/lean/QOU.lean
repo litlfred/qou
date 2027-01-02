@@ -795,6 +795,7 @@ import CompactQuantumMetrics.OqSU2Casimir
 import CompactQuantumMetrics.OqSU2CompactQuantumGroup
 import CompactQuantumMetrics.OqSU2ComoduleHaar
 import CompactQuantumMetrics.OqSU2ComoduleThermal
+import CompactQuantumMetrics.MaurerCartanInstanton
 import CompactQuantumMetrics.OqSU2ThermalField
 import CompactQuantumMetrics.OqSU2Comodules
 import CompactQuantumMetrics.OqSU2ConjugateStar
@@ -3416,6 +3417,8 @@ import QOU.BringsSurface.BringA5Action
 import QOU.BringsSurface.BringCodeLogicalDimension
 import QOU.BringsSurface.BringFigureEightBridge
 import QOU.BringsSurface.BringBraidLabellings
+import QOU.BringsSurface.TriangleSubgroups
+import QOU.BringsSurface.ThirtyStrands
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
@@ -4757,6 +4760,7 @@ import QOU.Electromagnetism.CouplingShift
 import QOU.Electromagnetism.FieldEnergyForm
 import QOU.Electromagnetism.GearsThatLineUp
 import QOU.Electromagnetism.GenusFourKnotsEMCoupling
+import QOU.Electromagnetism.GenusFourRibbon
 import QOU.Electromagnetism.ForwardMotion
 import QOU.Electromagnetism.HolonomyInTraces
 import QOU.Electromagnetism.InducedLineStrength
@@ -5842,6 +5846,7 @@ import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.ShellSkewnessIndependence
 import QOU.Nuclear.SmallestMissingPremises
+import QOU.Nuclear.OneNucleonOperatorCandidates
 import QOU.Nuclear.StarHomogenisationPairChoice
 import QOU.Nuclear.SymmetrisedBondSum
 import QOU.Nuclear.StackingFourStates
@@ -7158,6 +7163,7 @@ import QOU.Electromagnetism.ChargeSymmetry
 import QOU.Electromagnetism.ChargePartOfATurn
 import QOU.Electromagnetism.MatterTermNotIntegerFormula
 import QOU.Electromagnetism.TwoDiracOperators
+import QOU.Electromagnetism.DualNetworks
 import QOU.Electromagnetism.DurationOfMeeting
 import QOU.Electromagnetism.StrengthAtALength
 import QOU.Electromagnetism.BohrOrbitAndClock
@@ -16381,6 +16387,7 @@ import QOU.Transcendental.Observations.SpectralMeasure.MemClosureRange
 import QOU.Transcendental.Observations.SpectralMeasure.NormCfcSq
 import QOU.Transcendental.Observations.SpectralMeasure.TendstoAtom
 import QOU.Transcendental.Observations.StarPlaquetteCoulomb
+import QOU.Transcendental.Observations.StarPlaquetteResistance
 import QOU.Transcendental.Observations.StaticStarGreen
 import QOU.Transcendental.Observations.SurrealCountableCuts
 import QOU.Transcendental.Observations.UehlingContactIntegral
@@ -19192,3 +19199,4 @@ import QOU.Nuclear.NucleonSplitSignEveryItem
 import QOU.Nuclear.TwoWeightPairSumEveryItem
 import QOU.Nuclear.TwoWeightSu4Casimir
 import QOU.Observations.BohrKineticEveryItem
+import QOU.StandardModel.NeutrinoOctantSign
