@@ -5,15 +5,13 @@ export default chapter({
   label: "chap:confinement-phases",
   sections: [
     section({
-      title: "The set of values, and its boundary",
+      title: "The set of values",
       label: "sec:confinement-phases",
       blocks: [
         "confinement-phases-intro",
         "confinement-phase-stratification",
         "confinement-phase-stratification-proof",
         "confinement-phase-stratification-interpretation",
-        "confinement-phase-boundaries",
-        "phase-scoped-applicability",
       ],
     }),
   ],
