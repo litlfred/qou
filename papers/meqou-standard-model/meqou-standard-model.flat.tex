@@ -348,7 +348,7 @@
 
 \title{Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -367,7 +367,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Models and Empirics of Quantum Observable Universes, Volume 2: The Standard Model and Matter}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
 \end{center}
 
 \vspace{0.8em}
@@ -6750,6 +6750,35 @@ The fold is still a genuine symmetry of the Hecke algebra: its fixed subgroup in
 \textbf{Item 3.} The word $\sigma_0\sigma_1\sigma_0$ is a palindrome, so $T$ fixes it. Then $\theta$ gives $\sigma_1\sigma_0\sigma_1$, and $C$ inverts each letter, giving $\sigma_1^{-1}\sigma_0^{-1}\sigma_1^{-1}$. The inverse letters satisfy the braid relation too, so this is $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1} =\allowbreak{} e^+\allowbreak{}$. With $P$ in the middle instead, $P(e^-\allowbreak{}) =\allowbreak{} (-\sigma_0)(-\sigma_1)(-\sigma_0) =\allowbreak{} -e^-\allowbreak{}$, and $C$ inverts each letter and keeps the sign, giving $-e^+$. The coordinate of $e^+$ on $\sigma_0\sigma_1\sigma_0$ is also $1$, so $e^+ = -e^+$ would again give $2 = 0$. The two composites therefore differ on $e^-$.
 
 Item 1 is the general reason, and items 2 and 3 show it on the electron. The Lean proof does not assume a fold exists. Items 1 and 2 hold for every algebra map with the stated values on the letters, and the fold is one such map by the half-twist proposition. Item 3 is a computation on the two words that result; $C$, $\theta$ and $T$ are applied to the word $e^-$ one at a time, since the composite of an algebra map with the anti-map $T$ is not an algebra map.
+\end{proof}
+
+\begin{proposition}[{The diagram fold does not separate matter from antimatter}]
+  \label{prop:fold-does-not-separate-antimatter}
+  \blockannot[compiled]{prop:fold-does-not-separate-antimatter}{QOU.BraidsAndKnots.FoldMatter.fold_matter}{meqou-standard-model/knots-particles-confinement/fold-does-not-separate-antimatter.md}
+  \uses{meqou-foundations:prop:hecke-diagram-fold-half-twist, def:electron-knot, def:positron-knot, def:borromean-baryon}
+Let $K$ be a commutative ring, $q \in K$ a unit, $h = q - q^{-1}$, and $H_3(q)$ the Hecke algebra over $K$ with generators $\sigma_0, \sigma_1$, the braid relation and $\sigma_i^2 = h\sigma_i + 1$. Let $\theta$ be the diagram fold, the algebra map that exchanges $\sigma_0$ and $\sigma_1$. Then:
+
+\begin{enumerate}
+  \item $\theta$ fixes the word $\sigma_0\sigma_1\sigma_0$, which the \hyperref[def:electron-knot]{electron} and the \hyperref[def:positron-knot]{positron} share, and its inverse $\sigma_0^{-1}\sigma_1^{-1}\sigma_0^{-1}$, the word of the positron's mirror picture.
+  \item $\theta$ sends the word $\beta = (\sigma_0\sigma_1^{-1})^3$ of the \hyperref[def:borromean-baryon]{Borromean baryon} to its inverse, and
+$\beta -\allowbreak{} \theta(\beta) =\allowbreak{} h^2(h^2 +\allowbreak{} 2)\,\bigl(\sigma_0\sigma_1 -\allowbreak{} \sigma_1\sigma_0 -\allowbreak{} h(\sigma_0 -\allowbreak{} \sigma_1)\bigr).$
+  \item $\theta(\beta) = \beta$ exactly when $h^2(h^2 + 2) = 0$. So for real $q$ the fold moves $\beta$ whenever $q^2 \neq 1$.
+\end{enumerate}
+
+So the fold does not tell matter from antimatter: the elements it fixes include the word of the electron and the words of the positron, and leave out the word of the proton.
+\end{proposition}
+
+\begin{proof}[{Proof that the diagram fold does not separate matter from antimatter}]
+  \label{prf:fold-does-not-separate-antimatter}
+  \blockannot[drafted]{prf:fold-does-not-separate-antimatter}{}{meqou-standard-model/knots-particles-confinement/fold-does-not-separate-antimatter-proof.md}
+  \uses{prop:fold-does-not-separate-antimatter, meqou-foundations:prop:hecke-diagram-fold-half-twist}
+Write $a = \sigma_0$ and $b = \sigma_1$. The quadratic relation reads $a(a - h) = 1$, so $a^{-1} = a - h$ and $b^{-1} = b - h$; hence $\theta$ exchanges the inverses as well.
+
+\emph{Item 1.} The fold turns $aba$ into $bab$, and the braid relation says that these are equal. The second word is the inverse of the first, and an algebra map that fixes a unit fixes its inverse. The reason is visible in the diagram: the electron word is the half twist, and the fold is conjugation by the half twist, which commutes with itself and with its inverse.
+
+\emph{Item 2.} The fold turns $ab^{-1}$ into $ba^{-1} = (ab^{-1})^{-1}$, so it turns the cube into the inverse of the cube. Put $a^{-1} = a - h$ and $b^{-1} = b - h$ in $\beta -\allowbreak{} \beta^{-1} =\allowbreak{} (ab^{-1})^3 -\allowbreak{} (ba^{-1})^3$ and expand. The quadratic relation removes every repeated letter and the braid relation replaces $bab$ by $aba$, which leaves a combination of $1, a, b, ab, ba, aba$. Do this over $\mathbb{Z}[h]$. The coefficients of $1$ and of $aba$ cancel, because these two elements are fixed by $\theta$ and the difference changes sign under $\theta$. What is left is a combination of $ab - ba$ and $a - b$, and its coefficients are $h^2(h^2+2)$ and $-h^3(h^2+2)$.
+
+\emph{Item 3.} The elements $1, a, b, ab, ba, aba$ form a basis of $H_3(q)$ over $K$, the standard basis indexed by the six permutations of three strands. The coefficient of $ab$ in $\beta - \theta(\beta)$ is $h^2(h^2+2)$, by item 2. So if $\theta(\beta) = \beta$, this coefficient is zero. Conversely, if it is zero, the whole difference is zero, because item 2 writes it as a multiple of $h^2(h^2+2)$. Over $\mathbb{R}$ the factor $h^2 + 2$ is positive, and $h = 0$ only for $q^2 = 1$.
 \end{proof}
 
 \phantomsection\label{rem:frobenius-lepton-meson-bridge-interpretation}\phantomsection\label{rem:hoefsmit-binding-amplitude-pion-reading}\phantomsection\label{rem:meson-qcg-fusion-identity-mass-reading}\phantomsection\label{rem:meson-em-sinh-ratio-reading}\phantomsection\label{rem:figure-eight-muon-anchor-reading}\section{Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content}
@@ -24193,7 +24222,7 @@ This section uses \emph{The Mass Endomorphism} and \hyperref[chap:mass-theory]{\
 
 With the figure-eight and Borromean cases of the volume conjecture proved, the next question is how far the passage through $\tau_{\mathrm{arch}}$ extends and what lies at higher polylogarithmic depth. The central result is \hyperref[prop:vol-through-tau]{the factorisation of $\mathrm{Vol}(K)$ through the fibre functor}, proved for braid closures conditional on the \hyperref[conj:kashaev-volume-conjecture]{Kashaev–Murakami–Murakami conjecture} and a stated computation rule. The \hyperref[rem:vol-through-tau-exclusivity]{exclusivity remark} records, without proof, the reading of $\tau$ as the only archimedean route, and the \hyperref[rem:dilog-saddle-regime]{dilogarithm saddle} at $\theta = \pi/3$ with the \hyperref[rem:figure-8-archimedean-illustration]{figure-eight illustration} make the depth-two case concrete.
 
-Higher depth is conjectural. The \hyperref[conj:gb-depth-period-correspondence]{depth–period correspondence} matches Gröbner-Shirshov filtration depth with iterated-integral depth; the \hyperref[rem:cl3-zeta5-geometric-realization]{depth-three value} $\mathrm{Cl}_3(2\pi/5)$ on Bring's curve and the \hyperref[rem:bring-figure-eight-depth-2-witness]{depth-two figure-eight witness} support it numerically and do not prove it. The exact algebraic input is the \hyperref[prop:crossed-module-euler-characteristic]{Borromean quaternion $h^2$ trace}, proved equal to $-12$. The \hyperref[rem:geom-bridge-status]{status remark} then marks which links of the algebraic, geometric and boundary chain are proved. The full quaternion and Markov traces of the braid are then compared: \hyperref[prop:borromean-trace-convolution]{exactly one convolution in $h$ carries one to the other, and its kernel is infinite}. The section closes with a comparison of the integer $A$ with the quantum integer $[A]_q$, \hyperref[prop:quantum-integer-excess]{which is larger for $q > 1$ and $A \geq 2$}.
+The values of logarithms and polylogarithms at algebraic numbers are \hyperref[prop:polylog-weight-filtration]{filtered by weight}. The filtration grows at the first step by Lindemann's theorem and \hyperref[prop:polylog-weight-second-step]{at the second by a theorem of Roy}. That it \hyperref[conj:gb-depth-period-correspondence]{grows at every later step} is a conjecture. The \hyperref[def:depth-dictionary]{depth dictionary} sorts the quantum polylogarithms of the model by the same index. The \hyperref[rem:cl3-zeta5-geometric-realization]{depth-three value} $\mathrm{Cl}_3(2\pi/5)$ on Bring's curve and the \hyperref[rem:bring-figure-eight-depth-2-witness]{depth-two figure-eight witness} are examples of weight three and two, checked numerically. The exact algebraic input is the \hyperref[prop:crossed-module-euler-characteristic]{Borromean quaternion $h^2$ trace}, proved equal to $-12$. The \hyperref[rem:geom-bridge-status]{status remark} then marks which links of the algebraic, geometric and boundary chain are proved. The full quaternion and Markov traces of the braid are then compared: \hyperref[prop:borromean-trace-convolution]{exactly one convolution in $h$ carries one to the other, and its kernel is infinite}. The section closes with a comparison of the integer $A$ with the quantum integer $[A]_q$, \hyperref[prop:quantum-integer-excess]{which is larger for $q > 1$ and $A \geq 2$}.
 
 \begin{proposition}[{$\mathrm{Vol}(K)$ factors strictly through the fibre functor $\tau$}]
   \label{prop:vol-through-tau}
@@ -24241,154 +24270,127 @@ the Kashaev limit of $K_\beta$. This is where the restriction to braids enters: 
 The argument uses the volume conjecture only for the knot $K_\beta$ in question. For the Borromean rings it \hyperref[thm:volume-conjecture-well-posed]{is a theorem}, and the volume is $8G$, so there the conclusion holds with only the computation rule assumed.
 \end{proof}
 
-\phantomsection\label{rem:vol-through-tau-exclusivity}\phantomsection\label{rem:dilog-saddle-regime}\phantomsection\label{rem:figure-8-archimedean-illustration}\begin{conjecture}[{GS-depth $\leftrightarrow$ Goncharov period-depth correspondence}]
+\phantomsection\label{rem:vol-through-tau-exclusivity}\phantomsection\label{rem:dilog-saddle-regime}\phantomsection\label{rem:figure-8-archimedean-illustration}\begin{proposition}[{The filtration by weight of the values of logarithms and polylogarithms}]
+  \label{prop:polylog-weight-filtration}
+  \blockannot[drafted]{prop:polylog-weight-filtration}{PolylogWeight.weight_of_values}{meqou-standard-model/mass-archimedean-realisation/polylog-weight-filtration.md}
+Call $\lambda \in \mathbb{C}$ a logarithm of an algebraic number if $e^\lambda$ is algebraic. Give these numbers the weight $1$. For $k \geq 2$ give the
+weight $k$ to the numbers $\mathrm{Li}_k(\alpha)$ with $\alpha$ algebraic and $\vert \alpha\vert  \leq 1$. Let $\mathcal{P}_n \subset \mathbb{C}$ be the span over
+$\overline{\mathbb{Q}}$ of the products of such numbers of total weight at most $n$, with the empty product $1$ of weight $0$. Then:
+
+\begin{enumerate}
+  \item $\mathcal{P}_0 =\allowbreak{} \overline{\mathbb{Q}}$, $\;\mathcal{P}_m \subseteq \mathcal{P}_n$ for $m \leq n$, and $\mathcal{P}_m \cdot \mathcal{P}_n \subseteq \mathcal{P}_{m+n}$.
+  \item $\mathrm{Li}_k(\alpha) \in \mathcal{P}_k$ for every $k \geq 1$ and every algebraic $\alpha$ with $\vert \alpha\vert  < 1$, and also with $\vert \alpha\vert  = 1$ if $k \geq 2$.
+  \item Every logarithm $\lambda \neq 0$ of an algebraic number is in $\mathcal{P}_1$ and not in $\mathcal{P}_0$. So $\mathcal{P}_0 \neq \mathcal{P}_1$.
+  \item $e^\alpha \notin \mathcal{P}_0$ for every algebraic $\alpha \neq 0$.
+\end{enumerate}
+
+Item 4 is the reason why the exponential function is not part of the filtration. At algebraic points it takes transcendental
+values, so it cannot have weight $0$.
+\end{proposition}
+
+\begin{proof}[{Proof: The weights add, and Lindemann separates the first step}]
+  \label{prf:polylog-weight-filtration}
+  \blockannot[drafted]{prf:polylog-weight-filtration}{}{meqou-standard-model/mass-archimedean-realisation/polylog-weight-filtration-proof.md}
+  \uses{prop:polylog-weight-filtration}
+\textbf{Item 1.} In weight $0$ there is only the empty product, so $\mathcal{P}_0 =\allowbreak{} \overline{\mathbb{Q}} \cdot 1$. A product of total weight at most $m$ has
+total weight at most $n$ for $m \leq n$. The product of two products of weights at most $m$ and $n$ is again such a product, of weight at
+most $m + n$, and multiplication is bilinear over $\overline{\mathbb{Q}}$.
+
+\textbf{Item 2.} For $k \geq 2$ the number $\mathrm{Li}_k(\alpha)$ is by definition one of the numbers of weight $k$. For $k = 1$ and
+$\vert \alpha\vert  < 1$ we have $\mathrm{Li}_1(\alpha) =\allowbreak{} -\ln(1 -\allowbreak{} \alpha)$, and $e^{\mathrm{Li}_1(\alpha)} =\allowbreak{} 1/(1 -\allowbreak{} \alpha)$ is algebraic. So
+$\mathrm{Li}_1(\alpha)$ is a logarithm of an algebraic number.
+
+\textbf{Items 3 and 4.} Both are the theorem of Hermite and Lindemann \cite{lindemann1882}: if $\alpha \neq 0$ is algebraic, then $e^\alpha$ is
+transcendental. This is item 4. For item 3 let $\lambda \neq 0$ with $e^\lambda$ algebraic. If $\lambda$ were in $\mathcal{P}_0$, it would be algebraic,
+and then $e^\lambda$ would be transcendental.
+\end{proof}
+
+\begin{proposition}[{The filtration by weight grows at the second step}]
+  \label{prop:polylog-weight-second-step}
+  \blockannot[drafted]{prop:polylog-weight-second-step}{PolylogWeight.exists_weight_two}{meqou-standard-model/mass-archimedean-realisation/polylog-weight-second-step.md}
+  \uses{prop:polylog-weight-filtration}
+In the \hyperref[prop:polylog-weight-filtration]{filtration by weight}, $\mathcal{P}_1 \neq \mathcal{P}_2$. More precisely, $(\ln 2)^2$ or $(\ln 2)^3$ is not in $\mathcal{P}_1$,
+and if $(\ln 2)^2 \in \mathcal{P}_1$, then $(\ln 2)^3 \in \mathcal{P}_2$.
+
+The space $\mathcal{P}_1$ consists of the linear combinations, with algebraic coefficients, of $1$ and of logarithms of algebraic numbers. The
+proposition uses a theorem of Roy about this space, the strong six exponentials theorem \cite{roy1992}. It does not say which of the two
+powers is outside $\mathcal{P}_1$. Schanuel's conjecture predicts that both are.
+\end{proposition}
+
+\begin{proof}[{Proof: A matrix of rank one made from powers of one logarithm}]
+  \label{prf:polylog-weight-second-step}
+  \blockannot[drafted]{prf:polylog-weight-second-step}{}{meqou-standard-model/mass-archimedean-realisation/polylog-weight-second-step-proof.md}
+  \uses{prop:polylog-weight-second-step, prop:polylog-weight-filtration}
+Roy's theorem says: let $M$ be a $2 \times 3$ matrix with entries in $\mathcal{P}_1$. If its two rows are linearly independent over
+$\overline{\mathbb{Q}}$ and its three columns are too, then $M$ has rank $2$ \cite{roy1992}. We use a matrix of rank $1$.
+
+Put $\lambda = \ln 2$. It is transcendental \hyperref[prop:polylog-weight-filtration]{by item 3}, since $e^\lambda = 2$. So $1, \lambda, \lambda^2, \lambda^3$ are linearly
+independent over $\overline{\mathbb{Q}}$. The matrix
+\[
+  \begin{pmatrix} 1 & \lambda & \lambda^2 \\ \lambda & \lambda^2 & \lambda^3 \end{pmatrix}
+\]
+has rank $1$, because the second row is $\lambda$ times the first. Its rows are independent over $\overline{\mathbb{Q}}$, and so are its columns. By Roy's
+theorem not all entries are in $\mathcal{P}_1$. The entries $1$ and $\lambda$ are, so $\lambda^2 \notin \mathcal{P}_1$ or $\lambda^3 \notin \mathcal{P}_1$.
+
+In the first case $\lambda^2 = \lambda \cdot \lambda$ is an element of $\mathcal{P}_2$ outside $\mathcal{P}_1$. In the second case we may suppose
+$\lambda^2 \in \mathcal{P}_1$. Then $\lambda^3 = \lambda \cdot \lambda^2$ is a product of two elements of $\mathcal{P}_1$, so it is in $\mathcal{P}_2$, and it is outside $\mathcal{P}_1$.
+\end{proof}
+
+\begin{conjecture}[{The filtration of values by weight grows at every step}]
   \label{conj:gb-depth-period-correspondence}
-  \blockannot[spec]{conj:gb-depth-period-correspondence}{QOU.AlgebraicSubstrate.GBDepthPeriodCorrespondence.GBDepthPeriodCorrespondence}{meqou-standard-model/mass-archimedean-realisation/gb-depth-period-correspondence.md}
-  \uses{meqou-geometry-and-mass:prop:bmw-section-infinite-curvature-rank, meqou-foundations:prop:q-dilogarithm-exists, meqou-foundations:prop:categorical-laplace-unique, meqou-foundations:prop:categorical-laplace-dual, meqou-foundations:def:q-resolvent, meqou-geometry-and-mass:lem:nonarchimedean-reeb-squeeze, rem:figure-8-archimedean-illustration, meqou-annexes:rem:algebraic-core-survives}
-\emph{Let $\mathcal{H}_q$ be the aether convolution Hopf algebra
-(Frobenius–Hopf aether) and let
-$G(\mathcal{H}_q)$ be its sub-Hopf-algebra of grouplikes. Filter
-$G(\mathcal{H}_q)$ by \textbf{iterated-integral depth}:}
-\[
-  G^{(0)} \;\subseteq\; G^{(1)} \;\subseteq\; G^{(2)} \;\subseteq\; \cdots,
-  \qquad
-  G^{(n)} \;:=\; \langle\, \exp_q,\, \log_q,\, \mathrm{Li}_2^q,\, \ldots,\, \mathrm{Li}_n^q \,\rangle.
-\]
+  \blockannot[drafted]{conj:gb-depth-period-correspondence}{PolylogWeight.GrowsAtEveryStep}{meqou-standard-model/mass-archimedean-realisation/gb-depth-period-correspondence.md}
+  \uses{prop:polylog-weight-filtration, prop:polylog-weight-second-step}
+\emph{Let $\mathcal{P}_n$ be the \hyperref[prop:polylog-weight-filtration]{filtration by weight} of the values of logarithms and polylogarithms at
+algebraic numbers. For every $n \geq 3$ there is a number in $\mathcal{P}_n$ that is not in $\mathcal{P}_{n-1}$.}
 
-\emph{Let $\tau_{\mathrm{arch}}$ be the archimedean realization functor
-(\hyperref[def:archimedean-realization-functor]{archimedean realization}) and
-let $\mathcal{P}_\bullet \subset \mathbb{R}$ be Goncharov's period
-filtration on the algebra of (real) periods. Then:}
-\[
-  \boxed{\;\tau_{\mathrm{arch}}\!\left( G^{(n)}(\mathcal{H}_q) \right)
-         \;\subseteq\; \mathcal{P}_n,\;}
-\]
+For $n = 1$ this is \hyperref[prop:polylog-weight-filtration]{the theorem of Lindemann}, and for $n = 2$ it
+\hyperref[prop:polylog-weight-second-step]{follows from a theorem of Roy}. For $n \geq 3$ it is open. The period conjecture
+\cite{kontsevich-zagier2001} predicts it, because it makes the weight a grading. The transcendence of a
+single value is not enough: $\pi^3$ is transcendental, and this does not show that it is outside $\mathcal{P}_2$.
 
-\emph{and the inclusion is sharp at every depth: for each $n \geq 1$
-there exists a grouplike $g \in G^{(n)} \setminus G^{(n-1)}$ whose
-$\tau_{\mathrm{arch}}$-image generates a non-trivial class in
-$\mathcal{P}_n / \mathcal{P}_{n-1}$.}
+The conjecture is about values alone. How the paper sorts the quantum functions of the model by the same index is the
+\hyperref[def:depth-dictionary]{depth dictionary}.
+\end{conjecture}
 
-The depth filtration on periods used here is the one induced from the
-depth filtration $D$ of the motivic fundamental group of
-$\mathbb{P}^1 \setminus \{0, \infty, \mu_N\}$, where $D^1$ is the kernel
-of $\pi_1(X) \to \pi_1(\mathbb{G}_m)$ and $D^n$ is its lower central series
-\cite{deligne-goncharov2005} (§6.1). The grading by $D$-degree exists only
-in the $\omega$-realisation (§6.2 of the same reference).
-
-\textbf{Stratification dictionary}
+\begin{definition}[{The depth dictionary: quantum polylogarithms and weights of values}]
+  \label{def:depth-dictionary}
+  \blockannot[drafted]{def:depth-dictionary}{QOU.DepthDictionary}{meqou-standard-model/mass-archimedean-realisation/depth-dictionary.md}
+  \uses{prop:polylog-weight-filtration, prop:polylog-weight-second-step, conj:gb-depth-period-correspondence, rem:figure-8-archimedean-illustration}
+Give the quantum logarithm $\log_q$ the weight $1$ and the quantum polylogarithm $\mathrm{Li}_k^q$, for $k \geq 2$, the weight $k$. Let
+$G^{(n)}$ be the span, over the scalars, of the products of these functions of total weight at most $n$. So $G^{(0)}$ consists of the
+scalars, and a product of elements of $G^{(m)}$ and $G^{(n)}$ is in $G^{(m+n)}$. The \emph{depth dictionary}, also called the
+\emph{depth correspondence}, compares a product in $G^{(n)}$ with the product of the classical values of its factors at algebraic arguments. This value
+lies in the step $\mathcal{P}_n$ of the \hyperref[prop:polylog-weight-filtration]{filtration by weight}.
 
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.235\linewidth}>{\raggedright\arraybackslash}p{0.599\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.423\linewidth}>{\raggedright\arraybackslash}p{0.423\linewidth}}
 \toprule
-Depth $n$ & Grouplike at depth $n$ & Goncharov class \\
+Step $n$ & Model side & Values \\
 \midrule
-0 & $\exp_q$, scalars & algebraic numbers \\
-1 & $\log_q$ & $\log\alpha$, $\alpha \in \overline{\mathbb{Q}}$ (Baker class) \\
-2 & $\mathrm{Li}_2^q$ & hyperbolic 3-mfld volumes (Bloch–Wigner regulator) \\
-$n$ & $\mathrm{Li}_n^q$ & weight-$n$ classical polylogs; all weight-$n$ multiple polylogs only for $n \leq 3$ \\
+0 & scalars & algebraic numbers \\
+1 & $\log_q$ & $\log\alpha$, $\alpha \in \overline{\mathbb{Q}}$ \\
+2 & $\mathrm{Li}_2^q$, $\log_q \cdot \log_q$ & $\mathrm{Li}_2(\alpha)$ and products of two logarithms; volumes of hyperbolic 3-manifolds \\
+$n$ & $\mathrm{Li}_n^q$ and products of total weight $n$ & $\mathrm{Li}_n(\alpha)$ and products of total weight $n$; all multiple polylogarithms of weight $n$ only for $n \leq 3$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
-The index $n$ in this table is the weight of the period, not its depth in the
-filtration $D$ above: $\mathrm{Li}_n$ has weight $n$ and depth $1$. The last row
-is exhaustive only up to weight $3$. Every multiple polylogarithm of weight $2$
-is a combination of $\mathrm{Li}_2$ values and products of logarithms, for
-example $\mathrm{Li}_{1,1}$ in terms of $\mathrm{Li}_2$; in weight $3$,
-$\mathrm{Li}_{2,1}$ and $\mathrm{Li}_{1,1,1}$ reduce to $\mathrm{Li}_3$ modulo
-products \cite[§1.1, §3.1, Prop. 1]{gangl2016-weight4} \cite[p. 309]{lewin1981}
-\cite{goncharov1995}. In weight $4$ this stops: not every multiple
-polylogarithm reduces to $\mathrm{Li}_4$, and a depth-$2$ function such as
-$\mathrm{Li}_{3,1}$ is needed \cite[§3.3]{gangl2016-weight4}. So for
-$n \geq 4$ the grouplikes $\mathrm{Li}_k^q$, $k \leq n$, can reach at most the
-part of the weight-$n$ periods spanned by classical polylogarithms and their
-products.
+The quantum exponential is not in the table, because the values of $\exp$ at algebraic numbers
+\hyperref[prop:polylog-weight-filtration]{are not in $\mathcal{P}_0$}. The dictionary is a way of
+sorting values, and it makes no prediction. That a value of step $n$ is not already in step $n - 1$ is a separate question of transcendence. It is
+settled for some value \hyperref[prop:polylog-weight-filtration]{at $n = 1$} and \hyperref[prop:polylog-weight-second-step]{at $n = 2$}, and it is
+\hyperref[conj:gb-depth-period-correspondence]{a conjecture for $n \geq 3$}.
 
-\textbf{What is known.} For $n = 1$ the number-theoretic input of sharpness is classical: $\log 2$ is transcendental by Lindemann, and
-Baker's theorem gives the independence over $\overline{\mathbb{Q}}$ of logarithms of algebraic numbers that are
-independent over $\mathbb{Q}$. For $n \ge 2$ sharpness is open. Not even the irrationality of most of the values is
-known.
+The index $n$ is the weight. Where other pages call it the depth, they mean this index. It is not the depth in the sense of Deligne and Goncharov,
+for which $\mathrm{Li}_n$ has depth $1$ \cite[§6.1]{deligne-goncharov2005}. Every multiple polylogarithm of weight $2$ is a combination of
+$\mathrm{Li}_2$ values and products of logarithms. In weight $3$, $\mathrm{Li}_{2,1}$ and $\mathrm{Li}_{1,1,1}$ reduce to $\mathrm{Li}_3$ modulo products
+\cite[§1.1, §3.1, Prop. 1]{gangl2016-weight4} \cite[p. 309]{lewin1981} \cite{goncharov1995}. In weight $4$ this stops, and a function
+such as $\mathrm{Li}_{3,1}$ is needed \cite[§3.3]{gangl2016-weight4}. So for $n \geq 4$ the space $\mathcal{P}_n$ holds only the part of the periods
+of weight $n$ that comes from classical polylogarithms.
 
-\textbf{An open point in the inclusion.} The filtration contains $\exp_q$. Its classical values at algebraic numbers
-other than $0$ are transcendental, and $e$ is not expected to be a period. So the inclusion can hold only if
-$\tau_{\mathrm{arch}}$ does not produce such values from $\exp_q$, and this has to be part of the definition.
-
-\textbf{Structural content of the statement}
-
-The classical Mikusiński operational calculus on $C[0,\infty)$ takes
-$f * g \mapsto\allowbreak{} \tilde f \cdot \tilde g$ under Laplace, turning ODEs
-into algebra. The categorical analog already in this paper (Uniqueness of the categorical Laplace transform,
-\texttt{q-\allowbreak{}resolvent}) does exactly this for $\mathcal{H}_q$.
-An algebraic identity over $\mathbb{Z}[q^{\pm 1}]$ holds in every realisation. A further question, not part of the
-conjecture, is which relations among the real values come from relations in $\mathcal{H}_q$. Identities that look
-archimedean can have such a source. The five-term relation of the dilogarithm is the limit $q \to 1$ of a
-\hyperref[prop:dim-master-pentagon]{pentagon that holds for generic $q$}.
-
-\textbf{Surreal envelope}
-
-Lift the standard-part map $\mathrm{std} \colon \mathbf{No} \to\allowbreak{} \mathbb{R}$
-to the level of grouplikes. The depth filtration extends:
-\[
-  G^{(n)}(\mathcal{H}_q^{\,\mathbf{No}})
-  \;\xrightarrow{\;\mathrm{std}\;}\;
-  \mathcal{P}_n.
-\]
-
-Surreal infinitesimals $1/\omega^k$ sit at depth $k$ as \emph{literal}
-infinitesimal scaling factors; there is no recourse to distributions
-or limits. The "delta at depth $n$" of graded Mikusiński is the
-surreal element $1/\omega^n$, and $\mathrm{std}$ collapses each layer
-to its archimedean image.
-
-\textbf{Existing depth-2 evidence}
-
-The paper already records a depth-2 instance in
-\hyperref[rem:figure-8-archimedean-illustration]{Figure-8 knot $4_1$ as illustration of the algebraic / archimedean dichotomy}:
-the figure-8 knot, embedded in Bring's surface, has hyperbolic
-volume $2\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 2\,\mathrm{Im}\,\mathrm{Li}_2(e^{i\pi/3})$.
-One $\mathrm{Li}_2$ factor $\Rightarrow$ iterated-integral depth $2$,
-matching the Bloch-regulator class of the archimedean image.
-
-\textbf{Discharge targets}
-
-\textbf{Open.} The conjecture is structural (no concrete computation
-suffices to discharge it), but admits a clean reduction to known
-period theory:
-
-\begin{enumerate}
-  \item \textbf{Inclusion $\tau_{\mathrm{arch}}(G^{(n)}) \subseteq \mathcal{P}_n$:}
-reduces to showing $\tau_{\mathrm{arch}}$ commutes with iterated
-integration; the product rule of the categorical Laplace
-transform holds on sequences of moments,
-but not on endomorphisms of finite rank.
-  \item \textbf{Sharpness ($\mathcal{P}_n / \mathcal{P}_{n-1}$ non-trivial in
-image):} depth-2 case is the Bloch–Wigner regulator
-\cite{bloch2000,suslin1991} realised by hyperbolic 3-manifolds.
-Higher depths reduce to Goncharov's motivic-Galois action on
-multiple polylogs \cite{goncharov1995,deligne-goncharov2005}.
-\end{enumerate}
-
-\textbf{Two related open questions:}
-
-\begin{itemize}
-  \item \emph{Cellular vs iterated-integral depth.} Defining cellular depth on
-$Z(H_n(q))$ directly by the partition maximum hook length
-$\max_{\square \in \lambda} h(\square)$ gives a filtration on central
-idempotents that is separate both from the word-level curvature rank,
-which gives every standard basis word rank $\infty$
-and so indexes no filtration of $H_n(q)$, and from the iterated-integral depth $G^{(n)}$ used
-here. Their precise relationship (for instance, whether amphichiral
-self-conjugate cells correspond to \emph{even} iterated-integral depths)
-remains open.
-  \item \emph{Graded Titchmarsh.} At which iterated-integral depth does the
-$*_q$-product on $\mathcal{H}_q$ first acquire zero divisors?
-This bounds where the graded field-of-fractions tower
-$\mathcal{M}_q^{(0)} \hookrightarrow \mathcal{M}_q^{(1)} \hookrightarrow \cdots$
-is well-defined, and feeds the operational-calculus mechanism
-per the Mikusiński (1959) construction.
-\end{itemize}
-\end{conjecture}
+\textbf{Example of weight 2.} The \hyperref[rem:figure-8-archimedean-illustration]{figure-eight knot} has the hyperbolic volume
+$2\,\mathrm{Cl}_2(\pi/3) =\allowbreak{} 2\,\mathrm{Im}\,\mathrm{Li}_2(e^{i\pi/3})$, which is in $\mathcal{P}_2$. That it is not in $\mathcal{P}_1$ is not known.
+\end{definition}
 
 \phantomsection\label{rem:cl3-zeta5-geometric-realization}\phantomsection\label{rem:bring-figure-eight-depth-2-witness}\begin{proposition}[{Borromean quaternion $h^2$ trace equals $-12$}]
   \label{prop:crossed-module-euler-characteristic}
@@ -25371,7 +25373,7 @@ This section uses \emph{Lifting and Descent}, \emph{Braids and Knots}, \emph{The
 
 The mass endomorphism is organised around a geometric leading term, and its corrections must be counted without double counting. This section states what is known, chosen and conjectured about the organisation, and proves the counting rule, which is algebraic.
 
-The corrections cannot be counted crossing by crossing. \hyperref[prop:no-crossing-graded-mass]{Crossings do not multiply the mass}: no power of $1 + D/\hbar_q^2$ times the mass of a braid is again a mass, and the crossings of the Hopf link do not contribute independent factors. Other structure comes from monodromy. The Hecke quadratic is \hyperref[prop:hecke-monodromy-step-two]{the monodromy relation of a flat connection} around the branch points of the colour cubic, for three strands, and the model takes that connection as its \hyperref[def:aether-connection-three-strands]{aether connection}. A conjecture goes further and proposes the $n$-body sector of the action as a \hyperref[conj:bridge-a-factorizable-action]{factorizable local system} on configuration space. The \hyperref[rem:vertex-operator-dictionary]{VOA dictionary} compares the model with vertex operator algebras.
+The corrections cannot be counted crossing by crossing. \hyperref[prop:no-crossing-graded-mass]{Crossings do not multiply the mass}: no power of $1 + D/\hbar_q^2$ times the mass of a braid is again a mass, and the crossings of the Hopf link do not contribute independent factors. Other structure comes from monodromy. The Hecke quadratic is \hyperref[prop:hecke-monodromy-step-two]{the monodromy relation of a flat connection} around the branch points of the colour cubic, for three strands, and the model takes that connection as its \hyperref[def:aether-connection-three-strands]{aether connection}. For any number of strands the model chooses the \hyperref[def:bridge-a-factorizable-action]{$n$-body sector of the action} to be the tensor power of the fundamental object, and on it the crossings \hyperref[prop:action-sector-hecke-relations]{satisfy the Hecke relations}, with one $q$ for all $n$. The \hyperref[rem:vertex-operator-dictionary]{VOA dictionary} compares the model with vertex operator algebras.
 
 The proved half starts from \hyperref[thm:centre-cocentre-descent]{centre–cocentre splitting}: when $A = Z(A) \oplus [A,A]$, every element has a unique descended and transient part, and every trace sees only the descended one. Hence \hyperref[prop:mass-categorical-descent]{trace readouts of mass descend to the cocentre}. On the jet tower this gives that the \hyperref[prop:descended-counted-once]{descended contribution is counted once, at level zero}, and, in Habiro's cyclotomic evaluation with regularised colour sums, that the \hyperref[prop:descended-level-zero]{transient parts are traceless}. The \hyperref[rem:descended-level-zero-commutative-model]{commutative-model remark} shows why the regularisation is needed: without it, level-zero descent fails already at the unknot.
 
@@ -25742,22 +25744,82 @@ For item 5, the nodal cubic is a rational curve whose smooth locus is a copy of 
 The last item is the algebraic half of the statement that the period of the elliptic family on its vanishing cycle is the period $\oint dt/t$ of the multiplicative group. The value $2\pi i$ of that period is analytic and is not part of the statement, and nothing here identifies the Hecke parameter with the Tate nome.
 \end{proof}
 
-\begin{conjecture}[{Bridge A: the action's $n$-body sector is a factorizable local system on configuration space}]
-  \label{conj:bridge-a-factorizable-action}
-  \blockannot[drafted]{conj:bridge-a-factorizable-action}{QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction}{meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md}
-  \uses{prop:hecke-monodromy-step-two}
-For each $n$, the $n$-body sector of the action is a local system on the unordered configuration space $\mathrm{Conf}_n(\mathbb{C})/S_n$, that is, a representation $\rho$ of $\pi_1(\mathrm{Conf}_n/S_n)$ on $V^{\otimes n}$. It is factorizable: near the stratum where the points $i$ and $i+1$ collide far from the others, the system is the two-body system on the colliding pair tensored with the identity on the remaining strands. So the half-twist monodromy is $\rho(\sigma_i) =\allowbreak{} u_i\,(m \otimes 1)\,u_i^{-1}$ for one two-body half-monodromy $m$, and the Hecke tower that carries the Markov trace is generated by $c^{-1}\rho(\sigma_i)$ for one scalar $c$.
+\begin{definition}[{Bridge A: the $n$-body sector of the action}]
+  \label{def:bridge-a-factorizable-action}
+  \blockannot[drafted]{def:bridge-a-factorizable-action}{QOU.MassTheory.BridgeAHeckeNStrand.crossN}{meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md}
+  \uses{meqou-foundations:def:quantum-observable-universe, def:aether-connection-three-strands}
+Let $(\mathbf{C}, A, \tau)$ be a two-strand chiral quantum observable universe
+with fundamental object $V$ of rank two and braiding $\beta$. We work in the transcribed category $\mathcal{D}_R$. The \emph{$n$-body sector of the action} is the object $V^{\otimes n}$. The half-twist
+$\sigma_i$ of the points $i$ and $i+1$ acts on it by the braiding of the factors $i$ and $i+1$,
+\[
+  \rho(\sigma_i) \;=\; \mathrm{id}_{V^{\otimes (i-1)}} \otimes \beta_{V,V} \otimes \mathrm{id}_{V^{\otimes (n-i-1)}} .
+\]
 
-Two classical facts turn this into the Hecke presentation. Artin's presentation $\pi_1(\mathrm{Conf}_n/S_n) = B_n$ gives the braid relations and far commutation for any local system. At a generic point of the pair diagonal, the Levelt–Deligne normal form of a logarithmic pole \cite{deligne1970} makes $m$ conjugate to $P\exp\bigl(\pi i(\alpha +\allowbreak{} \beta P)\bigr)$, where $P$ is the flip of the two factors. By Schur–Weyl duality the pair residue lies in the span of $1$ and $P$, so $m$ has the two eigenvalues $cq$ and $-cq^{-1}$, with $c = e^{\pi i \alpha}$ and $q = e^{\pi i \beta}$. Hence $g_i = c^{-1}\rho(\sigma_i)$ satisfies
-$g_i^2 = (q - q^{-1})\,g_i + 1,$
-and the same holds for every conjugate, so at every base point. Factorizability is exactly what makes the residue pair-local: an operator on pair $\otimes$ spectators commutes with every operator on the spectators if and only if it is $X \otimes 1$. Equivariance alone would not do this, since a $\mathfrak{gl}_N$-equivariant residue may involve a third strand.
+By the braid relations, which hold in every braided category, and Artin's presentation of the braid group \cite{artin1925},
+$\rho$ is a representation of $B_n =\allowbreak{} \pi_1(\mathrm{Conf}_n(\mathbb{C})/S_n)$. So the sector is a local system on the configuration space of
+$n$ unordered points. It is factorizable by construction: when the points $i$ and $i+1$ meet far from the others, it is the
+two-body system of this pair, tensored with the identity on the other strands. What the crossings satisfy is the
+\hyperref[prop:action-sector-hecke-relations]{proposition on the Hecke relations of this sector}.
 
-A two-eigenvalue model over $\mathbb{Z}[q, q^{-1}]$ satisfies the conjecture, so it is not vacuous. For the Knizhnik–Zamolodchikov connection, whose form is a sum of pair terms $\Omega_{ij}\,d\log(z_i - z_j)$, factorizability holds, and its monodromy factors through the Hecke algebra \cite{kohno1987,drinfeld1990,jones1987,kassel1995}. What is conjectured is that the action supplies such a system: the categorical Lagrangian is an endomorphism of one object and has no $n$-body sector on configuration space, so neither the local system nor its factorization is derived from it. For three strands, pulling back along the roots of the colour cubic gives \hyperref[prop:hecke-monodromy-step-two]{a connection with this monodromy}; that the action supplies it is not proved.
+\textbf{This is a choice.} The action is an endomorphism of one object of $\mathbf{C}$. It does not name $V$, and it has no $n$-body
+sector of its own. The object on which it acts cannot replace $V$: there are two-strand chiral universes in which the crossing of
+that object with itself is an involution, while the crossing of $V$ is not. Nor can the sector be built from one-body
+insertions. Those commute with each other, and then neighbouring half-twists would be equal.
 
-Algebraically, every structural field of the factorizable-action postulate is already discharged on the Temperley–Lieb aether colimit $\mathrm{TL}_\infty(q + q^{-1})$, where both Artin's braid relations and the two-idempotent Levelt–Deligne normal form follow directly from the loop relation without invoking the exponential map or analytic logarithmic-pole theory. Over any commutative ring in which $[2]_q = q + q^{-1}$ is invertible, the Hecke monodromy presentation of a Markov-trace tower is equivalent to the existence of a factorizable action with two-idempotent normal form over the split two-body algebra $K \times K$, and every field of the postulate together with both classical inputs factors through a single algebra homomorphism from $\mathrm{TL}_\infty(q + q^{-1})$ sending $q - e_i$ to the tower generator $g_i$.
+For the Knizhnik–Zamolodchikov connection, whose form is a sum of pair terms $\Omega_{ij}\,d\log(z_i - z_j)$, the monodromy is a system of
+this kind \cite{kohno1987, drinfeld1990}. For three strands the model uses \hyperref[def:aether-connection-three-strands]{that connection}, pulled
+back along the roots of the colour cubic.
+\end{definition}
 
-Furthermore, in any two-strand chiral quantum observable universe with free fundamental fibre whose loop scalar $\delta$ satisfies the regularity condition $\delta^2 - 4$ non-zero-divisor, the fundamental object $V$ is canonically self-dual, the braiding lies in the Kauffman span $x \cdot 1 + x^{-1} E$ with $\delta = -(x^2 + x^{-2})$, and whenever $\delta$ is invertible the two-idempotent normal form holds purely algebraically in $\mathrm{End}(V \otimes V)$ with parameter $q = x^2$ and writhe scalar $c = x^{-1}$. On every $n$-strand tensor power $V^{\otimes(n+2)}$, the negated cup-caps generate a canonical algebra homomorphism $\mathrm{TL}_{n+2}(q +\allowbreak{} q^{-1}) \to\allowbreak{} \mathrm{End}(V^{\otimes(n+2)})$ intertwining the aether Hecke generators $q - e_i$ identically with the writhe-normalized categorical crossings $x\,\beta_{i,i+1}$, so every $n$-strand crossing satisfies the Hecke quadratic. The remaining open content of Bridge A is therefore isolated to two sharply separated, provably irreducible leaves: (i) the scalar non-degeneracy condition $\delta^2 - 4$ regular (which is independent of the universe axioms, as witnessed by the $q$-faithful model at $\delta = -2$), and (ii) the physical identification realizing the action's $n$-body Markov tower as the aether tower $\mathrm{TL}_\infty(q + q^{-1})$ (since the braiding on the single action object can remain involutive even when that on $V$ is not, and commuting one-body insertions cannot generate distinct braid half-twists).
-\end{conjecture}
+\begin{proposition}[{Hecke relations on the $n$-body sector of the action}]
+  \label{prop:action-sector-hecke-relations}
+  \blockannot[drafted]{prop:action-sector-hecke-relations}{QOU.MassTheory.BridgeATensorPowerSector.sector}{meqou-standard-model/mass-archimedean-realisation/action-sector-hecke-relations.md}
+  \uses{meqou-foundations:def:quantum-observable-universe, def:bridge-a-factorizable-action, meqou-foundations:thm:crossing-from-loop-value}
+Let $(\mathbf{C}, A, \tau)$ be a two-strand chiral quantum observable universe over a
+commutative ring $R$, whose transcribed category $\mathcal{D}_R$ has a faithful $R$-linear monoidal functor to the $R$-modules. Let the fibre of the
+fundamental object $V$ be free of rank two, and work in $\mathcal{D}_R$. Let $\delta$ be the value of its loop, and
+suppose that $\delta^2 - 4$ is not a zero divisor in $R$. Then there is a unit $a \in R$ with $\delta = -(a^2 + a^{-2})$ such that for
+every $n \geq 2$ the normalised half-twists $T_i = a\,\rho(\sigma_i)$, $1 \leq i \leq n-1$, on the
+\hyperref[def:bridge-a-factorizable-action]{$n$-body sector} $V^{\otimes n}$ satisfy, with $q = a^2$,
+
+\begin{enumerate}
+  \item $(T_i - q)(T_i + q^{-1}) = 0$;
+  \item $T_i\,T_{i+1}\,T_i =\allowbreak{} T_{i+1}\,T_i\,T_{i+1}$ for $i \leq n-2$;
+  \item $T_i\,T_j = T_j\,T_i$ for $\vert i - j\vert  \geq 2$.
+\end{enumerate}
+
+So the sector is a representation of the Hecke algebra $H_n(q)$, with one $q$ and one
+normalisation $a$ for all $n$.
+
+The condition on $\delta$ cannot be left out. There is a two-strand chiral universe over $\mathbb{Q}$ with $\delta = -2$ whose crossing does not satisfy a
+quadratic relation of this form for any $q$. For real $q > 0$ the condition says that $q \neq 1$, because $\delta^2 - 4 = (q - q^{-1})^2$.
+\end{proposition}
+
+\begin{proof}[{Proof: One loop value gives the relation on every pair of strands}]
+  \label{prf:action-sector-hecke-relations}
+  \blockannot[drafted]{prf:action-sector-hecke-relations}{}{meqou-standard-model/mass-archimedean-realisation/action-sector-hecke-relations-proof.md}
+  \uses{prop:action-sector-hecke-relations, meqou-foundations:thm:crossing-from-loop-value}
+The relations between different half-twists come from the braiding, and the quadratic relation comes from the value of the loop.
+
+\textbf{Braid relations.} Items 2 and 3 hold for the crossings $\rho(\sigma_i)$ themselves. Item 3 is the exchange law: the two crossings act on
+different factors. Item 2 is the Yang–Baxter equation for $V$, tensored with identities. It follows from the naturality of
+the braiding and the hexagon axioms. Both sides of item 2 contain three crossings and both sides of item 3 contain two, so multiplying
+every crossing by the same unit $a$ changes neither.
+
+\textbf{The quadratic relation.} It is enough to treat two strands, because $\rho(\sigma_i)$ is $\beta_{V,V}$ tensored with identities.
+Since $\delta^2 - 4$ is not a zero divisor, the
+loop value forces the crossing: there is a unit $a$ with
+$\delta = -(a^2 + a^{-2})$ and
+\[
+  \beta_{V,V} \;=\; a \cdot \mathrm{id} + a^{-1} e , \qquad e^2 = \delta\, e ,
+\]
+where $e$ is the cup after the cap. So $T = a\,\beta_{V,V} = q + e$ with $q = a^2$. Then $T - q = e$ and $T +\allowbreak{} q^{-1} =\allowbreak{} e +\allowbreak{} q +\allowbreak{} q^{-1} =\allowbreak{} e -\allowbreak{} \delta$, and
+\[
+  (T - q)(T + q^{-1}) \;=\; e\,(e - \delta) \;=\; e^2 - \delta e \;=\; 0 .
+\]
+
+The unit $a$ is found on two strands. It does not depend on $n$ or on $i$, so the same $q$ serves every sector.
+\end{proof}
 
 \phantomsection\label{rem:vertex-operator-dictionary}\begin{table}[htbp]
   \centering
@@ -27573,6 +27635,15 @@ where $\mathfrak{S}(K)$ is the Stokes constant, $\Omega_{\mathrm{DT}}(K)$ the
 Donaldson--Thomas / Kontsevich--Soibelman invariant of the $q$-difference
 structure, and $\mathcal{H}_{\mathrm{BPS}}(T[K])$ the space of BPS states whose
 graded dimension categorifies the $3$d index.
+
+\textbf{The sign.} Here $\dim$ is the graded dimension $\sum_k (-1)^k \dim \mathcal{H}^k$, an Euler characteristic that can be negative. As an ordinary
+dimension the second equality would be false for some Stokes constants. For the knot $5_2$ the Stokes matrix $S^+$ of Garoufalidis, Gu and Mariño at
+$q \to 0$ and $x = 1$ is a product of three elementary factors, and the Stokes constants in them are $-3$, $3$ and $4$
+\cite{garoufalidis-gu-marino2023peacock}. No space has the dimension $-3$.
+
+\textbf{What is missing.} Every integer is an Euler characteristic of some graded space. So the two equalities have content only once
+$\Omega_{\mathrm{DT}}(K)$ and $\mathcal{H}_{\mathrm{BPS}}(T[K])$ are defined without the Stokes constant, and for a general hyperbolic knot no such
+definition is given here.
 
 For the general setting of the middle term: a BPS structure $(Z, \Gamma, \Omega)$ carries Donaldson--Thomas invariants $\Omega(\gamma)$, and to it is attached a Riemann--Hilbert problem \cite[§2, §4]{bridgeland2016}. For finite, uncoupled, integral BPS structures that problem has an explicit solution in products of gamma functions \cite[§3.2]{bridgeland2016}. The knot BPS structures in this conjecture are not shown to be uncoupled, so that result is context, not a case of the conjecture. On the state-integral side, one-dimensional state integrals of products of Faddeev quantum dilogarithms, including those of $4_1$ and $5_2$, are finite sums of products of a $q$-series and a $\tilde q$-series, and the generating $q$-series is admissible in the sense of Kontsevich--Soibelman \cite[§1.1, §1.3--1.4]{garoufalidis-kashaev2017}. The theorem there is proved for a family of one-dimensional state integrals; the multi-dimensional statement is described as well known to experts but is not proved in that source, so any use of the factorisation beyond one-dimensional integrals rests on the unproved case \cite[§1.1]{garoufalidis-kashaev2017}. The same one-dimensional state integrals have been evaluated at rational points, that is at $q$ a root of unity, in terms of the Rogers dilogarithm, the cyclic quantum dilogarithm and truncated state sums \cite[§1.3]{garoufalidis-kashaev2015}. The aether value $q_0$ is real and greater than $1$, not a root of unity, so those evaluations bear on the fibre-level state integral and not directly on its archimedean evaluation at $q_0$; a numerical agreement there would be a cross-check, not an input.
 
@@ -29418,7 +29489,7 @@ The depth-three computations at roots of unity exhibit two mechanisms that remov
 
 The section opens with the count, an \hyperref[prop:cyclotomic-dimension-upper-bound]{upper bound} on the dimension, modulo $\mathbb{Q}\pi^n +\allowbreak{} \mathbb{Q}\zeta(n)$, of the span of the values $\mathrm{Li}_n(\zeta_K^j)$ at a prime $K$: $(K-3)/2$ for odd $n$ and $(K-1)/2$ for even $n$. Its two inputs are then proved in general. Jonquière Tate-rationality gives the wrong-parity part of $\mathrm{Li}_n(\zeta_K)$ in closed form through the Bernoulli polynomial $B_n(1/K)$, and the \hyperref[prop:cyclotomic-orbit-sum-all-depths]{all-depth orbit sum} equals $(N^{1-n} - 1)\zeta(n)$ for odd $n$ and $0$ for even $n$.
 
-Equality in the bound is \hyperref[conj:cyclotomic-dimension-synthesis-all-depths]{a conjecture}, at every depth. At depth three it predicts the dimension $(K-3)/2$; searches for integer relations at $K = 5$ and $7$ agree with this and are recorded in a table.
+Equality in the bound \hyperref[prop:cyclotomic-dimension-equality]{holds exactly when the values are independent}, and the independence is \hyperref[conj:cyclotomic-dimension-synthesis-all-depths]{a conjecture}, at every depth. At depth three it predicts the dimension $(K-3)/2$; searches for integer relations at $K = 5$ and $7$ agree with this and are recorded in a table.
 
 \begin{proposition}[{Upper bound for the cyclotomic polylogarithm dimension count at a prime}]
   \label{prop:cyclotomic-dimension-upper-bound}
@@ -29547,11 +29618,49 @@ even & Re part & 0 dim (trivial sum) & $(K - 1)/2$ \\
 \end{adjustbox}
 \end{table}
 
+\begin{proposition}[{When the cyclotomic dimension bound is reached}]
+  \label{prop:cyclotomic-dimension-equality}
+  \blockannot[drafted]{prop:cyclotomic-dimension-equality}{MathlibExt.CyclotomicDimensionOnePair.criterion}{meqou-standard-model/mass-archimedean-realisation/cyclotomic-dimension-equality.md}
+  \uses{prop:cyclotomic-dimension-upper-bound}
+Keep the notation of the \hyperref[prop:cyclotomic-dimension-upper-bound]{upper bound}: $K \geq 3$ is a prime, $n \geq 2$, $m = (K-1)/2$,
+$L_n =\allowbreak{} \mathbb{Q}\pi^n +\allowbreak{} \mathbb{Q}\zeta(n)$, and $\mathcal{V}_{n,K}$ is the span of the real and imaginary parts of $\mathrm{Li}_n(\zeta_K^j)$ modulo $L_n$. For
+$1 \leq j \leq m$ let $x_j =\allowbreak{} \mathrm{Re}\,\mathrm{Li}_n(\zeta_K^j)$ if $n$ is odd and $x_j =\allowbreak{} \mathrm{Im}\,\mathrm{Li}_n(\zeta_K^j)$ if $n$ is even.
+
+\begin{enumerate}
+  \item For $n$ even, $\dim_{\mathbb{Q}} \mathcal{V}_{n,K} =\allowbreak{} (K-\allowbreak{}1)/2$ if and only if $x_1, \dots, x_m$ are linearly independent over $\mathbb{Q}$ modulo $L_n$.
+  \item For $n$ odd, $\dim_{\mathbb{Q}} \mathcal{V}_{n,K} =\allowbreak{} (K-\allowbreak{}3)/2$ if and only if $x_1, \dots, x_{m-1}$ are linearly independent over $\mathbb{Q}$ modulo $L_n$.
+  \item For $K = 3$ and $n$ odd the dimension is $0$. For $K = 3$ and $n$ even it is $1$ if and only if $\mathrm{Im}\,\mathrm{Li}_n(\zeta_3)/\pi^n$ is irrational.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}[{Proof: Counting a spanning set}]
+  \label{prf:cyclotomic-dimension-equality}
+  \blockannot[drafted]{prf:cyclotomic-dimension-equality}{}{meqou-standard-model/mass-archimedean-realisation/cyclotomic-dimension-equality-proof.md}
+  \uses{prop:cyclotomic-dimension-equality, prop:cyclotomic-dimension-upper-bound}
+Write $\bar x$ for the class of $x$ modulo $L_n$. The \hyperref[prop:cyclotomic-dimension-upper-bound]{proof of the upper bound} shows two things. The parts of the other
+parity are rational multiples of $\pi^n$, so $\mathcal{V}_{n,K}$ is spanned by $\bar x_1, \dots, \bar x_m$. For $n$ odd, $\sum_j x_j$ is a rational multiple of $\zeta(n)$,
+so $\sum_j \bar x_j = 0$.
+
+\textbf{Item 1.} A space spanned by $m$ vectors has dimension $m$ exactly when they are independent.
+
+\textbf{Item 2.} The relation gives $\bar x_m =\allowbreak{} -(\bar x_1 +\allowbreak{} \dots +\allowbreak{} \bar x_{m-1})$. So $\mathcal{V}_{n,K}$ is spanned by the first $m - 1$ classes, and it has
+dimension $m - 1 = (K-3)/2$ exactly when they are independent.
+
+\textbf{Item 3.} Here $m = 1$. For $n$ odd the list in item 2 is empty, so the dimension is $0$. For $n$ even there is one vector, and it is
+independent exactly when it is not zero, that is, when $x_1 \notin L_n$. For even $n$ Euler's formula makes $\zeta(n)$ a rational multiple of
+$\pi^n$, so $L_n = \mathbb{Q}\pi^n$, and $x_1 \notin L_n$ says that $x_1/\pi^n$ is irrational.
+\end{proof}
+
 \begin{conjecture}[{Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even}]
   \label{conj:cyclotomic-dimension-synthesis-all-depths}
   \blockannot[drafted]{conj:cyclotomic-dimension-synthesis-all-depths}{}{meqou-standard-model/mass-archimedean-realisation/cyclotomic-dimension-synthesis-all-depths.md}
-  \uses{def:two-filtration-bridge-general, prop:cyclotomic-dimension-upper-bound}
-\emph{For every prime $K \geq 3$ and depth $n \geq 2$, the dimension of the $\mathbb{Q}$-vector space $\mathcal{V}_{n, K}$ spanning the genuinely new depth-$n$ grouplikes is conjectured to be:}
+  \uses{def:two-filtration-bridge-general, prop:cyclotomic-dimension-upper-bound, prop:cyclotomic-dimension-equality}
+\emph{Let $K \geq 3$ be a prime, $n \geq 2$ and $m = (K-1)/2$. Modulo $\mathbb{Q}\pi^n +\allowbreak{} \mathbb{Q}\zeta(n)$ the following numbers are linearly independent over
+$\mathbb{Q}$: the $m$ numbers $\mathrm{Im}\,\mathrm{Li}_n(\zeta_K^j)$, $1 \leq j \leq m$, if $n$ is even, and the $m - 1$ numbers
+$\mathrm{Re}\,\mathrm{Li}_n(\zeta_K^j)$, $1 \leq j \leq m-1$, if $n$ is odd.}
+
+By the \hyperref[prop:cyclotomic-dimension-equality]{criterion for equality} this is the same as saying that the span $\mathcal{V}_{n,K}$ of the values of $\mathrm{Li}_n$ at the
+$K$-th roots of unity, modulo $\mathbb{Q}\pi^n +\allowbreak{} \mathbb{Q}\zeta(n)$, has the largest dimension that the \hyperref[prop:cyclotomic-dimension-upper-bound]{upper bound} allows:
 \[
   \dim_{\mathbb{Q}}\mathcal{V}_{n, K}
   \;=\;
@@ -29561,9 +29670,15 @@ even & Re part & 0 dim (trivial sum) & $(K - 1)/2$ \\
   \end{cases}
 \]
 
-At depth $n = 3$ a search for integer relations at $K = 5$ and $7$ finds none with coefficients up to $10^8$ (\hyperref[tbl:cyclotomic-depth3-dimension-synthesis-table1-data]{table}). This agrees with the conjecture and does not prove it.
+\textbf{The first open case.} For $K = 3$ and $n$ odd there is nothing to prove. For $K = 3$ and $n = 2$ the conjecture says that
+$\mathrm{Im}\,\mathrm{Li}_2(\zeta_3)/\pi^2$ is irrational. Since $\mathrm{Im}\,\mathrm{Li}_2(\zeta_3) =\allowbreak{} \tfrac{\sqrt 3}{2} L(2, \chi_{-3})$, this is the irrationality of
+$\sqrt 3\,L(2, \chi_{-3})/\pi^2$. Calegari, Dimitrov and Tang prove that $1$, $\zeta(2)$ and $L(2, \chi_{-3})$ are linearly independent over $\mathbb{Q}$
+\cite{calegari-dimitrov-tang2024}. This does not settle the case, because it does not exclude $L(2, \chi_{-3}) = r\sqrt 3\,\pi^2$ with $r$ rational. The
+same independence over $\mathbb{Q}(\sqrt 3)$ would.
 
-The Tate-rationality clears the wrong-parity parts. The orbit sum handles the classical $\zeta(n)$ contributions. The counting gives these values as upper bounds; equality needs that the remaining values satisfy no further $\mathbb{Q}$-linear relation, which is open. The period conjecture predicts it \cite{kontsevich-zagier2001}, and it does not follow from Borel's theorem, which gives the rank of the regulator lattice in $\mathbb{R}^{(K-1)/2}$ and not the independence of the individual coordinates.
+At weight $n = 3$ a search for integer relations at $K = 5$ and $7$ finds none with coefficients up to $10^8$ (\hyperref[tbl:cyclotomic-depth3-dimension-synthesis-table1-data]{table}). This agrees with the conjecture and does not prove it.
+
+The period conjecture predicts the independence \cite{kontsevich-zagier2001}. It does not follow from Borel's theorem, which gives the rank of the regulator lattice in $\mathbb{R}^{(K-1)/2}$ and not the independence of the individual coordinates.
 \end{conjecture}
 
 \begin{table}[htbp]
@@ -34847,7 +34962,7 @@ The proof is about permutations; the algebra only enters through the multiplicat
 \begin{proposition}[{Nucleon-level ordering factorization via jet-descended confinement}]
   \label{prop:nucleon-ordering-factorization}
   \blockannot[drafted]{prop:nucleon-ordering-factorization}{QOU.Interactions.nucleon_ordering_factorization_statement}{meqou-standard-model/nuclear-interactions/nucleon-ordering-factorization.md}
-  \uses{prop:confinement-topological, meqou-foundations:prop:ordering-jet-compatibility, meqou-foundations:def:jet-stratified-reduction}
+  \uses{meqou-foundations:prop:ordering-jet-compatibility, meqou-foundations:def:jet-stratified-reduction}
 The Wedderburn--Artin decomposition of $H_3(q)$, combined with jet-descended confinement, factorizes the nuclear Markov trace. This factorization renders the ground-state ordering search trivial in two of the three channels.
 
 \textbf{Statement}
@@ -34916,11 +35031,11 @@ Each factor $t_k$ is a fixed element of $H_3(q)$, so its image $\rho_{\mathrm{st
 \phantomsection\label{sec:confinement-selection-intro}
 This section uses \hyperref[chap:knots-particles-confinement]{\emph{Knots, Particles, and Confinement}}.
 
-\hyperref[prop:nuclear-groebner-reduction]{The nuclear normal form} is unique, but uniqueness does not say which normal forms are physically bound. This section turns that question into optimisation over the normal-form basis. Minimising the Markov trace subject to positivity of the Frobenius pairing is a linear program; strong duality assigns a non-negative shadow price to each Wedderburn block; and lifting scalar positivity to matrix positivity gives a semidefinite program.
+\hyperref[prop:nuclear-groebner-reduction]{The nuclear normal form} is unique, but uniqueness does not say which normal forms are physically bound. This section turns that question into optimisation over the normal-form basis. Minimising the Markov trace subject to positivity of the Frobenius pairing is a linear program; strong duality assigns a non-negative shadow price to each Wedderburn block; and lifting scalar positivity to matrix positivity gives \hyperref[prop:confinement-sdp]{the confinement semidefinite program}.
 
 Two layers of confinement must be kept apart. Microscopically, colour confinement in $H_n(q)$ fixes the alphabet of closed colour-singlet motifs (nucleons, light clusters) that enter nuclear assembly. Macroscopically, assembling $(Z, N)$ from those motifs is governed by a commutative toric ideal whose binomials, oriented by cost, separate exothermic fusion from drip-line dissociation and $\alpha$ emission.
 
-The three subsections follow these needs. \hyperref[sec:confinement-selection-lp]{Linear-programming selection} states the program, proves that its optimum alone does not single out the Borromean braid, and supplies the \hyperref[prop:confinement-operator-selection]{topological selection} and the \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{Gram-inverse pairing} that every later observable uses. \hyperref[sec:confinement-selection-confinement-sdp-vs]{The semidefinite subsection} lifts the program and proves shell-closure stability and level sufficiency. \hyperref[sec:confinement-phase-chamber-duality]{The chamber subsection} states the macroscopic cluster chamber, and proves LP-dual stability.
+The two subsections follow these needs. \hyperref[sec:confinement-selection-lp]{Linear-programming selection} states the program, proves that its optimum alone does not single out the Borromean braid, and supplies the \hyperref[prop:confinement-operator-selection]{topological selection} and the \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{Gram-inverse pairing} that every later observable uses. \hyperref[sec:confinement-phase-chamber-duality]{The chamber subsection} states the macroscopic cluster chamber, and proves LP-dual stability.
 
 \textbf{Generic-QOU Molien operator-basis enumeration and non-minimal invariants.} Pulling invariant-operator counting back to arbitrary spacetime dimension $d \ge 2$ and gauge/matter ranks $(r_V, r_W, N_g)$ enumerates both minimal and non-minimal effective operators before specializing to the Standard Model: on the $A_d^*$ lattice with symmetry $S_{d+1}$, the universal Molien congruence $D_d(t)(1 +\allowbreak{} t^2 +\allowbreak{} t^3) \equiv\allowbreak{} 1 \pmod{t^4}$ proves zero tadpoles, a unique isotropic quadratic invariant $e_2$, an unavoidable cubic Lorentz-violating operator $e_3$ (eliminated cleanly across every $d \ge 2$ only by central inversion $S_{d+1} \times \mathbb{Z}_2$, whose four-dimensional Hironaka decomposition is $(1 +\allowbreak{} t^8)/[(1-\allowbreak{}t^2)(1-\allowbreak{}t^4)(1-\allowbreak{}t^6)(1-\allowbreak{}t^{10})]$), and exactly one lattice quartic anisotropy $e_4$ alongside $e_2^2$ for every $d \ge 3$. In the gauge--matter sector, a single doublet fixes $H_{N_H=1}(t) = 1/(1 - t^2)$ (one mass and one quartic), the dimension-$5$ Weinberg operator count obeys $2 N_5 = N_g(N_g + 1)$ ($6$ complex / $12$ real at $N_g = 3$), and the baryon-violating dimension law $2 d_{\Delta B=1}(r_V) = 3(r_V + 1)$ guarantees renormalizable baryon stability for every odd $r_V \ge 3$ (giving dimension $6$ ($\Lambda^{-2}$) for $\mathrm{SU}(3)_c$, dimension $9$ for $\mathrm{SU}(5)$, and dimension-$12$ ($\Lambda^{-8}$) baryon suppression for $\mathrm{SU}(7)_{\mathrm{dark}}$), while specializing at $d = 6, N_g = 3$ to the exact Warsaw tally of $2{,}499$ baryon-conserving plus $546$ baryon-violating real operators ($3{,}045$ total).
 
@@ -34934,7 +35049,7 @@ The first form of the selection problem is linear. On the six-element normal-for
 
 The program alone does not select the Borromean braid, so a topological input is needed. \hyperref[prop:confinement-operator-selection]{The selection proposition} proves that $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is pure, Brunnian and non-trivially closed, and that no three-strand word with fewer than six crossings has all three properties. Remarks record how the model uses this, evaluate the candidate operators at the aether deformation parameter (illustration, not input), read $\beta$ decay as the residual deficit of the confined proton, and tabulate the candidates.
 
-The last part turns the optimum into observables. \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{The stationarity proposition} proves that, under stationarity, the primal pairing equals the Gram-inverse pairing of the active shadow prices, which is the content of \hyperref[ident:confinement-frobenius-reciprocity]{confinement Frobenius reciprocity}: bound-state observables are $G^{-1}$-weighted dual pairings on the active support. Two closing remarks preview the semidefinite lift of \hyperref[sec:confinement-selection-confinement-sdp-vs]{the next subsection}: its feasibility is a Hecke spectral-gap condition, and its active dual support gives multi-operator binding.
+The last part turns the optimum into observables. \hyperref[prop:gram-inverse-active-pairing-under-stationarity]{The stationarity proposition} proves that, under stationarity, the primal pairing equals the Gram-inverse pairing of the active shadow prices, which is the content of \hyperref[ident:confinement-frobenius-reciprocity]{confinement Frobenius reciprocity}: bound-state observables are $G^{-1}$-weighted dual pairings on the active support. Two closing remarks concern \hyperref[prop:confinement-sdp]{the confinement semidefinite program}: its feasibility is a Hecke spectral-gap condition, and its active dual support gives multi-operator binding.
 
 \begin{proposition}[{Confinement as linear program over the Hecke normal form basis}]
   \label{prop:confinement-lp}
@@ -35158,197 +35273,7 @@ The equalities after the first are proved, given stationarity. What is identifie
 \textbf{Stationarity is open.} It does not follow from the linear program. The optimality conditions of a linear program are feasibility and complementary slackness, and $x^* = G^{-1} u^*$ is the stationarity condition of a quadratic program. Strong duality for the linear program itself is addressed separately in the LP-duality analysis.
 \end{identification}
 
-\phantomsection\label{rem:confinement-frobenius-reciprocity-interpretation}\phantomsection\label{rem:confinement-sdp-spectral-gap}\phantomsection\label{rem:confinement-sdp-multi-operator}\subsection{Semidefinite selection, shell closure, and level sufficiency}
-\label{sec:confinement-selection-confinement-sdp-vs}
-\sectionannot{sec:confinement-selection-confinement-sdp-vs}
-\phantomsection\label{sec:confinement-selection-confinement-sdp-vs-preamble}
-This section uses \hyperref[chap:knots-particles-confinement]{\emph{Knots, Particles, and Confinement}} and \hyperref[chap:mass-habiro-plancherel]{\emph{Habiro Completion, Plancherel–Wenzl Measure and the Crystal Tower}}.
-
-The linear program of \hyperref[sec:confinement-selection-lp]{the previous subsection} sees only diagonal entries in the normal-form basis. This subsection asks what the semidefinite lift adds and proves the two structural results that rest on it.
-
-Two remarks relate the programs: the scalar LP is the SDP restricted to the diagonal span with the pair blocks dropped, and integer operator counts give a mixed-integer SDP. \hyperref[prop:confinement-topological]{The standard-representation proposition} proves a matrix inequality in the two-dimensional representation of $H_3(q)$, $L_+^2 + L_-^2 \neq 2L_+L_-$, recording the non-commutativity of the length-two generators; its remark reads confinement as topology together with action minimisation.
-
-The central results concern dressed and unfolded particles in the \refterm{confinement-category}{confinement category}. \hyperref[prop:shell-closure-stability]{Shell-closure stability} proves that the Frobenius stability index (the optimal dual objective of the SDP) is monotone along an electron dressing chain and has tight dual blocks at closures; remarks give its primal reading and its physical reading as periodicity, inertness and ionisation peaks. \hyperref[prop:level-sufficiency]{Level sufficiency} proves that the Markov trace is preserved under unfolding to a finer level, so every trace invariant can be computed in the coarsest confinement algebra; a remark turns this into a default-coarse computational strategy.
-
-\phantomsection\label{rem:confinement-sdp-vs-lp}\phantomsection\label{rem:confinement-misdp}\begin{proposition}[{A matrix inequality in the standard representation of $H_3(q)$ (confinement LP evidence)}]
-  \label{prop:confinement-topological}
-  \blockannot[drafted]{prop:confinement-topological}{QOU.Interactions.gram_indefinite_witness}{meqou-standard-model/nuclear-interactions/confinement-topological.md}
-  \uses{prop:confinement-lp}
-\emph{Let $\rho$ be the standard two-dimensional representation of $H_3(q)$ over the Laurent ring $\mathbb{Z}[t^{\pm 1}]$, with $q = t^2$,}
-\[
-  \rho(\sigma_0) = \begin{pmatrix} q & 1 \\ 0 & -q^{-1} \end{pmatrix},
-  \qquad
-  \rho(\sigma_1) = \begin{pmatrix} -q^{-1} & 0 \\ 1 & q \end{pmatrix},
-\]
-
-\emph{and put $L_+ = \rho(\sigma_0\sigma_1)$, $L_- = \rho(\sigma_1\sigma_0)$. Then}
-\[
-  L_+^2 + L_-^2 \;\neq\; 2\,L_+ L_- ,
-\]
-
-\emph{since the $(0,0)$ entries differ: $-1$ on the left and $2q^2$ on the right.}
-
-\emph{This inequality is the only part proved. It is offered as evidence for the confinement linear program of \hyperref[prop:confinement-lp]{the Hecke normal-form confinement linear program}; the claims that the program over the Gram matrix of $H_3(q)$ at $q_0$ has optimal value $0$, that its optimum lies outside the image of $B_3$, and that $\mathcal{B}_3 =\allowbreak{} (\sigma_0\sigma_1^{-1})^3$ is the unique braid of length $\le 6$ hitting $n_{\mathrm{target}}$ for both nucleons, are not part of this statement.}
-\end{proposition}
-
-\begin{proof}[{Proof of the standard-representation matrix inequality}]
-  \label{prf:confinement-topological}
-  \blockannot[drafted]{prf:confinement-topological}{}{meqou-standard-model/nuclear-interactions/confinement-topological-proof.md}
-  \uses{prop:confinement-topological}
-The two products $L_+ = \rho(\sigma_0\sigma_1)$ and $L_- = \rho(\sigma_1\sigma_0)$ are the two orders in which the generators of $H_3(q)$ can be composed. The identity $L_+^2 + L_-^2 = 2\,L_+ L_-$ would say that the two orders can be traded for one another inside a quadratic expression, as they could if $L_+$ and $L_-$ commuted and $(L_+ - L_-)^2$ vanished. Computing both sides and comparing a single entry shows that the identity fails. A structural fact keeps the computation short: each $L_\pm$ satisfies a quadratic equation, so its square is determined by $L_\pm$ itself.
-
-\textbf{The two products.} Multiplying the generating matrices over $\mathbb{Z}[t^{\pm 1}]$, with $q = t^2$ and $q^{-1} = t^{-2}$,
-\[
-  L_+
-  = \begin{pmatrix} q & 1 \\ 0 & -q^{-1} \end{pmatrix}
-    \begin{pmatrix} -q^{-1} & 0 \\ 1 & q \end{pmatrix}
-  = \begin{pmatrix} 0 & q \\ -q^{-1} & -1 \end{pmatrix},
-  \qquad
-  L_-
-  = \begin{pmatrix} -q^{-1} & 0 \\ 1 & q \end{pmatrix}
-    \begin{pmatrix} q & 1 \\ 0 & -q^{-1} \end{pmatrix}
-  = \begin{pmatrix} -1 & -q^{-1} \\ q & 0 \end{pmatrix}.
-\]
-
-\textbf{The squares.} Each generator has determinant $-1$, so both products have determinant $1$; both also have trace $-1$. The Cayley–Hamilton theorem for a $2\times 2$ matrix $L$ reads $L^2 -\allowbreak{} (\mathrm{tr}\,L)\,L +\allowbreak{} (\det L)\,I =\allowbreak{} 0$, which here becomes $L_\pm^2 = -L_\pm - I$. (Multiplying by $L_\pm$ once more gives $L_\pm^3 = I$, so both products have order three.) Hence
-\[
-  L_+^2 = \begin{pmatrix} -1 & -q \\ q^{-1} & 0 \end{pmatrix},
-  \qquad
-  L_-^2 = \begin{pmatrix} 0 & q^{-1} \\ -q & -1 \end{pmatrix},
-  \qquad
-  L_+^2 + L_-^2 = -(L_+ + L_-) - 2I
-  = \begin{pmatrix} -1 & q^{-1} - q \\ q^{-1} - q & -1 \end{pmatrix}.
-\]
-
-\textbf{The mixed product.} No such shortcut applies to $L_+ L_-$, because $L_+$ and $L_-$ do not commute; direct multiplication gives
-\[
-  L_+ L_- = \begin{pmatrix} q^2 & 0 \\ q^{-1} - q & q^{-2} \end{pmatrix},
-  \qquad
-  2\,L_+ L_- = \begin{pmatrix} 2q^2 & 0 \\ 2(q^{-1} - q) & 2q^{-2} \end{pmatrix}.
-\]
-
-\textbf{Comparing one entry.} At position $(0,0)$ the left side is the constant $-1 = -t^0$ and the right side is $2q^2 = 2t^4$. Two Laurent polynomials are equal only when all their coefficients agree, and the coefficient of $t^4$ is $0$ on the left and $2$ on the right. The entries differ, so the matrices differ: $L_+^2 + L_-^2 \neq 2\,L_+ L_-$. The argument holds for the indeterminate $t$, hence for every specialisation of $q$ at which $-1 \neq 2q^2$, in particular for every real $q$.
-\end{proof}
-
-\phantomsection\label{rem:confinement-topological-interpretation}\begin{proposition}[{Shell closure stability: monotone stability index and tight dual blocks at closures}]
-  \label{prop:shell-closure-stability}
-  \blockannot[stubbed]{prop:shell-closure-stability}{QOU.BraidKnot.shell_closure_stability_statement}{meqou-standard-model/nuclear-interactions/shell-closure-stability.md}
-  \uses{def:dressed-particle, prop:confinement-topological, prop:confinement-sdp}
-\emph{Fix a bare nuclear \refterm{confined-particle}{confined particle} $P_{\mathrm{bare}}$ at level $\ell = 2$ with atomic number $Z_{\max}$. Consider the dressing chain in the \refterm{confinement-category}{confinement category}:}
-\[
-  P_{\mathrm{bare}}
-  \;\xrightarrow{\mathrm{dress}_{S_1}}\;
-  P^{(1)}
-  \;\xrightarrow{\mathrm{dress}_{S_2}}\;
-  \cdots
-  \;\xrightarrow{\mathrm{dress}_{S_{Z_{\max}}}}\;
-  P^{(Z_{\max})},
-\]
-
-\emph{where $P^{(Z)}$ is the \refterm{dressed-particle}{dressed particle} with $Z$ attached electrons. Let $\sigma_F(P^{(Z)}, q)$ denote the \textbf{Frobenius stability index}, defined as the optimal dual objective value of the confinement semidefinite program at $P^{(Z)}$:}
-\[
-  \sigma_F(P, q)
-  \;:=\;
-  n_{\mathrm{target}} \cdot u_0^*(P, q),
-\]
-
-\emph{where $u_0^*(P, q)$ is the optimal shadow price of the trace-normalisation constraint. Then:}
-
-\begin{enumerate}
-  \item \emph{\textbf{Monotone non-decrease.} Let $q > 1$ be real and generic, and assume at each step $Z-1 \to Z$ of the chain:}
-\begin{itemize}
-  \item \emph{\textbf{(cost splitting)} the dual feasibility condition at $P^{(Z)}$ is a conjunction of one constraint per Wedderburn block $\lambda$, involving only $u_0$ and that block's multiplier $u_\lambda$, and each block constraint of $P^{(Z-1)}$ reappears unchanged at $P^{(Z)}$ (as when the cost splits as $T^{(Z)} =\allowbreak{} \iota_* T^{(Z-1)} \oplus\allowbreak{} T_{\mathrm{new}}$ along the cabling embedding $\iota$);}
-  \item \emph{\textbf{(block domination)} on every newly opened block, the old shadow price with zero multiplier is feasible: $u_0^*(P^{(Z-1)}, q)\, I \preceq T_{\mathrm{new}}$ there.}
-\end{itemize}
-\emph{Then $\sigma_F(P^{(Z-1)}, q) \le\allowbreak{} \sigma_F(P^{(Z)}, q)$, so $\sigma_F$ is non-decreasing in $Z$ along every stretch of the chain where both assumptions hold.}
-  \item \emph{\textbf{Marginal gain at closures.} Let $\Delta\sigma_F(Z) :=\allowbreak{} \sigma_F(P^{(Z)}, q) -\allowbreak{} \sigma_F(P^{(Z-1)}, q)$ be the marginal stability gain, and call $Z \in \{2, 10, 18, 36, 54, 86\}$ a closure index when the binding multiplicity satisfies $\mu(S_Z, q) \ge 2$. Under the hypothesis of claim 1 every increment is non-negative. If, in addition, the increment at a closure index exceeds both neighbours, $\Delta\sigma_F(Z \pm\allowbreak{} 1) <\allowbreak{} \Delta\sigma_F(Z)$, then $\sigma_F$ still rises through $Z$ while its second difference there is negative, so a strict peak of $\Delta\sigma_F$ at a closure is compatible with monotone $\sigma_F$.}
-\end{enumerate}
-
-The primal reading of $\sigma_F$ and what the dual optimum looks like at a closure index are in \hyperref[rem:shell-closure-tight-blocks]{Primal reading and tight blocks at closures}.
-\end{proposition}
-
-\begin{proof}[{Proof of Shell closure stability: monotone stability index and tight dual blocks at closures}]
-  \label{prf:shell-closure-stability}
-  \blockannot[drafted]{prf:shell-closure-stability}{}{meqou-standard-model/nuclear-interactions/shell-closure-stability-proof.md}
-  \uses{prop:shell-closure-stability, prop:confinement-sdp}
-The idea is that dressing a particle with one more electron only enlarges the \hyperref[prop:confinement-sdp]{confinement semidefinite program}: one more strand is cabled in, so the Hecke algebra grows from $H_{A+Z-1}(q)$ to $H_{A+Z}(q)$, and the old problem sits inside the new one. If the old optimal dual point extends to a feasible point of the new dual problem with the same objective, the new maximum cannot be smaller, and this is the source of the monotonicity in claim 1. The extension is not automatic, because the newly opened Wedderburn blocks add dual constraints; that is why claim 1 carries the block-domination hypothesis, and the old constraints must survive the enlargement unchanged, which is the cost-splitting hypothesis. Claim 2 then describes what can happen at a closure index, where several blocks are tight at once. Throughout, $q > 1$ is real and generic, and no physical scale enters.
-
-\textbf{1. Monotone non-decrease (under block domination).} The Frobenius stability index is the optimal value of the dual problem
-\[
-  \text{maximise } n_{\mathrm{target}}\, u_0
-  \quad\text{subject to}\quad
-  u_0 I + \sum_\lambda u_\lambda \pi_\lambda - T \preceq 0,
-  \qquad u_\lambda \ge 0,
-\]
-with one central projection $\pi_\lambda$ for each Wedderburn block $\lambda$ of the Hecke algebra. Passing from $Z-1$ to $Z$ cables in one strand. By the cost-splitting assumption of claim 1, $T^{(Z)} =\allowbreak{} \iota_* T^{(Z-1)} \oplus\allowbreak{} T_{\mathrm{new}}$, where $\iota: H_{A+Z-1}(q) \hookrightarrow H_{A+Z}(q)$ is the cabling embedding and $T_{\mathrm{new}}$ lives on the blocks that are new at this step; so the dual constraint splits block by block, and each old block constraint is the same at both steps. This is an assumption, not a consequence of cabling: the proposition does not derive it from the structure of the confinement program.
-
-Take the optimal dual point $(u_0^{*(Z-1)}, u_\lambda^{*(Z-1)})$ of the smaller problem and extend it to the larger one, keeping the old multipliers and choosing a multiplier for each new block. On the old blocks the constraint is unchanged (cost splitting), so the old multipliers still satisfy it. On a new block it reads $u_0^{*(Z-1)} I +\allowbreak{} u_\lambda \pi_\lambda -\allowbreak{} T_{\mathrm{new}} \preceq 0$. Since $u_\lambda \pi_\lambda$ is positive semidefinite, a positive $u_\lambda$ only makes this harder to satisfy, so the best choice is $u_\lambda = 0$, and the extended point is feasible exactly when
-\[
-  u_0^{*(Z-1)} I \preceq T_{\mathrm{new}}
-\]
-on every new block. This is the block-domination hypothesis of claim 1. Under it the extended point is feasible at step $Z$ with the same objective $n_{\mathrm{target}}\, u_0^{*(Z-1)}$, and the optimum at step $Z$ is at least the objective at any feasible point, so
-\[
-  \sigma_F(P^{(Z-1)}, q) = n_{\mathrm{target}}\, u_0^{*(Z-1)}
-  \;\le\; n_{\mathrm{target}}\, u_0^{*(Z)} = \sigma_F(P^{(Z)}, q).
-\]
-
-Because $n_{\mathrm{target}} \ge 0$, the inequality between the shadow prices passes to the indices. Applying this at each step, the increments $\Delta\sigma_F(Z)$ are non-negative and telescope, so $\sigma_F$ is non-decreasing along the whole chain wherever block domination holds at each step.
-
-\textbf{2. Marginal gain at a closure.} At a closure index the electrons fill every state of the closing shell, and the optimum becomes tight on $\mu(S_Z, q) \ge 2$ Wedderburn blocks at once; $\mu$ counts the blocks in the active dual support. One expects this multi-block tightness to make the increment at the closure step larger than the increments on either side. The argument of step 1 does not decide this: it shows each increment is non-negative, and says nothing about their relative sizes. Claim 2 therefore takes the comparison as its hypothesis, namely that the closure increment exceeds its neighbours, $\Delta\sigma_F(Z-\allowbreak{}1) <\allowbreak{} \Delta\sigma_F(Z)$ and $\Delta\sigma_F(Z+\allowbreak{}1) <\allowbreak{} \Delta\sigma_F(Z)$. What follows from step 1 is that such a peak is consistent with monotonicity: with all three increments non-negative, the sequence $\sigma_F(P^{(Z-2)}) \le\allowbreak{} \sigma_F(P^{(Z-1)}) <\allowbreak{} \sigma_F(P^{(Z)}) \le\allowbreak{} \sigma_F(P^{(Z+1)})$ still rises, while its second difference at the closure step is negative.
-\end{proof}
-
-The proof is conditional in three places, each named above: cost splitting and block domination at each step (claim 1), and the strict comparison of increments at a closure (claim 2).
-
-\phantomsection\label{rem:shell-closure-tight-blocks}\phantomsection\label{rem:shell-closure-stability-interprets}\begin{proposition}[{Level sufficiency: Markov trace computable in the coarsest confinement algebra}]
-  \label{prop:level-sufficiency}
-  \blockannot[compiled]{prop:level-sufficiency}{QOU.BraidsAndKnots.LevelSufficiencyTrace.markovTrace_unfold_eq_of_unique}{meqou-standard-model/nuclear-interactions/level-sufficiency.md}
-  \uses{prop:confinement-topological, prop:confinement-sdp, def:confined-particle}
-\emph{Let $P =\allowbreak{} (\mathrm{name}, \ell, [K]_M, n_0)$ be a \refterm{confined-particle}{confined particle} and let}
-\[
-  \uparrow_\ell \colon P \longrightarrow P^{\uparrow}
-  \quad\text{with}\quad
-  P^{\uparrow} = (\mathrm{name}, \ell - 1, [\iota(K)]_M, n_1)
-\]
-
-\emph{be an unfolding morphism in the \refterm{confinement-category}{confinement category}, where $\iota: H_{n_0}(R, q) \hookrightarrow H_{n_1}(R, q)$ is the Hecke inclusion and $n_1 \ge n_0$. Then the Markov trace is preserved along the unfolding:}
-\[
-  \mathrm{tr}_M\!\left(T_w^{\downarrow}\right)
-  \;=\;
-  \mathrm{tr}_M\!\left(T_w^{\uparrow}\right)
-  \quad\text{in }\mathbb{C}(q),
-\]
-
-\emph{where $T_w^{\downarrow} \in H_{n_0}(q)$ and $T_w^{\uparrow} \in H_{n_1}(q)$ are the Gröbner–Shirshov normal forms of $K$ at coarse and fine levels respectively. Consequently, every trace-class invariant $\mathcal{F}$ of $P$ takes the same value on $P$ and $P^{\uparrow}$:}
-\[
-  \mathcal{F}(P) \;=\; \mathcal{F}(P^{\uparrow}).
-\]
-
-\emph{In particular, the coarsest admissible level, the least $n$ at which the witnessed partition truncation satisfies $k_{\max}(P, q, n) \le n$, is computationally sufficient. Unfolding to any deeper level is superfluous for trace-class invariants.}
-\end{proposition}
-
-\begin{proof}[{Proof of Level sufficiency: Markov trace computable in the coarsest confinement algebra}]
-  \label{prf:level-sufficiency}
-  \blockannot[drafted]{prf:level-sufficiency}{}{meqou-standard-model/nuclear-interactions/level-sufficiency-proof.md}
-  \uses{prop:level-sufficiency, meqou-foundations:thm:jones-markov-trace, def:confinement-category}
-The idea is that the Markov trace does not see how many strands an element is drawn on. Adding idle strands to a braid does not change it as an element of the smaller algebra, and the Markov trace is pinned down by properties that the smaller algebra already satisfies, so the trace computed after unfolding agrees with the trace computed before. The equality therefore comes from the uniqueness of the Markov trace.
-
-\textbf{Step 1. The Markov trace is compatible with the Hecke inclusion.} By the Jones–Ocneanu theorem, for $q$ not a root of unity (in particular for $q$ an indeterminate, working over $\mathbb{C}(q)$) there is on each $H_n(q)$ exactly one linear functional $\mathrm{tr}_M$ with $\mathrm{tr}_M(1) = 1$, $\mathrm{tr}_M(ab) =\allowbreak{} \mathrm{tr}_M(ba)$, and $\mathrm{tr}_M(x\sigma_m) =\allowbreak{} z\,\mathrm{tr}_M(x)$ for $x$ in the subalgebra generated by the generators below $\sigma_m$. Let $\iota: H_{n_0}(q) \hookrightarrow H_{n_1}(q)$ be the Hecke inclusion, which sends each generator to the generator of the same name and leaves the extra strands idle. Consider the functional $x \mapsto \mathrm{tr}_M(\iota x)$ on $H_{n_0}(q)$. It takes the value $1$ on $1$, because $\iota(1) = 1$. It is a trace, because $\iota$ is an algebra map and $\mathrm{tr}_M$ is a trace on $H_{n_1}(q)$. It has the Markov property, because $\iota$ sends $x\sigma_m$ to $\iota(x)\sigma_m$ and the Markov property holds in $H_{n_1}(q)$. By uniqueness on $H_{n_0}(q)$,
-\[
-  \mathrm{tr}_M(\iota x) = \mathrm{tr}_M(x) \qquad \text{for every } x \in H_{n_0}(q).
-\]
-
-\textbf{Step 2. The two normal forms name the same element.} The fine particle $P^{\uparrow}$ carries the class $[\iota(K)]_M$. Its Gröbner–Shirshov normal form $T_w^{\uparrow}$ is a particular way of writing the element $\iota(T_w^{\downarrow})$ of $H_{n_1}(q)$, since normal forms are unique representatives of elements and $\iota$ is an algebra map. The trace depends on the element, not on how it is written, so
-\[
-  \mathrm{tr}_M(T_w^{\uparrow}) = \mathrm{tr}_M\bigl(\iota\,T_w^{\downarrow}\bigr) = \mathrm{tr}_M(T_w^{\downarrow}),
-\]
-the second equality being Step 1. An unfolding through several levels is a composite of inclusions, and composing the equality of Step 1 along the chain gives the same conclusion for every composite morphism of the \hyperref[def:confinement-category]{confinement category}.
-
-\textbf{Step 3. Trace-class invariants.} A trace-class invariant $\mathcal{F}$ is one whose value on a confined particle is a function of the Markov trace of its normal form. Equal traces therefore give equal values, $\mathcal{F}(P) =\allowbreak{} \mathcal{F}(P^{\uparrow})$, and computing $\mathcal{F}$ at the coarsest admissible level loses nothing.
-\end{proof}
-
-The argument uses only the inclusion $\iota$ and the uniqueness of the Markov trace, so the equality holds for every unfolding morphism. The coverage condition $k_{\max}(P, q, n) \le n$ enters only to say which level is the coarsest admissible one; the trace equality itself does not depend on it.
-
-\phantomsection\label{rem:level-sufficiency-interprets}\subsection{Physical cluster chambers and LP duality}
+\phantomsection\label{rem:confinement-frobenius-reciprocity-interpretation}\phantomsection\label{rem:confinement-sdp-spectral-gap}\phantomsection\label{rem:confinement-sdp-multi-operator}\subsection{Physical cluster chambers and LP duality}
 \label{sec:confinement-phase-chamber-duality}
 \sectionannot{sec:confinement-phase-chamber-duality}
 \phantomsection\label{prose:confinement-phase-chamber-duality-intro}
@@ -37154,7 +37079,7 @@ The proposition has three clauses of different kinds, treated separately below. 
 \phantomsection\label{rem:demand-stability-beta-scaling}\phantomsection\label{rem:nuclear-operator-regimes}\phantomsection\label{rem:nuclear-operator-regimes-interpretation}\phantomsection\label{rem:nuclear-regimes-shadow-price-kinks-prior-art}\phantomsection\label{rem:periodic-table-demand}\begin{proposition}[{Jones--Wenzl $2\ell + 1$ ribbon spin--orbit shape, $2(\ell + 1)$ equatorial belt unification, and the $\bigl(\tfrac{41}{676}, \tfrac{4}{53}\bigr)$ coupling window}]
   \label{prop:framing-spin-orbit-belt-scale}
   \blockannot[compiled]{prop:framing-spin-orbit-belt-scale}{QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package}{meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale.md}
-  \uses{meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:categorical-lagrangian, prop:shell-closure-stability, prop:demand-stability}
+  \uses{meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:categorical-lagrangian, prop:shell-transition-knot}
 Let $R$ be a commutative ring with unit $A \in R^\times$ ($q := A^4 \in R^\times$), and for each integer $n \ge 0$ let $\theta_n(A) :=\allowbreak{} (-1)^n A^{n(n+2)} \in R^\times$ denote the Jones--Wenzl ribbon twist on the $n$-strand idempotent ($n = 2j$) \cite{wenzl1987-projections,kauffman-lins1994}:
 
 \begin{enumerate}
@@ -37168,7 +37093,7 @@ isolating the exact $2\ell + 1$ Landé doublet $\ell$-dependence \cite{mayer1949
 \[
 (2\ell + 1)(2\ell + 3) - (2\ell - 1)(2\ell + 1) = 4(2\ell + 1) = 2(m_\ell + m_{\ell - 1}).
 \]
-Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occupancies and the equatorial-belt cumulative closures coincide termwise with $(2, 8, 20, 28, 50, 82, 126)$ (\hyperref[prop:shell-closure-stability]{shell-closure stability}, \hyperref[prop:demand-stability]{demand-profile stability}).
+Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occupancies and the equatorial-belt cumulative closures coincide termwise with $(2, 8, 20, 28, 50, 82, 126)$ (\hyperref[prop:shell-transition-knot]{the arithmetic of the closures}).
 3. \emph{Energy-scale homogeneity and the exact $\bigl(\tfrac{41}{676}, \tfrac{4}{53}\bigr)$ zero-false-positive window.} Over any strict linearly ordered commutative ring, rescaling $(\omega, C, D) \mapsto\allowbreak{} (V_0 \omega, V_0 C, V_0 D)$ by any positive energy carrier $V_0 > 0$ multiplies all centroid-subtracted Nilsson splittings by $V_0$ while preserving both the seven-shell Mayer--Jensen intruder cone and the hexagonal zero-false-positive chamber across cumulative occupancy $\le 184$: closure ordering fixes neither $V_0$ nor its mass-number scaling. Over any strict ordered field $K$, every $(\omega, C, D)$ in the cumulative-$\le 184$ zero-false-positive chamber satisfies
 \[
 \frac{41}{676} < \frac{C}{\omega} < \frac{4}{53}, \qquad \frac{1}{53} < \frac{D}{\omega} < \frac{11}{430}.
@@ -37180,10 +37105,10 @@ Across major shells $k = 0, \dots, 6$, the Mayer--Jensen cumulative subshell occ
 \begin{proof}[{Proof (Lean verified) of the ribbon spin--orbit shape, equatorial belt unification, and coupling-window proposition}]
   \label{prf:framing-spin-orbit-belt-scale}
   \blockannot[drafted]{prf:framing-spin-orbit-belt-scale}{QOU.Nuclear.FramingSpinOrbitBeltScaleBridge.framing_spinOrbit_belt_scale_package}{meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale-proof.md}
-  \uses{prop:framing-spin-orbit-belt-scale, meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:categorical-lagrangian, prop:shell-closure-stability, prop:demand-stability}
+  \uses{prop:framing-spin-orbit-belt-scale, meqou-foundations:def:quantum-observable-universe, meqou-foundations:def:categorical-lagrangian, prop:shell-transition-knot}
 \emph{Item 1.} In the group of units $R^\times$, $(u_{\mathrm{strand}} \theta_{2\ell-1}(A))^{-1} =\allowbreak{} \theta_{2\ell-1}(A)^{-1} u_{\mathrm{strand}}^{-1}$, and commutativity of $R^\times$ cancels $u_{\mathrm{strand}} u_{\mathrm{strand}}^{-1} =\allowbreak{} 1$. Since $2\ell + 1$ and $2\ell - 1$ are both odd for $\ell \ge 1$, $(-1)^{2\ell+1} =\allowbreak{} (-1)^{2\ell-1} =\allowbreak{} -1$, while $(2\ell +\allowbreak{} 1)(2\ell +\allowbreak{} 3) -\allowbreak{} (2\ell -\allowbreak{} 1)(2\ell +\allowbreak{} 1) =\allowbreak{} 4(2\ell +\allowbreak{} 1)$, leaving $A^{4(2\ell+1)} = (A^4)^{2\ell+1}$.
 
-\emph{Item 2.} For $\ell \ge 1$, the aligned subshell $j_+ = \ell + \tfrac{1}{2}$ has degeneracy $2j_+\allowbreak{} + 1 =\allowbreak{} 2\ell +\allowbreak{} 2 =\allowbreak{} 2(\ell +\allowbreak{} 1) =\allowbreak{} m_\ell$, and the anti-aligned partner $j_- = \ell - \tfrac{1}{2}$ has degeneracy $2j_-\allowbreak{} + 1 =\allowbreak{} 2\ell =\allowbreak{} 2((\ell -\allowbreak{} 1) +\allowbreak{} 1) =\allowbreak{} m_{\ell - 1}$, so $(2j_+ + 1) - (2j_- + 1) = 2$ and $2(m_\ell +\allowbreak{} m_{\ell - 1}) =\allowbreak{} 2(4\ell +\allowbreak{} 2) =\allowbreak{} 4(2\ell +\allowbreak{} 1) =\allowbreak{} (2\ell +\allowbreak{} 1)(2\ell +\allowbreak{} 3) -\allowbreak{} (2\ell -\allowbreak{} 1)(2\ell +\allowbreak{} 1)$. Direct finite evaluation across $k = 0, \dots, 6$ verifies that both the Mayer--Jensen major-shell cumulative sums and the $\vert S_3\vert  = 6$ equatorial-belt cumulative sums equal $(2, 8, 20, 28, 50, 82, 126)$ (\hyperref[prop:shell-closure-stability]{shell-closure stability}, \hyperref[prop:demand-stability]{demand-profile stability}).
+\emph{Item 2.} For $\ell \ge 1$, the aligned subshell $j_+ = \ell + \tfrac{1}{2}$ has degeneracy $2j_+\allowbreak{} + 1 =\allowbreak{} 2\ell +\allowbreak{} 2 =\allowbreak{} 2(\ell +\allowbreak{} 1) =\allowbreak{} m_\ell$, and the anti-aligned partner $j_- = \ell - \tfrac{1}{2}$ has degeneracy $2j_-\allowbreak{} + 1 =\allowbreak{} 2\ell =\allowbreak{} 2((\ell -\allowbreak{} 1) +\allowbreak{} 1) =\allowbreak{} m_{\ell - 1}$, so $(2j_+ + 1) - (2j_- + 1) = 2$ and $2(m_\ell +\allowbreak{} m_{\ell - 1}) =\allowbreak{} 2(4\ell +\allowbreak{} 2) =\allowbreak{} 4(2\ell +\allowbreak{} 1) =\allowbreak{} (2\ell +\allowbreak{} 1)(2\ell +\allowbreak{} 3) -\allowbreak{} (2\ell -\allowbreak{} 1)(2\ell +\allowbreak{} 1)$. Direct finite evaluation across $k = 0, \dots, 6$ verifies that both the Mayer--Jensen major-shell cumulative sums and the $\vert S_3\vert  = 6$ equatorial-belt cumulative sums equal $(2, 8, 20, 28, 50, 82, 126)$ (\hyperref[prop:shell-transition-knot]{the arithmetic of the closures}).
 
 \emph{Item 3.} Every term of the twice centroid-subtracted Nilsson Hamiltonian $2 N_{\mathrm{osc}}\,\omega -\allowbreak{} \bigl(2\ell(\ell +\allowbreak{} 1) -\allowbreak{} N_{\mathrm{osc}}(N_{\mathrm{osc}} +\allowbreak{} 3)\bigr) D \mp\allowbreak{} \{2\ell, 2(\ell +\allowbreak{} 1)\} C$ is homogeneous of degree $1$ in $(\omega, C, D)$, so left multiplication by $V_0 > 0$ preserves every strict linear inequality defining the Mayer--Jensen cone and the cumulative-$\le 184$ hexagonal chamber. On the six hexagonal facets $12C + 5D < \omega$, $8C + 18D < \omega$, $-3C + 47D < \omega$, $\omega < 14C + 6D$, $\omega < 8C + 23D$, and $\omega < 5C + 33D$ (which entail $\omega > 0$), the nonnegative linear combinations $47(14C +\allowbreak{} 6D) -\allowbreak{} 6(-3C +\allowbreak{} 47D) =\allowbreak{} 676 C >\allowbreak{} 41\omega$, $33(12C +\allowbreak{} 5D) -\allowbreak{} 5(5C +\allowbreak{} 33D) =\allowbreak{} 371 C <\allowbreak{} 28\omega$ ($\frac{28}{371} = \frac{4}{53}$), $12(5C +\allowbreak{} 33D) -\allowbreak{} 5(12C +\allowbreak{} 5D) =\allowbreak{} 371 D >\allowbreak{} 7\omega$ ($\frac{7}{371} = \frac{1}{53}$), and $3(8C +\allowbreak{} 18D) +\allowbreak{} 8(-3C +\allowbreak{} 47D) =\allowbreak{} 430 D <\allowbreak{} 11\omega$ yield $\frac{41}{676} <\allowbreak{} \frac{C}{\omega} <\allowbreak{} \frac{4}{53}$ and $\frac{1}{53} <\allowbreak{} \frac{D}{\omega} <\allowbreak{} \frac{11}{430}$.
 
@@ -38110,7 +38035,7 @@ What is not claimed:
 \begin{itemize}
   \item Exchanges that move different numbers of strands are not compared. The one that moves none costs nothing, so least action does not by itself bind two nucleons.
   \item A swap inside one nucleon costs the same as a swap between two, so least action does not prefer a bond even when $m$ is fixed.
-  \item This is not a statement about the $q$-ILP with a fixed number of strands. That problem asks the strands of each particle to close on themselves, which excludes every exchange between nucleons, swaps included.
+  \item This is not a statement about the $q$-ILP with a fixed number of strands. That problem allows strands to be exchanged between nucleons only when the joined state does not split into separate pieces and its block characters are not negative. It also does not fix the number of moved strands.
   \item The three bonds of item 2 are a limit. Nothing here divides the strands of a nucleon evenly among more than three neighbours.
 \end{itemize}
 \end{proposition}
@@ -38190,6 +38115,66 @@ Every term on the right is nonnegative, because $2\langle\psi, e_{tt'}\psi\rangl
 \emph{Item 5.} Count every pair from both of its ends. Twice the energy is then a sum over the strands. A strand in $n \ge 1$ pairs contributes at least $kn - g(n+1) = (k - 2g) + (k-g)(n-1)$, in units of $\langle\psi,\psi\rangle$, by item 4 multiplied by $g \ge 0$. This is at least $k - 2g$ because $k \ge g$, and a strand in no pair contributes $0 \ge k - 2g$. That is the bound. If $g < k < 2g$, equality fails for $n = 0$ and for $n \ge 2$, so $n = 1$ for every strand. In a complete pairing each strand has $n = 1$ and its bond has the full value $2$, so each contributes $k - 2g$.
 
 \emph{Item 6.} Add the two states that pair neighbours on the ring, with signs so that they support each other. A finite check over the $16$ configurations gives $\langle\psi,\psi\rangle = 12$ and total value $72$ for the four bonds, which is $6\,\langle\psi,\psi\rangle$. So the energy is $4k - 6g$ in units of $\langle\psi,\psi\rangle$. The bound is $2k - 4g$, and $4k - 6g < 2k - 4g$ exactly when $k < g$.
+\end{proof}
+
+\begin{proposition}[{An electrical network prefers swaps to a one-way loop}]
+  \label{prop:network-prefers-swaps}
+  \blockannot[drafted]{prop:network-prefers-swaps}{QOU.Nuclear.NetworkPrefersSwaps.tree_swaps_ge_loop}{meqou-standard-model/nuclear-interactions/network-prefers-swaps.md}
+  \uses{prop:neutral-bonds-least-action, prop:gain-for-neutral-bonds}
+Read nucleons as the nodes of an electrical network and each strand that an \hyperref[prop:neutral-bonds-least-action]{exchange} takes from one nucleon to another as a conductor between them. A conductor has no direction, so the network does not see which way a strand runs. All conductances are nonnegative elements of a linearly ordered commutative ring.
+
+Let $Z$ be the set of edges of a cycle through $\ell \ge 3$ nucleons. Compare two exchanges along $Z$:
+
+\begin{itemize}
+  \item \emph{the loop} takes one strand from each nucleon to the next, and puts one conductor $c$ on each of the $\ell$ edges;
+  \item \emph{the swaps without $e$}, for an edge $e$ of $Z$, exchange two strands along every other edge of $Z$, and put two conductors, together $2c$, on each of these $\ell - 1$ edges.
+\end{itemize}
+
+The loop moves $\ell$ strands in one loop. The swaps move $2(\ell - 1)$ strands in $\ell - 1$ loops. The cost is the number of moved strands minus the number of loops, so it is $\ell - 1$ crossings for both.
+
+Let the rest of the network, with conductance $b_f$ on the edge $f$, be the same for both, and write $w_f$ for the total conductance on $f$. For a finite family $F$ of finite sets of edges put $S_F(w) =\allowbreak{} \sum_{T \in F} \prod_{f \in T} w_f$.
+
+\begin{enumerate}
+  \item \emph{On the average.} Suppose no member of $F$ contains all of $Z$. Then
+\end{enumerate}
+\[
+  \frac1\ell \sum_{e \in Z} S_F(\text{swaps without } e) \;\ge\; S_F(\text{loop}),
+\]
+where the inequality is read after multiplication by $\ell$.
+2. \emph{Trees and forests.} If every member of $F$ is the edge set of a graph without cycles, then for some edge $e$ of $Z$ the swaps without $e$ have $S_F$ at least as large as the loop.
+3. \emph{Energy.} Let $L$ be a function with values in the same ring that is nondecreasing on the positive elements, for example the logarithm over the real numbers, and give the network the energy $-\kappa\,L(S_F(w))$ with $\kappa \ge 0$. In the setting of item 2, if $S_F$ is positive for the loop, some choice of swaps has no more energy than the loop.
+
+The two families that matter are the spanning trees of the complete graph on the nodes, where an edge without a conductor has $w_f = 0$, whose sum is the determinant of the network Laplacian with the row and column of one node removed, and the spanning trees of the complete graph with one more node, the ground, whose sum is the determinant of the Laplacian plus the conductances to ground. This is the matrix-tree theorem [@chaiken1982]. So the logarithm of either determinant, when it is positive for the loop, is a gain that never prefers a one-way loop to every choice of swaps. Swaps make neutral bonds, because one strand goes each way. The loop does not, because each of its bonds carries one strand one way and none back. This sets the network apart from \hyperref[prop:gain-for-neutral-bonds]{an equal gain for each bond}, for which a loop through three nucleons, as soon as it gains anything, beats every exchange made of swaps.
+
+The conductances may depend on the parameter $q$ of the model. Only their being nonnegative is used.
+
+What is not claimed:
+
+\begin{itemize}
+  \item That a nuclear bond has this energy, or how many crossings one unit of it is worth. So it is not shown that a bond forms.
+  \item That the swaps are always available. A nucleon between two swaps gives two strands, and it gives only one to the loop. If its strands are used elsewhere, the comparison does not apply.
+  \item That the best exchange of all is made of swaps. The comparison replaces one loop, with the rest of the network fixed.
+  \item That two neutrons are unbound. With the same conductance for every strand, the same exchange gives two neutrons the energy that it gives a proton and a neutron.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}[{Proof: Doubled conductances outweigh the missing edge}]
+  \label{prf:network-prefers-swaps}
+  \blockannot[drafted]{prf:network-prefers-swaps}{QOU.Nuclear.NetworkPrefersSwaps.swaps_ge_loop}{meqou-standard-model/nuclear-interactions/network-prefers-swaps-proof.md}
+  \uses{prop:network-prefers-swaps}
+A tree can use some edges of the cycle, but never all of them. On each edge that it uses the swaps offer twice the conductance. The price is that one edge is missing. The proof weighs the two: a tree that uses many edges of the cycle is hurt more often by the missing edge, but gains a factor of two for each edge it uses, and the factor wins.
+
+\emph{Item 1.} Fix $T \in F$ and expand the product of the conductances $w_f$ over $T$. Each term picks a set $A \subseteq T$ of edges on which the conductor of the exchange is used, and the background $b_f$ on the remaining edges of $T$. Only sets $A \subseteq Z$ contribute. Let $A$ have $k$ edges. For the loop its term is $c^k$ times the background product. For the swaps without $e$ it is $(2c)^k$ times the same product if $e \notin A$, and $0$ if $e \in A$. So in the sum over $e$ the term occurs $\ell - k$ times, and it is enough that
+\[
+  \ell \;\le\; (\ell - k)\,2^k .
+\]
+Here $k < \ell$, because $T$ does not contain all of $Z$. Put $m = \ell - k \ge 1$. Then $m\,2^k \ge\allowbreak{} m(1 +\allowbreak{} k) \ge\allowbreak{} m +\allowbreak{} k =\allowbreak{} \ell$. The factor $c^k$ and the background products are not negative, so the inequalities for the separate terms add up.
+
+\emph{Item 2.} If a set $T$ contained all edges of the cycle, the graph with edge set $T$ would contain the cycle. So item 1 applies. If the average over $e$ is at least the value of the loop, then so is the value for some $e$.
+
+\emph{Item 3.} Take the edge $e$ of item 2. The value of $S_F$ for the swaps is at least that of the loop, which is positive, so $L$ of it is at least as large, and multiplying by $-\kappa \le 0$ turns the inequality round.
+
+\emph{The smallest case.} On three nucleons with nothing else in the network, the loop has three spanning trees of weight $c^2$, together $3c^2$. Two swaps make one tree of weight $(2c)^2 = 4c^2$. Each costs two crossings.
 \end{proof}
 
 \begin{definition}[{Radial-star valence homogenization of the one-cell edge share complex with pion-sphere Fermi kinetic symmetry and Kramers singlet pairing}]
@@ -42751,22 +42736,21 @@ For a nucleus with $Z$ protons, $N$ neutrons and $A = Z + N$ nucleons, other tha
   \qquad \kappa = \frac{9}{4 q_0},
 \]
 where $a_{\mathrm{kin}}$ is the kinetic symmetry coefficient of the nucleon lattice. This is the droplet form \cite{myers-swiatecki1969,danielewicz2003}.
-3. \emph{Deformation.} Let $\beta_2$ be the deformation of \hyperref[def:prolate-fcc-quadrupole-wkb]{the polar placement}. The binding energy gains $\tfrac12 C_2\,\beta_2^2$, with
+3. \emph{Deformation.} Let $\beta_2$ be the deformation of \hyperref[def:prolate-fcc-quadrupole-wkb]{the polar placement}. The binding energy loses $\tfrac{5}{4\pi} C_2\,\beta_2^2$, with
 \[
   C_2 = \max\bigl(0,\ \tfrac25\,a_{\mathrm{s}} A^{2/3} - \tfrac15 E_{\mathrm{C}}\bigr)
 \]
-built from the surface energy $a_{\mathrm{s}} A^{2/3}$ and the Coulomb energy $E_{\mathrm{C}}$ as in the liquid drop \cite{bohr-wheeler1939}. The shell energy is multiplied by $e^{-\theta^2}$, where $\theta =\allowbreak{} \beta_2/(\sqrt{4\pi/5}\,A^{-1/3})$.
+built from the surface energy $a_{\mathrm{s}} A^{2/3}$ and the Coulomb energy $E_{\mathrm{C}}$ as in the liquid drop \cite{bohr-wheeler1939}. The sign and the factor are not chosen: with $\alpha_2^2 =\allowbreak{} \tfrac{5}{4\pi}\beta_2^2$, the shape factors of a deformed ball show that deformation raises the surface and Coulomb energies together by this amount, to second order in $\beta_2$, when $C_2 > 0$. The shell energy is multiplied by $e^{-\theta^2}$, where $\theta =\allowbreak{} \beta_2/(\sqrt{4\pi/5}\,A^{-1/3})$.
 
-Four things are chosen here besides the polar placement:
+Three things are chosen here besides the polar placement:
 
 \begin{itemize}
   \item \emph{The surface ratio $\kappa = 9/(4q_0)$.} The droplet form itself follows from \hyperref[prop:droplet-skin-ratio-free]{the cheapest split of the neutron excess} between volume and surface. Its ratio $\kappa$ does not: every positive number is the ratio of some pair of stiffnesses. In the droplet model $\kappa = 9J/(4Q)$, with $J$ the symmetry energy and $Q$ the stiffness of the neutron skin, so the choice made here is $Q = q_0 J$. The count of broken bonds on a $(111)$ facet of the lattice, $3$ of $12$, does not give this number.
   \item \emph{The charge width $a = \tfrac12\bar\lambda_\pi$.} The closed form holds for every width $a > 0$.
   \item \emph{The damping $e^{-\theta^2}$.} No derivation from the levels of a deformed well is known for it. Other computations of the model use $e^{-4\theta^2}$ for a second part of the shell energy, or replace $\theta^2$ by $\theta^2/(1+\theta^2)$.
-  \item \emph{The sign and size of the deformation term.} For the liquid drop the sign is known: with $\alpha_2^2 =\allowbreak{} \tfrac{5}{4\pi}\beta_2^2$, the shape factors of a deformed ball show that deformation changes the surface and Coulomb energies together by $+\tfrac{5}{4\pi}C_2\beta_2^2$ when $C_2 > 0$, to second order in $\beta_2$. This is a cost, so these two energies lower the binding energy by that amount. The model instead counts $\tfrac12 C_2\beta_2^2$ as a gain, with the opposite sign and another factor. A gain of $\tfrac{5}{4\pi}C_2\beta_2^2$ would follow if $\beta_2$ were the stationary point of an energy with a driving term linear in $\beta_2$, as in \hyperref[thm:droplet-isobaric-and-davies-nix-slope-laws]{item 3 of the droplet theorem}. Here $\beta_2$ comes from the placement and no driving term is derived. So the gain is a choice of the model, and it does not agree with the liquid drop by itself. Other computations of the model use a different factor, subtract the term, or leave it out.
 \end{itemize}
 
-The computed tables show the spherical version, which uses only items 1 and 2, and the prolate version, which uses all three.
+The computed tables show the spherical version, which uses only items 1 and 2, the prolate version, which uses all three, and the version in which each nucleus takes whichever of the two shapes has the lower energy.
 \end{definition}
 
 \begin{proposition}[{Volume, surface and Coulomb energy give the binding per nucleon exactly one maximum}]
@@ -44107,13 +44091,13 @@ and because $n_\sigma < d_\sigma$ implies $0 < d_\sigma - n_\sigma$ (hence $0 < 
 \begin{definition}[{The model's choice of the $2 \times 2$ parity-doublet $Y_{30}$ octupole coupling, polar-$\Lambda_{\mathrm{FCC}}$ $Y_{40}$ hexadecapole compliance stiffness, and signed Land\textbackslash\{\}'e--Nordheim Gallagher--Moszkowski spin-exchange scale}]
   \label{def:shared-cluster-octupole-alpha-and-gm-qbeta}
   \blockannot[drafted]{def:shared-cluster-octupole-alpha-and-gm-qbeta}{QOU.Nuclear.SharedClusterOctupoleAlphaAndSpinProjectedBeta.SharedClusterOctupoleAlphaAndSpinProjectedBetaClass}{meqou-standard-model/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.md}
-  \uses{thm:shared-cluster-octupole-alpha-and-spin-projected-beta, def:isobaric-qbeta-wigner-tfs, thm:composite-beta-shape-and-benchmark-upgrade}
+  \uses{thm:shared-cluster-octupole-alpha-and-spin-projected-beta, def:isobaric-qbeta-wigner-tfs, thm:composite-beta-shape-and-benchmark-upgrade, meqou-foundations:prop:quadrupole-axisymmetric-jet-shape-factors, meqou-foundations:prop:hexadecapole-axisymmetric-jet-shape-factors}
 \emph{This definition records a choice of the model, not a derived statement.}
 
 At the proton-anchored aether modulus $q_0 > 1$, electron rest-energy scale $m_e$, fine-structure root $\alpha_{\mathrm{EM}}(q_0)$, charged-pion Compton range $\bar\lambda_\pi =\allowbreak{} \hbar c / m_{\pi^\pm}$, tetrahedral quartet quantum $w_{\mathrm{tet}}(q_0)$, and spin--orbit energy scale $E_{\mathrm{TD}}(q_0) =\allowbreak{} \tfrac{1}{2}(q_0 -\allowbreak{} q_0^{-1})^2 m_{\pi^\pm}^2 / m_{\mathfrak{p}}$ (\hyperref[def:isobaric-qbeta-wigner-tfs]{the model's shared-$A$ isobaric scale choice}):
 
 \begin{enumerate}
-  \item \emph{Parity-projected $\Delta l = \Delta j = 3$ octupole correlation and compliance-weighted polar-$\Lambda_{\mathrm{FCC}}$ hexadecapole surface stiffness.} Across Mayer--Jensen intruder bands $[M_k, M_{k+1}]$ ($M_k \in \{28, 50, 82, 126, 184\}$, oscillator index $N_{\mathrm{osc}} \in \{3, 4, 5, 6, 7\}$, normal-partner degeneracy $n_* = 2 N_{\mathrm{osc}} - 2$) \cite{mayer1949,moller1995}, the unperturbed parity-doublet gap $\Delta E_3 :=\allowbreak{} 3 E_{\mathrm{TD}}(q_0)$ and cooperative $Y_{30}(0)^2 = \tfrac{7}{4\pi}$ octupole coupling $V_{\mathrm{oct}}(Z, N) :=\allowbreak{} \tfrac{7}{4\pi}\,(3 w_{\mathrm{tet}}(q_0) / A^{1/3})\,g_{\mathrm{oct}}^{(p)}(Z)\,g_{\mathrm{oct}}^{(n)}(N)$ determine the smooth lower-branch octupole correlation binding $B_{\mathrm{oct}}(Z, N) =\allowbreak{} \tfrac{1}{2}\bigl(\sqrt{\Delta E_3^2 + 4 V_{\mathrm{oct}}(Z, N)^2} -\allowbreak{} \Delta E_3\bigr) \ge\allowbreak{} 0$, while centered polar-$\Lambda_{\mathrm{FCC}}$ degree-$4$ moments $\beta_4^{\mathrm{FCC}}(Z, N) =\allowbreak{} \tfrac{6\sqrt{\pi}}{7}\bigl(\bar p_4(A_{\mathrm{eff}}) -\allowbreak{} \bar p_4(A_{\mathrm{core}})\bigr)$ combine with $L = 4$ Bohr--Wheeler stiffness $C_4^{\mathrm{BW}}(Z, A) =\allowbreak{} \max\bigl(0,\, a_{\mathrm{surf}} A^{2/3} -\allowbreak{} \tfrac{5}{27} E_C(Z, A)\bigr)$ and spherical-harmonic virial equilibrium stabilization $+\tfrac{2L + 1}{8\pi} C_L^{\mathrm{BW}} (\beta_L^{\mathrm{eq}})^2$ ($L \in \{2, 4\}$) \cite{bohr-wheeler1939,nilsson1955}.
+  \item \emph{Parity-projected $\Delta l = \Delta j = 3$ octupole correlation and compliance-weighted polar-$\Lambda_{\mathrm{FCC}}$ hexadecapole surface stiffness.} Across Mayer--Jensen intruder bands $[M_k, M_{k+1}]$ ($M_k \in \{28, 50, 82, 126, 184\}$, oscillator index $N_{\mathrm{osc}} \in \{3, 4, 5, 6, 7\}$, normal-partner degeneracy $n_* = 2 N_{\mathrm{osc}} - 2$) \cite{mayer1949,moller1995}, the unperturbed parity-doublet gap $\Delta E_3 :=\allowbreak{} 3 E_{\mathrm{TD}}(q_0)$ and cooperative $Y_{30}(0)^2 = \tfrac{7}{4\pi}$ octupole coupling $V_{\mathrm{oct}}(Z, N) :=\allowbreak{} \tfrac{7}{4\pi}\,(3 w_{\mathrm{tet}}(q_0) / A^{1/3})\,g_{\mathrm{oct}}^{(p)}(Z)\,g_{\mathrm{oct}}^{(n)}(N)$ determine the smooth lower-branch octupole correlation binding $B_{\mathrm{oct}}(Z, N) =\allowbreak{} \tfrac{1}{2}\bigl(\sqrt{\Delta E_3^2 + 4 V_{\mathrm{oct}}(Z, N)^2} -\allowbreak{} \Delta E_3\bigr) \ge\allowbreak{} 0$, while centered polar-$\Lambda_{\mathrm{FCC}}$ degree-$4$ moments $\beta_4^{\mathrm{FCC}}(Z, N) =\allowbreak{} \tfrac{6\sqrt{\pi}}{7}\bigl(\bar p_4(A_{\mathrm{eff}}) -\allowbreak{} \bar p_4(A_{\mathrm{core}})\bigr)$ combine with $L = 4$ Bohr--Wheeler stiffness $C_4^{\mathrm{BW}}(Z, A) =\allowbreak{} \max\bigl(0,\, a_{\mathrm{surf}} A^{2/3} -\allowbreak{} \tfrac{5}{27} E_C(Z, A)\bigr)$ to the deformation cost $\tfrac{2L + 1}{4\pi} C_L^{\mathrm{BW}} \beta_L^2$ ($L \in \{2, 4\}$) \cite{bohr-wheeler1939,nilsson1955}, which the binding energy loses. This cost is not chosen: it is proved for the quadrupole and the hexadecapole shape. A nucleus keeps the sphere whenever deforming costs more than it gains.
   \item \emph{Signed Land'e--Nordheim spin-exchange odd--odd pairing and three-dimensional Behrens--B"uhring benchmark half-lives.} For odd--odd nuclei with active valence subshells $(l_p, j_p = l_p \pm \tfrac{1}{2})$ and $(l_n, j_n = l_n \pm \tfrac{1}{2})$, the signed Clebsch--Gordan intrinsic spin projections $s_{jj}(l, l +\allowbreak{} \tfrac{1}{2}) =\allowbreak{} +\frac{l + 1}{2l + 1}$ and $s_{jj}(l, l -\allowbreak{} \tfrac{1}{2}) =\allowbreak{} -\frac{l}{2l + 1}$ interpolate with midpoint quadrupole deformation $\theta_{2,\mathrm{mid}}^2$ via $\Sigma_{pn}^{\mathrm{Nord}}(\theta_{2,\mathrm{mid}}^2) =\allowbreak{} \frac{s_{jj}(p)\,s_{jj}(n) + \theta_{2,\mathrm{mid}}^2}{1 + \theta_{2,\mathrm{mid}}^2} \in [-1, 1]$ to shift the odd--odd Gallagher--Moszkowski interaction above the spin-averaged centroid as $\delta_{np}^{\mathrm{GM}}(Z, N) =\allowbreak{} \frac{6 w_{\mathrm{tet}}(q_0)}{A}\bigl(1 +\allowbreak{} \tfrac{1}{3}\Sigma_{pn}^{\mathrm{Nord}}(\theta_{2,\mathrm{mid}}^2)\bigr)$ \cite{gallagher-moszkowski1958}, feeding the uniform-sphere Dirac--Coulomb and Behrens--B"uhring unique first-forbidden $C_{1\mathrm{u}}(W) \propto p_e^2 \lambda_2 +\allowbreak{} q_\nu^2$ phase-space integral (\hyperref[thm:composite-beta-shape-and-benchmark-upgrade]{Behrens--B"uhring uniform-sphere $1\mathrm{u}$ shape-factor theorem}) \cite{behrens-buhring1971}.
 \end{enumerate}
 
@@ -48586,6 +48570,12 @@ Susumu Ariki.
 \newblock {\em Journal of Mathematics of Kyoto University}, 36(4):789--808,
   1996.
 
+\bibitem{artin1925}
+Emil Artin.
+\newblock {Theorie der Z{\"o}pfe}.
+\newblock {\em Abhandlungen aus dem Mathematischen Seminar der Universit{\"a}t
+  Hamburg}, 4(1):47--72, 1925.
+
 \bibitem{artin-tate-vandenbergh1991}
 Michael Artin, John Tate, and Michel Van~den Bergh.
 \newblock {Modules over regular algebras of dimension 3}.
@@ -48763,13 +48753,6 @@ Claude Bloch and Jules Horowitz.
   syst{\`{e}}me de fermions dans le cas d{\'{e}}g{\'{e}}n{\'{e}}r{\'{e}}}.
 \newblock {\em Nuclear Physics}, 8:91--105, 1958.
 
-\bibitem{bloch2000}
-Spencer~J. Bloch.
-\newblock {\em {Higher Regulators, Algebraic K-Theory, and Zeta Functions of
-  Elliptic Curves}}.
-\newblock Number~11 in CRM Monograph Series. American Mathematical Society,
-  2000.
-
 \bibitem{bohr-mottelson1969}
 A.~Bohr and B.~R. Mottelson.
 \newblock {\em {Nuclear Structure, Volume I: Single-Particle Motion}}.
@@ -48855,6 +48838,11 @@ Igor Burban and Olivier Schiffmann.
 Nicola Cabibbo.
 \newblock {Unitary Symmetry and Leptonic Decays}.
 \newblock {\em Physical Review Letters}, 10(12):531--533, 1963.
+
+\bibitem{calegari-dimitrov-tang2024}
+Frank Calegari, Vesselin Dimitrov, and Yunqing Tang.
+\newblock {The linear independence of $1$, $\zeta(2)$, and $L(2,\chi_{-3})$}.
+\newblock 2024.
 
 \bibitem{caswell1974}
 William~E. Caswell.
@@ -48990,12 +48978,6 @@ A.~De~Rújula, Howard Georgi, and S.~L. Glashow.
 T.~DeGrand, R.~L. Jaffe, K.~Johnson, and J.~Kiskis.
 \newblock {Masses and other parameters of the light hadrons}.
 \newblock {\em Physical Review D}, 12:2060, 1975.
-
-\bibitem{deligne1970}
-Pierre Deligne.
-\newblock {\em {{\'{E}}quations diff{\'{e}}rentielles {\`{a}} points singuliers
-  r{\'{e}}guliers}}, volume 163 of {\em Lecture Notes in Mathematics}.
-\newblock Springer, 1970.
 
 \bibitem{deligne-goncharov2005}
 Pierre Deligne and Alexander~B. Goncharov.
@@ -49983,6 +49965,11 @@ W.~B.~Raymond Lickorish.
 \newblock {\em {An Introduction to Knot Theory}}.
 \newblock Number 175 in Graduate Texts in Mathematics. Springer, 1997.
 
+\bibitem{lindemann1882}
+F.~Lindemann.
+\newblock {Ueber die Zahl $\pi$}.
+\newblock {\em Mathematische Annalen}, 20:213--225, 1882.
+
 \bibitem{lipkin1960}
 Harry~J Lipkin.
 \newblock {Collective motion in many-particle systems}.
@@ -50434,6 +50421,11 @@ Marc Rosso and Vaughan F.~R. Jones.
 \newblock {On the invariants of torus knots derived from quantum groups}.
 \newblock {\em Journal of Knot Theory and Its Ramifications}, 2(1):97--112,
   1993.
+
+\bibitem{roy1992}
+Damien Roy.
+\newblock {Matrices whose coefficients are linear forms in logarithms}.
+\newblock {\em Journal of Number Theory}, 41(1):22--47, 1992.
 
 \bibitem{rucker2012}
 Rudy Rucker.
@@ -50922,7 +50914,7 @@ Andreas Čap and A.~Rod Gover.
 \chapter*{Glossary of Definitions}
 \label{app:definition-glossary}
 \addcontentsline{toc}{chapter}{Glossary of Definitions}
-Every definition in the text, alphabetically (208 entries). Each term links to its definition; $\forall$ links its Lean declaration.
+Every definition in the text, alphabetically (210 entries). Each term links to its definition; $\forall$ links its Lean declaration.
 \begin{multicols}{2}\small\raggedright
 \par\medskip{\bfseries A}\par\nopagebreak
 \hangindent=1em\hyperref[def:aeon]{Aeon}\dotfill\ref{def:aeon}, p.\,\pageref{def:aeon}\,\folioleanhref{QOU.AeonInheritance.Aeon}{$\forall$}\par
@@ -50942,6 +50934,7 @@ Every definition in the text, alphabetically (208 entries). Each term links to i
 \hangindent=1em\hyperref[def:binding-scale-catalan]{Borromean energy scale $\alpha = m_e \times 8G$}\dotfill\ref{def:binding-scale-catalan}, p.\,\pageref{def:binding-scale-catalan}\,\folioleanhref{QOU.BindingScale.bindingScale_value}{$\forall$}\par
 \hangindent=1em\hyperref[def:aeon-boundary]{Boundary of an aeon}\dotfill\ref{def:aeon-boundary}, p.\,\pageref{def:aeon-boundary}\,\folioleanhref{QOU.AeonInheritance.boundary}{$\forall$}\par
 \hangindent=1em\hyperref[def:breit-wheeler-pair-production]{Breit--Wheeler pair production (categorical)}\dotfill\ref{def:breit-wheeler-pair-production}, p.\,\pageref{def:breit-wheeler-pair-production}\,\folioleanhref{QOU.Archimedean.breitWheeler_channels}{$\forall$}\par
+\hangindent=1em\hyperref[def:bridge-a-factorizable-action]{Bridge A: the $n$-body sector of the action}\dotfill\ref{def:bridge-a-factorizable-action}, p.\,\pageref{def:bridge-a-factorizable-action}\,\folioleanhref{QOU.MassTheory.BridgeAHeckeNStrand.crossN}{$\forall$}\par
 \par\medskip{\bfseries C}\par\nopagebreak
 \hangindent=1em\hyperref[def:decay-energy-scale]{C3: the nucleon mass-split scale (a choice of the model)}\dotfill\ref{def:decay-energy-scale}, p.\,\pageref{def:decay-energy-scale}\,\folioleanhref{QOU.Nuclear.SplitScale.NucleonSplitScale}{$\forall$}\par
 \hangindent=1em\hyperref[def:canonical-braid-interface-composition]{Canonical-braid interface composition $(n_{pp}, n_{pn}, n_{nn})$ for atom $(Z, N)$ in pppnnn ordering}\dotfill\ref{def:canonical-braid-interface-composition}, p.\,\pageref{def:canonical-braid-interface-composition}\,\folioleanhref{QOU.BraidKnot.InterfaceComposition}{$\forall$}\par
@@ -51107,6 +51100,7 @@ Every definition in the text, alphabetically (208 entries). Each term links to i
 \hangindent=1em\hyperref[def:confinement-category]{The confinement category $\mathbf{Conf}$}\dotfill\ref{def:confinement-category}, p.\,\pageref{def:confinement-category}\,\folioleanhref{QOU.BraidKnot.ConfinementCategory}{$\forall$}\par
 \hangindent=1em\hyperref[def:slot-cost]{The cost of a slot and the energy of a word}\dotfill\ref{def:slot-cost}, p.\,\pageref{def:slot-cost}\par
 \hangindent=1em\hyperref[def:decay-functional-weight-trace]{The β-decay functional: the difference of the two $T^3$ components of the weight-space trace}\dotfill\ref{def:decay-functional-weight-trace}, p.\,\pageref{def:decay-functional-weight-trace}\,\folioleanhref{QOU.Nuclear.BetaDecayConjectureAudit.decayFunctional}{$\forall$}\par
+\hangindent=1em\hyperref[def:depth-dictionary]{The depth dictionary: quantum polylogarithms and weights of values}\dotfill\ref{def:depth-dictionary}, p.\,\pageref{def:depth-dictionary}\par
 \hangindent=1em\hyperref[def:two-filtration-bridge-general]{The depth of a cell by its bar class: self-conjugate $\to$ 2, chiral pair $\to$ 3, for all partitions}\dotfill\ref{def:two-filtration-bridge-general}, p.\,\pageref{def:two-filtration-bridge-general}\,\folioleanhref{QOU.AlgebraicSubstrate.TwoFiltrationBridgeGeneral.bridge_map_general}{$\forall$}\par
 \hangindent=1em\hyperref[def:magic-shell-coupling-kappa]{The expression $\kappa_{\mathrm{closed}} = -E_0 \log(1/h) / [3]_q!$}\dotfill\ref{def:magic-shell-coupling-kappa}, p.\,\pageref{def:magic-shell-coupling-kappa}\,\folioleanhref{QOU.BraidKnot.MagicShellCouplingKappa}{$\forall$}\par
 \hangindent=1em\hyperref[def:linear-spectral-measure]{The generator mode carries the electron unit}\dotfill\ref{def:linear-spectral-measure}, p.\,\pageref{def:linear-spectral-measure}\,\folioleanhref{QOU.Nuclear.SpectralMeasureUnit.GeneratorModeUnit}{$\forall$}\par

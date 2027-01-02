@@ -314,7 +314,7 @@
 
 \title{Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}
 \author{Frederick Leitner}
-\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
+\date{2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -333,7 +333,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries Speculative Formulations of Classical Open Problems in the Quantum Observable Universe}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/399d73f0fba59f2ea8ab2a6dca1416db2babc64d}{\texttt{399d73f0f}})}
+{\large 2027-01-02 (commit \href{https://github.com/litlfred/qou/commit/6f94479eee81bf58c8399a03da24a46c4f999f38}{\texttt{6f94479ee}})}
 \end{center}
 
 \vspace{0.8em}
@@ -1024,7 +1024,47 @@ The loop acts in two ways at once: as the number $q$, because of the twist, and 
 \emph{The projective line.} Every $G$-bundle on $\mathbb{P}^1$ is induced from a $T$-bundle. Its degree $\lambda$ is unique up to the Weyl group. If $\lambda \neq 0$, there is a $\mu$ with $n = \kappa(\lambda, \mu) \neq 0$, and $q^n - 1$ is a unit: for negative $n$ it is $-q^n(q^{-n} - 1)$. So all stalks vanish except at the trivial bundle. The trivial bundle is an open point, because $H^1(\mathbb{P}^1, \mathfrak{g} \otimes \mathcal{O}) =\allowbreak{} 0$, and its automorphism group is $G$. The group $G$ acts on the fibre of $\mathcal{L}$ there through a character. This character has weight $\kappa(0, \mu) = 0$ on every $\mu$, so it is trivial. Hence $\mathcal{L}^\times$ over this point is $\mathbb{C}^\times \times BG$. Since $G$ is connected, a sheaf on it with monodromy $q$ is an $R$-module. A sheaf whose stalks vanish outside an open set is the extension by zero of its restriction to that set. So the stalk at the trivial bundle is an equivalence, as in item 2. Nilpotence is no condition here: the characteristic coefficients of a Higgs field are sections of powers of the canonical bundle of positive degree, and on $\mathbb{P}^1$ these are zero.
 \end{proof}
 
-\phantomsection\label{rem:dq-module-consequences}\section{$q$-Hecke correspondences}
+\phantomsection\label{rem:dq-module-consequences}\begin{proposition}[{The $q$-Langlands statement for a torus}]
+  \label{prop:q-gl-torus-case}
+  \blockannot[compiled]{prop:q-gl-torus-case}{QOU.QGeometricLanglands.TorusCase.char_eq_of_commute}{speculative-open-problems/q-geometric-langlands/q-gl-torus-case.md}
+  \uses{thm:q-gl-betti-torus, prop:dq-module-support, def:dq-module-bun-g, conj:q-geometric-langlands}
+Let $X$ be a smooth projective curve of genus $g$ over $\mathbb{C}$. Let $T$ be a torus with cocharacter lattice $\Lambda$ and dual torus $\check T$, and let $\kappa$ be an even level. Let $\mathcal{L}$ be a line bundle of level $\kappa$ on $\mathrm{Bun}_T(X)$ whose Chern class satisfies the assumption of the case of tori in \hyperref[prop:dq-module-support]{where a $\mathcal{D}_q$-module lives}. Put $L =\allowbreak{} H_1(X, \mathbb{Z}) \otimes \Lambda$, with the form $\omega$ and the quantum torus $\mathcal{O}_q$ of the \hyperref[thm:q-gl-betti-torus]{correspondence for a torus}, built from a form $c$ with $\omega(v, w) = c(v, w) - c(w, v)$. Let $R$ be a commutative ring and $q \in R$ a unit.
+
+Those two results together give an equivalence
+\[
+  \mathbb{L}_q \colon \mathcal{D}_q\text{-}\mathrm{mod}(\mathrm{Bun}_T(X)) \xrightarrow{\ \sim\ } \mathcal{S}_q
+\]
+onto the spectral side $\mathcal{S}_q$ of that correspondence: the $\Lambda$-graded $\mathcal{O}_q$-modules on which $q^{\kappa(\lambda, \mu)}$ acts as $1$ in degree $\lambda$. Its \emph{structure sheaf} $\mathcal{O}$ is $\mathcal{O}_q$ in degree $0$. Let $P$ be the $\mathcal{D}_q$-module that corepresents the stalk at the trivial bundle, a point of degree $0$. A torus has no unipotent radical, so the Whittaker condition is empty; $P$ takes the place of the Poincaré sheaf.
+
+\begin{enumerate}
+  \item \emph{(Property 1 holds.) For every unit $q$, and every $\lambda_0 \in \Lambda^\sharp(q, \kappa)$, $\mathbb{L}_q$ takes the shift of the degree by $\lambda_0$ to the tensor product with the character $\lambda_0$ of $\check T$, and $\mathbb{L}_q(P) \simeq \mathcal{O}$.}
+  \item \emph{(Other equivalences with the same properties.) Let $\chi \colon L \to R^\times$ be a homomorphism. Then $X_v \mapsto \chi(v)\,X_v$ is an automorphism $\varphi_\chi$ of $\mathcal{O}_q$ that fixes $R$. Restriction of scalars along $\varphi_\chi$, in every degree, gives an equivalence $\mathbb{L}_q^\chi$ that has the properties of item 1.}
+  \item \emph{(When two of them agree.) Let $R$ be a domain. If $\mathbb{L}_q^\chi \simeq\allowbreak{} \mathbb{L}_q$, then there is a $w \in L$ with $\chi(v) = q^{\omega(w, v)}$ for all $v$. Conversely, for such a $\chi$ they are isomorphic.}
+  \item \emph{(The normalisation does not fix $\mathbb{L}_q$.) Let $R$ be a domain with $2 \neq 0$, and let $g \geq 1$ and $T \neq 1$. If $q$ is not a root of unity, then for a linear form $f$ on $L$ with $f(v_0) = 1$ the character $v \mapsto (-1)^{f(v)}$ is not of the form in item 3, so $\mathbb{L}_q^\chi \not\simeq\allowbreak{} \mathbb{L}_q$ for it. If $q = 1$, only the trivial character is of that form, so the $\mathbb{L}_1^\chi$ are pairwise non-isomorphic for different $\chi$.}
+  \item \emph{(Roots of unity.) Items 1 to 3 hold for every unit $q$, roots of unity included. So for a torus $\mathbb{L}_q$ does not degenerate at a root of unity.}
+\end{enumerate}
+
+At $q = 1$ the characters $\chi$ are the points of $\mathrm{Hom}(H_1(X, \mathbb{Z}), \check T)(R)$, and $\mathbb{L}_1^\chi$ is $\mathbb{L}_1$ followed by the translation of the $\check T$-local systems by $\chi$. In the classical correspondence this ambiguity is removed by Hecke functors at each point $x$ of $X$, with their dependence on $x$. At generic $q$ and non-degenerate $\kappa$ no Hecke functor is left, because $\Lambda^\sharp(q, \kappa) = 0$, so property 1 with its normalisation does not determine $\mathbb{L}_q$: the twists alone give normalised equivalences with the same Hecke property that are not isomorphic to it. They are not the only ones; restriction along $X_v \mapsto X_{-v}$, for example, gives another. Item 5 is at odds with property 4 of the \hyperref[conj:q-geometric-langlands]{conjecture}, which says that $\mathbb{L}_q$ degenerates at roots of unity.
+\end{proposition}
+
+\begin{proof}[{Proof (Lean verified) of the $q$-Langlands statement for a torus}]
+  \label{prf:q-gl-torus-case}
+  \blockannot[drafted]{prf:q-gl-torus-case}{}{speculative-open-problems/q-geometric-langlands/q-gl-torus-case-proof.md}
+  \uses{thm:q-gl-betti-torus, prop:dq-module-support}
+The equivalence and its Hecke property come from the correspondence for a torus. The normalisation is a statement about the object of degree $0$. The other equivalences come from automorphisms of $\mathcal{O}_q$, and an isomorphism between two of them is multiplication by an element that commutes with the generators up to $\chi$.
+
+\textbf{Item 1.} By the case of tori in \hyperref[prop:dq-module-support]{where a $\mathcal{D}_q$-module lives}, the $\mathcal{D}_q$-modules are the objects of the automorphic side of the \hyperref[thm:q-gl-betti-torus]{correspondence for a torus}. Its item 1 gives the equivalence and the statement on shifts. A $\mathcal{D}_q$-module $F$ of degree $0$ is an $\mathcal{O}_q$-module $M$, and the stalk of $F$ at a point is the underlying $R$-module of $M$. The functor $M \mapsto M$ is corepresented by $\mathcal{O}_q$, because a map of modules $\mathcal{O}_q \to M$ is fixed by the image of $1$. So $\mathbb{L}_q(P)$ corepresents the same functor as $\mathcal{O}$, and the two are isomorphic.
+
+\textbf{Item 2.} The elements $\chi(v)\,X_v$ satisfy the relations of $\mathcal{O}_q$: their product is $\chi(v)\chi(w)\,q^{c(v, w)}\,X_{v + w} =\allowbreak{} q^{c(v, w)}\,\chi(v +\allowbreak{} w)\,X_{v + w}$. So $\varphi_\chi$ is an algebra map, and $\varphi_{\chi^{-1}}$ is its inverse. It fixes $R$, so the scalars $q^{\kappa(\lambda, \mu)}$ act on a twisted module as on the original, and the condition on the degrees is kept. Restriction of scalars along an automorphism is an equivalence, and it commutes with the shift of the degree, which does not change the modules. Finally $\varphi_\chi$ itself is an isomorphism of modules from $\mathcal{O}_q$ to $\mathcal{O}_q$ with the twisted action, because $\varphi_\chi(a x) =\allowbreak{} \varphi_\chi(a)\,\varphi_\chi(x)$. So the twist of $\mathcal{O}$ is isomorphic to $\mathcal{O}$.
+
+\textbf{Item 3.} Both equivalences have the same source, so an isomorphism $\mathbb{L}_q^\chi \simeq\allowbreak{} \mathbb{L}_q$ is a natural isomorphism $\eta$ from the identity of $\mathcal{S}_q$ to the twist. At $\mathcal{O}$ it is a bijection $\eta \colon \mathcal{O}_q \to\allowbreak{} \mathcal{O}_q$ with $\eta(a x) =\allowbreak{} \varphi_\chi(a)\,\eta(x)$. The maps $x \mapsto x b$ are maps of modules from $\mathcal{O}$ to itself, and the twist does not change them, so naturality gives $\eta(x b) = \eta(x)\,b$. Put $u = \eta(1)$. Then $\varphi_\chi(b)\,u = \eta(b) = u\,b$ for every $b$, and $u \neq 0$ because $\eta$ is injective. Take $b = X_v$ and write $u = \sum_w u_w X_w$. The coefficient of $X_{v + w}$ on the two sides is $\chi(v)\,q^{c(v, w)}\,u_w$ and $q^{c(w, v)}\,u_w$. Choose $w$ with $u_w \neq 0$. Since $R$ is a domain, $\chi(v) =\allowbreak{} q^{c(w, v) - c(v, w)} =\allowbreak{} q^{\omega(w, v)}$. Conversely, for this $\chi$ one has $\varphi_\chi(X_v)\,X_w = X_w\,X_v$, so multiplication by the unit $X_w$ is a natural isomorphism from the identity to the twist.
+
+\textbf{Item 4.} Suppose $(-1)^{f(v)} = q^{\omega(w, v)}$ for all $v$. At $v_0$ this says $q^n = -1$ with $n = \omega(w, v_0)$, so $q^{2n} = 1$. If $q$ is not a root of unity, then $n = 0$ and $-1 = 1$, against $2 \neq 0$. A linear form with $f(v_0) = 1$ exists because $L$ is free of positive rank when $g \geq 1$ and $T \neq 1$. At $q = 1$ every $q^{\omega(w, v)}$ is $1$. Two twists $\mathbb{L}_q^\chi$ and $\mathbb{L}_q^{\chi'}$ differ by the twist with $\chi^{-1}\chi'$, so they are isomorphic exactly when $\chi^{-1}\chi'$ has the form of item 3.
+
+\textbf{Item 5.} Nothing in items 1 to 3 used a condition on $q$.
+\end{proof}
+
+\section{$q$-Hecke correspondences}
 \label{sec:q-hecke-correspondences}
 \sectionannot{sec:q-hecke-correspondences}
 \phantomsection\label{sec:q-hecke-correspondences-intro}
@@ -1679,7 +1719,7 @@ function} over the geometry:
 \phantomsection\label{rem:q-chebyshev-function-remark}\begin{conjecture}[{Tannaka--Krein duality for the aether}]
   \label{conj:tannaka-krein-isomorphism}
   \blockannot[spec]{conj:tannaka-krein-isomorphism}{QOU.AlgebraicSubstrate.IsTannakaKreinDual}{speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md}
-  \uses{meqou-foundations:def:categorical-reeb-derivation, meqou-geometry-and-mass:def:local-cohomology-group, def:dq-module-bun-g}
+  \uses{meqou-foundations:def:categorical-reeb-derivation, meqou-geometry-and-mass:def:local-cohomology-group, def:dq-module-bun-g, meqou-foundations:prop:tannaka-krein-equivalence, meqou-foundations:prop:oq-su2-coend, ex:tannaka-krein-su2}
 Tannaka--Krein duality establishes a self-duality between two perspectives on the aether:
 \[
 \mathrm{Rep}_{\mathrm{loc}}(A) \simeq \mathbf{Comod}(\mathcal{H}_\xi),
@@ -1692,7 +1732,14 @@ Here, $\mathrm{Rep}_{\mathrm{loc}}(A)$ is the category of localized $A$-module r
 
 \textbf{What is open.} The two categories above are different categories, and nothing in the framework relates them. The condition, stated over arbitrary parameter categories, is satisfiable --- a category is dual to itself over its own fibre functor --- but that witness is the identity equivalence and establishes only that the condition is satisfiable in principle. No instance is supplied for $\mathrm{Rep}_{\mathrm{loc}}(A)$ and $\mathbf{Comod}(\mathcal{H}_\xi)$; supplying one is the conjecture.
 
-\textbf{The smallest missing premises.} Over a field $R$, a rigid abelian $R$-linear monoidal category with an exact faithful $R$-linear monoidal functor $\tau$ to finite-dimensional vector spaces is equivalent, over $\tau$, to the finite-dimensional comodules of the Hopf algebra $H_\tau$, the coend of $\tau$ \cite{ulbrich1990, joyal-street1991}. No symmetry is needed, and $H_\tau$ need not be commutative; with a symmetry compatible with $\tau$ this is the Tannakian case \cite{saavedra-rivano1972, deligne1990}, which gives a group scheme and does not fit a quantum group. So the statement follows from two premises: that $\mathrm{Rep}_{\mathrm{loc}}(A)$, with a tensor product, is such a category with fibre functor $\tau$, and that $H_\tau$ is isomorphic to $\mathcal{H}_\xi$ as a Hopf algebra. Neither object is defined yet, and the \hyperref[def:dq-module-bun-g]{definition of $\mathcal{D}_q$-modules} does not bear on them: it concerns $\mathrm{Bun}_G(X)$, not the aether.
+\textbf{The smallest missing premises.} Tannaka–Krein reconstruction holds over a commutative ring and needs no symmetry: if $\mathbf{C}$ is an abelian $R$-linear monoidal category and $\tau$ a faithful exact $R$-linear monoidal functor with finitely generated projective values, then $\mathbf{C}$ is monoidally equivalent, over $\tau$, to the finitely generated projective comodules of the coend $H_\tau$, which is a Hopf algebra when objects have duals (reconstruction over a commutative ring; \cite{ulbrich1990, joyal-street1991} over a field). With a symmetry compatible with $\tau$ this is the Tannakian case \cite{saavedra-rivano1972, deligne1990}, which gives a commutative Hopf algebra and does not fit a quantum group. So the statement follows from two premises.
+
+\begin{enumerate}
+  \item \emph{$\mathrm{Rep}_{\mathrm{loc}}(A)$, with a tensor product, is abelian and $\tau$ is faithful and exact with finitely generated projective values.} By the remark after that reconstruction, a nonzero such category forces $R$ to be von Neumann regular. So the premise cannot hold over $\mathbb{Z}[q, q^{-1}]$ and needs $R$ to be, for instance, a field.
+  \item \emph{$H_\tau \simeq \mathcal{H}_\xi$ as Hopf algebras.} If $\mathcal{H}_\xi$ is $\mathcal{O}_q(SU(2))$, as in the \hyperref[ex:tannaka-krein-su2]{reconstruction for $SU(2)$}, the premise reduces to a statement about morphisms. The coend of the cup and the cap of the fundamental strand $V$ is $\mathcal{O}_q(SU(2))$ (the coend of the fundamental representation). A matrix that intertwines the cup and the cap also intertwines every identity, composite and linear combination of them, in particular every morphism $s \cdot \mathrm{id} +\allowbreak{} t \cdot (\mathrm{cup} \circ \mathrm{cap})$ of $V \otimes V$ (Lean \texttt{QOU.\allowbreak{}Audit.\allowbreak{}Kauffman\allowbreak{}Coend}). The braiding of $V$ has this form, with $s = q$ and $t = -q^{-1}$ up to a scalar; that identity is not in Lean. So it suffices that $\mathbf{C}$ is generated by $V$ and that $\tau$ sends every morphism between tensor powers of $V$ into what the cup and the cap generate. The closure under tensoring with an identity is not yet in Lean.
+\end{enumerate}
+
+Neither $\mathrm{Rep}_{\mathrm{loc}}(A)$ nor $\mathcal{H}_\xi$ is defined yet, and the \hyperref[def:dq-module-bun-g]{definition of $\mathcal{D}_q$-modules} does not bear on them: it concerns $\mathrm{Bun}_G(X)$, not the aether.
 \end{conjecture}
 
 \phantomsection\label{ex:tannaka-krein-su2}\begin{conjecture}[{Explicit formula as a spectral--geometric trace identity}]
@@ -1755,7 +1802,9 @@ non-trivial-zero sum. A finite sum cannot reproduce that cancellation. A
 faithful carrier therefore needs the spectral side to be an infinite sum with a
 specified summation order, not a list.
 
-\textbf{With the trivial eigenvalues inside the spectrum, the finite form is satisfiable.} The tail $\sum_{k} X^{-2k}/[2k]_q$ converges at $X = 1$ for $q > 1$, so there is no blow-up to cancel. The datum with no maximal ideals, spectrum $\{1\}$ and $\Omega_q = 1/2\pi$ satisfies the identity at every $q > 1$, because $[1]_q = 1$. That datum has no geometry; it shows only that the statement is not empty. Whether the Reeb spectrum of an actual geometry satisfies it remains the conjecture.
+\textbf{With the trivial eigenvalues inside the spectrum, the finite form is satisfiable.} The tail $\sum_{k} X^{-2k}/[2k]_q$ converges at $X = 1$ for $q > 1$, so there is no blow-up to cancel. The datum with no maximal ideals, spectrum $\{1\}$ and $\Omega_q = 1/2\pi$ satisfies the identity at every $q > 1$, because $[1]_q = 1$. That datum has no geometry, and no datum with a fundamental defect of norm greater than $1$ satisfies this form. The reason is again a mismatch, now of continuity. At the norm $N_0 > 1$ of a fundamental defect the geometric side jumps up by at least $\Lambda_q(\mathfrak{m}_0) =\allowbreak{} (N_0^{\hbar_q} -\allowbreak{} 1)/\hbar_q >\allowbreak{} 0$, because for $1 < X < N_0$ every other term that switches on in $(X, N_0]$ has norm above $1$ and so a nonnegative weight. The spectral side is a finite sum of powers $X^\rho$ and constants, so it is continuous at $N_0$. A function that jumps cannot equal a continuous one.
+
+So both finite forms are false for every datum with a fundamental defect of norm greater than $1$. The infinite form, with a spectrum in a given summation order, is well posed and open: a limit of continuous functions can jump, so the argument above does not reach it. What it lacks is an ordering of the Reeb spectrum, which is not yet defined. What is proved is the undeformed statement for a smooth projective curve of genus $g$ over a finite field with $Q$ elements: the number $N_n$ of points over the extension of degree $n$, which counts each closed point of degree dividing $n$ with its degree, is $N_n =\allowbreak{} Q^n +\allowbreak{} 1 -\allowbreak{} \sum_{i=1}^{2g} \alpha_i^n$, where the $\alpha_i$ are the inverse roots of the numerator of the zeta function \cite{rosen2002, weil1948}. A closed point of degree $d$ contributes $d$ once, for its power of exponent $n/d$, so $N_n$ is a sum over prime powers weighted by degree, the analogue of $\log N$. It has no weights $1/[\rho]_q$. The geometric side $\psi_q$ above counts each ideal once, with no powers; the classical formula it is modelled on is for $\psi$, which counts prime powers, not for $\theta$, which counts primes once.
 \end{conjecture}
 
 \phantomsection\label{rem:yekutieli-quantum-li}\section{Geometric stability via the Weil bound}
@@ -2340,7 +2389,7 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \begin{proposition}[{The confinement locus is open, and the active support is constant on a strictly complementary phase}]
   \label{prop:confinement-phase-stratification}
   \blockannot[compiled]{prop:confinement-phase-stratification}{QOU.BraidKnot.ConfinementPhaseStratification}{speculative-open-problems/confinement-phases/confinement-phase-stratification.md}
-  \uses{meqou-standard-model:def:confined-particle, meqou-standard-model:prop:confinement-sdp, meqou-standard-model:prop:confinement-topological, meqou-standard-model:def:confinement-category}
+  \uses{meqou-standard-model:def:confined-particle, meqou-standard-model:prop:confinement-sdp, meqou-standard-model:def:confinement-category}
 \emph{Let $P$ be a confined particle, and let the aether deformation parameter $q$ range over $\mathbb{R}_{>1}$. Write strict feasibility of the confinement SDP as a finite system of strict inequalities $0 < g_i(q, X)$, $i \in I$, in $q$ and the decision variable $X$, with each $g_i$ continuous. (Positive definiteness of a Gram matrix is such a system, by Sylvester's criterion on its leading principal minors.) The \textbf{confinement locus} of $P$ is}
 \[
   \Omega(P) \;:=\; \{\, q : \exists X,\ \forall i \in I,\ 0 < g_i(q, X) \,\}.
@@ -2372,18 +2421,17 @@ The confinement results of the monograph are stated at a fixed value of $q$. Thi
 \phantomsection\label{rem:confinement-phase-stratification-interpretation}\begin{conjecture}[{Phase boundaries of the confinement locus}]
   \label{conj:confinement-phase-boundaries}
   \blockannot[drafted]{conj:confinement-phase-boundaries}{}{speculative-open-problems/confinement-phases/confinement-phase-boundaries.md}
-  \uses{meqou-foundations:prop:rational-wedderburn-sdp-semialgebraic-loci, meqou-standard-model:prop:confinement-sdp, prop:confinement-phase-stratification, meqou-standard-model:prop:level-sufficiency, meqou-standard-model:prop:shell-closure-stability, meqou-standard-model:thm:parity-regime-selection, meqou-standard-model:rem:deconfinement-golden-threshold}
-\emph{Let $P$ be a confined particle, with confinement locus $\Omega(P)$, active support $\mathcal{S}^*(P, q)$ and binding multiplicity $\mu(P, q)$ as in \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}, and Frobenius stability index $\sigma_F(P, q)$ as in shell-closure stability. Let $\mathcal{G} \subset \mathbb{R}_{>1}$ be the generic locus of $q$, and call a connected component $\Omega_\alpha$ of $\Omega(P)$ a \textbf{confinement phase}. Then:}
+  \uses{meqou-foundations:prop:rational-wedderburn-sdp-semialgebraic-loci, meqou-standard-model:prop:confinement-sdp, prop:confinement-phase-stratification, meqou-standard-model:thm:parity-regime-selection, meqou-standard-model:rem:deconfinement-golden-threshold}
+\emph{Let $P$ be a confined particle, with confinement locus $\Omega(P)$, active support $\mathcal{S}^*(P, q)$ and binding multiplicity $\mu(P, q)$ as in \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}, and let the Frobenius stability index $\sigma_F(P, q)$ be the optimal value of the dual confinement semidefinite program at $P$. Let $\mathcal{G} \subset \mathbb{R}_{>1}$ be the generic locus of $q$, and call a connected component $\Omega_\alpha$ of $\Omega(P)$ a \textbf{confinement phase}. Then:}
 
 \begin{enumerate}
   \item \emph{\textbf{Stratification} (now proved on pinned data: finitely many boundaries; the form below, with one principal minor per stratum, is not claimed). The complement $\mathcal{G} \setminus \Omega(P)$ is a real-algebraic stratification with strata of codimension $\ge 1$, the \textbf{phase boundaries} of $P$. Each stratum is the zero locus of a principal minor of the SDP Gram matrix.}
   \item \emph{\textbf{Strict complementarity on phases.} For generic $q$ in each phase $\Omega_\alpha$ the SDP dual pair is continuous and strictly complementary, so the active support and $\mu$ are constant on $\Omega_\alpha$ away from the exceptional values, by \hyperref[prop:confinement-phase-stratification]{confinement-phase stratification}.} Strict complementarity and non-degeneracy are generic properties of semidefinite programs, not universal ones \cite{alizadeh-haeberly-overton-1997}: they hold off a lower-dimensional set of data, but a one-parameter family in $q$ can meet that set, so the item cannot be claimed at every $q$. That the exceptional values of $q$ are isolated in each phase is part of the conjecture.
   \item \emph{\textbf{Analyticity.} $\sigma_F(P, q)$ is real-analytic on each $\Omega_\alpha$.} Under primal and dual non-degeneracy this is proved; what stays open is that non-degeneracy holds at the aether deformation parameters.
-  \item \emph{\textbf{Scope.} Level sufficiency, shell-closure stability and the Markov-trace preservation of the confinement category functor hold pointwise in each $\Omega_\alpha$ and fail on $\partial\Omega(P)$.}
   \item \emph{\textbf{Phase transitions.} If a continuous path $q: [0, 1] \to \mathcal{G}$ crosses a phase boundary at $q_0 \in \partial\Omega(P)$, then at $q_0$ either $P$ is not realisable as a closed-braid bound state (\textbf{deconfinement}), or $\mu$ jumps, the active support gains or loses a Wedderburn block, and $\sigma_F$ has a non-smooth point (\textbf{regime switch}), or both.}
 \end{enumerate}
 
-\textbf{Supporting argument (not a proof).} \emph{For (1): the entries of the Gram matrix are Laurent polynomials in $q$, so each principal minor that is not identically zero has finitely many real zeros in $\mathcal{G}$; what is not shown is that loss of strict feasibility happens exactly on these zero sets. For (2): strict complementarity holds for generic SDP data (Alizadeh–Haeberly–Overton), but genericity at the aether parameters is not established. For (4): the proofs of confinement level sufficiency and shell-closure stability use a well-defined, locally constant active support. For (5): a boundary crossing is either a loss of strict primal feasibility or a dual variable $u^*_\lambda$ passing through zero.}
+\textbf{Supporting argument (not a proof).} \emph{For (1): the entries of the Gram matrix are Laurent polynomials in $q$, so each principal minor that is not identically zero has finitely many real zeros in $\mathcal{G}$; what is not shown is that loss of strict feasibility happens exactly on these zero sets. For (2): strict complementarity holds for generic SDP data (Alizadeh–Haeberly–Overton), but genericity at the aether parameters is not established. For (4): a boundary crossing is either a loss of strict primal feasibility or a dual variable $u^*_\lambda$ passing through zero.}
 \end{conjecture}
 
 \phantomsection\label{rem:phase-scoped-applicability}%
@@ -2850,7 +2898,7 @@ For Item 3, evaluating $\mathcal{B}_{\alpha,2}(N_\alpha)$ at $N_\alpha \in \{1, 
 For Item 4, substituting $M_d = m_p + m_n - B_d$, $M_t = m_p + 2 m_n - B_t$, and $M_{{}^3\mathrm{He}} =\allowbreak{} 2 m_p +\allowbreak{} m_n -\allowbreak{} B_{{}^3\mathrm{He}}$ into the kinetic reaction releases gives $2 M_d -\allowbreak{} (M_t +\allowbreak{} m_p) =\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} 2 B_d) -\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} B_t) =\allowbreak{} B_t -\allowbreak{} 2 B_d$ and $2 M_d -\allowbreak{} (M_{{}^3\mathrm{He}} +\allowbreak{} m_n) =\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} 2 B_d) -\allowbreak{} (2 m_p +\allowbreak{} 2 m_n -\allowbreak{} B_{{}^3\mathrm{He}}) =\allowbreak{} B_{{}^3\mathrm{He}} -\allowbreak{} 2 B_d$, whose difference is $(B_t -\allowbreak{} 2 B_d) -\allowbreak{} (B_{{}^3\mathrm{He}} -\allowbreak{} 2 B_d) =\allowbreak{} B_t -\allowbreak{} B_{{}^3\mathrm{He}}$. Without the outgoing free nucleon masses, $(2 M_d -\allowbreak{} M_t) -\allowbreak{} (2 M_d -\allowbreak{} M_{{}^3\mathrm{He}}) =\allowbreak{} M_{{}^3\mathrm{He}} -\allowbreak{} M_t =\allowbreak{} (2 m_p +\allowbreak{} m_n -\allowbreak{} B_{{}^3\mathrm{He}}) -\allowbreak{} (m_p +\allowbreak{} 2 m_n -\allowbreak{} B_t) =\allowbreak{} (B_t -\allowbreak{} B_{{}^3\mathrm{He}}) -\allowbreak{} (m_n -\allowbreak{} m_p)$.
 \end{proof}
 
-\phantomsection\label{rem:fujita-miyazawa-3n-bbn-qvalues-comparison}\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:color-pairing-binding}\section{Antiquarks and mirror nuclei}
+\phantomsection\label{rem:fujita-miyazawa-3n-bbn-qvalues-comparison}\phantomsection\label{sec:atoms-and-colour-pairs}\phantomsection\label{rem:atomic-lp-stability-dressing}\phantomsection\label{rem:noble-gas-stability-index}\phantomsection\label{rem:color-pairing-binding}\section{Antiquarks and mirror nuclei}
 \label{sec:antiquarks-and-mirror-nuclei}
 \sectionannot{sec:antiquarks-and-mirror-nuclei}
 \begin{conjecture}[{Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$}]
@@ -2882,7 +2930,9 @@ This section uses the chapter \emph{Mass Analysis} of the monograph \cite{leitne
 
 A dark sector is a family of particles that do not feel the forces of the Standard Model. The model does not derive one. This chapter adds one by hand and asks what follows. No result of the monograph depends on it.
 
-The question here is a count. Add one for every state of a boson and subtract one for every state of a fermion. In the Standard Model the result is negative. \hyperref[thm:generic-qou-supertrace-diophantine-and-veltman]{The theorem} finds the dark sectors that bring it to zero, if the strong force of the dark sector has $r_D$ colours and $n_f$ kinds of matter. With right-handed neutrinos and without gravitons there are two: seven colours with one kind of matter, and thirty-five colours with seventeen. With right-handed neutrinos and the two states of a graviton there is none. The theorem also rewrites a second sum, Veltman's combination of the squared masses of the Higgs particle, the W, the Z and the top quark.
+The question of this section is a count. \hyperref[sec:other-numbers-of-colours]{The next section} asks how a strong force with another number of colours would behave.
+
+The count runs as follows. Add one for every state of a boson and subtract one for every state of a fermion. In the Standard Model the result is negative. \hyperref[thm:generic-qou-supertrace-diophantine-and-veltman]{The theorem} finds the dark sectors that bring it to zero, if the strong force of the dark sector has $r_D$ colours and $n_f$ kinds of matter. With right-handed neutrinos and without gravitons there are two: seven colours with one kind of matter, and thirty-five colours with seventeen. With right-handed neutrinos and the two states of a graviton there is none. The theorem also rewrites a second sum, Veltman's combination of the squared masses of the Higgs particle, the W, the Z and the top quark.
 
 Two points are open. The first is the dark sector itself: its number of colours and its matter are choices. The pages of the monograph do not agree on the matter. One gives the sector with seven colours one kind of matter, another gives it none. A theorem of the monograph makes the same count with none. Without matter the sum is $28$ and not zero, with right-handed neutrinos and without gravitons. The second is the use of the count. A sum of zero is a condition in the first order of approximation only, and it does not explain why the energy of the vacuum is small.
 
@@ -2948,8 +2998,7 @@ For Item 2, substituting $(r_V, N_g, N_H) = (3, 3, 1)$ and $n_{\nu_R} = 1$ in $R
 For Item 3, rewriting $4(3 m_H^2 +\allowbreak{} 6 m_W^2 +\allowbreak{} 3 m_Z^2 -\allowbreak{} 4 r_V m_t^2) =\allowbreak{} 12 m_H^2 +\allowbreak{} 6(4 m_W^2) +\allowbreak{} 3(4 m_Z^2) -\allowbreak{} 8 r_V(2 m_t^2)$ and substituting $m_H^2 = 2\lambda v^2$, $4 m_W^2 = g_2^2 v^2$, $4 m_Z^2 = (g_2^2 + g_1^2) v^2$, and $2 m_t^2 = y_t^2 v^2$ yields $(24\lambda +\allowbreak{} 9 g_2^2 +\allowbreak{} 3 g_1^2 -\allowbreak{} 8 r_V y_t^2) v^2$. Rearranging $3 m_H^2 +\allowbreak{} 6 m_W^2 +\allowbreak{} 3 m_Z^2 -\allowbreak{} 4 r_V m_t^2$ directly proves the negativity condition and the equivalence for vanishing; for $r_V < r_V'$ and $0 < m_t^2$, subtracting gives $\mathrm{veltmanMassSum}(r_V) -\allowbreak{} \mathrm{veltmanMassSum}(r_V') =\allowbreak{} 4(r_V' -\allowbreak{} r_V) m_t^2 >\allowbreak{} 0$.
 \end{proof}
 
-\phantomsection\label{rem:generic-qou-supertrace-diophantine-and-veltman-comparison}%
- \clearpage
+\phantomsection\label{rem:generic-qou-supertrace-diophantine-and-veltman-comparison}\phantomsection\label{sec:other-numbers-of-colours}\phantomsection\label{rem:confinement-for-other-numbers-of-colours} \clearpage
 \chapter{Bring's Surface and the Curve $y^2 = x^5 - 1$}
 \label{chap:genus-two-quintic}
 
@@ -3437,6 +3486,12 @@ Hitoshi Murakami and Jun Murakami.
 A.~A. Razborov and S.~Rudich.
 \newblock {Natural Proofs}.
 \newblock {\em Journal of Computer and System Sciences}, 55(1):24--35, 1997.
+
+\bibitem{rosen2002}
+Michael Rosen.
+\newblock {\em {Number Theory in Function Fields}}, volume 210 of {\em Graduate
+  Texts in Mathematics}.
+\newblock Springer, 2002.
 
 \bibitem{saavedra-rivano1972}
 Neantro Saavedra~Rivano.
