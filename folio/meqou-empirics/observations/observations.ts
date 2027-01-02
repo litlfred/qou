@@ -54,6 +54,7 @@ export default chapter({
         "q-double-slit-pattern-sim",
         "double-slit-two-modes",
         "q-deformed-double-slit",
+        "ghz-peres-mermin-and-su2-braid-comparison",
       ],
     }),
 

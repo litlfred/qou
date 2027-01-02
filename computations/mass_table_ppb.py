@@ -35,6 +35,12 @@ as EXPLORATORY scaffolding until R5-full lands.
 """
 from __future__ import annotations
 
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
+
 
 def _save_silent_witness(_wb, extra=None):
     """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
@@ -348,13 +354,13 @@ def fmt_ppb(err_abs: float, b_ame: float) -> str:
     """
     if b_ame <= 0:
         return "—"
-    ppb = float(abs(err_abs) / b_ame * 1e9)
-    if ppb > 1e9:
-        return f"{ppb/1e9:+.3g}×10⁹"
-    if ppb > 1e6:
-        return f"{ppb/1e6:+.3f}×10⁶"
-    if ppb > 1e3:
-        return f"{ppb/1e3:+.3f}×10³"
+    ppb = _df(abs(_mp_fmt.mpf(str(err_abs))) / _mp_fmt.mpf(str(b_ame)) * _mp_fmt.mpf("1e9"))
+    if ppb > 10**9:
+        return f"{ppb/10**9:+.3g}×10⁹"
+    if ppb > 10**6:
+        return f"{ppb/10**6:+.3f}×10⁶"
+    if ppb > 10**3:
+        return f"{ppb/10**3:+.3f}×10³"
     return f"{ppb:+.3f}"
 
 
@@ -420,14 +426,14 @@ def main() -> int:
     # float(Q0) for the console only.  Q0 is an mpf and mpf has no __format__,
     # so `:.10f` raised TypeError here -- on `main`, before any change in this
     # commit, which is why this producer could not regenerate its own witness.
-    print(f"  q₀ = {float(Q0):.10f}   m_e = {M_E_MEV} MeV")
+    print(f"  q₀ = {_df(Q0):.10f}   m_e = {M_E_MEV} MeV")
     # Same console-only float() as the q₀ line above, for the same reason.
-    print(f"  8G = {float(VOL_BORROMEAN):.10f}   "
-          f"Vol(7²_1) = {float(VOL_7_SQ_1):.10f}")
-    print(f"  c_αα (derived = m_e · Vol(7²_1)) = {float(C_ALPHA_DERIVED):.6f} MeV")
+    print(f"  8G = {_df(VOL_BORROMEAN):.10f}   "
+          f"Vol(7²_1) = {_df(VOL_7_SQ_1):.10f}")
+    print(f"  c_αα (derived = m_e · Vol(7²_1)) = {_df(C_ALPHA_DERIVED):.6f} MeV")
     print(f"  B(⁴He_derived) = 2m_e · 4·8G = "
-          f"{float(2*M_E_MEV*4*VOL_BORROMEAN):.6f} MeV   "
-          f"(AME 4He: {float(AME_B_HE4_MEV_VALIDATION)} MeV)")
+          f"{_df(2*M_E_MEV*4*VOL_BORROMEAN):.6f} MeV   "
+          f"(AME 4He: {_df(AME_B_HE4_MEV_VALIDATION)} MeV)")
     print(f"  NO AME VALUES USED AS INPUTS.")
     if args.shell_correction:
         print(f"  L3 shell-correction APPLIED (--shell-correction flag, "
@@ -445,7 +451,7 @@ def main() -> int:
         if pred is None:
             no_assign.append((sym, Z, N, A, B_ame))
             print(f"  {sym:>5} {Z:>3} {N:>3} {A:>3}  "
-                  f"{float(B_ame):>10.4f}   "
+                  f"{_df(B_ame):>10.4f}   "
                   f"[no zero-parameter rule assigned]")
             continue
         B_pred_kashaev = pred["B_pred"]
@@ -471,12 +477,12 @@ def main() -> int:
         l3_marker = f"  [+ε_shell={eps_shell:+.3f}]" if eps_shell != 0.0 else ""
         if B_pred is None:
             print(f"  {sym:>5} {Z:>3} {N:>3} {A:>3}  "
-                  f"{float(B_ame):>10.4f}   "
+                  f"{_df(B_ame):>10.4f}   "
                   f"[GAP — {pred['formula']}]")
         else:
             print(f"  {sym:>5} {Z:>3} {N:>3} {A:>3}  "
-                  f"{float(B_ame):>10.4f}  {float(B_pred):>+11.4f}  {float(err):>+11.6f}  "
-                  f"{float(pct):>+8.3f}%  {fmt_ppb(err, B_ame):>12}  "
+                  f"{_df(B_ame):>10.4f}  {_df(B_pred):>+11.4f}  {_df(err):>+11.6f}  "
+                  f"{_df(pct):>+8.3f}%  {fmt_ppb(err, B_ame):>12}  "
                   f"{pred['formula']}{l3_marker}  [{pred['origin']}]")
         rows.append({
             "sym": sym, "Z": Z, "N": N, "A": A,
@@ -518,7 +524,7 @@ def main() -> int:
     # mean down by the 6/16 of the table that made no prediction at all.
     mean_pct = sum(abs(r["err_pct"]) for r in ok) / len(ok) if ok else None
     mean_ppb = sum(abs(r["err_ppb"]) for r in ok) / len(ok) if ok else None
-    print(f"    mean |err|:   {float(mean_pct):.4f}%  =  {float(mean_ppb):.3e} ppb")
+    print(f"    mean |err|:   {_df(mean_pct):.4f}%  =  {_df(mean_ppb):.3e} ppb")
 
     builder = (
         WitnessBuilder("mass-table-ppb", engine="python+snappy")

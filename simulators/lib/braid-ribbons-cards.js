@@ -40,6 +40,7 @@
       eq: () => [braid([1, 2, 1], ["X", "Y", "Z"]), "=", braid([2, 1, 2], ["X", "Y", "Z"])] },
     "hexagon": { title: "The hexagon axioms", def: "meqou-foundations:def:rigid-monoidal-category", words: [[1, 2], [2, 1]],
       cd: () => [["X⊗Y⊗Z", { l: "β_{X,Y}⊗id", g: "3|1>2" }, "Y⊗X⊗Z", { l: "id⊗β_{X,Z}", g: "3|2>3" }, "Y⊗Z⊗X"], ["X⊗Y⊗Z", { l: "β_{X,Y⊗Z}" }, "Y⊗Z⊗X"]],
+      cd2: () => [["X⊗Y⊗Z", { l: "id⊗β_{Y,Z}", g: "3|2>3" }, "X⊗Z⊗Y", { l: "β_{X,Z}⊗id", g: "3|1>2" }, "Z⊗X⊗Y"], ["X⊗Y⊗Z", { l: "β_{X⊗Y,Z}" }, "Z⊗X⊗Y"]],
       eq: () => [once(1), "=", braid([1, 2], ["X", "Y", "Z"]), "and", once(2), "=", braid([2, 1], ["X", "Y", "Z"])] },
     "full-twist": { title: "The full twist of three strands", def: "meqou-foundations:lem:full-turn-reversal", words: [[1, 2, 1, 2, 1, 2], [2, 1, 2, 1, 2, 1]],
       cd: () => [path([1, 2, 1, 2, 1, 2], ["X", "Y", "Z"], 1)],

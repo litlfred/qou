@@ -2,7 +2,7 @@ The [half-life](#meqou-standard-model:def:hadron-half-life) is defined through a
 
 **Decay rate from $q$ and $\mu_0$**
 
-The torus knot $T_{3,5}$ mediates beta decay ([beta decay as crossing change](#meqou-standard-model:def:beta-decay-skein), [force identification](#meqou-standard-model:rem:force-knot-identification)). The $T_{3,5}$ braid $(\sigma_1\sigma_2)^5$ inserts at the converting quark. Its $10$ crossings partition into the electron word $e^- = \sigma_0\sigma_1\sigma_0$ ($3$, an explicit braid factor of the vertex), the neutrino unknot ($0$), and the nuclear re-reduction residue ($7$). The fundamental weak coupling is the weak vertex form factor $\mathcal{W}_2(q)$, the two-term Lagrangian trace of the $T_{3,5}$ braid word on three strands.
+That the torus knot $T_{3,5}$ mediates beta decay is an assumption of [the definition of beta decay](#meqou-standard-model:def:beta-decay-skein). The $T_{3,5}$ braid $(\sigma_1\sigma_2)^5$ inserts at the converting quark. Its $10$ crossings partition into the electron word $e^- = \sigma_0\sigma_1\sigma_0$ ($3$, an explicit braid factor of the vertex), the neutrino unknot ($0$), and the nuclear re-reduction residue ($7$). The fundamental weak coupling is the weak vertex form factor $\mathcal{W}_2(q)$, the two-term Lagrangian trace of the $T_{3,5}$ braid word on three strands.
 
 The decay rate is
 

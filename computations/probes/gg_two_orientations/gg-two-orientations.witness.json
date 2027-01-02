@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-11-15T17:26:22.277273+00:00",
-  "commitSha": "9e4979bda521fa71bd14181807cb774b4a9a6084",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2027-01-02T02:47:39.625925+00:00",
+  "commitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
   "assertions": [
     {
       "name": "T0_pure_powers_match_gg_symmetry",
@@ -13,11 +13,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 7,
+  "durationMs": 10,
   "computation": "gg-two-orientations",
   "scriptFile": "gg_two_orientations_probe.py",
-  "scriptHash": "02efb965fba5",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9b1eb58b5c2e",
+  "scriptCommitSha": "e85c1dd001c8f6f465269971da492508d7e66560",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -25,11 +25,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -1518,5 +1522,6 @@
       },
       "dR": "-0.00945757866005"
     }
-  }
+  },
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

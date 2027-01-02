@@ -43,6 +43,12 @@ binding energy for compounds. This script audits whether:
 Output: canonical-a-k-magnitude-audit.witness.json
 """
 from __future__ import annotations
+
+from decimal import Decimal as _Dec  # noqa: E402
+import mpmath as _mp_fmt  # noqa: E402
+def _df(x):
+    return _Dec(_mp_fmt.nstr(_mp_fmt.mpf(str(x)), 18))
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -221,7 +227,7 @@ def main() -> int:
         best = max(levels, key=lambda lv: int(lv.get("k", 0)))
         a_k = mp.mpf(str(best.get("a_k", 0)))
         ratio = a_k / V_std if abs(V_std) > 1e-30 else mp.mpf("nan")
-        print(f"  {atom:<6} {float(V_std):<14.6f} {float(a_k):<14.6f} {float(ratio):<14.6f}")
+        print(f"  {atom:<6} {_df(V_std):<14.6f} {_df(a_k):<14.6f} {_df(ratio):<14.6f}")
 
     # ── Binding-energy implied by canonical_a_k ──
     print()
@@ -254,8 +260,8 @@ def main() -> int:
         # ⇒ |tr_M(W_atom)|_expected = |tr_M(W_free)| - B/E_0_beta
         # |tr_M(W_free)| = disjoint
         expected = disjoint - b_codata / E_0_beta
-        print(f"  {atom_label:<6} {Z:>2} {N:>2} {float(disjoint):<14.6f} "
-              f"{float(implied_tr_M):<14.6f} {float(expected):<14.6f}")
+        print(f"  {atom_label:<6} {Z:>2} {N:>2} {_df(disjoint):<14.6f} "
+              f"{_df(implied_tr_M):<14.6f} {_df(expected):<14.6f}")
 
     print()
     print("  The expected atomic Markov trace (from B_AME · 1/E_0_beta) is much")
@@ -307,9 +313,9 @@ def main() -> int:
     w.set_content_block("prop:mass-coefficient-shadow-price")
     w.add_parameter("q_0", str(Q_MP))
     w.add_data("canonical_a_k_values",
-               {k: float(v) for k, v in CANONICAL_A_K.items()})
-    w.add_data("deuteron_true_delta_I", float(deuteron_true_delta_I))
-    w.add_data("tr_M_at_q0", {k: float(v) for k, v in TR_M_AT_Q0.items()})
+               {k: float(v) for k, v in CANONICAL_A_K.items()})  # float64-ok: frozen witness JSON float schema
+    w.add_data("deuteron_true_delta_I", float(deuteron_true_delta_I))  # float64-ok: frozen witness JSON float schema
+    w.add_data("tr_M_at_q0", {k: float(v) for k, v in TR_M_AT_Q0.items()})  # float64-ok: frozen witness JSON float schema
     w.add_data("structural_finding", (
         "canonical_a_k and Δ_I measure different things. canonical_a_k is "
         "a Wedderburn-weighted character ratio in the branched Hecke "
@@ -321,7 +327,7 @@ def main() -> int:
     ))
     w.add_assertion(
         "canonical_a_k_finite_for_A_geq_3",
-        computed=all(0 < float(v) < 10 for v in CANONICAL_A_K.values()),
+        computed=all(0 < v < 10 for v in CANONICAL_A_K.values()),
         expected=True,
     )
     # The claim is that Delta_I is a different number from the fallback 1 and

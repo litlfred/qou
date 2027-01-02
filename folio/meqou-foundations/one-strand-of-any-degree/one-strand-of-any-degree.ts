@@ -106,6 +106,8 @@ export default chapter({
         "links-from-braid-words-proof",
         "figure-eight-regions-figure",
         "figure-eight-by-hand",
+        "bloch-class-under-the-moves",
+        "bloch-class-under-the-moves-proof",
         "link-diagram-moves",
         "link-diagram-conventions",
       ],

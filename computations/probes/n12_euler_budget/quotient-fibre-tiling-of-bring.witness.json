@@ -1,5 +1,4 @@
 {
- "scriptFile": "quotient_fibre_tiling_of_bring.py",
  "P1": {
   "2": [
    1,
@@ -208,5 +207,12 @@
  },
  "PASS": true,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0"
+ "q0AnchorReason": "exact algebra on the Bring curve (sympy/flint); reads no q0",
+ "engine": "python",
+ "computedAt": "2027-01-02T02:38:43.070582+00:00",
+ "scriptFile": "quotient_fibre_tiling_of_bring.py",
+ "scriptHash": "2f0e201de928",
+ "commitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "scriptCommitSha": "76d7c659b5e450546d180e16f6486c65b8abda5d",
+ "durationMs": 0
 }

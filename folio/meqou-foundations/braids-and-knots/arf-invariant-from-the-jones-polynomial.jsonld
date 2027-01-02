@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-arf-invariant-from-the-jones-polynomial",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:arf-invariant-from-the-jones-polynomial",
+  "kind": "proposition",
+  "title": "The Jones polynomial at $t = i$ is the sign of the Arf invariant",
+  "uses": [
+    "papers/meqou-foundations/blocks/prop-jones-polynomial-of-a-knot-near-one",
+    "papers/meqou-foundations/blocks/prop-positive-braid-genus"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-arf-invariant-from-the-jones-polynomial"
+  ],
+  "cites": [
+    "references/jones1985"
+  ],
+  "tags": [
+    "jones-polynomial",
+    "arf-invariant",
+    "seifert-form",
+    "gauss-sum"
+  ],
+  "leanRef": "qou:QOU.LinkCarrier.jones_theorem_19",
+  "text": "arf-invariant-from-the-jones-polynomial.md",
+  "provenance": "authored"
+}

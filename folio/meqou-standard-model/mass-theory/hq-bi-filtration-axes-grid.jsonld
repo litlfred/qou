@@ -14,11 +14,11 @@
   "kind": "remark",
   "title": "The bi-filtration: axes, refinements, compatibility and low-degree grid",
   "uses": [
-    "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+    "papers/meqou-geometry-and-mass/blocks/def-hq-bi-filtration",
     "papers/meqou-geometry-and-mass/blocks/rem-chirality-period-pairing",
     "papers/meqou-geometry-and-mass/blocks/rem-bring-embeddable-knots"
   ],
-  "interprets": "papers/meqou-standard-model/blocks/def-hq-bi-filtration",
+  "interprets": "papers/meqou-geometry-and-mass/blocks/def-hq-bi-filtration",
   "text": "hq-bi-filtration-axes-grid.md",
   "provenance": "authored"
 }

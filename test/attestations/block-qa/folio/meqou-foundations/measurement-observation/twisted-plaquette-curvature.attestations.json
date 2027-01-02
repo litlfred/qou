@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/meqou-foundations/measurement-observation/twisted-plaquette-curvature",
+    "path": "folio/meqou-foundations/measurement-observation/twisted-plaquette-curvature"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "7186e315b862",
+          "ts": "1867ce6d7990"
+        },
+        "result": "pass",
+        "evidence": "The lean.ref plaquette_flat_iff proves that the sum vanishes for every cochain exactly when H = 1. The displayed identity is the companion theorem plaquette_curvature in the same file, which the ref does not name.",
+        "notes": "Independent read, text and proof against Lean, by the checker session, which did not write the text. Entered in this file by the editor of #22649 from the checker's message, at its request.",
+        "reviewed_at": "2027-01-01T22:53:03.000Z",
+        "reviewed_sha": "302a42bb1126dd9ef3040c0ee297e76966a4c306",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:cold-reviewer-lean-verifier",
+          "agent_skill": "proof-narrative-lean-equivalence"
+        }
+      }
+    ]
+  }
+}
