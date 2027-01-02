@@ -350,3 +350,70 @@ The owner sees the final texts for the fine-structure, growth, vertex and solito
 - W, Z, Higgs and beta decay: "A Keep, name assumptions (Recommended)".
 - litlfred/qou#22662: "A Wait for the cuts (Recommended)", stays a draft.
 - Main does not compile since commit 3d6444a154f (three files use removed lemmas). Repair: integral session.
+
+## Handover, 2027-01-02 about 01:20Z (swarm manager #2, qou-sw31)
+
+Replaces the state in the handover of 2027-01-01; its rules and its list of older owner items still hold.
+Merge lane: qou-sw29 (list on litlfred/qou#18883). Swarm manager #2 lands nothing without the owner's word.
+
+### Ready to merge, in this order
+
+| Request | Head | What |
+|---|---|---|
+| litlfred/qou#22667 | `fd1be9130d` | **Repairs main**, which does not compile since commit `3d6444a154f`; also column rule and simple comodules |
+| litlfred/qou#22652 | `9cb3a6941c` | Growth as a proposition; vertex conjecture split |
+| litlfred/qou#22658 | `7fbfc71c4c` | Soliton corrections, new speculations chapter |
+| litlfred/qou#22676 | `041f35b600` | Shorter definitions: photon, Standard Model, fundamental strand |
+| litlfred/qou#22654 | `726b346760` | Two small lemmas |
+
+Limit: nobody has built `QOU.lean` as a whole. The checker's library is the old pin bee7336f; main pins b6cc0016.
+
+### Approved by the owner, author finishes it
+
+| Request | Next step | Session |
+|---|---|---|
+| litlfred/qou#22722 | folding page, remark, hexagon: mark ready, then land | session_01EucfRpUBk3MYvSHYmQH6xU |
+| litlfred/qou#22704 | torus-knot follow-up: conflict with main, Recycle Bin copies, mark ready | session_01EucfRoaFqZY55mV3v86Df5 |
+| litlfred/qou#22403 | mass tower: rulings row, mark ready | session_01EucfRosd83tRSqn9uD9X2X |
+| litlfred/qou#22649 | observation chapter: take in main after the repair, then ready | session_01EucfRo1d3Tbd3Qt1AzUh2p |
+| litlfred/qou#22546 | flavour: remove the two sentences on F, fresh review, ready; conflict with main | session_01EucfRnEmnZw1188mv9C5Em |
+| (new, small) | electron's form of the class mass renamed; title of the Schur-Weyl proof | session_01EucfRo1d3Tbd3Qt1AzUh2p |
+
+### Landed since the last handover
+
+litlfred/qou#22669 (28 illustrations, woven ribbons, five lines per quark; landed on the owner's word), #22623 (Schur-Weyl), #22610 (torus knots), #22672, #22626, #22632, #22602, #22408, all in litlfred/qou.
+
+### Not passed on yet
+
+Owner, 2027-01-02: "yes to all recommnded". The last question had four items (the three ready marks with #22722, #22704, #22403). Manager #2 read it as covering the earlier written list too. Two messages that pass on parts of that list were not delivered:
+
+- to session_01EucfRoDDZKZe7AcLxLm1US: repair of the SU(2) theorem (keep the statement, prove it in Lean), unitarity only for degree two, repair of thm:em-spectral-completeness;
+- to session_01EucfRoTHPt78uvVaWdj8Qg: litlfred/qou#22664 (kaon "selected"; fourth generation sentence goes), cut of Observations (430 to 56), baseline binding model on one page, colour tube to speculations.
+
+Confirm these with the owner before acting on them.
+
+### Results
+
+- **Fine structure.** The prefactor q in 1/alpha = q[9][10] is not derived: the page's two rules force q = 1. Consistent use of the axioms gives q^3 [9][10] = 168.57 (measured 137.036, page 136.823). [9] and [10] are not derived either. The owner keeps the formula as a named assumption. Text: session_01EucfRqUgHj8WssG2gQj3in, draft to come, page prop:em-coupling-projection.
+- **thm:em-spectral-completeness** is empty for a braided category (checker, by hand); its algebra part in Lean is sound.
+- **Streamlining** (litlfred/qou#22647): chapters 1 to 4 accepted; nothing has moved. Before a block leaves: full proof read, users checked, every conjecture has its work item.
+
+### Waiting for the owner
+
+1. The items under "Not passed on yet".
+2. In the session "Conjectures: shells, normal forms and braid words" (session_01EucfRoSYFE3Skf39znbgGW): yes to adding litlfred/mathlib4, for the move of 75 Lean files.
+3. Later, for reading: the fine-structure text; the two theorem texts; the first moving section of the cuts.
+
+### Other sessions
+
+- Checker: session_01EucfRqcjydQ5w8ygtVgAs8. Next: flavour audit (#22546).
+- Two strands: session_01EucfRqUgHj8WssG2gQj3in; litlfred/qou#22508 ready at `4a888bb2b3` (check whether it has merged).
+- Free: session_01EucfRm6QEdDzqJjxFoTDu5, session_01EucfRm6SxmV46zcaaJMjVb, session_01EucfRpmx5vQ5s5BZrP4uTV.
+- litlfred/qou#22662 (chemistry) stays a draft until the cuts.
+- Five older sessions last ended with an error (accuracy audit, 6j, filtration, N-table, aether sweep); none has work in this list.
+
+### Traps
+
+- A session that has a question card open does not read messages. Look for it with get_session or list_events.
+- `QOU.lean` conflicts can bring deleted import lines back.
+- Cached Lean files hide breaks; compile changed modules and their users from source.
