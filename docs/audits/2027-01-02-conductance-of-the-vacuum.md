@@ -54,7 +54,7 @@ So with one pass for each factor e^t in length:
 ## 5. Do W and the return legs rescue K₀ = 0? (C5)
 
 **No.** The return leg of antimatter is already in the sum: W⁺ and W⁻ are counted together.
-- Each charged particle has two parts. Its motion weakens the charge (the vacuum compensates). Its spin strengthens the charge for particles of spin 1, and this part is larger (textbook).
+- Each charged particle has two parts. For bosons the motion weakens the charge and the spin strengthens it; for fermions both signs are reversed. For spin 1 the spin part wins with the sign that strengthens; for spin 0 and 1/2 the sum weakens, so the vacuum compensates (textbook).
 - For the weak charge, per unit of ln(length) and divided by 2π: W −22/3, three generations +4, Higgs +1/6. The sum is **−19/6**. It is negative with every return leg kept.
 - So with K = 0 for the weak part at the short end, its inverse strength would be negative at once. That holds at leading order and for a start above the weak scale.
 - The sign would turn only with six generations or more: 4/3 for each generation gives −1/2 with five and +5/6 with six. The book has three.
@@ -82,7 +82,7 @@ The book gives two answers, for two different readings.
 
 T = 4 sin²θ / (4 sin²θ + h²), returned share = h² / (4 sin²θ + h²), with h = q − q⁻¹.
 
-- The two add up to 1 (Lean, `pass_and_return`), and it is the same in both directions. This is a true backscatter, and it vanishes at q = 1.
+- The two add up to 1 (Lean, `pass_and_return`), and it is the same in both directions. This is a true backscatter. It vanishes at q = 1 if sin θ ≠ 0. At θ = 0 and q ≠ 1 everything is returned.
 - θ is free. In scattering it stands for the relative speed of the two particles. No page fixes it for two charges. That u is a phase is an added reading too; the page takes any unit.
 - It is for two strands with two states each, and not for two charged lines. Lines cross by a pure factor, and nothing is returned.
 
@@ -100,7 +100,7 @@ None of these was compared with alpha.
 
 **Option S does not give alpha.** The owner's picture is right as a description: the vacuum answers a charge and takes part of it back. But the answer per tick is fixed by the matter, and how many ticks there are is not.
 
-**What is new and useful:** the backscatter at a crossing has an exact formula on the book's own pages. It vanishes at q = 1. If a page fixed θ for two charges, there would be a number to test.
+**What is new and useful:** the backscatter at a crossing has an exact formula on the book's own pages. It vanishes at q = 1 (with a phase: if sin θ ≠ 0). If a page fixed θ for two charges, there would be a number to test.
 
 ## 8. Checks and scope
 

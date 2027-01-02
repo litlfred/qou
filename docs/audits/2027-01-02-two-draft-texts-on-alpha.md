@@ -33,9 +33,9 @@ Place: `rem:alpha-em-derivation-open-problems`. It is true only once the clause 
 
 *One sentence on what was tried*, to be added at the end. Each part only when its source has been checked and is in:
 
-> Three attempts to fix f do not fix it: the duration of a meeting stays free under these assumptions; [for the action built from the second and fourth powers of the twisted operator, invariance under the 2–3 move removes the term of light; refining a lattice in four dimensions classically selects no strength]. Other principles are not excluded.
+> Three attempts to fix f do not fix it: the duration of a meeting stays free under these assumptions; [for an action built from the second and fourth powers of the twisted operator, with weights that contain no lengths, invariance under the 2–3 move removes the term of light; refining a lattice in four dimensions classically selects no strength]. Other principles are not excluded.
 
-The part in brackets rests on #22869, which is open. If a weight contains edge lengths, the argument about the 2–3 move does not cover it; the swarm manager proposes to add "without lengths" to the bracket, and the checker is asked. The checker finds the result of #22869 right, but its note still needs changes; the wording in brackets follows the checker. I have not read it myself. If it does not pass, "three attempts" has to be changed.
+The part in brackets rests on #22869, which is open. The checker has passed it, and the wording in brackets follows the checker, with "no lengths" proposed by the swarm manager. I have not read #22869 myself. If it changes before it lands, "three attempts" has to be checked again.
 
 | Statement in text A | Status |
 |---|---|

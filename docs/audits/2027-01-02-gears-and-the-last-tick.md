@@ -27,7 +27,7 @@ Added with the owner's second sentence, before its evaluation:
 
 1. **The owner's sentence on resistance is right, and it is the same law as the chain of returns.** alpha is a resistance, 1/alpha a conductance. Responses add in 1/alpha, and alpha falls with diminishing returns.
 2. **Diminishing returns do not give a limit.** With endlessly many equal ticks alpha goes to 0. A positive alpha needs finitely many ticks or ticks that get weaker.
-3. **The gears close after the LCM of the degrees, 6 in the Standard Model, but the clock does not.** So the LCM is a period and not a last tick.
+3. **The gears close after the LCM of the degrees, 6 in the Standard Model, but the clock does not, for a state with twist t > 1.** So the LCM is a period and not a last tick.
 4. **In length there is a last tick: the electron's length.** Beyond it no charged matter responds. What is missing is the **first** tick.
 5. **No number of ticks survives the rules,** so nothing is evaluated and nothing is compared.
 
@@ -62,18 +62,18 @@ Periods from `2027-01-02-two-charged-bodies-and-gears-that-line-up.md`: without 
 
 ## 5. Does the response end after a cycle? (G3, G5, G7)
 
-**The clock does not return.** `reeb-thermal-circle`: for q > 1 the thermal step "is never periodic on a nonzero element of nonzero weight". After a full cycle of the characters a factor t^N > 1 is left (Lean, `cycle_leaves_factor`). So case (c) does not hold.
+**The clock does not return for a state with twist t > 1.** One turn T multiplies the state by its twist t, apart from the phase of the characters. After a full cycle of the characters the factor t^N > 1 is left (Lean, `cycle_leaves_factor`). So case (c) does not hold for such a state. A state with t = 1 does return. (The sentence "never periodic" on `reeb-thermal-circle` is about the thermal step, which is a second circle and not this clock.)
 
 Two kinds of tick have to be kept apart:
 
 | Tick | Weight of tick k | Case |
 |---|---|---|
 | a step in **length** (option R) | the same for each step, as long as the charged particle is lighter than the scale of that step | (a), up to the particle's own length |
-| a **turn of a closed charged line** | t^(−k), with t its twist | (b), a finite sum |
+| a **turn of a closed charged line** | k Q² t^(−k), with t its twist | (b), a finite sum |
 
 **Steps in length.** The response counts Q² and does not see the phase of a character. So it is the same in each cycle. It ends for each particle at its Compton length, and for good at the electron's. This is a true last tick. It is given by the mass and not by the gears. At the short end nothing makes the ticks weaker, and no page names a first one.
 
-**Turns of a closed line.** Here a weight that shrinks does stand in the book, under the premise *closing is turning* (`2027-01-02-the-closed-charged-line.md`). The sum is finite without a last tick, for t > 1:
+**Turns of a closed line.** Here a weight that shrinks does stand in the book, under the premise *closing is turning* (`2027-01-02-the-closed-charged-line.md`). A line with k turns answers with k² Q²/k, so turn k has the weight k Q² t^(−k). The sum is finite without a last tick, for t > 1:
 - all turns: Q²/(t^(1/2) − t^(−1/2))²;
 - only the turns at which a gear of period p stands as before: p Q²/(t^(p/2) − t^(−p/2))².
 
@@ -82,7 +82,7 @@ This is the interesting case of the question, but it does not fill the gap:
 - the twist t, the sign and the spin factor are open in that note;
 - it was shown there, under the condition named there, that no such sum gives q[9][10].
 
-So no value is given. To use the weight t^(−k) for steps in length would be a factor put in by hand.
+So no value is given. To use the factor t^(−k) for steps in length would be a factor put in by hand.
 
 ## 6. Graphs of braids (G8)
 
@@ -111,7 +111,7 @@ A sum over closed lines with different n would couple a and b. It needs a weight
 |---|---|
 | Diminishing returns | **yes**, exactly the parallel law, and the same as the sum of returns |
 | Product or LCM | the same, 6, for coprime degrees |
-| Is it the last tick? | **no**: the clock goes on after the cycle |
+| Is it the last tick? | **no**: the clock goes on after the cycle, for a state with twist t > 1 |
 | Is there a last tick? | **yes, in length**: the electron's length. The first tick is missing |
 | A weight that shrinks with k | only for turns of a closed line, and not for steps in length |
 | 9 and 10 as conductances of the two braids | 9 yes as a reading, 10 **no** |
