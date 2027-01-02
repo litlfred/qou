@@ -5750,6 +5750,7 @@ import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 import QOU.Molecular.HundSecondRule
+import QOU.Molecular.HydrogenBondFactorFree
 import QOU.Molecular.OrganicConfinementAndToolbox
 import QOU.Molecular.SigmaPiMixing
 import QOU.Molecular.SigmaPiMixingBraid
