@@ -713,3 +713,7 @@ OPTION T (surface), owner: "yes... needs to connect to the surface of fundatment
 ## 2027-01-02, about 18:15Z, swarm manager #2
 
 OPTION T, owner: "there was somehtong proved... maybe still in PR ... about given fundamental stands V_i, charges L_i, then needed genrealized brings..". Found: (1) datum of strands of any degrees and a group of charges, Lean, open drafts #22519, #22525, #22533 (author asked to bring them to main); no surface in them. (2) On main: thm generic-aether-hilbert-bring-genus-and-loop-koszul, N = r_V + r_W letters, genus 4 exactly at N = 5; it proves the arithmetic, not that strands require the curve. (3) Periods are computed: Im tau_1 = 1.3392154, Im tau_5 = 0.9333823, so the surface's conductance is of order 1. Gap: the curve is symmetric in all five letters, the strands allow only permutations inside V and inside W. Cut 10 (supertrace theorem) and the dark SU(7) flavour question (one or none): cards still to be asked.
+
+## 2027-01-02, about 18:25Z, swarm manager #2
+
+LANDED: eighth cut #22906, merge b0684ca350 at 11fef16e63 (owner card, second reader PASS at 060aa7b529, then only main merged in). CARD tenth cut (supertrace theorem and comparison page to the speculations): owner "Yes, move it (Recommended)"; given to session_01EucfRoTHPt78uvVaWdj8Qg. Dark SU(7), one flavour or none: open, to be named on the moved page.
