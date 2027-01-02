@@ -109,3 +109,5 @@ Surreal-appendix blocks: bigbang-heatdeath → remark (reading) + definitions of
 2027-01-02T00:55Z: #22403 main merged (14 conflicts; main label retargets applied), pieri-intro link fixed (Bring worker dropped theirs), main per-braid copy binned (fsh-guts 86b2c25a46); head e7b461f9bd, KG PASS, 4 paper preflights pass. Awaits the owner wording card (decision approved, sentences not). Conjectures in the lot that remain open stay open.
 
 2027-01-02T00:50Z: #22516 (two further Im Li3 rows + rulings row) salvaged into Merge Train #22717 and verified on main.
+
+2027-01-02T01:35Z: owner approved the #22403 wording ("yes to all recommnded", via swarm manager #2). Rulings row added, main merged, marked ready; head 816c00a225, KG PASS, deletion guard OK, 4 preflights pass.
