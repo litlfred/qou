@@ -15,6 +15,8 @@ edges from `3` one colour `b`.
 * `racah_face`: a tetrahedron with one edge of colour `0` cancels the weight of its face.
 * `vacuum_triangle`: the three tetrahedra around the edge `1 3` cancel against the three faces, and the sum over the colour of
   this edge is `loopVal a * loopVal b`.
+* `empty_edge_square`, `shares`: the square of the symbol with one empty edge is `1 / (loopVal a * loopVal b)` for every good `x`,
+  and with the weights `loopVal x` these squares add up to `1` (orthogonality with the empty edge).
 * `sum_even`: `[2] + [4] + ⋯ + [2 n] = [n] [n + 1]` in every commutative ring.
 * `neighbours`: for `a = n`, `b = n + 1` the colours of the new edge are `1, 3, …, 2 n + 1`.
 -/
@@ -130,5 +132,65 @@ theorem vacuum_triangle (δ : R) {M a b N : ℕ} (hu : ∀ n ≤ M, IsUnit (qInt
   split_ifs with h
   · linear_combination (-loopVal δ x) * one x h
   · rw [show tetra δ a 0 b a x b = 0 from ite_eq_right fun k => h k.2.1]; ring
+
+/-- A single strand on one edge makes the two others neighbours. -/
+theorem one_strand (a b : ℕ) : Face a b 1 ↔ b = a + 1 ∨ a = b + 1 := by unfold Face; omega
+
+theorem loop_face (δ : R) {c : ℕ} (hu : IsUnit (qFact δ (c + 1))) :
+    loopVal δ c * faceInv δ c 0 c = 1 ∧ loopVal δ c * faceInv δ 0 c c = 1 := by
+  have sg : ((-1 : R) ^ c) * (-1) ^ c = 1 := by rw [← mul_pow]; simp
+  have iv := Ring.mul_inverse_cancel _ hu
+  have e : qFact δ (c + 1) = qInt δ (c + 1) * qFact δ c := by simp only [qFact, prod_range_succ]; ring
+  have e0 : qFact δ 0 = 1 := by simp [qFact]
+  constructor
+  · unfold faceInv loopVal
+    rw [show (c + 0 + c) / 2 = c by omega, show (c + 0 - c) / 2 = 0 by omega, show (0 + c - c) / 2 = 0 by omega,
+      show (c + c - 0) / 2 = c by omega, e0]
+    rw [e] at iv ⊢
+    linear_combination sg * (qInt δ (c + 1) * qFact δ c * Ring.inverse (qInt δ (c + 1) * qFact δ c)) + iv
+  · unfold faceInv loopVal
+    rw [show (0 + c + c) / 2 = c by omega, show (0 + c - c) / 2 = 0 by omega, show (c + c - 0) / 2 = c by omega, e0]
+    rw [e] at iv ⊢
+    linear_combination sg * (qInt δ (c + 1) * qFact δ c * Ring.inverse (qInt δ (c + 1) * qFact δ c)) + iv
+
+/-- The square of the symbol of a tetrahedron with one empty edge: both faces at the empty edge, both faces at the edge `x`. -/
+noncomputable def square (δ : R) (a b x : ℕ) : R :=
+  faceInv δ a 0 a * faceInv δ 0 b b * (faceInv δ a b x * faceInv δ a x b) * (tetra δ a 0 b a x b * tetra δ a 0 b a x b)
+
+/-- **One cup and cap against all loops.** The square with an empty edge is the inverse of the two loops, for every good `x`. -/
+theorem empty_edge_square (δ : R) {M a b : ℕ} (hu : ∀ n ≤ M, IsUnit (qInt δ (n + 1))) (hM : a + b ≤ M) {x : ℕ}
+    (h : Face a b x) : loopVal δ a * loopVal δ b * square δ a b x = 1 := by
+  have hq : ∀ m ≤ M + 1, IsUnit (qFact δ m) := fun m hm => isUnit_qFact δ m fun i hi hi' => by
+    obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le' hi
+    exact hu j (by omega)
+  have h' := h
+  unfold Face at h
+  obtain ⟨s, hs⟩ := h.1
+  have r := racah_face δ hs h' (hq _ (by omega))
+  have f1 : faceInv δ a x b = faceInv δ a b x := by
+    unfold faceInv
+    rw [show a + x + b = a + b + x by ring, show x + b - a = b + x - a by omega]; ring
+  have t1 : tetra δ a 0 b a x b = racahSum δ ![a, b, s, s] ![s, s, a + b] := by
+    unfold tetra
+    rw [ite_eq_left (by unfold Faces Face; omega)]
+    refine perm_racah δ (Equiv.swap 1 2) (Equiv.swap 1 2) ?_ ?_ <;> funext i <;> fin_cases i <;>
+      simp [Equiv.swap_apply_def] <;> omega
+  have ha := (loop_face δ (c := a) (hq _ (by omega))).1
+  have hb := (loop_face δ (c := b) (hq _ (by omega))).2
+  unfold square
+  rw [f1, t1]
+  calc _ = (loopVal δ a * faceInv δ a 0 a) * (loopVal δ b * faceInv δ 0 b b) *
+        (faceInv δ a b x * racahSum δ ![a, b, s, s] ![s, s, a + b]) ^ 2 := by ring
+    _ = 1 := by rw [ha, hb, r]; ring
+
+/-- **The shares add up to one**: orthogonality with the empty edge. -/
+theorem shares (δ : R) {M a b N : ℕ} (hu : ∀ n ≤ M, IsUnit (qInt δ (n + 1))) (hN : a + b < N) (hab : a + b ≤ M)
+    (ha : a + a ≤ M) (hb : b + b ≤ M) : ∑ x ∈ range N, loopVal δ x * square δ a b x = 1 := by
+  have o := racah_orthogonality δ (a := a) (b := a) (c := b) (d := b) (j := 0) (j' := 0) hu (by unfold Face; omega)
+    (by unfold Face; omega) hN hab hab ha hb
+  have l0 : loopVal δ 0 = 1 := by simp [loopVal, qInt]
+  rw [ite_eq_left rfl, l0, one_mul, mul_sum] at o
+  rw [← o]
+  exact sum_congr rfl fun x _ => by unfold square; ring
 
 end MathlibExt.QuantumSixJ

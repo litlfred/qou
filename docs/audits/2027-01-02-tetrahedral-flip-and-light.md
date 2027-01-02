@@ -116,3 +116,50 @@ So the flip fails for `D⁴`. The earlier notes found the same for a fixed phase
 - Found by search, abstracts read, not used: D. Diakonov, V. Petrov, arXiv:hep-th/9912268 (Yang-Mills theory in three dimensions as gravity *plus* a further term, the same pattern); R. Oeckl, H. Pfeiffer, arXiv:hep-th/0008095 (the dual in any dimension).
 - From memory: Ponzano and Regge 1968; J. Roberts 1999.
 - I did not find the statement of section 3 in a source. I do not claim that it is new.
+
+## 10. All allowed loops, and one of them (added later the same day)
+
+Asked by the swarm manager, after the owner: "keep pushing on the tetrahedral flip and 6j vacuum loop limit". The two identities and the target were known to me before this section, so it has no blind part. Same rules F1 to F6.
+
+**The rule for the allowed loops.** Two edges of a triangle carry `a` and `b` strands. The third may carry `x = |a-b|, |a-b|+2, …, a+b`, which are `min(a,b)+1` loops. Their loop values add up to `[a+1][b+1]` (section 5, `vacuum_triangle`, for all `a, b`, wherever `[1], …, [a+b+1]` are units). Each `x` occurs once; this is the Clebsch-Gordan rule (`MathlibExt/UqSl2ClebschGordan.lean`). The last loop is the triangle inequality, so no cut is put in.
+
+**The link to the cup and cap.** The squared symbol of a tetrahedron with an empty edge is `1/([a+1][b+1])` up to sign, for *every* allowed `x` (`empty_edge_square`; for a single strand `x = 1` it is section 6 of `cup-cap-and-the-number-eight`). Orthogonality with the empty edge then reads
+
+> `Σ_x [x+1] / ([a+1][b+1]) = 1` (`shares`).
+
+So "all loops together" and "one cup and cap" are inverse to each other because they are the whole and the unit of one division into shares:
+
+- two loops of `a` and `b` strands lie side by side, with nothing between them;
+- the pair is in the joint colour `x` with the share `p_x = [x+1]/([a+1][b+1])`;
+- each state of weight `w` in that colour has the share `w/([a+1][b+1])`.
+
+For `q > 0` the shares are positive and add to one.
+
+**The book's formula in this picture.** Take `a = n-1`, `b = n`, and the lowest colour `x = 1`, one strand V. Its two letters have the weights `q` and `q⁻¹`. So
+
+> `q⁻¹/([n][n+1])` is the share of one letter of V, the one with weight `q⁻¹`, when a loop of `n-1` and a loop of `n` strands are found joined by a single V.
+
+At `n = 9` this is the form of the bare formula, with its factor `q⁻¹`. The same number is the one-sided share of the chain and the step of the Jones-Wenzl projector; `2027-01-02-fsc-phase5-synthesis.md` (test 5A) has these as one identity, and the force law there gives another source for `q⁻¹`. This is a third way to say one number. It is not a derivation: the letter, the colour `x = 1` and `n = 9` are read from the formula. The other letter gives `q/([n][n+1])`. And a share is not yet a strength of light: by section 4 the flip-invariant network alone has strength zero.
+
+**Signs.** All allowed `x` have the parity of `a+b`. So `(-1)^x = (-1)^a (-1)^b`, and every sign cancels in the shares. In the sum without division the common sign is `-1` for neighbours.
+
+**Where the triangle (V, n-1, n) comes from.**
+
+- One strand on an edge makes the other two edges neighbours, `b = a ± 1` (`one_strand`). So "neighbours" does not have to be chosen as soon as one edge is a single V.
+- The number `n` stays free. The flip holds for every `a, b`. From outer edges with one strand each, the new edge has at most two strands. Repeated flips allow larger colours, but nothing stops at 8.
+- In a closed vacuum diagram every colour is summed. At real `q` there is no last colour, and the sum of `[a+1]²` over all colours has no finite value. At a root of unity there is a last colour, and its choice is the choice of the level.
+- The steps between the letters of V and W are not a reason for 8 either; the manager withdrew this idea (the nine steps are spins 2 and 3/2 at half steps).
+
+**So "why 8 strands on the edge" is open.** I found no answer in the flip or in closed diagrams.
+
+**Choices in this reading:**
+
+1. a loop of `a` and a loop of `b` strands beside each other, unlinked (the vacuum triangle);
+2. one V joins them (then `b = a ± 1`);
+3. 8 strands (then 9);
+4. of the two letters of V, the one with weight `q⁻¹`;
+5. the share is the strength of light.
+
+Five choices. The weight of each loop, the last loop, the signs and the neighbours are no longer chosen. This is a count for this reading only. I do not compare it with the count of nine for the chain, which may list finer steps.
+
+**Lean** (compiled directly, standard axioms, no `sorry`), in `VacuumTriangle.lean`: `empty_edge_square`, `shares`, `one_strand`. By hand: the letters and the signs.
