@@ -1,8 +1,14 @@
 """Law H / L2 check of PREREGISTRATION-law-h.md (mpmath 50 digits)."""
 import json, os
-from statistics import median
 import mpmath as mp
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
+
+
+def _median(xs):
+    s = sorted(xs)
+    n = len(s)
+    mid = n // 2
+    return s[mid] if n % 2 else (s[mid - 1] + s[mid]) / 2
 def main():
     with mp.workdps(50):
         H = os.path.dirname(os.path.abspath(__file__))
@@ -20,12 +26,12 @@ def main():
                 if not (lo <= A <= hi) or nq == 0: continue
                 e, f, t, h, C, sh, B = (mp.mpf(r[x]) for x in ("edge_unc", "face", "tet", "hinge", "Cc", "shell", "Bame"))
                 R = B - (e / 2 + f + t + h - C + sh)
-                P.append(float(R / nq)); Hh.append(float((R + C * (qs / cH(A) - 1)) / nq)); L.append(float((R + C * (qs / cL(A) - 1)) / nq))
-            out["bands"][f"{lo}-{hi}"] = {"n": len(P), "P": median(P), "H": median(Hh), "L2": median(L)}
+                P.append(R / nq); Hh.append((R + C * (qs / cH(A) - 1)) / nq); L.append((R + C * (qs / cL(A) - 1)) / nq)
+            out["bands"][f"{lo}-{hi}"] = {"n": len(P), "P": _median(P), "H": _median(Hh), "L2": _median(L)}
         for k in ("P", "H", "L2"):
             v = [b[k] for b in out["bands"].values()]; v41 = v[1:]
             out[f"S_{k}_all"] = max(v) / min(v) - 1; out[f"S_{k}_A41"] = max(v41) / min(v41) - 1
-        out["pred1"] = out["S_H_A41"] <= 0.3
+        out["pred1"] = out["S_H_A41"] <= mp.mpf("0.3")
         out["pred2"] = out["S_H_all"] < out["S_L2_all"] < out["S_P_all"]
         from qou_substrate.constants import q_at as _q_at_stamp
         out["q0Anchor"] = "proton"
@@ -36,7 +42,7 @@ def main():
             if isinstance(o, dict): return {k: _str_f64(v) for k, v in o.items()}
             if isinstance(o, list): return [_str_f64(v) for v in o]
             return o
-        json.dump(_str_f64(out), open(os.path.join(H, "law-h-check.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)
+        atomic_write_json(os.path.join(H, "law-h-check.witness.json"), _str_f64(out), indent=1, ensure_ascii=True, default=_mpf_strict_json_default)
         print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
 
 
