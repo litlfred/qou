@@ -359,7 +359,7 @@ theorem quotTrace_braidWord {q : K} (hq0 : q ≠ 0)
       = ∑ lam : TwoRowIdx n, twoRowWeight q n lam
           * LinearMap.trace K _ (seminormalRepEnd q hq0 hq2 n (partitionShape_card_succ lam.1)
               (braidWord hq0 n w : Hecke K q q⁻¹ n)) := by
-  simp only [trace_seminormalRepEnd]
+  simp only [seminormalRepEnd, trace_seminormalRepEnd]
   rw [quotTrace_mk, wtrace_eq_weightedTrace]
   rfl
 
