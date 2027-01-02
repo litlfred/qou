@@ -22,8 +22,8 @@ shape)? The number of gears is the number of planes in which matter can turn. De
 ## 2. The space the book gives
 
 - The vacuum ring is the **quantum plane** `O_q` with two letters u, v, uv = q·vu
-  (`vacuum-quantum-plane-intro`, `def:quantum-plane-covariant-action`). As a space, it is a q-deformation
-  of ℂ², real dimension 4. The sphere P(V) is its projective quotient and carries no dilatation.
+  (`vacuum-quantum-plane-intro`, `def:quantum-plane-covariant-action`). Its two letters are the holomorphic
+  coordinates of a q-deformed ℂ²; its growth dimension is 2 (see §4). The sphere P(V) is its projective quotient and carries no dilatation.
 - Its grading automorphism is the Wess–Zumino dilatation Λ: u ↦ q²u, v ↦ q²v, acting on degree k as q^{2k}
   (`q-casimir-from-dilatation`). It rotates both letters at once.
 - `q-laplacian-heat-dimension` counts on Vac(V) ⊗ Vac(V̄) (four letters). It finds growth dimension 4,
