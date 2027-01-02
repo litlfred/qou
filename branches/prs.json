@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T01:18:31Z",
- "generatedBy": "preview-index.yml run 53228329695",
+ "generatedAt": "2027-01-02T01:21:26Z",
+ "generatedBy": "preview-index.yml run 53228669220",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -59,6 +59,45 @@
   }
  },
  "prs": [
+  {
+   "number": 22658,
+   "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
+   "stage": "ready",
+   "labels": [],
+   "head": "7fbfc71c4c9636958820bee7d36ebbfca54bcb54",
+   "branch": "claude/soliton-corrections-2027-01-01",
+   "updatedAt": "2027-01-02T01:20:49Z",
+   "createdAt": "2027-01-01T22:13:21Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22652,
+   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
+   "stage": "ready",
+   "labels": [],
+   "head": "9cb3a6941c14568c81d3c664adab60f1d18c71a5",
+   "branch": "claude/growth-and-vertex-2027-01-01",
+   "updatedAt": "2027-01-02T01:20:48Z",
+   "createdAt": "2027-01-01T22:03:23Z",
+   "author": "litlfred",
+   "thread": {}
+  },
+  {
+   "number": 22667,
+   "title": "fix(lean): repair main after base-ring wave 8; column rule and simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
+   "stage": "ready",
+   "labels": [],
+   "head": "fd1be9130d2d0f19b0ced9921d6dbf92c3fde751",
+   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
+   "updatedAt": "2027-01-02T01:20:46Z",
+   "createdAt": "2027-01-01T22:25:49Z",
+   "author": "litlfred",
+   "thread": {
+    "kind": "session",
+    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
+   }
+  },
   {
    "number": 20052,
    "title": "Frame coaction: universal in axiom 2, adjoint on the aether",
@@ -333,21 +372,6 @@
    }
   },
   {
-   "number": 22667,
-   "title": "fix(lean): repair main after base-ring wave 8; column rule and simple comodules of O_q(SL_n) (qou-vwl3, qou-sw31)",
-   "stage": "draft",
-   "labels": [],
-   "head": "fd1be9130d2d0f19b0ced9921d6dbf92c3fde751",
-   "branch": "claude/oqsl-integral-reducibility-2027-01-01",
-   "updatedAt": "2027-01-02T00:00:22Z",
-   "createdAt": "2027-01-01T22:25:49Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "session",
-    "url": "https://claude.ai/code/session_01EucfRnvnLcbn8uXLftsm1E"
-   }
-  },
-  {
    "number": 22468,
    "title": "Ten choice blocks become definitions; fourteen accuracy rows Conditional -> Selected (owner card: relabel both together)",
    "stage": "draft",
@@ -378,18 +402,6 @@
    }
   },
   {
-   "number": 22652,
-   "title": "Growth of the fibre as a proposition; the vertex conjecture split (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "9cb3a6941c14568c81d3c664adab60f1d18c71a5",
-   "branch": "claude/growth-and-vertex-2027-01-01",
-   "updatedAt": "2027-01-01T23:40:27Z",
-   "createdAt": "2027-01-01T22:03:23Z",
-   "author": "litlfred",
-   "thread": {}
-  },
-  {
    "number": 22560,
    "title": "Order of the exposition: map, knots and plans (proposal, no page moves)",
    "stage": "draft",
@@ -403,18 +415,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRo1d3Tbd3Qt1AzUh2p"
    }
-  },
-  {
-   "number": 22658,
-   "title": "Soliton corrections, and the new results in the speculations paper (text for the owner)",
-   "stage": "draft",
-   "labels": [],
-   "head": "7fbfc71c4c9636958820bee7d36ebbfca54bcb54",
-   "branch": "claude/soliton-corrections-2027-01-01",
-   "updatedAt": "2027-01-01T23:29:01Z",
-   "createdAt": "2027-01-01T22:13:21Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22664,
@@ -474,21 +474,6 @@
    "createdAt": "2027-01-01T22:02:00Z",
    "author": "litlfred",
    "thread": {}
-  },
-  {
-   "number": 22683,
-   "title": "Smoothing order and width of the nuclear shell term: three routes that do not fix them (carries #22588 to main)",
-   "stage": "ready",
-   "labels": [],
-   "head": "ae4c1ac91047f96bb418fd43a30f6060b698779d",
-   "branch": "claude/shell-smoothing-width-order-2027-01-01",
-   "updatedAt": "2027-01-01T22:55:36Z",
-   "createdAt": "2027-01-01T22:55:36Z",
-   "author": "litlfred",
-   "thread": {
-    "kind": "thread",
-    "url": "https://claude.ai/code/project/chan_01CLiYvjTLE97k3bqmy2GDQM?thread=cmsg_01CLiYvjTLE97k3bqmy2GDQMBcdr2iGMznq416zzQS6KWL"
-   }
   },
   {
    "number": 22546,
