@@ -39,6 +39,22 @@
         },
         "reviewed_tree": "8ec814d29816fcddb6202d21e240e83b96215edd",
         "evidence": "The statement is realStateCut_eq_litCut: realStateCut sums the electron-photon cut, the pair cut for w > 2 and the self-energy cut, and litCut is the published cut at t = w^2. The page says that the Dirac traces enter as given polynomials computed outside Lean, as the file takes them as definitions. The proof follows the file: odd part drops, arctangent coefficients, the derivative in M of the pair average, the value of r'(1)."
+      },
+      {
+        "field_hash": {
+          "md": "9255c0496827",
+          "ts": "594445d997c3",
+          "lean": "7a555e8a2c8a",
+          "lean_statement": "f8db0f4adb7a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "observation-spectra-2027-01-02",
+          "version": "v1"
+        },
+        "reviewed_tree": "e14d0d26d1e257f11813e2e539ec794434fe1835",
+        "evidence": "The statement is realStateCut_eq_litCut: realStateCut sums the electron-photon cut, the pair cut for w > 2 and the self-energy cut, and litCut is the published cut at t = w^2. The statement writes out vertexNum, spanNum, selfNum, the two on-shell parametrisations, the channel weights and the derivative in M at 1, each as in the definitions of the file; numerical evaluation of the page formulas at t = 0.7, 3, 5.5, 20 gives the literature cut. The traces are computed outside Lean. The proof follows the file: odd part drops, arctangent coefficients, the derivative in M of the pair average, the value of r'(1)."
       }
     ]
   }

@@ -10,7 +10,7 @@ The argument reads $L$ as a function of the virtuality $x = k^2$. Apart from one
 $$
 L(x) = -\int_0^\infty \frac{g(t)}{t\,(t + x)}\,dt ,
 $$
-where $g$ is the jump of $L$ across its cut. On that cut every intermediate particle is real:
+where $g$ is the jump of $x\,L(x)$ across its cut. On that cut every intermediate particle is real:
 
 - an electron and a photon on their mass shells for every $t > 0$;
 - an electron–positron pair on its mass shell for $t \ge 4$.
@@ -33,7 +33,7 @@ $$
 The conjecture collects physical premises, none of them derived here:
 
 1. the intermediate states are on their mass shells, with two-body phase space;
-2. the jump of $L$ is given by the cut rule;
+2. the jump of $x\,L(x)$ is given by the cut rule;
 3. $L$ is analytic in $x$ off the cut;
 4. the coefficient is the skeleton integral above;
 5. only $S$ states contribute, at $n = 2$.
