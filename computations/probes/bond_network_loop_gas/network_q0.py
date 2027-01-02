@@ -7,12 +7,11 @@ from pathlib import Path
 import itertools
 import mpmath as mp
 import networkx as nx
-import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "strong_deficit_cluster_cycles"))
 import loop_gas_probe as P  # noqa: E402
 import route_average as RA  # noqa: E402
-from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402  (mpf JSON encoder ratchet)
 
 RA.NET = RA.SpinNetwork(P.q0)
 d = RA.NET.two
@@ -51,4 +50,10 @@ if __name__ == "__main__":
                      "L/A": mp.nstr(l / n, 8) if l is not None else None})
     out = {"graph": i, "edges": sorted(map(list, G.edges())), "rows": rows}
     print(json.dumps(out, default=_mpf_strict_json_default))
-    (HERE / f"network_q0.g{i}{"." + sys.argv[2] if len(sys.argv) > 2 else ""}.out.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
+    atomic_write_json(
+        HERE / f"network_q0.g{i}{'.' + sys.argv[2] if len(sys.argv) > 2 else ''}.out.json",
+        out,
+        indent=1,
+        ensure_ascii=True,
+        default=_mpf_strict_json_default,
+    )

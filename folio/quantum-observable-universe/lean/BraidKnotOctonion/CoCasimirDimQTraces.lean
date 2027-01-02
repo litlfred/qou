@@ -175,8 +175,14 @@ theorem symTrace_primIdem (lam : Nat.Partition (n + 1)) (i : Fin (dim n lam)) :
       = q ^ (-molienContentSum (partitionShape lam))
           / ∏ x ∈ (partitionShape lam).cells,
               QOU.QInteger.qIntBal q (QOU.QBeta.WenzlWeight.hook (partitionShape lam) x) := by
-  rw [← SeminormalRep.molien_eq_symTrace q hq0 hq2 n, wtraceW_primIdem,
-    molienWeight_eq_balanced q hq0 (GenericParameter.sq_ne_one hq2)]
+  have htr : HeckeCoset.symTrace q q⁻¹ n (primIdem q hq0 hq2 n lam i)
+      = SeminormalRep.wtraceW q hq0 hq2 (molienWeight (q ^ 2)) n (primIdem q hq0 hq2 n lam i) := by
+    rw [← SeminormalRep.molien_eq_symTrace q q⁻¹ (mul_inv_cancel₀ hq0)
+      ((GenericParameter.notRootOfUnity_iff_genericUnits (q := q)).mp hq2) n]
+    rfl
+  rw [htr, wtraceW_primIdem,
+    molienWeight_eq_balanced q hq0.isUnit (sub_ne_zero.mpr (GenericParameter.sq_ne_one hq2)).isUnit,
+    QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv]
 
 /-- **The hook formula is the symmetrising trace's weight, up to `q^{−κ}`.**
 `[n+1]_q! · τ₀(e_{λ,i}) = q^{−κ(λ)} · [n+1]_q! / ∏_{x ∈ λ} [h(x)]_q`. -/
