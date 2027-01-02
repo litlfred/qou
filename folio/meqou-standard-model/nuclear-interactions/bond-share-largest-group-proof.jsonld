@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prf-bond-share-largest-group",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bond-share-largest-group",
+  "kind": "proof",
+  "title": "Proof that the share depends only on a common neighbour",
+  "uses": [
+    "papers/meqou-standard-model/blocks/prop-bond-share-largest-group",
+    "papers/meqou-standard-model/blocks/prop-bond-share-closed-strands"
+  ],
+  "leanRef": "qou:QOU.Nuclear.BondLargestGroup.bond_largest_group",
+  "leanVerified": true,
+  "text": "bond-share-largest-group-proof.md",
+  "provenance": "authored"
+}
