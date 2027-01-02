@@ -1,8 +1,8 @@
 {
  "$schema": "qou-pr-dashboard/v1",
  "repo": "litlfred/qou",
- "generatedAt": "2027-01-02T13:13:26Z",
- "generatedBy": "preview-index.yml run 53302010364",
+ "generatedAt": "2027-01-02T13:16:26Z",
+ "generatedBy": "preview-index.yml run 53302365614",
  "checksIncluded": false,
  "mergeManager": {
   "name": "Merge the queue of ready qou PRs",
@@ -87,18 +87,6 @@
     "kind": "session",
     "url": "https://claude.ai/code/session_01EucfRm6QEdDzqJjxFoTDu5"
    }
-  },
-  {
-   "number": 22862,
-   "title": "The strength of the line from matter: duality and loops (research note and Lean)",
-   "stage": "draft",
-   "labels": [],
-   "head": "b7b82528f1f3683d5b219daa998912b8a9e311af",
-   "branch": "claude/induced-line-strength-2027-01-02",
-   "updatedAt": "2027-01-02T12:57:58Z",
-   "createdAt": "2027-01-02T12:10:52Z",
-   "author": "litlfred",
-   "thread": {}
   },
   {
    "number": 22873,
