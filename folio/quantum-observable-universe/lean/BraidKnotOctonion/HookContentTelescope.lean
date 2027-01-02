@@ -73,9 +73,10 @@ local notation "F" => FractionRing ℤ[X][X]
 /-- At `X = Q^r` the two-variable product is the level-`r` principal specialisation. -/
 theorem hookContent_pow {Q : F} (hQ : Q ≠ 0) (r : ℕ) (ν : YoungDiagram) :
     hookContent (Q ^ r) Q ν = schurPrincipal r Q ν := by
-  rw [schurPrincipal_def, nPart, ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookContent]
+  rw [schurPrincipal_def (fun a b => by rw [Ring.inverse_eq_inv', div_eq_mul_inv]), nPart,
+    ← prod_pow_eq_pow_sum, ← prod_mul_distrib, hookContent]
   refine prod_congr rfl fun x _ => ?_
-  rw [Ring.inverse_eq_inv', ← div_eq_mul_inv, ← mul_div_assoc]
+  rw [QOU.QInteger.ringZpow_eq_zpow, Ring.inverse_eq_inv', ← div_eq_mul_inv, ← mul_div_assoc]
   congr 1
   rw [mul_sub, mul_one, QOU.QBeta.WenzlWeight.content, ← zpow_natCast Q x.1, ← zpow_add₀ hQ,
     ← pow_add, ← zpow_natCast Q (r + x.2)]

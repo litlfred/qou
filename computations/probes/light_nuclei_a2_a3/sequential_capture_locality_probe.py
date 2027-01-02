@@ -18,6 +18,8 @@ import os
 import sys
 import time
 from fractions import Fraction
+import mpmath as mp
+from qou_substrate.witness import WitnessBuilder as _WB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _src = open(os.path.join(HERE, "sequential_capture_variance_probe.py")).read().split('if __name__')[0]
@@ -26,6 +28,10 @@ exec(_src, _g)
 F, trace, hol, ev, q0_exact = _g["F"], _g["trace"], _g["hol"], _g["ev"], _g["q0_exact"]
 T0 = time.time()
 T = [(0, 2), (1, 2)]
+
+
+def _fmt_sci(val: Fraction, prec: int) -> str:
+    return f"{mp.mpf(val.numerator) / mp.mpf(val.denominator):.{prec}e}"
 
 
 def K(A, order, variant, T=T):
@@ -56,8 +62,8 @@ if __name__ == "__main__":
             rel = abs(K4 - K3) / abs(K3 - 1)
             rows.append({"A3": o3, "A4": o4, "variant": v, "h_order_A3": int(k3), "h_order_A4": int(k4),
                          "L4a": bool(k3 == k4 and l3 * l4n == l4 * l3n), "L4b": bool(exact),
-                         "K3_minus_1_q0": f"{float(K3 - 1):.6e}", "K4_minus_1_q0": f"{float(K4 - 1):.6e}",
-                         "rel_diff_q0": f"{float(rel):.4e}", "L4c": bool(rel < Fraction(1, 10))})
+                         "K3_minus_1_q0": _fmt_sci(K3 - 1, 6), "K4_minus_1_q0": _fmt_sci(K4 - 1, 6),
+                         "rel_diff_q0": _fmt_sci(rel, 4), "L4c": bool(rel < Fraction(1, 10))})
             print(f"[{time.time() - T0:6.1f}s]", rows[-1], flush=True)
     for o4, T4, o3 in POST_HOC:
         for v in ("over", "under"):
@@ -65,14 +71,16 @@ if __name__ == "__main__":
             n3, d3 = K(3, o3, v)
             K3 = ev(n3, h0, z0) / ev(d3, h0, z0)
             rows.append({"post_hoc": True, "A4": o4, "T4": [list(b) for b in T4], "A3": o3, "variant": v,
-                         "L4d": bool(n3 * d4 == n4 * d3), "K3_minus_1_q0": f"{float(K3 - 1):.6e}"})
+                         "L4d": bool(n3 * d4 == n4 * d3), "K3_minus_1_q0": _fmt_sci(K3 - 1, 6)})
             print(f"[{time.time() - T0:6.1f}s]", rows[-1], flush=True)
     pre = [r for r in rows if not r.get("post_hoc")]
     checks = {k: f"{sum(r[k] for r in pre)}/{len(pre)}" for k in ("L4a", "L4b", "L4c")}
     post = [r for r in rows if r.get("post_hoc")]
     checks["L4d_post_hoc"] = f"{sum(r['L4d'] for r in post)}/{len(post)}"
     print(checks)
+    _out = {"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
+            "engine": "python-flint exact Q[h, z]", "exploratory": True,
+            "checks": checks, "rows": rows}
+    _WB.stamp_staleness_metadata(_out, script_path=__file__, engine=None)
     with open(os.path.join(HERE, "sequential-capture-locality.witness.json"), "w") as fh:
-        json.dump({"q0Anchor": "proton", "q0Source": q0src, "description": __doc__.strip(),
-                   "engine": "python-flint exact Q[h, z]", "exploratory": True,
-                   "checks": checks, "rows": rows}, fh, indent=1)
+        json.dump(_out, fh, indent=1)

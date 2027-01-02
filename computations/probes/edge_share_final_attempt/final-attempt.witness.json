@@ -18,10 +18,10 @@
  "q0Anchor": "proton",
  "q0Value": "1.1099785827513808075916690956107688798744991218736",
  "engine": "python",
- "computedAt": "2026-12-30T02:30:39.221452+00:00",
+ "computedAt": "2027-01-02T13:45:33.990524+00:00",
  "scriptFile": "final_attempt_probe.py",
  "scriptHash": "da4dd04da3e7",
- "commitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
- "scriptCommitSha": "5b4bd58ee77cd2b1add0678f140c346fd53389d1",
+ "commitSha": "388d82251d8d06afa8ea8353422e649131ba73fd",
+ "scriptCommitSha": "fe9870306934873d24f7293a5e6c621a2c48aa52",
  "durationMs": 0
 }

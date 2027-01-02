@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-30T19:05:05.323551+00:00",
-  "commitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "computedAt": "2027-01-02T14:26:07.879427+00:00",
+  "commitSha": "fb02e78d11f543b316bf877ec485f64855e37867",
   "assertions": [
     {
       "name": "cl3_full_orbit_sum_closed_form",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 127,
+  "durationMs": 421,
   "computation": "cyclotomic-cl3-orbit-sum-general-probe",
   "scriptFile": "cyclotomic_cl3_orbit_sum_general_probe.py",
   "scriptHash": "d2cf36e5e748",
-  "scriptCommitSha": "87780fe4445000aa01acb2c68cf7cee1f28e14ba",
+  "scriptCommitSha": "c3146c8112981666432e8da940379092787512db",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

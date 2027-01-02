@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-24T01:34:36.184839+00:00",
-  "commitSha": "c1edfed095b1746698561ae56ffa6b82d2f075a5",
+  "computedAt": "2027-01-02T14:13:38.453311+00:00",
+  "commitSha": "67960c0e29eb801fabf932142a2f2699edf3c25f",
   "assertions": [
     {
       "name": "D: sum of y_lambda f^lambda = 1",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 473,
+  "durationMs": 910,
   "computation": "chirality-avg-content-atomic",
   "scriptFile": "chirality_avg_content_atomic.py",
-  "scriptHash": "50a2684c54ea",
-  "scriptCommitSha": "402161a2f3c727e635f8cb26722845ade8ade7bc",
+  "scriptHash": "9e10e88c4237",
+  "scriptCommitSha": "db095685eb1887f9a9d4123407349bbf97221889",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -90,13 +90,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
