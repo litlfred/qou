@@ -295,6 +295,8 @@ export default chapter({
         "port-budget-neutral-nucleons-proof",
         "neutral-bonds-least-action",
         "neutral-bonds-least-action-proof",
+        "gain-for-neutral-bonds",
+        "gain-for-neutral-bonds-proof",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
         "edge-share-closed-tetrahedron",

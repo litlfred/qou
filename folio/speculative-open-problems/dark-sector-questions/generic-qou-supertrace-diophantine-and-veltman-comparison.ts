@@ -2,10 +2,11 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:generic-qou-supertrace-diophantine-and-veltman-comparison",
+  renamedFrom: ["meqou-annexes:rem:generic-qou-supertrace-diophantine-and-veltman-comparison"],
   title:
     "80-configuration $\\mathrm{Str}(1)$ Diophantine census, $\\mathrm{SU}(7)_{\\mathrm{dark}}$ swap duality, and two-loop Veltman RG audit at 85 dps",
   interprets:
-    "meqou-standard-model:thm:generic-qou-supertrace-diophantine-and-veltman",
+    "thm:generic-qou-supertrace-diophantine-and-veltman",
   computation: {
     engine: "python+mpmath",
     status: "verified",
@@ -15,8 +16,7 @@ export default remark({
       "computations/standard_model/generic-qou-supertrace-diophantine-veltman.witness.json",
   },
   uses: [
-    "meqou-standard-model:thm:generic-qou-supertrace-diophantine-and-veltman",
-    "meqou-foundations:thm:twisted-koszul-and-parametric-width-pullback",
+    "thm:generic-qou-supertrace-diophantine-and-veltman",
     "meqou-foundations:def:aether-parameter",
   ],
   cites: [
