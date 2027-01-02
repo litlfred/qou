@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T01:00:07.603409+00:00",
-  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "computedAt": "2027-01-02T19:59:02.580299+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "m_p residual via exact 8·G Vol(𝓑₃) drops below 2 ppb",
@@ -15,11 +15,11 @@
     }
   ],
   "allPassed": false,
-  "durationMs": 35,
+  "durationMs": 31,
   "computation": "borromean-volume-propagation-to-m-p",
   "scriptFile": "borromean_volume_propagation_to_m_p.py",
   "scriptHash": "71174f0d2fd6",
-  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "scriptCommitSha": "0001cba43b0d778767d6354f9e326d24660afc0d",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

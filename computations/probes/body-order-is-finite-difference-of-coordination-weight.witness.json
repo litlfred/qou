@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T04:44:48.875741+00:00",
-  "commitSha": "30a1ec51defdbe45fd8be6128d01e6c6e8530f77",
+  "computedAt": "2027-01-02T21:15:59.936512+00:00",
+  "commitSha": "96dae937ab65dca73948f1ba4cbda1f29f65e920",
   "assertions": [
     {
       "name": "identity_holds_for_arbitrary_w",
@@ -15,7 +15,7 @@
     },
     {
       "name": "identity_holds_at_ame_orders_3_and_4",
-      "computed": "3.79822709830391949898929690782478286168838633344797798651191e-65",
+      "computed": "4.74778387287989937373662113478097857711048291680997248313989e-66",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1e-45",
@@ -51,26 +51,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 9,
   "computation": "body-order-is-finite-difference-of-coordination-weight",
   "scriptFile": "body_order_is_finite_difference_of_coordination_weight_probe.py",
-  "scriptHash": "30f1bbe04fd7",
-  "scriptCommitSha": "0fac84ad7f10bd14fd2b56b126c80a37a23d1f47",
+  "scriptHash": "27044afbb634",
+  "scriptCommitSha": "92357eb1506aa6d4afef51014ebed7e553a4a1da",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 65,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 5,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e3fab84c4c1df76a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

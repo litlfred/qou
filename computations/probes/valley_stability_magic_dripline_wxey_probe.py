@@ -82,7 +82,7 @@ def _compute_strutinsky_table_arb(q: mpf, max_occ: int = 172) -> list[mpf]:
         return _ka_b4.compute_strutinsky_table(q, max_occ=max_occ)
     old_prec = _flint.ctx.prec
     try:
-        _flint.ctx.prec = max(480, int(dps * 3.33) + 80)
+        _flint.ctx.prec = max(480, (dps * 333) // 100 + 80)
         arb = _flint.arb
         q_a = arb(mp.nstr(q, dps + 15))
         eta = q_a - arb(1)

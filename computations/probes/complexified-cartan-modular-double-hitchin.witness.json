@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-02T20:42:16.874915+00:00",
-  "commitSha": "23e679a9d62cf66f317e75bbb571a2c640417329",
+  "computedAt": "2027-01-02T20:08:46.062633+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "parabolic_dipole_9_10_coset_and_lusztig_identities_85dps",
@@ -50,11 +50,11 @@
   "computation": "complexified-cartan-modular-double-hitchin",
   "scriptFile": "complexified_cartan_modular_double_hitchin_probe.py",
   "scriptHash": "9b3223b68d6f",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "c91d1b73c29ab7e98eeaec617a88981b1e7a1c91",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -66,7 +66,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

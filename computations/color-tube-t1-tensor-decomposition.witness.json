@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-30T19:32:26.692156+00:00",
-  "commitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "computedAt": "2027-01-02T19:59:03.637148+00:00",
+  "commitSha": "6e597e42344a49144abdb9f739e718355b710646",
   "assertions": [
     {
       "name": "t1_tensor_t1_eq_A_plus_T1_plus_H",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 49,
+  "durationMs": 58,
   "computation": "color-tube-t1-tensor-decomposition",
   "scriptFile": "color_tube_t1_tensor_decomposition.py",
   "scriptHash": "2b8f847b44ec",
-  "scriptCommitSha": "1b7dd7f35a36a3c913f730c77853071ac0a9c50a",
+  "scriptCommitSha": "84178fe654fc898c4d9d5b78567f6ac23cc6b57f",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,

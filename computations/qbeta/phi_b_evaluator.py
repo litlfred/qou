@@ -124,7 +124,7 @@ def phi_b_double_product(z, b, kmax=200):
 
 
 def _relerr(a, c):
-    return float(mp.fabs(a - c) / max(mp.fabs(c), mp.mpf("1e-30")))
+    return mp.fabs(a - c) / max(mp.fabs(c), mp.mpf("1e-30"))
 
 
 def main() -> int:
@@ -192,7 +192,7 @@ def _run_battery() -> int:
     z1, z2 = mp.mpf("0.10"), mp.mpf("0.23")
     r_meas = phi_b_double_product(z1, bc) / phi_b_double_product(z2, bc)
     p1, p2 = phi_b(z1, bc), phi_b(z2, bc)
-    best_key, best_err = None, float("inf")
+    best_key, best_err = None, mp.inf
     for orient, f1, f2 in (("Φ", p1, p2), ("1/Φ", 1 / p1, 1 / p2)):
         for a in (mp.mpf(-1), mp.mpf(-1) / 2, mp.mpf(0), mp.mpf(1) / 2, mp.mpf(1)):
             gauss = mp.e ** (mp.mpc(0, 1) * mp.pi * a * (z1 ** 2 - z2 ** 2))

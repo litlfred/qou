@@ -359,6 +359,8 @@ def main() -> int:
             ],
         },
     }
+    from qou_substrate.witness import WitnessBuilder as _WB_prov  # noqa: E402
+    _WB_prov.stamp_staleness_metadata(out, script_path=__file__, engine=None)
     atomic_write_json(Path(__file__).with_name("m1-site-density-jensen-reduction.witness.json"), out, indent=2, ensure_ascii=True)
 
     print()

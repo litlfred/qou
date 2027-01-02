@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy+exact rationals",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T14:28:37.149014+00:00",
-  "commitSha": "1a894b61e91c9369142ba9396c0f1cdafebbde05",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2027-01-02T21:19:18.625691+00:00",
+  "commitSha": "bdb58f81c213f2444ec06442694ae11a368b21e8",
   "assertions": [
     {
       "name": "sum_y_lambda_f_lambda_equals_one_exactly",
@@ -37,8 +37,8 @@
   "durationMs": 0,
   "computation": "qbeta-trm-identity-normalisation-under-d",
   "scriptFile": "qbeta_trm_identity_normalisation_under_d.py",
-  "scriptHash": "c8df1351c5a4",
-  "scriptCommitSha": "224800183f1a72a20811c1207fd9644fa9a88ef4",
+  "scriptHash": "3aa7d3f402d6",
+  "scriptCommitSha": "bdb58f81c213f2444ec06442694ae11a368b21e8",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -46,14 +46,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -179,7 +180,7 @@
     "bar_weight_of_z_D": "q**(-4)",
     "verdict": "RETRACTED. The antecedent is false: the phase offset is NOT the trace normalisation but a single-wrap eigenphase artifact on V_(2,1). The weight-0 argument does not bind it. See link_settled_and_FALSE."
   },
-  "link_settled_and_FALSE": "the `1` is NOT tr_M(1). q-beta-categorical-precision-ladder.md:21 states alpha = (z-1)h/2 is the single-wrap EIGENPHASE on V_(2,1) (prop:q-beta-spectral-bridge). So the weight-0 argument does not bind it and the 'offset repair is CLOSED' verdict is RETRACTED; the offset question is REOPENED. The tr_M(1) = 1 measurement is unaffected — it simply lacks the consequence Step 2 expected.",
+  "link_settled_and_FALSE": "the `1` is NOT tr_M(1). q-beta-categorical-precision-ladder.md:21 states alpha = (z-1)h/2 is the single-wrap EIGENPHASE on V_(2,1) (conj:q-beta-spectral-bridge). So the weight-0 argument does not bind it and the 'offset repair is CLOSED' verdict is RETRACTED; the offset question is REOPENED. The tr_M(1) = 1 measurement is unaffected — it simply lacks the consequence Step 2 expected.",
   "sharpened_next_step": "the phase factors as (z-1)*(h/2), and h/2 is Delta_beta = (h/2).I from beta-decay-transfer-matrix-proof.md — built from h alone, so z-free and convention-INDEPENDENT. All convention dependence sits in (z-1). The D phase therefore comes from re-deriving the single-wrap eigenphase on V_(2,1) under the D trace, not from substituting z_D and not from a weight -4 offset.",
   "context": {
     "beans": [
@@ -190,5 +191,5 @@
     "scope": "(a) exact measurement at 3 s-values x 4 n; (b) the weight algebra is an identity in q"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.10997858275138"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181799"
 }
