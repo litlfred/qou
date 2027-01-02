@@ -2,7 +2,7 @@
 
 Bean qou-6ldx. The owner asked that spin be a consequence of the categorical action and not a separate choice (2027-01-02 16:52Z). Before this:
 [is spin a consequence of the action](2027-01-02-spin-from-the-action.md), [how far the q-ILP follows from the action](2027-01-02-q-ilp-from-the-action.md).
-No definition or number changes. No measured value is used. The wording of `prop:aether-second-label` is repaired (section 6).
+The named choice N77 is reworded on the owner's tap (section 8). No number changes. No measured value is used. The wording of `prop:aether-second-label` is repaired (section 6).
 
 Status words: **Lean** = `QOU/Nuclear/ExchangeOnAether.lean`, no `sorry`; **by hand** = a short argument here.
 
@@ -71,15 +71,13 @@ Q applies to every strand. If the second label of colour were counted, it too wo
 
 That an operation on the coend which comes from the strands is a central element is standard (Lyubashenko; Majid). The relation of O_q with one index crossing by R and the other by its inverse is due to Faddeev, Reshetikhin and Takhtajan. The papers were found by a search and not reread.
 
-## 8. Proposed wording for N77 (not made; it needs the owner's tap)
+## 8. The wording of N77
 
-Isospin becomes the state and spin the functional, so that isospin keeps the direction N71 gives it. Today `def:quark-spin` has them the other way round and uses that the matrix of a crossing is symmetric, which is then not needed. No number changes, since the trace is the same.
+Made on the owner's tap of 2027-01-02 22:04:50Z.
 
-> Take the strand F that carries the isospin of a quark. Its isospin label is the state. Call the module of the other label, the functional, F′. It is the dual of F, so it has rank two as well.
->
-> **How it crosses.** A braid word is an isomorphism w of the strands, and it acts on the pair of labels as an isomorphism does: on the state by w, and on the functional so that its value on every state is kept. So where isospin crosses by a braid word, spin crosses by its mirror word: the same crossings in the same order, each one inverted. The element of the aether that the pair defines does not change.
->
-> **What is chosen.** This is the named choice N77. It has three parts: the second label of F is the spin; the second label of the colour W is not a label of the quark; and a braid word acts on the two labels of F as an isomorphism of the strands does. The third part is a choice because the category also has another exchange, the braiding of two elements of the aether, which moves both labels in the same direction. Given the third part, spin crosses by the inverse of the crossing of F, at the same q, and N71 fixes the crossing of F.
+Isospin becomes the state and spin the functional, so that isospin keeps the direction N71 gives it. Before, `def:quark-spin` had them the other way round and used that the matrix of a crossing is symmetric, which is then not needed. No number changes, since the trace is the same.
+
+The new text is on `def:quark-spin`.
 
 Taking the dual of the strands reverses their places. This does not change the trace.
 
