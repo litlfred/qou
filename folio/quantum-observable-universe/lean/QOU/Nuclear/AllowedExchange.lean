@@ -17,6 +17,7 @@ braid acts on such states through its number of crossings counted with sign.
 * `positive_exchange_eq`: two self-adjoint elements with the braid relation, one positive and one
   invertible, are equal. Positivity is tested with a trace.
 * `word_sees_writhe`: if neighbouring exchanges are equal, a word acts by one power.
+* `allowed_word`: both together, for a braid of `m + 1` strands.
 * `one_place_does_as_well`: a word in single crossings has the value of a word at one place, and that
   word is no longer.
 * `pair_counts`: the allowed states of a proton and a neutron are as many as those of the two apart.
@@ -95,6 +96,32 @@ theorem one_place_does_as_well (g : ℕ → G) (h : ∀ i, g i = g (i + 1)) (w :
     rw [word_sees_writhe g h, zpow_one, ← zpow_natCast, ← he]
   · refine ⟨_, -1, Or.inr rfl, hl, ?_⟩
     rw [word_sees_writhe g h, ← zpow_natCast, ← zpow_mul, neg_one_mul, ← he]
+
+/-- **A braid on allowed states.** Exchanges of `m + 1` neighbouring strands, all self-adjoint, positive and
+invertible, with the braid relation. Then a word acts as `g 0` to the power of its signed number of crossings. -/
+theorem allowed_word {R S : Type*} [Ring R] [StarRing R] [AddCommGroup S] (τ : R →+ S)
+    (cyc : ∀ x y, τ (x * y) = τ (y * x)) (two : ∀ s : S, s + s = 0 → s = 0) (m : ℕ) (g : ℕ → Rˣ)
+    (self : ∀ i < m, star (g i : R) = g i)
+    (braid : ∀ i, i + 1 < m → (g i * g (i + 1) * g i : R) = g (i + 1) * g i * g (i + 1))
+    (pos : ∀ i < m, ∀ x : R, τ (star x * g i * x) = 0 → x = 0)
+    (w : List (ℕ × ℤ)) (hw : ∀ p ∈ w, p.1 < m) :
+    (w.map fun p => g p.1 ^ p.2).prod = g 0 ^ (w.map Prod.snd).sum := by
+  have all : ∀ i, i < m → g i = g 0 := by
+    intro i
+    induction i with
+    | zero => intro _; rfl
+    | succ i ih =>
+      intro h
+      have h0 : i < m := by omega
+      rw [← ih h0]
+      exact (Units.ext (positive_exchange_eq τ cyc two (self i h0) (self _ h) (braid i h) (pos _ h)
+        (g i).isUnit)).symm
+  induction w with
+  | nil => simp
+  | cons p w ih =>
+    have h1 := ih fun r hr => hw r (List.mem_cons_of_mem _ hr)
+    have h2 := all p.1 (hw p List.mem_cons_self)
+    simp only [List.map_cons, List.prod_cons, List.sum_cons, h1, h2, zpow_add]
 
 end Words
 
