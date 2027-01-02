@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-hopf-algebra-with-two-different-traces",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hopf-algebra-with-two-different-traces",
+  "kind": "proposition",
+  "title": "A Hopf algebra with two different traces",
+  "uses": [
+    "papers/meqou-annexes/blocks/rem-glossary-pivotal-category"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-hopf-algebra-with-two-different-traces"
+  ],
+  "cites": [
+    "references/barrett1993",
+    "references/barrett-westbury1993"
+  ],
+  "tags": [
+    "hopf-algebra",
+    "spherical-category",
+    "quantum-trace",
+    "roots-of-unity",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.BarrettWestburyBorel.example_3_5",
+  "text": "hopf-algebra-with-two-different-traces.md",
+  "provenance": "authored"
+}

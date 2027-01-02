@@ -1,8 +1,8 @@
 {
   "engine": "sympy+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:58:34.591682+00:00",
-  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "computedAt": "2027-01-02T14:56:25.171528+00:00",
+  "commitSha": "a7b634ac25f425e3f59beebf9b596636fdbce0d6",
   "assertions": [
     {
       "name": "n4_markov_normalisation_is_one",
@@ -27,11 +27,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 30,
+  "durationMs": 16,
   "computation": "molien-jones-markov-general-n",
   "scriptFile": "molien_jones_markov_general_n_probe.py",
   "scriptHash": "1187066a799a",
-  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
+  "scriptCommitSha": "4cc250ff6fb931871af8b30a5653e99268d0254e",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,

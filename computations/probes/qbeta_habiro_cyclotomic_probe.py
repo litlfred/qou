@@ -290,14 +290,17 @@ def main() -> int:
         # layer straddle inside one quantity, and c_3 swings ~2.4% between the
         # pins, so the per-candidate err% was wrong for every q-dependent form.
         q0 = sp.Float(Q_50_DIGIT_STR)
+        import mpmath as _mp
         val0 = sp.N(cand.subs(q, q0)) if cand.free_symbols else sp.N(cand)
-        err = abs(float(val0) - float(c3_numeric)) / abs(float(c3_numeric)) * 100
+        val0_mp = _mp.mpf(str(val0))
+        c3_mp = _mp.mpf(str(c3_numeric))
+        err = abs(val0_mp - c3_mp) / abs(c3_mp) * 100
         print(f"    candidate {name:<20} = {cand}")
-        print(f"        q-rational? {rat}   value@q₀ = {float(val0):+.6f}   "
+        print(f"        q-rational? {rat}   value@q₀ = {val0_mp:+.6f}   "
               f"err {err:.3f}%")
         c3_rows.append({"name": name, "form": str(cand),
                         "rational_in_q": bool(rat),
-                        "value_at_q0": f"{float(val0):.10f}",
+                        "value_at_q0": f"{val0_mp:.10f}",
                         "err_pct": f"{err:.4f}"})
     print("\n  Per the falsification audit (2026-06-04): the best real-q c_3")
     print("  candidates are RIGID (dc_3/dq ≈ 4.6e6) and swing 2.88% across the")

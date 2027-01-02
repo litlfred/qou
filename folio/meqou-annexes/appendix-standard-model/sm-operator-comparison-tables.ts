@@ -18,7 +18,6 @@ export default prose({
     "conj:physics-sm-completeness-against-qou",
     "meqou-geometry-and-mass:prop:discrete-quantum-pressure",
     "meqou-foundations:prop:kron-reduction",
-    "meqou-standard-model:prop:kirchhoff-tellegen-ckm-light-binding",
     "meqou-geometry-and-mass:prop:q-tetrahedron-algebra-leonard-hinge-bridge",
     "meqou-standard-model:thm:type-b-muon-equipartition-discharge",
     "thm:two-stage-weinberg-chiral-threshold-rg",

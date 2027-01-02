@@ -1875,8 +1875,8 @@
         "computations/nuclear/deuteron-triton-coupled-tensor.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/deuteron-and-hall-post-three-body.ts",
-        "folio/meqou-empirics/observations/few-body-tensor-hall-post-comparison.ts"
+        "folio/speculative-open-problems/nuclear-questions/deuteron-and-hall-post-three-body.ts",
+        "folio/speculative-open-problems/nuclear-questions/few-body-tensor-hall-post-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -1896,8 +1896,8 @@
         "computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/fujita-miyazawa-3n-bbn-qvalues.ts",
-        "folio/meqou-empirics/observations/fujita-miyazawa-3n-bbn-qvalues-comparison.ts"
+        "folio/speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues.ts",
+        "folio/speculative-open-problems/nuclear-questions/fujita-miyazawa-3n-bbn-qvalues-comparison.ts"
       ],
       "scriptExists": true
     },
@@ -2618,7 +2618,7 @@
       ],
       "blocks": [
         "folio/meqou-standard-model/nuclear-interactions/framing-spin-orbit-belt-scale.ts",
-        "folio/meqou-standard-model/nuclear-interactions/light-nuclei-v3-bond-deficit.ts"
+        "folio/speculative-open-problems/nuclear-questions/light-nuclei-v3-bond-deficit.ts"
       ],
       "scriptExists": true
     },
@@ -2841,7 +2841,7 @@
         "computations/probes/kirchhoff-tellegen-ckm-light-binding-probe.witness.json"
       ],
       "blocks": [
-        "folio/meqou-standard-model/nuclear-interactions/kirchhoff-tellegen-ckm-light-binding.ts"
+        "folio/speculative-open-problems/nuclear-questions/kirchhoff-tellegen-ckm-light-binding.ts"
       ],
       "scriptExists": true
     },

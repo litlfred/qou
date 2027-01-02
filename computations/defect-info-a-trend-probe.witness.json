@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T11:57:09.148708+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
-  "durationMs": 21324,
+  "computedAt": "2027-01-02T15:30:38.569687+00:00",
+  "commitSha": "3520531aa12f51a1a61351569ffed0feac20b349",
+  "durationMs": 27659,
   "computation": "defect-info-a-trend-probe",
   "scriptFile": "defect_info_a_trend_probe.py",
-  "scriptHash": "d806221a3b52",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "91e9152ce9c2",
+  "scriptCommitSha": "3520531aa12f51a1a61351569ffed0feac20b349",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -114,7 +114,7 @@
   "verdict": {
     "deviation_from_1_nonincreasing_at_top3_A": false
   },
-  "timestamp": "2026-12-16T11:57:09+00:00",
+  "timestamp": "2027-01-02T15:30:38+00:00",
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
