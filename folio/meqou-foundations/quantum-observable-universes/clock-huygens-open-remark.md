@@ -1,0 +1,5 @@
+[Huygens' principle for the clock](#prop:clock-huygens) uses objects, morphisms and the [clock](#def:categorical-time), and no coordinates. Two parts of Huygens' construction are not covered by it.
+
+1. *The transport operator.* [Wavefront propagation](#rem:wavefront-propagation) is written with the [categorical Dirac operator](#def:categorical-dirac-operator) $\mathcal{D}_\nabla$, which moves a state along a connection. No statement here says that $n$ turns of the clock are transport by $\mathcal{D}_\nabla$ round a loop, or that its solutions add up in the way the turns do. Whether the two agree is open.
+
+2. *Curves and envelopes.* The $q$-spiral of the clock is a sequence of units. To draw it as a smooth curve one must choose a logarithm of $q$ and an angle for each label, and neither choice comes from the category. The envelope of the small waves, and the evolute that Huygens uses for the pendulum clock \cite{huygens1673}, also need a plane with a metric. The equiangular spiral has that second property: it is its own evolute up to a turn and a change of scale. This is a statement about the plane curve, and it is not used here.

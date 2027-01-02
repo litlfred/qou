@@ -1,0 +1,43 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-foundations/blocks/prop-clock-huygens",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:clock-huygens",
+  "kind": "proposition",
+  "title": "Huygens' principle for the clock, and the $q$-spiral",
+  "uses": [
+    "papers/meqou-foundations/blocks/def-categorical-time",
+    "papers/meqou-foundations/blocks/prop-categorical-time-calculus",
+    "papers/meqou-foundations/blocks/def-super-time",
+    "papers/meqou-foundations/blocks/prop-super-time-meeting"
+  ],
+  "proofs": [
+    "papers/meqou-foundations/blocks/prf-clock-huygens"
+  ],
+  "cites": [
+    "references/huygens1690",
+    "references/joyal1993"
+  ],
+  "tags": [
+    "time",
+    "twist",
+    "braiding",
+    "wavefront",
+    "huygens",
+    "q-spiral"
+  ],
+  "defines": [
+    "clock-q-spiral"
+  ],
+  "leanRef": "qou:QOU.QuantumGroup.ClockHuygens.clock_huygens",
+  "text": "clock-huygens.md",
+  "provenance": "authored"
+}
