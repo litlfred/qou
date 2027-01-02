@@ -67,8 +67,8 @@ theorem turn_of_piece [CommRing R] [DecidableEq ι] (s : Finset ι) (t : ι → 
     Finset.sum_union (Finset.disjoint_diag_offDiag s), Finset.sum_diag]
   ring
 
-/-- **No gluon between two closed bodies.** The charges `a i` of one body add up to an operator that is zero on `v`. Then the sum of
-all products of a charge of the one with a charge `b j` of the other is zero on `v`. -/
+/-- **No gluon between two closed bodies.** The charges `b j` of one body add up to an operator that is zero on `v`. Then,
+with equal strength for all pairs, the sum of all products of a charge `a i` of the other body with a charge `b j` is zero on `v`. -/
 theorem gluon_between_singlets {A : Type*} [Ring A] {κ : Type*} (s : Finset ι) (u : Finset κ)
     (a : ι → A) (b : κ → A) (v : A) (hb : (∑ j ∈ u, b j) * v = 0) :
     (∑ i ∈ s, ∑ j ∈ u, a i * b j) * v = 0 := by
