@@ -1,4 +1,4 @@
-# Every pair meets once: what the torus knot T(t, 2t-1) exchanges, and at what cost
+# Every pair meets once: what the closed braid (σ₁…σ_(t-1))^(2t-1) exchanges, and at what cost
 
 Date: 2027-01-02. Status: research note, draft. Work item `qou-vwl3`. No page text, no definition, no comparison with a measured value.
 
@@ -17,42 +17,48 @@ Owner, 2027-01-02, relayed by the swarm manager: *"and need to use torus knots c
 
 ## 2. Answer
 
-1. **There is a true map, and not only a count.** The thread of `T(t, 2t-1)` falls by itself into `N = 2t-1` pieces, and every two pieces cross exactly once. This holds for all `t` (Lean).
+**Language.** The owner ruled on the same day, relayed by the swarm manager after the calculation: *"knot language is deprecated"* and *"knot only observation cap cup"*. The manager reads this so: braids are the objects, and a knot appears only when an observation closes the strands with cap and cup. So `T(p, m)` is used below only as the *name* of the closed braid `(σ₁…σ_(p-1))^m`. Section 1 keeps its old words, since it was fixed before.
+
+1. **There is a true map, and not only a count.** The thread of the closed braid `(σ₁…σ_(t-1))^(2t-1)`, named `T(t, 2t-1)`, falls by itself into `N = 2t-1` pieces, and every two pieces cross exactly once. This holds for all `t` (Lean).
 2. **It is the edge of a general rule.** `T(p, m)` has `m` such pieces. All pairs meet exactly when `m ≤ 2p-1`, and no pair meets twice exactly when `m ≥ 2p-1` (Lean). So for `m` pieces, `T(t, 2t-1)` has the fewest strands with which everything meets, and nothing is done twice.
 3. **The pieces are not the letters of `V` and `W`.** They are pieces of one thread, all alike. That they number `t + (t-1)` is a count.
-4. **The torus knot follows only with conditions added:** one thread, drawn as a closed braid, with all crossings of one kind. For five pieces `T(3,5)` is then the only result that cannot be drawn with fewer crossings. Without the braid there are other knots with the same exchange and the same cost.
+4. **Is this braid forced?** That the object is a closed braid is the owner's rule. Two conditions are still put in: the closure is one thread, and all crossings are of one kind. For five pieces `T(3,5)` is then the only result whose closure cannot be drawn with fewer crossings. Without the owner's rule there would be others with the same exchange and the same cost.
 5. **9 and 10 come together only for `t = 3`, and no bracket follows.** This does not derive `[9][10]`.
 
 ## 3. The map (P2)
 
 Draw `T(t, m)` as `m` equal steps on `t` strands. In each step the first strand passes over the `t-1` others and lands at the last place. Cut the thread before each of these over-passes. There are `m` pieces. Piece `s` passes over in step `s` and is then passed over `t-1` times, until it is first again. So in step `s` it passes over the pieces `s-1, ..., s-(t-1)`, counted mod `m` (Lean `piece_moves`, `piece_lands`, `crossing_pieces`).
 
+The braid is `(σ₁…σ_(t-1))^m`, and one step is one factor.
+
 > The crossing at step `s`, place `j` belongs to the pair `{s, s-j}`, `j = 1, ..., t-1`.
 
-For `m = 2t-1` each difference mod `m`, up to sign, occurs once. So each pair occurs once (`every_pair_meets_once`). This is the manager's picture of rows, with the knot's own pieces. For `t = 2` it is the trefoil with its three arcs.
+For `m = 2t-1` each difference mod `m`, up to sign, occurs once. So each pair occurs once (`every_pair_meets_once`). This is the manager's picture of rows, with the braid's own pieces. For `t = 2` it is the trefoil with its three arcs.
+
+**The closing matters.** In the open braid the same cuts give `m + t - 1` pieces, since the pieces at the two ends are not joined. Two pieces more than `t-1` apart then never meet. So "every pair meets once" is true only after the strands are closed, by cap and cup.
 
 **Letters?** No, for three reasons.
 - *One thread.* All pieces have the same kind of strand. By S0 a strand does not change from `V` to `W`.
 - *Symmetry.* A turn by one step moves every piece to the next. It is one cycle on the pieces, so it keeps no proper part of them, and no division into `t-1` and `t` pieces.
 - *At each moment* `t` pieces are on the braid and `t-1` are not. This gives the two degrees as numbers, but every piece takes both parts in turn.
 
-**The steps between letters.** With `N` letters of degrees `t-1` and `t` there are `2N-1 = 4t-3` different steps, the crossings of `T(2, 4t-3)`. Here I find only the count. The crossings of that knot are all alike and lie in a circle. The steps lie on a line, with a middle one, zero.
+**The steps between letters.** With `N` letters of degrees `t-1` and `t` there are `2N-1 = 4t-3` different steps, the crossings of `T(2, 4t-3)`. Here I find only the count. The crossings of that closed braid are all alike and lie in a circle. The steps lie on a line, with a middle one, zero.
 
 ## 3a. All strands over one point (added later the same day, at the manager's request)
 
-**A petal picture** draws the knot as a flower. There is one crossing point, and the thread passes through it again and again, each time at another height. After each pass it makes a simple loop, a petal, and comes back. The petal number is the least number of passes.
+**A petal picture** draws a closed thread as a flower. It is a statement about the closed braid as it is seen, and not about the open braid. There is one crossing point, and the thread passes through it again and again, each time at another height. After each pass it makes a simple loop, a petal, and comes back. The petal number is the least number of passes.
 
-**The theorem.** For `n`, `s` without common factor and `2 ≤ n < s < 2n`, the petal number of `T(n, s)` is `2s-1` (Lee and Lee, Theorem B). For `T(t, 2t-1)` with `t ≥ 3` it is `4t-3`, and this case is already in Kim, No and Yoo, Theorem 1. The trefoil is the case `t = 2`, with 5. So both numbers belong to **one** knot for every `t`: `N(t-1)` double crossings at least, or `4t-3` passes over one point. For `T(3,5)` they are 10 and 9. No second knot and no equal genus is needed.
+**The theorem.** For `n`, `s` without common factor and `2 ≤ n < s < 2n`, the petal number of `T(n, s)` is `2s-1` (Lee and Lee, Theorem B). For `T(t, 2t-1)` with `t ≥ 3` it is `4t-3`, and this case is already in Kim, No and Yoo, Theorem 1. The trefoil is the case `t = 2`, with 5. So both numbers belong to **one** closed braid for every `t`: `N(t-1)` double crossings at least, or `4t-3` passes over one point. For `T(3,5)` they are 10 and 9. No second closed braid and no equal genus is needed.
 
 *Checked here:* a flower with the heights 5, 7, 4, 9, 3, 8, 2, 6, 1 has the Alexander polynomial of `T(3,5)` (at three test values), and no flower with seven passes has it.
 
 **Is it the "common tick", one point where everything meets?** Partly.
 - *True:* every two passes meet, exactly once, at the same point of the picture. The picture is nothing but the order of the heights, a permutation of `4t-3` numbers.
-- *True, from the proof of Lee and Lee:* `T(t, 2t-1)` is one full turn of `t` strands and then `t-1` more steps. One full turn with one step takes `2t+1` passes, and each further step two more: `2t+1 + 2(t-2) = 4t-3`. So the flower holds one full turn, but it is not itself the full turn.
+- *What it says about the braid, from the proof of Lee and Lee:* `(σ₁…σ_(t-1))^(2t-1)` is one full turn of `t` strands and then `t-1` more steps. One full turn with one step takes `2t+1` passes, and each further step two more: `2t+1 + 2(t-2) = 4t-3`. So the flower holds one full turn, but it is not itself the full turn.
 - *Not true:* the passes do not happen at the same time. They come one after the other along the thread, at different heights. The common point is a point of the projection, seen from above. A common tick is one moment for different clocks. So for the tick this is a picture, and not a relation.
 
 **Are nine passes and ten crossings ever multiplied?** I found no natural way.
-- They belong to two different drawings of the knot. No drawing shows both: the flower with nine passes has 36 pairs at its point, and not ten.
+- They belong to two different drawings of the same closed braid. No drawing shows both: the flower with nine passes has 36 pairs at its point, and not ten.
 - Nine passes have 45 pairs if a pass may be paired with itself, and 90 is twice that. But this is `n(n+1)` from nine alone. For general `t` it is `(4t-3)(4t-2)`, the form of the linked loops, and not passes times crossings. The pairs of a pass with itself do not occur in the picture.
 - Both are least numbers over all drawings. Such numbers are compared, and I know no result that multiplies them.
 
@@ -66,32 +72,32 @@ So the product is still put in. I also have no map from the steps between letter
 |---|---|
 | none | many; for `N` open strands the half twist, which is the known least word |
 | one thread, closed braid, all crossings of one kind, `N = 5`, ten letters | on 3 strands: 42 words of 682, all of them `T(3,5)`. On 5 strands: 1760 words of 260880, and in each one letter occurs only once, so a crossing can be untwisted |
-| the same, and the knot has no diagram with fewer crossings | `T(3,5)` only |
-| one thread, all crossings of one kind, but no braid | others (found by the independent reader). One has genus 3 and not 4. Its drawing is alternating with nothing to untwist, so it needs ten crossings |
-| one thread, signs free | others: the diagram of `T(3,5)` with alternating signs has the same pieces and is the knot 10_123 |
+| the same, and the closure has no diagram with fewer crossings | `T(3,5)` only |
+| one thread, all crossings of one kind, not a closed braid (against the owner's rule) | others (found by the independent reader). One has genus 3 and not 4. Its drawing is alternating with nothing to untwist, so it needs ten crossings |
+| closed braid, one thread, signs free | others: the diagram of `T(3,5)` with alternating signs has the same pieces and is the knot 10_123 |
 
-*Other numbers of strands.* A word with ten letters cannot give a knot on an even number of strands, by parity. On 7 or more strands there are at least six kinds of letters. Ten letters are too few to use each twice, so again a crossing can be untwisted. So for closed braids and `N = 5` the list is complete. For `N = 7` and more I made no search of words, and there the uniqueness is open.
+*Other numbers of strands.* A word with ten letters cannot close to one thread on an even number of strands, by parity. On 7 or more strands there are at least six kinds of letters. Ten letters are too few to use each twice, so again a crossing can be untwisted. So for closed braids and `N = 5` the list is complete. For `N = 7` and more I made no search of words, and there the uniqueness is open.
 
-*Without the braid.* The reader searched all drawings on the sphere with five pieces and positive crossings. Fifty labelled ones are alternating with nothing to untwist, and none of them is `T(3,5)`. I checked one of them, which is in the script. Perhaps "largest genus" could replace the braid condition. That is not checked.
+*Why the owner's rule is needed.* If any closed thread is admitted, and not only a closed braid, the result is not unique. The reader searched all drawings on the sphere with five pieces and positive crossings. Fifty labelled ones are alternating with nothing to untwist, and none of them is `T(3,5)`. I checked one of them, which is in the script. The condition "a closed braid" was not in the rules of section 1. I had searched braids only and overlooked it, until the reader found these drawings. It agrees with the owner's rule, which was not made for this result.
 
-**By count alone the torus knot is not forced.** Torus knots with `N(N-1)/2` crossings:
+**By count alone it is not forced.** Closed braids `T(p, m)` of one thread with `N(N-1)/2` crossings:
 
 | N | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|
 | pairs | 3 | 6 | 10 | 15 | 21 | 28 | 36 |
-| torus knots | T(2,3) | none | T(3,5) | T(2,15), T(4,5) | T(2,21), T(4,7) | T(3,14), T(5,7) | T(5,9) |
+| closed braids | T(2,3) | none | T(3,5) | T(2,15), T(4,5) | T(2,21), T(4,7) | T(3,14), T(5,7) | T(5,9) |
 
-For even `N` no torus knot has the property of section 3, since `2p-1` is odd. `T(4,5)` has 15 crossings but 5 pieces, and some pairs meet twice.
+For even `N` no `T(p, m)` has the property of section 3, since `2p-1` is odd. `T(4,5)` has 15 crossings but 5 pieces, and some pairs meet twice.
 
-**"Least" does not choose the conditions.** That all pairs must meet, that the thread is one, that it runs as a closed braid, and that the signs are equal is put in. This is the same limit as in the count of pairs of strands.
+**"Least" does not choose the conditions.** That it is a closed braid is the owner's rule. That all pairs must meet, that the thread is one, and that the signs are equal is put in. This is the same limit as in the count of pairs of strands.
 
 ## 5. Neighbouring degrees (P4)
 
-The knot needs only that `N` is odd; its number of strands is then `(N+1)/2`. For two strands of degrees `d < e` this is the larger degree exactly when `e = d+1` (Lean `strands_are_neighbours`). So neighbours are needed only if the knot is to run on `e` strands. That is a condition put in, not a result.
+The braid needs only that `N` is odd; its number of strands is then `(N+1)/2`. For two strands of degrees `d < e` this is the larger degree exactly when `e = d+1` (Lean `strands_are_neighbours`). So neighbours are needed only if the braid is to run on `e` strands. That is a condition put in, not a result.
 
 ## 6. Comparisons (P5)
 
-**With the earlier count of today.** Ten, or nine without the pair `VV`, is there the least number for five *different* strands, by the half twist. Here it is ten for five pieces of *one* thread. The numbers agree because both are all pairs once. The braids differ: closed up, the half twist gives three loops, and not a knot. That light is one direction of four, so a quarter of all pairs, belongs to the letters. It does not carry over, since the pieces are not letters.
+**With the earlier count of today.** Ten, or nine without the pair `VV`, is there the least number for five *different* strands, by the half twist. Here it is ten for five pieces of *one* thread. The numbers agree because both are all pairs once. The braids differ: closed up, the half twist gives three loops, and not one thread. That light is one direction of four, so a quarter of all pairs, belongs to the letters. It does not carry over, since the pieces are not letters.
 
 **Only `t = 3`** (Lean `steps_and_pairs`, `genera`).
 
