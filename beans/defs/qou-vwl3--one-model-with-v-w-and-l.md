@@ -780,3 +780,9 @@ OWNER CARD: N64 also names row 1, the term of light: "Yes, include light (Recomm
 ## 2027-01-02 — part 19 (qou-sw31, https://claude.ai/code/session_01EucfRpmx5vQ5s5BZrP4uTV)
 
 Option P (pressure with two braids), PR #22927 at 28e3cec1ef8, draft, with the checker. The line with its dual has a fusion graph that is a chain over Z with no wall, and its forced shunt is P(d_L), 0 at d_L = 1: nothing grounds the charge ladder of L. No page gives the line a charge-squared term, and binding (S1) cannot change the forced shunt, which uses no crossing. So no forced ratio and no comparison; K (alpha) is still not derived. Stays open. Also landed/ready today: #22869, #22904 merged; #22908 corrected (b9aa6ffe2d4); #22919 bringing job (d12c027abe0).
+
+## 2027-01-02, about 21:05Z, swarm manager #2
+
+OWNER: "need non-abeliabn stokes written with [ ] ?". By sympy, NOT read: sigma^n - sigma^-n = h sum_k sigma^(n-1-2k), which on a Hecke crossing is the scalar h [n] for n odd and h [n] (+1 symmetric, -1 antisymmetric) for n even. So [n] is the ordered Stokes sum of n stacked crossings of curvature h, and q^-1/([9][10]) = h^2/(q (q^9 - q^-9)(q^10 - q^-10)). 9, 10 and q stay chosen. Next: the book's fold pages (qtetrahedron-hinge-fold-stokes, kron-apex-fold-stokes) in this form, and read off n. With session_01EucfRpmx5vQ5s5BZrP4uTV.
+OPTION P (pressure), #22927 at 28e3cec1ef, with the checker: binding V and W to L gives the line no pressure term, since the forced shunt uses only multiplicities and dimensions; no alpha. Correction: a zero shunt on L means that nothing grounds the charge ladder, not that light has infinite range.
+#22925: checker asks two small wordings and the source of 1.3392 and 0.9334. Cut 10: text passes at c6411f9411, wait for the new head.
