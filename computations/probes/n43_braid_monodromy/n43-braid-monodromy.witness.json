@@ -1,5 +1,4 @@
 {
- "scriptFile": "n43_braid_monodromy_probe.py",
  "l=1": {
   "eigenvalues": {
    "s**4": 4,
@@ -37,5 +36,13 @@
  "B3_framed_curl_normalised_trace": "s**2/(s**4 + 1)",
  "B2_log_weight_per_L.S_in_units_log_q": 4,
  "q0Anchor": "independent",
- "q0AnchorReason": "exact sympy U_q(sl2) monodromy on V_l (x) V_1/2; never reads q0"
+ "q0AnchorReason": "exact sympy U_q(sl2) monodromy on V_l (x) V_1/2; never reads q0",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T09:39:52.131940+00:00",
+ "scriptFile": "n43_braid_monodromy_probe.py",
+ "scriptHash": "f076a153875a",
+ "commitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "scriptCommitSha": "b0f647ab41e9c1f7a37f879b036603cca4fee541",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }

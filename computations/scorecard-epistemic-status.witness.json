@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2027-01-02T01:23:42.738141+00:00",
-  "commitSha": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
+  "computedAt": "2027-01-02T10:07:53.651610+00:00",
+  "commitSha": "68a1694f46754e4b350637bcab521634867fccb7",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 5,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "0af0064f92ac",
-  "scriptCommitSha": "d384e626e8e44ff3eaee5125f6b4c5d31b65d7f2",
+  "scriptHash": "d08434116a62",
+  "scriptCommitSha": "68a1694f46754e4b350637bcab521634867fccb7",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 15,
@@ -399,51 +399,23 @@
         "gloss": "the 2H start value is the grid cell nearest AME out of 6 models x 4 charts"
       },
       "deuteron_counit_skein": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "docs/audits/2026-12-04-deuteron-h2-conway-skein-jet.md",
-        "basis_excerpt": "skein reading wired by owner",
-        "gloss": "E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 (g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z 'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open",
-        "conjectures": [
-          {
-            "label": "conj:deuteron-counit-skein-binding",
-            "md": "folio/meqou-empirics/observations/deuteron-counit-skein-binding.md",
-            "lean_ref": "qou:QOU.MassTheory.DeuteronConwaySkeinJet.DeuteronCounitSkeinBinding",
-            "title": "Deuteron binding on the counit skein"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:deuteron-counit-skein-binding (owner cards 2027-01-02); before that: E+ = m_e[3][4]/3 times the trefoil Conway polynomial nabla_3(q - 1/q) = 1 + h^2 (g2 = 1 exactly, no tail; Lean DeuteronConwaySkeinJet). Conditional on carrying the counit skein through the whole channel word sigma^3; owner 2026-12-04 23:50Z 'Lean proven wire up'. Large-colour alternative E+/nabla_3 kept open",
         "rests_on": [
           "C1"
         ]
       },
       "ruled_trace_2h": {
-        "status": "Conditional",
-        "derivation_status": "conditional",
-        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
-        "basis": "computations/binding-log-free-energy.witness.json",
-        "basis_excerpt": "tower factor ruled, not derived",
-        "gloss": "gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved",
-        "conjectures": [
-          {
-            "label": "conj:ruled-trace-deuteron-bond",
-            "md": "folio/meqou-empirics/observations/ruled-trace-deuteron-bond.md",
-            "lean_ref": "qou:QOU.Nuclear.NuclearBindingConjectures.RuledTraceDeuteronBond",
-            "title": "The ruled-trace deuteron bond"
-          },
-          {
-            "label": "conj:bridge-a-factorizable-action",
-            "md": "folio/meqou-standard-model/mass-archimedean-realisation/bridge-a-factorizable-action.md",
-            "lean_ref": "qou:QOU.MassTheory.BridgeAAssembly.BridgeAFactorizableAction",
-            "title": "Bridge A: the action's $n$-body sector is a factorizable local system on configuration space"
-          }
-        ],
+        "status": "Selected",
+        "derivation_status": "selected",
+        "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
+        "basis": "docs/coordination/owner-rulings.md",
+        "basis_excerpt": "every accuracy row that rests on one is Selected",
+        "gloss": "rests on a choice of the model, stated in def:ruled-trace-deuteron-bond (owner cards 2027-01-02); before that: gamma-gamma bond V(2)^3 picked by the cheapest-passing rule, not by the binding; the tower E_0 factor is ruled, not derived; p = n in this cell, so flavour is not resolved",
         "rests_on": [
           "C2"
         ]
@@ -950,7 +922,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "depends_on": [
           {
             "row": "alpha_form_c",
@@ -966,7 +938,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/selected",
         "basis": "docs/coordination/owner-rulings.md",
         "basis_excerpt": "One sentence: 'That the two torus knots of genus 4 set the electromagnetic coupling is an assumption'",
-        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); conditional on AlphaEmTwoLoopBlochSchwingerClass",
+        "gloss": "selected: rests on the assumption that the two torus knots of genus 4 set the electromagnetic coupling (owner card 2027-01-01); the factor q in the leading term q[9][10] is also chosen, not derived: the crossing values that would give it contradict the sliding rule unless q = 1; conditional on AlphaEmTwoLoopBlochSchwingerClass",
         "name": "fine-structure constant, Form C"
       },
       "rydberg_form_b": {
@@ -1214,13 +1186,13 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/Molecular/VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.lean",
         "basis_excerpt": "theorem radial_node_count_and_inner_p_shell_dichotomy",
-        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on conj:h2s-angle-s3-braid-holonomy and Row3CoreValenceOrthogonalityPremise",
+        "gloss": "UPGRADED Selected -> Conditional (VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge): uniform Row n = 2..5 core-valence Koszul Schur l = 1 screening law kappa_p(n) = (n - 2)[3]_{q_0} retires the per-molecule 90 deg selection and yields theta(H2S) = 92.4122 deg (+0.328%, 6.98x error reduction vs legacy -2.29%), with proved ordering 90 < theta(H2Se) < theta(H2S) < theta(PH3); conditional on the premise named in rem:core-valence-koszul-hybridization-and-bond-angles-comparison (Row3CoreValenceOrthogonalityPremise)",
         "conjectures": [
           {
-            "label": "conj:h2s-angle-s3-braid-holonomy",
-            "md": "folio/meqou-standard-model/molecular-construction/h2s-angle-s3-braid-holonomy.md",
-            "lean_ref": "qou:QOU.Molecular.H2SAngleS3HolonomyConjecture",
-            "title": "H₂S bond-angle residual $=$ chiral $S^3$ braid holonomy"
+            "label": "rem:core-valence-koszul-hybridization-and-bond-angles-comparison",
+            "md": "folio/meqou-empirics/observations/core-valence-koszul-hybridization-and-bond-angles-comparison.md",
+            "lean_ref": "qou:QOU.Molecular.VSEPRClassificationH2SOrthogonalityAndZeroFitLVapBridge.Row3CoreValenceOrthogonalityPremise",
+            "title": "Twelve-hydride Rows 2--5 bond-angle atlas, inner d-shell Schur exclusion control, and tetrahedral water cooperativity at 85 dps"
           }
         ]
       },
@@ -1774,8 +1746,8 @@
     "counts": {
       "Calibration": 3,
       "Derived": 2,
-      "Selected": 66,
-      "Conditional": 28,
+      "Selected": 68,
+      "Conditional": 26,
       "Identification": 1,
       "SM axioms": 1,
       "Unclassified": 0

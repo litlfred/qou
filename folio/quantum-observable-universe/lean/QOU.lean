@@ -1404,6 +1404,7 @@ import MathlibExt.DualQuasiBialgebra.LettersEigenvalues
 import MathlibExt.KoszulPair.AntisymmetricWords
 import MathlibExt.DualQuasiBialgebra.UniversalFrame
 import MathlibExt.DualQuasiBialgebra.Basic
+import MathlibExt.DualQuasiBialgebra.CharacterProduct
 import MathlibExt.DualQuasiBialgebra.Coinner
 import MathlibExt.DualQuasiBialgebra.Comeasuring
 import MathlibExt.DualQuasiBialgebra.ComeasuringCoaction
@@ -1754,6 +1755,7 @@ import MathlibExt.PairTerms
 import MathlibExt.StrandsSplit
 import MathlibExt.StrandsMeet
 import MathlibExt.StrandsMeetExample
+import MathlibExt.CrossingOfAPair
 import MathlibExt.ElementaryStrand
 import MathlibExt.StandardModelStrands
 import MathlibExt.ChargeOfADual
@@ -2930,6 +2932,7 @@ import QOU.Algebra.TwoTermTorsion
 import QOU.AppendixSurreals
 import QOU.Audit.ConjectureAuditChunkC
 import QOU.Audit.NineStrandChoices
+import QOU.Audit.NucleonColourCentre
 import QOU.Audit.SelectedChoiceCuts
 import QOU.BraidsAndKnots.AJMinimality
 import QOU.BraidsAndKnots.AJTorusAnnihilation
@@ -3640,6 +3643,7 @@ import QOU.Confinement.ChargedCurrentW
 import QOU.Confinement.ChosenBraidBetaAmplitude
 import QOU.Confinement.CollisionSDPStructure
 import QOU.Confinement.ColorTubeFibers
+import QOU.Confinement.ConfinedNucleonTwoDimCharacter
 import QOU.Confinement.ConfinementLPHomogeneity
 import QOU.Confinement.DecayGammaGammaFourStrand
 import QOU.Confinement.ElectronHalfTwistDressing
@@ -5747,6 +5751,7 @@ import QOU.MathlibInfra.ConfinementLayerTower
 import QOU.Molecular.AtomicBraidTraceFactorization
 import QOU.Molecular.CoreValenceKoszulHybridizationAndBondAnglesBridge
 import QOU.Molecular.HundSecondRule
+import QOU.Molecular.HydrogenBondFactorFree
 import QOU.Molecular.OrganicConfinementAndToolbox
 import QOU.Molecular.SigmaPiMixing
 import QOU.Molecular.SigmaPiMixingBraid
@@ -5771,6 +5776,7 @@ import QOU.Nuclear.AlphaQInheritance
 import QOU.Nuclear.AlphaSeniorityPreformation
 import QOU.Nuclear.AlphaSpectrumPreformation
 import QOU.Nuclear.AlphaStepLabelling
+import QOU.Nuclear.FccQuartetCells
 import QOU.Nuclear.OctahedronTriangulationHinges
 import QOU.Nuclear.RowQIsospinCasimir
 import QOU.Nuclear.ShellSkewnessIndependence
@@ -5814,6 +5820,7 @@ import QOU.Nuclear.BondMovesProton
 import QOU.Nuclear.BondNetworkCellTrace
 import QOU.Nuclear.BondNetworkFeedbackBound
 import QOU.Nuclear.BondNetworkReadout
+import QOU.Nuclear.BondLargestGroup
 import QOU.Nuclear.BondNetworkTrace
 import QOU.Nuclear.BondChoicesClosedReading
 import QOU.Nuclear.BondShareClosedStrands
@@ -5869,6 +5876,7 @@ import QOU.Nuclear.CoulombBarrierArc
 import QOU.Nuclear.CoulombBlockSize
 import QOU.Nuclear.CoulombCellFibreSteps
 import QOU.Nuclear.CoulombCellMirrorInvariance
+import QOU.Nuclear.CoulombCellLengthOrCharacter
 import QOU.Nuclear.CoulombCellPionEigenvalue
 import QOU.Nuclear.CoulombHeckePairWeight
 import QOU.Nuclear.CoulombIsospinChannel
@@ -6141,6 +6149,7 @@ import QOU.Nuclear.NucleonSU4TwoCoupling
 import QOU.Nuclear.NucleonSectorCountRigidity
 import QOU.Nuclear.NucleonSplitScale
 import QOU.Nuclear.DecayScaleLiteralH
+import QOU.Nuclear.DecayScaleOrderMatching
 import QOU.Nuclear.NucleonSplitScaleRatio
 import QOU.Nuclear.CVCWardReading
 import QOU.Nuclear.NucleonSplitTwoScale
@@ -6232,6 +6241,8 @@ import QOU.Nuclear.QuarkWeightTrace
 import QOU.Nuclear.QuartetFromRankTwo
 import QOU.Nuclear.QuartetBondSumHalf
 import QOU.Nuclear.QuartetCellShareInvariant
+import QOU.Nuclear.QuartetCellTwoEnded
+import QOU.Nuclear.QuartetClosedReadout
 import QOU.Nuclear.QuartetK4Share
 import QOU.Nuclear.QuartetLoopHalf
 import QOU.Nuclear.QuartetSingletClosure
@@ -6499,10 +6510,12 @@ import QOU.Observations.ShellClosureNfTermCount
 import QOU.Observations.NucleusTritonMissingGenerator
 import QOU.Observations.HeckeNormalForm
 import QOU.Observations.QuotientAtomTermCount
+import QOU.Observations.QuotientAtomPowerCount
 import QOU.Observations.NucleusGeneratorSupport
 import QOU.Observations.NormalFormConjectures
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
+import QOU.Observations.ShellFillingEquivalentOrbitals
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem
@@ -6831,6 +6844,7 @@ import QOU.StandardModel.DrellYanColorDualityAndCallanGrossDISBridge
 import QOU.StandardModel.DrinfeldKohnoAlgebra
 import QOU.StandardModel.EEMuMuGammaZInterferenceAndZLineshapeBridge
 import QOU.StandardModel.EWBringDifferentialsExact
+import QOU.StandardModel.EWChoicesOverSMModel
 import QOU.StandardModel.EWGenusBudgetCandidates
 import QOU.StandardModel.EWHiggsTorusLinkTripletReduction
 import QOU.StandardModel.EWQuotientFibreTilingN12
@@ -7131,6 +7145,7 @@ import QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality
 import QOU.StandardModel.NucleonBraidStatistics
 import QOU.StandardModel.NucleonCloudyBagRadii
 import QOU.StandardModel.NucleonCovariantAxial
+import QOU.StandardModel.AxialTwoStrandCurrent
 import QOU.StandardModel.NucleonEMAxialRadiiAndOctetSumRulesBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndBaldinSumRuleBridge
 import QOU.StandardModel.NucleonPolarizabilitiesAndPCACBridge
@@ -11621,6 +11636,8 @@ import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVolu
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterVertices
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterConditions
 import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterPoincare
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterComplement
+import QOU.Transcendental.MassTheory.KnotComplementVolume.MappingTorusLetterBraidAxis
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
 import QOU.Transcendental.MassTheory.KnotRateRelations.FiveTwoIrrationalIffRate
@@ -18331,11 +18348,16 @@ import MathlibExt.ImaginarySquareRoot
 import MathlibExt.AlgebraicBPST
 import MathlibExt.CommutingBraidPairs
 import MathlibExt.CrossingNotPointwise
+import MathlibExt.ExteriorWeights
+import MathlibExt.FillEmpty
+import MathlibExt.Flip
 import MathlibExt.HaarForcesQuantumTwo
 import MathlibExt.InvariantConnectionForm
 import MathlibExt.InvariantFormsSimple
 import MathlibExt.LeastTraceVersusDegree
 import MathlibExt.PositiveWordTraceDegree
+import MathlibExt.ScalarRetract
+import MathlibExt.StrandWeights
 import MathlibExt.PowerSumConeRoots
 import QOU.Transcendental.MathlibExt.StateAxis.Defs
 import QOU.Transcendental.MathlibExt.StateAxis.DiagBound
@@ -18649,6 +18671,7 @@ import QOU.FluidDynamics.TaoAveragedNSBarrierBridge
 import QOU.Eightfold.KnutsonTaoHiveSaturationBridge
 import QOU.StandardModel.BalabanMultiscalePeierlsAndDiamagneticBridge
 import QOU.StandardModel.ElectromagneticProbesCommute
+import QOU.StandardModel.FlavourWeightFromStrands
 import QOU.MassTheory.FormCTwoLoopBlochOrientationLock
 import QOU.Nuclear.NeutronSplitC3WeakTraceAndTwoSectorClosureBridge
 import QOU.Foundations.Roots245PullbackDualAndStrangulationBridge
@@ -18736,6 +18759,7 @@ import QOU.StandardModel.PhotonInField
 import QOU.PreTranscription.T2HyperchargeLineFromLevi
 import QOU.MassTheory.WhiteheadFillingPhoton
 import QOU.Core.LayeredGluing.WhiteheadWord
+import QOU.Core.LayeredGluing.RRLLWord
 import QOU.Transcendental.LayeredGluing.Whitehead.Complement
 import QOU.Transcendental.LayeredGluing.Whitehead.Shape
 import QOU.Transcendental.LayeredGluing.Whitehead.Critical

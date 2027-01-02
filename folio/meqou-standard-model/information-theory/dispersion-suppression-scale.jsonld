@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/meqou-standard-model/blocks/conj-dispersion-suppression-scale",
+  "@id": "papers/meqou-standard-model/blocks/rem-dispersion-suppression-scale",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-core:Remark",
     "doco:Section"
   ],
-  "label": "conj:dispersion-suppression-scale",
-  "kind": "conjecture",
+  "label": "rem:dispersion-suppression-scale",
+  "kind": "remark",
   "title": "Archimedean suppression of the aether $q$-dispersion below the gamma-ray-burst bounds",
   "uses": [
     "papers/meqou-foundations/blocks/def-information-speed-of-light",

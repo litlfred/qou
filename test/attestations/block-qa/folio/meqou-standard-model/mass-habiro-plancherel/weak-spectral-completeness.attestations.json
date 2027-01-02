@@ -1176,6 +1176,20 @@
         },
         "reviewed_tree": "d361e20f9b298e669775f8a12f23344b26eea96a",
         "notes": "Items 1 and 2 are proved for any algebra A in carrierAlgebra_le_adjoin and weak_spectral_completeness; weak_spectral_completeness_full proves items 1 to 3 for commutative A. Item 3 for commuting generators in a general A follows by working in the commutative algebra they generate, a step the proof page states and Lean does not contain. The Lean module was compiled from its mathlibContrib source: exit 0, axioms propext, Classical.choice, Quot.sound. Limit: source at bee7336f; main pins b6cc0016."
+      },
+      {
+        "field_hash": {
+          "md": "39825dcd237f",
+          "ts": "133342472580"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "R",
+          "version": "v1"
+        },
+        "reviewed_tree": "2f152a16097cb4a9de78dbdd5d4f55f3044211b6",
+        "evidence": "Only the label of one link changed (conj:g-action-on-aether is now rem:g-action-on-aether); statement, proof and Lean reference are unchanged since the last pass."
       }
     ],
     "proof-statement-integrity": [

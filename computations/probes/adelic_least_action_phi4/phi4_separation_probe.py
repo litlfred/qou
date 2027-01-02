@@ -77,8 +77,8 @@ def main():
              if s["cells"]["Phi4"]["verdict"] in ("holds", "fails")]
     res["claims"] = {"phi4_tests": tests, "T2": (all(v == "holds" for _, v in tests) if tests else "no test available")}
     sys.path.insert(0, str(HERE.parents[2] / "tools" / "qou-substrate" / "python"))
-    from qou_substrate.witness import q0_stamped  # noqa: E402
-    res = q0_stamped(res, "proton")
+    from qou_substrate.witness import q0_stamped, WitnessBuilder as _WB  # noqa: E402
+    res = _WB.stamp_staleness_metadata(q0_stamped(res, "proton"), script_path=__file__, engine=None, q0_anchor="proton")
     res["q0AnchorReason"] = "q symbolic; no q0 evaluation"
     (HERE / "phi4-separation.witness.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str) + "\n")
     print(json.dumps(res["claims"]))

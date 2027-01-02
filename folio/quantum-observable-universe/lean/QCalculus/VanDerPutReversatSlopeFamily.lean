@@ -224,7 +224,7 @@ theorem exists_family [IsAlgClosed K] [DecidableEq K] [Module.Finite (KhatR K) M
   obtain ⟨ρ, hρ, hρm⟩ := hroot n hn S ⟨Units.mk0 x (hrt0 x hx), (hS _).mpr hx⟩
   obtain ⟨y, hy0, hy⟩ := exists_scalar_solution r b (p n : K) (ρ : K)
     (by rw [← hPe]; exact (hS ρ).mp hρ)
-    (fun m hm h => hρm m hm ((hS _).mpr (by rw [hPe]; simpa using h)))
+    (fun m hm => Ne.isUnit (fun h => hρm m hm ((hS _).mpr (by rw [hPe]; simpa using h))))
   set Y := ofPowerSeries ℤ K y with hYdef
   let s := sser n hn (p n) ρ t l Y
   have hsr : s r = 0 := by
