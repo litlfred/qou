@@ -122,7 +122,7 @@ def main() -> int:
         if len(mags) > 1:
             for m in sorted(mags):
                 for f in sorted(mags[m]):
-                    print(f"           {float(m):>13,.3f} ppb   {f}")
+                    print(f"           {m:>13,.3f} ppb   {f}")
     return 0
 
 

@@ -5,7 +5,12 @@ Run: python3 computations/audits/torus_knot_operators.py
 """
 from fractions import Fraction
 from itertools import combinations_with_replacement
-from math import gcd
+
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
 
 
 def add(*ps):

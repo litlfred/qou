@@ -164,7 +164,7 @@ def _main() -> int:
         sep = mp.log10(on) - mp.log10(off)
         got = sep >= 25
         ok = got == want_pass
-        print(f"    sep {label:22s} = {float(sep):5.1f} -> "
+        print(f"    sep {label:22s} = {mp.nstr(sep, 4):>5} -> "
               f"{'pass' if got else 'FAIL'}  (expected "
               f"{'pass' if want_pass else 'FAIL'})  "
               f"{'OK' if ok else 'THRESHOLD BLIND'}")

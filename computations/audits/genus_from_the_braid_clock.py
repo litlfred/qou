@@ -8,7 +8,22 @@ Run: python3 computations/audits/genus_from_the_braid_clock.py   (about a minute
 """
 from fractions import Fraction
 from itertools import permutations
-from math import factorial
+
+def factorial(n: int) -> int:
+    out = 1
+    for i in range(2, n + 1):
+        out *= i
+    return out
+
+def gcd(a: int, b: int) -> int:
+    a, b = abs(a), abs(b)
+    while b:
+        a, b = b, a % b
+    return a
+
+
+def lcm(a: int, b: int) -> int:
+    return 0 if a == 0 or b == 0 else abs(a * b) // gcd(a, b)
 
 
 def mul(a, b):
@@ -17,7 +32,6 @@ def mul(a, b):
 
 
 def order(p):
-    from math import lcm
     seen, r = set(), 1
     for i in range(len(p)):
         k, j = 0, i
