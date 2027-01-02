@@ -1050,3 +1050,8 @@ LETTERS AND NETWORKS, draft #22997 at 9cac17ef02, with the checker, NOT read. Th
 ## 2027-01-03, about 00:00Z, swarm manager #2
 
 ATTACK on A = V + tV^T by session_01EucfRqUgHj8WssG2gQj3in, exact, NOT read: the identity is right and explains the PRODUCT [9][10]. The factor q is still a choice: t = q^2 gives 1/(q[9][10]), t = q^-2 gives q/([9][10]), the balanced form gives 1/([9][10]). Free end is the least place ([i]^2 elsewhere); the two ends are exchanged by the mirror with a renaming, same value. The difference is also "way out times way back over the ninth curve's own response", so no vacuum is subtracted. Ninth curve: class of one of the 30 next longer curves, sum of the four V-to-W curves; odd curves V to W, even W to V. T(3,5) plays no part. No page has this as an action. EIGHT choices (ten before). MANAGER'S CANDIDATE, NOT read: the inverse is a sum over returns M = V^-1 V^T; unbalanced = whole returns; q^-2 per return converges; at least one return gives 1/(q[9][10]), none gives q/([9][10]).
+
+## 2027-01-03, about 00:15Z, swarm manager #2
+
+LANDED, pages from five owner cards: #22985 at ab0eab1fc4, merge eb373165c2 (genus-four pair, choices behind 9 and 10, hydrogen row, two introduction pages); #22986 at 09c22d8c9b (tau and beta decay pages, three Lean theorems). Second reader PASS on both, preflight green, no fenced file, no file in common. Three small additions beyond the cards were told to the owner in chat before landing. The site and the PDF need a rebuild to show them: merge manager.
+OPEN QUESTION for the pages: the chain route to 9 and 10 (#22997) does not use T(3,5); if it stays, the genus-four pair is a second, separate reading.
