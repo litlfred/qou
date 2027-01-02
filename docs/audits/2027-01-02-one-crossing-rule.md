@@ -111,6 +111,8 @@ Read: the definitions of bodies, atoms and particles in the volume *Standard Mod
 
 ## 5. Question for the owner
 
+**Replaced** by the question in [the note on confined bodies](2027-01-02-average-inside-a-confined-body.md), section 5, after the owner's messages of 10:31Z and 10:32Z. The costs below still hold.
+
 *Proton-neutron pairs in an atom are averaged between a crossing and its inverse. If the flavour label `F` of N71 crosses like `V`, and spin, place and charge are left out, the general rule gives the plain crossing for them. Which holds?*
 
 - **1. The general rule (recommended).** pn pairs cross by `σ`, like pp and nn. No rule is left that holds for nuclei only. The cost: the 1D chain no longer binds the deuteron (−0.254 MeV in place of 0.446), and the β baselines made from these letters become 0.
