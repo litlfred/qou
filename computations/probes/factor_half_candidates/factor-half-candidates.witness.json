@@ -14,5 +14,12 @@
  "C2_unweighted_mean_over_ls_plus_minus_gap": "-1/(4*l + 2)",
  "C3_average_over_signs_of_cross_term": "0",
  "q0Anchor": "independent",
- "q0AnchorReason": "pure sympy symbolic algebra; never reads q0"
+ "q0AnchorReason": "pure sympy symbolic algebra; never reads q0",
+ "engine": "sympy",
+ "computedAt": "2027-01-02T10:10:35.558230+00:00",
+ "scriptHash": "09c211e7530a",
+ "commitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "scriptCommitSha": "7dc5005c1bb966296aa679af0c5eb281bb1a1610",
+ "durationMs": 0,
+ "engineVersion": "sympy 1.14.0"
 }
