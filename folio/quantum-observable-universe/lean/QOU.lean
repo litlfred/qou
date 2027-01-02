@@ -5963,6 +5963,8 @@ import QOU.Nuclear.EdgeShareCappedByDegree
 import QOU.Nuclear.EdgeShareGluing
 import QOU.Nuclear.EdgeShareRulesClosedQuartet
 import QOU.Nuclear.EigenphaseAnyAngle
+import QOU.Nuclear.EigenphaseReversalOdd
+import QOU.Nuclear.PortBudgetReading
 import QOU.Nuclear.ElectronChargeSectorTrace
 import QOU.Nuclear.ElectronHalfTwistBlock
 import QOU.Nuclear.EntangledLeptonPairTrace
@@ -6553,6 +6555,7 @@ import QOU.Observations.NeutronSupport
 import QOU.Observations.PalindromicHistogram
 import QOU.Observations.ShellFillingNecessity
 import QOU.Observations.ShellFillingEquivalentOrbitals
+import QOU.Observations.HundFromPositiveRepulsion
 import QOU.Observations.BraidingFixesUnitFactor
 import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SpectralNormalFormTheorem

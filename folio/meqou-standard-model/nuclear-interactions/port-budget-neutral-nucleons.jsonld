@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/meqou-standard-model/blocks/prop-port-budget-neutral-nucleons",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:port-budget-neutral-nucleons",
+  "kind": "proposition",
+  "title": "Neutral nucleons alone allow six bonds",
+  "uses": [
+    "papers/meqou-standard-model/blocks/conj-three-strand-port-cap"
+  ],
+  "proofs": [
+    "papers/meqou-standard-model/blocks/prf-port-budget-neutral-nucleons"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "colour-neutrality"
+  ],
+  "leanRef": "qou:QOU.Nuclear.PortBudgetReading.six_bonds_with_neutral_nucleons",
+  "text": "port-budget-neutral-nucleons.md",
+  "provenance": "authored"
+}
