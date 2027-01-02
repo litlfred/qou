@@ -94,6 +94,8 @@ Measured: 1/alpha = 137.036 at long distance. S = 48.3 with the light quark mass
 - No condition gives the measured value at either of the two ratios of section 2.
 - As a check of the running itself: variant S gives 1/alpha = 126.6 to 128.4 at the mass of Z. This is the known range. So the running is about right, and the trouble lies at the short end.
 
+**Another start, arithmetic only** (added later, no new comparison). If one meeting takes light's way once round the circle, f = 1/(2π). Then 1/alpha at the short end is 4π/(3λ) = 40.1 in place of 2/(3λ) = 6.4, and every 1/alpha in row (i-a) rises by 33.8. Premise and source: `2027-01-02-huygens-spiral-and-bohr.md`, section 4.
+
 ## 7. Verdict
 
 | Part of option R | Status |
