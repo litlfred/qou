@@ -1,17 +1,17 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T12:00:10.503429+00:00",
-  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
-  "durationMs": 9817,
+  "computedAt": "2027-01-02T01:54:42.699380+00:00",
+  "commitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
+  "durationMs": 5711,
   "computation": "binding-qaskey-product-probe",
   "scriptFile": "binding_qaskey_product_probe.py",
-  "scriptHash": "19fb53c8b9f2",
-  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "scriptHash": "4fc602e8e723",
+  "scriptCommitSha": "9bf815890c3c5e652c23c8c6dda074cde964edd6",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 70,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 10,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -33,6 +33,8 @@
   },
   "description": "q-Askey placement of the binding q-Gaussian element: tests whether its generating function is a closed-form q-Pochhammer product (refuted in both normalizations), records the q-Hermite/Rogers–Szegő family map (binding = moments, W_λ = Plancherel measure, arena = Hahn–Exton q-Bessel), and the 𝔙 = Re(binding)+i·Im(Q_β) complex-volume framing.",
   "auditOnly": "docs/audits/2026-06-28-wlambda-identity-i-rescope-no-hlf.md",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "exact symbolic sympy q-Askey generating-function test in formal q",
   "discipline": "no fit; sympy symbolic exact in q; (a)/(b)-scoped.",
   "results": {
     "product_test": {
