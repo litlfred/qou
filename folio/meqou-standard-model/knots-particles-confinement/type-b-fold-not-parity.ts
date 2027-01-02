@@ -10,7 +10,7 @@ export default proposition({
     "meqou-foundations:prop:hecke-braid-inversion-markov-trace-law",
     "meqou-foundations:prop:braid-crossing-mirror-markov-shift",
     "meqou-geometry-and-mass:prop:t-from-trace-cyclicity",
-    "rem:breit-wheeler-vertex",
+    "def:electron-knot",
   ],
   cites: ["lusztig2003"],
   lean: {

@@ -19,7 +19,7 @@
     "papers/meqou-foundations/blocks/prop-hecke-braid-inversion-markov-trace-law",
     "papers/meqou-foundations/blocks/prop-braid-crossing-mirror-markov-shift",
     "papers/meqou-geometry-and-mass/blocks/prop-t-from-trace-cyclicity",
-    "papers/meqou-standard-model/blocks/rem-breit-wheeler-vertex"
+    "papers/meqou-standard-model/blocks/def-electron-knot"
   ],
   "proofs": [
     "papers/meqou-standard-model/blocks/prf-type-b-fold-not-parity"
