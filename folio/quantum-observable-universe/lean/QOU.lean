@@ -18868,3 +18868,36 @@ import QOU.Nuclear.StrandMergesEveryItem
 import QOU.Nuclear.TowerTraceWeightsEveryItem
 import QOU.Nuclear.TwoEndedShareEveryItem
 import QOU.StandardModel.BringS5IsotropyEveryItem
+
+-- Stale Lean Cleanup Train 19 (#21501 Wave 4 — remaining cone<=15)
+import BraidKnotOctonion.BraidActionEveryItem
+import BraidKnotOctonion.CovariantLaplacianCentralEveryItem
+import BraidKnotOctonion.QuantumPlaneDilatationEveryItem
+import BraidKnotOctonion.QuantumPlaneWZEveryItem
+import BraidKnotOctonion.ReducibleRepresentations
+import BraidKnotOctonion.TorusKnotColouredJones.TorusSwap
+import BraidKnotOctonion.TransferCommutesEveryItem
+import BraidKnotOctonion.UqSl2PBWEveryRing
+import HeckeTemperleyLieb.BraidLiftingCompatibility
+import HeckeTemperleyLieb.HalfStepIdentities
+import HeckeTemperleyLieb.SignLineBar
+import HeckeTemperleyLieb.WeightReversal
+import MathlibExt.QuantumKoszul.TwistedBimodules
+import QOU.BraidsAndKnots.NsiKernelEveryItem
+import QOU.Confinement.BetaReceptivity
+import QOU.Confinement.MarkovPeelH3
+import QOU.Confinement.SeparatedSupportEveryItem
+import QOU.EightfoldWay.ChiralMassLawsEveryItem
+import QOU.EightfoldWay.MurphyOctetMiddleOrdersEveryItem
+import QOU.LiftingDescent.GluingEveryItem
+import QOU.MassTheory.Backing.PhotonVertexRoots
+import QOU.MassTheory.ProtonBlochEveryItem
+import QOU.Nuclear.BondedTreeEveryItem
+import QOU.Nuclear.FiveTwoStokesIndexEveryItem
+import QOU.Nuclear.IsobaricLineEveryItem
+import QOU.Nuclear.TwoRowSpinEveryItem
+import QOU.Nuclear.UniformSphereEveryItem
+import QOU.Nuclear.VertexWordsEveryItem
+import QOU.Observations.LeptonConnectorEveryItem
+import QOU.Observations.PalindromicityOrbitalType
+import QOU.StandardModel.MixedCableEveryItem
